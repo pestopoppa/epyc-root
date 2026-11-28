@@ -28,7 +28,7 @@
       "blocked": 12,
       "handoffs": 9,
       "oldest_advance": "2026-11-05",
-      "open": 498
+      "open": 499
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -1098,7 +1098,7 @@
       "closed": 277,
       "frozen": 14,
       "guarded": 0,
-      "last_advanced": "2026-11-24",
+      "last_advanced": "2026-11-28",
       "needs_owner": 8,
       "open": 106,
       "owner_index": "user-facing-harness-index.md",
@@ -1247,17 +1247,6 @@
       "tracks": [
         {
           "blocked": 0,
-          "closed": 1,
-          "frozen": 3,
-          "gates": null,
-          "guarded": 0,
-          "line": 0,
-          "markers": 0,
-          "name": "(untracked)",
-          "open": 0
-        },
-        {
-          "blocked": 0,
           "closed": 235,
           "gates": [
             "INF-06#autokernel-research-loop",
@@ -1339,6 +1328,17 @@
           "line": 3272,
           "markers": 0,
           "name": "autokernel-cross-workload-keep-gate",
+          "open": 0
+        },
+        {
+          "blocked": 0,
+          "closed": 1,
+          "frozen": 3,
+          "gates": null,
+          "guarded": 0,
+          "line": 3284,
+          "markers": 0,
+          "name": "c22-signed-experimental-checks",
           "open": 0
         }
       ]
@@ -1437,7 +1437,7 @@
       "closed": 450,
       "guarded": 0,
       "last_advanced": "2026-11-26",
-      "open": 83,
+      "open": 84,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1446,7 +1446,7 @@
       },
       "row_id": "RTG-58",
       "state": "active",
-      "total": 539,
+      "total": 540,
       "tracks": [
         {
           "blocked": 5,
@@ -1483,7 +1483,7 @@
           "line": 2412,
           "markers": 1,
           "name": "kv-unified-stack-rollout",
-          "open": 33
+          "open": 34
         }
       ]
     },
@@ -2641,10 +2641,10 @@
     },
     "vidya-belief-substrate-program.md": {
       "blocked": 0,
-      "closed": 487,
+      "closed": 488,
       "frozen": 3,
       "guarded": 0,
-      "last_advanced": "2026-11-25",
+      "last_advanced": "2026-11-28",
       "needs_owner": 8,
       "open": 139,
       "owner_index": "research-evaluation-index.md",
@@ -2656,7 +2656,7 @@
       },
       "row_id": "EVL-47",
       "state": "active",
-      "total": 629
+      "total": 630
     },
     "workspace-58-champion-calibration.md": {
       "blocked": 0,
@@ -2719,7 +2719,7 @@
       "id": "EVL-47",
       "index": "research-evaluation-index.md",
       "line": 16,
-      "next_action": "Run proof r4 (ready) in a whole-host window for NONEMPTY-READ-PROOF; two-CPU-model smoke; Canary B assertion; republish R23-4",
+      "next_action": "Project the C22 census producers through existing carriers and verify their planning-context canaries.",
       "track": "vidya belief substrate program"
     },
     "INF-06": {
@@ -2731,7 +2731,7 @@
       "id": "INF-06",
       "index": "inference-research-index.md",
       "line": 15,
-      "next_action": "AK-BW-GDN-GATE-FOLD 27B A/B (0dd6e71de); Q4X-REPLAY-VS-SNAPSHOT; SPEC-DISTS-TRUNC served A/B; fold Q0_RM4/GDNPROJ_FUSE into C20",
+      "next_action": "Resume the Q38FN CPU host-depth gate after host preflight; retain the completed C22 dispatch-screen findings.",
       "track": "autokernel research loop"
     },
     "INF-45": {
@@ -2957,7 +2957,7 @@
       "id": "RTG-58",
       "index": "routing-and-optimization-index.md",
       "line": 20,
-      "next_action": "Qualify P1 candidate correctness; complete chunk-KV integration and repair the KPF-64 family cohort",
+      "next_action": "Bind the 27B pressure-restore peer gate and continue the recurrent-state ownership census.",
       "track": "kv prefix fork and paged attention"
     },
     "UFH-01": {
