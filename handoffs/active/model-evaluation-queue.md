@@ -1030,6 +1030,10 @@ Operator-approved 2026-10-31 (plan revision 2, `research/intake-stage3-plan-2026
 - [ ] **INK2-INKBLOT-SLOTS** [inference] Validate the MI210 indexed-bias port on matched native Base prompts with one and two active requests on the same two-slot server before interpreting Inkblot outputs.
       · done when: The same 12 frozen tool IDs have raw outputs, slot and stop records under both occupancy settings, plus recorded backend residency and a repeat or parity verdict for every ID.
       · gate: INK2-PORT-2a        · inputs: `research/deep-dives/intake-inkblot-20261127/intake-3029.md` `research/deep-dives/intake-inkblot-20261127/intake-3030.md`
+- [ ] **INK2-GSQ-BASE-SCREEN** [non-inference] Freeze the four allocation manifests, model and converter revisions, map tensor bytes and operator paths on CPU and HIP, and specify a separately matched Base reference before any weights or compute are booked.
+      · done when: INK2-GSQ-BASE-SCREEN.json contains the pinned incumbent, inputs, per-item outcomes, missing cases and disposition under the acceptance conditions above.
+      · gate: none
+      · inputs: research/deep-dives/intake-nov28-gdn-serving/intake-3038.md
 
 ### Inkblot study scope
 

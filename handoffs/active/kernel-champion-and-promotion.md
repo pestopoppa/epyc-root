@@ -1979,6 +1979,10 @@ Open kernel-fix boxes re-homed by INF48-FOLD-PLAN (moved from INF-48 2026-11-17;
       · done when: a signed RATIFY-C22 json exists under artifacts/operator/ or the operator's rejection is recorded under this box
       · gate: none        · inputs: `/mnt/raid0/llm/tmp/ak-c22-composite-build-20261125/RATIFY-C22-PACKAGE.md`
       · owner: autokernel
+- [ ] **QUANT-SCALE-REBASE-WITNESS** [non-inference] Build a pinned rebase fixture manifest for scalar, channel, expert and channel-by-expert scales with positive and negative CPU reference outputs.
+      · done when: QUANT-SCALE-REBASE-WITNESS.json contains the pinned incumbent, inputs, per-item outcomes, missing cases and disposition under the acceptance conditions above.
+      · gate: none
+      · inputs: research/deep-dives/intake-nov28-gdn-serving/intake-3036.md
 
 
 ### Done

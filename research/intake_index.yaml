@@ -444769,8 +444769,6 @@
   notes: Complete PR body, discussion and changed HIP kernel at 9af53690; no local build or measurement. Retrieval 2026-11-28. llama.cpp b1e1864cb ggml/src/ggml-cuda/gated_delta_net.cu::gdn_fused_try;
     GDN-FUSED-SERVED-GATE and NP2 closed
   verification: dive-verified
-  handoffs_updated: []
-  handoffs_created: []
   read_depth: PARTIAL
   claim_anchors:
   - claim_index: 0
@@ -444830,6 +444828,12 @@
     gfx90a. C22 already vectorizes several routes; its legacy wave64 S_v128 geometry yields two rows per lane. Inspect individual addresses/strides on
     offset views, snapshot and replay as well as the allocation base. When state is vector-safe but Q/K or replay is not, scalar loads retain the quad
     mapping. The fallback for unaligned state can change lane ownership and hence reduction order.
+  integration_disposition: integrated
+  handoffs_updated:
+  - handoffs/active/autokernel-loop.md
+  handoffs_created: []
+  disposition_evidence:
+  - Join retained DF2 verify and decode dispatches to the C22 GDN code objects and bound the time in eligible scalar loads before considering a remap.
 - id: intake-3034
   arxiv_id: null
   url: https://github.com/ggml-org/llama.cpp/pull/33207
@@ -444866,8 +444870,6 @@
   notes: PR body, changed vecdot/MMQ/HIP header and immutable upstream base; RDNA4 measurements and gfx942 ISA, no MI210 run. Retrieval 2026-11-28. llama.cpp
     b1e1864cb ggml/src/ggml-cuda/vecdotq.cuh::unpack_ksigns; IQ4-PERM-PLACEMENT; Inkling per-tensor type inventory
   verification: dive-verified
-  handoffs_updated: []
-  handoffs_created: []
   read_depth: PARTIAL
   claim_anchors:
   - claim_index: 0
@@ -444953,6 +444955,13 @@
     signed-byte negation for the nonzero grid. Reductions in instructions and zero observed mismatches have different scopes from model speed. IQ4, signed
     minima, and zero-valued codebooks need their own valid algebra. Against C2 alone, tg128 is +2.32% and pp512 is −0.25%. The published +6.19%/+4.42%
     uses the mean of the two drifting controls.
+  integration_disposition: integrated
+  handoffs_updated:
+  - handoffs/active/quantization-and-low-bit.md
+  handoffs_created: []
+  disposition_evidence:
+  - Classify live IQ2/IQ3 MMVQ and MMQ shapes and exhaustively compare the candidate byte-negation against their current signed decode before choosing
+    a kernel variant.
 - id: intake-3035
   arxiv_id: null
   url: https://github.com/ggml-org/llama.cpp/pull/30139
@@ -444989,8 +444998,6 @@
   notes: Complete upstream PR, changed graph, recurrent memory, regression test and backend hunks; discussion reviewed. No local timing. Retrieval 2026-11-28.
     llama.cpp b1e1864cb src/llama-graph.cpp::build_rs, src/models/delta-net-base.cpp; root handoff KPF-STATE-COPY-CENSUS
   verification: dive-verified
-  handoffs_updated: []
-  handoffs_created: []
   read_depth: PARTIAL
   claim_anchors:
   - claim_index: 0
@@ -445050,6 +445057,13 @@
     Preserve rollback and nonidentity gathers, dtype conversions and RWKV ordering. This is distinct from the C22 write-side snapshot shortcut. Both
     CPU and HIP can save copy bytes when the fast predicate actually selects. A separate RTX PRO 6000 reader reported about +1% single-stream and +2.7%
     at four sequences; concurrency and graph shape differ from the 32-stream table.
+  integration_disposition: integrated
+  handoffs_updated:
+  - handoffs/active/kv-cache-program.md
+  handoffs_created: []
+  disposition_evidence:
+  - Extend the existing census with an eligibility column for the upstream read-side cache-row view; annotate each retained CPU/HIP dispatch with gather
+    bytes, time, dtype and alias/ownership exclusions.
 - id: intake-3036
   arxiv_id: null
   url: https://github.com/ggml-org/llama.cpp/releases/tag/b12818
@@ -445083,8 +445097,6 @@
   notes: Release notes, PR overview and selected converter/backend/loader/test hunks among 224 changed files. No release build. Retrieval 2026-11-28.
     llama.cpp b1e1864cb ggml/src/ggml.c, src/llama-graph.cpp; root FOLD-CENSUS-1; b12818 ggml_mul_mat and ggml_mul_mat_id
   verification: dive-verified
-  handoffs_updated: []
-  handoffs_created: []
   read_depth: PARTIAL
   claim_anchors:
   - claim_index: 0
@@ -445143,6 +445155,12 @@
   dive_corrections: 2026-11-28. No measured speed gain. Treat as a rebase and format-compatibility question. A native FP8/NVFP4 tensor-core route is
     unavailable on gfx90a. Native supported F16/INT8 conversion and adjacent scale multiplication have different rounding, extra bytes and placement
     costs.
+  integration_disposition: integrated
+  handoffs_updated:
+  - handoffs/active/kernel-champion-and-promotion.md
+  handoffs_created: []
+  disposition_evidence:
+  - Build a pinned rebase fixture manifest for scalar, channel, expert and channel-by-expert scales with positive and negative CPU reference outputs.
 - id: intake-3037
   arxiv_id: null
   url: https://github.com/ggml-org/llama.cpp/pull/33187
@@ -445175,8 +445193,6 @@
   notes: Full body and changes to reduction/softmax/sumrows/backend tests at ce57ccae; no local Hy4 measurements. Retrieval 2026-11-28. llama.cpp b1e1864cb
     ggml/src/ggml-cuda/sumrows.cu::ggml_cuda_op_sum_rows, softmax.cu; AK-SHORT-ROW-CENSUS
   verification: dive-verified
-  handoffs_updated: []
-  handoffs_created: []
   read_depth: PARTIAL
   claim_anchors:
   - claim_index: 0
@@ -445235,6 +445251,12 @@
   dive_corrections: '2026-11-28. A cutoff of eight on CUDA does not establish an optimal wave64 cutoff. The previous MI210 short-row census measured
     matmul families, not these operators. Local SUM_ROWS bypasses its helper in the normal op entry point. CPU vectorization across independent rows
     would be a different implementation. Further expansion closed: Metal sibling #33189 benchmarks another device and cannot establish C22 operator exposure.'
+  integration_disposition: integrated
+  handoffs_updated:
+  - handoffs/active/autokernel-loop.md
+  handoffs_created: []
+  disposition_evidence:
+  - Count SOFT_MAX and SUM_ROWS ncols≤8 in retained served GPU traces, with shape, dispatch entry, summed kernel time and a full-request upper bound.
 - id: intake-3038
   arxiv_id: null
   url: https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF
@@ -445273,8 +445295,6 @@
   notes: Full HF card and IQ3_S tensor inventory, revision f0da1097. No model weights downloaded or run. Retrieval 2026-11-28. llama.cpp b1e1864cb ggml/src/ggml-cuda/vecdotq.cuh::unpack_ksigns;
     IQ4-PERM-PLACEMENT; Inkling per-tensor type inventory INK2-MEAS-2, INK2-INKBLOT-ART/PAIR/SLOTS, INK2-MI210-PLACE-1 in model-evaluation-queue.md
   verification: dive-verified
-  handoffs_updated: []
-  handoffs_created: []
   read_depth: PARTIAL
   claim_anchors:
   - claim_index: 0
@@ -445335,6 +445355,16 @@
     prompts do not predict local draft throughput. The independent matched-size IQ2 fidelity comparison does not reproduce the IQ3_S task suite. Further
     expansion closed: GSQ/RCO method families and Inkling base/DSpark antecedents already have records or coverage; no new training reproduction needed
     for model placement.'
+  integration_disposition: integrated
+  handoffs_updated:
+  - handoffs/active/model-evaluation-queue.md
+  - handoffs/active/quantization-and-low-bit.md
+  handoffs_created: []
+  disposition_evidence:
+  - Classify live IQ2/IQ3 MMVQ and MMQ shapes and exhaustively compare the candidate byte-negation against their current signed decode before choosing
+    a kernel variant.
+  - Freeze the four allocation manifests, model and converter revisions, map tensor bytes and operator paths on CPU and HIP, and specify a separately matched
+    Base reference before any weights or compute are booked.
 - id: intake-3039
   arxiv_id: null
   url: https://github.com/AMD-AGI/GEAK/releases/tag/v4.3.0
@@ -445369,8 +445399,6 @@
   notes: Release and pinned b22cf523 README sections, archive contract and tier_map.js decision branches; no GEAK engine run. Retrieval 2026-11-28. AKX-PARETO-RETAIN,
     AK-WM-3 and the immutable source-candidate archive in autokernel-loop.md AKX routing and GEAK e2e_workflow/routing/tier_map.js @ b22cf523
   verification: dive-verified
-  handoffs_updated: []
-  handoffs_created: []
   read_depth: PARTIAL
   claim_anchors:
   - claim_index: 0
@@ -445430,6 +445458,14 @@
     Patch provenance, re-opening a donor and deterministic cost-bounded routing are software contracts on both devices. Preserve negative/invalid lineage
     separately from promotion. Further expansion closed: GEAK-evo archive and tier-map code were inspected in the parent release. KernelBench-Verified
     already has intake-1085.'
+  integration_disposition: integrated
+  handoffs_updated:
+  - handoffs/active/autokernel-akx-program.md
+  handoffs_created: []
+  disposition_evidence:
+  - Replay archived donor and parent identities after workspace removal and bind reconstructed patch bytes to the existing verifier and promotion receipts.
+  - When phase-labeled cost, verifier and fallback receipts exist for multiple worker tiers, replay a fixed routing map on a later batch at equal verification
+    quality.
 - id: intake-3040
   arxiv_id: null
   url: https://github.com/tile-ai/tilelang/releases/tag/v0.1.16
@@ -445465,8 +445501,6 @@
   notes: 'Release platform/highlight sections, cited reduction and OpenMP PR sources, pip SDK and cache-identity changes; no build. Retrieval 2026-11-28.
     AKX-ALL-28 v0.1.15 compile record and TileLang #3959 reduce.cc TileLang #3109 materialize_cpu_parallel_grid and C/LLVM lowerers; AKX CPU path'
   verification: dive-verified
-  handoffs_updated: []
-  handoffs_created: []
   read_depth: PARTIAL
   claim_anchors:
   - claim_index: 0
@@ -445525,6 +445559,15 @@
   dive_corrections: 2026-11-28. The gfx1200 WMMA shared layout cannot simply be used for CDNA2 MFMA. Conversely, the single-wave reduction was actually
     checked on MI250X. The prior v0.1.15 MI210 build needed local shims. Release and direct PR evidence must stay separate; no release-level throughput
     result.
+  integration_disposition: integrated
+  handoffs_updated:
+  - handoffs/active/autokernel-akx-program.md
+  handoffs_created: []
+  disposition_evidence:
+  - Compare retained MI210 TileLang build failures and archived reduction code with the tagged single-wave workspace predicate, recording exact compatibility
+    requirements before any native trial.
+  - When a CPU tile with provably independent outputs and material incumbent time appears, compare identical serial and grid-parallel builds under matched
+    optimization and NPS4 placement.
 - id: intake-3041
   arxiv_id: '2611.34147'
   url: https://arxiv.org/abs/2611.34147v1
@@ -445570,8 +445613,6 @@
     local reproduction. Retrieval 2026-11-28. epyc-orchestrator 59a1d469 src/graph/compaction.py::_maybe_compact_context; existing NOOA record and pinned
     EventManager.collapse W66 prefix evidence and C22 prompt restore; SGLang Qwen3.6-27B approximate suffix experiment
   verification: dive-verified
-  handoffs_updated: []
-  handoffs_created: []
   read_depth: PARTIAL
   claim_anchors:
   - claim_index: 0
@@ -445631,6 +445672,15 @@
     retained exact KV. Accuracy showed no measurable change on the reported tasks. Stable tagged archive lookup, exact historical prefix retention and
     approximate suffix reuse have separate correctness contracts. Further expansion closed: Canonical NOOA repository is already intake-2280. Pinned
     endpoint reviewed in the paper dive; further repair-policy variants answer the same guarded transfer question.'
+  integration_disposition: integrated
+  handoffs_updated:
+  - handoffs/active/context-and-token-economy.md
+  handoffs_created: []
+  disposition_evidence:
+  - Replay range collapse and tagged original-event retrieval against the incumbent compactor on frozen tool-use histories, measuring evidence recovery,
+    task correctness and total tokens.
+  - When observed edits leave a material reusable suffix, compare full recompute, exact prefix-only reuse and approximate selective suffix repair before
+    proposing local activation.
 - id: intake-3042
   arxiv_id: '2611.32194'
   url: https://arxiv.org/abs/2611.32194v1
@@ -445670,8 +445720,6 @@
   notes: Read protective design §§IV–VI and aggregate evaluation Tables VII–VIII. Local proposal is solely a defensive provenance audit using inert fixtures.
     Retrieval 2026-11-28. epyc-orchestrator 59a1d469 src/graph/compaction.py, src/graph/approval_gate.py, src/tool_policy.py and their tests
   verification: dive-verified
-  handoffs_updated: []
-  handoffs_created: []
   read_depth: PARTIAL
   claim_anchors:
   - claim_index: 0
@@ -445731,6 +445779,13 @@
     ordinary completions, and the uncompacted baseline had its own errors. This is bounded replay evidence. No conclusion about EPYC policy inputs follows
     without tracing its actual consumers. Further expansion closed: Authorization design and benign controls are covered; broader threat-suite or policy-system
     reproduction is outside the proposed defensive audit.'
+  integration_disposition: integrated
+  handoffs_updated:
+  - handoffs/active/harness-program.md
+  handoffs_created: []
+  disposition_evidence:
+  - Trace trusted user turns from ingress to approval after compaction and resume, then exercise inert fixtures for exact content, order, provenance and
+    completeness.
 - id: intake-3043
   arxiv_id: '2611.34051'
   url: https://arxiv.org/abs/2611.34051v1
@@ -445778,8 +445833,6 @@
   notes: §§3–5, stability proposition, evaluation tables and Appendix B.1 failure counts; no proof replication or trained checkpoint run. Retrieval 2026-11-28.
     GDN-FUSED-VARIANT, KPF-STATE-COPY-CENSUS; recurrent vs hybrid SSM state
   verification: dive-verified
-  handoffs_updated: []
-  handoffs_created: []
   read_depth: PARTIAL
   claim_anchors:
   - claim_index: 0
@@ -445838,6 +445891,12 @@
   dive_corrections: '2026-11-28. The hybrid 128K result 8.78 trails beta-Guard at 10.52. Finite-prompt training variance and recurrent versus hybrid
     results matter. This is an architecture/training change. Long-context norm and write-suppression diagnostics can be separated from enabling any change
     to the production recurrence. Further expansion closed: Additional training and architectural baselines do not change the compatible-checkpoint trigger.'
+  integration_disposition: monitor
+  handoffs_updated: []
+  handoffs_created: []
+  disposition_evidence:
+  - On a compatible trained checkpoint or an observed state-growth failure, record state norm and logits by context length, precision and reset/replay
+    mode before selecting fused or chunkwise kernels.
 - id: intake-3044
   arxiv_id: null
   url: https://github.com/ggml-org/llama.cpp/pull/33177
@@ -445873,8 +445932,6 @@
   notes: Full PR body and two-file diff including the cache-disabled negative control. No local live replay. Retrieval 2026-11-28. epyc-llama C22 tools/server/server-context.cpp::select_slot
     and cache_idle_slots handling; kv-cache-program KVU-16; prior idle-save stall intake-2809
   verification: dive-verified
-  handoffs_updated: []
-  handoffs_created: []
   read_depth: PARTIAL
   claim_anchors:
   - claim_index: 0
@@ -445933,6 +445990,13 @@
   dive_corrections: 2026-11-28. A pressure save can itself evict the restore candidate. Retries are conditional on a better candidate and releasable
     idle slot. The two useful baselines differ materially. W66 used split slots and no RAM prompt cache; its preservation savings cannot be credited
     to this change. CPU RAM-copy stalls, RAM cap and GPU upload/overlap are separate costs.
+  integration_disposition: integrated
+  handoffs_updated:
+  - handoffs/active/kv-cache-program.md
+  handoffs_created: []
+  disposition_evidence:
+  - Replay recorded return-turn timelines under identical unified KV and RAM limits, distinguishing save-before-purge, candidate replacement and bounded
+    restore retry.
 - id: intake-3045
   arxiv_id: null
   url: https://github.com/ggml-org/llama.cpp/pull/28898
@@ -445966,8 +446030,6 @@
   notes: Pinned ggml.c and selected relevant PR hunks; not all changed files reviewed. Retrieval 2026-11-28. llama.cpp b1e1864cb ggml/src/ggml.c, src/llama-graph.cpp;
     root FOLD-CENSUS-1; b12818 ggml_mul_mat and ggml_mul_mat_id
   verification: dive-verified
-  handoffs_updated: []
-  handoffs_created: []
   expanded_from: intake-3036
   read_depth: PARTIAL
   claim_anchors:
@@ -446026,6 +446088,12 @@
     note: Indexed weights admit three explicitly checked scale layouts.
   dive_corrections: 2026-11-28. This is implementation evidence for the b12818 release, not another performance result. Confirm converter→loader→graph→backend
     uses the same scale axis and unsupported paths reject. Positive and negative CPU reference outputs are essential before any mixed-precision port.
+  integration_disposition: integrated
+  handoffs_updated:
+  - handoffs/active/kernel-champion-and-promotion.md
+  handoffs_created: []
+  disposition_evidence:
+  - Build a pinned rebase fixture manifest for scalar, channel, expert and channel-by-expert scales with positive and negative CPU reference outputs.
 - id: intake-3046
   arxiv_id: null
   url: https://github.com/IST-DASLab/GSQ-RCO-eval
@@ -446059,8 +446127,6 @@
   notes: Entire pinned 164-line README and tree listing; no raw model outputs or independent replication. Retrieval 2026-11-28. INK2-MEAS-2, INK2-INKBLOT-ART/PAIR/SLOTS,
     INK2-MI210-PLACE-1 in model-evaluation-queue.md
   verification: dive-verified
-  handoffs_updated: []
-  handoffs_created: []
   expanded_from: intake-3038
   read_depth: PARTIAL
   claim_anchors:
@@ -446119,6 +446185,13 @@
     note: The selected LCB tag restricts the suite to problems added in version 6.
   dive_corrections: 2026-11-28. Commands and sample counts constrain the comparison. Exact package versions, seeds and per-item outputs are absent. Probabilistic
     DSpark acceptance, greedy identity and native GGUF quality are different endpoints.
+  integration_disposition: integrated
+  handoffs_updated:
+  - handoffs/active/model-evaluation-queue.md
+  handoffs_created: []
+  disposition_evidence:
+  - Freeze the four allocation manifests, model and converter revisions, map tensor bytes and operator paths on CPU and HIP, and specify a separately matched
+    Base reference before any weights or compute are booked.
 - id: intake-3047
   arxiv_id: null
   url: https://github.com/tile-ai/tilelang/pull/3959
@@ -446152,8 +446225,6 @@
   notes: 'PR body, reduce.cc guard and 61-line correctness/codegen test; no MI210 build. Retrieval 2026-11-28. AKX-ALL-28 v0.1.15 compile record and
     TileLang #3959 reduce.cc'
   verification: dive-verified
-  handoffs_updated: []
-  handoffs_created: []
   expanded_from: intake-3040
   read_depth: PARTIAL
   claim_anchors:
@@ -446212,6 +446283,13 @@
     note: The generated K step used 2 barriers instead of 4.
   dive_corrections: 2026-11-28. No throughput measurement and no stock v0.1.16 qualification on the local ROCm 6.2.0 installation. A HIP comparison may
     already reduce entirely in wave registers. Validate both one-wave and multi-wave cases.
+  integration_disposition: integrated
+  handoffs_updated:
+  - handoffs/active/autokernel-akx-program.md
+  handoffs_created: []
+  disposition_evidence:
+  - Compare retained MI210 TileLang build failures and archived reduction code with the tagged single-wave workspace predicate, recording exact compatibility
+    requirements before any native trial.
 - id: intake-3048
   arxiv_id: null
   url: https://github.com/tile-ai/tilelang/pull/3109
@@ -446245,8 +446323,6 @@
   notes: 'Pinned compiler config, codegen and relevant transform/alias and nesting tests; no compiled local prototype. Retrieval 2026-11-28. TileLang
     #3109 materialize_cpu_parallel_grid and C/LLVM lowerers; AKX CPU path'
   verification: dive-verified
-  handoffs_updated: []
-  handoffs_created: []
   expanded_from: intake-3040
   read_depth: PARTIAL
   claim_anchors:
@@ -446306,6 +446382,12 @@
   dive_corrections: 2026-11-28. No Zen 5 timing is supplied. Control -O2, threads, NPS4 locality, dependencies and small trip counts. A CPU grid pragma
     has no direct MI210 effect. The default minimum trip count is zero; size alone serializes a nonempty eligible grid only with an explicit positive
     threshold.
+  integration_disposition: monitor
+  handoffs_updated: []
+  handoffs_created: []
+  disposition_evidence:
+  - When a CPU tile with provably independent outputs and material incumbent time appears, compare identical serial and grid-parallel builds under matched
+    optimization and NPS4 placement.
 - id: intake-3049
   arxiv_id: '2602.22603'
   url: https://arxiv.org/abs/2602.22603v2
@@ -446344,8 +446426,6 @@
     src/graph/compaction.py::_maybe_compact_context; existing NOOA record and pinned EventManager.collapse W66 prefix evidence and C22 prompt restore;
     SGLang Qwen3.6-27B approximate suffix experiment
   verification: dive-verified
-  handoffs_updated: []
-  handoffs_created: []
   expanded_from: intake-3041
   read_depth: PARTIAL
   claim_anchors:
@@ -446404,6 +446484,15 @@
     note: Eviction is restricted to tool responses.
   dive_corrections: 2026-11-28. This is an alternative context-maintenance design. It supplies no correctness warrant for reusing arbitrary suffix K/V
     after an edit, and its H100 concurrency sweep cannot establish local single-request latency.
+  integration_disposition: integrated
+  handoffs_updated:
+  - handoffs/active/context-and-token-economy.md
+  handoffs_created: []
+  disposition_evidence:
+  - Replay range collapse and tagged original-event retrieval against the incumbent compactor on frozen tool-use histories, measuring evidence recovery,
+    task correctness and total tokens.
+  - When observed edits leave a material reusable suffix, compare full recompute, exact prefix-only reuse and approximate selective suffix repair before
+    proposing local activation.
 - id: intake-3050
   arxiv_id: '2610.05833'
   url: https://arxiv.org/abs/2610.05833v1
@@ -446443,8 +446532,6 @@
   notes: Version 1, methods, rolling workload, §4.2 and §6 reset control; no execution. Retrieval 2026-11-28. W66 prefix evidence and C22 prompt restore;
     SGLang Qwen3.6-27B approximate suffix experiment
   verification: dive-verified
-  handoffs_updated: []
-  handoffs_created: []
   expanded_from: intake-3041
   read_depth: PARTIAL
   claim_anchors:
@@ -446503,6 +446590,12 @@
     note: The cache-reset comparison did not distinguish the two repair methods at statistical significance.
   dive_corrections: 2026-11-28. Positive accuracy on a single chronological stream does not establish history independence. This qualifies approximate
     suffix reuse, not exact KV reuse of an unchanged causal prefix. No local W66 impact established.
+  integration_disposition: monitor
+  handoffs_updated: []
+  handoffs_created: []
+  disposition_evidence:
+  - When observed edits leave a material reusable suffix, compare full recompute, exact prefix-only reuse and approximate selective suffix repair before
+    proposing local activation.
 - id: intake-3051
   arxiv_id: null
   url: https://kaitchup.substack.com/p/inkling-2-mini-in-8-gb-and-hy4-flash
@@ -446536,8 +446629,6 @@
   notes: Public original article at the November 28 snapshot; raw private logits and per-sample artifacts were not inspected. Retrieval 2026-11-28. INK2-MEAS-2,
     INK2-INKBLOT-ART/PAIR/SLOTS, INK2-MI210-PLACE-1 in model-evaluation-queue.md
   verification: dive-verified
-  handoffs_updated: []
-  handoffs_created: []
   expanded_from: intake-3038
   read_depth: PARTIAL
   claim_anchors:
@@ -446596,3 +446687,10 @@
     note: Six evaluated checkpoints were the evaluator’s own.
   dive_corrections: 2026-11-28. An external evaluator also supplied six competing artifacts. This is an independent comparison to the model-card authors,
     not neutral task replication or a measurement of the highest-bit IQ3_S variant. Corpus dependence and artifact versions matter.
+  integration_disposition: integrated
+  handoffs_updated:
+  - handoffs/active/model-evaluation-queue.md
+  handoffs_created: []
+  disposition_evidence:
+  - Freeze the four allocation manifests, model and converter revisions, map tensor bytes and operator paths on CPU and HIP, and specify a separately matched
+    Base reference before any weights or compute are booked.

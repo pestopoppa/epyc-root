@@ -380,6 +380,10 @@ can be completed.
 - [ ] **IQ4-PERM-PLACEMENT** [non-inference] Compare emitted permutes, register pressure, waits and MFMA issue for observed IQ4_XS/NL hot shapes; inventory MMQ separately from MMVQ. Require exact nibble/scale/sign reconstruction and an attributable decode bottleneck before moving decode or extending the design to EXL3.
       · done when: Freeze the full nibble, sign and scale oracle and retained kernel traces; compare existing permute helper with alternative decode-to-issue placement at equal layout. On wave64 price VGPR occupancy, 64 KB LDS per CU, memory stalls, MFMA issue and spills. Reject a numerical mismatch; require improvement on later actual shapes before a served trial. CPU analogue is lane-local byte shuffles plus widened signed dot, measured separately.
       · gate: none        · inputs: `research/deep-dives/intake-nov27-kernel-systems/stage3-plan.md` `research/deep-dives/intake-nov27-kernel-systems/intake-3007.md` `research/deep-dives/intake-nov27-kernel-systems/intake-3021.md`
+- [ ] **IQ23-SWAR-COVERAGE** [non-inference] Classify live IQ2/IQ3 MMVQ and MMQ shapes and exhaustively compare the candidate byte-negation against their current signed decode before choosing a kernel variant.
+      · done when: IQ23-SWAR-COVERAGE.json contains the pinned incumbent, inputs, per-item outcomes, missing cases and disposition under the acceptance conditions above.
+      · gate: none
+      · inputs: research/deep-dives/intake-nov28-gdn-serving/intake-3034.md
 
 ### iqk IQ-quant Enablement — shipped in v8, residual research active
 

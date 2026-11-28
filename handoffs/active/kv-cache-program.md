@@ -1958,6 +1958,8 @@ Operator-approved 2026-10-31 (plan revision 2, `research/intake-stage3-plan-2026
       · done when: KPF-STATE-COPY-CENSUS.json contains slot, dtype, source, destination, bytes, barrier, phase. Every state-sized copy in the pinned paths has one owner or an explicit unresolved alias.
       · gate: none        · inputs: `handoffs/active/kv-cache-program.md`
 
+**November 28 research intake monitor M12.** When observed edits leave a material reusable suffix, compare full recompute, exact prefix-only reuse and approximate selective suffix repair before proposing local activation. Freeze reversed request order and edit location, stale dependent facts, suffix lengths, matched backend, and cold-cache controls. Save per-token divergence, task acceptance, TTFT, joint wall and recomputed tokens on held-out histories. Count invalid/missing/aborted outputs. Advance only with an authorized fidelity margin and attributable wall savings. [Approved research plan](../../research/deep-dives/intake-nov28-gdn-serving/stage3-plan.md)
+
 ## Track: heterogeneous-slot-fabric-residency
 <!-- gate: none -->
 
@@ -2921,6 +2923,10 @@ HSF PROFILE-6 R13 original whole-host run ended 06:06:06Z rc75 during A2 profile
 - [ ] **KV-NONDET-FIRST-DIFF** [non-inference] Add fixed-width repeat and cross-width first-divergence comparisons to the long-context determinism diagnosis using retained inputs and dispatch receipts.
       · done when: KV-NONDET-FIRST-DIFF.json contains prompt_sha, repeat_pair, width_pair, first_different_op, reduction_route. Each replay distinguishes within-width variation from width-dependent differences or records missing inputs.
       · gate: none        · inputs: `handoffs/active/kv-cache-program.md`
+- [ ] **KPF-PRESSURE-RESTORE-REPLAY** [non-inference] Replay recorded return-turn timelines under identical unified KV and RAM limits, distinguishing save-before-purge, candidate replacement and bounded restore retry.
+      · done when: KPF-PRESSURE-RESTORE-REPLAY.json contains the pinned incumbent, inputs, per-item outcomes, missing cases and disposition under the acceptance conditions above.
+      · gate: none
+      · inputs: research/deep-dives/intake-nov28-gdn-serving/intake-3044.md
 
 ### Unified KV (`--kv-unified`) stack rollout and shared-pool serving
 

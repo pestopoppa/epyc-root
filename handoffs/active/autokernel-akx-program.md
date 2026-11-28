@@ -38,6 +38,10 @@
       · stop: stop-on-answer when both arms (B512, B1024) have valid units at IAT 25 s and 8 s and the row files SCREENED_OK / SCREENED_RISK; stop-on-futility at the first B1024 cell if B1024 max stall > 1.5x B512's or B1024 peak VRAM > 58 GiB, or on B512 not launchable / fill timeout, or > 2 invalid units; gate-class = futility-only
       · gate: SERVED-27B-UB-DEEPCTX-1
       · owner: autokernel
+- [ ] **AKX-DONOR-REOPEN** [non-inference] Replay archived donor and parent identities after workspace removal and bind reconstructed patch bytes to the existing verifier and promotion receipts.
+      · done when: AKX-DONOR-REOPEN.json contains the pinned incumbent, inputs, per-item outcomes, missing cases and disposition under the acceptance conditions above.
+      · gate: none
+      · inputs: research/deep-dives/intake-nov28-gdn-serving/intake-3039.md
 
 ### AutoKernel Cross-Workload Keep Gate — census, blast-radius screen, multi-workload non-regression
 
@@ -844,6 +848,8 @@ The armed packet uses separate scratch files. Its source manifest remains SHA-25
 
 - Monitor (intake-kspec-20261120, operator-approved): RSIBench-Infra (intake-2723, PDF-only, stage1-unverified) — re-dive when an arXiv HTML rendering allows machine anchors, then re-assess its evaluation protocol against our keep-gate custody. SOLAR (intake-2742#record) — add an MI210 profile or a graph tool only if a non-GGUF kernel needs einsum counting or the bounded score column changes a keep decision.
 
+**November 28 research intake monitor M8.** When phase-labeled cost, verifier and fallback receipts exist for multiple worker tiers, replay a fixed routing map on a later batch at equal verification quality. Track all attempted steps, one fallback, model/turn cost and verified completions. Keep single-GPU fusion search separate from the eight-device example. No routing change until the replay demonstrates lower total cost at equal accepted outcomes. [Approved research plan](../../research/deep-dives/intake-nov28-gdn-serving/stage3-plan.md)
+
 ## Track: autokernel-all-devices-all-dimensions
 <!-- gate: INF-06#autokernel-unified-surface-program, INF-82#autokernel-cross-workload-keep-gate, INF-77, INF-50#dflash2-block-drafter-experimental-build, RTG-58#kv-unified-stack-rollout, RTG-58#kv-prefix-fork-and-paged-attention -->
 
@@ -879,6 +885,10 @@ The armed packet uses separate scratch files. Its source manifest remains SHA-25
       · stop rule: question = can any lossless scheme decode Q8_0 weights faster than DRAM delivers them on a Zen 5 core? expected effect: the census net saving (up to about 7% on the best tensors) against the decode cost; checkpoints after rounds 3 and 6; stop-on-answer at a passing scheme after round 6 or every scheme below 0.5x the bandwidth share after round 3; stop-on-futility if the census verdict was close
       · published 2026-11-21: row `ak-wstream-decode-ubench-cpu-20261121` (q0, 24t DRAM share, 1-core decode, est 900 s), smoke PASS (PASS.json). Harness epyc-inference-research `scripts/kernel_rnd/wstream/wstream_ubench.c` (c1fe953f9), binary sha 1f0a019e... pinned in SOURCE.sha256. Pre-registered rule: need = 1.25 x share / ratio; PASS iff lossless AND 1-core decoded GB/s >= need AND fused 1/(1/dec+1/dot) >= need. Build-pocket calibration (cpu 72, 256 MiB, not the row's verdict): static 0.18-0.20, split ~1.0, tANS ~0.77, lanes32 ~0.87-0.92 GB/s against a per-core share of ~4.8 GB/s (460/96), so FAIL_BELOW_HALF at round 3 is the likely outcome; codes-only savings in the harness 3.2-3.9% (scales not coded). [no-belief: row published, verdict pending]
       · amended 2026-11-21 before first grant (in place, SOURCE.sha256 regenerated, re-smoked): fifth arm `scales_only` = raw int8 codes + 32-lane-Huffman 8-bit scale index into a per-tensor fp16 table. Build-pocket calibration: 12.2 GB/s decoded per core (0.21 TSC cyc/B), fused with the dot ~9.5 GB/s against a need of ~6.2, so it should pass the rate gate where every per-code scheme fails by ~5x. Scales-only census (same weighting, per-row 32-bit offset included, 2.1% coder overhead): entropy-coded scales net 27B 3.05% | drafter 3.00% | A3B 2.69% (ideal 3.17/3.20/2.98%); delta/zigzag against the previous block is WORSE (8.5-8.8 bits vs 7.3-7.7: neighbouring scales are uncorrelated); static best-k Rice 1.5-1.8%; fixed 8-bit per-tensor codebook + 16-bit escapes 2.85/2.76/2.48% (255-entry coverage 97.5-99.5%). So scales-only clears 3% only on the dense models, by <= 0.05 pp, and on CPU a ~3% ceiling is below the 4.15% W5 floor, which makes it a GPU-lane lever. Data: `/mnt/raid0/llm/tmp/wstream-census-20261121/sc_{q27b,a3b,drafter}.json`. [belief: cc]
+- [ ] **AKX-WAVE64-REDUCE-CODEGEN** [non-inference] Compare retained MI210 TileLang build failures and archived reduction code with the tagged single-wave workspace predicate, recording exact compatibility requirements before any native trial.
+      · done when: AKX-WAVE64-REDUCE-CODEGEN.json contains the pinned incumbent, inputs, per-item outcomes, missing cases and disposition under the acceptance conditions above.
+      · gate: none
+      · inputs: research/deep-dives/intake-nov28-gdn-serving/intake-3040.md
 
 ### AutoKernel on every device and every dimension: long-context surfaces, attention routes, GPU serving, profilers as planner inputs
 
@@ -1888,3 +1898,4 @@ Full original texts: `b3bd883d3` rocm-kernel-authoring.md (RVP-CTR-1 :1730, C5-I
 
 - Monitor (ak-intake-20261121, operator-approved): lossless weight-stream decode kernel (intake-2756#record) — when WSTREAM-DECODE-UBENCH-CPU passes, build the passing scheme into an experimental CPU Q8_0 decode path and run one e2e decode row on the CPU lane (bit-identical output, tok/s vs the CPU W5 floor); when WSTREAM-DECODE-BUDGET-GPU passes, build a gfx90a GEMV variant and run one e2e row on the GPU lane (bit-identical output, tok/s vs the 0.84% floor).
 
+**November 28 research intake monitor M10.** When a CPU tile with provably independent outputs and material incumbent time appears, compare identical serial and grid-parallel builds under matched optimization and NPS4 placement. Use actual C/LLVM backend, thread cap, OMP placement, grid trip threshold, negative alias case, one-thread baseline and held-out tail sizes. Price OpenMP runtime and nested parallelism. No extrapolation to bandwidth-bound decode. [Approved research plan](../../research/deep-dives/intake-nov28-gdn-serving/stage3-plan.md)

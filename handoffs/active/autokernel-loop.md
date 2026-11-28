@@ -5345,6 +5345,14 @@ PARKED 2026-11-22: tree verify on MI210 loses at every tested config (T12 0.92�
       · gate: none        · inputs: `research/deep-dives/intake-nov27-kernel-systems/stage3-plan.md` `research/deep-dives/intake-nov27-kernel-systems/intake-3010.md`
 
 MI210 census complete. Dense 27B emitted no F32 weight matmul across 74 and 82 verify forwards in two request windows. A3B C21 already reused weights on its narrow F32 MMVF route. The wide frozen-v10 router hotspot has a served-tested chunked comparator. [Census and replay](../../research/deep-dives/mi210-matmul-census-20261127/README.md) The cross-device brief retains its EPYC blocked-GEMV versus NUMA-local GEMM comparison. [belief: cc]
+- [ ] **GDN-VEC4-ROUTE-AUDIT** [non-inference] Join retained DF2 verify and decode dispatches to the C22 GDN code objects and bound the time in eligible scalar loads before considering a remap.
+      · done when: GDN-VEC4-ROUTE-AUDIT.json contains the pinned incumbent, inputs, per-item outcomes, missing cases and disposition under the acceptance conditions above.
+      · gate: none
+      · inputs: research/deep-dives/intake-nov28-gdn-serving/intake-3033.md
+- [ ] **SHORT-REDUCE-DISPATCH** [non-inference] Count SOFT_MAX and SUM_ROWS ncols≤8 in retained served GPU traces, with shape, dispatch entry, summed kernel time and a full-request upper bound.
+      · done when: SHORT-REDUCE-DISPATCH.json contains the pinned incumbent, inputs, per-item outcomes, missing cases and disposition under the acceptance conditions above.
+      · gate: none
+      · inputs: research/deep-dives/intake-nov28-gdn-serving/intake-3037.md
 
 
 
@@ -5583,6 +5591,8 @@ MI210 census complete. Dense 27B emitted no F32 weight matmul across 74 and 82 v
 **Research intake monitor (M9, 2026-11-27).** Golden greedy prompts exercise too few shapes for kernel promotion. Wall time, turns and cost are author-reported and provide planning context. Retain exact-token checks across thread counts as an additional witness when a generated CPU candidate reaches operator, numerical and served gates. Apply only at the existing AutoKernel candidate gate. Record full build/recipe and aggregate agent cost separately from runtime; exact greedy fixtures supplement backend, KLD and served-baseline checks. [Approved plan](../../research/deep-dives/intake-nov27-kernel-systems/stage3-plan.md)
 
 **Research intake monitor (M10, 2026-11-27).** Existing GDN fusion and KDA exponential work measure recurrence or state movement; substituting a trained mixer changes the model. When a qualified checkpoint contains sliding-window q/k/v mixing, trace window KV/cache traffic separately from recurrence on both backends and compare matched quality/latency. Checkpoint-and-architecture trigger only. Keep causal window width and pre-mix keys explicit. Compare quality at equal training budget before any inference-cost conclusion. GPU wave/LDS tiling and CPU memory traffic belong to the resulting graph. [Approved plan](../../research/deep-dives/intake-nov27-kernel-systems/stage3-plan.md)
+
+**November 28 research intake monitor M14.** On a compatible trained checkpoint or an observed state-growth failure, record state norm and logits by context length, precision and reset/replay mode before selecting fused or chunkwise kernels. Use the same weights and token stream, normalize state and output comparisons, and distinguish recurrent, hybrid and compute precision. CPU and GPU can both run a diagnostic reference; published RULER numbers do not select a local kernel. [Approved research plan](../../research/deep-dives/intake-nov28-gdn-serving/stage3-plan.md)
 
 ## Track: agent-collab-rnd-harness
 <!-- gate: none -->
