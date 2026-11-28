@@ -1,0 +1,56 @@
+{
+  "cpu_diagnostic_a_a": [
+    {
+      "id": "p1",
+      "input_sha256": "99df6d4f62c3e2f8756c3272ffbbc0b6f5537a6ff4750ede32958e51b6a1523e",
+      "off_fwd_output_parity": true,
+      "off_off2_absolute_decode_time_delta_pct": 0.7885249891447899,
+      "off_off2_output_parity": true,
+      "window": "calibration"
+    },
+    {
+      "id": "p2",
+      "input_sha256": "111e294a5dd9067181b89f0c5b129819291c2eef31b7921dffe9c8bdb275ace2",
+      "off_fwd_output_parity": true,
+      "off_off2_absolute_decode_time_delta_pct": 1.8664293975107493,
+      "off_off2_output_parity": true,
+      "window": "calibration"
+    },
+    {
+      "id": "p3",
+      "input_sha256": "7aaaecdc6448090179aa31530a65a8bd2952526853425b521de8dc325f69679c",
+      "off_fwd_output_parity": true,
+      "off_off2_absolute_decode_time_delta_pct": 0.5262578527620576,
+      "off_off2_output_parity": true,
+      "window": "calibration"
+    },
+    {
+      "id": "p4",
+      "input_sha256": "cb939f79914a055edcfd24949c84afa682aeb3bb55cdeb9946e2f5425940d3d9",
+      "off_fwd_output_parity": true,
+      "off_off2_absolute_decode_time_delta_pct": 1.983194825995649,
+      "off_off2_output_parity": true,
+      "window": "holdout"
+    },
+    {
+      "id": "p5",
+      "input_sha256": "0a0383d10880baa2486ed94961e6c61a5ebddcbf3c283393f1b0de2b41d00686",
+      "off_fwd_output_parity": true,
+      "off_off2_absolute_decode_time_delta_pct": 1.9190289069891175,
+      "off_off2_output_parity": true,
+      "window": "holdout"
+    },
+    {
+      "id": "p6",
+      "input_sha256": "ff72376cbc2ad22891a79f5dabb83bad896a0225d5d4d91fab69baf2e4d82ac0",
+      "off_fwd_output_parity": true,
+      "off_off2_absolute_decode_time_delta_pct": 1.6864785735427046,
+      "off_off2_output_parity": true,
+      "window": "holdout"
+    }
+  ],
+  "off_vs_forwarding_token_hash_matches": 6,
+  "off_vs_off2_token_hash_matches": 6,
+  "request_max_absolute_decode_delta_pct": 1.983194825995649,
+  "request_median_absolute_decode_delta_pct": 1.776453985526727
+}

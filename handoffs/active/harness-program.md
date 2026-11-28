@@ -440,6 +440,10 @@ The typed-decision plane measured 11.98x (native id-only) at 15/16 agreement on 
 2026-10-07 MAIN accepts the fixed-verdict descriptive-summary source and its prospective conformance companion after original4/4, full source/API custody review and normal APP publication; [scope](../../artifacts/ni08/hs19d-p0-summary-source-20261007/README.md). Broader P0/template and unknown native fields remain separate; counts ungraded, no historical or global-corpus warrant.
 
 2026-10-07 MAIN accepts HS4-P6-SOURCE after exact source publication and original11/11, complete source/API custody and unchanged shared grade; [bounded acceptance](../../artifacts/ni08/hs4-p6-exploration-source-20261007/README.md). Parent catalog-growth acceptance and actor deployment remain open. ✅ 2026-10-07
+- [ ] **HR-COMPACTION-AUTHORITY** [non-inference] Trace trusted user turns from ingress to approval after compaction and resume, then exercise inert fixtures for exact content, order, provenance and completeness.
+      · done when: HR-COMPACTION-AUTHORITY.json contains the pinned incumbent, inputs, per-item outcomes, missing cases and disposition under the acceptance conditions above.
+      · gate: none
+      · inputs: research/deep-dives/intake-nov28-gdn-serving/intake-3042.md
 
 ## Track: repl-turn-efficiency
 <!-- gate: none -->
@@ -4059,3 +4063,6 @@ These are inference-gated. Materialise a task only when the stated condition fir
       · gate: none
 
 The normal local dispatcher now runs the stock full-tools worker, checks a candidate in an independent private container, and can resume one same-session correction. The completed controls and operator entry point are in [the Taskflow dispatcher guide](../../docs/design/taskflow-dispatcher.md#local-dispatch-through-stock-opencode). The remaining deliverable is the optional paid diagnostic packet with scoped disclosure and accounting.
+- [x] **HS-LOCAL-CANARY-DISPATCH** [non-inference] Deliver the private full-tools Taskflow worker and code-driven monitoring, acceptance and bounded same-session correction. ✅ 2026-11-28 [no-belief: build/landing] LOCAL_DISPATCH_VERIFIED at 450711f75: 279 Taskflow tests passed, including private same-session repair, repeat rejection and timeout controls.
+      · done when: verdict: LOCAL_DISPATCH_VERIFIED
+      · gate: none

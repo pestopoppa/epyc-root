@@ -1,0 +1,270 @@
+{
+  "copy_ownership": [
+    {
+      "barrier": "CPU next graph barrier or serial HIP queue; eligible only when direct cache view would preserve ownership and shape",
+      "bytes": "observed per model and n_seqs in attached ledgers",
+      "destination": "conv_states-<layer> temporary",
+      "dtype": "f32",
+      "op": "main R GET_ROWS",
+      "owner": "C22 build_rs and delta-net conv reader",
+      "phase": "prefill/decode/verify",
+      "slot": "requested head .. head+n_seqs-1",
+      "source": "cache_r_l<layer>[state_copy_main]",
+      "source_line": "src/llama-graph.cpp:4168; src/models/delta-net-base.cpp:480"
+    },
+    {
+      "barrier": "CPU next graph barrier or serial HIP queue before GDN; independent materialization protects readers from snapshot writes",
+      "bytes": "observed per model and n_seqs in attached ledgers",
+      "destination": "type-preserving temporary / state_predelta view",
+      "dtype": "f32, optional bf16 excluded",
+      "op": "main S GET_ROWS",
+      "owner": "C22 Qwen35/Qwen35MoE custom getter",
+      "phase": "prefill/decode/verify",
+      "slot": "requested head .. head+n_seqs-1",
+      "source": "cache_s_l<layer>[state_copy_main]",
+      "source_line": "src/models/qwen35.cpp:399; src/models/qwen35moe.cpp:422; ggml/src/ggml.c:4110"
+    },
+    {
+      "barrier": "materialize before scatter and active readers",
+      "bytes": "two transfers of rows times row stride when nonempty",
+      "destination": "extra cache slot interval via scratch",
+      "dtype": "ggml_get_rows output f32",
+      "op": "extra-state gather then copy",
+      "owner": "C22 build_rs; observed zero-size slots in admitted CPU panels",
+      "phase": "layout migration and slot ownership preservation",
+      "slot": "head+n_seqs .. head+n_rs-1",
+      "source": "cache R/S rows at state_copy_extra",
+      "source_line": "src/llama-graph.cpp:4174"
+    },
+    {
+      "barrier": "expanded before main/extra GET_ROWS",
+      "bytes": "row length iff nonempty; actual full reserves outside scored units",
+      "destination": "same row",
+      "dtype": "f32, optional BF16 cast roundtrip",
+      "op": "recurrent zero/clear",
+      "owner": "llama_memory_recurrent and build_rs",
+      "phase": "first prefill/reset/reserve",
+      "slot": "rs_z or full reserve view row",
+      "source": "cache row",
+      "source_line": "src/llama-graph.cpp:4156; src/llama-memory-recurrent.cpp:790"
+    },
+    {
+      "barrier": "after materialized R read, kernel may coalesce fused tree writes",
+      "bytes": "number of produced history rows times R row size",
+      "destination": "cache_r_l<layer>",
+      "dtype": "f32",
+      "op": "R history commit / snapshot scatter",
+      "owner": "delta-net conv builder and backend convolution",
+      "phase": "prefill/decode/verify write",
+      "slot": "head on plane0 or per-token rollback planes",
+      "source": "conv_input tail or tree windows",
+      "source_line": "src/models/delta-net-base.cpp:486, 517, 539"
+    },
+    {
+      "barrier": "incumbent gather separates input from write; possible overlap under broader view design",
+      "bytes": "number of written rows times S row size; skipped as separate output copy when fused",
+      "destination": "cache_s_l<layer>",
+      "dtype": "f32",
+      "op": "S final state / rollback snapshot scatter",
+      "owner": "delta-net GDN builder and backend snapshot writer",
+      "phase": "prefill/decode/verify write",
+      "slot": "head and newest-written rollback planes",
+      "source": "GDN output new state or snapshot tail",
+      "source_line": "src/models/delta-net-base.cpp:789, 840; ggml/src/ggml-cuda/ggml-cuda.cu:3058"
+    },
+    {
+      "barrier": "construct replay/consume pending before consistent write; no replay-enabled measured cell",
+      "bytes": null,
+      "destination": "conv history scratch, pending GDN feeds, cache update",
+      "dtype": "f32 pending K/V/G/B; R cache f32 in tested shapes",
+      "op": "packed replay gather and held input writes",
+      "owner": "C22 replay builder",
+      "phase": "replay/commit",
+      "slot": "head and replay retained token window",
+      "source": "cache packed history, spk/spv/spgb",
+      "source_line": "src/models/delta-net-base.cpp:610, 673, 714, 723"
+    },
+    {
+      "barrier": "memory state I/O protocol; outside this direct-view measurement",
+      "bytes": null,
+      "destination": "checkpoint image or restored R/S cells",
+      "dtype": "preserve serialized cache dtype",
+      "op": "restore and checkpoint I/O",
+      "owner": "KPF-RESTORE-RECOVERY and recurrent state reader/writer",
+      "phase": "checkpoint/restore",
+      "slot": "requested sequence, metadata destination",
+      "source": "recurrent buffer or checkpoint image",
+      "source_line": "src/llama-memory-recurrent.cpp:980, 1032, 1143, 1254"
+    },
+    {
+      "barrier": "consume the rollback selector once for graph input, then normal gather",
+      "bytes": 65863680,
+      "destination": "owned main R/S temporary",
+      "dtype": "f32",
+      "op": "nonidentity staged snapshot gather",
+      "owner": "C22 memory context s_copy and build_rs",
+      "phase": "observed CPU verify rollback from plane4",
+      "slot": "logical head with separately resolved physical plane",
+      "source": "state_copy_main computed as idx * mem.size + src0",
+      "source_line": "src/llama-memory-recurrent.cpp:1511; src/llama-graph.cpp:383"
+    }
+  ],
+  "decision": "retain tested C22 paths and stop this direct-view screen",
+  "inspection_commit": "b1e1864cb6e9f8a012b0be422e6c72ab477ded62",
+  "invalid_pinned_scope_attempts": [
+    {
+      "raw": {
+        "path": "/mnt/raid0/llm/tmp/kv-prefix-fork/p1-state-copy-c22-20261128/out/store.json",
+        "sha256": "04474d8ad6a00b53ae2590bf208f90a8c942111f8c187d15d851cb97980c25b5"
+      },
+      "reason": "inherited host-wide affinity",
+      "row": "p1-c22-state-copy-cpu-20261128"
+    },
+    {
+      "raw": {
+        "path": "/mnt/raid0/llm/tmp/kv-prefix-fork/p1-state-copy-c22-20261128/barrier/out/store.json",
+        "sha256": "588e97b00a93f15ddb7a505a1ebed638cbc13bbfd91d3147be7734ccce7c6e74"
+      },
+      "reason": "inherited host-wide affinity",
+      "row": "p1-c22-state-copy-cpu-barrier-20261128"
+    }
+  ],
+  "native_cpu": {
+    "build_identity_runtime": {
+      "path": "/mnt/raid0/llm/tmp/kv-prefix-fork/p1-state-copy-c22-20261128/pinned/out/store.json",
+      "sha256": "c6ee56cf1fa5e5bea63b3171ed32d45fbfe75ce525b71ebd867ee3827d4bb27f"
+    },
+    "claim": "48-71",
+    "direct_run_receipt": {
+      "path": "/mnt/raid0/llm/tmp/compute-flags/dryrun/p1-c22-state-copy-cpu-pinned-20261128/direct.out",
+      "sha256": "fc65d296f99a52d58733ba3858ca402540a490bcf0d2b41c830d8166a23b8242"
+    },
+    "draft_forwards_without_state_gathers": 124,
+    "end_receipt": {
+      "path": "/mnt/raid0/llm/tmp/compute-flags/grants/p1-c22-state-copy-cpu-pinned-20261128.ended",
+      "sha256": "f3856a967881255c09a45fb619f89f8953130146b015d356feb35beda74fbf40"
+    },
+    "requests": 18,
+    "source_seal": {
+      "path": "/mnt/raid0/llm/tmp/kv-prefix-fork/p1-state-copy-c22-20261128/pinned/SOURCE-Cpu.sha256",
+      "sha256": "c5ae51bbd3e446480640625c40192225662062dada814043655ed345aeba6868"
+    },
+    "target_forwards": 217
+  },
+  "native_cpu_27b": {
+    "claim": "48-71",
+    "class": "derived single-slot plain greedy diagnostic on EPYC 24t; no registered 27B EPYC serving recipe",
+    "direct_run_receipt": {
+      "path": "/mnt/raid0/llm/tmp/compute-flags/dryrun/p1-c22-state-copy-cpu-27b-20261128/direct.out",
+      "sha256": "7d718565fd6e6ba24cacd71036a8f7b7927f978d7c27cdcd90bc1e2c422d4af5"
+    },
+    "end_receipt": {
+      "path": "/mnt/raid0/llm/tmp/compute-flags/grants/p1-c22-state-copy-cpu-27b-20261128.ended",
+      "sha256": "b76ebe6030837d05f9e0af5b1f71429bd0c63be384e868780d77b700c42da6b7"
+    },
+    "model_store_identity_runtime": {
+      "path": "/mnt/raid0/llm/tmp/kv-prefix-fork/p1-state-copy-c22-20261128/cpu-27b/out/store.json",
+      "sha256": "5501d25eac497a2c72a74fa235cf47abe83456a1bd645fecd14f86e9fd1d2b28"
+    },
+    "requests": 18,
+    "source_seal": {
+      "path": "/mnt/raid0/llm/tmp/kv-prefix-fork/p1-state-copy-c22-20261128/cpu-27b/SOURCE-Cpu.sha256",
+      "sha256": "0cb0b52a63a2d07cc8476bcff724e5d265b20647bf12d9f2f1530576d6934de0"
+    },
+    "target_forwards": 240
+  },
+  "native_mi210": {
+    "additional_gpu_launches_by_P1": 0,
+    "native_full_graph_hash": null,
+    "physical_rs_indices": null,
+    "requests": 5,
+    "state_gather_dispatches": 8124,
+    "target_forwards": 100
+  },
+  "schema": "epyc.kpf.c22_state_copy_census.v1",
+  "source_tree": "260f90a4b83e1d113761b2302caeec32fb501333",
+  "store_commit": "ce6fcbbde1ee58f165283fbfe74910f47bb2efba",
+  "supporting_evidence": {
+    "README.md": {
+      "path": "README.md",
+      "sha256": "be59d8d70a3b0a430a4156700a393087870231eaeb1ca8271b73945f63aa0025"
+    },
+    "a3b-plain-aa.json": {
+      "path": "a3b-plain-aa.json",
+      "sha256": "2c0d6d307d87e703287a7d93142292dc915e26393cf3de35be323571def28f4b"
+    },
+    "cpu-27b-aa.json": {
+      "path": "cpu-27b-aa.json",
+      "sha256": "e4cc1af5d1d3c4dcbdbd946f93c2fdd60d1dc9dd0a6bb11aa9bdea955f25968f"
+    },
+    "cpu-27b-discovery.json": {
+      "path": "cpu-27b-discovery.json",
+      "sha256": "bc8d2266986a061d748a0fa66cbea29c6516ff546419ed75fad0e2c39ac79e4d"
+    },
+    "cpu-discovery.json": {
+      "path": "cpu-discovery.json",
+      "sha256": "3ee1b5ef8987cc6e08779144bef4288f0be691815fd51b65972c5abe8655c85d"
+    },
+    "gpu-discovery.json": {
+      "path": "gpu-discovery.json",
+      "sha256": "5c6e75c3928602cfa58d3f02c97ec48461e6a1955f3399c4466a1b95fa621b83"
+    },
+    "retained.json": {
+      "path": "retained.json",
+      "sha256": "0c40e0a2a6d649c45c682170d677240ec48150a68ce88b414e247fc41ef2d8cf"
+    }
+  },
+  "tooling": {
+    "PREDECLARATION.md": {
+      "path": "/mnt/raid0/llm/tmp/kv-prefix-fork/p1-state-copy-c22-20261128/PREDECLARATION.md",
+      "sha256": "a9f72f737cd3cc54f1283a1af2d1a4912e327d325d0773d94ae65c2435ff1bbc"
+    },
+    "add_27b.py": {
+      "path": "/mnt/raid0/llm/tmp/kv-prefix-fork/p1-state-copy-c22-20261128/add_27b.py",
+      "sha256": "8d42363f369590d4d506100dc657e848a546eef1f6c3e5ebbff3c8cfc6ec177b"
+    },
+    "aggregate_cpu.py": {
+      "path": "/mnt/raid0/llm/tmp/kv-prefix-fork/p1-state-copy-c22-20261128/aggregate_cpu.py",
+      "sha256": "0e8d3b89df36106d0c508d31ddf3ecac072bbe291849716e9fd8f4e38239ce12"
+    },
+    "aggregate_gpu.py": {
+      "path": "/mnt/raid0/llm/tmp/kv-prefix-fork/p1-state-copy-c22-20261128/aggregate_gpu.py",
+      "sha256": "db3c62d2144d8a2ba270147d9b86b987693e242db9917adaa4e1e7ae4e38ac49"
+    },
+    "cpu-27b/PREDECLARATION.md": {
+      "path": "/mnt/raid0/llm/tmp/kv-prefix-fork/p1-state-copy-c22-20261128/cpu-27b/PREDECLARATION.md",
+      "sha256": "31a905cbea8b2f0bdf53a7096924fe8dae43411883d124643b7e543169cf1c62"
+    },
+    "cpu-27b/run_cpu.py": {
+      "path": "/mnt/raid0/llm/tmp/kv-prefix-fork/p1-state-copy-c22-20261128/cpu-27b/run_cpu.py",
+      "sha256": "130efb59f0b2c26b6136949ca9b50072efe7af38547044fa793b74e45d5dbe65"
+    },
+    "pinned/inputs.json": {
+      "path": "/mnt/raid0/llm/tmp/kv-prefix-fork/p1-state-copy-c22-20261128/pinned/inputs.json",
+      "sha256": "702fe0079d2b56aa88faa6bd935e2a2ef91cda09ffa071075fb4b8c344632d63"
+    },
+    "pinned/observe.cpp": {
+      "path": "/mnt/raid0/llm/tmp/kv-prefix-fork/p1-state-copy-c22-20261128/pinned/observe.cpp",
+      "sha256": "ff311fc45e922d453d16b3e00925f89ee98442101afdad6f7e4300838cb89a9a"
+    },
+    "pinned/run_cpu.py": {
+      "path": "/mnt/raid0/llm/tmp/kv-prefix-fork/p1-state-copy-c22-20261128/pinned/run_cpu.py",
+      "sha256": "489f3942236f1acb3a60404814326cab383ec4475bffc3f307cb3a2e47b3758a"
+    },
+    "qa_27b.py": {
+      "path": "/mnt/raid0/llm/tmp/kv-prefix-fork/p1-state-copy-c22-20261128/qa_27b.py",
+      "sha256": "bcd268751fe994b17d7e31ff27d2b0df00cd8da062a2b46d0cca711385df0838"
+    },
+    "retained.py": {
+      "path": "/mnt/raid0/llm/tmp/kv-prefix-fork/p1-state-copy-c22-20261128/retained.py",
+      "sha256": "202f6042161538313c32572584e23a7738dcd73ebe0318b89e9c883121be5ce9"
+    }
+  },
+  "unmeasured": {
+    "27b_cpu_serving": "27B EPYC measured under a derived plain diagnostic; no production serving A/A for that model/backend",
+    "27b_hip_concurrent_active_width_2_to_4": "retained np4 eligibility quantified; native operation attribution uses active width 1",
+    "a3b_hip_concurrent_active_width_2_to_4": "native and retained serving configuration np4; instrumented requests use active width 1",
+    "replay_restore_correctness": "source ownership mapped; no direct-view candidate passed the headroom screen"
+  },
+  "upstream_commit": "7b74cb92d67384373e87512f4ffd2dbef756b944"
+}

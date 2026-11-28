@@ -1958,6 +1958,17 @@ Operator-approved 2026-10-31 (plan revision 2, `research/intake-stage3-plan-2026
       · done when: KPF-STATE-COPY-CENSUS.json contains slot, dtype, source, destination, bytes, barrier, phase. Every state-sized copy in the pinned paths has one owner or an explicit unresolved alias.
       · gate: none        · inputs: `handoffs/active/kv-cache-program.md`
 
+**November 28 research intake monitor M12.** When observed edits leave a material reusable suffix, compare full recompute, exact prefix-only reuse and approximate selective suffix repair before proposing local activation. Freeze reversed request order and edit location, stale dependent facts, suffix lengths, matched backend, and cold-cache controls. Save per-token divergence, task acceptance, TTFT, joint wall and recomputed tokens on held-out histories. Count invalid/missing/aborted outputs. Advance only with an authorized fidelity margin and attributable wall savings. [Approved research plan](../../research/deep-dives/intake-nov28-gdn-serving/stage3-plan.md)
+
+  - [x] **KPF-STATE-COPY-CENSUS-DISCOVERY** [inference] Measure C22 27B Q8_0 and Qwen3.6-35B-A3B recurrent input gathers on MI210 and EPYC for the parent ownership census. ✅ 2026-11-28 [belief: cc]
+        · done when: per-forward CPU/HIP receipts classify gathered and eligible bytes and observed time or attributable bounds, with separate snapshot, reset and ordinary decode bins and explicit missing/alias cases. Exact-zero eligibility is a scoped outcome, and discovery cannot qualify a speedup.
+        · gate: none        · inputs: `handoffs/active/briefs/KPF-STATE-COPY-CENSUS.md`
+        · model: 27B Q8_0 with DFlash2 where specified; Qwen3.6-35B-A3B-MTP-Q8_0 with actual signed MTP/CPU settings · build: C22 ce6fcbbde, tree-equivalent b1e1864cb; immutable CPU/HIP stores · harness: source-bound external operation observer and original request/graph receipts
+        · metric(dir): eligible gathered bytes and copy ms per forward lower; exposure count descriptive · rule: nominate a view only for measured headroom above matching local repeat variation and exact state controls; no KEEP from discovery · region: EPYC q2 CPUs48–71,144–167 or serialized MI210/q3 CPUs88–95,184–191 · est: provisional CPU1800s/GPU600s, rebook from actual readiness
+        · stop rule: complete three training and three held-out requests per admitted frame, or stop for exact-zero applicable work, missing dispatch identity, invalid instrumentation, STOP or bounded deadline. No new candidate implementation without eligible-cost and state-safety justification.
+
+  Discovery complete across 557 target forwards. Snapshot paths had zero literal upstream eligibility. Plain EPYC convolution read plus barrier was at most 0.387% of A3B and 0.121% of 27B forward time; retain C22. Broader rollback/reuse parent remains open. [Packet](../../artifacts/analysis/p1-state-copy-c22-20261128/README.md)
+
 ## Track: heterogeneous-slot-fabric-residency
 <!-- gate: none -->
 
@@ -2921,6 +2932,12 @@ HSF PROFILE-6 R13 original whole-host run ended 06:06:06Z rc75 during A2 profile
 - [ ] **KV-NONDET-FIRST-DIFF** [non-inference] Add fixed-width repeat and cross-width first-divergence comparisons to the long-context determinism diagnosis using retained inputs and dispatch receipts.
       · done when: KV-NONDET-FIRST-DIFF.json contains prompt_sha, repeat_pair, width_pair, first_different_op, reduction_route. Each replay distinguishes within-width variation from width-dependent differences or records missing inputs.
       · gate: none        · inputs: `handoffs/active/kv-cache-program.md`
+- [x] **KPF-PRESSURE-RESTORE-REPLAY** [non-inference] Replay recorded return-turn timelines under identical unified KV and RAM limits, distinguishing save-before-purge, candidate replacement and bounded restore retry. ✅ 2026-11-28 [belief: cc]
+      · done when: KPF-PRESSURE-RESTORE-REPLAY.json contains the pinned incumbent, inputs, per-item outcomes, missing cases and disposition under the acceptance conditions above.
+      · gate: none
+      · inputs: research/deep-dives/intake-nov28-gdn-serving/intake-3044.md
+
+  Discovery disposition: local exposure confirmed, C22 functional recovery only. Five historical restore failures found; one attributed request re-evaluated 28,363 tokens in 51.662 s. Two matched functional runs recover prefixes under both idle policies, with 24/24 paired return token streams equal. Exact original body/peer custody, model-matched transfer cost, draft-failure control and peer equivalence remain missing; measured toy peer gaps reached 76.5 ms. No serving/default change. [Packet and isolated prototype](../../artifacts/analysis/p15-idle-recovery-c22-20261128/REPORT.md).
 
 ### Unified KV (`--kv-unified`) stack rollout and shared-pool serving
 

@@ -1,0 +1,39 @@
+From 7935166ff5b9e7cf6c5e034c87f2548bce981e79 Mon Sep 17 00:00:00 2001
+From: pestopoppa <72076821+pestopoppa@users.noreply.github.com>
+Date: Sat, 28 Nov 2026 20:06:13 +0000
+Subject: [PATCH 2/3] server: save idle prompts before unified KV pressure
+ purges
+
+---
+ tools/server/server-context.cpp | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/tools/server/server-context.cpp b/tools/server/server-context.cpp
+index 3aba10bbe..db2dce2f0 100644
+--- a/tools/server/server-context.cpp
++++ b/tools/server/server-context.cpp
+@@ -2725,8 +2725,6 @@ private:
+     // return true if at least one slot has been cleared
+     // TODO: improve logic
+     //       - smarter decision which slot to clear (LRU or longest prompt?)
+-    //       - move slot to level 2 cache instead of removing?
+-    //       - instead of purging, try to store and resume later?
+     bool try_clear_idle_slots() {
+         bool res = false;
+ 
+@@ -2740,6 +2738,15 @@ private:
+             }
+ 
+             if (slot.prompt.n_tokens() > 0) {
++                if (prompt_cache) {
++                    const int64_t t_start = ggml_time_us();
++                    const bool saved = slot.prompt_save(*prompt_cache);
++                    if (saved) {
++                        prompt_cache->update();
++                    }
++                    SRV_TRC("idle pressure save: slot = %d, tokens = %zu, saved = %d, elapsed = %.2f ms\n",
++                            slot.id, slot.prompt.tokens.size(), saved, (ggml_time_us() - t_start) / 1000.0);
++                }
+                 SRV_WRN("purging slot %d with %zu tokens\n", slot.id, slot.prompt.tokens.size());
+ 
+                 slot.prompt_clear();

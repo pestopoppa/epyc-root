@@ -1,0 +1,3052 @@
+{
+  "app_origin_main": "fdc58a45da6ca60b71e0dff2df9fbfb6c41c8836",
+  "native": {
+    "8070": {
+      "log": {
+        "path": "/mnt/raid0/llm/epyc-orchestrator/logs/llama-server-8070.log",
+        "bytes": 4991702,
+        "sha256": "b1cc11346c819d6f09a4e99ba292abf3c4977daf1517d4036bd62335bb61d2ae",
+        "lines": 42263
+      },
+      "counts": {
+        "selection_lru": 832,
+        "requests": 3002,
+        "prefill_completed": 2921,
+        "selection_lcp": 2170,
+        "cache_evictions": 1526
+      },
+      "observed_launch_windows": [
+        {
+          "line": 8,
+          "slots": 4,
+          "slot_context": 65536,
+          "unified": false,
+          "model": "Qwen3.6-35B-A3B-MTP-Q8_0.gguf",
+          "counts": {
+            "selection_lru": 807,
+            "requests": 1181,
+            "prefill_completed": 1137,
+            "selection_lcp": 374,
+            "cache_evictions": 564
+          }
+        },
+        {
+          "line": 16546,
+          "slots": 4,
+          "slot_context": 65536,
+          "unified": false,
+          "model": "Qwen3.6-35B-A3B-MTP-Q8_0.gguf",
+          "counts": {
+            "selection_lru": 1,
+            "requests": 163,
+            "prefill_completed": 163,
+            "selection_lcp": 162,
+            "cache_evictions": 66
+          }
+        },
+        {
+          "line": 18343,
+          "slots": 4,
+          "slot_context": 65536,
+          "unified": false,
+          "model": "Qwen3.6-35B-A3B-MTP-Q8_0.gguf",
+          "counts": {
+            "selection_lru": 2,
+            "requests": 5,
+            "prefill_completed": 5,
+            "selection_lcp": 3
+          }
+        },
+        {
+          "line": 18400,
+          "slots": 4,
+          "slot_context": 65536,
+          "unified": false,
+          "model": "Qwen3.6-35B-A3B-MTP-Q8_0.gguf",
+          "counts": {
+            "selection_lru": 9,
+            "requests": 98,
+            "prefill_completed": 94,
+            "selection_lcp": 89,
+            "cache_evictions": 35
+          }
+        },
+        {
+          "line": 19564,
+          "slots": 4,
+          "slot_context": 65536,
+          "unified": false,
+          "model": "Qwen3.6-35B-A3B-MTP-Q8_0.gguf",
+          "counts": {
+            "selection_lru": 3,
+            "requests": 26,
+            "prefill_completed": 26,
+            "selection_lcp": 23
+          }
+        },
+        {
+          "line": 19802,
+          "slots": 4,
+          "slot_context": 65536,
+          "unified": false,
+          "model": "Qwen3.6-35B-A3B-MTP-Q8_0.gguf",
+          "counts": {
+            "selection_lru": 10,
+            "requests": 1529,
+            "prefill_completed": 1496,
+            "selection_lcp": 1519,
+            "cache_evictions": 861
+          }
+        },
+        {
+          "line": 42259,
+          "slots": 4,
+          "slot_context": 65536,
+          "unified": false,
+          "model": "Qwen3.6-35B-A3B-MTP-Q8_0.gguf",
+          "counts": {}
+        }
+      ],
+      "failure_events": [],
+      "purge_events": []
+    },
+    "8080": {
+      "log": {
+        "path": "/mnt/raid0/llm/epyc-orchestrator/logs/llama-server-8080.log",
+        "bytes": 3031841,
+        "sha256": "85b8b435b44bb7c4d9054689010b78e481675042c2afd36a3769b058e122eae8",
+        "lines": 25955
+      },
+      "counts": {
+        "selection_lru": 1137,
+        "requests": 1519,
+        "prefill_completed": 1513,
+        "selection_lcp": 382,
+        "cache_evictions": 828
+      },
+      "observed_launch_windows": [
+        {
+          "line": 8,
+          "slots": 1,
+          "slot_context": 262144,
+          "unified": false,
+          "model": "Qwen3.6-35B-A3B-MTP-Q8_0.gguf",
+          "counts": {
+            "selection_lru": 1115,
+            "requests": 1151,
+            "prefill_completed": 1147,
+            "selection_lcp": 36,
+            "cache_evictions": 716
+          }
+        },
+        {
+          "line": 20448,
+          "slots": 1,
+          "slot_context": 262144,
+          "unified": false,
+          "model": "Qwen3.6-35B-A3B-MTP-Q8_0.gguf",
+          "counts": {}
+        },
+        {
+          "line": 20461,
+          "slots": 1,
+          "slot_context": 262144,
+          "unified": false,
+          "model": "Qwen3.6-35B-A3B-MTP-Q8_0.gguf",
+          "counts": {}
+        },
+        {
+          "line": 20474,
+          "slots": 1,
+          "slot_context": 262144,
+          "unified": false,
+          "model": "Qwen3.6-35B-A3B-MTP-Q8_0.gguf",
+          "counts": {
+            "selection_lru": 13,
+            "requests": 192,
+            "prefill_completed": 192,
+            "selection_lcp": 179,
+            "cache_evictions": 112
+          }
+        },
+        {
+          "line": 23837,
+          "slots": 1,
+          "slot_context": 262144,
+          "unified": false,
+          "model": "Qwen3.6-35B-A3B-MTP-Q8_0.gguf",
+          "counts": {}
+        },
+        {
+          "line": 23850,
+          "slots": 1,
+          "slot_context": 262144,
+          "unified": false,
+          "model": "Qwen3.6-35B-A3B-MTP-Q8_0.gguf",
+          "counts": {
+            "selection_lru": 5,
+            "requests": 16,
+            "prefill_completed": 14,
+            "selection_lcp": 11
+          }
+        },
+        {
+          "line": 24400,
+          "slots": 1,
+          "slot_context": 262144,
+          "unified": false,
+          "model": "Qwen3.6-35B-A3B-MTP-Q8_0.gguf",
+          "counts": {}
+        },
+        {
+          "line": 24413,
+          "slots": 1,
+          "slot_context": 262144,
+          "unified": false,
+          "model": "Qwen3.6-35B-A3B-MTP-Q8_0.gguf",
+          "counts": {
+            "selection_lru": 4,
+            "requests": 160,
+            "prefill_completed": 160,
+            "selection_lcp": 156
+          }
+        },
+        {
+          "line": 25951,
+          "slots": 1,
+          "slot_context": 262144,
+          "unified": false,
+          "model": "Qwen3.6-35B-A3B-MTP-Q8_0.gguf",
+          "counts": {}
+        }
+      ],
+      "failure_events": [],
+      "purge_events": []
+    },
+    "8180": {
+      "log": {
+        "path": "/mnt/raid0/llm/epyc-orchestrator/logs/llama-server-8180.log",
+        "bytes": 2521762,
+        "sha256": "5b5389ac27867eace3b7820c631ac464256b35fd5f665590bec775429c9419c1",
+        "lines": 21607
+      },
+      "counts": {
+        "selection_lru": 850,
+        "requests": 1149,
+        "prefill_completed": 1147,
+        "selection_lcp": 299,
+        "cache_evictions": 608
+      },
+      "observed_launch_windows": [
+        {
+          "line": 8,
+          "slots": 1,
+          "slot_context": 262144,
+          "unified": false,
+          "model": "Qwen3.6-35B-A3B-MTP-Q8_0.gguf",
+          "counts": {
+            "selection_lru": 837,
+            "requests": 865,
+            "prefill_completed": 863,
+            "selection_lcp": 28,
+            "cache_evictions": 573
+          }
+        },
+        {
+          "line": 17765,
+          "slots": 1,
+          "slot_context": 262144,
+          "unified": false,
+          "model": "Qwen3.6-35B-A3B-MTP-Q8_0.gguf",
+          "counts": {}
+        },
+        {
+          "line": 17778,
+          "slots": 1,
+          "slot_context": 262144,
+          "unified": false,
+          "model": "Qwen3.6-35B-A3B-MTP-Q8_0.gguf",
+          "counts": {}
+        },
+        {
+          "line": 17791,
+          "slots": 1,
+          "slot_context": 262144,
+          "unified": false,
+          "model": "Qwen3.6-35B-A3B-MTP-Q8_0.gguf",
+          "counts": {
+            "selection_lru": 5,
+            "requests": 121,
+            "prefill_completed": 121,
+            "selection_lcp": 116,
+            "cache_evictions": 35
+          }
+        },
+        {
+          "line": 20080,
+          "slots": 1,
+          "slot_context": 262144,
+          "unified": false,
+          "model": "Qwen3.6-35B-A3B-MTP-Q8_0.gguf",
+          "counts": {}
+        },
+        {
+          "line": 20093,
+          "slots": 1,
+          "slot_context": 262144,
+          "unified": false,
+          "model": "Qwen3.6-35B-A3B-MTP-Q8_0.gguf",
+          "counts": {
+            "selection_lru": 1,
+            "requests": 1,
+            "prefill_completed": 1
+          }
+        },
+        {
+          "line": 20114,
+          "slots": 1,
+          "slot_context": 262144,
+          "unified": false,
+          "model": "Qwen3.6-35B-A3B-MTP-Q8_0.gguf",
+          "counts": {}
+        },
+        {
+          "line": 20127,
+          "slots": 1,
+          "slot_context": 262144,
+          "unified": false,
+          "model": "Qwen3.6-35B-A3B-MTP-Q8_0.gguf",
+          "counts": {
+            "selection_lru": 7,
+            "requests": 162,
+            "prefill_completed": 162,
+            "selection_lcp": 155
+          }
+        },
+        {
+          "line": 21603,
+          "slots": 1,
+          "slot_context": 262144,
+          "unified": false,
+          "model": "Qwen3.6-35B-A3B-MTP-Q8_0.gguf",
+          "counts": {}
+        }
+      ],
+      "failure_events": [],
+      "purge_events": []
+    },
+    "8074": {
+      "log": {
+        "path": "/mnt/raid0/llm/epyc-orchestrator/logs/llama-server-8074.log",
+        "bytes": 3724272,
+        "sha256": "d2786f8cbb4a03e908bb0aeb6dd031139d32baef0f56210f9acd7ec885ead2c2",
+        "lines": 31339
+      },
+      "counts": {
+        "selection_lru": 1798,
+        "requests": 2716,
+        "prefill_completed": 2706,
+        "selection_lcp": 918,
+        "cache_evictions": 1703
+      },
+      "observed_launch_windows": [
+        {
+          "line": 12,
+          "slots": 1,
+          "slot_context": 262144,
+          "unified": false,
+          "model": "Qwen3.5-122B-A10B-UD-Q4_K_M-00001-of-00003.gguf",
+          "counts": {
+            "selection_lru": 56,
+            "requests": 56,
+            "prefill_completed": 56
+          }
+        },
+        {
+          "line": 590,
+          "slots": 1,
+          "slot_context": 262144,
+          "unified": false,
+          "model": "Qwen3.5-122B-A10B-UD-Q4_K_M-00001-of-00003.gguf",
+          "counts": {}
+        },
+        {
+          "line": 605,
+          "slots": 1,
+          "slot_context": 262144,
+          "unified": false,
+          "model": "Qwen3.5-122B-A10B-UD-Q4_K_M-00001-of-00003.gguf",
+          "counts": {
+            "selection_lru": 14,
+            "requests": 40,
+            "prefill_completed": 40,
+            "selection_lcp": 26,
+            "cache_evictions": 12
+          }
+        },
+        {
+          "line": 972,
+          "slots": 1,
+          "slot_context": 262144,
+          "unified": false,
+          "model": "Qwen3.5-122B-A10B-UD-Q4_K_M-00001-of-00003.gguf",
+          "counts": {
+            "selection_lru": 1,
+            "requests": 1,
+            "prefill_completed": 1
+          }
+        },
+        {
+          "line": 1001,
+          "slots": 1,
+          "slot_context": 262144,
+          "unified": false,
+          "model": "Qwen3.8-Flash-Next-UD-IQ4_XS-00001-of-00003.gguf",
+          "counts": {
+            "selection_lru": 1722,
+            "requests": 2606,
+            "prefill_completed": 2599,
+            "cache_evictions": 1691,
+            "selection_lcp": 884
+          }
+        },
+        {
+          "line": 31133,
+          "slots": 1,
+          "slot_context": 262144,
+          "unified": false,
+          "model": "Qwen3.8-Flash-Next-UD-IQ4_XS-00001-of-00003.gguf",
+          "counts": {}
+        },
+        {
+          "line": 31153,
+          "slots": 1,
+          "slot_context": 262144,
+          "unified": false,
+          "model": "Qwen3.8-Flash-Next-UD-IQ4_XS-00001-of-00003.gguf",
+          "counts": {
+            "selection_lru": 5,
+            "requests": 13,
+            "prefill_completed": 10,
+            "selection_lcp": 8
+          }
+        },
+        {
+          "line": 31316,
+          "slots": 1,
+          "slot_context": 262144,
+          "unified": false,
+          "model": "Qwen3.8-Flash-Next-UD-IQ4_XS-00001-of-00003.gguf",
+          "counts": {}
+        },
+        {
+          "line": 31335,
+          "slots": 1,
+          "slot_context": 262144,
+          "unified": false,
+          "model": "Qwen3.8-Flash-Next-UD-IQ4_XS-00001-of-00003.gguf",
+          "counts": {}
+        }
+      ],
+      "failure_events": [],
+      "purge_events": []
+    },
+    "8083": {
+      "log": {
+        "path": "/mnt/raid0/llm/epyc-orchestrator/logs/llama-server-8083.log",
+        "bytes": 27882286,
+        "sha256": "44b54641794b11c156321e8917173c608e70734f58c11f867ae4afd5f697e855",
+        "lines": 233200
+      },
+      "counts": {
+        "selection_lru": 1740,
+        "requests": 7520,
+        "prefill_completed": 7331,
+        "selection_lcp": 5763,
+        "cache_evictions": 1990,
+        "eager_operations": 4251,
+        "verbose_candidates": 61,
+        "failure": 5,
+        "decode_pressure": 445,
+        "purge": 10
+      },
+      "observed_launch_windows": [
+        {
+          "line": 8,
+          "slots": 2,
+          "slot_context": 32768,
+          "unified": false,
+          "model": "Qwen3.6-27B-MTP-Q8_0.gguf",
+          "counts": {
+            "selection_lru": 891,
+            "requests": 1860,
+            "prefill_completed": 1810,
+            "selection_lcp": 969,
+            "cache_evictions": 804
+          }
+        },
+        {
+          "line": 17565,
+          "slots": 2,
+          "slot_context": 32768,
+          "unified": false,
+          "model": "Qwen3.6-27B-MTP-Q8_0.gguf",
+          "counts": {}
+        },
+        {
+          "line": 17579,
+          "slots": 2,
+          "slot_context": 32768,
+          "unified": false,
+          "model": "Qwen3.8-27B-Q8_0.gguf",
+          "counts": {
+            "selection_lru": 1,
+            "requests": 1,
+            "prefill_completed": 1
+          }
+        },
+        {
+          "line": 17601,
+          "slots": 2,
+          "slot_context": 32768,
+          "unified": false,
+          "model": "Qwen3.8-27B-Q8_0.gguf",
+          "counts": {
+            "selection_lru": 1,
+            "requests": 281,
+            "prefill_completed": 281,
+            "selection_lcp": 280,
+            "cache_evictions": 205
+          }
+        },
+        {
+          "line": 21261,
+          "slots": 2,
+          "slot_context": 32768,
+          "unified": false,
+          "model": "Qwen3.8-27B-Q8_0.gguf",
+          "counts": {
+            "selection_lru": 1,
+            "requests": 1,
+            "prefill_completed": 1
+          }
+        },
+        {
+          "line": 21283,
+          "slots": 2,
+          "slot_context": 98304,
+          "unified": false,
+          "model": "Qwen3.8-27B-Q8_0.gguf",
+          "counts": {
+            "requests": 17,
+            "prefill_completed": 17,
+            "selection_lru": 3,
+            "selection_lcp": 10
+          }
+        },
+        {
+          "line": 21685,
+          "slots": 2,
+          "slot_context": 98304,
+          "unified": false,
+          "model": "Qwen3.8-27B-Q8_0.gguf",
+          "counts": {
+            "selection_lru": 39,
+            "requests": 252,
+            "eager_operations": 221,
+            "prefill_completed": 240,
+            "selection_lcp": 213,
+            "verbose_candidates": 7,
+            "cache_evictions": 40
+          },
+          "ram_mib_logged": 8192,
+          "eager_idle_logged": true
+        },
+        {
+          "line": 35046,
+          "slots": 2,
+          "slot_context": 98304,
+          "unified": false,
+          "model": "Qwen3.8-27B-Q8_0.gguf",
+          "counts": {
+            "selection_lru": 1,
+            "requests": 1,
+            "prefill_completed": 1
+          }
+        },
+        {
+          "line": 35314,
+          "slots": 4,
+          "slot_context": 196608,
+          "unified": true,
+          "model": "Qwen3.8-27B-Q8_0.gguf",
+          "counts": {
+            "selection_lru": 216,
+            "requests": 1472,
+            "eager_operations": 4030,
+            "prefill_completed": 1456,
+            "selection_lcp": 1256,
+            "verbose_candidates": 54,
+            "failure": 1,
+            "cache_evictions": 145,
+            "decode_pressure": 3,
+            "purge": 1
+          },
+          "ram_mib_logged": 65536,
+          "eager_idle_logged": true
+        },
+        {
+          "line": 131820,
+          "slots": 4,
+          "slot_context": 196608,
+          "unified": true,
+          "model": "Qwen3.8-27B-Q8_0.gguf",
+          "counts": {
+            "selection_lru": 1,
+            "requests": 1,
+            "prefill_completed": 1
+          }
+        },
+        {
+          "line": 131844,
+          "slots": 4,
+          "slot_context": 196608,
+          "unified": true,
+          "model": "Qwen3.8-27B-Q8_0.gguf",
+          "counts": {
+            "selection_lru": 230,
+            "requests": 1061,
+            "prefill_completed": 1006,
+            "selection_lcp": 828,
+            "decode_pressure": 312,
+            "cache_evictions": 157,
+            "purge": 3
+          }
+        },
+        {
+          "line": 164786,
+          "slots": 4,
+          "slot_context": 196608,
+          "unified": true,
+          "model": "Qwen3.8-27B-Q8_0.gguf",
+          "counts": {
+            "requests": 13,
+            "prefill_completed": 13,
+            "selection_lru": 5
+          }
+        },
+        {
+          "line": 164916,
+          "slots": 4,
+          "slot_context": 196608,
+          "unified": true,
+          "model": "Qwen3.8-27B-Q8_0.gguf",
+          "counts": {}
+        },
+        {
+          "line": 164933,
+          "slots": 4,
+          "slot_context": 196608,
+          "unified": true,
+          "model": "Qwen3.8-27B-Q8_0.gguf",
+          "counts": {
+            "selection_lru": 246,
+            "requests": 1985,
+            "prefill_completed": 1943,
+            "selection_lcp": 1739,
+            "purge": 6,
+            "decode_pressure": 130,
+            "cache_evictions": 627,
+            "failure": 4
+          }
+        },
+        {
+          "line": 212525,
+          "slots": 4,
+          "slot_context": 196608,
+          "unified": true,
+          "model": "Qwen3.8-27B-Q8_0.gguf",
+          "counts": {
+            "selection_lru": 19,
+            "requests": 27,
+            "prefill_completed": 27,
+            "selection_lcp": 8
+          }
+        },
+        {
+          "line": 213108,
+          "slots": 4,
+          "slot_context": 196608,
+          "unified": true,
+          "model": "Qwen3.8-27B-Q8_0.gguf",
+          "counts": {}
+        },
+        {
+          "line": 213142,
+          "slots": 4,
+          "slot_context": 196608,
+          "unified": true,
+          "model": "Qwen3.8-27B-Q8_0.gguf",
+          "counts": {
+            "selection_lru": 1,
+            "requests": 1,
+            "prefill_completed": 1
+          }
+        },
+        {
+          "line": 213186,
+          "slots": 4,
+          "slot_context": 196608,
+          "unified": true,
+          "model": "Qwen3.8-27B-Q8_0.gguf",
+          "counts": {
+            "selection_lru": 14,
+            "requests": 249,
+            "prefill_completed": 246,
+            "selection_lcp": 235,
+            "cache_evictions": 10
+          }
+        },
+        {
+          "line": 223799,
+          "slots": 4,
+          "slot_context": 262144,
+          "unified": true,
+          "model": "Qwen3.8-27B-Q8_0.gguf",
+          "counts": {
+            "selection_lru": 5,
+            "requests": 5,
+            "prefill_completed": 5
+          }
+        },
+        {
+          "line": 224652,
+          "slots": 4,
+          "slot_context": 262144,
+          "unified": true,
+          "model": "Qwen3.8-27B-Q8_0.gguf",
+          "counts": {
+            "selection_lru": 1,
+            "requests": 3,
+            "prefill_completed": 3,
+            "selection_lcp": 2
+          }
+        },
+        {
+          "line": 224718,
+          "slots": 4,
+          "slot_context": 262144,
+          "unified": true,
+          "model": "Qwen3.8-27B-Q8_0.gguf",
+          "counts": {
+            "selection_lru": 7,
+            "requests": 103,
+            "prefill_completed": 98,
+            "selection_lcp": 94
+          }
+        },
+        {
+          "line": 228759,
+          "slots": 4,
+          "slot_context": 262144,
+          "unified": true,
+          "model": "Qwen3.8-27B-Q8_0.gguf",
+          "counts": {}
+        },
+        {
+          "line": 228801,
+          "slots": 4,
+          "slot_context": 262144,
+          "unified": true,
+          "model": "Qwen3.8-27B-Q8_0.gguf",
+          "counts": {
+            "selection_lru": 37,
+            "requests": 94,
+            "prefill_completed": 90,
+            "selection_lcp": 57,
+            "cache_evictions": 2
+          }
+        },
+        {
+          "line": 230707,
+          "slots": 4,
+          "slot_context": 262144,
+          "unified": true,
+          "model": "Qwen3.8-27B-Q8_0.gguf",
+          "counts": {
+            "selection_lru": 2,
+            "requests": 2,
+            "prefill_completed": 2
+          }
+        },
+        {
+          "line": 230765,
+          "slots": 4,
+          "slot_context": 262144,
+          "unified": true,
+          "model": "Qwen3.8-27B-Q8_0.gguf",
+          "counts": {
+            "selection_lru": 7,
+            "requests": 57,
+            "prefill_completed": 55,
+            "selection_lcp": 50
+          }
+        },
+        {
+          "line": 231673,
+          "slots": 4,
+          "slot_context": 262144,
+          "unified": true,
+          "model": "Qwen3.8-27B-Q8_0.gguf",
+          "counts": {
+            "selection_lru": 1,
+            "requests": 1,
+            "prefill_completed": 1
+          }
+        },
+        {
+          "line": 231724,
+          "slots": 4,
+          "slot_context": 262144,
+          "unified": true,
+          "model": "Qwen3.8-27B-Q8_0.gguf",
+          "counts": {}
+        },
+        {
+          "line": 231766,
+          "slots": 4,
+          "slot_context": 262144,
+          "unified": true,
+          "model": "Qwen3.8-27B-Q8_0.gguf",
+          "counts": {
+            "selection_lru": 7,
+            "requests": 25,
+            "prefill_completed": 25,
+            "selection_lcp": 18
+          }
+        },
+        {
+          "line": 232665,
+          "slots": 4,
+          "slot_context": 262144,
+          "unified": true,
+          "model": "Qwen3.8-27B-Q8_0.gguf",
+          "counts": {
+            "selection_lru": 4,
+            "requests": 8,
+            "prefill_completed": 8,
+            "selection_lcp": 4
+          }
+        }
+      ],
+      "failure_events": [
+        {
+          "failure_line": 44334,
+          "startup_line": 35314,
+          "slot": 0,
+          "native_task": 68297,
+          "last_visible_slot_state": {
+            "3": {
+              "line": 44205,
+              "task": -1,
+              "state": "clearing prompt with 0 tokens"
+            },
+            "0": {
+              "line": 44201,
+              "task": -1,
+              "state": "clearing prompt with 0 tokens"
+            },
+            "1": {
+              "line": 44322,
+              "task": 66302,
+              "state": "stop processing: n_tokens = 168953, truncated = 0"
+            },
+            "2": {
+              "line": 44203,
+              "task": -1,
+              "state": "clearing prompt with 0 tokens"
+            }
+          },
+          "restore_events": [
+            {
+              "line": 44330,
+              "event": "496.34.500.978 I srv          load:  - found better prompt with f_keep = 0.991, sim = 1.000"
+            },
+            {
+              "line": 44331,
+              "event": "496.34.502.990 E state_read_meta: failed to find 28622 available cells in kv cache"
+            },
+            {
+              "line": 44333,
+              "event": "496.34.503.163 E srv          load: failed to restore state with size 1154085244"
+            },
+            {
+              "line": 44334,
+              "event": "496.34.503.164 W slot  prompt_load: id  0 | task -1 | failed to load prompt from cache"
+            },
+            {
+              "line": 44335,
+              "event": "496.34.503.164 I slot prompt_clear: id  0 | task -1 | clearing prompt with 0 tokens"
+            },
+            {
+              "line": 44336,
+              "event": "496.34.503.506 I srv        update:  - cache state: 21 prompts, 40416.742 MiB (limits: 65536.000 MiB, 196608 tokens, 794560 est)"
+            },
+            {
+              "line": 44365,
+              "event": "496.34.503.583 I slot launch_slot_: id  0 | task 68297 | processing task, is_child = 0"
+            }
+          ],
+          "request_observations": [
+            {
+              "line": 44460,
+              "event": "496.40.954.120 I slot print_timing: id  0 | task 68297 | prompt processing, n_tokens =    678, progress = 0.02, t =   4.50 s / 150.67 tokens per second"
+            },
+            {
+              "line": 44437,
+              "event": "496.36.454.134 I slot   operator(): id  0 | task 68297 | new prompt, n_ctx_slot = 196608, n_keep = 0, task.n_tokens = 28363"
+            },
+            {
+              "line": 44511,
+              "event": "497.36.136.596 I slot print_timing: id  0 | task 68297 | prompt eval time =   51662.14 ms / 28363 tokens (    1.82 ms per token,   549.01 tokens per second)"
+            },
+            {
+              "line": 44518,
+              "event": "497.36.137.303 I slot      release: id  0 | task 68297 | stop processing: n_tokens = 28591, truncated = 0"
+            }
+          ]
+        },
+        {
+          "failure_line": 198882,
+          "startup_line": 164933,
+          "slot": 1,
+          "native_task": 392165,
+          "last_visible_slot_state": {
+            "3": {
+              "line": 198774,
+              "task": 392117,
+              "state": "processing task, is_child = 0"
+            },
+            "2": {
+              "line": 198438,
+              "task": 390843,
+              "state": "processing task, is_child = 0"
+            },
+            "1": {
+              "line": 198780,
+              "task": 392091,
+              "state": "stop processing: n_tokens = 51242, truncated = 0"
+            },
+            "0": {
+              "line": 198830,
+              "task": 392123,
+              "state": "stop processing: n_tokens = 8880, truncated = 0"
+            }
+          },
+          "restore_events": [
+            {
+              "line": 198879,
+              "event": "2840.13.097.762 E state_read_meta: failed to find 51242 available cells in kv cache"
+            },
+            {
+              "line": 198881,
+              "event": "2840.13.098.416 E srv          load: failed to restore state with size 1942166044"
+            },
+            {
+              "line": 198882,
+              "event": "2840.13.098.418 W slot  prompt_load: id  1 | task -1 | failed to load prompt from cache"
+            },
+            {
+              "line": 198883,
+              "event": "2840.13.099.247 I slot launch_slot_: id  1 | task 392165 | processing task, is_child = 0"
+            },
+            {
+              "line": 198884,
+              "event": "2840.13.100.597 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 639.746 MiB)"
+            }
+          ],
+          "request_observations": [
+            {
+              "line": 198886,
+              "event": "2840.22.261.933 I slot print_timing: id  1 | task 392165 | prompt processing, n_tokens =   2043, progress = 0.02, t =   7.96 s / 256.72 tokens per second"
+            },
+            {
+              "line": 198942,
+              "event": "2845.59.227.259 I slot      release: id  1 | task 392165 | stop processing: n_tokens = 47271, truncated = 0"
+            }
+          ]
+        },
+        {
+          "failure_line": 199124,
+          "startup_line": 164933,
+          "slot": 3,
+          "native_task": 393039,
+          "last_visible_slot_state": {
+            "3": {
+              "line": 198894,
+              "task": 392117,
+              "state": "stop processing: n_tokens = 82876, truncated = 0"
+            },
+            "2": {
+              "line": 198438,
+              "task": 390843,
+              "state": "processing task, is_child = 0"
+            },
+            "1": {
+              "line": 198942,
+              "task": 392165,
+              "state": "stop processing: n_tokens = 47271, truncated = 0"
+            },
+            "0": {
+              "line": 199118,
+              "task": 392191,
+              "state": "stop processing: n_tokens = 88810, truncated = 0"
+            }
+          },
+          "restore_events": [
+            {
+              "line": 199121,
+              "event": "2852.33.693.220 E state_read_meta: failed to find 87899 available cells in kv cache"
+            },
+            {
+              "line": 199123,
+              "event": "2852.33.693.481 E srv          load: failed to restore state with size 3219295924"
+            },
+            {
+              "line": 199124,
+              "event": "2852.33.693.482 W slot  prompt_load: id  3 | task -1 | failed to load prompt from cache"
+            },
+            {
+              "line": 199125,
+              "event": "2852.33.694.673 I slot launch_slot_: id  3 | task 393039 | processing task, is_child = 0"
+            },
+            {
+              "line": 199126,
+              "event": "2852.33.701.234 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 636.100 MiB)"
+            },
+            {
+              "line": 199127,
+              "event": "2852.33.708.895 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 638.968 MiB)"
+            },
+            {
+              "line": 199128,
+              "event": "2852.33.714.751 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 618.486 MiB)"
+            },
+            {
+              "line": 199129,
+              "event": "2852.33.719.651 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 620.178 MiB)"
+            },
+            {
+              "line": 199130,
+              "event": "2852.33.724.395 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 624.253 MiB)"
+            },
+            {
+              "line": 199131,
+              "event": "2852.33.727.580 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 633.560 MiB)"
+            },
+            {
+              "line": 199132,
+              "event": "2852.33.732.062 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 630.798 MiB)"
+            }
+          ],
+          "request_observations": [
+            {
+              "line": 199134,
+              "event": "2852.45.413.944 I slot print_timing: id  3 | task 393039 | prompt processing, n_tokens =   2043, progress = 0.05, t =   3.41 s / 599.99 tokens per second"
+            },
+            {
+              "line": 199211,
+              "event": "2855.20.279.601 I slot print_timing: id  3 | task 393039 | prompt eval time =   97078.95 ms / 39084 tokens (    2.48 ms per token,   402.60 tokens per second)"
+            },
+            {
+              "line": 199216,
+              "event": "2855.20.288.552 I slot      release: id  3 | task 393039 | stop processing: n_tokens = 39882, truncated = 0"
+            }
+          ]
+        },
+        {
+          "failure_line": 199852,
+          "startup_line": 164933,
+          "slot": 1,
+          "native_task": 396570,
+          "last_visible_slot_state": {
+            "3": {
+              "line": 199845,
+              "task": 396567,
+              "state": "processing task, is_child = 0"
+            },
+            "2": {
+              "line": 199831,
+              "task": 396536,
+              "state": "processing task, is_child = 0"
+            },
+            "1": {
+              "line": 198942,
+              "task": 392165,
+              "state": "stop processing: n_tokens = 47271, truncated = 0"
+            },
+            "0": {
+              "line": 199118,
+              "task": 392191,
+              "state": "stop processing: n_tokens = 88810, truncated = 0"
+            }
+          },
+          "restore_events": [
+            {
+              "line": 199845,
+              "event": "2869.57.904.271 I slot launch_slot_: id  3 | task 396567 | processing task, is_child = 0"
+            },
+            {
+              "line": 199849,
+              "event": "2870.16.642.395 E state_read_meta: failed to find 87899 available cells in kv cache"
+            },
+            {
+              "line": 199851,
+              "event": "2870.16.642.650 E srv          load: failed to restore state with size 3219295924"
+            },
+            {
+              "line": 199852,
+              "event": "2870.16.642.652 W slot  prompt_load: id  1 | task -1 | failed to load prompt from cache"
+            },
+            {
+              "line": 199853,
+              "event": "2870.16.643.804 I slot launch_slot_: id  1 | task 396570 | processing task, is_child = 0"
+            }
+          ],
+          "request_observations": [
+            {
+              "line": 199854,
+              "event": "2870.25.988.928 I slot print_timing: id  1 | task 396570 | prompt processing, n_tokens =   2043, progress = 0.03, t =   8.90 s / 229.64 tokens per second"
+            },
+            {
+              "line": 199911,
+              "event": "2876.01.357.299 I slot      release: id  1 | task 396570 | stop processing: n_tokens = 59587, truncated = 0"
+            }
+          ]
+        },
+        {
+          "failure_line": 202212,
+          "startup_line": 164933,
+          "slot": 3,
+          "native_task": 408673,
+          "last_visible_slot_state": {
+            "3": {
+              "line": 201747,
+              "task": 405836,
+              "state": "stop processing: n_tokens = 81191, truncated = 0"
+            },
+            "2": {
+              "line": 202131,
+              "task": 408128,
+              "state": "processing task, is_child = 0"
+            },
+            "1": {
+              "line": 201861,
+              "task": 405096,
+              "state": "stop processing: n_tokens = 23878, truncated = 0"
+            },
+            "0": {
+              "line": 202206,
+              "task": 406027,
+              "state": "stop processing: n_tokens = 88226, truncated = 0"
+            }
+          },
+          "restore_events": [
+            {
+              "line": 202209,
+              "event": "2934.07.188.632 E state_read_meta: failed to find 81191 available cells in kv cache"
+            },
+            {
+              "line": 202211,
+              "event": "2934.07.188.890 E srv          load: failed to restore state with size 2985589204"
+            },
+            {
+              "line": 202212,
+              "event": "2934.07.188.893 W slot  prompt_load: id  3 | task -1 | failed to load prompt from cache"
+            },
+            {
+              "line": 202213,
+              "event": "2934.07.189.970 I slot launch_slot_: id  3 | task 408673 | processing task, is_child = 0"
+            },
+            {
+              "line": 202214,
+              "event": "2934.07.195.803 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 624.897 MiB)"
+            },
+            {
+              "line": 202215,
+              "event": "2934.07.200.932 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 2363.788 MiB)"
+            },
+            {
+              "line": 202216,
+              "event": "2934.07.213.149 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 624.874 MiB)"
+            }
+          ],
+          "request_observations": [
+            {
+              "line": 202218,
+              "event": "2934.15.724.117 I slot print_timing: id  3 | task 408673 | prompt processing, n_tokens =   2043, progress = 0.05, t =   3.00 s / 680.06 tokens per second"
+            },
+            {
+              "line": 202265,
+              "event": "2935.59.281.410 I slot print_timing: id  3 | task 408673 | prompt eval time =   95034.94 ms / 39877 tokens (    2.38 ms per token,   419.60 tokens per second)"
+            },
+            {
+              "line": 202270,
+              "event": "2935.59.288.079 I slot      release: id  3 | task 408673 | stop processing: n_tokens = 40078, truncated = 0"
+            }
+          ]
+        }
+      ],
+      "purge_events": [
+        {
+          "line": 97494,
+          "event": "2428.13.821.705 W srv  try_clear_id: purging slot 0 with 46990 tokens"
+        },
+        {
+          "line": 136498,
+          "event": "175.06.966.472 W srv  try_clear_id: purging slot 2 with 55222 tokens"
+        },
+        {
+          "line": 139821,
+          "event": "1029.45.992.551 W srv  try_clear_id: purging slot 2 with 51162 tokens"
+        },
+        {
+          "line": 150826,
+          "event": "2231.54.952.245 W srv  try_clear_id: purging slot 0 with 46693 tokens"
+        },
+        {
+          "line": 167126,
+          "event": "109.20.044.710 W srv  try_clear_id: purging slot 1 with 46584 tokens"
+        },
+        {
+          "line": 198762,
+          "event": "2833.32.589.853 W srv  try_clear_id: purging slot 3 with 80788 tokens"
+        },
+        {
+          "line": 198936,
+          "event": "2845.02.708.850 W srv  try_clear_id: purging slot 3 with 82876 tokens"
+        },
+        {
+          "line": 198974,
+          "event": "2848.25.226.052 W srv  try_clear_id: purging slot 1 with 47271 tokens"
+        },
+        {
+          "line": 203318,
+          "event": "2969.03.215.605 W srv  try_clear_id: purging slot 1 with 58382 tokens"
+        },
+        {
+          "line": 211869,
+          "event": "3155.18.224.690 W srv  try_clear_id: purging slot 1 with 80760 tokens"
+        }
+      ]
+    },
+    "8086": {
+      "log": {
+        "path": "/mnt/raid0/llm/epyc-orchestrator/logs/vision-worker-8086.log",
+        "bytes": 374737,
+        "sha256": "801cdc2c84d078f80c0740e792bf249d2822cf6ff52efed7fd36ae6fc0e48187",
+        "lines": 3274
+      },
+      "counts": {
+        "selection_lru": 318,
+        "requests": 355,
+        "prefill_completed": 355,
+        "selection_lcp": 36
+      },
+      "observed_launch_windows": [
+        {
+          "line": 10,
+          "slots": 1,
+          "slot_context": 65536,
+          "unified": false,
+          "model": "Qwen3-VL-30B-A3B-Instruct-Q4_K_M.gguf",
+          "counts": {
+            "selection_lru": 313,
+            "requests": 332,
+            "prefill_completed": 332,
+            "selection_lcp": 19
+          }
+        },
+        {
+          "line": 2990,
+          "slots": 1,
+          "slot_context": 65536,
+          "unified": false,
+          "model": "Qwen3-VL-30B-A3B-Instruct-Q4_K_M.gguf",
+          "counts": {}
+        },
+        {
+          "line": 3004,
+          "slots": 1,
+          "slot_context": 65536,
+          "unified": false,
+          "model": "Qwen3-VL-30B-A3B-Instruct-Q4_K_M.gguf",
+          "counts": {}
+        },
+        {
+          "line": 3018,
+          "slots": 1,
+          "slot_context": 65536,
+          "unified": false,
+          "model": "Qwen3-VL-30B-A3B-Instruct-Q4_K_M.gguf",
+          "counts": {
+            "selection_lru": 1,
+            "requests": 2,
+            "prefill_completed": 2,
+            "selection_lcp": 1
+          }
+        },
+        {
+          "line": 3046,
+          "slots": 1,
+          "slot_context": 65536,
+          "unified": false,
+          "model": "Qwen3-VL-30B-A3B-Instruct-Q4_K_M.gguf",
+          "counts": {
+            "requests": 12,
+            "prefill_completed": 12,
+            "selection_lru": 1,
+            "selection_lcp": 10
+          }
+        },
+        {
+          "line": 3164,
+          "slots": 1,
+          "slot_context": 65536,
+          "unified": false,
+          "model": "Qwen3-VL-30B-A3B-Instruct-Q4_K_M.gguf",
+          "counts": {
+            "selection_lru": 1,
+            "requests": 6,
+            "prefill_completed": 6,
+            "selection_lcp": 5
+          }
+        },
+        {
+          "line": 3220,
+          "slots": 1,
+          "slot_context": 65536,
+          "unified": false,
+          "model": "Qwen3-VL-30B-A3B-Instruct-Q4_K_M.gguf",
+          "counts": {
+            "selection_lru": 1,
+            "requests": 1,
+            "prefill_completed": 1
+          }
+        },
+        {
+          "line": 3241,
+          "slots": 1,
+          "slot_context": 65536,
+          "unified": false,
+          "model": "Qwen3-VL-30B-A3B-Instruct-Q4_K_M.gguf",
+          "counts": {
+            "selection_lru": 1,
+            "requests": 2,
+            "prefill_completed": 2,
+            "selection_lcp": 1
+          }
+        },
+        {
+          "line": 3270,
+          "slots": 1,
+          "slot_context": 65536,
+          "unified": false,
+          "model": "Qwen3-VL-30B-A3B-Instruct-Q4_K_M.gguf",
+          "counts": {}
+        }
+      ],
+      "failure_events": [],
+      "purge_events": []
+    },
+    "9003": {
+      "log": {
+        "path": "/mnt/raid0/llm/epyc-orchestrator/logs/ocr_pdf_lighton.log",
+        "bytes": 96138,
+        "sha256": "7662945ab447819369336c8efeb369440348fefe2af46fe768e33d88b7a888b1",
+        "lines": 878
+      },
+      "counts": {
+        "selection_lru": 34,
+        "requests": 42,
+        "prefill_completed": 42,
+        "selection_lcp": 8
+      },
+      "observed_launch_windows": [
+        {
+          "line": 13,
+          "slots": 1,
+          "slot_context": 8192,
+          "unified": false,
+          "model": "LightOnOCR-2-1B-bbox-F16.gguf",
+          "counts": {
+            "selection_lru": 25,
+            "requests": 27,
+            "prefill_completed": 27,
+            "selection_lcp": 2
+          }
+        },
+        {
+          "line": 471,
+          "slots": 4,
+          "slot_context": 8192,
+          "unified": false,
+          "model": "LightOnOCR-2-1B-bbox-F16.gguf",
+          "counts": {
+            "selection_lru": 9,
+            "requests": 15,
+            "prefill_completed": 15,
+            "selection_lcp": 6
+          }
+        },
+        {
+          "line": 860,
+          "slots": 4,
+          "slot_context": 8192,
+          "unified": false,
+          "model": "LightOnOCR-2-1B-bbox-F16.gguf",
+          "counts": {}
+        },
+        {
+          "line": 876,
+          "slots": 4,
+          "slot_context": 8192,
+          "unified": false,
+          "model": "LightOnOCR-2-1B-bbox-F16.gguf",
+          "counts": {}
+        }
+      ],
+      "failure_events": [],
+      "purge_events": []
+    },
+    "8099": {
+      "log": {
+        "path": "/mnt/raid0/llm/epyc-orchestrator/logs/embedder_gpu.log",
+        "bytes": 2617,
+        "sha256": "de8997dbb99da8e35d696c0f456678d7a16bc9a2b3472a0f452258c246b2b269",
+        "lines": 29
+      },
+      "counts": {
+        "selection_lru": 2,
+        "requests": 4,
+        "selection_lcp": 2
+      },
+      "observed_launch_windows": [
+        {
+          "line": 12,
+          "slots": 4,
+          "slot_context": 512,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 2,
+            "requests": 4,
+            "selection_lcp": 2
+          }
+        }
+      ],
+      "failure_events": [],
+      "purge_events": []
+    },
+    "18070": {
+      "log": {
+        "path": "/mnt/raid0/llm/epyc-orchestrator/logs/eval-batch-frontdoor-18070.log",
+        "bytes": 231040,
+        "sha256": "c5715a7f5adcf3d3c64c827f4829153ba3db0b8dd95dff1918f3bda3945ef1d7",
+        "lines": 2072
+      },
+      "counts": {
+        "selection_lru": 99,
+        "requests": 107,
+        "eager_operations": 7,
+        "prefill_completed": 100,
+        "selection_lcp": 8,
+        "cache_evictions": 27
+      },
+      "observed_launch_windows": [
+        {
+          "line": 111,
+          "slots": 2,
+          "slot_context": 16384,
+          "unified": false,
+          "model": "Qwen3.6-35B-A3B-MTP-Q8_0.gguf",
+          "counts": {
+            "selection_lru": 98,
+            "requests": 106,
+            "prefill_completed": 99,
+            "selection_lcp": 8,
+            "cache_evictions": 27
+          }
+        }
+      ],
+      "failure_events": [],
+      "purge_events": []
+    },
+    "8090": {
+      "log": {
+        "path": "/mnt/raid0/llm/epyc-orchestrator/logs/embedder-8090.log",
+        "bytes": 33128977,
+        "sha256": "094ad3e1e212f982641cf9c44ff429c98f1187115d8d6ee967d6f129d6f687b1",
+        "lines": 306317
+      },
+      "counts": {
+        "selection_lru": 9507,
+        "requests": 101830,
+        "selection_lcp": 92323
+      },
+      "observed_launch_windows": [
+        {
+          "line": 13,
+          "slots": 4,
+          "slot_context": 256,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 7125,
+            "requests": 50625,
+            "selection_lcp": 43500
+          }
+        },
+        {
+          "line": 151978,
+          "slots": 4,
+          "slot_context": 256,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 19,
+            "requests": 41,
+            "selection_lcp": 22
+          }
+        },
+        {
+          "line": 152117,
+          "slots": 4,
+          "slot_context": 256,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 899,
+            "requests": 13693,
+            "selection_lcp": 12794
+          }
+        },
+        {
+          "line": 193218,
+          "slots": 4,
+          "slot_context": 256,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 36,
+            "requests": 392,
+            "selection_lcp": 356
+          }
+        },
+        {
+          "line": 194428,
+          "slots": 4,
+          "slot_context": 256,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 475,
+            "requests": 8763,
+            "selection_lcp": 8288
+          }
+        },
+        {
+          "line": 220976,
+          "slots": 4,
+          "slot_context": 512,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 297,
+            "requests": 12946,
+            "selection_lcp": 12649
+          }
+        },
+        {
+          "line": 259949,
+          "slots": 4,
+          "slot_context": 512,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 4,
+            "requests": 1980,
+            "selection_lcp": 1976
+          }
+        },
+        {
+          "line": 265904,
+          "slots": 4,
+          "slot_context": 512,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 4,
+            "requests": 2256,
+            "selection_lcp": 2252
+          }
+        },
+        {
+          "line": 272687,
+          "slots": 4,
+          "slot_context": 512,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 1,
+            "requests": 245,
+            "selection_lcp": 244
+          }
+        },
+        {
+          "line": 273437,
+          "slots": 4,
+          "slot_context": 512,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 484,
+            "requests": 10271,
+            "selection_lcp": 9787
+          }
+        },
+        {
+          "line": 304404,
+          "slots": 4,
+          "slot_context": 512,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 163,
+            "requests": 618,
+            "selection_lcp": 455
+          }
+        }
+      ],
+      "failure_events": [],
+      "purge_events": []
+    },
+    "8091": {
+      "log": {
+        "path": "/mnt/raid0/llm/epyc-orchestrator/logs/embedder-8091.log",
+        "bytes": 31366566,
+        "sha256": "894d0ec9fb81481c5a6d337f3bedb594e3ce2d5cd1f8010173b6ade66b4b225a",
+        "lines": 289814
+      },
+      "counts": {
+        "selection_lru": 8580,
+        "requests": 96341,
+        "selection_lcp": 87761
+      },
+      "observed_launch_windows": [
+        {
+          "line": 13,
+          "slots": 4,
+          "slot_context": 256,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 5998,
+            "requests": 45840,
+            "selection_lcp": 39842
+          }
+        },
+        {
+          "line": 137589,
+          "slots": 4,
+          "slot_context": 256,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 4,
+            "requests": 14,
+            "selection_lcp": 10
+          }
+        },
+        {
+          "line": 137647,
+          "slots": 4,
+          "slot_context": 256,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 785,
+            "requests": 14296,
+            "selection_lcp": 13511
+          }
+        },
+        {
+          "line": 180557,
+          "slots": 4,
+          "slot_context": 256,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 41,
+            "requests": 471,
+            "selection_lcp": 430
+          }
+        },
+        {
+          "line": 182004,
+          "slots": 4,
+          "slot_context": 256,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 513,
+            "requests": 9911,
+            "selection_lcp": 9398
+          }
+        },
+        {
+          "line": 211994,
+          "slots": 4,
+          "slot_context": 512,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 359,
+            "requests": 10505,
+            "selection_lcp": 10146
+          }
+        },
+        {
+          "line": 243644,
+          "slots": 4,
+          "slot_context": 512,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 3,
+            "requests": 1420,
+            "selection_lcp": 1417
+          }
+        },
+        {
+          "line": 247919,
+          "slots": 4,
+          "slot_context": 512,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 4,
+            "requests": 1638,
+            "selection_lcp": 1634
+          }
+        },
+        {
+          "line": 252848,
+          "slots": 4,
+          "slot_context": 512,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 1,
+            "requests": 188,
+            "selection_lcp": 187
+          }
+        },
+        {
+          "line": 253427,
+          "slots": 4,
+          "slot_context": 512,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 692,
+            "requests": 11159,
+            "selection_lcp": 10467
+          }
+        },
+        {
+          "line": 287058,
+          "slots": 4,
+          "slot_context": 512,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 180,
+            "requests": 899,
+            "selection_lcp": 719
+          }
+        }
+      ],
+      "failure_events": [],
+      "purge_events": []
+    },
+    "8092": {
+      "log": {
+        "path": "/mnt/raid0/llm/epyc-orchestrator/logs/embedder-8092.log",
+        "bytes": 36264341,
+        "sha256": "9f3a3c2d5495370893a829a7c6d8e61632efb4ae37fc2c722d3c12db1ca7a3b0",
+        "lines": 334530
+      },
+      "counts": {
+        "selection_lru": 8739,
+        "requests": 111246,
+        "selection_lcp": 102507
+      },
+      "observed_launch_windows": [
+        {
+          "line": 13,
+          "slots": 4,
+          "slot_context": 256,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 6510,
+            "requests": 57482,
+            "selection_lcp": 50972
+          }
+        },
+        {
+          "line": 172518,
+          "slots": 4,
+          "slot_context": 256,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 13,
+            "requests": 25,
+            "selection_lcp": 12
+          }
+        },
+        {
+          "line": 172609,
+          "slots": 4,
+          "slot_context": 256,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 860,
+            "requests": 16958,
+            "selection_lcp": 16098
+          }
+        },
+        {
+          "line": 223505,
+          "slots": 4,
+          "slot_context": 256,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 34,
+            "requests": 307,
+            "selection_lcp": 273
+          }
+        },
+        {
+          "line": 224460,
+          "slots": 4,
+          "slot_context": 256,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 483,
+            "requests": 12860,
+            "selection_lcp": 12377
+          }
+        },
+        {
+          "line": 263295,
+          "slots": 4,
+          "slot_context": 512,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 287,
+            "requests": 9772,
+            "selection_lcp": 9485
+          }
+        },
+        {
+          "line": 292746,
+          "slots": 4,
+          "slot_context": 512,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 3,
+            "requests": 1408,
+            "selection_lcp": 1405
+          }
+        },
+        {
+          "line": 296985,
+          "slots": 4,
+          "slot_context": 512,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 3,
+            "requests": 1632,
+            "selection_lcp": 1629
+          }
+        },
+        {
+          "line": 301896,
+          "slots": 4,
+          "slot_context": 512,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 1,
+            "requests": 188,
+            "selection_lcp": 187
+          }
+        },
+        {
+          "line": 302475,
+          "slots": 4,
+          "slot_context": 512,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 417,
+            "requests": 10289,
+            "selection_lcp": 9872
+          }
+        },
+        {
+          "line": 333496,
+          "slots": 4,
+          "slot_context": 512,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 128,
+            "requests": 325,
+            "selection_lcp": 197
+          }
+        }
+      ],
+      "failure_events": [],
+      "purge_events": []
+    },
+    "8093": {
+      "log": {
+        "path": "/mnt/raid0/llm/epyc-orchestrator/logs/embedder-8093.log",
+        "bytes": 33910729,
+        "sha256": "75c4870e99baa222da345973e8d01f14c83199f96fe37278ee9cc4a5c12299ee",
+        "lines": 312839
+      },
+      "counts": {
+        "selection_lru": 8081,
+        "requests": 104015,
+        "selection_lcp": 95935
+      },
+      "observed_launch_windows": [
+        {
+          "line": 13,
+          "slots": 4,
+          "slot_context": 256,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 5953,
+            "requests": 51198,
+            "selection_lcp": 45245
+          }
+        },
+        {
+          "line": 153666,
+          "slots": 4,
+          "slot_context": 256,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 4,
+            "requests": 12,
+            "selection_lcp": 8
+          }
+        },
+        {
+          "line": 153718,
+          "slots": 4,
+          "slot_context": 256,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 826,
+            "requests": 17702,
+            "selection_lcp": 16876
+          }
+        },
+        {
+          "line": 206846,
+          "slots": 4,
+          "slot_context": 256,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 27,
+            "requests": 373,
+            "selection_lcp": 346
+          }
+        },
+        {
+          "line": 207999,
+          "slots": 4,
+          "slot_context": 256,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 458,
+            "requests": 11659,
+            "selection_lcp": 11201
+          }
+        },
+        {
+          "line": 243231,
+          "slots": 4,
+          "slot_context": 512,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 289,
+            "requests": 9438,
+            "selection_lcp": 9149
+          }
+        },
+        {
+          "line": 271682,
+          "slots": 4,
+          "slot_context": 512,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 3,
+            "requests": 1412,
+            "selection_lcp": 1409
+          }
+        },
+        {
+          "line": 275933,
+          "slots": 4,
+          "slot_context": 512,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 3,
+            "requests": 1630,
+            "selection_lcp": 1627
+          }
+        },
+        {
+          "line": 280838,
+          "slots": 4,
+          "slot_context": 512,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 1,
+            "requests": 188,
+            "selection_lcp": 187
+          }
+        },
+        {
+          "line": 281417,
+          "slots": 4,
+          "slot_context": 512,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 395,
+            "requests": 10080,
+            "selection_lcp": 9686
+          }
+        },
+        {
+          "line": 311811,
+          "slots": 4,
+          "slot_context": 512,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 122,
+            "requests": 323,
+            "selection_lcp": 201
+          }
+        }
+      ],
+      "failure_events": [],
+      "purge_events": []
+    },
+    "8094": {
+      "log": {
+        "path": "/mnt/raid0/llm/epyc-orchestrator/logs/embedder-8094.log",
+        "bytes": 23910134,
+        "sha256": "8a355cade49b1d95f6744aa64acb0834a26a85c30c6baba57ac67645c1884bfe",
+        "lines": 221214
+      },
+      "counts": {
+        "selection_lru": 6678,
+        "requests": 73472,
+        "selection_lcp": 66794
+      },
+      "observed_launch_windows": [
+        {
+          "line": 13,
+          "slots": 4,
+          "slot_context": 256,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 5092,
+            "requests": 36363,
+            "selection_lcp": 31271
+          }
+        },
+        {
+          "line": 109167,
+          "slots": 4,
+          "slot_context": 256,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 3,
+            "requests": 7,
+            "selection_lcp": 4
+          }
+        },
+        {
+          "line": 109204,
+          "slots": 4,
+          "slot_context": 256,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 555,
+            "requests": 11006,
+            "selection_lcp": 10451
+          }
+        },
+        {
+          "line": 142244,
+          "slots": 4,
+          "slot_context": 256,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 31,
+            "requests": 294,
+            "selection_lcp": 263
+          }
+        },
+        {
+          "line": 143160,
+          "slots": 4,
+          "slot_context": 256,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 408,
+            "requests": 10240,
+            "selection_lcp": 9832
+          }
+        },
+        {
+          "line": 174135,
+          "slots": 4,
+          "slot_context": 512,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 219,
+            "requests": 9179,
+            "selection_lcp": 8960
+          }
+        },
+        {
+          "line": 201807,
+          "slots": 4,
+          "slot_context": 512,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 3,
+            "requests": 1400,
+            "selection_lcp": 1397
+          }
+        },
+        {
+          "line": 206022,
+          "slots": 4,
+          "slot_context": 512,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 4,
+            "requests": 1627,
+            "selection_lcp": 1623
+          }
+        },
+        {
+          "line": 210918,
+          "slots": 4,
+          "slot_context": 512,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 1,
+            "requests": 187,
+            "selection_lcp": 186
+          }
+        },
+        {
+          "line": 211494,
+          "slots": 4,
+          "slot_context": 512,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 274,
+            "requests": 2962,
+            "selection_lcp": 2688
+          }
+        },
+        {
+          "line": 220534,
+          "slots": 4,
+          "slot_context": 512,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 88,
+            "requests": 207,
+            "selection_lcp": 119
+          }
+        }
+      ],
+      "failure_events": [],
+      "purge_events": []
+    },
+    "8095": {
+      "log": {
+        "path": "/mnt/raid0/llm/epyc-orchestrator/logs/embedder-8095.log",
+        "bytes": 9146218,
+        "sha256": "4a20443ffa8b09e6eda01a0e9b718ca8a24e6fdb17ea7c0dcae55ee3efd074c9",
+        "lines": 85729
+      },
+      "counts": {
+        "selection_lru": 3913,
+        "requests": 28310,
+        "selection_lcp": 24397
+      },
+      "observed_launch_windows": [
+        {
+          "line": 13,
+          "slots": 4,
+          "slot_context": 256,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 3016,
+            "requests": 7139,
+            "selection_lcp": 4123
+          }
+        },
+        {
+          "line": 21488,
+          "slots": 4,
+          "slot_context": 256,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 1,
+            "requests": 1
+          }
+        },
+        {
+          "line": 21507,
+          "slots": 4,
+          "slot_context": 256,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 192,
+            "requests": 3075,
+            "selection_lcp": 2883
+          }
+        },
+        {
+          "line": 30762,
+          "slots": 4,
+          "slot_context": 256,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 16,
+            "requests": 149,
+            "selection_lcp": 133
+          }
+        },
+        {
+          "line": 31243,
+          "slots": 4,
+          "slot_context": 256,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 234,
+            "requests": 3196,
+            "selection_lcp": 2962
+          }
+        },
+        {
+          "line": 41086,
+          "slots": 4,
+          "slot_context": 512,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 170,
+            "requests": 9055,
+            "selection_lcp": 8885
+          }
+        },
+        {
+          "line": 68386,
+          "slots": 4,
+          "slot_context": 512,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 3,
+            "requests": 1400,
+            "selection_lcp": 1397
+          }
+        },
+        {
+          "line": 72601,
+          "slots": 4,
+          "slot_context": 512,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 3,
+            "requests": 1625,
+            "selection_lcp": 1622
+          }
+        },
+        {
+          "line": 77491,
+          "slots": 4,
+          "slot_context": 512,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 1,
+            "requests": 187,
+            "selection_lcp": 186
+          }
+        },
+        {
+          "line": 78067,
+          "slots": 4,
+          "slot_context": 512,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 201,
+            "requests": 2326,
+            "selection_lcp": 2125
+          }
+        },
+        {
+          "line": 85199,
+          "slots": 4,
+          "slot_context": 512,
+          "unified": false,
+          "model": "bge-large-en-v1.5-f16.gguf",
+          "counts": {
+            "selection_lru": 76,
+            "requests": 157,
+            "selection_lcp": 81
+          }
+        }
+      ],
+      "failure_events": [],
+      "purge_events": []
+    },
+    "8096": {
+      "log": {
+        "path": "/mnt/raid0/llm/epyc-orchestrator/logs/embedder-8096.log",
+        "bytes": 38419,
+        "sha256": "06168336e6d41160a446a90bc429ab64a961cffe90f44f8e4dada6778e20c993",
+        "lines": 409
+      },
+      "counts": {
+        "selection_lru": 116,
+        "requests": 130,
+        "selection_lcp": 14
+      },
+      "observed_launch_windows": [
+        {
+          "line": 16,
+          "slots": 4,
+          "slot_context": 8192,
+          "unified": false,
+          "model": "granite-embedding-97m-multilingual-r2-Q8_0.gguf",
+          "counts": {
+            "selection_lru": 116,
+            "requests": 130,
+            "selection_lcp": 14
+          }
+        }
+      ],
+      "failure_events": [],
+      "purge_events": []
+    },
+    "8097": {
+      "log": {
+        "path": "/mnt/raid0/llm/epyc-orchestrator/logs/embedder-8097.log",
+        "bytes": 37854,
+        "sha256": "5eca10a7fbe062ddde61a4e65db91bfa0d0446eed1d33102882231a939c39ffb",
+        "lines": 406
+      },
+      "counts": {
+        "selection_lru": 120,
+        "requests": 130,
+        "selection_lcp": 10
+      },
+      "observed_launch_windows": [
+        {
+          "line": 13,
+          "slots": 4,
+          "slot_context": 256,
+          "unified": false,
+          "model": "multilingual-e5-base-Q8_0.gguf",
+          "counts": {
+            "selection_lru": 120,
+            "requests": 130,
+            "selection_lcp": 10
+          }
+        }
+      ],
+      "failure_events": [],
+      "purge_events": []
+    },
+    "8098": {
+      "log": {
+        "path": "/mnt/raid0/llm/epyc-orchestrator/logs/embedder-8098.log",
+        "bytes": 37751,
+        "sha256": "24b8a7a4fdccb82d3fa6debea193287f6bd730374cf94d367708d91fef65e7cc",
+        "lines": 405
+      },
+      "counts": {
+        "selection_lru": 120,
+        "requests": 130,
+        "selection_lcp": 10
+      },
+      "observed_launch_windows": [
+        {
+          "line": 12,
+          "slots": 4,
+          "slot_context": 2048,
+          "unified": false,
+          "model": "bge-m3-Q8_0.gguf",
+          "counts": {
+            "selection_lru": 120,
+            "requests": 130,
+            "selection_lcp": 10
+          }
+        }
+      ],
+      "failure_events": [],
+      "purge_events": []
+    }
+  },
+  "launch_ledger": {
+    "path": "/mnt/raid0/llm/epyc-orchestrator/logs/server_launches/launches.jsonl",
+    "bytes": 18466,
+    "sha256": "0ca54f3e3c717878bcf8130faec7b1edc512976e10f9e6a0932ff3c8c95f3aa1"
+  },
+  "launches": [
+    {
+      "launch_id": "74319431df2644fba147595082b96ff9",
+      "port": 8083,
+      "roles": [
+        "architect_critic",
+        "coder_escalation",
+        "ingest_long_context"
+      ],
+      "model": "Qwen3.8-27B-Q8_0.gguf",
+      "binary_realpath": "/mnt/raid0/llm/kernels/builds/gpu-20260921-ffc1bac82/bin/llama-server",
+      "argv_sha256": "b865820d557feac6a513e47324f0f58b4d60cb98275b2b2db6c1aca9f199ad64",
+      "launched_at": "2026-10-03T13:14:35.721Z",
+      "stack_commit": "841935ea89e94534dcdd3ed5e974b7b9ef9c9bf9",
+      "slots": 4,
+      "unified": true,
+      "ram_mib": 65536,
+      "eager_policy": "default-on",
+      "batch": 2048,
+      "ubatch": 2048
+    },
+    {
+      "launch_id": "e143e398601b41849ecc4f7c2b9a72f1",
+      "port": 8083,
+      "roles": [
+        "architect_critic",
+        "coder_escalation",
+        "ingest_long_context"
+      ],
+      "model": "Qwen3.8-27B-Q8_0.gguf",
+      "binary_realpath": "/mnt/raid0/llm/kernels/builds/gpu-20260921-ffc1bac82/bin/llama-server",
+      "argv_sha256": "b865820d557feac6a513e47324f0f58b4d60cb98275b2b2db6c1aca9f199ad64",
+      "launched_at": "2026-10-03T15:35:49.001Z",
+      "stack_commit": "aa1d6894796344c3f879849eabbd90f36c9f037a",
+      "slots": 4,
+      "unified": true,
+      "ram_mib": 65536,
+      "eager_policy": "default-on",
+      "batch": 2048,
+      "ubatch": 2048
+    },
+    {
+      "launch_id": "3180321759f7407cbea187682262af8f",
+      "port": 8083,
+      "roles": [
+        "architect_critic",
+        "coder_escalation",
+        "ingest_long_context"
+      ],
+      "model": "Qwen3.8-27B-Q8_0.gguf",
+      "binary_realpath": "/mnt/raid0/llm/kernels/builds/gpu-20260921-ffc1bac82/bin/llama-server",
+      "argv_sha256": "b865820d557feac6a513e47324f0f58b4d60cb98275b2b2db6c1aca9f199ad64",
+      "launched_at": "2026-10-03T15:43:08.178Z",
+      "stack_commit": "aa1d6894796344c3f879849eabbd90f36c9f037a",
+      "slots": 4,
+      "unified": true,
+      "ram_mib": 65536,
+      "eager_policy": "default-on",
+      "batch": 2048,
+      "ubatch": 2048
+    },
+    {
+      "launch_id": "04b40c2871b747439160f17966a27994",
+      "port": 8083,
+      "roles": [
+        "architect_critic",
+        "coder_escalation",
+        "ingest_long_context"
+      ],
+      "model": "Qwen3.8-27B-Q8_0.gguf",
+      "binary_realpath": "/mnt/raid0/llm/kernels/builds/gpu-20260921-ffc1bac82/bin/llama-server",
+      "argv_sha256": "b865820d557feac6a513e47324f0f58b4d60cb98275b2b2db6c1aca9f199ad64",
+      "launched_at": "2026-10-04T01:58:27.581Z",
+      "stack_commit": "0f0bfa192e43d803387f119ad8440f899465c10b",
+      "slots": 4,
+      "unified": true,
+      "ram_mib": 65536,
+      "eager_policy": "default-on",
+      "batch": 2048,
+      "ubatch": 2048
+    },
+    {
+      "launch_id": "f4f50d018ae14c8680e8c7fe2ba1c24b",
+      "port": 8083,
+      "roles": [
+        "architect_critic",
+        "coder_escalation",
+        "ingest_long_context"
+      ],
+      "model": "Qwen3.8-27B-Q8_0.gguf",
+      "binary_realpath": "/mnt/raid0/llm/kernels/builds/gpu-20260921-ffc1bac82/bin/llama-server",
+      "argv_sha256": "b865820d557feac6a513e47324f0f58b4d60cb98275b2b2db6c1aca9f199ad64",
+      "launched_at": "2026-10-04T02:48:09.776Z",
+      "stack_commit": "ff92a580ea1a0a35c7eb803a4ad325d63bc810b1",
+      "slots": 4,
+      "unified": true,
+      "ram_mib": 65536,
+      "eager_policy": "default-on",
+      "batch": 2048,
+      "ubatch": 2048
+    },
+    {
+      "launch_id": "c60548efcba448e495b37cbf7202469e",
+      "port": 8083,
+      "roles": [
+        "architect_critic",
+        "coder_escalation",
+        "ingest_long_context"
+      ],
+      "model": "Qwen3.8-27B-Q8_0.gguf",
+      "binary_realpath": "/mnt/raid0/llm/kernels/builds/gpu-20260921-ffc1bac82/bin/llama-server",
+      "argv_sha256": "b865820d557feac6a513e47324f0f58b4d60cb98275b2b2db6c1aca9f199ad64",
+      "launched_at": "2026-10-04T19:53:29.310Z",
+      "stack_commit": "4b871cc5a5c574d5104625b9a6e02c9d1d6a1bc6",
+      "slots": 4,
+      "unified": true,
+      "ram_mib": 65536,
+      "eager_policy": "default-on",
+      "batch": 2048,
+      "ubatch": 2048
+    },
+    {
+      "launch_id": "3d2361f557eb425f96cb4591253d8f9b",
+      "port": 8083,
+      "roles": [
+        "architect_critic",
+        "coder_escalation",
+        "ingest_long_context"
+      ],
+      "model": "Qwen3.8-27B-Q8_0.gguf",
+      "binary_realpath": "/mnt/raid0/llm/kernels/builds/gpu-20260921-ffc1bac82/bin/llama-server",
+      "argv_sha256": "4ea2aa0d041d981d3fce181e909d2e2d4bbdb182ad8326f3445d3b92599e11b4",
+      "launched_at": "2026-10-05T08:02:05.938Z",
+      "stack_commit": "fe07865f77109181c32f9298c5ca3cd93a908fa0",
+      "slots": 4,
+      "unified": true,
+      "ram_mib": 65536,
+      "eager_policy": "off",
+      "batch": 512,
+      "ubatch": 512
+    },
+    {
+      "launch_id": "f2e6796ca6b84a8da5bcfaf410c00392",
+      "port": 8083,
+      "roles": [
+        "architect_critic",
+        "coder_escalation",
+        "ingest_long_context"
+      ],
+      "model": "Qwen3.8-27B-Q8_0.gguf",
+      "binary_realpath": "/mnt/raid0/llm/kernels/builds/gpu-20260921-ffc1bac82/bin/llama-server",
+      "argv_sha256": "4ea2aa0d041d981d3fce181e909d2e2d4bbdb182ad8326f3445d3b92599e11b4",
+      "launched_at": "2026-10-07T02:52:27.109Z",
+      "stack_commit": "300cf5817edccc4f82089f0faa477828496068b6",
+      "slots": 4,
+      "unified": true,
+      "ram_mib": 65536,
+      "eager_policy": "off",
+      "batch": 512,
+      "ubatch": 512
+    },
+    {
+      "launch_id": "e86fbb529a614770a204af533d8c4228",
+      "port": 8083,
+      "roles": [
+        "architect_critic",
+        "coder_escalation",
+        "ingest_long_context"
+      ],
+      "model": "Qwen3.8-27B-Q8_0.gguf",
+      "binary_realpath": "/mnt/raid0/llm/kernels/builds/gpu-20260921-ffc1bac82/bin/llama-server",
+      "argv_sha256": "f09f466f756884301f7286f75076582ea3d2ee1a846550d3c7f392a620e66e93",
+      "launched_at": "2026-10-27T10:52:19.879Z",
+      "stack_commit": "84f6f6f15f713d21098dbad2b153d32f8cc13624",
+      "slots": 4,
+      "unified": true,
+      "ram_mib": 65536,
+      "eager_policy": "off",
+      "batch": 512,
+      "ubatch": 512
+    },
+    {
+      "launch_id": "6a366ad49088477c83879e9767aaa3bc",
+      "port": 8083,
+      "roles": [
+        "architect_critic",
+        "coder_escalation",
+        "ingest_long_context"
+      ],
+      "model": "Qwen3.8-27B-Q8_0.gguf",
+      "binary_realpath": "/mnt/raid0/llm/kernels/builds/gpu-20260921-ffc1bac82/bin/llama-server",
+      "argv_sha256": "f09f466f756884301f7286f75076582ea3d2ee1a846550d3c7f392a620e66e93",
+      "launched_at": "2026-10-27T12:02:36.915Z",
+      "stack_commit": "84f6f6f15f713d21098dbad2b153d32f8cc13624",
+      "slots": 4,
+      "unified": true,
+      "ram_mib": 65536,
+      "eager_policy": "off",
+      "batch": 512,
+      "ubatch": 512
+    },
+    {
+      "launch_id": "da847d7670d247dca75fa60c7c84a6e6",
+      "port": 8083,
+      "roles": [
+        "architect_critic",
+        "coder_escalation",
+        "ingest_long_context"
+      ],
+      "model": "Qwen3.8-27B-Q8_0.gguf",
+      "binary_realpath": "/mnt/raid0/llm/kernels/builds/gpu-20260921-ffc1bac82/bin/llama-server",
+      "argv_sha256": "f09f466f756884301f7286f75076582ea3d2ee1a846550d3c7f392a620e66e93",
+      "launched_at": "2026-10-27T23:30:10.206Z",
+      "stack_commit": "84f6f6f15f713d21098dbad2b153d32f8cc13624",
+      "slots": 4,
+      "unified": true,
+      "ram_mib": 65536,
+      "eager_policy": "off",
+      "batch": 512,
+      "ubatch": 512
+    }
+  ],
+  "request_ledgers": {
+    "serving_calls/serving_calls.jsonl": {
+      "path": "/mnt/raid0/llm/epyc-orchestrator/logs/serving_calls/serving_calls.jsonl",
+      "bytes": 489859,
+      "sha256": "0b910f758683215dac43470ebc566fbfe78d879d96da1f18cc66053a28412844",
+      "port_8083": [
+        {
+          "record_id": "f7501171c31645efbcc2476f9ecbc7e8",
+          "record_sha256": "426f0fb837bc1499a089a63015f72bd7edc92e5193e4df77522279672cc53d49",
+          "request_id": "67cc9287c5b042a1bc8ffc0f86eb3bb5",
+          "start": "2026-10-03T05:00:13.908+00:00",
+          "end": "2026-10-03T05:00:17.620+00:00",
+          "launch_id": null,
+          "role": "coder_escalation",
+          "outcome": "ok",
+          "cache_n": 871,
+          "prompt_n": 2036,
+          "native_server_slot": null
+        },
+        {
+          "record_id": "2e88b4c73257468494d9f5a62abe78bf",
+          "record_sha256": "f09e159b5fe26a5ed2c7bbbb834cf598e2459243b84f56fa93ec402d5984d77c",
+          "request_id": "19f5148655584d2b99e3cb1da19be133",
+          "start": "2026-10-03T05:11:54.991+00:00",
+          "end": "2026-10-03T05:12:02.469+00:00",
+          "launch_id": null,
+          "role": "coder_escalation",
+          "outcome": "ok",
+          "cache_n": 871,
+          "prompt_n": 2038,
+          "native_server_slot": null
+        },
+        {
+          "record_id": "4e85dad5b66341c58fc97d089f4e7d1d",
+          "record_sha256": "293bfbd9cbe4bd0cf6cd428749828f21cf3234bd6602b6bb718e164d3ec0365f",
+          "request_id": "7824053ce08244abb5927630209b6c80",
+          "start": "2026-10-03T13:52:03.812+00:00",
+          "end": "2026-10-03T13:52:49.052+00:00",
+          "launch_id": "74319431df2644fba147595082b96ff9",
+          "role": "coder_escalation",
+          "outcome": "ok",
+          "cache_n": 0,
+          "prompt_n": 2919,
+          "native_server_slot": null
+        },
+        {
+          "record_id": "73b124256c954705b80dfbdb122da03d",
+          "record_sha256": "a8fac9ec187950a7cf5cd2e20fd18e6815e8618e5609072fa2bbe74e1a097340",
+          "request_id": "09fb081f057f4a71acb2bcdd8e11faa3",
+          "start": "2026-10-03T15:39:37.081+00:00",
+          "end": "2026-10-03T15:39:38.400+00:00",
+          "launch_id": "e143e398601b41849ecc4f7c2b9a72f1",
+          "role": "architect_critic",
+          "outcome": "ok",
+          "cache_n": 0,
+          "prompt_n": 177,
+          "native_server_slot": null
+        },
+        {
+          "record_id": "905571c06005434aa1080cacc35d532c",
+          "record_sha256": "ce91c70f448f92f312e3443d484d4718e25bee4abb8b0c9f6a8b876c254e777b",
+          "request_id": "20ba0c3332234bffb836e9c7f81a485e",
+          "start": "2026-10-03T15:39:38.420+00:00",
+          "end": "2026-10-03T15:39:39.013+00:00",
+          "launch_id": "e143e398601b41849ecc4f7c2b9a72f1",
+          "role": "architect_critic",
+          "outcome": "ok",
+          "cache_n": 155,
+          "prompt_n": 18,
+          "native_server_slot": null
+        },
+        {
+          "record_id": "69ce1e6ecc9042c1ae92602206093397",
+          "record_sha256": "5e9a9f0109d6a26fda7f9edbb1270b379884a5508c8d986113f9174a05c72cb7",
+          "request_id": "612de6e9043b4d0fad89d292a409215b",
+          "start": "2026-10-03T15:39:39.036+00:00",
+          "end": "2026-10-03T15:39:39.550+00:00",
+          "launch_id": "e143e398601b41849ecc4f7c2b9a72f1",
+          "role": "architect_critic",
+          "outcome": "ok",
+          "cache_n": 155,
+          "prompt_n": 15,
+          "native_server_slot": null
+        },
+        {
+          "record_id": "ff8b36d9056a400f83ec9fa164b68e63",
+          "record_sha256": "91f0ab6ef78fe14774821276c92cbc04408a5b1bbfb16e005f32b8daabd38853",
+          "request_id": "gpublock-ec2-A-fd44420c",
+          "start": "2026-10-04T02:48:25.958+00:00",
+          "end": "2026-10-04T02:49:08.064+00:00",
+          "launch_id": "f4f50d018ae14c8680e8c7fe2ba1c24b",
+          "role": "architect_critic",
+          "outcome": "ok",
+          "cache_n": 0,
+          "prompt_n": 24333,
+          "native_server_slot": null
+        },
+        {
+          "record_id": "b1b8931303fd472ab89c7d9fc4684c1a",
+          "record_sha256": "81047ec3f554e36d61fa4e09886ddab24ac6a23fe13bcf060cf4bdf245ba0585",
+          "request_id": "gpublock-kvu15c-1-85dde7e6",
+          "start": "2026-10-04T02:49:11.282+00:00",
+          "end": "2026-10-04T02:49:58.236+00:00",
+          "launch_id": "f4f50d018ae14c8680e8c7fe2ba1c24b",
+          "role": "architect_critic",
+          "outcome": "ok",
+          "cache_n": 0,
+          "prompt_n": 24226,
+          "native_server_slot": null
+        },
+        {
+          "record_id": "805056df92724368a0468aa6b802de64",
+          "record_sha256": "17dfce0de55503814ea19ed97cfcd71f6bb0b437c3ede38946f4715aefa60e12",
+          "request_id": "gpublock-kvu15c-2-4388e833",
+          "start": "2026-10-04T02:50:00.264+00:00",
+          "end": "2026-10-04T02:50:15.654+00:00",
+          "launch_id": "f4f50d018ae14c8680e8c7fe2ba1c24b",
+          "role": "architect_critic",
+          "outcome": "ok",
+          "cache_n": 22178,
+          "prompt_n": 5086,
+          "native_server_slot": null
+        },
+        {
+          "record_id": "2b5fd09dcb964087b278de7d46817001",
+          "record_sha256": "10e6cc1f2860eef57f6779f9a15e81455bb7274303e235ef3a69094ee41120e1",
+          "request_id": "gpublock-ec2-A-ed7145fe",
+          "start": "2026-10-04T02:50:39.652+00:00",
+          "end": "2026-10-04T02:52:26.830+00:00",
+          "launch_id": "f4f50d018ae14c8680e8c7fe2ba1c24b",
+          "role": "architect_critic",
+          "outcome": "ok",
+          "cache_n": 0,
+          "prompt_n": 24332,
+          "native_server_slot": null
+        },
+        {
+          "record_id": "444437bfa9c848cfb57d65a11cbfa325",
+          "record_sha256": "31d35f0c86b6365dc8031567994df627d2a27dc0a51de37a8a0216b7bc269721",
+          "request_id": "gpublock-ec2-B-1891b755",
+          "start": "2026-10-04T02:51:30.662+00:00",
+          "end": "2026-10-04T02:52:29.030+00:00",
+          "launch_id": "f4f50d018ae14c8680e8c7fe2ba1c24b",
+          "role": "coder_escalation",
+          "outcome": "ok",
+          "cache_n": 0,
+          "prompt_n": 24219,
+          "native_server_slot": null
+        },
+        {
+          "record_id": "65ef22529cb6425fb6081d06da2e575b",
+          "record_sha256": "6ebe894127e7b22cb231df5985b759f7511e3edc45d20bd9ca95884773914291",
+          "request_id": "846eda56a276470393bdab1618b41491",
+          "start": "2026-10-04T19:53:48.274+00:00",
+          "end": "2026-10-04T19:53:51.735+00:00",
+          "launch_id": "c60548efcba448e495b37cbf7202469e",
+          "role": "architect_critic",
+          "outcome": "ok",
+          "cache_n": 0,
+          "prompt_n": 178,
+          "native_server_slot": null
+        },
+        {
+          "record_id": "8ea7850dcc574d48906b851a9f11bac2",
+          "record_sha256": "d26ebdd91b2dafee54be01447db06f4bdd0870bd39b64d70bcf0f10b76be643e",
+          "request_id": "ce622bea1e14402d8a5bcdcca5c8e8e9",
+          "start": "2026-10-05T08:02:45.016+00:00",
+          "end": "2026-10-05T08:02:56.990+00:00",
+          "launch_id": "3d2361f557eb425f96cb4591253d8f9b",
+          "role": "coder_escalation",
+          "outcome": "ok",
+          "cache_n": 0,
+          "prompt_n": 2919,
+          "native_server_slot": null
+        },
+        {
+          "record_id": "14e9185364ad41748008a86a1e7d75ed",
+          "record_sha256": "06f33fd3b800ae5bca92c256942513493254d5c687778424034816ee98509207",
+          "request_id": "8074224fca504bf6893205058a9799dc",
+          "start": "2026-10-05T08:02:57.287+00:00",
+          "end": "2026-10-05T08:03:10.453+00:00",
+          "launch_id": "3d2361f557eb425f96cb4591253d8f9b",
+          "role": "coder_escalation",
+          "outcome": "ok",
+          "cache_n": 2407,
+          "prompt_n": 507,
+          "native_server_slot": null
+        },
+        {
+          "record_id": "fcaa49eba4844ce6b7a3661e77dbe552",
+          "record_sha256": "de2796c9ddc2a1ae83ede8ef3961b6ad31c0778e93718dc70a496700b9f8b3c8",
+          "request_id": "api-23fe5f312b01:62bf9784",
+          "start": "2026-11-19T15:19:12.443+00:00",
+          "end": "2026-11-19T15:19:14.080+00:00",
+          "launch_id": "da847d7670d247dca75fa60c7c84a6e6",
+          "role": "architect_critic",
+          "outcome": "failed",
+          "cache_n": null,
+          "prompt_n": null,
+          "native_server_slot": null
+        },
+        {
+          "record_id": "1bc232367d5448e0a361228d67bf2bb6",
+          "record_sha256": "3d60a5c9507ca70cd3cb7a835e036f782a9750ed4842785c717a597ad260d859",
+          "request_id": "api-f916aba85ff0:aa1cddf1",
+          "start": "2026-11-19T15:19:15.934+00:00",
+          "end": "2026-11-19T15:19:17.673+00:00",
+          "launch_id": "da847d7670d247dca75fa60c7c84a6e6",
+          "role": "coder_escalation",
+          "outcome": "failed",
+          "cache_n": null,
+          "prompt_n": null,
+          "native_server_slot": null
+        },
+        {
+          "record_id": "f49a16f0fc73496fb6a08a2d0b0695df",
+          "record_sha256": "bc6a7a46ed56db0aab67443668a516c30879a1c9aeea81eb9e3e122a7b68e14c",
+          "request_id": "api-0bf1d5d4f997:3ce04f57",
+          "start": "2026-11-19T15:24:20.410+00:00",
+          "end": "2026-11-19T15:24:22.039+00:00",
+          "launch_id": "da847d7670d247dca75fa60c7c84a6e6",
+          "role": "architect_critic",
+          "outcome": "failed",
+          "cache_n": null,
+          "prompt_n": null,
+          "native_server_slot": null
+        },
+        {
+          "record_id": "46feea4956f849e0af38ac2f342ae2ce",
+          "record_sha256": "1ced02e706ca9345140d8000964db71bd055a608e8767a384d2528b83110063d",
+          "request_id": "api-205257fd1381:a529cb01",
+          "start": "2026-11-19T15:24:22.646+00:00",
+          "end": "2026-11-19T15:24:24.147+00:00",
+          "launch_id": "da847d7670d247dca75fa60c7c84a6e6",
+          "role": "architect_critic",
+          "outcome": "failed",
+          "cache_n": null,
+          "prompt_n": null,
+          "native_server_slot": null
+        }
+      ],
+      "first_ts": "2026-10-03T05:00:13.908+00:00",
+      "last_ts": "2026-11-24T07:04:42.952+00:00",
+      "rows": 216
+    },
+    "serving_calls/usage_provenance.jsonl": {
+      "path": "/mnt/raid0/llm/epyc-orchestrator/logs/serving_calls/usage_provenance.jsonl",
+      "bytes": 329613,
+      "sha256": "3fb88e3d15bfa6ba84cfacc3a9d292ef7b1bf51917202a583d632b1705f1e6a0",
+      "first_ts": "2026-11-01T01:43:41.078401+00:00",
+      "last_ts": "2026-11-24T07:04:43.159856+00:00",
+      "rows": 190
+    },
+    "dispatch/dispatch.jsonl": {
+      "path": "/mnt/raid0/llm/epyc-orchestrator/logs/dispatch/dispatch.jsonl",
+      "bytes": 370876,
+      "sha256": "0d4bb79e7e05ad45712ebaf8a35b259760c8498b033fec0f065629f6a698be78",
+      "dispatch_rows": 224,
+      "port_8083_rows": [
+        {
+          "request_id": "828ef7f601174648a99828591a54c980",
+          "record_id": "92650c10411c42678bdb8dd665938a9e",
+          "session_key": null,
+          "role": "coder_escalation",
+          "outcome": "exception",
+          "dispatched": "2026-11-19T12:26:15.563+00:00"
+        },
+        {
+          "request_id": null,
+          "record_id": "cbd367f9d4494625bb68bcfbcd5d3b95",
+          "session_key": null,
+          "role": "whatever_alias",
+          "outcome": "refused",
+          "dispatched": "2026-11-19T12:26:15.845+00:00"
+        },
+        {
+          "request_id": null,
+          "record_id": "c70681c36e504846bcbf724a8e1c9fbb",
+          "session_key": null,
+          "role": "whatever_alias",
+          "outcome": "refused",
+          "dispatched": "2026-11-19T12:26:15.850+00:00"
+        },
+        {
+          "request_id": "pt-req",
+          "record_id": "943bdbd4462e4a2a939b6ac84c8dcbcd",
+          "session_key": null,
+          "role": "architect_critic",
+          "outcome": "refused",
+          "dispatched": null
+        },
+        {
+          "request_id": "d1203a4cf9c04de68666789a401eb779",
+          "record_id": "7eb3557f57bc483e8d89b2ee5bb8c12b",
+          "session_key": null,
+          "role": "coder_escalation",
+          "outcome": "exception",
+          "dispatched": "2026-11-19T12:27:53.111+00:00"
+        },
+        {
+          "request_id": null,
+          "record_id": "d3984aff5f0046b18833f266decd69a2",
+          "session_key": null,
+          "role": "whatever_alias",
+          "outcome": "refused",
+          "dispatched": "2026-11-19T12:27:53.508+00:00"
+        },
+        {
+          "request_id": null,
+          "record_id": "1a978fd614fc4f6e94a8c0a3c24e7bdd",
+          "session_key": null,
+          "role": "whatever_alias",
+          "outcome": "refused",
+          "dispatched": "2026-11-19T12:27:53.514+00:00"
+        },
+        {
+          "request_id": "pt-req",
+          "record_id": "083d777fb0564f4382d1ec71d4b8a326",
+          "session_key": null,
+          "role": "architect_critic",
+          "outcome": "refused",
+          "dispatched": null
+        },
+        {
+          "request_id": "api-23fe5f312b01:62bf9784",
+          "record_id": "b9d147a0b4b84d1b94a23d8b9c8d523c",
+          "session_key": null,
+          "role": "architect_critic",
+          "outcome": "failed",
+          "dispatched": "2026-11-19T15:19:12.443+00:00"
+        },
+        {
+          "request_id": "api-f916aba85ff0:aa1cddf1",
+          "record_id": "a01c21e910164fc7a5639eae4d3f5c8a",
+          "session_key": null,
+          "role": "coder_escalation",
+          "outcome": "failed",
+          "dispatched": "2026-11-19T15:19:15.934+00:00"
+        },
+        {
+          "request_id": "api-0bf1d5d4f997:3ce04f57",
+          "record_id": "eed011e47ed44d3d973c20968e2800cd",
+          "session_key": null,
+          "role": "architect_critic",
+          "outcome": "failed",
+          "dispatched": "2026-11-19T15:24:20.410+00:00"
+        },
+        {
+          "request_id": "api-205257fd1381:a529cb01",
+          "record_id": "504122cc8f764ea5ae213f6519e67afb",
+          "session_key": null,
+          "role": "architect_critic",
+          "outcome": "failed",
+          "dispatched": "2026-11-19T15:24:22.646+00:00"
+        }
+      ],
+      "rows": 331
+    }
+  }
+}

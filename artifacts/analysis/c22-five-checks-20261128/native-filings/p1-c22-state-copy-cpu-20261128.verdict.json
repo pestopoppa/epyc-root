@@ -1,0 +1,57 @@
+{
+ "$schema": "epyc.filed.verdict.v1",
+ "agent_verdict": {
+  "answer": "INVALID_AFFINITY",
+  "evaluator": "p1-state-copy",
+  "evidence": {
+   "path": "/mnt/raid0/llm/tmp/kv-prefix-fork/p1-state-copy-c22-20261128/out/store.json",
+   "sha256": "04474d8ad6a00b53ae2590bf208f90a8c942111f8c187d15d851cb97980c25b5"
+  },
+  "filed_by": "codex-v11-overview",
+  "rationale": "The process inherited host-wide affinity even though q2 was reserved. Its operation timing is invalid for the census decision. The pinned A3B replacement supersedes timing use.",
+  "scope": "C22 recurrent state copy discovery",
+  "verdict": "inconclusive"
+ },
+ "answer": "INVALID_AFFINITY",
+ "at": "2026-11-28T20:33:21+00:00",
+ "compute_burned": true,
+ "dry_run": false,
+ "end_line": "rc=0 time=2026-11-28T20:02:24Z reason=direct-run",
+ "end_record": "/mnt/raid0/llm/tmp/compute-flags/grants/p1-c22-state-copy-cpu-20261128.ended",
+ "filed_at": "2026-11-28T20:33:21+00:00",
+ "filed_by": "codex-v11-overview",
+ "handoff_task": "kv-cache-program.md:KPF-STATE-COPY-CENSUS-DISCOVERY",
+ "id": "p1-c22-state-copy-cpu-20261128",
+ "machine_checkable": false,
+ "manifest": "/mnt/raid0/llm/tmp/compute-flags/ready/p1-c22-state-copy-cpu-20261128.json",
+ "native_result_path": "/mnt/raid0/llm/tmp/kv-prefix-fork/p1-state-copy-c22-20261128/out/RESULT.json",
+ "outcome_class": "PARTIAL-VERDICT",
+ "owner": "codex-v11-overview",
+ "phase": "filing",
+ "rc": 0,
+ "reason": "The process inherited host-wide affinity even though q2 was reserved. Its operation timing is invalid for the census decision. The pinned A3B replacement supersedes timing use.",
+ "result_exists": true,
+ "result_format": "json",
+ "result_path": "/mnt/raid0/llm/tmp/kv-prefix-fork/p1-state-copy-c22-20261128/out/RESULT.json",
+ "root_cause_family": null,
+ "row": "p1-c22-state-copy-cpu-20261128",
+ "row_verdict": "inconclusive",
+ "rule": "Bounded T0 C22 baseline attribution and conv forwarding positive control. Finish after six disjoint requests for each shape or stop on missing exact dispatch join/360s cap. No serving or promotion verdict.",
+ "smoke_identity": {
+  "job_sha256": "c38bf0340fb3eba31e5adbce54f4be814c89eea03ab22d84388b88602d10d100",
+  "spec_sha256": "4f32addd19c6d2ab04b93f923efe0658897e6464bdfcaa5a14f06427b086758c"
+ },
+ "source": "grant",
+ "tokens": {
+  "available": false,
+  "owner_slug": "codex-v11-overview",
+  "reason": "no rollout tokens attributed to the owner session today"
+ },
+ "values": {},
+ "verdict": {
+  "kind": "science",
+  "native_result_sha256": "34dd8bbfe90dbb9963edd2403ede7d49b0d79986b5fb99518adba80057721b11",
+  "result": "inconclusive",
+  "status": "filed"
+ }
+}

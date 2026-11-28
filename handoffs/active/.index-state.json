@@ -4,7 +4,7 @@
       "blocked": 25,
       "handoffs": 13,
       "oldest_advance": "2026-11-07",
-      "open": 581
+      "open": 584
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -16,7 +16,7 @@
       "blocked": 2,
       "handoffs": 4,
       "oldest_advance": "2026-11-20",
-      "open": 264
+      "open": 266
     },
     "reviewer-control-plane-index.md": {
       "blocked": 8,
@@ -28,13 +28,13 @@
       "blocked": 12,
       "handoffs": 9,
       "oldest_advance": "2026-11-05",
-      "open": 497
+      "open": 498
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
       "handoffs": 2,
       "oldest_advance": "2026-10-03",
-      "open": 112
+      "open": 113
     }
   },
   "duplicates": {},
@@ -45,7 +45,7 @@
       "closed": 157,
       "guarded": 0,
       "last_advanced": "2026-11-26",
-      "open": 46,
+      "open": 48,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -54,7 +54,7 @@
       },
       "row_id": "INF-82",
       "state": "active",
-      "total": 204,
+      "total": 206,
       "tracks": [
         {
           "blocked": 0,
@@ -78,7 +78,7 @@
           "line": 21,
           "markers": 1,
           "name": "autokernel-cross-workload-keep-gate",
-          "open": 10
+          "open": 11
         },
         {
           "blocked": 1,
@@ -92,16 +92,16 @@
             "RTG-58#kv-prefix-fork-and-paged-attention"
           ],
           "guarded": 0,
-          "line": 847,
+          "line": 853,
           "markers": 1,
           "name": "autokernel-all-devices-all-dimensions",
-          "open": 36
+          "open": 37
         }
       ]
     },
     "autokernel-loop.md": {
       "blocked": 0,
-      "closed": 1027,
+      "closed": 1029,
       "guarded": 0,
       "last_advanced": "2026-11-28",
       "needs_owner": 2,
@@ -114,11 +114,11 @@
       },
       "row_id": "INF-06",
       "state": "active",
-      "total": 1163,
+      "total": 1165,
       "tracks": [
         {
           "blocked": 0,
-          "closed": 473,
+          "closed": 475,
           "gates": [
             "INF-48#rocm-verify-profile-backend",
             "EVL-47",
@@ -136,7 +136,7 @@
           "closed": 5,
           "gates": [],
           "guarded": 0,
-          "line": 5587,
+          "line": 5601,
           "markers": 1,
           "name": "agent-collab-rnd-harness",
           "open": 1
@@ -146,7 +146,7 @@
           "closed": 20,
           "gates": [],
           "guarded": 0,
-          "line": 5672,
+          "line": 5686,
           "markers": 1,
           "name": "autokernel-restart-and-strip",
           "open": 2
@@ -161,7 +161,7 @@
             "INF-65"
           ],
           "guarded": 0,
-          "line": 5853,
+          "line": 5867,
           "markers": 1,
           "name": "autokernel-rebuild-program",
           "open": 7
@@ -175,7 +175,7 @@
             "INF-70#cpu-decode-roofline-program"
           ],
           "guarded": 0,
-          "line": 7738,
+          "line": 7752,
           "markers": 1,
           "name": "autokernel-unified-surface-program",
           "open": 29
@@ -187,7 +187,7 @@
             "INF-06#autokernel-unified-surface-program"
           ],
           "guarded": 0,
-          "line": 11090,
+          "line": 11104,
           "markers": 1,
           "name": "autokernel-concurrent-target-coordination",
           "open": 12
@@ -211,7 +211,7 @@
             "UFH-01#harness-selection-and-integration"
           ],
           "guarded": 0,
-          "line": 11337,
+          "line": 11351,
           "markers": 1,
           "name": "autokernel-orchestrator-actor-backend",
           "open": 14
@@ -223,7 +223,7 @@
             "INF-06"
           ],
           "guarded": 0,
-          "line": 11957,
+          "line": 11971,
           "markers": 1,
           "name": "autokernel-roofline-surface-loop",
           "open": 8
@@ -557,7 +557,7 @@
       "guarded": 0,
       "last_advanced": "2026-11-26",
       "needs_owner": 1,
-      "open": 46,
+      "open": 47,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -566,7 +566,7 @@
       },
       "row_id": "RTG-08",
       "state": "active",
-      "total": 260,
+      "total": 261,
       "tracks": [
         {
           "blocked": 1,
@@ -586,14 +586,14 @@
           "line": 387,
           "markers": 1,
           "name": "delegation-context-preassembly",
-          "open": 9
+          "open": 10
         },
         {
           "blocked": 0,
           "closed": 3,
           "gates": [],
           "guarded": 0,
-          "line": 631,
+          "line": 637,
           "markers": 1,
           "name": "memento-block-reasoning-compression",
           "open": 0
@@ -603,7 +603,7 @@
           "closed": 10,
           "gates": [],
           "guarded": 0,
-          "line": 897,
+          "line": 903,
           "markers": 1,
           "name": "per-request-reasoning-budget",
           "open": 5
@@ -613,7 +613,7 @@
           "closed": 11,
           "gates": [],
           "guarded": 0,
-          "line": 1409,
+          "line": 1415,
           "markers": 1,
           "name": "rao-redel-substrate-spike",
           "open": 4
@@ -623,7 +623,7 @@
           "closed": 29,
           "gates": [],
           "guarded": 0,
-          "line": 1946,
+          "line": 1952,
           "markers": 1,
           "name": "reasoning-compression",
           "open": 2
@@ -633,7 +633,7 @@
           "closed": 11,
           "gates": [],
           "guarded": 0,
-          "line": 2708,
+          "line": 2714,
           "markers": 1,
           "name": "reasoning-effort-levels",
           "open": 9
@@ -643,7 +643,7 @@
           "closed": 62,
           "gates": [],
           "guarded": 0,
-          "line": 3136,
+          "line": 3142,
           "markers": 1,
           "name": "tool-output-compression",
           "open": 6
@@ -653,7 +653,7 @@
           "closed": 5,
           "gates": null,
           "guarded": 0,
-          "line": 3817,
+          "line": 3823,
           "markers": 0,
           "name": "research-intake-harness-inference-2026-11-06",
           "open": 2
@@ -1095,12 +1095,12 @@
     },
     "harness-program.md": {
       "blocked": 1,
-      "closed": 276,
+      "closed": 277,
       "frozen": 14,
       "guarded": 0,
       "last_advanced": "2026-11-24",
       "needs_owner": 8,
-      "open": 105,
+      "open": 106,
       "owner_index": "user-facing-harness-index.md",
       "proposals_pending": 8,
       "prune": {
@@ -1110,7 +1110,7 @@
       },
       "row_id": "UFH-01",
       "state": "active",
-      "total": 396,
+      "total": 398,
       "tracks": [
         {
           "blocked": 0,
@@ -1130,14 +1130,14 @@
           "line": 18,
           "markers": 1,
           "name": "harness-selection-and-integration",
-          "open": 7
+          "open": 8
         },
         {
           "blocked": 0,
           "closed": 39,
           "gates": [],
           "guarded": 0,
-          "line": 444,
+          "line": 448,
           "markers": 1,
           "name": "repl-turn-efficiency",
           "open": 33
@@ -1147,7 +1147,7 @@
           "closed": 34,
           "gates": [],
           "guarded": 0,
-          "line": 942,
+          "line": 946,
           "markers": 1,
           "name": "qwen-chat-template-evaluation",
           "open": 6
@@ -1159,7 +1159,7 @@
             "UFH-01#harness-selection-and-integration"
           ],
           "guarded": 0,
-          "line": 1723,
+          "line": 1727,
           "markers": 1,
           "name": "harness-improvement-loop",
           "open": 11
@@ -1171,7 +1171,7 @@
             "UFH-01#harness-selection-and-integration"
           ],
           "guarded": 0,
-          "line": 2477,
+          "line": 2481,
           "markers": 1,
           "name": "opencode-shell-integration",
           "open": 2
@@ -1188,7 +1188,7 @@
             "UFH-01#harness-selection-and-integration"
           ],
           "guarded": 0,
-          "line": 2566,
+          "line": 2570,
           "markers": 1,
           "name": "repl-embedding-retrieval",
           "open": 16
@@ -1201,7 +1201,7 @@
             "UFH-01#harness-selection-and-integration"
           ],
           "guarded": 0,
-          "line": 3045,
+          "line": 3049,
           "markers": 1,
           "name": "agentic-serving-harness-fixes",
           "open": 28
@@ -1211,17 +1211,17 @@
           "closed": 7,
           "gates": null,
           "guarded": 0,
-          "line": 4012,
+          "line": 4016,
           "markers": 0,
           "name": "research-intake-harness-inference-2026-11-06",
           "open": 1
         },
         {
           "blocked": 0,
-          "closed": 0,
+          "closed": 1,
           "gates": [],
           "guarded": 0,
-          "line": 4052,
+          "line": 4056,
           "markers": 1,
           "name": "local-model-canary-followthrough",
           "open": 1
@@ -1234,7 +1234,7 @@
       "frozen": 3,
       "guarded": 0,
       "last_advanced": "2026-11-28",
-      "open": 26,
+      "open": 27,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1243,7 +1243,7 @@
       },
       "row_id": "INF-65",
       "state": "active",
-      "total": 310,
+      "total": 311,
       "tracks": [
         {
           "blocked": 0,
@@ -1269,14 +1269,14 @@
           "line": 22,
           "markers": 1,
           "name": "autokernel-champion-aggregate",
-          "open": 25
+          "open": 26
         },
         {
           "blocked": 0,
           "closed": 8,
           "gates": [],
           "guarded": 0,
-          "line": 2007,
+          "line": 2011,
           "markers": 1,
           "name": "fable5-window2-findings-03-portfolio-and-master-queue",
           "open": 0
@@ -1286,7 +1286,7 @@
           "closed": 12,
           "gates": [],
           "guarded": 0,
-          "line": 2135,
+          "line": 2139,
           "markers": 1,
           "name": "cpu-fused-decoder-blocks",
           "open": 1
@@ -1296,7 +1296,7 @@
           "closed": 11,
           "gates": [],
           "guarded": 0,
-          "line": 2468,
+          "line": 2472,
           "markers": 1,
           "name": "laguna-s21-cpu-port",
           "open": 0
@@ -1306,7 +1306,7 @@
           "closed": 7,
           "gates": [],
           "guarded": 0,
-          "line": 2569,
+          "line": 2573,
           "markers": 1,
           "name": "moe-spec-cpu-spec-dec-integration",
           "open": 0
@@ -1316,7 +1316,7 @@
           "closed": 7,
           "gates": [],
           "guarded": 0,
-          "line": 3123,
+          "line": 3127,
           "markers": 1,
           "name": "v9-kernel-per-request-speculative-params",
           "open": 0
@@ -1326,7 +1326,7 @@
           "closed": 0,
           "gates": null,
           "guarded": 0,
-          "line": 3261,
+          "line": 3265,
           "markers": 0,
           "name": "autokernel-all-devices-all-dimensions",
           "open": 0
@@ -1336,7 +1336,7 @@
           "closed": 0,
           "gates": null,
           "guarded": 0,
-          "line": 3268,
+          "line": 3272,
           "markers": 0,
           "name": "autokernel-cross-workload-keep-gate",
           "open": 0
@@ -1434,7 +1434,7 @@
     },
     "kv-cache-program.md": {
       "blocked": 6,
-      "closed": 448,
+      "closed": 450,
       "guarded": 0,
       "last_advanced": "2026-11-26",
       "open": 83,
@@ -1446,11 +1446,11 @@
       },
       "row_id": "RTG-58",
       "state": "active",
-      "total": 537,
+      "total": 539,
       "tracks": [
         {
           "blocked": 5,
-          "closed": 284,
+          "closed": 285,
           "gates": [
             "RTG-58#kv-unified-stack-rollout",
             "EVL-14",
@@ -1467,20 +1467,20 @@
           "closed": 24,
           "gates": [],
           "guarded": 0,
-          "line": 1961,
+          "line": 1972,
           "markers": 1,
           "name": "heterogeneous-slot-fabric-residency",
           "open": 7
         },
         {
           "blocked": 0,
-          "closed": 140,
+          "closed": 141,
           "gates": [
             "RTG-36",
             "INF-79"
           ],
           "guarded": 0,
-          "line": 2401,
+          "line": 2412,
           "markers": 1,
           "name": "kv-unified-stack-rollout",
           "open": 33
@@ -1627,7 +1627,7 @@
       "guarded": 0,
       "last_advanced": "2026-11-26",
       "needs_owner": 2,
-      "open": 45,
+      "open": 46,
       "owner_index": "research-evaluation-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1636,7 +1636,7 @@
       },
       "row_id": "EVL-02",
       "state": "active",
-      "total": 182,
+      "total": 183,
       "tracks": [
         {
           "blocked": 1,
@@ -1647,14 +1647,14 @@
           "line": 17,
           "markers": 1,
           "name": "model-evaluation-queue",
-          "open": 26
+          "open": 27
         },
         {
           "blocked": 0,
           "closed": 4,
           "gates": [],
           "guarded": 0,
-          "line": 1042,
+          "line": 1046,
           "markers": 1,
           "name": "angelslim-techniques-evaluation",
           "open": 0
@@ -1664,7 +1664,7 @@
           "closed": 4,
           "gates": [],
           "guarded": 0,
-          "line": 1067,
+          "line": 1071,
           "markers": 1,
           "name": "delta-mem-reproduction",
           "open": 4
@@ -1674,7 +1674,7 @@
           "closed": 5,
           "gates": [],
           "guarded": 0,
-          "line": 1093,
+          "line": 1097,
           "markers": 1,
           "name": "ernie-image-turbo-evaluation",
           "open": 2
@@ -1684,7 +1684,7 @@
           "closed": 7,
           "gates": [],
           "guarded": 0,
-          "line": 1192,
+          "line": 1196,
           "markers": 1,
           "name": "gpu-cot-scaffold-sidecar",
           "open": 0
@@ -1694,7 +1694,7 @@
           "closed": 3,
           "gates": [],
           "guarded": 0,
-          "line": 1218,
+          "line": 1222,
           "markers": 1,
           "name": "lightning-attention-port",
           "open": 0
@@ -1704,7 +1704,7 @@
           "closed": 4,
           "gates": [],
           "guarded": 0,
-          "line": 1289,
+          "line": 1293,
           "markers": 1,
           "name": "minddr-deep-research-mode",
           "open": 1
@@ -1714,7 +1714,7 @@
           "closed": 0,
           "gates": [],
           "guarded": 0,
-          "line": 1353,
+          "line": 1357,
           "markers": 1,
           "name": "minimax-h3-video-generation-evaluation",
           "open": 1
@@ -1724,7 +1724,7 @@
           "closed": 6,
           "gates": [],
           "guarded": 0,
-          "line": 1376,
+          "line": 1380,
           "markers": 1,
           "name": "qwen-mtp-llamacpp-port",
           "open": 1
@@ -1734,7 +1734,7 @@
           "closed": 2,
           "gates": [],
           "guarded": 0,
-          "line": 1393,
+          "line": 1397,
           "markers": 1,
           "name": "strand-rust-coder-rustevo2-verification",
           "open": 1
@@ -1744,7 +1744,7 @@
           "closed": 0,
           "gates": [],
           "guarded": 0,
-          "line": 1406,
+          "line": 1410,
           "markers": 1,
           "name": "summary-token-attention-readiness",
           "open": 0
@@ -1754,7 +1754,7 @@
           "closed": 1,
           "gates": [],
           "guarded": 0,
-          "line": 1420,
+          "line": 1424,
           "markers": 1,
           "name": "tidar-one-pass-variant-b",
           "open": 0
@@ -1764,7 +1764,7 @@
           "closed": 1,
           "gates": [],
           "guarded": 0,
-          "line": 1432,
+          "line": 1436,
           "markers": 1,
           "name": "meq-carve-gpu-serving-tie-in-program",
           "open": 2
@@ -1774,7 +1774,7 @@
           "closed": 1,
           "gates": [],
           "guarded": 0,
-          "line": 1443,
+          "line": 1447,
           "markers": 1,
           "name": "meq-carve-gpu-acceleration-path",
           "open": 0
@@ -1784,7 +1784,7 @@
           "closed": 0,
           "gates": [],
           "guarded": 0,
-          "line": 1452,
+          "line": 1456,
           "markers": 1,
           "name": "meq-carve-eval-tower-verification",
           "open": 0
@@ -1794,7 +1794,7 @@
           "closed": 0,
           "gates": [],
           "guarded": 0,
-          "line": 1460,
+          "line": 1464,
           "markers": 1,
           "name": "meq-carve-multiscreen-attention-evaluation",
           "open": 0
@@ -1804,7 +1804,7 @@
           "closed": 0,
           "gates": [],
           "guarded": 0,
-          "line": 1467,
+          "line": 1471,
           "markers": 1,
           "name": "meq-carve-speculative-decoding-mtp-refresh",
           "open": 0
@@ -1816,7 +1816,7 @@
             "INF-77"
           ],
           "guarded": 0,
-          "line": 1475,
+          "line": 1479,
           "markers": 1,
           "name": "meq-carve-glm52-reviewer-capability-gates",
           "open": 1
@@ -1826,7 +1826,7 @@
           "closed": 0,
           "gates": [],
           "guarded": 0,
-          "line": 1489,
+          "line": 1493,
           "markers": 1,
           "name": "meq-carve-typed-decision-plane",
           "open": 1
@@ -1838,7 +1838,7 @@
             "UFH-01#agentic-serving-harness-fixes"
           ],
           "guarded": 0,
-          "line": 1496,
+          "line": 1500,
           "markers": 1,
           "name": "meq-carve-routing-intelligence",
           "open": 0
@@ -1848,7 +1848,7 @@
           "closed": 0,
           "gates": [],
           "guarded": 0,
-          "line": 1506,
+          "line": 1510,
           "markers": 1,
           "name": "meq-carve-memento-block-reasoning-compression",
           "open": 0
@@ -1858,7 +1858,7 @@
           "closed": 1,
           "gates": [],
           "guarded": 0,
-          "line": 1520,
+          "line": 1524,
           "markers": 1,
           "name": "meq-carve-frontier-f3-data-flywheel",
           "open": 0
@@ -1868,7 +1868,7 @@
           "closed": 0,
           "gates": [],
           "guarded": 0,
-          "line": 1528,
+          "line": 1532,
           "markers": 1,
           "name": "meq-carve-tq3-quantization-evaluation",
           "open": 0
@@ -1878,7 +1878,7 @@
           "closed": 0,
           "gates": [],
           "guarded": 0,
-          "line": 1535,
+          "line": 1539,
           "markers": 1,
           "name": "meq-carve-multimodal-pipeline",
           "open": 0
@@ -1888,7 +1888,7 @@
           "closed": 0,
           "gates": [],
           "guarded": 0,
-          "line": 1542,
+          "line": 1546,
           "markers": 1,
           "name": "meq-carve-opendataloader-pipeline-integration",
           "open": 0
@@ -1898,7 +1898,7 @@
           "closed": 0,
           "gates": [],
           "guarded": 0,
-          "line": 1549,
+          "line": 1553,
           "markers": 1,
           "name": "meq-carve-document-parser-table-bench",
           "open": 0
@@ -1908,7 +1908,7 @@
           "closed": 0,
           "gates": [],
           "guarded": 0,
-          "line": 1556,
+          "line": 1560,
           "markers": 1,
           "name": "meq-carve-fable5-window2-findings-05c-mi210-lever-category-matrix",
           "open": 1
@@ -1929,7 +1929,7 @@
             "RTG-34#handoff-index-and-backlog-graph"
           ],
           "guarded": 0,
-          "line": 1573,
+          "line": 1577,
           "markers": 1,
           "name": "meq-carve-reboot-gated-inventory-and-staging",
           "open": 1
@@ -1939,7 +1939,7 @@
           "closed": 0,
           "gates": [],
           "guarded": 0,
-          "line": 1584,
+          "line": 1588,
           "markers": 1,
           "name": "meq-carve-repl-turn-efficiency",
           "open": 1
@@ -1949,7 +1949,7 @@
           "closed": 10,
           "gates": [],
           "guarded": 0,
-          "line": 1591,
+          "line": 1595,
           "markers": 1,
           "name": "gpu-candidates-surface-qwen38-update",
           "open": 0
@@ -1961,7 +1961,7 @@
             "EVL-08"
           ],
           "guarded": 0,
-          "line": 1747,
+          "line": 1751,
           "markers": 1,
           "name": "paw-compiled-specialists",
           "open": 2
@@ -2065,7 +2065,7 @@
     },
     "quantization-and-low-bit.md": {
       "blocked": 1,
-      "closed": 71,
+      "closed": 72,
       "guarded": 0,
       "last_advanced": "2026-11-26",
       "open": 40,
@@ -2077,7 +2077,7 @@
       },
       "row_id": "INF-80",
       "state": "active",
-      "total": 112,
+      "total": 113,
       "tracks": [
         {
           "blocked": 0,
@@ -2091,7 +2091,7 @@
         },
         {
           "blocked": 0,
-          "closed": 30,
+          "closed": 31,
           "gates": [],
           "guarded": 0,
           "line": 242,
@@ -2104,7 +2104,7 @@
           "closed": 20,
           "gates": [],
           "guarded": 0,
-          "line": 771,
+          "line": 777,
           "markers": 1,
           "name": "tq3-quantization-evaluation",
           "open": 4
@@ -2641,12 +2641,12 @@
     },
     "vidya-belief-substrate-program.md": {
       "blocked": 0,
-      "closed": 486,
+      "closed": 487,
       "frozen": 3,
       "guarded": 0,
       "last_advanced": "2026-11-25",
       "needs_owner": 8,
-      "open": 138,
+      "open": 139,
       "owner_index": "research-evaluation-index.md",
       "proposals_pending": 8,
       "prune": {
@@ -2656,7 +2656,7 @@
       },
       "row_id": "EVL-47",
       "state": "active",
-      "total": 627
+      "total": 629
     },
     "workspace-58-champion-calibration.md": {
       "blocked": 0,
@@ -2968,7 +2968,7 @@
       "id": "UFH-01",
       "index": "user-facing-harness-index.md",
       "line": 18,
-      "next_action": "Land CODEMODE-AB-V2 r2 rows, then CODEMODE-REL-FLIP; measure CM-2..CM-5; then UFH-TE-2 dispatch guard, HIL-RE-1",
+      "next_action": "CODEMODE-AB-V2 r2 \u2192 CODEMODE-REL-FLIP \u2192 CM-2..CM-5 \u2192 UFH-TE-2, HIL-RE-1. Canary: finish HS-LOCAL-CANARY-INTEGRATE paid disclosure.",
       "track": "harness selection and integration"
     },
     "UFH-13": {

@@ -387,6 +387,12 @@ Operator-approved 2026-10-31 (plan revision 2, `research/intake-stage3-plan-2026
 ## Track: delegation-context-preassembly
 <!-- gate: none -->
 
+### Backlog
+- [ ] **CTX-ARCHIVE-ROUNDTRIP** [non-inference] Replay range collapse and tagged original-event retrieval against the incumbent compactor on frozen tool-use histories, measuring evidence recovery, task correctness and total tokens.
+      · done when: CTX-ARCHIVE-ROUNDTRIP.json contains the pinned incumbent, inputs, per-item outcomes, missing cases and disposition under the acceptance conditions above.
+      · gate: none
+      · inputs: research/deep-dives/intake-nov28-gdn-serving/intake-3041.md
+
 > Folded from `handoffs/active/delegation-context-preassembly.md` @ `7e268b4de29c` on 2026-11-02 (BRF-T1-F6, route 1a, operator D1/D5; retired row RTG-10 → RTG-08). Body moved verbatim, headings demoted two levels to nest under this track; every open and closed box kept its text and ID.
 
 ### Delegation Context Pre-Assembly (Budget-Bounded)

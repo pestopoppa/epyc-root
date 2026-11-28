@@ -2,7 +2,7 @@
 
 > **Fold destination** (BRF-T1-F5, BRF-T1-1, route 1a, 2026-11-02): renamed from `exl3-cpu-mi210-implementation.md`; absorbs 2 handoff(s) as `## Track:` sections at the end of this file (`iqk-iquant-enablement.md`, `tq3-quantization-evaluation.md`). The body above the first track is the former `exl3-cpu-mi210-implementation.md`.
 
-**Scratch**: `/mnt/raid0/llm/tmp/exl3-graph-replay/` · worktrees: `/mnt/raid0/llm/worktrees/exl3-graph-*` (new graph-replay work; historical evidence paths below remain unchanged)
+**Scratch**: `/mnt/raid0/llm/tmp/p3-iq23-sign-c22-20261128/` (retain through review), `/mnt/raid0/llm/tmp/exl3-graph-replay/` · worktrees: `/mnt/raid0/llm/worktrees/exl3-graph-*` (new graph-replay work; historical evidence paths below remain unchanged)
 
 **Status**: active experimental implementation program
 **Row**: INF-80
@@ -380,6 +380,12 @@ can be completed.
 - [ ] **IQ4-PERM-PLACEMENT** [non-inference] Compare emitted permutes, register pressure, waits and MFMA issue for observed IQ4_XS/NL hot shapes; inventory MMQ separately from MMVQ. Require exact nibble/scale/sign reconstruction and an attributable decode bottleneck before moving decode or extending the design to EXL3.
       · done when: Freeze the full nibble, sign and scale oracle and retained kernel traces; compare existing permute helper with alternative decode-to-issue placement at equal layout. On wave64 price VGPR occupancy, 64 KB LDS per CU, memory stalls, MFMA issue and spills. Reject a numerical mismatch; require improvement on later actual shapes before a served trial. CPU analogue is lane-local byte shuffles plus widened signed dot, measured separately.
       · gate: none        · inputs: `research/deep-dives/intake-nov27-kernel-systems/stage3-plan.md` `research/deep-dives/intake-nov27-kernel-systems/intake-3007.md` `research/deep-dives/intake-nov27-kernel-systems/intake-3021.md`
+- [x] **IQ23-SWAR-COVERAGE** [non-inference] Classify live IQ2/IQ3 MMVQ and MMQ shapes and exhaustively compare the candidate byte-negation against their current signed decode before choosing a kernel variant. ✅ 2026-11-28 [belief: cc]
+      · done when: IQ23-SWAR-COVERAGE.json contains the pinned incumbent, inputs, per-item outcomes, missing cases and disposition under the acceptance conditions above.
+      · gate: none
+      · inputs: research/deep-dives/intake-nov28-gdn-serving/intake-3034.md
+
+  Arithmetic passes for all five actual codebooks: 84,279,296 caller inputs and 1,548,384 stress cases, no in-domain mismatch. Zero IQ2/IQ3 dispatches in 225,778 exact current C22 GPU dispatches. Q38FN IQ3_S experts execute on CPU, which already has a different AVX-512 signed-activation path. Historical Bolt is a positive control, not a current speed claim. No v11 HIP nomination. [Packet](../../artifacts/analysis/p3-iq23-sign-c22-20261128/README.md).
 
 ### iqk IQ-quant Enablement — shipped in v8, residual research active
 
