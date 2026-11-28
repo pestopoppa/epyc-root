@@ -1,0 +1,60 @@
+{
+  "engine_cleanup_scope": "/mnt/raid0/llm/tmp/ap-w66-preserve-quality-20261128-r2/engine-workdir",
+  "filler_engine_sha256": "b1d8feafc1fe3ea374a555c02342e069991efa8a2b8b82a144303b92eea8c922",
+  "initial_preflight_sha256": "8371657501a331e8b9e7abc863b36ca8d4f348bf8af0abf91fdbaa3699875685",
+  "operator_instruction_observation_sha256": "6f5153319607fb1926225982318d7eac203c0056b139655a015731cdb8674e0d",
+  "original_failed_ended_sha256": "e029919e74216b99d52a72c48c3c2a6c95826684442ad5b70db9852ac83ae541",
+  "original_mode_changes": {
+    "pfxc-summary/refs": 2,
+    "pfxc-summary/session": 45,
+    "pfxc-summary/work": 0,
+    "w66-repair/refs": 2,
+    "w66-repair/session": 383,
+    "w66-repair/work": 0
+  },
+  "original_mode_delta_sha256": "36a795229716d50d9e3315f65458474d810a7cca21c9d2fd3fa2b9052aa6e2d7",
+  "original_native_continuations_before_recovery": 0,
+  "parent_archive_manifest_sha256": "c3ee19108b87a3eb7c6c8517c7be4b570f777b4ea74e21b63a0e3371473dd06b",
+  "recorded_utc": "2026-11-28T22:38:56.966059+00:00",
+  "rows": [
+    {
+      "estimate_s": 1320,
+      "id": "codexni-ap-w66-preserve-w66-repair-1-20261128-r2",
+      "launcher_sha256": "b00c9910dc2a383872cdc917a0063311c01df654eaacdc76c12892cf31576bd2",
+      "pair": "w66-repair-1",
+      "port": 27563,
+      "spec": "/mnt/raid0/llm/tmp/ap-w66-preserve-quality-20261128-r2/rows-currentboot/w66-repair-1/spec.json",
+      "spec_sha256": "a1e4b222b23b1df0475d1a220dff162d8dcb61d18629730a93e901b770df3a8b"
+    },
+    {
+      "estimate_s": 1080,
+      "id": "codexni-ap-w66-preserve-pfxc-summary-1-20261128-r2",
+      "launcher_sha256": "55da83083ce021f5fa1518d955bcf0ce0bd119a72467961eac8a59691eb53df9",
+      "pair": "pfxc-summary-1",
+      "port": 28460,
+      "spec": "/mnt/raid0/llm/tmp/ap-w66-preserve-quality-20261128-r2/rows-currentboot/pfxc-summary-1/spec.json",
+      "spec_sha256": "91cfb9be66d691ca58749e6c87f5a9cd331453253ace3eaac03c1bb7d9afe05f"
+    },
+    {
+      "estimate_s": 1320,
+      "id": "codexni-ap-w66-preserve-w66-repair-2-20261128-r2",
+      "launcher_sha256": "2bf0cd09d484a09c9f811cfa7cac7709685da6bccb1a4b7e6c4d588428e2435a",
+      "pair": "w66-repair-2",
+      "port": 27901,
+      "spec": "/mnt/raid0/llm/tmp/ap-w66-preserve-quality-20261128-r2/rows-currentboot/w66-repair-2/spec.json",
+      "spec_sha256": "020d230f2a482e4a77a5eabff6deb4e0f134fd458988d033ebbcab92a455f3b5"
+    },
+    {
+      "estimate_s": 1080,
+      "id": "codexni-ap-w66-preserve-pfxc-summary-2-20261128-r2",
+      "launcher_sha256": "dd80cf6640cc8e05a649d399f6ebb1c776ce731a3bc88f29f0962ae4b704b03a",
+      "pair": "pfxc-summary-2",
+      "port": 27841,
+      "spec": "/mnt/raid0/llm/tmp/ap-w66-preserve-quality-20261128-r2/rows-currentboot/pfxc-summary-2/spec.json",
+      "spec_sha256": "7d08dc89f34e53aa79ec25eda53762dc3a50ea9df4dfa9f682460f7364fd437c"
+    }
+  ],
+  "schema": "epyc.ap-w66.working-directory-recovery.v1",
+  "scientific_inputs_or_rules_changed": false,
+  "unmodified_scientific_source_sha256": "cacb515dc58011d6bc70829b0ee565cadf367ed8be6d0798fdb3dda059273991"
+}

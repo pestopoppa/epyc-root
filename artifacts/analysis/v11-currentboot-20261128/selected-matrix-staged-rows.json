@@ -1,0 +1,66 @@
+{
+  "candidate_binding_sha256": "bb0e1aba93fab5f927d1c7677c872eee58fc6d1880728ed06c7919b8aaf5de4b",
+  "preparation_only": true,
+  "rows": [
+    {
+      "row": "v11-signed-matrix-a3b-gpu-resolution-20261128",
+      "server": "a3b_gpu",
+      "scope": "resolution-only",
+      "spec": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/bindings/c22-plus-n10/rows/v11-signed-matrix-a3b-gpu-resolution-20261128/spec.json",
+      "spec_sha256": "f170123535118a29b59905c5a565c2cddc4a79055817263cfb9a85ad185f82e6",
+      "input_pins": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/bindings/c22-plus-n10/a3b_gpu-input-pins.json",
+      "input_pins_sha256": "c7d1feea84a3264862f9cc58bf4c3e2718d6a4e9c8b7d2caaf52cf4b76c4d8d9",
+      "exact_vl_placement_approval_pending": false
+    },
+    {
+      "row": "v11-signed-matrix-27b-gpu-grid-20261128",
+      "server": "27b_gpu",
+      "scope": "grid-only",
+      "spec": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/bindings/c22-plus-n10/rows/v11-signed-matrix-27b-gpu-grid-20261128/spec.json",
+      "spec_sha256": "44a6af1663699ba09ce1326ce20a18798337d9dda911e55608c88cbb29c59c07",
+      "input_pins": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/bindings/c22-plus-n10/27b_gpu-input-pins.json",
+      "input_pins_sha256": "59cbe89dc0117fe6d377c9ac50b1b4a821d53ee006c4941f11fea2cb64313f9e",
+      "exact_vl_placement_approval_pending": false
+    },
+    {
+      "row": "v11-signed-matrix-a3b-gpu-grid-20261128",
+      "server": "a3b_gpu",
+      "scope": "grid-only",
+      "spec": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/bindings/c22-plus-n10/rows/v11-signed-matrix-a3b-gpu-grid-20261128/spec.json",
+      "spec_sha256": "aa9666acca22e1865b792be708d325cb617ecd379c7d34040c0ffd87cec8621d",
+      "input_pins": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/bindings/c22-plus-n10/a3b_gpu-input-pins.json",
+      "input_pins_sha256": "c7d1feea84a3264862f9cc58bf4c3e2718d6a4e9c8b7d2caaf52cf4b76c4d8d9",
+      "exact_vl_placement_approval_pending": false
+    },
+    {
+      "row": "v11-signed-matrix-a3b-cpu-grid-20261128",
+      "server": "a3b_cpu",
+      "scope": "grid-only",
+      "spec": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/bindings/c22-plus-n10/rows/v11-signed-matrix-a3b-cpu-grid-20261128/spec.json",
+      "spec_sha256": "2f4e76633f132087bcf7fcff7987ba8829a7923f361a13615b50969913f45184",
+      "input_pins": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/bindings/c22-plus-n10/a3b_cpu-input-pins.json",
+      "input_pins_sha256": "906517305ea69556e9e544155329b38fb21f2b2a305102afbdd75ed4e5b884f2",
+      "exact_vl_placement_approval_pending": false
+    },
+    {
+      "row": "v11-signed-matrix-q38fn-cpu-grid-20261128",
+      "server": "q38fn_cpu",
+      "scope": "grid-only",
+      "spec": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/bindings/c22-plus-n10/rows/v11-signed-matrix-q38fn-cpu-grid-20261128/spec.json",
+      "spec_sha256": "86b5987afd297a20360e2b57de1bcaf176a15620e19289094082705ade560c50",
+      "input_pins": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/bindings/c22-plus-n10/q38fn_cpu-input-pins.json",
+      "input_pins_sha256": "5ca8e60af1a244ab7b4dc2e0d6aa0d2e9a2671477c287fbc678467205dfb85f9",
+      "exact_vl_placement_approval_pending": false
+    },
+    {
+      "row": "v11-signed-matrix-vl30b-cpu-grid-20261128",
+      "server": "vl30b_cpu",
+      "scope": "grid-only",
+      "spec": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/bindings/c22-plus-n10/rows/v11-signed-matrix-vl30b-cpu-grid-20261128/spec.json",
+      "spec_sha256": "6eaea26184630124f45955a9291dc00d3fc9ea7c2e7dd3c6518810204801a2b7",
+      "input_pins": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/bindings/c22-plus-n10/vl30b_cpu-input-pins.json",
+      "input_pins_sha256": "064fc5133afcdd41249f94d5e6567b72a997b1fe436d87bb41843739df6054cf",
+      "exact_vl_placement_approval_pending": true
+    }
+  ]
+}
