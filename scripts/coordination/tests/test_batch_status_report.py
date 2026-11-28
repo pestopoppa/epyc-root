@@ -4,6 +4,7 @@
 Renders from in-memory manifest+ledger dicts (no yaml needed) and also tests the
 .json loader path. Stdlib unittest.
 """
+import copy
 import json
 import sys
 import tempfile
@@ -189,6 +190,35 @@ class TestReportModel(unittest.TestCase):
         )
         self.assertEqual(report["eligible"][0]["task_id"], task_id)
         self.assertEqual(report["eligible"][0]["priority"], priority)
+
+
+    def test_all_table_surfaces_escape_and_json_preserves_source(self):
+        value = "raw\\|cell\r\nnext"
+        # Independent literal expectation detects shared-helper regressions.
+        escaped = r"raw\\\|cell next"
+        row = {"task_id": value, "phase": value, "priority": value,
+               "driver": value, "status": value}
+        report = bsr.build_report({"entries": [entry("fixture", 0)]}, [])
+        report["summary"]["by_status"] = {value: 1}
+        report["eligible"] = [dict(row)]
+        report["operator_gate_blocked"] = [
+            dict(row, operator_gate_blockers=[{"gate": value, "reason": value}])]
+        original = copy.deepcopy(report)
+        markdown = bsr.render_markdown(report)
+        self.assertIn(f"| {escaped} | 1 |", markdown.splitlines())
+        self.assertIn("| " + " | ".join([escaped] * 5) + " |", markdown.splitlines())
+        self.assertIn(f"| {escaped} | {escaped} | {escaped} | {escaped} ({escaped}) |",
+                      markdown.splitlines())
+        # The load-aware branch replaces the eligible table with runnable rows.
+        report["current_load"] = {"state": "busy"}
+        report["runnable"] = [dict(row)]
+        report["load_blocked"] = [dict(row, load_blockers=[value])]
+        markdown = bsr.render_markdown(report)
+        self.assertIn("| " + " | ".join([escaped] * 5) + " |", markdown.splitlines())
+        self.assertIn("| " + " | ".join([escaped] * 4) + " |", markdown.splitlines())
+        self.assertEqual(json.loads(json.dumps(report))["load_blocked"][0]["load_blockers"], [value])
+        self.assertEqual(json.loads(json.dumps(original))["summary"]["by_status"], {value: 1})
+        self.assertEqual(report["eligible"], original["eligible"])
 
     def test_load_report_separates_operator_eligible_from_runnable(self):
         manifest = {

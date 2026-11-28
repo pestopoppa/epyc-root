@@ -154,3 +154,10 @@ The opt-in regression exercises the dispatch path, a real stock client and a scr
 taskset -c 0-71 env TASKFLOW_FULLTOOLS_E2E=1 python3 -m pytest -q \
     tests/coordination/test_taskflow_local_fulltools_e2e.py --basetemp "$FRESH_PRIVATE_TEST_DIR"
 ```
+
+
+### Checks for multiple output surfaces
+
+For a formatting task, the owner enumerates affected outputs in `OwnerChecks.required_surfaces` and assigns those names to `OwnerCommand.surfaces`. The dispatcher refuses acceptance when any required surface lacks a check. Every declared command must pass. The private receipt records the required surfaces and the commands that cover them.
+
+For the batch report, the surface inventory includes the counts table, eligible entries, runnable entries, load-blocked entries, operator-gated entries and JSON. A single pinned validator may exercise all six. It should test a literal backslash, pipe and multiline value in every dynamic column, preserve the unescaped values in JSON, and exercise both load-aware and load-unaware rendering. Existing callers that omit a surface inventory retain their current owner-check behavior. The inventory describes the owner's coverage commitment. Independent review still needs to establish that the validator actually exercises each surface.
