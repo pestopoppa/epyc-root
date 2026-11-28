@@ -5,10 +5,14 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts" / "coordination"))
 sys.path.insert(0, str(ROOT / "scripts" / "handoffs"))
 from taskflow import brief as B, dispatch, schema  # noqa: E402
+
+pytestmark = pytest.mark.usefixtures("fixture_sandbox_checks")
 
 BOX = "- [ ] **XR-1** [non-inference] make `parse` in `scripts/x.py` of epyc-orchestrator strip whitespace"
 TEST = "pytest -q -p no:cacheprovider tests/test_x.py"

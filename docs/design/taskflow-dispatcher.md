@@ -108,7 +108,7 @@ are covered in [`task-brief-layer.md`](task-brief-layer.md) §5.
 | Created fresh: `git worktree add -b taskflow/<run>/<n>-<hash>` at the repo's `origin/main` | `make_lane` | Stage 1 (104a8f154) |
 | Short path `/mnt/raid0/llm/tf/<4 hex>` (`TASKFLOW_LANE_ROOT`); the 35B miscopied long digit-heavy paths | `make_lane` | 1cf100405 |
 | One worker per worktree: an existing lane path is refused (`LaneRefused`) | `make_lane` | new |
-| No branch switching, no commit, no push by the worker: POLICY plus the shell deny list (`git checkout/commit/push/reset/stash/restore`) | `harness/local_llm.py` | Stage 1 |
+| Only the dispatcher writes the lane branch. Local workers use an independent private checkout and return a scope-checked patch. | `harness/opencode_derived/workspace.py`, `commit_lane` | Local full-tools integration |
 | The DISPATCHER commits the worker's tree on the lane branch (pathspec from `git status`, `.taskflow-refs/` excluded); only `--apply` (`churn/wrapup.py`) pushes, under the owning handoff's slug | `commit_lane`, `apply_tick` | Stage 1 |
 | Disposal after verify: `git worktree remove` without `--force` and never `prune`; a dirty lane is first committed as WIP on its own branch, so nothing is lost | `drop_lane` | new (dirty-lane commit) |
 | Failed or aborted lanes with work (`rejected`/`error`/`unchecked`, not `no-change`) are kept for `TASKFLOW_KEEP_FAILED_H` (24 h) for forensics; `diff.patch` and the local branch are kept too | `keep_lane` | new |
@@ -116,3 +116,33 @@ are covered in [`task-brief-layer.md`](task-brief-layer.md) §5.
 | Orphan sweep: `dispatch.py sweep` removes kept lanes past their keep-until time, live lanes older than the keep window (dead dispatcher), and lane dirs with no metadata | `sweep_lanes` | new |
 
 Each lane has `<root>/<hex>.lane.json` (repo, branch, base, created, state, keep_until). Tests: `tests/coordination/test_taskflow_stage1.py::test_lifecycle_*`.
+
+## Local dispatch through stock OpenCode
+
+`dispatch.py run` and Python callers of `dispatch.run(..., family="local")` use stock OpenCode 2.2.5 Build in a private Docker container. The controller copies the tracked task checkout and declared references into the sandbox. The worker has its usual code tools, including Code Mode and subagents. The container can reach the local model bridge. External web requests are unavailable in this private profile. The controller admits an in-scope candidate patch into the disposable Taskflow lane.
+
+Run against the loopback endpoint of the C22 server assigned to the row. The caller owns the server, model, template, loaded-library evidence and slot allocation. The dispatcher starts workers and check containers. For example, with an existing task packet and endpoint:
+
+```bash
+taskset -c 0-71 python3 scripts/coordination/taskflow/dispatch.py run \
+    --tasks "$TASK_PACKET" --endpoint "$LOCAL_C22_ENDPOINT" --out "$PRIVATE_RUN_DIR" \
+    --no-gitnexus-trigger
+```
+
+The default worker is A3B with thinking off. The qualified A3B, 27B and Flash-Next aliases preserve prior reasoning across ordinary turns and corrective continuations. A packet can explicitly set `thinking` and `preserve_thinking` independently. Worker and acceptance containers default to CPUs 0–71 and memory nodes 0–2 on this host. The model server keeps its separately assigned placement.
+
+Each task has a `status.json` showing its current phase. The terminal `ledger.jsonl` records the outcome and usage. The private attempt directories contain the stock session, effective requests, candidate patches and local check diagnostics. Treat those directories as private task data. On a correctable partial patch, the controller can resume the same session once with the diagnostic. Wall time, turns and tokens come from the remaining task budget, with correction caps of 300 seconds, 12 turns and 32,768 generated tokens. The ledger meters prompt and cache reads separately. A further failure ends the attempt. The optional local reviewer and the existing landing controls remain available. Dispatching a worker never implies permission to apply its patch.
+
+The pinned asset bundle lives under `/mnt/raid0/llm/harness/taskflow`. To provision another Docker-visible store from matching assets, run the installer below with the stock executable and the complete qualified CPython 3.12 dependency directory. The installer verifies the executable and package tree before publishing the bundle. The local Docker daemon must already have the image identified by `sandbox.IMAGE`.
+
+```bash
+PYTHONPATH=scripts/coordination python3 -m taskflow.harness.opencode_derived.assets \
+    --executable "$STOCK_OPENCODE" --python-packages "$QUALIFIED_PY312_PACKAGES"
+```
+
+The opt-in regression exercises the dispatch path, a real stock client and a scripted loopback model. Use a newly allocated private scratch directory for pytest's `--basetemp`.
+
+```bash
+taskset -c 0-71 env TASKFLOW_FULLTOOLS_E2E=1 python3 -m pytest -q \
+    tests/coordination/test_taskflow_local_fulltools_e2e.py --basetemp "$FRESH_PRIVATE_TEST_DIR"
+```

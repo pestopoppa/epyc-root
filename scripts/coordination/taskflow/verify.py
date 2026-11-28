@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import fnmatch
 import re
+import shlex
 import subprocess
 import sys
 from pathlib import Path
@@ -32,6 +33,7 @@ from . import external_refs
 
 ROOT = Path(__file__).resolve().parents[3]
 TEST_TIMEOUT_S = 300
+VALIDATOR_DIR = Path(__file__).resolve().parent
 
 
 def _git(lane: Path, *args: str) -> str:
@@ -362,7 +364,26 @@ def _done_when():
         sys.path.pop(0)
 
 
-def _candidate_contract(task_id: str, lane: Path, acceptance: str | None) -> str | None:
+def _candidate_contract(task_id: str, lane: Path, acceptance: str | None, run_checks=None) -> str | None:
+    if run_checks is not None:
+        if task_id == "LOOP-62":
+            from . import loop_contract
+
+            return loop_contract.validate(lane, committed=True)
+        if task_id == "TU-GR-1":
+            command = "python3 -I -B /taskflow-validators/local_check_cli.py TU-GR-1 " + shlex.quote(acceptance or "")
+            files = (VALIDATOR_DIR / "local_check_cli.py", VALIDATOR_DIR / "tu_grader_isolation.py")
+            marker = "TU-GR-1 isolation contract passed"
+        else:
+            command = "python3 -I -B /taskflow-validators/vision_contract.py ."
+            files = (VALIDATOR_DIR / "vision_contract.py",)
+            marker = "MM-5 vision contract passed"
+        run, = run_checks(lane, [command], validator_files=files)
+        if run["rc"]:
+            return run["tail"] or f"contract exited {run['rc']}"
+        if run["tail"].strip().splitlines()[-1:] != [marker]:
+            return f"{task_id} contract exited without a completion marker"
+        return None
     if task_id == "TU-GR-1":
         from . import tu_grader_isolation
 
@@ -377,7 +398,67 @@ def _candidate_contract(task_id: str, lane: Path, acceptance: str | None) -> str
     return None if ok else why
 
 
-def verify(task: dict, lane: Path, base_ref: str, evidence: dict | None = None, reviewer=None) -> dict:
+def _python_syntax_failure(lane: Path, base: str, paths: list[str]) -> str | None:
+    for path in paths:
+        if not path.endswith(".py"):
+            continue
+        blob = subprocess.run(["git", "-C", str(lane), "show", f"HEAD:{path}"], capture_output=True)
+        if blob.returncode:
+            if not _git(lane, "diff", "--name-only", "--diff-filter=D", f"{base}..HEAD", "--", path).strip():
+                raise RuntimeError(f"could not read committed Python source {path}")
+            continue
+        try:
+            compile(blob.stdout, path, "exec")
+        except (SyntaxError, ValueError) as exc:
+            return f"{path}:{getattr(exc, 'lineno', '?')}: {getattr(exc, 'msg', str(exc))}"
+    return None
+
+
+def _mutable_check_paths(commands: list[str], paths: list[str]) -> list[str]:
+    """Identify changed acceptance programs, fixtures and runner configuration."""
+    mutable = set()
+    for command in commands:
+        try:
+            args = shlex.split(command)
+        except ValueError:
+            return paths
+        testing = any(Path(arg).name == "pytest" for arg in args)
+        paths_in_cmd = {arg.split("=", 1)[-1].split("::")[0].removeprefix("./").rstrip("/") for arg in args
+                        if not arg.startswith("-") or "=" in arg}
+        paths_in_cmd.update(args[i + 1].replace(".", "/") + ".py" for i, arg in enumerate(args[:-1]) if arg == "-m")
+        for path in paths:
+            file = Path(path)
+            if any(path == p or path.startswith(p + "/") for p in paths_in_cmd):
+                mutable.add(path)
+            elif testing and (file.name in {"conftest.py", "pytest.ini", "pyproject.toml",
+                                           "setup.cfg", "tox.ini", ".pytest.ini"}
+                              or "tests" in file.parts or file.name.startswith("test_")):
+                mutable.add(path)
+            elif "make" in args[:1] and (file.name in {"Makefile", "makefile", "GNUmakefile"}
+                                         or file.suffix == ".mk"):
+                mutable.add(path)
+    return sorted(mutable)
+
+
+def _pytest_check(command: str) -> bool:
+    try:
+        args = shlex.split(command)
+    except ValueError:
+        return False
+    return bool(args and (Path(args[0]).name == "pytest"
+                          or any(args[i:i + 2] == ["-m", "pytest"] for i in range(len(args) - 1))))
+
+
+def _standalone_check(criterion: dict) -> bool:
+    command = criterion["cmd"]
+    text = re.sub(r"^cmd:\s*", "", criterion["text"], flags=re.I)
+    # Older packets built by schema from the full box block can include adjacent metadata fields.
+    text = re.split(r"\s+·\s+(?:gate|tier|owner|needs-brief)\s*:", text, maxsplit=1, flags=re.I)[0]
+    return re.fullmatch(rf"(?:{re.escape(command)}|`{re.escape(command)}`)(?: (?:passes?|exits? 0|green))?",
+                        text, flags=re.I) is not None
+
+
+def verify(task: dict, lane: Path, base_ref: str, evidence: dict | None = None, reviewer=None, *, run_checks=None) -> dict:
     ev = dict(evidence or {})
     checks: list[dict] = []
 
@@ -409,15 +490,27 @@ def verify(task: dict, lane: Path, base_ref: str, evidence: dict | None = None, 
     out = outside_pathspec(paths, task, added, modified)
     if not rec("pathspec", not out, ",".join(out)):
         return {"verdict": "rejected", "reason": "outside-pathspec", "checks": checks, "evidence": ev}
+    if run_checks is not None:
+        why = _python_syntax_failure(lane, base_ref, paths)
+        if not rec("python-syntax", why is None, why or ""):
+            return {"verdict": "rejected", "reason": "syntax-fail", "checks": checks, "evidence": ev}
     cmds = list(task.get("test_cmds") or [])
     acc = acceptance_cmd(task)
     if acc and acc not in [" ".join(c.split()) for c in cmds]:
         cmds.append(acc)
     acc_ra = with_ra(acc) if acc else None              # r8e fix 3: the acceptance runs with -rA for the reviewer
-    runs = run_tests(lane, [acc_ra if acc and " ".join(c.split()) == acc else c for c in cmds])
-    for r in runs:                                      # evidence / done_when see the command as the packet wrote it
-        if acc and " ".join(r["cmd"].split()) == acc_ra:
-            r["cmd"], r["ran"] = acc, acc_ra
+    if run_checks is None:
+        requested = [acc_ra if acc and " ".join(c.split()) == acc else c for c in cmds]
+    else:
+        requested = [c + " -rA --color=no" if _pytest_check(c) else c for c in cmds]
+    try:
+        runs = (run_checks or run_tests)(lane, requested)
+    except (OSError, RuntimeError, subprocess.TimeoutExpired) as exc:
+        rec("tests", False, str(exc)[:400])
+        return {"verdict": "rejected", "reason": "verification-unavailable", "checks": checks, "evidence": ev}
+    for r, command in zip(runs, cmds, strict=True):     # evidence / done_when see the original command
+        if r["cmd"] != command:
+            r["cmd"], r["ran"] = command, r["cmd"]
     ev["commands"] = [{"cmd": r["cmd"], "rc": r["rc"]} for r in runs]
     acc_run = next((r for r in runs if acc and " ".join(r["cmd"].split()) == acc), None)
     if acc_run:
@@ -426,6 +519,11 @@ def verify(task: dict, lane: Path, base_ref: str, evidence: dict | None = None, 
     if not rec("tests", not failed, "; ".join(f"{r['cmd']} rc={r['rc']}" for r in failed)):
         return {"verdict": "rejected", "reason": "tests-fail", "checks": checks, "evidence": ev,
                 "test_tail": failed[0]["tail"]}
+    if run_checks is not None:
+        for r in runs:
+            if _pytest_check(r["cmd"]) and not any(line.startswith("PASSED ") for line in r.get("ra") or []):
+                rec("test-exercised", False, f"{r['cmd']}: no executed test reported a passing outcome")
+                return {"verdict": "rejected", "reason": "vacuous-acceptance", "checks": checks, "evidence": ev}
     if cmds and task.get("external_readonly_inputs"):
         failure = external_refs.verify(lane, task)
         if not rec("external-inputs-after-tests", failure is None, failure or ""):
@@ -436,9 +534,11 @@ def verify(task: dict, lane: Path, base_ref: str, evidence: dict | None = None, 
         return {"verdict": "rejected", "reason": "vacuous-acceptance", "checks": checks, "evidence": ev}
     task_id = task.get("id") or task.get("key")
     scope = verification_scope(task)
-    if task_id in ("TU-GR-1", "MM-5") or (task_id == "LOOP-62" and scope == REPRODUCER_ONLY):
+    independent_contract = task_id in ("TU-GR-1", "MM-5") or (task_id == "LOOP-62" and scope == REPRODUCER_ONLY)
+    if independent_contract:
         try:
-            failure = _candidate_contract(task_id, lane, acc)
+            failure = (_candidate_contract(task_id, lane, acc, run_checks) if run_checks is not None
+                       else _candidate_contract(task_id, lane, acc))
         except (ImportError, AttributeError, OSError, RuntimeError, subprocess.TimeoutExpired) as exc:
             rec("candidate-contract", False, f"{task_id}: {str(exc)[:400]}")
             return {"verdict": "rejected", "reason": "contract-unavailable", "checks": checks, "evidence": ev,
@@ -446,17 +546,39 @@ def verify(task: dict, lane: Path, base_ref: str, evidence: dict | None = None, 
         if not rec("candidate-contract", failure is None, f"{task_id}: {failure or 'checked'}"[:400]):
             return {"verdict": "rejected", "reason": "contract-fail", "checks": checks, "evidence": ev,
                     "test_tail": failure}
-    res, why = _done_when().check(task.get("done_when"), ev, str(lane))
+    done_when = _done_when()
+    criterion = done_when.parse(task.get("done_when")) if run_checks is not None else {}
+    if run_checks is not None and criterion["kind"] == "verdict":
+        # A worker's summary is neither command output nor a trusted acceptance verdict.
+        res, why = "unchecked", "verdict criterion requires independent evidence"
+    elif run_checks is not None and criterion["kind"] == "cmd" and not _standalone_check(criterion):
+        res, why = "unchecked", "the check does not establish the full done-when"
+    elif run_checks is not None and criterion["kind"] == "file" and not (
+        (lane / criterion["path"]).resolve().is_relative_to(lane.resolve())
+    ):
+        res, why = "fail", "done-when file is outside the candidate worktree"
+    else:
+        res, why = done_when.check(task.get("done_when"), ev, str(lane))
     rec("done_when", res != "fail", f"{res}: {why}")
     if res == "fail":
         return {"verdict": "rejected", "reason": "done-when-fail", "checks": checks, "evidence": ev}
-    hold = {"hold": "accepted-pending"} if task.get("brief_accepted") == "pending" else {}
+    holds = ["accepted-pending"] if task.get("brief_accepted") == "pending" else []
+    if run_checks is not None and criterion["kind"] == "verdict":
+        holds.append("independent-verdict-required")
     if scope in (ACCEPTANCE_ONLY, REPRODUCER_ONLY):
-        hold = {"hold": (hold.get("hold") + "," if hold else "") + scope}
+        holds.append(scope)
+    if run_checks is not None and not independent_contract:
+        changed_checks = _mutable_check_paths(cmds, paths)
+        if changed_checks:
+            rec("immutable-acceptance", False, ", ".join(changed_checks)[:400])
+            holds.append("mutable-acceptance")
+            if res == "ok" and criterion["kind"] == "cmd":
+                res = "unchecked"
+    hold = {"hold": ",".join(holds)} if holds else {}
     if res == "ok":
         return {"verdict": "verified", "reason": "mechanical", "checks": checks, "evidence": ev, **hold}
     if reviewer is None:
-        return {"verdict": "unchecked", "reason": "no-machine-done-when", "checks": checks, "evidence": ev}
+        return {"verdict": "unchecked", "reason": "no-machine-done-when", "checks": checks, "evidence": ev, **hold}
     rv = reviewer(dict(task, acceptance_result=acc_run), diff) or {}
     rec("reviewer", rv.get("verdict") == "done", f"{rv.get('verdict')}: {str(rv.get('reason', ''))[:200]}")
     ok = rv.get("verdict") == "done"

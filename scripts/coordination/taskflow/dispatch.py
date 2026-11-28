@@ -31,10 +31,12 @@ import datetime as dt
 import hashlib
 import os
 import shutil
+import stat
 import json
 import re
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.request
 from pathlib import Path
@@ -485,7 +487,7 @@ def needs_phase1(task: dict, family: str) -> bool:
 
 
 def self_brief(task: dict, lane: Path, tdir: Path, endpoint: str, family: str = "local", spawn=None,
-               brief_root: Path | None = None) -> dict:
+               brief_root: Path | None = None, run_checks=None, deadline: float | None = None) -> dict:
     """Phase 1. Returns {ok, attempts, brief_path?, accepted?, committed, missing?, workers}. Never edits the box.
     `brief_root` = a separate epyc-root worktree that receives the brief when the lane is another repo (the worker
     reads the code in `lane`; the dispatcher writes + commits `briefs/<ID>.md` in `brief_root`)."""
@@ -496,10 +498,26 @@ def self_brief(task: dict, lane: Path, tdir: Path, endpoint: str, family: str = 
                                                wall_s=max(120, int(b["wall_s"] * SELF_BRIEF_SHARE))))
     out = {"ok": False, "attempts": 0, "committed": False, "workers": []}
     missing: list[str] = []
+    if deadline is not None:
+        t1["budget"]["turns"] = min(t1["budget"]["turns"], b["turns"])
+        deadline = min(deadline, time.monotonic() + b["wall_s"] * SELF_BRIEF_SHARE)
     for n in range(1, SELF_BRIEF_ATTEMPTS + 1):
+        phase_task = t1
+        if deadline is not None:
+            budget = _remaining_budget(t1, out["workers"], deadline)
+            if min(budget[key] for key in CORRECTION_CAPS) < 1:
+                missing = ["self-brief budget exhausted"]
+                out["worker_stopped"] = True
+                break
+            phase_task = dict(t1, budget=budget)
         out["attempts"] = n
-        w = spawn(dict(t1, stale=missing or t1.get("stale") or []), lane, tdir / f"brief{n}", endpoint, family=family)
-        out["workers"].append({k: w.get(k) for k in ("model", "rc", "timed_out", "usage", "brief")})
+        w = spawn(dict(phase_task, stale=missing or t1.get("stale") or []), lane, tdir / f"brief{n}", endpoint, family=family)
+        out["workers"].append({k: w[k] for k in ("model", "rc", "timed_out", "usage", "brief", "wall_s",
+                                                "generated_charged", "model_requests") if k in w})
+        if run_checks is not None and (w.get("hard_stop") or w.get("timed_out") or w.get("rc") not in (0, None)):
+            missing = ["self-brief worker stopped before a valid brief"]
+            out["worker_stopped"] = True
+            break
         d = w.get("brief") if isinstance(w.get("brief"), dict) else {}
         where = [str(x) for x in (d.get("where") or []) if str(x).strip()]
         if isinstance(d.get("where"), str):
@@ -524,7 +542,13 @@ def self_brief(task: dict, lane: Path, tdir: Path, endpoint: str, family: str = 
             p.unlink(missing_ok=True)
             continue
         if _RUNNABLE.match(acc):          # §5: an acceptance that already passes proves nothing
-            pre = verify.run_tests(lane, [acc])[0]
+            try:
+                pre = (run_checks or verify.run_tests)(lane, [acc])[0]
+                if run_checks is not None and pre["rc"] in (124, 126, 127):
+                    raise RuntimeError("self-brief baseline command did not run")
+            except (OSError, RuntimeError, subprocess.TimeoutExpired):
+                p.unlink(missing_ok=True)
+                raise
             if pre["rc"] == 0:
                 missing = [f"acceptance: `{acc}` already passes on the unchanged tree; it must fail until the box is done"]
                 p.unlink(missing_ok=True)
@@ -558,7 +582,8 @@ def fresh_hand_brief(task: dict) -> bool:
             and bool(task.get("acceptance")) and str(task.get("brief_author") or "") != "self")
 
 
-def phase1_or_skip(task: dict, lane: Path, tdir: Path, endpoint: str, family: str, spawn=None) -> dict | None:
+def phase1_or_skip(task: dict, lane: Path, tdir: Path, endpoint: str, family: str, spawn=None,
+                   *, run_checks=None, deadline: float | None = None) -> dict | None:
     """Run phase 1 when needed and re-merge the brief into the task. None = nothing to do; a dict with ok False =
     the run ends NEEDS-BRIEF. A lane of another repo (the brief lives in epyc-root) resolves the box's brief in a
     separate epyc-root worktree at origin/main -- so an existing brief always reaches the packet fresh -- and a
@@ -570,7 +595,7 @@ def phase1_or_skip(task: dict, lane: Path, tdir: Path, endpoint: str, family: st
     if task["repo"] == "epyc-root":
         if not needs_phase1(task, family):
             return None
-        res = self_brief(task, lane, tdir, endpoint, family, spawn)
+        res = self_brief(task, lane, tdir, endpoint, family, spawn, run_checks=run_checks, deadline=deadline)
         (tdir / "brief.json").write_text(json.dumps({k: v for k, v in res.items() if k != "workers"}, indent=1))
         if res["ok"]:
             schema.merge_brief(task, lane)
@@ -582,7 +607,8 @@ def phase1_or_skip(task: dict, lane: Path, tdir: Path, endpoint: str, family: st
         schema.merge_brief(task, blane)             # an existing brief reaches the packet (cloud families too)
         if not needs_phase1(task, family):
             return None
-        res = self_brief(task, lane, tdir, endpoint, family, spawn, brief_root=blane)
+        res = self_brief(task, lane, tdir, endpoint, family, spawn, brief_root=blane, run_checks=run_checks,
+                         deadline=deadline)
         (tdir / "brief.json").write_text(json.dumps({k: v for k, v in res.items() if k != "workers"}, indent=1))
         if res["ok"]:
             schema.merge_brief(task, blane)
@@ -624,7 +650,12 @@ def parse_review(msg: dict) -> dict:
     return {"verdict": "unparseable", "reason": content[:150], "empty": not content.strip(), "template_echo": echo}
 
 
-def reviewer_for(endpoint: str, model: str, max_tokens: int | None = None):
+class _NoReviewRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def reviewer_for(endpoint: str, model: str, max_tokens: int | None = None, *, local_deadline: float | None = None):
     """Reviewer hook: ONE chat call (one retry on an unparseable / template-echo verdict, at twice the cap), JSON
     verdict against the verbatim box text. Thinking is off for the reviewer (enable_thinking False plus the
     X-Taskflow-Role header so a job proxy does not re-enable it). Never edits."""
@@ -633,9 +664,21 @@ def reviewer_for(endpoint: str, model: str, max_tokens: int | None = None):
                 "max_tokens": cap, "temperature": 0,
                 "cache_prompt": True, "response_format": {"type": "json_object"},
                 "chat_template_kwargs": local_llm.chat_template_kwargs(model)}
-        req = urllib.request.Request(endpoint.rstrip("/") + "/chat/completions", json.dumps(body).encode(),
+        target = endpoint.rstrip("/")
+        opener = urllib.request.urlopen
+        timeout = 300
+        if local_deadline is not None:
+            from taskflow.harness.opencode_derived.adapter import endpoint_port
+
+            target = f"http://127.0.0.1:{endpoint_port(endpoint)}/v1"
+            # Ignore inherited proxies and refuse redirects before sending private review data.
+            opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), _NoReviewRedirect()).open
+            timeout = min(timeout, local_deadline - time.monotonic())
+            if timeout <= 0:
+                raise RuntimeError("local review deadline exhausted")
+        req = urllib.request.Request(target + "/chat/completions", json.dumps(body).encode(),
                                      {"content-type": "application/json", REVIEWER_ROLE_HEADER: "reviewer"})
-        with urllib.request.urlopen(req, timeout=300) as r:
+        with opener(req, timeout=timeout) as r:
             resp = json.loads(r.read())
         ch = resp["choices"][0]
         v = parse_review(ch.get("message") or {})
@@ -731,8 +774,10 @@ def failure_class(w: dict, v: dict, task: dict | None = None) -> str | None:
         return "task"           # r8c fix 5: a done packet (INTAKE-VALIDATE-86, NUMA-DECOUPLE-1): no-change / rewrite
     if w.get("errors") and not w["usage"]["steps"]:
         return "harness"
-    if v.get("reason") == "contract-unavailable":
+    if v.get("reason") in {"contract-unavailable", "verification-unavailable", "worker-stopped", "budget-exhausted"}:
         return "harness"
+    if "mutable-acceptance" in (v.get("hold") or ""):
+        return "task"
     if w.get("result") and w["result"].get("claimed_done") is False:
         return "task"           # the worker reported blocked/unclear: the box, not the model
     reason = v.get("reason")
@@ -1010,25 +1055,127 @@ def gitnexus_trigger(batch_id: str, enabled: bool = True, script: Path | None = 
     return out
 
 
+CORRECTION_CAPS = {"wall_s": 300, "turns": 12, "tokens": 32768}
+CORRECTABLE = {"syntax-fail", "tests-fail", "vacuous-acceptance", "contract-fail", "done-when-fail"}
+ATTEMPT_OUTPUTS = ("brief1", "brief2", "brief-checks", "worker", "correction", "worker.patch", "correction.patch",
+                   "diff.patch", "worker-checks", "correction-checks")
+
+
+def sandbox_checks(lane: Path, commands: list[str], timeout_s: int, **kwargs) -> list[dict]:
+    from taskflow.harness.opencode_derived.adapter import run_checks
+
+    runs = run_checks(lane, commands, timeout_s, **kwargs)
+    for run in runs:
+        if isinstance(run.get("ra"), str):
+            run["ra"] = verify.ra_lines(run["ra"])
+    return runs
+
+
+def _check_runner(tdir: Path, task: dict, deadline: float):
+    sequence = 0
+
+    def check(lane: Path, commands: list[str], **kwargs) -> list[dict]:
+        nonlocal sequence
+        if not commands:
+            return []
+        remaining = min(verify.TEST_TIMEOUT_S, int(deadline - time.monotonic()))
+        if remaining < 1:
+            raise RuntimeError("local verification deadline exhausted")
+        sequence += 1
+        return sandbox_checks(lane, commands, remaining, run_dir=tdir / f"{sequence:02d}", task=task, **kwargs)
+
+    return check
+
+
+def _protect_local_receipt(path: Path, *, directory: bool = False) -> None:
+    """Keep private results private even in an older, traversable batch output directory."""
+    flags = os.O_DIRECTORY if directory else os.O_WRONLY | os.O_CREAT | os.O_APPEND
+    fd = os.open(path, flags | os.O_NOFOLLOW | os.O_NONBLOCK, 0o600)
+    try:
+        metadata = os.fstat(fd)
+        if metadata.st_uid != os.getuid() or (not directory and
+                (not stat.S_ISREG(metadata.st_mode) or metadata.st_nlink != 1)):
+            raise ValueError(f"local receipt must be owned by the dispatcher: {path}")
+        os.fchmod(fd, 0o700 if directory else 0o600)
+    finally:
+        os.close(fd)
+
+
+def _status(tdir: Path, state: str, **fields) -> None:
+    pending = tdir / "status.json.tmp"
+    pending.write_text(json.dumps({"state": state, **fields}) + "\n")
+    pending.replace(tdir / "status.json")
+
+
+def _worker_totals(workers: list[dict]) -> dict:
+    usages = [worker.get("usage") or {} for worker in workers]
+    u = {key: sum(usage.get(key, 0) for usage in usages) for key in ("input", "cache_read", "output", "steps")}
+    totals = {"steps": u["steps"], "tokens": {"prompt": u["input"] + u["cache_read"], "cached": u["cache_read"],
+                                             "uncached": u["input"], "output": u["output"]},
+              "worker_wall_s": round(sum(worker.get("wall_s") or 0 for worker in workers), 1)}
+    if any("generated_charged" in worker or "model_requests" in worker for worker in workers):
+        totals["local_budget_charged"] = {
+            "output_tokens": sum(max(u.get("output", 0), w.get("generated_charged", 0) or 0)
+                                 for u, w in zip(usages, workers)),
+            "turns": sum(max(u.get("steps", 0), w.get("model_requests", 0) or 0)
+                         for u, w in zip(usages, workers)),
+        }
+    return totals
+
+
+def _remaining_budget(task: dict, workers: list[dict], deadline: float) -> dict:
+    budget = dict(schema.DEFAULT_BUDGET, **task["budget"])
+    spent = _worker_totals(workers)
+    charged = spent.get("local_budget_charged") or {}
+    return dict(budget, wall_s=int(deadline - time.monotonic()),
+                turns=budget["turns"] - charged.get("turns", spent["steps"]),
+                tokens=budget["tokens"] - charged.get("output_tokens", spent["tokens"]["output"]))
+
+
+def _correction(task: dict, workers: list[dict], v: dict, deadline: float) -> tuple[dict | None, str]:
+    reason = v.get("reason")
+    if reason not in CORRECTABLE or not (v.get("evidence") or {}).get("paths"):
+        return None, "no-correctable-partial-patch"
+    if reason == "tests-fail" and (_env_test_failure(v) and not missing_test_file(v, task)):
+        return None, "test-environment-failure"
+    if any(r.get("rc") == 124 for r in (v.get("evidence") or {}).get("commands", [])):
+        return None, "check-timeout"
+    budget = _remaining_budget(task, workers, deadline)
+    for key, cap in CORRECTION_CAPS.items():
+        budget[key] = min(cap, budget[key])
+    if min(budget[key] for key in CORRECTION_CAPS) < 1:
+        return None, "budget-exhausted"
+    failures = [str(c.get("why") or "") for c in v["checks"] if not c["ok"]]
+    feedback = "\n".join([str(reason), *failures, str(v.get("test_tail") or "")])[:2400].strip()
+    return dict(task, budget=budget, local_verification_feedback=feedback), "dispatched"
+
+
 def run(tasks: list[dict], endpoint: str, out: Path, apply: bool, use_reviewer: bool, family: str = "local", gnx_trigger: bool = True,
         wall_budget: dict | None = None, check_fresh: bool = True) -> list[dict]:
-    out.mkdir(parents=True, exist_ok=True)
+    out.mkdir(parents=True, mode=0o700, exist_ok=True)
     run_id = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     gitnexus_trigger(run_id, gnx_trigger)
     ledger = out / "ledger.jsonl"
+    if family == "local":
+        _protect_local_receipt(ledger)
     rows = []
     for n, task in enumerate(tasks):
         task = schema.apply_wall_budget(task, wall_budget)      # fix 1: wall_s from the measured rate, when given
         tdir = out / f"t{n:02d}"
-        tdir.mkdir(exist_ok=True)
+        tdir.mkdir(mode=0o700, exist_ok=True)
+        if family == "local":
+            _protect_local_receipt(tdir, directory=True)
         t0 = time.time()
         row = {"n": n, "key": task["key"], "handoff": task["handoff"], "repo": task["repo"], "kind": task.get("kind"),
                "tier": task.get("tier"), "family": family, "wall_budget_s": task["budget"].get("wall_s")}
+        local = family == "local"
+        deadline = time.monotonic() + task["budget"]["wall_s"]
         try:
             repo, lane, base = make_lane(task, tdir, f"taskflow/{run_id}/{n:02d}-{hashlib.sha1(str(tdir).encode()).hexdigest()[:6]}")  # r4: same-second collision
         except (subprocess.CalledProcessError, LaneRefused) as e:
             row.update(verdict="error", reason="lane", failure_class="harness",
                        detail=(getattr(e, "stderr", None) or str(e))[-300:])
+            _status(tdir, "terminal", verdict=row["verdict"], reason=row["reason"])
             rows.append(row); ledger.open("a").write(json.dumps(row) + "\n")
             continue
         pkt_acc = task.get("acceptance") if task.get("brief_state") == "fresh" else None
@@ -1037,13 +1184,26 @@ def run(tasks: list[dict], endpoint: str, out: Path, apply: bool, use_reviewer: 
             if why:                                              # r8c fix 3: done packets never reach the model
                 row.update(verdict="skipped", reason="stale-packet", failure_class="task", detail=why)
                 raise _EndRun()
-            p1 = phase1_or_skip(task, lane, tdir, endpoint, family)
+            receipts = tdir
+            if local and any((tdir / name).exists() or (tdir / name).is_symlink() for name in ATTEMPT_OUTPUTS):
+                receipts = Path(tempfile.mkdtemp(dir=tdir, prefix="attempt-"))
+                row["receipt_dir"] = str(receipts)
+            _status(tdir, "brief")
+            brief_deadline = min(deadline, time.monotonic() + task["budget"]["wall_s"] * SELF_BRIEF_SHARE)
+            brief_checks = _check_runner(receipts / "brief-checks", task, brief_deadline) if local else None
+            p1 = phase1_or_skip(task, lane, receipts, endpoint, family,
+                                **({"run_checks": brief_checks, "deadline": brief_deadline} if local else {}))
             if pkt_acc and task.get("acceptance") != pkt_acc:   # fix 2 (r8b MM-5): a re-merged origin/main brief
                 row["acceptance_restored"] = {"merged": task.get("acceptance"), "packet": pkt_acc}
                 task["acceptance"] = pkt_acc                    # never replaces the packet's fresh acceptance
             if p1 is not None:
+                if local and p1.get("workers"):
+                    row.update(_worker_totals(p1["workers"]))
                 row["brief_phase"] = {k: p1.get(k) for k in ("ok", "attempts", "brief_path", "accepted", "missing",
                                                              "skipped")}
+                if p1.get("worker_stopped"):
+                    row.update(verdict="rejected", reason="worker-stopped", failure_class="harness")
+                    raise _EndRun()
                 if not p1["ok"] and not p1.get("skipped"):
                     row.update(verdict="needs-brief", reason="NEEDS-BRIEF:" + ";".join(p1.get("missing") or [])[:200],
                                failure_class=needs_brief_class(task))
@@ -1052,29 +1212,66 @@ def run(tasks: list[dict], endpoint: str, out: Path, apply: bool, use_reviewer: 
             if task.get("external_readonly_inputs") and (failure := external_refs.verify(lane, task)):
                 row.update(verdict="error", reason="external-input-changed", failure_class="harness", detail=failure)
                 raise _EndRun()
-            lane_was_live = not lane_destroyed(lane)
-            w = local_llm.spawn(task, lane, tdir / "worker", endpoint, family=family)
-            if lane_was_live and lane_destroyed(lane):                            # r8g fix 2 (r8f MM-5): the worker removed its own lane
-                row.update(verdict="error", reason="lane-destroyed-by-worker", failure_class="harness",
-                           detail=f"{lane} is gone or no longer a git worktree after the worker ran; tools: "
-                                  + ",".join(sorted({t for t in w.get("tools") or [] if "worktree" in t}) or ["?"]),
-                           model=w.get("model"), rc=w.get("rc"), timed_out=w.get("timed_out"),
-                           steps=(w.get("usage") or {}).get("steps"), tools=(w.get("tools") or [])[:40])
-                raise _EndRun()
-            committed = commit_lane(lane, task)
-            if str(lane) in COMMIT_REPORTS:
-                row["commit_tidy"] = COMMIT_REPORTS.pop(str(lane))      # r8e fix 2: reported, never silent
-            reviewer = reviewer_for(endpoint, w["model"]) if use_reviewer else None
-            v = verify.verify(task, lane, base, {"verdict": (w.get("result") or {}).get("summary", "")}, reviewer)
-            if committed:
-                (tdir / "diff.patch").write_text(_git(lane, "diff", f"{base}..HEAD").stdout)
-            u = w["usage"]
-            row.update(model=w["model"], rc=w["rc"], timed_out=w["timed_out"], steps=u["steps"],
-                       tokens={"prompt": u["input"] + u["cache_read"], "cached": u["cache_read"],
-                               "uncached": u["input"], "output": u["output"]},  # opencode `input` excludes cache reads
+            workers = []
+            attempt_task = task
+            if local:
+                workers.extend((p1 or {}).get("workers") or [])
+                budget = _remaining_budget(task, workers, deadline)
+                if min(budget[key] for key in CORRECTION_CAPS) < 1:
+                    row.update(verdict="rejected", reason="budget-exhausted", failure_class="harness")
+                    raise _EndRun()
+                attempt_task = dict(task, budget=budget)
+                row["local_verification"] = []
+            for attempt, name in enumerate(("worker", "correction") if local else ("worker",)):
+                lane_was_live = not lane_destroyed(lane)
+                _status(tdir, name, attempt=attempt + 1)
+                continuation = {"prior_run": receipts / "worker"} if attempt else {}
+                w = local_llm.spawn(attempt_task, lane, receipts / name, endpoint, family=family, **continuation)
+                workers.append(w)
+                row.update(_worker_totals(workers))
+                if lane_was_live and lane_destroyed(lane):
+                    row.update(verdict="error", reason="lane-destroyed-by-worker", failure_class="harness",
+                               detail=f"{lane} is gone or no longer a git worktree after the worker ran; tools: "
+                                      + ",".join(sorted({t for t in w.get("tools") or [] if "worktree" in t}) or ["?"]),
+                               model=w.get("model"), rc=w.get("rc"), timed_out=w.get("timed_out"),
+                               tools=(w.get("tools") or [])[:40])
+                    raise _EndRun()
+                if commit_lane(lane, task):
+                    patch = _git(lane, "diff", "--no-ext-diff", "--no-textconv", "--binary", f"{base}..HEAD").stdout
+                    (receipts / "diff.patch").write_text(patch)
+                    if local:
+                        (receipts / f"{name}.patch").write_text(patch)
+                if str(lane) in COMMIT_REPORTS:
+                    row["commit_tidy"] = COMMIT_REPORTS.pop(str(lane))
+                _status(tdir, "verifying", attempt=attempt + 1)
+                remaining = _remaining_budget(task, workers, deadline) if local else None
+                if local and (w.get("hard_stop") or w.get("timed_out") or w.get("rc") not in (0, None)):
+                    v = {"verdict": "rejected", "reason": "worker-stopped", "checks": []}
+                elif local and (w.get("result") or {}).get("claimed_done") is False:
+                    v = {"verdict": "rejected", "reason": "worker-refused", "checks": []}
+                elif remaining is not None and (remaining["wall_s"] < 1 or remaining["turns"] < 0 or remaining["tokens"] < 0):
+                    v = {"verdict": "rejected", "reason": "budget-exhausted", "checks": []}
+                else:
+                    reviewer = (reviewer_for(endpoint, w["model"], **({"local_deadline": deadline} if local else {}))
+                                if use_reviewer else None)
+                    evidence = {} if local else {"verdict": (w.get("result") or {}).get("summary", "")}
+                    kwargs = {"run_checks": _check_runner(receipts / f"{name}-checks", task, deadline)} if local else {}
+                    v = verify.verify(task, lane, base, evidence, reviewer, **kwargs)
+                    if local and time.monotonic() >= deadline:
+                        v = dict(v, verdict="rejected", reason="budget-exhausted")
+                if not local:
+                    break
+                row["local_verification"].append({"verdict": v["verdict"], "reason": v["reason"]})
+                if attempt or v["verdict"] != "rejected":
+                    break
+                attempt_task, row["correction"] = _correction(task, workers, v, deadline)
+                if attempt_task is None:
+                    break
+            row.update(model=w["model"], rc=w["rc"], timed_out=w["timed_out"],
                        review_tokens=(v.get("review") or {}).get("usage"), claimed=w.get("result"),
                        verdict=v["verdict"], reason=v["reason"], checks=v["checks"],
-                       failure_class=failure_class(w, v, task), worker_wall_s=w["wall_s"], tools=w["tools"][:40], edits=w.get("edits"), nudged=w.get("nudged"),
+                       failure_class=failure_class(w, v, task),
+                       tools=w["tools"][:40], edits=w.get("edits"), nudged=w.get("nudged"),
                        tool_errors=(w.get("tool_errors") or [])[:5],
                        errors=w["errors"][:3])
             if v.get("hold"):
@@ -1095,6 +1292,7 @@ def run(tasks: list[dict], endpoint: str, out: Path, apply: bool, use_reviewer: 
             else:
                 drop_lane(repo, lane)
         row["wall_s"] = round(time.time() - t0, 1)
+        _status(tdir, "terminal", verdict=row.get("verdict"), reason=row.get("reason"))
         rows.append(row)
         with ledger.open("a") as f:
             f.write(json.dumps(row) + "\n")
