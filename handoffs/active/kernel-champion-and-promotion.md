@@ -3281,7 +3281,11 @@ tracked here.
 - 2026-11-20 compacted 22 ticked box(es) older than 30 d -> [kernel-champion-and-promotion-history-2026-11-20.md](../archived/kernel-champion-and-promotion-history-2026-11-20.md) (handoff_compact.py)
 
 
-### Signed C22 experimental checks — campaign closeout
+## Track: c22-signed-experimental-checks
+
+### Backlog
+
+Signed C22 experimental checks — campaign closeout
 
 - [x] **C22-SIGNED-MATRIX-PREP** [non-inference] Repair and review the signed serving-matrix capture and resume contracts before native release qualification. ✅ 2026-11-28 [no-belief: software regression controls and source readiness]
       · done when: the isolated Research successor is pushed, the 19 focused tests pass, actual runtime/input contents and placement are bound, cross-boot resume fails closed, and incomplete grids cannot report complete.
@@ -3294,7 +3298,7 @@ These are the signed experimental model/device checks. Production promotion and 
       · done when: The five model/device grids reconcile 99 eligible shapes per comparison arm plus 25 np1 incumbent repeats and the separate 40-visit A3B GPU resolution design, with native receipts or explicit capacity/instrument outcomes, complete slot/phase and residency evidence, and paired resolution intervals.
       · gate: none
       · model: 27B GPU; A3B GPU and CPU; Q38FN CPU; VL-30B CPU · build: signed C22 controls and the bound full experimental candidate · harness: content-pinned np_ctx_depth_matrix successor of Research c9c089a61 · region: exact per-model serving CPU/NUMA masks from the source inventory
-      · metric(dir): decode tok/s higher; prefill and whole-request seconds lower · rule: retain incumbent for unresolved differences; preserve native A/A futility and declared shape/refusal outcomes · est: original five-grid total 33.24 h plus resolution/startup; rebook from measured readiness per model/device
+      · metric(dir): decode tok/s higher; prefill and whole-request seconds lower · rule: retain incumbent for unresolved differences; preserve native A/A futility and declared shape/refusal outcomes · est: 33.24 h preparation prior includes resolution/configuration priors; rebook from measured qualified readiness per model/device
       · stop rule: Complete each frozen grid once, retaining incremental cells and explicit capacity refusals. The A3B GPU resolution stops at its registered five-block A/A futility look or ten-block bound. Never score partial slots or less than 75 seconds observed decode as a measured cell.
       · inputs: [signed plan](../../artifacts/operator/ratify_c22_champion_20261126.json), [source and remaining-cell inventory](../../artifacts/analysis/v11-campaign-checks-20261128/README.md)
       · ❄ frozen until: N10 and preservation have verdicts, the full experimental candidate is bound, and the host-health preflight passes.

@@ -126,6 +126,9 @@ Retired Codex NI ROOT worktree custody: `/mnt/raid0/llm/tmp/codex-ni-root-legacy
 - [ ] **VB-Q8-CONVCORE-WIRE** [non-inference] Project prospective Q8 GEMV static instruction counts and matched MI210 row records through the existing static-observation and AutoKernel measurement carriers. Retain symbol hashes, counted boundaries, denominators, arm and visit identity, and native failures.
       · done when: a planning-context canary retrieves the recorded value for its exact symbol, scope and denominator, and refuses a mismatched binary or static-to-runtime lookup
       · gate: none        · inputs: `scripts/vidya/adapters/gfx90a_static_register.py` and the [Q8 audit](../../research/deep-dives/q8-gemv-convcore-20261127/README.md)
+- [x] **VB-CC-MERGE-ANCHOR** [non-inference] Resolve committed observations introduced by merge results without changing their introduction commit or quote. ✅ 2026-11-28 [no-belief: software provenance regression controls] 17 tests pass; merge birth and concluded quotes retained; no carrier grade change.
+      · done when: python3 -m pytest -q tests/vidya/test_committed_conclusion_adapter.py
+      · gate: none        · inputs: `scripts/vidya/adapters/committed_conclusion.py` `tests/vidya/test_committed_conclusion_adapter.py`
 
 ## 2026-11-09 audit refresh
 - *Knowledge (intake-ak-1123 K6, no checkbox):* Second-reader disagreements: 18 of 409 anchors judged no (listed in OD-4); never auto-overturned.
@@ -4981,3 +4984,5 @@ W66 extends the preceding canary performance wiring task to the shadow journal, 
         · done when: completed matching sidecars pass the diff gate, mismatched/deleted identities still fail, and authoring lookup excludes completed boxes.
         · gate: none
         · inputs: `scripts/handoffs/task_lint.py`, `scripts/handoffs/tests/test_brief_gate.py`
+
+  Full wrap: five native-CLI committed observations are registered from corrected checkbox quotes and immutable 41096abdb evidence. Native producer projection and planning-context canaries remain unrun, so this wiring task stays open. [Register](../../data/belief/committed_conclusions.jsonl) · [Wrap receipt](../../artifacts/analysis/c22-full-wrap-20261128/README.md)
