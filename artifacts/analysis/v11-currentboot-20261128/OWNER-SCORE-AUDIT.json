@@ -1,0 +1,82 @@
+{
+  "schema": "epyc.n10.owner_score_audit.v1",
+  "scope": "recompute paired source means and seeded cluster bootstrap from retained visit scores; no raw-logit rescore or new acceptance rule",
+  "models": [
+    {
+      "model": "Q38FN",
+      "source_clusters": 24,
+      "pairs": 3,
+      "shared_reference": "8afcbf8dd9d4737a39f605e9e9986def31ec687acbe139baa7df1a5d8d17416d",
+      "mean": -0.0004072543239754379,
+      "ci95": [
+        -0.0012385521726067067,
+        0.000347900769280337
+      ],
+      "matches_frozen_report": true,
+      "score_files": [
+        {
+          "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-heldout-q38fn-20261128-r2/out/Q38FN-pair1-C22.json",
+          "sha256": "54ca3d7419ef098a52dce1d8fd803967e960611d41be1b9e9ee00b5c2c483eb7"
+        },
+        {
+          "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-heldout-q38fn-20261128-r2/out/Q38FN-pair1-N10.json",
+          "sha256": "7c32ef1eeab238f5816789603e111cab1aaf3ca579365e5351837839c0306b95"
+        },
+        {
+          "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-heldout-q38fn-20261128-r2/out/Q38FN-pair2-C22.json",
+          "sha256": "2c0fa98dfddd63e5d35b3a1e7bc7bfe888c0df8e26544a7b905e6c28204cceca"
+        },
+        {
+          "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-heldout-q38fn-20261128-r2/out/Q38FN-pair2-N10.json",
+          "sha256": "6a863806c353bc3c674f2fb25751a1651e17db2e559ac787c675555e00acb45d"
+        },
+        {
+          "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-heldout-q38fn-20261128-r2/out/Q38FN-pair3-C22.json",
+          "sha256": "765df42b5f143d6c1e57d5bfbce2153f961be19ddc1cb9aaa0adb345b5c87f62"
+        },
+        {
+          "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-heldout-q38fn-20261128-r2/out/Q38FN-pair3-N10.json",
+          "sha256": "a276d8c7bcee0f9d5c1d3d4fb1eca2eb9663526dce413448194fdcca11f7ff9d"
+        }
+      ]
+    },
+    {
+      "model": "A3B",
+      "source_clusters": 24,
+      "pairs": 3,
+      "shared_reference": "f822a78d0a203ea410eb182d1e81d9e0beb7d46c70ff79ac293dba69bee93240",
+      "mean": 0.00011869809183034549,
+      "ci95": [
+        -0.00021396468110978096,
+        0.0003952909113408063
+      ],
+      "matches_frozen_report": true,
+      "score_files": [
+        {
+          "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-heldout-a3b-20261128-r2/out/A3B-pair1-C22.json",
+          "sha256": "18bea7f01936a3d3cdd767c7f8505fd1bb23212874b9482369e30c00a4306bde"
+        },
+        {
+          "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-heldout-a3b-20261128-r2/out/A3B-pair1-N10.json",
+          "sha256": "009f5aaad124f2240aab71c8695ccd261705792ffe6084d2e39c167c9370943f"
+        },
+        {
+          "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-heldout-a3b-20261128-r2/out/A3B-pair2-C22.json",
+          "sha256": "51b8143dc976035775e476f230dd4147225da55e11d70af4e319b16cc478f01c"
+        },
+        {
+          "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-heldout-a3b-20261128-r2/out/A3B-pair2-N10.json",
+          "sha256": "8e6d623ded9b83223aa57584c4977854a1ef14d5f1f2551caa064632b8afbf46"
+        },
+        {
+          "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-heldout-a3b-20261128-r2/out/A3B-pair3-C22.json",
+          "sha256": "bc768312cfadc94a890ba1c92e736a4baa547791e18bfe0c4546957a5a20d066"
+        },
+        {
+          "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-heldout-a3b-20261128-r2/out/A3B-pair3-N10.json",
+          "sha256": "df1d533f9909058c9852f5ef1632e4e7aeb53211e1e571d2be421caae843ad25"
+        }
+      ]
+    }
+  ]
+}

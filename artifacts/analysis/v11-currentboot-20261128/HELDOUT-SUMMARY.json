@@ -1,0 +1,485 @@
+{
+  "schema": "epyc.n10.currentboot.heldout_summary.v1",
+  "models": [
+    {
+      "model": "Q38FN",
+      "evidence": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-heldout-q38fn-20261128-r2/out/RESULT.json",
+        "sha256": "e6c8487d1f8f94489e15e960275f66524c6a2ae7c6877f34682ff4757f7e6cf9"
+      },
+      "terminal_grant": {
+        "path": "/mnt/raid0/llm/tmp/compute-flags/grants/codexni-mmid-n10-heldout-q38fn-20261128-r2.ended",
+        "sha256": "0b762c21fb6f14d317b82e3330ed9776513043a36966af34d72062d2145aa8b5"
+      },
+      "freeze": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/FROZEN-EVALUATION.json",
+        "sha256": "c27e6272f9d9548a92ccf67a042d81df32a85bb0b8917d4ecf1c9c96a5e8b90a"
+      },
+      "protocol": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/PROTOCOL.json",
+        "sha256": "12848c353943d6a397c4030ef1b92852437cbf81d8b00c36b35e58f08636572d"
+      },
+      "standard_uptime_preflight_passed": false,
+      "ratified": false,
+      "visits": [
+        {
+          "unit_id": "Q38FN-reference",
+          "receipt": {
+            "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-heldout-q38fn-20261128-r2/out/Q38FN-reference.json",
+            "sha256": "5c9214f3a3486e1877592db9ce8cf5b2fc8a082e413e51920b78533291fa3d0f"
+          },
+          "raw": {
+            "format": "raw-fp32",
+            "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-heldout-q38fn-20261128-r2/out/attempts/Q38FN-reference-duuaqttb/Q38FN-reference.logits",
+            "uncompressed_sha256": "8afcbf8dd9d4737a39f605e9e9986def31ec687acbe139baa7df1a5d8d17416d",
+            "bytes": 6078922776
+          },
+          "retired_owned_pids": [
+            "313462"
+          ],
+          "capture_utc": "2026-11-28T22:11:55Z"
+        },
+        {
+          "unit_id": "Q38FN-pair1-C22",
+          "receipt": {
+            "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-heldout-q38fn-20261128-r2/out/Q38FN-pair1-C22.json",
+            "sha256": "54ca3d7419ef098a52dce1d8fd803967e960611d41be1b9e9ee00b5c2c483eb7"
+          },
+          "raw": {
+            "format": "raw-fp32",
+            "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-heldout-q38fn-20261128-r2/out/attempts/Q38FN-pair1-C22-i5zqv6n9/Q38FN-pair1-C22.logits",
+            "uncompressed_sha256": "106836d0fa8afc0ae43f4b148ee9d3a25b3c2c0367114944bdc40ec836e3aca4",
+            "bytes": 6078922776
+          },
+          "retired_owned_pids": [
+            "372811"
+          ],
+          "capture_utc": "2026-11-28T22:13:10Z"
+        },
+        {
+          "unit_id": "Q38FN-pair1-N10",
+          "receipt": {
+            "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-heldout-q38fn-20261128-r2/out/Q38FN-pair1-N10.json",
+            "sha256": "7c32ef1eeab238f5816789603e111cab1aaf3ca579365e5351837839c0306b95"
+          },
+          "raw": {
+            "format": "raw-fp32",
+            "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-heldout-q38fn-20261128-r2/out/attempts/Q38FN-pair1-N10-12b9od_z/Q38FN-pair1-N10.logits",
+            "uncompressed_sha256": "88aada3f11ed499d7dc2f7c0b50e2e2cb2ba556ed8548cc5be55e03d7985dcbd",
+            "bytes": 6078922776
+          },
+          "retired_owned_pids": [
+            "558142"
+          ],
+          "capture_utc": "2026-11-28T22:14:36Z"
+        },
+        {
+          "unit_id": "Q38FN-pair2-N10",
+          "receipt": {
+            "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-heldout-q38fn-20261128-r2/out/Q38FN-pair2-N10.json",
+            "sha256": "6a863806c353bc3c674f2fb25751a1651e17db2e559ac787c675555e00acb45d"
+          },
+          "raw": {
+            "format": "raw-fp32",
+            "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-heldout-q38fn-20261128-r2/out/attempts/Q38FN-pair2-N10-5l4m71r3/Q38FN-pair2-N10.logits",
+            "uncompressed_sha256": "72188fb16f1739045c7c09ae3204104209442c98719997cf86091b8bb30ed90d",
+            "bytes": 6078922776
+          },
+          "retired_owned_pids": [
+            "604276"
+          ],
+          "capture_utc": "2026-11-28T22:16:02Z"
+        },
+        {
+          "unit_id": "Q38FN-pair2-C22",
+          "receipt": {
+            "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-heldout-q38fn-20261128-r2/out/Q38FN-pair2-C22.json",
+            "sha256": "2c0fa98dfddd63e5d35b3a1e7bc7bfe888c0df8e26544a7b905e6c28204cceca"
+          },
+          "raw": {
+            "format": "raw-fp32",
+            "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-heldout-q38fn-20261128-r2/out/attempts/Q38FN-pair2-C22-p82wwp19/Q38FN-pair2-C22.logits",
+            "uncompressed_sha256": "acf00b3399d756a769f8f4fbd5257a5b7bab473cebf19890f4de082e665643d2",
+            "bytes": 6078922776
+          },
+          "retired_owned_pids": [
+            "628726"
+          ],
+          "capture_utc": "2026-11-28T22:17:29Z"
+        },
+        {
+          "unit_id": "Q38FN-pair3-C22",
+          "receipt": {
+            "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-heldout-q38fn-20261128-r2/out/Q38FN-pair3-C22.json",
+            "sha256": "765df42b5f143d6c1e57d5bfbce2153f961be19ddc1cb9aaa0adb345b5c87f62"
+          },
+          "raw": {
+            "format": "raw-fp32",
+            "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-heldout-q38fn-20261128-r2/out/attempts/Q38FN-pair3-C22-p0c73_ei/Q38FN-pair3-C22.logits",
+            "uncompressed_sha256": "8df839a1161fd1f2da1369d6ff72cb0cd4efed852d4efcd9f3c1b7b97ed552f5",
+            "bytes": 6078922776
+          },
+          "retired_owned_pids": [
+            "646933"
+          ],
+          "capture_utc": "2026-11-28T22:18:56Z"
+        },
+        {
+          "unit_id": "Q38FN-pair3-N10",
+          "receipt": {
+            "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-heldout-q38fn-20261128-r2/out/Q38FN-pair3-N10.json",
+            "sha256": "a276d8c7bcee0f9d5c1d3d4fb1eca2eb9663526dce413448194fdcca11f7ff9d"
+          },
+          "raw": {
+            "format": "raw-fp32",
+            "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-heldout-q38fn-20261128-r2/out/attempts/Q38FN-pair3-N10-m5hr07r2/Q38FN-pair3-N10.logits",
+            "uncompressed_sha256": "502cf76fc2a737ffc7517a04968505027eea4e74213cc05634cd8636d5afbd52",
+            "bytes": 6078922776
+          },
+          "retired_owned_pids": [
+            "664597"
+          ],
+          "capture_utc": "2026-11-28T22:20:22Z"
+        }
+      ],
+      "verdict": "PROPOSED_FIDELITY_CRITERION_MET",
+      "budget_nats": 0.003,
+      "repeat_floor_nats": 0.002621237917515789,
+      "absolute_scores": [
+        {
+          "pair": 1,
+          "arm": "C22",
+          "unit_id": "Q38FN-pair1-C22",
+          "mean_kld_nats": 0.01306227276462615,
+          "mean_js_nats": 0.0031569462616568085,
+          "same_top_pct": 96.02941176470588,
+          "ln_ppl_ratio": -0.003425616242737436
+        },
+        {
+          "pair": 1,
+          "arm": "N10",
+          "unit_id": "Q38FN-pair1-N10",
+          "mean_kld_nats": 0.01281630616189361,
+          "mean_js_nats": 0.0031028870495539047,
+          "same_top_pct": 96.09477124183006,
+          "ln_ppl_ratio": -8.125900970962566e-05
+        },
+        {
+          "pair": 2,
+          "arm": "N10",
+          "unit_id": "Q38FN-pair2-N10",
+          "mean_kld_nats": 0.013031657432148916,
+          "mean_js_nats": 0.003118812099322694,
+          "same_top_pct": 96.24183006535948,
+          "ln_ppl_ratio": -0.00300029069610193
+        },
+        {
+          "pair": 2,
+          "arm": "C22",
+          "unit_id": "Q38FN-pair2-C22",
+          "mean_kld_nats": 0.013951906292573733,
+          "mean_js_nats": 0.003347530770106769,
+          "same_top_pct": 96.06209150326798,
+          "ln_ppl_ratio": -0.0018272003462779668
+        },
+        {
+          "pair": 3,
+          "arm": "C22",
+          "unit_id": "Q38FN-pair3-C22",
+          "mean_kld_nats": 0.013146367200958367,
+          "mean_js_nats": 0.003131701170177839,
+          "same_top_pct": 95.94771241830065,
+          "ln_ppl_ratio": -0.0011965805757726872
+        },
+        {
+          "pair": 3,
+          "arm": "N10",
+          "unit_id": "Q38FN-pair3-N10",
+          "mean_kld_nats": 0.013090819692189412,
+          "mean_js_nats": 0.0031497308968153957,
+          "same_top_pct": 96.16013071895425,
+          "ln_ppl_ratio": -0.001597780362418818
+        }
+      ],
+      "paired": {
+        "mean_kld_nats": {
+          "mean": -0.0004072543239754379,
+          "ci95": [
+            -0.0012385521726067067,
+            0.000347900769280337
+          ],
+          "pair_means": [
+            -0.0002459666027325417,
+            -0.0009202488604248175,
+            -5.5547508768954675e-05
+          ]
+        },
+        "same_top_pct": {
+          "mean": 0.15250544662309315,
+          "ci95": [
+            -0.13071895424836533,
+            0.4139433551198253
+          ],
+          "pair_means": [
+            0.06535947712418218,
+            0.1797385620915032,
+            0.21241830065359402
+          ]
+        },
+        "ln_ppl_ratio": {
+          "mean": 0.0005900223655192388,
+          "ci95": [
+            -0.0033553140062191184,
+            0.004576381100223225
+          ],
+          "pair_means": [
+            0.00334435723302781,
+            -0.0011730903498239627,
+            -0.00040119978664613054
+          ]
+        }
+      }
+    },
+    {
+      "model": "A3B",
+      "evidence": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-heldout-a3b-20261128-r2/out/RESULT.json",
+        "sha256": "4b3c09d50dc84756c80e7bb1c23099e5db11c07d6099aa3837647da1504f1c64"
+      },
+      "terminal_grant": {
+        "path": "/mnt/raid0/llm/tmp/compute-flags/grants/codexni-mmid-n10-heldout-a3b-20261128-r2.ended",
+        "sha256": "4b7d755d8a2b9b36c56cb227df2a588daeebce0f5d08f0f2723c86f974572c51"
+      },
+      "freeze": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/FROZEN-EVALUATION.json",
+        "sha256": "c27e6272f9d9548a92ccf67a042d81df32a85bb0b8917d4ecf1c9c96a5e8b90a"
+      },
+      "protocol": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/PROTOCOL.json",
+        "sha256": "12848c353943d6a397c4030ef1b92852437cbf81d8b00c36b35e58f08636572d"
+      },
+      "standard_uptime_preflight_passed": false,
+      "ratified": false,
+      "visits": [
+        {
+          "unit_id": "A3B-reference",
+          "receipt": {
+            "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-heldout-a3b-20261128-r2/out/A3B-reference.json",
+            "sha256": "aecdeda68becd6b27a35e81f745c7652c2e2a219dd758ac68bd1349aa72c58b0"
+          },
+          "raw": {
+            "format": "raw-fp32",
+            "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-heldout-a3b-20261128-r2/out/attempts/A3B-reference-l1es91zj/A3B-reference.logits",
+            "uncompressed_sha256": "f822a78d0a203ea410eb182d1e81d9e0beb7d46c70ff79ac293dba69bee93240",
+            "bytes": 6078922776
+          },
+          "retired_owned_pids": [
+            "701871"
+          ],
+          "capture_utc": "2026-11-28T22:21:12Z"
+        },
+        {
+          "unit_id": "A3B-pair1-N10",
+          "receipt": {
+            "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-heldout-a3b-20261128-r2/out/A3B-pair1-N10.json",
+            "sha256": "009f5aaad124f2240aab71c8695ccd261705792ffe6084d2e39c167c9370943f"
+          },
+          "raw": {
+            "format": "raw-fp32",
+            "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-heldout-a3b-20261128-r2/out/attempts/A3B-pair1-N10-586sey8s/A3B-pair1-N10.logits",
+            "uncompressed_sha256": "ff09eba9cff414854828336985beae61fbb68167aeaf9bd026eec76a8a02e638",
+            "bytes": 6078922776
+          },
+          "retired_owned_pids": [
+            "702153"
+          ],
+          "capture_utc": "2026-11-28T22:21:30Z"
+        },
+        {
+          "unit_id": "A3B-pair1-C22",
+          "receipt": {
+            "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-heldout-a3b-20261128-r2/out/A3B-pair1-C22.json",
+            "sha256": "18bea7f01936a3d3cdd767c7f8505fd1bb23212874b9482369e30c00a4306bde"
+          },
+          "raw": {
+            "format": "raw-fp32",
+            "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-heldout-a3b-20261128-r2/out/attempts/A3B-pair1-C22-zo93jhcc/A3B-pair1-C22.logits",
+            "uncompressed_sha256": "11615820a8a551be5129fb11d64445dcf063fa57fadecef9045a2d7a947e1c5d",
+            "bytes": 6078922776
+          },
+          "retired_owned_pids": [
+            "714572"
+          ],
+          "capture_utc": "2026-11-28T22:22:02Z"
+        },
+        {
+          "unit_id": "A3B-pair2-C22",
+          "receipt": {
+            "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-heldout-a3b-20261128-r2/out/A3B-pair2-C22.json",
+            "sha256": "51b8143dc976035775e476f230dd4147225da55e11d70af4e319b16cc478f01c"
+          },
+          "raw": {
+            "format": "raw-fp32",
+            "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-heldout-a3b-20261128-r2/out/attempts/A3B-pair2-C22-n4fbmrvj/A3B-pair2-C22.logits",
+            "uncompressed_sha256": "af3082978f731f8058e5d55c8120f03f278c4a111a3acbfbdbd63aaa962a782e",
+            "bytes": 6078922776
+          },
+          "retired_owned_pids": [
+            "716567"
+          ],
+          "capture_utc": "2026-11-28T22:22:33Z"
+        },
+        {
+          "unit_id": "A3B-pair2-N10",
+          "receipt": {
+            "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-heldout-a3b-20261128-r2/out/A3B-pair2-N10.json",
+            "sha256": "8e6d623ded9b83223aa57584c4977854a1ef14d5f1f2551caa064632b8afbf46"
+          },
+          "raw": {
+            "format": "raw-fp32",
+            "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-heldout-a3b-20261128-r2/out/attempts/A3B-pair2-N10-no4jycna/A3B-pair2-N10.logits",
+            "uncompressed_sha256": "383d888b14498bd88356e476382a4e7590ae698e4316ab879b66547af80a2bf8",
+            "bytes": 6078922776
+          },
+          "retired_owned_pids": [
+            "726290"
+          ],
+          "capture_utc": "2026-11-28T22:23:02Z"
+        },
+        {
+          "unit_id": "A3B-pair3-N10",
+          "receipt": {
+            "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-heldout-a3b-20261128-r2/out/A3B-pair3-N10.json",
+            "sha256": "df1d533f9909058c9852f5ef1632e4e7aeb53211e1e571d2be421caae843ad25"
+          },
+          "raw": {
+            "format": "raw-fp32",
+            "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-heldout-a3b-20261128-r2/out/attempts/A3B-pair3-N10-qwnydtve/A3B-pair3-N10.logits",
+            "uncompressed_sha256": "94ed38acb349402c7b942a49a98fedf6f836900cd153c98e73f0b83c4db570ca",
+            "bytes": 6078922776
+          },
+          "retired_owned_pids": [
+            "730351"
+          ],
+          "capture_utc": "2026-11-28T22:23:32Z"
+        },
+        {
+          "unit_id": "A3B-pair3-C22",
+          "receipt": {
+            "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-heldout-a3b-20261128-r2/out/A3B-pair3-C22.json",
+            "sha256": "bc768312cfadc94a890ba1c92e736a4baa547791e18bfe0c4546957a5a20d066"
+          },
+          "raw": {
+            "format": "raw-fp32",
+            "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-heldout-a3b-20261128-r2/out/attempts/A3B-pair3-C22-sff1qdr9/A3B-pair3-C22.logits",
+            "uncompressed_sha256": "cf1b55ecffbb9f95c7410a2020ecc8d0e2461fdff5591cf47a76c074faf9616b",
+            "bytes": 6078922776
+          },
+          "retired_owned_pids": [
+            "739701"
+          ],
+          "capture_utc": "2026-11-28T22:24:01Z"
+        }
+      ],
+      "verdict": "PROPOSED_FIDELITY_CRITERION_MET",
+      "budget_nats": 0.003,
+      "repeat_floor_nats": 0.00121920123514617,
+      "absolute_scores": [
+        {
+          "pair": 1,
+          "arm": "N10",
+          "unit_id": "A3B-pair1-N10",
+          "mean_kld_nats": 0.002671214257046305,
+          "mean_js_nats": 0.0006574958993366967,
+          "same_top_pct": 97.84313725490196,
+          "ln_ppl_ratio": -0.00046600587662067164
+        },
+        {
+          "pair": 1,
+          "arm": "C22",
+          "unit_id": "A3B-pair1-C22",
+          "mean_kld_nats": 0.0026044767401024547,
+          "mean_js_nats": 0.0006352200658862718,
+          "same_top_pct": 97.95751633986929,
+          "ln_ppl_ratio": -0.001451346923542064
+        },
+        {
+          "pair": 2,
+          "arm": "C22",
+          "unit_id": "A3B-pair2-C22",
+          "mean_kld_nats": 0.0028478749386571123,
+          "mean_js_nats": 0.0006805328817775937,
+          "same_top_pct": 97.63071895424837,
+          "ln_ppl_ratio": -0.00036451236178876734
+        },
+        {
+          "pair": 2,
+          "arm": "N10",
+          "unit_id": "A3B-pair2-N10",
+          "mean_kld_nats": 0.003004991506317127,
+          "mean_js_nats": 0.0007231921128862794,
+          "same_top_pct": 97.48366013071896,
+          "ln_ppl_ratio": 0.001950635692567785
+        },
+        {
+          "pair": 3,
+          "arm": "N10",
+          "unit_id": "A3B-pair3-N10",
+          "mean_kld_nats": 0.002799246374051327,
+          "mean_js_nats": 0.0006933754750272463,
+          "same_top_pct": 97.77777777777777,
+          "ln_ppl_ratio": -0.00044773409813043214
+        },
+        {
+          "pair": 3,
+          "arm": "C22",
+          "unit_id": "A3B-pair3-C22",
+          "mean_kld_nats": 0.0026670061831641553,
+          "mean_js_nats": 0.0006561765081572849,
+          "same_top_pct": 97.61437908496733,
+          "ln_ppl_ratio": -0.0012995842747174611
+        }
+      ],
+      "paired": {
+        "mean_kld_nats": {
+          "mean": 0.00011869809183034549,
+          "ci95": [
+            -0.00021396468110978096,
+            0.0003952909113408063
+          ],
+          "pair_means": [
+            6.673751694385032e-05,
+            0.00015711656766001468,
+            0.00013224019088717154
+          ]
+        },
+        "same_top_pct": {
+          "mean": -0.03267973856209158,
+          "ci95": [
+            -0.22875816993464249,
+            0.16339869281045832
+          ],
+          "pair_means": [
+            -0.11437908496731986,
+            -0.14705882352941183,
+            0.16339869281045694
+          ]
+        },
+        "ln_ppl_ratio": {
+          "mean": 0.0013841130926216581,
+          "ci95": [
+            0.0004193668734628126,
+            0.002381620504953156
+          ],
+          "pair_means": [
+            0.0009853410469213926,
+            0.0023151480543565526,
+            0.0008518501765870292
+          ]
+        }
+      }
+    }
+  ],
+  "promotion_authority": false,
+  "historical_C21_verdict": "FAIL_KLD"
+}

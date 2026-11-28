@@ -1,0 +1,15 @@
+{
+  "schema": "epyc.n10.proposed_conditional_performance.v1",
+  "condition": "Both independently eligible models clear the frozen proposed excess-logit KL criterion; apply-time rule ratification remains an owner decision.",
+  "models": ["Q38FN", "A3B"],
+  "primary_metrics": {"helper_us_per_call": "lower", "unprofiled_pp2048_tok_s": "higher"},
+  "q38fn_profiler_order": [["C22", "N10"], ["N10", "C22"], ["C22", "N10"]],
+  "q38fn_unprofiled_order": [["C22-first", "N10", "C22-repeat"], ["C22-repeat", "N10", "C22-first"], ["C22-first", "N10", "C22-repeat"]],
+  "a3b_unprofiled_order": [["C22", "N10"], ["N10", "C22"], ["C22", "N10"]],
+  "scoring": "Use three paired blocks. Helper reduction is 1 minus N10/C22 mean per-call dispatch duration within a block. Q38FN unprofiled log effect uses N10 divided by the geometric mean of two bookending C22 visits. Use paired-block bootstrap B=10000, seeded 20261128, descriptive central 95% intervals for the three blocks.",
+  "repeat_envelope": "Maximum absolute log rate difference between the two Q38FN C22 visits within any bookended rate block.",
+  "historical_thresholds": {"helper_reduction_minimum": 0.30, "prefill_regression_guard": 0.0084, "helper_futility_after_two": 0.10},
+  "working_speed_clearance": "Both ends of the source/device validity chain pass; Q38FN paired helper lower-95 endpoint >=30%; Q38FN unprofiled paired lower-95 log rate change > the observed C22 repeat envelope; Q38FN and A3B unprofiled lower-95 log rate changes clear the historical 0.84% negative guard.",
+  "stopping": "Before any timing visits, check numerical evidence and resource claim. After two complete helper pairs stop on futility only when average relative reduction is <10%. Invalid linkage, dispatch, resource, completed comparison, or deadline yield no timing decision. No interim acceptance.",
+  "evidence_label": "Operator-directed current-boot comparison with standard uptime preflight unmet; no automatic promotion or headline authority."
+}

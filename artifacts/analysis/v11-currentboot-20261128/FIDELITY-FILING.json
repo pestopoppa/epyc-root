@@ -1,0 +1,17 @@
+{
+  "slug": "n10-currentboot-fidelity-20261128",
+  "state": "progress",
+  "box": "MMID-HELPER-N10-CURRENTBOOT-FIDELITY",
+  "task_text": "File paired held-out N10 fidelity comparisons",
+  "ticks": [
+    "**MMID-HELPER-N10-CURRENTBOOT-FIDELITY**"
+  ],
+  "progress_md": "Both proposed criteria met, conditional speed comparison running.",
+  "paths": [
+    "artifacts/analysis/v11-currentboot-20261128/HELDOUT-SUMMARY.json",
+    "artifacts/analysis/v11-currentboot-20261128/FROZEN-EVALUATION.json"
+  ],
+  "belief": "cc",
+  "message": "File current-boot paired N10 heldout evidence",
+  "verdict": "PROPOSED_CRITERIA_MET: Q38FN upper95 +0.000348; A3B +0.000395 nats, each <0.003; fourteen visits retired; no promotion authority"
+}

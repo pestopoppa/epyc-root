@@ -1,4 +1,4 @@
-7112889e9186bc20ecfa4ffb9f836e738af4985e305d8c1899f35911af970fd7  CURRENT-BOOT-RUNBOOK.md
+4caa8dcd4704e55843f51b3794b07b3068e9567898d19c826ea35f171551ea63  CURRENT-BOOT-RUNBOOK.md
 ba98854e685aa18f403de519a8d1893ec2d81c4e428a32a60f48e224dff0b171  host-depth/capture-current-boot-health.py
 076d8cb26e86d14e61fb443f3ce427ccb43a3cbab918e05640be1a0f72fcbef1  host-depth/current-boot-quality-inputs.json
 17cf5e8b46e849b0707fc8e4b1a6b446c17c943f655986dcbf4c520dd2f5269d  host-depth/current-boot-smoke-pass.json
