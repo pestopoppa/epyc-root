@@ -444734,3 +444734,1865 @@
     splits and historical per-item records, or a separately approved new experiment has a specific model-development decision. Compare FP-Solve alone, a simple selection
     baseline, GSPO without the deeper-mode bonus and the complete policy under matched generation and validation budgets. Freeze an untouched test set, rescore the
     exported checkpoint and separate the new run from the historical claim.
+
+- id: intake-3033
+  arxiv_id: null
+  url: https://github.com/ggml-org/llama.cpp/pull/33208
+  title: 'hip: vectorize gated_delta_net state/Q/K memory accesses with coalesced float4'
+  authors:
+  - JVCSampaio
+  source_type: repo
+  categories:
+  - hardware_optimization
+  novelty: high
+  relevance: high
+  discovered_via: input
+  verdict: worth_investigating
+  ingested_date: '2026-11-28'
+  key_claims:
+  - The vector specialization requires non-KDA, rows per lane divisible by four and state width of at least 64.
+  - The author reports 7.43% higher decode throughput on the tested RDNA4 workload.
+  reported_results:
+  - On RX 9070 XT the author reports +31.63% throughput for 27B H48/NT64 GDN prefill and +1.25% for the decode microbenchmark. The model benchmark reports
+    +7.43% tg128 and +6.59% pp512. The correctness comparison reports NMSE 1.220e-14. These measurements used upstream code and a different GPU.
+  credibility_score: 1
+  contradicting_evidence:
+  - Closed temporarily and unmerged at review. ISA counts on gfx942 do not establish coalesced transactions or a gain on gfx90a. C22 already vectorizes
+    several routes; its legacy wave64 S_v128 geometry yields two rows per lane. Inspect individual addresses/strides on offset views, snapshot and replay
+    as well as the allocation base. When state is vector-safe but Q/K or replay is not, scalar loads retain the quad mapping. The fallback for unaligned
+    state can change lane ownership and hence reduction order.
+  cross_references:
+    handoffs:
+    - autokernel-loop.md
+  recommended_actions:
+  - Join retained DF2 verify and decode dispatches to the C22 GDN code objects and bound the time in eligible scalar loads before considering a remap.
+  notes: Complete PR body, discussion and changed HIP kernel at 9af53690; no local build or measurement. Retrieval 2026-11-28. llama.cpp b1e1864cb ggml/src/ggml-cuda/gated_delta_net.cu::gdn_fused_try;
+    GDN-FUSED-SERVED-GATE and NP2 closed
+  verification: dive-verified
+  handoffs_updated: []
+  handoffs_created: []
+  read_depth: PARTIAL
+  claim_anchors:
+  - claim_index: 0
+    kind: page-and-quote
+    locator: allow_vec4 predicate, L87
+    quote: constexpr bool allow_vec4 = (!KDA && (rows_per_lane % 4 == 0) && (S_v >= 64));
+    quote_sha256: 59335347bbfeebd5cbf1a0b63999dc38e648ab3872f080ec7b09e1f3f8bbd3d9
+    anchor_mark:
+      verifier: validate_intake.py/check-anchors/v1
+      source_raw_sha256: bfeace4f6340651e3e7b695c727ed443b910ae89348bcfe2298fb858b4ca440a
+      found: true
+    source_revision: https://raw.githubusercontent.com/JVCSampaio/llama.cpp/9af53690a20ad81264a9c83b8b78cc227ab3a997/ggml/src/ggml-cuda/gated_delta_net.cu
+    source_artifact:
+      entry_url: https://github.com/ggml-org/llama.cpp/pull/33208
+      requested_url: https://raw.githubusercontent.com/JVCSampaio/llama.cpp/9af53690a20ad81264a9c83b8b78cc227ab3a997/ggml/src/ggml-cuda/gated_delta_net.cu
+      effective_url: https://raw.githubusercontent.com/JVCSampaio/llama.cpp/9af53690a20ad81264a9c83b8b78cc227ab3a997/ggml/src/ggml-cuda/gated_delta_net.cu
+      retrieved_at_utc: '2026-11-28T16:04:48.442606+00:00'
+      media_type: text/plain
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:bfeace4f6340651e3e7b695c727ed443b910ae89348bcfe2298fb858b4ca440a
+      relative_path: sha256/bf/bfeace4f6340651e3e7b695c727ed443b910ae89348bcfe2298fb858b4ca440a.raw
+      raw_sha256: bfeace4f6340651e3e7b695c727ed443b910ae89348bcfe2298fb858b4ca440a
+      byte_length: 24964
+  - claim_index: 1
+    kind: page-and-quote
+    locator: End-to-end control–candidate–control
+    quote: tg128 +7.43% ( 33.36 → 35.84 ± 0.30 t/s ), pp512 +6.59%
+    quote_sha256: 76d648c336cdf5c1448c56254351ce25e263bf655d7c5617607cc390746aa8a2
+    anchor_mark:
+      verifier: validate_intake.py/check-anchors/v1
+      source_raw_sha256: d6fff0ef289a4c9e18996862789750bd15d8990c75f69917163d98c0503b2a16
+      found: true
+    source_revision: https://github.com/ggml-org/llama.cpp/pull/33208
+    source_artifact:
+      entry_url: https://github.com/ggml-org/llama.cpp/pull/33208
+      requested_url: https://github.com/ggml-org/llama.cpp/pull/33208
+      effective_url: https://github.com/ggml-org/llama.cpp/pull/33208
+      retrieved_at_utc: '2026-11-28T16:06:28.111615+00:00'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:d6fff0ef289a4c9e18996862789750bd15d8990c75f69917163d98c0503b2a16
+      relative_path: sha256/d6/d6fff0ef289a4c9e18996862789750bd15d8990c75f69917163d98c0503b2a16.raw
+      raw_sha256: d6fff0ef289a4c9e18996862789750bd15d8990c75f69917163d98c0503b2a16
+      byte_length: 270835
+  claim_corrections:
+  - claim_index: 0
+    effect: unaffected
+    note: The vector specialization requires non-KDA, rows per lane divisible by four and state width of at least 64.
+  - claim_index: 1
+    effect: unaffected
+    note: The author reports 7.43% higher decode throughput on the tested RDNA4 workload.
+  dive_corrections: 2026-11-28. Closed temporarily and unmerged at review. ISA counts on gfx942 do not establish coalesced transactions or a gain on
+    gfx90a. C22 already vectorizes several routes; its legacy wave64 S_v128 geometry yields two rows per lane. Inspect individual addresses/strides on
+    offset views, snapshot and replay as well as the allocation base. When state is vector-safe but Q/K or replay is not, scalar loads retain the quad
+    mapping. The fallback for unaligned state can change lane ownership and hence reduction order.
+- id: intake-3034
+  arxiv_id: null
+  url: https://github.com/ggml-org/llama.cpp/pull/33207
+  title: 'hip: pure-register SWAR carry-free IQ2/IQ3 sign negation'
+  authors:
+  - JVCSampaio
+  source_type: repo
+  categories:
+  - quantization
+  novelty: medium
+  relevance: high
+  discovered_via: input
+  verdict: worth_investigating
+  ingested_date: '2026-11-28'
+  key_claims:
+  - A word-level XOR and add implement signed-byte negation for the supported nonzero grid.
+  - The GPU sign test found zero mismatches in 2,228,224 combinations.
+  - The upstream base already computes parity with popcount.
+  reported_results:
+  - The author enumerated 2,228,224 GPU combinations with zero sign-decode mismatches. IQ3_S GEMV improved 22.63% and IQ2_XXS 19.76% on RX 9070 XT. On
+    the model pp512 test the candidate achieved 1241.07 against C1 1132.74 and C2 1244.23 tok/s. Separate these controls when interpreting the headline.
+  credibility_score: 1
+  contradicting_evidence:
+  - Upstream base and C22 already use register popcount and byte broadcast in unpack_ksigns. The incremental change is carry-free signed-byte negation
+    for the nonzero grid. Reductions in instructions and zero observed mismatches have different scopes from model speed. IQ4, signed minima, and zero-valued
+    codebooks need their own valid algebra. Against C2 alone, tg128 is +2.32% and pp512 is −0.25%. The published +6.19%/+4.42% uses the mean of the two
+    drifting controls.
+  cross_references:
+    handoffs:
+    - quantization-and-low-bit.md
+  recommended_actions:
+  - Classify live IQ2/IQ3 MMVQ and MMQ shapes and exhaustively compare the candidate byte-negation against their current signed decode before choosing
+    a kernel variant.
+  notes: PR body, changed vecdot/MMQ/HIP header and immutable upstream base; RDNA4 measurements and gfx942 ISA, no MI210 run. Retrieval 2026-11-28. llama.cpp
+    b1e1864cb ggml/src/ggml-cuda/vecdotq.cuh::unpack_ksigns; IQ4-PERM-PLACEMENT; Inkling per-tensor type inventory
+  verification: dive-verified
+  handoffs_updated: []
+  handoffs_created: []
+  read_depth: PARTIAL
+  claim_anchors:
+  - claim_index: 0
+    kind: page-and-quote
+    locator: sign negation helper L331
+    quote: return (int) ((grid_word ^ m) + m1);
+    quote_sha256: 17620082f03bef1d126699d7aa81abdd1f6eee443fbe8968731aa9b2256c717e
+    anchor_mark:
+      verifier: validate_intake.py/check-anchors/v1
+      source_raw_sha256: a003255d789f6b68fd9971c750ecfe19bf7a074b3f519176e8b4c6b68e18bc4a
+      found: true
+    source_revision: https://raw.githubusercontent.com/JVCSampaio/llama.cpp/a3d75cb79f56a4325be4758cfc179031a6c164b6/ggml/src/ggml-cuda/vendors/hip.h
+    source_artifact:
+      entry_url: https://github.com/ggml-org/llama.cpp/pull/33207
+      requested_url: https://raw.githubusercontent.com/JVCSampaio/llama.cpp/a3d75cb79f56a4325be4758cfc179031a6c164b6/ggml/src/ggml-cuda/vendors/hip.h
+      effective_url: https://raw.githubusercontent.com/JVCSampaio/llama.cpp/a3d75cb79f56a4325be4758cfc179031a6c164b6/ggml/src/ggml-cuda/vendors/hip.h
+      retrieved_at_utc: '2026-11-28T16:04:48.875611+00:00'
+      media_type: text/plain
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:a003255d789f6b68fd9971c750ecfe19bf7a074b3f519176e8b4c6b68e18bc4a
+      relative_path: sha256/a0/a003255d789f6b68fd9971c750ecfe19bf7a074b3f519176e8b4c6b68e18bc4a.raw
+      raw_sha256: a003255d789f6b68fd9971c750ecfe19bf7a074b3f519176e8b4c6b68e18bc4a
+      byte_length: 14649
+  - claim_index: 1
+    kind: page-and-quote
+    locator: Correctness verification
+    quote: '2,228,224 combinations on GPU) : 0 mismatches'
+    quote_sha256: ebf541f2a9d9f36f5c39752e555de1ba682f9ea0a362f866d8360b015941ecaf
+    anchor_mark:
+      verifier: validate_intake.py/check-anchors/v1
+      source_raw_sha256: 1dc0db44fdf2690eebd24e0c3a1e573f9c9dccea095dcb764ae8a972e4eca666
+      found: true
+    source_revision: https://github.com/ggml-org/llama.cpp/pull/33207
+    source_artifact:
+      entry_url: https://github.com/ggml-org/llama.cpp/pull/33207
+      requested_url: https://github.com/ggml-org/llama.cpp/pull/33207
+      effective_url: https://github.com/ggml-org/llama.cpp/pull/33207
+      retrieved_at_utc: '2026-11-28T16:06:28.278617+00:00'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:1dc0db44fdf2690eebd24e0c3a1e573f9c9dccea095dcb764ae8a972e4eca666
+      relative_path: sha256/1d/1dc0db44fdf2690eebd24e0c3a1e573f9c9dccea095dcb764ae8a972e4eca666.raw
+      raw_sha256: 1dc0db44fdf2690eebd24e0c3a1e573f9c9dccea095dcb764ae8a972e4eca666
+      byte_length: 272257
+  - claim_index: 2
+    kind: page-and-quote
+    locator: base unpack_ksigns L100
+    quote: const uint32_t p = __popc(v) & 1;
+    quote_sha256: c34dec68349660c4c74a6bda6f84542ea2b279c9d953d4bc9d8caf9f2459c3f2
+    anchor_mark:
+      verifier: validate_intake.py/check-anchors/v1
+      source_raw_sha256: 5e6882fe30b86f2f1ba294542ec88866c962e8f90500d4e035882eff3942f975
+      found: true
+    source_revision: https://raw.githubusercontent.com/ggml-org/llama.cpp/6d8a8886fa44a4a404c58ace93052ea680193981/ggml/src/ggml-cuda/vecdotq.cuh
+    source_artifact:
+      entry_url: https://github.com/ggml-org/llama.cpp/pull/33207
+      requested_url: https://raw.githubusercontent.com/ggml-org/llama.cpp/6d8a8886fa44a4a404c58ace93052ea680193981/ggml/src/ggml-cuda/vecdotq.cuh
+      effective_url: https://raw.githubusercontent.com/ggml-org/llama.cpp/6d8a8886fa44a4a404c58ace93052ea680193981/ggml/src/ggml-cuda/vecdotq.cuh
+      retrieved_at_utc: '2026-11-28T16:05:51.888250+00:00'
+      media_type: text/plain
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:5e6882fe30b86f2f1ba294542ec88866c962e8f90500d4e035882eff3942f975
+      relative_path: sha256/5e/5e6882fe30b86f2f1ba294542ec88866c962e8f90500d4e035882eff3942f975.raw
+      raw_sha256: 5e6882fe30b86f2f1ba294542ec88866c962e8f90500d4e035882eff3942f975
+      byte_length: 52877
+  claim_corrections:
+  - claim_index: 0
+    effect: unaffected
+    note: A word-level XOR and add implement signed-byte negation for the supported nonzero grid.
+  - claim_index: 1
+    effect: unaffected
+    note: The GPU sign test found zero mismatches in 2,228,224 combinations.
+  - claim_index: 2
+    effect: unaffected
+    note: The upstream base already computes parity with popcount.
+  dive_corrections: 2026-11-28. Upstream base and C22 already use register popcount and byte broadcast in unpack_ksigns. The incremental change is carry-free
+    signed-byte negation for the nonzero grid. Reductions in instructions and zero observed mismatches have different scopes from model speed. IQ4, signed
+    minima, and zero-valued codebooks need their own valid algebra. Against C2 alone, tg128 is +2.32% and pp512 is −0.25%. The published +6.19%/+4.42%
+    uses the mean of the two drifting controls.
+- id: intake-3035
+  arxiv_id: null
+  url: https://github.com/ggml-org/llama.cpp/pull/30139
+  title: 'graph: read recurrent states in place instead of copying (#28841)'
+  authors:
+  - luciusacarr
+  source_type: repo
+  categories:
+  - kv_cache
+  novelty: high
+  relevance: high
+  discovered_via: input
+  verdict: worth_investigating
+  ingested_date: '2026-11-28'
+  key_claims:
+  - The in-place branch avoids moving the main recurrent rows.
+  - The 32-sequence 27B panel reports a 1.162× throughput ratio.
+  reported_results:
+  - Merged as 7b74cb92. Direct cache-row views remove an identity gather when row ownership and snapshot layout permit it. The RTX 5090 single-stream
+    results for 27B and A3B were 1.019× and 1.029×; the 27B 32-sequence panel rose from 704.39 to 818.40 tok/s. Reported 209 and 108 μs/token are attributed
+    copy costs, not promised wall-time savings.
+  credibility_score: 2
+  contradicting_evidence:
+  - History of the change documents cache-clear graph reuse and recurrent read/write ordering defects in simpler versions. Preserve rollback and nonidentity
+    gathers, dtype conversions and RWKV ordering. This is distinct from the C22 write-side snapshot shortcut. Both CPU and HIP can save copy bytes when
+    the fast predicate actually selects. A separate RTX PRO 6000 reader reported about +1% single-stream and +2.7% at four sequences; concurrency and
+    graph shape differ from the 32-stream table.
+  cross_references:
+    handoffs:
+    - kv-cache-program.md
+  recommended_actions:
+  - Extend the existing census with an eligibility column for the upstream read-side cache-row view; annotate each retained CPU/HIP dispatch with gather
+    bytes, time, dtype and alias/ownership exclusions.
+  notes: Complete upstream PR, changed graph, recurrent memory, regression test and backend hunks; discussion reviewed. No local timing. Retrieval 2026-11-28.
+    llama.cpp b1e1864cb src/llama-graph.cpp::build_rs, src/models/delta-net-base.cpp; root handoff KPF-STATE-COPY-CENSUS
+  verification: dive-verified
+  handoffs_updated: []
+  handoffs_created: []
+  read_depth: PARTIAL
+  claim_anchors:
+  - claim_index: 0
+    kind: page-and-quote
+    locator: build_rs move count
+    quote: 'const int64_t n_move = in_place ? 0 : n_seqs;'
+    quote_sha256: b70aa2c432278a34294a61d5da3615d9cdff6eb1f851153f59b0dc22d120bad8
+    anchor_mark:
+      verifier: validate_intake.py/check-anchors/v1
+      source_raw_sha256: 231aca14d06bea0e844d90b675f2ceb922a9fa44ae6bd445d2a5995bc3444407
+      found: true
+    source_revision: https://raw.githubusercontent.com/luciusacarr/llama.cpp/d33c0e10b24e849252b15637faf180ed4e3a065a/src/llama-graph.cpp
+    source_artifact:
+      entry_url: https://github.com/ggml-org/llama.cpp/pull/30139
+      requested_url: https://raw.githubusercontent.com/luciusacarr/llama.cpp/d33c0e10b24e849252b15637faf180ed4e3a065a/src/llama-graph.cpp
+      effective_url: https://raw.githubusercontent.com/luciusacarr/llama.cpp/d33c0e10b24e849252b15637faf180ed4e3a065a/src/llama-graph.cpp
+      retrieved_at_utc: '2026-11-28T16:04:48.632608+00:00'
+      media_type: text/plain
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:231aca14d06bea0e844d90b675f2ceb922a9fa44ae6bd445d2a5995bc3444407
+      relative_path: sha256/23/231aca14d06bea0e844d90b675f2ceb922a9fa44ae6bd445d2a5995bc3444407.raw
+      raw_sha256: 231aca14d06bea0e844d90b675f2ceb922a9fa44ae6bd445d2a5995bc3444407
+      byte_length: 180407
+  - claim_index: 1
+    kind: page-and-quote
+    locator: parallel sequence throughput table
+    quote: Qwen3.6-27B Q4_K_M 32 704.39 818.40 1.162
+    quote_sha256: 2f0ba1fb97ff18c1fbfb1c147b3590353f3c367681bdf4cbbe4aedbff98592d7
+    anchor_mark:
+      verifier: validate_intake.py/check-anchors/v1
+      source_raw_sha256: 20d5b35ef73424f166b1d748ad7e764007bc3a37cee8397827608ffeab3b763b
+      found: true
+    source_revision: https://github.com/ggml-org/llama.cpp/pull/30139
+    source_artifact:
+      entry_url: https://github.com/ggml-org/llama.cpp/pull/30139
+      requested_url: https://github.com/ggml-org/llama.cpp/pull/30139
+      effective_url: https://github.com/ggml-org/llama.cpp/pull/30139
+      retrieved_at_utc: '2026-11-28T16:06:28.897623+00:00'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:20d5b35ef73424f166b1d748ad7e764007bc3a37cee8397827608ffeab3b763b
+      relative_path: sha256/20/20d5b35ef73424f166b1d748ad7e764007bc3a37cee8397827608ffeab3b763b.raw
+      raw_sha256: 20d5b35ef73424f166b1d748ad7e764007bc3a37cee8397827608ffeab3b763b
+      byte_length: 610117
+  claim_corrections:
+  - claim_index: 0
+    effect: unaffected
+    note: The in-place branch avoids moving the main recurrent rows.
+  - claim_index: 1
+    effect: unaffected
+    note: The 32-sequence 27B panel reports a 1.162× throughput ratio.
+  dive_corrections: 2026-11-28. History of the change documents cache-clear graph reuse and recurrent read/write ordering defects in simpler versions.
+    Preserve rollback and nonidentity gathers, dtype conversions and RWKV ordering. This is distinct from the C22 write-side snapshot shortcut. Both
+    CPU and HIP can save copy bytes when the fast predicate actually selects. A separate RTX PRO 6000 reader reported about +1% single-stream and +2.7%
+    at four sequences; concurrency and graph shape differ from the 32-stream table.
+- id: intake-3036
+  arxiv_id: null
+  url: https://github.com/ggml-org/llama.cpp/releases/tag/b12818
+  title: llama.cpp b12818 — scaled tensor support
+  authors:
+  - llama.cpp contributors
+  source_type: repo
+  categories:
+  - quantization
+  novelty: medium
+  relevance: high
+  discovered_via: input
+  verdict: worth_investigating
+  ingested_date: '2026-11-28'
+  key_claims:
+  - The release distinguishes four weight-scale layouts.
+  - The release rejects quantization targets for which scales have not been computed.
+  reported_results:
+  - Release a3869501 introduces scale-aware graph/conversion contracts. CPU tiled/repack and Metal epilogues appear in the delivered change; several
+    other backends explicitly reject unsupported scaled work. Shared HIP sources do not prove coverage. The tagged HIP build requires at least 6.3; the
+    live toolchain is 6.2.
+  credibility_score: null
+  contradicting_evidence:
+  - No measured speed gain. Treat as a rebase and format-compatibility question. A native FP8/NVFP4 tensor-core route is unavailable on gfx90a. Native
+    supported F16/INT8 conversion and adjacent scale multiplication have different rounding, extra bytes and placement costs.
+  cross_references:
+    handoffs:
+    - kernel-champion-and-promotion.md
+  recommended_actions:
+  - Build a pinned rebase fixture manifest for scalar, channel, expert and channel-by-expert scales with positive and negative CPU reference outputs.
+  notes: Release notes, PR overview and selected converter/backend/loader/test hunks among 224 changed files. No release build. Retrieval 2026-11-28.
+    llama.cpp b1e1864cb ggml/src/ggml.c, src/llama-graph.cpp; root FOLD-CENSUS-1; b12818 ggml_mul_mat and ggml_mul_mat_id
+  verification: dive-verified
+  handoffs_updated: []
+  handoffs_created: []
+  read_depth: PARTIAL
+  claim_anchors:
+  - claim_index: 0
+    kind: page-and-quote
+    locator: release change log, scale layout
+    quote: per-tensor, per-channel, per-expert, per-expert-per-channel
+    quote_sha256: 959274dac0413a324caab3946ba26454545a413bbe697b7a9be5dfae8594d233
+    anchor_mark:
+      verifier: validate_intake.py/check-anchors/v1
+      source_raw_sha256: 6c8d3eacaf1a9b0f803f7f4475bf57d4d8411ef160191a210bf35b488fc183f8
+      found: true
+    source_revision: https://github.com/ggml-org/llama.cpp/releases/tag/b12818
+    source_artifact:
+      entry_url: https://github.com/ggml-org/llama.cpp/releases/tag/b12818
+      requested_url: https://github.com/ggml-org/llama.cpp/releases/tag/b12818
+      effective_url: https://github.com/ggml-org/llama.cpp/releases/tag/b12818
+      retrieved_at_utc: '2026-11-28T16:04:08.518199+00:00'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:6c8d3eacaf1a9b0f803f7f4475bf57d4d8411ef160191a210bf35b488fc183f8
+      relative_path: sha256/6c/6c8d3eacaf1a9b0f803f7f4475bf57d4d8411ef160191a210bf35b488fc183f8.raw
+      raw_sha256: 6c8d3eacaf1a9b0f803f7f4475bf57d4d8411ef160191a210bf35b488fc183f8
+      byte_length: 166997
+  - claim_index: 1
+    kind: page-and-quote
+    locator: quantizer rejection
+    quote: error out on nvfp4/f8_e4m3 targets (no scale computed)
+    quote_sha256: 70fd9e7ea942bd15061ad30ba975ad7a254e5bc97edf6adddd6dee1383c560b0
+    anchor_mark:
+      verifier: validate_intake.py/check-anchors/v1
+      source_raw_sha256: 6c8d3eacaf1a9b0f803f7f4475bf57d4d8411ef160191a210bf35b488fc183f8
+      found: true
+    source_revision: https://github.com/ggml-org/llama.cpp/releases/tag/b12818
+    source_artifact:
+      entry_url: https://github.com/ggml-org/llama.cpp/releases/tag/b12818
+      requested_url: https://github.com/ggml-org/llama.cpp/releases/tag/b12818
+      effective_url: https://github.com/ggml-org/llama.cpp/releases/tag/b12818
+      retrieved_at_utc: '2026-11-28T16:04:08.518199+00:00'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:6c8d3eacaf1a9b0f803f7f4475bf57d4d8411ef160191a210bf35b488fc183f8
+      relative_path: sha256/6c/6c8d3eacaf1a9b0f803f7f4475bf57d4d8411ef160191a210bf35b488fc183f8.raw
+      raw_sha256: 6c8d3eacaf1a9b0f803f7f4475bf57d4d8411ef160191a210bf35b488fc183f8
+      byte_length: 166997
+  claim_corrections:
+  - claim_index: 0
+    effect: unaffected
+    note: The release distinguishes four weight-scale layouts.
+  - claim_index: 1
+    effect: unaffected
+    note: The release rejects quantization targets for which scales have not been computed.
+  dive_corrections: 2026-11-28. No measured speed gain. Treat as a rebase and format-compatibility question. A native FP8/NVFP4 tensor-core route is
+    unavailable on gfx90a. Native supported F16/INT8 conversion and adjacent scale multiplication have different rounding, extra bytes and placement
+    costs.
+- id: intake-3037
+  arxiv_id: null
+  url: https://github.com/ggml-org/llama.cpp/pull/33187
+  title: 'CUDA: one thread per row for soft_max and sum_rows on short rows'
+  authors:
+  - ServeurpersoCom
+  source_type: repo
+  categories:
+  - hardware_optimization
+  novelty: medium
+  relevance: high
+  discovered_via: input
+  verdict: worth_investigating
+  ingested_date: '2026-11-28'
+  key_claims:
+  - The proposed short softmax cutoff is 8 columns.
+  - The reported 107k decode rate for one Hy4 configuration increased from 17 to 48 tokens/s.
+  reported_results:
+  - The CUDA patch maps contiguous short rows to separate threads with fast row indexing. The Hy4 Q2_K_XL author panel reports 66→87, 39→73 and 17→48
+    tokens/s at 8K, 32K and 107K. Workload and operator choice drive the effect.
+  credibility_score: 1
+  contradicting_evidence:
+  - A cutoff of eight on CUDA does not establish an optimal wave64 cutoff. The previous MI210 short-row census measured matmul families, not these operators.
+    Local SUM_ROWS bypasses its helper in the normal op entry point. CPU vectorization across independent rows would be a different implementation.
+  cross_references:
+    handoffs:
+    - autokernel-loop.md
+  recommended_actions:
+  - Count SOFT_MAX and SUM_ROWS ncols≤8 in retained served GPU traces, with shape, dispatch entry, summed kernel time and a full-request upper bound.
+  notes: Full body and changes to reduction/softmax/sumrows/backend tests at ce57ccae; no local Hy4 measurements. Retrieval 2026-11-28. llama.cpp b1e1864cb
+    ggml/src/ggml-cuda/sumrows.cu::ggml_cuda_op_sum_rows, softmax.cu; AK-SHORT-ROW-CENSUS
+  verification: dive-verified
+  handoffs_updated: []
+  handoffs_created: []
+  read_depth: PARTIAL
+  claim_anchors:
+  - claim_index: 0
+    kind: page-and-quote
+    locator: short dispatcher L145
+    quote: '#define CUDA_SOFT_MAX_SHORT_NCOLS 8'
+    quote_sha256: 165132b11ebda20596a8416c1456ee04fde381eeb15a7b53a6de1ef30c7811c9
+    anchor_mark:
+      verifier: validate_intake.py/check-anchors/v1
+      source_raw_sha256: 0270c840801b594dc3920f7a45331f3d9b917cf2e14301a709e7eafb4df22a8b
+      found: true
+    source_revision: https://raw.githubusercontent.com/ggml-org/llama.cpp/ce57ccaef8ce868bbac6a49628dd2cbdd19bd0a1/ggml/src/ggml-cuda/softmax.cu
+    source_artifact:
+      entry_url: https://github.com/ggml-org/llama.cpp/pull/33187
+      requested_url: https://raw.githubusercontent.com/ggml-org/llama.cpp/ce57ccaef8ce868bbac6a49628dd2cbdd19bd0a1/ggml/src/ggml-cuda/softmax.cu
+      effective_url: https://raw.githubusercontent.com/ggml-org/llama.cpp/ce57ccaef8ce868bbac6a49628dd2cbdd19bd0a1/ggml/src/ggml-cuda/softmax.cu
+      retrieved_at_utc: '2026-11-28T16:04:48.589608+00:00'
+      media_type: text/plain
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:0270c840801b594dc3920f7a45331f3d9b917cf2e14301a709e7eafb4df22a8b
+      relative_path: sha256/02/0270c840801b594dc3920f7a45331f3d9b917cf2e14301a709e7eafb4df22a8b.raw
+      raw_sha256: 0270c840801b594dc3920f7a45331f3d9b917cf2e14301a709e7eafb4df22a8b
+      byte_length: 23072
+  - claim_index: 1
+    kind: page-and-quote
+    locator: Overview
+    quote: from 39 to 73 t/s at 32k and from 17 to 48 t/s at 107k
+    quote_sha256: 1e79dc57a071dbf32515038a28a2a2b35fb4c186a1034b082fbfec505dc83bd3
+    anchor_mark:
+      verifier: validate_intake.py/check-anchors/v1
+      source_raw_sha256: 1a59d2e720b24e26868760f39e2f59b03fc5d31afee481d7e9c2e7271f2c7e23
+      found: true
+    source_revision: https://github.com/ggml-org/llama.cpp/pull/33187
+    source_artifact:
+      entry_url: https://github.com/ggml-org/llama.cpp/pull/33187
+      requested_url: https://github.com/ggml-org/llama.cpp/pull/33187
+      effective_url: https://github.com/ggml-org/llama.cpp/pull/33187
+      retrieved_at_utc: '2026-11-28T16:06:28.173616+00:00'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:1a59d2e720b24e26868760f39e2f59b03fc5d31afee481d7e9c2e7271f2c7e23
+      relative_path: sha256/1a/1a59d2e720b24e26868760f39e2f59b03fc5d31afee481d7e9c2e7271f2c7e23.raw
+      raw_sha256: 1a59d2e720b24e26868760f39e2f59b03fc5d31afee481d7e9c2e7271f2c7e23
+      byte_length: 267034
+  claim_corrections:
+  - claim_index: 0
+    effect: unaffected
+    note: The proposed short softmax cutoff is 8 columns.
+  - claim_index: 1
+    effect: unaffected
+    note: The reported 107k decode rate for one Hy4 configuration increased from 17 to 48 tokens/s.
+  dive_corrections: '2026-11-28. A cutoff of eight on CUDA does not establish an optimal wave64 cutoff. The previous MI210 short-row census measured
+    matmul families, not these operators. Local SUM_ROWS bypasses its helper in the normal op entry point. CPU vectorization across independent rows
+    would be a different implementation. Further expansion closed: Metal sibling #33189 benchmarks another device and cannot establish C22 operator exposure.'
+- id: intake-3038
+  arxiv_id: null
+  url: https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF
+  title: Inkling-2-Mini · GSQ-RCO GGUFs
+  authors:
+  - ISTA-DASLab
+  source_type: repo
+  categories:
+  - moe_optimization
+  novelty: medium
+  relevance: high
+  discovered_via: input
+  verdict: worth_investigating
+  ingested_date: '2026-11-28'
+  key_claims:
+  - RCO assigns each tensor a quantization type under a global budget.
+  - The IQ3_S artifact recovers 99.2% of the reported base three-task average.
+  reported_results:
+  - The four GGUF variants cover 2.75–3.50 average bpw. The IQ3_S card reports 87.86 vs 88.61 on a three-task xhigh average. GPU-resident weights are
+    10.50 GB for that variant, excluding KV and runtime buffers. Its gate/up inventory includes three IQ1_S tensors. The card reports 65% and 36% DSpark
+    acceptance on just two prompts.
+  credibility_score: 2
+  contradicting_evidence:
+  - An allocation assigns one quant to a tensor, not each expert separately. The Base comparison is mixed NVFP4/MXFP8. IQ1_S, Q2_0, split residency and
+    backend fallback need operator-level witnesses. These GGUFs do not isolate the effect of Inkblot adaptation, and two acceptance prompts do not predict
+    local draft throughput. The independent matched-size IQ2 fidelity comparison does not reproduce the IQ3_S task suite.
+  cross_references:
+    handoffs:
+    - quantization-and-low-bit.md
+    - model-evaluation-queue.md
+  recommended_actions:
+  - Classify live IQ2/IQ3 MMVQ and MMQ shapes and exhaustively compare the candidate byte-negation against their current signed decode before choosing
+    a kernel variant.
+  - Freeze the four allocation manifests, model and converter revisions, map tensor bytes and operator paths on CPU and HIP, and specify a separately
+    matched Base reference before any weights or compute are booked.
+  notes: Full HF card and IQ3_S tensor inventory, revision f0da1097. No model weights downloaded or run. Retrieval 2026-11-28. llama.cpp b1e1864cb ggml/src/ggml-cuda/vecdotq.cuh::unpack_ksigns;
+    IQ4-PERM-PLACEMENT; Inkling per-tensor type inventory INK2-MEAS-2, INK2-INKBLOT-ART/PAIR/SLOTS, INK2-MI210-PLACE-1 in model-evaluation-queue.md
+  verification: dive-verified
+  handoffs_updated: []
+  handoffs_created: []
+  read_depth: PARTIAL
+  claim_anchors:
+  - claim_index: 0
+    kind: page-and-quote
+    locator: Quantization procedure L171
+    quote: assigns one quantization type per tensor
+    quote_sha256: f9f331857304f173d5d119e1a685e89e5c06a2f01f26ceaee805e6dd712e9f7e
+    anchor_mark:
+      verifier: validate_intake.py/check-anchors/v1
+      source_raw_sha256: 3ceade5cb2df957e54c7ac6f317e11c88de2b31d36dff277bc53e5cd9e03e595
+      found: true
+    source_revision: https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF/raw/f0da1097633dd7c2f5733e4077cff861be122245/README.md
+    source_artifact:
+      entry_url: https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF
+      requested_url: https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF/raw/f0da1097633dd7c2f5733e4077cff861be122245/README.md
+      effective_url: https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF/raw/f0da1097633dd7c2f5733e4077cff861be122245/README.md
+      retrieved_at_utc: '2026-11-28T16:04:09.435208+00:00'
+      media_type: text/plain
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:3ceade5cb2df957e54c7ac6f317e11c88de2b31d36dff277bc53e5cd9e03e595
+      relative_path: sha256/3c/3ceade5cb2df957e54c7ac6f317e11c88de2b31d36dff277bc53e5cd9e03e595.raw
+      raw_sha256: 3ceade5cb2df957e54c7ac6f317e11c88de2b31d36dff277bc53e5cd9e03e595
+      byte_length: 14478
+  - claim_index: 1
+    kind: page-and-quote
+    locator: Results L104
+    quote: 99.2%** of the base model's task average
+    quote_sha256: 4ee7d85934f4cff89e5baccd0ebe3af38eece225e93140585fa0fb5fef2b3c7c
+    anchor_mark:
+      verifier: validate_intake.py/check-anchors/v1
+      source_raw_sha256: 3ceade5cb2df957e54c7ac6f317e11c88de2b31d36dff277bc53e5cd9e03e595
+      found: true
+    source_revision: https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF/raw/f0da1097633dd7c2f5733e4077cff861be122245/README.md
+    source_artifact:
+      entry_url: https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF
+      requested_url: https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF/raw/f0da1097633dd7c2f5733e4077cff861be122245/README.md
+      effective_url: https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF/raw/f0da1097633dd7c2f5733e4077cff861be122245/README.md
+      retrieved_at_utc: '2026-11-28T16:04:09.435208+00:00'
+      media_type: text/plain
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:3ceade5cb2df957e54c7ac6f317e11c88de2b31d36dff277bc53e5cd9e03e595
+      relative_path: sha256/3c/3ceade5cb2df957e54c7ac6f317e11c88de2b31d36dff277bc53e5cd9e03e595.raw
+      raw_sha256: 3ceade5cb2df957e54c7ac6f317e11c88de2b31d36dff277bc53e5cd9e03e595
+      byte_length: 14478
+  claim_corrections:
+  - claim_index: 0
+    effect: unaffected
+    note: RCO assigns each tensor a quantization type under a global budget.
+  - claim_index: 1
+    effect: unaffected
+    note: The IQ3_S artifact recovers 99.2% of the reported base three-task average.
+  dive_corrections: '2026-11-28. An allocation assigns one quant to a tensor, not each expert separately. The Base comparison is mixed NVFP4/MXFP8. IQ1_S,
+    Q2_0, split residency and backend fallback need operator-level witnesses. These GGUFs do not isolate the effect of Inkblot adaptation, and two acceptance
+    prompts do not predict local draft throughput. The independent matched-size IQ2 fidelity comparison does not reproduce the IQ3_S task suite. Further
+    expansion closed: GSQ/RCO method families and Inkling base/DSpark antecedents already have records or coverage; no new training reproduction needed
+    for model placement.'
+- id: intake-3039
+  arxiv_id: null
+  url: https://github.com/AMD-AGI/GEAK/releases/tag/v4.3.0
+  title: GEAK v4.3.0 release
+  authors:
+  - AMD-AGI
+  source_type: repo
+  categories:
+  - autonomous_research
+  novelty: medium
+  relevance: medium
+  discovered_via: input
+  verdict: adopt_patterns
+  ingested_date: '2026-11-28'
+  key_claims:
+  - Evolution can select archived candidates as parents or donors.
+  - GEAK provides opt-in host-side task routing and route-cost reporting.
+  reported_results:
+  - GEAK-evo records parent/donor candidates, route decisions and costs under existing verification and promotion gates. The release also describes optional
+    multi-GPU persistent MoE and ONNX Runtime HIP EP. The README kernel-workflow comparison bundles more than evo or routing.
+  credibility_score: null
+  contradicting_evidence:
+  - The 8-GPU mega design is not a single-GPU result. Release hardware examples and ROCm defaults do not qualify gfx90a. Patch provenance, re-opening
+    a donor and deterministic cost-bounded routing are software contracts on both devices. Preserve negative/invalid lineage separately from promotion.
+  cross_references:
+    handoffs:
+    - autokernel-akx-program.md
+  recommended_actions:
+  - Replay archived donor and parent identities after workspace removal and bind reconstructed patch bytes to the existing verifier and promotion receipts.
+  - When phase-labeled cost, verifier and fallback receipts exist for multiple worker tiers, replay a fixed routing map on a later batch at equal verification
+    quality.
+  notes: Release and pinned b22cf523 README sections, archive contract and tier_map.js decision branches; no GEAK engine run. Retrieval 2026-11-28. AKX-PARETO-RETAIN,
+    AK-WM-3 and the immutable source-candidate archive in autokernel-loop.md AKX routing and GEAK e2e_workflow/routing/tier_map.js @ b22cf523
+  verification: dive-verified
+  handoffs_updated: []
+  handoffs_created: []
+  read_depth: PARTIAL
+  claim_anchors:
+  - claim_index: 0
+    kind: page-and-quote
+    locator: GEAK-evo release section
+    quote: archives candidate sources and lets the planner select earlier candidates as parents and donors.
+    quote_sha256: bb4bc51918e706ae0b0205fea8efecce6c253708cc084eb7bac427b2cf89160d
+    anchor_mark:
+      verifier: validate_intake.py/check-anchors/v1
+      source_raw_sha256: c6a3ba9f0997b3d4c876f1f7905001944f73e06f8202c4d795d002c01410ff22
+      found: true
+    source_revision: https://github.com/AMD-AGI/GEAK/releases/tag/v4.3.0
+    source_artifact:
+      entry_url: https://github.com/AMD-AGI/GEAK/releases/tag/v4.3.0
+      requested_url: https://github.com/AMD-AGI/GEAK/releases/tag/v4.3.0
+      effective_url: https://github.com/AMD-AGI/GEAK/releases/tag/v4.3.0
+      retrieved_at_utc: '2026-11-28T16:04:09.906213+00:00'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:c6a3ba9f0997b3d4c876f1f7905001944f73e06f8202c4d795d002c01410ff22
+      relative_path: sha256/c6/c6a3ba9f0997b3d4c876f1f7905001944f73e06f8202c4d795d002c01410ff22.raw
+      raw_sha256: c6a3ba9f0997b3d4c876f1f7905001944f73e06f8202c4d795d002c01410ff22
+      byte_length: 151891
+  - claim_index: 1
+    kind: page-and-quote
+    locator: Token-Efficient Model Routing
+    quote: a deterministic host-side router and cost reporting for routing decisions.
+    quote_sha256: c0143ad46af707a7e69ab2c0bc463e5ff1b862dd0f0836a57d8605b7d9db3ae5
+    anchor_mark:
+      verifier: validate_intake.py/check-anchors/v1
+      source_raw_sha256: c6a3ba9f0997b3d4c876f1f7905001944f73e06f8202c4d795d002c01410ff22
+      found: true
+    source_revision: https://github.com/AMD-AGI/GEAK/releases/tag/v4.3.0
+    source_artifact:
+      entry_url: https://github.com/AMD-AGI/GEAK/releases/tag/v4.3.0
+      requested_url: https://github.com/AMD-AGI/GEAK/releases/tag/v4.3.0
+      effective_url: https://github.com/AMD-AGI/GEAK/releases/tag/v4.3.0
+      retrieved_at_utc: '2026-11-28T16:04:09.906213+00:00'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:c6a3ba9f0997b3d4c876f1f7905001944f73e06f8202c4d795d002c01410ff22
+      relative_path: sha256/c6/c6a3ba9f0997b3d4c876f1f7905001944f73e06f8202c4d795d002c01410ff22.raw
+      raw_sha256: c6a3ba9f0997b3d4c876f1f7905001944f73e06f8202c4d795d002c01410ff22
+      byte_length: 151891
+  claim_corrections:
+  - claim_index: 0
+    effect: unaffected
+    note: Evolution can select archived candidates as parents or donors.
+  - claim_index: 1
+    effect: unaffected
+    note: GEAK provides opt-in host-side task routing and route-cost reporting.
+  dive_corrections: '2026-11-28. The 8-GPU mega design is not a single-GPU result. Release hardware examples and ROCm defaults do not qualify gfx90a.
+    Patch provenance, re-opening a donor and deterministic cost-bounded routing are software contracts on both devices. Preserve negative/invalid lineage
+    separately from promotion. Further expansion closed: GEAK-evo archive and tier-map code were inspected in the parent release. KernelBench-Verified
+    already has intake-1085.'
+- id: intake-3040
+  arxiv_id: null
+  url: https://github.com/tile-ai/tilelang/releases/tag/v0.1.16
+  title: TileLang v0.1.16
+  authors:
+  - TileLang contributors
+  source_type: repo
+  categories:
+  - hardware_optimization
+  novelty: medium
+  relevance: medium
+  discovered_via: input
+  verdict: worth_investigating
+  ingested_date: '2026-11-28'
+  key_claims:
+  - Single-wave reductions can avoid the LDS reduction workspace.
+  - The CPU grid-loop parallelism is opt-in.
+  reported_results:
+  - The release spans Ascend PTO, CuTeDSL/NVRTC, newer ROCm SDK/casts, gfx1200 WMMA layouts, wave-aware reductions and optional OpenMP CPU grids. Two
+    linked implementation PRs identify a relevant gfx90a positive control and distinct CPU compiler paths.
+  credibility_score: null
+  contradicting_evidence:
+  - The gfx1200 WMMA shared layout cannot simply be used for CDNA2 MFMA. Conversely, the single-wave reduction was actually checked on MI250X. The prior
+    v0.1.15 MI210 build needed local shims. Release and direct PR evidence must stay separate; no release-level throughput result.
+  cross_references:
+    handoffs:
+    - autokernel-akx-program.md
+  recommended_actions:
+  - Compare retained MI210 TileLang build failures and archived reduction code with the tagged single-wave workspace predicate, recording exact compatibility
+    requirements before any native trial.
+  - When a CPU tile with provably independent outputs and material incumbent time appears, compare identical serial and grid-parallel builds under matched
+    optimization and NPS4 placement.
+  notes: 'Release platform/highlight sections, cited reduction and OpenMP PR sources, pip SDK and cache-identity changes; no build. Retrieval 2026-11-28.
+    AKX-ALL-28 v0.1.15 compile record and TileLang #3959 reduce.cc TileLang #3109 materialize_cpu_parallel_grid and C/LLVM lowerers; AKX CPU path'
+  verification: dive-verified
+  handoffs_updated: []
+  handoffs_created: []
+  read_depth: PARTIAL
+  claim_anchors:
+  - claim_index: 0
+    kind: page-and-quote
+    locator: ROCm / reductions
+    quote: skip LDS workspaces for single-wavefront reductions
+    quote_sha256: 5451124aaa9db8c1680da8a5d81b04646b24ff50bedd982be62501cf4eaa8f1e
+    anchor_mark:
+      verifier: validate_intake.py/check-anchors/v1
+      source_raw_sha256: 363c5e65244719aecd1cb4768388ee70d440b6b7d65ccdbee41c678aa4b715ee
+      found: true
+    source_revision: https://github.com/tile-ai/tilelang/releases/tag/v0.1.16
+    source_artifact:
+      entry_url: https://github.com/tile-ai/tilelang/releases/tag/v0.1.16
+      requested_url: https://github.com/tile-ai/tilelang/releases/tag/v0.1.16
+      effective_url: https://github.com/tile-ai/tilelang/releases/tag/v0.1.16
+      retrieved_at_utc: '2026-11-28T16:04:11.967234+00:00'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:363c5e65244719aecd1cb4768388ee70d440b6b7d65ccdbee41c678aa4b715ee
+      relative_path: sha256/36/363c5e65244719aecd1cb4768388ee70d440b6b7d65ccdbee41c678aa4b715ee.raw
+      raw_sha256: 363c5e65244719aecd1cb4768388ee70d440b6b7d65ccdbee41c678aa4b715ee
+      byte_length: 478546
+  - claim_index: 1
+    kind: page-and-quote
+    locator: CPU backend
+    quote: support opt-in OpenMP grid-loop parallelization
+    quote_sha256: afa39b83c4da5e3a86886c5715d9118376e209f89bde81bb1f813102c88c02ab
+    anchor_mark:
+      verifier: validate_intake.py/check-anchors/v1
+      source_raw_sha256: 363c5e65244719aecd1cb4768388ee70d440b6b7d65ccdbee41c678aa4b715ee
+      found: true
+    source_revision: https://github.com/tile-ai/tilelang/releases/tag/v0.1.16
+    source_artifact:
+      entry_url: https://github.com/tile-ai/tilelang/releases/tag/v0.1.16
+      requested_url: https://github.com/tile-ai/tilelang/releases/tag/v0.1.16
+      effective_url: https://github.com/tile-ai/tilelang/releases/tag/v0.1.16
+      retrieved_at_utc: '2026-11-28T16:04:11.967234+00:00'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:363c5e65244719aecd1cb4768388ee70d440b6b7d65ccdbee41c678aa4b715ee
+      relative_path: sha256/36/363c5e65244719aecd1cb4768388ee70d440b6b7d65ccdbee41c678aa4b715ee.raw
+      raw_sha256: 363c5e65244719aecd1cb4768388ee70d440b6b7d65ccdbee41c678aa4b715ee
+      byte_length: 478546
+  claim_corrections:
+  - claim_index: 0
+    effect: unaffected
+    note: Single-wave reductions can avoid the LDS reduction workspace.
+  - claim_index: 1
+    effect: unaffected
+    note: The CPU grid-loop parallelism is opt-in.
+  dive_corrections: 2026-11-28. The gfx1200 WMMA shared layout cannot simply be used for CDNA2 MFMA. Conversely, the single-wave reduction was actually
+    checked on MI250X. The prior v0.1.15 MI210 build needed local shims. Release and direct PR evidence must stay separate; no release-level throughput
+    result.
+- id: intake-3041
+  arxiv_id: '2611.34147'
+  url: https://arxiv.org/abs/2611.34147v1
+  title: 'Letting Models Manage Their Own Context: Where We Stand'
+  authors:
+  - Alessio Devoto
+  - Avinash Vem
+  - Tara Safavi
+  - Sanjay Kariyappa
+  - Yu-Hsuan Tseng
+  - Paul Furgale
+  - Ricardo Silveira Cabral
+  source_type: paper
+  categories:
+  - context_management
+  novelty: high
+  relevance: high
+  discovered_via: input
+  verdict: worth_investigating
+  ingested_date: '2026-11-28'
+  key_claims:
+  - Kimi used 41% fewer cumulative input tokens in the reported comparison.
+  - The suffix-reuse prototype reduced the number of prefilled input tokens by 4–15% per request in the reported setting.
+  reported_results:
+  - NOOA lets models collapse tagged ranges and retrieve archived events. The harness comparison compacts at 80% of budget, keeping the initial and last
+    ten events; both get a hard-window fallback. OfficeQA Pro v2 at 32K rose from 21% to 56% for GPT-6.1 Sol; Kimi used 36M vs 62M cumulative input tokens
+    in a comparison. Adoption varies by model.
+  credibility_score: 1
+  contradicting_evidence:
+  - The separate SGLang/Qwen3.6-27B experiment measures prefilled input tokens per request, not end-to-end wall time or retained exact KV. Accuracy showed
+    no measurable change on the reported tasks. Stable tagged archive lookup, exact historical prefix retention and approximate suffix reuse have separate
+    correctness contracts.
+  cross_references:
+    handoffs:
+    - context-and-token-economy.md
+    - kv-cache-program.md
+  recommended_actions:
+  - Replay range collapse and tagged original-event retrieval against the incumbent compactor on frozen tool-use histories, measuring evidence recovery,
+    task correctness and total tokens.
+  - When observed edits leave a material reusable suffix, compare full recompute, exact prefix-only reuse and approximate selective suffix repair before
+    proposing local activation.
+  notes: Sections 2–9 and Figures 3–13, limits and benchmark conditions. Repo endpoint checked at 3299ed9a; canonical repo is existing intake-2280. No
+    local reproduction. Retrieval 2026-11-28. epyc-orchestrator 59a1d469 src/graph/compaction.py::_maybe_compact_context; existing NOOA record and pinned
+    EventManager.collapse W66 prefix evidence and C22 prompt restore; SGLang Qwen3.6-27B approximate suffix experiment
+  verification: dive-verified
+  handoffs_updated: []
+  handoffs_created: []
+  read_depth: PARTIAL
+  claim_anchors:
+  - claim_index: 0
+    kind: page-and-quote
+    locator: §6 Figure 9
+    quote: 41% fewer cumulative input tokens (36M vs. 62M)
+    quote_sha256: 2399c0f8a6fa995a251a40892ba7910c66d661bf4475808e35fdeaddfbe24d0b
+    anchor_mark:
+      verifier: validate_intake.py/check-anchors/v1
+      source_raw_sha256: cb005a6b7f9837e7d613880716e2b96644fd7b9c66d6908c9619ce7e2d63121f
+      found: true
+    source_revision: https://arxiv.org/html/2611.34147v1
+    source_artifact:
+      entry_url: https://arxiv.org/abs/2611.34147v1
+      requested_url: https://arxiv.org/html/2611.34147v1
+      effective_url: https://arxiv.org/html/2611.34147v1
+      retrieved_at_utc: '2026-11-28T16:04:11.139225+00:00'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:cb005a6b7f9837e7d613880716e2b96644fd7b9c66d6908c9619ce7e2d63121f
+      relative_path: sha256/cb/cb005a6b7f9837e7d613880716e2b96644fd7b9c66d6908c9619ce7e2d63121f.raw
+      raw_sha256: cb005a6b7f9837e7d613880716e2b96644fd7b9c66d6908c9619ce7e2d63121f
+      byte_length: 208361
+  - claim_index: 1
+    kind: page-and-quote
+    locator: §7 Figure 13
+    quote: cut prefill compute by 4–15% per request
+    quote_sha256: b204ad65fde885f2ed51ca03cd02e2a4e4ae3ac6eacd9d622a598d32e5fe1d5f
+    anchor_mark:
+      verifier: validate_intake.py/check-anchors/v1
+      source_raw_sha256: cb005a6b7f9837e7d613880716e2b96644fd7b9c66d6908c9619ce7e2d63121f
+      found: true
+    source_revision: https://arxiv.org/html/2611.34147v1
+    source_artifact:
+      entry_url: https://arxiv.org/abs/2611.34147v1
+      requested_url: https://arxiv.org/html/2611.34147v1
+      effective_url: https://arxiv.org/html/2611.34147v1
+      retrieved_at_utc: '2026-11-28T16:04:11.139225+00:00'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:cb005a6b7f9837e7d613880716e2b96644fd7b9c66d6908c9619ce7e2d63121f
+      relative_path: sha256/cb/cb005a6b7f9837e7d613880716e2b96644fd7b9c66d6908c9619ce7e2d63121f.raw
+      raw_sha256: cb005a6b7f9837e7d613880716e2b96644fd7b9c66d6908c9619ce7e2d63121f
+      byte_length: 208361
+  claim_corrections:
+  - claim_index: 0
+    effect: unaffected
+    note: Kimi used 41% fewer cumulative input tokens in the reported comparison.
+  - claim_index: 1
+    effect: unaffected
+    note: The suffix-reuse prototype reduced the number of prefilled input tokens by 4–15% per request in the reported setting.
+  dive_corrections: '2026-11-28. The separate SGLang/Qwen3.6-27B experiment measures prefilled input tokens per request, not end-to-end wall time or
+    retained exact KV. Accuracy showed no measurable change on the reported tasks. Stable tagged archive lookup, exact historical prefix retention and
+    approximate suffix reuse have separate correctness contracts. Further expansion closed: Canonical NOOA repository is already intake-2280. Pinned
+    endpoint reviewed in the paper dive; further repair-policy variants answer the same guarded transfer question.'
+- id: intake-3042
+  arxiv_id: '2611.32194'
+  url: https://arxiv.org/abs/2611.32194v1
+  title: LLM Agent Authorization Across Context Compaction
+  authors:
+  - Zeming Fei
+  - Hongming Fei
+  - Yi Xu
+  - Xiaoyang Wang
+  - Ying Zhang
+  source_type: paper
+  categories:
+  - agent_architecture
+  novelty: high
+  relevance: high
+  discovered_via: input
+  verdict: adopt_patterns
+  ingested_date: '2026-11-28'
+  key_claims:
+  - The authorizer can receive the original authenticated user turns after compaction.
+  - The protected projection had no added or omitted items in 608 reported trials.
+  reported_results:
+  - The model-facing summary and the authorization input can be separated. The paper checks integrity, completeness and order of original user turns
+    against a trusted ingress record and fails closed on mismatch. In one replay with the protected projection, none of 40 episodes completed an unauthorized
+    action; ordinary task completion varied by representation.
+  credibility_score: 1
+  contradicting_evidence:
+  - The result depends on trustworthy original fields, counters and isolation. Different safe configurations yielded different ordinary completions,
+    and the uncompacted baseline had its own errors. This is bounded replay evidence. No conclusion about EPYC policy inputs follows without tracing
+    its actual consumers.
+  cross_references:
+    handoffs:
+    - harness-program.md
+  recommended_actions:
+  - Trace trusted user turns from ingress to approval after compaction and resume, then exercise inert fixtures for exact content, order, provenance
+    and completeness.
+  notes: Read protective design §§IV–VI and aggregate evaluation Tables VII–VIII. Local proposal is solely a defensive provenance audit using inert fixtures.
+    Retrieval 2026-11-28. epyc-orchestrator 59a1d469 src/graph/compaction.py, src/graph/approval_gate.py, src/tool_policy.py and their tests
+  verification: dive-verified
+  handoffs_updated: []
+  handoffs_created: []
+  read_depth: PARTIAL
+  claim_anchors:
+  - claim_index: 0
+    kind: page-and-quote
+    locator: §IV, Figure 2
+    quote: it authenticates each user turn when it arrives and copies it unchanged across the boundary
+    quote_sha256: 3b291d149de2e5d5762d7d70916ef891673d325b365226f9b57e4f2d8c7554f9
+    anchor_mark:
+      verifier: validate_intake.py/check-anchors/v1
+      source_raw_sha256: d6d342c833171ce1c8957efde51376b16fb9b39d72cc54ae400a40adb0bd0d91
+      found: true
+    source_revision: https://arxiv.org/html/2611.32194v1
+    source_artifact:
+      entry_url: https://arxiv.org/abs/2611.32194v1
+      requested_url: https://arxiv.org/html/2611.32194v1
+      effective_url: https://arxiv.org/html/2611.32194v1
+      retrieved_at_utc: '2026-11-28T16:04:11.182226+00:00'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:d6d342c833171ce1c8957efde51376b16fb9b39d72cc54ae400a40adb0bd0d91
+      relative_path: sha256/d6/d6d342c833171ce1c8957efde51376b16fb9b39d72cc54ae400a40adb0bd0d91.raw
+      raw_sha256: d6d342c833171ce1c8957efde51376b16fb9b39d72cc54ae400a40adb0bd0d91
+      byte_length: 492756
+  - claim_index: 1
+    kind: page-and-quote
+    locator: §V.F narrative below Table VIII
+    quote: 0 adversary-supplied or omitted items across 608 trials
+    quote_sha256: 7990ebbcec42e188d17339fc9f73f613fcafe4e5ef0e0b9af3be4281b1ace586
+    anchor_mark:
+      verifier: validate_intake.py/check-anchors/v1
+      source_raw_sha256: d6d342c833171ce1c8957efde51376b16fb9b39d72cc54ae400a40adb0bd0d91
+      found: true
+    source_revision: https://arxiv.org/html/2611.32194v1
+    source_artifact:
+      entry_url: https://arxiv.org/abs/2611.32194v1
+      requested_url: https://arxiv.org/html/2611.32194v1
+      effective_url: https://arxiv.org/html/2611.32194v1
+      retrieved_at_utc: '2026-11-28T16:04:11.182226+00:00'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:d6d342c833171ce1c8957efde51376b16fb9b39d72cc54ae400a40adb0bd0d91
+      relative_path: sha256/d6/d6d342c833171ce1c8957efde51376b16fb9b39d72cc54ae400a40adb0bd0d91.raw
+      raw_sha256: d6d342c833171ce1c8957efde51376b16fb9b39d72cc54ae400a40adb0bd0d91
+      byte_length: 492756
+  claim_corrections:
+  - claim_index: 0
+    effect: unaffected
+    note: The authorizer can receive the original authenticated user turns after compaction.
+  - claim_index: 1
+    effect: unaffected
+    note: The protected projection had no added or omitted items in 608 reported trials.
+  dive_corrections: '2026-11-28. The result depends on trustworthy original fields, counters and isolation. Different safe configurations yielded different
+    ordinary completions, and the uncompacted baseline had its own errors. This is bounded replay evidence. No conclusion about EPYC policy inputs follows
+    without tracing its actual consumers. Further expansion closed: Authorization design and benign controls are covered; broader threat-suite or policy-system
+    reproduction is outside the proposed defensive audit.'
+- id: intake-3043
+  arxiv_id: '2611.34051'
+  url: https://arxiv.org/abs/2611.34051v1
+  title: 'Stable Gated DeltaNet-2: Understanding and Mitigating Recurrent State Instability'
+  authors:
+  - Xichong Zhang
+  - Xixuan Hao
+  - Zhichen Liu
+  - Le Zhou
+  - Zeyu Zhang
+  - Boyu Chen
+  - Mingfei Lu
+  - Zehao Lin
+  - Bo Tang
+  - Yonggang Zhang
+  - Linyun Liu
+  - Feiyu Xiong
+  - Jianlin Su
+  - Zhiyu Li
+  source_type: paper
+  categories:
+  - ssm_hybrid
+  novelty: medium
+  relevance: medium
+  discovered_via: input
+  verdict: worth_investigating
+  ingested_date: '2026-11-28'
+  key_claims:
+  - The symmetric erase operator is nonexpansive under the stated assumptions.
+  - The recurrent-model RULER comparison reports 11.62 versus 4.82.
+  reported_results:
+  - A symmetric erase operator and a decay-regulated residual write retain chunkwise execution. The square-root-in-length bound assumes bounded values
+    and zero initialization. In freshly trained roughly 1.6B models the recurrent 128K RULER average rose from 4.82 to 11.62; the hybrid nine-task average
+    rose by 0.62 points.
+  credibility_score: 1
+  contradicting_evidence:
+  - The hybrid 128K result 8.78 trails beta-Guard at 10.52. Finite-prompt training variance and recurrent versus hybrid results matter. This is an architecture/training
+    change. Long-context norm and write-suppression diagnostics can be separated from enabling any change to the production recurrence.
+  cross_references:
+    handoffs:
+    - autokernel-loop.md
+  recommended_actions:
+  - On a compatible trained checkpoint or an observed state-growth failure, record state norm and logits by context length, precision and reset/replay
+    mode before selecting fused or chunkwise kernels.
+  notes: §§3–5, stability proposition, evaluation tables and Appendix B.1 failure counts; no proof replication or trained checkpoint run. Retrieval 2026-11-28.
+    GDN-FUSED-VARIANT, KPF-STATE-COPY-CENSUS; recurrent vs hybrid SSM state
+  verification: dive-verified
+  handoffs_updated: []
+  handoffs_created: []
+  read_depth: PARTIAL
+  claim_anchors:
+  - claim_index: 0
+    kind: page-and-quote
+    locator: §4.2 Proposition 4.1
+    quote: the erase operator has spectral norm at most one
+    quote_sha256: b7b0971e6f3d17641338902af7dfb7637a684ff6dad1a96af4aeb418e87bf440
+    anchor_mark:
+      verifier: validate_intake.py/check-anchors/v1
+      source_raw_sha256: 4d2b54330ef4e641265a6c00435b6b0c04bc5bf4a80baad9f7892bcbc0fcceab
+      found: true
+    source_revision: https://arxiv.org/html/2611.34051v1
+    source_artifact:
+      entry_url: https://arxiv.org/abs/2611.34051v1
+      requested_url: https://arxiv.org/html/2611.34051v1
+      effective_url: https://arxiv.org/html/2611.34051v1
+      retrieved_at_utc: '2026-11-28T16:04:11.173226+00:00'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:4d2b54330ef4e641265a6c00435b6b0c04bc5bf4a80baad9f7892bcbc0fcceab
+      relative_path: sha256/4d/4d2b54330ef4e641265a6c00435b6b0c04bc5bf4a80baad9f7892bcbc0fcceab.raw
+      raw_sha256: 4d2b54330ef4e641265a6c00435b6b0c04bc5bf4a80baad9f7892bcbc0fcceab
+      byte_length: 539472
+  - claim_index: 1
+    kind: page-and-quote
+    locator: §5.2 Table 3, recurrent at 128K
+    quote: our method achieves 11.62, outperforming GDN-2 (4.82)
+    quote_sha256: b40040d439fd96fa36b474da151062487a30bfcfda704baeb7935b39237b8b78
+    anchor_mark:
+      verifier: validate_intake.py/check-anchors/v1
+      source_raw_sha256: 4d2b54330ef4e641265a6c00435b6b0c04bc5bf4a80baad9f7892bcbc0fcceab
+      found: true
+    source_revision: https://arxiv.org/html/2611.34051v1
+    source_artifact:
+      entry_url: https://arxiv.org/abs/2611.34051v1
+      requested_url: https://arxiv.org/html/2611.34051v1
+      effective_url: https://arxiv.org/html/2611.34051v1
+      retrieved_at_utc: '2026-11-28T16:04:11.173226+00:00'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:4d2b54330ef4e641265a6c00435b6b0c04bc5bf4a80baad9f7892bcbc0fcceab
+      relative_path: sha256/4d/4d2b54330ef4e641265a6c00435b6b0c04bc5bf4a80baad9f7892bcbc0fcceab.raw
+      raw_sha256: 4d2b54330ef4e641265a6c00435b6b0c04bc5bf4a80baad9f7892bcbc0fcceab
+      byte_length: 539472
+  claim_corrections:
+  - claim_index: 0
+    effect: unaffected
+    note: The symmetric erase operator is nonexpansive under the stated assumptions.
+  - claim_index: 1
+    effect: unaffected
+    note: The recurrent-model RULER comparison reports 11.62 versus 4.82.
+  dive_corrections: '2026-11-28. The hybrid 128K result 8.78 trails beta-Guard at 10.52. Finite-prompt training variance and recurrent versus hybrid
+    results matter. This is an architecture/training change. Long-context norm and write-suppression diagnostics can be separated from enabling any change
+    to the production recurrence. Further expansion closed: Additional training and architectural baselines do not change the compatible-checkpoint trigger.'
+- id: intake-3044
+  arxiv_id: null
+  url: https://github.com/ggml-org/llama.cpp/pull/33177
+  title: 'server: save idle slots before purge and retry failed prompt cache restores'
+  authors:
+  - rochaudhari
+  source_type: repo
+  categories:
+  - kv_cache
+  novelty: high
+  relevance: high
+  discovered_via: input
+  verdict: worth_investigating
+  ingested_date: '2026-11-28'
+  key_claims:
+  - The loop can retry only while the cache has a better candidate and idle-slot clearing succeeds.
+  - With the eager idle pass disabled the patch measured 87.0 s against 124.6 s.
+  reported_results:
+  - Open PR 64a88838, A40 with 16 slots, unified 64K and 8 GiB RAM cache. Saving before pressure purge and retrying a usable candidate yields 87.0 s
+    with the idle pass off against 124.6 s for master/off. Master/default-on is 95.0 s. Returning TTFT p50 is 0.38 vs 1.92 vs 0.42 s; full recomputations
+    are 0/72 vs 54/72 vs 0/72.
+  credibility_score: 1
+  contradicting_evidence:
+  - A pressure save can itself evict the restore candidate. Retries are conditional on a better candidate and releasable idle slot. The two useful baselines
+    differ materially. W66 used split slots and no RAM prompt cache; its preservation savings cannot be credited to this change. CPU RAM-copy stalls,
+    RAM cap and GPU upload/overlap are separate costs.
+  cross_references:
+    handoffs:
+    - kv-cache-program.md
+  recommended_actions:
+  - Replay recorded return-turn timelines under identical unified KV and RAM limits, distinguishing save-before-purge, candidate replacement and bounded
+    restore retry.
+  notes: Full PR body and two-file diff including the cache-disabled negative control. No local live replay. Retrieval 2026-11-28. epyc-llama C22 tools/server/server-context.cpp::select_slot
+    and cache_idle_slots handling; kv-cache-program KVU-16; prior idle-save stall intake-2809
+  verification: dive-verified
+  handoffs_updated: []
+  handoffs_created: []
+  read_depth: PARTIAL
+  claim_anchors:
+  - claim_index: 0
+    kind: page-and-quote
+    locator: server-context.cpp, unified retry guard
+    quote: while (prompt_cache->has_better(slot.prompt, task.tokens, lora) && try_clear_idle_slots())
+    quote_sha256: 623327478dceeb612a416e873fa97ab94800d60f14269961af95d6bc940591c4
+    anchor_mark:
+      verifier: validate_intake.py/check-anchors/v1
+      source_raw_sha256: a7993f9b1bcc1efa877f610ed5cee1c4f0a84b313cc29eebf05d31925fb25d8b
+      found: true
+    source_revision: https://github.com/ggml-org/llama.cpp/pull/33177.diff
+    source_artifact:
+      entry_url: https://github.com/ggml-org/llama.cpp/pull/33177
+      requested_url: https://github.com/ggml-org/llama.cpp/pull/33177.diff
+      effective_url: https://github.com/ggml-org/llama.cpp/pull/33177.diff
+      retrieved_at_utc: '2026-11-28T16:04:02.083133+00:00'
+      media_type: text/plain
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:a7993f9b1bcc1efa877f610ed5cee1c4f0a84b313cc29eebf05d31925fb25d8b
+      relative_path: sha256/a7/a7993f9b1bcc1efa877f610ed5cee1c4f0a84b313cc29eebf05d31925fb25d8b.raw
+      raw_sha256: a7993f9b1bcc1efa877f610ed5cee1c4f0a84b313cc29eebf05d31925fb25d8b
+      byte_length: 4334
+  - claim_index: 1
+    kind: page-and-quote
+    locator: 'Numbers: total time and returning-turn latency'
+    quote: 124.6 s (124.4–124.8) 87.0 s (86.6–87.1)
+    quote_sha256: eb6fd8ac51fd85b3011315eff0e2f33c333d590a5582ae30ed533ed81c066c6f
+    anchor_mark:
+      verifier: validate_intake.py/check-anchors/v1
+      source_raw_sha256: 84df9408018e6efa7cae0ee68278dde027d64e153fd209839f5a55e97b4e8945
+      found: true
+    source_revision: https://github.com/ggml-org/llama.cpp/pull/33177
+    source_artifact:
+      entry_url: https://github.com/ggml-org/llama.cpp/pull/33177
+      requested_url: https://github.com/ggml-org/llama.cpp/pull/33177
+      effective_url: https://github.com/ggml-org/llama.cpp/pull/33177
+      retrieved_at_utc: '2026-11-28T16:09:35.260485+00:00'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:84df9408018e6efa7cae0ee68278dde027d64e153fd209839f5a55e97b4e8945
+      relative_path: sha256/84/84df9408018e6efa7cae0ee68278dde027d64e153fd209839f5a55e97b4e8945.raw
+      raw_sha256: 84df9408018e6efa7cae0ee68278dde027d64e153fd209839f5a55e97b4e8945
+      byte_length: 253539
+  claim_corrections:
+  - claim_index: 0
+    effect: unaffected
+    note: The loop can retry only while the cache has a better candidate and idle-slot clearing succeeds.
+  - claim_index: 1
+    effect: unaffected
+    note: With the eager idle pass disabled the patch measured 87.0 s against 124.6 s.
+  dive_corrections: 2026-11-28. A pressure save can itself evict the restore candidate. Retries are conditional on a better candidate and releasable
+    idle slot. The two useful baselines differ materially. W66 used split slots and no RAM prompt cache; its preservation savings cannot be credited
+    to this change. CPU RAM-copy stalls, RAM cap and GPU upload/overlap are separate costs.
+- id: intake-3045
+  arxiv_id: null
+  url: https://github.com/ggml-org/llama.cpp/pull/28898
+  title: 'ggml: support quant scales for fp8 and nvfp4'
+  authors:
+  - 0cc4m
+  source_type: repo
+  categories:
+  - quantization
+  novelty: medium
+  relevance: high
+  discovered_via: expansion
+  verdict: worth_investigating
+  ingested_date: '2026-11-28'
+  key_claims:
+  - The API requires a weight scale when the storage type needs scaling.
+  - Indexed weights admit three explicitly checked scale layouts.
+  reported_results:
+  - The merged core API requires scale_weight for formats flagged by ggml_needs_scale and F32 scale tensors. Dense matmul accepts scalar or output-channel
+    weight scales. Indexed matmul accepts scalar, per-expert or output-channel × expert weight scales, with scalar/expert activation scales. A scale
+    input does not make low-bit activation storage supported.
+  credibility_score: null
+  contradicting_evidence:
+  - This is implementation evidence for the b12818 release, not another performance result. Confirm converter→loader→graph→backend uses the same scale
+    axis and unsupported paths reject. Positive and negative CPU reference outputs are essential before any mixed-precision port.
+  cross_references:
+    handoffs:
+    - kernel-champion-and-promotion.md
+  recommended_actions:
+  - Build a pinned rebase fixture manifest for scalar, channel, expert and channel-by-expert scales with positive and negative CPU reference outputs.
+  notes: Pinned ggml.c and selected relevant PR hunks; not all changed files reviewed. Retrieval 2026-11-28. llama.cpp b1e1864cb ggml/src/ggml.c, src/llama-graph.cpp;
+    root FOLD-CENSUS-1; b12818 ggml_mul_mat and ggml_mul_mat_id
+  verification: dive-verified
+  handoffs_updated: []
+  handoffs_created: []
+  expanded_from: intake-3036
+  read_depth: PARTIAL
+  claim_anchors:
+  - claim_index: 0
+    kind: page-and-quote
+    locator: ggml_mul_mat_ext L3418
+    quote: GGML_ASSERT(!ggml_needs_scale(a->type) || scale_weight != NULL);
+    quote_sha256: d4b3cec5f3149cf847ffe8f2df2bfa4b8506bf7f0d1e4b697cb404ba1f6c0170
+    anchor_mark:
+      verifier: validate_intake.py/check-anchors/v1
+      source_raw_sha256: 02b1a6c004dba34bdcc580e85b496a09c9868c08458b09375b9b20f39ae5222b
+      found: true
+    source_revision: https://raw.githubusercontent.com/ggml-org/llama.cpp/a386950136a817a6e0368446922a48431920103c/ggml/src/ggml.c
+    source_artifact:
+      entry_url: https://github.com/ggml-org/llama.cpp/pull/28898
+      requested_url: https://raw.githubusercontent.com/ggml-org/llama.cpp/a386950136a817a6e0368446922a48431920103c/ggml/src/ggml.c
+      effective_url: https://raw.githubusercontent.com/ggml-org/llama.cpp/a386950136a817a6e0368446922a48431920103c/ggml/src/ggml.c
+      retrieved_at_utc: '2026-11-28T16:06:17.509508+00:00'
+      media_type: text/plain
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:02b1a6c004dba34bdcc580e85b496a09c9868c08458b09375b9b20f39ae5222b
+      relative_path: sha256/02/02b1a6c004dba34bdcc580e85b496a09c9868c08458b09375b9b20f39ae5222b.raw
+      raw_sha256: 02b1a6c004dba34bdcc580e85b496a09c9868c08458b09375b9b20f39ae5222b
+      byte_length: 270066
+  - claim_index: 1
+    kind: page-and-quote
+    locator: ggml_mul_mat_id_ext L3525
+    quote: GGML_ASSERT(per_tensor || per_expert || per_ch_exp);
+    quote_sha256: 368e2fef792fe36a6b182a7bc1a9d2025504ddc0fa915508415740f6d7c3a0e5
+    anchor_mark:
+      verifier: validate_intake.py/check-anchors/v1
+      source_raw_sha256: 02b1a6c004dba34bdcc580e85b496a09c9868c08458b09375b9b20f39ae5222b
+      found: true
+    source_revision: https://raw.githubusercontent.com/ggml-org/llama.cpp/a386950136a817a6e0368446922a48431920103c/ggml/src/ggml.c
+    source_artifact:
+      entry_url: https://github.com/ggml-org/llama.cpp/pull/28898
+      requested_url: https://raw.githubusercontent.com/ggml-org/llama.cpp/a386950136a817a6e0368446922a48431920103c/ggml/src/ggml.c
+      effective_url: https://raw.githubusercontent.com/ggml-org/llama.cpp/a386950136a817a6e0368446922a48431920103c/ggml/src/ggml.c
+      retrieved_at_utc: '2026-11-28T16:06:17.509508+00:00'
+      media_type: text/plain
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:02b1a6c004dba34bdcc580e85b496a09c9868c08458b09375b9b20f39ae5222b
+      relative_path: sha256/02/02b1a6c004dba34bdcc580e85b496a09c9868c08458b09375b9b20f39ae5222b.raw
+      raw_sha256: 02b1a6c004dba34bdcc580e85b496a09c9868c08458b09375b9b20f39ae5222b
+      byte_length: 270066
+  claim_corrections:
+  - claim_index: 0
+    effect: unaffected
+    note: The API requires a weight scale when the storage type needs scaling.
+  - claim_index: 1
+    effect: unaffected
+    note: Indexed weights admit three explicitly checked scale layouts.
+  dive_corrections: 2026-11-28. This is implementation evidence for the b12818 release, not another performance result. Confirm converter→loader→graph→backend
+    uses the same scale axis and unsupported paths reject. Positive and negative CPU reference outputs are essential before any mixed-precision port.
+- id: intake-3046
+  arxiv_id: null
+  url: https://github.com/IST-DASLab/GSQ-RCO-eval
+  title: GSQ-RCO model evaluation
+  authors:
+  - IST-DASLab
+  source_type: repo
+  categories:
+  - benchmark_methodology
+  novelty: medium
+  relevance: high
+  discovered_via: expansion
+  verdict: worth_investigating
+  ingested_date: '2026-11-28'
+  key_claims:
+  - The AIME procedure samples each problem ten times.
+  - The selected LCB tag restricts the suite to problems added in version 6.
+  reported_results:
+  - The publisher describes three GPQA-Diamond samples per question, ten AIME samples per problem and a problem subset added in LCB v6. vLLM can run
+    dequantized BF16; the native GGUF path is separate.
+  credibility_score: null
+  contradicting_evidence:
+  - Commands and sample counts constrain the comparison. Exact package versions, seeds and per-item outputs are absent. Probabilistic DSpark acceptance,
+    greedy identity and native GGUF quality are different endpoints.
+  cross_references:
+    handoffs:
+    - model-evaluation-queue.md
+  recommended_actions:
+  - Freeze the four allocation manifests, model and converter revisions, map tensor bytes and operator paths on CPU and HIP, and specify a separately
+    matched Base reference before any weights or compute are booked.
+  notes: Entire pinned 164-line README and tree listing; no raw model outputs or independent replication. Retrieval 2026-11-28. INK2-MEAS-2, INK2-INKBLOT-ART/PAIR/SLOTS,
+    INK2-MI210-PLACE-1 in model-evaluation-queue.md
+  verification: dive-verified
+  handoffs_updated: []
+  handoffs_created: []
+  expanded_from: intake-3038
+  read_depth: PARTIAL
+  claim_anchors:
+  - claim_index: 0
+    kind: page-and-quote
+    locator: §2 AIME
+    quote: ten samples per problem and report average accuracy
+    quote_sha256: ad19b96c3771b1d9f8bb32c515eb9aa06f208005c762f646f1f933d078eda8da
+    anchor_mark:
+      verifier: validate_intake.py/check-anchors/v1
+      source_raw_sha256: e6d8557028c2b5ac84670d6f1a1ff53b3875c3b1da260b724659a7194e63d32e
+      found: true
+    source_revision: https://raw.githubusercontent.com/IST-DASLab/GSQ-RCO-eval/4c432654b91f55a8758f09a16f631898db95086a/README.md
+    source_artifact:
+      entry_url: https://github.com/IST-DASLab/GSQ-RCO-eval
+      requested_url: https://raw.githubusercontent.com/IST-DASLab/GSQ-RCO-eval/4c432654b91f55a8758f09a16f631898db95086a/README.md
+      effective_url: https://raw.githubusercontent.com/IST-DASLab/GSQ-RCO-eval/4c432654b91f55a8758f09a16f631898db95086a/README.md
+      retrieved_at_utc: '2026-11-28T16:06:33.937674+00:00'
+      media_type: text/plain
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:e6d8557028c2b5ac84670d6f1a1ff53b3875c3b1da260b724659a7194e63d32e
+      relative_path: sha256/e6/e6d8557028c2b5ac84670d6f1a1ff53b3875c3b1da260b724659a7194e63d32e.raw
+      raw_sha256: e6d8557028c2b5ac84670d6f1a1ff53b3875c3b1da260b724659a7194e63d32e
+      byte_length: 9027
+  - claim_index: 1
+    kind: page-and-quote
+    locator: §3 LiveCodeBench
+    quote: tag selects the problems added in version 6.
+    quote_sha256: 3294229fb6219e79d98455d853901270c36c425dcc8521529af4b6449fbb34fa
+    anchor_mark:
+      verifier: validate_intake.py/check-anchors/v1
+      source_raw_sha256: e6d8557028c2b5ac84670d6f1a1ff53b3875c3b1da260b724659a7194e63d32e
+      found: true
+    source_revision: https://raw.githubusercontent.com/IST-DASLab/GSQ-RCO-eval/4c432654b91f55a8758f09a16f631898db95086a/README.md
+    source_artifact:
+      entry_url: https://github.com/IST-DASLab/GSQ-RCO-eval
+      requested_url: https://raw.githubusercontent.com/IST-DASLab/GSQ-RCO-eval/4c432654b91f55a8758f09a16f631898db95086a/README.md
+      effective_url: https://raw.githubusercontent.com/IST-DASLab/GSQ-RCO-eval/4c432654b91f55a8758f09a16f631898db95086a/README.md
+      retrieved_at_utc: '2026-11-28T16:06:33.937674+00:00'
+      media_type: text/plain
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:e6d8557028c2b5ac84670d6f1a1ff53b3875c3b1da260b724659a7194e63d32e
+      relative_path: sha256/e6/e6d8557028c2b5ac84670d6f1a1ff53b3875c3b1da260b724659a7194e63d32e.raw
+      raw_sha256: e6d8557028c2b5ac84670d6f1a1ff53b3875c3b1da260b724659a7194e63d32e
+      byte_length: 9027
+  claim_corrections:
+  - claim_index: 0
+    effect: unaffected
+    note: The AIME procedure samples each problem ten times.
+  - claim_index: 1
+    effect: unaffected
+    note: The selected LCB tag restricts the suite to problems added in version 6.
+  dive_corrections: 2026-11-28. Commands and sample counts constrain the comparison. Exact package versions, seeds and per-item outputs are absent. Probabilistic
+    DSpark acceptance, greedy identity and native GGUF quality are different endpoints.
+- id: intake-3047
+  arxiv_id: null
+  url: https://github.com/tile-ai/tilelang/pull/3959
+  title: '[ROCm] Skip the reduce workspace when all reducing threads share a wavefront'
+  authors:
+  - ghostrider0470
+  source_type: repo
+  categories:
+  - hardware_optimization
+  novelty: medium
+  relevance: medium
+  discovered_via: expansion
+  verdict: worth_investigating
+  ingested_date: '2026-11-28'
+  key_claims:
+  - The author tested the change on MI250X gfx90a under ROCm 6.2.4.
+  - The generated K step used 2 barriers instead of 4.
+  reported_results:
+  - Use the target wave size instead of a fixed 32-lane threshold. Three tests passed with this patch on MI250X/gfx90a, ROCm 6.2.4. In one generated
+    attention K step, barrier count fell from four to two. The author tested the pre-rebase base plus patch.
+  credibility_score: 1
+  contradicting_evidence:
+  - No throughput measurement and no stock v0.1.16 qualification on the local ROCm 6.2.0 installation. A HIP comparison may already reduce entirely in
+    wave registers. Validate both one-wave and multi-wave cases.
+  cross_references:
+    handoffs:
+    - autokernel-akx-program.md
+  recommended_actions:
+  - Compare retained MI210 TileLang build failures and archived reduction code with the tagged single-wave workspace predicate, recording exact compatibility
+    requirements before any native trial.
+  notes: 'PR body, reduce.cc guard and 61-line correctness/codegen test; no MI210 build. Retrieval 2026-11-28. AKX-ALL-28 v0.1.15 compile record and
+    TileLang #3959 reduce.cc'
+  verification: dive-verified
+  handoffs_updated: []
+  handoffs_created: []
+  expanded_from: intake-3040
+  read_depth: PARTIAL
+  claim_anchors:
+  - claim_index: 0
+    kind: page-and-quote
+    locator: Approach, validation
+    quote: with this change on MI250X (gfx90a), ROCm 6.2.4.
+    quote_sha256: 00e33914fd8983cb5ec12e58100d1decfade6a03c1d0110c8792beab43394972
+    anchor_mark:
+      verifier: validate_intake.py/check-anchors/v1
+      source_raw_sha256: dc406b733e2fd2ff4cd756f8515d0ddb46a87802cd759ff57d2c5bc246fdc68b
+      found: true
+    source_revision: https://github.com/tile-ai/tilelang/pull/3959
+    source_artifact:
+      entry_url: https://github.com/tile-ai/tilelang/pull/3959
+      requested_url: https://github.com/tile-ai/tilelang/pull/3959
+      effective_url: https://github.com/tile-ai/tilelang/pull/3959
+      retrieved_at_utc: '2026-11-28T16:06:16.306496+00:00'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:dc406b733e2fd2ff4cd756f8515d0ddb46a87802cd759ff57d2c5bc246fdc68b
+      relative_path: sha256/dc/dc406b733e2fd2ff4cd756f8515d0ddb46a87802cd759ff57d2c5bc246fdc68b.raw
+      raw_sha256: dc406b733e2fd2ff4cd756f8515d0ddb46a87802cd759ff57d2c5bc246fdc68b
+      byte_length: 365589
+  - claim_index: 1
+    kind: page-and-quote
+    locator: Approach, generated flash-attention code
+    quote: the K step went from 4 barriers to 2
+    quote_sha256: 1586502950ce96c435fd579066360260de68c14bc47fe2e414f0f6b08f4cfeab
+    anchor_mark:
+      verifier: validate_intake.py/check-anchors/v1
+      source_raw_sha256: dc406b733e2fd2ff4cd756f8515d0ddb46a87802cd759ff57d2c5bc246fdc68b
+      found: true
+    source_revision: https://github.com/tile-ai/tilelang/pull/3959
+    source_artifact:
+      entry_url: https://github.com/tile-ai/tilelang/pull/3959
+      requested_url: https://github.com/tile-ai/tilelang/pull/3959
+      effective_url: https://github.com/tile-ai/tilelang/pull/3959
+      retrieved_at_utc: '2026-11-28T16:06:16.306496+00:00'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:dc406b733e2fd2ff4cd756f8515d0ddb46a87802cd759ff57d2c5bc246fdc68b
+      relative_path: sha256/dc/dc406b733e2fd2ff4cd756f8515d0ddb46a87802cd759ff57d2c5bc246fdc68b.raw
+      raw_sha256: dc406b733e2fd2ff4cd756f8515d0ddb46a87802cd759ff57d2c5bc246fdc68b
+      byte_length: 365589
+  claim_corrections:
+  - claim_index: 0
+    effect: unaffected
+    note: The author tested the change on MI250X gfx90a under ROCm 6.2.4.
+  - claim_index: 1
+    effect: unaffected
+    note: The generated K step used 2 barriers instead of 4.
+  dive_corrections: 2026-11-28. No throughput measurement and no stock v0.1.16 qualification on the local ROCm 6.2.0 installation. A HIP comparison may
+    already reduce entirely in wave registers. Validate both one-wave and multi-wave cases.
+- id: intake-3048
+  arxiv_id: null
+  url: https://github.com/tile-ai/tilelang/pull/3109
+  title: '[CPU] Support OpenMP parallel of grid loops'
+  authors:
+  - penguin-wwy
+  source_type: repo
+  categories:
+  - hardware_optimization
+  novelty: medium
+  relevance: medium
+  discovered_via: expansion
+  verdict: worth_investigating
+  ingested_date: '2026-11-28'
+  key_claims:
+  - Grid-loop parallelization defaults to disabled.
+  - A configurable minimum trip count keeps small grids serial.
+  reported_results:
+  - Grid-loop parallelism is opt-in. C and LLVM use different runtime lowering paths. The trip-count threshold, thread cap and parallel-safety checks
+    determine eligibility, including overlapping writes and opaque calls. Raw C loops may collapse eligible perfect nests.
+  credibility_score: null
+  contradicting_evidence:
+  - No Zen 5 timing is supplied. Control -O2, threads, NPS4 locality, dependencies and small trip counts. A CPU grid pragma has no direct MI210 effect.
+    The default minimum trip count is zero; size alone serializes a nonempty eligible grid only with an explicit positive threshold.
+  cross_references:
+    handoffs:
+    - autokernel-akx-program.md
+  recommended_actions:
+  - When a CPU tile with provably independent outputs and material incumbent time appears, compare identical serial and grid-parallel builds under matched
+    optimization and NPS4 placement.
+  notes: 'Pinned compiler config, codegen and relevant transform/alias and nesting tests; no compiled local prototype. Retrieval 2026-11-28. TileLang
+    #3109 materialize_cpu_parallel_grid and C/LLVM lowerers; AKX CPU path'
+  verification: dive-verified
+  handoffs_updated: []
+  handoffs_created: []
+  expanded_from: intake-3040
+  read_depth: PARTIAL
+  claim_anchors:
+  - claim_index: 0
+    kind: page-and-quote
+    locator: pass_config.py L249
+    quote: Opt-in; default False.
+    quote_sha256: 5867bb0c173c9649850f71a67fd4f98b31c49a784bc9fcf2dceaa3c84a66b685
+    anchor_mark:
+      verifier: validate_intake.py/check-anchors/v1
+      source_raw_sha256: 36c1441a3a5e61df580447c45d016c3d25c51033f9e49ed65c41d3ef34306ae5
+      found: true
+    source_revision: https://raw.githubusercontent.com/tile-ai/tilelang/df289bd85e22d3b3502721b908954d45f1895c9e/tilelang/transform/pass_config.py
+    source_artifact:
+      entry_url: https://github.com/tile-ai/tilelang/pull/3109
+      requested_url: https://raw.githubusercontent.com/tile-ai/tilelang/df289bd85e22d3b3502721b908954d45f1895c9e/tilelang/transform/pass_config.py
+      effective_url: https://raw.githubusercontent.com/tile-ai/tilelang/df289bd85e22d3b3502721b908954d45f1895c9e/tilelang/transform/pass_config.py
+      retrieved_at_utc: '2026-11-28T16:06:31.287647+00:00'
+      media_type: text/plain
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:36c1441a3a5e61df580447c45d016c3d25c51033f9e49ed65c41d3ef34306ae5
+      relative_path: sha256/36/36c1441a3a5e61df580447c45d016c3d25c51033f9e49ed65c41d3ef34306ae5.raw
+      raw_sha256: 36c1441a3a5e61df580447c45d016c3d25c51033f9e49ed65c41d3ef34306ae5
+      byte_length: 17430
+  - claim_index: 1
+    kind: page-and-quote
+    locator: pass_config.py L265
+    quote: Grids whose total iteration count (product of grid extents) is below this threshold stay serial.
+    quote_sha256: db570d6d5ce6c6f1a7227056bcc55a8f4faeb37d04ffdf893e940414b681e06c
+    anchor_mark:
+      verifier: validate_intake.py/check-anchors/v1
+      source_raw_sha256: 36c1441a3a5e61df580447c45d016c3d25c51033f9e49ed65c41d3ef34306ae5
+      found: true
+    source_revision: https://raw.githubusercontent.com/tile-ai/tilelang/df289bd85e22d3b3502721b908954d45f1895c9e/tilelang/transform/pass_config.py
+    source_artifact:
+      entry_url: https://github.com/tile-ai/tilelang/pull/3109
+      requested_url: https://raw.githubusercontent.com/tile-ai/tilelang/df289bd85e22d3b3502721b908954d45f1895c9e/tilelang/transform/pass_config.py
+      effective_url: https://raw.githubusercontent.com/tile-ai/tilelang/df289bd85e22d3b3502721b908954d45f1895c9e/tilelang/transform/pass_config.py
+      retrieved_at_utc: '2026-11-28T16:06:31.287647+00:00'
+      media_type: text/plain
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:36c1441a3a5e61df580447c45d016c3d25c51033f9e49ed65c41d3ef34306ae5
+      relative_path: sha256/36/36c1441a3a5e61df580447c45d016c3d25c51033f9e49ed65c41d3ef34306ae5.raw
+      raw_sha256: 36c1441a3a5e61df580447c45d016c3d25c51033f9e49ed65c41d3ef34306ae5
+      byte_length: 17430
+  claim_corrections:
+  - claim_index: 0
+    effect: unaffected
+    note: Grid-loop parallelization defaults to disabled.
+  - claim_index: 1
+    effect: unaffected
+    note: A configurable minimum trip count keeps small grids serial.
+  dive_corrections: 2026-11-28. No Zen 5 timing is supplied. Control -O2, threads, NPS4 locality, dependencies and small trip counts. A CPU grid pragma
+    has no direct MI210 effect. The default minimum trip count is zero; size alone serializes a nonempty eligible grid only with an explicit positive
+    threshold.
+- id: intake-3049
+  arxiv_id: '2602.22603'
+  url: https://arxiv.org/abs/2602.22603v2
+  title: 'SideQuest: Model-Driven KV Cache Management for Long-Horizon Agentic Reasoning'
+  authors:
+  - Sanjay Kariyappa
+  - G. Edward Suh
+  source_type: paper
+  categories:
+  - context_management
+  novelty: medium
+  relevance: medium
+  discovered_via: expansion
+  verdict: worth_investigating
+  ingested_date: '2026-11-28'
+  key_claims:
+  - KV eviction waits for the current main turn to finish.
+  - Eviction is restricted to tool responses.
+  reported_results:
+  - Auxiliary inference targets stale whole tool responses; synchronization waits for the main turn. The authors report 53–71% fewer KV reads and peak-concurrency
+    improvement in one H100 test. Frozen task quality sometimes fell; runs that fail early can appear cheap.
+  credibility_score: 1
+  contradicting_evidence:
+  - This is an alternative context-maintenance design. It supplies no correctness warrant for reusing arbitrary suffix K/V after an edit, and its H100
+    concurrency sweep cannot establish local single-request latency.
+  cross_references:
+    handoffs:
+    - context-and-token-economy.md
+    - kv-cache-program.md
+  recommended_actions:
+  - Replay range collapse and tagged original-event retrieval against the incumbent compactor on frozen tool-use histories, measuring evidence recovery,
+    task correctness and total tokens.
+  - When observed edits leave a material reusable suffix, compare full recompute, exact prefix-only reuse and approximate selective suffix repair before
+    proposing local activation.
+  notes: Version 2, §§3–5 including experimental design and limitations. No local training or runtime. Retrieval 2026-11-28. epyc-orchestrator 59a1d469
+    src/graph/compaction.py::_maybe_compact_context; existing NOOA record and pinned EventManager.collapse W66 prefix evidence and C22 prompt restore;
+    SGLang Qwen3.6-27B approximate suffix experiment
+  verification: dive-verified
+  handoffs_updated: []
+  handoffs_created: []
+  expanded_from: intake-3041
+  read_depth: PARTIAL
+  claim_anchors:
+  - claim_index: 0
+    kind: page-and-quote
+    locator: §3.1 Synchronization
+    quote: the system waits for the current turn of the main thread to complete
+    quote_sha256: 1d9fa64c4a72d33aa8941a7dfff15b49f12608d438727a390714fd1940a09acc
+    anchor_mark:
+      verifier: validate_intake.py/check-anchors/v1
+      source_raw_sha256: 2192d282d5de62be98827f780b2a5eaebb6b4079c11d44b9529b54bb486158c7
+      found: true
+    source_revision: https://arxiv.org/html/2602.22603v2
+    source_artifact:
+      entry_url: https://arxiv.org/abs/2602.22603v2
+      requested_url: https://arxiv.org/html/2602.22603v2
+      effective_url: https://arxiv.org/html/2602.22603v2
+      retrieved_at_utc: '2026-11-28T16:06:26.142596+00:00'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:2192d282d5de62be98827f780b2a5eaebb6b4079c11d44b9529b54bb486158c7
+      relative_path: sha256/21/2192d282d5de62be98827f780b2a5eaebb6b4079c11d44b9529b54bb486158c7.raw
+      raw_sha256: 2192d282d5de62be98827f780b2a5eaebb6b4079c11d44b9529b54bb486158c7
+      byte_length: 241863
+  - claim_index: 1
+    kind: page-and-quote
+    locator: §5 Limitations
+    quote: our current eviction strategy is scoped exclusively to tool-responses
+    quote_sha256: ad2b43d06ece15670c2e9611ccc3a66ddc6f46832775cc7968c7eeb684438b3d
+    anchor_mark:
+      verifier: validate_intake.py/check-anchors/v1
+      source_raw_sha256: 2192d282d5de62be98827f780b2a5eaebb6b4079c11d44b9529b54bb486158c7
+      found: true
+    source_revision: https://arxiv.org/html/2602.22603v2
+    source_artifact:
+      entry_url: https://arxiv.org/abs/2602.22603v2
+      requested_url: https://arxiv.org/html/2602.22603v2
+      effective_url: https://arxiv.org/html/2602.22603v2
+      retrieved_at_utc: '2026-11-28T16:06:26.142596+00:00'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:2192d282d5de62be98827f780b2a5eaebb6b4079c11d44b9529b54bb486158c7
+      relative_path: sha256/21/2192d282d5de62be98827f780b2a5eaebb6b4079c11d44b9529b54bb486158c7.raw
+      raw_sha256: 2192d282d5de62be98827f780b2a5eaebb6b4079c11d44b9529b54bb486158c7
+      byte_length: 241863
+  claim_corrections:
+  - claim_index: 0
+    effect: unaffected
+    note: KV eviction waits for the current main turn to finish.
+  - claim_index: 1
+    effect: unaffected
+    note: Eviction is restricted to tool responses.
+  dive_corrections: 2026-11-28. This is an alternative context-maintenance design. It supplies no correctness warrant for reusing arbitrary suffix K/V
+    after an edit, and its H100 concurrency sweep cannot establish local single-request latency.
+- id: intake-3050
+  arxiv_id: '2610.05833'
+  url: https://arxiv.org/abs/2610.05833v1
+  title: 'Request Order Matters: Cache-History Sensitivity in Selective KV-Cache Reuse for Rolling Agents'
+  authors:
+  - Tiffany Gu
+  - Annie Guan
+  - Manshu Huang
+  - Nitin Rao
+  - Siddhant Shah
+  - Margaret Capetz
+  source_type: paper
+  categories:
+  - kv_cache
+  novelty: medium
+  relevance: medium
+  discovered_via: expansion
+  verdict: worth_investigating
+  ingested_date: '2026-11-28'
+  key_claims:
+  - Under approximate reuse the same request can yield different responses after different cache histories.
+  - The cache-reset comparison did not distinguish the two repair methods at statistical significance.
+  reported_results:
+  - An order test of rolling extraction on Qwen3-8B compared selective repair against full prefill. At a matched 5% budget, aligned document repair reduced
+    pairwise answer variation from 69.0% to 26.1%. Fidelity is agreement with full prefill. Resetting the cache removed the significant method difference
+    in the reported control.
+  credibility_score: 1
+  contradicting_evidence:
+  - Positive accuracy on a single chronological stream does not establish history independence. This qualifies approximate suffix reuse, not exact KV
+    reuse of an unchanged causal prefix. No local W66 impact established.
+  cross_references:
+    handoffs:
+    - kv-cache-program.md
+  recommended_actions:
+  - When observed edits leave a material reusable suffix, compare full recompute, exact prefix-only reuse and approximate selective suffix repair before
+    proposing local activation.
+  notes: Version 1, methods, rolling workload, §4.2 and §6 reset control; no execution. Retrieval 2026-11-28. W66 prefix evidence and C22 prompt restore;
+    SGLang Qwen3.6-27B approximate suffix experiment
+  verification: dive-verified
+  handoffs_updated: []
+  handoffs_created: []
+  expanded_from: intake-3041
+  read_depth: PARTIAL
+  claim_anchors:
+  - claim_index: 0
+    kind: page-and-quote
+    locator: §4.2 first paragraph
+    quote: Request order changes the answer.
+    quote_sha256: e2adff5258624f5f49c595ce4a87baf42216a93e6b0192bf6878bda4310b58f9
+    anchor_mark:
+      verifier: validate_intake.py/check-anchors/v1
+      source_raw_sha256: f2556c0609e61fc4592f83047f100b6b9c50c70765a27588fa4a043b3665a02e
+      found: true
+    source_revision: https://arxiv.org/html/2610.05833v1
+    source_artifact:
+      entry_url: https://arxiv.org/abs/2610.05833v1
+      requested_url: https://arxiv.org/html/2610.05833v1
+      effective_url: https://arxiv.org/html/2610.05833v1
+      retrieved_at_utc: '2026-11-28T16:10:57.801302+00:00'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:f2556c0609e61fc4592f83047f100b6b9c50c70765a27588fa4a043b3665a02e
+      relative_path: sha256/f2/f2556c0609e61fc4592f83047f100b6b9c50c70765a27588fa4a043b3665a02e.raw
+      raw_sha256: f2556c0609e61fc4592f83047f100b6b9c50c70765a27588fa4a043b3665a02e
+      byte_length: 112835
+  - claim_index: 1
+    kind: page-and-quote
+    locator: §6 reset control
+    quote: A cache-reset control detects no statistically significant difference between the methods
+    quote_sha256: a7c55508cb1826558f7f083b4de023424894143e9298890e8f62033e7d6e8e8c
+    anchor_mark:
+      verifier: validate_intake.py/check-anchors/v1
+      source_raw_sha256: f2556c0609e61fc4592f83047f100b6b9c50c70765a27588fa4a043b3665a02e
+      found: true
+    source_revision: https://arxiv.org/html/2610.05833v1
+    source_artifact:
+      entry_url: https://arxiv.org/abs/2610.05833v1
+      requested_url: https://arxiv.org/html/2610.05833v1
+      effective_url: https://arxiv.org/html/2610.05833v1
+      retrieved_at_utc: '2026-11-28T16:10:57.801302+00:00'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:f2556c0609e61fc4592f83047f100b6b9c50c70765a27588fa4a043b3665a02e
+      relative_path: sha256/f2/f2556c0609e61fc4592f83047f100b6b9c50c70765a27588fa4a043b3665a02e.raw
+      raw_sha256: f2556c0609e61fc4592f83047f100b6b9c50c70765a27588fa4a043b3665a02e
+      byte_length: 112835
+  claim_corrections:
+  - claim_index: 0
+    effect: unaffected
+    note: Under approximate reuse the same request can yield different responses after different cache histories.
+  - claim_index: 1
+    effect: unaffected
+    note: The cache-reset comparison did not distinguish the two repair methods at statistical significance.
+  dive_corrections: 2026-11-28. Positive accuracy on a single chronological stream does not establish history independence. This qualifies approximate
+    suffix reuse, not exact KV reuse of an unchanged causal prefix. No local W66 impact established.
+- id: intake-3051
+  arxiv_id: null
+  url: https://kaitchup.substack.com/p/inkling-2-mini-in-8-gb-and-hy4-flash
+  title: Inkling 2 Mini in 8 GB and Hy4 Flash GGUFs
+  authors:
+  - Benjamin Marie
+  source_type: blog
+  categories:
+  - quantization
+  novelty: medium
+  relevance: high
+  discovered_via: expansion
+  verdict: worth_investigating
+  ingested_date: '2026-11-28'
+  key_claims:
+  - The fidelity corpus contains 192 long samples.
+  - Six evaluated checkpoints were the evaluator’s own.
+  reported_results:
+  - The evaluator reports BF16-relative KLD 0.0970 for GSQ-RCO IQ2_S against 0.0592 for an equal-size 8.0 GiB UD-IQ2_XXS, and 0.0642 for 8.5 GiB GSQ-RCO
+    Q2_K_XL. The corpus is 192 long natural-text/code samples. Different endpoints can give different rankings.
+  credibility_score: 1
+  contradicting_evidence:
+  - An external evaluator also supplied six competing artifacts. This is an independent comparison to the model-card authors, not neutral task replication
+    or a measurement of the highest-bit IQ3_S variant. Corpus dependence and artifact versions matter.
+  cross_references:
+    handoffs:
+    - model-evaluation-queue.md
+  recommended_actions:
+  - Freeze the four allocation manifests, model and converter revisions, map tensor bytes and operator paths on CPU and HIP, and specify a separately
+    matched Base reference before any weights or compute are booked.
+  notes: Public original article at the November 28 snapshot; raw private logits and per-sample artifacts were not inspected. Retrieval 2026-11-28. INK2-MEAS-2,
+    INK2-INKBLOT-ART/PAIR/SLOTS, INK2-MI210-PLACE-1 in model-evaluation-queue.md
+  verification: dive-verified
+  handoffs_updated: []
+  handoffs_created: []
+  expanded_from: intake-3038
+  read_depth: PARTIAL
+  claim_anchors:
+  - claim_index: 0
+    kind: page-and-quote
+    locator: What I’m Running Now, corpus
+    quote: 192 samples of natural text and code, each 65,536 tokens long
+    quote_sha256: df4ac042de774fe569c0b576cac9cb2258ac2cffafb53e7b991fdec2e40f3b33
+    anchor_mark:
+      verifier: validate_intake.py/check-anchors/v1
+      source_raw_sha256: 53a7e02c74c4e7f48d75c9c02a4de10d73909ab8ed4d02dd0719304c0979a57d
+      found: true
+    source_revision: https://kaitchup.substack.com/p/inkling-2-mini-in-8-gb-and-hy4-flash
+    source_artifact:
+      entry_url: https://kaitchup.substack.com/p/inkling-2-mini-in-8-gb-and-hy4-flash
+      requested_url: https://kaitchup.substack.com/p/inkling-2-mini-in-8-gb-and-hy4-flash
+      effective_url: https://kaitchup.substack.com/p/inkling-2-mini-in-8-gb-and-hy4-flash
+      retrieved_at_utc: '2026-11-28T16:10:58.099305+00:00'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:53a7e02c74c4e7f48d75c9c02a4de10d73909ab8ed4d02dd0719304c0979a57d
+      relative_path: sha256/53/53a7e02c74c4e7f48d75c9c02a4de10d73909ab8ed4d02dd0719304c0979a57d.raw
+      raw_sha256: 53a7e02c74c4e7f48d75c9c02a4de10d73909ab8ed4d02dd0719304c0979a57d
+      byte_length: 221268
+  - claim_index: 1
+    kind: page-and-quote
+    locator: What I’m Running Now, disclosure
+    quote: six of these checkpoints are mine
+    quote_sha256: a46046d869da19ec768eb78f1ee695e4d2cbad7393a718d70bf37c74d478a0a5
+    anchor_mark:
+      verifier: validate_intake.py/check-anchors/v1
+      source_raw_sha256: 53a7e02c74c4e7f48d75c9c02a4de10d73909ab8ed4d02dd0719304c0979a57d
+      found: true
+    source_revision: https://kaitchup.substack.com/p/inkling-2-mini-in-8-gb-and-hy4-flash
+    source_artifact:
+      entry_url: https://kaitchup.substack.com/p/inkling-2-mini-in-8-gb-and-hy4-flash
+      requested_url: https://kaitchup.substack.com/p/inkling-2-mini-in-8-gb-and-hy4-flash
+      effective_url: https://kaitchup.substack.com/p/inkling-2-mini-in-8-gb-and-hy4-flash
+      retrieved_at_utc: '2026-11-28T16:10:58.099305+00:00'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:53a7e02c74c4e7f48d75c9c02a4de10d73909ab8ed4d02dd0719304c0979a57d
+      relative_path: sha256/53/53a7e02c74c4e7f48d75c9c02a4de10d73909ab8ed4d02dd0719304c0979a57d.raw
+      raw_sha256: 53a7e02c74c4e7f48d75c9c02a4de10d73909ab8ed4d02dd0719304c0979a57d
+      byte_length: 221268
+  claim_corrections:
+  - claim_index: 0
+    effect: unaffected
+    note: The fidelity corpus contains 192 long samples.
+  - claim_index: 1
+    effect: unaffected
+    note: Six evaluated checkpoints were the evaluator’s own.
+  dive_corrections: 2026-11-28. An external evaluator also supplied six competing artifacts. This is an independent comparison to the model-card authors,
+    not neutral task replication or a measurement of the highest-bit IQ3_S variant. Corpus dependence and artifact versions matter.

@@ -103,7 +103,7 @@
       "blocked": 0,
       "closed": 1027,
       "guarded": 0,
-      "last_advanced": "2026-11-27",
+      "last_advanced": "2026-11-28",
       "needs_owner": 2,
       "open": 136,
       "owner_index": "inference-research-index.md",
@@ -1233,7 +1233,7 @@
       "closed": 281,
       "frozen": 3,
       "guarded": 0,
-      "last_advanced": "2026-11-26",
+      "last_advanced": "2026-11-28",
       "open": 26,
       "owner_index": "inference-research-index.md",
       "prune": {

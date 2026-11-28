@@ -714,7 +714,7 @@
       "weight": 6
     }
   ],
-  "generated_at": "2026-11-28T16:37:47Z",
+  "generated_at": "2026-11-28T19:46:59Z",
   "nodes": [
     {
       "age_days": 2,
@@ -1388,7 +1388,7 @@
       "track": "vidya belief substrate program"
     },
     {
-      "age_days": 1,
+      "age_days": 0,
       "blocked": 0,
       "blocked_by": [],
       "closed": 1027,
@@ -1397,7 +1397,7 @@
       "guarded": 0,
       "handoff": "autokernel-loop.md",
       "id": "INF-06",
-      "last_advanced": "2026-11-27",
+      "last_advanced": "2026-11-28",
       "next_action": "AK-BW-GDN-GATE-FOLD 27B A/B (0dd6e71de); Q4X-REPLAY-VS-SNAPSHOT; SPEC-DISTS-TRUNC served A/B; fold Q0_RM4/GDNPROJ_FUSE into C20",
       "open": 136,
       "priority": 0.896,
@@ -1947,7 +1947,7 @@
       ]
     },
     {
-      "age_days": 2,
+      "age_days": 0,
       "blocked": 0,
       "blocked_by": [],
       "closed": 281,
@@ -1956,7 +1956,7 @@
       "guarded": 0,
       "handoff": "kernel-champion-and-promotion.md",
       "id": "INF-65",
-      "last_advanced": "2026-11-26",
+      "last_advanced": "2026-11-28",
       "next_action": "After the authorized host reset, run the C22 N10-only fidelity and prefill gate, then the signed experimental model/device checks",
       "open": 26,
       "priority": 0.9075,
