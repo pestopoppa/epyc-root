@@ -232,7 +232,7 @@
     },
     "autopilot-program.md": {
       "blocked": 1,
-      "closed": 312,
+      "closed": 313,
       "guarded": 0,
       "last_advanced": "2026-11-28",
       "open": 86,
@@ -244,7 +244,7 @@
       },
       "row_id": "RTG-02",
       "state": "active",
-      "total": 399,
+      "total": 400,
       "tracks": [
         {
           "blocked": 0,
@@ -434,7 +434,7 @@
         },
         {
           "blocked": 0,
-          "closed": 6,
+          "closed": 7,
           "gates": [],
           "guarded": 0,
           "line": 5234,
@@ -447,7 +447,7 @@
           "closed": 1,
           "gates": [],
           "guarded": 0,
-          "line": 5285,
+          "line": 5290,
           "markers": 1,
           "name": "local-model-canary-followthrough",
           "open": 0

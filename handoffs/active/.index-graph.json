@@ -714,7 +714,7 @@
       "weight": 6
     }
   ],
-  "generated_at": "2026-11-28T22:43:59Z",
+  "generated_at": "2026-11-28T22:54:29Z",
   "nodes": [
     {
       "age_days": 2,
@@ -2668,7 +2668,7 @@
       "age_days": 0,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 312,
+      "closed": 313,
       "dispatchable": 86,
       "domain": "routing-and-optimization",
       "guarded": 0,
@@ -2906,7 +2906,7 @@
           "blocked_by": [],
           "dispatchable": 0,
           "gates": [],
-          "line": 5285,
+          "line": 5290,
           "name": "local-model-canary-followthrough",
           "open": 0,
           "readiness": "no_open"
