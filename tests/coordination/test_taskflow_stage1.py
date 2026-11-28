@@ -157,7 +157,7 @@ def test_worker_env_pwd_is_lane_h4(tmp_path, monkeypatch):
     subprocess.run(["git", "init", "-q", str(lane)], check=True)
     t = {"handoff": "h", "id": "X", "text_sha": "a", "goal": "g", "done_when": None, "test_cmds": [], "forbidden": [],
          "inputs": [], "tier": None, "budget": dict(schema.DEFAULT_BUDGET)}
-    local_llm.spawn(t, lane, tmp_path / "run", "http://x/v1")
+    local_llm.spawn(t, lane, tmp_path / "run", "http://x/v1", family="codex")
     assert seen["cwd"] == str(lane) == seen["pwd"]
     assert seen["proj"] == "1" and seen["cc"] == "1"         # r6: lane project plugins / CLAUDE.md isolated
 
@@ -411,3 +411,20 @@ def test_brief_where_paths_are_in_pathspec():
          "where": ["epyc-orchestrator:src/a.py::f", "epyc-root:docs/x.md"]}
     assert verify.brief_paths(t) == {"src/a.py"}
     assert verify.outside_pathspec(["src/a.py", "src/b.py"], t) == ["src/b.py"]
+
+
+def test_controller_excerpts_stay_in_lane(tmp_path):
+    lane = tmp_path / "lane"
+    lane.mkdir()
+    (lane / "safe").write_text("included")
+    outside = tmp_path / "private"
+    outside.write_text("outside")
+    (lane / "link").symlink_to(outside)
+    task = {"inputs": ["safe", "link", "../private", str(outside)], "budget": {}}
+    assert local_llm.excerpts_for(task, lane) == {"safe": "1: included"}
+
+
+def test_preservation_for_qualified_worker_and_reviewer_aliases():
+    for model in ("q35-a3b", "qwen38-27b-dflash2", "qwen38_flash_next_ud_iq4xs_local"):
+        assert local_llm.chat_template_kwargs(model) == {"enable_thinking": False, "preserve_thinking": True}
+    assert "preserve_thinking" not in local_llm.chat_template_kwargs("unqualified-model")

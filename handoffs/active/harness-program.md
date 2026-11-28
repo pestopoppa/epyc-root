@@ -4057,3 +4057,5 @@ These are inference-gated. Materialise a task only when the stated condition fir
 - [ ] **HS-LOCAL-CANARY-INTEGRATE** [non-inference] Integrate the qualified local OpenCode harness through its canonical Taskflow entry point and retain the observed sandbox fixes.
       · done when: normal Taskflow dispatch uses the qualified tool and preservation defaults, deterministic local checks precede paid escalation, minimal sanitized escalation packets preserve privacy boundaries, timeout/grep controls pass, and old callers remain compatible.
       · gate: none
+
+The normal local dispatcher now runs the stock full-tools worker, checks a candidate in an independent private container, and can resume one same-session correction. The completed controls and operator entry point are in [the Taskflow dispatcher guide](../../docs/design/taskflow-dispatcher.md#local-dispatch-through-stock-opencode). The remaining deliverable is the optional paid diagnostic packet with scoped disclosure and accounting.

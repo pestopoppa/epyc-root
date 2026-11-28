@@ -1,22 +1,9 @@
 #!/usr/bin/env python3
-"""taskflow/harness/local_llm.py — worker adapter: OPENCODE driving a local OpenAI-compatible llama-server.
+"""Taskflow worker entry point and shared OpenCode packet and receipt helpers.
 
-Operator directive 2026-11-20: Stage 1 workers run on the local Qwen3.6-35B-A3B through opencode (no custom agent loop).
-
-Prompt-cache layout (operator directive 2): every request is   [opencode system prompt + tool schemas + POLICY digest]
-                                                                (byte-identical across every task of a batch)
-                                                              + [per-task suffix: box, done_when, excerpts]
-The policy digest goes in the system prompt via top-level `instructions: [file]` (an agent `prompt` would REPLACE
-opencode's terse system prompt -- reference_opencode_cli_footguns). The server runs -np 1 with cache_prompt (default
-on) so the stable prefix is computed once per batch; the per-task split is read from each step's usage
-(`cache.read` = cached prompt tokens).
-
-Small-model contract: tools = read / edit / write / glob / grep + bash restricted to the task's allowlisted test
-commands; no task/webfetch/todo tools; `steps` = turn cap; `limit.output` caps each step; thinking off
-(chat_template_kwargs). opencode footguns honoured: prompt on STDIN, stdout captured to a FILE, rc=1 with a complete
-reply is not a failure, `snapshot: false`, private XDG dirs so the shared opencode.db never grows, `--standalone`.
-
-Tier map (operator directive 3): the adapter maps the task tier to a model; Stage 1 maps every tier to the local 35B.
+Local tasks run the full Build tool catalogue in a private container. The controller
+owns verification, retries and applying accepted results. The CLI adapter retains
+the restricted configuration used by earlier callers with other model families.
 """
 from __future__ import annotations
 
@@ -334,9 +321,12 @@ def model_for(tier: str | None, family: str = "local") -> str:
     return m.get(tier or "terra", m["terra"])
 
 
+PRESERVATION_MODELS = frozenset({TIER_MODELS["local"]["terra"], "qwen38-27b-dflash2", "qwen38_flash_next_ud_iq4xs_local"})
+
+
 def chat_template_kwargs(model_id: str) -> dict[str, bool]:
     kwargs = {"enable_thinking": False}
-    if model_id == TIER_MODELS["local"]["terra"]:
+    if model_id in PRESERVATION_MODELS:
         # Keep earlier assistant reasoning in the rendered prefix, even with generation off.
         kwargs["preserve_thinking"] = True
     return kwargs
@@ -377,13 +367,14 @@ def brief_sections(task: dict) -> list[str]:
     return out
 
 
-def write_brief_section(task: dict) -> str:
+def write_brief_section(task: dict, *, full_tools: bool = False) -> str:
     """Phase 1 of the two-phase run (§5): self-brief (none/orphaned) or refresh (stale) -- output is constrained."""
     why = {"stale": "the brief above is STALE: fix the listed items", "orphaned": "the old brief was written for "
            "different box text"}.get(task.get("brief_state"), "this box has no brief yet")
+    locate = ("Locate the code using the tools in your workspace." if full_tools else
+              f'Locate the code with grep/read and, if allowed, `gitnexus query|context <name>` or `{KB_SEARCH} "<question>"`.')
     return ("## WRITE BRIEF FIRST\n"
-            f"Phase 1 of 2 ({why}). Do NOT edit any file in this phase. Locate the code with grep/read and, if allowed, "
-            f"`gitnexus query|context <name>` or `{KB_SEARCH} \"<question>\"`. Then finish with ONE line, exactly:\n"
+            f"Phase 1 of 2 ({why}). Do NOT edit any file in this phase. {locate} Then finish with ONE line, exactly:\n"
             f'{BRIEF_RESULT} {{"where": ["epyc-root:path/to/file.py::symbol", ...], "approach": "<=5 lines: the decision", '
             '"acceptance": "<the runnable form of DONE WHEN, e.g. pytest -q tests/x.py::test_y>", '
             '"non_goals": ["<what not to change>", ...]}\n'
@@ -391,7 +382,7 @@ def write_brief_section(task: dict) -> str:
             "and pass once the box is done; use the DONE WHEN command verbatim when it is one.")
 
 
-def task_suffix(task: dict, excerpts: dict[str, str]) -> str:
+def task_suffix(task: dict, excerpts: dict[str, str], *, full_tools: bool = False) -> str:
     """The per-task user message (everything after the byte-identical stable prefix = opencode system prompt + tool
     schemas + POLICY). Ordered most-stable-first so even within a task the head caches."""
     b = task["budget"]
@@ -399,12 +390,19 @@ def task_suffix(task: dict, excerpts: dict[str, str]) -> str:
     out.append(f"## DONE WHEN\n{task.get('done_when') or '(not stated: do what the box text asks; the reviewer judges it)'}")
     out.extend(brief_sections(task))
     if task.get("phase") == "brief":
-        out.append(write_brief_section(task))
+        out.append(write_brief_section(task, full_tools=full_tools))
     allowed = allowed_commands(task)
-    out.append("## ALLOWED COMMANDS\n" + ("\n".join(allowed) if allowed else "(no test command for this box)")
-               + "\nRead-only helpers: gitnexus query|context|impact <name>"
-               + ("; kb-search (see WRITE BRIEF FIRST)." if task.get("phase") == "brief" else ".")
-               + "\nUntracked scratch files: `taskflow-scratch rm <relative path>` or `taskflow-scratch mv <relative src> <relative dst>`.")
+    if full_tools:
+        if allowed:
+            out.append("## ACCEPTANCE COMMANDS\n" + "\n".join(allowed))
+        if task.get("phase") != "brief":
+            out.append('End with TASKFLOW-RESULT {"claimed_done": true|false, "summary": "<short result>", '
+                       '"paths": ["changed/file"]}.')
+    else:
+        out.append("## ALLOWED COMMANDS\n" + ("\n".join(allowed) if allowed else "(no test command for this box)")
+                   + "\nRead-only helpers: gitnexus query|context|impact <name>"
+                   + ("; kb-search (see WRITE BRIEF FIRST)." if task.get("phase") == "brief" else ".")
+                   + "\nUntracked scratch files: `taskflow-scratch rm <relative path>` or `taskflow-scratch mv <relative src> <relative dst>`.")
     if task.get("refs"):
         out.append("## REFERENCE FILES (read-only copies from other repos)\n" + "\n".join(
             f".taskflow-refs/{r['repo']}" + (f"@{r['rev']}" if r.get("rev") else "") + f"/{r['path']}"
@@ -418,6 +416,8 @@ def task_suffix(task: dict, excerpts: dict[str, str]) -> str:
         out.append("## FILE EXCERPTS (truncated; read more with the read tool)")
         for p, txt in excerpts.items():
             out.append(f"### {p}\n```\n{txt}\n```")
+    if task.get("local_verification_feedback"):
+        out.append("## LOCAL ACCEPTANCE FEEDBACK\n" + task["local_verification_feedback"])
     return "\n".join(out) + "\n"
 
 
@@ -425,9 +425,10 @@ def excerpts_for(task: dict, cwd: Path) -> dict[str, str]:
     """Head of each input file, sharing one char budget (budget.excerpt_chars)."""
     left = int(task["budget"].get("excerpt_chars", 9000))
     out: dict[str, str] = {}
+    root = cwd.resolve()
     for p in task.get("inputs") or []:
-        f = cwd / p
-        if left < 400 or not f.is_file():
+        f = (root / p).resolve()
+        if left < 400 or not f.is_relative_to(root) or not f.is_file():
             continue
         try:
             txt = f.read_text(encoding="utf-8", errors="replace")
@@ -673,8 +674,19 @@ def parse_events(path: Path) -> dict:
 
 
 def spawn(task: dict, cwd: Path, run_dir: Path, base_url: str, family: str = "local",
-          timeout_s: int | None = None) -> dict:
-    """Run one worker to completion (or the wall cap). Returns {rc, wall_s, usage, result, model, tier, ...}."""
+          timeout_s: int | None = None, *, prior_run: Path | None = None) -> dict:
+    """Dispatch through the family adapter using the caller's existing task and lane."""
+    if family == "local":
+        from .opencode_derived.adapter import spawn as sandbox_spawn
+        return sandbox_spawn(task, cwd, run_dir, base_url, family=family, timeout_s=timeout_s, prior_run=prior_run)
+    if prior_run is not None:
+        raise ValueError("controller session resumption requires a local Taskflow worker")
+    return _spawn_cli(task, cwd, run_dir, base_url, family=family, timeout_s=timeout_s)
+
+
+def _spawn_cli(task: dict, cwd: Path, run_dir: Path, base_url: str, family: str,
+               timeout_s: int | None = None) -> dict:
+    """Run one CLI worker to completion (or the wall cap). Returns {rc, wall_s, usage, result, model, tier, ...}."""
     run_dir.mkdir(parents=True, exist_ok=True)
     model_id = model_for(task.get("tier"), family)
     write_config(run_dir, base_url, model_id, task, ctx=int(task["budget"].get("ctx", 65536)), lane=cwd)  # = server per-slot ctx

@@ -14,7 +14,7 @@ _MIXED = "test_all_compat_aliases_concurrent_first_import_is_safe"
 _XFAIL_REASON = "LOOP-62: mixed-alias cold-import cycle via src.dispatcher, open"
 
 
-def validate(lane: Path) -> str | None:
+def validate(lane: Path, *, committed: bool = False) -> str | None:
     """Return a contract violation, or None when the expected XFAIL is preserved."""
     result = subprocess.run(
         ["git", "-C", str(lane), "show", _REFERENCE],
@@ -22,6 +22,14 @@ def validate(lane: Path) -> str | None:
     )
     if result.returncode:
         raise RuntimeError(f"cannot read pinned LOOP-62 source: {result.stderr.strip()}")
+    if committed:
+        candidate = subprocess.run(
+            ["git", "-C", str(lane), "show", f"HEAD:{_CANDIDATE}"],
+            capture_output=True, text=True, timeout=30,
+        )
+        if candidate.returncode:
+            return f"missing committed LOOP-62 candidate test: {_CANDIDATE}"
+        return _validate_source(result.stdout, candidate.stdout)
     path = lane / _CANDIDATE
     if not path.is_file():
         return f"missing LOOP-62 candidate test: {_CANDIDATE}"
