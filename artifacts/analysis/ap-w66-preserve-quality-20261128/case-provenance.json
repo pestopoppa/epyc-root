@@ -1,0 +1,35 @@
+{
+  "held_out_pfxc_summary": {
+    "archived_session_sha256": "ddbd5751d329fd41c4afc361384b99442a3dc358cc4ced2c2bab73c6b96e3cf2",
+    "case": "PFXC-A3",
+    "database_sha256": "c5327a308b1d9fa036f8e4e07debd5b3ee886b8c6a36fc181b3c986ab80e033f",
+    "earlier_native_status": "oracle_fail",
+    "git_head": "d7a21d6c00dd038c4e9c81295df3f49c925fbb10",
+    "independent_v6_control_sha256": "3c568bb0f67a7cf369887207f67f3c0bc4a5bb1e8a1263f5451e85c448532a9f",
+    "independent_v6_exit": 0,
+    "independently_scored_note_sha256": "33cdcec4e9c728d6dec921ecd24cd0f7907141eb99c9393bbd147834085f2dc5",
+    "predecessor_native_cache_n": 69918,
+    "predecessor_native_prompt_n": 109,
+    "predecessor_sha256": "e041b5e02ad60c78e03c6277e6906420d1215ff80895bb95053b02903a31cf78",
+    "prompt_sha256": "9816134b00ca0aea915930daa68289403ab951c8c7334d3ff01fc4818b32135e",
+    "source_terminal_sha256": "0b9159335c497ec6768cc04da48adad7317f8db47acc5339618212b06b4baf67",
+    "worker_tree_sha256": "88e50e15ffef3cb52ab311c8a9d2cc40a76ee6a63bf8a5e900314085c360e307"
+  },
+  "private_manifest_sha256": "13e0180e9358d836a1913358d30a3d286aa8c4122c144c0610e79f6425811e95",
+  "w66_repair": {
+    "accepted_historical_followup_sha256": "edc02d40d54715818b1b7cd55d8973319e0c1df0ae526a5aa1b1169e43551449",
+    "accepted_historical_successor_patch_sha256": "86e3e718041bbf66303640a45008fe0c78c700d705a7b35b0252621c93e97c1b",
+    "archived_session_sha256": "af455e95ab5e6306b5a03798ad4ee36866304d6932edc06efee7281215f74830",
+    "case": "DS41-W-66",
+    "database_sha256": "144ecd4307052b86c2f5ed89c2b1917278e5e8775a69ad6afaf24f21c0a7b605",
+    "git_head": "bca29bc378ba3da453571a5c14947dcb90ac84c2",
+    "permissive_checkpoint_patch_sha256": "fc3c95b7d1a1ba2ec5239e78318ae29df9e85b700c0364906493f08c99283841",
+    "predecessor_native_cache_n": 15065,
+    "predecessor_native_prompt_n": 1757,
+    "predecessor_sha256": "1a02fd28b94277060662661f269dcd5e979ad00c255a220bbb26a2800152ab25",
+    "previously_accepted_successor": true,
+    "prompt_sha256": "b3ec36dd8678c147113f682e02fee14454eafb478dc4fd4075f8e0ec3918ed96",
+    "source_terminal_sha256": "a2d386c92ef7994622c4fd408d487fd886c456d121d8a0b21e4728218da1394c",
+    "worker_tree_sha256": "f149428d29be4e0b4072bb40c2e5314d0ae449bce4dcee8568a11c080701c3a5"
+  }
+}

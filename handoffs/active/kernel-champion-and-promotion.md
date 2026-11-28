@@ -1928,6 +1928,14 @@ Open kernel-fix boxes re-homed by INF48-FOLD-PLAN (moved from INF-48 2026-11-17;
       · metric(dir): mm_ids_helper us/call lower, pp2048 tok/s higher · rule: KEEP iff op tests pass AND helper time per call falls >= 30% AND unprofiled pp2048 is not lower beyond the 0.84% GPU noise floor · region: gpu-q3 (numactl --membind=3 -- taskset -c 184-191) · est: ~1500 s (two profiled + two unprofiled arms of a pp2048 run, re-derived from the gdn-share run time + 25%)
       · stop rule: question = does the fast helper cut the 7.33% generic-helper share? expected 1005 -> ~250-350 us/call vs a few-percent repeat noise; checkpoint after the first AB pair; stop-on-answer after 3 pairs with the helper-time CI clear of 30%; stop-on-futility on an op-test failure (FAIL_CORRECTNESS) or helper time within 10% after 2 pairs (DROP)
   - 2026-11-28 v11 priority: use the C22-only numerical and prefill [worker plan](../../docs/reports/v11-performance-closeout.md) and [brief](briefs/MMID-HELPER-N10-GATE.md). The C21 speed result and baseline-relative numerical question are separate decisions.
+  - [x] **MMID-HELPER-N10-C22-PREP** [non-inference] Isolate the N10-only source and build C22 CPU/GPU artifacts, prepare an exact full-vocabulary teacher-forced logit instrument with offline controls, freeze independent article partitions, and preserve pre-reset observations and invalid attempts. ✅ 2026-11-28 [no-belief: source, instrument controls and pre-reboot readiness only]
+        · done when: the two-file experimental patch, content-bound CPU/GPU artifacts, instrument controls, disjoint input manifest and guarded resume packet are retained; numerical and speed decisions remain with the parent gate.
+        · gate: none
+        · inputs: [checkpoint packet](../../artifacts/analysis/mmid-n10-c22-20261128/README.md)
+    - C22-only source `21dee95ae1136f2e797dba329c52358e511991e2`, parent `b1e1864cb6e9f8a012b0be422e6c72ab477ded62`; no readlane. New numerical and prefill comparisons use **C22**, superseding the historical C14 fields above. The original C21 `FAIL_KLD` remains unchanged. Natural-route MoE divergence is end-to-end evidence. No N10 fold recommendation has been earned.
+    - The pre-reset legacy diagnostic retained seven uncontaminated units, then failed closed when an operator-test smoke overlapped its last unit. Both invalid native receipts are retained; no operator qualification is credited. Future GPU smoke and native launches serialize through terminal receipts, captured-PID exit and KFD retirement.
+    - Host boot remains 2026-11-08. The >=1-week health preflight requires an operator-authorized reboot before qualified timing; reset approval is the specific external decision. Exact-logit calibration, qualification, operator gate and speed gate are unrun. [Policy](../../agents/shared/MEASUREMENT_POLICY.md#measurement-protocols)
+
   - 2026-11-25 (autokernel) NOT TICKED, KLD row `ak-mmid-n10-kld-gpu-20261125` = FAIL_KLD by its fixed 0.003 rule (filed fail; `/mnt/raid0/llm/tmp/ak-mmid-n10-kld-gpu-20261125/out/RESULT.json`), but N10 is AT THE NOISE FLOOR, not a drop. The C21 A/A KLD is higher than N10's on both models: A3B A/A 0.004953 vs N10 0.003215, Q38FN A/A 0.032079 vs N10 0.031323. Same-top is A3B 97.574 = 97.574 and Q38FN 95.49 vs 95.0. The fold is blocked pending an A/A-relative KLD gate. [belief: cc]
 - [ ] **MMID-HELPER-READLANE** [non-inference] Add a readlane arm to the MMID-HELPER-N10-GATE build (no separate row; intake-2825#02, intake-2825#03): replace the one wave-uniform-lane `__shfl_sync` in the served mm_ids helper (ggml/src/ggml-cuda/mmid.cu:92 @ a6a32c1) with `__builtin_amdgcn_readlane`, record the ISA diff (instruction count and VGPRs) and hand the arm to the gate row. Stop if the ISA is unchanged; the gate row's helper us/call decides KEEP (>= 3% helper gain) or DROP.
       · done when: arm commit SHA with the ISA diff recorded under this box and the arm listed in the MMID-HELPER-N10-GATE row argv
@@ -3267,3 +3275,40 @@ tracked here.
 ## History
 
 - 2026-11-20 compacted 22 ticked box(es) older than 30 d -> [kernel-champion-and-promotion-history-2026-11-20.md](../archived/kernel-champion-and-promotion-history-2026-11-20.md) (handoff_compact.py)
+
+
+### Signed C22 experimental checks — campaign closeout
+
+- [x] **C22-SIGNED-MATRIX-PREP** [non-inference] Repair and review the signed serving-matrix capture and resume contracts before native release qualification. ✅ 2026-11-28 [no-belief: software regression controls and source readiness]
+      · done when: the isolated Research successor is pushed, the 19 focused tests pass, actual runtime/input contents and placement are bound, cross-boot resume fails closed, and incomplete grids cannot report complete.
+      · gate: none
+      · inputs: [source, validation and scope](../../artifacts/analysis/v11-campaign-checks-20261128/README.md)
+
+These are the signed experimental model/device checks. Production promotion and its held checklist remain separate. Native qualification follows the N10/preservation decisions, the full candidate binding and the required host-health reset.
+
+- [ ] **C22-SIGNED-SERVING-MATRIX** [inference] Complete the signed M1–M5 experimental serving-shape comparisons on the bound full candidate and model/device placements.
+      · done when: The five model/device grids reconcile 99 eligible shapes per comparison arm plus 25 np1 incumbent repeats and the separate 40-visit A3B GPU resolution design, with native receipts or explicit capacity/instrument outcomes, complete slot/phase and residency evidence, and paired resolution intervals.
+      · gate: none
+      · model: 27B GPU; A3B GPU and CPU; Q38FN CPU; VL-30B CPU · build: signed C22 controls and the bound full experimental candidate · harness: content-pinned np_ctx_depth_matrix successor of Research c9c089a61 · region: exact per-model serving CPU/NUMA masks from the source inventory
+      · metric(dir): decode tok/s higher; prefill and whole-request seconds lower · rule: retain incumbent for unresolved differences; preserve native A/A futility and declared shape/refusal outcomes · est: original five-grid total 33.24 h plus resolution/startup; rebook from measured readiness per model/device
+      · stop rule: Complete each frozen grid once, retaining incremental cells and explicit capacity refusals. The A3B GPU resolution stops at its registered five-block A/A futility look or ten-block bound. Never score partial slots or less than 75 seconds observed decode as a measured cell.
+      · inputs: [signed plan](../../artifacts/operator/ratify_c22_champion_20261126.json), [source and remaining-cell inventory](../../artifacts/analysis/v11-campaign-checks-20261128/README.md)
+      · ❄ frozen until: N10 and preservation have verdicts, the full experimental candidate is bound, and the host-health preflight passes.
+
+- [ ] **C22-Q38FN-SIGNED-ACCURACY** [inference] Complete the signed Q38FN accuracy screen on the actual architect_general CPU recipe and the bound experimental image.
+      · done when: Both reference and candidate have 395 audited item outcomes (MMLU-Pro 200 and GPQA 195), effective sampling and truncation/error custody, model/runtime and actual t96 placement proof, and a PASS or explicit FAIL under the existing signed gate.
+      · gate: none
+      · model: Qwen3.8-Flash-Next UD-IQ4_XS plus shared Q8_0 MTP · build: v10 reference and bound experimental candidate · harness: signed Q2 quality continuation, seed42/T0/4096-token cap · region: CPUs0–95 physical only, interleave all, t96 as current architect_general
+      · metric(dir): accepted answer fraction higher; truncation/error counts lower · rule: existing promotion_gates.yaml and signed v11 override, with no threshold amendment · est: provisional 16 h for 790 capped responses at 60 generated tokens/s, rebook from actual readiness
+      · stop rule: Stop after the two frozen 395-item arms; retain truncations/errors as outcomes. Stop for missing source/sampling/placement custody or invalid instrumentation. No regenerative full-suite retry merely to change a failed score.
+      · inputs: [signed plan](../../artifacts/operator/ratify_c22_champion_20261126.json), [source and remaining-cell inventory](../../artifacts/analysis/v11-campaign-checks-20261128/README.md)
+      · ❄ frozen until: N10 and preservation have verdicts, the full experimental candidate is bound, and the host-health preflight passes.
+
+- [ ] **C22-Q38FN-JOINT-DRAFT-QUALITY** [inference] Verify Q38FN draft-window and draft-vocabulary choices together on the bound experimental CPU image above the actual activation threshold.
+      · done when: Frozen long-context tasks above position40000 activate both intended paths; native outputs are independently scored against pinned answers and a repeat-calibrated same-image baseline, with stream/draft/latency evidence and a scoped carry-or-retain decision.
+      · gate: none
+      · model: Qwen3.8-Flash-Next UD-IQ4_XS plus Q8_0 MTP · build: bound full experimental candidate · harness: frozen executable retrieval and long natural continuation, common sampling and budgets · region: actual architect_general CPUs0–95, interleave all, t96
+      · metric(dir): accepted task outcomes higher; elapsed seconds lower; draft acceptance diagnostic · rule: no clear correctness regression versus matched baseline repeats; inconclusive retains incumbent configuration · est: provisional 4 h, rebook from qualified >40k readiness
+      · stop rule: Freeze tasks, expected answers, stream limits and repeat plan before scoring. Stop at those registered endpoints or on inactive controls/custody failure. Diagnose a joint regression with frozen single-knob controls; do not expand into a new performance search.
+      · inputs: [signed plan](../../artifacts/operator/ratify_c22_champion_20261126.json), [source and remaining-cell inventory](../../artifacts/analysis/v11-campaign-checks-20261128/README.md)
+      · ❄ frozen until: N10 and preservation have verdicts, the full experimental candidate is bound, and the host-health preflight passes.

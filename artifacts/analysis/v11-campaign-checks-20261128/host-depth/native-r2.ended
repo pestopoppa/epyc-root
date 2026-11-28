@@ -1,0 +1,7 @@
+rc=75 time=2026-11-28T16:21:58Z reason=direct-run
+job_id=ak-q38fn-cpu-hostdepth-gate-20261125-r2
+owner=codex-v11-campaign-checks
+step=job-run
+estimated_wall_s=9000
+started=2026-11-28T16:14:51Z
+regions=48-71,144-167

@@ -714,7 +714,7 @@
       "weight": 6
     }
   ],
-  "generated_at": "2026-11-28T16:11:37Z",
+  "generated_at": "2026-11-28T16:37:47Z",
   "nodes": [
     {
       "age_days": 2,
@@ -1349,14 +1349,14 @@
       "blocked": 0,
       "blocked_by": [],
       "closed": 486,
-      "dispatchable": 137,
+      "dispatchable": 138,
       "domain": "research-evaluation",
       "guarded": 0,
       "handoff": "vidya-belief-substrate-program.md",
       "id": "EVL-47",
       "last_advanced": "2026-11-25",
       "next_action": "Run proof r4 (ready) in a whole-host window for NONEMPTY-READ-PROOF; two-CPU-model smoke; Canary B assertion; republish R23-4",
-      "open": 137,
+      "open": 138,
       "priority": 0.8902,
       "priority_basis": {
         "basis": "T5 inference-ready best open item (I): VB-HSF5P-NEXT-TRACE-WRITE \u2014 HSF-5.P native profiler trace write side (filed 2026-10-26, wo",
@@ -1391,7 +1391,7 @@
       "age_days": 1,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 1026,
+      "closed": 1027,
       "dispatchable": 136,
       "domain": "inference-research",
       "guarded": 0,
@@ -1510,7 +1510,7 @@
           "gates": [
             "INF-06#autokernel-unified-surface-program"
           ],
-          "line": 11084,
+          "line": 11090,
           "name": "autokernel-concurrent-target-coordination",
           "open": 12,
           "readiness": "blocked"
@@ -1544,7 +1544,7 @@
             "RTG-09#x-mas-text-routing",
             "UFH-01#harness-selection-and-integration"
           ],
-          "line": 11331,
+          "line": 11337,
           "name": "autokernel-orchestrator-actor-backend",
           "open": 14,
           "readiness": "blocked"
@@ -1557,7 +1557,7 @@
           "gates": [
             "INF-06"
           ],
-          "line": 11951,
+          "line": 11957,
           "name": "autokernel-roofline-surface-loop",
           "open": 8,
           "readiness": "blocked"
@@ -1950,14 +1950,14 @@
       "age_days": 2,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 279,
+      "closed": 281,
       "dispatchable": 26,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "kernel-champion-and-promotion.md",
       "id": "INF-65",
       "last_advanced": "2026-11-26",
-      "next_action": "C19 27B ASan diagnostic for the test-dtree-device-accept heap corruption; then assemble C20 (Q0_RM4, GDNPROJ_FUSE, SPEC-DISTS-TRUNC)",
+      "next_action": "After the authorized host reset, run the C22 N10-only fidelity and prefill gate, then the signed experimental model/device checks",
       "open": 26,
       "priority": 0.9075,
       "priority_basis": {
@@ -1987,6 +1987,18 @@
       "tracks": [
         {
           "blocked_by": [
+            "INF-06",
+            "INF-50"
+          ],
+          "dispatchable": 0,
+          "gates": null,
+          "line": 0,
+          "name": "(untracked)",
+          "open": 0,
+          "readiness": "no_open"
+        },
+        {
+          "blocked_by": [
             "INF-06#agent-collab-rnd-harness",
             "INF-06#autokernel-research-loop",
             "INF-06#autokernel-restart-and-strip",
@@ -2008,7 +2020,7 @@
           "blocked_by": [],
           "dispatchable": 0,
           "gates": [],
-          "line": 1999,
+          "line": 2007,
           "name": "fable5-window2-findings-03-portfolio-and-master-queue",
           "open": 0,
           "readiness": "no_open"
@@ -2017,7 +2029,7 @@
           "blocked_by": [],
           "dispatchable": 1,
           "gates": [],
-          "line": 2127,
+          "line": 2135,
           "name": "cpu-fused-decoder-blocks",
           "open": 1,
           "readiness": "ready"
@@ -2026,7 +2038,7 @@
           "blocked_by": [],
           "dispatchable": 0,
           "gates": [],
-          "line": 2460,
+          "line": 2468,
           "name": "laguna-s21-cpu-port",
           "open": 0,
           "readiness": "no_open"
@@ -2035,7 +2047,7 @@
           "blocked_by": [],
           "dispatchable": 0,
           "gates": [],
-          "line": 2561,
+          "line": 2569,
           "name": "moe-spec-cpu-spec-dec-integration",
           "open": 0,
           "readiness": "no_open"
@@ -2044,7 +2056,7 @@
           "blocked_by": [],
           "dispatchable": 0,
           "gates": [],
-          "line": 3115,
+          "line": 3123,
           "name": "v9-kernel-per-request-speculative-params",
           "open": 0,
           "readiness": "no_open"
@@ -2056,7 +2068,7 @@
           ],
           "dispatchable": 0,
           "gates": null,
-          "line": 3253,
+          "line": 3261,
           "name": "autokernel-all-devices-all-dimensions",
           "open": 0,
           "readiness": "no_open"
@@ -2068,7 +2080,7 @@
           ],
           "dispatchable": 0,
           "gates": null,
-          "line": 3260,
+          "line": 3268,
           "name": "autokernel-cross-workload-keep-gate",
           "open": 0,
           "readiness": "no_open"
@@ -2656,14 +2668,14 @@
       "age_days": 0,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 310,
+      "closed": 311,
       "dispatchable": 87,
       "domain": "routing-and-optimization",
       "guarded": 0,
       "handoff": "autopilot-program.md",
       "id": "RTG-02",
       "last_advanced": "2026-11-28",
-      "next_action": "Run AP-POSTREBOOT-LH-RIGOR (R1-R5 accept for the Life-Harness run); smoke after reboot; hold-lift review last",
+      "next_action": "After the authorized host reset and N10 GPU handoff, run AP-W66-PRESERVE-QUALITY on the two frozen natural-work cases",
       "open": 88,
       "priority": 0.6763,
       "priority_basis": {
@@ -2894,7 +2906,7 @@
           "blocked_by": [],
           "dispatchable": 1,
           "gates": [],
-          "line": 5276,
+          "line": 5283,
           "name": "local-model-canary-followthrough",
           "open": 1,
           "readiness": "ready"

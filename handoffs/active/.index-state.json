@@ -16,7 +16,7 @@
       "blocked": 2,
       "handoffs": 4,
       "oldest_advance": "2026-11-20",
-      "open": 263
+      "open": 264
     },
     "reviewer-control-plane-index.md": {
       "blocked": 8,
@@ -101,7 +101,7 @@
     },
     "autokernel-loop.md": {
       "blocked": 0,
-      "closed": 1026,
+      "closed": 1027,
       "guarded": 0,
       "last_advanced": "2026-11-27",
       "needs_owner": 2,
@@ -114,7 +114,7 @@
       },
       "row_id": "INF-06",
       "state": "active",
-      "total": 1162,
+      "total": 1163,
       "tracks": [
         {
           "blocked": 0,
@@ -168,7 +168,7 @@
         },
         {
           "blocked": 0,
-          "closed": 297,
+          "closed": 298,
           "gates": [
             "INF-06#autokernel-rebuild-program",
             "INF-65",
@@ -187,7 +187,7 @@
             "INF-06#autokernel-unified-surface-program"
           ],
           "guarded": 0,
-          "line": 11084,
+          "line": 11090,
           "markers": 1,
           "name": "autokernel-concurrent-target-coordination",
           "open": 12
@@ -211,7 +211,7 @@
             "UFH-01#harness-selection-and-integration"
           ],
           "guarded": 0,
-          "line": 11331,
+          "line": 11337,
           "markers": 1,
           "name": "autokernel-orchestrator-actor-backend",
           "open": 14
@@ -223,7 +223,7 @@
             "INF-06"
           ],
           "guarded": 0,
-          "line": 11951,
+          "line": 11957,
           "markers": 1,
           "name": "autokernel-roofline-surface-loop",
           "open": 8
@@ -232,7 +232,7 @@
     },
     "autopilot-program.md": {
       "blocked": 1,
-      "closed": 310,
+      "closed": 311,
       "guarded": 0,
       "last_advanced": "2026-11-28",
       "open": 87,
@@ -244,7 +244,7 @@
       },
       "row_id": "RTG-02",
       "state": "active",
-      "total": 398,
+      "total": 399,
       "tracks": [
         {
           "blocked": 0,
@@ -434,7 +434,7 @@
         },
         {
           "blocked": 0,
-          "closed": 5,
+          "closed": 6,
           "gates": [],
           "guarded": 0,
           "line": 5234,
@@ -447,7 +447,7 @@
           "closed": 0,
           "gates": [],
           "guarded": 0,
-          "line": 5276,
+          "line": 5283,
           "markers": 1,
           "name": "local-model-canary-followthrough",
           "open": 1
@@ -1230,7 +1230,8 @@
     },
     "kernel-champion-and-promotion.md": {
       "blocked": 0,
-      "closed": 279,
+      "closed": 281,
+      "frozen": 3,
       "guarded": 0,
       "last_advanced": "2026-11-26",
       "open": 26,
@@ -1242,11 +1243,22 @@
       },
       "row_id": "INF-65",
       "state": "active",
-      "total": 305,
+      "total": 310,
       "tracks": [
         {
           "blocked": 0,
-          "closed": 234,
+          "closed": 1,
+          "frozen": 3,
+          "gates": null,
+          "guarded": 0,
+          "line": 0,
+          "markers": 0,
+          "name": "(untracked)",
+          "open": 0
+        },
+        {
+          "blocked": 0,
+          "closed": 235,
           "gates": [
             "INF-06#autokernel-research-loop",
             "INF-50#dflash2-block-drafter-experimental-build",
@@ -1264,7 +1276,7 @@
           "closed": 8,
           "gates": [],
           "guarded": 0,
-          "line": 1999,
+          "line": 2007,
           "markers": 1,
           "name": "fable5-window2-findings-03-portfolio-and-master-queue",
           "open": 0
@@ -1274,7 +1286,7 @@
           "closed": 12,
           "gates": [],
           "guarded": 0,
-          "line": 2127,
+          "line": 2135,
           "markers": 1,
           "name": "cpu-fused-decoder-blocks",
           "open": 1
@@ -1284,7 +1296,7 @@
           "closed": 11,
           "gates": [],
           "guarded": 0,
-          "line": 2460,
+          "line": 2468,
           "markers": 1,
           "name": "laguna-s21-cpu-port",
           "open": 0
@@ -1294,7 +1306,7 @@
           "closed": 7,
           "gates": [],
           "guarded": 0,
-          "line": 2561,
+          "line": 2569,
           "markers": 1,
           "name": "moe-spec-cpu-spec-dec-integration",
           "open": 0
@@ -1304,7 +1316,7 @@
           "closed": 7,
           "gates": [],
           "guarded": 0,
-          "line": 3115,
+          "line": 3123,
           "markers": 1,
           "name": "v9-kernel-per-request-speculative-params",
           "open": 0
@@ -1314,7 +1326,7 @@
           "closed": 0,
           "gates": null,
           "guarded": 0,
-          "line": 3253,
+          "line": 3261,
           "markers": 0,
           "name": "autokernel-all-devices-all-dimensions",
           "open": 0
@@ -1324,7 +1336,7 @@
           "closed": 0,
           "gates": null,
           "guarded": 0,
-          "line": 3260,
+          "line": 3268,
           "markers": 0,
           "name": "autokernel-cross-workload-keep-gate",
           "open": 0
@@ -2634,7 +2646,7 @@
       "guarded": 0,
       "last_advanced": "2026-11-25",
       "needs_owner": 8,
-      "open": 137,
+      "open": 138,
       "owner_index": "research-evaluation-index.md",
       "proposals_pending": 8,
       "prune": {
@@ -2644,7 +2656,7 @@
       },
       "row_id": "EVL-47",
       "state": "active",
-      "total": 626
+      "total": 627
     },
     "workspace-58-champion-calibration.md": {
       "blocked": 0,
@@ -2771,7 +2783,7 @@
       "id": "INF-65",
       "index": "inference-research-index.md",
       "line": 16,
-      "next_action": "C19 27B ASan diagnostic for the test-dtree-device-accept heap corruption; then assemble C20 (Q0_RM4, GDNPROJ_FUSE, SPEC-DISTS-TRUNC)",
+      "next_action": "After the authorized host reset, run the C22 N10-only fidelity and prefill gate, then the signed experimental model/device checks",
       "track": "autokernel aggregate candidate (champion)"
     },
     "INF-70": {
@@ -2877,7 +2889,7 @@
       "id": "RTG-02",
       "index": "routing-and-optimization-index.md",
       "line": 13,
-      "next_action": "Run AP-POSTREBOOT-LH-RIGOR (R1-R5 accept for the Life-Harness run); smoke after reboot; hold-lift review last",
+      "next_action": "After the authorized host reset and N10 GPU handoff, run AP-W66-PRESERVE-QUALITY on the two frozen natural-work cases",
       "track": "autopilot continuous optimization"
     },
     "RTG-08": {

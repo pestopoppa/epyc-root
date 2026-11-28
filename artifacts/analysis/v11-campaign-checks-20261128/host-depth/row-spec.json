@@ -1,0 +1,107 @@
+{
+  "owner": "codex-v11-campaign-checks",
+  "schema": "epyc.row.v3",
+  "kind": "compute",
+  "lane": "cpu",
+  "id": "ak-q38fn-cpu-hostdepth-gate-20261125-r2",
+  "regions": "q2",
+  "claim_cpus": "q2",
+  "verdict_by": "agent",
+  "launcher": "/mnt/raid0/llm/tmp/ak-q38fn-cpu-hostdepth-gate-20261125-r2/launch.sh",
+  "result_path": "/mnt/raid0/llm/tmp/ak-q38fn-cpu-hostdepth-gate-20261125-r2/out/RESULT.json",
+  "result_format": "json",
+  "scratch_root": "/mnt/raid0/llm/tmp/ak-q38fn-cpu-hostdepth-gate-20261125-r2",
+  "workdir": "/mnt/raid0/llm/tmp/ak-q38fn-cpu-hostdepth-gate-20261125-r2",
+  "stop_file": "/mnt/raid0/llm/tmp/ak-q38fn-cpu-hostdepth-gate-20261125-r2/STOP",
+  "estimate_s": 9000,
+  "min_window_s": 3600,
+  "declared_threads": 24,
+  "handoff_task": "autokernel-loop.md:Q38FN-CPU-HOST-DEPTH-1",
+  "model": "Qwen3.8-Flash-Next UD-IQ4_XS (Q38FN; CPU, plain greedy, served argv np4 -c 262144 f16 KV, d32k primary + d1k, quarter q2 24t, store 7816502dc c22-q38fn-hostdepth)",
+  "smoke_predicate": "/usr/bin/grep -q '\"ok\": true' /mnt/raid0/llm/tmp/ak-q38fn-cpu-hostdepth-gate-20261125-r2/out/TERMINAL-smoke.json && [ \"$(/usr/bin/stat -c %Y /mnt/raid0/llm/tmp/ak-q38fn-cpu-hostdepth-gate-20261125-r2/out/TERMINAL-smoke.json)\" -ge \"${FILLER_SMOKE_T0:?}\" ]",
+  "decision_rule": "KEEP iff 95% CI lower bound of the d32k e2e decode ratio ON/OFF (N=6 interleaved rounds, ON = LLAMA_KV_PREV_FAST=1 only, OFF = same store no knob, OFF2 = A/A) > 1 AND d1k + d32k + digest stream digests identical to OFF; else DROP; digest mismatch FAIL_DIGEST | knobs: LLAMA_KV_PREV_FAST\nN=6 rounds (18 visits), futility look at N/2=3: ratio CI upper < 1.002 -> FUTILITY_SPEED; A/A |mean ln(OFF2/OFF)| > 2x ON/OFF CI half-width -> FUTILITY_HARNESS_CONTENTION. Gate-class futility-only. polar: PASS for KEEP, FAIL for DROP/FAIL_DIGEST/FUTILITY_SPEED. d1k ratio reported (tok_s_d1k), not decisive.",
+  "requires_quiet_host": false,
+  "notes": "Q38FN-CPU-HOST-DEPTH-1 step 2. Perf row ak-q38fn-cpu-hostdepth-perf-20261125 (ATTRIBUTED): llama_kv_cache::get_prev_tokens walks every used KV cell per ubatch, 0.07 ms/step d1k -> 3.73 ms/step d32k (+0.69 ms _Rb_tree_increment). Fix: LLAMA_KV_PREV_FAST=1 (default off) reverse walk with early stop, full walk on any missing key; identical by construction, test-kv-prev-tokens 3000 cases / 22013 lookups identical. Harness = bias-fixed ak-q38fn-cpu-iqk-q8-decode-20261125-r2 (fresh server per visit, warm-up, parity gate, balance, foreign pids), changed to q2, served argv, 1 d1k + 1 d32k prompt per visit, metric d32k tok/s, N=6. r2 preserves the registered six-round rule and uses decoded token IDs plus text digests, validates complete A/A pairs, and fixes the dry-run summary and thread cap.",
+  "fresh_server_per_visit": true,
+  "role": "bench",
+  "timing": "bench",
+  "ports": [
+    28367,
+    28368,
+    28369
+  ],
+  "shape": "quarter",
+  "declared_shape": "quarter",
+  "ram_gib": 130,
+  "priority_rank": 27,
+  "shape_justification": "operator 2026-11-25: paired interleaved lever gates run quarter-shaped and concurrent; contention controlled by interleaved rotation and the OFF2 A/A arm",
+  "width_justification": "one NUMA quarter (q2 only: 24 physical cores + SMT siblings, one node): one resident 88 GB Q38FN server at a time; opposite half from the q1 rows",
+  "threads_evidence": [
+    "-t 24 -tb 24 --load-threads 24 literal in server_argv (THREADS=24), OMP_NUM_THREADS=24; taskset -c 48-71,144-167, numactl --membind=2; no other quarter is touched"
+  ],
+  "window_s": 3600,
+  "max_window_s": 9600,
+  "first_progress_s": 1200,
+  "estimate_justification": "per visit = load ~8 s + warm-up ~10 s + d1k (6.5 s prefill + 256 tok x 80 ms = 27 s) + d32k (326 s prefill + 128 tok x 112 ms = 14 s) = ~390 s (perf row ak-q38fn-cpu-hostdepth-perf-20261125, same q2 shape); x 18 visits = 7020 s + first-visit digests ~90 s = ~7100 s; x 1.25 = 8900 -> 9000 s",
+  "estimate_basis": {
+    "source": "/mnt/raid0/llm/tmp/ak-q38fn-cpu-hostdepth-perf-20261125/out/results.jsonl",
+    "units": 18,
+    "per_visit_s": 390,
+    "provisional": true,
+    "rebook_from": "/mnt/raid0/llm/tmp/ak-q38fn-cpu-hostdepth-gate-20261125-r2/out-smoke/smoke_measure.json",
+    "reason": "Native visits use the independent q2 d1k/d32k perf evidence. The prior smoke ran 378 s including setup before its terminal formatter failed.",
+    "measured_prior_smoke_s": 378
+  },
+  "resumable": true,
+  "unit_key": "unit_id",
+  "gate_class": "futility-only",
+  "max_file_mib": 1024,
+  "model_recipe": "Qwen3.8-Flash-Next UD-IQ4_XS plain greedy, np 4, -c 262144, -fa on, f16 KV, --no-kv-unified, --no-mmap, 24 threads, numactl --membind=2, GGML_IQK=1, OMP_WAIT_POLICY=active, -lv 4 in every arm; store c22-q38fn-hostdepth 7816502dc",
+  "baseline_ref": "OFF = same store, no knob, same round; OFF2 = A/A",
+  "stop_on_answer": "6 valid rounds (or FUTILITY_SPEED at the N/2 look): RESULT.json complete + polar, verdict KEEP / DROP / FUTILITY_SPEED / FAIL_DIGEST",
+  "stop_on_futility": "digest mismatch (FAIL_DIGEST) | N/2 look ratio CI upper < 1.002 (FUTILITY_SPEED) | A/A |mean ln(OFF2/OFF)| > 2 x ON/OFF CI half-width at a look (FUTILITY_HARNESS_CONTENTION) | FUTILITY_HARNESS_{MISSING_INPUT,WRONG_GRANT,SERVER(>3 fresh starts)} | FUTILITY_WITNESS; rc 75 only on STOP/FILLER_DEADLINE",
+  "selftest": "/usr/bin/python3 -I -B /mnt/raid0/llm/tmp/ak-q38fn-cpu-hostdepth-gate-20261125-r2/job.py --selftest",
+  "smoke_note": "One d1k and one short digest prompt with ON, mmap and the granted smoke thread count. This covers token IDs, model output and the placement/witness path. d32k runs only in native timing.",
+  "witness_lines": [
+    {
+      "line": "LLAMA_KV_PREV_FAST",
+      "needs": 1,
+      "cap": -1,
+      "store": "/mnt/raid0/llm/kernels/builds/cpu-20261125-7816502dc-c22-q38fn-hostdepth",
+      "note": "the knob prints no log line: the witness is LLAMA_KV_PREV_FAST=1 in the ON llama-server /proc environ AND this NUL-terminated string in the store's libllama.so (job.py witness_of)"
+    }
+  ],
+  "keep": [
+    "SOURCE.sha256",
+    "job.py",
+    "check_complete.py",
+    "launch.sh",
+    "ak_row_harness.py",
+    "spec.json",
+    "inputs/long50k.txt",
+    "out/RESULT.json",
+    "out/results.jsonl",
+    "out/TERMINAL-smoke.json",
+    "out-smoke",
+    "out/servers"
+  ],
+  "expects_created": [
+    "/mnt/raid0/llm/tmp/ak-q38fn-cpu-hostdepth-gate-20261125-r2/out/TERMINAL-smoke.json"
+  ],
+  "rule": null,
+  "fresh_server_reason": "bias-fix 2026-11-25: one resident server per arm confounds a per-instance speed offset (+-0.4..0.8 %) with the arm; a fresh instance per visit makes it independent per-round noise; Q38FN 88 GB also allows only one resident server",
+  "fresh_server_starts": 8,
+  "fresh_server_starts_reason": "6 rounds = 6 visits per arm, + 2 restarts of slack (MAX_FRESH = ROUNDS + 2)",
+  "generator": {
+    "tool": "mk_ak_row.py",
+    "version": "v2",
+    "harness_sha256": "e6724337984071091808c6540f7ac448eb6b42692551cf7c9468f698b9c3e757",
+    "derived_from": "/mnt/raid0/llm/tmp/ak-q38fn-cpu-hostdepth-gate-20261125/SOURCE.sha256",
+    "utc": "2026-11-25T11:30:00Z"
+  },
+  "supersedes": "ak-q38fn-cpu-hostdepth-gate-20261125",
+  "smoke": {
+    "budget_s": 620
+  },
+  "scratch_gb": 2.0
+}

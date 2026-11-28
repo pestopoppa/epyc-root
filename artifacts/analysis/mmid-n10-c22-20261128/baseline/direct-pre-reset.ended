@@ -1,0 +1,7 @@
+rc=3 time=2026-11-28T16:17:11Z reason=direct-run
+job_id=codexni-mmid-n10-aa-gpu-20261128
+owner=codexni
+step=job-run
+estimated_wall_s=680
+started=2026-11-28T16:12:56Z
+regions=mi210_0,88-95,184-191

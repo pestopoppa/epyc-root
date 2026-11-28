@@ -1,0 +1,66 @@
+{
+  "schema": "epyc.n10.article-inputs-public-receipt.v1",
+  "frozen_manifest_sha256": "e1c864c54e364c6b835737396949b9b6698b9a04b49fca9dd4fcb6c4394601ca",
+  "source_sha256": "bfe9eb16ab9987fb88bde4ea9a30a00f2a45db01dfc14bad78d05325789c4f12",
+  "source_article_count": 62,
+  "eligible_article_count": 52,
+  "legacy_excluded_count": 8,
+  "selection": "first 48 eligible by source cluster SHA, alternating analysis and qualification",
+  "context": 512,
+  "model_files": {
+    "A3B": [
+      {
+        "sha256": "c1283d8b80c3e38b2735ddbc9766d3b3126f44d6c484be419d4e101d09a76131",
+        "bytes": 37801097504
+      }
+    ],
+    "Q38FN": [
+      {
+        "sha256": "5ce89370720f8bf90890f439361282104c1aa1482d4013bb9a50923e758e71a4",
+        "bytes": 10946624
+      },
+      {
+        "sha256": "577a38a2392b40ca2193cea502e1d92f60b8cd370675d308e0ec21885d9daaa7",
+        "bytes": 49835229856
+      },
+      {
+        "sha256": "d4634e6d84f0ebb0940be15c90d3790bf6464e3dea3a1cddc567dc0e83ad8833",
+        "bytes": 43836407744
+      }
+    ]
+  },
+  "partitions": {
+    "analysis": {
+      "distinct_source_clusters": 24,
+      "ordered_source_clusters_sha256": "02bbf151af8a958a404eba65da18558bb2888a621a4541a2cbf033e6419df9e5",
+      "models": {
+        "A3B": {
+          "tokens_sha256": "bc28b9005cd0ef17d769ee0a0640aafcdcccd3f3551e5afd079b24e4c6b3ddd8",
+          "tokenizer_sha256": "f357788a5853d0748ee23bb9082e4d4d78dfb5bb40e69f18e9908ae4df16d8ea",
+          "vocab": 248320
+        },
+        "Q38FN": {
+          "tokens_sha256": "bc28b9005cd0ef17d769ee0a0640aafcdcccd3f3551e5afd079b24e4c6b3ddd8",
+          "tokenizer_sha256": "4bbc8973c4cdeeb021a7be06a3093ecfd356ad053039efadd7c869c22fc67f2c",
+          "vocab": 248320
+        }
+      }
+    },
+    "qualification": {
+      "distinct_source_clusters": 24,
+      "ordered_source_clusters_sha256": "25f1e22a0e1c36d0b31d813570f9122884ed7899d827c70f284f54284f1f30b7",
+      "models": {
+        "A3B": {
+          "tokens_sha256": "67d1f910969f25cdaf559cf93af1d27c07e77239ec45c39ce1591260a4d72371",
+          "tokenizer_sha256": "f357788a5853d0748ee23bb9082e4d4d78dfb5bb40e69f18e9908ae4df16d8ea",
+          "vocab": 248320
+        },
+        "Q38FN": {
+          "tokens_sha256": "67d1f910969f25cdaf559cf93af1d27c07e77239ec45c39ce1591260a4d72371",
+          "tokenizer_sha256": "4bbc8973c4cdeeb021a7be06a3093ecfd356ad053039efadd7c869c22fc67f2c",
+          "vocab": 248320
+        }
+      }
+    }
+  }
+}

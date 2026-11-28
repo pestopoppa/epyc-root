@@ -1,0 +1,13 @@
+2026-11-28T16:34:54Z
+Checkout /mnt/raid0/llm/tmp/codex-v11-campaign-matrix-20261128
+Source ea7a47da746698c9b4680a7be81c906877acc92d
+CPU 0 under build-codex-v11-campaign-checks-20261128T161728Z-b3636f
+Clean working tree 
+$ taskset -c 0 nice -n 19 /usr/bin/python3 -m pytest -q -p no:cacheprovider tests/test_np_ctx_depth_matrix.py
+...................                                                      [100%]
+19 passed in 0.03s
+$ taskset -c 0 nice -n 19 /usr/bin/python3 -m pytest -q -p no:cacheprovider tests/test_np_ctx_depth_matrix.py -k "content_pins or host_preflight or terminal_futility or production_t96"
+....                                                                     [100%]
+4 passed, 15 deselected in 0.01s
+$ taskset -c 0 nice -n 19 /usr/bin/python3 -I -B scripts/benchmark/np_ctx_depth_matrix.py run --config configs/np_ctx_depth_matrix/c22_matrix.json --server a3b_gpu --out /mnt/raid0/llm/tmp/matrix-unstarted --port 27000 --resolution-only --dry-run | wc -l
+40

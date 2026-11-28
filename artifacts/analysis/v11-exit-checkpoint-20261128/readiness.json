@@ -1,0 +1,18 @@
+{
+  "recorded_utc": "2026-11-28T16:38:56.010450+00:00",
+  "boot_id": "554ca94e-2835-4c06-bec4-6fd5d2c18a1b",
+  "uptime_seconds": 1754532.65,
+  "host_reset_authorized": false,
+  "host_reset_initiated": false,
+  "owned_gpu_jobs": "ended; captured KFD retired per worker receipts",
+  "owned_cpu_measurements": "stopped at safe boundary; zero complete host-depth blocks",
+  "remaining_claim": "build-codex-v11-campaign-checks-20261128T161728Z-b3636f held only for final checkpoint; release before reset request",
+  "other_codex_sessions": "both confirmed pushed checkpoints and no owned compute",
+  "other_session": "Claude Assorted pane exists; authoritative checkpoint/readiness unavailable; operator confirmation required",
+  "preflight_paths": [
+    "agents/shared/OPERATING_CONSTRAINTS.md:147",
+    "agents/shared/MEASUREMENT_POLICY.md:58",
+    "agents/shared/SESSION_LIFECYCLE.md:178"
+  ],
+  "all_feature_decisions": "open; incumbent C22 retained"
+}

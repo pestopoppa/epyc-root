@@ -1,0 +1,72 @@
+{
+  "case_provenance": "W66 is the historically successful exact-identity feedback continuation from a compacted ~16.8K predecessor. Its starting permissive artifact SHA starts fc3c95 and its accepted successor SHA starts 86e3e7. PFXC is a separate ~70K documentation case with the previously accepted V6 model-authored note and link evidenced in cases.json. Its parser positive is an authored qualification control, not a replay result.",
+  "decision_scope": "Two frozen cases on Qwen3.6-35B-A3B-MTP Q8_0 C22 ce6fcbbde, draft MTP D2, four split slots at 131072 tokens each, f16 KV, scheduler 0/0. No production role or default inference.",
+  "grading": "Qualify failing W66 base, known passing historical repair, valid same-content substitution rejection, and the distinct two-test-passing permissive checkpoint that the substitution falsifies. For artifacts require preserved non-receipt assertions and observed original-journal verification before exact receipt tests. Verify scope and bind graded bytes to worker tree. Summary parser and substantive blind rubric are separately sealed. Hide treatment, schedule and measurements from substantive reviewer.",
+  "independent_start": "Erase native slot and reconstruct from the same sealed predecessor request for each arm, discarding its one sampled output. Reopen the frozen stock OpenCode checkout and SQLite history independently. Warm template and continuation use the arm policy consistently. Preserve common seed, tools, work and per-arm proposal budgets, and require first request equality except template preservation.",
+  "offline_controls": [
+    "runs/baseline/original/RESULT.json",
+    "runs/historical-control/prequalified/RESULT.json",
+    "checkpoint-control/RESULT.json",
+    "wrapper-controls.json",
+    "summary-format-controls.json",
+    "offline-worker-qualification/RESULT.json"
+  ],
+  "order": [
+    {
+      "case": "w66-repair",
+      "preservation": [
+        false,
+        true
+      ],
+      "repeat": 1
+    },
+    {
+      "case": "pfxc-summary",
+      "preservation": [
+        true,
+        false
+      ],
+      "repeat": 1
+    },
+    {
+      "case": "w66-repair",
+      "preservation": [
+        true,
+        false
+      ],
+      "repeat": 2
+    },
+    {
+      "case": "pfxc-summary",
+      "preservation": [
+        false,
+        true
+      ],
+      "repeat": 2
+    }
+  ],
+  "question": "On isolated MI210 C22 natural case continuations, does preserved template history retain accepted work and improve total elapsed accepted work rate?",
+  "rate_denominators": "Non-overlapping sum of arm times from slot erase and independent warm reconstruction through worker closure, worker tests and automated independent checks. Report worker-only time and shared GPU startup/cleanup separately. Diagnostic renderer and offline manual adjudication are excluded and separately recorded. Count only natural accepted repairs and strictly formatted substantive summaries, including unaccepted opportunity times in denominators.",
+  "reading_outputs": "Natural wire completion, truncation, receipts, all verdict dimensions, actual C22 rendered/native token counts and hashes, raw warm/worker TTFT and elapsed admissions remain in owned scratch. Blind folder grade inputs and answers may be shared with substantive reviewer before mapping. Genuinely invalid observations do not support parity.",
+  "recipe": {
+    "generated_tokens_per_arm": 16000,
+    "min_p": 0,
+    "presence_penalty": 0,
+    "repeat_penalty": 1,
+    "request_tokens": 8192,
+    "seed": 223355,
+    "temperature": 0.6,
+    "thinking": false,
+    "top_k": 20,
+    "top_p": 0.95,
+    "worker_wall_s": 300
+  },
+  "schema": "epyc.w66.preserve-quality.v1",
+  "shared_gpu_mutex": {
+    "allocator_grant_still_required": true,
+    "contention_exit": 75,
+    "path": "/mnt/raid0/llm/tmp/compute-flags/codexni-mi210-qualification.lock",
+    "scope": "Shared with N10. The engine command payload holds it from admission through child cleanup and KFD retirement, including direct native runs that bypass the outer launcher."
+  },
+  "stopping": "Review both initial pairs. Reverse a case once if grades are discordant or timing cannot be separated from same-case repeat variation. Neither frozen natural case has a matched same-recipe repeat-noise estimate before this experiment, so absent premature terminal instrument failure use the predeclared reversals to bound that uncertainty. Preserve all partial attempts and stop at the final pair boundary. Two failed arms in a fixture are inconclusive. A clear correctness regression rules out broadened use. Two case comparisons cannot justify a general default."
+}

@@ -4963,3 +4963,9 @@ W66 extends the preceding canary performance wiring task to the shadow journal, 
 - [ ] **VB-REPLAN-METRICS-WIRE** [non-inference] Adapter for rowflow replan-metrics.jsonl (C shadow soak) → ClaimTuple; one record per day; no new grading rule. Source row: scripts/vidya/adapters/README.md (Rowflow replan-metrics).
       · done when: a daily replan-metrics record yields a ClaimTuple that claim_tuple.grade() accepts, and the planning-context canary for this source passes
       · gate: none
+
+
+- [ ] **VB-C22-SIGNED-MATRIX-WIRE** [non-inference] Project the signed serving-shape producer's original self-hashed per-cell records through the existing measurement carrier, retaining content-bound runtime/model inputs, grant/affinity, boot/health, frozen sources, prefix reuse, native completion counts and residency. Keep native failed, incomplete and A/A-futility outcomes distinct.
+      · done when: a mixed-terminal source fixture projects supported original evidence only, reports missing/failed cells, and its real planning reader passes the canary without a new grading rule.
+      · gate: none
+      · inputs: [source and native scope](../../artifacts/analysis/v11-campaign-checks-20261128/README.md), `scripts/vidya/adapters/README.md`

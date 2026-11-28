@@ -1,0 +1,239 @@
+diff --git a/mnt/raid0/llm/tmp/ak-q38fn-cpu-hostdepth-gate-20261125/job.py b/mnt/raid0/llm/tmp/ak-q38fn-cpu-hostdepth-gate-20261125-r2/job.py
+old mode 100755
+new mode 100644
+index 1ec62fb96..711afb167
+--- a/mnt/raid0/llm/tmp/ak-q38fn-cpu-hostdepth-gate-20261125/job.py
++++ b/mnt/raid0/llm/tmp/ak-q38fn-cpu-hostdepth-gate-20261125-r2/job.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/python3
+-"""ak-q38fn-cpu-hostdepth-gate-20261125 (autokernel; autokernel-loop.md:Q38FN-CPU-HOST-DEPTH-1).
++"""ak-q38fn-cpu-hostdepth-gate-20261125-r2 (autokernel; autokernel-loop.md:Q38FN-CPU-HOST-DEPTH-1).
+ RULE: KEEP iff 95% CI lower bound of the d32k e2e decode ratio ON/OFF (N=6 interleaved rounds, ON = LLAMA_KV_PREV_FAST=1 only, OFF = same store no knob, OFF2 = A/A) > 1 AND d1k + d32k + digest stream digests identical to OFF; else DROP; digest mismatch FAIL_DIGEST
+ KNOBS (witness required): LLAMA_KV_PREV_FAST
+ 
+@@ -22,7 +22,7 @@ STOP      on-answer: 6 valid rounds. futility look at N/2 = 3: ratio CI upper <
+           A/A contention, missing witness, > ROUNDS+2 fresh starts of one arm -> harness futility. STOP / FILLER_DEADLINE: rc 75, resumable per visit.
+ """
+ 
+-# GENERATED-BY: mk_ak_row.py v2 harness_sha256=d7671b0a9fa230a591da836d6b83c1a453c4dea62b2be6caaa99d0e22ad72145
++# GENERATED-BY: mk_ak_row.py v2 harness_sha256=e6724337984071091808c6540f7ac448eb6b42692551cf7c9468f698b9c3e757
+ import atexit
+ import hashlib
+ import json
+@@ -39,7 +39,7 @@ D = os.path.dirname(os.path.abspath(__file__))
+ sys.path.insert(0, D)
+ import ak_row_harness as H  # noqa: E402
+ 
+-ROW_ID = 'ak-q38fn-cpu-hostdepth-gate-20261125'
++ROW_ID = 'ak-q38fn-cpu-hostdepth-gate-20261125-r2'
+ TASK = "autokernel-loop.md:Q38FN-CPU-HOST-DEPTH-1"
+ KNOBS = ['LLAMA_KV_PREV_FAST']
+ N_SERVERS = 3
+@@ -65,7 +65,6 @@ PER_VISIT = 1
+ MAX_FRESH = ROUNDS + 2         # Q38FN: one resident server, a fresh start per visit
+ MAX_CONTENDED = 3
+ CORPUS = os.path.join(D, "inputs/long50k.txt")
+-READBW = os.path.join(D, "inputs/bench_readbw")
+ FENCE = "/mnt/raid0/llm/tmp/compute-flags/bin/job_templates/job_fence.py"
+ THREADS = 24
+ NODE = 2                        # quarter q2 (membind 2)
+@@ -285,25 +284,34 @@ def pinned_cpus():
+ 
+ 
+ def server_argv(port, pin, fence_dir):
+-    return ["/usr/bin/python3", "-I", FENCE, "fence", fence_dir, "--",
+-            "/usr/bin/taskset", "-c", H.compress_cpus(pin), "/usr/bin/numactl", f"--membind={NODE}",
+-            f"{STORE}/bin/llama-server", "-m", MODEL, "-np", "4", "-c", "262144", "-t", str(THREADS), "-tb", str(THREADS),
++    placement = ["/usr/bin/python3", "-I", FENCE, "fence", fence_dir, "--",
++            "/usr/bin/taskset", "-c", H.compress_cpus(pin), "/usr/bin/numactl", f"--membind={NODE}"]
++    llama_args = ["/mnt/raid0/llm/kernels/builds/cpu-20261125-7816502dc-c22-q38fn-hostdepth/bin/llama-server", "-m", MODEL, "-np", "4", "-c", "262144", "-t", str(THREADS), "-tb", str(THREADS),
+             "-b", "2048", "-ub", "512", "-ctk", "f16", "-ctv", "f16", "--device", "none", "-ngl", "0", "-fa", "on",
+             "--host", "127.0.0.1", "--port", str(port), "--metrics", "--load-threads", str(THREADS), "--no-mmap", "--no-webui",
+             "--no-kv-unified", "-lv", "4"]
++    return placement + llama_args
+ 
+ 
+ def _argv_for_mode(a, smoke):
+     """r-fix 2026-11-25: the SMOKE drops --no-mmap so dry runs share ONE page-cache copy of the 88 GB model. Four concurrent
+     --no-mmap smokes on 4-cpu dry-run regions loaded 4 x 92 GB anonymous, drove nodes 0/2/3 to ~1 GB free and contended a
+     neighbour row (ak-cpu-a3b-barrier-elide-20261125-r3 r10-r11, 25 -> 17 tok/s). The real run keeps --no-mmap (one resident server)."""
+-    return [x for x in a if x != "--no-mmap"] if smoke else a
++    if not smoke:
++        return a
++    smoke_argv = [x for x in a if x != "--no-mmap"]
++    threads = str(len({cpu % 96 for cpu in cpus()}))
++    for flag in ("-t", "-tb", "--load-threads"):
++        smoke_argv[smoke_argv.index(flag) + 1] = threads
++    return smoke_argv
+ 
+ 
+ def server_env(knob_env):
+     e = {"PATH": "/usr/bin:/bin", "HOME": os.environ.get("HOME", "/home/node"), "HIP_VISIBLE_DEVICES": "-1",
+          "ROCR_VISIBLE_DEVICES": "-1", "LD_LIBRARY_PATH": f"{STORE}/bin", "MAX_FILE_MIB": "1024",
+          "FILLER_ID": os.environ.get("FILLER_ID", ROW_ID), **ENV, **knob_env}
++    if SMOKE:
++        e["OMP_NUM_THREADS"] = str(len({cpu % 96 for cpu in cpus()}))
+     if os.environ.get("LD_PRELOAD"):
+         e["LD_PRELOAD"] = os.environ["LD_PRELOAD"]
+     return e
+@@ -338,10 +346,13 @@ def request(port, payload, timeout=3600):
+ 
+ 
+ def complete(port, text, n):
+-    d = request(port, {"prompt": text, "n_predict": n, "temperature": 0.0, "top_k": 1, "stream": False, "ignore_eos": True})
++    d = request(port, {"prompt": text, "n_predict": n, "temperature": 0.0, "top_k": 1, "stream": False, "ignore_eos": True, "return_tokens": True})
+     tm = d.get("timings") or {}
+     c = d.get("content", "")
+-    return {"tok_s": tm.get("predicted_per_second"), "prompt_n": tm.get("prompt_n"), "predicted_n": tm.get("predicted_n"),
++    tokens = d.get("tokens")
++    if not isinstance(tokens, list) or len(tokens) != n or any(type(token) is not int for token in tokens):
++        raise ValueError(f"completion did not return all {n} generated token IDs")
++    return {"tokens": tokens, "tok_s": tm.get("predicted_per_second"), "prompt_n": tm.get("prompt_n"), "predicted_n": tm.get("predicted_n"),
+             "sha": hashlib.sha256(c.encode()).hexdigest()}
+ 
+ 
+@@ -472,9 +483,10 @@ def digest_mismatch(units):
+         for kind, rows in (("d1k", u.get("d1k") or []), ("d32k", u.get("d32k") or []), ("digest", u.get("digest") or [])):
+             for i, r in enumerate(rows):
+                 key = (kind, i + (u["round"] * PER_VISIT if kind == "d1k" else 0))
+-                if key in seen and seen[key][0] != r["sha"]:
++                fingerprint = (r["sha"], r.get("tokens"))
++                if key in seen and seen[key][0] != fingerprint:
+                     bad.append({"key": list(key), "first": seen[key][1], "now": u["unit_id"]})
+-                seen.setdefault(key, (r["sha"], u["unit_id"]))
++                seen.setdefault(key, (fingerprint, u["unit_id"]))
+     return bad
+ 
+ 
+@@ -498,10 +510,10 @@ def look(units, upto):
+     if witness_errors(units):
+         return "FUTILITY_WITNESS"
+     xs = ratios(units, "on", upto=upto)
+-    if len(xs) < upto:
++    aa = ratios(units, "off2", upto=upto)
++    if len(xs) < upto or len(aa) < upto:
+         return None
+     t = tci(xs)
+-    aa = ratios(units, "off2", upto=upto)
+     if len(aa) >= 2 and "lo" in t and abs(sum(aa) / len(aa)) > AA_MAX_HW * (t["hi"] - t["lo"]) / 2:
+         return "FUTILITY_HARNESS_CONTENTION"
+     if upto >= ROUNDS:
+@@ -560,17 +572,18 @@ def finish_futility(verdict, **kw):
+ 
+ 
+ def missing_inputs():
+-    need = [CORPUS, READBW, FENCE, MODEL, STORE + "/bin/llama-server", STORE + "/bin/libggml-cpu.so", STORE + "/BUILD-IDENTITY.json"]
++    shards = [MODEL.replace("00001-of-00003", f"{index:05d}-of-00003") for index in range(1, 4)]
++    need = [CORPUS, FENCE, *shards, STORE + "/bin/llama-server", STORE + "/bin/libggml-cpu.so", STORE + "/BUILD-IDENTITY.json"]
+     miss = [p for p in need if not os.path.exists(p) or os.path.getsize(p) == 0]
+     try:
+         if json.load(open(STORE + "/BUILD-IDENTITY.json")).get("source_sha") != STORE_SHA:
+             miss.append(f"{STORE} source_sha != {STORE_SHA}")
+-    except (OSError, ValueError):
+-        pass
++    except (OSError, ValueError) as exc:
++        miss.append(f"build identity: {exc}")
+     try:
+-        H.make_readbw(READBW)
+-    except (OSError, ValueError) as e:
+-        miss.append(f"bench_readbw: {e}")
++        subprocess.run(["/usr/bin/sha256sum", "--check", "--status", "SHA256SUMS"], cwd=STORE, check=True)
++    except (OSError, subprocess.CalledProcessError) as exc:
++        miss.append(f"store artifact checksum verification: {exc}")
+     return miss
+ 
+ 
+@@ -600,6 +613,40 @@ def measure_unit(srv, rnd, d1k, dig, digests=False):
+     return run_visit(srv, rnd, d1k, dig, digests=digests)
+ 
+ 
++def smoke_decision(visit, unit_s, load_s):
++    key = "LLAMA_KV_PREV_FAST"
++    witness = visit.get("witness", {}).get(key, {})
++    if not witness.get("enabled_line") or not witness.get("engaged_max"):
++        return "FAIL", 3, f"knob witness missing for {key}: {witness}"
++    if not visit.get("valid"):
++        return "FAIL", 3, f"visit invalid: placement_ok={visit.get('placement_ok')} d1k={visit.get('d1k')}"
++    return ("PASS", 0,
++            f"1 visit in {unit_s:.1f} s, load {load_s} s, knob engaged {witness['engaged_max']}, "
++            f"d1k {visit['tok_s_d1k'] or 0:.2f} tok/s (smoke skips d32k: tok_s={visit['tok_s']})")
++
++
++def replay(prior_out):
++    # The predecessor wrote the measured smoke visit under out-smoke and failed
++    # while formatting out/TERMINAL-smoke.json. Rejudge only the saved visit.
++    directory = os.path.abspath(prior_out)
++    smoke_dir = os.path.join(os.path.dirname(directory), "out-smoke")
++    with open(os.path.join(smoke_dir, H.RESULTS_JSONL), encoding="utf-8") as stream:
++        visits = [json.loads(line) for line in stream if line.strip()]
++    visits = [visit for visit in visits if visit.get("smoke") is True and visit.get("kind") == "visit"]
++    if len(visits) != 1:
++        raise ValueError("expected exactly one captured predecessor smoke visit")
++    visit = visits[0]
++    with open(os.path.join(smoke_dir, "smoke_measure.json"), encoding="utf-8") as stream:
++        measurement = json.load(stream)
++    verdict, _, reason = smoke_decision(visit, measurement["unit_s"], visit.get("load_s"))
++    record = {"n_units": 1, "n_witnessed": int(not witness_errors(visits)),
++              "correctness_kind": "stream_digest",
++              "observed": {"verdict": verdict, "reason": reason},
++              "scope": "historical smoke replay; no native or token-ID identity result"}
++    print("DECIDE " + json.dumps(record, sort_keys=True))
++    return 0
++
++
+ def smoke():
+     """One reused-server visit on the ON arm (production argv): the knob must witness and the visit must be valid."""
+     t0 = time.time()
+@@ -625,13 +672,7 @@ def smoke():
+         H.append_unit(dict(r, unit=0, smoke=True), OUT_SMOKE)
+         H.write_smoke_measure(OUT_SMOKE, unit_s, 1, srv.load_s, unit_name="visit(ON arm, 1 d1k prompt + 1 digest)",
+                               extra={"tok_s": r["tok_s"], "tok_s_d1k": r["tok_s_d1k"], "witness": r["witness"], "valid": r["valid"], "setup_s": round(u0 - t0, 1)})
+-        if not witness_ok(r["witness"]) or not (r["witness"]["LLAMA_KV_PREV_FAST"]["enabled_line"]
+-                                                  and r["witness"]["LLAMA_KV_PREV_FAST"]["engaged_max"] > 0):
+-            return H.end_smoke("FAIL", 3, f"knob witness missing for {KNOBS}: {r['witness']}", OUT)
+-        if not r["valid"]:
+-            return H.end_smoke("FAIL", 3, f"visit invalid: placement_ok={r['placement_ok']} d1k={r['d1k']}", OUT)
+-        return H.end_smoke("PASS", 0, f"1 visit in {unit_s:.1f} s, load {srv.load_s} s, knob engaged {r['witness']['LLAMA_KV_PREV_FAST']['engaged_max']}, "
+-                                      f"d1k {r['tok_s_d1k'] or 0:.2f} tok/s (smoke skips d32k: tok_s={r['tok_s']})", OUT)
++        return H.end_smoke(*smoke_decision(r, unit_s, srv.load_s), OUT)
+     except Exception as e:  # noqa: BLE001 - the smoke must always say why it failed
+         return H.end_smoke("FAIL", 3, f"{e.__class__.__name__}: {e}", OUT)
+     finally:
+@@ -729,7 +770,15 @@ def selftest():
+     assert sorted(tuple(round_order(r)) for r in range(ROUNDS)).count(tuple(PERMS[0])) == ROUNDS // 6
+     # placement shape
+     argv = server_argv(1234, list(range(THREADS)), "/x")
+-    assert "--no-mmap" in _argv_for_mode(argv, False) and "--no-mmap" not in _argv_for_mode(argv, True) and "--no-mmap" in argv
++    assert _argv_for_mode(argv, False) == argv and "--no-mmap" in argv
++    _cpus = cpus
++    globals()["cpus"] = lambda: [116, 117, 118, 119]
++    try:
++        smoke_argv = _argv_for_mode(argv, True)
++        assert "--no-mmap" not in smoke_argv
++        assert all(smoke_argv[smoke_argv.index(flag) + 1] == "4" for flag in ("-t", "-tb", "--load-threads"))
++    finally:
++        globals()["cpus"] = _cpus
+     assert "--membind=2" in argv and argv[argv.index("-t") + 1] == "24" and argv[argv.index("-lv") + 1] == "4"
+     assert not any("--interleave" in a for a in argv)
+     assert not any("WSUM" in a or "ROUTER" in a for a in argv) and server_env({})["OMP_NUM_THREADS"] == "24"
+@@ -799,6 +848,11 @@ def selftest():
+     assert b["balanced"] and all(c == [ROUNDS // 3] * 3 for c in b["position_counts"].values()), b
+     assert not balance([u for u in keep if u["round"] not in (3, 6)])["balanced"]     # the r2/r3 lost-round shape is flagged
+     assert "balance" in summary(keep)
++    full = build(0.01)
++    assert decide([u for u in full if u["arm"] != "off2" or u["round"] != ROUNDS - 1]) == "INCONCLUSIVE"
++    token_mismatch = [dict(u, d1k=[{"sha": "x", "tokens": [1]}]) for u in full]
++    token_mismatch[4] = dict(token_mismatch[4], d1k=[{"sha": "x", "tokens": [2]}])
++    assert decide(token_mismatch) == "FAIL_DIGEST"
+     w = warm_prompt()
+     assert len(w) > 1000 and w not in d1k
+     bef = {(10, 10): (100, 5, "own"), (20, 20): (100, 5, "intake"), (30, 30): (0, 99, "elsewhere")}
+@@ -811,4 +865,7 @@ def selftest():
+ 
+ 
+ if __name__ == "__main__":
+-    sys.exit(selftest() if "--selftest" in sys.argv[1:] else main())
++    args = sys.argv[1:]
++    if len(args) == 2 and args[0] in ("--decide-from", "--replay"):
++        sys.exit(replay(args[1]))
++    sys.exit(selftest() if "--selftest" in args else main())

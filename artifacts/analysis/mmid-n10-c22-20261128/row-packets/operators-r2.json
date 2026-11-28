@@ -1,0 +1,70 @@
+{
+  "schema": "epyc.row.v3",
+  "kind": "compute",
+  "owner": "codexni",
+  "lane": "gpu",
+  "id": "codexni-mmid-n10-ops-gpu-20261128-r2",
+  "regions": "mi210_0,88-95,184-191",
+  "claim_cpus": "184-191",
+  "declared_threads": 8,
+  "threads_evidence": [
+    "numactl --membind=3 -- taskset -c 184-191; both -t 8 and -tb 8; OMP_NUM_THREADS=8"
+  ],
+  "estimate_s": 370,
+  "min_window_s": 250,
+  "priority_rank": 1,
+  "shape": "gpu-q3",
+  "gpu_quiet": "exclusive",
+  "requires_quiet_host": false,
+  "timing": "bench",
+  "role": "bench",
+  "gate_class": "futility-only",
+  "verdict_by": "agent",
+  "fresh_server_per_visit": false,
+  "ram_gib": 20,
+  "scratch_gb": 1,
+  "max_file_mib": 64,
+  "first_progress_s": 250,
+  "resumable": false,
+  "unit_key": "unit_id",
+  "handoff_task": "kernel-champion-and-promotion.md:MMID-HELPER-N10-GATE",
+  "model": "No model. ROCm0 MUL_MAT_ID operator slice testing C22 b1e1864cb + N10 at 21dee95ae.",
+  "model_recipe": "test-backend-ops -b ROCm0 -o MUL_MAT_ID with mmid_n10 and mmid_split16 opt-in cases",
+  "decision_rule": "OPERATOR_PASS requires all ROCm0 MUL_MAT_ID operators passing, including all 26 N10 shapes. Otherwise FAIL_CORRECTNESS on a valid resident ROCm0 run. No quality or throughput decision.",
+  "baseline_ref": "C22+N10 standalone operator golden-reference comparison",
+  "stop_on_answer": "One complete ROCm0 MUL_MAT_ID suite with every required traveling operator case.",
+  "stop_on_futility": "Stop on SHA, mapped linkage, residency, timeout or parser failure. A failed measured operator ends numerical qualification.",
+  "estimate_basis": {
+    "provisional": true,
+    "units": 1,
+    "rebook_from": "/mnt/raid0/llm/tmp/codexni-mmid-n10-ops-gpu-20261128-r2/out-smoke/smoke_measure.json",
+    "reason": "C21 prior full MUL_MAT_ID N10 suite 198.64s; book 370s. Smoke limits params to n_used=10 and validates all 26 new cases."
+  },
+  "launcher": "/mnt/raid0/llm/tmp/codexni-mmid-n10-ops-gpu-20261128-r2/launch.sh",
+  "result_path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-ops-gpu-20261128-r2/out/RESULT.json",
+  "result_format": "json",
+  "scratch_root": "/mnt/raid0/llm/tmp/codexni-mmid-n10-ops-gpu-20261128-r2",
+  "workdir": "/mnt/raid0/llm/tmp/codexni-mmid-n10-ops-gpu-20261128-r2",
+  "stop_file": "/mnt/raid0/llm/tmp/codexni-mmid-n10-ops-gpu-20261128-r2/STOP",
+  "smoke_predicate": "/usr/bin/test -s /mnt/raid0/llm/tmp/codexni-mmid-n10-ops-gpu-20261128-r2/out/TERMINAL-smoke.json",
+  "selftest": "/usr/bin/python3 -I -B /mnt/raid0/llm/tmp/codexni-mmid-n10-ops-gpu-20261128-r2/job.py --selftest",
+  "keep": [
+    "SOURCE.sha256",
+    "spec.json",
+    "job.py",
+    "gpuproof.py",
+    "launch.sh",
+    "check_complete.py",
+    "out/*",
+    "out-smoke/*",
+    "mi210_job_lock.sh"
+  ],
+  "expects_created": [
+    "/mnt/raid0/llm/tmp/codexni-mmid-n10-ops-gpu-20261128-r2/out/TERMINAL-smoke.json"
+  ],
+  "generator": {
+    "tool": "custom operator slice using deployed ak_row_harness verified by publish_row --rehearse"
+  },
+  "supersedes": "codexni-mmid-n10-ops-gpu-20261128",
+  "notes": "GPU --cmd shares the campaign mutex before and after each smoke or native payload. Deployed region placement and own-PID residency remain required."
+}
