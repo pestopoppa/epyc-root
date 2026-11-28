@@ -43,7 +43,7 @@ from pathlib import Path
 
 _HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(_HERE.parent))
-from taskflow import brief as B, external_refs, paid_diagnostic, schema, verify  # noqa: E402
+from taskflow import brief as B, external_refs, owner_checks as owner_validation, paid_diagnostic, schema, verify  # noqa: E402
 from taskflow.harness import local_llm  # noqa: E402
 
 ROOT = _HERE.parents[2]
@@ -774,7 +774,8 @@ def failure_class(w: dict, v: dict, task: dict | None = None) -> str | None:
         return "task"           # r8c fix 5: a done packet (INTAKE-VALIDATE-86, NUMA-DECOUPLE-1): no-change / rewrite
     if w.get("errors") and not w["usage"]["steps"]:
         return "harness"
-    if v.get("reason") in {"contract-unavailable", "verification-unavailable", "worker-stopped", "budget-exhausted"}:
+    if v.get("reason") in {"contract-unavailable", "verification-unavailable", "worker-stopped", "budget-exhausted",
+                           owner_validation.UNAVAILABLE}:
         return "harness"
     if "mutable-acceptance" in (v.get("hold") or ""):
         return "task"
@@ -1008,7 +1009,7 @@ def box_state_at_base(task: dict) -> str | None:
     return state
 
 
-def stale_packet(task: dict, lane: Path) -> str | None:
+def stale_packet(task: dict, lane: Path, *, check_acceptance: bool = True) -> str | None:
     """r8c fix 3 (INTAKE-VALIDATE-86, NUMA-DECOUPLE-1): the packet was already done -- the validator exited 0 on the
     lane and the decouple work had landed as a56df365b -- so the worker either found nothing to do (no-change) or
     rewrote landed code. Checked at selection time, before any model call: the box is ticked / gone at origin/main,
@@ -1016,7 +1017,7 @@ def stale_packet(task: dict, lane: Path) -> str | None:
     st = box_state_at_base(task)
     if st in ("ticked", "gone"):
         return f"box {st} at origin/main"
-    acc = verify.acceptance_cmd(task)
+    acc = verify.acceptance_cmd(task) if check_acceptance else None
     if acc:
         pre = verify.run_tests(lane, [acc])[0]
         if pre["rc"] == 0:
@@ -1056,9 +1057,11 @@ def gitnexus_trigger(batch_id: str, enabled: bool = True, script: Path | None = 
 
 
 CORRECTION_CAPS = {"wall_s": 300, "turns": 12, "tokens": 32768}
-CORRECTABLE = {"syntax-fail", "tests-fail", "vacuous-acceptance", "contract-fail", "done-when-fail"}
+CORRECTABLE = {"syntax-fail", "tests-fail", "vacuous-acceptance", "contract-fail", "done-when-fail",
+               owner_validation.FAILED}
 ATTEMPT_OUTPUTS = ("brief1", "brief2", "brief-checks", "worker", "correction", "worker.patch", "correction.patch",
-                   "diff.patch", "worker-checks", "correction-checks", paid_diagnostic.RECEIPT_NAME)
+                   "diff.patch", "worker-checks", "correction-checks", "worker-owner-check", "correction-owner-check",
+                   paid_diagnostic.RECEIPT_NAME)
 
 
 def sandbox_checks(lane: Path, commands: list[str], timeout_s: int, **kwargs) -> list[dict]:
@@ -1145,14 +1148,24 @@ def _correction(task: dict, workers: list[dict], v: dict, deadline: float) -> tu
         budget[key] = min(cap, budget[key])
     if min(budget[key] for key in CORRECTION_CAPS) < 1:
         return None, "budget-exhausted"
-    failures = [str(c.get("why") or "") for c in v["checks"] if not c["ok"]]
-    feedback = "\n".join([str(reason), *failures, str(v.get("test_tail") or "")])[:2400].strip()
+    if reason == owner_validation.FAILED:
+        feedback = v["owner_check_feedback"][:2400].strip() or owner_validation.DEFAULT_FEEDBACK
+    else:
+        failures = [str(c.get("why") or "") for c in v["checks"] if not c["ok"]]
+        feedback = "\n".join([str(reason), *failures, str(v.get("test_tail") or "")])[:2400].strip()
     return dict(task, budget=budget, local_verification_feedback=feedback), "dispatched"
 
 
 def run(tasks: list[dict], endpoint: str, out: Path, apply: bool, use_reviewer: bool, family: str = "local", gnx_trigger: bool = True,
         wall_budget: dict | None = None, check_fresh: bool = True, *,
-        paid_diagnostics: paid_diagnostic.PaidDiagnostics | None = None) -> list[dict]:
+        paid_diagnostics: paid_diagnostic.PaidDiagnostics | None = None,
+        owner_checks: dict[str, owner_validation.OwnerChecks] | None = None) -> list[dict]:
+    if owner_checks and family != "local":
+        raise ValueError("owner checks require local Taskflow dispatch")
+    if owner_checks and owner_checks.keys() - {task["key"] for task in tasks}:
+        raise ValueError("owner check configuration names a task outside this dispatch")
+    if owner_checks and any(not isinstance(check, owner_validation.OwnerChecks) for check in owner_checks.values()):
+        raise ValueError("each owner check configuration must be an OwnerChecks entry")
     out.mkdir(parents=True, mode=0o700, exist_ok=True)
     run_id = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     gitnexus_trigger(run_id, gnx_trigger)
@@ -1170,8 +1183,11 @@ def run(tasks: list[dict], endpoint: str, out: Path, apply: bool, use_reviewer: 
         row = {"n": n, "key": task["key"], "handoff": task["handoff"], "repo": task["repo"], "kind": task.get("kind"),
                "tier": task.get("tier"), "family": family, "wall_budget_s": task["budget"].get("wall_s")}
         local = family == "local"
+        owner_check = (owner_checks or {}).get(task["key"])
         if local:
             row["paid_diagnostic"] = paid_diagnostic.no_request()
+        if owner_check is not None:
+            row["owner_checks"] = []
         deadline = time.monotonic() + task["budget"]["wall_s"]
         try:
             repo, lane, base = make_lane(task, tdir, f"taskflow/{run_id}/{n:02d}-{hashlib.sha1(str(tdir).encode()).hexdigest()[:6]}")  # r4: same-second collision
@@ -1183,7 +1199,13 @@ def run(tasks: list[dict], endpoint: str, out: Path, apply: bool, use_reviewer: 
             continue
         pkt_acc = task.get("acceptance") if task.get("brief_state") == "fresh" else None
         try:
-            why = stale_packet(task, lane) if check_fresh else None
+            if owner_check is not None and not owner_check.matches(task, base):
+                row.update(verdict="error", reason=owner_validation.UNAVAILABLE, failure_class="harness",
+                           owner_check_binding="mismatch")
+                raise _EndRun()
+            why = None
+            if check_fresh:
+                why = stale_packet(task, lane) if owner_check is None else stale_packet(task, lane, check_acceptance=False)
             if why:                                              # r8c fix 3: done packets never reach the model
                 row.update(verdict="skipped", reason="stale-packet", failure_class="task", detail=why)
                 raise _EndRun()
@@ -1260,6 +1282,17 @@ def run(tasks: list[dict], endpoint: str, out: Path, apply: bool, use_reviewer: 
                     evidence = {} if local else {"verdict": (w.get("result") or {}).get("summary", "")}
                     kwargs = {"run_checks": _check_runner(receipts / f"{name}-checks", task, deadline)} if local else {}
                     v = verify.verify(task, lane, base, evidence, reviewer, **kwargs)
+                    if owner_check is not None and v["verdict"] == "verified":
+                        owner_dir = receipts / f"{name}-owner-check"
+                        result = owner_validation.run(owner_check, lane, v, owner_dir,
+                                                      _check_runner(owner_dir / "checks", task, deadline),
+                                                      candidate=_git(lane, "rev-parse", "HEAD").stdout.strip())
+                        row["owner_checks"].append({"phase": name, **result})
+                        passed = result["state"] == "passed"
+                        v["checks"].append({"check": "owner-private", "ok": passed, "why": result["state"]})
+                        if not passed:
+                            reason = owner_validation.FAILED if result["state"] == "failed" else owner_validation.UNAVAILABLE
+                            v = dict(v, verdict="rejected", reason=reason, owner_check_feedback=owner_check.feedback)
                     if local and time.monotonic() >= deadline:
                         v = dict(v, verdict="rejected", reason="budget-exhausted")
                 if not local:

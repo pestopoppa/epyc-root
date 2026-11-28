@@ -326,3 +326,130 @@ def test_paid_invariant_uses_only_explicit_owner_text(tmp_path):
         paid.ApprovedCheck("case", "repo", "sha", "rev", "check", "first\nsecond")
     with pytest.raises(ValueError):
         paid.ApprovedCheck("case", "repo", "sha", "rev", "check", "é" * 129)
+
+
+@pytest.mark.parametrize("case", ["repair", "persistent-failure", "missing", "tampered", "wrong-base", "wrong-scope",
+                                  "timeout", "missing-marker", "tampered-during-correction"])
+def test_owner_hidden_check_catches_false_green_and_preserves_sealed_feedback(tmp_path, monkeypatch, draft, case):
+    from dataclasses import replace
+    import hashlib
+    import shlex
+    from types import SimpleNamespace
+    from taskflow import owner_checks
+
+    dispatch, task, lane, calls = draft
+    task["text_sha"] = dispatch.schema.text_sha(task["goal"])
+    # The narrow preflight is already green on the baseline. The configured owner gate is still required.
+    task["acceptance"] = "python3 -c 'assert True'"
+    task["budget"]["wall_s"] = 7
+    clock = [100]
+    monkeypatch.setattr(dispatch, "time", SimpleNamespace(monotonic=lambda: clock[0], time=lambda: clock[0]))
+    base = _git(lane, "rev-parse", "HEAD")
+    private = "PRIVATE_OWNER_PARITY_FIXTURE"
+    feedback = "Preserve the backslash adjacent to a pipe within one Markdown cell."
+    marker = "OWNER_CONTRACT_RAN"
+    source = tmp_path / "owner_validator.py"
+    source.write_text(
+        "import pathlib, sys\nsys.path.insert(0, str(pathlib.Path.cwd()))\nfrom answer import escape\n"
+        f"assert escape(chr(92) + '|') == chr(92) * 3 + '|', '{private}'\nprint('{marker}')\n"
+    )
+    pin = hashlib.sha256(source.read_bytes()).hexdigest()
+    command = f"python3 /taskflow-validators/{source.name}"
+    config = owner_checks.OwnerChecks(task["key"], task["repo"], task["text_sha"], base, ("answer.py",),
+                                      (owner_checks.ValidatorFile(source, pin),),
+                                      (owner_checks.OwnerCommand(command, marker),), feedback)
+    if case == "missing":
+        source.unlink()
+    elif case == "tampered":
+        source.write_text("print('unexpected owner check bytes')\n")
+    elif case == "wrong-base":
+        config = replace(config, base="invalid")
+    elif case == "wrong-scope":
+        config = replace(config, paths=("check.py",))
+
+    def spawn(packet, cwd, run_dir, endpoint, family, *, prior_run=None):
+        calls.append(run_dir.name)
+        assert str(source) not in json.dumps(packet)
+        assert private not in json.dumps(packet)
+        assert command not in json.dumps(packet)
+        if prior_run:
+            assert prior_run == run_dir.parent / "worker"
+            assert packet["budget"]["wall_s"] == 5
+            assert packet["local_verification_feedback"] == feedback
+            assert _git(cwd, "show", "HEAD:answer.py").startswith("answer = 42")
+            if case == "tampered-during-correction":
+                source.write_text("print('changed after first phase')\n")
+        else:
+            assert "local_verification_feedback" not in packet
+        expression = "value.upper()" if prior_run else "value"
+        if case in {"repair", "tampered-during-correction"} and prior_run:
+            expression = "value.replace(chr(92), chr(92) * 2)"
+        (cwd / "answer.py").write_text(f"answer = 42\ndef escape(value):\n    return {expression}.replace('|', chr(92) + '|')\n")
+        return _worker()
+
+    def sandbox(cwd, commands, timeout_s, *, run_dir, task, validator_files=()):
+        if not validator_files:
+            calls.append("ordinary")
+            assert run_dir.parent.name.endswith("-checks")
+            return dispatch.verify.run_tests(cwd, commands)
+        calls.append("hidden")
+        snapshot, = validator_files
+        assert snapshot != source and snapshot.read_bytes() == source.read_bytes()
+        assert snapshot.parent.stat().st_mode & 0o777 == 0o700
+        assert not snapshot.is_relative_to(cwd)
+        assert commands == [command]
+        assert timeout_s == (7 if len([call for call in calls if call == "hidden"]) == 1 else 5)
+        if case == "missing-marker":
+            return [{"cmd": command, "rc": 0, "tail": private}]
+        if case == "timeout":
+            return [{"cmd": command, "rc": 124, "tail": private}]
+        executed, = dispatch.verify.run_tests(cwd, [f"python3 {shlex.quote(str(snapshot))}"])
+        clock[0] += 2
+        return [dict(executed, cmd=command)]
+
+    monkeypatch.setattr(dispatch.local_llm, "spawn", spawn)
+    monkeypatch.setattr(dispatch, "sandbox_checks", sandbox)
+    out = tmp_path / "out"
+    row, = dispatch.run([task], "http://127.0.0.1:1/v1", out, True, False, gnx_trigger=False,
+                        owner_checks={task["key"]: config})
+    assert private not in (out / "ledger.jsonl").read_text()
+    assert command not in (out / "ledger.jsonl").read_text()
+    if case == "wrong-base":
+        assert row["verdict"] == "error" and row["owner_check_binding"] == "mismatch"
+        assert row["reason"] == owner_checks.UNAVAILABLE and calls == []
+        return
+    first = row["owner_checks"][0]
+    receipt_file = out / "t00/worker-owner-check/receipt.json"
+    assert receipt_file.stat().st_mode & 0o777 == 0o600
+    receipt = json.loads(receipt_file.read_text())
+    assert receipt["base"] == base and receipt["candidate"] != base
+    assert first["mechanical"] == {"verdict": "verified", "reason": "mechanical"}
+    assert first["wall_s"] >= 0 and row["wall_s"] == clock[0] - 100
+    if case in {"repair", "persistent-failure", "tampered-during-correction"}:
+        assert row["correction"] == "dispatched"
+        assert row["local_verification"][0] == {"verdict": "rejected", "reason": owner_checks.FAILED}
+        assert receipt["validators"] == [{"filename": source.name, "expected_sha256": pin, "actual_sha256": pin}]
+        assert private in receipt["checks"][0]["tail"]
+        assert row["owner_checks"][1]["mechanical"] == {"verdict": "verified", "reason": "mechanical"}
+        correction_receipt = json.loads((out / "t00/correction-owner-check/receipt.json").read_text())
+        assert receipt["candidate"] != correction_receipt["candidate"]
+        if case == "repair":
+            assert correction_receipt["state"] == "passed"
+            assert row["verdict"] == "verified" and row["applied"] == "ticked"
+            assert calls == ["worker", "ordinary", "hidden", "correction", "ordinary", "hidden", "tick"]
+        elif case == "persistent-failure":
+            assert correction_receipt["state"] == "failed"
+            assert row["reason"] == owner_checks.FAILED and "applied" not in row
+            assert calls == ["worker", "ordinary", "hidden", "correction", "ordinary", "hidden"]
+        else:
+            assert correction_receipt["state"] == "unavailable"
+            assert correction_receipt["validators"][0]["actual_sha256"] != pin
+            assert row["reason"] == owner_checks.UNAVAILABLE and "applied" not in row
+            assert calls == ["worker", "ordinary", "hidden", "correction", "ordinary"]
+    else:
+        assert row["verdict"] == "rejected" and row["reason"] == owner_checks.UNAVAILABLE
+        assert "applied" not in row and first["state"] == "unavailable"
+        assert calls == (["worker", "ordinary", "hidden"] if case in {"timeout", "missing-marker"} else ["worker", "ordinary"])
+        if case in {"missing", "tampered"}:
+            assert receipt["validators"][0]["expected_sha256"] == pin
+            assert receipt["validators"][0]["actual_sha256"] != pin
