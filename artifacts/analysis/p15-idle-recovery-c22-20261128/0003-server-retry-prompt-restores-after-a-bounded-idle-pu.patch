@@ -1,0 +1,48 @@
+From ad4f4cae12b9c04f8ccc12af15116cb1ae873a35 Mon Sep 17 00:00:00 2001
+From: pestopoppa <72076821+pestopoppa@users.noreply.github.com>
+Date: Sat, 28 Nov 2026 20:06:13 +0000
+Subject: [PATCH 3/3] server: retry prompt restores after a bounded idle purge
+
+---
+ tools/server/server-context.cpp | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/tools/server/server-context.cpp b/tools/server/server-context.cpp
+index db2dce2f0..dd76f0639 100644
+--- a/tools/server/server-context.cpp
++++ b/tools/server/server-context.cpp
+@@ -2694,8 +2694,15 @@ private:
+                 lb7p_save_us = lb7p_t_saved - t_start;
+ #endif
+ 
+-                if (!ret->prompt_load(*prompt_cache, task.tokens)) {
++                while (!ret->prompt_load(*prompt_cache, task.tokens)) {
+                     ret->prompt_clear();
++
++                    // Each retry releases one other idle sequence in the unified pool.
++                    // The save can change the RAM cache, so reselect the entry on retry.
++                    if (!try_clear_idle_slots(ret)) {
++                        break;
++                    }
++                    SRV_TRC("%s", "retrying prompt cache restore after idle pressure purge\n");
+                 }
+ #ifdef LLAMA_LB7_PROBES
+                 const int64_t lb7p_t_loaded = ggml_time_us();
+@@ -2725,7 +2732,7 @@ private:
+     // return true if at least one slot has been cleared
+     // TODO: improve logic
+     //       - smarter decision which slot to clear (LRU or longest prompt?)
+-    bool try_clear_idle_slots() {
++    bool try_clear_idle_slots(const server_slot * restoring = nullptr) {
+         bool res = false;
+ 
+         if (!params_base.kv_unified) {
+@@ -2733,7 +2740,7 @@ private:
+         }
+ 
+         for (auto & slot : slots) {
+-            if (slot.is_processing()) {
++            if (&slot == restoring || slot.is_processing()) {
+                 continue;
+             }
+ 

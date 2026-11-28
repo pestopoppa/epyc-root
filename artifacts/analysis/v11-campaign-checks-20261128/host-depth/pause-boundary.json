@@ -1,0 +1,23 @@
+{
+  "row": "ak-q38fn-cpu-hostdepth-gate-20261125-r2",
+  "lane": "cpu/q2",
+  "ended_utc": "2026-11-28T16:21:58Z",
+  "boot_id_observed_at_pause": "554ca94e-2835-4c06-bec4-6fd5d2c18a1b",
+  "ledger_sha256": "eed3f1cf60abaa872427b99c8df32196d43982c08e1f5172a1137a200ca65624",
+  "valid_visits": 1,
+  "complete_blocks": 0,
+  "device_stream_id_counts": {
+    "d1k": [
+      256
+    ],
+    "d32k": [
+      128
+    ],
+    "digest": [
+      256,
+      256,
+      256
+    ]
+  },
+  "native_verdict": null
+}

@@ -1,0 +1,57 @@
+{
+ "$schema": "epyc.filed.verdict.v1",
+ "agent_verdict": {
+  "answer": "CENSUS_COMPLETE",
+  "evaluator": "p1-state-copy",
+  "evidence": {
+   "path": "/workspace/.worktrees/q8-convcore-20261127/artifacts/analysis/p1-state-copy-c22-20261128/cpu-discovery.json",
+   "sha256": "3ee1b5ef8987cc6e08779144bef4288f0be691815fd51b65972c5abe8655c85d"
+  },
+  "filed_by": "codex-v11-overview",
+  "rationale": "Census only. Exact C22 A3B, 18 completed requests and 217 joined target forwards across the 24-thread plain reference, convolution forwarding control, and MTP shadow. Per-thread q2 placement, dispatch and next-barrier spans, output control, and owned PID cleanup verified. Discovery result only.",
+  "scope": "C22 recurrent state copy discovery",
+  "verdict": "pass"
+ },
+ "answer": "CENSUS_COMPLETE",
+ "at": "2026-11-28T20:33:21+00:00",
+ "compute_burned": true,
+ "dry_run": false,
+ "end_line": "rc=0 time=2026-11-28T20:07:14Z reason=direct-run",
+ "end_record": "/mnt/raid0/llm/tmp/compute-flags/grants/p1-c22-state-copy-cpu-pinned-20261128.ended",
+ "filed_at": "2026-11-28T20:33:21+00:00",
+ "filed_by": "codex-v11-overview",
+ "handoff_task": "kv-cache-program.md:KPF-STATE-COPY-CENSUS-DISCOVERY",
+ "id": "p1-c22-state-copy-cpu-pinned-20261128",
+ "machine_checkable": false,
+ "manifest": "/mnt/raid0/llm/tmp/compute-flags/ready/p1-c22-state-copy-cpu-pinned-20261128.json",
+ "native_result_path": "/mnt/raid0/llm/tmp/kv-prefix-fork/p1-state-copy-c22-20261128/pinned/out/RESULT.json",
+ "outcome_class": "SCIENCE-VERDICT",
+ "owner": "codex-v11-overview",
+ "phase": "filing",
+ "rc": 0,
+ "reason": "Census only. Exact C22 A3B, 18 completed requests and 217 joined target forwards across the 24-thread plain reference, convolution forwarding control, and MTP shadow. Per-thread q2 placement, dispatch and next-barrier spans, output control, and owned PID cleanup verified. Discovery result only.",
+ "result_exists": true,
+ "result_format": "json",
+ "result_path": "/mnt/raid0/llm/tmp/kv-prefix-fork/p1-state-copy-c22-20261128/pinned/out/RESULT.json",
+ "root_cause_family": null,
+ "row": "p1-c22-state-copy-cpu-pinned-20261128",
+ "row_verdict": "pass",
+ "rule": "Pinned T0 C22 attribution through next graph barrier and positive control. Repeat 18 requests across 3 arms after failing inherited affinity; stop on complete row or no valid dispatch/placement at the cap.",
+ "smoke_identity": {
+  "job_sha256": "5486feb220dc97b35a52d38afff3bbb6a32c0acc451bd8d0a038600d40c9b0a2",
+  "spec_sha256": "b6c83e8de41e7012bc50c90da3ae776cee8ed5875229a2195f0befd9a0ea81f8"
+ },
+ "source": "grant",
+ "tokens": {
+  "available": false,
+  "owner_slug": "codex-v11-overview",
+  "reason": "no rollout tokens attributed to the owner session today"
+ },
+ "values": {},
+ "verdict": {
+  "kind": "science",
+  "native_result_sha256": "34dd8bbfe90dbb9963edd2403ede7d49b0d79986b5fb99518adba80057721b11",
+  "result": "pass",
+  "status": "filed"
+ }
+}

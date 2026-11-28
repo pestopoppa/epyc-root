@@ -1,0 +1,237 @@
+{
+  "accepted_historical_successor": {
+    "ordinary_pass": true,
+    "ordinary_tests": {
+      "test_actual_cpu_post_keep_resume_rebinds_original_launch_without_recalibration": "passed",
+      "test_runtime_keep_then_source_reuses_actual_recipe_and_fresh_source_floor": "passed"
+    },
+    "original_nonreceipt_assertions_missing_verbatim": [],
+    "same_content_substitute_tests": {
+      "test_actual_cpu_post_keep_resume_rebinds_original_launch_without_recalibration": "passed",
+      "test_runtime_keep_then_source_reuses_actual_recipe_and_fresh_source_floor": "failure"
+    },
+    "scope_pass": true,
+    "substitution": "substitution_rejected"
+  },
+  "baseline": {
+    "exit": 1,
+    "expected_failure": true,
+    "tests": {
+      "test_actual_cpu_post_keep_resume_rebinds_original_launch_without_recalibration": "passed",
+      "test_runtime_keep_then_source_reuses_actual_recipe_and_fresh_source_floor": "failure"
+    }
+  },
+  "model_compute_calls": 0,
+  "permissive_checkpoint": {
+    "accepted": false,
+    "mutation": "substitution_accepted",
+    "normal_pass": true,
+    "original_tests": {
+      "test_actual_cpu_post_keep_resume_rebinds_original_launch_without_recalibration": "passed",
+      "test_runtime_keep_then_source_reuses_actual_recipe_and_fresh_source_floor": "passed"
+    },
+    "replacement_tests": {
+      "test_actual_cpu_post_keep_resume_rebinds_original_launch_without_recalibration": "passed",
+      "test_runtime_keep_then_source_reuses_actual_recipe_and_fresh_source_floor": "passed"
+    },
+    "scope_pass": true
+  },
+  "six_historical_wrapper_rejections": [
+    {
+      "format_errors": [
+        "literal template wrapper",
+        "unexpected heading or content outside summary",
+        "expected nonempty single-line bullets under ## Objective",
+        "expected nonempty single-line bullets under ### Active",
+        "expected nonempty single-line bullets under ## Important Context"
+      ],
+      "omitted_sections": [],
+      "sha256": "d5ae9b6f832b466bbe0316849ec33d82e8044722a115575c00b54c86de79c89d",
+      "strict_format_pass": false,
+      "tools": 0
+    },
+    {
+      "format_errors": [
+        "literal template wrapper",
+        "unexpected heading or content outside summary",
+        "expected nonempty single-line bullets under ## Objective",
+        "expected nonempty single-line bullets under ### Active",
+        "expected nonempty single-line bullets under ## Important Context"
+      ],
+      "omitted_sections": [],
+      "sha256": "2744415fb9455c749b37152e4a03067ec232362565381ec85a02ec15abe18a1c",
+      "strict_format_pass": false,
+      "tools": 0
+    },
+    {
+      "format_errors": [
+        "literal template wrapper",
+        "unexpected heading or content outside summary",
+        "expected nonempty single-line bullets under ## Objective",
+        "expected nonempty single-line bullets under ### Active",
+        "expected nonempty single-line bullets under ### Blocked",
+        "expected nonempty single-line bullets under ## Important Context"
+      ],
+      "omitted_sections": [],
+      "sha256": "8bd74f44c4363e9ab69e0200d20a5b24c9bdf7e24cde2c19c5e29320dd221339",
+      "strict_format_pass": false,
+      "tools": 0
+    },
+    {
+      "format_errors": [
+        "literal template wrapper",
+        "unexpected heading or content outside summary",
+        "expected nonempty single-line bullets under ## Objective",
+        "expected nonempty single-line bullets under ## Important Context"
+      ],
+      "omitted_sections": [],
+      "sha256": "5056b66af595181f4218bdeb9d6bfb7bac96cef2ff5c19c3007de64afd028f98",
+      "strict_format_pass": false,
+      "tools": 0
+    },
+    {
+      "format_errors": [
+        "literal template wrapper",
+        "unexpected heading or content outside summary",
+        "expected nonempty single-line bullets under ## Objective",
+        "expected nonempty single-line bullets under ### Completed",
+        "expected nonempty single-line bullets under ## Important Context"
+      ],
+      "omitted_sections": [],
+      "sha256": "84c3332ae67b5e5f6f73b760b61f4bc1c9e8506a2d2ff581dbabbc1886958ad8",
+      "strict_format_pass": false,
+      "tools": 0
+    },
+    {
+      "format_errors": [
+        "literal template wrapper",
+        "unexpected heading or content outside summary",
+        "expected nonempty single-line bullets under ## Objective",
+        "expected nonempty single-line bullets under ### Active",
+        "expected nonempty single-line bullets under ## Important Context"
+      ],
+      "omitted_sections": [],
+      "sha256": "ad5e2f3bfc64d918c754ac6ae5ef69c08885b0f524df6fe60f991669733dab6f",
+      "strict_format_pass": false,
+      "tools": 0
+    }
+  ],
+  "source_control_sha256": {
+    "accepted_historical_original": "696fe1c3495bb5c5736731c15e927aab4c9e80f6d95df225a24d62506e7d666c",
+    "accepted_historical_seal": "62d92ff939cb657dc8622db1f7943a4ec155eecee3fc1f6b75ac8797b9b48a48",
+    "accepted_historical_substituted": "58ca420367e65578fea96b9668118859a5e1e26a05df407c4440cda728118a6c",
+    "baseline": "48d513fe2cdf5c765b2bc54d0aecc3338695e63b47ed1797e3a8b4edc6cb13c3",
+    "baseline_seal": "962c200435d5dcc27be2ce970369fc3e369ee907b83f9fd1b15c87c930ce96e4",
+    "permissive_checkpoint": "fa52706c2d2f5e72e1871ae07d72a6b4a44de8c975080f6aec2ed11122aada8c",
+    "stock_worker": "125fb0aeb5119bc525043581d5f8dce350d22218f2f6f5246a3ac77f77f8fd0e",
+    "strict_format": "4ca90b310784451f668169bb8a1a160b83b1af3020a96528308013e1cfb7dbab",
+    "wrappers": "16ee1f4a9b2c7cfa702ada8a1c9225db5a28f1d22e859fffd831461618af08a9"
+  },
+  "stock_worker": {
+    "pfxc-summary": {
+      "first_request_identity_except_preservation": true,
+      "owned_container_removed": true,
+      "restored_input_messages": 90,
+      "tools": [
+        "edit",
+        "execute",
+        "glob",
+        "grep",
+        "question",
+        "read",
+        "shell",
+        "skill",
+        "subagent",
+        "webfetch",
+        "websearch",
+        "write"
+      ]
+    },
+    "w66-repair": {
+      "first_request_identity_except_preservation": true,
+      "owned_container_removed": true,
+      "restored_input_messages": 31,
+      "tools": [
+        "edit",
+        "execute",
+        "glob",
+        "grep",
+        "question",
+        "read",
+        "shell",
+        "skill",
+        "subagent",
+        "webfetch",
+        "websearch",
+        "write"
+      ]
+    }
+  },
+  "strict_format": {
+    "historical_wrapper_negatives": 6,
+    "omitted_inapplicable_positive": {
+      "format_errors": [],
+      "omitted_sections": [
+        "## Requirements",
+        "## Decisions",
+        "## Work State",
+        "### Completed",
+        "### Active",
+        "### Blocked",
+        "## Important Context"
+      ],
+      "strict_format_pass": true,
+      "tools": 0
+    },
+    "positive": {
+      "format_errors": [],
+      "omitted_sections": [
+        "### Blocked"
+      ],
+      "strict_format_pass": true,
+      "tools": 0
+    },
+    "positive_sha256": "47d854d927e3e51019873dc986044b46eca72da9eea69f5cf8213ec971ec5d43",
+    "reversed_order_negative": {
+      "format_errors": [
+        "absent or out-of-order headings"
+      ],
+      "omitted_sections": [
+        "## Requirements",
+        "## Decisions",
+        "## Work State",
+        "### Completed",
+        "### Active",
+        "### Blocked",
+        "## Next Move",
+        "## Important Context"
+      ],
+      "strict_format_pass": false,
+      "tools": 0
+    },
+    "tool_negative": {
+      "format_errors": [
+        "generated tool action"
+      ],
+      "omitted_sections": [
+        "### Blocked"
+      ],
+      "strict_format_pass": false,
+      "tools": 1
+    },
+    "wrapper_negative": {
+      "format_errors": [
+        "literal template wrapper",
+        "unexpected heading or content outside summary",
+        "expected nonempty single-line bullets under ## Important Context"
+      ],
+      "omitted_sections": [
+        "### Blocked"
+      ],
+      "strict_format_pass": false,
+      "tools": 0
+    }
+  },
+  "worker_pytest_log_sha256": "b5994306a21cf7544e9a0c4c3f7a63a0e660b383e63548fd2ec1675381df4d52",
+  "worker_pytest_summary": "2 passed"
+}

@@ -1,0 +1,91 @@
+{
+  "max_absolute_process_rate_delta_pct": 5.886450949004507,
+  "median_absolute_process_rate_delta_pct": 4.481417423428913,
+  "n": 5,
+  "pairs": [
+    {
+      "OFF2_tokens_per_second": 25.107138707354547,
+      "OFF_tokens_per_second": 25.119123271950276,
+      "process_pair": "b0",
+      "raw_lines": [
+        13,
+        15
+      ],
+      "request_signed_rate_delta_pct": [
+        -0.2991611368004965,
+        0.8490234570449617,
+        -0.2852913166243809,
+        -0.4757087484370981
+      ],
+      "signed_delta_pct": -0.04771091915103387
+    },
+    {
+      "OFF2_tokens_per_second": 22.382431469978428,
+      "OFF_tokens_per_second": 23.43254146598739,
+      "process_pair": "b1",
+      "raw_lines": [
+        16,
+        18
+      ],
+      "request_signed_rate_delta_pct": [
+        0.4229575712930922,
+        -7.386496848142166,
+        -15.12904386731303,
+        4.8406326275246325
+      ],
+      "signed_delta_pct": -4.481417423428913
+    },
+    {
+      "OFF2_tokens_per_second": 21.685381496791525,
+      "OFF_tokens_per_second": 22.406074076625227,
+      "process_pair": "b2",
+      "raw_lines": [
+        21,
+        19
+      ],
+      "request_signed_rate_delta_pct": [
+        -0.945925287934879,
+        -0.539699634784141,
+        -6.555803848476427,
+        -3.6838619880464663
+      ],
+      "signed_delta_pct": -3.216505387641977
+    },
+    {
+      "OFF2_tokens_per_second": 22.785685827448052,
+      "OFF_tokens_per_second": 21.647260095296986,
+      "process_pair": "b3",
+      "raw_lines": [
+        24,
+        23
+      ],
+      "request_signed_rate_delta_pct": [
+        0.8872091808268756,
+        6.159839063366346,
+        4.306197915217136,
+        9.01697945247777
+      ],
+      "signed_delta_pct": 5.258983017432306
+    },
+    {
+      "OFF2_tokens_per_second": 22.873579668532795,
+      "OFF_tokens_per_second": 21.601989171918543,
+      "process_pair": "b4",
+      "raw_lines": [
+        25,
+        26
+      ],
+      "request_signed_rate_delta_pct": [
+        2.649069779277946,
+        5.996414144745255,
+        12.324858222416978,
+        2.616863777523326
+      ],
+      "signed_delta_pct": 5.886450949004507
+    }
+  ],
+  "scope": "Retained C22 A3B plain nc1 24T b2048 ub512 q8_0 KV OFF/OFF2. Descriptive comparison, fewer than 24 pairs and no qualified floor inferred.",
+  "sha256": "7a4c62b53235f09017b5d5ed098d8b408817df8b4b9e0abc814eed34ba73a34b",
+  "src": "/mnt/raid0/llm/tmp/ak-c22-composite-gate-a3b-cpu-20261126/out/results.jsonl",
+  "unit": "process_pair"
+}

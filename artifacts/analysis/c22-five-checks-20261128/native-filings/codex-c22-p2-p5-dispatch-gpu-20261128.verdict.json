@@ -1,0 +1,55 @@
+{
+ "$schema": "epyc.filed.verdict.v1",
+ "agent_verdict": {
+  "answer": "CENSUS_CAPTURED",
+  "filed_by": "codex-ni-main",
+  "rationale": "Discovery capture completed all five fixed C22 gfx90a request windows with verified loaded DSO, in-window ROCm residency, affinity, semantic operands and full dispatches. Pass records capture success only. It grants no KEEP, performance qualification or promotion.",
+  "verdict": "pass"
+ },
+ "answer": "CENSUS_CAPTURED",
+ "at": "2026-11-28T20:33:09+00:00",
+ "compute_burned": true,
+ "dry_run": false,
+ "end_line": "rc=0 time=2026-11-28T20:07:50Z reason=direct-run",
+ "end_record": "/mnt/raid0/llm/tmp/compute-flags/grants/codex-c22-p2-p5-dispatch-gpu-20261128.ended",
+ "filed_at": "2026-11-28T20:33:09+00:00",
+ "filed_by": "codex-ni-main",
+ "handoff_task": "autokernel-loop.md:GDN-VEC4-ROUTE-AUDIT",
+ "id": "codex-c22-p2-p5-dispatch-gpu-20261128",
+ "keep_tail": {
+  "reason": "no samples_a/samples_b in result",
+  "reported": false
+ },
+ "machine_checkable": false,
+ "manifest": "/mnt/raid0/llm/tmp/compute-flags/ready/codex-c22-p2-p5-dispatch-gpu-20261128.json",
+ "native_result_path": "/mnt/raid0/llm/tmp/codex-ni-ak-pm16-20261030/p2-p5-c22-dispatch-20261128/out/RESULT.json",
+ "outcome_class": "SCIENCE-VERDICT",
+ "owner": "codex-ni-main",
+ "phase": "filing",
+ "rc": 0,
+ "reason": "Discovery capture completed all five fixed C22 gfx90a request windows with verified loaded DSO, in-window ROCm residency, affinity, semantic operands and full dispatches. Pass records capture success only. It grants no KEEP, performance qualification or promotion.",
+ "result_exists": true,
+ "result_format": "json",
+ "result_path": "/mnt/raid0/llm/tmp/codex-ni-ak-pm16-20261030/p2-p5-c22-dispatch-20261128/out/RESULT.json",
+ "root_cause_family": null,
+ "row": "codex-c22-p2-p5-dispatch-gpu-20261128",
+ "row_verdict": "pass",
+ "rule": "Native C22 attribution only. Measure eliminable kernel-time upper bound as a share of full API request, lower is better. Use exact MI210 symbols and semantic operand fingerprints, with two fixed request windows per model plus 27B speculation-off probe. Finish after the fixed census or stop on identity, placement, linkage, residency, trace or semantic witness failure. Each window is a complete census, with no sampling CI or promotion decision. Unknown dispatches enter the worst-case bound. Screen threshold 0.74%; source-order and bitwise controls precede any remap. 480 s allowance includes both startup/flush caps and fixed short requests.",
+ "smoke_identity": {
+  "job_sha256": "ec41aff015d6250e7a26ed6df01c2906abcc79194f4e273710f11777b3ef9b8d",
+  "spec_sha256": "7eb30c9c33ee062ce69b4899e9af752b0012429c9d4d124cae0338e4c82b203f"
+ },
+ "source": "grant",
+ "tokens": {
+  "available": false,
+  "owner_slug": "codex-ni-main",
+  "reason": "no rollout tokens attributed to the owner session today"
+ },
+ "values": {},
+ "verdict": {
+  "kind": "science",
+  "native_result_sha256": "7a44680f31b86b71775803786665df460cdecb2cc63d20bf1d16d1847ad3fba1",
+  "result": "pass",
+  "status": "filed"
+ }
+}

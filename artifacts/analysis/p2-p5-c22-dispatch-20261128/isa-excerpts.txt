@@ -1,0 +1,69 @@
+# C22 gfx90a device-object ISA excerpts
+
+Instruction addresses omitted from the public excerpts; symbols, instructions and encodings retained.
+Original excerpt SHA256: 8c3c90611b5acf051d4d88dd0bfa25ecd6dccc72f33da3b918e62317883c3a94
+
+8c0396ab72eeac20c5d828ccf8e412699c5bda827824ac2d85da093c14f3d498
+<_Z14gdn_fused_cudaILi128ELb1EfLi256ELb1ELi2ELb0EEvPKfS1_S1_S1_S1_PKT1_PS2_S5_lilllllllll15HIP_vector_typeIjLj3EES7_fliPKi>:
+	global_load_dwordx4 v[2:5], v[40:41], off                  // encoding: DC5C8000 027F0028
+	global_load_dwordx4 v[6:9], v[40:41], off offset:128       // encoding: DC5C8080 067F0028
+	global_load_dwordx4 v[10:13], v[40:41], off offset:256     // encoding: DC5C8100 0A7F0028
+	global_load_dwordx4 v[14:17], v[40:41], off offset:384     // encoding: DC5C8180 0E7F0028
+	global_load_dwordx4 v[18:21], v[40:41], off offset:512     // encoding: DC5C8200 127F0028
+	global_load_dwordx4 v[22:25], v[40:41], off offset:640     // encoding: DC5C8280 167F0028
+	global_load_dwordx4 v[26:29], v[40:41], off offset:768     // encoding: DC5C8300 1A7F0028
+	global_load_dwordx4 v[30:33], v[40:41], off offset:896     // encoding: DC5C8380 1E7F0028
+	ds_read_b128 v[34:37], v78                                 // encoding: D9FE0000 2200004E
+	ds_read_b128 v[42:45], v78 offset:4096                     // encoding: D9FE1000 2A00004E
+	ds_read_b128 v[38:41], v78 offset:128                      // encoding: D9FE0080 2600004E
+	ds_read_b128 v[46:49], v78 offset:4224                     // encoding: D9FE1080 2E00004E
+	ds_read_b128 v[42:45], v78 offset:256                      // encoding: D9FE0100 2A00004E
+	ds_read_b128 v[80:83], v78 offset:4352                     // encoding: D9FE1100 5000004E
+	ds_read_b128 v[46:49], v78 offset:384                      // encoding: D9FE0180 2E00004E
+	ds_read_b128 v[84:87], v78 offset:4480                     // encoding: D9FE1180 5400004E
+	global_store_dwordx4 v[86:87], v[2:5], off                 // encoding: DC7C8000 007F0256
+	global_store_dwordx4 v[86:87], v[6:9], off offset:128      // encoding: DC7C8080 007F0656
+	global_store_dwordx4 v[86:87], v[10:13], off offset:256    // encoding: DC7C8100 007F0A56
+	global_store_dwordx4 v[86:87], v[14:17], off offset:384    // encoding: DC7C8180 007F0E56
+
+f10a6ff945f0a062bf1a36d6031a3112555a98d27c2488492106dbf2968ee4b1
+<_Z14gdn_fused_cudaILi128ELb1EfLi256ELb1ELi1ELb0EEvPKfS1_S1_S1_S1_PKT1_PS2_S5_lilllllllll15HIP_vector_typeIjLj3EES7_fliPKi>:
+	global_load_dwordx4 v[2:5], v[24:25], off                  // encoding: DC5C8000 027F0018
+	global_load_dwordx4 v[6:9], v[24:25], off offset:128       // encoding: DC5C8080 067F0018
+	global_load_dwordx4 v[10:13], v[24:25], off offset:256     // encoding: DC5C8100 0A7F0018
+	global_load_dwordx4 v[14:17], v[24:25], off offset:384     // encoding: DC5C8180 0E7F0018
+	ds_read_b128 v[18:21], v58                                 // encoding: D9FE0000 1200003A
+	ds_read_b128 v[26:29], v58 offset:4096                     // encoding: D9FE1000 1A00003A
+	ds_read_b128 v[22:25], v58 offset:128                      // encoding: D9FE0080 1600003A
+	ds_read_b128 v[30:33], v58 offset:4224                     // encoding: D9FE1080 1E00003A
+	ds_read_b128 v[26:29], v58 offset:256                      // encoding: D9FE0100 1A00003A
+	ds_read_b128 v[60:63], v58 offset:4352                     // encoding: D9FE1100 3C00003A
+	ds_read_b128 v[30:33], v58 offset:384                      // encoding: D9FE0180 1E00003A
+	ds_read_b128 v[64:67], v58 offset:4480                     // encoding: D9FE1180 4000003A
+	global_store_dwordx4 v[18:19], v[2:5], off                 // encoding: DC7C8000 007F0212
+	global_store_dwordx4 v[18:19], v[6:9], off offset:128      // encoding: DC7C8080 007F0612
+	global_store_dwordx4 v[18:19], v[10:13], off offset:256    // encoding: DC7C8100 007F0A12
+	global_store_dwordx4 v[18:19], v[14:17], off offset:384    // encoding: DC7C8180 007F0E12
+
+2ed3f2b86732a091b551fdc3f8870dcb11c25691fb01c571604731d16d621190
+<_Z11gdn_ch_scanILi128ELi1EfEvPKfS1_S1_S1_S1_S1_S1_PKT1_PS2_S5_lliiiilllllllll15HIP_vector_typeIjLj3EES7_fl>:
+	global_load_dwordx4 v[4:7], v[14:15], off                  // encoding: DC5C8000 047F000E
+	global_load_dwordx4 v[18:21], v[14:15], off offset:64      // encoding: DC5C8040 127F000E
+	global_load_dwordx4 v[6:9], v[4:5], off                    // encoding: DC5C8000 067F0004
+	global_load_dwordx4 v[2:5], v[2:3], off                    // encoding: DC5C8000 027F0002
+	v_mfma_f32_16x16x4f32 a[0:3], v6, v130, 0                  // encoding: D3C58000 02030506
+	v_mfma_f32_16x16x4f32 a[4:7], v2, v130, 0                  // encoding: D3C58004 02030502
+	v_mfma_f32_16x16x4f32 a[0:3], v7, v131, a[0:3]             // encoding: D3C58000 04030707
+	v_mfma_f32_16x16x4f32 a[4:7], v3, v131, a[4:7]             // encoding: D3C58004 04130703
+	v_mfma_f32_16x16x4f32 a[0:3], v8, v2, a[0:3]               // encoding: D3C58000 04020508
+	v_mfma_f32_16x16x4f32 a[4:7], v4, v2, a[4:7]               // encoding: D3C58004 04120504
+	v_mfma_f32_16x16x4f32 a[0:3], v9, v3, a[0:3]               // encoding: D3C58000 04020709
+	v_mfma_f32_16x16x4f32 a[4:7], v5, v3, a[4:7]               // encoding: D3C58004 04120705
+	global_load_dwordx4 v[6:9], v[4:5], off offset:64          // encoding: DC5C8040 067F0004
+	global_load_dwordx4 v[2:5], v[2:3], off offset:64          // encoding: DC5C8040 027F0002
+	v_mfma_f32_16x16x4f32 a[0:3], v6, v129, a[0:3]             // encoding: D3C58000 04030306
+	v_mfma_f32_16x16x4f32 a[4:7], v2, v129, a[4:7]             // encoding: D3C58004 04130302
+	v_mfma_f32_16x16x4f32 a[0:3], v7, v130, a[0:3]             // encoding: D3C58000 04030507
+	v_mfma_f32_16x16x4f32 a[4:7], v3, v130, a[4:7]             // encoding: D3C58004 04130503
+	v_mfma_f32_16x16x4f32 a[0:3], v8, v131, a[0:3]             // encoding: D3C58000 04030708
+	v_mfma_f32_16x16x4f32 a[4:7], v4, v131, a[4:7]             // encoding: D3C58004 04130704

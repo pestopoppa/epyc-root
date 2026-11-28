@@ -4,7 +4,7 @@
       "blocked": 25,
       "handoffs": 13,
       "oldest_advance": "2026-11-07",
-      "open": 587
+      "open": 584
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -16,7 +16,7 @@
       "blocked": 2,
       "handoffs": 4,
       "oldest_advance": "2026-11-20",
-      "open": 264
+      "open": 266
     },
     "reviewer-control-plane-index.md": {
       "blocked": 8,
@@ -28,7 +28,7 @@
       "blocked": 12,
       "handoffs": 9,
       "oldest_advance": "2026-11-05",
-      "open": 499
+      "open": 498
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -101,11 +101,11 @@
     },
     "autokernel-loop.md": {
       "blocked": 0,
-      "closed": 1026,
+      "closed": 1029,
       "guarded": 0,
-      "last_advanced": "2026-11-27",
+      "last_advanced": "2026-11-28",
       "needs_owner": 2,
-      "open": 138,
+      "open": 136,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -114,11 +114,11 @@
       },
       "row_id": "INF-06",
       "state": "active",
-      "total": 1164,
+      "total": 1165,
       "tracks": [
         {
           "blocked": 0,
-          "closed": 473,
+          "closed": 475,
           "gates": [
             "INF-48#rocm-verify-profile-backend",
             "EVL-47",
@@ -129,14 +129,14 @@
           "line": 31,
           "markers": 1,
           "name": "autokernel-research-loop",
-          "open": 65
+          "open": 63
         },
         {
           "blocked": 0,
           "closed": 5,
           "gates": [],
           "guarded": 0,
-          "line": 5597,
+          "line": 5601,
           "markers": 1,
           "name": "agent-collab-rnd-harness",
           "open": 1
@@ -146,7 +146,7 @@
           "closed": 20,
           "gates": [],
           "guarded": 0,
-          "line": 5682,
+          "line": 5686,
           "markers": 1,
           "name": "autokernel-restart-and-strip",
           "open": 2
@@ -161,21 +161,21 @@
             "INF-65"
           ],
           "guarded": 0,
-          "line": 5863,
+          "line": 5867,
           "markers": 1,
           "name": "autokernel-rebuild-program",
           "open": 7
         },
         {
           "blocked": 0,
-          "closed": 297,
+          "closed": 298,
           "gates": [
             "INF-06#autokernel-rebuild-program",
             "INF-65",
             "INF-70#cpu-decode-roofline-program"
           ],
           "guarded": 0,
-          "line": 7748,
+          "line": 7752,
           "markers": 1,
           "name": "autokernel-unified-surface-program",
           "open": 29
@@ -187,7 +187,7 @@
             "INF-06#autokernel-unified-surface-program"
           ],
           "guarded": 0,
-          "line": 11094,
+          "line": 11104,
           "markers": 1,
           "name": "autokernel-concurrent-target-coordination",
           "open": 12
@@ -211,7 +211,7 @@
             "UFH-01#harness-selection-and-integration"
           ],
           "guarded": 0,
-          "line": 11341,
+          "line": 11351,
           "markers": 1,
           "name": "autokernel-orchestrator-actor-backend",
           "open": 14
@@ -223,7 +223,7 @@
             "INF-06"
           ],
           "guarded": 0,
-          "line": 11961,
+          "line": 11971,
           "markers": 1,
           "name": "autokernel-roofline-surface-loop",
           "open": 8
@@ -232,7 +232,7 @@
     },
     "autopilot-program.md": {
       "blocked": 1,
-      "closed": 310,
+      "closed": 311,
       "guarded": 0,
       "last_advanced": "2026-11-28",
       "open": 87,
@@ -244,7 +244,7 @@
       },
       "row_id": "RTG-02",
       "state": "active",
-      "total": 398,
+      "total": 399,
       "tracks": [
         {
           "blocked": 0,
@@ -434,7 +434,7 @@
         },
         {
           "blocked": 0,
-          "closed": 5,
+          "closed": 6,
           "gates": [],
           "guarded": 0,
           "line": 5234,
@@ -447,7 +447,7 @@
           "closed": 0,
           "gates": [],
           "guarded": 0,
-          "line": 5276,
+          "line": 5283,
           "markers": 1,
           "name": "local-model-canary-followthrough",
           "open": 1
@@ -1098,7 +1098,7 @@
       "closed": 277,
       "frozen": 14,
       "guarded": 0,
-      "last_advanced": "2026-11-28",
+      "last_advanced": "2026-11-24",
       "needs_owner": 8,
       "open": 106,
       "owner_index": "user-facing-harness-index.md",
@@ -1230,9 +1230,10 @@
     },
     "kernel-champion-and-promotion.md": {
       "blocked": 0,
-      "closed": 279,
+      "closed": 281,
+      "frozen": 3,
       "guarded": 0,
-      "last_advanced": "2026-11-26",
+      "last_advanced": "2026-11-28",
       "open": 27,
       "owner_index": "inference-research-index.md",
       "prune": {
@@ -1242,11 +1243,22 @@
       },
       "row_id": "INF-65",
       "state": "active",
-      "total": 306,
+      "total": 311,
       "tracks": [
         {
           "blocked": 0,
-          "closed": 234,
+          "closed": 1,
+          "frozen": 3,
+          "gates": null,
+          "guarded": 0,
+          "line": 0,
+          "markers": 0,
+          "name": "(untracked)",
+          "open": 0
+        },
+        {
+          "blocked": 0,
+          "closed": 235,
           "gates": [
             "INF-06#autokernel-research-loop",
             "INF-50#dflash2-block-drafter-experimental-build",
@@ -1264,7 +1276,7 @@
           "closed": 8,
           "gates": [],
           "guarded": 0,
-          "line": 2003,
+          "line": 2011,
           "markers": 1,
           "name": "fable5-window2-findings-03-portfolio-and-master-queue",
           "open": 0
@@ -1274,7 +1286,7 @@
           "closed": 12,
           "gates": [],
           "guarded": 0,
-          "line": 2131,
+          "line": 2139,
           "markers": 1,
           "name": "cpu-fused-decoder-blocks",
           "open": 1
@@ -1284,7 +1296,7 @@
           "closed": 11,
           "gates": [],
           "guarded": 0,
-          "line": 2464,
+          "line": 2472,
           "markers": 1,
           "name": "laguna-s21-cpu-port",
           "open": 0
@@ -1294,7 +1306,7 @@
           "closed": 7,
           "gates": [],
           "guarded": 0,
-          "line": 2565,
+          "line": 2573,
           "markers": 1,
           "name": "moe-spec-cpu-spec-dec-integration",
           "open": 0
@@ -1304,7 +1316,7 @@
           "closed": 7,
           "gates": [],
           "guarded": 0,
-          "line": 3119,
+          "line": 3127,
           "markers": 1,
           "name": "v9-kernel-per-request-speculative-params",
           "open": 0
@@ -1314,7 +1326,7 @@
           "closed": 0,
           "gates": null,
           "guarded": 0,
-          "line": 3257,
+          "line": 3265,
           "markers": 0,
           "name": "autokernel-all-devices-all-dimensions",
           "open": 0
@@ -1324,7 +1336,7 @@
           "closed": 0,
           "gates": null,
           "guarded": 0,
-          "line": 3264,
+          "line": 3272,
           "markers": 0,
           "name": "autokernel-cross-workload-keep-gate",
           "open": 0
@@ -1422,10 +1434,10 @@
     },
     "kv-cache-program.md": {
       "blocked": 6,
-      "closed": 448,
+      "closed": 450,
       "guarded": 0,
       "last_advanced": "2026-11-26",
-      "open": 84,
+      "open": 83,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1434,11 +1446,11 @@
       },
       "row_id": "RTG-58",
       "state": "active",
-      "total": 538,
+      "total": 539,
       "tracks": [
         {
           "blocked": 5,
-          "closed": 284,
+          "closed": 285,
           "gates": [
             "RTG-58#kv-unified-stack-rollout",
             "EVL-14",
@@ -1455,23 +1467,23 @@
           "closed": 24,
           "gates": [],
           "guarded": 0,
-          "line": 1963,
+          "line": 1972,
           "markers": 1,
           "name": "heterogeneous-slot-fabric-residency",
           "open": 7
         },
         {
           "blocked": 0,
-          "closed": 140,
+          "closed": 141,
           "gates": [
             "RTG-36",
             "INF-79"
           ],
           "guarded": 0,
-          "line": 2403,
+          "line": 2412,
           "markers": 1,
           "name": "kv-unified-stack-rollout",
-          "open": 34
+          "open": 33
         }
       ]
     },
@@ -2053,10 +2065,10 @@
     },
     "quantization-and-low-bit.md": {
       "blocked": 1,
-      "closed": 71,
+      "closed": 72,
       "guarded": 0,
       "last_advanced": "2026-11-26",
-      "open": 41,
+      "open": 40,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2079,20 +2091,20 @@
         },
         {
           "blocked": 0,
-          "closed": 30,
+          "closed": 31,
           "gates": [],
           "guarded": 0,
           "line": 242,
           "markers": 1,
           "name": "iqk-iquant-enablement",
-          "open": 20
+          "open": 19
         },
         {
           "blocked": 1,
           "closed": 20,
           "gates": [],
           "guarded": 0,
-          "line": 775,
+          "line": 777,
           "markers": 1,
           "name": "tq3-quantization-evaluation",
           "open": 4
@@ -2629,12 +2641,12 @@
     },
     "vidya-belief-substrate-program.md": {
       "blocked": 0,
-      "closed": 486,
+      "closed": 487,
       "frozen": 3,
       "guarded": 0,
       "last_advanced": "2026-11-25",
       "needs_owner": 8,
-      "open": 137,
+      "open": 139,
       "owner_index": "research-evaluation-index.md",
       "proposals_pending": 8,
       "prune": {
@@ -2644,7 +2656,7 @@
       },
       "row_id": "EVL-47",
       "state": "active",
-      "total": 626
+      "total": 629
     },
     "workspace-58-champion-calibration.md": {
       "blocked": 0,
@@ -2771,7 +2783,7 @@
       "id": "INF-65",
       "index": "inference-research-index.md",
       "line": 16,
-      "next_action": "C19 27B ASan diagnostic for the test-dtree-device-accept heap corruption; then assemble C20 (Q0_RM4, GDNPROJ_FUSE, SPEC-DISTS-TRUNC)",
+      "next_action": "After the authorized host reset, run the C22 N10-only fidelity and prefill gate, then the signed experimental model/device checks",
       "track": "autokernel aggregate candidate (champion)"
     },
     "INF-70": {
@@ -2877,7 +2889,7 @@
       "id": "RTG-02",
       "index": "routing-and-optimization-index.md",
       "line": 13,
-      "next_action": "Run AP-POSTREBOOT-LH-RIGOR (R1-R5 accept for the Life-Harness run); smoke after reboot; hold-lift review last",
+      "next_action": "After the authorized host reset and N10 GPU handoff, run AP-W66-PRESERVE-QUALITY on the two frozen natural-work cases",
       "track": "autopilot continuous optimization"
     },
     "RTG-08": {

@@ -407,6 +407,25 @@ def touched_brief_findings(repo, added):
     for rel in sorted(added):
         if not rel.startswith(BRIEF_DIR) or not os.path.exists(os.path.join(str(repo), rel)): continue
         res = _brief_mod().compile_brief(os.path.basename(rel)[:-3], repo)
+        # Compilation is intentionally open-only. A completed box still owns its
+        # historical sidecar; require a unique matching identity before exempting it.
+        if res['state'] == 'orphaned' and res.get('box') is None:
+            BM = _brief_mod()
+            BI, _, lint = BM._handoff_libs()
+            doc = BM.parse_text(open(os.path.join(str(repo), rel), encoding='utf-8').read())
+            hits = []
+            for directory in BM.BOX_DIRS:
+                for path in (BM.Path(repo) / directory).glob('*.md'):
+                    contents = path.read_text(encoding='utf-8').splitlines()
+                    fenced = lint.fenced_lines(contents)
+                    for i, line in enumerate(contents):
+                        if i in fenced or lint.head_id(line) != doc['id']:
+                            continue
+                        match = lint.CHECKBOX.match(line)
+                        hits.append((bool(match and match.group(2) in 'xX'), BI.text_sha(line)))
+            if (doc.get('id') == os.path.basename(rel)[:-3]
+                    and hits == [(True, BM.sha_norm(doc.get('box_text_sha')))]):
+                continue
         rule = {'orphaned': 'k-mismatch', 'stale': 'k-stale'}.get(res['state'])
         if rule: out.append((rel, 1, [rule], {'inputs_missing': res['stale_list'], 'fails': res['stale_list']}))
         elif res['state'] != 'none':

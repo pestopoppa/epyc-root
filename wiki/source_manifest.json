@@ -4,34 +4,36 @@
     "handoff-active": 31,
     "handoff-blocked": 1,
     "handoff-completed": 382,
-    "progress": 1527,
+    "progress": 1530,
     "research": 634
   },
   "kind": "project-wiki-source-manifest",
   "last_compile": "2026-11-23T10:09:00Z",
   "last_touch": {
     "advanced": {
-      "added": 28,
-      "changed": 0,
+      "added": 3,
+      "changed": 7,
       "removed": 0
     },
-    "at": "2026-11-28T20:00:52Z",
+    "at": "2026-11-28T21:19:51Z",
     "scope_paths": [
-      "docs/reports/autopilot-w66-pair.md",
-      "docs/reports/autopilot-w66-prefill-budget.md",
-      "docs/reports/v11-performance-closeout.md",
-      "progress/2026-11/2026-11-27-codex-w66-pair.md",
-      "progress/2026-11/2026-11-28-codex-w66-budget.md",
-      "progress/2026-11/2026-11-28-v11-performance.md",
-      "research/deep-dives/intake-digests/2026-11-28-ids-3033-3051.md",
-      "research/deep-dives/intake-nov28-gdn-serving"
+      "handoffs/active/autokernel-loop.md",
+      "handoffs/active/autopilot-program.md",
+      "handoffs/active/kernel-champion-and-promotion.md",
+      "handoffs/active/kv-cache-program.md",
+      "handoffs/active/quantization-and-low-bit.md",
+      "handoffs/active/vidya-belief-substrate-program.md",
+      "progress/2026-11/2026-11-28-codex-ni-main.md",
+      "progress/2026-11/2026-11-28-codex-v11-exit.md",
+      "progress/2026-11/2026-11-28-handoff-c22-discovery-verdict-closeout-20261128.md",
+      "progress/2026-11/2026-11-28.md"
     ],
     "scope_types": []
   },
   "mode": "touch:scoped",
-  "scan_time": "2026-11-28T20:00:52Z",
+  "scan_time": "2026-11-28T21:19:51Z",
   "schema_version": 1,
-  "source_set_hash": "e6e0e132e932914839ea8f480cbe94b83985e029d3fde4abd9006dc1f2f1fcde",
+  "source_set_hash": "9ea1e7671a25c037a3caa77f02195b9f79e9cf0720ba1e2690199090f96cff30",
   "sources": [
     {
       "content_hash": "759a5b77353ec899937277e53f857f60e1b9d687be3fc40a9b107cc9af003233",
@@ -50,18 +52,18 @@
       "type": "handoff-active"
     },
     {
-      "content_hash": "e3ae303ce5b776bb2f2f22f123e48f9828c5c60f29e714138b39aa03af501d8e",
-      "modified": "2026-11-25T12:48:46Z",
+      "content_hash": "de467a08a8bd6a3535a5bea7b5c0907c2d24b3172cfdca1752506308b4a03f01",
+      "modified": "2026-11-28T21:16:24Z",
       "path": "handoffs/active/autokernel-loop.md",
-      "size": 1667628,
+      "size": 1692272,
       "title": "AutoKernel \u2014 Autonomous System-Wide Kernel Research Loop",
       "type": "handoff-active"
     },
     {
-      "content_hash": "36b362f94c65e0e732ed352f654338178d40790d662a12284ad1070c2ed4ddfd",
-      "modified": "2026-11-25T12:48:46Z",
+      "content_hash": "4c582b781e8ac1571b0a83b14671749eb5eacad7f29b0286c3ee49be42936716",
+      "modified": "2026-11-28T21:14:09Z",
       "path": "handoffs/active/autopilot-program.md",
-      "size": 865045,
+      "size": 875185,
       "title": "AutoPilot: Continuous Recursive Optimization",
       "type": "handoff-active"
     },
@@ -138,10 +140,10 @@
       "type": "handoff-active"
     },
     {
-      "content_hash": "a435ee53bff4aa446f806c6a15d37624379bb7493ca74addb07b39e726d4f3d6",
-      "modified": "2026-11-25T12:48:46Z",
+      "content_hash": "461ee252541a33fd896c447d4888244eac269f7458ac86370371db4427a6345c",
+      "modified": "2026-11-28T21:16:24Z",
       "path": "handoffs/active/kernel-champion-and-promotion.md",
-      "size": 866005,
+      "size": 877697,
       "title": "AutoKernel \u2014 the standing aggregate candidate (champion)",
       "type": "handoff-active"
     },
@@ -154,10 +156,10 @@
       "type": "handoff-active"
     },
     {
-      "content_hash": "fac7bc823c705df88aa289445edfa0d21564395e10980daa668cc0fcbfa84f98",
-      "modified": "2026-11-25T12:48:46Z",
+      "content_hash": "dfb3c7036a548a0d6746080545204d51a5ff3c6de8b37df5a716faaa3286a433",
+      "modified": "2026-11-28T21:14:09Z",
       "path": "handoffs/active/kv-cache-program.md",
-      "size": 1100276,
+      "size": 1112126,
       "title": "KV prefix fork and paged attention: cross-slot prefix sharing, cache-aware dispatch, per-sequence KV views",
       "type": "handoff-active"
     },
@@ -194,10 +196,10 @@
       "type": "handoff-active"
     },
     {
-      "content_hash": "5a0699695fc7d62d4d0cffe2664ce1fbb4d93de2de1470abf1126d0f1d472970",
-      "modified": "2026-11-25T12:48:46Z",
+      "content_hash": "87d6db84db831ba6bf6b5f5eecc7823f3301028a8040870ad2385095b3c771c7",
+      "modified": "2026-11-28T21:13:16Z",
       "path": "handoffs/active/quantization-and-low-bit.md",
-      "size": 217601,
+      "size": 221341,
       "title": "EXL3 CPU and MI210 Implementation",
       "type": "handoff-active"
     },
@@ -266,10 +268,10 @@
       "type": "handoff-active"
     },
     {
-      "content_hash": "84469dad637547cafbf2fac94b62936a5ac6e91a585b4086b746662e7116bfd1",
-      "modified": "2026-11-25T12:48:46Z",
+      "content_hash": "4602a8f7b0d2420000a266063aeead92104cbaf955ba97fe7e8d0e1dde6c3f92",
+      "modified": "2026-11-28T21:19:29Z",
       "path": "handoffs/active/vidya-belief-substrate-program.md",
-      "size": 1311150,
+      "size": 1322050,
       "title": "Vidya Belief-Substrate Program",
       "type": "handoff-active"
     },
@@ -20466,11 +20468,35 @@
       "type": "progress"
     },
     {
+      "content_hash": "1f17c2783ce3c074972703f4600487ded86bc7180c63765c56df877aa270002e",
+      "modified": "2026-11-28T21:19:51Z",
+      "path": "progress/2026-11/2026-11-28-codex-ni-main.md",
+      "size": 2123,
+      "title": "November 28 \u2014 codex-ni-main full wrap",
+      "type": "progress"
+    },
+    {
+      "content_hash": "8c1c29ef5a02e63d3296cb05fc0535d22319ec98f608c119c446b5670898ac0b",
+      "modified": "2026-11-28T16:38:56Z",
+      "path": "progress/2026-11/2026-11-28-codex-v11-exit.md",
+      "size": 6132,
+      "title": "v11 N10 and prefix-quality qualification",
+      "type": "progress"
+    },
+    {
       "content_hash": "cb824eac88e9e6708f1508080fa6c7d70ce4cb41454dfe207e7a3648a5366e55",
       "modified": "2026-11-28T19:58:36Z",
       "path": "progress/2026-11/2026-11-28-codex-w66-budget.md",
       "size": 1743,
       "title": "C22 decode-aware prefill budget",
+      "type": "progress"
+    },
+    {
+      "content_hash": "d00624ac34372cd9aa78e8a6ba54092e13c54e226c2b93de2890ef5745695252",
+      "modified": "2026-11-28T21:11:34Z",
+      "path": "progress/2026-11/2026-11-28-handoff-c22-discovery-verdict-closeout-20261128.md",
+      "size": 450,
+      "title": "2026-11-28 \u2014 handoff c22-discovery-verdict-closeout-20261128",
       "type": "progress"
     },
     {
@@ -20482,10 +20508,10 @@
       "type": "progress"
     },
     {
-      "content_hash": "9f83a98abf9b25a1864582a7391c060b8106802152a0160526a603f61beb22ef",
-      "modified": "2026-11-28T16:19:37Z",
+      "content_hash": "3510a5c7d679bc3a26ccd5ae62c8d60f01bc0f68dda37a058a979465482de448",
+      "modified": "2026-11-28T20:48:04Z",
       "path": "progress/2026-11/2026-11-28.md",
-      "size": 4277,
+      "size": 9373,
       "title": "2026-11-28",
       "type": "progress"
     },
@@ -25514,7 +25540,7 @@
       "type": "docs"
     }
   ],
-  "total_new": 3185,
+  "total_new": 3188,
   "writer_evidence_policy": {
     "applies_to": "generated-wiki-article-writes",
     "minimum_confidence": "verified",

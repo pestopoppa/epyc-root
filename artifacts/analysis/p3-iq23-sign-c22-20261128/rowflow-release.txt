@@ -1,0 +1,4 @@
+regions=q1 start=2026-11-28T20:10Z end=2026-11-28T20:36Z holds=q1 cpus=24-47,120-135
+GRANT-RELEASED build-codex-p3-iq23-sign-c22-20261128T201114Z-bb3c48: ended by owner codex-p3-iq23-sign-c22 reason=P3_arithmetic,_retained-trace_census_and_independent_replay_complete; q1 free next tick
+RELEASED build-codex-p3-iq23-sign-c22-20261128T201114Z-bb3c48
+Active grant marker removed at 2026-11-28T20:27:18Z

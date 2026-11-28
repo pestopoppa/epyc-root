@@ -1,0 +1,7 @@
+{
+ "verdict": "FAIL",
+ "rc": 3,
+ "reason": "TypeError: unsupported format string passed to NoneType.__format__",
+ "ok": false,
+ "utc": "2026-11-25T11:29:57Z"
+}

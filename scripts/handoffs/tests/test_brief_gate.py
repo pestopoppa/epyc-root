@@ -40,7 +40,8 @@ def _add(repo, bid="BR-1", brief=True, extra=()):
     argv = ["add", "--file", str(repo / "handoffs/active/fx.md"), "--track", "T", "--id", bid,
             "--class", "non-inference", "--text", f"fix the parser {bid}", "--done-when", "`python3 scripts/x.py`"]
     if brief:
-        argv += ["--brief", "--where", "epyc-root:scripts/x.py::parse", "--approach", "make it strict", *extra]
+        argv += ["--brief", "--where", "epyc-root:scripts/x.py::parse", "--approach",
+                 "Reject malformed parser input and preserve valid input unchanged.", *extra]
     monkey_root = HB.REPO_ROOT
     try:
         HB.REPO_ROOT = repo                    # all_ids() scans the fixture
@@ -76,6 +77,29 @@ def test_mismatched_brief_fails(repo):
     lines, n = TL.diff_gate(repo, None, "default")
     assert n == 1 and any("ERROR" in l and "k-mismatch" in l for l in lines), lines
     assert TL.diff_gate(repo, None, "warn")[1] == 0
+
+
+@pytest.mark.parametrize("mismatch", [False, True])
+def test_completed_box_sidecar_retains_identity_validation(repo, mismatch):
+    assert _add(repo) == 0
+    p = repo / "handoffs/active/fx.md"
+    p.write_text(p.read_text().replace("- [ ] **BR-1**", "- [x] **BR-1**"))
+    sidecar = repo / "handoffs/active/briefs/BR-1.md"
+    if mismatch:
+        sidecar.write_text(sidecar.read_text().replace(
+            B.parse_text(sidecar.read_text())["box_text_sha"], "deadbeefdeadbeef"))
+    _git(repo, "add", ".")
+    lines, n = TL.diff_gate(repo, None, "default")
+    assert n == int(mismatch), lines
+    assert B.find_box(repo, "BR-1") is None  # no reopening for authoring
+
+
+def test_deleted_box_sidecar_remains_orphaned(repo):
+    assert _add(repo) == 0
+    (repo / "handoffs/active/fx.md").write_text(HANDOFF)
+    _git(repo, "add", ".")
+    lines, n = TL.diff_gate(repo, None, "default")
+    assert n == 1 and any("k-mismatch" in line for line in lines), lines
 
 
 def test_box_field_edit_with_orphaned_brief_fails(repo):
