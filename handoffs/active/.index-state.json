@@ -447,7 +447,7 @@
           "closed": 1,
           "gates": [],
           "guarded": 0,
-          "line": 5283,
+          "line": 5285,
           "markers": 1,
           "name": "local-model-canary-followthrough",
           "open": 0
@@ -1230,7 +1230,7 @@
     },
     "kernel-champion-and-promotion.md": {
       "blocked": 0,
-      "closed": 281,
+      "closed": 282,
       "frozen": 3,
       "guarded": 0,
       "last_advanced": "2026-11-28",
@@ -1243,11 +1243,11 @@
       },
       "row_id": "INF-65",
       "state": "active",
-      "total": 311,
+      "total": 312,
       "tracks": [
         {
           "blocked": 0,
-          "closed": 235,
+          "closed": 236,
           "gates": [
             "INF-06#autokernel-research-loop",
             "INF-50#dflash2-block-drafter-experimental-build",
@@ -1265,7 +1265,7 @@
           "closed": 8,
           "gates": [],
           "guarded": 0,
-          "line": 2011,
+          "line": 2018,
           "markers": 1,
           "name": "fable5-window2-findings-03-portfolio-and-master-queue",
           "open": 0
@@ -1275,7 +1275,7 @@
           "closed": 12,
           "gates": [],
           "guarded": 0,
-          "line": 2139,
+          "line": 2146,
           "markers": 1,
           "name": "cpu-fused-decoder-blocks",
           "open": 1
@@ -1285,7 +1285,7 @@
           "closed": 11,
           "gates": [],
           "guarded": 0,
-          "line": 2472,
+          "line": 2479,
           "markers": 1,
           "name": "laguna-s21-cpu-port",
           "open": 0
@@ -1295,7 +1295,7 @@
           "closed": 7,
           "gates": [],
           "guarded": 0,
-          "line": 2573,
+          "line": 2580,
           "markers": 1,
           "name": "moe-spec-cpu-spec-dec-integration",
           "open": 0
@@ -1305,7 +1305,7 @@
           "closed": 7,
           "gates": [],
           "guarded": 0,
-          "line": 3127,
+          "line": 3134,
           "markers": 1,
           "name": "v9-kernel-per-request-speculative-params",
           "open": 0
@@ -1315,7 +1315,7 @@
           "closed": 0,
           "gates": null,
           "guarded": 0,
-          "line": 3265,
+          "line": 3272,
           "markers": 0,
           "name": "autokernel-all-devices-all-dimensions",
           "open": 0
@@ -1325,7 +1325,7 @@
           "closed": 0,
           "gates": null,
           "guarded": 0,
-          "line": 3272,
+          "line": 3279,
           "markers": 0,
           "name": "autokernel-cross-workload-keep-gate",
           "open": 0
@@ -1336,7 +1336,7 @@
           "frozen": 3,
           "gates": null,
           "guarded": 0,
-          "line": 3284,
+          "line": 3291,
           "markers": 0,
           "name": "c22-signed-experimental-checks",
           "open": 0
@@ -2783,7 +2783,7 @@
       "id": "INF-65",
       "index": "inference-research-index.md",
       "line": 16,
-      "next_action": "After the authorized host reset, run the C22 N10-only fidelity and prefill gate, then the signed experimental model/device checks",
+      "next_action": "Run frozen C22/N10 fidelity on the operator-directed current boot; time Q38FN prefill only on clearance.",
       "track": "autokernel aggregate candidate (champion)"
     },
     "INF-70": {
@@ -2889,7 +2889,7 @@
       "id": "RTG-02",
       "index": "routing-and-optimization-index.md",
       "line": 13,
-      "next_action": "After the authorized host reset and N10 GPU handoff, run AP-W66-PRESERVE-QUALITY on the two frozen natural-work cases",
+      "next_action": "Run the frozen A3B natural-completion pairs after N10 releases MI210, then grade outputs independently.",
       "track": "autopilot continuous optimization"
     },
     "RTG-08": {
