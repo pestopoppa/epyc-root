@@ -177,6 +177,19 @@ class TestReportModel(unittest.TestCase):
         self.assertIn("## Accumulated operator-bundle rows", md)
         self.assertIn("### B1 — B1 title", md)
 
+    def test_render_markdown_keeps_dynamic_values_in_one_table_row(self):
+        task_id = r"task\|id"
+        priority = "P1\r\nsoon"
+        manifest = {"entries": [entry(task_id, 0, priority=priority, driver=r"driver|a\b")]}
+        report = bsr.build_report(manifest, [])
+
+        self.assertIn(
+            r"| task\\\|id | 0 | P1 soon | driver\|a\\b | UNSTARTED |",
+            bsr.render_markdown(report).splitlines(),
+        )
+        self.assertEqual(report["eligible"][0]["task_id"], task_id)
+        self.assertEqual(report["eligible"][0]["priority"], priority)
+
     def test_load_report_separates_operator_eligible_from_runnable(self):
         manifest = {
             "entries": [
