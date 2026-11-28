@@ -714,21 +714,21 @@
       "weight": 6
     }
   ],
-  "generated_at": "2026-11-28T16:26:08Z",
+  "generated_at": "2026-11-28T19:56:09Z",
   "nodes": [
     {
       "age_days": 2,
       "blocked": 2,
       "blocked_by": [],
       "closed": 134,
-      "dispatchable": 45,
+      "dispatchable": 46,
       "domain": "research-evaluation",
       "guarded": 0,
       "handoff": "model-evaluation-queue.md",
       "id": "EVL-02",
       "last_advanced": "2026-11-26",
       "next_action": "Rank the queue by lane fit; next: AMSB-C390-1 Coder390 vs 27B same-harness A/B, then the EffiBench-X adoption decision",
-      "open": 47,
+      "open": 48,
       "priority": 0.8208,
       "priority_basis": {
         "basis": "T6 inference-ready best open item (I): AMS-TCAP-1 \u2014 A/B a thinking-on effort mode for architect_general with ThinkingCap-Qwen3.8-",
@@ -748,18 +748,18 @@
       "tracks": [
         {
           "blocked_by": [],
-          "dispatchable": 26,
+          "dispatchable": 27,
           "gates": [],
           "line": 17,
           "name": "model-evaluation-queue",
-          "open": 27,
+          "open": 28,
           "readiness": "ready"
         },
         {
           "blocked_by": [],
           "dispatchable": 0,
           "gates": [],
-          "line": 1042,
+          "line": 1046,
           "name": "angelslim-techniques-evaluation",
           "open": 0,
           "readiness": "no_open"
@@ -768,7 +768,7 @@
           "blocked_by": [],
           "dispatchable": 4,
           "gates": [],
-          "line": 1067,
+          "line": 1071,
           "name": "delta-mem-reproduction",
           "open": 4,
           "readiness": "ready"
@@ -777,7 +777,7 @@
           "blocked_by": [],
           "dispatchable": 2,
           "gates": [],
-          "line": 1093,
+          "line": 1097,
           "name": "ernie-image-turbo-evaluation",
           "open": 2,
           "readiness": "ready"
@@ -786,7 +786,7 @@
           "blocked_by": [],
           "dispatchable": 0,
           "gates": [],
-          "line": 1192,
+          "line": 1196,
           "name": "gpu-cot-scaffold-sidecar",
           "open": 0,
           "readiness": "no_open"
@@ -795,7 +795,7 @@
           "blocked_by": [],
           "dispatchable": 0,
           "gates": [],
-          "line": 1218,
+          "line": 1222,
           "name": "lightning-attention-port",
           "open": 0,
           "readiness": "no_open"
@@ -804,7 +804,7 @@
           "blocked_by": [],
           "dispatchable": 1,
           "gates": [],
-          "line": 1289,
+          "line": 1293,
           "name": "minddr-deep-research-mode",
           "open": 2,
           "readiness": "ready"
@@ -813,7 +813,7 @@
           "blocked_by": [],
           "dispatchable": 1,
           "gates": [],
-          "line": 1353,
+          "line": 1357,
           "name": "minimax-h3-video-generation-evaluation",
           "open": 1,
           "readiness": "ready"
@@ -822,7 +822,7 @@
           "blocked_by": [],
           "dispatchable": 1,
           "gates": [],
-          "line": 1376,
+          "line": 1380,
           "name": "qwen-mtp-llamacpp-port",
           "open": 1,
           "readiness": "ready"
@@ -831,7 +831,7 @@
           "blocked_by": [],
           "dispatchable": 1,
           "gates": [],
-          "line": 1393,
+          "line": 1397,
           "name": "strand-rust-coder-rustevo2-verification",
           "open": 1,
           "readiness": "ready"
@@ -840,7 +840,7 @@
           "blocked_by": [],
           "dispatchable": 0,
           "gates": [],
-          "line": 1406,
+          "line": 1410,
           "name": "summary-token-attention-readiness",
           "open": 0,
           "readiness": "no_open"
@@ -849,7 +849,7 @@
           "blocked_by": [],
           "dispatchable": 0,
           "gates": [],
-          "line": 1420,
+          "line": 1424,
           "name": "tidar-one-pass-variant-b",
           "open": 0,
           "readiness": "no_open"
@@ -858,7 +858,7 @@
           "blocked_by": [],
           "dispatchable": 2,
           "gates": [],
-          "line": 1432,
+          "line": 1436,
           "name": "meq-carve-gpu-serving-tie-in-program",
           "open": 2,
           "readiness": "ready"
@@ -867,7 +867,7 @@
           "blocked_by": [],
           "dispatchable": 0,
           "gates": [],
-          "line": 1443,
+          "line": 1447,
           "name": "meq-carve-gpu-acceleration-path",
           "open": 0,
           "readiness": "no_open"
@@ -876,7 +876,7 @@
           "blocked_by": [],
           "dispatchable": 0,
           "gates": [],
-          "line": 1452,
+          "line": 1456,
           "name": "meq-carve-eval-tower-verification",
           "open": 0,
           "readiness": "no_open"
@@ -885,7 +885,7 @@
           "blocked_by": [],
           "dispatchable": 0,
           "gates": [],
-          "line": 1460,
+          "line": 1464,
           "name": "meq-carve-multiscreen-attention-evaluation",
           "open": 0,
           "readiness": "no_open"
@@ -894,7 +894,7 @@
           "blocked_by": [],
           "dispatchable": 0,
           "gates": [],
-          "line": 1467,
+          "line": 1471,
           "name": "meq-carve-speculative-decoding-mtp-refresh",
           "open": 0,
           "readiness": "no_open"
@@ -907,7 +907,7 @@
           "gates": [
             "INF-77"
           ],
-          "line": 1475,
+          "line": 1479,
           "name": "meq-carve-glm52-reviewer-capability-gates",
           "open": 1,
           "readiness": "blocked"
@@ -916,7 +916,7 @@
           "blocked_by": [],
           "dispatchable": 1,
           "gates": [],
-          "line": 1489,
+          "line": 1493,
           "name": "meq-carve-typed-decision-plane",
           "open": 1,
           "readiness": "ready"
@@ -929,7 +929,7 @@
           "gates": [
             "UFH-01#agentic-serving-harness-fixes"
           ],
-          "line": 1496,
+          "line": 1500,
           "name": "meq-carve-routing-intelligence",
           "open": 0,
           "readiness": "no_open"
@@ -938,7 +938,7 @@
           "blocked_by": [],
           "dispatchable": 0,
           "gates": [],
-          "line": 1506,
+          "line": 1510,
           "name": "meq-carve-memento-block-reasoning-compression",
           "open": 0,
           "readiness": "no_open"
@@ -947,7 +947,7 @@
           "blocked_by": [],
           "dispatchable": 0,
           "gates": [],
-          "line": 1520,
+          "line": 1524,
           "name": "meq-carve-frontier-f3-data-flywheel",
           "open": 0,
           "readiness": "no_open"
@@ -956,7 +956,7 @@
           "blocked_by": [],
           "dispatchable": 0,
           "gates": [],
-          "line": 1528,
+          "line": 1532,
           "name": "meq-carve-tq3-quantization-evaluation",
           "open": 0,
           "readiness": "no_open"
@@ -965,7 +965,7 @@
           "blocked_by": [],
           "dispatchable": 0,
           "gates": [],
-          "line": 1535,
+          "line": 1539,
           "name": "meq-carve-multimodal-pipeline",
           "open": 0,
           "readiness": "no_open"
@@ -974,7 +974,7 @@
           "blocked_by": [],
           "dispatchable": 0,
           "gates": [],
-          "line": 1542,
+          "line": 1546,
           "name": "meq-carve-opendataloader-pipeline-integration",
           "open": 0,
           "readiness": "no_open"
@@ -983,7 +983,7 @@
           "blocked_by": [],
           "dispatchable": 0,
           "gates": [],
-          "line": 1549,
+          "line": 1553,
           "name": "meq-carve-document-parser-table-bench",
           "open": 0,
           "readiness": "no_open"
@@ -992,7 +992,7 @@
           "blocked_by": [],
           "dispatchable": 1,
           "gates": [],
-          "line": 1556,
+          "line": 1560,
           "name": "meq-carve-fable5-window2-findings-05c-mi210-lever-category-matrix",
           "open": 1,
           "readiness": "ready"
@@ -1020,7 +1020,7 @@
             "RTG-34#dashboard-architecture-restructure",
             "RTG-34#handoff-index-and-backlog-graph"
           ],
-          "line": 1573,
+          "line": 1577,
           "name": "meq-carve-reboot-gated-inventory-and-staging",
           "open": 1,
           "readiness": "blocked"
@@ -1029,7 +1029,7 @@
           "blocked_by": [],
           "dispatchable": 1,
           "gates": [],
-          "line": 1584,
+          "line": 1588,
           "name": "meq-carve-repl-turn-efficiency",
           "open": 1,
           "readiness": "ready"
@@ -1038,7 +1038,7 @@
           "blocked_by": [],
           "dispatchable": 0,
           "gates": [],
-          "line": 1591,
+          "line": 1595,
           "name": "gpu-candidates-surface-qwen38-update",
           "open": 0,
           "readiness": "no_open"
@@ -1051,7 +1051,7 @@
           "gates": [
             "EVL-08"
           ],
-          "line": 1747,
+          "line": 1751,
           "name": "paw-compiled-specialists",
           "open": 2,
           "readiness": "blocked"
@@ -1392,14 +1392,14 @@
       "blocked": 0,
       "blocked_by": [],
       "closed": 1026,
-      "dispatchable": 136,
+      "dispatchable": 138,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "autokernel-loop.md",
       "id": "INF-06",
       "last_advanced": "2026-11-27",
       "next_action": "AK-BW-GDN-GATE-FOLD 27B A/B (0dd6e71de); Q4X-REPLAY-VS-SNAPSHOT; SPEC-DISTS-TRUNC served A/B; fold Q0_RM4/GDNPROJ_FUSE into C20",
-      "open": 136,
+      "open": 138,
       "priority": 0.896,
       "priority_basis": {
         "basis": "T5 inference-ready best open item (I): AK-HR-2.2 \u2014 compare the next DS41/Q38FN campaign's keep yield, repeat-null and abstain rat",
@@ -1436,7 +1436,7 @@
             "INF-06#autokernel-restart-and-strip",
             "INF-48#rocm-verify-profile-backend"
           ],
-          "dispatchable": 63,
+          "dispatchable": 65,
           "gates": [
             "INF-48#rocm-verify-profile-backend",
             "EVL-47",
@@ -1445,14 +1445,14 @@
           ],
           "line": 31,
           "name": "autokernel-research-loop",
-          "open": 63,
+          "open": 65,
           "readiness": "blocked"
         },
         {
           "blocked_by": [],
           "dispatchable": 1,
           "gates": [],
-          "line": 5587,
+          "line": 5597,
           "name": "agent-collab-rnd-harness",
           "open": 1,
           "readiness": "ready"
@@ -1461,7 +1461,7 @@
           "blocked_by": [],
           "dispatchable": 2,
           "gates": [],
-          "line": 5672,
+          "line": 5682,
           "name": "autokernel-restart-and-strip",
           "open": 2,
           "readiness": "ready"
@@ -1480,7 +1480,7 @@
             "INF-06#autokernel-restart-and-strip",
             "INF-65"
           ],
-          "line": 5853,
+          "line": 5863,
           "name": "autokernel-rebuild-program",
           "open": 7,
           "readiness": "blocked"
@@ -1497,7 +1497,7 @@
             "INF-65",
             "INF-70#cpu-decode-roofline-program"
           ],
-          "line": 7738,
+          "line": 7748,
           "name": "autokernel-unified-surface-program",
           "open": 29,
           "readiness": "blocked"
@@ -1510,7 +1510,7 @@
           "gates": [
             "INF-06#autokernel-unified-surface-program"
           ],
-          "line": 11084,
+          "line": 11094,
           "name": "autokernel-concurrent-target-coordination",
           "open": 12,
           "readiness": "blocked"
@@ -1544,7 +1544,7 @@
             "RTG-09#x-mas-text-routing",
             "UFH-01#harness-selection-and-integration"
           ],
-          "line": 11331,
+          "line": 11341,
           "name": "autokernel-orchestrator-actor-backend",
           "open": 14,
           "readiness": "blocked"
@@ -1557,7 +1557,7 @@
           "gates": [
             "INF-06"
           ],
-          "line": 11951,
+          "line": 11961,
           "name": "autokernel-roofline-surface-loop",
           "open": 8,
           "readiness": "blocked"
@@ -1951,14 +1951,14 @@
       "blocked": 0,
       "blocked_by": [],
       "closed": 279,
-      "dispatchable": 26,
+      "dispatchable": 27,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "kernel-champion-and-promotion.md",
       "id": "INF-65",
       "last_advanced": "2026-11-26",
       "next_action": "C19 27B ASan diagnostic for the test-dtree-device-accept heap corruption; then assemble C20 (Q0_RM4, GDNPROJ_FUSE, SPEC-DISTS-TRUNC)",
-      "open": 26,
+      "open": 27,
       "priority": 0.9075,
       "priority_basis": {
         "basis": "T5 inference-ready best open item (I): CH-26b - re-measure the DS41-1017 noise floor on 49550eda5 before any DS41 judgement: `gat",
@@ -1992,7 +1992,7 @@
             "INF-06#autokernel-restart-and-strip",
             "INF-50#dflash2-block-drafter-experimental-build"
           ],
-          "dispatchable": 25,
+          "dispatchable": 26,
           "gates": [
             "INF-06#autokernel-research-loop",
             "INF-50#dflash2-block-drafter-experimental-build",
@@ -2001,14 +2001,14 @@
           ],
           "line": 22,
           "name": "autokernel-champion-aggregate",
-          "open": 25,
+          "open": 26,
           "readiness": "blocked"
         },
         {
           "blocked_by": [],
           "dispatchable": 0,
           "gates": [],
-          "line": 1999,
+          "line": 2003,
           "name": "fable5-window2-findings-03-portfolio-and-master-queue",
           "open": 0,
           "readiness": "no_open"
@@ -2017,7 +2017,7 @@
           "blocked_by": [],
           "dispatchable": 1,
           "gates": [],
-          "line": 2127,
+          "line": 2131,
           "name": "cpu-fused-decoder-blocks",
           "open": 1,
           "readiness": "ready"
@@ -2026,7 +2026,7 @@
           "blocked_by": [],
           "dispatchable": 0,
           "gates": [],
-          "line": 2460,
+          "line": 2464,
           "name": "laguna-s21-cpu-port",
           "open": 0,
           "readiness": "no_open"
@@ -2035,7 +2035,7 @@
           "blocked_by": [],
           "dispatchable": 0,
           "gates": [],
-          "line": 2561,
+          "line": 2565,
           "name": "moe-spec-cpu-spec-dec-integration",
           "open": 0,
           "readiness": "no_open"
@@ -2044,7 +2044,7 @@
           "blocked_by": [],
           "dispatchable": 0,
           "gates": [],
-          "line": 3115,
+          "line": 3119,
           "name": "v9-kernel-per-request-speculative-params",
           "open": 0,
           "readiness": "no_open"
@@ -2056,7 +2056,7 @@
           ],
           "dispatchable": 0,
           "gates": null,
-          "line": 3253,
+          "line": 3257,
           "name": "autokernel-all-devices-all-dimensions",
           "open": 0,
           "readiness": "no_open"
@@ -2068,7 +2068,7 @@
           ],
           "dispatchable": 0,
           "gates": null,
-          "line": 3260,
+          "line": 3264,
           "name": "autokernel-cross-workload-keep-gate",
           "open": 0,
           "readiness": "no_open"
@@ -2262,14 +2262,14 @@
       "blocked": 1,
       "blocked_by": [],
       "closed": 71,
-      "dispatchable": 40,
+      "dispatchable": 41,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "quantization-and-low-bit.md",
       "id": "INF-80",
       "last_advanced": "2026-11-26",
       "next_action": "EXL3-6c5a: emit epyc.exl3.measurement.v1 rows (10-04 copy + research data/exl3-6c5-quality), ingest, tick; 6c5b p1 margin",
-      "open": 41,
+      "open": 42,
       "priority": 0.8382,
       "priority_basis": {
         "basis": "T6 inference-ready best open item (I): EXL3-6c5 \u2014 full-model window (main session, memory/CPU heavy). Load + greedy smoke, then s",
@@ -2298,18 +2298,18 @@
         },
         {
           "blocked_by": [],
-          "dispatchable": 19,
+          "dispatchable": 20,
           "gates": [],
           "line": 242,
           "name": "iqk-iquant-enablement",
-          "open": 19,
+          "open": 20,
           "readiness": "ready"
         },
         {
           "blocked_by": [],
           "dispatchable": 4,
           "gates": [],
-          "line": 771,
+          "line": 775,
           "name": "tq3-quantization-evaluation",
           "open": 5,
           "readiness": "ready"
@@ -2330,14 +2330,14 @@
         "RTG-58#kv-unified-stack-rollout"
       ],
       "closed": 157,
-      "dispatchable": 46,
+      "dispatchable": 48,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "autokernel-akx-program.md",
       "id": "INF-82",
       "last_advanced": "2026-11-26",
       "next_action": "Q38FN-DRAFT-FA-WINDOW + INDEXER-TOPK-CPU; C12 IQ3_XXS/Q6_K QDEC r3 + judge; AKX-ALL-14 C14 done; q81 r4 edge; EDGE-HIP-NONFINITE",
-      "open": 47,
+      "open": 49,
       "priority": 0.0011,
       "priority_basis": {
         "campaign": 0,
@@ -2367,7 +2367,7 @@
             "INF-06#autokernel-unified-surface-program",
             "INF-65#autokernel-champion-aggregate"
           ],
-          "dispatchable": 10,
+          "dispatchable": 11,
           "gates": [
             "INF-06#autokernel-unified-surface-program",
             "INF-06#autokernel-rebuild-program",
@@ -2375,7 +2375,7 @@
           ],
           "line": 21,
           "name": "autokernel-cross-workload-keep-gate",
-          "open": 10,
+          "open": 11,
           "readiness": "blocked"
         },
         {
@@ -2387,7 +2387,7 @@
             "RTG-58#kv-prefix-fork-and-paged-attention",
             "RTG-58#kv-unified-stack-rollout"
           ],
-          "dispatchable": 36,
+          "dispatchable": 37,
           "gates": [
             "INF-06#autokernel-unified-surface-program",
             "INF-82#autokernel-cross-workload-keep-gate",
@@ -2396,9 +2396,9 @@
             "RTG-58#kv-unified-stack-rollout",
             "RTG-58#kv-prefix-fork-and-paged-attention"
           ],
-          "line": 847,
+          "line": 853,
           "name": "autokernel-all-devices-all-dimensions",
-          "open": 37,
+          "open": 38,
           "readiness": "blocked"
         }
       ]
@@ -2906,14 +2906,14 @@
       "blocked": 2,
       "blocked_by": [],
       "closed": 212,
-      "dispatchable": 46,
+      "dispatchable": 47,
       "domain": "routing-and-optimization",
       "guarded": 0,
       "handoff": "context-and-token-economy.md",
       "id": "RTG-08",
       "last_advanced": "2026-11-26",
       "next_action": "Operator answers Enable decision (options A-D); build shadow flag; CTX-HO-1 is standalone",
-      "open": 48,
+      "open": 49,
       "priority": 0.5087,
       "priority_basis": {
         "basis": "T6 inference-ready best open item (I): Run ACM's own UNREPORTED ablation (`runtime.py disable_query_memory`, the `re_mem_noquery`",
@@ -2942,18 +2942,18 @@
         },
         {
           "blocked_by": [],
-          "dispatchable": 9,
+          "dispatchable": 10,
           "gates": [],
           "line": 387,
           "name": "delegation-context-preassembly",
-          "open": 9,
+          "open": 10,
           "readiness": "ready"
         },
         {
           "blocked_by": [],
           "dispatchable": 0,
           "gates": [],
-          "line": 631,
+          "line": 637,
           "name": "memento-block-reasoning-compression",
           "open": 0,
           "readiness": "no_open"
@@ -2962,7 +2962,7 @@
           "blocked_by": [],
           "dispatchable": 5,
           "gates": [],
-          "line": 897,
+          "line": 903,
           "name": "per-request-reasoning-budget",
           "open": 5,
           "readiness": "ready"
@@ -2971,7 +2971,7 @@
           "blocked_by": [],
           "dispatchable": 4,
           "gates": [],
-          "line": 1409,
+          "line": 1415,
           "name": "rao-redel-substrate-spike",
           "open": 4,
           "readiness": "ready"
@@ -2980,7 +2980,7 @@
           "blocked_by": [],
           "dispatchable": 2,
           "gates": [],
-          "line": 1946,
+          "line": 1952,
           "name": "reasoning-compression",
           "open": 2,
           "readiness": "ready"
@@ -2989,7 +2989,7 @@
           "blocked_by": [],
           "dispatchable": 9,
           "gates": [],
-          "line": 2708,
+          "line": 2714,
           "name": "reasoning-effort-levels",
           "open": 10,
           "readiness": "ready"
@@ -2998,7 +2998,7 @@
           "blocked_by": [],
           "dispatchable": 6,
           "gates": [],
-          "line": 3136,
+          "line": 3142,
           "name": "tool-output-compression",
           "open": 6,
           "readiness": "ready"
@@ -3007,7 +3007,7 @@
           "blocked_by": [],
           "dispatchable": 2,
           "gates": null,
-          "line": 3817,
+          "line": 3823,
           "name": "research-intake-harness-inference-2026-11-06",
           "open": 2,
           "readiness": "ready"
@@ -3562,14 +3562,14 @@
       "blocked": 6,
       "blocked_by": [],
       "closed": 448,
-      "dispatchable": 83,
+      "dispatchable": 84,
       "domain": "routing-and-optimization",
       "guarded": 0,
       "handoff": "kv-cache-program.md",
       "id": "RTG-58",
       "last_advanced": "2026-11-26",
       "next_action": "Qualify P1 candidate correctness; complete chunk-KV integration and repair the KPF-64 family cohort",
-      "open": 89,
+      "open": 90,
       "priority": 1.0,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep kpf18-g3-r10-integration-cpu: harness fix: rc1 06:03:31Z, framing_pass=fals",
@@ -3610,7 +3610,7 @@
           "blocked_by": [],
           "dispatchable": 7,
           "gates": [],
-          "line": 1961,
+          "line": 1963,
           "name": "heterogeneous-slot-fabric-residency",
           "open": 8,
           "readiness": "ready"
@@ -3620,31 +3620,31 @@
             "INF-79",
             "RTG-36"
           ],
-          "dispatchable": 33,
+          "dispatchable": 34,
           "gates": [
             "RTG-36",
             "INF-79"
           ],
-          "line": 2401,
+          "line": 2403,
           "name": "kv-unified-stack-rollout",
-          "open": 33,
+          "open": 34,
           "readiness": "blocked"
         }
       ]
     },
     {
-      "age_days": 4,
+      "age_days": 0,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 276,
-      "dispatchable": 105,
+      "closed": 277,
+      "dispatchable": 106,
       "domain": "user-facing-harness",
       "guarded": 0,
       "handoff": "harness-program.md",
       "id": "UFH-01",
-      "last_advanced": "2026-11-24",
-      "next_action": "Land CODEMODE-AB-V2 r2 rows, then CODEMODE-REL-FLIP; measure CM-2..CM-5; then UFH-TE-2 dispatch guard, HIL-RE-1",
-      "open": 106,
+      "last_advanced": "2026-11-28",
+      "next_action": "CODEMODE-AB-V2 r2 \u2192 CODEMODE-REL-FLIP \u2192 CM-2..CM-5 \u2192 UFH-TE-2, HIL-RE-1. Canary: finish HS-LOCAL-CANARY-INTEGRATE paid disclosure.",
+      "open": 107,
       "priority": 0.9364,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-usage-prov1-r4-20261025: harness fix: validation result is FAIL (g",
@@ -3678,7 +3678,7 @@
             "RTG-09#tri-role-coordinator-architecture",
             "RTG-09#typed-decision-plane"
           ],
-          "dispatchable": 7,
+          "dispatchable": 8,
           "gates": [
             "RTG-09#routing-program",
             "RTG-09#internal-interaction-lifecycle",
@@ -3691,14 +3691,14 @@
           ],
           "line": 18,
           "name": "harness-selection-and-integration",
-          "open": 7,
+          "open": 8,
           "readiness": "blocked"
         },
         {
           "blocked_by": [],
           "dispatchable": 33,
           "gates": [],
-          "line": 444,
+          "line": 448,
           "name": "repl-turn-efficiency",
           "open": 33,
           "readiness": "ready"
@@ -3707,7 +3707,7 @@
           "blocked_by": [],
           "dispatchable": 6,
           "gates": [],
-          "line": 942,
+          "line": 946,
           "name": "qwen-chat-template-evaluation",
           "open": 6,
           "readiness": "ready"
@@ -3720,7 +3720,7 @@
           "gates": [
             "UFH-01#harness-selection-and-integration"
           ],
-          "line": 1723,
+          "line": 1727,
           "name": "harness-improvement-loop",
           "open": 12,
           "readiness": "blocked"
@@ -3733,7 +3733,7 @@
           "gates": [
             "UFH-01#harness-selection-and-integration"
           ],
-          "line": 2477,
+          "line": 2481,
           "name": "opencode-shell-integration",
           "open": 2,
           "readiness": "blocked"
@@ -3754,7 +3754,7 @@
             "UFH-01#qwen-chat-template-evaluation",
             "UFH-01#harness-selection-and-integration"
           ],
-          "line": 2566,
+          "line": 2570,
           "name": "repl-embedding-retrieval",
           "open": 16,
           "readiness": "blocked"
@@ -3769,7 +3769,7 @@
             "INF-77",
             "UFH-01#harness-selection-and-integration"
           ],
-          "line": 3045,
+          "line": 3049,
           "name": "agentic-serving-harness-fixes",
           "open": 28,
           "readiness": "blocked"
@@ -3780,7 +3780,7 @@
           ],
           "dispatchable": 1,
           "gates": null,
-          "line": 4012,
+          "line": 4016,
           "name": "research-intake-harness-inference-2026-11-06",
           "open": 1,
           "readiness": "blocked"
@@ -3789,7 +3789,7 @@
           "blocked_by": [],
           "dispatchable": 1,
           "gates": [],
-          "line": 4052,
+          "line": 4056,
           "name": "local-model-canary-followthrough",
           "open": 1,
           "readiness": "ready"
