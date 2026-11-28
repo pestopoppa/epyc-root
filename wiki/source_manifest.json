@@ -1,36 +1,37 @@
 {
   "by_type": {
-    "docs": 607,
+    "docs": 610,
     "handoff-active": 31,
     "handoff-blocked": 1,
     "handoff-completed": 382,
-    "progress": 1524,
-    "research": 612
+    "progress": 1527,
+    "research": 634
   },
   "kind": "project-wiki-source-manifest",
   "last_compile": "2026-11-23T10:09:00Z",
   "last_touch": {
     "advanced": {
-      "added": 4,
-      "changed": 3,
+      "added": 28,
+      "changed": 0,
       "removed": 0
     },
-    "at": "2026-11-28T19:57:51Z",
+    "at": "2026-11-28T20:00:52Z",
     "scope_paths": [
-      "docs/design/27b-q38fn-full-tools-repeat-20261127.md",
-      "docs/design/taskflow-a3b-revalidation-plan-20261126.md",
-      "docs/design/taskflow-real-dispatch-pilot-20261126.md",
-      "docs/design/taskflow-stage1-canary-findings.md",
-      "docs/reports/27b-q38fn-full-tools-repeat-20261127.md",
-      "docs/reports/a3b-full-tools-canary-20261127.md",
-      "progress/2026-11/2026-11-28-codex-a3b-pilot.md"
+      "docs/reports/autopilot-w66-pair.md",
+      "docs/reports/autopilot-w66-prefill-budget.md",
+      "docs/reports/v11-performance-closeout.md",
+      "progress/2026-11/2026-11-27-codex-w66-pair.md",
+      "progress/2026-11/2026-11-28-codex-w66-budget.md",
+      "progress/2026-11/2026-11-28-v11-performance.md",
+      "research/deep-dives/intake-digests/2026-11-28-ids-3033-3051.md",
+      "research/deep-dives/intake-nov28-gdn-serving"
     ],
     "scope_types": []
   },
   "mode": "touch:scoped",
-  "scan_time": "2026-11-28T19:57:51Z",
+  "scan_time": "2026-11-28T20:00:52Z",
   "schema_version": 1,
-  "source_set_hash": "5a3e504cd89d10eb96b2bf9c20f515546670288a81819e9cb25e574fbadae373",
+  "source_set_hash": "e6e0e132e932914839ea8f480cbe94b83985e029d3fde4abd9006dc1f2f1fcde",
   "sources": [
     {
       "content_hash": "759a5b77353ec899937277e53f857f60e1b9d687be3fc40a9b107cc9af003233",
@@ -6169,6 +6170,14 @@
       "type": "research"
     },
     {
+      "content_hash": "beac3b55f35dcf5d8712e6f837f04e7b22df1e1a9a1920182c7ed4295521d413",
+      "modified": "2026-11-28T19:58:36Z",
+      "path": "research/deep-dives/intake-digests/2026-11-28-ids-3033-3051.md",
+      "size": 34870,
+      "title": "Intake dive digest \u2014 2026-11-28, intake-3033#record .. intake-3051#record",
+      "type": "research"
+    },
+    {
       "content_hash": "d41e274d89916c5fa24261d3d1209656bc7ac0e9b6137ea073553e21b0a2764d",
       "modified": "2026-11-27T14:48:39Z",
       "path": "research/deep-dives/intake-inkblot-20261127/findings.md",
@@ -7206,6 +7215,174 @@
       "path": "research/deep-dives/intake-nov27-kernel-systems/stage3-plan.md",
       "size": 111090,
       "title": "November 27 research intake filing proposal",
+      "type": "research"
+    },
+    {
+      "content_hash": "21a63a01dcd7c90cc962f018c683778601dcc4356388914a0a3756acee7be67e",
+      "modified": "2026-11-28T19:58:36Z",
+      "path": "research/deep-dives/intake-nov28-gdn-serving/intake-3033.md",
+      "size": 3029,
+      "title": "hip: vectorize gated_delta_net state/Q/K memory accesses with coalesced float4",
+      "type": "research"
+    },
+    {
+      "content_hash": "218bb65e70d8b288c52bfc969e1455ffff77500e3a0cffc0a07a7055170657c2",
+      "modified": "2026-11-28T19:58:36Z",
+      "path": "research/deep-dives/intake-nov28-gdn-serving/intake-3034.md",
+      "size": 3182,
+      "title": "hip: pure-register SWAR carry-free IQ2/IQ3 sign negation",
+      "type": "research"
+    },
+    {
+      "content_hash": "ec66b1d315a8b6ceb40ec53f1b659b1e8f2b305e03e03c0464bc9df530c2219e",
+      "modified": "2026-11-28T19:58:36Z",
+      "path": "research/deep-dives/intake-nov28-gdn-serving/intake-3035.md",
+      "size": 3167,
+      "title": "graph: read recurrent states in place instead of copying (#28841)",
+      "type": "research"
+    },
+    {
+      "content_hash": "0c572a3ec627f73c0582ebf3ce3fc7370488869456fc72eee771412ebba4604a",
+      "modified": "2026-11-28T19:58:36Z",
+      "path": "research/deep-dives/intake-nov28-gdn-serving/intake-3036.md",
+      "size": 2730,
+      "title": "llama.cpp b12818 \u2014 scaled tensor support",
+      "type": "research"
+    },
+    {
+      "content_hash": "05f55430abf87686ecc52e0e652fe2981d441e6ba9e56110e2309264fe9f1413",
+      "modified": "2026-11-28T19:58:36Z",
+      "path": "research/deep-dives/intake-nov28-gdn-serving/intake-3037.md",
+      "size": 2510,
+      "title": "CUDA: one thread per row for soft_max and sum_rows on short rows",
+      "type": "research"
+    },
+    {
+      "content_hash": "126588aae0b709b822857b748988128f96cb61b0712c06222666357e6f89f83c",
+      "modified": "2026-11-28T19:58:36Z",
+      "path": "research/deep-dives/intake-nov28-gdn-serving/intake-3038.md",
+      "size": 4303,
+      "title": "Inkling-2-Mini \u00b7 GSQ-RCO GGUFs",
+      "type": "research"
+    },
+    {
+      "content_hash": "d7944377c2467e37b235357d47ddd8d3d09db3b26748910e1be18bf2600544da",
+      "modified": "2026-11-28T19:58:36Z",
+      "path": "research/deep-dives/intake-nov28-gdn-serving/intake-3039.md",
+      "size": 3476,
+      "title": "GEAK v4.3.0 release",
+      "type": "research"
+    },
+    {
+      "content_hash": "a986e65bc0ba624f3ccdb299b6d4df17d42baaf209db0d5c39ef3cebd41d87e9",
+      "modified": "2026-11-28T19:58:36Z",
+      "path": "research/deep-dives/intake-nov28-gdn-serving/intake-3040.md",
+      "size": 3383,
+      "title": "TileLang v0.1.16",
+      "type": "research"
+    },
+    {
+      "content_hash": "e709d42e56a2044b4c096121c424dc1d8537e060b3264a1cea65034ab30988d1",
+      "modified": "2026-11-28T19:58:36Z",
+      "path": "research/deep-dives/intake-nov28-gdn-serving/intake-3041.md",
+      "size": 4021,
+      "title": "Letting Models Manage Their Own Context: Where We Stand",
+      "type": "research"
+    },
+    {
+      "content_hash": "86bc8c399bdcb4e1959f75c552aaa96564afa8643a8990f045dc0f60e2f767de",
+      "modified": "2026-11-28T19:58:36Z",
+      "path": "research/deep-dives/intake-nov28-gdn-serving/intake-3042.md",
+      "size": 2828,
+      "title": "LLM Agent Authorization Across Context Compaction",
+      "type": "research"
+    },
+    {
+      "content_hash": "21e27bd5eaa5448cc49272068d42aba2028562748349835b6f24eaadc9a1714a",
+      "modified": "2026-11-28T19:58:36Z",
+      "path": "research/deep-dives/intake-nov28-gdn-serving/intake-3043.md",
+      "size": 2407,
+      "title": "Stable Gated DeltaNet-2: Understanding and Mitigating Recurrent State Instability",
+      "type": "research"
+    },
+    {
+      "content_hash": "b22599ca8d0111f8af97df1fd42dc088adb2a91c3bd828a5bcfb0cd8a2f20ffe",
+      "modified": "2026-11-28T19:58:36Z",
+      "path": "research/deep-dives/intake-nov28-gdn-serving/intake-3044.md",
+      "size": 2876,
+      "title": "server: save idle slots before purge and retry failed prompt cache restores",
+      "type": "research"
+    },
+    {
+      "content_hash": "f98dba095a8fac48afa89a8c97f2a8a47bc4aa11e1d3f3089d2aa673b4d42e7e",
+      "modified": "2026-11-28T19:58:36Z",
+      "path": "research/deep-dives/intake-nov28-gdn-serving/intake-3045.md",
+      "size": 2771,
+      "title": "ggml: support quant scales for fp8 and nvfp4",
+      "type": "research"
+    },
+    {
+      "content_hash": "0fc1fa5f0ab95d81480cb0d2f6bbfa88b5118811ebaae625f400fb608be79ead",
+      "modified": "2026-11-28T19:58:36Z",
+      "path": "research/deep-dives/intake-nov28-gdn-serving/intake-3046.md",
+      "size": 2592,
+      "title": "GSQ-RCO model evaluation",
+      "type": "research"
+    },
+    {
+      "content_hash": "16bfd8a460042f56f5741d464c7fea345357c2b2bec12d4379af03b43756c117",
+      "modified": "2026-11-28T19:58:36Z",
+      "path": "research/deep-dives/intake-nov28-gdn-serving/intake-3047.md",
+      "size": 2372,
+      "title": "[ROCm] Skip the reduce workspace when all reducing threads share a wavefront",
+      "type": "research"
+    },
+    {
+      "content_hash": "e2b0bbeb7ae0f83477c05426008f04ec930ce73984bc460ba111a2aca16b4c9a",
+      "modified": "2026-11-28T19:58:36Z",
+      "path": "research/deep-dives/intake-nov28-gdn-serving/intake-3048.md",
+      "size": 2419,
+      "title": "[CPU] Support OpenMP parallel of grid loops",
+      "type": "research"
+    },
+    {
+      "content_hash": "a129b26757de8fa89a14e30ab1d52abec82f68b2782774f116ea9c6f744c4a31",
+      "modified": "2026-11-28T19:58:36Z",
+      "path": "research/deep-dives/intake-nov28-gdn-serving/intake-3049.md",
+      "size": 3308,
+      "title": "SideQuest: Model-Driven KV Cache Management for Long-Horizon Agentic Reasoning",
+      "type": "research"
+    },
+    {
+      "content_hash": "eb50d0b797f34cea297e16a2a890208304edd078ed5fde092a74ef0da2068776",
+      "modified": "2026-11-28T19:58:36Z",
+      "path": "research/deep-dives/intake-nov28-gdn-serving/intake-3050.md",
+      "size": 2410,
+      "title": "Request Order Matters: Cache-History Sensitivity in Selective KV-Cache Reuse for Rolling Agents",
+      "type": "research"
+    },
+    {
+      "content_hash": "6d0e7b8d51ceffa0ce0553b23c8ece32a32e8715ecf45d40713ade9c2235caad",
+      "modified": "2026-11-28T19:58:36Z",
+      "path": "research/deep-dives/intake-nov28-gdn-serving/intake-3051.md",
+      "size": 2688,
+      "title": "Inkling 2 Mini in 8 GB and Hy4 Flash GGUFs",
+      "type": "research"
+    },
+    {
+      "content_hash": "835c997b616442fd1c659826118fcefc0acdc40c5d0aad0f97ec7a46352a8f2a",
+      "modified": "2026-11-28T19:58:36Z",
+      "path": "research/deep-dives/intake-nov28-gdn-serving/run-summary.md",
+      "size": 5665,
+      "title": "November 28 intake \u00b7 recurrent state, low-bit kernels and serving",
+      "type": "research"
+    },
+    {
+      "content_hash": "29bb4dc8fb7be277c8ded9b1a4d7b1ed9bb605fea595a77b1d08b948f2252130",
+      "modified": "2026-11-28T19:58:36Z",
+      "path": "research/deep-dives/intake-nov28-gdn-serving/stage3-plan.md",
+      "size": 123597,
+      "title": "November 28 intake \u00b7 proposed filing for review",
       "type": "research"
     },
     {
@@ -20257,6 +20434,14 @@
       "type": "progress"
     },
     {
+      "content_hash": "55f892edbd0ba21cb9ad507acd8562ce670c6a6151a05502b9c273143b5b21d3",
+      "modified": "2026-11-28T19:58:36Z",
+      "path": "progress/2026-11/2026-11-27-codex-w66-pair.md",
+      "size": 2204,
+      "title": "C22 W66 paired replay",
+      "type": "progress"
+    },
+    {
       "content_hash": "78188fdd07fda20c15ff7f233653b41628b50a2859a30dbc5b5832ad7df77800",
       "modified": "2026-11-27T16:40:56Z",
       "path": "progress/2026-11/2026-11-27-intake-kernel-systems.md",
@@ -20278,6 +20463,22 @@
       "path": "progress/2026-11/2026-11-28-codex-a3b-pilot.md",
       "size": 5179,
       "title": "Local model dispatch canary and pre-reboot closeout",
+      "type": "progress"
+    },
+    {
+      "content_hash": "cb824eac88e9e6708f1508080fa6c7d70ce4cb41454dfe207e7a3648a5366e55",
+      "modified": "2026-11-28T19:58:36Z",
+      "path": "progress/2026-11/2026-11-28-codex-w66-budget.md",
+      "size": 1743,
+      "title": "C22 decode-aware prefill budget",
+      "type": "progress"
+    },
+    {
+      "content_hash": "a3833830585f1485405b466ec414ad1ab9baf3f1cde30e3481a0efac253bf518",
+      "modified": "2026-11-28T19:58:36Z",
+      "path": "progress/2026-11/2026-11-28-v11-performance.md",
+      "size": 1038,
+      "title": "v11 performance closeout priorities",
       "type": "progress"
     },
     {
@@ -23473,6 +23674,22 @@
       "type": "docs"
     },
     {
+      "content_hash": "1108917e7012b34128005eaca3d02be0a7d5b3dffb94d3745593c3ec7d034cfc",
+      "modified": "2026-11-28T19:58:35Z",
+      "path": "docs/reports/autopilot-w66-pair.md",
+      "size": 9214,
+      "title": "C22 W66 request replay",
+      "type": "docs"
+    },
+    {
+      "content_hash": "4a9c162ca653414aaf668ca59e9ffcc6a0ce2504605225ad3520fb983606ac54",
+      "modified": "2026-11-28T19:58:35Z",
+      "path": "docs/reports/autopilot-w66-prefill-budget.md",
+      "size": 8498,
+      "title": "C22 decode-aware prefill budget on ON 28 and OFF 56",
+      "type": "docs"
+    },
+    {
       "content_hash": "9054d8011d714156feb2a8f8851e8b4f09908ea8c6e3e9c19f8e213db689d7e6",
       "modified": "2026-11-28T16:01:29Z",
       "path": "docs/reports/autopilot-w66-recovery-replay.md",
@@ -24889,6 +25106,14 @@
       "type": "docs"
     },
     {
+      "content_hash": "32963585b081fd673e72ccc1fe9f80cbd72549f730a778150c182bf81b5a48d4",
+      "modified": "2026-11-28T19:58:35Z",
+      "path": "docs/reports/v11-performance-closeout.md",
+      "size": 9141,
+      "title": "Final performance decisions for v11",
+      "type": "docs"
+    },
+    {
       "content_hash": "f910e40e0365c3b1c237a4768b957ea480f19b279916c557bfa7aefb78f1ed1e",
       "modified": "2026-11-23T18:02:41Z",
       "path": "docs/reports/vb-foldgate-source-milestone-20261025.md",
@@ -25289,7 +25514,7 @@
       "type": "docs"
     }
   ],
-  "total_new": 3157,
+  "total_new": 3185,
   "writer_evidence_policy": {
     "applies_to": "generated-wiki-article-writes",
     "minimum_confidence": "verified",

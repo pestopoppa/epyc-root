@@ -6,6 +6,14 @@
 **Confidence**: verified (CPU quant findings) · observation (2026-07 MI210 gfx90a roofline numbers — single-run, no P-GPU-1 per MEASUREMENT.md)
 **Sources**: 70 native document references (source review 2026-10-07)
 
+## IQ2/IQ3 sign decode and mixed-precision allocation
+
+C22 already computes IQ2/IQ3 sign parity in registers. The remaining upstream proposal uses carry-free signed-byte negation on nonzero codebooks. The author reported zero mismatches in 2,228,224 GPU combinations. The later control narrows the reported model effect to +2.32% decode and −0.25% prefill on RDNA4. Count actual tensor types and local decode time before considering a port. [Sign-decode comparison](../research/deep-dives/intake-nov28-gdn-serving/intake-3034.md)
+
+The Inkling GSQ-RCO artifacts allocate one type per tensor under a bit budget. The IQ3_S card reported 99.2% of the base three-task average. A separate equal-size evaluation favored a competing file on IQ2 logit divergence. Those endpoints cover different variants. A local comparison needs matched bytes, a common Base checkpoint, held-out graded outputs and an inventory of IQ1_S and Q2_0 placement. Keep the matched Base/Inkblot experiment intact. [Model and tensor inventory](../research/deep-dives/intake-nov28-gdn-serving/intake-3038.md) [Evaluation protocol](../research/deep-dives/intake-nov28-gdn-serving/intake-3046.md) [External fidelity comparison](../research/deep-dives/intake-nov28-gdn-serving/intake-3051.md)
+
+Upstream scaled matmul introduces explicit tensor, output-channel and expert scale axes. Test distinct scale values and invalid shapes against an explicit FP32 reference at rebase, and record the backend that executes each operation. MI210 has no native FP8 matrix path. [Tagged release](../research/deep-dives/intake-nov28-gdn-serving/intake-3036.md) [Indexed matmul contract](../research/deep-dives/intake-nov28-gdn-serving/intake-3045.md)
+
 ## Compiled update — 2026-11-27: Byte-permute decode on MI300
 
 - AMD's FlyDSL a16w4 path decodes MXFP4 E2M1 weights with byte permutes on gfx942, which lacks the newer gfx950 conversion instruction. AITER #5583 selected the fallback at compile time and the author's submitted GEMM1 assembly comparison removed 1,792 unsupported instructions. AMD's separate MI300X measurements report 2.2–2.4× on GEMM1 and 1.7–2.5× on GEMM2 at the tested geometry against a development decoder absent from shipped AITER. The gain covers the two kernels, excluding sorting and model overhead. [intake-3007#record](../research/deep-dives/intake-nov27-kernel-systems/intake-3007.md), [intake-3021#record](../research/deep-dives/intake-nov27-kernel-systems/intake-3021.md).

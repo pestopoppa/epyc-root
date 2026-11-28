@@ -3,6 +3,12 @@
 **Category**: `kv_cache`
 **Confidence**: verified
 
+## W66 decoder protection and unified-cache pressure
+
+On C22, restoring the same W66 split-slot snapshot and fixing both outputs at 256 tokens isolated a scheduling effect. The 256-token/900-ms budget saved ON 28 49.0–60.5 seconds of decode during peer prefill. OFF 56 waited 7.8–16.5% longer for its first token. Joint completion took 4.36–12.50 seconds longer, within the 13.48-second repeat range. The declared nearest-rank 900-ms target was exceeded twice. Prefix preservation separately saved 64.44–64.61 seconds of prefill in reversed OFF 56 trials. Accepted natural work and joint throughput are separate endpoints. [Paired replay](../docs/reports/autopilot-w66-pair.md) [Budget comparison](../docs/reports/autopilot-w66-prefill-budget.md) [Promotion decisions](../docs/reports/v11-performance-closeout.md)
+
+The upstream idle-slot patch addresses failed restores under unified-KV pressure with an available RAM prompt cache. With eager idle saving disabled, the patched A40 run took 87.0 seconds against 124.6 for the matched incumbent. The incumbent with its default setting took 95.0 seconds. The W66 split-slot fixture had no RAM prompt cache. Look for eligible failed restores before measuring changes to returning-turn latency, cache-copy stalls and total wall time. [Idle-slot restore review](../research/deep-dives/intake-nov28-gdn-serving/intake-3044.md) [Worker brief](../handoffs/active/briefs/KPF-PRESSURE-RESTORE-REPLAY.md)
+
 ## KPF-64 cache reuse: 2026-11-02 operational comparison
 
 The repaired-cohort F24 run completed 230 requests with 90.99% cached prompt tokens versus a 91.73% ideal. The operator stopped FB72 after 49 requests; on those matched identities F24 cached 71.47% and FB72 0%. The follow-up F72 was stopped after 20 matched requests: F24 and F72 cached 34.55% and 34.51%, while FB72 cached 0% on those same requests. This answered the practical question that cache-enabled reuse persisted at 72 cores and substantially exceeded the FB configuration in the observed requests. The early subset is not a completed full-cohort gate; FB disabled both RAM and idle-slot caching, and the original runs differ in core count and co-tenancy.

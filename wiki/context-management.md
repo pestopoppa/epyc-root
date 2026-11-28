@@ -3,6 +3,12 @@
 **Category**: `context_management`
 **Confidence**: verified
 
+## Archived context, suffix reuse and approval after compaction
+
+Compare model-selected range collapse and retrieval with the current compactor on the same held-out tool histories. Score recovery of original evidence, acceptable task completion, token use and compactor calls together. Whole-tool-response eviction in SideQuest can save KV reads, but early failed tasks can also appear cheap. Independently trace authenticated user turns from ingress through compaction, delegated calls and resumed approval. Verify the original content, order and completeness with inert fixtures before activating a new policy. [Model-managed context](../research/deep-dives/intake-nov28-gdn-serving/intake-3041.md) [SideQuest](../research/deep-dives/intake-nov28-gdn-serving/intake-3049.md) [Authorization integrity](../research/deep-dives/intake-nov28-gdn-serving/intake-3042.md)
+
+Approximate suffix reuse has a different fidelity requirement from retaining a causal prefix. Identical suffix token IDs can carry stale K/V after an earlier edit. The reported NOOA saving was 4–15% of prefilled input tokens per request. On histories with material reusable suffixes, compare full recomputation, exact prefix hits and approximate suffix repair, including reversed request order, cold-cache controls, answer quality and elapsed time. [NOOA suffix experiment](../research/deep-dives/intake-nov28-gdn-serving/intake-3041.md) [Cache-history comparison](../research/deep-dives/intake-nov28-gdn-serving/intake-3050.md) [KV-cache owner](../handoffs/active/kv-cache-program.md)
+
 ## W66 prompt rendering and continuation latency
 
 - **Compare rendered tokens across a resume.** All 140 native W66 light receipts reconciled. For OFF 55→56, all 114 prior message objects carried over, but the newly appended user turn changed how the template rendered prior reasoning. The pair shared only 5,962 leading tokens, and the server reused 4,334. A vocabulary-only control with preservation enabled for both requests retained all 110,761 preceding tokens. An independent control removing the appended user turn did the same. The exact cause of the remaining 1,628-token gap between the historical rendered prefix and native reuse is unknown. [Serving trace](../docs/reports/autopilot-w66-trace.md).
