@@ -1,0 +1,544 @@
+{
+  "orchestrator_source_commit": "44eb2d9b59c8568565f0fb7ec5ce51831a96ce40",
+  "orchestrator_main_merge": "530d4ddd3f1f5ecfbd33bcd036107554763c7a33",
+  "command": "python scripts/autopilot/gen_system_card.py --local-canary-shadow",
+  "mode": "shadow",
+  "descriptor_version": 3,
+  "observations_by_model": {
+    "qwen3.8-27b-q8_0": 28,
+    "qwen3.6-35b-a3b-mtp-q8_0": 29,
+    "qwen3.8-flash-next-ud-iq4_xs": 21
+  },
+  "counts": {
+    "owner_accepted_censored": 1,
+    "owner_accepted_pass_within_worker_phase": 15,
+    "final_phase_censored": 40,
+    "initial_repeat_conditions": 28
+  },
+  "input_sha256": {
+    "orchestration/model_descriptors.yaml": "0940e9dba3876b672968bd1843be0a9868edf1de23f192671905fc851b9c75c2",
+    "orchestration/local_canary_evidence.json": "0cac1ac3d13a393555bd938279c218175dc55fdaf783018627fa2934c8c3cf3a"
+  },
+  "key_observation_ids": [
+    "q38fn-DS41-W-66-detailed-off-common:0",
+    "q38fn-MM-5-detailed-off-common:0",
+    "27b-MM-5-detailed-off-common-drive-v1-default:0",
+    "27b-MM-5-detailed-off-common-drive-v1-default-control-toolwarn-v2:0",
+    "27b-TU-GR-1-detailed-off-common:2",
+    "27b-PFXC-A3-detailed-off-common:2",
+    "q38fn-PFXC-A3-detailed-off-common-ci-paid-artifact-fresh:2",
+    "a3b:DS41-W-66:detailed:gpu-OFF-off-common-on-sampling:protocol-arm",
+    "a3b:DS41-W-66:accurate-light-v2:gpu-OFF-off-common-light:protocol-arm",
+    "a3b:DS41-W-66:detailed:cpu-OFF-off-recommended:protocol-arm",
+    "a3b:PFXC-A3:detailed:gpu-ON-on-coding:supplemental-mechanical"
+  ],
+  "fresh_plans": {
+    "ap-fresh-vision-dimensions": {
+      "scenario": {
+        "task": "AP-FRESH-VISION-DIMENSIONS",
+        "brief": "detailed",
+        "constrained": true,
+        "deterministic_acceptance": true,
+        "deadline_s": 4200,
+        "fallback_reserve_s": 600,
+        "local_phase_budget_s": 3600,
+        "available_devices": [
+          "cpu"
+        ],
+        "compatible_serving_contexts": [
+          "q38fn-cpu"
+        ],
+        "local_execution_context": "C22 CPU 0\u201371 (q0\u2013q2)",
+        "task_analogy": {
+          "reference_task": "MM-5",
+          "basis": "Bounded vision geometry clamp with deterministic feasible-dimension and edge-case checks",
+          "exploratory": false
+        }
+      },
+      "plan": {
+        "mode": "shadow",
+        "task": "AP-FRESH-VISION-DIMENSIONS",
+        "local_execution_context": "C22 CPU 0\u201371 (q0\u2013q2)",
+        "evidence_match": "analogy",
+        "task_analogy": {
+          "reference_task": "MM-5",
+          "basis": "Bounded vision geometry clamp with deterministic feasible-dimension and edge-case checks",
+          "exploratory": false
+        },
+        "action": "local_first",
+        "deadline": {
+          "whole_task_s": 4200.0,
+          "elapsed_s": 0,
+          "local_phase_budget_s": 3600.0,
+          "fallback_and_acceptance_reserve_s": 600.0
+        },
+        "historical_hints": {
+          "q38fn-MM-5-detailed-off-common:0": {
+            "model_id": "qwen3.8-flash-next-ud-iq4_xs",
+            "device": "cpu",
+            "served_profile": "q38fn-cpu",
+            "tool_profile": "opencode-2.2.5-full",
+            "thinking": false,
+            "sampling": {
+              "min_p": 0.0,
+              "presence_penalty": 0.0,
+              "repeat_penalty": 1.0,
+              "seed": 223355,
+              "temperature": 0.6,
+              "top_k": 20,
+              "top_p": 0.95
+            },
+            "observed_guidance": [
+              "detailed task brief"
+            ],
+            "warnings_delivered": null,
+            "phase_budget_s": 3600.0,
+            "historical_cost_objective": null
+          }
+        },
+        "metered_cost_dimensions": [
+          "cached_input_tokens",
+          "uncached_input_tokens",
+          "output_tokens",
+          "export_scope_rank"
+        ],
+        "metered_cost_frontier": [],
+        "unknown_cost_or_export_scope": [
+          "q38fn-MM-5-detailed-off-common:0"
+        ],
+        "preferred_hints": [
+          "q38fn-MM-5-detailed-off-common:0"
+        ],
+        "historical_main_only": {
+          "source": "a3b_accounting:main_only_groups/MM-5/detailed",
+          "task": "MM-5",
+          "brief": "detailed",
+          "paid_calls": [
+            "thread:01a21a6d-9c58-7890-a06a-3d42b673b7c2"
+          ],
+          "acceptance_scope": "original",
+          "paid": {
+            "recorded_calls": {
+              "thread:01a21a6d-9c58-7890-a06a-3d42b673b7c2": {
+                "source": "a3b_accounting:calls/thread:01a21a6d-9c58-7890-a06a-3d42b673b7c2",
+                "role": "main-only-implementation",
+                "usage": {
+                  "input_tokens": 142565,
+                  "cached_input_tokens": 129536,
+                  "output_tokens": 2973,
+                  "reasoning_output_tokens": 93,
+                  "uncached_input_tokens": 13029
+                },
+                "cli_wall_s": 140.117489,
+                "export_scope": null,
+                "advisory": null,
+                "qualification": "retained unconditional observed cost; no quality outcome inferred"
+              }
+            },
+            "ledger_complete": true,
+            "usage": {
+              "input_tokens": {
+                "total": 142565,
+                "known_sum": 142565,
+                "unknown_count": 0
+              },
+              "cached_input_tokens": {
+                "total": 129536,
+                "known_sum": 129536,
+                "unknown_count": 0
+              },
+              "uncached_input_tokens": {
+                "total": 13029,
+                "known_sum": 13029,
+                "unknown_count": 0
+              },
+              "output_tokens": {
+                "total": 2973,
+                "known_sum": 2973,
+                "unknown_count": 0
+              },
+              "reasoning_output_tokens": {
+                "total": 93,
+                "known_sum": 93,
+                "unknown_count": 0
+              }
+            },
+            "summed_cli_wall_s": {
+              "total": 140.117489,
+              "known_sum": 140.117489,
+              "unknown_count": 0
+            },
+            "widest_export_scope": null
+          }
+        },
+        "capability_and_cost_scope": "Candidate recommendation only. Fresh capability, deadline compliance, and paid or export savings require fresh receipts.",
+        "paid_packet": {
+          "allowed_fields": [
+            "failure",
+            "expected_invariant",
+            "symbol_signatures",
+            "necessary_snippets"
+          ],
+          "authorizes_export": false
+        }
+      },
+      "historical_serving_context": {
+        "slots": 4,
+        "context_per_slot": 131072,
+        "draft": "shared MTP",
+        "placement": "whole-host CPU",
+        "historical_cpu_affinity": "0-95"
+      }
+    },
+    "ap-fresh-batch-markdown-cells": {
+      "scenario": {
+        "task": "AP-FRESH-BATCH-MARKDOWN-CELLS",
+        "brief": "detailed",
+        "constrained": true,
+        "deterministic_acceptance": true,
+        "deadline_s": 4200,
+        "fallback_reserve_s": 600,
+        "local_phase_budget_s": 3600,
+        "available_devices": [
+          "cpu"
+        ],
+        "compatible_serving_contexts": [
+          "q38fn-cpu"
+        ],
+        "local_execution_context": "C22 CPU 0\u201371 (q0\u2013q2)",
+        "task_analogy": {
+          "reference_task": "DS41-W-66",
+          "basis": "Exploratory report/artifact-formatting task with a bounded implementation, deterministic exact-output assertions and explicit preservation constraints; the historical task addressed runtime continuity rather than Markdown",
+          "exploratory": true
+        }
+      },
+      "plan": {
+        "mode": "shadow",
+        "task": "AP-FRESH-BATCH-MARKDOWN-CELLS",
+        "local_execution_context": "C22 CPU 0\u201371 (q0\u2013q2)",
+        "evidence_match": "analogy",
+        "task_analogy": {
+          "reference_task": "DS41-W-66",
+          "basis": "Exploratory report/artifact-formatting task with a bounded implementation, deterministic exact-output assertions and explicit preservation constraints; the historical task addressed runtime continuity rather than Markdown",
+          "exploratory": true
+        },
+        "action": "local_first",
+        "deadline": {
+          "whole_task_s": 4200.0,
+          "elapsed_s": 0,
+          "local_phase_budget_s": 3600.0,
+          "fallback_and_acceptance_reserve_s": 600.0
+        },
+        "historical_hints": {
+          "q38fn-DS41-W-66-detailed-off-common:0": {
+            "model_id": "qwen3.8-flash-next-ud-iq4_xs",
+            "device": "cpu",
+            "served_profile": "q38fn-cpu",
+            "tool_profile": "opencode-2.2.5-full",
+            "thinking": false,
+            "sampling": {
+              "min_p": 0.0,
+              "presence_penalty": 0.0,
+              "repeat_penalty": 1.0,
+              "seed": 223355,
+              "temperature": 0.6,
+              "top_k": 20,
+              "top_p": 0.95
+            },
+            "observed_guidance": [
+              "detailed task brief"
+            ],
+            "warnings_delivered": null,
+            "phase_budget_s": 3600.0,
+            "historical_cost_objective": null
+          }
+        },
+        "metered_cost_dimensions": [
+          "cached_input_tokens",
+          "uncached_input_tokens",
+          "output_tokens",
+          "export_scope_rank"
+        ],
+        "metered_cost_frontier": [],
+        "unknown_cost_or_export_scope": [
+          "q38fn-DS41-W-66-detailed-off-common:0"
+        ],
+        "preferred_hints": [
+          "q38fn-DS41-W-66-detailed-off-common:0"
+        ],
+        "historical_main_only": {
+          "source": "a3b_accounting:main_only_groups/DS41-W-66/detailed",
+          "task": "DS41-W-66",
+          "brief": "detailed",
+          "paid_calls": [
+            "thread:01a21a1b-4deb-7851-8711-2bc1046d8341"
+          ],
+          "acceptance_scope": "original",
+          "paid": {
+            "recorded_calls": {
+              "thread:01a21a1b-4deb-7851-8711-2bc1046d8341": {
+                "source": "a3b_accounting:calls/thread:01a21a1b-4deb-7851-8711-2bc1046d8341",
+                "role": "main-only-implementation",
+                "usage": {
+                  "input_tokens": 343820,
+                  "cached_input_tokens": 303616,
+                  "output_tokens": 2056,
+                  "reasoning_output_tokens": 80,
+                  "uncached_input_tokens": 40204
+                },
+                "cli_wall_s": 74.823704,
+                "export_scope": null,
+                "advisory": null,
+                "qualification": "retained unconditional observed cost; no quality outcome inferred"
+              }
+            },
+            "ledger_complete": true,
+            "usage": {
+              "input_tokens": {
+                "total": 343820,
+                "known_sum": 343820,
+                "unknown_count": 0
+              },
+              "cached_input_tokens": {
+                "total": 303616,
+                "known_sum": 303616,
+                "unknown_count": 0
+              },
+              "uncached_input_tokens": {
+                "total": 40204,
+                "known_sum": 40204,
+                "unknown_count": 0
+              },
+              "output_tokens": {
+                "total": 2056,
+                "known_sum": 2056,
+                "unknown_count": 0
+              },
+              "reasoning_output_tokens": {
+                "total": 80,
+                "known_sum": 80,
+                "unknown_count": 0
+              }
+            },
+            "summed_cli_wall_s": {
+              "total": 74.823704,
+              "known_sum": 74.823704,
+              "unknown_count": 0
+            },
+            "widest_export_scope": null
+          }
+        },
+        "capability_and_cost_scope": "Candidate recommendation only. Fresh capability, deadline compliance, and paid or export savings require fresh receipts.",
+        "paid_packet": {
+          "allowed_fields": [
+            "failure",
+            "expected_invariant",
+            "symbol_signatures",
+            "necessary_snippets"
+          ],
+          "authorizes_export": false
+        }
+      },
+      "historical_serving_context": {
+        "slots": 4,
+        "context_per_slot": 131072,
+        "draft": "shared MTP",
+        "placement": "whole-host CPU",
+        "historical_cpu_affinity": "0-95"
+      }
+    }
+  },
+  "policy_controls": {
+    "accepted": {
+      "scenario": {
+        "task": "DS41-W-66",
+        "brief": "detailed",
+        "constrained": true,
+        "deterministic_acceptance": true,
+        "deadline_s": 4200,
+        "fallback_reserve_s": 600,
+        "local_phase_budget_s": 3600,
+        "available_devices": [
+          "cpu"
+        ],
+        "compatible_serving_contexts": [
+          "q38fn-cpu"
+        ],
+        "candidate_check": "pass",
+        "owner": "accepted",
+        "elapsed_s": 3440
+      },
+      "action": "retain_accepted_artifact",
+      "paid_packet": {
+        "allowed_fields": [
+          "failure",
+          "expected_invariant",
+          "symbol_signatures",
+          "necessary_snippets"
+        ],
+        "authorizes_export": false
+      }
+    },
+    "failed_local_repair": {
+      "scenario": {
+        "task": "DS41-W-66",
+        "brief": "detailed",
+        "constrained": true,
+        "deterministic_acceptance": true,
+        "deadline_s": 4200,
+        "fallback_reserve_s": 600,
+        "local_phase_budget_s": 3600,
+        "available_devices": [
+          "cpu"
+        ],
+        "compatible_serving_contexts": [
+          "q38fn-cpu"
+        ],
+        "candidate_check": "fail",
+        "owner": "rejected",
+        "actionable_local_diagnostic": true
+      },
+      "action": "local_deterministic_repair",
+      "paid_packet": {
+        "allowed_fields": [
+          "failure",
+          "expected_invariant",
+          "symbol_signatures",
+          "necessary_snippets"
+        ],
+        "authorizes_export": false
+      }
+    },
+    "paid_fallback": {
+      "scenario": {
+        "task": "DS41-W-66",
+        "brief": "detailed",
+        "constrained": true,
+        "deterministic_acceptance": true,
+        "deadline_s": 4200,
+        "fallback_reserve_s": 600,
+        "local_phase_budget_s": 3600,
+        "available_devices": [
+          "cpu"
+        ],
+        "compatible_serving_contexts": [
+          "q38fn-cpu"
+        ],
+        "candidate_check": "fail",
+        "owner": "rejected",
+        "phase_censored": true,
+        "elapsed_s": 3600,
+        "paid_help_budgeted": true,
+        "packet": {
+          "scope": "diagnostic",
+          "privacy_approved": true,
+          "failure": true,
+          "expected_invariant": true,
+          "symbol_signatures": true,
+          "necessary_snippets_only": true
+        }
+      },
+      "action": "targeted_paid_diagnosis_or_review",
+      "paid_packet": {
+        "allowed_fields": [
+          "failure",
+          "expected_invariant",
+          "symbol_signatures",
+          "necessary_snippets"
+        ],
+        "authorizes_export": false
+      }
+    },
+    "private_context_fallback": {
+      "scenario": {
+        "task": "DS41-W-66",
+        "brief": "detailed",
+        "constrained": true,
+        "deterministic_acceptance": true,
+        "deadline_s": 4200,
+        "fallback_reserve_s": 600,
+        "local_phase_budget_s": 3600,
+        "available_devices": [
+          "cpu"
+        ],
+        "compatible_serving_contexts": [
+          "q38fn-cpu"
+        ],
+        "candidate_check": "fail",
+        "owner": "rejected",
+        "phase_censored": true,
+        "elapsed_s": 3600,
+        "paid_help_budgeted": true,
+        "packet": {
+          "scope": "full_context",
+          "privacy_approved": true,
+          "failure": true,
+          "expected_invariant": true,
+          "symbol_signatures": true,
+          "necessary_snippets_only": true
+        }
+      },
+      "action": "owner_fallback",
+      "paid_packet": {
+        "allowed_fields": [
+          "failure",
+          "expected_invariant",
+          "symbol_signatures",
+          "necessary_snippets"
+        ],
+        "authorizes_export": false
+      }
+    },
+    "censored_deadline": {
+      "scenario": {
+        "task": "DS41-W-66",
+        "brief": "detailed",
+        "constrained": true,
+        "deterministic_acceptance": true,
+        "deadline_s": 4200,
+        "fallback_reserve_s": 600,
+        "local_phase_budget_s": 3600,
+        "available_devices": [
+          "cpu"
+        ],
+        "compatible_serving_contexts": [
+          "q38fn-cpu"
+        ],
+        "candidate_check": "fail",
+        "owner": "rejected",
+        "phase_censored": true,
+        "elapsed_s": 4200,
+        "paid_help_budgeted": true,
+        "packet": {
+          "scope": "diagnostic",
+          "privacy_approved": true,
+          "failure": true,
+          "expected_invariant": true,
+          "symbol_signatures": true,
+          "necessary_snippets_only": true
+        }
+      },
+      "action": "deadline_reached",
+      "paid_packet": {
+        "allowed_fields": [
+          "failure",
+          "expected_invariant",
+          "symbol_signatures",
+          "necessary_snippets"
+        ],
+        "authorizes_export": false
+      }
+    }
+  },
+  "source_references": {
+    "a3b_report": "epyc-root@06b010e1361768b7d1d65b83cb4428df28a0d1c3:docs/reports/a3b-full-tools-canary-20261127.md",
+    "repeat_report": "epyc-root@06b010e1361768b7d1d65b83cb4428df28a0d1c3:docs/reports/27b-q38fn-full-tools-repeat-20261127.md",
+    "a3b_accounting": "epyc-root@06b010e1361768b7d1d65b83cb4428df28a0d1c3:artifacts/analysis/taskflow-harness-revalidation-20261126/final-20261127/paid-final-40/ACCOUNTING.json.gz#sha256=f395b5c8f8dce43b17f1e49036711a9da0aad1a63dccc37ea93aa34a50a14fe5",
+    "a3b_manager_goal": "epyc-root@06b010e1361768b7d1d65b83cb4428df28a0d1c3:artifacts/analysis/taskflow-harness-revalidation-20261126/final-20261127/paid-final-40/MANAGER-GOAL-COUNTER.json#sha256=1d97161755a19c4885a5eecb6dadb460bd107cf44bbb0e146f37f002572abc5f",
+    "a3b_performance": "epyc-root@06b010e1361768b7d1d65b83cb4428df28a0d1c3:artifacts/analysis/taskflow-harness-revalidation-20261126/final-20261127/performance/export/TASKS.csv#sha256=dca30bdcf534657a0fbd9b19fadf2c76f366cb2156f87696fc058d199b226b72",
+    "repeat_quality": "epyc-root@06b010e1361768b7d1d65b83cb4428df28a0d1c3:artifacts/analysis/27b-q38fn-full-tools-repeat-20261127/review-001.tar.gz:member-000001#sha256=53fd3980b48aa6fa744b67b95746d02b36e6c4770a61a418cb063aa6403450ab",
+    "repeat_paid": "epyc-root@06b010e1361768b7d1d65b83cb4428df28a0d1c3:artifacts/analysis/27b-q38fn-full-tools-repeat-20261127/performance-002.tar.gz:member-000004#sha256=27a88e9ba779072019bc241e7290a3d6860827959e3c41eb07b32a893a9028af",
+    "repeat_management": "epyc-root@06b010e1361768b7d1d65b83cb4428df28a0d1c3:artifacts/analysis/27b-q38fn-full-tools-repeat-20261127/performance-001.tar.gz:member-000002#sha256=9b22e5b2e75ba099d206641d8a11f518ed6f8d62e0daa9af8b8dfadd0e9ab975",
+    "repeat_cpu_config": "epyc-root@06b010e1361768b7d1d65b83cb4428df28a0d1c3:artifacts/analysis/27b-q38fn-full-tools-repeat-20261127/native-001.tar.gz:member-000003#sha256=d0fdd1418e21a9deb2399067439bad03c0ccbf328a8692608d46d5733f880259"
+  }
+}
