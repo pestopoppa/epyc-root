@@ -1,0 +1,1470 @@
+{
+  "schema": "epyc.codex.full_wrap_custody.v1",
+  "timestamp_utc": "2026-11-28T21:11:54.505366+00:00",
+  "evidence_commit": "0ce87955e3cc27a957a15c79e9bdadfd679f7b92",
+  "evidence_pull_request": 6,
+  "artifacts": {
+    "five_checks_count": 63,
+    "earlier_count": 68,
+    "total": 131,
+    "groups": {
+      "c22-five-checks": [
+        {
+          "path": "artifacts/analysis/c22-five-checks-20261128/README.md",
+          "sha256": "2ee341e02c9c6221724e9180d118628bdced43dcbfb3107fd53b9a11bad9b3db"
+        },
+        {
+          "path": "artifacts/analysis/c22-five-checks-20261128/execution-briefs/GDN-VEC4-ROUTE-AUDIT.md",
+          "sha256": "0282403c00e2d61dc4e5445ac683ebfd049bf277193153421bb2d6c8936dc19c"
+        },
+        {
+          "path": "artifacts/analysis/c22-five-checks-20261128/execution-briefs/IQ23-SWAR-COVERAGE.md",
+          "sha256": "34b1fa47cfbb2b1e02e91bd80a21e748b793560bc8234f0ef58c221051030239"
+        },
+        {
+          "path": "artifacts/analysis/c22-five-checks-20261128/execution-briefs/KPF-PRESSURE-RESTORE-REPLAY.md",
+          "sha256": "32c5519b2cfbc6b25fc0143c7359b5bb1e6bc2e07534ed0b20950cceb28682a5"
+        },
+        {
+          "path": "artifacts/analysis/c22-five-checks-20261128/execution-briefs/SHORT-REDUCE-DISPATCH.md",
+          "sha256": "6ad5915673ca35f073bddb5628e19bf6f1f0f55e5d6362263a3a727478621106"
+        },
+        {
+          "path": "artifacts/analysis/c22-five-checks-20261128/final-hardware-status.txt",
+          "sha256": "08129c2fea16fdbac832c2cff04a01b5c458c77c247b6337937736e8b95fd529"
+        },
+        {
+          "path": "artifacts/analysis/c22-five-checks-20261128/native-filings/codex-c22-p2-p5-dispatch-gpu-20261128.verdict.json",
+          "sha256": "cfaa743bbf814cd8a867136e9ff6d84bf50f85dde705f144629e4192a9e2297a"
+        },
+        {
+          "path": "artifacts/analysis/c22-five-checks-20261128/native-filings/p1-c22-state-copy-cpu-20261128.verdict.json",
+          "sha256": "a52cc84194589ce36ee470f7b468dfb3962c63c85c138db63a05887b943a3fc5"
+        },
+        {
+          "path": "artifacts/analysis/c22-five-checks-20261128/native-filings/p1-c22-state-copy-cpu-27b-20261128.verdict.json",
+          "sha256": "adcf4e1177d30c0a5d33c3531a81901511d9518dba73ee637092b0e444e031d2"
+        },
+        {
+          "path": "artifacts/analysis/c22-five-checks-20261128/native-filings/p1-c22-state-copy-cpu-barrier-20261128.verdict.json",
+          "sha256": "5e5d0a31a62c0da05b6e5630a442ecff1027b7a881968513424c320d80ab9ef3"
+        },
+        {
+          "path": "artifacts/analysis/c22-five-checks-20261128/native-filings/p1-c22-state-copy-cpu-pinned-20261128.verdict.json",
+          "sha256": "344a2b9ed61a4b572e74dbc2373d56e5052411131157bdedeae4c5579f681014"
+        },
+        {
+          "path": "artifacts/analysis/c22-five-checks-20261128/pre-integration-registration.patch",
+          "sha256": "aa34c000651447720e95f479e657f9c8093f872525b492d067e5afbab18ec263"
+        }
+      ],
+      "p1-state-copy-c22": [
+        {
+          "path": "artifacts/analysis/p1-state-copy-c22-20261128/KPF-STATE-COPY-CENSUS.json",
+          "sha256": "efc36105c7abe6c9f3add634f863b0bec12752957a2f1cbfa95058b028925e7f"
+        },
+        {
+          "path": "artifacts/analysis/p1-state-copy-c22-20261128/README.md",
+          "sha256": "be59d8d70a3b0a430a4156700a393087870231eaeb1ca8271b73945f63aa0025"
+        },
+        {
+          "path": "artifacts/analysis/p1-state-copy-c22-20261128/a3b-plain-aa.json",
+          "sha256": "2c0d6d307d87e703287a7d93142292dc915e26393cf3de35be323571def28f4b"
+        },
+        {
+          "path": "artifacts/analysis/p1-state-copy-c22-20261128/cpu-27b-aa.json",
+          "sha256": "e4cc1af5d1d3c4dcbdbd946f93c2fdd60d1dc9dd0a6bb11aa9bdea955f25968f"
+        },
+        {
+          "path": "artifacts/analysis/p1-state-copy-c22-20261128/cpu-27b-discovery.json",
+          "sha256": "bc8d2266986a061d748a0fa66cbea29c6516ff546419ed75fad0e2c39ac79e4d"
+        },
+        {
+          "path": "artifacts/analysis/p1-state-copy-c22-20261128/cpu-discovery.json",
+          "sha256": "3ee1b5ef8987cc6e08779144bef4288f0be691815fd51b65972c5abe8655c85d"
+        },
+        {
+          "path": "artifacts/analysis/p1-state-copy-c22-20261128/gpu-discovery.json",
+          "sha256": "5c6e75c3928602cfa58d3f02c97ec48461e6a1955f3399c4466a1b95fa621b83"
+        },
+        {
+          "path": "artifacts/analysis/p1-state-copy-c22-20261128/retained.json",
+          "sha256": "0c40e0a2a6d649c45c682170d677240ec48150a68ce88b414e247fc41ef2d8cf"
+        }
+      ],
+      "p2-p5-c22-dispatch": [
+        {
+          "path": "artifacts/analysis/p2-p5-c22-dispatch-20261128/GDN-VEC4-ROUTE-AUDIT.json",
+          "sha256": "95224598a7f2310a7ca6d66697dd3c43cf6ca54af6983752d64961ed9a9c6472"
+        },
+        {
+          "path": "artifacts/analysis/p2-p5-c22-dispatch-20261128/README.md",
+          "sha256": "05fc0df4b4d4f629142e14a685cfec8fa83bf2c1c7a6c98b976b8b502d61a1e8"
+        },
+        {
+          "path": "artifacts/analysis/p2-p5-c22-dispatch-20261128/SHORT-REDUCE-DISPATCH.json",
+          "sha256": "18f46796368c2cb4d72001c6fc394df2c2eb32e962c0caea56d962d9414fd523"
+        },
+        {
+          "path": "artifacts/analysis/p2-p5-c22-dispatch-20261128/audit.py",
+          "sha256": "abcd7fb79d171d2c3484f4c5ac261c8edcb905deee20a85a4f4ea28850ece4c9"
+        },
+        {
+          "path": "artifacts/analysis/p2-p5-c22-dispatch-20261128/isa-excerpts.txt",
+          "sha256": "fef99ea0fc5ac34a323ebc7f6ebfbdfa4f35a43b44e4e985921a0ebd3c630eb9"
+        },
+        {
+          "path": "artifacts/analysis/p2-p5-c22-dispatch-20261128/row-source.sha256",
+          "sha256": "21e33fd48044d7cf29b24074589219aec8cac99c604a99cf5f944902c2f640a6"
+        },
+        {
+          "path": "artifacts/analysis/p2-p5-c22-dispatch-20261128/rowflow.txt",
+          "sha256": "e91b9389284de2a23d1c8e3367b312ea916ac0f888b9aa0f466f5f2bccafb90b"
+        },
+        {
+          "path": "artifacts/analysis/p2-p5-c22-dispatch-20261128/screen-plan.md",
+          "sha256": "6a591bc9955d2d9199a815804bdf4befaec50118169a63e0317fb85b0a89b603"
+        }
+      ],
+      "p15-idle-recovery-c22": [
+        {
+          "path": "artifacts/analysis/p15-idle-recovery-c22-20261128/0001-server-keep-RAM-cache-blobs-until-both-restored-stat.patch",
+          "sha256": "17d8582715f7ece100ee648671677ff2a2ca6476fff643ee01ec3d4bebbd0936"
+        },
+        {
+          "path": "artifacts/analysis/p15-idle-recovery-c22-20261128/0002-server-save-idle-prompts-before-unified-KV-pressure-.patch",
+          "sha256": "793a48667baf4dedf838c0ee31af636d5a48a1016d069cd2fe377e2ab3ec4bf9"
+        },
+        {
+          "path": "artifacts/analysis/p15-idle-recovery-c22-20261128/0003-server-retry-prompt-restores-after-a-bounded-idle-pu.patch",
+          "sha256": "e36c49485654895dd4255b359511fd53c63da25bfe4161c2012ba613277be420"
+        },
+        {
+          "path": "artifacts/analysis/p15-idle-recovery-c22-20261128/KPF-PRESSURE-RESTORE-REPLAY.json",
+          "sha256": "d08fd1359eb83e81eed0fd71821bb68b05f90873b6744c48e8ae41a4aee2b031"
+        },
+        {
+          "path": "artifacts/analysis/p15-idle-recovery-c22-20261128/REPORT.md",
+          "sha256": "bcb7ce7042fca636750969cb884024b93a3b515da18b1f4379a399e207d45a21"
+        },
+        {
+          "path": "artifacts/analysis/p15-idle-recovery-c22-20261128/build-receipt.json",
+          "sha256": "2ac8e9bd9b300cb36eefad4c0e7e38be097c3beb05e961440d732e6d9ba45e0a"
+        },
+        {
+          "path": "artifacts/analysis/p15-idle-recovery-c22-20261128/build_candidate.py",
+          "sha256": "de67bf709c1bb8e171439da4b8ecc2e616c90d73861ee58c1daac4c8f7943716"
+        },
+        {
+          "path": "artifacts/analysis/p15-idle-recovery-c22-20261128/c22-server-pressure-recovery.patch",
+          "sha256": "8a99a4432adf1d29a7bbaaec45b527436434525313cc1bd42f53b0d1d07d79ba"
+        },
+        {
+          "path": "artifacts/analysis/p15-idle-recovery-c22-20261128/compare_functional.py",
+          "sha256": "088276fd1ef307b65b9d2eda49dc96582f3f738fff81fbbb3b1393d627675cc4"
+        },
+        {
+          "path": "artifacts/analysis/p15-idle-recovery-c22-20261128/functional-first.json.gz",
+          "sha256": "32710c55b8891106c600caf2116c92389181e8c38fce91f2097d06ac4f4049a6"
+        },
+        {
+          "path": "artifacts/analysis/p15-idle-recovery-c22-20261128/functional-repeat.json.gz",
+          "sha256": "147ae0d81300d9a1104abd5aa4a375d9dd0a27d8724714ebea042c0667d1def5"
+        },
+        {
+          "path": "artifacts/analysis/p15-idle-recovery-c22-20261128/functional-summary.json",
+          "sha256": "b64253252ac76e1a8e5bfd9bda27b0a5f0ba8c61fcbb420a47e680556111877d"
+        },
+        {
+          "path": "artifacts/analysis/p15-idle-recovery-c22-20261128/functional_replay.py",
+          "sha256": "250df3ef23baba1668a4890c6b82047b9e6be9f0def9fcd3122fb18ec6589516"
+        },
+        {
+          "path": "artifacts/analysis/p15-idle-recovery-c22-20261128/historical-census.json",
+          "sha256": "6a06ebb328623a0cf877a075d069524b875a355b61f1e953c68b32cdaa406d3b"
+        },
+        {
+          "path": "artifacts/analysis/p15-idle-recovery-c22-20261128/historical_census.py",
+          "sha256": "e74ec0d52d06b93674a41c353dcafdaa299634483a37ea022d83c34150fa5dac"
+        },
+        {
+          "path": "artifacts/analysis/p15-idle-recovery-c22-20261128/q1-grant.txt",
+          "sha256": "bf9c4484a2db39580e21a4bb449f8a5662c3461680053de4b867af3899980f6f"
+        },
+        {
+          "path": "artifacts/analysis/p15-idle-recovery-c22-20261128/q1-release.txt",
+          "sha256": "4f9b8030cb7b851c08acb90fcc5f1991aac13991606dd489a3bb90159f358528"
+        },
+        {
+          "path": "artifacts/analysis/p15-idle-recovery-c22-20261128/region-lock-witness.txt",
+          "sha256": "da3aee80dcadbd8e8f8fbaf8b420310903794e07f5e76527a054628c2423d076"
+        }
+      ],
+      "p3-iq23-sign-c22": [
+        {
+          "path": "artifacts/analysis/p3-iq23-sign-c22-20261128/IQ23-SWAR-COVERAGE.json",
+          "sha256": "49d250b77abe16331ee1b70ba69dddf7a24e98e59439c32b359316a5aa94f261"
+        },
+        {
+          "path": "artifacts/analysis/p3-iq23-sign-c22-20261128/README.md",
+          "sha256": "f5c7cf17bd495d2c31487df0ac2c518463cfae513846d2d9c9f05d25e4d71355"
+        },
+        {
+          "path": "artifacts/analysis/p3-iq23-sign-c22-20261128/arith.tsv.gz",
+          "sha256": "01c1a4b9e564f65a38ddcb0de243c66dc2a114289c761132ca92f80ea3849df8"
+        },
+        {
+          "path": "artifacts/analysis/p3-iq23-sign-c22-20261128/isa-census.json.gz",
+          "sha256": "033276bf11ffb6689a313829421dc4750313b9a3f0b84bcc449ab62b5f1c71df"
+        },
+        {
+          "path": "artifacts/analysis/p3-iq23-sign-c22-20261128/isa-census.py",
+          "sha256": "ac5256621167919ec81c9bfb031915964b7c564afbe05bcfeac277b332b448f7"
+        },
+        {
+          "path": "artifacts/analysis/p3-iq23-sign-c22-20261128/make-result.py",
+          "sha256": "81eb4b0841b82b175c877970c267787dfe625649ac20033329634073ac388db3"
+        },
+        {
+          "path": "artifacts/analysis/p3-iq23-sign-c22-20261128/prepare-oracle.py",
+          "sha256": "cea38abdb2cf6a847b40e4df4d3291c00bc46ecb56c9a98d84aa8eee9b89cce9"
+        },
+        {
+          "path": "artifacts/analysis/p3-iq23-sign-c22-20261128/replay.sh",
+          "sha256": "6b6284ad49254bb65e144723ce73b20b71ef6210e672cb49595a7e2af577e215"
+        },
+        {
+          "path": "artifacts/analysis/p3-iq23-sign-c22-20261128/rowflow-release.txt",
+          "sha256": "b0cfc036b7eecbd1ee0488d552164635c54cfa6f1acfc27fdec3283aa40eb015"
+        },
+        {
+          "path": "artifacts/analysis/p3-iq23-sign-c22-20261128/sign-oracle.cc",
+          "sha256": "c921f9e8361719eaf5fa7bc7364ae73a7fe89c0c53fbdf3aeeaa9d5dea5d3ebc"
+        },
+        {
+          "path": "artifacts/analysis/p3-iq23-sign-c22-20261128/sign-probe.hip",
+          "sha256": "57238542979d5a6c028b616a8b3441cab0055b0a4a09077a4627d658b4b55deb"
+        },
+        {
+          "path": "artifacts/analysis/p3-iq23-sign-c22-20261128/sign-probe.s.gz",
+          "sha256": "5d993f3b127eb5ef59eeb5131867c1e69d1025824c9150e1beebabc551b5610d"
+        },
+        {
+          "path": "artifacts/analysis/p3-iq23-sign-c22-20261128/tensor-directory.tsv.gz",
+          "sha256": "9987a1d286114dc9d75914ded07693cbfcd0ccbd3bae63e925d1225bd931f8fb"
+        },
+        {
+          "path": "artifacts/analysis/p3-iq23-sign-c22-20261128/tensor-inventory.json.gz",
+          "sha256": "2af92ab7009dd3ef88e6164972f4f0076bb434a486a52e9e44ca36a77b18d65a"
+        },
+        {
+          "path": "artifacts/analysis/p3-iq23-sign-c22-20261128/tensor-inventory.py",
+          "sha256": "4ee17225a3c954f4cfd74a236587dc63f69b80912f298aabbdebc7c222780ce4"
+        },
+        {
+          "path": "artifacts/analysis/p3-iq23-sign-c22-20261128/trace-census.json.gz",
+          "sha256": "32c6bb9c4afdb693094ebf106f4756667e867e8d89b38453ad014a0db9b448e4"
+        },
+        {
+          "path": "artifacts/analysis/p3-iq23-sign-c22-20261128/trace-census.py",
+          "sha256": "82d9ea35134034b577e59cdc5fa78eda6e11da1bbcc009fe424d282745fb7af3"
+        }
+      ],
+      "mmid-n10-c22": [
+        {
+          "path": "artifacts/analysis/mmid-n10-c22-20261128/README.md",
+          "sha256": "fbddccd718310b7b1815dd32f2b3550815264bb6c50c85c1d9e861d68a21847a"
+        },
+        {
+          "path": "artifacts/analysis/mmid-n10-c22-20261128/baseline/direct-pre-reset.ended",
+          "sha256": "93df1650410e855ef515ac4ff7900375211e2aa7e343c8cb68b87a6e00b86ca7"
+        },
+        {
+          "path": "artifacts/analysis/mmid-n10-c22-20261128/baseline/direct-pre-reset.log",
+          "sha256": "885284b45a4997e245f6ce5d9b85d0fae3ddad8c6342367544b588f802ca96f3"
+        },
+        {
+          "path": "artifacts/analysis/mmid-n10-c22-20261128/baseline/historical-c21-fail.json",
+          "sha256": "75bd9b312ee3aa98c1fcd99071757f1c12f2bff6f8c5a961f497c5504f8c21d5"
+        },
+        {
+          "path": "artifacts/analysis/mmid-n10-c22-20261128/baseline/overlapped-operator-smoke.json",
+          "sha256": "407425f5a3950638101748e4d3d0070a8240098d97d7476cc9ca2f6588e1a631"
+        },
+        {
+          "path": "artifacts/analysis/mmid-n10-c22-20261128/baseline/overlapped-operator-smoke.log",
+          "sha256": "6112692771138284fafc3cfa93e4a39a45b90100c018992c7b36969269904803"
+        },
+        {
+          "path": "artifacts/analysis/mmid-n10-c22-20261128/baseline/valid-units.jsonl",
+          "sha256": "6a6e9471541f58bf678bffbb506df6fa79007db47943beaaaa909508d58608b1"
+        },
+        {
+          "path": "artifacts/analysis/mmid-n10-c22-20261128/build/cpu-SHA256SUMS",
+          "sha256": "80338a403d89f9ca276b674dd0344f36329430e2d2f51c714f8214a2fa5a0662"
+        },
+        {
+          "path": "artifacts/analysis/mmid-n10-c22-20261128/build/cpu-identity.json",
+          "sha256": "ea1a70eeb2da3237d7e697a59ffdb2330a43167e1aa6be1ffc5acbe6fd2a6cfa"
+        },
+        {
+          "path": "artifacts/analysis/mmid-n10-c22-20261128/build/cpu-version.txt",
+          "sha256": "56f246c4e920ab68491eaa76e74b9724af3298ffe7db5b32d834e02bf3ec3e73"
+        },
+        {
+          "path": "artifacts/analysis/mmid-n10-c22-20261128/build/gpu-SHA256SUMS",
+          "sha256": "c4c9f4a29df7b7cc8769a7c955e61c0ed92d28fca41bb8f4bb7334673109db7c"
+        },
+        {
+          "path": "artifacts/analysis/mmid-n10-c22-20261128/build/gpu-identity.json",
+          "sha256": "f534828c80e91e2ca9105a0918a615799b22d3c2f7a07a552740bb9737d5845b"
+        },
+        {
+          "path": "artifacts/analysis/mmid-n10-c22-20261128/build/gpu-version.txt",
+          "sha256": "7231e0a479ccf5b8fb699ea8c645784903958e9ece9290be572eaebd3bb3fb68"
+        },
+        {
+          "path": "artifacts/analysis/mmid-n10-c22-20261128/model-inputs/A3B.sha256",
+          "sha256": "79b0c3d6573b679ab733716df4be920f831130a19572f8f2e733999c220bb5d5"
+        },
+        {
+          "path": "artifacts/analysis/mmid-n10-c22-20261128/model-inputs/FROZEN.json",
+          "sha256": "113dd897af04d3a5c5a8a3e30f5f60420953529c16ef3442cfb5fe69c2fb7a0f"
+        },
+        {
+          "path": "artifacts/analysis/mmid-n10-c22-20261128/model-inputs/Q38FN.verify.log",
+          "sha256": "5a5a7d2276b41cf517eece36eeb5b5203fb30d054fb4cce938bbbbbd3d7d930a"
+        },
+        {
+          "path": "artifacts/analysis/mmid-n10-c22-20261128/row-packets/SOURCE.sha256",
+          "sha256": "3873f9697b1188ad3acd5d6b0baa2f9fbdf8db81dd068defd46f1bc327047ac7"
+        },
+        {
+          "path": "artifacts/analysis/mmid-n10-c22-20261128/row-packets/check_complete.py",
+          "sha256": "3968420cf3e8e8183093b47cf5e5920a00de29c2f3aed881a2bffa43c152c08f"
+        },
+        {
+          "path": "artifacts/analysis/mmid-n10-c22-20261128/row-packets/guard-control.json",
+          "sha256": "6ef1cce0e7a6d75cc08aa0fe9f87dafdad2a37e930ed83492d9a302bc82525b2"
+        },
+        {
+          "path": "artifacts/analysis/mmid-n10-c22-20261128/row-packets/launch.sh",
+          "sha256": "9e1126cf0756a550f5081b5682036b7df4cab0630748d89fbd0182ae3807c957"
+        },
+        {
+          "path": "artifacts/analysis/mmid-n10-c22-20261128/row-packets/operators-r2.json",
+          "sha256": "c6dd33f26a8e8d96daedca3d386e227aabd51f82684a85d1ae68f64744cb71ec"
+        },
+        {
+          "path": "artifacts/analysis/mmid-n10-c22-20261128/row-packets/replay-aa-r2-withdrawn.json",
+          "sha256": "fdf1c42b346ac563e74d35ba26af61cc84a18db68a969c79f03dae8fd708706c"
+        },
+        {
+          "path": "artifacts/analysis/mmid-n10-c22-20261128/row-packets/replay-aa-r3-prepared.json",
+          "sha256": "8ee8e8ab9cb6a37f7145cfdbdfcfe65e52f9e0e36a71e05dbc9f87db76ae30ed"
+        },
+        {
+          "path": "artifacts/analysis/mmid-n10-c22-20261128/row-packets/spec.json",
+          "sha256": "6cc38db5f258e682aef4d774d042a8864f531ffa7bb4ba84979cafa7e99993b7"
+        },
+        {
+          "path": "artifacts/analysis/mmid-n10-c22-20261128/source/build.py",
+          "sha256": "2fbafe4732aea016c652f1c4b87b1f0766281d0e909f9ec9530724753b389ecd"
+        },
+        {
+          "path": "artifacts/analysis/mmid-n10-c22-20261128/source/c22-n10-travelling-tests.patch",
+          "sha256": "d67b5c33a4c4d659396eb1949a2f0f38cf6d03cc555dd4d5814d2c85ff8cf888"
+        },
+        {
+          "path": "artifacts/analysis/mmid-n10-c22-20261128/source/calibrate.py",
+          "sha256": "cb7272cc783374c50fa5182c9b5be768378f62572579afa6557f949453399b98"
+        },
+        {
+          "path": "artifacts/analysis/mmid-n10-c22-20261128/source/capture.cpp",
+          "sha256": "657a8ba4dba0f8dcb39d5aee70357138bc30438815d3856d1d1e1c09f9dcc231"
+        },
+        {
+          "path": "artifacts/analysis/mmid-n10-c22-20261128/source/compare.py",
+          "sha256": "22b91350b0f7d8b868a16304cf7067089c6a6ac0ffb5cd6cb027505ec005f870"
+        },
+        {
+          "path": "artifacts/analysis/mmid-n10-c22-20261128/source/gpuproof.py",
+          "sha256": "d65c9566bcb6ef06db74dfa380b7eca83061da48c42d2d054cacf85f67b6346c"
+        },
+        {
+          "path": "artifacts/analysis/mmid-n10-c22-20261128/source/mi210_job_lock.sh",
+          "sha256": "165660b79b9c9f5631938053616c7a152ce612e53637089420d9f2369b716977"
+        },
+        {
+          "path": "artifacts/analysis/mmid-n10-c22-20261128/source/prepare_inputs.py",
+          "sha256": "3c3cd19c9943c969cd51434cbbec4baf62a5081bb95e28fbb83d66d488182d7b"
+        }
+      ],
+      "ap-w66-preserve-quality": [
+        {
+          "path": "artifacts/analysis/ap-w66-preserve-quality-20261128/CHECKPOINT.json",
+          "sha256": "46d57537da733b394ebb27832b5d4ad7e9605706c2642183195091fc758d2313"
+        },
+        {
+          "path": "artifacts/analysis/ap-w66-preserve-quality-20261128/README.md",
+          "sha256": "dd9a433daa90dd50f99f05fc48629bb80fc6308f1a0aba59f668e5279a8e9596"
+        },
+        {
+          "path": "artifacts/analysis/ap-w66-preserve-quality-20261128/RESUME.md",
+          "sha256": "02d7a197abaceb7cff6988ab7412abc6e4c9bc5ff6ccd18945dd779c3502cc97"
+        },
+        {
+          "path": "artifacts/analysis/ap-w66-preserve-quality-20261128/SOURCE.sha256",
+          "sha256": "cacb515dc58011d6bc70829b0ee565cadf367ed8be6d0798fdb3dda059273991"
+        },
+        {
+          "path": "artifacts/analysis/ap-w66-preserve-quality-20261128/c22-provenance.json",
+          "sha256": "9f84cb452f8fdf2bfc480e23351e17698af0e2982258d83904055e5cf048bb9e"
+        },
+        {
+          "path": "artifacts/analysis/ap-w66-preserve-quality-20261128/case-provenance.json",
+          "sha256": "1cc2cf4a64d0d58b79fccc3af0aa8f6b35bc75aabbb8fbe92b79edcb22ed81fd"
+        },
+        {
+          "path": "artifacts/analysis/ap-w66-preserve-quality-20261128/code/check_complete.py",
+          "sha256": "1df3da28e36ce28f5d23a86fb90d6469c9517e95c00ccca0693288393158c3f1"
+        },
+        {
+          "path": "artifacts/analysis/ap-w66-preserve-quality-20261128/code/collect_results.py",
+          "sha256": "8eff57b95785326d8a3fe3c7d98db13202b901e9b26f32ef1118885a8caeeed6"
+        },
+        {
+          "path": "artifacts/analysis/ap-w66-preserve-quality-20261128/code/gpu_grade.py",
+          "sha256": "8ac52e00f3b43fd74b45ec4616c917e0b66c79ce91e9912ad90926a28fd11a21"
+        },
+        {
+          "path": "artifacts/analysis/ap-w66-preserve-quality-20261128/code/grade_candidate.py",
+          "sha256": "ae98b7002da042935a2614bf69c2141bc6a06067184843052fda9fe0072b1c85"
+        },
+        {
+          "path": "artifacts/analysis/ap-w66-preserve-quality-20261128/code/guarded_run.sh",
+          "sha256": "7592807c4ef6f93da1aab1e83df2bc0d32dfbdde57970eef3ce46c1c412227fd"
+        },
+        {
+          "path": "artifacts/analysis/ap-w66-preserve-quality-20261128/code/job.py",
+          "sha256": "7e7edd1a375c9384abb3f6a9ff69ee3988927dbb5b2b23dad9e2a4c856d8cb7e"
+        },
+        {
+          "path": "artifacts/analysis/ap-w66-preserve-quality-20261128/code/offline_grade.py",
+          "sha256": "c4da3f919fdf0af09fff96e1d6ca16c0488b8428ff399cd96c895eb88d9fe09e"
+        },
+        {
+          "path": "artifacts/analysis/ap-w66-preserve-quality-20261128/code/offline_wire.py",
+          "sha256": "49ef67d844e113b4c64b3ad0f7be55f723da2cbcd9341c59ab21da039591b67f"
+        },
+        {
+          "path": "artifacts/analysis/ap-w66-preserve-quality-20261128/code/prepare.py",
+          "sha256": "b7d51dd9474d2b3fa4487ac08918a14251b14ca19469a3397a1221dc517cb343"
+        },
+        {
+          "path": "artifacts/analysis/ap-w66-preserve-quality-20261128/code/prepare_rows.py",
+          "sha256": "88701311f3b074b419402e0aa739d4eee1a0c99985b279357f1021fd3b1fce2e"
+        },
+        {
+          "path": "artifacts/analysis/ap-w66-preserve-quality-20261128/code/replay_endpoint.py",
+          "sha256": "de726115ef8ef36a6791e07855413389a1be2cce14f63031892cf617732d8cd2"
+        },
+        {
+          "path": "artifacts/analysis/ap-w66-preserve-quality-20261128/code/summary_grade.py",
+          "sha256": "409df5a00d8bd4d5f335bf13beaf87c1e36d0b0e8e02c31a7dbe1b4b3e91525e"
+        },
+        {
+          "path": "artifacts/analysis/ap-w66-preserve-quality-20261128/offline-controls.json",
+          "sha256": "1f2bb9fe73b9e2e187e61b681cba57e832096ef5a3e1786da398db3830df6137"
+        },
+        {
+          "path": "artifacts/analysis/ap-w66-preserve-quality-20261128/pfxc-summary-positive.md",
+          "sha256": "47d854d927e3e51019873dc986044b46eca72da9eea69f5cf8213ec971ec5d43"
+        },
+        {
+          "path": "artifacts/analysis/ap-w66-preserve-quality-20261128/pfxc-summary-rubric.md",
+          "sha256": "b5820d81c135911e75f63a9e5b9c0f5f3c15eb40ccd393d7617e2e6941851f5a"
+        },
+        {
+          "path": "artifacts/analysis/ap-w66-preserve-quality-20261128/protocol.json",
+          "sha256": "95ef8d6058ea7fb0625b2d5c964896c14967da7aba547000cc3a57783b217788"
+        }
+      ],
+      "v11-campaign-checks": [
+        {
+          "path": "artifacts/analysis/v11-campaign-checks-20261128/README.md",
+          "sha256": "0f44b1b9bd4f9659e886e92a0a513928ecad9cab579cd7d58b8cfbc0791bf849"
+        },
+        {
+          "path": "artifacts/analysis/v11-campaign-checks-20261128/RELEASE-BOX-DRAFTS.md",
+          "sha256": "89d499d752fc3388149c9be6fea7874e125b58826f7383eb7f500a21eacea954"
+        },
+        {
+          "path": "artifacts/analysis/v11-campaign-checks-20261128/host-depth/direct-r2.json",
+          "sha256": "5b8102371cdbeaef59ccf2fdedfaf8ab6378f7b822d7c3cd394f092e06df3b0f"
+        },
+        {
+          "path": "artifacts/analysis/v11-campaign-checks-20261128/host-depth/host-depth-r2.patch",
+          "sha256": "68663ff4250c86404e19ed72eac75462a934189fe1b66b67d02ddc4461fafbe5"
+        },
+        {
+          "path": "artifacts/analysis/v11-campaign-checks-20261128/host-depth/native-r2.ended",
+          "sha256": "c628f68b2680785b81b1d2026ee235c3fc2e79f226475f9fce95acbfb30e6179"
+        },
+        {
+          "path": "artifacts/analysis/v11-campaign-checks-20261128/host-depth/native-r2.jsonl",
+          "sha256": "eed3f1cf60abaa872427b99c8df32196d43982c08e1f5172a1137a200ca65624"
+        },
+        {
+          "path": "artifacts/analysis/v11-campaign-checks-20261128/host-depth/pause-boundary.json",
+          "sha256": "dce5fde4683ae6ce91cae79e89141ddae380713089a41e756f814af4d0659737"
+        },
+        {
+          "path": "artifacts/analysis/v11-campaign-checks-20261128/host-depth/predecessor-smoke.json",
+          "sha256": "9193f16d1daa91bdc3fd7209b65c0007004280b8eb6dbaee2ecd44e34e898806"
+        },
+        {
+          "path": "artifacts/analysis/v11-campaign-checks-20261128/host-depth/prepare-resume.py",
+          "sha256": "c643444c2e7491ff53a8080784d80bf885e3348c18434871f4d7ae038a63d3f1"
+        },
+        {
+          "path": "artifacts/analysis/v11-campaign-checks-20261128/host-depth/profile.json",
+          "sha256": "a71d6b32758bc39fa5baaec67fc9b8194ad5e236fc2b0df067c5aba8ef764984"
+        },
+        {
+          "path": "artifacts/analysis/v11-campaign-checks-20261128/host-depth/row-spec.json",
+          "sha256": "a483e0d52828efe1ef3e609a360bafee66352bb8d65cfe64640e65e15c7f4339"
+        },
+        {
+          "path": "artifacts/analysis/v11-campaign-checks-20261128/host-depth/source.sha256",
+          "sha256": "a847bb0c80f676a380853aadd1008526d1e051e8188b692c7d8c30609e33374f"
+        },
+        {
+          "path": "artifacts/analysis/v11-campaign-checks-20261128/host-depth/successor-smoke.json",
+          "sha256": "a2c7163ddfaab2191ed2cf981a6623de822e4773e33ccf5bea3f5f874b24c36c"
+        },
+        {
+          "path": "artifacts/analysis/v11-campaign-checks-20261128/matrix-validation.txt",
+          "sha256": "5bc853bc3016d3fb6dfe529939dfcecc4f20fc20909604660ceacb998f7434c0"
+        }
+      ]
+    }
+  },
+  "native_filings": [
+    {
+      "row": "codex-c22-p2-p5-dispatch-gpu-20261128",
+      "verdict": "pass",
+      "answer": "CENSUS_CAPTURED",
+      "rc": 0,
+      "archived_verdict": "artifacts/analysis/c22-five-checks-20261128/native-filings/codex-c22-p2-p5-dispatch-gpu-20261128.verdict.json",
+      "active_verdict": "/mnt/raid0/llm/tmp/compute-flags/filing-done/codex-c22-p2-p5-dispatch-gpu-20261128.verdict.json",
+      "filed": "/mnt/raid0/llm/tmp/compute-flags/filing-done/codex-c22-p2-p5-dispatch-gpu-20261128.FILED",
+      "ended": "/mnt/raid0/llm/tmp/compute-flags/grants/codex-c22-p2-p5-dispatch-gpu-20261128.ended",
+      "manifest": "/mnt/raid0/llm/tmp/compute-flags/ready/codex-c22-p2-p5-dispatch-gpu-20261128.json",
+      "native": {
+        "path": "/mnt/raid0/llm/tmp/codex-ni-ak-pm16-20261030/p2-p5-c22-dispatch-20261128/out/RESULT.json",
+        "sha256": "7a44680f31b86b71775803786665df460cdecb2cc63d20bf1d16d1847ad3fba1"
+      },
+      "evaluator_evidence": null
+    },
+    {
+      "row": "p1-c22-state-copy-cpu-20261128",
+      "verdict": "inconclusive",
+      "answer": "INVALID_AFFINITY",
+      "rc": 0,
+      "archived_verdict": "artifacts/analysis/c22-five-checks-20261128/native-filings/p1-c22-state-copy-cpu-20261128.verdict.json",
+      "active_verdict": "/mnt/raid0/llm/tmp/compute-flags/filing-done/p1-c22-state-copy-cpu-20261128.verdict.json",
+      "filed": "/mnt/raid0/llm/tmp/compute-flags/filing-done/p1-c22-state-copy-cpu-20261128.FILED",
+      "ended": "/mnt/raid0/llm/tmp/compute-flags/grants/p1-c22-state-copy-cpu-20261128.ended",
+      "manifest": "/mnt/raid0/llm/tmp/compute-flags/ready/p1-c22-state-copy-cpu-20261128.json",
+      "native": {
+        "path": "/mnt/raid0/llm/tmp/kv-prefix-fork/p1-state-copy-c22-20261128/out/RESULT.json",
+        "sha256": "34dd8bbfe90dbb9963edd2403ede7d49b0d79986b5fb99518adba80057721b11"
+      },
+      "evaluator_evidence": {
+        "path": "/mnt/raid0/llm/tmp/kv-prefix-fork/p1-state-copy-c22-20261128/out/store.json",
+        "sha256": "04474d8ad6a00b53ae2590bf208f90a8c942111f8c187d15d851cb97980c25b5"
+      }
+    },
+    {
+      "row": "p1-c22-state-copy-cpu-barrier-20261128",
+      "verdict": "inconclusive",
+      "answer": "INVALID_AFFINITY",
+      "rc": 0,
+      "archived_verdict": "artifacts/analysis/c22-five-checks-20261128/native-filings/p1-c22-state-copy-cpu-barrier-20261128.verdict.json",
+      "active_verdict": "/mnt/raid0/llm/tmp/compute-flags/filing-done/p1-c22-state-copy-cpu-barrier-20261128.verdict.json",
+      "filed": "/mnt/raid0/llm/tmp/compute-flags/filing-done/p1-c22-state-copy-cpu-barrier-20261128.FILED",
+      "ended": "/mnt/raid0/llm/tmp/compute-flags/grants/p1-c22-state-copy-cpu-barrier-20261128.ended",
+      "manifest": "/mnt/raid0/llm/tmp/compute-flags/ready/p1-c22-state-copy-cpu-barrier-20261128.json",
+      "native": {
+        "path": "/mnt/raid0/llm/tmp/kv-prefix-fork/p1-state-copy-c22-20261128/barrier/out/RESULT.json",
+        "sha256": "5747d1e20b441ce04d9b64b609f136826ffa47be526c282a8f14b875f7ecada8"
+      },
+      "evaluator_evidence": {
+        "path": "/mnt/raid0/llm/tmp/kv-prefix-fork/p1-state-copy-c22-20261128/barrier/out/store.json",
+        "sha256": "588e97b00a93f15ddb7a505a1ebed638cbc13bbfd91d3147be7734ccce7c6e74"
+      }
+    },
+    {
+      "row": "p1-c22-state-copy-cpu-pinned-20261128",
+      "verdict": "pass",
+      "answer": "CENSUS_COMPLETE",
+      "rc": 0,
+      "archived_verdict": "artifacts/analysis/c22-five-checks-20261128/native-filings/p1-c22-state-copy-cpu-pinned-20261128.verdict.json",
+      "active_verdict": "/mnt/raid0/llm/tmp/compute-flags/filing-done/p1-c22-state-copy-cpu-pinned-20261128.verdict.json",
+      "filed": "/mnt/raid0/llm/tmp/compute-flags/filing-done/p1-c22-state-copy-cpu-pinned-20261128.FILED",
+      "ended": "/mnt/raid0/llm/tmp/compute-flags/grants/p1-c22-state-copy-cpu-pinned-20261128.ended",
+      "manifest": "/mnt/raid0/llm/tmp/compute-flags/ready/p1-c22-state-copy-cpu-pinned-20261128.json",
+      "native": {
+        "path": "/mnt/raid0/llm/tmp/kv-prefix-fork/p1-state-copy-c22-20261128/pinned/out/RESULT.json",
+        "sha256": "34dd8bbfe90dbb9963edd2403ede7d49b0d79986b5fb99518adba80057721b11"
+      },
+      "evaluator_evidence": {
+        "path": "/workspace/.worktrees/q8-convcore-20261127/artifacts/analysis/p1-state-copy-c22-20261128/cpu-discovery.json",
+        "sha256": "3ee1b5ef8987cc6e08779144bef4288f0be691815fd51b65972c5abe8655c85d"
+      }
+    },
+    {
+      "row": "p1-c22-state-copy-cpu-27b-20261128",
+      "verdict": "pass",
+      "answer": "CENSUS_COMPLETE",
+      "rc": 0,
+      "archived_verdict": "artifacts/analysis/c22-five-checks-20261128/native-filings/p1-c22-state-copy-cpu-27b-20261128.verdict.json",
+      "active_verdict": "/mnt/raid0/llm/tmp/compute-flags/filing-done/p1-c22-state-copy-cpu-27b-20261128.verdict.json",
+      "filed": "/mnt/raid0/llm/tmp/compute-flags/filing-done/p1-c22-state-copy-cpu-27b-20261128.FILED",
+      "ended": "/mnt/raid0/llm/tmp/compute-flags/grants/p1-c22-state-copy-cpu-27b-20261128.ended",
+      "manifest": "/mnt/raid0/llm/tmp/compute-flags/ready/p1-c22-state-copy-cpu-27b-20261128.json",
+      "native": {
+        "path": "/mnt/raid0/llm/tmp/kv-prefix-fork/p1-state-copy-c22-20261128/cpu-27b/out/RESULT.json",
+        "sha256": "d10fbf7d3efa4de4e04ac9d254df385301dfd6dfec231b4e60501160e5e2c9a6"
+      },
+      "evaluator_evidence": {
+        "path": "/workspace/.worktrees/q8-convcore-20261127/artifacts/analysis/p1-state-copy-c22-20261128/cpu-27b-discovery.json",
+        "sha256": "bc8d2266986a061d748a0fa66cbea29c6516ff546419ed75fad0e2c39ac79e4d"
+      }
+    }
+  ],
+  "native_trace_files": [
+    {
+      "path": "/mnt/raid0/llm/tmp/codex-ni-ak-pm16-20261030/p2-p5-c22-dispatch-20261128/out/native/df2/df2_kernel_trace.csv",
+      "sha256": "7f912d22eabc9eea687eacade9375fc97f9af7b718a7d4bac58e394b4058322a"
+    },
+    {
+      "path": "/mnt/raid0/llm/tmp/codex-ni-ak-pm16-20261030/p2-p5-c22-dispatch-20261128/out/native/mtp/mtp_kernel_trace.csv",
+      "sha256": "396dafe5a87ea0047b20318ee6d604134f2235dbbe41894b8d316563f7ae623a"
+    }
+  ],
+  "cleanup": {
+    "p1": [
+      {
+        "row": "p1-c22-state-copy-cpu-20261128",
+        "pid": 2582620,
+        "path": "/mnt/raid0/llm/tmp/kv-prefix-fork/p1-state-copy-c22-20261128/out/plain-off/cleanup.json",
+        "proc_absent": true
+      },
+      {
+        "row": "p1-c22-state-copy-cpu-20261128",
+        "pid": 2583085,
+        "path": "/mnt/raid0/llm/tmp/kv-prefix-fork/p1-state-copy-c22-20261128/out/plain-forwarding/cleanup.json",
+        "proc_absent": true
+      },
+      {
+        "row": "p1-c22-state-copy-cpu-20261128",
+        "pid": 2598154,
+        "path": "/mnt/raid0/llm/tmp/kv-prefix-fork/p1-state-copy-c22-20261128/out/mtp-off/cleanup.json",
+        "proc_absent": true
+      },
+      {
+        "row": "p1-c22-state-copy-cpu-barrier-20261128",
+        "pid": 2709285,
+        "path": "/mnt/raid0/llm/tmp/kv-prefix-fork/p1-state-copy-c22-20261128/barrier/out/plain-off/cleanup.json",
+        "proc_absent": true
+      },
+      {
+        "row": "p1-c22-state-copy-cpu-pinned-20261128",
+        "pid": 2777678,
+        "path": "/mnt/raid0/llm/tmp/kv-prefix-fork/p1-state-copy-c22-20261128/pinned/out/plain-off/cleanup.json",
+        "proc_absent": true
+      },
+      {
+        "row": "p1-c22-state-copy-cpu-pinned-20261128",
+        "pid": 2790052,
+        "path": "/mnt/raid0/llm/tmp/kv-prefix-fork/p1-state-copy-c22-20261128/pinned/out/plain-forwarding/cleanup.json",
+        "proc_absent": true
+      },
+      {
+        "row": "p1-c22-state-copy-cpu-pinned-20261128",
+        "pid": 2807275,
+        "path": "/mnt/raid0/llm/tmp/kv-prefix-fork/p1-state-copy-c22-20261128/pinned/out/mtp-off/cleanup.json",
+        "proc_absent": true
+      },
+      {
+        "row": "p1-c22-state-copy-cpu-27b-20261128",
+        "pid": 3246154,
+        "path": "/mnt/raid0/llm/tmp/kv-prefix-fork/p1-state-copy-c22-20261128/cpu-27b/out/plain-off/cleanup.json",
+        "proc_absent": true
+      },
+      {
+        "row": "p1-c22-state-copy-cpu-27b-20261128",
+        "pid": 3250442,
+        "path": "/mnt/raid0/llm/tmp/kv-prefix-fork/p1-state-copy-c22-20261128/cpu-27b/out/plain-forwarding/cleanup.json",
+        "proc_absent": true
+      },
+      {
+        "row": "p1-c22-state-copy-cpu-27b-20261128",
+        "pid": 3264236,
+        "path": "/mnt/raid0/llm/tmp/kv-prefix-fork/p1-state-copy-c22-20261128/cpu-27b/out/plain-off2/cleanup.json",
+        "proc_absent": true
+      }
+    ],
+    "p2_p5": [
+      {
+        "children": [],
+        "kfd_after": [],
+        "leftover_processes": [],
+        "pid": 2822783,
+        "returncode": 0,
+        "path": "/mnt/raid0/llm/tmp/codex-ni-ak-pm16-20261030/p2-p5-c22-dispatch-20261128/out/native/df2/cleanup.json",
+        "proc_absent": true
+      },
+      {
+        "children": [],
+        "kfd_after": [],
+        "leftover_processes": [],
+        "pid": 2859331,
+        "returncode": 0,
+        "path": "/mnt/raid0/llm/tmp/codex-ni-ak-pm16-20261030/p2-p5-c22-dispatch-20261128/out/native/mtp/cleanup.json",
+        "proc_absent": true
+      }
+    ],
+    "p15": [
+      {
+        "run": "first",
+        "pid": 2782436,
+        "proc_absent": true
+      },
+      {
+        "run": "first",
+        "pid": 2782639,
+        "proc_absent": true
+      },
+      {
+        "run": "first",
+        "pid": 2782867,
+        "proc_absent": true
+      },
+      {
+        "run": "first",
+        "pid": 2783086,
+        "proc_absent": true
+      },
+      {
+        "run": "first",
+        "pid": 2783290,
+        "proc_absent": true
+      },
+      {
+        "run": "first",
+        "pid": 2783491,
+        "proc_absent": true
+      },
+      {
+        "run": "first",
+        "pid": 2783699,
+        "proc_absent": true
+      },
+      {
+        "run": "first",
+        "pid": 2786274,
+        "proc_absent": true
+      },
+      {
+        "run": "first",
+        "pid": 2788812,
+        "proc_absent": true
+      },
+      {
+        "run": "first",
+        "pid": 2791633,
+        "proc_absent": true
+      },
+      {
+        "run": "first",
+        "pid": 2793586,
+        "proc_absent": true
+      },
+      {
+        "run": "first",
+        "pid": 2793788,
+        "proc_absent": true
+      },
+      {
+        "run": "first",
+        "pid": 2793993,
+        "proc_absent": true
+      },
+      {
+        "run": "first",
+        "pid": 2794247,
+        "proc_absent": true
+      },
+      {
+        "run": "first",
+        "pid": 2795225,
+        "proc_absent": true
+      },
+      {
+        "run": "first",
+        "pid": 2795626,
+        "proc_absent": true
+      },
+      {
+        "run": "first",
+        "pid": 2795836,
+        "proc_absent": true
+      },
+      {
+        "run": "first",
+        "pid": 2796067,
+        "proc_absent": true
+      },
+      {
+        "run": "first",
+        "pid": 2796285,
+        "proc_absent": true
+      },
+      {
+        "run": "first",
+        "pid": 2796521,
+        "proc_absent": true
+      },
+      {
+        "run": "first",
+        "pid": 2798802,
+        "proc_absent": true
+      },
+      {
+        "run": "first",
+        "pid": 2801199,
+        "proc_absent": true
+      },
+      {
+        "run": "first",
+        "pid": 2803624,
+        "proc_absent": true
+      },
+      {
+        "run": "first",
+        "pid": 2806020,
+        "proc_absent": true
+      },
+      {
+        "run": "repeat",
+        "pid": 2806585,
+        "proc_absent": true
+      },
+      {
+        "run": "repeat",
+        "pid": 2806874,
+        "proc_absent": true
+      },
+      {
+        "run": "repeat",
+        "pid": 2807076,
+        "proc_absent": true
+      },
+      {
+        "run": "repeat",
+        "pid": 2807477,
+        "proc_absent": true
+      },
+      {
+        "run": "repeat",
+        "pid": 2807787,
+        "proc_absent": true
+      },
+      {
+        "run": "repeat",
+        "pid": 2808022,
+        "proc_absent": true
+      },
+      {
+        "run": "repeat",
+        "pid": 2808839,
+        "proc_absent": true
+      },
+      {
+        "run": "repeat",
+        "pid": 2811457,
+        "proc_absent": true
+      },
+      {
+        "run": "repeat",
+        "pid": 2813709,
+        "proc_absent": true
+      },
+      {
+        "run": "repeat",
+        "pid": 2816192,
+        "proc_absent": true
+      },
+      {
+        "run": "repeat",
+        "pid": 2818053,
+        "proc_absent": true
+      },
+      {
+        "run": "repeat",
+        "pid": 2818255,
+        "proc_absent": true
+      },
+      {
+        "run": "repeat",
+        "pid": 2818463,
+        "proc_absent": true
+      },
+      {
+        "run": "repeat",
+        "pid": 2818669,
+        "proc_absent": true
+      },
+      {
+        "run": "repeat",
+        "pid": 2818876,
+        "proc_absent": true
+      },
+      {
+        "run": "repeat",
+        "pid": 2819090,
+        "proc_absent": true
+      },
+      {
+        "run": "repeat",
+        "pid": 2819292,
+        "proc_absent": true
+      },
+      {
+        "run": "repeat",
+        "pid": 2819494,
+        "proc_absent": true
+      },
+      {
+        "run": "repeat",
+        "pid": 2819695,
+        "proc_absent": true
+      },
+      {
+        "run": "repeat",
+        "pid": 2819896,
+        "proc_absent": true
+      },
+      {
+        "run": "repeat",
+        "pid": 2820098,
+        "proc_absent": true
+      },
+      {
+        "run": "repeat",
+        "pid": 2820320,
+        "proc_absent": true
+      },
+      {
+        "run": "repeat",
+        "pid": 2820537,
+        "proc_absent": true
+      },
+      {
+        "run": "repeat",
+        "pid": 2820738,
+        "proc_absent": true
+      }
+    ],
+    "host_depth": [
+      {
+        "pid": 71386,
+        "proc_absent": true
+      },
+      {
+        "pid": 71387,
+        "proc_absent": true
+      }
+    ],
+    "p3_release": [
+      "regions=q1 start=2026-11-28T20:10Z end=2026-11-28T20:36Z holds=q1 cpus=24-47,120-135",
+      "GRANT-RELEASED build-codex-p3-iq23-sign-c22-20261128T201114Z-bb3c48: ended by owner codex-p3-iq23-sign-c22 reason=P3_arithmetic,_retained-trace_census_and_independent_replay_complete; q1 free next tick",
+      "RELEASED build-codex-p3-iq23-sign-c22-20261128T201114Z-bb3c48",
+      "Active grant marker removed at 2026-11-28T20:27:18Z"
+    ],
+    "p15_release": [
+      "GRANT-RELEASED build-codex-p15-recovery-20261128-20261128T195651Z-d25dad: ended by owner codex-p15-recovery-20261128 reason=P15_pinned_functional_pair_completed_and_owned_server_PIDs_exited; q1 free next tick",
+      "RELEASED build-codex-p15-recovery-20261128-20261128T195651Z-d25dad"
+    ]
+  },
+  "archives": {
+    "n10": {
+      "path": "/mnt/raid0/llm/artifacts/private/mmid-n10-c22-20261128",
+      "manifest": "/mnt/raid0/llm/artifacts/private/mmid-n10-c22-20261128/SHA256SUMS",
+      "manifest_sha256": "bf355daec59466ba9b7822140ca9c14b2b82af278dd1f0b4037172053abdd5ca",
+      "declared_members": 165,
+      "verification": "archive exists; inventory digested; selected active packet files verified below"
+    },
+    "preservation": {
+      "path": "/mnt/raid0/llm/archive/compute-evidence/ap-w66-preserve-quality-20261128",
+      "custody": {
+        "path": "/mnt/raid0/llm/archive/compute-evidence/ap-w66-preserve-quality-20261128/CUSTODY.json",
+        "sha256": "95ea641f1da9faca12daf41a295fc33de90cf14581fe937c62c68bc62c5cfb80"
+      },
+      "inventory": {
+        "path": "/mnt/raid0/llm/archive/compute-evidence/ap-w66-preserve-quality-20261128/ARCHIVE-files.sha256",
+        "sha256": "c3ee19108b87a3eb7c6c8517c7be4b570f777b4ea74e21b63a0e3371473dd06b"
+      },
+      "declared_members": 6525,
+      "verification": "archive exists; inventory and custody digests verified against tracked checkpoint; archive payload not rehashed"
+    },
+    "host_depth": {
+      "path": "/mnt/raid0/llm/tmp/ak-q38fn-cpu-hostdepth-gate-20261125-r2",
+      "ledger": {
+        "path": "/mnt/raid0/llm/tmp/ak-q38fn-cpu-hostdepth-gate-20261125-r2/out/results.jsonl",
+        "sha256": "eed3f1cf60abaa872427b99c8df32196d43982c08e1f5172a1137a200ca65624"
+      },
+      "tracked_ledger": {
+        "path": "/workspace/.worktrees/q8-convcore-20261127/artifacts/analysis/v11-campaign-checks-20261128/host-depth/native-r2.jsonl",
+        "sha256": "eed3f1cf60abaa872427b99c8df32196d43982c08e1f5172a1137a200ca65624"
+      },
+      "valid_visits": 1,
+      "complete_blocks": 0,
+      "native_verdict": null
+    },
+    "mi210-matmul-census-20261127": {
+      "path": "/mnt/raid0/llm/archive/compute-evidence/mi210-matmul-census-20261127",
+      "manifest_receipts": [
+        {
+          "path": "/mnt/raid0/llm/archive/compute-evidence/mi210-matmul-census-20261127/ARCHIVE.sha256",
+          "sha256": "eec736f91ef02964d2022de3192fca4b36f9764c8f0bb655f74880e072927878"
+        },
+        {
+          "path": "/mnt/raid0/llm/archive/compute-evidence/mi210-matmul-census-20261127/NATIVE.sha256",
+          "sha256": "366d96025332cf8dfaf10714380620c9e04f1788e5f36bc0fcc4e541a63513be"
+        }
+      ],
+      "verification": "prior archive present; inventory receipts digested"
+    },
+    "q8-q15-tie-replay-20261127": {
+      "path": "/mnt/raid0/llm/archive/compute-evidence/q8-q15-tie-replay-20261127",
+      "manifest_receipts": [
+        {
+          "path": "/mnt/raid0/llm/archive/compute-evidence/q8-q15-tie-replay-20261127/RECEIPTS.sha256",
+          "sha256": "c7f7cb0dc53e67a19959352e3485483cfe2462beba839cbe5c24693ebf7eb0db"
+        },
+        {
+          "path": "/mnt/raid0/llm/archive/compute-evidence/q8-q15-tie-replay-20261127/SOURCE.sha256",
+          "sha256": "53ff78d3a1ab7244ab68d0bb9e9951efc73a6b128a0ac388c582d9f14db365c8"
+        }
+      ],
+      "verification": "prior archive present; inventory receipts digested"
+    }
+  },
+  "resume_source_checks": {
+    "codexni-mmid-n10-exact-20261128": [
+      {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/capture.cpp",
+        "sha256": "657a8ba4dba0f8dcb39d5aee70357138bc30438815d3856d1d1e1c09f9dcc231"
+      },
+      {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/capture",
+        "sha256": "38f52cd63c52b6376d7fbd7b339a33e0ee9eed82987d83b3d4e2aa579ddee13a"
+      },
+      {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/prepare_inputs.py",
+        "sha256": "3c3cd19c9943c969cd51434cbbec4baf62a5081bb95e28fbb83d66d488182d7b"
+      },
+      {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/compare.py",
+        "sha256": "22b91350b0f7d8b868a16304cf7067089c6a6ac0ffb5cd6cb027505ec005f870"
+      },
+      {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/calibrate.py",
+        "sha256": "cb7272cc783374c50fa5182c9b5be768378f62572579afa6557f949453399b98"
+      },
+      {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/gpuproof.py",
+        "sha256": "d65c9566bcb6ef06db74dfa380b7eca83061da48c42d2d054cacf85f67b6346c"
+      },
+      {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/check_complete.py",
+        "sha256": "3968420cf3e8e8183093b47cf5e5920a00de29c2f3aed881a2bffa43c152c08f"
+      },
+      {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/inputs/FROZEN.json",
+        "sha256": "e1c864c54e364c6b835737396949b9b6698b9a04b49fca9dd4fcb6c4394601ca"
+      },
+      {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/inputs/analysis-A3B.ids",
+        "sha256": "bc28b9005cd0ef17d769ee0a0640aafcdcccd3f3551e5afd079b24e4c6b3ddd8"
+      },
+      {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/inputs/analysis-Q38FN.ids",
+        "sha256": "bc28b9005cd0ef17d769ee0a0640aafcdcccd3f3551e5afd079b24e4c6b3ddd8"
+      },
+      {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/inputs/qualification-A3B.ids",
+        "sha256": "67d1f910969f25cdaf559cf93af1d27c07e77239ec45c39ce1591260a4d72371"
+      },
+      {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/inputs/qualification-Q38FN.ids",
+        "sha256": "67d1f910969f25cdaf559cf93af1d27c07e77239ec45c39ce1591260a4d72371"
+      },
+      {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/launch.sh",
+        "sha256": "9e1126cf0756a550f5081b5682036b7df4cab0630748d89fbd0182ae3807c957"
+      },
+      {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/mi210_job_lock.sh",
+        "sha256": "165660b79b9c9f5631938053616c7a152ce612e53637089420d9f2369b716977"
+      }
+    ],
+    "codexni-mmid-n10-ops-gpu-20261128-r2": [
+      {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-ops-gpu-20261128-r2/job.py",
+        "sha256": "3d6904300026b06a803a73b45b6c070cfab0e2f01b9f7e9b1a540f3628d1f373"
+      },
+      {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-ops-gpu-20261128-r2/gpuproof.py",
+        "sha256": "d65c9566bcb6ef06db74dfa380b7eca83061da48c42d2d054cacf85f67b6346c"
+      },
+      {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-ops-gpu-20261128-r2/check_complete.py",
+        "sha256": "016ff86d81a47547f83814ac2d688564c583645ecb2302ae0a63c379c7e86c98"
+      },
+      {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-ops-gpu-20261128-r2/launch.sh",
+        "sha256": "e996d6aa66258ac2118d95f92f815a8eab2a8ab2b0c76d36ea7238dd3923d3ec"
+      },
+      {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-ops-gpu-20261128-r2/mi210_job_lock.sh",
+        "sha256": "165660b79b9c9f5631938053616c7a152ce612e53637089420d9f2369b716977"
+      }
+    ],
+    "ak-q38fn-cpu-hostdepth-gate-20261125-r2": [
+      {
+        "path": "/mnt/raid0/llm/tmp/ak-q38fn-cpu-hostdepth-gate-20261125-r2/job.py",
+        "sha256": "54da96883337f8a5e884e16630d30f9aeed2e2bf1002091920a7bdf68df08954"
+      },
+      {
+        "path": "/mnt/raid0/llm/tmp/ak-q38fn-cpu-hostdepth-gate-20261125-r2/check_complete.py",
+        "sha256": "65a9daa792cc928e50703f4ac47535a43b1c18d501469bd99bf31f0e20775e4b"
+      },
+      {
+        "path": "/mnt/raid0/llm/tmp/ak-q38fn-cpu-hostdepth-gate-20261125-r2/launch.sh",
+        "sha256": "5dbeb836b1a85877ef42d902b505554e0f6c0b01a47b54facf7b0c3b172aee50"
+      },
+      {
+        "path": "/mnt/raid0/llm/tmp/ak-q38fn-cpu-hostdepth-gate-20261125-r2/ak_row_harness.py",
+        "sha256": "e6724337984071091808c6540f7ac448eb6b42692551cf7c9468f698b9c3e757"
+      },
+      {
+        "path": "/mnt/raid0/llm/tmp/ak-q38fn-cpu-hostdepth-gate-20261125-r2/inputs/long50k.txt",
+        "sha256": "fa4e0d6bea9c47b307178094b5bd48ef325d84e3aa007e16a31aa74ac4a9dec4"
+      }
+    ]
+  },
+  "remote_refs": [
+    {
+      "remote": "https://github.com/pestopoppa/llama.cpp.git",
+      "ref": "refs/heads/codex/c22-n10-20261128",
+      "checkpoint_commit": "21dee95ae1136f2e797dba329c52358e511991e2",
+      "live_ref": "21dee95ae1136f2e797dba329c52358e511991e2"
+    },
+    {
+      "remote": "https://github.com/pestopoppa/llama.cpp.git",
+      "ref": "refs/heads/codex/c22-p15-idle-recovery-20261128",
+      "checkpoint_commit": "ad4f4cae12b9c04f8ccc12af15116cb1ae873a35",
+      "live_ref": "ad4f4cae12b9c04f8ccc12af15116cb1ae873a35"
+    },
+    {
+      "remote": "https://github.com/pestopoppa/llama.cpp.git",
+      "ref": "refs/heads/llama.cpp-experimental-c22-q38fn-hostdepth-20261125",
+      "checkpoint_commit": "7816502dc438e7236bc77a0c09b790ebb0f7a140",
+      "live_ref": "7816502dc438e7236bc77a0c09b790ebb0f7a140"
+    },
+    {
+      "remote": "https://github.com/pestopoppa/llama.cpp.git",
+      "ref": "refs/heads/codex/llama.cpp-experimental-q8convcore-20261127",
+      "checkpoint_commit": "5c061bf85ea4e3e855216f33bf31cf1febbde6c6",
+      "live_ref": "5c061bf85ea4e3e855216f33bf31cf1febbde6c6"
+    },
+    {
+      "remote": "https://github.com/pestopoppa/epyc-inference-research.git",
+      "ref": "refs/heads/codex/v11-campaign-matrix-20261128",
+      "checkpoint_commit": "ea7a47da746698c9b4680a7be81c906877acc92d",
+      "live_ref": "ea7a47da746698c9b4680a7be81c906877acc92d"
+    },
+    {
+      "remote": "origin",
+      "ref": "refs/heads/codex/v11-n10-preserve-20261128",
+      "checkpoint_commit": "0ce87955e3cc27a957a15c79e9bdadfd679f7b92",
+      "live_ref": "55418aaa7505e6b0d9c41fe2358ca75cdfb82e07"
+    }
+  ],
+  "stores": {
+    "production_tree": {
+      "path": "/mnt/raid0/llm/llama.cpp",
+      "head": "ffc1bac82eeca6f9099e1ccd9ba49703c460a115",
+      "branch": "production-consolidated-v10",
+      "clean_tracked": true
+    },
+    "cpu": {
+      "production_symlink": "/mnt/raid0/llm/kernels/builds/cpu-20260921-ffc1bac82/bin",
+      "production_server": {
+        "path": "/mnt/raid0/llm/kernels/production/cpu/llama-server",
+        "sha256": "4483bcfc92c5c3bb0005df31e1c668cb565d49f7b40ba94f4df5a126cbbb648c"
+      },
+      "c22_manifests": [
+        {
+          "path": "/mnt/raid0/llm/kernels/builds/cpu-20261126-ce6fcbbde-c22-composite/BUILD-IDENTITY.json",
+          "sha256": "e4cd9b6f6ab7115c02920684c582687f325656a088e6482f33ff73f5d5f023c4"
+        },
+        {
+          "path": "/mnt/raid0/llm/kernels/builds/cpu-20261126-ce6fcbbde-c22-composite/SHA256SUMS",
+          "sha256": "1d2b7df60e9936554802539f166804d9faaa36fe27254cd3098b81ebb0beb74f"
+        }
+      ],
+      "n10_manifests": [
+        {
+          "path": "/mnt/raid0/llm/kernels/builds/cpu-20261128-21dee95ae-c22-n10/BUILD-IDENTITY.json",
+          "sha256": "ea1a70eeb2da3237d7e697a59ffdb2330a43167e1aa6be1ffc5acbe6fd2a6cfa"
+        },
+        {
+          "path": "/mnt/raid0/llm/kernels/builds/cpu-20261128-21dee95ae-c22-n10/SHA256SUMS",
+          "sha256": "80338a403d89f9ca276b674dd0344f36329430e2d2f51c714f8214a2fa5a0662"
+        }
+      ],
+      "selected_current_files": {
+        "c22": [
+          {
+            "path": "/mnt/raid0/llm/kernels/builds/cpu-20261126-ce6fcbbde-c22-composite/bin/libllama-server-impl.so",
+            "sha256": "0e5913ac75efedfe6baa547fff9f2bccc941fff8de8c98634f76b7b78e32750c"
+          },
+          {
+            "path": "/mnt/raid0/llm/kernels/builds/cpu-20261126-ce6fcbbde-c22-composite/bin/llama-server",
+            "sha256": "811475d0707823c9cdeba68fd06275cf05ac66556bde7060654af6296ed831c3"
+          }
+        ],
+        "n10": [
+          {
+            "path": "/mnt/raid0/llm/kernels/builds/cpu-20261128-21dee95ae-c22-n10/bin/libllama-server-impl.so",
+            "sha256": "794ab2b184eab0c1212ccee3adddbe051a37c6927041e79add23272d17b16886"
+          },
+          {
+            "path": "/mnt/raid0/llm/kernels/builds/cpu-20261128-21dee95ae-c22-n10/bin/llama-server",
+            "sha256": "571461272f94a58731f35ecf3985d143ec5c4db5f96c919071ccc5a3d47fa963"
+          }
+        ]
+      }
+    },
+    "gpu": {
+      "production_symlink": "/mnt/raid0/llm/kernels/builds/gpu-20260921-ffc1bac82/bin",
+      "production_server": {
+        "path": "/mnt/raid0/llm/kernels/production/gpu/llama-server",
+        "sha256": "2b49713f0e3c022132393bf302dab954a1e2c1974b91c28d01ce2d192abdfa7b"
+      },
+      "c22_manifests": [
+        {
+          "path": "/mnt/raid0/llm/kernels/builds/gpu-20261126-ce6fcbbde-c22-composite/BUILD-IDENTITY.json",
+          "sha256": "094423051b8904cce373ed2087391b7de17004c230d85c0e68bf5d8bc0e21cb6"
+        },
+        {
+          "path": "/mnt/raid0/llm/kernels/builds/gpu-20261126-ce6fcbbde-c22-composite/SHA256SUMS",
+          "sha256": "a04da4395f920e844cd78dffb3050b5033048283291ffc472864b58f3ed21e26"
+        }
+      ],
+      "n10_manifests": [
+        {
+          "path": "/mnt/raid0/llm/kernels/builds/gpu-20261128-21dee95ae-c22-n10/BUILD-IDENTITY.json",
+          "sha256": "f534828c80e91e2ca9105a0918a615799b22d3c2f7a07a552740bb9737d5845b"
+        },
+        {
+          "path": "/mnt/raid0/llm/kernels/builds/gpu-20261128-21dee95ae-c22-n10/SHA256SUMS",
+          "sha256": "c4c9f4a29df7b7cc8769a7c955e61c0ed92d28fca41bb8f4bb7334673109db7c"
+        }
+      ],
+      "selected_current_files": {
+        "c22": [
+          {
+            "path": "/mnt/raid0/llm/kernels/builds/gpu-20261126-ce6fcbbde-c22-composite/bin/libggml-hip.so.0.16.0",
+            "sha256": "cfcef975c62d4e8f8fefda03600c097de3de4cbe47369dd6c2db50123c8e77f8"
+          },
+          {
+            "path": "/mnt/raid0/llm/kernels/builds/gpu-20261126-ce6fcbbde-c22-composite/bin/libllama-server-impl.so",
+            "sha256": "06c92442c44573714b12ee73f08d3c194619d64e97118afd0e524fc2b93a971d"
+          },
+          {
+            "path": "/mnt/raid0/llm/kernels/builds/gpu-20261126-ce6fcbbde-c22-composite/bin/llama-server",
+            "sha256": "0e2bdb4c70f64fbf78791dd805aed37702324c02ef8d45d1f686c68ddf61cf4e"
+          }
+        ],
+        "n10": [
+          {
+            "path": "/mnt/raid0/llm/kernels/builds/gpu-20261128-21dee95ae-c22-n10/bin/libggml-hip.so.0.16.0",
+            "sha256": "53e55126a7e2c794caec7015fc8e1aadcbcc4e6c8114f4b22cb2c10542176449"
+          },
+          {
+            "path": "/mnt/raid0/llm/kernels/builds/gpu-20261128-21dee95ae-c22-n10/bin/libllama-server-impl.so",
+            "sha256": "0e6fe64efe702b150d3dd8293275a800112f5aa9f22d6368700d23cc3f4af394"
+          },
+          {
+            "path": "/mnt/raid0/llm/kernels/builds/gpu-20261128-21dee95ae-c22-n10/bin/llama-server",
+            "sha256": "817d6873064de09e4b789fbba59ec43b35c4094993247c9bd4883de115549db8"
+          }
+        ]
+      }
+    },
+    "p15": {
+      "candidate_impl": {
+        "path": "/mnt/raid0/llm/tmp/kv-prefix-fork/p15-idle-recovery-c22-20261128/build/libllama-server-impl.so",
+        "sha256": "35986678dd641544f962698d5e72a1046bad8e0fa00b4c4dc1f7c647697e4938"
+      },
+      "archive": {
+        "path": "/mnt/raid0/llm/tmp/kv-prefix-fork/p15-idle-recovery-c22-20261128/build/libserver-context.a",
+        "sha256": "472c43e249c640842f8880e2f0e6f8df52148c2bffa46ae9a79773670f015301"
+      },
+      "baseline_impl": {
+        "path": "/mnt/raid0/llm/kernels/builds/cpu-20261126-ce6fcbbde-c22-composite/bin/libllama-server-impl.so",
+        "sha256": "0e5913ac75efedfe6baa547fff9f2bccc941fff8de8c98634f76b7b78e32750c"
+      },
+      "experimental_series": [
+        "ad4f4cae12b9c04f8ccc12af15116cb1ae873a35",
+        "7935166ff5b9e7cf6c5e034c87f2548bce981e79",
+        "8de0f3f22d4259bc5d1c18163a8803bc94384f26",
+        "b1e1864cb6e9f8a012b0be422e6c72ab477ded62"
+      ]
+    }
+  },
+  "scratch_roots": [
+    {
+      "root": "/mnt/raid0/llm/tmp/kv-prefix-fork/p1-state-copy-c22-20261128",
+      "marker": "/mnt/raid0/llm/tmp/kv-prefix-fork/p1-state-copy-c22-20261128/.epyc-keep",
+      "created": true,
+      "reason": "P1 raw result and worker affinity evidence for four filed rows, including the two invalid captures and both census controls.",
+      "plan": "KEEP-MARKED"
+    },
+    {
+      "root": "/mnt/raid0/llm/tmp/codex-ni-ak-pm16-20261030/p2-p5-c22-dispatch-20261128",
+      "marker": "/mnt/raid0/llm/tmp/codex-ni-ak-pm16-20261030/p2-p5-c22-dispatch-20261128/.epyc-keep",
+      "created": true,
+      "reason": "P2/P5 exact native traces, failed smoke sources, placement and device-code custody needed for deterministic replay.",
+      "plan": "KEEP-MARKED"
+    },
+    {
+      "root": "/mnt/raid0/llm/tmp/kv-prefix-fork/p15-idle-recovery-c22-20261128",
+      "marker": "/mnt/raid0/llm/tmp/kv-prefix-fork/p15-idle-recovery-c22-20261128/.epyc-keep",
+      "created": true,
+      "reason": "P15 experimental source, build products, native fixture logs, and control and refused runs.",
+      "plan": "KEEP-MARKED"
+    },
+    {
+      "root": "/mnt/raid0/llm/tmp/p3-iq23-sign-c22-20261128",
+      "marker": "/mnt/raid0/llm/tmp/p3-iq23-sign-c22-20261128/.epyc-keep",
+      "created": true,
+      "reason": "P3 enumerated arithmetic, raw ISA, exact trace census and replay custody. KEEP.md explains the existing retention request.",
+      "plan": "KEEP-MARKED"
+    },
+    {
+      "root": "/mnt/raid0/llm/tmp/codexni-c22-n10-build-20261128",
+      "marker": "/mnt/raid0/llm/tmp/codexni-c22-n10-build-20261128/.epyc-keep",
+      "created": true,
+      "reason": "N10 isolated build configuration, linkage and compilation evidence.",
+      "plan": "KEEP-MARKED"
+    },
+    {
+      "root": "/mnt/raid0/llm/tmp/codexni-mmid-n10-aa-gpu-20261128",
+      "marker": "/mnt/raid0/llm/tmp/codexni-mmid-n10-aa-gpu-20261128/.epyc-keep",
+      "created": true,
+      "reason": "N10 original incumbent diagnostic and smoke provenance.",
+      "plan": "KEEP-MARKED"
+    },
+    {
+      "root": "/mnt/raid0/llm/tmp/codexni-mmid-n10-aa-gpu-20261128-r2",
+      "marker": "/mnt/raid0/llm/tmp/codexni-mmid-n10-aa-gpu-20261128-r2/.epyc-keep",
+      "created": true,
+      "reason": "N10 withdrawn incumbent retry provenance.",
+      "plan": "KEEP-MARKED"
+    },
+    {
+      "root": "/mnt/raid0/llm/tmp/codexni-mmid-n10-aa-gpu-20261128-r3",
+      "marker": "/mnt/raid0/llm/tmp/codexni-mmid-n10-aa-gpu-20261128-r3/.epyc-keep",
+      "created": true,
+      "reason": "N10 prepared retry and exclusion context for the pre-reboot checkpoint.",
+      "plan": "KEEP-MARKED"
+    },
+    {
+      "root": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128",
+      "marker": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/.epyc-keep",
+      "created": true,
+      "reason": "N10 exact unrun calibration packet, sealed inputs and capture harness required after authorized host preflight.",
+      "plan": "KEEP-MARKED"
+    },
+    {
+      "root": "/mnt/raid0/llm/tmp/codexni-mmid-n10-ops-gpu-20261128",
+      "marker": "/mnt/raid0/llm/tmp/codexni-mmid-n10-ops-gpu-20261128/.epyc-keep",
+      "created": true,
+      "reason": "N10 failed overlapping operator smoke and raw validity witness.",
+      "plan": "KEEP-MARKED"
+    },
+    {
+      "root": "/mnt/raid0/llm/tmp/codexni-mmid-n10-ops-gpu-20261128-r2",
+      "marker": "/mnt/raid0/llm/tmp/codexni-mmid-n10-ops-gpu-20261128-r2/.epyc-keep",
+      "created": true,
+      "reason": "N10 clean operator successor packet required after authorized host preflight.",
+      "plan": "KEEP-MARKED"
+    },
+    {
+      "root": "/mnt/raid0/llm/tmp/ap-w66-preserve-quality-20261128",
+      "marker": "/mnt/raid0/llm/tmp/ap-w66-preserve-quality-20261128/.epyc-keep",
+      "created": true,
+      "reason": "W66 live sealed preservation root, required by the documented resume command and private natural-completion inputs.",
+      "plan": "KEEP-MARKED"
+    },
+    {
+      "root": "/mnt/raid0/llm/tmp/ak-q38fn-cpu-hostdepth-gate-20261125-r2",
+      "marker": "/mnt/raid0/llm/tmp/ak-q38fn-cpu-hostdepth-gate-20261125-r2/.epyc-keep",
+      "created": true,
+      "reason": "Q38FN r2 partial native ledger, context, recipes, source seal and paused packet required to stage r3.",
+      "plan": "KEEP-MARKED"
+    },
+    {
+      "root": "/mnt/raid0/llm/tmp/codex-v11-campaign-matrix-20261128",
+      "marker": "/mnt/raid0/llm/tmp/codex-v11-campaign-matrix-20261128/.epyc-keep",
+      "created": true,
+      "reason": "Signed release-matrix preparation source worktree for the verified successor driver and post-host-preflight staging.",
+      "plan": "KEEP-MARKED"
+    }
+  ],
+  "scratch_declarations": [
+    {
+      "handoff": "kv-cache-program.md",
+      "finding": "Existing /mnt/raid0/llm/tmp/kv-prefix-fork parent covers P1/P15. List exact child roots for scoped planning and preserve their distinct custody."
+    },
+    {
+      "handoff": "autokernel-loop.md",
+      "finding": "Existing /mnt/raid0/llm/tmp/codex-ni-ak-pm16-20261030 parent covers P2/P5. List exact child and owned host-depth r2 where the gate is tracked."
+    },
+    {
+      "handoff": "quantization-and-low-bit.md",
+      "finding": "P3 root already declared. Recognized marker was added alongside KEEP.md."
+    },
+    {
+      "handoff": "kernel-champion-and-promotion.md",
+      "finding": "Declare the owned N10 source/build-packet and six N10 row roots explicitly. Add private archive and candidate build paths as retained references outside cleanup scope."
+    },
+    {
+      "handoff": "autopilot-program.md",
+      "finding": "Declare the exact W66 working resume root. Add the private W66 archive as a retained reference outside cleanup scope."
+    },
+    {
+      "handoff": "v11-promotion-checklist.md",
+      "finding": "Scratch is recorded as none despite the signed-matrix research worktree and paused host-depth r2 resume state. Declare exact roots where applicable."
+    }
+  ],
+  "data_reclaimed": false
+}

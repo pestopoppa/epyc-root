@@ -6,7 +6,7 @@
 
 > **Fold destination** (BRF-T1-F20, BRF-T1-1, route 1a, 2026-11-02): renamed from `autopilot-continuous-optimization.md`; absorbs 11 handoff(s) as `## Track:` sections at the end of this file (`autopilot-dashboard-fidelity-audit-2026-07-22.md`, `autopilot-decision-plane-audit-2026-07-22.md`, `batched-edit-parallel-apply.md`, `bep-dcp-falsification-harness.md`, `evidence-plane-event-sourcing-and-narrative.md`, `evidence-plane-instrument-repair.md`, `evidence-plane-ledger-and-sequential-verdicts.md`, `loops-and-dashboards-audit-2026-07-05.md`, `objective-task-rate-goodput.md`, `orchestration-robustness-audit-2026-07-11.md`, `scaffold-autopilot-cost-lever-deployment.md`). The body above the first track is the former `autopilot-continuous-optimization.md`.
 
-**Scratch**: `/mnt/raid0/llm/tmp/codex3-apme3-p66-checkpoint-20261031/` (checkpoint metadata scratch)
+**Scratch**: `/mnt/raid0/llm/tmp/codex3-apme3-p66-checkpoint-20261031/` (checkpoint metadata scratch) · `/mnt/raid0/llm/tmp/ap-w66-preserve-quality-20261128`
 
 > **Current checkpoint — 2026-09-25.** AutoPilot remains intentionally stopped; inference resources are operator-owned. Production baseline evidence is ratified on the frozen v10 kernel. Any restart remains a separate explicit operator action. The immediate research-intake path freezes the existing EPYC replay inputs under **AP-DGM-PROV**, runs the Shinka-style control in **SEQ-SHINKA-1**, and only then adds DGM/HGM formulas under **AP-DGM-SEL**. No selector, objective transform, or autonomous-science result has production authority.
 
