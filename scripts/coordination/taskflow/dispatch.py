@@ -43,7 +43,7 @@ from pathlib import Path
 
 _HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(_HERE.parent))
-from taskflow import brief as B, external_refs, schema, verify  # noqa: E402
+from taskflow import brief as B, external_refs, paid_diagnostic, schema, verify  # noqa: E402
 from taskflow.harness import local_llm  # noqa: E402
 
 ROOT = _HERE.parents[2]
@@ -1058,7 +1058,7 @@ def gitnexus_trigger(batch_id: str, enabled: bool = True, script: Path | None = 
 CORRECTION_CAPS = {"wall_s": 300, "turns": 12, "tokens": 32768}
 CORRECTABLE = {"syntax-fail", "tests-fail", "vacuous-acceptance", "contract-fail", "done-when-fail"}
 ATTEMPT_OUTPUTS = ("brief1", "brief2", "brief-checks", "worker", "correction", "worker.patch", "correction.patch",
-                   "diff.patch", "worker-checks", "correction-checks")
+                   "diff.patch", "worker-checks", "correction-checks", paid_diagnostic.RECEIPT_NAME)
 
 
 def sandbox_checks(lane: Path, commands: list[str], timeout_s: int, **kwargs) -> list[dict]:
@@ -1151,7 +1151,8 @@ def _correction(task: dict, workers: list[dict], v: dict, deadline: float) -> tu
 
 
 def run(tasks: list[dict], endpoint: str, out: Path, apply: bool, use_reviewer: bool, family: str = "local", gnx_trigger: bool = True,
-        wall_budget: dict | None = None, check_fresh: bool = True) -> list[dict]:
+        wall_budget: dict | None = None, check_fresh: bool = True, *,
+        paid_diagnostics: paid_diagnostic.PaidDiagnostics | None = None) -> list[dict]:
     out.mkdir(parents=True, mode=0o700, exist_ok=True)
     run_id = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     gitnexus_trigger(run_id, gnx_trigger)
@@ -1169,6 +1170,8 @@ def run(tasks: list[dict], endpoint: str, out: Path, apply: bool, use_reviewer: 
         row = {"n": n, "key": task["key"], "handoff": task["handoff"], "repo": task["repo"], "kind": task.get("kind"),
                "tier": task.get("tier"), "family": family, "wall_budget_s": task["budget"].get("wall_s")}
         local = family == "local"
+        if local:
+            row["paid_diagnostic"] = paid_diagnostic.no_request()
         deadline = time.monotonic() + task["budget"]["wall_s"]
         try:
             repo, lane, base = make_lane(task, tdir, f"taskflow/{run_id}/{n:02d}-{hashlib.sha1(str(tdir).encode()).hexdigest()[:6]}")  # r4: same-second collision
@@ -1276,6 +1279,11 @@ def run(tasks: list[dict], endpoint: str, out: Path, apply: bool, use_reviewer: 
                        errors=w["errors"][:3])
             if v.get("hold"):
                 row["held"] = v["hold"]       # D3: accepted: pending -> the owner accepts brief + result at wrap-up
+            if (local and paid_diagnostics is not None and row.get("correction") == "dispatched"
+                    and v["verdict"] == "rejected" and v["reason"] == "tests-fail" and not _env_test_failure(v)):
+                accounting = paid_diagnostic.diagnose(paid_diagnostics, task, base, v, receipts, deadline)
+                if accounting is not None:
+                    row["paid_diagnostic"] = accounting
             if apply and v["verdict"] == "verified" and not v.get("hold"):
                 row["applied"] = apply_tick(task, lane, v, w)
         except _EndRun:

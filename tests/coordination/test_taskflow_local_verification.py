@@ -77,6 +77,10 @@ def test_dispatch_checks_then_applies_at_most_one_bounded_correction(tmp_path, m
     assert row["tokens"] == {"prompt": 100, "cached": 60, "uncached": 40, "output": 80}
     assert row["worker_wall_s"] == 1
     assert row["local_verification"][0]["reason"] == "tests-fail"
+    assert row["paid_diagnostic"] == {"state": "not-requested", "attempts": 0, "packet_bytes": 0,
+                                      "exported_fields": [], "usage": dict.fromkeys(
+                                          dispatch.paid_diagnostic.USAGE_KEYS, 0)}
+    assert not (out / "t00" / "paid-diagnostic.json").exists()
     assert "+answer = 11" in (out / "t00" / "worker.patch").read_text()
     assert json.loads((out / "t00" / "status.json").read_text())["verdict"] == version
 
@@ -92,6 +96,118 @@ def test_worker_stop_blocks_correction_and_review(tmp_path, monkeypatch, draft, 
     assert row["verdict"] == "rejected"
     assert len(row["local_verification"]) == 1
     assert calls == []
+
+
+@pytest.mark.parametrize("case", ["success", "timeout", "partial", "wrong-check", "wrong-task", "wrong-base",
+                                  "wrong-repo", "wrong-text", "tampered-task", "local-timeout", "local-pass"])
+def test_paid_diagnostic_is_bound_and_exports_only_the_category(tmp_path, monkeypatch, draft, case):
+    from dataclasses import replace
+
+    dispatch, task, lane, calls = draft
+    paid = dispatch.paid_diagnostic
+    prompt = "private-prompt-marker"
+    command = "python3 check.py private-command-marker"
+    session = "private-session-marker"
+    patch = "private-patch-marker"
+    log = "private-raw-log-marker"
+    grep = "grep -q expected check.py"
+    task.update(goal=prompt, text_sha=dispatch.schema.text_sha(prompt),
+                test_cmds=[command, grep], done_when=f"`{command}`")
+    base = _git(lane, "rev-parse", "HEAD")
+    approval = paid.ApprovedCheck(task["key"], task["repo"], task["text_sha"], base, command)
+    mismatches = {"wrong-check": {"command": "python3 other.py"}, "wrong-task": {"task_key": "OTHER"},
+                  "wrong-base": {"base": "old-revision"}, "wrong-repo": {"repo": "other-repo"},
+                  "wrong-text": {"text_sha": "t:other-task"}}
+    approval = replace(approval, **mismatches.get(case, {}))
+    if case == "tampered-task":
+        task["goal"] = "tampered task with copied text hash"
+    out = tmp_path / "out"
+
+    def spawn(packet, cwd, run_dir, endpoint, family, *, prior_run=None):
+        calls.append(run_dir.name)
+        if prior_run:
+            assert log in packet["local_verification_feedback"]
+        value = 42 if case == "local-pass" and prior_run else (12 if prior_run else 11)
+        (cwd / "answer.py").write_text(f"# {patch}\nanswer = {value}\n")
+        run_dir.mkdir()
+        (run_dir / "session.json").write_text(json.dumps({"private": session}))
+        return _worker()
+
+    def checks(cwd, commands, timeout_s, **kwargs):
+        calls.append("check")
+        results = dispatch.verify.run_tests(cwd, commands)
+        assert results[-1]["cmd"] == grep and results[-1]["rc"] == 0
+        for result in results:
+            result["tail"] += log
+            if case == "local-timeout":
+                result["rc"] = 124
+        return results
+
+    receipt_path = out / "t00" / "paid-diagnostic.json"
+    sent = []
+
+    def request(wire, timeout):
+        calls.append("provider")
+        sent.append(wire)
+        assert timeout > 0
+        pending = json.loads(receipt_path.read_text())
+        assert pending["accounting"]["state"] == "request-started"
+        assert pending["accounting"]["usage"] == dict.fromkeys(paid.USAGE_KEYS)
+        if case == "timeout":
+            raise TimeoutError("provider-sensitive-response")
+        if case == "partial":
+            return {"usage": {"input_tokens": 24, "output_tokens": 8}}
+        return {"usage": {"input_tokens": 24, "cached_input_tokens": 4, "output_tokens": 8},
+                "guidance": "Ask the local owner to inspect the check.", "extra": "not a receipt field"}
+
+    monkeypatch.setattr(dispatch.local_llm, "spawn", spawn)
+    monkeypatch.setattr(dispatch, "sandbox_checks", checks)
+    row, = dispatch.run([task], "http://127.0.0.1:1/v1", out, True, True, check_fresh=False, gnx_trigger=False,
+                        paid_diagnostics=paid.PaidDiagnostics((approval,), request))
+    accounting = row["paid_diagnostic"]
+    assert json.loads((out / "ledger.jsonl").read_text())["paid_diagnostic"] == accounting
+    expected_calls = ["worker", "check"]
+    if case != "local-timeout":
+        expected_calls += ["correction", "check"]
+    if case == "local-pass":
+        expected_calls += ["tick"]
+    if case not in ("success", "timeout", "partial"):
+        assert accounting == paid.no_request()
+        assert not sent and not receipt_path.exists()
+        assert calls == expected_calls
+        return
+
+    assert row["verdict"] == "rejected"
+    assert row["reason"] == "tests-fail"
+    assert calls == expected_calls + ["provider"]
+    wire, = sent
+    packet = json.loads(wire)
+    assert packet == {"schema": "epyc.taskflow.paid-diagnostic.v1", "packet_id": packet["packet_id"],
+                      "outcome": "local-check-failed-after-correction"}
+    assert len(packet["packet_id"]) == 32 and int(packet["packet_id"], 16) >= 0
+    assert all(value.encode() not in wire for value in (prompt, session, patch, log, command, base, task["text_sha"],
+                                                       "check.py", task["key"], task["repo"]))
+    assert accounting["attempts"] == 1 and accounting["packet_bytes"] == len(wire)
+    assert accounting["exported_fields"] == list(packet)
+    assert receipt_path.stat().st_mode & 0o777 == 0o600
+    receipt = json.loads(receipt_path.read_text())
+    assert receipt["packet"] == packet
+    assert receipt["accounting"] == accounting
+    assert receipt["binding"] == {"task_key": task["key"], "repo": task["repo"], "text_sha": task["text_sha"],
+                                  "base": base, "command": command, "scope": "check-failure-category-v1"}
+    if case == "timeout":
+        assert accounting["state"] == "timeout"
+        assert accounting["usage"] == dict.fromkeys(paid.USAGE_KEYS)
+        assert "provider-sensitive-response" not in receipt_path.read_text()
+    elif case == "partial":
+        assert accounting["state"] == "completed"
+        assert accounting["usage"] == {"input_tokens": 24, "cached_input_tokens": None,
+                                       "uncached_input_tokens": None, "output_tokens": 8}
+    else:
+        assert accounting["state"] == "completed"
+        assert accounting["usage"] == {"input_tokens": 24, "cached_input_tokens": 4,
+                                       "uncached_input_tokens": 20, "output_tokens": 8}
+        assert receipt["guidance"] == "Ask the local owner to inspect the check."
 
 
 def test_mutable_check_is_held_even_if_reviewer_passes(tmp_path, monkeypatch, draft):
@@ -183,3 +299,30 @@ def test_resumed_output_uses_a_fresh_private_receipt_directory(tmp_path, monkeyp
     assert earlier.parent.stat().st_mode & 0o777 == 0o700
     assert original.read_text() == "previous receipt"
     assert row["receipt_dir"].split("/")[-1].startswith("attempt-")
+
+def test_paid_invariant_uses_only_explicit_owner_text(tmp_path):
+    import json
+    import time
+    from taskflow import paid_diagnostic as paid, schema
+
+    goal = "Keep a public output table well formed"
+    task = {"key": "case", "goal": goal, "repo": "private", "text_sha": schema.text_sha(goal)}
+    approved = paid.ApprovedCheck("case", "private", task["text_sha"], "rev", "check",
+                                  "Each public table row must contain four cells.")
+    received = []
+    def request(data, timeout):
+        received.append(json.loads(data))
+        return {}
+
+    verdict = {"reason": "tests-fail", "evidence": {"commands": [
+        {"cmd": "check", "rc": 1, "tail": "private source and failure details"}]}}
+    result = paid.diagnose(paid.PaidDiagnostics((approved,), request), task, "rev", verdict,
+                           tmp_path, time.monotonic() + 30)
+    assert result["state"] == "completed"
+    assert set(received[0]) == {"schema", "packet_id", "outcome", "expected_invariant"}
+    assert received[0]["expected_invariant"] == approved.public_invariant
+    assert "private" not in json.dumps(received)
+    with pytest.raises(ValueError):
+        paid.ApprovedCheck("case", "repo", "sha", "rev", "check", "first\nsecond")
+    with pytest.raises(ValueError):
+        paid.ApprovedCheck("case", "repo", "sha", "rev", "check", "é" * 129)
