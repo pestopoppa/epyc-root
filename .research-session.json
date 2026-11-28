@@ -6,8 +6,8 @@
     "retained_at": "1f30474acedff83f1154b6248aba99dcb348f4cb:.research-session.json"
   },
   "lane_head": "1f30474acedff83f1154b6248aba99dcb348f4cb",
-  "stage": 1,
-  "phase": "stage1-ingested",
+  "stage": 3,
+  "phase": "stage2-closed-awaiting-plan-approval",
   "entries_remaining": [],
   "entries_processed": [
     "intake-3033",
@@ -21,7 +21,14 @@
     "intake-3041",
     "intake-3042",
     "intake-3043",
-    "intake-3044"
+    "intake-3044",
+    "intake-3045",
+    "intake-3046",
+    "intake-3047",
+    "intake-3048",
+    "intake-3049",
+    "intake-3050",
+    "intake-3051"
   ],
   "steering_ledger": [
     {
@@ -229,7 +236,7 @@
       "terminal_mapping": null
     }
   ],
-  "last_checkpoint": "2026-11-28T16:17:01.866985+00:00",
+  "last_checkpoint": "2026-11-28T16:17:55.565942+00:00",
   "stage1": {
     "selected_primary_priority": [
       "intake-3035",
@@ -247,5 +254,96 @@
     ],
     "dedup": "12 submitted unique URLs, no exact URL/arXiv ID collisions. NOOA repo intake-2280, idle-slot stall intake-2809, existing GEAK/TileLang family and GSQ antecedents are adjacent, not primary duplicates.",
     "decision": "All ranked primary and selected expansions accepted by operator in advance."
+  },
+  "stage2_dived": [
+    "intake-3033",
+    "intake-3034",
+    "intake-3035",
+    "intake-3036",
+    "intake-3037",
+    "intake-3038",
+    "intake-3039",
+    "intake-3040",
+    "intake-3041",
+    "intake-3042",
+    "intake-3043",
+    "intake-3044",
+    "intake-3045",
+    "intake-3046",
+    "intake-3047",
+    "intake-3048",
+    "intake-3049",
+    "intake-3050",
+    "intake-3051"
+  ],
+  "sweeps": [
+    {
+      "sweep": 1,
+      "entries": [
+        "intake-3033",
+        "intake-3034",
+        "intake-3035",
+        "intake-3036",
+        "intake-3037",
+        "intake-3038",
+        "intake-3039",
+        "intake-3040",
+        "intake-3041",
+        "intake-3042",
+        "intake-3043",
+        "intake-3044"
+      ],
+      "purpose": "Submitted sources."
+    },
+    {
+      "sweep": 2,
+      "entries": [
+        "intake-3045",
+        "intake-3046",
+        "intake-3047",
+        "intake-3048",
+        "intake-3049"
+      ],
+      "purpose": "Scale API, native-GGUF quality protocol, wave64 reduction, CPU grid lowering, model-managed eviction."
+    },
+    {
+      "sweep": 3,
+      "entries": [
+        "intake-3050",
+        "intake-3051"
+      ],
+      "purpose": "Independent history-order control and equal-size quant fidelity comparison. No new decision-changing leads requiring sweep four."
+    }
+  ],
+  "expansion_refused": [
+    {
+      "seed": "intake-3037",
+      "reason": "Metal sibling #33189 benchmarks another device and cannot establish C22 operator exposure."
+    },
+    {
+      "seed": "intake-3039",
+      "reason": "GEAK-evo archive and tier-map code were inspected in the parent release. KernelBench-Verified already has intake-1085."
+    },
+    {
+      "seed": "intake-3041",
+      "reason": "Canonical NOOA repository is already intake-2280. Pinned endpoint reviewed in the paper dive; further repair-policy variants answer the same guarded transfer question."
+    },
+    {
+      "seed": "intake-3042",
+      "reason": "Authorization design and benign controls are covered; broader threat-suite or policy-system reproduction is outside the proposed defensive audit."
+    },
+    {
+      "seed": "intake-3043",
+      "reason": "Additional training and architectural baselines do not change the compatible-checkpoint trigger."
+    },
+    {
+      "seed": "intake-3038",
+      "reason": "GSQ/RCO method families and Inkling base/DSpark antecedents already have records or coverage; no new training reproduction needed for model placement."
+    }
+  ],
+  "second_reader": {
+    "status": "reviewed",
+    "claims": 39,
+    "basis": "Independent re-read per anchor plus containment replay. Scope refinements for state allegiance, carry-free grid, prefill tokens, restore retry and end-of-turn eviction incorporated."
   }
 }
