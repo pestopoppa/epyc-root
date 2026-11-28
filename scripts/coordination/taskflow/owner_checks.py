@@ -31,6 +31,7 @@ class ValidatorFile:
 class OwnerCommand:
     command: str
     success_marker: str | None = None
+    surfaces: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -43,6 +44,7 @@ class OwnerChecks:
     validators: tuple[ValidatorFile, ...]
     commands: tuple[OwnerCommand, ...]
     feedback: str = DEFAULT_FEEDBACK
+    required_surfaces: tuple[str, ...] = ()
 
     def matches(self, task: dict, base: str) -> bool:
         goal = task.get("goal")
@@ -85,12 +87,19 @@ def run(config: OwnerChecks, lane: Path, verdict: dict, out: Path, run_checks, *
                "text_sha": config.text_sha, "base": config.base, "candidate": candidate,
                "scope": config.paths, "changed_paths": changed,
                "mechanical": {"verdict": verdict["verdict"], "reason": verdict["reason"]},
-               "validators": [], "checks": [], "state": "unavailable"}
+               "validators": [], "checks": [], "state": "unavailable",
+               "required_surfaces": config.required_surfaces}
     try:
         if verdict["reason"] != "mechanical":
             raise ValueError("owner check requires mechanical success")
         if not config.paths or not changed or not set(changed) <= set(config.paths):
             raise ValueError("candidate is outside the owner check scope")
+        declared = [surface for check in config.commands for surface in check.surfaces]
+        if any(not isinstance(surface, str) or not surface.strip()
+               for surface in (*config.required_surfaces, *declared)):
+            raise ValueError("owner check surfaces must be nonempty names")
+        if not set(config.required_surfaces) <= set(declared):
+            raise ValueError("owner checks do not cover all required output surfaces")
         commands = [check.command for check in config.commands]
         if not config.validators or not commands or any(not command.strip() for command in commands):
             raise ValueError("owner checks require pinned validators and nonempty commands")
@@ -108,7 +117,7 @@ def run(config: OwnerChecks, lane: Path, verdict: dict, out: Path, run_checks, *
             marker = check.success_marker
             completed = marker is None or tail.strip().splitlines()[-1:] == [marker]
             receipt["checks"].append({"command": check.command, "rc": result["rc"], "tail": tail,
-                                      "success_marker": marker, "completion_observed": completed})
+                                      "success_marker": marker, "completion_observed": completed, "surfaces": check.surfaces})
         if any(item["rc"] < 0 or item["rc"] >= 124 or (item["rc"] == 0 and not item["completion_observed"])
                for item in receipt["checks"]):
             raise ValueError("owner check timed out, could not execute or lacked completion evidence")

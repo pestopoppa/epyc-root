@@ -5285,7 +5285,7 @@ Operator-approved 2026-10-20 via research intake (plan sha256 1dc83054706ca0bae0
 
 ### Backlog
 
-- [x] **AP-LOCAL-DRIVING-PILOT** [inference] Run a bounded fresh-task pilot of artifact-aware guidance and escalation with successful-artifact preservation checks. ✅ 2026-11-28 [belief: cc] Both fresh tasks reached independent disposition. Vision passed both arms; Markdown triggered the registered stop. [Pilot and recovery](../../docs/reports/ap-local-driving-pilot-20261128.md).
+- [x] **AP-LOCAL-DRIVING-PILOT** [inference] Run a bounded fresh-task pilot of artifact-aware guidance and escalation with successful-artifact preservation checks. ✅ 2026-11-28 [belief: cc] Both fresh tasks reached independent disposition. Vision passed both arms; Markdown triggered the registered stop. [Pilot and recovery](../../docs/reports/ap-local-driving-pilot-20261128.md). Followthrough retained all five table regressions and JSON preservation, with explicit required-output coverage in owner checks.
       · done when: two constrained tasks retain quality-qualified outcomes, actual guidance, paid input/cache/output and exported-context scope through fallback; accepted work meets declared deadlines and the report assesses paid-token savings and privacy with elapsed time as reference.
       · gate: HS-LOCAL-CANARY-INTEGRATE,RTG-LOCAL-CANARY-POLICY
       · model: route-qualified local model · build: C22 ce6fcbbde · harness: integrated OpenCode-derived candidate · metric: paid input/output and private-context export (lower), accepted quality and deadline compliance (required), throughput (reference) · region: q0-q2 only under current resource scope · est: bounded two-task pilot

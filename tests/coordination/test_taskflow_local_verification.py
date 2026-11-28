@@ -453,3 +453,36 @@ def test_owner_hidden_check_catches_false_green_and_preserves_sealed_feedback(tm
         if case in {"missing", "tampered"}:
             assert receipt["validators"][0]["expected_sha256"] == pin
             assert receipt["validators"][0]["actual_sha256"] != pin
+
+
+@pytest.mark.parametrize("covered,rc,state", [
+    (("markdown",), 0, "unavailable"),
+    (("markdown", "json"), 0, "passed"),
+    (("markdown", "json"), 1, "failed"),
+])
+def test_owner_checks_require_all_declared_output_surfaces(tmp_path, covered, rc, state):
+    from taskflow.owner_checks import OwnerChecks, OwnerCommand, ValidatorFile, run
+    import hashlib
+
+    lane = tmp_path / "lane"
+    lane.mkdir()
+    validator = tmp_path / "private.py"
+    validator.write_text("print('checked')")
+    config = OwnerChecks("task", "root", "text", "base", ("report.py",),
+                         (ValidatorFile(validator, hashlib.sha256(validator.read_bytes()).hexdigest()),),
+                         (OwnerCommand("python3 /taskflow-validators/private.py", surfaces=covered),),
+                         required_surfaces=("markdown", "json"))
+    calls = []
+    def checks(cwd, commands, *, validator_files):
+        calls.append(commands)
+        return [{"cmd": command, "rc": rc, "tail": "checked"} for command in commands]
+
+    out = tmp_path / "receipt"
+    result = run(config, lane, {"verdict": "verified", "reason": "mechanical",
+                               "evidence": {"paths": ["report.py"]}}, out, checks, candidate="candidate")
+    assert result["state"] == state
+    assert bool(calls) == (state != "unavailable")
+    receipt = json.loads((out / "receipt.json").read_text())
+    assert receipt["required_surfaces"] == ["markdown", "json"]
+    if calls:
+        assert receipt["checks"][0]["surfaces"] == list(covered)
