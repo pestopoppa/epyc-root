@@ -4,8 +4,10 @@ Run with TASKFLOW_FULLTOOLS_E2E=1, a Docker-visible pytest --basetemp, and
 the approved CPU affinity. The pytest directory retains the wire, ledger,
 worker sessions, and patch receipts.
 """
+import hashlib
 import json
 import os
+from pathlib import Path
 import subprocess
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -61,6 +63,17 @@ class ScriptedModel(BaseHTTPRequestHandler):
             for message in body["messages"]
             for call in message.get("tool_calls", ())
         }
+        if correction and "SMOKE-QUARANTINE" in original:
+            step = sum(call.startswith("call-taskflow-quarantine-") for call in calls)
+            if not step:
+                self.call(body, "write", {"path": "/case/solution.py", "content": source(42)}, "quarantine-0")
+            elif step == 1 and "OUTSIDE" in original:
+                self.call(body, "write", {"path": "/case/unapproved.txt", "content": "private outside control\n"},
+                          "quarantine-1")
+            else:
+                self.call(body, "shell", {"command": f"git grep -n -e BASE_MARKER -e cutoff-{step} -- solution.py"},
+                          f"quarantine-{step}")
+            return
         if (correction and "call-taskflow-corrected" in calls) or (not correction and "call-taskflow-first" in calls):
             self.respond(body, {"content": CLAIM, "reasoning_content": REASONING})
         elif correction:
@@ -286,3 +299,65 @@ def test_local_fulltools_timeout(sandbox_dispatch):
     assert LATE not in json.dumps(session)
     assert (root / "solution.py").read_text() == source(0)
     assert not (out / "t00/diff.patch").exists()
+    assert result["quarantine"]["state"] == "empty"
+
+
+@pytest.mark.parametrize("outside", [False, True])
+def test_local_fulltools_cutoff_quarantines_only_scoped_correction(sandbox_dispatch, tmp_path, outside):
+    from taskflow.harness.opencode_derived import workspace
+
+    root, base, out, run = sandbox_dispatch
+    key = "SMOKE-QUARANTINE-OUTSIDE" if outside else "SMOKE-QUARANTINE"
+    task = packet(key)
+    task["budget"]["turns"] = 16
+    [row], requests = run([task])
+    correction_dir = out / "t00/correction"
+    receipt = json.loads((correction_dir / "receipt.json").read_text())
+    assert (row["verdict"], row["reason"]) == ("rejected", "worker-stopped")
+    assert row["correction"] == "dispatched" and "applied" not in row
+    assert receipt["resumed"] and receipt["status"] in {"worker_error", "interrupted"}
+    assert receipt["model_requests"] == receipt["turn_limit"] == 12
+    resumed_requests = [request for request in requests if request["body"].get("tools") and any(
+        "LOCAL ACCEPTANCE FEEDBACK" in json.dumps(message.get("content"))
+        for message in request["body"]["messages"] if message["role"] == "user"
+    )]
+    assert len(resumed_requests) == 12
+    assert receipt["quarantine"]["budget_exhausted"] is True
+    assert not (correction_dir / "candidate.patch").exists() and not (correction_dir / "checkpoint.json").exists()
+    assert not (out / "t00/correction-checks").exists()
+    assert not any(request["role"] == "reviewer" for request in requests)
+    lane = Path(row["lane_kept"])
+    assert workspace.git(lane, "rev-parse", "HEAD").decode().strip() == receipt["base_sha"] != base
+    assert not workspace.git(lane, "status", "--porcelain")
+    assert (root / "solution.py").read_text() == source(0)
+    assert (lane / "solution.py").read_text() == source(2)
+    assert not (lane / "unapproved.txt").exists()
+
+    file = correction_dir / "quarantine/partial.patch"
+    if outside:
+        session = json.loads((correction_dir / "session.json").read_text())
+        assert any(tool.get("state", {}).get("input", {}).get("path") == "/case/unapproved.txt"
+                   and tool["state"].get("status") == "completed"
+                   for message in session["messages"] for tool in message.get("content", [])
+                   if tool.get("type") == "tool")
+        assert receipt["quarantine"]["state"] == "refused"
+        assert receipt["quarantine"]["reason"] == "scope-or-file-type"
+        assert not file.exists()
+        return
+
+    assert receipt["quarantine"]["state"] == "retained"
+    assert receipt["quarantine"]["base_sha"] == receipt["base_sha"]
+    assert file.stat().st_mode & 0o777 == 0o600 and file.parent.stat().st_mode & 0o777 == 0o700
+    patch = file.read_bytes()
+    assert receipt["quarantine"]["sha256"] == hashlib.sha256(patch).hexdigest()
+    assert receipt["quarantine"]["bytes"] == len(patch) and receipt["quarantine"]["path_count"] == 1
+    tracked = [os.fsdecode(name) for name in workspace.git(lane, "ls-files", "-z").split(b"\0") if name]
+    staged = {"baseline": {name: workspace.metadata(lane / name) for name in tracked}, "external": {}}
+    staged_hash = hashlib.sha256(json.dumps(staged, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+    assert receipt["quarantine"]["staged_input_sha256"] == staged_hash
+    replay = tmp_path / "replay"
+    workspace.git(tmp_path, "clone", "--quiet", "--no-hardlinks", str(lane), str(replay))
+    assert workspace.git(replay, "rev-parse", "HEAD").decode().strip() == receipt["base_sha"]
+    workspace.git(replay, "apply", "--binary", "-", input=patch)
+    assert workspace.git(replay, "diff", "--name-only").decode().strip() == "solution.py"
+    assert (replay / "solution.py").read_text() == source(42)

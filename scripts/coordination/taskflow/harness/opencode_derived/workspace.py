@@ -140,12 +140,12 @@ def changed_files(work, baseline, external):
             if baseline.get(name) != observed.get(name)}
 
 
-def publish(lane, work, baseline, changes, artifact):
-    """Materialize a trusted patch, then apply all changes together to the lane."""
+def candidate_patch(lane, work, baseline, changes, *, exact=False):
+    """Materialize a patch in a separate Git workspace without writing to the lane."""
     import tempfile
 
     if not changes:
-        return
+        return b""
     with tempfile.TemporaryDirectory(prefix="patch-", dir=work.parent) as directory:
         clean = Path(directory)
         git(clean, "init", "-q", "--template=")
@@ -155,8 +155,13 @@ def publish(lane, work, baseline, changes, artifact):
             if before != baseline.get(name):
                 raise ValueError(f"lane changed during sandbox run: {name}")
             if before:
-                copy(source, clean / name)
+                target = confined_path(clean, name)
+                copy(source, target)
+                if metadata(target) != before:
+                    raise ValueError(f"lane bytes changed during transfer: {name}")
         git(clean, "add", "-f", "--all")
+        if exact:
+            _check_staged_bytes(clean, {name: baseline.get(name) for name in changes})
         git(clean, "commit", "-qm", "Independent candidate baseline", "--allow-empty")
         for name, info in changes.items():
             target = confined_path(clean, name)
@@ -169,7 +174,25 @@ def publish(lane, work, baseline, changes, artifact):
                 if metadata(target) != info:
                     raise ValueError(f"candidate bytes changed during transfer: {name}")
         git(clean, "add", "-f", "--all")
-        patch = git(clean, "diff", "--no-ext-diff", "--no-textconv", "--cached", "--binary", "HEAD", "--")
+        if exact:
+            _check_staged_bytes(clean, changes)
+        return git(clean, "diff", "--no-ext-diff", "--no-textconv", "--cached", "--binary", "HEAD", "--")
+
+
+def _check_staged_bytes(clean, states):
+    for name, info in states.items():
+        if info is None:
+            continue
+        mode = b"100755" if info[1] else b"100644"
+        entry = git(clean, "ls-files", "-s", "--", name).split(maxsplit=1)
+        if (entry[:1] != [mode] or info[0] != "file"
+                or hashlib.sha256(git(clean, "show", f":{name}")).hexdigest() != info[2]):
+            raise ValueError(f"Git staging changed candidate bytes or mode: {name}")
+
+
+def publish(lane, work, baseline, changes, artifact):
+    """Materialize a trusted patch, then apply all changes together to the lane."""
+    patch = candidate_patch(lane, work, baseline, changes)
     if patch:
         artifact.write_bytes(patch)
         git(lane, "apply", "--binary", "--whitespace=nowarn", "-", input=patch)

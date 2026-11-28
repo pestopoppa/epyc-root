@@ -116,6 +116,91 @@ def test_private_checkout_projects_only_validated_candidate(tmp_path):
     assert not workspace.git(lane, "diff", "--cached")
 
 
+@pytest.mark.parametrize("case", ["candidate-tamper", "base-tamper", "symlink", "unconfirmed-teardown", "worker-error"])
+def test_stock_hard_stop_quarantine_never_trusts_modified_evidence(tmp_path, monkeypatch, capsys, case):
+    lane = tmp_path / "lane"
+    lane.mkdir()
+    workspace.git(lane, "init", "-q")
+    (lane / "source.txt").write_text("original input\n")
+    workspace.git(lane, "add", "source.txt")
+    workspace.git(lane, "commit", "-qm", "Trusted baseline")
+    base = workspace.git(lane, "rev-parse", "HEAD")
+    run_dir = tmp_path / "worker"
+    monkeypatch.setattr(adapter, "RAID_TMP", tmp_path)
+
+    class Box:
+        def __init__(self, root):
+            self.root = root
+            self.workspace = root / "work"
+            self.workspace.mkdir()
+            self.config_path = root / "config.json"
+            self.config_path.write_text("{}")
+            self.assets = SimpleNamespace(image="fixture", executable_sha256="fake")
+
+        @contextmanager
+        def running(self, *, limits):
+            yield
+            if case == "unconfirmed-teardown":
+                raise RuntimeError("unconfirmed private test container teardown")
+
+        def new_session(self):
+            return "fixture"
+
+    @contextmanager
+    def proxy_stub(*args, **kwargs):
+        yield SimpleNamespace(server_port=1, rows=[])
+
+    def drive(box, limits, *_args, **_kwargs):
+        (box.workspace / "source.txt").write_text("partial private candidate\n")
+        if case == "base-tamper":
+            workspace.git(lane, "commit", "-qm", "Changed checkout underneath dispatch", "--allow-empty")
+        if case == "symlink":
+            (box.workspace / "escape").symlink_to(lane / "source.txt")
+        if case == "worker-error":
+            raise RuntimeError("private worker failure details")
+        _, cap = limits.reserve(1)
+        limits.finish(cap, 1)
+        with pytest.raises(RuntimeError, match="turn"):
+            limits.reserve(1)
+        return "fixture", {"messages": []}, []
+
+    original_changes = workspace.changed_files
+
+    def changed_files(work, *args):
+        changed = original_changes(work, *args)
+        if case == "candidate-tamper":
+            (work / "source.txt").write_text("bytes changed after scan\n")
+        return changed
+
+    monkeypatch.setattr(adapter, "_box", lambda root, **kwargs: Box(root))
+    monkeypatch.setattr(adapter, "proxy", proxy_stub)
+    monkeypatch.setattr(adapter.drive, "run", drive)
+    monkeypatch.setattr(workspace, "changed_files", changed_files)
+    task = {"id": "QUARANTINE-TEST", "handoff": "fixture.md", "goal": "Update source.txt", "repo": "epyc-root",
+            "inputs": ["source.txt"], "outputs": [], "forbidden": [],
+            "budget": {"wall_s": 20, "turns": 1, "tokens": 1024}}
+    result = adapter.spawn(task, lane, run_dir, "http://127.0.0.1:1/v1")
+    receipt = json.loads((run_dir / "receipt.json").read_text())
+    assert result["hard_stop"] and result["rc"] == 1
+    assert receipt["base_sha"].encode() == base.strip()
+    assert (lane / "source.txt").read_text() == "original input\n"
+    assert not workspace.git(lane, "status", "--porcelain")
+    assert not (run_dir / "candidate.patch").exists() and not (run_dir / "checkpoint.json").exists()
+    quarantined = run_dir / adapter.QUARANTINE_PATCH
+    if case == "worker-error":
+        assert receipt["status"] == "harness_or_environment_error"
+        assert receipt["quarantine"]["state"] == "retained" and quarantined.is_file()
+        assert receipt["quarantine"]["terminal_error_type"] == "RuntimeError"
+    else:
+        assert not quarantined.exists()
+        assert receipt["quarantine"]["state"] in {"refused", "capture-error"}
+    if case == "base-tamper":
+        assert receipt["quarantine"]["reason"] == "base-changed"
+    if case == "unconfirmed-teardown":
+        assert receipt["quarantine"]["reason"] == "sandbox-not-confirmed-stopped"
+    assert capsys.readouterr().out == ""
+
+
 def test_stock_export_keeps_usage_tools_and_final_text(tmp_path):
     from taskflow.harness.local_llm import parse_events
 

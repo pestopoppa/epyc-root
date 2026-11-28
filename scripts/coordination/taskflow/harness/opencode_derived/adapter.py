@@ -22,6 +22,8 @@ from .transport import DEFAULT_MODEL, Limits, Model, proxy
 PROFILE = "opencode-stock-full-tools-v1"
 RAID_TMP = Path("/mnt/raid0/llm/tmp")
 ORCH_LAUNCHER = re.compile(r"(?<![\w/.-])(/(?:mnt/raid0/llm/tmp|tmp)/(?:[a-zA-Z0-9_.-]+/)*orch-py\.sh)(?![\w./-])")
+WORKER_ERRORS = (OSError, RuntimeError, ValueError, subprocess.CalledProcessError, subprocess.TimeoutExpired)
+QUARANTINE_PATCH = Path("quarantine/partial.patch")
 
 
 def endpoint_port(base_url):
@@ -148,9 +150,58 @@ def _settings(task, timeout_s):
     return wall, tokens, turns, context, cap, model, thinking, preserve, slot
 
 
+def _scope_violations(task, baseline, changes):
+    from ... import verify
+
+    paths = list(changes)
+    invalid = set(verify.forbidden_hits(paths, task))
+    added = {path for path in paths if path not in baseline}
+    modified = {path for path, value in changes.items() if path in baseline and value is not None}
+    invalid.update(verify.outside_pathspec(paths, task, added, modified))
+    invalid.update(path for path in paths if path.startswith(".taskflow-refs/"))
+    if task.get("phase") == "brief":
+        invalid.update(paths)
+    return sorted(invalid)
+
+
+def _quarantine(task, lane, work, baseline, external, run_dir, base):
+    def same_base():
+        return workspace.git(lane, "rev-parse", "HEAD").decode().strip() == base
+
+    try:
+        if not same_base():
+            return {"state": "refused", "reason": "base-changed"}
+        changes = workspace.changed_files(work, baseline, external)
+        if not changes:
+            return {"state": "empty"}
+        if _scope_violations(task, baseline, changes) or any(
+            info is not None and info[0] != "file" for path, after in changes.items()
+            for info in (baseline.get(path), after)
+        ):
+            return {"state": "refused", "reason": "scope-or-file-type"}
+        patch = workspace.candidate_patch(lane, work, baseline, changes, exact=True)
+        if not patch or not same_base():
+            return {"state": "refused", "reason": "base-or-patch-changed"}
+        staged = json.dumps({"baseline": baseline, "external": external}, sort_keys=True, separators=(",", ":")).encode()
+        artifact = run_dir / QUARANTINE_PATCH
+        artifact.parent.mkdir(mode=0o700)
+        with tempfile.NamedTemporaryFile(dir=artifact.parent, delete=False) as output:
+            pending = Path(output.name)
+            try:
+                output.write(patch)
+                output.close()
+                pending.replace(artifact)
+            finally:
+                pending.unlink(missing_ok=True)
+        return {"state": "retained", "artifact": QUARANTINE_PATCH.as_posix(), "sha256": hashlib.sha256(patch).hexdigest(),
+                "bytes": len(patch), "path_count": len(changes), "base_sha": base,
+                "staged_input_sha256": hashlib.sha256(staged).hexdigest()}
+    except Exception as error:  # Quarantine is diagnostic and cannot change the terminal worker result.
+        return {"state": "capture-error", "error_type": type(error).__name__}
+
+
 def spawn(task, cwd, run_dir, base_url, family="local", timeout_s=None, *, prior_run=None):
     """Return the normal Taskflow worker receipt, with private stock session evidence."""
-    from ... import verify
     from .. import local_llm
 
     if family != "local":
@@ -176,6 +227,8 @@ def spawn(task, cwd, run_dir, base_url, family="local", timeout_s=None, *, prior
     transcript, answers, box = {}, [], None
     first_message = 0
     timed_out = hard_stop = False
+    container_entered = quiesced = assistant_error = False
+    terminal_error = None
     with _interrupts() as stop, tempfile.TemporaryDirectory(prefix="tf-stock-", dir=RAID_TMP) as directory:
         try:
             launchers = {path for cmd in local_llm.allowed_commands(task) for path in ORCH_LAUNCHER.findall(cmd)}
@@ -212,23 +265,32 @@ def spawn(task, cwd, run_dir, base_url, family="local", timeout_s=None, *, prior
                        task=task_id, label="worker", thinking=thinking, preserve_resume=preserve,
                        sampling=task.get("sampling"), model=model) as transport:
                 box.upstream_port = transport.server_port
+                worker_error = None
                 with box.running(limits=limits):
-                    if session is None:
-                        session = box.new_session()
-                    elif box.export(session)["messages"] != original["messages"]:
-                        raise ValueError("stock OpenCode resume did not restore the sealed message history")
-                    receipt["session"] = session
+                    container_entered = True
                     try:
-                        _, transcript, answers = drive.run(box, limits, transport.rows, prompt,
-                                                          session=session, stop=stop)
-                    except drive.RunInterrupted as error:
-                        timed_out = True
-                        receipt["interrupt"] = error.receipt
-                        answers = error.answers
+                        if session is None:
+                            session = box.new_session()
+                        elif box.export(session)["messages"] != original["messages"]:
+                            raise ValueError("stock OpenCode resume did not restore the sealed message history")
+                        receipt["session"] = session
                         try:
-                            transcript = box.export(session)
-                        except (RuntimeError, subprocess.TimeoutExpired) as export_error:
-                            receipt["export_error"] = str(export_error)
+                            _, transcript, answers = drive.run(box, limits, transport.rows, prompt,
+                                                              session=session, stop=stop)
+                        except drive.RunInterrupted as error:
+                            timed_out = True
+                            terminal_error = type(error).__name__
+                            receipt["interrupt"] = error.receipt
+                            answers = error.answers
+                            try:
+                                transcript = box.export(session)
+                            except (RuntimeError, subprocess.TimeoutExpired) as export_error:
+                                receipt["export_error"] = str(export_error)
+                    except WORKER_ERRORS as error:
+                        worker_error = error
+                quiesced = True
+                if worker_error is not None:
+                    raise worker_error
             assistant_error = any(message.get("info", message).get("error")
                                   for message in transcript.get("messages", ())[first_message:])
             timed_out |= stop.is_set() or limits.seconds_left() <= 0
@@ -238,14 +300,8 @@ def spawn(task, cwd, run_dir, base_url, family="local", timeout_s=None, *, prior
             else:
                 changes = workspace.changed_files(box.workspace, baseline, external)
                 paths = list(changes)
-                invalid = set(verify.forbidden_hits(paths, task))
-                added = {path for path in paths if path not in baseline}
-                modified = {path for path, value in changes.items() if path in baseline and value is not None}
-                invalid.update(verify.outside_pathspec(paths, task, added, modified))
-                invalid.update(path for path in paths if path.startswith(".taskflow-refs/"))
-                if task.get("phase") == "brief":
-                    invalid.update(paths)
-                receipt.update(changed_paths=paths, scope_violations=sorted(invalid))
+                invalid = _scope_violations(task, baseline, changes)
+                receipt.update(changed_paths=paths, scope_violations=invalid)
                 if invalid:
                     hard_stop = True
                     receipt["status"] = "scope_violation"
@@ -260,9 +316,11 @@ def spawn(task, cwd, run_dir, base_url, family="local", timeout_s=None, *, prior
                     receipt["status"] = "completed"
         except (TimeoutError, subprocess.TimeoutExpired) as error:
             timed_out = hard_stop = True
+            terminal_error = type(error).__name__
             receipt.update(status="interrupted", error=str(error))
         except (OSError, RuntimeError, ValueError, subprocess.CalledProcessError) as error:
             hard_stop = True
+            terminal_error = type(error).__name__
             receipt.update(status="harness_or_environment_error", error=f"{type(error).__name__}: {error}")
         finally:
             _copy_container_receipts(box, run_dir)
@@ -270,6 +328,11 @@ def spawn(task, cwd, run_dir, base_url, family="local", timeout_s=None, *, prior
                            output_observed=limits.observed, output_charged=limits.charged,
                            generation_unknown=limits.unknown, pending_output=limits.pending,
                            model_requests=limits.primary_requests, timed_out=timed_out, hard_stop=hard_stop)
+            if hard_stop and receipt["status"] != "scope_violation" and container_entered:
+                retained = (_quarantine(task, cwd, box.workspace, baseline, external, run_dir, receipt["base_sha"])
+                            if quiesced else {"state": "refused", "reason": "sandbox-not-confirmed-stopped"})
+                receipt["quarantine"] = dict(retained, budget_exhausted=limits.exhausted,
+                                             assistant_error=bool(assistant_error), terminal_error_type=terminal_error)
             _save(run_dir / "receipt.json", receipt)
             _save(run_dir / "questions.json", answers)
             _save(run_dir / "session.json", transcript)
