@@ -15,3 +15,7 @@ The operator explicitly prohibited agent reboot and instructed all requested wor
 Next: kernel owner completes frozen N10 fidelity before conditional speed; serving owner takes the next acknowledged GPU handoff and campaign owner runs the dedicated CPU/native release windows.
 
 Q38FN held-out native completed 22:20:35Z: proposed excess-KL criterion met, mean −0.000407254 nats, 95% [−0.001238552,+0.000347901] against +0.003 budget; seven raw captures retained and all owned KFD PIDs retired. A3B qualification started 22:20:55Z. This records current-boot evidence under the frozen proposed rule; no ratification, speed, fold or production authority is inferred.
+
+A3B held-out completed 22:24:14Z: proposed excess-KL criterion met, +0.000118698 nats, 95% [−0.000213965,+0.000395291] versus +0.003. Both seven-visit comparisons are retained with process retirement. Conditional prefill comparison began 22:24:54Z; no speed/fold verdict. Root checkpoint edd102283 was promoted and remote-verified at 9648c7bee; promotion worktree removed through the gate.
+
+Research matrix controller reviewed c252a681 promoted to main a1cc85933 (PR #2), exact merge tree verified; 24 focused fixtures pass. Corrected omitted C22 arms, duplicated resolution scope, mutable corpus, window-interruption state, exact serving masks and standard publisher smoke. No native grid is credited. Runtime `v11-` prefix still requires its operator receipt after a concrete final candidate binding; no receipt was manufactured or row renamed around that hold.
