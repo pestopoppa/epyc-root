@@ -1,0 +1,17 @@
+{
+  "slug": "n10-currentboot-speed-20261128",
+  "state": "progress",
+  "box": "MMID-HELPER-N10-CURRENTBOOT-SPEED",
+  "task_text": "File conditional paired N10 helper and prefill effects",
+  "ticks": [
+    "**MMID-HELPER-N10-CURRENTBOOT-SPEED**"
+  ],
+  "progress_md": "Both proposed criteria met; C23 recommendation awaits scoped apply-time review, no production change.",
+  "paths": [
+    "artifacts/analysis/v11-currentboot-20261128/PREFILL-SUMMARY.json",
+    "artifacts/analysis/v11-currentboot-20261128/PERFORMANCE-PROTOCOL.json"
+  ],
+  "belief": "cc",
+  "message": "File current-boot N10 speed evidence",
+  "verdict": "PROPOSED_SPEED_MET: helper \u221262.86%; hybrid pp2048 +2.963% [2.379,3.399] versus C22 repeat1.531%; A3B guard clears; 21 visits retired"
+}

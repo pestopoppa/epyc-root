@@ -1,0 +1,980 @@
+{
+  "schema": "epyc.n10.currentboot.prefill_summary.v1",
+  "verdict": "PROPOSED_SPEED_CRITERION_MET",
+  "thread_control_witness": {
+    "actual_argv": "llama-bench -t 8",
+    "effect": "test_prompt applies the shared -t value to regular and batch threads",
+    "bench_source": {
+      "path": "/mnt/raid0/llm/llama-worktrees/c22-n10-20261128/tools/llama-bench/llama-bench.cpp",
+      "sha256": "0c037dcc14d4ad44c4aa7c8a77173df441a9a269245c092824f1e39cd7483779"
+    },
+    "bench_application_line": 2459,
+    "ctx_source": {
+      "path": "/mnt/raid0/llm/llama-worktrees/c22-n10-20261128/src/llama-context.cpp",
+      "sha256": "485e71a8bc1916babf29b08b796d86599a2a3ed5c07328f4ef3fbc2a85bc0342"
+    },
+    "ctx_assignment_line": 1274,
+    "source_anchor": "C22 and N10 have byte-identical llama-bench.cpp and llama-context.cpp",
+    "annotation_correction": "Inherited spec text named -tb; CLI never used a separate batch knob."
+  },
+  "record": {
+    "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-prefill-20261128-r2/out/RESULT.json",
+    "sha256": "f68f0c1685509f5a993aa5355457a9c4e76a7be9636c90d403d167ffaa3405f8"
+  },
+  "ended": {
+    "path": "/mnt/raid0/llm/tmp/compute-flags/grants/codexni-mmid-n10-prefill-20261128-r2.ended",
+    "sha256": "4c627e1240dc28a7725ff20513ba66bd5b8da0de047419380cf66ac0a3b094aa"
+  },
+  "performance_protocol": {
+    "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/PERFORMANCE-PROTOCOL.json",
+    "sha256": "bf9123b1d497f1565d05939034a0a152a965cfe5540a9990bd2e6738b2243454"
+  },
+  "fidelity_evidence": {
+    "Q38FN": {
+      "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-heldout-q38fn-20261128-r2/out/RESULT.json",
+      "sha256": "e6c8487d1f8f94489e15e960275f66524c6a2ae7c6877f34682ff4757f7e6cf9",
+      "verdict": "PROPOSED_FIDELITY_CRITERION_MET"
+    },
+    "A3B": {
+      "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-heldout-a3b-20261128-r2/out/RESULT.json",
+      "sha256": "4b3c09d50dc84756c80e7bb1c23099e5db11c07d6099aa3837647da1504f1c64",
+      "verdict": "PROPOSED_FIDELITY_CRITERION_MET"
+    }
+  },
+  "standard_uptime_preflight_passed": false,
+  "ratified": false,
+  "promotion_authority": false,
+  "profile_helper_by_arm_us": {
+    "C22": [
+      1004.2899858156028,
+      1004.1384929078014,
+      1003.8099893617022
+    ],
+    "N10": [
+      372.94938652482267,
+      373.0554468085106,
+      372.716109929078
+    ]
+  },
+  "profile_helper_average_by_arm_us": {
+    "C22": 1004.0794893617021,
+    "N10": 372.90698108747046
+  },
+  "rate_by_model_arm": {
+    "Q38FN": {
+      "C22": {
+        "visit_tok_s": [
+          675.058834,
+          677.447407,
+          678.54953,
+          679.004921,
+          681.944219,
+          671.657835
+        ],
+        "geometric_mean_tok_s": 677.2693737141165
+      },
+      "N10": {
+        "visit_tok_s": [
+          692.339185,
+          699.923421,
+          699.784981
+        ],
+        "geometric_mean_tok_s": 697.3401732913015
+      }
+    },
+    "A3B": {
+      "C22": {
+        "visit_tok_s": [
+          3411.584483,
+          3427.802391,
+          3426.836355
+        ],
+        "geometric_mean_tok_s": 3422.0663398991296
+      },
+      "N10": {
+        "visit_tok_s": [
+          3428.783674,
+          3426.703698,
+          3427.227487
+        ],
+        "geometric_mean_tok_s": 3427.57150585529
+      }
+    }
+  },
+  "visits": [
+    {
+      "model": "Q38FN",
+      "arm": "C22",
+      "unit_id": "Q38FN-prof-1-C22",
+      "profiled": true,
+      "helper_mean_us": 1004.2899858156028,
+      "helper_dispatch_counts": [
+        {
+          "template": 0,
+          "grid_x": 32768,
+          "workgroup_x": 64,
+          "count": 282
+        }
+      ],
+      "trace": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-prefill-20261128-r2/out/Q38FN-prof-1-C22-_ovdjr7q/trace/k_kernel_trace.csv",
+        "sha256": "d58e60b6ad54f5eeb323c87e434c38ccd7a2902faec88541ca8f2a0124e85064"
+      },
+      "rate_tok_s": null,
+      "bench_threads": 8,
+      "native_argument": "-t 8",
+      "effective_batch_threads": 8,
+      "observed_tid_masks": [
+        [
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191
+        ]
+      ],
+      "observed_tids": 11,
+      "log": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-prefill-20261128-r2/out/Q38FN-prof-1-C22-_ovdjr7q/llama-bench.log",
+        "sha256": "a03488bbcd7c2f8edf86ff24d4d661ef27c12ca9eda70a53958f49b33e9f8a35"
+      },
+      "receipt": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-prefill-20261128-r2/out/Q38FN-prof-1-C22.json",
+        "sha256": "ba2c5078237695a0957a8a297a347530709c29843010713251c8f34251927b0d"
+      },
+      "retired_owned_pids": [
+        "775917"
+      ]
+    },
+    {
+      "model": "Q38FN",
+      "arm": "N10",
+      "unit_id": "Q38FN-prof-1-N10",
+      "profiled": true,
+      "helper_mean_us": 372.94938652482267,
+      "helper_dispatch_counts": [
+        {
+          "template": 10,
+          "grid_x": 32768,
+          "workgroup_x": 64,
+          "count": 282
+        }
+      ],
+      "trace": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-prefill-20261128-r2/out/Q38FN-prof-1-N10-2gkfyqa3/trace/k_kernel_trace.csv",
+        "sha256": "c6b57bf3558621ee861a3b0c43a72c787d3f0ccba05a78a3bc395b7ff77bcf8c"
+      },
+      "rate_tok_s": null,
+      "bench_threads": 8,
+      "native_argument": "-t 8",
+      "effective_batch_threads": 8,
+      "observed_tid_masks": [
+        [
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191
+        ]
+      ],
+      "observed_tids": 11,
+      "log": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-prefill-20261128-r2/out/Q38FN-prof-1-N10-2gkfyqa3/llama-bench.log",
+        "sha256": "23bd7c07c5278d1e303e7678050085ddc06f06ec6d860cb98b244ac367f984e3"
+      },
+      "receipt": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-prefill-20261128-r2/out/Q38FN-prof-1-N10.json",
+        "sha256": "5cec28647ab5b2c139e7b8c1b2adfb5199309eda1c2d67e890d9c448d424b735"
+      },
+      "retired_owned_pids": [
+        "814474"
+      ]
+    },
+    {
+      "model": "Q38FN",
+      "arm": "N10",
+      "unit_id": "Q38FN-prof-2-N10",
+      "profiled": true,
+      "helper_mean_us": 373.0554468085106,
+      "helper_dispatch_counts": [
+        {
+          "template": 10,
+          "grid_x": 32768,
+          "workgroup_x": 64,
+          "count": 282
+        }
+      ],
+      "trace": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-prefill-20261128-r2/out/Q38FN-prof-2-N10-m6c45680/trace/k_kernel_trace.csv",
+        "sha256": "95256c95eb4ec84f11ee3367123078d69b96d25a1adcecb266ce099a35df2fb7"
+      },
+      "rate_tok_s": null,
+      "bench_threads": 8,
+      "native_argument": "-t 8",
+      "effective_batch_threads": 8,
+      "observed_tid_masks": [
+        [
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191
+        ]
+      ],
+      "observed_tids": 11,
+      "log": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-prefill-20261128-r2/out/Q38FN-prof-2-N10-m6c45680/llama-bench.log",
+        "sha256": "a48affeb5052487b6e2ce20a1f7849af3b04bdbeed9495017a4008f24af9379d"
+      },
+      "receipt": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-prefill-20261128-r2/out/Q38FN-prof-2-N10.json",
+        "sha256": "5bc60c446559c054801d9e6fb0dabba03f59a077042df6d0b125f36e752c17d9"
+      },
+      "retired_owned_pids": [
+        "824069"
+      ]
+    },
+    {
+      "model": "Q38FN",
+      "arm": "C22",
+      "unit_id": "Q38FN-prof-2-C22",
+      "profiled": true,
+      "helper_mean_us": 1004.1384929078014,
+      "helper_dispatch_counts": [
+        {
+          "template": 0,
+          "grid_x": 32768,
+          "workgroup_x": 64,
+          "count": 282
+        }
+      ],
+      "trace": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-prefill-20261128-r2/out/Q38FN-prof-2-C22-kn0un_db/trace/k_kernel_trace.csv",
+        "sha256": "b3a5509348c09bda9e9e8ea05b6c427a630f0be8f3afd73867f0c3f27c61949f"
+      },
+      "rate_tok_s": null,
+      "bench_threads": 8,
+      "native_argument": "-t 8",
+      "effective_batch_threads": 8,
+      "observed_tid_masks": [
+        [
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191
+        ]
+      ],
+      "observed_tids": 11,
+      "log": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-prefill-20261128-r2/out/Q38FN-prof-2-C22-kn0un_db/llama-bench.log",
+        "sha256": "feceb50e93bb07cee9ca6a2a65e2ba37fde57803f6599a5dc63cd61edcd910a9"
+      },
+      "receipt": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-prefill-20261128-r2/out/Q38FN-prof-2-C22.json",
+        "sha256": "d14f997f07039cdfd6377f14ba667785018306957b4c8cff4843eaa53ad38aa3"
+      },
+      "retired_owned_pids": [
+        "845252"
+      ]
+    },
+    {
+      "model": "Q38FN",
+      "arm": "C22",
+      "unit_id": "Q38FN-prof-3-C22",
+      "profiled": true,
+      "helper_mean_us": 1003.8099893617022,
+      "helper_dispatch_counts": [
+        {
+          "template": 0,
+          "grid_x": 32768,
+          "workgroup_x": 64,
+          "count": 282
+        }
+      ],
+      "trace": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-prefill-20261128-r2/out/Q38FN-prof-3-C22-6sbzexj6/trace/k_kernel_trace.csv",
+        "sha256": "28a682b3ade22b19c1ad783e68a49f9f2e064f68469906e05b8a44bdeb9237ac"
+      },
+      "rate_tok_s": null,
+      "bench_threads": 8,
+      "native_argument": "-t 8",
+      "effective_batch_threads": 8,
+      "observed_tid_masks": [
+        [
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191
+        ]
+      ],
+      "observed_tids": 11,
+      "log": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-prefill-20261128-r2/out/Q38FN-prof-3-C22-6sbzexj6/llama-bench.log",
+        "sha256": "631d0c802dbd779d4b1a27ef59f9bde4b9ed94b99c64f01b9fd875b5daa420b8"
+      },
+      "receipt": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-prefill-20261128-r2/out/Q38FN-prof-3-C22.json",
+        "sha256": "306cad6fe2a7c4795440682763d38f41dbce27fc74467bf16143f2ab8279cf67"
+      },
+      "retired_owned_pids": [
+        "848199"
+      ]
+    },
+    {
+      "model": "Q38FN",
+      "arm": "N10",
+      "unit_id": "Q38FN-prof-3-N10",
+      "profiled": true,
+      "helper_mean_us": 372.716109929078,
+      "helper_dispatch_counts": [
+        {
+          "template": 10,
+          "grid_x": 32768,
+          "workgroup_x": 64,
+          "count": 282
+        }
+      ],
+      "trace": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-prefill-20261128-r2/out/Q38FN-prof-3-N10-egpj5q08/trace/k_kernel_trace.csv",
+        "sha256": "ad089103ed80f6e91a831c39bf0534bb5b0ba405c4c601b8919c8826cc08d4b6"
+      },
+      "rate_tok_s": null,
+      "bench_threads": 8,
+      "native_argument": "-t 8",
+      "effective_batch_threads": 8,
+      "observed_tid_masks": [
+        [
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191
+        ]
+      ],
+      "observed_tids": 11,
+      "log": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-prefill-20261128-r2/out/Q38FN-prof-3-N10-egpj5q08/llama-bench.log",
+        "sha256": "046908530d2347bb3b88c2aa69fcb5ac11886f5ae9e3e41a561dcf2e0ef4f1c0"
+      },
+      "receipt": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-prefill-20261128-r2/out/Q38FN-prof-3-N10.json",
+        "sha256": "ecd4ac5be853946a2e5ead8a0ffb4a64a3e36a3d6ed74ed7aaee51abd2a3d5dd"
+      },
+      "retired_owned_pids": [
+        "851685"
+      ]
+    },
+    {
+      "model": "Q38FN",
+      "arm": "C22",
+      "unit_id": "Q38FN-rate-1-C22-first",
+      "profiled": false,
+      "helper_mean_us": null,
+      "helper_dispatch_counts": null,
+      "trace": null,
+      "rate_tok_s": 675.058834,
+      "bench_threads": 8,
+      "native_argument": "-t 8",
+      "effective_batch_threads": 8,
+      "observed_tid_masks": [
+        [
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191
+        ]
+      ],
+      "observed_tids": 9,
+      "log": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-prefill-20261128-r2/out/Q38FN-rate-1-C22-first-5dosku5q/llama-bench.log",
+        "sha256": "7f49c4d17ce33e16de8380d124e6cd8e22d4b470a3ab5809c91808e8f5fda937"
+      },
+      "receipt": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-prefill-20261128-r2/out/Q38FN-rate-1-C22-first.json",
+        "sha256": "eae343a1157706a1497c7a2ff1b8f75ec5fe8eb1abbd6a85ebac85dc3dfa33de"
+      },
+      "retired_owned_pids": [
+        "864905"
+      ]
+    },
+    {
+      "model": "Q38FN",
+      "arm": "N10",
+      "unit_id": "Q38FN-rate-1-N10",
+      "profiled": false,
+      "helper_mean_us": null,
+      "helper_dispatch_counts": null,
+      "trace": null,
+      "rate_tok_s": 692.339185,
+      "bench_threads": 8,
+      "native_argument": "-t 8",
+      "effective_batch_threads": 8,
+      "observed_tid_masks": [
+        [
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191
+        ]
+      ],
+      "observed_tids": 9,
+      "log": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-prefill-20261128-r2/out/Q38FN-rate-1-N10-9ivizfvb/llama-bench.log",
+        "sha256": "01a8d80151488286f4cac175df514e5859032ec024ea15510f9d7a102341112f"
+      },
+      "receipt": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-prefill-20261128-r2/out/Q38FN-rate-1-N10.json",
+        "sha256": "8a61d30c9477754db998e070e99316bb9d5b99d34d3ecd4540dc6b3cffcca0b6"
+      },
+      "retired_owned_pids": [
+        "865887"
+      ]
+    },
+    {
+      "model": "Q38FN",
+      "arm": "C22",
+      "unit_id": "Q38FN-rate-1-C22-repeat",
+      "profiled": false,
+      "helper_mean_us": null,
+      "helper_dispatch_counts": null,
+      "trace": null,
+      "rate_tok_s": 677.447407,
+      "bench_threads": 8,
+      "native_argument": "-t 8",
+      "effective_batch_threads": 8,
+      "observed_tid_masks": [
+        [
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191
+        ]
+      ],
+      "observed_tids": 9,
+      "log": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-prefill-20261128-r2/out/Q38FN-rate-1-C22-repeat-u6x7hzkq/llama-bench.log",
+        "sha256": "a72497f1eb550510a05fdff0b643fbba817f188bb298c398f5c8664e8493516b"
+      },
+      "receipt": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-prefill-20261128-r2/out/Q38FN-rate-1-C22-repeat.json",
+        "sha256": "eba42ce5c710362aead31e016f8d2f9669bf0136f00338f9fe764e266b7de43e"
+      },
+      "retired_owned_pids": [
+        "877750"
+      ]
+    },
+    {
+      "model": "Q38FN",
+      "arm": "C22",
+      "unit_id": "Q38FN-rate-2-C22-repeat",
+      "profiled": false,
+      "helper_mean_us": null,
+      "helper_dispatch_counts": null,
+      "trace": null,
+      "rate_tok_s": 678.54953,
+      "bench_threads": 8,
+      "native_argument": "-t 8",
+      "effective_batch_threads": 8,
+      "observed_tid_masks": [
+        [
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191
+        ]
+      ],
+      "observed_tids": 9,
+      "log": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-prefill-20261128-r2/out/Q38FN-rate-2-C22-repeat-kg9t3xpe/llama-bench.log",
+        "sha256": "c641066b39428feef691eb9098f93ebba853ce17e715fa2be905db009ba8e383"
+      },
+      "receipt": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-prefill-20261128-r2/out/Q38FN-rate-2-C22-repeat.json",
+        "sha256": "fc75969fe25c56a0ab4a871f0e261a8d83b39c3c462f6d4a44724de1ac152021"
+      },
+      "retired_owned_pids": [
+        "896261"
+      ]
+    },
+    {
+      "model": "Q38FN",
+      "arm": "N10",
+      "unit_id": "Q38FN-rate-2-N10",
+      "profiled": false,
+      "helper_mean_us": null,
+      "helper_dispatch_counts": null,
+      "trace": null,
+      "rate_tok_s": 699.923421,
+      "bench_threads": 8,
+      "native_argument": "-t 8",
+      "effective_batch_threads": 8,
+      "observed_tid_masks": [
+        [
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191
+        ]
+      ],
+      "observed_tids": 9,
+      "log": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-prefill-20261128-r2/out/Q38FN-rate-2-N10-yw2umvhm/llama-bench.log",
+        "sha256": "17befbb13a6f60608a268cb857fcef5e9b8a9195b537d9acb22edc872685b9f2"
+      },
+      "receipt": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-prefill-20261128-r2/out/Q38FN-rate-2-N10.json",
+        "sha256": "7377a5748baaf90cef04d23e1e1f21210110c4ee985082f6fc249dc4a9d95563"
+      },
+      "retired_owned_pids": [
+        "908452"
+      ]
+    },
+    {
+      "model": "Q38FN",
+      "arm": "C22",
+      "unit_id": "Q38FN-rate-2-C22-first",
+      "profiled": false,
+      "helper_mean_us": null,
+      "helper_dispatch_counts": null,
+      "trace": null,
+      "rate_tok_s": 679.004921,
+      "bench_threads": 8,
+      "native_argument": "-t 8",
+      "effective_batch_threads": 8,
+      "observed_tid_masks": [
+        [
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191
+        ]
+      ],
+      "observed_tids": 9,
+      "log": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-prefill-20261128-r2/out/Q38FN-rate-2-C22-first-6m41fkkv/llama-bench.log",
+        "sha256": "3ca4922753da5a8a630623c3e8f13ac10bf614ecfe96e11d2adb79a04f800871"
+      },
+      "receipt": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-prefill-20261128-r2/out/Q38FN-rate-2-C22-first.json",
+        "sha256": "e684f0f89ea9a763722fade3671cc4419ecb9229e488c0a01e0066cee5ff5543"
+      },
+      "retired_owned_pids": [
+        "917820"
+      ]
+    },
+    {
+      "model": "Q38FN",
+      "arm": "C22",
+      "unit_id": "Q38FN-rate-3-C22-first",
+      "profiled": false,
+      "helper_mean_us": null,
+      "helper_dispatch_counts": null,
+      "trace": null,
+      "rate_tok_s": 681.944219,
+      "bench_threads": 8,
+      "native_argument": "-t 8",
+      "effective_batch_threads": 8,
+      "observed_tid_masks": [
+        [
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191
+        ]
+      ],
+      "observed_tids": 9,
+      "log": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-prefill-20261128-r2/out/Q38FN-rate-3-C22-first-12ldix_t/llama-bench.log",
+        "sha256": "93faa763533b840d6eb8d769cd5ac30f97d82c906f6c0ce5126f3d92418e2105"
+      },
+      "receipt": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-prefill-20261128-r2/out/Q38FN-rate-3-C22-first.json",
+        "sha256": "f0ae8f551cdaa6b471cb46298623e93a13925940ce0d8c5a50bb9e9d54745bcf"
+      },
+      "retired_owned_pids": [
+        "929766"
+      ]
+    },
+    {
+      "model": "Q38FN",
+      "arm": "N10",
+      "unit_id": "Q38FN-rate-3-N10",
+      "profiled": false,
+      "helper_mean_us": null,
+      "helper_dispatch_counts": null,
+      "trace": null,
+      "rate_tok_s": 699.784981,
+      "bench_threads": 8,
+      "native_argument": "-t 8",
+      "effective_batch_threads": 8,
+      "observed_tid_masks": [
+        [
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191
+        ]
+      ],
+      "observed_tids": 9,
+      "log": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-prefill-20261128-r2/out/Q38FN-rate-3-N10-27g2aoz9/llama-bench.log",
+        "sha256": "a0252ff5047b263bb5317ff8969252b660f7435a8615f801b4fa4ee031565e06"
+      },
+      "receipt": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-prefill-20261128-r2/out/Q38FN-rate-3-N10.json",
+        "sha256": "3a1b2a79ee636092ea3c90ddd86684a1e90f01f981a781eaa8962b968bef0b0a"
+      },
+      "retired_owned_pids": [
+        "930030"
+      ]
+    },
+    {
+      "model": "Q38FN",
+      "arm": "C22",
+      "unit_id": "Q38FN-rate-3-C22-repeat",
+      "profiled": false,
+      "helper_mean_us": null,
+      "helper_dispatch_counts": null,
+      "trace": null,
+      "rate_tok_s": 671.657835,
+      "bench_threads": 8,
+      "native_argument": "-t 8",
+      "effective_batch_threads": 8,
+      "observed_tid_masks": [
+        [
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191
+        ]
+      ],
+      "observed_tids": 9,
+      "log": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-prefill-20261128-r2/out/Q38FN-rate-3-C22-repeat-8m14a7db/llama-bench.log",
+        "sha256": "462a74a533302e7ce5b58c7f335d9607fe8a2279dc41df318f0a3c4812d95ad4"
+      },
+      "receipt": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-prefill-20261128-r2/out/Q38FN-rate-3-C22-repeat.json",
+        "sha256": "8163e1f556539b0e6ef08c335fed3425277b35e31e1b28f71d372239f60347bb"
+      },
+      "retired_owned_pids": [
+        "942378"
+      ]
+    },
+    {
+      "model": "A3B",
+      "arm": "C22",
+      "unit_id": "A3B-rate-1-C22",
+      "profiled": false,
+      "helper_mean_us": null,
+      "helper_dispatch_counts": null,
+      "trace": null,
+      "rate_tok_s": 3411.584483,
+      "bench_threads": 8,
+      "native_argument": "-t 8",
+      "effective_batch_threads": 8,
+      "observed_tid_masks": [
+        [
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191
+        ]
+      ],
+      "observed_tids": 2,
+      "log": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-prefill-20261128-r2/out/A3B-rate-1-C22-z22roguz/llama-bench.log",
+        "sha256": "11b9d7f90ed0017c36af5bef48373638e2287fe16a4789ea4780b85989fc01de"
+      },
+      "receipt": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-prefill-20261128-r2/out/A3B-rate-1-C22.json",
+        "sha256": "057dabf1979f46ee35120084d21b763fb09968608482af576eb912e4da5064df"
+      },
+      "retired_owned_pids": [
+        "951503"
+      ]
+    },
+    {
+      "model": "A3B",
+      "arm": "N10",
+      "unit_id": "A3B-rate-1-N10",
+      "profiled": false,
+      "helper_mean_us": null,
+      "helper_dispatch_counts": null,
+      "trace": null,
+      "rate_tok_s": 3428.783674,
+      "bench_threads": 8,
+      "native_argument": "-t 8",
+      "effective_batch_threads": 8,
+      "observed_tid_masks": [
+        [
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191
+        ]
+      ],
+      "observed_tids": 2,
+      "log": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-prefill-20261128-r2/out/A3B-rate-1-N10-0qhj7b8k/llama-bench.log",
+        "sha256": "5449df2600c19a853712bca4d6970cd25239a17ecb11a23a89bb798b7b86e384"
+      },
+      "receipt": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-prefill-20261128-r2/out/A3B-rate-1-N10.json",
+        "sha256": "5251e00e3effa2ec17756a91101a47e1150680829d8c06bfa772f58c0369fa9c"
+      },
+      "retired_owned_pids": [
+        "951556"
+      ]
+    },
+    {
+      "model": "A3B",
+      "arm": "N10",
+      "unit_id": "A3B-rate-2-N10",
+      "profiled": false,
+      "helper_mean_us": null,
+      "helper_dispatch_counts": null,
+      "trace": null,
+      "rate_tok_s": 3426.703698,
+      "bench_threads": 8,
+      "native_argument": "-t 8",
+      "effective_batch_threads": 8,
+      "observed_tid_masks": [
+        [
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191
+        ]
+      ],
+      "observed_tids": 2,
+      "log": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-prefill-20261128-r2/out/A3B-rate-2-N10-txr3rgsd/llama-bench.log",
+        "sha256": "ea8c411d81d240371a3b8b59adeb9c3d468d5215a8537b70c3176ec88ab24c5c"
+      },
+      "receipt": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-prefill-20261128-r2/out/A3B-rate-2-N10.json",
+        "sha256": "d619a4ec19cea4e4043df30d6e203ae02d45fc6bd3574a141c3c6f9b558cbf11"
+      },
+      "retired_owned_pids": [
+        "951712"
+      ]
+    },
+    {
+      "model": "A3B",
+      "arm": "C22",
+      "unit_id": "A3B-rate-2-C22",
+      "profiled": false,
+      "helper_mean_us": null,
+      "helper_dispatch_counts": null,
+      "trace": null,
+      "rate_tok_s": 3427.802391,
+      "bench_threads": 8,
+      "native_argument": "-t 8",
+      "effective_batch_threads": 8,
+      "observed_tid_masks": [
+        [
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191
+        ]
+      ],
+      "observed_tids": 2,
+      "log": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-prefill-20261128-r2/out/A3B-rate-2-C22-qi_ndqrj/llama-bench.log",
+        "sha256": "541e9476fac67f83966b3d057e0e7997516e09b964c771e266c26fb6a41c1d05"
+      },
+      "receipt": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-prefill-20261128-r2/out/A3B-rate-2-C22.json",
+        "sha256": "110c599ca3b9b720fa6952242551fa1e67e4c085f9265955feea2fdb58ae4f90"
+      },
+      "retired_owned_pids": [
+        "954040"
+      ]
+    },
+    {
+      "model": "A3B",
+      "arm": "C22",
+      "unit_id": "A3B-rate-3-C22",
+      "profiled": false,
+      "helper_mean_us": null,
+      "helper_dispatch_counts": null,
+      "trace": null,
+      "rate_tok_s": 3426.836355,
+      "bench_threads": 8,
+      "native_argument": "-t 8",
+      "effective_batch_threads": 8,
+      "observed_tid_masks": [
+        [
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191
+        ]
+      ],
+      "observed_tids": 2,
+      "log": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-prefill-20261128-r2/out/A3B-rate-3-C22-hjxoqcsr/llama-bench.log",
+        "sha256": "47284e5a931132ec128e92bfa96d3949e52d0e0cc5bf50afa9ae8a4ffd1852bc"
+      },
+      "receipt": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-prefill-20261128-r2/out/A3B-rate-3-C22.json",
+        "sha256": "4ffe32b3ebf972ec02814f9f43f1c492bb87dc11db5f5915154d9398f45931cf"
+      },
+      "retired_owned_pids": [
+        "963448"
+      ]
+    },
+    {
+      "model": "A3B",
+      "arm": "N10",
+      "unit_id": "A3B-rate-3-N10",
+      "profiled": false,
+      "helper_mean_us": null,
+      "helper_dispatch_counts": null,
+      "trace": null,
+      "rate_tok_s": 3427.227487,
+      "bench_threads": 8,
+      "native_argument": "-t 8",
+      "effective_batch_threads": 8,
+      "observed_tid_masks": [
+        [
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191
+        ]
+      ],
+      "observed_tids": 2,
+      "log": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-prefill-20261128-r2/out/A3B-rate-3-N10-hvjkpq_l/llama-bench.log",
+        "sha256": "cceffeb37189986bfe417742618a55f8999bb837cd551acd0c43d9dd96e6b51c"
+      },
+      "receipt": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-prefill-20261128-r2/out/A3B-rate-3-N10.json",
+        "sha256": "c0d2c3cd589144d900a7a805a316be6a67141752ab59727f9b8877fbb05f1078"
+      },
+      "retired_owned_pids": [
+        "980920"
+      ]
+    }
+  ],
+  "helper_reduction": {
+    "mean_pct": 62.86081162550682,
+    "central_95_ci_pct": [
+      62.84820774789638,
+      62.869854466573
+    ],
+    "block_pct": [
+      62.864372662051046,
+      62.84820774789638,
+      62.869854466573
+    ]
+  },
+  "q38fn_rate_change": {
+    "mean_pct": 2.963488436974161,
+    "central_95_ci_pct": [
+      2.3788643151241193,
+      3.3989547668858124
+    ],
+    "block_pct": [
+      2.3788643151241193,
+      3.1153424253963777,
+      3.3989547668858124
+    ]
+  },
+  "a3b_rate_change": {
+    "mean_pct": 0.16087256672884565,
+    "central_95_ci_pct": [
+      -0.03205240193789871,
+      0.5041408496756716
+    ],
+    "block_pct": [
+      0.5041408496756716,
+      -0.03205240193789871,
+      0.011413792766301611
+    ]
+  },
+  "q38fn_c22_max_repeat_envelope_pct": 1.5314917006811792
+}
