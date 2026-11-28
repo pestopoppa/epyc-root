@@ -4,6 +4,12 @@
 **Confidence**: inferred
 **Sources**: 210 (206 + 4 added 2026-11-19) native document references (source review 2026-10-07) (sweep 2, 2026-10-20: +5-7 handoff/design/progress sources, see top section)
 
+## AutoKernel candidate reuse and worker-tier routing
+
+An archived patch is useful as a parent or donor only if its exact bytes and verifier record can be recovered after the original workspace disappears. The approved AutoKernel replay includes successful, failed, retained-only, missing and altered records. Reconstruction and promotion are separate decisions. [GEAK release review](../research/deep-dives/intake-nov28-gdn-serving/intake-3039.md) [Candidate replay brief](../handoffs/active/briefs/AKX-DONOR-REOPEN.md)
+
+The worker-tier routing comparison opens once multiple tiers have phase-level costs, verifier outcomes and fallback records. Replay a fixed routing map on a later batch and compare total cost per verified completion, counting every attempt and fallback. The upstream release reports the routing mechanism. Local cost savings still require measurement. [AutoKernel owner record](../handoffs/active/autokernel-akx-program.md) [Approved filing](../research/deep-dives/intake-nov28-gdn-serving/stage3-plan.md)
+
 ## Compiled update — 2026-11-25: AutoKernel waste audit and the re-planning scheduler
 
 **Confidence: verified** for the audit counts (summed from `.ended`, `FAIL`, `PASS` records); **proposal** for the scheduler redesign (offline simulation only, no live file touched).
