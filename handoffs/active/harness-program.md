@@ -445,6 +445,8 @@ The typed-decision plane measured 11.98x (native id-only) at 15/16 agreement on 
       · gate: none
       · inputs: research/deep-dives/intake-nov28-gdn-serving/intake-3042.md
 
+The existing read-only OpenCode fixture restored the tool catalog and a reference read in the same session. It exercised zero real tasks. Reuse it as the resume control. The open question is whether each approval consumer receives the original authenticated user turns, in order, after compaction and delegation. [Native compaction receipt](../../artifacts/analysis/taskflow-harness-revalidation-20261126/native-compaction/run/PASS.json)
+
 ## Track: repl-turn-efficiency
 <!-- gate: none -->
 
@@ -1878,6 +1880,8 @@ Operator-approved Stage-3 amendment (plan sha256 2edfb0662f61e1254e7dc5e2b21888e
 - [ ] **FAIL-GROUP-SPLICE-AUDIT** [non-inference] Audit retained all-fail trajectory groups for reproducible environment state, a bounded repair point and verifiable continuation. Count recoverable groups before proposing any training or changing MemRL rewards.
       · done when: Freeze same-policy group membership, exact task environment, tools, rollouts and rewards; hold out tasks. Record all failures including infra faults, repairability, local success and continuation success separately. Advance a training proposal only if at least one held-out repair verifies end to end and usable counts support the planned comparison; never relabel terminal failures from local success alone.
       · gate: none        · inputs: `research/deep-dives/intake-nov27-kernel-systems/stage3-plan.md` `research/deep-dives/intake-nov27-kernel-systems/intake-3014.md`
+
+The canary archive includes a correction that exhausted its request cap, an independently rejected reconstructed patch, and a separately authored accepted fallback. Use these as controls when checking trajectory identity and the source of a repair. Count a group only when its policy, environment, reward and group membership are recoverable. [Fresh-task pilot](../../docs/reports/ap-local-driving-pilot-20261128.md)
 
 ### Harness Improvement Loop — self-improvement for orchestrator-side harness features
 
@@ -4062,7 +4066,7 @@ These are inference-gated. Materialise a task only when the stated condition fir
       · done when: normal Taskflow dispatch uses the qualified tool and preservation defaults, deterministic local checks precede paid escalation, minimal sanitized escalation packets preserve privacy boundaries, timeout/grep controls pass, and old callers remain compatible.
       · gate: none
 
-The normal local dispatcher now runs the stock full-tools worker, checks a candidate in an independent private container, and can resume one same-session correction. The completed controls and operator entry point are in [the Taskflow dispatcher guide](../../docs/design/taskflow-dispatcher.md#local-dispatch-through-stock-opencode). The remaining deliverable is the optional paid diagnostic packet with scoped disclosure and accounting.
+The normal local dispatcher now runs the stock full-tools worker, checks a candidate in an independent private container, and can resume one same-session correction. The completed controls and operator entry point are in [the Taskflow dispatcher guide](../../docs/design/taskflow-dispatcher.md#local-dispatch-through-stock-opencode). The integrated dispatcher now meters the explicitly approved fields in an optional paid diagnostic packet. The subsequent pilot also exercised private owner checks and retained a stopped candidate for independent inspection. [Integration and pilot results](../../progress/2026-11/2026-11-28-rtg-local-driving-pilot.md)
 - [x] **HS-LOCAL-CANARY-DISPATCH** [non-inference] Deliver the private full-tools Taskflow worker and code-driven monitoring, acceptance and bounded same-session correction. ✅ 2026-11-28 [no-belief: build/landing] LOCAL_DISPATCH_VERIFIED at 450711f75: 279 Taskflow tests passed, including private same-session repair, repeat rejection and timeout controls.
       · done when: verdict: LOCAL_DISPATCH_VERIFIED
       · gate: none

@@ -393,6 +393,8 @@ Operator-approved 2026-10-31 (plan revision 2, `research/intake-stage3-plan-2026
       · gate: none
       · inputs: research/deep-dives/intake-nov28-gdn-serving/intake-3041.md
 
+The native OpenCode fixture supplies a known-good same-session continuation, and the W66 report supplies a frozen real continuation whose two arms both failed acceptance despite different latencies. These provide a smoke control and an example of a quality failure for the held-out archive comparison. [Native receipt](../../artifacts/analysis/taskflow-harness-revalidation-20261126/native-compaction/run/PASS.json) · [W66 continuation](../../docs/reports/autopilot-w66-cpu-quality-q012.md)
+
 > Folded from `handoffs/active/delegation-context-preassembly.md` @ `7e268b4de29c` on 2026-11-02 (BRF-T1-F6, route 1a, operator D1/D5; retired row RTG-10 → RTG-08). Body moved verbatim, headings demoted two levels to nest under this track; every open and closed box kept its text and ID.
 
 ### Delegation Context Pre-Assembly (Budget-Bounded)
