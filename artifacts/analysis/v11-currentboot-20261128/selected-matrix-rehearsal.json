@@ -1,0 +1,69 @@
+{
+  "schema": "epyc.experimental_matrix_staging_rehearsal.v1",
+  "native_row_published": false,
+  "vl_exact_mapping": "0-47,96-143 interleave=0,1 operator placement required",
+  "rehearsals": [
+    {
+      "row": "v11-signed-matrix-a3b-gpu-resolution-20261128",
+      "scope": "resolution-only",
+      "rehearsal_refusal": "operator-gate",
+      "rehearsal_log": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/bindings/c22-plus-n10/rehearsal/v11-signed-matrix-a3b-gpu-resolution-20261128.log",
+      "rehearsal_log_sha256": "ec8ba110b36fd7132481b290e274bb28b8178cf2c952c665c8c75bfed7f24399",
+      "possible_keeper_grant_masks_before_explicit_vl_approval": [
+        "mi210_0,88-95,184-191"
+      ]
+    },
+    {
+      "row": "v11-signed-matrix-27b-gpu-grid-20261128",
+      "scope": "grid-only",
+      "rehearsal_refusal": "operator-gate",
+      "rehearsal_log": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/bindings/c22-plus-n10/rehearsal/v11-signed-matrix-27b-gpu-grid-20261128.log",
+      "rehearsal_log_sha256": "37ce3e9727181f616564f6d712f9f6008f4165a2166d15f9203fe46736ecb9d5",
+      "possible_keeper_grant_masks_before_explicit_vl_approval": [
+        "mi210_0,184-191"
+      ]
+    },
+    {
+      "row": "v11-signed-matrix-a3b-gpu-grid-20261128",
+      "scope": "grid-only",
+      "rehearsal_refusal": "operator-gate",
+      "rehearsal_log": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/bindings/c22-plus-n10/rehearsal/v11-signed-matrix-a3b-gpu-grid-20261128.log",
+      "rehearsal_log_sha256": "dad8d708798451c7b108845c310d42f5834121479625ebe0ec8f5d3fb0e9b649",
+      "possible_keeper_grant_masks_before_explicit_vl_approval": [
+        "mi210_0,88-95,184-191"
+      ]
+    },
+    {
+      "row": "v11-signed-matrix-a3b-cpu-grid-20261128",
+      "scope": "grid-only",
+      "rehearsal_refusal": "operator-gate",
+      "rehearsal_log": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/bindings/c22-plus-n10/rehearsal/v11-signed-matrix-a3b-cpu-grid-20261128.log",
+      "rehearsal_log_sha256": "551a0a489899b940a9c06143bf999f99067148953aa7cc21218e7fefc4a33e0f",
+      "possible_keeper_grant_masks_before_explicit_vl_approval": [
+        "0-95"
+      ]
+    },
+    {
+      "row": "v11-signed-matrix-q38fn-cpu-grid-20261128",
+      "scope": "grid-only",
+      "rehearsal_refusal": "operator-gate",
+      "rehearsal_log": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/bindings/c22-plus-n10/rehearsal/v11-signed-matrix-q38fn-cpu-grid-20261128.log",
+      "rehearsal_log_sha256": "d0b4b337b81574c110ff6dfa6f3f4cdc7de46845677dde4ca598cb10ce842f9a",
+      "possible_keeper_grant_masks_before_explicit_vl_approval": [
+        "0-95"
+      ]
+    },
+    {
+      "row": "v11-signed-matrix-vl30b-cpu-grid-20261128",
+      "scope": "grid-only",
+      "rehearsal_refusal": "operator-gate",
+      "rehearsal_log": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/bindings/c22-plus-n10/rehearsal/v11-signed-matrix-vl30b-cpu-grid-20261128.log",
+      "rehearsal_log_sha256": "f383985cb28c200fc6023d354cba88bf8eb1f3b01dda1c03d08a9a21bde94182",
+      "possible_keeper_grant_masks_before_explicit_vl_approval": [
+        "0-47,96-143",
+        "0-23,48-71",
+        "24-47,48-71"
+      ]
+    }
+  ]
+}

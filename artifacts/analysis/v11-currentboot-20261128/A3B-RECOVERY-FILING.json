@@ -1,0 +1,17 @@
+{
+  "slug": "a3b-preserve-launch-recovery-20261128",
+  "state": "progress",
+  "box": "AP-W66-PRESERVE-LAUNCH-RECOVERY",
+  "task_text": "Restore frozen packet modes and isolate engine workdir",
+  "ticks": [
+    "**AP-W66-PRESERVE-LAUNCH-RECOVERY**"
+  ],
+  "progress_md": "Exact frozen packet restored; first paired native begun, grades pending.",
+  "paths": [
+    "artifacts/analysis/v11-currentboot-20261128/A3B-CURRENT-BOOT.json",
+    "artifacts/analysis/v11-currentboot-20261128/A3B-POST-SMOKE.txt"
+  ],
+  "belief": "no-belief: launcher recovery and integrity controls only",
+  "message": "Record exact A3B packet recovery after engine mode changes",
+  "verdict": "RECOVERED:432 mode-only changes restored; corrected smoke and exact manifest pass; native START22:40:24Z; no quality verdict"
+}
