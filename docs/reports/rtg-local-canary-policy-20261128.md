@@ -47,4 +47,6 @@ python scripts/autopilot/gen_system_card.py --local-canary-shadow --local-canary
 
 The verification receipt records the input digests and the full scenario objects. Save any one scenario object as `scenario.json` to reproduce that plan. The shadow command writes JSON to stdout. [Orchestrator PR 17](https://github.com/pestopoppa/epyc-orchestrator/pull/17)
 
-Next: RTG-09 should use the fresh pilot's independently checked outcomes when evaluating future shadow routing proposals.
+The followthrough projector consumes both independently accepted fresh vision arms. A scenario can explicitly request an advisory for oversized images with single-pixel axes, bind new owner checks and select the tested C22 CPU context. Exact archived replay retains its original task/source/validator identity. The advisory requires six geometry and preservation checks for the fresh task. Historical paid oversight remains unknown. [Shadow planner integration](https://github.com/pestopoppa/epyc-orchestrator/pull/19)
+
+Next: RTG-09 owns applying this scoped advisory through the existing shadow system-card command to future compatible tasks.
