@@ -1,0 +1,18 @@
+{
+  "slug": "a3b-quality-and-accuracy-ready-20261128",
+  "state": "progress",
+  "box": "AP-W66-PRESERVE-QUALITY",
+  "task_text": "Close the frozen A3B natural-work comparison and prepare CPU accuracy",
+  "ticks": [
+    "**AP-W66-PRESERVE-QUALITY** [inference]"
+  ],
+  "progress_md": "A3B remains inconclusive; retain incumbent. Accuracy source ready, no native accuracy result. CPU host-depth active.",
+  "paths": [
+    "artifacts/analysis/v11-currentboot-20261128/A3B-PRESERVATION.md",
+    "artifacts/analysis/v11-currentboot-20261128/A3B-PRESERVATION-RESULTS.json",
+    "artifacts/analysis/v11-currentboot-20261128/Q38FN-SIGNED-ACCURACY.md"
+  ],
+  "belief": "cc",
+  "message": "Close A3B preservation quality and record CPU accuracy readiness",
+  "verdict": "INCONCLUSIVE_RETAIN_INCUMBENT: each setting1/4 accepted; strict summaries0/4; both reversals timing-affected; no recipechange"
+}

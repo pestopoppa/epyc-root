@@ -5259,7 +5259,7 @@ Operator-approved 2026-10-20 via research intake (plan sha256 1dc83054706ca0bae0
       · rule: diagnose recovery above same-arm repeat noise, report peer TTFT ratio against 1.30 and mixed p99 against the transferred approximate 900-ms target; fixed timing supplies timing evidence
       · stop rule: two reversed pairs, then a third only for unresolved attribution; stop on input/runtime/cache/residency failure; preserve both requests' completion and stop at three pairs
       · inputs: `docs/reports/autopilot-w66-pair.md` and `handoffs/active/briefs/AP-W66-BUDGET.md`
-- [ ] **AP-W66-PRESERVE-QUALITY** [inference] Grade natural A3B continuations under matched preserved and original history before selecting the v11 model recipe.
+- [x] **AP-W66-PRESERVE-QUALITY** [inference] Grade natural A3B continuations under matched preserved and original history before selecting the v11 model recipe. ✅ 2026-11-28 [belief: cc] INCONCLUSIVE_RETAIN_INCUMBENT: each setting1/4 accepted; strict summaries0/4; both reversals timing-affected; no recipechange
       · done when: A model-keyed report records independently accepted artifacts, strict summary-format results, native prompt time, and paired wall time for both settings, with a scoped recipe recommendation or an inconclusive verdict.
       · gate: AP-W66-PAIR
       · model: Qwen3.6-35B-A3B-MTP-Q8_0 · build: C22 ce6fcbbde · harness: matched natural worker continuations and independent graders · region: MI210 on the recorded q3 affinity

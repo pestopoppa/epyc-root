@@ -1,0 +1,18 @@
+{
+  "slug": "q38fn-signed-accuracy-prep-20261128",
+  "state": "progress",
+  "box": "C22-Q38FN-SIGNED-ACCURACY-PREP",
+  "task_text": "Prepare bound signed CPU accuracy successor",
+  "ticks": [
+    "**C22-Q38FN-SIGNED-ACCURACY-PREP**"
+  ],
+  "progress_md": "A3B remains inconclusive; retain incumbent. Accuracy source ready, no native accuracy result. CPU host-depth active.",
+  "paths": [
+    "artifacts/analysis/v11-currentboot-20261128/A3B-PRESERVATION.md",
+    "artifacts/analysis/v11-currentboot-20261128/A3B-PRESERVATION-RESULTS.json",
+    "artifacts/analysis/v11-currentboot-20261128/Q38FN-SIGNED-ACCURACY.md"
+  ],
+  "belief": "no-belief: source and offline controls only",
+  "message": "Close A3B preservation quality and record CPU accuracy readiness",
+  "verdict": "SOURCE_READY_ONLY: frozen395\u00d72 items, exactCPU96, request/scorer/resume controls and rehearsal pass; no native accuracy result"
+}

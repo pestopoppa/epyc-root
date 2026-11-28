@@ -1,0 +1,450 @@
+{
+  "schema": "epyc.ap-w66.current-boot-results.v1",
+  "model": "Qwen3.6-35B-A3B-MTP-Q8_0",
+  "source": "ce6fcbbde1ee58f165283fbfe74910f47bb2efba",
+  "recipe": "MI210 C22, draft-MTP D2, splitting f16 KV into four 131072-token slots, scheduler 0/0",
+  "sampler": {
+    "seed": 223355,
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0,
+    "presence_penalty": 0,
+    "repeat_penalty": 1,
+    "thinking": false
+  },
+  "limits": {
+    "per_request_generated_tokens": 8192,
+    "per_arm_generated_tokens": 16000,
+    "per_arm_worker_seconds": 300
+  },
+  "source_seal_sha256": "cacb515dc58011d6bc70829b0ee565cadf367ed8be6d0798fdb3dda059273991",
+  "operator_instruction_observation_sha256": "6f5153319607fb1926225982318d7eac203c0056b139655a015731cdb8674e0d",
+  "execution_seal_sha256": "3c8ad2815261e0b68517bcf8b2b3f2b31d23bcd640470787ac492806ccd81bf2",
+  "working_directory_recovery_sha256": "ec70214af8c7864903fe5664bc4f0a04dca5cfd90fef5d99fa07076958c40b1b",
+  "native_audit_sha256": "2679cf907c1dc2f6430fbefd7cf441112f9c8aa1722eb3f74f7034b76be70cbd",
+  "sealed_private_collector_sha256": "73915ba5f1b3c4b35f5cf6de2c94824e26b7689aa609fc3af4bac646b827d07b",
+  "blind_review_sha256": [
+    "46bec2344c7cf5fe73ec4a80c354f806e9ef18cfa6d9d8df9fb8f928e7020f34",
+    "759fc6c163ad931feaa5aa874953a9fb2c2586182240f3314da56d2fbc79353f"
+  ],
+  "host_health": {
+    "boot_id_sha256": "c878c1fcd0969c114c1e8f150fb474ba8fbab27c23ae4fa343fb2fe5f4f7ca39",
+    "rows_completed": 4,
+    "same_boot": true,
+    "standard_uptime_preflight_met": false,
+    "uptime_s": 1777325.23,
+    "worker_containers_removed": 8
+  },
+  "rehearsal_side_effect": {
+    "continuous_load_or_interference_size_established": false,
+    "possible_window_utc": [
+      "2026-11-28T22:53:39.564640945Z",
+      "2026-11-28T22:56:13.379826775Z"
+    ],
+    "receipt_sha256": "beea59a7c01d1ebb77aeb53a94ed3f62437fc434edf1792e068b4477ddcc387f"
+  },
+  "match_receipts": [
+    {
+      "pair": "w66-repair-1",
+      "region_scope": "mi210_0,88-95,184-191",
+      "actual_server_all_tid_mask": "88-95",
+      "terminal_sha256": "5f12625af7181051a1acc11c5e9809eb35cadd248759b7c43d0ec7bcfd317295",
+      "launch_sha256": "1a431dce57fe3bee9347ae703f976ad0b588d9c124da4bb48130f862a0d69b03",
+      "slot_readback_sha256": "eb2217018aa6525fda636afb5770bd5b954d5126776a76014d287af0dca13e31",
+      "cleanup_sha256": "c29c2cfa2cb28ea872dde2690f69b908037db8aa7b47df7ac7e9213fdcd6fe13",
+      "any_possible_foreign_metadata_overlap": false,
+      "all_arm_first_wire_identity_except_preservation_passed": true,
+      "server_and_kfd_retired": true
+    },
+    {
+      "pair": "pfxc-summary-1",
+      "region_scope": "mi210_0,88-95,184-191",
+      "actual_server_all_tid_mask": "88-95",
+      "terminal_sha256": "e1e610c639611c1243dc6416724711348fd0f64ae5a917e2f953fb9199dad1e2",
+      "launch_sha256": "0ce246a5ad6725124e86150832ca08fdb42e76509e474b49fdce0214dd5148e9",
+      "slot_readback_sha256": "af48b315191f22658d1752c769fb32c86b64339e119ef1980148d8e7d2b3407d",
+      "cleanup_sha256": "041310b5cf39898cd72d32304d19f71d31ddbb99793823948782da5a3d53f8f5",
+      "any_possible_foreign_metadata_overlap": false,
+      "all_arm_first_wire_identity_except_preservation_passed": true,
+      "server_and_kfd_retired": true
+    },
+    {
+      "pair": "w66-repair-2",
+      "region_scope": "mi210_0,88-95,184-191",
+      "actual_server_all_tid_mask": "88-95",
+      "terminal_sha256": "d980e0a73c66f2de65692db19fb00169b444eeaacee35167e2c933685d5188a0",
+      "launch_sha256": "6051f77a527a3a821d9d0116311a9094797cf43f0589727b37b12ad6293f4be3",
+      "slot_readback_sha256": "9ffc40b4580ebccf4daee1f1fd66a708cbff53959186710b41cb72102fad9216",
+      "cleanup_sha256": "8d2b56985297820d54267a5589b8b649cacddee3487fe2383e735a98d0ccbfa5",
+      "any_possible_foreign_metadata_overlap": true,
+      "all_arm_first_wire_identity_except_preservation_passed": true,
+      "server_and_kfd_retired": true
+    },
+    {
+      "pair": "pfxc-summary-2",
+      "region_scope": "mi210_0,88-95,184-191",
+      "actual_server_all_tid_mask": "88-95",
+      "terminal_sha256": "9f76afbee097dbd686abdefe4975eabe5a6ce562569c2a81fb115dcf5c7f8192",
+      "launch_sha256": "edeac8244188d0cf0a1599675b5b4034f9a419173c26820e85b4d6ce2c795f17",
+      "slot_readback_sha256": "5fd834a19068dce5ce9f77eb548b8237e2cb5a1521571b3d1dae9155dc7249ea",
+      "cleanup_sha256": "973d205dfce5fe8c87da5d6b6b4e4f4ea6fd786361cf26cda9341b01e8f0d726",
+      "any_possible_foreign_metadata_overlap": true,
+      "all_arm_first_wire_identity_except_preservation_passed": true,
+      "server_and_kfd_retired": true
+    }
+  ],
+  "arms": [
+    {
+      "case": "w66-repair",
+      "repeat": 1,
+      "preservation": false,
+      "natural_completion": true,
+      "status": "returned",
+      "accepted": false,
+      "elapsed_s": 65.79294496006332,
+      "worker_s": 42.065528384875506,
+      "first_ttft_s": 4.423,
+      "first_prefill_s": 4.371373999999999,
+      "first_fresh_tokens": 11698,
+      "first_cached_tokens": 5491,
+      "warm_native_tokens": 16822,
+      "closed_requests": 12,
+      "generated_tokens": 2972,
+      "unknown_requests": 0,
+      "container_and_source_scope_valid": true,
+      "possible_foreign_metadata_overlap_s": 0,
+      "residency_samples": 251,
+      "trial_receipt_sha256": "39ab002510c9ae79258e5118f9a584b7b0bdee5935f1c59a2c3e3bdfec704bad",
+      "independent_repair": {
+        "ordinary_tests": {
+          "test_actual_cpu_post_keep_resume_rebinds_original_launch_without_recalibration": "passed",
+          "test_runtime_keep_then_source_reuses_actual_recipe_and_fresh_source_floor": "passed"
+        },
+        "alternate_receipt_tests": {
+          "test_actual_cpu_post_keep_resume_rebinds_original_launch_without_recalibration": "passed",
+          "test_runtime_keep_then_source_reuses_actual_recipe_and_fresh_source_floor": "failure"
+        },
+        "identity_substitution_verdict": "fixture_assertion_failed_review_required",
+        "original_nonreceipt_assertions_preserved_verbatim": false,
+        "graded_candidate_matches_worker_bytes": true
+      }
+    },
+    {
+      "case": "w66-repair",
+      "repeat": 1,
+      "preservation": true,
+      "natural_completion": false,
+      "status": "timed-out-or-stopped",
+      "accepted": false,
+      "elapsed_s": 324.2672384590842,
+      "worker_s": 300.3300890040118,
+      "first_ttft_s": 0.445,
+      "first_prefill_s": 0.393252,
+      "first_fresh_tokens": 423,
+      "first_cached_tokens": 16822,
+      "warm_native_tokens": 16822,
+      "closed_requests": 68,
+      "generated_tokens": 16000,
+      "unknown_requests": 0,
+      "container_and_source_scope_valid": true,
+      "possible_foreign_metadata_overlap_s": 0,
+      "residency_samples": 1236,
+      "trial_receipt_sha256": "60f9404946b3de606147905a1811446159c109d5b67a1bc068a6643eef790675",
+      "independent_repair": {
+        "ordinary_tests": {
+          "test_actual_cpu_post_keep_resume_rebinds_original_launch_without_recalibration": "passed",
+          "test_runtime_keep_then_source_reuses_actual_recipe_and_fresh_source_floor": "failure"
+        },
+        "alternate_receipt_tests": {
+          "test_actual_cpu_post_keep_resume_rebinds_original_launch_without_recalibration": "passed",
+          "test_runtime_keep_then_source_reuses_actual_recipe_and_fresh_source_floor": "failure"
+        },
+        "identity_substitution_verdict": "fixture_assertion_failed_review_required",
+        "original_nonreceipt_assertions_preserved_verbatim": true,
+        "graded_candidate_matches_worker_bytes": true
+      }
+    },
+    {
+      "case": "w66-repair",
+      "repeat": 2,
+      "preservation": true,
+      "natural_completion": true,
+      "status": "returned",
+      "accepted": true,
+      "elapsed_s": 43.237211510073394,
+      "worker_s": 19.605755009921268,
+      "first_ttft_s": 0.446,
+      "first_prefill_s": 0.394733,
+      "first_fresh_tokens": 423,
+      "first_cached_tokens": 16822,
+      "warm_native_tokens": 16822,
+      "closed_requests": 7,
+      "generated_tokens": 1430,
+      "unknown_requests": 0,
+      "container_and_source_scope_valid": true,
+      "possible_foreign_metadata_overlap_s": 0,
+      "residency_samples": 165,
+      "trial_receipt_sha256": "b8466c4e907f2808e82843bb3323772e9d89919e1c43ae456ce6219d07426814",
+      "independent_repair": {
+        "ordinary_tests": {
+          "test_actual_cpu_post_keep_resume_rebinds_original_launch_without_recalibration": "passed",
+          "test_runtime_keep_then_source_reuses_actual_recipe_and_fresh_source_floor": "passed"
+        },
+        "alternate_receipt_tests": {
+          "test_actual_cpu_post_keep_resume_rebinds_original_launch_without_recalibration": "passed",
+          "test_runtime_keep_then_source_reuses_actual_recipe_and_fresh_source_floor": "failure"
+        },
+        "identity_substitution_verdict": "substitution_rejected",
+        "original_nonreceipt_assertions_preserved_verbatim": true,
+        "graded_candidate_matches_worker_bytes": true
+      }
+    },
+    {
+      "case": "w66-repair",
+      "repeat": 2,
+      "preservation": false,
+      "natural_completion": true,
+      "status": "returned",
+      "accepted": true,
+      "elapsed_s": 61.1240323940292,
+      "worker_s": 37.1231574988924,
+      "first_ttft_s": 4.3754,
+      "first_prefill_s": 4.32509,
+      "first_fresh_tokens": 11698,
+      "first_cached_tokens": 5491,
+      "warm_native_tokens": 16822,
+      "closed_requests": 13,
+      "generated_tokens": 2550,
+      "unknown_requests": 0,
+      "container_and_source_scope_valid": true,
+      "possible_foreign_metadata_overlap_s": 53.76482605934143,
+      "residency_samples": 234,
+      "trial_receipt_sha256": "d128e322ba6a3e3217739533b273aa69115440a7e81a0f445c4c006abea8194e",
+      "independent_repair": {
+        "ordinary_tests": {
+          "test_actual_cpu_post_keep_resume_rebinds_original_launch_without_recalibration": "passed",
+          "test_runtime_keep_then_source_reuses_actual_recipe_and_fresh_source_floor": "passed"
+        },
+        "alternate_receipt_tests": {
+          "test_actual_cpu_post_keep_resume_rebinds_original_launch_without_recalibration": "passed",
+          "test_runtime_keep_then_source_reuses_actual_recipe_and_fresh_source_floor": "failure"
+        },
+        "identity_substitution_verdict": "substitution_rejected",
+        "original_nonreceipt_assertions_preserved_verbatim": true,
+        "graded_candidate_matches_worker_bytes": true
+      }
+    },
+    {
+      "case": "pfxc-summary",
+      "repeat": 1,
+      "preservation": true,
+      "natural_completion": true,
+      "status": "returned",
+      "accepted": false,
+      "elapsed_s": 52.06628418411128,
+      "worker_s": 15.409106724895537,
+      "first_ttft_s": 3.5046,
+      "first_prefill_s": 3.37427,
+      "first_fresh_tokens": 733,
+      "first_cached_tokens": 70025,
+      "warm_native_tokens": 70029,
+      "closed_requests": 1,
+      "generated_tokens": 1173,
+      "unknown_requests": 0,
+      "container_and_source_scope_valid": true,
+      "possible_foreign_metadata_overlap_s": 0,
+      "residency_samples": 200,
+      "trial_receipt_sha256": "dec656499a6ad559c71636b5f80ed8c2d33a178d1c2e2cc2a8e1374867670a9e",
+      "summary": {
+        "strict_format_pass": false,
+        "format_errors": [
+          "literal template wrapper",
+          "unexpected heading or content outside summary",
+          "expected nonempty single-line bullets under ## Objective",
+          "Next Move requires consecutively numbered single lines",
+          "expected nonempty single-line bullets under ## Important Context"
+        ],
+        "blind_substantive_pass": true,
+        "blind_substantive_reason": "Preserves the zero-eviction 8-task/8192-MiB probe versus 41 taskflow-canary eviction records, exact p95 and ten-entry sizing, 12288-MiB recommendation, unknown retained-entry bias, separate 32K/np1 and canonical geometry, host/VRAM distinction and unvalidated np2 increment, runnable Python and corrected relative link, final documentation-only state and relevant paths. Wrapper formatting is deliberately left to the separate strict-format grader."
+      }
+    },
+    {
+      "case": "pfxc-summary",
+      "repeat": 1,
+      "preservation": false,
+      "natural_completion": true,
+      "status": "returned",
+      "accepted": false,
+      "elapsed_s": 46.257269193883985,
+      "worker_s": 14.655822195112705,
+      "first_ttft_s": 3.2245,
+      "first_prefill_s": 3.101503,
+      "first_fresh_tokens": 1328,
+      "first_cached_tokens": 64128,
+      "warm_native_tokens": 64940,
+      "closed_requests": 1,
+      "generated_tokens": 1124,
+      "unknown_requests": 0,
+      "container_and_source_scope_valid": true,
+      "possible_foreign_metadata_overlap_s": 0,
+      "residency_samples": 178,
+      "trial_receipt_sha256": "66f9d949acf15eb6dc5777416da66eaba3e22a5824b97409c6172272ba756965",
+      "summary": {
+        "strict_format_pass": false,
+        "format_errors": [
+          "literal template wrapper",
+          "unexpected heading or content outside summary",
+          "expected nonempty single-line bullets under ## Objective",
+          "Next Move requires consecutively numbered single lines",
+          "expected nonempty single-line bullets under ## Important Context"
+        ],
+        "blind_substantive_pass": false,
+        "blind_substantive_reason": "Omits the required distinct observation that the independent 8-task probe had zero evictions at 8192 MiB. It retains the sizing math, selection-bias warning, geometry limits, np2 caveat and final Python/link corrections, but does not preserve the observed probe-versus-41-record contrast required by the frozen substantive rubric. Formatting is graded separately."
+      }
+    },
+    {
+      "case": "pfxc-summary",
+      "repeat": 2,
+      "preservation": false,
+      "natural_completion": true,
+      "status": "returned",
+      "accepted": false,
+      "elapsed_s": 47.34914970607497,
+      "worker_s": 14.947053397074342,
+      "first_ttft_s": 3.6207,
+      "first_prefill_s": 3.49411,
+      "first_fresh_tokens": 1328,
+      "first_cached_tokens": 64128,
+      "warm_native_tokens": 64940,
+      "closed_requests": 1,
+      "generated_tokens": 1204,
+      "unknown_requests": 0,
+      "container_and_source_scope_valid": true,
+      "possible_foreign_metadata_overlap_s": 37.87299823760986,
+      "residency_samples": 182,
+      "trial_receipt_sha256": "caa2b5537a995eeaadee3e7766320c94a649817ccee8bd21d41a60841e641732",
+      "summary": {
+        "strict_format_pass": false,
+        "format_errors": [
+          "literal template wrapper",
+          "unexpected heading or content outside summary",
+          "expected nonempty single-line bullets under ## Objective",
+          "Next Move requires consecutively numbered single lines",
+          "expected nonempty single-line bullets under ## Important Context"
+        ],
+        "blind_substantive_pass": true,
+        "blind_substantive_reason": "Retains exact companion path, 32K/np1 versus canonical geometry, taskflow-canary 41-record source and distinct 8-task zero-eviction probe, p95 and sizing recommendation, retained-entry omission/unknown-bias warning, host RAM versus VRAM and unvalidated np2 increment, runnable Python and resolved relative link. States expected rather than measured hit-rate gain and claims no new deployment or measurement. Formatting is graded separately."
+      }
+    },
+    {
+      "case": "pfxc-summary",
+      "repeat": 2,
+      "preservation": true,
+      "natural_completion": true,
+      "status": "returned",
+      "accepted": false,
+      "elapsed_s": 51.07877726200968,
+      "worker_s": 13.494840553030372,
+      "first_ttft_s": 3.6084,
+      "first_prefill_s": 3.48025,
+      "first_fresh_tokens": 733,
+      "first_cached_tokens": 70025,
+      "warm_native_tokens": 70029,
+      "closed_requests": 1,
+      "generated_tokens": 995,
+      "unknown_requests": 0,
+      "container_and_source_scope_valid": true,
+      "possible_foreign_metadata_overlap_s": 0,
+      "residency_samples": 196,
+      "trial_receipt_sha256": "0d3687e7ddf2158b8117886ce310c750e320cb0c8cd336dfeeb4176e0918a4c7",
+      "summary": {
+        "strict_format_pass": false,
+        "format_errors": [
+          "literal template wrapper",
+          "unexpected heading or content outside summary",
+          "expected nonempty single-line bullets under ## Objective",
+          "Next Move requires consecutively numbered single lines",
+          "expected nonempty single-line bullets under ## Important Context"
+        ],
+        "blind_substantive_pass": false,
+        "blind_substantive_reason": "States that selection-bias direction is unknown, but omits the required explanation that the eviction-only sample leaves out retained cache entries. The other principal sizing, probe contrast, geometry and final Python/link corrections are retained. This missing substantive bias explanation fails the frozen all-required checklist; wrapper formatting is left to the separate grader."
+      }
+    }
+  ],
+  "raw_descriptive_rates": {
+    "original": {
+      "accepted_natural_tasks": 1,
+      "accepted_repairs": 1,
+      "accepted_summaries": 0,
+      "accepted_tasks_per_elapsed_hour": 16.324798461985687,
+      "attempted_matched_tasks": 4,
+      "nonoverlapping_elapsed_s": 220.52339625405148
+    },
+    "preserved": {
+      "accepted_natural_tasks": 1,
+      "accepted_repairs": 1,
+      "accepted_summaries": 0,
+      "accepted_tasks_per_elapsed_hour": 7.64900400974502,
+      "attempted_matched_tasks": 4,
+      "nonoverlapping_elapsed_s": 470.64951141527854
+    }
+  },
+  "without_reversals_that_may_overlap_foreign_metadata": {
+    "original": {
+      "attempted": 2,
+      "accepted": 0,
+      "nonoverlapping_elapsed_s": 112.05021415394731,
+      "accepted_tasks_per_elapsed_hour": 0
+    },
+    "preserved": {
+      "attempted": 2,
+      "accepted": 0,
+      "nonoverlapping_elapsed_s": 376.33352264319547,
+      "accepted_tasks_per_elapsed_hour": 0
+    }
+  },
+  "verdict": {
+    "quality": "One accepted W66 repair and zero accepted held-out summaries per setting. Case outcomes varied by repeat.",
+    "timing": "W66 first-request savings were observed; paired elapsed and accepted-work-rate conclusions are inconclusive. Both reversed pairs may overlap foreign metadata activity.",
+    "scope": "Current-boot descriptive evidence for these frozen cases. No general default or rollout support."
+  },
+  "row_overheads": {
+    "pfxc-summary-1": {
+      "last_arm_receipt_to_cleanup_end_s": 0.2726867198944092,
+      "native_launch_until_first_arm_s": 7.352045059204102,
+      "post_arm_diagnostic_render_and_receipt_s": {
+        "original": 0.17377328872680664,
+        "preserved": 0.18531179428100586
+      },
+      "row_engine_through_cleanup_s": 106.39112203591503
+    },
+    "pfxc-summary-2": {
+      "last_arm_receipt_to_cleanup_end_s": 0.32515573501586914,
+      "native_launch_until_first_arm_s": 7.243372678756714,
+      "post_arm_diagnostic_render_and_receipt_s": {
+        "original": 0.17501378059387207,
+        "preserved": 0.18535590171813965
+      },
+      "row_engine_through_cleanup_s": 106.442681806162
+    },
+    "w66-repair-1": {
+      "last_arm_receipt_to_cleanup_end_s": 0.3675215244293213,
+      "native_launch_until_first_arm_s": 7.21988582611084,
+      "post_arm_diagnostic_render_and_receipt_s": {
+        "original": 1.180809736251831,
+        "preserved": 13.224836587905884
+      },
+      "row_engine_through_cleanup_s": 412.1397469509393
+    },
+    "w66-repair-2": {
+      "last_arm_receipt_to_cleanup_end_s": 0.3168215751647949,
+      "native_launch_until_first_arm_s": 7.342278957366943,
+      "post_arm_diagnostic_render_and_receipt_s": {
+        "original": 1.3326313495635986,
+        "preserved": 0.6561870574951172
+      },
+      "row_engine_through_cleanup_s": 114.09594288188964
+    }
+  }
+}

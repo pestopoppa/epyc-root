@@ -3323,7 +3323,7 @@ These are the signed experimental model/device checks. Production promotion and 
       · metric(dir): decode tok/s higher; prefill and whole-request seconds lower · rule: retain incumbent for unresolved differences; preserve native A/A futility and declared shape/refusal outcomes · est: revised 46.5 h maximum planning prior after correcting omitted C22 cells and duplicate resolution; rebook from measured qualified readiness per model/device
       · stop rule: Complete each frozen grid once, retaining incremental cells and explicit capacity refusals. The A3B GPU resolution stops at its registered five-block A/A futility look or ten-block bound. Never score partial slots or less than 75 seconds observed decode as a measured cell.
       · inputs: [signed plan](../../artifacts/operator/ratify_c22_champion_20261126.json), [source and remaining-cell inventory](../../artifacts/analysis/v11-campaign-checks-20261128/README.md)
-      · ❄ frozen until: N10 and preservation have verdicts, the full experimental candidate is bound, and live preflight records the operator-directed current-boot scope and all remaining required health checks.
+      · ❄ frozen until: the scoped matrix runtime release is installed and its dedicated window opens; selected experimental image21dee95ae and current-boot live preflight remain mandatory.
 
 - [ ] **C22-Q38FN-SIGNED-ACCURACY** [inference] Complete the signed Q38FN accuracy screen on the actual architect_general CPU recipe and the bound experimental image.
       · done when: Both reference and candidate have 395 audited item outcomes (MMLU-Pro 200 and GPQA 195), effective sampling and truncation/error custody, model/runtime and actual t96 placement proof, and a PASS or explicit FAIL under the existing signed gate.
@@ -3332,7 +3332,12 @@ These are the signed experimental model/device checks. Production promotion and 
       · metric(dir): accepted answer fraction higher; truncation/error counts lower · rule: existing promotion_gates.yaml and signed v11 override, with no threshold amendment · est: provisional 16 h for 790 capped responses at 60 generated tokens/s, rebook from actual readiness
       · stop rule: Stop after the two frozen 395-item arms; retain truncations/errors as outcomes. Stop for missing source/sampling/placement custody or invalid instrumentation. No regenerative full-suite retry merely to change a failed score.
       · inputs: [signed plan](../../artifacts/operator/ratify_c22_champion_20261126.json), [source and remaining-cell inventory](../../artifacts/analysis/v11-campaign-checks-20261128/README.md)
-      · ❄ frozen until: N10 and preservation have verdicts, the full experimental candidate is bound, and live preflight records the operator-directed current-boot scope and all remaining required health checks.
+      · ❄ frozen until: the dedicated CPU96 window opens after host-depth timing; selected experimental image21dee95ae and current-boot live preflight remain mandatory.
+
+- [x] **C22-Q38FN-SIGNED-ACCURACY-PREP** [non-inference] Stage the content-bound 395-item paired accuracy successor on the selected experimental image and exact CPU96 recipe. ✅ 2026-11-28 [no-belief: source and offline controls only] SOURCE_READY_ONLY: frozen395×2 items, exactCPU96, request/scorer/resume controls and rehearsal pass; no native accuracy result
+      · done when: the inherited request/scorer/comparator, per-item resume/runtime custody, both source bindings and model-free controls/rehearsal are retained; native smoke and 790 outcomes remain outstanding.
+      · gate: none
+      · inputs: [accuracy successor source and seals](../../artifacts/analysis/v11-currentboot-20261128/Q38FN-SIGNED-ACCURACY.md)
 
 - [ ] **C22-Q38FN-JOINT-DRAFT-QUALITY** [inference] Verify Q38FN draft-window and draft-vocabulary choices together on the bound experimental CPU image above the actual activation threshold.
       · done when: Frozen long-context tasks above position40000 activate both intended paths; native outputs are independently scored against pinned answers and a repeat-calibrated same-image baseline, with stream/draft/latency evidence and a scoped carry-or-retain decision.
@@ -3341,4 +3346,4 @@ These are the signed experimental model/device checks. Production promotion and 
       · metric(dir): accepted task outcomes higher; elapsed seconds lower; draft acceptance diagnostic · rule: no clear correctness regression versus matched baseline repeats; inconclusive retains incumbent configuration · est: provisional 4 h, rebook from qualified >40k readiness
       · stop rule: Freeze tasks, expected answers, stream limits and repeat plan before scoring. Stop at those registered endpoints or on inactive controls/custody failure. Diagnose a joint regression with frozen single-knob controls; do not expand into a new performance search.
       · inputs: [signed plan](../../artifacts/operator/ratify_c22_champion_20261126.json), [source and remaining-cell inventory](../../artifacts/analysis/v11-campaign-checks-20261128/README.md)
-      · ❄ frozen until: N10 and preservation have verdicts, the full experimental candidate is bound, and live preflight records the operator-directed current-boot scope and all remaining required health checks.
+      · ❄ frozen until: the dedicated CPU96 window opens after host-depth timing and the corrected chat-rendering packet passes its model-free controls; live preflight remains mandatory.
