@@ -4059,3 +4059,6 @@ These are inference-gated. Materialise a task only when the stated condition fir
       · gate: none
 
 The normal local dispatcher now runs the stock full-tools worker, checks a candidate in an independent private container, and can resume one same-session correction. The completed controls and operator entry point are in [the Taskflow dispatcher guide](../../docs/design/taskflow-dispatcher.md#local-dispatch-through-stock-opencode). The remaining deliverable is the optional paid diagnostic packet with scoped disclosure and accounting.
+- [x] **HS-LOCAL-CANARY-DISPATCH** [non-inference] Deliver the private full-tools Taskflow worker and code-driven monitoring, acceptance and bounded same-session correction. ✅ 2026-11-28 [no-belief: build/landing] LOCAL_DISPATCH_VERIFIED at 450711f75: 279 Taskflow tests passed, including private same-session repair, repeat rejection and timeout controls.
+      · done when: verdict: LOCAL_DISPATCH_VERIFIED
+      · gate: none

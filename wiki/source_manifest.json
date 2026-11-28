@@ -1,30 +1,38 @@
 {
   "by_type": {
-    "docs": 600,
+    "docs": 603,
     "handoff-active": 31,
     "handoff-blocked": 1,
     "handoff-completed": 382,
-    "progress": 1520,
+    "progress": 1524,
     "research": 612
   },
   "kind": "project-wiki-source-manifest",
   "last_compile": "2026-11-23T10:09:00Z",
   "last_touch": {
     "advanced": {
-      "added": 1,
-      "changed": 0,
+      "added": 7,
+      "changed": 2,
       "removed": 0
     },
-    "at": "2026-11-27T17:07:55Z",
+    "at": "2026-11-28T19:52:01Z",
     "scope_paths": [
-      "progress/2026-11/2026-11-27-codex-q8-wrap.md"
+      "docs/design/taskflow-dispatcher.md",
+      "docs/design/taskflow-real-dispatch-pilot-20261126.md",
+      "docs/design/taskflow-stage1-canary-findings.md",
+      "docs/reports/autopilot-w66-cpu-quality-q012.md",
+      "docs/reports/autopilot-w66-recovery-replay.md",
+      "progress/2026-11/2026-11-26-handoff-codex-a3b-finish.md",
+      "progress/2026-11/2026-11-26-handoff-codex-a3b-pilot.md",
+      "progress/2026-11/2026-11-28-codex-a3b-pilot.md",
+      "progress/2026-11/2026-11-28.md"
     ],
     "scope_types": []
   },
   "mode": "touch:scoped",
-  "scan_time": "2026-11-27T17:07:55Z",
+  "scan_time": "2026-11-28T19:52:01Z",
   "schema_version": 1,
-  "source_set_hash": "0f2a06efda7bedd135e823c68e0df67017fc9fbf31c72df77a83ed35298a4f09",
+  "source_set_hash": "6a815d6d9da5f864cd9a4e8ce1c649acf64cff662ecbc6c5fed773ea6d0d1f1d",
   "sources": [
     {
       "content_hash": "759a5b77353ec899937277e53f857f60e1b9d687be3fc40a9b107cc9af003233",
@@ -20211,6 +20219,22 @@
       "type": "progress"
     },
     {
+      "content_hash": "af21cfb446fd87b69add2ee566493e5dc6dde03b0d7e40020383652f9fdf4739",
+      "modified": "2026-11-28T16:01:29Z",
+      "path": "progress/2026-11/2026-11-26-handoff-codex-a3b-finish.md",
+      "size": 4585,
+      "title": "A3B Taskflow canary completion",
+      "type": "progress"
+    },
+    {
+      "content_hash": "ff69d3ca673af0d3f659d04a1d453299eebf1d38ee6750f1c3912f9c2bea3776",
+      "modified": "2026-11-28T16:01:29Z",
+      "path": "progress/2026-11/2026-11-26-handoff-codex-a3b-pilot.md",
+      "size": 9967,
+      "title": "2026-11-26 \u2014 handoff codex-a3b-pilot",
+      "type": "progress"
+    },
+    {
       "content_hash": "1ed433806bea5f143331b0a054f6fd77d17d2b09085460a8e16290eebf745680",
       "modified": "2026-11-26T10:40:07Z",
       "path": "progress/2026-11/2026-11-26-intake-nov26-kernels.md",
@@ -20248,6 +20272,22 @@
       "path": "progress/2026-11/2026-11-27.md",
       "size": 1241,
       "title": "2026-11-27",
+      "type": "progress"
+    },
+    {
+      "content_hash": "569f361734db1425c6942373e814c3acf7c3b6278c43918b5aa710d126cff809",
+      "modified": "2026-11-28T19:48:57Z",
+      "path": "progress/2026-11/2026-11-28-codex-a3b-pilot.md",
+      "size": 4676,
+      "title": "Local model dispatch canary and pre-reboot closeout",
+      "type": "progress"
+    },
+    {
+      "content_hash": "9f83a98abf9b25a1864582a7391c060b8106802152a0160526a603f61beb22ef",
+      "modified": "2026-11-28T16:19:37Z",
+      "path": "progress/2026-11/2026-11-28.md",
+      "size": 4277,
+      "title": "2026-11-28",
       "type": "progress"
     },
     {
@@ -21619,10 +21659,10 @@
       "type": "docs"
     },
     {
-      "content_hash": "a743e7f7558dd42f63a7893024166dadeee57c829c16c2675589af923b306ab6",
-      "modified": "2026-11-23T18:02:40Z",
+      "content_hash": "e6c6dbfefed2ca8d41f161dbf08da66b1967e43c220086dd6e005672bdde656c",
+      "modified": "2026-11-28T16:16:40Z",
       "path": "docs/design/taskflow-dispatcher.md",
-      "size": 17610,
+      "size": 20779,
       "title": "Dispatcher redesign \u2014 handoffs as the task source, workers as disposable processes",
       "type": "docs"
     },
@@ -21635,11 +21675,19 @@
       "type": "docs"
     },
     {
-      "content_hash": "bc59a428adfcec69fce95c71789b7fb0620cbefbfe12dc2932ec5d7bd736ac13",
-      "modified": "2026-11-25T12:46:05Z",
+      "content_hash": "6f6c376c8869606e509d2c46804a4920c0325e65b9ebf4977e6b2070a600425d",
+      "modified": "2026-11-28T16:01:29Z",
+      "path": "docs/design/taskflow-real-dispatch-pilot-20261126.md",
+      "size": 8479,
+      "title": "A3B real-task dispatch pilot \u2014 2026-11-26",
+      "type": "docs"
+    },
+    {
+      "content_hash": "7a12c08f2aee96ca9040988b50015125cb65d9fcc47e26701b7573634ba44767",
+      "modified": "2026-11-28T16:01:29Z",
       "path": "docs/design/taskflow-stage1-canary-findings.md",
-      "size": 35818,
-      "title": "Taskflow Stage 1 canary \u2014 findings (2026-11-20)",
+      "size": 43137,
+      "title": "Taskflow Stage 1 canary \u2014 findings through 2026-11-26",
       "type": "docs"
     },
     {
@@ -23384,6 +23432,22 @@
       "path": "docs/reports/autopilot-w66-cpu-prefix-q012.md",
       "size": 3607,
       "title": "CPU prefix retention on q0\u2013q2",
+      "type": "docs"
+    },
+    {
+      "content_hash": "1ed62f59ea7705a093ed272b5c9f205ee0cedfbfbaec3d0deae1041eb3bc54e6",
+      "modified": "2026-11-28T16:01:29Z",
+      "path": "docs/reports/autopilot-w66-cpu-quality-q012.md",
+      "size": 6518,
+      "title": "Real W66 continuation quality on q0\u2013q2",
+      "type": "docs"
+    },
+    {
+      "content_hash": "9054d8011d714156feb2a8f8851e8b4f09908ea8c6e3e9c19f8e213db689d7e6",
+      "modified": "2026-11-28T16:01:29Z",
+      "path": "docs/reports/autopilot-w66-recovery-replay.md",
+      "size": 12611,
+      "title": "W66 local worker recovery replay",
       "type": "docs"
     },
     {
@@ -25195,7 +25259,7 @@
       "type": "docs"
     }
   ],
-  "total_new": 3146,
+  "total_new": 3153,
   "writer_evidence_policy": {
     "applies_to": "generated-wiki-article-writes",
     "minimum_confidence": "verified",
