@@ -10,13 +10,14 @@ where:
 - epyc-root:scripts/coordination/taskflow/harness/opencode_derived/adapter.py
 - epyc-root:tests/coordination/test_taskflow_local_fulltools_e2e.py
 - epyc-root:docs/design/taskflow-dispatcher.md
+- epyc-root:scripts/coordination/taskflow/paid_diagnostic.py
+- epyc-root:tests/coordination/test_taskflow_local_verification.py
 approach: >
   Normal local dispatch now runs the full-tools worker and a deterministic acceptance pass in separate private containers.
   The controller can resume one sealed partial patch with local failure feedback and verifies it again.
-  Keep the default private path fully local. The remaining part of this box is the minimal diagnostic packet
-  for optional paid escalation. Bind the packet to its task, check and accepted disclosure scope, account for the
-  exported fields and paid input/output, and test that private prompts, sessions, patches and raw logs stay local.
-  Use the normal dispatcher as the consumer and preserve the existing review and landing gates.
+  The completed optional paid diagnostic path accepts explicitly approved fields, binds disclosure to the task and failed check,
+  and records the exported fields and paid usage. Private owner checks govern acceptance after local repair.
+  The integrated path and its controls are in the dispatch guide and the local verification tests.
 acceptance: normal Taskflow dispatch uses the qualified tool and preservation defaults, deterministic local checks precede
   paid escalation, minimal sanitized escalation packets preserve privacy boundaries, timeout/grep controls pass, and old callers
   remain compatible.
@@ -25,8 +26,10 @@ tier: local
 grounded:
   at: '2026-11-28'
   blobs:
-    epyc-root:scripts/coordination/taskflow/dispatch.py: 902a1218147c534151884ffae9aef0fd99b344b2
-    epyc-root:scripts/coordination/taskflow/harness/opencode_derived/adapter.py: 07e2f781bfe9fce9e3a0a43d781883fe430fa203
-    epyc-root:tests/coordination/test_taskflow_local_fulltools_e2e.py: 79ee67e51ae4f8d14fbddae7bf381d71854291d4
-    epyc-root:docs/design/taskflow-dispatcher.md: 645dcb44cd39512e2a3230dbb3b02646828c400a
+    epyc-root:scripts/coordination/taskflow/dispatch.py: 2b69637bcfc8c1dff48bd4454150d521a2be58a8
+    epyc-root:scripts/coordination/taskflow/harness/opencode_derived/adapter.py: a240f816b36c5f3fb55ffcabde368f3b24dbbbd8
+    epyc-root:tests/coordination/test_taskflow_local_fulltools_e2e.py: 73fbcd8fa7d2abc73fd37562ca709f53a4c3fe7e
+    epyc-root:docs/design/taskflow-dispatcher.md: dff0f5030ad0e92da7c70c862023919417d4db39
+    epyc-root:scripts/coordination/taskflow/paid_diagnostic.py: a4f8f45418b38eea1e757d749d34a6beeace21ee
+    epyc-root:tests/coordination/test_taskflow_local_verification.py: 72f3443ff41fb85a7e30149ab1f98d150096b5be
 ---
