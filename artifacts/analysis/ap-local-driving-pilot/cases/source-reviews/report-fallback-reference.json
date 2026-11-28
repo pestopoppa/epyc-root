@@ -1,0 +1,23 @@
+{
+  "candidate_patch_bytes": 2735,
+  "candidate_patch_sha256": "0a01803de0ed9683ae22536a44035369472cdefb179173d6b0cf3215509678f8",
+  "case": "AP-FRESH-BATCH-MARKDOWN-CELLS",
+  "independent_grade_sha256": "ee6e1820f11467d3f39e8960fa383d47875edfb62ef403c6d53bc8a4407d697a",
+  "invariants": [
+    "Markdown cell helper escapes backslashes before pipes and normalizes CRLF, LF and CR.",
+    "All dynamic table text flows through the helper and ordinary fixtures render as before.",
+    "Source AST is unchanged outside the two render functions and one added helper.",
+    "The independent full CLI, counts table and existing unit suite completed successfully."
+  ],
+  "oversight": {
+    "counts_as_native_attempt": false,
+    "dedicated_paid_review_requests": 0,
+    "exact_reference_patch_inspected": true,
+    "provider_usage_and_billing": null,
+    "reference_authorship": "Setup-authored positive control, separately audited against the frozen source contract.",
+    "reviewer_visible_exact_patch_bytes": 2735
+  },
+  "reference_decision": "qualified-if-needed",
+  "schema": "epyc.ap-local-driving-pilot.reference-audit.v1",
+  "source_reviewed_at_utc": "2026-11-28T21:27:34+00:00"
+}

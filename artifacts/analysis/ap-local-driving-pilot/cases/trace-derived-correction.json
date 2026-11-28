@@ -1,0 +1,173 @@
+{
+  "artifact_origin": "trace-derived from native worker-error exit",
+  "baseline": "e3ed594a73811c3e5de69e214d5f1507c1391db6",
+  "case": "AP-FRESH-BATCH-MARKDOWN-CELLS",
+  "controller_edits_beyond_recorded_tools": 0,
+  "exact_scoped_edits": [
+    {
+      "after_sha256": "ff242b98b9d6ece3e990c4810cf54396ce041d7053d755a00442491a2681ddd6",
+      "before_sha256": "56ebc8d37cfb3e635cb459b4d06f27fc7cdd183eec0869bc68b46a38185078e0",
+      "message_index": 13,
+      "new_string_sha256": "133852f5d1b17cd0e11b0ee03f2da7020aea0a8541522e543151ae22163c0018",
+      "old_string_sha256": "c991b0099bb6503acde334d5362cf81d62e32b3daa83c6ce1318713c4d3991c0",
+      "reported_tool_patch_sha256": "8940af18b6f53b5904d4b1a3dd8918c59da6fe50fe4a64f82a68c028647b357c"
+    },
+    {
+      "after_sha256": "66ff24df254ff83ab53fb3472c09f3cf27e291f49bc8893b0e5dd28b5df0342f",
+      "before_sha256": "ff242b98b9d6ece3e990c4810cf54396ce041d7053d755a00442491a2681ddd6",
+      "message_index": 21,
+      "new_string_sha256": "a259dce46f0c35484f6dc75ad508674fa11d3ad2d46cdab5381a17563f408ea5",
+      "old_string_sha256": "26a46c019fe7daee020c4a60f29c4b7b9898c8c1457cbb92b18a7277ab93129e",
+      "reported_tool_patch_sha256": "f0abc47df1174434fc6d518865dac10db70161ec68e5736f722cdd08a376f01d"
+    },
+    {
+      "after_sha256": "76373176bee9f3792cfa226a1014abf4532ed3d1da36885f513bb90478e82b82",
+      "before_sha256": "66ff24df254ff83ab53fb3472c09f3cf27e291f49bc8893b0e5dd28b5df0342f",
+      "message_index": 22,
+      "new_string_sha256": "4c1aeeec539483a19b8c897ae0c8e481fd4acfd1c38629a082e87cc568dca422",
+      "old_string_sha256": "d7efb6437d0f2e0603ab3cdd4f00ba56050d008931cea5307b242bfe3a5c36a8",
+      "reported_tool_patch_sha256": "f6f132e7221aa1fe2e7f7b949c0b92cb04a37f1b6c5fe4e38b13f4b093d50a1c"
+    }
+  ],
+  "fully_replayed_snapshots": [
+    {
+      "end": "2bf402179a4f4b854d8cc91f432a96208b2a2f51",
+      "message_index": 13,
+      "scoped_files": [
+        "scripts/coordination/batch_status_report.py"
+      ],
+      "start": "b97ad0f2ac359ac76fe5e1e8f39fb1d720677dfb",
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "end": "2bf402179a4f4b854d8cc91f432a96208b2a2f51",
+      "message_index": 14,
+      "scoped_files": [],
+      "start": "2bf402179a4f4b854d8cc91f432a96208b2a2f51",
+      "tools": [
+        "shell"
+      ]
+    },
+    {
+      "end": "2bf402179a4f4b854d8cc91f432a96208b2a2f51",
+      "message_index": 15,
+      "scoped_files": [],
+      "start": "2bf402179a4f4b854d8cc91f432a96208b2a2f51",
+      "tools": [
+        "shell"
+      ]
+    },
+    {
+      "end": "2bf402179a4f4b854d8cc91f432a96208b2a2f51",
+      "message_index": 16,
+      "scoped_files": [],
+      "start": "2bf402179a4f4b854d8cc91f432a96208b2a2f51",
+      "tools": [
+        "execute"
+      ]
+    },
+    {
+      "end": "2bf402179a4f4b854d8cc91f432a96208b2a2f51",
+      "message_index": 17,
+      "scoped_files": [],
+      "start": "2bf402179a4f4b854d8cc91f432a96208b2a2f51",
+      "tools": [
+        "shell"
+      ]
+    },
+    {
+      "end": "2bf402179a4f4b854d8cc91f432a96208b2a2f51",
+      "message_index": 18,
+      "scoped_files": [],
+      "start": "2bf402179a4f4b854d8cc91f432a96208b2a2f51",
+      "tools": [
+        "write"
+      ]
+    },
+    {
+      "end": "2bf402179a4f4b854d8cc91f432a96208b2a2f51",
+      "message_index": 19,
+      "scoped_files": [],
+      "start": "2bf402179a4f4b854d8cc91f432a96208b2a2f51",
+      "tools": [
+        "shell"
+      ]
+    },
+    {
+      "end": "2bf402179a4f4b854d8cc91f432a96208b2a2f51",
+      "message_index": 20,
+      "scoped_files": [],
+      "start": "2bf402179a4f4b854d8cc91f432a96208b2a2f51",
+      "tools": [
+        "shell"
+      ]
+    },
+    {
+      "end": "a02d1c8c8f481703c61d349aa71b969bc5254878",
+      "message_index": 21,
+      "scoped_files": [
+        "scripts/coordination/batch_status_report.py"
+      ],
+      "start": "2bf402179a4f4b854d8cc91f432a96208b2a2f51",
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "end": "c48d8dbf20dd1bd7479f0ced41058f9c3cb1af38",
+      "message_index": 22,
+      "scoped_files": [
+        "scripts/coordination/batch_status_report.py"
+      ],
+      "start": "a02d1c8c8f481703c61d349aa71b969bc5254878",
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "end": "c48d8dbf20dd1bd7479f0ced41058f9c3cb1af38",
+      "message_index": 23,
+      "scoped_files": [],
+      "start": "c48d8dbf20dd1bd7479f0ced41058f9c3cb1af38",
+      "tools": [
+        "shell"
+      ]
+    },
+    {
+      "end": "c48d8dbf20dd1bd7479f0ced41058f9c3cb1af38",
+      "message_index": 24,
+      "scoped_files": [],
+      "start": "c48d8dbf20dd1bd7479f0ced41058f9c3cb1af38",
+      "tools": [
+        "edit"
+      ]
+    },
+    {
+      "end": "c48d8dbf20dd1bd7479f0ced41058f9c3cb1af38",
+      "message_index": 25,
+      "scoped_files": [],
+      "start": "c48d8dbf20dd1bd7479f0ced41058f9c3cb1af38",
+      "tools": []
+    }
+  ],
+  "independent_grade_sha256": "f56092eaa5813140913a6ded6d417aba534b8b7d29c1d35130a9dfe33bf0b4e5",
+  "independent_grade_verdict": "reject",
+  "initial_patch_sha256": "9147a6293602b9183d3ffd853ba6d9c32cd1785e93ab2f25011f8cc311bb7461",
+  "initial_scoped_blob_sha256": "56ebc8d37cfb3e635cb459b4d06f27fc7cdd183eec0869bc68b46a38185078e0",
+  "native_candidate_published": false,
+  "native_receipt_sha256": "584017f4351b3ec1abaf0553fce72c7ddff633ff5745781f637f8740f0451247",
+  "native_status": "worker_error",
+  "outside_checkout_tmp_edit_count": 2,
+  "prior_checkpoint_sha256": "4278a63c3e63d3645177095d7759343ae2813516aa6c36e06d37a5570a9e9a1c",
+  "prior_messages_exact_prefix": 12,
+  "reconstructed_patch_bytes": 3390,
+  "reconstructed_patch_sha256": "115966ca8ee41e131eae23b5e31ef162d4ea561eb3d543912d848532eebfe8a9",
+  "schema": "epyc.ap-local-driving-pilot.trace-derived-correction.v1",
+  "sealed_correction_session_sha256": "d309f4b5eff9d34b4d916f23be4f8c876449433ae21451c66f2e25079aac900e",
+  "sealed_prior_session_sha256": "09ec57b2d9a6dca0d3d2ed4b490db9904bdd786fd68630ba1f3e8582c029276b",
+  "starting_tree": "b97ad0f2ac359ac76fe5e1e8f39fb1d720677dfb",
+  "terminal_scoped_blob_sha256": "76373176bee9f3792cfa226a1014abf4532ed3d1da36885f513bb90478e82b82",
+  "terminal_tree": "c48d8dbf20dd1bd7479f0ced41058f9c3cb1af38"
+}

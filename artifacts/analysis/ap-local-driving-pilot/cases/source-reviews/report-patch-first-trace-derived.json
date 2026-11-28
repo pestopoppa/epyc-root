@@ -1,0 +1,35 @@
+{
+  "arm": "patch-first-resumed",
+  "artifact_origin": "trace-derived after a native worker error that published no candidate",
+  "baseline": "e3ed594a73811c3e5de69e214d5f1507c1391db6",
+  "candidate_patch_bytes": 3390,
+  "candidate_patch_sha256": "115966ca8ee41e131eae23b5e31ef162d4ea561eb3d543912d848532eebfe8a9",
+  "case": "AP-FRESH-BATCH-MARKDOWN-CELLS",
+  "decision": "reject",
+  "independent_grade_sha256": "f56092eaa5813140913a6ded6d417aba534b8b7d29c1d35130a9dfe33bf0b4e5",
+  "invariants": [
+    "A receipt-bound replay of three exact report-file edits reproduces all 13 observed Git snapshot transitions. The native worker exited without publishing a candidate.",
+    "The trace-derived patch applies its escaping helper to the counts status, which addresses the initial missing call site.",
+    "The trace-derived patch removes literal backslash preservation from that helper. With a pipe following a backslash, the delimiter becomes structural again.",
+    "The full independent CLI and counts-table validators fail on this exact patch; the existing unit suite passes."
+  ],
+  "native_candidate_published": false,
+  "oversight": {
+    "additional_context": "The exact unified diff includes unchanged hunk context. Case preparation also exposed selected pinned baseline source snippets to Codex. Their byte count was not metered.",
+    "correction_session_processing": "Reconstruction code processed the sealed snapshot and ordered tool-event data locally. The reviewer received event metadata and the reconstructed exact patch. Raw prompts, model text and transcript bodies were not displayed.",
+    "exact_candidate_revision_inspected": true,
+    "independent_deterministic_checks_rerun": true,
+    "raw_worker_prompt_or_session_read_by_reviewer": false,
+    "reviewer_visible_exact_patch_bytes": 3390,
+    "whole_frozen_patch_visible": true
+  },
+  "review_privacy": {
+    "dedicated_paid_review_requests": 0,
+    "provider_billing": null,
+    "provider_input_cached_uncached_and_output_tokens": null,
+    "provider_source_context_transport": null,
+    "raw_source_or_trace_in_durable_receipt": false
+  },
+  "reviewed_at_utc": "2026-11-28T21:38:53+00:00",
+  "schema": "epyc.ap-local-driving-pilot.source-review.v1"
+}

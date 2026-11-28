@@ -28,6 +28,13 @@ programs mounted read-only when required. The run directory retains the stock
 session export, wire ledger, container settings, questions, and candidate
 patch when applicable.
 
+After a hard stop, the adapter can retain an in-scope regular-file delta in
+`quarantine/partial.patch` once the sandbox has stopped. The terminal worker
+receipt binds the evidence to the input commit, staged checkout, stop state,
+budget and patch digest. Quarantine stays private and leaves the dispatcher
+lane untouched. Ordinary candidate publication and continuation still require
+a completed worker. Out-of-scope or unstable snapshots produce no patch.
+
 A single controller-authorized correction can continue the same stock session
 after tests reject a partial candidate. The worker receipt, prompt, export,
 database, and exact candidate bytes must agree with the saved checkpoint and

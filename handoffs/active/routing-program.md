@@ -4213,6 +4213,6 @@ Source batch: 12 entries ingested 2026-11-06 (t3code, Foundry Local, HarnessMM +
 
 ### Backlog
 
-- [ ] **RTG-LOCAL-CANARY-POLICY** [non-inference] Project the three-model canary into task- and guidance-aware routing evidence and exercise proposed routes in shadow.
+- [x] **RTG-LOCAL-CANARY-POLICY** [non-inference] Project the three-model canary into task- and guidance-aware routing evidence and exercise proposed routes in shadow. ✅ 2026-11-28 [belief: cc] The descriptor-backed system card replayed 78 observations with paid vectors, censored outcomes and fresh-task analogies. [Shadow replay](../../docs/reports/rtg-local-canary-policy-20261128.md).
       · done when: the actual descriptor/report consumer prioritizes paid input/output reduction and minimal private-context export subject to accepted results and declared deadlines, preserves unknown costs and censored outcomes, and exercises the proposed policy in shadow.
       · gate: none

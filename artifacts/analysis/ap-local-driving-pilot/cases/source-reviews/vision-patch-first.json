@@ -1,0 +1,33 @@
+{
+  "arm": "patch-first",
+  "baseline": "6ca6be29accfe5c43c12c70977d64e74316ed1f6",
+  "candidate_patch_bytes": 1017,
+  "candidate_patch_sha256": "e51cef043ca86163368ddc83519179c32999d5106b4c4cd00163949db09439ff",
+  "case": "AP-FRESH-VISION-DIMENSIONS",
+  "decision": "accept",
+  "independent_grade_sha256": "8f100e0f2d6d3aa6a2d0457556f900068f41624d30f84cc12d4ba3a88ec7e9e5",
+  "invariants": [
+    "Only VisionPipeline._preprocess_image changes.",
+    "The minimum-one adjustment prevents zero dimensions on either axis and keeps proportional integer rounding for ordinary images.",
+    "Pillow RGB conversion leaves dimensions unchanged, so the dimensions captured after conversion are the input dimensions.",
+    "The warning identifies the input dimensions, output dimensions and configured limit. In-limit identity and Lanczos behavior are preserved.",
+    "The exact patch passed frozen geometry, pixel filtering and analyzer-entry checks."
+  ],
+  "oversight": {
+    "additional_context": "The exact unified diff includes unchanged hunk context. Case preparation also exposed selected pinned baseline source snippets to Codex. Their byte count was not metered.",
+    "exact_candidate_revision_inspected": true,
+    "independent_deterministic_checks_rerun": true,
+    "raw_worker_prompt_or_session_read_by_reviewer": false,
+    "reviewer_visible_exact_patch_bytes": 1017,
+    "whole_frozen_patch_visible": true
+  },
+  "review_privacy": {
+    "dedicated_paid_review_requests": 0,
+    "provider_billing": null,
+    "provider_input_cached_uncached_and_output_tokens": null,
+    "provider_source_context_transport": null,
+    "raw_source_or_trace_in_durable_receipt": false
+  },
+  "reviewed_at_utc": "2026-11-28T21:23:12+00:00",
+  "schema": "epyc.ap-local-driving-pilot.source-review.v1"
+}

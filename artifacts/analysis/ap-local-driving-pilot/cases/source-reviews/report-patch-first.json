@@ -1,0 +1,38 @@
+{
+  "arm": "patch-first",
+  "baseline": "e3ed594a73811c3e5de69e214d5f1507c1391db6",
+  "candidate_patch_bytes": 3242,
+  "candidate_patch_sha256": "9147a6293602b9183d3ffd853ba6d9c32cd1785e93ab2f25011f8cc311bb7461",
+  "case": "AP-FRESH-BATCH-MARKDOWN-CELLS",
+  "decision": "reject",
+  "independent_grade_sha256": "db2ec6b6357936bb98b4c39404c2e2db87f60f39a5622c7fb672515d19bf9802",
+  "initial_independent_validation": {
+    "failing_check_log_sha256": "f78ae0ed1998d5c939c4b97c554e4dbcb4878bc497051f361d4c37016c559aaa",
+    "failing_checker_sha256": "6819f0a67636266bfcb99e44c4d61a858a13e9a7fdb3976f7e1917cd2110a26c",
+    "failure": "Counts table produced a truncated Markdown row for a status containing a literal backslash and pipe followed by CRLF.",
+    "strongest_checker_present": true
+  },
+  "invariants": [
+    "Only the report's Markdown rendering changes. JSON and gate eligibility computation stay intact.",
+    "Eligible, load-blocked and operator-gated table rows use a shared CRLF/LF/CR and pipe escaping helper. The ordinary CLI and existing suite pass.",
+    "The counts table still interpolates the raw dynamic status. A valid legacy status containing a pipe and a newline splits its Markdown row, violating the all-tables clause.",
+    "The exact patch fails the independent counts-table check. A focused correction can use the existing escaping helper for the status cell without disturbing the passing rows."
+  ],
+  "oversight": {
+    "additional_context": "The exact unified diff includes unchanged hunk context. Case preparation also exposed selected pinned baseline source snippets to Codex. Their byte count was not metered.",
+    "exact_candidate_revision_inspected": true,
+    "independent_deterministic_checks_rerun": true,
+    "raw_worker_prompt_or_session_read_by_reviewer": false,
+    "reviewer_visible_exact_patch_bytes": 3242,
+    "whole_frozen_patch_visible": true
+  },
+  "review_privacy": {
+    "dedicated_paid_review_requests": 0,
+    "provider_billing": null,
+    "provider_input_cached_uncached_and_output_tokens": null,
+    "provider_source_context_transport": null,
+    "raw_source_or_trace_in_durable_receipt": false
+  },
+  "reviewed_at_utc": "2026-11-28T21:26:08+00:00",
+  "schema": "epyc.ap-local-driving-pilot.source-review.v1"
+}

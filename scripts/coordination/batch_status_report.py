@@ -522,12 +522,21 @@ def build_report(
 
 
 # ── markdown rendering ─────────────────────────────────────────────────────
+
+def _table_cell(value):
+    text = str(value)
+    text = text.replace("\\", "\\\\")
+    text = text.replace("|", "\\|")
+    text = text.replace("\r\n", " ").replace("\r", " ").replace("\n", " ")
+    return text
+
+
 def _render_counts_table(by_status: dict[str, int]) -> list[str]:
     if not by_status:
         return ["_(no entries)_", ""]
     lines = ["| Status | Count |", "| --- | --- |"]
     for status, count in sorted(by_status.items()):
-        lines.append(f"| {status} | {count} |")
+        lines.append(f"| {_table_cell(status)} | {_table_cell(count)} |")
     lines.append("")
     return lines
 
@@ -628,8 +637,8 @@ def render_markdown(report: dict[str, Any]) -> str:
         out.append("| --- | --- | --- | --- | --- |")
         for e in table_rows:
             out.append(
-                f"| {e['task_id']} | {e['phase']} | {e['priority']} | "
-                f"{e.get('driver') or '-'} | {e['status']} |"
+                f"| {_table_cell(e['task_id'])} | {_table_cell(e['phase'])} | {_table_cell(e['priority'])} | "
+                f"{_table_cell(e.get('driver') or '-')} | {_table_cell(e['status'])} |"
             )
         out.append("")
 
@@ -644,7 +653,7 @@ def render_markdown(report: dict[str, Any]) -> str:
             out.append("| --- | --- | --- | --- |")
             for e in report["load_blocked"]:
                 blockers = ", ".join(e.get("load_blockers") or [])
-                out.append(f"| {e['task_id']} | {e['phase']} | {e['priority']} | {blockers} |")
+                out.append(f"| {_table_cell(e['task_id'])} | {_table_cell(e['phase'])} | {_table_cell(e['priority'])} | {_table_cell(blockers)} |")
             out.append("")
 
     out.append("## Structurally eligible but operator-gated")
@@ -659,7 +668,7 @@ def render_markdown(report: dict[str, Any]) -> str:
             gates = ", ".join(
                 f"{b['gate']} ({b['reason']})" for b in e.get("operator_gate_blockers", [])
             )
-            out.append(f"| {e['task_id']} | {e['phase']} | {e['priority']} | {gates} |")
+            out.append(f"| {_table_cell(e['task_id'])} | {_table_cell(e['phase'])} | {_table_cell(e['priority'])} | {_table_cell(gates)} |")
         out.append("")
 
     out.append("## Blocked / held")
