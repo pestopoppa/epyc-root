@@ -28,13 +28,13 @@
       "blocked": 12,
       "handoffs": 9,
       "oldest_advance": "2026-11-05",
-      "open": 499
+      "open": 497
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
       "handoffs": 2,
       "oldest_advance": "2026-10-03",
-      "open": 113
+      "open": 112
     }
   },
   "duplicates": {},
@@ -232,10 +232,10 @@
     },
     "autopilot-program.md": {
       "blocked": 1,
-      "closed": 311,
+      "closed": 312,
       "guarded": 0,
       "last_advanced": "2026-11-28",
-      "open": 87,
+      "open": 86,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -444,13 +444,13 @@
         },
         {
           "blocked": 0,
-          "closed": 0,
+          "closed": 1,
           "gates": [],
           "guarded": 0,
           "line": 5283,
           "markers": 1,
           "name": "local-model-canary-followthrough",
-          "open": 1
+          "open": 0
         }
       ]
     },
@@ -593,7 +593,7 @@
           "closed": 3,
           "gates": [],
           "guarded": 0,
-          "line": 637,
+          "line": 639,
           "markers": 1,
           "name": "memento-block-reasoning-compression",
           "open": 0
@@ -603,7 +603,7 @@
           "closed": 10,
           "gates": [],
           "guarded": 0,
-          "line": 903,
+          "line": 905,
           "markers": 1,
           "name": "per-request-reasoning-budget",
           "open": 5
@@ -613,7 +613,7 @@
           "closed": 11,
           "gates": [],
           "guarded": 0,
-          "line": 1415,
+          "line": 1417,
           "markers": 1,
           "name": "rao-redel-substrate-spike",
           "open": 4
@@ -623,7 +623,7 @@
           "closed": 29,
           "gates": [],
           "guarded": 0,
-          "line": 1952,
+          "line": 1954,
           "markers": 1,
           "name": "reasoning-compression",
           "open": 2
@@ -633,7 +633,7 @@
           "closed": 11,
           "gates": [],
           "guarded": 0,
-          "line": 2714,
+          "line": 2716,
           "markers": 1,
           "name": "reasoning-effort-levels",
           "open": 9
@@ -643,7 +643,7 @@
           "closed": 62,
           "gates": [],
           "guarded": 0,
-          "line": 3142,
+          "line": 3144,
           "markers": 1,
           "name": "tool-output-compression",
           "open": 6
@@ -653,7 +653,7 @@
           "closed": 5,
           "gates": null,
           "guarded": 0,
-          "line": 3823,
+          "line": 3825,
           "markers": 0,
           "name": "research-intake-harness-inference-2026-11-06",
           "open": 2
@@ -1095,12 +1095,12 @@
     },
     "harness-program.md": {
       "blocked": 1,
-      "closed": 277,
+      "closed": 278,
       "frozen": 14,
       "guarded": 0,
       "last_advanced": "2026-11-28",
       "needs_owner": 8,
-      "open": 106,
+      "open": 105,
       "owner_index": "user-facing-harness-index.md",
       "proposals_pending": 8,
       "prune": {
@@ -1137,7 +1137,7 @@
           "closed": 39,
           "gates": [],
           "guarded": 0,
-          "line": 448,
+          "line": 450,
           "markers": 1,
           "name": "repl-turn-efficiency",
           "open": 33
@@ -1147,7 +1147,7 @@
           "closed": 34,
           "gates": [],
           "guarded": 0,
-          "line": 946,
+          "line": 948,
           "markers": 1,
           "name": "qwen-chat-template-evaluation",
           "open": 6
@@ -1159,7 +1159,7 @@
             "UFH-01#harness-selection-and-integration"
           ],
           "guarded": 0,
-          "line": 1727,
+          "line": 1729,
           "markers": 1,
           "name": "harness-improvement-loop",
           "open": 11
@@ -1171,7 +1171,7 @@
             "UFH-01#harness-selection-and-integration"
           ],
           "guarded": 0,
-          "line": 2481,
+          "line": 2485,
           "markers": 1,
           "name": "opencode-shell-integration",
           "open": 2
@@ -1188,7 +1188,7 @@
             "UFH-01#harness-selection-and-integration"
           ],
           "guarded": 0,
-          "line": 2570,
+          "line": 2574,
           "markers": 1,
           "name": "repl-embedding-retrieval",
           "open": 16
@@ -1201,7 +1201,7 @@
             "UFH-01#harness-selection-and-integration"
           ],
           "guarded": 0,
-          "line": 3049,
+          "line": 3053,
           "markers": 1,
           "name": "agentic-serving-harness-fixes",
           "open": 28
@@ -1211,20 +1211,20 @@
           "closed": 7,
           "gates": null,
           "guarded": 0,
-          "line": 4016,
+          "line": 4020,
           "markers": 0,
           "name": "research-intake-harness-inference-2026-11-06",
           "open": 1
         },
         {
           "blocked": 0,
-          "closed": 1,
+          "closed": 2,
           "gates": [],
           "guarded": 0,
-          "line": 4056,
+          "line": 4060,
           "markers": 1,
           "name": "local-model-canary-followthrough",
-          "open": 1
+          "open": 0
         }
       ]
     },
@@ -2284,11 +2284,11 @@
     },
     "routing-program.md": {
       "blocked": 1,
-      "closed": 184,
+      "closed": 185,
       "frozen": 7,
       "guarded": 0,
-      "last_advanced": "2026-11-23",
-      "open": 63,
+      "last_advanced": "2026-11-28",
+      "open": 62,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2416,13 +2416,13 @@
         },
         {
           "blocked": 0,
-          "closed": 0,
+          "closed": 1,
           "gates": [],
           "guarded": 0,
           "line": 4211,
           "markers": 1,
           "name": "local-model-canary-followthrough",
-          "open": 1
+          "open": 0
         }
       ]
     },
@@ -2968,7 +2968,7 @@
       "id": "UFH-01",
       "index": "user-facing-harness-index.md",
       "line": 18,
-      "next_action": "CODEMODE-AB-V2 r2 \u2192 CODEMODE-REL-FLIP \u2192 CM-2..CM-5 \u2192 UFH-TE-2, HIL-RE-1. Canary: finish HS-LOCAL-CANARY-INTEGRATE paid disclosure.",
+      "next_action": "CODEMODE-AB-V2 r2 \u2192 CODEMODE-REL-FLIP \u2192 CM-2..CM-5 \u2192 UFH-TE-2, HIL-RE-1.",
       "track": "harness selection and integration"
     },
     "UFH-13": {

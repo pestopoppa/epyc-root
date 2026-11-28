@@ -714,7 +714,7 @@
       "weight": 6
     }
   ],
-  "generated_at": "2026-11-28T21:30:28Z",
+  "generated_at": "2026-11-28T22:01:57Z",
   "nodes": [
     {
       "age_days": 2,
@@ -2668,15 +2668,15 @@
       "age_days": 0,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 311,
-      "dispatchable": 87,
+      "closed": 312,
+      "dispatchable": 86,
       "domain": "routing-and-optimization",
       "guarded": 0,
       "handoff": "autopilot-program.md",
       "id": "RTG-02",
       "last_advanced": "2026-11-28",
       "next_action": "After the authorized host reset and N10 GPU handoff, run AP-W66-PRESERVE-QUALITY on the two frozen natural-work cases",
-      "open": 88,
+      "open": 87,
       "priority": 0.6763,
       "priority_basis": {
         "basis": "T6 inference-ready best open item (I): AP-29b \u2014 Compare correctness-first LEXICOGRAPHIC selection against the scalarized cost-awa",
@@ -2904,12 +2904,12 @@
         },
         {
           "blocked_by": [],
-          "dispatchable": 1,
+          "dispatchable": 0,
           "gates": [],
           "line": 5283,
           "name": "local-model-canary-followthrough",
-          "open": 1,
-          "readiness": "ready"
+          "open": 0,
+          "readiness": "no_open"
         }
       ]
     },
@@ -2965,7 +2965,7 @@
           "blocked_by": [],
           "dispatchable": 0,
           "gates": [],
-          "line": 637,
+          "line": 639,
           "name": "memento-block-reasoning-compression",
           "open": 0,
           "readiness": "no_open"
@@ -2974,7 +2974,7 @@
           "blocked_by": [],
           "dispatchable": 5,
           "gates": [],
-          "line": 903,
+          "line": 905,
           "name": "per-request-reasoning-budget",
           "open": 5,
           "readiness": "ready"
@@ -2983,7 +2983,7 @@
           "blocked_by": [],
           "dispatchable": 4,
           "gates": [],
-          "line": 1415,
+          "line": 1417,
           "name": "rao-redel-substrate-spike",
           "open": 4,
           "readiness": "ready"
@@ -2992,7 +2992,7 @@
           "blocked_by": [],
           "dispatchable": 2,
           "gates": [],
-          "line": 1952,
+          "line": 1954,
           "name": "reasoning-compression",
           "open": 2,
           "readiness": "ready"
@@ -3001,7 +3001,7 @@
           "blocked_by": [],
           "dispatchable": 9,
           "gates": [],
-          "line": 2714,
+          "line": 2716,
           "name": "reasoning-effort-levels",
           "open": 10,
           "readiness": "ready"
@@ -3010,7 +3010,7 @@
           "blocked_by": [],
           "dispatchable": 6,
           "gates": [],
-          "line": 3142,
+          "line": 3144,
           "name": "tool-output-compression",
           "open": 6,
           "readiness": "ready"
@@ -3019,7 +3019,7 @@
           "blocked_by": [],
           "dispatchable": 2,
           "gates": null,
-          "line": 3823,
+          "line": 3825,
           "name": "research-intake-harness-inference-2026-11-06",
           "open": 2,
           "readiness": "ready"
@@ -3027,18 +3027,18 @@
       ]
     },
     {
-      "age_days": 5,
+      "age_days": 0,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 184,
-      "dispatchable": 63,
+      "closed": 185,
+      "dispatchable": 62,
       "domain": "routing-and-optimization",
       "guarded": 0,
       "handoff": "routing-program.md",
       "id": "RTG-09",
-      "last_advanced": "2026-11-23",
+      "last_advanced": "2026-11-28",
       "next_action": "DAR-SPLIT-1 re-run on fresh snapshot, then RTG-DUR-1 baseline refresh; EG2 boundary in RTG-EG2-1",
-      "open": 64,
+      "open": 63,
       "priority": 0.1445,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): URE-2a \u2014 Non-authoritative live cascade shadow. After CJ-16 \u2014 now a LOCAL judge cascade (o",
@@ -3170,12 +3170,12 @@
         },
         {
           "blocked_by": [],
-          "dispatchable": 1,
+          "dispatchable": 0,
           "gates": [],
           "line": 4211,
           "name": "local-model-canary-followthrough",
-          "open": 1,
-          "readiness": "ready"
+          "open": 0,
+          "readiness": "no_open"
         }
       ]
     },
@@ -3648,15 +3648,15 @@
       "age_days": 0,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 277,
-      "dispatchable": 106,
+      "closed": 278,
+      "dispatchable": 105,
       "domain": "user-facing-harness",
       "guarded": 0,
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "last_advanced": "2026-11-28",
-      "next_action": "CODEMODE-AB-V2 r2 \u2192 CODEMODE-REL-FLIP \u2192 CM-2..CM-5 \u2192 UFH-TE-2, HIL-RE-1. Canary: finish HS-LOCAL-CANARY-INTEGRATE paid disclosure.",
-      "open": 107,
+      "next_action": "CODEMODE-AB-V2 r2 \u2192 CODEMODE-REL-FLIP \u2192 CM-2..CM-5 \u2192 UFH-TE-2, HIL-RE-1.",
+      "open": 106,
       "priority": 0.9364,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-usage-prov1-r4-20261025: harness fix: validation result is FAIL (g",
@@ -3710,7 +3710,7 @@
           "blocked_by": [],
           "dispatchable": 33,
           "gates": [],
-          "line": 448,
+          "line": 450,
           "name": "repl-turn-efficiency",
           "open": 33,
           "readiness": "ready"
@@ -3719,7 +3719,7 @@
           "blocked_by": [],
           "dispatchable": 6,
           "gates": [],
-          "line": 946,
+          "line": 948,
           "name": "qwen-chat-template-evaluation",
           "open": 6,
           "readiness": "ready"
@@ -3732,7 +3732,7 @@
           "gates": [
             "UFH-01#harness-selection-and-integration"
           ],
-          "line": 1727,
+          "line": 1729,
           "name": "harness-improvement-loop",
           "open": 12,
           "readiness": "blocked"
@@ -3745,7 +3745,7 @@
           "gates": [
             "UFH-01#harness-selection-and-integration"
           ],
-          "line": 2481,
+          "line": 2485,
           "name": "opencode-shell-integration",
           "open": 2,
           "readiness": "blocked"
@@ -3766,7 +3766,7 @@
             "UFH-01#qwen-chat-template-evaluation",
             "UFH-01#harness-selection-and-integration"
           ],
-          "line": 2570,
+          "line": 2574,
           "name": "repl-embedding-retrieval",
           "open": 16,
           "readiness": "blocked"
@@ -3781,7 +3781,7 @@
             "INF-77",
             "UFH-01#harness-selection-and-integration"
           ],
-          "line": 3049,
+          "line": 3053,
           "name": "agentic-serving-harness-fixes",
           "open": 28,
           "readiness": "blocked"
@@ -3792,19 +3792,19 @@
           ],
           "dispatchable": 1,
           "gates": null,
-          "line": 4016,
+          "line": 4020,
           "name": "research-intake-harness-inference-2026-11-06",
           "open": 1,
           "readiness": "blocked"
         },
         {
           "blocked_by": [],
-          "dispatchable": 1,
+          "dispatchable": 0,
           "gates": [],
-          "line": 4056,
+          "line": 4060,
           "name": "local-model-canary-followthrough",
-          "open": 1,
-          "readiness": "ready"
+          "open": 0,
+          "readiness": "no_open"
         }
       ]
     },
