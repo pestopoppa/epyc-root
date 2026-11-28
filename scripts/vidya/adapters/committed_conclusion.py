@@ -139,7 +139,8 @@ def resolve_anchor(path: str, line: int, *, ref: str = "origin/main",
     # when the item was FILED (design §2.2: commit_introduced, never blame)
     probe = re.split(r"✅|\[(?:no-)?belief:", re.sub(r"^\s*[-*] \[[ xX]\]\s*", "", head))[0]
     probe = probe.strip()[:60] or head.strip()[:60]
-    intro = _git(repo, "log", "--reverse", "--format=%H", f"-S{probe}", ref, "--", path).split()
+    # A handoff or evidence path can be introduced in the merge result itself.
+    intro = _git(repo, "log", "-m", "--reverse", "--format=%H", f"-S{probe}", ref, "--", path).split()
     if not intro:
         raise ProjectionError(f"no commit introduces {probe!r} in {path}")
     first = intro[0]

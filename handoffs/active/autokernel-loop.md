@@ -13,7 +13,7 @@
 **Priority:** HIGH after the current production-topology work settles
 **Owner:** Inference Acceleration
 **Runtime owner repository:** `epyc-inference-research`
-**Scratch**: /mnt/raid0/llm/tmp/codex-ni-ak-pm16-20261030/
+**Scratch**: /mnt/raid0/llm/tmp/codex-ni-ak-pm16-20261030/ · `/mnt/raid0/llm/tmp/codex-ni-ak-pm16-20261030/p2-p5-c22-dispatch-20261128` · `/mnt/raid0/llm/tmp/ak-q38fn-cpu-hostdepth-gate-20261125-r2`
 **Parent index:** [Inference Acceleration — Active Index](inference-research-index.md)
 **Source draft:** [`docs/reference/autokernel/system-wide-inference-kernel-optimization-draft.md`](../../docs/reference/autokernel/system-wide-inference-kernel-optimization-draft.md)
 (SHA-256 `af2fd586d3b1e3b58b038fcc0a0c7d5def22d70b45dbdc54bd64799b082e7b8b`; moved out of `tmp/` on
@@ -5351,7 +5351,7 @@ MI210 census complete. Dense 27B emitted no F32 weight matmul across 74 and 82 v
       · inputs: research/deep-dives/intake-nov28-gdn-serving/intake-3033.md
   Discovery disposition: retain C22 on captured DF2/MTP routes. All executed fused/chunk GDN symbols already vectorize the relevant state path; no targeted recurrent scalar fallback appeared. The literal quad remap changes accumulation order (finite witness 1 versus 0). Standalone true K=1 remains unobserved. [Exact dispatch and ISA packet](../../artifacts/analysis/p2-p5-c22-dispatch-20261128/README.md).
 
-- [x] **SHORT-REDUCE-DISPATCH** [non-inference] Count SOFT_MAX and SUM_ROWS ncols≤8 in retained served GPU traces, with shape, dispatch entry, summed kernel time and a full-request upper bound. ✅ 2026-11-28 [belief: cc]
+- [x] **SHORT-REDUCE-DISPATCH** [non-inference] Count SOFT_MAX and SUM_ROWS ncols≤8 in retained served GPU traces, with shape, dispatch entry, summed kernel time and a full-request upper bound. ✅ 2026-11-28 [belief: cc] Zero eligible 27B reductions. A3B ideal elimination ceiling 0.263–0.365% of full profiled request time. No new kernel. 41096abdb
       · done when: SHORT-REDUCE-DISPATCH.json contains the pinned incumbent, inputs, per-item outcomes, missing cases and disposition under the acceptance conditions above.
       · gate: none
       · inputs: research/deep-dives/intake-nov28-gdn-serving/intake-3037.md

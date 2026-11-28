@@ -13,7 +13,7 @@ unique-cell admission landed with flags off. The current dispatch contract below
 **Categories**: inference_serving, kv_cache, llama_cpp_experimental, orchestration
 **Parent index**: [routing-and-optimization-index.md](routing-and-optimization-index.md) (row RTG-58, applied by the
 owning session)
-**Scratch**: `/mnt/raid0/llm/tmp/kv-prefix-fork/`, `/mnt/raid0/llm/tmp/codex-ni-20261027-kpf18-normalization-r14/`, `/mnt/raid0/llm/tmp/codex-ni-20261027-kpf18-normalization-r13/`, `/mnt/raid0/llm/tmp/codex-ni-20261027-kpf18-native-successor-r10/`, `/mnt/raid0/llm/tmp/codex-ni-20261027-kpf18-format-r9/`, `/mnt/raid0/llm/tmp/codex-ni-20261027-c5-graph-v2/`, `/mnt/raid0/llm/tmp/codex3-kpf-real-actions-20261030/`, `/mnt/raid0/llm/tmp/codex3-kpf174d-offline-a-20261030`, `/mnt/raid0/llm/tmp/codex3-kpf174d-131b-controls-20261030`, `/mnt/raid0/llm/tmp/codex3-kpf-item4-control-20261030/build-r3`, `/mnt/raid0/llm/tmp/codex3-filing-1650-20261030`, `/mnt/raid0/llm/tmp/codex-ni-kpf24-20261101/` · worktrees: `/mnt/raid0/llm/worktrees/kv-prefix-fork-*` · codex3 review: `/mnt/raid0/llm/tmp/codex3-kpf181-r4-v14-review-20261101`
+**Scratch**: `/mnt/raid0/llm/tmp/kv-prefix-fork/`, `/mnt/raid0/llm/tmp/codex-ni-20261027-kpf18-normalization-r14/`, `/mnt/raid0/llm/tmp/codex-ni-20261027-kpf18-normalization-r13/`, `/mnt/raid0/llm/tmp/codex-ni-20261027-kpf18-native-successor-r10/`, `/mnt/raid0/llm/tmp/codex-ni-20261027-kpf18-format-r9/`, `/mnt/raid0/llm/tmp/codex-ni-20261027-c5-graph-v2/`, `/mnt/raid0/llm/tmp/codex3-kpf-real-actions-20261030/`, `/mnt/raid0/llm/tmp/codex3-kpf174d-offline-a-20261030`, `/mnt/raid0/llm/tmp/codex3-kpf174d-131b-controls-20261030`, `/mnt/raid0/llm/tmp/codex3-kpf-item4-control-20261030/build-r3`, `/mnt/raid0/llm/tmp/codex3-filing-1650-20261030`, `/mnt/raid0/llm/tmp/codex-ni-kpf24-20261101/` · worktrees: `/mnt/raid0/llm/worktrees/kv-prefix-fork-*` · codex3 review: `/mnt/raid0/llm/tmp/codex3-kpf181-r4-v14-review-20261101` · `/mnt/raid0/llm/tmp/kv-prefix-fork/p1-state-copy-c22-20261128` · `/mnt/raid0/llm/tmp/kv-prefix-fork/p15-idle-recovery-c22-20261128`
 **Owners**: **workspace-ec** executes every phase: P1 server/KV side, P2 orchestrator side (as stack owner), P3, P4
 and P5. **ak-ds41-main** keeps this handoff and its index row.
 **Owner change, 2026-10-20 (operator):** P1 is reassigned to the 2026-10-20 operator session. workspace-ec has had no
@@ -2932,12 +2932,23 @@ HSF PROFILE-6 R13 original whole-host run ended 06:06:06Z rc75 during A2 profile
 - [ ] **KV-NONDET-FIRST-DIFF** [non-inference] Add fixed-width repeat and cross-width first-divergence comparisons to the long-context determinism diagnosis using retained inputs and dispatch receipts.
       · done when: KV-NONDET-FIRST-DIFF.json contains prompt_sha, repeat_pair, width_pair, first_different_op, reduction_route. Each replay distinguishes within-width variation from width-dependent differences or records missing inputs.
       · gate: none        · inputs: `handoffs/active/kv-cache-program.md`
-- [x] **KPF-PRESSURE-RESTORE-REPLAY** [non-inference] Replay recorded return-turn timelines under identical unified KV and RAM limits, distinguishing save-before-purge, candidate replacement and bounded restore retry. ✅ 2026-11-28 [belief: cc]
+- [x] **KPF-PRESSURE-RESTORE-REPLAY** [non-inference] Replay recorded return-turn timelines under identical unified KV and RAM limits, distinguishing save-before-purge, candidate replacement and bounded restore retry. ✅ 2026-11-28 [belief: cc] Five historical restore failures. Toy C22 recovery returned 24/24 matching token streams. Peer gaps reached 76.5 ms. 41096abdb
       · done when: KPF-PRESSURE-RESTORE-REPLAY.json contains the pinned incumbent, inputs, per-item outcomes, missing cases and disposition under the acceptance conditions above.
       · gate: none
       · inputs: research/deep-dives/intake-nov28-gdn-serving/intake-3044.md
 
   Discovery disposition: local exposure confirmed, C22 functional recovery only. Five historical restore failures found; one attributed request re-evaluated 28,363 tokens in 51.662 s. Two matched functional runs recover prefixes under both idle policies, with 24/24 paired return token streams equal. Exact original body/peer custody, model-matched transfer cost, draft-failure control and peer equivalence remain missing; measured toy peer gaps reached 76.5 ms. No serving/default change. [Packet and isolated prototype](../../artifacts/analysis/p15-idle-recovery-c22-20261128/REPORT.md).
+- [ ] **KPF-PRESSURE-RESTORE-27B-PEER-GATE** [inference] Compare isolated C22 idle-cache recovery with the incumbent on the 27B MI210 unified-KV role using a matched returning request, concurrent peer and draft-restore failure control.
+      · model: Qwen3.8-27B Q8_0 with the exact role drafter and unified-KV/RAM recipe pinned before qualification
+      · build: immutable C22 incumbent versus isolated ad4f4cae1-derived experimental stores; full runtime content and linkage proof
+      · harness: matched return/peer request bodies and reconstructed cache pressure, both idle-save settings, cache-off/split/no-pressure and draft-restore-failure controls
+      · metric(dir): returning TTFT, recompute, victim-save/restore time and peer visible gaps lower; exact recovered state and accepted output higher
+      · rule: freeze local repeat-calibrated limits before candidate output; advance only with correct state and net peer-aware benefit; explicit missing-custody/futility is a scoped outcome
+      · region: serialized MI210, claimed NUMA3 CPU88–95,184–191; formal run after authorized host-health preflight
+      · est: provisional3600s including matched incumbent repetition and reversal; readiness estimate until pilot measured
+      · stop rule: stop on source/body/cache mismatch, incorrect state, unexplained peer failure, no recoverable headroom, host-preflight failure or bounded three matched pairs; retain C22 on failure/inconclusive
+      · done when: A pinned paired 27B replay reports prefix reuse, independent return and peer outcomes, restore and victim-save bytes/times, and peer TTFT/SSE gaps against repeat-calibrated limits, with a scoped carry or retain decision or explicit custody/futility outcome.
+      · gate: none        · inputs: `artifacts/analysis/p15-idle-recovery-c22-20261128/REPORT.md` `artifacts/analysis/p15-idle-recovery-c22-20261128/build-receipt.json`
 
 ### Unified KV (`--kv-unified`) stack rollout and shared-pool serving
 

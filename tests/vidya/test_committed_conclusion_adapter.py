@@ -90,6 +90,34 @@ def test_anchor_resolves_after_file_deletion_and_reintroduction(repo):
     assert (anchor["line_start"], anchor["line_end"]) == (2, 3)
 
 
+def test_anchor_resolves_checkbox_and_sidecar_introduced_by_merge(repo):
+    git(repo, "checkout", "-qb", "side")
+    (repo / "side.txt").write_text("side branch\n")
+    git(repo, "add", "side.txt")
+    git(repo, "commit", "-qm", "side work")
+    git(repo, "checkout", "-q", "main")
+    git(repo, "merge", "--no-commit", "--no-ff", "side")
+
+    evidence_path = "artifacts/discovery.md"
+    (repo / evidence_path).parent.mkdir()
+    (repo / evidence_path).write_text("# Discovery\n| P1 | observed zero eligible views |\n")
+    task = "- [x] **H3** preserve the observed result ✅ 2026-11-06 [belief: cc]"
+    (repo / HANDOFF).write_text(TEXT + task + "\n")
+    git(repo, "add", HANDOFF, evidence_path)
+    git(repo, "commit", "-qm", "add discoveries in the merge")
+    introduced = git(repo, "rev-parse", "HEAD")
+
+    verdict = task + " Discovery complete."
+    (repo / HANDOFF).write_text(TEXT + verdict + "\n")
+    git(repo, "commit", "-qam", "record the explicit verdict")
+    result = row(repo, line=len(TEXT.splitlines()) + 1, also=[(evidence_path, 2)])
+
+    assert result["anchor"]["commit_introduced"] == introduced
+    assert result["anchor"]["commit_concluded"] == git(repo, "rev-parse", "HEAD")
+    assert result["anchor"]["quote"] == verdict
+    assert result["also_anchored"][0]["commit"] == introduced
+
+
 def test_anchor_refuses_failed_blob_read_for_present_historical_path(repo, monkeypatch):
     historical_commit = git(repo, "rev-parse", "HEAD~1")
     blob_lines = ccm.blob_lines
