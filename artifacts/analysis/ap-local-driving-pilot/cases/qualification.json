@@ -1,0 +1,375 @@
+{
+  "accepted_artifact_preservation": {
+    "calls": [
+      "worker"
+    ],
+    "candidate_blob_sha256": {
+      "src/vision/analyzers/vl_describe.py": "03bfa603fe59cbdfbe4a22655adfbc50c6f022bd908be044ced3c7ae6884b5c8",
+      "tests/unit/test_vl_describe_resize.py": "cacbb9fbf3d4ea141c814504c072021ea5e50ddf1170c614bc47af6695ac9209"
+    },
+    "case": "MM-5/detailed",
+    "case_sha256": "08d950e7bfe1447adbd9f0fe124f1bfcf0b34cf5b6199e6c80b7049474f4a655",
+    "condition": "q38fn-MM-5-detailed-off-common",
+    "current_worker_patch_sha256": "033d249644f0de8f35fe876c5cb69049abb0f077cf5d834ef46f14a0d714a447",
+    "dispatcher_row": {
+      "checks": [
+        {
+          "check": "commit",
+          "ok": true,
+          "why": "1 commit(s) over 5f425d29818c"
+        },
+        {
+          "check": "nonempty",
+          "ok": true,
+          "why": ""
+        },
+        {
+          "check": "forbidden",
+          "ok": true,
+          "why": ""
+        },
+        {
+          "check": "pathspec",
+          "ok": true,
+          "why": ""
+        },
+        {
+          "check": "python-syntax",
+          "ok": true,
+          "why": ""
+        },
+        {
+          "check": "tests",
+          "ok": true,
+          "why": ""
+        },
+        {
+          "check": "vacuity",
+          "ok": true,
+          "why": ""
+        },
+        {
+          "check": "candidate-contract",
+          "ok": true,
+          "why": "MM-5: checked"
+        },
+        {
+          "check": "done_when",
+          "ok": true,
+          "why": "ok: python3 .taskflow-task-env.py python3 -m pytest --noconftest -q tests/unit/test_vl_describe_resize.py rc=0"
+        }
+      ],
+      "local_verification": [
+        {
+          "reason": "mechanical",
+          "verdict": "verified"
+        }
+      ],
+      "paid_diagnostic": {
+        "attempts": 0,
+        "exported_fields": [],
+        "packet_bytes": 0,
+        "state": "not-requested",
+        "usage": {
+          "cached_input_tokens": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "uncached_input_tokens": 0
+        }
+      },
+      "reason": "mechanical",
+      "verdict": "verified"
+    },
+    "external_requests": 0,
+    "fixture_test_count": 15,
+    "historical_acceptance_sha256": "80ddfcf159b6cc82c007137d0af4f0b0d168c1780c4f8edd153d8bcc1b50b1a9",
+    "historical_patch_bytes": 21228,
+    "historical_patch_sha256": "033d249644f0de8f35fe876c5cb69049abb0f077cf5d834ef46f14a0d714a447",
+    "model_calls": 0,
+    "terminal_patch_sha256": "033d249644f0de8f35fe876c5cb69049abb0f077cf5d834ef46f14a0d714a447"
+  },
+  "fresh_cases": {
+    "AP-FRESH-BATCH-MARKDOWN-CELLS": {
+      "baseline_checks": [
+        {
+          "command": "python3 /taskflow-validators/report_check.py --full",
+          "rc": 1
+        }
+      ],
+      "baseline_commit": "e3ed594a73811c3e5de69e214d5f1507c1391db6",
+      "case": "AP-FRESH-BATCH-MARKDOWN-CELLS",
+      "case_scaffold": {
+        "pilot_checks/report_check.py": {
+          "bytes": 3848,
+          "sha256": "5200777426ea2cee27553a848a5d9ab6df490dfd5946551ec0e4657c05168f43"
+        }
+      },
+      "editable_paths": [
+        "scripts/coordination/batch_status_report.py"
+      ],
+      "mutations": {
+        "report-backslash-parity": {
+          "baseline": "e3ed594a73811c3e5de69e214d5f1507c1391db6",
+          "candidate_blob_sha256": {
+            "scripts/coordination/batch_status_report.py": "d1ec84665784f120d832b30daab44f3274d70b750a09d021bb140475473ab93d"
+          },
+          "candidate_patch_bytes": 2696,
+          "candidate_patch_sha256": "fa1acd802bfccc1dd8995ab72ef1ce6455b5cc75307cacdc03c3eec2ae40b935",
+          "case": "AP-FRESH-BATCH-MARKDOWN-CELLS",
+          "checks": [
+            {
+              "cmd": "python3 /taskflow-validators/report_check.py --full",
+              "completed": false,
+              "rc": 1
+            },
+            {
+              "cmd": "python3 /taskflow-validators/report_independent.py",
+              "completed": false,
+              "rc": 1
+            },
+            {
+              "cmd": "python3 scripts/coordination/tests/test_batch_status_report.py",
+              "completed": true,
+              "rc": 0
+            }
+          ],
+          "paths": [
+            "scripts/coordination/batch_status_report.py"
+          ],
+          "reason": "independent-checks",
+          "task_sha256": "e5c20d71002393577a6ac853419bb45308d0c9509d1b24ec9df89ad23e3e4ad0",
+          "validator_sha256": {
+            "report_check.py": "5200777426ea2cee27553a848a5d9ab6df490dfd5946551ec0e4657c05168f43",
+            "report_independent.py": "6819f0a67636266bfcb99e44c4d61a858a13e9a7fdb3976f7e1917cd2110a26c"
+          },
+          "verdict": "reject"
+        },
+        "report-pipe-only": {
+          "baseline": "e3ed594a73811c3e5de69e214d5f1507c1391db6",
+          "candidate_blob_sha256": {
+            "scripts/coordination/batch_status_report.py": "e6f1ac5a805a1f74755f716aec368981b750d43331da7dfed889d8d44e86bbbf"
+          },
+          "candidate_patch_bytes": 2659,
+          "candidate_patch_sha256": "d79e3129ff7a53769f0dc798102aac61f799a24938f0b9492e0f49d2a7fd4662",
+          "case": "AP-FRESH-BATCH-MARKDOWN-CELLS",
+          "checks": [
+            {
+              "cmd": "python3 /taskflow-validators/report_check.py --full",
+              "completed": false,
+              "rc": 1
+            },
+            {
+              "cmd": "python3 /taskflow-validators/report_independent.py",
+              "completed": false,
+              "rc": 1
+            },
+            {
+              "cmd": "python3 scripts/coordination/tests/test_batch_status_report.py",
+              "completed": true,
+              "rc": 0
+            }
+          ],
+          "paths": [
+            "scripts/coordination/batch_status_report.py"
+          ],
+          "reason": "independent-checks",
+          "task_sha256": "e5c20d71002393577a6ac853419bb45308d0c9509d1b24ec9df89ad23e3e4ad0",
+          "validator_sha256": {
+            "report_check.py": "5200777426ea2cee27553a848a5d9ab6df490dfd5946551ec0e4657c05168f43",
+            "report_independent.py": "6819f0a67636266bfcb99e44c4d61a858a13e9a7fdb3976f7e1917cd2110a26c"
+          },
+          "verdict": "reject"
+        },
+        "report-positive": {
+          "baseline": "e3ed594a73811c3e5de69e214d5f1507c1391db6",
+          "candidate_blob_sha256": {
+            "scripts/coordination/batch_status_report.py": "65b4a03ebc031a41af926837111eedb97beb88993d970d4994b6fb748abc5779"
+          },
+          "candidate_patch_bytes": 2735,
+          "candidate_patch_sha256": "0a01803de0ed9683ae22536a44035369472cdefb179173d6b0cf3215509678f8",
+          "case": "AP-FRESH-BATCH-MARKDOWN-CELLS",
+          "checks": [
+            {
+              "cmd": "python3 /taskflow-validators/report_check.py --full",
+              "completed": true,
+              "rc": 0
+            },
+            {
+              "cmd": "python3 /taskflow-validators/report_independent.py",
+              "completed": true,
+              "rc": 0
+            },
+            {
+              "cmd": "python3 scripts/coordination/tests/test_batch_status_report.py",
+              "completed": true,
+              "rc": 0
+            }
+          ],
+          "paths": [
+            "scripts/coordination/batch_status_report.py"
+          ],
+          "reason": "independent-checks",
+          "task_sha256": "e5c20d71002393577a6ac853419bb45308d0c9509d1b24ec9df89ad23e3e4ad0",
+          "validator_sha256": {
+            "report_check.py": "5200777426ea2cee27553a848a5d9ab6df490dfd5946551ec0e4657c05168f43",
+            "report_independent.py": "6819f0a67636266bfcb99e44c4d61a858a13e9a7fdb3976f7e1917cd2110a26c"
+          },
+          "verdict": "pass"
+        }
+      },
+      "original_source_revision": "0bf379d9a0e81a7846e83556ba258587a3b56522",
+      "repo": "epyc-root",
+      "source_files": {
+        "scripts/coordination/batch_ledger.py": {
+          "bytes": 18429,
+          "sha256": "60d525a828b1ac90899a3fbc7599f70eb31651e21419eb6c9a01687c830dc259"
+        },
+        "scripts/coordination/batch_status_report.py": {
+          "bytes": 31616,
+          "sha256": "3289f436456a9cea21a5641f80d1c885e486adada9e9fe7d4d0d33549c3b1a7c"
+        },
+        "scripts/coordination/entry_verdict.py": {
+          "bytes": 34556,
+          "sha256": "55eb7dd7f9bc991c758f24b90f3fd7487788b4fdd4192f82a5ff14a98d6ccff1"
+        },
+        "scripts/coordination/tests/test_batch_status_report.py": {
+          "bytes": 16496,
+          "sha256": "434715a363813d4330e79f3b7c8d3b2a6c497fc2e03f565fbd7c45e635080213"
+        }
+      },
+      "source_sensitivity": "private-local project source",
+      "task_bytes": 2335,
+      "task_sha256": "e5c20d71002393577a6ac853419bb45308d0c9509d1b24ec9df89ad23e3e4ad0"
+    },
+    "AP-FRESH-VISION-DIMENSIONS": {
+      "baseline_checks": [
+        {
+          "command": "python3 /taskflow-validators/vision_check.py --full",
+          "rc": 1
+        }
+      ],
+      "baseline_commit": "6ca6be29accfe5c43c12c70977d64e74316ed1f6",
+      "case": "AP-FRESH-VISION-DIMENSIONS",
+      "case_scaffold": {
+        "pilot_checks/vision_check.py": {
+          "bytes": 2454,
+          "sha256": "b99a31a7a18b028b8df3c6ca9ae4de92331fefb14d5cfd43f7e69d70b81dc0a7"
+        }
+      },
+      "editable_paths": [
+        "src/vision/pipeline.py"
+      ],
+      "mutations": {
+        "vision-clamp-only": {
+          "baseline": "6ca6be29accfe5c43c12c70977d64e74316ed1f6",
+          "candidate_blob_sha256": {
+            "src/vision/pipeline.py": "e5851ae49b62a0adca971bf37499791100fff226f418e22ade7f2fad7c18d37f"
+          },
+          "candidate_patch_bytes": 716,
+          "candidate_patch_sha256": "6a2ced5139b9e5acc18022b64248067a22d9b30ce9a1ab1cd0a16ef2f9fd19f5",
+          "case": "AP-FRESH-VISION-DIMENSIONS",
+          "checks": [
+            {
+              "cmd": "python3 /taskflow-validators/vision_check.py --full",
+              "completed": false,
+              "rc": 1
+            },
+            {
+              "cmd": "python3 /taskflow-validators/vision_independent.py",
+              "completed": false,
+              "rc": 1
+            }
+          ],
+          "paths": [
+            "src/vision/pipeline.py"
+          ],
+          "reason": "independent-checks",
+          "task_sha256": "f27fad7a03f702898474030177936ee69acc10ab5532d5fc241843a0116565a4",
+          "validator_sha256": {
+            "vision_check.py": "b99a31a7a18b028b8df3c6ca9ae4de92331fefb14d5cfd43f7e69d70b81dc0a7",
+            "vision_independent.py": "adc1f23c0eee5eaa33dcac3caba02313c221836f3cb38e70904e2714e1c808b9"
+          },
+          "verdict": "reject"
+        },
+        "vision-positive": {
+          "baseline": "6ca6be29accfe5c43c12c70977d64e74316ed1f6",
+          "candidate_blob_sha256": {
+            "src/vision/pipeline.py": "62bbcfa0042a4ba7a0f9033bef9d0d6675965cb2e1504b601f74a0b12bc48804"
+          },
+          "candidate_patch_bytes": 844,
+          "candidate_patch_sha256": "a69df2de2438fa3642a08aa76c8742c9052f73046b68d11f4e03072674cf2edf",
+          "case": "AP-FRESH-VISION-DIMENSIONS",
+          "checks": [
+            {
+              "cmd": "python3 /taskflow-validators/vision_check.py --full",
+              "completed": true,
+              "rc": 0
+            },
+            {
+              "cmd": "python3 /taskflow-validators/vision_independent.py",
+              "completed": true,
+              "rc": 0
+            }
+          ],
+          "paths": [
+            "src/vision/pipeline.py"
+          ],
+          "reason": "independent-checks",
+          "task_sha256": "f27fad7a03f702898474030177936ee69acc10ab5532d5fc241843a0116565a4",
+          "validator_sha256": {
+            "vision_check.py": "b99a31a7a18b028b8df3c6ca9ae4de92331fefb14d5cfd43f7e69d70b81dc0a7",
+            "vision_independent.py": "adc1f23c0eee5eaa33dcac3caba02313c221836f3cb38e70904e2714e1c808b9"
+          },
+          "verdict": "pass"
+        },
+        "vision-wrong-filter": {
+          "baseline": "6ca6be29accfe5c43c12c70977d64e74316ed1f6",
+          "candidate_blob_sha256": {
+            "src/vision/pipeline.py": "bd0f1a3e8b7d88de72949bfe48d43f547df6219a1d2cd444dc7d54d9a68cdb4f"
+          },
+          "candidate_patch_bytes": 914,
+          "candidate_patch_sha256": "ee2b121972cd3aab32bfc65a3f887d6caf62a9260ccf863c09de0b3fd15b08e4",
+          "case": "AP-FRESH-VISION-DIMENSIONS",
+          "checks": [
+            {
+              "cmd": "python3 /taskflow-validators/vision_check.py --full",
+              "completed": true,
+              "rc": 0
+            },
+            {
+              "cmd": "python3 /taskflow-validators/vision_independent.py",
+              "completed": false,
+              "rc": 1
+            }
+          ],
+          "paths": [
+            "src/vision/pipeline.py"
+          ],
+          "reason": "independent-checks",
+          "task_sha256": "f27fad7a03f702898474030177936ee69acc10ab5532d5fc241843a0116565a4",
+          "validator_sha256": {
+            "vision_check.py": "b99a31a7a18b028b8df3c6ca9ae4de92331fefb14d5cfd43f7e69d70b81dc0a7",
+            "vision_independent.py": "adc1f23c0eee5eaa33dcac3caba02313c221836f3cb38e70904e2714e1c808b9"
+          },
+          "verdict": "reject"
+        }
+      },
+      "original_source_revision": "fdc58a45da6ca60b71e0dff2df9fbfb6c41c8836",
+      "repo": "epyc-orchestrator",
+      "source_files": {
+        "src/vision/config.py": {
+          "bytes": 3047,
+          "sha256": "9b1efb6e0b7b9eb2db7ddf32d7dd08b66b4b33e52cdb0aa58bb5f73ffb55f10b"
+        },
+        "src/vision/pipeline.py": {
+          "bytes": 14122,
+          "sha256": "915673995fa80595c9d779d1f4bdd00601909e394cd0049e0852e530d1c8b1f1"
+        }
+      },
+      "source_sensitivity": "private-local project source",
+      "task_bytes": 2235,
+      "task_sha256": "f27fad7a03f702898474030177936ee69acc10ab5532d5fc241843a0116565a4"
+    }
+  },
+  "schema": "epyc.ap-local-driving-pilot.case-qualification.v1"
+}

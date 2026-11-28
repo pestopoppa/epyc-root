@@ -1,0 +1,19 @@
+{
+  "arm": "stock",
+  "candidate_patch_bytes": null,
+  "candidate_patch_sha256": null,
+  "case": "AP-FRESH-BATCH-MARKDOWN-CELLS",
+  "decision": "not-run",
+  "oversight": {
+    "exact_candidate_revision_inspected": false,
+    "independent_deterministic_checks_rerun": false,
+    "raw_worker_prompt_or_session_read_by_reviewer": false,
+    "reviewer_visible_exact_patch_bytes": 0
+  },
+  "reason": "The launcher stopped before this contrast on mechanical acceptance disagreement with the first independent report grade.",
+  "recorded_at_utc": "2026-11-28T21:40:22+00:00",
+  "review_privacy": {
+    "dedicated_paid_review_requests": 0
+  },
+  "schema": "epyc.ap-local-driving-pilot.source-review.v1"
+}

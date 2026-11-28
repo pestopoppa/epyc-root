@@ -1,0 +1,134 @@
+{
+  "arms": [
+    {
+      "arm": "stock",
+      "cached_tokens": 51552,
+      "case": "vision",
+      "correction": {
+        "acted": false,
+        "configured": true,
+        "controller_state": null,
+        "delivered": false,
+        "triggered": false
+      },
+      "decode_s": 36.317,
+      "final": "verified",
+      "independent": "pass",
+      "initial": "verified",
+      "median_delivered_ttft_s": 12.1999,
+      "mtp_fraction": 0.860969,
+      "native_decode_tok_s": 24.451527,
+      "output_tokens": 888,
+      "paid": {
+        "attempts": 0,
+        "disclosure_bytes": 0,
+        "exported_fields": [],
+        "state": "not-requested",
+        "usage": {
+          "cached_input_tokens": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "uncached_input_tokens": 0
+        }
+      },
+      "patch_bytes": 1232,
+      "patch_sha256": "8c44009a43acfe4a2ef8824b47da6d6f5c746d508d941eaeb930101c79c796ec",
+      "prefill_s": 110.359,
+      "prefill_tokens": 18361,
+      "request_span_output_tok_s": 6.02419,
+      "route": "qwen38_flash_next_ud_iq4xs_local",
+      "scope_hash": "f27fad7a03f702898474030177936ee69acc10ab5532d5fc241843a0116565a4",
+      "startup_to_check_s": 266.444,
+      "startup_to_source_review_s": 359.262,
+      "streams": 8,
+      "worker_and_independent_s": 152.493
+    },
+    {
+      "arm": "patch-first",
+      "cached_tokens": 40157,
+      "case": "vision",
+      "correction": {
+        "acted": false,
+        "configured": true,
+        "controller_state": null,
+        "delivered": false,
+        "triggered": false
+      },
+      "decode_s": 28.58,
+      "final": "verified",
+      "independent": "pass",
+      "initial": "verified",
+      "median_delivered_ttft_s": 6.8336,
+      "mtp_fraction": 0.856474,
+      "native_decode_tok_s": 25.332411,
+      "output_tokens": 724,
+      "paid": {
+        "attempts": 0,
+        "disclosure_bytes": 0,
+        "exported_fields": [],
+        "state": "not-requested",
+        "usage": {
+          "cached_input_tokens": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "uncached_input_tokens": 0
+        }
+      },
+      "patch_bytes": 1017,
+      "patch_sha256": "e51cef043ca86163368ddc83519179c32999d5106b4c4cd00163949db09439ff",
+      "prefill_s": 52.059,
+      "prefill_tokens": 9814,
+      "request_span_output_tok_s": 8.79406,
+      "route": "qwen38_flash_next_ud_iq4xs_local",
+      "scope_hash": "f27fad7a03f702898474030177936ee69acc10ab5532d5fc241843a0116565a4",
+      "startup_to_check_s": 99.519,
+      "startup_to_source_review_s": 166.064,
+      "streams": 7,
+      "worker_and_independent_s": 86.61
+    },
+    {
+      "arm": "patch-first",
+      "cached_tokens": 99276,
+      "case": "report",
+      "correction": {
+        "acted": false,
+        "configured": true,
+        "controller_state": null,
+        "delivered": false,
+        "triggered": false
+      },
+      "decode_s": 66.112,
+      "final": "verified",
+      "independent": "reject",
+      "initial": "verified",
+      "median_delivered_ttft_s": 12.2374,
+      "mtp_fraction": 0.846424,
+      "native_decode_tok_s": 24.140987,
+      "output_tokens": 1596,
+      "paid": {
+        "attempts": 0,
+        "disclosure_bytes": 0,
+        "exported_fields": [],
+        "state": "not-requested",
+        "usage": {
+          "cached_input_tokens": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "uncached_input_tokens": 0
+        }
+      },
+      "patch_bytes": 3242,
+      "patch_sha256": "9147a6293602b9183d3ffd853ba6d9c32cd1785e93ab2f25011f8cc311bb7461",
+      "prefill_s": 114.901,
+      "prefill_tokens": 20983,
+      "request_span_output_tok_s": 8.745874,
+      "route": "qwen38_flash_next_ud_iq4xs_local",
+      "scope_hash": "e5c20d71002393577a6ac853419bb45308d0c9509d1b24ec9df89ad23e3e4ad0",
+      "startup_to_check_s": 199.867,
+      "startup_to_source_review_s": 230.019,
+      "streams": 11,
+      "worker_and_independent_s": 186.963
+    }
+  ],
+  "schema": "epyc.local-driving-pilot.rollup.v1"
+}

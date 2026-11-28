@@ -1,0 +1,9 @@
+# Private local routing and fresh-task pilot
+
+The shadow decision replay covers 78 observations across A3B, 27B and Q38FN, including 40 censored final phases. Two fresh bounded cases selected Q38FN CPU with thinking off. Vision had a close geometry analogue; the report-formatting route was exploratory. The historical main-only cost records were reused. [Routing replay](../../docs/reports/rtg-local-canary-policy-20261128.md)
+
+Q38FN produced accepted vision changes on both briefs. The initial Markdown candidate passed its visible checks but failed an independent check. The bounded comparison stopped. A separate same-session diagnostic correction delivered a different error in the shared escaping helper and reached its turn cap. Both the reconstructed correction and the initial patch failed the trusted check; the separately authored fallback passed. No native report-stock arm was run. [Pilot findings](../../docs/reports/ap-local-driving-pilot-20261128.md)
+
+The existing system-card entry point and the reviewed vision fix reached orchestrator main. Taskflow gained owner-scoped diagnostic accounting and private semantic checks before accepting local patches. The projectors retain actual paid calls, unknown oversight, scopes and per-request serving measurements. Four C22 servers stopped, including the one used to resume correction, and the kernel owner confirmed zero overlap with formal cells. [Shadow integration](https://github.com/pestopoppa/epyc-orchestrator/pull/17) · [Vision change](https://github.com/pestopoppa/epyc-orchestrator/pull/18) · [Evidence](../../artifacts/analysis/ap-local-driving-pilot/)
+
+Next: RTG-09 can use accepted vision geometry as a scoped local routing hint. RTG-02 should bind a private, discriminating acceptance check before authorizing additional cross-formatting work.

@@ -1,0 +1,212 @@
+{
+  "reference": {
+    "baseline": "e3ed594a73811c3e5de69e214d5f1507c1391db6",
+    "case": "AP-FRESH-BATCH-MARKDOWN-CELLS",
+    "correction_input_origin": "owner-reference",
+    "correction_input_patch_sha256": "0a01803de0ed9683ae22536a44035369472cdefb179173d6b0cf3215509678f8",
+    "dispatcher_sha256": "715f58e0ab06950826bfca0acc1118d724e0f92b34e955cf732c0b00933bd0e2",
+    "feedback_bytes": 215,
+    "feedback_sha256": "e2f2affe738c98230032bb3e3323856f56892af2852bb284c83efc7c1d363c33",
+    "local_verification": [
+      {
+        "reason": "owner-check-failed",
+        "verdict": "rejected"
+      },
+      {
+        "reason": "mechanical",
+        "verdict": "verified"
+      }
+    ],
+    "native_initial_patch_sha256": "9147a6293602b9183d3ffd853ba6d9c32cd1785e93ab2f25011f8cc311bb7461",
+    "owner_checks_module_sha256": "8c7a1a1034fc19164c159771d187f360bef1d7d592d61744bc6d76cf406818fa",
+    "paid_diagnostic": {
+      "attempts": 0,
+      "exported_fields": [],
+      "packet_bytes": 0,
+      "state": "not-requested",
+      "usage": {
+        "cached_input_tokens": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "uncached_input_tokens": 0
+      }
+    },
+    "prior_independent_grade_sha256": "ee6e1820f11467d3f39e8960fa383d47875edfb62ef403c6d53bc8a4407d697a",
+    "provider_model_calls": 0,
+    "raw_diagnostics_in_ledger": false,
+    "replay_phase_calls": [
+      "worker",
+      "correction"
+    ],
+    "replayed_owner_checks": [
+      {
+        "candidate_commit": "7d106024a37910b4c8ecd69447b38327a8837cca",
+        "executed_checks": [
+          {
+            "command": "python3 /taskflow-validators/report_check.py --full",
+            "completed": true,
+            "rc": 0
+          },
+          {
+            "command": "python3 /taskflow-validators/report_independent.py",
+            "completed": false,
+            "rc": 1
+          },
+          {
+            "command": "python3 scripts/coordination/tests/test_batch_status_report.py",
+            "completed": true,
+            "rc": 0
+          }
+        ],
+        "mechanical": {
+          "reason": "mechanical",
+          "verdict": "verified"
+        },
+        "owner_state": "failed",
+        "phase": "worker",
+        "receipt_sha256": "e393d27d41a9ba10e64813ec8271313c8111288a1464155bf6beb9deef3d0a4c"
+      },
+      {
+        "candidate_commit": "9212627ef21dc031cbc14f4ef2a13e2faf248636",
+        "executed_checks": [
+          {
+            "command": "python3 /taskflow-validators/report_check.py --full",
+            "completed": true,
+            "rc": 0
+          },
+          {
+            "command": "python3 /taskflow-validators/report_independent.py",
+            "completed": true,
+            "rc": 0
+          },
+          {
+            "command": "python3 scripts/coordination/tests/test_batch_status_report.py",
+            "completed": true,
+            "rc": 0
+          }
+        ],
+        "mechanical": {
+          "reason": "mechanical",
+          "verdict": "verified"
+        },
+        "owner_state": "passed",
+        "phase": "correction",
+        "receipt_sha256": "859b594f691c25e558361069c6058cd4519b89b29cfbf074f3f02fd3543a17d0"
+      }
+    ],
+    "schema": "epyc.ap-local-driving-pilot.owner-check-replay.v1",
+    "task_sha256": "e5c20d71002393577a6ac853419bb45308d0c9509d1b24ec9df89ad23e3e4ad0",
+    "terminal_matches_independent_grade": true,
+    "terminal_patch_sha256": "0a01803de0ed9683ae22536a44035369472cdefb179173d6b0cf3215509678f8",
+    "terminal_verdict": "verified",
+    "validator_sha256": {
+      "report_check.py": "5200777426ea2cee27553a848a5d9ab6df490dfd5946551ec0e4657c05168f43",
+      "report_independent.py": "6819f0a67636266bfcb99e44c4d61a858a13e9a7fdb3976f7e1917cd2110a26c"
+    }
+  },
+  "trace-derived": {
+    "baseline": "e3ed594a73811c3e5de69e214d5f1507c1391db6",
+    "case": "AP-FRESH-BATCH-MARKDOWN-CELLS",
+    "correction_input_origin": "trace-derived",
+    "correction_input_patch_sha256": "115966ca8ee41e131eae23b5e31ef162d4ea561eb3d543912d848532eebfe8a9",
+    "dispatcher_sha256": "715f58e0ab06950826bfca0acc1118d724e0f92b34e955cf732c0b00933bd0e2",
+    "feedback_bytes": 215,
+    "feedback_sha256": "e2f2affe738c98230032bb3e3323856f56892af2852bb284c83efc7c1d363c33",
+    "local_verification": [
+      {
+        "reason": "owner-check-failed",
+        "verdict": "rejected"
+      },
+      {
+        "reason": "owner-check-failed",
+        "verdict": "rejected"
+      }
+    ],
+    "native_initial_patch_sha256": "9147a6293602b9183d3ffd853ba6d9c32cd1785e93ab2f25011f8cc311bb7461",
+    "owner_checks_module_sha256": "8c7a1a1034fc19164c159771d187f360bef1d7d592d61744bc6d76cf406818fa",
+    "paid_diagnostic": {
+      "attempts": 0,
+      "exported_fields": [],
+      "packet_bytes": 0,
+      "state": "not-requested",
+      "usage": {
+        "cached_input_tokens": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "uncached_input_tokens": 0
+      }
+    },
+    "prior_independent_grade_sha256": "f56092eaa5813140913a6ded6d417aba534b8b7d29c1d35130a9dfe33bf0b4e5",
+    "provider_model_calls": 0,
+    "raw_diagnostics_in_ledger": false,
+    "replay_phase_calls": [
+      "worker",
+      "correction"
+    ],
+    "replayed_owner_checks": [
+      {
+        "candidate_commit": "98dfe1b323fb1f0eb79cba32aaf28765a4a6be07",
+        "executed_checks": [
+          {
+            "command": "python3 /taskflow-validators/report_check.py --full",
+            "completed": true,
+            "rc": 0
+          },
+          {
+            "command": "python3 /taskflow-validators/report_independent.py",
+            "completed": false,
+            "rc": 1
+          },
+          {
+            "command": "python3 scripts/coordination/tests/test_batch_status_report.py",
+            "completed": true,
+            "rc": 0
+          }
+        ],
+        "mechanical": {
+          "reason": "mechanical",
+          "verdict": "verified"
+        },
+        "owner_state": "failed",
+        "phase": "worker",
+        "receipt_sha256": "8ccd3bd9e8300e1c3b54f1a9b7b7ef00386bcdab5952d4babce4b08358cfc064"
+      },
+      {
+        "candidate_commit": "c4c631af6a5d26d9325ddc1581ee72a014d1fc77",
+        "executed_checks": [
+          {
+            "command": "python3 /taskflow-validators/report_check.py --full",
+            "completed": false,
+            "rc": 1
+          },
+          {
+            "command": "python3 /taskflow-validators/report_independent.py",
+            "completed": false,
+            "rc": 1
+          },
+          {
+            "command": "python3 scripts/coordination/tests/test_batch_status_report.py",
+            "completed": true,
+            "rc": 0
+          }
+        ],
+        "mechanical": {
+          "reason": "mechanical",
+          "verdict": "verified"
+        },
+        "owner_state": "failed",
+        "phase": "correction",
+        "receipt_sha256": "f8aa753c6585d6bfef52a3eff6bf90e052ba36121798ab569fda08fff4fda525"
+      }
+    ],
+    "schema": "epyc.ap-local-driving-pilot.owner-check-replay.v1",
+    "task_sha256": "e5c20d71002393577a6ac853419bb45308d0c9509d1b24ec9df89ad23e3e4ad0",
+    "terminal_matches_independent_grade": true,
+    "terminal_patch_sha256": "115966ca8ee41e131eae23b5e31ef162d4ea561eb3d543912d848532eebfe8a9",
+    "terminal_verdict": "rejected",
+    "validator_sha256": {
+      "report_check.py": "5200777426ea2cee27553a848a5d9ab6df490dfd5946551ec0e4657c05168f43",
+      "report_independent.py": "6819f0a67636266bfcb99e44c4d61a858a13e9a7fdb3976f7e1917cd2110a26c"
+    }
+  }
+}

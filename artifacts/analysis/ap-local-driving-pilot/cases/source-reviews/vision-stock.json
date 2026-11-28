@@ -1,0 +1,33 @@
+{
+  "arm": "stock",
+  "baseline": "6ca6be29accfe5c43c12c70977d64e74316ed1f6",
+  "candidate_patch_bytes": 1232,
+  "candidate_patch_sha256": "8c44009a43acfe4a2ef8824b47da6d6f5c746d508d941eaeb930101c79c796ec",
+  "case": "AP-FRESH-VISION-DIMENSIONS",
+  "decision": "accept",
+  "independent_grade_sha256": "a48c73d4d9da9093e82a3509b14dfc0f491a99b036b523e9520ff97fe00e8c10",
+  "invariants": [
+    "Only VisionPipeline._preprocess_image changes.",
+    "The minor axis cannot fall below one pixel when proportional integer rounding downsizes an image.",
+    "RGB conversion, configured resize threshold, in-limit identity and Lanczos behavior are preserved.",
+    "The warning records the pre-resize dimensions and configured limit, and also reports the output size.",
+    "The exact patch passed the frozen geometry, pixel filtering and analyzer-entry checks."
+  ],
+  "oversight": {
+    "additional_context": "The exact unified diff includes unchanged hunk context. Case preparation also exposed selected pinned baseline source snippets to Codex. Their byte count was not metered.",
+    "exact_candidate_revision_inspected": true,
+    "independent_deterministic_checks_rerun": true,
+    "raw_worker_prompt_or_session_read_by_reviewer": false,
+    "reviewer_visible_exact_patch_bytes": 1232,
+    "whole_frozen_patch_visible": true
+  },
+  "review_privacy": {
+    "dedicated_paid_review_requests": 0,
+    "provider_billing": null,
+    "provider_input_cached_uncached_and_output_tokens": null,
+    "provider_source_context_transport": null,
+    "raw_source_or_trace_in_durable_receipt": false
+  },
+  "reviewed_at_utc": "2026-11-28T21:20:51+00:00",
+  "schema": "epyc.ap-local-driving-pilot.source-review.v1"
+}

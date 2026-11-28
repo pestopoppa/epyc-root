@@ -1,0 +1,24 @@
+{
+  "schema": "epyc.autopilot.private-canary.stop.v1",
+  "case": "AP-FRESH-BATCH-MARKDOWN-CELLS",
+  "arm": "patch-first",
+  "model": "Q38FN",
+  "initial_dispatch_verdict": "verified",
+  "initial_owner_verdict": "reject",
+  "initial_candidate_sha256": "9147a6293602b9183d3ffd853ba6d9c32cd1785e93ab2f25011f8cc311bb7461",
+  "trusted_validator_sha256": {
+    "report_check.py": "5200777426ea2cee27553a848a5d9ab6df490dfd5946551ec0e4657c05168f43",
+    "report_independent.py": "6819f0a67636266bfcb99e44c4d61a858a13e9a7fdb3976f7e1917cd2110a26c"
+  },
+  "actual_check_results": [
+    0,
+    1,
+    0
+  ],
+  "declared_stop": "verification mismatch",
+  "remaining_planned_arm": "report-stock",
+  "remaining_arm_status": "unrun",
+  "paid_diagnostic_calls": 0,
+  "private_exported_by_taskflow_bytes": 0,
+  "followup": "one same-session correction against the initial patch and the trusted counts-table check, with the remaining original budget"
+}
