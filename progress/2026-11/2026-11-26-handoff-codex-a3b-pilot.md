@@ -65,3 +65,65 @@ Closed the remaining NARIQ design, DS41-W-66 fixture repair and VERBATIM regress
 The pilot conclusion is registered as a committed observation. No model-ranking or retrospective measurement warrant is claimed. All observed harness failures have repairs and scoped regression evidence; remaining clear source/test errors are model limitations, while W66's interrupted/resumed execution outcome retains its reasoning-loss qualification. No inference processes or compute claims remain owned by this pilot.
 
 Next: pipeline-mgmt uses independent contracts and the retained residual cases when preparing the separately enrolled Stage 1 comparison.
+
+## Harness scope correction and revalidation hold
+
+Re-audited the actual OpenCode 2.2.5 wire: the old custom setup exposed seven direct tools; the stock reference exposes twelve, including execute, subagent and web capabilities. Old sampled prompts still referred to Code Mode session operations despite missing execute. Corrected the pilot report to restrict its conclusions to that configuration; intrinsic model capability remains unproven. The replacement keeps useful tools and validates deterministic syntax-error recovery, effective native output caps for all roles, questions, isolated references and session continuity before new quality runs. No native qualification or new quality outcome is claimed yet. GitNexus has no usable index; documentation-only impact manually scoped to this report and its conclusion record.
+
+Next: codex-a3b-pilot independently checks the sealed qualification manifest, then runs native C22 harness controls before any task comparison.
+
+## Model-free qualification receipts retained
+
+The exact stock-derived API/container/transport path passes the twelve-tool matrix, answered question, child session, skill, public web, Python test, read-only reference and execute syntax/correction controls. Eight transport controls cover output aliases, all-role metering and an absolute deadline under continuous SSE. Actual stock manual compaction keeps the same session, exposes the summary to the next worker and restores the identical twelve schemas plus a functioning Code Mode catalog. These are scripted provider controls, not A3B quality results. Exact frozen native manifest has 3391 matching files and SHA256 556cc817e484ee7b2276c0d73f95f6bb8a17288d2e039da07c70ce436c7868c4. Main approved synthetic CPU/GPU native qualification; real tasks remain held. Receipts are committed under artifacts/analysis/taskflow-harness-revalidation-20261126/.
+
+W66 acceptance parity now passes in the same container after limiting git grep to four threads: the original baseline fails its intended witness and the known positive passes both tests. The earlier mismatch was container process-budget exhaustion, not missing source or a model failure.
+
+Next: codex-a3b-pilot verifies actual native tools, budgets, reasoning and continuation before approving the paired task and main-only set.
+
+## Native synthetic qualification passed
+
+Main launched the approved sealed manifest under the owned q0–q3 region claim. Controller PID2920116/exec83642 completed rc0. C22 CPU PID2920162 and GPU PID2920412 passed content-based identity, health/smoke and actual OpenCode controls. CPU read/write/pytest/reference custody used185 generated tokens; GPU execute syntax-error/correction plus same-session continuation used1367 generated tokens. Native template retained8/8 synthetic history markers with preservation versus0/8 default; the actual resumed session retained3/3 prior reasoning entries versus0/3 default. Counters were known and no request errors were accepted. Both owned servers exited rc0 with death verified and KFD empty. Raw native control receipts and request metrics are under artifacts/analysis/taskflow-harness-revalidation-20261126/native/.
+
+This is synthetic native harness qualification, not a real-task capability result. Actual native compaction continuity remains to be checked before the planned quality/main-only comparisons.
+
+Next: codex-a3b-pilot completes native compaction qualification, then freezes and runs the paired real-task grid with measured guidance and main-only accounting.
+
+## Native compaction and fresh main-only comparator
+
+Native C22 compaction extension dc3b056d92bf37d066a363bd345cbf36563cb4279d9ddc19df6b62c1ef6987fa passed under main-owned exec3880. The same actual qualified session produced one real summary (470 generated tokens) and two continuation requests (299), retained its prior reference marker, restored all twelve identical tool schemas, executed the real Code Mode models catalog call, and read/returned the reference again. OwnedGPU2980940 exited rc0/death verified/KFD empty. The original3391-file seal remains untouched; extension receipts are retained in artifacts/analysis/taskflow-harness-revalidation-20261126/native-compaction/.
+
+Four fresh gpt-6.1-sol/low main-only turns completed rc0 on original paired briefs, in66.9s(PAW),74.8s(W66),89.9s(NARIQ) and111.7s(PFXC). These timings include CLI execution and are provisional comparator observations, not accepted-result claims. Verification exposed two further acceptance-harness gaps before any A3B quality launch: ordinary pytest cache artifacts were treated as forbidden source edits, and valid period-terminated bold field labels failed the PAW structural regex. Versioned equivalent acceptance and explicit migration of both arms are underway; model outputs and original failures are retained, with no model rerun needed. NARIQ and PFXC original structural/content checks pass; independent semantic/tool-use review is still required.
+
+The initial packets contain detailed owner guidance, including PFXC solution statistics. Initial success therefore means independent execution from that brief, not unguided backlog discovery. Historical preparation is reused and unmeasured in both arms.
+
+Next: codex-a3b-pilot finishes symmetric acceptance repairs and launches the frozen A3B CPU/GPU task grid, preserving the completed main-only outputs unseen by initial local workers.
+
+## Matched quality grid launched after acceptance repairs
+
+PAW Markdown v3 accepts equivalent period/colon field labels while preserving provenance/required-field negatives (15 controls); the original rejection is retained. W66 uses its unchanged independent oracle after normal pytest cache artifacts are isolated and hash-retained; actual unrelated writes still fail. All four saved main-only candidates now pass their same-version independent checks and source scope, with no model reruns. Audit of28 commands plus web/patch events found no observed prior-answer access.
+
+Main verified3020 sealed inputs and approved quality manifest0d9271ba12676e3899d27d92cc65ccdb68378595bc4d74cbf96e47081af1f33b. Exec33004/controller3220534 now owns CPU3220587 andGPU3220840 under q0–q3 diagnostic locks, with GPUquiet none. Both C22 np4 servers passed live identity/residency/health. Eight initial units are active across bothservers; GPU slots run independent ordered queues over the fourteen-row design. Every thinking call preserves available reasoning; all roles have a recognized32768 output ceiling and120000 cumulative generated bound, with1800sGPU/3600sCPU walls and no custom read/step limit. Main-only outputs are excluded from worker mounts. Launch proof, changed acceptance version and comparator counts are retained in artifacts/analysis/taskflow-harness-revalidation-20261126/quality-launch/.
+
+Next: codex-a3b-pilot audits incremental local outputs, meters paid main review/guidance, and fills freed owned slots with separately approved continuations while preserving initial outcomes.
+
+## Full-load harness failure found and stopped
+
+The first full eight-stream quality epoch exposed issues not covered by the short native fixtures. Concurrent stock title calls shared each case slot with primary work. GPU PFXC's title used2375 thinking tokens over380.99s; its primary then waited385s before body arrival and lost its downstream stream. CPU NARIQ's title used16 tokens over243.60s. Persisted OpenCode retries show `Timed out waiting for response headers` at300.024s, matching the installed provider's300000ms default. These are harness-affected attempts, not model-capability results.
+
+Main stopped captured controller3220534 withSIGINT and blocked queued rows, preserving all eight started attempts and six unstarted rows. The stop also exposed API cancellation error handling (`KeyError: data`), which masked final exports; raw databases are retained for model-free recovery. Source census found no candidate edits yet. Both owned servers3220587/3220840 were terminated after the grace period (rc-9), death verified and KFD empty; no unrelated process was killed. Sixty forwarded request receipts retain the consumed work and incomplete counters.
+
+The repair keeps titles and useful tools: use an explicitly configured small-model alias on the same A3B with nonthinking metadata and a small role-specific cap; disable the provider's shorter header/chunk timeouts under the already-enforced absolute unit wall; batch/reduce API polling; fix supported cancellation and always preserve exports/error envelopes. New versioned controls and a fresh sealed epoch are required before drawing quality conclusions. Main-only completed outputs remain valid and will be reused.
+
+Next: codex-a3b-pilot validates the role-budget/timeout/cancellation repair, recovers stopped-session evidence without inference, and resumes the matched grid on a new frozen harness.
+
+## Role-aware timeout/cancellation repair and new epoch
+
+Committed the reusable OpenCode-derived harness at `b5baa0a73`. It supports fresh and resumed candidate dispatch, the useful stock tools, hashed inputs, separate title budgets, absolute task deadlines and cancellation with retained exports. All 246 Taskflow tests pass. The actual contained OpenCode control preserves reasoning and draft files through resume. A delayed-header negative control reproduces the timeout; the repaired configuration waits successfully, and cancellation returns `interrupted:true` while retaining the export.
+
+Title calls use the explicit `q35-a3b-title` small-model alias, with thinking off and a 64-token cap. Primary requests retain 32768 tokens. The provider header timeout is disabled; its numeric chunk timeout is bound to the approved task wall. Forms and activity polling share one API execution per second per case.
+
+Recovered all eight stopped original sessions without inference or changes to their original bytes. Each last assistant record is aborted with `Step interrupted`; none produced a candidate. W66 contains a correct partial diagnosis, but no patch. The recovery report and 53 artifact hashes are retained under `artifacts/analysis/taskflow-harness-revalidation-20261126/initial-01-recovery/`.
+
+Main independently verified 3031 inputs in quality-v3 seal `7552d3ef1a76eb4c2164f4a5010370bcdc424ccd8b898f1621e892fb7e51ef60`. Its Python module bytes exactly match the committed harness. Repaired epoch exec 93923, controller PID 4142230, owns C22 CPU PID 4142995 and GPU PID 4144485, both with four slots and the authorized host overlap. All eight title calls completed with 9–16 tokens; the initial snapshot shows primary thinking and output budgets preserved, with no new transport failure. The four completed main-only runs are reused.
+
+Next: codex-a3b-pilot checks completed outputs and matched thinking pairs, meters main review and guidance, and adds approved continuations where needed to answer the capability and effort questions.

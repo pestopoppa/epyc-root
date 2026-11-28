@@ -14,6 +14,10 @@ Taskflow defaults live on root main at `450711f75`. Stock OpenCode 2.2.5 runs wi
 
 Orchestrator main at `fdc58a45` carries the serving defaults and the opt-in serving-phase observer. Research main at `53e779da0` carries the active recipe defaults. The serving owner verifies live kernel and template identity and controls reloads. The benchmark and canary sources remain hash-bound to their original configurations.
 
+## GitHub evidence custody
+
+The integration merge `6f4027439` brings both historical canary tips (`6552e85cb` and `06b010e13`) into the same history as normal dispatch. The original reports, manifests and evidence retain their published paths. The historical OpenCode driver and its original 26 offline regression tests are available together in the [campaign archive](../../artifacts/analysis/taskflow-opencode-canary-20261127/). The current dispatch implementation remains at its normal entry point.
+
 ## Remaining ownership
 
 The operator prioritizes paid input/output savings and minimal disclosure at accepted quality, with reasonable local deadlines. Existing main-only baselines cover the original tasks. The study has yet to establish net paid-token savings or preservation's effect on accepted repair quality. UFH-01 owns the optional paid diagnostic packet and disclosure accounting. RTG-09 owns shadow routing by task and guidance. RTG-02 owns the two-fresh-task driving pilot after those inputs are ready, subject to its existing autonomous-loop hold. Vidya's existing Taskflow receipt-wiring task retains the distinction between scripted harness checks and native model evidence. [Harness handoff](../../handoffs/active/harness-program.md#track-local-model-canary-followthrough) · [Routing handoff](../../handoffs/active/routing-program.md#track-local-model-canary-followthrough) · [Autopilot handoff](../../handoffs/active/autopilot-program.md#track-local-model-canary-followthrough)

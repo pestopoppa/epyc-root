@@ -1,6 +1,6 @@
 {
   "by_type": {
-    "docs": 603,
+    "docs": 607,
     "handoff-active": 31,
     "handoff-blocked": 1,
     "handoff-completed": 382,
@@ -11,28 +11,26 @@
   "last_compile": "2026-11-23T10:09:00Z",
   "last_touch": {
     "advanced": {
-      "added": 7,
-      "changed": 2,
+      "added": 4,
+      "changed": 3,
       "removed": 0
     },
-    "at": "2026-11-28T19:52:01Z",
+    "at": "2026-11-28T19:57:51Z",
     "scope_paths": [
-      "docs/design/taskflow-dispatcher.md",
+      "docs/design/27b-q38fn-full-tools-repeat-20261127.md",
+      "docs/design/taskflow-a3b-revalidation-plan-20261126.md",
       "docs/design/taskflow-real-dispatch-pilot-20261126.md",
       "docs/design/taskflow-stage1-canary-findings.md",
-      "docs/reports/autopilot-w66-cpu-quality-q012.md",
-      "docs/reports/autopilot-w66-recovery-replay.md",
-      "progress/2026-11/2026-11-26-handoff-codex-a3b-finish.md",
-      "progress/2026-11/2026-11-26-handoff-codex-a3b-pilot.md",
-      "progress/2026-11/2026-11-28-codex-a3b-pilot.md",
-      "progress/2026-11/2026-11-28.md"
+      "docs/reports/27b-q38fn-full-tools-repeat-20261127.md",
+      "docs/reports/a3b-full-tools-canary-20261127.md",
+      "progress/2026-11/2026-11-28-codex-a3b-pilot.md"
     ],
     "scope_types": []
   },
   "mode": "touch:scoped",
-  "scan_time": "2026-11-28T19:52:01Z",
+  "scan_time": "2026-11-28T19:57:51Z",
   "schema_version": 1,
-  "source_set_hash": "6a815d6d9da5f864cd9a4e8ce1c649acf64cff662ecbc6c5fed773ea6d0d1f1d",
+  "source_set_hash": "5a3e504cd89d10eb96b2bf9c20f515546670288a81819e9cb25e574fbadae373",
   "sources": [
     {
       "content_hash": "759a5b77353ec899937277e53f857f60e1b9d687be3fc40a9b107cc9af003233",
@@ -20275,10 +20273,10 @@
       "type": "progress"
     },
     {
-      "content_hash": "569f361734db1425c6942373e814c3acf7c3b6278c43918b5aa710d126cff809",
-      "modified": "2026-11-28T19:48:57Z",
+      "content_hash": "c7f38c0af7dc4784d632f616788e39f88eaaf1683f5cda3d234cc87ddf02f3fe",
+      "modified": "2026-11-28T19:57:06Z",
       "path": "progress/2026-11/2026-11-28-codex-a3b-pilot.md",
-      "size": 4676,
+      "size": 5179,
       "title": "Local model dispatch canary and pre-reboot closeout",
       "type": "progress"
     },
@@ -20456,6 +20454,14 @@
       "path": "docs/coordination/session-bus-task-flow-STATUS.md",
       "size": 5249,
       "title": "Status note \u2014 `session-bus-task-flow.html` was design-ahead-of-runtime",
+      "type": "docs"
+    },
+    {
+      "content_hash": "3f4dcd06026db2dbe2bb886abf852fe9521448e0227ede9a7c379456d971eb3d",
+      "modified": "2026-11-28T19:56:25Z",
+      "path": "docs/design/27b-q38fn-full-tools-repeat-20261127.md",
+      "size": 4251,
+      "title": "27B GPU and Q38FN CPU: full-tools task repeat",
       "type": "docs"
     },
     {
@@ -21659,6 +21665,14 @@
       "type": "docs"
     },
     {
+      "content_hash": "7eaca31c964bb3e0f9080f038340023cfd05c43d0aaa9cd952ec08369cb2ae83",
+      "modified": "2026-11-28T19:56:25Z",
+      "path": "docs/design/taskflow-a3b-revalidation-plan-20261126.md",
+      "size": 10923,
+      "title": "A3B harness revalidation and exploratory task comparison",
+      "type": "docs"
+    },
+    {
       "content_hash": "e6c6dbfefed2ca8d41f161dbf08da66b1967e43c220086dd6e005672bdde656c",
       "modified": "2026-11-28T16:16:40Z",
       "path": "docs/design/taskflow-dispatcher.md",
@@ -21675,18 +21689,18 @@
       "type": "docs"
     },
     {
-      "content_hash": "6f6c376c8869606e509d2c46804a4920c0325e65b9ebf4977e6b2070a600425d",
-      "modified": "2026-11-28T16:01:29Z",
+      "content_hash": "281153ba7f046ce5c094416efbdd6647e2336b623d700c0162e60807dc851213",
+      "modified": "2026-11-28T19:56:25Z",
       "path": "docs/design/taskflow-real-dispatch-pilot-20261126.md",
-      "size": 8479,
+      "size": 11236,
       "title": "A3B real-task dispatch pilot \u2014 2026-11-26",
       "type": "docs"
     },
     {
-      "content_hash": "7a12c08f2aee96ca9040988b50015125cb65d9fcc47e26701b7573634ba44767",
-      "modified": "2026-11-28T16:01:29Z",
+      "content_hash": "1685f30ba37c5e1c7cc684a74936f7a431222b7dd0c03405f1e1fba7132ab77b",
+      "modified": "2026-11-28T19:56:25Z",
       "path": "docs/design/taskflow-stage1-canary-findings.md",
-      "size": 43137,
+      "size": 43678,
       "title": "Taskflow Stage 1 canary \u2014 findings through 2026-11-26",
       "type": "docs"
     },
@@ -23416,6 +23430,22 @@
       "path": "docs/reference/vidya-live-captures-20261104.md",
       "size": 8619,
       "title": "Vidya live capture results, 2026-11-04",
+      "type": "docs"
+    },
+    {
+      "content_hash": "229929bd75025f2d0fcd6f7d351676edc81fbbfed517b69c6af1e7c790a7f9d3",
+      "modified": "2026-11-28T19:56:25Z",
+      "path": "docs/reports/27b-q38fn-full-tools-repeat-20261127.md",
+      "size": 16261,
+      "title": "27B GPU and Q38FN CPU full-tools repeat, November 27",
+      "type": "docs"
+    },
+    {
+      "content_hash": "496fbff7bd675d9a318e5749f14569ec55f3901e2fdc97a3eb96dd71d43e7d42",
+      "modified": "2026-11-28T19:56:25Z",
+      "path": "docs/reports/a3b-full-tools-canary-20261127.md",
+      "size": 15868,
+      "title": "A3B full-tools canary and exploratory task comparison",
       "type": "docs"
     },
     {
@@ -25259,7 +25289,7 @@
       "type": "docs"
     }
   ],
-  "total_new": 3153,
+  "total_new": 3157,
   "writer_evidence_policy": {
     "applies_to": "generated-wiki-article-writes",
     "minimum_confidence": "verified",
