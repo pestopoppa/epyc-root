@@ -5345,7 +5345,7 @@ PARKED 2026-11-22: tree verify on MI210 loses at every tested config (T12 0.92�
       · gate: none        · inputs: `research/deep-dives/intake-nov27-kernel-systems/stage3-plan.md` `research/deep-dives/intake-nov27-kernel-systems/intake-3010.md`
 
 MI210 census complete. Dense 27B emitted no F32 weight matmul across 74 and 82 verify forwards in two request windows. A3B C21 already reused weights on its narrow F32 MMVF route. The wide frozen-v10 router hotspot has a served-tested chunked comparator. [Census and replay](../../research/deep-dives/mi210-matmul-census-20261127/README.md) The cross-device brief retains its EPYC blocked-GEMV versus NUMA-local GEMM comparison. [belief: cc]
-- [x] **GDN-VEC4-ROUTE-AUDIT** [non-inference] Join retained DF2 verify and decode dispatches to the C22 GDN code objects and bound the time in eligible scalar loads before considering a remap. ✅ 2026-11-28 [belief: cc]
+- [x] **GDN-VEC4-ROUTE-AUDIT** [non-inference] Join retained DF2 verify and decode dispatches to the C22 GDN code objects and bound the time in eligible scalar loads before considering a remap. ✅ 2026-11-28 [belief: cc] Executed DF2/MTP GDN paths already vectorize. Zero targeted scalar fallback dispatches. Remap changes FP32 order. Retain C22. 41096abdb
       · done when: GDN-VEC4-ROUTE-AUDIT.json contains the pinned incumbent, inputs, per-item outcomes, missing cases and disposition under the acceptance conditions above.
       · gate: none
       · inputs: research/deep-dives/intake-nov28-gdn-serving/intake-3033.md
