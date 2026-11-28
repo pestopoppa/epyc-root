@@ -1,0 +1,58 @@
+{
+ "at": "2026-11-28T16:17:42Z",
+ "dryrun_log": "/mnt/raid0/llm/tmp/compute-flags/dryrun/codexni-mmid-n10-ops-gpu-20261128/launcher.out",
+ "elapsed_s": 33,
+ "ended": "rc=3 time=2026-11-28T16:17:42Z reason=job-rc-3:exited",
+ "engine_sha256": "b1d8feafc1fe3ea374a555c02342e069991efa8a2b8b82a144303b92eea8c922",
+ "first_progress": "smoke_predicate exited 0",
+ "first_progress_s": 300,
+ "first_unit_at": "2026-11-28T16:17:42Z",
+ "fix_task": "fix dry-run failure of codexni-mmid-n10-ops-gpu-20261128: first unit written but the job ended rc=3 time=2026-11-28T16:17:42Z reason=job-rc-3:exited [dry run held ONE quarter, WS58_REGIONS=88-95,184-191; a launcher whose own taskset/claim hard-codes a wider cpu list must honour WS58_REGIONS under FILLER_DRYRUN] (see compute-flags/dryrun/codexni-mmid-n10-ops-gpu-20261128/launcher.out; the keeper retries as soon as the launcher file changes)",
+ "id": "codexni-mmid-n10-ops-gpu-20261128",
+ "job_sha256": "54799f0ff1a580078309d0791d3a554314a1283ad0a08ccad541836ee624ca93",
+ "keeper_stop": false,
+ "launcher_out_tail": [
+  "",
+  "==== dry run 2026-11-28T16:17:09Z regions=mi210_0,88-95,184-191 launcher_sha=cfe39341526d0739e042b8a95c752e5ac1ef3bd6fff96f4e60c77fddb5ec6a32 units_before=0",
+  "2026-11-28T16:17:09Z [codexni-mmid-n10-ops-gpu-20261128] launcher up pid=117037 class=gpu poll=5s grants=/mnt/raid0/llm/tmp/compute-flags/dryrun/codexni-mmid-n10-ops-gpu-20261128/grants stop=/mnt/raid0/llm/tmp/compute-flags/dryrun/codexni-mmid-n10-ops-gpu-20261128/stop minwin=250s ports=none dryrun=1",
+  "2026-11-28T16:17:09Z [codexni-mmid-n10-ops-gpu-20261128] START regions=mi210_0,88-95,184-191 cpus=88-95,184-191 threads=16 gpu=1 end=2026-11-28T16:36Z",
+  "[region-lock] dry run: no lock taken (cpus=88-95,184-191)",
+  "2026-11-28T16:17:09Z mi210_0 flock held",
+  "==== engine START at +5s; first-progress timer (300 s) starts now",
+  "SMOKE FAIL rc=3: process/residency proof did not clear: None, {'vram_samples_above_64mib': 2, 'vram_before_b': 666447872, 'vram_max_b': 1035714560, 'vram_delta_b': 369266688, 'samples': 59, 'busy_max_pct': 96, 'kfd_pids_seen_all': [99317, 117164], 'kfd_pids_ours': {'117164': 651059200}, 'kfd_foreign': [99317], 'kfd_foreign_all': {'99317': {'vram_b': 527376384, 'comm': 'llama-perplexit'}}, 'maps': {'117164': {'exe': '/mnt/raid0/llm/kernels/builds/gpu-20261128-21dee95ae-c22-n10/bin/test-backend-ops', 'libs': ['/mnt/raid0/llm/kernels/builds/gpu-20261128-21dee95ae-c22-n10/bin/libggml-base.so.0.16.0', '/mnt/raid0/llm/kernels/builds/gpu-20261128-21dee95ae-c22-n10/bin/libggml-cpu.so.0.16.0', '/mnt/raid0/llm/kernels/builds/gpu-20261128-21dee95ae-c22-n10/bin/libggml-hip.so.0.16.0', '/mnt/raid0/llm/kernels/builds/gpu-20261128-21dee95ae-c22-n10/bin/libggml.so.0.16.0', '/opt/rocm/lib/libamdhip64.so.6.2.60200', '/opt/rocm/lib/libhsa-runtime64.so.1.14.60200']}}, 'container_id': None} (/mnt/raid0/llm/tmp/codexni-mmid-n10-ops-gpu-20261128/out/TERMINAL-smoke.json)",
+  "job rc=3",
+  "2026-11-28T16:17:42Z [codexni-mmid-n10-ops-gpu-20261128] ended rc=3 reason=job-rc-3:exited (grant deleted)",
+  "2026-11-28T16:17:42Z [codexni-mmid-n10-ops-gpu-20261128] one window done; exiting (no --repeat)",
+  "==== first progress at 2026-11-28T16:17:42Z (+33s): smoke_predicate exited 0",
+  "==== dry run FAIL: first unit written but the job ended rc=3 time=2026-11-28T16:17:42Z reason=job-rc-3:exited [dry run held ONE quarter, WS58_REGIONS=88-95,184-191; a launcher whose own taskset/claim hard-codes a wider cpu list must honour WS58_REGIONS under FILLER_DRYRUN] (2026-11-28T16:17:42Z)"
+ ],
+ "launcher_sha256": "cfe39341526d0739e042b8a95c752e5ac1ef3bd6fff96f4e60c77fddb5ec6a32",
+ "measured_busy_fraction": 0.473,
+ "measured_claimed_cpus": 8,
+ "measured_threads": 3.785,
+ "owner_stop": false,
+ "progress_rule": "smoke_predicate",
+ "reason": "first unit written but the job ended rc=3 time=2026-11-28T16:17:42Z reason=job-rc-3:exited [dry run held ONE quarter, WS58_REGIONS=88-95,184-191; a launcher whose own taskset/claim hard-codes a wider cpu list must honour WS58_REGIONS under FILLER_DRYRUN]",
+ "regions": "mi210_0,88-95,184-191",
+ "residency_evidence": {
+  "kfd_pids": [
+   117164
+  ]
+ },
+ "result_format": "json",
+ "result_path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-ops-gpu-20261128/out/RESULT.json",
+ "row_sha256": "e308bc2040ec50a92fdabefdf0e408cf988ebfa623beb96c4f893309fc6887c2",
+ "rowflow_sha256": "731da635e4ae23574fdfae41a677945b16f8cf896e6f0ad7613d64a72060f424",
+ "smoke_measure": null,
+ "smoke_measure_sha256": null,
+ "smoke_terminal": {
+  "ok": false,
+  "rc": 3,
+  "reason": "process/residency proof did not clear: None, {'vram_samples_above_64mib': 2, 'vram_before_b': 666447872, 'vram_max_b': 1035714560, 'vram_delta_b': 369266688, 'samples': 59, 'busy_max_pct': 96, 'kfd_pids_seen_all': [99317, 117164], 'kfd_pids_ours': {'117164': 651059200}, 'kfd_foreign': [99317], 'kfd_foreign_all': {'99317': {'vram_b': 527376384, 'comm': 'llama-perplexit'}}, 'maps': {'117164': {'exe': '/mnt/raid0/llm/kernels/builds/gpu-20261128-21dee95ae-c22-n10/bin/test-backend-ops', 'libs': ['/mnt/raid0/llm/kernels/builds/gpu-20261128-21dee95ae-c22-n10/bin/libggml-base.so.0.16.0', '/mnt/raid0/llm/kernels/builds/gpu-20261128-21dee95ae-c22-n10/bin/libggml-cpu.so.0.16.0', '/mnt/raid0/llm/kernels/builds/gpu-20261128-21dee95ae-c22-n10/bin/libggml-hip.so.0.16.0', '/mnt/raid0/llm/kernels/builds/gpu-20261128-21dee95ae-c22-n10/bin/libggml.so.0.16.0', '/opt/rocm/lib/libamdhip64.so.6.2.60200', '/opt/rocm/lib/libhsa-runtime64.so.1.14.60200']}}, 'container_id': None}",
+  "utc": "2026-11-28T16:17:39Z",
+  "verdict": "FAIL"
+ },
+ "units": 0,
+ "vram_used_max_bytes": null,
+ "warning": null
+}

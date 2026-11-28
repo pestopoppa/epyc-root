@@ -1,0 +1,10 @@
+{
+  "first_wrapper": "exact",
+  "first_child_inherited_fd": 19,
+  "second_wrapper": "operators",
+  "contender_rc": 75,
+  "contender_payload_entered": false,
+  "after_first_exit_rc": 0,
+  "after_first_exit_payload_entered": true,
+  "gpu_model_starts": 0
+}

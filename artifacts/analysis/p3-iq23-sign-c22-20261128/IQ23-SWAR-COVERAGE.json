@@ -1,0 +1,2613 @@
+{
+  "schema": "epyc.iq23-swar-coverage.v1",
+  "task": "IQ23-SWAR-COVERAGE",
+  "date": "2026-11-28",
+  "status": "PROPOSED",
+  "disposition": "ARITHMETIC_PASS_NO_SERVING_PORT_NOMINATION",
+  "applies_to": "Sign application to positive standard IQ2/IQ3 grid bytes on audited C22 HIP MMVQ and MMQ paths.",
+  "source_pins": {
+    "c22": {
+      "champion_commit": "b1e1864cb6e9f8a012b0be422e6c72ab477ded62",
+      "store_commit": "ce6fcbbde1ee58f165283fbfe74910f47bb2efba",
+      "git_tree": "260f90a4b83e1d113761b2302caeec32fb501333",
+      "sources": {
+        "ggml/src/ggml-common.h": {
+          "git_blob": "75aaf934d2c39236df50a32cb14b0ca0f66adc4a",
+          "sha256": "3e7a03c2deb30a27c04aaad631ccd38a7c0403b923fdda3dc34356673f1a7a5f"
+        },
+        "ggml/src/ggml-cuda/vendors/hip.h": {
+          "git_blob": "21762d011a15fc5aa5c2ab38d6b0b7cfb0265abe",
+          "sha256": "be138df594f9a10417a0783d8fca8a0449e453914fa1f36faf80cad0731ed841"
+        },
+        "ggml/src/ggml-cuda/vecdotq.cuh": {
+          "git_blob": "82e60b8127f8862689c35ebd244fa5233d0866b6",
+          "sha256": "2ebb110e60890fd78bb636aaa3c3dcf4437a4e41642324bd175795910ebbc7e6"
+        },
+        "ggml/src/ggml-cuda/mmq-load-tiles.cuh": {
+          "git_blob": "efe24656bbc3f5be731dbff5bc0a0e34965119ce",
+          "sha256": "caed806ad03268fe10b9accdbad88d1464ff5951c64cf6ed4605bf107eaf4c74"
+        },
+        "ggml/src/ggml-cuda/mmvq.cu": {
+          "git_blob": "c2c7ddf0dcfee0bf9ae67ae66872c11ed481e6f9",
+          "sha256": "e409ac0f3e47908b71d27a9b702b8db7d1021a879252f13fe287e8b456faceb4"
+        },
+        "ggml/src/ggml-cuda/mmq.cuh": {
+          "git_blob": "c6ab1ccdd1b006f174246fe504766136a282f344",
+          "sha256": "1ee818f31d6f37f7921e2877ec41ce5545774abd5a96f80e677ae20716585dd9"
+        },
+        "ggml/include/ggml.h": {
+          "git_blob": "be8a433f9ce76d9b07b9c8b9163063b78c9b9a38",
+          "sha256": "2867060beb26f4850859f9ff4723d920797f693424940b623b2314c9a313c37c"
+        },
+        "ggml/src/ggml-cpu/iqk/iqk_gemm_iquants.cpp": {
+          "git_blob": "e984009a21ce5af525f1c8ac5c7b26ea60ae74ed",
+          "sha256": "94e9e48bdc744e22bd0bc563c8a7ab9c960d6975c771d9a9f20454851c10a693"
+        }
+      }
+    },
+    "upstream": {
+      "pr": "https://github.com/ggml-org/llama.cpp/pull/33207",
+      "commit": "a3d75cb79f56a4325be4758cfc179031a6c164b6",
+      "source_sha256": {
+        "ggml/src/ggml-cuda/vendors/hip.h": "a003255d789f6b68fd9971c750ecfe19bf7a074b3f519176e8b4c6b68e18bc4a",
+        "ggml/src/ggml-cuda/vecdotq.cuh": "44aefc3b15e3b3457ecc231df1a35b38beff9857d35d95c647de03328c495143",
+        "ggml/src/ggml-cuda/mmq-load-tiles.cuh": "4a480b0082cd296dbdbc129c709d7140d0337fb11a03c5f0e33374b077a7f254"
+      }
+    }
+  },
+  "proof": {
+    "test": "compiled pinned helpers compared against a separate scalar signed-lane oracle on CPU",
+    "observed_affinity": [
+      24,
+      25,
+      26,
+      27
+    ],
+    "nice": 19,
+    "c22_codebooks_and_parity_table": {
+      "ksigns_iq2xs": {
+        "elements": 128,
+        "element_bits": 8,
+        "packed_little_endian_sha256": "a76742a603f8beca5212ecce0f1f02f11a4887fd2f7c8b15aca0ea3eb3380c31"
+      },
+      "iq2xxs_grid": {
+        "elements": 256,
+        "element_bits": 64,
+        "packed_little_endian_sha256": "05826b5d3e472a3a78f196be62ac78acf81df0f909626e12ab9fa2a5d490dd54"
+      },
+      "iq2xs_grid": {
+        "elements": 512,
+        "element_bits": 64,
+        "packed_little_endian_sha256": "06e47aaca60b4dc1d9b5a3f34540437058a6b142b4d7a59d5ded769b4d1bf1de"
+      },
+      "iq2s_grid": {
+        "elements": 1024,
+        "element_bits": 64,
+        "packed_little_endian_sha256": "e1aa1473412b0552c2174c30ef22ab4073f6a181b85a17056e8249bd2932fd88"
+      },
+      "iq3xxs_grid": {
+        "elements": 256,
+        "element_bits": 32,
+        "packed_little_endian_sha256": "46e35f5a997efdee6c99ce57854c8a0d4f0ff8ca57e5e8a60c0793ea580acf5d"
+      },
+      "iq3s_grid": {
+        "elements": 512,
+        "element_bits": 32,
+        "packed_little_endian_sha256": "bd1af4945a1717c65610b0284e4628b9a1ba3b306fae3a06f6e5f597356e349f"
+      }
+    },
+    "per_type": {
+      "IQ2_XXS": {
+        "codes_per_grid": 256,
+        "canonical_sign_encodings": 128,
+        "caller_uint8_values": 256,
+        "canonical_sign_grid_pair_vectors": 32768,
+        "caller_sign_grid_pair_vectors": 65536,
+        "minimum_codebook_byte": 8,
+        "maximum_codebook_byte": 43,
+        "zero_codebook_lanes": 0,
+        "minus_128_codebook_lanes": 0
+      },
+      "IQ2_XS": {
+        "codes_per_grid": 512,
+        "canonical_sign_encodings": 128,
+        "caller_uint8_values": 128,
+        "canonical_sign_grid_pair_vectors": 65536,
+        "caller_sign_grid_pair_vectors": 65536,
+        "minimum_codebook_byte": 8,
+        "maximum_codebook_byte": 43,
+        "zero_codebook_lanes": 0,
+        "minus_128_codebook_lanes": 0
+      },
+      "IQ2_S": {
+        "codes_per_grid": 1024,
+        "canonical_sign_encodings": 256,
+        "caller_uint8_values": 256,
+        "canonical_sign_grid_pair_vectors": 262144,
+        "caller_sign_grid_pair_vectors": 262144,
+        "minimum_codebook_byte": 8,
+        "maximum_codebook_byte": 43,
+        "zero_codebook_lanes": 0,
+        "minus_128_codebook_lanes": 0
+      },
+      "IQ3_XXS": {
+        "codes_per_grid": 256,
+        "canonical_sign_encodings": 128,
+        "caller_uint8_values": 256,
+        "canonical_sign_grid_pair_vectors": 8388608,
+        "caller_sign_grid_pair_vectors": 16777216,
+        "minimum_codebook_byte": 4,
+        "maximum_codebook_byte": 62,
+        "zero_codebook_lanes": 0,
+        "minus_128_codebook_lanes": 0
+      },
+      "IQ3_S": {
+        "codes_per_grid": 512,
+        "canonical_sign_encodings": 256,
+        "caller_uint8_values": 256,
+        "canonical_sign_grid_pair_vectors": 67108864,
+        "caller_sign_grid_pair_vectors": 67108864,
+        "minimum_codebook_byte": 1,
+        "maximum_codebook_byte": 15,
+        "zero_codebook_lanes": 0,
+        "minus_128_codebook_lanes": 0
+      }
+    },
+    "canonical_sign_grid_pair_vectors": 75857920,
+    "caller_sign_grid_pair_vectors": 84279296,
+    "caller_input_overlap_vectors_beyond_canonical": 8421376,
+    "two_word_assertions": 168558592,
+    "independent_adjacent_positive_byte_stress_cases": 1548384,
+    "parity_unpack_all_uint8_cases": 256,
+    "parity_mismatches": 0,
+    "in_domain_mismatches": [],
+    "exclusions": {
+      "negative_controls": {
+        "zero_cases": 512,
+        "zero_mismatches": 192,
+        "minus_128_cases": 512,
+        "minus_128_mismatches": 256
+      },
+      "example_counterexamples": {
+        "zero": {
+          "input_byte": 0,
+          "lane": 0,
+          "fill_bitmap": 0,
+          "sign_nibble": 1,
+          "input_word": "01010100",
+          "c22": "01010100",
+          "swar": "01010200",
+          "oracle": "01010100"
+        },
+        "minus_128": {
+          "input_byte": 128,
+          "lane": 0,
+          "fill_bitmap": 0,
+          "sign_nibble": 1,
+          "input_word": "01010180",
+          "c22": "0101017f",
+          "swar": "01010180",
+          "oracle": "0101017f"
+        }
+      },
+      "IQ1_S_and_IQ1_M": "Different IQ1 grid/delta arithmetic.",
+      "IQ4_NL_and_IQ4_XS": "Signed 16-entry weight codebook with no IQ2/IQ3 sign stream.",
+      "other_formats": "No selected sign helper call site."
+    },
+    "oracle_raw_sha256": "614e0365cbd0f29bd2eeb4e116f5663ecfd162e902d0f0086efbd363eec5694a",
+    "ubsan_replay_matches_output_bytes": true,
+    "oracle_binary_sha256_at_collection": "9e3e605793924c73baf6b36f9c58cba88475ce47649d98ecf320505e711fb4a2"
+  },
+  "route_scope": {
+    "mmvq": "C22 mmvq.cu:432-455,1215,1677 resolves typed vecdotq functions.",
+    "mmq": "C22 mmq.cuh:574-598,732-756 selects typed tile loaders in mmq-load-tiles.cuh:1022-1352.",
+    "parity": "IQ2_XXS, IQ2_XS, IQ3_XXS already use popcount and byte broadcast in C22 vecdotq.cuh:97-103.",
+    "explicit_signs": "IQ2_S and IQ3_S carry eight independent sign bits.",
+    "outside_scope": "Stream-K fixup reduces partials. CPU and non-IQ2/IQ3 GPU paths are outside this helper.",
+    "q38fn_cpu": "C22 IQK x86 single-row and reuse code use AVX-512 masked byte subtract on Q8 activations and unsigned-grid VNNI. The upstream HIP transformation applies to the weight grid and has no drop-in CPU call site."
+  },
+  "model_inventory": {
+    "tensor_directory_sha256": "e5a17ce72b2052ed34bb8d4b833017868e2a3d90646d53068165b19b4fe82b53",
+    "models": {
+      "27B MI210 target": {
+        "headers": [
+          {
+            "file": "/mnt/raid0/llm/models/Qwen3.8-27B-Q8_0.gguf",
+            "size_bytes": 29047086048,
+            "gguf_version": 3,
+            "metadata_and_tensor_directory_prefix_bytes": 10996700,
+            "prefix_sha256": "7399939cca25f6ae3bc0d246084efe79ca90f3e5d08338a9053aa8c422260a24",
+            "stored_full_file_sha256_sidecar": null,
+            "num_metadata_keys": 51,
+            "num_tensors": 866
+          }
+        ],
+        "type_counts": {
+          "F32": 360,
+          "Q8_0": 506
+        },
+        "iq2_iq3_storage_type_counts": {
+          "IQ2_S": 0,
+          "IQ2_XS": 0,
+          "IQ2_XXS": 0,
+          "IQ3_S": 0,
+          "IQ3_XXS": 0
+        }
+      },
+      "27B MI210 DFlash2 drafter": {
+        "headers": [
+          {
+            "file": "/mnt/raid0/llm/models/Qwen3.8-27B-DFlash2-Q8_0.gguf",
+            "size_bytes": 2056414752,
+            "gguf_version": 3,
+            "metadata_and_tensor_directory_prefix_bytes": 10949140,
+            "prefix_sha256": "6928722179315c49eb24828e62d168cf1d8057cfc982443c560dc4da1383fe0b",
+            "stored_full_file_sha256_sidecar": null,
+            "num_metadata_keys": 47,
+            "num_tensors": 81
+          }
+        ],
+        "type_counts": {
+          "F32": 32,
+          "Q8_0": 49
+        },
+        "iq2_iq3_storage_type_counts": {
+          "IQ2_S": 0,
+          "IQ2_XS": 0,
+          "IQ2_XXS": 0,
+          "IQ3_S": 0,
+          "IQ3_XXS": 0
+        }
+      },
+      "A3B Q8_0 target and self-MTP": {
+        "headers": [
+          {
+            "file": "/mnt/raid0/llm/models/Qwen3.6-35B-A3B-MTP-Q8_0.gguf",
+            "size_bytes": 37801097504,
+            "gguf_version": 3,
+            "metadata_and_tensor_directory_prefix_bytes": 10991364,
+            "prefix_sha256": "0c35942a06d024d97122945e3218a656f132dcf8be0ac6115c43915d44d0e864",
+            "stored_full_file_sha256_sidecar": null,
+            "num_metadata_keys": 55,
+            "num_tensors": 753
+          }
+        ],
+        "type_counts": {
+          "BF16": 2,
+          "F32": 308,
+          "Q8_0": 443
+        },
+        "iq2_iq3_storage_type_counts": {
+          "IQ2_S": 0,
+          "IQ2_XS": 0,
+          "IQ2_XXS": 0,
+          "IQ3_S": 0,
+          "IQ3_XXS": 0
+        }
+      },
+      "Q38FN CPU target": {
+        "headers": [
+          {
+            "file": "/mnt/raid0/llm/models/unsloth/Qwen3.8-Flash-Next-GGUF/UD-IQ4_XS/Qwen3.8-Flash-Next-UD-IQ4_XS-00001-of-00003.gguf",
+            "size_bytes": 10946624,
+            "gguf_version": 3,
+            "metadata_and_tensor_directory_prefix_bytes": 10946618,
+            "prefix_sha256": "9cd7aa82ad189b54ea3c97d1c89463b4473f9f6bd9472b8381c42236e5915de8",
+            "stored_full_file_sha256_sidecar": "5ce89370720f8bf90890f439361282104c1aa1482d4013bb9a50923e758e71a4",
+            "num_metadata_keys": 67,
+            "num_tensors": 0
+          },
+          {
+            "file": "/mnt/raid0/llm/models/unsloth/Qwen3.8-Flash-Next-GGUF/UD-IQ4_XS/Qwen3.8-Flash-Next-UD-IQ4_XS-00002-of-00003.gguf",
+            "size_bytes": 49835229856,
+            "gguf_version": 3,
+            "metadata_and_tensor_directory_prefix_bytes": 23584,
+            "prefix_sha256": "65aed4c0d6ffeda13b7188179f3c4d9764076012eedacf7cc5e4df52f46d7f70",
+            "stored_full_file_sha256_sidecar": "577a38a2392b40ca2193cea502e1d92f60b8cd370675d308e0ec21885d9daaa7",
+            "num_metadata_keys": 3,
+            "num_tensors": 373
+          },
+          {
+            "file": "/mnt/raid0/llm/models/unsloth/Qwen3.8-Flash-Next-GGUF/UD-IQ4_XS/Qwen3.8-Flash-Next-UD-IQ4_XS-00003-of-00003.gguf",
+            "size_bytes": 43836407744,
+            "gguf_version": 3,
+            "metadata_and_tensor_directory_prefix_bytes": 54317,
+            "prefix_sha256": "f23293bb029821907bf79414b2a88d698ce66e87b274602d120bbcb3fe08c4a9",
+            "stored_full_file_sha256_sidecar": "d4634e6d84f0ebb0940be15c90d3790bf6464e3dea3a1cddc567dc0e83ad8833",
+            "num_metadata_keys": 3,
+            "num_tensors": 851
+          }
+        ],
+        "type_counts": {
+          "BF16": 24,
+          "F32": 557,
+          "IQ3_S": 94,
+          "IQ4_NL": 44,
+          "IQ4_XS": 2,
+          "Q6_K": 1,
+          "Q8_0": 502
+        },
+        "iq2_iq3_storage_type_counts": {
+          "IQ2_S": 0,
+          "IQ2_XS": 0,
+          "IQ2_XXS": 0,
+          "IQ3_S": 94,
+          "IQ3_XXS": 0
+        }
+      },
+      "Q38FN CPU draft": {
+        "headers": [
+          {
+            "file": "/mnt/raid0/llm/models/unsloth/Qwen3.8-Flash-Next-GGUF/MTP/mtp-Qwen3.8-Flash-Next-shared-Q8_0.gguf",
+            "size_bytes": 2786568256,
+            "gguf_version": 3,
+            "metadata_and_tensor_directory_prefix_bytes": 10946608,
+            "prefix_sha256": "5e9f7cc77b478fdd57cbbd2d5678d7c3d55a43c6f1428f78bae1f219385ed5d3",
+            "stored_full_file_sha256_sidecar": null,
+            "num_metadata_keys": 52,
+            "num_tensors": 32
+          }
+        ],
+        "type_counts": {
+          "BF16": 2,
+          "F32": 11,
+          "Q8_0": 19
+        },
+        "iq2_iq3_storage_type_counts": {
+          "IQ2_S": 0,
+          "IQ2_XS": 0,
+          "IQ2_XXS": 0,
+          "IQ3_S": 0,
+          "IQ3_XXS": 0
+        }
+      },
+      "VL30B CPU text target": {
+        "headers": [
+          {
+            "file": "/mnt/raid0/llm/models/lmstudio-community/Qwen3-VL-30B-A3B-Instruct-GGUF/Qwen3-VL-30B-A3B-Instruct-Q4_K_M.gguf",
+            "size_bytes": 18556687200,
+            "gguf_version": 3,
+            "metadata_and_tensor_directory_prefix_bytes": 5970755,
+            "prefix_sha256": "4ed5da907eee3bca2836f8572d6fdb77afc09b63402a92fd46edb67f642fda1e",
+            "stored_full_file_sha256_sidecar": null,
+            "num_metadata_keys": 33,
+            "num_tensors": 579
+          }
+        ],
+        "type_counts": {
+          "F32": 241,
+          "Q4_K": 289,
+          "Q6_K": 49
+        },
+        "iq2_iq3_storage_type_counts": {
+          "IQ2_S": 0,
+          "IQ2_XS": 0,
+          "IQ2_XXS": 0,
+          "IQ3_S": 0,
+          "IQ3_XXS": 0
+        }
+      },
+      "VL30B projector sibling, no captured execution": {
+        "headers": [
+          {
+            "file": "/mnt/raid0/llm/models/lmstudio-community/Qwen3-VL-30B-A3B-Instruct-GGUF/mmproj-Qwen3-VL-30B-A3B-Instruct-F16.gguf",
+            "size_bytes": 1083499584,
+            "gguf_version": 3,
+            "metadata_and_tensor_directory_prefix_bytes": 20606,
+            "prefix_sha256": "35d5e8d5965ea330a656437047bd0346c542dfc986c176f009197b41ffeefc26",
+            "stored_full_file_sha256_sidecar": null,
+            "num_metadata_keys": 23,
+            "num_tensors": 352
+          }
+        ],
+        "type_counts": {
+          "F16": 118,
+          "F32": 234
+        },
+        "iq2_iq3_storage_type_counts": {
+          "IQ2_S": 0,
+          "IQ2_XS": 0,
+          "IQ2_XXS": 0,
+          "IQ3_S": 0,
+          "IQ3_XXS": 0
+        }
+      },
+      "Bolt historical alternate": {
+        "headers": [
+          {
+            "file": "/mnt/raid0/llm/models/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB.gguf",
+            "size_bytes": 22018326528,
+            "gguf_version": 3,
+            "metadata_and_tensor_directory_prefix_bytes": 7925243,
+            "prefix_sha256": "344cec135c730d66ea7a61bb65d06ad4463555635ceaf291b2315c0ccfb8b97e",
+            "stored_full_file_sha256_sidecar": null,
+            "num_metadata_keys": 51,
+            "num_tensors": 843
+          }
+        ],
+        "type_counts": {
+          "F32": 489,
+          "IQ2_XXS": 160,
+          "NVFP4": 80,
+          "Q8_0": 114
+        },
+        "iq2_iq3_storage_type_counts": {
+          "IQ2_S": 0,
+          "IQ2_XS": 0,
+          "IQ2_XXS": 160,
+          "IQ3_S": 0,
+          "IQ3_XXS": 0
+        }
+      }
+    }
+  },
+  "native_exposure": {
+    "exact_c22_mi210": {
+      "df2": {
+        "trace": "/mnt/raid0/llm/tmp/codex-ni-ak-pm16-20261030/p2-p5-c22-dispatch-20261128/out/native/df2/df2_kernel_trace.csv",
+        "trace_sha256": "7f912d22eabc9eea687eacade9375fc97f9af7b718a7d4bac58e394b4058322a",
+        "requests_file": "/mnt/raid0/llm/tmp/codex-ni-ak-pm16-20261030/p2-p5-c22-dispatch-20261128/out/native/df2/requests.json",
+        "requests_sha256": "5ebf60517251e6a18908f9134e7aecc9493ed7fc61ca9318b509d81edf9714bb",
+        "run_file": "/mnt/raid0/llm/tmp/codex-ni-ak-pm16-20261030/p2-p5-c22-dispatch-20261128/out/native/df2/run.json",
+        "run_sha256": "1892e22c5586013cda9b31a179e86075311a69a262a83b99efc6ff88d07000b0",
+        "server_log_sha256": "b810f7da756405d47cacf5d7c8078cd1d5f56b5a6b671516598ab20dda90e855",
+        "source": "ce6fcbbde1ee58f165283fbfe74910f47bb2efba",
+        "source_tree": "260f90a4b83e1d113761b2302caeec32fb501333",
+        "model_sha256_as_recorded": {
+          "/mnt/raid0/llm/models/Qwen3.8-27B-Q8_0.gguf": "a680f44a06920e5d689774823782006aa3acc8db95750323373b24139b67e348",
+          "/mnt/raid0/llm/models/Qwen3.8-27B-DFlash2-Q8_0.gguf": "7f1c9a31a6ed40044c69f6508b50fd63b87abd8e1fb7fe4290303df549153751"
+        },
+        "whole_trace": {
+          "observed_gpu_dispatch": {
+            "rows": 143685,
+            "duration_ns": 5096771127
+          },
+          "eligible_sign_decode": {
+            "rows": 0,
+            "duration_ns": 0
+          },
+          "other_or_unknown_iq23_symbol_dispatch_counts": {}
+        },
+        "windows": [
+          {
+            "id": "df2-discovery",
+            "request_body_sha256": "f317dd2388221c355c9c2b579979f6afc229cbbf8b0e0bd0cd8785162193ab42",
+            "timings": {
+              "cache_n": 0,
+              "draft_n": 53,
+              "draft_n_accepted": 39,
+              "draft_nodes": 53,
+              "draft_rounds": 8,
+              "predicted_ms": 420.927,
+              "predicted_n": 48,
+              "predicted_per_second": 114.03402490218018,
+              "predicted_per_token_ms": 8.7693125,
+              "prompt_ms": 3356.86,
+              "prompt_n": 1024,
+              "prompt_per_second": 305.0469784262674,
+              "prompt_per_token_ms": 3.27818359375,
+              "tree_rrs_alt": 0,
+              "tree_rrs_noq": 0,
+              "tree_rrs_rounds": 0
+            },
+            "crossing_rows_outside_strict_window": 0,
+            "residency_samples": 66,
+            "observed_gpu_dispatch": {
+              "rows": 29884,
+              "duration_ns": 1519231346
+            },
+            "eligible_sign_decode": {
+              "rows": 0,
+              "duration_ns": 0
+            },
+            "other_or_unknown_iq23_symbol_dispatch_counts": {},
+            "by_type_route": [],
+            "request_wall_ns": 3779008062,
+            "whole_eligible_kernel_sum_over_request_wall_percent": 0.0
+          },
+          {
+            "id": "df2-holdout",
+            "request_body_sha256": "bbe33be97e266b592baf5c3ce59116ea3820e0acb416ffbc9c34de913167da3d",
+            "timings": {
+              "cache_n": 0,
+              "draft_n": 60,
+              "draft_n_accepted": 37,
+              "draft_nodes": 60,
+              "draft_rounds": 10,
+              "predicted_ms": 451.595,
+              "predicted_n": 48,
+              "predicted_per_second": 106.28992792214262,
+              "predicted_per_token_ms": 9.408229166666667,
+              "prompt_ms": 3003.198,
+              "prompt_n": 1033,
+              "prompt_per_second": 343.9666648685834,
+              "prompt_per_token_ms": 2.9072584704743463,
+              "tree_rrs_alt": 0,
+              "tree_rrs_noq": 0,
+              "tree_rrs_rounds": 0
+            },
+            "crossing_rows_outside_strict_window": 0,
+            "residency_samples": 75,
+            "observed_gpu_dispatch": {
+              "rows": 37336,
+              "duration_ns": 1638758208
+            },
+            "eligible_sign_decode": {
+              "rows": 0,
+              "duration_ns": 0
+            },
+            "other_or_unknown_iq23_symbol_dispatch_counts": {},
+            "by_type_route": [],
+            "request_wall_ns": 4256353693,
+            "whole_eligible_kernel_sum_over_request_wall_percent": 0.0
+          },
+          {
+            "id": "df2-plain-override",
+            "request_body_sha256": "52c7afd2980250f1c1a3cf2030a3f1b8ad402ddcba79ccc45d733d1871c82eee",
+            "timings": {
+              "cache_n": 0,
+              "predicted_ms": 1008.603,
+              "predicted_n": 32,
+              "predicted_per_second": 31.72705217017994,
+              "predicted_per_token_ms": 31.51884375,
+              "prompt_ms": 2390.481,
+              "prompt_n": 517,
+              "prompt_per_second": 216.27446526452206,
+              "prompt_per_token_ms": 4.623754352030948
+            },
+            "crossing_rows_outside_strict_window": 0,
+            "residency_samples": 74,
+            "observed_gpu_dispatch": {
+              "rows": 67781,
+              "duration_ns": 1619165974
+            },
+            "eligible_sign_decode": {
+              "rows": 0,
+              "duration_ns": 0
+            },
+            "other_or_unknown_iq23_symbol_dispatch_counts": {},
+            "by_type_route": [],
+            "request_wall_ns": 4229634254,
+            "whole_eligible_kernel_sum_over_request_wall_percent": 0.0
+          }
+        ]
+      },
+      "mtp": {
+        "trace": "/mnt/raid0/llm/tmp/codex-ni-ak-pm16-20261030/p2-p5-c22-dispatch-20261128/out/native/mtp/mtp_kernel_trace.csv",
+        "trace_sha256": "396dafe5a87ea0047b20318ee6d604134f2235dbbe41894b8d316563f7ae623a",
+        "requests_file": "/mnt/raid0/llm/tmp/codex-ni-ak-pm16-20261030/p2-p5-c22-dispatch-20261128/out/native/mtp/requests.json",
+        "requests_sha256": "17fd2bb03233becd3f9353b8e395bf6929b5f5bae5c9bbe6f36166445435dee7",
+        "run_file": "/mnt/raid0/llm/tmp/codex-ni-ak-pm16-20261030/p2-p5-c22-dispatch-20261128/out/native/mtp/run.json",
+        "run_sha256": "caf86c44fa852dc464897a8829b119535ac972c4559cacf5b18e7b1ad5c86178",
+        "server_log_sha256": "5129c464815517922688f3fd0cfdf08739852cf695528262a968320018a38fd4",
+        "source": "ce6fcbbde1ee58f165283fbfe74910f47bb2efba",
+        "source_tree": "260f90a4b83e1d113761b2302caeec32fb501333",
+        "model_sha256_as_recorded": {
+          "/mnt/raid0/llm/models/Qwen3.6-35B-A3B-MTP-Q8_0.gguf": "c1283d8b80c3e38b2735ddbc9766d3b3126f44d6c484be419d4e101d09a76131"
+        },
+        "whole_trace": {
+          "observed_gpu_dispatch": {
+            "rows": 95154,
+            "duration_ns": 1402141340
+          },
+          "eligible_sign_decode": {
+            "rows": 0,
+            "duration_ns": 0
+          },
+          "other_or_unknown_iq23_symbol_dispatch_counts": {}
+        },
+        "windows": [
+          {
+            "id": "mtp-discovery",
+            "request_body_sha256": "e70511f38eb059f13a69551b60732d932b5586166396be38d76d3c20005905e1",
+            "timings": {
+              "cache_n": 0,
+              "draft_n": 36,
+              "draft_n_accepted": 29,
+              "draft_nodes": 36,
+              "draft_rounds": 18,
+              "predicted_ms": 389.753,
+              "predicted_n": 48,
+              "predicted_per_second": 123.15492119367907,
+              "predicted_per_token_ms": 8.119854166666666,
+              "prompt_ms": 1042.939,
+              "prompt_n": 1024,
+              "prompt_per_second": 981.8407404459896,
+              "prompt_per_token_ms": 1.0184951171875,
+              "tree_rrs_alt": 0,
+              "tree_rrs_noq": 0,
+              "tree_rrs_rounds": 0
+            },
+            "crossing_rows_outside_strict_window": 0,
+            "residency_samples": 26,
+            "observed_gpu_dispatch": {
+              "rows": 44228,
+              "duration_ns": 670364438
+            },
+            "eligible_sign_decode": {
+              "rows": 0,
+              "duration_ns": 0
+            },
+            "other_or_unknown_iq23_symbol_dispatch_counts": {},
+            "by_type_route": [],
+            "request_wall_ns": 1433955685,
+            "whole_eligible_kernel_sum_over_request_wall_percent": 0.0
+          },
+          {
+            "id": "mtp-holdout",
+            "request_body_sha256": "b3b864456773f61ba6056b3162cf9790fbce8e17eb1008c5687e069e8580795d",
+            "timings": {
+              "cache_n": 0,
+              "draft_n": 37,
+              "draft_n_accepted": 28,
+              "draft_nodes": 37,
+              "draft_rounds": 19,
+              "predicted_ms": 407.979,
+              "predicted_n": 48,
+              "predicted_per_second": 117.65311449854038,
+              "predicted_per_token_ms": 8.4995625,
+              "prompt_ms": 672.964,
+              "prompt_n": 1033,
+              "prompt_per_second": 1535.0003863505326,
+              "prompt_per_token_ms": 0.6514656340755083,
+              "tree_rrs_alt": 0,
+              "tree_rrs_noq": 0,
+              "tree_rrs_rounds": 0
+            },
+            "crossing_rows_outside_strict_window": 0,
+            "residency_samples": 24,
+            "observed_gpu_dispatch": {
+              "rows": 46549,
+              "duration_ns": 693421934
+            },
+            "eligible_sign_decode": {
+              "rows": 0,
+              "duration_ns": 0
+            },
+            "other_or_unknown_iq23_symbol_dispatch_counts": {},
+            "by_type_route": [],
+            "request_wall_ns": 1319796092,
+            "whole_eligible_kernel_sum_over_request_wall_percent": 0.0
+          }
+        ]
+      }
+    },
+    "historical_bolt_mi210": {
+      "role": "historical alternate model, 2026-10-25, HIP graphs ON",
+      "build_source": "dcc853b5559bef4e50acf251f4910f7f4e0ba538",
+      "build_bin": "/mnt/raid0/llm/kernels/builds/gpu-20261023-dcc853b55-c3/bin",
+      "model": "/mnt/raid0/llm/models/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB.gguf",
+      "trace": "/mnt/raid0/llm/epyc-inference-research/data/nemo-gpu-prof/retained-raw-20261025/pass-B/trace/prof_kernel_trace.csv",
+      "trace_sha256": "4bfb3cdd73c7ff8cda2c8bab783ee9bbd21f46d19fec540b6add518a25e000ad",
+      "run_sha256": "3520876cae4b58156ff55f4772dd5c0acf55b3ee8a4019199c532eac05b00b95",
+      "nonzero_owned_vram_samples": 24,
+      "request_mark": "M",
+      "server_wall_ms_per_generated_token": 33.9236,
+      "steady_frame_count": 94,
+      "steady_graph_fingerprint": "ea8c887a6af65a262c2fd93c9047fa67c4ded6264fd31e4536f086f241f891a8",
+      "excluded_before_steady_frame_dispatches": 4342,
+      "excluded_graphs": [
+        {
+          "index": 0,
+          "dispatches": 1861,
+          "fingerprint": "a0137f176df3541a14892285284c052b500ba6b04cbcde0b782ed2f3c09aa8c5"
+        }
+      ],
+      "other_historical_panel": {
+        "status": "raw input unavailable at retained scratch path; cannot classify or time sign work",
+        "source": "/mnt/raid0/llm/tmp/codex-ni-next-gpu-backlog-20261030/smoke-normal/native/trace/prof_kernel_trace.csv",
+        "sha256_from_documentation": "63fb84108d0701071aa83eb7c13999d571b9cc2aa2a46136f4286f4917cb2fe2",
+        "accepted_bulk_matmul_attribution_is_not_type_specific": true
+      },
+      "steady": {
+        "observed_gpu_dispatch": {
+          "rows": 173430,
+          "duration_ns": 1928219163
+        },
+        "eligible_sign_decode": {
+          "rows": 15040,
+          "duration_ns": 664877327
+        },
+        "other_or_unknown_iq23_symbol_dispatch_counts": {},
+        "by_type_route": [
+          {
+            "route": "MMVQ",
+            "type": "IQ2_XXS",
+            "rows": 15040,
+            "duration_ns": 664877327
+          }
+        ],
+        "geometry": [
+          {
+            "route": "MMVQ",
+            "type": "IQ2_XXS",
+            "name": "void mul_mat_vec_q<(ggml_type)16, 1, false, false, 0, false, false, false>(void const*, void const*, int const*, ggml_cuda_mm_fusion_args_device, float*, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, unsigned int)",
+            "kernel_id": 271,
+            "Grid_Size_X": 65536,
+            "Grid_Size_Y": 18,
+            "Grid_Size_Z": 1,
+            "Workgroup_Size_X": 64,
+            "Workgroup_Size_Y": 2,
+            "Workgroup_Size_Z": 1,
+            "Group_Segment_Size": 256,
+            "Private_Segment_Size": 0,
+            "rows": 3760,
+            "duration_ns": 163694188
+          },
+          {
+            "route": "MMVQ",
+            "type": "IQ2_XXS",
+            "name": "void mul_mat_vec_q<(ggml_type)16, 1, false, false, 0, false, false, false>(void const*, void const*, int const*, ggml_cuda_mm_fusion_args_device, float*, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, unsigned int)",
+            "kernel_id": 271,
+            "Grid_Size_X": 98304,
+            "Grid_Size_Y": 18,
+            "Grid_Size_Z": 1,
+            "Workgroup_Size_X": 64,
+            "Workgroup_Size_Y": 2,
+            "Workgroup_Size_Z": 1,
+            "Group_Segment_Size": 256,
+            "Private_Segment_Size": 0,
+            "rows": 94,
+            "duration_ns": 4330106
+          },
+          {
+            "route": "MMVQ",
+            "type": "IQ2_XXS",
+            "name": "void mul_mat_vec_q<(ggml_type)16, 1, false, false, 0, false, false, false>(void const*, void const*, int const*, ggml_cuda_mm_fusion_args_device, float*, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, unsigned int)",
+            "kernel_id": 271,
+            "Grid_Size_X": 131072,
+            "Grid_Size_Y": 18,
+            "Grid_Size_Z": 1,
+            "Workgroup_Size_X": 64,
+            "Workgroup_Size_Y": 2,
+            "Workgroup_Size_Z": 1,
+            "Group_Segment_Size": 256,
+            "Private_Segment_Size": 0,
+            "rows": 1034,
+            "duration_ns": 61741324
+          },
+          {
+            "route": "MMVQ",
+            "type": "IQ2_XXS",
+            "name": "void mul_mat_vec_q<(ggml_type)16, 1, false, false, 0, false, false, false>(void const*, void const*, int const*, ggml_cuda_mm_fusion_args_device, float*, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, unsigned int)",
+            "kernel_id": 271,
+            "Grid_Size_X": 147456,
+            "Grid_Size_Y": 18,
+            "Grid_Size_Z": 1,
+            "Workgroup_Size_X": 64,
+            "Workgroup_Size_Y": 2,
+            "Workgroup_Size_Z": 1,
+            "Group_Segment_Size": 256,
+            "Private_Segment_Size": 0,
+            "rows": 1410,
+            "duration_ns": 93250335
+          },
+          {
+            "route": "MMVQ",
+            "type": "IQ2_XXS",
+            "name": "void mul_mat_vec_q<(ggml_type)16, 1, false, false, 0, false, false, false>(void const*, void const*, int const*, ggml_cuda_mm_fusion_args_device, float*, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, unsigned int)",
+            "kernel_id": 271,
+            "Grid_Size_X": 163840,
+            "Grid_Size_Y": 18,
+            "Grid_Size_Z": 1,
+            "Workgroup_Size_X": 64,
+            "Workgroup_Size_Y": 2,
+            "Workgroup_Size_Z": 1,
+            "Group_Segment_Size": 256,
+            "Private_Segment_Size": 0,
+            "rows": 1222,
+            "duration_ns": 88712036
+          },
+          {
+            "route": "MMVQ",
+            "type": "IQ2_XXS",
+            "name": "void mul_mat_vec_q<(ggml_type)16, 1, false, false, 0, false, false, false>(void const*, void const*, int const*, ggml_cuda_mm_fusion_args_device, float*, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, unsigned int)",
+            "kernel_id": 271,
+            "Grid_Size_X": 344064,
+            "Grid_Size_Y": 2,
+            "Grid_Size_Z": 1,
+            "Workgroup_Size_X": 64,
+            "Workgroup_Size_Y": 2,
+            "Workgroup_Size_Z": 1,
+            "Group_Segment_Size": 256,
+            "Private_Segment_Size": 0,
+            "rows": 3760,
+            "duration_ns": 112756006
+          },
+          {
+            "route": "MMVQ",
+            "type": "IQ2_XXS",
+            "name": "void mul_mat_vec_q<(ggml_type)16, 1, true, false, 0, false, false, false>(void const*, void const*, int const*, ggml_cuda_mm_fusion_args_device, float*, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, unsigned int)",
+            "kernel_id": 319,
+            "Grid_Size_X": 262144,
+            "Grid_Size_Y": 2,
+            "Grid_Size_Z": 1,
+            "Workgroup_Size_X": 64,
+            "Workgroup_Size_Y": 2,
+            "Workgroup_Size_Z": 1,
+            "Group_Segment_Size": 512,
+            "Private_Segment_Size": 0,
+            "rows": 3760,
+            "duration_ns": 140393332
+          }
+        ],
+        "request_wall_ns": null,
+        "whole_eligible_kernel_sum_over_request_wall_percent": null,
+        "mean_eligible_ms_per_steady_frame": 7.073163,
+        "eligible_fraction_of_summed_kernel_duration_percent": 34.481419
+      },
+      "whole_non_runtime_trace": {
+        "observed_gpu_dispatch": {
+          "rows": 276910,
+          "duration_ns": 3370510336
+        },
+        "eligible_sign_decode": {
+          "rows": 23840,
+          "duration_ns": 1232150078
+        },
+        "other_or_unknown_iq23_symbol_dispatch_counts": {},
+        "by_type_route": [
+          {
+            "route": "MMQ",
+            "type": "IQ2_XXS",
+            "rows": 320,
+            "duration_ns": 145283564
+          },
+          {
+            "route": "MMVQ",
+            "type": "IQ2_XXS",
+            "rows": 23120,
+            "duration_ns": 1024797190
+          },
+          {
+            "route": "MMVQ-MoE",
+            "type": "IQ2_XXS",
+            "rows": 400,
+            "duration_ns": 62069324
+          },
+          {
+            "route": "stream-K fixup, no sign decode",
+            "type": "IQ2_XXS",
+            "rows": 320,
+            "duration_ns": 2637775
+          }
+        ],
+        "request_wall_ns": null,
+        "whole_eligible_kernel_sum_over_request_wall_percent": null
+      }
+    },
+    "historical_q38fn_cpu": [
+      {
+        "role": "C21 profiler q0q2 holdout",
+        "profile": "/mnt/raid0/llm/tmp/ak-c21-census-refresh-cpu-20261125-r5/out/servers/q0q2-72t-plain-greedy-d32k-L1.prof.json",
+        "profile_sha256": "25b055bcbb7a5715b1abe547c1a2752b1bfa95060aa7bffab60630c247612246",
+        "profile_build_source": "98ff8a42a00ce816522fc913bbcfc414fe850d54",
+        "build_manifest_sha256": "f1ce0d8646bf27aac5c2b0450fd1bfa2f8a93715f566c95fb92e719450b000e4",
+        "profile_unit": {
+          "time": "us",
+          "per": "accumulated_graph_eval"
+        },
+        "threads": 72,
+        "graph_shapes_seen": [
+          {
+            "n_nodes": 6918,
+            "seen": 385,
+            "accumulated": 385
+          }
+        ],
+        "timing_scope": "Whole index-slot times normalized over every accumulated graph. Node type and dimensions are from the first accumulated graph. Prefill/decode and different graphs can share an index.",
+        "graph_evals_accumulated": 385,
+        "profiler_total_wall_us": 506801.509,
+        "distinct_iq3s_nodes": 94,
+        "sum_of_profiled_node_eval_counts": 36064,
+        "sum_of_reported_node_wall_us": 76839.533,
+        "sum_of_reported_node_compute_us": 70851.74,
+        "observed_graph_node_shapes": [
+          {
+            "src0_ne": [
+              2560,
+              640,
+              512
+            ],
+            "dst_ne": [
+              640,
+              10,
+              1
+            ],
+            "nodes": 2
+          },
+          {
+            "src0_ne": [
+              2560,
+              640,
+              512
+            ],
+            "dst_ne": [
+              640,
+              10,
+              2
+            ],
+            "nodes": 92
+          }
+        ]
+      },
+      {
+        "role": "C21 profiler q0q2 served config",
+        "profile": "/mnt/raid0/llm/tmp/ak-q38fn-served-census-q0q2-cpu-20261125/out/servers/q0q2-72t-mtp-greedy-d1k-L1.prof.json",
+        "profile_sha256": "385a713a3176052704713d5be9061953e8907f52ea5d377cc97d7522501b5730",
+        "profile_build_source": "98ff8a42a00ce816522fc913bbcfc414fe850d54",
+        "build_manifest_sha256": "7e7d9a25edf7ccbc5e0b026f79491ecbebe3784df6ee6df50aa052b29c22ac57",
+        "profile_unit": {
+          "time": "us",
+          "per": "accumulated_graph_eval"
+        },
+        "threads": 72,
+        "graph_shapes_seen": [
+          {
+            "n_nodes": 7474,
+            "seen": 2,
+            "accumulated": 2
+          },
+          {
+            "n_nodes": 145,
+            "seen": 402,
+            "accumulated": 402
+          },
+          {
+            "n_nodes": 7472,
+            "seen": 89,
+            "accumulated": 89
+          }
+        ],
+        "timing_scope": "Whole index-slot times normalized over every accumulated graph. Node type and dimensions are from the first accumulated graph. Prefill/decode and different graphs can share an index.",
+        "graph_evals_accumulated": 493,
+        "profiler_total_wall_us": 23697.081,
+        "distinct_iq3s_nodes": 94,
+        "sum_of_profiled_node_eval_counts": 8376,
+        "sum_of_reported_node_wall_us": 3398.646,
+        "sum_of_reported_node_compute_us": 2894.984,
+        "observed_graph_node_shapes": [
+          {
+            "src0_ne": [
+              2560,
+              640,
+              512
+            ],
+            "dst_ne": [
+              640,
+              10,
+              1
+            ],
+            "nodes": 2
+          },
+          {
+            "src0_ne": [
+              2560,
+              640,
+              512
+            ],
+            "dst_ne": [
+              640,
+              10,
+              2
+            ],
+            "nodes": 92
+          }
+        ]
+      },
+      {
+        "role": "C21 profiler q0q2 served config",
+        "profile": "/mnt/raid0/llm/tmp/ak-q38fn-served-census-q0q2-cpu-20261125/out/servers/q0q2-72t-mtp-greedy-d32k-L1.prof.json",
+        "profile_sha256": "b69997f3eb2b58e204302e45aec45f6884a417ca9195e1e0627d272cf149ff25",
+        "profile_build_source": "98ff8a42a00ce816522fc913bbcfc414fe850d54",
+        "build_manifest_sha256": "7e7d9a25edf7ccbc5e0b026f79491ecbebe3784df6ee6df50aa052b29c22ac57",
+        "profile_unit": {
+          "time": "us",
+          "per": "accumulated_graph_eval"
+        },
+        "threads": 72,
+        "graph_shapes_seen": [
+          {
+            "n_nodes": 7474,
+            "seen": 2,
+            "accumulated": 2
+          },
+          {
+            "n_nodes": 145,
+            "seen": 550,
+            "accumulated": 550
+          },
+          {
+            "n_nodes": 7472,
+            "seen": 169,
+            "accumulated": 169
+          }
+        ],
+        "timing_scope": "Whole index-slot times normalized over every accumulated graph. Node type and dimensions are from the first accumulated graph. Prefill/decode and different graphs can share an index.",
+        "graph_evals_accumulated": 721,
+        "profiler_total_wall_us": 242381.888,
+        "distinct_iq3s_nodes": 94,
+        "sum_of_profiled_node_eval_counts": 15736,
+        "sum_of_reported_node_wall_us": 36927.139,
+        "sum_of_reported_node_compute_us": 34809.813,
+        "observed_graph_node_shapes": [
+          {
+            "src0_ne": [
+              2560,
+              640,
+              512
+            ],
+            "dst_ne": [
+              640,
+              10,
+              1
+            ],
+            "nodes": 2
+          },
+          {
+            "src0_ne": [
+              2560,
+              640,
+              512
+            ],
+            "dst_ne": [
+              640,
+              10,
+              2
+            ],
+            "nodes": 92
+          }
+        ]
+      },
+      {
+        "role": "2026-11-22 quarter",
+        "profile": "/mnt/raid0/llm/tmp/ak-q38fn-cpu-gap-census-20261122/out/servers/plain-greedy-d1k-L1.prof.json",
+        "profile_sha256": "7fecb5b694913cc0e9e2b2bec57dab6d5f431f30e96454bfb68ad155a22fc1b7",
+        "profile_build_source": "74c18e2d811424402f6987c91961d9f4978e3bb1",
+        "build_manifest_sha256": "4428c19f09ec4d1508168e7f6a76f824a8227f33f46737b60869340e411ad647",
+        "profile_unit": {
+          "time": "us",
+          "per": "accumulated_graph_eval"
+        },
+        "threads": 24,
+        "graph_shapes_seen": [
+          {
+            "n_nodes": 6918,
+            "seen": 324,
+            "accumulated": 324
+          }
+        ],
+        "timing_scope": "Whole index-slot times normalized over every accumulated graph. Node type and dimensions are from the first accumulated graph. Prefill/decode and different graphs can share an index.",
+        "graph_evals_accumulated": 324,
+        "profiler_total_wall_us": 109659.096,
+        "distinct_iq3s_nodes": 94,
+        "sum_of_profiled_node_eval_counts": 30452,
+        "sum_of_reported_node_wall_us": 15499.165,
+        "sum_of_reported_node_compute_us": 14169.933,
+        "observed_graph_node_shapes": [
+          {
+            "src0_ne": [
+              2560,
+              640,
+              512
+            ],
+            "dst_ne": [
+              640,
+              10,
+              1
+            ],
+            "nodes": 2
+          },
+          {
+            "src0_ne": [
+              2560,
+              640,
+              512
+            ],
+            "dst_ne": [
+              640,
+              10,
+              2
+            ],
+            "nodes": 92
+          }
+        ]
+      },
+      {
+        "role": "2026-11-22 quarter",
+        "profile": "/mnt/raid0/llm/tmp/ak-q38fn-cpu-gap-census-20261122/out/servers/plain-greedy-d32k-L1.prof.json",
+        "profile_sha256": "2f163955104162fdec9b191dd2a64d7c8158dd46a91989938d23aac80e55955f",
+        "profile_build_source": "74c18e2d811424402f6987c91961d9f4978e3bb1",
+        "build_manifest_sha256": "4428c19f09ec4d1508168e7f6a76f824a8227f33f46737b60869340e411ad647",
+        "profile_unit": {
+          "time": "us",
+          "per": "accumulated_graph_eval"
+        },
+        "threads": 24,
+        "graph_shapes_seen": [
+          {
+            "n_nodes": 6918,
+            "seen": 385,
+            "accumulated": 385
+          }
+        ],
+        "timing_scope": "Whole index-slot times normalized over every accumulated graph. Node type and dimensions are from the first accumulated graph. Prefill/decode and different graphs can share an index.",
+        "graph_evals_accumulated": 385,
+        "profiler_total_wall_us": 1004029.613,
+        "distinct_iq3s_nodes": 94,
+        "sum_of_profiled_node_eval_counts": 36064,
+        "sum_of_reported_node_wall_us": 196601.322,
+        "sum_of_reported_node_compute_us": 184653.462,
+        "observed_graph_node_shapes": [
+          {
+            "src0_ne": [
+              2560,
+              640,
+              512
+            ],
+            "dst_ne": [
+              640,
+              10,
+              1
+            ],
+            "nodes": 2
+          },
+          {
+            "src0_ne": [
+              2560,
+              640,
+              512
+            ],
+            "dst_ne": [
+              640,
+              10,
+              2
+            ],
+            "nodes": 92
+          }
+        ]
+      },
+      {
+        "role": "2026-11-22 quarter",
+        "profile": "/mnt/raid0/llm/tmp/ak-q38fn-cpu-gap-census-20261122/out/servers/mtp-greedy-d1k-L1.prof.json",
+        "profile_sha256": "820487563a1a218fab8e7c01c12999b0700f348a9cf8605cb30414ce4617b718",
+        "profile_build_source": "74c18e2d811424402f6987c91961d9f4978e3bb1",
+        "build_manifest_sha256": "4428c19f09ec4d1508168e7f6a76f824a8227f33f46737b60869340e411ad647",
+        "profile_unit": {
+          "time": "us",
+          "per": "accumulated_graph_eval"
+        },
+        "threads": 24,
+        "graph_shapes_seen": [
+          {
+            "n_nodes": 7510,
+            "seen": 2,
+            "accumulated": 2
+          },
+          {
+            "n_nodes": 162,
+            "seen": 413,
+            "accumulated": 413
+          },
+          {
+            "n_nodes": 7508,
+            "seen": 93,
+            "accumulated": 93
+          }
+        ],
+        "timing_scope": "Whole index-slot times normalized over every accumulated graph. Node type and dimensions are from the first accumulated graph. Prefill/decode and different graphs can share an index.",
+        "graph_evals_accumulated": 508,
+        "profiler_total_wall_us": 76611.14,
+        "distinct_iq3s_nodes": 94,
+        "sum_of_profiled_node_eval_counts": 9384,
+        "sum_of_reported_node_wall_us": 13239.995,
+        "sum_of_reported_node_compute_us": 12252.718,
+        "observed_graph_node_shapes": [
+          {
+            "src0_ne": [
+              2560,
+              640,
+              512
+            ],
+            "dst_ne": [
+              640,
+              10,
+              1
+            ],
+            "nodes": 2
+          },
+          {
+            "src0_ne": [
+              2560,
+              640,
+              512
+            ],
+            "dst_ne": [
+              640,
+              10,
+              2
+            ],
+            "nodes": 92
+          }
+        ]
+      },
+      {
+        "role": "2026-11-22 quarter",
+        "profile": "/mnt/raid0/llm/tmp/ak-q38fn-cpu-gap-census-20261122/out/servers/mtp-greedy-d32k-L1.prof.json",
+        "profile_sha256": "641941eb0992d245a22427e30a2ea5aa1a80a95ce37a2a060ff2b853dfa1990b",
+        "profile_build_source": "74c18e2d811424402f6987c91961d9f4978e3bb1",
+        "build_manifest_sha256": "4428c19f09ec4d1508168e7f6a76f824a8227f33f46737b60869340e411ad647",
+        "profile_unit": {
+          "time": "us",
+          "per": "accumulated_graph_eval"
+        },
+        "threads": 24,
+        "graph_shapes_seen": [
+          {
+            "n_nodes": 7510,
+            "seen": 2,
+            "accumulated": 2
+          },
+          {
+            "n_nodes": 162,
+            "seen": 584,
+            "accumulated": 584
+          },
+          {
+            "n_nodes": 7508,
+            "seen": 208,
+            "accumulated": 208
+          }
+        ],
+        "timing_scope": "Whole index-slot times normalized over every accumulated graph. Node type and dimensions are from the first accumulated graph. Prefill/decode and different graphs can share an index.",
+        "graph_evals_accumulated": 794,
+        "profiler_total_wall_us": 510630.673,
+        "distinct_iq3s_nodes": 94,
+        "sum_of_profiled_node_eval_counts": 20076,
+        "sum_of_reported_node_wall_us": 96161.557,
+        "sum_of_reported_node_compute_us": 91336.228,
+        "observed_graph_node_shapes": [
+          {
+            "src0_ne": [
+              2560,
+              640,
+              512
+            ],
+            "dst_ne": [
+              640,
+              10,
+              1
+            ],
+            "nodes": 2
+          },
+          {
+            "src0_ne": [
+              2560,
+              640,
+              512
+            ],
+            "dst_ne": [
+              640,
+              10,
+              2
+            ],
+            "nodes": 92
+          }
+        ]
+      }
+    ]
+  },
+  "static_isa": {
+    "offline_gfx90a_helper_probe": {
+      "evidence_scope": "offline two-word sign helpers in artificial kernels with the same I/O. Whole-kernel optimizer and runtime effects are unmeasured.",
+      "compiler": "AMD clang version 18.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-6.2.0 24292 26466ce804ac523b398608f17388eb6d605a3f09)",
+      "assembly_sha256": "f4313ff413f37586170a4de68ac6e9bb0df592795999112f9ffab84d0bfdb9af",
+      "object_sha256": "cb2a537da3a9903651c5927edbf927074a7e55835dc4f3ec3c0c35ad8ab12a15",
+      "functions": {
+        "incumbent_parity": {
+          "vgpr_count": 15,
+          "sgpr_count": 16,
+          "agpr_count": null,
+          "vgpr_spill_count": 0,
+          "sgpr_spill_count": 0,
+          "private_segment_fixed_size": 0,
+          "group_segment_fixed_size": 0,
+          "instructions": 80,
+          "valu_excluding_vector_memory": 70,
+          "vector_memory": 3,
+          "scratch_opcode_count": 0,
+          "popcount_opcodes": 1,
+          "histogram": {
+            "global_load_dwordx2": 1,
+            "global_load_ubyte": 1,
+            "global_store_dwordx2": 1,
+            "s_endpgm": 1,
+            "s_load_dwordx2": 1,
+            "s_load_dwordx4": 1,
+            "s_mov_b32": 1,
+            "s_waitcnt": 3,
+            "v_and_b32_e32": 13,
+            "v_bcnt_u32_b32": 1,
+            "v_bfe_i32": 5,
+            "v_cmp_ne_u16_sdwa": 2,
+            "v_cndmask_b32_e64": 2,
+            "v_lshlrev_b16_e32": 12,
+            "v_lshlrev_b32_e32": 2,
+            "v_lshrrev_b16_e32": 2,
+            "v_lshrrev_b32_e32": 5,
+            "v_mov_b32_e32": 1,
+            "v_mul_lo_u32": 1,
+            "v_or_b32_sdwa": 12,
+            "v_sub_i16": 8,
+            "v_sub_u16_e32": 1,
+            "v_xor_b32_e32": 3
+          }
+        },
+        "candidate_parity": {
+          "vgpr_count": 9,
+          "sgpr_count": 12,
+          "agpr_count": null,
+          "vgpr_spill_count": 0,
+          "sgpr_spill_count": 0,
+          "private_segment_fixed_size": 0,
+          "group_segment_fixed_size": 0,
+          "instructions": 31,
+          "valu_excluding_vector_memory": 20,
+          "vector_memory": 3,
+          "scratch_opcode_count": 0,
+          "popcount_opcodes": 1,
+          "histogram": {
+            "global_load_dwordx2": 1,
+            "global_load_ubyte": 1,
+            "global_store_dwordx2": 1,
+            "s_endpgm": 1,
+            "s_load_dwordx2": 1,
+            "s_load_dwordx4": 1,
+            "s_mov_b32": 1,
+            "s_nop": 1,
+            "s_waitcnt": 3,
+            "v_add_u32_e32": 2,
+            "v_and_b32_e32": 5,
+            "v_bcnt_u32_b32": 1,
+            "v_lshlrev_b32_e32": 2,
+            "v_lshrrev_b32_e32": 2,
+            "v_mul_lo_u32": 1,
+            "v_or_b32_e32": 2,
+            "v_sub_u32_e32": 2,
+            "v_xad_u32": 2,
+            "v_xor_b32_e32": 1
+          }
+        },
+        "incumbent_direct": {
+          "vgpr_count": 15,
+          "sgpr_count": 16,
+          "agpr_count": null,
+          "vgpr_spill_count": 0,
+          "sgpr_spill_count": 0,
+          "private_segment_fixed_size": 0,
+          "group_segment_fixed_size": 0,
+          "instructions": 74,
+          "valu_excluding_vector_memory": 64,
+          "vector_memory": 3,
+          "scratch_opcode_count": 0,
+          "popcount_opcodes": 0,
+          "histogram": {
+            "global_load_dwordx2": 1,
+            "global_load_ubyte": 1,
+            "global_store_dwordx2": 1,
+            "s_endpgm": 1,
+            "s_load_dwordx2": 1,
+            "s_load_dwordx4": 1,
+            "s_nop": 1,
+            "s_waitcnt": 3,
+            "v_and_b32_e32": 9,
+            "v_bfe_i32": 5,
+            "v_bfe_u32": 2,
+            "v_cmp_ne_u16_e32": 2,
+            "v_cndmask_b32_e64": 2,
+            "v_lshlrev_b16_e32": 12,
+            "v_lshlrev_b32_e32": 3,
+            "v_lshrrev_b16_e32": 2,
+            "v_lshrrev_b32_e32": 4,
+            "v_or_b32_sdwa": 12,
+            "v_sub_i16": 8,
+            "v_sub_u16_e32": 1,
+            "v_xor_b32_e32": 2
+          }
+        },
+        "candidate_direct": {
+          "vgpr_count": 9,
+          "sgpr_count": 12,
+          "agpr_count": null,
+          "vgpr_spill_count": 0,
+          "sgpr_spill_count": 0,
+          "private_segment_fixed_size": 0,
+          "group_segment_fixed_size": 0,
+          "instructions": 27,
+          "valu_excluding_vector_memory": 16,
+          "vector_memory": 3,
+          "scratch_opcode_count": 0,
+          "popcount_opcodes": 0,
+          "histogram": {
+            "global_load_dwordx2": 1,
+            "global_load_ubyte": 1,
+            "global_store_dwordx2": 1,
+            "s_endpgm": 1,
+            "s_load_dwordx2": 1,
+            "s_load_dwordx4": 1,
+            "s_mov_b32": 1,
+            "s_nop": 1,
+            "s_waitcnt": 3,
+            "v_add_u32_e32": 2,
+            "v_and_b32_e32": 4,
+            "v_lshlrev_b32_e32": 1,
+            "v_lshrrev_b32_e32": 2,
+            "v_mul_lo_u32": 1,
+            "v_or_b32_e32": 2,
+            "v_sub_u32_e32": 2,
+            "v_xad_u32": 2
+          }
+        }
+      }
+    },
+    "historical_bolt_symbols": {
+      "library": "/mnt/raid0/llm/kernels/builds/gpu-20261023-dcc853b55-c3/bin/libggml-hip.so.0.16.0",
+      "library_sha256": "5a15909cdcca48a3844e97d613e5a9f1395b05d1a75d1accb67a8c9d8d09f101",
+      "store_manifest_sha256": "d7cbdd6b107e40ca1c8978d7df5d24ac838f4dfda7b7125da4612a6f0be1c243",
+      "evidence_scope": "Historical C3 static whole-symbol ISA. Runtime dynamic instructions were not captured and no per-helper cycle count is available.",
+      "symbol_joins": [
+        {
+          "trace_name": "void mul_mat_q<(ggml_type)16, 32, false>(char const*, int const*, int const*, int const*, float*, float*, HIP_vector_type<unsigned int, 3u>, int, int, int, int, int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>)",
+          "joins_found": 1,
+          "symbol": "_ZL9mul_mat_qIL9ggml_type16ELi32ELb0EEvPKcPKiS4_S4_PfS5_15HIP_vector_typeIjLj3EEiiiiiS7_S7_iiiS7_S7_iiiS7_",
+          "code_object_offset": 30638080,
+          "code_object_sha256": "f51095f5cf414eb001e619756adae8a5b465d0b3ea031e1cf59aa6ef0a31b930",
+          "vgpr_count": 136,
+          "sgpr_count": 90,
+          "agpr_count": null,
+          "vgpr_spill_count": 0,
+          "sgpr_spill_count": 0,
+          "private_segment_fixed_size": 0,
+          "group_segment_fixed_size": 0,
+          "instructions": 2567,
+          "valu_excluding_vector_memory": 1814,
+          "vector_memory": 47,
+          "scratch_opcode_count": 0,
+          "popcount_opcodes": 16,
+          "histogram": {
+            "ds_read2_b32": 49,
+            "ds_read2_b64": 24,
+            "ds_read_b32": 2,
+            "ds_write2_b32": 16,
+            "ds_write2st64_b32": 6,
+            "ds_write_b32": 7,
+            "global_load_dword": 13,
+            "global_load_dwordx2": 20,
+            "global_load_ushort": 4,
+            "global_store_dword": 8,
+            "global_store_dwordx4": 2,
+            "s_add_i32": 68,
+            "s_add_u32": 32,
+            "s_addc_u32": 38,
+            "s_and_b64": 5,
+            "s_and_saveexec_b64": 5,
+            "s_andn2_b64": 4,
+            "s_ashr_i32": 11,
+            "s_barrier": 13,
+            "s_branch": 7,
+            "s_cbranch_execnz": 4,
+            "s_cbranch_execz": 6,
+            "s_cbranch_scc0": 5,
+            "s_cbranch_scc1": 4,
+            "s_cbranch_vccnz": 4,
+            "s_cbranch_vccz": 3,
+            "s_cmp_eq_u32": 4,
+            "s_cmp_eq_u64": 1,
+            "s_cmp_ge_i32": 2,
+            "s_cmp_ge_u32": 8,
+            "s_cmp_gt_i32": 2,
+            "s_cmp_le_u32": 2,
+            "s_cmp_lg_u32": 4,
+            "s_cmp_lg_u64": 11,
+            "s_cmp_lt_i32": 4,
+            "s_cselect_b32": 18,
+            "s_cselect_b64": 5,
+            "s_endpgm": 2,
+            "s_getpc_b64": 2,
+            "s_load_dword": 2,
+            "s_load_dwordx2": 8,
+            "s_load_dwordx4": 2,
+            "s_load_dwordx8": 3,
+            "s_lshl_b32": 5,
+            "s_lshl_b64": 10,
+            "s_lshr_b32": 15,
+            "s_min_u32": 2,
+            "s_mov_b32": 18,
+            "s_mov_b64": 7,
+            "s_movk_i32": 4,
+            "s_mul_hi_i32": 2,
+            "s_mul_hi_u32": 50,
+            "s_mul_i32": 75,
+            "s_mulk_i32": 2,
+            "s_nop": 24,
+            "s_not_b32": 1,
+            "s_or_b64": 5,
+            "s_sub_i32": 17,
+            "s_sub_u32": 2,
+            "s_subb_u32": 6,
+            "s_waitcnt": 68,
+            "v_add3_u32": 8,
+            "v_add_co_u32_e32": 28,
+            "v_add_co_u32_e64": 1,
+            "v_add_u32_e32": 22,
+            "v_addc_co_u32_e32": 24,
+            "v_addc_co_u32_e64": 1,
+            "v_and_b32_e32": 195,
+            "v_ashrrev_i32_e32": 11,
+            "v_bcnt_u32_b32": 16,
+            "v_bfe_i32": 92,
+            "v_bfe_u32": 13,
+            "v_cmp_ge_i32_e32": 2,
+            "v_cmp_gt_u32_e64": 1,
+            "v_cmp_ne_u16_sdwa": 32,
+            "v_cndmask_b32_e64": 32,
+            "v_cvt_f32_f16_e32": 4,
+            "v_cvt_f32_i32_e32": 128,
+            "v_cvt_f32_u32_e32": 3,
+            "v_cvt_f32_ubyte0_e32": 4,
+            "v_cvt_u32_f32_e32": 6,
+            "v_lshl_add_u32": 16,
+            "v_lshlrev_b16_e32": 192,
+            "v_lshlrev_b32_e32": 33,
+            "v_lshlrev_b32_sdwa": 16,
+            "v_lshlrev_b64": 11,
+            "v_lshrrev_b16_e32": 32,
+            "v_lshrrev_b32_e32": 90,
+            "v_mac_f32_e32": 1,
+            "v_mad_i64_i32": 4,
+            "v_mad_u64_u32": 2,
+            "v_madmk_f32": 3,
+            "v_mfma_i32_16x16x16i8": 64,
+            "v_mov_b32_e32": 118,
+            "v_mul_f32_e32": 46,
+            "v_mul_lo_u32": 18,
+            "v_mul_u32_u24_e32": 10,
+            "v_or_b32_e32": 9,
+            "v_or_b32_sdwa": 192,
+            "v_pk_add_f32": 16,
+            "v_pk_fma_f32": 48,
+            "v_pk_mov_b32": 2,
+            "v_pk_mul_f32": 64,
+            "v_rcp_f32_e32": 2,
+            "v_rcp_iflag_f32_e32": 2,
+            "v_readfirstlane_b32": 14,
+            "v_sub_co_u32_e32": 2,
+            "v_sub_i16": 128,
+            "v_sub_u16_e32": 4,
+            "v_subrev_co_u32_e32": 2,
+            "v_trunc_f32_e32": 2,
+            "v_xor_b32_e32": 48
+          }
+        },
+        {
+          "trace_name": "void mul_mat_q<(ggml_type)16, 48, false>(char const*, int const*, int const*, int const*, float*, float*, HIP_vector_type<unsigned int, 3u>, int, int, int, int, int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>)",
+          "joins_found": 1,
+          "symbol": "_ZL9mul_mat_qIL9ggml_type16ELi48ELb0EEvPKcPKiS4_S4_PfS5_15HIP_vector_typeIjLj3EEiiiiiS7_S7_iiiS7_S7_iiiS7_",
+          "code_object_offset": 30638080,
+          "code_object_sha256": "f51095f5cf414eb001e619756adae8a5b465d0b3ea031e1cf59aa6ef0a31b930",
+          "vgpr_count": 200,
+          "sgpr_count": 70,
+          "agpr_count": null,
+          "vgpr_spill_count": 0,
+          "sgpr_spill_count": 0,
+          "private_segment_fixed_size": 0,
+          "group_segment_fixed_size": 0,
+          "instructions": 2846,
+          "valu_excluding_vector_memory": 2029,
+          "vector_memory": 56,
+          "scratch_opcode_count": 0,
+          "popcount_opcodes": 16,
+          "histogram": {
+            "ds_read2_b32": 57,
+            "ds_read2_b64": 32,
+            "ds_read_b32": 4,
+            "ds_write2_b32": 16,
+            "ds_write2st64_b32": 10,
+            "ds_write_b32": 3,
+            "global_load_dword": 17,
+            "global_load_dwordx2": 20,
+            "global_load_ushort": 4,
+            "global_store_dword": 12,
+            "global_store_dwordx4": 3,
+            "s_add_i32": 69,
+            "s_add_u32": 32,
+            "s_addc_u32": 38,
+            "s_and_b64": 5,
+            "s_and_saveexec_b64": 8,
+            "s_andn2_b64": 4,
+            "s_ashr_i32": 11,
+            "s_barrier": 13,
+            "s_branch": 8,
+            "s_cbranch_execnz": 7,
+            "s_cbranch_execz": 6,
+            "s_cbranch_scc0": 5,
+            "s_cbranch_scc1": 4,
+            "s_cbranch_vccnz": 4,
+            "s_cbranch_vccz": 3,
+            "s_cmp_eq_u32": 4,
+            "s_cmp_eq_u64": 1,
+            "s_cmp_ge_i32": 2,
+            "s_cmp_ge_u32": 8,
+            "s_cmp_gt_i32": 2,
+            "s_cmp_le_u32": 2,
+            "s_cmp_lg_u32": 4,
+            "s_cmp_lg_u64": 11,
+            "s_cmp_lt_i32": 4,
+            "s_cselect_b32": 18,
+            "s_cselect_b64": 5,
+            "s_endpgm": 2,
+            "s_getpc_b64": 2,
+            "s_load_dword": 2,
+            "s_load_dwordx2": 8,
+            "s_load_dwordx4": 2,
+            "s_load_dwordx8": 3,
+            "s_lshl_b32": 2,
+            "s_lshl_b64": 10,
+            "s_lshr_b32": 15,
+            "s_min_u32": 2,
+            "s_mov_b32": 18,
+            "s_mov_b64": 7,
+            "s_movk_i32": 4,
+            "s_mul_hi_i32": 2,
+            "s_mul_hi_u32": 50,
+            "s_mul_i32": 78,
+            "s_mulk_i32": 2,
+            "s_nop": 38,
+            "s_not_b32": 1,
+            "s_or_b64": 8,
+            "s_sub_i32": 17,
+            "s_sub_u32": 2,
+            "s_subb_u32": 6,
+            "s_waitcnt": 80,
+            "v_add3_u32": 8,
+            "v_add_co_u32_e32": 32,
+            "v_add_co_u32_e64": 2,
+            "v_add_u32_e32": 32,
+            "v_addc_co_u32_e32": 28,
+            "v_addc_co_u32_e64": 2,
+            "v_and_b32_e32": 195,
+            "v_ashrrev_i32_e32": 16,
+            "v_bcnt_u32_b32": 16,
+            "v_bfe_i32": 92,
+            "v_bfe_u32": 13,
+            "v_cmp_ge_i32_e32": 5,
+            "v_cmp_gt_u32_e64": 1,
+            "v_cmp_ne_u16_sdwa": 32,
+            "v_cndmask_b32_e64": 32,
+            "v_cvt_f32_f16_e32": 4,
+            "v_cvt_f32_i32_e32": 192,
+            "v_cvt_f32_u32_e32": 3,
+            "v_cvt_f32_ubyte0_e32": 4,
+            "v_cvt_u32_f32_e32": 6,
+            "v_lshl_add_u32": 16,
+            "v_lshlrev_b16_e32": 192,
+            "v_lshlrev_b32_e32": 34,
+            "v_lshlrev_b32_sdwa": 16,
+            "v_lshlrev_b64": 16,
+            "v_lshrrev_b16_e32": 32,
+            "v_lshrrev_b32_e32": 90,
+            "v_mac_f32_e32": 1,
+            "v_mad_i64_i32": 4,
+            "v_mad_u64_u32": 3,
+            "v_madmk_f32": 3,
+            "v_mfma_i32_16x16x16i8": 96,
+            "v_mov_b32_e32": 138,
+            "v_mul_f32_e32": 46,
+            "v_mul_lo_u32": 18,
+            "v_mul_u32_u24_e32": 10,
+            "v_or_b32_e32": 9,
+            "v_or_b32_sdwa": 192,
+            "v_pk_add_f32": 16,
+            "v_pk_fma_f32": 80,
+            "v_pk_mov_b32": 2,
+            "v_pk_mul_f32": 96,
+            "v_rcp_f32_e32": 2,
+            "v_rcp_iflag_f32_e32": 2,
+            "v_readfirstlane_b32": 14,
+            "v_sub_co_u32_e32": 2,
+            "v_sub_i16": 128,
+            "v_sub_u16_e32": 4,
+            "v_subrev_co_u32_e32": 2,
+            "v_trunc_f32_e32": 2,
+            "v_xor_b32_e32": 48
+          }
+        },
+        {
+          "trace_name": "void mul_mat_q_stream_k_fixup<(ggml_type)16, 32, false>(int const*, int const*, float*, float*, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>, int, HIP_vector_type<unsigned int, 3u>, int, HIP_vector_type<unsigned int, 3u>)",
+          "joins_found": 1,
+          "symbol": "_ZL24mul_mat_q_stream_k_fixupIL9ggml_type16ELi32ELb0EEvPKiS2_PfS3_15HIP_vector_typeIjLj3EEiiiS5_iS5_iS5_",
+          "code_object_offset": 30638080,
+          "code_object_sha256": "f51095f5cf414eb001e619756adae8a5b465d0b3ea031e1cf59aa6ef0a31b930",
+          "vgpr_count": 42,
+          "sgpr_count": 48,
+          "agpr_count": null,
+          "vgpr_spill_count": 0,
+          "sgpr_spill_count": 0,
+          "private_segment_fixed_size": 0,
+          "group_segment_fixed_size": 128,
+          "instructions": 926,
+          "valu_excluding_vector_memory": 336,
+          "vector_memory": 39,
+          "scratch_opcode_count": 0,
+          "popcount_opcodes": 0,
+          "histogram": {
+            "ds_read_b32": 8,
+            "ds_write_b32": 1,
+            "global_load_dword": 24,
+            "global_store_dword": 15,
+            "s_add_i32": 41,
+            "s_add_u32": 38,
+            "s_addc_u32": 47,
+            "s_and_b64": 19,
+            "s_and_saveexec_b64": 17,
+            "s_andn2_b64": 9,
+            "s_ashr_i32": 7,
+            "s_barrier": 1,
+            "s_branch": 6,
+            "s_cbranch_execnz": 3,
+            "s_cbranch_execz": 19,
+            "s_cbranch_scc0": 4,
+            "s_cbranch_vccnz": 4,
+            "s_cbranch_vccz": 2,
+            "s_cmp_eq_u32": 7,
+            "s_cmp_ge_u32": 8,
+            "s_cmp_lg_u32": 2,
+            "s_cmp_lg_u64": 16,
+            "s_cselect_b32": 15,
+            "s_cselect_b64": 5,
+            "s_endpgm": 1,
+            "s_load_dword": 2,
+            "s_load_dwordx16": 1,
+            "s_load_dwordx2": 1,
+            "s_load_dwordx8": 1,
+            "s_lshl_b32": 6,
+            "s_lshl_b64": 4,
+            "s_lshr_b32": 5,
+            "s_mov_b32": 8,
+            "s_mov_b64": 24,
+            "s_mul_hi_u32": 58,
+            "s_mul_i32": 72,
+            "s_not_b32": 2,
+            "s_or_b64": 25,
+            "s_sub_i32": 12,
+            "s_sub_u32": 3,
+            "s_subb_u32": 9,
+            "s_waitcnt": 36,
+            "s_xor_b64": 2,
+            "v_add3_u32": 1,
+            "v_add_co_u32_e32": 30,
+            "v_add_f32_e32": 15,
+            "v_add_u32_e32": 30,
+            "v_addc_co_u32_e32": 24,
+            "v_and_b32_e32": 1,
+            "v_ashrrev_i32_e32": 24,
+            "v_bfe_u32": 1,
+            "v_cmp_eq_u32_e32": 2,
+            "v_cmp_eq_u32_e64": 1,
+            "v_cmp_ge_i32_e32": 16,
+            "v_cmp_gt_u32_e32": 1,
+            "v_cmp_le_u32_e32": 4,
+            "v_cmp_le_u32_e64": 1,
+            "v_cmp_ne_u32_e32": 5,
+            "v_cmp_ne_u32_e64": 1,
+            "v_cndmask_b32_e32": 8,
+            "v_cndmask_b32_e64": 4,
+            "v_cvt_f32_u32_e32": 3,
+            "v_cvt_f32_ubyte0_e32": 1,
+            "v_cvt_u32_f32_e32": 9,
+            "v_lshl_add_u32": 2,
+            "v_lshlrev_b32_e32": 3,
+            "v_lshlrev_b64": 24,
+            "v_lshrrev_b32_e32": 2,
+            "v_mac_f32_e32": 2,
+            "v_mad_u64_u32": 9,
+            "v_madmk_f32": 4,
+            "v_mov_b32_e32": 55,
+            "v_mul_f32_e32": 9,
+            "v_mul_hi_u32": 2,
+            "v_mul_lo_u32": 2,
+            "v_pk_add_f32": 4,
+            "v_pk_mov_b32": 2,
+            "v_rcp_f32_e32": 3,
+            "v_rcp_iflag_f32_e32": 3,
+            "v_readfirstlane_b32": 17,
+            "v_sub_co_u32_e32": 3,
+            "v_subrev_co_u32_e32": 4,
+            "v_trunc_f32_e32": 3,
+            "v_xor_b32_e32": 1
+          }
+        },
+        {
+          "trace_name": "void mul_mat_q_stream_k_fixup<(ggml_type)16, 48, false>(int const*, int const*, float*, float*, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>, int, HIP_vector_type<unsigned int, 3u>, int, HIP_vector_type<unsigned int, 3u>)",
+          "joins_found": 1,
+          "symbol": "_ZL24mul_mat_q_stream_k_fixupIL9ggml_type16ELi48ELb0EEvPKiS2_PfS3_15HIP_vector_typeIjLj3EEiiiS5_iS5_iS5_",
+          "code_object_offset": 30638080,
+          "code_object_sha256": "f51095f5cf414eb001e619756adae8a5b465d0b3ea031e1cf59aa6ef0a31b930",
+          "vgpr_count": 48,
+          "sgpr_count": 47,
+          "agpr_count": null,
+          "vgpr_spill_count": 0,
+          "sgpr_spill_count": 0,
+          "private_segment_fixed_size": 0,
+          "group_segment_fixed_size": 192,
+          "instructions": 1119,
+          "valu_excluding_vector_memory": 442,
+          "vector_memory": 59,
+          "scratch_opcode_count": 0,
+          "popcount_opcodes": 0,
+          "histogram": {
+            "ds_read_b32": 12,
+            "ds_write_b32": 1,
+            "global_load_dword": 36,
+            "global_store_dword": 23,
+            "s_add_i32": 41,
+            "s_add_u32": 38,
+            "s_addc_u32": 47,
+            "s_and_b64": 27,
+            "s_and_saveexec_b64": 25,
+            "s_andn2_b64": 13,
+            "s_ashr_i32": 7,
+            "s_barrier": 1,
+            "s_branch": 6,
+            "s_cbranch_execnz": 3,
+            "s_cbranch_execz": 27,
+            "s_cbranch_scc0": 4,
+            "s_cbranch_vccnz": 4,
+            "s_cbranch_vccz": 2,
+            "s_cmp_eq_u32": 7,
+            "s_cmp_ge_u32": 8,
+            "s_cmp_lg_u32": 2,
+            "s_cmp_lg_u64": 16,
+            "s_cselect_b32": 15,
+            "s_cselect_b64": 5,
+            "s_endpgm": 1,
+            "s_load_dword": 2,
+            "s_load_dwordx16": 1,
+            "s_load_dwordx2": 1,
+            "s_load_dwordx8": 1,
+            "s_lshl_b32": 3,
+            "s_lshl_b64": 4,
+            "s_lshr_b32": 5,
+            "s_mov_b32": 8,
+            "s_mov_b64": 32,
+            "s_mul_hi_u32": 58,
+            "s_mul_i32": 76,
+            "s_not_b32": 1,
+            "s_or_b64": 37,
+            "s_sub_i32": 13,
+            "s_sub_u32": 3,
+            "s_subb_u32": 9,
+            "s_waitcnt": 50,
+            "s_xor_b64": 2,
+            "v_add3_u32": 1,
+            "v_add_co_u32_e32": 42,
+            "v_add_f32_e32": 23,
+            "v_add_u32_e32": 46,
+            "v_addc_co_u32_e32": 36,
+            "v_and_b32_e32": 1,
+            "v_ashrrev_i32_e32": 36,
+            "v_bfe_u32": 1,
+            "v_cmp_eq_u32_e32": 2,
+            "v_cmp_eq_u32_e64": 1,
+            "v_cmp_ge_i32_e32": 12,
+            "v_cmp_gt_i32_e32": 12,
+            "v_cmp_gt_u32_e32": 1,
+            "v_cmp_le_u32_e32": 4,
+            "v_cmp_le_u32_e64": 1,
+            "v_cmp_ne_u32_e32": 5,
+            "v_cmp_ne_u32_e64": 1,
+            "v_cndmask_b32_e32": 8,
+            "v_cndmask_b32_e64": 4,
+            "v_cvt_f32_u32_e32": 3,
+            "v_cvt_f32_ubyte0_e32": 1,
+            "v_cvt_u32_f32_e32": 9,
+            "v_lshl_add_u32": 2,
+            "v_lshlrev_b32_e32": 3,
+            "v_lshlrev_b64": 36,
+            "v_lshrrev_b32_e32": 2,
+            "v_mac_f32_e32": 2,
+            "v_mad_u64_u32": 13,
+            "v_madmk_f32": 4,
+            "v_mov_b32_e32": 75,
+            "v_mul_f32_e32": 9,
+            "v_mul_hi_u32": 2,
+            "v_mul_lo_u32": 2,
+            "v_pk_add_f32": 6,
+            "v_pk_mov_b32": 2,
+            "v_rcp_f32_e32": 3,
+            "v_rcp_iflag_f32_e32": 3,
+            "v_readfirstlane_b32": 17,
+            "v_sub_co_u32_e32": 3,
+            "v_subrev_co_u32_e32": 4,
+            "v_trunc_f32_e32": 3,
+            "v_xor_b32_e32": 1
+          }
+        },
+        {
+          "trace_name": "void mul_mat_vec_q<(ggml_type)16, 1, false, false, 0, false, false, false>(void const*, void const*, int const*, ggml_cuda_mm_fusion_args_device, float*, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, unsigned int)",
+          "joins_found": 1,
+          "symbol": "_ZL13mul_mat_vec_qIL9ggml_type16ELi1ELb0ELb0ELi0ELb0ELb0ELb0EEvPKvS2_PKi31ggml_cuda_mm_fusion_args_devicePfj15HIP_vector_typeIjLj3EEjjjS8_jjjS8_jjjj",
+          "code_object_offset": 7184384,
+          "code_object_sha256": "b5c721185bef0072ad1a39dc84fd00edd5c29aa840415e38c289486a95803699",
+          "vgpr_count": 63,
+          "sgpr_count": 28,
+          "agpr_count": null,
+          "vgpr_spill_count": 0,
+          "sgpr_spill_count": 0,
+          "private_segment_fixed_size": 0,
+          "group_segment_fixed_size": 256,
+          "instructions": 492,
+          "valu_excluding_vector_memory": 371,
+          "vector_memory": 10,
+          "scratch_opcode_count": 0,
+          "popcount_opcodes": 6,
+          "histogram": {
+            "ds_bpermute_b32": 6,
+            "ds_read_b32": 1,
+            "ds_write_b32": 1,
+            "global_load_dword": 1,
+            "global_load_dwordx2": 5,
+            "global_load_dwordx4": 2,
+            "global_load_ushort": 1,
+            "global_store_dword": 1,
+            "s_add_i32": 7,
+            "s_add_u32": 3,
+            "s_addc_u32": 3,
+            "s_and_b64": 1,
+            "s_and_saveexec_b64": 3,
+            "s_andn2_b64": 3,
+            "s_barrier": 1,
+            "s_branch": 2,
+            "s_cbranch_execnz": 1,
+            "s_cbranch_execz": 4,
+            "s_cbranch_scc1": 1,
+            "s_cbranch_vccnz": 2,
+            "s_cmp_eq_u64": 1,
+            "s_cmp_lg_u64": 1,
+            "s_cselect_b64": 1,
+            "s_endpgm": 1,
+            "s_getpc_b64": 1,
+            "s_load_dword": 4,
+            "s_load_dwordx2": 3,
+            "s_load_dwordx4": 5,
+            "s_lshl_b64": 2,
+            "s_lshr_b32": 4,
+            "s_mov_b32": 5,
+            "s_mov_b64": 2,
+            "s_movk_i32": 3,
+            "s_mul_hi_u32": 4,
+            "s_mul_i32": 9,
+            "s_nop": 2,
+            "s_or_b64": 4,
+            "s_sub_i32": 1,
+            "s_waitcnt": 19,
+            "v_add3_u32": 1,
+            "v_add_co_u32_e32": 4,
+            "v_add_f32_e32": 7,
+            "v_add_u32_e32": 4,
+            "v_addc_co_u32_e32": 4,
+            "v_and_b32_e32": 50,
+            "v_ashrrev_i32_e32": 2,
+            "v_bcnt_u32_b32": 4,
+            "v_bfe_i32": 23,
+            "v_bfe_u32": 4,
+            "v_cmp_eq_u32_e32": 2,
+            "v_cmp_gt_u32_e32": 1,
+            "v_cmp_le_u32_e32": 1,
+            "v_cmp_lt_i32_e32": 6,
+            "v_cmp_ne_u16_sdwa": 8,
+            "v_cmp_ne_u32_e64": 1,
+            "v_cndmask_b32_e32": 6,
+            "v_cndmask_b32_e64": 8,
+            "v_cvt_f32_f16_e32": 2,
+            "v_cvt_f32_i32_e32": 1,
+            "v_dot4c_i32_i8_e32": 8,
+            "v_fmac_f32_e32": 1,
+            "v_lshl_add_u32": 1,
+            "v_lshlrev_b16_e32": 48,
+            "v_lshlrev_b32_e32": 14,
+            "v_lshlrev_b32_sdwa": 4,
+            "v_lshrrev_b16_e32": 8,
+            "v_lshrrev_b32_e32": 24,
+            "v_mad_i64_i32": 2,
+            "v_mad_u64_u32": 3,
+            "v_mbcnt_hi_u32_b32": 1,
+            "v_mbcnt_lo_u32_b32": 1,
+            "v_mov_b32_e32": 10,
+            "v_mul_f32_e32": 1,
+            "v_mul_lo_u32": 5,
+            "v_or_b32_e32": 1,
+            "v_or_b32_sdwa": 48,
+            "v_pk_mov_b32": 1,
+            "v_sub_i16": 32,
+            "v_sub_u16_e32": 1,
+            "v_xor_b32_e32": 18
+          }
+        },
+        {
+          "trace_name": "void mul_mat_vec_q<(ggml_type)16, 1, true, false, 0, false, false, false>(void const*, void const*, int const*, ggml_cuda_mm_fusion_args_device, float*, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, unsigned int)",
+          "joins_found": 1,
+          "symbol": "_ZL13mul_mat_vec_qIL9ggml_type16ELi1ELb1ELb0ELi0ELb0ELb0ELb0EEvPKvS2_PKi31ggml_cuda_mm_fusion_args_devicePfj15HIP_vector_typeIjLj3EEjjjS8_jjjS8_jjjj",
+          "code_object_offset": 7184384,
+          "code_object_sha256": "b5c721185bef0072ad1a39dc84fd00edd5c29aa840415e38c289486a95803699",
+          "vgpr_count": 78,
+          "sgpr_count": 46,
+          "agpr_count": null,
+          "vgpr_spill_count": 0,
+          "sgpr_spill_count": 0,
+          "private_segment_fixed_size": 0,
+          "group_segment_fixed_size": 512,
+          "instructions": 1045,
+          "valu_excluding_vector_memory": 793,
+          "vector_memory": 16,
+          "scratch_opcode_count": 0,
+          "popcount_opcodes": 10,
+          "histogram": {
+            "ds_bpermute_b32": 12,
+            "ds_read_b32": 2,
+            "ds_write_b32": 2,
+            "global_load_dword": 1,
+            "global_load_dwordx2": 10,
+            "global_load_dwordx4": 2,
+            "global_load_ushort": 2,
+            "global_store_dword": 1,
+            "s_add_i32": 7,
+            "s_add_u32": 9,
+            "s_addc_u32": 9,
+            "s_and_b64": 8,
+            "s_and_saveexec_b64": 5,
+            "s_andn2_b64": 6,
+            "s_andn2_saveexec_b64": 1,
+            "s_ashr_i32": 2,
+            "s_barrier": 1,
+            "s_branch": 9,
+            "s_brev_b32": 1,
+            "s_cbranch_execnz": 2,
+            "s_cbranch_execz": 7,
+            "s_cbranch_scc0": 2,
+            "s_cbranch_scc1": 3,
+            "s_cbranch_vccnz": 8,
+            "s_cbranch_vccz": 3,
+            "s_cmp_eq_u32": 1,
+            "s_cmp_eq_u64": 2,
+            "s_cmp_gt_i32": 1,
+            "s_cmp_lg_u32": 1,
+            "s_cmp_lg_u64": 3,
+            "s_cmp_lt_i32": 1,
+            "s_cselect_b64": 4,
+            "s_endpgm": 1,
+            "s_getpc_b64": 1,
+            "s_load_dword": 8,
+            "s_load_dwordx2": 2,
+            "s_load_dwordx4": 4,
+            "s_load_dwordx8": 1,
+            "s_lshl_b64": 8,
+            "s_lshr_b32": 4,
+            "s_mov_b32": 24,
+            "s_mov_b64": 10,
+            "s_movk_i32": 2,
+            "s_mul_hi_u32": 4,
+            "s_mul_i32": 12,
+            "s_nop": 1,
+            "s_or_b64": 6,
+            "s_sub_i32": 1,
+            "s_waitcnt": 34,
+            "s_xor_b64": 1,
+            "v_add_co_u32_e32": 5,
+            "v_add_f32_e32": 22,
+            "v_add_f32_e64": 1,
+            "v_add_u32_e32": 6,
+            "v_addc_co_u32_e32": 5,
+            "v_and_b32_e32": 97,
+            "v_and_or_b32": 1,
+            "v_ashrrev_i32_e32": 4,
+            "v_bcnt_u32_b32": 8,
+            "v_bfe_i32": 46,
+            "v_bfe_u32": 7,
+            "v_bfi_b32": 1,
+            "v_cmp_eq_u32_e32": 2,
+            "v_cmp_eq_u32_e64": 1,
+            "v_cmp_gt_u32_e32": 1,
+            "v_cmp_le_u32_e64": 1,
+            "v_cmp_lt_i32_e32": 6,
+            "v_cmp_ne_u16_sdwa": 16,
+            "v_cmp_ne_u32_e32": 1,
+            "v_cmp_ne_u32_e64": 1,
+            "v_cmp_ngt_f32_e32": 3,
+            "v_cmp_nlt_f32_e32": 3,
+            "v_cmp_nlt_f32_e64": 1,
+            "v_cndmask_b32_e32": 12,
+            "v_cndmask_b32_e64": 17,
+            "v_cvt_f32_f16_e32": 3,
+            "v_cvt_f32_i32_e32": 2,
+            "v_cvt_i32_f32_e32": 3,
+            "v_div_fixup_f32": 2,
+            "v_div_fmas_f32": 2,
+            "v_div_scale_f32": 4,
+            "v_dot4c_i32_i8_e32": 16,
+            "v_exp_f32_e32": 3,
+            "v_fma_f32": 12,
+            "v_fmac_f32_e32": 13,
+            "v_ldexp_f32": 3,
+            "v_lshl_add_u32": 2,
+            "v_lshlrev_b16_e32": 96,
+            "v_lshlrev_b32_e32": 17,
+            "v_lshlrev_b32_sdwa": 8,
+            "v_lshrrev_b16_e32": 16,
+            "v_lshrrev_b32_e32": 47,
+            "v_mad_i64_i32": 4,
+            "v_mad_u64_u32": 3,
+            "v_max_f32_e32": 3,
+            "v_mbcnt_hi_u32_b32": 1,
+            "v_mbcnt_lo_u32_b32": 1,
+            "v_min_f32_e32": 2,
+            "v_mov_b32_e32": 26,
+            "v_mul_f32_e32": 18,
+            "v_mul_f32_e64": 1,
+            "v_mul_lo_u32": 10,
+            "v_or_b32_e32": 3,
+            "v_or_b32_sdwa": 96,
+            "v_pk_add_f32": 1,
+            "v_pk_mov_b32": 2,
+            "v_rcp_f32_e32": 3,
+            "v_rndne_f32_e32": 3,
+            "v_sub_f32_e32": 3,
+            "v_sub_i16": 64,
+            "v_sub_u16_e32": 2,
+            "v_xor_b32_e32": 30
+          }
+        },
+        {
+          "trace_name": "void mul_mat_vec_q<(ggml_type)16, 2, false, false, 0, false, false, false>(void const*, void const*, int const*, ggml_cuda_mm_fusion_args_device, float*, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, unsigned int)",
+          "joins_found": 1,
+          "symbol": "_ZL13mul_mat_vec_qIL9ggml_type16ELi2ELb0ELb0ELi0ELb0ELb0ELb0EEvPKvS2_PKi31ggml_cuda_mm_fusion_args_devicePfj15HIP_vector_typeIjLj3EEjjjS8_jjjS8_jjjj",
+          "code_object_offset": 7184384,
+          "code_object_sha256": "b5c721185bef0072ad1a39dc84fd00edd5c29aa840415e38c289486a95803699",
+          "vgpr_count": 130,
+          "sgpr_count": 36,
+          "agpr_count": null,
+          "vgpr_spill_count": 0,
+          "sgpr_spill_count": 0,
+          "private_segment_fixed_size": 0,
+          "group_segment_fixed_size": 1024,
+          "instructions": 916,
+          "valu_excluding_vector_memory": 733,
+          "vector_memory": 22,
+          "scratch_opcode_count": 0,
+          "popcount_opcodes": 10,
+          "histogram": {
+            "ds_bpermute_b32": 24,
+            "ds_read2st64_b32": 2,
+            "ds_write2st64_b32": 2,
+            "global_load_dword": 2,
+            "global_load_dwordx2": 10,
+            "global_load_dwordx4": 4,
+            "global_load_ushort": 2,
+            "global_store_dword": 4,
+            "s_add_i32": 9,
+            "s_add_u32": 6,
+            "s_addc_u32": 6,
+            "s_and_b64": 3,
+            "s_and_saveexec_b64": 6,
+            "s_andn2_b64": 1,
+            "s_barrier": 1,
+            "s_cbranch_execnz": 1,
+            "s_cbranch_execz": 7,
+            "s_cmp_lt_u32": 2,
+            "s_cselect_b64": 2,
+            "s_endpgm": 1,
+            "s_getpc_b64": 1,
+            "s_load_dword": 1,
+            "s_load_dwordx2": 3,
+            "s_load_dwordx4": 4,
+            "s_lshl_b32": 1,
+            "s_lshl_b64": 3,
+            "s_lshr_b32": 3,
+            "s_mov_b32": 4,
+            "s_mov_b64": 1,
+            "s_movk_i32": 3,
+            "s_mul_hi_u32": 4,
+            "s_mul_i32": 10,
+            "s_or_b32": 1,
+            "s_or_b64": 7,
+            "s_waitcnt": 42,
+            "v_add3_u32": 1,
+            "v_add_co_u32_e32": 4,
+            "v_add_f32_e32": 28,
+            "v_add_u32_e32": 9,
+            "v_addc_co_u32_e32": 4,
+            "v_and_b32_e32": 96,
+            "v_ashrrev_i32_e32": 8,
+            "v_bcnt_u32_b32": 8,
+            "v_bfe_i32": 46,
+            "v_bfe_u32": 7,
+            "v_cmp_eq_u32_e32": 3,
+            "v_cmp_gt_u32_e32": 1,
+            "v_cmp_le_u32_e32": 1,
+            "v_cmp_lt_i32_e32": 6,
+            "v_cmp_ne_u16_sdwa": 16,
+            "v_cmp_ne_u32_e64": 1,
+            "v_cndmask_b32_e32": 6,
+            "v_cndmask_b32_e64": 16,
+            "v_cvt_f32_f16_e32": 4,
+            "v_cvt_f32_i32_e32": 4,
+            "v_dot4c_i32_i8_e32": 32,
+            "v_fmac_f32_e32": 2,
+            "v_lshl_add_u32": 2,
+            "v_lshlrev_b16_e32": 96,
+            "v_lshlrev_b32_e32": 18,
+            "v_lshlrev_b32_sdwa": 8,
+            "v_lshrrev_b16_e32": 16,
+            "v_lshrrev_b32_e32": 47,
+            "v_mad_i64_i32": 4,
+            "v_mad_u64_u32": 5,
+            "v_mbcnt_hi_u32_b32": 1,
+            "v_mbcnt_lo_u32_b32": 1,
+            "v_mov_b32_e32": 20,
+            "v_mul_f32_e32": 2,
+            "v_mul_lo_u32": 12,
+            "v_or_b32_e32": 2,
+            "v_or_b32_sdwa": 96,
+            "v_pk_fma_f32": 1,
+            "v_pk_mov_b32": 2,
+            "v_pk_mul_f32": 1,
+            "v_sub_i16": 64,
+            "v_sub_u16_e32": 2,
+            "v_xor_b32_e32": 30
+          }
+        },
+        {
+          "trace_name": "void mul_mat_vec_q<(ggml_type)16, 4, false, false, 0, false, false, false>(void const*, void const*, int const*, ggml_cuda_mm_fusion_args_device, float*, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, unsigned int)",
+          "joins_found": 1,
+          "symbol": "_ZL13mul_mat_vec_qIL9ggml_type16ELi4ELb0ELb0ELi0ELb0ELb0ELb0EEvPKvS2_PKi31ggml_cuda_mm_fusion_args_devicePfj15HIP_vector_typeIjLj3EEjjjS8_jjjS8_jjjj",
+          "code_object_offset": 7184384,
+          "code_object_sha256": "b5c721185bef0072ad1a39dc84fd00edd5c29aa840415e38c289486a95803699",
+          "vgpr_count": 98,
+          "sgpr_count": 36,
+          "agpr_count": null,
+          "vgpr_spill_count": 0,
+          "sgpr_spill_count": 0,
+          "private_segment_fixed_size": 0,
+          "group_segment_fixed_size": 2048,
+          "instructions": 1128,
+          "valu_excluding_vector_memory": 850,
+          "vector_memory": 32,
+          "scratch_opcode_count": 0,
+          "popcount_opcodes": 10,
+          "histogram": {
+            "ds_bpermute_b32": 48,
+            "ds_read2st64_b32": 4,
+            "ds_write2st64_b32": 4,
+            "global_load_dword": 4,
+            "global_load_dwordx2": 10,
+            "global_load_dwordx4": 8,
+            "global_load_ushort": 2,
+            "global_store_dword": 8,
+            "s_add_i32": 10,
+            "s_add_u32": 10,
+            "s_addc_u32": 10,
+            "s_and_b64": 3,
+            "s_and_saveexec_b64": 10,
+            "s_andn2_b64": 1,
+            "s_barrier": 1,
+            "s_cbranch_execnz": 1,
+            "s_cbranch_execz": 11,
+            "s_cmp_lt_u32": 2,
+            "s_cselect_b64": 2,
+            "s_endpgm": 1,
+            "s_getpc_b64": 1,
+            "s_load_dword": 1,
+            "s_load_dwordx2": 3,
+            "s_load_dwordx4": 4,
+            "s_lshl_b32": 2,
+            "s_lshl_b64": 7,
+            "s_lshr_b32": 3,
+            "s_mov_b32": 8,
+            "s_mov_b64": 1,
+            "s_movk_i32": 3,
+            "s_mul_hi_u32": 4,
+            "s_mul_i32": 11,
+            "s_nop": 1,
+            "s_or_b32": 1,
+            "s_or_b64": 11,
+            "s_waitcnt": 67,
+            "v_add3_u32": 1,
+            "v_add_co_u32_e32": 4,
+            "v_add_f32_e32": 56,
+            "v_add_u32_e32": 16,
+            "v_addc_co_u32_e32": 4,
+            "v_and_b32_e32": 96,
+            "v_ashrrev_i32_e32": 16,
+            "v_bcnt_u32_b32": 8,
+            "v_bfe_i32": 46,
+            "v_bfe_u32": 7,
+            "v_cmp_eq_u32_e32": 3,
+            "v_cmp_gt_u32_e32": 1,
+            "v_cmp_le_u32_e32": 1,
+            "v_cmp_lt_i32_e32": 6,
+            "v_cmp_ne_u16_sdwa": 16,
+            "v_cmp_ne_u32_e64": 1,
+            "v_cndmask_b32_e32": 6,
+            "v_cndmask_b32_e64": 16,
+            "v_cvt_f32_f16_e32": 6,
+            "v_cvt_f32_i32_e32": 8,
+            "v_dot4c_i32_i8_e32": 64,
+            "v_fmac_f32_e32": 4,
+            "v_lshl_add_u32": 2,
+            "v_lshlrev_b16_e32": 96,
+            "v_lshlrev_b32_e32": 19,
+            "v_lshlrev_b32_sdwa": 8,
+            "v_lshrrev_b16_e32": 16,
+            "v_lshrrev_b32_e32": 51,
+            "v_mad_i64_i32": 4,
+            "v_mad_u64_u32": 10,
+            "v_mbcnt_hi_u32_b32": 1,
+            "v_mbcnt_lo_u32_b32": 1,
+            "v_mov_b32_e32": 36,
+            "v_mul_f32_e32": 4,
+            "v_mul_lo_u32": 16,
+            "v_or_b32_e32": 2,
+            "v_or_b32_sdwa": 96,
+            "v_pk_fma_f32": 2,
+            "v_pk_mov_b32": 2,
+            "v_pk_mul_f32": 2,
+            "v_sub_i16": 64,
+            "v_sub_u16_e32": 2,
+            "v_xor_b32_e32": 30
+          }
+        },
+        {
+          "trace_name": "void mul_mat_vec_q<(ggml_type)16, 5, false, false, 0, false, false, false>(void const*, void const*, int const*, ggml_cuda_mm_fusion_args_device, float*, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, unsigned int)",
+          "joins_found": 1,
+          "symbol": "_ZL13mul_mat_vec_qIL9ggml_type16ELi5ELb0ELb0ELi0ELb0ELb0ELb0EEvPKvS2_PKi31ggml_cuda_mm_fusion_args_devicePfj15HIP_vector_typeIjLj3EEjjjS8_jjjS8_jjjj",
+          "code_object_offset": 7184384,
+          "code_object_sha256": "b5c721185bef0072ad1a39dc84fd00edd5c29aa840415e38c289486a95803699",
+          "vgpr_count": 117,
+          "sgpr_count": 44,
+          "agpr_count": null,
+          "vgpr_spill_count": 0,
+          "sgpr_spill_count": 0,
+          "private_segment_fixed_size": 0,
+          "group_segment_fixed_size": 0,
+          "instructions": 1211,
+          "valu_excluding_vector_memory": 894,
+          "vector_memory": 37,
+          "scratch_opcode_count": 0,
+          "popcount_opcodes": 10,
+          "histogram": {
+            "ds_bpermute_b32": 60,
+            "global_load_dword": 5,
+            "global_load_dwordx2": 10,
+            "global_load_dwordx4": 10,
+            "global_load_ushort": 2,
+            "global_store_dword": 10,
+            "s_add_i32": 10,
+            "s_add_u32": 12,
+            "s_addc_u32": 12,
+            "s_and_b64": 3,
+            "s_and_saveexec_b64": 11,
+            "s_andn2_b64": 1,
+            "s_cbranch_execnz": 1,
+            "s_cbranch_execz": 12,
+            "s_cmp_lt_u32": 2,
+            "s_cselect_b64": 2,
+            "s_endpgm": 1,
+            "s_getpc_b64": 1,
+            "s_load_dword": 1,
+            "s_load_dwordx2": 3,
+            "s_load_dwordx4": 4,
+            "s_lshl_b32": 5,
+            "s_lshl_b64": 9,
+            "s_lshr_b32": 3,
+            "s_mov_b32": 10,
+            "s_mov_b64": 1,
+            "s_movk_i32": 2,
+            "s_mul_hi_u32": 4,
+            "s_mul_i32": 12,
+            "s_or_b32": 1,
+            "s_or_b64": 12,
+            "s_waitcnt": 85,
+            "v_add_co_u32_e32": 4,
+            "v_add_f32_e32": 60,
+            "v_add_u32_e32": 19,
+            "v_addc_co_u32_e32": 4,
+            "v_and_b32_e32": 96,
+            "v_ashrrev_i32_e32": 20,
+            "v_bcnt_u32_b32": 8,
+            "v_bfe_i32": 46,
+            "v_bfe_u32": 7,
+            "v_cmp_eq_u32_e32": 3,
+            "v_cmp_gt_u32_e32": 1,
+            "v_cmp_le_u32_e64": 1,
+            "v_cmp_lt_i32_e32": 6,
+            "v_cmp_ne_u16_sdwa": 16,
+            "v_cndmask_b32_e32": 6,
+            "v_cndmask_b32_e64": 16,
+            "v_cvt_f32_f16_e32": 7,
+            "v_cvt_f32_i32_e32": 10,
+            "v_dot4c_i32_i8_e32": 80,
+            "v_fmac_f32_e32": 6,
+            "v_lshl_add_u32": 1,
+            "v_lshl_or_b32": 1,
+            "v_lshlrev_b16_e32": 96,
+            "v_lshlrev_b32_e32": 17,
+            "v_lshlrev_b32_sdwa": 8,
+            "v_lshrrev_b16_e32": 16,
+            "v_lshrrev_b32_e32": 54,
+            "v_mad_i64_i32": 4,
+            "v_mad_u64_u32": 11,
+            "v_mbcnt_hi_u32_b32": 1,
+            "v_mbcnt_lo_u32_b32": 1,
+            "v_mov_b32_e32": 44,
+            "v_mul_f32_e32": 6,
+            "v_mul_lo_u32": 18,
+            "v_or_b32_e32": 2,
+            "v_or_b32_sdwa": 96,
+            "v_pk_fma_f32": 2,
+            "v_pk_mov_b32": 2,
+            "v_pk_mul_f32": 2,
+            "v_sub_i16": 64,
+            "v_sub_u16_e32": 2,
+            "v_xor_b32_e32": 30
+          }
+        },
+        {
+          "trace_name": "void mul_mat_vec_q_moe<(ggml_type)16, 2>(void const*, void const*, int const*, float*, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)",
+          "joins_found": 1,
+          "symbol": "_ZL17mul_mat_vec_q_moeIL9ggml_type16ELi2EEvPKvS2_PKiPfj15HIP_vector_typeIjLj3EEjjjjjjjjj",
+          "code_object_offset": 7184384,
+          "code_object_sha256": "b5c721185bef0072ad1a39dc84fd00edd5c29aa840415e38c289486a95803699",
+          "vgpr_count": 125,
+          "sgpr_count": 31,
+          "agpr_count": null,
+          "vgpr_spill_count": 0,
+          "sgpr_spill_count": 0,
+          "private_segment_fixed_size": 0,
+          "group_segment_fixed_size": 0,
+          "instructions": 770,
+          "valu_excluding_vector_memory": 683,
+          "vector_memory": 17,
+          "scratch_opcode_count": 0,
+          "popcount_opcodes": 10,
+          "histogram": {
+            "ds_bpermute_b32": 12,
+            "global_load_dword": 2,
+            "global_load_dwordx2": 10,
+            "global_load_dwordx4": 2,
+            "global_load_ushort": 2,
+            "global_store_dword": 1,
+            "s_add_i32": 2,
+            "s_add_u32": 1,
+            "s_addc_u32": 1,
+            "s_and_b64": 2,
+            "s_and_saveexec_b64": 2,
+            "s_andn2_b64": 1,
+            "s_cbranch_execnz": 1,
+            "s_cbranch_execz": 3,
+            "s_endpgm": 1,
+            "s_getpc_b64": 1,
+            "s_load_dword": 2,
+            "s_load_dwordx4": 1,
+            "s_load_dwordx8": 2,
+            "s_lshl_b32": 1,
+            "s_lshr_b32": 2,
+            "s_mov_b32": 1,
+            "s_mov_b64": 1,
+            "s_movk_i32": 2,
+            "s_mul_hi_u32": 1,
+            "s_mul_i32": 5,
+            "s_or_b64": 3,
+            "s_sub_i32": 1,
+            "s_waitcnt": 21,
+            "v_add3_u32": 1,
+            "v_add_co_u32_e32": 6,
+            "v_add_f32_e32": 1,
+            "v_add_u32_e32": 10,
+            "v_addc_co_u32_e32": 6,
+            "v_and_b32_e32": 96,
+            "v_ashrrev_i32_e32": 4,
+            "v_bcnt_u32_b32": 8,
+            "v_bfe_i32": 46,
+            "v_bfe_u32": 8,
+            "v_cmp_eq_u32_e32": 1,
+            "v_cmp_gt_u32_e32": 3,
+            "v_cmp_gt_u32_e64": 1,
+            "v_cmp_le_u32_e64": 1,
+            "v_cmp_lt_i32_e32": 6,
+            "v_cmp_ne_u16_sdwa": 16,
+            "v_cndmask_b32_e32": 8,
+            "v_cndmask_b32_e64": 16,
+            "v_cvt_f32_f16_e32": 3,
+            "v_cvt_f32_i32_e32": 2,
+            "v_dot4c_i32_i8_e32": 16,
+            "v_fmac_f32_e32": 2,
+            "v_lshlrev_b16_e32": 96,
+            "v_lshlrev_b32_e32": 16,
+            "v_lshlrev_b32_sdwa": 8,
+            "v_lshlrev_b64": 2,
+            "v_lshrrev_b16_e32": 16,
+            "v_lshrrev_b32_e32": 45,
+            "v_mad_i64_i32": 4,
+            "v_mad_u64_u32": 4,
+            "v_mbcnt_hi_u32_b32": 1,
+            "v_mbcnt_lo_u32_b32": 1,
+            "v_mov_b32_e32": 13,
+            "v_mul_f32_e32": 2,
+            "v_mul_lo_u32": 14,
+            "v_or_b32_e32": 2,
+            "v_or_b32_sdwa": 96,
+            "v_pk_add_f32": 5,
+            "v_pk_mov_b32": 1,
+            "v_sub_i16": 64,
+            "v_sub_u16_e32": 2,
+            "v_xor_b32_e32": 30
+          }
+        }
+      ]
+    }
+  },
+  "unmeasured": [
+    "C22 candidate runtime on a HIP workload already approved for serving.",
+    "Per-helper cycle share and dynamic ISA counts in real kernels.",
+    "Exact C22 Q38FN CPU per-node timing. Retained CPU node timing is historical and aggregates index slots.",
+    "Logical K/M/N and precise runtime tensor names for historical Bolt dispatches. Launch geometry is retained.",
+    "External Inkling IQ3_S and alternate 27B IQ3_S workload execution. Neither has a local serving witness in this screen."
+  ],
+  "retained_artifacts": {
+    "arith.tsv": {
+      "artifact": "arith.tsv.gz",
+      "raw_sha256": "614e0365cbd0f29bd2eeb4e116f5663ecfd162e902d0f0086efbd363eec5694a",
+      "compressed_sha256": "01c1a4b9e564f65a38ddcb0de243c66dc2a114289c761132ca92f80ea3849df8",
+      "raw_bytes": 56017
+    },
+    "trace-census.json": {
+      "artifact": "trace-census.json.gz",
+      "raw_sha256": "23bcd08f39863aba815dcf6e14da3bcdabaf989cbb757795dc5bbc4b3ca7bd40",
+      "compressed_sha256": "32c6bb9c4afdb693094ebf106f4756667e867e8d89b38453ad014a0db9b448e4",
+      "raw_bytes": 341821
+    },
+    "tensor-directory.tsv": {
+      "artifact": "tensor-directory.tsv.gz",
+      "raw_sha256": "e5a17ce72b2052ed34bb8d4b833017868e2a3d90646d53068165b19b4fe82b53",
+      "compressed_sha256": "9987a1d286114dc9d75914ded07693cbfcd0ccbd3bae63e925d1225bd931f8fb",
+      "raw_bytes": 360074
+    },
+    "tensor-inventory.json": {
+      "artifact": "tensor-inventory.json.gz",
+      "raw_sha256": "d132e074b64fe1082c25dfb6dab3482c23696137123d5816438d6d071eed0a66",
+      "compressed_sha256": "2af92ab7009dd3ef88e6164972f4f0076bb434a486a52e9e44ca36a77b18d65a",
+      "raw_bytes": 67950
+    },
+    "isa-census.json": {
+      "artifact": "isa-census.json.gz",
+      "raw_sha256": "721dd83f0fafbb379c61ff937f8fadf5d9adbd6c91e2c4f67273468a1b078148",
+      "compressed_sha256": "033276bf11ffb6689a313829421dc4750313b9a3f0b84bcc449ab62b5f1c71df",
+      "raw_bytes": 43924
+    },
+    "sign-probe.s": {
+      "artifact": "sign-probe.s.gz",
+      "raw_sha256": "f4313ff413f37586170a4de68ac6e9bb0df592795999112f9ffab84d0bfdb9af",
+      "compressed_sha256": "5d993f3b127eb5ef59eeb5131867c1e69d1025824c9150e1beebabc551b5610d",
+      "raw_bytes": 22167
+    }
+  },
+  "custody": {
+    "compute_role": "build",
+    "cpu_region": "q1",
+    "grant_id": "build-codex-p3-iq23-sign-c22-20261128T201114Z-bb3c48",
+    "native_work": "host and offline gfx90a code generation only",
+    "new_gpu_dispatches": 0,
+    "new_inference_runs": 0
+  },
+  "analysis_limit": "GitNexus reported stale root index and DB storage v41 vs CLI v40. Reviewed immutable Git call sites directly."
+}

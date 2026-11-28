@@ -1,0 +1,73 @@
+Row codex-c22-p2-p5-dispatch-gpu-20261128, exact C22 diagnostics
+rc=0 time=2026-11-28T20:07:50Z reason=direct-run
+job_id=codex-c22-p2-p5-dispatch-gpu-20261128
+owner=codex-ni-main
+step=job-run
+estimated_wall_s=480
+started=2026-11-28T20:07:20Z
+regions=mi210_0,184-191
+==== direct run 2026-11-28T20:07:20Z regions=mi210_0,184-191 cpus=184-191 gpu-quiet=none
+[region-lock] --cpu-list '184-191' includes SMT siblings: claiming ['q3'] (their physical cores) instead of the primary-only []; --no-fold-siblings for the legacy mapping
+[region-lock] acquiring regions [] as role='bench' (timeout_s=30.0) …
+[region-lock] held sub-quarter cores {q3: [88, 89, 90, 91, 92, 93, 94, 95]}
+PANEL_COMPLETE df2-discovery
+PANEL_COMPLETE df2-holdout
+PANEL_COMPLETE df2-plain-override
+PANEL_COMPLETE mtp-discovery
+PANEL_COMPLETE mtp-holdout
+==== direct run exit rc=0 2026-11-28T20:07:50Z
+Native cleanup df2
+{
+  "children": [],
+  "kfd_after": [],
+  "leftover_processes": [],
+  "pid": 2822783,
+  "returncode": 0
+}
+Native cleanup mtp
+{
+  "children": [],
+  "kfd_after": [],
+  "leftover_processes": [],
+  "pid": 2859331,
+  "returncode": 0
+}
+Reported smoke outcome
+{
+  "ok": true,
+  "complete": true,
+  "reason": "both exact C22 models traced with semantics and in-window residency",
+  "captures": [
+    {
+      "mode": "df2",
+      "trace": "/mnt/raid0/llm/tmp/codex-ni-ak-pm16-20261030/p2-p5-c22-dispatch-20261128/out/smoke/df2/df2_kernel_trace.csv",
+      "trace_sha256": "9719dedd7df893edd57634a5e85299df78ebea621ffd87f30468387d17e7611a",
+      "args_sha256": "c8f0db618400cf646127737808aeb2cee847787de6b86f2f36ed93392d5bd0e2",
+      "panels": [
+        "df2-discovery"
+      ],
+      "unit_s": 1.5449379610363394,
+      "loads_s": 6.756222635973245
+    },
+    {
+      "mode": "mtp",
+      "trace": "/mnt/raid0/llm/tmp/codex-ni-ak-pm16-20261030/p2-p5-c22-dispatch-20261128/out/smoke/mtp/mtp_kernel_trace.csv",
+      "trace_sha256": "90b027c4bba3f33908e3c3a44c27f3217e81c120957c83b24a32aec94cbcad3e",
+      "args_sha256": "fb623050eff34e41325dd3266770a4c0236cbedbdf940ee0b40cec96796aef3c",
+      "panels": [
+        "mtp-discovery"
+      ],
+      "unit_s": 1.073554010828957,
+      "loads_s": 7.704542199149728
+    }
+  ]
+}
+Source-sealed native and smoke custody files
+21e33fd48044d7cf29b24074589219aec8cac99c604a99cf5f944902c2f640a6  /mnt/raid0/llm/tmp/codex-ni-ak-pm16-20261030/p2-p5-c22-dispatch-20261128/SOURCE.sha256
+91d324627a8c33d5d75ac198d6e17621e1f1beb2c5680a7813002a78fc9d8be0  /mnt/raid0/llm/tmp/codex-ni-ak-pm16-20261030/p2-p5-c22-dispatch-20261128/smoke-source.sha256
+7a44680f31b86b71775803786665df460cdecb2cc63d20bf1d16d1847ad3fba1  /mnt/raid0/llm/tmp/codex-ni-ak-pm16-20261030/p2-p5-c22-dispatch-20261128/out/RESULT.json
+bc548d182ea30998b547e2d17cfca924f3878f2380f3a99e224311e791afba55  /mnt/raid0/llm/tmp/codex-ni-ak-pm16-20261030/p2-p5-c22-dispatch-20261128/out/TERMINAL-smoke.json
+55d4c8e1fd46a5010603456dc9b06a53a0f0d08f40277460874d5637c694ac2c  /mnt/raid0/llm/tmp/codex-ni-ak-pm16-20261030/p2-p5-c22-dispatch-20261128/out/smoke/smoke_measure.json
+8698246a30eae0d678964c143161948975ebb93a2c11ab437ed6b10290996886  /mnt/raid0/llm/tmp/codex-ni-ak-pm16-20261030/p2-p5-c22-dispatch-20261128/spec.json
+12578cd011ba458750a3407074243a819d332202aedf45ba50c6ace03ac1344e  /mnt/raid0/llm/tmp/codex-ni-ak-pm16-20261030/p2-p5-c22-dispatch-20261128/retry-evidence/first-smoke-missing-preload/publisher-launcher.out
+b7374029d8eb3ae0c88b45fefca6566460cac0bbeb5815a78e58b53c7e42bc01  /mnt/raid0/llm/tmp/codex-ni-ak-pm16-20261030/p2-p5-c22-dispatch-20261128/retry-evidence/second-smoke-missed-fused-cache/publisher-launcher.out

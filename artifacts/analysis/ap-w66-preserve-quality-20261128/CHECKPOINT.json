@@ -1,0 +1,21 @@
+{
+  "archive_custody_sha256": "95ea641f1da9faca12daf41a295fc33de90cf14581fe937c62c68bc62c5cfb80",
+  "archive_file_manifest_sha256": "c3ee19108b87a3eb7c6c8517c7be4b570f777b4ea74e21b63a0e3371473dd06b",
+  "archive_path": "/mnt/raid0/llm/archive/compute-evidence/ap-w66-preserve-quality-20261128",
+  "freeze_sha256": "cacb515dc58011d6bc70829b0ee565cadf367ed8be6d0798fdb3dda059273991",
+  "host_boot_identity_sha256": "c878c1fcd0969c114c1e8f150fb474ba8fbab27c23ae4fa343fb2fe5f4f7ca39",
+  "observed_uptime_s": 1753501.96,
+  "owned_cpu_grant_released": true,
+  "owned_worker_containers_cleaned": true,
+  "private_checkpoint_sha256": "60351764177f0f03dff9dde00eb2f0193bb703d3b767de8f5d063f4ae1b8aaf2",
+  "remaining_gpu_cases": [
+    "w66-repair-1",
+    "pfxc-summary-1",
+    "w66-repair-2",
+    "pfxc-summary-2"
+  ],
+  "root_handoff": "/mnt/raid0/llm/tmp/ap-w66-preserve-quality-20261128/RESUME.md",
+  "row_publications": 0,
+  "smoke_or_inference_launched": false,
+  "state": "offline_qualified_held_for_host_health"
+}

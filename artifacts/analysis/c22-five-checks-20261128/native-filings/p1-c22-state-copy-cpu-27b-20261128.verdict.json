@@ -1,0 +1,57 @@
+{
+ "$schema": "epyc.filed.verdict.v1",
+ "agent_verdict": {
+  "answer": "CENSUS_COMPLETE",
+  "evaluator": "p1-state-copy",
+  "evidence": {
+   "path": "/workspace/.worktrees/q8-convcore-20261127/artifacts/analysis/p1-state-copy-c22-20261128/cpu-27b-discovery.json",
+   "sha256": "bc8d2266986a061d748a0fa66cbea29c6516ff546419ed75fad0e2c39ac79e4d"
+  },
+  "filed_by": "codex-v11-overview",
+  "rationale": "Census only. Exact C22 27B EPYC, 18 completed requests and 240 joined target forwards across the pinned 24-thread derived plain reference, convolution forwarding control, and independent same-environment repeat. Per-thread q2 placement, dispatch and next-barrier spans, output controls, and owned PID cleanup verified. Discovery result only.",
+  "scope": "C22 recurrent state copy discovery",
+  "verdict": "pass"
+ },
+ "answer": "CENSUS_COMPLETE",
+ "at": "2026-11-28T20:33:22+00:00",
+ "compute_burned": true,
+ "dry_run": false,
+ "end_line": "rc=0 time=2026-11-28T20:18:02Z reason=direct-run",
+ "end_record": "/mnt/raid0/llm/tmp/compute-flags/grants/p1-c22-state-copy-cpu-27b-20261128.ended",
+ "filed_at": "2026-11-28T20:33:22+00:00",
+ "filed_by": "codex-v11-overview",
+ "handoff_task": "kv-cache-program.md:KPF-STATE-COPY-CENSUS-DISCOVERY",
+ "id": "p1-c22-state-copy-cpu-27b-20261128",
+ "machine_checkable": false,
+ "manifest": "/mnt/raid0/llm/tmp/compute-flags/ready/p1-c22-state-copy-cpu-27b-20261128.json",
+ "native_result_path": "/mnt/raid0/llm/tmp/kv-prefix-fork/p1-state-copy-c22-20261128/cpu-27b/out/RESULT.json",
+ "outcome_class": "SCIENCE-VERDICT",
+ "owner": "codex-v11-overview",
+ "phase": "filing",
+ "rc": 0,
+ "reason": "Census only. Exact C22 27B EPYC, 18 completed requests and 240 joined target forwards across the pinned 24-thread derived plain reference, convolution forwarding control, and independent same-environment repeat. Per-thread q2 placement, dispatch and next-barrier spans, output controls, and owned PID cleanup verified. Discovery result only.",
+ "result_exists": true,
+ "result_format": "json",
+ "result_path": "/mnt/raid0/llm/tmp/kv-prefix-fork/p1-state-copy-c22-20261128/cpu-27b/out/RESULT.json",
+ "root_cause_family": null,
+ "row": "p1-c22-state-copy-cpu-27b-20261128",
+ "row_verdict": "pass",
+ "rule": "Pinned T0 C22 27B EPYC derived plain diagnostic. Count R and S through next barrier. One forwarding control and one same-env OFF2 repeat. Stop on three calibration plus three holdout requests per arm or the recorded cap. No serving claim.",
+ "smoke_identity": {
+  "job_sha256": "31b9185dac97a997e6b819b8c4d4124d455217e3c88c69bde3c97bdc10ba47d7",
+  "spec_sha256": "46122d1171c88b1a4cd9ec73a2f15c219d51b3f67c344ddbbf8091e5ade7e80a"
+ },
+ "source": "grant",
+ "tokens": {
+  "available": false,
+  "owner_slug": "codex-v11-overview",
+  "reason": "no rollout tokens attributed to the owner session today"
+ },
+ "values": {},
+ "verdict": {
+  "kind": "science",
+  "native_result_sha256": "d10fbf7d3efa4de4e04ac9d254df385301dfd6dfec231b4e60501160e5e2c9a6",
+  "result": "pass",
+  "status": "filed"
+ }
+}

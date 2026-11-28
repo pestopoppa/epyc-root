@@ -1,0 +1,1 @@
+Observed 2026-11-28 20:37:18 UTC with rocm-smi --showuse --showmeminfo vram --showpids. GPU busy 0%; no KFD PIDs; VRAM used 13074432 bytes. This is a post-cleanup status observation, not evidence about utilization during earlier captures. No reboot or GPU reset performed. Documentation-only light claim remains until final filing.

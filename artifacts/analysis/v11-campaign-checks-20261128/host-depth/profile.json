@@ -1,0 +1,769 @@
+{
+ "complete": true,
+ "row": "ak-q38fn-cpu-hostdepth-perf-20261125",
+ "handoff_task": "autokernel-loop.md:Q38FN-CPU-HOST-DEPTH-1",
+ "units": [
+  {
+   "content_sha256": "9b24dc7426b5695f6f9845a16ff3162035ffdd1f4bc32637765279478baae4f9",
+   "depth_target": 1000,
+   "host_ms_per_step": 4.1348,
+   "kind": "lifetime",
+   "load_s": 8.0,
+   "placement_ok": true,
+   "predicted_ms": 12723.459,
+   "predicted_n": 160,
+   "prompt_ms": 6505.395,
+   "prompt_n": 1000,
+   "samples": 5943,
+   "step_ms_window": 79.524,
+   "steps_in_window": 160,
+   "top_all": [
+    [
+     "libggml-cpu.so.0.16.0:ggml_vec_dot_q8_0_q8_0",
+     37.6547
+    ],
+    [
+     "libgomp.so.1.0.0:0x00000000000264f0",
+     9.1795
+    ],
+    [
+     "libggml-cpu.so.0.16.0:void (anonymous namespace)::mul_mat_qX_K_q8_K_IQ_1<(anonymous namespace)::DequantizerIQ3S>(int, void const*, unsigned long, DataInfo const&, int)",
+     6.2356
+    ],
+    [
+     "libggml-cpu.so.0.16.0:void (anonymous namespace)::mul_mat_qY_K_q8_2_X4_T<(anonymous namespace)::DequantizerQ6K_AVX2, 1>(int, void const*, unsigned long, DataInfo const&, int)",
+     4.9644
+    ],
+    [
+     "libggml-cpu.so.0.16.0:void gemv_q4_b32_8x8_q8_0_lut_avx<block<4, 8> >(int, float*, unsigned long, void const*, void const*, int, int, long long __vector(4)) [clone .isra.0]",
+     4.1348
+    ],
+    [
+     "libggml-cpu.so.0.16.0:ggml_vec_dot_f32",
+     2.9974
+    ],
+    [
+     "libggml-cpu.so.0.16.0:ggml_compute_forward_get_rows",
+     1.8198
+    ],
+    [
+     "libc.so.6:0x00000000001a19d2",
+     1.1106
+    ],
+    [
+     "libggml-cpu.so.0.16.0:ggml_compute_forward_mul_mat",
+     1.017
+    ],
+    [
+     "libggml-cpu.so.0.16.0:quantize_row_q8_0",
+     0.9902
+    ],
+    [
+     "libc.so.6:0x00000000001a197f",
+     0.9501
+    ],
+    [
+     "libggml-cpu.so.0.16.0:ggml_compute_forward_mul",
+     0.7895
+    ],
+    [
+     "libggml-cpu.so.0.16.0:ggml_compute_forward_flash_attn_ext_f16_one_chunk(ggml_compute_params const*, ggml_tensor*, int, int, long, long, float*, long)",
+     0.7226
+    ],
+    [
+     "libggml-cpu.so.0.16.0:ggml_compute_forward_rms_norm_mul_fused",
+     0.4817
+    ],
+    [
+     "libggml-cpu.so.0.16.0:ggml_compute_forward_gated_delta_net",
+     0.4014
+    ],
+    [
+     "libggml-cpu.so.0.16.0:ggml_vec_dot_f16",
+     0.3881
+    ],
+    [
+     "libggml-cpu.so.0.16.0:ggml_vec_dot_f32_4_avx512(int, float*, float const*, long, float const*)",
+     0.3078
+    ],
+    [
+     "libggml-cpu.so.0.16.0:void std::__adjust_heap<int*, long, int, __gnu_cxx::__ops::_Iter_comp_iter<cmp_top_k> >(int*, long, long, int, __gnu_cxx::__ops::_Iter_comp_iter<cmp_top_k>)",
+     0.281
+    ],
+    [
+     "libggml-cpu.so.0.16.0:ggml_compute_forward_concat",
+     0.281
+    ],
+    [
+     "libggml-cpu.so.0.16.0:void std::__introsort_loop<int*, long, __gnu_cxx::__ops::_Iter_comp_iter<cmp_argsort<(ggml_sort_order)1> > >(int*, int*, long, __gnu_cxx::__ops::_Iter_comp_iter<cmp_argsort<(ggml_sort_order)1> >)",
+     0.2542
+    ],
+    [
+     "[unknown]:0x00000000aff21710",
+     0.2275
+    ],
+    [
+     "libggml-cpu.so.0.16.0:ggml_vec_dot_bf16",
+     0.2275
+    ],
+    [
+     "libggml-cpu.so.0.16.0:void (anonymous namespace)::mul_mat_iqX_k_q8_K_AVX512<(anonymous namespace)::DequantizerIQ4XS, 1>(int, void const*, unsigned long, DataInfo const&, int)",
+     0.2007
+    ],
+    [
+     "libggml-cpu.so.0.16.0:ggml_ssm_conv_rows_f32(float const*, int, float const*, int, float*, int)",
+     0.1873
+    ],
+    [
+     "libggml-cpu.so.0.16.0:ggml_compute_forward_add_non_quantized",
+     0.1606
+    ]
+   ],
+   "top_host": [
+    [
+     "libc.so.6:0x00000000001a19d2",
+     1.1106
+    ],
+    [
+     "libc.so.6:0x00000000001a197f",
+     0.9501
+    ],
+    [
+     "[unknown]:0x00000000aff21710",
+     0.2275
+    ],
+    [
+     "libggml-cpu.so.0.16.0:ggml_ssm_conv_rows_f32(float const*, int, float const*, int, float*, int)",
+     0.1873
+    ],
+    [
+     "libggml-cpu.so.0.16.0:ggml_graph_plan",
+     0.1606
+    ],
+    [
+     "[unknown]:0xffffffff86400080",
+     0.1606
+    ],
+    [
+     "libllama.so.0.0.10728:llama_kv_cache::get_prev_tokens(llama_ubatch const&, unsigned int, std::vector<int, std::allocator<int> >&) const",
+     0.0669
+    ],
+    [
+     "libggml-cpu.so.0.16.0:ggml_mrope_cache_init(float, float, float, float, int*, bool, bool, float, float const*, float*, long, float, float, float*, float, float)",
+     0.0669
+    ],
+    [
+     "libggml-base.so.0.16.0:ggml_blck_size@plt",
+     0.0535
+    ],
+    [
+     "libggml-base.so.0.16.0:ggml_row_size",
+     0.0401
+    ],
+    [
+     "libggml-cpu.so.0.16.0:ggml::cpu::repack::tensor_traits<block_iq4_nl, 8l, 8l, (ggml_type)8>::compute_forward(ggml_compute_params*, ggml_tensor*)",
+     0.0401
+    ],
+    [
+     "libc.so.6:0x00000000001a1690",
+     0.0401
+    ],
+    [
+     "libggml-base.so.0.16.0:ggml_is_contiguous_0",
+     0.0401
+    ],
+    [
+     "libggml-cpu.so.0.16.0:ggml_backend_cpu_get_extra_buffer_types()",
+     0.0401
+    ],
+    [
+     "[unknown]:0xffffffff853aa5d1",
+     0.0268
+    ],
+    [
+     "libm.so.6:0x000000000007dc91",
+     0.0268
+    ],
+    [
+     "libggml-base.so.0.16.0:ggml_type_size@plt",
+     0.0268
+    ],
+    [
+     "libggml-cpu.so.0.16.0:llamafile_sgemm",
+     0.0268
+    ],
+    [
+     "libggml-cpu.so.0.16.0:memcpy@plt",
+     0.0268
+    ],
+    [
+     "libstdc++.so.6.0.35:std::_Rb_tree_increment(std::_Rb_tree_node_base*)",
+     0.0268
+    ],
+    [
+     "libggml-cpu.so.0.16.0:ggml_nrows@plt",
+     0.0268
+    ],
+    [
+     "libggml-base.so.0.16.0:ggml_is_empty",
+     0.0268
+    ],
+    [
+     "libc.so.6:0x00000000001a1644",
+     0.0268
+    ],
+    [
+     "[unknown]:0xffffffff850c8c74",
+     0.0268
+    ],
+    [
+     "[unknown]:0xffffffff8526d12e",
+     0.0134
+    ],
+    [
+     "libggml-base.so.0.16.0:ggml_is_contiguous",
+     0.0134
+    ],
+    [
+     "libggml-cpu.so.0.16.0:ggml_is_contiguous@plt",
+     0.0134
+    ],
+    [
+     "libc.so.6:0x00000000001a17a8",
+     0.0134
+    ],
+    [
+     "[unknown]:0xffffffff85522485",
+     0.0134
+    ],
+    [
+     "[unknown]:0xffffffff86269f31",
+     0.0134
+    ],
+    [
+     "libc.so.6:0x00000000001a1640",
+     0.0134
+    ],
+    [
+     "libggml-cpu.so.0.16.0:ggml_is_empty@plt",
+     0.0134
+    ],
+    [
+     "libc.so.6:strlen@plt",
+     0.0134
+    ],
+    [
+     "[unknown]:0xffffffff861e9c57",
+     0.0134
+    ],
+    [
+     "[unknown]:0xffffffff851dd856",
+     0.0134
+    ],
+    [
+     "libc.so.6:0x00000000001a1efa",
+     0.0134
+    ],
+    [
+     "libm.so.6:0x000000000007dc40",
+     0.0134
+    ],
+    [
+     "libm.so.6:0x000000000007dcbb",
+     0.0134
+    ],
+    [
+     "[unknown]:0xffffffff8526d262",
+     0.0134
+    ],
+    [
+     "[unknown]:0xffffffff85261016",
+     0.0134
+    ]
+   ],
+   "unit_id": "d1k",
+   "utc": "2026-11-25T10:53:14Z",
+   "valid": true,
+   "window_ms": 12723.9
+  },
+  {
+   "content_sha256": "720e778ba01cd06c265a3030dd0cb921ea124922c7bb4d9f56ac26eddb693a8a",
+   "depth_target": 32000,
+   "host_ms_per_step": 11.3829,
+   "kind": "lifetime",
+   "load_s": 8.0,
+   "placement_ok": true,
+   "predicted_ms": 17863.249,
+   "predicted_n": 160,
+   "prompt_ms": 326124.304,
+   "prompt_n": 32000,
+   "samples": 8387,
+   "step_ms_window": 111.659,
+   "steps_in_window": 160,
+   "top_all": [
+    [
+     "libggml-cpu.so.0.16.0:ggml_vec_dot_q8_0_q8_0",
+     36.1458
+    ],
+    [
+     "libgomp.so.1.0.0:0x00000000000264f0",
+     22.1002
+    ],
+    [
+     "libggml-cpu.so.0.16.0:void (anonymous namespace)::mul_mat_qX_K_q8_K_IQ_1<(anonymous namespace)::DequantizerIQ3S>(int, void const*, unsigned long, DataInfo const&, int)",
+     6.0709
+    ],
+    [
+     "libggml-cpu.so.0.16.0:void (anonymous namespace)::mul_mat_qY_K_q8_2_X4_T<(anonymous namespace)::DequantizerQ6K_AVX2, 1>(int, void const*, unsigned long, DataInfo const&, int)",
+     4.8328
+    ],
+    [
+     "libggml-cpu.so.0.16.0:ggml_compute_forward_rms_norm_mul_fused",
+     4.6464
+    ],
+    [
+     "libggml-cpu.so.0.16.0:void gemv_q4_b32_8x8_q8_0_lut_avx<block<4, 8> >(int, float*, unsigned long, void const*, void const*, int, int, long long __vector(4)) [clone .isra.0]",
+     4.42
+    ],
+    [
+     "libggml-cpu.so.0.16.0:void std::__adjust_heap<int*, long, int, __gnu_cxx::__ops::_Iter_comp_iter<cmp_top_k> >(int*, long, long, int, __gnu_cxx::__ops::_Iter_comp_iter<cmp_top_k>)",
+     4.4067
+    ],
+    [
+     "libllama.so.0.0.10728:llama_kv_cache::get_prev_tokens(llama_ubatch const&, unsigned int, std::vector<int, std::allocator<int> >&) const",
+     3.7277
+    ],
+    [
+     "libggml-cpu.so.0.16.0:ggml_cpu_fp16_to_fp32",
+     3.1686
+    ],
+    [
+     "libggml-cpu.so.0.16.0:ggml_vec_dot_f32",
+     2.7825
+    ],
+    [
+     "libggml-cpu.so.0.16.0:ggml_compute_forward_get_rows",
+     2.423
+    ],
+    [
+     "libc.so.6:0x00000000001a19d2",
+     1.0384
+    ],
+    [
+     "libggml-cpu.so.0.16.0:quantize_row_q8_0",
+     0.9985
+    ],
+    [
+     "libggml-cpu.so.0.16.0:ggml_compute_forward_flash_attn_ext_f16_one_chunk(ggml_compute_params const*, ggml_tensor*, int, int, long, long, float*, long)",
+     0.892
+    ],
+    [
+     "libc.so.6:0x00000000001a197f",
+     0.892
+    ],
+    [
+     "libggml-cpu.so.0.16.0:ggml_compute_forward_mul_mat",
+     0.892
+    ],
+    [
+     "libstdc++.so.6.0.35:std::_Rb_tree_increment(std::_Rb_tree_node_base*)",
+     0.7189
+    ],
+    [
+     "libggml-cpu.so.0.16.0:ggml_compute_forward_mul",
+     0.7189
+    ],
+    [
+     "libggml-cpu.so.0.16.0:ggml_mrope_cache_init(float, float, float, float, int*, bool, bool, float, float const*, float*, long, float, float, float*, float, float)",
+     0.5991
+    ],
+    [
+     "libggml-cpu.so.0.16.0:ggml_compute_forward_add_non_quantized",
+     0.5858
+    ],
+    [
+     "libggml-cpu.so.0.16.0:ggml_compute_forward_top_k",
+     0.4527
+    ],
+    [
+     "libggml-cpu.so.0.16.0:void std::__introsort_loop<int*, long, __gnu_cxx::__ops::_Iter_comp_iter<cmp_argsort<(ggml_sort_order)1> > >(int*, int*, long, __gnu_cxx::__ops::_Iter_comp_iter<cmp_argsort<(ggml_sort_order)1> >)",
+     0.426
+    ],
+    [
+     "[unknown]:0x00000000aff21710",
+     0.3994
+    ],
+    [
+     "libc.so.6:0x00000000001a179a",
+     0.3195
+    ],
+    [
+     "libc.so.6:0x00000000001a17a1",
+     0.3195
+    ]
+   ],
+   "top_host": [
+    [
+     "libllama.so.0.0.10728:llama_kv_cache::get_prev_tokens(llama_ubatch const&, unsigned int, std::vector<int, std::allocator<int> >&) const",
+     3.7277
+    ],
+    [
+     "libc.so.6:0x00000000001a19d2",
+     1.0384
+    ],
+    [
+     "libc.so.6:0x00000000001a197f",
+     0.892
+    ],
+    [
+     "libstdc++.so.6.0.35:std::_Rb_tree_increment(std::_Rb_tree_node_base*)",
+     0.7189
+    ],
+    [
+     "libggml-cpu.so.0.16.0:ggml_mrope_cache_init(float, float, float, float, int*, bool, bool, float, float const*, float*, long, float, float, float*, float, float)",
+     0.5991
+    ],
+    [
+     "[unknown]:0x00000000aff21710",
+     0.3994
+    ],
+    [
+     "libc.so.6:0x00000000001a179a",
+     0.3195
+    ],
+    [
+     "libc.so.6:0x00000000001a17a1",
+     0.3195
+    ],
+    [
+     "libc.so.6:0x00000000001a17b7",
+     0.2263
+    ],
+    [
+     "libc.so.6:0x00000000001a1794",
+     0.213
+    ],
+    [
+     "[unknown]:0xffffffff86400080",
+     0.1331
+    ],
+    [
+     "libc.so.6:0x00000000001a17a8",
+     0.1331
+    ],
+    [
+     "libllama.so.0.0.10728:void set_input_kq_mask_impl<unsigned short, true, false, true, false>(args_set_input_kq_mask const&, unsigned short*)",
+     0.1198
+    ],
+    [
+     "libggml-base.so.0.16.0:ggml_is_contiguous_0",
+     0.1198
+    ],
+    [
+     "libc.so.6:0x00000000001a17af",
+     0.1065
+    ],
+    [
+     "libllama.so.0.0.10728:llama_memory_hybrid_idx_context::set_input_qsa(ggml_tensor*, ggml_tensor*, ggml_tensor*, ggml_tensor*, llama_ubatch const*, unsigned int, bool) const",
+     0.0799
+    ],
+    [
+     "libggml-cpu.so.0.16.0:memcpy@plt",
+     0.0666
+    ],
+    [
+     "libc.so.6:0x00000000001a17c7",
+     0.0666
+    ],
+    [
+     "libggml-cpu.so.0.16.0:sincosf@plt",
+     0.0666
+    ],
+    [
+     "libggml-cpu.so.0.16.0:ggml_graph_plan",
+     0.0533
+    ],
+    [
+     "libc.so.6:0x00000000001a17bf",
+     0.0533
+    ],
+    [
+     "libm.so.6:0x000000000007e594",
+     0.0399
+    ],
+    [
+     "libggml-cpu.so.0.16.0:ggml::cpu::repack::tensor_traits<block_iq4_nl, 8l, 8l, (ggml_type)8>::compute_forward(ggml_compute_params*, ggml_tensor*)",
+     0.0399
+    ],
+    [
+     "libggml-cpu.so.0.16.0:ggml_ssm_conv_rows_f32(float const*, int, float const*, int, float*, int)",
+     0.0399
+    ],
+    [
+     "libggml-base.so.0.16.0:ggml_blck_size",
+     0.0399
+    ],
+    [
+     "libggml-cpu.so.0.16.0:ggml_nrows@plt",
+     0.0399
+    ],
+    [
+     "[unknown]:0xffffffff853aa5dd",
+     0.0399
+    ],
+    [
+     "libc.so.6:0x00000000001a17cf",
+     0.0399
+    ],
+    [
+     "[unknown]:0xffffffff853aa5d1",
+     0.0399
+    ],
+    [
+     "libc.so.6:0x00000000001a1640",
+     0.0399
+    ],
+    [
+     "[unknown]:0xffffffff853aa5d4",
+     0.0399
+    ],
+    [
+     "libggml-base.so.0.16.0:ggml_row_size",
+     0.0399
+    ],
+    [
+     "[unknown]:0x00000000aff21712",
+     0.0266
+    ],
+    [
+     "libggml-base.so.0.16.0:ggml_blck_size@plt",
+     0.0266
+    ],
+    [
+     "libllama.so.0.0.10728:llama_batch_allocr::ubatch_add(std::vector<int, std::allocator<int> > const&, unsigned int, bool)",
+     0.0266
+    ],
+    [
+     "libggml-base.so.0.16.0:ggml_type_size",
+     0.0266
+    ],
+    [
+     "libggml-cpu.so.0.16.0:ggml_backend_cpu_get_extra_buffer_types()",
+     0.0266
+    ],
+    [
+     "libm.so.6:0x000000000007e574",
+     0.0266
+    ],
+    [
+     "libc.so.6:0x00000000001a1644",
+     0.0266
+    ],
+    [
+     "libllama.so.0.0.10728:llama_memory_hybrid_context::llama_memory_hybrid_context(llama_memory_hybrid*, std::vector<llama_kv_cache::slot_info, std::allocator<llama_kv_cache::slot_info> >, std::vector<llama_ubatch, std::allocator<llama_ubatch> >)",
+     0.0266
+    ]
+   ],
+   "unit_id": "d32k",
+   "utc": "2026-11-25T10:59:12Z",
+   "valid": true,
+   "window_ms": 17865.5
+  }
+ ],
+ "verdict": "ATTRIBUTED",
+ "host_delta_ms_per_step": 7.2481,
+ "culprit": "libllama.so.0.0.10728:llama_kv_cache::get_prev_tokens(llama_ubatch const&, unsigned int, std::vector<int, std::allocator<int> >&) const",
+ "delta_rank": [
+  {
+   "symbol": "libllama.so.0.0.10728:llama_kv_cache::get_prev_tokens(llama_ubatch const&, unsigned int, std::vector<int, std::allocator<int> >&) const",
+   "delta_ms": 3.6608,
+   "d1k_ms": 0.0669,
+   "d32k_ms": 3.7277
+  },
+  {
+   "symbol": "libstdc++.so.6.0.35:std::_Rb_tree_increment(std::_Rb_tree_node_base*)",
+   "delta_ms": 0.6921,
+   "d1k_ms": 0.0268,
+   "d32k_ms": 0.7189
+  },
+  {
+   "symbol": "libggml-cpu.so.0.16.0:ggml_mrope_cache_init(float, float, float, float, int*, bool, bool, float, float const*, float*, long, float, float, float*, float, float)",
+   "delta_ms": 0.5322,
+   "d1k_ms": 0.0669,
+   "d32k_ms": 0.5991
+  },
+  {
+   "symbol": "libc.so.6:0x00000000001a17a1",
+   "delta_ms": 0.3195,
+   "d1k_ms": 0.0,
+   "d32k_ms": 0.3195
+  },
+  {
+   "symbol": "libc.so.6:0x00000000001a179a",
+   "delta_ms": 0.3195,
+   "d1k_ms": 0.0,
+   "d32k_ms": 0.3195
+  },
+  {
+   "symbol": "libc.so.6:0x00000000001a17b7",
+   "delta_ms": 0.2263,
+   "d1k_ms": 0.0,
+   "d32k_ms": 0.2263
+  },
+  {
+   "symbol": "libc.so.6:0x00000000001a1794",
+   "delta_ms": 0.213,
+   "d1k_ms": 0.0,
+   "d32k_ms": 0.213
+  },
+  {
+   "symbol": "[unknown]:0x00000000aff21710",
+   "delta_ms": 0.1719,
+   "d1k_ms": 0.2275,
+   "d32k_ms": 0.3994
+  },
+  {
+   "symbol": "libllama.so.0.0.10728:void set_input_kq_mask_impl<unsigned short, true, false, true, false>(args_set_input_kq_mask const&, unsigned short*)",
+   "delta_ms": 0.1198,
+   "d1k_ms": 0.0,
+   "d32k_ms": 0.1198
+  },
+  {
+   "symbol": "libc.so.6:0x00000000001a17a8",
+   "delta_ms": 0.1197,
+   "d1k_ms": 0.0134,
+   "d32k_ms": 0.1331
+  },
+  {
+   "symbol": "libc.so.6:0x00000000001a17af",
+   "delta_ms": 0.1065,
+   "d1k_ms": 0.0,
+   "d32k_ms": 0.1065
+  },
+  {
+   "symbol": "libllama.so.0.0.10728:llama_memory_hybrid_idx_context::set_input_qsa(ggml_tensor*, ggml_tensor*, ggml_tensor*, ggml_tensor*, llama_ubatch const*, unsigned int, bool) const",
+   "delta_ms": 0.0799,
+   "d1k_ms": 0.0,
+   "d32k_ms": 0.0799
+  },
+  {
+   "symbol": "libggml-base.so.0.16.0:ggml_is_contiguous_0",
+   "delta_ms": 0.0797,
+   "d1k_ms": 0.0401,
+   "d32k_ms": 0.1198
+  },
+  {
+   "symbol": "libc.so.6:0x00000000001a17c7",
+   "delta_ms": 0.0666,
+   "d1k_ms": 0.0,
+   "d32k_ms": 0.0666
+  },
+  {
+   "symbol": "libggml-cpu.so.0.16.0:sincosf@plt",
+   "delta_ms": 0.0666,
+   "d1k_ms": 0.0,
+   "d32k_ms": 0.0666
+  },
+  {
+   "symbol": "libc.so.6:0x00000000001a17bf",
+   "delta_ms": 0.0533,
+   "d1k_ms": 0.0,
+   "d32k_ms": 0.0533
+  },
+  {
+   "symbol": "libggml-base.so.0.16.0:ggml_blck_size",
+   "delta_ms": 0.0399,
+   "d1k_ms": 0.0,
+   "d32k_ms": 0.0399
+  },
+  {
+   "symbol": "libm.so.6:0x000000000007e594",
+   "delta_ms": 0.0399,
+   "d1k_ms": 0.0,
+   "d32k_ms": 0.0399
+  },
+  {
+   "symbol": "libc.so.6:0x00000000001a17cf",
+   "delta_ms": 0.0399,
+   "d1k_ms": 0.0,
+   "d32k_ms": 0.0399
+  },
+  {
+   "symbol": "[unknown]:0xffffffff853aa5dd",
+   "delta_ms": 0.0399,
+   "d1k_ms": 0.0,
+   "d32k_ms": 0.0399
+  },
+  {
+   "symbol": "[unknown]:0xffffffff853aa5d4",
+   "delta_ms": 0.0399,
+   "d1k_ms": 0.0,
+   "d32k_ms": 0.0399
+  },
+  {
+   "symbol": "libggml-cpu.so.0.16.0:memcpy@plt",
+   "delta_ms": 0.0398,
+   "d1k_ms": 0.0268,
+   "d32k_ms": 0.0666
+  },
+  {
+   "symbol": "[unknown]:0x00000000aff21712",
+   "delta_ms": 0.0266,
+   "d1k_ms": 0.0,
+   "d32k_ms": 0.0266
+  },
+  {
+   "symbol": "libllama.so.0.0.10728:llama_batch_allocr::ubatch_add(std::vector<int, std::allocator<int> > const&, unsigned int, bool)",
+   "delta_ms": 0.0266,
+   "d1k_ms": 0.0,
+   "d32k_ms": 0.0266
+  },
+  {
+   "symbol": "libggml-base.so.0.16.0:ggml_type_size",
+   "delta_ms": 0.0266,
+   "d1k_ms": 0.0,
+   "d32k_ms": 0.0266
+  },
+  {
+   "symbol": "libm.so.6:0x000000000007e574",
+   "delta_ms": 0.0266,
+   "d1k_ms": 0.0,
+   "d32k_ms": 0.0266
+  },
+  {
+   "symbol": "libllama.so.0.0.10728:llama_memory_hybrid_context::llama_memory_hybrid_context(llama_memory_hybrid*, std::vector<llama_kv_cache::slot_info, std::allocator<llama_kv_cache::slot_info> >, std::vector<llama_ubatch, std::allocator<llama_ubatch> >)",
+   "delta_ms": 0.0266,
+   "d1k_ms": 0.0,
+   "d32k_ms": 0.0266
+  },
+  {
+   "symbol": "libc.so.6:0x00000000001a1640",
+   "delta_ms": 0.0265,
+   "d1k_ms": 0.0134,
+   "d32k_ms": 0.0399
+  },
+  {
+   "symbol": "[unknown]:0xffffffff853aa5d1",
+   "delta_ms": 0.0131,
+   "d1k_ms": 0.0268,
+   "d32k_ms": 0.0399
+  },
+  {
+   "symbol": "libggml-cpu.so.0.16.0:ggml_nrows@plt",
+   "delta_ms": 0.0131,
+   "d1k_ms": 0.0268,
+   "d32k_ms": 0.0399
+  }
+ ],
+ "step_ms": {
+  "d1k": 79.524,
+  "d32k": 111.659
+ },
+ "utc": "2026-11-25T10:59:16Z",
+ "store": "/mnt/raid0/llm/kernels/builds/cpu-20261124-98ff8a42a-c21",
+ "rule": "ATTRIBUTED iff host (non-ggml-compute) main-thread ms/step grows >= 1.0 from d1k to d32k",
+ "cpus": "48-71",
+ "membind": 2,
+ "threads": 24,
+ "polar": "PASS"
+}

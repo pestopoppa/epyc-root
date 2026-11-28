@@ -5265,6 +5265,13 @@ Operator-approved 2026-10-20 via research intake (plan sha256 1dc83054706ca0bae0
       · model: Qwen3.6-35B-A3B-MTP-Q8_0 · build: C22 ce6fcbbde · harness: matched natural worker continuations and independent graders · region: MI210 on the recorded q3 affinity
       · stop rule: use two cases in opposite orders, reverse each unresolved case at most once, stop for a reproducible correctness regression or a failed grader control, and report inconclusive when neither arm yields accepted work.
       · inputs: [v11 decision and paired worker protocol](../../docs/reports/v11-performance-closeout.md), [quality controls](../../docs/reports/autopilot-w66-cpu-quality-q012.md)
+  - [x] **AP-W66-PRESERVE-QUALITY-PREP** [non-inference] Freeze the solvable repair and independent held-out case, graders and controls, identical stock tool access, equal budgets, arm order and reset-safe per-pair launch packet. ✅ 2026-11-28 [no-belief: offline grader and worker qualification; no model comparison]
+        · done when: accepted positive, failing base, same-content receipt substitution, permissive checkpoint, strict format and first-wire/tool controls pass and the sealed resume packet is retained.
+        · gate: none
+        · inputs: [checkpoint packet](../../artifacts/analysis/ap-w66-preserve-quality-20261128/README.md)
+    - The exact-identity repair is a compacted ~16.8k predecessor with a known accepted successor; the held-out PFXC summary uses a separate ~70k history. The prior OFF56 64.5-second gain is not attributed to these new cases. Grading separates strict format, substantive accuracy and independently accepted repair bytes. Summary format permits omitted inapplicable sections, as its actual prompt does.
+    - No GPU smoke or scored natural continuation has started. Publish only after the required host-health reset and the N10 owner's clean GPU handoff. Two frozen cases use opposite initial orders and at most one reversal each. Original and preserved arms remain explicit regardless of the current serving default; scheduler stays 0/0.
+
 
 - [x] **AP-W66-LOOP** [non-inference] Project the phase evidence into the existing eval report and exercise the planner's shadow decision on a held-out trace. ✅ 2026-11-27 [belief: cc] Orchestrator main 03e002c9 records optional phase evidence. Held-out prefix, decode and unknown controls produced five advisory journal events. [Replay](../../artifacts/analysis/ap-w66-loop/README.md).
       · done when: the actual report and journal entry point distinguish prefill, decode and insufficient evidence with source receipts, pass legacy/missing-counter controls, and preserve quality-qualified goodput.

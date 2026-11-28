@@ -1,0 +1,147 @@
+diff --git a/handoffs/active/autokernel-loop.md b/handoffs/active/autokernel-loop.md
+index 7f09e6fed..9fe807cd8 100644
+--- a/handoffs/active/autokernel-loop.md
++++ b/handoffs/active/autokernel-loop.md
+@@ -5345,6 +5345,15 @@ PARKED 2026-11-22: tree verify on MI210 loses at every tested config (T12 0.92
+       · gate: none        · inputs: `research/deep-dives/intake-nov27-kernel-systems/stage3-plan.md` `research/deep-dives/intake-nov27-kernel-systems/intake-3010.md`
+ 
+ MI210 census complete. Dense 27B emitted no F32 weight matmul across 74 and 82 verify forwards in two request windows. A3B C21 already reused weights on its narrow F32 MMVF route. The wide frozen-v10 router hotspot has a served-tested chunked comparator. [Census and replay](../../research/deep-dives/mi210-matmul-census-20261127/README.md) The cross-device brief retains its EPYC blocked-GEMV versus NUMA-local GEMM comparison. [belief: cc]
++- [ ] **GDN-VEC4-ROUTE-AUDIT** [inference] Trace exact C22 gfx90a 27B DFlash2 verify, plain K=1 and A3B MTP GDN, SOFT_MAX and SUM_ROWS routes.
++      · model: Qwen3.8-27B-Q8_0 with DFlash2-Q8_0 and Qwen3.6-35B-A3B-MTP-Q8_0 · build: gpu-20261126-ce6fcbbde-c22-composite, source tree equivalent to b1e1864cb · harness: sealed external semantic observer plus rocprof and exact library/code-object hashes
++      · metric(dir): scalar-load and short-reduction observed ms/request lower; exact eligible counts descriptive · rule: nominate only material recoverable exposure with deterministic output/state controls, no KEEP from discovery · region: serialized MI210 q3 CPU184–191 or claimed88–95,184–191 · est: provisional480s, rebook from actual smoke
++      · stop rule: finish both disjoint request windows per model and one source-supported speculation-off 27B request, or stop for identity, placement, trace, semantic-join or deadline failure. Preserve missing coverage separately from zero.
++      · done when: GDN-VEC4-ROUTE-AUDIT.json binds exact executed kernels and semantic shapes to complete request windows, classifies scalar/vector eligibility and missing cases, and records short-reduction exposure for the paired census.
++      · gate: none        · inputs: `research/deep-dives/intake-nov28-gdn-serving/intake-3033.md`
++- [ ] **SHORT-REDUCE-DISPATCH** [non-inference] Count SOFT_MAX and SUM_ROWS with at most eight columns in retained and admitted C22 served GPU traces, including A3B router normalization.
++      · done when: SHORT-REDUCE-DISPATCH.json records exact eligible calls, shape and dispatch joins, summed observed time and full-request upper bounds, including complete zero coverage or explicit unresolved bins.
++      · gate: none        · inputs: `research/deep-dives/intake-nov28-gdn-serving/stage3-plan.md`
+ 
+ 
+ 
+diff --git a/handoffs/active/briefs/KPF-STATE-COPY-CENSUS.md b/handoffs/active/briefs/KPF-STATE-COPY-CENSUS.md
+index f566e0a20..5827deb5c 100644
+--- a/handoffs/active/briefs/KPF-STATE-COPY-CENSUS.md
++++ b/handoffs/active/briefs/KPF-STATE-COPY-CENSUS.md
+@@ -2,26 +2,26 @@
+ schema: epyc.brief.v1
+ id: KPF-STATE-COPY-CENSUS
+ box_text_sha: t:19928690759e7d07
+-author: intake
+-written: '2026-11-26'
+-accepted: auto
++author: owner
++written: '2026-11-28'
++accepted: owner
+ where:
++- epyc-root:research/deep-dives/intake-nov28-gdn-serving/intake-3035.md
+ - epyc-root:handoffs/active/kv-cache-program.md
+-- epyc-root:research/deep-dives/intake-nov26-kernels/9644.md
+-approach: 'Pin trace and source revisions plus the initial state; follow each pointer, dtype and byte count across gather,
+-  transition and scatter. Compare direct-write candidates to current device replay counts. Include a later trace and poisoned
+-  non-target slots. Report unresolved copies separately; stop at no remaining transfer. Require unique destination slots and
+-  read-before-write fences before any aliasing experiment. Count residual transitions separately from the host checkpoint
+-  copy already covered by Q8-SERVED-CKPT-COPY-1.
++approach: 'Separate the existing snapshot-write work from read-side identity-row gathers on exact C22 recipes. Join actual
++  slot, dtype, ownership and copy observations before summing eligible bytes and time. Retain snapshot, replay, BF16/custom
++  and alias exclusions, and admit a direct view only after local headroom and reset/reuse/replay/rollback controls justify
++  it.
+ 
+   '
+ acceptance: KPF-STATE-COPY-CENSUS.json contains slot, dtype, source, destination, bytes, barrier, phase. Every state-sized
+   copy in the pinned paths has one owner or an explicit unresolved alias.
+-non_goals: []
++non_goals:
++- production changes or a speedup claim from source or discovery evidence
+ tier: local
+ grounded:
+-  at: '2026-11-26'
++  at: '2026-11-28'
+   blobs:
+-    epyc-root:handoffs/active/kv-cache-program.md: 2711f1bf442a85a9d70e2fe437b06fcd51124bab
+-    epyc-root:research/deep-dives/intake-nov26-kernels/9644.md: 79ff2d372c5d521a4ba3745b49c643a4dd71e08e
++    epyc-root:research/deep-dives/intake-nov28-gdn-serving/intake-3035.md: 904d24ef9a27d572a17c26e47c589b6588f5b766
++    epyc-root:handoffs/active/kv-cache-program.md: e4a1f5481d59543afa825ddf3e8b23b7a5242a8d
+ ---
+diff --git a/handoffs/active/kv-cache-program.md b/handoffs/active/kv-cache-program.md
+index 2711f1bf4..87bdd60b6 100644
+--- a/handoffs/active/kv-cache-program.md
++++ b/handoffs/active/kv-cache-program.md
+@@ -1957,6 +1957,14 @@ Operator-approved 2026-10-31 (plan revision 2, `research/intake-stage3-plan-2026
+ - [ ] **KPF-STATE-COPY-CENSUS** [non-inference] Trace recurrent-state ownership and residual state-sized copies across rollback, slot reuse and phase transitions on CPU and HIP.
+       · done when: KPF-STATE-COPY-CENSUS.json contains slot, dtype, source, destination, bytes, barrier, phase. Every state-sized copy in the pinned paths has one owner or an explicit unresolved alias.
+       · gate: none        · inputs: `handoffs/active/kv-cache-program.md`
++      · read-side extension: preserve the snapshot-write census and separately classify identity-row gather eligibility, logical bytes, actual copy spans and aliases on C22, including snapshot/replay, BF16/custom gathers and slot ordering. A direct view advances only when eligible cost exceeds matching local serving noise and reset, slot-reuse, replay and rollback state checks pass.
++  - [ ] **KPF-STATE-COPY-CENSUS-DISCOVERY** [inference] Measure C22 27B Q8_0 and Qwen3.6-35B-A3B recurrent input gathers on MI210 and EPYC for the parent ownership census.
++        · done when: per-forward CPU/HIP receipts classify gathered and eligible bytes and observed time or attributable bounds, with separate snapshot, reset and ordinary decode bins and explicit missing/alias cases. Exact-zero eligibility is a scoped outcome, and discovery cannot qualify a speedup.
++        · gate: none        · inputs: `handoffs/active/briefs/KPF-STATE-COPY-CENSUS.md`
++        · model: 27B Q8_0 with DFlash2 where specified; Qwen3.6-35B-A3B-MTP-Q8_0 with actual signed MTP/CPU settings · build: C22 ce6fcbbde, tree-equivalent b1e1864cb; immutable CPU/HIP stores · harness: source-bound external operation observer and original request/graph receipts
++        · metric(dir): eligible gathered bytes and copy ms per forward lower; exposure count descriptive · rule: nominate a view only for measured headroom above matching local repeat variation and exact state controls; no KEEP from discovery · region: EPYC q2 CPUs48–71,144–167 or serialized MI210/q3 CPUs88–95,184–191 · est: provisional CPU1800s/GPU600s, rebook from actual readiness
++        · stop rule: complete three training and three held-out requests per admitted frame, or stop for exact-zero applicable work, missing dispatch identity, invalid instrumentation, STOP or bounded deadline. No new candidate implementation without eligible-cost and state-safety justification.
++
+ 
+ ## Track: heterogeneous-slot-fabric-residency
+ <!-- gate: none -->
+@@ -2921,6 +2929,12 @@ HSF PROFILE-6 R13 original whole-host run ended 06:06:06Z rc75 during A2 profile
+ - [ ] **KV-NONDET-FIRST-DIFF** [non-inference] Add fixed-width repeat and cross-width first-divergence comparisons to the long-context determinism diagnosis using retained inputs and dispatch receipts.
+       · done when: KV-NONDET-FIRST-DIFF.json contains prompt_sha, repeat_pair, width_pair, first_different_op, reduction_route. Each replay distinguishes within-width variation from width-dependent differences or records missing inputs.
+       · gate: none        · inputs: `handoffs/active/kv-cache-program.md`
++- [ ] **KPF-PRESSURE-RESTORE-REPLAY** [inference] Replay eligible unified-KV RAM-cache restore failures against both incumbent idle-save settings and bounded save-before-purge/retry recovery.
++      · model: existing 15M CPU fixture for functional controls; recorded 27B serving inputs only if body and recipe custody support target replay · build: isolated C22 experimental server against pinned CPU store, with actual mapped candidate code proof · harness: matched unified-RAM-cache idle ON/OFF, cache-disabled and split-slot controls
++      · metric(dir): failed restores, fresh recompute and peer-stall seconds lower; successful exact-state recovery higher · rule: no eligible failures closes inspected scope; copying that erases the benefit rejects expansion; tiny-model timing has functional scope only · region: CPU q1 four allocated cores; any target replay separately booked · est: provisional900s functional/build screen
++      · stop rule: finish finite paired policy/negative controls or stop on no eligible episodes, state mismatch, missing source/fixture identity, peer stalls without headroom, STOP or bounded deadline. Qualified serving performance remains with its owning protocol.
++      · done when: KPF-PRESSURE-RESTORE-REPLAY.json binds eligible original episodes and source/recipe, records baseline and candidate controls, restore/recompute and peer-stall outcomes or explicit missing evidence, and gives a scoped carry, stop or inconclusive disposition.
++      · gate: none        · inputs: `research/deep-dives/intake-nov28-gdn-serving/intake-3044.md`
+ 
+ ### Unified KV (`--kv-unified`) stack rollout and shared-pool serving
+ 
+diff --git a/handoffs/active/quantization-and-low-bit.md b/handoffs/active/quantization-and-low-bit.md
+index fe7ec537c..323128566 100644
+--- a/handoffs/active/quantization-and-low-bit.md
++++ b/handoffs/active/quantization-and-low-bit.md
+@@ -2,7 +2,7 @@
+ 
+ > **Fold destination** (BRF-T1-F5, BRF-T1-1, route 1a, 2026-11-02): renamed from `exl3-cpu-mi210-implementation.md`; absorbs 2 handoff(s) as `## Track:` sections at the end of this file (`iqk-iquant-enablement.md`, `tq3-quantization-evaluation.md`). The body above the first track is the former `exl3-cpu-mi210-implementation.md`.
+ 
+-**Scratch**: `/mnt/raid0/llm/tmp/exl3-graph-replay/` · worktrees: `/mnt/raid0/llm/worktrees/exl3-graph-*` (new graph-replay work; historical evidence paths below remain unchanged)
++**Scratch**: `/mnt/raid0/llm/tmp/exl3-graph-replay/`, `/mnt/raid0/llm/tmp/p3-iq23-sign-c22-20261128/` (P3 proof/census, retain through review) · worktrees: `/mnt/raid0/llm/worktrees/exl3-graph-*` (new graph-replay work; historical evidence paths below remain unchanged)
+ 
+ **Status**: active experimental implementation program
+ **Row**: INF-80
+@@ -380,6 +380,9 @@ can be completed.
+ - [ ] **IQ4-PERM-PLACEMENT** [non-inference] Compare emitted permutes, register pressure, waits and MFMA issue for observed IQ4_XS/NL hot shapes; inventory MMQ separately from MMVQ. Require exact nibble/scale/sign reconstruction and an attributable decode bottleneck before moving decode or extending the design to EXL3.
+       · done when: Freeze the full nibble, sign and scale oracle and retained kernel traces; compare existing permute helper with alternative decode-to-issue placement at equal layout. On wave64 price VGPR occupancy, 64 KB LDS per CU, memory stalls, MFMA issue and spills. Reject a numerical mismatch; require improvement on later actual shapes before a served trial. CPU analogue is lane-local byte shuffles plus widened signed dot, measured separately.
+       · gate: none        · inputs: `research/deep-dives/intake-nov27-kernel-systems/stage3-plan.md` `research/deep-dives/intake-nov27-kernel-systems/intake-3007.md` `research/deep-dives/intake-nov27-kernel-systems/intake-3021.md`
++- [ ] **IQ23-SWAR-COVERAGE** [non-inference] Classify eligible IQ2/IQ3 decode operations and exhaustively compare carry-free signed-byte negation against the incumbent register-parity decode.
++      · done when: IQ23-SWAR-COVERAGE.json binds codebooks and enumerated type/sign/code pairs, retains every mismatch and excluded zero/minimum-value case, and reports exact applicable trace exposure before any kernel nomination.
++      · gate: none        · inputs: `research/deep-dives/intake-nov28-gdn-serving/intake-3034.md`
+ 
+ ### iqk IQ-quant Enablement — shipped in v8, residual research active
+ 
+diff --git a/handoffs/active/vidya-belief-substrate-program.md b/handoffs/active/vidya-belief-substrate-program.md
+index d3c440f25..b9fa3d14b 100644
+--- a/handoffs/active/vidya-belief-substrate-program.md
++++ b/handoffs/active/vidya-belief-substrate-program.md
+@@ -4969,3 +4969,8 @@ W66 extends the preceding canary performance wiring task to the shadow journal,
+       · done when: a mixed-terminal source fixture projects supported original evidence only, reports missing/failed cells, and its real planning reader passes the canary without a new grading rule.
+       · gate: none
+       · inputs: [source and native scope](../../artifacts/analysis/v11-campaign-checks-20261128/README.md), `scripts/vidya/adapters/README.md`
++
++- [ ] **VB-C22-EXPOSURE-SCREENS-WIRE** [non-inference] Capture original C22 state-copy, GDN/reduction, IQ2/IQ3 arithmetic and unified-RAM-cache pressure records prospectively, preserving source/frame/operation identities, missing cases, native controls and discovery scope.
++      · done when: each producer's first applicable record projects through its existing source-class carrier and shared grade without invented warrant, with mixed valid/invalid controls and a matching planning-context canary before any wired claim.
++      · gate: none
++      · inputs: `scripts/vidya/adapters/README.md`, [approved five-check source plan](../../research/deep-dives/intake-nov28-gdn-serving/stage3-plan.md)
+diff --git a/scripts/vidya/adapters/README.md b/scripts/vidya/adapters/README.md
+index 91000ff28..1a567c456 100644
+--- a/scripts/vidya/adapters/README.md
++++ b/scripts/vidya/adapters/README.md
+@@ -16,6 +16,10 @@ Canonical spec: [`docs/design/vidya-pilot-spec.md` §4.7](../../../docs/design/v
+ | Taskflow local-worker canary rounds (`/mnt/raid0/llm/tmp/taskflow-stage1-{canary,cpu}-*/job.py` and `taskflow-finish-*/job.py` / `ws58-a3b-pilot-20261126/runtime/{pilot,unit}.py` row-owned proxy + `scripts/coordination/taskflow/dispatch.py`, including canonical full-tools `worker/receipt.json`, `correction/receipt.json`, isolated checks and terminal `ledger.jsonl`, prospective) | Per-request `out/requests.jsonl` or `out-{cpu,gpu}/requests.jsonl` (slot, prompt_n/cache_n, prefill and decode tok/s, response latency, upstream first-token and client-delivered first-token latency, draft_n/draft_accepted, aborted, bad_tool_args, lane_path_repairs, body_ref to the gzipped full request body); per-task `out/results.jsonl` (unit `np<N>:<key>`, verdict, failure_class, edits, wall_s, per-task perf); per-phase `RESULT.json` (verified rate, decode split, prefix hit, MTP token-weighted and per-request); `proofs.json` (kernel lib sha + marker, model ino/sha, derived/canonical recipe identity, granted CPUs); task features from `TASKS.json`. Real-dispatch pilot additionally retains per-attempt `EXECUTION-MANIFEST.json` (loaded module hashes), pinned external source bundles, approval/claim receipts, and separate independent-main acceptance; automated advisory verification is not landing acceptance | `VB-TASKFLOW-CANARY-WIRE`: bind model/kernel/recipe/grant identity and the harness commit at write time; project per-task verified outcome (model tier 35B vs 27B, arm, task features) and per-phase perf through the existing measurement carrier and shared `ClaimTuple.grade()`. Rounds before the write hook (r1-r8) enter only as committed-conclusion OBSERVATIONS from `docs/design/taskflow-stage1-canary-findings.md`. No new ladder; planning-context canary required before wired. |
+ | taskflow canary perf (results.jsonl) | Per-unit verdict, failure class, arm, model, thinking, token, wall and performance fields from taskflow canary `out/results.jsonl`; incomplete lines remain pending. | `VB-TASKFLOW-CANARY-PERF-WIRE`: prospectively bind source and runtime custody at write time and project through the existing carrier and shared `claim_tuple.grade()`; no retrospective measurement warrant or new ladder. Planning-context canary required. |
+ | Signed C22 serving-shape native cells | `epyc.np_ctx_depth_matrix.v1` per-cell observations bind the actual grant/affinity, source/runtime and model contents, boot/health, frozen inputs, completion counts, prefix reuse and in-window residency. Preserve capacity, failure, incomplete, short-decode and A/A-futility states. | `VB-C22-SIGNED-MATRIX-WIRE`; use the existing measurement carrier and shared grade, with no second ladder. The prepared Research successor and fake-server tests are software evidence, not native serving results; require the actual planning-context canary before calling the loop wired. |
++| C22 recurrent input-copy census | Original operation/node, slot, dtype, source/destination, row order, bytes and timing definition, backend/phase, snapshot/replay and alias predicates, immutable source/runtime and request identities, train/holdout and invalid/missing cases. Keep historical exposure, exact-upstream eligibility and broader design headroom distinct. | `VB-C22-EXPOSURE-SCREENS-WIRE`; extend the existing measurement carrier and shared grade only. Discovery is non-promotable and never supplies release warrant. |
++| C22 GDN and short-reduction dispatch census | Exact executed symbol/code object/ISA, semantic tensor shape and op-to-kernel join, request/phase boundaries, actual dtype/stride/alignment/lane mapping, complete/unknown coverage, per-call and full-request time with observer overhead stated. Preserve zero hits only with complete scope. | `VB-C22-EXPOSURE-SCREENS-WIRE`; retain producer-native validity and the same shared grade. Static width is not measured coalescing or served speed. |
++| IQ2/IQ3 signed-byte equivalence screen | Frozen codebook/type and sign/code pairs, incumbent and proposed algebra, complete enumeration, mismatch and excluded zero/minimum-value cases, applicable executed op counts and source/runtime identities. | `VB-C22-EXPOSURE-SCREENS-WIRE`; arithmetic software controls remain distinct from native performance observations; no extra grading ladder. |
++| Unified-KV RAM-cache restore pressure episodes | Original launch/request/session and cache limits, actual idle policy, failed restore/purge/save/retry events, prefix match and fresh recompute, bytes and blocked ticks, peers and visible gaps when available, historical/C22 and mock/native distinctions with missing fields explicit. | `VB-C22-EXPOSURE-SCREENS-WIRE`; reuse the existing cache/measurement carrier and grade, preserving the prior UFH14-LB7 stall source rather than retrofitting a timing warrant. |
+ | C22 N10-only helper qualification | Prospective matched C22 repeats and N10-only comparisons retain source and artifact hashes, mapped HIP libraries, executed helper identity, exact token and source-cluster identities, original absolute-limit verdict, numerical-rule freeze and authority, runtime repeat floor, paired source-cluster uncertainty, operator results, helper time, unprofiled prefill throughput and all native outcomes. | Extend `VB-KQROUTE-1`; project through its existing measurement carrier and `claim_tuple.grade()`. A natural-route MoE comparison has end-to-end scope; the CPU relative-KLD rule supplies no GPU authority. No promotion or planning-canary claim without its required receipt. |
+ | W66 serving-phase shadow decisions and local-worker recovery replays | Linked serving receipts, optional phase intervals, diagnostic recommendations, intervention opportunity, actual warning delivery and owner acceptance. The q0–q2 CPU prefix diagnostic retains its launch, placement samples, native counters and four literal-response checks. The paired CPU real-task continuation in `artifacts/analysis/ap-w66-cpu-quality-q012` preserves its shared checkpoint, failed repairs, independent grades and terminal/late counters. AP-W66-PAIR additionally retains each pinned target and peer hash, reconstructed predecessor/cache receipt, pair order, streamed TTFT, native prefill/decode and MTP counters, overlap, resource proof and task-output acceptance. AP-W66-BUDGET retains both budget flags, first mixed controller state, static snapshot hashes, arm order, both output caps, native mixed/nonmixed iteration records and quantile definitions, peer delivered TTFT and elapsed until both finish. AP-W66-PRESERVE-QUALITY additionally freezes solvable and held-out case identities, accepted positives and failing/substituted/format controls, independent predecessor restores, equal tool and work budgets, natural tool transcripts, blind independent artifact grades and accepted tasks per non-overlapping elapsed hour. | Extend the existing `VB-TASKFLOW-CANARY-PERF-WIRE` scope below. Keep observed counts, counterfactual actions, and prospective outcomes distinguishable. Record missing fields and request, trial and policy identity. Retain content-changing prefix treatments and unverified intermediate tool outputs with their own status. |
+ | Target-precision GGUF catalog preflight (`epyc.target-precision.catalog-comparison.v1`, prospective) | Complete shard-aware name/shape catalog comparison, source reader identity, inspected paths and catalog digests; causal gate always unresolved | `VB-TARGET-PRECISION-CATALOG-WIRE`: bind pinned source/header identities at write time and project static structural observations through the existing diagnostic carrier and `claim_tuple.grade()`; no new ladder, weight-equivalence claim or historical measurement warrant. Planning-context canary pending. |

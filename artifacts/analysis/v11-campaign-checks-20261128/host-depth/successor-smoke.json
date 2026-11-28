@@ -1,0 +1,7 @@
+{
+ "verdict": "PASS",
+ "rc": 0,
+ "reason": "1 visit in 108.8 s, load 6.0 s, knob engaged 1, d1k 6.18 tok/s (smoke skips d32k: tok_s=None)",
+ "ok": true,
+ "utc": "2026-11-28T16:12:36Z"
+}

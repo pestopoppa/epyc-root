@@ -1,0 +1,120 @@
+{
+  "check": "P15 / KPF-PRESSURE-RESTORE-REPLAY",
+  "disposition": "LOCAL_EXPOSURE_CONFIRMED_C22_FUNCTIONAL_RECOVERY_ONLY",
+  "owner": "kv-cache-program / kv-prefix-fork-and-paged-attention",
+  "root_plan_commit": "0befe763b62eb4186b04cbf3c16c5be7181dd177",
+  "orchestrator_contract_commit": "fdc58a45da6ca60b71e0dff2df9fbfb6c41c8836",
+  "c22_champion": "b1e1864cb6e9f8a012b0be422e6c72ab477ded62",
+  "c22_build_commit": "ce6fcbbde1ee58f165283fbfe74910f47bb2efba",
+  "c22_source_tree": "260f90a4b83e1d113761b2302caeec32fb501333",
+  "proposed_source_series": [
+    "8de0f3f22",
+    "7935166ff",
+    "ad4f4cae1"
+  ],
+  "retained_native_evidence": {
+    "backend": "127.0.0.1:8083",
+    "model": "Qwen3.8-27B-Q8_0",
+    "device": "MI210",
+    "era": "historical v10",
+    "source": "historical-census.json",
+    "launch_records": 11,
+    "launch_records_default_idle_save": 6,
+    "launch_records_explicit_idle_save_off": 5,
+    "native_unified_windows": 21,
+    "native_unified_primary_task_launches": 5107,
+    "native_primary_task_launches_all_layouts": 7520,
+    "capacity_restore_failure_events": 5,
+    "pressure_purges": 10,
+    "pressure_purge_tokens": 596728,
+    "decode_pressure_warnings": 445,
+    "complete_denominator_of_returning_requests": null,
+    "complete_denominator_of_restore_attempts": null,
+    "matched_request_body_bundles": 0,
+    "matched_peer_stream_bundles": 0,
+    "cases": [
+      {
+        "task": 68297,
+        "restore_failure_line": 44334,
+        "idle_save": "startup confirms eager save on",
+        "available_kv_cells_requested": 28622,
+        "attempted_target_bytes": 1154085244,
+        "matching_prompt_fraction_logged": 1.0,
+        "fresh_tokens": 28363,
+        "cached_tokens": 0,
+        "native_prompt_eval_ms": 51662.14,
+        "interpretation": "Confirmed prior full-prefix cache candidate and complete re-prefill. Sequence identity available as the native task; application request/session identity is absent."
+      },
+      {
+        "task": 392165,
+        "restore_failure_line": 198882,
+        "idle_save": "unknown from exact launch argv; post-launch RAM eviction is visible",
+        "available_kv_cells_requested": 51242,
+        "attempted_target_bytes": 1942166044,
+        "fresh_tokens": null,
+        "cached_tokens": null,
+        "interpretation": "A RAM target restore failed for capacity and early prefill started at one batch. The run was cancelled, and the original logical prefix cannot be resolved."
+      },
+      {
+        "task": 393039,
+        "restore_failure_line": 199124,
+        "idle_save": "unknown from exact launch argv; post-launch RAM eviction is visible",
+        "available_kv_cells_requested": 87899,
+        "attempted_target_bytes": 3219295924,
+        "fresh_tokens": 39084,
+        "cached_tokens": null,
+        "interpretation": "The selected cache target was substantially larger than the newly evaluated prompt. Request-prefix identity is absent."
+      },
+      {
+        "task": 396570,
+        "restore_failure_line": 199852,
+        "idle_save": "unknown from exact launch argv",
+        "available_kv_cells_requested": 87899,
+        "attempted_target_bytes": 3219295924,
+        "fresh_tokens": null,
+        "cached_tokens": null,
+        "interpretation": "Early prefill started at one batch. The same serialized byte count as task 393039 does not establish cache-entry or session identity."
+      },
+      {
+        "task": 408673,
+        "restore_failure_line": 202212,
+        "idle_save": "unknown from exact launch argv; post-launch RAM eviction is visible",
+        "available_kv_cells_requested": 81191,
+        "attempted_target_bytes": 2985589204,
+        "fresh_tokens": 39877,
+        "cached_tokens": null,
+        "interpretation": "The selected cache target was substantially larger than the newly evaluated prompt. Request-prefix identity is absent."
+      }
+    ],
+    "task_68297_event_replay": {
+      "target_pool_cells": 196608,
+      "idle_slot_1_tokens_at_release": 168953,
+      "target_restore_cells": 28622,
+      "conditional_pre_purge_free_cells": 27655,
+      "conditional_pre_purge_shortfall_cells": 967,
+      "condition": "One cell per logged resident token and no unobserved consumers. Slots 0, 2, and 3 were last observed cleared; all slots reported idle immediately before the capacity failure.",
+      "outcome": "The observed occupancy makes a retry after clearing slot 1 plausible. Candidate survival under the actual purge save and its transfer duration are unknown. The OFF counterfactual requires a new timeline from the same request bodies."
+    }
+  },
+  "functional_screen": {
+    "raw": [
+      "functional-first.json.gz",
+      "functional-repeat.json.gz"
+    ],
+    "summary": "functional-summary.json",
+    "content_receipt": "build-receipt.json",
+    "test_scope": "15M CPU fixture, both idle policies, independent purge and retry schedules, later fixed schedule, tight-cap replacement, split and RAM-off controls. Native C22 state transfer via private DSO and ratified C22 executable.",
+    "missing": [
+      "exact 27B request bodies and template inputs",
+      "historical peer SSE",
+      "retained historical serialized state",
+      "current-shape production pressure holdout",
+      "27B MI210 candidate and incumbent transfer costs",
+      "explicit failed-draft transactional regression"
+    ]
+  },
+  "decision": "Keep the isolated source and diagnostics. Require a source-pinned 27B replay with verified exact trace custody, both idle policies, peer output and overlap timing, and applicable host preflight before a serving decision.",
+  "no_production_changes": true,
+  "no_paid_calls": true,
+  "proposed_source_ref": "pestopoppa/llama.cpp:codex/c22-p15-idle-recovery-20261128@ad4f4cae1"
+}
