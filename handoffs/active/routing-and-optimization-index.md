@@ -10,7 +10,7 @@
 
 | ID | Track | Handoff | Next action | Deps |
 |----|-------|---------|-------------|------|
-| RTG-02 | autopilot continuous optimization | [autopilot-program.md](autopilot-program.md) | After the authorized host reset and N10 GPU handoff, run AP-W66-PRESERVE-QUALITY on the two frozen natural-work cases | — |
+| RTG-02 | autopilot continuous optimization | [autopilot-program.md](autopilot-program.md) | Run the frozen A3B natural-completion pairs after N10 releases MI210, then grade outputs independently. | — |
 | RTG-08 | context folding progressive | [context-and-token-economy.md](context-and-token-economy.md) | Operator answers Enable decision (options A-D); build shadow flag; CTX-HO-1 is standalone | — |
 | RTG-09 | decision aware routing | [routing-program.md](routing-program.md) | DAR-SPLIT-1 re-run on fresh snapshot, then RTG-DUR-1 baseline refresh; EG2 boundary in RTG-EG2-1 | — |
 | RTG-22 | non inference backlog | [engineering-hygiene-backlog.md](engineering-hygiene-backlog.md) | TOOLPERM+AGENTFILE-INJECT after prod relaunch+matrix refresh; CTX-DEPTH after v11; NIB2-102.b; NIB2-77 11-16; LOOP-54 CI; refactor | — |

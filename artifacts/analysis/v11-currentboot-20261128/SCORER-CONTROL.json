@@ -1,0 +1,24 @@
+{
+  "schema": "epyc.n10.parallel_score_control.v1",
+  "status": "PASS_BYTE_IDENTICAL",
+  "analysis": "24 Q38FN C22 source clusters; same frozen input, exact raw captures, JSON result and original cluster/position order",
+  "serial_receipt": {
+    "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-calibration-20261128-r2/out/Q38FN-C22-repeat1.json",
+    "sha256": "0ccba612788633d3d25e03975a3bb5d676f679091c7d46b8254c9372e91b7814"
+  },
+  "parallel_score_sha256": "a8f118bf2c276d47c1118673272857d89ce2ff58bac155b484d32437eede1cfd",
+  "raw_reference_sha256": "fa394a76bf6e89a0721aaf3808747f19de48cdba9cbbe78dde1f69c28c5f83ad",
+  "raw_treatment_sha256": "c581cd77c93303ba749ff5d2665a52b52416eaa0ce7f96b626708bb19adde10d",
+  "parallel_impl_sha256": "d0c544ef2d01707be7008eb47505f0bd1bfd82ff5374b2205569adfa72b3ad20",
+  "worker_entry_sha256": "b48cc2d5ac743283cb7d5fa7beef2395c3826f0054fa51361f4c9f1ad9aa9c76",
+  "observed_mask": [
+    48,
+    49,
+    50,
+    51,
+    52,
+    53
+  ],
+  "claim_role": "build, own narrow CPU claim; no model execution",
+  "qualification_reads": 0
+}
