@@ -37,4 +37,6 @@ The independently authored Markdown fallback landed with permanent regression co
 
 After the pilot, Taskflow gained private retention of in-scope partial patches at a confirmed hard stop. Two stock OpenCode sandbox runs exercised the request ceiling. One retained an exact-base, replayable 180-byte patch and the other refused an out-of-scope patch. Both left the dispatch lane untouched. This makes rejected work available for later inspection without granting acceptance. [Adapter and receipt contract](../../scripts/coordination/taskflow/harness/opencode_derived/README.md)
 
-Next: RTG-02 should retain an independent all-table check on similar formatting tasks and count fallback work when evaluating paid-token savings.
+Followthrough retained regressions for the counts, eligible, runnable, load-blocked and operator-gated tables and JSON source preservation. Owners can now declare required output surfaces on the normal dispatcher check configuration. Missing command coverage prevents acceptance. [Coverage contract](../design/taskflow-dispatcher.md#checks-for-multiple-output-surfaces)
+
+Next: RTG-02 owns applying this coverage contract when preparing future task-specific validators.
