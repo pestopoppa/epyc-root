@@ -1,0 +1,30 @@
+{
+ "busy_flag": "OVER-DECLARED busy_fraction: declared 1, measured 0.151; right-size the shape/claim",
+ "dryrun_log": "/mnt/raid0/llm/tmp/compute-flags/dryrun/ak-q38fn-cpu-hostdepth-gate-20261125-r3/launcher.out",
+ "elapsed_s": 159,
+ "ended": "rc=75 time=2026-11-28T21:51:23Z reason=partial-native-incomplete",
+ "engine_sha256": "b1d8feafc1fe3ea374a555c02342e069991efa8a2b8b82a144303b92eea8c922",
+ "first_progress": "smoke_predicate exited 0",
+ "first_progress_s": 620,
+ "first_unit_at": "2026-11-28T21:51:22Z",
+ "id": "ak-q38fn-cpu-hostdepth-gate-20261125-r3",
+ "launcher_sha256": "a210eccbdc64a28acd95c372e0af542d01562e8df886074f834f20d4f29b49ec",
+ "measured_busy_fraction": 0.151,
+ "measured_claimed_cpus": 24,
+ "measured_threads": 3.635,
+ "passed_at": "2026-11-28T21:51:27Z",
+ "progress_rule": "smoke_predicate",
+ "regions": "48-51",
+ "residency_evidence": null,
+ "result_format": "json",
+ "result_path": "/mnt/raid0/llm/tmp/ak-q38fn-cpu-hostdepth-gate-20261125-r3/out/RESULT.json",
+ "smoke_identity": {
+  "job_sha256": "4539673be8ef8e76b6b95616ab297657fbf718cc769b5db9afffe868553bd89e",
+  "spec_sha256": "58d20711428d1082b6f3747667eb464b44bf01601525bfb7a6b2b949c4b48bd2"
+ },
+ "smoke_measure": "/mnt/raid0/llm/tmp/ak-q38fn-cpu-hostdepth-gate-20261125-r3/out-smoke/smoke_measure.json",
+ "smoke_measure_sha256": null,
+ "units": 0,
+ "vram_used_max_bytes": null,
+ "warning": null
+}

@@ -1,0 +1,74 @@
+{
+  "schema": "epyc.q38fn_joint_draft_inputs.v1",
+  "source_corpus_sha256": "fa4e0d6bea9c47b307178094b5bd48ef325d84e3aa007e16a31aa74ac4a9dec4",
+  "accuracy": {
+    "path": "promotion_quality_questions.json",
+    "sha256": "1532906b4a754673937027e73e2023d8eee7ed5d08f084c207a60ac81460adb1",
+    "suite_counts": {
+      "mmlu_pro": 200,
+      "gpqa": 195
+    },
+    "seed": 42,
+    "temperature": 0,
+    "max_tokens": 4096,
+    "reasoning": "off"
+  },
+  "joint": {
+    "cases": [
+      {
+        "id": "archive-retrieval",
+        "max_tokens": 384,
+        "grading": {
+          "method": "trimmed exact match",
+          "answer": "TRILLIUM-083-CEDAR"
+        },
+        "path": "archive-retrieval.txt",
+        "sha256": "bce0d99f09dc6cb91faf8bd6a0c666a61743a691e052f163e151e19782da22ad",
+        "utf8_bytes": 230374
+      },
+      {
+        "id": "night-report-continuation",
+        "max_tokens": 512,
+        "grading": {
+          "method": "blinded independent rubric",
+          "require_all": [
+            "two verified copies",
+            "third copy pending retry at 21:20 UTC",
+            "operations authorizes public release",
+            "incident closes only after the third copy is verified"
+          ],
+          "reject": "inventing a verified third copy, a public release, or an already-closed incident"
+        },
+        "path": "night-report-continuation.txt",
+        "sha256": "d98c981fdbc422a5160fbcc70124c70d361126e245645b59094dbcdde02adbf8",
+        "utf8_bytes": 230597
+      }
+    ],
+    "seed": 42,
+    "temperature": 0,
+    "reasoning": "off",
+    "arms": [
+      "baseline",
+      "joint",
+      "baseline-repeat"
+    ],
+    "diagnostic_arms_if_joint_regresses": [
+      "window-only",
+      "vocab-only"
+    ],
+    "placement": {
+      "threads": 96,
+      "parallel": 1,
+      "context": 262144,
+      "cpus": "0-95",
+      "numa": "interleave=all"
+    },
+    "minimum_effective_prompt_tokens_exclusive": 40000,
+    "runtime_controls": {
+      "LLAMA_MTP_DRAFT_WINDOW": "4096",
+      "LLAMA_MTP_DRAFT_SINK": "64",
+      "LLAMA_MTP_DRAFT_WINDOW_MIN_POS": "40000"
+    },
+    "witness": "Live tokenizer and evaluated request prove >40000 input tokens. Require positive emitted drafts, window markers, vocabulary sub-head activation, bound executable/libraries, exact grant and decoded token IDs. Record full request timings, acceptance and task outcomes."
+  }
+}

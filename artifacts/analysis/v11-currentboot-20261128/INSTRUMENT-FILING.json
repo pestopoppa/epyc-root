@@ -1,0 +1,24 @@
+{
+  "slug": "n10-currentboot-instrument-20261128",
+  "state": "progress",
+  "box": "MMID-HELPER-N10-CURRENTBOOT-INSTRUMENT",
+  "task_text": "Validate the current-boot N10 instrument and freeze calibration",
+  "ticks": [
+    "**MMID-HELPER-N10-CURRENTBOOT-INSTRUMENT**"
+  ],
+  "progress_md": "Instrument and frozen calibration complete; parent fidelity and speed remain open.",
+  "paths": [
+    "artifacts/analysis/v11-currentboot-20261128/README.md",
+    "artifacts/analysis/v11-currentboot-20261128/C22-CALIBRATION-SUMMARY.json",
+    "artifacts/analysis/v11-currentboot-20261128/T0-SUMMARY.json",
+    "artifacts/analysis/v11-currentboot-20261128/FROZEN-EVALUATION.json"
+  ],
+  "belief": "cc",
+  "message": "Record operator-directed N10 instrument validation and frozen calibration",
+  "verdict": "INSTRUMENT_VALID: 892/892 operators, 26/26 shapes, ten calibration captures; floors 0.002621/0.001219 nats permit heldout; no candidate verdict",
+  "evidence": {
+    "artifact_class": "native instrument and repeat calibration; current-boot deviation retained",
+    "paths": [],
+    "commands": []
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "schema": "epyc.n10.currentboot.t0_summary.v1",
+  "authority": "non-promotable current-boot instrument correctness observation",
+  "standard_uptime_preflight_passed": false,
+  "authorization": {
+    "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/AUTHORIZATION.json",
+    "sha256": "6f5153319607fb1926225982318d7eac203c0056b139655a015731cdb8674e0d"
+  },
+  "executable": "external capture binary as sealed for initial prep",
+  "sole_factor": {
+    "declared_factor": "C22 plus the one top-10 helper source commit with travelling tests",
+    "same_capture_binary_sha256": "38f52cd63c52b6376d7fbd7b339a33e0ee9eed82987d83b3d4e2aa579ddee13a",
+    "same_normalized_config_sha256": "f5db2cb0dae320272b03c60398117794215772a89e813393ecc7b45a56576463",
+    "same_normalized_environment": {
+      "PATH": "/usr/bin:/bin",
+      "LD_LIBRARY_PATH": "<store>/bin:/opt/rocm/lib",
+      "HIP_VISIBLE_DEVICES": "0",
+      "HSA_OVERRIDE_CPU_AFFINITY_DEBUG": "0",
+      "OMP_NUM_THREADS": "8",
+      "OPENBLAS_NUM_THREADS": "1",
+      "FILLER_ID": "codexni-mmid-n10-t0-exact-20261128-r2"
+    }
+  },
+  "builds": {
+    "C22": {
+      "source": "ce6fcbbde1ee58f165283fbfe74910f47bb2efba",
+      "source_tree": "260f90a4b83e1d113761b2302caeec32fb501333",
+      "identity_sha256": "094423051b8904cce373ed2087391b7de17004c230d85c0e68bf5d8bc0e21cb6",
+      "store_sums_sha256": "a04da4395f920e844cd78dffb3050b5033048283291ffc472864b58f3ed21e26",
+      "ldd_sha256": "71e5bc5c489c0eee5075bd7d84b1cdc24c653784a5d581d49457d3a4d6c8741d",
+      "binary_sha256": "38f52cd63c52b6376d7fbd7b339a33e0ee9eed82987d83b3d4e2aa579ddee13a",
+      "store": "/mnt/raid0/llm/kernels/builds/gpu-20261126-ce6fcbbde-c22-composite"
+    },
+    "N10": {
+      "source": "21dee95ae1136f2e797dba329c52358e511991e2",
+      "source_tree": "0c3efe411c66415b11178c8a729f699004be6cbf",
+      "identity_sha256": "f534828c80e91e2ca9105a0918a615799b22d3c2f7a07a552740bb9737d5845b",
+      "store_sums_sha256": "c4c9f4a29df7b7cc8769a7c955e61c0ed92d28fca41bb8f4bb7334673109db7c",
+      "ldd_sha256": "f6e0857b2004eb8520a7b750544156689f28701ad8859eee271a07e233f0d56c",
+      "binary_sha256": "38f52cd63c52b6376d7fbd7b339a33e0ee9eed82987d83b3d4e2aa579ddee13a",
+      "store": "/mnt/raid0/llm/kernels/builds/gpu-20261128-21dee95ae-c22-n10"
+    }
+  },
+  "exact_dispatch_receipt": {
+    "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-t0-exact-20261128-r2/out/smoke-09olaz75/RESULT.json",
+    "sha256": "15b2aae925ebb76a98af0acef52d057cdde6fd006c8f46febe81199bd1a8be36"
+  },
+  "exact_dispatch": {
+    "C22": {
+      "receipt": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-t0-exact-20261128-r2/out/smoke-09olaz75/C22.json",
+        "sha256": "f3c123ce2aebb0d21fabe462c5d66d66652d6fd8425f5b7e875d723781621730"
+      },
+      "raw_logits": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-t0-exact-20261128-r1/out/smoke-9bt4cila/C22.logits",
+        "sha256": "b3f3492784281ce3a3898f95b0da8e9fdb1e64099dbaa1a3ea0f58e409b94760"
+      },
+      "helper_trace": {
+        "trace": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-t0-exact-20261128-r1/out/smoke-9bt4cila/C22-trace/k_kernel_trace.csv",
+        "sha256": "e40e75033a08b637f309a387d72e551f826c9bc0e04a2562dd4bc722fe75a9c0",
+        "dispatch_counts": [
+          {
+            "template": 0,
+            "grid_x": 32768,
+            "workgroup_x": 64,
+            "count": 570
+          }
+        ]
+      },
+      "shape": [
+        4,
+        255,
+        248320
+      ],
+      "all_finite": true,
+      "identity_kl_nats": 0.0,
+      "identity_js_max_abs_residual_nats": 6.896504403560504e-17,
+      "identity_js_tolerance_nats": 1.7763568394002505e-15,
+      "identity_same_top_pct": 100.0,
+      "retired_owned_pids": [
+        "2434498"
+      ],
+      "foreign_kfd": [],
+      "observed_tid_scope": [
+        [
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191
+        ]
+      ]
+    },
+    "N10": {
+      "receipt": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-t0-exact-20261128-r2/out/smoke-09olaz75/N10.json",
+        "sha256": "602a57e537936f5bbab0940655f1bd067decf544db253c324377d1f24d40b544"
+      },
+      "raw_logits": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-t0-exact-20261128-r2/out/smoke-09olaz75/N10.logits",
+        "sha256": "b79a464809ddbc181c46a002629b0be06aa52ca1081eb135268fc1edcf5d7b90"
+      },
+      "helper_trace": {
+        "trace": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-t0-exact-20261128-r2/out/smoke-09olaz75/N10-trace/k_kernel_trace.csv",
+        "sha256": "0d5a5eb2b5cb3849e8ac99b6cab3b31cf606aae7ae921a95a5994c573ed70561",
+        "dispatch_counts": [
+          {
+            "template": 10,
+            "grid_x": 32768,
+            "workgroup_x": 64,
+            "count": 570
+          }
+        ]
+      },
+      "shape": [
+        4,
+        255,
+        248320
+      ],
+      "all_finite": true,
+      "identity_kl_nats": 0.0,
+      "identity_js_max_abs_residual_nats": 1.0133625552730882e-16,
+      "identity_js_tolerance_nats": 1.7763568394002505e-15,
+      "identity_same_top_pct": 100.0,
+      "retired_owned_pids": [
+        "4006391"
+      ],
+      "foreign_kfd": [],
+      "observed_tid_scope": [
+        [
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191
+        ]
+      ]
+    }
+  },
+  "analytic_oracle": {
+    "expected_kl_nats": 0.5493061443340549,
+    "expected_js_nats": 0.13081203594113697,
+    "observed_kl_nats": 0.5493061443340547,
+    "observed_js_nats": 0.13081203594113694
+  },
+  "operator_receipt": {
+    "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-t0-ops-20261128-r1/out/smoke-daaofh2k/RESULT.json",
+    "sha256": "06879b443ed6c118b69ad1a2b0164cccaca7c1dd1bed51de7b28289a4916fa64"
+  },
+  "operator_counts": {
+    "passed": 892,
+    "total": 892,
+    "backend": "OK",
+    "passed_travelling": 26,
+    "required_travelling": 26,
+    "missing_travelling": [],
+    "failed_travelling": []
+  },
+  "operator_native_log": {
+    "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-t0-ops-20261128-r1/out/smoke-daaofh2k/MUL_MAT_ID.log",
+    "sha256": "72b8c8ae0b1a3995cfcad9dd37b996a46e66cf2f45d31ea7758986be33e9c326"
+  },
+  "operator_retired_owned_pids": [
+    "2469354"
+  ],
+  "prior_attempts": [
+    {
+      "receipt": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-ops-gpu-20261128-r2/out/TERMINAL-smoke.json",
+        "sha256": "429b5d31c6f93895b8c272b90ad4e9536cb819d8611d5eec2458a36c81561b6c"
+      },
+      "disposition": "Wrapper refused one interleaved status line; old raw replay confirms all 26 present and passing, clean full run above controls."
+    },
+    {
+      "receipt": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-t0-exact-20261128-r1/out/TERMINAL-smoke.json",
+        "sha256": "888dd093e2768489c485a9fd9f203ee55bc4560016d5d2dae167cc5bc198350b"
+      },
+      "disposition": "Wrapper required exact floating-point JS zero; C22 raw replay under corrected identity bound and dedicated N10 visit."
+    }
+  ],
+  "scope": {
+    "production_q38fn": "architect_general :8074 CPU-only NUMA_FULL; MI210 helper is relevant to separately exercised hybrid GPU recipe",
+    "quality_or_speed_verdict": null,
+    "qualification_dataset_executions": 0
+  }
+}

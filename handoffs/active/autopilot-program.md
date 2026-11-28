@@ -6,7 +6,7 @@
 
 > **Fold destination** (BRF-T1-F20, BRF-T1-1, route 1a, 2026-11-02): renamed from `autopilot-continuous-optimization.md`; absorbs 11 handoff(s) as `## Track:` sections at the end of this file (`autopilot-dashboard-fidelity-audit-2026-07-22.md`, `autopilot-decision-plane-audit-2026-07-22.md`, `batched-edit-parallel-apply.md`, `bep-dcp-falsification-harness.md`, `evidence-plane-event-sourcing-and-narrative.md`, `evidence-plane-instrument-repair.md`, `evidence-plane-ledger-and-sequential-verdicts.md`, `loops-and-dashboards-audit-2026-07-05.md`, `objective-task-rate-goodput.md`, `orchestration-robustness-audit-2026-07-11.md`, `scaffold-autopilot-cost-lever-deployment.md`). The body above the first track is the former `autopilot-continuous-optimization.md`.
 
-**Scratch**: `/mnt/raid0/llm/tmp/codex3-apme3-p66-checkpoint-20261031/` (checkpoint metadata scratch) · `/mnt/raid0/llm/tmp/ap-w66-preserve-quality-20261128`
+**Scratch**: `/mnt/raid0/llm/tmp/codex3-apme3-p66-checkpoint-20261031/` (checkpoint metadata scratch) · `/mnt/raid0/llm/tmp/ap-w66-preserve-quality-20261128` · `/mnt/raid0/llm/tmp/ap-w66-preserve-currentboot-20261128.ppQM6w1l`
 
 > **Current checkpoint — 2026-09-25.** AutoPilot remains intentionally stopped; inference resources are operator-owned. Production baseline evidence is ratified on the frozen v10 kernel. Any restart remains a separate explicit operator action. The immediate research-intake path freezes the existing EPYC replay inputs under **AP-DGM-PROV**, runs the Shinka-style control in **SEQ-SHINKA-1**, and only then adds DGM/HGM formulas under **AP-DGM-SEL**. No selector, objective transform, or autonomous-science result has production authority.
 
@@ -5270,8 +5270,10 @@ Operator-approved 2026-10-20 via research intake (plan sha256 1dc83054706ca0bae0
         · gate: none
         · inputs: [checkpoint packet](../../artifacts/analysis/ap-w66-preserve-quality-20261128/README.md)
     - The exact-identity repair is a compacted ~16.8k predecessor with a known accepted successor; the held-out PFXC summary uses a separate ~70k history. The prior OFF56 64.5-second gain is not attributed to these new cases. Grading separates strict format, substantive accuracy and independently accepted repair bytes. Summary format permits omitted inapplicable sections, as its actual prompt does.
-    - No GPU smoke or scored natural continuation has started. Publish only after the required host-health reset and the N10 owner's clean GPU handoff. Two frozen cases use opposite initial orders and at most one reversal each. Original and preserved arms remain explicit regardless of the current serving default; scheduler stays 0/0.
+    - No GPU smoke or scored natural continuation has started. The operator subsequently directed current-boot execution without reboot; publish after the N10 owner's clean GPU handoff and retain the health deviation. Two frozen cases use opposite initial orders and at most one reversal each. Original and preserved arms remain explicit regardless of the current serving default; scheduler stays 0/0.
 
+
+  The operator directed execution without reboot on 2026-11-28. Frozen source/input/grader and stock-client custody checks pass; pair windows must cover both arms and cleanup. Publish only after the explicit N10 GPU handoff, since publisher smoke itself makes a model request. No quality row or candidate output has run in this current-boot phase yet. [Current instruction](../../artifacts/analysis/v11-currentboot-20261128/AUTHORIZATION.json)
 
 - [x] **AP-W66-LOOP** [non-inference] Project the phase evidence into the existing eval report and exercise the planner's shadow decision on a held-out trace. ✅ 2026-11-27 [belief: cc] Orchestrator main 03e002c9 records optional phase evidence. Held-out prefix, decode and unknown controls produced five advisory journal events. [Replay](../../artifacts/analysis/ap-w66-loop/README.md).
       · done when: the actual report and journal entry point distinguish prefill, decode and insufficient evidence with source receipts, pass legacy/missing-counter controls, and preserve quality-qualified goodput.

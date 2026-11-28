@@ -1,0 +1,48 @@
+{
+  "schema": "epyc.n10.t0_mmid_route.v1",
+  "gpu_recipe": "Q38FN hybrid exact -ngl 99 -ncmoe 999 -b 2048 -ub 512",
+  "arms": {
+    "C22": {
+      "helper_template": 0,
+      "dispatch_count": 570,
+      "immediate_next_kernel_on_same_queue": {
+        "void quantize_mmq_q8_1": 570
+      },
+      "wave_size": 64,
+      "expert_blocks": 512,
+      "trace": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-t0-exact-20261128-r1/out/smoke-9bt4cila/C22-trace/k_kernel_trace.csv",
+        "sha256": "e40e75033a08b637f309a387d72e551f826c9bc0e04a2562dd4bc722fe75a9c0"
+      },
+      "route_log": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-t0-exact-20261128-r1/out/smoke-9bt4cila/C22.log",
+        "sha256": "65e6d65594a8c5502c7731765cd0cda017672d19e131b2d6cf1663a2a46d7a5a"
+      },
+      "q8_0_mmq_log_count": 18
+    },
+    "N10": {
+      "helper_template": 10,
+      "dispatch_count": 570,
+      "immediate_next_kernel_on_same_queue": {
+        "void quantize_mmq_q8_1": 570
+      },
+      "wave_size": 64,
+      "expert_blocks": 512,
+      "trace": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-t0-exact-20261128-r2/out/smoke-09olaz75/N10-trace/k_kernel_trace.csv",
+        "sha256": "0d5a5eb2b5cb3849e8ac99b6cab3b31cf606aae7ae921a95a5994c573ed70561"
+      },
+      "route_log": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-t0-exact-20261128-r2/out/smoke-09olaz75/N10.log",
+        "sha256": "2cfaac38339c2342a862b6d46705752ae066df0c254f420b47549bbadc63ecc2"
+      },
+      "q8_0_mmq_log_count": 18
+    }
+  },
+  "interpretation": "The observed workload dispatches through MMQ on both builds; every traced helper is followed by quantize_mmq_q8_1 on the same queue. Level-one route logger separately prints Q8_0 paths and omits other quant types.",
+  "static_callers": {
+    "MMQ": "mmq.cu:238, quantized MUL_MAT_ID; optional inverse map for broadcast quantization",
+    "MMF": "mmf.cu:87, floating MUL_MAT_ID when ncols_dst > 16; forward map"
+  },
+  "cpu_production_route": "Architect_general Q38FN :8074 is configured NUMA_FULL CPU-only. The GPU helper is exercised by the separate hybrid candidate recipe."
+}

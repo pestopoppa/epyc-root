@@ -1,0 +1,246 @@
+{
+  "schema": "epyc.n10.currentboot.heldout_summary.v1",
+  "models": [
+    {
+      "model": "Q38FN",
+      "evidence": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-heldout-q38fn-20261128-r2/out/RESULT.json",
+        "sha256": "e6c8487d1f8f94489e15e960275f66524c6a2ae7c6877f34682ff4757f7e6cf9"
+      },
+      "terminal_grant": {
+        "path": "/mnt/raid0/llm/tmp/compute-flags/grants/codexni-mmid-n10-heldout-q38fn-20261128-r2.ended",
+        "sha256": "0b762c21fb6f14d317b82e3330ed9776513043a36966af34d72062d2145aa8b5"
+      },
+      "freeze": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/FROZEN-EVALUATION.json",
+        "sha256": "c27e6272f9d9548a92ccf67a042d81df32a85bb0b8917d4ecf1c9c96a5e8b90a"
+      },
+      "protocol": {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/PROTOCOL.json",
+        "sha256": "12848c353943d6a397c4030ef1b92852437cbf81d8b00c36b35e58f08636572d"
+      },
+      "standard_uptime_preflight_passed": false,
+      "ratified": false,
+      "visits": [
+        {
+          "unit_id": "Q38FN-reference",
+          "receipt": {
+            "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-heldout-q38fn-20261128-r2/out/Q38FN-reference.json",
+            "sha256": "5c9214f3a3486e1877592db9ce8cf5b2fc8a082e413e51920b78533291fa3d0f"
+          },
+          "raw": {
+            "format": "raw-fp32",
+            "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-heldout-q38fn-20261128-r2/out/attempts/Q38FN-reference-duuaqttb/Q38FN-reference.logits",
+            "uncompressed_sha256": "8afcbf8dd9d4737a39f605e9e9986def31ec687acbe139baa7df1a5d8d17416d",
+            "bytes": 6078922776
+          },
+          "retired_owned_pids": [
+            "313462"
+          ],
+          "capture_utc": "2026-11-28T22:11:55Z"
+        },
+        {
+          "unit_id": "Q38FN-pair1-C22",
+          "receipt": {
+            "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-heldout-q38fn-20261128-r2/out/Q38FN-pair1-C22.json",
+            "sha256": "54ca3d7419ef098a52dce1d8fd803967e960611d41be1b9e9ee00b5c2c483eb7"
+          },
+          "raw": {
+            "format": "raw-fp32",
+            "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-heldout-q38fn-20261128-r2/out/attempts/Q38FN-pair1-C22-i5zqv6n9/Q38FN-pair1-C22.logits",
+            "uncompressed_sha256": "106836d0fa8afc0ae43f4b148ee9d3a25b3c2c0367114944bdc40ec836e3aca4",
+            "bytes": 6078922776
+          },
+          "retired_owned_pids": [
+            "372811"
+          ],
+          "capture_utc": "2026-11-28T22:13:10Z"
+        },
+        {
+          "unit_id": "Q38FN-pair1-N10",
+          "receipt": {
+            "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-heldout-q38fn-20261128-r2/out/Q38FN-pair1-N10.json",
+            "sha256": "7c32ef1eeab238f5816789603e111cab1aaf3ca579365e5351837839c0306b95"
+          },
+          "raw": {
+            "format": "raw-fp32",
+            "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-heldout-q38fn-20261128-r2/out/attempts/Q38FN-pair1-N10-12b9od_z/Q38FN-pair1-N10.logits",
+            "uncompressed_sha256": "88aada3f11ed499d7dc2f7c0b50e2e2cb2ba556ed8548cc5be55e03d7985dcbd",
+            "bytes": 6078922776
+          },
+          "retired_owned_pids": [
+            "558142"
+          ],
+          "capture_utc": "2026-11-28T22:14:36Z"
+        },
+        {
+          "unit_id": "Q38FN-pair2-N10",
+          "receipt": {
+            "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-heldout-q38fn-20261128-r2/out/Q38FN-pair2-N10.json",
+            "sha256": "6a863806c353bc3c674f2fb25751a1651e17db2e559ac787c675555e00acb45d"
+          },
+          "raw": {
+            "format": "raw-fp32",
+            "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-heldout-q38fn-20261128-r2/out/attempts/Q38FN-pair2-N10-5l4m71r3/Q38FN-pair2-N10.logits",
+            "uncompressed_sha256": "72188fb16f1739045c7c09ae3204104209442c98719997cf86091b8bb30ed90d",
+            "bytes": 6078922776
+          },
+          "retired_owned_pids": [
+            "604276"
+          ],
+          "capture_utc": "2026-11-28T22:16:02Z"
+        },
+        {
+          "unit_id": "Q38FN-pair2-C22",
+          "receipt": {
+            "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-heldout-q38fn-20261128-r2/out/Q38FN-pair2-C22.json",
+            "sha256": "2c0fa98dfddd63e5d35b3a1e7bc7bfe888c0df8e26544a7b905e6c28204cceca"
+          },
+          "raw": {
+            "format": "raw-fp32",
+            "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-heldout-q38fn-20261128-r2/out/attempts/Q38FN-pair2-C22-p82wwp19/Q38FN-pair2-C22.logits",
+            "uncompressed_sha256": "acf00b3399d756a769f8f4fbd5257a5b7bab473cebf19890f4de082e665643d2",
+            "bytes": 6078922776
+          },
+          "retired_owned_pids": [
+            "628726"
+          ],
+          "capture_utc": "2026-11-28T22:17:29Z"
+        },
+        {
+          "unit_id": "Q38FN-pair3-C22",
+          "receipt": {
+            "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-heldout-q38fn-20261128-r2/out/Q38FN-pair3-C22.json",
+            "sha256": "765df42b5f143d6c1e57d5bfbce2153f961be19ddc1cb9aaa0adb345b5c87f62"
+          },
+          "raw": {
+            "format": "raw-fp32",
+            "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-heldout-q38fn-20261128-r2/out/attempts/Q38FN-pair3-C22-p0c73_ei/Q38FN-pair3-C22.logits",
+            "uncompressed_sha256": "8df839a1161fd1f2da1369d6ff72cb0cd4efed852d4efcd9f3c1b7b97ed552f5",
+            "bytes": 6078922776
+          },
+          "retired_owned_pids": [
+            "646933"
+          ],
+          "capture_utc": "2026-11-28T22:18:56Z"
+        },
+        {
+          "unit_id": "Q38FN-pair3-N10",
+          "receipt": {
+            "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-heldout-q38fn-20261128-r2/out/Q38FN-pair3-N10.json",
+            "sha256": "a276d8c7bcee0f9d5c1d3d4fb1eca2eb9663526dce413448194fdcca11f7ff9d"
+          },
+          "raw": {
+            "format": "raw-fp32",
+            "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/codexni-mmid-n10-heldout-q38fn-20261128-r2/out/attempts/Q38FN-pair3-N10-m5hr07r2/Q38FN-pair3-N10.logits",
+            "uncompressed_sha256": "502cf76fc2a737ffc7517a04968505027eea4e74213cc05634cd8636d5afbd52",
+            "bytes": 6078922776
+          },
+          "retired_owned_pids": [
+            "664597"
+          ],
+          "capture_utc": "2026-11-28T22:20:22Z"
+        }
+      ],
+      "verdict": "PROPOSED_FIDELITY_CRITERION_MET",
+      "budget_nats": 0.003,
+      "repeat_floor_nats": 0.002621237917515789,
+      "absolute_scores": [
+        {
+          "pair": 1,
+          "arm": "C22",
+          "unit_id": "Q38FN-pair1-C22",
+          "mean_kld_nats": 0.01306227276462615,
+          "mean_js_nats": 0.0031569462616568085,
+          "same_top_pct": 96.02941176470588,
+          "ln_ppl_ratio": -0.003425616242737436
+        },
+        {
+          "pair": 1,
+          "arm": "N10",
+          "unit_id": "Q38FN-pair1-N10",
+          "mean_kld_nats": 0.01281630616189361,
+          "mean_js_nats": 0.0031028870495539047,
+          "same_top_pct": 96.09477124183006,
+          "ln_ppl_ratio": -8.125900970962566e-05
+        },
+        {
+          "pair": 2,
+          "arm": "N10",
+          "unit_id": "Q38FN-pair2-N10",
+          "mean_kld_nats": 0.013031657432148916,
+          "mean_js_nats": 0.003118812099322694,
+          "same_top_pct": 96.24183006535948,
+          "ln_ppl_ratio": -0.00300029069610193
+        },
+        {
+          "pair": 2,
+          "arm": "C22",
+          "unit_id": "Q38FN-pair2-C22",
+          "mean_kld_nats": 0.013951906292573733,
+          "mean_js_nats": 0.003347530770106769,
+          "same_top_pct": 96.06209150326798,
+          "ln_ppl_ratio": -0.0018272003462779668
+        },
+        {
+          "pair": 3,
+          "arm": "C22",
+          "unit_id": "Q38FN-pair3-C22",
+          "mean_kld_nats": 0.013146367200958367,
+          "mean_js_nats": 0.003131701170177839,
+          "same_top_pct": 95.94771241830065,
+          "ln_ppl_ratio": -0.0011965805757726872
+        },
+        {
+          "pair": 3,
+          "arm": "N10",
+          "unit_id": "Q38FN-pair3-N10",
+          "mean_kld_nats": 0.013090819692189412,
+          "mean_js_nats": 0.0031497308968153957,
+          "same_top_pct": 96.16013071895425,
+          "ln_ppl_ratio": -0.001597780362418818
+        }
+      ],
+      "paired": {
+        "mean_kld_nats": {
+          "mean": -0.0004072543239754379,
+          "ci95": [
+            -0.0012385521726067067,
+            0.000347900769280337
+          ],
+          "pair_means": [
+            -0.0002459666027325417,
+            -0.0009202488604248175,
+            -5.5547508768954675e-05
+          ]
+        },
+        "same_top_pct": {
+          "mean": 0.15250544662309315,
+          "ci95": [
+            -0.13071895424836533,
+            0.4139433551198253
+          ],
+          "pair_means": [
+            0.06535947712418218,
+            0.1797385620915032,
+            0.21241830065359402
+          ]
+        },
+        "ln_ppl_ratio": {
+          "mean": 0.0005900223655192388,
+          "ci95": [
+            -0.0033553140062191184,
+            0.004576381100223225
+          ],
+          "pair_means": [
+            0.00334435723302781,
+            -0.0011730903498239627,
+            -0.00040119978664613054
+          ]
+        }
+      }
+    }
+  ],
+  "promotion_authority": false,
+  "historical_C21_verdict": "FAIL_KLD"
+}

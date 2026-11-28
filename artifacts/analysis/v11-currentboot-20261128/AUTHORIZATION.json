@@ -1,0 +1,24 @@
+{
+  "schema": "epyc.operator_instruction_observation.v1",
+  "recorded_by": "codex-ni-main",
+  "recorded_utc": "2026-11-28T21:44:51.865544+00:00",
+  "instruction_quote": "proceed with everything I asked of you WITHOUT reboot",
+  "related_instruction": "I will reboot myself manually when the time comes",
+  "scope": [
+    "N10 frozen C22 calibration and fidelity qualification",
+    "conditional Q38FN prefill performance only on fidelity clearance",
+    "graded A3B natural completions",
+    "Q38FN CPU long-context comparison",
+    "signed native serving matrix after candidate binding"
+  ],
+  "host_reboot_authorized": false,
+  "agent_reboot_prohibited": true,
+  "operator_directed_current_boot_execution": true,
+  "standard_uptime_preflight_met": false,
+  "uptime_seconds_at_record": 1772888.5,
+  "boot_id_sha256": "c878c1fcd0969c114c1e8f150fb474ba8fbab27c23ae4fa343fb2fe5f4f7ca39",
+  "standing_measurement_policy_amended": false,
+  "new_numerical_rule_ratified": false,
+  "production_deployment_authorized": false,
+  "evidence_policy": "Preserve source/runtime/input identities, claimed resources, all other health and interference checks, frozen numerical rules and stop conditions. Disclose aged-boot deviation and operator instruction with every result. No false host-preflight pass or automatic production/C23 promotion."
+}
