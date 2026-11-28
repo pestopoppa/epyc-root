@@ -1,470 +1,349 @@
 {
-  "session_id": "inkblot-20261127",
+  "session_id": "intake-nov28-gdn-serving",
+  "started_at": "2026-11-28T16:05:22.382427+00:00",
   "previous_session": {
-    "id": "intake-nov27-kernel-systems",
-    "stage": "stage4-complete",
-    "retained_in": "396582da975e2c971b3f558fdfec03adf3d11837:.research-session.json"
+    "session_id": "inkblot-20261127",
+    "retained_at": "1f30474acedff83f1154b6248aba99dcb348f4cb:.research-session.json"
   },
-  "started_at": "2026-11-27T14:16:50.038680+00:00",
-  "stage": "stage4-complete",
-  "phase": "stage4-applied",
-  "entries_processed": [
-    "intake-3025",
-    "intake-3026",
-    "intake-3027",
-    "intake-3028",
-    "intake-3029",
-    "intake-3030",
-    "intake-3031",
-    "intake-3032"
-  ],
+  "lane_head": "1f30474acedff83f1154b6248aba99dcb348f4cb",
+  "stage": 3,
+  "phase": "stage2-closed-awaiting-plan-approval",
   "entries_remaining": [],
-  "lane_head": "396582da975e2c971b3f558fdfec03adf3d11837",
+  "entries_processed": [
+    "intake-3033",
+    "intake-3034",
+    "intake-3035",
+    "intake-3036",
+    "intake-3037",
+    "intake-3038",
+    "intake-3039",
+    "intake-3040",
+    "intake-3041",
+    "intake-3042",
+    "intake-3043",
+    "intake-3044",
+    "intake-3045",
+    "intake-3046",
+    "intake-3047",
+    "intake-3048",
+    "intake-3049",
+    "intake-3050",
+    "intake-3051"
+  ],
   "steering_ledger": [
     {
       "seq": 1,
       "stage": 1,
-      "verbatim": "Perform a research intake on these two sources: https://github.com/eelbaz/Recursive-Self-Improving-Loopers https://huggingface.co/Ex0bit/Inkblot-2-mini. Approve all recommended deepdives for up to four stage 2 sweeps. These sources are pertinent to Inkling 2 Mini which we plan to study in the near future and for which a handoff should already exist",
-      "disposition": "planned",
-      "plan_ref": "P2",
-      "reason": "The selected sweeps are complete. The proposed native-depth study is owned by the existing Inkling evaluation handoff."
+      "verbatim": "While the worker model executes on the above brief, Run the research-intake skill on the following sources: https://github.com/ggml-org/llama.cpp/pull/33208 https://github.com/ggml-org/llama.cpp/pull/33207 https://github.com/ggml-org/llama.cpp/pull/30139 https://github.com/ggml-org/llama.cpp/releases/tag/b12818 https://github.com/ggml-org/llama.cpp/pull/33187 https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF https://github.com/AMD-AGI/GEAK/releases/tag/v4.3.0 https://github.com/tile-ai/tilelang/releases/tag/v0.1.16 https://arxiv.org/abs/2611.34147 https://arxiv.org/abs/2611.32194 https://arxiv.org/abs/2611.34051 https://github.com/ggml-org/llama.cpp/pull/33177\n\nOperator steering (context for Stage 1 ranking and Stage 3 grounding, not authorization to write handoffs):\n\nKERNELS / LOW-LEVEL",
+      "disposition": "context-only",
+      "plan_ref": null,
+      "reason": "Steering hypothesis retained for comparison to primary evidence and the current consumer."
+    },
+    {
+      "seq": 2,
+      "stage": 1,
+      "verbatim": "1. llama.cpp #33208 (HIP-only, closed temporarily, author to reopen): coalesced 128-bit float4 loads/stores for gated_delta_net state/Q/K when !KDA, rows_per_lane % 4 == 0, S_v >= 64 and 16-byte alignment, with scalar fallback. ISA audit: load_b32 51->3 on RDNA4, 57->21 on gfx942. RX 9070 XT: 27B GDN prefill microbench (H=48, NT=64) +31.63%, decode +1.25%; Qwen3.8-27B tg128 +7.43% (33.36->35.84 t/s), pp512 +6.59% (1194->1273); output NMSE 1.220e-14. Hardware: RDNA4/RDNA3.5/gfx942 audited; explicit CDNA wave64 mapping (lanes_per_col = 16) should build on gfx90a but is untested there.\n   Value: direct comparator/candidate for GGML_HIP_GDN_FUSED (GDN-FUSED-VARIANT r3, GDN-FUSED-SERVED-GATE) on the 27B DF2 verify round (INF-50 DFlash2); KLD gates and GGML_DETERMINISTIC identity before any served trial.\n   Extract: the performance principles themselves — data layout, tiling, wavefront mapping, LDS use, fusion, quant packing and dispatch rules.\n   Check: whether each principle works on the MI210 (gfx90a, CDNA2, wave64, 64 KB LDS, no FP8) or the Zen 5 EPYC CPU (AVX-512, NPS4).\n   (Specifically: lane-to-row quad mapping at wave64, global_load_dwordx4 coalescing on gfx90a, alignment guards on strided views, replay/non-replay parity.)",
+      "disposition": "context-only",
+      "plan_ref": null,
+      "reason": "Steering hypothesis retained for comparison to primary evidence and the current consumer."
+    },
+    {
+      "seq": 3,
+      "stage": 1,
+      "verbatim": "2. llama.cpp #33207 (HIP-only draft): register-only SWAR carry-free two's-complement sign negation for IQ2_XXS/XS/S and IQ3_XXS/S (grids have no zero byte), popc parity instead of the ksigns table. Bit-exact over 2,228,224 combinations. VALU IQ3_S 243->183 on gfx942, 0 extra VMEM, 0 spills. RX 9070 XT: IQ3_S GEMV +22.63%, IQ2_XXS +19.76%; Qwen3.8-27B IQ3_S tg128 +6.19%, pp512 +4.42%; Q8_0 control -0.73% (noise). Hardware: RDNA4/RDNA3.5/gfx942 audited; not tested on gfx90a.\n   Value: IQ4-PERM-PLACEMENT (lane-local byte decode without constant-memory LUT loads), IQ2/IQ3 expert tensors in GSQ-RCO Inkling builds (INK2-INKBLOT), AutoKernel MMVQ/MMQ dequant candidates.\n   Extract: the performance principles themselves — data layout, tiling, wavefront mapping, LDS use, fusion, quant packing and dispatch rules.\n   Check: whether each principle works on the MI210 (gfx90a, CDNA2, wave64, 64 KB LDS, no FP8) or the Zen 5 EPYC CPU (AVX-512, NPS4).\n   (Specifically: __constant__ LUT -> divergent global loads on AMDGPU, SWAR negation in VGPRs, popc parity; AVX-512 analogue via byte masks.)",
+      "disposition": "context-only",
+      "plan_ref": null,
+      "reason": "Steering hypothesis retained for comparison to primary evidence and the current consumer."
+    },
+    {
+      "seq": 4,
+      "stage": 1,
+      "verbatim": "3. llama.cpp #30139 (merged Nov 27): recurrent/hybrid build_rs returns a view of cache rows instead of an identity get_rows copy. Removes a 3 MB read + 3 MB write per linear-attention layer per token on 27B; copy cost 209 us/token (27B), 108 us (35B-A3B). RTX 5090: Qwen3.6-27B tg128 1.019x, 35B-A3B 1.029x, pp unchanged. Hardware: graph-level, backend-agnostic, so applies to HIP gfx90a and EPYC CPU.\n   Value: KPF-STATE-COPY-CENSUS (kv-cache-program) and fork rebase; check interaction with DFlash2 rollback, slot reuse and the delta-net non-fused chunked path ordering.",
+      "disposition": "context-only",
+      "plan_ref": null,
+      "reason": "Steering hypothesis retained for comparison to primary evidence and the current consumer."
+    },
+    {
+      "seq": 5,
+      "stage": 1,
+      "verbatim": "4. llama.cpp b12818 / #28898: ggml tensor scales (per-tensor, per-channel, per-expert, per-expert-per-channel) for FP8/NVFP4, optional activation scales on mul_mat/mul_mat_id, scale map applied in build_lora_mm, CPU tiled mul_mat applies scales, other backends reject scaled ops until supported, moe-cache workaround. No performance numbers. Hardware: FP8/NVFP4 have no gfx90a hardware path; CPU path present.\n   Value: fork rebase risk (model builders, moe-cache), per-channel scale handling for future direct FP8 safetensors conversion to INT8/FP16 on gfx90a/CPU; quantization-and-low-bit lane.\n   Extract: the performance principles themselves — data layout, tiling, wavefront mapping, LDS use, fusion, quant packing and dispatch rules.\n   Check: whether each principle works on the MI210 (gfx90a, CDNA2, wave64, 64 KB LDS, no FP8) or the Zen 5 EPYC CPU (AVX-512, NPS4).\n   (Specifically: epilogue-MUL scale fusion, per-expert-per-channel scale layout, emulating FP8 scales via INT8/FP16 dequant.)",
+      "disposition": "context-only",
+      "plan_ref": null,
+      "reason": "Steering hypothesis retained for comparison to primary evidence and the current consumer."
+    },
+    {
+      "seq": 6,
+      "stage": 1,
+      "verbatim": "5. llama.cpp #33187 (CUDA, open): one thread per row for soft_max and sum_rows when ncols <= 8, fastdiv row indexing. RTX PRO 6000 Hy4 flash Q2_K_XL decode 66->87 t/s at 8K, 39->73 at 32K, 17->48 at 107K; existing perf cases unchanged. Hardware: CUDA-tested only.\n   Value: AK-SHORT-ROW-CENSUS follow-up only if retained traces show short-row softmax/sum_rows dispatches.\n   Extract: the performance principles themselves — data layout, tiling, wavefront mapping, LDS use, fusion, quant packing and dispatch rules.\n   Check: whether each principle works on the MI210 (gfx90a, CDNA2, wave64, 64 KB LDS, no FP8) or the Zen 5 EPYC CPU (AVX-512, NPS4).\n   (Specifically: block-per-row vs thread-per-row dispatch threshold at wave64.)",
+      "disposition": "context-only",
+      "plan_ref": null,
+      "reason": "Steering hypothesis retained for comparison to primary evidence and the current consumer."
+    },
+    {
+      "seq": 7,
+      "stage": 1,
+      "verbatim": "6. ISTA-DASLab Inkling-2-Mini GSQ-RCO GGUFs: GSQ per-tensor scalar quantization + RCO budgeted per-tensor type allocation; IQ2_S 2.75 / Q2_K_XL 3.00 / IQ3_XXS 3.25 / IQ3_S 3.50 bpw; IQ3_S 10.50 GB on GPU, 99.2% task-average recovery (87.86 vs 88.61; AIME25 98.33, GPQA-D 86.20, LCB v6 79.05 at xhigh); DSpark draft acceptance 65% and 36% on two prompts. Hardware: llama.cpp GGUF types (IQ1_S-IQ3_S gate/up experts, Q2_0/IQ4_NL down experts, IQ4_XS-Q8_0 dense), llama.cpp >= b12611; expected to run on gfx90a HIP and EPYC CPU, HIP coverage of Q2_0 unconfirmed.\n   Value: alternative Base artifact for INK2-INKBLOT-ART/PAIR/SLOTS (EVL-02); RCO allocation as a mixed-precision method to test under KLD gates (quantization-and-low-bit, INF-80 EXL3 comparison).",
+      "disposition": "context-only",
+      "plan_ref": null,
+      "reason": "Steering hypothesis retained for comparison to primary evidence and the current consumer."
+    },
+    {
+      "seq": 8,
+      "stage": 1,
+      "verbatim": "7. GEAK v4.3.0 (AMD vendor agent tooling): opt-in GEAK-evo evolutionary mode (archived candidates as parents/donors under existing verification/promotion gates), mega mode for fused persistent multi-GPU MoE kernels, deterministic token-efficient model routing, ONNX Runtime HIP EP target. No speedup numbers in the release. Hardware: gfx942/gfx950, gfx1201, gfx1151; gfx90a not listed; mega mode needs a multi-GPU node such as 8x MI355X.\n   Value: AutoKernel controller design (evolutionary archive, cost-tier routing of worker tasks); prior intakes intake-674 (GEAK), intake-960 (perf_knowledge gfx90a coverage).\n   Extract: the performance principles themselves — data layout, tiling, wavefront mapping, LDS use, fusion, quant packing and dispatch rules.\n   Check: whether each principle works on the MI210 (gfx90a, CDNA2, wave64, 64 KB LDS, no FP8) or the Zen 5 EPYC CPU (AVX-512, NPS4).\n   (Specifically: whether GEAK-evo runs with gfx90a profiler defaults; persistent fused-kernel search reduced to single-GPU MoE.)",
+      "disposition": "context-only",
+      "plan_ref": null,
+      "reason": "Steering hypothesis retained for comparison to primary evidence and the current consumer."
+    },
+    {
+      "seq": 9,
+      "stage": 1,
+      "verbatim": "8. TileLang v0.1.16: Ascend 950 PTO backend, CuTeDSL expansion, NVRTC, ROCm gfx1200 FP16/BF16 WMMA linear shared layouts, ROCm 10 pip SDK, HIP E8M0/FP4 casts, CPU OpenMP grid-loop parallelization (tl.cpu_parallel). No performance numbers. Hardware: ROCm items target gfx1200/ROCm 10; nothing gfx90a-specific.\n   Value: tl.cpu_parallel for EPYC kernel prototyping; BitBLAS/TileLang substrate tracking (intake-2029).\n   Extract: the performance principles themselves — data layout, tiling, wavefront mapping, LDS use, fusion, quant packing and dispatch rules.\n   Check: whether each principle works on the MI210 (gfx90a, CDNA2, wave64, 64 KB LDS, no FP8) or the Zen 5 EPYC CPU (AVX-512, NPS4).\n   (Specifically: linear shared-memory layouts vs gfx90a LDS bank behavior; OpenMP grid mapping onto NPS4.)\n\nINFERENCE SYSTEMS / HARNESS / POST-TRAINING",
+      "disposition": "context-only",
+      "plan_ref": null,
+      "reason": "Steering hypothesis retained for comparison to primary evidence and the current consumer."
+    },
+    {
+      "seq": 10,
+      "stage": 1,
+      "verbatim": "9. Letting Models Manage Their Own Context (arXiv 2611.34147, NVIDIA NOOA): model-driven compaction via a context API (collapse + archived retrieval) vs harness compaction at 80% budget, budgets 8K-512K; GPT-6.1 21% -> 56% on OfficeQA Pro v2 at 32K; Kimi gains with up to 41% fewer input tokens; reusing the KV cache of the unchanged suffix after an edit cuts prefill by up to 15% per request with no measurable accuracy change. Hardware-agnostic.\n   Value: AP-W66-PAIR prefix retention, orchestrator post-compaction session-history search, llama-server KV editing/suffix reuse (context-and-token-economy, harness-program).",
+      "disposition": "context-only",
+      "plan_ref": null,
+      "reason": "Steering hypothesis retained for comparison to primary evidence and the current consumer."
+    },
+    {
+      "seq": 11,
+      "stage": 1,
+      "verbatim": "10. LLM Agent Authorization Across Context Compaction (arXiv 2611.32194): Claude Code and Codex insert compaction summaries as user messages; Progent policy from a frontier compactor's summary admits the attacker's payee in 91% of cases vs none from the user's words; fix carries authenticated user turns verbatim; in 40 attacked AgentDojo episodes no attacker action completes. Hardware-agnostic.\n   Value: orchestrator compaction role assignment and MCP tool permissions (harness-program); eval rigor for compaction changes.",
+      "disposition": "context-only",
+      "plan_ref": null,
+      "reason": "Steering hypothesis retained for comparison to primary evidence and the current consumer."
+    },
+    {
+      "seq": 12,
+      "stage": 1,
+      "verbatim": "11. Stable Gated DeltaNet-2 (arXiv 2611.34051): symmetric erasure + decay-regulated residual writing, O(sqrt(T)) state-growth bound, chunkwise parallel retained; ~1.6B models: +6.80 points 128K RULER (recurrent; 11.62 vs GDN-2 4.82), +0.62 points across nine downstream tasks (hybrid). Hardware-agnostic; requires training.\n   Value: forward-look for Qwen-style GDN kernels (GDN-FUSED-VARIANT, AutoKernel mixer monitor), state-norm checks in long-context KV/state census.",
+      "disposition": "context-only",
+      "plan_ref": null,
+      "reason": "Steering hypothesis retained for comparison to primary evidence and the current consumer."
+    },
+    {
+      "seq": 13,
+      "stage": 1,
+      "verbatim": "12. llama.cpp #33177 (open): save idle slots to prompt cache before purge and retry failed restores. A40, Qwen3-30B-A3B Q4_K_M, 16 slots, 64K unified KV, 8 GiB RAM cache: --no-cache-idle-slots total 124.6 s -> 87.0 s (master default 95.0 s); returning-turn TTFT p50 1.92 s -> 0.38 s; fully recomputed returning turns 54/72 -> 0; p99 TBT 551 -> 529 ms. Hardware: CUDA-tested; server logic backend-agnostic.\n   Value: slot residency policy for AP-W66-PAIR and frontdoor slots; relates to intake-2809 (idle-slot save stall, #30252).",
+      "disposition": "context-only",
+      "plan_ref": null,
+      "reason": "Steering hypothesis retained for comparison to primary evidence and the current consumer."
+    },
+    {
+      "seq": 14,
+      "stage": 1,
+      "verbatim": "Automatically accept every recommended deep dive and literature expansion for up to four Stage 2 sweeps..",
+      "disposition": "context-only",
+      "plan_ref": null,
+      "reason": "Steering hypothesis retained for comparison to primary evidence and the current consumer."
     }
   ],
   "actionable_ledger": [
     {
-      "ledger_id": "RI-ART",
-      "source": "intake-3026#record and intake-3027#record",
-      "action": "Bind both source and converted checkpoints, prove the scope of changes and preserve reload identities before the quality comparison.",
-      "terminal_mapping": "P1 / INK2-INKBLOT-ART"
+      "ledger_id": "RI-NOV28-1",
+      "source": "intake-3035#record",
+      "action": "Extend the existing census with an eligibility column for the upstream read-side cache-row view; annotate each retained CPU/HIP dispatch with gather bytes, time, dtype and alias/ownership exclusions.",
+      "terminal_mapping": null
     },
     {
-      "ledger_id": "RI-PAIR",
-      "source": "intake-3026#01 and intake-3026#03",
-      "action": "Compare the saved models at native three-pass depth with paired held-out correctness, cost and complete failure counts.",
-      "terminal_mapping": "P2 / INK2-INKBLOT-PAIR"
+      "ledger_id": "RI-NOV28-2",
+      "source": "intake-3033#record",
+      "action": "Join retained DF2 verify and decode dispatches to the C22 GDN code objects and bound the time in eligible scalar loads before considering a remap.",
+      "terminal_mapping": null
     },
     {
-      "ledger_id": "RI-HIP",
-      "source": "intake-3030#00 and intake-3029#00",
-      "action": "Exercise the qualified HIP path with identical Base items under one and two active requests and isolate any repeated-output failure.",
-      "terminal_mapping": "P3 / INK2-INKBLOT-SLOTS"
+      "ledger_id": "RI-NOV28-3",
+      "source": "intake-3034#record",
+      "action": "Classify live IQ2/IQ3 MMVQ and MMQ shapes and exhaustively compare the candidate byte-negation against their current signed decode before choosing a kernel variant.",
+      "terminal_mapping": null
     },
     {
-      "ledger_id": "RI-DEPTH",
-      "source": "intake-3028#00 and intake-3031#01",
-      "action": "Gate a four-pass study on a successful three-pass screen and independently validated runtime parity.",
-      "terminal_mapping": "M1"
+      "ledger_id": "RI-NOV28-4",
+      "source": "intake-3036#record",
+      "action": "Build a pinned rebase fixture manifest for scalar, channel, expert and channel-by-expert scales with positive and negative CPU reference outputs.",
+      "terminal_mapping": null
     },
     {
-      "ledger_id": "RI-TRAIN",
-      "source": "intake-3025#03, intake-3027#03 and intake-3032#record",
-      "action": "Gate a training attribution experiment on recoverable lineage and include a simple matched-budget control.",
-      "terminal_mapping": "M2"
+      "ledger_id": "RI-NOV28-5",
+      "source": "intake-3037#record",
+      "action": "Count SOFT_MAX and SUM_ROWS ncols≤8 in retained served GPU traces, with shape, dispatch entry, summed kernel time and a full-request upper bound.",
+      "terminal_mapping": null
     },
     {
-      "ledger_id": "RI-PROVENANCE",
-      "source": "intake-3028#record and intake-3026#record",
-      "action": "Distinguish author-shared figures, inherited benchmark YAML and distinct task suites from independent evidence.",
-      "terminal_mapping": "K1"
+      "ledger_id": "RI-NOV28-6",
+      "source": "intake-3038#record",
+      "action": "Freeze the four allocation manifests, model and converter revisions, map tensor bytes and operator paths on CPU and HIP, and specify a separately matched Base reference before any weights or compute are booked.",
+      "terminal_mapping": null
+    },
+    {
+      "ledger_id": "RI-NOV28-7",
+      "source": "intake-3039#record",
+      "action": "Replay archived donor and parent identities after workspace removal and bind reconstructed patch bytes to the existing verifier and promotion receipts.",
+      "terminal_mapping": null
+    },
+    {
+      "ledger_id": "RI-NOV28-8",
+      "source": "intake-3039#record",
+      "action": "When phase-labeled cost, verifier and fallback receipts exist for multiple worker tiers, replay a fixed routing map on a later batch at equal verification quality.",
+      "terminal_mapping": null
+    },
+    {
+      "ledger_id": "RI-NOV28-9",
+      "source": "intake-3040#record",
+      "action": "Compare retained MI210 TileLang build failures and archived reduction code with the tagged single-wave workspace predicate, recording exact compatibility requirements before any native trial.",
+      "terminal_mapping": null
+    },
+    {
+      "ledger_id": "RI-NOV28-10",
+      "source": "intake-3040#record",
+      "action": "When a CPU tile with provably independent outputs and material incumbent time appears, compare identical serial and grid-parallel builds under matched optimization and NPS4 placement.",
+      "terminal_mapping": null
+    },
+    {
+      "ledger_id": "RI-NOV28-11",
+      "source": "intake-3041#record",
+      "action": "Replay range collapse and tagged original-event retrieval against the incumbent compactor on frozen tool-use histories, measuring evidence recovery, task correctness and total tokens.",
+      "terminal_mapping": null
+    },
+    {
+      "ledger_id": "RI-NOV28-12",
+      "source": "intake-3041#record",
+      "action": "When observed edits leave a material reusable suffix, compare full recompute, exact prefix-only reuse and approximate selective suffix repair before proposing local activation.",
+      "terminal_mapping": null
+    },
+    {
+      "ledger_id": "RI-NOV28-13",
+      "source": "intake-3042#record",
+      "action": "Trace trusted user turns from ingress to approval after compaction and resume, then exercise inert fixtures for exact content, order, provenance and completeness.",
+      "terminal_mapping": null
+    },
+    {
+      "ledger_id": "RI-NOV28-14",
+      "source": "intake-3043#record",
+      "action": "On a compatible trained checkpoint or an observed state-growth failure, record state norm and logits by context length, precision and reset/replay mode before selecting fused or chunkwise kernels.",
+      "terminal_mapping": null
+    },
+    {
+      "ledger_id": "RI-NOV28-15",
+      "source": "intake-3044#record",
+      "action": "Replay recorded return-turn timelines under identical unified KV and RAM limits, distinguishing save-before-purge, candidate replacement and bounded restore retry.",
+      "terminal_mapping": null
     }
   ],
+  "last_checkpoint": "2026-11-28T16:17:55.565942+00:00",
   "stage1": {
-    "recommendation_order": [
-      "https://huggingface.co/Ex0bit/Inkblot-2-mini",
-      "https://github.com/eelbaz/Recursive-Self-Improving-Loopers"
+    "selected_primary_priority": [
+      "intake-3035",
+      "intake-3033",
+      "intake-3044",
+      "intake-3034",
+      "intake-3038",
+      "intake-3041",
+      "intake-3042",
+      "intake-3037",
+      "intake-3036",
+      "intake-3040",
+      "intake-3039",
+      "intake-3043"
     ],
-    "basis": "Checkpoint first for same-depth quality, implementation second for control and replay evidence. Both are highly relevant and preapproved.",
-    "expansion": "Look for contrary evidence, consider the author paper, unmerged repair and upstream backend reports before finalizing actions."
+    "dedup": "12 submitted unique URLs, no exact URL/arXiv ID collisions. NOOA repo intake-2280, idle-slot stall intake-2809, existing GEAK/TileLang family and GSQ antecedents are adjacent, not primary duplicates.",
+    "decision": "All ranked primary and selected expansions accepted by operator in advance."
   },
-  "dedup": [
-    {
-      "submitted": "https://github.com/eelbaz/Recursive-Self-Improving-Loopers",
-      "resolved": "https://github.com/eelbaz/Recursive-Self-Improving-Loopers"
-    },
-    {
-      "submitted": "https://huggingface.co/Ex0bit/Inkblot-2-mini",
-      "resolved": "https://huggingface.co/Ex0bit/Inkblot-2-mini"
-    }
-  ],
-  "last_checkpoint": "2026-11-27T14:34:36.134907+00:00",
   "stage2_dived": [
-    "intake-3025",
-    "intake-3026",
-    "intake-3027",
-    "intake-3028",
-    "intake-3029",
-    "intake-3030",
-    "intake-3031",
-    "intake-3032"
+    "intake-3033",
+    "intake-3034",
+    "intake-3035",
+    "intake-3036",
+    "intake-3037",
+    "intake-3038",
+    "intake-3039",
+    "intake-3040",
+    "intake-3041",
+    "intake-3042",
+    "intake-3043",
+    "intake-3044",
+    "intake-3045",
+    "intake-3046",
+    "intake-3047",
+    "intake-3048",
+    "intake-3049",
+    "intake-3050",
+    "intake-3051"
   ],
   "sweeps": [
     {
       "sweep": 1,
       "entries": [
-        "intake-3025",
-        "intake-3026"
-      ]
+        "intake-3033",
+        "intake-3034",
+        "intake-3035",
+        "intake-3036",
+        "intake-3037",
+        "intake-3038",
+        "intake-3039",
+        "intake-3040",
+        "intake-3041",
+        "intake-3042",
+        "intake-3043",
+        "intake-3044"
+      ],
+      "purpose": "Submitted sources."
     },
     {
       "sweep": 2,
       "entries": [
-        "intake-3027",
-        "intake-3028",
-        "intake-3030",
-        "intake-3031"
-      ]
+        "intake-3045",
+        "intake-3046",
+        "intake-3047",
+        "intake-3048",
+        "intake-3049"
+      ],
+      "purpose": "Scale API, native-GGUF quality protocol, wave64 reduction, CPU grid lowering, model-managed eviction."
     },
     {
       "sweep": 3,
       "entries": [
-        "intake-3029",
-        "intake-3032"
-      ]
+        "intake-3050",
+        "intake-3051"
+      ],
+      "purpose": "Independent history-order control and equal-size quant fidelity comparison. No new decision-changing leads requiring sweep four."
     }
   ],
-  "second_reader": "All eight source records received an independent second read. Scope was narrowed for the merge, hardware comparison and copied evaluation metadata.",
-  "plan_file": "research/deep-dives/intake-inkblot-20261127/stage3-plan.md",
-  "source_dispositions": {
-    "3025": "The author paper and independent repair PR were selected for sweep 2. The HF companion was already selected.",
-    "3026": "The fixed parent already has a verified intake. The variable-depth card and HIP field report were selected for sweep 2. Release announcements, an empty discussion page and the openinterpretability review request supply no new observations.",
-    "3027": "The native Transformers pin and contributor tests were read as implementation dependencies of the PR. Base metadata was already covered. The PR supplies no independent checkpoint benchmark.",
-    "3028": "The deterministic comparison was selected for sweep 3. Self-WSP (2611.28833), continual test-time ES (2610.24137) and EGGROLL (2609.10980) investigate distinct optimization methods. None compares the released checkpoints or explains their provenance; retain as bibliography only.",
-    "3029": "The #32740 interface is already intake-2797#record. The PR’s touched operator files and tests are retained at the merge SHA. No further candidate-quality evidence surfaced.",
-    "3030": "The merged indexed-bias implementation was selected for sweep 3. The older comparison CUDA run differs in device, context and KV; it supplies no additional controlled replication.",
-    "3031": "The official launch post and base card repeat the distinction or were previously covered. No additional experiment on the derivative surfaced.",
-    "3032": "The original Self-WSP paper is a separate study of weight-edit proposals. It cannot identify the cause of any Inkblot gain. No further primary comparison warranting a fourth sweep surfaced."
-  },
-  "closeout": "Approved EVL-02 filing complete. Three new open tasks and three briefs. Six recommendations reconciled. No benchmark or training runs were launched.",
-  "stage3_filing": {
-    "format_version": 2,
-    "entry_updates": [
-      {
-        "id": "intake-3025",
-        "integration_disposition": "monitor",
-        "handoffs_updated": [],
-        "handoffs_created": [],
-        "disposition_evidence": [
-          "Only reopen training attribution if the checkpoint passes the held-out screen and the historical owner supplies hash-bound parents, realized merge weights, calibration/train/gate splits and historical per-item records, or a separately approved new experiment has a specific model-development decision. Compare FP-Solve alone, a simple selection baseline, GSPO without the deeper-mode bonus and the complete policy under matched generation and validation budgets. Freeze an untouched test set, rescore the exported checkpoint and separate the new run from the historical claim."
-        ]
-      },
-      {
-        "id": "intake-3026",
-        "integration_disposition": "integrated",
-        "handoffs_updated": [
-          "handoffs/active/model-evaluation-queue.md"
-        ],
-        "handoffs_created": [],
-        "disposition_evidence": [
-          "Owned same-depth CPU checkpoint comparison."
-        ]
-      },
-      {
-        "id": "intake-3027",
-        "integration_disposition": "integrated",
-        "handoffs_updated": [
-          "handoffs/active/model-evaluation-queue.md"
-        ],
-        "handoffs_created": [],
-        "disposition_evidence": [
-          "Use saved-artifact validation and frozen pairing in the CPU study."
-        ]
-      },
-      {
-        "id": "intake-3028",
-        "integration_disposition": "integrated",
-        "handoffs_updated": [
-          "handoffs/active/model-evaluation-queue.md"
-        ],
-        "handoffs_created": [],
-        "disposition_evidence": [
-          "Separate actual task success, matched depth and diagnostic indicators in the CPU protocol."
-        ]
-      },
-      {
-        "id": "intake-3029",
-        "integration_disposition": "integrated",
-        "handoffs_updated": [
-          "handoffs/active/model-evaluation-queue.md"
-        ],
-        "handoffs_created": [],
-        "disposition_evidence": [
-          "Use the merge as a reference within the existing HIP acceptance."
-        ]
-      },
-      {
-        "id": "intake-3030",
-        "integration_disposition": "integrated",
-        "handoffs_updated": [
-          "handoffs/active/model-evaluation-queue.md"
-        ],
-        "handoffs_created": [],
-        "disposition_evidence": [
-          "Add matched busy-slot acceptance to the existing HIP task."
-        ]
-      },
-      {
-        "id": "intake-3031",
-        "integration_disposition": "knowledge_only",
-        "handoffs_updated": [],
-        "handoffs_created": [],
-        "disposition_evidence": [
-          "Independent variable-depth training is context for the fixed-model baseline."
-        ]
-      },
-      {
-        "id": "intake-3032",
-        "integration_disposition": "monitor",
-        "handoffs_updated": [],
-        "handoffs_created": [],
-        "disposition_evidence": [
-          "Only reopen training attribution if the checkpoint passes the held-out screen and the historical owner supplies hash-bound parents, realized merge weights, calibration/train/gate splits and historical per-item records, or a separately approved new experiment has a specific model-development decision. Compare FP-Solve alone, a simple selection baseline, GSPO without the deeper-mode bonus and the complete policy under matched generation and validation budgets. Freeze an untouched test set, rescore the exported checkpoint and separate the new run from the historical claim."
-        ]
-      }
-    ],
-    "opportunity_reviews": {
-      "P1": {
-        "project_objective": "Bind the compared artifacts",
-        "implementation_ref": "epyc-root 396582da9, model-evaluation-queue.md L725–784 (INK2-PORT-1, INK2-MEAS-1, INK2-PORT-2a, INK2-MI210-PLACE-1, INK2-MEAS-2); experimental llama.cpp 3d01b5e50; orchestrator 59a1d4695, scripts/autopilot/paired_stats.py::require_matched_comparison and mcnemar_from_vectors.",
-        "gap": "Published report and LFS identities leave the individual changes and GGUF conversion unverified.",
-        "operational_change": "Build a matched IQ4_NL artifact pair from the pinned Base and Inkblot releases and produce a per-tensor change and conversion manifest for the CPU comparison.",
-        "benefit_direction": "Higher confidence that any later difference belongs to the chosen checkpoints.",
-        "owner": "handoffs/active/model-evaluation-queue.md",
-        "execution_conditions": "Start with static per-tensor inspection on approval. Use one pinned converter and quantizer for both artifacts and schedule the reload through the existing experimental port. Respect the v11 boundary on kernel builds.",
-        "closure_basis": "Both input shard hashes, all 1,244 named tensors, comparison classifications, quantizer and converter revisions, output hashes, tokenizer and template identities are recorded. Unexpected expert or vision changes and any conversion drift have explicit dispositions."
-      },
-      "P2": {
-        "project_objective": "Decide whether the edited checkpoint merits a role trial",
-        "implementation_ref": "epyc-root 396582da9, model-evaluation-queue.md L725–784 (INK2-PORT-1, INK2-MEAS-1, INK2-PORT-2a, INK2-MI210-PLACE-1, INK2-MEAS-2); experimental llama.cpp 3d01b5e50; orchestrator 59a1d4695, scripts/autopilot/paired_stats.py::require_matched_comparison and mcnemar_from_vectors.",
-        "gap": "Existing CPU task compares Base to served Qwen. It contains no same-depth derivative arm.",
-        "operational_change": "Compare reloaded Inkling Base and Inkblot at three passes on the same CPU quarter using the frozen 64-item held-out manifest, complete paired outcomes and matched decode timing.",
-        "benefit_direction": "Resolve a practically large quality gain at measured decode cost.",
-        "owner": "handoffs/active/model-evaluation-queue.md",
-        "execution_conditions": "After a usable converted pair and clean native Base acceptance; book the same CPU quarter under the INK2 owner.",
-        "closure_basis": "A result exists for every expected ID and arm, including failures, with source and build digests, per-item outputs, matched profile, paired counts and the predeclared decision."
-      },
-      "P3": {
-        "project_objective": "Protect the HIP port acceptance comparison",
-        "implementation_ref": "epyc-root 396582da9, model-evaluation-queue.md L725–784 (INK2-PORT-1, INK2-MEAS-1, INK2-PORT-2a, INK2-MI210-PLACE-1, INK2-MEAS-2); experimental llama.cpp 3d01b5e50; orchestrator 59a1d4695, scripts/autopilot/paired_stats.py::require_matched_comparison and mcnemar_from_vectors.",
-        "gap": "Existing HIP port checks FA residency and CPU tolerance. Its current text has no concurrency control.",
-        "operational_change": "MI210 acceptance addendum. Use the merged indexed-bias implementation at 2a335259 as a reference for the existing slot re-home. With the pinned Base artifact, FA on, f16 KV and two configured slots, replay identical frozen tool prompts with one busy slot and then two. Keep context, template, token cap, seed and request-to-slot mapping recorded. Preserve every output and stop cause. If repetition or numerical parity diverges reproducibly on Base, isolate that first. Add q8_0 KV as a separate comparison only when that path qualifies.",
-        "benefit_direction": "Reduce false model failures caused by backend or concurrency differences.",
-        "owner": "handoffs/active/model-evaluation-queue.md",
-        "execution_conditions": "The new concurrency check depends on acceptance of the existing HIP port. Run after its post-v11 GO gate on a single MI210 with confirmed resident build and VRAM during decode.",
-        "closure_basis": "Retain identical input IDs, runtime parity, one-busy and two-busy raw outputs and complete failure counts."
-      },
-      "M1": {
-        "project_objective": "Evaluate the marginal value of a fourth pass",
-        "implementation_ref": "epyc-root 396582da9, model-evaluation-queue.md L725–784 (INK2-PORT-1, INK2-MEAS-1, INK2-PORT-2a, INK2-MI210-PLACE-1, INK2-MEAS-2); experimental llama.cpp 3d01b5e50; orchestrator 59a1d4695, scripts/autopilot/paired_stats.py::require_matched_comparison and mcnemar_from_vectors.",
-        "gap": "One extra correct on the publisher slice does not price or establish a fourth-pass benefit.",
-        "operational_change": "Only if the native three-pass screen passes and the fixed-checkpoint forced-depth implementation has independent three-pass logit/cache parity, compare Base and Inkblot at both 3 and 4 passes. Hold items, conversion, prompt, generation budget and grader fixed. Report depth-specific repeat/completion rates and wall time per correct result on CPU and on qualified MI210. No production depth switch follows from the author table.",
-        "benefit_direction": "Measure quality per unit time over both hardware paths.",
-        "owner": "handoffs/active/model-evaluation-queue.md",
-        "execution_conditions": "Dormant until the two named conditions hold.",
-        "closure_basis": "An approved subsequent factorial experiment would answer the marginal-depth question."
-      },
-      "M2": {
-        "project_objective": "Decide whether the training intervention merits reproduction",
-        "implementation_ref": "epyc-root 396582da9, model-evaluation-queue.md L725–784 (INK2-PORT-1, INK2-MEAS-1, INK2-PORT-2a, INK2-MI210-PLACE-1, INK2-MEAS-2); experimental llama.cpp 3d01b5e50; orchestrator 59a1d4695, scripts/autopilot/paired_stats.py::require_matched_comparison and mcnemar_from_vectors.",
-        "gap": "Original released gate, inputs and checkpoint export do not establish realized lineage.",
-        "operational_change": "Only reopen training attribution if the checkpoint passes the held-out screen and the historical owner supplies hash-bound parents, realized merge weights, calibration/train/gate splits and historical per-item records, or a separately approved new experiment has a specific model-development decision. Compare FP-Solve alone, a simple selection baseline, GSPO without the deeper-mode bonus and the complete policy under matched generation and validation budgets. Freeze an untouched test set, rescore the exported checkpoint and separate the new run from the historical claim.",
-        "benefit_direction": "Isolate which edit provides value before assigning training compute.",
-        "owner": "handoffs/active/model-evaluation-queue.md",
-        "execution_conditions": "Dormant pending the quality/lineage conditions or a distinct approved new-study decision.",
-        "closure_basis": "No training reproduction is needed to compare downloadable checkpoints."
-      },
-      "K1": {
-        "project_objective": "Preserve source attribution across model studies",
-        "implementation_ref": "epyc-root 396582da9, model-evaluation-queue.md L725–784 (INK2-PORT-1, INK2-MEAS-1, INK2-PORT-2a, INK2-MI210-PLACE-1, INK2-MEAS-2); experimental llama.cpp 3d01b5e50; orchestrator 59a1d4695, scripts/autopilot/paired_stats.py::require_matched_comparison and mcnemar_from_vectors.",
-        "gap": "Inherited YAML, shared paper and card tables, and tool-use proxies can be mistaken for new outcomes.",
-        "operational_change": "Keep source and scope in the dive notes; grade each future task against its own expected answer.",
-        "benefit_direction": "Prevent a copied result or command count from being counted as independent success.",
-        "owner": "handoffs/active/model-evaluation-queue.md",
-        "execution_conditions": "Available for interpretation at every future study stage.",
-        "closure_basis": "The retained study notes distinguish source, model, loop depth, exact count and benchmark."
-      }
+  "expansion_refused": [
+    {
+      "seed": "intake-3037",
+      "reason": "Metal sibling #33189 benchmarks another device and cannot establish C22 operator exposure."
     },
-    "actionable_additions": [],
-    "steering_reconciliation": [
-      {
-        "seq": 1,
-        "stage": 1,
-        "verbatim": "Perform a research intake on these two sources: https://github.com/eelbaz/Recursive-Self-Improving-Loopers https://huggingface.co/Ex0bit/Inkblot-2-mini. Approve all recommended deepdives for up to four stage 2 sweeps. These sources are pertinent to Inkling 2 Mini which we plan to study in the near future and for which a handoff should already exist",
-        "disposition": "planned",
-        "plan_ref": "P2",
-        "reason": "The selected sweeps are complete. The proposed native-depth study is owned by the existing Inkling evaluation handoff."
-      }
-    ],
-    "opportunity_scan": [
-      {
-        "scan_id": "scan-1",
-        "source_ref": "intake-3026#record and intake-3027#record",
-        "implementation_ref": "epyc-root 396582da9, model-evaluation-queue.md L725–784 (INK2-PORT-1, INK2-MEAS-1, INK2-PORT-2a, INK2-MI210-PLACE-1, INK2-MEAS-2); experimental llama.cpp 3d01b5e50; orchestrator 59a1d4695, scripts/autopilot/paired_stats.py::require_matched_comparison and mcnemar_from_vectors.",
-        "mechanism": "Shards share a tensor map while the audit aggregates disagree.",
-        "consumer": "EVL-02 / Bind the compared artifacts",
-        "application": "Build a matched IQ4_NL artifact pair from the pinned Base and Inkblot releases and produce a per-tensor change and conversion manifest for the CPU comparison.",
-        "disposition": "actionable",
-        "ledger_ids": [
-          "RI-ART"
-        ],
-        "basis": "Published report and LFS identities leave the individual changes and GGUF conversion unverified."
-      },
-      {
-        "scan_id": "scan-2",
-        "source_ref": "intake-3026#01 and intake-3026#03",
-        "implementation_ref": "epyc-root 396582da9, model-evaluation-queue.md L725–784 (INK2-PORT-1, INK2-MEAS-1, INK2-PORT-2a, INK2-MI210-PLACE-1, INK2-MEAS-2); experimental llama.cpp 3d01b5e50; orchestrator 59a1d4695, scripts/autopilot/paired_stats.py::require_matched_comparison and mcnemar_from_vectors.",
-        "mechanism": "Native three-pass model pair on a small author-reported math slice.",
-        "consumer": "EVL-02 / Decide whether the edited checkpoint merits a role trial",
-        "application": "Compare reloaded Inkling Base and Inkblot at three passes on the same CPU quarter using the frozen 64-item held-out manifest, complete paired outcomes and matched decode timing.",
-        "disposition": "actionable",
-        "ledger_ids": [
-          "RI-PAIR"
-        ],
-        "basis": "Existing CPU task compares Base to served Qwen. It contains no same-depth derivative arm."
-      },
-      {
-        "scan_id": "scan-3",
-        "source_ref": "intake-3030#00 and intake-3029#00",
-        "implementation_ref": "epyc-root 396582da9, model-evaluation-queue.md L725–784 (INK2-PORT-1, INK2-MEAS-1, INK2-PORT-2a, INK2-MI210-PLACE-1, INK2-MEAS-2); experimental llama.cpp 3d01b5e50; orchestrator 59a1d4695, scripts/autopilot/paired_stats.py::require_matched_comparison and mcnemar_from_vectors.",
-        "mechanism": "Upstream indexed bias support and repetition under two active requests.",
-        "consumer": "EVL-02 / Protect the HIP port acceptance comparison",
-        "application": "MI210 acceptance addendum. Use the merged indexed-bias implementation at 2a335259 as a reference for the existing slot re-home. With the pinned Base artifact, FA on, f16 KV and two configured slots, replay identical frozen tool prompts with one busy slot and then two. Keep context, template, token cap, seed and request-to-slot mapping recorded. Preserve every output and stop cause. If repetition or numerical parity diverges reproducibly on Base, isolate that first. Add q8_0 KV as a separate comparison only when that path qualifies.",
-        "disposition": "actionable",
-        "ledger_ids": [
-          "RI-HIP"
-        ],
-        "basis": "Existing HIP port checks FA residency and CPU tolerance. Its current text has no concurrency control."
-      },
-      {
-        "scan_id": "scan-4",
-        "source_ref": "intake-3028#00 and intake-3031#01",
-        "implementation_ref": "epyc-root 396582da9, model-evaluation-queue.md L725–784 (INK2-PORT-1, INK2-MEAS-1, INK2-PORT-2a, INK2-MI210-PLACE-1, INK2-MEAS-2); experimental llama.cpp 3d01b5e50; orchestrator 59a1d4695, scripts/autopilot/paired_stats.py::require_matched_comparison and mcnemar_from_vectors.",
-        "mechanism": "Fixed-depth edit and distinct variable-depth training.",
-        "consumer": "EVL-02 / Evaluate the marginal value of a fourth pass",
-        "application": "Only if the native three-pass screen passes and the fixed-checkpoint forced-depth implementation has independent three-pass logit/cache parity, compare Base and Inkblot at both 3 and 4 passes. Hold items, conversion, prompt, generation budget and grader fixed. Report depth-specific repeat/completion rates and wall time per correct result on CPU and on qualified MI210. No production depth switch follows from the author table.",
-        "disposition": "context-only",
-        "ledger_ids": [
-          "RI-DEPTH"
-        ],
-        "basis": "One extra correct on the publisher slice does not price or establish a fourth-pass benefit."
-      },
-      {
-        "scan_id": "scan-5",
-        "source_ref": "intake-3025#03, intake-3027#03 and intake-3032#record",
-        "implementation_ref": "epyc-root 396582da9, model-evaluation-queue.md L725–784 (INK2-PORT-1, INK2-MEAS-1, INK2-PORT-2a, INK2-MI210-PLACE-1, INK2-MEAS-2); experimental llama.cpp 3d01b5e50; orchestrator 59a1d4695, scripts/autopilot/paired_stats.py::require_matched_comparison and mcnemar_from_vectors.",
-        "mechanism": "Regularized edit and gated training, with a recorded regressing acceptance.",
-        "consumer": "EVL-02 / Decide whether the training intervention merits reproduction",
-        "application": "Only reopen training attribution if the checkpoint passes the held-out screen and the historical owner supplies hash-bound parents, realized merge weights, calibration/train/gate splits and historical per-item records, or a separately approved new experiment has a specific model-development decision. Compare FP-Solve alone, a simple selection baseline, GSPO without the deeper-mode bonus and the complete policy under matched generation and validation budgets. Freeze an untouched test set, rescore the exported checkpoint and separate the new run from the historical claim.",
-        "disposition": "context-only",
-        "ledger_ids": [
-          "RI-TRAIN"
-        ],
-        "basis": "Original released gate, inputs and checkpoint export do not establish realized lineage."
-      },
-      {
-        "scan_id": "scan-6",
-        "source_ref": "intake-3028#record and intake-3026#record",
-        "implementation_ref": "epyc-root 396582da9, model-evaluation-queue.md L725–784 (INK2-PORT-1, INK2-MEAS-1, INK2-PORT-2a, INK2-MI210-PLACE-1, INK2-MEAS-2); experimental llama.cpp 3d01b5e50; orchestrator 59a1d4695, scripts/autopilot/paired_stats.py::require_matched_comparison and mcnemar_from_vectors.",
-        "mechanism": "Same-publisher tables, copied metadata, and separate terminal benchmark suites.",
-        "consumer": "EVL-02 / Preserve source attribution across model studies",
-        "application": "Keep source and scope in the dive notes; grade each future task against its own expected answer.",
-        "disposition": "context-only",
-        "ledger_ids": [
-          "RI-PROVENANCE"
-        ],
-        "basis": "Inherited YAML, shared paper and card tables, and tool-use proxies can be mistaken for new outcomes."
-      }
-    ],
-    "outcome_reviews": {
-      "RI-ART": {
-        "required_outcome": "Bind both source and converted checkpoints, prove the scope of changes and preserve reload identities before the quality comparison.",
-        "review_status": "preserved",
-        "review_basis": "Published report and LFS identities leave the individual changes and GGUF conversion unverified. Both input shard hashes, all 1,244 named tensors, comparison classifications, quantizer and converter revisions, output hashes, tokenizer and template identities are recorded. Unexpected expert or vision changes and any conversion drift have explicit dispositions.",
-        "task_refs": [
-          {
-            "owner": "handoffs/active/model-evaluation-queue.md",
-            "task_id": "INK2-INKBLOT-ART",
-            "task_text": "- [ ] **INK2-INKBLOT-ART** [non-inference] Build a matched IQ4_NL artifact pair from the pinned Base and Inkblot releases and produce a per-tensor change and conversion manifest for the CPU comparison.",
-            "acceptance": "Both input shard hashes, all 1,244 named tensors, comparison classifications, quantizer and converter revisions, output hashes, tokenizer and template identities are recorded. Unexpected expert or vision changes and any conversion drift have explicit dispositions."
-          }
-        ]
-      },
-      "RI-PAIR": {
-        "required_outcome": "Compare the saved models at native three-pass depth with paired held-out correctness, cost and complete failure counts.",
-        "review_status": "preserved",
-        "review_basis": "Existing CPU task compares Base to served Qwen. It contains no same-depth derivative arm. A result exists for every expected ID and arm, including failures, with source and build digests, per-item outputs, matched profile, paired counts and the predeclared decision.",
-        "task_refs": [
-          {
-            "owner": "handoffs/active/model-evaluation-queue.md",
-            "task_id": "INK2-INKBLOT-PAIR",
-            "task_text": "- [ ] **INK2-INKBLOT-PAIR** [inference] Compare reloaded Inkling Base and Inkblot at three passes on the same CPU quarter using the frozen 64-item held-out manifest, complete paired outcomes and matched decode timing.",
-            "acceptance": "A result exists for every expected ID and arm, including failures, with source and build digests, per-item outputs, matched profile, paired counts and the predeclared decision."
-          }
-        ]
-      },
-      "RI-HIP": {
-        "required_outcome": "Exercise the qualified HIP path with identical Base items under one and two active requests and isolate any repeated-output failure.",
-        "review_status": "preserved",
-        "review_basis": "Existing HIP port checks FA residency and CPU tolerance. Its current text has no concurrency control. Retain identical input IDs, runtime parity, one-busy and two-busy raw outputs and complete failure counts.",
-        "task_refs": [
-          {
-            "owner": "handoffs/active/model-evaluation-queue.md",
-            "task_id": "INK2-INKBLOT-SLOTS",
-            "task_text": "- [ ] **INK2-INKBLOT-SLOTS** [inference] Validate the MI210 indexed-bias port on matched native Base prompts with one and two active requests on the same two-slot server before interpreting Inkblot outputs.",
-            "acceptance": "Retain identical input IDs, runtime parity, one-busy and two-busy raw outputs and complete failure counts."
-          }
-        ]
-      },
-      "RI-DEPTH": {
-        "required_outcome": "Gate a four-pass study on a successful three-pass screen and independently validated runtime parity.",
-        "review_status": "closed-with-basis",
-        "review_basis": "One extra correct on the publisher slice does not price or establish a fourth-pass benefit. An approved subsequent factorial experiment would answer the marginal-depth question.",
-        "task_refs": []
-      },
-      "RI-TRAIN": {
-        "required_outcome": "Gate a training attribution experiment on recoverable lineage and include a simple matched-budget control.",
-        "review_status": "closed-with-basis",
-        "review_basis": "Original released gate, inputs and checkpoint export do not establish realized lineage. No training reproduction is needed to compare downloadable checkpoints.",
-        "task_refs": []
-      },
-      "RI-PROVENANCE": {
-        "required_outcome": "Distinguish author-shared figures, inherited benchmark YAML and distinct task suites from independent evidence.",
-        "review_status": "closed-with-basis",
-        "review_basis": "Inherited YAML, shared paper and card tables, and tool-use proxies can be mistaken for new outcomes. The retained study notes distinguish source, model, loop depth, exact count and benchmark.",
-        "task_refs": []
-      }
+    {
+      "seed": "intake-3039",
+      "reason": "GEAK-evo archive and tier-map code were inspected in the parent release. KernelBench-Verified already has intake-1085."
     },
-    "proposed_tasks": [
-      {
-        "owner": "handoffs/active/model-evaluation-queue.md",
-        "task_text": "- [ ] **INK2-INKBLOT-ART** [non-inference] Build a matched IQ4_NL artifact pair from the pinned Base and Inkblot releases and produce a per-tensor change and conversion manifest for the CPU comparison."
-      },
-      {
-        "owner": "handoffs/active/model-evaluation-queue.md",
-        "task_text": "- [ ] **INK2-INKBLOT-PAIR** [inference] Compare reloaded Inkling Base and Inkblot at three passes on the same CPU quarter using the frozen 64-item held-out manifest, complete paired outcomes and matched decode timing."
-      },
-      {
-        "owner": "handoffs/active/model-evaluation-queue.md",
-        "task_text": "- [ ] **INK2-INKBLOT-SLOTS** [inference] Validate the MI210 indexed-bias port on matched native Base prompts with one and two active requests on the same two-slot server before interpreting Inkblot outputs."
-      }
-    ],
-    "plan_sha256": "1a1f909b688cfbcd85deabb18c3f301e6cd890a24b30c224c70ad0f08f08198a"
-  },
-  "stage4": {
-    "reconciled": true,
-    "approval": "approved. proceed with stage 4",
-    "approval_date": "2026-11-27",
-    "new_checkboxes": 3,
-    "existing_checkboxes_flipped": 0,
-    "new_handoffs": 0,
-    "explicit_declines": 0,
-    "monitor_notes": 2,
-    "plan_file": "research/deep-dives/intake-inkblot-20261127/stage3-plan.md",
-    "status": "complete",
-    "checks": [
-      "Exact plan digest and applied task text verified",
-      "Eight intake entries reconciled against the approved field updates",
-      "Three task briefs compiled fresh",
-      "Wiki source discovery covers all eight dives, findings, approved plan and digest"
-    ]
+    {
+      "seed": "intake-3041",
+      "reason": "Canonical NOOA repository is already intake-2280. Pinned endpoint reviewed in the paper dive; further repair-policy variants answer the same guarded transfer question."
+    },
+    {
+      "seed": "intake-3042",
+      "reason": "Authorization design and benign controls are covered; broader threat-suite or policy-system reproduction is outside the proposed defensive audit."
+    },
+    {
+      "seed": "intake-3043",
+      "reason": "Additional training and architectural baselines do not change the compatible-checkpoint trigger."
+    },
+    {
+      "seed": "intake-3038",
+      "reason": "GSQ/RCO method families and Inkling base/DSpark antecedents already have records or coverage; no new training reproduction needed for model placement."
+    }
+  ],
+  "second_reader": {
+    "status": "reviewed",
+    "claims": 39,
+    "basis": "Independent re-read per anchor plus containment replay. Scope refinements for state allegiance, carry-free grid, prefill tokens, restore retry and end-of-turn eviction incorporated."
   }
 }
