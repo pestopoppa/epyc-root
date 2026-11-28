@@ -1230,7 +1230,7 @@
     },
     "kernel-champion-and-promotion.md": {
       "blocked": 0,
-      "closed": 282,
+      "closed": 285,
       "frozen": 3,
       "guarded": 0,
       "last_advanced": "2026-11-28",
@@ -1243,11 +1243,11 @@
       },
       "row_id": "INF-65",
       "state": "active",
-      "total": 312,
+      "total": 315,
       "tracks": [
         {
           "blocked": 0,
-          "closed": 236,
+          "closed": 238,
           "gates": [
             "INF-06#autokernel-research-loop",
             "INF-50#dflash2-block-drafter-experimental-build",
@@ -1265,7 +1265,7 @@
           "closed": 8,
           "gates": [],
           "guarded": 0,
-          "line": 2018,
+          "line": 2028,
           "markers": 1,
           "name": "fable5-window2-findings-03-portfolio-and-master-queue",
           "open": 0
@@ -1275,7 +1275,7 @@
           "closed": 12,
           "gates": [],
           "guarded": 0,
-          "line": 2146,
+          "line": 2156,
           "markers": 1,
           "name": "cpu-fused-decoder-blocks",
           "open": 1
@@ -1285,7 +1285,7 @@
           "closed": 11,
           "gates": [],
           "guarded": 0,
-          "line": 2479,
+          "line": 2489,
           "markers": 1,
           "name": "laguna-s21-cpu-port",
           "open": 0
@@ -1295,7 +1295,7 @@
           "closed": 7,
           "gates": [],
           "guarded": 0,
-          "line": 2580,
+          "line": 2590,
           "markers": 1,
           "name": "moe-spec-cpu-spec-dec-integration",
           "open": 0
@@ -1305,7 +1305,7 @@
           "closed": 7,
           "gates": [],
           "guarded": 0,
-          "line": 3134,
+          "line": 3144,
           "markers": 1,
           "name": "v9-kernel-per-request-speculative-params",
           "open": 0
@@ -1315,7 +1315,7 @@
           "closed": 0,
           "gates": null,
           "guarded": 0,
-          "line": 3272,
+          "line": 3282,
           "markers": 0,
           "name": "autokernel-all-devices-all-dimensions",
           "open": 0
@@ -1325,18 +1325,18 @@
           "closed": 0,
           "gates": null,
           "guarded": 0,
-          "line": 3279,
+          "line": 3289,
           "markers": 0,
           "name": "autokernel-cross-workload-keep-gate",
           "open": 0
         },
         {
           "blocked": 0,
-          "closed": 1,
+          "closed": 2,
           "frozen": 3,
           "gates": null,
           "guarded": 0,
-          "line": 3291,
+          "line": 3301,
           "markers": 0,
           "name": "c22-signed-experimental-checks",
           "open": 0
@@ -2783,7 +2783,7 @@
       "id": "INF-65",
       "index": "inference-research-index.md",
       "line": 16,
-      "next_action": "Run frozen C22/N10 fidelity on the operator-directed current boot; time Q38FN prefill only on clearance.",
+      "next_action": "Review the N10 C23 fold recommendation and run the remaining bound campaign checks.",
       "track": "autokernel aggregate candidate (champion)"
     },
     "INF-70": {

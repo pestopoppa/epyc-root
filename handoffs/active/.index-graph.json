@@ -714,7 +714,7 @@
       "weight": 6
     }
   ],
-  "generated_at": "2026-11-28T22:33:29Z",
+  "generated_at": "2026-11-28T22:43:59Z",
   "nodes": [
     {
       "age_days": 2,
@@ -1950,14 +1950,14 @@
       "age_days": 0,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 282,
+      "closed": 285,
       "dispatchable": 27,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "kernel-champion-and-promotion.md",
       "id": "INF-65",
       "last_advanced": "2026-11-28",
-      "next_action": "Run frozen C22/N10 fidelity on the operator-directed current boot; time Q38FN prefill only on clearance.",
+      "next_action": "Review the N10 C23 fold recommendation and run the remaining bound campaign checks.",
       "open": 27,
       "priority": 0.9075,
       "priority_basis": {
@@ -2008,7 +2008,7 @@
           "blocked_by": [],
           "dispatchable": 0,
           "gates": [],
-          "line": 2018,
+          "line": 2028,
           "name": "fable5-window2-findings-03-portfolio-and-master-queue",
           "open": 0,
           "readiness": "no_open"
@@ -2017,7 +2017,7 @@
           "blocked_by": [],
           "dispatchable": 1,
           "gates": [],
-          "line": 2146,
+          "line": 2156,
           "name": "cpu-fused-decoder-blocks",
           "open": 1,
           "readiness": "ready"
@@ -2026,7 +2026,7 @@
           "blocked_by": [],
           "dispatchable": 0,
           "gates": [],
-          "line": 2479,
+          "line": 2489,
           "name": "laguna-s21-cpu-port",
           "open": 0,
           "readiness": "no_open"
@@ -2035,7 +2035,7 @@
           "blocked_by": [],
           "dispatchable": 0,
           "gates": [],
-          "line": 2580,
+          "line": 2590,
           "name": "moe-spec-cpu-spec-dec-integration",
           "open": 0,
           "readiness": "no_open"
@@ -2044,7 +2044,7 @@
           "blocked_by": [],
           "dispatchable": 0,
           "gates": [],
-          "line": 3134,
+          "line": 3144,
           "name": "v9-kernel-per-request-speculative-params",
           "open": 0,
           "readiness": "no_open"
@@ -2056,7 +2056,7 @@
           ],
           "dispatchable": 0,
           "gates": null,
-          "line": 3272,
+          "line": 3282,
           "name": "autokernel-all-devices-all-dimensions",
           "open": 0,
           "readiness": "no_open"
@@ -2068,7 +2068,7 @@
           ],
           "dispatchable": 0,
           "gates": null,
-          "line": 3279,
+          "line": 3289,
           "name": "autokernel-cross-workload-keep-gate",
           "open": 0,
           "readiness": "no_open"
@@ -2080,7 +2080,7 @@
           ],
           "dispatchable": 0,
           "gates": null,
-          "line": 3291,
+          "line": 3301,
           "name": "c22-signed-experimental-checks",
           "open": 0,
           "readiness": "no_open"
