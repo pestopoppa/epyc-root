@@ -1,0 +1,94 @@
+{
+  "schema": "epyc.q38fn.v11_candidate_recipe.v1",
+  "version": 1,
+  "status": "CANDIDATE_ONLY_RUNBOOK_RECORD",
+  "activation": {
+    "production_applied": false,
+    "autopilot_applied": false,
+    "production_cpu_observed": "/mnt/raid0/llm/kernels/builds/cpu-20260921-ffc1bac82/bin",
+    "observation_utc": "2026-11-29T11:55:42.662256+00:00",
+    "architect_general_8074_listener_observed": false
+  },
+  "source": {
+    "root_revision": "f669b9f455e0490e3440aa37c7a7a2d24c3c3bff",
+    "orchestrator_main": "a04a171987f3dcde3a6a89e60ffbd9deb9f13fa9",
+    "deployed_checkout": "59a1d469516ccf56f459f0f8254d423eda1748c6",
+    "binding_path": "artifacts/analysis/v11-currentboot-20261128/joint-coldreset-r4/binding/candidate-binding-joint-on.json",
+    "binding_sha256": "43fcf2f47665a408963f78ce42c143577a48465a19b4768693f1f768e28a71f2",
+    "selected_runtime_binding": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/conditional-quality/coldreset-qualification/joint-on/candidate-binding.json",
+    "candidate_commit": "5b1b1b733334e7ec703672b38d0ee085cd6f21b0",
+    "candidate_tree": "678fed8be18f36612512516cd2194dd20626e4a2"
+  },
+  "candidate": {
+    "role": "architect_general",
+    "model_role": "qwen38_flash_next_ud_iq4xs_local",
+    "device": "cpu",
+    "kernel": {
+      "path": "/mnt/raid0/llm/kernels/builds/cpu-20261129-5b1b1b733-c22-n10-mtp-coldreset",
+      "build_source_commit": "5b1b1b733334e7ec703672b38d0ee085cd6f21b0",
+      "build_identity_sha256": "206eb947c176081d003022497ed3665b97c93b36a0d538509a32c220f4e0e1b4",
+      "manifest_sha256": "faea1aba52838520f37d10952468cf2168744d655aeb9561c58c6eb437c81e59"
+    },
+    "environment": {
+      "GGML_IQK_IQ4_NL": "1",
+      "GGML_IQK_IQ3S_REUSE": "1",
+      "LLAMA_GDN_SNAP_INPLACE": "1",
+      "GGML_CPU_TOPK_SELECT": "1",
+      "GGML_IQK_SKINNY_BALANCE": "1",
+      "LLAMA_MTP_DRAFT_WINDOW": "4096",
+      "LLAMA_MTP_DRAFT_SINK": "64",
+      "LLAMA_MTP_DRAFT_WINDOW_MIN_POS": "40000",
+      "LLAMA_MTP_DRAFT_VOCAB": "/mnt/raid0/llm/kernels/builds/cpu-20261126-ce6fcbbde-c22-composite/draft_vocab_32k.txt"
+    },
+    "placement": {
+      "cpus": "0-95",
+      "numactl_policy": "interleave=all",
+      "source": "orchestrator 59a1d4695 stack_topology architect_general :8074, NUMA_FULL"
+    },
+    "vocabulary": {
+      "path": "/mnt/raid0/llm/kernels/builds/cpu-20261126-ce6fcbbde-c22-composite/draft_vocab_32k.txt",
+      "sha256": "e029ad28371ce7f5c393021bfb4474a65617448ac9fccf37f7c5d86f16ce982b"
+    },
+    "context": 262144,
+    "slots": 1,
+    "threads": 96,
+    "draft_max": 4,
+    "kv_types": {
+      "k": "f16",
+      "v": "f16"
+    },
+    "gpu_layers": 0,
+    "authoritative_argv": "artifacts/analysis/v11-currentboot-20261128/joint-coldreset-r4/binding/argv_q38fn_cpu.json"
+  },
+  "quality_receipt": "artifacts/analysis/v11-currentboot-20261128/Q38FN-R5-OWNER-VERDICT.json",
+  "serving_audit": {
+    "registry_recipe_env": {
+      "GGML_FA_SPLIT_KV": "0"
+    },
+    "main_chat_template_kwargs": {
+      "enable_thinking": false,
+      "preserve_thinking": true
+    },
+    "deployed_chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "ap3_architect_knob_target": "architect_critic (27B GPU)",
+    "q38fn_joint_knobs_registered": false,
+    "live_effective_candidate_recipe": "unobserved; no port8074 listener in audited network namespace"
+  },
+  "integration_owner": "kernel owner for v11 manifest; harness owner for launch/registry deployment",
+  "human_controlled_decisions": [
+    "Existing v11 kernel-set production promotion",
+    "Existing signed-matrix runtime release and VL placement approval"
+  ],
+  "activation_steps": [
+    "Carry the complete selected source and bound per-backend identities into the versioned v11 manifest.",
+    "Bind Q38FN recipe.env to the exact candidate environment and vocabulary hash before candidate launch.",
+    "Deploy orchestrator main preservation defaults before claiming they are effective at serving.",
+    "Use existing guarded launcher and independently prove actual binary, ggml linkage, environment and placement.",
+    "Keep diagnostic 8ba/440 profiling twins outside the selected production recipe."
+  ],
+  "runbook": "docs/reference/kernel-manifests/llama-v11-manifest.md#selected-q38fn-serving-configuration-for-future-v11",
+  "kernel_registry_owner": "strategy thread 01a21cd4; provisional C23-base immutable 5b1 alias and manifest",
+  "disposition_report": "docs/reports/v11-performance-closeout.md"
+}
