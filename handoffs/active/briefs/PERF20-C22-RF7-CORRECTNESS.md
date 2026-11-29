@@ -22,6 +22,6 @@ tier: sol
 grounded:
   at: '2026-11-29'
   blobs:
-    epyc-root:docs/reports/perf20-c22-attribution-20261129.md: 6447e710fce47b43f748e3ed4b694db1c5b12f9f
+    epyc-root:docs/reports/perf20-c22-attribution-20261129.md: c1031fe0e5d43d2f44f57cf782c8ce6d3b815d21
     epyc-root:artifacts/analysis/v11-currentboot-20261128/perf20-screen/rf7-harness/README.md: 03944bf5c793191053964c648dcb4c7c572c4e27
 ---

@@ -1,0 +1,9 @@
+# RF7 PREC2 arithmetic bound on the retained C22 trace
+
+All624 possible D128K1 incumbent main/merge pairs total662.306203ms; widths8/5/3/2 occur576/16/16/16 times. Per16-key chunk, each16-row tile executes64 FP32 matrix instructions for QK and64 for PV, each16×16×4 with2 FLOPs per FMA. D=256, four KVheads and conservatively131072 keys give342.838891ms of matrix work at the advertised45.3TFLOP/s boost ceiling. This excludes loads, dequantization, softmax, barriers and merge. Root checked both device functions and independently summed the exact-rational per-pair file.
+
+Giving every possible pair alignment and an oracle that selects the faster incumbent or PREC2 path saves at most319.467312ms. Every individual incumbent cost exceeds its arithmetic floor, so subset selection cannot raise that bound. A20% throughput improvement at fixed work requires419.785179–421.529154ms less wall in this trace proxy, at least100.317867ms more. The current PREC2 implementation is therefore not funded for standalone20% timing on this observed workload. This is a trace-conditioned arithmetic rejection, not a measured served speed result: paired plain/traced output identities differed, per-dispatch exact key extent/alignment was not captured, and unaffected critical-path work is assumed fixed. Lower precision modes change the math and need separate numerical qualification.
+
+[AMD MI210 product specifications](https://www.amd.com/en/products/accelerators/instinct/mi200/mi210.html) give104 CUs,1700MHz peak clock and45.3TFLOP/s FP32 matrix peak. The peak is a generous theoretical ceiling, not measured sustained throughput. Raw source and archive hashes, the single-pass custody receipt, and all624 pair costs are retained losslessly. The scan retired03:16:10.810Z; no GPU or model work ran.
+
+Next: kernel owner resolves the fixed PREC2 numerical matrix without a performance run; campaign owner starts CPU96 joint quality after retirement.

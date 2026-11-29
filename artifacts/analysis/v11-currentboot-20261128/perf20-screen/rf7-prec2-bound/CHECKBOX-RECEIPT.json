@@ -1,0 +1,32 @@
+{
+  "record": {
+    "slug": "rf7-prec2-bound",
+    "state": "progress",
+    "task_text": "Bound selective RF7 PREC2 on retained C22 trace",
+    "ticks": [
+      "**PERF20-C22-RF7-PREC2-BOUND \u2014"
+    ],
+    "progress_md": "progress/2026-11/2026-11-29-codex-ni-main.md",
+    "paths": [
+      "artifacts/analysis/v11-currentboot-20261128/perf20-screen/rf7-prec2-bound/README.md"
+    ],
+    "belief": "cc",
+    "message": "File retained-trace RF7 PREC2 bound",
+    "box": "PERF20-C22-RF7-PREC2-BOUND",
+    "verdict": "TRACE_CONDITIONED_NO_20_TIMING: optimistic319.467ms vs419.785\u2013421.529ms required; no served speed claim",
+    "evidence": {
+      "artifact_class": "retained-trace source arithmetic",
+      "paths": [
+        "artifacts/analysis/v11-currentboot-20261128/perf20-screen/rf7-prec2-bound/OWNER-REVIEW.json"
+      ]
+    }
+  },
+  "done_when": [
+    {
+      "box": "handoffs/active/kernel-champion-and-promotion.md:3381",
+      "result": "unchecked",
+      "reason": "free-text done-when (reviewer judges it)"
+    }
+  ],
+  "owner_review": "Free-text predicate manually reviewed against exact624pair sum, sourceMFMA loops and AMD peak."
+}

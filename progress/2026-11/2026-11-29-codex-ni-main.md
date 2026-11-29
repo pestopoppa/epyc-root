@@ -48,3 +48,11 @@ Once-only native pair02:19:48–02:38:02 completed all five panels and allcaptur
 Exactce6containsnoRF7; rootfunded isolatedport10595c119 plus the102-case oracle ontoce6 beforetiming. Source scope remains onlyattentionTU andtravellingoperatorcases; currentproductionunchanged. Full CPU/HIP builds passed in96.986/185.020s; source10595c119 is published on its experimental branch, linkage/manifests verified and both build grants released after reaping. No GPU correctness operation has run yet. CPU96attributionprep10model-freecontrols passedaftercorrectingstaler4seal; actualjointterminal/settings stillrequired. No kernelperformance goal dimension is achieved.
 
 Next: root publishes the scoped GPU endpoint; kernel owner runs the sealed RF7 correctness-only matrix, then campaign owner runs smoke-qualified r4 joint quality in the next quiet CPU96 window.
+
+## Selectable RF7 PREC2 ceiling and registration repair
+
+A single streaming audit of the retained128K trace reconciled624 nonoverlapping possible attention pairs/662.306203ms. At the actual PREC2 FP32 MFMA cost and AMD45.3TFLOP/s theoretical peak, every pair has positive optimistic savings and total selectable savings is319.467312ms, below419.785179–421.529154ms required in this trace proxy. Root independently summed exact fractions and checked both device functions. The source/observer limits remain; no new native performance ran, and standalone20% PREC2 timing is not funded. The audit retired03:16:10.810Z.
+
+The first RF7 readiness selected0/0 comparisons because six eval registrations were mistakenly deduplicated against the separate performance inventory. CapturedPID1655648 retired; no numerical result followed. Successor5333392c0 only removes the four-line skip; CUDA TU unchanged. Both full rebuilds were launched03:14:52Z. Actual rebuilt CPU support enumerates102 occurrences/101 unique and one exact readiness member; fixed suite seed42 is being bound for all arms before retry. Oldsource/seal/rawfailure retained.
+
+Next: kernel owner completes bounded numerical qualification; campaign owner starts prepared CPU96r4 quality after all GPU/build/audit/metadata descendants retire.
