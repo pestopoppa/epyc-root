@@ -138,3 +138,11 @@ The full keeper attempt started at 07:39:53 and ended at 07:39:57 before any ope
 The lighter CPU observer has a separately tracked model-free cost task. Its 96-worker screen is prepared; no 96-worker or model execution has occurred. The failed full-observer result remains structural-only.
 
 Next: kernel owner reviews the successor's exact keeper binding, then repeats separate readiness and normal admission after offline retirement.
+
+## 07:55Z — exact N512 exposure corrected before timing
+
+R2 ran 07:47:58–07:48:39 UTC. All four fixed operator proofs passed. Its first unscored served witness failed the expected count: 64 complete exact-N512 brackets were present rather than 128. No timing visits ran. The root monitor verified all captured processes absent and KFD empty at 07:48:41. Two independent retained-data audits found the same 512/508/4 prompt submission widths in original plain/traced visits and the new diagnostic. The old shape inference hardcoded two N512 repeats from geometry that also admits N508. Raw identity, bounded clock windows and 128 queue/staging joins split 208.300711 ms into N512 104.353380 and N508 103.947331 ms, without exclusive-time double counting. Current reports correct the earlier projection to 46.554283 ms / 1.03706573× at perfect N512-only transfer. Raw native results remain unchanged.
+
+The source-grounded all-width census is under review for a separate r3 successor, with graph-enabled serving preserved. The local 1.80545× operator result remains valid; no served improvement, quality pass or 1.20× claim follows.
+
+Next: kernel owner reviews the exact-path census and sealed r3 protocol before any new GPU admission.

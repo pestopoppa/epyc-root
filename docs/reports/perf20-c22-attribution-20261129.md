@@ -31,3 +31,11 @@ For RF7, PREC0 uses FP16 Q/K and V/P operands with FP32 accumulation/softmax/out
 The immediate performance priority remains complete CPU target-verify attribution and the one fixed-shape GPU FFN-down screen. Their results must be weighted against the same tuned C22 serving denominator before further kernel work.
 
 Next: kernel owner finishes the separately sealed CPU capture and GPU operator questions; RF7 PREC0 remains a correctness-first source draft.
+
+## Corrected short-prefill width attribution
+
+The 2026-11-29 independent raw audit maps all 7,625 compact P1024 events to original CSV rows and bounds each large batch inside its separately logged host-submission window. Checkpoint handling submits widths 512, 508 and 4 in both original visits and the same-wire transfer diagnostic. The former 208.301 ms FFN-down total combines 104.353380 ms at N512 and 103.947331 ms at N508. Their identical tile/grid geometry aliases widths 449–512, so geometry alone was insufficient for exact-width assignment. The original exclusive sweep did not double-count overlap. The four-token route lies outside this staging join.
+
+Exact N512 therefore covers 64 dispatches, not 128. Perfect transfer of the separate local operator ratio projects 46.554283 ms saved and 1.03706573× plain prefill. This remains observer-sensitive conditional arithmetic, not served performance. [Primary-data reconciliation and hashes](../../artifacts/analysis/v11-currentboot-20261128/perf20-screen/gpu-prefill-solution-prep/n512-exposure-correction/README.md).
+
+Next: kernel owner requires the original graph-enabled route and all-width census in a separately sealed transfer successor before timing.
