@@ -1,0 +1,11 @@
+test_binding_digest_mismatch_refused (__main__.Admission.test_binding_digest_mismatch_refused) ... ok
+test_final_r4_source_and_missing_terminal (__main__.Admission.test_final_r4_source_and_missing_terminal) ... ok
+test_incomplete_terminal_refused (__main__.Admission.test_incomplete_terminal_refused) ... ok
+test_selected_knobs_follow_verdict (__main__.Admission.test_selected_knobs_follow_verdict) ... ok
+test_unrecognized_verdict_refused (__main__.Admission.test_unrecognized_verdict_refused) ... ok
+test_wrong_boot_authority_refused (__main__.Admission.test_wrong_boot_authority_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.006s
+
+OK

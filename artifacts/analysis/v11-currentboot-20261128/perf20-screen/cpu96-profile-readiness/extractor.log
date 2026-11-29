@@ -1,0 +1,9 @@
+test_actual_stream_extractor_for_readiness_and_fixed_science (__main__.AttributionTest.test_actual_stream_extractor_for_readiness_and_fixed_science) ... ok
+test_conservative_phase_bracket (__main__.AttributionTest.test_conservative_phase_bracket) ... ok
+test_exclusive_samples_and_roles (__main__.AttributionTest.test_exclusive_samples_and_roles) ... ok
+test_round_join_and_checkpoint_separate (__main__.AttributionTest.test_round_join_and_checkpoint_separate) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.014s
+
+OK

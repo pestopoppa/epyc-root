@@ -1,0 +1,40 @@
+{
+  "reviewer": "codex-ni-main",
+  "reviewed_utc": "2026-11-29T02:47:04Z",
+  "native_start": "2026-11-29T02:19:48Z",
+  "native_end": "2026-11-29T02:38:02Z",
+  "original_verdict": "INVALID_CAPTURE",
+  "original_invalid_panels": [
+    "D32K1",
+    "D128K1",
+    "D32K4"
+  ],
+  "plain_valid_panels": [
+    "P0256",
+    "P1024",
+    "D32K1",
+    "D128K1",
+    "D32K4"
+  ],
+  "profiled_panels_executed": 5,
+  "unprofiled_observed_max_active_slots": 4,
+  "native_128k_cache_n": 131072,
+  "native_128k_prompt_n": 8,
+  "decode_output_counts": [
+    128,
+    128,
+    512
+  ],
+  "pair_decode_requests_with_different_tokens": 5,
+  "pair_decode_requests_total": 6,
+  "captured_native_pids": [
+    159621,
+    159623,
+    160162,
+    324038
+  ],
+  "all_captured_pids_absent": true,
+  "KFD_empty_after": true,
+  "native_retry_count": 0,
+  "scope": "Original verdict retained; corrected source-derived log reconstruction and trace-only exposure do not establish a matched decode speed comparison or causality of divergence. No production or boot change."
+}

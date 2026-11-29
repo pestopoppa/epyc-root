@@ -41,4 +41,10 @@ The GPU admission revision now passes17 model-free controls. Its separate180s re
 
 Before first GPU execution, readiness alone was refined to eight output tokens (ignore_eos=true), because a single token may be sampled from prefill logits without any packed decode dispatch. The original scientific P0256 remains one token, all diagnostic panel bytes and the strict I8PC marker are unchanged, and the focused actual request-construction control passed. The failed CPU carry head line now explicitly names its real row ID so verified main filing can resolve the already-recorded failure; the conclusion/verdict is unchanged.
 
-Next: root checkpoints the frozen failure and code gate; kernel owner finishes GPU attribution readiness; campaign owner qualifies r4 launch wiring before its dedicated quality window.
+## Exact C22 GPU diagnostic endpoint
+
+Once-only native pair02:19:48–02:38:02 completed all five panels and allcapturedPIDs retired/KFDempty. OriginalINVALID_CAPTURE is preserved. Source-correct offline parsing recovers padded round counters and global1.232ms clock bracket under unchanged20ms, but5/6 paired decode outputs differ, so all3 decode panels remain trace-only. 128Ksolo attention26.79–26.90% of traced wall supports correctness investigation only; four-active32K has7.90–7.91% totalattention and noobserved RF7-compatible pair. Including missedH20 converters gives joinedprefillstage100.873/201.924ms forplain496.161/1302.547ms. CompulsoryF16write leaves byte-savingproxies8.43%/6.43%, no measured20gain. [Report](../../docs/reports/perf20-c22-attribution-20261129.md).
+
+Exactce6containsnoRF7; rootfunded isolatedport10595c119 plus the102-case oracle ontoce6 beforetiming. Source scope remains onlyattentionTU andtravellingoperatorcases; currentproductionunchanged. Full CPU/HIP builds passed in96.986/185.020s; source10595c119 is published on its experimental branch, linkage/manifests verified and both build grants released after reaping. No GPU correctness operation has run yet. CPU96attributionprep10model-freecontrols passedaftercorrectingstaler4seal; actualjointterminal/settings stillrequired. No kernelperformance goal dimension is achieved.
+
+Next: root publishes the scoped GPU endpoint; kernel owner runs the sealed RF7 correctness-only matrix, then campaign owner runs smoke-qualified r4 joint quality in the next quiet CPU96 window.

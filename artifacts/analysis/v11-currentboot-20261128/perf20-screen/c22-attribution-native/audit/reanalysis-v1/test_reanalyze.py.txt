@@ -1,0 +1,56 @@
+"""Model-free proof controls for the frozen parser defects and exploratory joins."""
+from importlib import import_module
+import os
+from pathlib import Path
+import sys
+from unittest import TestCase
+
+from reanalyze import accepted_rounds, prefill_staging, reconcile
+
+sys.path.insert(0, str(Path(os.environ["C22_FROZEN_PACKET"])))
+frozen = import_module("trace_analysis")
+union = import_module("screen_bounds").union_ns
+
+
+class RecoveryTest(TestCase):
+    def test_padded_accept_log_and_bonus_count(self):
+        line = "0.00.123.001 I slot operator(): id  0 | task 88 | accepted  1/ 7 draft tokens"
+        checkpoint = "0.00.123.000 I slot operator(): id  0 | task 88 | accepted  2/ 5 draft tokens (restore checkpoint)"
+        old = frozen.slot_events([line, checkpoint])
+        self.assertEqual(old[(0, 88)]["draft_rounds"], [])
+        restored = accepted_rounds([line, checkpoint], frozen.SLOT_LOG)[(0, 88)]
+        summary = reconcile({"draft_rounds": 1, "draft_n_accepted": 1, "draft_n": 7}, restored)
+        self.assertEqual(summary["log_committed_accepted_excluding_bonus"], 1)
+        self.assertEqual(summary["uncommitted_restore_log_events"], 1)
+
+    def test_global_clock_keeps_original_20ms_rule(self):
+        def task(slot, task_id, start, end, low, high):
+            record = {"slot": slot, "request_id": str(task_id), "provided_n": 16, "emitted_n": 1,
+                      "begin_ns": start + low, "end_ns": end + high,
+                      "timings": {"prompt_n": 16, "predicted_n": 1, "prompt_ms": .04, "predicted_ms": .01}}
+            log = {"begin": start, "end": end, "prompt_total": 16, "decode_n": 1, "prompt_n": 16,
+                   "prompt_ms": .04, "decode_ms": .01, "slot_limit": 262144}
+            return record, ((slot, task_id), log)
+
+        short, short_log = task(0, 3, 1000, 1_000_000, 40_000_000, 41_000_000)
+        deep, deep_log = task(1, 5, 2_000_000, 3_000_000, 25_000_000, 51_000_000)
+        logs = dict((short_log, deep_log))
+        with self.assertRaisesRegex(ValueError, "wider than 20 ms"):
+            frozen.align_requests([deep], logs)
+        joined, clock = frozen.align_requests([short, deep], logs)
+        self.assertEqual(len(joined), 2)
+        self.assertEqual(clock, (40_000_000, 41_000_000))
+
+    def test_recognizes_exact_h20_symbol_geometry_and_excludes_mmq(self):
+        def event(i, name, groups):
+            return {"id": i, "raw_symbol": name, "workgroup": (256, 1, 1), "groups": [groups, 1, 1],
+                    "queue": "q", "correlation": str(i), "interval_ns": [i * 5, i * 5 + 4]}
+        rows = [event(1, "_ZL11q8pc_unpack", 4), event(2, "_ZL19h20_q8_0_to_f16_vec", 16),
+                event(3, "Cijk_test", 8), event(4, "_ZL11q8pc_unpack", 4),
+                event(5, "_ZL9mul_mat_qI", 8)]
+        old = frozen.classify(rows, "prefill")
+        self.assertEqual(old[1]["kind"], "other")
+        summary = prefill_staging(rows, union)
+        self.assertEqual(summary["members"]["h20_blas_queue_geometry_supported"], 1)
+        self.assertEqual(summary["members"]["immediate_mmq_like"], 1)
+        self.assertEqual(summary["staging"]["joined_unpack_plus_h20"], {"dispatches": 2, "union_ns": 8})

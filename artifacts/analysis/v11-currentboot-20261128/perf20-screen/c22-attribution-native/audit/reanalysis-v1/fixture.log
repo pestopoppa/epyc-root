@@ -1,0 +1,8 @@
+test_global_clock_keeps_original_20ms_rule (test_reanalyze.RecoveryTest.test_global_clock_keeps_original_20ms_rule) ... ok
+test_padded_accept_log_and_bonus_count (test_reanalyze.RecoveryTest.test_padded_accept_log_and_bonus_count) ... ok
+test_recognizes_exact_h20_symbol_geometry_and_excludes_mmq (test_reanalyze.RecoveryTest.test_recognizes_exact_h20_symbol_geometry_and_excludes_mmq) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK

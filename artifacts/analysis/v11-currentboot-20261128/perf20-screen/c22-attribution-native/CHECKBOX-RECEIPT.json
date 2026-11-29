@@ -1,0 +1,26 @@
+{
+  "record": {
+    "slug": "perf20-c22-native-attribution",
+    "box": "PERF20-C22-GPU-ATTRIBUTION",
+    "state": "ready",
+    "task_text": "File scoped paired C22 attribution",
+    "ticks": [
+      "PERF20-C22-GPU-ATTRIBUTION \u2014 measure tuned-C22 decode attention and prefill packed-conversion headroom before kernel investment"
+    ],
+    "progress_md": "progress/2026-11/2026-11-29-codex-ni-main.md",
+    "paths": [
+      "docs/reports/perf20-c22-attribution-20261129.md",
+      "artifacts/analysis/v11-currentboot-20261128/perf20-screen/c22-attribution-native"
+    ],
+    "belief": "cc",
+    "message": "Record original invalid capture and scoped source-correct observations",
+    "verdict": "INVALID_CAPTURE retained; two matched prefill panels, three trace-only decode panels; 5/6 decode outputs differ; no matched speed claim."
+  },
+  "checks": [
+    {
+      "box": "handoffs/active/kernel-champion-and-promotion.md:3361",
+      "result": "unchecked",
+      "reason": "free-text done-when (reviewer judges it)"
+    }
+  ]
+}

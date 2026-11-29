@@ -1,0 +1,32 @@
+"""Run these compact arithmetic fixtures only after the timing owner releases the host."""
+from unittest import TestCase
+
+from audit import Interval, sensitivity, wall_bounds
+
+
+def request(start_ms, end_ms, phase_ms):
+    return {"begin_ns": start_ms * 1_000_000, "end_ns": end_ms * 1_000_000,
+            "timings": {"predicted_ms": phase_ms, "prompt_ms": phase_ms}}
+
+
+class AuditBoundsTest(TestCase):
+    def test_solo_uses_the_reported_phase_not_http(self):
+        self.assertEqual(wall_bounds([request(0, 400, 100)], "decode"),
+                         Interval(100_000_000, 100_000_000))
+
+    def test_concurrent_bounds_cover_overlap_without_summing_request_times(self):
+        overlap = [request(0, 100, 80), request(20, 120, 80)]
+        self.assertEqual(wall_bounds(overlap, "decode"), Interval(80_000_000, 120_000_000))
+        staggered = [request(0, 20, 10), request(50, 80, 20)]
+        self.assertEqual(wall_bounds(staggered, "decode"), Interval(60_000_000, 80_000_000))
+
+    def test_threshold_remains_unknown_with_uncalibrated_tracer(self):
+        report = sensitivity(150, Interval(1_000, 1_000))
+        self.assertEqual(report["paired_baseline_threshold_state"], "UNKNOWN")
+        self.assertLess(report["hypothetical_upper_fraction_for_alpha_zero_unmapped"]["1.0"], 1 / 6)
+        self.assertGreater(report["hypothetical_upper_fraction_for_alpha_zero_unmapped"]["1.25"], 1 / 6)
+        self.assertAlmostEqual(report["critical_alpha_if_no_unmapped_work"], 100 / 90)
+
+    def test_refuses_phase_outside_its_http_envelope(self):
+        with self.assertRaisesRegex(ValueError, "cannot fit"):
+            wall_bounds([request(10, 20, 12)], "prefill")
