@@ -1,10 +1,10 @@
 {
   "by_type": {
-    "docs": 610,
+    "docs": 612,
     "handoff-active": 31,
     "handoff-blocked": 1,
     "handoff-completed": 382,
-    "progress": 1530,
+    "progress": 1531,
     "research": 634
   },
   "kind": "project-wiki-source-manifest",
@@ -12,28 +12,21 @@
   "last_touch": {
     "advanced": {
       "added": 3,
-      "changed": 7,
+      "changed": 0,
       "removed": 0
     },
-    "at": "2026-11-28T21:19:51Z",
+    "at": "2026-11-29T12:03:37Z",
     "scope_paths": [
-      "handoffs/active/autokernel-loop.md",
-      "handoffs/active/autopilot-program.md",
-      "handoffs/active/kernel-champion-and-promotion.md",
-      "handoffs/active/kv-cache-program.md",
-      "handoffs/active/quantization-and-low-bit.md",
-      "handoffs/active/vidya-belief-substrate-program.md",
-      "progress/2026-11/2026-11-28-codex-ni-main.md",
-      "progress/2026-11/2026-11-28-codex-v11-exit.md",
-      "progress/2026-11/2026-11-28-handoff-c22-discovery-verdict-closeout-20261128.md",
-      "progress/2026-11/2026-11-28.md"
+      "docs/reference/kernel-manifests/llama-c23-candidate-base.md",
+      "docs/reports/q38fn-v11-serving-integration-20261129.md",
+      "progress/2026-11/2026-11-29-codex-fleet-checkpoint.md"
     ],
     "scope_types": []
   },
   "mode": "touch:scoped",
-  "scan_time": "2026-11-28T21:19:51Z",
+  "scan_time": "2026-11-29T12:03:37Z",
   "schema_version": 1,
-  "source_set_hash": "9ea1e7671a25c037a3caa77f02195b9f79e9cf0720ba1e2690199090f96cff30",
+  "source_set_hash": "936d55add1d2a8d7e5feea7778e9075343779018d7675343778db3e0a7b09ec0",
   "sources": [
     {
       "content_hash": "759a5b77353ec899937277e53f857f60e1b9d687be3fc40a9b107cc9af003233",
@@ -20516,6 +20509,14 @@
       "type": "progress"
     },
     {
+      "content_hash": "2e4d359f448a4771c95a608b8a9ac651bf5fb26f59dcc329410bee9edda52d39",
+      "modified": "2026-11-29T12:02:44Z",
+      "path": "progress/2026-11/2026-11-29-codex-fleet-checkpoint.md",
+      "size": 4854,
+      "title": "November 29 kernel, harness and research-intake checkpoint",
+      "type": "progress"
+    },
+    {
       "content_hash": "0412267d1044dc81a2a2d008806c740651691fac124a35700f332ee702aead6f",
       "modified": "2026-11-23T18:02:41Z",
       "path": "progress/2026-11/autokernel-loop-box-history-20261122.md",
@@ -23100,6 +23101,14 @@
       "type": "docs"
     },
     {
+      "content_hash": "6030cb037022d5969df41b6bb0ae7d237bbb4687972fabccf9124b8d3c3e8809",
+      "modified": "2026-11-29T11:59:03Z",
+      "path": "docs/reference/kernel-manifests/llama-c23-candidate-base.md",
+      "size": 7842,
+      "title": "Provisional C23 experimental base",
+      "type": "docs"
+    },
+    {
       "content_hash": "bd01c4704fe739b1bb55ea9ff294fa3682f18737c0aac4f406d586219a849a35",
       "modified": "2026-11-24T16:09:39Z",
       "path": "docs/reference/kernel-manifests/llama-v11-manifest.md",
@@ -24852,6 +24861,14 @@
       "type": "docs"
     },
     {
+      "content_hash": "cde1418a41ffff7203e3b224ba0fd395818299dc3e98da5a509dc9125a1ee56e",
+      "modified": "2026-11-29T12:01:26Z",
+      "path": "docs/reports/q38fn-v11-serving-integration-20261129.md",
+      "size": 4056,
+      "title": "Q38FN selected settings and serving integration",
+      "type": "docs"
+    },
+    {
       "content_hash": "d7e7e5cc4e7bdb2a2e5aef56d66839560ccbdbfd21fda2a14c3e8a7a6e8134b3",
       "modified": "2026-11-23T18:02:41Z",
       "path": "docs/reports/q38p4-parity-native-20261118.md",
@@ -25540,7 +25557,7 @@
       "type": "docs"
     }
   ],
-  "total_new": 3188,
+  "total_new": 3191,
   "writer_evidence_policy": {
     "applies_to": "generated-wiki-article-writes",
     "minimum_confidence": "verified",

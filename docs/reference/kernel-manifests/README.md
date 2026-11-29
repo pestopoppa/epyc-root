@@ -2,6 +2,8 @@
 
 A manifest is the running ledger of one next-production kernel set: one table, one row per feature, keep, fix, model-support or test-harness item that the champion carries, may carry, or has excluded. Current manifests: [`llama-v11-manifest.md`](llama-v11-manifest.md) (next llama.cpp production, built from `ak/champion/llama-cpp-ffc1bac82eec`) and [`speech-v2-manifest.md`](speech-v2-manifest.md) (`production-speech-v2`: whisper.cpp + qwentts.cpp).
 
+The [provisional C23 experimental base](llama-c23-candidate-base.md) pins the published source, CPU and HIP builds, selected Q38FN qualification recipe, and ledger for stacking further tested changes. C22 remains the ratified AutoKernel champion. [C22 ratification](../../../artifacts/operator/ratify_c22_champion_20261126.json)
+
 ## Rules (operator directive 2026-10-20)
 
 1. **Fold only into champions.** Features and performance improvements are folded into a champion branch; nothing is promoted to production piecemeal. The next production kernel upgrade must be significant.
