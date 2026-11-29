@@ -26,26 +26,58 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  hermetic:
+  fast-guards:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
-          # FULL history, not the action's default `fetch-depth: 1`.
-          #
-          # `index_state.py` derives the `Oldest advance` column from
-          # `git log -1 -S'- [x]' -- <handoff>` — the date of the last commit that
-          # flipped a CHECKBOX. In a depth-1 checkout the ONLY commit reachable is the
-          # tip, so the pickaxe attributes every handoff to it and all six domains
-          # collapse to the tip's own date. The rendered block then differs from the
-          # committed one in exactly that column, and the freshness assertion reports
-          # "generated block is stale" on a tree that is perfectly in sync. That is
-          # why this workflow failed 8 of its first 8 runs and never once passed.
-          #
-          # Do NOT "fix" this by relaxing the freshness check: the other three columns
-          # (Handoffs / Open / Blocked) are content-derived and matched exactly, so the
-          # check was right to fire — it was fed a repository that could not answer the
-          # question. Full history is ~47 MB packed / ~4 s to clone.
+          # FULL history needed for index_state.py oldest-advance pickaxe.
+          fetch-depth: 0
+
+      - name: Checkout pinned dashboard contract producers
+        uses: actions/checkout@v4
+        with:
+          repository: pestopoppa/epyc-inference-research
+          ref: 94b1dd64c163d915eb1347b118f57e44e981bf78
+          path: .ci-dashboard-producers
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest pyyaml numpy httpx "jsonschema>=4.20"
+
+      - name: Handoff index integrity
+        run: python3 scripts/handoffs/index_state.py --check
+
+      - name: Trust-boundary ratification receipts
+        run: |
+          python -m pytest -q tests/validate/test_check_ratification_receipts.py
+          python3 scripts/validate/check_ratification_receipts.py
+
+      - name: Dashboard contracts, health and actual surviving page renderers
+        env:
+          EPYC_INFERENCE_RESEARCH_ROOT: ${{ github.workspace }}/.ci-dashboard-producers
+        run: python -m pytest -q tests/test_dashboard_activity.py tests/test_dashboard_panels.py tests/test_dashboard_panels_redteam.py tests/test_dashboard_loop_surface.py tests/test_dashboard_kernel_api_retirement.py tests/test_dashboard_kernel_rnd_merge.py tests/test_dashboard_kernel_freshness_envelopes.py tests/test_dashboard_operator_gates.py tests/test_dashboard_runtime_js.py tests/test_dashboard_progression.py tests/test_dashboard_authoring_refusal_visible.py tests/test_dashboard_champion_card.py tests/test_dashboard_controller_state_contract.py tests/test_dashboard_r21_4_fixtures.py tests/test_dashboard_knowledge_card.py tests/test_production_kernel_set.py tests/test_dashboard_serial_loop.py tests/test_dashboard_serial_completed.py tests/test_dashboard_terminal_loop.py tests/test_dashboard_runtime_progress.py tests/test_dashboard_runtime_observation.py
+
+      - name: Report what was NOT run
+        if: always()
+        run: |
+          echo "NOT run on push/PR, and why:"
+          echo "  1. anything requiring an MI210, ROCm, or a llama.cpp build tree."
+          echo "  2. tests/vidya/ (quarantined under vidya-belief-quarantine; run via workflow_dispatch)."
+
+  vidya-quarantined:
+    # Held behind manual workflow_dispatch while vidya-belief-quarantine is active (2026-11-29).
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
           fetch-depth: 0
 
       - name: Checkout pinned research producers
@@ -57,8 +89,6 @@ jobs:
           persist-credentials: false
 
       - name: Checkout pinned research durability checker
-        # Held at bed81e59f: evidence_durability.PRODUCER_SHA256 pins the reviewed checker bytes
-        # from this commit; research 4ede8b2fa changed the checker and has not been re-reviewed.
         uses: actions/checkout@v4
         with:
           repository: pestopoppa/epyc-inference-research
@@ -67,20 +97,11 @@ jobs:
           persist-credentials: false
 
       - name: Checkout pinned orchestrator S4 producer
-        # Dashboard writer/reader canaries use a separate current contract checkout below.
         uses: actions/checkout@v4
         with:
           repository: pestopoppa/epyc-orchestrator
           ref: 5775730ccd2bb69805f5843ab1b001b002930fbd
           path: .ci-orchestrator-producer
-          persist-credentials: false
-
-      - name: Checkout pinned dashboard contract producers
-        uses: actions/checkout@v4
-        with:
-          repository: pestopoppa/epyc-inference-research
-          ref: 94b1dd64c163d915eb1347b118f57e44e981bf78
-          path: .ci-dashboard-producers
           persist-credentials: false
 
       - name: Checkout pinned orchestrator analysis producers
@@ -92,9 +113,6 @@ jobs:
           persist-credentials: false
 
       - name: Checkout pinned REPL trace-capture producer
-        # tests/vidya/test_repl_trace_capture.py executes the genuine producer bytes of THIS
-        # commit (it is in neither orchestrator pin above, and `/workspace/repos/...` does not
-        # exist on a hosted runner). Sparse: only the one directory is needed.
         uses: actions/checkout@v4
         with:
           repository: pestopoppa/epyc-orchestrator
@@ -110,11 +128,9 @@ jobs:
       - name: Install
         run: |
           python -m pip install --upgrade pip
-          # The pinned native privacy preflight imports these through the orchestrator package.
           pip install pytest pyyaml numpy httpx "pydantic-graph>=1.80.0,<2" "langgraph>=0.2.0" "jsonschema>=4.20"
 
       - name: Belief substrate
-        # The vidya adapters and their ladder: pure projection, no hardware.
         env:
           KV_QUANT_TEST_RESEARCH_ROOT: ${{ github.workspace }}/.ci-research-producers
           GPU_POOL_CONTROL_RESEARCH: ${{ github.workspace }}/.ci-research-producers
@@ -127,30 +143,3 @@ jobs:
           EPYC_EVAL_ORCHESTRATOR_SOURCE_ROOT: ${{ github.workspace }}/.ci-orchestrator-analysis-producer
           PYTHONPATH: ${{ github.workspace }}/.ci-orchestrator-producer:${{ github.workspace }}
         run: python -m pytest -q -rs tests/vidya/
-
-      - name: Handoff index integrity
-        # Coverage, schema and freshness of the index rollup. Must exit 0 before a
-        # commit lands, and now does so on a push as well.
-        run: python3 scripts/handoffs/index_state.py --check
-
-      - name: Dashboard contracts, health and actual surviving page renderers
-        env:
-          EPYC_INFERENCE_RESEARCH_ROOT: ${{ github.workspace }}/.ci-dashboard-producers
-        run: python -m pytest -q tests/test_dashboard_activity.py tests/test_dashboard_panels.py tests/test_dashboard_panels_redteam.py tests/test_dashboard_loop_surface.py tests/test_dashboard_kernel_api_retirement.py tests/test_dashboard_kernel_rnd_merge.py tests/test_dashboard_kernel_freshness_envelopes.py tests/test_dashboard_operator_gates.py tests/test_dashboard_runtime_js.py tests/test_dashboard_progression.py tests/test_dashboard_authoring_refusal_visible.py tests/test_dashboard_champion_card.py tests/test_dashboard_controller_state_contract.py tests/test_dashboard_r21_4_fixtures.py tests/test_dashboard_knowledge_card.py tests/test_production_kernel_set.py tests/test_dashboard_serial_loop.py tests/test_dashboard_serial_completed.py tests/test_dashboard_terminal_loop.py tests/test_dashboard_runtime_progress.py tests/test_dashboard_runtime_observation.py
-
-      - name: Trust-boundary ratification receipts
-        # Every script that writes a human-only path (MEASUREMENT.md, its annexes,
-        # agents/shared/*.md, CLAUDE.md, the boundary list itself) must emit the
-        # MEASUREMENT.md section-5 consolidated receipt, or be a pinned historical
-        # exemption. The checker landed at W7 (2026-08-02) and was never wired to
-        # anything, so non-compliant ratifiers accumulated unseen until 2026-09-26.
-        run: |
-          python -m pytest -q tests/validate/test_check_ratification_receipts.py
-          python3 scripts/validate/check_ratification_receipts.py
-
-      - name: Report what was NOT run
-        # Named, not hidden. A suite excluded without saying so reads as coverage.
-        if: always()
-        run: |
-          echo "NOT run in CI, and why:"
-          echo "  anything requiring an MI210, ROCm, or a llama.cpp build tree."

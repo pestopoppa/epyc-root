@@ -97,10 +97,13 @@ main() {
 # thresholds for an inference-batch preflight whose artifact footprint is MB-scale, and demotes the
 # /tmp/claude bind-mount check to advisory. Select via --profile <p> / --profile=<p> / $HEALTH_CHECK_PROFILE.
 PROFILE="${HEALTH_CHECK_PROFILE:-session-init}"
+CHECK_MEMBW="${HEALTH_CHECK_MEMBW:-auto}"
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --profile) PROFILE="${2:-}"; shift 2 ;;
     --profile=*) PROFILE="${1#*=}"; shift ;;
+    --check-membw) CHECK_MEMBW="1"; shift ;;
+    --no-check-membw) CHECK_MEMBW="0"; shift ;;
     *) shift ;;
   esac
 done
@@ -255,6 +258,39 @@ elif [[ "$PERF_PARANOID" =~ ^-?[0-9]+$ ]] && [ "$PERF_PARANOID" -le 1 ]; then
 else
   echo "❌ FAIL: kernel.perf_event_paranoid <= 1 - Currently: $PERF_PARANOID — fix: sudo sysctl -w kernel.perf_event_paranoid=1"
   ((FAIL+=1))
+fi
+
+# Fail-closed DDR5-5600 / DF-interleave memory-bandwidth & thermal gate (2026-11-29).
+# In 'batch' profile (or --check-membw), executes scripts/session/preflight_membw.sh live
+# (floors: 24T >= 105 GB/s, 96T >= 420 GB/s, DIMM < 80C). In 'session-init', checks
+# tool availability and latest receipt without perturbing concurrent benchmarks.
+MEMBW_SCRIPT="${SCRIPT_DIR}/preflight_membw.sh"
+MEMBW_RECEIPT="${TMP_DIR}/preflight-membw-latest.json"
+RUN_LIVE_MEMBW=0
+if [[ "$CHECK_MEMBW" == "1" ]] || { [[ "$CHECK_MEMBW" == "auto" ]] && [[ "$PROFILE" == "batch" ]]; }; then
+  RUN_LIVE_MEMBW=1
+fi
+if [[ "$RUN_LIVE_MEMBW" -eq 1 ]]; then
+  if [[ ! -x "$MEMBW_SCRIPT" ]]; then
+    echo "❌ FAIL: memory bandwidth preflight script missing/not executable ($MEMBW_SCRIPT)"
+    ((FAIL+=1))
+  else
+    MEMBW_OUT="$("$MEMBW_SCRIPT" --out "$MEMBW_RECEIPT" 2>&1)" && MEMBW_RC=0 || MEMBW_RC=$?
+    check "DRAM bandwidth & thermal preflight (24T>=105 GB/s, 96T>=420 GB/s, DIMM<80C)" \
+      "[ $MEMBW_RC -eq 0 ]" \
+      "$(echo "$MEMBW_OUT" | tail -n 3 | tr '\n' ' ') — DO NOT run CPU benchmarks until DRAM BW recovers"
+  fi
+else
+  check "scripts/membw/stream binary installed" "[ -x \"${PROJECT_ROOT}/scripts/membw/stream\" ]" \
+    "Compile with: g++ -O3 -march=native -fopenmp -o ${PROJECT_ROOT}/scripts/membw/stream ${PROJECT_ROOT}/scripts/membw/stream.cpp"
+  if [[ -f "$MEMBW_RECEIPT" ]]; then
+    MEMBW_LAST_PASS="$(python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print("1" if d.get("passed") else "0")' "$MEMBW_RECEIPT" 2>/dev/null || echo "0")"
+    check "Latest DRAM BW preflight receipt passed (${MEMBW_RECEIPT})" \
+      "[ \"$MEMBW_LAST_PASS\" = \"1\" ]" \
+      "Latest receipt failed — run bash ${MEMBW_SCRIPT} on a quiet host before CPU benchmarks"
+  else
+    echo "⏭️  SKIP: no DRAM BW preflight receipt yet (run bash ${MEMBW_SCRIPT} or --check-membw before CPU benchmarks)"
+  fi
 fi
 
 echo ""

@@ -1596,20 +1596,16 @@ def scratch_warnings(state: dict) -> list[str]:
 def citation_check() -> list[str]:
     """SC12 gate over the changed handoffs/wiki/docs since HEAD (the `--check` citation phase).
 
-    Fast path: `git diff --name-only HEAD` shows nothing under the scanned paths, so there is
-    nothing new to gate and the phase passes without invoking vidya at all. Otherwise the phase
-    runs cite-check over exactly the changed paths (positional), at the current UTC time — a
-    one-file commit does not re-audit the whole tree. If the canonical ledger is missing or
-    stale it is brought current first (`cli.py sync`, incremental), since cite-check folds it.
-
-    Exit mapping: 0 passes; 3 means blocking citations (`dangling`/`overturned`/`conflicted`)
-    and fails the commit with the gate's own listing plus the fix options; any other exit fails
-    with the captured output. `review`/`unknown`/`weak` never block — warnings by design
-    (see citation_gate.BLOCKING).
-
-    Returns the error lines for the caller's report; a pass returns [] after printing its own
-    notice.
+    Short-circuits immediately when Vidya is quarantined (holds.yaml `vidya-belief-quarantine`
+    or VIDYA_CITE_CHECK=0), per the 2026-11-29 approved governance reset.
     """
+    if os.environ.get("VIDYA_CITE_CHECK", "").lower() in ("0", "false", "off"):
+        print("cite-check: skipped (VIDYA_CITE_CHECK=0)")
+        return []
+    holds_file = REPO_ROOT / "handoffs" / "active" / "holds.yaml"
+    if holds_file.is_file() and "id: vidya-belief-quarantine" in holds_file.read_text(encoding="utf-8", errors="ignore"):
+        print("cite-check: skipped (vidya-belief-quarantine active in holds.yaml)")
+        return []
     env = _git_env()
     try:
         diff = subprocess.run(["git", "diff", "--name-only", "HEAD"], cwd=REPO_ROOT,

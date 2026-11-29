@@ -236681,10 +236681,10 @@
   - context_management
   - agent_architecture
   novelty: medium
-  relevance: low
+  relevance: medium
   discovered_via: search
   expanded_from: intake-1827
-  verdict: not_applicable
+  verdict: worth_investigating
   credibility_score: 1
   key_claims:
   - 'Drafter reads full context while the verifier reads a compressed view (delta-logit fusion, JSD gate): ~90%
@@ -236709,7 +236709,7 @@
     up exactness (target-distribution preservation), which production serving requires; it is not merely out-competed.'
   verification: stage1-unverified
   ingested_date: '2026-10-03'
-  reader_should_conclude: Lossy; do not consider for production speculative decoding.
+  reader_should_conclude: Reopened 2026-11-29 — test the lossless reversed direction (compressed/windowed draft KV + exact full-context verifier via ASYMSPEC-LOSSLESS-SMOKE in speculative-decoding.md).
   handoffs_updated: []
   handoffs_created: []
   claim_anchors:

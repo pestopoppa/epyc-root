@@ -1,10 +1,10 @@
 {
   "domains": {
     "inference-research-index.md": {
-      "blocked": 25,
-      "handoffs": 13,
-      "oldest_advance": "2026-11-07",
-      "open": 585
+      "blocked": 7,
+      "handoffs": 12,
+      "oldest_advance": "2026-11-18",
+      "open": 495
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -14,35 +14,34 @@
     },
     "research-evaluation-index.md": {
       "blocked": 2,
-      "handoffs": 4,
+      "handoffs": 3,
       "oldest_advance": "2026-11-20",
-      "open": 269
+      "open": 123
     },
     "reviewer-control-plane-index.md": {
-      "blocked": 8,
+      "blocked": 0,
       "handoffs": 1,
       "oldest_advance": "2026-11-24",
-      "open": 19
+      "open": 27
     },
     "routing-and-optimization-index.md": {
-      "blocked": 12,
+      "blocked": 11,
       "handoffs": 9,
       "oldest_advance": "2026-11-05",
-      "open": 495
+      "open": 494
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
       "handoffs": 2,
       "oldest_advance": "2026-10-03",
-      "open": 110
+      "open": 105
     }
   },
   "duplicates": {},
-  "gate_tasks": {},
   "handoffs": {
     "autokernel-akx-program.md": {
       "blocked": 1,
-      "closed": 158,
+      "closed": 5,
       "guarded": 0,
       "last_advanced": "2026-11-29",
       "open": 48,
@@ -54,58 +53,14 @@
       },
       "row_id": "INF-82",
       "state": "active",
-      "total": 207,
-      "tracks": [
-        {
-          "blocked": 0,
-          "closed": 5,
-          "gates": null,
-          "guarded": 0,
-          "line": 0,
-          "markers": 0,
-          "name": "(untracked)",
-          "open": 0
-        },
-        {
-          "blocked": 0,
-          "closed": 43,
-          "gates": [
-            "INF-06#autokernel-unified-surface-program",
-            "INF-06#autokernel-rebuild-program",
-            "INF-65#autokernel-champion-aggregate"
-          ],
-          "guarded": 0,
-          "line": 21,
-          "markers": 1,
-          "name": "autokernel-cross-workload-keep-gate",
-          "open": 11
-        },
-        {
-          "blocked": 1,
-          "closed": 110,
-          "gates": [
-            "INF-06#autokernel-unified-surface-program",
-            "INF-82#autokernel-cross-workload-keep-gate",
-            "INF-77",
-            "INF-50#dflash2-block-drafter-experimental-build",
-            "RTG-58#kv-unified-stack-rollout",
-            "RTG-58#kv-prefix-fork-and-paged-attention"
-          ],
-          "guarded": 0,
-          "line": 853,
-          "markers": 1,
-          "name": "autokernel-all-devices-all-dimensions",
-          "open": 37
-        }
-      ]
+      "total": 54
     },
     "autokernel-loop.md": {
       "blocked": 0,
-      "closed": 1031,
+      "closed": 3,
       "guarded": 0,
       "last_advanced": "2026-11-29",
-      "needs_owner": 2,
-      "open": 135,
+      "open": 60,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -114,128 +69,14 @@
       },
       "row_id": "INF-06",
       "state": "active",
-      "total": 1166,
-      "tracks": [
-        {
-          "blocked": 0,
-          "closed": 475,
-          "gates": [
-            "INF-48#rocm-verify-profile-backend",
-            "EVL-47",
-            "INF-06#agent-collab-rnd-harness",
-            "INF-06#autokernel-restart-and-strip"
-          ],
-          "guarded": 0,
-          "line": 31,
-          "markers": 1,
-          "name": "autokernel-research-loop",
-          "open": 63
-        },
-        {
-          "blocked": 0,
-          "closed": 5,
-          "gates": [],
-          "guarded": 0,
-          "line": 5601,
-          "markers": 1,
-          "name": "agent-collab-rnd-harness",
-          "open": 1
-        },
-        {
-          "blocked": 0,
-          "closed": 20,
-          "gates": [],
-          "guarded": 0,
-          "line": 5686,
-          "markers": 1,
-          "name": "autokernel-restart-and-strip",
-          "open": 2
-        },
-        {
-          "blocked": 0,
-          "closed": 150,
-          "gates": [
-            "INF-06#autokernel-research-loop",
-            "INF-06#agent-collab-rnd-harness",
-            "INF-06#autokernel-restart-and-strip",
-            "INF-65"
-          ],
-          "guarded": 0,
-          "line": 5867,
-          "markers": 1,
-          "name": "autokernel-rebuild-program",
-          "open": 7
-        },
-        {
-          "blocked": 0,
-          "closed": 300,
-          "gates": [
-            "INF-06#autokernel-rebuild-program",
-            "INF-65",
-            "INF-70#cpu-decode-roofline-program"
-          ],
-          "guarded": 0,
-          "line": 7752,
-          "markers": 1,
-          "name": "autokernel-unified-surface-program",
-          "open": 28
-        },
-        {
-          "blocked": 0,
-          "closed": 10,
-          "gates": [
-            "INF-06#autokernel-unified-surface-program"
-          ],
-          "guarded": 0,
-          "line": 11113,
-          "markers": 1,
-          "name": "autokernel-concurrent-target-coordination",
-          "open": 12
-        },
-        {
-          "blocked": 0,
-          "closed": 57,
-          "gates": [
-            "INF-77",
-            "INF-06#autokernel-rebuild-program",
-            "UFH-01#repl-turn-efficiency",
-            "UFH-01#qwen-chat-template-evaluation",
-            "RTG-09#routing-program",
-            "RTG-09#internal-interaction-lifecycle",
-            "RTG-09#learned-routing-controller",
-            "RTG-09#model-capability-descriptors",
-            "RTG-09#retrain-routing-models",
-            "RTG-09#tri-role-coordinator-architecture",
-            "RTG-09#typed-decision-plane",
-            "RTG-09#x-mas-text-routing",
-            "UFH-01#harness-selection-and-integration"
-          ],
-          "guarded": 0,
-          "line": 11360,
-          "markers": 1,
-          "name": "autokernel-orchestrator-actor-backend",
-          "open": 14
-        },
-        {
-          "blocked": 0,
-          "closed": 14,
-          "gates": [
-            "INF-06"
-          ],
-          "guarded": 0,
-          "line": 11980,
-          "markers": 1,
-          "name": "autokernel-roofline-surface-loop",
-          "open": 8
-        }
-      ]
+      "total": 63
     },
     "autopilot-program.md": {
       "blocked": 1,
-      "closed": 314,
+      "closed": 2,
       "guarded": 0,
       "last_advanced": "2026-11-28",
-      "open": 85,
+      "open": 83,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -244,219 +85,11 @@
       },
       "row_id": "RTG-02",
       "state": "active",
-      "total": 400,
-      "tracks": [
-        {
-          "blocked": 0,
-          "closed": 48,
-          "gates": null,
-          "guarded": 0,
-          "line": 0,
-          "markers": 0,
-          "name": "(untracked)",
-          "open": 48
-        },
-        {
-          "blocked": 0,
-          "closed": 8,
-          "gates": [],
-          "guarded": 0,
-          "line": 21,
-          "markers": 1,
-          "name": "autopilot-program",
-          "open": 3
-        },
-        {
-          "blocked": 1,
-          "closed": 11,
-          "gates": [],
-          "guarded": 0,
-          "line": 1196,
-          "markers": 1,
-          "name": "autopilot-dashboard-fidelity-audit-2026-07-22",
-          "open": 1
-        },
-        {
-          "blocked": 0,
-          "closed": 46,
-          "gates": [],
-          "guarded": 0,
-          "line": 1606,
-          "markers": 1,
-          "name": "autopilot-decision-plane-audit-2026-07-22",
-          "open": 1
-        },
-        {
-          "blocked": 0,
-          "closed": 4,
-          "gates": [],
-          "guarded": 0,
-          "line": 2315,
-          "markers": 1,
-          "name": "batched-edit-parallel-apply",
-          "open": 2
-        },
-        {
-          "blocked": 0,
-          "closed": 4,
-          "gates": [],
-          "guarded": 0,
-          "line": 2452,
-          "markers": 1,
-          "name": "bep-dcp-falsification-harness",
-          "open": 1
-        },
-        {
-          "blocked": 0,
-          "closed": 6,
-          "gates": [],
-          "guarded": 0,
-          "line": 2522,
-          "markers": 1,
-          "name": "evidence-plane-event-sourcing-and-narrative",
-          "open": 2
-        },
-        {
-          "blocked": 0,
-          "closed": 7,
-          "gates": [],
-          "guarded": 0,
-          "line": 2716,
-          "markers": 1,
-          "name": "evidence-plane-instrument-repair",
-          "open": 3
-        },
-        {
-          "blocked": 0,
-          "closed": 13,
-          "gates": [],
-          "guarded": 0,
-          "line": 2876,
-          "markers": 1,
-          "name": "evidence-plane-ledger-and-sequential-verdicts",
-          "open": 1
-        },
-        {
-          "blocked": 0,
-          "closed": 45,
-          "gates": [],
-          "guarded": 0,
-          "line": 3261,
-          "markers": 1,
-          "name": "loops-and-dashboards-audit-2026-07-05",
-          "open": 1
-        },
-        {
-          "blocked": 0,
-          "closed": 18,
-          "gates": [],
-          "guarded": 0,
-          "line": 3653,
-          "markers": 1,
-          "name": "objective-task-rate-goodput",
-          "open": 5
-        },
-        {
-          "blocked": 0,
-          "closed": 47,
-          "gates": [],
-          "guarded": 0,
-          "line": 3998,
-          "markers": 1,
-          "name": "orchestration-robustness-audit-2026-07-11",
-          "open": 4
-        },
-        {
-          "blocked": 0,
-          "closed": 4,
-          "gates": [],
-          "guarded": 0,
-          "line": 4253,
-          "markers": 1,
-          "name": "scaffold-autopilot-cost-lever-deployment",
-          "open": 7
-        },
-        {
-          "blocked": 0,
-          "closed": 22,
-          "gates": [
-            "RTG-02#autopilot-program",
-            "RTG-02#autopilot-dashboard-fidelity-audit-2026-07-22",
-            "RTG-02#autopilot-decision-plane-audit-2026-07-22",
-            "RTG-02#batched-edit-parallel-apply",
-            "RTG-02#bep-dcp-falsification-harness",
-            "RTG-02#evidence-plane-event-sourcing-and-narrative",
-            "RTG-02#evidence-plane-instrument-repair",
-            "RTG-02#evidence-plane-ledger-and-sequential-verdicts",
-            "RTG-02#loops-and-dashboards-audit-2026-07-05",
-            "RTG-02#objective-task-rate-goodput",
-            "RTG-02#orchestration-robustness-audit-2026-07-11",
-            "RTG-02#scaffold-autopilot-cost-lever-deployment"
-          ],
-          "guarded": 0,
-          "line": 4487,
-          "markers": 1,
-          "name": "autopilot-sequential-allocation",
-          "open": 4
-        },
-        {
-          "blocked": 0,
-          "closed": 22,
-          "gates": [
-            "RTG-02#autopilot-program",
-            "RTG-02#autopilot-dashboard-fidelity-audit-2026-07-22",
-            "RTG-02#autopilot-decision-plane-audit-2026-07-22",
-            "RTG-02#batched-edit-parallel-apply",
-            "RTG-02#bep-dcp-falsification-harness",
-            "RTG-02#evidence-plane-event-sourcing-and-narrative",
-            "RTG-02#evidence-plane-instrument-repair",
-            "RTG-02#evidence-plane-ledger-and-sequential-verdicts",
-            "RTG-02#loops-and-dashboards-audit-2026-07-05",
-            "RTG-02#objective-task-rate-goodput",
-            "RTG-02#orchestration-robustness-audit-2026-07-11",
-            "RTG-02#scaffold-autopilot-cost-lever-deployment"
-          ],
-          "guarded": 0,
-          "line": 4950,
-          "markers": 1,
-          "name": "promptforge-mutation-safety-contract",
-          "open": 1
-        },
-        {
-          "blocked": 0,
-          "closed": 0,
-          "gates": null,
-          "guarded": 0,
-          "line": 5227,
-          "markers": 0,
-          "name": "lab-reliability-ladder",
-          "open": 1
-        },
-        {
-          "blocked": 0,
-          "closed": 8,
-          "gates": [],
-          "guarded": 0,
-          "line": 5234,
-          "markers": 1,
-          "name": "W66 serving attribution and local worker recovery",
-          "open": 0
-        },
-        {
-          "blocked": 0,
-          "closed": 1,
-          "gates": [],
-          "guarded": 0,
-          "line": 5290,
-          "markers": 1,
-          "name": "local-model-canary-followthrough",
-          "open": 0
-        }
-      ]
+      "total": 86
     },
     "benchmark-suites.md": {
       "blocked": 0,
-      "closed": 75,
+      "closed": 0,
       "guarded": 0,
       "last_advanced": "2026-11-20",
       "needs_owner": 30,
@@ -469,77 +102,14 @@
       },
       "row_id": "EVL-08",
       "state": "active",
-      "total": 108,
-      "tracks": [
-        {
-          "blocked": 0,
-          "closed": 27,
-          "gates": null,
-          "guarded": 0,
-          "line": 0,
-          "markers": 0,
-          "name": "(untracked)",
-          "open": 12
-        },
-        {
-          "blocked": 0,
-          "closed": 4,
-          "gates": [],
-          "guarded": 0,
-          "line": 1093,
-          "markers": 1,
-          "name": "agent-world-env-synthesis",
-          "open": 5
-        },
-        {
-          "blocked": 0,
-          "closed": 6,
-          "gates": [],
-          "guarded": 0,
-          "line": 1422,
-          "markers": 1,
-          "name": "mathsmith-hc-formalizer-eval",
-          "open": 3
-        },
-        {
-          "blocked": 0,
-          "closed": 7,
-          "gates": [],
-          "guarded": 0,
-          "line": 1638,
-          "markers": 1,
-          "name": "multi-file-coding-completion-capability",
-          "open": 4
-        },
-        {
-          "blocked": 0,
-          "closed": 4,
-          "gates": [],
-          "guarded": 0,
-          "line": 1976,
-          "markers": 1,
-          "name": "rlm-contested-claims-self-evaluation",
-          "open": 2
-        },
-        {
-          "blocked": 0,
-          "closed": 27,
-          "gates": [],
-          "guarded": 0,
-          "line": 2217,
-          "markers": 1,
-          "name": "tool-use-eval-contract",
-          "open": 7
-        }
-      ]
+      "total": 33
     },
     "churn-pipeline.md": {
       "blocked": 0,
-      "closed": 102,
-      "frozen": 1,
+      "closed": 1,
       "guarded": 0,
       "last_advanced": "2026-11-26",
-      "needs_owner": 3,
+      "needs_owner": 1,
       "open": 45,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
@@ -549,15 +119,15 @@
       },
       "row_id": "RTG-100",
       "state": "active",
-      "total": 148
+      "total": 46
     },
     "context-and-token-economy.md": {
-      "blocked": 2,
-      "closed": 213,
+      "blocked": 0,
+      "closed": 1,
       "guarded": 0,
       "last_advanced": "2026-11-29",
       "needs_owner": 1,
-      "open": 46,
+      "open": 47,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -566,108 +136,16 @@
       },
       "row_id": "RTG-08",
       "state": "active",
-      "total": 261,
-      "tracks": [
-        {
-          "blocked": 1,
-          "closed": 48,
-          "gates": null,
-          "guarded": 0,
-          "line": 0,
-          "markers": 0,
-          "name": "(untracked)",
-          "open": 9
-        },
-        {
-          "blocked": 0,
-          "closed": 34,
-          "gates": [],
-          "guarded": 0,
-          "line": 387,
-          "markers": 1,
-          "name": "delegation-context-preassembly",
-          "open": 9
-        },
-        {
-          "blocked": 0,
-          "closed": 3,
-          "gates": [],
-          "guarded": 0,
-          "line": 640,
-          "markers": 1,
-          "name": "memento-block-reasoning-compression",
-          "open": 0
-        },
-        {
-          "blocked": 0,
-          "closed": 10,
-          "gates": [],
-          "guarded": 0,
-          "line": 906,
-          "markers": 1,
-          "name": "per-request-reasoning-budget",
-          "open": 5
-        },
-        {
-          "blocked": 0,
-          "closed": 11,
-          "gates": [],
-          "guarded": 0,
-          "line": 1418,
-          "markers": 1,
-          "name": "rao-redel-substrate-spike",
-          "open": 4
-        },
-        {
-          "blocked": 0,
-          "closed": 29,
-          "gates": [],
-          "guarded": 0,
-          "line": 1955,
-          "markers": 1,
-          "name": "reasoning-compression",
-          "open": 2
-        },
-        {
-          "blocked": 1,
-          "closed": 11,
-          "gates": [],
-          "guarded": 0,
-          "line": 2717,
-          "markers": 1,
-          "name": "reasoning-effort-levels",
-          "open": 9
-        },
-        {
-          "blocked": 0,
-          "closed": 62,
-          "gates": [],
-          "guarded": 0,
-          "line": 3145,
-          "markers": 1,
-          "name": "tool-output-compression",
-          "open": 6
-        },
-        {
-          "blocked": 0,
-          "closed": 5,
-          "gates": null,
-          "guarded": 0,
-          "line": 3826,
-          "markers": 0,
-          "name": "research-intake-harness-inference-2026-11-06",
-          "open": 2
-        }
-      ]
+      "total": 48
     },
     "coordination-and-churn-pipeline.md": {
       "blocked": 0,
-      "closed": 380,
+      "closed": 1,
       "frozen": 1,
       "guarded": 0,
       "last_advanced": "2026-11-25",
       "needs_owner": 9,
-      "open": 17,
+      "open": 16,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -676,133 +154,15 @@
       },
       "row_id": "RTG-34",
       "state": "active",
-      "total": 398,
-      "tracks": [
-        {
-          "blocked": 0,
-          "closed": 168,
-          "frozen": 1,
-          "gates": [],
-          "guarded": 0,
-          "line": 21,
-          "markers": 1,
-          "name": "coordination-and-churn-pipeline",
-          "open": 9
-        },
-        {
-          "blocked": 0,
-          "closed": 5,
-          "gates": [],
-          "guarded": 0,
-          "line": 2589,
-          "markers": 1,
-          "name": "churn-pipeline",
-          "open": 7
-        },
-        {
-          "blocked": 0,
-          "closed": 27,
-          "gates": [],
-          "guarded": 0,
-          "line": 2637,
-          "markers": 1,
-          "name": "dashboard-architecture-restructure",
-          "open": 0
-        },
-        {
-          "blocked": 0,
-          "closed": 25,
-          "gates": [],
-          "guarded": 0,
-          "line": 3109,
-          "markers": 1,
-          "name": "handoff-index-and-backlog-graph",
-          "open": 0
-        },
-        {
-          "blocked": 0,
-          "closed": 49,
-          "gates": [
-            "RTG-34#coordination-and-churn-pipeline",
-            "RTG-34#churn-pipeline",
-            "RTG-34#dashboard-architecture-restructure",
-            "RTG-34#handoff-index-and-backlog-graph"
-          ],
-          "guarded": 0,
-          "line": 3554,
-          "markers": 1,
-          "name": "coordinator-role-failure-modes-and-refactor",
-          "open": 0
-        },
-        {
-          "blocked": 0,
-          "closed": 55,
-          "gates": [
-            "RTG-34#coordination-and-churn-pipeline",
-            "RTG-34#churn-pipeline",
-            "RTG-34#dashboard-architecture-restructure",
-            "RTG-34#handoff-index-and-backlog-graph",
-            "RTG-34#coordinator-role-failure-modes-and-refactor"
-          ],
-          "guarded": 0,
-          "line": 5070,
-          "markers": 1,
-          "name": "loop-owned-fleet-implementation",
-          "open": 0
-        },
-        {
-          "blocked": 0,
-          "closed": 17,
-          "gates": [
-            "RTG-34#coordination-and-churn-pipeline",
-            "RTG-34#churn-pipeline",
-            "RTG-34#dashboard-architecture-restructure",
-            "RTG-34#handoff-index-and-backlog-graph",
-            "RTG-34#coordinator-role-failure-modes-and-refactor"
-          ],
-          "guarded": 0,
-          "line": 5730,
-          "markers": 1,
-          "name": "fleet-fanout-measurement",
-          "open": 1
-        },
-        {
-          "blocked": 0,
-          "closed": 29,
-          "gates": [
-            "RTG-34#coordination-and-churn-pipeline",
-            "RTG-34#churn-pipeline",
-            "RTG-34#dashboard-architecture-restructure",
-            "RTG-34#handoff-index-and-backlog-graph",
-            "RTG-34#coordinator-role-failure-modes-and-refactor"
-          ],
-          "guarded": 0,
-          "line": 5943,
-          "markers": 1,
-          "name": "wrap-up-division-of-labor-policy",
-          "open": 0
-        },
-        {
-          "blocked": 0,
-          "closed": 5,
-          "gates": null,
-          "guarded": 0,
-          "line": 6499,
-          "markers": 0,
-          "name": "research-intake-harness-inference-2026-11-06",
-          "open": 0
-        }
-      ]
+      "total": 18
     },
     "cpu-decode-roofline-program.md": {
       "blocked": 0,
-      "closed": 160,
+      "closed": 1,
       "guarded": 0,
       "last_advanced": "2026-11-27",
-      "needs_owner": 8,
-      "open": 43,
+      "open": 38,
       "owner_index": "inference-research-index.md",
-      "proposals_pending": 8,
       "prune": {
         "blocker": "open-tasks",
         "candidate": false,
@@ -810,71 +170,15 @@
       },
       "row_id": "INF-70",
       "state": "active",
-      "total": 203,
-      "tracks": [
-        {
-          "blocked": 0,
-          "closed": 121,
-          "gates": [
-            "INF-65"
-          ],
-          "guarded": 0,
-          "line": 100,
-          "markers": 1,
-          "name": "cpu-decode-roofline-program",
-          "open": 27
-        },
-        {
-          "blocked": 0,
-          "closed": 0,
-          "gates": [],
-          "guarded": 0,
-          "line": 5179,
-          "markers": 1,
-          "name": "sarathi-serve-cpu-evaluation",
-          "open": 0
-        },
-        {
-          "blocked": 0,
-          "closed": 27,
-          "gates": [],
-          "guarded": 0,
-          "line": 5332,
-          "markers": 1,
-          "name": "cpu-prefill-compute-large-models",
-          "open": 6
-        },
-        {
-          "blocked": 0,
-          "closed": 2,
-          "gates": [],
-          "guarded": 0,
-          "line": 5847,
-          "markers": 1,
-          "name": "large-moe-expert-parallelism",
-          "open": 0
-        },
-        {
-          "blocked": 0,
-          "closed": 10,
-          "gates": [
-            "INF-70#cpu-decode-roofline-program"
-          ],
-          "guarded": 0,
-          "line": 5961,
-          "markers": 1,
-          "name": "moe-routing-tap-and-locality-measurement",
-          "open": 10
-        }
-      ]
+      "total": 39
     },
     "deepseek-v41-flash-evaluation.md": {
-      "blocked": 1,
-      "closed": 112,
+      "blocked": 0,
+      "closed": 1,
       "guarded": 0,
       "last_advanced": "2026-11-26",
       "needs_owner": 2,
-      "open": 115,
+      "open": 116,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -883,17 +187,15 @@
       },
       "row_id": "INF-77",
       "state": "active",
-      "total": 228
+      "total": 117
     },
     "engineering-hygiene-backlog.md": {
       "blocked": 0,
-      "closed": 317,
+      "closed": 1,
       "guarded": 0,
       "last_advanced": "2026-11-24",
-      "needs_owner": 9,
-      "open": 87,
+      "open": 70,
       "owner_index": "routing-and-optimization-index.md",
-      "proposals_pending": 9,
       "prune": {
         "blocker": "open-tasks",
         "candidate": false,
@@ -901,86 +203,14 @@
       },
       "row_id": "RTG-22",
       "state": "active",
-      "total": 404,
-      "tracks": [
-        {
-          "blocked": 0,
-          "closed": 185,
-          "gates": null,
-          "guarded": 0,
-          "line": 0,
-          "markers": 0,
-          "name": "(untracked)",
-          "open": 31
-        },
-        {
-          "blocked": 0,
-          "closed": 5,
-          "gates": [],
-          "guarded": 0,
-          "line": 1261,
-          "markers": 1,
-          "name": "amd-ai-lab-website-publication",
-          "open": 4
-        },
-        {
-          "blocked": 0,
-          "closed": 2,
-          "gates": [],
-          "guarded": 0,
-          "line": 1312,
-          "markers": 1,
-          "name": "frontier-f4-continuity-backup",
-          "open": 0
-        },
-        {
-          "blocked": 0,
-          "closed": 2,
-          "gates": [],
-          "guarded": 0,
-          "line": 1419,
-          "markers": 1,
-          "name": "integration-test-coverage",
-          "open": 0
-        },
-        {
-          "blocked": 0,
-          "closed": 5,
-          "gates": [],
-          "guarded": 0,
-          "line": 1519,
-          "markers": 1,
-          "name": "loop-state-offraid-backup",
-          "open": 2
-        },
-        {
-          "blocked": 0,
-          "closed": 88,
-          "gates": [],
-          "guarded": 0,
-          "line": 1576,
-          "markers": 1,
-          "name": "refactoring-multirepo-2026-10",
-          "open": 33
-        },
-        {
-          "blocked": 0,
-          "closed": 30,
-          "gates": [],
-          "guarded": 0,
-          "line": 2201,
-          "markers": 1,
-          "name": "repo-readiness-scorer",
-          "open": 17
-        }
-      ]
+      "total": 71
     },
     "eval-tower-program.md": {
       "blocked": 0,
-      "closed": 240,
+      "closed": 1,
       "guarded": 1,
       "last_advanced": "2026-11-25",
-      "open": 48,
+      "open": 45,
       "owner_index": "research-evaluation-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -989,120 +219,16 @@
       },
       "row_id": "EVL-14",
       "state": "active",
-      "total": 289,
-      "tracks": [
-        {
-          "blocked": 0,
-          "closed": 75,
-          "gates": null,
-          "guarded": 0,
-          "line": 0,
-          "markers": 0,
-          "name": "(untracked)",
-          "open": 21
-        },
-        {
-          "blocked": 0,
-          "closed": 7,
-          "gates": [],
-          "guarded": 0,
-          "line": 1131,
-          "markers": 1,
-          "name": "bulk-inference-campaign",
-          "open": 3
-        },
-        {
-          "blocked": 0,
-          "closed": 6,
-          "gates": [],
-          "guarded": 0,
-          "line": 1787,
-          "markers": 1,
-          "name": "eval-benchmark-cost-reduction",
-          "open": 0
-        },
-        {
-          "blocked": 0,
-          "closed": 45,
-          "gates": [],
-          "guarded": 0,
-          "line": 1888,
-          "markers": 1,
-          "name": "eval-tower-architecture-audit-2026-07-20",
-          "open": 2
-        },
-        {
-          "blocked": 0,
-          "closed": 29,
-          "gates": [],
-          "guarded": 0,
-          "line": 2277,
-          "markers": 1,
-          "name": "eval-tower-loop-robustness-audit-2026-07-20",
-          "open": 2
-        },
-        {
-          "blocked": 0,
-          "closed": 1,
-          "gates": [],
-          "guarded": 0,
-          "line": 2477,
-          "markers": 1,
-          "name": "fable5-window2-findings-01-optimizer-integrity",
-          "open": 1
-        },
-        {
-          "blocked": 0,
-          "closed": 17,
-          "gates": [],
-          "guarded": 1,
-          "line": 2546,
-          "markers": 1,
-          "name": "inference-batch-loop",
-          "open": 4
-        },
-        {
-          "blocked": 0,
-          "closed": 4,
-          "gates": [],
-          "guarded": 0,
-          "line": 2819,
-          "markers": 1,
-          "name": "prompt-construction-determinism",
-          "open": 0
-        },
-        {
-          "blocked": 0,
-          "closed": 3,
-          "gates": [],
-          "guarded": 0,
-          "line": 2948,
-          "markers": 1,
-          "name": "re4-protocol-redesign",
-          "open": 2
-        },
-        {
-          "blocked": 0,
-          "closed": 53,
-          "gates": [],
-          "guarded": 0,
-          "line": 3113,
-          "markers": 1,
-          "name": "scoring-infra-standardization",
-          "open": 13
-        }
-      ]
+      "total": 47
     },
     "harness-program.md": {
       "blocked": 1,
-      "closed": 280,
+      "closed": 3,
       "frozen": 14,
       "guarded": 0,
       "last_advanced": "2026-11-29",
-      "needs_owner": 8,
-      "open": 103,
+      "open": 99,
       "owner_index": "user-facing-harness-index.md",
-      "proposals_pending": 8,
       "prune": {
         "blocker": "open-tasks",
         "candidate": false,
@@ -1110,130 +236,14 @@
       },
       "row_id": "UFH-01",
       "state": "active",
-      "total": 398,
-      "tracks": [
-        {
-          "blocked": 0,
-          "closed": 43,
-          "frozen": 12,
-          "gates": [
-            "RTG-09#routing-program",
-            "RTG-09#internal-interaction-lifecycle",
-            "RTG-09#learned-routing-controller",
-            "RTG-09#model-capability-descriptors",
-            "RTG-09#retrain-routing-models",
-            "RTG-09#tri-role-coordinator-architecture",
-            "RTG-09#typed-decision-plane",
-            "RTG-09#x-mas-text-routing"
-          ],
-          "guarded": 0,
-          "line": 18,
-          "markers": 1,
-          "name": "harness-selection-and-integration",
-          "open": 7
-        },
-        {
-          "blocked": 0,
-          "closed": 39,
-          "gates": [],
-          "guarded": 0,
-          "line": 451,
-          "markers": 1,
-          "name": "repl-turn-efficiency",
-          "open": 33
-        },
-        {
-          "blocked": 0,
-          "closed": 34,
-          "gates": [],
-          "guarded": 0,
-          "line": 949,
-          "markers": 1,
-          "name": "qwen-chat-template-evaluation",
-          "open": 6
-        },
-        {
-          "blocked": 1,
-          "closed": 47,
-          "gates": [
-            "UFH-01#harness-selection-and-integration"
-          ],
-          "guarded": 0,
-          "line": 1730,
-          "markers": 1,
-          "name": "harness-improvement-loop",
-          "open": 10
-        },
-        {
-          "blocked": 0,
-          "closed": 5,
-          "gates": [
-            "UFH-01#harness-selection-and-integration"
-          ],
-          "guarded": 0,
-          "line": 2487,
-          "markers": 1,
-          "name": "opencode-shell-integration",
-          "open": 2
-        },
-        {
-          "blocked": 0,
-          "closed": 36,
-          "frozen": 2,
-          "gates": [
-            "RTG-08",
-            "INF-06",
-            "UFH-01#repl-turn-efficiency",
-            "UFH-01#qwen-chat-template-evaluation",
-            "UFH-01#harness-selection-and-integration"
-          ],
-          "guarded": 0,
-          "line": 2576,
-          "markers": 1,
-          "name": "repl-embedding-retrieval",
-          "open": 16
-        },
-        {
-          "blocked": 0,
-          "closed": 67,
-          "gates": [
-            "INF-77",
-            "UFH-01#harness-selection-and-integration"
-          ],
-          "guarded": 0,
-          "line": 3055,
-          "markers": 1,
-          "name": "agentic-serving-harness-fixes",
-          "open": 28
-        },
-        {
-          "blocked": 0,
-          "closed": 7,
-          "gates": null,
-          "guarded": 0,
-          "line": 4022,
-          "markers": 0,
-          "name": "research-intake-harness-inference-2026-11-06",
-          "open": 1
-        },
-        {
-          "blocked": 0,
-          "closed": 2,
-          "gates": [],
-          "guarded": 0,
-          "line": 4062,
-          "markers": 1,
-          "name": "local-model-canary-followthrough",
-          "open": 0
-        }
-      ]
+      "total": 117
     },
     "kernel-champion-and-promotion.md": {
       "blocked": 0,
-      "closed": 314,
+      "closed": 1,
       "guarded": 0,
       "last_advanced": "2026-11-29",
-      "open": 29,
+      "open": 28,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1242,108 +252,11 @@
       },
       "row_id": "INF-65",
       "state": "active",
-      "total": 343,
-      "tracks": [
-        {
-          "blocked": 0,
-          "closed": 238,
-          "gates": [
-            "INF-06#autokernel-research-loop",
-            "INF-50#dflash2-block-drafter-experimental-build",
-            "INF-06#agent-collab-rnd-harness",
-            "INF-06#autokernel-restart-and-strip"
-          ],
-          "guarded": 0,
-          "line": 22,
-          "markers": 1,
-          "name": "autokernel-champion-aggregate",
-          "open": 26
-        },
-        {
-          "blocked": 0,
-          "closed": 8,
-          "gates": [],
-          "guarded": 0,
-          "line": 2030,
-          "markers": 1,
-          "name": "fable5-window2-findings-03-portfolio-and-master-queue",
-          "open": 0
-        },
-        {
-          "blocked": 0,
-          "closed": 12,
-          "gates": [],
-          "guarded": 0,
-          "line": 2158,
-          "markers": 1,
-          "name": "cpu-fused-decoder-blocks",
-          "open": 1
-        },
-        {
-          "blocked": 0,
-          "closed": 11,
-          "gates": [],
-          "guarded": 0,
-          "line": 2491,
-          "markers": 1,
-          "name": "laguna-s21-cpu-port",
-          "open": 0
-        },
-        {
-          "blocked": 0,
-          "closed": 7,
-          "gates": [],
-          "guarded": 0,
-          "line": 2592,
-          "markers": 1,
-          "name": "moe-spec-cpu-spec-dec-integration",
-          "open": 0
-        },
-        {
-          "blocked": 0,
-          "closed": 7,
-          "gates": [],
-          "guarded": 0,
-          "line": 3146,
-          "markers": 1,
-          "name": "v9-kernel-per-request-speculative-params",
-          "open": 0
-        },
-        {
-          "blocked": 0,
-          "closed": 0,
-          "gates": null,
-          "guarded": 0,
-          "line": 3284,
-          "markers": 0,
-          "name": "autokernel-all-devices-all-dimensions",
-          "open": 0
-        },
-        {
-          "blocked": 0,
-          "closed": 0,
-          "gates": null,
-          "guarded": 0,
-          "line": 3291,
-          "markers": 0,
-          "name": "autokernel-cross-workload-keep-gate",
-          "open": 0
-        },
-        {
-          "blocked": 0,
-          "closed": 31,
-          "gates": null,
-          "guarded": 0,
-          "line": 3303,
-          "markers": 0,
-          "name": "c22-signed-experimental-checks",
-          "open": 2
-        }
-      ]
+      "total": 29
     },
     "knowledge-pipelines.md": {
       "blocked": 0,
-      "closed": 149,
+      "closed": 0,
       "guarded": 0,
       "last_advanced": "2026-11-17",
       "needs_owner": 2,
@@ -1356,86 +269,14 @@
       },
       "row_id": "PIP-04",
       "state": "active",
-      "total": 151,
-      "tracks": [
-        {
-          "blocked": 0,
-          "closed": 50,
-          "gates": null,
-          "guarded": 0,
-          "line": 0,
-          "markers": 0,
-          "name": "(untracked)",
-          "open": 0
-        },
-        {
-          "blocked": 0,
-          "closed": 20,
-          "gates": [],
-          "guarded": 0,
-          "line": 1124,
-          "markers": 1,
-          "name": "colbert-reranker-web-research",
-          "open": 1
-        },
-        {
-          "blocked": 0,
-          "closed": 13,
-          "gates": [],
-          "guarded": 0,
-          "line": 1882,
-          "markers": 1,
-          "name": "document-parser-table-bench",
-          "open": 1
-        },
-        {
-          "blocked": 0,
-          "closed": 20,
-          "gates": [],
-          "guarded": 0,
-          "line": 2511,
-          "markers": 1,
-          "name": "opendataloader-pipeline-integration",
-          "open": 0
-        },
-        {
-          "blocked": 0,
-          "closed": 20,
-          "gates": [],
-          "guarded": 0,
-          "line": 2636,
-          "markers": 1,
-          "name": "searxng-search-backend",
-          "open": 0
-        },
-        {
-          "blocked": 0,
-          "closed": 2,
-          "gates": [],
-          "guarded": 0,
-          "line": 3005,
-          "markers": 1,
-          "name": "sliders-local-validation",
-          "open": 0
-        },
-        {
-          "blocked": 0,
-          "closed": 24,
-          "gates": [],
-          "guarded": 0,
-          "line": 3136,
-          "markers": 1,
-          "name": "integrated-aggregation",
-          "open": 0
-        }
-      ]
+      "total": 2
     },
     "kv-cache-program.md": {
-      "blocked": 6,
-      "closed": 450,
+      "blocked": 7,
+      "closed": 6,
       "guarded": 0,
       "last_advanced": "2026-11-26",
-      "open": 84,
+      "open": 101,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1444,53 +285,14 @@
       },
       "row_id": "RTG-58",
       "state": "active",
-      "total": 540,
-      "tracks": [
-        {
-          "blocked": 5,
-          "closed": 285,
-          "gates": [
-            "RTG-58#kv-unified-stack-rollout",
-            "EVL-14",
-            "INF-65"
-          ],
-          "guarded": 0,
-          "line": 36,
-          "markers": 1,
-          "name": "kv-prefix-fork-and-paged-attention",
-          "open": 43
-        },
-        {
-          "blocked": 1,
-          "closed": 24,
-          "gates": [],
-          "guarded": 0,
-          "line": 1972,
-          "markers": 1,
-          "name": "heterogeneous-slot-fabric-residency",
-          "open": 7
-        },
-        {
-          "blocked": 0,
-          "closed": 141,
-          "gates": [
-            "RTG-36",
-            "INF-79"
-          ],
-          "guarded": 0,
-          "line": 2412,
-          "markers": 1,
-          "name": "kv-unified-stack-rollout",
-          "open": 34
-        }
-      ]
+      "total": 114
     },
     "long-context-program.md": {
       "blocked": 0,
-      "closed": 119,
+      "closed": 1,
       "guarded": 0,
       "last_advanced": "2026-11-22",
-      "open": 34,
+      "open": 36,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1499,69 +301,15 @@
       },
       "row_id": "INF-59",
       "state": "active",
-      "total": 153,
-      "tracks": [
-        {
-          "blocked": 0,
-          "closed": 63,
-          "gates": [
-            "RTG-58"
-          ],
-          "guarded": 0,
-          "line": 19,
-          "markers": 1,
-          "name": "yarn-context-extension-research",
-          "open": 19
-        },
-        {
-          "blocked": 0,
-          "closed": 12,
-          "gates": [],
-          "guarded": 0,
-          "line": 616,
-          "markers": 1,
-          "name": "attention-matching-kv-compaction",
-          "open": 4
-        },
-        {
-          "blocked": 0,
-          "closed": 6,
-          "gates": [],
-          "guarded": 0,
-          "line": 1023,
-          "markers": 1,
-          "name": "multiscreen-attention-evaluation",
-          "open": 0
-        },
-        {
-          "blocked": 0,
-          "closed": 5,
-          "gates": [],
-          "guarded": 0,
-          "line": 1639,
-          "markers": 1,
-          "name": "streaming-llm-baseline",
-          "open": 0
-        },
-        {
-          "blocked": 0,
-          "closed": 33,
-          "gates": [],
-          "guarded": 0,
-          "line": 1790,
-          "markers": 1,
-          "name": "triattention-kv-selection",
-          "open": 11
-        }
-      ]
+      "total": 37
     },
     "memory-program.md": {
       "blocked": 1,
-      "closed": 139,
+      "closed": 1,
       "guarded": 0,
       "last_advanced": "2026-11-20",
-      "needs_owner": 38,
-      "open": 39,
+      "needs_owner": 37,
+      "open": 38,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1570,62 +318,16 @@
       },
       "row_id": "EVL-10",
       "state": "active",
-      "total": 179,
-      "tracks": [
-        {
-          "blocked": 0,
-          "closed": 66,
-          "gates": [],
-          "guarded": 0,
-          "line": 38,
-          "markers": 1,
-          "name": "memory-program",
-          "open": 12
-        },
-        {
-          "blocked": 0,
-          "closed": 24,
-          "gates": [],
-          "guarded": 0,
-          "line": 966,
-          "markers": 1,
-          "name": "repl-session-memory-maturity",
-          "open": 10
-        },
-        {
-          "blocked": 1,
-          "closed": 40,
-          "gates": [],
-          "guarded": 0,
-          "line": 1455,
-          "markers": 1,
-          "name": "unified-trace-memory-service",
-          "open": 10
-        },
-        {
-          "blocked": 0,
-          "closed": 9,
-          "gates": [
-            "EVL-10#memory-program",
-            "EVL-10#repl-session-memory-maturity",
-            "EVL-10#unified-trace-memory-service"
-          ],
-          "guarded": 0,
-          "line": 1938,
-          "markers": 1,
-          "name": "dev-harness-trace-mining",
-          "open": 7
-        }
-      ]
+      "total": 40
     },
     "model-evaluation-queue.md": {
       "blocked": 2,
-      "closed": 134,
+      "closed": 1,
       "frozen": 1,
       "guarded": 0,
       "last_advanced": "2026-11-26",
       "needs_owner": 2,
-      "open": 46,
+      "open": 45,
       "owner_index": "research-evaluation-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1634,341 +336,11 @@
       },
       "row_id": "EVL-02",
       "state": "active",
-      "total": 183,
-      "tracks": [
-        {
-          "blocked": 1,
-          "closed": 81,
-          "frozen": 1,
-          "gates": [],
-          "guarded": 0,
-          "line": 17,
-          "markers": 1,
-          "name": "model-evaluation-queue",
-          "open": 27
-        },
-        {
-          "blocked": 0,
-          "closed": 4,
-          "gates": [],
-          "guarded": 0,
-          "line": 1046,
-          "markers": 1,
-          "name": "angelslim-techniques-evaluation",
-          "open": 0
-        },
-        {
-          "blocked": 0,
-          "closed": 4,
-          "gates": [],
-          "guarded": 0,
-          "line": 1071,
-          "markers": 1,
-          "name": "delta-mem-reproduction",
-          "open": 4
-        },
-        {
-          "blocked": 0,
-          "closed": 5,
-          "gates": [],
-          "guarded": 0,
-          "line": 1097,
-          "markers": 1,
-          "name": "ernie-image-turbo-evaluation",
-          "open": 2
-        },
-        {
-          "blocked": 0,
-          "closed": 7,
-          "gates": [],
-          "guarded": 0,
-          "line": 1196,
-          "markers": 1,
-          "name": "gpu-cot-scaffold-sidecar",
-          "open": 0
-        },
-        {
-          "blocked": 0,
-          "closed": 3,
-          "gates": [],
-          "guarded": 0,
-          "line": 1222,
-          "markers": 1,
-          "name": "lightning-attention-port",
-          "open": 0
-        },
-        {
-          "blocked": 1,
-          "closed": 4,
-          "gates": [],
-          "guarded": 0,
-          "line": 1293,
-          "markers": 1,
-          "name": "minddr-deep-research-mode",
-          "open": 1
-        },
-        {
-          "blocked": 0,
-          "closed": 0,
-          "gates": [],
-          "guarded": 0,
-          "line": 1357,
-          "markers": 1,
-          "name": "minimax-h3-video-generation-evaluation",
-          "open": 1
-        },
-        {
-          "blocked": 0,
-          "closed": 6,
-          "gates": [],
-          "guarded": 0,
-          "line": 1380,
-          "markers": 1,
-          "name": "qwen-mtp-llamacpp-port",
-          "open": 1
-        },
-        {
-          "blocked": 0,
-          "closed": 2,
-          "gates": [],
-          "guarded": 0,
-          "line": 1397,
-          "markers": 1,
-          "name": "strand-rust-coder-rustevo2-verification",
-          "open": 1
-        },
-        {
-          "blocked": 0,
-          "closed": 0,
-          "gates": [],
-          "guarded": 0,
-          "line": 1410,
-          "markers": 1,
-          "name": "summary-token-attention-readiness",
-          "open": 0
-        },
-        {
-          "blocked": 0,
-          "closed": 1,
-          "gates": [],
-          "guarded": 0,
-          "line": 1424,
-          "markers": 1,
-          "name": "tidar-one-pass-variant-b",
-          "open": 0
-        },
-        {
-          "blocked": 0,
-          "closed": 1,
-          "gates": [],
-          "guarded": 0,
-          "line": 1436,
-          "markers": 1,
-          "name": "meq-carve-gpu-serving-tie-in-program",
-          "open": 2
-        },
-        {
-          "blocked": 0,
-          "closed": 1,
-          "gates": [],
-          "guarded": 0,
-          "line": 1447,
-          "markers": 1,
-          "name": "meq-carve-gpu-acceleration-path",
-          "open": 0
-        },
-        {
-          "blocked": 0,
-          "closed": 0,
-          "gates": [],
-          "guarded": 0,
-          "line": 1456,
-          "markers": 1,
-          "name": "meq-carve-eval-tower-verification",
-          "open": 0
-        },
-        {
-          "blocked": 0,
-          "closed": 0,
-          "gates": [],
-          "guarded": 0,
-          "line": 1464,
-          "markers": 1,
-          "name": "meq-carve-multiscreen-attention-evaluation",
-          "open": 0
-        },
-        {
-          "blocked": 0,
-          "closed": 0,
-          "gates": [],
-          "guarded": 0,
-          "line": 1471,
-          "markers": 1,
-          "name": "meq-carve-speculative-decoding-mtp-refresh",
-          "open": 0
-        },
-        {
-          "blocked": 0,
-          "closed": 0,
-          "gates": [
-            "INF-77"
-          ],
-          "guarded": 0,
-          "line": 1479,
-          "markers": 1,
-          "name": "meq-carve-glm52-reviewer-capability-gates",
-          "open": 1
-        },
-        {
-          "blocked": 0,
-          "closed": 0,
-          "gates": [],
-          "guarded": 0,
-          "line": 1493,
-          "markers": 1,
-          "name": "meq-carve-typed-decision-plane",
-          "open": 1
-        },
-        {
-          "blocked": 0,
-          "closed": 0,
-          "gates": [
-            "UFH-01#agentic-serving-harness-fixes"
-          ],
-          "guarded": 0,
-          "line": 1500,
-          "markers": 1,
-          "name": "meq-carve-routing-intelligence",
-          "open": 0
-        },
-        {
-          "blocked": 0,
-          "closed": 0,
-          "gates": [],
-          "guarded": 0,
-          "line": 1510,
-          "markers": 1,
-          "name": "meq-carve-memento-block-reasoning-compression",
-          "open": 0
-        },
-        {
-          "blocked": 0,
-          "closed": 1,
-          "gates": [],
-          "guarded": 0,
-          "line": 1524,
-          "markers": 1,
-          "name": "meq-carve-frontier-f3-data-flywheel",
-          "open": 0
-        },
-        {
-          "blocked": 0,
-          "closed": 0,
-          "gates": [],
-          "guarded": 0,
-          "line": 1532,
-          "markers": 1,
-          "name": "meq-carve-tq3-quantization-evaluation",
-          "open": 0
-        },
-        {
-          "blocked": 0,
-          "closed": 0,
-          "gates": [],
-          "guarded": 0,
-          "line": 1539,
-          "markers": 1,
-          "name": "meq-carve-multimodal-pipeline",
-          "open": 0
-        },
-        {
-          "blocked": 0,
-          "closed": 0,
-          "gates": [],
-          "guarded": 0,
-          "line": 1546,
-          "markers": 1,
-          "name": "meq-carve-opendataloader-pipeline-integration",
-          "open": 0
-        },
-        {
-          "blocked": 0,
-          "closed": 0,
-          "gates": [],
-          "guarded": 0,
-          "line": 1553,
-          "markers": 1,
-          "name": "meq-carve-document-parser-table-bench",
-          "open": 0
-        },
-        {
-          "blocked": 0,
-          "closed": 0,
-          "gates": [],
-          "guarded": 0,
-          "line": 1560,
-          "markers": 1,
-          "name": "meq-carve-fable5-window2-findings-05c-mi210-lever-category-matrix",
-          "open": 1
-        },
-        {
-          "blocked": 0,
-          "closed": 0,
-          "gates": [
-            "INF-06#autokernel-research-loop",
-            "INF-45#numa-placement-and-contention",
-            "INF-45#batched-decode-measurement",
-            "INF-45#numa-placement-defect-20260730",
-            "INF-45#shape-keyed-contention-gating",
-            "UFH-01",
-            "RTG-34#coordination-and-churn-pipeline",
-            "RTG-34#churn-pipeline",
-            "RTG-34#dashboard-architecture-restructure",
-            "RTG-34#handoff-index-and-backlog-graph"
-          ],
-          "guarded": 0,
-          "line": 1577,
-          "markers": 1,
-          "name": "meq-carve-reboot-gated-inventory-and-staging",
-          "open": 1
-        },
-        {
-          "blocked": 0,
-          "closed": 0,
-          "gates": [],
-          "guarded": 0,
-          "line": 1588,
-          "markers": 1,
-          "name": "meq-carve-repl-turn-efficiency",
-          "open": 1
-        },
-        {
-          "blocked": 0,
-          "closed": 10,
-          "gates": [],
-          "guarded": 0,
-          "line": 1595,
-          "markers": 1,
-          "name": "gpu-candidates-surface-qwen38-update",
-          "open": 0
-        },
-        {
-          "blocked": 0,
-          "closed": 4,
-          "gates": [
-            "EVL-08"
-          ],
-          "guarded": 0,
-          "line": 1751,
-          "markers": 1,
-          "name": "paw-compiled-specialists",
-          "open": 2
-        }
-      ]
+      "total": 49
     },
     "numa-placement-and-contention.md": {
       "blocked": 0,
-      "closed": 248,
+      "closed": 1,
       "guarded": 0,
       "last_advanced": "2026-11-22",
       "open": 7,
@@ -1980,93 +352,14 @@
       },
       "row_id": "INF-45",
       "state": "active",
-      "total": 255,
-      "tracks": [
-        {
-          "blocked": 0,
-          "closed": 120,
-          "gates": [],
-          "guarded": 0,
-          "line": 43,
-          "markers": 1,
-          "name": "numa-placement-and-contention",
-          "open": 4
-        },
-        {
-          "blocked": 0,
-          "closed": 47,
-          "gates": [],
-          "guarded": 0,
-          "line": 1746,
-          "markers": 1,
-          "name": "batched-decode-measurement",
-          "open": 2
-        },
-        {
-          "blocked": 0,
-          "closed": 42,
-          "gates": [],
-          "guarded": 0,
-          "line": 2842,
-          "markers": 1,
-          "name": "numa-placement-defect-20260730",
-          "open": 1
-        },
-        {
-          "blocked": 0,
-          "closed": 25,
-          "gates": [],
-          "guarded": 0,
-          "line": 4394,
-          "markers": 1,
-          "name": "shape-keyed-contention-gating",
-          "open": 0
-        },
-        {
-          "blocked": 0,
-          "closed": 6,
-          "gates": [
-            "INF-06",
-            "INF-45#numa-placement-and-contention",
-            "INF-45#batched-decode-measurement",
-            "INF-45#numa-placement-defect-20260730",
-            "INF-45#shape-keyed-contention-gating",
-            "UFH-01",
-            "RTG-34#coordination-and-churn-pipeline",
-            "RTG-34#churn-pipeline",
-            "RTG-34#dashboard-architecture-restructure",
-            "RTG-34#handoff-index-and-backlog-graph"
-          ],
-          "guarded": 0,
-          "line": 5031,
-          "markers": 1,
-          "name": "reboot-gated-inventory-and-staging",
-          "open": 0
-        },
-        {
-          "blocked": 0,
-          "closed": 8,
-          "gates": [
-            "INF-45#numa-placement-and-contention",
-            "INF-45#batched-decode-measurement",
-            "INF-45#numa-placement-defect-20260730",
-            "INF-45#shape-keyed-contention-gating",
-            "UFH-01"
-          ],
-          "guarded": 0,
-          "line": 5564,
-          "markers": 1,
-          "name": "contention-model-device-and-load-axes-rider",
-          "open": 0
-        }
-      ]
+      "total": 8
     },
     "quantization-and-low-bit.md": {
       "blocked": 1,
-      "closed": 72,
+      "closed": 2,
       "guarded": 0,
       "last_advanced": "2026-11-26",
-      "open": 40,
+      "open": 42,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2075,47 +368,15 @@
       },
       "row_id": "INF-80",
       "state": "active",
-      "total": 113,
-      "tracks": [
-        {
-          "blocked": 0,
-          "closed": 21,
-          "gates": null,
-          "guarded": 0,
-          "line": 0,
-          "markers": 0,
-          "name": "(untracked)",
-          "open": 17
-        },
-        {
-          "blocked": 0,
-          "closed": 31,
-          "gates": [],
-          "guarded": 0,
-          "line": 242,
-          "markers": 1,
-          "name": "iqk-iquant-enablement",
-          "open": 19
-        },
-        {
-          "blocked": 1,
-          "closed": 20,
-          "gates": [],
-          "guarded": 0,
-          "line": 777,
-          "markers": 1,
-          "name": "tq3-quantization-evaluation",
-          "open": 4
-        }
-      ]
+      "total": 45
     },
     "reviewer-control-plane.md": {
-      "blocked": 8,
-      "closed": 102,
+      "blocked": 0,
+      "closed": 0,
       "guarded": 0,
       "last_advanced": "2026-11-24",
       "needs_owner": 27,
-      "open": 19,
+      "open": 27,
       "owner_index": "reviewer-control-plane-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2124,82 +385,14 @@
       },
       "row_id": "REV-02",
       "state": "active",
-      "total": 129,
-      "tracks": [
-        {
-          "blocked": 0,
-          "closed": 52,
-          "gates": [
-            "INF-77"
-          ],
-          "guarded": 0,
-          "line": 72,
-          "markers": 1,
-          "name": "glm52-reviewer-capability-gates",
-          "open": 4
-        },
-        {
-          "blocked": 4,
-          "closed": 3,
-          "gates": [
-            "UFH-01"
-          ],
-          "guarded": 0,
-          "line": 323,
-          "markers": 1,
-          "name": "reviewer-escalation-and-human-gate-policy",
-          "open": 3
-        },
-        {
-          "blocked": 3,
-          "closed": 3,
-          "gates": [],
-          "guarded": 0,
-          "line": 438,
-          "markers": 1,
-          "name": "reviewer-latency-and-sampling-budget",
-          "open": 2
-        },
-        {
-          "blocked": 0,
-          "closed": 11,
-          "gates": [],
-          "guarded": 0,
-          "line": 564,
-          "markers": 1,
-          "name": "reviewer-calibration-accounting",
-          "open": 2
-        },
-        {
-          "blocked": 0,
-          "closed": 17,
-          "gates": [],
-          "guarded": 0,
-          "line": 829,
-          "markers": 1,
-          "name": "reviewer-typed-artifacts",
-          "open": 1
-        },
-        {
-          "blocked": 1,
-          "closed": 16,
-          "gates": [
-            "REV-02#glm52-reviewer-capability-gates"
-          ],
-          "guarded": 0,
-          "line": 975,
-          "markers": 1,
-          "name": "reviewer-model-ablations",
-          "open": 7
-        }
-      ]
+      "total": 27
     },
     "rocm-kernel-authoring.md": {
       "blocked": 0,
-      "closed": 341,
+      "closed": 0,
       "guarded": 0,
       "last_advanced": "2026-11-29",
-      "open": 13,
+      "open": 19,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2208,85 +401,15 @@
       },
       "row_id": "INF-48",
       "state": "active",
-      "total": 354,
-      "tracks": [
-        {
-          "blocked": 0,
-          "closed": 145,
-          "gates": [
-            "EVL-47"
-          ],
-          "guarded": 0,
-          "line": 62,
-          "markers": 1,
-          "name": "rocm-verify-profile-backend",
-          "open": 10
-        },
-        {
-          "blocked": 0,
-          "closed": 94,
-          "gates": [
-            "INF-48#rocm-verify-profile-backend",
-            "EVL-47"
-          ],
-          "guarded": 0,
-          "line": 1456,
-          "markers": 1,
-          "name": "agentic-rocm-kernel-authoring",
-          "open": 1
-        },
-        {
-          "blocked": 0,
-          "closed": 34,
-          "gates": [
-            "INF-48#rocm-verify-profile-backend",
-            "EVL-47"
-          ],
-          "guarded": 0,
-          "line": 2617,
-          "markers": 1,
-          "name": "mi210-q8-dequant-gemv-roofline",
-          "open": 2
-        },
-        {
-          "blocked": 0,
-          "closed": 53,
-          "gates": [],
-          "guarded": 0,
-          "line": 2992,
-          "markers": 1,
-          "name": "gemma-challenge-kernel-techniques-v7",
-          "open": 0
-        },
-        {
-          "blocked": 0,
-          "closed": 1,
-          "gates": [],
-          "guarded": 0,
-          "line": 3428,
-          "markers": 1,
-          "name": "frontier-f6-upstream-publication",
-          "open": 0
-        },
-        {
-          "blocked": 0,
-          "closed": 14,
-          "gates": [],
-          "guarded": 0,
-          "line": 3523,
-          "markers": 1,
-          "name": "llama-cpp-dsa-contribution",
-          "open": 0
-        }
-      ]
+      "total": 19
     },
     "routing-program.md": {
       "blocked": 1,
-      "closed": 185,
+      "closed": 0,
       "frozen": 7,
       "guarded": 0,
       "last_advanced": "2026-11-28",
-      "open": 62,
+      "open": 64,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2295,142 +418,15 @@
       },
       "row_id": "RTG-09",
       "state": "active",
-      "total": 255,
-      "tracks": [
-        {
-          "blocked": 0,
-          "closed": 1,
-          "gates": null,
-          "guarded": 0,
-          "line": 0,
-          "markers": 0,
-          "name": "(untracked)",
-          "open": 2
-        },
-        {
-          "blocked": 0,
-          "closed": 45,
-          "frozen": 4,
-          "gates": [],
-          "guarded": 0,
-          "line": 57,
-          "markers": 1,
-          "name": "routing-program",
-          "open": 12
-        },
-        {
-          "blocked": 0,
-          "closed": 27,
-          "gates": [],
-          "guarded": 0,
-          "line": 608,
-          "markers": 1,
-          "name": "internal-interaction-lifecycle",
-          "open": 4
-        },
-        {
-          "blocked": 1,
-          "closed": 45,
-          "frozen": 2,
-          "gates": [],
-          "guarded": 0,
-          "line": 1085,
-          "markers": 1,
-          "name": "learned-routing-controller",
-          "open": 5
-        },
-        {
-          "blocked": 0,
-          "closed": 4,
-          "gates": [],
-          "guarded": 0,
-          "line": 2333,
-          "markers": 1,
-          "name": "model-capability-descriptors",
-          "open": 0
-        },
-        {
-          "blocked": 0,
-          "closed": 4,
-          "gates": [],
-          "guarded": 0,
-          "line": 2409,
-          "markers": 1,
-          "name": "retrain-routing-models",
-          "open": 0
-        },
-        {
-          "blocked": 0,
-          "closed": 21,
-          "gates": [],
-          "guarded": 0,
-          "line": 2542,
-          "markers": 1,
-          "name": "tri-role-coordinator-architecture",
-          "open": 2
-        },
-        {
-          "blocked": 0,
-          "closed": 27,
-          "frozen": 1,
-          "gates": [],
-          "guarded": 0,
-          "line": 2845,
-          "markers": 1,
-          "name": "typed-decision-plane",
-          "open": 25
-        },
-        {
-          "blocked": 0,
-          "closed": 2,
-          "gates": [],
-          "guarded": 0,
-          "line": 3600,
-          "markers": 1,
-          "name": "x-mas-text-routing",
-          "open": 0
-        },
-        {
-          "blocked": 0,
-          "closed": 7,
-          "gates": [
-            "UFH-01"
-          ],
-          "guarded": 0,
-          "line": 3681,
-          "markers": 1,
-          "name": "routing-intelligence",
-          "open": 10
-        },
-        {
-          "blocked": 0,
-          "closed": 1,
-          "gates": null,
-          "guarded": 0,
-          "line": 4175,
-          "markers": 0,
-          "name": "research-intake-harness-inference-2026-11-06",
-          "open": 2
-        },
-        {
-          "blocked": 0,
-          "closed": 1,
-          "gates": [],
-          "guarded": 0,
-          "line": 4211,
-          "markers": 1,
-          "name": "local-model-canary-followthrough",
-          "open": 0
-        }
-      ]
+      "total": 72
     },
     "speculative-decoding.md": {
       "blocked": 3,
-      "closed": 305,
+      "closed": 2,
       "frozen": 1,
       "guarded": 0,
       "last_advanced": "2026-11-27",
-      "open": 30,
+      "open": 31,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2439,43 +435,15 @@
       },
       "row_id": "INF-50",
       "state": "active",
-      "total": 339,
-      "tracks": [
-        {
-          "blocked": 2,
-          "closed": 138,
-          "frozen": 1,
-          "gates": [],
-          "guarded": 0,
-          "line": 15,
-          "markers": 1,
-          "name": "speculative-decoding-mtp-refresh",
-          "open": 12
-        },
-        {
-          "blocked": 1,
-          "closed": 167,
-          "gates": [
-            "INF-06#autokernel-research-loop",
-            "INF-50#speculative-decoding-mtp-refresh"
-          ],
-          "guarded": 0,
-          "line": 1030,
-          "markers": 1,
-          "name": "dflash2-block-drafter-experimental-build",
-          "open": 18
-        }
-      ]
+      "total": 37
     },
     "speech-and-multimodal.md": {
-      "blocked": 19,
-      "closed": 121,
+      "blocked": 2,
+      "closed": 1,
       "guarded": 0,
       "last_advanced": "2026-11-19",
-      "needs_owner": 18,
-      "open": 67,
+      "open": 59,
       "owner_index": "inference-research-index.md",
-      "proposals_pending": 18,
       "prune": {
         "blocker": "open-tasks",
         "candidate": false,
@@ -2483,33 +451,11 @@
       },
       "row_id": "INF-79",
       "state": "active",
-      "total": 207,
-      "tracks": [
-        {
-          "blocked": 19,
-          "closed": 76,
-          "gates": null,
-          "guarded": 0,
-          "line": 0,
-          "markers": 0,
-          "name": "(untracked)",
-          "open": 61
-        },
-        {
-          "blocked": 0,
-          "closed": 45,
-          "gates": [],
-          "guarded": 0,
-          "line": 1109,
-          "markers": 1,
-          "name": "multimodal-pipeline",
-          "open": 6
-        }
-      ]
+      "total": 62
     },
     "stack-lifecycle-program.md": {
       "blocked": 1,
-      "closed": 121,
+      "closed": 0,
       "guarded": 0,
       "last_advanced": "2026-11-05",
       "open": 30,
@@ -2521,96 +467,14 @@
       },
       "row_id": "RTG-36",
       "state": "active",
-      "total": 152,
-      "tracks": [
-        {
-          "blocked": 0,
-          "closed": 15,
-          "gates": null,
-          "guarded": 0,
-          "line": 0,
-          "markers": 0,
-          "name": "(untracked)",
-          "open": 11
-        },
-        {
-          "blocked": 1,
-          "closed": 5,
-          "gates": [],
-          "guarded": 0,
-          "line": 375,
-          "markers": 1,
-          "name": "capability-registry-and-promotion",
-          "open": 2
-        },
-        {
-          "blocked": 0,
-          "closed": 12,
-          "gates": [],
-          "guarded": 0,
-          "line": 523,
-          "markers": 1,
-          "name": "model-artifact-integrity",
-          "open": 5
-        },
-        {
-          "blocked": 0,
-          "closed": 11,
-          "gates": [],
-          "guarded": 0,
-          "line": 693,
-          "markers": 1,
-          "name": "model-exec-containment",
-          "open": 4
-        },
-        {
-          "blocked": 0,
-          "closed": 48,
-          "gates": [],
-          "guarded": 0,
-          "line": 799,
-          "markers": 1,
-          "name": "model-stack-single-source-update-pipeline",
-          "open": 4
-        },
-        {
-          "blocked": 0,
-          "closed": 6,
-          "gates": [],
-          "guarded": 0,
-          "line": 1362,
-          "markers": 1,
-          "name": "model-stack-update-pipeline-audit",
-          "open": 2
-        },
-        {
-          "blocked": 0,
-          "closed": 10,
-          "gates": [],
-          "guarded": 0,
-          "line": 2023,
-          "markers": 1,
-          "name": "standardized-stack-update-pipeline-finalization",
-          "open": 1
-        },
-        {
-          "blocked": 0,
-          "closed": 14,
-          "gates": [],
-          "guarded": 0,
-          "line": 2368,
-          "markers": 1,
-          "name": "wp12-fleet-layer-design",
-          "open": 1
-        }
-      ]
+      "total": 31
     },
     "thesis-experiment-orchestrator-vs-strongest-model.md": {
       "blocked": 0,
-      "closed": 2,
+      "closed": 1,
       "guarded": 0,
       "last_advanced": "2026-10-03",
-      "open": 7,
+      "open": 6,
       "owner_index": "user-facing-harness-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2619,14 +483,14 @@
       },
       "row_id": "UFH-13",
       "state": "active",
-      "total": 9
+      "total": 7
     },
     "v11-promotion-checklist.md": {
       "blocked": 0,
-      "closed": 24,
+      "closed": 1,
       "guarded": 0,
       "last_advanced": "2026-11-18",
-      "open": 18,
+      "open": 11,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2635,42 +499,7 @@
       },
       "row_id": "INF-83",
       "state": "active",
-      "total": 42
-    },
-    "vidya-belief-substrate-program.md": {
-      "blocked": 0,
-      "closed": 489,
-      "frozen": 3,
-      "guarded": 0,
-      "last_advanced": "2026-11-29",
-      "needs_owner": 8,
-      "open": 142,
-      "owner_index": "research-evaluation-index.md",
-      "proposals_pending": 8,
-      "prune": {
-        "blocker": "open-tasks",
-        "candidate": false,
-        "evidence": null
-      },
-      "row_id": "EVL-47",
-      "state": "active",
-      "total": 634
-    },
-    "workspace-58-champion-calibration.md": {
-      "blocked": 0,
-      "closed": 16,
-      "guarded": 0,
-      "last_advanced": "2026-11-07",
-      "open": 6,
-      "owner_index": "inference-research-index.md",
-      "prune": {
-        "blocker": "open-tasks",
-        "candidate": false,
-        "evidence": null
-      },
-      "row_id": "INF-84",
-      "state": "active",
-      "total": 22
+      "total": 12
     }
   },
   "row_id_collisions": {},
@@ -2711,19 +540,9 @@
       "next_action": "Retain EV-PROTO and live calibration acceptance",
       "track": "eval tower verification"
     },
-    "EVL-47": {
-      "deps": [],
-      "handoff": "vidya-belief-substrate-program.md",
-      "id": "EVL-47",
-      "index": "research-evaluation-index.md",
-      "line": 16,
-      "next_action": "Project the C22 census producers through existing carriers and verify their planning-context canaries.",
-      "track": "vidya belief substrate program"
-    },
     "INF-06": {
       "deps": [
-        "INF-48",
-        "EVL-47"
+        "INF-48"
       ],
       "handoff": "autokernel-loop.md",
       "id": "INF-06",
@@ -2737,19 +556,17 @@
       "handoff": "numa-placement-and-contention.md",
       "id": "INF-45",
       "index": "inference-research-index.md",
-      "line": 24,
-      "next_action": "File E5 Stage-B r6 verdict; brief W-38/39/40; P1-8 region_lock_wait reader; P2-2 anchors once production calls accrue",
+      "line": 23,
+      "next_action": "Run POST1129-NUMA-TOPOLOGY (96T local vs interleave vs 2x48T vs 4x24T), replacing E5",
       "track": "numa placement and contention program"
     },
     "INF-48": {
-      "deps": [
-        "EVL-47"
-      ],
+      "deps": [],
       "handoff": "rocm-kernel-authoring.md",
       "id": "INF-48",
       "index": "inference-research-index.md",
-      "line": 25,
-      "next_action": "Complete the remaining scoped kernel checks",
+      "line": 24,
+      "next_action": "Fold Tier-1 C24 wins (C15-GV-BW, C16-TOPK-STAGE, I8PC direct F16 prefill) and attack RF7/tailfuse2 roofline gaps",
       "track": "rocm verify profile backend"
     },
     "INF-50": {
@@ -2757,7 +574,7 @@
       "handoff": "speculative-decoding.md",
       "id": "INF-50",
       "index": "inference-research-index.md",
-      "line": 26,
+      "line": 25,
       "next_action": "27B DFlash2 replay V0 vs served (gates sampled-tree v2 8bbc8a26e); SPEC-DISTS-TRUNC served A/B; apply CAFE-1 p-min 0.5",
       "track": "speculative decoding mtp refresh"
     },
@@ -2768,7 +585,7 @@
       "handoff": "long-context-program.md",
       "id": "INF-59",
       "index": "inference-research-index.md",
-      "line": 27,
+      "line": 26,
       "next_action": "Run YARN-NATIVE-WINDOW-GATE; then the REPL-EMB-A7 file + bounded-read probe (harness-program.md); \u2265256k YaRN parked until C8-1",
       "track": "yarn context extension research"
     },
@@ -2781,7 +598,7 @@
       "id": "INF-65",
       "index": "inference-research-index.md",
       "line": 16,
-      "next_action": "Measure uninstrumented cache serving; execute the signed serving matrix",
+      "next_action": "Advance C23 (5b1b1b733, incl. V6R-4c) -> C24+ toward 70-85% MI210/EPYC roofline before v11 promotion",
       "track": "autokernel aggregate candidate (champion)"
     },
     "INF-70": {
@@ -2791,8 +608,8 @@
       "handoff": "cpu-decode-roofline-program.md",
       "id": "INF-70",
       "index": "inference-research-index.md",
-      "line": 20,
-      "next_action": "Q38P-1 r4 on C13 queued (profiler path inside Landlock fence); XFER-4b prefill A/B + task eval; G2-CONC on candidate; WRAP-8 rerun",
+      "line": 19,
+      "next_action": "Run POST1129-CPU-REBASELINE, KV-PREV-FAST-C23-PORT, POST1129-CPU-NONWEIGHT-LEVERS, POST1129-IQK-FA-BUILD",
       "track": "cpu decode roofline program"
     },
     "INF-77": {
@@ -2803,7 +620,7 @@
       "handoff": "deepseek-v41-flash-evaluation.md",
       "id": "INF-77",
       "index": "inference-research-index.md",
-      "line": 21,
+      "line": 20,
       "next_action": "W5 closed INVALID; W5d baseline+MMID 10-24 ~10:00Z, C46 j64 repro 10-23 q2; rest held for AK kernel work; W8d ram_admit",
       "track": "deepseek v41 flash evaluation"
     },
@@ -2812,7 +629,7 @@
       "handoff": "speech-and-multimodal.md",
       "id": "INF-79",
       "index": "inference-research-index.md",
-      "line": 22,
+      "line": 21,
       "next_action": "Qualify the repaired STT5 offline scorer, retain filed WER, then finish STT3 acceptance and STT7 predictions",
       "track": "conversation stack (speech)"
     },
@@ -2821,7 +638,7 @@
       "handoff": "quantization-and-low-bit.md",
       "id": "INF-80",
       "index": "inference-research-index.md",
-      "line": 23,
+      "line": 22,
       "next_action": "EXL3-6c5a: emit epyc.exl3.measurement.v1 rows (10-04 copy + research data/exl3-6c5-quality), ingest, tick; 6c5b p1 margin",
       "track": "exl3 cpu mi210 implementation"
     },
@@ -2845,19 +662,8 @@
       "id": "INF-83",
       "index": "inference-research-index.md",
       "line": 18,
-      "next_action": "Run V11-C13-GPU-LOADCHECK (row 1b); flip llguidance default at promotion (D2); carry C13 CAS into V11 log; C14 fold per INF-65; D6/D7",
+      "next_action": "Track C23->C24+ champion readiness; promote to v11 once operator calls cutover after roofline gains flatten",
       "track": "v11 promotion checklist"
-    },
-    "INF-84": {
-      "deps": [
-        "INF-65"
-      ],
-      "handoff": "workspace-58-champion-calibration.md",
-      "id": "INF-84",
-      "index": "inference-research-index.md",
-      "line": 19,
-      "next_action": "Q38FN floor moved to AK-C9-Q38FN-FLOOR (INF-82); revisit CH-27 boxes after it lands",
-      "track": "workspace-58 champion calibration"
     },
     "PIP-04": {
       "deps": [
@@ -2965,7 +771,7 @@
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "index": "user-facing-harness-index.md",
-      "line": 18,
+      "line": 14,
       "next_action": "CODEMODE-AB-V2 r2 \u2192 CODEMODE-REL-FLIP \u2192 CM-2..CM-5 \u2192 UFH-TE-2, HIL-RE-1.",
       "track": "harness selection and integration"
     },
@@ -2974,8 +780,8 @@
       "handoff": "thesis-experiment-orchestrator-vs-strongest-model.md",
       "id": "UFH-13",
       "index": "user-facing-harness-index.md",
-      "line": 17,
-      "next_action": "ARCHSWAP-3b A-3 frontdoor scout-stage claim sample; else PARKED until autopilot trains on the swapped stack, then TE-reopen",
+      "line": 13,
+      "next_action": "Run TE-3 manifest freeze then UFH-13 thesis eval post-v11 (TE-4 Vidya dep dropped under quarantine)",
       "track": "thesis experiment (ACTIVE 2026-10-29)"
     }
   },

@@ -1,211 +1,105 @@
-# Operator holds -- the single exclusion source (handoff standard decision 3; schema: scripts/coordination/holds.py).
-# Written by the operator and by `handoff_sessions.py gate|unpark`; every reader derives from this file.
-#
-# Keys per hold: id, scope, sessions, handoffs, rows, boxes (ID or text_sha), files, row_prefixes, since, by, reason.
-# Scope semantics PER READER:
-#   dispatcher (handoff_sessions launch gate, taskflow/select, generated index rows, backlog_row_check):
-#       EVERY scope holds -- a held session is never spawned, a held handoff/box is never selected.
-#       EXCEPT `launch_only: true` (loop-launch only): the hold gates launching/relaunching the loop -- its sessions
-#       and any launch box named in `boxes` -- and does NOT propagate to the boxes of its handoffs/rows/files
-#       (provenance only). Boxes keep their own [operator] / gate. (operator ruling 2026-11-22, AK holds)
-#   rowflow publish_row (F4): loop-launch admits a row by its OWN owner (refused only when the owner is a held
-#       session, or the row names no owner); all-rows also refuses every row whose handoff/id/box is a target;
-#       row_prefixes refuse any matching row id whatever its scope. Release: operator-ratify/<hold id>.json.
-# FAIL CLOSED: a missing or unreadable file never means "no holds" -- registry gates + default row prefixes stay,
-# every box is marked HOLDS-UNAVAILABLE and `index_state.py --check` fails with BAD HOLD.
-# CAVEAT: during a holds outage publish_row enforces only the registry gates + default row prefixes, so a
-# FILE-ONLY hold (one with no registry operator_gate twin, e.g. rocm-kernel-authoring) does not refuse rows
-# until the file parses again; the dispatcher side (select, generated rows) still holds everything.
+# Operator holds -- single exclusion source (schema: scripts/coordination/holds.py).
+# Cleaned 2026-11-29 per approved reset audit: consolidated legacy pre-fold names,
+# added launch_only: true on kv-cache/autopilot to stop accidental full-handoff freezes,
+# quarantined Vidya & autonomous dispatchers, and removed speculative v12..v14 placeholders.
 holds:
+- id: op-ak-hold
+  scope: loop-launch
+  launch_only: true
+  sessions:
+  - akagg
+  - handoff-akagg
+  - h-akagg
+  - autokernel-all-devices-all-dimensions
+  - handoff-autokernel-all-devices-all-dimensions
+  - h-autokernel-all-devices-all-dimensions
+  - autokernel-cross-workload-keep-gate
+  - handoff-autokernel-cross-workload-keep-gate
+  - h-autokernel-cross-workload-keep-gate
+  - autokernel-rebuild
+  - handoff-autokernel-rebuild
+  - h-autokernel-rebuild
+  - autokernel-research-loop
+  - handoff-autokernel-research-loop
+  - h-autokernel-research-loop
+  - autokernel-unified-surface
+  - handoff-autokernel-unified-surface
+  - h-autokernel-unified-surface
+  - agentic-rocm-kernel-authoring
+  handoffs:
+  - autokernel-loop.md
+  - autokernel-akx-program.md
+  - kernel-champion-and-promotion.md
+  - rocm-kernel-authoring.md
+  since: '2026-10-24'
+  by: operator (reconfirmed 2026-11-09, 2026-11-26, 2026-11-29 reset)
+  reason: 'Autonomous AutoKernel search daemon (autokernel/loop/) stays permanently held; run targeted kernel A/Bs directly via paired scripts.'
+- id: op-token-dispatcher-restart
+  scope: loop-launch
+  launch_only: true
+  sessions:
+  - handoff_sessions
+  - dispatcher
+  - workerpool
+  since: '2026-11-06'
+  by: operator (2026-11-06, confirmed 2026-11-29 reset)
+  reason: 'Unbudgeted autonomous Codex/Claude dispatchers stay permanently stopped; keep only region-lock + slim rowflow for compute mutual exclusion.'
+- id: vidya-belief-quarantine
+  scope: loop-launch
+  launch_only: true
+  sessions:
+  - vidya
+  - vidya-belief-substrate-program
+  since: '2026-11-29'
+  by: operator (2026-11-29 approved forensic audit reset)
+  reason: 'Vidya belief kernel quarantined (0.33% measurement-tuple yield vs 194K LOC / 69% no-belief tax). Do not spawn VB-*-WIRE tasks or enforce belief tags.'
+- id: autopilot-loop-hold
+  scope: loop-launch
+  launch_only: true
+  sessions:
+  - autopilot
+  - handoff-autopilot
+  - h-autopilot
+  - batched-edit-parallel-apply
+  - scaffold-autopilot-cost-lever-deployment
+  handoffs:
+  - autopilot-program.md
+  since: '2026-08-09'
+  by: operator (2026-11-19; launch_only fixed 2026-11-29)
+  reason: 'AutoPilot loop stays held until v11 promotes, post-reboot baselines are anchored, and operator authorizes relaunch.'
+- id: heterogeneous-slot-fabric-residency
+  scope: loop-launch
+  launch_only: true
+  sessions:
+  - heterogeneous-slot-fabric-residency
+  - handoff-heterogeneous-slot-fabric-residency
+  - h-heterogeneous-slot-fabric-residency
+  handoffs:
+  - kv-cache-program.md
+  since: '2026-11-19'
+  by: operator (2026-11-19; launch_only fixed 2026-11-29 so kv-cache boxes are not blanket-frozen)
+  reason: 'Prep loop on GPU-blocked KPF-18 boxes (73 NOOP/123 turns) held; individual kv-cache boxes remain actionable.'
+- id: dispatch-stack-lifecycle-program
+  scope: loop-launch
+  launch_only: true
+  sessions:
+  - stack-lifecycle-program
+  handoffs:
+  - stack-lifecycle-program.md
+  since: '2026-11-19'
+  by: operator (2026-11-19; normalized 2026-11-29)
+  reason: 'Stack bring-up changes executed explicitly by owning session, never autonomous dispatcher.'
 - id: a3b-standalone-two-pass-gate
   scope: all-rows
   boxes:
   - F32-ROUTER-SPLITK-CENSUS
   since: '2026-11-27'
-  by: operator, prioritize AP-W66-PAIR at next MI210 window
-  reason: 'Standalone two-pass A3B gate parked. Reopen on a larger measured C22 target-workload share or a fused design that removes following launches. The C21 1.01x served target leaves approximately 2.4 us per replacement gate call including reduction, requiring about 3.5x gate speedup.'
-- id: akagg
-  sessions:
-  - akagg
-  - handoff-akagg
-  - h-akagg
-  scope: loop-launch
-  launch_only: true  # operator ruling 2026-11-23: gates the agent loop sessions only; boxes show true state
-  since: '2026-11-19T02:12:51Z'
-  reason: 'operator hold 2026-11-19: autokernel/autopilot agent loops stay held; never
-    auto-unpark'
-  handoffs:
-  - kernel-champion-and-promotion.md
-  by: migrate_operator_gates_to_holds (registry operator_gate, 2026-11-20)
-- id: autokernel-all-devices-all-dimensions
-  launch_only: true  # operator ruling 2026-11-22: hold covers free running of the loop only
-  sessions:
-  - autokernel-all-devices-all-dimensions
-  - handoff-autokernel-all-devices-all-dimensions
-  - h-autokernel-all-devices-all-dimensions
-  scope: loop-launch
-  since: '2026-11-19T02:12:51Z'
-  reason: 'operator hold 2026-11-19: autokernel/autopilot agent loops stay held; never
-    auto-unpark'
-  handoffs:
-  - autokernel-akx-program.md
-  by: migrate_operator_gates_to_holds (registry operator_gate, 2026-11-20)
-- id: autokernel-cross-workload-keep-gate
-  launch_only: true  # operator ruling 2026-11-22: hold covers free running of the loop only
-  sessions:
-  - autokernel-cross-workload-keep-gate
-  - handoff-autokernel-cross-workload-keep-gate
-  - h-autokernel-cross-workload-keep-gate
-  scope: loop-launch
-  since: '2026-11-19T02:12:51Z'
-  reason: 'operator hold 2026-11-19: autokernel/autopilot agent loops stay held; never
-    auto-unpark'
-  handoffs:
-  - autokernel-akx-program.md
-  by: migrate_operator_gates_to_holds (registry operator_gate, 2026-11-20)
-- id: autokernel-rebuild
-  launch_only: true  # operator ruling 2026-11-22: hold covers free running of the loop only
-  sessions:
-  - autokernel-rebuild
-  - handoff-autokernel-rebuild
-  - h-autokernel-rebuild
-  scope: loop-launch
-  since: '2026-11-19T02:12:51Z'
-  reason: 'operator hold 2026-11-19: autokernel/autopilot agent loops stay held; never
-    auto-unpark'
-  handoffs:
-  - autokernel-loop.md
-  by: migrate_operator_gates_to_holds (registry operator_gate, 2026-11-20)
-- id: autokernel-research-loop
-  launch_only: true  # operator ruling 2026-11-22: hold covers free running of the loop only
-  sessions:
-  - autokernel-research-loop
-  - handoff-autokernel-research-loop
-  - h-autokernel-research-loop
-  scope: loop-launch
-  since: '2026-11-19T02:12:52Z'
-  reason: 'operator hold 2026-11-19: autokernel/autopilot agent loops stay held; never
-    auto-unpark'
-  handoffs:
-  - autokernel-loop.md
-  by: migrate_operator_gates_to_holds (registry operator_gate, 2026-11-20)
-- id: autokernel-unified-surface
-  launch_only: true  # operator ruling 2026-11-22: hold covers free running of the loop only
-  sessions:
-  - autokernel-unified-surface
-  - handoff-autokernel-unified-surface
-  - h-autokernel-unified-surface
-  scope: loop-launch
-  since: '2026-11-19T02:12:52Z'
-  reason: 'operator hold 2026-11-19: autokernel/autopilot agent loops stay held; never
-    auto-unpark'
-  handoffs:
-  - autokernel-loop.md
-  by: migrate_operator_gates_to_holds (registry operator_gate, 2026-11-20)
-- id: autopilot
-  sessions:
-  - autopilot
-  - handoff-autopilot
-  - h-autopilot
-  scope: loop-launch
-  since: '2026-11-19T02:12:52Z'
-  reason: 'operator hold 2026-11-19: autokernel/autopilot agent loops stay held; never
-    auto-unpark'
-  handoffs:
-  - autopilot-program.md
-  by: migrate_operator_gates_to_holds (registry operator_gate, 2026-11-20)
-- id: batched-edit-parallel-apply
-  sessions:
-  - batched-edit-parallel-apply
-  - handoff-batched-edit-parallel-apply
-  - h-batched-edit-parallel-apply
-  scope: loop-launch
-  since: '2026-11-19T02:12:52Z'
-  reason: 'operator hold 2026-11-19: autokernel/autopilot agent loops stay held; never
-    auto-unpark'
-  handoffs:
-  - autopilot-program.md
-  by: migrate_operator_gates_to_holds (registry operator_gate, 2026-11-20)
-- id: heterogeneous-slot-fabric-residency
-  sessions:
-  - heterogeneous-slot-fabric-residency
-  - handoff-heterogeneous-slot-fabric-residency
-  - h-heterogeneous-slot-fabric-residency
-  scope: loop-launch
-  since: '2026-11-19T21:23:57Z'
-  reason: 'operator 2026-11-19: prep loop on GPU-blocked KPF-18 boxes (73 NOOP/123
-    turns); hold until a GPU window'
-  handoffs:
-  - kv-cache-program.md
-  by: migrate_operator_gates_to_holds (registry operator_gate, 2026-11-20)
-- id: scaffold-autopilot-cost-lever-deployment
-  sessions:
-  - scaffold-autopilot-cost-lever-deployment
-  - handoff-scaffold-autopilot-cost-lever-deployment
-  - h-scaffold-autopilot-cost-lever-deployment
-  scope: loop-launch
-  since: '2026-11-19T02:12:52Z'
-  reason: 'operator hold 2026-11-19: autokernel/autopilot agent loops stay held; never
-    auto-unpark'
-  handoffs:
-  - autopilot-program.md
-  by: migrate_operator_gates_to_holds (registry operator_gate, 2026-11-20)
-- id: v11-promotion-checklist
-  sessions:
-  - v11-promotion-checklist
-  - handoff-v11-promotion-checklist
-  - h-v11-promotion-checklist
-  scope: loop-launch
-  since: '2026-11-18T13:41:39Z'
-  reason: 'operator 2026-11-18: no production kernel promotion or v11 prep until operator
-    ratifies; champions still accumulating'
-  handoffs:
-  - v11-promotion-checklist.md
-  by: migrate_operator_gates_to_holds (registry operator_gate, 2026-11-20)
-- id: dispatch-stack-lifecycle-program
-  scope: loop-launch
-  since: '2026-11-19'
-  by: taskflow select.EXCLUDE_FILES (Stage B brief)
-  reason: 'operator-held track (stack bring-up): no dispatcher/taskflow loop launches;
-    rows admitted by their own owner'
-  sessions:
-  - stack-lifecycle-program
+  by: operator
+  reason: 'Standalone two-pass A3B gate parked; reopen only on fused design or larger C22 workload share.'
 - id: rowprefix-v11-
   scope: all-rows
   row_prefixes:
   - v11-
   since: '2026-11-18'
-  by: publish_row.DEFAULT_GATED_ROW_PREFIXES
-  reason: production kernel promotion rows; released only by operator-ratify/rowprefix-v11-.json
-- id: rowprefix-v12-
-  scope: all-rows
-  row_prefixes:
-  - v12-
-  since: '2026-11-18'
-  by: publish_row.DEFAULT_GATED_ROW_PREFIXES
-  reason: production kernel promotion rows; released only by operator-ratify/rowprefix-v12-.json
-- id: rowprefix-v13-
-  scope: all-rows
-  row_prefixes:
-  - v13-
-  since: '2026-11-18'
-  by: publish_row.DEFAULT_GATED_ROW_PREFIXES
-  reason: production kernel promotion rows; released only by operator-ratify/rowprefix-v13-.json
-- id: rowprefix-v14-
-  scope: all-rows
-  row_prefixes:
-  - v14-
-  since: '2026-11-18'
-  by: publish_row.DEFAULT_GATED_ROW_PREFIXES
-  reason: production kernel promotion rows; released only by operator-ratify/rowprefix-v14-.json
-- id: rocm-kernel-authoring
-  scope: loop-launch
-  launch_only: true
-  handoffs:
-  - rocm-kernel-authoring.md
-  sessions:
-  - agentic-rocm-kernel-authoring
-  since: '2026-11-20'
-  by: coordinator (Fable C3 review S2)
-  reason: keep Codex/dispatcher loops off INF-48; rows owned by autokernel stay admitted
-    (loop-launch)
+  by: operator (release via operator-ratify/rowprefix-v11-.json upon v11 promotion sign-off)
+  reason: 'Production kernel promotion gate; lifts upon signed v11 promotion package.'
