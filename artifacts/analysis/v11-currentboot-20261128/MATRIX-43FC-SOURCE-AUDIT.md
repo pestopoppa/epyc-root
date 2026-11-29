@@ -19,3 +19,9 @@ The signed plan defines five model/device pairs, four concurrency settings and f
 This audit checked text metadata and source only. Full runtime image/model/placement and native cell proofs remain required. The separately signed Q38FN accuracy R5 has completed PASS under its original rule; it is not a matrix result.
 
 Next: kernel owner uses the selected43fc decision package and six specs, preserving the human runtime release and VL placement conditions; do not launch the legacy21dee helpers as the selected lane.
+
+## 2026-11-29 update: scoped release installed
+
+The receipt-absent statement above records the earlier audit. The operator subsequently approved the six selected43fc experimental families and the VL CPU placement 0–47,96–143 with interleave0,1; the exact [archived receipt](../../operator/v11-candidate-decisions-20261129/rowprefix-v11-.json) is installed. The normal selected-row placement rehearsal and current-boot preflight remain necessary. No matrix native cell is established by this update.
+
+Next: kernel owner resumes the signed matrix after the active wrap-up, using the selected43fc packet.
