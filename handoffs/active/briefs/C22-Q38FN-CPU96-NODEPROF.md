@@ -22,6 +22,6 @@ grounded:
   at: '2026-11-29'
   blobs:
     epyc-root:docs/reports/q38fn-joint-quality-20261129.md: 066edb355519afad9d87a287d413a00405a43134
-    epyc-root:artifacts/analysis/v11-currentboot-20261128/perf20-screen/cpu96-nodeprof-packet/README.md: 793adf9d12a62c3f0977508d6df567857b12d73b
+    epyc-root:artifacts/analysis/v11-currentboot-20261128/perf20-screen/cpu96-nodeprof-packet/README.md: 82966da12f4a07e217c6c3c5ed75995d52841574
     epyc-root:artifacts/analysis/v11-currentboot-20261128/perf20-screen/cpu96-profidentity-build/README.md: 75421462ec2efd40660e9c71e2c8d91e7675f20d
 ---
