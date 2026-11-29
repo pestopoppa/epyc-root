@@ -101,11 +101,11 @@
     },
     "autokernel-loop.md": {
       "blocked": 0,
-      "closed": 1030,
+      "closed": 1031,
       "guarded": 0,
       "last_advanced": "2026-11-29",
       "needs_owner": 2,
-      "open": 136,
+      "open": 135,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -168,7 +168,7 @@
         },
         {
           "blocked": 0,
-          "closed": 299,
+          "closed": 300,
           "gates": [
             "INF-06#autokernel-rebuild-program",
             "INF-65",
@@ -178,7 +178,7 @@
           "line": 7752,
           "markers": 1,
           "name": "autokernel-unified-surface-program",
-          "open": 29
+          "open": 28
         },
         {
           "blocked": 0,
@@ -187,7 +187,7 @@
             "INF-06#autokernel-unified-surface-program"
           ],
           "guarded": 0,
-          "line": 11112,
+          "line": 11113,
           "markers": 1,
           "name": "autokernel-concurrent-target-coordination",
           "open": 12
@@ -211,7 +211,7 @@
             "UFH-01#harness-selection-and-integration"
           ],
           "guarded": 0,
-          "line": 11359,
+          "line": 11360,
           "markers": 1,
           "name": "autokernel-orchestrator-actor-backend",
           "open": 14
@@ -223,7 +223,7 @@
             "INF-06"
           ],
           "guarded": 0,
-          "line": 11979,
+          "line": 11980,
           "markers": 1,
           "name": "autokernel-roofline-surface-loop",
           "open": 8
@@ -1230,11 +1230,11 @@
     },
     "kernel-champion-and-promotion.md": {
       "blocked": 0,
-      "closed": 286,
+      "closed": 288,
       "frozen": 3,
       "guarded": 0,
-      "last_advanced": "2026-11-28",
-      "open": 27,
+      "last_advanced": "2026-11-29",
+      "open": 28,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1243,7 +1243,7 @@
       },
       "row_id": "INF-65",
       "state": "active",
-      "total": 316,
+      "total": 319,
       "tracks": [
         {
           "blocked": 0,
@@ -1332,14 +1332,14 @@
         },
         {
           "blocked": 0,
-          "closed": 3,
+          "closed": 5,
           "frozen": 3,
           "gates": null,
           "guarded": 0,
           "line": 3301,
           "markers": 0,
           "name": "c22-signed-experimental-checks",
-          "open": 0
+          "open": 1
         }
       ]
     },
@@ -2731,7 +2731,7 @@
       "id": "INF-06",
       "index": "inference-research-index.md",
       "line": 15,
-      "next_action": "Resume the Q38FN CPU host-depth gate after host preflight; retain the completed C22 dispatch-screen findings.",
+      "next_action": "Retain the failed actual-C22 host-depth carry; measure tuned-C22 kernel headroom.",
       "track": "autokernel research loop"
     },
     "INF-45": {
@@ -2783,7 +2783,7 @@
       "id": "INF-65",
       "index": "inference-research-index.md",
       "line": 16,
-      "next_action": "Resolve the actual-C22 history-lookup carry and bind the remaining quality and matrix checks.",
+      "next_action": "Qualify the MTP cold-state repair and measure tuned-C22 CPU/GPU kernel headroom.",
       "track": "autokernel aggregate candidate (champion)"
     },
     "INF-70": {

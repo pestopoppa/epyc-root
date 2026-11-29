@@ -714,7 +714,7 @@
       "weight": 6
     }
   ],
-  "generated_at": "2026-11-29T01:12:31Z",
+  "generated_at": "2026-11-29T02:15:53Z",
   "nodes": [
     {
       "age_days": 3,
@@ -1391,15 +1391,15 @@
       "age_days": 0,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 1030,
-      "dispatchable": 136,
+      "closed": 1031,
+      "dispatchable": 135,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "autokernel-loop.md",
       "id": "INF-06",
       "last_advanced": "2026-11-29",
-      "next_action": "Resume the Q38FN CPU host-depth gate after host preflight; retain the completed C22 dispatch-screen findings.",
-      "open": 136,
+      "next_action": "Retain the failed actual-C22 host-depth carry; measure tuned-C22 kernel headroom.",
+      "open": 135,
       "priority": 0.896,
       "priority_basis": {
         "basis": "T5 inference-ready best open item (I): AK-HR-2.2 \u2014 compare the next DS41/Q38FN campaign's keep yield, repeat-null and abstain rat",
@@ -1491,7 +1491,7 @@
             "INF-65",
             "INF-70#cpu-decode-roofline-program"
           ],
-          "dispatchable": 29,
+          "dispatchable": 28,
           "gates": [
             "INF-06#autokernel-rebuild-program",
             "INF-65",
@@ -1499,7 +1499,7 @@
           ],
           "line": 7752,
           "name": "autokernel-unified-surface-program",
-          "open": 29,
+          "open": 28,
           "readiness": "blocked"
         },
         {
@@ -1510,7 +1510,7 @@
           "gates": [
             "INF-06#autokernel-unified-surface-program"
           ],
-          "line": 11112,
+          "line": 11113,
           "name": "autokernel-concurrent-target-coordination",
           "open": 12,
           "readiness": "blocked"
@@ -1544,7 +1544,7 @@
             "RTG-09#x-mas-text-routing",
             "UFH-01#harness-selection-and-integration"
           ],
-          "line": 11359,
+          "line": 11360,
           "name": "autokernel-orchestrator-actor-backend",
           "open": 14,
           "readiness": "blocked"
@@ -1557,7 +1557,7 @@
           "gates": [
             "INF-06"
           ],
-          "line": 11979,
+          "line": 11980,
           "name": "autokernel-roofline-surface-loop",
           "open": 8,
           "readiness": "blocked"
@@ -1947,18 +1947,18 @@
       ]
     },
     {
-      "age_days": 1,
+      "age_days": 0,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 286,
-      "dispatchable": 27,
+      "closed": 288,
+      "dispatchable": 28,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "kernel-champion-and-promotion.md",
       "id": "INF-65",
-      "last_advanced": "2026-11-28",
-      "next_action": "Resolve the actual-C22 history-lookup carry and bind the remaining quality and matrix checks.",
-      "open": 27,
+      "last_advanced": "2026-11-29",
+      "next_action": "Qualify the MTP cold-state repair and measure tuned-C22 CPU/GPU kernel headroom.",
+      "open": 28,
       "priority": 0.9075,
       "priority_basis": {
         "basis": "T5 inference-ready best open item (I): CH-26b - re-measure the DS41-1017 noise floor on 49550eda5 before any DS41 judgement: `gat",
@@ -2078,12 +2078,12 @@
             "INF-06",
             "INF-50"
           ],
-          "dispatchable": 0,
+          "dispatchable": 1,
           "gates": null,
           "line": 3301,
           "name": "c22-signed-experimental-checks",
-          "open": 0,
-          "readiness": "no_open"
+          "open": 1,
+          "readiness": "blocked"
         }
       ]
     },
