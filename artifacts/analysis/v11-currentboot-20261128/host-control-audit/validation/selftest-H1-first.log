@@ -1,0 +1,2 @@
+SMOKE PASS rc=0: 27B up in 5.0 s, vram 40 GiB; 12.0 ms/tok, ttft 80 ms, tbo 100.0 us; triad 80 GB/s x6, reaped (/tmp/tmpmzqusj27/out/TERMINAL-smoke.json)
+selftest ok

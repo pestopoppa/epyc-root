@@ -1,0 +1,12 @@
+H1 SOURCE.sha256 8a0cb2b51fbfe7358305bc561f193798567b04c168caaa40648bd94486d7cfd8
+H1 spec.json     847749c0a1ad2593dd24630c3254f91662e222aad9bab073bb1302be82223ee8
+H1 launch.sh     fde1d56c3692113e78d2624305a5c923c51dd72ad659b2814d6dc89c74167802
+H2 SOURCE.sha256 47dee288678b64ca2ec738dd7425f1f6281280d808dc45435a6b0747d81a5db5
+H2 spec.json     cc1cf8f4f1bd8cb13b49ff436c421d2c2575a6730124e19f86685f78cbd5a869
+H2 launch.sh     87fa2426ef0b95dd6531997546eeaaf27ba53a6e13bf3be518cbb8a9cf2b2af9
+H2 positive-control and node-3 generated argv matched their exact CPU masks
+H3 SOURCE.sha256 c13b2d05c4bd1f0f087ec338d1a47c5e70ba5a9b8485b69e8cac1fecb01960e7
+H3 spec.json     cb8ca7e15ef7e7e79d19a4bfa60632e964e53ca81b125989b553e3ab2936dc6a
+H3 launch.sh     d15f88069964d95e090d9ed686b468e4103583ca81cb3fc725c87f4187a53cf1
+H3 retained ledger e369d9fc7d7946743289734ee43e3d62534bb815ceb0132c3c8da3e73c20f2d2
+H3 15 retained units, three completed rounds, one scheduled missing unit r4-D4-32k

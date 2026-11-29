@@ -1,0 +1,10 @@
+test_empty_task_directory_fails (__main__.TriadPlacementTest.test_empty_task_directory_fails) ... ok
+test_empty_thread_mask_fails (__main__.TriadPlacementTest.test_empty_thread_mask_fails) ... ok
+test_exact_thread_masks_pass (__main__.TriadPlacementTest.test_exact_thread_masks_pass) ... ok
+test_missing_captured_process_fails (__main__.TriadPlacementTest.test_missing_captured_process_fails) ... ok
+test_wider_thread_mask_fails (__main__.TriadPlacementTest.test_wider_thread_mask_fails) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK

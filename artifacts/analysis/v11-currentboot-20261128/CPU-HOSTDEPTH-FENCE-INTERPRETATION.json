@@ -1,0 +1,21 @@
+{
+  "schema": "epyc.cpu_deny_shim_interpretation.v1",
+  "engine_path": "/mnt/raid0/llm/tmp/compute-flags/bin/rowflow/filler_run15.sh",
+  "engine_sha256": "b1d8feafc1fe3ea374a555c02342e069991efa8a2b8b82a144303b92eea8c922",
+  "embedded_c_sha256": "c58f0dee6a215343235c5a586b7b15e3301f8ed0cd69de4361b42dd9a74080d6",
+  "shim_file_sha256": "f3ef94e9c9722705105901a5ed2603ccc412467afaa93acaf6c65fd9a3313c92",
+  "entrypoints": [
+    "open",
+    "open64",
+    "openat",
+    "openat64"
+  ],
+  "paths": [
+    "/dev/kfd",
+    "/dev/dri/renderD*",
+    "/dev/dri/card*"
+  ],
+  "errno": "EACCES",
+  "marker_needed_by_c_shim": false,
+  "observer_note": "Original fenced flag required FILLER_GPU_FENCE marker in reconstructed model environment. Preserve original readings. Actual preload mapping is tracked separately in native-fence.jsonl."
+}

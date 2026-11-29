@@ -1,0 +1,9 @@
+{
+  "schema": "epyc.hostdepth.source_lineage.v1",
+  "source_sha": "7816502dc438e7236bc77a0c09b790ebb0f7a140",
+  "parent_commit_as_reported_by_store": "98ff8a42a00ce816522fc913bbcfc414fe850d54",
+  "verified_parent_prefix": "98ff8a42a",
+  "lineage": "C21 plus host-depth fix; c22 in the historical store directory label is not source lineage.",
+  "current_gate_scope": "Same exact C21+fix store ON/OFF/OFF2; no experimental change.",
+  "fold_preparation": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/cpu-fast-fold-prep"
+}

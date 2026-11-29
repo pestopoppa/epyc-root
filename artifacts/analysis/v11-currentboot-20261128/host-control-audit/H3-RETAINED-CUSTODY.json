@@ -1,0 +1,826 @@
+{
+  "scope": "legacy C18 registered quiet-quarter continuation only",
+  "capture": {
+    "ledger_path": "/mnt/raid0/llm/tmp/rka-a3b-d-remeasure-q-20261123-r5/out/results.jsonl",
+    "ledger_sha256": "e369d9fc7d7946743289734ee43e3d62534bb815ceb0132c3c8da3e73c20f2d2",
+    "record_count": 15,
+    "unique_unit_count": 15,
+    "registered_unit_count": 16,
+    "missing_units": [
+      "r4-D4-32k"
+    ],
+    "all_records_have_one_matching_native_keeper_interval": true,
+    "all_native_intervals_after_current_kernel_boot": true
+  },
+  "current_boot": {
+    "btime_epoch": 1794129403,
+    "btime_utc": "2026-11-08T09:16:43+00:00",
+    "boot_id_sha256": "c878c1fcd0969c114c1e8f150fb474ba8fbab27c23ae4fa343fb2fe5f4f7ca39"
+  },
+  "source": {
+    "row_source_seal_sha256": "09e04e554cf088be03631fc1209e7b322ad5f2ba082a62ad9dd8d8b02f1dda0b",
+    "poller_sha256": "be65e84b7881e9e259e2f1a8271ac11ca6a0157d5d681112f5c8ae5bf7de68ce",
+    "current_launcher_sha256": "ad43964063a853168645776241800f976aa24c2ad240d42059c63376029d276a",
+    "historic_publisher_launcher_sha256": "ad43964063a853168645776241800f976aa24c2ad240d42059c63376029d276a",
+    "c18_commit": "74c18e2d811424402f6987c91961d9f4978e3bb1",
+    "c18_source_tree": "a75e4aa079df474ca0dc1bf793ed03025b628400",
+    "c18_build_identity_sha256": "ccc941623189e788b064c667d86a4938258cfd23c1cf9c126ab4a61368f707b3",
+    "c18_build_proof_sha256": "7b2a0f3034f4cb4607ca1c197295f89ef5472d0a5eea1ade18feb76a3b5f9596",
+    "c18_store_manifest_sha256": "4ecd03e2785eb3bd7c8eca8c9b7a59820918c6f585f5c88b51313fc0af12fb00",
+    "retained_corpus_sha256_by_attempt": {
+      "r2": "2dde1bb48e7926ee36d15f9f1133b2fc868270003675dda5cbf5a4fec95c177d",
+      "r3": "2dde1bb48e7926ee36d15f9f1133b2fc868270003675dda5cbf5a4fec95c177d",
+      "r4": "2dde1bb48e7926ee36d15f9f1133b2fc868270003675dda5cbf5a4fec95c177d",
+      "r5": "2dde1bb48e7926ee36d15f9f1133b2fc868270003675dda5cbf5a4fec95c177d"
+    },
+    "modern_model_template_receipt_sha256": "906517305ea69556e9e544155329b38fb21f2b2a305102afbdd75ed4e5b884f2",
+    "input_stat_to_hash_identity": [
+      {
+        "path": "/mnt/raid0/llm/models/Qwen3.6-35B-A3B-MTP-Q8_0.gguf",
+        "content_sha256_from_signed_pin": "c1283d8b80c3e38b2735ddbc9766d3b3126f44d6c484be419d4e101d09a76131",
+        "stat_identity_matches": true,
+        "mtime_ctime_precede_all_captures": true
+      },
+      {
+        "path": "/mnt/raid0/llm/models/chat-templates/sha256/1443ea9ab4bb0a2663b1002a5d4baad970e9f0b2f42ca4ec12b4683838284551.jinja",
+        "content_sha256_from_signed_pin": "1443ea9ab4bb0a2663b1002a5d4baad970e9f0b2f42ca4ec12b4683838284551",
+        "stat_identity_matches": true,
+        "mtime_ctime_precede_all_captures": true
+      }
+    ]
+  },
+  "legacy_limits": [
+    "No per-unit boot UUID",
+    "No start-bound byte hashes for mapped DSOs or corpus in the historical individual receipts",
+    "Archived CPU grants prove no GPU token for the job, not an exclusive GPU-quiet lock or host-wide KFD absence",
+    "Some earlier comparison units changed NUMA nodes within a round",
+    "The absent final unit has argv-only evidence from interrupted work"
+  ],
+  "units": [
+    {
+      "unit_id": "r1-D2-4k",
+      "completed_at": "2026-11-24T11:14:17Z",
+      "archived_status": "VALID",
+      "pin": "0-23",
+      "node": 0,
+      "server_reaped": true,
+      "response_count": 4,
+      "decoded_counts": [
+        256,
+        256,
+        256,
+        256
+      ],
+      "foreign_p95": 13.068,
+      "foreign_sample_count": 79,
+      "matched_native_grants": [
+        {
+          "start": "2026-11-24T11:12:31Z",
+          "region": "0-23",
+          "cpus": "0-23",
+          "threads": 24,
+          "gpu_token": 0,
+          "end": "2026-11-24T11:16:41Z",
+          "rc": 75,
+          "reason": "stopped"
+        }
+      ],
+      "argv_receipt": {
+        "arg_file": "/mnt/raid0/llm/tmp/rka-a3b-d-remeasure-q-20261123-r5/out/logs/r1-D2-4k.argv.json",
+        "arg_file_sha256": "4dec031414b5709c5282e3ca32153754c911bc1c9b7bbfb70bf610494fc5526a",
+        "server": true,
+        "cpu_taskset_matches": true,
+        "node_memory_bind_matches": true,
+        "context": "0-23",
+        "slots": "1",
+        "threads": "24",
+        "draft_max": "2",
+        "gpu_denial_shim_recorded": true,
+        "loaded_store_dsos": [
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libggml-base.so.0.16.0",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libggml-cpu.so.0.16.0",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libggml.so.0.16.0",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libllama-common.so.0.0.10682",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libllama-server-impl.so",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libllama.so.0.0.10682"
+        ],
+        "store_dso_witness": true
+      },
+      "elapsed_request_seconds": 97.71
+    },
+    {
+      "unit_id": "r1-D2-32k",
+      "completed_at": "2026-11-24T21:48:58Z",
+      "archived_status": "VALID",
+      "pin": "24-47",
+      "node": 1,
+      "server_reaped": true,
+      "response_count": 4,
+      "decoded_counts": [
+        256,
+        256,
+        256,
+        256
+      ],
+      "foreign_p95": 4.114,
+      "foreign_sample_count": 141,
+      "matched_native_grants": [
+        {
+          "start": "2026-11-24T21:22:06Z",
+          "region": "24-47",
+          "cpus": "24-47",
+          "threads": 24,
+          "gpu_token": 0,
+          "end": "2026-11-24T21:50:47Z",
+          "rc": 75,
+          "reason": "partial-native-stopped"
+        }
+      ],
+      "argv_receipt": {
+        "arg_file": "/mnt/raid0/llm/tmp/rka-a3b-d-remeasure-q-20261123-r5/out/logs/r1-D2-32k.argv.json",
+        "arg_file_sha256": "02a6a09ee325a25f46d7209af349a86e7029cd0b6044ec110ee6b934fce204ea",
+        "server": true,
+        "cpu_taskset_matches": true,
+        "node_memory_bind_matches": true,
+        "context": "24-47",
+        "slots": "1",
+        "threads": "24",
+        "draft_max": "2",
+        "gpu_denial_shim_recorded": true,
+        "loaded_store_dsos": [
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libggml-base.so.0.16.0",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libggml-cpu.so.0.16.0",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libggml.so.0.16.0",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libllama-common.so.0.0.10682",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libllama-server-impl.so",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libllama.so.0.0.10682"
+        ],
+        "store_dso_witness": true
+      },
+      "elapsed_request_seconds": 1598.23
+    },
+    {
+      "unit_id": "r1-D4-4k",
+      "completed_at": "2026-11-24T21:50:44Z",
+      "archived_status": "VALID",
+      "pin": "24-47",
+      "node": 1,
+      "server_reaped": true,
+      "response_count": 4,
+      "decoded_counts": [
+        256,
+        256,
+        256,
+        256
+      ],
+      "foreign_p95": 2.854,
+      "foreign_sample_count": 83,
+      "matched_native_grants": [
+        {
+          "start": "2026-11-24T21:22:06Z",
+          "region": "24-47",
+          "cpus": "24-47",
+          "threads": 24,
+          "gpu_token": 0,
+          "end": "2026-11-24T21:50:47Z",
+          "rc": 75,
+          "reason": "partial-native-stopped"
+        }
+      ],
+      "argv_receipt": {
+        "arg_file": "/mnt/raid0/llm/tmp/rka-a3b-d-remeasure-q-20261123-r5/out/logs/r1-D4-4k.argv.json",
+        "arg_file_sha256": "9711c87c2dbd73e4df8aaf9c6c72df0411154e9654be4aa2a523a8969bfb65fc",
+        "server": true,
+        "cpu_taskset_matches": true,
+        "node_memory_bind_matches": true,
+        "context": "24-47",
+        "slots": "1",
+        "threads": "24",
+        "draft_max": "4",
+        "gpu_denial_shim_recorded": true,
+        "loaded_store_dsos": [
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libggml-base.so.0.16.0",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libggml-cpu.so.0.16.0",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libggml.so.0.16.0",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libllama-common.so.0.0.10682",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libllama-server-impl.so",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libllama.so.0.0.10682"
+        ],
+        "store_dso_witness": true
+      },
+      "elapsed_request_seconds": 97.72
+    },
+    {
+      "unit_id": "r1-D4-32k",
+      "completed_at": "2026-11-25T06:37:33Z",
+      "archived_status": "VALID",
+      "pin": "0-23",
+      "node": 0,
+      "server_reaped": true,
+      "response_count": 4,
+      "decoded_counts": [
+        256,
+        256,
+        256,
+        256
+      ],
+      "foreign_p95": 7.224,
+      "foreign_sample_count": 160,
+      "matched_native_grants": [
+        {
+          "start": "2026-11-25T06:08:54Z",
+          "region": "0-23",
+          "cpus": "0-23",
+          "threads": 24,
+          "gpu_token": 0,
+          "end": "2026-11-25T06:39:30Z",
+          "rc": 75,
+          "reason": "partial-native-stopped"
+        }
+      ],
+      "argv_receipt": {
+        "arg_file": "/mnt/raid0/llm/tmp/rka-a3b-d-remeasure-q-20261123-r5/out/logs/r1-D4-32k.argv.json",
+        "arg_file_sha256": "75808ae940f47459807c80df4456d75078615f243abf7f49a2abe72becacae7e",
+        "server": true,
+        "cpu_taskset_matches": true,
+        "node_memory_bind_matches": true,
+        "context": "0-23",
+        "slots": "1",
+        "threads": "24",
+        "draft_max": "4",
+        "gpu_denial_shim_recorded": true,
+        "loaded_store_dsos": [
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libggml-base.so.0.16.0",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libggml-cpu.so.0.16.0",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libggml.so.0.16.0",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libllama-common.so.0.0.10682",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libllama-server-impl.so",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libllama.so.0.0.10682"
+        ],
+        "store_dso_witness": true
+      },
+      "elapsed_request_seconds": 1703.87
+    },
+    {
+      "unit_id": "r2-D4-4k",
+      "completed_at": "2026-11-25T06:39:25Z",
+      "archived_status": "VALID",
+      "pin": "0-23",
+      "node": 0,
+      "server_reaped": true,
+      "response_count": 4,
+      "decoded_counts": [
+        256,
+        256,
+        256,
+        256
+      ],
+      "foreign_p95": 7.029,
+      "foreign_sample_count": 90,
+      "matched_native_grants": [
+        {
+          "start": "2026-11-25T06:08:54Z",
+          "region": "0-23",
+          "cpus": "0-23",
+          "threads": 24,
+          "gpu_token": 0,
+          "end": "2026-11-25T06:39:30Z",
+          "rc": 75,
+          "reason": "partial-native-stopped"
+        }
+      ],
+      "argv_receipt": {
+        "arg_file": "/mnt/raid0/llm/tmp/rka-a3b-d-remeasure-q-20261123-r5/out/logs/r2-D4-4k.argv.json",
+        "arg_file_sha256": "75808ae940f47459807c80df4456d75078615f243abf7f49a2abe72becacae7e",
+        "server": true,
+        "cpu_taskset_matches": true,
+        "node_memory_bind_matches": true,
+        "context": "0-23",
+        "slots": "1",
+        "threads": "24",
+        "draft_max": "4",
+        "gpu_denial_shim_recorded": true,
+        "loaded_store_dsos": [
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libggml-base.so.0.16.0",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libggml-cpu.so.0.16.0",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libggml.so.0.16.0",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libllama-common.so.0.0.10682",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libllama-server-impl.so",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libllama.so.0.0.10682"
+        ],
+        "store_dso_witness": true
+      },
+      "elapsed_request_seconds": 103.74
+    },
+    {
+      "unit_id": "r2-D4-32k",
+      "completed_at": "2026-11-25T07:09:44Z",
+      "archived_status": "VALID",
+      "pin": "48-71",
+      "node": 2,
+      "server_reaped": true,
+      "response_count": 4,
+      "decoded_counts": [
+        256,
+        256,
+        256,
+        256
+      ],
+      "foreign_p95": 19.496,
+      "foreign_sample_count": 161,
+      "matched_native_grants": [
+        {
+          "start": "2026-11-25T06:40:24Z",
+          "region": "48-71",
+          "cpus": "48-71",
+          "threads": 24,
+          "gpu_token": 0,
+          "end": "2026-11-25T07:11:34Z",
+          "rc": 75,
+          "reason": "partial-native-stopped"
+        }
+      ],
+      "argv_receipt": {
+        "arg_file": "/mnt/raid0/llm/tmp/rka-a3b-d-remeasure-q-20261123-r5/out/logs/r2-D4-32k.argv.json",
+        "arg_file_sha256": "56a0cda320a6bae8a5991fe45bbb1b927aef2433df2bece7399f4cc75934d5c6",
+        "server": true,
+        "cpu_taskset_matches": true,
+        "node_memory_bind_matches": true,
+        "context": "48-71",
+        "slots": "1",
+        "threads": "24",
+        "draft_max": "4",
+        "gpu_denial_shim_recorded": true,
+        "loaded_store_dsos": [
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libggml-base.so.0.16.0",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libggml-cpu.so.0.16.0",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libggml.so.0.16.0",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libllama-common.so.0.0.10682",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libllama-server-impl.so",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libllama.so.0.0.10682"
+        ],
+        "store_dso_witness": true
+      },
+      "elapsed_request_seconds": 1744.29
+    },
+    {
+      "unit_id": "r2-D2-4k",
+      "completed_at": "2026-11-25T07:11:30Z",
+      "archived_status": "VALID",
+      "pin": "48-71",
+      "node": 2,
+      "server_reaped": true,
+      "response_count": 4,
+      "decoded_counts": [
+        256,
+        256,
+        256,
+        256
+      ],
+      "foreign_p95": 3.067,
+      "foreign_sample_count": 78,
+      "matched_native_grants": [
+        {
+          "start": "2026-11-25T06:40:24Z",
+          "region": "48-71",
+          "cpus": "48-71",
+          "threads": 24,
+          "gpu_token": 0,
+          "end": "2026-11-25T07:11:34Z",
+          "rc": 75,
+          "reason": "partial-native-stopped"
+        }
+      ],
+      "argv_receipt": {
+        "arg_file": "/mnt/raid0/llm/tmp/rka-a3b-d-remeasure-q-20261123-r5/out/logs/r2-D2-4k.argv.json",
+        "arg_file_sha256": "0a17205c253b8d0bbd8e75e50717af3841fc9ca7c8b9943fae660485704c8b32",
+        "server": true,
+        "cpu_taskset_matches": true,
+        "node_memory_bind_matches": true,
+        "context": "48-71",
+        "slots": "1",
+        "threads": "24",
+        "draft_max": "2",
+        "gpu_denial_shim_recorded": true,
+        "loaded_store_dsos": [
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libggml-base.so.0.16.0",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libggml-cpu.so.0.16.0",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libggml.so.0.16.0",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libllama-common.so.0.0.10682",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libllama-server-impl.so",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libllama.so.0.0.10682"
+        ],
+        "store_dso_witness": true
+      },
+      "elapsed_request_seconds": 97.1
+    },
+    {
+      "unit_id": "r2-D2-32k",
+      "completed_at": "2026-11-25T07:41:21Z",
+      "archived_status": "VALID",
+      "pin": "24-47",
+      "node": 1,
+      "server_reaped": true,
+      "response_count": 4,
+      "decoded_counts": [
+        256,
+        256,
+        256,
+        256
+      ],
+      "foreign_p95": 4.137,
+      "foreign_sample_count": 154,
+      "matched_native_grants": [
+        {
+          "start": "2026-11-25T07:12:29Z",
+          "region": "24-47",
+          "cpus": "24-47",
+          "threads": 24,
+          "gpu_token": 0,
+          "end": "2026-11-25T07:43:13Z",
+          "rc": 75,
+          "reason": "partial-native-stopped"
+        }
+      ],
+      "argv_receipt": {
+        "arg_file": "/mnt/raid0/llm/tmp/rka-a3b-d-remeasure-q-20261123-r5/out/logs/r2-D2-32k.argv.json",
+        "arg_file_sha256": "02a6a09ee325a25f46d7209af349a86e7029cd0b6044ec110ee6b934fce204ea",
+        "server": true,
+        "cpu_taskset_matches": true,
+        "node_memory_bind_matches": true,
+        "context": "24-47",
+        "slots": "1",
+        "threads": "24",
+        "draft_max": "2",
+        "gpu_denial_shim_recorded": true,
+        "loaded_store_dsos": [
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libggml-base.so.0.16.0",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libggml-cpu.so.0.16.0",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libggml.so.0.16.0",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libllama-common.so.0.0.10682",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libllama-server-impl.so",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libllama.so.0.0.10682"
+        ],
+        "store_dso_witness": true
+      },
+      "elapsed_request_seconds": 1716.86
+    },
+    {
+      "unit_id": "r3-D4-4k",
+      "completed_at": "2026-11-25T07:43:09Z",
+      "archived_status": "VALID",
+      "pin": "24-47",
+      "node": 1,
+      "server_reaped": true,
+      "response_count": 4,
+      "decoded_counts": [
+        256,
+        256,
+        256,
+        256
+      ],
+      "foreign_p95": 2.787,
+      "foreign_sample_count": 84,
+      "matched_native_grants": [
+        {
+          "start": "2026-11-25T07:12:29Z",
+          "region": "24-47",
+          "cpus": "24-47",
+          "threads": 24,
+          "gpu_token": 0,
+          "end": "2026-11-25T07:43:13Z",
+          "rc": 75,
+          "reason": "partial-native-stopped"
+        }
+      ],
+      "argv_receipt": {
+        "arg_file": "/mnt/raid0/llm/tmp/rka-a3b-d-remeasure-q-20261123-r5/out/logs/r3-D4-4k.argv.json",
+        "arg_file_sha256": "9711c87c2dbd73e4df8aaf9c6c72df0411154e9654be4aa2a523a8969bfb65fc",
+        "server": true,
+        "cpu_taskset_matches": true,
+        "node_memory_bind_matches": true,
+        "context": "24-47",
+        "slots": "1",
+        "threads": "24",
+        "draft_max": "4",
+        "gpu_denial_shim_recorded": true,
+        "loaded_store_dsos": [
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libggml-base.so.0.16.0",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libggml-cpu.so.0.16.0",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libggml.so.0.16.0",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libllama-common.so.0.0.10682",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libllama-server-impl.so",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libllama.so.0.0.10682"
+        ],
+        "store_dso_witness": true
+      },
+      "elapsed_request_seconds": 99.71
+    },
+    {
+      "unit_id": "r3-D4-32k",
+      "completed_at": "2026-11-25T08:15:17Z",
+      "archived_status": "VALID",
+      "pin": "0-23",
+      "node": 0,
+      "server_reaped": true,
+      "response_count": 4,
+      "decoded_counts": [
+        256,
+        256,
+        256,
+        256
+      ],
+      "foreign_p95": 21.734,
+      "foreign_sample_count": 162,
+      "matched_native_grants": [
+        {
+          "start": "2026-11-25T07:44:05Z",
+          "region": "0-23",
+          "cpus": "0-23",
+          "threads": 24,
+          "gpu_token": 0,
+          "end": "2026-11-25T08:17:04Z",
+          "rc": 75,
+          "reason": "partial-native-stopped"
+        }
+      ],
+      "argv_receipt": {
+        "arg_file": "/mnt/raid0/llm/tmp/rka-a3b-d-remeasure-q-20261123-r5/out/logs/r3-D4-32k.argv.json",
+        "arg_file_sha256": "75808ae940f47459807c80df4456d75078615f243abf7f49a2abe72becacae7e",
+        "server": true,
+        "cpu_taskset_matches": true,
+        "node_memory_bind_matches": true,
+        "context": "0-23",
+        "slots": "1",
+        "threads": "24",
+        "draft_max": "4",
+        "gpu_denial_shim_recorded": true,
+        "loaded_store_dsos": [
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libggml-base.so.0.16.0",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libggml-cpu.so.0.16.0",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libggml.so.0.16.0",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libllama-common.so.0.0.10682",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libllama-server-impl.so",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libllama.so.0.0.10682"
+        ],
+        "store_dso_witness": true
+      },
+      "elapsed_request_seconds": 1856.3
+    },
+    {
+      "unit_id": "r3-D2-4k",
+      "completed_at": "2026-11-25T08:17:01Z",
+      "archived_status": "VALID",
+      "pin": "0-23",
+      "node": 0,
+      "server_reaped": true,
+      "response_count": 4,
+      "decoded_counts": [
+        256,
+        256,
+        256,
+        256
+      ],
+      "foreign_p95": 2.662,
+      "foreign_sample_count": 78,
+      "matched_native_grants": [
+        {
+          "start": "2026-11-25T07:44:05Z",
+          "region": "0-23",
+          "cpus": "0-23",
+          "threads": 24,
+          "gpu_token": 0,
+          "end": "2026-11-25T08:17:04Z",
+          "rc": 75,
+          "reason": "partial-native-stopped"
+        }
+      ],
+      "argv_receipt": {
+        "arg_file": "/mnt/raid0/llm/tmp/rka-a3b-d-remeasure-q-20261123-r5/out/logs/r3-D2-4k.argv.json",
+        "arg_file_sha256": "4dec031414b5709c5282e3ca32153754c911bc1c9b7bbfb70bf610494fc5526a",
+        "server": true,
+        "cpu_taskset_matches": true,
+        "node_memory_bind_matches": true,
+        "context": "0-23",
+        "slots": "1",
+        "threads": "24",
+        "draft_max": "2",
+        "gpu_denial_shim_recorded": true,
+        "loaded_store_dsos": [
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libggml-base.so.0.16.0",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libggml-cpu.so.0.16.0",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libggml.so.0.16.0",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libllama-common.so.0.0.10682",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libllama-server-impl.so",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libllama.so.0.0.10682"
+        ],
+        "store_dso_witness": true
+      },
+      "elapsed_request_seconds": 95.73
+    },
+    {
+      "unit_id": "r3-D2-32k",
+      "completed_at": "2026-11-25T08:54:26Z",
+      "archived_status": "VALID",
+      "pin": "0-23",
+      "node": 0,
+      "server_reaped": true,
+      "response_count": 4,
+      "decoded_counts": [
+        256,
+        256,
+        256,
+        256
+      ],
+      "foreign_p95": 2.884,
+      "foreign_sample_count": 153,
+      "matched_native_grants": [
+        {
+          "start": "2026-11-25T08:25:54Z",
+          "region": "0-23",
+          "cpus": "0-23",
+          "threads": 24,
+          "gpu_token": 0,
+          "end": "2026-11-25T08:56:14Z",
+          "rc": 75,
+          "reason": "partial-native-stopped"
+        }
+      ],
+      "argv_receipt": {
+        "arg_file": "/mnt/raid0/llm/tmp/rka-a3b-d-remeasure-q-20261123-r5/out/logs/r3-D2-32k.argv.json",
+        "arg_file_sha256": "4dec031414b5709c5282e3ca32153754c911bc1c9b7bbfb70bf610494fc5526a",
+        "server": true,
+        "cpu_taskset_matches": true,
+        "node_memory_bind_matches": true,
+        "context": "0-23",
+        "slots": "1",
+        "threads": "24",
+        "draft_max": "2",
+        "gpu_denial_shim_recorded": true,
+        "loaded_store_dsos": [
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libggml-base.so.0.16.0",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libggml-cpu.so.0.16.0",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libggml.so.0.16.0",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libllama-common.so.0.0.10682",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libllama-server-impl.so",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libllama.so.0.0.10682"
+        ],
+        "store_dso_witness": true
+      },
+      "elapsed_request_seconds": 1697.29
+    },
+    {
+      "unit_id": "r4-D2-4k",
+      "completed_at": "2026-11-25T08:56:11Z",
+      "archived_status": "VALID",
+      "pin": "0-23",
+      "node": 0,
+      "server_reaped": true,
+      "response_count": 4,
+      "decoded_counts": [
+        256,
+        256,
+        256,
+        256
+      ],
+      "foreign_p95": 2.578,
+      "foreign_sample_count": 78,
+      "matched_native_grants": [
+        {
+          "start": "2026-11-25T08:25:54Z",
+          "region": "0-23",
+          "cpus": "0-23",
+          "threads": 24,
+          "gpu_token": 0,
+          "end": "2026-11-25T08:56:14Z",
+          "rc": 75,
+          "reason": "partial-native-stopped"
+        }
+      ],
+      "argv_receipt": {
+        "arg_file": "/mnt/raid0/llm/tmp/rka-a3b-d-remeasure-q-20261123-r5/out/logs/r4-D2-4k.argv.json",
+        "arg_file_sha256": "4dec031414b5709c5282e3ca32153754c911bc1c9b7bbfb70bf610494fc5526a",
+        "server": true,
+        "cpu_taskset_matches": true,
+        "node_memory_bind_matches": true,
+        "context": "0-23",
+        "slots": "1",
+        "threads": "24",
+        "draft_max": "2",
+        "gpu_denial_shim_recorded": true,
+        "loaded_store_dsos": [
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libggml-base.so.0.16.0",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libggml-cpu.so.0.16.0",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libggml.so.0.16.0",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libllama-common.so.0.0.10682",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libllama-server-impl.so",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libllama.so.0.0.10682"
+        ],
+        "store_dso_witness": true
+      },
+      "elapsed_request_seconds": 97.0
+    },
+    {
+      "unit_id": "r4-D2-32k",
+      "completed_at": "2026-11-25T19:17:06Z",
+      "archived_status": "VALID",
+      "pin": "0-23",
+      "node": 0,
+      "server_reaped": true,
+      "response_count": 4,
+      "decoded_counts": [
+        256,
+        256,
+        256,
+        256
+      ],
+      "foreign_p95": 3.692,
+      "foreign_sample_count": 154,
+      "matched_native_grants": [
+        {
+          "start": "2026-11-25T18:48:11Z",
+          "region": "0-23",
+          "cpus": "0-23",
+          "threads": 24,
+          "gpu_token": 0,
+          "end": "2026-11-25T19:18:57Z",
+          "rc": 75,
+          "reason": "partial-native-stopped"
+        }
+      ],
+      "argv_receipt": {
+        "arg_file": "/mnt/raid0/llm/tmp/rka-a3b-d-remeasure-q-20261123-r5/out/logs/r4-D2-32k.argv.json",
+        "arg_file_sha256": "4dec031414b5709c5282e3ca32153754c911bc1c9b7bbfb70bf610494fc5526a",
+        "server": true,
+        "cpu_taskset_matches": true,
+        "node_memory_bind_matches": true,
+        "context": "0-23",
+        "slots": "1",
+        "threads": "24",
+        "draft_max": "2",
+        "gpu_denial_shim_recorded": true,
+        "loaded_store_dsos": [
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libggml-base.so.0.16.0",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libggml-cpu.so.0.16.0",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libggml.so.0.16.0",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libllama-common.so.0.0.10682",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libllama-server-impl.so",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libllama.so.0.0.10682"
+        ],
+        "store_dso_witness": true
+      },
+      "elapsed_request_seconds": 1719.79
+    },
+    {
+      "unit_id": "r4-D4-4k",
+      "completed_at": "2026-11-25T19:18:53Z",
+      "archived_status": "VALID",
+      "pin": "0-23",
+      "node": 0,
+      "server_reaped": true,
+      "response_count": 4,
+      "decoded_counts": [
+        256,
+        256,
+        256,
+        256
+      ],
+      "foreign_p95": 3.004,
+      "foreign_sample_count": 83,
+      "matched_native_grants": [
+        {
+          "start": "2026-11-25T18:48:11Z",
+          "region": "0-23",
+          "cpus": "0-23",
+          "threads": 24,
+          "gpu_token": 0,
+          "end": "2026-11-25T19:18:57Z",
+          "rc": 75,
+          "reason": "partial-native-stopped"
+        }
+      ],
+      "argv_receipt": {
+        "arg_file": "/mnt/raid0/llm/tmp/rka-a3b-d-remeasure-q-20261123-r5/out/logs/r4-D4-4k.argv.json",
+        "arg_file_sha256": "75808ae940f47459807c80df4456d75078615f243abf7f49a2abe72becacae7e",
+        "server": true,
+        "cpu_taskset_matches": true,
+        "node_memory_bind_matches": true,
+        "context": "0-23",
+        "slots": "1",
+        "threads": "24",
+        "draft_max": "4",
+        "gpu_denial_shim_recorded": true,
+        "loaded_store_dsos": [
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libggml-base.so.0.16.0",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libggml-cpu.so.0.16.0",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libggml.so.0.16.0",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libllama-common.so.0.0.10682",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libllama-server-impl.so",
+          "/mnt/raid0/llm/kernels/builds/cpu-20261122-74c18e2d8-c18/bin/libllama.so.0.0.10682"
+        ],
+        "store_dso_witness": true
+      },
+      "elapsed_request_seconds": 98.85
+    }
+  ]
+}

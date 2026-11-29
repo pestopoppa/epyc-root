@@ -1,0 +1,7 @@
+{
+  "schema": "epyc.hostdepth.knob_witness_scope.v1",
+  "source": "sealed job.py:379\u2013396 witness_from_environ/witness_of",
+  "native_witness": "Exact LLAMA_KV_PREV_FAST=1 in captured server environment plus NUL-terminated knob string in the pinned libllama image.",
+  "interpretation": "enabled_line and engaged_max are harness-derived fields. The source deliberately has no activation line. They supply configured flag and compiled content provenance; no execution count, attributed time, or branch coverage is recovered from those fields.",
+  "handling": "Original witness fields and decision rules are preserved. Any future selected-image validation documents its own witness authority."
+}

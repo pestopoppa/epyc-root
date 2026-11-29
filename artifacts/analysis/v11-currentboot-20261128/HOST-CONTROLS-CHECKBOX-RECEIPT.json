@@ -1,0 +1,41 @@
+{
+  "record": {
+    "slug": "v11-host-controls-readiness-20261129",
+    "state": "progress",
+    "box": "V11-HOST-CONTROLS-READINESS",
+    "task_text": "Correct H1/H2 placement and preserve H3 continuation custody",
+    "ticks": [
+      "V11-HOST-CONTROLS-READINESS \u2014 correct H1/H2 placement and preserve H3 continuation custody"
+    ],
+    "progress_md": "progress/2026-11/2026-11-29-codex-ni-main.md",
+    "paths": [
+      "handoffs/active/autokernel-akx-program.md",
+      "artifacts/analysis/v11-currentboot-20261128/host-control-audit/README.md",
+      "artifacts/analysis/v11-currentboot-20261128/host-control-audit/validation/review-corrected.json"
+    ],
+    "belief": "no-belief: source and model-free readiness; no native comparison",
+    "verdict": "PASS preparation: five fixtures, mocked selftests, seals; H3 legacy ledger retained; no publication/native results",
+    "message": "Record prepared host-control corrections",
+    "evidence": {
+      "verdict": "PASS",
+      "artifact_class": "software-control",
+      "commands": [
+        {
+          "cmd": "five affinity fixtures and generated mocked selftests",
+          "rc": 0
+        },
+        {
+          "cmd": "source seal, Bash syntax and retained-legacy reducer validation",
+          "rc": 0
+        }
+      ]
+    }
+  },
+  "done_when_checks": [
+    {
+      "box": "handoffs/active/autokernel-akx-program.md:1260",
+      "result": "unchecked",
+      "reason": "free-text done-when (reviewer judges it)"
+    }
+  ]
+}
