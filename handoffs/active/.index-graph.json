@@ -714,7 +714,7 @@
       "weight": 6
     }
   ],
-  "generated_at": "2026-11-29T03:29:25Z",
+  "generated_at": "2026-11-29T03:50:15Z",
   "nodes": [
     {
       "age_days": 3,
@@ -1950,15 +1950,15 @@
       "age_days": 0,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 290,
-      "dispatchable": 28,
+      "closed": 292,
+      "dispatchable": 29,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "kernel-champion-and-promotion.md",
       "id": "INF-65",
       "last_advanced": "2026-11-29",
       "next_action": "Qualify RF7 on exact C22 and run the staged Q38FN joint-quality gate.",
-      "open": 28,
+      "open": 29,
       "priority": 0.9075,
       "priority_basis": {
         "basis": "T5 inference-ready best open item (I): CH-26b - re-measure the DS41-1017 noise floor on 49550eda5 before any DS41 judgement: `gat",
@@ -2078,11 +2078,11 @@
             "INF-06",
             "INF-50"
           ],
-          "dispatchable": 1,
+          "dispatchable": 2,
           "gates": null,
           "line": 3301,
           "name": "c22-signed-experimental-checks",
-          "open": 1,
+          "open": 2,
           "readiness": "blocked"
         }
       ]
