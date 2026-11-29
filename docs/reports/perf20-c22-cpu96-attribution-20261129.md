@@ -35,3 +35,11 @@ Requests, token arrays and output text remain private. Public summaries retain c
 Next: kernel owner prioritizes the N512 same-image served comparison; CPU structure and observer work remain offline.
 
 [Source-bound receipts and count-only inventory](../../artifacts/analysis/v11-currentboot-20261128/perf20-screen/cpu96-nodeprof-native/bounded-native/README.md).
+
+## Committed-key reuse source hypothesis
+
+Source review identifies a CPU-only completion boundary when the scheduler is verified to use exactly the stock CPU backend, with no evaluation callbacks or mixed/accelerator backend. Device-none alone is insufficient. The CPU graph returns after its final worker barrier, but graph scratch can be recycled inside execution. A future cache must therefore own persistent completed outputs and tickets; an output pointer inspected afterward is insufficient.
+
+Decode publication can occur only after successful final target trim and exact retained-token/position/owner/generation checks. Chunked prompt publication has a separate source boundary after successful post_decode, before the next batch view, with prompt provenance captured before enqueue and exact completed physical tickets. Tentative prompt counts, DONE_PROMPT and pre-decode checkpoint saves do not prove completion. Failed/retried/partial views, restores, release, SWA overwrite/purge and ambiguous lifecycle paths invalidate pending state or fall back. These findings support a bounded correctness oracle, not a live cache or timing projection. The first model-free selected5b1 oracle has now passed 174 valid events and 18 intentionally broken selectors, using 1/2/4 workers and six logical blocks (configured k5/effective8). Byte comparison caught all broken selectors; top-k alone caught none. This does not prove live cache lifecycle or real k2048/CPU96 behavior. [Oracle result](../../artifacts/analysis/v11-currentboot-20261128/CPU-QSA-KEY-ORACLE-SUMMARY.json).
+
+Next: kernel owner validates the default-OFF live lifecycle/output-ticket implementation with traveling actual graph tests before any serving performance comparison.

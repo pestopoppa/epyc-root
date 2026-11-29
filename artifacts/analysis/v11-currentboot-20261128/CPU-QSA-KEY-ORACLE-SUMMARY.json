@@ -1,0 +1,132 @@
+{
+  "status": "PASS_BOUNDED_MODEL_FREE",
+  "attempt_ordinal": 1,
+  "source": "5b1b1b733334e7ec703672b38d0ee085cd6f21b0",
+  "source_tree": "678fed8be18f36612512516cd2194dd20626e4a2",
+  "source_edits_after_approval": [],
+  "approved_packet_pins": {
+    "oracle.cpp": "47010585da9d31c8e78f878b215c492b1fc545f4dfde8f84bcb68a22b4fba3ff",
+    "prepare.py": "f6b34798c88dd00475d13094cde92c4b8e35cada25f29a91587d30dafc3ae5b3",
+    "run.sh": "70ec2a544e70f2d705963efde5112974bae1f79d422c20f48ede3c39fc6dac1b",
+    "REVIEW.md": "02d638d45874fa32cdad6aa8911e365b5ef8a3d4be4d1a16563554a47962e8a5",
+    "PREDECESSOR.sha256": "fde65f14311ad020630eabc6710d1f2a69d11aa47f3ee8d0bd2236e8fde65db5"
+  },
+  "execution": {
+    "cpus": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "nice": 19,
+    "receipt": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/offline-command-custody/qsa-key-oracle-r2-attempt1-20261129T1035Z.json",
+    "started_utc": "2026-11-29T10:35:35.598735+00:00",
+    "wrapper_pid": 3118060,
+    "primary_pid": 3118127,
+    "primary_rc": 0,
+    "child_exits": [
+      {
+        "pid": 3118127,
+        "primary": true,
+        "exit_status": 0,
+        "signal": null
+      }
+    ],
+    "all_descendants_retired": true,
+    "ended_utc": "2026-11-29T10:35:36.838449+00:00",
+    "elapsed_monotonic_ns": 1239708025,
+    "captured_pids_absent_after_retirement": [
+      3118060,
+      3118127
+    ]
+  },
+  "fixture": {
+    "GGML_CPU_TOPK_SELECT": "1",
+    "GGML_IQK": "1",
+    "effective_top_k": 8,
+    "indexer_dim": 128,
+    "indexer_heads": 4,
+    "indexer_top_k": 5,
+    "logical_blocks": 6,
+    "physical_cells": 24,
+    "queries_per_eval": 1,
+    "ratio": 4,
+    "scope": "bounded key-byte equivalence with ordered top-k sanity",
+    "stock_top_k_mode_reported": 1,
+    "streams": 1,
+    "workers": [
+      1,
+      2,
+      4
+    ]
+  },
+  "positive_events": 174,
+  "positive_events_per_worker_and_bias": [
+    {
+      "workers": 1,
+      "block_bias": 0,
+      "events": 29
+    },
+    {
+      "workers": 1,
+      "block_bias": 1,
+      "events": 29
+    },
+    {
+      "workers": 2,
+      "block_bias": 0,
+      "events": 29
+    },
+    {
+      "workers": 2,
+      "block_bias": 1,
+      "events": 29
+    },
+    {
+      "workers": 4,
+      "block_bias": 0,
+      "events": 29
+    },
+    {
+      "workers": 4,
+      "block_bias": 1,
+      "events": 29
+    }
+  ],
+  "positive_counts": {
+    "full": 1044,
+    "miss": 750,
+    "hit": 294,
+    "omitted_block_chains": 294,
+    "eligible": 450,
+    "eligible_rebuilt": 156,
+    "ineligible_rebuilt": 594
+  },
+  "tied_top_k_positive_events": 6,
+  "no_key_graph_events": 12,
+  "negative_events": 18,
+  "negative_fault_detection_by_key_byte_mismatch": {
+    "pending_generation": 6,
+    "ordered_rows": 6,
+    "config": 6
+  },
+  "negative_events_with_top_k_mismatch": 0,
+  "compiler_warning_lines": [
+    "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/qsa-committed-key-oracle-20261129-r2/oracle.cpp:466:60: warning: missing initializer for member '{anonymous}::Scenario::life' [-Wmissing-field-initializers]",
+    "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/qsa-committed-key-oracle-20261129-r2/oracle.cpp:466:60: warning: missing initializer for member '{anonymous}::Scenario::writes' [-Wmissing-field-initializers]",
+    "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/qsa-committed-key-oracle-20261129-r2/oracle.cpp:535:64: warning: missing initializer for member '{anonymous}::Scenario::life' [-Wmissing-field-initializers]",
+    "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/qsa-committed-key-oracle-20261129-r2/oracle.cpp:535:64: warning: missing initializer for member '{anonymous}::Scenario::writes' [-Wmissing-field-initializers]"
+  ],
+  "artifact_sha256": {
+    "SHA256SUMS": "3e56b549d289472f9b6a7800018e66bc6b7911636748eefaa77208e071f4240e",
+    "SOURCE-BINDING.json": "39ca761a0c62a0270fccff7cffebd1ba5fb678ee80dce4833629362a34b94567",
+    "FIXTURE-CONFIG.json": "54f2859738c284711ff3c2b3a6e4e68937dc80c510322c73b7170fb964e35f5b",
+    "compile.log": "9bd8027514a180308a58e45674698e110c5344104ffd87d0509a869b8a7d5573",
+    "oracle.log": "7e0663a58e9640d1be4d9364f46c4032e181d33a848f02962dc300078174a591",
+    "ldd.txt": "c8d177a098723262d4ae99b310fac5646e179d0bea1ab7ae8467265a8de01cb5"
+  },
+  "scope_limits": [
+    "synthetic operator/lifecycle fixture",
+    "no 96-worker, live serving, full 2048 top-k geometry, or performance claim"
+  ]
+}

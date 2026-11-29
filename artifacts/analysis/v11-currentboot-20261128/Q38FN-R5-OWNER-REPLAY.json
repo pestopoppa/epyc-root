@@ -1,0 +1,70 @@
+{
+  "schema": "epyc.owner.fixed_quality_replay.v1",
+  "utc": "2026-11-29T10:42:32.820185+00:00",
+  "verdict": "REPLAY_MATCH",
+  "units": 790,
+  "unique_items_per_arm": 395,
+  "raw_answer_grades_recomputed": true,
+  "request_sampling_runtime_custody_verified": true,
+  "original_rule_reproduced": "per-suite common-untruncated delta >= -0.05; minimum50; zero errors",
+  "counts": {
+    "INCUMBENT/mmlu_pro": {
+      "n": 200,
+      "correct_including_capped": 150,
+      "capped": 5,
+      "errors": 0
+    },
+    "C22/mmlu_pro": {
+      "n": 200,
+      "correct_including_capped": 149,
+      "capped": 5,
+      "errors": 0
+    },
+    "INCUMBENT/gpqa": {
+      "n": 195,
+      "correct_including_capped": 127,
+      "capped": 4,
+      "errors": 0
+    },
+    "C22/gpqa": {
+      "n": 195,
+      "correct_including_capped": 121,
+      "capped": 5,
+      "errors": 0
+    }
+  },
+  "comparisons": [
+    {
+      "suite": "mmlu_pro",
+      "common_n": 193,
+      "baseline_correct": 147,
+      "candidate_correct": 146,
+      "delta_percentage_points": -0.5181347150259068,
+      "common_ids_sha256": "1eb87e4aa7c5aac7fa2d3ec2e0b839054f5c563c7dbefeefa498ac1117841cc1"
+    },
+    {
+      "suite": "gpqa",
+      "common_n": 189,
+      "baseline_correct": 122,
+      "candidate_correct": 119,
+      "delta_percentage_points": -1.5873015873015872,
+      "common_ids_sha256": "91a35ec15ffe847c94cc56052b347c7695edd73644b1d96bf43df16b1e49a4ac"
+    }
+  ],
+  "completion_tokens_usage_range": [
+    2,
+    4096
+  ],
+  "source_sha256": "8966f126ab2b6d7521755a2b33ffd4b00d5c7fcacfde1e466f2808ece8bdda8f",
+  "ledger_sha256": "4acdd9ee28c5012a129cc4cb42616301183d6bf7956a1b11483452c43072875c",
+  "native_result_sha256": "0bf6fbc711fa2c32c3bd9a9c19c7b1a39ebcb74a60b36a1589caa2f047a3ce60",
+  "runtime_receipt_sha256": {
+    "incumbent-runtime-receipt": "669aa73fb54aafea262247f77758a1173dc36830d90022595b064ea959c68d0f",
+    "candidate-runtime-receipt": "711b597a1ec73f6486f5dd950aa997ff999de3afc73b285331b39d9a083eb04a"
+  },
+  "candidate_commit": "5b1b1b733334e7ec703672b38d0ee085cd6f21b0",
+  "candidate_binding_sha256": "43fcf2f47665a408963f78ce42c143577a48465a19b4768693f1f768e28a71f2",
+  "standard_uptime_preflight_met": false,
+  "performance_result": false,
+  "production_promotion": false
+}

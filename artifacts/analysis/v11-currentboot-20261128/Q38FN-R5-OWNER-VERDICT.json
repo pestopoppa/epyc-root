@@ -1,0 +1,5 @@
+{
+  "verdict": "pass",
+  "filed_by": "codex-ni-main",
+  "rationale": "PASS_SIGNED_Q38FN_CPU_QUALITY_CURRENT_BOOT: both395 audited outcomes, zero errors, caps v10=9/C22=10 retained. Original common-untruncated5pp gate passes: MMLU193 147\u2192146 (\u22120.518pp), GPQA189 122\u2192119 (\u22121.587pp). Independent frozen-grader/request/runtime replay matches all790. Source5b1 binding43fc, exact physicalCPU0\u201395/t96. Native ended10:33:17; all captured processes absent/KFDempty/portclosed independently10:33:20.580. Standard uptime remains unmet under direct user no-reboot instruction. No production promotion, matrix release, numerical-policy amendment or speed claim. No reclaim."
+}

@@ -1,0 +1,206 @@
+{
+  "baseline_build_identity": {
+    "path": "/mnt/raid0/llm/kernels/builds/gpu-20261126-ce6fcbbde-c22-composite/BUILD-IDENTITY.json",
+    "resolved_path": "/mnt/raid0/llm/kernels/builds/gpu-20261126-ce6fcbbde-c22-composite/BUILD-IDENTITY.json",
+    "sha256": "094423051b8904cce373ed2087391b7de17004c230d85c0e68bf5d8bc0e21cb6",
+    "size": 10955
+  },
+  "binary": {
+    "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/perf20-c22-i8pc-f16-stage-oracle-20261129/stage_oracle",
+    "resolved_path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/perf20-c22-i8pc-f16-stage-oracle-20261129/stage_oracle",
+    "sha256": "afa27a31cf5e9f0e07f89a57024cc8269b28c863791ba210513acff25e5d51ba",
+    "size": 64392
+  },
+  "build_custody": [
+    {
+      "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/perf20-c22-i8pc-f16-stage-oracle-20261129/build-proof/extract.custody.json",
+      "resolved_path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/perf20-c22-i8pc-f16-stage-oracle-20261129/build-proof/extract.custody.json",
+      "sha256": "736da14bb51eae24ed2244377f9295459842c91e358ff0a53efb14782ce9cab5",
+      "size": 375
+    },
+    {
+      "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/perf20-c22-i8pc-f16-stage-oracle-20261129/build-proof/compile-first.custody.json",
+      "resolved_path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/perf20-c22-i8pc-f16-stage-oracle-20261129/build-proof/compile-first.custody.json",
+      "sha256": "a5a276f22e3497f290f91dce3c03b09c7b00c0204fc4f83a29f0f751bc1288c1",
+      "size": 377
+    },
+    {
+      "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/perf20-c22-i8pc-f16-stage-oracle-20261129/build-proof/device-proof.custody.json",
+      "resolved_path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/perf20-c22-i8pc-f16-stage-oracle-20261129/build-proof/device-proof.custody.json",
+      "sha256": "f832323a1e8897854a616ceb33a67d86289cc6f3d339c5136c8bbe86edc60d87",
+      "size": 375
+    },
+    {
+      "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/perf20-c22-i8pc-f16-stage-oracle-20261129/build-proof/mode-encoding-suffix-v2.custody.json",
+      "resolved_path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/perf20-c22-i8pc-f16-stage-oracle-20261129/build-proof/mode-encoding-suffix-v2.custody.json",
+      "sha256": "cbb57b83425f60c51ee1d1eb74f1a10611f4fc7f62b1b0dbd953ef2b3381bda9",
+      "size": 375
+    }
+  ],
+  "c22_hip_compile_flags": {
+    "path": "/mnt/raid0/llm/kernels/builds/gpu-20261126-ce6fcbbde-c22-composite/ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/flags.make",
+    "resolved_path": "/mnt/raid0/llm/kernels/builds/gpu-20261126-ce6fcbbde-c22-composite/ggml/src/ggml-hip/CMakeFiles/ggml-hip.dir/flags.make",
+    "sha256": "7d810ed5d4cf74ebe50282e70e023530bfd64a2e51210b54052823e65a6638a7",
+    "size": 2672
+  },
+  "candidate_include": {
+    "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/perf20-c22-i8pc-f16-stage-oracle-20261129/build-slate/candidate.inc",
+    "resolved_path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/perf20-c22-i8pc-f16-stage-oracle-20261129/build-slate/candidate.inc",
+    "sha256": "a0fbee35f17e957a4202b4984ae65181e57688c9bf8757b420842fda14038795",
+    "size": 2241
+  },
+  "common_abi_header": {
+    "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/perf20-c22-i8pc-f16-stage-oracle-20261129/build-slate/ggml-common.h",
+    "resolved_path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/perf20-c22-i8pc-f16-stage-oracle-20261129/build-slate/ggml-common.h",
+    "sha256": "3e7a03c2deb30a27c04aaad631ccd38a7c0403b923fdda3dc34356673f1a7a5f",
+    "size": 135757
+  },
+  "compiler": {
+    "path": "/opt/rocm/lib/llvm/bin/clang++",
+    "resolved_path": "/opt/rocm/lib/llvm/bin/clang-18",
+    "sha256": "d7abf6eb6db27e3ead0be22aed5688b51ea4ab64831476f68434087155a68b21",
+    "size": 160972904
+  },
+  "compiler_argv": [
+    "/opt/rocm/lib/llvm/bin/clang++",
+    "-x",
+    "hip",
+    "--hip-link",
+    "--rocm-path=/opt/rocm",
+    "-DGGML_BACKEND_BUILD",
+    "-DGGML_BACKEND_SHARED",
+    "-DGGML_HIP_CK_FMHA_HD256",
+    "-DGGML_HIP_FA_ASM_GFX90A",
+    "-DGGML_HIP_GRAPHS",
+    "-DGGML_HIP_NO_VMM",
+    "-DGGML_HIP_ROCWMMA_FATTN",
+    "-DGGML_HIP_TOPK_ASM_GFX90A",
+    "-DGGML_SCHED_MAX_COPIES=4",
+    "-DGGML_SHARED",
+    "-DGGML_USE_HIP",
+    "-DUSE_PROF_API=1",
+    "-D_GNU_SOURCE",
+    "-D_XOPEN_SOURCE=600",
+    "-D__HIP_PLATFORM_AMD__=1",
+    "-D__HIP_ROCclr__=1",
+    "-Dggml_hip_EXPORTS",
+    "-I/mnt/raid0/llm/llama-worktrees/c22-composite-20261125/ggml/src/ggml-hip/..",
+    "-I/mnt/raid0/llm/llama-worktrees/c22-composite-20261125/ggml/src/../include",
+    "-ffile-prefix-map=/mnt/raid0/llm/llama-worktrees/c22-composite-20261125=.",
+    "-fmacro-prefix-map=/mnt/raid0/llm/llama-worktrees/c22-composite-20261125=.",
+    "-ffile-prefix-map=/mnt/raid0/llm/kernels/builds/gpu-20261126-ce6fcbbde-c22-composite=.build",
+    "-fmacro-prefix-map=/mnt/raid0/llm/kernels/builds/gpu-20261126-ce6fcbbde-c22-composite=.build",
+    "-O3",
+    "-DNDEBUG",
+    "-std=gnu++17",
+    "--offload-arch=gfx90a",
+    "-fPIC",
+    "-I",
+    "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/perf20-c22-i8pc-f16-stage-oracle-20261129/build-slate",
+    "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/perf20-c22-i8pc-f16-stage-oracle-20261129/driver.hip.cpp",
+    "-x",
+    "none",
+    "-l:libcrypto.so.3",
+    "-o",
+    "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/perf20-c22-i8pc-f16-stage-oracle-20261129/build-slate/stage_oracle"
+  ],
+  "compiler_command": {
+    "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/perf20-c22-i8pc-f16-stage-oracle-20261129/build-slate/COMMAND.json",
+    "resolved_path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/perf20-c22-i8pc-f16-stage-oracle-20261129/build-slate/COMMAND.json",
+    "sha256": "b1350275958d074c347a878eaa950b496984dc2960b5d080d67607688ce66cf0",
+    "size": 1888
+  },
+  "compiler_version": {
+    "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/perf20-c22-i8pc-f16-stage-oracle-20261129/build-proof/compiler-version.txt",
+    "resolved_path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/perf20-c22-i8pc-f16-stage-oracle-20261129/build-proof/compiler-version.txt",
+    "sha256": "a987d87acf3e5458f03bc6e966b8b362187f59ab0451f3a3f2fc0e740a9ff9e0",
+    "size": 282
+  },
+  "embedded_device_module": {
+    "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/perf20-c22-i8pc-f16-stage-oracle-20261129/build-proof/stage.gfx90a.hsaco",
+    "resolved_path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/perf20-c22-i8pc-f16-stage-oracle-20261129/build-proof/stage.gfx90a.hsaco",
+    "sha256": "c3497f592f9d6e828e0e96ee5fdd220734dcf1a407e04421ff29d1654a0815dd",
+    "size": 16400
+  },
+  "evidence_scope": "standalone_extracted_source",
+  "extracted_parent": {
+    "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/perf20-c22-i8pc-f16-stage-oracle-20261129/build-slate/parent.inc",
+    "resolved_path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/perf20-c22-i8pc-f16-stage-oracle-20261129/build-slate/parent.inc",
+    "sha256": "8022f54c317b93195cdb7b6ea438e8adfc9a3090abe9f4e17377ca3515cae9f3",
+    "size": 4795
+  },
+  "extraction": {
+    "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/perf20-c22-i8pc-f16-stage-oracle-20261129/build-slate/EXTRACTION.json",
+    "resolved_path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/perf20-c22-i8pc-f16-stage-oracle-20261129/build-slate/EXTRACTION.json",
+    "sha256": "a785a4104a8141cdf7b539da8664081f14b913577099db2338b49582d5cf2b04",
+    "size": 1860
+  },
+  "fp_mode_evidence": {
+    "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/perf20-c22-i8pc-f16-stage-oracle-20261129/build-proof/FP-MODES.json",
+    "resolved_path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/perf20-c22-i8pc-f16-stage-oracle-20261129/build-proof/FP-MODES.json",
+    "sha256": "ddeaa6720c3913a0628a293b017f617427b60bc183d4b94361ee06945f7557f6",
+    "size": 2841
+  },
+  "fp_modes": {
+    "fp16": {
+      "denorm": "preserve_source_and_output",
+      "evidence": "actual embedded gfx90a descriptors across four extracted/fused kernels",
+      "round": "nearest_even"
+    },
+    "fp32": {
+      "denorm": "preserve_source_and_output",
+      "evidence": "actual embedded gfx90a descriptors across four extracted/fused kernels",
+      "round": "nearest_even"
+    }
+  },
+  "host_validation_receipt": {
+    "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/perf20-c22-i8pc-f16-stage-oracle-20261129/build-proof/HOST-VALIDATION.json",
+    "resolved_path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/perf20-c22-i8pc-f16-stage-oracle-20261129/build-proof/HOST-VALIDATION.json",
+    "sha256": "67c7febedbb9dffbf0d4c80b13de505cb0ce1bfa0f7c810f4cd763708d127a95",
+    "size": 3567
+  },
+  "native_gpu_execution": false,
+  "parent_amd_hip_fp16_header": {
+    "path": "/opt/rocm/include/hip/amd_detail/amd_hip_fp16.h",
+    "resolved_path": "/opt/rocm/include/hip/amd_detail/amd_hip_fp16.h",
+    "sha256": "f3a370f7b89a882e10579c41bfc777070738162a0c8790d0b821e3dec87f62bc",
+    "size": 57854
+  },
+  "parent_hip_fp16_header": {
+    "path": "/opt/rocm/include/hip/hip_fp16.h",
+    "resolved_path": "/opt/rocm/include/hip/hip_fp16.h",
+    "sha256": "bca261fb38035945bb3725f1b6fda1a3a6952d75fc0483dfcc28a0110e5de88e",
+    "size": 1523
+  },
+  "physical_gpu_fence_host_reference_pass": true,
+  "runtime_libraries": {
+    "crypto": {
+      "path": "/lib/x86_64-linux-gnu/libcrypto.so.3",
+      "resolved_path": "/usr/lib/x86_64-linux-gnu/libcrypto.so.3",
+      "sha256": "6866ed711dab8927e1bf82bf1cd30e828bdfc34f3cc1e83b1c9eb01ce6c37d9a",
+      "size": 5309400
+    },
+    "hip": {
+      "path": "/opt/rocm/lib/libamdhip64.so.6",
+      "resolved_path": "/opt/rocm/lib/libamdhip64.so.6.2.60200",
+      "sha256": "b34db441f6547cfa7d75708a651de2d89f6179edc485e8d8e90f72de464b953f",
+      "size": 23260120
+    },
+    "rocr": {
+      "path": "/opt/rocm/lib/libhsa-runtime64.so.1",
+      "resolved_path": "/opt/rocm/lib/libhsa-runtime64.so.1.14.60200",
+      "sha256": "013887a0ee59a2a088c2b95875cae3f48d2d661b4a6badcaa0541f116619c068",
+      "size": 3299912
+    }
+  },
+  "runtime_linkage": {
+    "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/perf20-c22-i8pc-f16-stage-oracle-20261129/build-proof/host-linkage.txt",
+    "resolved_path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/perf20-c22-i8pc-f16-stage-oracle-20261129/build-proof/host-linkage.txt",
+    "sha256": "e401385627f3fda598ab8914d3375b34eafbf165a6f500139f4b5b7390d3e805",
+    "size": 1294
+  },
+  "schema": "epyc.extracted-i8pc-f16-oracle.build.v1",
+  "source_commit": "ce6fcbbde1ee58f165283fbfe74910f47bb2efba",
+  "source_tree": "260f90a4b83e1d113761b2302caeec32fb501333",
+  "target_arch": "gfx90a"
+}
