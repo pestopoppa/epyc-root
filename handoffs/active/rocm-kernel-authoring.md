@@ -1316,7 +1316,7 @@ The kernel owner retained V5I for the tested single-request greedy Qwen3.8-27B Q
       · gate: none        · owner: codex-ni-main        · row: perf20-c22-n512-down-ftz-20261129-r2
       · inputs: `docs/reports/perf20-c22-attribution-20261129.md` `artifacts/analysis/v11-currentboot-20261128/perf20-screen/gpu-prefill-solution-prep/README.md`
 
-- [x] **C22-N512-DOWN-SERVED-TRANSFER** [inference] Measure the preserved N512 FFN-down candidate in same-image C22 OFF/ON P1024 serving, retaining incumbent repeats and strict quality. ✅ 2026-11-29 [belief: cc] NO_KEEP:12 visits; median0.961513x,AA1.060548x; strictOFF repeat failed; no C23 fold
+- [x] **C22-N512-DOWN-SERVED-TRANSFER** [inference] Measure the preserved N512 FFN-down candidate in same-image C22 OFF/ON P1024 serving, retaining incumbent repeats and strict quality. ✅ 2026-11-29 [belief: cc] NO_KEEP:12 visits,0.961513x,AA1.060548x; retain OFF; docs/reports/gpu-prefill-e2e-20261129.md
       · model: original bound Qwen3.8-27B Q8_0 plus DFlash2 Q8_0, np4, unified Q8_0 KV, original C22 argv/environment and cache erasure; retained P1024 wire085931deb5752d02a3a268b89becefec4f6c3ece03782dbc6ce45d89a86b3059.
       · build: current private7c11a6f925529ed450f2d5885478f000bc09499d, exact5b1 plus default-OFF N512 only, full CPU/HIP manifests verified; prior7817/ce6 attempts retained; no public source push or production change.
       · metric: fixed-wire request wall and native prefill ms lower, prefill tokens/s higher. Replication unit is visit-pair; three cold requests per visit are nested observations. Report paired gains against both existing2% A/A ceiling and observed repeat noise; no automatic1.20x claim.
@@ -1372,7 +1372,7 @@ Final followthrough: R6 completed the full12-visit timing panel, retaining the n
       · owner: codex-ni-main        · row: perf20-c22-i8pc-f16-stage-timing-20261129
       · inputs: private sibling packet of that name; [native local timing](../../artifacts/analysis/v11-currentboot-20261128/i8pc-stage-timing-native/README.md), completed operator oracle and corrected P1024 compact join.
 
-- [x] **C23-I8PC-STAGE-SERVED-TRANSFER** [inference] Integrate direct packed-I8PC-to-F16 staging on the registered provisional C23 base and measure matched unprofiled 27B P1024 serving against same-image OFF. ✅ 2026-11-29 [belief: cc] INCONCLUSIVE:16 visits; median1.020442x,CI0.862330–1.211092,AA1.087730x; no C23 fold
+- [x] **C23-I8PC-STAGE-SERVED-TRANSFER** [inference] Integrate direct packed-I8PC-to-F16 staging on the registered provisional C23 base and measure matched unprofiled 27B P1024 serving against same-image OFF. ✅ 2026-11-29 [belief: cc] NO_KEEP:16 visits,1.020442x,AA1.087730x; retain OFF; docs/reports/gpu-prefill-e2e-20261129.md
       · model: pinned Qwen3.8-27B-Q8_0 and Q8_0 DFlash2, exact retained P1024 request and separate 256-token greedy stream; np4 unified q8 KV, batch/ubatch512 and original checkpoint handling.
       · build: exact5b1b1b733 provisional experimental base plus one default-OFF staging feature; record source/tree, full linked CPU/HIP stores, compiler, runtime and diagnostic/scored image identities. Keep source/binaries private and production unchanged.
       · metric(dir): native prefill tokens/s higher; native prompt time, TTFT and client completion wall lower; exact output/dispatch/custody differences must be zero.
