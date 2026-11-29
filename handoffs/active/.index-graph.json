@@ -714,7 +714,7 @@
       "weight": 6
     }
   ],
-  "generated_at": "2026-11-29T06:38:04Z",
+  "generated_at": "2026-11-29T07:41:54Z",
   "nodes": [
     {
       "age_days": 3,
@@ -1688,14 +1688,14 @@
         "INF-48#rocm-verify-profile-backend"
       ],
       "closed": 331,
-      "dispatchable": 13,
+      "dispatchable": 14,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "rocm-kernel-authoring.md",
       "id": "INF-48",
       "last_advanced": "2026-11-29",
-      "next_action": "Run the bounded N512 FFN-down probe; retain the standalone A3B gate hold",
-      "open": 13,
+      "next_action": "Validate the N512 candidate in same-image serving transfer; retain the standalone A3B gate hold",
+      "open": 14,
       "priority": 0.8728,
       "priority_basis": {
         "basis": "T5 inference-ready best open item (I): RVP-RACE-1 \u2014 Measure whether the correctness gate can see a race at all (intake-2557#recor",
@@ -1730,13 +1730,13 @@
           "blocked_by": [
             "EVL-47"
           ],
-          "dispatchable": 10,
+          "dispatchable": 11,
           "gates": [
             "EVL-47"
           ],
           "line": 60,
           "name": "rocm-verify-profile-backend",
-          "open": 10,
+          "open": 11,
           "readiness": "blocked"
         },
         {
@@ -1749,7 +1749,7 @@
             "INF-48#rocm-verify-profile-backend",
             "EVL-47"
           ],
-          "line": 1360,
+          "line": 1375,
           "name": "agentic-rocm-kernel-authoring",
           "open": 1,
           "readiness": "blocked"
@@ -1764,7 +1764,7 @@
             "INF-48#rocm-verify-profile-backend",
             "EVL-47"
           ],
-          "line": 2521,
+          "line": 2536,
           "name": "mi210-q8-dequant-gemv-roofline",
           "open": 2,
           "readiness": "blocked"
@@ -1773,7 +1773,7 @@
           "blocked_by": [],
           "dispatchable": 0,
           "gates": [],
-          "line": 2896,
+          "line": 2911,
           "name": "gemma-challenge-kernel-techniques-v7",
           "open": 0,
           "readiness": "no_open"
@@ -1782,7 +1782,7 @@
           "blocked_by": [],
           "dispatchable": 0,
           "gates": [],
-          "line": 3332,
+          "line": 3347,
           "name": "frontier-f6-upstream-publication",
           "open": 0,
           "readiness": "no_open"
@@ -1791,7 +1791,7 @@
           "blocked_by": [],
           "dispatchable": 0,
           "gates": [],
-          "line": 3427,
+          "line": 3442,
           "name": "llama-cpp-dsa-contribution",
           "open": 0,
           "readiness": "no_open"
@@ -1950,15 +1950,15 @@
       "age_days": 0,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 298,
-      "dispatchable": 29,
+      "closed": 299,
+      "dispatchable": 28,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "kernel-champion-and-promotion.md",
       "id": "INF-65",
       "last_advanced": "2026-11-29",
-      "next_action": "Run the selected CPU phase profile and signed accuracy; prepare the scoped matrix release.",
-      "open": 29,
+      "next_action": "Use the CPU count census and bounded observer proof; run signed accuracy and prepare the scoped matrix release.",
+      "open": 28,
       "priority": 0.9075,
       "priority_basis": {
         "basis": "T5 inference-ready best open item (I): CH-26b - re-measure the DS41-1017 noise floor on 49550eda5 before any DS41 judgement: `gat",
@@ -2078,11 +2078,11 @@
             "INF-06",
             "INF-50"
           ],
-          "dispatchable": 2,
+          "dispatchable": 1,
           "gates": null,
           "line": 3301,
           "name": "c22-signed-experimental-checks",
-          "open": 2,
+          "open": 1,
           "readiness": "blocked"
         }
       ]
