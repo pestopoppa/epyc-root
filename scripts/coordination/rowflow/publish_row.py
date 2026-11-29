@@ -1464,8 +1464,11 @@ def record_family_outcome(flags, rid, verdict, msg, failure_sha=None):
         elif verdict == "PASS":
             fs.record_clear(flags, rid, verdict)
         elif verdict == "FAIL":
-            fails = rf.fail_paths(flags, rid)
-            failure = (rf.load_json(fails[-1]) or {}) if fails else {}
+            if failure_sha:
+                failure = fs._failure_receipt(flags, rid, failure_sha) or {}
+            else:
+                fails = rf.fail_paths(flags, rid)
+                failure = (rf.load_json(fails[-1]) or {}) if fails else {}
             classification = failure.get("failclass") or {}
             if isinstance(classification, dict) and classification.get("side") == "harness":
                 harness_failure = True
@@ -1479,7 +1482,7 @@ def record_family_outcome(flags, rid, verdict, msg, failure_sha=None):
                                    str(m.get("owner") or rec.get("owner") or ""),
                                    {"family": fs.stem_of(rid), "count": rec["count"]})
         if verdict in ("PASS", "RESULT", "FAIL") and fs.is_gpu(m) and not harness_failure:
-            fs.record_gpu_smoke(flags, rid, verdict)
+            fs.record_gpu_smoke(flags, rid, verdict, failure_sha=failure_sha)
     except rf.Refused:
         raise
     except Exception as ex:  # noqa: BLE001 - the per-id counter above still holds

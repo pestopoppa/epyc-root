@@ -259,6 +259,76 @@ class R5Stale(Base):
 
 
 class R6Budget(Base):
+    def legacy_smoke(self, rid, stamp, file):
+        fs.record_strike(self.flags, rid, "smoke", "test", key=f"{file}:{rf.sha256(file)}", now=stamp)
+        family = fs.load(self.flags, STEM)
+        family["gpu_smokes"].append({"id": rid, "verdict": "FAIL", "at": stamp + 0.01})
+        fs._save(self.flags, family)
+
+    def test_legacy_harness_failure_remains_exempt_after_pass_rotation(self):
+        rid = f"{BASE}-r2"
+        self.manifest(rid)
+        file = self.fail(rid, NOW, reason="job ended before its first progress")
+        self.legacy_smoke(rid, NOW + 1.1, file)
+        self.assertEqual(fs.gpu_smokes_today(self.flags, STEM, now=NOW), [])
+        pr.retire_old_verdicts(self.flags, rid)
+        self.assertFalse(os.path.exists(file))
+        fs.record_clear(self.flags, rid, "PASS", now=NOW + 10)
+        fs.record_gpu_smoke(self.flags, rid, "PASS", now=NOW + 10)
+        fs.record_gpu_smoke(self.flags, f"{BASE}-r3", "PASS", now=NOW + 30)
+        self.assertEqual([e["verdict"] for e in fs.gpu_smokes_today(self.flags, STEM, now=NOW)],
+                         ["PASS", "PASS"])
+        self.assertIsNone(fs.budget_reason(self.flags, STEM, now=NOW))
+        self.assertEqual(len(fs.load(self.flags, STEM)["gpu_smokes"]), 3)
+
+    def test_legacy_harness_receipt_cannot_exempt_later_failed_attempt(self):
+        rid = f"{BASE}-r2"
+        self.manifest(rid)
+        old = self.fail(rid, NOW, reason="job ended before its first progress")
+        self.legacy_smoke(rid, NOW + 0.2, old)
+        pr.retire_old_verdicts(self.flags, rid)
+        later = self.fail(rid, NOW + 65, reason="candidate arithmetic mismatch")
+        self.assertEqual(os.path.basename(old), os.path.basename(later))
+        self.legacy_smoke(rid, NOW + 65.2, later)
+        self.assertEqual([e["at"] for e in fs.gpu_smokes_today(self.flags, STEM, now=NOW)],
+                         [NOW + 65.2 + 0.01])
+
+    def test_legacy_ambiguity_wrong_digest_and_unbound_terminal_stay_charged(self):
+        rid = f"{BASE}-r2"
+        self.manifest(rid)
+        path = self.fail(rid, NOW, reason="before its first progress")
+        self.legacy_smoke(rid, NOW + 0.1, path)
+        family = fs.load(self.flags, STEM)
+        family["gpu_smokes"].append({"id": rid, "verdict": "FAIL", "at": NOW + 0.2})
+        fs._save(self.flags, family)
+        self.assertEqual(len(fs.gpu_smokes_today(self.flags, STEM, now=NOW)), 2)
+        family["gpu_smokes"].pop()
+        fs._save(self.flags, family)
+        with open(path, "a") as modified:
+            modified.write(" ")
+        self.assertEqual(len(fs.gpu_smokes_today(self.flags, STEM, now=NOW)), 1)
+        rf.atomic_json(os.path.join(rf.dry_dir(self.flags, rid), "TERMINAL-smoke.json"),
+                       {"reason": "FUTILITY_HARNESS_STOPPED"})
+        self.assertEqual(len(fs.gpu_smokes_today(self.flags, STEM, now=NOW)), 1)
+
+    def test_new_writer_pins_classification_at_event_record_time(self):
+        rid = f"{BASE}-r2"
+        self.manifest(rid)
+        path = self.fail(rid, NOW, reason="before its first progress")
+        pr.record_smoke_outcome(self.flags, rid, "FAIL", "before its first progress")
+        event, = fs.load(self.flags, STEM)["gpu_smokes"]
+        self.assertIs(event["harness_smoke"], True)
+        pr.retire_old_verdicts(self.flags, rid)
+        self.assertFalse(os.path.exists(path))
+        later = self.fail(rid, NOW + 30, reason="candidate arithmetic mismatch")
+        pr.record_smoke_outcome(self.flags, rid, "FAIL", "candidate arithmetic mismatch")
+        self.assertEqual(len(rf.fail_paths(self.flags, rid)), 1)
+        self.assertTrue(os.path.exists(later))
+        old, new = fs.load(self.flags, STEM)["gpu_smokes"]
+        self.assertIs(old["harness_smoke"], True)
+        self.assertIs(new["harness_smoke"], False)
+        self.assertEqual(fs.gpu_smokes_today(self.flags, STEM, now=new["at"]), [new])
+
     def test_harness_failure_does_not_spend_gpu_budget_or_strike(self):
         rid = f"{BASE}-r2"
         self.manifest(rid)
@@ -372,8 +442,9 @@ def test_harness_class_gpu_smokes_do_not_consume_budget(tmp_path):
     for i, msg in ((1, "smoke budget exceeded; adjust smoke.budget_s"), (2, "job ended rc=3 before its first progress")):
         rid = f"ak-x-gate-gpu-20261126-r{i}"
         os.makedirs(os.path.join(flags, "dryrun", rid))
-        json.dump({"reason": msg}, open(os.path.join(flags, "dryrun", rid, "FAIL-1.json"), "w"))
-        fs.record_gpu_smoke(flags, rid, "FAIL")
+        path = os.path.join(flags, "dryrun", rid, "FAIL-1.json")
+        rf.atomic_json(path, {"id": rid, "reason": msg})
+        fs.record_gpu_smoke(flags, rid, "FAIL", failure_sha=f"{path}:{rf.sha256(path)}")
     fs.record_gpu_smoke(flags, "ak-x-gate-gpu-20261126-r3", "PASS")
     assert [g["id"] for g in fs.gpu_smokes_today(flags, "ak-x-gate-gpu")] == ["ak-x-gate-gpu-20261126-r3"]
     assert fs.budget_reason(flags, "ak-x-gate-gpu") is None
