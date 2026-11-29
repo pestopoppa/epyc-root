@@ -28,13 +28,13 @@
       "blocked": 12,
       "handoffs": 9,
       "oldest_advance": "2026-11-05",
-      "open": 497
+      "open": 495
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
       "handoffs": 2,
       "oldest_advance": "2026-10-03",
-      "open": 112
+      "open": 110
     }
   },
   "duplicates": {},
@@ -42,9 +42,9 @@
   "handoffs": {
     "autokernel-akx-program.md": {
       "blocked": 1,
-      "closed": 157,
+      "closed": 158,
       "guarded": 0,
-      "last_advanced": "2026-11-26",
+      "last_advanced": "2026-11-29",
       "open": 48,
       "owner_index": "inference-research-index.md",
       "prune": {
@@ -54,7 +54,7 @@
       },
       "row_id": "INF-82",
       "state": "active",
-      "total": 206,
+      "total": 207,
       "tracks": [
         {
           "blocked": 0,
@@ -82,7 +82,7 @@
         },
         {
           "blocked": 1,
-          "closed": 109,
+          "closed": 110,
           "gates": [
             "INF-06#autokernel-unified-surface-program",
             "INF-82#autokernel-cross-workload-keep-gate",
@@ -101,9 +101,9 @@
     },
     "autokernel-loop.md": {
       "blocked": 0,
-      "closed": 1029,
+      "closed": 1030,
       "guarded": 0,
-      "last_advanced": "2026-11-28",
+      "last_advanced": "2026-11-29",
       "needs_owner": 2,
       "open": 136,
       "owner_index": "inference-research-index.md",
@@ -114,7 +114,7 @@
       },
       "row_id": "INF-06",
       "state": "active",
-      "total": 1165,
+      "total": 1166,
       "tracks": [
         {
           "blocked": 0,
@@ -168,7 +168,7 @@
         },
         {
           "blocked": 0,
-          "closed": 298,
+          "closed": 299,
           "gates": [
             "INF-06#autokernel-rebuild-program",
             "INF-65",
@@ -187,7 +187,7 @@
             "INF-06#autokernel-unified-surface-program"
           ],
           "guarded": 0,
-          "line": 11104,
+          "line": 11112,
           "markers": 1,
           "name": "autokernel-concurrent-target-coordination",
           "open": 12
@@ -211,7 +211,7 @@
             "UFH-01#harness-selection-and-integration"
           ],
           "guarded": 0,
-          "line": 11351,
+          "line": 11359,
           "markers": 1,
           "name": "autokernel-orchestrator-actor-backend",
           "open": 14
@@ -223,7 +223,7 @@
             "INF-06"
           ],
           "guarded": 0,
-          "line": 11971,
+          "line": 11979,
           "markers": 1,
           "name": "autokernel-roofline-surface-loop",
           "open": 8
@@ -232,10 +232,10 @@
     },
     "autopilot-program.md": {
       "blocked": 1,
-      "closed": 313,
+      "closed": 314,
       "guarded": 0,
       "last_advanced": "2026-11-28",
-      "open": 86,
+      "open": 85,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -434,13 +434,13 @@
         },
         {
           "blocked": 0,
-          "closed": 7,
+          "closed": 8,
           "gates": [],
           "guarded": 0,
           "line": 5234,
           "markers": 1,
           "name": "W66 serving attribution and local worker recovery",
-          "open": 1
+          "open": 0
         },
         {
           "blocked": 0,
@@ -553,11 +553,11 @@
     },
     "context-and-token-economy.md": {
       "blocked": 2,
-      "closed": 212,
+      "closed": 213,
       "guarded": 0,
-      "last_advanced": "2026-11-26",
+      "last_advanced": "2026-11-29",
       "needs_owner": 1,
-      "open": 47,
+      "open": 46,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -580,20 +580,20 @@
         },
         {
           "blocked": 0,
-          "closed": 33,
+          "closed": 34,
           "gates": [],
           "guarded": 0,
           "line": 387,
           "markers": 1,
           "name": "delegation-context-preassembly",
-          "open": 10
+          "open": 9
         },
         {
           "blocked": 0,
           "closed": 3,
           "gates": [],
           "guarded": 0,
-          "line": 639,
+          "line": 640,
           "markers": 1,
           "name": "memento-block-reasoning-compression",
           "open": 0
@@ -603,7 +603,7 @@
           "closed": 10,
           "gates": [],
           "guarded": 0,
-          "line": 905,
+          "line": 906,
           "markers": 1,
           "name": "per-request-reasoning-budget",
           "open": 5
@@ -613,7 +613,7 @@
           "closed": 11,
           "gates": [],
           "guarded": 0,
-          "line": 1417,
+          "line": 1418,
           "markers": 1,
           "name": "rao-redel-substrate-spike",
           "open": 4
@@ -623,7 +623,7 @@
           "closed": 29,
           "gates": [],
           "guarded": 0,
-          "line": 1954,
+          "line": 1955,
           "markers": 1,
           "name": "reasoning-compression",
           "open": 2
@@ -633,7 +633,7 @@
           "closed": 11,
           "gates": [],
           "guarded": 0,
-          "line": 2716,
+          "line": 2717,
           "markers": 1,
           "name": "reasoning-effort-levels",
           "open": 9
@@ -643,7 +643,7 @@
           "closed": 62,
           "gates": [],
           "guarded": 0,
-          "line": 3144,
+          "line": 3145,
           "markers": 1,
           "name": "tool-output-compression",
           "open": 6
@@ -653,7 +653,7 @@
           "closed": 5,
           "gates": null,
           "guarded": 0,
-          "line": 3825,
+          "line": 3826,
           "markers": 0,
           "name": "research-intake-harness-inference-2026-11-06",
           "open": 2
@@ -1095,12 +1095,12 @@
     },
     "harness-program.md": {
       "blocked": 1,
-      "closed": 278,
+      "closed": 280,
       "frozen": 14,
       "guarded": 0,
-      "last_advanced": "2026-11-28",
+      "last_advanced": "2026-11-29",
       "needs_owner": 8,
-      "open": 105,
+      "open": 103,
       "owner_index": "user-facing-harness-index.md",
       "proposals_pending": 8,
       "prune": {
@@ -1114,7 +1114,7 @@
       "tracks": [
         {
           "blocked": 0,
-          "closed": 42,
+          "closed": 43,
           "frozen": 12,
           "gates": [
             "RTG-09#routing-program",
@@ -1130,14 +1130,14 @@
           "line": 18,
           "markers": 1,
           "name": "harness-selection-and-integration",
-          "open": 8
+          "open": 7
         },
         {
           "blocked": 0,
           "closed": 39,
           "gates": [],
           "guarded": 0,
-          "line": 450,
+          "line": 451,
           "markers": 1,
           "name": "repl-turn-efficiency",
           "open": 33
@@ -1147,22 +1147,22 @@
           "closed": 34,
           "gates": [],
           "guarded": 0,
-          "line": 948,
+          "line": 949,
           "markers": 1,
           "name": "qwen-chat-template-evaluation",
           "open": 6
         },
         {
           "blocked": 1,
-          "closed": 46,
+          "closed": 47,
           "gates": [
             "UFH-01#harness-selection-and-integration"
           ],
           "guarded": 0,
-          "line": 1729,
+          "line": 1730,
           "markers": 1,
           "name": "harness-improvement-loop",
-          "open": 11
+          "open": 10
         },
         {
           "blocked": 0,
@@ -1171,7 +1171,7 @@
             "UFH-01#harness-selection-and-integration"
           ],
           "guarded": 0,
-          "line": 2485,
+          "line": 2487,
           "markers": 1,
           "name": "opencode-shell-integration",
           "open": 2
@@ -1188,7 +1188,7 @@
             "UFH-01#harness-selection-and-integration"
           ],
           "guarded": 0,
-          "line": 2574,
+          "line": 2576,
           "markers": 1,
           "name": "repl-embedding-retrieval",
           "open": 16
@@ -1201,7 +1201,7 @@
             "UFH-01#harness-selection-and-integration"
           ],
           "guarded": 0,
-          "line": 3053,
+          "line": 3055,
           "markers": 1,
           "name": "agentic-serving-harness-fixes",
           "open": 28
@@ -1211,7 +1211,7 @@
           "closed": 7,
           "gates": null,
           "guarded": 0,
-          "line": 4020,
+          "line": 4022,
           "markers": 0,
           "name": "research-intake-harness-inference-2026-11-06",
           "open": 1
@@ -1221,7 +1221,7 @@
           "closed": 2,
           "gates": [],
           "guarded": 0,
-          "line": 4060,
+          "line": 4062,
           "markers": 1,
           "name": "local-model-canary-followthrough",
           "open": 0
@@ -1230,7 +1230,7 @@
     },
     "kernel-champion-and-promotion.md": {
       "blocked": 0,
-      "closed": 285,
+      "closed": 286,
       "frozen": 3,
       "guarded": 0,
       "last_advanced": "2026-11-28",
@@ -1243,7 +1243,7 @@
       },
       "row_id": "INF-65",
       "state": "active",
-      "total": 315,
+      "total": 316,
       "tracks": [
         {
           "blocked": 0,
@@ -1332,7 +1332,7 @@
         },
         {
           "blocked": 0,
-          "closed": 2,
+          "closed": 3,
           "frozen": 3,
           "gates": null,
           "guarded": 0,
@@ -2641,10 +2641,10 @@
     },
     "vidya-belief-substrate-program.md": {
       "blocked": 0,
-      "closed": 488,
+      "closed": 489,
       "frozen": 3,
       "guarded": 0,
-      "last_advanced": "2026-11-28",
+      "last_advanced": "2026-11-29",
       "needs_owner": 8,
       "open": 139,
       "owner_index": "research-evaluation-index.md",
@@ -2656,7 +2656,7 @@
       },
       "row_id": "EVL-47",
       "state": "active",
-      "total": 630
+      "total": 631
     },
     "workspace-58-champion-calibration.md": {
       "blocked": 0,
@@ -2783,7 +2783,7 @@
       "id": "INF-65",
       "index": "inference-research-index.md",
       "line": 16,
-      "next_action": "Review the N10 C23 fold recommendation and run the remaining bound campaign checks.",
+      "next_action": "Resolve the actual-C22 history-lookup carry and bind the remaining quality and matrix checks.",
       "track": "autokernel aggregate candidate (champion)"
     },
     "INF-70": {
@@ -2889,7 +2889,7 @@
       "id": "RTG-02",
       "index": "routing-and-optimization-index.md",
       "line": 13,
-      "next_action": "Run the frozen A3B natural-completion pairs after N10 releases MI210, then grade outputs independently.",
+      "next_action": "Carry the model-keyed preservation decision into the v11 qualification package.",
       "track": "autopilot continuous optimization"
     },
     "RTG-08": {
