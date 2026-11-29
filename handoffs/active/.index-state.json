@@ -1234,7 +1234,7 @@
       "frozen": 1,
       "guarded": 0,
       "last_advanced": "2026-11-29",
-      "open": 30,
+      "open": 31,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1243,7 +1243,7 @@
       },
       "row_id": "INF-65",
       "state": "active",
-      "total": 336,
+      "total": 337,
       "tracks": [
         {
           "blocked": 0,
@@ -1339,7 +1339,7 @@
           "line": 3301,
           "markers": 0,
           "name": "c22-signed-experimental-checks",
-          "open": 3
+          "open": 4
         }
       ]
     },
@@ -2198,10 +2198,10 @@
     },
     "rocm-kernel-authoring.md": {
       "blocked": 0,
-      "closed": 338,
+      "closed": 339,
       "guarded": 0,
       "last_advanced": "2026-11-29",
-      "open": 15,
+      "open": 14,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2214,7 +2214,7 @@
       "tracks": [
         {
           "blocked": 0,
-          "closed": 142,
+          "closed": 143,
           "gates": [
             "EVL-47"
           ],
@@ -2222,7 +2222,7 @@
           "line": 60,
           "markers": 1,
           "name": "rocm-verify-profile-backend",
-          "open": 12
+          "open": 11
         },
         {
           "blocked": 0,
