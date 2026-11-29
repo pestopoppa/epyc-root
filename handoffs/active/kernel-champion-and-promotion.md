@@ -3339,7 +3339,7 @@ These are the signed experimental model/device checks. Production promotion and 
       · owner: codex-ni-main
       · inputs: private packet `perf20-screen/qsa-committed-key-oracle-20261129-r2` and first-attempt receipts under the native-matrix packet root; H4/IQK1/top-k mode1, compiled and executed once after R5 handback. The six-block k5/effective8 fixture does not establish real k2048 coverage.
 
-- [ ] **C22-QSA-SCORE-EPILOGUE-CPU96** [inference] Verify the frozen model-free QSA scorer case6 at the actual96-worker CPU operator topology.
+- [x] **C22-QSA-SCORE-EPILOGUE-CPU96** [inference] Verify the frozen model-free QSA scorer case6 at the actual96-worker CPU operator topology. ✅ 2026-11-29 [belief: cc] PASS_SCOPED_OPERATOR:96 observed workers, exact stock/OFF/ON bytes; artifacts/analysis/v11-currentboot-20261128/cpu96-scorer-native/README.md
       · done when: normal keeper grant/live execution cover physical0–95 with qualified stock/witness CPU/base mappings and device fence; actual GGML team/tile receipts and exact reduced/final/ordered-ID bytes pass; every child is reaped, or a scoped first setup/coverage/numerical failure is preserved.
       · model: none; fixed synthetic M1536,T19,N76,K128,H4,r4,6143 physical cells and2051-index cutoff, no model load.
       · build: frozen selected5b1 stock/witness qualification05a615a656936e67402e706f37de445f0b8677f5dd9d779aec5d5f2667695212; private controller source ee1ded319c4a924d02e71245312a0df8b829bc263e830ed4890954a4b41ece5e, no backend change.
@@ -3347,13 +3347,13 @@ These are the signed experimental model/device checks. Production promotion and 
       · region: quiet-host physical0–95/t96, no GPU token, physical device denial, no port.
       · metric(dir): differing bytes/IDs, invalid team/route/custody counts lower; complete topology coverage higher.
       · rule: original exact operator proof; no CPU96 inference from requested thread count, startup or manufactured topology. No timing or served claim.
-      · est:120s provisional work,240s minimum/600s maximum booking; startup25s and native45s per child,512MiB/child,16MiB files and explicit retirement reserve.
+      · est:300s publisher floor,240s minimum/600s maximum booking; startup25s and native45s per child,512MiB/child,16MiB files and explicit retirement reserve.
       · stop rule: first source/grant/loader/fence/team/bytes/STOP/deadline/custody failure, preserving original receipts; no native retry in this row.
-      · gate:40 host checks and real fenced case0 passed; case6 unadmitted/unpublished at the checkpoint. Fresh ordinary readiness and actual grants remain required on resume.
+      · gate:completed actual CPU96 case6 under ordinary admission; operator-correctness scope only, with no served speed or fold claim.
       · owner: codex-ni-main        · row: c22-qsa-score-epilogue-cpu96-case6-20261129
       · inputs: private qsa-score-epilogue-oracle-cpu96-case6-PROPOSED and its validation sibling; [six-case result](../../artifacts/analysis/v11-currentboot-20261128/C22-QSA-SCORE-EPILOGUE-RESULT.md).
 
-- [ ] **C22-QSA-KEY-SERVER** [inference] Verify normal-server committed-key reuse and exact greedy identity on the frozen deep and shallow CPU96 request pair.
+- [x] **C22-QSA-KEY-SERVER** [inference] Verify normal-server committed-key reuse and exact greedy identity on the frozen deep and shallow CPU96 request pair. ✅ 2026-11-29 [belief: cc] PASS_SCOPED_IDENTITY:6replies,2carried+1fresharm; artifacts/analysis/v11-currentboot-20261128/cpu96-server-cache-native/README.md
       · done when: stock5b1 versus diagnostic OFF and same-image OFF versus ON complete all six fixed responses with exact output IDs/count/status; actual queue/epoch/view, prompt publication, hot-prefix hits, five-row-chain rejection/trim and same-slot fresh epoch coverage pass the strict independent reader; source/recipe/device/placement and all captured process/listener retirement are proved, or a first FAIL/UNKNOWN is preserved.
       · model: selected Q38FN UD-IQ4_XS plus shared Q8 MTP, deep46080/384 then shallow8192/384, same frozen IDs and sampling, two sequential requests per fresh server visit.
       · build: stock5b1 and separately content-bound diagnostic overlay on sealed R2e13ae1e8486a; selected compiler/options; preserve the uninstrumented R2 image. No launcher may infer contents from paths.
@@ -3364,7 +3364,7 @@ These are the signed experimental model/device checks. Production promotion and 
       · est: 35min maximum including cleanup; per visit readiness120s, deep360s, shallow120s subject to absolute cutoff; six HTTP completions maximum, no retries.
       · stop rule: first stream/source/recipe/trace/custody/STOP/deadline failure, retaining first differences without payload; no retry to obtain rejection coverage and no native before all offline source/reader/binary checks pass.
       · gate: diagnostic source/controller/reader in preparation; no diagnostic build, source seal, GO, publication or native admission yet. Matrix-only ratification is neither borrowed nor implied.
-      · owner: codex-ni-main        · row: perf20-c22-qsa-key-live-server-20261129
+      · owner: codex-ni-main        · row: perf20-c22-qsa-key-live-server-20261129-r3
       · inputs: private qsa-key-live-server-oracle-PROPOSED FIXTURE.md, TRACE.md and INPUT-BINDING.json; [R2 bounded proof](../../artifacts/analysis/v11-currentboot-20261128/CPU-QSA-KEY-LIVE-R2.md).
 
 - [x] **C22-QSA-KEY-LIVE** [non-inference] Validate the default-OFF committed post-RoPE key cache through actual CPU graph and memory lifecycle hooks before an unscored server comparison. ✅ 2026-11-29 [belief: cc] PASS_SYNTHETIC_LIVE_CONTEXT_R2:8/8, full server link, exact keys/logits and lifecycle; R1 preserved;1/4 workers only; HTTP/model/performance untested
@@ -3430,13 +3430,24 @@ The operator's active goal is +20% decode and prefill on CPU and GPU. Current wo
       · gate: none
       · inputs: [smoke review and scope](../../artifacts/analysis/v11-currentboot-20261128/joint-coldreset-r4/smoke-review/README.md)
 
-- [ ] **PERF20-C22-RF7-CORRECTNESS — port and qualify the retained RF7 precision implementation on exact C22 before timing** [inference] Exact ce6 parent plus one isolated RF7/PREC experiment and travelling oracle members; no production change.
+- [x] **PERF20-C22-RF7-CORRECTNESS — port and qualify the retained RF7 precision implementation on exact C22 before timing** [inference] Exact ce6 parent plus one isolated RF7/PREC experiment and travelling oracle members; no production change. ✅ 2026-11-29 [belief: cc] FAIL_CLOSED:OFF/RF1 102/102,PREC2 94/102; no timing; artifacts/analysis/v11-currentboot-20261128/rf7-prec2-native/README.md
       · done when: full CPU/HIP source/artifact/linkage proofs pass and the correctness-only operator matrix files PASS or a retained FAIL_CLOSED with explicit raw membership/outcomes for all102 frozen cases, including15 registered target shapes and8 historical failures; no timing or promotion is inferred.
       · gate: no op or served performance run before the numerical gate passes
       · model: synthetic F32 Q, F16 or q8 K/V, F16 mask and F32 output, frozen GQA shapes · build: exact ce6 plus one RF7 port · harness: CPU-oracle test-backend-ops with legacy thresholds unchanged · region: exclusive MI210 and declared GPU-host CPU mask
       · metric(dir): numerical error lower; complete oracle membership higher · rule: existing102-case oracle and matched OFF/reference controls, no missing cases hidden · est 660 s maximum booking; 420s native hard cap, three120s arm caps, separate120s readiness; historical about44s is not a native estimate
       · stop rule: one frozen correctness matrix; stop on source/route/custody failure or hard cap, record all numerical outcomes across its three arms. No timing before complete PASS.
       · inputs: [C22 measured scope](../../docs/reports/perf20-c22-attribution-20261129.md), retained RF7 source/oracle inventory and source port10595c119ce4a0bad8886233db1ead14fc407fff
+
+- [ ] **PERF20-C22-RF7-PREC0-TAIL — check recurrence on eight historical RF7 PREC0 cases** [inference] Compare two fresh incumbent arms with PREC0 on the exact eight case headers.
+      · done when: all eight frozen seed-42 OFF_A/OFF_B/PREC0 singleton triples have valid exclusive MI210 custody, both incumbents pass the original 0.0005 CPU oracle and each treatment has an explicit pass or numeric counterexample documented with exact case identity, positive per-process route and retained retirement evidence and `/usr/bin/python3 -I -B /mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/rf7-prec0-eightcase-r1-keeper-20261129/check_complete.py` verifies the retained packet.
+      · gate: correctness-only, one distinct 32K/width-eight PREC0 readiness case with positive route and retirement before normal keeper admission
+      · model: synthetic F32 Q, Q8_0 K/V, F16 causal mask and F32 output · build: experimental 5333392c0 on exact ce6 C22 · region: exclusive MI210 and declared NUMA3 host claim
+      · metric(dir): numerical error lower, complete witnessed case coverage higher · rule: unchanged NMSE 0.0005 and nonfinite rules, both OFF controls valid per singleton · est 420s native packet cap in a 660s indexed window, separate 120s readiness
+      · stop rule: stop at first custody, control, route, budget or technical failure and retain completed triples. A verified treatment counterexample does not stop the remaining exact cases.
+      · inputs: retained historical FAIL_CORRECTNESS_TBO and [exact-C22 RF7 correctness report](../../docs/reports/perf20-c22-rf7-correctness-20261129.md)
+      · brief: PERF20-C22-RF7-PREC0-TAIL
+      · owner: codex-ni-main        · row: ak-c22-ce6-vattn-rf7-prec0-eightcase-gpu-20261129-r1
+      · harness: eight fresh singleton triples, two incumbent controls per treatment and independent complete verifier
 
 - [x] **PERF20-C22-RF7-PREC2-BOUND — bound selective RF7 PREC2 savings against the retained128K C22 attention mix** [non-inference] Source and retained-trace arithmetic; no new native timing. ✅ 2026-11-29 [belief: cc] TRACE_CONDITIONED_NO_20_TIMING: optimistic319.467ms vs419.785–421.529ms required; no served speed claim
       · done when: all624 possible main/merge pairs reconcile exact costs and widths; per-pair matrix floors use the actual PREC2 instructions and an authoritative device peak; optimistic selectable savings are compared with one-sixth of the traced wall and observer limits remain explicit.
