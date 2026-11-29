@@ -1,0 +1,17 @@
+{
+  "verdict": "FAIL_ADMISSION_GUARD_BEFORE_FIRST_VIEW",
+  "source_parent": "5b1b1b733334e7ec703672b38d0ee085cd6f21b0",
+  "patch_sha256": "00c8db8a469d983db89b505260f244b201b2951fc045767cbed4ac28d9c0ab2f",
+  "full_server_and_requested_targets_built": true,
+  "normalized_compile_and_linkage_proof": "pass",
+  "existing_tests_passed": 6,
+  "positive_cache_test": "failed cache.is_open assertion before first decode view",
+  "default_off_new_test": "not run after stop-on-failure",
+  "root_cause": "Candidate incorrectly required rowexact_enabled=false, but selected context defaults true. This bool is distinct from server SPEC_EXACT_OFF; GGML_ROWEXACT_N was absent. Both the fixture and intended R5 recipe were declined before reuse.",
+  "scope": "No cached-key or model fidelity result. Preserve first failure; source-only minimal correction in preparation, no recipe workaround or speed claim.",
+  "terminal_custody_sha256": "5f02dac329dce9d199bf86f6130b9944b0c3f3f66fca0f9018db80405960b5b5",
+  "ctest_log_sha256": "3d167669a9e617d6f3c28e4850a02e300f7ef54dbfad70cddacb70961ad3ad27",
+  "retired_utc": "2026-11-29T11:12:58.122Z",
+  "all_descendants_retired": true,
+  "claim_released": true
+}

@@ -12,7 +12,7 @@ approach: 'Retain the selected F32 tinyBLAS microkernel arithmetic and compare i
   path mismatch rejects this bounded variant.
 
   '
-acceptance: python3 /mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/qsa-score-epilogue-oracle-PROPOSED/prepare.py
+acceptance: python3 /mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/qsa-score-epilogue-oracle-PROPOSED/run_oracle.py verify --qualification-sha256 05a615a656936e67402e706f37de445f0b8677f5dd9d779aec5d5f2667695212 /mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/qsa-score-epilogue-oracle-build-20261129-r1/result
 non_goals:
 - No serving or speed claim from synthetic fixtures; no new grading ladder or policy amendment.
 tier: sol

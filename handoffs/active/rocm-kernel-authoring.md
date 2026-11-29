@@ -1349,7 +1349,7 @@ R3 checkpoint: native attempt failed 08:33:36 UTC in the first unscored OFF pars
       · owner: codex-ni-main
       · inputs: private `perf20-screen/i8pc-ce6-isa-PROPOSED` source seal287f9738; root review preserves administrative cap limits and baseline identities.
 
-- [ ] **C22-I8PC-STAGE-ORACLE** [inference] Compare extracted exact-parent I8PC unpack/H20 operators with fused packed-to-F16 staging before any route or speed experiment.
+- [x] **C22-I8PC-STAGE-ORACLE** [inference] Compare extracted exact-parent I8PC unpack/H20 operators with fused packed-to-F16 staging before any route or speed experiment. ✅ 2026-11-29 [belief: cc] PASS_STANDALONE_OPERATOR_ONLY:5/5, zero native-bit/finite IEEE mismatches; nonfinite raw-bit rule retained; child/KFD retired; no timing/model/served claim
       · model: none; fixed finite/nonfinite and real-packer weight fixtures, including16,252,928 finite half-scale/int8 pairs and64-row/256-K/scratch-batch boundaries.
       · build: standalone source extraction from ce6fcbbde and existing fused sketcha0fbee35; final compiler/flags/headers/image and FP16/FP32-mode receipts must be content-bound before device work; no serving tree change.
       · metric(dir): differing output bits and independent IEEE mismatches lower; complete case/custody coverage higher.
@@ -1359,9 +1359,9 @@ R3 checkpoint: native attempt failed 08:33:36 UTC in the first unscored OFF pars
       · est:420s fixed main floor,720s maximum window; startup child30s, main child120s, keeper END−90 and10s handback reserve; native process512MiB and explicit fixtures128MiB caps.
       · stop rule: first numerical/IEEE/custody/source/STOP/deadline/budget problem, retaining partial records. No retry, search, GEMM timing or model run.
       · done when: owner files complete five-case bit/IEEE facts or precise FAIL/UNKNOWN/incomplete scope, with actual captured-process reaping and two spaced empty KFD samples; preserve predecessor and all failures without a served or speed claim.
-      · gate: CPU-built and fenced host/keeper fixtures passed after R5 retirement; device-unrun, no runtime seal, GO, publication or admission yet. Require owner build/boot review, complete runtime seal and every live hold before native.
+      · gate: completed standalone operator PASS under ordinary exact-owner keeper admission; no timing, registered serving route or model result. Existing loop hold remains unchanged; any stage timing or integration needs a separately reviewed packet.
       · owner: codex-ni-main        · row: perf20-c22-i8pc-f16-stage-oracle-20261129
-      · inputs: private keeper proposal of that name; `artifacts/analysis/v11-currentboot-20261128/PERF20-POST-R5-PROPOSED.md`.
+      · inputs: private sealed keeper packet of that name; [native result](../../artifacts/analysis/v11-currentboot-20261128/i8pc-stage-oracle-native/README.md).
 
 - [x] **N512-P1024-EXPOSURE-RECONCILE** [non-inference] Reconcile exact N512 exposure against the original P1024 batch boundaries and raw trace before another served comparison. ✅ 2026-11-29 [belief: cc] EXPOSURE_CORRECTED: exact N512 104.353380 ms / 64 dispatches; other 64 are N508; corrected ideal-transfer projection 1.03706573x; served transfer unmeasured
       · done when: every selected compact dispatch maps to its original CSV identity, bounded clock alignment assigns widths independently of aliased tile geometry, combined exclusive time reconciles, the conditional projection is corrected, and raw hashes preserve both the original and corrected interpretations.
