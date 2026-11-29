@@ -714,7 +714,7 @@
       "weight": 6
     }
   ],
-  "generated_at": "2026-11-29T18:05:11Z",
+  "generated_at": "2026-11-29T19:57:51Z",
   "nodes": [
     {
       "age_days": 3,
@@ -1950,7 +1950,7 @@
       "age_days": 0,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 313,
+      "closed": 314,
       "dispatchable": 29,
       "domain": "inference-research",
       "guarded": 0,
@@ -2008,7 +2008,7 @@
           "blocked_by": [],
           "dispatchable": 0,
           "gates": [],
-          "line": 2028,
+          "line": 2030,
           "name": "fable5-window2-findings-03-portfolio-and-master-queue",
           "open": 0,
           "readiness": "no_open"
@@ -2017,7 +2017,7 @@
           "blocked_by": [],
           "dispatchable": 1,
           "gates": [],
-          "line": 2156,
+          "line": 2158,
           "name": "cpu-fused-decoder-blocks",
           "open": 1,
           "readiness": "ready"
@@ -2026,7 +2026,7 @@
           "blocked_by": [],
           "dispatchable": 0,
           "gates": [],
-          "line": 2489,
+          "line": 2491,
           "name": "laguna-s21-cpu-port",
           "open": 0,
           "readiness": "no_open"
@@ -2035,7 +2035,7 @@
           "blocked_by": [],
           "dispatchable": 0,
           "gates": [],
-          "line": 2590,
+          "line": 2592,
           "name": "moe-spec-cpu-spec-dec-integration",
           "open": 0,
           "readiness": "no_open"
@@ -2044,7 +2044,7 @@
           "blocked_by": [],
           "dispatchable": 0,
           "gates": [],
-          "line": 3144,
+          "line": 3146,
           "name": "v9-kernel-per-request-speculative-params",
           "open": 0,
           "readiness": "no_open"
@@ -2056,7 +2056,7 @@
           ],
           "dispatchable": 0,
           "gates": null,
-          "line": 3282,
+          "line": 3284,
           "name": "autokernel-all-devices-all-dimensions",
           "open": 0,
           "readiness": "no_open"
@@ -2068,7 +2068,7 @@
           ],
           "dispatchable": 0,
           "gates": null,
-          "line": 3289,
+          "line": 3291,
           "name": "autokernel-cross-workload-keep-gate",
           "open": 0,
           "readiness": "no_open"
@@ -2080,7 +2080,7 @@
           ],
           "dispatchable": 2,
           "gates": null,
-          "line": 3301,
+          "line": 3303,
           "name": "c22-signed-experimental-checks",
           "open": 2,
           "readiness": "blocked"
