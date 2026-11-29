@@ -1,0 +1,8 @@
+{
+  "n_pairs": 624,
+  "stock_ns": 662306203,
+  "floor_ns": "3,882,650,435,584 / 11,325",
+  "selectable_saving_ns": "3,617,967,313,391 / 11,325",
+  "all_pairs_positive": true,
+  "review": "Root independently summed exact fractions in all624 persisted pairs; full-trace selection and source review retained. No additional raw scan or model execution."
+}
