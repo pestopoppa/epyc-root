@@ -21,7 +21,7 @@ tier: sol
 grounded:
   at: '2026-11-29'
   blobs:
-    epyc-root:docs/reports/q38fn-joint-quality-20261129.md: 8167e270f81329ac5bc6c98c4a7a01be90de4881
-    epyc-root:artifacts/analysis/v11-currentboot-20261128/perf20-screen/cpu96-nodeprof-packet/README.md: 11eaa39aa4f9fe8bc8ee03caa328fddb10b9a889
+    epyc-root:docs/reports/q38fn-joint-quality-20261129.md: 066edb355519afad9d87a287d413a00405a43134
+    epyc-root:artifacts/analysis/v11-currentboot-20261128/perf20-screen/cpu96-nodeprof-packet/README.md: 793adf9d12a62c3f0977508d6df567857b12d73b
     epyc-root:artifacts/analysis/v11-currentboot-20261128/perf20-screen/cpu96-profidentity-build/README.md: 75421462ec2efd40660e9c71e2c8d91e7675f20d
 ---

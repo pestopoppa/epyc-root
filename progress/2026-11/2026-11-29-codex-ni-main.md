@@ -74,3 +74,9 @@ Accuracy395×2 and six matrix families are rebound and source-checked offline; n
 CPU instrumentation8ba and tests-only2ecc are published on the experimental fork. Full CPU controls/linkage and actual4/2OMP toy identity/publication/off-parity/cap tests pass; Linux/shared/OpenMP scope only, no model. The new six-visit shallow/deep stock/twinOFF/twinON packet is source-staged and held for root review. GPU prefill source audit reconciles368/736 joins and454.781ms exclusive FFN time atP1024; source client compiles/fenced host checks and10fixtures pass, no GPU query/timing. Standalone fused staging remains an unmeasured6.43% proxy, portfolio only. All four20% goals remain unproven.
 
 Next: kernel owner reviews and publishes bounded CPU/GPU diagnostic packets after checkpoint retirement; campaign owner advances signed accuracy; the operator receives the exact matrix runtime decision package.
+
+## Publication boundary review
+
+Quality r4 is now explicitly filed PASS/CARRY_ON_TESTED_CASES with raw scratch retained; receipt shorthand refused because the box title omitted run lineage, so owner verdict-json filing recorded the finished graded result. Corrected CPU node-profile publisher rehearsal has zero refusals; worker/reader/science unchanged and native count zero. The actual 4380-second run remains held until all metadata retires. Six matrix publisher rehearsals each have only the operator runtime refusal; exact spec/log hashes and process retirement reviewed, scope package prepared. No operator artifact or matrix publication created. GPU N512 packet remains held for independent numerical-reference, typed-completion and custody repairs. No performance result follows from publication checks. [no-belief: protocol and publication preparation]
+
+Next: kernel owner starts separately fenced CPU readiness and admitted node attribution; operator receives the scoped matrix release package.
