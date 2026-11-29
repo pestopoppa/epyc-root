@@ -29,7 +29,7 @@
   },
   "gpu_stage_oracle": {
     "private_path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/perf20-c22-i8pc-f16-stage-oracle-20261129",
-    "state": "CPU_BUILT_HOST_VALIDATED_GPU_UNRUN",
+    "state": "PASS_STANDALONE_OPERATOR_ONLY_5_CASES",
     "sha256": {
       "BUILD-RECEIPT.CONTRACT.md": "515a8b6bdcd8a2bee8a512b3d924282182ef2eb9d981201d1c110f5fceed8968",
       "PREDECESSOR-PROPOSED.sha256": "9c2c22ff5718efab40013ba8783f88d9e04c0ef476730f16d83d8762a46efb8b",
@@ -48,12 +48,15 @@
       "spec.PROPOSED.json": "fe8c2a37b0b3f567c08661df56afa196d4f667762eed0793f31b493466b88fa7",
       "test_actual_keeper_lease.py": "63861a18a13e740c737932b1e23933b9e1e94c29e292179f3a10be0617c5541c",
       "test_case_records.py": "5861d700a2c9c04a41bfe230e155196ce3f1ab3d49fd0dec6d14e805d9cbd104"
-    }
+    },
+    "runtime_source_seal_sha256": "8041cb99d7af641a285acbe9f2364ea694c17fd3448109ce3e17ad1fa43145f7"
   },
   "cpu_score_oracle": {
     "private_path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/qsa-score-epilogue-oracle-PROPOSED",
-    "state": "PROPOSED_UNEXTRACTED_UNCOMPILED_UNRUN",
-    "sha256": {
+    "state": "PASS_BOUNDED_MODEL_FREE_6_CASES",
+    "result_sha256": "e2dbcf84767ebc4eca5d7c660631da507478ace9cdaca784d53f2b6d53b81a66",
+    "qualification_sha256": "05a615a656936e67402e706f37de445f0b8677f5dd9d779aec5d5f2667695212",
+    "pre_execution_sha256": {
       "README.md": "b9b3c7ebaf3b34779262791fa9c5c583eb7818bf8d85444dee0175bf62abf13c",
       "SHA256SUMS": "d71756aa6166a051296254ee5848cfabfcb9ee369d655c12766ca34b7db64399",
       "STATUS": "30e13ded188b0f24e27fe7be1abe53dc8e463f152744252f61f35edff08d1675",

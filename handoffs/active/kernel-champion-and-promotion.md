@@ -3339,11 +3339,23 @@ These are the signed experimental model/device checks. Production promotion and 
       · owner: codex-ni-main
       · inputs: private packet `perf20-screen/qsa-committed-key-oracle-20261129-r2` and first-attempt receipts under the native-matrix packet root; H4/IQK1/top-k mode1, compiled and executed once after R5 handback. The six-block k5/effective8 fixture does not establish real k2048 coverage.
 
-- [ ] **C22-QSA-SCORE-EPILOGUE-ORACLE** [non-inference] Establish an exact real-operator oracle for a prefill scorer sink that omits the full four-head score matrix.
-      · done when: the actual selected F32 tinyBLAS path and full-shape template/tail choices are retained; rounded outputs, stock ReLU and ordered-double head reduction, final score bytes and ordered top-k ties match; arithmetic-negative controls reject; any path mismatch closes the variant without speed inference.
-      · gate: source-only unextracted/uncompiled/unrun packet; require post-R5 CPU assignment, matching compiler/build/loader proof, stock-versus-instrumented-OFF equivalence and all bounded controls before further integration. No model, serving implementation or performance nomination.
+- [ ] **C22-QSA-KEY-LIVE** [non-inference] Validate the default-OFF committed post-RoPE key cache through actual CPU graph and memory lifecycle hooks before an unscored server comparison.
+      · done when: the exact selected5b1 control archive and sealed17-path private patch bind the compiled image; the full server links and default-OFF, exact key/logit bytes, tied IDs, prompt chunking, five-row speculative reject/reuse, trim/reset/restore/shift/failure and existing MTP/RoPE tests pass with complete process retirement, or a conclusive scoped stop is filed. Preserve each fixable intermediate failure; it cannot establish live correctness. This stage cannot establish the untested HTTP scheduler seam or speed.
+      · gate: private q2 build and synthetic traveling tests only, ordinary acquired claim; selected compiler/options, GPU fence, own RSS/deadline/subreaper custody. No model, HTTP run, timing, production mutation or public kernel source push.
       · owner: codex-ni-main
-      · inputs: private `perf20-screen/qsa-score-epilogue-oracle-PROPOSED`; source design retained in `/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/qsa-committed-key-oracle-20261129/PREFILL-SCORE-SCREEN.md`; `artifacts/analysis/v11-currentboot-20261128/PERF20-POST-R5-PROPOSED.md`.
+      · inputs: private R1 source seal00c8db8a and corrected qsa-key-live-R2-PROPOSED seale13ae1e8486a0b441d60a7957846f2b33fc99a8e902d07f1685f5b252d3f5a1e; [bounded key oracle](../../artifacts/analysis/v11-currentboot-20261128/CPU-QSA-KEY-ORACLE-SUMMARY.json).
+
+- [x] **C22-QSA-KEY-LIVE-R1** [non-inference] Retain the first compiled live-cache admission failure and actual process retirement before a source correction. ✅ 2026-11-29 [belief: cc] FAIL_ADMISSION_GUARD:full build/6 inherited tests pass; positive declined before first view; default test unrun; source cause found; all descendants retired
+      · done when: selected parent/patch/compiler and first failed assertion, six passing inherited tests, unrun default-OFF case, exact source cause and retired/released claim are recorded without a cache fidelity or speed claim.
+      · gate: completed first attempt only; no retry or changed source in the retained image.
+      · owner: codex-ni-main
+      · inputs: `artifacts/analysis/v11-currentboot-20261128/CPU-QSA-KEY-LIVE-R1.json`.
+
+- [x] **C22-QSA-SCORE-EPILOGUE-ORACLE** [non-inference] Establish an exact real-operator oracle for a prefill scorer sink that omits the full four-head score matrix. ✅ 2026-11-29 [belief: cc] PASS_BOUNDED_MODEL_FREE:6/6 stock/OFF parity,4/4 ON byte/ordered-ID parity; actual AVX512 tiles and negative controls;1/2/4 workers, no live/96-worker proof
+      · done when: the actual selected F32 tinyBLAS path and full-shape template/tail choices are retained; rounded outputs, stock ReLU and ordered-double head reduction, final score bytes and ordered top-k ties match; arithmetic-negative controls reject; any path mismatch closes the variant without speed inference.
+      · gate: bounded model-free six-case PASS after R5 retirement and q0 build claim, with matched compiler/build/loader and stock/OFF equivalence. Actual CPU graph integration, CPU96 and matched prefill remain separate; no model or speed nomination.
+      · owner: codex-ni-main
+      · inputs: private `perf20-screen/qsa-score-epilogue-oracle-PROPOSED`; source design retained in `/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/qsa-committed-key-oracle-20261129/PREFILL-SCORE-SCREEN.md`; `artifacts/analysis/v11-currentboot-20261128/PERF20-POST-R5-PROPOSED.md`; [scorer result](../../artifacts/analysis/v11-currentboot-20261128/C22-QSA-SCORE-EPILOGUE-RESULT.md).
 
 - [x] **C22-Q38FN-SIGNED-ACCURACY** [inference] Complete the signed Q38FN accuracy screen on the actual architect_general CPU recipe and the bound experimental image. ✅ 2026-11-29 [belief: cc] PASS_CURRENT_BOOT:790 outcomes, zero errors, caps9/10; MMLU193 −0.518pp/GPQA189 −1.587pp within original5pp rule; independent replay and retirement
       · done when: Both reference and candidate have 395 audited item outcomes (MMLU-Pro 200 and GPQA 195), effective sampling and truncation/error custody, model/runtime and actual t96 placement proof, and a PASS or explicit FAIL under the existing signed gate.

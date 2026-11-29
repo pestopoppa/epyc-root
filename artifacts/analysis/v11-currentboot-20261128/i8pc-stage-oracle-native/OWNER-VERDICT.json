@@ -1,0 +1,5 @@
+{
+  "verdict": "pass",
+  "filed_by": "codex-ni-main",
+  "rationale": "PASS_STANDALONE_OPERATOR_ONLY: all five frozen exact-parent unpack/H20 versus fused staging cases complete under normal keeper. Zero native F16 bit mismatches, zero independent finite IEEE mismatches. Nonfinite sentinel outputs compare parent/candidate raw bits under original protocol; independent IEEE check excludes nonfinite products. Exact source/binary, mapped device and child custody retained. Native11:07:39\u201311:07:40.899, child3695253 reaped with two empty KFD samples; engine complete11:07:44, poller dead independently. No timings, model, registered route or served speedup. Original agent-loop hold unchanged; no override/reboot. No reclaim."
+}

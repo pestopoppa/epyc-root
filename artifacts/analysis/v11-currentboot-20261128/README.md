@@ -21,3 +21,5 @@ The completed CPU observer capture exceeded its 5% cost limits and is structural
 The exact N512 FFN-down local candidate is 1.80545× faster than its operator incumbent. Corrected exposure is 104.353380 ms of 1302.547 ms prefill, so perfect N512-only transfer projects 1.03706573×. R3 passed all four operator controls but stopped in its first unscored OFF parser. Strict retained-log reconstruction recovers OFF dispatch; ON, timing pairs and served quality remain unmeasured. All captured R3 processes retired. [Candidate and incomplete transfer](../../../docs/reports/perf20-c22-n512-down-20261129.md). None of the four incremental CPU/GPU decode/prefill 1.20× goals is established.
 
 Next: kernel owner advances the separately authorized matrix release and bounded kernel integration checks. No reboot or production change.
+
+Latest post-R5 results: [CPU scorer six-case oracle](C22-QSA-SCORE-EPILOGUE-RESULT.md) and [MI210 staging five-case native oracle](i8pc-stage-oracle-native/README.md) passed their bounded correctness checks. CPU96/live graph and GPU route/timing/served transfer remain separate. All four incremental1.20× goals remain unproven.

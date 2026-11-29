@@ -1,0 +1,9 @@
+{
+  "by": "codex-ni-main",
+  "at": "2026-11-29T11:05:41.570743+00:00",
+  "source_seal_sha256": "8041cb99d7af641a285acbe9f2364ea694c17fd3448109ce3e17ad1fa43145f7",
+  "main_checkpoint": "51b0c210e033ce8038f3c582c19f3a47a1b64882",
+  "scope": "Keeper startup unit, then five fixed extracted-operator numerical cases only; no timing, model or serving change. User-directed kernel implementation and compute use, without reboot. Exact row passes deployed hold checks; original agent loop remains held.",
+  "build_review": "Exact retained compile/source/binary/mode proof and CPU reference/physical-fence fixtures reviewed; native differences FAIL, shared IEEE discrepancy UNKNOWN.",
+  "budget": "No override; ordinary publisher and keeper admission required."
+}

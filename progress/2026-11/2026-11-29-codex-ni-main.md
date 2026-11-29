@@ -184,3 +184,17 @@ Under an acquired q0 offline claim, CPU key oracleR2 passed first attempt:174 po
 The staging oracle compiled with exact retained HIP flags and passed16,252,928 independent CPU reference cases plus7 physically GPU-fenced keeper/custody fixtures. Embedded modes and half instructions verified. Administrative mode-parser suffix failures/fixes are preserved; no operator source changed. All compiler/proof descendants retired10:43:06. No native GPU equivalence or speed result. q0 released; root checkpoint uses separately acquired q1 through10:57. Private default-OFF CPU cache integration is now in source-only implementation, preserving ordinary MTP-chain suffix rollback and chunked prefill; no serving cache has run.
 
 Next: kernel owner publishes this scoped checkpoint, seals the separately reviewed GPU numerical oracle, then validates actual cache lifecycle integration and matched performance. All four1.20× goals remain unproven.
+
+## 11:10Z — native GPU staging and CPU scorer oracles pass
+
+The normal MI210 keeper completed all five extracted packed-I8PC→F16 cases at11:07:40.899, PASS_STANDALONE_OPERATOR_ONLY. Parent/candidate F16 bits and independent finite IEEE checks have zero mismatches; nonfinite sentinel parity uses the original raw-bit rule. Actual child3695253 reaped, two empty KFD samples by11:07:40.897, engine ended11:07:44 and root independently verified poller/child absence. Filed pass without reclaim. No model, serving route, timing or speed claim. Separate source review corrected an assumption: the timed parent is one full-tensor unpack into pool scratch plus one full H20; only load-time in-place packing uses its shape-dependent scratch partition. Prompt ubatch512/508/4 is separate.
+
+The matched CPU scorer oracle completed six synthetic stock/witness-OFF/ON fixtures, exact applicable bytes/ordered IDs, actual tile maps and negative/fallback controls. Root independently replayed its saved result. Worker1/2/4 coverage includes T2047/2048 but excludes96-worker and live serving proof. All descendants retired11:07:15 and q0 released. Root's prior metadata grant retired before native; fresh q1 results claim ends11:22. The default-OFF real QSA cache is now authorized for a separately claimed q2 private build and traveling tests, with no real model or HTTP run.
+
+Next: kernel owner publishes both scoped correctness results and their conclusion records, reviews actual cache integration tests, and measures GPU stage cost only under a separately reviewed matched protocol. All four incremental1.20× goals remain unproven.
+
+## 11:15Z — first live-cache build exposes admission bug
+
+The full private server and traveling tests built from the17-path patch. Six inherited tests passed, then the new positive case failed cache.is_open before its first decode view; stop-on-failure left the separate default-OFF case unrun. All descendants retired11:12:58.122 and q2 released. Source cause: the candidate rejected rowexact_enabled=true, which is the selected context's normal default and distinct from server SPEC_EXACT_OFF. The intended R5 recipe would also have been declined. This is an implementation admission failure, with no live cache fidelity/performance outcome. The immutable R1 image/logs remain preserved.
+
+Next: kernel owner reviews a minimal source correction that preserves stock row-exact policy and invalidates open epochs on a real policy change, then admits a fresh bounded build.
