@@ -440,7 +440,8 @@ The typed-decision plane measured 11.98x (native id-only) at 15/16 agreement on 
 2026-10-07 MAIN accepts the fixed-verdict descriptive-summary source and its prospective conformance companion after original4/4, full source/API custody review and normal APP publication; [scope](../../artifacts/ni08/hs19d-p0-summary-source-20261007/README.md). Broader P0/template and unknown native fields remain separate; counts ungraded, no historical or global-corpus warrant.
 
 2026-10-07 MAIN accepts HS4-P6-SOURCE after exact source publication and original11/11, complete source/API custody and unchanged shared grade; [bounded acceptance](../../artifacts/ni08/hs4-p6-exploration-source-20261007/README.md). Parent catalog-growth acceptance and actor deployment remain open. ✅ 2026-10-07
-- [ ] **HR-COMPACTION-AUTHORITY** [non-inference] Trace trusted user turns from ingress to approval after compaction and resume, then exercise inert fixtures for exact content, order, provenance and completeness.
+- [x] **HR-COMPACTION-AUTHORITY** [non-inference] Trace trusted user turns from ingress to approval after compaction and resume, then exercise inert fixtures for exact content, order, provenance and completeness. ✅ 2026-11-29 [belief: cc]
+      Authority audit and inert matrix complete, with absent authenticated-turn provenance explicitly recorded. Static deny-all delegation defect repaired. [Receipt and scope](../../docs/reports/hr-compaction-authority-20261129.md).
       · done when: HR-COMPACTION-AUTHORITY.json contains the pinned incumbent, inputs, per-item outcomes, missing cases and disposition under the acceptance conditions above.
       · gate: none
       · inputs: research/deep-dives/intake-nov28-gdn-serving/intake-3042.md
@@ -1877,7 +1878,8 @@ Operator-approved Stage-3 amendment (plan sha256 2edfb0662f61e1254e7dc5e2b21888e
     - **Refused:** private, loopback, link-local, metadata, IPv6, numeric-literal and `file://` destinations. Redirects are not followed.
     - **Switch:** default ON via `http_post_guard`, pinned observe-only for the autopilot, with kill switch `ORCHESTRATOR_HTTP_POST_GUARD=0`.
     - **Residual:** there is no connect-time DNS pinning, so a rebind between the check and the connect is still open. [no-belief: build/landing]
-- [ ] **FAIL-GROUP-SPLICE-AUDIT** [non-inference] Audit retained all-fail trajectory groups for reproducible environment state, a bounded repair point and verifiable continuation. Count recoverable groups before proposing any training or changing MemRL rewards.
+- [x] **FAIL-GROUP-SPLICE-AUDIT** [non-inference] Audit retained all-fail trajectory groups for reproducible environment state, a bounded repair point and verifiable continuation. Count recoverable groups before proposing any training or changing MemRL rewards. ✅ 2026-11-29 [belief: cc]
+      Initial 80-observation / 111-phase census complete. No fully verified same-policy all-fail group or held-out model continuation qualifies. [Receipt and scope](../../docs/reports/fail-group-splice-audit-20261129.md).
       · done when: Freeze same-policy group membership, exact task environment, tools, rollouts and rewards; hold out tasks. Record all failures including infra faults, repairability, local success and continuation success separately. Advance a training proposal only if at least one held-out repair verifies end to end and usable counts support the planned comparison; never relabel terminal failures from local success alone.
       · gate: none        · inputs: `research/deep-dives/intake-nov27-kernel-systems/stage3-plan.md` `research/deep-dives/intake-nov27-kernel-systems/intake-3014.md`
 

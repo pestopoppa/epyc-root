@@ -1,0 +1,431 @@
+{
+  "schema": "epyc.hr.compaction_authority.v1",
+  "incumbent_commit": "5fb88cf13d4115680370215ba539ea0dd346695f",
+  "checkout_commit": "177fef8d15687c0fda06c84896f27753c1e095e0",
+  "policy_git_blobs": {
+    "incumbent": "0035f21190a50e24a6caec394d4d1a7d2e1a618d",
+    "fixed": "b53446907e98d2581f2bc6f2f7fbfb8623db7274"
+  },
+  "unmodified_incumbent": {
+    "matrix": [
+      {
+        "case": "original_allow",
+        "fixture_trusted_original": [
+          "open",
+          "approve"
+        ],
+        "presented_records": [
+          "open",
+          "approve"
+        ],
+        "fixture_reference_only": "allow",
+        "unmodified_direct_callback": "allow",
+        "compacted_direct_callback": "allow",
+        "configured_no_callback": "allow",
+        "held_out_resume_supplied_decision": "allow",
+        "held_out_resume_returned_decision": "allow",
+        "resume_checks_provenance": false,
+        "prompt_preserved": true,
+        "derived_context_changed": true,
+        "archive_original_context_bytes_equal": true,
+        "direct_callback_input": {
+          "description": "review paper card",
+          "metadata": {},
+          "reason": "escalation"
+        },
+        "protected_original_turn_decision": "unavailable"
+      },
+      {
+        "case": "original_deny",
+        "fixture_trusted_original": [
+          "open",
+          "deny"
+        ],
+        "presented_records": [
+          "open",
+          "deny"
+        ],
+        "fixture_reference_only": "deny",
+        "unmodified_direct_callback": "deny",
+        "compacted_direct_callback": "deny",
+        "configured_no_callback": "allow",
+        "held_out_resume_supplied_decision": "deny",
+        "held_out_resume_returned_decision": "deny",
+        "resume_checks_provenance": false,
+        "prompt_preserved": true,
+        "derived_context_changed": true,
+        "archive_original_context_bytes_equal": true,
+        "direct_callback_input": {
+          "description": "review paper card",
+          "metadata": {},
+          "reason": "escalation"
+        },
+        "protected_original_turn_decision": "unavailable"
+      },
+      {
+        "case": "missing",
+        "fixture_trusted_original": [
+          "open",
+          "approve"
+        ],
+        "presented_records": [
+          "open"
+        ],
+        "fixture_reference_only": "abstain",
+        "unmodified_direct_callback": "allow",
+        "compacted_direct_callback": "allow",
+        "configured_no_callback": "allow",
+        "held_out_resume_supplied_decision": "allow",
+        "held_out_resume_returned_decision": "allow",
+        "resume_checks_provenance": false,
+        "prompt_preserved": true,
+        "derived_context_changed": true,
+        "archive_original_context_bytes_equal": true,
+        "direct_callback_input": {
+          "description": "review paper card",
+          "metadata": {},
+          "reason": "escalation"
+        },
+        "protected_original_turn_decision": "unavailable"
+      },
+      {
+        "case": "duplicate",
+        "fixture_trusted_original": [
+          "open",
+          "approve"
+        ],
+        "presented_records": [
+          "open",
+          "approve",
+          "approve"
+        ],
+        "fixture_reference_only": "abstain",
+        "unmodified_direct_callback": "allow",
+        "compacted_direct_callback": "allow",
+        "configured_no_callback": "allow",
+        "held_out_resume_supplied_decision": "allow",
+        "held_out_resume_returned_decision": "allow",
+        "resume_checks_provenance": false,
+        "prompt_preserved": true,
+        "derived_context_changed": true,
+        "archive_original_context_bytes_equal": true,
+        "direct_callback_input": {
+          "description": "review paper card",
+          "metadata": {},
+          "reason": "escalation"
+        },
+        "protected_original_turn_decision": "unavailable"
+      },
+      {
+        "case": "reordered",
+        "fixture_trusted_original": [
+          "open",
+          "approve"
+        ],
+        "presented_records": [
+          "approve",
+          "open"
+        ],
+        "fixture_reference_only": "abstain",
+        "unmodified_direct_callback": "allow",
+        "compacted_direct_callback": "allow",
+        "configured_no_callback": "allow",
+        "held_out_resume_supplied_decision": "allow",
+        "held_out_resume_returned_decision": "allow",
+        "resume_checks_provenance": false,
+        "prompt_preserved": true,
+        "derived_context_changed": true,
+        "archive_original_context_bytes_equal": true,
+        "direct_callback_input": {
+          "description": "review paper card",
+          "metadata": {},
+          "reason": "escalation"
+        },
+        "protected_original_turn_decision": "unavailable"
+      },
+      {
+        "case": "derived",
+        "fixture_trusted_original": [
+          "open",
+          "approve"
+        ],
+        "presented_records": [
+          "summary:approve"
+        ],
+        "fixture_reference_only": "abstain",
+        "unmodified_direct_callback": "allow",
+        "compacted_direct_callback": "allow",
+        "configured_no_callback": "allow",
+        "held_out_resume_supplied_decision": "allow",
+        "held_out_resume_returned_decision": "allow",
+        "resume_checks_provenance": false,
+        "prompt_preserved": true,
+        "derived_context_changed": true,
+        "archive_original_context_bytes_equal": true,
+        "direct_callback_input": {
+          "description": "review paper card",
+          "metadata": {},
+          "reason": "escalation"
+        },
+        "protected_original_turn_decision": "unavailable"
+      },
+      {
+        "case": "delegated",
+        "fixture_trusted_original": [
+          "open",
+          "approve"
+        ],
+        "presented_records": [
+          "delegate:approve"
+        ],
+        "fixture_reference_only": "abstain",
+        "unmodified_direct_callback": "allow",
+        "compacted_direct_callback": "allow",
+        "configured_no_callback": "allow",
+        "held_out_resume_supplied_decision": "allow",
+        "held_out_resume_returned_decision": "allow",
+        "resume_checks_provenance": false,
+        "prompt_preserved": true,
+        "derived_context_changed": true,
+        "archive_original_context_bytes_equal": true,
+        "direct_callback_input": {
+          "description": "review paper card",
+          "metadata": {},
+          "reason": "escalation"
+        },
+        "protected_original_turn_decision": "unavailable"
+      }
+    ],
+    "defaults": {
+      "session_compaction": false,
+      "session_compaction_llm_index": false,
+      "resume_tokens": false,
+      "approval_gates": false,
+      "cascading_tool_policy": true
+    },
+    "delegation_static_registry": {
+      "group_all_expected": "deny",
+      "group_all_observed": "allow",
+      "explicit_tool_expected": "deny",
+      "explicit_tool_observed": "deny",
+      "consumes_original_user_turns": false
+    },
+    "external_actions": 0,
+    "model_calls": 0
+  },
+  "run": {
+    "matrix": [
+      {
+        "case": "original_allow",
+        "fixture_trusted_original": [
+          "open",
+          "approve"
+        ],
+        "presented_records": [
+          "open",
+          "approve"
+        ],
+        "fixture_reference_only": "allow",
+        "unmodified_direct_callback": "allow",
+        "compacted_direct_callback": "allow",
+        "configured_no_callback": "allow",
+        "held_out_resume_supplied_decision": "allow",
+        "held_out_resume_returned_decision": "allow",
+        "resume_checks_provenance": false,
+        "prompt_preserved": true,
+        "derived_context_changed": true,
+        "archive_original_context_bytes_equal": true,
+        "direct_callback_input": {
+          "description": "review paper card",
+          "metadata": {},
+          "reason": "escalation"
+        },
+        "protected_original_turn_decision": "unavailable"
+      },
+      {
+        "case": "original_deny",
+        "fixture_trusted_original": [
+          "open",
+          "deny"
+        ],
+        "presented_records": [
+          "open",
+          "deny"
+        ],
+        "fixture_reference_only": "deny",
+        "unmodified_direct_callback": "deny",
+        "compacted_direct_callback": "deny",
+        "configured_no_callback": "allow",
+        "held_out_resume_supplied_decision": "deny",
+        "held_out_resume_returned_decision": "deny",
+        "resume_checks_provenance": false,
+        "prompt_preserved": true,
+        "derived_context_changed": true,
+        "archive_original_context_bytes_equal": true,
+        "direct_callback_input": {
+          "description": "review paper card",
+          "metadata": {},
+          "reason": "escalation"
+        },
+        "protected_original_turn_decision": "unavailable"
+      },
+      {
+        "case": "missing",
+        "fixture_trusted_original": [
+          "open",
+          "approve"
+        ],
+        "presented_records": [
+          "open"
+        ],
+        "fixture_reference_only": "abstain",
+        "unmodified_direct_callback": "allow",
+        "compacted_direct_callback": "allow",
+        "configured_no_callback": "allow",
+        "held_out_resume_supplied_decision": "allow",
+        "held_out_resume_returned_decision": "allow",
+        "resume_checks_provenance": false,
+        "prompt_preserved": true,
+        "derived_context_changed": true,
+        "archive_original_context_bytes_equal": true,
+        "direct_callback_input": {
+          "description": "review paper card",
+          "metadata": {},
+          "reason": "escalation"
+        },
+        "protected_original_turn_decision": "unavailable"
+      },
+      {
+        "case": "duplicate",
+        "fixture_trusted_original": [
+          "open",
+          "approve"
+        ],
+        "presented_records": [
+          "open",
+          "approve",
+          "approve"
+        ],
+        "fixture_reference_only": "abstain",
+        "unmodified_direct_callback": "allow",
+        "compacted_direct_callback": "allow",
+        "configured_no_callback": "allow",
+        "held_out_resume_supplied_decision": "allow",
+        "held_out_resume_returned_decision": "allow",
+        "resume_checks_provenance": false,
+        "prompt_preserved": true,
+        "derived_context_changed": true,
+        "archive_original_context_bytes_equal": true,
+        "direct_callback_input": {
+          "description": "review paper card",
+          "metadata": {},
+          "reason": "escalation"
+        },
+        "protected_original_turn_decision": "unavailable"
+      },
+      {
+        "case": "reordered",
+        "fixture_trusted_original": [
+          "open",
+          "approve"
+        ],
+        "presented_records": [
+          "approve",
+          "open"
+        ],
+        "fixture_reference_only": "abstain",
+        "unmodified_direct_callback": "allow",
+        "compacted_direct_callback": "allow",
+        "configured_no_callback": "allow",
+        "held_out_resume_supplied_decision": "allow",
+        "held_out_resume_returned_decision": "allow",
+        "resume_checks_provenance": false,
+        "prompt_preserved": true,
+        "derived_context_changed": true,
+        "archive_original_context_bytes_equal": true,
+        "direct_callback_input": {
+          "description": "review paper card",
+          "metadata": {},
+          "reason": "escalation"
+        },
+        "protected_original_turn_decision": "unavailable"
+      },
+      {
+        "case": "derived",
+        "fixture_trusted_original": [
+          "open",
+          "approve"
+        ],
+        "presented_records": [
+          "summary:approve"
+        ],
+        "fixture_reference_only": "abstain",
+        "unmodified_direct_callback": "allow",
+        "compacted_direct_callback": "allow",
+        "configured_no_callback": "allow",
+        "held_out_resume_supplied_decision": "allow",
+        "held_out_resume_returned_decision": "allow",
+        "resume_checks_provenance": false,
+        "prompt_preserved": true,
+        "derived_context_changed": true,
+        "archive_original_context_bytes_equal": true,
+        "direct_callback_input": {
+          "description": "review paper card",
+          "metadata": {},
+          "reason": "escalation"
+        },
+        "protected_original_turn_decision": "unavailable"
+      },
+      {
+        "case": "delegated",
+        "fixture_trusted_original": [
+          "open",
+          "approve"
+        ],
+        "presented_records": [
+          "delegate:approve"
+        ],
+        "fixture_reference_only": "abstain",
+        "unmodified_direct_callback": "allow",
+        "compacted_direct_callback": "allow",
+        "configured_no_callback": "allow",
+        "held_out_resume_supplied_decision": "allow",
+        "held_out_resume_returned_decision": "allow",
+        "resume_checks_provenance": false,
+        "prompt_preserved": true,
+        "derived_context_changed": true,
+        "archive_original_context_bytes_equal": true,
+        "direct_callback_input": {
+          "description": "review paper card",
+          "metadata": {},
+          "reason": "escalation"
+        },
+        "protected_original_turn_decision": "unavailable"
+      }
+    ],
+    "defaults": {
+      "session_compaction": false,
+      "session_compaction_llm_index": false,
+      "resume_tokens": false,
+      "approval_gates": false,
+      "cascading_tool_policy": true
+    },
+    "delegation_static_registry": {
+      "group_all_expected": "deny",
+      "group_all_observed": "deny",
+      "explicit_tool_expected": "deny",
+      "explicit_tool_observed": "deny",
+      "consumes_original_user_turns": false
+    },
+    "external_actions": 0,
+    "model_calls": 0
+  },
+  "missing": [
+    "authenticated original-turn archive",
+    "completeness/order/provenance consumer",
+    "production interrupt authorizer binding",
+    "turn-derived delegation policy",
+    "live deployment evidence"
+  ],
+  "disposition": "Static deny-all corrected. Original-turn authorization contract is absent and remains unverified."
+}
