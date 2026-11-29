@@ -1314,6 +1314,21 @@ The kernel owner retained V5I for the tested single-request greedy Qwen3.8-27B Q
       · gate: none        · owner: codex-ni-main        · row: perf20-c22-n512-down-ftz-20261129-r2
       · inputs: `docs/reports/perf20-c22-attribution-20261129.md` `artifacts/analysis/v11-currentboot-20261128/perf20-screen/gpu-prefill-solution-prep/README.md`
 
+- [ ] **C22-N512-DOWN-SERVED-TRANSFER** [inference] Measure the preserved N512 FFN-down candidate in same-image C22 OFF/ON P1024 serving, retaining incumbent repeats and strict quality.
+      · model: original bound Qwen3.8-27B Q8_0 plus DFlash2 Q8_0, np4, unified Q8_0 KV, original C22 argv/environment and cache erasure; retained P1024 wire085931deb5752d02a3a268b89becefec4f6c3ece03782dbc6ce45d89a86b3059.
+      · build: local experimental7817dc151a1672ca144dc381318ffe99be558d5f, exactce6 plus defaultOFFN512 only; immutableCPU/HIP receipts govern, remote_publish=false; no public push or production change.
+      · metric: fixed-wire request wall and native prefill ms lower, prefill tokens/s higher. Replication unit is visit-pair; three cold requests per visit are nested observations. Report paired gains against both existing2% A/A ceiling and observed repeat noise; no automatic1.20x claim.
+      · rule: unchanged fixed FC C9/FTZ/exactzero/default-repeat controls, exact N512/N2048dispatch and CSV identities, originalN2048preserved, all eightOFF and fourON separate256-token greedy ID streams equal with positive accepted drafts. This supplements canonical release quality; it does not replace KLD or full qualification.
+      · harness: four fixed operator proofs, two unscored actual-served dispatch visits, twoOFF/OFF visit-pairs and four counterbalancedOFF/ON visit-pairs, twelve fresh timing servers; no tracing/preload in scored servers, one server maximum.
+      · region: GPU-q3 MI2100000:43:00.0/KFD25466 exclusive; parent88–95,184–191, children184–191 NUMA3, all helper masks contained; deterministic keeper port.
+      · est: 2520 s provisional floor; four60s operator caps, two100s dispatch caps, twelve130s visit caps, setup300s and keeperENDminus90 reserve. Readiness one separately authorized unscored unit; it cannot shrink the full floor.
+      · pilot: n=1 unscored startup proof; full comparison fixed twelve visits.
+      · stop rule: fixed completion or source, custody, quality, A/A, route, STOP, storage or deadline failure. Preserve partials. No vendor search, retries or positive interim promotion.
+      · done when: the owner files a source-bound same-image transfer/no-transfer or scoped UNKNOWN with actual served-route and exact quality/custody proofs, all fixed control pairs, conservative measured scope and complete captured-process retirement; retain the local candidate and all original failures.
+      · gate: owner reviews final sealed keeper packet and its rehearsal, full source/build/linkage proof and current-boot authority before native; all existing holds apply.
+      · owner: codex-ni-main        · row: perf20-c22-n512-down-transfer-20261129
+      · inputs: `docs/reports/perf20-c22-n512-down-20261129.md` `docs/reports/perf20-c22-attribution-20261129.md`
+
 ### Done
 
 - [x] **RVP-AUD-2** ✅ 2026-08-12 —

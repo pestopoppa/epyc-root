@@ -120,3 +120,11 @@ Next: kernel owner runs GPU readiness/body first after root metadata retirement,
 Normalkeeper r2 started06:26:58 and completed06:27:11 rc0. API606625619/raw606625618 median1.80545x/min1.77197x versus exact C22 incumbent; A/A max1.00955x, sixconfirm pairs,128/243sampled compatible IDs. All unchanged C9 pair/nonzeroFTZ/exactzero checks pass. QKV/down dispatch, exact DSOs, CPUmask, KFD and bounded retirement proofs pass; all capturedPIDs absent/KFDempty verified06:27:49. Trace-conditioned perfecttransfer implies92.93ms saved/1.077x prefill from208.301/1302.547ms exposure, leaving124.16ms for1.20x. No servedclaim, IEEEpass, productionchange or globalfutility. Candidate preserved; next same-image OFF/ON exactshape+N2048regression+unprofiledpp1024 transfer after quietCPU96.
 
 Next: kernel owner files this localresult and starts the separately sealed CPU96 bounded capture.
+
+## 07:29Z — complete CPU trace, failed observer gate
+
+The bounded native capture ran 06:40:08–06:54:17 UTC and stopped at its deep-panel futility check. Three deep visits completed; no shallow visits ran. All 384 generated IDs, input IDs and draft counters matched. The writer and strict reader completed 933 evals and 72 topology keys. OFF/stock passed both 5% phase limits. ON/OFF added 5.433% prefill and 11.252% decode, exceeding both limits. The run is formally filed as an observer-cost failure while retaining native UNKNOWN_STOPPED. Only structural counts are admitted; no family timing projection follows. Captured processes were absent and KFD empty at 06:56:44 UTC.
+
+The N512 source at local experimental commit 7817dc151 built CPU and HIP stores and passed policy tests. The same-image served comparison has a new scoped handoff row; its keeper packet remains under review. No served comparison has launched. Public kernel publication remains held by source AGENTS.md; local validation continues. A separate CPU master-wall prototype passed small model-free tests but has no 96-worker cost result or native qualification.
+
+Next: kernel owner reviews and admits the N512 served comparison after all offline work retires; CPU observer work remains offline.
