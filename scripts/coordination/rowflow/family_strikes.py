@@ -20,8 +20,11 @@ Every reader is fail-soft (a corrupt file reads as empty); writers are atomic.
 """
 from __future__ import annotations
 
+from collections import Counter, defaultdict
+
 import datetime as dt
 import glob
+import hashlib
 import json
 import os
 import re
@@ -125,35 +128,109 @@ def park_reason(flags, stem):
 _HARNESS_SMOKE_RE = re.compile(r"FUTILITY_HARNESS|smoke budget exceeded|before its first progress|reason=stopped", re.I)
 
 
-def _harness_smoke(flags, rid):
-    """True when the recorded GPU smoke failed for a harness/owner reason (budget overrun, first-progress deadline, owner
-    STOP, FUTILITY_HARNESS_*): such smokes say nothing about the candidate, so they never consume the R6 budget
-    (2026-11-26, same rule cx64 applied to strikes; records written before cx64 carry no class, so read the evidence)."""
-    d = os.path.join(flags, "dryrun", rid)
-    for p in sorted(glob.glob(os.path.join(d, "FAIL-*.json"))) + [os.path.join(d, "TERMINAL-smoke.json")]:
+def _harness_smoke(evidence):
+    """The existing R6 exemption, applied to one attempt's verified FAIL record."""
+    classification = evidence.get("failclass")
+    return bool(
+        (isinstance(classification, dict) and classification.get("side") == "harness")
+        or _HARNESS_SMOKE_RE.search(json.dumps(evidence))
+    )
+
+
+def _failure_receipt(flags, rid, ref):
+    """Resolve a publisher's path:digest reference across normal verdict rotation."""
+    if not isinstance(ref, str) or not isinstance(rid, str) or os.path.basename(rid) != rid or rid in ("", ".", ".."):
+        return None
+    path, sep, digest = ref.rpartition(":")
+    directory = rf.dry_dir(flags, rid)
+    basename = os.path.basename(path)
+    if (not sep or not re.fullmatch(r"FAIL-[1-9][0-9]*[.]json", basename)
+            or not re.fullmatch(r"[0-9a-f]{64}", digest)
+            or os.path.realpath(os.path.dirname(path)) != os.path.realpath(directory)):
+        return None
+    live = os.path.join(directory, basename)
+    archives = glob.glob(os.path.join(glob.escape(directory), "superseded", "*", basename))
+    for candidate in [live, *archives]:
         try:
-            rec = json.load(open(p))
-        except (OSError, ValueError):
+            with open(candidate, "rb") as file:
+                raw = file.read()
+            if hashlib.sha256(raw).hexdigest() != digest:
+                continue
+            data = json.loads(raw)
+        except (OSError, ValueError, UnicodeError):
             continue
-        fc = rec.get("failclass") if isinstance(rec.get("failclass"), dict) else {}
-        if fc.get("side") == "harness":
-            return True
-        if _HARNESS_SMOKE_RE.search(json.dumps(rec)):
-            return True
-    return False
+        if isinstance(data, dict) and data.get("id") == rid:
+            return data
+    return None
+
+
+def _legacy_tick(record):
+    rid, stamp = record.get("id"), record.get("at")
+    if isinstance(rid, str) and isinstance(stamp, (int, float)) and not isinstance(stamp, bool):
+        try:
+            return rid, int(stamp)
+        except (OverflowError, ValueError):
+            pass
+    return None
+
+
+def _legacy_failure_refs(record):
+    """Recover old event references from the immediately preceding publisher strike.
+
+    Legacy entries have no attempt ID. Only a unique same-row, same-UTC-second
+    event/strike pair in writer order is admitted. Ambiguous or missing evidence
+    leaves the event charged.
+    """
+    events = Counter(map(_legacy_tick, record["gpu_smokes"]))
+    strikes = defaultdict(list)
+    for strike in record["history"]:
+        if strike.get("ev") == "strike" and strike.get("kind") == "smoke":
+            key = _legacy_tick(strike)
+            if key is not None and events[key] == 1:
+                strikes[key].append(strike)
+    return {key: rows[0] for key, rows in strikes.items() if len(rows) == 1}
+
+
+def _legacy_harness_smoke(flags, event, refs):
+    strike = refs.get(_legacy_tick(event))
+    if strike is None or strike["at"] > event["at"]:
+        return False
+    prefix = f"{event['id']}|smoke|"
+    key = strike.get("key")
+    if not isinstance(key, str) or not key.startswith(prefix):
+        return False
+    failure = _failure_receipt(flags, event["id"], key[len(prefix):])
+    return failure is not None and _harness_smoke(failure)
 
 
 def gpu_smokes_today(flags, stem, now=None):
     now = time.time() if now is None else now
     d = _day(now)
-    return [g for g in load(flags, stem)["gpu_smokes"] if _day(float(g.get("at") or 0)) == d
-            and not (g.get("verdict") != "PASS" and _harness_smoke(flags, g.get("id") or ""))]
+    record = load(flags, stem)
+    legacy = _legacy_failure_refs(record)
+    used = []
+    for smoke in record["gpu_smokes"]:
+        if _day(float(smoke.get("at") or 0)) != d:
+            continue
+        if smoke.get("verdict") == "FAIL":
+            if smoke.get("harness_smoke") is True:
+                continue
+            if "harness_smoke" not in smoke and _legacy_harness_smoke(flags, smoke, legacy):
+                continue
+        used.append(smoke)
+    return used
 
 
-def record_gpu_smoke(flags, rid, verdict, now=None):
+def record_gpu_smoke(flags, rid, verdict, now=None, *, failure_sha=None):
     now = time.time() if now is None else now
     rec = load(flags, stem_of(rid))
-    rec["gpu_smokes"].append({"id": rid, "verdict": verdict, "at": now})
+    event = {"id": rid, "verdict": verdict, "at": now}
+    if verdict == "FAIL":
+        failure = _failure_receipt(flags, rid, failure_sha)
+        event["harness_smoke"] = failure is not None and _harness_smoke(failure)
+        if failure is not None:
+            event["failure_sha256"] = failure_sha
+    rec["gpu_smokes"].append(event)
     _save(flags, rec)
 
 
