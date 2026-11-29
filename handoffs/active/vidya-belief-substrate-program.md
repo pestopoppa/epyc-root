@@ -2,6 +2,24 @@
 **Row**: EVL-47
 **Domain**: research-evaluation
 
+- [ ] **VB-QSA-SCORE-ORACLE-WIRE** [non-inference] Preserve the prospective prefill score oracle's original stock/OFF/ON and actual-dispatch evidence through the existing conformance carrier.
+      · done when: producer records immutable parent/overlay/toolchain/DSO/case identities and all byte/ID/dispatch/tile/negative-control outcomes; the shared grader and planning-context canary pass without a new ladder or performance/live-model warrant.
+      · gate: prospective source only; extractor/compiler/fixtures are unexecuted and no model run is authorized by this task.
+      · owner: codex-ni-main
+      · inputs: `scripts/vidya/adapters/README.md`; private `perf20-screen/qsa-score-epilogue-oracle-PROPOSED`.
+
+- [ ] **VB-QSA-KEY-ORACLE-WIRE** [non-inference] Capture the prospective same-source QSA oracle's native source/input/case/output custody and project it through the existing software-conformance carrier.
+      · done when: the producer writes immutable source/tree/DSO/protocol and fixed-case identities with every outcome; exact key/top-k, hit/rebuild/omission and deliberate-fault results are preserved; the existing shared grader and planning-context canary pass without a new ladder or live/performance claims from synthetic fixtures.
+      · gate: no model/GPU run or historical measurement-warrant reconstruction; the first bounded oracle has executed, but this carrier projection and planning canary remain unimplemented.
+      · owner: codex-ni-main
+      · inputs: `scripts/vidya/adapters/README.md`; private selected `perf20-screen/qsa-committed-key-oracle-20261129-r2`.
+
+- [ ] **VB-I8PC-STAGE-ORACLE-WIRE** [non-inference] Capture the prospective exact-parent packed-I8PC-to-F16 oracle and preserve native device semantics separately from independent IEEE diagnostics and later timing.
+      · done when: parent/compiler/image/input/protocol identities, full bit comparisons, independent diagnostics, route and captured-device/custody records are written before projection; existing carrier/shared grade and planning-context canary pass with no new ladder or byte-proxy speed warrant.
+      · gate: prospective only; no GPU admission or numerical-rule amendment; old/new failures and missing evidence remain visible.
+      · owner: codex-ni-main
+      · inputs: `scripts/vidya/adapters/README.md`; private `perf20-screen/perf20-c22-i8pc-f16-stage-oracle-20261129`; predecessor source/review remain preserved.
+
 - [x] **VB-AK-BW-CENSUS-WIRE** [non-inference] Write the Vidya adapter for the AutoKernel bandwidth census `epyc.autokernel.bw_census.v1` (producer `census_update.py`, live `/mnt/raid0/llm/tmp/ak-bw-census/mi210_bandwidth_census.json`): project each record (warrant = `source_row` + `result_sha256` + `measured_at`) through the existing carrier and `claim_tuple.grade()`, no new ladder. Source row: `scripts/vidya/adapters/README.md`. Feeds box RSL-R5. [no-belief: prospective source-wiring task] ✅ 2026-11-25 [no-belief: adapter wiring; the ledger rows it produces carry their own warrant] Fable gate: adapter projects into ClaimTuple via claim_tuple.grade (no new ladder), refuses records missing source_row/result_sha256/measured_at, gpu->mi210 alias, dropped records reported by ingest; 31 tests pass. Live ingest not yet run (not a done-when clause).
       · done when: the adapter projects census records carrying all three warrant fields and refuses records missing any, its model-free test passes, and the planning-context canary shows a census-derived seed
       · canary artifact: artifacts/analysis/rsl-r5-canary-20261124/ (canary-output.txt [c-cpu]/[c-gpu] census-derived BWS seed in the assembled planner context; cand.json shape_class; research f491243fd)

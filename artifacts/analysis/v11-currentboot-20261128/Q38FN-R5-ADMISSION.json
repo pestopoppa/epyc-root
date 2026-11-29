@@ -1,0 +1,26 @@
+{
+  "row": "ak-c22-prodcfg-quality-q38fn-cpu-20261126-r5",
+  "sha256": {
+    "SOURCE.sha256": "8966f126ab2b6d7521755a2b33ffd4b00d5c7fcacfde1e466f2808ece8bdda8f",
+    "launch.sh": "1462ac6f575a945f043f6457cd6d9f60fd1dd8405040cda48770ae6ced90e34a",
+    "job.py": "62f5edaf3e6af0b4cbfa9b90a4750979411181aaf31b5769bee147ce40100009",
+    "spec.json": "2ddafbd9b42ba0f05a1a38cb242c02681f41ba68f409d8b05d1c66281c8134e5",
+    "binding.json": "eda9fc9903892e539c89a61876b836654bafea7eeae35ff1f74cf5a821b307f1",
+    "authorization.json": "6f5153319607fb1926225982318d7eac203c0056b139655a015731cdb8674e0d"
+  },
+  "readiness_started_utc": "2026-11-29T08:39:53Z",
+  "readiness_pass_utc": "2026-11-29T08:40:55Z",
+  "readiness_items": 4,
+  "readiness_errors": 0,
+  "readiness_truncations": 0,
+  "readiness_quality_gate": false,
+  "native_started_utc": "2026-11-29T08:43:26Z",
+  "maximum_grant_end_utc": "2026-11-30T03:42:00Z",
+  "full_items_per_arm": 395,
+  "full_accuracy_verdict": null,
+  "candidate_commit": "5b1b1b733334e7ec703672b38d0ee085cd6f21b0",
+  "selected_binding_sha256": "43fcf2f47665a408963f78ce42c143577a48465a19b4768693f1f768e28a71f2",
+  "standard_uptime_preflight_met": false,
+  "agent_reboot_prohibited": true,
+  "standing_measurement_policy_amended": false
+}

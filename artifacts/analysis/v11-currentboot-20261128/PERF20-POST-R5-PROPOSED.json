@@ -1,0 +1,69 @@
+{
+  "cpu_key_oracle": {
+    "private_path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/qsa-committed-key-oracle-20261129-r2",
+    "state": "PASS_BOUNDED_MODEL_FREE",
+    "sha256": {
+      "PREDECESSOR.sha256": "fde65f14311ad020630eabc6710d1f2a69d11aa47f3ee8d0bd2236e8fde65db5",
+      "REVIEW.md": "02d638d45874fa32cdad6aa8911e365b5ef8a3d4be4d1a16563554a47962e8a5",
+      "oracle.cpp": "47010585da9d31c8e78f878b215c492b1fc545f4dfde8f84bcb68a22b4fba3ff",
+      "prepare.py": "f6b34798c88dd00475d13094cde92c4b8e35cada25f29a91587d30dafc3ae5b3",
+      "run.sh": "70ec2a544e70f2d705963efde5112974bae1f79d422c20f48ede3c39fc6dac1b"
+    }
+  },
+  "cpu_score_design": {
+    "private_path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/qsa-committed-key-oracle-20261129/PREFILL-SCORE-SCREEN.md",
+    "state": "PROPOSED_UNEXECUTED",
+    "sha256": {
+      "PREFILL-SCORE-SCREEN.md": "59da1426602e2393e2bf3398bb8e50423ecbf394a6331cb7a52350ce0c18023b"
+    }
+  },
+  "gpu_isa_audit": {
+    "private_path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/i8pc-ce6-isa-PROPOSED",
+    "state": "STATIC_EXACT_FUNCTION_DESCRIPTOR_MATCH",
+    "sha256": {
+      "README.md": "1ace7c279543f6583c413a7ce77bab7ca76fa984d854c7945c570b0dcfa324ea",
+      "SOURCE.sha256": "287f9738bd54cf8c80ff5d3c3537754b4715ca3a267bd6e1a45e8aaa9b27e4b7",
+      "audit.py": "2d975a069bd088ceca061e35949b1192e0222838693c73790659d3b23879d352",
+      "run-after-r5.sh": "c173a4d1c319aeb28d4062601ff7408bbbd571681efd3de91d307e2605730729"
+    }
+  },
+  "gpu_stage_oracle": {
+    "private_path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/perf20-c22-i8pc-f16-stage-oracle-20261129",
+    "state": "CPU_BUILT_HOST_VALIDATED_GPU_UNRUN",
+    "sha256": {
+      "BUILD-RECEIPT.CONTRACT.md": "515a8b6bdcd8a2bee8a512b3d924282182ef2eb9d981201d1c110f5fceed8968",
+      "PREDECESSOR-PROPOSED.sha256": "9c2c22ff5718efab40013ba8783f88d9e04c0ef476730f16d83d8762a46efb8b",
+      "PROPOSED.sha256": "ef72c9979491ee9efa19f55b99f064bc58d59c3fb254889c7becdb52a9aae8b3",
+      "PROTOCOL.json": "05d3099d07205956eb26b86b7de7d742feb5fdce78e07ff7f2816af90ebe6d0d",
+      "README.md": "42c41389dbf9aa36a9ac7124f8f64bcfeeb086437d1841b8dcdf0b0dbac8e9ab",
+      "ak_row_harness.py": "bbb91a707b6f71ed1ed435fd34f23a478e994adbcc33572de0974708cf59ea32",
+      "case_records.py": "24b6f19decec897439bbd608284b63cea605403484b1da547bb7eeb7b90704aa",
+      "driver.hip.cpp": "57469ca4d2986856c4d819d09f7a5e827033583dc19eababc5655bafb43e37a0",
+      "extract_parent.py": "0869b78987379aa330c9786abd4241d5dda38b58dc5a432cb74c338e60b1c481",
+      "ieee_half_oracle.h": "06814d0469777cbc2a04cc30ae6ace565b8e58d639525983c91197e79c2362ad",
+      "launch.sh": "f0c55a5ad247807ce2e014ef32b99460e5dd7523bc09facdd57164941fde5c0c",
+      "retirement.py": "926964cdc222ea6b8a2502af7db0d93d48f9c196945327ea6d12bd496e726ad6",
+      "row_guard.py": "b7644a326a95cda8093afdef3833727f0c65a61b8bf2f1614b0755a8629ccdc4",
+      "row_job.py": "03628a1a6c9d7fca4d705929a3464059d6de47475ddf768222b2ace294b987dc",
+      "spec.PROPOSED.json": "fe8c2a37b0b3f567c08661df56afa196d4f667762eed0793f31b493466b88fa7",
+      "test_actual_keeper_lease.py": "63861a18a13e740c737932b1e23933b9e1e94c29e292179f3a10be0617c5541c",
+      "test_case_records.py": "5861d700a2c9c04a41bfe230e155196ce3f1ab3d49fd0dec6d14e805d9cbd104"
+    }
+  },
+  "cpu_score_oracle": {
+    "private_path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/qsa-score-epilogue-oracle-PROPOSED",
+    "state": "PROPOSED_UNEXTRACTED_UNCOMPILED_UNRUN",
+    "sha256": {
+      "README.md": "b9b3c7ebaf3b34779262791fa9c5c583eb7818bf8d85444dee0175bf62abf13c",
+      "SHA256SUMS": "d71756aa6166a051296254ee5848cfabfcb9ee369d655c12766ca34b7db64399",
+      "STATUS": "30e13ded188b0f24e27fe7be1abe53dc8e463f152744252f61f35edff08d1675",
+      "candidate-members.inc": "054a00a3410dcc8e87a5a62ecd19df9019ca9425d7d6ebbf48793f5dadeb2a3b",
+      "designs.sha256": "1f9408483883419ff98ff18656db7c8553266a0a1f6fe9cef0274b262df8b18d",
+      "oracle.cpp": "5682000ff562e204738ffdee22b6cbd2200c2785920764d7a8e69369c55c1569",
+      "prepare.py": "f14803dc7669b93db6af5ede17182024188ba96cfa66b6ec90351015e208eac6",
+      "private-entry.inc": "296891a82e1ad44a6a65fa6f77867ad8a12b608b2b6a0512488a750da9e0a739",
+      "private-hooks.inc": "1d13fea06cebee26be6da15fc225982f228b22b212b747481e7861bc9bb77a7b",
+      "source.sha256": "0a4268a596a8f1209093a360b0dcb66caca66be32763cd3d60b853d580ae1d68"
+    }
+  }
+}

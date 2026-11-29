@@ -1329,6 +1329,40 @@ The kernel owner retained V5I for the tested single-request greedy Qwen3.8-27B Q
       · owner: codex-ni-main        · row: perf20-c22-n512-down-transfer-20261129-r3
       · inputs: `docs/reports/perf20-c22-n512-down-20261129.md` `docs/reports/perf20-c22-attribution-20261129.md`
 
+R3 checkpoint: native attempt failed 08:33:36 UTC in the first unscored OFF parser after four operator controls passed. Standard filing is WITHDRAWN for an unfinished comparison; scientific UNKNOWN retains C22. All captured PIDs were absent and KFD empty at 08:33:37.618888. The bounded OFF-only framing audit below does not supply ON dispatch, timing pairs or served quality; this inference box remains incomplete. Any successor requires separate valid admission after the signed accuracy priority. [Receipts](../../artifacts/analysis/v11-currentboot-20261128/perf20-screen/gpu-prefill-solution-prep/n512-transfer-r3/README.md).
+
+- [x] **N512-R3-OFF-FRAMING-AUDIT** [non-inference] Reconstruct the complete retained OFF dispatch proof without weakening exact shapes, layer identities, symbols or ambiguity rejection. ✅ 2026-11-29 [belief: cc] OFF_ONLY_RECONSTRUCTED: 128 successful exact calls, 64 layers each at512/508/4, 11 malformed cases rejected; ON/timing/quality absent; native failure preserved
+      · done when: the original parser failure is reproduced; only recognized timestamp prefixes and one geometry-matched isolated late route are normalized; the original strict parser proves all 128 successful calls and 64 layers at each logical width; malformed/truncated/interleaved fixtures reject; no ON or timing claim is made.
+      · gate: saved R3 evidence only; no native retry or cap override; original FAIL remains immutable.
+      · owner: codex-ni-main
+      · inputs: `artifacts/analysis/v11-currentboot-20261128/perf20-screen/gpu-prefill-solution-prep/n512-transfer-r3/README.md`
+
+- [x] **C22-I8PC-NARROW-TEMPLATE-AUDIT** [non-inference] Determine whether the hot I8PC template parameters expose an unused narrow-column specialization. ✅ 2026-11-29 [belief: cc] RULED_OUT: P is prefetch depth and AUX cache policy; <2,1> is not narrow columns; exact-image ISA/width and physical costs remain unmeasured
+      · done when: exact-source template meanings and dispatch instantiations are established; inactive-load masking, padded work and unknown width/traffic limits are separated; no unsupported timing or occupancy claim follows.
+      · gate: retained small metadata and exact ce6 source only; no device, build or model run.
+      · owner: codex-ni-main
+      · inputs: `docs/reports/perf20-c22-attribution-20261129.md`
+
+- [x] **C22-I8PC-EXACT-ISA** [non-inference] Bind the hot I8PC function and material descriptor to the final C22 image before importing older instruction conclusions. ✅ 2026-11-29 [belief: cc] STATIC_EXACT_MATCH: function+descriptor matchold;98VGPR/60SGPR/15360LDS/zero scratch;224 dummy lanes store per commit; actual stalls/time unknown
+      · done when: a unique gfx90a function/descriptor tuple is source-, library- and dispatch-bound, byte/mode comparisons admit or reject reuse of the older listing, and dummy LDS writes are inspected under actual EXEC; or a precise unresolved identity is recorded without a scientific stop claim.
+      · gate: after R5 actual handback, one normally assigned offline CPU, 120-second maximum, bounded files, no GPU/model/build and no stall or performance claim.
+      · owner: codex-ni-main
+      · inputs: private `perf20-screen/i8pc-ce6-isa-PROPOSED` source seal287f9738; root review preserves administrative cap limits and baseline identities.
+
+- [ ] **C22-I8PC-STAGE-ORACLE** [inference] Compare extracted exact-parent I8PC unpack/H20 operators with fused packed-to-F16 staging before any route or speed experiment.
+      · model: none; fixed finite/nonfinite and real-packer weight fixtures, including16,252,928 finite half-scale/int8 pairs and64-row/256-K/scratch-batch boundaries.
+      · build: standalone source extraction from ce6fcbbde and existing fused sketcha0fbee35; final compiler/flags/headers/image and FP16/FP32-mode receipts must be content-bound before device work; no serving tree change.
+      · metric(dir): differing output bits and independent IEEE mismatches lower; complete case/custody coverage higher.
+      · rule: exact parent/candidate F16 parity in all five fixed cases and independent finite IEEE checks. Native differences FAIL; shared IEEE discrepancy UNKNOWN with raw counts; no MFMA FTZ waiver or new ladder.
+      · harness: proposed standard keeper controller, one captured child, separate bounded startup plumbing unit with zero main-case credit; raw case/input/output digests and immutable terminal/custody records.
+      · region: exclusive MI2100000:43:00.0/KFD25466; parent88–95,184–191 and child/helpers184–191 NUMA3, HSA0; no listener.
+      · est:420s fixed main floor,720s maximum window; startup child30s, main child120s, keeper END−90 and10s handback reserve; native process512MiB and explicit fixtures128MiB caps.
+      · stop rule: first numerical/IEEE/custody/source/STOP/deadline/budget problem, retaining partial records. No retry, search, GEMM timing or model run.
+      · done when: owner files complete five-case bit/IEEE facts or precise FAIL/UNKNOWN/incomplete scope, with actual captured-process reaping and two spaced empty KFD samples; preserve predecessor and all failures without a served or speed claim.
+      · gate: CPU-built and fenced host/keeper fixtures passed after R5 retirement; device-unrun, no runtime seal, GO, publication or admission yet. Require owner build/boot review, complete runtime seal and every live hold before native.
+      · owner: codex-ni-main        · row: perf20-c22-i8pc-f16-stage-oracle-20261129
+      · inputs: private keeper proposal of that name; `artifacts/analysis/v11-currentboot-20261128/PERF20-POST-R5-PROPOSED.md`.
+
 - [x] **N512-P1024-EXPOSURE-RECONCILE** [non-inference] Reconcile exact N512 exposure against the original P1024 batch boundaries and raw trace before another served comparison. ✅ 2026-11-29 [belief: cc] EXPOSURE_CORRECTED: exact N512 104.353380 ms / 64 dispatches; other 64 are N508; corrected ideal-transfer projection 1.03706573x; served transfer unmeasured
       · done when: every selected compact dispatch maps to its original CSV identity, bounded clock alignment assigns widths independently of aliased tile geometry, combined exclusive time reconciles, the conditional projection is corrected, and raw hashes preserve both the original and corrected interpretations.
       · gate: retained data only; no inference, threshold change or rewriting original native results.

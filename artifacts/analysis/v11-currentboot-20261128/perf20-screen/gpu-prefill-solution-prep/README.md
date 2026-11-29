@@ -2,7 +2,9 @@
 
 The bounded exact-C22 N512 FFN-down screen confirmed a1.80545× local candidate in all six confirmation pairs, above1.00955× maximum A/A noise. Fidelity and custody checks pass; all native processes retired06:27:11UTC and independently verified absent/KFDempty. This is not a served gain. The corrected exact-N512 exposure projects about 1.037× prefill at perfect transfer; the former 1.077× projection included an unchanged N508 batch. [Native result, limits and next transfer gate](n512-native-r2/README.md).
 
-Next: kernel owner runs matched serving transfer after the quiet CPU96 attribution window.
+R3 passed the four operator controls but stopped in the first unscored OFF parser. Strict offline reconstruction recovers the complete OFF census; ON dispatch, timing pairs and served quality remain unmeasured. [R3 failure and independent retirement](n512-transfer-r3/README.md).
+
+Next: kernel owner prioritizes the active signed CPU accuracy run; retain the local candidate and require separate valid admission before any later transfer attempt.
 
 ## Preparation history
 

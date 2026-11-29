@@ -156,3 +156,31 @@ R3 rehearsal now passes the deployed tool. Fresh numerical readiness is submitte
 The signed Q38FN accuracy packet received a read-only readiness review: selected5b1, frozen395×2 items, current live holds and small identity manifests match. Its stale handoff now names the selected image and explicit four-item readiness budget; fresh standard readiness and quiet CPU96 remain pending. The user authorized continuation without reboot; no reboot/reset was taken.
 
 Next: kernel owner completes the fixed R3 transfer after source retirement, then queues signed Q38FN accuracy readiness and the dedicated CPU96 gate.
+
+## 08:45Z — R3 incomplete; signed CPU accuracy started
+
+R3 ran 08:32:55–08:33:36 UTC. Four fixed N512/N2048 operator controls passed; the first unscored OFF parser stopped on timestamp prefixes and async route ordering. Strict retained-data reconstruction recovers 128 successful exact calls and 64 layers at each logical width, rejecting eleven malformed cases. No ON dispatch, timed visit or 256-token served quality stream exists. Scientific UNKNOWN retains C22; normal filing records WITHDRAWN, no reclaim. All captured processes were absent and KFD empty at 08:33:37.618888. The local operator candidate remains valid, with only a conditional 1.03706573× N512-only prefill projection; none of the four incremental 1.20× goals is established.
+
+R5 signed Q38FN CPU readiness started 08:39:53 on CPUs116–119 and passed 08:40:55. Four frozen requests had zero technical errors/truncation; both arms scored one of two, a startup subset only. The normal full CPU96 keeper START is 08:43:26, v10 versus selected5b1 joint binding43fc, 395 items per arm, original scorer/comparator and request cap. Input content, live image and placement proofs precede records. The incumbent is serving; full accuracy remains in progress. The maximum grant ends Nov30 03:42 UTC and releases on completion. The host stays quiet, no tests/builds/Git hooks or GPU work. No reboot/reset; the aged-boot deviation and direct user instruction remain explicit.
+
+Next: kernel owner completes the frozen signed accuracy comparison, then files and publishes the result and retained R3 audit after actual retirement.
+
+## 09:40Z — first accuracy arm complete; post-run source work readied
+
+The incumbent R5 arm completed395 outcomes by09:37:30 UTC, with zero technical errors and nine retained4096-token caps. Captured v10 server1835867 exited. Selected5b1 C22 server2376001 entered the second arm with image/manifest, CPU0–95 and t96 proof. No final quality or performance claim follows before its395 outcomes. The quiet grant continues, with no tests/builds/Git hooks or GPU work.
+
+Source-only preparation produced a real-operator QSA reuse oracle, CPU graph-completion and per-chunk prefill publication seam notes, and an exact-ce6 I8PC ISA audit packet. The supposed narrower template is ruled out: P is prefetch depth and AUX cache policy. A separate source review confirms I8PC weight unpack to naturalQ8 then H20 half2 conversion; F32-to-F16 is the activation route. Retained exclusive weight-stage exposure is201.923185ms, while83.724545ms remains a byte-traffic projection. The exact-parent staging oracle is prepared, unextracted/uncompiled/unrun, with16,252,928 finite pair cases and separate nonfinite/device-semantic checks. Prospective native evidence hooks are tracked before these oracles execute. All prototypes remain private and unqualified.
+
+The six43fc matrix source packets already bind full5b1 CPU/HIP and reconcile the complete signed scope:99 shapes×3 arms +25 independent A/A visits +40 bounded resolution visits =362 maximum. Metadata/source checks do not prove runtime images or measured cells. No regeneration is needed; old21dee tools are historical. The human runtime receipt and VL placement approval remain distinct conditions.
+
+Next: kernel owner completes frozen R5, verifies full process retirement, then validates and publishes the prepared handoffs and runs the bounded post-window checks.
+
+## 10:48Z — signed accuracy filed; first post-window validations pass
+
+R5 ended10:33:17 UTC, PASS original5pp comparator. Both395 outcomes are complete, no errors; caps v10=9/C22=10. Common MMLU193 correct147→146 (−0.518pp), GPQA189 correct122→119 (−1.587pp). Independent original-scorer and arithmetic replay validatesall790, sampling, runtime hashes and physicalCPU0–95/t96. All captured PIDs absent/KFDempty/portclosed after10:33:20.580; standard uptime remains unmet under direct no-reboot instruction. Filed pass with no reclaim. This is selected5b1 quality only, no speed, production or matrix-release claim.
+
+Under an acquired q0 offline claim, CPU key oracleR2 passed first attempt:174 positive byte/ordered-ID events,18/18 bad selectors caught by bytes,294/1044 block chains omitted;1/2/4 workers only, H4/mode1, boundedk5/effective8. Four aggregate-initializer warnings retained. All descendants retired10:36:31. Exact-ce6 static I8PC function/descriptor match the prior audited tuple;98VGPR/60SGPR/15360B LDS/private0/spill0. Full-EXEC dummy LDS stores are confirmed for224 lanes per active commit; physical traffic/stalls/recoverable time remain unknown. Audit descendants retired10:38:13.
+
+The staging oracle compiled with exact retained HIP flags and passed16,252,928 independent CPU reference cases plus7 physically GPU-fenced keeper/custody fixtures. Embedded modes and half instructions verified. Administrative mode-parser suffix failures/fixes are preserved; no operator source changed. All compiler/proof descendants retired10:43:06. No native GPU equivalence or speed result. q0 released; root checkpoint uses separately acquired q1 through10:57. Private default-OFF CPU cache integration is now in source-only implementation, preserving ordinary MTP-chain suffix rollback and chunked prefill; no serving cache has run.
+
+Next: kernel owner publishes this scoped checkpoint, seals the separately reviewed GPU numerical oracle, then validates actual cache lifecycle integration and matched performance. All four1.20× goals remain unproven.

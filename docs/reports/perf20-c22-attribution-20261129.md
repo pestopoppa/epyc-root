@@ -39,3 +39,13 @@ The 2026-11-29 independent raw audit maps all 7,625 compact P1024 events to orig
 Exact N512 therefore covers 64 dispatches, not 128. Perfect transfer of the separate local operator ratio projects 46.554283 ms saved and 1.03706573× plain prefill. This remains observer-sensitive conditional arithmetic, not served performance. [Primary-data reconciliation and hashes](../../artifacts/analysis/v11-currentboot-20261128/perf20-screen/gpu-prefill-solution-prep/n512-exposure-correction/README.md).
 
 Next: kernel owner requires the original graph-enabled route and all-width census in a separately sealed transfer successor before timing.
+
+## I8PC source-only follow-through, 2026-11-29
+
+The old instruction tuple belongs to source6aedfd2ac / HIP af3d6e2b, not final ce6 / HIP cfcef975. The exact-ce6 P2/P5 static join excludes I8PC. The post-R5 offline audit now proves identical 4,824-byte function and 64-byte descriptor hashes, so the older instruction counts transfer to this exact function; the containing object differs. The historical object is189,216 bytes and its function4,824 bytes. A source-budget refusal at the future2MiB object or512KiB notes cap will leave identity unresolved, not establish scientific futility.
+
+The narrower-template hypothesis is ruled out by source: P=2 is register prefetch depth and AUX chooses the weight-load cache policy. `<2,1>` would select GLC, not reduce columns. Runtime M=1…16 is separate. Small widths already mask inactive activation VMEM groups; fixed activation LDS layout and full16-column MFMA remain. A compact width-four staging layout might shrink4608 to1152bytes but does not establish occupancy, physical traffic or time saved. Exact live widths are not resolved by the persistent grid. The exact audit confirms full-EXEC dummy LDS writes for 224 inactive lanes per commit (3,584 logical requested lane-bytes, not measured physical traffic). Matched stall/bandwidth costs must precede a performance nomination. Preserve ordered per-K32 scaling and existing quality controls.
+
+[Exact static findings](../../artifacts/analysis/v11-currentboot-20261128/I8PC-EXACT-CE6-FINDINGS.md). The separately CPU-built fused staging oracle has passed host controls but remains device-unrun.
+
+Next: kernel owner reviews and seals the staging numerical oracle before device execution; actual I8PC cost remains unmeasured.
