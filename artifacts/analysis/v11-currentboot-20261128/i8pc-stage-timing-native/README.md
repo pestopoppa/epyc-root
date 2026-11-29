@@ -6,4 +6,6 @@ Across the retained736-call census, standalone call-weighted savings are91.52281
 
 [Summary](SUMMARY.json) binds all six shape results. [Complete paired records](CASE-OUTCOMES.json.gz), [native log](NATIVE.log), [prelaunch context](CONTEXT.json), [terminal](RESULT.json) and [retirement](KFD-HANDBACK.json) preserve the original source, compiler, protocol, device, grant and output identities. Child914852 reaped and two empty KFD samples ended11:51:21.693; poller911421 and child independently absent afterward. Filed pass without reclaim. Kernel source and binaries remain private.
 
-Next: kernel owner integrates direct staging behind a default-OFF switch on the provisional5b1 base, requires exact OFF/ON registered dispatch and existing N2048 regression, then measures matched unprofiled serving. No promotion follows from this operator result.
+Served followthrough completed: registered-route and graph replay passed, then16 complete serving visits gave median1.020442× native-prefill ratio with1.087730× incumbent A/A and0.862330–1.211092× paired interval. This is inconclusive, with strict quality also unresolved; no C23 fold. [End-to-end evidence](../gpu-prefill-served/README.md).
+
+Next: kernel owner retains the incumbent; the standalone local gain remains valid at its original scope.

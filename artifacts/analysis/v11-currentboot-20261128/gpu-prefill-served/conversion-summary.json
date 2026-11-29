@@ -1,0 +1,466 @@
+{
+  "active_staging_calls": 640,
+  "actual_retired": true,
+  "bootstrap": {
+    "confidence": 0.95,
+    "resamples": 20000,
+    "seed": 20260915,
+    "unit": "whole-process-pair"
+  },
+  "fold_eligible": false,
+  "incomplete_prior_visit_included": false,
+  "keep_eligible": false,
+  "matched_AA_stable": false,
+  "metrics": {
+    "first_token_response_rate": {
+      "absolute_off_on_units_in_visits": true,
+      "fresh_process_aa": [
+        1.0197598817034925,
+        1.087706888521067
+      ],
+      "median": 1.020429474980948,
+      "paired_ci95": [
+        0.8624096426925326,
+        1.2127363101841655
+      ],
+      "ratios_on_over_off": [
+        0.8672058154891968,
+        0.8576134698958684,
+        1.20045142940229,
+        1.2250211909660407,
+        1.0692508624179167,
+        0.971608087543979
+      ]
+    },
+    "q256_decode_tok_s": {
+      "absolute_off_on_units_in_visits": true,
+      "fresh_process_aa": [
+        1.0182870305771698,
+        1.061594558326778
+      ],
+      "median": 1.04994756952501,
+      "paired_ci95": [
+        0.9264627209779634,
+        1.2792161427408504
+      ],
+      "ratios_on_over_off": [
+        1.2319266717749435,
+        1.0183308956274288,
+        0.8345945463284982,
+        1.3265056137067572,
+        1.0663776042081,
+        1.03351753484192
+      ]
+    },
+    "q256_response_tok_s": {
+      "absolute_off_on_units_in_visits": true,
+      "fresh_process_aa": [
+        1.0071915498027284,
+        1.0982822349449497
+      ],
+      "median": 1.071244111964266,
+      "paired_ci95": [
+        0.9595200874782759,
+        1.165480947574323
+      ],
+      "ratios_on_over_off": [
+        1.0750874978587628,
+        1.0674007260697693,
+        0.913107263983083,
+        1.193866177314631,
+        1.1370957178340153,
+        1.0059329109734687
+      ]
+    },
+    "server_prefill_tok_s": {
+      "absolute_off_on_units_in_visits": true,
+      "fresh_process_aa": [
+        1.0197774705955807,
+        1.0877301662573844
+      ],
+      "median": 1.0204422382540215,
+      "paired_ci95": [
+        0.8623299757262844,
+        1.211092027796725
+      ],
+      "ratios_on_over_off": [
+        0.8670881803734941,
+        0.8575717710790748,
+        1.1970761319957473,
+        1.2251079235977027,
+        1.0692842762854704,
+        0.9716002002225724
+      ]
+    }
+  },
+  "new_complete_visits": 9,
+  "qualification_AA_ceiling": 1.02,
+  "quality_differences": [
+    {
+      "arm": "off",
+      "block": "AA1",
+      "df2_proposed_accepted_rounds": [
+        534,
+        178,
+        77
+      ],
+      "first_different_output_token": 87,
+      "matches_parent": false,
+      "parent_df2_proposed_accepted_rounds": [
+        654,
+        160,
+        95
+      ],
+      "parent_token_digest": "c21add293d2048c6d28038e5640d432ca35bd086be156ccc39b5ad417b9c8346",
+      "token_digest": "88bc71b3eacd576e3e72b721aa0cd00d1162f388cb2eeb169cc9a689946d2d57",
+      "visit": 1
+    },
+    {
+      "arm": "off",
+      "block": "AA1",
+      "df2_proposed_accepted_rounds": [
+        535,
+        178,
+        77
+      ],
+      "first_different_output_token": 87,
+      "matches_parent": false,
+      "parent_df2_proposed_accepted_rounds": [
+        654,
+        160,
+        95
+      ],
+      "parent_token_digest": "c21add293d2048c6d28038e5640d432ca35bd086be156ccc39b5ad417b9c8346",
+      "token_digest": "edd5e795df70af2080961ae0f075543fc61d6d77d03c940e0e03bd51358d1e14",
+      "visit": 2
+    },
+    {
+      "arm": "off",
+      "block": "B1",
+      "df2_proposed_accepted_rounds": [
+        673,
+        158,
+        97
+      ],
+      "first_different_output_token": 219,
+      "matches_parent": false,
+      "parent_df2_proposed_accepted_rounds": [
+        654,
+        160,
+        95
+      ],
+      "parent_token_digest": "c21add293d2048c6d28038e5640d432ca35bd086be156ccc39b5ad417b9c8346",
+      "token_digest": "2fd4fcf3aec0d2706e293f1c6ba49bba314401407460c2002f7081360ed64dd9",
+      "visit": 1
+    },
+    {
+      "arm": "on",
+      "block": "B1",
+      "df2_proposed_accepted_rounds": [
+        552,
+        176,
+        79
+      ],
+      "first_different_output_token": 22,
+      "matches_parent": false,
+      "parent_df2_proposed_accepted_rounds": [
+        654,
+        160,
+        95
+      ],
+      "parent_token_digest": "c21add293d2048c6d28038e5640d432ca35bd086be156ccc39b5ad417b9c8346",
+      "token_digest": "5e5d81b56f33ecfca840771f41d94513d951324f327f3dfea1f502b98be2eb63",
+      "visit": 2
+    },
+    {
+      "arm": "on",
+      "block": "B2",
+      "df2_proposed_accepted_rounds": [
+        659,
+        160,
+        95
+      ],
+      "first_different_output_token": 219,
+      "matches_parent": false,
+      "parent_df2_proposed_accepted_rounds": [
+        654,
+        160,
+        95
+      ],
+      "parent_token_digest": "c21add293d2048c6d28038e5640d432ca35bd086be156ccc39b5ad417b9c8346",
+      "token_digest": "2fd4fcf3aec0d2706e293f1c6ba49bba314401407460c2002f7081360ed64dd9",
+      "visit": 1
+    },
+    {
+      "arm": "off",
+      "block": "B2",
+      "df2_proposed_accepted_rounds": [
+        668,
+        159,
+        96
+      ],
+      "first_different_output_token": 34,
+      "matches_parent": false,
+      "parent_df2_proposed_accepted_rounds": [
+        654,
+        160,
+        95
+      ],
+      "parent_token_digest": "c21add293d2048c6d28038e5640d432ca35bd086be156ccc39b5ad417b9c8346",
+      "token_digest": "e37fca07e747d2092deddae1f9b28c852621a851848f981dbe85fd618817e617",
+      "visit": 2
+    },
+    {
+      "arm": "on",
+      "block": "B3",
+      "df2_proposed_accepted_rounds": [
+        662,
+        159,
+        96
+      ],
+      "first_different_output_token": null,
+      "matches_parent": false,
+      "parent_df2_proposed_accepted_rounds": [
+        654,
+        160,
+        95
+      ],
+      "parent_token_digest": "c21add293d2048c6d28038e5640d432ca35bd086be156ccc39b5ad417b9c8346",
+      "token_digest": "c21add293d2048c6d28038e5640d432ca35bd086be156ccc39b5ad417b9c8346",
+      "visit": 1
+    },
+    {
+      "arm": "off",
+      "block": "B3",
+      "df2_proposed_accepted_rounds": [
+        549,
+        176,
+        79
+      ],
+      "first_different_output_token": 87,
+      "matches_parent": false,
+      "parent_df2_proposed_accepted_rounds": [
+        654,
+        160,
+        95
+      ],
+      "parent_token_digest": "c21add293d2048c6d28038e5640d432ca35bd086be156ccc39b5ad417b9c8346",
+      "token_digest": "edd5e795df70af2080961ae0f075543fc61d6d77d03c940e0e03bd51358d1e14",
+      "visit": 2
+    },
+    {
+      "arm": "off",
+      "block": "AA2",
+      "df2_proposed_accepted_rounds": [
+        522,
+        180,
+        75
+      ],
+      "first_different_output_token": 22,
+      "matches_parent": false,
+      "parent_df2_proposed_accepted_rounds": [
+        654,
+        160,
+        95
+      ],
+      "parent_token_digest": "c21add293d2048c6d28038e5640d432ca35bd086be156ccc39b5ad417b9c8346",
+      "token_digest": "fa2d74016490b07b80d96bca04cde9b0088a260311722be89c295359b3701ef1",
+      "visit": 1
+    },
+    {
+      "arm": "off",
+      "block": "AA2",
+      "df2_proposed_accepted_rounds": [
+        550,
+        176,
+        79
+      ],
+      "first_different_output_token": 22,
+      "matches_parent": false,
+      "parent_df2_proposed_accepted_rounds": [
+        654,
+        160,
+        95
+      ],
+      "parent_token_digest": "c21add293d2048c6d28038e5640d432ca35bd086be156ccc39b5ad417b9c8346",
+      "token_digest": "639236ac934f1a58c0949520970c03f42a2f0ae9e0231b3c7e605b2317700753",
+      "visit": 2
+    },
+    {
+      "arm": "off",
+      "block": "B4",
+      "df2_proposed_accepted_rounds": [
+        724,
+        151,
+        104
+      ],
+      "first_different_output_token": 22,
+      "matches_parent": false,
+      "parent_df2_proposed_accepted_rounds": [
+        654,
+        160,
+        95
+      ],
+      "parent_token_digest": "c21add293d2048c6d28038e5640d432ca35bd086be156ccc39b5ad417b9c8346",
+      "token_digest": "6ee13d2ad95937530589a61b8ad90ef0c728021cf1be038a1a6969f39e8b205f",
+      "visit": 1
+    },
+    {
+      "arm": "on",
+      "block": "B4",
+      "df2_proposed_accepted_rounds": [
+        535,
+        178,
+        77
+      ],
+      "first_different_output_token": 87,
+      "matches_parent": false,
+      "parent_df2_proposed_accepted_rounds": [
+        654,
+        160,
+        95
+      ],
+      "parent_token_digest": "c21add293d2048c6d28038e5640d432ca35bd086be156ccc39b5ad417b9c8346",
+      "token_digest": "edd5e795df70af2080961ae0f075543fc61d6d77d03c940e0e03bd51358d1e14",
+      "visit": 2
+    },
+    {
+      "arm": "on",
+      "block": "B5",
+      "df2_proposed_accepted_rounds": [
+        695,
+        154,
+        100
+      ],
+      "first_different_output_token": 22,
+      "matches_parent": false,
+      "parent_df2_proposed_accepted_rounds": [
+        654,
+        160,
+        95
+      ],
+      "parent_token_digest": "c21add293d2048c6d28038e5640d432ca35bd086be156ccc39b5ad417b9c8346",
+      "token_digest": "aa7bd3a728e63de01c95683e6647de94a3906841855f647933ac61e0f0918ec8",
+      "visit": 1
+    },
+    {
+      "arm": "off",
+      "block": "B5",
+      "df2_proposed_accepted_rounds": [
+        723,
+        150,
+        104
+      ],
+      "first_different_output_token": 181,
+      "matches_parent": false,
+      "parent_df2_proposed_accepted_rounds": [
+        654,
+        160,
+        95
+      ],
+      "parent_token_digest": "c21add293d2048c6d28038e5640d432ca35bd086be156ccc39b5ad417b9c8346",
+      "token_digest": "4f02e6ce8e0f8aa6439f281bccda226ca34ddbfb944fc33ff128eea8b2db290f",
+      "visit": 2
+    },
+    {
+      "arm": "off",
+      "block": "B6",
+      "df2_proposed_accepted_rounds": [
+        668,
+        158,
+        97
+      ],
+      "first_different_output_token": null,
+      "matches_parent": false,
+      "parent_df2_proposed_accepted_rounds": [
+        654,
+        160,
+        95
+      ],
+      "parent_token_digest": "c21add293d2048c6d28038e5640d432ca35bd086be156ccc39b5ad417b9c8346",
+      "token_digest": "c21add293d2048c6d28038e5640d432ca35bd086be156ccc39b5ad417b9c8346",
+      "visit": 1
+    },
+    {
+      "arm": "on",
+      "block": "B6",
+      "df2_proposed_accepted_rounds": [
+        652,
+        161,
+        94
+      ],
+      "first_different_output_token": 34,
+      "matches_parent": false,
+      "parent_df2_proposed_accepted_rounds": [
+        654,
+        160,
+        95
+      ],
+      "parent_token_digest": "c21add293d2048c6d28038e5640d432ca35bd086be156ccc39b5ad417b9c8346",
+      "token_digest": "4990d46736b59ea375b53f51c412dc27c9ba966f51a7f105b3fb53717fec8cb2",
+      "visit": 2
+    }
+  ],
+  "quality_mismatches_by_arm": {
+    "off": 10,
+    "on": 6
+  },
+  "quality_parent_history_limitation": "Parent Q256 followed only the 16-token setup; scored Q256 followed additional warmup and three measured P1024 requests. Therefore parent-vs-score differences alone cannot identify candidate causality. Independent same-history OFF self-repeat also diverged in N512 R4.",
+  "quality_strict_difference_visits": 16,
+  "quality_token_difference_visits": 14,
+  "raw_input_sha256": "13402b461dd40824cd72c4ea183a1eddb904421657ecdeb2daeef3a17f1dc48e",
+  "raw_result_sha256": "03eaba9b24056418a566cb15b612c94d640281a5f68281821258e0fea9ad228d",
+  "registered_native_arms_passed": 5,
+  "result": "TIMING_UNRESOLVED_NO_FOLD",
+  "retained_fallback_calls": 96,
+  "reused_complete_visits": 7,
+  "row_id": "c23-i8pc-stage-served-transfer-20261129-r5",
+  "scope": {
+    "active_requests": 1,
+    "batch": 512,
+    "context_pool": 393216,
+    "decode_tokens_primary": 1,
+    "device": "MI210 gfx90a 0000:43:00.0",
+    "draft": "Qwen3.8-27B-DFlash2-Q8_0",
+    "kv": "unified q8_0",
+    "model": "Qwen3.8-27B-Q8_0",
+    "np": 4,
+    "parent_source": "5b1b1b733334e7ec703672b38d0ee085cd6f21b0",
+    "production_changed": false,
+    "prompt_tokens": 1024,
+    "quality_tokens": 256,
+    "reboot": false,
+    "replication_unit": "fresh-process pair; median of three cold requests in each process",
+    "ubatch": 512
+  },
+  "source_commit": "575dcfce84bd0c4d2fb94023107c38a91fb7b723",
+  "source_seal": "203ee66db12610e6f34dcc4f28c4aa672b98710ae14fd46bff65196c7b9c44e8",
+  "wide_GEMM_symbols_matched_each_phase": 507,
+  "wide_total": 736,
+  "within_visit_off_AA": {
+    "first_token_response_rate": [
+      1.092441367025783,
+      1.0870957056176933,
+      1.1667044398028688,
+      1.1019973299929384,
+      1.0952847960532017,
+      1.147746567535917,
+      1.1147558379696156,
+      1.098077618085854,
+      1.0213956955379895,
+      1.1331964319717815
+    ],
+    "server_prefill_tok_s": [
+      1.0925111889769508,
+      1.0871682716778899,
+      1.1668910172528926,
+      1.1020791270310337,
+      1.0922704412782065,
+      1.1478130569604745,
+      1.114791364398025,
+      1.0981486151053688,
+      1.0214264611983113,
+      1.1332661548409546
+    ]
+  }
+}

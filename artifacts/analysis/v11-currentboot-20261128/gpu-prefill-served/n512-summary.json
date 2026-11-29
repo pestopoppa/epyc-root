@@ -1,0 +1,225 @@
+{
+  "actual_retired": true,
+  "blocks": {
+    "aa": [
+      {
+        "block": "A1",
+        "order": [
+          "off",
+          "off"
+        ],
+        "prompt_ms_off_minus_on": -167.11499999999978,
+        "speed_ratios": {
+          "client_elapsed_ms": 0.9428576731703208,
+          "server_prompt_ms": 0.9429091773715162
+        }
+      },
+      {
+        "block": "A2",
+        "order": [
+          "off",
+          "off"
+        ],
+        "prompt_ms_off_minus_on": 117.80999999999995,
+        "speed_ratios": {
+          "client_elapsed_ms": 1.0409603912679934,
+          "server_prompt_ms": 1.0410092858306494
+        }
+      }
+    ],
+    "ab": [
+      {
+        "block": "B1",
+        "order": [
+          "off",
+          "on"
+        ],
+        "prompt_ms_off_minus_on": -285.3710000000001,
+        "speed_ratios": {
+          "client_elapsed_ms": 0.9093916817552794,
+          "server_prompt_ms": 0.9093252304513895
+        }
+      },
+      {
+        "block": "B2",
+        "order": [
+          "on",
+          "off"
+        ],
+        "prompt_ms_off_minus_on": -101.96100000000024,
+        "speed_ratios": {
+          "client_elapsed_ms": 0.9669111874459071,
+          "server_prompt_ms": 0.9668402042644197
+        }
+      },
+      {
+        "block": "B3",
+        "order": [
+          "off",
+          "on"
+        ],
+        "prompt_ms_off_minus_on": -138.23199999999997,
+        "speed_ratios": {
+          "client_elapsed_ms": 0.9562310796838487,
+          "server_prompt_ms": 0.95618532928675
+        }
+      },
+      {
+        "block": "B4",
+        "order": [
+          "on",
+          "off"
+        ],
+        "prompt_ms_off_minus_on": 149.40499999999975,
+        "speed_ratios": {
+          "client_elapsed_ms": 1.0560136163941964,
+          "server_prompt_ms": 1.0560626920523848
+        }
+      }
+    ]
+  },
+  "fold_eligible": false,
+  "keep_eligible": false,
+  "qualification_AA_ceiling": 1.02,
+  "quality": "OBSERVATIONAL_UNRESOLVED",
+  "quality_observations": {
+    "off": [
+      {
+        "draft_n": 668,
+        "draft_n_accepted": 158,
+        "draft_rounds": 97,
+        "tokens_sha256": "c21add293d2048c6d28038e5640d432ca35bd086be156ccc39b5ad417b9c8346"
+      },
+      {
+        "draft_n": 542,
+        "draft_n_accepted": 177,
+        "draft_rounds": 78,
+        "tokens_sha256": "edd5e795df70af2080961ae0f075543fc61d6d77d03c940e0e03bd51358d1e14"
+      },
+      {
+        "draft_n": 669,
+        "draft_n_accepted": 158,
+        "draft_rounds": 97,
+        "tokens_sha256": "c21add293d2048c6d28038e5640d432ca35bd086be156ccc39b5ad417b9c8346"
+      },
+      {
+        "draft_n": 541,
+        "draft_n_accepted": 177,
+        "draft_rounds": 78,
+        "tokens_sha256": "22fa748fff0d69d3d822db82566f97da99d6d7eb96cbe327c73da18fe030190f"
+      },
+      {
+        "draft_n": 653,
+        "draft_n_accepted": 160,
+        "draft_rounds": 95,
+        "tokens_sha256": "0181885c46881e7340baddbe826a28fd8dcfdc6bece780594e6a57fdc714e1ee"
+      },
+      {
+        "draft_n": 535,
+        "draft_n_accepted": 178,
+        "draft_rounds": 77,
+        "tokens_sha256": "edd5e795df70af2080961ae0f075543fc61d6d77d03c940e0e03bd51358d1e14"
+      },
+      {
+        "draft_n": 527,
+        "draft_n_accepted": 179,
+        "draft_rounds": 76,
+        "tokens_sha256": "88bc71b3eacd576e3e72b721aa0cd00d1162f388cb2eeb169cc9a689946d2d57"
+      },
+      {
+        "draft_n": 535,
+        "draft_n_accepted": 178,
+        "draft_rounds": 77,
+        "tokens_sha256": "edd5e795df70af2080961ae0f075543fc61d6d77d03c940e0e03bd51358d1e14"
+      }
+    ],
+    "on": [
+      {
+        "draft_n": 692,
+        "draft_n_accepted": 156,
+        "draft_rounds": 99,
+        "tokens_sha256": "d61b8b81055c85af31f22ba4b6b1ba0f5daeb508090dccb627488c438b4867ca"
+      },
+      {
+        "draft_n": 453,
+        "draft_n_accepted": 188,
+        "draft_rounds": 66,
+        "tokens_sha256": "fa2ece57be565c98680d2416a129dab2c507fa71f8a40fd335dbde616df104ab"
+      },
+      {
+        "draft_n": 702,
+        "draft_n_accepted": 154,
+        "draft_rounds": 101,
+        "tokens_sha256": "176d60450c6aba7945ca0f29037e88228da7e92cef3dcd521676f7f16a45b808"
+      },
+      {
+        "draft_n": 668,
+        "draft_n_accepted": 158,
+        "draft_rounds": 97,
+        "tokens_sha256": "c21add293d2048c6d28038e5640d432ca35bd086be156ccc39b5ad417b9c8346"
+      }
+    ]
+  },
+  "quality_repeats": {
+    "off": 8,
+    "on": 4
+  },
+  "raw_input_sha256": "71d13179aeece00b1f86c575bf29564e5e876d99ed3160a4470f42da396d40d6",
+  "raw_result_sha256": "62da26808cf6ad69a7f4b13dfcaaf0b2229a177782a693e2a82398a3a514a7a8",
+  "result": "AA_TIMING_UNRESOLVED",
+  "row_id": "perf20-c22-n512-down-transfer-20261129-r6",
+  "scope": {
+    "active_requests": 1,
+    "batch": 512,
+    "context_pool": 393216,
+    "decode_tokens_primary": 1,
+    "device": "MI210 gfx90a 0000:43:00.0",
+    "draft": "Qwen3.8-27B-DFlash2-Q8_0",
+    "kv": "unified q8_0",
+    "model": "Qwen3.8-27B-Q8_0",
+    "np": 4,
+    "parent_source": "5b1b1b733334e7ec703672b38d0ee085cd6f21b0",
+    "production_changed": false,
+    "prompt_tokens": 1024,
+    "quality_tokens": 256,
+    "reboot": false,
+    "replication_unit": "fresh-process pair; median of three cold requests in each process",
+    "ubatch": 512
+  },
+  "source_commit": "7c11a6f925529ed450f2d5885478f000bc09499d",
+  "source_seal": "d7b7783faaa999fae151152fc51777e93d836a0be5dafe2b581429c65c6fc3fe",
+  "timing": {
+    "client_elapsed_ms": {
+      "aa_symmetric_ceiling": 1.0606054640649425,
+      "aa_symmetric_ratios": [
+        1.0606054640649425,
+        1.0409603912679934
+      ],
+      "max": 1.0560136163941964,
+      "median": 0.9615711335648779,
+      "min": 0.9093916817552794,
+      "paired_ratios": [
+        0.9093916817552794,
+        0.9669111874459071,
+        0.9562310796838487,
+        1.0560136163941964
+      ]
+    },
+    "server_prompt_ms": {
+      "aa_symmetric_ceiling": 1.060547530980271,
+      "aa_symmetric_ratios": [
+        1.060547530980271,
+        1.0410092858306494
+      ],
+      "max": 1.0560626920523848,
+      "median": 0.961512766775585,
+      "min": 0.9093252304513895,
+      "paired_ratios": [
+        0.9093252304513895,
+        0.9668402042644197,
+        0.95618532928675,
+        1.0560626920523848
+      ]
+    }
+  }
+}
