@@ -714,7 +714,7 @@
       "weight": 6
     }
   ],
-  "generated_at": "2026-11-29T07:41:54Z",
+  "generated_at": "2026-11-29T07:52:24Z",
   "nodes": [
     {
       "age_days": 3,
@@ -1951,14 +1951,14 @@
       "blocked": 0,
       "blocked_by": [],
       "closed": 299,
-      "dispatchable": 28,
+      "dispatchable": 29,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "kernel-champion-and-promotion.md",
       "id": "INF-65",
       "last_advanced": "2026-11-29",
       "next_action": "Use the CPU count census and bounded observer proof; run signed accuracy and prepare the scoped matrix release.",
-      "open": 28,
+      "open": 29,
       "priority": 0.9075,
       "priority_basis": {
         "basis": "T5 inference-ready best open item (I): CH-26b - re-measure the DS41-1017 noise floor on 49550eda5 before any DS41 judgement: `gat",
@@ -2078,11 +2078,11 @@
             "INF-06",
             "INF-50"
           ],
-          "dispatchable": 1,
+          "dispatchable": 2,
           "gates": null,
           "line": 3301,
           "name": "c22-signed-experimental-checks",
-          "open": 1,
+          "open": 2,
           "readiness": "blocked"
         }
       ]
