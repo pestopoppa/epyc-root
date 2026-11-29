@@ -3424,7 +3424,7 @@ RF7 current window ended03:29:25Z with the full102×3 matrix INCOMPLETE/UNEXECUT
       · gate: root reviews the representational design and actual callers; no unbounded cap increase, new synchronization or per-node file IO.
       · inputs: [native failure and source evidence](../../artifacts/analysis/v11-currentboot-20261128/perf20-screen/cpu96-nodeprof-native/README.md)
 
-- [ ] **C22-Q38FN-CPU96-NODEPROF-BOUNDED** [inference] Repeat the fixed CPU96 Q38FN three-arm panels on selected 5b1 joint ON using diagnostic twin 440090ea after the prior writer stopped during prefill.
+- [x] **C22-Q38FN-CPU96-NODEPROF-BOUNDED** [inference] Repeat the fixed CPU96 Q38FN three-arm panels on selected 5b1 joint ON using diagnostic twin 440090ea after the prior writer stopped during prefill. ✅ 2026-11-29 [belief: cc] UNKNOWN_STOPPED: complete 933-eval trace and exact output parity; ON/OFF +5.43% prefill / +11.25% decode exceed the 5% observer limits; three deep visits, no shallow visits; processes retired; formally filed observer-cost failure
       · done when: the 46,080 and 8,192 prompt panels each preserve 384 exact generated IDs and draft-round parity across stock/twin-OFF/twin-ON, both observer comparisons stay within 5% by phase, and complete bounded v2 node/graph/server captures and retirement receipts support conservative target-verify attribution, or a terminal scoped UNKNOWN preserves the failed gate and raw prefix.
       · gate: pinned bounded diagnostic store and source/test/retirement proof, separately reviewed source packet and current-boot selected role; no production or threshold change.
       · model: Qwen3.8-Flash-Next UD-IQ4_XS plus shared Q8 MTP; original 5b1 joint window4096/sink64/minpos40000/vocabulary32768 ON in every visit.

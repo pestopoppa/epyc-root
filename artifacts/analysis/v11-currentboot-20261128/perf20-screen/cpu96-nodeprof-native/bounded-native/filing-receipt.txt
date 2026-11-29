@@ -1,0 +1,1 @@
+FILED perf20-c22-cpu96-nodeprof-bounded-20261129: fail rc=3 rule='Two frozen depths; exact output/draft-round parity and each <=5% phase overhead; complete bounded v2 target-verify diagnostics only.' values={} by=codex-ni-main answer=OBSERVER_COST_LIMIT_EXCEEDED_TRACE_STRUCTURAL_ONLY
