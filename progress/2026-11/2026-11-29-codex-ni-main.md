@@ -292,3 +292,9 @@ Next: codex-ni-main completes the admitted full PREC0 oracle and then the alread
 Actual ordinary MI210 run17:47:24–17:50:47UTC completed all102 frozen occurrences in OFF/RF1/PREC0. Controls each102/102; PREC0 94/102 with8 finite errors above unchanged0.0005 NMSE. All15 registered targets and the repeated header are present, no technical invalids. The8 failing headers match full PREC2 (maximum NMSE difference3.91e-7), and none are the historical8 labels that passed scoped singleton triples. No per-stage values isolate a cause. Allcaptured PIDs, grant andKFD retire; independent complete verifier passes and standard failure filed. No timing or C23fold. [Result and raw hashes](../../artifacts/analysis/v11-currentboot-20261128/rf7-prec0-full-native/README.md).
 
 Next: codex-ni-main releases this checkpoint and executes the uninstrumented CPU96 cache timing comparison.
+
+## 19:48Z — cache serving screen completes
+
+20 visits and40 exact replies completed; deep elapsed OFF/ON0.98975×, 95% interval0.97161–1.01919; A/A3.386%. Deep decode1.08890× does not establish a full-request gain. Incumbent retained, no fold. All26 captured processes, grant, port and KFD retired19:48:28. [Result](../../artifacts/analysis/v11-currentboot-20261128/cpu96-cache-serving-timing/README.md).
+
+Next: kernel owner completes session wrap and retains the unrun signed matrix for a future window.
