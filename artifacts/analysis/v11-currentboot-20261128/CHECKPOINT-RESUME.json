@@ -1,0 +1,62 @@
+{
+  "checkpoint_utc": "2026-11-29T12:04:54.512155+00:00",
+  "owner": "codex-ni-main",
+  "native_admissions_closed": true,
+  "gains": [
+    {
+      "row": "perf20-c22-i8pc-f16-stage-timing-20261129",
+      "status": "COMPLETE_LOCAL_ONLY",
+      "local_ratio_range": [
+        1.76971031238,
+        1.806067524888
+      ],
+      "conditional_exclusive_ms": 89.3846507528
+    }
+  ],
+  "next": [
+    {
+      "order": 1,
+      "row": "c22-qsa-score-epilogue-cpu96-case6-20261129",
+      "state": "HOST_VALIDATED_NATIVE_UNADMITTED",
+      "source_seal": "ee1ded319c4a924d02e71245312a0df8b829bc263e830ed4890954a4b41ece5e"
+    },
+    {
+      "order": 2,
+      "row": "perf20-c22-qsa-key-live-server-20261129",
+      "state": "DIAGNOSTIC_IMAGE_VALIDATED_CONTROLLER_NATIVE_UNRUN",
+      "packet": "qsa-key-live-server-oracle-PROPOSED"
+    },
+    {
+      "order": 3,
+      "task": "registered direct staging integration and matched unprofiled serving",
+      "state": "NOT_IMPLEMENTED"
+    },
+    {
+      "task": "N512 strict same-family serving successor",
+      "state": "UNREADY_UNADMITTED",
+      "earliest_normal_readiness_utc": "2026-11-30T00:00:00Z",
+      "trigger": "Normal3/family/day replenishment plus completed typed recorder and exact ON proof. No budget override or new-lineage evasion."
+    },
+    {
+      "task": "RF7 PREC2 and PREC0 incremental correctness",
+      "state": "SOURCE_ONLY_UNRUN",
+      "proposal_sha256": "d5cec2baae080c3d5aa91007b41160cc9318a5a8851fa322299ebe9bba3ebdbf"
+    },
+    {
+      "task": "failed history recovery",
+      "priority": "lower",
+      "state": "UNRUN",
+      "conditions": "Keep9884 FAIL; identical prior request/slot histories on repaired5b1, predecessor values then token parity before timing. Cold-reset not proved causal."
+    }
+  ],
+  "receipt_probe": {
+    "utc": "2026-11-29T12:04:54.512155+00:00",
+    "present": {
+      "n10-c22-v6-c23-5b1-20261129.json": false,
+      "rowprefix-v11-.json": false
+    }
+  },
+  "production_changes": false,
+  "reboot": false,
+  "four_incremental_20pct_goals": "UNPROVEN"
+}

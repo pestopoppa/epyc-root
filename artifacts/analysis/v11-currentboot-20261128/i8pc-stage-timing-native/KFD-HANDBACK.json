@@ -1,0 +1,49 @@
+{
+  "captured_pid": 914852,
+  "elapsed_since_reap_seconds": 0.050230114022269845,
+  "kfd_budget_seconds": 3.0,
+  "kfd_sample_interval_seconds": 0.05,
+  "outcome": "empty_verified",
+  "process_reaped": true,
+  "reaped_observed": {
+    "monotonic": 1823678.28391388,
+    "utc": "2026-11-29T11:51:21.642493+00:00",
+    "wall_epoch": 1795953081.6424932
+  },
+  "returncode": 0,
+  "samples": [
+    {
+      "captured_proc": {
+        "present": false,
+        "start_ticks": null,
+        "state": null
+      },
+      "consecutive_empty_samples": 1,
+      "elapsed_since_reap_seconds": 0.000114471185952425,
+      "foreign_pids": [],
+      "keeper_deadline_remaining_seconds": 548.3573915958405,
+      "kfd_pids": [],
+      "monotonic": 1823678.284028351,
+      "stop_present": false,
+      "utc": "2026-11-29T11:51:21.642608+00:00",
+      "wall_epoch": 1795953081.6426084
+    },
+    {
+      "captured_proc": {
+        "present": false,
+        "start_ticks": null,
+        "state": null
+      },
+      "consecutive_empty_samples": 2,
+      "elapsed_since_reap_seconds": 0.050230114022269845,
+      "foreign_pids": [],
+      "keeper_deadline_remaining_seconds": 548.3072760105133,
+      "kfd_pids": [],
+      "monotonic": 1823678.334143994,
+      "stop_present": false,
+      "utc": "2026-11-29T11:51:21.692724+00:00",
+      "wall_epoch": 1795953081.692724
+    }
+  ],
+  "signals": []
+}

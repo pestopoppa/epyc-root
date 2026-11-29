@@ -1,0 +1,166 @@
+{
+  "actual_grant": {
+    "end": "2026-11-29T12:02Z",
+    "holds": "c88,c89,c90,c91,c92,c93,c94,c95,gpu-quiet,t184,t185,t186,t187,t188,t189,t190,t191",
+    "regions": "mi210_0,88-95,184-191",
+    "start": "2026-11-29T11:50Z"
+  },
+  "actual_packed_input_hashes_available_after_child": true,
+  "argv": [
+    "/usr/bin/numactl",
+    "--membind=3",
+    "--",
+    "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/perf20-c22-i8pc-f16-stage-timing-20261129/stage_timing",
+    "--native",
+    "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/perf20-c22-i8pc-f16-stage-timing-20261129/out-full/PID-PERMIT"
+  ],
+  "binary": {
+    "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/perf20-c22-i8pc-f16-stage-timing-20261129/stage_timing",
+    "resolved_path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/perf20-c22-i8pc-f16-stage-timing-20261129/stage_timing",
+    "sha256": "6accc43886ce9b6a53b607153d695560834e007a405ae67ba877e36b44d7d7d0",
+    "size": 80088
+  },
+  "body_limit_s": 120,
+  "boot_id": "554ca94e-2835-4c06-bec4-6fd5d2c18a1b",
+  "build_receipt_sha256": "69a297fa4220e6c7eb212bf0f6d0b94eba2965ddcc87de8c0a2c2b25a1ea506e",
+  "compact_exposure_sha256": "2292987405c3affd9e5be33f7e7943923452ccff0f86b838567c2cfdb80d26c8",
+  "compiler": {
+    "path": "/opt/rocm/lib/llvm/bin/clang++",
+    "resolved_path": "/opt/rocm/lib/llvm/bin/clang-18",
+    "sha256": "d7abf6eb6db27e3ead0be22aed5688b51ea4ab64831476f68434087155a68b21",
+    "size": 160972904
+  },
+  "compiler_argv": [
+    "/opt/rocm/lib/llvm/bin/clang++",
+    "-x",
+    "hip",
+    "--hip-link",
+    "--rocm-path=/opt/rocm",
+    "-DGGML_BACKEND_BUILD",
+    "-DGGML_BACKEND_SHARED",
+    "-DGGML_HIP_CK_FMHA_HD256",
+    "-DGGML_HIP_FA_ASM_GFX90A",
+    "-DGGML_HIP_GRAPHS",
+    "-DGGML_HIP_NO_VMM",
+    "-DGGML_HIP_ROCWMMA_FATTN",
+    "-DGGML_HIP_TOPK_ASM_GFX90A",
+    "-DGGML_SCHED_MAX_COPIES=4",
+    "-DGGML_SHARED",
+    "-DGGML_USE_HIP",
+    "-DUSE_PROF_API=1",
+    "-D_GNU_SOURCE",
+    "-D_XOPEN_SOURCE=600",
+    "-D__HIP_PLATFORM_AMD__=1",
+    "-D__HIP_ROCclr__=1",
+    "-Dggml_hip_EXPORTS",
+    "-I/mnt/raid0/llm/llama-worktrees/c22-composite-20261125/ggml/src/ggml-hip/..",
+    "-I/mnt/raid0/llm/llama-worktrees/c22-composite-20261125/ggml/src/../include",
+    "-ffile-prefix-map=/mnt/raid0/llm/llama-worktrees/c22-composite-20261125=.",
+    "-fmacro-prefix-map=/mnt/raid0/llm/llama-worktrees/c22-composite-20261125=.",
+    "-ffile-prefix-map=/mnt/raid0/llm/kernels/builds/gpu-20261126-ce6fcbbde-c22-composite=.build",
+    "-fmacro-prefix-map=/mnt/raid0/llm/kernels/builds/gpu-20261126-ce6fcbbde-c22-composite=.build",
+    "-O3",
+    "-DNDEBUG",
+    "-std=gnu++17",
+    "--offload-arch=gfx90a",
+    "-fPIC",
+    "-I",
+    "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/perf20-c22-i8pc-f16-stage-timing-20261129/build-slate",
+    "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/perf20-c22-i8pc-f16-stage-timing-20261129/timing_driver.hip.cpp",
+    "-x",
+    "none",
+    "-l:libcrypto.so.3",
+    "-o",
+    "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/perf20-c22-i8pc-f16-stage-timing-20261129/build-slate/stage_timing"
+  ],
+  "device_vram_limit_bytes": 1073741824,
+  "driver_sha256": "eae8a12a3e2df8a58b0078ddcd59abc7ac4001b7a68041944e15610413cdb429",
+  "env": {
+    "FILLER_GPU_FENCE": "0",
+    "FILLER_ID": "perf20-c22-i8pc-f16-stage-timing-20261129",
+    "FILLER_SMOKE": "0",
+    "FILLER_STOPFILE": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/perf20-c22-i8pc-f16-stage-timing-20261129/STOP",
+    "HIP_VISIBLE_DEVICES": "0",
+    "HOME": "/home/node",
+    "HSA_OVERRIDE_CPU_AFFINITY_DEBUG": "0",
+    "LD_LIBRARY_PATH": "/opt/rocm/lib",
+    "PATH": "/usr/bin:/bin:/opt/rocm/bin",
+    "ROCR_VISIBLE_DEVICES": "0"
+  },
+  "fixture_inputs": [
+    {
+      "K": 5120,
+      "M": 10240,
+      "N508_count": 48,
+      "N512_count": 48,
+      "id": 1,
+      "input_case_id_sha256": "27565e46e34b9541ade1896aee3da87c4cc9a12843bb95f243354ba73200d053"
+    },
+    {
+      "K": 6144,
+      "M": 5120,
+      "N508_count": 64,
+      "N512_count": 64,
+      "id": 2,
+      "input_case_id_sha256": "ec40fa841c57c182ea542e45d5f129f4dc1a2e252220b38064b7e3cef83323c9"
+    },
+    {
+      "K": 5120,
+      "M": 6144,
+      "N508_count": 48,
+      "N512_count": 48,
+      "id": 3,
+      "input_case_id_sha256": "2074ec08e8c5826e2b5bcfe517ba41cb06126453dfeee7c336aa47322544621e"
+    },
+    {
+      "K": 5120,
+      "M": 17408,
+      "N508_count": 128,
+      "N512_count": 128,
+      "id": 4,
+      "input_case_id_sha256": "eed7406ec567cf2fbac4a1d2329a4535b984314fdc45dcf8718547fe0a3b91d9"
+    },
+    {
+      "K": 17408,
+      "M": 5120,
+      "N508_count": 64,
+      "N512_count": 64,
+      "id": 5,
+      "input_case_id_sha256": "e3de01bc06551ba15728ec05561ff385cf8d048505cb66246bf9bb569c04746d"
+    },
+    {
+      "K": 5120,
+      "M": 12288,
+      "N508_count": 16,
+      "N512_count": 16,
+      "id": 6,
+      "input_case_id_sha256": "acea708f8b1a677dc2d7f38c933394acdc06fca9b74c71d41d53568c08cbacdf"
+    }
+  ],
+  "fp_modes": {
+    "fp16": {
+      "denorm": "preserve_source_and_output",
+      "evidence": "embedded gfx90a descriptor and opcode proof across four kernels",
+      "round": "nearest_even"
+    },
+    "fp32": {
+      "denorm": "preserve_source_and_output",
+      "evidence": "embedded gfx90a descriptor and opcode proof across four kernels",
+      "round": "nearest_even"
+    }
+  },
+  "keeper_deadline_epoch": 1795953630,
+  "later_blas_or_served_effect": null,
+  "mode": "full-six-shape-stage-timing",
+  "monotonic": 1823675.393769181,
+  "protocol_sha256": "4aca9e2e7ce5435619a74fcfdf9693ccab6d3c00d1260e4423f66c9acd3f6fc7",
+  "row_id": "perf20-c22-i8pc-f16-stage-timing-20261129",
+  "schema": "epyc.extracted-i8pc-f16-stage-timing.context.v1",
+  "source_commit": "ce6fcbbde1ee58f165283fbfe74910f47bb2efba",
+  "source_scope": "standalone_extracted_source",
+  "source_seal_sha256": "2ec8021eb79b83fd3a3cfb22fb58c951c456289a71a32ad924c79e45bb0a9050",
+  "source_tree": "260f90a4b83e1d113761b2302caeec32fb501333",
+  "utc": "2026-11-29T11:51:18.752349+00:00",
+  "wall_epoch": 1795953078.7523487,
+  "working_fixture_limit_bytes": 402653184
+}

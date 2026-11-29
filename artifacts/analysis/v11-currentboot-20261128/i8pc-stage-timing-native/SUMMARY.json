@@ -1,0 +1,176 @@
+{
+  "case_outcomes_sha256": "65218553ae0a187b0315f6cf7eeda6d97f3fe0fbe47e36137dd3336a599f300f",
+  "projection": {
+    "call_weighted_delta": [
+      91.5228161488,
+      88.58182355519999,
+      94.23897770239999
+    ],
+    "elements": [
+      "median",
+      "observed_envelope_low",
+      "observed_envelope_high"
+    ],
+    "exclusive_stage_sensitivity": [
+      89.3846507527879,
+      86.86410918135566,
+      91.74585427413562
+    ],
+    "observations": "standalone call weights and exclusive sensitivity; no confidence or served claim",
+    "plain_phase_reference_ms": 1302.547,
+    "units": "ms"
+  },
+  "shapes": [
+    {
+      "id": 1,
+      "M": 10240,
+      "K": 5120,
+      "packed_sha256": "f4e5fa2f187d72e447c04857f8d2f73cdf74d8287272da6dacf2bdde0c73ac33",
+      "equal_f16_sha256": "541ea7d9b8f6fa7de9a22e2f7c7b690c369bfef4ec7dffa798692927909e773a",
+      "paired": {
+        "aa_max_block_abs_delta_ms": 0.0020800090000000215,
+        "aa_max_block_abs_fraction": 0.00918721203003869,
+        "delta_ab_order_median_ms": 0.10088049649999999,
+        "delta_ba_order_median_ms": 0.101680003,
+        "delta_fixed_screen_ms": [
+          0.09824098499999998,
+          0.10432000500000002
+        ],
+        "delta_median_ms": 0.10136000099999999,
+        "fraction_fixed_screen": [
+          0.4318619843069804,
+          0.456128334863145
+        ],
+        "fraction_median": 0.4447937566708331,
+        "incumbent_median_ms": 0.2279210015,
+        "ratio_median": 1.8011335589798732
+      }
+    },
+    {
+      "id": 2,
+      "M": 5120,
+      "K": 6144,
+      "packed_sha256": "a15ce22866f9663dc126c8940731fba620b8637508ff87bfb0e58389640a8993",
+      "equal_f16_sha256": "b97da593be1134b938e6f25e3e4b749c39d4b93a98d4398a0d5ae3dc57d02381",
+      "paired": {
+        "aa_max_block_abs_delta_ms": 0.0009610059999999865,
+        "aa_max_block_abs_fraction": 0.0068253267530206906,
+        "delta_ab_order_median_ms": 0.0615999992,
+        "delta_ba_order_median_ms": 0.0616800003,
+        "delta_fixed_screen_ms": [
+          0.0595199986,
+          0.06288001019999997
+        ],
+        "delta_median_ms": 0.06167899809999999,
+        "fraction_fixed_screen": [
+          0.4232128760459297,
+          0.44445997758019395
+        ],
+        "fraction_median": 0.43493481082370744,
+        "incumbent_median_ms": 0.1415205,
+        "ratio_median": 1.7697103123800022
+      }
+    },
+    {
+      "id": 3,
+      "M": 6144,
+      "K": 5120,
+      "packed_sha256": "0677977f92c1eecb75f5d7ee3b2e5fa0c945427bff917cdcb4b53d6dcc2d4b37",
+      "equal_f16_sha256": "42247d8d6518dbc8a9eee5b0759b238a952064c315603dd4af4c5580cdbfa902",
+      "paired": {
+        "aa_max_block_abs_delta_ms": 0.0019190009999999758,
+        "aa_max_block_abs_fraction": 0.013629171861409502,
+        "delta_ab_order_median_ms": 0.06176000090000001,
+        "delta_ba_order_median_ms": 0.06168000024999999,
+        "delta_fixed_screen_ms": [
+          0.059202000900000024,
+          0.06400000979999998
+        ],
+        "delta_median_ms": 0.061760000749999995,
+        "fraction_fixed_screen": [
+          0.41752608060029534,
+          0.45105560373143877
+        ],
+        "fraction_median": 0.4353458073564465,
+        "incumbent_median_ms": 0.141841002,
+        "ratio_median": 1.7709954418915124
+      }
+    },
+    {
+      "id": 4,
+      "M": 17408,
+      "K": 5120,
+      "packed_sha256": "27b01fa0f814d981e6f5e3014e7de6cc409a9f1a1af4296fccddd7e4402a32d0",
+      "equal_f16_sha256": "5c379ff998d0a492aecae4562b101513806b74c304603f6c58debcf5b0c741d3",
+      "paired": {
+        "aa_max_block_abs_delta_ms": 0.003199995000000011,
+        "aa_max_block_abs_fraction": 0.008449478662259261,
+        "delta_ab_order_median_ms": 0.16816050550000003,
+        "delta_ba_order_median_ms": 0.1674410025,
+        "delta_fixed_screen_ms": [
+          0.16256099899999996,
+          0.173120991
+        ],
+        "delta_median_ms": 0.16792099900000002,
+        "fraction_fixed_screen": [
+          0.43409673855339814,
+          0.45780999898002434
+        ],
+        "fraction_median": 0.4463105586425242,
+        "incumbent_median_ms": 0.3768015055,
+        "ratio_median": 1.8060675248878688
+      }
+    },
+    {
+      "id": 5,
+      "M": 5120,
+      "K": 17408,
+      "packed_sha256": "6c6a4d48b8d48ccc6122eb6099db91ae5b6f30076b0613ec030f56324e57cab9",
+      "equal_f16_sha256": "094b0746a591d2340198a876d11e62f13c009a3c7be1189e94edd63db3507e2e",
+      "paired": {
+        "aa_max_block_abs_delta_ms": 0.002719998999999973,
+        "aa_max_block_abs_fraction": 0.007182043593494643,
+        "delta_ab_order_median_ms": 0.165441014,
+        "delta_ba_order_median_ms": 0.16608099650000002,
+        "delta_fixed_screen_ms": [
+          0.160801008,
+          0.170240015
+        ],
+        "delta_median_ms": 0.16552100349999999,
+        "fraction_fixed_screen": [
+          0.42795225770738127,
+          0.45120125357175467
+        ],
+        "fraction_median": 0.43955850081682224,
+        "incumbent_median_ms": 0.37648201,
+        "ratio_median": 1.7843080843936268
+      }
+    },
+    {
+      "id": 6,
+      "M": 12288,
+      "K": 5120,
+      "packed_sha256": "c1b0b25aa058940333297faf4f1af55f3caf7a4ac382df354907fe741d367a07",
+      "equal_f16_sha256": "bfb4c16b49c94015684afa4b1af99b11bed5d13466e3e6aada1efa9adfa4bf31",
+      "paired": {
+        "aa_max_block_abs_delta_ms": 0.002559990000000012,
+        "aa_max_block_abs_fraction": 0.009506760595808884,
+        "delta_ab_order_median_ms": 0.11904150999999999,
+        "delta_ba_order_median_ms": 0.11792048799999999,
+        "delta_fixed_screen_ms": [
+          0.11408101000000001,
+          0.12255997999999999
+        ],
+        "delta_median_ms": 0.11856000100000003,
+        "fraction_fixed_screen": [
+          0.42851300665877046,
+          0.4543449387585259
+        ],
+        "fraction_median": 0.44108943226983355,
+        "incumbent_median_ms": 0.2693610045,
+        "ratio_median": 1.7891956322706704
+      }
+    }
+  ],
+  "scope": "Fixed standalone warm conversion, existing two-launch parent vs direct one-launch candidate, no served or confidence claim."
+}
