@@ -1,0 +1,1 @@
+VERIFIED case6 96 physical workers; result sha256=5a1eadff55acbc47255baef50fe765949fea5f32a7b690b2f638ba252d4e9590

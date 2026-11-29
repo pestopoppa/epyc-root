@@ -234,3 +234,23 @@ Numerical/route evidence advanced: five registered conversion arms including rea
 Quality remains unclassified: same-history N512 OFF self-repeat diverged at token34; conversion parent had a different priming history, so parent-vs-score differences cannot imply candidate causality. No co-captured margins exist and probability logging changes the5b1 device path. The final no-keep decision already follows from timing repeat noise; no additional quality run or numerical waiver was used. Both complete reducers replayed rc0 and all owned native descendants retired with KFD empty. Source variants are private; C23 alias remains exact5b1 and production remains v10.
 
 Next: codex-ni-main files the no-keep evidence, closes the owned measurement boxes and retains the incumbent without another timing search.
+
+## 14:44Z — remaining native checks resumed
+
+The CPU96 frozen scorer case6 passed under an ordinary physical0–95 grant: observed 96 singleton Linux TIDs, qualified stock/witness mappings, required route/tile/tie/negative controls and identical739512-byte stock/OFF/ON outputs. Case0 startup supplied no case6 credit. Native ended14:37:48.681 and keeper COMPLETE14:37:53, all captured children retired. This is an operator-correctness result, not served speed. [Evidence](../../artifacts/analysis/v11-currentboot-20261128/cpu96-scorer-native/README.md).
+
+RF7 PREC2 completed three102-case arms14:40:07–14:43:30: OFF102/102, RF1 102/102, RF7 94/102. Eight finite errors exceed frozen0.0005 NMSE; original historical-label cases pass in this new corpus, which is not a historical same-input reproduction. No PREC2 timing or fold. All children reaped/KFDempty; ordinary fail filing retained. Detailed disposition follows from the owning worker.
+
+The normal-server cache fixture passed source/request-wire/reader rehearsal after routine estimate/port/CPU-fence repairs; owner bound exact private diagnostic image, source seal and current boot for six unscored completions. Its ordinary readiness is separate from native credit. Six signed serving-matrix families have verified candidate/source/store/recipe receipt scope; no matrix native visit yet. No reboot or production change.
+
+Next: codex-ni-main executes normal-server cache fidelity, completes the separate PREC0 preparation and dispatches the signed matrix at actual quiet boundaries.
+
+## 15:21Z — real-server cache identity passes; scorer integration staged
+
+R3 passed the normal CPU96 server identity and independent replay: all six384-ID responses matched (two R2 stock/OFF control arms carried by48-file bank, four replies; one fresh ON arm, two replies). The original R2 STOP is retained. Its reader assumed full2048-row prompt chunks, while exact sealed server source deliberately splits at end−2048 and end−4; corrected schedule and12 negative fixtures independently replayed both saved traces. No numerical or lifecycle threshold changed. ON recorded328 armed views, committed reuse after rejection and a fresh second-request epoch. Deep hit/rebuild/publication counters25,282,752/213,312/139,380; shallow3,303,768/84,648/25,716. Keeper complete15:20:30; all captured processes/listener/grant/KFD cleared15:20:42. This remains unscored correctness, not throughput or accepted-work. [Evidence](../../artifacts/analysis/v11-currentboot-20261128/cpu96-server-cache-native/README.md).
+
+The actual scorer serving path was absent: CPU96 case6 proved an extracted graph with19 query tokens. Private default-OFF5b1 integration, registered96-worker2048/2047/2044/4-query travelling checks and executable same-image cached-suffix comparison are staged; build/test/readiness/timing have not passed yet. The previous correctness result is not presented as serving performance. Kernel source remains private.
+
+Retained-only conversion audit localizes69–90% of historical/current P1024 excess to checkpoint-path intervals containing allocation, synchronization and state serialization; cause is unidentified. No clocks/power/PCIe/host-bandwidth telemetry was captured. [All48 observations and limits](../../artifacts/analysis/v11-currentboot-20261128/stage-retained-localization/README.md).
+
+Next: codex-ni-main builds and qualifies actual scorer serving integration, dispatches the separate prepared PREC0 correctness row and measures matched uninstrumented performance; C23/prod remain unchanged until valid keeps.

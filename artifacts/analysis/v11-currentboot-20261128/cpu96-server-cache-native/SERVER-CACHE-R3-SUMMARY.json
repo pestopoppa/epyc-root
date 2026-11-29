@@ -1,0 +1,112 @@
+{
+  "carried_arms": [
+    "stock",
+    "off"
+  ],
+  "carried_requests": 4,
+  "custody": {
+    "captured_pids_absent": [
+      3807828,
+      3807833,
+      3807937,
+      3808114,
+      3808121,
+      3825920,
+      3840841
+    ],
+    "fresh_server_retirement": {
+      "fault": [],
+      "retired": true
+    },
+    "grant_absent": true,
+    "handback_utc": "2026-11-29T15:20:42Z",
+    "keeper_terminal": "rc=0 time=2026-11-29T15:20:30Z reason=complete",
+    "kfd_empty_at_handback": true,
+    "listener_unbound": true,
+    "native_started_utc": "2026-11-29T15:14:18Z",
+    "regions": "0-95"
+  },
+  "fresh_arms": [
+    "on"
+  ],
+  "fresh_requests": 2,
+  "independent_verifier": "PASS",
+  "receipt_sha256": {
+    "bank_pin": "dc1b9693c6251ad051f0fb6271603ee23cf82739555f0388ccbce020807149f8",
+    "carried_off_trace": "059b4eb94ff43ed0b237709ee79917574aaf43c0cc584fe10643dccc72b668b9",
+    "keeper_complete": "b9238ce6aee0dcd0676cfcf39b276d17e4f134f954ea965b51c93abfdd09f8c3",
+    "keeper_ended": "fb6ec90e36463fb23f6ecc02fc8c0caaee3cb796e07533ab8036daeca22c9a87",
+    "native_result": "25d8e266842409121d403d0dde7e0cfcdf8eaf8f505bbfb4101782a3589e46a6",
+    "on_trace": "f6255b7de3b6005fcc28e5e48656db5a77a3d5059047a9c46946c348fbbf30f6",
+    "owner_approval": "073429be4197c7c2f0d236b9bc9200c9aca6974ee62848baedfcfbe4c12b4405",
+    "prior_off_replay": "e95d789a375234580213db65779ea82c7e6e5d1b06f85523026392e33587533c",
+    "prior_r2_stopped": "3381b799b1989f06834ed1175d91ca09004b8f21f9a7d43123d242d9d56f4465",
+    "source_seal": "5c749365bc3f45e55614869fc01f5273cb4fded03fd5bfee46e264b7220c5b3a"
+  },
+  "requests": [
+    {
+      "armed_views": 194,
+      "closed_on_release": true,
+      "coverage": {
+        "hits": 25282752,
+        "hot_after_rejection": true,
+        "published": 139380,
+        "rebuilt": 213312,
+        "rejected": true
+      },
+      "exact_ordered_ids_all_arms": true,
+      "open_epoch": 1,
+      "output_tokens": 384,
+      "prompt_tokens": 46080,
+      "prompt_views": 24,
+      "release_epoch": 46702,
+      "reply_sha256": {
+        "off": "a9729502aa39abba27e0f15c5f02de817ae871127356c9c04025ee16eb0d2c9a",
+        "on": "a9729502aa39abba27e0f15c5f02de817ae871127356c9c04025ee16eb0d2c9a",
+        "stock": "a9729502aa39abba27e0f15c5f02de817ae871127356c9c04025ee16eb0d2c9a"
+      },
+      "request": 1,
+      "stop": "limit"
+    },
+    {
+      "armed_views": 134,
+      "closed_on_release": true,
+      "coverage": {
+        "hits": 3303768,
+        "hot_after_rejection": true,
+        "published": 25716,
+        "rebuilt": 84648,
+        "rejected": true
+      },
+      "exact_ordered_ids_all_arms": true,
+      "open_epoch": 46702,
+      "output_tokens": 384,
+      "prompt_tokens": 8192,
+      "prompt_views": 5,
+      "release_epoch": 55424,
+      "reply_sha256": {
+        "off": "769d5bd7778ebb21ec8deb44cf3af3cc368f6fb1f61e27b177d550c4c84fc3c5",
+        "on": "769d5bd7778ebb21ec8deb44cf3af3cc368f6fb1f61e27b177d550c4c84fc3c5",
+        "stock": "769d5bd7778ebb21ec8deb44cf3af3cc368f6fb1f61e27b177d550c4c84fc3c5"
+      },
+      "request": 2,
+      "stop": "limit"
+    }
+  ],
+  "row": "perf20-c22-qsa-key-live-server-20261129-r3",
+  "scope": "unscored CPU96 committed-key normal-server correctness for two fixed prompts",
+  "scored": false,
+  "source": "5b1b1b733334e7ec703672b38d0ee085cd6f21b0",
+  "trace_event_counts": {
+    "CHAIN_TRIM": 256,
+    "END": 1,
+    "PROMPT_TRIM": 29,
+    "PUBLISH": 328,
+    "RELEASE": 2,
+    "REQUEST_BEGIN": 2,
+    "SERVER": 1,
+    "VIEW_BEGIN": 328,
+    "VIEW_RETURN": 328
+  },
+  "verdict": "PASS_SCOPED_NORMAL_SERVER_IDENTITY"
+}
