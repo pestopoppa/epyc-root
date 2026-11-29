@@ -80,3 +80,11 @@ Next: kernel owner reviews and publishes bounded CPU/GPU diagnostic packets afte
 Quality r4 is now explicitly filed PASS/CARRY_ON_TESTED_CASES with raw scratch retained; receipt shorthand refused because the box title omitted run lineage, so owner verdict-json filing recorded the finished graded result. Corrected CPU node-profile publisher rehearsal has zero refusals; worker/reader/science unchanged and native count zero. The actual 4380-second run remains held until all metadata retires. Six matrix publisher rehearsals each have only the operator runtime refusal; exact spec/log hashes and process retirement reviewed, scope package prepared. No operator artifact or matrix publication created. GPU N512 packet remains held for independent numerical-reference, typed-completion and custody repairs. No performance result follows from publication checks. [no-belief: protocol and publication preparation]
 
 Next: kernel owner starts separately fenced CPU readiness and admitted node attribution; operator receives the scoped matrix release package.
+
+## Correct CPU witness eligibility before profile
+
+Official stock-only startup readiness ran 04:49:08–04:49:49 UTC and retired cleanly, then failed the worker assertion demanding a long-window log at a 768-token input. No six-visit profile started. Root missed this broad assertion in review; it would also have failed the 8192-token control. Actual source emits a configuration line at verbose logging, while the mask activates by position. The reviewed repair adds exact live LLAMA map checks, below-floor position bounds, retained deep configuration/position/MTP proof and common -lv4 on all native arms. Worker source/rehearsal controls pass, failure preserved outside live output, all descendants retired by 04:53:22. No numerical/timing threshold changed, no full model rerun yet.
+
+The GPU N512 source revision independently clears its raised numerical/control/custody review blockers; strict compile/fenced checks and 17 host fixtures pass. Native stress and dispatch remain unverified and no GPU approval/publisher/run exists. Accuracy r5 official rehearsal passed without changes or native units. [no-belief: software admission and publication controls]
+
+Next: kernel owner runs the corrected official CPU readiness, then the fixed six-visit profile if it passes; GPU probe follows in a separate window.

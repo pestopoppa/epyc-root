@@ -5,3 +5,5 @@ Actual r4 CARRY binds the original repaired5b1 image with joint settings ON. The
 Next: root completes exact publisher rehearsal and the narrow operator decision package; no matrix row is published before the real runtime receipt.
 
 All six exact live publisher rehearsals returned one refusal each: the absent operator-only runtime release. Root reviewed source/spec/log hashes and the fully retired process receipt. The deployed hold matcher found only that prefix hold. Warnings remain archived. No row was published. VL placement still requires the exact operator approval followed by final rehearsal. [Decision package](../../../../docs/reports/v11-matrix-release-20261129.md).
+
+The unchanged 790-item accuracy r5 spec passed official publisher rehearsal with zero refusals; descendants retired at 04:48:25 UTC. Eleven warnings remain archived, including the incumbent identity-JSON absence (live manifest-backed custody still required) and witness verbosity. No accuracy publication, smoke or native item occurred.
