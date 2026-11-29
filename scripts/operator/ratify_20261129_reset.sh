@@ -41,6 +41,12 @@ if [[ "$MODE" == "apply" ]]; then
     echo "REFUSED: set RATIFY_OPERATOR=\"<your-name>\" before --apply" >&2
     exit 1
   fi
+  # Ensure pre-state snapshot captures clean HEAD (safe recovery if retrying after a refused receipt)
+  git -C "$ROOT" checkout HEAD -- \
+    CLAUDE.md \
+    agents/shared/OPERATING_CONSTRAINTS.md \
+    agents/shared/SESSION_LIFECYCLE.md \
+    scripts/validate/ratification_receipt_exemptions.json
   # shellcheck source=/dev/null
   source "$ROOT/scripts/operator/lib/ratify_receipt.sh"
   receipt_capture CLAUDE.md agents/shared/OPERATING_CONSTRAINTS.md agents/shared/SESSION_LIFECYCLE.md scripts/validate/ratification_receipt_exemptions.json
@@ -206,6 +212,11 @@ PY
 if [[ "$MODE" == "apply" ]]; then
   RATIFY_NO_EVIDENCE_REASON="Operator-approved 2026-11-29 3-month forensic audit reset + post-reboot DDR5-5600 stream preflight" \
   RATIFY_VALIDATION="python3 scripts/handoffs/index_state.py --check" \
-  receipt_emit "RATIFY-20261129-RESET" "RESET-20261129-HUMAN-ONLY" --protocol-new \
+  receipt_emit "RATIFY-20261129-RESET" "RESET-20261129-HUMAN-ONLY" \
+    --script "scripts/operator/ratify_20261129_reset.sh" \
+    --anchor "## 2026-11-29 Reset Directive (Authoritative Override)" \
+    --anchor "## 2026-11-29 Reset Addendum" \
+    --anchor "## 2026-11-29 Reset Addendum (Vidya Quarantine)" \
+    --anchor "ratify_v11_candidate_decisions_20261129.py" \
     --out "$ROOT/artifacts/operator/ratify_20261129_reset.receipt.json"
 fi
