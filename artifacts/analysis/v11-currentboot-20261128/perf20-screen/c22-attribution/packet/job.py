@@ -609,18 +609,23 @@ def analyze(plan, plain, trace, raw_dir, output):
 
 def readiness_plan(plan, threads):
     panels = [panel for panel in plan["panels"] if panel["id"] == "P0256"]
-    if len(panels) != 1 or (panels[0]["prompt_tokens"], panels[0]["emitted_tokens"], panels[0]["active"]) != (256, 1, 1):
-        raise ValueError("GPU readiness must stay one P0256/predict1 request")
+    if len(panels) != 1 or (
+        panels[0]["prompt_tokens"], panels[0]["emitted_tokens"], panels[0]["active"], panels[0]["cache"]
+    ) != (256, 1, 1, "cold"):
+        raise ValueError("GPU readiness requires the frozen cold scientific P0256/predict1 source panel")
     argv = list(plan["argv"])
     argv[argv.index("-t") + 1] = str(threads)
-    return {**plan, "argv": argv, "panels": panels}
+    # Predict one can sample the final prefill logits without invoking packed target decode.
+    return {**plan, "argv": argv, "panels": [{**panels[0], "emitted_tokens": 8}],
+            "request_defaults": {**plan["request_defaults"], "ignore_eos": True}}
 
 
 def startup_readiness(plan, provenance):
     """One unscored P0256 request under rowflow's GPU dry-run custody."""
     begin = time.monotonic()
     output = ROOT / "out-smoke"
-    payload = {"identity": provenance, "native": True, "scope": "startup_readiness", "scored": False}
+    payload = {"identity": provenance, "native": True, "scope": "startup_readiness", "scored": False,
+               "readiness_output_tokens": 8, "scientific_p0256_output_tokens": 1, "ignore_eos": True}
     status, rc, reason = "FAIL", 3, "uninitialized readiness"
     def expired(*_):
         raise TimeoutError("180 s GPU readiness deadline")
@@ -634,14 +639,15 @@ def startup_readiness(plan, provenance):
         output.mkdir(parents=True, exist_ok=True)
         with (output / "attempt.json").open("x", encoding="utf-8") as attempt:
             json.dump({"identity": provenance, "utc": datetime.now(timezone.utc).isoformat(),
-                       "scope": "startup_readiness", "max_seconds": 180}, attempt)
+                       "scope": "startup_readiness", "max_seconds": 180, "readiness_output_tokens": 8}, attempt)
         smoke_plan = readiness_plan(plan, threads)
         proof = exact_inputs(plan)
         write_json(output / "input-proof.json", {"identity": provenance, "artifacts": proof})
         visit = Visit(smoke_plan, port, cpus, output, False, deadline)
         (output / "slots").mkdir(exist_ok=True)
         write_json(output / "command.json", {"argv": visit.argv, "env": visit.env, "smoke_threads": threads,
-                                              "offered_cpus": cpus, "unscored": True})
+                                              "offered_cpus": cpus, "unscored": True, "readiness_output_tokens": 8,
+                                              "scientific_p0256_output_tokens": 1, "ignore_eos": True})
         with visit.log.open("xb") as stream:
             load_start = time.monotonic()
             visit.process = subprocess.Popen(visit.argv, stdout=stream, stderr=subprocess.STDOUT, env=visit.env)
@@ -664,7 +670,7 @@ def startup_readiness(plan, provenance):
                                                            "add_special": False, "parse_special": False})
                         panels = requests_for(smoke_plan, tokenized["tokens"])["panels"]
                         if len(panels) != 1 or len(panels[0]["requests"]) != 1:
-                            raise ValueError("readiness must run exactly one request")
+                            raise ValueError("readiness must run exactly one cold P0256/predict8 request")
                         result = visit.panel(panels[0], int(slot[2]), 393216)
                         write_json(output / "P0256.json", result)
                     finally:
@@ -692,9 +698,10 @@ def startup_readiness(plan, provenance):
         request = result["requests"][0]
         unit = (request["end_ns"] - request["begin_ns"]) / 1e9
         harness.write_smoke_measure(str(output), unit, 1, loads_s, "startup_readiness",
-                                    {"scope": "P0256-only startup/readiness lower bound, not full native ETA",
+                                    {"scope": "cold P0256 plus eight output tokens, startup/readiness lower bound, not full native ETA",
+                                     "emitted_n": request["emitted_n"], "readiness_output_tokens": 8,
                                      "scored": False, "native_hard_cap_s": 2700, "smoke_threads": threads})
-        status, rc, reason = "PASS", 0, "exact tuned C22 resident P0256 completed and retired"
+        status, rc, reason = "PASS", 0, "exact tuned C22 resident P0256/predict8 decode readiness completed and retired"
     except (ValueError, OSError, KeyError, RuntimeError, subprocess.SubprocessError) as error:
         reason = str(error) or type(error).__name__
     finally:

@@ -37,10 +37,10 @@
   "ram_gib": 48,
   "scratch_gb": 16,
   "max_file_mib": 8192,
-  "estimate_justification": "Hard cap 2700 s: at most 1200 s per visit including boot and shutdown, 300 s combined bounded input identity setup and analysis. Two panels for cold prefill and three warm decode panels, in one plain and one profiled visit. Model-free smoke supplies no native estimate. One separate unscored readiness smoke is capped at 180 s and its measured load/P0256 estimate is a lower bound only.",
+  "estimate_justification": "Hard cap 2700 s: at most 1200 s per visit including boot and shutdown, 300 s combined bounded input identity setup and analysis. Two panels for cold prefill and three warm decode panels, in one plain and one profiled visit. Model-free smoke supplies no native estimate. One separate unscored readiness smoke is capped at 180 s and its measured load/P0256-predict8 estimate is a lower bound only.",
   "estimate_basis": {
     "provisional": true,
-    "reason": "Hard cap: two 1200 s diagnostic visits plus 300 s bounded identity/analysis. Native P0256 readiness duration is a lower bound, not a five-panel ETA.",
+    "reason": "Hard cap: two 1200 s diagnostic visits plus 300 s bounded identity/analysis. Native P0256/predict8 readiness duration is a lower bound, not a five-panel ETA.",
     "units": 2,
     "total_units": 2,
     "unit_s": 1200,
@@ -56,7 +56,7 @@
   "stop_clauses": "No candidate arm, no repeat, no retry; stop on proof failure, unknown anchor, foreign work, insufficient cache/concurrency or trace/budget cap.",
   "resumable": false,
   "unit_key": "unit_id",
-  "smoke_note": "One additional unscored GPU startup/readiness start, exact tuned C22 with offered host CPU threads, P0256 only, 180 seconds including retirement. The one-point duration is a lower bound and 2700 seconds remains the native diagnostic hard cap.",
+  "smoke_note": "One additional unscored GPU startup/readiness start, exact tuned C22 with offered host CPU threads, cold P0256/predict8, ignore_eos=true, readiness only, 180 seconds including retirement. The one-point duration is a lower bound and 2700 seconds remains the native diagnostic hard cap.",
   "keep": [
     "SOURCE.sha256",
     "spec.json",

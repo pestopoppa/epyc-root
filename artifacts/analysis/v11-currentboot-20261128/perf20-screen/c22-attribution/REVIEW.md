@@ -17,3 +17,5 @@ bind port 27975. The evidence folder preserves the prior manifest, spec, plan, a
 identity, plus the limited manifest-control result and subprocess custody receipt.
 
 Final readiness revision adds one 180-second unscored exact C22 P0256 GPU dry-run, pending approval and booking. The final source passed 17 model-free checks. Prior model-free terminal evidence is archived and cannot admit the GPU row. See the readiness revision receipt.
+
+Decode readiness revision: only the additional unscored cold P0256 request predicts eight tokens (ignore_eos=true). Scientific P0256 still predicts one. One focused model-free request construction test passed after the broader 17-check readiness revision. No GPU or model executed.

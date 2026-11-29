@@ -1,5 +1,5 @@
 {
-  "private_archive_sha256": "a9c0397270d0dec2094adfa7381ff25279f96db4747381546dd6ce630b821ae5",
+  "private_archive_sha256": "a410956149df40d9d3fd774cd59583efee578bd6f4c39ecd5727b0451814b72f",
   "omitted_input_text": [
     {
       "path": "evidence/long50k.txt",
@@ -8,5 +8,7 @@
   ],
   "reason": "Runtime/code/receipt archive; exact pinned corpus remains private and content-bound.",
   "diagnostic_native_visits": 2,
-  "separate_unscored_readiness_max_seconds": 180
+  "separate_unscored_readiness_max_seconds": 180,
+  "readiness_output_tokens": 8,
+  "scientific_P0256_output_tokens": 1
 }

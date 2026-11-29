@@ -1,0 +1,6 @@
+test_native_readiness_scope_and_granted_smoke_threads (test_runner.RunnerContractTest.test_native_readiness_scope_and_granted_smoke_threads) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.007s
+
+OK

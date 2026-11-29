@@ -59,11 +59,20 @@ class RunnerContractTest(TestCase):
                     job.smoke_booking({**env, **changed}, set(range(88, 92)))
         smoke = job.readiness_plan(self.plan, 4)
         self.assertEqual([panel["id"] for panel in smoke["panels"]], ["P0256"])
-        self.assertEqual(smoke["panels"][0]["emitted_tokens"], 1)
+        self.assertEqual(smoke["panels"][0]["emitted_tokens"], 8)
+        self.assertEqual(self.plan["panels"][0]["emitted_tokens"], 1)
+        self.assertEqual(smoke["panels"][0]["cache"], "cold")
+        self.assertTrue(smoke["request_defaults"]["ignore_eos"])
         self.assertEqual(smoke["argv"][smoke["argv"].index("-t") + 1], "4")
         self.assertEqual(self.plan["argv"][self.plan["argv"].index("-t") + 1], "8")
         self.assertEqual(len(self.plan["panels"]), 5)
         self.assertEqual(smoke["base_env"], self.plan["base_env"])
+        request = job.requests_for(smoke, list(range(256)))["panels"][0]["requests"][0]
+        self.assertNotIn("prime", request)
+        self.assertFalse(request["completion"]["cache_prompt"])
+        self.assertEqual(len(request["completion"]["prompt"]), 256)
+        self.assertEqual(request["completion"]["n_predict"], 8)
+        self.assertTrue(request["completion"]["ignore_eos"])
 
     def test_log_clocks_must_join_task_and_bracket(self):
         logs = [
