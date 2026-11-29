@@ -1,0 +1,9 @@
+# Exact C22 N512 FFN-down local candidate
+
+Normal keeper run06:26:58–06:27:11UTC completed rc0 after QKV readiness. API606625619/raw606625618 achieved median paired1.8054496× (minimum1.7719718×) versus exact incumbent, above maximum symmetric A/A1.0095514×. Six confirmation pairs have median incumbent1.6883ms and candidate0.9372575ms (lower better). All C9 full-pair and independent FTZ/zero/parity checks pass. IEEE subnormal diagnostics remain failed as documented; no IEEE qualification is claimed. Candidate discovery covered128of243compatible IDs and retained top-three confirmations; sampled subset establishes no global futility. No further enumeration is needed to answer this local question.
+
+QKV MT64x32x64 and down MT64x64x64 incumbent dispatches, exact C22/ROCm6.2 library identity, live mapped DSOs, CPU184–191 helpers, positive bound KFD residency and all three captured-client drain proofs were verified. Captured launcher2305962 and clients2306367/2306405/2306518, plus watcher2304196, were absent and KFDempty on06:27:49 verification. Keeper COMPLETE/endedrc0 retained. Original IEEE baseline failure and FTZr1 custody failure remain separate immutable attempts.
+
+P1024 retained down exposure208.301ms out of1302.547ms plain prefill implies92.9275ms saved and1.07682× if this exact local ratio transfers perfectly with everything else fixed. It still leaves124.1636ms savings for1.20×. Gate/up alone would then need2.01509×; the separate83.725ms staging proxy is unmeasured and is not added as a result. This is a local operator candidate, not a served performance claim or C23 release pass.
+
+Next: kernel owner preserves the candidate and tests same-image default-OFF/ON exact shape plus N2048 override regression and matched unprofiled27Bpp1024 after the CPU96 attribution booking. No additional solution search.

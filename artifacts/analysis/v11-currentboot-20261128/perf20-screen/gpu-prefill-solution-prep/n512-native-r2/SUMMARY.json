@@ -1,0 +1,62 @@
+{
+  "native_verdict": "candidate_confirmed",
+  "source_seal": "f88c1c47ab056dd902be1d116cae59c5af3b187c14c6d18aa1c583c3501c84c8",
+  "winner": {
+    "all_beyond_aa": true,
+    "api_id": 606625619,
+    "median_ratio": 1.8054495536655697,
+    "min_ratio": 1.7719717662501302,
+    "raw_id": 606625618
+  },
+  "aa_max_symmetric_ratio": 1.009551419160583,
+  "attempted_trials": 128,
+  "available_unique": 243,
+  "sampled_subset": true,
+  "global_futility": false,
+  "confirmation_pairs": [
+    {
+      "block": 0,
+      "incumbent_ms": 1.69334,
+      "candidate_ms": 0.889711
+    },
+    {
+      "block": 1,
+      "incumbent_ms": 1.69185,
+      "candidate_ms": 0.90427
+    },
+    {
+      "block": 2,
+      "incumbent_ms": 1.70043,
+      "candidate_ms": 0.936644
+    },
+    {
+      "block": 3,
+      "incumbent_ms": 1.6839,
+      "candidate_ms": 0.937871
+    },
+    {
+      "block": 4,
+      "incumbent_ms": 1.68475,
+      "candidate_ms": 0.950777
+    },
+    {
+      "block": 5,
+      "incumbent_ms": 1.68411,
+      "candidate_ms": 0.946617
+    }
+  ],
+  "fidelity_confirmation_rows": [
+    "fidelity,confirmation,606625619,0,334235,2621440,9.85957e-07,1.99087e-05,0.000115395,0.000115395,6.09038e-07,6.09038e-07,1"
+  ],
+  "trace_conditioned_projection": {
+    "plain_prefill_ms": 1302.547,
+    "eligible_down_ms": 208.301,
+    "saving_ms_if_perfect_transfer": 92.9275188760935,
+    "prefill_ratio_if_rest_fixed": 1.0768237617913947,
+    "remaining_ms_for1p20": 124.16364779057318,
+    "gate_up_only_required_ratio": 2.01509430630893,
+    "serving_transfer_measured": false
+  },
+  "original_failure_retained": true,
+  "retirement_verified_utc": "2026-11-29T06:27:49Z"
+}

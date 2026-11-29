@@ -114,3 +114,9 @@ Next: kernel owner reviews both sealed native successors after the custody/sourc
 Bounded CPU capture SOURCE4073893b/FRAME930b762b, port27311, seven offline tests and publication rehearsal pass; all worker payloads retired06:21:16. CPU source repair box closes as source/model-free PASS, with native six-visit successor separately reviewed and open. GPU r2 sourcef88c1c47/client42e8bae9 unchanged numerical client; fifteen custody fixtures and rehearsal pass. It records captured-process teardown and rejects foreign clients/STOP/deadline, preserving original r1 FAIL. All GPU-source worker payloads retired06:21:14. No successor native run or +20% result yet.
 
 Next: kernel owner runs GPU readiness/body first after root metadata retirement, then the CPU96 capture.
+
+## 06:30Z — N512 local candidate confirmed, not served speed
+
+Normalkeeper r2 started06:26:58 and completed06:27:11 rc0. API606625619/raw606625618 median1.80545x/min1.77197x versus exact C22 incumbent; A/A max1.00955x, sixconfirm pairs,128/243sampled compatible IDs. All unchanged C9 pair/nonzeroFTZ/exactzero checks pass. QKV/down dispatch, exact DSOs, CPUmask, KFD and bounded retirement proofs pass; all capturedPIDs absent/KFDempty verified06:27:49. Trace-conditioned perfecttransfer implies92.93ms saved/1.077x prefill from208.301/1302.547ms exposure, leaving124.16ms for1.20x. No servedclaim, IEEEpass, productionchange or globalfutility. Candidate preserved; next same-image OFF/ON exactshape+N2048regression+unprofiledpp1024 transfer after quietCPU96.
+
+Next: kernel owner files this localresult and starts the separately sealed CPU96 bounded capture.
