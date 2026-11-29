@@ -3339,7 +3339,21 @@ These are the signed experimental model/device checks. Production promotion and 
       · owner: codex-ni-main
       · inputs: private packet `perf20-screen/qsa-committed-key-oracle-20261129-r2` and first-attempt receipts under the native-matrix packet root; H4/IQK1/top-k mode1, compiled and executed once after R5 handback. The six-block k5/effective8 fixture does not establish real k2048 coverage.
 
-- [ ] **C22-QSA-KEY-LIVE** [non-inference] Validate the default-OFF committed post-RoPE key cache through actual CPU graph and memory lifecycle hooks before an unscored server comparison.
+- [ ] **C22-QSA-KEY-SERVER** [inference] Verify normal-server committed-key reuse and exact greedy identity on the frozen deep and shallow CPU96 request pair.
+      · done when: stock5b1 versus diagnostic OFF and same-image OFF versus ON complete all six fixed responses with exact output IDs/count/status; actual queue/epoch/view, prompt publication, hot-prefix hits, five-row-chain rejection/trim and same-slot fresh epoch coverage pass the strict independent reader; source/recipe/device/placement and all captured process/listener retirement are proved, or a first FAIL/UNKNOWN is preserved.
+      · model: selected Q38FN UD-IQ4_XS plus shared Q8 MTP, deep46080/384 then shallow8192/384, same frozen IDs and sampling, two sequential requests per fresh server visit.
+      · build: stock5b1 and separately content-bound diagnostic overlay on sealed R2e13ae1e8486a; selected compiler/options; preserve the uninstrumented R2 image. No launcher may infer contents from paths.
+      · harness: three unscored ordinary CPU96 server visits; diagnostic trace default-OFF, real internal counters and strict refusal fixtures, private raw requests/IDs; normal keeper and fresh owner current-boot/source/build review before admission.
+      · region: physical0–95/t96, interleave-all, np1, c262144, b/ub2048, split F16 KV, ordinary MTPmax4/pmin0.5, tuned joint window/vocabulary and actual sole CPU backend; standard physical GPU fence.
+      · metric(dir): token differences and invalid lifecycle/coverage/custody counts lower; complete independently replayed coverage higher.
+      · rule: exact stock/OFF and OFF/ON streams plus positive reuse and reset/rollback evidence; a declined path cannot pass on token parity. Incomplete route coverage is UNKNOWN. No timing, accepted-work, production or formal matrix claim.
+      · est: 35min maximum including cleanup; per visit readiness120s, deep360s, shallow120s subject to absolute cutoff; six HTTP completions maximum, no retries.
+      · stop rule: first stream/source/recipe/trace/custody/STOP/deadline failure, retaining first differences without payload; no retry to obtain rejection coverage and no native before all offline source/reader/binary checks pass.
+      · gate: diagnostic source/controller/reader in preparation; no diagnostic build, source seal, GO, publication or native admission yet. Matrix-only ratification is neither borrowed nor implied.
+      · owner: codex-ni-main        · row: perf20-c22-qsa-key-live-server-20261129
+      · inputs: private qsa-key-live-server-oracle-PROPOSED FIXTURE.md, TRACE.md and INPUT-BINDING.json; [R2 bounded proof](../../artifacts/analysis/v11-currentboot-20261128/CPU-QSA-KEY-LIVE-R2.md).
+
+- [x] **C22-QSA-KEY-LIVE** [non-inference] Validate the default-OFF committed post-RoPE key cache through actual CPU graph and memory lifecycle hooks before an unscored server comparison. ✅ 2026-11-29 [belief: cc] PASS_SYNTHETIC_LIVE_CONTEXT_R2:8/8, full server link, exact keys/logits and lifecycle; R1 preserved;1/4 workers only; HTTP/model/performance untested
       · done when: the exact selected5b1 control archive and sealed17-path private patch bind the compiled image; the full server links and default-OFF, exact key/logit bytes, tied IDs, prompt chunking, five-row speculative reject/reuse, trim/reset/restore/shift/failure and existing MTP/RoPE tests pass with complete process retirement, or a conclusive scoped stop is filed. Preserve each fixable intermediate failure; it cannot establish live correctness. This stage cannot establish the untested HTTP scheduler seam or speed.
       · gate: private q2 build and synthetic traveling tests only, ordinary acquired claim; selected compiler/options, GPU fence, own RSS/deadline/subreaper custody. No model, HTTP run, timing, production mutation or public kernel source push.
       · owner: codex-ni-main

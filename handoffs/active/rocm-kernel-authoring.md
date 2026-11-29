@@ -1349,6 +1349,25 @@ R3 checkpoint: native attempt failed 08:33:36 UTC in the first unscored OFF pars
       · owner: codex-ni-main
       · inputs: private `perf20-screen/i8pc-ce6-isa-PROPOSED` source seal287f9738; root review preserves administrative cap limits and baseline identities.
 
+- [x] **C22-I8PC-STAGE-EXPOSURE** [non-inference] Reconcile the six-class staging exposure against corrected P1024 submission widths and exact queue order before operator timing. ✅ 2026-11-29 [belief: cc] COMPACT_JOIN_RECONCILED:736,368 each512/508,0 at4; union201.923903ms/exclusive201.923185ms;6 refusal/overlap fixtures; timestamps retained; no measured saving
+      · done when: all736 chains uniquely join as368 at512 and368 at508 with zero4-width contribution; six shape classes, union/exclusive intervals and overlap diagnostics reconcile without moved endpoints; malformed/ambiguous coverage fixtures reject and original failure remains.
+      · gate: retained compact metadata only; no native timing, physical tensor-pointer or served performance proof.
+      · owner: codex-ni-main
+      · inputs: `artifacts/analysis/v11-currentboot-20261128/I8PC-STAGE-EXPOSURE.json`.
+
+- [ ] **C22-I8PC-STAGE-TIMING** [inference] Measure matched resident unpack plus H20 versus direct packed-to-F16 staging on the six retained C22 P1024 weight shapes.
+      · model: none during the operator comparison; exact C22 27B Q8_0 plus DFlash2 Q8_0 P1024 shape exposure supplies offline incidence.
+      · build: exact ce6 extracted operators and parent packer, original fused a0fbee35, ROCm6.2 gfx90a C22 flags and material FP-mode proof. Bind compiler/headers/live DSO/binary identities.
+      · metric(dir): wall time of the complete stage event interval and exclusive projected saving, with time lower and saving higher. Full-output bit differences must be zero.
+      · rule: fixed paired A/A and reversal on each shape. One A call has both original launches and one B call has the direct launch. Report operator deltas and separate incidence-weighted sensitivity. No served throughput inference or positive interim decision.
+      · region: standard exclusive GPU-q3 MI2100000:43:00.0/KFD25466. Parent88–95,184–191, child184–191 NUMA3, HSA0, no listener.
+      · est: 420-second booking floor, 720-second maximum; startup30 seconds, main120 seconds, handback10 seconds and keeper END−90. Startup has zero timing credit.
+      · stop rule: first source, output, coverage, operator/custody, budget, deadline or STOP failure, retaining valid partials. No native retry, GEMM or model work.
+      · done when: all fixed timing and output records close with captured-child retirement, paired A/A and order sensitivity, exact joined stage incidence and unsupported transfer identified; file complete local timing or scoped failure/UNKNOWN.
+      · gate: CPU-built with exact embedded kernel match and12 fenced fixtures; strict compact overlap replay passed. Owner runtime review/seal staged; require canonical accepted task/brief, every live hold, separate mode GO and ordinary keeper admission after all host payloads retire. Native timing unrun.
+      · owner: codex-ni-main        · row: perf20-c22-i8pc-f16-stage-timing-20261129
+      · inputs: private sibling packet of that name; completed C22-I8PC-STAGE-ORACLE receipt and original P1024 compact join.
+
 - [x] **C22-I8PC-STAGE-ORACLE** [inference] Compare extracted exact-parent I8PC unpack/H20 operators with fused packed-to-F16 staging before any route or speed experiment. ✅ 2026-11-29 [belief: cc] PASS_STANDALONE_OPERATOR_ONLY:5/5, zero native-bit/finite IEEE mismatches; nonfinite raw-bit rule retained; child/KFD retired; no timing/model/served claim
       · model: none; fixed finite/nonfinite and real-packer weight fixtures, including16,252,928 finite half-scale/int8 pairs and64-row/256-K/scratch-batch boundaries.
       · build: standalone source extraction from ce6fcbbde and existing fused sketcha0fbee35; final compiler/flags/headers/image and FP16/FP32-mode receipts must be content-bound before device work; no serving tree change.
