@@ -1290,6 +1290,18 @@ The kernel owner retained V5I for the tested single-request greedy Qwen3.8-27B Q
       · done when: the 33-hit four-request window is matched to its code object and dynamic scratch contribution or an explicit measurement limit; compare the later zero-hit window and retain the total-kernel 5.76 ms ceiling separately from scratch cost
       · gate: none        · inputs: `research/deep-dives/fattn-private-segment-20261127/README.md` and `research/deep-dives/mi210-matmul-census-20261127/requests.json`
 
+- [ ] **PERF20-C22-N512-DOWN** [inference] Screen one warmed exact-C22 MI210 N512 FFN-down GEMM against the incumbent, after unscored QKV and FFN-down dispatch and numerical parity, and decide whether the tested local effect warrants a separate FFN gate/up screen.
+      · model: Qwen3.8-27B Q8_0 + DFlash2-Q8_0, np4, unified Q8_0 KV, b512/ub512, V5I6/in-place/I8PC, Q8W8 off. This is the attribution workload identity. The fixed-shape probe uses generated inputs and never opens either model.
+      · build: C22 store gpu-20261126-ce6fcbbde-c22-composite, source ce6fcbbde1ee58f165283fbfe74910f47bb2efba, HIP sha256 cfcef975c62d4e8f8fefda03600c097de3de4cbe47369dd6c2db50123c8e77f8. Private source seal sha256 10c7fc58b7e81f6129ee8ff4c133874f0e7835f80a2173342069b834bc6ef33a, client sha256 2bb187622f74128f0bab2e11cc8fa5cbdcd309103942c7ad39b28c35e62fb20a. Binding hashes and the incumbent override are recorded in the accepted brief.
+      · metric: warmed local paired HIP ms/call lower is better, default/candidate speed ratio higher is better. Report all 6 confirmation pairs, both 6-pair A/A cohorts, attempted versus compatible solution coverage, and the scoped P1024 portfolio implication.
+      · rule: retain C9 rel L2 ≤3e-5 and max abs / RMS ≤3e-4 with finite outputs, using incumbent RMS for the full pair and independent-reference RMS for each stratum. Require bitwise hipBLAS/direct rocBLAS default parity and incumbent repeatability, QKV MT64x32x64 and N512 down MT64x64x64, exact ABI/library and dispatch custody. Confirm a local candidate only when every confirm pair exceeds observed symmetric A/A noise. Sampled futility is diagnostic only.
+      · region: MI210 0000:43:00.0 exclusive, KFD counter vram_25466, NUMA3/CPUs 184–191 under standard keeper allocation; 2 GiB VRAM/512 MiB workspace; no ports.
+      · est: 420 s declared and minimum full booking floor; first-progress allowance 300 s covers the two unscored checks and bounded search. Keeper uses END−90. Two 60 s unscored proofs and one 120 s search. Optional publisher QKV readiness is ≤180 s end-to-end, measured as one readiness-only unit while retaining the floor.
+      · stop rule: one attempt. Stop before search on a custody/dispatch/stress mismatch. Try at most 128 exact-compatible API IDs and start no new discovery trial after client second 85. Retain initial/end A/A and top-three independent confirmation, otherwise fail with the original evidence. Incomplete sampled work cannot establish global futility.
+      · done when: the one attempt has an owner-filed source-bound local result or factual typed failure/refusal, verified child/KFD retirement, coverage and portfolio disposition. Failure establishes no numerical or timing pass and never becomes keeper COMPLETE.
+      · gate: none        · owner: codex-ni-main        · row: perf20-c22-n512-down-20261129
+      · inputs: `docs/reports/perf20-c22-attribution-20261129.md` `artifacts/analysis/v11-currentboot-20261128/perf20-screen/gpu-prefill-solution-prep/README.md`
+
 ### Done
 
 - [x] **RVP-AUD-2** ✅ 2026-08-12 —
