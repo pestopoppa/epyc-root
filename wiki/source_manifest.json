@@ -1,6 +1,6 @@
 {
   "by_type": {
-    "docs": 617,
+    "docs": 619,
     "handoff-active": 31,
     "handoff-blocked": 1,
     "handoff-completed": 382,
@@ -11,30 +11,22 @@
   "last_compile": "2026-11-23T10:09:00Z",
   "last_touch": {
     "advanced": {
-      "added": 10,
+      "added": 2,
       "changed": 1,
       "removed": 0
     },
-    "at": "2026-11-29T12:54:57Z",
+    "at": "2026-11-29T19:50:09Z",
     "scope_paths": [
-      "docs/design/taskflow-dispatcher.md",
-      "docs/reports/ap-local-driving-pilot-20261128.md",
-      "docs/reports/ctx-archive-roundtrip-20261129.md",
-      "docs/reports/fail-group-splice-audit-20261129.md",
-      "docs/reports/hr-compaction-authority-20261129.md",
-      "docs/reports/rtg-local-canary-policy-20261128.md",
-      "progress/2026-11/2026-11-28-rtg-local-driving-pilot.md",
-      "progress/2026-11/2026-11-28-rtg-local-followthrough.md",
-      "progress/2026-11/2026-11-29-codex-local-model-full-wrap.md",
-      "progress/2026-11/2026-11-29-local-harness-audits.md",
-      "progress/2026-11/2026-11-29-q38fn-serving-integration.md"
+      "docs/reports/gpu-prefill-e2e-20261129.md",
+      "docs/reports/perf20-c22-rf7-correctness-20261129.md",
+      "docs/reports/v11-performance-closeout.md"
     ],
     "scope_types": []
   },
   "mode": "touch:scoped",
-  "scan_time": "2026-11-29T12:54:57Z",
+  "scan_time": "2026-11-29T19:50:09Z",
   "schema_version": 1,
-  "source_set_hash": "a83df049aab4296909b5b5ce8e4e7679478b21b8e150edebe29571cb80122664",
+  "source_set_hash": "667681d5a38e5cf24e8601f7f034bb61abcccfda887eb8c916a9ae923be9b55f",
   "sources": [
     {
       "content_hash": "759a5b77353ec899937277e53f857f60e1b9d687be3fc40a9b107cc9af003233",
@@ -24301,6 +24293,14 @@
       "type": "docs"
     },
     {
+      "content_hash": "ece841ac1e6241924a48d19b250497423516f4cdb74bb84c9bbe30269e7b15e3",
+      "modified": "2026-11-29T18:31:04Z",
+      "path": "docs/reports/gpu-prefill-e2e-20261129.md",
+      "size": 6463,
+      "title": "27B GPU prefill serving followthrough \u2014 no C23 fold",
+      "type": "docs"
+    },
+    {
       "content_hash": "07ee95a143edde00cca053d86cdad80d2980729613c552adb7f15e8d54767628",
       "modified": "2026-11-23T18:02:41Z",
       "path": "docs/reports/harness-run-filings-20261104/s4/live-0581c5e1f26f491788d4d6174c5e759e.sources/baseline.root_lm_system.md",
@@ -24941,6 +24941,14 @@
       "type": "docs"
     },
     {
+      "content_hash": "8212a9fad9ec7502a7fd75d78fd4ad811812be9270ea0589b1d0432e954a7ee9",
+      "modified": "2026-11-29T18:34:18Z",
+      "path": "docs/reports/perf20-c22-rf7-correctness-20261129.md",
+      "size": 2984,
+      "title": "Exact C22 RF7 correctness windows, 2026-11-29",
+      "type": "docs"
+    },
+    {
       "content_hash": "cde1418a41ffff7203e3b224ba0fd395818299dc3e98da5a509dc9125a1ee56e",
       "modified": "2026-11-29T12:01:26Z",
       "path": "docs/reports/q38fn-v11-serving-integration-20261129.md",
@@ -25237,10 +25245,10 @@
       "type": "docs"
     },
     {
-      "content_hash": "32963585b081fd673e72ccc1fe9f80cbd72549f730a778150c182bf81b5a48d4",
-      "modified": "2026-11-28T19:58:35Z",
+      "content_hash": "8dcb9d7c3bff31ea1bf81f414b7bb0a89091c10d77439e62fae77f06bcc1193d",
+      "modified": "2026-11-29T18:34:18Z",
       "path": "docs/reports/v11-performance-closeout.md",
-      "size": 9141,
+      "size": 10952,
       "title": "Final performance decisions for v11",
       "type": "docs"
     },
@@ -25645,7 +25653,7 @@
       "type": "docs"
     }
   ],
-  "total_new": 3201,
+  "total_new": 3203,
   "writer_evidence_policy": {
     "applies_to": "generated-wiki-article-writes",
     "minimum_confidence": "verified",

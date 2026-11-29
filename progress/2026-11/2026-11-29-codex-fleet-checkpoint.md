@@ -1,5 +1,7 @@
 # November 29 kernel, harness and research-intake checkpoint
 
+This midday checkpoint has later completed experiments and ratifications. The [full session closeout](../../docs/reports/research-intake-kernel-session-wrap-20261129.md) reconciles the research filings, C23 state, GPU trials, CPU scorer, RF7 and final cache timing boundary. The dated table below retains the initial checkpoint scope.
+
 The operator requested a common stopping point as the weekly Codex allowance approached its limit. The checkpoint covers three active sessions. The kernel owner retains the measurement queue, the harness owner records what is configured and deployed, and the research-intake owner registers the candidate and packages the human decisions.
 
 | Finding | Decision and evidence |
