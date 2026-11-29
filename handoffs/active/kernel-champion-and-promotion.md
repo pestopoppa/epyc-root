@@ -3437,3 +3437,10 @@ RF7 current window ended03:29:25Z with the full102×3 matrix INCOMPLETE/UNEXECUT
       · stop rule: fixed end or identity/output/observer/trace/STOP/storage/ownership/retirement failure; preserve partials. Group anchors and named QSA are barrier-inclusive envelopes; compare to full phase wall before projecting.
       · owner: codex-ni-main        · row: perf20-c22-cpu96-nodeprof-bounded-20261129
       · inputs: `docs/reports/perf20-c22-cpu96-attribution-20261129.md` `artifacts/analysis/v11-currentboot-20261128/perf20-screen/cpu96-nodeprof-native/bounded-writer-v1/README.md`
+
+
+- [ ] **CPU96-MASTER-WALL-COST** [non-inference] Bound the lighter master-thread observer cost before any further Q38FN CPU attribution model run.
+      · done when: a source-bound model-free packet binds the retained 933-eval graph mix, candidate counts and fused/solo uncertainty; exact-output controls and real 96-worker execution yield a bounded mechanical-cost decision against explicitly named 5% budgets, or a scoped stop preserves the failed proof. Synthetic timing alone never qualifies model observer overhead.
+      · gate: isolated experimental source only; quiet whole-host authorization for any 96-worker execution; retain the failed full-observer result and unchanged native gates; no model, production change or public kernel publication under this task.
+      · inputs: private `T/mtp-coldreset-prof-build/bounded-writer-v1/master-wall-offline-20261129/`; [bounded native disposition](../../docs/reports/perf20-c22-cpu96-attribution-20261129.md).
+      · owner: codex-ni-main

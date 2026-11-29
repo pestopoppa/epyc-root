@@ -128,3 +128,13 @@ The bounded native capture ran 06:40:08–06:54:17 UTC and stopped at its deep-p
 The N512 source at local experimental commit 7817dc151 built CPU and HIP stores and passed policy tests. The same-image served comparison has a new scoped handoff row; its keeper packet remains under review. No served comparison has launched. Public kernel publication remains held by source AGENTS.md; local validation continues. A separate CPU master-wall prototype passed small model-free tests but has no 96-worker cost result or native qualification.
 
 Next: kernel owner reviews and admits the N512 served comparison after all offline work retires; CPU observer work remains offline.
+
+## 07:42Z — N512 readiness passed; normal lease binding stopped before hardware
+
+The first readiness failed at 07:32:27 before GEMM because dladdr on an imported function returned the ET_EXEC caller's PLT owner. An actual GPU-fenced loader fixture reproduced that failure. The corrected handle-scoped RTLD_NOLOAD/dlsym/dladdr proof verifies the pinned DSO and rejects a different image. Corrected normal readiness passed at 07:37:27 with unchanged C9/FTZ controls, exact backend, CPU masks and 1.08 GB residency; its child retired and KFD was independently empty. Original failure and all source, logs and retirement evidence are preserved in private hash-verified archives. No numerical threshold changed.
+
+The full keeper attempt started at 07:39:53 and ended at 07:39:57 before any operator/model child: the packet expected the engine's process-state directory, while actual arm_one supplies a row-local dryrun/<row>/state directory in normal mode too. The owner review missed that binding. It is being corrected against the real keeper environment with positive and negative Lease fixtures. Ended row IDs are immutable, so the handoff now names successor perf20-c22-n512-down-transfer-20261129-r2. Protocol, image, wire, controls, timing order and quality gate remain unchanged. No served timing exists.
+
+The lighter CPU observer has a separately tracked model-free cost task. Its 96-worker screen is prepared; no 96-worker or model execution has occurred. The failed full-observer result remains structural-only.
+
+Next: kernel owner reviews the successor's exact keeper binding, then repeats separate readiness and normal admission after offline retirement.

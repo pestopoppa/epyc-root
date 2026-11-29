@@ -1326,7 +1326,7 @@ The kernel owner retained V5I for the tested single-request greedy Qwen3.8-27B Q
       · stop rule: fixed completion or source, custody, quality, A/A, route, STOP, storage or deadline failure. Preserve partials. No vendor search, retries or positive interim promotion.
       · done when: the owner files a source-bound same-image transfer/no-transfer or scoped UNKNOWN with actual served-route and exact quality/custody proofs, all fixed control pairs, conservative measured scope and complete captured-process retirement; retain the local candidate and all original failures.
       · gate: owner reviews final sealed keeper packet and its rehearsal, full source/build/linkage proof and current-boot authority before native; all existing holds apply.
-      · owner: codex-ni-main        · row: perf20-c22-n512-down-transfer-20261129
+      · owner: codex-ni-main        · row: perf20-c22-n512-down-transfer-20261129-r2
       · inputs: `docs/reports/perf20-c22-n512-down-20261129.md` `docs/reports/perf20-c22-attribution-20261129.md`
 
 ### Done
