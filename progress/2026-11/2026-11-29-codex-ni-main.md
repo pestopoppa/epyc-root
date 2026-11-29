@@ -102,3 +102,15 @@ Next: kernel owner runs the bounded GPU probe after all checkpoint descendants r
 Original N512 probe publisher readiness ended05:44:27 with incumbent IEEE subnormal stress failure before search/timing; exact QKV dispatch, mapped libraries, >1GB KFD residency and child mask184–191 were witnessed. Native PID1196425 retired, KFD empty verified. Host input-FTZ prediction reproduces all three discrepancies to logged precision. Original failure is immutable. Separate reviewed FTZ successor preserves all operands/flags, C9 full-pair/nonzero-reference limits, IEEE diagnostics and exact-zero parity; device checks remain unrun. CPU r2 administrative filing normalized to WITHDRAWN while original UNKNOWN_STOPPED and all three deep partial captures remain intact; no shallow captures or full attribution claim.
 
 Next: kernel owner builds the bounded CPU diagnostic successor and runs GPU FTZ readiness after quiet handback.
+
+## 06:16Z — CPU diagnostic repair built; FTZ readiness custody failure preserved
+
+Two test-bearing CPU profiler commits published at440090ea, full isolated build and seven model-free CTests pass. Read-only experimental store content/links/linkage verified; all owned build/push/store payloads retired06:12:33. Native observer overhead and complete topology coverage still unmeasured. New bounded-reader packet is under preparation. FTZ successor QKV readiness actually ran06:13:34–06:13:36 with native rc0 and all numerical/default-repeat/dispatch checks passing, but immediate nonempty KFD handback made the attempt FAIL. PID1873228 absent and KFD empty verified after failure; immediate client identities were not recorded, so the cause is not proved. No FFN search. Separate r2 custody wait fix/tests underway. A source-only CPU27 write ended06:13:33.966 after q1 release, overlapping publisher prelude; no scored result is inferred.
+
+Next: kernel owner reviews both sealed native successors after the custody/source fixtures, then runs GPU first.
+
+## 06:22Z — both source successors reviewed and staged
+
+Bounded CPU capture SOURCE4073893b/FRAME930b762b, port27311, seven offline tests and publication rehearsal pass; all worker payloads retired06:21:16. CPU source repair box closes as source/model-free PASS, with native six-visit successor separately reviewed and open. GPU r2 sourcef88c1c47/client42e8bae9 unchanged numerical client; fifteen custody fixtures and rehearsal pass. It records captured-process teardown and rejects foreign clients/STOP/deadline, preserving original r1 FAIL. All GPU-source worker payloads retired06:21:14. No successor native run or +20% result yet.
+
+Next: kernel owner runs GPU readiness/body first after root metadata retirement, then the CPU96 capture.

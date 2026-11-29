@@ -1304,14 +1304,14 @@ The kernel owner retained V5I for the tested single-request greedy Qwen3.8-27B Q
 
 - [ ] **PERF20-C22-N512-DOWN-FTZ** [inference] Measure one warmed exact-C22 MI210 N512 FFN-down GEMM against its incumbent after unscored QKV and down parity under documented gfx90a FP16 input flush behavior.
       · model: Qwen3.8-27B Q8_0 + DFlash2-Q8_0, np4, unified Q8_0 KV, b512/ub512, V5I6/in-place/I8PC and Q8W8 off, used to identify the attribution workload. The fixed-shape probe uses generated inputs and never opens models.
-      · build: exact C22 ce6fcbbde1ee58f165283fbfe74910f47bb2efba, HIP SHA-256 cfcef975c62d4e8f8fefda03600c097de3de4cbe47369dd6c2db50123c8e77f8, source seal 5ba9aa952626cce36b5c0b5490250ef170f83ef7c2b49839ff2988bf4d37757a, client 42e8bae9808827cb299d083cd55f0fec084017ec2e490194638a2533ee51af51. Same load-bearing rocBLAS bindings, flags and immutable N2048 CSV.
+      · build: exact C22 ce6fcbbde1ee58f165283fbfe74910f47bb2efba, HIP SHA-256 cfcef975c62d4e8f8fefda03600c097de3de4cbe47369dd6c2db50123c8e77f8, source seal f88c1c47ab056dd902be1d116cae59c5af3b187c14c6d18aa1c583c3501c84c8, client 42e8bae9808827cb299d083cd55f0fec084017ec2e490194638a2533ee51af51. Same load-bearing rocBLAS bindings, flags and immutable N2048 CSV.
       · metric: warmed paired HIP ms/call lower, incumbent/candidate ratio higher. Retain both six-block A/A cohorts, all six candidate confirmation pairs, actual tried versus compatible IDs, and the portfolio implication without a served speed claim.
       · rule: full-pair C9 rel L2 ≤3e-5 and max abs / incumbent RMS ≤3e-4 with finite output. The same limits apply independently to nonzero FTZ reference strata. All exact-zero FTZ reference coordinates require numerical zero and bitwise agreement. Preserve predecessor IEEE failure and separate IEEE diagnostic metrics. Require exact QKV MT64x32x64 and down MT64x64x64 parity before timing.
       · region: gpu-q3, MI210 exclusive 0000:43:00.0, canonical parent 88–95 plus 184–191, child only 184–191 NUMA3; KFD vram_25466, 2 GiB VRAM and 512 MiB workspace, no ports.
       · est: retained 420 s declared keeper floor with END−90, two 60 s unscored children and one 120 s search. Separately authorized QKV publisher readiness measures one readiness-only unit.
-      · stop rule: preserve one original attempt. Stop before search on actual incumbent FTZ, dispatch or custody discrepancy. Try at most 128 compatible IDs. Preserve independent confirmation time and stop discovery at client second 85. Partial coverage cannot establish global futility.
+      · stop rule: preserve the original FTZ readiness custody failure and permit one source-bound r2 attempt after the bounded handback repair. Stop before search on actual incumbent FTZ, dispatch or custody discrepancy. Try at most 128 compatible IDs. Preserve independent confirmation time and stop discovery at client second 85. Partial coverage cannot establish global futility.
       · done when: owner files a source-bound local candidate or scoped diagnostic-futility outcome and verified custody with the portfolio budget. Preserve any nonzero factual typed failure with retired custody without claiming successful keeper COMPLETE.
-      · gate: none        · owner: codex-ni-main        · row: perf20-c22-n512-down-ftz-20261129
+      · gate: none        · owner: codex-ni-main        · row: perf20-c22-n512-down-ftz-20261129-r2
       · inputs: `docs/reports/perf20-c22-attribution-20261129.md` `artifacts/analysis/v11-currentboot-20261128/perf20-screen/gpu-prefill-solution-prep/README.md`
 
 ### Done
