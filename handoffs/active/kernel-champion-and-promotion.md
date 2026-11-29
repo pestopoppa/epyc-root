@@ -3419,7 +3419,21 @@ RF7 current window ended03:29:25Z with the full102×3 matrix INCOMPLETE/UNEXECUT
       · gate: no implementation or native timing before owner review and measured portfolio merit
       · inputs: T/v11-native-matrix-packet-20261128/perf20-screen/fused-stage-proposal-v1/README.md
 
-- [ ] **CPU96-PROF-BOUNDED-TOPOLOGY** [non-inference] Repair aggregate-only solo timing and bounded lossless topology retention before another native CPU attribution capture.
+- [x] **CPU96-PROF-BOUNDED-TOPOLOGY** [non-inference] Repair aggregate-only solo timing and bounded lossless topology retention before another native CPU attribution capture. ✅ 2026-11-29 [belief: cc] SOURCE_AND_MODEL_FREE_PASS; two traveling-test commits, bounded writer/reader, 7 CTests, verified separate store; native successor separately reviewed, no live overhead result
       · done when: source and actual producer fixtures reconcile solo/indexed totals; canonical shape/type/stride/view/alias identities survive bounded lossless retention across large changing topologies; cap and malformed records fail explicitly; OFF outputs and 1/2/4-worker behavior pass; a full isolated diagnostic build passes, and a scoped native successor is separately reviewed. No live model is needed for this source box.
       · gate: root reviews the representational design and actual callers; no unbounded cap increase, new synchronization or per-node file IO.
       · inputs: [native failure and source evidence](../../artifacts/analysis/v11-currentboot-20261128/perf20-screen/cpu96-nodeprof-native/README.md)
+
+- [ ] **C22-Q38FN-CPU96-NODEPROF-BOUNDED** [inference] Repeat the fixed CPU96 Q38FN three-arm panels on selected 5b1 joint ON using diagnostic twin 440090ea after the prior writer stopped during prefill.
+      · done when: the 46,080 and 8,192 prompt panels each preserve 384 exact generated IDs and draft-round parity across stock/twin-OFF/twin-ON, both observer comparisons stay within 5% by phase, and complete bounded v2 node/graph/server captures and retirement receipts support conservative target-verify attribution, or a terminal scoped UNKNOWN preserves the failed gate and raw prefix.
+      · gate: pinned bounded diagnostic store and source/test/retirement proof, separately reviewed source packet and current-boot selected role; no production or threshold change.
+      · model: Qwen3.8-Flash-Next UD-IQ4_XS plus shared Q8 MTP; original 5b1 joint window4096/sink64/minpos40000/vocabulary32768 ON in every visit.
+      · build: original 5b1 plus diagnostic440090ea; CPU DSOe86553b5282fc2cd241bcbc57c4205a637a9eba2daf04ba3fa31c72d51691dd1; exact frame pins govern.
+      · harness: perf20-c22-cpu96-nodeprof-bounded-20261129; six visits, fresh bounded reader; old UNKNOWN_STOPPED immutable.
+      · region: CPUs0–95/t96/np1/context262144/split f16/interleave all; GPU quiet exclusive; one listener at deterministic row port.
+      · metric(dir): phase observer absolute relative delta lower; exact identity and complete node coverage higher; both observer comparisons within5%, exact outputs/rounds or scoped UNKNOWN.
+      · est: 1200 s provisional; maximum direct window 4380 s covering six 600 s visit caps and reductions.
+      · pilot: n=1 first registered deep three-arm panel within the six fixed visits.
+      · stop rule: fixed end or identity/output/observer/trace/STOP/storage/ownership/retirement failure; preserve partials. Group anchors and named QSA are barrier-inclusive envelopes; compare to full phase wall before projecting.
+      · owner: codex-ni-main        · row: perf20-c22-cpu96-nodeprof-bounded-20261129
+      · inputs: `docs/reports/perf20-c22-cpu96-attribution-20261129.md` `artifacts/analysis/v11-currentboot-20261128/perf20-screen/cpu96-nodeprof-native/bounded-writer-v1/README.md`

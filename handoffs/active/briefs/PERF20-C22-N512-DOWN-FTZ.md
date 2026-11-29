@@ -29,4 +29,6 @@ tier: local
 
 Owner applied alongside the reviewed box as `handoffs/active/briefs/PERF20-C22-N512-DOWN-FTZ.md`. Project the sealed source and bounded evidence under `artifacts/analysis/v11-currentboot-20261128/perf20-screen/gpu-prefill-solution-prep/ftz-successor/`. This is a successor to the typed IEEE readiness failure. Actual device stress, dispatch, workspace and timing remain unverified.
 
-Source seal `5ba9aa952626cce36b5c0b5490250ef170f83ef7c2b49839ff2988bf4d37757a`. Client `42e8bae9808827cb299d083cd55f0fec084017ec2e490194638a2533ee51af51`. Immutable upstream C22 HIP and original receipt bindings are sealed in the packet.
+Source seal `f88c1c47ab056dd902be1d116cae59c5af3b187c14c6d18aa1c583c3501c84c8`. Client `42e8bae9808827cb299d083cd55f0fec084017ec2e490194638a2533ee51af51`. Immutable upstream C22 HIP and original receipt bindings are sealed in the packet.
+
+R2 lineage `perf20-c22-n512-down-ftz-20261129-r2` preserves r1 FAIL. The numerical client is byte-identical. A captured-child-only KFD teardown wait is bounded at3seconds, requires two50ms-spaced empty samples, records process/KFD/clock evidence, and rejects foreign clients, STOP or deadline. R1 did not record the transient nonempty IDs; its cause remains unverified.

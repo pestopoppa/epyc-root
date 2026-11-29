@@ -1,0 +1,13 @@
+# Bounded CPU node-profile writer successor
+
+Experimental source d03098097aad7f37f424444e246adf65721a53c3 accounts collapsed solo groups at their first executable node. Source440090ea8297809fd3ff322b4936387fd3ea7f9f adds a bounded lossless raw/zero-run/XOR archive, exact collision checks and checked exit-only TSV limits. Both test-bearing commits are verified on the experimental fork. Original failures remain unchanged.
+
+The actual parent DSO reproduced missing solo deltas at two/four workers. The full isolated candidate passed all seven model-free CTests, including one/two/four-worker accounting and output controls, retention, malformed/cap and MTP-reset tests. The prior prefix replay preserved32keys and407,382descriptor rows,65,181,120canonical bytes, in3,598,768payload bytes plus196,608table bytes. This tests the captured prefix, which ends during prefill; it does not prove complete native decode coverage. Standalone codec sanitizers and source ON/OFF syntax checks passed. The bounded reader retains phase semantics and refuses the two original failures; it accepted a76,505,833-byte synthetic80-shape stream rejected by the old64MiB rendered-topology cap. Tests and scripts are archived without modifying the sealed old packet.
+
+Read-only experimental store: `/mnt/raid0/llm/kernels/builds/cpu-20261129-440090ea8-c22-profbounded`. BUILD-IDENTITY sha256f2d56dbc51e6ec4492de4f123d264ca7b071ab4bd565394d9b5cd0f63ca3fcbb; manifest325ecf11cf9d4d88c00a2faf24788609a4eb1698d036e56242b76a4568a461ed; CPU DSOe86553b5282fc2cd241bcbc57c4205a637a9eba2daf04ba3fa31c72d51691dd1. All20artifacts/12links verified, and server/bench/perplexity linkage resolves in this store. First assembly's parent library-suffix assumption failed; corrected assembly verifies the candidate files. Build/push/store descendants retired by06:12:33UTC. Selected5b1, parent8ba and production stores remain unchanged.
+
+GitNexus impact UNKNOWN due database/CLI mismatch; actual private profiler callers manually reviewed. No new model inference, observer-overhead pass, complete native capture, production promotion or performance gain follows from these source tests.
+
+Next: kernel owner reviews and runs a separately sealed six-visit native successor, prioritizing target-verify attribution against full phase wall.
+
+`committed-solo.patch` and `committed-retention.patch` are the final published feature commits. Earlier numbered review patches are retained as drafts and precede final bounds/error-path review fixes. The immutable-store identity, manifest, BUILD-OK and version are archived separately from the build intermediate.

@@ -1,4 +1,11 @@
-# GPU prefill exposure and source preparation
+# GPU prefill solution screen — current result
+
+The bounded exact-C22 N512 FFN-down screen confirmed a1.80545× local candidate in all six confirmation pairs, above1.00955× maximum A/A noise. Fidelity and custody checks pass; all native processes retired06:27:11UTC and independently verified absent/KFDempty. This is not a served gain. Perfect transfer to the retained P1024 exposure implies about1.077× prefill, below1.20×. [Native result, limits and next transfer gate](n512-native-r2/README.md).
+
+Next: kernel owner runs matched serving transfer after the quiet CPU96 attribution window.
+
+## Preparation history
+
 
 The bounded retained-event audit reconciles all368/736 staging-to-GEMM joins. P1024 joined BLAS has706.039ms exclusive time; FFN down plus gate/up has454.781ms. Both FFN shapes require about1.415× local speed with the unmeasured83.725ms fused-stage proxy, or1.913× from GEMM alone. Gate/up alone misses even the ideal matrix floor. A boundedN512-down solution screen after QKV baseline parity is the next falsifier, not a20% qualification.
 
