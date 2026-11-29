@@ -2198,9 +2198,9 @@
     },
     "rocm-kernel-authoring.md": {
       "blocked": 0,
-      "closed": 329,
+      "closed": 330,
       "guarded": 0,
-      "last_advanced": "2026-11-27",
+      "last_advanced": "2026-11-29",
       "open": 14,
       "owner_index": "inference-research-index.md",
       "prune": {
@@ -2210,11 +2210,11 @@
       },
       "row_id": "INF-48",
       "state": "active",
-      "total": 343,
+      "total": 344,
       "tracks": [
         {
           "blocked": 0,
-          "closed": 133,
+          "closed": 134,
           "gates": [
             "EVL-47"
           ],
@@ -2232,7 +2232,7 @@
             "EVL-47"
           ],
           "guarded": 0,
-          "line": 1348,
+          "line": 1360,
           "markers": 1,
           "name": "agentic-rocm-kernel-authoring",
           "open": 1
@@ -2245,7 +2245,7 @@
             "EVL-47"
           ],
           "guarded": 0,
-          "line": 2509,
+          "line": 2521,
           "markers": 1,
           "name": "mi210-q8-dequant-gemv-roofline",
           "open": 2
@@ -2255,7 +2255,7 @@
           "closed": 53,
           "gates": [],
           "guarded": 0,
-          "line": 2884,
+          "line": 2896,
           "markers": 1,
           "name": "gemma-challenge-kernel-techniques-v7",
           "open": 0
@@ -2265,7 +2265,7 @@
           "closed": 1,
           "gates": [],
           "guarded": 0,
-          "line": 3320,
+          "line": 3332,
           "markers": 1,
           "name": "frontier-f6-upstream-publication",
           "open": 0
@@ -2275,7 +2275,7 @@
           "closed": 14,
           "gates": [],
           "guarded": 0,
-          "line": 3415,
+          "line": 3427,
           "markers": 1,
           "name": "llama-cpp-dsa-contribution",
           "open": 0
