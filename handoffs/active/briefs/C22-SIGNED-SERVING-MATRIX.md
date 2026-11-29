@@ -23,6 +23,6 @@ tier: local
 grounded:
   at: '2026-11-28'
   blobs:
-    epyc-root:artifacts/analysis/v11-campaign-checks-20261128/README.md: b8b800d7cde06697c1b868b879028f8d7534e2e2
+    epyc-root:artifacts/analysis/v11-campaign-checks-20261128/README.md: a5ab5f8e2d969cf9c97bb421e541340289e4f497
     epyc-root:artifacts/operator/ratify_c22_champion_20261126.json: cd69201c9860801c52761d1418646dd4499c8dd0
 ---

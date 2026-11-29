@@ -3341,7 +3341,7 @@ These are the signed experimental model/device checks. Production promotion and 
       · gate: none
       · inputs: [accuracy successor source and seals](../../artifacts/analysis/v11-currentboot-20261128/Q38FN-SIGNED-ACCURACY.md)
 
-- [ ] **C22-Q38FN-JOINT-DRAFT-QUALITY** [inference] Verify Q38FN draft-window and draft-vocabulary choices together on the bound experimental CPU image above the actual activation threshold.
+- [x] **C22-Q38FN-JOINT-DRAFT-QUALITY** [inference] Verify Q38FN draft-window and draft-vocabulary choices together on the bound experimental CPU image above the actual activation threshold. ✅ 2026-11-29 [belief: cc] CARRY_ON_TESTED_CASES: all6 pass; both cases identical IDs across baseline/joint/repeat; exact5b1 CPU96 scope
       · done when: Frozen long-context tasks above position40000 activate both intended paths; native outputs are independently scored against pinned answers and a repeat-calibrated same-image baseline, with stream/draft/latency evidence and a scoped carry-or-retain decision.
       · gate: none
       · model: Qwen3.8-Flash-Next UD-IQ4_XS plus Q8_0 MTP · build: bound full experimental candidate · harness: frozen executable retrieval and long natural continuation, common sampling and budgets · region: actual architect_general CPUs0–95, interleave all, t96
@@ -3395,7 +3395,26 @@ RF7 current window ended03:29:25Z with the full102×3 matrix INCOMPLETE/UNEXECUT
       · gate: none
       · inputs: [build proof](../../artifacts/analysis/v11-currentboot-20261128/perf20-screen/cpu96-prof-diagnostic-build/README.md)
 
-- [ ] **CPU96-PROF-NODE-IDENTITY — close diagnostic node and execution-phase identity gaps before exclusive attribution** [non-inference] Diagnostic compileguard only on exact5b1 source; qualified binary unchanged.
+- [x] **CPU96-PROF-NODE-IDENTITY — close diagnostic node and execution-phase identity gaps before exclusive attribution** [non-inference] Diagnostic compileguard only on exact5b1 source; qualified binary unchanged. ✅ 2026-11-29 [no-belief: diagnostic source/build/software controls only] SOURCE_BUILD_PASS: code8ba + travelingtest2ecc, actual4/2OMP and guard/identity controls; no native model profiling
       · done when: immutable indexer key-side nodes and query-side nodes have distinct source-grounded names, topology identity includes shapes/types/strides and stable edges, actual target/prefill/verify/draft callsites emit bounded monotonic context without new synchronization, and meaningful parser/software controls plus a full isolated build pass. Native stock/OFF/ON observer qualification remains separate.
       · gate: root reviews proposed patch and actual callers before source application; no build/test payload during CPU96 quality
       · inputs: T/v11-native-matrix-packet-20261128/mtp-coldreset-prof-build and source5b1b1b733
+
+
+- [ ] **C22-Q38FN-CPU96-NODEPROF** [inference] Attribute Q38FN prefill and decode at 8,192 and 46,080 prompt tokens on the quality-selected original 5b1 window/vocabulary ON recipe, using a separate 8ba diagnostic twin.
+      · done when: Two fixed three-arm cohorts retain exact stock, twin-disabled and twin-enabled input/output/round parity with both observer comparisons within 5% independently by phase, or seal the specified unknown/futility receipt. Preserve complete v2 node and graph/server span trailers, raw custody, conservative attribution and cleanup.
+      · gate: pinned repaired CPU store, exact diagnostic BUILD-OK and current-boot role receipt; separate publication and native booking.
+      · model: Qwen3.8-Flash-Next UD-IQ4_XS plus shared Q8 MTP · build: original 5b1 and diagnostic 8ba · harness: sealed node-profile v2, six visits · region: CPUs 0–95, t96, np1, context 262144, split f16, interleave all; GPU quiet.
+      · metric(dir): observer absolute relative delta lower; identified node coverage higher · rule: both observer stages within 5%, exact output/round parity or explicit UNKNOWN; no measured gain inferred.
+      · est: provisional 1200 s; pilot: n=1 first registered panel within the six-visit limit; maximum booking 4380 s.
+      · stop rule: at fixed end or identity, output, trace, STOP, storage, ownership, scope, retirement or observer failure. Keep partials. No automatic retry or critical-wall speed inference.
+
+- [x] **GPU-PREFILL-SOLUTION-SCREEN-PREP — bind retained shape exposure and prepare the same-math installed-solution diagnostic** [non-inference] Software and retained-event analysis only, no GPU query or timing. ✅ 2026-11-29 [belief: cc] SOURCE_READY_ONLY: exact shape/exclusive-time audit; strict build and10 host fixtures; GPU selection/workspace/timing untested
+      · done when: all368/736 joined operations reconcile with exact or explicitly ambiguous shape/time custody, the existing N2048 override is preserved, the standalone source compiles and meaningful CPU-fenced/controller controls pass, and the bounded native proposal retains unknowns and no speed claim.
+      · gate: none
+      · inputs: [source, exposure and host checks](../../artifacts/analysis/v11-currentboot-20261128/perf20-screen/gpu-prefill-solution-prep/README.md)
+
+- [x] **GPU-I8PC-F16-STAGE-DESIGN — define a default-off exact-F16 staged path with source guards and device-oracle plan** [non-inference] A portfolio proposal; staging alone cannot supply20%. ✅ 2026-11-29 [no-belief: source-only design and proposed device oracle] DESIGN_ONLY: source guards and same BLAS operation identified; no implementation, device equality or measured gain
+      · done when: exact packed layout, original FP16 rounding and F32-compute BLAS call are source-grounded, ownership/stream/capture and dtype-sensitive fallback boundaries are explicit, and actual-packer bitwise/control tests are specified; no code or speed is represented as verified.
+      · gate: no implementation or native timing before owner review and measured portfolio merit
+      · inputs: T/v11-native-matrix-packet-20261128/perf20-screen/fused-stage-proposal-v1/README.md
