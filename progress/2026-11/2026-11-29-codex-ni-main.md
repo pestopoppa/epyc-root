@@ -254,3 +254,11 @@ The actual scorer serving path was absent: CPU96 case6 proved an extracted graph
 Retained-only conversion audit localizes69–90% of historical/current P1024 excess to checkpoint-path intervals containing allocation, synchronization and state serialization; cause is unidentified. No clocks/power/PCIe/host-bandwidth telemetry was captured. [All48 observations and limits](../../artifacts/analysis/v11-currentboot-20261128/stage-retained-localization/README.md).
 
 Next: codex-ni-main builds and qualifies actual scorer serving integration, dispatches the separate prepared PREC0 correctness row and measures matched uninstrumented performance; C23/prod remain unchanged until valid keeps.
+
+## 15:41Z — PREC0 scoped pass and real scorer build
+
+PREC0 completed the eight fixed singleton triples under ordinary MI210 custody: both OFF controls and PREC0 pass all8 at unchanged0.0005 NMSE,24 successful comparisons. This is not the full102-case qualification or a timing result. R1 stopped before scientific work on an obsolete provider-state assumption; R2 uses exact actual row-local snapshot ABI,29hostfixtures and preserved predecessor. Native ended15:40:40 and all captured processes/KFD/grant cleared. [Evidence](../../artifacts/analysis/v11-currentboot-20261128/rf7-prec0-native/README.md).
+
+The private actual scorer CPU source built15:23:21–15:24:26 and fully retired15:24:27/released15:24:36. Selected compiler flags, linkage, callback/server symbols and artifact manifest pass. It remains compiled/untested: new registered CPU96 qualification, normal-server readiness and fixed20-process suffix timing now have separate concrete controller boxes and accepted briefs. No performance or C23 fold inferred. Uninstrumented cache serving comparison is also prepared separately from the passed diagnostic identity fixture.
+
+Next: codex-ni-main dispatches registered CPU96 scorer qualification, then real serving readiness and timing under the next normal grants; preserve all scoped outcomes and unchanged production.
