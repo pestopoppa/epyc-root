@@ -4,6 +4,12 @@
 **Confidence**: verified (established CPU/NUMA findings) · observation (all 2026-07 GPU throughput numbers — single-run, contended host, no protocol-id per MEASUREMENT.md)
 **Sources**: (+ sweep 2 sources, see its Source References; +4 on 2026-11-19, see the first Compiled Update) 210 native document references (source review 2026-10-07)
 
+## C23 candidate baseline and November 29 measurements
+
+The registered experimental C23 base is the existing CPU and HIP build at `5b1b1b733`. It includes N10 expert grouping, which raised Q38FN hybrid pp2048 throughput by 2.96%, and the MTP cold-start fix. The C22 port of the C21 history-lookup optimization failed output identity and was excluded. Q38FN passed the signed accuracy comparison on this base. The v11 runbook records the selected recipe; production continues to serve v10. [Candidate manifest](../docs/reference/kernel-manifests/llama-c23-candidate-base.md) · [Serving audit](../docs/reports/q38fn-v11-serving-integration-20261129.md)
+
+On the 27B P1024 prefill workload, width 512 and width 508 share GPU grid geometry. Source and trace reconciliation assigned 64 down projections to each. This reduced the N512-only throughput projection from 7.7% to 3.7%; the isolated 1.805× result still holds. In a separate six-shape MI210 timing test, converting packed I8PC directly to F16 ran 1.77–1.81× as fast locally. Its exclusive-time projection saves about 89 ms out of 1,303 ms of prefill. Neither change has a measured serving gain on this workload. [Fleet checkpoint](../progress/2026-11/2026-11-29-codex-fleet-checkpoint.md) · [N512 exposure audit](../docs/reports/perf20-c22-n512-down-20261129.md)
+
 ## C22 recurrent state, reductions and v11 qualification
 
 **Retain C22 as the experimental champion.** The November 28 Annex K discovery screens answered the scoped dispatch and functional questions. The signed matrix and candidate qualification require separate native evidence. [Five-check closeout](../artifacts/analysis/c22-five-checks-20261128/README.md#validity-and-custody)
