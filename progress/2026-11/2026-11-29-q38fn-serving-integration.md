@@ -4,6 +4,6 @@ The selected43fc/5b1 joint recipe is persisted as SELECTED-CANDIDATE.json with s
 
 Configuration validation checked exact binding and vocabulary hashes, recipe fields, deployed/main preservation differences and production link. No inference or benchmark ran.
 
-Results are persisted in the existing v11 runbook champion carry-in log. The promotion hold and promotion boxes retain their existing state.
+Results are persisted in the existing v11 changes manifest, performance closeout and checklist carry-in log. The promotion hold and promotion boxes retain their existing state.
 
 Next: the runbook keeper carries this record alongside the latest champion and optimized serving configurations.

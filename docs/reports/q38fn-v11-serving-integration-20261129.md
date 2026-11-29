@@ -1,6 +1,6 @@
 # Q38FN selected settings and serving integration
 
-The selected 5b1 joint recipe is persisted in the experimental qualification lane. It has not been applied to the audited production launch configuration or autopilot overrides. The selected settings are recorded in the existing [v11 runbook carry-in log](../../handoffs/active/v11-promotion-checklist.md#champion-carry-in-log). [Candidate recipe and audit](../../artifacts/analysis/v11-candidate-serving-20261129/SELECTED-CANDIDATE.json)
+The selected 5b1 joint recipe is persisted in the experimental qualification lane. It has not been applied to the audited production launch configuration or autopilot overrides. The selected settings are recorded in the existing [v11 changes runbook](../reference/kernel-manifests/llama-v11-manifest.md#selected-q38fn-serving-configuration-for-future-v11). [Candidate recipe and audit](../../artifacts/analysis/v11-candidate-serving-20261129/SELECTED-CANDIDATE.json)
 
 ## Effective paths
 

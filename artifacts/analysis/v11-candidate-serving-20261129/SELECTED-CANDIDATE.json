@@ -88,6 +88,7 @@
     "Use existing guarded launcher and independently prove actual binary, ggml linkage, environment and placement.",
     "Keep diagnostic 8ba/440 profiling twins outside the selected production recipe."
   ],
-  "runbook": "handoffs/active/v11-promotion-checklist.md#champion-carry-in-log",
-  "kernel_registry_owner": "strategy thread 01a21cd4; provisional C23-base immutable 5b1 alias and manifest"
+  "runbook": "docs/reference/kernel-manifests/llama-v11-manifest.md#selected-q38fn-serving-configuration-for-future-v11",
+  "kernel_registry_owner": "strategy thread 01a21cd4; provisional C23-base immutable 5b1 alias and manifest",
+  "disposition_report": "docs/reports/v11-performance-closeout.md"
 }
