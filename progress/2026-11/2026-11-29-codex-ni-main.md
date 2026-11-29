@@ -218,3 +218,19 @@ Operator common checkpoint cut stops new admissions. RF7 PREC2/PREC0 continuatio
 Resume order: CPU96 scorer → normal-server cache fidelity → registered direct-staging integration/unprofiled serving, with separate RF7 correctness windows and N512 successor at its budget trigger. Strategy owns immutable provisional5b1 C23 base and conditional ledger, no champion/production change. Existing v11 runbook and candidate-only serving carrier were merged by its owner. The exact N10/matrix receipt paths were re-probed at the checkpoint; independently review genuine signed receipts and exact VL placement/rehearsal on resume. No reboot. All four incremental1.20× goals remain unproven, and smaller supported gains remain candidates.
 
 Next: codex-ni-main files this checkpoint and retires metadata descendants; no additional native work is admitted past this cut.
+
+## 12:48Z — operator resumes two GPU serving comparisons
+
+The operator explicitly requested end-to-end gain measurements for direct I8PC-to-F16 staging and N512, with valid keeps folded into experimental C23. These two tasks supersede the prior common checkpoint admission cut for their own preparation and measurement. No production promotion, reboot, unrelated native run or family-budget amendment is authorized by this scope. The exact registered5b1 base and per-feature OFF/ON comparisons remain required. Direct conversion integration and serving-controller preparation proceed independently of the N512 typed-recorder repair. No new native result is claimed.
+
+Next: codex-ni-main reviews full source/build/controller bindings, admits qualified GPU comparisons through the ordinary keeper and records each independent fold decision.
+
+## 14:20Z — both served panels complete; no C23 fold
+
+N512 completed12 process visits (four reversed A/B plus two A/A pairs), median native-prefill0.961513×, paired0.909325–1.056063×, incumbent A/A up to1.060548×. Direct conversion completed16 process visits (six A/B plus two A/A pairs), median1.020442×, declared paired interval0.862330–1.211092× and incumbent A/A up to1.087730×. Neither establishes a qualifying gain. All included individual primary timings and receipt hashes are preserved in the sanitized28-visit artifact. These are cold P1024, np4/one-active, one-token latency diagnostics; no saturated throughput or accepted-work claim.
+
+Numerical/route evidence advanced: five registered conversion arms including real graph capture/replay passed; unchanged N2048 and both actual served routes passed,640/736 direct and96 intended SSM view fallbacks, all507 wide-phase Tensile names equal. N512 retained four C9/FTZ controls and both exact actual dispatch proofs. Original failures were preserved, complete observations reused by hash and no grading threshold changed. The initial conversion visit budget and slot-status deadline were too tight; both were fixed. The incomplete slot-timeout visit is excluded as incomplete and retained separately, not hidden.
+
+Quality remains unclassified: same-history N512 OFF self-repeat diverged at token34; conversion parent had a different priming history, so parent-vs-score differences cannot imply candidate causality. No co-captured margins exist and probability logging changes the5b1 device path. The final no-keep decision already follows from timing repeat noise; no additional quality run or numerical waiver was used. Both complete reducers replayed rc0 and all owned native descendants retired with KFD empty. Source variants are private; C23 alias remains exact5b1 and production remains v10.
+
+Next: codex-ni-main files the no-keep evidence, closes the owned measurement boxes and retains the incumbent without another timing search.

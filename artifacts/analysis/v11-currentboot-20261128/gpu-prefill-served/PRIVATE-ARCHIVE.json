@@ -1,0 +1,15 @@
+{
+  "path": "/mnt/raid0/llm/archive/session-checkpoints/codex-ni-main-20261129/gpu-prefill-e2e-20261129",
+  "raw_tar_sha256": "b53fae997267a0053913e371cedc5441014d546b289533f35636deda161449af",
+  "members": 1057,
+  "raw_archive_verified": true,
+  "private_source_bundles": [
+    "conversion.bundle",
+    "n512.bundle"
+  ],
+  "private_unfolded_commits": [
+    "3e80e2dbfa21aa4392514063a12434efac3b0732",
+    "575dcfce84bd0c4d2fb94023107c38a91fb7b723",
+    "7c11a6f925529ed450f2d5885478f000bc09499d"
+  ]
+}
