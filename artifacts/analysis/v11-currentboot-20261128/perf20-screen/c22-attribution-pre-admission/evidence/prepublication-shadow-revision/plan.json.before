@@ -1,0 +1,199 @@
+{
+  "schema": "epyc.c22_gpu_attribution_plan.v1",
+  "role": "architect_critic",
+  "source": {
+    "compiled_commit": "ce6fcbbde1ee58f165283fbfe74910f47bb2efba",
+    "ratified_commit": "b1e1864cb6e9f8a012b0be422e6c72ab477ded62",
+    "tree": "260f90a4b83e1d113761b2302caeec32fb501333",
+    "store": "/mnt/raid0/llm/kernels/builds/gpu-20261126-ce6fcbbde-c22-composite",
+    "hip_sha256": "cfcef975c62d4e8f8fefda03600c097de3de4cbe47369dd6c2db50123c8e77f8",
+    "server_sha256": "0e2bdb4c70f64fbf78791dd805aed37702324c02ef8d45d1f686c68ddf61cf4e",
+    "target_sha256": "a680f44a06920e5d689774823782006aa3acc8db95750323373b24139b67e348",
+    "draft_sha256": "7f1c9a31a6ed40044c69f6508b50fd63b87abd8e1fb7fe4290303df549153751",
+    "template_sha256": "1443ea9ab4bb0a2663b1002a5d4baad970e9f0b2f42ca4ec12b4683838284551",
+    "role_argv_reference": "/mnt/raid0/llm/tmp/ak-c22-prodcfg-27b-gpu-20261126-r2/spec.json",
+    "role_argv_reference_sha256": "17ab17b0c72e15317326393d9868e5fba035b19c418e51cfb9cd6c25df1f394a"
+  },
+  "argv": [
+    "/mnt/raid0/llm/kernels/builds/gpu-20261126-ce6fcbbde-c22-composite/bin/llama-server",
+    "-m",
+    "/mnt/raid0/llm/models/Qwen3.8-27B-Q8_0.gguf",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "{PORT}",
+    "-np",
+    "4",
+    "-c",
+    "393216",
+    "-t",
+    "8",
+    "-b",
+    "512",
+    "-ub",
+    "512",
+    "--flash-attn",
+    "on",
+    "--jinja",
+    "-ctk",
+    "q8_0",
+    "-ctv",
+    "q8_0",
+    "--kv-unified",
+    "--no-mmap",
+    "-ngl",
+    "all",
+    "--cache-ram",
+    "65536",
+    "--ctx-checkpoints",
+    "32",
+    "--chat-template-file",
+    "/mnt/raid0/llm/models/chat-templates/sha256/1443ea9ab4bb0a2663b1002a5d4baad970e9f0b2f42ca4ec12b4683838284551.jinja",
+    "--no-cache-idle-slots",
+    "-md",
+    "/mnt/raid0/llm/models/Qwen3.8-27B-DFlash2-Q8_0.gguf",
+    "-ngld",
+    "99",
+    "--spec-type",
+    "draft-dflash",
+    "--spec-draft-n-max",
+    "7",
+    "--device",
+    "ROCm0",
+    "--slot-save-path",
+    "{SLOTDIR}",
+    "--device-draft",
+    "ROCm0",
+    "-lv",
+    "4"
+  ],
+  "base_env": {
+    "PATH": "/usr/bin:/bin:/opt/rocm/bin",
+    "LD_LIBRARY_PATH": "/mnt/raid0/llm/kernels/builds/gpu-20261126-ce6fcbbde-c22-composite/bin:/opt/rocm/lib",
+    "HIP_VISIBLE_DEVICES": "0",
+    "ROCM_PATH": "/opt/rocm",
+    "GGML_HIP_Q8_MF": "6",
+    "GGML_HIP_Q8_MF_MIN": "1",
+    "GGML_HIP_Q8_MF_INPLACE": "1",
+    "GGML_HIP_Q8_MF_SLC": "1",
+    "GGML_HIP_Q8_WVSK_MAX": "16",
+    "GGML_HIP_I8PC": "1",
+    "GGML_CUDA_AK_ADD_RMS_NORM": "1",
+    "GGML_CUDA_AK_TF2_G3": "1",
+    "GGML_CUDA_AK_CPY_BATCH": "1",
+    "LLAMA_DFLASH_DEV_INJECT": "1",
+    "LLAMA_DFLASH_DEV_SELECT": "1",
+    "GGML_HIP_Q8IP_NOPACK_GETROWS": "1"
+  },
+  "unset_for_both_visits": [
+    "GGML_HIP_Q8W8",
+    "GGML_HIP_Q8W8_INPLACE",
+    "GGML_HIP_Q8_MF6_CONVCORE",
+    "GGML_HIP_VATTN_RF"
+  ],
+  "corpus": {
+    "path": "/mnt/raid0/llm/tmp/ak-c22-prodcfg-27b-gpu-20261126-r3-pp55k/inputs/long50k.txt",
+    "sha256": "fa4e0d6bea9c47b307178094b5bd48ef325d84e3aa007e16a31aa74ac4a9dec4",
+    "expansion": "UTF-8 corpus joined four times with newline, then one /tokenize call; freeze actual token hash"
+  },
+  "request_defaults": {
+    "temperature": 0,
+    "top_k": 1,
+    "seed": 0,
+    "ignore_eos": true,
+    "stream": false,
+    "return_tokens": true
+  },
+  "panels": [
+    {
+      "id": "P0256",
+      "request_ids": [
+        "p0256-s0"
+      ],
+      "phase": "prefill",
+      "prompt_tokens": 256,
+      "emitted_tokens": 1,
+      "active": 1,
+      "cache": "cold",
+      "offsets": [
+        0
+      ]
+    },
+    {
+      "id": "P1024",
+      "request_ids": [
+        "p1024-s0"
+      ],
+      "phase": "prefill",
+      "prompt_tokens": 1024,
+      "emitted_tokens": 1,
+      "active": 1,
+      "cache": "cold",
+      "offsets": [
+        2048
+      ]
+    },
+    {
+      "id": "D32K1",
+      "request_ids": [
+        "d32k1-s0"
+      ],
+      "phase": "decode",
+      "prefix_tokens": 32768,
+      "emitted_tokens": 128,
+      "active": 1,
+      "cache": "warm",
+      "offsets": [
+        0
+      ]
+    },
+    {
+      "id": "D128K1",
+      "request_ids": [
+        "d128k1-s0"
+      ],
+      "phase": "decode",
+      "prefix_tokens": 131072,
+      "emitted_tokens": 128,
+      "active": 1,
+      "cache": "warm",
+      "offsets": [
+        0
+      ],
+      "occupancy_ceiling_mandatory": true
+    },
+    {
+      "id": "D32K4",
+      "request_ids": [
+        "d32k4-s0",
+        "d32k4-s1",
+        "d32k4-s2",
+        "d32k4-s3"
+      ],
+      "phase": "decode",
+      "prefix_tokens": 32768,
+      "emitted_tokens": 128,
+      "active": 4,
+      "cache": "warm",
+      "offsets": [
+        0,
+        32768,
+        65536,
+        98304
+      ]
+    }
+  ],
+  "warm_suffix_tokens": 8,
+  "min_cache_n_delta_from_prefix": -1,
+  "max_prompt_n_warm": 9,
+  "handoff_gap_seconds": 4,
+  "serialization": {
+    "trace_visits": 1,
+    "plain_visits": 1,
+    "boot_seconds_per_visit": 120,
+    "visit_seconds_including_boot_and_shutdown": 1200,
+    "total_seconds": 2400,
+    "trace_size_limit_gib": 8,
+    "retry_count": 0
+  }
+}

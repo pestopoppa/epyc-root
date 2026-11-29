@@ -1,0 +1,12 @@
+F821 Undefined name `knobs`
+   --> /mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/conditional-quality/r4-post-stream-witness-revision/failed-r4/job.py:257:96
+    |
+255 |                                "cache_prompt":False,"stream":True,"return_tokens":True},
+256 |                         work / "stream.sse", max(1, ceiling-time.time()))
+257 |         result.update(witness(result["final"], len(ids), log_path.read_text(errors="replace"), knobs, smoke))
+    |                                                                                                ^^^^^
+258 |         stop_type = result["final"].get("stop_type")
+259 |         check(stop_type in {"eos","word","limit"}, f"unexpected natural stop {stop_type}")
+    |
+
+Found 1 error.

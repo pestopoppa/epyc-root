@@ -1,0 +1,66 @@
+"""Synthetic controls. These invoke no executable, model, port or device."""
+from unittest import TestCase, main
+
+from screen_bounds import summarize
+
+
+class ScreenBoundsTest(TestCase):
+    def panel(self):
+        return {
+            "panel": "synthetic", "phase": "decode", "phase_ns": [100, 700],
+            "emitted_tokens": 8, "target_rounds": 3,
+            "validity": dict.fromkeys(
+                ("exact_image", "tuned_route", "residency", "complete_timeline", "matched_panel"), True,
+            ),
+            "events": [
+                {"id": "prime", "kind": "other", "interval_ns": [0, 100]},
+                {"id": "a", "kind": "rf7_proven", "interval_ns": [110, 150], "route_receipt": "a"},
+                {"id": "b", "kind": "rf7_possible", "interval_ns": [140, 175], "route_receipt": "b"},
+                {"id": "c", "kind": "other", "interval_ns": [120, 210]},
+            ],
+        }
+
+    def test_union_clips_phase_and_does_not_count_overlapping_kernels_twice(self):
+        result = summarize(self.panel())
+        self.assertEqual(result["gpu_busy_union_ns"], 100)
+        rf = result["families"]["rf7"]
+        self.assertEqual(rf["summed_gpu_ns"], 75)
+        self.assertEqual(rf["union_gpu_ns"], 65)
+        self.assertFalse(rf["elimination_can_reach_1_20"])
+
+    def test_refuses_missing_proof_and_empty_overlap(self):
+        case = self.panel()
+        case["validity"]["tuned_route"] = False
+        with self.assertRaisesRegex(ValueError, "witness"):
+            summarize(case)
+        case = self.panel()
+        case["events"] = case["events"][:1]
+        with self.assertRaisesRegex(ValueError, "overlaps"):
+            summarize(case)
+
+    def test_refuses_unknown_route_class_and_duplicate_dispatch_identity(self):
+        case = self.panel()
+        case["events"][1]["kind"] = "unclassified"
+        with self.assertRaisesRegex(ValueError, "unclassified"):
+            summarize(case)
+        case = self.panel()
+        case["events"][2]["id"] = case["events"][1]["id"]
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            summarize(case)
+
+    def test_prefill_does_not_accept_decode_classification(self):
+        case = self.panel()
+        case["phase"] = "prefill"
+        with self.assertRaisesRegex(ValueError, "incompatible"):
+            summarize(case)
+        case["events"] = [
+            {"id": "d", "kind": "prefill_conversion_possible", "interval_ns": [100, 220],
+             "route_receipt": "unconfirmed matching consumer"},
+        ]
+        result = summarize(case)
+        self.assertTrue(result["families"]["prefill_conversion"]["elimination_can_reach_1_20"])
+        self.assertEqual(result["families"]["prefill_conversion_proven"]["union_gpu_ns"], 0)
+
+
+if __name__ == "__main__":
+    main()

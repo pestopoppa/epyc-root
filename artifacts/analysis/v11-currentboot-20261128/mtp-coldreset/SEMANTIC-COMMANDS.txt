@@ -1,0 +1,13 @@
+# Under the owned q2+q3 build claim, with nice 19 and taskset -c 48.
+src=/mnt/raid0/llm/llama-worktrees/c22-n10-mtp-coldreset-20261129
+cpu=/mnt/raid0/llm/kernels/builds/cpu-20261129-5b1b1b733-c22-n10-mtp-coldreset/bin
+shim=/mnt/raid0/llm/tmp/compute-flags/bin/rowflow/state/gpu_fence-c58f0dee6a21.so
+/usr/bin/python3 -I -B semantic-fixture.py "$src"
+includes=(-I"$src/common" -I"$src/vendor" -I"$src/include" -I"$src/ggml/include")
+/usr/bin/g++ -std=c++17 -O2 -shared -fPIC "${includes[@]}" parent-pack-extraction.cpp "$cpu/libllama-common.so" -o parent-pack-extraction.so
+/usr/bin/g++ -std=c++17 -O2 "${includes[@]}" granular-production-fixture.cpp "$cpu/libllama-common.so" "$cpu/libllama.so" -ldl -o granular-production-fixture
+export LD_LIBRARY_PATH="$cpu:/opt/rocm/lib" HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1
+export LD_PRELOAD="$shim"
+./granular-production-fixture >granular-postfix.log 2>&1
+LD_PRELOAD="$PWD/parent-pack-extraction.so:$shim" ./granular-production-fixture >granular-prefix.log 2>&1
+LD_PRELOAD="$PWD/parent-pack-extraction.so:$shim" "$cpu/test-mtp-input-reset" >travelling-prefix.log 2>&1

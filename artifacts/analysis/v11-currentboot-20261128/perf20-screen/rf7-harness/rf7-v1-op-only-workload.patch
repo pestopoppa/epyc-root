@@ -1,0 +1,31 @@
+--- a/ak_gate.py
++++ b/ak_gate.py
+@@ -1550,6 +1550,8 @@
+     w = spec.get("workload") or {}
+     if w.get("prompts"):
+         return list(w["prompts"])
++    if (spec.get("metric") or {}).get("name") == "op_gbps" and not w.get("input"):
++        return []
+     t = open(os.path.join(row_dir, w["input"]), encoding="utf-8", errors="replace").read()
+     win = int(w.get("win_chars") or 6000)
+     offs = w.get("offsets") or [0]
+@@ -2109,7 +2111,9 @@
+             bad = self.prepare()
+             if bad:
+                 return H.end_smoke("FAIL", 3, "inputs: " + "; ".join(bad), self.out)
+-            prompt = (workload_prompts(self.spec, self.d) or ["Hello"])[0][:int(sm["prompt_chars"])]
++            is_op = self.spec["metric"]["name"] == "op_gbps"
++            if not is_op:
++                prompt = (workload_prompts(self.spec, self.d) or ["Hello"])[0][:int(sm["prompt_chars"])]
+             units = []
+             u0 = time.time()
+             for arm in self.spec["arms"]:
+@@ -2118,7 +2122,7 @@
+                     return H.end_smoke("FAIL", 3, "smoke budget exceeded; adjust smoke.budget_s", self.out)
+                 ready = min(float(self.spec["server"].get("ready_timeout_s") or 900), remaining)
+                 uid = f"smoke-{arm}"
+-                if self.spec["metric"]["name"] == "op_gbps":
++                if is_op:
+                     u = self.run_op(uid, arm, self.spec["op_unit"]["shapes"][0], 1)
+                     u["kind"] = "smoke"
+                 else:

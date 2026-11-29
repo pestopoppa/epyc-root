@@ -1,0 +1,2 @@
+Public projection: private raw visit identifiers omitted. Original SHA-256 76cb8b9e548424061f0eb8734fd8fb44a7909acae55cf9679d9088b012d527c2; canonical receipt remains private.
+12:REFUSED: row lint: STALE-OUT: 5 file(s) in out-smoke/ older than the seal (['out-smoke/PRIVATE-VISIT-ID-1/rendered-prompt.txt', 'out-smoke/PRIVATE-VISIT-ID-1/request.json', 'out-smoke/PRIVATE-VISIT-ID-1/retired.json']); move them aside (fold_row_guard.move_stale) before publishing

@@ -1,0 +1,9 @@
+compiled_provider=/mnt/raid0/llm/kernels/builds/cpu-20261129-5b1b1b733-c22-n10-mtp-coldreset/bin/libllama-common.so.0
+filtered_rows_and_order=PASS
+seq1_nonzero_carry=PASS
+seq0_cold_position_zero=PASS
+nonadjacent_same_seq_continuation=PASS
+reused_batch_row_count=PASS
+seq1_cold_position_zero=PASS
+seq0_nonzero_carry_isolation=PASS
+MTP catch-up packing: two cold starts, rolling continuations and filtered rows passed

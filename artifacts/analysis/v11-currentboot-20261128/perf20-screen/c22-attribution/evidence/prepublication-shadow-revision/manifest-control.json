@@ -1,0 +1,8 @@
+{
+  "initial_byte_equal": true,
+  "publisher_stamp_keeps_source_seal_and_runtime_identity": true,
+  "approved_byte_mutation_is_rejected_and_changes_identity": true,
+  "approved_port_27975_only": true,
+  "model_free": true,
+  "native": false
+}

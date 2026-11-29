@@ -1,0 +1,20 @@
+{
+  "scope": "Frozen actual-C22 CPU96 net-image comparison; retain incumbent21dee; no balanced speed estimate",
+  "native_terminal_sha256": "199e60b64624e2518ac8b0e969d261e1e42c5c1d7dd0f2ae9af2063f79d45b65",
+  "ledger_sha256": "29ffd2cf702066f1d79d47b73a41ffb5743f0468d8be3cbc3212befdbda5b903",
+  "visits": 4,
+  "identical_d32k_input_ids": 32336,
+  "first_mismatch_zero_based": 86,
+  "differing_output_positions": 41,
+  "registered_verdict": "FAIL_DIGEST",
+  "causal_attribution": "Unresolved: no round1 incumbent or A/A after stop; previous short-request histories differ. Shared MTP cold-state defect is independent source finding.",
+  "retired_pids": [
+    2896274,
+    2896367,
+    2983416,
+    3011640,
+    3060907,
+    3106918
+  ],
+  "kfd_at_review": []
+}

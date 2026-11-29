@@ -1,0 +1,90 @@
+{
+  "recorded_utc": "2026-11-29T02:04:49.874187+00:00",
+  "row": "codexni-q38fn-joint-draft-quality-20261128-r4",
+  "owner": "codex-ni-main",
+  "qualification_image": "5b1b1b733334e7ec703672b38d0ee085cd6f21b0",
+  "scope": "Corrected publisher smoke, synthetic launch wiring only",
+  "source": {
+    "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/joint-quality-r4/SOURCE.sha256",
+    "sha256": "3cf1b527e588bad402f71aef1d17103dcd2eed807a70961116234af5103dcc21"
+  },
+  "spec": {
+    "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/joint-quality-r4/spec.approved.json",
+    "sha256": "bc8c1598ea6b56867ad3a021037ec5ecb51798c2ccab1cc0906eeee55d7207c5"
+  },
+  "job": {
+    "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/joint-quality-r4/job.py",
+    "sha256": "2478c176b841c41bba11bd98d6eb83f6e24e38f431c446a57cc8d918befb35fd"
+  },
+  "launcher": {
+    "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/joint-quality-r4/launch.sh",
+    "sha256": "bb0352f50eaf02fe970087ef26563e0f367461d6091ae02d1f91314e447d2fb6"
+  },
+  "smoke": {
+    "worker_verdict": "PASS",
+    "worker_rc": 0,
+    "rowflow_pass": true,
+    "publisher_rc": 0,
+    "started_utc": "2026-11-29T02:03:31Z",
+    "worker_terminal_utc": "2026-11-29T02:04:02Z",
+    "rowflow_pass_utc": "2026-11-29T02:04:07Z",
+    "tree_exit_utc": "2026-11-29T02:04:07.200152+00:00",
+    "regions": "116-119",
+    "cpus": [
+      116,
+      117,
+      118,
+      119
+    ],
+    "threads": 4,
+    "context": 4096,
+    "slots": 1,
+    "port": 28568,
+    "gpu_token": false,
+    "gpu_fence_verified": true,
+    "kfd_empty_live_listener_samples": 9,
+    "server_pid": 3690861,
+    "live_image": {
+      "executable": "/mnt/raid0/llm/kernels/builds/cpu-20261129-5b1b1b733-c22-n10-mtp-coldreset/bin/llama-server",
+      "sha256": "29f14a7ca8bf829828c4df74ca165e7e01a658d5c2ecf40ae6afbce5009a1382",
+      "matched_start_end_libs": {
+        "/mnt/raid0/llm/kernels/builds/cpu-20261129-5b1b1b733-c22-n10-mtp-coldreset/bin/libggml-cpu.so.0.16.0": "7cafa501d43a31f318cf29e51d34549cbd1d002d15f8f705e0a25543cd5d9822",
+        "/mnt/raid0/llm/kernels/builds/cpu-20261129-5b1b1b733-c22-n10-mtp-coldreset/bin/libllama.so.0.0.10751": "1539a8cc11d781f9d738d0da344f18d74fd977c9f6be414f4cc2924efa5b8502",
+        "/mnt/raid0/llm/kernels/builds/cpu-20261129-5b1b1b733-c22-n10-mtp-coldreset/bin/libggml-base.so.0.16.0": "34e1b16e2c47a385097e79a225f11abbab6c794b8ddc1053c65db4349a03b692",
+        "/mnt/raid0/llm/kernels/builds/cpu-20261129-5b1b1b733-c22-n10-mtp-coldreset/bin/libllama-common.so.0.0.10751": "958515c5dd0b2db07d30fbef0e5f8278202414573a1fce72aa1060bc667c313e",
+        "/mnt/raid0/llm/kernels/builds/cpu-20261129-5b1b1b733-c22-n10-mtp-coldreset/bin/libllama-server-impl.so": "0cf6c844d5f4cccf2917e5cefa3cd33209680b36d232d35d99a3844b5a90615b",
+        "/mnt/raid0/llm/kernels/builds/cpu-20261129-5b1b1b733-c22-n10-mtp-coldreset/bin/libggml.so.0.16.0": "0ef1f53e033e8493d5e572cd38c63d9c3e610fa4c29c4da4e5f700615a50c980"
+      }
+    },
+    "rowflow_pass_receipt": {
+      "path": "/mnt/raid0/llm/tmp/compute-flags/dryrun/codexni-q38fn-joint-draft-quality-20261128-r4/PASS.json",
+      "sha256": "aab1e5fec295f9c28b980680c1a4db2ef5497521d6ae28a7874679a591c82beb"
+    },
+    "tree_exit_receipt": {
+      "path": "/mnt/raid0/llm/tmp/compute-flags/dryrun/codexni-q38fn-joint-draft-quality-20261128-r4/SMOKE-EXITED.json",
+      "sha256": "f602f0324058f787150b54582d76401ba28c723d65f7d4b2a024fffc08e0bc88"
+    },
+    "subreaper_receipt": {
+      "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/conditional-quality/r4-corrected-model-smoke-20261129-iZZXcX/publisher-smoke-reap.json",
+      "sha256": "7881312086e33ba63c6be81eeba48b40473082b05268be2ee74456434d494e21"
+    }
+  },
+  "retirement": {
+    "prior_attempt_pids_checked_absent": 24,
+    "this_attempt_pids_checked_absent": 22,
+    "combined_pids_checked_absent": 46,
+    "port_clear": true,
+    "kfd_empty": true,
+    "running_grants_absent": true
+  },
+  "previous_model_smoke": {
+    "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/conditional-quality/r4-smoke-custody-20261129-br2UAB/SMOKE-SUMMARY.json",
+    "sha256": "9e0715d946a86c57343a3c40fdc0e9a3cf2c7921b82c650cd73437e00f28c417"
+  },
+  "failed_visit_relocation": {
+    "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/conditional-quality/r4-corrected-model-smoke-20261129-iZZXcX/failed-visit-relocation.json",
+    "sha256": "59dbf65ad92a5ff8859fb50ba8245e8621f385765fb17711871fc2427a39c207"
+  },
+  "model_smokes_started_including_this_retry": 2,
+  "native_quality_units": 0
+}

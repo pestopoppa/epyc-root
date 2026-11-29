@@ -1,0 +1,14 @@
+{
+  "recorded_utc": "2026-11-29T01:59:54.256797+00:00",
+  "scope": "One post-stream witness argument restored through the same arm_flags helper; input, placement, order, grading and baseline preserved",
+  "job_before_sha256": "53fdf7a13f03d16ea4b935e9de7f689a6791cc99afae95c4d35772c8a8537cc7",
+  "job_after_sha256": "2478c176b841c41bba11bd98d6eb83f6e24e38f431c446a57cc8d918befb35fd",
+  "source_before_sha256": "c4106a6760b2fefd55a0ce0f9f56e152532aea1fc01138d8c4e49f763968d450",
+  "source_after_sha256": "22fbda38b8b5f4cc9741f4841227b9fa50b0207ba2a853e974f3f3d4c0e19ba9",
+  "approved_and_live_spec_sha256": "67cae4524ee6a169ec410a5093d91b6ca43a9d1af666c5545af28e13c42be108",
+  "patch_sha256": "d9798350fa1e8085368d4e40bc2b239ffbcc69e8b906641535ff44aacd0e798b",
+  "failed_archive_sha256": "f3eec6758e2ec0f4860afbdfa45ca35f950d50d1624df7c8f0ec10e1862fab34",
+  "validation_receipt_sha256": "09f7dbc02896779c88cda59255a620d44e1b44ee36887af88d6130bad46b5588",
+  "model_retry_started": false,
+  "native_ledger_present": false
+}

@@ -1,0 +1,26 @@
+{
+  "candidate_binding": {
+    "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/conditional-quality/coldreset-qualification/joint-on/candidate-binding.json",
+    "sha256": "43fcf2f47665a408963f78ce42c143577a48465a19b4768693f1f768e28a71f2"
+  },
+  "argv": {
+    "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/conditional-quality/coldreset-qualification/joint-on/argv_q38fn_cpu.json",
+    "sha256": "9fa962ca9ca24dec4b3515401b2bd2ed495d83dabc0b075f22449f80e7d25178"
+  },
+  "input_pins": {
+    "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/conditional-quality/coldreset-qualification/joint-on/q38fn_cpu-input-pins.json",
+    "sha256": "2f0ee6cb306bd75b9bc6f36b9e130504fa3a402883324f0e2966af941ac66fef"
+  },
+  "fixture": {
+    "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/q38fn-quality/quality-inputs.json",
+    "sha256": "076d8cb26e86d14e61fb443f3ce427ccb43a3cbab918e05640be1a0f72fcbef1"
+  },
+  "authorization": {
+    "path": "/workspace/.worktrees/q8-convcore-20261127/artifacts/analysis/v11-currentboot-20261128/AUTHORIZATION.json",
+    "sha256": "6f5153319607fb1926225982318d7eac203c0056b139655a015731cdb8674e0d"
+  },
+  "driver": {
+    "path": "/mnt/raid0/llm/tmp/codex-v11-campaign-matrix-20261128/scripts/benchmark/np_ctx_depth_matrix.py",
+    "sha256": "d48a0dca2bb22ea26c589edbef41bd0a9c6d060b818c986c409320fc50fc114c"
+  }
+}

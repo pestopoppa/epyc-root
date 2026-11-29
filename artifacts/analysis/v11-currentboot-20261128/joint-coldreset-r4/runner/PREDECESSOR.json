@@ -1,0 +1,96 @@
+{
+  "source": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/joint-quality-r3",
+  "source_sha256": "2a8d54b1f946adf046b93e652c298802d49d5bfb75e7cfdb4a1666fea2b056d4",
+  "image_choice": "MTP_COLDRESET_CORRECTION",
+  "qualification_image": {
+    "image_choice": "MTP_COLDRESET_CORRECTION",
+    "source_commit": "5b1b1b733334e7ec703672b38d0ee085cd6f21b0",
+    "source_parent": "21dee95ae1136f2e797dba329c52358e511991e2",
+    "source_tree": "678fed8be18f36612512516cd2194dd20626e4a2",
+    "operator_scope": "Current-boot experimental qualification",
+    "build_receipts": [
+      {
+        "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/mtp-coldreset-build/source.txt",
+        "sha256": "ee4cc7b9aead9f4b12e1ac8a7fae9124b6d88a7d7c3d59249a1f90e4cd1d194b"
+      },
+      {
+        "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/mtp-coldreset-build/semantic-exits.txt",
+        "sha256": "4298606d68e8555c68cb080b4a5bd88e81a765be19bf54e544b2b11260878049"
+      },
+      {
+        "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/mtp-coldreset-build/granular-postfix.log",
+        "sha256": "772f1bc2ee8ac5977263f3b02d9c2eb73b151efb5bd850d4b7c7345154919ba9"
+      },
+      {
+        "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/mtp-coldreset-build/granular-prefix.log",
+        "sha256": "43882bfc3a697073488143ad0f87b77c73064ccb2da36e18f2eed94096ab6b04"
+      },
+      {
+        "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/mtp-coldreset-build/travelling-prefix.log",
+        "sha256": "bd98f28f501bd515a76bd80fa6bc5bd30bd175144e96e0b8a9f3ee91abe44598"
+      },
+      {
+        "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/mtp-coldreset-build/semantic-SHA256SUMS",
+        "sha256": "63722c33352d2ad80b56da54898eb5e30d7f3419984fe652b60d5db443b9545f"
+      },
+      {
+        "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/mtp-coldreset-build/SOURCE-PROVENANCE.md",
+        "sha256": "40a43980b0880b722e952ab070da56fa406cd19c42a5d9c6ec8f811fa95cb29c"
+      },
+      {
+        "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/mtp-coldreset-build/source-push-reap.json",
+        "sha256": "8bad2de82ddaabbc3b192ddcc0b827e2be657b8f23b9315e07d29ced08364296"
+      },
+      {
+        "path": "/mnt/raid0/llm/kernels/builds/cpu-20261129-5b1b1b733-c22-n10-mtp-coldreset/BUILD-IDENTITY.json",
+        "sha256": "206eb947c176081d003022497ed3665b97c93b36a0d538509a32c220f4e0e1b4"
+      },
+      {
+        "path": "/mnt/raid0/llm/kernels/builds/cpu-20261129-5b1b1b733-c22-n10-mtp-coldreset/SHA256SUMS",
+        "sha256": "faea1aba52838520f37d10952468cf2168744d655aeb9561c58c6eb437c81e59"
+      },
+      {
+        "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/mtp-coldreset-build/cpu-ctest.log",
+        "sha256": "360f670c16c1ae135ba9e604477932492e3d7e30b5d213c441a1a907268f4c67"
+      },
+      {
+        "path": "/mnt/raid0/llm/kernels/builds/gpu-20261129-5b1b1b733-c22-n10-mtp-coldreset/BUILD-IDENTITY.json",
+        "sha256": "e87265b1409e8bb28eb1b90799898e36a5412ba31ee2bb5942f01726399167da"
+      },
+      {
+        "path": "/mnt/raid0/llm/kernels/builds/gpu-20261129-5b1b1b733-c22-n10-mtp-coldreset/SHA256SUMS",
+        "sha256": "d74d9b727ad41759af3a222542d64b899ee429a80aa73f92f65e3371ab67c329"
+      },
+      {
+        "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/mtp-coldreset-build/gpu-ctest.log",
+        "sha256": "f19e8bb10a5f46ebd349afefbbe3fd779f3b3b8e3c00d6c013bdccf2f7abe919"
+      }
+    ],
+    "rejected_hostdepth_confirmation": {
+      "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/hostdepth-c22-confirm-r1/out/TERMINAL.json",
+      "sha256": "199e60b64624e2518ac8b0e969d261e1e42c5c1d7dd0f2ae9af2063f79d45b65",
+      "ledger_sha256": "29ffd2cf702066f1d79d47b73a41ffb5743f0468d8be3cbc3212befdbda5b903",
+      "visits": 4,
+      "verdict": "FAIL_DIGEST",
+      "completion_checker": {
+        "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/hostdepth-c22-confirm-r1/check_complete.py",
+        "sha256": "65ef547a89f7cd3a0747b4915bb6ec0384283298ef9595ad1c6398903760a64e"
+      }
+    }
+  },
+  "hostdepth_confirmation": {
+    "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/hostdepth-c22-confirm-r1/out/TERMINAL.json",
+    "sha256": "199e60b64624e2518ac8b0e969d261e1e42c5c1d7dd0f2ae9af2063f79d45b65",
+    "ledger_sha256": "29ffd2cf702066f1d79d47b73a41ffb5743f0468d8be3cbc3212befdbda5b903",
+    "visits": 4,
+    "verdict": "FAIL_DIGEST",
+    "completion_checker": {
+      "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/hostdepth-c22-confirm-r1/check_complete.py",
+      "sha256": "65ef547a89f7cd3a0747b4915bb6ec0384283298ef9595ad1c6398903760a64e"
+    }
+  },
+  "candidate_binding": {
+    "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/conditional-quality/coldreset-qualification/joint-on/candidate-binding.json",
+    "sha256": "43fcf2f47665a408963f78ce42c143577a48465a19b4768693f1f768e28a71f2"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "schema": "epyc.build-identity.v1",
+  "kind": "cpu",
+  "source_sha": "5b1b1b733334e7ec703672b38d0ee085cd6f21b0",
+  "source_tree": "678fed8be18f36612512516cd2194dd20626e4a2",
+  "shipped_from": null
+}

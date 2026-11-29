@@ -1,0 +1,32 @@
+"""Synthetic request materialization controls with zero network or model access."""
+from unittest import TestCase, main
+
+from request_plan import requests_for
+
+
+class RequestPlanTest(TestCase):
+    def test_exact_warm_prefix_suffix_and_cold_cache_control(self):
+        plan = {
+            "warm_suffix_tokens": 2,
+            "request_defaults": {"return_tokens": True},
+            "panels": [
+                {"id": "cold", "phase": "prefill", "active": 1, "cache": "cold", "offsets": [0],
+                 "request_ids": ["p"], "prompt_tokens": 2, "emitted_tokens": 1},
+                {"id": "warm", "phase": "decode", "active": 2, "cache": "warm", "offsets": [0, 6],
+                 "request_ids": ["d0", "d1"], "prefix_tokens": 3, "emitted_tokens": 8},
+            ],
+        }
+        tokens = list(range(11))
+        cold, warm = requests_for(plan, tokens)["panels"]
+        self.assertNotIn("prime", cold["requests"][0])
+        self.assertFalse(cold["requests"][0]["completion"]["cache_prompt"])
+        second = warm["requests"][1]
+        self.assertEqual(second["prime"]["prompt"], [6, 7, 8])
+        self.assertEqual(second["completion"]["prompt"], [6, 7, 8, 9, 10])
+        self.assertEqual(second["completion"]["id_slot"], 1)
+        with self.assertRaisesRegex(ValueError, "cannot supply full token slice"):
+            requests_for(plan, tokens[:-1])
+
+
+if __name__ == "__main__":
+    main()

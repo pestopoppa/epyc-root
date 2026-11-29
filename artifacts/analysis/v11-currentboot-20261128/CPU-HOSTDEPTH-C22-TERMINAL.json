@@ -1,0 +1,16 @@
+{
+  "verdict": "FAIL_DIGEST",
+  "errors": [
+    {
+      "workload": [
+        "d32k",
+        0
+      ],
+      "first": "r0-off",
+      "next": "r1-on"
+    }
+  ],
+  "visits": 4,
+  "ledger_sha256": "29ffd2cf702066f1d79d47b73a41ffb5743f0468d8be3cbc3212befdbda5b903",
+  "elapsed_s": 842.8223387568723
+}

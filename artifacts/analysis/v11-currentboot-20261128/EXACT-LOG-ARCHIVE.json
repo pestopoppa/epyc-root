@@ -1,0 +1,30 @@
+{
+  "reason": "Lossless gzip preserves original raw bytes including whitespace rejected by Git diff checks. Native log/semantic hashes apply to decompressed bytes; the root packet manifest binds compressed files.",
+  "files": [
+    {
+      "original": "joint-coldreset-r4/build/cpu-ctest.log",
+      "archive": "joint-coldreset-r4/build/cpu-ctest.log.gz",
+      "decoded_sha256": "360f670c16c1ae135ba9e604477932492e3d7e30b5d213c441a1a907268f4c67"
+    },
+    {
+      "original": "joint-coldreset-r4/build/gpu-ctest.log",
+      "archive": "joint-coldreset-r4/build/gpu-ctest.log.gz",
+      "decoded_sha256": "f19e8bb10a5f46ebd349afefbbe3fd779f3b3b8e3c00d6c013bdccf2f7abe919"
+    },
+    {
+      "original": "mtp-coldreset/cpu-ctest.log",
+      "archive": "mtp-coldreset/cpu-ctest.log.gz",
+      "decoded_sha256": "360f670c16c1ae135ba9e604477932492e3d7e30b5d213c441a1a907268f4c67"
+    },
+    {
+      "original": "mtp-coldreset/gpu-ctest.log",
+      "archive": "mtp-coldreset/gpu-ctest.log.gz",
+      "decoded_sha256": "f19e8bb10a5f46ebd349afefbbe3fd779f3b3b8e3c00d6c013bdccf2f7abe919"
+    },
+    {
+      "original": "mtp-coldreset/parent-pack-extraction.txt",
+      "archive": "mtp-coldreset/parent-pack-extraction.txt.gz",
+      "decoded_sha256": "fac7723a1f9d1fdbd30b789fadc73bbb98fac2d1606ec7555e50ef49982153cf"
+    }
+  ]
+}

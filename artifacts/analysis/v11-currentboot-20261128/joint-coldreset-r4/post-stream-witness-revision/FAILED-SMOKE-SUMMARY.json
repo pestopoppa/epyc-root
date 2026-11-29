@@ -1,0 +1,124 @@
+{
+  "recorded_utc": "2026-11-29T01:57:30.070140+00:00",
+  "row": "codexni-q38fn-joint-draft-quality-20261128-r4",
+  "qualification_image": "5b1b1b733334e7ec703672b38d0ee085cd6f21b0",
+  "scope": "One publisher smoke; launch-wiring only",
+  "row_source": {
+    "sha256": "c4106a6760b2fefd55a0ce0f9f56e152532aea1fc01138d8c4e49f763968d450",
+    "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/joint-quality-r4/SOURCE.sha256"
+  },
+  "approved_spec": {
+    "sha256": "67cae4524ee6a169ec410a5093d91b6ca43a9d1af666c5545af28e13c42be108",
+    "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/joint-quality-r4/spec.approved.json"
+  },
+  "deployed_launcher": {
+    "sha256": "bb0352f50eaf02fe970087ef26563e0f367461d6091ae02d1f91314e447d2fb6",
+    "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/joint-quality-r4/launch.sh"
+  },
+  "rehearsal": {
+    "verdict": "PASS",
+    "receipt": {
+      "sha256": "3883cf23cc1c3888eebe3118dc3bf2bc79d5a71c740e0e32eff8c5bdceed604a",
+      "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/conditional-quality/r4-smoke-custody-20261129-br2UAB/rehearsal-reap.json"
+    }
+  },
+  "smoke": {
+    "verdict": "FAIL",
+    "worker": {
+      "verdict": "FAIL",
+      "rc": 3,
+      "reason": "name 'knobs' is not defined",
+      "ok": false,
+      "utc": "2026-11-29T01:55:58Z"
+    },
+    "publisher_rc": 2,
+    "phase": "after parsed synthetic stream, before successful witness/visit record",
+    "region": "116-119",
+    "threads": 4,
+    "context": 4096,
+    "port": 28568,
+    "gpu": false,
+    "started_utc": "2026-11-29T01:55:27Z",
+    "worker_exit": "2026-11-29T01:56:03Z",
+    "publisher_tree_exit": "2026-11-29T01:56:04.189176+00:00",
+    "KFD_during": {
+      "utc": "2026-11-29T01:55:57.528176+00:00",
+      "ids": []
+    },
+    "launch_evidence": [
+      {
+        "sha256": "10c24801cad4dde83148898482fc25c87eac9cbe1d6cfc88c2db680e753ab13e",
+        "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/conditional-quality/r4-smoke-custody-20261129-br2UAB/ROWFLOW-RUNNING.json"
+      },
+      {
+        "sha256": "542fa296e869a402805489216fffc12f624281769c297b34068bc2538f390fd7",
+        "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/conditional-quality/r4-smoke-custody-20261129-br2UAB/ROWFLOW-GRANT.txt"
+      },
+      {
+        "sha256": "14d9e6c47bf68fb4be31879ec1344579c05b4f817ba36c77f000120ba7682ba3",
+        "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/conditional-quality/r4-smoke-custody-20261129-br2UAB/live-observations.jsonl"
+      },
+      {
+        "sha256": "54e1965ac3ba924a2f6fda4f507e47c4c18569e1e155dd6ee89412cc174c48f7",
+        "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/conditional-quality/r4-smoke-custody-20261129-br2UAB/SMOKE-EXITED.json"
+      },
+      {
+        "sha256": "f085c1265114e6f17185de451d99a929372a8f1537a70a33b16d6dac85b8a407",
+        "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/conditional-quality/r4-smoke-custody-20261129-br2UAB/publisher-smoke-reap.json"
+      },
+      {
+        "sha256": "0d55afc03eb8954aeb74babffc49e81816640dd7dfdd1ac488048f6bd874d8ef",
+        "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/conditional-quality/r4-smoke-custody-20261129-br2UAB/ROWFLOW-FAIL-1.json"
+      }
+    ],
+    "private_raw_visit": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/joint-quality-r4/out-smoke/PRIVATE-VISIT-ID-1",
+    "private_server_retirement": {
+      "sha256": "03a052261e527c6ace00f7bba80bfefcc654c3f36cf959765d4335530b809980",
+      "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/joint-quality-r4/out-smoke/PRIVATE-VISIT-ID-1/retired.json"
+    }
+  },
+  "retirement": {
+    "pids_checked": [
+      3489931,
+      3489937,
+      3489977,
+      3490035,
+      3490061,
+      3490122,
+      3490157,
+      3490158,
+      3490166,
+      3490167,
+      3490417,
+      3491322,
+      3491325,
+      3491444,
+      3496011,
+      3499226,
+      3499540,
+      3499558,
+      3499586,
+      3499637,
+      3499656,
+      3499706,
+      3499748,
+      3499755
+    ],
+    "pids_still_present": [],
+    "kfd_pids": [],
+    "listeners": [],
+    "running_grants_absent": true,
+    "ready_absent": true,
+    "rowflow_pass_absent": true
+  },
+  "repair_proposal": {
+    "sha256": "83edcc1325111c6f892c2273ea5a67c1f65f0d75ac972f3b250d9ef1ba647066",
+    "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/conditional-quality/r4-smoke-custody-20261129-br2UAB/witness-repair.patch"
+  },
+  "native_quality_units": 0,
+  "_public_projection": {
+    "scope": "public projection; private raw visit identifier(s) omitted, original canonical receipt retained privately",
+    "original_sha256": "9e0715d946a86c57343a3c40fdc0e9a3cf2c7921b82c650cd73437e00f28c417",
+    "omitted_identifier_count": 1
+  }
+}

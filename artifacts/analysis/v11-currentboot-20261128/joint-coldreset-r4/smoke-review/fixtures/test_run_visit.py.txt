@@ -1,0 +1,147 @@
+#!/usr/bin/env python3
+"""Exercise the real visit, SSE parser and witness with model-free I/O."""
+
+from contextlib import ExitStack
+import hashlib
+import importlib.util
+from io import BytesIO
+import json
+from pathlib import Path
+import sys
+import tempfile
+import time
+from types import SimpleNamespace
+import unittest
+from unittest.mock import patch
+
+
+source = Path(sys.argv.pop(1))
+spec = importlib.util.spec_from_file_location("joint_visit_job", source)
+job = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(job)
+
+
+class RunVisit(unittest.TestCase):
+    def visit(self, smoke, arm, bad_log=False):
+        with tempfile.TemporaryDirectory(prefix="joint-visit-fixture-") as temp, ExitStack() as stack:
+            root = Path(temp)
+            server_log = root / "visit/server.log"
+            pid_file = root / "owned-pids"
+            argv = root / "argv.json"
+            argv.write_text("[]")
+            vocab = str(root / "draft_vocabulary.txt")
+            server_args = []
+            live_calls = []
+            retired = []
+            pid = 2_147_483_647
+            self.assertFalse(Path(f"/proc/{pid}").exists())
+            proc = SimpleNamespace(pid=pid, returncode=0)
+            template = "model-free test template"
+            base_prompt = "fixture"
+            rendered = f"<user>{base_prompt}</user>"
+            count = 120 if smoke else 40001
+            max_tokens = 26 if smoke else 384
+            ctx = 4096 if smoke else 262144
+            timing = {"prompt_n": count, "cache_n": 0, "draft_n": 2, "draft_n_accepted": 1,
+                      "prompt_ms": 1.0, "predicted_ms": 1.0}
+            final = {"stop": True, "stop_type": "eos", "content": "", "tokens": [],
+                     "truncated": False, "tokens_evaluated": count, "timings": timing}
+            events = [{"content": "fixture answer", "tokens": [42], "stop": False}, final]
+            sse = "".join("data: " + json.dumps(event) + "\n\n" for event in events).encode()
+
+            def start_server(argv, env, log):
+                server_args.extend((argv, env))
+                self.assertEqual(log, server_log)
+                with log.open("w") as out:
+                    if not bad_log and "LLAMA_MTP_DRAFT_WINDOW" in env:
+                        out.write(job.WINDOW_LINE + "\n")
+                    if "LLAMA_MTP_DRAFT_VOCAB" in env:
+                        out.write(f"[mtp-vocab] INFO: LLAMA_MTP_DRAFT_VOCAB={vocab} ACTIVE: K 32768 of vocab 100000\n")
+
+                def stop():
+                    retired.append(pid)
+                    return True
+
+                return SimpleNamespace(p=proc, stop=stop)
+
+            def request(port, route, body=None, timeout=None):
+                self.assertEqual(port, 28568)
+                if route == "/props":
+                    return {"total_slots": 1, "default_generation_settings": {"n_ctx": ctx}, "chat_template": template}
+                if route == "/apply-template":
+                    self.assertFalse(body["chat_template_kwargs"]["enable_thinking"])
+                    return {"prompt": rendered}
+                self.assertEqual(route, "/tokenize")
+                self.assertEqual(body["content"], rendered)
+                return {"tokens": [10] * count}
+
+            def completion(req, timeout):
+                self.assertEqual(req.full_url, "http://127.0.0.1:28568/completion")
+                body = json.loads(req.data)
+                self.assertEqual(body["seed"], 42)
+                self.assertFalse(body["cache_prompt"])
+                self.assertTrue(body["return_tokens"])
+                self.assertEqual(body["n_predict"], max_tokens)
+                return BytesIO(sse)
+
+            def live_image(*args):
+                live_calls.append(args[0])
+                return {"pid": pid}
+
+            def launch_argv(cfg, cell, lib, port):
+                self.assertEqual(cell, {"np": 1, "c": ctx, "kv_mode": "split"})
+                self.assertEqual(port, 28568)
+                return ["/fixture/llama-server", "-t", "96"]
+
+            grant = {"port": 28568, "start_deadline": int(time.time()) + 60, "stop_file": str(root / "STOP"),
+                     "threads": 4 if smoke else 96, "cpus": list(range(116, 120) if smoke else range(96))}
+            role = {"candidate_env": {"LLAMA_MTP_DRAFT_VOCAB": vocab}, "server_env": {}}
+            image = {"path": "/fixture/selected-store", "manifest_sha256": "fixture"}
+            config = {"argv": {"path": str(argv), "sha256": job.digest(argv)}}
+            matrix = SimpleNamespace(
+                ensure_window=lambda grant: None, Server=start_server, wait_healthy=lambda *args: True,
+                live_image=live_image, http=request, check_cached_input=lambda *args: None,
+                stored_artifacts=lambda store: (Path("/fixture/llama-server"), {}),
+                runtime_env=lambda server, arm: {"LD_LIBRARY_PATH": "/fixture", **arm["env"]},
+                launch_argv=launch_argv,
+            )
+            stack.enter_context(patch.dict(job.os.environ, {"FILLER_PIDFILE": str(pid_file)}))
+            stack.enter_context(patch.object(job, "listen_inodes", return_value=set()))
+            stack.enter_context(patch.object(job, "own_port", return_value=True))
+            stack.enter_context(patch.object(job.urllib.request, "urlopen", side_effect=completion))
+            stack.enter_context(patch.object(job, "SERVED_TEMPLATE_SHA256", hashlib.sha256(template.encode()).hexdigest()))
+            args = (matrix, config, {"visit_cap_seconds": 60}, role, image, grant, {},
+                    "fixture-case", arm, base_prompt, max_tokens, root / "visit", smoke)
+            if bad_log:
+                with self.assertRaisesRegex(ValueError, "window/sink/minimum marker diverges"):
+                    job.run_visit(*args)
+                self.assertFalse((root / "visit/visit.json").exists())
+                self.assertEqual(live_calls, [pid])
+            else:
+                result = job.run_visit(*args)
+                self.assertEqual(result["output_ids"], [42])
+                self.assertEqual(result["configured_window"], arm == "joint")
+                self.assertEqual(bool(result["active_vocabulary"]), arm == "joint")
+                self.assertEqual(job.read(root / "visit/visit.json"), json.loads(json.dumps(result)))
+                self.assertEqual(live_calls, [pid, pid])
+            self.assertEqual((root / "visit/stream.sse").read_bytes(), sse)
+            self.assertEqual(server_args[0][server_args[0].index("-t") + 1], "4" if smoke else "96")
+            self.assertEqual(retired, [pid])
+            self.assertTrue(job.read(root / "visit/retired.json")["retired"])
+            self.assertEqual(pid_file.read_text().strip(), str(pid))
+
+    def test_smoke_joint_witness_and_retirement(self):
+        self.visit(smoke=True, arm="joint")
+
+    def test_native_baseline_witness_and_retirement(self):
+        self.visit(smoke=False, arm="baseline")
+
+    def test_native_joint_witness_and_retirement(self):
+        self.visit(smoke=False, arm="joint")
+
+    def test_failed_marker_witness_still_retires(self):
+        self.visit(smoke=True, arm="joint", bad_log=True)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

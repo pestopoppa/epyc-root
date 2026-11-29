@@ -1,0 +1,10 @@
+{
+  "changed_field": "spec.owner",
+  "previous_owner": "codex",
+  "owner": "codex-ni-main",
+  "prior_spec_sha256": "b63dfaf7febcc668a7a70361b0a76a611a3cfece7d26a63d9a544462af467efa",
+  "prior_seal_sha256": "41a66f025e9a71405cab38531b5bc4b8535bdd650d8b889e4d6d2b5ad261919a",
+  "final_spec_sha256": "fe0bc47e23d32a99cd1931562e4b1fd9e49b8b104a864832061fce7d92cb7c75",
+  "final_seal_sha256": "f9596492a3dfdf31e0ae3f47ff1a1ab76b95d19afb32f8e4122e9cf7c7e12c41",
+  "fixture_scope": "16/16 before the native-only setup/analysis interval timer and owner metadata update; no further tests ran"
+}

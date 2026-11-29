@@ -1,0 +1,12 @@
+{
+  "private_archive_sha256": "0b338ed1af82f78d782f783d244bdcab5a90c90c52f8d43eddee3676136f07fc",
+  "omitted": [
+    {
+      "path": "evidence/long50k.txt",
+      "sha256": "fa4e0d6bea9c47b307178094b5bd48ef325d84e3aa007e16a31aa74ac4a9dec4",
+      "reason": "Retain canonical pinned input privately; archive runtime identity/source without duplicating input text."
+    }
+  ],
+  "source_seal": "54bc3ffde63b20b54bdf452bbad0fddd12e86972f09ed90083c5fd6ee01d3009",
+  "approved_spec_sha256": "ed5d3e2cb85079a11919046931b021bcce3de0bf04b56aaadcff8514c0d6c8e8"
+}

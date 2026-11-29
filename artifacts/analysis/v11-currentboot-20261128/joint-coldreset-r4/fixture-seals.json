@@ -1,0 +1,20 @@
+{
+  "joint": {
+    "cases": [
+      {
+        "id": "archive-retrieval",
+        "sha256": "bce0d99f09dc6cb91faf8bd6a0c666a61743a691e052f163e151e19782da22ad",
+        "utf8_bytes": 230374,
+        "max_tokens": 384,
+        "method": "trimmed exact match"
+      },
+      {
+        "id": "night-report-continuation",
+        "sha256": "d98c981fdbc422a5160fbcc70124c70d361126e245645b59094dbcdde02adbf8",
+        "utf8_bytes": 230597,
+        "max_tokens": 512,
+        "method": "blinded independent rubric"
+      }
+    ]
+  }
+}

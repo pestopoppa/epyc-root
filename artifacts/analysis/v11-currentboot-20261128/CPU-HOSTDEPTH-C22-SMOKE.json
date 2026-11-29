@@ -1,0 +1,88 @@
+{
+  "schema": "epyc.q38fn.cpu96.hostdepth.smoke.v1",
+  "row": "codexni-q38fn-c22-hostdepth-confirm-20261129-r1",
+  "images": [
+    {
+      "arm": "off",
+      "source": "21dee95ae1136f2e797dba329c52358e511991e2",
+      "retired_pid": 2572624,
+      "retirement": {
+        "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/hostdepth-c22-confirm-r1/out-smoke/r0-off/retirement.json",
+        "sha256": "06482c20168aa8349c89afce4f90f9e22cee8192b1a0a82bbdc44db73741b2c2"
+      },
+      "visit": {
+        "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/hostdepth-c22-confirm-r1/out-smoke/r0-off/visit.json",
+        "sha256": "cdcf3d65f9097ce4ba22cc383696c598e56d2070aca84d242a1709fcd094919f"
+      },
+      "threads": [
+        116,
+        117,
+        118,
+        119
+      ],
+      "mapped_libraries": {
+        "/mnt/raid0/llm/kernels/builds/cpu-20261128-21dee95ae-c22-n10/bin/libggml-cpu.so.0.16.0": "7cafa501d43a31f318cf29e51d34549cbd1d002d15f8f705e0a25543cd5d9822",
+        "/mnt/raid0/llm/kernels/builds/cpu-20261128-21dee95ae-c22-n10/bin/libllama.so.0.0.10750": "1539a8cc11d781f9d738d0da344f18d74fd977c9f6be414f4cc2924efa5b8502",
+        "/mnt/raid0/llm/kernels/builds/cpu-20261128-21dee95ae-c22-n10/bin/libggml-base.so.0.16.0": "5aedac59c6558af10af2e3e85ea44f3cc53ea9ea947ee37645c799b42f9e710e",
+        "/mnt/raid0/llm/kernels/builds/cpu-20261128-21dee95ae-c22-n10/bin/libllama-common.so.0.0.10750": "b7050b08f3d6438bcfe7ac410d71f74da2f346c6b8b9a70719756d8b3950304f",
+        "/mnt/raid0/llm/kernels/builds/cpu-20261128-21dee95ae-c22-n10/bin/libggml.so.0.16.0": "0ef1f53e033e8493d5e572cd38c63d9c3e610fa4c29c4da4e5f700615a50c980",
+        "/mnt/raid0/llm/kernels/builds/cpu-20261128-21dee95ae-c22-n10/bin/libllama-server-impl.so": "794ab2b184eab0c1212ccee3adddbe051a37c6927041e79add23272d17b16886"
+      },
+      "flag": "",
+      "visible_gpu_contexts": [],
+      "proposed_draft": 17,
+      "accepted_draft": 6
+    },
+    {
+      "arm": "on",
+      "source": "9884e9445bfe42b3d966e61ab486b6509a34ab3a",
+      "retired_pid": 2585848,
+      "retirement": {
+        "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/hostdepth-c22-confirm-r1/out-smoke/r0-on/retirement.json",
+        "sha256": "568b3939b1166d9d3d8ee605e7097c8fd6a83ea4e3dd2002559f0857aff7a511"
+      },
+      "visit": {
+        "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/hostdepth-c22-confirm-r1/out-smoke/r0-on/visit.json",
+        "sha256": "34208bd6a7da2cf0f74db5f993536bfd5b5e20e21174f585c50e9aca4c43e7ab"
+      },
+      "threads": [
+        116,
+        117,
+        118,
+        119
+      ],
+      "mapped_libraries": {
+        "/mnt/raid0/llm/kernels/builds/cpu-20261129-9884e9445-c22-n10-hostdepth/bin/libggml-cpu.so.0.16.0": "7cafa501d43a31f318cf29e51d34549cbd1d002d15f8f705e0a25543cd5d9822",
+        "/mnt/raid0/llm/kernels/builds/cpu-20261129-9884e9445-c22-n10-hostdepth/bin/libllama.so.0.0.10751": "88df23aa04fd6f5e459436d72807a175957d08534e1b0e4fa8494ce8ba85d8dc",
+        "/mnt/raid0/llm/kernels/builds/cpu-20261129-9884e9445-c22-n10-hostdepth/bin/libggml-base.so.0.16.0": "14bb84d4a9fd60bf654384340e2265563aad92c9f66515d3e8c5e0877b944830",
+        "/mnt/raid0/llm/kernels/builds/cpu-20261129-9884e9445-c22-n10-hostdepth/bin/libllama-common.so.0.0.10751": "8f1c9d6322894f8863db767a6ad7ebb05413fe6f38e2465c9e21f06bccfeb941",
+        "/mnt/raid0/llm/kernels/builds/cpu-20261129-9884e9445-c22-n10-hostdepth/bin/libggml.so.0.16.0": "0ef1f53e033e8493d5e572cd38c63d9c3e610fa4c29c4da4e5f700615a50c980",
+        "/mnt/raid0/llm/kernels/builds/cpu-20261129-9884e9445-c22-n10-hostdepth/bin/libllama-server-impl.so": "1d761c1caa20b6058e1e3e74db43b67bf986541de14d79c952b60dbe8ad3545b"
+      },
+      "flag": "1",
+      "visible_gpu_contexts": [],
+      "proposed_draft": 17,
+      "accepted_draft": 6
+    }
+  ],
+  "input_ids_length": 769,
+  "output_ids_length": 16,
+  "exact_input_output": true,
+  "kfd_empty_after_both": true,
+  "publisher_reap": {
+    "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/hostdepth-c22-confirm-r1/publisher-smoke-r4-reap.json",
+    "sha256": "621f2e8b924bb0b06e7437b75344b17ef31cc263ff3811b10fd477139428e187"
+  },
+  "smoke_terminal": {
+    "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/hostdepth-c22-confirm-r1/out/TERMINAL-smoke.json",
+    "sha256": "83bbaba58bc80c7de0019700b3aef7f86dc93f6ef7f73f251a51670d02bc0511"
+  },
+  "manifest": {
+    "path": "/mnt/raid0/llm/tmp/compute-flags/ready/codexni-q38fn-c22-hostdepth-confirm-20261129-r1.json",
+    "sha256": "0e442d7fa4cc68b910ca491d8a799088f0e85954f2f75e17abdb6d59f5ab773c"
+  },
+  "source": {
+    "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/hostdepth-c22-confirm-r1/SOURCE.sha256",
+    "sha256": "4b4bc7d79e5c2e6ec367a2f786ebe4e88428c4564006bfcb07903eabb0bf0aeb"
+  }
+}

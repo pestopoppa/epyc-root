@@ -1,0 +1,257 @@
+"""Refusal and launch-contract checks. No network, models, executable or GPU."""
+import csv
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest import TestCase, main
+
+import job
+from trace_analysis import align_requests, attention_accounting, classify, csv_events, slot_events
+
+
+class RunnerContractTest(TestCase):
+    def setUp(self):
+        self.plan = json.loads((job.ROOT / "plan.json").read_text())
+
+    def test_exact_role_two_modes_and_port(self):
+        job.validate_plan(self.plan)
+        spec = json.loads((job.ROOT / "spec.json").read_text())
+        port = job.harness.expected_ports(job.ROW, 1)[0]
+        self.assertEqual(port, 27975)
+        self.assertIn(f"--port {port}", (job.ROOT / "launch.sh").read_text())
+        self.assertEqual(spec["fresh_server_starts"], 2)
+        self.assertEqual(spec["estimate_s"], 2700)
+        plain, env = job.command(self.plan, port, "184-191", Path("/tmp/p"), False)
+        trace, traced = job.command(self.plan, port, "184-191", Path("/tmp/t"), True)
+        self.assertEqual(plain[plain.index("--port") + 1], str(port))
+        self.assertEqual(plain[plain.index("--slot-save-path") + 1], "/tmp/p/slots")
+        self.assertEqual(trace[trace.index("--slot-save-path") + 1], "/tmp/t/slots")
+        self.assertEqual(plain[plain.index("-c") + 1], "184-191")  # taskset's own -c
+        self.assertIn("--kernel-trace", trace)
+        self.assertIn("--hip-runtime-trace", trace)
+        self.assertIn("--memory-copy-trace", trace)
+        self.assertNotIn("LLAMA_TRACE", env)
+        self.assertEqual(traced["LLAMA_TRACE"], "1")
+        self.assertTrue(set(self.plan["unset_for_both_visits"]).isdisjoint(traced))
+
+    def test_booking_refuses_absent_fence_port_deadline_or_affinity(self):
+        grant = {
+            "FILLER_ID": job.ROW, "FILLER_GPU_FENCE": "0", "FILLER_PORTS": "27975",
+            "FILLER_CPUS": "88-95,184-191", "FILLER_DEADLINE": "8000",
+        }
+        allowed = set(range(184, 192))
+        self.assertEqual(job.booking(grant, 5100, allowed), (27975, "184-191", 8000))
+        for suffix in ({"FILLER_GPU_FENCE": "1"}, {"FILLER_PORTS": "x"},
+                       {"FILLER_DEADLINE": "7000"}, {"FILLER_SMOKE": "1"}):
+            with self.assertRaises(ValueError):
+                job.booking({**grant, **suffix}, 5100, allowed)
+        with self.assertRaises(ValueError):
+            job.booking(grant, 5100, {28})
+
+    def test_log_clocks_must_join_task_and_bracket(self):
+        logs = [
+            "0.00.100.000 I slot operator(): id  0 | task 44 | new prompt, n_ctx_slot = 262144, n_keep = 0, task.n_tokens = 131080",
+            "0.00.245.000 I slot print_timing: id  0 | task 44 | prompt eval time =  50.00 ms / 8 tokens",
+            "0.00.250.000 I slot print_timing: id  0 | task 44 | eval time = 100.00 ms / 128 tokens",
+        ]
+        request = {
+            "request_id": "d128k", "slot": 0, "provided_n": 131080, "emitted_n": 128,
+            "begin_ns": 1_000_000_000, "end_ns": 1_152_000_000,
+            "timings": {"prompt_n": 8, "predicted_n": 128, "prompt_ms": 50.0, "predicted_ms": 100.0},
+        }
+        joined, offsets = align_requests([request], slot_events(logs))
+        self.assertEqual(joined[0]["server_task"], 44)
+        self.assertEqual(offsets, (900_000_000, 902_000_000))
+        with self.assertRaisesRegex(ValueError, "clock bracket"):
+            align_requests([{**request, "end_ns": 1_200_000_000}], slot_events(logs))
+        with self.assertRaisesRegex(ValueError, "uniquely join"):
+            align_requests([{**request, "slot": 1}], slot_events(logs))
+
+    def test_grid_retention_and_farrow_exclusion_keep_broader_attention_time(self):
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "trace.csv"
+            with path.open("w", newline="") as output:
+                writer = csv.writer(output)
+                writer.writerow(["Start_Timestamp", "End_Timestamp", "Grid_Size_X", "Grid_Size_Y", "Grid_Size_Z",
+                                 "Workgroup_Size_X", "Workgroup_Size_Y", "Workgroup_Size_Z", "Kernel_Name",
+                                 "Queue_Id", "Agent_Id", "Correlation_Id", "Kernel_Id", "Private_Segment_Size",
+                                 "Group_Segment_Size"])
+                writer.writerow([100, 145, 1024, 4, 1, 256, 1, 1, "gv_fattn_kernel<true,true,true,true>",
+                                 1, 0, 11, 2, 0, 44544])
+                writer.writerow([145, 160, 12288, 4, 1, 256, 1, 1, "gv_merge_kernel",
+                                 1, 0, 12, 3, 0, 1024])
+            events = classify(list(csv_events(path, [(90, 180)])), "decode")
+        self.assertEqual(events[0]["grid"], (1024, 4, 1))
+        self.assertEqual(events[0]["workgroup"], (256, 1, 1))
+        self.assertEqual(events[0]["reason"], "FAROWS row-list")
+        self.assertTrue(all(row["kind"] == "other" for row in events))
+        self.assertEqual(attention_accounting(events)["attention_union_ns"], 60)
+
+    def test_converter_cooccurrence_is_possible_only(self):
+        events = [{"id": idx, "queue": "q", "groups": [1, 1, 1], "raw_symbol": symbol,
+                   "interval_ns": [idx * 10, (idx + 1) * 10]}
+                  for idx, symbol in enumerate(("q8pc_unpack", "dequantize_q8_0", "Cijk"), 1)]
+        classified = classify(events, "prefill")
+        self.assertEqual([row["kind"] for row in classified],
+                         ["prefill_conversion_possible", "prefill_conversion_possible", "other"])
+
+
+class CustodyAndTerminalTest(TestCase):
+    def test_real_model_free_wrapper_server_child_is_resolved_and_retired(self):
+        import subprocess
+        import time
+
+        process = subprocess.Popen(["/bin/bash", "-c", "/usr/bin/sleep 30 & wait"],
+                                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        from capture_guard import Custody
+        custody = Custody(process, "/usr/bin/sleep")
+        try:
+            limit = time.monotonic() + 2
+            child = None
+            while child is None and time.monotonic() < limit:
+                child = custody.locate_server()
+                if child is None:
+                    time.sleep(.01)
+            self.assertIsNotNone(child)
+            self.assertNotEqual(child["pid"], process.pid)
+            self.assertGreater(child["start_ticks"], 0)
+            self.assertEqual(custody.locate_server(), child)
+        finally:
+            receipt = custody.retire(grace_seconds=2)
+        self.assertEqual(receipt["wrapper"]["pid"], process.pid)
+        self.assertEqual(receipt["server"], child)
+        self.assertEqual(receipt["left"], [])
+        self.assertIsNotNone(process.returncode)
+
+    def test_trace_cap_interrupts_blocked_prime_api(self):
+        from concurrent.futures import ThreadPoolExecutor
+        import threading
+        import time
+        from unittest.mock import patch
+        from capture_guard import BudgetGuard
+
+        entered = threading.Event()
+        abort = threading.Event()
+        plan = json.loads((job.ROOT / "plan.json").read_text())
+        with TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            profile = directory / "profile"
+            profile.mkdir()
+            capture = profile / "buffer.trace"
+            visit = job.Visit(plan, 27975, "184-191", directory, True, time.monotonic() + 90)
+            visit.guard = BudgetGuard(directory, [profile], time.monotonic() + 90, 8, 0,
+                                      lambda: False, abort.set, interval=.01)
+
+            def blocked(*_args, **_kw):
+                entered.set()
+                if not abort.wait(2):
+                    self.fail("budget monitor did not interrupt blocked request")
+                raise ConnectionResetError("simulated prime disconnection")
+
+            with self.assertRaisesRegex(TimeoutError, "cap during capture/prime"):
+                with patch.object(job, "urlopen", blocked), visit.guard, ThreadPoolExecutor(1) as executor:
+                    pending = executor.submit(visit.api, "/completion", {"prompt": [1, 2], "n_predict": 1})
+                    self.assertTrue(entered.wait(1))
+                    capture.write_bytes(b"123456789")
+                    pending.result(timeout=2)
+            self.assertTrue(abort.is_set())
+            self.assertEqual(visit.guard.max_bytes, 9)
+
+    def test_local_guard_refuses_deadline_and_disk_independently(self):
+        import threading
+        from capture_guard import BudgetGuard
+
+        for clock, free, expected in ((20, 10, "deadline"), (1, 0, "disk emergency")):
+            fired = threading.Event()
+            guard = BudgetGuard(Path("/tmp"), [], 10, 8, 6, lambda: False, fired.set, interval=.01,
+                                monotonic=lambda: clock, size=lambda: 0, free=lambda: free)
+            with self.assertRaisesRegex(TimeoutError, expected):
+                with guard:
+                    self.assertTrue(fired.wait(1))
+                    guard.check()
+
+    def test_terminal_rejects_foreign_or_unverifiable_receipts(self):
+        from terminal import identity, terminal
+
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            plan = json.loads((job.ROOT / "plan.json").read_text())
+            job.write_json(root / "plan.json", plan)
+            (root / "spec.approved.json").write_bytes((job.ROOT / "spec.approved.json").read_bytes())
+            origin = identity(root, plan)
+            result = {"row": job.ROW, "identity": origin, "complete": True, "diagnostic_only": True,
+                      "status": "invalid", "verdict": "INVALID_CAPTURE", "reason": "fixture clock mismatch"}
+            job.write_json(root / "out/RESULT.json", result)
+            self.assertFalse(terminal(root))
+            failure = {"identity": origin, "started_utc": "2026-11-29T00:00:00+00:00", "stage": "analysis",
+                       "error_type": "ValueError", "reason": result["reason"], "partial_state": {"trace.json": 1}}
+            job.write_json(root / "out/native/failure.json", failure)
+            self.assertFalse(terminal(root))
+            (root / "out/native/trace.json").write_text("x")
+            self.assertTrue(terminal(root))
+            job.write_json(root / "out/RESULT.json", {**result, "row": "other-row"})
+            self.assertFalse(terminal(root))
+            job.write_json(root / "out/RESULT.json", {**result, "status": "complete", "verdict": "ATTRIBUTION_COMPLETE"})
+            self.assertFalse(terminal(root))
+
+
+    def test_capacity_does_not_change_length_or_discard_shallower_panel(self):
+        def case(name, length, count):
+            return {"id": name, "phase": "decode", "requests": [
+                {"completion": {"prompt": [0] * length, "n_predict": 128}} for _ in range(count)
+            ]}
+        one_deep = case("D128K1", 131080, 1)
+        four_deep = case("D128K4", 131080, 4)
+        shallow = case("D32K4", 32776, 4)
+        self.assertIsNone(job.invalid_capacity(one_deep, 262144, 393216))
+        self.assertIsNone(job.invalid_capacity(shallow, 98304, 393216))
+        failure = job.invalid_capacity(one_deep, 98304, 393216)
+        self.assertEqual(failure["state"], "INVALID_CAPACITY")
+        self.assertEqual(failure["required_cells"], [131208])
+        self.assertEqual(job.invalid_capacity(four_deep, 262144, 393216)["state"], "INVALID_CAPACITY")
+
+    def test_complete_terminal_requires_every_attached_panel(self):
+        from terminal import REQUIRED_PROOF, identity, terminal
+
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            native = root / "out/native"
+            plan = json.loads((job.ROOT / "plan.json").read_text())
+            job.write_json(root / "plan.json", plan)
+            (root / "spec.approved.json").write_bytes((job.ROOT / "spec.approved.json").read_bytes())
+            origin = identity(root, plan)
+            artifacts = {
+                key: {"path": f"/mock/{key}", "size": 1, "sha256": plan["source"][source]}
+                for key, source in REQUIRED_PROOF.items()
+            }
+            artifacts.update({key: {"path": f"/mock/{key}", "size": 1}
+                              for key in ("profiler", "sdk", "server_impl")})
+            artifacts["corpus"] = {"path": "/mock/corpus", "size": 1, "sha256": plan["corpus"]["sha256"]}
+            job.write_json(native / "input-proof.json", {"identity": origin, "artifacts": artifacts})
+            for visit in ("plain", "trace"):
+                for item in ("command", "budget", "custody", "progress", "tokens"):
+                    job.write_json(native / visit / f"{item}.json", {})
+            raw = native / "trace/events.csv"
+            raw.write_text("x")
+            panels = [{"panel": panel["id"], "phase": panel["phase"], "state": "CAPTURED"}
+                      for panel in plan["panels"]]
+            for panel in panels:
+                job.write_json(native / f"{panel['panel']}-events.json", {
+                    **panel, "events": [{}], "validity": dict.fromkeys(
+                        ("exact_image", "tuned_route", "residency", "complete_timeline", "matched_panel"), True,
+                    ),
+                })
+            analysis = {"panels": panels, "invalid_panels": [], "unresolved_panels": [],
+                        "raw_trace": {str(raw): {"bytes": 1}}}
+            job.write_json(native / "analysis.json", analysis)
+            job.write_json(root / "out/RESULT.json", {
+                "row": job.ROW, "identity": origin, "complete": True, "diagnostic_only": True,
+                "status": "complete", "verdict": "ATTRIBUTION_COMPLETE", "analysis": analysis,
+            })
+            self.assertTrue(terminal(root))
+            (native / "D128K1-events.json").unlink()
+            self.assertFalse(terminal(root))
+
+
+if __name__ == "__main__":
+    main()

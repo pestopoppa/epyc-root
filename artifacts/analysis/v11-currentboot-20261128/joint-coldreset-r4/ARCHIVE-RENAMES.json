@@ -1,0 +1,6 @@
+{
+  "reason": "Retain exact external-fixture bytes without repository-wide pytest importing a private operational packet. PACKAGE.sha256 names original bundle entries; root packet SHA256SUMS binds archive names.",
+  "renames": {
+    "test_coldreset_flow.py": "test_coldreset_flow.py.txt"
+  }
+}

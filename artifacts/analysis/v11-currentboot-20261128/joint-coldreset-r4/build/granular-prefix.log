@@ -1,0 +1,9 @@
+MTP catch-up packing changed at a cold start, continuation, or filtered row
+compiled_provider=/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/mtp-coldreset-build/parent-pack-extraction.so
+filtered_rows_and_order=PASS
+seq1_nonzero_carry=PASS
+seq0_cold_position_zero=FAIL
+nonadjacent_same_seq_continuation=PASS
+reused_batch_row_count=PASS
+seq1_cold_position_zero=FAIL
+seq0_nonzero_carry_isolation=PASS
