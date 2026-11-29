@@ -714,7 +714,7 @@
       "weight": 6
     }
   ],
-  "generated_at": "2026-11-29T11:06:47Z",
+  "generated_at": "2026-11-29T11:27:47Z",
   "nodes": [
     {
       "age_days": 3,
@@ -1687,15 +1687,15 @@
         "EVL-47",
         "INF-48#rocm-verify-profile-backend"
       ],
-      "closed": 336,
-      "dispatchable": 15,
+      "closed": 337,
+      "dispatchable": 14,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "rocm-kernel-authoring.md",
       "id": "INF-48",
       "last_advanced": "2026-11-29",
-      "next_action": "Validate I8PC fused staging under its numerical controls; retain tuned decode and the standalone A3B gate hold",
-      "open": 15,
+      "next_action": "Measure matched I8PC staging cost and decode headroom; retain tuned serving and the standalone A3B gate hold",
+      "open": 14,
       "priority": 0.8728,
       "priority_basis": {
         "basis": "T5 inference-ready best open item (I): RVP-RACE-1 \u2014 Measure whether the correctness gate can see a race at all (intake-2557#recor",
@@ -1730,13 +1730,13 @@
           "blocked_by": [
             "EVL-47"
           ],
-          "dispatchable": 12,
+          "dispatchable": 11,
           "gates": [
             "EVL-47"
           ],
           "line": 60,
           "name": "rocm-verify-profile-backend",
-          "open": 12,
+          "open": 11,
           "readiness": "blocked"
         },
         {
@@ -1950,14 +1950,14 @@
       "age_days": 0,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 302,
+      "closed": 304,
       "dispatchable": 30,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "kernel-champion-and-promotion.md",
       "id": "INF-65",
       "last_advanced": "2026-11-29",
-      "next_action": "Integrate CPU key reuse with lifecycle proof; retain the selected matrix at its scoped release boundary.",
+      "next_action": "Validate CPU cache and scorer graph integration; advance the selected matrix only at its scoped release boundary.",
       "open": 30,
       "priority": 0.9075,
       "priority_basis": {
