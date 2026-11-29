@@ -1,32 +1,40 @@
 {
   "by_type": {
-    "docs": 612,
+    "docs": 617,
     "handoff-active": 31,
     "handoff-blocked": 1,
     "handoff-completed": 382,
-    "progress": 1531,
+    "progress": 1536,
     "research": 634
   },
   "kind": "project-wiki-source-manifest",
   "last_compile": "2026-11-23T10:09:00Z",
   "last_touch": {
     "advanced": {
-      "added": 3,
-      "changed": 0,
+      "added": 10,
+      "changed": 1,
       "removed": 0
     },
-    "at": "2026-11-29T12:03:37Z",
+    "at": "2026-11-29T12:54:57Z",
     "scope_paths": [
-      "docs/reference/kernel-manifests/llama-c23-candidate-base.md",
-      "docs/reports/q38fn-v11-serving-integration-20261129.md",
-      "progress/2026-11/2026-11-29-codex-fleet-checkpoint.md"
+      "docs/design/taskflow-dispatcher.md",
+      "docs/reports/ap-local-driving-pilot-20261128.md",
+      "docs/reports/ctx-archive-roundtrip-20261129.md",
+      "docs/reports/fail-group-splice-audit-20261129.md",
+      "docs/reports/hr-compaction-authority-20261129.md",
+      "docs/reports/rtg-local-canary-policy-20261128.md",
+      "progress/2026-11/2026-11-28-rtg-local-driving-pilot.md",
+      "progress/2026-11/2026-11-28-rtg-local-followthrough.md",
+      "progress/2026-11/2026-11-29-codex-local-model-full-wrap.md",
+      "progress/2026-11/2026-11-29-local-harness-audits.md",
+      "progress/2026-11/2026-11-29-q38fn-serving-integration.md"
     ],
     "scope_types": []
   },
   "mode": "touch:scoped",
-  "scan_time": "2026-11-29T12:03:37Z",
+  "scan_time": "2026-11-29T12:54:57Z",
   "schema_version": 1,
-  "source_set_hash": "936d55add1d2a8d7e5feea7778e9075343779018d7675343778db3e0a7b09ec0",
+  "source_set_hash": "a83df049aab4296909b5b5ce8e4e7679478b21b8e150edebe29571cb80122664",
   "sources": [
     {
       "content_hash": "759a5b77353ec899937277e53f857f60e1b9d687be3fc40a9b107cc9af003233",
@@ -20493,6 +20501,22 @@
       "type": "progress"
     },
     {
+      "content_hash": "fa21dfcbdc571a331fbcfe44aa85f474b8ab36c19e60062c7094561c8d6b967b",
+      "modified": "2026-11-28T21:40:35Z",
+      "path": "progress/2026-11/2026-11-28-rtg-local-driving-pilot.md",
+      "size": 1822,
+      "title": "Private local routing and fresh-task pilot",
+      "type": "progress"
+    },
+    {
+      "content_hash": "d247ab28fce2e47bf2812ac356825ea518cbe19ab5caeee847da0022045088a9",
+      "modified": "2026-11-28T21:52:59Z",
+      "path": "progress/2026-11/2026-11-28-rtg-local-followthrough.md",
+      "size": 1387,
+      "title": "Local routing and acceptance followthrough",
+      "type": "progress"
+    },
+    {
       "content_hash": "a3833830585f1485405b466ec414ad1ab9baf3f1cde30e3481a0efac253bf518",
       "modified": "2026-11-28T19:58:36Z",
       "path": "progress/2026-11/2026-11-28-v11-performance.md",
@@ -20514,6 +20538,30 @@
       "path": "progress/2026-11/2026-11-29-codex-fleet-checkpoint.md",
       "size": 4854,
       "title": "November 29 kernel, harness and research-intake checkpoint",
+      "type": "progress"
+    },
+    {
+      "content_hash": "4270a4cb04d4222fa5f074fca4881f816bfe88be09fe6429aae9158acec0b592",
+      "modified": "2026-11-29T12:54:56Z",
+      "path": "progress/2026-11/2026-11-29-codex-local-model-full-wrap.md",
+      "size": 3589,
+      "title": "Local model session full wrap-up",
+      "type": "progress"
+    },
+    {
+      "content_hash": "d9161e9067741bf3c189ea4da7dfbfb068ddd4846a1929ab5bb0107d34a256fb",
+      "modified": "2026-11-29T01:08:00Z",
+      "path": "progress/2026-11/2026-11-29-local-harness-audits.md",
+      "size": 1946,
+      "title": "Three dispatched local harness audits",
+      "type": "progress"
+    },
+    {
+      "content_hash": "15e9256787c0e02acae194a372b7071d2dfe87b79ade72e98cc7273179438e00",
+      "modified": "2026-11-29T11:59:34Z",
+      "path": "progress/2026-11/2026-11-29-q38fn-serving-integration.md",
+      "size": 994,
+      "title": "Q38FN v11 serving integration audit",
       "type": "progress"
     },
     {
@@ -21901,10 +21949,10 @@
       "type": "docs"
     },
     {
-      "content_hash": "e6c6dbfefed2ca8d41f161dbf08da66b1967e43c220086dd6e005672bdde656c",
-      "modified": "2026-11-28T16:16:40Z",
+      "content_hash": "8afffea56d5dd4bf1533856af44cbdfcfbb77fe87f5cb4438fbd6ae1ae2c1aae",
+      "modified": "2026-11-28T21:49:40Z",
       "path": "docs/design/taskflow-dispatcher.md",
-      "size": 20779,
+      "size": 24470,
       "title": "Dispatcher redesign \u2014 handoffs as the task source, workers as disposable processes",
       "type": "docs"
     },
@@ -23693,6 +23741,14 @@
       "type": "docs"
     },
     {
+      "content_hash": "dd2bd7aeb034099d67e65a99c74c52f974b8b590b2a3be78975465d9b3a62a77",
+      "modified": "2026-11-28T21:52:33Z",
+      "path": "docs/reports/ap-local-driving-pilot-20261128.md",
+      "size": 7951,
+      "title": "Q38FN fresh-task driving pilot",
+      "type": "docs"
+    },
+    {
       "content_hash": "0108be34f4542cfde537f7f8417501b4bc33800012049de199687a96bdbfaa79",
       "modified": "2026-11-27T16:39:37Z",
       "path": "docs/reports/autopilot-w66-cpu-prefix-q012.md",
@@ -23914,6 +23970,14 @@
       "path": "docs/reports/cs5-step-reference-runner-20261119.md",
       "size": 4547,
       "title": "CS-5 Step reference runner integration \u2014 2026-11-19",
+      "type": "docs"
+    },
+    {
+      "content_hash": "56dcd0ffcd33cd9e3887695fda0c9440146c9a9d74622a5cbade92692daa2a50",
+      "modified": "2026-11-29T01:08:46Z",
+      "path": "docs/reports/ctx-archive-roundtrip-20261129.md",
+      "size": 4526,
+      "title": "Offline archive range round-trip",
       "type": "docs"
     },
     {
@@ -24141,6 +24205,14 @@
       "type": "docs"
     },
     {
+      "content_hash": "6d490d53b1b80a8e6ecc6da2ee466cdfe6dcddb6529abe39bc492e255102dcce",
+      "modified": "2026-11-29T01:08:31Z",
+      "path": "docs/reports/fail-group-splice-audit-20261129.md",
+      "size": 4879,
+      "title": "Initial all-fail trajectory census",
+      "type": "docs"
+    },
+    {
       "content_hash": "3be1064b938d3a0004a11072bf3c8942eb8c148d33c388ab4fb2ca99e8070f85",
       "modified": "2026-11-23T18:02:40Z",
       "path": "docs/reports/frontier-lab-automation-closeout-20261107.md",
@@ -24346,6 +24418,14 @@
       "path": "docs/reports/hil15b-r13-tail-20261119.md",
       "size": 2184,
       "title": "HIL15b R13 tail verdict",
+      "type": "docs"
+    },
+    {
+      "content_hash": "240ca820b2c46c10f92dd2d2d61aac632d0230e57fcb1b72c6c44373ac97c742",
+      "modified": "2026-11-29T01:08:42Z",
+      "path": "docs/reports/hr-compaction-authority-20261129.md",
+      "size": 5159,
+      "title": "Compaction and authorization boundary audit",
       "type": "docs"
     },
     {
@@ -24914,6 +24994,14 @@
       "path": "docs/reports/repl-session-memory-snapshot-review-20261102.md",
       "size": 3261,
       "title": "D-f1 / D-f3a live verification readiness (2026-11-02)",
+      "type": "docs"
+    },
+    {
+      "content_hash": "440370ee902da2081c69ff87d006b3b28a075de6c00ca0c23fff581fdaabb0de",
+      "modified": "2026-11-28T21:52:59Z",
+      "path": "docs/reports/rtg-local-canary-policy-20261128.md",
+      "size": 7362,
+      "title": "Local canary routing shadow replay",
       "type": "docs"
     },
     {
@@ -25557,7 +25645,7 @@
       "type": "docs"
     }
   ],
-  "total_new": 3191,
+  "total_new": 3201,
   "writer_evidence_policy": {
     "applies_to": "generated-wiki-article-writes",
     "minimum_confidence": "verified",
