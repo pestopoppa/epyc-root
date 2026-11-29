@@ -1326,8 +1326,13 @@ The kernel owner retained V5I for the tested single-request greedy Qwen3.8-27B Q
       · stop rule: fixed completion or source, custody, quality, A/A, route, STOP, storage or deadline failure. Preserve partials. No vendor search, retries or positive interim promotion.
       · done when: the owner files a source-bound same-image transfer/no-transfer or scoped UNKNOWN with actual served-route and exact quality/custody proofs, all fixed control pairs, conservative measured scope and complete captured-process retirement; retain the local candidate and all original failures.
       · gate: owner reviews final sealed keeper packet and its rehearsal, full source/build/linkage proof and current-boot authority before native; all existing holds apply.
-      · owner: codex-ni-main        · row: perf20-c22-n512-down-transfer-20261129-r2
+      · owner: codex-ni-main        · row: perf20-c22-n512-down-transfer-20261129-r3
       · inputs: `docs/reports/perf20-c22-n512-down-20261129.md` `docs/reports/perf20-c22-attribution-20261129.md`
+
+- [x] **N512-P1024-EXPOSURE-RECONCILE** [non-inference] Reconcile exact N512 exposure against the original P1024 batch boundaries and raw trace before another served comparison. ✅ 2026-11-29 [belief: cc] EXPOSURE_CORRECTED: exact N512 104.353380 ms / 64 dispatches; other 64 are N508; corrected ideal-transfer projection 1.03706573x; served transfer unmeasured
+      · done when: every selected compact dispatch maps to its original CSV identity, bounded clock alignment assigns widths independently of aliased tile geometry, combined exclusive time reconciles, the conditional projection is corrected, and raw hashes preserve both the original and corrected interpretations.
+      · gate: retained data only; no inference, threshold change or rewriting original native results.
+      · inputs: `artifacts/analysis/v11-currentboot-20261128/perf20-screen/gpu-prefill-solution-prep/n512-exposure-correction/README.md`
 
 ### Done
 
