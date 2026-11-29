@@ -1,0 +1,20 @@
+test_global_clock_keeps_original_20ms_rule (test_reanalyze.RecoveryTest.test_global_clock_keeps_original_20ms_rule) ... FAIL
+test_padded_accept_log_and_bonus_count (test_reanalyze.RecoveryTest.test_padded_accept_log_and_bonus_count) ... ok
+test_recognizes_exact_h20_symbol_geometry_and_excludes_mmq (test_reanalyze.RecoveryTest.test_recognizes_exact_h20_symbol_geometry_and_excludes_mmq) ... ok
+
+======================================================================
+FAIL: test_global_clock_keeps_original_20ms_rule (test_reanalyze.RecoveryTest.test_global_clock_keeps_original_20ms_rule)
+----------------------------------------------------------------------
+ValueError: cannot uniquely join 5 to a server task
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/c22-attribution-postcapture-audit/reanalysis-v1/test_reanalyze.py", line 38, in test_global_clock_keeps_original_20ms_rule
+    with self.assertRaisesRegex(ValueError, "wider than 20 ms"):
+AssertionError: "wider than 20 ms" does not match "cannot uniquely join 5 to a server task"
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+FAILED (failures=1)

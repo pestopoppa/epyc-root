@@ -1,0 +1,11 @@
+--- before/binding.py
++++ after/binding.py
+@@ -16,7 +16,7 @@
+ SRC = LLM / "llama-worktrees/c22-n10-mtp-coldreset-20261129"
+ COMMIT = "5b1b1b733334e7ec703672b38d0ee085cd6f21b0"
+ TREE = "678fed8be18f36612512516cd2194dd20626e4a2"
+-R4_SEAL = "c4106a6760b2fefd55a0ce0f9f56e152532aea1fc01138d8c4e49f763968d450"
++R4_SEAL = "3cf1b527e588bad402f71aef1d17103dcd2eed807a70961116234af5103dcc21"
+ CANDIDATE_ON = "CARRY_ON_TESTED_CASES"
+ CANDIDATE_OFF = {"RETAIN_BASELINE_JOINT_REGRESSION", "INCONCLUSIVE_RETAIN_BASELINE"}
+ PERF = Path("/usr/lib/linux-tools-6.8.0-149/perf")

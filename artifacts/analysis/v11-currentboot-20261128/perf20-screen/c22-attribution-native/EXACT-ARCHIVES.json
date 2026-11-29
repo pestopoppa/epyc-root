@@ -1,0 +1,77 @@
+{
+  "reason": "Lossless native records; hashes apply to decompressed bytes. Raw traces and full model/request logs remain in declared private scratch.",
+  "files": [
+    {
+      "name": "ORIGINAL-RESULT.json",
+      "archive": "ORIGINAL-RESULT.json.gz",
+      "decoded_sha256": "52d0db3be14e2581649e383cd237fefbeceab4c4dd4f69982205fe541f222559",
+      "canonical_path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/c22-attribution/out/RESULT.json"
+    },
+    {
+      "name": "ORIGINAL-ANALYSIS.json",
+      "archive": "ORIGINAL-ANALYSIS.json.gz",
+      "decoded_sha256": "f7252984d83e2c3c04eac311de1b37dcf33b0773b9f8bff97e20248bfeb8a036",
+      "canonical_path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/c22-attribution/out/native/analysis.json"
+    },
+    {
+      "name": "ORIGINAL-FAILURE.json",
+      "archive": "ORIGINAL-FAILURE.json.gz",
+      "decoded_sha256": "92fa417e1b6683eb0415b48f2f0d05b51025bc38ed3d9540ee365d5efd295d4b",
+      "canonical_path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/c22-attribution/out/native/failure.json"
+    },
+    {
+      "name": "INPUT-PROOF.json",
+      "archive": "INPUT-PROOF.json.gz",
+      "decoded_sha256": "8779a6fd1f2f0d44907c41e51326b3356e25ad9bf54f58ede6ae4a97aeb5bd7d",
+      "canonical_path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/c22-attribution/out/native/input-proof.json"
+    },
+    {
+      "name": "PLAIN-CUSTODY.json",
+      "archive": "PLAIN-CUSTODY.json.gz",
+      "decoded_sha256": "9415af697299d06b72e54709dd40b80dbb10ad1c2ddbc2babbbdec6bc7e8bb5e",
+      "canonical_path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/c22-attribution/out/native/plain/custody.json"
+    },
+    {
+      "name": "TRACE-CUSTODY.json",
+      "archive": "TRACE-CUSTODY.json.gz",
+      "decoded_sha256": "8602de2087d07c1dfbd1d74e8846410ebd29e8c9bff71cc3381611d9128b756d",
+      "canonical_path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/c22-attribution/out/native/trace/custody.json"
+    },
+    {
+      "name": "PLAIN-COMMAND.json",
+      "archive": "PLAIN-COMMAND.json.gz",
+      "decoded_sha256": "d263c051169443c485f8a9986ac59c1f9d93b17f3b85f603505663ce16a3bd12",
+      "canonical_path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/c22-attribution/out/native/plain/command.json"
+    },
+    {
+      "name": "TRACE-COMMAND.json",
+      "archive": "TRACE-COMMAND.json.gz",
+      "decoded_sha256": "b420f61c452191d7ec732d603409be9497cb715f0fb358bd69a65d5dd50a7634",
+      "canonical_path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/c22-attribution/out/native/trace/command.json"
+    },
+    {
+      "name": "GPU-READINESS-PASS.json",
+      "archive": "GPU-READINESS-PASS.json.gz",
+      "decoded_sha256": "9611c298870681f13838df47cff69d7f8668ea49c05974efe83665e837c6a825",
+      "canonical_path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/c22-attribution/out/TERMINAL-smoke.json"
+    },
+    {
+      "name": "APPROVED-SPEC.json",
+      "archive": "APPROVED-SPEC.json.gz",
+      "decoded_sha256": "208dd3f1e11957521168c8f4423a7f84d91b75e2994fd3d3c3081ebf6c154895",
+      "canonical_path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/c22-attribution/spec.approved.json"
+    },
+    {
+      "name": "SOURCE.sha256",
+      "archive": "SOURCE.sha256.gz",
+      "decoded_sha256": "1b1ba11d9ec9ec6d18a32ffd4d649f5b687678e1d23ea287a7d864c80580a5dd",
+      "canonical_path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/c22-attribution/SOURCE.sha256"
+    },
+    {
+      "name": "PLAN.json",
+      "archive": "PLAN.json.gz",
+      "decoded_sha256": "8fd09d9d9b06aa6caacabe55893673eac4dca93c5a1296cf2261dacaa64e6803",
+      "canonical_path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/c22-attribution/plan.json"
+    }
+  ]
+}

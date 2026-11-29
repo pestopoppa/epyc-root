@@ -1,0 +1,67 @@
+[
+  {
+    "source": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/rf7-ce6-correctness/SOURCE.sha256",
+    "archive": "correctness-source/SOURCE.sha256.gz",
+    "sha256": "9c695e82f483cf216b3c9556f92c373086034ac2456c53c9fbcc1652f481728e"
+  },
+  {
+    "source": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/rf7-ce6-correctness/PLAN.json",
+    "archive": "correctness-source/PLAN.json.gz",
+    "sha256": "f511dcab3372a249e2ce3b4be0e28d7e199fce2a0f16a99531302e0aa354dbbb"
+  },
+  {
+    "source": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/rf7-ce6-correctness/job.py",
+    "archive": "correctness-source/job.py.gz",
+    "sha256": "0d30941c892f348c00d74ebf5711d3dd33536acf7dc493042e0920a0a25ffe43"
+  },
+  {
+    "source": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/rf7-ce6-correctness/oracle.py",
+    "archive": "correctness-source/oracle.py.gz",
+    "sha256": "ef3dfb534477c45a45052f398c4c05004fed3a8a5ae6509fdffe3a7c184c375e"
+  },
+  {
+    "source": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/rf7-ce6-correctness/test_oracle.py",
+    "archive": "correctness-source/test_oracle.py.gz",
+    "sha256": "ff05d9be5cba1649744c8109776d62c6060920c8d01f350334fe5195f3e68737"
+  },
+  {
+    "source": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/rf7-ce6-correctness/check_complete.py",
+    "archive": "correctness-source/check_complete.py.gz",
+    "sha256": "c353f79311cd87a1619f78a6384c4eb352594dfb62348b6d8f8faa5f48b522f5"
+  },
+  {
+    "source": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/rf7-ce6-correctness/launch.sh",
+    "archive": "correctness-source/launch.sh.gz",
+    "sha256": "2e4e52c8fd99fa1f56543b08ef8431826672308f5a211ec41f55b71d6667c775"
+  },
+  {
+    "source": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/rf7-ce6-correctness/packet.sh",
+    "archive": "correctness-source/packet.sh.gz",
+    "sha256": "52901e368504ea759fde4720bddf3160d628a2c0b8ac3867ea0509cab3cdbade"
+  },
+  {
+    "source": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/rf7-ce6-correctness/README.md",
+    "archive": "correctness-source/README.md.gz",
+    "sha256": "aa2dea1bf045fcf9952f781fbe459f94bb04aeb8167b815cdf1db2f065348461"
+  },
+  {
+    "source": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/rf7-ce6-correctness/source-push-reap.json",
+    "archive": "correctness-source/source-push-reap.json.gz",
+    "sha256": "2f47eebbccf7662d4895d74c763d44cbaa91ca294b8bb96a427c2ccb06fd5fff"
+  },
+  {
+    "source": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/rf7-ce6-correctness/provider-controls-reap.json",
+    "archive": "correctness-source/provider-controls-reap.json.gz",
+    "sha256": "123dc60ece3f9ffcd133c3e02460b2e27eba0c4c894222b75c1de23ff89040ef"
+  },
+  {
+    "source": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/rf7-ce6-correctness/final-oracle-controls-reap.json",
+    "archive": "correctness-source/final-oracle-controls-reap.json.gz",
+    "sha256": "fad1fb51ee6e7ecd4e35e7e61fc1260e31efcf4452b44d639d4652f1a2dda942"
+  },
+  {
+    "source": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/rf7-ce6-correctness/mapped-dso-provider-controls-reap.json",
+    "archive": "correctness-source/mapped-dso-provider-controls-reap.json.gz",
+    "sha256": "bda7fdc6aa6b002d554ca36ce98db397ab58674b6fa171f9a64b3db792ae3999"
+  }
+]
