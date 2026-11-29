@@ -1230,7 +1230,7 @@
     },
     "kernel-champion-and-promotion.md": {
       "blocked": 0,
-      "closed": 288,
+      "closed": 289,
       "frozen": 3,
       "guarded": 0,
       "last_advanced": "2026-11-29",
@@ -1243,7 +1243,7 @@
       },
       "row_id": "INF-65",
       "state": "active",
-      "total": 319,
+      "total": 320,
       "tracks": [
         {
           "blocked": 0,
@@ -1332,7 +1332,7 @@
         },
         {
           "blocked": 0,
-          "closed": 5,
+          "closed": 6,
           "frozen": 3,
           "gates": null,
           "guarded": 0,
@@ -2731,7 +2731,7 @@
       "id": "INF-06",
       "index": "inference-research-index.md",
       "line": 15,
-      "next_action": "Retain the failed actual-C22 host-depth carry; measure tuned-C22 kernel headroom.",
+      "next_action": "Review the C22 headroom receipts before the next scoped candidate gate.",
       "track": "autokernel research loop"
     },
     "INF-45": {
@@ -2783,7 +2783,7 @@
       "id": "INF-65",
       "index": "inference-research-index.md",
       "line": 16,
-      "next_action": "Qualify the MTP cold-state repair and measure tuned-C22 CPU/GPU kernel headroom.",
+      "next_action": "Qualify RF7 on exact C22 and run the staged Q38FN joint-quality gate.",
       "track": "autokernel aggregate candidate (champion)"
     },
     "INF-70": {
