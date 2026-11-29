@@ -714,7 +714,7 @@
       "weight": 6
     }
   ],
-  "generated_at": "2026-11-29T06:17:04Z",
+  "generated_at": "2026-11-29T06:38:04Z",
   "nodes": [
     {
       "age_days": 3,
@@ -1687,15 +1687,15 @@
         "EVL-47",
         "INF-48#rocm-verify-profile-backend"
       ],
-      "closed": 330,
-      "dispatchable": 14,
+      "closed": 331,
+      "dispatchable": 13,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "rocm-kernel-authoring.md",
       "id": "INF-48",
       "last_advanced": "2026-11-29",
       "next_action": "Run the bounded N512 FFN-down probe; retain the standalone A3B gate hold",
-      "open": 14,
+      "open": 13,
       "priority": 0.8728,
       "priority_basis": {
         "basis": "T5 inference-ready best open item (I): RVP-RACE-1 \u2014 Measure whether the correctness gate can see a race at all (intake-2557#recor",
@@ -1730,13 +1730,13 @@
           "blocked_by": [
             "EVL-47"
           ],
-          "dispatchable": 11,
+          "dispatchable": 10,
           "gates": [
             "EVL-47"
           ],
           "line": 60,
           "name": "rocm-verify-profile-backend",
-          "open": 11,
+          "open": 10,
           "readiness": "blocked"
         },
         {
@@ -1950,7 +1950,7 @@
       "age_days": 0,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 297,
+      "closed": 298,
       "dispatchable": 29,
       "domain": "inference-research",
       "guarded": 0,

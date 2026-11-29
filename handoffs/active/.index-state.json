@@ -4,7 +4,7 @@
       "blocked": 25,
       "handoffs": 13,
       "oldest_advance": "2026-11-07",
-      "open": 586
+      "open": 585
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -1230,7 +1230,7 @@
     },
     "kernel-champion-and-promotion.md": {
       "blocked": 0,
-      "closed": 297,
+      "closed": 298,
       "frozen": 2,
       "guarded": 0,
       "last_advanced": "2026-11-29",
@@ -1243,7 +1243,7 @@
       },
       "row_id": "INF-65",
       "state": "active",
-      "total": 328,
+      "total": 329,
       "tracks": [
         {
           "blocked": 0,
@@ -1332,7 +1332,7 @@
         },
         {
           "blocked": 0,
-          "closed": 14,
+          "closed": 15,
           "frozen": 2,
           "gates": null,
           "guarded": 0,
@@ -2198,10 +2198,10 @@
     },
     "rocm-kernel-authoring.md": {
       "blocked": 0,
-      "closed": 330,
+      "closed": 331,
       "guarded": 0,
       "last_advanced": "2026-11-29",
-      "open": 14,
+      "open": 13,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2214,7 +2214,7 @@
       "tracks": [
         {
           "blocked": 0,
-          "closed": 134,
+          "closed": 135,
           "gates": [
             "EVL-47"
           ],
@@ -2222,7 +2222,7 @@
           "line": 60,
           "markers": 1,
           "name": "rocm-verify-profile-backend",
-          "open": 11
+          "open": 10
         },
         {
           "blocked": 0,
