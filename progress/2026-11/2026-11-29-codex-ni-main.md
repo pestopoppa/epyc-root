@@ -88,3 +88,11 @@ Official stock-only startup readiness ran 04:49:08–04:49:49 UTC and retired cl
 The GPU N512 source revision independently clears its raised numerical/control/custody review blockers; strict compile/fenced checks and 17 host fixtures pass. Native stress and dispatch remain unverified and no GPU approval/publisher/run exists. Accuracy r5 official rehearsal passed without changes or native units. [no-belief: software admission and publication controls]
 
 Next: kernel owner runs the corrected official CPU readiness, then the fixed six-visit profile if it passes; GPU probe follows in a separate window.
+
+## CPU node capture closes incomplete; GPU operator probe admitted
+
+The first direct CPU row refused before START/model because root invocation omitted the real GPU-denial parent wrapper. It is filed SUPERSEDED and preserved. Same-worker r2 used the content-verified mapped denial shim, passed readiness and ran 05:02:47–05:16:42 UTC. Three deep visits match IDs and counters and pass both 5% observer checks. The node capture hit a real topology cap after 33 evaluations; an earlier parser failure separately exposed aggregate-only solo timing. Original UNKNOWN_STOPPED remains. No shallow visits and no full decode nodes. All supervisors/servers/listeners retired and KFD empty. Reanalysis preserves prefix evidence and complete wrapper intervals; recorded draft deletion alone is insufficient for 1.20x at fixed rounds. No new kernel speed result.
+
+Added a bounded source repair task and admitted the separately reviewed N512 FFN-down one-attempt protocol, preserving C9, independent reference checks, dispatch/source custody and keeper-only allocation. First-progress administrative budget reflects all three bounded stages. GPU readiness and body are unrun; no direct escape or guessed result. Public evidence excludes prompts and streams.
+
+Next: kernel owner runs the bounded GPU probe after all checkpoint descendants retire, then repairs CPU writer topology/accounting before another capture.

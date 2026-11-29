@@ -3401,7 +3401,7 @@ RF7 current window ended03:29:25Z with the full102×3 matrix INCOMPLETE/UNEXECUT
       · inputs: T/v11-native-matrix-packet-20261128/mtp-coldreset-prof-build and source5b1b1b733
 
 
-- [ ] **C22-Q38FN-CPU96-NODEPROF** [inference] Attribute Q38FN prefill and decode at 8,192 and 46,080 prompt tokens on the quality-selected original 5b1 window/vocabulary ON recipe, using a separate 8ba diagnostic twin.
+- [x] **C22-Q38FN-CPU96-NODEPROF** [inference] Attribute Q38FN prefill and decode at 8,192 and 46,080 prompt tokens on the quality-selected original 5b1 window/vocabulary ON recipe, using a separate 8ba diagnostic twin. ✅ 2026-11-29 [belief: cc] UNKNOWN_STOPPED: 3 deep/0 shallow; exact parity and observer checks pass, topology cap loses decode nodes; all owned processes retired
       · done when: Two fixed three-arm cohorts retain exact stock, twin-disabled and twin-enabled input/output/round parity with both observer comparisons within 5% independently by phase, or seal the specified unknown/futility receipt. Preserve complete v2 node and graph/server span trailers, raw custody, conservative attribution and cleanup.
       · gate: pinned repaired CPU store, exact diagnostic BUILD-OK and current-boot role receipt; separate publication and native booking.
       · model: Qwen3.8-Flash-Next UD-IQ4_XS plus shared Q8 MTP · build: original 5b1 and diagnostic 8ba · harness: sealed node-profile v2, six visits · region: CPUs 0–95, t96, np1, context 262144, split f16, interleave all; GPU quiet.
@@ -3418,3 +3418,8 @@ RF7 current window ended03:29:25Z with the full102×3 matrix INCOMPLETE/UNEXECUT
       · done when: exact packed layout, original FP16 rounding and F32-compute BLAS call are source-grounded, ownership/stream/capture and dtype-sensitive fallback boundaries are explicit, and actual-packer bitwise/control tests are specified; no code or speed is represented as verified.
       · gate: no implementation or native timing before owner review and measured portfolio merit
       · inputs: T/v11-native-matrix-packet-20261128/perf20-screen/fused-stage-proposal-v1/README.md
+
+- [ ] **CPU96-PROF-BOUNDED-TOPOLOGY** [non-inference] Repair aggregate-only solo timing and bounded lossless topology retention before another native CPU attribution capture.
+      · done when: source and actual producer fixtures reconcile solo/indexed totals; canonical shape/type/stride/view/alias identities survive bounded lossless retention across large changing topologies; cap and malformed records fail explicitly; OFF outputs and 1/2/4-worker behavior pass; a full isolated diagnostic build passes, and a scoped native successor is separately reviewed. No live model is needed for this source box.
+      · gate: root reviews the representational design and actual callers; no unbounded cap increase, new synchronization or per-node file IO.
+      · inputs: [native failure and source evidence](../../artifacts/analysis/v11-currentboot-20261128/perf20-screen/cpu96-nodeprof-native/README.md)
