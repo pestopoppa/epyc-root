@@ -388,7 +388,8 @@ Operator-approved 2026-10-31 (plan revision 2, `research/intake-stage3-plan-2026
 <!-- gate: none -->
 
 ### Backlog
-- [ ] **CTX-ARCHIVE-ROUNDTRIP** [non-inference] Replay range collapse and tagged original-event retrieval against the incumbent compactor on frozen tool-use histories, measuring evidence recovery, task correctness and total tokens.
+- [x] **CTX-ARCHIVE-ROUNDTRIP** [non-inference] Replay range collapse and tagged original-event retrieval against the incumbent compactor on frozen tool-use histories, measuring evidence recovery, task correctness and total tokens. ✅ 2026-11-29 [belief: cc]
+      Offline matched-budget archive replay complete on three frozen histories. Evidence recovery and artifact preservation verified, model adoption and native token savings unmeasured. [Receipt and scope](../../docs/reports/ctx-archive-roundtrip-20261129.md).
       · done when: CTX-ARCHIVE-ROUNDTRIP.json contains the pinned incumbent, inputs, per-item outcomes, missing cases and disposition under the acceptance conditions above.
       · gate: none
       · inputs: research/deep-dives/intake-nov28-gdn-serving/intake-3041.md

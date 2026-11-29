@@ -4989,3 +4989,7 @@ W66 extends the preceding canary performance wiring task to the shadow journal, 
         · inputs: `scripts/handoffs/task_lint.py`, `scripts/handoffs/tests/test_brief_gate.py`
 
   Full wrap: five native-CLI committed observations are registered from corrected checkbox quotes and immutable 41096abdb evidence. Native producer projection and planning-context canaries remain unrun, so this wiring task stays open. [Register](../../data/belief/committed_conclusions.jsonl) · [Wrap receipt](../../artifacts/analysis/c22-full-wrap-20261128/README.md)
+
+- [x] **VB-OFFLINE-HARNESS-AUDIT-WRITE** [non-inference] Register committed authority, archive and failure-group audit conclusions through the existing carrier. ✅ 2026-11-29 [no-belief: build/landing] All three source-bound conclusions registered from the committed progress report.
+      · done when: Each completed audit report has a source-bound committed-conclusion entry retaining its offline scope and missing-evidence limits.
+      · gate: none
