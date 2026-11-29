@@ -96,3 +96,9 @@ The first direct CPU row refused before START/model because root invocation omit
 Added a bounded source repair task and admitted the separately reviewed N512 FFN-down one-attempt protocol, preserving C9, independent reference checks, dispatch/source custody and keeper-only allocation. First-progress administrative budget reflects all three bounded stages. GPU readiness and body are unrun; no direct escape or guessed result. Public evidence excludes prompts and streams.
 
 Next: kernel owner runs the bounded GPU probe after all checkpoint descendants retire, then repairs CPU writer topology/accounting before another capture.
+
+## 06:05Z — GPU baseline failure and numerical successor
+
+Original N512 probe publisher readiness ended05:44:27 with incumbent IEEE subnormal stress failure before search/timing; exact QKV dispatch, mapped libraries, >1GB KFD residency and child mask184–191 were witnessed. Native PID1196425 retired, KFD empty verified. Host input-FTZ prediction reproduces all three discrepancies to logged precision. Original failure is immutable. Separate reviewed FTZ successor preserves all operands/flags, C9 full-pair/nonzero-reference limits, IEEE diagnostics and exact-zero parity; device checks remain unrun. CPU r2 administrative filing normalized to WITHDRAWN while original UNKNOWN_STOPPED and all three deep partial captures remain intact; no shallow captures or full attribution claim.
+
+Next: kernel owner builds the bounded CPU diagnostic successor and runs GPU FTZ readiness after quiet handback.
