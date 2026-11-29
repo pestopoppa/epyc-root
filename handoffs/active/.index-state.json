@@ -1230,8 +1230,8 @@
     },
     "kernel-champion-and-promotion.md": {
       "blocked": 0,
-      "closed": 292,
-      "frozen": 3,
+      "closed": 296,
+      "frozen": 2,
       "guarded": 0,
       "last_advanced": "2026-11-29",
       "open": 29,
@@ -1243,7 +1243,7 @@
       },
       "row_id": "INF-65",
       "state": "active",
-      "total": 324,
+      "total": 327,
       "tracks": [
         {
           "blocked": 0,
@@ -1332,8 +1332,8 @@
         },
         {
           "blocked": 0,
-          "closed": 9,
-          "frozen": 3,
+          "closed": 13,
+          "frozen": 2,
           "gates": null,
           "guarded": 0,
           "line": 3301,
@@ -2783,7 +2783,7 @@
       "id": "INF-65",
       "index": "inference-research-index.md",
       "line": 16,
-      "next_action": "Qualify RF7 on exact C22 and run the staged Q38FN joint-quality gate.",
+      "next_action": "Run the selected CPU phase profile and signed accuracy; prepare the scoped matrix release.",
       "track": "autokernel aggregate candidate (champion)"
     },
     "INF-70": {

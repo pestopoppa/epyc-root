@@ -714,7 +714,7 @@
       "weight": 6
     }
   ],
-  "generated_at": "2026-11-29T03:50:15Z",
+  "generated_at": "2026-11-29T04:52:17Z",
   "nodes": [
     {
       "age_days": 3,
@@ -1950,14 +1950,14 @@
       "age_days": 0,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 292,
+      "closed": 296,
       "dispatchable": 29,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "kernel-champion-and-promotion.md",
       "id": "INF-65",
       "last_advanced": "2026-11-29",
-      "next_action": "Qualify RF7 on exact C22 and run the staged Q38FN joint-quality gate.",
+      "next_action": "Run the selected CPU phase profile and signed accuracy; prepare the scoped matrix release.",
       "open": 29,
       "priority": 0.9075,
       "priority_basis": {
