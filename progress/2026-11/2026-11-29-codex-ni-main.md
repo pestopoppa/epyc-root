@@ -56,3 +56,11 @@ A single streaming audit of the retained128K trace reconciled624 nonoverlapping 
 The first RF7 readiness selected0/0 comparisons because six eval registrations were mistakenly deduplicated against the separate performance inventory. CapturedPID1655648 retired; no numerical result followed. Successor5333392c0 only removes the four-line skip; CUDA TU unchanged. Both full rebuilds were launched03:14:52Z. Actual rebuilt CPU support enumerates102 occurrences/101 unique and one exact readiness member; fixed suite seed42 is being bound for all arms before retry. Oldsource/seal/rawfailure retained.
 
 Next: kernel owner completes bounded numerical qualification; campaign owner starts prepared CPU96r4 quality after all GPU/build/audit/metadata descendants retire.
+
+## RF7 incomplete matrix and prepared CPU node profiler
+
+RF7 bounded window ended03:29:25Z with two seeded actual readiness1/1 PASS visits, but0 full matrix arms. Registry, ROCr affinity, direct birth schema and inherited launcher placement failures are preserved independently; all102 occurrences per OFF/RF1/RF7 arm remain UNEXECUTED. ParentverifiedallcapturedPIDs gone/KFDempty. Readiness-onlyboxcomplete; numericmatrixunchecked, no RF7 timing or promotion. Staged offline placement fix is unpublished.
+
+Exact5b1 CPU diagnostic twin built97.1s with CPU_PROF ON as sole feature delta. Fulltools,5controls/linkage and artifact checks pass; all descendants retired03:30:29.776Z/q2released. No native model/profile. Existing profiler exposes named node/graph intervals but keys can alias shapes, generic intermediates/targetdraft ownership remain unresolved; source-only shallow8192/deep46080 plan preserves those limits and prospective stock/diagnosticOFF/ON observer checks. R4 quality seal3cf1/specbc8c unchanged,0 primaryvisits. INCONCLUSIVE downstreamselector policy ambiguity is held for actual outcome, not silently mappedOFF as tuned C22.
+
+Next: campaign owner starts frozen six-visit CPU96jointquality after final metadata retirement; kernel owner binds explicit quality-reviewed tuned recipe for phase attribution.

@@ -1,0 +1,17 @@
+[
+  {
+    "source": "BUILD-OK.json",
+    "archive": "BUILD-OK.json.gz",
+    "decoded_sha256": "c7eada1e3cc6c63f84c41beb7a848d36ea49ebb432db1635ed6c5bb30a360e08"
+  },
+  {
+    "source": "BUILD-IDENTITY.json",
+    "archive": "BUILD-IDENTITY.json.gz",
+    "decoded_sha256": "2fc0bc8142d98094f3664de7ff1debe7ac964049de6e835c0ecc0b7a2c579294"
+  },
+  {
+    "source": "SHA256SUMS",
+    "archive": "SHA256SUMS.gz",
+    "decoded_sha256": "98d0fa01e8dbc2b9b5a0abf503956da4aa3508a45d5d3a72396bb46127834004"
+  }
+]
