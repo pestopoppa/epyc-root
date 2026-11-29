@@ -11,7 +11,7 @@ where:
 approach: Run fresh stock, same-image OFF and same-image ON on the frozen CPU96 role.
   Verify the exact cache, physical graph widths, ordered IDs, selected MTP work and
   positive ON route. Capture retirement before opening timing.
-acceptance: /usr/bin/python3 -I -B /mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/qsa-score-serving-integration-20261129-PROPOSED/accept_served.py
+acceptance: /usr/bin/python3 -I -B /mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/qsa-score-serving-integration-20261129-PROPOSED/accept_served-r2.py
   readiness
 non_goals:
 - No scored timing, production or committed-key interaction.

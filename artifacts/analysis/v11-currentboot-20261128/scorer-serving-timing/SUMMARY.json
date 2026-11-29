@@ -1,0 +1,1590 @@
+{
+  "schema": "epyc.qsa.scorer.sanitized-fixed-timing.v1",
+  "row": "c23-qsa-score-serving-timing-20261129-r2",
+  "native_start_end_utc": [
+    "2026-11-29T16:23:37Z",
+    "2026-11-29T17:45:34Z"
+  ],
+  "verified_handback_utc": "2026-11-29T17:45:40+00:00",
+  "control_gates": {
+    "fresh_process_aa_pass": false,
+    "stock_off_build_pass": false,
+    "exact_work_identity_pass": true
+  },
+  "scope": "Q38FN selected 43fc CPU96, one cached 2048-token suffix after 44032-token prime; trace off",
+  "raw_sha256": {
+    "result": "736cd28596ac2f38ad32b91323ea3311e7a117f18550e79621ba1d5428598b60",
+    "handback": "a1339230483d62d1796035c18e61be62d94ac09e85840e88d1bef1d9a52c749f",
+    "keeper_end": "b55325a75999bb5bb9aaff1e20057a227adc6150debf5da4e4957c7e3039af5b",
+    "readiness": "7052d37100413f6fd8a8a858704c08f6cac6c007200bc4286fd262f8e5ab31da",
+    "qualification": "3af5a7703be9b3149c6efbbea2947c2657dde6d5af96653ce973f09d0405bef0",
+    "comparison": "c0150e0e1f823a19237ec4ddc50a9cb3daaf8c3213745373757f5671f531fea6",
+    "keeper_admission_r2": "c768fa13fb1885f771bc12daefee5fa4b944889b97ef386cc30d01ae3d552641"
+  },
+  "result": {
+    "image_binding_sha256": "fec830ab50aa8c293ad73d0ccbf94b123427404c70a966f4d0f8ea5869040d38",
+    "boot_sha256": "c878c1fcd0969c114c1e8f150fb474ba8fbab27c23ae4fa343fb2fe5f4f7ca39",
+    "comparison_sha256": "c0150e0e1f823a19237ec4ddc50a9cb3daaf8c3213745373757f5671f531fea6",
+    "comparison_transport_sha256": "92a83c79d46b935ab4de42e4f6e3373d67698ec14c6e1de63445e8df63847a9b",
+    "verdict": "TIMING_UNRESOLVED_NO_FOLD",
+    "fresh_process_aa_ratios": [
+      1.0202963149987325,
+      1.04694101563449
+    ],
+    "stock_off_build_ratios": [
+      1.042881373200739,
+      1.03044877556297
+    ],
+    "aa_ceiling_ratio": 1.02,
+    "fixed_off_on_pairs": [
+      1.0948002616671917,
+      1.0162614030695445,
+      0.9402620120478983,
+      1.1113345350929125,
+      0.9958326001244061,
+      1.1256624933812769
+    ],
+    "median_fixed_work_throughput_ratio": 1.055530832368368,
+    "paired_percentile_95": [
+      0.9680473060861522,
+      1.1184985142370947
+    ],
+    "one_point_two_hypothesis": "inconclusive",
+    "formal_keep_or_promotion": false,
+    "completed_blocks": [
+      "S1",
+      "S2",
+      "AA1",
+      "B1",
+      "B2",
+      "B3",
+      "AA2",
+      "B4",
+      "B5",
+      "B6"
+    ],
+    "terminal": true
+  },
+  "blocks": [
+    {
+      "block": "S1",
+      "receipt_sha256": "cc71ec54d31c2051b0a59d276bf53285e183ac1a24db2f2245a3101d201c7b6f",
+      "visits": [
+        {
+          "arm": "stock",
+          "prefix": {
+            "token_digest": "f0d0e023f9b1a4da91c19ac15cf2ea71427f0e4a8cf70397527d67c360d80af7",
+            "first_token_digest": "f0d0e023f9b1a4da91c19ac15cf2ea71427f0e4a8cf70397527d67c360d80af7",
+            "tokens": 1,
+            "cache_n": 0,
+            "provided_n": 44032,
+            "prompt_n": 44032,
+            "stop": "limit",
+            "work": {
+              "draft_rounds": 0,
+              "draft_n": 0,
+              "draft_n_accepted": 0
+            },
+            "prompt_ms": 209598.649,
+            "client_ms": 209608.138903,
+            "first_token_ms": 209603.089946
+          },
+          "suffix": {
+            "token_digest": "8eefd2920366bc3e63649af9c0f30192857c178059490e64b5e5dcd3c1edba5c",
+            "first_token_digest": "8eefd2920366bc3e63649af9c0f30192857c178059490e64b5e5dcd3c1edba5c",
+            "tokens": 1,
+            "cache_n": 44032,
+            "provided_n": 46080,
+            "prompt_n": 2048,
+            "stop": "limit",
+            "work": {
+              "draft_rounds": 0,
+              "draft_n": 0,
+              "draft_n_accepted": 0
+            },
+            "prompt_ms": 12487.837,
+            "client_ms": 12498.481892,
+            "first_token_ms": 12493.01848
+          },
+          "activity": {
+            "native_prompt_views": [
+              [
+                2044,
+                46076
+              ],
+              [
+                4,
+                46080
+              ]
+            ],
+            "prefix_graphs_reused": 1,
+            "suffix_graphs_reused": 0,
+            "route": [],
+            "graph_builds_in_one_token_suffix": 2
+          },
+          "image": "29f14a7ca8bf829828c4df74ca165e7e01a658d5c2ecf40ae6afbce5009a1382",
+          "roster": {
+            "libllama.so": "1539a8cc11d781f9d738d0da344f18d74fd977c9f6be414f4cc2924efa5b8502",
+            "libllama-common.so": "958515c5dd0b2db07d30fbef0e5f8278202414573a1fce72aa1060bc667c313e",
+            "libllama-server-impl.so": "0cf6c844d5f4cccf2917e5cefa3cd33209680b36d232d35d99a3844b5a90615b",
+            "libggml.so": "0ef1f53e033e8493d5e572cd38c63d9c3e610fa4c29c4da4e5f700615a50c980",
+            "libggml-base.so": "34e1b16e2c47a385097e79a225f11abbab6c794b8ddc1053c65db4349a03b692",
+            "libggml-cpu.so": "7cafa501d43a31f318cf29e51d34549cbd1d002d15f8f705e0a25543cd5d9822",
+            "libmtmd.so": "f23ba21e424ec8af598ba08e8b49b0a15f65975ebf8030eb65b53e40266ba0cb"
+          },
+          "wire_sha256": {
+            "prime": "ce2e8e2039f0f32f9c893e616745fd011032f09abefeb9fa2159fed39b87000d",
+            "score": "a4ebc6aed7e1441d3fb22221b3da166d268cc37df6e653d81ba9abcac4392dcf",
+            "quality": "672aef99337b4b330d545b89066fdbb413afe7b7d14f1e43a9cb5cf5fc48a654"
+          },
+          "trace": false,
+          "server_log_sha256": "29e219d8d4ad6a561eba1a9b893ce4de0600bcf14443958d6aa466d1e557a85e",
+          "receipt_sha256": "03c608449f63db5c4174f7387a294795fbb68e532ab11c5a8031fd49c9091388",
+          "launch_sha256": "f26350641fb8c4e27887f15321e66bfa15200df995e43bed8c64526af2d7095b",
+          "retirement_sha256": "4798ede2c260942fc86f494a853c50c82241f9f585cb6ffc9e3654db38055862"
+        },
+        {
+          "arm": "off",
+          "prefix": {
+            "token_digest": "f0d0e023f9b1a4da91c19ac15cf2ea71427f0e4a8cf70397527d67c360d80af7",
+            "first_token_digest": "f0d0e023f9b1a4da91c19ac15cf2ea71427f0e4a8cf70397527d67c360d80af7",
+            "tokens": 1,
+            "cache_n": 0,
+            "provided_n": 44032,
+            "prompt_n": 44032,
+            "stop": "limit",
+            "work": {
+              "draft_rounds": 0,
+              "draft_n": 0,
+              "draft_n_accepted": 0
+            },
+            "prompt_ms": 214621.874,
+            "client_ms": 214631.53117,
+            "first_token_ms": 214626.310058
+          },
+          "suffix": {
+            "token_digest": "8eefd2920366bc3e63649af9c0f30192857c178059490e64b5e5dcd3c1edba5c",
+            "first_token_digest": "8eefd2920366bc3e63649af9c0f30192857c178059490e64b5e5dcd3c1edba5c",
+            "tokens": 1,
+            "cache_n": 44032,
+            "provided_n": 46080,
+            "prompt_n": 2048,
+            "stop": "limit",
+            "work": {
+              "draft_rounds": 0,
+              "draft_n": 0,
+              "draft_n_accepted": 0
+            },
+            "prompt_ms": 11974.36,
+            "client_ms": 11986.080432,
+            "first_token_ms": 11979.510423
+          },
+          "activity": {
+            "native_prompt_views": [
+              [
+                2044,
+                46076
+              ],
+              [
+                4,
+                46080
+              ]
+            ],
+            "prefix_graphs_reused": 1,
+            "suffix_graphs_reused": 0,
+            "route": [],
+            "graph_builds_in_one_token_suffix": 2
+          },
+          "image": "31d08a3953ab9d78ca5049b864a4cf89f90afeaf122b5e02bf1bf0f45fcc3a34",
+          "roster": {
+            "libggml-base.so": "a87e896ff569d20b538ed4521948273bdcb354cfea7c349dceb5461de462ff2d",
+            "libggml-cpu.so": "c2e5ef097d98ceba21d65ef6203a20886befbb659853bdce24923f8268b3c6dc",
+            "libggml.so": "0ef1f53e033e8493d5e572cd38c63d9c3e610fa4c29c4da4e5f700615a50c980",
+            "libllama-common.so": "01d7e750ed4b6fd8b32c7114729ba98a42d857b75548843c49d148f736a9240f",
+            "libllama-server-impl.so": "8f306f01a37767ed640883d5e5bfe79a5003d38e985e3dbaaac241c46c37744e",
+            "libllama.so": "b3be0a5e35ee60c2e3b598aa6c1c06e9edf494fd0d1f61448355862c868e51bd",
+            "libmtmd.so": "f23ba21e424ec8af598ba08e8b49b0a15f65975ebf8030eb65b53e40266ba0cb"
+          },
+          "wire_sha256": {
+            "prime": "ce2e8e2039f0f32f9c893e616745fd011032f09abefeb9fa2159fed39b87000d",
+            "score": "a4ebc6aed7e1441d3fb22221b3da166d268cc37df6e653d81ba9abcac4392dcf",
+            "quality": "672aef99337b4b330d545b89066fdbb413afe7b7d14f1e43a9cb5cf5fc48a654"
+          },
+          "trace": false,
+          "server_log_sha256": "54d6032dfd69f56b01045fbfcf37b9d35e11bb308ae4c347747610a96e6e5fe3",
+          "receipt_sha256": "2f23d44d1a24741c0207b94dca58e138b4ae2cab9f911b79b98b6b562fc51a85",
+          "launch_sha256": "71d28c3874cfdd9fd4fc7566ba21aa5b08fd1f487614d0840bbecdaf68c5e5f4",
+          "retirement_sha256": "4798ede2c260942fc86f494a853c50c82241f9f585cb6ffc9e3654db38055862"
+        }
+      ]
+    },
+    {
+      "block": "S2",
+      "receipt_sha256": "95fa796b7f6fde08da7dfb300c89e840b4c7fd2c1ac575c2cb01e757b675d02d",
+      "visits": [
+        {
+          "arm": "off",
+          "prefix": {
+            "token_digest": "f0d0e023f9b1a4da91c19ac15cf2ea71427f0e4a8cf70397527d67c360d80af7",
+            "first_token_digest": "f0d0e023f9b1a4da91c19ac15cf2ea71427f0e4a8cf70397527d67c360d80af7",
+            "tokens": 1,
+            "cache_n": 0,
+            "provided_n": 44032,
+            "prompt_n": 44032,
+            "stop": "limit",
+            "work": {
+              "draft_rounds": 0,
+              "draft_n": 0,
+              "draft_n_accepted": 0
+            },
+            "prompt_ms": 209325.186,
+            "client_ms": 209335.044317,
+            "first_token_ms": 209329.510275
+          },
+          "suffix": {
+            "token_digest": "8eefd2920366bc3e63649af9c0f30192857c178059490e64b5e5dcd3c1edba5c",
+            "first_token_digest": "8eefd2920366bc3e63649af9c0f30192857c178059490e64b5e5dcd3c1edba5c",
+            "tokens": 1,
+            "cache_n": 44032,
+            "provided_n": 46080,
+            "prompt_n": 2048,
+            "stop": "limit",
+            "work": {
+              "draft_rounds": 0,
+              "draft_n": 0,
+              "draft_n_accepted": 0
+            },
+            "prompt_ms": 12183.15,
+            "client_ms": 12194.533018,
+            "first_token_ms": 12188.137106
+          },
+          "activity": {
+            "native_prompt_views": [
+              [
+                2044,
+                46076
+              ],
+              [
+                4,
+                46080
+              ]
+            ],
+            "prefix_graphs_reused": 1,
+            "suffix_graphs_reused": 0,
+            "route": [],
+            "graph_builds_in_one_token_suffix": 2
+          },
+          "image": "31d08a3953ab9d78ca5049b864a4cf89f90afeaf122b5e02bf1bf0f45fcc3a34",
+          "roster": {
+            "libggml-base.so": "a87e896ff569d20b538ed4521948273bdcb354cfea7c349dceb5461de462ff2d",
+            "libggml-cpu.so": "c2e5ef097d98ceba21d65ef6203a20886befbb659853bdce24923f8268b3c6dc",
+            "libggml.so": "0ef1f53e033e8493d5e572cd38c63d9c3e610fa4c29c4da4e5f700615a50c980",
+            "libllama-common.so": "01d7e750ed4b6fd8b32c7114729ba98a42d857b75548843c49d148f736a9240f",
+            "libllama-server-impl.so": "8f306f01a37767ed640883d5e5bfe79a5003d38e985e3dbaaac241c46c37744e",
+            "libllama.so": "b3be0a5e35ee60c2e3b598aa6c1c06e9edf494fd0d1f61448355862c868e51bd",
+            "libmtmd.so": "f23ba21e424ec8af598ba08e8b49b0a15f65975ebf8030eb65b53e40266ba0cb"
+          },
+          "wire_sha256": {
+            "prime": "ce2e8e2039f0f32f9c893e616745fd011032f09abefeb9fa2159fed39b87000d",
+            "score": "a4ebc6aed7e1441d3fb22221b3da166d268cc37df6e653d81ba9abcac4392dcf",
+            "quality": "672aef99337b4b330d545b89066fdbb413afe7b7d14f1e43a9cb5cf5fc48a654"
+          },
+          "trace": false,
+          "server_log_sha256": "ba5642cb09d52acf7ec91bc460d06e65097dfee5bb731b5d7b57a73e7afb3fd2",
+          "receipt_sha256": "6b74bd13620aa8d6140bd5e62c9702b04f05b531a4cfd8b4af7ee469716573bf",
+          "launch_sha256": "def9773200e738c84eff3f8ef0896772212b7168ed50b60df58a37c796972767",
+          "retirement_sha256": "4798ede2c260942fc86f494a853c50c82241f9f585cb6ffc9e3654db38055862"
+        },
+        {
+          "arm": "stock",
+          "prefix": {
+            "token_digest": "f0d0e023f9b1a4da91c19ac15cf2ea71427f0e4a8cf70397527d67c360d80af7",
+            "first_token_digest": "f0d0e023f9b1a4da91c19ac15cf2ea71427f0e4a8cf70397527d67c360d80af7",
+            "tokens": 1,
+            "cache_n": 0,
+            "provided_n": 44032,
+            "prompt_n": 44032,
+            "stop": "limit",
+            "work": {
+              "draft_rounds": 0,
+              "draft_n": 0,
+              "draft_n_accepted": 0
+            },
+            "prompt_ms": 213477.06,
+            "client_ms": 213487.155088,
+            "first_token_ms": 213481.510358
+          },
+          "suffix": {
+            "token_digest": "8eefd2920366bc3e63649af9c0f30192857c178059490e64b5e5dcd3c1edba5c",
+            "first_token_digest": "8eefd2920366bc3e63649af9c0f30192857c178059490e64b5e5dcd3c1edba5c",
+            "tokens": 1,
+            "cache_n": 44032,
+            "provided_n": 46080,
+            "prompt_n": 2048,
+            "stop": "limit",
+            "work": {
+              "draft_rounds": 0,
+              "draft_n": 0,
+              "draft_n_accepted": 0
+            },
+            "prompt_ms": 12554.112,
+            "client_ms": 12565.080214,
+            "first_token_ms": 12559.272421
+          },
+          "activity": {
+            "native_prompt_views": [
+              [
+                2044,
+                46076
+              ],
+              [
+                4,
+                46080
+              ]
+            ],
+            "prefix_graphs_reused": 1,
+            "suffix_graphs_reused": 0,
+            "route": [],
+            "graph_builds_in_one_token_suffix": 2
+          },
+          "image": "29f14a7ca8bf829828c4df74ca165e7e01a658d5c2ecf40ae6afbce5009a1382",
+          "roster": {
+            "libllama.so": "1539a8cc11d781f9d738d0da344f18d74fd977c9f6be414f4cc2924efa5b8502",
+            "libllama-common.so": "958515c5dd0b2db07d30fbef0e5f8278202414573a1fce72aa1060bc667c313e",
+            "libllama-server-impl.so": "0cf6c844d5f4cccf2917e5cefa3cd33209680b36d232d35d99a3844b5a90615b",
+            "libggml.so": "0ef1f53e033e8493d5e572cd38c63d9c3e610fa4c29c4da4e5f700615a50c980",
+            "libggml-base.so": "34e1b16e2c47a385097e79a225f11abbab6c794b8ddc1053c65db4349a03b692",
+            "libggml-cpu.so": "7cafa501d43a31f318cf29e51d34549cbd1d002d15f8f705e0a25543cd5d9822",
+            "libmtmd.so": "f23ba21e424ec8af598ba08e8b49b0a15f65975ebf8030eb65b53e40266ba0cb"
+          },
+          "wire_sha256": {
+            "prime": "ce2e8e2039f0f32f9c893e616745fd011032f09abefeb9fa2159fed39b87000d",
+            "score": "a4ebc6aed7e1441d3fb22221b3da166d268cc37df6e653d81ba9abcac4392dcf",
+            "quality": "672aef99337b4b330d545b89066fdbb413afe7b7d14f1e43a9cb5cf5fc48a654"
+          },
+          "trace": false,
+          "server_log_sha256": "c1972a472cf11256ff467307be3f361458729fc08d4b0bcde007ff3bcac9376e",
+          "receipt_sha256": "b14fa73c2582662edb5b862c8e5f24b39d7f4c384a3bf1fa698fdef81ca37829",
+          "launch_sha256": "a17fd590d4a4e6797dc33039049306d0da11772c7d569257099084bdd2a0b405",
+          "retirement_sha256": "4798ede2c260942fc86f494a853c50c82241f9f585cb6ffc9e3654db38055862"
+        }
+      ]
+    },
+    {
+      "block": "AA1",
+      "receipt_sha256": "c44893c3edf21cfb68f6337d05aabd72077a8f27bdca093b2a2eab11db7ee556",
+      "visits": [
+        {
+          "arm": "off",
+          "prefix": {
+            "token_digest": "f0d0e023f9b1a4da91c19ac15cf2ea71427f0e4a8cf70397527d67c360d80af7",
+            "first_token_digest": "f0d0e023f9b1a4da91c19ac15cf2ea71427f0e4a8cf70397527d67c360d80af7",
+            "tokens": 1,
+            "cache_n": 0,
+            "provided_n": 44032,
+            "prompt_n": 44032,
+            "stop": "limit",
+            "work": {
+              "draft_rounds": 0,
+              "draft_n": 0,
+              "draft_n_accepted": 0
+            },
+            "prompt_ms": 213054.336,
+            "client_ms": 213062.877954,
+            "first_token_ms": 213058.74013
+          },
+          "suffix": {
+            "token_digest": "8eefd2920366bc3e63649af9c0f30192857c178059490e64b5e5dcd3c1edba5c",
+            "first_token_digest": "8eefd2920366bc3e63649af9c0f30192857c178059490e64b5e5dcd3c1edba5c",
+            "tokens": 1,
+            "cache_n": 44032,
+            "provided_n": 46080,
+            "prompt_n": 2048,
+            "stop": "limit",
+            "work": {
+              "draft_rounds": 0,
+              "draft_n": 0,
+              "draft_n_accepted": 0
+            },
+            "prompt_ms": 12826.297,
+            "client_ms": 12834.896504,
+            "first_token_ms": 12831.529329
+          },
+          "activity": {
+            "native_prompt_views": [
+              [
+                2044,
+                46076
+              ],
+              [
+                4,
+                46080
+              ]
+            ],
+            "prefix_graphs_reused": 1,
+            "suffix_graphs_reused": 0,
+            "route": [],
+            "graph_builds_in_one_token_suffix": 2
+          },
+          "image": "31d08a3953ab9d78ca5049b864a4cf89f90afeaf122b5e02bf1bf0f45fcc3a34",
+          "roster": {
+            "libggml-base.so": "a87e896ff569d20b538ed4521948273bdcb354cfea7c349dceb5461de462ff2d",
+            "libggml-cpu.so": "c2e5ef097d98ceba21d65ef6203a20886befbb659853bdce24923f8268b3c6dc",
+            "libggml.so": "0ef1f53e033e8493d5e572cd38c63d9c3e610fa4c29c4da4e5f700615a50c980",
+            "libllama-common.so": "01d7e750ed4b6fd8b32c7114729ba98a42d857b75548843c49d148f736a9240f",
+            "libllama-server-impl.so": "8f306f01a37767ed640883d5e5bfe79a5003d38e985e3dbaaac241c46c37744e",
+            "libllama.so": "b3be0a5e35ee60c2e3b598aa6c1c06e9edf494fd0d1f61448355862c868e51bd",
+            "libmtmd.so": "f23ba21e424ec8af598ba08e8b49b0a15f65975ebf8030eb65b53e40266ba0cb"
+          },
+          "wire_sha256": {
+            "prime": "ce2e8e2039f0f32f9c893e616745fd011032f09abefeb9fa2159fed39b87000d",
+            "score": "a4ebc6aed7e1441d3fb22221b3da166d268cc37df6e653d81ba9abcac4392dcf",
+            "quality": "672aef99337b4b330d545b89066fdbb413afe7b7d14f1e43a9cb5cf5fc48a654"
+          },
+          "trace": false,
+          "server_log_sha256": "06ffab9a39953bec8ac04389086b0948bde3aba11952a9536c3287084a827fc8",
+          "receipt_sha256": "e68a76ff45a2d78cbed7aac9a50227c3ae62bef3bf50cb2c8d75ae35bd93a3c6",
+          "launch_sha256": "cbf68f533589fcc7a51e521a40a78027139eedee1715d709b210b6864bfba7a9",
+          "retirement_sha256": "4798ede2c260942fc86f494a853c50c82241f9f585cb6ffc9e3654db38055862"
+        },
+        {
+          "arm": "off",
+          "prefix": {
+            "token_digest": "f0d0e023f9b1a4da91c19ac15cf2ea71427f0e4a8cf70397527d67c360d80af7",
+            "first_token_digest": "f0d0e023f9b1a4da91c19ac15cf2ea71427f0e4a8cf70397527d67c360d80af7",
+            "tokens": 1,
+            "cache_n": 0,
+            "provided_n": 44032,
+            "prompt_n": 44032,
+            "stop": "limit",
+            "work": {
+              "draft_rounds": 0,
+              "draft_n": 0,
+              "draft_n_accepted": 0
+            },
+            "prompt_ms": 207804.096,
+            "client_ms": 207811.343406,
+            "first_token_ms": 207808.256624
+          },
+          "suffix": {
+            "token_digest": "8eefd2920366bc3e63649af9c0f30192857c178059490e64b5e5dcd3c1edba5c",
+            "first_token_digest": "8eefd2920366bc3e63649af9c0f30192857c178059490e64b5e5dcd3c1edba5c",
+            "tokens": 1,
+            "cache_n": 44032,
+            "provided_n": 46080,
+            "prompt_n": 2048,
+            "stop": "limit",
+            "work": {
+              "draft_rounds": 0,
+              "draft_n": 0,
+              "draft_n_accepted": 0
+            },
+            "prompt_ms": 12571.149,
+            "client_ms": 12578.94922,
+            "first_token_ms": 12575.655946
+          },
+          "activity": {
+            "native_prompt_views": [
+              [
+                2044,
+                46076
+              ],
+              [
+                4,
+                46080
+              ]
+            ],
+            "prefix_graphs_reused": 1,
+            "suffix_graphs_reused": 0,
+            "route": [],
+            "graph_builds_in_one_token_suffix": 2
+          },
+          "image": "31d08a3953ab9d78ca5049b864a4cf89f90afeaf122b5e02bf1bf0f45fcc3a34",
+          "roster": {
+            "libggml-base.so": "a87e896ff569d20b538ed4521948273bdcb354cfea7c349dceb5461de462ff2d",
+            "libggml-cpu.so": "c2e5ef097d98ceba21d65ef6203a20886befbb659853bdce24923f8268b3c6dc",
+            "libggml.so": "0ef1f53e033e8493d5e572cd38c63d9c3e610fa4c29c4da4e5f700615a50c980",
+            "libllama-common.so": "01d7e750ed4b6fd8b32c7114729ba98a42d857b75548843c49d148f736a9240f",
+            "libllama-server-impl.so": "8f306f01a37767ed640883d5e5bfe79a5003d38e985e3dbaaac241c46c37744e",
+            "libllama.so": "b3be0a5e35ee60c2e3b598aa6c1c06e9edf494fd0d1f61448355862c868e51bd",
+            "libmtmd.so": "f23ba21e424ec8af598ba08e8b49b0a15f65975ebf8030eb65b53e40266ba0cb"
+          },
+          "wire_sha256": {
+            "prime": "ce2e8e2039f0f32f9c893e616745fd011032f09abefeb9fa2159fed39b87000d",
+            "score": "a4ebc6aed7e1441d3fb22221b3da166d268cc37df6e653d81ba9abcac4392dcf",
+            "quality": "672aef99337b4b330d545b89066fdbb413afe7b7d14f1e43a9cb5cf5fc48a654"
+          },
+          "trace": false,
+          "server_log_sha256": "efa671b8f7ca6924c1f517f64ba965546db1c59458ae9e8ab21a45f5f2b98152",
+          "receipt_sha256": "58e2e15a6bd7e6f7c8927cf5999318cd4372f6aa6e8d52ca947e2b7db2d7b8f1",
+          "launch_sha256": "2ed2cfb16c7e8bbfbc886a099736864d058b9de8f69bf5e25c356752b47ab8b2",
+          "retirement_sha256": "4798ede2c260942fc86f494a853c50c82241f9f585cb6ffc9e3654db38055862"
+        }
+      ]
+    },
+    {
+      "block": "B1",
+      "receipt_sha256": "1ad1a3ab166a117f396a2e96ffbc931d6b581cd2e1bf70800a16843dee8da336",
+      "visits": [
+        {
+          "arm": "off",
+          "prefix": {
+            "token_digest": "f0d0e023f9b1a4da91c19ac15cf2ea71427f0e4a8cf70397527d67c360d80af7",
+            "first_token_digest": "f0d0e023f9b1a4da91c19ac15cf2ea71427f0e4a8cf70397527d67c360d80af7",
+            "tokens": 1,
+            "cache_n": 0,
+            "provided_n": 44032,
+            "prompt_n": 44032,
+            "stop": "limit",
+            "work": {
+              "draft_rounds": 0,
+              "draft_n": 0,
+              "draft_n_accepted": 0
+            },
+            "prompt_ms": 214084.605,
+            "client_ms": 214092.039848,
+            "first_token_ms": 214088.852866
+          },
+          "suffix": {
+            "token_digest": "8eefd2920366bc3e63649af9c0f30192857c178059490e64b5e5dcd3c1edba5c",
+            "first_token_digest": "8eefd2920366bc3e63649af9c0f30192857c178059490e64b5e5dcd3c1edba5c",
+            "tokens": 1,
+            "cache_n": 44032,
+            "provided_n": 46080,
+            "prompt_n": 2048,
+            "stop": "limit",
+            "work": {
+              "draft_rounds": 0,
+              "draft_n": 0,
+              "draft_n_accepted": 0
+            },
+            "prompt_ms": 12203.721,
+            "client_ms": 12213.879347,
+            "first_token_ms": 12208.984927
+          },
+          "activity": {
+            "native_prompt_views": [
+              [
+                2044,
+                46076
+              ],
+              [
+                4,
+                46080
+              ]
+            ],
+            "prefix_graphs_reused": 1,
+            "suffix_graphs_reused": 0,
+            "route": [],
+            "graph_builds_in_one_token_suffix": 2
+          },
+          "image": "31d08a3953ab9d78ca5049b864a4cf89f90afeaf122b5e02bf1bf0f45fcc3a34",
+          "roster": {
+            "libggml-base.so": "a87e896ff569d20b538ed4521948273bdcb354cfea7c349dceb5461de462ff2d",
+            "libggml-cpu.so": "c2e5ef097d98ceba21d65ef6203a20886befbb659853bdce24923f8268b3c6dc",
+            "libggml.so": "0ef1f53e033e8493d5e572cd38c63d9c3e610fa4c29c4da4e5f700615a50c980",
+            "libllama-common.so": "01d7e750ed4b6fd8b32c7114729ba98a42d857b75548843c49d148f736a9240f",
+            "libllama-server-impl.so": "8f306f01a37767ed640883d5e5bfe79a5003d38e985e3dbaaac241c46c37744e",
+            "libllama.so": "b3be0a5e35ee60c2e3b598aa6c1c06e9edf494fd0d1f61448355862c868e51bd",
+            "libmtmd.so": "f23ba21e424ec8af598ba08e8b49b0a15f65975ebf8030eb65b53e40266ba0cb"
+          },
+          "wire_sha256": {
+            "prime": "ce2e8e2039f0f32f9c893e616745fd011032f09abefeb9fa2159fed39b87000d",
+            "score": "a4ebc6aed7e1441d3fb22221b3da166d268cc37df6e653d81ba9abcac4392dcf",
+            "quality": "672aef99337b4b330d545b89066fdbb413afe7b7d14f1e43a9cb5cf5fc48a654"
+          },
+          "trace": false,
+          "server_log_sha256": "a2fd906af4a6b586d4e1b954369c3f21d3ccc2a94d2c0af2adadfeab0cf8061e",
+          "receipt_sha256": "2ea269816a18122834bc5b296a9f34c4fe6cf78055da14f82d6da9310a39e6e7",
+          "launch_sha256": "074392cc190ad8e4bd49d980830665c0a00b1777f0c20e98807151e8ace7ebdd",
+          "retirement_sha256": "4798ede2c260942fc86f494a853c50c82241f9f585cb6ffc9e3654db38055862"
+        },
+        {
+          "arm": "on",
+          "prefix": {
+            "token_digest": "f0d0e023f9b1a4da91c19ac15cf2ea71427f0e4a8cf70397527d67c360d80af7",
+            "first_token_digest": "f0d0e023f9b1a4da91c19ac15cf2ea71427f0e4a8cf70397527d67c360d80af7",
+            "tokens": 1,
+            "cache_n": 0,
+            "provided_n": 44032,
+            "prompt_n": 44032,
+            "stop": "limit",
+            "work": {
+              "draft_rounds": 0,
+              "draft_n": 0,
+              "draft_n_accepted": 0
+            },
+            "prompt_ms": 196256.431,
+            "client_ms": 196263.874348,
+            "first_token_ms": 196260.759827
+          },
+          "suffix": {
+            "token_digest": "8eefd2920366bc3e63649af9c0f30192857c178059490e64b5e5dcd3c1edba5c",
+            "first_token_digest": "8eefd2920366bc3e63649af9c0f30192857c178059490e64b5e5dcd3c1edba5c",
+            "tokens": 1,
+            "cache_n": 44032,
+            "provided_n": 46080,
+            "prompt_n": 2048,
+            "stop": "limit",
+            "work": {
+              "draft_rounds": 0,
+              "draft_n": 0,
+              "draft_n_accepted": 0
+            },
+            "prompt_ms": 11146.984,
+            "client_ms": 11155.344171,
+            "first_token_ms": 11152.094728
+          },
+          "activity": {
+            "native_prompt_views": [
+              [
+                2044,
+                46076
+              ],
+              [
+                4,
+                46080
+              ]
+            ],
+            "prefix_graphs_reused": 1,
+            "suffix_graphs_reused": 0,
+            "route": [],
+            "graph_builds_in_one_token_suffix": 2
+          },
+          "image": "31d08a3953ab9d78ca5049b864a4cf89f90afeaf122b5e02bf1bf0f45fcc3a34",
+          "roster": {
+            "libggml-base.so": "a87e896ff569d20b538ed4521948273bdcb354cfea7c349dceb5461de462ff2d",
+            "libggml-cpu.so": "c2e5ef097d98ceba21d65ef6203a20886befbb659853bdce24923f8268b3c6dc",
+            "libggml.so": "0ef1f53e033e8493d5e572cd38c63d9c3e610fa4c29c4da4e5f700615a50c980",
+            "libllama-common.so": "01d7e750ed4b6fd8b32c7114729ba98a42d857b75548843c49d148f736a9240f",
+            "libllama-server-impl.so": "8f306f01a37767ed640883d5e5bfe79a5003d38e985e3dbaaac241c46c37744e",
+            "libllama.so": "b3be0a5e35ee60c2e3b598aa6c1c06e9edf494fd0d1f61448355862c868e51bd",
+            "libmtmd.so": "f23ba21e424ec8af598ba08e8b49b0a15f65975ebf8030eb65b53e40266ba0cb"
+          },
+          "wire_sha256": {
+            "prime": "ce2e8e2039f0f32f9c893e616745fd011032f09abefeb9fa2159fed39b87000d",
+            "score": "a4ebc6aed7e1441d3fb22221b3da166d268cc37df6e653d81ba9abcac4392dcf",
+            "quality": "672aef99337b4b330d545b89066fdbb413afe7b7d14f1e43a9cb5cf5fc48a654"
+          },
+          "trace": false,
+          "server_log_sha256": "39a97746a30f9a380da2f72ce8f7cca23e0f8744b2f1507bf11bb80e14c1da80",
+          "receipt_sha256": "d3a52e81a3465feee49ac21bd2b7e8423869a189c885267283d46beb78b7690d",
+          "launch_sha256": "67a6e367efcdaa25da462c2c862c5228aa5ddcd3f59d8a74a640192d321d3722",
+          "retirement_sha256": "4798ede2c260942fc86f494a853c50c82241f9f585cb6ffc9e3654db38055862"
+        }
+      ]
+    },
+    {
+      "block": "B2",
+      "receipt_sha256": "486b094cb67a9ceddaceaa810a67795462823f6538424baeed25d29613f31db0",
+      "visits": [
+        {
+          "arm": "on",
+          "prefix": {
+            "token_digest": "f0d0e023f9b1a4da91c19ac15cf2ea71427f0e4a8cf70397527d67c360d80af7",
+            "first_token_digest": "f0d0e023f9b1a4da91c19ac15cf2ea71427f0e4a8cf70397527d67c360d80af7",
+            "tokens": 1,
+            "cache_n": 0,
+            "provided_n": 44032,
+            "prompt_n": 44032,
+            "stop": "limit",
+            "work": {
+              "draft_rounds": 0,
+              "draft_n": 0,
+              "draft_n_accepted": 0
+            },
+            "prompt_ms": 203434.379,
+            "client_ms": 203441.880533,
+            "first_token_ms": 203438.766924
+          },
+          "suffix": {
+            "token_digest": "8eefd2920366bc3e63649af9c0f30192857c178059490e64b5e5dcd3c1edba5c",
+            "first_token_digest": "8eefd2920366bc3e63649af9c0f30192857c178059490e64b5e5dcd3c1edba5c",
+            "tokens": 1,
+            "cache_n": 44032,
+            "provided_n": 46080,
+            "prompt_n": 2048,
+            "stop": "limit",
+            "work": {
+              "draft_rounds": 0,
+              "draft_n": 0,
+              "draft_n_accepted": 0
+            },
+            "prompt_ms": 11771.063,
+            "client_ms": 11779.539778,
+            "first_token_ms": 11776.062273
+          },
+          "activity": {
+            "native_prompt_views": [
+              [
+                2044,
+                46076
+              ],
+              [
+                4,
+                46080
+              ]
+            ],
+            "prefix_graphs_reused": 1,
+            "suffix_graphs_reused": 0,
+            "route": [],
+            "graph_builds_in_one_token_suffix": 2
+          },
+          "image": "31d08a3953ab9d78ca5049b864a4cf89f90afeaf122b5e02bf1bf0f45fcc3a34",
+          "roster": {
+            "libggml-base.so": "a87e896ff569d20b538ed4521948273bdcb354cfea7c349dceb5461de462ff2d",
+            "libggml-cpu.so": "c2e5ef097d98ceba21d65ef6203a20886befbb659853bdce24923f8268b3c6dc",
+            "libggml.so": "0ef1f53e033e8493d5e572cd38c63d9c3e610fa4c29c4da4e5f700615a50c980",
+            "libllama-common.so": "01d7e750ed4b6fd8b32c7114729ba98a42d857b75548843c49d148f736a9240f",
+            "libllama-server-impl.so": "8f306f01a37767ed640883d5e5bfe79a5003d38e985e3dbaaac241c46c37744e",
+            "libllama.so": "b3be0a5e35ee60c2e3b598aa6c1c06e9edf494fd0d1f61448355862c868e51bd",
+            "libmtmd.so": "f23ba21e424ec8af598ba08e8b49b0a15f65975ebf8030eb65b53e40266ba0cb"
+          },
+          "wire_sha256": {
+            "prime": "ce2e8e2039f0f32f9c893e616745fd011032f09abefeb9fa2159fed39b87000d",
+            "score": "a4ebc6aed7e1441d3fb22221b3da166d268cc37df6e653d81ba9abcac4392dcf",
+            "quality": "672aef99337b4b330d545b89066fdbb413afe7b7d14f1e43a9cb5cf5fc48a654"
+          },
+          "trace": false,
+          "server_log_sha256": "91f6a5740a7d25feb43c2fa291e5705e7e5d4810a3e8760248d9c28d086803db",
+          "receipt_sha256": "5b5ae2ef8471df1693a7b825f92a1baf3245727acfdbcd08df5201ff44cf1fa5",
+          "launch_sha256": "4e799876a66ef2b493d1678648c3f3eb371ec87ac454b58fb9140b1948dcd7e9",
+          "retirement_sha256": "4798ede2c260942fc86f494a853c50c82241f9f585cb6ffc9e3654db38055862"
+        },
+        {
+          "arm": "off",
+          "prefix": {
+            "token_digest": "f0d0e023f9b1a4da91c19ac15cf2ea71427f0e4a8cf70397527d67c360d80af7",
+            "first_token_digest": "f0d0e023f9b1a4da91c19ac15cf2ea71427f0e4a8cf70397527d67c360d80af7",
+            "tokens": 1,
+            "cache_n": 0,
+            "provided_n": 44032,
+            "prompt_n": 44032,
+            "stop": "limit",
+            "work": {
+              "draft_rounds": 0,
+              "draft_n": 0,
+              "draft_n_accepted": 0
+            },
+            "prompt_ms": 206303.307,
+            "client_ms": 206310.962469,
+            "first_token_ms": 206307.656173
+          },
+          "suffix": {
+            "token_digest": "8eefd2920366bc3e63649af9c0f30192857c178059490e64b5e5dcd3c1edba5c",
+            "first_token_digest": "8eefd2920366bc3e63649af9c0f30192857c178059490e64b5e5dcd3c1edba5c",
+            "tokens": 1,
+            "cache_n": 44032,
+            "provided_n": 46080,
+            "prompt_n": 2048,
+            "stop": "limit",
+            "work": {
+              "draft_rounds": 0,
+              "draft_n": 0,
+              "draft_n_accepted": 0
+            },
+            "prompt_ms": 11962.477,
+            "client_ms": 11970.837998,
+            "first_token_ms": 11967.494911
+          },
+          "activity": {
+            "native_prompt_views": [
+              [
+                2044,
+                46076
+              ],
+              [
+                4,
+                46080
+              ]
+            ],
+            "prefix_graphs_reused": 1,
+            "suffix_graphs_reused": 0,
+            "route": [],
+            "graph_builds_in_one_token_suffix": 2
+          },
+          "image": "31d08a3953ab9d78ca5049b864a4cf89f90afeaf122b5e02bf1bf0f45fcc3a34",
+          "roster": {
+            "libggml-base.so": "a87e896ff569d20b538ed4521948273bdcb354cfea7c349dceb5461de462ff2d",
+            "libggml-cpu.so": "c2e5ef097d98ceba21d65ef6203a20886befbb659853bdce24923f8268b3c6dc",
+            "libggml.so": "0ef1f53e033e8493d5e572cd38c63d9c3e610fa4c29c4da4e5f700615a50c980",
+            "libllama-common.so": "01d7e750ed4b6fd8b32c7114729ba98a42d857b75548843c49d148f736a9240f",
+            "libllama-server-impl.so": "8f306f01a37767ed640883d5e5bfe79a5003d38e985e3dbaaac241c46c37744e",
+            "libllama.so": "b3be0a5e35ee60c2e3b598aa6c1c06e9edf494fd0d1f61448355862c868e51bd",
+            "libmtmd.so": "f23ba21e424ec8af598ba08e8b49b0a15f65975ebf8030eb65b53e40266ba0cb"
+          },
+          "wire_sha256": {
+            "prime": "ce2e8e2039f0f32f9c893e616745fd011032f09abefeb9fa2159fed39b87000d",
+            "score": "a4ebc6aed7e1441d3fb22221b3da166d268cc37df6e653d81ba9abcac4392dcf",
+            "quality": "672aef99337b4b330d545b89066fdbb413afe7b7d14f1e43a9cb5cf5fc48a654"
+          },
+          "trace": false,
+          "server_log_sha256": "2c6fab27c4ebd5fbdf093ec43c72e3e26d5284c70818f3a30eddf3a07a7c7e18",
+          "receipt_sha256": "b8dd0f4f4533b0c7ee24c6f5764aadc8cc964ad9648c5dd64dc397e0b46e64f1",
+          "launch_sha256": "2d9f3ce1a6c691b3cd3568e2c448860c71069eaf6f531fcff7e8bbe9a147a974",
+          "retirement_sha256": "4798ede2c260942fc86f494a853c50c82241f9f585cb6ffc9e3654db38055862"
+        }
+      ]
+    },
+    {
+      "block": "B3",
+      "receipt_sha256": "77a4335f28314d394947e05216482338af6f4db7f3469d1b6d80bddf200d4792",
+      "visits": [
+        {
+          "arm": "on",
+          "prefix": {
+            "token_digest": "f0d0e023f9b1a4da91c19ac15cf2ea71427f0e4a8cf70397527d67c360d80af7",
+            "first_token_digest": "f0d0e023f9b1a4da91c19ac15cf2ea71427f0e4a8cf70397527d67c360d80af7",
+            "tokens": 1,
+            "cache_n": 0,
+            "provided_n": 44032,
+            "prompt_n": 44032,
+            "stop": "limit",
+            "work": {
+              "draft_rounds": 0,
+              "draft_n": 0,
+              "draft_n_accepted": 0
+            },
+            "prompt_ms": 192918.89,
+            "client_ms": 193123.794606,
+            "first_token_ms": 193117.97099
+          },
+          "suffix": {
+            "token_digest": "8eefd2920366bc3e63649af9c0f30192857c178059490e64b5e5dcd3c1edba5c",
+            "first_token_digest": "8eefd2920366bc3e63649af9c0f30192857c178059490e64b5e5dcd3c1edba5c",
+            "tokens": 1,
+            "cache_n": 44032,
+            "provided_n": 46080,
+            "prompt_n": 2048,
+            "stop": "limit",
+            "work": {
+              "draft_rounds": 0,
+              "draft_n": 0,
+              "draft_n_accepted": 0
+            },
+            "prompt_ms": 13702.805,
+            "client_ms": 13710.659301,
+            "first_token_ms": 13707.731973
+          },
+          "activity": {
+            "native_prompt_views": [
+              [
+                2044,
+                46076
+              ],
+              [
+                4,
+                46080
+              ]
+            ],
+            "prefix_graphs_reused": 1,
+            "suffix_graphs_reused": 0,
+            "route": [],
+            "graph_builds_in_one_token_suffix": 2
+          },
+          "image": "31d08a3953ab9d78ca5049b864a4cf89f90afeaf122b5e02bf1bf0f45fcc3a34",
+          "roster": {
+            "libggml-base.so": "a87e896ff569d20b538ed4521948273bdcb354cfea7c349dceb5461de462ff2d",
+            "libggml-cpu.so": "c2e5ef097d98ceba21d65ef6203a20886befbb659853bdce24923f8268b3c6dc",
+            "libggml.so": "0ef1f53e033e8493d5e572cd38c63d9c3e610fa4c29c4da4e5f700615a50c980",
+            "libllama-common.so": "01d7e750ed4b6fd8b32c7114729ba98a42d857b75548843c49d148f736a9240f",
+            "libllama-server-impl.so": "8f306f01a37767ed640883d5e5bfe79a5003d38e985e3dbaaac241c46c37744e",
+            "libllama.so": "b3be0a5e35ee60c2e3b598aa6c1c06e9edf494fd0d1f61448355862c868e51bd",
+            "libmtmd.so": "f23ba21e424ec8af598ba08e8b49b0a15f65975ebf8030eb65b53e40266ba0cb"
+          },
+          "wire_sha256": {
+            "prime": "ce2e8e2039f0f32f9c893e616745fd011032f09abefeb9fa2159fed39b87000d",
+            "score": "a4ebc6aed7e1441d3fb22221b3da166d268cc37df6e653d81ba9abcac4392dcf",
+            "quality": "672aef99337b4b330d545b89066fdbb413afe7b7d14f1e43a9cb5cf5fc48a654"
+          },
+          "trace": false,
+          "server_log_sha256": "4a5e8f6909b7a5d754d86942d41e92314265d0be58305fa3d978de66788bb86b",
+          "receipt_sha256": "352866a5a6e5a496899b26f4ac853ce1f44aacfa796b49da157a64e764c41b54",
+          "launch_sha256": "a9677f32e3f52f69ad4ce8d414d90c8abe083321a11a6a95386679ebf3298f3a",
+          "retirement_sha256": "4798ede2c260942fc86f494a853c50c82241f9f585cb6ffc9e3654db38055862"
+        },
+        {
+          "arm": "off",
+          "prefix": {
+            "token_digest": "f0d0e023f9b1a4da91c19ac15cf2ea71427f0e4a8cf70397527d67c360d80af7",
+            "first_token_digest": "f0d0e023f9b1a4da91c19ac15cf2ea71427f0e4a8cf70397527d67c360d80af7",
+            "tokens": 1,
+            "cache_n": 0,
+            "provided_n": 44032,
+            "prompt_n": 44032,
+            "stop": "limit",
+            "work": {
+              "draft_rounds": 0,
+              "draft_n": 0,
+              "draft_n_accepted": 0
+            },
+            "prompt_ms": 218788.508,
+            "client_ms": 218797.466353,
+            "first_token_ms": 218792.817936
+          },
+          "suffix": {
+            "token_digest": "8eefd2920366bc3e63649af9c0f30192857c178059490e64b5e5dcd3c1edba5c",
+            "first_token_digest": "8eefd2920366bc3e63649af9c0f30192857c178059490e64b5e5dcd3c1edba5c",
+            "tokens": 1,
+            "cache_n": 44032,
+            "provided_n": 46080,
+            "prompt_n": 2048,
+            "stop": "limit",
+            "work": {
+              "draft_rounds": 0,
+              "draft_n": 0,
+              "draft_n_accepted": 0
+            },
+            "prompt_ms": 12884.227,
+            "client_ms": 12895.181448,
+            "first_token_ms": 12889.278685
+          },
+          "activity": {
+            "native_prompt_views": [
+              [
+                2044,
+                46076
+              ],
+              [
+                4,
+                46080
+              ]
+            ],
+            "prefix_graphs_reused": 1,
+            "suffix_graphs_reused": 0,
+            "route": [],
+            "graph_builds_in_one_token_suffix": 2
+          },
+          "image": "31d08a3953ab9d78ca5049b864a4cf89f90afeaf122b5e02bf1bf0f45fcc3a34",
+          "roster": {
+            "libggml-base.so": "a87e896ff569d20b538ed4521948273bdcb354cfea7c349dceb5461de462ff2d",
+            "libggml-cpu.so": "c2e5ef097d98ceba21d65ef6203a20886befbb659853bdce24923f8268b3c6dc",
+            "libggml.so": "0ef1f53e033e8493d5e572cd38c63d9c3e610fa4c29c4da4e5f700615a50c980",
+            "libllama-common.so": "01d7e750ed4b6fd8b32c7114729ba98a42d857b75548843c49d148f736a9240f",
+            "libllama-server-impl.so": "8f306f01a37767ed640883d5e5bfe79a5003d38e985e3dbaaac241c46c37744e",
+            "libllama.so": "b3be0a5e35ee60c2e3b598aa6c1c06e9edf494fd0d1f61448355862c868e51bd",
+            "libmtmd.so": "f23ba21e424ec8af598ba08e8b49b0a15f65975ebf8030eb65b53e40266ba0cb"
+          },
+          "wire_sha256": {
+            "prime": "ce2e8e2039f0f32f9c893e616745fd011032f09abefeb9fa2159fed39b87000d",
+            "score": "a4ebc6aed7e1441d3fb22221b3da166d268cc37df6e653d81ba9abcac4392dcf",
+            "quality": "672aef99337b4b330d545b89066fdbb413afe7b7d14f1e43a9cb5cf5fc48a654"
+          },
+          "trace": false,
+          "server_log_sha256": "82dafa34337ff989d43221c6006ed63d3c238b0f1b3266baa2a5b9317957a7a7",
+          "receipt_sha256": "51bcec385886068a30cb5e107fd8ab36563ddef27bf090bc141cb51ac1050656",
+          "launch_sha256": "f5efb7ba2d685d5fbd7571d5741fe677fc3e065952a1a3fd023c261edac9a601",
+          "retirement_sha256": "4798ede2c260942fc86f494a853c50c82241f9f585cb6ffc9e3654db38055862"
+        }
+      ]
+    },
+    {
+      "block": "AA2",
+      "receipt_sha256": "51008bf41a2d47a577df975c2092fafde7b82f3fe62d63933ac1261e82b61b00",
+      "visits": [
+        {
+          "arm": "off",
+          "prefix": {
+            "token_digest": "f0d0e023f9b1a4da91c19ac15cf2ea71427f0e4a8cf70397527d67c360d80af7",
+            "first_token_digest": "f0d0e023f9b1a4da91c19ac15cf2ea71427f0e4a8cf70397527d67c360d80af7",
+            "tokens": 1,
+            "cache_n": 0,
+            "provided_n": 44032,
+            "prompt_n": 44032,
+            "stop": "limit",
+            "work": {
+              "draft_rounds": 0,
+              "draft_n": 0,
+              "draft_n_accepted": 0
+            },
+            "prompt_ms": 209483.186,
+            "client_ms": 209490.738817,
+            "first_token_ms": 209487.502288
+          },
+          "suffix": {
+            "token_digest": "8eefd2920366bc3e63649af9c0f30192857c178059490e64b5e5dcd3c1edba5c",
+            "first_token_digest": "8eefd2920366bc3e63649af9c0f30192857c178059490e64b5e5dcd3c1edba5c",
+            "tokens": 1,
+            "cache_n": 44032,
+            "provided_n": 46080,
+            "prompt_n": 2048,
+            "stop": "limit",
+            "work": {
+              "draft_rounds": 0,
+              "draft_n": 0,
+              "draft_n_accepted": 0
+            },
+            "prompt_ms": 12798.945,
+            "client_ms": 12810.60385,
+            "first_token_ms": 12803.929991
+          },
+          "activity": {
+            "native_prompt_views": [
+              [
+                2044,
+                46076
+              ],
+              [
+                4,
+                46080
+              ]
+            ],
+            "prefix_graphs_reused": 1,
+            "suffix_graphs_reused": 0,
+            "route": [],
+            "graph_builds_in_one_token_suffix": 2
+          },
+          "image": "31d08a3953ab9d78ca5049b864a4cf89f90afeaf122b5e02bf1bf0f45fcc3a34",
+          "roster": {
+            "libggml-base.so": "a87e896ff569d20b538ed4521948273bdcb354cfea7c349dceb5461de462ff2d",
+            "libggml-cpu.so": "c2e5ef097d98ceba21d65ef6203a20886befbb659853bdce24923f8268b3c6dc",
+            "libggml.so": "0ef1f53e033e8493d5e572cd38c63d9c3e610fa4c29c4da4e5f700615a50c980",
+            "libllama-common.so": "01d7e750ed4b6fd8b32c7114729ba98a42d857b75548843c49d148f736a9240f",
+            "libllama-server-impl.so": "8f306f01a37767ed640883d5e5bfe79a5003d38e985e3dbaaac241c46c37744e",
+            "libllama.so": "b3be0a5e35ee60c2e3b598aa6c1c06e9edf494fd0d1f61448355862c868e51bd",
+            "libmtmd.so": "f23ba21e424ec8af598ba08e8b49b0a15f65975ebf8030eb65b53e40266ba0cb"
+          },
+          "wire_sha256": {
+            "prime": "ce2e8e2039f0f32f9c893e616745fd011032f09abefeb9fa2159fed39b87000d",
+            "score": "a4ebc6aed7e1441d3fb22221b3da166d268cc37df6e653d81ba9abcac4392dcf",
+            "quality": "672aef99337b4b330d545b89066fdbb413afe7b7d14f1e43a9cb5cf5fc48a654"
+          },
+          "trace": false,
+          "server_log_sha256": "f961b668a0d4f754ef8a9a09f6f5e45da96ddd149f470779a7425fdca574cf9f",
+          "receipt_sha256": "80e02f9f2112d48255242718724309a359f3c6f7774cae7d532cd4c3957a9bb4",
+          "launch_sha256": "bf216cd664ab4c8d3d9b111449f3573aee438f46f9b07c033252e96a24c96e67",
+          "retirement_sha256": "4798ede2c260942fc86f494a853c50c82241f9f585cb6ffc9e3654db38055862"
+        },
+        {
+          "arm": "off",
+          "prefix": {
+            "token_digest": "f0d0e023f9b1a4da91c19ac15cf2ea71427f0e4a8cf70397527d67c360d80af7",
+            "first_token_digest": "f0d0e023f9b1a4da91c19ac15cf2ea71427f0e4a8cf70397527d67c360d80af7",
+            "tokens": 1,
+            "cache_n": 0,
+            "provided_n": 44032,
+            "prompt_n": 44032,
+            "stop": "limit",
+            "work": {
+              "draft_rounds": 0,
+              "draft_n": 0,
+              "draft_n_accepted": 0
+            },
+            "prompt_ms": 201416.841,
+            "client_ms": 201424.584167,
+            "first_token_ms": 201421.295119
+          },
+          "suffix": {
+            "token_digest": "8eefd2920366bc3e63649af9c0f30192857c178059490e64b5e5dcd3c1edba5c",
+            "first_token_digest": "8eefd2920366bc3e63649af9c0f30192857c178059490e64b5e5dcd3c1edba5c",
+            "tokens": 1,
+            "cache_n": 44032,
+            "provided_n": 46080,
+            "prompt_n": 2048,
+            "stop": "limit",
+            "work": {
+              "draft_rounds": 0,
+              "draft_n": 0,
+              "draft_n_accepted": 0
+            },
+            "prompt_ms": 12225.087,
+            "client_ms": 12237.089233,
+            "first_token_ms": 12230.197143
+          },
+          "activity": {
+            "native_prompt_views": [
+              [
+                2044,
+                46076
+              ],
+              [
+                4,
+                46080
+              ]
+            ],
+            "prefix_graphs_reused": 1,
+            "suffix_graphs_reused": 0,
+            "route": [],
+            "graph_builds_in_one_token_suffix": 2
+          },
+          "image": "31d08a3953ab9d78ca5049b864a4cf89f90afeaf122b5e02bf1bf0f45fcc3a34",
+          "roster": {
+            "libggml-base.so": "a87e896ff569d20b538ed4521948273bdcb354cfea7c349dceb5461de462ff2d",
+            "libggml-cpu.so": "c2e5ef097d98ceba21d65ef6203a20886befbb659853bdce24923f8268b3c6dc",
+            "libggml.so": "0ef1f53e033e8493d5e572cd38c63d9c3e610fa4c29c4da4e5f700615a50c980",
+            "libllama-common.so": "01d7e750ed4b6fd8b32c7114729ba98a42d857b75548843c49d148f736a9240f",
+            "libllama-server-impl.so": "8f306f01a37767ed640883d5e5bfe79a5003d38e985e3dbaaac241c46c37744e",
+            "libllama.so": "b3be0a5e35ee60c2e3b598aa6c1c06e9edf494fd0d1f61448355862c868e51bd",
+            "libmtmd.so": "f23ba21e424ec8af598ba08e8b49b0a15f65975ebf8030eb65b53e40266ba0cb"
+          },
+          "wire_sha256": {
+            "prime": "ce2e8e2039f0f32f9c893e616745fd011032f09abefeb9fa2159fed39b87000d",
+            "score": "a4ebc6aed7e1441d3fb22221b3da166d268cc37df6e653d81ba9abcac4392dcf",
+            "quality": "672aef99337b4b330d545b89066fdbb413afe7b7d14f1e43a9cb5cf5fc48a654"
+          },
+          "trace": false,
+          "server_log_sha256": "6e9d22f96461f19ec50d495456ecdf38a59d21a993e3bf6065c73ff3a2a7d57a",
+          "receipt_sha256": "2861632380327b8389abbb66862fc6a1f08c790c3641021adce472181b6254c8",
+          "launch_sha256": "ee4ccadb681c1267398fc95db8c9ee99aaddeb9966ea858c79c92759594ff191",
+          "retirement_sha256": "4798ede2c260942fc86f494a853c50c82241f9f585cb6ffc9e3654db38055862"
+        }
+      ]
+    },
+    {
+      "block": "B4",
+      "receipt_sha256": "75d38c609e5a06d95e58a179c40333fdcf70f3ad9ef168aecd59c33849cff80c",
+      "visits": [
+        {
+          "arm": "off",
+          "prefix": {
+            "token_digest": "f0d0e023f9b1a4da91c19ac15cf2ea71427f0e4a8cf70397527d67c360d80af7",
+            "first_token_digest": "f0d0e023f9b1a4da91c19ac15cf2ea71427f0e4a8cf70397527d67c360d80af7",
+            "tokens": 1,
+            "cache_n": 0,
+            "provided_n": 44032,
+            "prompt_n": 44032,
+            "stop": "limit",
+            "work": {
+              "draft_rounds": 0,
+              "draft_n": 0,
+              "draft_n_accepted": 0
+            },
+            "prompt_ms": 212224.917,
+            "client_ms": 212232.372931,
+            "first_token_ms": 212229.263075
+          },
+          "suffix": {
+            "token_digest": "8eefd2920366bc3e63649af9c0f30192857c178059490e64b5e5dcd3c1edba5c",
+            "first_token_digest": "8eefd2920366bc3e63649af9c0f30192857c178059490e64b5e5dcd3c1edba5c",
+            "tokens": 1,
+            "cache_n": 44032,
+            "provided_n": 46080,
+            "prompt_n": 2048,
+            "stop": "limit",
+            "work": {
+              "draft_rounds": 0,
+              "draft_n": 0,
+              "draft_n_accepted": 0
+            },
+            "prompt_ms": 12374.47,
+            "client_ms": 12382.903426,
+            "first_token_ms": 12379.147993
+          },
+          "activity": {
+            "native_prompt_views": [
+              [
+                2044,
+                46076
+              ],
+              [
+                4,
+                46080
+              ]
+            ],
+            "prefix_graphs_reused": 1,
+            "suffix_graphs_reused": 0,
+            "route": [],
+            "graph_builds_in_one_token_suffix": 2
+          },
+          "image": "31d08a3953ab9d78ca5049b864a4cf89f90afeaf122b5e02bf1bf0f45fcc3a34",
+          "roster": {
+            "libggml-base.so": "a87e896ff569d20b538ed4521948273bdcb354cfea7c349dceb5461de462ff2d",
+            "libggml-cpu.so": "c2e5ef097d98ceba21d65ef6203a20886befbb659853bdce24923f8268b3c6dc",
+            "libggml.so": "0ef1f53e033e8493d5e572cd38c63d9c3e610fa4c29c4da4e5f700615a50c980",
+            "libllama-common.so": "01d7e750ed4b6fd8b32c7114729ba98a42d857b75548843c49d148f736a9240f",
+            "libllama-server-impl.so": "8f306f01a37767ed640883d5e5bfe79a5003d38e985e3dbaaac241c46c37744e",
+            "libllama.so": "b3be0a5e35ee60c2e3b598aa6c1c06e9edf494fd0d1f61448355862c868e51bd",
+            "libmtmd.so": "f23ba21e424ec8af598ba08e8b49b0a15f65975ebf8030eb65b53e40266ba0cb"
+          },
+          "wire_sha256": {
+            "prime": "ce2e8e2039f0f32f9c893e616745fd011032f09abefeb9fa2159fed39b87000d",
+            "score": "a4ebc6aed7e1441d3fb22221b3da166d268cc37df6e653d81ba9abcac4392dcf",
+            "quality": "672aef99337b4b330d545b89066fdbb413afe7b7d14f1e43a9cb5cf5fc48a654"
+          },
+          "trace": false,
+          "server_log_sha256": "70946bfee5449821b6eafa63f54a71a968194ebd82d1ac1095c5536401dbef29",
+          "receipt_sha256": "e799e31198791011525de1a0dfb519a3dca85883807cad462ec79fa0dbbacbc7",
+          "launch_sha256": "ac41a42383db45a6ea29d06a3b33abbff82755793e0c7a20e3a9f5b159675ea5",
+          "retirement_sha256": "4798ede2c260942fc86f494a853c50c82241f9f585cb6ffc9e3654db38055862"
+        },
+        {
+          "arm": "on",
+          "prefix": {
+            "token_digest": "f0d0e023f9b1a4da91c19ac15cf2ea71427f0e4a8cf70397527d67c360d80af7",
+            "first_token_digest": "f0d0e023f9b1a4da91c19ac15cf2ea71427f0e4a8cf70397527d67c360d80af7",
+            "tokens": 1,
+            "cache_n": 0,
+            "provided_n": 44032,
+            "prompt_n": 44032,
+            "stop": "limit",
+            "work": {
+              "draft_rounds": 0,
+              "draft_n": 0,
+              "draft_n_accepted": 0
+            },
+            "prompt_ms": 196014.754,
+            "client_ms": 196022.144842,
+            "first_token_ms": 196018.908806
+          },
+          "suffix": {
+            "token_digest": "8eefd2920366bc3e63649af9c0f30192857c178059490e64b5e5dcd3c1edba5c",
+            "first_token_digest": "8eefd2920366bc3e63649af9c0f30192857c178059490e64b5e5dcd3c1edba5c",
+            "tokens": 1,
+            "cache_n": 44032,
+            "provided_n": 46080,
+            "prompt_n": 2048,
+            "stop": "limit",
+            "work": {
+              "draft_rounds": 0,
+              "draft_n": 0,
+              "draft_n_accepted": 0
+            },
+            "prompt_ms": 11134.784,
+            "client_ms": 11143.061096,
+            "first_token_ms": 11139.9077
+          },
+          "activity": {
+            "native_prompt_views": [
+              [
+                2044,
+                46076
+              ],
+              [
+                4,
+                46080
+              ]
+            ],
+            "prefix_graphs_reused": 1,
+            "suffix_graphs_reused": 0,
+            "route": [],
+            "graph_builds_in_one_token_suffix": 2
+          },
+          "image": "31d08a3953ab9d78ca5049b864a4cf89f90afeaf122b5e02bf1bf0f45fcc3a34",
+          "roster": {
+            "libggml-base.so": "a87e896ff569d20b538ed4521948273bdcb354cfea7c349dceb5461de462ff2d",
+            "libggml-cpu.so": "c2e5ef097d98ceba21d65ef6203a20886befbb659853bdce24923f8268b3c6dc",
+            "libggml.so": "0ef1f53e033e8493d5e572cd38c63d9c3e610fa4c29c4da4e5f700615a50c980",
+            "libllama-common.so": "01d7e750ed4b6fd8b32c7114729ba98a42d857b75548843c49d148f736a9240f",
+            "libllama-server-impl.so": "8f306f01a37767ed640883d5e5bfe79a5003d38e985e3dbaaac241c46c37744e",
+            "libllama.so": "b3be0a5e35ee60c2e3b598aa6c1c06e9edf494fd0d1f61448355862c868e51bd",
+            "libmtmd.so": "f23ba21e424ec8af598ba08e8b49b0a15f65975ebf8030eb65b53e40266ba0cb"
+          },
+          "wire_sha256": {
+            "prime": "ce2e8e2039f0f32f9c893e616745fd011032f09abefeb9fa2159fed39b87000d",
+            "score": "a4ebc6aed7e1441d3fb22221b3da166d268cc37df6e653d81ba9abcac4392dcf",
+            "quality": "672aef99337b4b330d545b89066fdbb413afe7b7d14f1e43a9cb5cf5fc48a654"
+          },
+          "trace": false,
+          "server_log_sha256": "d3411cdca0dd5cc8426c1e516353ac569e823eeb85276e1f8af6fdbb2581f6c7",
+          "receipt_sha256": "620c4880f9947a3dc820a9555caeea624bbee2c0f125e193509fe5129698ca39",
+          "launch_sha256": "4a7e9d3dee5a5f659cd74139040df1fb3a6527c14c657d8dac57e7da196f571a",
+          "retirement_sha256": "4798ede2c260942fc86f494a853c50c82241f9f585cb6ffc9e3654db38055862"
+        }
+      ]
+    },
+    {
+      "block": "B5",
+      "receipt_sha256": "e3f22487b6aacf564c2ac7e49ab51e5ab8ec8c3d6f026aea85ed7770423f908e",
+      "visits": [
+        {
+          "arm": "on",
+          "prefix": {
+            "token_digest": "f0d0e023f9b1a4da91c19ac15cf2ea71427f0e4a8cf70397527d67c360d80af7",
+            "first_token_digest": "f0d0e023f9b1a4da91c19ac15cf2ea71427f0e4a8cf70397527d67c360d80af7",
+            "tokens": 1,
+            "cache_n": 0,
+            "provided_n": 44032,
+            "prompt_n": 44032,
+            "stop": "limit",
+            "work": {
+              "draft_rounds": 0,
+              "draft_n": 0,
+              "draft_n_accepted": 0
+            },
+            "prompt_ms": 205686.215,
+            "client_ms": 205694.037717,
+            "first_token_ms": 205690.841241
+          },
+          "suffix": {
+            "token_digest": "8eefd2920366bc3e63649af9c0f30192857c178059490e64b5e5dcd3c1edba5c",
+            "first_token_digest": "8eefd2920366bc3e63649af9c0f30192857c178059490e64b5e5dcd3c1edba5c",
+            "tokens": 1,
+            "cache_n": 44032,
+            "provided_n": 46080,
+            "prompt_n": 2048,
+            "stop": "limit",
+            "work": {
+              "draft_rounds": 0,
+              "draft_n": 0,
+              "draft_n_accepted": 0
+            },
+            "prompt_ms": 11899.746,
+            "client_ms": 11911.880151,
+            "first_token_ms": 11904.829602
+          },
+          "activity": {
+            "native_prompt_views": [
+              [
+                2044,
+                46076
+              ],
+              [
+                4,
+                46080
+              ]
+            ],
+            "prefix_graphs_reused": 1,
+            "suffix_graphs_reused": 0,
+            "route": [],
+            "graph_builds_in_one_token_suffix": 2
+          },
+          "image": "31d08a3953ab9d78ca5049b864a4cf89f90afeaf122b5e02bf1bf0f45fcc3a34",
+          "roster": {
+            "libggml-base.so": "a87e896ff569d20b538ed4521948273bdcb354cfea7c349dceb5461de462ff2d",
+            "libggml-cpu.so": "c2e5ef097d98ceba21d65ef6203a20886befbb659853bdce24923f8268b3c6dc",
+            "libggml.so": "0ef1f53e033e8493d5e572cd38c63d9c3e610fa4c29c4da4e5f700615a50c980",
+            "libllama-common.so": "01d7e750ed4b6fd8b32c7114729ba98a42d857b75548843c49d148f736a9240f",
+            "libllama-server-impl.so": "8f306f01a37767ed640883d5e5bfe79a5003d38e985e3dbaaac241c46c37744e",
+            "libllama.so": "b3be0a5e35ee60c2e3b598aa6c1c06e9edf494fd0d1f61448355862c868e51bd",
+            "libmtmd.so": "f23ba21e424ec8af598ba08e8b49b0a15f65975ebf8030eb65b53e40266ba0cb"
+          },
+          "wire_sha256": {
+            "prime": "ce2e8e2039f0f32f9c893e616745fd011032f09abefeb9fa2159fed39b87000d",
+            "score": "a4ebc6aed7e1441d3fb22221b3da166d268cc37df6e653d81ba9abcac4392dcf",
+            "quality": "672aef99337b4b330d545b89066fdbb413afe7b7d14f1e43a9cb5cf5fc48a654"
+          },
+          "trace": false,
+          "server_log_sha256": "47bd77c9beb6487704a42558a5d945c08fa0f94ae4fc67719923f5d5ced348e7",
+          "receipt_sha256": "0d4b37bd95bc33df69d02c54a032d086bb7ecc1963596a678246af6a9f12fe1b",
+          "launch_sha256": "da6f1b2d0805787ce640c3faf50ee35307ec98993e8658e6c88678fedf7050dc",
+          "retirement_sha256": "4798ede2c260942fc86f494a853c50c82241f9f585cb6ffc9e3654db38055862"
+        },
+        {
+          "arm": "off",
+          "prefix": {
+            "token_digest": "f0d0e023f9b1a4da91c19ac15cf2ea71427f0e4a8cf70397527d67c360d80af7",
+            "first_token_digest": "f0d0e023f9b1a4da91c19ac15cf2ea71427f0e4a8cf70397527d67c360d80af7",
+            "tokens": 1,
+            "cache_n": 0,
+            "provided_n": 44032,
+            "prompt_n": 44032,
+            "stop": "limit",
+            "work": {
+              "draft_rounds": 0,
+              "draft_n": 0,
+              "draft_n_accepted": 0
+            },
+            "prompt_ms": 206862.998,
+            "client_ms": 206870.494338,
+            "first_token_ms": 206867.183253
+          },
+          "suffix": {
+            "token_digest": "8eefd2920366bc3e63649af9c0f30192857c178059490e64b5e5dcd3c1edba5c",
+            "first_token_digest": "8eefd2920366bc3e63649af9c0f30192857c178059490e64b5e5dcd3c1edba5c",
+            "tokens": 1,
+            "cache_n": 44032,
+            "provided_n": 46080,
+            "prompt_n": 2048,
+            "stop": "limit",
+            "work": {
+              "draft_rounds": 0,
+              "draft_n": 0,
+              "draft_n_accepted": 0
+            },
+            "prompt_ms": 11850.155,
+            "client_ms": 11858.497556,
+            "first_token_ms": 11855.207433
+          },
+          "activity": {
+            "native_prompt_views": [
+              [
+                2044,
+                46076
+              ],
+              [
+                4,
+                46080
+              ]
+            ],
+            "prefix_graphs_reused": 1,
+            "suffix_graphs_reused": 0,
+            "route": [],
+            "graph_builds_in_one_token_suffix": 2
+          },
+          "image": "31d08a3953ab9d78ca5049b864a4cf89f90afeaf122b5e02bf1bf0f45fcc3a34",
+          "roster": {
+            "libggml-base.so": "a87e896ff569d20b538ed4521948273bdcb354cfea7c349dceb5461de462ff2d",
+            "libggml-cpu.so": "c2e5ef097d98ceba21d65ef6203a20886befbb659853bdce24923f8268b3c6dc",
+            "libggml.so": "0ef1f53e033e8493d5e572cd38c63d9c3e610fa4c29c4da4e5f700615a50c980",
+            "libllama-common.so": "01d7e750ed4b6fd8b32c7114729ba98a42d857b75548843c49d148f736a9240f",
+            "libllama-server-impl.so": "8f306f01a37767ed640883d5e5bfe79a5003d38e985e3dbaaac241c46c37744e",
+            "libllama.so": "b3be0a5e35ee60c2e3b598aa6c1c06e9edf494fd0d1f61448355862c868e51bd",
+            "libmtmd.so": "f23ba21e424ec8af598ba08e8b49b0a15f65975ebf8030eb65b53e40266ba0cb"
+          },
+          "wire_sha256": {
+            "prime": "ce2e8e2039f0f32f9c893e616745fd011032f09abefeb9fa2159fed39b87000d",
+            "score": "a4ebc6aed7e1441d3fb22221b3da166d268cc37df6e653d81ba9abcac4392dcf",
+            "quality": "672aef99337b4b330d545b89066fdbb413afe7b7d14f1e43a9cb5cf5fc48a654"
+          },
+          "trace": false,
+          "server_log_sha256": "1688777f19f4eb2729d2466edce2c03ba8b979449e43cfd2e861f23206c8fa85",
+          "receipt_sha256": "3efc2fc2e6b76cd90b4d49666d0d109b158b8293c1746837ec617018a050e8b3",
+          "launch_sha256": "bed5bcf77263a09d4269cf9cd9cf03dbd9ed409103c66a1ac8aa597448c2e504",
+          "retirement_sha256": "4798ede2c260942fc86f494a853c50c82241f9f585cb6ffc9e3654db38055862"
+        }
+      ]
+    },
+    {
+      "block": "B6",
+      "receipt_sha256": "ddc39845eabd868036beda734afb6b2e0da21ec4ed4c75225ae05ca622ab2b9f",
+      "visits": [
+        {
+          "arm": "off",
+          "prefix": {
+            "token_digest": "f0d0e023f9b1a4da91c19ac15cf2ea71427f0e4a8cf70397527d67c360d80af7",
+            "first_token_digest": "f0d0e023f9b1a4da91c19ac15cf2ea71427f0e4a8cf70397527d67c360d80af7",
+            "tokens": 1,
+            "cache_n": 0,
+            "provided_n": 44032,
+            "prompt_n": 44032,
+            "stop": "limit",
+            "work": {
+              "draft_rounds": 0,
+              "draft_n": 0,
+              "draft_n_accepted": 0
+            },
+            "prompt_ms": 214978.296,
+            "client_ms": 214986.761673,
+            "first_token_ms": 214982.648992
+          },
+          "suffix": {
+            "token_digest": "8eefd2920366bc3e63649af9c0f30192857c178059490e64b5e5dcd3c1edba5c",
+            "first_token_digest": "8eefd2920366bc3e63649af9c0f30192857c178059490e64b5e5dcd3c1edba5c",
+            "tokens": 1,
+            "cache_n": 44032,
+            "provided_n": 46080,
+            "prompt_n": 2048,
+            "stop": "limit",
+            "work": {
+              "draft_rounds": 0,
+              "draft_n": 0,
+              "draft_n_accepted": 0
+            },
+            "prompt_ms": 12687.405,
+            "client_ms": 12695.873833,
+            "first_token_ms": 12692.470623
+          },
+          "activity": {
+            "native_prompt_views": [
+              [
+                2044,
+                46076
+              ],
+              [
+                4,
+                46080
+              ]
+            ],
+            "prefix_graphs_reused": 1,
+            "suffix_graphs_reused": 0,
+            "route": [],
+            "graph_builds_in_one_token_suffix": 2
+          },
+          "image": "31d08a3953ab9d78ca5049b864a4cf89f90afeaf122b5e02bf1bf0f45fcc3a34",
+          "roster": {
+            "libggml-base.so": "a87e896ff569d20b538ed4521948273bdcb354cfea7c349dceb5461de462ff2d",
+            "libggml-cpu.so": "c2e5ef097d98ceba21d65ef6203a20886befbb659853bdce24923f8268b3c6dc",
+            "libggml.so": "0ef1f53e033e8493d5e572cd38c63d9c3e610fa4c29c4da4e5f700615a50c980",
+            "libllama-common.so": "01d7e750ed4b6fd8b32c7114729ba98a42d857b75548843c49d148f736a9240f",
+            "libllama-server-impl.so": "8f306f01a37767ed640883d5e5bfe79a5003d38e985e3dbaaac241c46c37744e",
+            "libllama.so": "b3be0a5e35ee60c2e3b598aa6c1c06e9edf494fd0d1f61448355862c868e51bd",
+            "libmtmd.so": "f23ba21e424ec8af598ba08e8b49b0a15f65975ebf8030eb65b53e40266ba0cb"
+          },
+          "wire_sha256": {
+            "prime": "ce2e8e2039f0f32f9c893e616745fd011032f09abefeb9fa2159fed39b87000d",
+            "score": "a4ebc6aed7e1441d3fb22221b3da166d268cc37df6e653d81ba9abcac4392dcf",
+            "quality": "672aef99337b4b330d545b89066fdbb413afe7b7d14f1e43a9cb5cf5fc48a654"
+          },
+          "trace": false,
+          "server_log_sha256": "62762f32f19a0463334a7d6a49fe1dc042699349ceaa3e68a37fdd5f9bb4379e",
+          "receipt_sha256": "558fbee16734fd141a08e378f94134a7b87e8852b3ec2334d4bffaf732a39226",
+          "launch_sha256": "650266de9e7c4c907b4c2446b4d3dcccd0e18786022113fecf0960d8fd4c8c3d",
+          "retirement_sha256": "4798ede2c260942fc86f494a853c50c82241f9f585cb6ffc9e3654db38055862"
+        },
+        {
+          "arm": "on",
+          "prefix": {
+            "token_digest": "f0d0e023f9b1a4da91c19ac15cf2ea71427f0e4a8cf70397527d67c360d80af7",
+            "first_token_digest": "f0d0e023f9b1a4da91c19ac15cf2ea71427f0e4a8cf70397527d67c360d80af7",
+            "tokens": 1,
+            "cache_n": 0,
+            "provided_n": 44032,
+            "prompt_n": 44032,
+            "stop": "limit",
+            "work": {
+              "draft_rounds": 0,
+              "draft_n": 0,
+              "draft_n_accepted": 0
+            },
+            "prompt_ms": 202875.079,
+            "client_ms": 202885.257412,
+            "first_token_ms": 202881.952206
+          },
+          "suffix": {
+            "token_digest": "8eefd2920366bc3e63649af9c0f30192857c178059490e64b5e5dcd3c1edba5c",
+            "first_token_digest": "8eefd2920366bc3e63649af9c0f30192857c178059490e64b5e5dcd3c1edba5c",
+            "tokens": 1,
+            "cache_n": 44032,
+            "provided_n": 46080,
+            "prompt_n": 2048,
+            "stop": "limit",
+            "work": {
+              "draft_rounds": 0,
+              "draft_n": 0,
+              "draft_n_accepted": 0
+            },
+            "prompt_ms": 11271.056,
+            "client_ms": 11279.330281,
+            "first_token_ms": 11276.023156
+          },
+          "activity": {
+            "native_prompt_views": [
+              [
+                2044,
+                46076
+              ],
+              [
+                4,
+                46080
+              ]
+            ],
+            "prefix_graphs_reused": 1,
+            "suffix_graphs_reused": 0,
+            "route": [],
+            "graph_builds_in_one_token_suffix": 2
+          },
+          "image": "31d08a3953ab9d78ca5049b864a4cf89f90afeaf122b5e02bf1bf0f45fcc3a34",
+          "roster": {
+            "libggml-base.so": "a87e896ff569d20b538ed4521948273bdcb354cfea7c349dceb5461de462ff2d",
+            "libggml-cpu.so": "c2e5ef097d98ceba21d65ef6203a20886befbb659853bdce24923f8268b3c6dc",
+            "libggml.so": "0ef1f53e033e8493d5e572cd38c63d9c3e610fa4c29c4da4e5f700615a50c980",
+            "libllama-common.so": "01d7e750ed4b6fd8b32c7114729ba98a42d857b75548843c49d148f736a9240f",
+            "libllama-server-impl.so": "8f306f01a37767ed640883d5e5bfe79a5003d38e985e3dbaaac241c46c37744e",
+            "libllama.so": "b3be0a5e35ee60c2e3b598aa6c1c06e9edf494fd0d1f61448355862c868e51bd",
+            "libmtmd.so": "f23ba21e424ec8af598ba08e8b49b0a15f65975ebf8030eb65b53e40266ba0cb"
+          },
+          "wire_sha256": {
+            "prime": "ce2e8e2039f0f32f9c893e616745fd011032f09abefeb9fa2159fed39b87000d",
+            "score": "a4ebc6aed7e1441d3fb22221b3da166d268cc37df6e653d81ba9abcac4392dcf",
+            "quality": "672aef99337b4b330d545b89066fdbb413afe7b7d14f1e43a9cb5cf5fc48a654"
+          },
+          "trace": false,
+          "server_log_sha256": "d78a6d6faf5d99343d5c6ec97fccea81e9f81d85ca07af9f827f2b1431099a67",
+          "receipt_sha256": "bbe6278c41ff6810ad24049b30d00a795e4543f854796f331b9091dc5ce73899",
+          "launch_sha256": "1bbe09014bb75c67e664bdce9a5c9fe1c49afa19487028cd7c112ba0de796bde",
+          "retirement_sha256": "4798ede2c260942fc86f494a853c50c82241f9f585cb6ffc9e3654db38055862"
+        }
+      ]
+    }
+  ]
+}

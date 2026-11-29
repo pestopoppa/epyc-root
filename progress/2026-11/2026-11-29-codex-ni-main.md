@@ -262,3 +262,33 @@ PREC0 completed the eight fixed singleton triples under ordinary MI210 custody: 
 The private actual scorer CPU source built15:23:21–15:24:26 and fully retired15:24:27/released15:24:36. Selected compiler flags, linkage, callback/server symbols and artifact manifest pass. It remains compiled/untested: new registered CPU96 qualification, normal-server readiness and fixed20-process suffix timing now have separate concrete controller boxes and accepted briefs. No performance or C23 fold inferred. Uninstrumented cache serving comparison is also prepared separately from the passed diagnostic identity fixture.
 
 Next: codex-ni-main dispatches registered CPU96 scorer qualification, then real serving readiness and timing under the next normal grants; preserve all scoped outcomes and unchanged production.
+
+## 15:58Z — registered actual scorer callback passes
+
+New compiled callback qualification passes11/11, including actual96-thread cases6–10 and full stock/OFF/ON reduced/final/top-k byte identity at2048/2047/2044/4 queries, with originalcase6 hash unchanged. Every captured child retired at15:58:15. This is the registered implementation, distinct from the earlier extracted-only oracle. [Receipt](../../artifacts/analysis/v11-currentboot-20261128/scorer-registered-qualifier/README.md). Serving readinessR1 stopped before model loading on an unjustified explicit-batch-flag assertion; R2 retains the selected argv and proves effective target batch/ubatch from real startup. No scored timing has completed yet.
+
+Next: codex-ni-main completes the running stock/OFF/ON serving readiness and then the sealed paired timing chain.
+
+## 16:21Z — real scorer route and quality pass
+
+Actual R2 readiness16:07:20–16:21:41 passes stock/OFF/ON384-ID and exact MTP-work parity, selected cache44032+fresh2048, actual2044+4 query widths and24fusedCPU routes across12layers atM11520/K128/nth96. Stock/OFF/ON graphreuse[1,60] matches; trace only ON/unscored. OriginalR1 failed beforemodel on verifier requiring omitted-b spelling; R2 preserves immutableargv and proves effective targetbatch2048/2048 via source-matched startup. Independent acceptor passes and allchildren/grantretire. [Evidence](../../artifacts/analysis/v11-currentboot-20261128/scorer-serving-readiness/README.md).
+
+Next: codex-ni-main runs the already-queued separate fixed20-process paired timing row; no gain or fold until measured.
+
+## 16:23Z — scorer timing admitted
+
+The separate row `c23-qsa-score-serving-timing-20261129-r2` was admitted16:23:37UTC on physical CPU0–95, with18:27UTC grant upper bound. The frozen20-fresh-process schedule contains two stock/OFF, two OFF/OFF and six balanced OFF/ON pairs. No performance result or C23 fold exists yet. Overlapping full-host/GPU work is held through actual retirement.
+
+Next: codex-ni-main completes the already-running fixed timing schedule, then dispatches the independently prepared full PREC0 and uninstrumented cache comparisons.
+
+## 17:45Z — actual scorer timing completes without a keep
+
+All20 fresh-process visits and10 frozen blocks completed16:23:37–17:45:34UTC; independent acceptance replay passes and captured servers/controllers, port, KFD and grant are clear17:45:40UTC. The cached2048-token suffix after44032 cached tokens has descriptive median OFF/ON1.055531×, paired95%0.968047–1.118499×. Both stock/OFF controls1.042881/1.030449 and OFF/OFF controls1.020296/1.046941 exceed the unchanged1.02 ceiling. The interval includes parity. Sealed verdict TIMING_UNRESOLVED_NO_FOLD; +20% remains inconclusive under that rule. No source alias, recipe or production change. All fixed work and first output IDs match; registered11-case and served384-ID correctness passes remain separate. [Complete panel](../../artifacts/analysis/v11-currentboot-20261128/scorer-serving-timing/README.md).
+
+Next: codex-ni-main completes the admitted full PREC0 oracle and then the already-prepared uninstrumented cache serving timing.
+
+## 17:50Z — full PREC0 closes on controlled numerical failure
+
+Actual ordinary MI210 run17:47:24–17:50:47UTC completed all102 frozen occurrences in OFF/RF1/PREC0. Controls each102/102; PREC0 94/102 with8 finite errors above unchanged0.0005 NMSE. All15 registered targets and the repeated header are present, no technical invalids. The8 failing headers match full PREC2 (maximum NMSE difference3.91e-7), and none are the historical8 labels that passed scoped singleton triples. No per-stage values isolate a cause. Allcaptured PIDs, grant andKFD retire; independent complete verifier passes and standard failure filed. No timing or C23fold. [Result and raw hashes](../../artifacts/analysis/v11-currentboot-20261128/rf7-prec0-full-native/README.md).
+
+Next: codex-ni-main releases this checkpoint and executes the uninstrumented CPU96 cache timing comparison.
