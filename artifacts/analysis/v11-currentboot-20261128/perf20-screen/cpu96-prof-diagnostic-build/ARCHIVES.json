@@ -1,0 +1,87 @@
+[
+  {
+    "source": "build-reap.json",
+    "archive": "build-reap.json.gz",
+    "decoded_sha256": "c7868a7dd5cb2e1f2f852b9fc323db40e376e2f6a47c45cdcb56d82f5facbae5"
+  },
+  {
+    "source": "build.py",
+    "archive": "build.py.gz",
+    "decoded_sha256": "76505142926e4696a13b2948c3cf37c5e69ec3e79ab39602e5d10f5f0e2368a0"
+  },
+  {
+    "source": "configure-flag-diff.json",
+    "archive": "configure-flag-diff.json.gz",
+    "decoded_sha256": "be250a6d65a99c35ca166e906f240fcb90cbe1742462d993daba0f6c3bcb2eb8"
+  },
+  {
+    "source": "cpu-build.log",
+    "archive": "cpu-build.log.gz",
+    "decoded_sha256": "0ee23dac6c1c54f7ebc6e9c63496a76c9bfda43715aba39f1b474ef9bd638bba"
+  },
+  {
+    "source": "cpu-configure-argv.json",
+    "archive": "cpu-configure-argv.json.gz",
+    "decoded_sha256": "196306e7fba262798b336fc48bbaf9b0f6ed4d68d8494c929849f0ff363f59f7"
+  },
+  {
+    "source": "cpu-configure.log",
+    "archive": "cpu-configure.log.gz",
+    "decoded_sha256": "27dafefbbcca6241f51835556676fda4eec6ba013b1aff17eab9859831b59dc8"
+  },
+  {
+    "source": "cpu-ctest.log",
+    "archive": "cpu-ctest.log.gz",
+    "decoded_sha256": "867004bd0202f11eff95dfe988a71798387c41f4aa5fb7c5e887d46819c81487"
+  },
+  {
+    "source": "cpu-linkage-llama-bench.log",
+    "archive": "cpu-linkage-llama-bench.log.gz",
+    "decoded_sha256": "d77ab0ed842791d77f0d0dbb676c5d67d6e36bac267f9e602336b0fd3b2f2e99"
+  },
+  {
+    "source": "cpu-linkage-llama-perplexity.log",
+    "archive": "cpu-linkage-llama-perplexity.log.gz",
+    "decoded_sha256": "2076428b9f12f251b6e3ae2305e264eea1b0a01e22a7e870a3ecdb7e10a5b243"
+  },
+  {
+    "source": "cpu-linkage-llama-server.log",
+    "archive": "cpu-linkage-llama-server.log.gz",
+    "decoded_sha256": "f25e35e02421e6b16464c891792e90f9fde27c24eb07071eee51066ad2bdcdc8"
+  },
+  {
+    "source": "cpu-linkage-test-backend-ops.log",
+    "archive": "cpu-linkage-test-backend-ops.log.gz",
+    "decoded_sha256": "de3a04c0c58d4d874622d247d5ece1276575fcd99be8d7331b9f2328cdb3a8a0"
+  },
+  {
+    "source": "cpu-linkage-test-mtp-input-reset.log",
+    "archive": "cpu-linkage-test-mtp-input-reset.log.gz",
+    "decoded_sha256": "02952d12a9ff1792d6a37300651ff9ff994433d9cc0f54bf46d22c45565355aa"
+  },
+  {
+    "source": "cpu-manifest-verify.log",
+    "archive": "cpu-manifest-verify.log.gz",
+    "decoded_sha256": "f4768e76a8503918d17f5614dc89aa16abdeecdf36c280e68a683b425b62c90e"
+  },
+  {
+    "source": "cpu-mtp-packer-symbols.log",
+    "archive": "cpu-mtp-packer-symbols.log.gz",
+    "decoded_sha256": "701be165f5fb64d9909f51f577a64021df9a9a31295f31b27bae172f7c36138a"
+  },
+  {
+    "source": "profiler-marker.txt",
+    "archive": "profiler-marker.txt.gz",
+    "decoded_sha256": "896b532c7f5ca490419635643a775bdf39e4ddaabbcbe67132bc070e2fe1c74f"
+  },
+  {
+    "source": "release.log",
+    "archive": "release.log.gz",
+    "decoded_sha256": "5770e69eeef11cda0cc683d34ea3c34cccadd814fe8ef71d7203f2288465c3de"
+  },
+  {
+    "source": "source.txt",
+    "archive": "source.txt.gz",
+    "decoded_sha256": "ee4cc7b9aead9f4b12e1ac8a7fae9124b6d88a7d7c3d59249a1f90e4cd1d194b"
+  }
+]

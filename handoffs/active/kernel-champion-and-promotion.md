@@ -3382,3 +3382,20 @@ The operator's active goal is +20% decode and prefill on CPU and GPU. Current wo
       · done when: all624 possible main/merge pairs reconcile exact costs and widths; per-pair matrix floors use the actual PREC2 instructions and an authoritative device peak; optimistic selectable savings are compared with one-sixth of the traced wall and observer limits remain explicit.
       · gate: none
       · inputs: [arithmetic source, exact pairs and custody](../../artifacts/analysis/v11-currentboot-20261128/perf20-screen/rf7-prec2-bound/README.md)
+
+RF7 current window ended03:29:25Z with the full102×3 matrix INCOMPLETE/UNEXECUTED after two prelaunch refusals. Readiness1/1 passed twice; the matrix box above remains unchecked. RetainC22, no RF7 performance run. [Scoped disposition](../../docs/reports/perf20-c22-rf7-correctness-20261129.md).
+
+- [x] **PERF20-C22-RF7-READINESS — qualify the corrected single-case RF7 launch instrument and retire its bounded attempts** [inference] Readiness only, not full matrix qualification. ✅ 2026-11-29 [belief: cc] READINESS_ONLY_PASS1/1; full102x3 UNEXECUTED; no numerical qualification, timing or promotion
+      · done when: an actual seeded PREC2 readiness comparison and official launcher PASS retain mapped source/artifact/library, KFD/VRAM and effective-affinity proof, all owned process retirement, failed attempts and explicit full-matrix unexecuted scope.
+      · gate: none
+      · inputs: [attempt evidence](../../artifacts/analysis/v11-currentboot-20261128/perf20-screen/rf7-ce6-attempts/README.md)
+
+- [x] **CPU96-PROF-DIAGNOSTIC-BUILD — build the existing per-node profiler as an isolated exact-source CPU diagnostic** [non-inference] No selected-image replacement or native result. ✅ 2026-11-29 [no-belief: compiled software controls only] BUILD_ONLY_PASS: unchanged5b1, CPU_PROF ON only, five controls/linkage passed, all retired; no native model/profile
+      · done when: unchanged5b1 source, sole configure feature delta CPU_PROF ON, full CPU tools, travelling controls/linkage/artifact verification and all-descendant retirement are retained in a new store; no model or profile is represented as run.
+      · gate: none
+      · inputs: [build proof](../../artifacts/analysis/v11-currentboot-20261128/perf20-screen/cpu96-prof-diagnostic-build/README.md)
+
+- [ ] **CPU96-PROF-NODE-IDENTITY — close diagnostic node and execution-phase identity gaps before exclusive attribution** [non-inference] Diagnostic compileguard only on exact5b1 source; qualified binary unchanged.
+      · done when: immutable indexer key-side nodes and query-side nodes have distinct source-grounded names, topology identity includes shapes/types/strides and stable edges, actual target/prefill/verify/draft callsites emit bounded monotonic context without new synchronization, and meaningful parser/software controls plus a full isolated build pass. Native stock/OFF/ON observer qualification remains separate.
+      · gate: root reviews proposed patch and actual callers before source application; no build/test payload during CPU96 quality
+      · inputs: T/v11-native-matrix-packet-20261128/mtp-coldreset-prof-build and source5b1b1b733
