@@ -1,0 +1,19 @@
+# Q38FN joint draft quality
+
+`spec.json` is the Rowflow packet for the reviewed full experimental image `5b1b1b733334e7ec703672b38d0ee085cd6f21b0`. `PLAN.json` freezes six fresh primary visits. Publisher rehearsal is model-free. Actual publication can launch a short native smoke and therefore requires the coordinated whole-host CPU handoff, the owning handoff's release conditions, and current live health review. The native row verifies the full pinned model contents once under the dedicated grant and checks their file identities before and after visits. Use the provisional four-hour owning-brief estimate until the first valid long visit supplies a runtime observation.
+
+The long native records bind emitted MTP drafts, native evaluated prefix above 40,000, cold context and active sub-head marker. On the bound source, the server passes the live prompt position to the drafter (`tools/server/server-context.cpp:4732`), MTP seeds that query at `dp.n_past` (`common/speculative.cpp:2435`), and the adaptive mask checks that position (`src/llama-hparams.h:447`). This is a source-backed window witness. All visits retain streamed output IDs, local first-content time, native timing, mapped-image and affinity evidence, and owned process retirement.
+
+The primary native row pauses at `out/blind-primary.json`. Give the independent continuation grader only that packet. Keep `private-primary.json` and individual visit paths away from the grader. An assessment has `blind_sha256`, `grader`, and `decisions`, keyed by the blind continuation IDs. Each decision contains `facts` mapping the four exact rubric labels to booleans and a boolean `forbidden_invention`. Retrieval is graded by exact match. Apply via `/usr/bin/python3 -I -B job.py --grade primary assessment.json`. In the event of a joint loss against two clean baseline repeats, the runner selects only the frozen single-knob controls for the affected case. After a direct rc75 grading boundary, use the versioned direct-continuation wrapper and apply the same diagnostic grading command to the canonical packet. Judgment records bind the blind input and raw visit hashes.
+
+Keep the experimental validator's status separate from release authority. The current-boot record includes the operator instruction and the unmet standard uptime preflight. Neither an offline control nor a publisher smoke is a long-context quality outcome.
+
+## Rendering and native stream scope
+
+Each visit checks the live embedded template against the signed architect_general registry digest, then renders one user message with `/apply-template` and `enable_thinking=false`. The archived Q2 gate supplies the same message and boolean through `/v1/chat/completions` (`ak_gate.py:1953–1962`). The native launch uses the shared chat request parser for rendering (`server-context.cpp:7694–7702`), then persists rendered text, its digest and the actual native tokenizer IDs. Generation uses the native `/completion` SSE response format. The server emits output IDs and text on partial chunks (`server-context.cpp:3129–3133`) and leaves those fields empty on the terminal chunk (`3172–3180`), which retains native statistics. This preserves raw token and latency evidence with the pinned chat rendering. Chat-specific response parsing is outside the measured scope.
+
+The raw-prompt v1 packet is retained. This successor is staged before any model execution. Model-free control and publisher rehearsal run after the current dedicated timing boundary.
+
+Publisher smoke uses the actual booked CPUs, including an SMT-only pocket. Native visits require physical CPUs 0–95 and 96 threads. The r2 source and its launch-readiness defects remain archived.
+
+The separately selected test image repairs draft-MTP's cold position-zero predecessor. The earlier carry FAIL_DIGEST and r3 packet stay in their original custody. The joint worker, cases, rendering, visit order, grader and native recipe carry forward byte for byte.

@@ -1,0 +1,13 @@
+{
+  "change": "seal the approved spec while leaving live spec.json publisher-owned",
+  "initial_specs_byte_equal": true,
+  "port": 27975,
+  "prior_source_manifest_sha256": "f9596492a3dfdf31e0ae3f47ff1a1ab76b95d19afb32f8e4122e9cf7c7e12c41",
+  "prior_live_spec_sha256": "fe0bc47e23d32a99cd1931562e4b1fd9e49b8b104a864832061fce7d92cb7c75",
+  "prior_archive_sha256": "5e757a5409fb90370e230088cc975a4bb64e778ee2c8ea43947e3f2898d22201",
+  "prior_archive": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/perf20-c22-gpu-attribution-20261129.PRE-SHADOW.PRIVATE.tar.gz",
+  "source_manifest_sha256": "54bc3ffde63b20b54bdf452bbad0fddd12e86972f09ed90083c5fd6ee01d3009",
+  "approved_spec_sha256": "ed5d3e2cb85079a11919046931b021bcce3de0bf04b56aaadcff8514c0d6c8e8",
+  "initial_live_spec_sha256": "ed5d3e2cb85079a11919046931b021bcce3de0bf04b56aaadcff8514c0d6c8e8",
+  "plan_sha256": "8fd09d9d9b06aa6caacabe55893673eac4dca93c5a1296cf2261dacaa64e6803"
+}

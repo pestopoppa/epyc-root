@@ -12,4 +12,6 @@ CPU evidence is older72-thread C21 attribution rather than tuned CPU96 decode/pr
 
 A separate MTP position-zero hidden-predecessor correctness repair is built and unit-tested as an isolated child of `21dee95ae`. It is not a performance win or serving qualification. It needs an explicit new test-image binding before the long sequential accuracy job; old conditional bindings/receipts remain immutable. Production v10 and measurement policy remain unchanged, and no reboot is requested.
 
-Next: kernel owner completes the tuned-C22 GPU attribution runner and records measured headroom; campaign owner qualifies the explicitly rebound MTP-corrected image before sequential accuracy.
+The GPU attribution driver passed model-free controls and root review, with source, fixtures and custody retained. Publication then identified admission-contract fixes, including a required bounded native GPU readiness smoke; those are being applied prospectively. The diagnostic pair has not run. Its approved spec is separate from mutable publisher metadata. The CPU sampler passed task-local permission admission, while the real CPU96 profile remains gated by the joint-quality recipe decision. [GPU runner and control scope](../../artifacts/analysis/v11-currentboot-20261128/perf20-screen/c22-attribution-pre-admission/REVIEW.md).
+
+Next: kernel owner records tuned-C22 GPU headroom; campaign owner completes launch-wiring smoke and joint-quality qualification before sequential accuracy.

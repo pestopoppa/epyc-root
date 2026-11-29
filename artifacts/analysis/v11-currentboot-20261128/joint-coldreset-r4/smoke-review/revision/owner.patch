@@ -1,0 +1,11 @@
+--- before/spec.approved.json
++++ after/spec.approved.json
+@@ -1,7 +1,7 @@
+ {
+   "schema": "epyc.row.v3",
+   "kind": "compute",
+-  "owner": "codexni",
++  "owner": "codex-ni-main",
+   "lane": "cpu",
+   "id": "codexni-q38fn-joint-draft-quality-20261128-r4",
+   "regions": "0-95",

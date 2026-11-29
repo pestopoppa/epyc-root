@@ -1,0 +1,12 @@
+--- before/job.py
++++ after/job.py
+@@ -254,7 +254,8 @@
+         result = stream(port, {"prompt":ids,"seed":42,"temperature":0,"n_predict":maximum,
+                                "cache_prompt":False,"stream":True,"return_tokens":True},
+                         work / "stream.sse", max(1, ceiling-time.time()))
+-        result.update(witness(result["final"], len(ids), log_path.read_text(errors="replace"), knobs, smoke))
++        flags = arm_flags(arm, role["candidate_env"]["LLAMA_MTP_DRAFT_VOCAB"])
++        result.update(witness(result["final"], len(ids), log_path.read_text(errors="replace"), flags, smoke))
+         stop_type = result["final"].get("stop_type")
+         check(stop_type in {"eos","word","limit"}, f"unexpected natural stop {stop_type}")
+         check(own_port(port, pid), "port ownership changed")

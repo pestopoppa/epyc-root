@@ -1,0 +1,15 @@
+{
+  "recorded_utc": "2026-11-29T02:03:28Z",
+  "from": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/joint-quality-r4/out-smoke/PRIVATE-VISIT-ID-1",
+  "to": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/conditional-quality/r4-post-stream-witness-revision/relocated-failed-out-smoke-PRIVATE-VISIT-ID-1",
+  "failed_marker": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/conditional-quality/r4-smoke-retry-custody-20261129-yzxZDX/failed-r4-terminal-original.json",
+  "stale_preflight_attempt": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/conditional-quality/r4-smoke-retry-custody-20261129-yzxZDX/publisher-smoke-reap.json",
+  "stale_attempt_started_model": false,
+  "inventory_sha256": "d9b4e50b119cb1a6f02e6b5eb9b7e87cdc11c5e1087b28e79f6ce37b43df34bd",
+  "same_filesystem_and_identical_inode": true,
+  "_public_projection": {
+    "scope": "public projection; private raw visit identifier(s) omitted, original canonical receipt retained privately",
+    "original_sha256": "59dbf65ad92a5ff8859fb50ba8245e8621f385765fb17711871fc2427a39c207",
+    "omitted_identifier_count": 1
+  }
+}

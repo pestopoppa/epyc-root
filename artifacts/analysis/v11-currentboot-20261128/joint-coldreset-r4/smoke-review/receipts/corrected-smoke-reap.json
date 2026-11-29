@@ -1,0 +1,29 @@
+{
+  "started_utc": "2026-11-29T02:03:28.059885+00:00",
+  "wrapper_pid": 3690647,
+  "primary_pid": 3690648,
+  "primary_rc": 0,
+  "child_exits": [
+    {
+      "pid": 3690679,
+      "primary": false,
+      "exit_status": 0,
+      "signal": null
+    },
+    {
+      "pid": 3690731,
+      "primary": false,
+      "exit_status": 0,
+      "signal": null
+    },
+    {
+      "pid": 3690648,
+      "primary": true,
+      "exit_status": 0,
+      "signal": null
+    }
+  ],
+  "all_descendants_retired": true,
+  "ended_utc": "2026-11-29T02:04:07.200152+00:00",
+  "elapsed_monotonic_ns": 39140261387
+}

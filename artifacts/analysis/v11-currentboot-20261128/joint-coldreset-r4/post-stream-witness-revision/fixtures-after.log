@@ -1,0 +1,9 @@
+test_failed_marker_witness_still_retires (__main__.RunVisit.test_failed_marker_witness_still_retires) ... ok
+test_native_baseline_witness_and_retirement (__main__.RunVisit.test_native_baseline_witness_and_retirement) ... ok
+test_native_joint_witness_and_retirement (__main__.RunVisit.test_native_joint_witness_and_retirement) ... ok
+test_smoke_joint_witness_and_retirement (__main__.RunVisit.test_smoke_joint_witness_and_retirement) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.024s
+
+OK

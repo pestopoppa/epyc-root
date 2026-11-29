@@ -1,0 +1,64 @@
+test_failed_marker_witness_still_retires (__main__.RunVisit.test_failed_marker_witness_still_retires) ... ERROR
+test_native_baseline_witness_and_retirement (__main__.RunVisit.test_native_baseline_witness_and_retirement) ... ERROR
+test_native_joint_witness_and_retirement (__main__.RunVisit.test_native_joint_witness_and_retirement) ... ERROR
+test_smoke_joint_witness_and_retirement (__main__.RunVisit.test_smoke_joint_witness_and_retirement) ... ERROR
+
+======================================================================
+ERROR: test_failed_marker_witness_still_retires (__main__.RunVisit.test_failed_marker_witness_still_retires)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/conditional-quality/r4-post-stream-witness-revision/test_run_visit.py", line 143, in test_failed_marker_witness_still_retires
+    self.visit(smoke=True, arm="joint", bad_log=True)
+  File "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/conditional-quality/r4-post-stream-witness-revision/test_run_visit.py", line 117, in visit
+    job.run_visit(*args)
+  File "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/conditional-quality/r4-post-stream-witness-revision/failed-r4/job.py", line 257, in run_visit
+    result.update(witness(result["final"], len(ids), log_path.read_text(errors="replace"), knobs, smoke))
+                                                                                           ^^^^^
+NameError: name 'knobs' is not defined
+
+======================================================================
+ERROR: test_native_baseline_witness_and_retirement (__main__.RunVisit.test_native_baseline_witness_and_retirement)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/conditional-quality/r4-post-stream-witness-revision/test_run_visit.py", line 137, in test_native_baseline_witness_and_retirement
+    self.visit(smoke=False, arm="baseline")
+  File "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/conditional-quality/r4-post-stream-witness-revision/test_run_visit.py", line 121, in visit
+    result = job.run_visit(*args)
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/conditional-quality/r4-post-stream-witness-revision/failed-r4/job.py", line 257, in run_visit
+    result.update(witness(result["final"], len(ids), log_path.read_text(errors="replace"), knobs, smoke))
+                                                                                           ^^^^^
+NameError: name 'knobs' is not defined
+
+======================================================================
+ERROR: test_native_joint_witness_and_retirement (__main__.RunVisit.test_native_joint_witness_and_retirement)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/conditional-quality/r4-post-stream-witness-revision/test_run_visit.py", line 140, in test_native_joint_witness_and_retirement
+    self.visit(smoke=False, arm="joint")
+  File "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/conditional-quality/r4-post-stream-witness-revision/test_run_visit.py", line 121, in visit
+    result = job.run_visit(*args)
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/conditional-quality/r4-post-stream-witness-revision/failed-r4/job.py", line 257, in run_visit
+    result.update(witness(result["final"], len(ids), log_path.read_text(errors="replace"), knobs, smoke))
+                                                                                           ^^^^^
+NameError: name 'knobs' is not defined
+
+======================================================================
+ERROR: test_smoke_joint_witness_and_retirement (__main__.RunVisit.test_smoke_joint_witness_and_retirement)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/conditional-quality/r4-post-stream-witness-revision/test_run_visit.py", line 134, in test_smoke_joint_witness_and_retirement
+    self.visit(smoke=True, arm="joint")
+  File "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/conditional-quality/r4-post-stream-witness-revision/test_run_visit.py", line 121, in visit
+    result = job.run_visit(*args)
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/conditional-quality/r4-post-stream-witness-revision/failed-r4/job.py", line 257, in run_visit
+    result.update(witness(result["final"], len(ids), log_path.read_text(errors="replace"), knobs, smoke))
+                                                                                           ^^^^^
+NameError: name 'knobs' is not defined
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.024s
+
+FAILED (errors=4)

@@ -3362,5 +3362,10 @@ The operator's active goal is +20% decode and prefill on CPU and GPU. Current wo
       · done when: the frozen paired plain/profiled diagnostic files per-panel observed occupancy, emitted tokens/rounds, exact source/code-object/route proof, total attention-family and proven/possible candidate intervals, instrumentation limits and optimistic overlap-aware bounds; invalid or unknown panels retain those states and no speed or promotion verdict is inferred.
       · gate: none; owner reviews sealed runner and fresh smoke before native profiling
       · model: Qwen3.8-27B Q8_0 + DFlash2 Q8_0 · region: exclusive MI210 and quiet host, served184–191/membind3
-      · stop rule: maximum two visits, no retries; stop when scoped opportunity is answered, witness fails, trace cap reached or fixed hard window expires. Never change serving geometry to force128K capacity.
+      · stop rule: one separate unscored native GPU readiness smoke (at most180s) required by the booker, then maximum two diagnostic visits with no diagnostic retries; stop when scoped opportunity is answered, witness fails, trace cap reached or fixed hard window expires. Never change serving geometry to force128K capacity.
       · inputs: T/v11-native-matrix-packet-20261128/perf20-screen/c22-attribution
+
+- [x] **C22-Q38FN-JOINT-READY — repair and qualify the selected-image joint-quality launch path** [inference] Readiness only on repaired `5b1b1b733`; the six long-context quality visits remain a separate open gate. ✅ 2026-11-29 [no-belief: launch-wiring readiness only; not model quality or performance] Worker and Rowflow PASS; exact mapped 5b1, CPU116–119/4t, nine live empty-KFD samples, all captured PIDs retired; quality unstarted.
+      · done when: actual repaired-image CPU smoke produces worker and exact-launcher Rowflow PASS after correct rendering/stream/witness capture, with live mapped image/affinity/GPU-fence and all owned model/listener/grant retirement; failed smoke and corrective fixtures are retained.
+      · gate: none
+      · inputs: [smoke review and scope](../../artifacts/analysis/v11-currentboot-20261128/joint-coldreset-r4/smoke-review/README.md)

@@ -1,0 +1,12 @@
+{
+  "verdict": "PASS",
+  "rc": 0,
+  "reason": "synthetic setup evidence at /mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/joint-quality-r4/out-smoke/PRIVATE-VISIT-ID-1",
+  "ok": true,
+  "utc": "2026-11-29T02:04:02Z",
+  "_public_projection": {
+    "scope": "public projection; private raw visit identifier(s) omitted, original canonical receipt retained privately",
+    "original_sha256": "4f790c8d602a04cb6254402a5757c418c162d3529162af97d3927dfbc647832b",
+    "omitted_identifier_count": 1
+  }
+}

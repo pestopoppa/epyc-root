@@ -1,0 +1,25 @@
+{
+  "record": {
+    "slug": "q38fn-joint-readiness-r4",
+    "box": "C22-Q38FN-JOINT-READY",
+    "state": "ready",
+    "task_text": "Qualify corrected selected-image launch path",
+    "ticks": [
+      "C22-Q38FN-JOINT-READY \u2014 repair and qualify the selected-image joint-quality launch path"
+    ],
+    "progress_md": "progress/2026-11/2026-11-29-codex-ni-main.md",
+    "paths": [
+      "artifacts/analysis/v11-currentboot-20261128/joint-coldreset-r4/smoke-review"
+    ],
+    "belief": "no-belief: launch-wiring readiness only; not model quality or performance",
+    "message": "Record corrected native launch-wiring readiness",
+    "verdict": "Worker and Rowflow PASS; exact mapped 5b1, CPU116\u2013119/4t, nine live empty-KFD samples, all captured PIDs retired; quality unstarted."
+  },
+  "done_when": [
+    {
+      "box": "handoffs/active/kernel-champion-and-promotion.md:3368",
+      "result": "unchecked",
+      "reason": "free-text done-when (reviewer judges it)"
+    }
+  ]
+}

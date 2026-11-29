@@ -1,0 +1,35 @@
+{
+  "reason": "Private nanosecond-derived visit directory identifiers matched the account-number scanner. Public receipts omit those private path components explicitly; native originals and hashes are unchanged.",
+  "files": [
+    {
+      "path": "joint-coldreset-r4/post-stream-witness-revision/FAILED-SMOKE-SUMMARY.json",
+      "scope": "public projection; private raw visit identifier(s) omitted, original canonical receipt retained privately",
+      "original_sha256": "9e0715d946a86c57343a3c40fdc0e9a3cf2c7921b82c650cd73437e00f28c417",
+      "omitted_identifier_count": 1
+    },
+    {
+      "path": "joint-coldreset-r4/smoke-review/receipts/failed-smoke-summary.json",
+      "scope": "public projection; private raw visit identifier(s) omitted, original canonical receipt retained privately",
+      "original_sha256": "9e0715d946a86c57343a3c40fdc0e9a3cf2c7921b82c650cd73437e00f28c417",
+      "omitted_identifier_count": 1
+    },
+    {
+      "path": "joint-coldreset-r4/smoke-review/receipts/failed-visit-relocation.json",
+      "scope": "public projection; private raw visit identifier(s) omitted, original canonical receipt retained privately",
+      "original_sha256": "59dbf65ad92a5ff8859fb50ba8245e8621f385765fb17711871fc2427a39c207",
+      "omitted_identifier_count": 1
+    },
+    {
+      "path": "joint-coldreset-r4/smoke-review/receipts/stale-output-refusal.txt",
+      "scope": "public projection; private raw visit identifier(s) omitted, original canonical receipt retained privately",
+      "original_sha256": "76cb8b9e548424061f0eb8734fd8fb44a7909acae55cf9679d9088b012d527c2",
+      "omitted_identifier_count": 1
+    },
+    {
+      "path": "joint-coldreset-r4/smoke-review/receipts/worker-pass.json",
+      "scope": "public projection; private raw visit identifier(s) omitted, original canonical receipt retained privately",
+      "original_sha256": "4f790c8d602a04cb6254402a5757c418c162d3529162af97d3927dfbc647832b",
+      "omitted_identifier_count": 1
+    }
+  ]
+}
