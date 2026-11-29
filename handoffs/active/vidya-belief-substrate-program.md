@@ -4,19 +4,19 @@
 
 - [ ] **VB-QSA-SCORE-ORACLE-WIRE** [non-inference] Preserve the prospective prefill score oracle's original stock/OFF/ON and actual-dispatch evidence through the existing conformance carrier.
       · done when: producer records immutable parent/overlay/toolchain/DSO/case identities and all byte/ID/dispatch/tile/negative-control outcomes; the shared grader and planning-context canary pass without a new ladder or performance/live-model warrant.
-      · gate: prospective source only; extractor/compiler/fixtures are unexecuted and no model run is authorized by this task.
+      · gate: six-case software oracle executed and bounded CPU96 controller validation is separate; source projection/canary remain unimplemented. Future native CPU96 and graph/model proofs retain their own source/recipe/case/team/DSO and scope, with no model or speed authorization from this wiring task.
       · owner: codex-ni-main
       · inputs: `scripts/vidya/adapters/README.md`; private `perf20-screen/qsa-score-epilogue-oracle-PROPOSED`.
 
 - [ ] **VB-QSA-KEY-ORACLE-WIRE** [non-inference] Capture the prospective same-source QSA oracle's native source/input/case/output custody and project it through the existing software-conformance carrier.
       · done when: the producer writes immutable source/tree/DSO/protocol and fixed-case identities with every outcome; exact key/top-k, hit/rebuild/omission and deliberate-fault results are preserved; the existing shared grader and planning-context canary pass without a new ladder or live/performance claims from synthetic fixtures.
-      · gate: no model/GPU run or historical measurement-warrant reconstruction; the first bounded oracle has executed, but this carrier projection and planning canary remain unimplemented.
+      · gate: no historical measurement-warrant reconstruction; bounded operator and synthetic live-context checks have executed, but carrier projection/canary remain unimplemented. The prospective normal-server successor must retain real stock/OFF/ON identities and positive queue/epoch/view/trim/reset coverage before quality/conformance projection; no timing or accepted-work warrant.
       · owner: codex-ni-main
       · inputs: `scripts/vidya/adapters/README.md`; private selected `perf20-screen/qsa-committed-key-oracle-20261129-r2`.
 
 - [ ] **VB-I8PC-STAGE-ORACLE-WIRE** [non-inference] Capture the prospective exact-parent packed-I8PC-to-F16 oracle and preserve native device semantics separately from independent IEEE diagnostics and later timing.
       · done when: parent/compiler/image/input/protocol identities, full bit comparisons, independent diagnostics, route and captured-device/custody records are written before projection; existing carrier/shared grade and planning-context canary pass with no new ladder or byte-proxy speed warrant.
-      · gate: prospective only; no GPU admission or numerical-rule amendment; old/new failures and missing evidence remain visible.
+      · gate: conformance oracle completed under its own ordinary admission; original carrier/canary remain unimplemented. The prospective matched stage-timing successor separately binds every raw A/A/reversed observation, source/binary/protocol/exposure, live device/CPU/grant and retirement through the existing measurement carrier; no served inference, new ladder or numerical-rule amendment.
       · owner: codex-ni-main
       · inputs: `scripts/vidya/adapters/README.md`; private `perf20-screen/perf20-c22-i8pc-f16-stage-oracle-20261129`; predecessor source/review remain preserved.
 

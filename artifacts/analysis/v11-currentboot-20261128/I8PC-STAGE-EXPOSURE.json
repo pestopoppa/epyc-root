@@ -1,0 +1,78 @@
+{
+  "complete_record_gzip": "I8PC-STAGE-EXPOSURE.json.gz",
+  "complete_record_gzip_sha256": "da44734cb440610ed9c80dc25b0c2478b47d6907a4343b5dba8b1d0625ff1d6a",
+  "complete_record_sha256": "2292987405c3affd9e5be33f7e7943923452ccff0f86b838567c2cfdb80d26c8",
+  "inputs_sha256": {
+    "c22-attribution-postcapture-audit/reanalysis-v1/REANALYSIS.json": "889482eaeaecc5a85363dbc2e2fb09316cb19b19a0b679c53fb4a3a4a7705bbb",
+    "c22-attribution/out/native/P1024-events.json": "fab222a9ec192df94e4c82de6f6f099189aa5e0d8b19b234dd0e98808545fda0",
+    "gpu-prefill-proposal-v1/EXPOSURE.json": "01d557ec99cd70ddf645de27def7e60b8328f134d94179d0c794b0b8ba76498a",
+    "n512-original-exposure-recheck-20261129/PROOF.json": "6d2f51be0e9badb635c84bf7e10f8667696baa7d856c7b61ac7c03e6bb7212bf"
+  },
+  "interval_count": 736,
+  "joined_stage_exclusive_ns": 201923185,
+  "joined_stage_union_ns": 201923903,
+  "physical_tensor_pointer_present": false,
+  "rows": {
+    "10240x5120:508": {
+      "count": 48,
+      "exclusive_ns": 10552411,
+      "union_ns": 10552411
+    },
+    "10240x5120:512": {
+      "count": 48,
+      "exclusive_ns": 10527766,
+      "union_ns": 10527766
+    },
+    "12288x5120:508": {
+      "count": 16,
+      "exclusive_ns": 4212037,
+      "union_ns": 4212037
+    },
+    "12288x5120:512": {
+      "count": 16,
+      "exclusive_ns": 4212929,
+      "union_ns": 4213317
+    },
+    "17408x5120:508": {
+      "count": 128,
+      "exclusive_ns": 47305628,
+      "union_ns": 47305842
+    },
+    "17408x5120:512": {
+      "count": 128,
+      "exclusive_ns": 47361788,
+      "union_ns": 47361846
+    },
+    "5120x17408:508": {
+      "count": 64,
+      "exclusive_ns": 23718439,
+      "union_ns": 23718439
+    },
+    "5120x17408:512": {
+      "count": 64,
+      "exclusive_ns": 23701367,
+      "union_ns": 23701425
+    },
+    "5120x6144:508": {
+      "count": 64,
+      "exclusive_ns": 8626475,
+      "union_ns": 8626475
+    },
+    "5120x6144:512": {
+      "count": 64,
+      "exclusive_ns": 8612871,
+      "union_ns": 8612871
+    },
+    "6144x5120:508": {
+      "count": 48,
+      "exclusive_ns": 6545178,
+      "union_ns": 6545178
+    },
+    "6144x5120:512": {
+      "count": 48,
+      "exclusive_ns": 6546296,
+      "union_ns": 6546296
+    }
+  },
+  "source": "retained P1024 joined stage geometry/corrected host submission windows"
+}
