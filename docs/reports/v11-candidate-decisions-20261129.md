@@ -1,6 +1,8 @@
 # Experimental 5b1 operator decisions
 
-Run this command and type `Daniele` at the terminal to attest. Omit `--apply` for a read-only preview. Append `--only matrix` or `--only n10` to limit either mode to one decision. Run it as your normal user from any directory. The launcher verifies the Python script and runs those same bytes. The script invokes sudo only to install a root-owned receipt.
+Daniele attested to both decisions on November 29 at 12:49 UTC. The reviewed command verified both installed records against the frozen inputs. The archived files preserve the original bytes. [N10 receipt](../../artifacts/operator/v11-candidate-decisions-20261129/n10-c22-v6-c23-5b1-20261129.json) · [Six-family matrix receipt](../../artifacts/operator/v11-candidate-decisions-20261129/rowprefix-v11-.json)
+
+To repeat the original procedure, run this command and type `Daniele` at the terminal to attest. Omit `--apply` for a read-only preview. Append `--only matrix` or `--only n10` to limit either mode to one decision. Run it as your normal user from any directory. The launcher verifies the Python script and runs those same bytes. The script invokes sudo only to install a root-owned receipt.
 
 ```bash
 bash /workspace/.worktrees/v11-operator-bundle-20261129/scripts/operator/run_ratify_v11_candidate_decisions_20261129.sh --apply
@@ -13,4 +15,4 @@ Each receipt is installed once. Rerunning the command recognizes matching receip
 
 The N512 transfer family has used its three countable GPU readiness attempts for November 29 UTC. If the kernel owner has a fully reviewed successor, the separate decision is to wait for the next UTC budget window or authorize one logged R6 smoke for that exact successor. The command above leaves the R6 budget and row queue outside its scope. R3 has zero scored visits and the served comparison remains unresolved. [R6 publisher gate](../../scripts/coordination/rowflow/family_strikes.py) · [N512 transfer R3](../../artifacts/analysis/v11-currentboot-20261128/perf20-screen/gpu-prefill-solution-prep/n512-transfer-r3/README.md)
 
-Next: Daniele reviews and attests to the selected decisions. The kernel owner consumes the resulting receipts.
+Next: the kernel owner consumes the verified receipts at the ordinary admission boundary.
