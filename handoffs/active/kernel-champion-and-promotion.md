@@ -3339,6 +3339,47 @@ These are the signed experimental model/device checks. Production promotion and 
       · owner: codex-ni-main
       · inputs: private packet `perf20-screen/qsa-committed-key-oracle-20261129-r2` and first-attempt receipts under the native-matrix packet root; H4/IQK1/top-k mode1, compiled and executed once after R5 handback. The six-block k5/effective8 fixture does not establish real k2048 coverage.
 
+- [ ] **C23-QSA-SCORE-REGISTERED-QUAL** [inference] Qualify the registered experimental QSA scorer CPU callback against stock and frozen arithmetic at the selected physical 96-worker topology.
+      · done when: the original arithmetic/route/negative controls for fixtures 0–6 replay, the compiled registered callback covers its fixed cases 0–10, and cases 6–10 prove all 96 actual physical worker ranks plus exact stock/OFF/ON reduced scores, final scores and ordered IDs. Case 6 agrees with its original bytes. All owned descendants retire under the keeper.
+      · gate: ordinary model-free CPU0–95 quiet fenced row. The wide frames have separate file and memory caps. Stop on the first invariant, fixture or custody failure.
+      · owner: codex-ni-main
+      · row: c23-qsa-score-registered-qual-20261129
+      · inputs: reviewed private 5b1 scorer CPU overlay, compiled manifest d8c7007423da34d6ce1d99fb2b6dbd3511c8639f6b9b77a511c73f5426ca9149, frozen original oracle and exact CPU96 case 6, registered-qualification packet.
+      · stop-on-answer when all frozen and registered byte/route/96-worker/custody checks complete; stop-on-futility on first source, coverage, numerical or custody failure; gate-class = futility-only
+      · model: model-free synthetic F32 scorer fixtures · build: selected5b1 base plus private source-bound scorer CPU image; manifest d8c7007423da34d6ce1d99fb2b6dbd3511c8639f6b9b77a511c73f5426ca9149
+
+- [ ] **C23-QSA-SCORE-SERVING-READINESS** [inference] Prove the registered QSA scorer takes the intended Q38FN CPU96 cached-suffix route on the normal server with exact stock/OFF/ON output identity.
+      · done when: the model-free compiled gate is complete and fresh stock, same-image OFF and same-image ON processes retain exact 384-token greedy output and MTP work. ON traces the sole CPU backend, 12 ratio-four layers, M=11520 and native T=2044/4 within the fixed cached 2048-token suffix. Trace, image, phase, control reuse and retirement receipts reconcile.
+      · gate: ordinary quiet fenced CPU96 owner-bound readiness. Trace only during ON readiness. Unscored. Stop on first mismatch.
+      · owner: codex-ni-main
+      · row: c23-qsa-score-serving-readiness-20261129
+      · inputs: registered qualification receipt, selected 43fc native Q38FN runtime pins and sealed private comparison controller.
+      · stop-on-answer when fixed stock/OFF/ON384-token quality and actual route checks complete; stop-on-futility on first image, work, output, route, source or custody mismatch; gate-class = futility-only
+      · model: Q38FN UD-IQ4_XS plus shared Q8_0 MTP · build: selected5b1 base plus private source-bound scorer CPU image; manifest d8c7007423da34d6ce1d99fb2b6dbd3511c8639f6b9b77a511c73f5426ca9149
+
+- [ ] **C23-QSA-SCORE-SERVING-TIMING** [inference] Measure fixed cached 2,048-token Q38FN suffix prefill throughput with the registered scorer OFF and ON on the same qualified CPU96 image.
+      · done when: two stock/OFF, two OFF/OFF and six counterbalanced OFF/ON whole-process pairs keep the exact 44,032-token cache prefix, native 2,044+4 prompt views, first-token identity and clean trace-off custody. File the existing 2% A/A decision, paired interval and scoped disposition after the full fixed schedule.
+      · gate: ordinary quiet fenced CPU96. Image and boot match the accepted readiness. No positive interim grading. Exact sources and fixed procedure are not changed at resume.
+      · owner: codex-ni-main
+      · row: c23-qsa-score-serving-timing-20261129
+      · inputs: passed real scorer readiness, private COMPARISON.json and CPU artifact binding.
+      · stop-on-answer when the full fixed20-process schedule and paired analysis complete; stop-on-futility on first invalid source, geometry, identity, work, STOP, deadline or custody failure; gate-class = futility-only
+      · model: Q38FN UD-IQ4_XS plus shared Q8_0 MTP · build: selected5b1 base plus private source-bound scorer CPU image; manifest d8c7007423da34d6ce1d99fb2b6dbd3511c8639f6b9b77a511c73f5426ca9149
+
+- [ ] **C23-QSA-KEY-UNINSTRUMENTED-TRANSFER** [inference] Measure the fixed deep and shallow Q38FN CPU96 serving response comparison with the proven committed-key cache switched OFF and ON in one uninstrumented image.
+      · done when: the selected 5b1 CPU96 joint recipe, uninstrumented R2 image, two frozen prompt wires, exact output IDs and native work counters match across all admitted fresh-process pairs, the fixed paired ratio and A/A analysis replays or the declared futility/refusal stops the row, and captured servers, port and grant are retired.
+      · model: selected Q38FN UD-IQ4_XS with shared Q8_0 MTP; one cold 46,080-token prompt and one cold 8,192-token prompt sequentially on the same slot, each with exactly 384 greedy output IDs.
+      · build: retained exact noninstrumented R2 cache overlay on 5b1; both arms load the same eight content-bound runtime artifacts, with no diagnostic trace instrumentation. R3 is correctness evidence only.
+      · region: ordinary fenced quiet physical CPUs 0–95, t96, interleave-all, np1, c262144, split F16, b/ub2048, one server at any instant, no GPU token.
+      · metric(dir): full fixed-work elapsed milliseconds lower; separate server prompt and decode milliseconds lower; paired OFF/ON ratio above one favors ON.
+      · gate: owner-reviewed fixed diagnostic schedule of four fresh OFF/OFF pairs and six counterbalanced OFF/ON pairs, with same-image and fixed-work parity. Scope is an exploratory served comparison; the canonical matched noise-floor and headline thresholds stay in force for any later qualification.
+      · est: projected 7,500–9,000 seconds from retained lifecycle occupancy only, book 9,000–12,900 seconds, hard controller cap 12,600 seconds.
+      · stop rule: abort and preserve the first source, grant, hardware, coverage, mismatch, cap or custody failure. Futility only after the first eight blocks (four matched A/A and four balanced A/B), when every primary deep pair is no faster and the upper descriptive 95% interval is at or below one; otherwise finish the fixed schedule.
+      · owner: codex-ni-main
+      · row: perf20-c23-qsa-key-uninstrumented-transfer-20261129
+      · inputs: private qsa-key-served-transfer-20261129-PROPOSED PLAN.json, IMAGE-BINDING.json, SOURCE.sha256 and the retained R3 correctness result.
+      · stop-on-answer when fixed four A/A plus six A/B pairs and saved analysis complete; stop-on-futility on declared first-eight-block futility condition or first source, work, identity, budget or custody failure; gate-class = futility-only
+
 - [x] **C22-QSA-SCORE-EPILOGUE-CPU96** [inference] Verify the frozen model-free QSA scorer case6 at the actual96-worker CPU operator topology. ✅ 2026-11-29 [belief: cc] PASS_SCOPED_OPERATOR:96 observed workers, exact stock/OFF/ON bytes; artifacts/analysis/v11-currentboot-20261128/cpu96-scorer-native/README.md
       · done when: normal keeper grant/live execution cover physical0–95 with qualified stock/witness CPU/base mappings and device fence; actual GGML team/tile receipts and exact reduced/final/ordered-ID bytes pass; every child is reaped, or a scoped first setup/coverage/numerical failure is preserved.
       · model: none; fixed synthetic M1536,T19,N76,K128,H4,r4,6143 physical cells and2051-index cutoff, no model load.
@@ -3438,15 +3479,26 @@ The operator's active goal is +20% decode and prefill on CPU and GPU. Current wo
       · stop rule: one frozen correctness matrix; stop on source/route/custody failure or hard cap, record all numerical outcomes across its three arms. No timing before complete PASS.
       · inputs: [C22 measured scope](../../docs/reports/perf20-c22-attribution-20261129.md), retained RF7 source/oracle inventory and source port10595c119ce4a0bad8886233db1ead14fc407fff
 
-- [ ] **PERF20-C22-RF7-PREC0-TAIL — check recurrence on eight historical RF7 PREC0 cases** [inference] Compare two fresh incumbent arms with PREC0 on the exact eight case headers.
-      · done when: all eight frozen seed-42 OFF_A/OFF_B/PREC0 singleton triples have valid exclusive MI210 custody, both incumbents pass the original 0.0005 CPU oracle and each treatment has an explicit pass or numeric counterexample documented with exact case identity, positive per-process route and retained retirement evidence and `/usr/bin/python3 -I -B /mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/rf7-prec0-eightcase-r1-keeper-20261129/check_complete.py` verifies the retained packet.
+- [ ] **PERF20-C22-RF7-PREC0-FULL — run the frozen 102-occurrence exact-C22 RF7 PREC0 operator oracle** [inference] Compare OFF, RF1 and PREC0 in three fresh processes with unchanged reference and seed.
+      · done when: verified raw receipts cover all 102 frozen occurrences per arm, including the repeated header, 15 C22 targets and eight historical failure labels. Preserve each separate control and treatment outcome with source, route, and retirement custody. The sealed verifier `/usr/bin/python3 -I -B /mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/rf7-prec0-full-oracle-r3-keeper-20261129/check_complete.py` must confirm a complete scientific disposition.
+      · gate: separate 32K PREC0 singleton readiness before normal keeper grant, correctness only
+      · model: synthetic F32 Q, F16/Q8_0 K/V, F16 causal mask and F32 output · build: experimental 5333392c0 on exact ce6 C22 · region: exclusive MI210 and NUMA3 host claim
+      · metric(dir): NMSE lower and valid occurrence coverage higher · rule: unchanged 0.0005 NMSE/nonfinite oracle, seed 42 and 102 frozen occurrences per arm · est 420s native packet, 120s per arm, indexed booking up to 660s
+      · stop rule: stop on independent scope, route, missing/extra occurrences, process/custody or cap failure. Preserve a controlled numerical failure separately from an invalid control or incomplete work.
+      · inputs: [frozen PREC2 matrix method](../../docs/reports/perf20-c22-rf7-correctness-20261129.md) and the retained PREC0 singleton receipts
+      · brief: PERF20-C22-RF7-PREC0-FULL
+      · owner: codex-ni-main · row: ak-c22-ce6-vattn-rf7-prec0-eightcase-gpu-20261129-r3
+      · stop-on-answer when all102 frozen occurrences in each ofthree arms have a complete disposition; stop-on-futility on first invalid source, control, scope, coverage, custody or budget; gate-class = futility-only
+
+- [x] **PERF20-C22-RF7-PREC0-TAIL — check recurrence on eight historical RF7 PREC0 cases** [inference] Compare two fresh incumbent arms with PREC0 on the exact eight case headers. ✅ 2026-11-29 [belief: cc] PASS_SCOPED_8_ONLY:24 successful comparisons; artifacts/analysis/v11-currentboot-20261128/rf7-prec0-native/README.md
+      · done when: all eight frozen seed-42 OFF_A/OFF_B/PREC0 singleton triples have valid exclusive MI210 custody, both incumbents pass the original 0.0005 CPU oracle and each treatment has an explicit pass or numeric counterexample documented with exact case identity, positive per-process route and retained retirement evidence and `/usr/bin/python3 -I -B /mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/rf7-prec0-eightcase-r2-keeper-20261129/check_complete.py` verifies the retained packet.
       · gate: correctness-only, one distinct 32K/width-eight PREC0 readiness case with positive route and retirement before normal keeper admission
       · model: synthetic F32 Q, Q8_0 K/V, F16 causal mask and F32 output · build: experimental 5333392c0 on exact ce6 C22 · region: exclusive MI210 and declared NUMA3 host claim
       · metric(dir): numerical error lower, complete witnessed case coverage higher · rule: unchanged NMSE 0.0005 and nonfinite rules, both OFF controls valid per singleton · est 420s native packet cap in a 660s indexed window, separate 120s readiness
       · stop rule: stop at first custody, control, route, budget or technical failure and retain completed triples. A verified treatment counterexample does not stop the remaining exact cases.
       · inputs: retained historical FAIL_CORRECTNESS_TBO and [exact-C22 RF7 correctness report](../../docs/reports/perf20-c22-rf7-correctness-20261129.md)
       · brief: PERF20-C22-RF7-PREC0-TAIL
-      · owner: codex-ni-main        · row: ak-c22-ce6-vattn-rf7-prec0-eightcase-gpu-20261129-r1
+      · owner: codex-ni-main        · row: ak-c22-ce6-vattn-rf7-prec0-eightcase-gpu-20261129-r2
       · harness: eight fresh singleton triples, two incumbent controls per treatment and independent complete verifier
 
 - [x] **PERF20-C22-RF7-PREC2-BOUND — bound selective RF7 PREC2 savings against the retained128K C22 attention mix** [non-inference] Source and retained-trace arithmetic; no new native timing. ✅ 2026-11-29 [belief: cc] TRACE_CONDITIONED_NO_20_TIMING: optimistic319.467ms vs419.785–421.529ms required; no served speed claim

@@ -14,7 +14,7 @@ approach: >
   as three fresh processes in OFF_A, OFF_B and PREC0 order, under suite seed 42 with the same singleton index.
   Both incumbents must pass the unchanged reference. Require exact geometry, artifact linkage and live process receipts.
   Capture verified numeric failures as scoped counterexamples and stop on a technical, control or custody failure.
-acceptance: /usr/bin/python3 -I -B /mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/rf7-prec0-eightcase-r1-keeper-20261129/check_complete.py
+acceptance: /usr/bin/python3 -I -B /mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/perf20-screen/rf7-prec0-eightcase-r2-keeper-20261129/check_complete.py
 non_goals:
 - No timing, broader numeric qualification, threshold change, reboot or production fold.
 tier: terra
