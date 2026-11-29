@@ -714,7 +714,7 @@
       "weight": 6
     }
   ],
-  "generated_at": "2026-11-29T13:02:19Z",
+  "generated_at": "2026-11-29T14:36:58Z",
   "nodes": [
     {
       "age_days": 3,
@@ -1687,15 +1687,15 @@
         "EVL-47",
         "INF-48#rocm-verify-profile-backend"
       ],
-      "closed": 339,
-      "dispatchable": 14,
+      "closed": 341,
+      "dispatchable": 13,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "rocm-kernel-authoring.md",
       "id": "INF-48",
       "last_advanced": "2026-11-29",
-      "next_action": "Measure matched I8PC staging cost and decode headroom; retain tuned serving and the standalone A3B gate hold",
-      "open": 14,
+      "next_action": "Resume the retained CPU96 scorer and normal-server cache-fidelity checks from the kernel checkpoint",
+      "open": 13,
       "priority": 0.8728,
       "priority_basis": {
         "basis": "T5 inference-ready best open item (I): RVP-RACE-1 \u2014 Measure whether the correctness gate can see a race at all (intake-2557#recor",
@@ -1730,13 +1730,13 @@
           "blocked_by": [
             "EVL-47"
           ],
-          "dispatchable": 11,
+          "dispatchable": 10,
           "gates": [
             "EVL-47"
           ],
-          "line": 60,
+          "line": 62,
           "name": "rocm-verify-profile-backend",
-          "open": 11,
+          "open": 10,
           "readiness": "blocked"
         },
         {
@@ -1749,7 +1749,7 @@
             "INF-48#rocm-verify-profile-backend",
             "EVL-47"
           ],
-          "line": 1439,
+          "line": 1456,
           "name": "agentic-rocm-kernel-authoring",
           "open": 1,
           "readiness": "blocked"
@@ -1764,7 +1764,7 @@
             "INF-48#rocm-verify-profile-backend",
             "EVL-47"
           ],
-          "line": 2600,
+          "line": 2617,
           "name": "mi210-q8-dequant-gemv-roofline",
           "open": 2,
           "readiness": "blocked"
@@ -1773,7 +1773,7 @@
           "blocked_by": [],
           "dispatchable": 0,
           "gates": [],
-          "line": 2975,
+          "line": 2992,
           "name": "gemma-challenge-kernel-techniques-v7",
           "open": 0,
           "readiness": "no_open"
@@ -1782,7 +1782,7 @@
           "blocked_by": [],
           "dispatchable": 0,
           "gates": [],
-          "line": 3411,
+          "line": 3428,
           "name": "frontier-f6-upstream-publication",
           "open": 0,
           "readiness": "no_open"
@@ -1791,7 +1791,7 @@
           "blocked_by": [],
           "dispatchable": 0,
           "gates": [],
-          "line": 3506,
+          "line": 3523,
           "name": "llama-cpp-dsa-contribution",
           "open": 0,
           "readiness": "no_open"
