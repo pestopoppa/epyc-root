@@ -3364,7 +3364,7 @@ These are the signed experimental model/device checks. Production promotion and 
       · est: 35min maximum including cleanup; per visit readiness120s, deep360s, shallow120s subject to absolute cutoff; six HTTP completions maximum, no retries.
       · stop rule: first stream/source/recipe/trace/custody/STOP/deadline failure, retaining first differences without payload; no retry to obtain rejection coverage and no native before all offline source/reader/binary checks pass.
       · gate: diagnostic source/controller/reader in preparation; no diagnostic build, source seal, GO, publication or native admission yet. Matrix-only ratification is neither borrowed nor implied.
-      · owner: codex-ni-main        · row: perf20-c22-qsa-key-live-server-20261129
+      · owner: codex-ni-main        · row: perf20-c22-qsa-key-live-server-20261129-r3
       · inputs: private qsa-key-live-server-oracle-PROPOSED FIXTURE.md, TRACE.md and INPUT-BINDING.json; [R2 bounded proof](../../artifacts/analysis/v11-currentboot-20261128/CPU-QSA-KEY-LIVE-R2.md).
 
 - [x] **C22-QSA-KEY-LIVE** [non-inference] Validate the default-OFF committed post-RoPE key cache through actual CPU graph and memory lifecycle hooks before an unscored server comparison. ✅ 2026-11-29 [belief: cc] PASS_SYNTHETIC_LIVE_CONTEXT_R2:8/8, full server link, exact keys/logits and lifecycle; R1 preserved;1/4 workers only; HTTP/model/performance untested
