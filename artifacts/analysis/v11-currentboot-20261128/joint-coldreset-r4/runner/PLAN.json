@@ -1,0 +1,51 @@
+{
+  "schema": "epyc.q38fn.joint_quality.plan.v2",
+  "candidate": "5b1b1b733334e7ec703672b38d0ee085cd6f21b0",
+  "primary_order": [
+    [
+      "archive-retrieval",
+      "baseline"
+    ],
+    [
+      "night-report-continuation",
+      "baseline"
+    ],
+    [
+      "night-report-continuation",
+      "joint"
+    ],
+    [
+      "archive-retrieval",
+      "joint"
+    ],
+    [
+      "archive-retrieval",
+      "baseline-repeat"
+    ],
+    [
+      "night-report-continuation",
+      "baseline-repeat"
+    ]
+  ],
+  "diagnostic_order": [
+    "window-only",
+    "vocab-only"
+  ],
+  "port": 28568,
+  "visit_cap_seconds": 3000,
+  "scope": "Q38FN architect_general CPU96, 1 slot, 262144 split f16 KV, fresh process per visit; pinned chat-rendered fixture and greedy seed 42, reasoning off.",
+  "quality_decision": "Carry on these cases only if both cold C22 baseline visits and the joint arm pass both cases. A joint loss with two passing baselines triggers only the two frozen single-knob diagnostics on that case and retains the baseline. A baseline miss or invalid witness is inconclusive. No throughput threshold.",
+  "grading": "Strip surrounding whitespace for exact retrieval. An independent continuation grader receives only opaque IDs, content and the shared rubric, recording all four facts and the absence of each forbidden invention. Arm keys stay separate until judgments are sealed.",
+  "witness": "Live tokenization, native prompt_n >40000 with no reuse/truncation, device/affinity/DSO/process ownership, positive MTP drafts and source-backed position/window witness, vocab ACTIVE path/K count, streamed output IDs, final timings and local time-to-first-content. Synthetic publisher smoke never reads these frozen prompts.",
+  "stop": "One primary visit per cell. Pause to obtain blind grades; diagnose only observed joint regressions. Preserve incomplete steps and stop on timeout, identity/witness failure or STOP. Owner-directed aged-boot execution is outside the standard uptime preflight.",
+  "rendering": {
+    "template_sha256": "12827f24b742ea4e80cdc12dbcf9622227056b9f797252a3149263d4f9aaadce",
+    "chat_options": {
+      "enable_thinking": false,
+      "add_generation_prompt": true,
+      "role": "user"
+    },
+    "path": "/props pin -> /apply-template -> /tokenize -> /completion native SSE with output IDs",
+    "scope": "Same chat render parser and reasoning kwarg as Q2. Native completion preserves token IDs and timings; chat response parsing is outside this scope."
+  }
+}

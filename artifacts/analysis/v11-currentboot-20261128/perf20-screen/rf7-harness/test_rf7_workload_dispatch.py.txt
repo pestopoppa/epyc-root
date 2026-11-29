@@ -1,0 +1,101 @@
+"""Place beside epyc-root's test_ak_gate.py for a model-free regression."""
+import importlib.util
+import json
+import os
+from pathlib import Path
+import runpy
+
+import pytest
+import test_ak_gate as fixtures
+
+
+def load_harness(path):
+    spec = importlib.util.spec_from_file_location("rf7_gate_workload_under_test", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_generated_op_and_served_smoke_choose_matching_workloads(tmp_path):
+    declared_op = fixtures.op_spec()["op_unit"]
+    op_dir = tmp_path / "ak-test-rf7-op-gpu-20261126"
+    assert fixtures.MK.gate_main([
+        "new", "--id", op_dir.name, "--task", "x.md:T", "--model", "test-model",
+        "--root", str(tmp_path), "--metric", "op_gbps", "--op-unit", json.dumps(declared_op),
+        "--knob", "GGML_HIP_Q8MC:" + fixtures.Q8MC_ARMED,
+        "--arm", "OFF:", "--arm", "ON:GGML_HIP_Q8MC=1", "--baseline", "OFF",
+        "--no-rehearse",
+    ]) == 0
+    op = runpy.run_path(str(op_dir / "job.py"))["SPEC"]
+    assert op["workload"] == {"n_predict": op["workload"]["n_predict"]}
+
+    served_dir, _ = fixtures.gen_row(tmp_path / "served")
+    served = runpy.run_path(str(served_dir / "job.py"))["SPEC"]
+    assert served["workload"].get("prompts") or served["workload"].get("input")
+    expected_prompt = fixtures.G.workload_prompts(served, str(served_dir))[0]
+    expected_prompt = expected_prompt[:int(served["smoke"]["prompt_chars"])]
+
+    sources = [op_dir / "ak_gate.py"]
+    if candidate := os.environ.get("RF7_GATE_CANDIDATE"):
+        sources.append(Path(candidate))
+
+    for index, source in enumerate(sources):
+        gate_module = load_harness(source)
+        op["correctness"] = {
+            "kind": "tbo", "ops": "FLASH_ATTN_EXT", "arms": ["OFF", "ON"],
+            "argv": [str(Path(fixtures.FIX_BIN) / "test-backend-ops"), "test"],
+            "min_cases": 102,
+        }
+        proc_stub = lambda *a, **k: pytest.fail("unexpected native launch")
+        visit_stub = lambda *a, **k: pytest.fail("op smoke dispatched a server visit")
+        op_row = tmp_path / f"op-calls-{index}"
+        gate = gate_module.Gate(
+            op, str(op_row), env={}, stream=fixtures.QUIET, run_fn=proc_stub, visit_fn=visit_stub,
+        )
+        op_calls, correctness_calls = [], []
+
+        def op_stub(uid, arm, shape, block):
+            op_calls.append(arm)
+            witness = gate_module.witness_for(
+                op, arm, gate_module._synthetic_log(op, arm), unit_type="op",
+            )
+            return {
+                "unit_id": uid, "kind": "op", "arm": arm, "shape": shape["filter"],
+                "block": block, "metric": 1.0, "gate_unit": True, "witness": witness,
+            }
+
+        def correctness_stub(uid, kind, arm, extra):
+            correctness_calls.append((kind, arm))
+            return {
+                "unit_id": uid, "kind": kind, "arm": arm, "gate_unit": True, "rc": 0,
+                "n_cases": 1, "n_ok": 1, "n_fail": 0, "pass": True,
+            }
+
+        gate.run_op = op_stub
+        gate.run_correctness_unit = correctness_stub
+        # The old vendored helper also made reuse identities unreadable for op-only units.
+        assert gate.unit_key("c-tbo-OFF", "c-tbo", "OFF", {}) is not None
+        assert gate.smoke() == 0
+        assert op_calls == ["OFF", "ON"]
+        assert correctness_calls == [("c-tbo", "OFF"), ("c-tbo", "ON")]
+
+        with pytest.raises(gate_module.SpecError, match="workload needs prompts or an input file"):
+            gate_module.Gate(
+                dict(served, workload={"n_predict": 8}), str(served_dir), env={},
+            )
+
+        served_calls = []
+        served_case = dict(served, correctness=None)
+        served_gate = gate_module.Gate(
+            served_case, str(served_dir), env={}, stream=fixtures.QUIET, run_fn=proc_stub,
+        )
+        visit = gate_module.stub_visit(served_case, served_gate.out, {})
+
+        def served_stub(uid, arm, prompts, *args, **kwargs):
+            served_calls.append((arm, prompts))
+            return visit(uid, arm, prompts, *args, **kwargs)
+
+        served_gate.visit_fn = served_stub
+        served_gate.run_op = lambda *a, **k: pytest.fail("served smoke dispatched an op visit")
+        assert served_gate.smoke() == 0
+        assert served_calls == [(arm, [expected_prompt]) for arm in served_case["arms"]]

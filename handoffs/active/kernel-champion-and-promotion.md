@@ -3314,7 +3314,7 @@ Signed C22 experimental checks — campaign closeout
       · gate: none
       · inputs: [corrected controller and current-boot runbook](../../artifacts/analysis/v11-campaign-checks-20261128/CURRENT-BOOT-RUNBOOK.md)
 
-The C21 host-depth gate completed KEEP on 2026-11-29 (+4.579% d32k, identical streams). Its actual-C22 port `9884e9445` and fresh confirmation remain separate, before final image selection. Existing `21dee95ae` quality and matrix bindings are retained; a selected-image change requires a prospective rebind and a newly matching scoped matrix runtime release, not an image substitution. [CPU result and carry scope](../../docs/reports/q38fn-host-depth-20261129.md).
+The C21 host-depth gate completed KEEP (+4.579% d32k), but the actual-C22 `9884e9445` confirmation stopped FAIL_DIGEST after four visits on 2026-11-29. No balanced speed estimate or causal feature attribution exists; retain `21dee95ae`. A separate shared MTP cold-state correctness repair is being qualified as a new child `5b1b1b733`, without the rejected history feature. Existing `21dee95ae` quality and matrix bindings are retained; a selected-image change requires a prospective rebind and a newly matching scoped matrix runtime release, not an image substitution. [CPU result and carry scope](../../docs/reports/q38fn-host-depth-20261129.md).
 
 These are the signed experimental model/device checks. Production promotion and its held checklist remain separate. Native qualification follows the N10/preservation decisions and full candidate binding. The operator directed execution without reboot; retain the unmet normal uptime check in each current-boot receipt.
 
@@ -3348,4 +3348,19 @@ These are the signed experimental model/device checks. Production promotion and 
       · metric(dir): accepted task outcomes higher; elapsed seconds lower; draft acceptance diagnostic · rule: no clear correctness regression versus matched baseline repeats; inconclusive retains incumbent configuration · est: provisional 4 h, rebook from qualified >40k readiness
       · stop rule: Freeze tasks, expected answers, stream limits and repeat plan before scoring. Stop at those registered endpoints or on inactive controls/custody failure. Diagnose a joint regression with frozen single-knob controls; do not expand into a new performance search.
       · inputs: [signed plan](../../artifacts/operator/ratify_c22_champion_20261126.json), [source and remaining-cell inventory](../../artifacts/analysis/v11-campaign-checks-20261128/README.md)
-      · ❄ frozen until: the actual-C22 host-depth carry resolves, its selected full-candidate binding is sealed, and the dedicated CPU96 window opens; corrected chat-rendering controls and live preflight remain mandatory.
+      · ❄ frozen until: the dedicated CPU96 window opens after qualified smoke and corrected chat-rendering/live preflight. The history-lookup carry resolved FAIL_DIGEST; repaired image `5b1b1b733` is explicitly bound in r4 without the rejected feature. [Review and frozen scope](../../artifacts/analysis/v11-currentboot-20261128/joint-coldreset-r4/GO-CHECKLIST.md).
+
+### +20% kernel goal — current campaign continuation
+
+The operator's active goal is +20% decode and prefill on CPU and GPU. Current working targets are Q38FN CPU96 and tuned 27B DFlash2 MI210 with matched quality/concurrency; an optional scope clarification is pending. No dimension is established. Prior gains against stock/OFF, C21 or another device/shape are not incremental tuned-C22 gains. [Evidence and scope](../../docs/reports/perf20-kernel-program-20261129.md).
+
+- [x] **MTP-COLD-PREDECESSOR-RESET — repair absolute-position-zero draft-MTP predecessor state and validate the real packer** [non-inference] Isolated child `5b1b1b733` of `21dee95ae`; no rejected KV-prev feature, no production change. ✅ 2026-11-29 [no-belief: compiled software controls, not native model quality] Parent fails exactly two cold controls; repaired actual packer 7/7; CPU/HIP 5/5 each, linked artifacts and experimental source verified.
+      · done when: semantic parent control fails exactly the cold-position-zero assertions while the actual repaired production packer passes cold, continuation, sequence and filtered-row controls; full CPU/HIP builds, serving linkage and source/artifact proofs pass and experimental source is published. Native serving quality remains a separate gate.
+      · gate: none
+      · inputs: T/v11-native-matrix-packet-20261128/mtp-coldreset-build and the scoped CPU carry source review
+- [ ] **PERF20-C22-GPU-ATTRIBUTION — measure tuned-C22 decode attention and prefill packed-conversion headroom before kernel investment** [inference] Exact ce6/b1e-equivalent27B Q8+DFlash2, explicit V5I6/in-place and I8PC on/Q8W8 off; retain np4/c393216 unifiedQ8 recipe, one active128K only if actual slot capacity permits, 32K sentinel/concurrency and fixed short prefill panels. Diagnostics do not complete the signed native matrix.
+      · done when: the frozen paired plain/profiled diagnostic files per-panel observed occupancy, emitted tokens/rounds, exact source/code-object/route proof, total attention-family and proven/possible candidate intervals, instrumentation limits and optimistic overlap-aware bounds; invalid or unknown panels retain those states and no speed or promotion verdict is inferred.
+      · gate: none; owner reviews sealed runner and fresh smoke before native profiling
+      · model: Qwen3.8-27B Q8_0 + DFlash2 Q8_0 · region: exclusive MI210 and quiet host, served184–191/membind3
+      · stop rule: maximum two visits, no retries; stop when scoped opportunity is answered, witness fails, trace cap reached or fixed hard window expires. Never change serving geometry to force128K capacity.
+      · inputs: T/v11-native-matrix-packet-20261128/perf20-screen/c22-attribution

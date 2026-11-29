@@ -1,0 +1,37 @@
+{
+  "record": {
+    "slug": "q38fn-c22-hostdepth-terminal-20261129",
+    "state": "progress",
+    "box": "Q38FN-CPU-HOST-DEPTH-C22-CARRY",
+    "task_text": "Validate actual-C22 history-lookup carry",
+    "ticks": [
+      "Q38FN-CPU-HOST-DEPTH-C22-CARRY \u2014 validate the history-lookup feature on the actual C22 + N10 candidate before carrying it"
+    ],
+    "progress_md": "progress/2026-11/2026-11-29-codex-ni-main.md",
+    "paths": [
+      "handoffs/active/autokernel-loop.md",
+      "artifacts/analysis/v11-currentboot-20261128/CPU-HOSTDEPTH-C22-TERMINAL.json",
+      "artifacts/analysis/v11-currentboot-20261128/CPU-HOSTDEPTH-C22-OWNER-REVIEW.json"
+    ],
+    "belief": "cc",
+    "verdict": "FAIL_DIGEST after4 visits: same32336 input IDs, token87 first differs; no balanced speed; retain21dee; cause unresolved",
+    "message": "Record frozen C22 carry failure and retain incumbent",
+    "evidence": {
+      "verdict": "FAIL_DIGEST",
+      "artifact_class": "native-result",
+      "commands": [
+        {
+          "cmd": "registered completion and independent ledger/token/PID review",
+          "rc": 0
+        }
+      ]
+    }
+  },
+  "done_when_checks": [
+    {
+      "box": "handoffs/active/autokernel-loop.md:8894",
+      "result": "unchecked",
+      "reason": "free-text done-when (reviewer judges it)"
+    }
+  ]
+}

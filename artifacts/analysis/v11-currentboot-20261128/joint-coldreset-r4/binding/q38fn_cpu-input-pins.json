@@ -1,0 +1,102 @@
+{
+  "schema": "epyc.np_ctx_input_pins.v1",
+  "server": "q38fn_cpu",
+  "config_sha256": "aa11b4dfd9c311181ffded18be6b6d538e448aa113b223ad3c7a84d37ad7cd23",
+  "argv_sha256": "9fa962ca9ca24dec4b3515401b2bd2ed495d83dabc0b075f22449f80e7d25178",
+  "arm_paths": {
+    "INCUMBENT": [
+      "/mnt/raid0/llm/models/unsloth/Qwen3.8-Flash-Next-GGUF/UD-IQ4_XS/Qwen3.8-Flash-Next-UD-IQ4_XS-00001-of-00003.gguf",
+      "/mnt/raid0/llm/models/unsloth/Qwen3.8-Flash-Next-GGUF/UD-IQ4_XS/Qwen3.8-Flash-Next-UD-IQ4_XS-00002-of-00003.gguf",
+      "/mnt/raid0/llm/models/unsloth/Qwen3.8-Flash-Next-GGUF/UD-IQ4_XS/Qwen3.8-Flash-Next-UD-IQ4_XS-00003-of-00003.gguf",
+      "/mnt/raid0/llm/models/unsloth/Qwen3.8-Flash-Next-GGUF/MTP/mtp-Qwen3.8-Flash-Next-shared-Q8_0.gguf"
+    ],
+    "INCUMBENT2": [
+      "/mnt/raid0/llm/models/unsloth/Qwen3.8-Flash-Next-GGUF/UD-IQ4_XS/Qwen3.8-Flash-Next-UD-IQ4_XS-00001-of-00003.gguf",
+      "/mnt/raid0/llm/models/unsloth/Qwen3.8-Flash-Next-GGUF/UD-IQ4_XS/Qwen3.8-Flash-Next-UD-IQ4_XS-00002-of-00003.gguf",
+      "/mnt/raid0/llm/models/unsloth/Qwen3.8-Flash-Next-GGUF/UD-IQ4_XS/Qwen3.8-Flash-Next-UD-IQ4_XS-00003-of-00003.gguf",
+      "/mnt/raid0/llm/models/unsloth/Qwen3.8-Flash-Next-GGUF/MTP/mtp-Qwen3.8-Flash-Next-shared-Q8_0.gguf"
+    ],
+    "C21": [
+      "/mnt/raid0/llm/models/unsloth/Qwen3.8-Flash-Next-GGUF/UD-IQ4_XS/Qwen3.8-Flash-Next-UD-IQ4_XS-00001-of-00003.gguf",
+      "/mnt/raid0/llm/models/unsloth/Qwen3.8-Flash-Next-GGUF/UD-IQ4_XS/Qwen3.8-Flash-Next-UD-IQ4_XS-00002-of-00003.gguf",
+      "/mnt/raid0/llm/models/unsloth/Qwen3.8-Flash-Next-GGUF/UD-IQ4_XS/Qwen3.8-Flash-Next-UD-IQ4_XS-00003-of-00003.gguf",
+      "/mnt/raid0/llm/models/unsloth/Qwen3.8-Flash-Next-GGUF/MTP/mtp-Qwen3.8-Flash-Next-shared-Q8_0.gguf"
+    ],
+    "C22": [
+      "/mnt/raid0/llm/models/unsloth/Qwen3.8-Flash-Next-GGUF/UD-IQ4_XS/Qwen3.8-Flash-Next-UD-IQ4_XS-00001-of-00003.gguf",
+      "/mnt/raid0/llm/models/unsloth/Qwen3.8-Flash-Next-GGUF/UD-IQ4_XS/Qwen3.8-Flash-Next-UD-IQ4_XS-00002-of-00003.gguf",
+      "/mnt/raid0/llm/models/unsloth/Qwen3.8-Flash-Next-GGUF/UD-IQ4_XS/Qwen3.8-Flash-Next-UD-IQ4_XS-00003-of-00003.gguf",
+      "/mnt/raid0/llm/models/unsloth/Qwen3.8-Flash-Next-GGUF/MTP/mtp-Qwen3.8-Flash-Next-shared-Q8_0.gguf",
+      "/mnt/raid0/llm/kernels/builds/cpu-20261126-ce6fcbbde-c22-composite/draft_vocab_32k.txt"
+    ]
+  },
+  "files": {
+    "/mnt/raid0/llm/kernels/builds/cpu-20261126-ce6fcbbde-c22-composite/draft_vocab_32k.txt": {
+      "path": "/mnt/raid0/llm/kernels/builds/cpu-20261126-ce6fcbbde-c22-composite/draft_vocab_32k.txt",
+      "device": 2431,
+      "inode": 141073609,
+      "size": 189992,
+      "mtime_ns": 1795670025754210746,
+      "ctime_ns": 1795670025754210746,
+      "sha256": "e029ad28371ce7f5c393021bfb4474a65617448ac9fccf37f7c5d86f16ce982b"
+    },
+    "/mnt/raid0/llm/models/unsloth/Qwen3.8-Flash-Next-GGUF/MTP/mtp-Qwen3.8-Flash-Next-shared-Q8_0.gguf": {
+      "path": "/mnt/raid0/llm/models/unsloth/Qwen3.8-Flash-Next-GGUF/MTP/mtp-Qwen3.8-Flash-Next-shared-Q8_0.gguf",
+      "device": 2431,
+      "inode": 96212066,
+      "size": 2786568256,
+      "mtime_ns": 1788344735087117043,
+      "ctime_ns": 1788344735091117079,
+      "sha256": "5ff54097406a905cf3a724c709124ceb0e3e10235ee862298969e91c96fa96e6"
+    },
+    "/mnt/raid0/llm/models/unsloth/Qwen3.8-Flash-Next-GGUF/UD-IQ4_XS/Qwen3.8-Flash-Next-UD-IQ4_XS-00001-of-00003.gguf": {
+      "path": "/mnt/raid0/llm/models/unsloth/Qwen3.8-Flash-Next-GGUF/UD-IQ4_XS/Qwen3.8-Flash-Next-UD-IQ4_XS-00001-of-00003.gguf",
+      "device": 2431,
+      "inode": 96209037,
+      "size": 10946624,
+      "mtime_ns": 1787946258053345946,
+      "ctime_ns": 1787946258059149197,
+      "sha256": "5ce89370720f8bf90890f439361282104c1aa1482d4013bb9a50923e758e71a4"
+    },
+    "/mnt/raid0/llm/models/unsloth/Qwen3.8-Flash-Next-GGUF/UD-IQ4_XS/Qwen3.8-Flash-Next-UD-IQ4_XS-00002-of-00003.gguf": {
+      "path": "/mnt/raid0/llm/models/unsloth/Qwen3.8-Flash-Next-GGUF/UD-IQ4_XS/Qwen3.8-Flash-Next-UD-IQ4_XS-00002-of-00003.gguf",
+      "device": 2431,
+      "inode": 96209038,
+      "size": 49835229856,
+      "mtime_ns": 1787971384722588539,
+      "ctime_ns": 1787971384778473886,
+      "sha256": "577a38a2392b40ca2193cea502e1d92f60b8cd370675d308e0ec21885d9daaa7"
+    },
+    "/mnt/raid0/llm/models/unsloth/Qwen3.8-Flash-Next-GGUF/UD-IQ4_XS/Qwen3.8-Flash-Next-UD-IQ4_XS-00003-of-00003.gguf": {
+      "path": "/mnt/raid0/llm/models/unsloth/Qwen3.8-Flash-Next-GGUF/UD-IQ4_XS/Qwen3.8-Flash-Next-UD-IQ4_XS-00003-of-00003.gguf",
+      "device": 2431,
+      "inode": 96209043,
+      "size": 43836407744,
+      "mtime_ns": 1787972823021404632,
+      "ctime_ns": 1787972823102165070,
+      "sha256": "d4634e6d84f0ebb0940be15c90d3790bf6464e3dea3a1cddc567dc0e83ad8833"
+    }
+  },
+  "content_pin_provenance": {
+    "/mnt/raid0/llm/kernels/builds/cpu-20261126-ce6fcbbde-c22-composite/draft_vocab_32k.txt": {
+      "small_config_hashed_now": true
+    },
+    "/mnt/raid0/llm/models/unsloth/Qwen3.8-Flash-Next-GGUF/MTP/mtp-Qwen3.8-Flash-Next-shared-Q8_0.gguf": {
+      "/mnt/raid0/llm/models/unsloth/Qwen3.8-Flash-Next-GGUF/MTP/.tree.json": "f5091259b210029c2431d141e0e69455dc52b6948266c4ec657c9a9986d2349c",
+      "/mnt/raid0/llm/models/unsloth/Qwen3.8-Flash-Next-GGUF/MTP/download.log": "56807acd9e83df276afe954ed36737f98c05026b67f04fe4ebcb5408a27d43d0"
+    },
+    "/mnt/raid0/llm/models/unsloth/Qwen3.8-Flash-Next-GGUF/UD-IQ4_XS/Qwen3.8-Flash-Next-UD-IQ4_XS-00001-of-00003.gguf": {
+      "/mnt/raid0/llm/models/unsloth/Qwen3.8-Flash-Next-GGUF/UD-IQ4_XS/Qwen3.8-Flash-Next-UD-IQ4_XS-00001-of-00003.gguf.sha256": "bcce7cd445ca7adc8c81c458be6e21d9ecf8247f8eee0c09316890f3602d4523",
+      "/mnt/raid0/llm/models/unsloth/Qwen3.8-Flash-Next-GGUF/.cache/huggingface/download/UD-IQ4_XS/Qwen3.8-Flash-Next-UD-IQ4_XS-00001-of-00003.gguf.metadata": "3d36970f344db599e965a9ed2e41f74999635972f6b5b4b7010b86193bb7bca1"
+    },
+    "/mnt/raid0/llm/models/unsloth/Qwen3.8-Flash-Next-GGUF/UD-IQ4_XS/Qwen3.8-Flash-Next-UD-IQ4_XS-00002-of-00003.gguf": {
+      "/mnt/raid0/llm/models/unsloth/Qwen3.8-Flash-Next-GGUF/UD-IQ4_XS/Qwen3.8-Flash-Next-UD-IQ4_XS-00002-of-00003.gguf.sha256": "7def00a9b5b7d9c4eacc670b70ab57757a64605f74402b4d2b09411422e77fb4",
+      "/mnt/raid0/llm/models/unsloth/Qwen3.8-Flash-Next-GGUF/.cache/huggingface/download/UD-IQ4_XS/Qwen3.8-Flash-Next-UD-IQ4_XS-00002-of-00003.gguf.metadata": "b5fd034fb9c87c9e9afc95c6ade8dc6bd6ba14754188618ff1fa2dfa6fcb90e2"
+    },
+    "/mnt/raid0/llm/models/unsloth/Qwen3.8-Flash-Next-GGUF/UD-IQ4_XS/Qwen3.8-Flash-Next-UD-IQ4_XS-00003-of-00003.gguf": {
+      "/mnt/raid0/llm/models/unsloth/Qwen3.8-Flash-Next-GGUF/UD-IQ4_XS/Qwen3.8-Flash-Next-UD-IQ4_XS-00003-of-00003.gguf.sha256": "54c48b2947a1410a757f6eb66867588e9ee8f9550cb8e1d9b51b9ddaaf92ecb4",
+      "/mnt/raid0/llm/models/unsloth/Qwen3.8-Flash-Next-GGUF/.cache/huggingface/download/UD-IQ4_XS/Qwen3.8-Flash-Next-UD-IQ4_XS-00003-of-00003.gguf.metadata": "d6ad267a098d7f89642edf7ea293ff08714b89706af1b4bef4fb547d3ebe4403"
+    }
+  },
+  "native_rehash_required": true
+}

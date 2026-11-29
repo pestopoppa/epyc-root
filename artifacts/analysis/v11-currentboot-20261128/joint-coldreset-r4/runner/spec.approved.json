@@ -1,0 +1,71 @@
+{
+  "schema": "epyc.row.v3",
+  "kind": "compute",
+  "owner": "codexni",
+  "lane": "cpu",
+  "id": "codexni-q38fn-joint-draft-quality-20261128-r4",
+  "regions": "0-95",
+  "claim_cpus": "0-95",
+  "shape": "host",
+  "role": "bench",
+  "declared_threads": 96,
+  "threads_evidence": [
+    "full host 0-95; signed llama-server -t 96, np1, interleaved memory"
+  ],
+  "model": "Qwen3.8-Flash-Next UD-IQ4_XS plus shared Q8_0 MTP, selected full experiment 5b1b1b733",
+  "model_recipe": "architect_general CPU96 np1 c262144 split f16 KV, pinned architect_general template and enable_thinking=false render, then native tokenizer IDs, six independent cold visits; jointly toggle window/sink/min-position plus 32k vocab",
+  "handoff_task": "kernel-champion-and-promotion.md:C22-Q38FN-JOINT-DRAFT-QUALITY",
+  "decision_rule": "Carry only if primary same-image baseline, joint and baseline-repeat pass both sealed cases. A joint loss with clean baseline repeats triggers window-only and vocab-only diagnostics on the regressed case. Independent blinded continuation grading and exact retrieval oracle.",
+  "baseline_ref": "Same full candidate with both draft changes off; independent cold repeat for each case",
+  "stop_on_answer": "Fixed primary visits, independent blind grades and conditional single-knob diagnostics if relevant; scoped carry-or-retain verdict.",
+  "stop_on_futility": "Stop on identity, witness, timeout, STOP, expired claim or frozen-input failure; retain raw receipts and incomplete cells.",
+  "estimate_s": 14400,
+  "min_window_s": 3300,
+  "max_window_s": 21600,
+  "first_progress_s": 600,
+  "priority_rank": 1,
+  "ram_gib": 300,
+  "scratch_gb": 2,
+  "max_file_mib": 96,
+  "resumable": true,
+  "verdict_by": "agent",
+  "gate_class": "futility-only",
+  "launcher": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/joint-quality-r4/launch.sh",
+  "workdir": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/joint-quality-r4",
+  "scratch_root": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/joint-quality-r4",
+  "stop_file": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/joint-quality-r4/STOP",
+  "ports": [
+    28568
+  ],
+  "result_path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/joint-quality-r4/out/results.jsonl",
+  "result_format": "jsonl",
+  "unit_key": "unit_id",
+  "selftest": "/usr/bin/python3 -I -B /mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/joint-quality-r4/job.py --selftest",
+  "smoke_predicate": "/usr/bin/test -s /mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/joint-quality-r4/out/TERMINAL-smoke.json",
+  "expects_created": [
+    "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/joint-quality-r4/out/TERMINAL-smoke.json"
+  ],
+  "estimate_basis": {
+    "provisional": true,
+    "units": 6,
+    "rebook_from": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/joint-quality-r4/out-smoke/smoke_measure.json",
+    "reason": "4h owning brief prior. Short smoke checks load and wiring, not long-context duration; rebook remaining work from first valid >40k visit."
+  },
+  "keep": [
+    "BINDINGS.json",
+    "PLAN.json",
+    "PREDECESSOR.json",
+    "README.md",
+    "SOURCE.sha256",
+    "check_complete.py",
+    "job.py",
+    "launch.sh",
+    "out-smoke/*/*",
+    "out/*",
+    "out/native/*/*",
+    "packet.sh",
+    "spec.approved.json",
+    "spec.json"
+  ],
+  "supersedes": "codexni-q38fn-joint-draft-quality-20261128-r3"
+}

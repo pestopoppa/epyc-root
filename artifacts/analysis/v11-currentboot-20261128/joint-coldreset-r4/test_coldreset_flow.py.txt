@@ -1,0 +1,123 @@
+#!/usr/bin/env python3
+"""Check cold-reset quality staging and grade-dependent handoff without a model."""
+
+from contextlib import redirect_stdout
+import importlib.util
+import io
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+
+HERE = Path(__file__).resolve().parent
+spec = importlib.util.spec_from_file_location("coldreset", HERE / "prepare-coldreset.py")
+stager = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(stager)
+
+
+class Flow(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory(prefix="coldreset-flow-")
+        self.addCleanup(tmp.cleanup)
+        root = Path(tmp.name)
+        self.enterContext(patch.multiple(stager, OPTIONS=root / stager.OPTIONS.name,
+                                        JOINT=root / stager.JOINT.name, ACCURACY=root / stager.ACCURACY.name))
+        with redirect_stdout(io.StringIO()):
+            stager.stage_options()
+            stager.stage_joint()
+
+    def grade(self, verdict, diagnostic=False):
+        out = stager.JOINT / "out"
+        out.mkdir(exist_ok=True)
+
+        def phase(name):
+            blind = out / f"blind-{name}.json"
+            stager.write(blind, {"fixture_only": True})
+            grade = {"blind_sha256": stager.digest(blind), "grade_input_sha256": "fixture", "grader": "fixture", "results": {}}
+            stager.write(out / f"graded-{name}.json", grade)
+            return grade
+
+        result = out / "RESULT.json"
+        stager.write(result, {"complete": True, "verdict": verdict, "primary_grades": phase("primary"),
+                              "diagnostic_cases": ["continuation"] if diagnostic else [],
+                              "diagnostic_grades": phase("diagnostic") if diagnostic else None})
+        return stager.digest(result)
+
+    def test_joint_differences_are_only_binding_and_routing(self):
+        old = stager.prior.JOINT_NEW
+        new = stager.JOINT
+        for name in ("job.py", "packet.sh", "check_complete.py"):
+            self.assertEqual(stager.digest(old / name), stager.digest(new / name))
+        old_plan = stager.read(old / "PLAN.json")
+        new_plan = stager.read(new / "PLAN.json")
+        self.assertEqual(set(new_plan), set(old_plan))
+        self.assertEqual({key for key in new_plan if new_plan[key] != old_plan[key]}, {"candidate", "port"})
+        self.assertEqual(new_plan["candidate"], stager.COMMIT)
+        approved = stager.read(new / "spec.approved.json")
+        self.assertEqual(approved["ports"], [stager.prior.expected_port(approved["id"])])
+        self.assertEqual(approved["supersedes"], stager.read(old / "spec.approved.json")["id"])
+        runtime = new / "spec.json"
+        stager.write(runtime, {**approved, "publisher_mutation_fixture": True})
+        stager.prior.verify_manifest(new)
+        self.assertNotIn("  spec.json\n", (new / "SOURCE.sha256").read_text())
+        self.assertEqual(stager.digest(HERE / "BINDING-OPTIONS.json"), stager.OLD_OPTIONS_SEAL)
+        self.assertEqual(stager.digest(old / "SOURCE.sha256"), stager.R3_SEAL)
+
+    def test_two_recipes_only_differ_by_frozen_joint_keys_and_pin(self):
+        _, old, _ = stager.prior.chosen_binding("NO_KEEP", "joint-on")
+        _, on, _ = stager.selected_binding("joint-on")
+        _, off, _ = stager.selected_binding("joint-off")
+        for name, role in old["roles"].items():
+            self.assertEqual(on["roles"][name]["candidate_env"], role["candidate_env"])
+            expected = {key: value for key, value in role["candidate_env"].items()
+                        if name != "q38fn_cpu" or key not in stager.prior.DRAFT_KEYS}
+            self.assertEqual(off["roles"][name]["candidate_env"], expected)
+            self.assertNotIn(stager.prior.FAST, expected)
+        self.assertIsNone(off["q38fn_cpu_vocabulary"])
+        self.assertEqual(on["q38fn_cpu_vocabulary"], old["q38fn_cpu_vocabulary"])
+
+    def test_no_accuracy_without_exact_intact_grade(self):
+        with self.assertRaisesRegex(ValueError, "terminal is absent"):
+            stager.stage_accuracy("f" * 64)
+        sha = self.grade("CARRY_ON_TESTED_CASES")
+        with self.assertRaisesRegex(ValueError, "terminal is absent or changed"):
+            stager.stage_accuracy("f" * 64)
+        stager.write(stager.JOINT / "out/blind-primary.json", {"tampered": True})
+        with self.assertRaisesRegex(ValueError, "grading or blind evidence differs"):
+            stager.stage_accuracy(sha)
+        self.assertFalse(stager.ACCURACY.exists())
+
+    def check_accuracy(self, verdict, mode, diagnostic=False):
+        sha = self.grade(verdict, diagnostic)
+        with redirect_stdout(io.StringIO()):
+            stager.stage_accuracy(sha)
+        row = stager.ACCURACY
+        stager.prior.verify_manifest(row)
+        lineage = stager.read(row / "PREDECESSOR.json")
+        selected, binding, _ = stager.selected_binding(mode)
+        self.assertEqual(lineage["image_choice"], stager.IMAGE)
+        self.assertEqual(lineage["candidate_binding"], selected)
+        self.assertEqual(lineage["joint_result"]["sha256"], sha)
+        self.assertEqual(lineage["qualification_image"], binding["qualification_image"])
+        self.assertTrue((row / "out/kv_slots").is_dir())
+        for name in ("job.py", "inputs/promotion_quality_questions.json", "q2/job.py", "q2/answer_scoring.py",
+                     "q2/v7_quality_gate_compare.py"):
+            self.assertEqual(stager.digest(row / name), stager.digest(stager.prior.ACCURACY_OLD / name))
+        spec = stager.read(row / "spec.approved.json")
+        self.assertEqual(spec["ports"], [stager.prior.expected_port(spec["id"])])
+        pattern = f"--port {spec['ports'][0]}"
+        self.assertIn(pattern, (row / "launch.sh").read_text())
+
+    def test_carry_uses_joint_on(self):
+        self.check_accuracy("CARRY_ON_TESTED_CASES", "joint-on")
+
+    def test_regression_uses_joint_off_with_diagnostics(self):
+        self.check_accuracy("RETAIN_BASELINE_JOINT_REGRESSION", "joint-off", diagnostic=True)
+
+    def test_inconclusive_uses_joint_off(self):
+        self.check_accuracy("INCONCLUSIVE_RETAIN_BASELINE", "joint-off")
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

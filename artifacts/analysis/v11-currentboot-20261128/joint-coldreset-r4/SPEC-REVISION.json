@@ -1,0 +1,29 @@
+{
+  "recorded_utc": "2026-11-29T01:51:57.254439+00:00",
+  "row": "codexni-q38fn-joint-draft-quality-20261128-r4",
+  "scope": "Approved pre-publication descriptive model field correction only",
+  "prior_r4": {
+    "SOURCE.sha256": "9f02278b5ef49c575f4eafc8f2cabd21b3df92a0276f1e5cbd6dd2391f9ad4ac",
+    "spec.approved.json": "9714386b4e86acdaef8cb72febd745d5a947c7fea82fa917446792a150ab60e2",
+    "spec.json": "9714386b4e86acdaef8cb72febd745d5a947c7fea82fa917446792a150ab60e2"
+  },
+  "corrected_r4": {
+    "SOURCE.sha256": "c4106a6760b2fefd55a0ce0f9f56e152532aea1fc01138d8c4e49f763968d450",
+    "spec.approved.json": "67cae4524ee6a169ec410a5093d91b6ca43a9d1af666c5545af28e13c42be108",
+    "spec.json": "67cae4524ee6a169ec410a5093d91b6ca43a9d1af666c5545af28e13c42be108"
+  },
+  "field": "model",
+  "old_value": "Qwen3.8-Flash-Next UD-IQ4_XS plus shared Q8_0 MTP, selected full experiment 21dee95ae",
+  "new_value": "Qwen3.8-Flash-Next UD-IQ4_XS plus shared Q8_0 MTP, selected full experiment 5b1b1b733",
+  "qualifier": "r4 frozen launcher, worker, inputs, binding, schedule, grading and native recipe unchanged",
+  "preparer_sha256": {
+    "prior": "2b1e3bd6e044cf75d75ea169b1abca86aec3068770a68c78633f5277f4bb05f1",
+    "corrected": "a2f467f1182d395c84568999183539bdfc131a2972ba5a2874fa257da52a9e06"
+  },
+  "science_sha256": {
+    "job.py": "53fdf7a13f03d16ea4b935e9de7f689a6791cc99afae95c4d35772c8a8537cc7",
+    "PLAN.json": "f993f227322b5481ef0189c994881ca082950a87b5c638ea4ab68b47f7d15e36",
+    "BINDINGS.json": "65276aec2aab5d7274cdb0dca1e344aacd43fb619135c12826bbc558844e9453",
+    "launch.sh": "bb0352f50eaf02fe970087ef26563e0f367461d6091ae02d1f91314e447d2fb6"
+  }
+}

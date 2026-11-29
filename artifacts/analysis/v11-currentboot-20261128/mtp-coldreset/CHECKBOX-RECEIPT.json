@@ -1,0 +1,27 @@
+{
+  "record": {
+    "slug": "mtp-cold-packer",
+    "state": "ready",
+    "task_text": "MTP-COLD-PREDECESSOR-RESET",
+    "ticks": [
+      "MTP-COLD-PREDECESSOR-RESET \u2014 repair absolute-position-zero draft-MTP predecessor state and validate the real packer"
+    ],
+    "progress_md": "Reviewed parent failures and repaired actual compiled packer; serving unqualified.",
+    "paths": [
+      "artifacts/analysis/v11-currentboot-20261128/mtp-coldreset/OWNER-REVIEW.json"
+    ],
+    "belief": "no-belief: compiled software controls, not native model quality",
+    "message": "Record MTP cold packer software control gate",
+    "verdict": "Parent fails exactly two cold controls; repaired actual packer 7/7; CPU/HIP 5/5 each, linked artifacts and experimental source verified."
+  },
+  "done_when": [
+    {
+      "box": "handoffs/active/kernel-champion-and-promotion.md:3357",
+      "result": "unchecked",
+      "reason": "free-text done-when (reviewer judges it)"
+    }
+  ],
+  "touched": [
+    "handoffs/active/kernel-champion-and-promotion.md"
+  ]
+}

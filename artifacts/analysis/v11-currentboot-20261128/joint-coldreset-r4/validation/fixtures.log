@@ -1,0 +1,11 @@
+test_carry_uses_joint_on (__main__.Flow.test_carry_uses_joint_on) ... ok
+test_inconclusive_uses_joint_off (__main__.Flow.test_inconclusive_uses_joint_off) ... ok
+test_joint_differences_are_only_binding_and_routing (__main__.Flow.test_joint_differences_are_only_binding_and_routing) ... ok
+test_no_accuracy_without_exact_intact_grade (__main__.Flow.test_no_accuracy_without_exact_intact_grade) ... ok
+test_regression_uses_joint_off_with_diagnostics (__main__.Flow.test_regression_uses_joint_off_with_diagnostics) ... ok
+test_two_recipes_only_differ_by_frozen_joint_keys_and_pin (__main__.Flow.test_two_recipes_only_differ_by_frozen_joint_keys_and_pin) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.161s
+
+OK

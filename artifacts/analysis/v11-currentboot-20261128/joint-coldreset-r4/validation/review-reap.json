@@ -1,0 +1,17 @@
+{
+  "started_utc": "2026-11-29T01:48:44.228756+00:00",
+  "wrapper_pid": 3384311,
+  "primary_pid": 3384323,
+  "primary_rc": 0,
+  "child_exits": [
+    {
+      "pid": 3384323,
+      "primary": true,
+      "exit_status": 0,
+      "signal": null
+    }
+  ],
+  "all_descendants_retired": true,
+  "ended_utc": "2026-11-29T01:48:44.283374+00:00",
+  "elapsed_monotonic_ns": 54614234
+}

@@ -1,0 +1,229 @@
+{
+  "schema": "epyc.experimental_serving_matrix_binding.v1",
+  "status": "EXPERIMENTAL_QUALIFICATION",
+  "alternative": "5b1b-coldreset-qualification/joint-on",
+  "candidate_commit": "5b1b1b733334e7ec703672b38d0ee085cd6f21b0",
+  "candidate_tree": "678fed8be18f36612512516cd2194dd20626e4a2",
+  "research_main": "a1cc85933c4c4e4c8d8fd2157087c3c2bb553e51",
+  "stores": {
+    "cpu": {
+      "path": "/mnt/raid0/llm/kernels/builds/cpu-20261129-5b1b1b733-c22-n10-mtp-coldreset",
+      "build_source_commit": "5b1b1b733334e7ec703672b38d0ee085cd6f21b0",
+      "build_identity_sha256": "206eb947c176081d003022497ed3665b97c93b36a0d538509a32c220f4e0e1b4",
+      "manifest_sha256": "faea1aba52838520f37d10952468cf2168744d655aeb9561c58c6eb437c81e59"
+    },
+    "gpu": {
+      "path": "/mnt/raid0/llm/kernels/builds/gpu-20261129-5b1b1b733-c22-n10-mtp-coldreset",
+      "build_source_commit": "5b1b1b733334e7ec703672b38d0ee085cd6f21b0",
+      "build_identity_sha256": "e87265b1409e8bb28eb1b90799898e36a5412ba31ee2bb5942f01726399167da",
+      "manifest_sha256": "d74d9b727ad41759af3a222542d64b899ee429a80aa73f92f65e3371ab67c329"
+    }
+  },
+  "matrix_config_sha256": "aa11b4dfd9c311181ffded18be6b6d538e448aa113b223ad3c7a84d37ad7cd23",
+  "matrix_corpus_sha256": "af61e9ec1dc1e54ad365a28995f9fb1b1b51fa86e81569383db9662d102f9244",
+  "c22_champion_ratification_sha256": "e72ec973a51d5f647bf34a2caa1e8075099981253063f1b780ce429d9fc8b2c5",
+  "roles": {
+    "27b_gpu": {
+      "device": "gpu",
+      "placement": {
+        "cpus": "184-191",
+        "numactl_policy": "membind=3",
+        "source": "orchestrator 59a1d4695 stack_topology architect_critic, GPU_HOST_LANE"
+      },
+      "argv_sha256": "7ce17624a4fb2e56942294992290b9d50b568cbbd541cd2bab2ada6248004518",
+      "server_env": {
+        "HIP_VISIBLE_DEVICES": "0",
+        "ROCM_PATH": "/opt/rocm",
+        "GGML_HIP_Q8_MF": "6",
+        "GGML_HIP_Q8_MF_MIN": "1",
+        "GGML_HIP_Q8_MF_INPLACE": "1",
+        "GGML_HIP_Q8_MF_SLC": "1",
+        "GGML_HIP_Q8_WVSK_MAX": "16"
+      },
+      "candidate_env": {
+        "GGML_HIP_I8PC": "1",
+        "GGML_CUDA_AK_ADD_RMS_NORM": "1",
+        "GGML_CUDA_AK_TF2_G3": "1",
+        "GGML_CUDA_AK_CPY_BATCH": "1",
+        "LLAMA_DFLASH_DEV_INJECT": "1",
+        "LLAMA_DFLASH_DEV_SELECT": "1",
+        "GGML_HIP_Q8IP_NOPACK_GETROWS": "1"
+      },
+      "candidate_store": "/mnt/raid0/llm/kernels/builds/gpu-20261129-5b1b1b733-c22-n10-mtp-coldreset"
+    },
+    "a3b_gpu": {
+      "device": "gpu",
+      "placement": {
+        "cpus": "88-95,184-191",
+        "source": "experimental S5-r2 ak-c22-prodcfg-a3b-gpu-20261126-r2 claim_cpus"
+      },
+      "argv_sha256": "6d9eec7f5e7e77e59b58d88e68e6dda61c6e128cc18331d71ca06a08f8e3699e",
+      "server_env": {
+        "HIP_VISIBLE_DEVICES": "0",
+        "ROCM_PATH": "/opt/rocm"
+      },
+      "candidate_env": {},
+      "candidate_store": "/mnt/raid0/llm/kernels/builds/gpu-20261129-5b1b1b733-c22-n10-mtp-coldreset"
+    },
+    "a3b_cpu": {
+      "device": "cpu",
+      "placement": {
+        "cpus": "0-95",
+        "numactl_policy": "interleave=all",
+        "source": "orchestrator 59a1d4695 stack_topology frontdoor full :8070, NUMA_FULL"
+      },
+      "argv_sha256": "25a9ba1d870235cbbf9f48ae9af04090f110603616f767ab88364390e057b351",
+      "server_env": {
+        "OMP_PROC_BIND": "spread",
+        "OMP_PLACES": "cores",
+        "OMP_WAIT_POLICY": "active",
+        "OMP_DYNAMIC": "false",
+        "KMP_BLOCKTIME": "10",
+        "GGML_IQK": "1"
+      },
+      "candidate_env": {},
+      "candidate_store": "/mnt/raid0/llm/kernels/builds/cpu-20261129-5b1b1b733-c22-n10-mtp-coldreset"
+    },
+    "q38fn_cpu": {
+      "device": "cpu",
+      "placement": {
+        "cpus": "0-95",
+        "numactl_policy": "interleave=all",
+        "source": "orchestrator 59a1d4695 stack_topology architect_general :8074, NUMA_FULL"
+      },
+      "argv_sha256": "9fa962ca9ca24dec4b3515401b2bd2ed495d83dabc0b075f22449f80e7d25178",
+      "server_env": {
+        "OMP_PROC_BIND": "spread",
+        "OMP_PLACES": "cores",
+        "OMP_WAIT_POLICY": "active",
+        "OMP_DYNAMIC": "false",
+        "KMP_BLOCKTIME": "10",
+        "GGML_IQK": "1"
+      },
+      "candidate_env": {
+        "GGML_IQK_IQ4_NL": "1",
+        "GGML_IQK_IQ3S_REUSE": "1",
+        "LLAMA_GDN_SNAP_INPLACE": "1",
+        "GGML_CPU_TOPK_SELECT": "1",
+        "GGML_IQK_SKINNY_BALANCE": "1",
+        "LLAMA_MTP_DRAFT_WINDOW": "4096",
+        "LLAMA_MTP_DRAFT_SINK": "64",
+        "LLAMA_MTP_DRAFT_WINDOW_MIN_POS": "40000",
+        "LLAMA_MTP_DRAFT_VOCAB": "/mnt/raid0/llm/kernels/builds/cpu-20261126-ce6fcbbde-c22-composite/draft_vocab_32k.txt"
+      },
+      "candidate_store": "/mnt/raid0/llm/kernels/builds/cpu-20261129-5b1b1b733-c22-n10-mtp-coldreset"
+    },
+    "vl30b_cpu": {
+      "device": "cpu",
+      "placement": {
+        "cpus": "0-47,96-143",
+        "numactl_policy": "interleave=0,1",
+        "source": "orchestrator 59a1d4695 stack_topology worker_vision :8086, NUMA_HALF_A"
+      },
+      "argv_sha256": "29a2070330cada74389aaa062ec5342df2bb8e37896c2c1b4bec1afaa5b6c270",
+      "server_env": {
+        "OMP_PROC_BIND": "spread",
+        "OMP_PLACES": "cores",
+        "OMP_WAIT_POLICY": "active",
+        "OMP_DYNAMIC": "false",
+        "KMP_BLOCKTIME": "10",
+        "GGML_IQK": "1"
+      },
+      "candidate_env": {},
+      "candidate_store": "/mnt/raid0/llm/kernels/builds/cpu-20261129-5b1b1b733-c22-n10-mtp-coldreset"
+    }
+  },
+  "q38fn_cpu_vocabulary": {
+    "path": "/mnt/raid0/llm/kernels/builds/cpu-20261126-ce6fcbbde-c22-composite/draft_vocab_32k.txt",
+    "sha256": "e029ad28371ce7f5c393021bfb4474a65617448ac9fccf37f7c5d86f16ce982b"
+  },
+  "q38fn_cpu_input_pins_sha256": "2f0ee6cb306bd75b9bc6f36b9e130504fa3a402883324f0e2966af941ac66fef",
+  "scope": "Signed raw-token matrix including the independent A3B GPU resolution; no serving registry or production change.",
+  "prefix_preservation_policy": "Independent chat-template policy. The signed matrix sends raw token IDs to /completion and reuses the same prefix; its input rendering does not invoke the chat template.",
+  "host_depth_policy": "Maintain the frozen FAIL_DIGEST disposition. Omit LLAMA_KV_PREV_FAST.",
+  "qualification_image": {
+    "image_choice": "MTP_COLDRESET_CORRECTION",
+    "source_commit": "5b1b1b733334e7ec703672b38d0ee085cd6f21b0",
+    "source_parent": "21dee95ae1136f2e797dba329c52358e511991e2",
+    "source_tree": "678fed8be18f36612512516cd2194dd20626e4a2",
+    "operator_scope": "Current-boot experimental qualification",
+    "build_receipts": [
+      {
+        "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/mtp-coldreset-build/source.txt",
+        "sha256": "ee4cc7b9aead9f4b12e1ac8a7fae9124b6d88a7d7c3d59249a1f90e4cd1d194b"
+      },
+      {
+        "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/mtp-coldreset-build/semantic-exits.txt",
+        "sha256": "4298606d68e8555c68cb080b4a5bd88e81a765be19bf54e544b2b11260878049"
+      },
+      {
+        "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/mtp-coldreset-build/granular-postfix.log",
+        "sha256": "772f1bc2ee8ac5977263f3b02d9c2eb73b151efb5bd850d4b7c7345154919ba9"
+      },
+      {
+        "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/mtp-coldreset-build/granular-prefix.log",
+        "sha256": "43882bfc3a697073488143ad0f87b77c73064ccb2da36e18f2eed94096ab6b04"
+      },
+      {
+        "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/mtp-coldreset-build/travelling-prefix.log",
+        "sha256": "bd98f28f501bd515a76bd80fa6bc5bd30bd175144e96e0b8a9f3ee91abe44598"
+      },
+      {
+        "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/mtp-coldreset-build/semantic-SHA256SUMS",
+        "sha256": "63722c33352d2ad80b56da54898eb5e30d7f3419984fe652b60d5db443b9545f"
+      },
+      {
+        "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/mtp-coldreset-build/SOURCE-PROVENANCE.md",
+        "sha256": "40a43980b0880b722e952ab070da56fa406cd19c42a5d9c6ec8f811fa95cb29c"
+      },
+      {
+        "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/mtp-coldreset-build/source-push-reap.json",
+        "sha256": "8bad2de82ddaabbc3b192ddcc0b827e2be657b8f23b9315e07d29ced08364296"
+      },
+      {
+        "path": "/mnt/raid0/llm/kernels/builds/cpu-20261129-5b1b1b733-c22-n10-mtp-coldreset/BUILD-IDENTITY.json",
+        "sha256": "206eb947c176081d003022497ed3665b97c93b36a0d538509a32c220f4e0e1b4"
+      },
+      {
+        "path": "/mnt/raid0/llm/kernels/builds/cpu-20261129-5b1b1b733-c22-n10-mtp-coldreset/SHA256SUMS",
+        "sha256": "faea1aba52838520f37d10952468cf2168744d655aeb9561c58c6eb437c81e59"
+      },
+      {
+        "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/mtp-coldreset-build/cpu-ctest.log",
+        "sha256": "360f670c16c1ae135ba9e604477932492e3d7e30b5d213c441a1a907268f4c67"
+      },
+      {
+        "path": "/mnt/raid0/llm/kernels/builds/gpu-20261129-5b1b1b733-c22-n10-mtp-coldreset/BUILD-IDENTITY.json",
+        "sha256": "e87265b1409e8bb28eb1b90799898e36a5412ba31ee2bb5942f01726399167da"
+      },
+      {
+        "path": "/mnt/raid0/llm/kernels/builds/gpu-20261129-5b1b1b733-c22-n10-mtp-coldreset/SHA256SUMS",
+        "sha256": "d74d9b727ad41759af3a222542d64b899ee429a80aa73f92f65e3371ab67c329"
+      },
+      {
+        "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/mtp-coldreset-build/gpu-ctest.log",
+        "sha256": "f19e8bb10a5f46ebd349afefbbe3fd779f3b3b8e3c00d6c013bdccf2f7abe919"
+      }
+    ],
+    "rejected_hostdepth_confirmation": {
+      "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/hostdepth-c22-confirm-r1/out/TERMINAL.json",
+      "sha256": "199e60b64624e2518ac8b0e969d261e1e42c5c1d7dd0f2ae9af2063f79d45b65",
+      "ledger_sha256": "29ffd2cf702066f1d79d47b73a41ffb5743f0468d8be3cbc3212befdbda5b903",
+      "visits": 4,
+      "verdict": "FAIL_DIGEST",
+      "completion_checker": {
+        "path": "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/hostdepth-c22-confirm-r1/check_complete.py",
+        "sha256": "65ef547a89f7cd3a0747b4915bb6ec0384283298ef9595ad1c6398903760a64e"
+      }
+    }
+  },
+  "predecessor_binding_sha256": "bb0e1aba93fab5f927d1c7677c872eee58fc6d1880728ed06c7919b8aaf5de4b",
+  "input_pins_sha256_by_role": {
+    "27b_gpu": "b9641d0b1ec65a852979b2ced956c7deb8d6c0306e5971c237575098575fc634",
+    "a3b_gpu": "46e0968a82afa159c7c32ac630838215c9338e0db44d4fb6dacb5dc047b4be03",
+    "a3b_cpu": "793a4c12d0a665f2fa6217fdc18cd1433af95fc464eebb2a6c6f216e1ba4b301",
+    "q38fn_cpu": "2f0ee6cb306bd75b9bc6f36b9e130504fa3a402883324f0e2966af941ac66fef",
+    "vl30b_cpu": "7556eb051192e4b82a5fecd4751d128ffd8473436a0cfa006fe3ae641cacac94"
+  },
+  "q38fn_joint_settings": "Prospective until the blinded joint r4 grade"
+}

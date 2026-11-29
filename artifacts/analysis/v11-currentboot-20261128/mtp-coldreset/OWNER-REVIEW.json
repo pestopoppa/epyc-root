@@ -1,0 +1,17 @@
+{
+  "verdict": "SOFTWARE_CONTROLS_PASS_SERVING_UNQUALIFIED",
+  "source_commit": "5b1b1b733334e7ec703672b38d0ee085cd6f21b0",
+  "parent": "21dee95ae1136f2e797dba329c52358e511991e2",
+  "parent_failures": [
+    "seq0_cold_position_zero",
+    "seq1_cold_position_zero"
+  ],
+  "parent_other_controls_pass": 5,
+  "repaired_controls_pass": 7,
+  "full_cpu_ctests_pass": 5,
+  "full_hip_ctests_pass": 5,
+  "published_experimental_branch": "llama.cpp-experimental-c22-n10-mtp-coldreset-20261129",
+  "earlier_fail_digest_cause": "unresolved",
+  "serving_qualification": "not_started",
+  "reviewer": "codex-ni-main"
+}
