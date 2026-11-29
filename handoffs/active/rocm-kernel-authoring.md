@@ -1334,6 +1334,12 @@ The kernel owner retained V5I for the tested single-request greedy Qwen3.8-27B Q
       · gate: retained data only; no inference, threshold change or rewriting original native results.
       · inputs: `artifacts/analysis/v11-currentboot-20261128/perf20-screen/gpu-prefill-solution-prep/n512-exposure-correction/README.md`
 
+- [x] **ROWFLOW-R6-ARCHIVED-HARNESS** [non-inference] Preserve the existing attempt-bound harness-failure exemption when normal verdict rotation archives its evidence. ✅ 2026-11-29 [belief: cc] DEPLOYED_AND_VERIFIED: exact archived attempt restored; 1578 unit + 95 replay tests pass; two hot files; unchanged ledger, budget3 and no overrides; pre-R3 charged2
+      · done when: an exact digest-bound legacy attempt remains exempt after rotation without exempting an unrelated candidate failure; future writer records its classification with the event, meaningful regression and sanctioned deployment gates pass, exactly the reviewed hot files install, and the unchanged three-smoke policy reads two chargeable passes from the untouched pre-R3 ledger.
+      · gate: no budget override, counter edits, failure deletion or policy/trust-boundary amendment; only the sanctioned installer may update runtime tools, with actual snapshot verification.
+      · owner: codex-ni-main
+      · inputs: `docs/reports/rowflow-r6-retention-20261129.md`; original archived FAIL digest, writer history and live verification are retained.
+
 ### Done
 
 - [x] **RVP-AUD-2** ✅ 2026-08-12 —

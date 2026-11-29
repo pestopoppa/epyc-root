@@ -146,3 +146,13 @@ R2 ran 07:47:58–07:48:39 UTC. All four fixed operator proofs passed. Its first
 The source-grounded all-width census is under review for a separate r3 successor, with graph-enabled serving preserved. The local 1.80545× operator result remains valid; no served improvement, quality pass or 1.20× claim follows.
 
 Next: kernel owner reviews the exact-path census and sealed r3 protocol before any new GPU admission.
+
+## 08:25Z — R6 retention repaired and verified; R3 readiness resumed
+
+The apparent fourth-smoke refusal was an implementation bug in the existing exemption: a later pass archived a harness failure, and the reader stopped finding it. Exact digest and timestamp binding recovered its identity without changing any event. One-feature commit a1e8f9edc (parent deployed878948c96) is merged and pushed on main26ad030b7. Its sanctioned deployment passed 1,578 unit and 95 replay tests, changed only two hot files of92, and verified a genuine zero-candidate allocator snapshot at08:23:25. All installer descendants retired08:23:30.736 and light claims were released. Before R3, the unchanged ledger had three raw events and two chargeable passes, budget3, no overrides. Source, tests, archive identity and live proof are persisted.
+
+R3 rehearsal now passes the deployed tool. Fresh numerical readiness is submitted under source b6c83b8c; full timing remains separately gated until root metadata retires. Source keeps graphs enabled, independently requires logical512/508/4 and complete64-layer named routes, binds actual N512/N508 GEMM calls and exact solvers, and preserves returned responses before parsing. No new timing or quality result yet.
+
+The signed Q38FN accuracy packet received a read-only readiness review: selected5b1, frozen395×2 items, current live holds and small identity manifests match. Its stale handoff now names the selected image and explicit four-item readiness budget; fresh standard readiness and quiet CPU96 remain pending. The user authorized continuation without reboot; no reboot/reset was taken.
+
+Next: kernel owner completes the fixed R3 transfer after source retirement, then queues signed Q38FN accuracy readiness and the dedicated CPU96 gate.
