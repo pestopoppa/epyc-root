@@ -1,0 +1,9 @@
+{
+  "previous_archive": "0b338ed1af82f78d782f783d244bdcab5a90c90c52f8d43eddee3676136f07fc",
+  "previous_seal": "54bc3ffde63b20b54bdf452bbad0fddd12e86972f09ed90083c5fd6ee01d3009",
+  "source_seal": "7a6fd5a31252dee548773158c77311e3250c1880261b0ebf2a87a5c3f6def94c",
+  "approved_spec": "0e4f5bbd40330e24846113f33ef268ffe13853dbc10fec5e244be0f1f56f93fd",
+  "model_free_custody": "8c2bf0cb14c8574e569babe763fcee5b1202d916afab4c1134b6f986b725513a",
+  "live_native_smoke_marker_exists": false,
+  "scope": "17 model-free checks; no actual GPU readiness, model, or diagnostic runs"
+}

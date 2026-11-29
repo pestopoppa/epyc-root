@@ -37,4 +37,6 @@ Corrected r4 native readiness smoke passed: model start02:03:31, worker PASS02:0
 
 GPU publication rehearsal refused before model execution: taskbox awaits this main promotion, provisional estimate fields/rebooking path and the profiler literal need admission corrections, and the retained structural smoke marker is stale. The GPU booker requires live GPU residency, so an explicit single bounded180s unscored native readiness smoke is being added before the unchanged maximum two diagnostic visits. Neither a structural fixture nor readiness-panel time will be presented as a full-run native estimate.
 
+The GPU admission revision now passes17 model-free controls. Its separate180s readiness uses exactly one native P0256/predict1 request, actual offered GPU-host smoke affinity, exact mapped C22/route/residency and retired process proof. Native five-panel plain/profiled science and2700s hard cap remain unchanged. The measured readiness cost is explicitly only a startup-panel lower bound; it is not a full native ETA or a speed result. Frozen source and revision receipts are archived before first GPU model execution.
+
 Next: root checkpoints the frozen failure and code gate; kernel owner finishes GPU attribution readiness; campaign owner qualifies r4 launch wiring before its dedicated quality window.

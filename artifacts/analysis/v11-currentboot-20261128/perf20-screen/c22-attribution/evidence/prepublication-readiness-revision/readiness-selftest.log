@@ -1,0 +1,22 @@
+test_exact_warm_prefix_suffix_and_cold_cache_control (test_request_plan.RequestPlanTest.test_exact_warm_prefix_suffix_and_cold_cache_control) ... ok
+test_capacity_does_not_change_length_or_discard_shallower_panel (test_runner.CustodyAndTerminalTest.test_capacity_does_not_change_length_or_discard_shallower_panel) ... ok
+test_complete_terminal_requires_every_attached_panel (test_runner.CustodyAndTerminalTest.test_complete_terminal_requires_every_attached_panel) ... ok
+test_local_guard_refuses_deadline_and_disk_independently (test_runner.CustodyAndTerminalTest.test_local_guard_refuses_deadline_and_disk_independently) ... ok
+test_real_model_free_wrapper_server_child_is_resolved_and_retired (test_runner.CustodyAndTerminalTest.test_real_model_free_wrapper_server_child_is_resolved_and_retired) ... ok
+test_terminal_rejects_foreign_or_unverifiable_receipts (test_runner.CustodyAndTerminalTest.test_terminal_rejects_foreign_or_unverifiable_receipts) ... ok
+test_trace_cap_interrupts_blocked_prime_api (test_runner.CustodyAndTerminalTest.test_trace_cap_interrupts_blocked_prime_api) ... ok
+test_booking_refuses_absent_fence_port_deadline_or_affinity (test_runner.RunnerContractTest.test_booking_refuses_absent_fence_port_deadline_or_affinity) ... ok
+test_converter_cooccurrence_is_possible_only (test_runner.RunnerContractTest.test_converter_cooccurrence_is_possible_only) ... ok
+test_exact_role_two_modes_and_port (test_runner.RunnerContractTest.test_exact_role_two_modes_and_port) ... ok
+test_grid_retention_and_farrow_exclusion_keep_broader_attention_time (test_runner.RunnerContractTest.test_grid_retention_and_farrow_exclusion_keep_broader_attention_time) ... ok
+test_log_clocks_must_join_task_and_bracket (test_runner.RunnerContractTest.test_log_clocks_must_join_task_and_bracket) ... ok
+test_native_readiness_scope_and_granted_smoke_threads (test_runner.RunnerContractTest.test_native_readiness_scope_and_granted_smoke_threads) ... ok
+test_prefill_does_not_accept_decode_classification (test_screen_bounds.ScreenBoundsTest.test_prefill_does_not_accept_decode_classification) ... ok
+test_refuses_missing_proof_and_empty_overlap (test_screen_bounds.ScreenBoundsTest.test_refuses_missing_proof_and_empty_overlap) ... ok
+test_refuses_unknown_route_class_and_duplicate_dispatch_identity (test_screen_bounds.ScreenBoundsTest.test_refuses_unknown_route_class_and_duplicate_dispatch_identity) ... ok
+test_union_clips_phase_and_does_not_count_overlapping_kernels_twice (test_screen_bounds.ScreenBoundsTest.test_union_clips_phase_and_does_not_count_overlapping_kernels_twice) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.090s
+
+OK

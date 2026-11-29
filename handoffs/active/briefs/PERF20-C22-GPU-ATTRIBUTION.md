@@ -22,7 +22,7 @@ tier: sol
 grounded:
   at: '2026-11-29'
   blobs:
-    epyc-root:docs/reports/perf20-kernel-program-20261129.md: 1e029acccba23eff5965a1ec3371c86b9fcc3742
+    epyc-root:docs/reports/perf20-kernel-program-20261129.md: 0717939287cb68a5f70ae2fdcfe489470dd27ac5
     epyc-root:artifacts/analysis/v11-currentboot-20261128/perf20-screen/rf7-warm-27b.md: 8f22c7f1d2d67565222ee49d7b4eaacf31c3bc7e
     epyc-root:artifacts/analysis/v11-currentboot-20261128/perf20-screen/q8-conversion-c22.md: fef5d82cc859df0aa668296cd83f709fbc8eb2ec
 ---

@@ -1,0 +1,12 @@
+{
+  "private_archive_sha256": "a9c0397270d0dec2094adfa7381ff25279f96db4747381546dd6ce630b821ae5",
+  "omitted_input_text": [
+    {
+      "path": "evidence/long50k.txt",
+      "sha256": "fa4e0d6bea9c47b307178094b5bd48ef325d84e3aa007e16a31aa74ac4a9dec4"
+    }
+  ],
+  "reason": "Runtime/code/receipt archive; exact pinned corpus remains private and content-bound.",
+  "diagnostic_native_visits": 2,
+  "separate_unscored_readiness_max_seconds": 180
+}
