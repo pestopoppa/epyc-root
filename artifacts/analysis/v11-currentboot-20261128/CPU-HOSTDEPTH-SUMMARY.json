@@ -1,0 +1,235 @@
+{
+  "schema": "epyc.hostdepth.current_boot_receipt.v1",
+  "verdict": "KEEP",
+  "standard_uptime_preflight_met": false,
+  "authorization_sha256": "6f5153319607fb1926225982318d7eac203c0056b139655a015731cdb8674e0d",
+  "native_ending": "rc=0 time=2026-11-29T00:38:36Z reason=direct-run\njob_id=ak-q38fn-cpu-hostdepth-gate-20261125-r3\nowner=codex-v11-campaign-checks\nstep=job-run\nestimated_wall_s=9000\nstarted=2026-11-28T22:58:07Z\nregions=48-71,144-167\n",
+  "native_terminal": {
+    "path": "/mnt/raid0/llm/tmp/compute-flags/grants/ak-q38fn-cpu-hostdepth-gate-20261125-r3.ended",
+    "sha256": "82d6ff2b69e1a1932e11b6fdc1f53678bbbc1c7bfc0c5f9dff447d24d41a3130"
+  },
+  "direct_receipt": {
+    "path": "/mnt/raid0/llm/tmp/compute-flags/dryrun/ak-q38fn-cpu-hostdepth-gate-20261125-r3/DIRECT.json",
+    "sha256": "93abd3f87ddc5c80d961f292a6c49f72503315325c9b1fcc4d4712e27773b5f4"
+  },
+  "source_manifest": {
+    "path": "/mnt/raid0/llm/tmp/ak-q38fn-cpu-hostdepth-gate-20261125-r3/SOURCE.sha256",
+    "sha256": "5b4fc6a1eb2fd6b71772d7675016ee350ddb14e2222cf8387d5d1d3e2f3de012"
+  },
+  "source_lineage": {
+    "path": "/mnt/raid0/llm/tmp/ak-q38fn-cpu-hostdepth-gate-20261125-r3/current-boot-custody/SOURCE-LINEAGE.json",
+    "sha256": "f7de09d7afb91a777383db72c8749eba00fa1d6ae6d1c96e86ddd48df7d2d934"
+  },
+  "ledger": {
+    "path": "/mnt/raid0/llm/tmp/ak-q38fn-cpu-hostdepth-gate-20261125-r3/out/results.jsonl",
+    "sha256": "5f7a1407302805f5e2dc48567a411ccc213ddaeb3a40fa5a0b4cfe2257ebeb53"
+  },
+  "native_result": {
+    "path": "/mnt/raid0/llm/tmp/ak-q38fn-cpu-hostdepth-gate-20261125-r3/out/RESULT.json",
+    "sha256": "efbb0d5809d014c2ea02c21f3faa7c18c14fcf91e2a8a44056c0bd617e3f874f"
+  },
+  "native_summary": {
+    "on_over_off": {
+      "ln": {
+        "n": 6,
+        "mean": 0.04477288102792131,
+        "sd": 0.011473701038270534,
+        "lo": 0.032730011505276935,
+        "hi": 0.05681575055056569,
+        "ratio": 1.0457903141130085,
+        "ratio_lo": 1.0332715301533122,
+        "ratio_hi": 1.0584607716137402
+      },
+      "per_round": [
+        0.06808843166136498,
+        0.03956553872863105,
+        0.03924927521008043,
+        0.0404369040650147,
+        0.03920514641379429,
+        0.04209199008864239
+      ]
+    },
+    "aa_off2_over_off": {
+      "ln": {
+        "n": 6,
+        "mean": 0.0015054189603452863,
+        "sd": 0.008564301975861492,
+        "lo": -0.007483726817796043,
+        "hi": 0.010494564738486615,
+        "ratio": 1.0015065526723008,
+        "ratio_lo": 0.9925442065404366,
+        "ratio_hi": 1.0105498258275238
+      },
+      "per_round": [
+        0.018148753255286428,
+        -0.0027193744955838766,
+        -0.006443692446042666,
+        0.0007485765974768522,
+        -0.0011363844667814798,
+        0.00043463531771646046
+      ]
+    },
+    "mean_tok_s": {
+      "off": 9.065783430666967,
+      "off2": 9.079178723949466,
+      "on": 9.480623896559427
+    },
+    "balance": {
+      "position_counts": {
+        "off": [
+          2,
+          2,
+          2
+        ],
+        "off2": [
+          2,
+          2,
+          2
+        ],
+        "on": [
+          2,
+          2,
+          2
+        ]
+      },
+      "balanced": true,
+      "position_dev_pct": {
+        "off": [
+          -2.124,
+          -1.343,
+          -1.161
+        ],
+        "off2": [
+          -1.556,
+          -1.28,
+          -1.34
+        ],
+        "on": [
+          2.69,
+          2.751,
+          3.363
+        ]
+      },
+      "instances": {
+        "off": 6,
+        "off2": 6,
+        "on": 6
+      }
+    },
+    "foreign_max_total_pct": 0.74
+  },
+  "visit_ids": [
+    "r0-off",
+    "r0-off2",
+    "r0-on",
+    "r1-on",
+    "r1-off2",
+    "r1-off",
+    "r2-off2",
+    "r2-on",
+    "r2-off",
+    "r3-off",
+    "r3-on",
+    "r3-off2",
+    "r4-on",
+    "r4-off",
+    "r4-off2",
+    "r5-off2",
+    "r5-off",
+    "r5-on"
+  ],
+  "valid_visit_count": 18,
+  "digest_mismatch": [],
+  "witness_errors": [],
+  "affinity_dso_or_shim_fault_pids": [],
+  "retired_native_pids": [
+    22993,
+    85564,
+    336202,
+    751238,
+    1117596,
+    1356492,
+    1534876,
+    1848174,
+    1911817,
+    2816767,
+    3579996,
+    3832998,
+    3898141,
+    3962660,
+    4026603,
+    4090052,
+    4152520
+  ],
+  "live_observer": {
+    "path": "/mnt/raid0/llm/tmp/ak-q38fn-cpu-hostdepth-gate-20261125-r3/current-boot-custody/native-observer.jsonl",
+    "sha256": "41daf310a605f25417451b40d18f09ceac9bd34d07418edecc525f694fddd693"
+  },
+  "fence_observer": {
+    "path": "/mnt/raid0/llm/tmp/ak-q38fn-cpu-hostdepth-gate-20261125-r3/current-boot-custody/native-fence.jsonl",
+    "sha256": "d714c1e6192ed4635dc67c0d7ba3f6839ff588dd4e7547b5a9f1490ecc21897c"
+  },
+  "current_boot_health": {
+    "path": "/mnt/raid0/llm/tmp/ak-q38fn-cpu-hostdepth-gate-20261125-r3/current-boot-custody/native-handoff-health.json",
+    "sha256": "b7484a1d20c5bbc2477dd3f3023e3101c8c51fa5d12a6c94378170f71d5e7e77"
+  },
+  "possible_metadata_overlap": {
+    "path": "/mnt/raid0/llm/tmp/ak-q38fn-cpu-hostdepth-gate-20261125-r3/current-boot-custody/CONTEXT-230454Z.json",
+    "sha256": "8f06ac1689313060f87fe0b69daf281211f9a0c6bf4ee62680effd55601e1937"
+  },
+  "final_sensitivity_plan": {
+    "path": "/mnt/raid0/llm/tmp/ak-q38fn-cpu-hostdepth-gate-20261125-r3/current-boot-custody/FINAL-SENSITIVITY-PLAN.json",
+    "sha256": "d26d82b38d7d567be788b9801e89cb3db44c8f0aa6173d27ce92dc64a44235fc"
+  },
+  "knob_witness_scope": {
+    "path": "/mnt/raid0/llm/tmp/ak-q38fn-cpu-hostdepth-gate-20261125-r3/current-boot-custody/KNOB-WITNESS-SCOPE.json",
+    "sha256": "5894380c0ab23357f4125e9fbdd067ca23693b56dedeaeebd1eae5813d6d4e13"
+  },
+  "paired_descriptives": {
+    "all_registered": {
+      "on": {
+        "n": 6,
+        "mean": 0.04477288102792131,
+        "sd": 0.011473701038270534,
+        "lo": 0.032730011505276935,
+        "hi": 0.05681575055056569,
+        "ratio": 1.0457903141130085,
+        "ratio_lo": 1.0332715301533122,
+        "ratio_hi": 1.0584607716137402
+      },
+      "off2": {
+        "n": 6,
+        "mean": 0.0015054189603452863,
+        "sd": 0.008564301975861492,
+        "lo": -0.007483726817796043,
+        "hi": 0.010494564738486615,
+        "ratio": 1.0015065526723008,
+        "ratio_lo": 0.9925442065404366,
+        "ratio_hi": 1.0105498258275238
+      }
+    },
+    "without_round_0_sensitivity": {
+      "on": {
+        "n": 5,
+        "mean": 0.04010977090123257,
+        "sd": 0.001213589301333104,
+        "lo": 0.038603142330723914,
+        "hi": 0.04161639947174123,
+        "ratio": 1.0409250312000164,
+        "ratio_lo": 1.039357924628455,
+        "ratio_hi": 1.0424945005986161
+      },
+      "off2": {
+        "n": 5,
+        "mean": -0.001823247898642942,
+        "sd": 0.0029298314765924933,
+        "lo": -0.005460530960186864,
+        "hi": 0.0018140351629009797,
+        "ratio": 0.9981784132081172,
+        "ratio_lo": 0.99455435063953,
+        "ratio_hi": 1.0018156815200532
+      }
+    }
+  },
+  "kfd_at_receipt": []
+}

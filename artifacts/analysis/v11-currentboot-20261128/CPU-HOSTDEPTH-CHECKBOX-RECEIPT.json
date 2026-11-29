@@ -1,0 +1,41 @@
+{
+  "record": {
+    "slug": "q38fn-hostdepth-c21-endpoint-20261129",
+    "state": "progress",
+    "task_text": "Q38FN-CPU-HOST-DEPTH-1 \u2014 attribute and remove depth-proportional host time",
+    "box": "Q38FN-CPU-HOST-DEPTH-1",
+    "ticks": [
+      "Q38FN-CPU-HOST-DEPTH-1 \u2014 attribute and remove the depth-proportional host time outside the ggml graph on Q38FN CPU decode"
+    ],
+    "progress_md": "progress/2026-11/2026-11-29-codex-ni-main.md",
+    "paths": [
+      "handoffs/active/autokernel-loop.md",
+      "artifacts/analysis/v11-currentboot-20261128/CPU-HOSTDEPTH-SUMMARY.json",
+      "artifacts/analysis/v11-currentboot-20261128/CPU-HOSTDEPTH-OWNER-REVIEW.json",
+      "artifacts/analysis/v11-campaign-checks-20261128/host-depth/profile.json"
+    ],
+    "belief": "cc",
+    "verdict": "KEEP C21+7816502dc: d32k +4.58% [3.33%,5.85%], 18/18 valid, identical token IDs; actual-C22 carry remains separate",
+    "message": "Record completed C21 host-depth gate and current-C22 follow-through",
+    "evidence": {
+      "verdict": "KEEP",
+      "artifact_class": "native-result",
+      "commands": [
+        {
+          "cmd": "independent paired Student-t and generated-token identity review",
+          "rc": 0
+        }
+      ]
+    }
+  },
+  "done_when_checks": [
+    {
+      "box": "handoffs/active/autokernel-loop.md:8880",
+      "result": "unchecked",
+      "reason": "free-text done-when (reviewer judges it)"
+    }
+  ],
+  "touched": [
+    "handoffs/active/autokernel-loop.md"
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "schema": "epyc.c22-kv-prev-port-build-custody.v1",
+  "source_commit": "9884e9445bfe42b3d966e61ab486b6509a34ab3a",
+  "source_tree": "3fae0ba00a41542377a5bc1dd824b0c1b8c6db5c",
+  "parent_commit": "21dee95ae1136f2e797dba329c52358e511991e2",
+  "original_feature": "7816502dc438e7236bc77a0c09b790ebb0f7a140",
+  "identical_stable_patch_id": "c0d2589b3e66c6f71b38fee4c370ee0c38fd2087",
+  "claim": {
+    "quarters": [
+      "q2",
+      "q3"
+    ],
+    "cpus": "48-95",
+    "nice": 19,
+    "retired": true,
+    "gpu_execution": false
+  },
+  "initial_cpu_verifier_exit": 2,
+  "initial_cpu_verifier_context": "The standalone feature test links no libggml/libllama. The general serving verifier correctly rejected a vacuous check. Retained compiled CPU outputs, resumed with standalone ldd plus CTest, and retained standard linkage passes for every serving tool.",
+  "cpu_build_identity_elapsed_scope": "CPU BUILD-IDENTITY build_s is the resumed verification duration; compiler output was already fully complete before that independent check.",
+  "build_driver": {
+    "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/cpu-fast-fold-prep/build_port.py",
+    "sha256": "d900481f2d34af36dc2d60d03e613bc7e2deb368739ee202982825baacf384da",
+    "mtime_utc": "2026-11-29T00:48:38Z"
+  },
+  "original_check_log": {
+    "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/cpu-fast-fold-prep/port-cpu-linkage-test-kv-prev-tokens.log",
+    "sha256": "d5dad4f44b5e7501d4443478393d57460d5b088b782f47d0185a1359608be477",
+    "mtime_utc": "2026-11-29T00:44:52Z"
+  },
+  "builds": {
+    "cpu": [
+      {
+        "path": "/mnt/raid0/llm/kernels/builds/cpu-20261129-9884e9445-c22-n10-hostdepth/BUILD-IDENTITY.json",
+        "sha256": "601d3df726827589c876d3c8af5bbc86e7b5750ae3e676af8cb88863bf34d9fd",
+        "mtime_utc": "2026-11-29T00:48:43Z"
+      },
+      {
+        "path": "/mnt/raid0/llm/kernels/builds/cpu-20261129-9884e9445-c22-n10-hostdepth/SHA256SUMS",
+        "sha256": "10d5d935735898f9d134f53efb64684ec294001537293bd85f43ae41779cf3b6",
+        "mtime_utc": "2026-11-29T00:48:43Z"
+      },
+      {
+        "path": "/mnt/raid0/llm/kernels/builds/cpu-20261129-9884e9445-c22-n10-hostdepth/BUILD-OK.json",
+        "sha256": "6f9524aa23fa7542a9a835860a307c2b826cca6570b3565e3ceb9e1c1fcaf62a",
+        "mtime_utc": "2026-11-29T00:48:43Z"
+      },
+      {
+        "path": "/mnt/raid0/llm/kernels/builds/cpu-20261129-9884e9445-c22-n10-hostdepth/VERSION.txt",
+        "sha256": "4da8464827cb2858f4683ea8c8f448660391d88abe2aa5affd6544b72eef0412",
+        "mtime_utc": "2026-11-29T00:48:43Z"
+      },
+      {
+        "path": "/mnt/raid0/llm/kernels/builds/cpu-20261129-9884e9445-c22-n10-hostdepth/Testing/Temporary/LastTest.log",
+        "sha256": "ad6be92fd845acfd709b66e71a8849099e6b1765e0479d4278321e1f81c3a042",
+        "mtime_utc": "2026-11-29T00:48:43Z"
+      },
+      {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/cpu-fast-fold-prep/port-cpu-configure.log",
+        "sha256": "37c53640bf0c302a0a9876d5f09ef9d6cc2780b4e149e3901f52901c2e9da72b",
+        "mtime_utc": "2026-11-29T00:43:23Z"
+      },
+      {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/cpu-fast-fold-prep/port-cpu-build.log",
+        "sha256": "17812ffd60a74f0d5f30eea19ffad3819db6c3eaafda141b18a53f2156f0e1b2",
+        "mtime_utc": "2026-11-29T00:44:52Z"
+      },
+      {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/cpu-fast-fold-prep/port-cpu-unit-ldd.txt",
+        "sha256": "375074ac3fd4c3e07b519a1d8652f6cb91233fd4673a3ae4e80d61132809bebd",
+        "mtime_utc": "2026-11-29T00:48:43Z"
+      },
+      {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/cpu-fast-fold-prep/port-cpu-linkage-llama-server.log",
+        "sha256": "fe2a56e7f5e685896c630a75e036e2626c9cc50a8f1130ce3d9090a84455a7ff",
+        "mtime_utc": "2026-11-29T00:48:43Z"
+      }
+    ],
+    "gpu": [
+      {
+        "path": "/mnt/raid0/llm/kernels/builds/gpu-20261129-9884e9445-c22-n10-hostdepth/BUILD-IDENTITY.json",
+        "sha256": "18280af90bf00f53dc4b642bc2cbbe2c0d1b08082cc4f3ad85b4b699856f0294",
+        "mtime_utc": "2026-11-29T00:50:47Z"
+      },
+      {
+        "path": "/mnt/raid0/llm/kernels/builds/gpu-20261129-9884e9445-c22-n10-hostdepth/SHA256SUMS",
+        "sha256": "d9932e5670c472b95462b218eb8776a9f5dfdf63af32bad69312a0058152508b",
+        "mtime_utc": "2026-11-29T00:50:47Z"
+      },
+      {
+        "path": "/mnt/raid0/llm/kernels/builds/gpu-20261129-9884e9445-c22-n10-hostdepth/BUILD-OK.json",
+        "sha256": "a7cfea65275f2732e42e55027ef8da90b8db21d2289841c4d625837f5c686047",
+        "mtime_utc": "2026-11-29T00:50:47Z"
+      },
+      {
+        "path": "/mnt/raid0/llm/kernels/builds/gpu-20261129-9884e9445-c22-n10-hostdepth/VERSION.txt",
+        "sha256": "9235271470d0213e318e21920f810151700667ef1940b5ac54f737230f529d78",
+        "mtime_utc": "2026-11-29T00:50:47Z"
+      },
+      {
+        "path": "/mnt/raid0/llm/kernels/builds/gpu-20261129-9884e9445-c22-n10-hostdepth/Testing/Temporary/LastTest.log",
+        "sha256": "6ed6ee396764dcb7a5faced5ee0d58745d585c77e5470597b2709d72044fbb4c",
+        "mtime_utc": "2026-11-29T00:50:46Z"
+      },
+      {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/cpu-fast-fold-prep/port-gpu-configure.log",
+        "sha256": "e144575baa86e9b5716f6b458897fa24f3e59b0775963a370e5bfb2eee479d5b",
+        "mtime_utc": "2026-11-29T00:48:45Z"
+      },
+      {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/cpu-fast-fold-prep/port-gpu-build.log",
+        "sha256": "39c1fe42671b867faa3f5a3d795ee9b0ef60f38bd87937ee49b5cd4d6476a95b",
+        "mtime_utc": "2026-11-29T00:50:46Z"
+      },
+      {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/cpu-fast-fold-prep/port-gpu-unit-ldd.txt",
+        "sha256": "8b1eda9ecba2bfe4b78179fd16a340ad40ce66e4de60a393d68b0ad25cae1da1",
+        "mtime_utc": "2026-11-29T00:50:46Z"
+      },
+      {
+        "path": "/mnt/raid0/llm/tmp/codexni-mmid-n10-exact-20261128/current-boot-r1/cpu-fast-fold-prep/port-gpu-linkage-llama-server.log",
+        "sha256": "a3aedeeafb6b29fc4b8a8e4a6fd0202618ea4f5ae7ff341dd770e5c6be89b5a2",
+        "mtime_utc": "2026-11-29T00:50:46Z"
+      }
+    ]
+  }
+}

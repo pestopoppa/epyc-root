@@ -1,0 +1,8 @@
+{
+  "recorded_utc": "2026-11-29T00:48:34.070968+00:00",
+  "command": "nice -n 19 taskset -c 28 python3 -B /mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/offline-command-custody/test_orphan_grandchild.py",
+  "rc": 0,
+  "observed_stdout": "Detached grandchild was adopted and reaped before the receipt was published.",
+  "wrapper_sha256": "46847d4878da16c71fe1fb7c2fb02f220dab06130927dd85572de82a8d7b35d1",
+  "scope": "Actual model-free fixture after native gate retired; no model, kernel timing or external-daemon custody claim."
+}

@@ -1,0 +1,37 @@
+{
+  "schema": "epyc.observed_rehearsal_side_effect.v1",
+  "scope": "Q38FN signed-accuracy r3 offline Rowflow rehearsal; hub-view timeline refresh spawned by publisher",
+  "command": ["/usr/bin/python3", "-I", "-B", "/mnt/raid0/llm/tmp/compute-flags/bin/rowflow/publish_row.py", "--rehearse", "/mnt/raid0/llm/tmp/v11-native-matrix-packet-20261128/accuracy/ak-c22-prodcfg-quality-q38fn-cpu-20261126-r3/spec.json"],
+  "claim": {
+    "command": "region-lock run --cpu-list 84 --role build --timeout-s 2 --tag v11-q38fn-accuracy-rehearse-r3 -- nice -n 19 taskset -c 84 ...",
+    "claim_output": "held sub-quarter cores {q3: [84]}",
+    "launch_observation": "process affinity/nice inherited through the publisher launch; detached child's effective scheduler and per-process I/O were not independently sampled"
+  },
+  "timing": {
+    "launcher_file_created_utc": "2026-11-28T22:53:39.383639443Z",
+    "rehearsal_log_created_utc": "2026-11-28T22:53:39.564640945Z",
+    "rehearsal_log_last_writer_utc": "2026-11-28T22:54:42.960166124Z",
+    "first_live_tree_observation": "after the timed 22:54:15Z check; original wrapper and publisher were listed as elapsed 43 seconds",
+    "last_live_tree_observation": "about 22:54:43Z; refresh wrapper and timeline helper were listed live with elapsed 46 seconds and refreshed wrapper had reparented",
+    "first_absence_observation": "a subsequent targeted check found the refresh wrapper already exited; that check did not independently print UTC",
+    "verified_all_absent_utc": "2026-11-28T22:56:13.379826775Z",
+    "conservative_possible_window_utc": ["2026-11-28T22:53:39.564640945Z", "2026-11-28T22:56:13.379826775Z"],
+    "uncertainty": "These are log timestamps and live/absent snapshots. They bound possible overlap and do not establish continuous CPU or I/O use, a precise helper end, or the amount of interference."
+  },
+  "captured_pid_tree": [
+    {"pid": 2020863, "parent": 89061, "command": "region_lock_cli build claim for CPU 84"},
+    {"pid": 2020870, "parent": 2020863, "command": "bash pipeline for stage, offline validation and rehearsal"},
+    {"pid": 2020952, "parent": 2020870, "command": "publish_row.py --rehearse"},
+    {"pid": 2020977, "parent": 2020952, "command": "bash /tmp/refresh_hub_view.opknd081.sh /mnt/raid0/llm/views/epyc-root-main"},
+    {"pid": 2072800, "parent": 2020977, "later_parent": 50687, "command": "detached refresh_hub_view.opknd081.sh"},
+    {"pid": 2072801, "parent": 2072800, "command": "build_handoff_timeline.py --repo /mnt/raid0/llm/views/epyc-root-main"},
+    {"pid": 2155722, "parent": 2072801, "command": "git log --reverse -M --no-color --no-merges -p for the handoff timeline"}
+  ],
+  "rehearsal_log": "publisher-rehearsal.log",
+  "rehearsal_log_sha256": "4d2922f9e0b0a3bf46cbf47354acb486707f07e6326cec6b0757973ec9e271db",
+  "launcher": "ak-c22-prodcfg-quality-q38fn-cpu-20261126-r3/launch.sh",
+  "launcher_sha256": "a36f146e9fced460ec860506a20225e8d6f14d1c4e0703aeda4925b4c0985590",
+  "source_seal_sha256": "61a63bbb618d5f04086720291de31bbfd32888e61636e5496c904ab7c3439ed2",
+  "model_inference_or_smoke_started_by_rehearsal": false,
+  "signals_sent": false
+}

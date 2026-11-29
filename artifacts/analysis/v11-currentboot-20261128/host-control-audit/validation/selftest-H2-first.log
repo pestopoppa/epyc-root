@@ -1,0 +1,2 @@
+SMOKE PASS rc=0: server up on 0-3 in 0 s; 90.0 ms/tok; triad 80 GB/s x8, reaped (/tmp/tmpkb_rx3pt/out/TERMINAL-smoke.json)
+selftest ok

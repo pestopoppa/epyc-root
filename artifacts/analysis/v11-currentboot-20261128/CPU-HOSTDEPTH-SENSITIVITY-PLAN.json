@@ -1,0 +1,9 @@
+{
+  "schema": "epyc.hostdepth.final_sensitivity.v1",
+  "recorded_utc": "2026-11-28T23:25:35.442713+00:00",
+  "phase": "during acquisition after round 0 receipts, before opening ON/OFF or OFF2/OFF effects",
+  "context_sha256": "8f06ac1689313060f87fe0b69daf281211f9a0c6bf4ee62680effd55601e1937",
+  "primary": "The registered six-round all-round rule, three-round futility look, witness and digest conditions remain binding.",
+  "diagnostic": "After terminal only, report the same paired log ON/OFF and OFF2/OFF means and central t intervals excluding round 0. On full completion compare all six with remaining five; if stopped, report only completed valid pairs and the registered futility result. If <2 pairs remain, report count and no interval.",
+  "authority": "Ordinary metadata overlap sensitivity. Never excludes a primary visit, changes an acceptance/futility decision, or authorizes a retry or extra unit."
+}

@@ -1,0 +1,26 @@
+# A3B natural completions with preserved history
+
+Each setting accepted one of four opportunities. Both accepted the W66 repair on the reversed repeat. Neither accepted a held-out PFXC summary. Preserved history cut W66 first-request prefill by 3.98 seconds in the initial pair, but its worker timed out and the repair failed independent grading. The evidence supports a W66 replay observation and leaves the accepted-work-rate decision inconclusive. [Machine-readable results](A3B-PRESERVATION-RESULTS.json)
+
+The four native pairs used Qwen3.6-35B-A3B-MTP Q8_0, C22 `ce6fcbbde`, MTP D2, four split f16 KV slots at 131,072 tokens, scheduler 0/0, the same sampler and equal budgets. Each arm independently erased the slot, rebuilt its sealed predecessor and resumed the stock OpenCode session. All four paired first requests matched except for preservation. In-window samples confirmed the pinned HIP library, nonzero VRAM, the owned KFD client and the actual server thread mask of CPUs 88–95 within the reserved MI210/q3 scope of 88–95,184–191. All four native servers and all eight worker containers retired. [Frozen protocol](../ap-w66-preserve-quality-20261128/protocol.json) · [Independent grader and controls](../ap-w66-preserve-quality-20261128/README.md)
+
+| Case and order | Original | Preserved | First TTFT, original → preserved | First prefill, original → preserved | Arm elapsed, original → preserved |
+| --- | --- | --- | ---: | ---: | ---: |
+| W66 initial, original first | Finished, repair rejected | Timed out, repair rejected | 4.423 → 0.445 s | 4.371 → 0.393 s | 65.79 → 324.27 s |
+| PFXC initial, preserved first | Substantive fail, format fail | Substantive pass, format fail | 3.225 → 3.505 s | 3.102 → 3.374 s | 46.26 → 52.07 s |
+| W66 reversal, preserved first | Repair accepted | Repair accepted | 4.375 → 0.446 s | 4.325 → 0.395 s | 61.12 → 43.24 s |
+| PFXC reversal, original first | Substantive pass, format fail | Substantive fail, format fail | 3.621 → 3.608 s | 3.494 → 3.480 s | 47.35 → 51.08 s |
+
+The initial original W66 candidate passed both ordinary tests but removed a required assertion and did not earn the independent substitution verdict. The initial preserved candidate failed the ordinary source-continuity test. Both reversed candidates preserved the required assertions, passed both ordinary tests, and rejected the same-content alternate receipt. All PFXC answers finished without workspace edits. All four carried the literal template wrapper and failed strict format. The substantive reviewer passed one per setting and sealed SHA-256-bound decisions while treatment, timing and order remained hidden. [Held-out rubric](../ap-w66-preserve-quality-20261128/pfxc-summary-rubric.md) · [Per-arm tests and blind grades](A3B-PRESERVATION-RESULTS.json)
+
+Both W66 pairs recorded 11,698 fresh tokens under original history and 423 under preservation for the first worker request. The initial W66 prefill saving was 3.978 seconds. The reversal also recorded a 3.930-second saving and is subject to possible metadata I/O overlap. PFXC first-request timing showed no consistent direction. The raw elapsed totals were 220.52 seconds original and 470.65 seconds preserved, or 16.32 and 7.65 accepted tasks per elapsed hour, respectively. Those rates include failed opportunities. The preserved W66 timeout contributes most of the raw difference.
+
+The arm clock spans slot erase through worker closure and independent automated checks. Shared launch to the first arm took 7.22–7.35 seconds per row. The last arm receipt to server cleanup took 0.27–0.37 seconds. Post-arm diagnostic rendering and receipt writing took 0.17–13.22 seconds and were excluded from the rate denominator. Worker-only times and overhead intervals are recorded per arm and row. [Elapsed-time breakdown](A3B-PRESERVATION-RESULTS.json)
+
+A separate Rowflow rehearsal spawned a hub-view Git refresh during the conservative possible window 22:53:39.565–22:56:13.380 UTC. That window intersects 53.76 seconds of the original W66 reversal arm and 37.87 seconds of the original PFXC reversal arm. The observations bound possible overlap and leave actual I/O load unmeasured. Omitting both affected pairs leaves zero accepted tasks from two opportunities per setting, over 112.05 seconds original and 376.33 seconds preserved. This sensitivity leaves no replicated, isolated elapsed-rate result. Independent quality grades retain all eight trials. [Timing provenance and exclusion sensitivity](A3B-PRESERVATION-RESULTS.json)
+
+The operator directed the run to proceed on the existing boot. Uptime was about 20.6 days, so the usual host-health preflight remained unmet. The original W66 row stopped before scored generation when publisher cleanup changed frozen input permissions. The successor restored archive bytes and modes, isolated the engine cleanup directory, and verified both input trees after every smoke. The scientific freeze remained intact. [Operator instruction observation](AUTHORIZATION.json) · [Recovery receipt](A3B-CURRENT-BOOT.json) · [Successor execution seal](A3B-EXECUTION.sha256)
+
+Decision: retain the incumbent recipe for the tested C22 MI210 configuration. This trial does not establish an accepted-work benefit for enabling preservation.
+
+Next: campaign owner completes the standing CPU and bound-candidate checks.

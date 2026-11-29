@@ -1,0 +1,10 @@
+{
+  "schema": "epyc.hostdepth.operational_context.v1",
+  "source": "Parent campaign owner report during active r3",
+  "utc": "2026-11-28T23:04:54Z",
+  "event": "Parent committed a small A3B result. Installed post-commit hooks can spawn detached metadata work inherited at nice 19 on CPU 27.",
+  "observed_absent_by_utc": "2026-11-28T23:05:38Z",
+  "hook_io_and_duration": "unknown; possible overlap with tail r0-off2 or next server startup",
+  "other_native_model": false,
+  "scientific_handling": "Record context alongside raw. Registered validity checks, arm schedule, futility-look rule and sealed predecessor apply unchanged. No out-of-protocol exclusion or inference from metadata absence."
+}

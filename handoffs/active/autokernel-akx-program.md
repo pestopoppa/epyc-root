@@ -1257,6 +1257,11 @@ landing alone closes no box below whose done-test needs a live run; those carry 
       · gate: futility-only
       [no-belief: new box]
 
+  - [x] **V11-HOST-CONTROLS-READINESS — correct H1/H2 placement and preserve H3 continuation custody** [non-inference] Prepare versioned C21 H1/H2 and C18 H3 packets without counting them as final-image coverage. ✅ 2026-11-29 [no-belief: source and model-free readiness; no native comparison] PASS preparation: five fixtures, mocked selftests, seals; H3 legacy ledger retained; no publication/native results
+        · done when: five model-free affinity fixtures, generated mocked H1/H2 selftests, source seals and Bash checks pass; H3 retains the exact 15-unit predecessor ledger and its one missing visit; no native completion or final-image transfer is claimed.
+        · gate: none
+        · inputs: [audited source, receipts and retained failure](../../artifacts/analysis/v11-currentboot-20261128/host-control-audit/README.md)
+    - 2026-11-29: H1/H2 have zero usable native comparisons; H3 has15/16 legacy C18 visits and lacks current per-unit byte/boot warrants. The corrected triad applies memory policy before its final CPU mask and checks captured thread masks. Five fixtures, generated mocked selftests and seals passed under a subreaper; a missing-import review-fixture failure is retained. Drafts r4/r4/r6 remain unpublished. Current candidate quality has priority; old source/shape scopes cannot qualify the final matrix. No extra runtime hold matches these families; the six-family matrix release stays separate.
 ##### P2: GPU — window, profile, routes, surfaces, gate
 
 - [x] **AKX-ALL-14 (G6): HIP build recipe.** Branch `feat/ak-gpu-surface`. HIP gfx90a, ROCm 6.2, rocWMMA FA on as in

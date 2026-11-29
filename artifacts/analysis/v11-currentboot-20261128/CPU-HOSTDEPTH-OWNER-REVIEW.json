@@ -1,0 +1,40 @@
+{
+  "schema": "epyc.hostdepth.owner_arithmetic_review.v1",
+  "reviewed_utc": "2026-11-29T00:42:36.978227+00:00",
+  "native_result_sha256": "efbb0d5809d014c2ea02c21f3faa7c18c14fcf91e2a8a44056c0bd617e3f874f",
+  "native_summary_sha256": "3ac5538465ec6aefe0b47824e50ee098aef7572aba09503676173dafeb8db077",
+  "independent_arithmetic": {
+    "registered_six": {
+      "on": {
+        "n": 6,
+        "ratio": 1.0457903141130085,
+        "lo": 1.0332715301533122,
+        "hi": 1.0584607716137402
+      },
+      "off2": {
+        "n": 6,
+        "ratio": 1.0015065526723008,
+        "lo": 0.9925442065404366,
+        "hi": 1.0105498258275238
+      }
+    },
+    "prespecified_without_round0": {
+      "on": {
+        "n": 5,
+        "ratio": 1.0409250312000164,
+        "lo": 1.039357924628455,
+        "hi": 1.0424945005986161
+      },
+      "off2": {
+        "n": 5,
+        "ratio": 0.9981784132081172,
+        "lo": 0.99455435063953,
+        "hi": 1.0018156815200532
+      }
+    }
+  },
+  "stream_comparisons": 45,
+  "retired_fresh_model_pids": 17,
+  "review": "Parent independently recomputed log-paired Student-t intervals and compared full generated token IDs and content digests. Six registered rounds, all18 valid. Captured supervisor, lock owner and model PIDs absent at review. No C22 transfer or retrospective measurement warrant.",
+  "scope": "C21+7816502dc; current boot outside standard uptime; flag configuration+compiled content witness only"
+}
