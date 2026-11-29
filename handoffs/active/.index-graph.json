@@ -714,7 +714,7 @@
       "weight": 6
     }
   ],
-  "generated_at": "2026-11-29T05:02:47Z",
+  "generated_at": "2026-11-29T05:45:34Z",
   "nodes": [
     {
       "age_days": 3,
@@ -1688,14 +1688,14 @@
         "INF-48#rocm-verify-profile-backend"
       ],
       "closed": 329,
-      "dispatchable": 13,
+      "dispatchable": 14,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "rocm-kernel-authoring.md",
       "id": "INF-48",
       "last_advanced": "2026-11-27",
-      "next_action": "RKA-VERIFY-TILE GPU + A3B48-E2E rows; C6-PROOF r13 then LIVE-1 wiring; race-eqv with 7/7 fixtures; GATEUP-PROBE",
-      "open": 13,
+      "next_action": "Run the bounded N512 FFN-down probe; retain the standalone A3B gate hold",
+      "open": 14,
       "priority": 0.8728,
       "priority_basis": {
         "basis": "T5 inference-ready best open item (I): RVP-RACE-1 \u2014 Measure whether the correctness gate can see a race at all (intake-2557#recor",
@@ -1730,13 +1730,13 @@
           "blocked_by": [
             "EVL-47"
           ],
-          "dispatchable": 10,
+          "dispatchable": 11,
           "gates": [
             "EVL-47"
           ],
           "line": 60,
           "name": "rocm-verify-profile-backend",
-          "open": 10,
+          "open": 11,
           "readiness": "blocked"
         },
         {
@@ -1749,7 +1749,7 @@
             "INF-48#rocm-verify-profile-backend",
             "EVL-47"
           ],
-          "line": 1336,
+          "line": 1348,
           "name": "agentic-rocm-kernel-authoring",
           "open": 1,
           "readiness": "blocked"
@@ -1764,7 +1764,7 @@
             "INF-48#rocm-verify-profile-backend",
             "EVL-47"
           ],
-          "line": 2497,
+          "line": 2509,
           "name": "mi210-q8-dequant-gemv-roofline",
           "open": 2,
           "readiness": "blocked"
@@ -1773,7 +1773,7 @@
           "blocked_by": [],
           "dispatchable": 0,
           "gates": [],
-          "line": 2872,
+          "line": 2884,
           "name": "gemma-challenge-kernel-techniques-v7",
           "open": 0,
           "readiness": "no_open"
@@ -1782,7 +1782,7 @@
           "blocked_by": [],
           "dispatchable": 0,
           "gates": [],
-          "line": 3308,
+          "line": 3320,
           "name": "frontier-f6-upstream-publication",
           "open": 0,
           "readiness": "no_open"
@@ -1791,7 +1791,7 @@
           "blocked_by": [],
           "dispatchable": 0,
           "gates": [],
-          "line": 3403,
+          "line": 3415,
           "name": "llama-cpp-dsa-contribution",
           "open": 0,
           "readiness": "no_open"
@@ -1950,7 +1950,7 @@
       "age_days": 0,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 296,
+      "closed": 297,
       "dispatchable": 29,
       "domain": "inference-research",
       "guarded": 0,
