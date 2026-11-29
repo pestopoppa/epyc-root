@@ -4,7 +4,7 @@
       "blocked": 25,
       "handoffs": 13,
       "oldest_advance": "2026-11-07",
-      "open": 586
+      "open": 588
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -16,7 +16,7 @@
       "blocked": 2,
       "handoffs": 4,
       "oldest_advance": "2026-11-20",
-      "open": 266
+      "open": 269
     },
     "reviewer-control-plane-index.md": {
       "blocked": 8,
@@ -1230,11 +1230,11 @@
     },
     "kernel-champion-and-promotion.md": {
       "blocked": 0,
-      "closed": 299,
-      "frozen": 2,
+      "closed": 302,
+      "frozen": 1,
       "guarded": 0,
       "last_advanced": "2026-11-29",
-      "open": 29,
+      "open": 30,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1243,7 +1243,7 @@
       },
       "row_id": "INF-65",
       "state": "active",
-      "total": 330,
+      "total": 333,
       "tracks": [
         {
           "blocked": 0,
@@ -1332,14 +1332,14 @@
         },
         {
           "blocked": 0,
-          "closed": 16,
-          "frozen": 2,
+          "closed": 19,
+          "frozen": 1,
           "gates": null,
           "guarded": 0,
           "line": 3301,
           "markers": 0,
           "name": "c22-signed-experimental-checks",
-          "open": 2
+          "open": 3
         }
       ]
     },
@@ -2198,10 +2198,10 @@
     },
     "rocm-kernel-authoring.md": {
       "blocked": 0,
-      "closed": 333,
+      "closed": 336,
       "guarded": 0,
       "last_advanced": "2026-11-29",
-      "open": 14,
+      "open": 15,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2210,11 +2210,11 @@
       },
       "row_id": "INF-48",
       "state": "active",
-      "total": 347,
+      "total": 351,
       "tracks": [
         {
           "blocked": 0,
-          "closed": 137,
+          "closed": 140,
           "gates": [
             "EVL-47"
           ],
@@ -2222,7 +2222,7 @@
           "line": 60,
           "markers": 1,
           "name": "rocm-verify-profile-backend",
-          "open": 11
+          "open": 12
         },
         {
           "blocked": 0,
@@ -2232,7 +2232,7 @@
             "EVL-47"
           ],
           "guarded": 0,
-          "line": 1386,
+          "line": 1420,
           "markers": 1,
           "name": "agentic-rocm-kernel-authoring",
           "open": 1
@@ -2245,7 +2245,7 @@
             "EVL-47"
           ],
           "guarded": 0,
-          "line": 2547,
+          "line": 2581,
           "markers": 1,
           "name": "mi210-q8-dequant-gemv-roofline",
           "open": 2
@@ -2255,7 +2255,7 @@
           "closed": 53,
           "gates": [],
           "guarded": 0,
-          "line": 2922,
+          "line": 2956,
           "markers": 1,
           "name": "gemma-challenge-kernel-techniques-v7",
           "open": 0
@@ -2265,7 +2265,7 @@
           "closed": 1,
           "gates": [],
           "guarded": 0,
-          "line": 3358,
+          "line": 3392,
           "markers": 1,
           "name": "frontier-f6-upstream-publication",
           "open": 0
@@ -2275,7 +2275,7 @@
           "closed": 14,
           "gates": [],
           "guarded": 0,
-          "line": 3453,
+          "line": 3487,
           "markers": 1,
           "name": "llama-cpp-dsa-contribution",
           "open": 0
@@ -2646,7 +2646,7 @@
       "guarded": 0,
       "last_advanced": "2026-11-29",
       "needs_owner": 8,
-      "open": 139,
+      "open": 142,
       "owner_index": "research-evaluation-index.md",
       "proposals_pending": 8,
       "prune": {
@@ -2656,7 +2656,7 @@
       },
       "row_id": "EVL-47",
       "state": "active",
-      "total": 631
+      "total": 634
     },
     "workspace-58-champion-calibration.md": {
       "blocked": 0,
@@ -2751,7 +2751,7 @@
       "id": "INF-48",
       "index": "inference-research-index.md",
       "line": 25,
-      "next_action": "Validate the N512 candidate in same-image serving transfer; retain the standalone A3B gate hold",
+      "next_action": "Validate I8PC fused staging under its numerical controls; retain tuned decode and the standalone A3B gate hold",
       "track": "rocm verify profile backend"
     },
     "INF-50": {
@@ -2783,7 +2783,7 @@
       "id": "INF-65",
       "index": "inference-research-index.md",
       "line": 16,
-      "next_action": "Use the CPU count census and bounded observer proof; run signed accuracy and prepare the scoped matrix release.",
+      "next_action": "Integrate CPU key reuse with lifecycle proof; retain the selected matrix at its scoped release boundary.",
       "track": "autokernel aggregate candidate (champion)"
     },
     "INF-70": {
