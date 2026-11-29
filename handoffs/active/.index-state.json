@@ -4,7 +4,7 @@
       "blocked": 25,
       "handoffs": 13,
       "oldest_advance": "2026-11-07",
-      "open": 585
+      "open": 589
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -1230,11 +1230,11 @@
     },
     "kernel-champion-and-promotion.md": {
       "blocked": 0,
-      "closed": 308,
+      "closed": 309,
       "frozen": 1,
       "guarded": 0,
       "last_advanced": "2026-11-29",
-      "open": 29,
+      "open": 33,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1243,7 +1243,7 @@
       },
       "row_id": "INF-65",
       "state": "active",
-      "total": 338,
+      "total": 343,
       "tracks": [
         {
           "blocked": 0,
@@ -1332,14 +1332,14 @@
         },
         {
           "blocked": 0,
-          "closed": 25,
+          "closed": 26,
           "frozen": 1,
           "gates": null,
           "guarded": 0,
           "line": 3301,
           "markers": 0,
           "name": "c22-signed-experimental-checks",
-          "open": 2
+          "open": 6
         }
       ]
     },
@@ -2751,7 +2751,7 @@
       "id": "INF-48",
       "index": "inference-research-index.md",
       "line": 25,
-      "next_action": "Complete normal-server cache fidelity and the remaining scoped kernel checks",
+      "next_action": "Complete PREC0 full operator qualification and the remaining scoped kernel checks",
       "track": "rocm verify profile backend"
     },
     "INF-50": {
@@ -2783,7 +2783,7 @@
       "id": "INF-65",
       "index": "inference-research-index.md",
       "line": 16,
-      "next_action": "Complete cache-fidelity and PREC0 checks, then execute the signed serving matrix",
+      "next_action": "Qualify and time scorer/cache serving; complete PREC0 full oracle and signed matrix",
       "track": "autokernel aggregate candidate (champion)"
     },
     "INF-70": {

@@ -714,7 +714,7 @@
       "weight": 6
     }
   ],
-  "generated_at": "2026-11-29T15:40:05Z",
+  "generated_at": "2026-11-29T16:01:06Z",
   "nodes": [
     {
       "age_days": 3,
@@ -1694,7 +1694,7 @@
       "handoff": "rocm-kernel-authoring.md",
       "id": "INF-48",
       "last_advanced": "2026-11-29",
-      "next_action": "Complete normal-server cache fidelity and the remaining scoped kernel checks",
+      "next_action": "Complete PREC0 full operator qualification and the remaining scoped kernel checks",
       "open": 13,
       "priority": 0.8728,
       "priority_basis": {
@@ -1950,15 +1950,15 @@
       "age_days": 0,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 308,
-      "dispatchable": 29,
+      "closed": 309,
+      "dispatchable": 33,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "kernel-champion-and-promotion.md",
       "id": "INF-65",
       "last_advanced": "2026-11-29",
-      "next_action": "Complete cache-fidelity and PREC0 checks, then execute the signed serving matrix",
-      "open": 29,
+      "next_action": "Qualify and time scorer/cache serving; complete PREC0 full oracle and signed matrix",
+      "open": 33,
       "priority": 0.9075,
       "priority_basis": {
         "basis": "T5 inference-ready best open item (I): CH-26b - re-measure the DS41-1017 noise floor on 49550eda5 before any DS41 judgement: `gat",
@@ -2078,11 +2078,11 @@
             "INF-06",
             "INF-50"
           ],
-          "dispatchable": 2,
+          "dispatchable": 6,
           "gates": null,
           "line": 3301,
           "name": "c22-signed-experimental-checks",
-          "open": 2,
+          "open": 6,
           "readiness": "blocked"
         }
       ]
