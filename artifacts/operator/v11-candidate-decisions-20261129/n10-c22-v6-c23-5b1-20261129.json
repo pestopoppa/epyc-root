@@ -1,0 +1,57 @@
+{
+  "schema": "epyc.operator.n10_candidate_decision.v1",
+  "gate_id": "RATIFY-N10-C22-V6-C23-5B1-20261129",
+  "decision": "ACCEPT_FOR_EXACT_EXPERIMENTAL_FOLD",
+  "by": "Daniele",
+  "scope": "C22 N10 held-out fidelity on Q38FN and A3B only",
+  "protocol": "Annex V \u00a7V6",
+  "estimand": "paired forward KL of N10 minus C22 repeat in nats",
+  "margin_nats": 0.003,
+  "models": {
+    "Q38FN": {
+      "repeat_floor_nats": 0.002621237917515789,
+      "upper_95_nats": 0.000347900769280337
+    },
+    "A3B": {
+      "repeat_floor_nats": 0.00121920123514617,
+      "upper_95_nats": 0.0003952909113408063
+    }
+  },
+  "standard_uptime_preflight_met": false,
+  "accept_aged_boot_for_this_evidence_only": true,
+  "historical_c21_verdict": "FAIL_KLD",
+  "approved_experimental_candidate": "5b1b1b733334e7ec703672b38d0ee085cd6f21b0",
+  "candidate_tree": "678fed8be18f36612512516cd2194dd20626e4a2",
+  "c22_control": "b1e1864cb6e9f8a012b0be422e6c72ab477ded62",
+  "n10_source": "21dee95ae1136f2e797dba329c52358e511991e2",
+  "stores": {
+    "cpu": {
+      "path": "/mnt/raid0/llm/kernels/builds/cpu-20261129-5b1b1b733-c22-n10-mtp-coldreset",
+      "build_identity_sha256": "206eb947c176081d003022497ed3665b97c93b36a0d538509a32c220f4e0e1b4",
+      "manifest_sha256": "faea1aba52838520f37d10952468cf2168744d655aeb9561c58c6eb437c81e59"
+    },
+    "gpu": {
+      "path": "/mnt/raid0/llm/kernels/builds/gpu-20261129-5b1b1b733-c22-n10-mtp-coldreset",
+      "build_identity_sha256": "e87265b1409e8bb28eb1b90799898e36a5412ba31ee2bb5942f01726399167da",
+      "manifest_sha256": "d74d9b727ad41759af3a222542d64b899ee429a80aa73f92f65e3371ab67c329"
+    }
+  },
+  "evidence_sha256": {
+    "measurement/protocols/divergence.md": "1b407e27d5aa4a8769af9df17f034988cf6320fd60945032895774a81f54bdc6",
+    "artifacts/analysis/v11-currentboot-20261128/AUTHORIZATION.json": "6f5153319607fb1926225982318d7eac203c0056b139655a015731cdb8674e0d",
+    "artifacts/analysis/v11-currentboot-20261128/FROZEN-EVALUATION.json": "c27e6272f9d9548a92ccf67a042d81df32a85bb0b8917d4ecf1c9c96a5e8b90a",
+    "artifacts/analysis/v11-currentboot-20261128/HELDOUT-SUMMARY.json": "71e058e468431e81bec5eef1b333c3efbf4202e7d7894fc4d72e5e8fbe5265ea",
+    "artifacts/analysis/v11-currentboot-20261128/OWNER-SCORE-AUDIT.json": "cca10222957bb8f8139448a747463e7d385dd67de517b2f0c6c4883922f923b4",
+    "artifacts/analysis/v11-currentboot-20261128/PREFILL-SUMMARY.json": "906492bfdcb99de4c3a2d1c8a47b4822b296405dfee7abd468a2d8fa312e1232",
+    "artifacts/analysis/v11-currentboot-20261128/T0-SUMMARY.json": "bccef668414cccad9a40c4964fdc084248dae8693bddf0b0664efed054fae394",
+    "artifacts/analysis/v11-currentboot-20261128/C22-CALIBRATION-SUMMARY.json": "4a4f9133bc3a37b935f47f4505d3ee5610436cdd70799eab7f8b03ce31ea9966",
+    "artifacts/analysis/v11-currentboot-20261128/ROUTE-WITNESS.json": "94475294ab86cf02d06061a5e28d72de55525bc670f83f5f64f517739be03e58",
+    "artifacts/analysis/mmid-n10-c22-20261128/baseline/historical-c21-fail.json": "75bd9b312ee3aa98c1fcd99071757f1c12f2bff6f8c5a961f497c5504f8c21d5"
+  },
+  "authorizes_champion_designation": false,
+  "authorizes_production_promotion": false,
+  "authorizes_protocol_amendment": false,
+  "authorizes_reboot": false,
+  "authorizes_matrix_runtime_release": false,
+  "at": "2026-11-29T12:49:16.923336+00:00"
+}

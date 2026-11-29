@@ -14,4 +14,6 @@ The operator requested a common stopping point as the weekly Codex allowance app
 
 The [operator bundle](../../docs/reports/v11-candidate-decisions-20261129.md) groups the six experimental matrix families and N10 evidence adjudication. It takes one terminal invocation and one human confirmation. C22 remains the signed champion and production runs v10. Incremental improvements qualify for the C23 fold queue on their own measured merit; 20% is an exploration objective.
 
+At 12:49 UTC Daniele ratified the exact N10 fold and six experimental matrix families. The bundle verified both installed receipts, and the kernel owner received their digests. Daniele also directly requested the two GPU serving comparisons. [Filed decisions](../../docs/reports/v11-candidate-decisions-20261129.md)
+
 Next: kernel owner resumes the filed incremental comparisons and the serving matrix under its signed scope. Harness owner carries the selected recipe into v11 production integration when the production promotion is ratified.

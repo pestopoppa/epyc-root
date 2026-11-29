@@ -1,0 +1,26 @@
+{
+  "slug": "rowprefix-v11-",
+  "by": "Daniele",
+  "at": "2026-11-29T12:49:16.922133+00:00",
+  "reason": "Release only the six listed experimental serving-matrix families on final 5b1 joint-on. Includes exact VL placement. Excludes promotion and registry changes.",
+  "rows": [
+    "v11-signed-matrix-rebind-43fcf2f47665-a3b-gpu-resolution-20261129",
+    "v11-signed-matrix-rebind-43fcf2f47665-27b-gpu-grid-20261129",
+    "v11-signed-matrix-rebind-43fcf2f47665-a3b-gpu-grid-20261129",
+    "v11-signed-matrix-rebind-43fcf2f47665-a3b-cpu-grid-20261129",
+    "v11-signed-matrix-rebind-43fcf2f47665-q38fn-cpu-grid-20261129",
+    "v11-signed-matrix-rebind-43fcf2f47665-vl30b-cpu-grid-20261129"
+  ],
+  "candidate_commit": "5b1b1b733334e7ec703672b38d0ee085cd6f21b0",
+  "candidate_binding_sha256": "43fcf2f47665a408963f78ce42c143577a48465a19b4768693f1f768e28a71f2",
+  "staged_rows_sha256": "7aa68dd2d3be02992d9aab5ddebec42fb2254d1164dd131a597990535c664b18",
+  "r4_quality_result_sha256": "5059598c1514f7815553d863195d9d2e9b9bf28e4a21cfa42b2024a8a969aa3f",
+  "live_rehearsals_sha256": "ed891f34f0ffdd159d09b5685a173872d3a0d3e9399150cd660a296924d3522d",
+  "placement_approvals": {
+    "v11-signed-matrix-rebind-43fcf2f47665-vl30b-cpu-grid-20261129": {
+      "cpus": "0-47,96-143",
+      "numactl_policy": "interleave=0,1",
+      "shape_override": "operator: Daniele 2026-11-29: enforce VL-30B CPU 0-47,96-143, interleave=0,1, for the signed 5b1 experimental matrix"
+    }
+  }
+}
