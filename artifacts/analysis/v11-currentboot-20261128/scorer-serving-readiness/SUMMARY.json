@@ -1,0 +1,466 @@
+{
+  "schema": "epyc.qsa.scorer.sanitized-readiness.v1",
+  "row": "c23-qsa-score-serving-readiness-20261129-r2",
+  "keeper_start_end_utc": [
+    "2026-11-29T16:07:20Z",
+    "2026-11-29T16:21:41Z"
+  ],
+  "keeper_regions": "0-95",
+  "uses_gpu": false,
+  "native": true,
+  "scored": false,
+  "all_servers_retired": true,
+  "raw_sha256": {
+    "RESULT.json": "7052d37100413f6fd8a8a858704c08f6cac6c007200bc4286fd262f8e5ab31da",
+    "COMPARISON.json": "c0150e0e1f823a19237ec4ddc50a9cb3daaf8c3213745373757f5671f531fea6",
+    "KEEPER-ADMISSION-R2.sha256": "c768fa13fb1885f771bc12daefee5fa4b944889b97ef386cc30d01ae3d552641",
+    "c23-qsa-score-serving-readiness-20261129-r2.ended": "593ebf68d622994e59f4811ee5b830c74c7ea4c745c3bbfea8c0172e214b23ea",
+    "c23-qsa-score-serving-readiness-20261129-r2.complete": "b078ede26ec90b8437b79ff57762ae9041fb0ea05dcbf934f0fa061877a38b66",
+    "R1-prelaunch-RESULT.json": "7f800f9960d646750a2606dea13ce77ec54fcc79e5c9b9d1bdb37c5ce88fdb74"
+  },
+  "result": {
+    "image_binding_sha256": "fec830ab50aa8c293ad73d0ccbf94b123427404c70a966f4d0f8ea5869040d38",
+    "boot_sha256": "c878c1fcd0969c114c1e8f150fb474ba8fbab27c23ae4fa343fb2fe5f4f7ca39",
+    "comparison_sha256": "c0150e0e1f823a19237ec4ddc50a9cb3daaf8c3213745373757f5671f531fea6",
+    "comparison_transport_sha256": "92a83c79d46b935ab4de42e4f6e3373d67698ec14c6e1de63445e8df63847a9b",
+    "verdict": "PASS_REAL_SCORER_SUFFIX",
+    "source_sha256": "f472d573da47fadf04c129971cb6516599a1c53b349a537e6d0789e85d84b102",
+    "scored": false,
+    "terminal": true
+  },
+  "visits": [
+    {
+      "arm": "stock",
+      "prefix": {
+        "token_digest": "f0d0e023f9b1a4da91c19ac15cf2ea71427f0e4a8cf70397527d67c360d80af7",
+        "first_token_digest": "f0d0e023f9b1a4da91c19ac15cf2ea71427f0e4a8cf70397527d67c360d80af7",
+        "tokens": 1,
+        "cache_n": 0,
+        "provided_n": 44032,
+        "prompt_n": 44032,
+        "stop": "limit",
+        "work": {
+          "draft_rounds": 0,
+          "draft_n": 0,
+          "draft_n_accepted": 0
+        }
+      },
+      "suffix": {
+        "token_digest": "b5884ee29055e6590dbdb1a6a9b548433a769d317a6603d373783e47753a3b3c",
+        "first_token_digest": "8eefd2920366bc3e63649af9c0f30192857c178059490e64b5e5dcd3c1edba5c",
+        "tokens": 384,
+        "cache_n": 44032,
+        "provided_n": 46080,
+        "prompt_n": 2048,
+        "stop": "limit",
+        "work": {
+          "draft_rounds": 144,
+          "draft_n": 446,
+          "draft_n_accepted": 211
+        }
+      },
+      "activity": {
+        "native_prompt_views": [
+          [
+            2044,
+            46076
+          ],
+          [
+            4,
+            46080
+          ]
+        ],
+        "prefix_graphs_reused": 1,
+        "suffix_graphs_reused": 60,
+        "route": [],
+        "graph_builds_in_one_token_suffix": null
+      },
+      "image": "29f14a7ca8bf829828c4df74ca165e7e01a658d5c2ecf40ae6afbce5009a1382",
+      "roster": {
+        "libllama.so": "1539a8cc11d781f9d738d0da344f18d74fd977c9f6be414f4cc2924efa5b8502",
+        "libllama-common.so": "958515c5dd0b2db07d30fbef0e5f8278202414573a1fce72aa1060bc667c313e",
+        "libllama-server-impl.so": "0cf6c844d5f4cccf2917e5cefa3cd33209680b36d232d35d99a3844b5a90615b",
+        "libggml.so": "0ef1f53e033e8493d5e572cd38c63d9c3e610fa4c29c4da4e5f700615a50c980",
+        "libggml-base.so": "34e1b16e2c47a385097e79a225f11abbab6c794b8ddc1053c65db4349a03b692",
+        "libggml-cpu.so": "7cafa501d43a31f318cf29e51d34549cbd1d002d15f8f705e0a25543cd5d9822",
+        "libmtmd.so": "f23ba21e424ec8af598ba08e8b49b0a15f65975ebf8030eb65b53e40266ba0cb"
+      },
+      "wire_sha256": {
+        "prime": "ce2e8e2039f0f32f9c893e616745fd011032f09abefeb9fa2159fed39b87000d",
+        "score": "a4ebc6aed7e1441d3fb22221b3da166d268cc37df6e653d81ba9abcac4392dcf",
+        "quality": "672aef99337b4b330d545b89066fdbb413afe7b7d14f1e43a9cb5cf5fc48a654"
+      },
+      "trace": false,
+      "server_log_sha256": "9109f92ede4ae2c1e226581a7c11b7d70a283267932c4355734fcd097a5cca3b",
+      "retirement": {
+        "retired": true,
+        "adopted": false,
+        "fault": []
+      },
+      "receipt_sha256": "a360edc91305b4b45a0dc581780876dc00b931d7a70fc096079b5e87f3e4cd72",
+      "launch_sha256": "5ba5b92ffa4097863fc4959c2474ee651db14892f88c1b71b6d9925e1f416fdd",
+      "retirement_sha256": "4798ede2c260942fc86f494a853c50c82241f9f585cb6ffc9e3654db38055862"
+    },
+    {
+      "arm": "off",
+      "prefix": {
+        "token_digest": "f0d0e023f9b1a4da91c19ac15cf2ea71427f0e4a8cf70397527d67c360d80af7",
+        "first_token_digest": "f0d0e023f9b1a4da91c19ac15cf2ea71427f0e4a8cf70397527d67c360d80af7",
+        "tokens": 1,
+        "cache_n": 0,
+        "provided_n": 44032,
+        "prompt_n": 44032,
+        "stop": "limit",
+        "work": {
+          "draft_rounds": 0,
+          "draft_n": 0,
+          "draft_n_accepted": 0
+        }
+      },
+      "suffix": {
+        "token_digest": "b5884ee29055e6590dbdb1a6a9b548433a769d317a6603d373783e47753a3b3c",
+        "first_token_digest": "8eefd2920366bc3e63649af9c0f30192857c178059490e64b5e5dcd3c1edba5c",
+        "tokens": 384,
+        "cache_n": 44032,
+        "provided_n": 46080,
+        "prompt_n": 2048,
+        "stop": "limit",
+        "work": {
+          "draft_rounds": 144,
+          "draft_n": 446,
+          "draft_n_accepted": 211
+        }
+      },
+      "activity": {
+        "native_prompt_views": [
+          [
+            2044,
+            46076
+          ],
+          [
+            4,
+            46080
+          ]
+        ],
+        "prefix_graphs_reused": 1,
+        "suffix_graphs_reused": 60,
+        "route": [],
+        "graph_builds_in_one_token_suffix": null
+      },
+      "image": "31d08a3953ab9d78ca5049b864a4cf89f90afeaf122b5e02bf1bf0f45fcc3a34",
+      "roster": {
+        "libggml-base.so": "a87e896ff569d20b538ed4521948273bdcb354cfea7c349dceb5461de462ff2d",
+        "libggml-cpu.so": "c2e5ef097d98ceba21d65ef6203a20886befbb659853bdce24923f8268b3c6dc",
+        "libggml.so": "0ef1f53e033e8493d5e572cd38c63d9c3e610fa4c29c4da4e5f700615a50c980",
+        "libllama-common.so": "01d7e750ed4b6fd8b32c7114729ba98a42d857b75548843c49d148f736a9240f",
+        "libllama-server-impl.so": "8f306f01a37767ed640883d5e5bfe79a5003d38e985e3dbaaac241c46c37744e",
+        "libllama.so": "b3be0a5e35ee60c2e3b598aa6c1c06e9edf494fd0d1f61448355862c868e51bd",
+        "libmtmd.so": "f23ba21e424ec8af598ba08e8b49b0a15f65975ebf8030eb65b53e40266ba0cb"
+      },
+      "wire_sha256": {
+        "prime": "ce2e8e2039f0f32f9c893e616745fd011032f09abefeb9fa2159fed39b87000d",
+        "score": "a4ebc6aed7e1441d3fb22221b3da166d268cc37df6e653d81ba9abcac4392dcf",
+        "quality": "672aef99337b4b330d545b89066fdbb413afe7b7d14f1e43a9cb5cf5fc48a654"
+      },
+      "trace": false,
+      "server_log_sha256": "1f7cf7534a36a163760a0d8516642145b387353931a89d4be999fa19e54ba431",
+      "retirement": {
+        "retired": true,
+        "adopted": false,
+        "fault": []
+      },
+      "receipt_sha256": "0f8e4821b2d2284d629a4fe09be9d71b2d82dbfce396ff6a472c3e088510e86b",
+      "launch_sha256": "6c8152caf215764527dda30efc65ad55531e0dcbfaee68cc1accde69a4a4e520",
+      "retirement_sha256": "4798ede2c260942fc86f494a853c50c82241f9f585cb6ffc9e3654db38055862"
+    },
+    {
+      "arm": "on",
+      "prefix": {
+        "token_digest": "f0d0e023f9b1a4da91c19ac15cf2ea71427f0e4a8cf70397527d67c360d80af7",
+        "first_token_digest": "f0d0e023f9b1a4da91c19ac15cf2ea71427f0e4a8cf70397527d67c360d80af7",
+        "tokens": 1,
+        "cache_n": 0,
+        "provided_n": 44032,
+        "prompt_n": 44032,
+        "stop": "limit",
+        "work": {
+          "draft_rounds": 0,
+          "draft_n": 0,
+          "draft_n_accepted": 0
+        }
+      },
+      "suffix": {
+        "token_digest": "b5884ee29055e6590dbdb1a6a9b548433a769d317a6603d373783e47753a3b3c",
+        "first_token_digest": "8eefd2920366bc3e63649af9c0f30192857c178059490e64b5e5dcd3c1edba5c",
+        "tokens": 384,
+        "cache_n": 44032,
+        "provided_n": 46080,
+        "prompt_n": 2048,
+        "stop": "limit",
+        "work": {
+          "draft_rounds": 144,
+          "draft_n": 446,
+          "draft_n_accepted": 211
+        }
+      },
+      "activity": {
+        "native_prompt_views": [
+          [
+            2044,
+            46076
+          ],
+          [
+            4,
+            46080
+          ]
+        ],
+        "prefix_graphs_reused": 1,
+        "suffix_graphs_reused": 60,
+        "route": [
+          [
+            3,
+            11520,
+            2044,
+            8176,
+            128,
+            96,
+            "CPU"
+          ],
+          [
+            7,
+            11520,
+            2044,
+            8176,
+            128,
+            96,
+            "CPU"
+          ],
+          [
+            11,
+            11520,
+            2044,
+            8176,
+            128,
+            96,
+            "CPU"
+          ],
+          [
+            15,
+            11520,
+            2044,
+            8176,
+            128,
+            96,
+            "CPU"
+          ],
+          [
+            19,
+            11520,
+            2044,
+            8176,
+            128,
+            96,
+            "CPU"
+          ],
+          [
+            23,
+            11520,
+            2044,
+            8176,
+            128,
+            96,
+            "CPU"
+          ],
+          [
+            27,
+            11520,
+            2044,
+            8176,
+            128,
+            96,
+            "CPU"
+          ],
+          [
+            31,
+            11520,
+            2044,
+            8176,
+            128,
+            96,
+            "CPU"
+          ],
+          [
+            35,
+            11520,
+            2044,
+            8176,
+            128,
+            96,
+            "CPU"
+          ],
+          [
+            39,
+            11520,
+            2044,
+            8176,
+            128,
+            96,
+            "CPU"
+          ],
+          [
+            43,
+            11520,
+            2044,
+            8176,
+            128,
+            96,
+            "CPU"
+          ],
+          [
+            47,
+            11520,
+            2044,
+            8176,
+            128,
+            96,
+            "CPU"
+          ],
+          [
+            3,
+            11520,
+            4,
+            16,
+            128,
+            96,
+            "CPU"
+          ],
+          [
+            7,
+            11520,
+            4,
+            16,
+            128,
+            96,
+            "CPU"
+          ],
+          [
+            11,
+            11520,
+            4,
+            16,
+            128,
+            96,
+            "CPU"
+          ],
+          [
+            15,
+            11520,
+            4,
+            16,
+            128,
+            96,
+            "CPU"
+          ],
+          [
+            19,
+            11520,
+            4,
+            16,
+            128,
+            96,
+            "CPU"
+          ],
+          [
+            23,
+            11520,
+            4,
+            16,
+            128,
+            96,
+            "CPU"
+          ],
+          [
+            27,
+            11520,
+            4,
+            16,
+            128,
+            96,
+            "CPU"
+          ],
+          [
+            31,
+            11520,
+            4,
+            16,
+            128,
+            96,
+            "CPU"
+          ],
+          [
+            35,
+            11520,
+            4,
+            16,
+            128,
+            96,
+            "CPU"
+          ],
+          [
+            39,
+            11520,
+            4,
+            16,
+            128,
+            96,
+            "CPU"
+          ],
+          [
+            43,
+            11520,
+            4,
+            16,
+            128,
+            96,
+            "CPU"
+          ],
+          [
+            47,
+            11520,
+            4,
+            16,
+            128,
+            96,
+            "CPU"
+          ]
+        ],
+        "graph_builds_in_one_token_suffix": null
+      },
+      "image": "31d08a3953ab9d78ca5049b864a4cf89f90afeaf122b5e02bf1bf0f45fcc3a34",
+      "roster": {
+        "libggml-base.so": "a87e896ff569d20b538ed4521948273bdcb354cfea7c349dceb5461de462ff2d",
+        "libggml-cpu.so": "c2e5ef097d98ceba21d65ef6203a20886befbb659853bdce24923f8268b3c6dc",
+        "libggml.so": "0ef1f53e033e8493d5e572cd38c63d9c3e610fa4c29c4da4e5f700615a50c980",
+        "libllama-common.so": "01d7e750ed4b6fd8b32c7114729ba98a42d857b75548843c49d148f736a9240f",
+        "libllama-server-impl.so": "8f306f01a37767ed640883d5e5bfe79a5003d38e985e3dbaaac241c46c37744e",
+        "libllama.so": "b3be0a5e35ee60c2e3b598aa6c1c06e9edf494fd0d1f61448355862c868e51bd",
+        "libmtmd.so": "f23ba21e424ec8af598ba08e8b49b0a15f65975ebf8030eb65b53e40266ba0cb"
+      },
+      "wire_sha256": {
+        "prime": "ce2e8e2039f0f32f9c893e616745fd011032f09abefeb9fa2159fed39b87000d",
+        "score": "a4ebc6aed7e1441d3fb22221b3da166d268cc37df6e653d81ba9abcac4392dcf",
+        "quality": "672aef99337b4b330d545b89066fdbb413afe7b7d14f1e43a9cb5cf5fc48a654"
+      },
+      "trace": true,
+      "server_log_sha256": "49e14d553b33e297f1557c18a1f2e8b1dac8b131a519b41b6440e9580252aafb",
+      "retirement": {
+        "retired": true,
+        "adopted": false,
+        "fault": []
+      },
+      "receipt_sha256": "708e283f5e61a980a0e2786320909a79663cb59ffa6c0f08e5d84996dcf874ce",
+      "launch_sha256": "72e2d87645682bb20e23de976b32593df8da0934db9c93f80d01333345c37b8e",
+      "retirement_sha256": "4798ede2c260942fc86f494a853c50c82241f9f585cb6ffc9e3654db38055862"
+    }
+  ]
+}
