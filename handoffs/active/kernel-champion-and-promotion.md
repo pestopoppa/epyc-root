@@ -3339,6 +3339,20 @@ These are the signed experimental model/device checks. Production promotion and 
       · owner: codex-ni-main
       · inputs: private packet `perf20-screen/qsa-committed-key-oracle-20261129-r2` and first-attempt receipts under the native-matrix packet root; H4/IQK1/top-k mode1, compiled and executed once after R5 handback. The six-block k5/effective8 fixture does not establish real k2048 coverage.
 
+- [ ] **C22-QSA-SCORE-EPILOGUE-CPU96** [inference] Verify the frozen model-free QSA scorer case6 at the actual96-worker CPU operator topology.
+      · done when: normal keeper grant/live execution cover physical0–95 with qualified stock/witness CPU/base mappings and device fence; actual GGML team/tile receipts and exact reduced/final/ordered-ID bytes pass; every child is reaped, or a scoped first setup/coverage/numerical failure is preserved.
+      · model: none; fixed synthetic M1536,T19,N76,K128,H4,r4,6143 physical cells and2051-index cutoff, no model load.
+      · build: frozen selected5b1 stock/witness qualification05a615a656936e67402e706f37de445f0b8677f5dd9d779aec5d5f2667695212; private controller source ee1ded319c4a924d02e71245312a0df8b829bc263e830ed4890954a4b41ece5e, no backend change.
+      · harness: exact two-process case6 and independent saved verifier; case0 startup has zero case6 credit; libgomp pthread identity and actual Linux TID/affinity evidence stay distinct.
+      · region: quiet-host physical0–95/t96, no GPU token, physical device denial, no port.
+      · metric(dir): differing bytes/IDs, invalid team/route/custody counts lower; complete topology coverage higher.
+      · rule: original exact operator proof; no CPU96 inference from requested thread count, startup or manufactured topology. No timing or served claim.
+      · est:120s provisional work,240s minimum/600s maximum booking; startup25s and native45s per child,512MiB/child,16MiB files and explicit retirement reserve.
+      · stop rule: first source/grant/loader/fence/team/bytes/STOP/deadline/custody failure, preserving original receipts; no native retry in this row.
+      · gate:40 host checks and real fenced case0 passed; case6 unadmitted/unpublished at the checkpoint. Fresh ordinary readiness and actual grants remain required on resume.
+      · owner: codex-ni-main        · row: c22-qsa-score-epilogue-cpu96-case6-20261129
+      · inputs: private qsa-score-epilogue-oracle-cpu96-case6-PROPOSED and its validation sibling; [six-case result](../../artifacts/analysis/v11-currentboot-20261128/C22-QSA-SCORE-EPILOGUE-RESULT.md).
+
 - [ ] **C22-QSA-KEY-SERVER** [inference] Verify normal-server committed-key reuse and exact greedy identity on the frozen deep and shallow CPU96 request pair.
       · done when: stock5b1 versus diagnostic OFF and same-image OFF versus ON complete all six fixed responses with exact output IDs/count/status; actual queue/epoch/view, prompt publication, hot-prefix hits, five-row-chain rejection/trim and same-slot fresh epoch coverage pass the strict independent reader; source/recipe/device/placement and all captured process/listener retirement are proved, or a first FAIL/UNKNOWN is preserved.
       · model: selected Q38FN UD-IQ4_XS plus shared Q8 MTP, deep46080/384 then shallow8192/384, same frozen IDs and sampling, two sequential requests per fresh server visit.

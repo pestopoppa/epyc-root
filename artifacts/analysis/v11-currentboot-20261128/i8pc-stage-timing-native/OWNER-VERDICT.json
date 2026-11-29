@@ -1,0 +1,5 @@
+{
+  "verdict": "pass",
+  "filed_by": "codex-ni-main",
+  "rationale": "LOCAL_STAGE_GAIN_ONLY: all6 fixed shapes, paired A/A and balanced AB/BA complete, output and packed-input bit/hash checks passed, live source/device/custody and retirement passed. Local median speedups1.7697\u20131.8061x, conversion reductions43.49\u201344.63%; AA maxblock fractions0.006825\u20130.013629 with bothorder gains. Call-weighted standalone delta91.522816ms, retained-exclusive sensitivity89.384651ms (fixed observed envelope86.864109\u201391.745854), conditional transfer only, not CI or served speedup. Source-extracted ce6, no registered route/model/GEMM. Current aged boot/no reboot limitation retained. Native child914852 retired11:51:21.643/twoemptyKFD by21.693, engine complete11:51:26; independently dead/KFDempty. Preserve all raw/failure/build/inspection evidence; no reclaim."
+}
