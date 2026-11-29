@@ -714,7 +714,7 @@
       "weight": 6
     }
   ],
-  "generated_at": "2026-11-29T03:18:54Z",
+  "generated_at": "2026-11-29T03:29:25Z",
   "nodes": [
     {
       "age_days": 3,
@@ -1950,7 +1950,7 @@
       "age_days": 0,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 289,
+      "closed": 290,
       "dispatchable": 28,
       "domain": "inference-research",
       "guarded": 0,

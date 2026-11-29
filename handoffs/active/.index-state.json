@@ -1230,7 +1230,7 @@
     },
     "kernel-champion-and-promotion.md": {
       "blocked": 0,
-      "closed": 289,
+      "closed": 290,
       "frozen": 3,
       "guarded": 0,
       "last_advanced": "2026-11-29",
@@ -1243,7 +1243,7 @@
       },
       "row_id": "INF-65",
       "state": "active",
-      "total": 320,
+      "total": 321,
       "tracks": [
         {
           "blocked": 0,
@@ -1332,7 +1332,7 @@
         },
         {
           "blocked": 0,
-          "closed": 6,
+          "closed": 7,
           "frozen": 3,
           "gates": null,
           "guarded": 0,
