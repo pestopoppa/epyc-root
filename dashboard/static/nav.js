@@ -105,8 +105,15 @@ window.epycEnhanceTables = function (root) {
   function injectStyle() {
     if (document.getElementById(STYLE_ID)) return;
     var css = [
-      ".epyc-nav{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;",
-      "gap:6px;font-size:12.5px;line-height:1.4}",
+      /* Standardized full-width top navigation bar — identical pixel position on every page */
+      ".epyc-nav{position:sticky;top:0;z-index:100;width:100%;min-height:42px;box-sizing:border-box;",
+      "display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;",
+      "gap:6px;padding:6px 20px;margin:0;background:#090d12;border-bottom:1px solid var(--border,#30363d);",
+      "font:12.5px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,sans-serif}",
+      "body>header{top:42px !important}",
+      ".epyc-nav-brand{font-weight:700;font-size:12.5px;letter-spacing:.04em;color:#e6edf3;",
+      "margin-right:10px;white-space:nowrap;user-select:none}",
+      ".epyc-nav-right{margin-left:auto;display:inline-flex;align-items:center;gap:6px}",
       ".epyc-nav .epyc-nav-link{display:inline-flex;align-items:center;gap:5px;",
       "font-size:12.5px;white-space:nowrap;text-decoration:none;padding:4px 9px;border-radius:6px;",
       "color:var(--muted,#9ca3af);border:1px solid transparent;transition:all .12s ease-in-out}",
@@ -174,7 +181,13 @@ window.epycEnhanceTables = function (root) {
 
   function mount() {
     var host = document.getElementById(NAV_ID);
-    if (host) return host;
+    if (host) {
+      /* Promote #epyc-nav to the very top of <body> so its position is 100% identical on every page. */
+      if (document.body && typeof document.body.insertBefore === "function" && host.parentNode !== document.body) {
+        document.body.insertBefore(host, document.body.firstChild);
+      }
+      return host;
+    }
     if (!document.body) return null;
     host = document.createElement("nav");
     host.id = NAV_ID;
@@ -357,6 +370,11 @@ window.epycEnhanceTables = function (root) {
     var port = currentPort();
     var here = normPath(location.pathname);
     var frag = document.createDocumentFragment();
+    var brand = document.createElement("span");
+    brand.className = "epyc-nav-brand";
+    brand.textContent = "EPYC";
+    frag.appendChild(brand);
+
     var secondary = [];
     var secondaryActiveTitle = null;
     var rendered = 0;
@@ -405,9 +423,8 @@ window.epycEnhanceTables = function (root) {
 
     var overlays = setupOverlays(list);
     if (overlays) {
-      var sep = document.createElement("span");
-      sep.className = "epyc-nav-sep";
-      frag.appendChild(sep);
+      var rightWrap = document.createElement("div");
+      rightWrap.className = "epyc-nav-right";
 
       var hlthBtn = document.createElement("button");
       hlthBtn.type = "button";
@@ -415,7 +432,7 @@ window.epycEnhanceTables = function (root) {
       hlthBtn.title = "Inspect all panel health and staleness (/api/health)";
       hlthBtn.innerHTML = '<span class="epyc-health-dot" id="epyc-hlth-dot"></span><span id="epyc-hlth-txt">health</span>';
       hlthBtn.addEventListener("click", overlays.openHealth);
-      frag.appendChild(hlthBtn);
+      rightWrap.appendChild(hlthBtn);
 
       var cmdBtn = document.createElement("button");
       cmdBtn.type = "button";
@@ -423,7 +440,8 @@ window.epycEnhanceTables = function (root) {
       cmdBtn.title = "Quick-jump to any dashboard (Cmd/Ctrl+K)";
       cmdBtn.innerHTML = '<span class="epyc-kbd">⌘K</span>';
       cmdBtn.addEventListener("click", overlays.openCmd);
-      frag.appendChild(cmdBtn);
+      rightWrap.appendChild(cmdBtn);
+      frag.appendChild(rightWrap);
 
       if (typeof fetch === "function") {
         fetch("/api/health").then(function (r) { return r.json(); }).then(function (d) {
