@@ -13,16 +13,16 @@
 | ID | Track | Handoff | Next action | Deps |
 |----|-------|---------|-------------|------|
 | INF-06 | autokernel research loop | [autokernel-loop.md](autokernel-loop.md) | Finish AK-EVAL-FRAMING-DIFF-HARDEN #5 cumulative ValidationBatch diff check; fold AK-BW-27B-ATTN-KV-CONCAT op ms + 8p into census | INF-48 |
-| INF-65 | autokernel aggregate candidate (champion) | [kernel-champion-and-promotion.md](kernel-champion-and-promotion.md) | Advance C26 #26-#30 (2d3e7210b atop C25 e2248eb21: 27B np4 +58.3%, A3B pp2048 +3.0%) & C25 stores through 3p/16c-KLD fold gates | INF-06, INF-50 |
+| INF-65 | autokernel aggregate candidate (champion) | [kernel-champion-and-promotion.md](kernel-champion-and-promotion.md) | Advance C26 #26-#32 (3c984e428 atop C25 e2248eb21: 27B np4 +58.3%, A3B 96T pp +24%, FA hygiene 0-spill) through 3p/16c-KLD fold gates | INF-06, INF-50 |
 | INF-82 | autokernel akx program (keep gate + all dims) | [autokernel-akx-program.md](autokernel-akx-program.md) | Run r2 d32k/64k profile for Q38FN-INDEXER-TOPK-CPU (#13-#15 landed) & draft-FA sweep (#12b landed, W4096 rejected); QDEC r3 | INF-06, INF-65 |
 | INF-83 | v11 promotion checklist | [v11-promotion-checklist.md](v11-promotion-checklist.md) | Hold until operator v11 cutover; C25 unified e2248eb21 stores + c25_overnight_20261130 profile logged in carry-in (v10 frozen) | INF-65 |
-| INF-70 | cpu decode roofline program | [cpu-decode-roofline-program.md](cpu-decode-roofline-program.md) | Confirm unified C25 e2248eb21 store (opt-in c25_overnight_20261130) via 3p 48T/96T d64k + 16c KLD; close TOK-BPE 20p & P5b Q8_0 ZMM | INF-65 |
+| INF-70 | cpu decode roofline program | [cpu-decode-roofline-program.md](cpu-decode-roofline-program.md) | Confirm C25/C26 #31 (65d328e83 Q8_0 ZMM default-ON, BPE closed) via 3p d64k + 16c KLD; run C26-CPU-FA-SPLITKV-MAXN & C26-IQK-VBMI-IQ23 | INF-65 |
 | INF-77 | deepseek v41 flash evaluation | [deepseek-v41-flash-evaluation.md](deepseek-v41-flash-evaluation.md) | W5 closed INVALID; W5d baseline+MMID 10-24 ~10:00Z, C46 j64 repro 10-23 q2; rest held for AK kernel work; W8d ram_admit | INF-48, RTG-58 |
 | INF-79 | conversation stack (speech) | [speech-and-multimodal.md](speech-and-multimodal.md) | Qualify the repaired STT5 offline scorer, retain filed WER, then finish STT3 acceptance and STT7 predictions | — |
-| INF-80 | exl3 cpu mi210 implementation | [quantization-and-low-bit.md](quantization-and-low-bit.md) | EXL3-6c5a: emit epyc.exl3.measurement.v1 rows (10-04 copy + research data/exl3-6c5-quality), ingest, tick; 6c5b p1 margin | — |
+| INF-80 | exl3 cpu mi210 implementation | [quantization-and-low-bit.md](quantization-and-low-bit.md) | Run QUANT-SILIQWEN-GAUGE-SMOKE (unblocked by QUANT-LOOPCHK-AND-GATE-1 74b8a890e) & EXL3-6c5a measurement rows | — |
 | INF-45 | numa placement and contention program | [numa-placement-and-contention.md](numa-placement-and-contention.md) | Run POST1129-NUMA-TOPOLOGY sweep under DDR5-5600 preflight_membw.sh (POST1129-PREFLIGHT-PAGECACHE-GUARD closed in 69489c5db) | — |
-| INF-48 | rocm verify profile backend | [rocm-kernel-authoring.md](rocm-kernel-authoring.md) | Run 3p/4p ABBA+KLD confirms on C26 #27-#30 (m32 np4, #31898, #25952+vec4), RF7-v2 d32k/128k e2e, and port #32065 MMID compact | — |
-| INF-50 | speculative decoding mtp refresh | [speculative-decoding.md](speculative-decoding.md) | Close C24-MTP-KVONLY-CATCHUP-SMOKE (GPU+CPU KEEP) via test-llama-archs 4-arch + 20p check; then POST1129-CPU-SPECDEC-RECAL | — |
+| INF-48 | rocm verify profile backend | [rocm-kernel-authoring.md](rocm-kernel-authoring.md) | Run C26-RF7-MULTISEQ-SMOKE & C26-GDN-SUBLAYER-AND-MFMA-SMOKE (unblocked by #32 3c984e428) plus 3p/4p ABBA+KLD on C26 #27-#30 | — |
+| INF-50 | speculative decoding mtp refresh | [speculative-decoding.md](speculative-decoding.md) | Close C24-MTP-KVONLY-CATCHUP-SMOKE via test-llama-archs; run Q38FN-DF2-PORT-1 & LOOPED-QWEN38-K0-SMOKE (DF2-SPECZIP-DPACE-PREP-1 done) | — |
 | INF-59 | yarn context extension research | [long-context-program.md](long-context-program.md) | Run YARN-NATIVE-WINDOW-GATE; then the REPL-EMB-A7 file + bounded-read probe (harness-program.md); ≥256k YaRN parked until C8-1 | RTG-58 |
 
 ## Rows (generated)
