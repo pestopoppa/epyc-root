@@ -2616,7 +2616,7 @@ def build_server(host: str, port: int) -> ThreadingHTTPServer:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="EPYC handoff dashboard hub")
-    ap.add_argument("--host", default="0.0.0.0")
+    ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=8100)
     args = ap.parse_args()
     httpd = build_server(args.host, args.port)

@@ -4,7 +4,7 @@ from copy import deepcopy
 
 import pytest
 import runner
-from jinja2 import Environment
+from jinja2.sandbox import ImmutableSandboxedEnvironment
 
 EXPECTED = {
     "old-deep": (True, False, False, False, False, True),
@@ -44,7 +44,7 @@ def test_full_exposure_matrix_and_pinned_template(sealed, case_id):
     else:
         assert answer in original[5]["content"]
 
-    template = Environment().from_string(runner.live.TEMPLATE.read_text())
+    template = ImmutableSandboxedEnvironment().from_string(runner.live.TEMPLATE.read_text())
     for arm, expected in zip(policies.ARMS, EXPECTED[case_id], strict=True):
         selected, receipt = policies.apply_policy(original, arm)
         assert json.dumps(selected).count(answer) == int(expected)

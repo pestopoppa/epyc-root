@@ -90,12 +90,12 @@ def test_stopped_abstention_keeps_its_status():
 
 
 def test_pinned_template_keeps_historical_reasoning_where_required(sealed):
-    from jinja2 import Environment
+    from jinja2.sandbox import ImmutableSandboxedEnvironment
 
     _, policies, _, cases, _ = sealed
     case = cases["recent"]
     original = policies.make_messages(case)
-    template = Environment().from_string(runner.live.TEMPLATE.read_text())
+    template = ImmutableSandboxedEnvironment().from_string(runner.live.TEMPLATE.read_text())
     for arm in policies.ARMS:
         transformed, _ = policies.apply_policy(original, arm)
         rendered = template.render(messages=transformed, tools=policies.TOOLS,

@@ -6,7 +6,7 @@ from copy import deepcopy
 import pytest
 import runner
 from environment import TOOLS, OrderService
-from jinja2 import Environment
+from jinja2.sandbox import ImmutableSandboxedEnvironment
 
 
 @pytest.fixture(scope="module")
@@ -16,7 +16,7 @@ def sealed():
 
 @pytest.fixture(scope="module")
 def template():
-    return Environment().from_string(runner.live.TEMPLATE.read_text())
+    return ImmutableSandboxedEnvironment().from_string(runner.live.TEMPLATE.read_text())
 
 
 def render(template, request):
