@@ -226,3 +226,8 @@ then do X" lost X: the clear wiped the pending instruction along with the contex
 **INC-20260728-idle-mains — coordinator thread on execution work.** The coordinator worked focused
 execution on its own thread while the mains it was meant to keep saturated sat idle with empty
 queues.
+
+## 2026-11-29 Reset Addendum (Vidya Quarantine)
+
+- Under `vidya-belief-quarantine` (`handoffs/active/holds.yaml`), the wrap-up belief-capture gate (`[belief: clm_<id>]`, `[belief: cc]`, `[no-belief: <reason>]`) is **SUSPENDED**.
+- Ticking a result box requires only the factual verdict + commit SHA / artifact path. Do not open `VB-*-WIRE` follow-up boxes.

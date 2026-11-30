@@ -868,3 +868,10 @@ numa-mode row it was dispatched as), and one had rotted because another agent in
 that same morning. Separately, **four of eight** rows fact-checked after passing the screen were
 already satisfied in reality — files already untracked, a `.orig` already deleted, backup
 directories already gone, a port fleet already retired.
+
+## 2026-11-29 Reset Addendum
+
+- **Hooks & Orchestration Slimming:** `.claude/settings.json` retains load-bearing safety guards only; retired duplicate/warn-only hooks and autonomous tmux dispatchers stay retired.
+- **Subagent Cost Floor:** Always specify explicit cheap-tier models for search/clerical/log tasks; do not fan out unbounded Opus/high or terra/high subagents.
+- **CPU Preflight:** Every CPU benchmark run must pass `scripts/session/preflight_membw.sh` (`>=105 GB/s` 24T, `>=420 GB/s` 96T) and observe host DIMMA~F `<85°C`.
+- **Research Intake & Orchestrator Flags:** Keep research ingestion active with direct conversion into bounded keeper-schedulable smoke tasks; non-inference `epyc-orchestrator` features may remain flag-off pending the 2nd GPU, model reshuffle, and AutoPilot relaunch.

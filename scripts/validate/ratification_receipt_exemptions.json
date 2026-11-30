@@ -331,6 +331,13 @@
       "script_sha256": "08248535958d83edfcbb53153b8646739d4039edeac6b1d580912af39fd06095",
       "evidence": "2026-11-09 CI-red review (ni/ci-red-20261109): AST scan -- no string constant in code position (outside docstrings) is a boundary write target; the only boundary names are in comments/docstrings and in validation/error-message prose",
       "reason": "Archived R18 gfx capture driver: boundary names (MEASUREMENT.md, MEASUREMENT_POLICY.md, measurement/protocols/, CLAUDE.md) occur in explanatory text and error messages; the text heuristic mistakes them for writes. Same classification as the codex3 checkpoint copies of claim_tuple.py / tale_budget_capture.py already exempted."
+    },
+    {
+      "script": "scripts/operator/ratify_v11_candidate_decisions_20261129.py",
+      "kind": "not-a-boundary-write",
+      "script_sha256": "49b89b58f0c31b00aa43e7289ec4f127d342346802df7acd56d4e498291f474a",
+      "evidence": "reviewed 2026-11-29",
+      "reason": "hashes measurement/protocols/divergence.md as read-only evidence; writes only operator decision receipts under /mnt/raid0/llm/tmp/compute-flags/operator-ratify"
     }
   ]
 }

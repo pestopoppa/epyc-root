@@ -1,0 +1,220 @@
+{
+  "constitution_clause": "MEASUREMENT.md \u00a75 \u2014 Consolidated apply-time ratification: the human signs ONCE over protocol + evidence hashes + validation results + exact state diff; and \u00a75 (2026-08-02) \u2014 evidence must be DURABLE, not merely hashed.",
+  "emitted_at_utc": "2026-11-29T23:56:02Z",
+  "evidence": [],
+  "evidence_durability_checker": {
+    "path": "/mnt/raid0/llm/epyc-inference-research/scripts/validate/check_evidence_durability.py",
+    "sha256": "203ad93a7ef73314705cce3b1b0a884e7f8f03cc942a1d4395233ea7af55f159"
+  },
+  "git_head_at_emit": "5c745d7356f026ce08b89406e2650e492bd5101b",
+  "git_head_before": "5c745d7356f026ce08b89406e2650e492bd5101b",
+  "operator": "Daniele",
+  "protocol_id": "RESET-20261129-HUMAN-ONLY",
+  "ratification_id": "RATIFY-20261129-RESET",
+  "ratify_script": {
+    "exists": true,
+    "path": "scripts/operator/ratify_20261129_reset.sh",
+    "sha256": "b1d267e59e103d61f7c3dd82acb0ab725ee714c9510393bcae629390492669c3"
+  },
+  "receipt_version": "1.0",
+  "repo_root": "/workspace",
+  "sections": {
+    "coherence": {
+      "data": {
+        "CLAUDE.md": {
+          "declared_restructure": [],
+          "replaced": [],
+          "torn": []
+        },
+        "agents/shared/OPERATING_CONSTRAINTS.md": {
+          "declared_restructure": [],
+          "replaced": [],
+          "torn": []
+        },
+        "agents/shared/SESSION_LIFECYCLE.md": {
+          "declared_restructure": [],
+          "replaced": [],
+          "torn": []
+        }
+      },
+      "detail": [],
+      "verdict": "PASS"
+    },
+    "evidence": {
+      "data": null,
+      "detail": [
+        "no evidence cited, declared reason: Operator-approved 2026-11-29 3-month forensic audit reset + post-reboot DDR5-5600 stream preflight"
+      ],
+      "verdict": "PASS"
+    },
+    "operator": {
+      "data": null,
+      "detail": [
+        "typed operator name: Daniele"
+      ],
+      "verdict": "PASS"
+    },
+    "protocol": {
+      "data": null,
+      "detail": [
+        "protocol id RESET-20261129-HUMAN-ONLY is a clause reference, not a registered protocol name; verified via 4 anchor(s) instead",
+        "anchor present in CLAUDE.md: ## 2026-11-29 Reset Directive (Authoritative Override)",
+        "anchor present in agents/shared/OPERATING_CONSTRAINTS.md, agents/shared/SESSION_LIFECYCLE.md: ## 2026-11-29 Reset Addendum",
+        "anchor present in agents/shared/SESSION_LIFECYCLE.md: ## 2026-11-29 Reset Addendum (Vidya Quarantine)",
+        "anchor present in scripts/validate/ratification_receipt_exemptions.json: ratify_v11_candidate_decisions_20261129.py"
+      ],
+      "verdict": "PASS"
+    },
+    "state_diff": {
+      "data": null,
+      "detail": [],
+      "verdict": "PASS"
+    },
+    "validation": {
+      "data": null,
+      "detail": [],
+      "verdict": "PASS"
+    }
+  },
+  "state_diff": [
+    {
+      "lines_added": 11,
+      "lines_after": 285,
+      "lines_before": 274,
+      "lines_removed": 0,
+      "path": "CLAUDE.md",
+      "sha256_after": "8b2ea005ef41821727602e7f69625d512d03bdea5e77317414080d81a5fc9704",
+      "sha256_before": "910f9e0de59c751643c7c1fbcc417ede2ec95f54acedfac8501f459853d6116a",
+      "unchanged": false,
+      "unified_diff": [
+        "--- a/CLAUDE.md",
+        "+++ b/CLAUDE.md",
+        "@@ -3,6 +3,17 @@",
+        " ## Purpose",
+        " ",
+        " Umbrella repository for cross-repo coordination and governance. No application code lives here \u2014 orchestrator code is in `epyc-orchestrator`, research in `epyc-inference-research`, llama.cpp patches in `epyc-llama`.",
+        "+",
+        "+## 2026-11-29 Reset Directive (Authoritative Override)",
+        "+",
+        "+Ratified per operator-approved 3-month forensic audit (`epyc_3month_forensic_audit_20261129.md`):",
+        "+",
+        "+- **Post-2026-11-29 Memory-BW Era (`E22-cpu-membw-ddr5-5600-20261129`):** DDR5-5600 + DF channel interleave ON (`117.8-124.8 GB/s` 24T, `248.8 GB/s` 48T, `485.9-539.3 GB/s` 96T). All pre-2026-11-29 CPU bandwidth/NUMA timings are invalid for cross-era comparison. Run `scripts/session/preflight_membw.sh` before any CPU benchmark (`hsmp.py` retired). Do NOT reopen DF-interleave/APBDIS/FCLK. Monitor host `DIMMA~F` (<85\u00b0C alarm). Re-test `--interleave=all` vs local/quarter/half placement.",
+        "+- **Vidya Belief Kernel QUARANTINED (`vidya-belief-quarantine`):** Do NOT require `[belief: ...]` or `[no-belief: ...]` tick tags, do NOT create `VB-*-WIRE` adapter tasks, and skip `cite-check` in `index_state.py`. Record commit SHA + artifact path directly on benchmark verdicts.",
+        "+- **Autonomous Loops Held:** Keep `autokernel/loop/` (`op-ak-hold`) and unbudgeted Codex/Claude dispatchers (`op-token-dispatcher-restart`) permanently stopped; use `region-lock` + slim `rowflow` only for compute-slot mutual exclusion.",
+        "+- **Research Intake Digestion (High Volume, High Conversion):** Keep research ingestion active, and route promising leads directly into crisp, smoke-testable handoff rows eligible for bounded keeper smoke slots rather than stalling as unexecuted prose.",
+        "+- **Orchestrator Non-Inference Flag Development:** Code-only feature flags in `epyc-orchestrator/src/features.py` may continue landing behind default-`False` switches pending the 2nd GPU, model reshuffle, and AutoPilot relaunch; track activation readiness cleanly without blocking non-inference implementation.",
+        "+- **Narrowed Ratification Scope:** Operator ratification scripts apply strictly to (a) production kernel/stack promotions, (b) `MEASUREMENT.md` protocol math & `instrument_eras.yaml`, and (c) filesystem/security boundaries \u2014 NOT agent prose tweaks or internal code-line budgets.",
+        " ",
+        " ## Act, Don't Defer \u2014 read this before deciding to stop",
+        " "
+      ]
+    },
+    {
+      "lines_added": 7,
+      "lines_after": 878,
+      "lines_before": 871,
+      "lines_removed": 0,
+      "path": "agents/shared/OPERATING_CONSTRAINTS.md",
+      "sha256_after": "7f886e8400b919d1ca8c8561ee9e61350b47cb726a6bb19f4c230ac2009c260c",
+      "sha256_before": "175e9fef4e9ff9f6f25c2e6e1b134bc68e0bf36e8c96bc6f7dac7e3296202783",
+      "unchanged": false,
+      "unified_diff": [
+        "--- a/agents/shared/OPERATING_CONSTRAINTS.md",
+        "+++ b/agents/shared/OPERATING_CONSTRAINTS.md",
+        "@@ -869,3 +869,10 @@",
+        " already satisfied in reality \u2014 files already untracked, a `.orig` already deleted, backup",
+        " directories already gone, a port fleet already retired.",
+        " ",
+        "+## 2026-11-29 Reset Addendum",
+        "+",
+        "+- **Hooks & Orchestration Slimming:** `.claude/settings.json` retains load-bearing safety guards only; retired duplicate/warn-only hooks and autonomous tmux dispatchers stay retired.",
+        "+- **Subagent Cost Floor:** Always specify explicit cheap-tier models for search/clerical/log tasks; do not fan out unbounded Opus/high or terra/high subagents.",
+        "+- **CPU Preflight:** Every CPU benchmark run must pass `scripts/session/preflight_membw.sh` (`>=105 GB/s` 24T, `>=420 GB/s` 96T) and observe host DIMMA~F `<85\u00b0C`.",
+        "+- **Research Intake & Orchestrator Flags:** Keep research ingestion active with direct conversion into bounded keeper-schedulable smoke tasks; non-inference `epyc-orchestrator` features may remain flag-off pending the 2nd GPU, model reshuffle, and AutoPilot relaunch.",
+        "+"
+      ]
+    },
+    {
+      "lines_added": 5,
+      "lines_after": 234,
+      "lines_before": 229,
+      "lines_removed": 0,
+      "path": "agents/shared/SESSION_LIFECYCLE.md",
+      "sha256_after": "8c697e18308aecf360c496918d93040607524b109c75ee865503d6a536e1e943",
+      "sha256_before": "77064cc8b97e3615ee9996c6bdd9611013fe8a71b0be29152f06ab913987a047",
+      "unchanged": false,
+      "unified_diff": [
+        "--- a/agents/shared/SESSION_LIFECYCLE.md",
+        "+++ b/agents/shared/SESSION_LIFECYCLE.md",
+        "@@ -227,3 +227,8 @@",
+        " execution on its own thread while the mains it was meant to keep saturated sat idle with empty",
+        " queues.",
+        " ",
+        "+## 2026-11-29 Reset Addendum (Vidya Quarantine)",
+        "+",
+        "+- Under `vidya-belief-quarantine` (`handoffs/active/holds.yaml`), the wrap-up belief-capture gate (`[belief: clm_<id>]`, `[belief: cc]`, `[no-belief: <reason>]`) is **SUSPENDED**.",
+        "+- Ticking a result box requires only the factual verdict + commit SHA / artifact path. Do not open `VB-*-WIRE` follow-up boxes.",
+        "+"
+      ]
+    },
+    {
+      "lines_added": 7,
+      "lines_after": 344,
+      "lines_before": 337,
+      "lines_removed": 0,
+      "path": "scripts/validate/ratification_receipt_exemptions.json",
+      "sha256_after": "c9765e6616ba12158b378f03e4e570a62f4cdd27c9d9508d18cfc62621819dc7",
+      "sha256_before": "1ca24d8c409af038cd4805033dd446e51fa3bed8d0b674606f679080cd76b55e",
+      "unchanged": false,
+      "unified_diff": [
+        "--- a/scripts/validate/ratification_receipt_exemptions.json",
+        "+++ b/scripts/validate/ratification_receipt_exemptions.json",
+        "@@ -331,6 +331,13 @@",
+        "       \"script_sha256\": \"08248535958d83edfcbb53153b8646739d4039edeac6b1d580912af39fd06095\",",
+        "       \"evidence\": \"2026-11-09 CI-red review (ni/ci-red-20261109): AST scan -- no string constant in code position (outside docstrings) is a boundary write target; the only boundary names are in comments/docstrings and in validation/error-message prose\",",
+        "       \"reason\": \"Archived R18 gfx capture driver: boundary names (MEASUREMENT.md, MEASUREMENT_POLICY.md, measurement/protocols/, CLAUDE.md) occur in explanatory text and error messages; the text heuristic mistakes them for writes. Same classification as the codex3 checkpoint copies of claim_tuple.py / tale_budget_capture.py already exempted.\"",
+        "+    },",
+        "+    {",
+        "+      \"script\": \"scripts/operator/ratify_v11_candidate_decisions_20261129.py\",",
+        "+      \"kind\": \"not-a-boundary-write\",",
+        "+      \"script_sha256\": \"49b89b58f0c31b00aa43e7289ec4f127d342346802df7acd56d4e498291f474a\",",
+        "+      \"evidence\": \"reviewed 2026-11-29\",",
+        "+      \"reason\": \"hashes measurement/protocols/divergence.md as read-only evidence; writes only operator decision receipts under /mnt/raid0/llm/tmp/compute-flags/operator-ratify\"",
+        "     }",
+        "   ]",
+        " }"
+      ]
+    }
+  ],
+  "supersedes": null,
+  "validation": [
+    {
+      "command": "python3 scripts/handoffs/index_state.py --check",
+      "exit_code": 0,
+      "outcome": "PASS",
+      "output_tail": [
+        "    89/116  a=12 b=9 c=40 d=5 e=19 f=37 h=6 s=52 deepseek-v41-flash-evaluation.md",
+        "    46/73   a=28 b=2 c=6 d=3 e=5 f=5 h=2 s=6 engineering-hygiene-backlog.md",
+        "    27/46   a=11 b=4 c=10 d=2 e=9 f=2 h=5 s=11 eval-tower-program.md",
+        "    85/121  a=10 b=9 c=32 d=10 e=41 f=24 h=15 s=37 harness-program.md",
+        "    19/28   a=1 b=1 c=3 d=3 e=13 f=5 h=9 s=2 kernel-champion-and-promotion.md",
+        "     1/2    e=1 h=1                      knowledge-pipelines.md",
+        "    83/110  a=9 b=8 c=44 d=8 e=57 f=25 h=7 s=46 kv-cache-program.md",
+        "    28/36   a=2 c=14 d=3 e=15 f=5 h=21 s=12 long-context-program.md",
+        "    23/39   a=1 c=10 d=5 e=11 f=1 h=6 s=10 memory-program.md",
+        "    35/48   a=4 b=7 c=19 d=1 e=15 f=1 h=3 s=18 model-evaluation-queue.md",
+        "     2/7    c=1 e=1                      numa-placement-and-contention.md",
+        "    24/47   a=3 b=2 c=10 d=2 e=12 f=5 h=3 s=12 quantization-and-low-bit.md",
+        "    12/27   c=7 e=3 h=3 s=9              reviewer-control-plane.md",
+        "    11/21   b=1 c=2 e=11 f=1 h=1         rocm-kernel-authoring.md",
+        "    45/72   a=4 b=7 c=14 d=4 e=33 f=11 h=7 s=18 routing-program.md",
+        "    29/36   a=1 b=5 c=12 d=1 e=17 f=5 h=15 s=7 speculative-decoding.md",
+        "    37/62   a=8 b=13 c=7 d=2 e=19 f=4 h=1 s=12 speech-and-multimodal.md",
+        "    20/31   a=4 b=1 c=8 d=3 e=11 f=4 h=4 s=8 stack-lifecycle-program.md",
+        "     4/6    a=1 c=2 d=1 e=1 f=1 s=2      thesis-experiment-orchestrator-vs-strongest-model.md",
+        "    10/11   a=1 b=1 c=6 d=1 e=4 f=3 h=4 s=6 v11-promotion-checklist.md"
+      ]
+    }
+  ],
+  "verdict": "RATIFIED"
+}

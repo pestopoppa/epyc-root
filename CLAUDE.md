@@ -4,6 +4,17 @@
 
 Umbrella repository for cross-repo coordination and governance. No application code lives here — orchestrator code is in `epyc-orchestrator`, research in `epyc-inference-research`, llama.cpp patches in `epyc-llama`.
 
+## 2026-11-29 Reset Directive (Authoritative Override)
+
+Ratified per operator-approved 3-month forensic audit (`epyc_3month_forensic_audit_20261129.md`):
+
+- **Post-2026-11-29 Memory-BW Era (`E22-cpu-membw-ddr5-5600-20261129`):** DDR5-5600 + DF channel interleave ON (`117.8-124.8 GB/s` 24T, `248.8 GB/s` 48T, `485.9-539.3 GB/s` 96T). All pre-2026-11-29 CPU bandwidth/NUMA timings are invalid for cross-era comparison. Run `scripts/session/preflight_membw.sh` before any CPU benchmark (`hsmp.py` retired). Do NOT reopen DF-interleave/APBDIS/FCLK. Monitor host `DIMMA~F` (<85°C alarm). Re-test `--interleave=all` vs local/quarter/half placement.
+- **Vidya Belief Kernel QUARANTINED (`vidya-belief-quarantine`):** Do NOT require `[belief: ...]` or `[no-belief: ...]` tick tags, do NOT create `VB-*-WIRE` adapter tasks, and skip `cite-check` in `index_state.py`. Record commit SHA + artifact path directly on benchmark verdicts.
+- **Autonomous Loops Held:** Keep `autokernel/loop/` (`op-ak-hold`) and unbudgeted Codex/Claude dispatchers (`op-token-dispatcher-restart`) permanently stopped; use `region-lock` + slim `rowflow` only for compute-slot mutual exclusion.
+- **Research Intake Digestion (High Volume, High Conversion):** Keep research ingestion active, and route promising leads directly into crisp, smoke-testable handoff rows eligible for bounded keeper smoke slots rather than stalling as unexecuted prose.
+- **Orchestrator Non-Inference Flag Development:** Code-only feature flags in `epyc-orchestrator/src/features.py` may continue landing behind default-`False` switches pending the 2nd GPU, model reshuffle, and AutoPilot relaunch; track activation readiness cleanly without blocking non-inference implementation.
+- **Narrowed Ratification Scope:** Operator ratification scripts apply strictly to (a) production kernel/stack promotions, (b) `MEASUREMENT.md` protocol math & `instrument_eras.yaml`, and (c) filesystem/security boundaries — NOT agent prose tweaks or internal code-line budgets.
+
 ## Act, Don't Defer — read this before deciding to stop
 
 **The default is ACT.** Escalation is the exception and must earn itself. Before deferring, escalating, or
