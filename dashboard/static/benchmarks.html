@@ -3,66 +3,398 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EPYC — Benchmark artifacts</title>
+<title>EPYC — Benchmarks &amp; E22 Serving Scoreboard</title>
 <style>
-  :root{--bg:#0d1117;--panel:#161b22;--border:#30363d;--text:#c9d1d9;--muted:#9ca3af;--accent:#60a5fa}
+  :root{--bg:#0d1117;--panel:#161b22;--panel2:#12171e;--border:#30363d;--text:#e6edf3;--muted:#9ca3af;--accent:#60a5fa;--green:#34d399;--amber:#f0883e;--purple:#b6a1ff;--red:#f85149}
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+  body{margin:0;background:var(--bg);color:var(--text);font:13.5px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
   a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
-  header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:11px 20px;background:rgba(13,17,23,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--border)}
+  header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:11px 20px;background:rgba(13,17,23,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--border)}
   header h1{font-size:16px;margin:0;font-weight:650}
   header .sub{color:var(--muted);font-size:12px}
+  header .hdr-actions{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
   header nav#epyc-nav{margin-left:auto}
-  main{max-width:1300px;margin:0 auto;padding:18px 20px 48px}
-  .note{color:#f0c088;background:#2b1d12;border:1px solid #4d3518;border-radius:8px;padding:10px 14px;margin:0 0 14px;font-size:13px}
-  .toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-  input{background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:8px 10px;width:360px;max-width:100%;font:inherit}
-  input:focus{outline:none;border-color:var(--accent)}
-  #summary{color:var(--muted);font-size:12.5px;margin:0}
-  table{border-collapse:collapse;width:100%;background:var(--panel);border:1px solid var(--border);border-radius:8px;overflow:hidden}
-  th,td{padding:9px 12px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
-  th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em;background:#12171e}
-  details{max-width:460px;white-space:normal}
-  code{font-size:11.5px;color:#e6edf3}
+  .pill-link{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:6px;border:1px solid var(--border);background:var(--panel);color:var(--text);font-size:12px}
+  .pill-link:hover{border-color:var(--accent);text-decoration:none}
+  main{max-width:1440px;margin:0 auto;padding:18px 20px 56px}
+  .banner-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px;margin-bottom:16px}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:9px;padding:13px 15px}
+  .card h2{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .card .big{font-size:18px;font-weight:650;letter-spacing:-.01em;margin:2px 0 4px}
+  .card .meta{font-size:12px;color:var(--muted)}
+  .kv-list{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:8px;font-size:12px}
+  .kv-list span b{color:var(--text);font-weight:600}
+  .numa-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;margin-top:10px}
+  .numa-item{background:var(--panel2);border:1px solid var(--border);border-radius:6px;padding:8px 10px;font-size:12px}
+  .numa-item code{color:var(--green)}
+  .tabs{display:flex;gap:6px;border-bottom:1px solid var(--border);margin:14px 0 16px;flex-wrap:wrap}
+  .tab-btn{background:transparent;border:0;border-bottom:2px solid transparent;color:var(--muted);padding:9px 14px;font:inherit;font-weight:600;cursor:pointer}
+  .tab-btn:hover{color:var(--text)}
+  .tab-btn.active{color:var(--accent);border-bottom-color:var(--accent)}
+  .pane{display:none} .pane.active{display:block}
+  .toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .seg{display:inline-flex;background:var(--panel);border:1px solid var(--border);border-radius:7px;padding:3px;gap:2px}
+  .seg button{background:transparent;border:0;color:var(--muted);padding:5px 10px;border-radius:5px;font:inherit;font-size:12px;cursor:pointer}
+  .seg button.active{background:rgba(96,165,250,.18);color:var(--accent);font-weight:600}
+  input[type=search]{background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:7px 10px;width:300px;max-width:100%;font:inherit}
+  input[type=search]:focus{outline:none;border-color:var(--accent)}
+  .btn{background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:6px 10px;font:inherit;font-size:12px;cursor:pointer}
+  .btn:hover{border-color:var(--accent)}
+  .summary{color:var(--muted);font-size:12px;margin-left:auto}
+  .note{color:#f0c088;background:#2b1d12;border:1px solid #4d3518;border-radius:8px;padding:10px 14px;margin:0 0 14px;font-size:12.5px}
+  .err-box{color:#fca5a5;background:#2a1215;border:1px solid #5c1f24;border-radius:8px;padding:12px 14px;margin:0 0 14px;font-size:13px}
+  .tbl-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:8px;background:var(--panel)}
+  table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+  th,td{padding:9px 11px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+  th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.04em;background:var(--panel2);white-space:nowrap}
+  tr:last-child td{border-bottom:0}
+  .num{text-align:right;white-space:nowrap}
+  .cand{color:var(--green);font-weight:650}
+  .v10{color:#cbd5e1}
+  .gain{display:inline-block;margin-top:2px;font-size:11px;color:var(--purple)}
+  .badge{display:inline-block;font-size:10.5px;font-weight:600;padding:1px 7px;border-radius:10px;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap}
+  .b-gpu{background:rgba(182,161,255,.15);color:var(--purple);border:1px solid rgba(182,161,255,.35)}
+  .b-cpu{background:rgba(96,165,250,.15);color:var(--accent);border:1px solid rgba(96,165,250,.35)}
+  .b-hybrid{background:rgba(240,136,62,.16);color:var(--amber);border:1px solid rgba(240,136,62,.4)}
+  .b-verified{background:rgba(52,211,153,.14);color:var(--green)}
+  .b-in_flight{background:rgba(240,136,62,.16);color:var(--amber)}
+  .b-pre_e22{background:rgba(156,163,175,.16);color:var(--muted)}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;color:#e6edf3;background:rgba(255,255,255,.05);padding:1px 4px;border-radius:4px}
+  details.minutia{margin-top:4px}
+  details.minutia summary{cursor:pointer;color:var(--accent);font-size:11.5px;user-select:none}
+  .minutia-box{margin-top:8px;padding:10px 12px;background:var(--bg);border:1px solid var(--border);border-radius:7px;font-size:12px;display:grid;gap:8px;min-width:340px;max-width:560px}
+  .minutia-grid{display:grid;grid-template-columns:110px 1fr;gap:4px 10px}
+  .minutia-grid dt{color:var(--muted);font-size:11px;text-transform:uppercase}
+  .minutia-grid dd{margin:0;word-break:break-word}
+  .depth-tbl{width:100%;border-collapse:collapse;font-size:11.5px;background:var(--panel2);border:1px solid var(--border)}
+  .depth-tbl th,.depth-tbl td{padding:4px 7px;border-bottom:1px solid var(--border)}
+  .foot-note{margin-top:14px;padding:12px 14px;background:var(--panel);border:1px solid var(--border);border-radius:8px;font-size:12px;color:var(--muted)}
+  .foot-note strong{color:var(--text)}
 </style>
 </head>
 <body>
 <header>
-  <h1>Benchmark artifacts</h1>
-  <span class="sub">read-only artifact inventory</span>
+  <h1>Benchmarks &amp; Serving Scoreboard</h1>
+  <span class="sub" id="era-sub">E22 DDR5-5600 · internal minutiae + artifact inventory</span>
+  <div class="hdr-actions">
+    <a class="pill-link" href="/amd-ai-lab/">Public Showcase (/amd-ai-lab/) ↗</a>
+    <a class="pill-link" href="/loop">Kernel R&amp;D (/loop)</a>
+  </div>
   <!-- RTG-47: the ONE shared nav, rendered from dashboard/registry.json. Do not
        hand-add cross-dashboard links here; add a registry row. -->
   <nav id="epyc-nav"></nav>
 </header>
 <script defer src="/nav.js"></script>
 <main>
-  <p class="note">Observation discipline: this is a read-only artifact index. Models attach only by an explicit saved model path; no role or campaign label is treated as model identity.</p>
-  <div class="toolbar">
-    <input id="q" type="search" placeholder="Filter model or quant…">
-    <p id="summary">Loading…</p>
+  <div id="scoreboard-err" class="err-box" style="display:none"></div>
+
+  <section class="banner-grid" id="envelope-grid" aria-label="Hardware roofline and kernel tracks"></section>
+
+  <div class="tabs" role="tablist">
+    <button type="button" class="tab-btn active" data-tab="scoreboard" role="tab" aria-selected="true">Serving Scoreboard (Full Minutiae)</button>
+    <button type="button" class="tab-btn" data-tab="levers" role="tab" aria-selected="false">C25/C26 Kernel Levers</button>
+    <button type="button" class="tab-btn" data-tab="artifacts" role="tab" aria-selected="false">Artifact Inventory (Read-Only)</button>
   </div>
-  <table>
-    <thead><tr><th>Model</th><th>Quant</th><th>Artifacts</th><th>Quality suites</th><th>Details</th></tr></thead>
-    <tbody id="rows"></tbody>
-  </table>
+
+  <!-- TAB 1: E22 SERVING SCOREBOARD -->
+  <section id="pane-scoreboard" class="pane active">
+    <div class="toolbar">
+      <div class="seg" id="surface-filter" role="group" aria-label="Compute surface filter">
+        <button type="button" data-surface="all" class="active">All Surfaces</button>
+        <button type="button" data-surface="gpu">MI210 GPU</button>
+        <button type="button" data-surface="cpu">EPYC 9655 CPU</button>
+        <button type="button" data-surface="hybrid">Hybrid (In-Flight)</button>
+      </div>
+      <input id="sb-q" type="search" placeholder="Filter model, quant, flag, commit, handoff…">
+      <button type="button" class="btn" id="toggle-all-minutia">Expand all minutiae</button>
+      <span class="summary" id="sb-summary">Loading /api/serving_scoreboard…</span>
+    </div>
+    <div class="tbl-wrap">
+      <table id="sb-table">
+        <thead>
+          <tr>
+            <th>Surface</th>
+            <th>Model &amp; Quant</th>
+            <th>Spec / Workload</th>
+            <th class="num">Frozen v10</th>
+            <th class="num">C25/C26 Candidate</th>
+            <th class="num">Prefill (pp)</th>
+            <th>VRAM / RAM</th>
+            <th>Internal Minutiae &amp; Gates</th>
+          </tr>
+        </thead>
+        <tbody id="sb-rows"><tr><td colspan="8">Loading…</td></tr></tbody>
+      </table>
+    </div>
+    <div class="foot-note" id="sb-footnote" style="display:none"></div>
+  </section>
+
+  <!-- TAB 2: KERNEL LEVER ATTRIBUTION -->
+  <section id="pane-levers" class="pane">
+    <div class="toolbar">
+      <div class="seg" id="lever-filter" role="group" aria-label="Lever surface filter">
+        <button type="button" data-lsurface="all" class="active">All Levers</button>
+        <button type="button" data-lsurface="gpu">MI210 GPU</button>
+        <button type="button" data-lsurface="cpu">EPYC CPU</button>
+      </div>
+      <input id="lv-q" type="search" placeholder="Filter step, commit, lever, gate…">
+      <span class="summary" id="lv-summary"></span>
+    </div>
+    <div class="tbl-wrap">
+      <table id="lv-table">
+        <thead>
+          <tr>
+            <th>Step</th>
+            <th>Surface</th>
+            <th>Commit</th>
+            <th>Kernel Lever</th>
+            <th>Isolated Measured Impact</th>
+            <th>Correctness / Resource Gate</th>
+            <th>Verdict</th>
+            <th>Handoff</th>
+          </tr>
+        </thead>
+        <tbody id="lv-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TAB 3: READ-ONLY BENCHMARK ARTIFACT INVENTORY (PRESERVED) -->
+  <section id="pane-artifacts" class="pane">
+    <p class="note">Observation discipline: this is a read-only artifact index. Models attach only by an explicit saved model path; no role or campaign label is treated as model identity.</p>
+    <div class="toolbar">
+      <input id="q" type="search" placeholder="Filter model or quant…">
+      <span class="summary" id="summary">Loading…</span>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Model</th><th>Quant</th><th>Artifacts</th><th>Quality suites</th><th>Details</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
 </main>
 <script>
-let models=[]; const esc=s=>String(s??'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-function render(){
-  const q=document.querySelector('#q').value.toLowerCase();
-  const shown=models.filter(m=>(m.model+' '+m.quant).toLowerCase().includes(q));
-  document.querySelector('#rows').innerHTML=shown.map(m=>{
-    const suites=m.artifacts.flatMap(a=>a.suites||[]).map(s=>s.suite).filter(Boolean);
-    return `<tr><td>${esc(m.model)}</td><td>${esc(m.quant)}</td><td>${m.artifacts.length}</td><td>${esc([...new Set(suites)].join(', ')||'—')}</td><td><details><summary>paths / evidence labels</summary>${m.artifacts.map(a=>`<code>${esc(a.path)}</code><br>grade: ${esc(a.grade)} · kernel: ${esc(a.kernel||'not recorded')} · era: not inferred<br>`).join('')}</details></td></tr>`;
-  }).join('')||'<tr><td colspan=5>No matching models</td></tr>';
-  if(window.epycEnhanceTables) window.epycEnhanceTables();
-}
-fetch('/api/benchmark_artifacts').then(r=>r.json()).then(d=>{
-  models=d.models||[];
-  document.querySelector('#summary').textContent=`${d.counts?.matched_models||0} models · ${d.counts?.matched_artifacts||0} matched artifacts · ${d.counts?.unmatched_artifacts||0} explicitly unmatched`;
-  render();
-}).catch(e=>document.querySelector('#summary').textContent='Index unavailable: '+e);
-document.querySelector('#q').oninput=render;
+(function () {
+  "use strict";
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  let scoreboard = null;
+  let sbSurface = "all";
+  let lvSurface = "all";
+  let allExpanded = false;
+  let artifactModels = [];
+
+  /* Tabs */
+  document.querySelectorAll(".tab-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = btn.getAttribute("data-tab");
+      document.querySelectorAll(".tab-btn").forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      document.querySelectorAll(".pane").forEach((p) => {
+        p.classList.toggle("active", p.id === "pane-" + target);
+      });
+    });
+  });
+
+  function renderEnvelope(d) {
+    const grid = document.getElementById("envelope-grid");
+    const hw = d.hardware_envelope || {};
+    const gpu = hw.gpu || {};
+    const cpu = hw.cpu || {};
+    const tracks = d.tracks || {};
+    const prod = tracks.production || {};
+    const champ = tracks.champion || {};
+    const rules = (cpu.numa_placement_rules || []).map((r) =>
+      `<div class="numa-item"><strong>${esc(r.threads)}</strong> → <code>${esc(r.flag)}</code><div class="meta">${esc(r.note)}</div></div>`
+    ).join("");
+    const cpuInt = cpu.internal || {};
+
+    grid.innerHTML =
+      `<div class="card">` +
+        `<h2><span>MI210 GPU Roofline</span><span class="badge b-gpu">${esc(gpu.arch || "gfx90a")}</span></h2>` +
+        `<div class="big">${esc(gpu.bandwidth_label || "~1,600 GB/s HBM2e")}</div>` +
+        `<div class="meta">${esc(gpu.name || "")} · ${esc(gpu.memory || "")} · ${esc(gpu.stack || "")}</div>` +
+        `<div class="kv-list">` +
+          `<span><b>Prod v10:</b> <code>${esc(prod.commit || "")}</code> (${esc(prod.frozen_on || "")})</span>` +
+          `<span><b>Speech:</b> <code>${esc(prod.speech_tag || "")}</code></span>` +
+        `</div>` +
+      `</div>` +
+      `<div class="card">` +
+        `<h2><span>EPYC 9655 CPU Roofline (E22)</span><span class="badge b-cpu">${esc(cpu.speedup_vs_pre_e22 || "DDR5-5600")}</span></h2>` +
+        `<div class="big">${esc(cpu.socket_96t_gbs || "")} <span style="font-size:12px;color:var(--muted);font-weight:500">96T socket</span></div>` +
+        `<div class="meta">${esc(cpu.topology || "")} · 24T: <b>${esc(cpu.quarter_24t_gbs || "")}</b> · 48T: <b>${esc(cpu.half_48t_gbs || "")}</b></div>` +
+        (cpuInt.quarters_detail ? `<div class="meta" style="margin-top:4px">${esc(cpuInt.quarters_detail)}</div>` : "") +
+        (cpuInt.thermal_guard ? `<div class="meta">Thermal guard: ${esc(cpuInt.thermal_guard)}</div>` : "") +
+      `</div>` +
+      `<div class="card">` +
+        `<h2><span>Champion Candidate Track</span><span class="badge b-verified">${esc(d.as_of || "")}</span></h2>` +
+        `<div class="big">${esc(champ.wave_range || "C25/C26")}</div>` +
+        `<div class="meta">Base <code>${esc(champ.base_commit || "")}</code> → Tip <code>${esc(champ.tip_commit || "")}</code> · branch <code>${esc(champ.branch || "")}</code></div>` +
+        `<div class="kv-list">` +
+          (champ.profile ? `<span><b>Profile:</b> <code>${esc(champ.profile)}</code></span>` : "") +
+          (champ.internal_store ? `<span><b>Store:</b> <code>${esc(champ.internal_store)}</code></span>` : "") +
+        `</div>` +
+      `</div>` +
+      (rules ? `<div class="card" style="grid-column:1/-1"><h2><span>Optimal E22 NUMA Placement Rules</span><span class="meta">Preflight: <code>${esc(cpuInt.preflight_script || "")}</code></span></h2><div class="numa-strip">${rules}</div></div>` : "");
+  }
+
+  function renderMinutiae(r) {
+    const it = r.internal || {};
+    const depths = (r.depth_points || []).map((pt) =>
+      `<tr><td>${esc(pt.label)}</td><td>${esc(pt.v10)}</td><td class="cand">${esc(pt.candidate)}</td></tr>`
+    ).join("");
+    const handoffs = (it.handoffs || []).map((h) =>
+      `<a href="/?id=${encodeURIComponent(h)}"><code>${esc(h)}</code></a>`
+    ).join(" ");
+    const commits = (it.commits || []).map((c) => `<code>${esc(c)}</code>`).join(" · ");
+    const flags = (it.flags || []).map((f) => `<code>${esc(f)}</code>`).join(" ");
+    const artifacts = (it.artifacts || []).map((a) => `<code>${esc(a)}</code>`).join("<br>");
+
+    return (
+      `<div class="meta">${esc(r.notes || "")}</div>` +
+      `<details class="minutia"${allExpanded ? " open" : ""}>` +
+        `<summary>Minutiae (${(r.depth_points || []).length} cells · ${(it.commits || []).length} commits · gates &amp; artifacts)</summary>` +
+        `<div class="minutia-box">` +
+          (depths ? `<table class="depth-tbl" data-no-sort="1"><thead><tr><th>Cell / Workload</th><th>v10</th><th>C25/C26</th></tr></thead><tbody>${depths}</tbody></table>` : "") +
+          `<dl class="minutia-grid">` +
+            (it.port ? `<dt>Port</dt><dd><code>${esc(it.port)}</code></dd>` : "") +
+            (commits ? `<dt>Commits</dt><dd>${commits}</dd>` : "") +
+            (flags ? `<dt>Flags / Env</dt><dd>${flags}</dd>` : "") +
+            (it.gates ? `<dt>Gates</dt><dd>${esc(it.gates)}</dd>` : "") +
+            (artifacts ? `<dt>Artifacts</dt><dd>${artifacts}</dd>` : "") +
+            (handoffs ? `<dt>Handoffs</dt><dd>${handoffs}</dd>` : "") +
+          `</dl>` +
+        `</div>` +
+      `</details>`
+    );
+  }
+
+  function renderScoreboard() {
+    if (!scoreboard || !Array.isArray(scoreboard.rows)) return;
+    const q = (document.getElementById("sb-q").value || "").trim().toLowerCase();
+    const rows = scoreboard.rows.filter((r) => {
+      if (sbSurface !== "all" && r.surface !== sbSurface) return false;
+      if (!q) return true;
+      const hay = JSON.stringify(r).toLowerCase();
+      return hay.includes(q);
+    });
+    const surfLabel = { gpu: "MI210 GPU", cpu: "EPYC CPU", hybrid: "Hybrid" };
+    const statusLabel = { verified: "Verified E22", in_flight: "In-Flight", pre_e22: "Pre-E22" };
+
+    document.getElementById("sb-rows").innerHTML = rows.map((r) =>
+      `<tr>` +
+        `<td><span class="badge b-${esc(r.surface)}">${esc(surfLabel[r.surface] || r.surface)}</span><br><span class="badge b-${esc(r.status)}" style="margin-top:4px">${esc(statusLabel[r.status] || r.status)}</span></td>` +
+        `<td><strong>${esc(r.model)}</strong><br><code>${esc(r.quant)}</code> <span class="meta">${esc(r.family || "")}</span></td>` +
+        `<td>${esc(r.spec)}<br><span class="meta">${esc(r.workload)}</span></td>` +
+        `<td class="num v10">${esc(r.v10_display)}</td>` +
+        `<td class="num"><span class="cand">${esc(r.candidate_display)}</span>${r.candidate_peak ? `<br><span class="meta">peak: ${esc(r.candidate_peak)}</span>` : ""}${r.gain_display ? `<br><span class="gain">${esc(r.gain_display)}</span>` : ""}</td>` +
+        `<td class="num">${esc(r.prefill_display || "—")}</td>` +
+        `<td>${esc(r.memory_display || "—")}</td>` +
+        `<td>${renderMinutiae(r)}</td>` +
+      `</tr>`
+    ).join("") || `<tr><td colspan="8">No matching scoreboard entries.</td></tr>`;
+
+    const verified = rows.filter((r) => r.status === "verified").length;
+    const inflight = rows.filter((r) => r.status === "in_flight").length;
+    document.getElementById("sb-summary").textContent = `${rows.length} entries (${verified} verified E22 · ${inflight} in-flight) · as of ${scoreboard.as_of || "?"}`;
+    if (window.epycEnhanceTables) window.epycEnhanceTables(document.getElementById("pane-scoreboard"));
+  }
+
+  function renderLevers() {
+    if (!scoreboard || !Array.isArray(scoreboard.levers)) return;
+    const q = (document.getElementById("lv-q").value || "").trim().toLowerCase();
+    const levers = scoreboard.levers.filter((l) => {
+      if (lvSurface !== "all" && l.surface !== lvSurface) return false;
+      if (!q) return true;
+      return JSON.stringify(l).toLowerCase().includes(q);
+    });
+    document.getElementById("lv-rows").innerHTML = levers.map((l) =>
+      `<tr>` +
+        `<td><strong>${esc(l.step)}</strong></td>` +
+        `<td><span class="badge b-${esc(l.surface)}">${esc(l.surface.toUpperCase())}</span></td>` +
+        `<td><code>${esc(l.commit)}</code></td>` +
+        `<td>${esc(l.title)}</td>` +
+        `<td class="cand">${esc(l.impact)}</td>` +
+        `<td class="meta">${esc(l.gate)}</td>` +
+        `<td><span class="badge b-verified">${esc(l.verdict)}</span></td>` +
+        `<td><a href="/?id=${encodeURIComponent(l.handoff || "")}"><code>${esc(l.handoff || "")}</code></a></td>` +
+      `</tr>`
+    ).join("") || `<tr><td colspan="8">No matching levers.</td></tr>`;
+    document.getElementById("lv-summary").textContent = `${levers.length} verified C25/C26 kernel levers`;
+    if (window.epycEnhanceTables) window.epycEnhanceTables(document.getElementById("pane-levers"));
+  }
+
+  function renderArtifacts() {
+    const q = (document.getElementById("q").value || "").toLowerCase();
+    const shown = artifactModels.filter((m) => (m.model + " " + m.quant).toLowerCase().includes(q));
+    document.getElementById("rows").innerHTML = shown.map((m) => {
+      const suites = (m.artifacts || []).flatMap((a) => a.suites || []).map((s) => s.suite).filter(Boolean);
+      return `<tr><td>${esc(m.model)}</td><td>${esc(m.quant)}</td><td>${(m.artifacts || []).length}</td><td>${esc([...new Set(suites)].join(", ") || "—")}</td><td><details><summary>paths / evidence labels</summary>${(m.artifacts || []).map((a) => `<code>${esc(a.path)}</code><br>grade: ${esc(a.grade)} · kernel: ${esc(a.kernel || "not recorded")} · era: not inferred<br>`).join("")}</details></td></tr>`;
+    }).join("") || `<tr><td colspan="5">No matching models</td></tr>`;
+    if (window.epycEnhanceTables) window.epycEnhanceTables(document.getElementById("pane-artifacts"));
+  }
+
+  /* Controls */
+  document.querySelectorAll("#surface-filter button").forEach((b) => {
+    b.addEventListener("click", () => {
+      sbSurface = b.getAttribute("data-surface");
+      document.querySelectorAll("#surface-filter button").forEach((x) => x.classList.toggle("active", x === b));
+      renderScoreboard();
+    });
+  });
+  document.querySelectorAll("#lever-filter button").forEach((b) => {
+    b.addEventListener("click", () => {
+      lvSurface = b.getAttribute("data-lsurface");
+      document.querySelectorAll("#lever-filter button").forEach((x) => x.classList.toggle("active", x === b));
+      renderLevers();
+    });
+  });
+  document.getElementById("sb-q").addEventListener("input", renderScoreboard);
+  document.getElementById("lv-q").addEventListener("input", renderLevers);
+  document.getElementById("q").addEventListener("input", renderArtifacts);
+  document.getElementById("toggle-all-minutia").addEventListener("click", (ev) => {
+    allExpanded = !allExpanded;
+    ev.target.textContent = allExpanded ? "Collapse all minutiae" : "Expand all minutiae";
+    renderScoreboard();
+  });
+
+  /* Fetch both panels independently so one dead artifact never kills the other */
+  fetch("/api/serving_scoreboard").then((r) => r.json()).then((d) => {
+    if (!d || !Array.isArray(d.rows)) {
+      const box = document.getElementById("scoreboard-err");
+      box.style.display = "block";
+      box.textContent = "Serving scoreboard unavailable: " + (d && d.error ? d.error : "missing data/serving_scoreboard.json");
+      document.getElementById("sb-rows").innerHTML = `<tr><td colspan="8">Scoreboard unavailable</td></tr>`;
+      return;
+    }
+    scoreboard = d;
+    document.getElementById("era-sub").textContent = (d.era && d.era.label ? d.era.label : "E22") + " · as of " + (d.as_of || "");
+    renderEnvelope(d);
+    renderScoreboard();
+    renderLevers();
+    const fn = document.getElementById("sb-footnote");
+    const srcs = (d.source_records || []).map((s) => `<code>${esc(s)}</code>`).join(" · ");
+    fn.innerHTML = `<strong>Prompt sensitivity:</strong> ${esc(d.prompt_sensitivity_note || "")}` +
+      (srcs ? `<div style="margin-top:6px"><strong>Canonical sources:</strong> ${srcs}</div>` : "");
+    fn.style.display = "block";
+  }).catch((e) => {
+    const box = document.getElementById("scoreboard-err");
+    box.style.display = "block";
+    box.textContent = "Failed to load /api/serving_scoreboard: " + e;
+  });
+
+  fetch("/api/benchmark_artifacts").then((r) => r.json()).then((d) => {
+    artifactModels = d.models || [];
+    document.getElementById("summary").textContent = `${d.counts?.matched_models || 0} models · ${d.counts?.matched_artifacts || 0} matched artifacts · ${d.counts?.unmatched_artifacts || 0} explicitly unmatched`;
+    renderArtifacts();
+  }).catch((e) => {
+    document.getElementById("summary").textContent = "Index unavailable: " + e;
+  });
+})();
 </script>
 </body>
 </html>

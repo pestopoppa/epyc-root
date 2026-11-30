@@ -1,0 +1,714 @@
+{
+  "schema": "epyc.serving_scoreboard.v1",
+  "generated_at": "2026-11-30T13:55:00+00:00",
+  "as_of": "2026-11-30",
+  "era": {
+    "id": "E22-ddr5-5600-post-20261129",
+    "label": "DDR5-5600 E22 memory-bandwidth era (post-2026-11-29)",
+    "preflight_rule": "All pre-2026-11-29 CPU bandwidth/decode/NUMA benchmarks are invalid for cross-era comparison.",
+    "source_doc": "handoffs/active/CURRENT-CAMPAIGN.md"
+  },
+  "tracks": {
+    "production": {
+      "id": "v10",
+      "label": "Frozen Production v10",
+      "short_label": "Frozen v10",
+      "commit": "ffc1bac82",
+      "tag": "production-consolidated-v10",
+      "binary_id": "10303",
+      "frozen_on": "2026-09-22",
+      "speech_tag": "production-speech-v1",
+      "speech_commits": {
+        "whisper_cpp": "b30737922",
+        "qwentts_cpp": "2c1b5182e"
+      },
+      "release_url": "https://github.com/pestopoppa/llama.cpp/releases/tag/production-consolidated-v10",
+      "internal_store": "/mnt/raid0/llm/kernels/production/{cpu,gpu}"
+    },
+    "champion": {
+      "id": "c25_c26",
+      "label": "Unified C25/C26 Champion Candidate",
+      "short_label": "C25/C26 Candidate",
+      "base_commit": "e2248eb21",
+      "tip_commit": "3e74a8ef1",
+      "wave_range": "C25 (#1-#25) + C26 (#26-#37a)",
+      "branch": "llama.cpp-experimental-c24-tier1-20261129",
+      "profile": "EPYC_KERNEL_PROFILE=c25_overnight_20261130",
+      "updated_on": "2026-11-30",
+      "internal_store": "/mnt/raid0/llm/kernels/builds/{cpu,gpu}-20261130-e2248eb21-c25/"
+    }
+  },
+  "hardware_envelope": {
+    "gpu": {
+      "name": "AMD Instinct MI210",
+      "arch": "gfx90a",
+      "memory": "64 GiB HBM2e",
+      "stack": "ROCm 6.2",
+      "bandwidth_label": "~1,600 GB/s HBM2e",
+      "bandwidth_gbs": 1600
+    },
+    "cpu": {
+      "name": "AMD EPYC 9655",
+      "topology": "96C/192T · NPS4 · 12×96 GB DDR5-5600 · DF interleave ON",
+      "bios": "4.0 (2026-03-23)",
+      "quarter_24t_gbs": "117.8–124.8 GB/s",
+      "half_48t_gbs": "248.8 GB/s",
+      "socket_96t_gbs": "485.9–539.3 GB/s",
+      "speedup_vs_pre_e22": "~3.2–3.5× vs pre-2026-11-29",
+      "numa_placement_rules": [
+        {
+          "threads": "24T (quarter)",
+          "flag": "--membind=<q>",
+          "note": "Pin 1 NUMA quarter for 4×24T multi-stream MoE"
+        },
+        {
+          "threads": "48T (half)",
+          "flag": "--interleave=0,1 (or 2,3)",
+          "note": "Half-socket interleave; leaves 48 cores completely free"
+        },
+        {
+          "threads": "96T (full socket)",
+          "flag": "--interleave=all + GGML_NOHUGEPAGE=1",
+          "note": "GGML_NOHUGEPAGE=1 keeps +4.0% over 2 MiB THP on multi-node MoE"
+        }
+      ],
+      "internal": {
+        "preflight_script": "scripts/session/preflight_membw.sh",
+        "preflight_artifact": "/mnt/raid0/llm/tmp/preflight-membw-20261129.json",
+        "quarters_detail": "q0=124.8, q1=123.2, q2=117.8, q3=123.9 GB/s (fail-closed >=105 GB/s 24T, >=420 GB/s 96T)",
+        "thermal_guard": "DIMMA~F 44-45C idle; 85C alarm"
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "gpu-qwen36-35b-a3b",
+      "surface": "gpu",
+      "category": "llm",
+      "status": "verified",
+      "model": "Qwen3.6-35B-A3B",
+      "family": "MIXTURE OF EXPERTS · 35B / 3B ACTIVE",
+      "quant": "Q8_0",
+      "spec": "Native MTP",
+      "workload": "np=1 decode",
+      "v10_display": "101–109 t/s",
+      "v10_numeric": 105.0,
+      "candidate_display": "187–190 t/s",
+      "candidate_peak": "191.9 t/s",
+      "candidate_numeric": 188.5,
+      "unit": "tok/s",
+      "gain_display": "~1.8× vs v10",
+      "prefill_display": "2,570–2,576 t/s",
+      "memory_display": "~57% VRAM (~36.5 GiB)",
+      "public_summary": "35B MoE (3B active) at Q8_0 with native MTP on a single MI210 — nearly 190 tok/s single-stream decode and >2,570 tok/s prefill.",
+      "notes": "llama-bench no-spec: tg64 99.8 t/s, pp2048 2,570 t/s.",
+      "depth_points": [
+        { "label": "Served np=1 (MTP)", "v10": "101–109 t/s", "candidate": "187–190 t/s (peak 191.9)" },
+        { "label": "llama-bench tg64 (no spec)", "v10": "—", "candidate": "99.8 t/s" },
+        { "label": "llama-bench pp2048", "v10": "—", "candidate": "2,570 t/s" }
+      ],
+      "legacy_catalog_id": "v10-mi210-qwen36-matrix",
+      "internal": {
+        "commits": ["ffc1bac82 (v10)", "e2248eb21 (C25)", "0a3fc22b3 (#27b)", "2d3e7210b (#30)"],
+        "flags": ["GGML_CUDA_MMQ_SCRATCH_REUSE=1", "GGML_CUDA_MOE_WEIGHTED_REDUCTION_MIN_TOKENS=16", "quantize_q8_1_vec4"],
+        "gates": "ROCm0 TBO: MUL_MAT_ID 846/846, MOE_WEIGHTED_REDUCTION 6/6, zero/subnormal 30/30 PASS; KLD 0.11 sigma null; bit-exact greedy SHA 88effe70",
+        "artifacts": [
+          "/mnt/raid0/llm/tmp/c26-campaign-20261130/s30v5_*.json",
+          "/mnt/raid0/llm/tmp/c26-campaign-20261130/mmqscr_*.json",
+          "progress/2026-11/2026-11-30-c25-overnight.md"
+        ],
+        "handoffs": ["INF-48", "INF-65"]
+      }
+    },
+    {
+      "id": "gpu-qwen38-27b-np1",
+      "surface": "gpu",
+      "category": "llm",
+      "status": "verified",
+      "model": "Qwen3.8-27B",
+      "family": "DENSE · 27B TEXT",
+      "quant": "Q8_0",
+      "spec": "DFlash2 Q8_0",
+      "workload": "np=1 (d4k / d16k / d32k)",
+      "v10_display": "65–68 t/s (np1)",
+      "v10_numeric": 66.5,
+      "candidate_display": "136–144 / 123–127 / 100–108 t/s",
+      "candidate_peak": "144 t/s",
+      "candidate_numeric": 140.0,
+      "unit": "tok/s",
+      "gain_display": "~2.1× vs v10",
+      "prefill_display": "845–885 t/s",
+      "memory_display": "~50–52% VRAM (~33 GiB)",
+      "public_summary": "Full Q8_0 dense 27B with DFlash2 speculative decoding on one MI210 — 136–144 tok/s at 4k context, holding >100 tok/s at 32k with bit-exact deterministic split-K.",
+      "notes": "75k unified KV: 53 → 126–138 t/s; #37a det-splitK adds 0 drift (-0.4% d4k / +0.5% d16k). Pure dense no-spec roofline: ~29.7 t/s (tg64 @ d32k).",
+      "depth_points": [
+        { "label": "np=1 @ d4k (standard prompt)", "v10": "65–68 t/s", "candidate": "136–144 t/s" },
+        { "label": "np=1 @ d16k", "v10": "—", "candidate": "123–127 t/s" },
+        { "label": "np=1 @ d32k", "v10": "—", "candidate": "100–108 t/s" },
+        { "label": "75k unified KV", "v10": "53 t/s", "candidate": "126–138 t/s" },
+        { "label": "Dense summary prompt (lower accept)", "v10": "—", "candidate": "67–70 t/s" },
+        { "label": "llama-bench tg64 @ d32k (no spec)", "v10": "—", "candidate": "~29.7 t/s" }
+      ],
+      "legacy_catalog_id": "v10-mi210-qwen38-dflash2",
+      "internal": {
+        "commits": ["ffc1bac82 (v10)", "473d55fa7 (#1)", "742a43516 (#2 RF7)", "e75eea124 (#3 TF2)", "2f894dce8 (#28)", "3e74a8ef1 (#37a)"],
+        "flags": ["GGML_HIP_VATTN_RF=7", "GGML_HIP_VATTN_RF7_PREC=0", "GGML_HIP_Q8_SKINNY_DET=1", "GGML_CUDA_AK_TF3_NORM_Q8MF=0"],
+        "gates": "ROCm0 MUL_MAT q8_0 513/513 PASS; 10/10 bit-exact greedy SHA (0 drift) under det-splitK; 0 VGPR spills across 6,421 kernels",
+        "artifacts": [
+          "/mnt/raid0/llm/tmp/c25-campaign-20261130/rf7_prec0_27b.json",
+          "/mnt/raid0/llm/tmp/c25-campaign-20261130/step3_tf2_27b.json",
+          "/mnt/raid0/llm/tmp/c26-campaign-20261130/c26_step37a_det_27b_smoke.json"
+        ],
+        "handoffs": ["INF-48", "INF-65"]
+      }
+    },
+    {
+      "id": "gpu-qwen38-27b-np4",
+      "surface": "gpu",
+      "category": "llm",
+      "status": "verified",
+      "model": "Qwen3.8-27B (4-way Concurrent)",
+      "family": "DENSE · 27B CONCURRENCY",
+      "quant": "Q8_0",
+      "spec": "DFlash2 Q8_0 · np=4",
+      "workload": "np=4 concurrent (d4k / d8k)",
+      "v10_display": "33.0 t/s agg",
+      "v10_numeric": 33.0,
+      "candidate_display": "118.4 / 83.8 t/s agg",
+      "candidate_peak": "118.4 t/s sum-of-slots",
+      "candidate_numeric": 118.4,
+      "unit": "tok/s agg",
+      "gain_display": "3.6× vs v10",
+      "prefill_display": "~850+ t/s",
+      "memory_display": "~55–58% VRAM",
+      "public_summary": "Four simultaneous 27B Q8_0 + DFlash2 streams on a single 64 GiB MI210: 118.4 tok/s aggregate (~30 tok/s per slot) at d4k and 83.8 tok/s (~21/slot) at 32.2k active KV.",
+      "notes": "#29 q8pc_mul_mat_m32 (+58%) + #37 RF7 multi-seq (+8.3% at 32.2k active KV); VRAM lowered 58% → 55–56%.",
+      "depth_points": [
+        { "label": "np=4 @ d4k (16k active KV)", "v10": "33.0 t/s agg", "candidate": "118.4 t/s (~30/slot)" },
+        { "label": "np=4 @ d8k (32.2k active KV)", "v10": "—", "candidate": "83.8 t/s (~21/slot)" }
+      ],
+      "legacy_catalog_id": "v10-qwen38-kv-unified-matrix",
+      "internal": {
+        "commits": ["6ecaf369f (#29 q8pc_mul_mat_m32)", "803e00b9b (#37 RF7 multi-seq)"],
+        "flags": ["GGML_HIP_Q8PC_M32=1", "GGML_HIP_VATTN_RF=7"],
+        "gates": "152 VGPR / 64 SGPR / 0 spills (19968 B LDS = 3 WG/CU); FLASH_ATTN_EXT TBO 3,446/3,446 PASS; r1 4/4 bit-exact SHAs",
+        "artifacts": [
+          "/mnt/raid0/llm/tmp/c26-campaign-20261130/c26_step29_np4_27b.json",
+          "/mnt/raid0/llm/tmp/c26-campaign-20261130/c26_step37_rf7_multiseq_smoke.json"
+        ],
+        "handoffs": ["INF-48", "INF-65"]
+      }
+    },
+    {
+      "id": "gpu-qwen3-vl-30b",
+      "surface": "gpu",
+      "category": "multimodal",
+      "status": "verified",
+      "model": "Qwen3-VL-30B-A3B",
+      "family": "VISION-LANGUAGE · 30B MOE",
+      "quant": "Q4_K_M",
+      "spec": "Vision MMMU (no spec)",
+      "workload": "Vision np=1 (MMMU)",
+      "v10_display": "112.2 t/s med (103–178)",
+      "v10_numeric": 112.2,
+      "candidate_display": "112.2 t/s (v10; pending C26 re-bench)",
+      "candidate_peak": "178 t/s",
+      "candidate_numeric": 112.2,
+      "unit": "tok/s",
+      "gain_display": "63.6% MMMU quality",
+      "prefill_display": "1,357 t/s",
+      "memory_display": "21.0 GiB VRAM",
+      "public_summary": "Quality-selected vision-language MoE (63.6% MMMU vs 52.4% Qwen2.5-VL-7B) running at 112.2 tok/s median in 21 GiB VRAM.",
+      "notes": "Same verified frozen v10 figure; not yet re-benched on C26.",
+      "depth_points": [
+        { "label": "Vision MMMU np=1 median (range)", "v10": "112.2 t/s (103–178)", "candidate": "Not yet re-benched on C26" },
+        { "label": "Text-only v10 qualification (np 1/2/4)", "v10": "116.0 / 173.5 / 192.9 t/s", "candidate": "—" }
+      ],
+      "legacy_catalog_id": "v10-mi210-qwen-vl30b",
+      "internal": {
+        "port": ":8086",
+        "commits": ["ffc1bac82 (v10)"],
+        "flags": ["speculation off"],
+        "gates": "63.6% MMMU vs 52.4% Qwen2.5-VL-7B",
+        "artifacts": ["orchestration/model_registry.yaml"],
+        "handoffs": ["INF-65"]
+      }
+    },
+    {
+      "id": "gpu-whisper-turbo",
+      "surface": "gpu",
+      "category": "speech",
+      "status": "verified",
+      "model": "Whisper large-v3-turbo",
+      "family": "SPEECH-TO-TEXT · HIP",
+      "quant": "F16",
+      "spec": "whisper.cpp HIP",
+      "workload": "STT utterance latency",
+      "v10_display": "124 ms med (218 ms max)",
+      "v10_numeric": 124.0,
+      "candidate_display": "124 ms med (frozen speech-v1)",
+      "candidate_peak": "110 ms encode",
+      "candidate_numeric": 124.0,
+      "unit": "ms median",
+      "gain_display": "19× faster than CPU",
+      "prefill_display": "110 ms encode",
+      "memory_display": "2.56 GiB VRAM",
+      "public_summary": "HIP-accelerated speech recognition on MI210 — 124 ms median transcription latency (110 ms encode) in 2.56 GiB VRAM, 19× faster than the 4.2 s CPU floor.",
+      "notes": "Frozen production-speech-v1 (whisper.cpp b30737922).",
+      "depth_points": [
+        { "label": "MI210 HIP STT median / max", "v10": "124 ms / 218 ms", "candidate": "Frozen production-speech-v1" },
+        { "label": "CPU baseline floor", "v10": "4.2 s", "candidate": "19× speedup on MI210" }
+      ],
+      "legacy_catalog_id": "v10-speech-cpu-stt",
+      "internal": {
+        "port": ":9000",
+        "commits": ["b30737922 (production-speech-v1)"],
+        "flags": ["whisper.cpp HIP"],
+        "gates": "Production speech frozen kernel integrity verified",
+        "artifacts": ["orchestration/model_registry.yaml"],
+        "handoffs": ["RTG-36"]
+      }
+    },
+    {
+      "id": "gpu-qwen3-tts",
+      "surface": "gpu",
+      "category": "speech",
+      "status": "verified",
+      "model": "Qwen3-TTS 0.6B",
+      "family": "STREAMING TTS · HIP",
+      "quant": "Q8_0",
+      "spec": "qwentts.cpp HIP",
+      "workload": "Streaming synthesis",
+      "v10_display": "5.9× RT (RTF 0.169)",
+      "v10_numeric": 5.9,
+      "candidate_display": "5.9× RT (frozen speech-v1)",
+      "candidate_peak": "37.8 ms TTFA",
+      "candidate_numeric": 5.9,
+      "unit": "× realtime",
+      "gain_display": "5.1× faster than CPU RTF",
+      "prefill_display": "37.8 ms TTFA",
+      "memory_display": "Low VRAM",
+      "public_summary": "Real-time streaming text-to-speech on MI210 — 37.8 ms time-to-first-audio and 5.9× realtime synthesis (RTF 0.169 vs CPU RTF 0.86 / 67.9 ms TTFA).",
+      "notes": "Frozen production-speech-v1 (qwentts.cpp 2c1b5182e).",
+      "depth_points": [
+        { "label": "MI210 HIP synthesis speed", "v10": "5.9× realtime (RTF 0.169)", "candidate": "Frozen production-speech-v1" },
+        { "label": "Time to first audio (TTFA)", "v10": "37.8 ms (vs 67.9 ms CPU)", "candidate": "—" }
+      ],
+      "legacy_catalog_id": "v10-speech-cpu-tts",
+      "internal": {
+        "port": ":9002",
+        "commits": ["2c1b5182e (production-speech-v1)"],
+        "flags": ["qwentts.cpp HIP"],
+        "gates": "Production speech frozen kernel integrity verified",
+        "artifacts": ["orchestration/model_registry.yaml"],
+        "handoffs": ["RTG-36"]
+      }
+    },
+    {
+      "id": "cpu-qwen36-35b-a3b",
+      "surface": "cpu",
+      "category": "llm",
+      "status": "verified",
+      "model": "Qwen3.6-35B-A3B",
+      "family": "MIXTURE OF EXPERTS · EPYC 9655",
+      "quant": "Q8_0",
+      "spec": "Native MTP + Q8_0 ZMM",
+      "workload": "4×24T / 2×48T / 1×96T / 1×48T",
+      "v10_display": "64.1 t/s (1×96T; 56.9 T=1.0)",
+      "v10_numeric": 64.1,
+      "candidate_display": "151.6 agg (4×24T) · 76.8 (1×96T)",
+      "candidate_peak": "154.5 t/s agg (4×24T)",
+      "candidate_numeric": 151.6,
+      "unit": "tok/s",
+      "gain_display": "2.36× agg · +24% pp",
+      "prefill_display": "828 t/s (96T) · 781–792 t/s (48T)",
+      "memory_display": "4-quarter NUMA pinned",
+      "public_summary": "Scales across all four EPYC 9655 NPS4 quarters for 151.6 tok/s aggregate CPU throughput (37.7 tok/s × 4), or 76.8 tok/s single-stream on 96T with AVX-512 ZMM Q8_0 kernels.",
+      "notes": "#31 GGML_IQK_Q8_0_ZMM=1 adds +24.0% prefill and +5.6% decode at 96T; 1×48T delivers 58.9 t/s (d1k) / 53.8 t/s (d8k) leaving 48 cores completely free.",
+      "depth_points": [
+        { "label": "4×24T quarters (--membind=0..3)", "v10": "—", "candidate": "151.6 t/s agg (37.7 × 4; peak 154.5)" },
+        { "label": "2×48T halves (--interleave=0,1 / 2,3)", "v10": "—", "candidate": "102.0 t/s agg (~51 × 2)" },
+        { "label": "1×96T full socket (--interleave=all)", "v10": "64.1 t/s (56.9 T=1.0)", "candidate": "76.8 t/s d1k · 828 t/s pp" },
+        { "label": "1×48T half socket", "v10": "—", "candidate": "58.9 d1k / 53.8 d8k · 781–792 t/s pp" }
+      ],
+      "legacy_catalog_id": "v10-cpu-production-matrix",
+      "internal": {
+        "port": ":8070",
+        "commits": ["ffc1bac82 (v10)", "5b1b1b733 (C23)", "65d328e83 (#31 Q8_0 ZMM)"],
+        "flags": ["GGML_IQK_Q8_0_ZMM=1", "GGML_NOHUGEPAGE=1", "numactl --membind=0..3 / --interleave=all"],
+        "gates": "532/532 MUL_MAT + 80/80 MUL_MAT_ID + 513/513 R16U/fused PASS; 4,000x lower NMSE; KLD 0.13 sigma null; greedy SHA ebd90fb8b7724580 match",
+        "artifacts": [
+          "/mnt/raid0/llm/tmp/c26-campaign-20261130/c26_step31_q8_0_zmm_96t_abba.json",
+          "/mnt/raid0/llm/tmp/c26-campaign-20261130/c26_step31_q8_0_zmm_48t_abba.json",
+          "progress/2026-11/2026-11-29.md"
+        ],
+        "handoffs": ["INF-45", "INF-70"]
+      }
+    },
+    {
+      "id": "cpu-qwen38-flash-next",
+      "surface": "cpu",
+      "category": "llm",
+      "status": "verified",
+      "model": "Qwen3.8-Flash-Next (125B MoE)",
+      "family": "125B MOE / 6B ACTIVE · EPYC 9655",
+      "quant": "UD-IQ4_XS",
+      "spec": "MTP (WIN_10) & DFlash2 + AK-DTREE-2",
+      "workload": "1×96T / 1×48T (d1k / d26k)",
+      "v10_display": "33.7 t/s (96T d1k)",
+      "v10_numeric": 33.7,
+      "candidate_display": "50.0 (96T) / 47.2 (48T) · 41.5–42.2 d26k",
+      "candidate_peak": "50.13 t/s",
+      "candidate_numeric": 50.0,
+      "unit": "tok/s",
+      "gain_display": "+48% d1k · +53% hard code",
+      "prefill_display": "271–361 t/s (96T) · 252–304 (48T)",
+      "memory_display": "DDR5-5600 resident",
+      "public_summary": "125B MoE running purely on CPU at up to 50.0 tok/s (47.2 tok/s on just half the socket), plus native DFlash2 + AK-DTREE-2 beating MTP by +12.5–53.1% on harder coding prompts.",
+      "notes": "High-acceptance prompt (0.86–0.94): 50.0 (96T) / 47.2 (48T) at d1k, 41.5–42.2 at d26k. Harder coding prompts with DFlash2 Q8_0 + #33b AK-DTREE-2: 40.4–42.3 t/s (d1k) / 21.7–23.7 t/s (d26k) / 18.6 t/s (d28.8k). Frozen v10 quality: 75.5% MMLU-Pro, 65.1% GPQA.",
+      "depth_points": [
+        { "label": "1×96T + MTP (WIN_10, high-accept)", "v10": "33.7 t/s d1k", "candidate": "50.0 d1k (peak 50.13) / 41.5 d26k" },
+        { "label": "1×48T + MTP (WIN_10, half socket)", "v10": "—", "candidate": "47.2 d1k / 41.5–42.2 d26k" },
+        { "label": "48T/96T + DFlash2 Q8_0 (AK-DTREE-2, hard code)", "v10": "—", "candidate": "40.4–42.3 d1k / 21.7–23.7 d26k (+12.5–53.1% vs MTP)" },
+        { "label": "Quality (frozen v10 UD-IQ4_XS)", "v10": "75.5% MMLU-Pro · 65.1% GPQA", "candidate": "Bit-exact greedy SHA verified" }
+      ],
+      "legacy_catalog_id": "v10-flash-next-mmlu-pro",
+      "internal": {
+        "port": ":8074",
+        "commits": ["ffc1bac82 (v10)", "e2248eb21 (C25 WIN_10)", "65d328e83 (#31)", "0062a5b5c (#33)", "1274cf9f3 (#33b AK-DTREE-2)", "17ddd0d54 (#34)"],
+        "flags": ["GGML_NOHUGEPAGE=1", "GGML_IQK_Q8_0_ZMM=1", "--draft-tree-mode batch", "LLAMA_DTREE_MIN_PROB=0.30", "LLAMA_DTREE_BATCH_PAD=0"],
+        "gates": "test-dtree-device-accept 930/930 PASS; 100% bit-exact AK-DTREE-2 SHAs (69891d866e291715 48T / 4d41a6555d199277 96T); KLD 0.52 sigma null",
+        "artifacts": [
+          "/mnt/raid0/llm/tmp/c26-campaign-20261130/q38fn_df2_smoke1_results.json",
+          "/mnt/raid0/llm/tmp/c26-campaign-20261130/q38fn_df2_tree_smoke_results.json",
+          "/mnt/raid0/llm/tmp/c26-campaign-20261130/c26_step34_splitkv_smoke.json"
+        ],
+        "handoffs": ["INF-50", "INF-70"]
+      }
+    },
+    {
+      "id": "cpu-deepseek-v41-flash",
+      "surface": "cpu",
+      "category": "llm",
+      "status": "verified",
+      "model": "DeepSeek-V4.1-Flash (460B MoE)",
+      "family": "460B FRONTIER MOE · EPYC 9655",
+      "quant": "MXFP4",
+      "spec": "C26 #35a–c AVX-512 MXFP4 (no spec)",
+      "workload": "1×48T (d1k / d8k / d24k)",
+      "v10_display": "6.50 / 5.67 t/s (unopt)",
+      "v10_numeric": 6.5,
+      "candidate_display": "7.98 / 7.74 / 7.53 t/s",
+      "candidate_peak": "7.98 t/s",
+      "candidate_numeric": 7.98,
+      "unit": "tok/s",
+      "gain_display": "+36.5% d8k · 14× load · -244 GiB",
+      "prefill_display": "95–145 t/s",
+      "memory_display": "468 GiB RAM (-244 GiB)",
+      "public_summary": "460B-parameter frontier MoE running locally on half an EPYC 9655 socket at 7.5–8.0 tok/s out to 24k context, loading in 11.4 seconds (14× faster) while saving 244 GiB RAM.",
+      "notes": "96T is barrier-bound (7.87/7.82/7.41 t/s) and pure-CPU DSpark multiplies active experts ~5.5× — moving to Hybrid MI210 + #36 llama-moe-cache next.",
+      "depth_points": [
+        { "label": "1×48T @ d1k", "v10": "6.50 t/s (pp 66.2)", "candidate": "7.98 t/s (+22.8%) · pp 145.1 (+119%)" },
+        { "label": "1×48T @ d8k", "v10": "5.67 t/s (pp 59.4)", "candidate": "7.74 t/s (+36.5%) · pp 95.0 (+59.9%)" },
+        { "label": "1×48T @ d24k (p=21,371)", "v10": "—", "candidate": "7.53 t/s" },
+        { "label": "Load time & RSS", "v10": "160.6 s · 711.8 GiB", "candidate": "11.4 s (14×) · 467.7 GiB (-244.1 GiB)" }
+      ],
+      "internal": {
+        "commits": ["781e88fff (#35a GGML_IQK_MXFP4)", "e92e4ec96 (#35b AVX-512 dsv4_hc)", "e7d6f8f9c (#35c LLAMA_DSV41_SPARSE)"],
+        "flags": ["GGML_IQK_MXFP4=1", "LLAMA_DSV41_SPARSE=1", "cores 24-71 (48T)"],
+        "gates": "118/118 CPU MUL_MAT/MUL_MAT_ID mxfp4 TBO PASS; 7/7 DSV4_HC_{PRE,POST} TBO PASS; exact greedy SHA 8d7ad3fe; Engram GATHER_ROWS = 0.009% decode (exonerated)",
+        "artifacts": [
+          "/mnt/raid0/llm/tmp/c26-campaign-20261130/c26_step35_ds41f_smoke_48t.json",
+          "/mnt/raid0/llm/tmp/c26-campaign-20261130/ds41f_engram_prof_decode.json",
+          "/mnt/raid0/llm/tmp/c26-campaign-20261130/ds41f_cpu_prof_decode.json"
+        ],
+        "handoffs": ["INF-77"]
+      }
+    },
+    {
+      "id": "cpu-qwen3-vl-30b",
+      "surface": "cpu",
+      "category": "multimodal",
+      "status": "verified",
+      "model": "Qwen3-VL-30B-A3B",
+      "family": "VISION-LANGUAGE · EPYC 9655",
+      "quant": "Q4_K_M",
+      "spec": "1×48T half socket",
+      "workload": "1×48T decode & prefill",
+      "v10_display": "63.3 t/s",
+      "v10_numeric": 63.3,
+      "candidate_display": "64.1 t/s (C23)",
+      "candidate_peak": "64.1 t/s",
+      "candidate_numeric": 64.1,
+      "unit": "tok/s",
+      "gain_display": "3× faster load (2.5 s)",
+      "prefill_display": "884 t/s",
+      "memory_display": "Half-socket CPU",
+      "public_summary": "30B vision-language MoE running at 64.1 tok/s and 884 tok/s prefill on half an EPYC 9655 socket, with model load time cut from 7.5 s to 2.5 s.",
+      "notes": "Load 2.5 s on C23 vs 7.5 s on frozen v10.",
+      "depth_points": [
+        { "label": "1×48T decode", "v10": "63.3 t/s", "candidate": "64.1 t/s (C23)" },
+        { "label": "1×48T prefill / load", "v10": "load 7.5 s", "candidate": "884 t/s pp · load 2.5 s" }
+      ],
+      "internal": {
+        "commits": ["ffc1bac82 (v10)", "5b1b1b733 (C23)"],
+        "flags": ["1x48T half socket"],
+        "gates": "Post-E22 verified",
+        "artifacts": ["progress/2026-11/2026-11-29.md"],
+        "handoffs": ["INF-45"]
+      }
+    },
+    {
+      "id": "cpu-lighton-ocr",
+      "surface": "cpu",
+      "category": "multimodal",
+      "status": "verified",
+      "model": "LightOnOCR-2-1B",
+      "family": "DOCUMENT OCR · EPYC 9655",
+      "quant": "F16",
+      "spec": "24T (-np 4, frozen v10)",
+      "workload": "Parallel PDF OCR lane",
+      "v10_display": "4 pages parallel (1.24×)",
+      "v10_numeric": 4.0,
+      "candidate_display": "Frozen v10 CPU store",
+      "candidate_peak": "1.24× w/ cache_prompt=off",
+      "candidate_numeric": 4.0,
+      "unit": "pages parallel",
+      "gain_display": "1.24× cache_prompt=off",
+      "prefill_display": "—",
+      "memory_display": "1 NUMA quarter (24T)",
+      "public_summary": "Dedicated 1-quarter CPU PDF OCR lane running 4 pages concurrently at F16 precision.",
+      "notes": "needs_ocr PDF lane; 1.24× throughput gain with cache_prompt=off.",
+      "depth_points": [
+        { "label": "24T quarter (-np 4)", "v10": "4 pages parallel (1.24× w/ cache_prompt=off)", "candidate": "Frozen v10 CPU store" }
+      ],
+      "internal": {
+        "port": ":9003",
+        "commits": ["ffc1bac82 (v10)"],
+        "flags": ["-np 4", "cache_prompt=off", "24T quarter"],
+        "gates": "Production v10 store",
+        "artifacts": ["orchestration/model_registry.yaml"],
+        "handoffs": ["RTG-36"]
+      }
+    },
+    {
+      "id": "cpu-ernie-image",
+      "surface": "cpu",
+      "category": "multimodal",
+      "status": "pre_e22",
+      "model": "ERNIE-Image-Turbo",
+      "family": "IMAGE GENERATION · EPYC 9655",
+      "quant": "Q8_0",
+      "spec": "sd-server · 1024² / 8 steps",
+      "workload": "96T CPU diffusion",
+      "v10_display": "~40.5 s/img (pre-E22)",
+      "v10_numeric": 40.5,
+      "candidate_display": "Not yet re-benched post-E22",
+      "candidate_peak": "0.0247 img/s (pre-E22)",
+      "candidate_numeric": 40.5,
+      "unit": "s/image",
+      "gain_display": "Pre-E22 baseline",
+      "prefill_display": "—",
+      "memory_display": "96T CPU",
+      "public_summary": "1024×1024 8-step local image generation on EPYC CPU (~40.5 s/image measured pre-E22; expected faster under DDR5-5600).",
+      "notes": "Explicitly labeled pre-E22 baseline; not yet re-benched after the 2026-11-29 DDR5-5600 bandwidth upgrade.",
+      "depth_points": [
+        { "label": "96T 1024² / 8 steps (pre-E22)", "v10": "~40.5 s/img (0.0247 img/s)", "candidate": "Pending post-E22 re-bench" }
+      ],
+      "internal": {
+        "port": ":8190",
+        "commits": ["sd-server (pre-E22)"],
+        "flags": ["96T", "1024x1024", "8 steps"],
+        "gates": "Pre-E22 era — must re-baseline under E22 before cross-era claim",
+        "artifacts": ["orchestration/model_registry.yaml"],
+        "handoffs": ["INF-45"]
+      }
+    },
+    {
+      "id": "hybrid-deepseek-v41-flash",
+      "surface": "hybrid",
+      "category": "llm",
+      "status": "in_flight",
+      "model": "DeepSeek-V4.1-Flash (460B Hybrid)",
+      "family": "HYBRID MI210 + EPYC 9655",
+      "quant": "MXFP4",
+      "spec": "MI210 FA/dense + DSpark + #36 llama-moe-cache",
+      "workload": "Hybrid decode @ d24k (In-Flight)",
+      "v10_display": "6.50 / 5.67 t/s (CPU)",
+      "v10_numeric": 6.5,
+      "candidate_display": "In-flight (targeting 20+ t/s @ d24k)",
+      "candidate_peak": "55.7% decode shifted to MI210",
+      "candidate_numeric": null,
+      "unit": "in-flight",
+      "gain_display": "Next major jump",
+      "prefill_display": "MI210 HBM2e offloaded",
+      "memory_display": "~35–45 GiB hot experts on MI210 + DDR5",
+      "public_summary": "Shifts 55.7% of 460B decode time (FLASH_ATTN_EXT 33.8% + dense MUL_MAT 22.0%) onto MI210's 1,600 GB/s HBM2e, followed by #36 llama-moe-cache caching ~35–45 GiB of hot MXFP4 experts on GPU.",
+      "notes": "Not yet finalized — displayed as in-flight engineering milestone, not a verified throughput measurement.",
+      "depth_points": [
+        { "label": "Phase 1 (active)", "v10": "7.53 t/s pure-CPU d24k", "candidate": "-ngl 99 -ncmoe 40 -ot engram=CPU + MI210 DSpark" },
+        { "label": "Phase 2 (#36 ported, awaiting build)", "v10": "—", "candidate": "llama-moe-cache + --moe-cache-cpu-share (~35–45 GiB hot experts → 20+ t/s target)" }
+      ],
+      "internal": {
+        "commits": ["#36 llama-moe-cache ported (awaiting build)"],
+        "flags": ["-ngl 99", "-ncmoe 40", "-ot engram=CPU", "--moe-cache-cpu-share"],
+        "gates": "In-flight in active campaign; do not promote to verified headline until paired ABBA + SHA pass",
+        "artifacts": ["progress/2026-11/2026-11-30.md"],
+        "handoffs": ["INF-77"]
+      }
+    },
+    {
+      "id": "hybrid-qwen38-flash-next",
+      "surface": "hybrid",
+      "category": "llm",
+      "status": "in_flight",
+      "model": "Qwen3.8-Flash-Next (125B Hybrid)",
+      "family": "HYBRID MI210 + EPYC 9655",
+      "quant": "UD-IQ4_XS",
+      "spec": "-ncmoe 6 / 20 GiB llama-moe-cache + DFlash2",
+      "workload": "Hybrid decode (Queued)",
+      "v10_display": "33.7 t/s (CPU v10)",
+      "v10_numeric": 33.7,
+      "candidate_display": "Queued behind #36 (above 42–50 t/s CPU ceiling)",
+      "candidate_peak": "20 GiB co-resident expert cache",
+      "candidate_numeric": null,
+      "unit": "in-flight",
+      "gain_display": "Queued next",
+      "prefill_display": "MI210 accelerated",
+      "memory_display": "20 GiB co-resident VRAM + DDR5",
+      "public_summary": "Queued immediately behind #36: exclusive hybrid (-ncmoe 6) and 20 GiB co-resident llama-moe-cache paired with DFlash2 / AK-DTREE-2 to break past the 42–50 tok/s pure-CPU ceiling.",
+      "notes": "Queued milestone — not yet measured.",
+      "depth_points": [
+        { "label": "Pure-CPU C26 baseline", "v10": "33.7 t/s", "candidate": "42–50 t/s (MTP) / 40.4–42.3 t/s (DFlash2 hard code)" },
+        { "label": "Hybrid target configs", "v10": "—", "candidate": "-ncmoe 6 exclusive hybrid & 20 GiB co-resident llama-moe-cache + AK-DTREE-2" }
+      ],
+      "internal": {
+        "commits": ["Queued behind #36 llama-moe-cache"],
+        "flags": ["-ncmoe 6", "llama-moe-cache 20 GiB", "DFlash2 + AK-DTREE-2"],
+        "gates": "Queued — not yet measured",
+        "artifacts": ["progress/2026-11/2026-11-30.md"],
+        "handoffs": ["INF-50", "INF-70"]
+      }
+    }
+  ],
+  "levers": [
+    {
+      "step": "C25 #1",
+      "commit": "473d55fa7",
+      "surface": "gpu",
+      "title": "PR #32215 HIP DPP warp_reduce_sum + gfx90a s_nop 2 hazard fix",
+      "impact": "+2.11% A3B MTP · +2.23% 27B d16k · +1.80% 27B tg64@d32k",
+      "gate": "2,977/2,977 ROCm0 TBO PASS; bit-exact greedy SHA",
+      "verdict": "KEEP",
+      "handoff": "INF-48"
+    },
+    {
+      "step": "C25 #2",
+      "commit": "742a43516",
+      "surface": "gpu",
+      "title": "RF7 wave-independent verify FlashAttention (PREC=0, Clang 18 mraw.y fix)",
+      "impact": "1.45–2.37× op FA (897 GB/s @128k) · +4.15% 27B d32k",
+      "gate": "110/110 TBO PASS; 202 VGPR / 0 spills; bit-exact SHA",
+      "verdict": "KEEP",
+      "handoff": "INF-48"
+    },
+    {
+      "step": "C25 #3",
+      "commit": "e75eea124",
+      "surface": "gpu",
+      "title": "AK-RF-27B-TAIL-FUSE-2 (G2 V5I+I8PC, G3, G5, G6)",
+      "impact": "+3.55% 27B d4k · +3.74% 27B d16k (peak 139.35 t/s)",
+      "gate": "103/103 TBO PASS; live stderr witnesses; bit-exact SHA",
+      "verdict": "KEEP",
+      "handoff": "INF-48"
+    },
+    {
+      "step": "C25 #12–#25",
+      "commit": "e2248eb21",
+      "surface": "cpu",
+      "title": "Unified C25 CPU WIN_10 + BPE 1.64× + HC Fuse + GGML_NOHUGEPAGE=1",
+      "impact": "+29.4% Q38FN 48T d26k · 50.13 t/s 96T peak · 1.64× BPE tokenization",
+      "gate": "KLD 0.52 sigma null; 0/20 token-ID diffs; permanent store persisted",
+      "verdict": "KEEP",
+      "handoff": "INF-70"
+    },
+    {
+      "step": "C26 #29",
+      "commit": "6ecaf369f",
+      "surface": "gpu",
+      "title": "q8pc_mul_mat_m32 (M=17..32) + gallocr add_alloc_dep aliasing fix",
+      "impact": "+155–183% op pp17–32 (2.83×) · +58.3% 27B np=4 served agg (VRAM 58→55%)",
+      "gate": "152 VGPR / 0 spills / 3 WG/CU; G2 SwiGLU nmse 1.44e-5",
+      "verdict": "KEEP",
+      "handoff": "INF-48"
+    },
+    {
+      "step": "C26 #27b + #30",
+      "commit": "2d3e7210b",
+      "surface": "gpu",
+      "title": "MMQ scratch reuse + moe-weighted-reduction + quantize_q8_1_vec4 pure-DPP",
+      "impact": "+3.02% A3B pp2048 (2,570 t/s) · +1.14% A3B tg64 (99.8 t/s)",
+      "gate": "846/846 MUL_MAT_ID + 6/6 MOE_WEIGHTED_REDUCTION PASS; 0 spills",
+      "verdict": "KEEP",
+      "handoff": "INF-48"
+    },
+    {
+      "step": "C26 #31",
+      "commit": "65d328e83",
+      "surface": "cpu",
+      "title": "GGML_IQK_Q8_0_ZMM=1 AVX-512 SIMD Q8_0 prefill & decode",
+      "impact": "+24.0% A3B 96T pp (828 t/s) · +5.6% decode (76.8 t/s) · +18.9% Q38FN pp",
+      "gate": "532/532 MUL_MAT + 80/80 MUL_MAT_ID; 4,000× lower NMSE; KLD 0.13 sigma null",
+      "verdict": "KEEP",
+      "handoff": "INF-70"
+    },
+    {
+      "step": "C26 #33–#33b",
+      "commit": "1274cf9f3",
+      "surface": "cpu",
+      "title": "Q38FN DFlash2 port + native AK-DTREE-2 (--draft-tree-mode batch)",
+      "impact": "+12.5–53.1% vs MTP on harder code prompts (40.4–42.3 d1k / 21.7–23.7 d26k)",
+      "gate": "930/930 test-dtree-device-accept PASS; 100% bit-exact greedy SHAs",
+      "verdict": "KEEP",
+      "handoff": "INF-50"
+    },
+    {
+      "step": "C26 #35a–c",
+      "commit": "e7d6f8f9c",
+      "surface": "cpu",
+      "title": "DeepSeek-V4.1-Flash 3-lever CPU (IQK_MXFP4 + AVX-512 HC + sparse rows)",
+      "impact": "14× load (160.6→11.4 s) · -244 GiB RAM · +36.5% d8k decode · +119% d1k pp",
+      "gate": "118/118 mxfp4 TBO + 7/7 HC TBO PASS; Engram 0.009% decode exonerated",
+      "verdict": "KEEP",
+      "handoff": "INF-77"
+    },
+    {
+      "step": "C26 #37",
+      "commit": "803e00b9b",
+      "surface": "gpu",
+      "title": "RF7 multi-sequence FlashAttention (lift n_vseq == 1)",
+      "impact": "+8.30% 27B np=4 @ d8k (77.35 → 83.77 t/s at 32.2k active KV)",
+      "gate": "3,446/3,446 ROCm0 FLASH_ATTN_EXT TBO PASS; 0 resource violations",
+      "verdict": "KEEP",
+      "handoff": "INF-48"
+    },
+    {
+      "step": "C26 #37a",
+      "commit": "3e74a8ef1",
+      "surface": "gpu",
+      "title": "Default-ON deterministic split-K (GGML_HIP_Q8_SKINNY_DET=1)",
+      "impact": "0 SHA drift (10/10 bit-exact) at -0.4% d4k / +0.5% d16k (faster at d16k)",
+      "gate": "513/513 q8_0 MUL_MAT TBO PASS; scoped -ffp-contract=on; 0 spills / 6,421 kernels",
+      "verdict": "KEEP",
+      "handoff": "INF-48"
+    }
+  ],
+  "prompt_sensitivity_note": "Speculative decode rates vary with prompt acceptance — e.g. Qwen3.8-27B + DFlash2 runs 123–144 t/s on standard code/prose prompts vs 67–70 t/s on denser summary prompts, and Qwen3.8-Flash-Next runs 41.5–50.0 t/s on ~90%-acceptance prompts vs 21.7–42.3 t/s on harder coding prompts. All frozen v10 vs C25/C26 comparisons are paired on identical prompts.",
+  "source_records": [
+    "handoffs/active/CURRENT-CAMPAIGN.md",
+    "progress/2026-11/2026-11-29.md",
+    "progress/2026-11/2026-11-30-c25-overnight.md",
+    "progress/2026-11/2026-11-30.md",
+    "repos/epyc-inference-research/orchestration/model_registry.yaml"
+  ]
+}

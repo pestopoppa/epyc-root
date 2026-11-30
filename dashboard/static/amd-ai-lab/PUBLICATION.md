@@ -4,18 +4,15 @@ This directory is the explicit publication snapshot served by the EPYC dashboard
 hub at `/amd-ai-lab/`.
 
 - Source repository: `epyc-web`
-- Source commit: `4602416` (`Add frozen-v10 Qwen3.8-Flash-Next CPU results`)
-- Snapshot purpose: reviewable static landing page and benchmark recipe draft
-- Data status: seven model/hardware workspaces; exploratory KV samples, accepted
-  qualification curves, live serving waves and CPU speech sweeps carry their
-  own sampling, metric definitions and limitations. Retired models do not appear
-  as current model cards. Publication updated 2026-09-25.
-- Every card opens on a performance matrix; unmeasured dimensions are explicit.
-  Headlines lead with the best located eligible measurements, including drafting
-  and MTP, with configuration and metric differences retained in the workspace.
-- Each card and opened workspace labels weight quantization separately from its
-  acceleration/workload recipe; all seven labels were checked against source runs.
-- Qwen3.8-Flash-Next now has a CPU card with frozen-v10 quality results on the
-  served UD-IQ4_XS weights. Its CPU np × context throughput matrix was skipped;
-  the post-BIOS predecessor-build speed figure is linked with its different
-  binary/weight identity, not presented as a frozen-v10 speed claim.
+- Source commit: `12c6202` (`AMD AI Lab E22 showcase: dual-track frozen v10 + C25/C26 candidate scoreboard`)
+- Scoreboard export source: `data/serving_scoreboard.json` (`as_of: 2026-11-30`)
+- Snapshot purpose: outward-facing project status & hardware achievement page
+  showcasing verified serving speeds for both frozen production `v10` (`ffc1bac82`)
+  and the unified `C25/C26` champion candidate (`e2248eb21..3e74a8ef1`) in the
+  post-2026-11-29 DDR5-5600 `E22` memory-bandwidth era.
+- Internal minutiae (exact artifact paths, TBO/KLD/SHA verification gates, kernel
+  env flags, and handoff links) are intentionally stripped from this public export
+  and served on the internal `/benchmarks` dashboard via `/api/serving_scoreboard`.
+- In-flight hybrid milestones (DeepSeek-V4.1-Flash & Qwen3.8-Flash-Next hybrid)
+  and pre-E22 baselines (ERNIE-Image-Turbo) carry explicit status badges and are
+  never presented as verified E22 measurements.

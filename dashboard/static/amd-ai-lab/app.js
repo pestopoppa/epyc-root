@@ -1,1010 +1,652 @@
 const grid = document.querySelector("[data-catalog-grid]");
+const envelopeGrid = document.querySelector("[data-envelope-grid]");
+const leversBody = document.querySelector("[data-levers-body]");
+const trackPillsHost = document.querySelector("[data-track-pills]");
+const asOfEl = document.querySelector("[data-as-of]");
+const promptNoteEl = document.querySelector("[data-prompt-note]");
 const dialog = document.querySelector("dialog");
 const detail = document.querySelector("[data-detail]");
-const escape = (value) =>
-  String(value).replace(
+
+const esc = (value) =>
+  String(value == null ? "" : value).replace(
     /[&<>"']/g,
     (c) =>
       ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
         c
       ],
   );
-let liveWaves = [];
-let records = [],
-  models = [],
-  selected,
-  filter = "all",
-  query = "",
-  tab = "matrix",
-  mode = "unified",
-  metric = "perreq";
-const release =
-  "https://github.com/pestopoppa/llama.cpp/releases/tag/production-consolidated-v10";
-const sourceURL = (path) =>
-  "https://github.com/pestopoppa/epyc-inference-research/blob/main/" + path;
-const record = (id) => records.find((r) => r.id === id);
+
+let catalog = null;
+let rows = [];
+let records = [];
+let levers = [];
+let selected = null;
+let filter = "all";
+let trackView = "both";
+let query = "";
+let tab = "overview";
+let mode = "unified";
+let metric = "perreq";
+
+const recordById = (id) => records.find((r) => r.id === id);
+
 const facts = (pairs) =>
   '<div class="facts">' +
   pairs
     .map(
       ([k, v]) =>
-        "<div><span>" + escape(k) + "</span><b>" + escape(v) + "</b></div>",
+        "<div><span>" + esc(k) + "</span><b>" + esc(v) + "</b></div>",
     )
     .join("") +
   "</div>";
-function buildModels() {
-  models = [
+
+function renderEnvelope() {
+  if (!envelopeGrid || !catalog || !catalog.hardware_envelope) return;
+  const hw = catalog.hardware_envelope;
+  const gpu = hw.gpu || {};
+  const cpu = hw.cpu || {};
+  const tracks = catalog.tracks || {};
+  const prod = tracks.production || {};
+  const champ = tracks.champion || {};
+
+  if (asOfEl && catalog.as_of) {
+    asOfEl.textContent =
+      (catalog.era && catalog.era.label ? catalog.era.label : "E22 era") +
+      " · verified " +
+      catalog.as_of;
+  }
+  if (trackPillsHost) {
+    trackPillsHost.innerHTML =
+      '<span class="track-pill prod">Production: ' +
+      esc(prod.short_label || "Frozen v10") +
+      " (" +
+      esc(prod.commit || "ffc1bac82") +
+      ")</span>" +
+      '<span class="track-pill cand">Candidate: ' +
+      esc(champ.short_label || "C25/C26") +
+      " (" +
+      esc(champ.tip_commit || "3e74a8ef1") +
+      ")</span>";
+  }
+  if (promptNoteEl && catalog.prompt_sensitivity_note) {
+    promptNoteEl.textContent = catalog.prompt_sensitivity_note;
+  }
+
+  const numaHtml = (cpu.numa_placement_rules || [])
+    .map(
+      (r) =>
+        '<div class="env-pill"><span>' +
+        esc(r.threads) +
+        "</span><code>" +
+        esc(r.flag) +
+        '</code><div class="env-meta" style="margin-top:4px">' +
+        esc(r.note) +
+        "</div></div>",
+    )
+    .join("");
+
+  envelopeGrid.innerHTML =
+    '<article class="env-card">' +
+      '<div class="env-head"><span class="eyebrow">GPU COMPUTE SURFACE</span><span class="chip">' +
+      esc(gpu.arch || "gfx90a") +
+      "</span></div>" +
+      '<div class="env-big">' +
+      esc(gpu.bandwidth_label || "~1,600 GB/s HBM2e") +
+      "</div>" +
+      '<div class="env-meta">' +
+      esc(gpu.name || "AMD Instinct MI210") +
+      " · " +
+      esc(gpu.memory || "64 GiB HBM2e") +
+      " · " +
+      esc(gpu.stack || "ROCm 6.2") +
+      "</div>" +
+    "</article>" +
+    '<article class="env-card">' +
+      '<div class="env-head"><span class="eyebrow">CPU COMPUTE SURFACE (POST-2026-11-29 E22)</span><span class="chip chip-cpu">' +
+      esc(cpu.speedup_vs_pre_e22 || "3.2–3.5×") +
+      "</span></div>" +
+      '<div class="env-big">' +
+      esc(cpu.socket_96t_gbs || "485.9–539.3 GB/s") +
+      " <small>96T full socket</small></div>" +
+      '<div class="env-meta">' +
+      esc(cpu.topology || "") +
+      "</div>" +
+      '<div class="env-subgrid">' +
+        '<div class="env-pill"><span>24T Quarter</span><strong>' +
+        esc(cpu.quarter_24t_gbs || "") +
+        "</strong></div>" +
+        '<div class="env-pill"><span>48T Half</span><strong>' +
+        esc(cpu.half_48t_gbs || "") +
+        "</strong></div>" +
+        '<div class="env-pill"><span>96T Socket</span><strong>' +
+        esc(cpu.socket_96t_gbs || "") +
+        "</strong></div>" +
+      "</div>" +
+    "</article>" +
+    (numaHtml
+      ? '<article class="env-card full">' +
+          '<div class="env-head"><span class="eyebrow">OPTIMAL E22 NUMA PLACEMENT RULES</span><span class="muted">Verified on NPS4 DDR5-5600</span></div>' +
+          '<div class="env-subgrid">' +
+          numaHtml +
+          "</div></article>"
+      : "");
+}
+
+function primaryHeadline(row) {
+  if (trackView === "production") {
+    return {
+      value: row.v10_display || "—",
+      label: "Frozen Production v10 · " + (row.workload || ""),
+    };
+  }
+  if (row.status === "in_flight") {
+    return {
+      value: row.gain_display || "In-flight",
+      label: row.candidate_display || "In-flight hybrid milestone",
+    };
+  }
+  if (row.status === "pre_e22") {
+    return {
+      value: row.v10_display || "—",
+      label: "Pre-E22 baseline · pending post-E22 re-bench",
+    };
+  }
+  return {
+    value: row.candidate_display || row.v10_display || "—",
+    label:
+      "C25/C26 Candidate · " +
+      (row.workload || "") +
+      (row.candidate_peak ? " · peak " + row.candidate_peak : ""),
+  };
+}
+
+function surfaceChip(row) {
+  if (row.surface === "gpu") return '<span class="chip">MI210 GPU</span>';
+  if (row.surface === "cpu") {
+    return row.status === "pre_e22"
+      ? '<span class="chip chip-pre">EPYC CPU · PRE-E22</span>'
+      : '<span class="chip chip-cpu">EPYC 9655 CPU</span>';
+  }
+  return '<span class="chip chip-hybrid">HYBRID · IN-FLIGHT</span>';
+}
+
+function renderCard(row) {
+  const head = primaryHeadline(row);
+  const gainCls =
+    row.status === "in_flight"
+      ? "gain-pill amber"
+      : row.status === "pre_e22"
+        ? "gain-pill muted"
+        : "gain-pill";
+  const compareHtml =
+    trackView === "both"
+      ? '<div class="track-compare">' +
+          '<div class="track-col prod"><span>Frozen v10</span><strong>' +
+          esc(row.v10_display || "—") +
+          "</strong></div>" +
+          '<div class="track-col cand"><span>C25/C26 Candidate</span><strong>' +
+          esc(row.candidate_display || "—") +
+          "</strong></div>" +
+        "</div>"
+      : "";
+
+  return (
+    '<article class="card' +
+    (row.status === "in_flight" ? " is-inflight" : "") +
+    '">' +
+      '<div class="card-top"><span class="family">' +
+      esc(row.family) +
+      "</span>" +
+      surfaceChip(row) +
+      "</div>" +
+      "<h3>" +
+      esc(row.model) +
+      "</h3>" +
+      '<div class="card-recipe"><span>WEIGHT QUANTIZATION</span><strong>' +
+      esc(row.quant) +
+      "</strong><small>" +
+      esc(row.spec) +
+      "</small></div>" +
+      '<div class="metric"><strong>' +
+      esc(head.value) +
+      "</strong></div>" +
+      '<div class="metric-note" style="margin-bottom:8px">' +
+      esc(head.label) +
+      "</div>" +
+      (row.gain_display
+        ? '<div><span class="' +
+          gainCls +
+          '">' +
+          esc(row.gain_display) +
+          "</span></div>"
+        : "") +
+      compareHtml +
+      '<div class="card-specs">' +
+        (row.prefill_display && row.prefill_display !== "—"
+          ? "<span>Prefill <b>" + esc(row.prefill_display) + "</b></span>"
+          : "") +
+        (row.memory_display
+          ? "<span>Footprint <b>" + esc(row.memory_display) + "</b></span>"
+          : "") +
+      "</div>" +
+      '<div class="card-foot"><span>' +
+      esc(
+        row.status === "in_flight"
+          ? "Next milestone"
+          : row.status === "pre_e22"
+            ? "Pre-E22 baseline"
+            : "Verified E22",
+      ) +
+      '</span><button data-model="' +
+      esc(row.id) +
+      '">Explore workspace →</button></div>' +
+    "</article>"
+  );
+}
+
+function renderCatalog() {
+  const q = query.trim().toLowerCase();
+  const visible = rows.filter((r) => {
+    if (filter !== "all" && r.surface !== filter) return false;
+    if (!q) return true;
+    const hay = [
+      r.model,
+      r.family,
+      r.quant,
+      r.spec,
+      r.workload,
+      r.public_summary,
+      r.notes,
+      r.surface,
+    ]
+      .join(" ")
+      .toLowerCase();
+    return hay.includes(q);
+  });
+
+  if (!visible.length) {
+    grid.innerHTML =
+      '<div class="empty">No models match this filter. Clear the search or choose another surface.</div>';
+    return;
+  }
+
+  const groups = [
     {
-      id: "qwen38",
-      name: "Qwen3.8-27B",
-      type: "gpu",
-      family: "DENSE · TEXT",
-      quant: "Q8_0",
-      recipe: "DFlash2 drafter",
-      value: "80.87",
-      unit: "tok/s",
-      caption: "Best measured recipe · 1 request · median of 3 launches",
-      badge: "184.48 summed tok/s · 8 requests",
-      matrix: record("v10-qwen38-kv-unified-matrix"),
-      curve: record("v10-mi210-qwen38-dflash2"),
-      depth: 8,
-      description:
-        "80.87 tok/s with a DFlash2 drafter on one MI210. Explore the best measured qualification recipe, its concurrency curve, and alternative native-MTP configurations.",
+      key: "gpu",
+      title: "AMD Instinct MI210 (64 GiB HBM2e · ROCm 6.2)",
+      subtitle: "~1,600 GB/s HBM2e · LLMs, vision & speech",
+      cls: "catalog-group",
     },
     {
-      id: "qwen36",
-      name: "Qwen3.6-35B-A3B",
-      type: "gpu",
-      family: "MIXTURE OF EXPERTS · TEXT",
-      quant: "Q8_0",
-      recipe: "Native MTP",
-      value: "104.8",
-      unit: "tok/s",
-      caption: "Best observed cell · split KV · 8k generation · n=1",
-      badge: "229.6 aggregate tok/s · np8 / 2k",
-      matrix: record("v10-mi210-qwen36-matrix"),
-      depth: 4,
-      description:
-        "35B total parameters, 3B active. Explore the MI210 study up to eight simultaneous requests; this model also has an EPYC CPU result.",
+      key: "cpu",
+      title: "AMD EPYC 9655 CPU (96C/192T · DDR5-5600 E22)",
+      subtitle: "485.9–539.3 GB/s socket · 125B–460B MoE, OCR & vision",
+      cls: "catalog-group",
     },
     {
-      id: "qwen-vl",
-      name: "Qwen3-VL-30B-A3B",
-      type: "gpu",
-      family: "VISION-LANGUAGE MODEL",
-      quant: "Q4_K_M",
-      recipe: "Text-only speed test",
-      value: "116.04",
-      unit: "tok/s",
-      caption: "Single request · speculative decoding off",
-      badge: "192.92 summed tok/s · 4 requests",
-      curve: record("v10-mi210-qwen-vl30b"),
-      description:
-        "A vision-capable 30B MoE on one MI210. This qualification curve measures text-only requests, with no image projector or image workload.",
-    },
-    {
-      id: "qwen36-cpu",
-      name: "Qwen3.6-35B-A3B",
-      type: "cpu",
-      family: "MIXTURE OF EXPERTS · TEXT",
-      quant: "Q8_0",
-      recipe: "Native MTP depth 4",
-      value: "64.38",
-      unit: "tok/s",
-      caption: "Frozen v10 CPU qualification · 5 repetitions",
-      badge: "Also explored on MI210",
-      description:
-        "The CPU qualification result for the 35B model. Compare the separately configured GPU study in its MI210 card; these are not matched CPU/GPU trials.",
-      cpu: true,
-    },
-    {
-      id: "flash-next",
-      name: "Qwen3.8-Flash-Next",
-      type: "cpu",
-      family: "125B MOE · TEXT",
-      quant: "UD-IQ4_XS",
-      recipe: "Shared Q8_0 MTP head",
-      value: "75.5",
-      unit: "% MMLU-Pro",
-      caption: "Frozen v10 · 200 questions · no truncated answers",
-      badge: "65.13% GPQA · 195 questions",
-      description:
-        "The production CPU critic uses a 125B-parameter MoE with 6B active parameters. Two quality suites were completed on the frozen v10 kernel and the served UD-IQ4_XS weights. A matching np × context decode sweep has not been run.",
-      flashNext: true,
-    },
-    {
-      id: "stt",
-      name: "Whisper large-v3-turbo",
-      type: "cpu",
-      family: "SPEECH RECOGNITION",
-      quant: "F16",
-      recipe: "Frozen speech-v1",
-      value: "10.52",
-      unit: "seconds",
-      caption: "86.5 seconds of audio · 32 threads · n=2",
-      badge: "Explore the thread sweep",
-      description:
-        "Transcribe locally on EPYC. Compare thread counts and CPU affinity using both short and long audio clips.",
-      speech: true,
-    },
-    {
-      id: "tts",
-      name: "Qwen3-TTS 0.6B",
-      type: "cpu",
-      family: "STREAMING SPEECH SYNTHESIS",
-      quant: "Q8_0 talker + Q8_0 codec",
-      recipe: "Frozen speech-v1",
-      value: "75",
-      unit: "ms first packet",
-      caption: "24 threads · short PCM · median of 3 · range 74–76 ms",
-      badge: "Latency + real-time factor",
-      description:
-        "Streaming speech generation on CPU. Inspect first-packet latency, total generation time and audio duration across tested thread counts.",
-      speech: true,
+      key: "hybrid",
+      title: "Hybrid MI210 + EPYC 9655 (In-Flight — Next Major Jump)",
+      subtitle: "Active engineering milestones — not yet finalized benchmarks",
+      cls: "catalog-group epyc",
     },
   ];
-}
-function renderCatalog() {
-  const visible = models.filter(
-    (m) =>
-      (filter === "all" || m.type === filter) &&
-      (m.name + " " + m.family + " " + m.quant + " " + m.recipe)
-        .toLowerCase()
-        .includes(query),
-  );
-  const card = (m) =>
-    '<article class="card"><div class="card-top"><span class="family">' +
-    escape(m.family) +
-    '</span><span class="chip">' +
-    (m.type === "gpu" ? "MI210" : "EPYC") +
-    "</span></div><h3>" +
-    escape(m.name) +
-    '</h3><div class="card-recipe"><span>WEIGHT QUANTIZATION</span><strong>' +
-    escape(m.quant) +
-    "</strong><small>" +
-    escape(m.recipe) +
-    '</small></div><div class="metric"><strong>' +
-    escape(m.value) +
-    "</strong><span>" +
-    escape(m.unit) +
-    '</span></div><div class="metric-note">' +
-    escape(m.caption) +
-    '</div><div class="card-foot"><span>' +
-    escape(m.badge) +
-    '</span><button data-model="' +
-    m.id +
-    '" aria-label="Explore ' +
-    escape(m.name) +
-    " on " +
-    (m.type === "gpu" ? "MI210" : "EPYC") +
-    '">Explore ↗</button></div></article>';
-  grid.innerHTML = visible.length
-    ? [
-        ["gpu", "AMD Instinct MI210", "MI210"],
-        ["cpu", "AMD EPYC 9655", "EPYC"],
-      ]
-        .map(([type, title, className]) => {
-          const group = visible.filter((m) => m.type === type);
-          return group.length
-            ? '<section class="catalog-section"><div class="catalog-group-heading"><h3>' +
-                title +
-                "</h3><span>" +
-                group.length +
-                " model" +
-                (group.length === 1 ? "" : "s") +
-                '</span></div><div class="catalog-group ' +
-                className.toLowerCase() +
-                '">' +
-                group.map(card).join("") +
-                "</div></section>"
-            : "";
-        })
-        .join("")
-    : '<p class="empty">No models match. Try a different name or hardware filter.</p>';
-}
-const table = (headers, rows) =>
-  '<div class="table-scroll"><table class="data-table"><thead><tr>' +
-  headers.map((h) => '<th scope="col">' + escape(h) + "</th>").join("") +
-  "</tr></thead><tbody>" +
-  rows
-    .map(
-      (row) =>
-        "<tr>" +
-        row.map((c) => "<td>" + escape(c) + "</td>").join("") +
-        "</tr>",
-    )
-    .join("") +
-  "</tbody></table></div>";
-function segments(key, options, value) {
-  return (
-    '<div class="segments" aria-label="' +
-    escape(key) +
-    '">' +
-    options
-      .map(
-        ([id, label]) =>
-          '<button data-control="' +
-          key +
-          '" data-value="' +
-          id +
-          '" class="' +
-          (value === id ? "active" : "") +
-          '" aria-pressed="' +
-          (value === id) +
+
+  grid.innerHTML = groups
+    .map((g) => {
+      const list = visible.filter((r) => r.surface === g.key);
+      if (!list.length) return "";
+      return (
+        '<div class="catalog-section">' +
+          '<div class="catalog-group-heading"><h3>' +
+          esc(g.title) +
+          "</h3><span>" +
+          esc(g.subtitle) +
+          "</span></div>" +
+          '<div class="' +
+          g.cls +
           '">' +
-          label +
-          "</button>",
-      )
-      .join("") +
-    "</div>"
-  );
+          list.map(renderCard).join("") +
+          "</div></div>"
+      );
+    })
+    .join("");
 }
-function performanceGrid(
-  columns,
-  rows,
-  caption,
-  corner = "Concurrent requests (np)",
-) {
-  const values = rows
-    .flatMap((row) => row.cells)
-    .filter((cell) => cell && Number.isFinite(cell.value))
-    .map((cell) => cell.value);
-  const low = Math.min(...values),
-    high = Math.max(...values);
-  return (
-    '<table class="heatmap performance-grid"><caption class="muted">' +
-    escape(caption) +
-    '</caption><thead><tr><th scope="col">' +
-    escape(corner) +
-    "</th>" +
-    columns
-      .map((column) => '<th scope="col">' + escape(column) + "</th>")
-      .join("") +
-    "</tr></thead><tbody>" +
-    rows
-      .map(
-        (row) =>
-          '<tr><th scope="row">' +
-          escape(row.label) +
-          "</th>" +
-          row.cells
-            .map((cell) =>
-              !cell
-                ? '<td class="missing">Not measured</td>'
-                : '<td style="background:rgba(157,117,226,' +
-                  (
-                    0.14 +
-                    (0.55 * (cell.value - low)) / (high - low || 1)
-                  ).toFixed(3) +
-                  ')">' +
-                  escape(cell.label ?? cell.value.toFixed(2)) +
-                  "<small>" +
-                  escape(cell.note || "") +
-                  "</small></td>",
-            )
-            .join("") +
-          "</tr>",
-      )
-      .join("") +
-    "</tbody></table>"
-  );
-}
-function performancePanel(m) {
-  if (m.flashNext)
-    return (
-      "<h3>Flash-Next · measured results</h3><p>EPYC 9655 · UD-IQ4_XS · shared Q8_0 MTP head · frozen v10. This model's CPU np × context throughput study was skipped on September 24.</p>" +
-      performanceGrid(
-        ["Context not swept"],
-        [{ label: "np = 1", cells: [null] }],
-        "Decode throughput: no matched frozen-v10 serving sweep for this weight file",
-      ) +
-      table(
-        ["Quality suite", "Accuracy", "Questions", "Truncated"],
-        [
-          ["MMLU-Pro", "75.50%", "200", "0"],
-          ["GPQA", "65.13%", "195", "0"],
-        ],
-      ) +
-      '<p class="note">The quality runs used the frozen v10 CPU binary and the production UD-IQ4_XS model. Their generation caps were 8,192 and 16,384 tokens respectively; these are output limits, not context sizes. The earlier 52.661 tok/s post-BIOS serving study used the predecessor binary and IQ4_XS-uniform weights, so it is not a speed claim for this production configuration.</p>'
-    );
-  if (m.matrix && !m.curve) return matrixPanel(m);
-  if (m.curve) {
-    const points = m.curve.matrix || [
-      ["1", "116.04"],
-      ["2", "173.45"],
-      ["4", "192.92"],
-    ];
-    return (
-      "<h3>Best measured recipe · np × context</h3><p>" +
-      (m.id === "qwen38"
-        ? "DFlash2 Q8_0 drafter · depth 8"
-        : "Speculative decoding off · text-only workload") +
-      " · MI210 · post-BIOS · September 21.</p>" +
-      performanceGrid(
-        ["65,536 total context"],
-        points.map((row) => ({
-          label: "np = " + row[0],
-          cells: [{ value: Number(row[1]), note: "summed decode tok/s" }],
-        })),
-        "Median of 3 launches per point · sum of per-request decode rates · higher is faster",
-      ) +
-      '<p class="note">This sweep held context at 65,536. No other context columns were measured in this recipe. Concurrency rows describe a complete configuration; the maximum shown is a measured point, not a hardware ceiling.</p>' +
-      "<details><summary>View concurrency curve and measurement details</summary>" +
-      curvePanel(m) +
-      "</details>"
-    );
-  }
-  if (m.cpu)
-    return (
-      "<h3>Native MTP · np × context</h3><p>EPYC 9655 · Q8_0 · MTP depth 4 · post-BIOS · September 21.</p>" +
-      performanceGrid(
-        ["12,800 total context"],
-        [
-          {
-            label: "1 active request",
-            cells: [{ value: 64.38, note: "median decode tok/s · n=5" }],
-          },
-        ],
-        "One request measured per launch; server configured with np=4",
-      ) +
-      '<p class="note">Four configured slots are not four concurrent measured requests. This record has one context/active-concurrency point; other cells are unmeasured.</p>' +
-      "<details><summary>Qualification range, workload and settings</summary>" +
-      overviewPanel(m) +
-      "</details>"
-    );
-  const stt = m.id === "stt";
-  const samples = stt
-    ? [
-        [4.44, 25.54],
-        [2.78, 16.34],
-        [2.17, 14.42],
-        [1.53, 10.52],
-      ]
-    : [
-        [113, 329],
-        [84, 238],
-        [75, 185],
-        [85, 257],
-      ];
-  return (
-    "<h3>" +
-    (stt ? "Transcription" : "Streaming synthesis") +
-    " · workload matrix</h3><p>One active request. Speech has audio/text workloads rather than an LLM context pool; rows show CPU threads.</p>" +
-    performanceGrid(
-      stt
-        ? ["11 s audio", "86.5 s audio"]
-        : ["4.24 s output audio", "35.68 s output audio"],
-      [8, 16, 24, 32].map((threads, i) => ({
-        label: threads + " threads",
-        cells: samples[i].map((value) => ({
-          value,
-          label: stt ? value.toFixed(2) : String(value),
-          note: stt ? "processing seconds" : "ms to first PCM packet",
-        })),
-      })),
-      (stt ? "Median processing time" : "Median first-packet latency") +
-        " · lower is better · n=3 short / n=2 long",
-      "CPU threads · np=1",
-    ) +
-    '<p class="note">Affinity: 8/16/24 threads use cores 0–7/0–15/0–23; 32 threads use 0–39. Workload duration is not an LLM context length. Darker/lighter cells show magnitude, not a quality ranking.</p>' +
-    "<details><summary>Real-time factors, ranges and contention findings</summary>" +
-    speechPanel(m) +
-    "</details>"
-  );
-}
-function matrixPanel(m) {
-  const r = m.matrix,
-    aggregate = metric === "aggregate";
-  const extra = metric === "accept" || metric === "vram";
-  const index = aggregate
-    ? mode === "split"
-      ? 4
-      : 5
-    : mode === "split"
-      ? 2
-      : 3;
-  const getValue = (row) => {
-    if (!extra) return Number(row[index]);
-    const cell = r.study.find(
-      (c) =>
-        c.arm === mode &&
-        c.np === row[1] &&
-        c.L === String({ "2k": 2048, "8k": 8192, "32k": 32768 }[row[0]]),
-    );
-    return metric === "accept"
-      ? Number(cell.draft_accept) * 100
-      : Number(cell.vram_gib);
-  };
-  const values = r.matrix.map(getValue);
-  const lo = Math.min(...values),
-    hi = Math.max(...values);
-  const rows = [1, 2, 4, 8]
+
+function renderLevers() {
+  if (!leversBody) return;
+  leversBody.innerHTML = levers
     .map(
-      (np) =>
-        '<tr><th scope="row">' +
-        np +
-        " " +
-        (np === 1 ? "request" : "requests") +
-        "</th>" +
-        ["2k", "8k", "32k"]
-          .map((ctx) => {
-            const row = r.matrix.find(
-              (row) => row[0] === ctx && Number(row[1]) === np,
-            );
-            if (!row)
-              return (
-                '<td class="missing">' +
-                (ctx === "2k" ? "VRAM guard" : "Out of memory") +
-                "<small>No throughput sample</small></td>"
-              );
-            const value = getValue(row),
-              split = Number(row[aggregate ? 4 : 2]),
-              unified = Number(row[aggregate ? 5 : 3]);
-            const delta = (unified / split - 1) * 100;
-            return (
-              '<td style="background:rgba(157,117,226,' +
-              (0.14 + (0.55 * (value - lo)) / (hi - lo || 1)).toFixed(3) +
-              ')">' +
-              value.toFixed(1) +
-              (metric === "accept" ? "%" : "") +
-              "<small>" +
-              (extra
-                ? metric === "accept"
-                  ? "draft acceptance"
-                  : "whole-device GiB"
-                : mode === "unified"
-                  ? (delta >= 0 ? "+" : "") + delta.toFixed(1) + "% vs split"
-                  : "split KV") +
-              "</small><small>ctx " +
-              (
-                ({ "2k": 2048, "8k": 8192, "32k": 32768 }[ctx] + 1024) *
-                np
-              ).toLocaleString() +
-              "</small></td>"
-            );
-          })
-          .join("") +
+      (l) =>
+        "<tr>" +
+          "<td><strong>" +
+          esc(l.step) +
+          "</strong></td>" +
+          '<td><span class="chip ' +
+          (l.surface === "cpu" ? "chip-cpu" : "") +
+          '">' +
+          esc(String(l.surface || "").toUpperCase()) +
+          "</span></td>" +
+          "<td><code>" +
+          esc(l.commit) +
+          "</code></td>" +
+          "<td>" +
+          esc(l.title) +
+          "</td>" +
+          "<td>" +
+          esc(l.impact) +
+          "</td>" +
+          "<td>" +
+          esc(l.gate) +
+          "</td>" +
         "</tr>",
     )
     .join("");
+}
+
+function legacyStudyFor(row) {
+  if (!row.legacy_catalog_id) return null;
+  const rec = recordById(row.legacy_catalog_id);
+  if (!rec) return null;
+  if (Array.isArray(rec.study) && rec.study.length) return { kind: "heatmap", rec };
+  if (Array.isArray(rec.matrix) && rec.matrix.length) return { kind: "table", rec };
+  return null;
+}
+
+function renderHeatmap(rec) {
+  const study = rec.study || [];
+  const ls = [...new Set(study.map((s) => s.L))];
+  const nps = [...new Set(study.map((s) => s.np))];
+  const fieldMap = {
+    perreq: { key: "perreq_med", label: "Per-request decode (tok/s)", fmt: (v) => Number(v).toFixed(1) },
+    aggregate: { key: "agg_decode", label: "Wall-clock aggregate (tok/s)", fmt: (v) => Number(v).toFixed(1) },
+    accept: { key: "draft_accept", label: "Draft acceptance ratio (not answer accuracy)", fmt: (v) => (Number(v) * 100).toFixed(1) + "%" },
+    vram: { key: "vram_gib", label: "Whole-device VRAM (GiB)", fmt: (v) => Number(v).toFixed(1) },
+  };
+  const fm = fieldMap[metric] || fieldMap.perreq;
+  const armRows = study.filter((s) => s.arm === mode);
+  const vals = armRows
+    .map((s) => Number(s[fm.key]))
+    .filter((n) => Number.isFinite(n) && n > 0);
+  const maxVal = Math.max(...vals, 1);
+
+  const head =
+    "<tr><th>np \\ Gen limit L</th>" +
+    ls.map((l) => "<th>" + Math.round(Number(l) / 1024) + "k</th>").join("") +
+    "</tr>";
+  const body = nps
+    .map((np) => {
+      const cells = ls
+        .map((l) => {
+          const cell = armRows.find((s) => s.np === np && s.L === l);
+          const raw = cell ? cell[fm.key] : "";
+          const num = Number(raw);
+          if (!cell || raw === "" || !Number.isFinite(num)) {
+            return '<td class="missing">' + esc(cell && cell.agg_decode ? cell.agg_decode : "n/a") + "</td>";
+          }
+          const alpha = (0.14 + 0.62 * (num / maxVal)).toFixed(2);
+          return (
+            '<td style="background:rgba(166,139,250,' +
+            alpha +
+            ')">' +
+            esc(fm.fmt(num)) +
+            "<small>ctx " +
+            esc(cell.c) +
+            "</small></td>"
+          );
+        })
+        .join("");
+      return "<tr><th>np=" + esc(np) + "</th>" + cells + "</tr>";
+    })
+    .join("");
+
   return (
-    "<h3>Concurrency × generation / context</h3><p>How much speed does each request keep as the server gets busier?</p>" +
     '<div class="controls">' +
-    segments(
-      "mode",
-      [
-        ["unified", "Unified KV"],
-        ["split", "Split KV"],
-      ],
-      mode,
-    ) +
-    segments(
-      "metric",
-      [
-        ["perreq", "Per-request"],
-        ["aggregate", "Aggregate"],
-        ["accept", "Acceptance"],
-        ["vram", "VRAM"],
-      ],
-      metric,
-    ) +
+      '<div class="segments" aria-label="KV layout">' +
+        '<button data-control="mode" data-value="unified" class="' + (mode === "unified" ? "active" : "") + '">Unified KV</button>' +
+        '<button data-control="mode" data-value="split" class="' + (mode === "split" ? "active" : "") + '">Split KV</button>' +
+      "</div>" +
+      '<div class="segments" aria-label="Metric">' +
+        '<button data-control="metric" data-value="perreq" class="' + (metric === "perreq" ? "active" : "") + '">Per-request</button>' +
+        '<button data-control="metric" data-value="aggregate" class="' + (metric === "aggregate" ? "active" : "") + '">Aggregate</button>' +
+        '<button data-control="metric" data-value="accept" class="' + (metric === "accept" ? "active" : "") + '">Accept %</button>' +
+        '<button data-control="metric" data-value="vram" class="' + (metric === "vram" ? "active" : "") + '">VRAM GiB</button>' +
+      "</div>" +
     "</div>" +
-    '<table class="heatmap"><caption class="muted">' +
-    (metric === "accept"
-      ? "Mean draft acceptance · % · not answer accuracy"
-      : metric === "vram"
-        ? "Whole-device VRAM after load · GiB · includes other residents"
-        : aggregate
-          ? "Wall-clock aggregate · tok/s · higher is faster"
-          : "Median per-request decode · tok/s · higher is faster") +
-    '</caption><thead><tr><th scope="col">Concurrent<br>requests (np)</th><th scope="col">2k generation</th><th scope="col">8k generation</th><th scope="col">32k generation</th></tr></thead><tbody>' +
-    rows +
-    '</tbody></table><div class="legend">Lower <i></i> Higher within this view</div>' +
-    '<p class="note">One wave per cell (n=1), no measured noise floor. The columns are generation limits L, not prompt lengths. Total context c = (L + 1,024) × np. Different completions can change aggregate throughput; percentage differences are observations, not proven gains.</p>' +
-    facts([
-      ["Native MTP draft depth", m.depth + " tokens"],
-      ["KV cache / weights", "Q8_0 / Q8_0"],
-      ["Workload", "OlympiadBench hard · temperature 0.6 · seed 42"],
-      ["Kernel", "v10 · ffc1bac82 · MI210"],
-    ]) +
-    (m.id === "qwen38"
-      ? "<p>Eight slots exceeded the 62 GiB whole-device guard at 2k, and failed to allocate at 8k/32k. These are missing measurements, not zero speed.</p>"
-      : "<p>All 24 mode/shape runs completed. At np=8, L=32k, the allocated pool is 270,336 tokens; the unified per-request ceiling is capped at 262,144.</p>") +
-    "<details><summary>Inspect every measured cell and context allocation</summary>" +
-    table(
-      [
-        "L",
-        "np",
-        "Pool c",
-        "Split tok/s",
-        "Unified tok/s",
-        "Split aggregate",
-        "Unified aggregate",
-      ],
-      r.matrix.map((row) => [
-        row[0],
-        row[1],
-        (
-          ({ "2k": 2048, "8k": 8192, "32k": 32768 }[row[0]] + 1024) *
-          Number(row[1])
-        ).toLocaleString(),
-        ...row.slice(2, 6),
-      ]),
-    ) +
-    "</details>"
+    '<div class="table-scroll"><table class="heatmap"><caption>Historical frozen v10 study · ' +
+    esc(fm.label) +
+    " · " +
+    esc(mode) +
+    " KV (n=1 per cell, exploratory)</caption><thead>" +
+    head +
+    "</thead><tbody>" +
+    body +
+    "</tbody></table></div>"
   );
 }
-function curvePanel(m) {
-  const r = m.curve,
-    rows = r.matrix || [
-      ["1", "116.04"],
-      ["2", "173.45"],
-      ["4", "192.92"],
-    ];
-  const max = Math.max(...rows.map((row) => Number(row[1])));
+
+function renderCompareBars(row) {
+  const a = Number(row.v10_numeric);
+  const b = Number(row.candidate_numeric);
+  if (
+    !Number.isFinite(a) ||
+    !Number.isFinite(b) ||
+    a <= 0 ||
+    b <= 0 ||
+    row.status === "in_flight" ||
+    row.unit === "ms median" ||
+    row.unit === "s/image" ||
+    row.unit === "pages parallel"
+  ) {
+    return "";
+  }
+  const top = Math.max(a, b, 1);
   return (
-    "<h3>" +
-    (m.id === "qwen38"
-      ? "DFlash2 serving curve"
-      : "Vision-model serving curve") +
-    '</h3><p>Sum of concurrent requests’ server-reported decode rates · median of three launches per point.</p><div class="bar-chart">' +
-    rows
+    '<div class="compare-bars">' +
+      '<div class="bar-row"><span>Frozen v10</span><div class="bar-track"><div class="bar v10" style="width:' +
+      ((a / top) * 100).toFixed(1) +
+      '%"></div></div><strong>' +
+      esc(row.v10_display) +
+      "</strong></div>" +
+      '<div class="bar-row"><span>C25/C26 Candidate</span><div class="bar-track"><div class="bar cand" style="width:' +
+      ((b / top) * 100).toFixed(1) +
+      '%"></div></div><strong style="color:var(--mint)">' +
+      esc(row.candidate_display) +
+      "</strong></div>" +
+    "</div>"
+  );
+}
+
+function renderDetail() {
+  if (!selected) return;
+  const legacy = legacyStudyFor(selected);
+  const tabsList = [
+    ["overview", "E22 Comparison & Cells"],
+    ...(legacy ? [["legacy", "Historical v10 Study"]] : []),
+    ["notes", "Methodology & Notes"],
+  ];
+  if (!tabsList.some(([id]) => id === tab)) tab = "overview";
+
+  let panelHtml = "";
+  if (tab === "overview") {
+    const depthRows = (selected.depth_points || [])
       .map(
-        (row) =>
-          '<div class="bar-row"><span>np = ' +
-          row[0] +
-          '</span><div class="bar-track"><div class="bar" style="width:' +
-          (Number(row[1]) / max) * 100 +
-          '%"></div></div><strong>' +
-          row[1] +
-          " tok/s</strong></div>",
+        (p) =>
+          "<tr><td>" +
+          esc(p.label) +
+          "</td><td>" +
+          esc(p.v10) +
+          "</td><td>" +
+          esc(p.candidate) +
+          "</td></tr>",
       )
-      .join("") +
-    "</div>" +
-    (m.id === "qwen38"
-      ? '<p class="note">Context 65,536 · 3 launches per point. This DFlash2 measurement is separate from the native-MTP KV matrix. At np=8, the summed decode rate reaches 184.48 tok/s; that sum divided by eight is 23.06 tok/s, not a measured median request rate.</p>'
-      : '<p class="note">Context 65,536 · speculative decoding off · three launches per point. Text-only requests with no image projector: this is not image-processing throughput. These accepted v10 qualification runs are distinct from current serving recipes.</p>') +
-    table(
-      ["Concurrent requests", "Sum of request decode tok/s"],
-      rows.map((row) => row.slice(0, 2)),
-    )
-  );
-}
-
-function livePanel() {
-  return (
-    "<h3>Long-context MTP · September 24, post-BIOS</h3><p>This alternative prioritizes a 196,608-token shared context pool. The live 27B server was tested with fixed 1,024-token outputs, two waves at each concurrency. These rates include elapsed wall time.</p>" +
-    '<div class="bar-chart">' +
-    [1, 2, 4]
-      .map((np) => {
-        const waves = liveWaves.filter((w) => w.conc === np),
-          low = Math.min(...waves.map((w) => w.agg_tps)),
-          high = Math.max(...waves.map((w) => w.agg_tps));
-        return (
-          '<div class="bar-row"><span>' +
-          np +
-          " request" +
-          (np > 1 ? "s" : "") +
-          '</span><div class="bar-track"><div class="bar" style="width:' +
-          (high / 95.3) * 100 +
-          '%"></div></div><strong>' +
-          low +
-          "–" +
-          high +
-          "</strong></div>"
-        );
-      })
-      .join("") +
-    '</div><p class="muted">Total completed tokens / wall time · tok/s · higher is faster</p>' +
-    table(
-      ["Concurrency", "Wave", "Wall throughput", "Per-request median"],
-      liveWaves.map((w) => [
-        w.conc,
-        w.wave,
-        w.agg_tps + " tok/s",
-        w.perreq_med_tps + " tok/s",
-      ]),
-    ) +
-    facts([
-      ["Shared context pool", "196,608 tokens · unified KV"],
-      ["Acceleration", "Native MTP · draft depth 4"],
-      ["Output control", "1,024 tokens · ignore_eos · temperature 0"],
-      ["Sampling", "2 waves per concurrency · exploratory"],
-    ]) +
-    '<h3>A longer document in one request</h3><p>A separate depth-8 probe accepted a <strong>124,174-token prompt</strong> in unified mode. Split KV at np=2 rejected it at the 98,304-token slot ceiling. Unified prefill measured 399.9 tok/s in this one probe.</p><p class="note">The KV matrix uses MTP depth 8 and a different workload; the DFlash2 curve uses another recipe and a summed-rate metric. Treat these as separate experiments.</p>'
-  );
-}
-function speechPanel(m) {
-  if (m.id === "stt")
-    return (
-      "<h3>86.5 seconds of audio. 10.52 seconds to transcribe.</h3><p>CPU-only Whisper large-v3-turbo F16. Median processing time over two long-clip or three short-clip repetitions.</p>" +
-      table(
-        ["Threads / affinity", "11 s clip", "86.5 s clip", "Long-clip RTF"],
-        [
-          ["8 / 0–7", "4.44 s", "25.54 s", "0.295"],
-          ["16 / 0–15", "2.78 s", "16.34 s", "0.189"],
-          ["24 / 0–23", "2.17 s", "14.42 s", "0.167"],
-          ["32 / 0–39", "1.53 s", "10.52 s", "0.122"],
-        ],
-      ) +
-      '<p class="note">Affinity matters: 32 threads confined to cores 0–31 took 20.47 seconds for the 11-second clip, versus 1.53 seconds when allowed cores 0–39. The fastest long-clip result spans 9.00–12.04 seconds (n=2).</p>' +
-      "<h3>Keep CPU room for speech</h3><p>STT and TTS stayed faster than real time together on their tested separate CPU allocations while the CPU LLM was idle. Overlapping an all-core LLM severely degraded speech; these component results do not establish a complete voice-assistant latency.</p>"
-    );
-  return (
-    "<h3>Hear the first packet, then keep streaming.</h3><p>Qwen3-TTS 0.6B Q8_0, PCM streaming. The short output is 4.24 seconds of audio; the long output is 35.68 seconds.</p>" +
-    table(
-      [
-        "Threads",
-        "Short first packet",
-        "Short RTF",
-        "Long first packet",
-        "Long RTF",
-      ],
-      [
-        ["8", "113 ms", "0.727", "329 ms", "0.759"],
-        ["16", "84 ms", "0.547", "238 ms", "0.595"],
-        ["24", "75 ms", "0.609", "185 ms", "0.589"],
-        ["32", "85 ms", "0.658", "257 ms", "0.551"],
-      ],
-    ) +
-    '<p class="note">Medians: n=3 short, n=2 long. The 16-thread short first-packet range was 84–420 ms. First packet is not playback-ready latency; the study used a 0.5-second playback buffer for its non-LLM-contention runs.</p>' +
-    facts([
-      ["16-thread long narration", "35.68 s audio generated in 21.24 s"],
-      [
-        "Solo affinity",
-        "0–23 (24-thread headline); 0–15 (16-thread comparison)",
-      ],
-      ["Voice settings", "seed 42 · no voice field · PCM"],
-      ["RTF", "Processing time / audio duration · lower is better"],
-    ]) +
-    "<p>Concurrent all-core LLM work can cause severe latency and real-time-factor regressions. Reserve and test CPU capacity before combining services.</p>"
-  );
-}
-function speechRecipe(m) {
-  return (
-    "<h3>" +
-    (m.id === "stt"
-      ? "Whisper CPU configuration"
-      : "Qwen TTS CPU configuration") +
-    "</h3>" +
-    facts(
-      m.id === "stt"
-        ? [
-            ["Kernel", "whisper.cpp · production-speech-v1 · b3073792"],
-            ["Model", "ggml-large-v3-turbo.bin · F16"],
-            ["CPU backend", "HIP_VISIBLE_DEVICES=-1 · -ng"],
-            ["Headline launch", "-t 32 · taskset -c 0-39"],
-          ]
-        : [
-            ["Kernel", "qwentts.cpp · production-speech-v1 · 2c1b518"],
-            ["Models", "0.6B base Q8_0 talker + 12 Hz Q8_0 tokenizer"],
-            ["CPU backend", "GGML_BACKEND=CPU · HIP_VISIBLE_DEVICES=-1"],
-            ["Threads", "24 via nprocs shim · SHIM_NPROCS=48"],
-          ],
-    ) +
-    "<p>Each service must use its own build directory in LD_LIBRARY_PATH. The TTS thread limiter is host-specific and the binary has no thread-count CLI flag; consult the study harness before reproducing the configuration.</p>" +
-    '<p><a class="source-link" href="' +
-    sourceURL("artifacts/speech_cpu_realtime_20260924/README.md") +
-    '">Read the full speech study and setup ↗</a></p><p><a class="source-link" href="' +
-    sourceURL("artifacts/speech_cpu_realtime_20260924/speech_cpu_bench.py") +
-    '">Inspect the reproduction harness ↗</a></p>' +
-    '<p class="note">These measurements used the existing frozen speech binaries. The llama.cpp download does not include speech kernels or model weights.</p>'
-  );
-}
-
-function overviewPanel(m) {
-  if (m.speech) return speechPanel(m);
-  return (
-    "<h3>Large-model inference on CPU</h3><p>" +
-    escape(m.description) +
-    "</p>" +
-    facts([
-      ["Generation throughput", m.value + " tok/s"],
-      ["Hardware", "AMD EPYC 9655"],
-      ["Weight quantization", m.quant],
-      ["Qualification sampling", "5 fresh process launches · 1 request each"],
-      ["Observed range", "62.60–65.30 tok/s"],
-      ["Actual input / output", "965 prompt tokens / 128 generated tokens"],
-      ["Configured context / slots", "12,800 tokens / 4 slots"],
-      ["CPU recipe", "96 threads · native MTP depth 4"],
-    ]) +
-    '<p class="note">This is a single qualification point using the model’s production-role recipe. No np × context matrix is available in this published record. It should not be compared directly with a differently configured GPU experiment.</p>'
-  );
-}
-function recipePanel(m) {
-  if (m.speech) return speechRecipe(m);
-  if (m.flashNext)
-    return (
-      "<h3>Flash-Next production CPU configuration</h3>" +
+      .join("");
+    panelHtml =
+      renderCompareBars(selected) +
+      "<h3>Measured breakdown</h3>" +
+      '<div class="table-scroll"><table class="data-table performance-grid">' +
+        "<thead><tr><th>Configuration / Context Cell</th><th>Frozen Production v10</th><th>Unified C25/C26 Candidate</th></tr></thead>" +
+        "<tbody>" +
+        depthRows +
+        "</tbody></table></div>" +
       facts([
-        ["Target weights", "Qwen3.8-Flash-Next · UD-IQ4_XS · 3 shards"],
-        ["MTP head", "Shared Q8_0 · separate GGUF"],
-        ["Kernel", "production-consolidated-v10 · CPU"],
-        ["Serving recipe", "48 threads · native MTP depth 4 · draft p-min 0.5"],
-        ["KV cache", "F16 key and value"],
-        ["Quality runs", "MMLU-Pro cap 8,192 · GPQA cap 16,384"],
-      ]) +
-      '<p>The canonical recipe now pins these UD-IQ4_XS weights, but its recorded throughput headlines were measured on a separate, since-retired IQ4_XS-uniform weight file. Check the model path and benchmark source before comparing throughput. Download model weights and the MTP head separately.</p><p><a class="source-link" href="' +
-      sourceURL("scripts/lib/qwen38_flash_next_recipe.py") +
-      '">Inspect the serving recipe ↗</a></p><p><a class="source-link" href="' +
-      release +
-      '">Get the frozen CPU kernel ↗</a></p>'
-    );
-  if (m.id === "qwen38")
-    return (
-      "<h3>The 80.87 tok/s configuration</h3>" +
-      facts([
-        ["Target / drafter", "Qwen3.8-27B Q8_0 / DFlash2 Q8_0"],
-        [
-          "Acceleration",
-          "DFlash2 · draft maximum 8 · target and drafter on GPU",
-        ],
-        ["Context / KV", "65,536 total tokens · split KV · F16 cache"],
-        ["GPU / CPU", "MI210 gfx90a · 8 host threads pinned to 184–191"],
-        ["Batch / microbatch", "2,048 / 2,048 · flash attention"],
-        ["Measurement", "September 21 · post-BIOS · 3 launches per point"],
-      ]) +
-      '<p>Download both target and drafter weights separately. The sweep overrides the base recipe context to 65,536; preserve that setting when reproducing these results.</p><p><a class="source-link" href="' +
-      sourceURL(
-        "artifacts/serving-recipes/qwen3.8-27b-q8-gpu-dflash2-np4.json",
-      ) +
-      '">DFlash2 recipe ↗</a></p><p><a class="source-link" href="' +
-      sourceURL("data/champion-maxperf-postbios-20260921/sweep_27b_moefix.py") +
-      '">Exact qualification sweep ↗</a></p><p><a class="source-link" href="' +
-      release +
-      '">Download the frozen kernel ↗</a></p><p class="note">The native-MTP KV matrix and long-context test use separate configurations. The 80.87 tok/s headline belongs to this DFlash2 recipe.</p>'
-    );
-  if (m.cpu)
-    return (
-      "<h3>EPYC CPU qualification recipe</h3>" +
-      facts([
-        ["CPU / placement", "96 threads · NUMA interleave across all nodes"],
-        ["Environment", "GGML_IQK=1 · OMP_NUM_THREADS=1"],
-        ["Backend", "CPU only · all GPU visibility disabled"],
-        ["KV / acceleration", "Q8_0 · flash attention · MTP depth 4"],
-        ["Server allocation", "np=4 · context=12,800"],
-        ["Memory flags", "--mlock --no-mmap"],
-      ]) +
-      '<p>The qualification sends one measured request per fresh process; four configured slots do not demonstrate four-user CPU throughput. The current larger context configuration is a different operating point.</p><p><a class="source-link" href="' +
-      sourceURL(
-        "data/kernel-v9-candidate/promotion-plan-20260921/champion-ffc1bac82-cpu/commands.sh",
-      ) +
-      '">Exact recorded commands ↗</a></p><p><a class="source-link" href="' +
-      release +
-      '">Get the frozen CPU binaries ↗</a></p>'
-    );
-  if (!m.matrix)
-    return (
-      '<h3>Reproduce from the source record</h3><p>The source includes the qualification settings and measurement protocol. Check these before comparing your own system.</p><p><a class="source-link" href="' +
-      sourceURL(
-        m.curve ? m.curve.source : record("v10-cpu-production-matrix").source,
-      ) +
-      '">Read the measured configuration ↗</a></p><p><a class="source-link" href="' +
-      release +
-      '">Download the frozen llama.cpp release ↗</a></p><p>Model weights are downloaded separately. The recorded drivers include launch flags and request settings; adapt their local paths before use.</p>'
-    );
-  const name =
-    m.id === "qwen38"
-      ? "Qwen3.8-27B-Q8_0.gguf"
-      : "Qwen3.6-35B-A3B-MTP-Q8_0.gguf";
-  return (
-    "<h3>The matrix recipe</h3><p>Example for np=2 and L=8,192 (total context 18,432). Set MODEL to your separately downloaded GGUF and GPU_BIN to the extracted GPU bin directory. HIP/ROCm runtime dependencies must be installed.</p><pre><code>" +
-    escape(
-      'export LD_LIBRARY_PATH="$GPU_BIN/../lib:$GPU_BIN"\n"$GPU_BIN/llama-server" -m "$MODEL" \\\n  -ngl all -fa on --no-mmap -t 8 -tb 8 \\\n  -b 2048 -ub 2048 -ctk q8_0 -ctv q8_0 \\\n  --spec-type draft-mtp --spec-draft-n-max DEPTH \\\n  -np 2 -c 18432 --kv-unified --reasoning off'.replace(
-        "DEPTH",
-        String(m.depth),
-      ),
-    ) +
-    "</code></pre><p>Measured artifact: <code>" +
-    escape(name) +
-    '</code>. The original runs pinned host CPUs 184–191 and used the terse template. Adapt CPU affinity to your machine and consult the source driver for the complete template and harness settings. This is a launch example, not the full benchmark harness.</p><a class="source-link" href="' +
-    release +
-    '">Release downloads + verification guide ↗</a>'
-  );
-}
-function evidencePanel(m) {
-  if (m.flashNext)
-    return (
-      "<h3>Frozen-kernel quality evidence</h3><p>The September 23 runs identify production-consolidated-v10 and the three-shard UD-IQ4_XS weight file. Both suites converged without truncation.</p>" +
-      [
-        [
-          "MMLU-Pro · 151/200 · 75.50%",
-          "artifacts/architect-bench-cpu-20260923/runs/mmlu_pro/flashnext_ud_iq4xs_mtp_cap8192/result.json",
-        ],
-        [
-          "GPQA · 127/195 · 65.13%",
-          "artifacts/architect-bench-cpu-20260923/runs/gpqa/flashnext_ud_iq4xs_mtp_cap16384/result.json",
-        ],
-        [
-          "Predecessor serving study · different binary and weights",
-          "data/champion-maxperf-postbios-20260921/README.md",
-        ],
-      ]
+        ["Compute surface", selected.surface === "gpu" ? "AMD Instinct MI210 (64 GiB HBM2e)" : selected.surface === "cpu" ? "AMD EPYC 9655 (96C/192T DDR5-5600)" : "Hybrid MI210 + EPYC 9655"],
+        ["Weight quantization", selected.quant],
+        ["Acceleration / Recipe", selected.spec],
+        ["Prefill throughput", selected.prefill_display || "—"],
+        ["Memory footprint", selected.memory_display || "—"],
+        ["Verification status", selected.status === "in_flight" ? "In-flight engineering milestone" : selected.status === "pre_e22" ? "Pre-E22 baseline" : "Verified post-2026-11-29 E22"],
+      ]);
+  } else if (tab === "legacy" && legacy) {
+    if (legacy.kind === "heatmap") {
+      panelHtml =
+        "<h3>" + esc(legacy.rec.title) + "</h3>" +
+        "<p>" + esc(legacy.rec.detail) + "</p>" +
+        renderHeatmap(legacy.rec);
+    } else {
+      const cols = legacy.rec.matrix_columns || [];
+      const rowsHtml = (legacy.rec.matrix || [])
         .map(
-          ([label, path]) =>
-            '<p><a class="source-link" href="' +
-            sourceURL(path) +
+          (r) =>
+            "<tr>" + r.map((c) => "<td>" + esc(c) + "</td>").join("") + "</tr>",
+        )
+        .join("");
+      panelHtml =
+        "<h3>" + esc(legacy.rec.title) + "</h3>" +
+        "<p>" + esc(legacy.rec.detail) + "</p>" +
+        '<div class="table-scroll"><table class="data-table"><thead><tr>' +
+        cols.map((c) => "<th>" + esc(c) + "</th>").join("") +
+        "</tr></thead><tbody>" +
+        rowsHtml +
+        "</tbody></table></div>";
+    }
+  } else {
+    panelHtml =
+      "<h3>Engineering notes &amp; measurement discipline</h3>" +
+      '<p class="note">' +
+      esc(selected.notes || selected.public_summary) +
+      "</p>" +
+      "<p>" +
+      esc((catalog && catalog.prompt_sensitivity_note) || "") +
+      "</p>" +
+      facts([
+        ["Production kernel", (catalog.tracks && catalog.tracks.production ? catalog.tracks.production.tag + " (" + catalog.tracks.production.commit + ")" : "v10")],
+        ["Champion candidate", (catalog.tracks && catalog.tracks.champion ? catalog.tracks.champion.wave_range + " (" + catalog.tracks.champion.tip_commit + ")" : "C25/C26")],
+        ["Hardware era", (catalog.era && catalog.era.label) || "E22 DDR5-5600"],
+        ["Evidence JSON", "Available via data/catalog.json"],
+      ]);
+  }
+
+  detail.innerHTML =
+    '<div class="detail-heading">' +
+      surfaceChip(selected) +
+      '<h2 id="detail-title">' +
+      esc(selected.model) +
+      "</h2>" +
+      '<div class="detail-quant">WEIGHT QUANTIZATION<strong>' +
+      esc(selected.quant) +
+      "</strong> · " +
+      esc(selected.spec) +
+      "</div>" +
+      "<p>" +
+      esc(selected.public_summary) +
+      "</p>" +
+    "</div>" +
+    '<div class="tabs" role="tablist">' +
+      tabsList
+        .map(
+          ([id, label]) =>
+            '<button data-tab="' +
+            id +
+            '" class="' +
+            (tab === id ? "active" : "") +
+            '" role="tab" aria-selected="' +
+            (tab === id ? "true" : "false") +
             '">' +
-            escape(label) +
-            " ↗</a></p>",
+            esc(label) +
+            "</button>",
         )
         .join("") +
-      '<p class="note">No np × context throughput matrix was recorded for the production CPU weight file. Quality accuracy and decode throughput are different measurements.</p>'
-    );
-  const ids =
-    m.id === "qwen38"
-      ? [
-          "v10-qwen38-kv-unified-matrix",
-          "v10-mi210-qwen38-dflash2",
-          "v10-qwen38-production-traffic",
-          "v10-qwen38-unified-context",
-        ]
-      : m.matrix
-        ? ["v10-mi210-qwen36-matrix"]
-        : m.curve
-          ? ["v10-mi210-qwen-vl30b"]
-          : m.speech
-            ? ["speech-production-v1-cpu-baseline"]
-            : ["v10-cpu-production-matrix"];
-  return (
-    "<h3>Follow the measurement</h3><p>Each result retains its recipe and scope. Source links open the research repository and may require access.</p>" +
-    ids
-      .map((id) => {
-        const r = record(id);
-        return (
-          "<section><h3>" +
-          escape(m.cpu ? "Qwen3.6-35B CPU qualification" : r.title) +
-          "</h3><p>" +
-          escape(
-            m.cpu
-              ? "Five repetitions, one measured request per launch; frozen v10 CPU qualification."
-              : r.detail,
-          ) +
-          "</p><p><strong>" +
-          escape(m.cpu ? "64.38 tok/s median decode" : r.headline) +
-          '</strong></p><a class="source-link" href="' +
-          sourceURL(r.source) +
-          '">Read source evidence ↗</a></section>'
-        );
-      })
-      .join("") +
-    (m.speech
-      ? '<p><a class="source-link" href="' +
-        sourceURL(
-          "artifacts/speech_cpu_realtime_20260924/raw/summary_tables.md",
-        ) +
-        '">Speech sweep tables, sample counts and ranges ↗</a></p>'
-      : "") +
-    '<p class="note">Measurements are from September 2026. Frozen source identity does not turn an exploratory sample into a ratified performance claim.</p>'
-  );
-}
-function renderDetail() {
-  const m = selected;
-  const tabs = [
-    ["performance", "Performance matrix"],
-    ...(m.matrix && m.curve ? [["matrix", "Native-MTP matrix"]] : []),
-    ...(m.id === "qwen38" ? [["live", "Long-context MTP"]] : []),
-    ["recipe", "Configuration"],
-    ["evidence", "Evidence"],
-  ];
-  detail.innerHTML =
-    '<div class="detail-heading"><span class="chip">' +
-    (m.type === "gpu" ? "AMD Instinct MI210 · gfx90a" : "AMD EPYC 9655") +
-    '</span><h2 id="detail-title">' +
-    escape(m.name) +
-    '</h2><div class="detail-quant">Weight quantization <strong>' +
-    escape(m.quant) +
-    "</strong><span>· " +
-    escape(m.recipe) +
-    "</span></div><p>" +
-    escape(m.description) +
-    '</p></div><div class="tabs" aria-label="Model sections">' +
-    tabs
-      .map(
-        ([id, label]) =>
-          '<button data-tab="' +
-          id +
-          '" class="' +
-          (id === tab ? "active" : "") +
-          '" aria-pressed="' +
-          (id === tab) +
-          '">' +
-          label +
-          "</button>",
-      )
-      .join("") +
-    '</div><div class="panel">' +
-    (tab === "performance"
-      ? performancePanel(m)
-      : tab === "live"
-        ? livePanel()
-        : tab === "matrix"
-          ? matrixPanel(m)
-          : tab === "curve"
-            ? curvePanel(m)
-            : tab === "recipe"
-              ? recipePanel(m)
-              : tab === "evidence"
-                ? evidencePanel(m)
-                : overviewPanel(m)) +
+    "</div>" +
+    '<div class="panel">' +
+      panelHtml +
     "</div>";
 }
-grid.addEventListener("click", (event) => {
-  const button = event.target.closest("[data-model]");
-  if (!button) return;
-  selected = models.find((m) => m.id === button.dataset.model);
-  tab = "performance";
-  mode = selected.id === "qwen36" ? "split" : "unified";
-  metric = "perreq";
-  renderDetail();
-  dialog.showModal();
-  dialog.scrollTop = 0;
-});
-detail.addEventListener("click", (event) => {
-  const button = event.target.closest("button");
-  if (!button) return;
-  let focus;
-  if (button.dataset.tab) {
-    tab = button.dataset.tab;
-    focus = '[data-tab="' + tab + '"]';
-  } else if (button.dataset.control) {
-    if (button.dataset.control === "mode") mode = button.dataset.value;
-    else metric = button.dataset.value;
-    focus =
-      '[data-control="' +
-      button.dataset.control +
-      '"][data-value="' +
-      button.dataset.value +
-      '"]';
-  } else return;
-  renderDetail();
-  detail.querySelector(focus)?.focus({ preventScroll: true });
-});
-document
-  .querySelector("[data-close]")
-  .addEventListener("click", () => dialog.close());
-dialog.addEventListener("click", (event) => {
-  if (event.target === dialog) {
-    const r = dialog.getBoundingClientRect();
-    if (
-      event.clientX < r.left ||
-      event.clientX > r.right ||
-      event.clientY < r.top ||
-      event.clientY > r.bottom
-    )
-      dialog.close();
-  }
-});
-document.querySelectorAll("[data-filter]").forEach((button) =>
-  button.addEventListener("click", () => {
-    filter = button.dataset.filter;
+
+document.addEventListener("click", (event) => {
+  const filterBtn = event.target.closest("[data-filter]");
+  if (filterBtn) {
+    filter = filterBtn.dataset.filter;
     document.querySelectorAll("[data-filter]").forEach((b) => {
-      b.classList.toggle("active", b === button);
-      b.setAttribute("aria-pressed", String(b === button));
+      const active = b === filterBtn;
+      b.classList.toggle("active", active);
+      b.setAttribute("aria-pressed", String(active));
     });
     renderCatalog();
-  }),
-);
-document
-  .querySelector("input[type=search]")
-  .addEventListener("input", (event) => {
-    query = event.target.value.trim().toLowerCase();
+    return;
+  }
+
+  const trackBtn = event.target.closest("[data-track]");
+  if (trackBtn) {
+    trackView = trackBtn.dataset.track;
+    document.querySelectorAll("[data-track]").forEach((b) => {
+      const active = b === trackBtn;
+      b.classList.toggle("active", active);
+      b.setAttribute("aria-pressed", String(active));
+    });
+    renderCatalog();
+    return;
+  }
+
+  const modelBtn = event.target.closest("[data-model]");
+  if (modelBtn) {
+    selected = rows.find((r) => r.id === modelBtn.dataset.model);
+    if (!selected) return;
+    tab = "overview";
+    renderDetail();
+    dialog.showModal();
+    return;
+  }
+
+  const tabBtn = event.target.closest("[data-tab]");
+  if (tabBtn) {
+    tab = tabBtn.dataset.tab;
+    renderDetail();
+    return;
+  }
+
+  const ctrlBtn = event.target.closest("[data-control]");
+  if (ctrlBtn) {
+    if (ctrlBtn.dataset.control === "mode") mode = ctrlBtn.dataset.value;
+    if (ctrlBtn.dataset.control === "metric") metric = ctrlBtn.dataset.value;
+    renderDetail();
+    return;
+  }
+
+  if (event.target.closest("[data-close]") || event.target === dialog) {
+    dialog.close();
+  }
+});
+
+const searchInput = document.querySelector(".search input");
+if (searchInput) {
+  searchInput.addEventListener("input", (event) => {
+    query = event.target.value;
     renderCatalog();
   });
-async function init() {
-  try {
-    const response = await fetch("data/catalog.json");
-    if (!response.ok) throw new Error("HTTP " + response.status);
-    const data = await response.json();
-    records = data.records;
-    liveWaves = data.live_waves;
-    buildModels();
-    renderCatalog();
-  } catch (error) {
-    grid.innerHTML =
-      '<p class="empty" role="alert">The benchmark data could not be loaded. Please reload this page. ' +
-      escape(error.message) +
-      "</p>";
-  }
 }
-init();
+
+fetch("data/catalog.json")
+  .then((r) => r.json())
+  .then((data) => {
+    catalog = data;
+    rows = Array.isArray(data.scoreboard) ? data.scoreboard : [];
+    records = Array.isArray(data.records) ? data.records : [];
+    levers = Array.isArray(data.levers) ? data.levers : [];
+    renderEnvelope();
+    renderCatalog();
+    renderLevers();
+  })
+  .catch(() => {
+    grid.innerHTML =
+      '<div class="empty">Unable to load benchmark catalog (data/catalog.json).</div>';
+  });

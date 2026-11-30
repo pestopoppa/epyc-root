@@ -800,3 +800,222 @@ code {
 .card:focus-within {
   border-color: var(--accent);
 }
+/* E22 dual-track showcase & roofline extensions */
+.track-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.track-pill {
+  font-size: 11px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #171820;
+  color: var(--muted);
+}
+.track-pill.prod {
+  border-color: #60a5fa44;
+  color: #bcd9ff;
+}
+.track-pill.cand {
+  border-color: #91e5ca55;
+  color: var(--mint);
+}
+.envelope-section {
+  border-top: 1px solid var(--line);
+  padding: 28px 0 34px;
+}
+.envelope-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.env-card {
+  background: linear-gradient(145deg, #1b1c26, #15171e);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px 22px;
+}
+.env-card.full {
+  grid-column: 1 / -1;
+}
+.env-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.env-big {
+  font-size: 28px;
+  font-weight: 650;
+  letter-spacing: -0.8px;
+  line-height: 1.15;
+  margin: 4px 0 6px;
+}
+.env-big small {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.env-meta {
+  font-size: 12px;
+  color: var(--muted);
+}
+.env-subgrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+.env-pill {
+  background: #12131a;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 12px;
+}
+.env-pill span {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.env-pill strong {
+  color: var(--mint);
+  font-size: 13px;
+}
+.env-pill code {
+  color: var(--accent);
+  font-size: 11px;
+}
+.toolbar-left {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.card.is-inflight {
+  border-style: dashed;
+  border-color: #f0883e55;
+  background: linear-gradient(145deg, #1f1b1a, #16171f);
+}
+.chip.chip-cpu {
+  color: #93c5fd;
+  border-color: #60a5fa44;
+  background: #60a5fa12;
+}
+.chip.chip-hybrid {
+  color: #fbbf24;
+  border-color: #f59e0b55;
+  background: #f59e0b14;
+}
+.chip.chip-pre {
+  color: var(--muted);
+  border-color: var(--line);
+  background: #ffffff08;
+}
+.track-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 14px 0 8px;
+  padding: 10px 11px;
+  background: #12131a;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.track-col span {
+  display: block;
+  font-size: 9.5px;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.track-col strong {
+  display: block;
+  font-size: 13.5px;
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+.track-col.cand strong {
+  color: var(--mint);
+}
+.track-col.prod strong {
+  color: #d6dae6;
+}
+.gain-pill {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 650;
+  color: #161224;
+  background: var(--mint);
+  padding: 2px 7px;
+  border-radius: 999px;
+  margin-top: 6px;
+}
+.gain-pill.amber {
+  background: #f59e0b;
+  color: #19120a;
+}
+.gain-pill.muted {
+  background: #2b2d3a;
+  color: var(--muted);
+}
+.card-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 11px;
+  color: var(--muted);
+  margin: 8px 0 14px;
+}
+.card-specs b {
+  color: var(--text);
+  font-weight: 500;
+}
+.breakthroughs {
+  border-top: 1px solid var(--line);
+  padding: 32px 0 38px;
+}
+.levers-table th,
+.levers-table td {
+  text-align: left;
+  vertical-align: top;
+}
+.levers-table td:nth-child(5) {
+  color: var(--mint);
+  font-weight: 550;
+}
+.levers-table td:last-child {
+  color: var(--muted);
+}
+.compare-bars {
+  display: grid;
+  gap: 12px;
+  margin: 18px 0;
+  padding: 16px;
+  background: #12131a;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.compare-bars .bar-row {
+  grid-template-columns: 140px 1fr 140px;
+}
+.compare-bars .bar.v10 {
+  background: linear-gradient(90deg, #4b5563, #94a3b8);
+}
+.compare-bars .bar.cand {
+  background: linear-gradient(90deg, #4f9d87, #91e5ca);
+}
+@media (max-width: 820px) {
+  .envelope-grid,
+  .env-subgrid {
+    grid-template-columns: 1fr;
+  }
+  .compare-bars .bar-row {
+    grid-template-columns: 100px 1fr 100px;
+  }
+}

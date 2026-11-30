@@ -616,6 +616,23 @@ _PANEL_SOURCE_CATALOG = _index((
         absence_is_anomalous=False,
     ),
     PanelSource(
+        panel="serving_scoreboard",
+        kind=KIND_ARTIFACT,
+        payload_func="serving_scoreboard_payload",
+        route="/api/serving_scoreboard",
+        producer="data/serving_scoreboard.json (canonical E22 scoreboard; exported to epyc-web via scripts/dashboard/export_amd_ai_lab.py)",
+        producer_repo="epyc-root",
+        evidence="data/serving_scoreboard.json",
+        timestamp_field="generated_at",
+        absence_means=(
+            "data/serving_scoreboard.json is missing or unreadable; /benchmarks renders "
+            "an explicit unavailable notice instead of empty speed rows."),
+        warn_s=7 * _DAY,
+        stale_s=30 * _DAY,
+        gates_health=False,
+        absence_is_anomalous=False,
+    ),
+    PanelSource(
         panel="dashboards",
         kind=KIND_LIVE,
         payload_func="dashboards_payload",

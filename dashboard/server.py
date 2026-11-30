@@ -496,6 +496,7 @@ AUTOPILOT_OUTCOME_JSON = Path(os.environ.get(
 
 
 BENCHMARK_ARTIFACT_INVENTORY = REPO / "data" / "benchmark_artifact_inventory.json"
+SERVING_SCOREBOARD_JSON = REPO / "data" / "serving_scoreboard.json"
 
 
 GPU_WINDOW_STATUS_JSON = Path(os.environ.get(
@@ -1447,6 +1448,42 @@ def benchmark_artifacts_payload() -> dict:
     return data
 
 
+def _read_serving_scoreboard() -> tuple:
+    """Read the canonical E22 serving scoreboard → ``(artifact_present, data)``."""
+    present, data, err = _read_json_object(
+        SERVING_SCOREBOARD_JSON, "serving scoreboard")
+    if data is not None:
+        return True, data
+    shell = {"status": "not_built", "path": str(SERVING_SCOREBOARD_JSON),
+             "generated_at": None, "rows": None, "levers": None}
+    if err is None:
+        return False, {**shell,
+                       "error": "serving scoreboard file is missing"}
+    return present, {**shell, "error": err, READER_ERROR_KEY: err}
+
+
+def _serving_scoreboard_observation(data: dict, *, artifact_present: bool = True) -> panels.Observation:
+    if data.get(READER_ERROR_KEY):
+        return panels.Observation(
+            artifact_present=artifact_present, timestamp=None, source=None,
+            populated=None, detail=data[READER_ERROR_KEY])
+    rows = data.get("rows")
+    return panels.Observation(
+        artifact_present=artifact_present,
+        timestamp=_parse_semantic_timestamp(data.get("generated_at")),
+        source="generated_at",
+        populated=None if rows is None else bool(rows),
+        detail=data.get("error"),
+    )
+
+
+def serving_scoreboard_payload() -> dict:
+    present, data = _read_serving_scoreboard()
+    data["_freshness"] = _panel_envelope(
+        "serving_scoreboard", _serving_scoreboard_observation(data, artifact_present=present))
+    return data
+
+
 
 # --------------------------------------------------------------------------- #
 # JEV-5 phase A: typed loop specs  (/loop-spec)
@@ -1914,6 +1951,7 @@ def panel_envelopes() -> dict:
     outcome_present, outcome_data = _read_outcome_contract()
     timeline_present, timeline_data = _read_timeline_contract()
     bench_present, bench_data = _read_benchmark_inventory()
+    scoreboard_present, scoreboard_data = _read_serving_scoreboard()
     graph_present, graph_data = _read_graph_contract()
     readers = {
         # The REAL board envelope, not ``panels.live()``: the latter hardcodes
@@ -1933,6 +1971,8 @@ def panel_envelopes() -> dict:
             outcome_data, artifact_present=outcome_present),
         "benchmark_artifacts": lambda: _benchmark_observation(
             bench_data, artifact_present=bench_present),
+        "serving_scoreboard": lambda: _serving_scoreboard_observation(
+            scoreboard_data, artifact_present=scoreboard_present),
         "gpu_window": lambda: gpu_window_payload()["_freshness"],
         "queue": lambda: queue_payload()["_freshness"],
         "bus": lambda: bus_payload()["_freshness"],
@@ -2482,6 +2522,7 @@ API_ROUTES = {
     "/api/outcome": outcome_payload,
     "/api/gpu_window": gpu_window_payload,
     "/api/benchmark_artifacts": benchmark_artifacts_payload,
+    "/api/serving_scoreboard": serving_scoreboard_payload,
     "/api/loop_spec": loop_spec_payload,
     "/api/pipeline": pipeline_payload,
     "/api/akflow": akflow_payload,

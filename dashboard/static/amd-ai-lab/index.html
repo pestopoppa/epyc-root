@@ -4,10 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#101116" />
-    <title>AMD AI Lab · Find your inference sweet spot</title>
+    <title>AMD AI Lab · Verified EPYC 9655 + Instinct MI210 Status &amp; Benchmarks</title>
     <meta
       name="description"
-      content="Explore measured AMD inference: model benchmarks, concurrency curves and interactive KV cache matrices."
+      content="Outward-facing status and verified serving speeds for AMD EPYC 9655 + Instinct MI210 across frozen production v10 and unified C25/C26 champion candidate kernels."
     />
     <link rel="stylesheet" href="styles.css" />
   </head>
@@ -23,71 +23,108 @@
                 stroke-width="3"
               /></svg
           ></span>
-          AMD AI LAB<span class="beta">FIELD NOTES</span></a
+          AMD AI LAB<span class="beta">STATUS · E22</span></a
         >
         <nav>
-          <a href="#models">Models</a><a href="#method">How to read</a
-          ><a
+          <a href="#envelope">Hardware</a>
+          <a href="#models">Models</a>
+          <a href="#breakthroughs">Kernels</a>
+          <a href="#method">How to read</a>
+          <a
             href="https://github.com/pestopoppa/llama.cpp/releases/tag/production-consolidated-v10"
-            >Get the kernel ↗</a
+            >Get v10 kernel ↗</a
           >
         </nav>
       </header>
       <main id="top">
         <section class="hero">
           <div class="eyebrow">
-            <span class="dot"></span> EPYC + INSTINCT / FROZEN KERNEL v10
+            <span class="dot"></span> EPYC 9655 + INSTINCT MI210 / PRODUCTION v10 &amp; C25/C26 CANDIDATE
           </div>
           <h1>More AI.<br /><em>From your AMD hardware.</em></h1>
           <p>
-            Optimized kernels. Faster local inference. Explore our best measured
-            configurations—from speculative decoding on Instinct to native MTP
-            on EPYC—and see what it takes to run them yourself.
+            Verified local inference on one AMD EPYC 9655 and one 64 GiB Instinct MI210.
+            Every card tracks both our <strong>frozen production v10 kernel</strong> and
+            our <strong>unified C25/C26 champion candidate</strong> in the post-2026-11-29
+            DDR5-5600 <code>E22</code> memory-bandwidth era.
           </p>
           <div class="hero-foot">
             <a class="primary" href="#models"
-              >Explore the results <span>↘</span></a
-            ><span>EPYC 9655 <b>+</b> Instinct MI210 · 64 GB</span>
+              >Explore serving speeds <span>↘</span></a
+            >
+            <div class="track-pills" data-track-pills>
+              <span class="track-pill prod">Production: v10 (ffc1bac82)</span>
+              <span class="track-pill cand">Candidate: C25/C26 (3e74a8ef1)</span>
+            </div>
           </div>
           <div class="hero-art" aria-hidden="true">
             <div class="orb"></div>
-            <div class="axis">CONCURRENCY × CONTEXT</div>
+            <div class="axis">ROOFLINE × CONCURRENCY</div>
             <div class="art-grid">
-              <i style="--v: 0"></i><i style="--v: 0.35"></i
-              ><i style="--v: 0.7"></i><i style="--v: 0.1"></i
+              <i style="--v: 0.1"></i><i style="--v: 0.35"></i
+              ><i style="--v: 0.7"></i><i style="--v: 0.15"></i
               ><i style="--v: 0.45"></i><i style="--v: 0.8"></i
-              ><i style="--v: 0.2"></i><i style="--v: 0.55"></i
+              ><i style="--v: 0.25"></i><i style="--v: 0.55"></i
               ><i style="--v: 0.9"></i><i style="--v: 0.3"></i
-              ><i style="--v: 0.65"></i><i style="--v: 0.05"></i
+              ><i style="--v: 0.65"></i><i style="--v: 0.1"></i
               ><i style="--v: 0.4"></i><i style="--v: 0.75"></i
-              ><i style="--v: 0.15"></i><i style="--v: 0.5"></i
+              ><i style="--v: 0.2"></i><i style="--v: 0.5"></i
               ><i style="--v: 0.85"></i><i style="--v: 0.25"></i
-              ><i style="--v: 0.6"></i><i style="--v: 0"></i
+              ><i style="--v: 0.6"></i><i style="--v: 0.08"></i
               ><i style="--v: 0.35"></i><i style="--v: 0.7"></i
-              ><i style="--v: 0.1"></i><i style="--v: 0.45"></i
+              ><i style="--v: 0.12"></i><i style="--v: 0.45"></i
               ><i style="--v: 0.8"></i><i style="--v: 0.2"></i
-              ><i style="--v: 0.55"></i><i style="--v: 0.9"></i
+              ><i style="--v: 0.55"></i><i style="--v: 0.92"></i
               ><i style="--v: 0.3"></i><i style="--v: 0.65"></i
-              ><i style="--v: 0.05"></i><i style="--v: 0.4"></i>
+              ><i style="--v: 0.1"></i><i style="--v: 0.4"></i>
             </div>
             <span class="art-caption">MEASURE. COMPARE. REPRODUCE.</span>
           </div>
         </section>
+
+        <section id="envelope" class="envelope-section" aria-label="Verified hardware roofline envelope">
+          <div class="section-title">
+            <div>
+              <span class="eyebrow">HARDWARE ROOFLINE ENVELOPE · VERIFIED LIVE</span>
+              <h2>Measured memory bandwidth, not datasheet peaks.</h2>
+            </div>
+            <span class="muted" data-as-of>DDR5-5600 E22 era · November 2026</span>
+          </div>
+          <div class="envelope-grid" data-envelope-grid>
+            <p role="status">Loading hardware roofline…</p>
+          </div>
+        </section>
+
         <section id="models">
           <div class="section-title">
             <div>
-              <span class="eyebrow">BEST MEASURED CONFIGURATIONS</span>
+              <span class="eyebrow">VERIFIED SERVING SPEEDS</span>
               <h2>The hardware. The recipe. The result.</h2>
             </div>
-            <span class="muted">Post-BIOS measurements · September 2026</span>
+            <span class="muted">Paired-prompt v10 vs C25/C26 comparisons</span>
           </div>
           <div class="toolbar">
-            <div class="filters" aria-label="Hardware filters">
-              <button data-filter="all" class="active" aria-pressed="true">
-                All models</button
-              ><button data-filter="gpu" aria-pressed="false">
-                Instinct MI210</button
-              ><button data-filter="cpu" aria-pressed="false">EPYC CPU</button>
+            <div class="toolbar-left">
+              <div class="filters" aria-label="Hardware filters">
+                <button data-filter="all" class="active" aria-pressed="true">
+                  All surfaces</button
+                ><button data-filter="gpu" aria-pressed="false">
+                  Instinct MI210</button
+                ><button data-filter="cpu" aria-pressed="false">
+                  EPYC 9655 CPU</button
+                ><button data-filter="hybrid" aria-pressed="false">
+                  Hybrid (In-Flight)
+                </button>
+              </div>
+              <div class="segments" aria-label="Kernel track view">
+                <button data-track="both" class="active" aria-pressed="true">
+                  Both tracks</button
+                ><button data-track="champion" aria-pressed="false">
+                  C25/C26 Candidate</button
+                ><button data-track="production" aria-pressed="false">
+                  Frozen v10
+                </button>
+              </div>
             </div>
             <label class="search"
               ><span aria-hidden="true"
@@ -109,11 +146,37 @@
           <div class="catalog" data-catalog-grid>
             <p role="status">Loading model benchmarks…</p>
           </div>
-          <p class="catalog-note">
-            Open a model for its measurements, settings, and source evidence.
-            Rates from different recipes are kept separate.
+          <p class="catalog-note" data-prompt-note>
+            Open a model for its depth breakdown, paired v10 vs C25/C26 comparison,
+            and historical KV matrices. Rates from different recipes are kept separate.
           </p>
         </section>
+
+        <section id="breakthroughs" class="breakthroughs">
+          <div class="section-title">
+            <div>
+              <span class="eyebrow">HOW WE GOT HERE · C25 → C26 KERNEL WAVE</span>
+              <h2>Verified kernel breakthroughs behind the gains.</h2>
+            </div>
+            <span class="muted">Every lever gated by backend-ops, KLD &amp; greedy SHA parity</span>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table levers-table">
+              <thead>
+                <tr>
+                  <th>Wave</th>
+                  <th>Surface</th>
+                  <th>Commit</th>
+                  <th>Kernel Breakthrough</th>
+                  <th>Measured Impact</th>
+                  <th>Verification Gate</th>
+                </tr>
+              </thead>
+              <tbody data-levers-body></tbody>
+            </table>
+          </div>
+        </section>
+
         <section id="implementation" class="method">
           <div>
             <span class="eyebrow">AMD INFERENCE IMPLEMENTATION</span>
@@ -122,40 +185,42 @@
           <div>
             <h3>From hardware to a working recipe</h3>
             <p>
-              I help teams select models, deploy optimized CPU and ROCm kernels,
-              and tune speculative decoding, memory placement, and concurrency
-              for their workloads.
+              I help teams select models, deploy optimized Zen 5 CPU and ROCm/HIP
+              kernels, and tune speculative decoding, NUMA memory placement, and
+              concurrency for their workloads.
             </p>
           </div>
           <div>
             <h3>Measure what your users experience</h3>
             <p>
-              Implementation support includes reproducible benchmarking and
-              workload-specific validation, so you can choose the right balance
-              of speed, context capacity, and serving cost.
+              Implementation support includes reproducible paired-prompt benchmarking
+              and workload-specific validation, so you can choose the right balance
+              of decode speed, context capacity, and serving cost.
             </p>
           </div>
         </section>
+
         <section id="method" class="method">
           <div>
             <span class="eyebrow">A QUICK READING GUIDE</span>
             <h2>The number is only<br />half the story.</h2>
           </div>
           <div>
-            <h3>One user or the whole server?</h3>
+            <h3>Production v10 vs C25/C26 candidate</h3>
             <p>
-              Per-request decode measures an individual response. Wall-clock
-              aggregate measures all completed tokens over elapsed time.
-              Qualification curves separately report the sum of request decode
-              rates. Higher concurrency can raise one while lowering the other.
+              Production stays intentionally frozen on <code>v10</code> (<code>ffc1bac82</code>)
+              while new GPU and CPU optimizations accumulate on the unified
+              <code>C25/C26</code> candidate branch. Both tracks are displayed side by side
+              so verified gains are transparent prior to <code>v11</code> promotion.
             </p>
           </div>
           <div>
-            <h3>Same kernel. Different evidence.</h3>
+            <h3>Prompt sensitivity &amp; era boundaries</h3>
             <p>
-              The KV studies use the frozen v10 binary, but one sample per cell
-              is exploratory. A measured difference is not a proven speedup.
-              Recipe and sample counts stay beside every chart.
+              Speculative acceptance varies by prompt structure (standard code/prose vs
+              denser summaries or harder coding prompts). All v10-vs-C26 comparisons are
+              paired on identical prompts, and post-2026-11-29 DDR5-5600 <code>E22</code>
+              CPU results are kept strictly separate from pre-E22 baselines.
             </p>
           </div>
         </section>
@@ -172,7 +237,7 @@
           ></span>
           AMD AI LAB</a
         ><span
-          >Independent benchmarks. Model weights downloaded separately.</span
+          >Independent AMD benchmarks · EPYC 9655 + Instinct MI210 · Model weights downloaded separately.</span
         ><a href="data/catalog.json">Download evidence JSON ↗</a>
       </footer>
     </div>
