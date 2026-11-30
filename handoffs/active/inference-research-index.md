@@ -13,16 +13,16 @@
 | ID | Track | Handoff | Next action | Deps |
 |----|-------|---------|-------------|------|
 | INF-06 | autokernel research loop | [autokernel-loop.md](autokernel-loop.md) | Wire Leg 5 diff gate (fcffbd146) into actors.py ValidationBatch post-op-ak-hold; fold AK-BW-27B-ATTN-KV-CONCAT op ms + 8p into census | INF-48 |
-| INF-65 | autokernel aggregate candidate (champion) | [kernel-champion-and-promotion.md](kernel-champion-and-promotion.md) | Advance C26 HEAD b548fb63a (#36/#35d-f/EXL3-5 2C: DS41F d64k 13.8, Q38FN d24k +53%) through #37b/#35g & 3p/16c-KLD gates | INF-06, INF-50 |
+| INF-65 | autokernel aggregate candidate (champion) | [kernel-champion-and-promotion.md](kernel-champion-and-promotion.md) | Run 3p/16c-KLD gates on unified C26+ 858ab4376 stores (Q38FN d24k 55.93, DS41F d64k 22.84, 27B 0/20 drift; c26_20261130 wired) | INF-06, INF-50 |
 | INF-82 | autokernel akx program (keep gate + all dims) | [autokernel-akx-program.md](autokernel-akx-program.md) | Run r2 d32k/64k profile for Q38FN-INDEXER-TOPK-CPU (#13-#15 landed) & draft-FA sweep (#12b landed, W4096 rejected); QDEC r3 | INF-06, INF-65 |
-| INF-83 | v11 promotion checklist | [v11-promotion-checklist.md](v11-promotion-checklist.md) | Hold until operator v11 cutover; C25 unified e2248eb21 stores + c25_overnight_20261130 profile logged in carry-in (v10 frozen) | INF-65 |
-| INF-70 | cpu decode roofline program | [cpu-decode-roofline-program.md](cpu-decode-roofline-program.md) | Confirm C26 #31/#34/#35e (9e7369323 MXFP4 ZMM 6.07x, Q38FN d24k +53% w/ #35f) via 3p ABBA + 16c KLD; run C26-IQK-VBMI-IQ23 | INF-65 |
-| INF-77 | deepseek v41 flash evaluation | [deepseek-v41-flash-evaluation.md](deepseek-v41-flash-evaluation.md) | Finish #35g hybrid & POST1129-DS41-RECHECK 3p matrix + V6R-4c (#35d-f & #36 landed: d64k 13.8 t/s, static -ncmoe beats PCIe cache) | INF-48, RTG-58 |
+| INF-83 | v11 promotion checklist | [v11-promotion-checklist.md](v11-promotion-checklist.md) | Hold until operator v11 cutover; C26+ 858ab4376 stores + c26_20261130 + C26.serving-config.json logged in carry-in (v10 frozen) | INF-65 |
+| INF-70 | cpu decode roofline program | [cpu-decode-roofline-program.md](cpu-decode-roofline-program.md) | Confirm C26+ #35g-cpu/#38 (Q38FN hybrid d1k 59.23 / d24k 55.93 t/s, VBMI IQ2/3) via 3p ABBA + 16c KLD & IQ2/3 TBO | INF-65 |
+| INF-77 | deepseek v41 flash evaluation | [deepseek-v41-flash-evaluation.md](deepseek-v41-flash-evaluation.md) | Finish POST1129-DS41-RECHECK 96T CPU matrix + V6R-4c spin & llama-moe-cache KEEP/DROP (#35g d64k 22.84 t/s +65.5% landed) | INF-48, RTG-58 |
 | INF-79 | conversation stack (speech) | [speech-and-multimodal.md](speech-and-multimodal.md) | Qualify the repaired STT5 offline scorer, retain filed WER, then finish STT3 acceptance and STT7 predictions | — |
 | INF-80 | exl3 cpu mi210 implementation | [quantization-and-low-bit.md](quantization-and-low-bit.md) | Run QUANT-SILIQWEN-GAUGE-SMOKE, EXL3-LB1b-C23 & EXL3-6c5a (EXL3-SUSHI-PARITY-MI210-1 CLOSED: c5ba2dbbc + b548fb63a 100% PASS) | — |
-| INF-45 | numa placement and contention program | [numa-placement-and-contention.md](numa-placement-and-contention.md) | Run POST1129-NUMA-TOPOLOGY sweep on DDR5-5600 (MI210 numa_node=1 q1 verified; D9-ack Option A dual-half packing in progress) | — |
-| INF-48 | rocm verify profile backend | [rocm-kernel-authoring.md](rocm-kernel-authoring.md) | Land #37b mmq-q8-mf barrier + SPLITK 1C+1D & GDN Arms 1-2 (#35d/#35f landed: D512 FA 20.3x, IQ3_S 2.25x); 3p ABBA + 16c KLD | — |
-| INF-50 | speculative decoding mtp refresh | [speculative-decoding.md](speculative-decoding.md) | Close C24-MTP-KVONLY-CATCHUP-SMOKE & LOOPED-QWEN38-K0-SMOKE; re-run SPEC-ID-NOISE-2 canonical 27B after #37b mmq-q8-mf barrier | — |
+| INF-45 | numa placement and contention program | [numa-placement-and-contention.md](numa-placement-and-contention.md) | Run POST1129-NUMA-TOPOLOGY 96T sweep on DDR5-5600 (rowflow q1 + half-gpu/half-cpu 8f746dd15 & registry q1 policy landed) | — |
+| INF-48 | rocm verify profile backend | [rocm-kernel-authoring.md](rocm-kernel-authoring.md) | Finish SPLITK tamper/0xa5 + GDN Arms 1-2 (#37b-c 50154e299 cleared 27B 0/20 drift; #35g-gpu 6477 kernels 0 violations) | — |
+| INF-50 | speculative decoding mtp refresh | [speculative-decoding.md](speculative-decoding.md) | Close C24-MTP-KVONLY-CATCHUP-SMOKE, LOOPED-QWEN38-K0-SMOKE (#40a 858ab4376 landed) & SPEC-ID-NOISE-2 Arms C/D (4/4 GPU 0/20) | — |
 | INF-59 | yarn context extension research | [long-context-program.md](long-context-program.md) | Run YARN-NATIVE-WINDOW-GATE; then the REPL-EMB-A7 file + bounded-read probe (harness-program.md); ≥256k YaRN parked until C8-1 | RTG-58 |
 
 ## Rows (generated)

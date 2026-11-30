@@ -19,6 +19,7 @@
       · pointer: `handoffs/active/numa-placement-and-contention.md` (INF-45; replaces stale E5/RECIPE-NUMA-1/PM-IODIE-HALF-RULE)
   - 2026-11-30 (Ckpt #4, `2026-11-30-c25-overnight.md` §15.2): Node 2 `154 GB` `Inactive(file)` (`596 MB` free, `zone_reclaim_mode=0`) dropped 96T `read-sum` `545->337.3 GB/s`; `POSIX_FADV_DONTNEED` restored `530.8 GB/s` (filed `POST1129-PREFLIGHT-PAGECACHE-GUARD`).
   - 2026-11-30 (Checkpoint #10 hardware topology note): Verified `/sys/class/drm/card2/device` MI210 PCIe locality (`numa_node=1`, `local_cpulist=24-47,120-143`, i.e. `q1`); operator granted `D9-ack` (Option A) moving the MI210 host lane from `q3` to `q1` and adding native dual-half `half-gpu`/`half-cpu` packing (implementation in progress under `rowflow`).
+  - 2026-11-30 (Checkpoint #11 — `epyc-root` `8f746dd15`, `epyc-inference-research` `9934771ca`, `epyc-orchestrator` `d596dfdf`, [`C26.serving-config.json`](../../docs/reference/kernel-manifests/serving-configs/C26.serving-config.json)): Landed `rowflow` PCIe-local `q1` MI210 host lane (`40-47/136-143`, `gpu-q1`), native dual-half `half-gpu`/`half-cpu` packing, and `idle_alarm.py` + `run_direct.py` upgrades (`1,691/1,691` unit tests + `97/97` replay gate PASS); wired `gpu_local_q1` / `dual_half_gpu_cpu` NUMA policy with `c26_20261130` in `model_registry.yaml` (`669/669` orchestrator pytest PASS). Box stays `[ ]` OPEN pending full `96T` topology matrix.
 
 ## Track: numa-placement-and-contention
 ### Backlog
