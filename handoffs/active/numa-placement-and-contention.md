@@ -17,8 +17,14 @@
       · model: Q38FN UD-IQ4_XS and Qwen3.6-35B-A3B Q8_0 · build: C23 `5b1b1b733` CPU build · metric: single-stream and aggregate tok/s (higher is better) · rule: select highest-goodput placement within 5% p95 TPOT · region: CPU whole-host 96T, 2x48T, 4x24T · est: 50 min
       · inputs: `scripts/session/preflight_membw.sh` `repos/epyc-orchestrator/orchestration/contention_matrix.yaml` `handoffs/active/numa-placement-and-contention.md`
       · pointer: `handoffs/active/numa-placement-and-contention.md` (INF-45; replaces stale E5/RECIPE-NUMA-1/PM-IODIE-HALF-RULE)
+  - 2026-11-30 (Ckpt #4, `2026-11-30-c25-overnight.md` §15.2): Node 2 `154 GB` `Inactive(file)` (`596 MB` free, `zone_reclaim_mode=0`) dropped 96T `read-sum` `545->337.3 GB/s`; `POSIX_FADV_DONTNEED` restored `530.8 GB/s` (filed `POST1129-PREFLIGHT-PAGECACHE-GUARD`).
 
 ## Track: numa-placement-and-contention
+### Backlog
+- [ ] **POST1129-PREFLIGHT-PAGECACHE-GUARD** [non-inference] Add per-NUMA-node MemFree and Inactive(file) telemetry plus an opt-in POSIX_FADV_DONTNEED reclaim helper to scripts/session/preflight_membw.sh so stale model page cache under zone_reclaim_mode=0 cannot falsely degrade 96T read-sum below 420 GB/s.
+      · done when: scripts/session/preflight_membw.sh emits per-node MemFree/Inactive(file) in JSON, warns when any node MemFree < 4 GiB with Inactive(file) > 32 GiB, exposes --reclaim-stale-cache (os.posix_fadvise POSIX_FADV_DONTNEED), and unit tests pass
+      · gate: none        · inputs: `scripts/session/preflight_membw.sh` `progress/2026-11/2026-11-30-c25-overnight.md`
+
 - [ ] **P2-2. Establish production anchors for the three roles that have none.**
       - 2026-11-21 (pipeline-mgmt, box stays open): identity producer fixed — orchestrator 57f07ceb makes every serving-call record carry `server.model_path`/`argv_sha256` (explicit null when unknown), `identity_source`, and `population` (caller_class, server_scope, context_depth_tokens). The anchors still need >=50 eligible production calls per role, which needs the production stack serving traffic. [no-belief: code only, no samples]
       Only `frontdoor` has one — **median 35.7 tok/s, n=154**, derived from

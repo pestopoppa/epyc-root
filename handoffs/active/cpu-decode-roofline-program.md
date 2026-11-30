@@ -1,5 +1,5 @@
 # CPU Decode Roofline Program — Qwen3.8-Flash-Next (qwen4exp) at the machine ceiling
-**Status**: ACTIVE (post-2026-11-29 DDR5-5600 `E22` era; C25 CPU P0 wave `#12a`–`#16b` HEAD `fccdd1f10` stacked `+28.79%` d26k decode / `+27.72%` pp on Q38FN 48T vs C24 `a9c9562ed`; `P5a` KEEP `GGML_NOHUGEPAGE=1` default-ON for interleaved 48T/96T)
+**Status**: ACTIVE (post-2026-11-29 DDR5-5600 `E22` era; C25 CPU P0+P1 waves `#12a`–`#24` HEAD `1a2a679a1` `WIN_10` Grand Finale vs C24 `a9c9562ed`: Q38FN 48T `d1k +7.45% / d26k +29.41%` [pp `+36.03%`] & 96T `d1k +9.11%` [peak `50.13 t/s`] / `d26k +21.48%` [pp `+48.33%`], 2-chunk KLD parity `+0.0031 ± 0.0060` [`0.52σ` null]; `P5c` BPE `1.71×` faster; `P5a` KEEP `GGML_NOHUGEPAGE=1` default-ON for interleaved 48T/96T)
 **Row**: INF-70
 **Domain**: inference-research
 
@@ -81,6 +81,7 @@ per launch · no hot absolute compared against a cold one.
       · model: Qwen3.8-Flash-Next (Q38FN) UD-IQ4_XS + MTP · build: C24 CPU build · metric: decode tok/s at d1k and d32k (higher is better) · rule: keep each lever if >= +1.0% and 0 token diffs · region: CPU 48T half and 96T whole-host · est: 50 min
       · inputs: `scripts/session/preflight_membw.sh` `repos/epyc-orchestrator/orchestration/model_registry.yaml`
       · pointer: `handoffs/active/cpu-decode-roofline-program.md` (INF-70; harvests 2-3x amplified non-weight CPU levers)
+  - 2026-11-30 (Ckpt #4, `#17`–`#24` `1a2a679a1`, `cpu_wave_final_v2_48t.json`, `cpu_wave_final_v2_96t.json`): `WIN_10` (incl. `GDNPROJ_FUSE`/`CONV_STATE_FWD`/`CPU_HC_FUSE`/`MOE_WSUM_FOLD`/`SKINNY_BALANCE`) 2p B-A-B-A 48T `d1k +7.45%` / `d26k +29.41%`, 96T `d1k +9.11%` (`50.13` peak) / `d26k +21.48%`; `ROUTER_BF16` (`+2.58 ms/step`) & `SLAB_WEIGHTED_ALL` (`+2.76 ms/step`) kept OFF (`2026-11-30-c25-overnight.md` §13–§14). Open: 3p/4p CI95 at `d1k`/`d32k` + `model_registry.yaml`.
 
 - [ ] **C24-Q38FN-INDEXER-CACHE** [inference] Attack the #1 Q38FN CPU d32k bottleneck (`INDEXER = 20.11 ms/step = 17.2%`, growing to ~30+ ms @128k): cache completed 4-token block pooled+normed+roped indexer keys across decode steps and test AVX-512 VNNI `IQ3_S` dequant CPI + NUMA weight striping to lift 72-96T multi-quarter effective BW from 14-26% toward >= 50%.
       · done when: cached indexer block keys match reference bitwise (0 token diffs) and paired Q38FN d32k/d64k CPU decode KEEP/DROP verdict is filed
@@ -90,6 +91,7 @@ per launch · no hot absolute compared against a cold one.
       · inputs: `scripts/session/preflight_membw.sh` `handoffs/active/cpu-decode-roofline-program.md`
       · pointer: `handoffs/active/cpu-decode-roofline-program.md` (INF-70; Tier-2 Q38FN roofline target)
   - 2026-11-30 (Ckpt #3, `5c73eb80e` `QSA_IDXK_CACHE` + `fccdd1f10`, `step16b_sparse_v2_48t.json`): `test-qsa-idxk-cache` PASS (3.67M/18x bitwise); KLD 100% identical (`0.045122`); stacked d26k `+28.79%`. Open: isolated d32k/64k 3p ABBA + IQ3_S/96T striping.
+  - 2026-11-30 (Ckpt #4, `1a2a679a1`, `cpu_wave_final_v2_48t.json`, `cpu_wave_final_v2_96t.json`): `WIN_10` 48T `d26k +29.41%` & 96T `d26k +21.48%` (both bit-identical); `#24` reverted 2-row `IQ3_S` ZMM spill (`+8.9 ms/step`). Open: isolated `d32k`/`d64k` 3p ABBA + `IQ3_S` VNNI / 96T striping.
 
 - [ ] **Q38P-1-POST1129** [inference] Measure `Q38FN` UD-IQ4_XS MTP step bytes, expert union, tokens/step, and effective streaming GB/s on `C23` (`5b1b1b733`) at post-2026-11-29 485-539 GB/s (replacing pre-reboot `Q38P-1` r4 killed by 2.05% vs 2.00% reconciliation; widen reconciliation gate to <= 3.0% for profiled-eval overhead) to unblock `Q38P-2`.
       · done when: profiled plain vs MTP d4 per-op bytes, expert union size, and achieved GB/s (reconciliation <= 3.0%) are filed and `Q38P-2` is decided
@@ -115,13 +117,16 @@ per launch · no hot absolute compared against a cold one.
       · gate: POST1129-CPU-REBASELINE        · inputs: `scripts/session/preflight_membw.sh` `handoffs/active/cpu-decode-roofline-program.md` `repos/epyc-inference-research/scripts/utils/verify_ggml_linkage.sh`
       · model: Q38FN UD-IQ4_XS and Qwen3.6-35B-A3B Q8_0 · build: experimental IQK Zen 5 off `5b1b1b733` · metric: op GFLOP/s and MTP verify tok/s (higher is better) · rule: keep if op >= +5% or e2e >= +1.5%, 0 TBO fails · region: CPU 48T half and 96T whole-host · est: 40 min
       · stop rule: stop-on-answer at 3 ABBA pairs >= +5% op or >= +1.5% e2e with DIMM < 80C; stop-on-futility if op speedup < +2% on `test-backend-ops perf`; gate-class = futility-only
+  - 2026-11-30 (Ckpt #4 `P5b`, `#21` `72c0ae893` + `#24` `1a2a679a1`, `cpu_wave_final_v2_48t.json`): `IQ4_XS`/`Q4_K`/`Q5_K`/`IQ3_S` store-fwd fixes 1,462/1,462 TBO PASS; 2-row `IQ3_S` spill reverted; `SLAB_WEIGHTED_ALL` opt-in OFF (`+2.76 ms/step`). Open: `#30036` `Q8_0` `6x32` ZMM + `Q8_0` `ne11=5,8,16` smoke.
 
 - [ ] **C24-CPU-BPE-TOK-BUNDLE** [non-inference] Re-anchor `TOK-BPE-TIME-1` onto `C23` (`5b1b1b733`) noting upstream `#32859` (`intake-2829`) merged `2026-11-24` (`2a487782f`) and all five served Qwen3.6/3.8 GGUFs use `tokenizer.ggml.pre = qwen35` (`byte_encode = true`, identical hot path to `qwen2`), and if 100k-token prompt tokenization is >= 2% of cached-turn TTFT (or as clean C24 hygiene) port `#32859` + `#33164` (`a43d06e`) with `test-tokenizer-0` (`qwen2`, `qwen35`) and a 20-prompt token-ID identity check (`intake-3059`, `intake-2829`).
       · done when: 100k-token timing on `C23` is recorded and either the `#32859`+`#33164` port passes `test-tokenizer-0-qwen2`/`qwen35` + 20-prompt 0-diff identity check or is closed with measured share < 2%
       · gate: TOK-BPE-TIME-1        · inputs: `handoffs/active/cpu-decode-roofline-program.md` `repos/epyc-orchestrator/orchestration/model_registry.yaml`
+  - 2026-11-30 (Ckpt #4 `P5c`, `#22` `8d4c42230`, `bpe_100k_prompt.txt`): `#32859`+`#33164` ported, `4/4` `test-tokenizer-0` PASS, 105k Q38FN `qwen35` `113.5->66.5 ms` (`1.71×`, SHA `4a5ad0193f3ef2a8`). Open: 20-prompt diff + `TOK-BPE-TIME-1`.
 - [ ] **TOK-BPE-TIME-1** [non-inference] Time tokenization of one real 100k-token orchestrator prompt with the vocab only (no weights, one core, seconds) on the Qwen3.8-27B and Qwen3.6-35B-A3B vocabularies at C19 a6a32c1 (intake-2829#00, intake-2829#04, intake-2829#05). Compare with the cached-turn TTFT of the same roles from existing rows. If tokenization is under 2% of cached-turn TTFT, close the upstream #32859 port; if 2% or more, port it as one commit on an experimental branch after upstream human review, with test-tokenizer-0 for qwen2 and qwen35 and a token-id diff on 20 real prompts.
       · done when: per-vocab tokenize ms and share of cached-turn TTFT recorded under this box with the port closed or filed
       · gate: none
+  - 2026-11-30 (Ckpt #4 `P5c`, `#22` `8d4c42230`, `/mnt/raid0/llm/tmp/c25-campaign-20261130/bpe_100k_prompt.txt`): Q38FN `qwen35` 105,349 tok `113.5->66.5 ms` (`1.71×`, SHA `4a5ad0193f3ef2a8`), `#32859`+`#33164` landed (`4/4` `test-tokenizer-0` PASS). Open: 27B/A3B per-vocab ms, cached-turn TTFT share, 20-prompt diff.
 - [ ] **DEPTH-ENV-1 — Publish one measured context-depth throughput envelope for the models under launch-flag exploration: prefill and decode at 16K, 32K, 48K and 128K, assembled from existing runs (Q38FN depth record, KVU-12.6 and the 16k/64k exact-comparison row) with the source commit and binary per cell, adding at most one new cell where a compaction-relevant budget is missing; hand the table, not flag changes, to the OpenCode launch-flag session.**
       · class: non-inference
       · section: Context-depth throughput envelope — intake 2026-11-06 (2611.05306)
@@ -137,6 +142,7 @@ per launch · no hot absolute compared against a cold one.
       preserved); quantize the F32 router (B4). Measure the dense-path in-function median before and after.
       **Next (2026-11-17, hygiene): STILL LIVE, narrowed.** The sub-2 MB placement half is DONE (D6-PLACE + the adopted THP shim: residual 0.243 ms/token, 'nothing measurable remains'). What survives is the node-size bucketing and the three levers, which need a fresh C12 (`457d5fc523ba5cc687a333a588c1dc15db9346f4`) node profile; that profile is Q38P-1(c)'s window — bucket by weight bytes from it, do not take a separate window.
       · section: Axis D — the dispatch floor (the largest term, and the least measured)
+  - 2026-11-30 (Ckpt #4, `#17`–`#24` `1a2a679a1`, `cpu_wave_final_v2_48t.json`, `ablate_p1_+ROUTER.log`): `MOE_WSUM_FOLD` (`cf7b36d56`+`3e89fa3d2`), `GDNPROJ_FUSE` (`e78dac95e` `ne11=1..8`), `CPU_HC_FUSE` (`0bf8e654a`+`1a2a679a1`, `284` anchors/`928` ops) KEEP in `WIN_10`; `GGML_ROUTER_BF16` (`c28af4410`) opt-in OFF (`+2.58 ms/step`). Open: weight-bytes node bucketing (`Q38P-1-POST1129`).
 - [ ] **PROD-3 — promote a CHAMPION artifact and retire the anchor** (this is what remains of OP-37).
       `-gateup-r16` is the best measured (12.73 vs 12.61).
       **⚠ RECONCILE BEFORE ANSWERING OP-37 (flagged 2026-09-07):** B4 measured **`IQ4_XS-uniform-r16` with
@@ -367,6 +373,7 @@ per launch · no hot absolute compared against a cold one.
       · gate: none        · inputs: `scripts/session/preflight_membw.sh` `handoffs/active/cpu-decode-roofline-program.md` `progress/2026-11/2026-11-30-c25-overnight.md`
       · model: Q38FN UD-IQ4_XS + MTP · build: C25 `bins/step16b_cpu_p0_final/bin` (`fccdd1f10`) vs C24 `a9c9562ed` · metric: d1k/d26k/d64k decode & pp tok/s (higher is better), 16-chunk KLD (lower is better) · rule: default-ON if d26k/d64k >= 1.10x, d1k >= 0.995x, KLD Pinsker PASS · region: CPU 48T half and 96T whole-host · est: 45 min
       · stop rule: stop-on-answer at 3 ABBA pairs (48T+96T) >= 1.10x d26k/d64k, d1k >= 0.995x, 16-chunk KLD PASS; stop-on-futility if preflight < 420 GB/s, KLD fails, or 96T d26k < 1.03x pair 1; gate-class = futility-only
+  - 2026-11-30 (Ckpt #4, `1a2a679a1` `WIN_10`, `cpu_wave_final_v2_48t.json`, `cpu_wave_final_v2_96t.json`, `step24_cpu_p1_final_win10_kld2c.log`): Unified P0+P1 2p B-A-B-A 48T `d1k +7.45%` / `d26k +29.41%`, 96T `d1k +9.11%` (`50.13` peak) / `d26k +21.48%`; 2c KLD parity `0.52σ` null (`2026-11-30-c25-overnight.md` §14–§15). Open: 3rd pair, `d64k`, 16c KLD, default-ON/`model_registry.yaml`.
 
 ## Track: cpu-prefill-compute-large-models
 
