@@ -18,6 +18,7 @@
       · inputs: `scripts/session/preflight_membw.sh` `repos/epyc-orchestrator/orchestration/contention_matrix.yaml` `handoffs/active/numa-placement-and-contention.md`
       · pointer: `handoffs/active/numa-placement-and-contention.md` (INF-45; replaces stale E5/RECIPE-NUMA-1/PM-IODIE-HALF-RULE)
   - 2026-11-30 (Ckpt #4, `2026-11-30-c25-overnight.md` §15.2): Node 2 `154 GB` `Inactive(file)` (`596 MB` free, `zone_reclaim_mode=0`) dropped 96T `read-sum` `545->337.3 GB/s`; `POSIX_FADV_DONTNEED` restored `530.8 GB/s` (filed `POST1129-PREFLIGHT-PAGECACHE-GUARD`).
+  - 2026-11-30 (Checkpoint #10 hardware topology note): Verified `/sys/class/drm/card2/device` MI210 PCIe locality (`numa_node=1`, `local_cpulist=24-47,120-143`, i.e. `q1`); operator granted `D9-ack` (Option A) moving the MI210 host lane from `q3` to `q1` and adding native dual-half `half-gpu`/`half-cpu` packing (implementation in progress under `rowflow`).
 
 ## Track: numa-placement-and-contention
 ### Backlog
