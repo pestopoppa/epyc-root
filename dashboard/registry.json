@@ -49,7 +49,7 @@
     {
       "id": "autokernel-loop",
       "title": "Kernel R&D",
-      "chip": "live",
+      "chip": "held",
       "port": 8100,
       "path": "/loop",
       "owner_repo": "epyc-root",
@@ -103,6 +103,7 @@
     {
       "id": "knowledge",
       "title": "Knowledge",
+      "chip": "quarantined",
       "port": 8100,
       "path": "/knowledge",
       "owner_repo": "epyc-root",

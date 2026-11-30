@@ -1,20 +1,71 @@
-<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EPYC — Knowledge</title>
-<style>body{background:#0d1117;color:#c9d1d9;font:14px system-ui;margin:24px;max-width:1400px}a{color:#60a5fa;cursor:pointer}input,select{background:#161b22;color:#c9d1d9;border:1px solid #30363d;padding:7px}input{width:380px}table{border-collapse:collapse;width:100%;margin-top:10px}th,td{padding:6px 8px;border-bottom:1px solid #30363d;text-align:left;vertical-align:top}th{color:#8b949e}code{font-size:12px;color:#e6edf3;word-break:break-all}.note{color:#f0c088;background:#2b1d12;padding:10px}.err{color:#fca5a5;background:#3b1212;padding:10px}.fresh{color:#8b949e;font-size:12px}.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}@media(max-width:900px){.wrap{grid-template-columns:1fr}body{margin:16px}input{width:100%}}#detail{background:#161b22;border:1px solid #30363d;padding:12px;position:sticky;top:8px;max-height:92vh;overflow:auto}.step{border-left:3px solid #30363d;padding:4px 10px;margin:10px 0}.step h4{margin:2px 0;color:#8b949e;font-size:12px;text-transform:uppercase;letter-spacing:.05em}.neg{color:#fca5a5}.pos{color:#86efac}.chip{display:inline-block;padding:1px 6px;border-radius:8px;font-size:11px;background:#30363d}</style>
-<h1>Knowledge</h1>
-<!-- RTG-47: the ONE shared nav, rendered from dashboard/registry.json. -->
-<nav id="epyc-nav"></nav>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EPYC — Knowledge</title>
+<style>
+  :root{--bg:#0d1117;--panel:#161b22;--border:#30363d;--text:#c9d1d9;--muted:#9ca3af;--accent:#60a5fa}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+  a{color:var(--accent);cursor:pointer;text-decoration:none} a:hover{text-decoration:underline}
+  header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:11px 20px;background:rgba(13,17,23,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--border)}
+  header h1{font-size:16px;margin:0;font-weight:650}
+  header .sub{color:var(--muted);font-size:12px}
+  header nav#epyc-nav{margin-left:auto}
+  main{max-width:1440px;margin:0 auto;padding:18px 20px 48px}
+  input,select{background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:7px 10px;font:inherit}
+  input{width:380px;max-width:100%}
+  input:focus,select:focus{outline:none;border-color:var(--accent)}
+  table{border-collapse:collapse;width:100%;margin-top:10px;background:var(--panel);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+  th,td{padding:8px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+  th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em;background:#12171e}
+  code{font-size:12px;color:#e6edf3;word-break:break-all}
+  .note{color:#f0c088;background:#2b1d12;border:1px solid #4d3518;border-radius:8px;padding:10px 14px;margin:0 0 12px;font-size:13px}
+  .quarantine{color:#fca5a5;background:#3b1212;border:1px solid #6e2222;border-radius:8px;padding:10px 14px;margin:0 0 12px;font-size:13px}
+  .err{color:#fca5a5;background:#3b1212;padding:10px;border-radius:6px}
+  .fresh{color:var(--muted);font-size:12px}
+  .toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}
+  .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+  @media(max-width:900px){.wrap{grid-template-columns:1fr}input{width:100%}}
+  #detail{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:14px;position:sticky;top:64px;max-height:calc(100vh - 84px);overflow:auto}
+  .step{border-left:3px solid var(--border);padding:4px 10px;margin:10px 0}
+  .step h4{margin:2px 0;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+  .neg{color:#fca5a5}.pos{color:#86efac}
+  .chip{display:inline-block;padding:1px 6px;border-radius:8px;font-size:11px;background:var(--border)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Knowledge</h1>
+  <span class="sub">vidya belief ledger (quarantined · read-only)</span>
+  <!-- RTG-47: the ONE shared nav, rendered from dashboard/registry.json. -->
+  <nav id="epyc-nav"></nav>
+</header>
 <script defer src="/nav.js"></script>
-<p class="note">Read-only claim browser over the vidya belief ledger: <b>claim → evidence → run → commit</b>. Grades are the ones the adapters recorded; nothing is graded here. A commit is shown only when a frame records one — otherwise “not recorded”, never inferred. Data: <a href="/api/knowledge">/api/knowledge</a> · probe <a href="/api/knowledge/health">/api/knowledge/health</a>.</p>
-<div id="fresh" class="fresh">Loading ledger…</div>
-<p><input id=q placeholder="Filter claim text or id"> <select id=kind><option value="">all source kinds</option></select> <select id=flt><option value="">all</option><option value="r">retracted</option><option value="o">opposed</option><option value="c">corrected</option></select> <span id=n class=fresh></span></p>
-<div class=wrap><div><table><thead><tr><th>Claim</th><th>Kind</th><th>Q</th><th>±</th></tr></thead><tbody id=rows></tbody></table></div><div id=detail class=fresh>Select a claim.</div></div>
+<main>
+  <p class="quarantine"><b>Quarantined (2026-11-29 Reset Directive):</b> The Vidya belief kernel is quarantined (<code>vidya-belief-quarantine</code>). This page remains available as a read-only historical ledger browser.</p>
+  <p class="note">Read-only claim browser over the vidya belief ledger: <b>claim → evidence → run → commit</b>. Grades are the ones the adapters recorded; nothing is graded here. A commit is shown only when a frame records one — otherwise “not recorded”, never inferred. Data: <a href="/api/knowledge">/api/knowledge</a> · probe <a href="/api/knowledge/health">/api/knowledge/health</a>.</p>
+  <div id="fresh" class="fresh">Loading ledger…</div>
+  <div class="toolbar">
+    <input id="q" type="search" placeholder="Filter claim text or id…">
+    <select id="kind"><option value="">all source kinds</option></select>
+    <select id="flt"><option value="">all</option><option value="r">retracted</option><option value="o">opposed</option><option value="c">corrected</option></select>
+    <span id="n" class="fresh"></span>
+  </div>
+  <div class="wrap">
+    <div><table><thead><tr><th>Claim</th><th>Kind</th><th>Q</th><th>±</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div id="detail" class="fresh">Select a claim.</div>
+  </div>
+</main>
 <script>
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let claims=[];const LIMIT=300;
 function render(){const q=document.querySelector('#q').value.toLowerCase(),k=document.querySelector('#kind').value,fl=document.querySelector('#flt').value;
  const shown=claims.filter(c=>(!k||c.k===k)&&(!fl||c[fl]>0)&&(!q||(c.id+' '+c.t).toLowerCase().includes(q)));
  document.querySelector('#n').textContent=`${shown.length} match${shown.length>LIMIT?` (first ${LIMIT} shown)`:''}`;
- document.querySelector('#rows').innerHTML=shown.slice(0,LIMIT).map(c=>`<tr><td><a data-id="${esc(c.id)}">${esc(c.t)||'<i>no text</i>'}</a><br><code class=fresh>${esc(c.id)}</code>${c.r?' <span class="chip neg">retracted</span>':''}${c.c?' <span class=chip>corrected</span>':''}</td><td>${esc(c.k||'—')}</td><td>${esc(c.q||'—')}</td><td><span class=pos>+${c.s}</span> <span class=neg>−${c.o}</span></td></tr>`).join('')||'<tr><td colspan=4>No matching claims</td></tr>';}
+ document.querySelector('#rows').innerHTML=shown.slice(0,LIMIT).map(c=>`<tr><td><a data-id="${esc(c.id)}">${esc(c.t)||'<i>no text</i>'}</a><br><code class=fresh>${esc(c.id)}</code>${c.r?' <span class="chip neg">retracted</span>':''}${c.c?' <span class=chip>corrected</span>':''}</td><td>${esc(c.k||'—')}</td><td>${esc(c.q||'—')}</td><td><span class=pos>+${c.s}</span> <span class=neg>−${c.o}</span></td></tr>`).join('')||'<tr><td colspan=4>No matching claims</td></tr>';
+ if(window.epycEnhanceTables) window.epycEnhanceTables();}
 function kv(o){return o?`<code>${esc(JSON.stringify(o,null,1))}</code>`:'—'}
 async function show(id){const el=document.querySelector('#detail');el.textContent='Loading…';
  const r=await fetch('/api/knowledge_claim?id='+encodeURIComponent(id));const d=await r.json();
@@ -37,3 +88,5 @@ fetch('/api/knowledge').then(r=>r.json()).then(d=>{const f=d._freshness||{};
  if(location.hash)show(decodeURIComponent(location.hash.slice(1)));
 }).catch(e=>document.querySelector('#fresh').textContent='Ledger unavailable: '+e);
 </script>
+</body>
+</html>

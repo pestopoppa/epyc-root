@@ -1,14 +1,68 @@
-<!doctype html><meta charset="utf-8"><title>EPYC — Benchmark artifacts</title>
-<style>body{background:#0d1117;color:#c9d1d9;font:14px system-ui;margin:24px;max-width:1200px}a{color:#60a5fa}input{background:#161b22;color:#c9d1d9;border:1px solid #30363d;padding:8px;width:360px}table{border-collapse:collapse;width:100%;margin-top:14px}th,td{padding:8px;border-bottom:1px solid #30363d;text-align:left}th{color:#8b949e}.note{color:#f0c088;background:#2b1d12;padding:10px}details{max-width:460px;white-space:normal}code{font-size:11px}</style>
-<h1>Benchmark artifacts</h1>
-<!-- RTG-47: the ONE shared nav, rendered from dashboard/registry.json. Do not
-     hand-add cross-dashboard links here; add a registry row. -->
-<nav id="epyc-nav"></nav>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EPYC — Benchmark artifacts</title>
+<style>
+  :root{--bg:#0d1117;--panel:#161b22;--border:#30363d;--text:#c9d1d9;--muted:#9ca3af;--accent:#60a5fa}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+  header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:11px 20px;background:rgba(13,17,23,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--border)}
+  header h1{font-size:16px;margin:0;font-weight:650}
+  header .sub{color:var(--muted);font-size:12px}
+  header nav#epyc-nav{margin-left:auto}
+  main{max-width:1300px;margin:0 auto;padding:18px 20px 48px}
+  .note{color:#f0c088;background:#2b1d12;border:1px solid #4d3518;border-radius:8px;padding:10px 14px;margin:0 0 14px;font-size:13px}
+  .toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+  input{background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:8px 10px;width:360px;max-width:100%;font:inherit}
+  input:focus{outline:none;border-color:var(--accent)}
+  #summary{color:var(--muted);font-size:12.5px;margin:0}
+  table{border-collapse:collapse;width:100%;background:var(--panel);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+  th,td{padding:9px 12px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+  th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em;background:#12171e}
+  details{max-width:460px;white-space:normal}
+  code{font-size:11.5px;color:#e6edf3}
+</style>
+</head>
+<body>
+<header>
+  <h1>Benchmark artifacts</h1>
+  <span class="sub">read-only artifact inventory</span>
+  <!-- RTG-47: the ONE shared nav, rendered from dashboard/registry.json. Do not
+       hand-add cross-dashboard links here; add a registry row. -->
+  <nav id="epyc-nav"></nav>
+</header>
 <script defer src="/nav.js"></script>
-<p class="note">Observation discipline: this is a read-only artifact index. Models attach only by an explicit saved model path; no role or campaign label is treated as model identity.</p>
-<input id=q placeholder="Filter model or quant"><p id=summary>Loading…</p><table><thead><tr><th>Model</th><th>Quant</th><th>Artifacts</th><th>Quality suites</th><th>Details</th></tr></thead><tbody id=rows></tbody></table>
+<main>
+  <p class="note">Observation discipline: this is a read-only artifact index. Models attach only by an explicit saved model path; no role or campaign label is treated as model identity.</p>
+  <div class="toolbar">
+    <input id="q" type="search" placeholder="Filter model or quant…">
+    <p id="summary">Loading…</p>
+  </div>
+  <table>
+    <thead><tr><th>Model</th><th>Quant</th><th>Artifacts</th><th>Quality suites</th><th>Details</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+</main>
 <script>
 let models=[]; const esc=s=>String(s??'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-function render(){const q=document.querySelector('#q').value.toLowerCase();const shown=models.filter(m=>(m.model+' '+m.quant).toLowerCase().includes(q));document.querySelector('#rows').innerHTML=shown.map(m=>{const suites=m.artifacts.flatMap(a=>a.suites||[]).map(s=>s.suite).filter(Boolean);return `<tr><td>${esc(m.model)}</td><td>${esc(m.quant)}</td><td>${m.artifacts.length}</td><td>${esc([...new Set(suites)].join(', ')||'—')}</td><td><details><summary>paths / evidence labels</summary>${m.artifacts.map(a=>`<code>${esc(a.path)}</code><br>grade: ${esc(a.grade)} · kernel: ${esc(a.kernel||'not recorded')} · era: not inferred<br>`).join('')}</details></td></tr>`}).join('')||'<tr><td colspan=5>No matching models</td></tr>';}
-fetch('/api/benchmark_artifacts').then(r=>r.json()).then(d=>{models=d.models||[];document.querySelector('#summary').textContent=`${d.counts?.matched_models||0} models · ${d.counts?.matched_artifacts||0} matched artifacts · ${d.counts?.unmatched_artifacts||0} explicitly unmatched`;render()}).catch(e=>document.querySelector('#summary').textContent='Index unavailable: '+e);document.querySelector('#q').oninput=render;
+function render(){
+  const q=document.querySelector('#q').value.toLowerCase();
+  const shown=models.filter(m=>(m.model+' '+m.quant).toLowerCase().includes(q));
+  document.querySelector('#rows').innerHTML=shown.map(m=>{
+    const suites=m.artifacts.flatMap(a=>a.suites||[]).map(s=>s.suite).filter(Boolean);
+    return `<tr><td>${esc(m.model)}</td><td>${esc(m.quant)}</td><td>${m.artifacts.length}</td><td>${esc([...new Set(suites)].join(', ')||'—')}</td><td><details><summary>paths / evidence labels</summary>${m.artifacts.map(a=>`<code>${esc(a.path)}</code><br>grade: ${esc(a.grade)} · kernel: ${esc(a.kernel||'not recorded')} · era: not inferred<br>`).join('')}</details></td></tr>`;
+  }).join('')||'<tr><td colspan=5>No matching models</td></tr>';
+  if(window.epycEnhanceTables) window.epycEnhanceTables();
+}
+fetch('/api/benchmark_artifacts').then(r=>r.json()).then(d=>{
+  models=d.models||[];
+  document.querySelector('#summary').textContent=`${d.counts?.matched_models||0} models · ${d.counts?.matched_artifacts||0} matched artifacts · ${d.counts?.unmatched_artifacts||0} explicitly unmatched`;
+  render();
+}).catch(e=>document.querySelector('#summary').textContent='Index unavailable: '+e);
+document.querySelector('#q').oninput=render;
 </script>
+</body>
+</html>

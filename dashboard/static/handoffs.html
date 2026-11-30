@@ -103,16 +103,20 @@
   .bk-stat .n{font-size:26px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
   .bk-stat .n.warn{color:var(--high)} .bk-stat .n.good{color:var(--good)}
   .bk-stat .l{font-size:11px;color:var(--muted)}
-  .bk-bar{height:12px;background:#0d1117;border:1px solid var(--border);border-radius:7px;overflow:hidden}
+  .bk-bar{height:10px;background:#0d1117;border:1px solid var(--border);border-radius:6px;overflow:hidden}
   .bk-bar>span{display:block;height:100%;background:linear-gradient(90deg,var(--good),#2ea043);transition:width .4s}
+  .bk-bar.open>span{background:linear-gradient(90deg,var(--active),#3b82f6)}
+  .bk-progress-stack{display:flex;flex-direction:column;gap:7px;margin-top:4px}
   .bk-progress{display:flex;align-items:center;gap:12px}
+  .bk-progress .bk-scope{font-size:12px;color:var(--muted);min-width:128px;white-space:nowrap}
   .bk-progress .bk-bar{flex:1}
   .bk-progress .pct{
-    font-size:13px;font-weight:600;color:var(--good);min-width:158px;text-align:right;
-    display:flex;flex-direction:column;align-items:flex-end;gap:1px;line-height:1.15
+    font-size:12.5px;font-weight:600;color:var(--good);min-width:176px;text-align:right;
+    font-variant-numeric:tabular-nums;white-space:nowrap
   }
-  .bk-progress .pct .pct-main{font-size:13px;font-weight:700;color:var(--good)}
-  .bk-progress .pct .pct-sub{font-size:11px;font-weight:500;color:var(--muted)}
+  .bk-progress.open .pct{color:var(--active)}
+  .bk-progress .pct .pct-main{font-weight:700}
+  .bk-progress .pct .pct-sub{font-size:11.5px;font-weight:500;color:var(--muted);margin-left:6px}
   .bk-activity{font-size:11px;color:var(--muted);margin-top:8px}
   .bk-activity .warn-note{color:var(--high)}
   .bk-priority{display:flex;flex-wrap:wrap;gap:8px 12px;margin-bottom:8px}
@@ -147,6 +151,17 @@
   .column[data-state=blocked] .swatch{background:var(--blocked)}
   .column[data-state=completed] .swatch{background:var(--completed)}
   .column[data-state=archived] .swatch{background:var(--archived)}
+  .kanban-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px;padding:10px 12px;
+    background:var(--panel);border:1px solid var(--border);border-radius:10px}
+  .kanban-tools input{background:#0d1117;color:var(--text);border:1px solid var(--border);border-radius:6px;
+    padding:6px 10px;font:13px inherit;width:280px;max-width:100%}
+  .kanban-tools input:focus{outline:none;border-color:var(--accent)}
+  .kb-pri{font:11.5px inherit;padding:4px 9px;border-radius:6px;border:1px solid var(--border);
+    background:transparent;color:var(--muted);cursor:pointer}
+  .kb-pri:hover{color:var(--text);border-color:var(--accent)}
+  .kb-pri.on{background:rgba(96,165,250,.16);color:var(--accent);border-color:rgba(96,165,250,.5);font-weight:600}
+  .kb-match{margin-left:auto;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .card.kb-hidden{display:none}
   .column .count{margin-left:auto;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
   .cards{padding:10px;display:flex;flex-direction:column;gap:8px;max-height:calc(100vh - 160px);overflow-y:auto}
   .cards::-webkit-scrollbar{width:8px}.cards::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
@@ -323,11 +338,6 @@
 <script defer src="/nav.js"></script>
 
 <main>
-  <!-- Directory strip: every registered dashboard + a LIVE transport probe.
-       Not a nav duplicate — the nav says where things are, this says whether
-       they are answering, and it is explicit when it cannot say (RTG-47). -->
-  <div id="dash-directory"><span class="dir-label">dashboards</span><span class="muted">loading…</span></div>
-
   <section class="flow">
     <h2>Flow — is the backlog moving?</h2>
     <p class="why">Tasks closed vs newly filed, from handoff commits. Net = filed − closed;
@@ -346,9 +356,17 @@
     <div class="bk-boxes muted" id="box-index-counts" style="margin:6px 0;font-size:12px"></div>
     <div class="bk-priority" id="backlog-priority"></div>
     <div class="bk-stall" id="backlog-stall"></div>
-    <div class="bk-progress">
-      <div class="bk-bar"><span id="backlog-fill" style="width:0%"></span></div>
-      <span class="pct" id="backlog-pct"></span>
+    <div class="bk-progress-stack">
+      <div class="bk-progress open" title="Progress within currently active + blocked handoffs">
+        <span class="bk-scope">Active handoffs</span>
+        <div class="bk-bar open"><span id="backlog-fill" style="width:0%"></span></div>
+        <span class="pct" id="backlog-pct"></span>
+      </div>
+      <div class="bk-progress all" title="Cumulative progress across all tracked handoffs (active, blocked, completed, archived)">
+        <span class="bk-scope">All-time history</span>
+        <div class="bk-bar all"><span id="backlog-all-fill" style="width:0%"></span></div>
+        <span class="pct" id="backlog-all-pct"></span>
+      </div>
     </div>
     <div class="bk-activity" id="backlog-activity"></div>
   </section>
@@ -399,6 +417,15 @@
     </div>
   </section>
 
+  <div class="kanban-tools" id="kanban-tools">
+    <input id="kb-search" type="search" placeholder="Filter handoffs by title, ID, or status… (press /)">
+    <button type="button" class="kb-pri on" data-pri="">All</button>
+    <button type="button" class="kb-pri" data-pri="P0">P0</button>
+    <button type="button" class="kb-pri" data-pri="HIGH">HIGH</button>
+    <button type="button" class="kb-pri" data-pri="MEDIUM">MEDIUM</button>
+    <button type="button" class="kb-pri" data-pri="LOW">LOW</button>
+    <span class="kb-match" id="kb-match"></span>
+  </div>
   <div class="kanban" id="kanban">
     <div class="column" data-state="active"><h3><span class="swatch"></span>Active<span class="count"></span></h3><div class="cards"></div></div>
     <div class="column" data-state="blocked"><h3><span class="swatch"></span>Blocked<span class="count"></span></h3><div class="cards"></div></div>
@@ -875,11 +902,25 @@ function renderBacklog(bk, act){
       pctEl.textContent = "—";
     }else{
       pctEl.appendChild(el("span","pct-main", Number(pctOpen).toFixed(1)+"% done · open scope"));
+      if(bk.open_tasks_done!=null && bk.open_tasks_total!=null){
+        pctEl.appendChild(el("span","pct-sub", `(${bk.open_tasks_done.toLocaleString()} / ${bk.open_tasks_total.toLocaleString()})`));
+      }
     }
-    // Keep BOTH ratios available and unambiguously distinguished: open scope
-    // (active+blocked handoffs) vs all scope (incl. completed/archived).
-    if(bk.pct_all_done!=null){
-      pctEl.appendChild(el("span","pct-sub", Number(bk.pct_all_done).toFixed(1)+"% done · all scope"));
+  }
+
+  const pctAll = bk.pct_all_done;
+  const allFill = $("#backlog-all-fill");
+  if(allFill) allFill.style.width = (pctAll==null?0:pctAll)+"%";
+  const allPctEl = $("#backlog-all-pct");
+  if(allPctEl){
+    allPctEl.innerHTML = "";
+    if(pctAll==null){
+      allPctEl.textContent = "—";
+    }else{
+      allPctEl.appendChild(el("span","pct-main", Number(pctAll).toFixed(1)+"% done · all scope"));
+      if(bk.all_tasks_done!=null && bk.all_tasks_total!=null){
+        allPctEl.appendChild(el("span","pct-sub", `(${bk.all_tasks_done.toLocaleString()} / ${bk.all_tasks_total.toLocaleString()})`));
+      }
     }
   }
 
@@ -1615,69 +1656,47 @@ function installZoom(svg, W, H){
   fit();
 }
 
-/* ---------------- dashboard directory strip (RTG-47) ----------------
-   Every registered dashboard + a LIVE transport probe of its server. The strip
-   is NEVER silently empty: an unreachable /api/dashboards, an unreadable
-   registry and a registry that lists nothing each render their own sentence,
-   because "no chips" and "nothing to show" are different facts — the same rule
-   the panel envelopes enforce one level down. */
-function dirPort(){ return location.port || (location.protocol==="https:" ? "443" : "80"); }
-function dirNorm(p){ const s=String(p==null?"":p).replace(/\/+$/,""); return s===""?"/":s; }
-
-function dirError(text){
-  const e = el("span","dir-error",text);
-  return e;
-}
-
-function renderDirectory(d){
-  const host = $("#dash-directory");
-  if(!host) return;
-  host.textContent = "";
-  host.appendChild(el("span","dir-label","dashboards"));
-
-  const rows = Array.isArray(d && d.dashboards) ? d.dashboards : [];
-  const here = dirNorm(location.pathname), port = dirPort();
-  for(const e of rows){
-    if(!e || e.port==null || !e.path) continue;
-    const p = e.probe || {};
-    const a = el("a", "badge " + (p.ok ? "up" : "down"));
-    a.href = `${location.protocol}//${location.hostname}:${e.port}${e.path}`;
-    if(String(e.port)===port && dirNorm(e.path)===here) a.classList.add("here");
-    a.appendChild(el("span","dot"));
-    a.appendChild(el("span",null,String(e.title==null?e.id:e.title)));
-    if(e.owner_repo && e.owner_repo!=="epyc-root")
-      a.appendChild(el("span","repo",String(e.owner_repo)));
-    const probeTxt = p.ok
-      ? `up · HTTP ${p.status_code} · ${p.latency_ms}ms`
-      : `DOWN · ${p.error || "no response"}${p.status_code?` · HTTP ${p.status_code}`:""}`;
-    a.title = `${e.blurb || e.id}\n:${e.port}${e.health_path || "/health"} → ${probeTxt}`;
-    host.appendChild(a);
+/* ---------------- kanban interactive filter ---------------- */
+let _kbPri = "";
+function applyKanbanFilter(){
+  const inp = $("#kb-search");
+  const q = inp ? inp.value.trim().toLowerCase() : "";
+  const cards = document.querySelectorAll("#kanban .card");
+  let shown = 0, total = cards.length;
+  for(const c of cards){
+    const txt = (c.textContent || "").toLowerCase();
+    const priOk = !_kbPri || c.classList.contains("pri-" + _kbPri);
+    const qOk = !q || txt.includes(q);
+    const vis = priOk && qOk;
+    c.classList.toggle("kb-hidden", !vis);
+    if(vis) shown++;
   }
-  if(d && d.error) host.appendChild(dirError(String(d.error)));
-  else if(!rows.length)
-    host.appendChild(dirError("the dashboard directory came back with no entries "
-      + "and no reason — /api/dashboards is answering something this page cannot read."));
+  const m = $("#kb-match");
+  if(m) m.textContent = (q || _kbPri) ? `Showing ${shown} of ${total} cards` : `${total} cards`;
 }
-
-async function loadDirectory(){
-  try{ renderDirectory(await getJSON("/api/dashboards")); }
-  catch(e){
-    const host = $("#dash-directory");
-    if(!host) return;
-    host.textContent = "";
-    host.appendChild(el("span","dir-label","dashboards"));
-    host.appendChild(dirError("directory unavailable — /api/dashboards: " + e
-      + ". This says nothing about whether the other dashboards are up; it says "
-      + "this hub could not tell you."));
-  }
-}
+(function(){
+  const inp = $("#kb-search");
+  if(inp) inp.addEventListener("input", applyKanbanFilter);
+  document.querySelectorAll("#kanban-tools .kb-pri").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      _kbPri = btn.dataset.pri || "";
+      document.querySelectorAll("#kanban-tools .kb-pri").forEach(b=>b.classList.toggle("on", b===btn));
+      applyKanbanFilter();
+    });
+  });
+  document.addEventListener("keydown", ev=>{
+    if(ev.key === "/" && !ev.ctrlKey && !ev.metaKey && !ev.altKey && document.activeElement && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){
+      ev.preventDefault();
+      if(inp) inp.focus();
+    }
+  });
+})();
 
 /* ---------------- boot ---------------- */
-loadBoard(); loadTimeline(); loadGraph(); loadDirectory();
-setInterval(loadBoard, 45000);
+loadBoard().then(applyKanbanFilter); loadTimeline(); loadGraph();
+setInterval(()=>loadBoard().then(applyKanbanFilter), 45000);
 setInterval(loadTimeline, 120000);
 setInterval(loadGraph, 120000);
-setInterval(loadDirectory, 30000);
 </script>
 </body>
 </html>
