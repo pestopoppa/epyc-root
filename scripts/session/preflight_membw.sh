@@ -7,7 +7,7 @@ set -euo pipefail
 # Replaces hsmp.py (/dev/hsmp absent).
 #
 # Usage:
-#   scripts/session/preflight_membw.sh [--all-quarters] [--out PATH] [--min-node 105] [--min-socket 420] [--max-dimm-c 80]
+#   scripts/session/preflight_membw.sh [--all-quarters] [--out PATH] [--min-node 105] [--min-socket 420] [--max-dimm-c 80] [--reclaim-stale-cache DIR]...
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 STREAM_BIN="${STREAM_BIN:-${REPO_ROOT}/scripts/membw/stream}"
@@ -19,6 +19,7 @@ MIN_SOCKET_GBS=420
 MAX_DIMM_C=80
 GIB=2.0
 REPS=8
+RECLAIM_DIRS=()
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -29,9 +30,19 @@ while [[ $# -gt 0 ]]; do
     --max-dimm-c) MAX_DIMM_C="$2"; shift 2 ;;
     --gib) GIB="$2"; shift 2 ;;
     --reps) REPS="$2"; shift 2 ;;
+    --reclaim-stale-cache) RECLAIM_DIRS+=("$2"); shift 2 ;;
     *) echo "Unknown arg: $1" >&2; exit 2 ;;
   esac
 done
+
+RECLAIM_JSON=""
+if [[ ${#RECLAIM_DIRS[@]} -gt 0 ]]; then
+  RECLAIM_ARGS=()
+  for d in "${RECLAIM_DIRS[@]}"; do
+    RECLAIM_ARGS+=(--reclaim-dir "$d")
+  done
+  RECLAIM_JSON="$(python3 "${REPO_ROOT}/scripts/session/preflight_membw_numa.py" "${RECLAIM_ARGS[@]}")"
+fi
 
 if [[ ! -x "$STREAM_BIN" ]]; then
   echo "Building $STREAM_BIN from $STREAM_SRC ..." >&2
@@ -79,12 +90,14 @@ fi
 SOCK_GEMV="$(parse_metric "$SOCK_OUT" "gemv-2560")"
 SOCK_TRIAD="$(parse_metric "$SOCK_OUT" "triad")"
 
-# 3. Collect thermal telemetry (CPU k10temp, GPU amdgpu, and any exposed DIMM/SPD/IPMI sensors)
-#    and evaluate pass/fail cleanly in Python.
+# 3. Collect thermal telemetry (CPU k10temp, GPU amdgpu, and any exposed DIMM/SPD/IPMI sensors),
+#    per-NUMA-node meminfo (MemFree / Inactive(file)), and evaluate pass/fail cleanly in Python.
+PYTHONPATH="${REPO_ROOT}:${PYTHONPATH:-}" RECLAIM_JSON="$RECLAIM_JSON" \
 python3 - "$OUT_JSON" "$MIN_NODE_GBS" "$MIN_SOCKET_GBS" "$MAX_DIMM_C" \
   "$Q0_READ" "$Q0_GEMV" "$Q0_TRIAD" "$Q1_READ" "$Q2_READ" "$Q3_READ" \
   "$SOCK_READ" "$SOCK_GEMV" "$SOCK_TRIAD" <<'PY'
 import datetime, glob, json, os, pathlib, shutil, subprocess, sys
+from scripts.session.preflight_membw_numa import collect_numa_meminfo, detect_pagecache_pressure
 
 (out_path, min_node, min_sock, max_dimm_c,
  q0_r, q0_g, q0_t, q1_r, q2_r, q3_r,
@@ -146,6 +159,11 @@ for k, v in thermals["dimm_temps_c"].items():
     if v >= max_dimm_c:
         failures.append(f"PREFLIGHT_FAIL_DIMM_THERMAL: {k} = {v:.1f}C >= {max_dimm_c:.1f}C limit (85C alarm)")
 
+numa_meminfo = collect_numa_meminfo()
+warnings = detect_pagecache_pressure(numa_meminfo)
+reclaim_raw = os.environ.get("RECLAIM_JSON", "").strip()
+reclaim_info = json.loads(reclaim_raw).get("reclaim") if reclaim_raw else None
+
 rec = {
     "schema": "epyc.preflight_membw.v1",
     "era": "post-2026-11-29-ddr5-5600-df-interleave-on",
@@ -167,7 +185,10 @@ rec = {
         "socket_96t_gemv_2560": f_or_none(s_g),
         "socket_96t_triad": f_or_none(s_t),
     },
+    "numa_meminfo": numa_meminfo,
+    "pagecache_reclaim": reclaim_info,
     "thermals": thermals,
+    "warnings": warnings,
     "status": "PASS" if not failures else "FAIL",
     "failures": failures,
 }
