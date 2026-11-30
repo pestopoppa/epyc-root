@@ -20,9 +20,10 @@ Retired ROOT publication custody: `/mnt/raid0/llm/tmp/codex-ni-root-legacy-retir
 
 ### Backlog
 
-- [ ] **WIKI-LINT-NONVIDYA-STALENESS-1** [non-inference] Upgrade `lint_wiki.py` to check `wiki/*.md` staleness against `wiki/source_manifest.json`, replace quarantined Vidya `cite-check` / missing `contradiction_queue.jsonl` with direct `research/intake_index.yaml` `dive-overturned` citation checks, and add `--wiki-diff-brief` (`intake-3189`, `intake-3190`).
+- [x] **WIKI-LINT-NONVIDYA-STALENESS-1** [non-inference] Upgrade `lint_wiki.py` to check `wiki/*.md` staleness against `wiki/source_manifest.json`, replace quarantined Vidya `cite-check` / missing `contradiction_queue.jsonl` with direct `research/intake_index.yaml` `dive-overturned` citation checks, and add `--wiki-diff-brief` (`intake-3189`, `intake-3190`). ✅ 2026-11-30 DONE (`epyc-root` `e9ac4c98f`; `.claude/skills/project-wiki/scripts/lint_wiki.py`, `tests/test_lint_wiki_staleness.py`): `12/12` pytest PASS; zero Vidya calls, `source_manifest.json` staleness check, `intake_index.yaml` `dive-overturned` citation checks, and `--wiki-diff-brief` verified
       · done when: `lint_wiki.py` runs cleanly with zero Vidya calls, flags stale `wiki/*.md` pages and `dive-overturned` citations on fixture tests, and emits `--wiki-diff-brief` output
       · gate: none        · inputs: `handoffs/active/knowledge-pipelines.md` `.claude/skills/project-wiki/scripts/lint_wiki.py`
+  - 2026-11-30 (Checkpoint #9, `epyc-root` `e9ac4c98f`, `progress/2026-11/2026-11-30.md` §7): Upgraded `.claude/skills/project-wiki/scripts/lint_wiki.py` + `tests/test_lint_wiki_staleness.py` (`12/12` pytest PASS) with zero Vidya calls, `wiki/source_manifest.json` staleness checks, direct `research/intake_index.yaml` `dive-overturned` citation checks, and `--wiki-diff-brief` output.
 
 ## Track: colbert-reranker-web-research
 

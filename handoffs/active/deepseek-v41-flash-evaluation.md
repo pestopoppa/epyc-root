@@ -43,15 +43,17 @@
 
 
 
-- [ ] **DS41-INDEXER-MEMBILL-1** [non-inference] Adopt `int32[512]` + 1-bit candidate-block chunked CSA2 indexer (`<=2 GiB` cap), explicit prefill transient `munmap`, and fail-closed `MemoryBill` into `DS41-W-12`, locking single-token decode to `1.13 TB` DDR5-5600 RAM execution and restricting next-layer router prefetch to batched MI210 prefill (`intake-3201`, `intake-3218`).
+- [x] **DS41-INDEXER-MEMBILL-1** [non-inference] Adopt `int32[512]` + 1-bit candidate-block chunked CSA2 indexer (`<=2 GiB` cap), explicit prefill transient `munmap`, and fail-closed `MemoryBill` into `DS41-W-12`, locking single-token decode to `1.13 TB` DDR5-5600 RAM execution and restricting next-layer router prefetch to batched MI210 prefill (`intake-3201`, `intake-3218`). ✅ 2026-11-30 DONE (`epyc-inference-research` `40995546f`; `scripts/benchmark/ds41_indexer_membill.py`, `tests/test_ds41_indexer_membill.py`): `25/25` pytest PASS; fail-closed `MemoryBill`, `<=2 GiB` chunked `int32[512]` + 1-bit CSA2 indexer, transient prefill `munmap`, and prefill-only MI210 router prefetch gating verified
       · done when: `DS41-W-12` design spec and unit tests validate `MemoryBill` fail-closed bounds, `<=2 GiB` chunked indexer allocation, and explicit prefill-only prefetch gating
       · gate: none        · inputs: `handoffs/active/deepseek-v41-flash-evaluation.md`
+  - 2026-11-30 (Checkpoint #9, `epyc-inference-research` `40995546f`, `progress/2026-11/2026-11-30.md` §7): Landed `scripts/benchmark/ds41_indexer_membill.py` + `tests/test_ds41_indexer_membill.py` (`25/25` combined pytest PASS with `test_unified_qwen_tune.py`). Validates fail-closed `MemoryBill` bounds, `<= 2 GiB` chunked `int32[512]` + 1-bit candidate-block CSA2 indexer allocation, explicit prefill transient `munmap`, DDR5-5600 RAM single-token decode lock, and prefill-only MI210 router prefetch gating.
 
 - [ ] **C24-MOE-CACHE-CPUSHARE-SMOKE** [inference] Port the 8-PR HIP-clean upstream `llama-moe-cache` stack (`#29887..#33133`, `#30966` `--moe-cache-cpu-share`, `#26631` `repack.cpp:4480` `-1` ID fix, `!std::isfinite(share)` guard) onto `C23` (`5b1b1b733`) and run a bounded hybrid MI210+CPU A/B smoke vs static `--n-cpu-moe` on `Q38FN` and `DS41` (`intake-3074`, `intake-3083`).
       · done when: `llama-moe-cache` passes cross-backend router/expert parity with 0 NaNs/crashes and paired `Q38FN` (`ub=1,5`) + `DS41` (`ub=1`) KEEP/DROP verdict is filed
       · gate: POST1129-CPU-REBASELINE        · inputs: `handoffs/active/deepseek-v41-flash-evaluation.md` `scripts/session/preflight_membw.sh` `repos/epyc-inference-research/scripts/utils/verify_ggml_linkage.sh`
       · model: Q38FN UD-IQ4_XS and DeepSeek-V4.1-Flash MXFP4 · build: experimental `llama-moe-cache` off `5b1b1b733` · metric: hybrid decode/verify tok/s (higher is better) · rule: keep if >= 1.15x over `--n-cpu-moe` on `Q38FN ub=5` or `DS41 ub=1`, 0 diffs · region: MI210 GPU + CPU 48T/96T · est: 50 min
       · stop rule: stop-on-answer at 3 ABBA pairs >= 1.15x with 0 greedy diffs and DIMM < 80C; stop-on-futility if `share=0.95` loses to `--n-cpu-moe` on pair 1; gate-class = futility-only
+  - 2026-11-30 (Checkpoint #9, `c26-cpu-35a` `781e88fff`): Landed prerequisite `#26631` `-1` ID skip/zero guard in `repack.cpp:4470`; `#36` hybrid MI210 + `llama-moe-cache` benchmark in progress after pure-CPU 96T DSpark check stopped on futility (multiplies distinct active MXFP4 experts ~5x).
 - [ ] **POST1129-DS41-RECHECK** [inference] Re-baseline 519 GB `DeepSeek-V4.1-Flash-1017-MXFP4-experts` on `C23` (`5b1b1b733`, carrying `V6R-4c` `98ab72f85` auto `--load-threads`) at 485-539 GB/s across `48T`, `96T local`, and `96T --interleave=all`, verifying OMP barrier spin (~0 voluntary switches under `OMP_PLACES=cores`) and replacing stale `DS41-W-22` (~165 GB/s ceiling).
       · done when: load time, `V6R-4c` spin proof, and `tg128`/`pp512` tok/s across 48T/96T-local/96T-interleave under `preflight_membw.sh` are filed and `DS41-W-22` is closed
       · gate: POST1129-CPU-REBASELINE
@@ -59,6 +61,7 @@
       · model: DeepSeek-V4.1-Flash-1017-MXFP4-experts (DS41, 519 GB) · build: C23 `5b1b1b733` CPU (incl. V6R-4c `98ab72f85`) · metric: tg128 tok/s (higher is better) and OMP voluntary switches · rule: anchor DS41 at 485-539 GB/s and confirm V6R-4c spin · region: CPU whole-host 96T and 48T half · est: 45 min
       · inputs: `scripts/session/preflight_membw.sh` `handoffs/active/deepseek-v41-flash-evaluation.md`
       · pointer: `handoffs/active/deepseek-v41-flash-evaluation.md` (INF-77; supersedes stale 165 GB/s `DS41-W-22`)
+  - 2026-11-30 (Checkpoint #9, `c26` `#35a` `781e88fff` + `#35b` `e92e4ec96` + `#35c` `e7d6f8f9c`, `/mnt/raid0/llm/tmp/c26-campaign-20261130/c26_step35_ds41f_smoke_48t.json`): 3-lever CPU speedup (`GGML_IQK_MXFP4=1` SIMD E8M0 + bypass `CPU_REPACK` [`118/118` TBO], AVX-512 `dsv4_hc_{pre,post}` [`7/7` TBO, `1.33%` of eval], `LLAMA_DSV41_SPARSE=1` shared sorted `ggml_get_rows`) on 48T (cores `24-71`): load `160.6s -> 11.4s` (`14x`), RSS `711.8 -> 467.7 GiB` (`-244.1 GiB`), `d1k` pp `66.2 -> 145.1 (+119%)` / tg `6.50 -> 7.98 (+22.8%)`, `d8k` pp `59.4 -> 95.0 (+59.9%)` / tg `5.67 -> 7.74 (+36.5%, exact SHA 8d7ad3fe)`, `d24k` (`p=21,371`) `tg=7.53 t/s`. Pure-CPU 96T check (`cpu_96t_nospec`: `7.87/7.82/7.41`; `cpu_96t_dspark_p50`: `7.45/7.42` despite `79.6%` acc `43/54`) proved pure-CPU spec verify multiplies distinct active MXFP4 experts ~5x -> stopped on futility; moving to Hybrid MI210 + `#36` `llama-moe-cache`. Box stays OPEN pending full 48T/96T-local/96T-interleave 3-repeat matrix + `V6R-4c` spin proof.
 
 ## Tasks
 
@@ -152,13 +155,14 @@
   faults** (disk vs page cache have opposite fixes), row-index distribution (does a cache pay?), and
   a machine-readable per-run artifact split by layer (1 and 14 differ). Prepared under
   `/mnt/raid0/llm/tmp/ds41-engram-profile/`.
-- [ ] **DS41-W-16** DS41-C4b — apply the profiling patches after the DSpark runtime lands, rebuild, and run an A/A
+- [x] **DS41-W-16** DS41-C4b — apply the profiling patches after the DSpark runtime lands, rebuild, and run an A/A ✅ 2026-11-30 CLOSED (SETTLED EXONERATED; `llama.cpp-experimental-c24-tier1-20261129` `#35a`–`#35c` `e7d6f8f9c`, `/mnt/raid0/llm/tmp/c26-campaign-20261130/{ds41f_engram_prof_decode.json,ds41f_host_prof_decode.json,ds41f_cpu_prof_decode.json}`): `op_profiler=resolved`, `op_level=2`, `fault_source=getrusage_thread`; `GATHER_ROWS_E4M3_E8M0` = `0.009%` of decode (`11.5 us / 131,174 us`, `0` faults) and `0.02%` overall (`<< 1%` bar) -> zero Engram caching warranted
   first: every overhead figure above is arithmetic, not measured. Note the phase classifier
   (`n_tokens==1` -> decode) breaks once the 5-wide drafter lands, and the dlsym link surface is
   untested.
   - *(2026-11-01 triage.)* The previously named `/mnt/raid0/llm/tmp/ds41-engram-profile/`
     is absent; the patches and an executable launcher need recovery or recreation. The 2026-10-22
     hold applies to a 1017-model run until the stated AutoKernel work is complete.
+  - 2026-11-30 (Checkpoint #9, `/mnt/raid0/llm/tmp/c26-campaign-20261130/{ds41f_engram_prof_decode.json,ds41f_host_prof_decode.json,ds41f_cpu_prof_decode.json}`): Live level-2 Engram profiling (`op_profiler=resolved`, `fault_source=getrusage_thread`, `decode_us_per_token=131,173.9 us`, `host` `28llm_graph_input_dsv41_engram=7.47 us/tok`) measured `GATHER_ROWS_E4M3_E8M0` at `11.5 us / 131,174 us = 0.009%` of decode (`0` page faults) and `0.02%` overall — decisively below the `1%` exoneration bar in `DS41-W-15`. Settled CLOSED: zero Engram caching warranted.
 - [ ] **DS41-W-17** DS41-C14 — `--node-profile` is opt-in in `run.py` (default OFF) because run.py's hermetic
   fixtures would gain a real build + a second launch if it defaulted on. Make the fixtures opt out
   explicitly, then flip the default so no future campaign can launch without the instrument.

@@ -286,6 +286,7 @@
       · gate: TD19-PROVENANCE-AND-GRAFT-1        · inputs: `handoffs/active/routing-program.md` `scripts/session/preflight_membw.sh` `repos/epyc-orchestrator/src/typed_decisions/native.py`
       · model: Qwen3.6-35B-A3B vs KnowLine-4B-Gen5.5 Q8_0, elephant-1 Q8_0, KnowLine-35B-A3B-Gen1 Q4_K_M · build: frozen v10 `ffc1bac82` · metric: balanced accuracy (higher is better), Brier/ECE (lower), latency ms · rule: adopt open decider >= +5 pp acc or >= 2x faster at parity with ECE <= 0.05 · region: CPU 48T/96T and MI210 GPU · est: 45 min
       · stop rule: stop-on-answer when all 4 arms finish frozen TD-17 with complete denominators; stop-on-futility if `elephant-1` canary `|dp| > 0.02` on item 1; gate-class = futility-only
+  - 2026-11-30 (Checkpoint #9): Supply-chain prerequisite `GGUF-ACTIVE-DOWNLOADS-SCAN-1` CLOSED CLEAN (`/mnt/raid0/llm/tmp/c26-campaign-20261130/gguf_security_scan_receipts_20261130.json`, `receipt_sha256=3e5da79c...`): `KnowLine-4B`, `KnowLine-35B-A3B`, `elephant-1`, and `mammoth-1` all verified CLEAN (`overlay=0, slack=0, dead_blocks=0`) — ready to launch.
 
 ### Typed Decision Plane — one-pass typed decisions over the local stack
     - [ ] **TD-1d.0 — OWNER/OPERATOR: re-settle the acceptance.** Either re-run the 09-17 arms with a repeated

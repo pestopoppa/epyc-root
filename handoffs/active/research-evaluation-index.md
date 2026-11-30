@@ -12,7 +12,7 @@
 |----|-------|---------|-------------|------|
 | EVL-02 | model evaluation queue | [model-evaluation-queue.md](model-evaluation-queue.md) | Run AMSB-C390-1 Coder390 vs 27B same-harness A/B & INK2-INKBLOT-ART, then EffiBench-X decision (UNIFIED-QWEN-TUNE-SCRIPT-1 done b7ac4830b) | — |
 | EVL-08 | canonical judge suite revamp | [benchmark-suites.md](benchmark-suites.md) | Coordinate CJ-13 live agreement/cost acceptance with its MI210 owner; retain CJ-16's separate cascade evaluation | — |
-| EVL-14 | eval tower verification | [eval-tower-program.md](eval-tower-program.md) | Extend Eval Tower summary schema validator & EV-30 SQLite verifier/safety-penalty contract (EV-CENSOR-DENOM-MAJK-1); retain EV-PROTO | — |
+| EVL-14 | eval tower verification | [eval-tower-program.md](eval-tower-program.md) | Finish EV-CENSOR-DENOM-MAJK-1 Eval Tower validator & EV-30 SQLite contract (EV-JUDGE-STATS-DUAL-1 585bc5cfe & EV-PETRI fcffbd146 closed) | — |
 
 ## Rows (generated)
 

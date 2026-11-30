@@ -10,7 +10,7 @@
 
 | ID | Track | Handoff | Next action | Deps |
 |----|-------|---------|-------------|------|
-| PIP-04 | internal kb rag | [knowledge-pipelines.md](knowledge-pipelines.md) | Only PIP02-PADDLE-STACK-ENTRY remains (after v11 promotion, before Autopilot relaunch; bundle LightOnOCR entry) | INF-83 |
+| PIP-04 | internal kb rag | [knowledge-pipelines.md](knowledge-pipelines.md) | Run PIP02-PADDLE-STACK-ENTRY post-v11 before Autopilot relaunch (WIKI-LINT-NONVIDYA-STALENESS-1 e9ac4c98f closed); AEI-KB-BREADCRUMB-AB | INF-83 |
 
 ## Rows (generated)
 

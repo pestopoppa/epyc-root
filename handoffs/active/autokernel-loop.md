@@ -40,6 +40,7 @@
       · done when: all five fixes land with unit tests covering framing parity across seats, >20 KB diff escalation, GPU hypothesis guard, model-family detection, and cumulative diff check passing 100%
       · gate: none        · inputs: `handoffs/active/autokernel-loop.md` `repos/epyc-inference-research/scripts/kernel_rnd/autokernel/loop/actors.py`
   - 2026-11-30: `epyc-inference-research` `e8b2907c1` landed 4/5 fixes (`actors.py`, `test_actors_framing_diff_harden.py`; 61/61 new + 698/698 suite PASS). Open: #5 cumulative `production_ref..candidate` diff review at `ValidationBatch` freeze (`AKX-P3a`).
+  - 2026-11-30 (Checkpoint #9): Leg 5 cumulative `production_ref..candidate` diff audit engine (`audit_cumulative_git_diff`, `17/17` pytest PASS) landed in `epyc-inference-research` `fcffbd146` (`scripts/eval/petri_awareness_hygiene.py`, closing `EV-PETRI-AWARENESS-HYGIENE-1`); wiring into `autokernel/loop/actors.py` `ValidationBatch` freeze awaits `op-ak-hold` lift.
 - [ ] **AK-EVAL-FUT — futility-only interim looks in bench.compare and serving matched A/B** [non-inference]
       Add `loop/futility.py` (pure), checked after each complete pair from pair 2: stop as `measured_null`
       (`stop_reason: futility`) when mean pair log-ratio + z·σ_pair/√k < bar, σ_pair from the surface's stored
