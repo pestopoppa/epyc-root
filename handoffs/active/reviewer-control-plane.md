@@ -90,6 +90,10 @@
 ## Track: reviewer-escalation-and-human-gate-policy
 
 ### Reviewer Control Plane — Escalation & Human-Gate Policy (H7, stub-grade)
+
+- [ ] **RCP-CONTROL-TWO-REGIME-1** [non-inference] Codify the AI-Control and SHADE-Arena monitor protocol into `reviewer-control-plane.md` (`HG-1`, `HG-4`, `HG-9`, `RA-13a`): enforce the two-regime CoT/justification policy (strip author justifications on patch/decision review; retain server-side thinking+tool traces for trajectory monitoring while treating clean CoT as non-exculpatory), require FPR-pinned ROC (`TPR@1%FPR`, `TPR@5%FPR`) plus no-CoT logprob calibration comparison, add top-k% tail-ranked `HG-4` auditing with a `p = 0.03` binomial FPR-exhaustion breaker and `1/(1-c)` heavy-tail fusion, and prioritize prompt tuning plus independent K-of-M end-of-trajectory averaging over turn-by-turn or note-passing (`intake-3067`, `intake-3068`, `intake-3078`, `intake-3086`, `intake-3087`).
+      · done when: reviewer control-plane policy spec and calibration harness tests enforce two-regime stripping/retention, FPR-pinned ROC thresholds, `p=0.03` breaker, and `1/(1-c)` fusion with unit tests passing 100%
+      · gate: none        · inputs: `handoffs/active/reviewer-control-plane.md` `handoffs/active/eval-tower-program.md`
 - [ ] **HG-1 — Threshold policy** from H4/H5 reliability-by-confidence-bucket curves (per-domain).
       · class: non-inference
       · done when: a per-domain threshold policy and supporting reliability-by-confidence-bucket curves are recorded

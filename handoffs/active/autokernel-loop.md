@@ -35,6 +35,10 @@
 ## Track: autokernel-research-loop
 
 ### Backlog
+
+- [ ] **AK-EVAL-FRAMING-DIFF-HARDEN** [non-inference] Fix four live audit gaps in `epyc-inference-research/scripts/kernel_rnd/autokernel/loop/actors.py`: align prompt framing across seats (remove Claude-only `_CLAUDE_SANDBOX_NOTE` asymmetry at L116-123,210-220), fail-closed or escalate `REQUIRES_HUMAN_CODE_REVIEW` when `git diff HEAD --` exceeds `diff[:20000]` (L3648), mirror the CPU non-speculative hypothesis-review guard (L3616-3621) onto GPU (L3622-3625), derive `same_family`/`different_family` (L3598-3600) from model family instead of CLI harness name, and add cumulative `production_ref..candidate` diff review at `ValidationBatch` freeze (`AKX-P3a`) (`intake-3055`, `intake-3067`, `intake-3068`, `intake-3087`).
+      · done when: all five fixes land with unit tests covering framing parity across seats, >20 KB diff escalation, GPU hypothesis guard, model-family detection, and cumulative diff check passing 100%
+      · gate: none        · inputs: `handoffs/active/autokernel-loop.md` `repos/epyc-inference-research/scripts/kernel_rnd/autokernel/loop/actors.py`
 - [ ] **AK-EVAL-FUT — futility-only interim looks in bench.compare and serving matched A/B** [non-inference]
       Add `loop/futility.py` (pure), checked after each complete pair from pair 2: stop as `measured_null`
       (`stop_reason: futility`) when mean pair log-ratio + z·σ_pair/√k < bar, σ_pair from the surface's stored

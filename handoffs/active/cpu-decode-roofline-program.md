@@ -101,6 +101,22 @@ per launch · no hot absolute compared against a cold one.
 ## Track: cpu-decode-roofline-program
 
 ### Backlog
+
+- [ ] **POST1129-CPU-HUGEPAGE-TLB-PROBE** [inference] Measure paired `GGML_NOHUGEPAGE=0|1` plus size-thresholded `MADV_NOHUGEPAGE` (`< 32 MiB` only, `MADV_HUGEPAGE` `>= 32 MiB`) with `perf stat -e dTLB-load-misses,dTLB-loads,iTLB-load-misses` under local, 48T half, and 24T quarter placement on `C23` (`5b1b1b733`) to resolve the 4 KiB file-backed `mmap()` dTLB ceiling (`12 MiB` vs `6 GiB` L2 dTLB reach on Zen 5) left unmeasured by `GGML_NOHUGEPAGE_PROCESS` (`intake-3076`).
+      · done when: paired `GGML_NOHUGEPAGE=0|1` and thresholded-THP tok/s, `dTLB-load-misses`, `/proc/<pid>/smaps_rollup` `FilePmdMapped`/`AnonHugePages`, and peak DIMM temp < 85C are filed with a KEEP/DROP setting for `model_registry.yaml`
+      · gate: POST1129-CPU-REBASELINE        · inputs: `scripts/session/preflight_membw.sh` `handoffs/active/cpu-decode-roofline-program.md` `repos/epyc-orchestrator/orchestration/model_registry.yaml`
+      · model: Q38FN UD-IQ4_XS and Qwen3.6-35B-A3B Q8_0 · build: C23 `5b1b1b733` CPU build (plus optional threshold patch) · metric: decode tok/s and dTLB miss rate (higher tok/s is better) · rule: keep policy achieving >= +1.5% tok/s with 0 NUMA stranding regression · region: CPU 48T half and 96T whole-host · est: 25 min
+      · stop rule: stop-on-answer when 3 ABBA pairs complete with `preflight_membw.sh` >= 420 GB/s and DIMM temp < 80C; stop-on-futility if `FilePmdMapped == 0` under all arms or delta < +0.5% on pair 1; gate-class = futility-only
+
+- [ ] **C24-ZEN5-Q80-IQ4XS-SIMD-SCALES** [inference] Eliminate the `iqk_gemm_kquants.cpp:1422` (`mul_mat_iq4_xs_r8_q8_k`) stack-union store-forwarding stall via ZMM permute/alignr (`#33255` principle) and port `#30036`'s `^0x80` + `comp`-seeded `6x32` ZMM `vpdpbusd` micro-kernel into `iqk_gemm_legacy_quants.cpp` for `Q8_0` verify `ne11 = 2..31`, then run a bounded Zen 5 smoke (`intake-3054`, `intake-3075`, `intake-3085`).
+      · done when: `test-backend-ops` passes 100% for `IQ4_XS` and `Q8_0` across `ne11=1..64` and paired Zen 5 `Q38FN` + `Q8_0` `ne11=5,8,16` KEEP/DROP verdict is filed
+      · gate: POST1129-CPU-REBASELINE        · inputs: `scripts/session/preflight_membw.sh` `handoffs/active/cpu-decode-roofline-program.md` `repos/epyc-inference-research/scripts/utils/verify_ggml_linkage.sh`
+      · model: Q38FN UD-IQ4_XS and Qwen3.6-35B-A3B Q8_0 · build: experimental IQK Zen 5 off `5b1b1b733` · metric: op GFLOP/s and MTP verify tok/s (higher is better) · rule: keep if op >= +5% or e2e >= +1.5%, 0 TBO fails · region: CPU 48T half and 96T whole-host · est: 40 min
+      · stop rule: stop-on-answer at 3 ABBA pairs >= +5% op or >= +1.5% e2e with DIMM < 80C; stop-on-futility if op speedup < +2% on `test-backend-ops perf`; gate-class = futility-only
+
+- [ ] **C24-CPU-BPE-TOK-BUNDLE** [non-inference] Re-anchor `TOK-BPE-TIME-1` onto `C23` (`5b1b1b733`) noting upstream `#32859` (`intake-2829`) merged `2026-11-24` (`2a487782f`) and all five served Qwen3.6/3.8 GGUFs use `tokenizer.ggml.pre = qwen35` (`byte_encode = true`, identical hot path to `qwen2`), and if 100k-token prompt tokenization is >= 2% of cached-turn TTFT (or as clean C24 hygiene) port `#32859` + `#33164` (`a43d06e`) with `test-tokenizer-0` (`qwen2`, `qwen35`) and a 20-prompt token-ID identity check (`intake-3059`, `intake-2829`).
+      · done when: 100k-token timing on `C23` is recorded and either the `#32859`+`#33164` port passes `test-tokenizer-0-qwen2`/`qwen35` + 20-prompt 0-diff identity check or is closed with measured share < 2%
+      · gate: TOK-BPE-TIME-1        · inputs: `handoffs/active/cpu-decode-roofline-program.md` `repos/epyc-orchestrator/orchestration/model_registry.yaml`
 - [ ] **TOK-BPE-TIME-1** [non-inference] Time tokenization of one real 100k-token orchestrator prompt with the vocab only (no weights, one core, seconds) on the Qwen3.8-27B and Qwen3.6-35B-A3B vocabularies at C19 a6a32c1 (intake-2829#00, intake-2829#04, intake-2829#05). Compare with the cached-turn TTFT of the same roles from existing rows. If tokenization is under 2% of cached-turn TTFT, close the upstream #32859 port; if 2% or more, port it as one commit on an experimental branch after upstream human review, with test-tokenizer-0 for qwen2 and qwen35 and a token-id diff on 20 real prompts.
       · done when: per-vocab tokenize ms and share of cached-turn TTFT recorded under this box with the port closed or filed
       · gate: none

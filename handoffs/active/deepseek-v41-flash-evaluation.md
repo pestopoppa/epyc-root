@@ -41,6 +41,12 @@
 
 ### Post-2026-11-29 DDR5-5600 / DF-ON Re-Baseline
 
+
+- [ ] **C24-MOE-CACHE-CPUSHARE-SMOKE** [inference] Port the 8-PR HIP-clean upstream `llama-moe-cache` stack (`#29887..#33133`, `#30966` `--moe-cache-cpu-share`, `#26631` `repack.cpp:4480` `-1` ID fix, `!std::isfinite(share)` guard) onto `C23` (`5b1b1b733`) and run a bounded hybrid MI210+CPU A/B smoke vs static `--n-cpu-moe` on `Q38FN` and `DS41` (`intake-3074`, `intake-3083`).
+      · done when: `llama-moe-cache` passes cross-backend router/expert parity with 0 NaNs/crashes and paired `Q38FN` (`ub=1,5`) + `DS41` (`ub=1`) KEEP/DROP verdict is filed
+      · gate: POST1129-CPU-REBASELINE        · inputs: `handoffs/active/deepseek-v41-flash-evaluation.md` `scripts/session/preflight_membw.sh` `repos/epyc-inference-research/scripts/utils/verify_ggml_linkage.sh`
+      · model: Q38FN UD-IQ4_XS and DeepSeek-V4.1-Flash MXFP4 · build: experimental `llama-moe-cache` off `5b1b1b733` · metric: hybrid decode/verify tok/s (higher is better) · rule: keep if >= 1.15x over `--n-cpu-moe` on `Q38FN ub=5` or `DS41 ub=1`, 0 diffs · region: MI210 GPU + CPU 48T/96T · est: 50 min
+      · stop rule: stop-on-answer at 3 ABBA pairs >= 1.15x with 0 greedy diffs and DIMM < 80C; stop-on-futility if `share=0.95` loses to `--n-cpu-moe` on pair 1; gate-class = futility-only
 - [ ] **POST1129-DS41-RECHECK** [inference] Re-baseline 519 GB `DeepSeek-V4.1-Flash-1017-MXFP4-experts` on `C23` (`5b1b1b733`, carrying `V6R-4c` `98ab72f85` auto `--load-threads`) at 485-539 GB/s across `48T`, `96T local`, and `96T --interleave=all`, verifying OMP barrier spin (~0 voluntary switches under `OMP_PLACES=cores`) and replacing stale `DS41-W-22` (~165 GB/s ceiling).
       · done when: load time, `V6R-4c` spin proof, and `tg128`/`pp512` tok/s across 48T/96T-local/96T-interleave under `preflight_membw.sh` are filed and `DS41-W-22` is closed
       · gate: POST1129-CPU-REBASELINE

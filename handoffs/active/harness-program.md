@@ -463,6 +463,10 @@ Retired ROOT publication custody: `/mnt/raid0/llm/tmp/codex-ni-root-legacy-retir
 ## Track: agentic-serving-harness-fixes
 
 ### Backlog
+
+- [ ] **HARNESS-KERNEL-FLOOR-EBPF-1** [non-inference] Advance `broker-v6` (`Landlock` + `seccomp` + exact-endpoint network/netns isolation + cgroup/child-process taint) beneath userspace `src/tool_policy.py` (`177fef8d`) for live REPL and worker tool execution, mandate separate model-only and floor-inclusive false-deny/recall reporting in harness security evals, and produce a design spec for an optional sub-10 us deterministic fixed-point INT8 + arithmetic-shift + LUT-sigmoid shared-header CPU sidecar guard (`500/500 0-LSB` cross-implementation parity) (`intake-3057`, `intake-3078`, `intake-3086`).
+      · done when: `broker-v6` live worker isolation test denies unauthorized filesystem/egress from spawned child processes (including `setsid`/IPC siblings), security eval schema prints both model-only and floor-inclusive metrics, and fixed-point guard spec is filed under `docs/design/`
+      · gate: none        · inputs: `handoffs/active/harness-program.md` `repos/epyc-orchestrator/src/tool_policy.py` `docs/reports/ufh14-b4c-isolation-20261104/broker-v6-result.json` `docs/reports/hr-compaction-authority-20261129.md`
 - [ ] **UFH14-A5.** Phase A verdict: which fixes measurably change P(keep), wall time and prefill seconds on the 27B. Wire the results to the belief kernel; VB-DS41-C95 already exists, so extend it rather than adding a new ladder.
       · class: non-inference
       · section: Phase A — demonstrate on the 27B (production Qwen3.8-27B Q8_0, DFlash2, :8083)

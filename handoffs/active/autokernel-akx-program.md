@@ -88,6 +88,10 @@
 ## Track: autokernel-all-devices-all-dimensions
 
 ### Backlog
+
+- [ ] **C24-HIP-STATIC-SPILL-GATE** [non-inference] Implement a zero-GPU static `gfx90a` register, AGPR, scratch-frame, LDS, and occupancy regression gate combining a `<1 s` ccache-safe post-link `NT_AMDGPU_METADATA` ELF extractor over `libggml-hip.so` and `.co` blobs with an extended `#32365` Clang `.opt.yaml` parser (`-Xarch_device -fsave-optimization-record=yaml -Xarch_device -foptimization-record-passes=kernel-resource-usage`, adding `NumAGPR`, `ScratchSize`, `BytesLDS`, `NumSGPR`, `DynamicStack`) for C24+ MI210 kernel folds (`intake-3062`).
+      · done when: CLI script runs on `C23` (`5b1b1b733`) `libggml-hip.so` in < 5 s, emits JSON kernel resource table including `NumAGPR` and `ScratchSize` (flagging `fattn-vec` 144 B private frame), and unit tests verify non-zero exit on synthetic VGPR spill, AGPR overflow, or ScratchSize increase
+      · gate: none        · inputs: `handoffs/active/autokernel-akx-program.md` `handoffs/active/rocm-kernel-authoring.md`
 - [ ] **AKX-WAVE64-REDUCE-CODEGEN** [non-inference] Compare retained MI210 TileLang build failures and archived reduction code with the tagged single-wave workspace predicate, recording exact compatibility requirements before any native trial.
       · done when: AKX-WAVE64-REDUCE-CODEGEN.json contains the pinned incumbent, inputs, per-item outcomes, missing cases and disposition under the acceptance conditions above.
       · gate: none
