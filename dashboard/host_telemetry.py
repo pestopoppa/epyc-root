@@ -12,6 +12,7 @@ import time
 from typing import Any
 
 _PREV_CPU: tuple[float, int, int] | None = None
+_PREV_CORES: dict[int, tuple[int, int]] = {}
 
 
 def _read_text(path: str) -> str | None:
@@ -54,23 +55,42 @@ def _cpu_usage() -> dict[str, Any]:
                     pass
 
     pct = None
+    per_core: list[float] = []
     stat = _read_text("/proc/stat")
     if stat:
-        first = stat.splitlines()[0].split()
-        if first and first[0] == "cpu" and len(first) >= 5:
-            vals = [int(x) for x in first[1:9] if x.isdigit()]
-            idle = vals[3] + (vals[4] if len(vals) > 4 else 0)
-            total = sum(vals)
-            if _PREV_CPU is not None:
-                dt_total = total - _PREV_CPU[1]
-                dt_idle = idle - _PREV_CPU[2]
-                if dt_total > 0:
-                    pct = round(max(0.0, min(100.0, 100.0 * (1.0 - dt_idle / dt_total))), 1)
-            _PREV_CPU = (now, total, idle)
+        for line in stat.splitlines():
+            parts = line.split()
+            if not parts:
+                continue
+            if parts[0] == "cpu" and len(parts) >= 5:
+                vals = [int(x) for x in parts[1:9] if x.isdigit()]
+                idle = vals[3] + (vals[4] if len(vals) > 4 else 0)
+                total = sum(vals)
+                if _PREV_CPU is not None:
+                    dt_total = total - _PREV_CPU[1]
+                    dt_idle = idle - _PREV_CPU[2]
+                    if dt_total > 0:
+                        pct = round(max(0.0, min(100.0, 100.0 * (1.0 - dt_idle / dt_total))), 1)
+                _PREV_CPU = (now, total, idle)
+            elif parts[0].startswith("cpu") and parts[0][3:].isdigit() and len(parts) >= 5:
+                idx = int(parts[0][3:])
+                vals = [int(x) for x in parts[1:9] if x.isdigit()]
+                idle = vals[3] + (vals[4] if len(vals) > 4 else 0)
+                total = sum(vals)
+                prev = _PREV_CORES.get(idx)
+                cpct = 0.0
+                if prev is not None:
+                    dt_t = total - prev[0]
+                    dt_i = idle - prev[1]
+                    if dt_t > 0:
+                        cpct = round(max(0.0, min(100.0, 100.0 * (1.0 - dt_i / dt_t))), 1)
+                _PREV_CORES[idx] = (total, idle)
+                per_core.append(cpct)
 
     return {
         "logical_cpus": cpus,
         "util_pct": pct,
+        "per_core_pct": per_core,
         "load1": load1,
         "load5": load5,
         "load15": load15,
