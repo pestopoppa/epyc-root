@@ -1,18 +1,18 @@
 {
   "schema": "epyc.champion.serving_config.v1",
   "champion": "C26",
-  "generated_utc": "2026-11-30T18:06:00Z",
+  "generated_utc": "2026-11-30T20:37:00Z",
   "branch": "llama.cpp-experimental-c24-tier1-20261129",
-  "source_sha": "858ab4376314773fe3644efc5a1968b60d373481",
-  "short_sha": "858ab4376",
-  "llama_version": 10813,
+  "source_sha": "a1791d95be749820ef52fbb6dc6d03af7218c323",
+  "short_sha": "a1791d95b",
+  "llama_version": 10815,
   "parent_champion": "C25-overnight-20261130 (e2248eb21)",
   "era": "E22-cpu-membw-ddr5-5600-20261129",
   "stores": {
-    "cpu": "/mnt/raid0/llm/kernels/builds/cpu-20261130-858ab4376-c26",
-    "gpu": "/mnt/raid0/llm/kernels/builds/gpu-20261130-858ab4376-c26",
-    "gpu_resources_json": "/mnt/raid0/llm/kernels/builds/gpu-20261130-858ab4376-c26/resources.json",
-    "gpu_resources_sha256": "e25522c77f979abf3a2185ba7ee7e6d2acc5ad8c66d0d20d0ef2b42870b6a825"
+    "cpu": "/mnt/raid0/llm/kernels/builds/cpu-20261130-a1791d95b-c26",
+    "gpu": "/mnt/raid0/llm/kernels/builds/gpu-20261130-a1791d95b-c26",
+    "gpu_resources_json": "/mnt/raid0/llm/kernels/builds/gpu-20261130-a1791d95b-c26/resources.json",
+    "gpu_resources_sha256": "68c14c55ddeeab95288864d87ded65c9f296a0d9289f72a91443128ec0bd1156"
   },
   "numa_pinning_policy": {
     "gpu_local_q1": "numactl --cpunodebind=1 --membind=1 taskset -c 24-47 (MI210 PCIe-local NUMA Node 1)",
@@ -20,7 +20,7 @@
     "half_cpu": "numactl --cpunodebind=2,3 --interleave=2,3 taskset -c 48-95",
     "socket_96t": "numactl --interleave=all taskset -c 0-95 (isolated for 96T hybrid DS41F)"
   },
-  "notes": "Unified C26+ candidate serving config linearly accumulated atop C25 (29 commits: #37a-c deterministic MMQ+router+cand_topk, #36 llama-moe-cache, #35d-g CDNA2 D=512 MFMA FA + AVX-512 ZMM/fused MXFP4 + MI210 low-quant WPR/LDS + DS41F fused lightning indexer/cand_compact/ISWA/DSpark dev_inject, EXL3-5 Part 2C loader, #38 VBMI IQ2/IQ3, #39 Inkling2 schema/4D-FA/Jinja/PEG, #40a Qwen3.5 opt-in Forward-Euler/LoopCD). Frozen production v10 untouched.",
+  "notes": "Unified C26+ candidate serving config linearly accumulated atop C25 (31 commits: #37a-c deterministic MMQ+router+cand_topk, #36 llama-moe-cache, #35d-g CDNA2 D=512 MFMA FA + AVX-512 ZMM/fused MXFP4 + MI210 low-quant WPR/LDS + DS41F fused lightning indexer/cand_compact/ISWA/DSpark dev_inject, EXL3-5 Part 2C loader, #38 VBMI IQ2/IQ3, #39 Inkling2 schema/4D-FA/Jinja/PEG, #40a Qwen3.5 opt-in Forward-Euler/LoopCD, 309a10f39 MXFP4 slab n_tok<=32 + IQ3S_REUSE MT guard + opt-in multi-slot DSpark, a1791d95b batched multi-slot DSpark41 process() + kv_unified dev_inject). Frozen production v10 untouched.",
   "servers": [
     {
       "server_mode": "architect_critic",
@@ -69,7 +69,7 @@
           "row_id": "c26-step37a-det-27b-champion-smoke-20261130",
           "result_json": "/mnt/raid0/llm/tmp/c26-campaign-20261130/c26_step37a_det_27b_champion_smoke.json",
           "result_sha256": "aaf53c331fa7c9f66a07ff77dbd1c1cd82c306306fdb7033933192b4bdb6ce9f",
-          "store": "/mnt/raid0/llm/kernels/builds/gpu-20261130-858ab4376-c26",
+          "store": "/mnt/raid0/llm/kernels/builds/gpu-20261130-a1791d95b-c26",
           "verdict": "PASS (0/20 drift across 4/4 cells at n_max=7, 160 tok x 5)"
         }
       },
@@ -131,30 +131,31 @@
           }
         },
         "provenance": {
-          "row_id": "c26-step35g-breakthrough-q38fn-20261130",
-          "result_json": "/mnt/raid0/llm/tmp/c26-campaign-20261130/c26_step35g_breakthrough_q38fn.json",
-          "result_sha256": "86e497512353db374e7b43b30a2133a0082bc73eb2ba520b73c061a3ac623ffa",
-          "store": "/mnt/raid0/llm/kernels/builds/gpu-20261130-858ab4376-c26",
-          "verdict": "PASS (+96.7% over pre-#35ef 48T, 3.01x pure-CPU AK-DTREE-2)"
+          "row_id": "c26-step35g-lid-recheck-q38fn-20261130",
+          "result_json": "/mnt/raid0/llm/tmp/c26-campaign-20261130/c26_step35g_lid_recheck_q38fn.json",
+          "result_sha256": "89c26911f08ea197c08ba059d74f67af8143136fc33c158065a1c6be7a62b996",
+          "store": "/mnt/raid0/llm/kernels/builds/gpu-20261130-a1791d95b-c26",
+          "verdict": "PASS (62.68 t/s d1k / 59.16 t/s d24k, +5.8% over 858ab4376 after 309a10f39 IQ3S_REUSE MT guard, 3.19x pure-CPU AK-DTREE-2)"
         }
       },
       "evidence": [
         {
           "id": "q38fn-half-gpu-d1k",
           "prompt_tokens": 1054,
-          "throughput_tok_s": 59.23,
-          "prefill_tok_s": 513.2,
+          "throughput_tok_s": 62.68,
+          "prefill_tok_s": 530.6,
           "vram_pct": 90,
-          "junction_temp_c": 63
+          "junction_temp_c": 45
         },
         {
           "id": "q38fn-half-gpu-d24k",
           "prompt_tokens": 24948,
-          "throughput_tok_s": 55.93,
-          "prefill_tok_s": 611.5,
+          "throughput_tok_s": 59.16,
+          "prefill_tok_s": 607.8,
+          "acceptance_pct": 78.7,
           "sha": "d35818cb",
           "vram_pct": 90,
-          "junction_temp_c": 72
+          "junction_temp_c": 63
         }
       ]
     },
@@ -165,7 +166,7 @@
       "recommended_topology": "socket_96t",
       "optimal": {
         "status": "measured",
-        "screen_state": "d64k_20plus_target_exceeded",
+        "screen_state": "d64k_23plus_and_np4_dspark_verified",
         "config": {
           "ngl": 99,
           "ncmoe": 37,
@@ -173,7 +174,7 @@
           "no_mmap": true,
           "threads": 96,
           "drafter": {
-            "spec_type": "draft-dflash",
+            "spec_type": "draft-dspark",
             "n_max": 4
           },
           "env": {
@@ -188,21 +189,43 @@
             "LLAMA_DSV41_CAND_COMPACT": "1",
             "LLAMA_DFLASH_DEV_INJECT": "1",
             "LLAMA_SPEC_EXACT": "batched-unsafe"
+          },
+          "multi_slot_np4_profile": {
+            "n_parallel": 4,
+            "n_ctx": 65536,
+            "ncmoe": 36,
+            "kv_unified": true,
+            "threads_draft": 4,
+            "spec_type": "draft-dspark",
+            "spec_draft_n_max": 4,
+            "spec_draft_p_min": 0.0,
+            "extra_env": {
+              "LLAMA_DSPARK_ALLOW_MULTI_SLOT": "1",
+              "LLAMA_DFLASH_DEV_INJECT": "1",
+              "LLAMA_SPEC_EXACT": "batched-greedy-inexact"
+            },
+            "note": "Do NOT enable LLAMA_ZOS2=all on 96T hybrid DS41F (overlap-process worker contends with 96T CPU pool, -9 t/s). Single-MI210 + 1-socket DDR5-5600 physics ceiling at np=4 is ~50 t/s (~105 GB MXFP4/round / 534 GB/s = 197 ms DDR5 floor); 2nd MI210 (+64 GiB) unlocks 65-75 t/s."
           }
         },
         "provenance": {
-          "row_id": "c26-step35g-breakthrough-ds41f-20261130",
-          "result_json": "/mnt/raid0/llm/tmp/c26-campaign-20261130/c26_step35g_breakthrough_ds41f.json",
-          "result_sha256": "84415a52436fd8005531055bcf2dd1521ac78429613c6b1f51d177f171969326",
-          "store": "/mnt/raid0/llm/kernels/builds/gpu-20261130-858ab4376-c26",
-          "verdict": "PASS (22.84 t/s at d64k, +65.5% vs pre-#35e 13.80 t/s; exact greedy SHA parity across n_max=2 and n_max=4)"
+          "row_id": "c26-ds41f-d64k-and-np4-20261130",
+          "result_json": "/mnt/raid0/llm/tmp/c26-campaign-20261130/c26_step35g_lid_recheck_ds41f.json",
+          "result_sha256": "b91870ed97e1ad54faca119624a2ab7da7d24b0b4d3bb9a670e780007e64b6a3",
+          "np4_result_json": "/mnt/raid0/llm/tmp/c26-campaign-20261130/c26_ds41f_np4_bench_v3_kvu_p0.json",
+          "np4_result_sha256": "45dac993368ae69181c97a63e6233662899774904d54ba7c43578c95d53b6aed",
+          "np4_batched_result_json": "/mnt/raid0/llm/tmp/c26-campaign-20261130/c26_ds41f_np4_bench_v6c_nc35_nozos_td4.json",
+          "np4_batched_result_sha256": "c734c16f95723a507da2820b6f73126fdeefe5ffb53c3021cf7752fb6ec8f9f2",
+          "store": "/mnt/raid0/llm/kernels/builds/gpu-20261130-a1791d95b-c26",
+          "verdict": "PASS (n=1: 25.62 d1k / 23.31 d64k at 70% VRAM [-7 GiB], all 8/8 Lightning Indexers fixed, bit-exact 50d5f682; np=4 DSpark: 49.49 sum_slot / 47.02 steady / 46.68 wall agg d1k, 44.67 steady d8k, 4/4 coherent zero crosstalk)"
         }
       },
       "evidence": [
         {
           "id": "ds41f-dspark-n4-d1k",
-          "throughput_tok_s": 24.96,
-          "prefill_tok_s": 72.2
+          "throughput_tok_s": 25.62,
+          "acceptance_pct": 82.4,
+          "vram_pct": 70,
+          "sha": "53654225"
         },
         {
           "id": "ds41f-dspark-n4-d8k",
@@ -220,12 +243,84 @@
         {
           "id": "ds41f-dspark-n4-d64k",
           "prompt_tokens": 55187,
-          "throughput_tok_s": 22.84,
-          "prefill_tok_s": 67.9,
+          "throughput_tok_s": 23.31,
+          "acceptance_pct": 69.0,
+          "vram_pct": 70,
           "sha": "50d5f682",
-          "junction_temp_c": 62
+          "note": "All 8/8 Lightning Indexers fixed via shared_topk_il; -7 GiB VRAM vs pre-fix 81%"
+        },
+        {
+          "id": "ds41f-np4-dspark-n4-d1k",
+          "n_slots": 4,
+          "sum_slot_tok_s": 49.49,
+          "steady_window_tok_s": 47.02,
+          "wall_agg_tok_s": 46.68,
+          "acceptance_pct": 56.6,
+          "vram_pct": 82,
+          "note": "-ncmoe 36 --kv-unified --p-min 0.0; batched process() + dev_inject=1 + -td 4 at -ncmoe 35: 47.36 sum_slot / 45.90 wall agg (59.6% acc, 4/4 coherent)"
+        },
+        {
+          "id": "ds41f-np4-dspark-n3-d8k",
+          "n_slots": 4,
+          "prompt_tokens": 7344,
+          "steady_window_tok_s": 44.67,
+          "acceptance_pct": 62.0,
+          "vram_pct": 92,
+          "note": "Steady all-4-slot overlap decode at d8k after staggered prefill; 4/4 coherent"
         }
       ]
+    },
+    {
+      "server_mode": "routing_decider_domain_cpu",
+      "model": "elephant-1.Q8_0.gguf",
+      "model_path": "/mnt/raid0/llm/models/mradermacher/elephant-1-GGUF/elephant-1.Q8_0.gguf",
+      "device": "CPU",
+      "recommended_topology": "half_cpu",
+      "optimal": {
+        "status": "measured",
+        "screen_state": "40a_cpu_hosted_promoted",
+        "config": {
+          "ngl": 0,
+          "dev": "none",
+          "threads": 48,
+          "env": {
+            "LLAMA_QWEN35_EULER_LOOP": "14:18:2:block:0.0:overwrite"
+          }
+        },
+        "provenance": {
+          "row_id": "td19-40a-elephant1-q8-cpu-20261130",
+          "result_json": "/mnt/raid0/llm/tmp/td19-open-deciders-smoke/euler_sweep/elephant1_euler_sweep_summary.json",
+          "result_sha256": "d77576e011a442bfda4171a90fb186d2a010b20b8de73c758d95a7114f9fdc49",
+          "store": "/mnt/raid0/llm/kernels/builds/cpu-20261130-a1791d95b-c26",
+          "verdict": "PASS (81.85% known +1.62pp, 81.95% fresh_known +0.51pp, ECE=0.0368; 150/150 [100%] GPU<->CPU parity, 1205 ms p50/ticket on 48T CPU, 0 MiB VRAM)"
+        }
+      }
+    },
+    {
+      "server_mode": "routing_decider_priority_cpu",
+      "model": "KnowLine-4B-Gen5.5.Q8_0.gguf",
+      "model_path": "/mnt/raid0/llm/models/mradermacher/KnowLine-4B-Gen5.5-GGUF/KnowLine-4B-Gen5.5.Q8_0.gguf",
+      "device": "CPU",
+      "recommended_topology": "half_cpu",
+      "optimal": {
+        "status": "measured",
+        "screen_state": "40a_cpu_hosted_promoted",
+        "config": {
+          "ngl": 0,
+          "dev": "none",
+          "threads": 48,
+          "env": {
+            "LLAMA_QWEN35_EULER_LOOP": "12:16:2:block:0.0:overwrite"
+          }
+        },
+        "provenance": {
+          "row_id": "td19-40a-knowline4b-q8-cpu-20261130",
+          "result_json": "/mnt/raid0/llm/tmp/td19-open-deciders-smoke/knowline4b_euler_sweep/knowline4b_euler_sweep_summary.json",
+          "result_sha256": "5f2e0f90d54c0252e68dedbff183af84bfb3fdb9dd91247f5388922746dbedfd",
+          "store": "/mnt/raid0/llm/kernels/builds/cpu-20261130-a1791d95b-c26",
+          "verdict": "PASS (55.15% pfc +0.63pp [+10.01pp vs elephant-1], 56.20% pwu +2.46pp [+9.38pp vs elephant-1], 79.30% tier_ablated +0.33pp; 150/150 [100%] GPU<->CPU parity, 806 ms p50/ticket on 48T CPU, 0 MiB VRAM)"
+        }
+      }
     }
   ]
 }
