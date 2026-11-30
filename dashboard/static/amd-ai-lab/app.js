@@ -425,10 +425,15 @@ function renderCtxNpMatrix(row) {
     return "";
   }
   const nums = [];
+  let measuredCount = 0;
+  let queuedCount = 0;
   m.rows.forEach((r) =>
     (r.cells || []).forEach((c) => {
       if (typeof c.num === "number" && Number.isFinite(c.num) && c.num > 0) {
         nums.push(c.num);
+        measuredCount++;
+      } else if (c.queued) {
+        queuedCount++;
       }
     }),
   );
@@ -470,15 +475,12 @@ function renderCtxNpMatrix(row) {
           if (c.sub) {
             inner += '<span class="cell-sub">' + esc(c.sub) + "</span>";
           }
-          return (
-            '<td class="ctxnp-cell' +
-            (hasNum ? "" : " unmeasured") +
-            '"' +
-            style +
-            ">" +
-            inner +
-            "</td>"
-          );
+          const cellCls = hasNum
+            ? "ctxnp-cell"
+            : c.queued
+              ? "ctxnp-cell unmeasured queued"
+              : "ctxnp-cell unmeasured";
+          return '<td class="' + cellCls + '"' + style + ">" + inner + "</td>";
         })
         .join("");
       return "<tr><th>" + esc(r.row) + "</th>" + tds + "</tr>";
@@ -493,7 +495,15 @@ function renderCtxNpMatrix(row) {
       esc(m.col_axis || "Context") +
       '</strong><div class="muted">' +
       esc(m.metric_note || "") +
-      "</div></div>" +
+      "</div>" +
+      (queuedCount > 0
+        ? '<span class="matrix-cov">' +
+          measuredCount +
+          " measured · " +
+          queuedCount +
+          " cells queued for collection (incl. d64k &amp; d128k)</span>"
+        : "") +
+      "</div>" +
       '<div class="segments" aria-label="Popup matrix track">' +
         '<button data-mtrack="both" class="' +
         (matrixTrack === "both" ? "active" : "") +

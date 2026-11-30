@@ -36,7 +36,19 @@ class ServingScoreboardTests(unittest.TestCase):
         for r in rows:
             self.assertIn("single_stream", r, f"missing single_stream on {r['id']}")
             self.assertIn("ctx_np_matrix", r, f"missing ctx_np_matrix on {r['id']}")
-            self.assertTrue(r["ctx_np_matrix"].get("rows"), f"empty ctx_np_matrix on {r['id']}")
+            mat = r["ctx_np_matrix"]
+            cols = mat.get("columns") or []
+            self.assertTrue(mat.get("rows"), f"empty ctx_np_matrix on {r['id']}")
+            for mrow in mat["rows"]:
+                self.assertEqual(
+                    len(mrow.get("cells") or []),
+                    len(cols),
+                    f"cell/column count mismatch on {r['id']} row {mrow.get('row')}",
+                )
+            if r.get("category") == "llm" or "vl-30b" in r["id"]:
+                joined = " ".join(cols).lower()
+                self.assertIn("64k", joined, f"missing 64k column on {r['id']}")
+                self.assertIn("128k", joined, f"missing 128k column on {r['id']}")
 
         eras = payload.get("lever_history_eras") or []
         self.assertGreaterEqual(len(eras), 4)

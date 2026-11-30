@@ -429,7 +429,7 @@ dialog {
   border-radius: 16px;
   background: #14151d;
   color: var(--text);
-  width: min(1080px, calc(100% - 32px));
+  width: min(1220px, calc(100% - 28px));
   max-height: 90dvh;
   overflow: auto;
   box-shadow: 0 40px 160px #0009;
@@ -1101,16 +1101,30 @@ code {
 .ctxnp-cell {
   text-align: left;
   vertical-align: top;
-  padding: 10px 12px;
+  padding: 9px 10px;
   border-radius: 8px;
   border: 1px solid #ffffff14;
   font-variant-numeric: tabular-nums;
-  min-width: 145px;
+  min-width: 132px;
 }
 .ctxnp-cell.unmeasured {
-  background: #1b1c25;
+  background: #181922;
   color: var(--muted);
   border-style: dashed;
+}
+.ctxnp-cell.queued {
+  border-color: #b6a1ff45;
+  background: #191826;
+}
+.ctxnp-cell.queued .cell-cand {
+  color: #d6c8ff;
+  font-size: 12.5px;
+}
+.matrix-cov {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--mint);
 }
 .ctxnp-cell .cell-cand {
   display: block;

@@ -1,7 +1,7 @@
 {
   "schema": "amd-ai-lab.catalog.v2",
   "as_of": "2026-11-30",
-  "generated_at": "2026-11-30T14:25:00+00:00",
+  "generated_at": "2026-11-30T14:50:00+00:00",
   "kernel_policy": "Tracks both the frozen production kernel (v10, ffc1bac82) and the verified unified C25/C26 champion candidate (e2248eb21..3e74a8ef1) in the post-2026-11-29 DDR5-5600 E22 era. In-flight hybrid milestones and pre-E22 baselines are labeled explicitly and never mixed with verified measurements.",
   "era": {
     "id": "E22-ddr5-5600-post-20261129",
@@ -107,11 +107,13 @@
       "ctx_np_matrix": {
         "row_axis": "Concurrency (np)",
         "col_axis": "Context / Gen Limit",
-        "metric_note": "Single-slot & wall-clock aggregate tok/s \u00b7 Split/Unified best per cell",
+        "metric_note": "Single-slot & wall-clock aggregate tok/s \u00b7 Split/Unified best per cell \u00b7 d64k & d128k queued for collection",
         "columns": [
           "L=2k / Short",
           "L=8k",
-          "L=32k"
+          "L=32k",
+          "d64k",
+          "d128k"
         ],
         "rows": [
           {
@@ -125,15 +127,31 @@
               },
               {
                 "v10": "104.8 t/s",
-                "candidate": "Pending C26 L8k cell",
+                "candidate": "Collect queued",
                 "num": 104.8,
+                "queued": true,
                 "sub": "38 GiB VRAM"
               },
               {
                 "v10": "97.8 t/s",
-                "candidate": "Pending C26 L32k cell",
+                "candidate": "Collect queued",
                 "num": 97.8,
+                "queued": true,
                 "sub": "38 GiB VRAM"
+              },
+              {
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "39 GiB est \u00b7 unified KV"
+              },
+              {
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "C9 tg128 +7.3%; MTP e2e queued"
               }
             ]
           },
@@ -142,21 +160,38 @@
             "cells": [
               {
                 "v10": "118.0 agg (62.9/slot)",
-                "candidate": "Pending C26 sweep",
+                "candidate": "Collect queued",
                 "num": 118.0,
+                "queued": true,
                 "sub": "ctx 6,144 \u00b7 38 GiB"
               },
               {
                 "v10": "112.9 agg (71.4/slot)",
-                "candidate": "Pending C26 sweep",
+                "candidate": "Collect queued",
                 "num": 112.9,
+                "queued": true,
                 "sub": "ctx 18,432 \u00b7 38 GiB"
               },
               {
                 "v10": "104.7 agg (59.3/slot)",
-                "candidate": "Pending C26 sweep",
+                "candidate": "Collect queued",
                 "num": 104.7,
+                "queued": true,
                 "sub": "ctx 67,584 \u00b7 39 GiB"
+              },
+              {
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "ctx 131k unified KV (~41 GiB)"
+              },
+              {
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "ctx 262k unified KV (~45 GiB)"
               }
             ]
           },
@@ -165,21 +200,37 @@
             "cells": [
               {
                 "v10": "173.1 agg (47.2/slot)",
-                "candidate": "C20+H15 +11.4% (C26 pending)",
+                "candidate": "C20+H15 +11.4% (C26 queued)",
                 "num": 173.1,
+                "queued": true,
                 "sub": "ctx 12,288 \u00b7 39 GiB"
               },
               {
                 "v10": "153.7 agg (49.4/slot)",
-                "candidate": "Pending C26 sweep",
+                "candidate": "Collect queued",
                 "num": 153.7,
+                "queued": true,
                 "sub": "ctx 36,864 \u00b7 39 GiB"
               },
               {
                 "v10": "152.9 agg (46.9/slot)",
-                "candidate": "Pending C26 sweep",
+                "candidate": "Collect queued",
                 "num": 152.9,
+                "queued": true,
                 "sub": "ctx 135,168 \u00b7 41 GiB"
+              },
+              {
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "ctx 262k unified KV (~45 GiB)"
+              },
+              {
+                "v10": "Exceeds 262k ctx",
+                "candidate": "Exceeds 262k ctx",
+                "num": null,
+                "sub": "4\u00d7128k > 262k native window"
               }
             ]
           },
@@ -188,21 +239,36 @@
             "cells": [
               {
                 "v10": "229.6 agg (31.2/slot)",
-                "candidate": "Pending C26 sweep",
+                "candidate": "Collect queued",
                 "num": 229.6,
+                "queued": true,
                 "sub": "ctx 24,576 \u00b7 40 GiB"
               },
               {
                 "v10": "178.9 agg (32.3/slot)",
-                "candidate": "Pending C26 sweep",
+                "candidate": "Collect queued",
                 "num": 178.9,
+                "queued": true,
                 "sub": "ctx 73,728 \u00b7 41 GiB"
               },
               {
                 "v10": "181.0 agg (29.1/slot)",
-                "candidate": "Pending C26 sweep",
+                "candidate": "Collect queued",
                 "num": 181.0,
+                "queued": true,
                 "sub": "ctx 270,336 \u00b7 45 GiB"
+              },
+              {
+                "v10": "Exceeds 262k ctx",
+                "candidate": "Exceeds 262k ctx",
+                "num": null,
+                "sub": "shared-64k pool queued"
+              },
+              {
+                "v10": "Exceeds 64 GiB",
+                "candidate": "Exceeds 64 GiB",
+                "num": null,
+                "sub": "shared-128k pool queued"
               }
             ]
           }
@@ -265,13 +331,14 @@
       "ctx_np_matrix": {
         "row_axis": "Concurrency (np)",
         "col_axis": "Active Context Depth",
-        "metric_note": "DFlash2 Q8_0 decode tok/s (paired prompts); v10 native-MTP KV cells shown where DFlash2 cell was unmeasured",
+        "metric_note": "DFlash2 Q8_0 decode tok/s (paired prompts); d64k (65k\u201375k unified KV) measured, d128k e2e queued",
         "columns": [
           "d4k (Short)",
           "d8k",
           "d16k",
           "d32k",
-          "65k\u201375k Unified"
+          "d64k (65k\u201375k)",
+          "d128k"
         ],
         "rows": [
           {
@@ -285,12 +352,13 @@
               },
               {
                 "v10": "47.2 t/s (MTP)",
-                "candidate": "\u2014",
+                "candidate": "Collect queued",
                 "num": 47.2,
+                "queued": true,
                 "sub": "53 GiB (v10 MTP study)"
               },
               {
-                "v10": "\u2014",
+                "v10": "Collect queued",
                 "candidate": "123\u2013127 t/s",
                 "num": 125.0,
                 "sub": "det-splitK +0.54%"
@@ -306,6 +374,13 @@
                 "candidate": "126\u2013138 t/s",
                 "num": 132.0,
                 "sub": "75k unified KV (+159%)"
+              },
+              {
+                "v10": "17.4 t/s (pre-RF7)",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "RF7-v2 op 915 GB/s @ 131k"
               }
             ]
           },
@@ -314,33 +389,45 @@
             "cells": [
               {
                 "v10": "69.7 agg (MTP)",
-                "candidate": "Pending C26 np=2",
+                "candidate": "Collect queued",
                 "num": 69.7,
+                "queued": true,
                 "sub": "37.1/slot \u00b7 54 GiB"
               },
               {
                 "v10": "66.8 agg (MTP)",
-                "candidate": "Pending C26 np=2",
+                "candidate": "Collect queued",
                 "num": 66.8,
+                "queued": true,
                 "sub": "41.3/slot \u00b7 54 GiB"
               },
               {
-                "v10": "\u2014",
-                "candidate": "Pending C26 np=2",
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
                 "num": null,
-                "sub": "unmeasured"
+                "queued": true,
+                "sub": "32k total KV"
               },
               {
                 "v10": "66.9 agg (MTP)",
-                "candidate": "Pending C26 np=2",
+                "candidate": "Collect queued",
                 "num": 66.9,
+                "queued": true,
                 "sub": "41.5/slot \u00b7 57 GiB"
               },
               {
                 "v10": "108.8 summed qual",
-                "candidate": "Pending C26 np=2",
+                "candidate": "Collect queued",
                 "num": 108.8,
-                "sub": "54.4/slot @ 65k qual"
+                "queued": true,
+                "sub": "shared 65k pool (54.4/slot)"
+              },
+              {
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "shared 128k unified KV (~54 GiB)"
               }
             ]
           },
@@ -360,22 +447,32 @@
                 "sub": "32.2k KV \u00b7 RF7 +8.3%"
               },
               {
-                "v10": "\u2014",
-                "candidate": "Pending C26 d16k",
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
                 "num": null,
-                "sub": "unmeasured"
+                "queued": true,
+                "sub": "64k total unified KV"
               },
               {
                 "v10": "100.8 agg (MTP)",
-                "candidate": "Pending C26 d32k",
+                "candidate": "Collect queued",
                 "num": 100.8,
-                "sub": "62 GiB VRAM (v10 split)"
+                "queued": true,
+                "sub": "131k KV \u00b7 62 GiB VRAM"
               },
               {
                 "v10": "168.6 summed qual",
-                "candidate": "Pending C26 65k",
+                "candidate": "Collect queued",
                 "num": 168.6,
-                "sub": "42.2/slot @ 65k qual"
+                "queued": true,
+                "sub": "shared 65k pool (42.2/slot)"
+              },
+              {
+                "v10": "OOM >64 GiB (split)",
+                "candidate": "Shared-128k queued",
+                "num": null,
+                "queued": true,
+                "sub": "4\u00d7128k split >64 GiB; shared fits"
               }
             ]
           },
@@ -395,8 +492,8 @@
                 "sub": "73.7k KV exceeds 64 GiB"
               },
               {
-                "v10": "\u2014",
-                "candidate": "\u2014",
+                "v10": "OOM >64 GiB",
+                "candidate": "OOM >64 GiB",
                 "num": null,
                 "sub": "exceeds 64 GiB"
               },
@@ -408,9 +505,16 @@
               },
               {
                 "v10": "184.5 summed qual",
-                "candidate": "Pending C26 np=8",
+                "candidate": "Collect queued",
                 "num": 184.5,
-                "sub": "23.1/slot @ shared 65k"
+                "queued": true,
+                "sub": "shared 65k pool (23.1/slot)"
+              },
+              {
+                "v10": "OOM >64 GiB",
+                "candidate": "OOM >64 GiB",
+                "num": null,
+                "sub": "exceeds 64 GiB HBM2e"
               }
             ]
           }
@@ -472,27 +576,93 @@
       "notes": "Verified frozen v10 figures; not yet re-benched on C26.",
       "ctx_np_matrix": {
         "row_axis": "Concurrency (np)",
-        "col_axis": "Modality / Workload",
-        "metric_note": "Frozen v10 MI210 measurements (21.0 GiB VRAM, speculation off)",
+        "col_axis": "Context Depth",
+        "metric_note": "MI210 vision & text decode tok/s (21.0 GiB base VRAM leaves >40 GiB for long-context KV; d8k\u2013d128k queued)",
         "columns": [
-          "Vision MMMU (image+text)",
-          "Text-only Qualification"
+          "Short (MMMU / \u22644k)",
+          "d8k",
+          "d32k",
+          "d64k",
+          "d128k"
         ],
         "rows": [
           {
-            "row": "np=1 (single)",
+            "row": "np=1 (Vision MMMU)",
             "cells": [
               {
                 "v10": "112.2 t/s med (103\u2013178)",
-                "candidate": "Pending C26",
+                "candidate": "Collect queued",
                 "num": 112.2,
+                "queued": true,
                 "sub": "pp 1,357 t/s \u00b7 63.6% MMMU"
               },
               {
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "multi-image 8k"
+              },
+              {
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "long-doc vision"
+              },
+              {
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "64k multimodal ctx"
+              },
+              {
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "128k multimodal ctx"
+              }
+            ]
+          },
+          {
+            "row": "np=1 (Text-only)",
+            "cells": [
+              {
                 "v10": "116.0 t/s",
-                "candidate": "Pending C26",
+                "candidate": "Collect queued",
                 "num": 116.0,
+                "queued": true,
                 "sub": "116.0/slot"
+              },
+              {
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "queued"
+              },
+              {
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "queued"
+              },
+              {
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "queued"
+              },
+              {
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "queued"
               }
             ]
           },
@@ -500,16 +670,39 @@
             "row": "np=2 (2 slots)",
             "cells": [
               {
-                "v10": "Unmeasured",
-                "candidate": "Unmeasured",
-                "num": null,
-                "sub": "vision np>1 not swept"
+                "v10": "173.5 t/s summed (text)",
+                "candidate": "Collect queued",
+                "num": 173.5,
+                "queued": true,
+                "sub": "86.7/slot"
               },
               {
-                "v10": "173.5 t/s summed",
-                "candidate": "Pending C26",
-                "num": 173.5,
-                "sub": "86.7/slot"
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "queued"
+              },
+              {
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "queued"
+              },
+              {
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "queued"
+              },
+              {
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "queued"
               }
             ]
           },
@@ -517,16 +710,39 @@
             "row": "np=4 (4 slots)",
             "cells": [
               {
-                "v10": "Unmeasured",
-                "candidate": "Unmeasured",
-                "num": null,
-                "sub": "vision np>1 not swept"
+                "v10": "192.9 t/s summed (text)",
+                "candidate": "Collect queued",
+                "num": 192.9,
+                "queued": true,
+                "sub": "48.2/slot"
               },
               {
-                "v10": "192.9 t/s summed",
-                "candidate": "Pending C26",
-                "num": 192.9,
-                "sub": "48.2/slot"
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "queued"
+              },
+              {
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "queued"
+              },
+              {
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "queued"
+              },
+              {
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "queued"
               }
             ]
           }
@@ -755,11 +971,13 @@
       "ctx_np_matrix": {
         "row_axis": "NUMA Topology / Concurrency",
         "col_axis": "Context Depth",
-        "metric_note": "Verified post-2026-11-29 E22 DDR5-5600 CPU throughput",
+        "metric_note": "Verified post-2026-11-29 E22 DDR5-5600 CPU throughput; d64k & d128k queued for collection",
         "columns": [
           "d1k (Short)",
           "d8k\u2013d9k",
-          "d18k"
+          "d18k\u2013d32k",
+          "d64k",
+          "d128k"
         ],
         "rows": [
           {
@@ -779,9 +997,23 @@
               },
               {
                 "v10": "\u2014",
-                "candidate": "52.0 t/s",
+                "candidate": "52.0 t/s (d18k)",
                 "num": 52.0,
                 "sub": "iqk_fa=on bit-exact"
+              },
+              {
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "64k holdout (KVU-12.1b)"
+              },
+              {
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "128k long-ctx sweep"
               }
             ]
           },
@@ -795,16 +1027,32 @@
                 "sub": "+24.0% pp / +5.6% tg (#31)"
               },
               {
-                "v10": "\u2014",
-                "candidate": "Pending 96T d8k",
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
                 "num": null,
-                "sub": "unmeasured"
+                "queued": true,
+                "sub": "queued"
               },
               {
-                "v10": "\u2014",
-                "candidate": "Pending 96T d18k",
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
                 "num": null,
-                "sub": "unmeasured"
+                "queued": true,
+                "sub": "queued"
+              },
+              {
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "queued"
+              },
+              {
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "queued"
               }
             ]
           },
@@ -818,16 +1066,32 @@
                 "sub": "balanced latency/throughput"
               },
               {
-                "v10": "\u2014",
-                "candidate": "Pending d8k sweep",
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
                 "num": null,
-                "sub": "unmeasured"
+                "queued": true,
+                "sub": "queued"
               },
               {
-                "v10": "\u2014",
-                "candidate": "Pending d18k sweep",
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
                 "num": null,
-                "sub": "unmeasured"
+                "queued": true,
+                "sub": "queued"
+              },
+              {
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "queued"
+              },
+              {
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "queued"
               }
             ]
           },
@@ -847,10 +1111,25 @@
                 "sub": "#34 split-KV +3.6% @ 36.9k KV"
               },
               {
-                "v10": "\u2014",
-                "candidate": "Pending 4\u00d724T d18k",
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
                 "num": null,
-                "sub": "unmeasured"
+                "queued": true,
+                "sub": "queued"
+              },
+              {
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "queued"
+              },
+              {
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "queued"
               }
             ]
           }
@@ -913,11 +1192,13 @@
       "ctx_np_matrix": {
         "row_axis": "Placement \u00d7 Speculative Recipe",
         "col_axis": "Context Depth",
-        "metric_note": "Paired E22 CPU decode tok/s (MTP WIN_10 on ~90%-accept prompt; DFlash2+tree on harder code prompt)",
+        "metric_note": "Paired E22 CPU decode tok/s; d64k & d128k tracked under C24-Q38FN-INDEXER-CACHE & C25-CPU-P0-STACK-CONFIRM",
         "columns": [
           "d1k (1.4k tok)",
           "d18k",
-          "d26k\u2013d28.8k (33.8k tok)"
+          "d26k\u2013d32k",
+          "d64k",
+          "d128k"
         ],
         "rows": [
           {
@@ -940,6 +1221,20 @@
                 "candidate": "41.5\u201342.2 t/s \u00b7 pp 252 t/s",
                 "num": 41.8,
                 "sub": "+29.4% vs C24 \u00b7 acc 0.94"
+              },
+              {
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "C25-CPU-P0 3p ABBA queued"
+              },
+              {
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "QSA_IDXK_CACHE + FA_SPARSE_TOPK"
               }
             ]
           },
@@ -953,16 +1248,31 @@
                 "sub": "+48.4% vs v10 \u00b7 +18.9% pp (#31)"
               },
               {
-                "v10": "\u2014",
-                "candidate": "\u2014",
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
                 "num": null,
-                "sub": "unmeasured at 96T d18k"
+                "queued": true,
+                "sub": "queued"
               },
               {
                 "v10": "\u2014",
                 "candidate": "41.5 t/s (peak 43.1) \u00b7 pp 271",
                 "num": 41.5,
                 "sub": "+21.5% vs C24 \u00b7 bit-exact"
+              },
+              {
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "C24-Q38FN-INDEXER-CACHE target"
+              },
+              {
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "indexer ~30 ms @128k uncached"
               }
             ]
           },
@@ -976,16 +1286,31 @@
                 "sub": "+62% vs C25 MTP on code"
               },
               {
-                "v10": "\u2014",
-                "candidate": "\u2014",
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
                 "num": null,
-                "sub": "unmeasured"
+                "queued": true,
+                "sub": "queued"
               },
               {
                 "v10": "\u2014 (MTP: 15.9)",
                 "candidate": "23.7 t/s (chain) / 21.7 (tree)",
                 "num": 23.7,
                 "sub": "+49% vs MTP @ d26k"
+              },
+              {
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "queued"
+              },
+              {
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "queued"
               }
             ]
           },
@@ -999,16 +1324,71 @@
                 "sub": "78.6% acc \u00b7 bit-exact"
               },
               {
-                "v10": "\u2014",
-                "candidate": "\u2014",
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
                 "num": null,
-                "sub": "unmeasured"
+                "queued": true,
+                "sub": "queued"
               },
               {
                 "v10": "\u2014 (MTP: 17.2)",
                 "candidate": "19.0 (d26k) \u00b7 18.6 t/s (d28.8k)",
                 "num": 19.0,
                 "sub": "#34 split-KV +4.0% pp"
+              },
+              {
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "queued"
+              },
+              {
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "queued"
+              }
+            ]
+          },
+          {
+            "row": "np=4 concurrent (#34 split-KV MAX_N=32)",
+            "cells": [
+              {
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "queued"
+              },
+              {
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "queued"
+              },
+              {
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "C26-CPU-FA-SPLITKV np4 d32k"
+              },
+              {
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "4\u00d764k = 256k active KV"
+              },
+              {
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "4\u00d7128k = 512k active KV"
               }
             ]
           }
@@ -1071,11 +1451,13 @@
       "ctx_np_matrix": {
         "row_axis": "CPU Placement & Mode",
         "col_axis": "Context Depth",
-        "metric_note": "460B MXFP4 pure-CPU decode tok/s (467.7 GiB RSS, 11.4 s load)",
+        "metric_note": "460B MXFP4 pure-CPU decode tok/s (467.7 GiB RSS, 11.4 s load); <=2 GiB CSA2 indexer enables d64k & d128k",
         "columns": [
           "d1k",
           "d8k",
-          "d24k (p=21,371)"
+          "d24k (p=21,371)",
+          "d64k",
+          "d128k"
         ],
         "rows": [
           {
@@ -1098,6 +1480,20 @@
                 "candidate": "7.53 t/s",
                 "num": 7.53,
                 "sub": "holds 94% of d1k speed"
+              },
+              {
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "DS41-INDEXER-MEMBILL <=2 GiB"
+              },
+              {
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "128k CSA2 chunked indexer"
               }
             ]
           },
@@ -1121,6 +1517,20 @@
                 "candidate": "7.41 t/s",
                 "num": 7.41,
                 "sub": "48T wins while freeing 48C"
+              },
+              {
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "queued"
+              },
+              {
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "queued"
               }
             ]
           },
@@ -1142,6 +1552,18 @@
               {
                 "v10": "\u2014",
                 "candidate": "Stopped (futility)",
+                "num": null,
+                "sub": "see Hybrid card"
+              },
+              {
+                "v10": "\u2014",
+                "candidate": "Moved to Hybrid",
+                "num": null,
+                "sub": "see Hybrid card"
+              },
+              {
+                "v10": "\u2014",
+                "candidate": "Moved to Hybrid",
                 "num": null,
                 "sub": "see Hybrid card"
               }
@@ -1199,34 +1621,92 @@
       "notes": "Load 2.5 s on C23 vs 7.5 s on frozen v10.",
       "ctx_np_matrix": {
         "row_axis": "CPU Placement",
-        "col_axis": "Metric",
-        "metric_note": "Post-E22 verified half-socket CPU baseline",
+        "col_axis": "Context Depth",
+        "metric_note": "Post-E22 verified half-socket CPU baseline (load cut 7.5 s \u2192 2.5 s); d8k\u2013d128k queued",
         "columns": [
-          "Decode (np=1)",
-          "Prefill (pp)",
-          "Cold Load Time"
+          "Short (\u22644k)",
+          "d8k",
+          "d32k",
+          "d64k",
+          "d128k"
         ],
         "rows": [
           {
             "row": "1\u00d748T half (--interleave=0,1)",
             "cells": [
               {
-                "v10": "63.3 t/s",
-                "candidate": "64.1 t/s (C23)",
+                "v10": "63.3 t/s \u00b7 pp 709.5",
+                "candidate": "64.1 t/s \u00b7 pp 884.2",
                 "num": 64.1,
-                "sub": "+1.3% decode"
+                "sub": "+24.6% pp \u00b7 load 2.5 s"
               },
               {
-                "v10": "709.5 t/s",
-                "candidate": "884.2 t/s",
-                "num": 88.4,
-                "sub": "+24.6% prefill"
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "queued"
               },
               {
-                "v10": "7.5 s",
-                "candidate": "2.5 s",
-                "num": 75.0,
-                "sub": "3.0\u00d7 faster startup"
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "queued"
+              },
+              {
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "queued"
+              },
+              {
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "queued"
+              }
+            ]
+          },
+          {
+            "row": "2\u00d748T concurrent (2 halves)",
+            "cells": [
+              {
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "2-stream vision/text"
+              },
+              {
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "queued"
+              },
+              {
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "queued"
+              },
+              {
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "queued"
+              },
+              {
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "queued"
               }
             ]
           }
@@ -1402,11 +1882,13 @@
       "notes": "Not yet finalized \u2014 displayed as in-flight engineering milestone, not a verified throughput measurement.",
       "ctx_np_matrix": {
         "row_axis": "Hybrid Architecture Stage",
-        "col_axis": "Context Target",
-        "metric_note": "Roadmap comparison against verified C26 pure-CPU baseline",
+        "col_axis": "Context Depth",
+        "metric_note": "Roadmap comparison against verified C26 pure-CPU baseline; d64k & d128k included in hybrid sweep",
         "columns": [
           "d1k\u2013d8k",
-          "d24k Long Context"
+          "d24k",
+          "d64k",
+          "d128k"
         ],
         "rows": [
           {
@@ -1423,6 +1905,20 @@
                 "candidate": "7.53 t/s",
                 "num": 7.53,
                 "sub": "verified E22"
+              },
+              {
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "<=2 GiB CSA2 indexer"
+              },
+              {
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "128k pure-CPU ref"
               }
             ]
           },
@@ -1433,13 +1929,29 @@
                 "v10": "\u2014",
                 "candidate": "Running live (-ngl 99 -ncmoe 40)",
                 "num": null,
+                "queued": true,
                 "sub": "55.7% decode on HBM2e"
               },
               {
                 "v10": "\u2014",
                 "candidate": "Running live",
                 "num": null,
-                "sub": "FA 33.8% + dense 22.0% on GPU"
+                "queued": true,
+                "sub": "#35d gfx90a MFMA FA DKQ=512"
+              },
+              {
+                "v10": "\u2014",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "MI210 FA shines at 64k+"
+              },
+              {
+                "v10": "\u2014",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "MI210 FA + CSA2 router"
               }
             ]
           },
@@ -1448,15 +1960,31 @@
             "cells": [
               {
                 "v10": "\u2014",
-                "candidate": "Ported, awaiting build",
+                "candidate": "Ported (b04c41f30), building",
                 "num": null,
+                "queued": true,
                 "sub": "~35\u201345 GiB hot experts"
               },
               {
                 "v10": "\u2014",
                 "candidate": "Target: 20+ t/s",
                 "num": null,
+                "queued": true,
                 "sub": "--moe-cache-cpu-share"
+              },
+              {
+                "v10": "\u2014",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "hot-expert residency @ 64k"
+              },
+              {
+                "v10": "\u2014",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "hot-expert residency @ 128k"
               }
             ]
           }
@@ -1507,11 +2035,13 @@
       "notes": "Queued milestone \u2014 not yet measured.",
       "ctx_np_matrix": {
         "row_axis": "Hybrid Mode",
-        "col_axis": "Context Target",
-        "metric_note": "Queued behind #36 llama-moe-cache build",
+        "col_axis": "Context Depth",
+        "metric_note": "Queued behind #36 llama-moe-cache; includes d64k & d128k long-context targets",
         "columns": [
           "d1k Short",
-          "d26k Long Context"
+          "d26k\u2013d32k",
+          "d64k",
+          "d128k"
         ],
         "rows": [
           {
@@ -1528,6 +2058,20 @@
                 "candidate": "41.5\u201342.2 (MTP) \u00b7 23.7 (DFlash2)",
                 "num": 41.8,
                 "sub": "verified E22"
+              },
+              {
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "CPU ref for hybrid delta"
+              },
+              {
+                "v10": "Collect queued",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "CPU ref for hybrid delta"
               }
             ]
           },
@@ -1536,15 +2080,31 @@
             "cells": [
               {
                 "v10": "\u2014",
-                "candidate": "Queued next",
+                "candidate": "Collect queued",
                 "num": null,
+                "queued": true,
                 "sub": "full MI210 budget"
               },
               {
                 "v10": "\u2014",
-                "candidate": "Queued next",
+                "candidate": "Collect queued",
                 "num": null,
+                "queued": true,
                 "sub": "GPU FA + DFlash2/tree"
+              },
+              {
+                "v10": "\u2014",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "MI210 FA crushes 64k KV cost"
+              },
+              {
+                "v10": "\u2014",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "MI210 FA @ 128k"
               }
             ]
           },
@@ -1553,15 +2113,31 @@
             "cells": [
               {
                 "v10": "\u2014",
-                "candidate": "Queued next",
+                "candidate": "Collect queued",
                 "num": null,
+                "queued": true,
                 "sub": "co-exists with 27B/35B GPU"
               },
               {
                 "v10": "\u2014",
-                "candidate": "Queued next",
+                "candidate": "Collect queued",
                 "num": null,
+                "queued": true,
                 "sub": "--moe-cache-cpu-share"
+              },
+              {
+                "v10": "\u2014",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "20 GiB ClassLRU @ 64k"
+              },
+              {
+                "v10": "\u2014",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "20 GiB ClassLRU @ 128k"
               }
             ]
           }

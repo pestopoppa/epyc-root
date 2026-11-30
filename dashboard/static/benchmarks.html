@@ -79,15 +79,16 @@
   details.era-acc summary:hover{background:var(--panel2)}
   details.era-acc summary small{color:var(--muted);font-weight:400;font-size:12px}
   .era-body{border-top:1px solid var(--border)}
-  dialog#model-modal{background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:12px;padding:0;width:min(1060px,calc(100% - 28px));max-height:88vh;overflow:auto;box-shadow:0 24px 80px rgba(0,0,0,.7)}
+  dialog#model-modal{background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:12px;padding:0;width:min(1260px,calc(100% - 24px));max-height:88vh;overflow:auto;box-shadow:0 24px 80px rgba(0,0,0,.7)}
   dialog#model-modal::backdrop{background:rgba(1,4,9,.75);backdrop-filter:blur(4px)}
   .modal-hdr{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:var(--panel2);border-bottom:1px solid var(--border)}
   .modal-body{padding:18px 20px}
   .ctxnp-tbl{border-collapse:separate;border-spacing:6px;width:100%;margin:10px 0 16px}
   .ctxnp-tbl th{background:var(--panel2);border:1px solid var(--border);border-radius:6px;padding:8px 10px;text-align:center}
-  .ctxnp-tbl tbody th{text-align:left;color:var(--text);min-width:150px}
-  .ctxnp-cell{border:1px solid var(--border);border-radius:7px;padding:9px 11px;min-width:150px;background:var(--bg)}
+  .ctxnp-tbl tbody th{text-align:left;color:var(--text);min-width:140px}
+  .ctxnp-cell{border:1px solid var(--border);border-radius:7px;padding:8px 10px;min-width:132px;background:var(--bg)}
   .ctxnp-cell.unm{border-style:dashed;color:var(--muted)}
+  .ctxnp-cell.queued{border-color:rgba(182,161,255,.45);background:rgba(182,161,255,.05)}
 </style>
 </head>
 <body>
@@ -276,23 +277,29 @@
     const m = r.ctx_np_matrix;
     if (!m || !Array.isArray(m.rows) || !m.rows.length) return "";
     const nums = [];
-    m.rows.forEach((rw) => (rw.cells || []).forEach((c) => { if (typeof c.num === "number" && c.num > 0) nums.push(c.num); }));
+    let measured = 0, queued = 0;
+    m.rows.forEach((rw) => (rw.cells || []).forEach((c) => {
+      if (typeof c.num === "number" && c.num > 0) { nums.push(c.num); measured++; }
+      else if (c.queued) queued++;
+    }));
     const maxN = Math.max(...nums, 1);
     const head = `<tr><th>${esc(m.row_axis || "np")} \\ ${esc(m.col_axis || "ctx")}</th>${(m.columns || []).map((c) => `<th>${esc(c)}</th>`).join("")}</tr>`;
     const body = m.rows.map((rw) => {
       const tds = (rw.cells || []).map((c) => {
         const ok = typeof c.num === "number" && c.num > 0;
         const bg = ok ? ` style="background:rgba(52,211,153,${(0.06 + 0.24 * (c.num / maxN)).toFixed(2)})"` : "";
-        return `<td class="ctxnp-cell${ok ? "" : " unm"}"${bg}>` +
-          `<div class="cand">C26: ${esc(c.candidate || "—")}</div>` +
+        const cls = ok ? "ctxnp-cell" : (c.queued ? "ctxnp-cell unm queued" : "ctxnp-cell unm");
+        return `<td class="${cls}"${bg}>` +
+          `<div class="${ok ? "cand" : ""}">C26: ${esc(c.candidate || "—")}</div>` +
           `<div class="v10" style="font-size:11.5px;margin-top:2px">v10: ${esc(c.v10 || "—")}</div>` +
           (c.sub ? `<div class="meta" style="margin-top:4px">${esc(c.sub)}</div>` : "") +
         `</td>`;
       }).join("");
       return `<tr><th>${esc(rw.row)}</th>${tds}</tr>`;
     }).join("");
-    return `<div class="meta" style="margin-bottom:4px">${esc(m.metric_note || "")}</div>` +
-      `<div style="overflow-x:auto"><table class="ctxnp-tbl" data-no-sort="1"><thead>${head}</thead><tbody>${body}</tbody></table></div>`;
+    return `<div class="meta" style="margin-bottom:4px">${esc(m.metric_note || "")}` +
+      (queued ? ` · <span style="color:var(--purple)">${measured} measured · ${queued} queued for collection (incl. d64k &amp; d128k)</span>` : "") +
+      `</div><div style="overflow-x:auto"><table class="ctxnp-tbl" data-no-sort="1"><thead>${head}</thead><tbody>${body}</tbody></table></div>`;
   }
 
   function renderMinutiaeBox(r) {
@@ -373,7 +380,12 @@
 
     const verified = rows.filter((r) => r.status === "verified").length;
     const inflight = rows.filter((r) => r.status === "in_flight").length;
-    document.getElementById("sb-summary").textContent = `${rows.length} models (${verified} verified E22 · ${inflight} in-flight) · as of ${scoreboard.as_of || "?"}`;
+    let mMeasured = 0, mQueued = 0;
+    rows.forEach((r) => ((r.ctx_np_matrix || {}).rows || []).forEach((rw) => (rw.cells || []).forEach((c) => {
+      if (typeof c.num === "number" && c.num > 0) mMeasured++;
+      else if (c.queued) mQueued++;
+    })));
+    document.getElementById("sb-summary").textContent = `${rows.length} models (${verified} verified · ${inflight} in-flight) · Matrix: ${mMeasured} measured / ${mQueued} queued (incl. d64k & d128k)`;
     if (window.epycEnhanceTables) window.epycEnhanceTables(document.getElementById("pane-scoreboard"));
   }
 
