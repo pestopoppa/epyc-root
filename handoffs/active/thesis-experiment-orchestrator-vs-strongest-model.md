@@ -37,9 +37,10 @@ ARCHSWAP role-swap package (workspace-8d) was signed 2026-09-28 (receipt `RATIFY
 
 ### Backlog
 
-- [ ] **UFH13-COORD-METRICS-1** [non-inference] Add `Organizing Intelligence` coordination metrics (`Delta_L_mosaic`, `eta_coord`, `a(lambda)` over device-seconds, Prop. 7 `Delta_y_star`, and `gamma_hat`) to thesis scoring plus `emit_results.py`-style sample-census contamination guards for `eval-tower` (`intake-3108`, `intake-3151`, `intake-3155`).
+- [x] **UFH13-COORD-METRICS-1** [non-inference] Add `Organizing Intelligence` coordination metrics (`Delta_L_mosaic`, `eta_coord`, `a(lambda)` over device-seconds, Prop. 7 `Delta_y_star`, and `gamma_hat`) to thesis scoring plus `emit_results.py`-style sample-census contamination guards for `eval-tower` (`intake-3108`, `intake-3151`, `intake-3155`). ✅ 2026-11-30 DONE (`epyc-inference-research` `496f493df`; `scripts/benchmark/thesis_ufh13/`): `50/50` pytest/unittest PASS (`21` new + `29` existing), `ruff` clean, frozen OP-66 rule & 395-item SHA untouched
       · done when: unit tests on synthetic multi-arm `records.jsonl` fixtures emit all 5 coordination metrics, fail closed on census/truncation contamination, and note Prop. 6 pre-ARCHSWAP confound in the manifest
       · gate: none        · inputs: `handoffs/active/thesis-experiment-orchestrator-vs-strongest-model.md`
+  - 2026-11-30 (Checkpoint #8, `epyc-inference-research` `496f493df`, `progress/2026-11/2026-11-30.md` §6): Landed `scripts/benchmark/thesis_ufh13/{coordination,guards,records,score,run_thesis}.py` + `test_ufh13_coord_metrics.py` implementing all 5 `Organizing Intelligence` coordination metrics (`Delta_L_mosaic`, `eta_coord`, `a(lambda)` over device-seconds, Prop. 7 `Delta_y_star`, `gamma_hat`), fail-closed sample-census/truncation contamination guards, and Prop. 6 pre-ARCHSWAP confound manifest note. Verified `50/50` pytest/unittest PASS (21 new + 29 existing), `ruff` clean, and frozen OP-66 decision rule & 395-item SHA untouched.
 
 ## Tasks
 - [ ] **TE-3 — build and freeze the manifest (zero inference).**

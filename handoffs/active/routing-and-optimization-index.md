@@ -12,13 +12,13 @@
 |----|-------|---------|-------------|------|
 | RTG-02 | autopilot continuous optimization | [autopilot-program.md](autopilot-program.md) | Carry the model-keyed preservation decision into the v11 qualification package. | — |
 | RTG-08 | context folding progressive | [context-and-token-economy.md](context-and-token-economy.md) | Operator answers Enable decision (options A-D); build shadow flag; CTX-HO-1 is standalone | — |
-| RTG-09 | decision aware routing | [routing-program.md](routing-program.md) | DAR-SPLIT-1 re-run on fresh snapshot, then RTG-DUR-1 baseline refresh; EG2 boundary in RTG-EG2-1 | — |
-| RTG-22 | non inference backlog | [engineering-hygiene-backlog.md](engineering-hygiene-backlog.md) | TOOLPERM+AGENTFILE-INJECT after prod relaunch+matrix refresh; CTX-DEPTH after v11; NIB2-102.b; NIB2-77 11-16; LOOP-54 CI; refactor | — |
+| RTG-09 | decision aware routing | [routing-program.md](routing-program.md) | Run TD19-OPEN-DECIDERS-SMOKE (unblocked by TD19-PROVENANCE-AND-GRAFT-1 616ab064); DAR-SPLIT-1 & RTG-DUR-1 refresh; EG2 in RTG-EG2-1 | — |
+| RTG-22 | non inference backlog | [engineering-hygiene-backlog.md](engineering-hygiene-backlog.md) | Land agent_hygiene_lint after D9-ack (OP-D3 506ad4617 done); TOOLPERM+AGENTFILE-INJECT post-relaunch; CTX-DEPTH post-v11; NIB2-102.b | — |
 | RTG-34 | session bus thin dispatcher | [coordination-and-churn-pipeline.md](coordination-and-churn-pipeline.md) | FM-4 Phase C: collect 30 prospective dispatch_with_gate records per arm plus one native canary; futility check 2026-12-03; then close and move to completed/ | — |
 | RTG-100 | churn pipeline | [churn-pipeline.md](churn-pipeline.md) | Run TASKFLOW-STAGE1 beside the old dispatcher for its dated one-week token-efficiency comparison | RTG-34 |
 | RTG-36 | stack change governance pipeline | [stack-lifecycle-program.md](stack-lifecycle-program.md) | OP-72 sign STACKCHG-HYGIENE, then SCG-PRIORS-WARM-b + DRAFT-SEL-2b; SCG-FASTPATH; SCG-TEST-ORDER | — |
-| RTG-58 | kv prefix fork and paged attention | [kv-cache-program.md](kv-cache-program.md) | Bind the 27B pressure-restore peer gate and continue the recurrent-state ownership census. | EVL-14, INF-65 |
-| EVL-10 | episodic memory integrity | [memory-program.md](memory-program.md) | Write M-12f scoring-validity note (absorbs M-12i; model-free); next re-embed is EG2 swap with EPD-3 folded | — |
+| RTG-58 | kv prefix fork and paged attention | [kv-cache-program.md](kv-cache-program.md) | Bind 27B pressure-restore peer gate & continue recurrent-state census (ORCH-BARTER-SLOT-VAL-1 flag-off done e361aaad); KPF-P1-REBASE-C23 | EVL-14, INF-65 |
+| EVL-10 | episodic memory integrity | [memory-program.md](memory-program.md) | Write M-12f scoring-validity note; next re-embed is EG2+EPD-3 (UTM-SAG-CITATOR e361aaad & MEMRL-VENN-BILINEAR 616ab064 done, flag-off) | — |
 
 ## Rows (generated)
 
