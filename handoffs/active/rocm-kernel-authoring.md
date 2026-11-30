@@ -10,8 +10,8 @@
 **Status**: ACTIVE — triaged 2026-11-09 (inf48-triage): 76 open boxes -> 8 live items (INF48-LIVE-1..7 + the ATT/AITER/LSA boxes; see table)
 **Row**: INF-48
 **Domain**: inference-research
-**Created**: 2026-06-03 · **Updated**: 2026-11-30 (Checkpoint #2: C25 GPU Wave COMPLETE commits #1–#11 `473d55fa7`..`2de5c9764`; Grand Finale vs C24: 27B DFlash2 `d4k +7.60%` / `d16k +16.16%`, A3B-MTP `+6.61%` decode / `+2.16%` pp; `C24-UPSTREAM-HIP-CANARY-1` done)
-**Scratch**: `/mnt/raid0/llm/tmp/c25-campaign-20261130/` · `/mnt/raid0/llm/tmp/c24-tier1-src-20261129/` · `/mnt/raid0/llm/tmp/c24-tier1-builds/`
+**Created**: 2026-06-03 · **Updated**: 2026-11-30 (Checkpoint #6: C26 GPU Roofline Wave commits `#26`–`#30` `d05486e9f`..`2d3e7210b` atop unified C25 `e2248eb21`: `C24-HIP-BUGFIX-HYGIENE-1` CLOSED, `#27301`/`#31898` `add_alloc_dep`+`add_scratch` MMQ reuse, vectorized `q8mf_pre_i8`, `q8pc_mul_mat_m32` 27B `np4 +58.28%` [`1.583×`], `#25952` `moe-weighted-reduction` + `quantize_q8_1_vec4` A3B `pp2048 +3.02%` / `tg64 +1.14%`, `RESOURCE DIFF EXIT=0`)
+**Scratch**: `/mnt/raid0/llm/tmp/c26-campaign-20261130/` · `/mnt/raid0/llm/tmp/c25-campaign-20261130/` · `/mnt/raid0/llm/tmp/c24-tier1-src-20261129/` · `/mnt/raid0/llm/tmp/c24-tier1-builds/`
 **Priority**: MEDIUM (the substrate for [`agentic-rocm-kernel-authoring.md`](rocm-kernel-authoring.md#track-agentic-rocm-kernel-authoring))
 
 > **NEXT ACTION (2026-11-09): PARKED under the recorded gate "GPU AutoKernel lane restart" (operator 2026-11-09, below); nothing in INF-48 is dispatchable until it lifts.**
@@ -80,6 +80,7 @@
       · model: Qwen3.8-27B Q8_0 + DFlash2 Q8_0 · build: experimental `575dcfce` onto `5b1b1b733` · metric: prefill tok/s and np4 burst agg tok/s (higher is better) · rule: keep if prefill >= +5% and decode >= 0.99x · region: MI210 GPU · est: 35 min
       · inputs: `handoffs/active/rocm-kernel-authoring.md` `handoffs/active/kernel-champion-and-promotion.md`
       · pointer: `handoffs/active/rocm-kernel-authoring.md` (INF-48; directly closes live 2026-11-29 MI210 np4 regression)
+  - 2026-11-30: `2afb1c32e` (`+8%` pp) + `#29` `6ecaf369f` (2p `np4 43.1->68.2`). Open: 3p+TBO.
 
 - [x] **C24-RF7-TAIL-FIX** [inference] Fix the 8 padded/tail masking TBO failures in wave-independent streaming verify FA `RF7` (`5333392c0` `c22-ce6-rf7-prec2-eval`, already 94/102 TBO pass with identical 8 fails in both FP16 and all-FP32 -> indexing/masking bug, not precision) to break `gv_fattn` past the 350-480 GB/s LDS wall toward 800-1,100+ GB/s on MI210 (`Qwen3.8-27B Q8_0` @32k/128k). ✅ 2026-11-30 KEEP on C25 (commit `742a43516`, `/mnt/raid0/llm/tmp/c25-campaign-20261130/rf7_prec0_27b.json`): Clang 18 `mraw.y` bitcast fix -> 110/110 TBO (`PREC=0`/`2`), `897 GB/s` @128k `nb=1` (`1.87x`), 27B DFlash2 `d32k +4.15%` bit-identical; `nb=8@128k` + `d128k` e2e split to `C25-RF7-V2-SHARED-KV`
       · done when: 102/102 TBO FA tests pass, op-level verify FA hits >= 600 GB/s at 32k/128k, and paired 27B DFlash2 32k/128k KEEP/DROP verdict is filed
@@ -106,16 +107,17 @@
       · model: Qwen3.6-35B-A3B-MTP Q8_0 · build: experimental multi-row quantize + L3 on `5b1b1b733` · metric: A3B GPU MTP decode tok/s (higher is better) · rule: keep if >= 1.025x and 0 TBO failures · region: MI210 GPU · est: 45 min
       · inputs: `handoffs/active/rocm-kernel-authoring.md` `research/deep-dives/c15-epilogue-q8-feasibility-20261118.md`
       · pointer: `handoffs/active/rocm-kernel-authoring.md` (INF-48; captures surviving multi-row residual from orphan quantize + C15-EPI-Q8)
-  - 2026-11-30: P2b `4eb5c6594` (`step8_p2b_moeq81_a3b.json`): `ne1>1` DPP + `Q8_1_REUSE_MOE`, 0 spills, A3B `+1.34%` (peak `188.78`). Open: `float4`, epilogue, `L3`, 4p.
+  - 2026-11-30 (Ckpt #6, `2026-11-30.md` §3): `4eb5c6594` (DPP `+1.34%`) + `#30` `2d3e7210b` (`#25952` `L3` + `quantize_q8_1_vec4`, `s30v5_*.json` `pp2048 +3.02%`/`tg64 +1.14%`, TBO+res PASS). Open: 4p A3B e2e, epilogue.
 
 ## Track: rocm-verify-profile-backend
 
 ### Backlog
 
-- [ ] **C24-HIP-BUGFIX-HYGIENE-1** [non-inference] Fold four zero-risk HIP correctness and hygiene patches onto `C23` (`5b1b1b733`): guard `quantize_mmq_q8_1` (`quantize.cu:500-506`) against `amax == 0` and subnormal `d_inv == +Inf` NaN UB (`intake-3082`), guard 64-lane `buf_iw` writes in `mmvf.cu:316-325` (`#32235`, `intake-3073`), cache CUDA/HIP device type at init (`#33142`, `intake-3072`), and move `IQ1_S` (`vecdotq.cuh:1279`) to `q8_1_mmq_ds4_d_dsum` so the dead `float sum = xi` warp reduction in `quantize_q8_1<true>` can be deleted without altering `AKX-ALL-31 v2` exact `int16` `qsum` (`intake-3081`).
+- [x] **C24-HIP-BUGFIX-HYGIENE-1** [non-inference] Fold four zero-risk HIP correctness and hygiene patches onto `C23` (`5b1b1b733`): guard `quantize_mmq_q8_1` (`quantize.cu:500-506`) against `amax == 0` and subnormal `d_inv == +Inf` NaN UB (`intake-3082`), guard 64-lane `buf_iw` writes in `mmvf.cu:316-325` (`#32235`, `intake-3073`), cache CUDA/HIP device type at init (`#33142`, `intake-3072`), and move `IQ1_S` (`vecdotq.cuh:1279`) to `q8_1_mmq_ds4_d_dsum` so the dead `float sum = xi` warp reduction in `quantize_q8_1<true>` can be deleted without altering `AKX-ALL-31 v2` exact `int16` `qsum` (`intake-3081`). ✅ 2026-11-30 DONE (`473d55fa7` + `934c3a0bc` + `#26` `d05486e9f`, `progress/2026-11/2026-11-30.md` §3): `!(d > 0.0f)` subnormal hardening + 20 `MUL_MAT` / 10 `MUL_MAT_ID` zero/subnormal TBO (`30/30` PASS) + `CPY` TBO + `836/836` `MUL_MAT`/`MUL_MAT_ID` + linkage + `check_hip_kernel_resources.py` `EXIT=0`
       · done when: experimental branch off `5b1b1b733` builds clean for `gfx90a`, passes `test-backend-ops` (`MUL_MAT`, `MUL_MAT_ID`, `QUANTIZE`) plus a new zero-block and subnormal `quantize_mmq_q8_1` unit test with 0 NaN/UB, and confirms `verify_ggml_linkage.sh` exits 0
       · gate: none        · inputs: `handoffs/active/rocm-kernel-authoring.md` `repos/epyc-inference-research/scripts/utils/verify_ggml_linkage.sh`
   - 2026-11-30: `934c3a0bc` (`#32566` `isfinite`, `#33142` dev-type, dead `sum=xi` skip) + `473d55fa7` (`#32235` `mmvf`): 836/836 `MUL_MAT`/`MUL_MAT_ID` TBO + linkage PASS. Open: zero-block/subnormal unit test, `QUANTIZE` TBO, `IQ1_S` cleanup.
+  - 2026-11-30 (Checkpoint #6, commit `#26` `d05486e9f` on `llama.cpp-experimental-c24-tier1-20261129`, `progress/2026-11/2026-11-30.md` §3): Closed remaining sub-gates — hardened subnormal `!(d > 0.0f)` in `quantize_q8_1`/`quantize_q8_1_1d` (`ggml/src/ggml-cuda/quantize.cu`), added 20 `MUL_MAT` + 10 `MUL_MAT_ID` zero/subnormal cases in `tests/test-backend-ops.cpp`, verified `30/30` ROCm0 TBO PASS, `CPY` TBO PASS (quantization op path; `test-backend-ops` has no standalone `QUANTIZE` op), and `check_hip_kernel_resources.py` `EXIT=0`. Unblocks `gate: C24-HIP-BUGFIX-HYGIENE-1`.
 
 - [ ] **C24-HIP-DPP-REDUCE-SMOKE** [inference] Port `#32215` (`update_dpp`, `ds_swizzle 0x401F`, `readlane(63)`) and fixed `#32346` (`asm volatile` interleaved `v_max_f32_dpp`, zero `v_nop`) onto the four unoptimized `C23` (`5b1b1b733`) `__shfl_xor` hotspots (`quantize.cu:63-74`, `fattn-gqa-verify.cu:162,179`, `mmvq.cu:1715`, `gated_delta_net.cu:660-778`) without touching C23 inline-asm DPP, pass `C24-HIP-STATIC-SPILL-GATE`, and run a bounded MI210 smoke (`intake-3052`, `intake-3061`).
       · done when: `C24-HIP-STATIC-SPILL-GATE` reports 0 new spills or `ScratchSize` jumps, `test-backend-ops` passes 100%, and 3-pair ABBA MI210 smoke verdict (`KEEP`/`DROP`) with KLD <= 0.003 is filed
@@ -136,14 +138,14 @@
       · gate: none        · inputs: `handoffs/active/rocm-kernel-authoring.md` `progress/2026-11/2026-11-30-c25-overnight.md`
       · model: Qwen3.8-27B Q8_0 + DFlash2 Q8_0 · build: experimental tailfuse3 off C25 (`e75eea124`) · metric: 27B DFlash2 np1 and np4 burst decode tok/s (higher is better) · rule: keep if >= 1.015x over C25 `e75eea124` on np1 or np4 with no cell < 0.99x and 0 TBO fails · region: MI210 GPU · est: 50 min
       · stop rule: stop-on-answer when 3-pair ABBA np1/np4 >= 1.015x with KLD <= 0.003 and 100% TBO; stop-on-futility if fused rms_norm+q8mf_pre_i8 cuts < 0.3 ms/step or pair 1 < 1.005x; gate-class = futility-only
-  - 2026-11-30: `8e9963404` KEEP (`step9_qkv_concat_27b.json`): `LLAMA_QKV_CONCAT` + I8PC/V5I coalesce, 14/14 TBO, 16-chunk KLD Pinsker PASS, 27B d4k `+0.66%` / d16k `+10.81%`. Open: `rms_norm+q8mf_pre_i8`, `np4` burst.
+  - 2026-11-30 (Ckpt #6, `2026-11-30.md` §3): `8e9963404` (`QKV` `d16k +10.81%`) + `#28` `2f894dce8` (vec `q8mf_pre_i8` `tg16 +2.29%`; `TF3=1` opt-in `0`) + `#29` `6ecaf369f` (`m32`+`G2` fix, 2p `np4 43.07->68.16` `+58.3%`). Open: 3p + 27B KLD.
 
 - [ ] **C24-HIP-SCRATCH-Q81-GLU-SMOKE** [inference] Port `#31898` (`add_scratch` + `add_alloc_dep`) for cross-op `q8_1` reuse across `MUL_MAT_ID` and dense siblings plus HIP-native `#30489` (GLU into `quantize_mmq_q8_1`, guarded against hijacking `q8wp`, `q8mf`, `q8wvsk`, `q8sk`, and `AK-MMID-SPLIT16` `ub <= 16`), and run a bounded MI210 smoke on `A3B-MTP` and `27B` `np4` (`intake-3069`, `intake-3079`).
       · done when: `test-backend-ops` (`MUL_MAT`, `MUL_MAT_ID`, `GLU`) passes 100%, route witness confirms 0 custom-path hijacks, and 3-pair ABBA MI210 smoke verdict (`KEEP`/`DROP`) is filed
       · gate: C24-HIP-BUGFIX-HYGIENE-1        · inputs: `handoffs/active/rocm-kernel-authoring.md` `repos/epyc-inference-research/scripts/utils/verify_ggml_linkage.sh`
       · model: Qwen3.6-35B-A3B-MTP Q8_0 and Qwen3.8-27B Q8_0 + DFlash2 Q8_0 · build: experimental `#31898`+`#30489` off `5b1b1b733` · metric: A3B prefill/verify and 27B np4 tok/s (higher is better) · rule: keep if >= +2.0% and no cell < 0.99x · region: MI210 GPU · est: 40 min
       · stop rule: stop-on-answer at 3 ABBA pairs >= +2.0% with KLD <= 0.003 and 0 route hijacks; stop-on-futility if quantize launch drop < 30% or pair 1 < +0.5%; gate-class = futility-only
-  - 2026-11-30: `2de5c9764` (`#30489` `GGML_HIP_GLU_MMQ` + guards, 150/150 TBO, 0 spills, A3B `pp2048 +0.16%`) + `4eb5c6594` (MoE reuse). Open: `#31898` dense `add_scratch`, `27B np4` 3p.
+  - 2026-11-30 (Ckpt #6, `2026-11-30.md` §3): `2de5c9764` (`#30489`) + `#27a` `9f590cd45` (`#27301`+`#31898`) + `#27b` `0a3fc22b3` (`MMQ_SCRATCH_REUSE=1`, `846/846` TBO, `mmqscr` `pp2048 +1.47%` bit-id). Open: 3p A3B+27B `np4` + KLD.
 
 - [ ] **C24-A3B-MMID-COMPACT-DESIGN** [non-inference] Port `#32065`'s `2,052 B` LDS bitmask expert-pair compaction kernel (`n_tokens <= 32`, zero host sync) onto `C23` (`5b1b1b733`) to drive an expert-grouped `dp4a` `mul_mat_vec_q_moe` at `ub=4..16` (deduplicating hot-expert HBM weight reads without 65-93%-empty MFMA tiles and eliminating `AK-MMID-SPLIT16`'s second launch) and verify `MUL_MAT_ID` correctness plus static spill cleanliness (`intake-3053`, `intake-3063`, `intake-3064`).
       · done when: `MUL_MAT_ID` `test-backend-ops` passes 100% across `ub=1..16` for `Q8_0` and `Q4_K`, `C24-HIP-STATIC-SPILL-GATE` reports 0 new spills, and an armed MI210 smoke command is ready for scheduling
