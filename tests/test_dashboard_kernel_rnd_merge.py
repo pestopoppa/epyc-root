@@ -571,7 +571,7 @@ class TestTheRetiredSubsystemDidNotComeAlong(unittest.TestCase):
         js = _strip_comments(_inline_js(LOOP_PAGE))
         self.assertNotIn("/api/kernel", js)
         fetched = re.findall(r'fetch\(\s*"([^"]+)"', js)
-        self.assertEqual(sorted(fetched), ["/api/loop"],
+        self.assertEqual(sorted(fetched), ["/api/loop", "/api/rnd_progress"],
                          f"the page fetches more than its own contract: {fetched}")
 
     def test_the_prose_that_explains_the_retirement_is_still_there(self):

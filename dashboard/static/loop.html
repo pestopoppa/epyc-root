@@ -3526,6 +3526,79 @@ function bwcRender(){const d=bwcData||{},f=d._freshness||{};
  document.getElementById('bwc-batch').innerHTML=bwcBatch(d.parity);}
 async function bwcLoad(){try{bwcData=await (await fetch('/api/bw_census')).json();}catch(e){bwcData={present:false,error:'/api/bw_census unreachable: '+e};}bwcRender();}
 bwcLoad();setInterval(bwcLoad,60000);
+(function(){
+  try {
+  if (typeof document === "undefined" || typeof document.querySelector !== "function" || typeof document.querySelectorAll !== "function") return;
+  const mainEl = document.querySelector("main");
+  if (!mainEl || !mainEl.children || typeof mainEl.insertBefore !== "function") return;
+  if (!document.getElementById("krnd-tabs")) {
+    const tabsEl = document.createElement("div");
+    tabsEl.id = "krnd-tabs";
+    tabsEl.style.cssText = "display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px;border-bottom:1px solid var(--border,#30363d);padding-bottom:10px";
+    tabsEl.innerHTML =
+      '<button type="button" class="krnd-tab on" data-tab="progress" style="font:600 13px inherit;padding:6px 14px;border-radius:6px;border:1px solid var(--accent,#60a5fa);background:rgba(96,165,250,.14);color:var(--accent,#60a5fa);cursor:pointer">Kernel Progress (Live Git)</button>' +
+      '<button type="button" class="krnd-tab" data-tab="legacy" style="font:600 13px inherit;padding:6px 14px;border-radius:6px;border:1px solid var(--border,#30363d);background:transparent;color:var(--muted,#9ca3af);cursor:pointer">AutoKernel Loop &amp; Census (Held)</button>' +
+      '<input id="kp-filter" type="search" placeholder="Filter commits or branches…" style="margin-left:auto;background:#0d1117;color:var(--text,#c9d1d9);border:1px solid var(--border,#30363d);border-radius:6px;padding:6px 10px;font:12.5px inherit;width:260px;max-width:100%">';
+    const paneEl = document.createElement("div");
+    paneEl.id = "krnd-progress-pane";
+    paneEl.style.cssText = "margin-bottom:18px";
+    paneEl.innerHTML = '<div id="kp-meta" style="font-size:12px;color:var(--muted,#9ca3af);margin-bottom:12px">Loading kernel repository progress…</div><div id="kp-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px"></div>';
+    mainEl.insertBefore(paneEl, mainEl.firstChild);
+    mainEl.insertBefore(tabsEl, mainEl.firstChild);
+  }
+  const esc = s => String(s ?? "").replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+  let kpData = null;
+  function setTab(which){
+    const isProg = which === "progress";
+    document.querySelectorAll("#krnd-tabs .krnd-tab").forEach(b => {
+      const on = b.dataset.tab === which;
+      b.style.borderColor = on ? "var(--accent,#60a5fa)" : "var(--border,#30363d)";
+      b.style.background = on ? "rgba(96,165,250,.14)" : "transparent";
+      b.style.color = on ? "var(--accent,#60a5fa)" : "var(--muted,#9ca3af)";
+    });
+    const progPane = document.getElementById("krnd-progress-pane");
+    const flt = document.getElementById("kp-filter");
+    if(progPane) progPane.style.display = isProg ? "block" : "none";
+    if(flt) flt.style.display = isProg ? "" : "none";
+    Array.from(mainEl.children).forEach(el => {
+      if(el.id === "krnd-tabs" || el.id === "krnd-progress-pane" || el.tagName === "SCRIPT") return;
+      el.style.display = isProg ? "none" : "";
+    });
+  }
+  function renderKP(){
+    if(!kpData) return;
+    const q = (document.getElementById("kp-filter")?.value || "").trim().toLowerCase();
+    const meta = document.getElementById("kp-meta");
+    if(meta) meta.innerHTML = `Era: <code>${esc(kpData.era)}</code> · ${esc(kpData.autokernel_loop_hold)} · sampled ${esc((kpData.sampled_at||"").replace("T"," ").replace("Z"," UTC"))}`;
+    const grid = document.getElementById("kp-grid");
+    if(!grid) return;
+    grid.innerHTML = (kpData.repos || []).map(r => {
+      const commits = (r.commits || []).filter(c => !q || (c.sha + " " + c.date + " " + c.subject).toLowerCase().includes(q));
+      const branches = (r.branches || []).slice(0, 5).map(b => `<span style="display:inline-block;padding:1px 6px;border-radius:6px;border:1px solid #30363d;font-size:11px;margin:2px 4px 2px 0;color:#9ca3af">${esc(b.name)}</span>`).join("");
+      return `<div style="background:var(--panel,#161b22);border:1px solid var(--border,#30363d);border-radius:10px;padding:14px">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px">
+          <strong style="font-size:14px">${esc(r.repo)}</strong>
+          <code style="font-size:11.5px;color:#60a5fa">${esc(r.branch || "—")} @ ${esc(r.head || "—")}</code>
+        </div>
+        ${branches ? `<div style="margin-bottom:8px">${branches}</div>` : ""}
+        <div style="display:flex;flex-direction:column;gap:6px;max-height:420px;overflow-y:auto">
+          ${commits.map(c => `<div style="font-size:12px;border-top:1px solid rgba(48,54,61,.5);padding-top:5px"><code style="color:#34d399">${esc(c.sha)}</code> <span style="color:#9ca3af">${esc(c.date)}</span> · ${esc(c.subject)}</div>`).join("") || `<div style="font-size:12px;color:#9ca3af">No matching commits.</div>`}
+        </div>
+      </div>`;
+    }).join("");
+  }
+  document.querySelectorAll("#krnd-tabs .krnd-tab").forEach(b => b.addEventListener("click", () => setTab(b.dataset.tab)));
+  const flt = document.getElementById("kp-filter");
+  if(flt) flt.addEventListener("input", renderKP);
+  setTab("progress");
+  if(typeof fetch === "function"){
+    fetch("/api/rnd_progress").then(r => r.json()).then(d => { kpData = d; renderKP(); }).catch(e => {
+      const meta = document.getElementById("kp-meta");
+      if(meta) meta.textContent = "Unable to load /api/rnd_progress: " + e;
+    });
+  }
+  } catch (_e) {}
+})();
 </script>
 </body>
 </html>

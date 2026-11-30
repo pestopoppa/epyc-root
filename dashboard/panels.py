@@ -798,6 +798,34 @@ _PANEL_SOURCE_CATALOG = _index((
         gates_health=False,
     ),
     PanelSource(
+        panel="host_telemetry",
+        kind=KIND_LIVE,
+        payload_func="host_telemetry_payload",
+        route="/api/host_telemetry",
+        producer="dashboard.host_telemetry.read_host_telemetry (this hub)",
+        producer_repo="epyc-root",
+        evidence="/proc/{stat,meminfo,loadavg,<pid>/status} + /sys/class/drm/card*/device/",
+        timestamp_field="sampled_at",
+        absence_means=(
+            "the hub could not read /proc or /sys on this host — live btop/htop "
+            "hardware telemetry is unavailable (independent of :8000 orchestrator status)."),
+        gates_health=False,
+    ),
+    PanelSource(
+        panel="kernel_progress",
+        kind=KIND_LIVE,
+        payload_func="kernel_progress_payload",
+        route="/api/rnd_progress",
+        producer="dashboard.kernel_progress.read_kernel_progress (this hub)",
+        producer_repo="epyc-root",
+        evidence="git log/branch of llama.cpp-experimental, epyc-inference-research, llama.cpp",
+        timestamp_field="sampled_at",
+        absence_means=(
+            "none of the local kernel repositories were readable from this hub; "
+            "recent kernel engineering commits could not be scanned."),
+        gates_health=False,
+    ),
+    PanelSource(
         panel="transport_probe",
         kind=KIND_LIVE,
         payload_func="transport_probe_payload",

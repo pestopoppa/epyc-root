@@ -71,7 +71,6 @@ window.epycEnhanceTables = function (root) {
     "handoffs": true,
     "machine": true,
     "autopilot": true,
-    "cockpit": true,
     "autokernel-loop": true
   };
   var MAX_CHIP = 12;

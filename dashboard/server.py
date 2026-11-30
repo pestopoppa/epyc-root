@@ -1950,6 +1950,8 @@ def panel_envelopes() -> dict:
         "accumulator_surfaces": lambda: accumulator_surfaces_payload()["_freshness"],
         "knowledge": lambda: knowledge_payload()["_freshness"],
         "knowledge_claim": lambda: panels.live(),
+        "host_telemetry": lambda: panels.live(),
+        "kernel_progress": lambda: panels.live(),
     }
     out: dict = {}
     for name in panels.PANELS:
@@ -2441,6 +2443,30 @@ ASSET_ROUTES = {
 }
 
 
+def host_telemetry_payload() -> dict[str, Any]:
+    from dashboard import host_telemetry
+    data = host_telemetry.read_host_telemetry()
+    data["_freshness"] = _panel_envelope("host_telemetry", panels.Observation(
+        artifact_present=True,
+        timestamp=None,
+        source="live-scan",
+        populated=bool(data.get("cpu") or data.get("memory")),
+    ))
+    return data
+
+
+def kernel_progress_payload() -> dict[str, Any]:
+    from dashboard import kernel_progress
+    data = kernel_progress.read_kernel_progress()
+    data["_freshness"] = _panel_envelope("kernel_progress", panels.Observation(
+        artifact_present=True,
+        timestamp=None,
+        source="live-scan",
+        populated=any(r.get("present") for r in data.get("repos", [])),
+    ))
+    return data
+
+
 API_ROUTES = {
     "/api/handoff_board": board_payload,
     "/api/handoff_timeline": timeline_payload,
@@ -2448,6 +2474,8 @@ API_ROUTES = {
     "/api/handoff_graph": graph_payload,
     "/api/loop": loop_payload,
     "/api/loop/progression": progression_payload,
+    "/api/rnd_progress": kernel_progress_payload,
+    "/api/host_telemetry": host_telemetry_payload,
     "/api/bus": bus_payload,
     "/api/diagnostic-overrides": diagnostic_overrides_payload,
     "/api/queue": queue_payload,

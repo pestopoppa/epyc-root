@@ -249,6 +249,71 @@
 <script defer src="/nav.js"></script>
 
 <main>
+  <section id="host-btop" style="background:var(--panel,#161b22);border:1px solid var(--border,#30363d);border-radius:10px;padding:14px 16px;margin-bottom:16px">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+      <strong style="font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted,#9ca3af)">Live Host Telemetry (btop · :8100 /proc + /sys)</strong>
+      <span id="btop-badge" class="badge fresh"><span class="dot"></span><span id="btop-ts">sampling…</span></span>
+      <span style="margin-left:auto;font-size:11.5px;color:var(--muted,#9ca3af)">Independent of :8000 orchestrator API</span>
+    </div>
+    <div id="btop-cards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:10px"></div>
+    <details>
+      <summary style="cursor:pointer;font-size:12px;color:var(--muted,#9ca3af)">Top 10 processes by resident memory (RSS)</summary>
+      <table style="width:100%;border-collapse:collapse;margin-top:8px;font-size:12px">
+        <thead><tr><th style="text-align:left;padding:5px 8px;border-bottom:1px solid var(--border,#30363d);color:var(--muted,#9ca3af)">PID</th><th style="text-align:left;padding:5px 8px;border-bottom:1px solid var(--border,#30363d);color:var(--muted,#9ca3af)">Process</th><th style="text-align:left;padding:5px 8px;border-bottom:1px solid var(--border,#30363d);color:var(--muted,#9ca3af)">State</th><th style="text-align:right;padding:5px 8px;border-bottom:1px solid var(--border,#30363d);color:var(--muted,#9ca3af)">Threads</th><th style="text-align:right;padding:5px 8px;border-bottom:1px solid var(--border,#30363d);color:var(--muted,#9ca3af)">RSS</th></tr></thead>
+        <tbody id="btop-procs"></tbody>
+      </table>
+    </details>
+  </section>
+  <script>
+  (function(){
+    const fmtGiB = b => b == null ? "—" : (b / 1073741824).toFixed(1) + " GiB";
+    const fmtMiB = b => b == null ? "—" : (b >= 1073741824 ? (b / 1073741824).toFixed(2) + " GiB" : (b / 1048576).toFixed(0) + " MiB");
+    const bar = (pct, color) => `<div style="height:8px;background:#0d1117;border:1px solid #30363d;border-radius:5px;overflow:hidden;margin:6px 0"><div style="height:100%;width:${Math.max(0,Math.min(100,pct||0))}%;background:${color};transition:width .3s"></div></div>`;
+    async function pollHost(){
+      try{
+        const r = await fetch("/api/host_telemetry");
+        if(!r.ok) throw new Error("HTTP " + r.status);
+        const d = await r.json();
+        const tsEl = document.getElementById("btop-ts");
+        if(tsEl) tsEl.textContent = "live · " + (d.sampled_at || "").replace("T"," ").replace("Z"," UTC");
+        const cpu = d.cpu || {}, mem = d.memory || {}, gpus = d.gpus || [];
+        const cpuPct = cpu.util_pct != null ? cpu.util_pct : (cpu.load1 != null && cpu.logical_cpus ? Math.min(100, +(100 * cpu.load1 / cpu.logical_cpus).toFixed(1)) : 0);
+        let html = `
+          <div style="background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:10px 12px">
+            <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:#9ca3af">CPU (${cpu.logical_cpus||"?"}T)</span><strong>${cpu.util_pct!=null?cpu.util_pct+"%":"load "+cpu.load1}</strong></div>
+            ${bar(cpuPct, cpuPct>85?"#f85149":cpuPct>60?"#f0883e":"#58a6ff")}
+            <div style="font-size:11.5px;color:#9ca3af">Load: ${cpu.load1??"—"} / ${cpu.load5??"—"} / ${cpu.load15??"—"} · ${cpu.running_tasks??"—"} running / ${cpu.total_tasks??"—"} tasks</div>
+          </div>
+          <div style="background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:10px 12px">
+            <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:#9ca3af">Memory</span><strong>${mem.used_pct??"—"}% (${fmtGiB(mem.used_bytes)} / ${fmtGiB(mem.total_bytes)})</strong></div>
+            ${bar(mem.used_pct, (mem.used_pct||0)>85?"#f85149":"#34d399")}
+            <div style="font-size:11.5px;color:#9ca3af">Avail: ${fmtGiB(mem.available_bytes)} · Cached: ${fmtGiB(mem.cached_bytes)}</div>
+          </div>`;
+        for(const g of gpus){
+          html += `
+          <div style="background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:10px 12px">
+            <div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:#9ca3af">GPU ${g.card} (MI210)</span><strong>${g.busy_pct??0}% util · ${g.temp_c??"—"}°C · ${g.power_w??"—"}W</strong></div>
+            ${bar(g.vram_used_pct, "#a78bfa")}
+            <div style="font-size:11.5px;color:#9ca3af">VRAM: ${fmtMiB(g.vram_used_bytes)} / ${fmtGiB(g.vram_total_bytes)} (${g.vram_used_pct??0}%)</div>
+          </div>`;
+        }
+        const cards = document.getElementById("btop-cards");
+        if(cards) cards.innerHTML = html;
+        const tbody = document.getElementById("btop-procs");
+        if(tbody){
+          tbody.innerHTML = (d.top_processes || []).map(p =>
+            `<tr><td style="padding:4px 8px;font-family:monospace">${p.pid}</td><td style="padding:4px 8px">${String(p.name||"").replace(/[<>&]/g,"")}</td><td style="padding:4px 8px;color:#9ca3af">${p.state||""}</td><td style="padding:4px 8px;text-align:right">${p.threads||1}</td><td style="padding:4px 8px;text-align:right;font-family:monospace">${fmtMiB(p.rss_bytes)}</td></tr>`
+          ).join("");
+        }
+      }catch(e){
+        const tsEl = document.getElementById("btop-ts");
+        if(tsEl) tsEl.textContent = "telemetry error";
+      }
+    }
+    pollHost();
+    setInterval(pollHost, 2500);
+  })();
+  </script>
   <div class="deadbanner" id="dead-banner">
     <b>orchestrator API (:8000) unreachable from this page</b> — the API may be down
     (llama servers can still be running), or CORS is not yet enabled
