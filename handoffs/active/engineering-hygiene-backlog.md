@@ -137,6 +137,12 @@
 ## Track: refactoring-multirepo-2026-10
 
 ### Backlog
+
+- [ ] **HYG-PROSE-TO-LINT-AND-AK-CHECKLIST-1** [non-inference] Convert top 5 recurring `AGENTS.md` / `INCIDENT_LOG.md` review fixes into CI lints with actionable diagnostics (`All Code Is Slop`, attacking `DHM-5` prose bloat) and distill a `<80`-line EPYC `E22` / MI210 Experiment-Hygiene Checklist from `intake-3106` excluding Zen 2 / GeForce inversions (`intake-3109`, `intake-3106`).
+      · done when: all 5 CI lints pass positive/negative fixtures cleanly on `/workspace`, and the `<80`-line EPYC/MI210 checklist is written under `docs/guides/agent-workflows/` without increasing always-on prompt tokens
+      · gate: none        · inputs: `handoffs/active/engineering-hygiene-backlog.md` `AGENTS.md` `docs/reference/agent-config/INCIDENT_LOG.md`
+  - 2026-11-30 (OP-D3 option A operator-approved): distill compact `<80`-line EPYC `E22` / MI210 `gfx90a` Experiment-Hygiene Checklist under `docs/guides/agent-workflows/` (referenced on demand, 0 always-on tokens); do NOT install raw `alesha-pro/inference-optimization-playbook` skill verbatim (6 Zen 2 / GeForce inversions).
+
 - [ ] **LOOP-60** RESUME-5: repair CI infrastructure early; keep K4's post-prune size ratchet after K3. Reconcile baseline collection/failure identities rather than accepting aggregate counts.
 - [ ] **LOOP-61** RESUME-6: reconcile current INF64 retained-module manifest and live belief-source contracts before each deletion stage; include retained `campaign.py` and dynamic/cross-repo consumers as closure roots.
       · section: Resumed execution (2026-10-24, session 01a16fc3)

@@ -111,7 +111,25 @@
 
 ## Track: rocm-verify-profile-backend
 
+- M5-cdna-sfa monitor (intake-nov30-mega-batch, operator-approved 2026-11-30): Track `@IMbackK`'s promised CDNA sparse-FA follow-up PR (`intake-2749` PR `#30370` merged `bb5aacd`, `5.44x` on CDNA1 QSA `256/256`, `0.66x` regression on `512/512 nb=1`); remains NO-GO for dense-prefix speculative tree verify.
+
 ### Backlog
+
+- [ ] **C26-HIP-FA-HYGIENE-1** [non-inference] Fold three live correctness fixes onto a fresh experimental branch off `C25` (`e2248eb21`): `#33227` `CU_CHECK` `err -> err_` (`hip.h:35`), `#32813` `flash_attn_mask_to_KV_max` stride+query bounds (`fattn-common.cuh:694,705`), and `#32813` `sinks_f` GQA OOB guard (`fattn-mma-f16.cuh:1381`) (`intake-3094`, `intake-3168`).
+      · done when: `gfx90a` build + `verify_ggml_linkage.sh` pass, `test-backend-ops -o FLASH_ATTN_EXT` passes 100%, and multi-seq mask-stride + padded-sink unit tests pass
+      · gate: none        · inputs: `handoffs/active/rocm-kernel-authoring.md` `repos/epyc-inference-research/scripts/utils/verify_ggml_linkage.sh`
+
+- [ ] **C26-RF7-MULTISEQ-SMOKE** [inference] Lift `n_vseq == 1` in `fattn-gqa-verify.cu:1791` using `#30190` `row_tok`/`row_head` tile packing and `#32585` mask-summary split-K balancing on MI210 `gfx90a`, then run paired `27B Q8_0` + `DFlash2` `np=4` (`d4k`/`d32k`) with same-split bit-identity and 16-chunk KLD (`intake-3089`, `intake-3140`, `intake-3099`).
+      · done when: `FLASH_ATTN_EXT` TBO passes 100%, same-split bit-identity holds on `np=4`, KLD stays within A/A band, and paired `np=4` KEEP/DROP verdict is filed
+      · gate: C26-HIP-FA-HYGIENE-1        · inputs: `handoffs/active/rocm-kernel-authoring.md` `repos/epyc-inference-research/scripts/utils/verify_ggml_linkage.sh`
+      · model: Qwen3.8-27B Q8_0 + DFlash2 Q8_0 · build: C25 `e2248eb21` + `RF7-v2` multi-seq · metric: np4 d4k/d32k tok/s (higher is better) and 16-chunk KLD · rule: keep if np4 d32k >= 1.05x with KLD <= A/A band · region: MI210 GPU · est: 40 min
+      · stop rule: stop-on-answer at 3 ABBA pairs >= 1.05x and np1 >= 0.995x; stop-on-futility if op `np=4` FA speedup < 1.10x or any TBO fail; gate-class = futility-only
+
+- [ ] **C26-GDN-SUBLAYER-AND-MFMA-SMOKE** [inference] Prototype three MI210 `gfx90a` GDN & determinism arms off `C25` (`e2248eb21`): 10-op GDN decode/verify sub-layer fusion (`atomicInc` conv shift + `__fmaf_rn`), uniform in-place `bf16x2` 3-pass BF16/FP16 `hi+lo` MFMA (`60.3 TFLOPS`, `+0 B` LDS) in `C8-6-GDN-CHUNKED`, and last-WG fixed-order split-K for `GGML_HIP_Q8_SKINNY` determinism (`intake-3092`, `intake-3139`, `intake-3166`, `intake-3167`, `intake-3172`).
+      · done when: weak-erasure + normal GDN parity passes (`S_rel <= 1e-5`), TBO passes 100%, `SPEC-ID-NOISE-2` skinny divergence hits `0/64`, and paired `27B` decode + `pp8192` KEEP/DROP verdicts are filed
+      · gate: C26-HIP-FA-HYGIENE-1        · inputs: `handoffs/active/rocm-kernel-authoring.md` `repos/epyc-inference-research/scripts/utils/verify_ggml_linkage.sh`
+      · model: Qwen3.8-27B Q8_0 + DFlash2 Q8_0 · build: C25 `e2248eb21` + GDN/MFMA/det-skinny · metric: decode & pp8192 tok/s (higher is better) and S_rel · rule: keep each arm >= +1.5% e2e (or 0/64 det >= 0.99x) with S_rel <= 1e-5 · region: MI210 GPU · est: 55 min
+      · stop rule: stop-on-answer at 3 ABBA pairs with `S_rel <= 1e-5`; stop-on-futility per arm if op < 1.10x or weak-erasure `S_rel > 5e-5`; gate-class = futility-only
 
 - [x] **C24-HIP-BUGFIX-HYGIENE-1** [non-inference] Fold four zero-risk HIP correctness and hygiene patches onto `C23` (`5b1b1b733`): guard `quantize_mmq_q8_1` (`quantize.cu:500-506`) against `amax == 0` and subnormal `d_inv == +Inf` NaN UB (`intake-3082`), guard 64-lane `buf_iw` writes in `mmvf.cu:316-325` (`#32235`, `intake-3073`), cache CUDA/HIP device type at init (`#33142`, `intake-3072`), and move `IQ1_S` (`vecdotq.cuh:1279`) to `q8_1_mmq_ds4_d_dsum` so the dead `float sum = xi` warp reduction in `quantize_q8_1<true>` can be deleted without altering `AKX-ALL-31 v2` exact `int16` `qsum` (`intake-3081`). ✅ 2026-11-30 DONE (`473d55fa7` + `934c3a0bc` + `#26` `d05486e9f`, `progress/2026-11/2026-11-30.md` §3): `!(d > 0.0f)` subnormal hardening + 20 `MUL_MAT` / 10 `MUL_MAT_ID` zero/subnormal TBO (`30/30` PASS) + `CPY` TBO + `836/836` `MUL_MAT`/`MUL_MAT_ID` + linkage + `check_hip_kernel_resources.py` `EXIT=0`
       · done when: experimental branch off `5b1b1b733` builds clean for `gfx90a`, passes `test-backend-ops` (`MUL_MAT`, `MUL_MAT_ID`, `QUANTIZE`) plus a new zero-block and subnormal `quantize_mmq_q8_1` unit test with 0 NaN/UB, and confirms `verify_ggml_linkage.sh` exits 0

@@ -35,6 +35,12 @@ ARCHSWAP role-swap package (workspace-8d) was signed 2026-09-28 (receipt `RATIFY
 
 > **2026-11-29 Compaction Note:** Closed checkboxes (`2`) and historical prose/tracks were archived verbatim to [`../archived/2026-11-pre-reset/thesis-experiment-orchestrator-vs-strongest-model.md`](../archived/2026-11-pre-reset/thesis-experiment-orchestrator-vs-strongest-model.md). All active open boxes below are preserved intact (including multi-line wrapped text).
 
+### Backlog
+
+- [ ] **UFH13-COORD-METRICS-1** [non-inference] Add `Organizing Intelligence` coordination metrics (`Delta_L_mosaic`, `eta_coord`, `a(lambda)` over device-seconds, Prop. 7 `Delta_y_star`, and `gamma_hat`) to thesis scoring plus `emit_results.py`-style sample-census contamination guards for `eval-tower` (`intake-3108`, `intake-3151`, `intake-3155`).
+      · done when: unit tests on synthetic multi-arm `records.jsonl` fixtures emit all 5 coordination metrics, fail closed on census/truncation contamination, and note Prop. 6 pre-ARCHSWAP confound in the manifest
+      · gate: none        · inputs: `handoffs/active/thesis-experiment-orchestrator-vs-strongest-model.md`
+
 ## Tasks
 - [ ] **TE-3 — build and freeze the manifest (zero inference).**
   - The driver: a per-item OpenCode headless run through `scripts/harness/hs4_p04_acceptance.py`'s pattern. Pass the

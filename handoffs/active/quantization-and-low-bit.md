@@ -166,7 +166,20 @@
 
 ## Track: iqk-iquant-enablement
 
+- M3 monitor (intake-nov30-mega-batch, operator-approved 2026-11-30): `RTAQ` ~2.2% `blk.%d.ffn_*_exps_hi` pinned termination-expert sidecar (`intake-3090`, `intake-3138`): materialize the ~180-LOC `llama-graph.cpp:2648` dual-dispatch sidecar ONLY if sub-3-bit MoE quantization (`Q38FN` / `A3B` `IQ2`/`IQ3`) fails `QUANT-LOOPCHK-AND-GATE-1` on `</think>` termination or loop rate.
+
 ### Backlog
+
+- [ ] **QUANT-LOOPCHK-AND-GATE-1** [non-inference] Implement clean-room ~65-LOC streaming `LoopCatalystDetector` (`(n=30, k=20)` loop rate, rolling-200 `p_top1 > 0.95` & `30-gram >= 3`, `</think>` rate, `KLD_H80`, dual-T `R_len <= 1.10`) as `quant_loopchk.py` in `epyc-inference-research` with synthetic looping canaries and `min_trace_frac = 0.05` plots (`intake-3090`, `intake-3138`, `intake-3154`, `intake-3169`, `intake-3178`).
+      · done when: unit tests pass on synthetic looping + `(10,10)` vs `(30,20)` math fixtures and emit a complete 4-metric JSON receipt from `llama-server` `completion_probabilities`
+      · gate: none        · inputs: `handoffs/active/quantization-and-low-bit.md` `docs/guides/agent-workflows/measurement-sufficiency.md`
+
+- [ ] **QUANT-SILIQWEN-GAUGE-SMOKE** [inference] Implement offline zero-FLOP `siliqwen` `G1`/`G2`/`G2b` + FA `D_v` + GDN `G1-out` (plus stream-tied `Q38FN` HC; forbidding `G3`/`G4`) with `g=32` imatrix scaling, `FlatQuant` `LCT`, and monotone MSE guard before `llama-quantize`, then run a paired 4-metric `UD-Q4_K_M`/`IQ4_XS` A/B (`intake-3153`, `intake-3180`, `intake-3154`, `intake-3138`).
+      · done when: BF16 gauge equivalence passes (`max_abs_err < 1e-5`) and paired 16-chunk KLD, `KLD_H80`, `R_len`, and `(30,20)` loop-rate KEEP/DROP verdict is filed
+      · gate: QUANT-LOOPCHK-AND-GATE-1        · inputs: `handoffs/active/quantization-and-low-bit.md` `scripts/session/preflight_membw.sh`
+      · model: Qwen3.8-27B or Qwen3.6-35B-A3B (UD-Q4_K_M, IQ4_XS) · build: offline gauge preprocessor + C25 `e2248eb21` · metric: KLD, KLD_H80, R_len, loop rate (lower is better) · rule: keep if KLD -10% or R_len -5% at 0 tok/s overhead · region: CPU 48T/96T and MI210 GPU · est: 45 min
+      · stop rule: stop-on-answer on held-out reasoning+wikitext 4-metric gate; stop-on-futility if BF16 error > `1e-4` or KLD worsens on pair 1; gate-class = futility-only
+
 - [x] **T2 — Gate trellis in `ik_llama.cpp`, not in our tree.** `/mnt/raid0/llm/ik_llama.cpp` is already on disk and is the reference implementation. Build it in a scratch dir purely as a measurement instrument and bench IQ4_KT vs Q4_K_M and IQ2_KT vs IQ2_XXS *there*. This answers the whole question without porting anything. Needs operator inference approval; it is a bench harness, not a second serving binary. ✓ 2026-11-29 [re-scoped to T2-POST1129-TRELLIS under 485-539 GB/s]
 - [ ] **T3 — Port only if T2 wins.** Gate: IQ4_KT must reach **≥95% of Q4_K_M tg128** under the canonical protocol **and** show a measurable task-eval win (paired per-item flips vs the reference; report PPL/KLD beside it as fidelity context only — a near-baseline KLD/PPL ordering is not a quality ordering, intake-1510, intake-1519#05). Slower than 95% ⇒ **DROP permanently** — 17.5% fewer bytes that decode slower is strictly dominated.
       · section: Adjacent: the KT/trellis family (folded in from tq3-quantization-evaluation.md)

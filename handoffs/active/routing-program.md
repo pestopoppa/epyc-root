@@ -271,6 +271,21 @@
 
 ## Track: typed-decision-plane
 
+- M2 monitor (intake-nov30-mega-batch, operator-approved 2026-11-30): `bison-1` (`76` AA DI, `128k`, `0.14` Brier) & `groundhog-1` (`26B-A4B`) (`intake-3174`, `intake-3165`): reopen when `v11` lands or `gemma4.cpp:26` gains ~10-LOC `LLAMA_NON_CAUSAL_TYPE_FULL_ONLY` + `intake-2593` PR `#29818` native `/v1/systemone`.
+- 2026-11-30 operator decision `OP-D4` (`TD19-OPEN-DECIDERS-SMOKE`): approved downloads for `T2` (`KnowLine-4B-Gen5.5 Q8_0` `4.7 GB`, `elephant-1 Q8_0` `9.6 GB`) and `T3` (`KnowLine-35B-A3B-Gen1 Q4_K_M` `21.8 GB`); deferred `T4` (`mammoth-1 Q8_0` `28.7 GB`, `intake-3163`) until after RAID0 tmp reclaim or 2nd MI210.
+
+### Backlog
+
+- [ ] **TD19-PROVENANCE-AND-GRAFT-1** [non-inference] Guard `decision_backend_pin.py` for `<arch>.attention.causal` + folded-RMSNorm temperature provenance, port MIT `--header` + `--debias N` cyclic rotation & `ordered_json(ensure_ascii=False)` from `knowline_layout.py` and `decide.cpp` into `native.py`, and vendor MIT GGUF header grafting fixed to `enable_thinking=false` (`<think>\n\n</think>\n\n`, `<=0.004` parity) (`intake-3148`, `intake-3162`, `intake-3165`, `intake-3175`, `intake-3177`).
+      · done when: `pytest` passes on `repos/epyc-orchestrator/src/typed_decisions/` covering causal pinning, folded-norm non-double-scaling, `--debias N`, UTF-8 key order, and grafted header parity
+      · gate: none        · inputs: `handoffs/active/routing-program.md` `repos/epyc-orchestrator/src/typed_decisions/decision_backend_pin.py` `repos/epyc-orchestrator/src/typed_decisions/native.py`
+
+- [ ] **TD19-OPEN-DECIDERS-SMOKE** [inference] Run a paired 4-arm `/v1/systemone` + `TD-17` smoke on frozen `v10` (`10303`) comparing incumbent `Qwen3.6-35B-A3B` vs `KnowLine-4B-Gen5.5 Q8_0` (`--no-read-twice`/`--read-twice`/`--header`), grafted `elephant-1 Q8_0` (`-b 16384 -ub 16384 --ctx-checkpoints 0`), and `KnowLine-35B-A3B-Gen1 Q4_K_M` (`intake-3148`, `intake-3150`, `intake-3162`, `intake-3163`, `intake-3165`, `intake-3175`).
+      · done when: per-arm balanced accuracy, Brier/ECE, abstention F1, p50/p95 ms, and `TD-19` role assignment are filed
+      · gate: TD19-PROVENANCE-AND-GRAFT-1        · inputs: `handoffs/active/routing-program.md` `scripts/session/preflight_membw.sh` `repos/epyc-orchestrator/src/typed_decisions/native.py`
+      · model: Qwen3.6-35B-A3B vs KnowLine-4B-Gen5.5 Q8_0, elephant-1 Q8_0, KnowLine-35B-A3B-Gen1 Q4_K_M · build: frozen v10 `ffc1bac82` · metric: balanced accuracy (higher is better), Brier/ECE (lower), latency ms · rule: adopt open decider >= +5 pp acc or >= 2x faster at parity with ECE <= 0.05 · region: CPU 48T/96T and MI210 GPU · est: 45 min
+      · stop rule: stop-on-answer when all 4 arms finish frozen TD-17 with complete denominators; stop-on-futility if `elephant-1` canary `|dp| > 0.02` on item 1; gate-class = futility-only
+
 ### Typed Decision Plane — one-pass typed decisions over the local stack
     - [ ] **TD-1d.0 — OWNER/OPERATOR: re-settle the acceptance.** Either re-run the 09-17 arms with a repeated
           - 2026-11-09 audit: SV (owner). The 09-17 arms ran on a worker model that has since changed (Qwen3.6-35B-A3B now); the re-run needs repeated baselines, n>=4. Inference window.

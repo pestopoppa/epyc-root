@@ -29,6 +29,11 @@ coherent, 0 degenerate; skills a clean post-purge slate. Remaining items are fol
 ## Track: memory-program
 
 ### Backlog
+
+- [ ] **MEMRL-VENN-BILINEAR-HEAD-1** [non-inference] Port `venn-vdm`'s rank-16 `BilinearHead` (`49,153` params, `<0.5 ms` CPU, store-offline) AWR outcome compiler and grouped-CV debiased-ECE gate onto `epyc-orchestrator`'s `EmbeddingGemma-2` episodic store behind a default-`False` flag, strictly advisory (never a security guardrail) (`intake-3114`, `intake-3115`).
+      · done when: offline train+eval unit tests pass (`<0.5 ms` p95 CPU), grouped-CV debiased ECE + held-out accuracy vs KNN are filed, and non-guardrail test refuses security callers
+      · gate: EVL10-REEMBED-POINTER        · inputs: `handoffs/active/memory-program.md` `repos/epyc-orchestrator/src/typed_decisions/native.py`
+
 - [ ] **MEM-HARNESS-CANDIDATE-REPLAY** [non-inference] Add content-addressed session-memory and harness identities to candidate replay. Smoke-test construction and retrieval, score candidates on a search split, and use locked, unseen conversations for final quality and query-token comparisons.
       · done when: Pin M-12 judge, prompts, receipts, dataset and explicit independent BEAM partition. Hold out conversations from search, filter post-hoc intersections visibly and score all scheduled cases. Compare incumbent, smoke-gated and fully evaluated candidate on quality, total construction cost, query tokens, and unchanged-memory reuse. Reject leaked cases or unverified archive hashes. Preserve ratified abstention handling.
       · gate: none        · inputs: `research/deep-dives/intake-nov27-kernel-systems/stage3-plan.md` `research/deep-dives/intake-nov27-kernel-systems/intake-3015.md` `research/deep-dives/intake-nov27-kernel-systems/intake-3022.md`
@@ -263,6 +268,11 @@ coherent, 0 degenerate; skills a clean post-purge slate. Remaining items are fol
 ## Track: unified-trace-memory-service
 
 ### Backlog
+
+- [ ] **UTM-SAG-CITATOR-AND-EXPANSION-1** [non-inference] Port `SAG-Wiki`'s zero-LLM SHA-256 + byte-range + word-LCS (`CHANGED_THRESHOLD=0.6`) citation relocator for stale handoff anchors and add `SAG2` 1-hop rare-term interleaved FTS5 expansion behind a default-`False` flag in `mcp_tools.py` (`ms.search`/`ms.expand`) (`intake-3112`, `intake-3113`).
+      · done when: unit tests pass for citation relocation (`<0.6` vs `>=0.6`) and FTS5 1-hop rare-term recall on trace fixtures with zero latency hit when flag is off
+      · gate: none        · inputs: `handoffs/active/memory-program.md` `repos/epyc-orchestrator/src/trace/mcp_tools.py`
+
 - [ ] **UTM-B2-SEARCH-CONTROLS** [non-inference] Extend ms.search with an optional time range applied before scoring, a stateful exclude-seen-sessions set, count-only and group-by-session modes, limit/offset and a snippet clip, and ms.expand with a window of N neighbouring events of the same session, keeping default behaviour byte-identical with the flags off (intake-2737, intake-2743).
       · done when: unit tests in the trace-navigation suites cover each parameter (range filters before ranking, seen-set exclusion, count_only returns only an integer, window clipped at session boundaries, stable offset continuation); defaults match the pre-change golden output; existing suites pass
       · gate: none

@@ -106,6 +106,18 @@ per launch · no hot absolute compared against a cold one.
 
 ### Backlog
 
+- [ ] **C26-CPU-FA-SPLITKV-MAXN-SMOKE** [inference] Lift the `GGML_CPU_FA_SPLIT_KV_MAX_N = 8` cliff (`common.h:12`, `ops.cpp:11302`) with active-block split balancing so `neq1 >= 9` (`np4`/`np8` or block-16) keeps KV splitting across 48T/96T, then run a paired Zen 5 `E22` smoke (`intake-3141`, `intake-3140`).
+      · done when: `FLASH_ATTN_EXT` TBO passes across `neq1 in {1,4,8,16,32}` and paired `Q38FN` + `A3B` `np4` `d32k` KEEP/DROP verdict is filed under `preflight_membw.sh`
+      · gate: none        · inputs: `handoffs/active/cpu-decode-roofline-program.md` `scripts/session/preflight_membw.sh` `repos/epyc-inference-research/scripts/utils/verify_ggml_linkage.sh`
+      · model: Q38FN UD-IQ4_XS and Qwen3.6-35B-A3B Q8_0 · build: experimental C25 `e2248eb21` + lifted split-KV cap · metric: np4 d32k decode tok/s (higher is better) · rule: keep if np4 d32k >= 1.04x and np1 >= 0.995x · region: CPU 48T half and 96T whole-host · est: 30 min
+      · stop rule: stop-on-answer at 3 ABBA pairs >= 1.04x with DIMM < 80C; stop-on-futility if `neq1=16` op FA < 1.15x on pair 1 or preflight fails; gate-class = futility-only
+
+- [ ] **C26-IQK-VBMI-IQ23-SMOKE** [inference] Port `#33331` zero-gather AVX-512 VBMI/VNNI (`vpermi2b` + `vpmultishiftqb` + `vpdpwssd`) into `iqk_gemm_iquants.cpp` for `IQ3_XXS`/`IQ2_*` ZMM + `IQ3_S` `vpermi2b`-vs-`vpgatherdd` A/B and `512-1024 B` SW prefetch on Zen 5 `E22` (`intake-3091`, `intake-3093`).
+      · done when: `MUL_MAT`/`MUL_MAT_ID` TBO passes bit-identically across IQ2/IQ3 types and paired Zen 5 `48T`/`96T` KEEP/DROP verdicts are filed under `preflight_membw.sh`
+      · gate: none        · inputs: `handoffs/active/cpu-decode-roofline-program.md` `scripts/session/preflight_membw.sh` `repos/epyc-inference-research/scripts/utils/verify_ggml_linkage.sh`
+      · model: Q38FN UD-IQ4_XS (IQ3_S) and IQ3_XXS/IQ2 fixtures · build: experimental C25 `e2248eb21` + VBMI IQK · metric: op GFLOP/s and decode tok/s (higher is better) · rule: keep if IQ3_XXS/IQ2 op >= 1.25x or IQ3_S >= 1.05x with 0 diffs · region: CPU 48T half and 96T whole-host · est: 40 min
+      · stop rule: stop-on-answer at 3 ABBA pairs with bit-exact TBO and DIMM < 80C; stop-on-futility if `IQ3_XXS` ZMM op < 1.10x or preflight fails; gate-class = futility-only
+
 - [ ] **POST1129-CPU-HUGEPAGE-TLB-PROBE** [inference] Measure paired `GGML_NOHUGEPAGE=0|1` plus size-thresholded `MADV_NOHUGEPAGE` (`< 32 MiB` only, `MADV_HUGEPAGE` `>= 32 MiB`) with `perf stat -e dTLB-load-misses,dTLB-loads,iTLB-load-misses` under local, 48T half, and 24T quarter placement on `C23` (`5b1b1b733`) to resolve the 4 KiB file-backed `mmap()` dTLB ceiling (`12 MiB` vs `6 GiB` L2 dTLB reach on Zen 5) left unmeasured by `GGML_NOHUGEPAGE_PROCESS` (`intake-3076`).
       · done when: paired `GGML_NOHUGEPAGE=0|1` and thresholded-THP tok/s, `dTLB-load-misses`, `/proc/<pid>/smaps_rollup` `FilePmdMapped`/`AnonHugePages`, and peak DIMM temp < 85C are filed with a KEEP/DROP setting for `model_registry.yaml`
       · gate: POST1129-CPU-REBASELINE        · inputs: `scripts/session/preflight_membw.sh` `handoffs/active/cpu-decode-roofline-program.md` `repos/epyc-orchestrator/orchestration/model_registry.yaml`
