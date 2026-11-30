@@ -90,6 +90,44 @@ function renderEnvelope() {
     )
     .join("");
 
+  function renderEffBwBlock(eff, titleRight) {
+    if (!eff || !Array.isArray(eff.tiers) || !eff.tiers.length) return "";
+    const tiersHtml = eff.tiers
+      .map((t) => {
+        const pct = Math.max(2, Math.min(100, Number(t.pct) || 0));
+        const kindCls = t.kind ? " kind-" + esc(t.kind) : "";
+        return (
+          '<div class="bw-tier">' +
+            '<div class="bw-tier-top"><span>' +
+            esc(t.label) +
+            '</span><strong class="' +
+            kindCls.trim() +
+            '">' +
+            esc(t.value) +
+            "</strong></div>" +
+            '<div class="bw-bar-track"><div class="bw-bar-fill' +
+            kindCls +
+            '" style="width:' +
+            pct +
+            '%"></div></div>' +
+            (t.note ? '<div class="bw-tier-note">' + esc(t.note) + "</div>" : "") +
+          "</div>"
+        );
+      })
+      .join("");
+    return (
+      '<div class="bw-tier-list">' +
+        '<div class="bw-tier-hdr"><span>Achieved Effective Bandwidth</span><span>' +
+        esc(titleRight || "") +
+        "</span></div>" +
+        tiersHtml +
+      "</div>" +
+      (eff.spec_callout
+        ? '<div class="bw-callout">' + esc(eff.spec_callout) + "</div>"
+        : "")
+    );
+  }
+
   envelopeGrid.innerHTML =
     '<article class="env-card">' +
       '<div class="env-head"><span class="eyebrow">GPU COMPUTE SURFACE</span><span class="chip">' +
@@ -105,6 +143,7 @@ function renderEnvelope() {
       " · " +
       esc(gpu.stack || "ROCm 6.2") +
       "</div>" +
+      renderEffBwBlock(gpu.effective_bandwidth, "vs 1,638 GB/s HBM2e") +
     "</article>" +
     '<article class="env-card">' +
       '<div class="env-head"><span class="eyebrow">CPU COMPUTE SURFACE (POST-2026-11-29 E22)</span><span class="chip chip-cpu">' +
@@ -127,6 +166,7 @@ function renderEnvelope() {
         esc(cpu.socket_96t_gbs || "") +
         "</strong></div>" +
       "</div>" +
+      renderEffBwBlock(cpu.effective_bandwidth, "vs STREAM read_sum") +
     "</article>" +
     (numaHtml
       ? '<article class="env-card full">' +
@@ -290,6 +330,7 @@ function renderCatalog() {
   const visible = rows.filter((r) => {
     if (filter !== "all" && r.surface !== filter) return false;
     if (!q) return true;
+    const bp = r.bandwidth_profile || {};
     const hay = [
       r.model,
       r.family,
@@ -299,6 +340,10 @@ function renderCatalog() {
       r.public_summary,
       r.notes,
       r.surface,
+      bp.active_bytes,
+      bp.realized_bw,
+      bp.apparent_bw,
+      bp.takeaway,
     ]
       .join(" ")
       .toLowerCase();
@@ -680,6 +725,31 @@ function renderCompareBars(row) {
   );
 }
 
+function renderBandwidthStrip(row) {
+  const bp = row && row.bandwidth_profile;
+  if (!bp) return "";
+  return (
+    '<div class="bw-strip">' +
+      '<div class="bw-strip-head">' +
+        '<span class="eyebrow">ROOFLINE &amp; EFFECTIVE BANDWIDTH PROFILE</span>' +
+        (bp.roofline_pct ? '<span class="muted">' + esc(bp.roofline_pct) + "</span>" : "") +
+      "</div>" +
+      '<div class="bw-stat-grid">' +
+        '<div class="bw-stat"><span>Active Bytes / Token</span><strong>' +
+        esc(bp.active_bytes || "—") +
+        "</strong></div>" +
+        '<div class="bw-stat"><span>Realized Streaming BW</span><strong class="mint">' +
+        esc(bp.realized_bw || "—") +
+        "</strong></div>" +
+        '<div class="bw-stat"><span>Speculative Apparent BW</span><strong class="accent">' +
+        esc(bp.apparent_bw || "—") +
+        "</strong></div>" +
+      "</div>" +
+      (bp.takeaway ? '<p class="bw-takeaway">' + esc(bp.takeaway) + "</p>" : "") +
+    "</div>"
+  );
+}
+
 function openModelPopup(modelId) {
   selected = rows.find((r) => r.id === modelId);
   if (!selected) return;
@@ -713,6 +783,7 @@ function renderDetail() {
       )
       .join("");
     panelHtml =
+      renderBandwidthStrip(selected) +
       renderCtxNpMatrix(selected) +
       renderCompareBars(selected) +
       "<h3>Key configurations summary</h3>" +

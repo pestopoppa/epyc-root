@@ -1,7 +1,7 @@
 {
   "schema": "amd-ai-lab.catalog.v2",
   "as_of": "2026-11-30",
-  "generated_at": "2026-11-30T14:58:00+00:00",
+  "generated_at": "2026-11-30T15:22:00+00:00",
   "kernel_policy": "Tracks both the frozen production kernel (v10, ffc1bac82) and the verified unified C25/C26 champion candidate (e2248eb21..3e74a8ef1) in the post-2026-11-29 DDR5-5600 E22 era. In-flight hybrid milestones and pre-E22 baselines are labeled explicitly and never mixed with verified measurements.",
   "era": {
     "id": "E22-ddr5-5600-post-20261129",
@@ -44,7 +44,49 @@
       "memory": "64 GiB HBM2e",
       "stack": "ROCm 6.2",
       "bandwidth_label": "~1,600 GB/s HBM2e",
-      "bandwidth_gbs": 1600
+      "bandwidth_gbs": 1600,
+      "effective_bandwidth": {
+        "ceiling_gbs": 1638,
+        "ceiling_label": "1,638 GB/s HBM2e nameplate (~1,500\u20131,600 GB/s stream; <1.0 TB/s ops flagged)",
+        "tiers": [
+          {
+            "label": "Dense Q8_0 GEMV/GEMM (V5I / q8wv)",
+            "value": "1,037\u20131,104 GB/s",
+            "pct": 67,
+            "kind": "wire",
+            "note": "65\u201369% of HBM2e across 27B verify shapes"
+          },
+          {
+            "label": "RF7 FlashAttention verify (@128k\u2013131k)",
+            "value": "897\u2013915 GB/s",
+            "pct": 56,
+            "kind": "wire",
+            "note": "1.45\u20132.37\u00d7 vs baseline FA (55\u201356% of HBM2e)"
+          },
+          {
+            "label": "27B Q8_0 e2e no-spec decode (tg64 @ d32k)",
+            "value": "~852 GB/s",
+            "pct": 52,
+            "kind": "wire",
+            "note": "29.7 tok/s \u00d7 ~28.7 GB weights (~52\u201353% wire utilization)"
+          },
+          {
+            "label": "A3B MoE MUL_MAT_ID experts (n=3)",
+            "value": "750\u2013814 GB/s",
+            "pct": 48,
+            "kind": "wire",
+            "note": "46\u201350% of HBM2e \u2014 active headroom target toward 1.1+ TB/s"
+          },
+          {
+            "label": "Launch-bound tail (router F32, norm, quant)",
+            "value": "18\u201369 GB/s",
+            "pct": 4,
+            "kind": "fusion",
+            "note": "Latency-bound, not BW-bound \u2014 why TAIL-FUSE-2 & scratch reuse win"
+          }
+        ],
+        "spec_callout": "Speculative apparent throughput: 27B Q8_0 + DFlash2 at 140 tok/s delivers ~4.0 TB/s equivalent dense weight rate (~2.5\u00d7 physical HBM2e) by amortizing one weight read across accepted draft tokens."
+      }
     },
     "cpu": {
       "name": "AMD EPYC 9655",
@@ -70,7 +112,42 @@
           "flag": "--interleave=all + GGML_NOHUGEPAGE=1",
           "note": "GGML_NOHUGEPAGE=1 keeps +4.0% over 2 MiB THP on multi-node MoE"
         }
-      ]
+      ],
+      "effective_bandwidth": {
+        "ceiling_gbs": 539,
+        "ceiling_label": "STREAM read_sum: 117.8\u2013124.8 GB/s (24T) \u00b7 248.8 GB/s (48T) \u00b7 485.9\u2013539.3 GB/s (96T; 553.7 gemv_2560)",
+        "tiers": [
+          {
+            "label": "A3B Q8_0 op kernels (24T quarter census)",
+            "value": "98.7\u2013110.7 GB/s",
+            "pct": 83,
+            "kind": "wire",
+            "note": "76\u201386% of quarter ceiling (lm_head 110.7, fullattn 104.4, GDN 102.5, MMID 101.4)"
+          },
+          {
+            "label": "4\u00d724T local-quarter MoE scaling (35B-A3B MTP)",
+            "value": "~500 GB/s eq",
+            "pct": 93,
+            "kind": "spec",
+            "note": "151.6 tok/s agg across 4 local memory controllers (avoids 96T cross-quarter IF/barrier tax)"
+          },
+          {
+            "label": "Q38FN UD-IQ4_XS op kernels (C21 24T census)",
+            "value": "90.5\u2013102.9 GB/s",
+            "pct": 76,
+            "kind": "wire",
+            "note": "70\u201380% of quarter ceiling (lm_head 102.9, GDN 102.5, exps_down 97.9); post-E22 96T trace pending"
+          },
+          {
+            "label": "460B MXFP4 48T profiler (lm_head vs small dense)",
+            "value": "258.5 / 50.8 GB/s",
+            "pct": 52,
+            "kind": "fusion",
+            "note": "5,405 graph nodes (~2,947 barriers) saturate at 48T (7.98 vs 7.87 tok/s @ 96T); FA 33.8% + dense 22.0% moving to MI210"
+          }
+        ],
+        "spec_callout": "Why speculation diverges by MoE sparsity: MTP/DFlash2 shines on 35B-A3B & 125B Q38FN, but pure-CPU DSpark on 460B MXFP4 activates ~5.5\u00d7 more distinct experts per verify batch \u2014 multiplying bytes read per step and cancelling the draft gain."
+      }
     }
   },
   "scoreboard": [
@@ -296,7 +373,14 @@
           "candidate": "99.8 t/s tg64 \u00b7 2,570 t/s pp2048"
         }
       ],
-      "legacy_catalog_id": "v10-mi210-qwen36-matrix"
+      "legacy_catalog_id": "v10-mi210-qwen36-matrix",
+      "bandwidth_profile": {
+        "active_bytes": "~3.3\u20133.5 GB / tok active Q8_0 (~37 GB resident)",
+        "realized_bw": "~330\u2013350 GB/s e2e no-spec (99.8 t/s tg64) \u00b7 750\u2013814 GB/s MMID op",
+        "roofline_pct": "46\u201350% on MUL_MAT_ID (n=3) \u00b7 launch-bound tail",
+        "apparent_bw": "~620\u2013660 GB/s eq @ 188.5 t/s (np=1 MTP) \u00b7 ~760 GB/s eq @ np=8 v10",
+        "takeaway": "Sparse 3B-active step touches ~3.1 GB of experts (n=3) plus dense/router ops; kernel launch latency & scratch reuse (#27b/#30) govern single-stream speed alongside HBM2e wire."
+      }
     },
     {
       "id": "gpu-qwen38-27b",
@@ -542,7 +626,14 @@
           "candidate": "67\u201370 t/s (summary) \u00b7 ~29.7 t/s (tg64 @ d32k no-spec)"
         }
       ],
-      "legacy_catalog_id": "v10-qwen38-kv-unified-matrix"
+      "legacy_catalog_id": "v10-qwen38-kv-unified-matrix",
+      "bandwidth_profile": {
+        "active_bytes": "~28.7 GB / tok dense Q8_0 (25.7 GB body + 1.35 GB lm_head + KV)",
+        "realized_bw": "~852 GB/s e2e no-spec (29.7 t/s @ d32k) \u00b7 1,037\u20131,104 GB/s V5I GEMM \u00b7 915 GB/s RF7 FA",
+        "roofline_pct": "~53% e2e decode \u00b7 65\u201369% dense GEMM \u00b7 56% FA @ 131k",
+        "apparent_bw": "~3.9\u20134.1 TB/s eq @ 136\u2013144 t/s (np=1) \u00b7 ~3.4 TB/s eq @ 118.4 t/s (np=4)",
+        "takeaway": "DFlash2 amortizes each 28.7 GB weight stream across accepted draft tokens for ~2.5\u00d7 physical HBM2e apparent throughput; #29 q8pc_mul_mat_m32 preserves single-weight-stream reuse up to M=32 at np=4."
+      }
     },
     {
       "id": "gpu-qwen3-vl-30b",
@@ -760,7 +851,14 @@
           "candidate": "\u2014"
         }
       ],
-      "legacy_catalog_id": "v10-mi210-qwen-vl30b"
+      "legacy_catalog_id": "v10-mi210-qwen-vl30b",
+      "bandwidth_profile": {
+        "active_bytes": "~1.8\u20132.0 GB / tok active Q4_K_M (21.0 GiB resident w/ vision)",
+        "realized_bw": "~210\u2013230 GB/s e2e @ 116.0 t/s (np=1 no-spec)",
+        "roofline_pct": "~14% single-slot (small-tile/launch bound) \u2192 scales 1.66\u00d7 at np=4",
+        "apparent_bw": "~350\u2013385 GB/s eq @ 192.9 t/s (np=4 text batching)",
+        "takeaway": "3B-active Q4_K_M reads <2 GB per token, leaving >80% of MI210 HBM2e free at np=1 \u2014 explaining why 4-slot concurrency nearly doubles aggregate tok/s in 21 GiB VRAM."
+      }
     },
     {
       "id": "gpu-whisper-turbo",
@@ -848,7 +946,14 @@
           "v10": "4.2 s short \u00b7 10.52 s (86.5s audio)",
           "candidate": "19\u00d7 speedup on MI210"
         }
-      ]
+      ],
+      "bandwidth_profile": {
+        "active_bytes": "~1.6 GB F16 encoder + 4-layer decoder (2.56 GiB VRAM)",
+        "realized_bw": "Compute-dense encoder (110 ms) + cache-resident 4-layer decoder",
+        "roofline_pct": "MFMA GEMM/conv bound rather than HBM streaming",
+        "apparent_bw": "19\u00d7 faster than 32T CPU floor",
+        "takeaway": "Audio encoder runs large batched F16 matmuls on MI210 MFMA units (110 ms), while the 4-layer turbo decoder stays tiny and fast."
+      }
     },
     {
       "id": "gpu-qwen3-tts",
@@ -936,7 +1041,14 @@
           "v10": "37.8 ms (vs 67.9\u201375 ms CPU)",
           "candidate": "\u2014"
         }
-      ]
+      ],
+      "bandwidth_profile": {
+        "active_bytes": "~0.65 GB Q8_0 weights",
+        "realized_bw": "L2 / small-GEMV latency regime (37.8 ms TTFA)",
+        "roofline_pct": "Kernel-launch & codec latency bound (<5% HBM2e)",
+        "apparent_bw": "5.9\u00d7 realtime streaming (RTF 0.169)",
+        "takeaway": "Sub-1 GB footprint means per-step kernel launch overhead \u2014 not HBM2e bandwidth \u2014 governs the 37.8 ms first-audio latency."
+      }
     },
     {
       "id": "cpu-qwen36-35b-a3b",
@@ -1157,7 +1269,14 @@
           "candidate": "58.9 d1k / 53.8 d8k / 52.0 d18k \u00b7 781\u2013792 t/s pp"
         }
       ],
-      "legacy_catalog_id": "v10-cpu-production-matrix"
+      "legacy_catalog_id": "v10-cpu-production-matrix",
+      "bandwidth_profile": {
+        "active_bytes": "~3.3\u20133.5 GB / tok active Q8_0",
+        "realized_bw": "98.7\u2013110.7 GB/s op census (24T quarter: 76\u201386% of quarter STREAM)",
+        "roofline_pct": "76\u201386% op-level on 1 quarter; 96T single-stream taxed by cross-quarter sync",
+        "apparent_bw": "~255 GB/s eq (1\u00d796T @ 76.8 t/s) \u00b7 ~500 GB/s eq (4\u00d724T @ 151.6 t/s agg)",
+        "takeaway": "Four independent 24T instances (--membind=0..3) keep expert reads local to each NPS4 memory controller (~124 GB/s \u00d7 4), nearly doubling full-socket 1\u00d796T throughput."
+      }
     },
     {
       "id": "cpu-qwen38-flash-next",
@@ -1416,7 +1535,14 @@
           "candidate": "Bit-exact greedy SHA & KLD 0.52\u03c3 null"
         }
       ],
-      "legacy_catalog_id": "v10-flash-next-mmlu-pro"
+      "legacy_catalog_id": "v10-flash-next-mmlu-pro",
+      "bandwidth_profile": {
+        "active_bytes": "~3.6\u20134.0 GB / tok active UD-IQ4_XS (~5.7 GB w/ verify step in C21 census)",
+        "realized_bw": "90.5\u2013102.9 GB/s op census (24T quarter) \u00b7 post-E22 96T step trace pending",
+        "roofline_pct": "70\u201380% op-level on 24T quarter; 48T half (47.2 t/s) reaches 94% of 96T (50.0 t/s)",
+        "apparent_bw": "~180\u2013200 GB/s eq @ 47.2\u201350.0 t/s (MTP) \u00b7 ~150\u2013170 GB/s eq (DFlash2 code)",
+        "takeaway": "1\u00d748T half-socket (--interleave=0,1, 248.8 GB/s STREAM) hits 94% of 96T speed while freeing 48 cores; #33b AK-DTREE-2 + LLAMA_DTREE_BATCH_PAD=0 avoids wasted expert reads on pruned branches."
+      }
     },
     {
       "id": "cpu-deepseek-v41-flash",
@@ -1587,7 +1713,14 @@
           "v10": "160.6 s \u00b7 711.8 GiB",
           "candidate": "11.4 s (14\u00d7) \u00b7 467.7 GiB (-244.1 GiB)"
         }
-      ]
+      ],
+      "bandwidth_profile": {
+        "active_bytes": "8.61 GB dense+lm_head + active MXFP4 experts (467.7 GiB resident)",
+        "realized_bw": "258.5 GB/s lm_head \u00b7 50.8 GB/s small dense shapes (48T wall profiler)",
+        "roofline_pct": "FA (33.8%) + MUL_MAT_ID (26.3%) + dense MUL_MAT (22.0%); ~2,947 barriers/eval",
+        "apparent_bw": "No-spec optimal on pure CPU (DSpark activates ~5.5\u00d7 distinct experts \u2192 7.45 vs 7.87 t/s)",
+        "takeaway": "Level-2 CPU profiler proves why 48T (7.98 t/s) beats 96T (7.87 t/s) and why pure-CPU speculation fails: ~2,947 thread barriers tax 96T, and verifying k draft tokens multiplies active MXFP4 expert bytes ~5.5\u00d7."
+      }
     },
     {
       "id": "cpu-qwen3-vl-30b",
@@ -1723,7 +1856,14 @@
           "v10": "709.5 t/s pp \u00b7 load 7.5 s",
           "candidate": "884.2 t/s pp \u00b7 load 2.5 s"
         }
-      ]
+      ],
+      "bandwidth_profile": {
+        "active_bytes": "~1.8\u20132.0 GB / tok active Q4_K_M",
+        "realized_bw": "~115\u2013128 GB/s e2e @ 64.1 t/s on 1\u00d748T half (248.8 GB/s STREAM)",
+        "roofline_pct": "~46\u201351% end-to-end of 48T half-socket ceiling (no spec)",
+        "apparent_bw": "~115\u2013128 GB/s (plain decode, speculation off)",
+        "takeaway": "Plain no-spec Q4_K_M MoE extracts ~120 GB/s end-to-end from a single 48T half-socket while leaving the second 48T half (~249 GB/s) untouched."
+      }
     },
     {
       "id": "cpu-lighton-ocr",
@@ -1789,7 +1929,14 @@
           "v10": "4 pages parallel (1.24\u00d7 w/ cache_prompt=off)",
           "candidate": "Frozen v10 CPU store"
         }
-      ]
+      ],
+      "bandwidth_profile": {
+        "active_bytes": "~2.0 GB F16 weights (pinned to 1\u00d724T quarter)",
+        "realized_bw": "4-slot batched vision/text GEMMs inside 124 GB/s local quarter",
+        "roofline_pct": "Compute + local-quarter memory balanced",
+        "apparent_bw": "1.24\u00d7 page throughput w/ cache_prompt=off",
+        "takeaway": "At -np 4 inside one 24T NPS4 quarter, 4 concurrent pages share F16 weight reads in L3/local DDR5 without touching the other 3 NUMA quarters."
+      }
     },
     {
       "id": "cpu-ernie-image",
@@ -1848,7 +1995,14 @@
           "v10": "~40.5 s/img (0.0247 img/s)",
           "candidate": "Pending post-E22 re-bench"
         }
-      ]
+      ],
+      "bandwidth_profile": {
+        "active_bytes": "Q8_0 DiT diffusion weights (8 denoising steps @ 1024\u00b2)",
+        "realized_bw": "Compute-heavy attention/GEMM per step (pre-E22 baseline)",
+        "roofline_pct": "Pending post-E22 DDR5-5600 re-bench",
+        "apparent_bw": "0.0247 img/s pre-E22",
+        "takeaway": "Diffusion steps @ 1024\u00d71024 are primarily AVX-512 GEMM compute-bound, with weight-streaming phases expected to benefit modestly from E22 DDR5-5600."
+      }
     },
     {
       "id": "hybrid-deepseek-v41-flash",
@@ -2001,7 +2155,14 @@
           "v10": "\u2014",
           "candidate": "llama-moe-cache + --moe-cache-cpu-share (~35\u201345 GiB hot experts \u2192 20+ t/s target)"
         }
-      ]
+      ],
+      "bandwidth_profile": {
+        "active_bytes": "FA + 8.6 GB dense on MI210 HBM2e \u00b7 cold MXFP4 experts on DDR5",
+        "realized_bw": "Shifts 55.7% of CPU wall time onto 1,600 GB/s HBM2e (In-Flight)",
+        "roofline_pct": "Dual-bus: 1,600 GB/s HBM2e + 249\u2013539 GB/s DDR5-5600",
+        "apparent_bw": "Target: MI210 DSpark + ~35\u201345 GiB hot-expert cache \u2192 20+ t/s",
+        "takeaway": "Moving FA (33.8%) + dense projections (22.0%) + ~35\u201345 GiB of hot experts onto MI210 attacks both pure-CPU bottlenecks: slow small-shape CPU dense ops (50.8 GB/s) and 5.5\u00d7 expert fan-out under DSpark."
+      }
     },
     {
       "id": "hybrid-qwen38-flash-next",
@@ -2154,7 +2315,14 @@
           "v10": "\u2014",
           "candidate": "-ncmoe 6 exclusive hybrid & 20 GiB co-resident llama-moe-cache + AK-DTREE-2"
         }
-      ]
+      ],
+      "bandwidth_profile": {
+        "active_bytes": "Attention/dense + 20 GiB hot experts on MI210 \u00b7 cold experts on DDR5",
+        "realized_bw": "Queued behind #36 llama-moe-cache",
+        "roofline_pct": "Dual-bus HBM2e + DDR5-5600 co-execution",
+        "apparent_bw": "Targeting above 42\u201350 t/s pure-CPU ceiling",
+        "takeaway": "Co-resident 20 GiB GPU expert cache + DFlash2 / AK-DTREE-2 aims to serve hot experts at >1 TB/s HBM2e while streaming cold experts from E22 DDR5-5600."
+      }
     }
   ],
   "levers": [

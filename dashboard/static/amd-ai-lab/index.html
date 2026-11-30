@@ -82,11 +82,11 @@
           </div>
         </section>
 
-        <section id="envelope" class="envelope-section" aria-label="Verified hardware roofline envelope">
+        <section id="envelope" class="envelope-section" aria-label="Verified hardware roofline and effective bandwidth">
           <div class="section-title">
             <div>
-              <span class="eyebrow">HARDWARE ROOFLINE ENVELOPE · VERIFIED LIVE</span>
-              <h2>Measured memory bandwidth, not datasheet peaks.</h2>
+              <span class="eyebrow">HARDWARE ROOFLINE &amp; EFFECTIVE BANDWIDTH · VERIFIED LIVE</span>
+              <h2>Physical wire ceilings vs achieved kernel bandwidth.</h2>
             </div>
             <span class="muted" data-as-of>DDR5-5600 E22 era · November 2026</span>
           </div>
@@ -203,7 +203,7 @@
           </div>
         </section>
 
-        <section id="method" class="method">
+        <section id="method" class="method method-four">
           <div>
             <span class="eyebrow">A QUICK READING GUIDE</span>
             <h2>The number is only<br />half the story.</h2>
@@ -215,6 +215,16 @@
               while new GPU and CPU optimizations accumulate on the unified
               <code>C25/C26</code> candidate branch. Both tracks are displayed side by side
               so verified gains are transparent prior to <code>v11</code> promotion.
+            </p>
+          </div>
+          <div>
+            <h3>Three kinds of GB/s</h3>
+            <p>
+              We separate <strong>physical wire ceilings</strong> (<code>~1,600 GB/s</code> HBM2e,
+              <code>486–539 GB/s</code> DDR5-5600 STREAM), <strong>realized streaming GB/s</strong>
+              (actual weight/KV bytes moved per step), and <strong>speculative apparent GB/s</strong>
+              (amortizing one weight read across accepted draft tokens — e.g. <code>~4.0 TB/s</code>
+              equivalent on 27B + DFlash2).
             </p>
           </div>
           <div>

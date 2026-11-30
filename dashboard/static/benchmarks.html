@@ -85,15 +85,31 @@
   .ctxnp-cell{border:1px solid var(--border);border-radius:7px;padding:8px 10px;min-width:132px;background:var(--bg)}
   .ctxnp-cell.unm{border-style:dashed;color:var(--muted)}
   .ctxnp-cell.queued{border-color:rgba(182,161,255,.45);background:rgba(182,161,255,.05)}
+  .bw-mini-list{display:grid;gap:6px;margin-top:10px;padding-top:9px;border-top:1px solid var(--border)}
+  .bw-mini-row{background:var(--panel2);border:1px solid var(--border);border-radius:6px;padding:6px 8px;font-size:11.5px}
+  .bw-mini-top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+  .bw-mini-top b{color:var(--green);white-space:nowrap}
+  .bw-mini-top b.spec{color:var(--purple)}
+  .bw-mini-top b.fusion{color:var(--amber)}
+  .bw-mini-bar{height:4px;background:#21262d;border-radius:99px;overflow:hidden;margin:4px 0 3px}
+  .bw-mini-bar i{display:block;height:100%;background:var(--green);border-radius:99px}
+  .bw-mini-bar i.spec{background:var(--purple)}
+  .bw-mini-bar i.fusion{background:var(--amber)}
+  .bw-callout-box{margin-top:8px;padding:7px 9px;border-radius:6px;background:rgba(182,161,255,.08);border:1px solid rgba(182,161,255,.28);font-size:11.5px;color:#ddd6fe}
+  .bw-strip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin:8px 0}
+  .bw-stat-card{background:var(--panel2);border:1px solid var(--border);border-radius:7px;padding:8px 10px}
+  .bw-stat-card span{display:block;font-size:10.5px;text-transform:uppercase;color:var(--muted);letter-spacing:.04em}
+  .bw-stat-card strong{display:block;margin-top:2px;font-size:12.5px}
 </style>
 </head>
 <body>
 <header>
   <h1>Benchmarks &amp; Serving Scoreboard</h1>
-  <span class="sub" id="era-sub">E22 DDR5-5600 · internal minutiae + artifact inventory</span>
+  <span class="sub" id="era-sub">E22 DDR5-5600 · effective bandwidth, internal minutiae + artifact inventory</span>
   <div class="hdr-actions">
     <a class="pill-link" href="/amd-ai-lab/">Public Showcase (/amd-ai-lab/) ↗</a>
-    <a class="pill-link" href="/loop">Kernel R&amp;D (/loop)</a>
+    <a class="pill-link" href="/loop">Kernel R&amp;D &amp; BW Census (/loop)</a>
+    <a class="pill-link" href="/api/bw_census">Op BW Census JSON ↗</a>
   </div>
   <!-- RTG-47: the ONE shared nav, rendered from dashboard/registry.json. Do not
        hand-add cross-dashboard links here; add a registry row. -->
@@ -236,23 +252,41 @@
       `<div class="numa-item"><strong>${esc(r.threads)}</strong> → <code>${esc(r.flag)}</code><div class="meta">${esc(r.note)}</div></div>`
     ).join("");
     const cpuInt = cpu.internal || {};
+    const gpuInt = gpu.internal || {};
+    const renderEffMini = (eff) => {
+      if (!eff || !Array.isArray(eff.tiers) || !eff.tiers.length) return "";
+      const rowsHtml = eff.tiers.map((t) => {
+        const pct = Math.max(2, Math.min(100, Number(t.pct) || 0));
+        const k = t.kind === "spec" ? " spec" : (t.kind === "fusion" ? " fusion" : "");
+        return `<div class="bw-mini-row">` +
+          `<div class="bw-mini-top"><span>${esc(t.label)}</span><b class="${k.trim()}">${esc(t.value)}</b></div>` +
+          `<div class="bw-mini-bar"><i class="${k.trim()}" style="width:${pct}%"></i></div>` +
+          (t.note ? `<div class="meta" style="font-size:11px">${esc(t.note)}</div>` : "") +
+        `</div>`;
+      }).join("");
+      return `<div class="bw-mini-list">${rowsHtml}</div>` +
+        (eff.spec_callout ? `<div class="bw-callout-box">${esc(eff.spec_callout)}</div>` : "");
+    };
 
     grid.innerHTML =
       `<div class="card">` +
-        `<h2><span>MI210 GPU Roofline</span><span class="badge b-gpu">${esc(gpu.arch || "gfx90a")}</span></h2>` +
+        `<h2><span>MI210 GPU Roofline &amp; Achieved BW</span><span class="badge b-gpu">${esc(gpu.arch || "gfx90a")}</span></h2>` +
         `<div class="big">${esc(gpu.bandwidth_label || "~1,600 GB/s HBM2e")}</div>` +
         `<div class="meta">${esc(gpu.name || "")} · ${esc(gpu.memory || "")} · ${esc(gpu.stack || "")}</div>` +
         `<div class="kv-list">` +
           `<span><b>Prod v10:</b> <code>${esc(prod.commit || "")}</code> (${esc(prod.frozen_on || "")})</span>` +
           `<span><b>Speech:</b> <code>${esc(prod.speech_tag || "")}</code></span>` +
+          (gpuInt.live_dashboard ? `<span><b>Op Census:</b> <a href="${esc(gpuInt.live_dashboard)}"><code>/loop</code></a> (<a href="${esc(gpuInt.live_api || "/api/bw_census")}"><code>/api/bw_census</code></a>)</span>` : "") +
         `</div>` +
+        renderEffMini(gpu.effective_bandwidth) +
       `</div>` +
       `<div class="card">` +
-        `<h2><span>EPYC 9655 CPU Roofline (E22)</span><span class="badge b-cpu">${esc(cpu.speedup_vs_pre_e22 || "DDR5-5600")}</span></h2>` +
+        `<h2><span>EPYC 9655 CPU Roofline &amp; Achieved BW (E22)</span><span class="badge b-cpu">${esc(cpu.speedup_vs_pre_e22 || "DDR5-5600")}</span></h2>` +
         `<div class="big">${esc(cpu.socket_96t_gbs || "")} <span style="font-size:12px;color:var(--muted);font-weight:500">96T socket</span></div>` +
         `<div class="meta">${esc(cpu.topology || "")} · 24T: <b>${esc(cpu.quarter_24t_gbs || "")}</b> · 48T: <b>${esc(cpu.half_48t_gbs || "")}</b></div>` +
         (cpuInt.quarters_detail ? `<div class="meta" style="margin-top:4px">${esc(cpuInt.quarters_detail)}</div>` : "") +
         (cpuInt.thermal_guard ? `<div class="meta">Thermal guard: ${esc(cpuInt.thermal_guard)}</div>` : "") +
+        renderEffMini(cpu.effective_bandwidth) +
       `</div>` +
       `<div class="card">` +
         `<h2><span>Champion Candidate Track</span><span class="badge b-verified">${esc(d.as_of || "")}</span></h2>` +
@@ -295,8 +329,23 @@
       `</div><div style="overflow-x:auto"><table class="ctxnp-tbl" data-no-sort="1"><thead>${head}</thead><tbody>${body}</tbody></table></div>`;
   }
 
+  function renderBwStripHtml(r) {
+    const bp = r.bandwidth_profile;
+    if (!bp) return "";
+    return `<div class="card" style="margin:10px 0 14px;background:var(--bg)">` +
+      `<h2><span>Roofline &amp; Effective Bandwidth Profile</span><span class="meta" style="text-transform:none;letter-spacing:0">${esc(bp.roofline_pct || "")}</span></h2>` +
+      `<div class="bw-strip-grid">` +
+        `<div class="bw-stat-card"><span>Active Bytes / Token</span><strong>${esc(bp.active_bytes || "—")}</strong></div>` +
+        `<div class="bw-stat-card"><span>Realized Streaming BW</span><strong class="cand">${esc(bp.realized_bw || "—")}</strong></div>` +
+        `<div class="bw-stat-card"><span>Speculative Apparent BW</span><strong style="color:var(--purple)">${esc(bp.apparent_bw || "—")}</strong></div>` +
+      `</div>` +
+      (bp.takeaway ? `<div class="meta" style="margin-top:6px;line-height:1.5">${esc(bp.takeaway)}</div>` : "") +
+    `</div>`;
+  }
+
   function renderMinutiaeBox(r) {
     const it = r.internal || {};
+    const bp = r.bandwidth_profile || {};
     const depths = (r.depth_points || []).map((pt) =>
       `<tr><td>${esc(pt.label)}</td><td>${esc(pt.v10)}</td><td class="cand">${esc(pt.candidate)}</td></tr>`
     ).join("");
@@ -309,6 +358,8 @@
     return (
       (depths ? `<table class="depth-tbl" data-no-sort="1"><thead><tr><th>Cell / Workload</th><th>v10</th><th>C25/C26</th></tr></thead><tbody>${depths}</tbody></table>` : "") +
       `<dl class="minutia-grid">` +
+        (bp.realized_bw ? `<dt>Realized BW</dt><dd class="cand">${esc(bp.realized_bw)}</dd>` : "") +
+        (bp.apparent_bw ? `<dt>Apparent BW</dt><dd style="color:var(--purple)">${esc(bp.apparent_bw)}</dd>` : "") +
         (it.port ? `<dt>Port</dt><dd><code>${esc(it.port)}</code></dd>` : "") +
         (commits ? `<dt>Commits</dt><dd>${commits}</dd>` : "") +
         (flags ? `<dt>Flags / Env</dt><dd>${flags}</dd>` : "") +
@@ -325,7 +376,7 @@
       `<div class="meta">${esc(r.notes || "")}</div>` +
       `<button type="button" class="btn-inline" data-open-modal="${esc(r.id)}">Open ctx × np popup</button>` +
       `<details class="minutia"${allExpanded ? " open" : ""}>` +
-        `<summary>Inline minutiae (${(it.commits || []).length} commits · gates &amp; artifacts)</summary>` +
+        `<summary>Inline minutiae (${(it.commits || []).length} commits · BW, gates &amp; artifacts)</summary>` +
         `<div class="minutia-box">${renderMinutiaeBox(r)}</div>` +
       `</details>`
     );
@@ -339,6 +390,7 @@
     document.getElementById("modal-title").textContent = `${r.model} (${r.quant}) — ${r.spec}`;
     document.getElementById("modal-body").innerHTML =
       `<p style="margin-top:0;color:var(--muted)">${esc(r.public_summary || "")}</p>` +
+      renderBwStripHtml(r) +
       `<h3 style="margin:12px 0 6px;font-size:14px">Full ctx × np Matrix</h3>` +
       renderCtxNpHtml(r) +
       `<h3 style="margin:14px 0 8px;font-size:14px">Internal Provenance, Gates &amp; Artifacts</h3>` +

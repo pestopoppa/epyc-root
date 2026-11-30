@@ -33,9 +33,18 @@ class ServingScoreboardTests(unittest.TestCase):
         self.assertIn("gpu-qwen38-27b", ids)
         self.assertNotIn("gpu-qwen38-27b-np4", ids, "single & concurrent should live on one card")
 
+        hw = payload.get("hardware_envelope") or {}
+        for surf in ("gpu", "cpu"):
+            eff = (hw.get(surf) or {}).get("effective_bandwidth") or {}
+            self.assertGreaterEqual(len(eff.get("tiers") or []), 4, f"missing effective_bandwidth tiers on {surf}")
+            self.assertTrue(eff.get("spec_callout"), f"missing spec_callout on {surf}")
+
         for r in rows:
             self.assertIn("single_stream", r, f"missing single_stream on {r['id']}")
             self.assertIn("ctx_np_matrix", r, f"missing ctx_np_matrix on {r['id']}")
+            bp = r.get("bandwidth_profile") or {}
+            for k in ("active_bytes", "realized_bw", "apparent_bw", "takeaway"):
+                self.assertTrue(bp.get(k), f"missing bandwidth_profile.{k} on {r['id']}")
             mat = r["ctx_np_matrix"]
             cols = mat.get("columns") or []
             self.assertTrue(mat.get("rows"), f"empty ctx_np_matrix on {r['id']}")
@@ -87,6 +96,8 @@ class ServingScoreboardTests(unittest.TestCase):
         self.assertNotIn('"internal_store"', pub_text, "internal store path leaked to public catalog")
         self.assertEqual(len(pub_catalog.get("scoreboard") or []), len(raw_sb["rows"]))
         self.assertEqual(len(pub_catalog.get("lever_history_eras") or []), len(raw_sb["lever_history_eras"]))
+        self.assertTrue(pub_catalog["hardware_envelope"]["gpu"].get("effective_bandwidth"))
+        self.assertTrue(pub_catalog["scoreboard"][0].get("bandwidth_profile"))
         self.assertGreaterEqual(len(pub_catalog.get("records") or []), 7)
 
     def test_freshness_checker_detects_unexported_drift(self):
@@ -134,6 +145,7 @@ class ServingScoreboardTests(unittest.TestCase):
         self.assertIn('id="epyc-nav"', html)
         self.assertIn('src="/nav.js"', html)
         self.assertIn('href="/amd-ai-lab/"', html)
+        self.assertIn('/api/bw_census', html)
 
 
 if __name__ == "__main__":

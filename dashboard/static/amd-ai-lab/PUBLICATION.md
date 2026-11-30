@@ -4,7 +4,7 @@ This directory is the explicit publication snapshot served by the EPYC dashboard
 hub at `/amd-ai-lab/`.
 
 - Source repository: `epyc-web`
-- Source commit: `434ea1d` (`AMD AI Lab: single progressive kernel history panel from C26 back to v1`)
+- Source commit: `7b4e995` (`feat(roofline): add achieved effective bandwidth tiers, popup strips & GB/s reading guide`)
 - Scoreboard export source: `data/serving_scoreboard.json` (`as_of: 2026-11-30`)
 - Snapshot purpose: outward-facing project status & hardware achievement page
   showcasing verified serving speeds for both frozen production `v10` (`ffc1bac82`)
