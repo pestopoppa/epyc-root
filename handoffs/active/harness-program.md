@@ -38,6 +38,19 @@ Retired ROOT publication custody: `/mnt/raid0/llm/tmp/codex-ni-root-legacy-retir
 
 ### Backlog
 
+
+- [ ] **ORCH-SPECIAL-TOKEN-DEFANG-1** [non-inference] Port MIT `special_tokens` dynamic `/props` + `/tokenize` control-token defanging behind a default-`False` switch in `features.py` to neutralize `<|im_end|>` injection in untrusted tool outputs, and add SHA-256/HMAC sealed deterministic triage bundles to `artifact_review.py` (`intake-3214`).
+      · done when: default-`False` flag, unit tests with mocked `/props` + `/tokenize` single-token control sequences, and sealed `artifact_review.py` verification tests pass
+      · gate: none        · inputs: `handoffs/active/harness-program.md` `repos/epyc-orchestrator/src/features.py` `repos/epyc-orchestrator/src/registry/artifact_review.py`
+
+- [ ] **TOOLCALL-K2VV-EXACTO-GATE-1** [non-inference] Build a clean-room tool-call fidelity verifier scoring JSON validity, input-tool membership, schema compliance (fixing zero-arg `{}` schemas and bounded retries), and tool-calling propensity across both direct `:8080` `llama-server` and `:8000` `openai_compat.py` for `TOOLCALL-PARSE-CLIENT-AB` and `ETV-T2` (`intake-3210`, `intake-3219`).
+      · done when: unit tests pass on malformed JSON, empty `{}` schemas, wrong tool names, and propensity drift fixtures with zero unlicensed code reuse, and CLI accepts `--base-url` for both `:8080` and `:8000`
+      · gate: none        · inputs: `handoffs/active/harness-program.md` `handoffs/active/eval-tower-program.md` `repos/epyc-orchestrator/src/api/routes/openai_compat.py`
+
+- [ ] **ORCH-ATOMIC-HOTSWAP-EGRESS-1** [non-inference] Replace non-atomic `np.savez_compressed` writes in `routing_classifier.py` and `verifier_head.py` with double-buffered temp-file + `os.replace()` + generation-counter state resets, and adopt the `unshare -Urn` 20-check air-gapped egress test arena into `HARNESS-KERNEL-FLOOR-EBPF-1` (`intake-3057`, `intake-3186`).
+      · done when: concurrent reader/writer stress tests on `routing_classifier.py` and `verifier_head.py` show zero torn reads across 100 swaps with clean generation-counter resets, and the `unshare -Urn` preflight script passes in isolation
+      · gate: none        · inputs: `handoffs/active/harness-program.md` `repos/epyc-orchestrator/orchestration/repl_memory/routing_classifier.py` `repos/epyc-orchestrator/orchestration/repl_memory/verifier_head.py`
+
 - [ ] **HARNESS-SHEPHERD-PERM-AND-CRO-1** [non-inference] Unify our 3-layer security boundary (`PermissionPlan` 3-lens Landlock + `05-ebpf-jev` egress/cgroup taint + commit-time carrier diff, keeping Venn advisory-only), add non-mutating retained-proposal + 3-way `apply` mode to `edit_transaction.py`, and add `Shepherd` CRO suffix replay + fork-point sibling contrast onto `driver.py` (`intake-3116`, `intake-3117`, `intake-3120`, `intake-3152`, `intake-3057`).
       · done when: `pytest` passes on 3-lens symlink/inode refusal, retained-proposal 3-way apply/conflict, and CRO suffix-replay + fork-point credit fixtures behind default-`False` flags
       · gate: none        · inputs: `handoffs/active/harness-program.md` `repos/epyc-orchestrator/src/edit_transaction.py` `repos/epyc-orchestrator/src/trace/replay/driver.py`

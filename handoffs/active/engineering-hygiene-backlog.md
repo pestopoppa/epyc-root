@@ -138,6 +138,11 @@
 
 ### Backlog
 
+
+- [ ] **CANVAS-SPEC10-CONFORMANCE-1** [non-inference] Fix all four JSON Canvas 1.0 conformance bugs in `src/canvas_export.py` and `src/canvas_import.py`: deduplicate shared node IDs, emit Spec 1.0 node/edge fields without leaking `label` onto non-`group` nodes, remove hypothesis/evidence grid overlap + stale docstring, and enforce strict integer coordinate, enum, and required-field validation (`intake-3191`).
+      · done when: `pytest` covers shared-evidence/symptom dedup, Spec 1.0 round-trip schema validation, non-overlapping bounding boxes, and strict rejection of float/bool coordinates or missing required fields
+      · gate: none        · inputs: `handoffs/active/engineering-hygiene-backlog.md` `repos/epyc-orchestrator/src/canvas_export.py` `repos/epyc-orchestrator/src/canvas_import.py`
+
 - [ ] **HYG-PROSE-TO-LINT-AND-AK-CHECKLIST-1** [non-inference] Convert top 5 recurring `AGENTS.md` / `INCIDENT_LOG.md` review fixes into CI lints with actionable diagnostics (`All Code Is Slop`, attacking `DHM-5` prose bloat) and distill a `<80`-line EPYC `E22` / MI210 Experiment-Hygiene Checklist from `intake-3106` excluding Zen 2 / GeForce inversions (`intake-3109`, `intake-3106`).
       · done when: all 5 CI lints pass positive/negative fixtures cleanly on `/workspace`, and the `<80`-line EPYC/MI210 checklist is written under `docs/guides/agent-workflows/` without increasing always-on prompt tokens
       · gate: none        · inputs: `handoffs/active/engineering-hygiene-backlog.md` `AGENTS.md` `docs/reference/agent-config/INCIDENT_LOG.md`

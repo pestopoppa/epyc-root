@@ -170,6 +170,19 @@
 
 ### Backlog
 
+
+- [ ] **EVAL-DIFR-PREFILL-PARITY-1** [non-inference] Add single-pass greedy `Token-DiFR` logit-margin, tail-pooled `p99.99` outlier detection, and `{Accept, Reject, Bonus}` speculative verification diagnostics as a fast quant/kernel pre-screen complementing full `P-KLD-1` and `EXL3` parity checks (`intake-3220`, `intake-3209`).
+      · done when: unit tests verify synthetic 4-bit quant and MoE routing-bug detection at `AUC >= 0.99` on saved logit fixtures and CLI integrates cleanly alongside existing KLD scripts
+      · gate: none        · inputs: `handoffs/active/quantization-and-low-bit.md` `handoffs/active/eval-tower-program.md`
+
+- [ ] **EXL3-SUSHI-PARITY-MI210-1** [non-inference] Unblock `EXL3-3a` using summand-relative `Exl3GemmParity` bounds + MIT `128x128` fixtures, implement `2x v_mul_u32_u24` + compile-time `(WIN+7)/8` bounds + FP32 SwiGLU/`down.suh` on `gfx90a`, and extend `EXL3-5` loader metadata to `(n_halfwords, codebook='mcg', window=14)` for single-MI210 `Sushi-3bpw` residency (`49.33 GiB` GPU + RAM BF16 n-gram table) (`intake-3217`, `intake-3227`, `intake-3200`).
+      · done when: all 6 MIT `128x128` `Exl3GemmParity` fixtures plus `.window`/`.codeword` mutation controls pass on `gfx90a`, `EXL3-5` parses `k=3 mcg w14` shard headers cleanly, and Qwen Community License 1.0 internal-research gate is documented
+      · gate: none        · inputs: `handoffs/active/quantization-and-low-bit.md` `repos/epyc-inference-research/scripts/utils/verify_ggml_linkage.sh`
+
+- [ ] **UNIFIED-TUNE-STAGE0-AND-LOOPCD-1** [non-inference] Upgrade `UNIFIED-QWEN-TUNE-SCRIPT-1` with Stage 0.0 supply-chain preflight, clean-room `lophius` decoder/deltanet resolver patterns (zero AGPL copy), Stage 4 lock-in to self-owned `maya-ik2` per-quant/per-visit Arditi banks post-Heretic archival, Stage 5 lock-in to `LoopCD-Hidden` + `loopcd` prefix-cache namespacing, inverse-Hadamard MTP tap invariant for `QUANT-ROT-1`, and `T=2+CD` arm in `LOOPED-QWEN38-K0-SMOKE` (`intake-3184`, `intake-3199`, `intake-3202`, `intake-3212`).
+      · done when: `UNIFIED-QWEN-TUNE-SCRIPT-1` spec and unit tests verify Stage 0.0 preflight rejection, clean-room decoder split, `LoopCD-Hidden` prefix-cache key isolation, and inverse-Hadamard MTP unit check
+      · gate: GGUF-SECURITY-GATE-1        · inputs: `handoffs/active/quantization-and-low-bit.md` `handoffs/active/speculative-decoding.md`
+
 - [x] **QUANT-LOOPCHK-AND-GATE-1** [non-inference] Implement clean-room ~65-LOC streaming `LoopCatalystDetector` (`(n=30, k=20)` loop rate, rolling-200 `p_top1 > 0.95` & `30-gram >= 3`, `</think>` rate, `KLD_H80`, dual-T `R_len <= 1.10`) as `quant_loopchk.py` in `epyc-inference-research` with synthetic looping canaries and `min_trace_frac = 0.05` plots (`intake-3090`, `intake-3138`, `intake-3154`, `intake-3169`, `intake-3178`). ✅ 2026-11-30 DONE (`epyc-inference-research` `74b8a890e`; `scripts/benchmark/quant_loopchk.py`, `tests/test_quant_loopchk.py`): `22/22 pytest` PASS (`tests/test_quant_loopchk.py` + `tests/quant_loopchk/test_score.py`), `ruff check` clean
       · done when: unit tests pass on synthetic looping + `(10,10)` vs `(30,20)` math fixtures and emit a complete 4-metric JSON receipt from `llama-server` `completion_probabilities`
       · gate: none        · inputs: `handoffs/active/quantization-and-low-bit.md` `docs/guides/agent-workflows/measurement-sufficiency.md`

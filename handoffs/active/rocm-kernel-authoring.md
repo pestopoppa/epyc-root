@@ -115,6 +115,11 @@
 
 ### Backlog
 
+
+- [ ] **C26-SPLITK-DETERMINISTIC-PLAN-1** [non-inference] Port non-blocking last-CTA ticket barriers + ordered `s=0..sk-1` reduction (with `gfx90a` agent-scope release/acquire + `glc` loads), atomic-free fused `router+select+plan` rank compaction, planted 1-bit tamper + `0xa5` poison controls, ROCm 6.2 `-ffp-contract=on` audit, and `cand_topk` LDS top-1000 gather (`7.95 MB -> 32 KB` D2H) into `C24-A3B-MMID-COMPACT-DESIGN` and `C26-GDN-SUBLAYER-AND-MFMA-SMOKE` (`intake-3203`, `intake-3204`, `intake-3216`).
+      · done when: `gfx90a` experimental build compiles with `verify_ggml_linkage.sh` exit 0, planted 1-bit tamper + `0xa5` scratch poison self-tests catch faults, and `SPEC-ID-NOISE-2` deterministic split-K unit check passes
+      · gate: none        · inputs: `handoffs/active/rocm-kernel-authoring.md` `repos/epyc-inference-research/scripts/utils/verify_ggml_linkage.sh`
+
 - [x] **C26-HIP-FA-HYGIENE-1** [non-inference] Fold three live correctness fixes onto a fresh experimental branch off `C25` (`e2248eb21`): `#33227` `CU_CHECK` `err -> err_` (`hip.h:35`), `#32813` `flash_attn_mask_to_KV_max` stride+query bounds (`fattn-common.cuh:694,705`), and `#32813` `sinks_f` GQA OOB guard (`fattn-mma-f16.cuh:1381`) (`intake-3094`, `intake-3168`). ✅ 2026-11-30 DONE (`llama.cpp-experimental-c24-tier1-20261129` `3c984e428` `c26-gpu-32`; `/mnt/raid0/llm/tmp/c26-campaign-20261130/resources_step32_hygiene.json`): `#33227` `CU_CHECK` `err_` + `#32813` `KV_max` `% ne33`/`n_queries` + host-side exact-GQA `ncols2` sink guard (`fattn.cu:185`, avoiding `+25 VGPR / +100 B/lane` spill); `check_hip_kernel_resources.py` PASS (`0 violations` / `6,420` kernels), `verify_ggml_linkage.sh` PASS, `FLASH_ATTN_EXT` TBO `3,446/3,446 PASS`
       · done when: `gfx90a` build + `verify_ggml_linkage.sh` pass, `test-backend-ops -o FLASH_ATTN_EXT` passes 100%, and multi-seq mask-stride + padded-sink unit tests pass
       · gate: none        · inputs: `handoffs/active/rocm-kernel-authoring.md` `repos/epyc-inference-research/scripts/utils/verify_ggml_linkage.sh`

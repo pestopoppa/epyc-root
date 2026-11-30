@@ -30,6 +30,11 @@ coherent, 0 degenerate; skills a clean post-purge slate. Remaining items are fol
 
 ### Backlog
 
+
+- [ ] **SKILLBANK-PROVENANCE-ROLLBACK-1** [non-inference] Remove the `source_trajectories[:10]` 50% provenance truncation in `DistillationPipeline._raw_to_skill()` and add `distillation_run_id`, pre-merge `skill_revisions` snapshots before `_deduplicate_and_store()` mutation, and transitive `parent_id` / trajectory / batch cascade rollback in `SkillBank` ahead of `M-11a` (`intake-3189`, `intake-3119`).
+      · done when: `pytest` verifies 100% trajectory provenance retention on 20-trajectory batches, pre-merge snapshot capture, and full transitive cascade rollback restoring pre-poison skill state
+      · gate: none        · inputs: `handoffs/active/memory-program.md` `repos/epyc-orchestrator/orchestration/repl_memory/distillation/pipeline.py` `repos/epyc-orchestrator/orchestration/repl_memory/skill_bank.py`
+
 - [x] **MEMRL-VENN-BILINEAR-HEAD-1** [non-inference] Port `venn-vdm`'s rank-16 `BilinearHead` (`49,153` params, `<0.5 ms` CPU, store-offline) AWR outcome compiler and grouped-CV debiased-ECE gate onto `epyc-orchestrator`'s `EmbeddingGemma-2` episodic store behind a default-`False` flag, strictly advisory (never a security guardrail) (`intake-3114`, `intake-3115`). ✅ 2026-11-30 DONE (`epyc-orchestrator` `616ab064`; `orchestration/repl_memory/venn_bilinear_head.py`, default-`False`): `913/913` pytest PASS, `49,153` params, `0.0421 ms` p95 CPU (`< 0.5 ms`), AWR `0.9983` vs KNN `0.9531`, grouped-CV ECE `0.00186`, `SecurityCallerRefusedError` enforced
       · done when: offline train+eval unit tests pass (`<0.5 ms` p95 CPU), grouped-CV debiased ECE + held-out accuracy vs KNN are filed, and non-guardrail test refuses security callers
       · gate: EVL10-REEMBED-POINTER        · inputs: `handoffs/active/memory-program.md` `repos/epyc-orchestrator/src/typed_decisions/native.py`

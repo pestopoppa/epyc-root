@@ -42,6 +42,11 @@
 ### Post-2026-11-29 DDR5-5600 / DF-ON Re-Baseline
 
 
+
+- [ ] **DS41-INDEXER-MEMBILL-1** [non-inference] Adopt `int32[512]` + 1-bit candidate-block chunked CSA2 indexer (`<=2 GiB` cap), explicit prefill transient `munmap`, and fail-closed `MemoryBill` into `DS41-W-12`, locking single-token decode to `1.13 TB` DDR5-5600 RAM execution and restricting next-layer router prefetch to batched MI210 prefill (`intake-3201`, `intake-3218`).
+      · done when: `DS41-W-12` design spec and unit tests validate `MemoryBill` fail-closed bounds, `<=2 GiB` chunked indexer allocation, and explicit prefill-only prefetch gating
+      · gate: none        · inputs: `handoffs/active/deepseek-v41-flash-evaluation.md`
+
 - [ ] **C24-MOE-CACHE-CPUSHARE-SMOKE** [inference] Port the 8-PR HIP-clean upstream `llama-moe-cache` stack (`#29887..#33133`, `#30966` `--moe-cache-cpu-share`, `#26631` `repack.cpp:4480` `-1` ID fix, `!std::isfinite(share)` guard) onto `C23` (`5b1b1b733`) and run a bounded hybrid MI210+CPU A/B smoke vs static `--n-cpu-moe` on `Q38FN` and `DS41` (`intake-3074`, `intake-3083`).
       · done when: `llama-moe-cache` passes cross-backend router/expert parity with 0 NaNs/crashes and paired `Q38FN` (`ub=1,5`) + `DS41` (`ub=1`) KEEP/DROP verdict is filed
       · gate: POST1129-CPU-REBASELINE        · inputs: `handoffs/active/deepseek-v41-flash-evaluation.md` `scripts/session/preflight_membw.sh` `repos/epyc-inference-research/scripts/utils/verify_ggml_linkage.sh`

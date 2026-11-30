@@ -18,6 +18,12 @@ Retired ROOT publication custody: `/mnt/raid0/llm/tmp/codex-ni-root-legacy-retir
 
 > **2026-11-29 Compaction Note:** Closed checkboxes (`149`) and historical prose/tracks were archived verbatim to [`../archived/2026-11-pre-reset/knowledge-pipelines.md`](../archived/2026-11-pre-reset/knowledge-pipelines.md). All active open boxes below are preserved intact (including multi-line wrapped text).
 
+### Backlog
+
+- [ ] **WIKI-LINT-NONVIDYA-STALENESS-1** [non-inference] Upgrade `lint_wiki.py` to check `wiki/*.md` staleness against `wiki/source_manifest.json`, replace quarantined Vidya `cite-check` / missing `contradiction_queue.jsonl` with direct `research/intake_index.yaml` `dive-overturned` citation checks, and add `--wiki-diff-brief` (`intake-3189`, `intake-3190`).
+      · done when: `lint_wiki.py` runs cleanly with zero Vidya calls, flags stale `wiki/*.md` pages and `dive-overturned` citations on fixture tests, and emits `--wiki-diff-brief` output
+      · gate: none        · inputs: `handoffs/active/knowledge-pipelines.md` `.claude/skills/project-wiki/scripts/lint_wiki.py`
+
 ## Track: colbert-reranker-web-research
 
 ### Backlog

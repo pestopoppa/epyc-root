@@ -252,6 +252,15 @@
 
 ### Backlog
 
+
+- [ ] **EV-JUDGE-STATS-DUAL-1** [non-inference] Implement clean-room dual-regime `judge_stats.py` gated on explicit `calibration_design` (`stratified_or_shifted` uses Rogan-Gladen + Lang-Reiczigel CI + asymmetric `(m0, m1)` allocator; `mcar_in_distribution` uses semiparametric `EIF` / `PPI++` + ordinal `EIF-GAM`) and re-score `EV-13b`, `EV-6c`, `EV-30`, and `coherence_judge_client.py` (`intake-3221`, `intake-3226`).
+      · done when: unit tests prove `mcar_in_distribution` rejects class-stratified banks, reproduce the `EV-13b` `0.06 pp` RG collapse (`0.3416` vs `0.3410`), and emit calibrated CIs plus optimal `(m0, m1)` split tables for `eval-tower-program.md`
+      · gate: none        · inputs: `handoffs/active/eval-tower-program.md` `repos/epyc-inference-research/data/ev13b-review-f1-20260916` `repos/epyc-orchestrator/scripts/coherence_judge_client.py`
+
+- [ ] **EV-PETRI-AWARENESS-HYGIENE-1** [non-inference] Complete `AK-EVAL-FRAMING-DIFF-HARDEN` leg 5 (cumulative `production_ref..candidate` diff audit), add a static 7-cue eval-awareness + simulated-user tell lint and 3-way branch rollback reporting (`Last` / `Any` / `Avg`) to eval harnesses, and stage an isolated Python 3.12+ `inspect_petri` config targeting direct `llama-server` (`strict_tools=false`, `--max-connections=1`, `enable_prefill=false`, non-Qwen judge) (`intake-3185`, `intake-3188`, `intake-3205`, `intake-3206`, `intake-3207`, `intake-3222`).
+      · done when: leg 5 cumulative diff gate passes unit tests, the 7-cue static lint and 3-way rollback aggregator pass on fixture transcripts, and the isolated `inspect_petri` dry-run validates local endpoint parameters without touching `epyc-orchestrator/.venv`
+      · gate: none        · inputs: `handoffs/active/eval-tower-program.md` `handoffs/active/autokernel-loop.md`
+
 - [ ] **EV-CENSOR-DENOM-MAJK-1** [non-inference] Extend `scripts/coordination/taskflow/canary_perf_summary.py` and Eval Tower summary schemas to report right-censoring (`timeout_rate`, `saved_artifact_pass_rate`, refusal/parse-fail counts included in denominator), dual `task-weighted` and `session-pooled` pass rates, paired `Maj@K` vs `Pass@K` metrics (`EV-25`), and item-difficulty profile flattening checks, and codify the 3-tier SQLite-cached executable verifier plus asymmetric safety penalty contract for `EV-30` (`intake-3055`, `intake-3058`, `intake-3077`, `intake-3088`).
       · done when: updated summary emitter and validator pass unit tests on synthetic censored/refusal/multi-rollout fixtures and emit all required denominator and `Maj@K`/`Pass@K` fields
       · gate: none        · inputs: `handoffs/active/eval-tower-program.md` `scripts/coordination/taskflow/canary_perf_summary.py` `MEASUREMENT.md`
