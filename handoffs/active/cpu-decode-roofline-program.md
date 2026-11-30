@@ -1,5 +1,5 @@
 # CPU Decode Roofline Program — Qwen3.8-Flash-Next (qwen4exp) at the machine ceiling
-**Status**: ACTIVE (post-2026-11-29 DDR5-5600 `E22` era; C25 CPU P0+P1 waves `#12a`–`#24` HEAD `1a2a679a1` `WIN_10` Grand Finale vs C24 `a9c9562ed`: Q38FN 48T `d1k +7.45% / d26k +29.41%` [pp `+36.03%`] & 96T `d1k +9.11%` [peak `50.13 t/s`] / `d26k +21.48%` [pp `+48.33%`], 2-chunk KLD parity `+0.0031 ± 0.0060` [`0.52σ` null]; `P5c` BPE `1.71×` faster; `P5a` KEEP `GGML_NOHUGEPAGE=1` default-ON for interleaved 48T/96T)
+**Status**: ACTIVE (post-2026-11-29 DDR5-5600 `E22` era; unified C25 `#12a`–`#25` HEAD `e2248eb21` persisted in `/mnt/raid0/llm/kernels/builds/cpu-20261130-e2248eb21-c25/` & wired opt-in via `EPYC_KERNEL_PROFILE=c25_overnight_20261130` [`epyc-inference-research` `f7171531a`, `epyc-orchestrator` `5cdf65bf`]; `WIN_10` Grand Finale vs C24 `a9c9562ed`: Q38FN 48T `d1k +7.45% / d26k +29.41%` [pp `+36.03%`] & 96T `d1k +9.11%` [peak `50.13 t/s`] / `d26k +21.48%` [pp `+48.33%`], 2-chunk KLD parity `+0.0031 ± 0.0060` [`0.52σ` null]; `P5c` BPE `1.71×` faster; `P5a` KEEP `GGML_NOHUGEPAGE=1` default-ON for interleaved 48T/96T)
 **Row**: INF-70
 **Domain**: inference-research
 
@@ -82,6 +82,7 @@ per launch · no hot absolute compared against a cold one.
       · inputs: `scripts/session/preflight_membw.sh` `repos/epyc-orchestrator/orchestration/model_registry.yaml`
       · pointer: `handoffs/active/cpu-decode-roofline-program.md` (INF-70; harvests 2-3x amplified non-weight CPU levers)
   - 2026-11-30 (Ckpt #4, `#17`–`#24` `1a2a679a1`, `cpu_wave_final_v2_48t.json`, `cpu_wave_final_v2_96t.json`): `WIN_10` (incl. `GDNPROJ_FUSE`/`CONV_STATE_FWD`/`CPU_HC_FUSE`/`MOE_WSUM_FOLD`/`SKINNY_BALANCE`) 2p B-A-B-A 48T `d1k +7.45%` / `d26k +29.41%`, 96T `d1k +9.11%` (`50.13` peak) / `d26k +21.48%`; `ROUTER_BF16` (`+2.58 ms/step`) & `SLAB_WEIGHTED_ALL` (`+2.76 ms/step`) kept OFF (`2026-11-30-c25-overnight.md` §13–§14). Open: 3p/4p CI95 at `d1k`/`d32k` + `model_registry.yaml`.
+  - 2026-11-30 (Ckpt #5, unified `#25` `e2248eb21`, `epyc-inference-research` `f7171531a`, `epyc-orchestrator` `5cdf65bf`): Persisted CPU store `/mnt/raid0/llm/kernels/builds/cpu-20261130-e2248eb21-c25/` and wired `17`-var `WIN_10` `architect_general` env (with `ROUTER_BF16`/`SLAB_WEIGHTED_ALL` excluded default-OFF) into opt-in `champion_kernel_profiles.profiles.c25_overnight_20261130` (`80/80` pytest PASS; frozen `v10` default unchanged). Open: 3p per-lever / 4p composite CI95 at `d1k`/`d32k` + default activation.
 
 - [ ] **C24-Q38FN-INDEXER-CACHE** [inference] Attack the #1 Q38FN CPU d32k bottleneck (`INDEXER = 20.11 ms/step = 17.2%`, growing to ~30+ ms @128k): cache completed 4-token block pooled+normed+roped indexer keys across decode steps and test AVX-512 VNNI `IQ3_S` dequant CPI + NUMA weight striping to lift 72-96T multi-quarter effective BW from 14-26% toward >= 50%.
       · done when: cached indexer block keys match reference bitwise (0 token diffs) and paired Q38FN d32k/d64k CPU decode KEEP/DROP verdict is filed
@@ -374,6 +375,7 @@ per launch · no hot absolute compared against a cold one.
       · model: Q38FN UD-IQ4_XS + MTP · build: C25 `bins/step16b_cpu_p0_final/bin` (`fccdd1f10`) vs C24 `a9c9562ed` · metric: d1k/d26k/d64k decode & pp tok/s (higher is better), 16-chunk KLD (lower is better) · rule: default-ON if d26k/d64k >= 1.10x, d1k >= 0.995x, KLD Pinsker PASS · region: CPU 48T half and 96T whole-host · est: 45 min
       · stop rule: stop-on-answer at 3 ABBA pairs (48T+96T) >= 1.10x d26k/d64k, d1k >= 0.995x, 16-chunk KLD PASS; stop-on-futility if preflight < 420 GB/s, KLD fails, or 96T d26k < 1.03x pair 1; gate-class = futility-only
   - 2026-11-30 (Ckpt #4, `1a2a679a1` `WIN_10`, `cpu_wave_final_v2_48t.json`, `cpu_wave_final_v2_96t.json`, `step24_cpu_p1_final_win10_kld2c.log`): Unified P0+P1 2p B-A-B-A 48T `d1k +7.45%` / `d26k +29.41%`, 96T `d1k +9.11%` (`50.13` peak) / `d26k +21.48%`; 2c KLD parity `0.52σ` null (`2026-11-30-c25-overnight.md` §14–§15). Open: 3rd pair, `d64k`, 16c KLD, default-ON/`model_registry.yaml`.
+  - 2026-11-30 (Ckpt #5, unified `#25` `e2248eb21`, `f7171531a`, `5cdf65bf`): Re-verified `test-fa-sparse-topk` 12/12 & `test-cpu-hc-fuse` 9/9 PASS at `e2248eb21`, persisted `/mnt/raid0/llm/kernels/builds/cpu-20261130-e2248eb21-c25/` (`SHA256SUMS` + linkage PASS), and wired opt-in `EPYC_KERNEL_PROFILE=c25_overnight_20261130` (`80/80` pytest PASS; default `v10` unchanged). Open: 3rd ABBA pair, `d64k`, 16c KLD, and default-ON verdict.
 
 ## Track: cpu-prefill-compute-large-models
 
