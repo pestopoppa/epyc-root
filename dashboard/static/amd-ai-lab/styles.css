@@ -1144,68 +1144,62 @@ code {
   color: #c7bedd;
   margin-top: 5px;
 }
-.history-accordions-wrap {
-  margin-top: 26px;
-  padding-top: 20px;
-  border-top: 1px dashed var(--line);
-}
-.history-hdr {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-bottom: 12px;
-}
-.history-hdr h3 {
-  margin: 4px 0 0;
-  font-size: 17px;
-}
-.ghost-btn {
-  background: #171820;
-  border: 1px solid var(--line);
-  color: var(--text);
-  border-radius: 7px;
-  padding: 7px 12px;
-  font-size: 12px;
-}
-.ghost-btn:hover {
-  border-color: var(--accent);
-}
-.era-accordions {
-  display: grid;
-  gap: 10px;
-}
-.era-acc {
-  margin: 0;
+.levers-panel {
   background: #151720;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 12px;
   overflow: hidden;
 }
-.era-acc summary {
-  list-style: none;
+.levers-panel .data-table th {
+  background: #1a1c28;
+}
+.era-sep td {
+  background: #1a1c27;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  padding: 9px 12px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.era-sep td small {
+  color: var(--muted);
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  margin-left: 8px;
+}
+.levers-footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
+  flex-wrap: wrap;
   padding: 13px 16px;
-  color: var(--text);
-  font-weight: 600;
-  font-size: 13.5px;
-}
-.era-acc summary::-webkit-details-marker {
-  display: none;
-}
-.era-acc summary:hover {
-  background: #1c1e2a;
-}
-.era-acc summary small {
-  color: var(--muted);
-  font-weight: 400;
-  font-size: 11.5px;
-}
-.era-acc-body {
-  padding: 0 14px 14px;
+  background: #12131a;
   border-top: 1px solid var(--line);
+}
+.levers-footer-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ghost-btn {
+  background: #1a1c26;
+  border: 1px solid var(--line);
+  color: var(--text);
+  border-radius: 7px;
+  padding: 8px 13px;
+  font-size: 12px;
+  font-weight: 550;
+}
+.ghost-btn:hover {
+  border-color: var(--accent);
+}
+.ghost-btn.accent {
+  background: #2b2540;
+  border-color: #b6a1ff55;
+  color: #e9e0ff;
 }

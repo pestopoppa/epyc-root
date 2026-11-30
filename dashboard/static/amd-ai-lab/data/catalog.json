@@ -1,7 +1,7 @@
 {
   "schema": "amd-ai-lab.catalog.v2",
   "as_of": "2026-11-30",
-  "generated_at": "2026-11-30T14:50:00+00:00",
+  "generated_at": "2026-11-30T14:58:00+00:00",
   "kernel_policy": "Tracks both the frozen production kernel (v10, ffc1bac82) and the verified unified C25/C26 champion candidate (e2248eb21..3e74a8ef1) in the post-2026-11-29 DDR5-5600 E22 era. In-flight hybrid milestones and pre-E22 baselines are labeled explicitly and never mixed with verified measurements.",
   "era": {
     "id": "E22-ddr5-5600-post-20261129",
@@ -2159,84 +2159,12 @@
   ],
   "levers": [
     {
-      "step": "C25 #1",
-      "commit": "473d55fa7",
+      "step": "C26 #37a",
+      "commit": "3e74a8ef1",
       "surface": "gpu",
-      "title": "PR #32215 HIP DPP warp_reduce_sum + gfx90a s_nop 2 hazard fix",
-      "impact": "+2.11% A3B MTP \u00b7 +2.23% 27B d16k \u00b7 +1.80% 27B tg64@d32k",
-      "gate": "2,977/2,977 ROCm0 TBO PASS; bit-exact greedy SHA",
-      "verdict": "KEEP"
-    },
-    {
-      "step": "C25 #2 + #7",
-      "commit": "4704bdeac",
-      "surface": "gpu",
-      "title": "RF7 + RF7-v2 shared-KV wave-independent verify FlashAttention",
-      "impact": "915 GB/s @131k nb=1 \u00b7 50.3 TFLOPS (1.41\u00d7) @131k nb=8 \u00b7 +4.15% 27B d32k",
-      "gate": "110/110 + 69/69 TBO PASS; 0 B scratch; bit-exact SHA",
-      "verdict": "KEEP"
-    },
-    {
-      "step": "C25 #3 + #9",
-      "commit": "8e9963404",
-      "surface": "gpu",
-      "title": "AK-RF-27B-TAIL-FUSE-2 (G2/G3/G5/G6) + LLAMA_QKV_CONCAT I8PC coalescing",
-      "impact": "+3.55% 27B d4k \u00b7 +10.81% 27B d16k (stacked +16.16% vs C24)",
-      "gate": "103/103 TF2 + 14/14 QKV TBO PASS; 16-chunk KLD EAR 99.6%",
-      "verdict": "KEEP"
-    },
-    {
-      "step": "C25 #12\u2013#25",
-      "commit": "e2248eb21",
-      "surface": "cpu",
-      "title": "Unified C25 CPU WIN_10 (FA_SPARSE_TOPK + HC_FUSE + BPE 1.71\u00d7 + NOHUGEPAGE)",
-      "impact": "+29.4% Q38FN 48T d26k \u00b7 50.13 t/s 96T peak \u00b7 928 ops/step elided",
-      "gate": "KLD 0.52 sigma null; bitdiff=0 HC fuse; permanent store persisted",
-      "verdict": "KEEP"
-    },
-    {
-      "step": "C26 #29",
-      "commit": "6ecaf369f",
-      "surface": "gpu",
-      "title": "q8pc_mul_mat_m32 (M=17..32) + gallocr add_alloc_dep aliasing fix",
-      "impact": "+155\u2013183% op pp17\u201332 (2.83\u00d7) \u00b7 +58.3% 27B np=4 served agg (VRAM 58\u219255%)",
-      "gate": "152 VGPR / 0 spills / 3 WG/CU; G2 SwiGLU nmse 1.44e-5",
-      "verdict": "KEEP"
-    },
-    {
-      "step": "C26 #27b + #30",
-      "commit": "2d3e7210b",
-      "surface": "gpu",
-      "title": "MMQ scratch reuse + moe-weighted-reduction + quantize_q8_1_vec4 pure-DPP",
-      "impact": "+3.02% A3B pp2048 (2,570 t/s) \u00b7 +1.14% A3B tg64 (99.8 t/s)",
-      "gate": "846/846 MUL_MAT_ID + 6/6 MOE_WEIGHTED_REDUCTION PASS; 0 spills",
-      "verdict": "KEEP"
-    },
-    {
-      "step": "C26 #31",
-      "commit": "65d328e83",
-      "surface": "cpu",
-      "title": "GGML_IQK_Q8_0_ZMM=1 AVX-512 SIMD Q8_0 prefill & decode",
-      "impact": "+24.0% A3B 96T pp (828 t/s) \u00b7 +5.6% decode (76.8 t/s) \u00b7 +18.9% Q38FN pp",
-      "gate": "532/532 MUL_MAT + 80/80 MUL_MAT_ID; 4,000\u00d7 lower NMSE; KLD 0.13 sigma null",
-      "verdict": "KEEP"
-    },
-    {
-      "step": "C26 #33\u2013#33b",
-      "commit": "1274cf9f3",
-      "surface": "cpu",
-      "title": "Q38FN DFlash2 port + native AK-DTREE-2 (--draft-tree-mode batch)",
-      "impact": "+12.5\u201353.1% vs MTP on harder code prompts (40.4\u201342.3 d1k / 21.7\u201323.7 d26k)",
-      "gate": "930/930 test-dtree-device-accept PASS; 100% bit-exact greedy SHAs",
-      "verdict": "KEEP"
-    },
-    {
-      "step": "C26 #35a\u2013c",
-      "commit": "e7d6f8f9c",
-      "surface": "cpu",
-      "title": "DeepSeek-V4.1-Flash 3-lever CPU (IQK_MXFP4 + AVX-512 HC + sparse rows)",
-      "impact": "14\u00d7 load (160.6\u219211.4 s) \u00b7 -244 GiB RAM \u00b7 +36.5% d8k decode \u00b7 +119% d1k pp",
-      "gate": "118/118 mxfp4 TBO + 7/7 HC TBO PASS; Engram 0.009% decode exonerated",
+      "title": "Default-ON deterministic split-K (GGML_HIP_Q8_SKINNY_DET=1)",
+      "impact": "0 SHA drift (10/10 bit-exact) at -0.4% d4k / +0.5% d16k (faster at d16k)",
+      "gate": "513/513 q8_0 MUL_MAT TBO PASS; scoped -ffp-contract=on; 0 spills / 6,421 kernels",
       "verdict": "KEEP"
     },
     {
@@ -2249,108 +2177,100 @@
       "verdict": "KEEP"
     },
     {
-      "step": "C26 #37a",
-      "commit": "3e74a8ef1",
+      "step": "C26 #35a\u2013c",
+      "commit": "e7d6f8f9c",
+      "surface": "cpu",
+      "title": "DeepSeek-V4.1-Flash 3-lever CPU (IQK_MXFP4 + AVX-512 HC + sparse rows)",
+      "impact": "14\u00d7 load (160.6\u219211.4 s) \u00b7 -244 GiB RAM \u00b7 +36.5% d8k decode \u00b7 +119% d1k pp",
+      "gate": "118/118 mxfp4 TBO + 7/7 HC TBO PASS; Engram 0.009% decode exonerated",
+      "verdict": "KEEP"
+    },
+    {
+      "step": "C26 #33\u2013#33b",
+      "commit": "1274cf9f3",
+      "surface": "cpu",
+      "title": "Q38FN DFlash2 port + native AK-DTREE-2 (--draft-tree-mode batch)",
+      "impact": "+12.5\u201353.1% vs MTP on harder code prompts (40.4\u201342.3 d1k / 21.7\u201323.7 d26k)",
+      "gate": "930/930 test-dtree-device-accept PASS; 100% bit-exact greedy SHAs",
+      "verdict": "KEEP"
+    },
+    {
+      "step": "C26 #31",
+      "commit": "65d328e83",
+      "surface": "cpu",
+      "title": "GGML_IQK_Q8_0_ZMM=1 AVX-512 SIMD Q8_0 prefill & decode",
+      "impact": "+24.0% A3B 96T pp (828 t/s) \u00b7 +5.6% decode (76.8 t/s) \u00b7 +18.9% Q38FN pp",
+      "gate": "532/532 MUL_MAT + 80/80 MUL_MAT_ID; 4,000\u00d7 lower NMSE; KLD 0.13 sigma null",
+      "verdict": "KEEP"
+    },
+    {
+      "step": "C26 #27b + #30",
+      "commit": "2d3e7210b",
       "surface": "gpu",
-      "title": "Default-ON deterministic split-K (GGML_HIP_Q8_SKINNY_DET=1)",
-      "impact": "0 SHA drift (10/10 bit-exact) at -0.4% d4k / +0.5% d16k (faster at d16k)",
-      "gate": "513/513 q8_0 MUL_MAT TBO PASS; scoped -ffp-contract=on; 0 spills / 6,421 kernels",
+      "title": "MMQ scratch reuse + moe-weighted-reduction + quantize_q8_1_vec4 pure-DPP",
+      "impact": "+3.02% A3B pp2048 (2,570 t/s) \u00b7 +1.14% A3B tg64 (99.8 t/s)",
+      "gate": "846/846 MUL_MAT_ID + 6/6 MOE_WEIGHTED_REDUCTION PASS; 0 spills",
+      "verdict": "KEEP"
+    },
+    {
+      "step": "C26 #29",
+      "commit": "6ecaf369f",
+      "surface": "gpu",
+      "title": "q8pc_mul_mat_m32 (M=17..32) + gallocr add_alloc_dep aliasing fix",
+      "impact": "+155\u2013183% op pp17\u201332 (2.83\u00d7) \u00b7 +58.3% 27B np=4 served agg (VRAM 58\u219255%)",
+      "gate": "152 VGPR / 0 spills / 3 WG/CU; G2 SwiGLU nmse 1.44e-5",
+      "verdict": "KEEP"
+    },
+    {
+      "step": "C25 #12\u2013#25",
+      "commit": "e2248eb21",
+      "surface": "cpu",
+      "title": "Unified C25 CPU WIN_10 (FA_SPARSE_TOPK + HC_FUSE + BPE 1.71\u00d7 + NOHUGEPAGE)",
+      "impact": "+29.4% Q38FN 48T d26k \u00b7 50.13 t/s 96T peak \u00b7 928 ops/step elided",
+      "gate": "KLD 0.52 sigma null; bitdiff=0 HC fuse; permanent store persisted",
+      "verdict": "KEEP"
+    },
+    {
+      "step": "C25 #3 + #9",
+      "commit": "8e9963404",
+      "surface": "gpu",
+      "title": "AK-RF-27B-TAIL-FUSE-2 (G2/G3/G5/G6) + LLAMA_QKV_CONCAT I8PC coalescing",
+      "impact": "+3.55% 27B d4k \u00b7 +10.81% 27B d16k (stacked +16.16% vs C24)",
+      "gate": "103/103 TF2 + 14/14 QKV TBO PASS; 16-chunk KLD EAR 99.6%",
+      "verdict": "KEEP"
+    },
+    {
+      "step": "C25 #2 + #7",
+      "commit": "4704bdeac",
+      "surface": "gpu",
+      "title": "RF7 + RF7-v2 shared-KV wave-independent verify FlashAttention",
+      "impact": "915 GB/s @131k nb=1 \u00b7 50.3 TFLOPS (1.41\u00d7) @131k nb=8 \u00b7 +4.15% 27B d32k",
+      "gate": "110/110 + 69/69 TBO PASS; 0 B scratch; bit-exact SHA",
+      "verdict": "KEEP"
+    },
+    {
+      "step": "C25 #1",
+      "commit": "473d55fa7",
+      "surface": "gpu",
+      "title": "PR #32215 HIP DPP warp_reduce_sum + gfx90a s_nop 2 hazard fix",
+      "impact": "+2.11% A3B MTP \u00b7 +2.23% 27B d16k \u00b7 +1.80% 27B tg64@d32k",
+      "gate": "2,977/2,977 ROCm0 TBO PASS; bit-exact greedy SHA",
       "verdict": "KEEP"
     }
   ],
   "lever_history_eras": [
     {
       "id": "era-c26",
-      "title": "Wave C26 \u00b7 GPU Roofline, Zen 5 Q8_0 ZMM, DFlash2 Tree & 460B MXFP4 (2026-11-30 \u00b7 #26\u2013#37a)",
-      "subtitle": "13 atomic commits (d05486e9f \u2192 3e74a8ef1) atop unified C25",
+      "title": "Wave C26 \u00b7 GPU Roofline, Zen 5 Q8_0 ZMM, DFlash2 Tree & 460B MXFP4 (2026-11-30 \u00b7 #37a \u2192 #26)",
+      "subtitle": "13 atomic commits (3e74a8ef1 \u2190 d05486e9f) atop unified C25",
       "items": [
         {
-          "step": "C26 #26",
-          "commit": "d05486e9f",
+          "step": "C26 #37a",
+          "commit": "3e74a8ef1",
           "surface": "gpu",
-          "title": "Subnormal !(d > 0.0f) guard in quantize_q8_1 / quantize_q8_1_1d",
-          "impact": "Correctness hardening (C24-HIP-BUGFIX-HYGIENE-1 closed)",
-          "gate": "30/30 ROCm0 zero/subnormal TBO PASS; EXIT=0"
-        },
-        {
-          "step": "C26 #27a",
-          "commit": "9f590cd45",
-          "surface": "gpu",
-          "title": "Backport #27301 add_alloc_dep + #31898 add_scratch in graph_optimize",
-          "impact": "Enables MMQ scratch reuse (#27b) & G2 aliasing fix (#29)",
-          "gate": "test-alloc scratch & alloc_dep PASS across 5 backends"
-        },
-        {
-          "step": "C26 #28",
-          "commit": "2f894dce8",
-          "surface": "gpu",
-          "title": "Vectorized q8mf_pre_i8 (float4 z-zero + DPP amax); TF3 gated opt-in OFF",
-          "impact": "27B pp8 +1.53% \u00b7 tg16 +2.29% (stddev 1.22 \u2192 0.11)",
-          "gate": "64/64 test-tf3-norm-q8mf PASS; A3B KLD 0.11\u03c3 null"
-        },
-        {
-          "step": "C26 #29",
-          "commit": "6ecaf369f",
-          "surface": "gpu",
-          "title": "q8pc_mul_mat_m32 (M=17..32) + gallocr G2 aliasing fix",
-          "impact": "pp17 +183.2% \u00b7 pp24 +164.2% \u00b7 pp32 +155.5% \u00b7 27B np=4 +58.28% agg",
-          "gate": "152 VGPR / 0 spills / 3 WG/CU; overlap guard verified"
-        },
-        {
-          "step": "C26 #27b",
-          "commit": "0a3fc22b3",
-          "surface": "gpu",
-          "title": "GGML_CUDA_MMQ_SCRATCH_REUSE=1 (Q8_1 + ids_dst + expert_bounds)",
-          "impact": "A3B pp512 +1.38% \u00b7 pp2048 +1.47% (-11.78 ms)",
-          "gate": "846/846 ROCm0 MUL_MAT_ID TBO PASS; bit-exact SHA"
-        },
-        {
-          "step": "C26 #30",
-          "commit": "2d3e7210b",
-          "surface": "gpu",
-          "title": "#25952 moe-weighted-reduction (min_tokens=16) + pure-DPP quantize_q8_1_vec4",
-          "impact": "Cumulative C26 A3B pp2048 +3.02% (2,570 t/s) \u00b7 tg64 +1.14% (99.8 t/s)",
-          "gate": "6/6 MOE_WEIGHTED_REDUCTION + 846/846 MMID PASS; 13\u201316 VGPR / 0 spills"
-        },
-        {
-          "step": "C26 #31",
-          "commit": "65d328e83",
-          "surface": "cpu",
-          "title": "Default-ON GGML_IQK_Q8_0_ZMM=1 AVX-512 Q8_0 scales",
-          "impact": "A3B 96T pp +24.03% (828 t/s), tg +5.60% (76.8 t/s); 48T pp +11.61%; Q38FN pp +18.93%",
-          "gate": "532/532 MUL_MAT + 80/80 MMID PASS; 4,000\u00d7 lower NMSE; KLD 0.13\u03c3 null"
-        },
-        {
-          "step": "C26 #32",
-          "commit": "3c984e428",
-          "surface": "gpu",
-          "title": "HIP FlashAttention hygiene (#33227 CU_CHECK + #32813 GQA sink/bounds)",
-          "impact": "Avoids +25 VGPR spill on GQA sinks; unblocks #37 multi-seq FA",
-          "gate": "3,446/3,446 FLASH_ATTN_EXT TBO PASS; 0 violations / 6,420 kernels"
-        },
-        {
-          "step": "C26 #33\u2013#33b",
-          "commit": "1274cf9f3",
-          "surface": "cpu",
-          "title": "Q38FN 4-stream HC mean tap + DFlash2 + native AK-DTREE-2 batch tree",
-          "impact": "48T 42.3 t/s d1k / 23.7 d26k; 96T 40.4 t/s (+53.1% vs MTP on hard code)",
-          "gate": "930/930 test-dtree-device-accept PASS; 100% bit-exact greedy SHAs"
-        },
-        {
-          "step": "C26 #34",
-          "commit": "17ddd0d54",
-          "surface": "cpu",
-          "title": "GGML_CPU_FA_SPLIT_KV_MAX_N 8\u219232 + active non-inf window balance + zero-alloc ssm_conv_tree",
-          "impact": "A3B np=4 +3.6% slot_tg (iqk_fa=on); Q38FN d28.8k +3.96% pp",
-          "gate": "5,683/5,683 CPU FA TBO + 66/66 SSM_CONV + test-fa-rowexact PASS"
-        },
-        {
-          "step": "C26 #35a\u2013c",
-          "commit": "e7d6f8f9c",
-          "surface": "cpu",
-          "title": "DeepSeek-V4.1-Flash 3-lever CPU (GGML_IQK_MXFP4 + AVX-512 dsv4_hc + sparse rows)",
-          "impact": "Load 160.6\u219211.4 s (14\u00d7) \u00b7 RSS -244.1 GiB \u00b7 d8k tg +36.5% \u00b7 d1k pp +119%",
-          "gate": "118/118 mxfp4 + 7/7 HC TBO PASS; Engram 0.009% decode exonerated"
+          "title": "Default-ON GGML_HIP_Q8_SKINNY_DET=1 last-CTA ticket barrier + subnormal guard",
+          "impact": "10/10 bit-exact (0 SHA drift) \u00b7 d4k -0.40% \u00b7 d16k +0.54% faster",
+          "gate": "513/513 ROCm0 q8_0 MUL_MAT PASS; scoped -ffp-contract=on; 0 spills"
         },
         {
           "step": "C26 #37",
@@ -2361,107 +2281,107 @@
           "gate": "3,446/3,446 ROCm0 FA TBO PASS; 0 resource violations"
         },
         {
-          "step": "C26 #37a",
-          "commit": "3e74a8ef1",
+          "step": "C26 #35a\u2013c",
+          "commit": "e7d6f8f9c",
+          "surface": "cpu",
+          "title": "DeepSeek-V4.1-Flash 3-lever CPU (GGML_IQK_MXFP4 + AVX-512 dsv4_hc + sparse rows)",
+          "impact": "Load 160.6\u219211.4 s (14\u00d7) \u00b7 RSS -244.1 GiB \u00b7 d8k tg +36.5% \u00b7 d1k pp +119%",
+          "gate": "118/118 mxfp4 + 7/7 HC TBO PASS; Engram 0.009% decode exonerated"
+        },
+        {
+          "step": "C26 #34",
+          "commit": "17ddd0d54",
+          "surface": "cpu",
+          "title": "GGML_CPU_FA_SPLIT_KV_MAX_N 8\u219232 + active non-inf window balance + zero-alloc ssm_conv_tree",
+          "impact": "A3B np=4 +3.6% slot_tg (iqk_fa=on); Q38FN d28.8k +3.96% pp",
+          "gate": "5,683/5,683 CPU FA TBO + 66/66 SSM_CONV + test-fa-rowexact PASS"
+        },
+        {
+          "step": "C26 #33\u2013#33b",
+          "commit": "1274cf9f3",
+          "surface": "cpu",
+          "title": "Q38FN 4-stream HC mean tap + DFlash2 + native AK-DTREE-2 batch tree",
+          "impact": "48T 42.3 t/s d1k / 23.7 d26k; 96T 40.4 t/s (+53.1% vs MTP on hard code)",
+          "gate": "930/930 test-dtree-device-accept PASS; 100% bit-exact greedy SHAs"
+        },
+        {
+          "step": "C26 #32",
+          "commit": "3c984e428",
           "surface": "gpu",
-          "title": "Default-ON GGML_HIP_Q8_SKINNY_DET=1 last-CTA ticket barrier + subnormal guard",
-          "impact": "10/10 bit-exact (0 SHA drift) \u00b7 d4k -0.40% \u00b7 d16k +0.54% faster",
-          "gate": "513/513 ROCm0 q8_0 MUL_MAT PASS; scoped -ffp-contract=on; 0 spills"
+          "title": "HIP FlashAttention hygiene (#33227 CU_CHECK + #32813 GQA sink/bounds)",
+          "impact": "Avoids +25 VGPR spill on GQA sinks; unblocks #37 multi-seq FA",
+          "gate": "3,446/3,446 FLASH_ATTN_EXT TBO PASS; 0 violations / 6,420 kernels"
+        },
+        {
+          "step": "C26 #31",
+          "commit": "65d328e83",
+          "surface": "cpu",
+          "title": "Default-ON GGML_IQK_Q8_0_ZMM=1 AVX-512 Q8_0 scales",
+          "impact": "A3B 96T pp +24.03% (828 t/s), tg +5.60% (76.8 t/s); 48T pp +11.61%; Q38FN pp +18.93%",
+          "gate": "532/532 MUL_MAT + 80/80 MMID PASS; 4,000\u00d7 lower NMSE; KLD 0.13\u03c3 null"
+        },
+        {
+          "step": "C26 #30",
+          "commit": "2d3e7210b",
+          "surface": "gpu",
+          "title": "#25952 moe-weighted-reduction (min_tokens=16) + pure-DPP quantize_q8_1_vec4",
+          "impact": "Cumulative C26 A3B pp2048 +3.02% (2,570 t/s) \u00b7 tg64 +1.14% (99.8 t/s)",
+          "gate": "6/6 MOE_WEIGHTED_REDUCTION + 846/846 MMID PASS; 13\u201316 VGPR / 0 spills"
+        },
+        {
+          "step": "C26 #27b",
+          "commit": "0a3fc22b3",
+          "surface": "gpu",
+          "title": "GGML_CUDA_MMQ_SCRATCH_REUSE=1 (Q8_1 + ids_dst + expert_bounds)",
+          "impact": "A3B pp512 +1.38% \u00b7 pp2048 +1.47% (-11.78 ms)",
+          "gate": "846/846 ROCm0 MUL_MAT_ID TBO PASS; bit-exact SHA"
+        },
+        {
+          "step": "C26 #29",
+          "commit": "6ecaf369f",
+          "surface": "gpu",
+          "title": "q8pc_mul_mat_m32 (M=17..32) + gallocr G2 aliasing fix",
+          "impact": "pp17 +183.2% \u00b7 pp24 +164.2% \u00b7 pp32 +155.5% \u00b7 27B np=4 +58.28% agg",
+          "gate": "152 VGPR / 0 spills / 3 WG/CU; overlap guard verified"
+        },
+        {
+          "step": "C26 #28",
+          "commit": "2f894dce8",
+          "surface": "gpu",
+          "title": "Vectorized q8mf_pre_i8 (float4 z-zero + DPP amax); TF3 gated opt-in OFF",
+          "impact": "27B pp8 +1.53% \u00b7 tg16 +2.29% (stddev 1.22 \u2192 0.11)",
+          "gate": "64/64 test-tf3-norm-q8mf PASS; A3B KLD 0.11\u03c3 null"
+        },
+        {
+          "step": "C26 #27a",
+          "commit": "9f590cd45",
+          "surface": "gpu",
+          "title": "Backport #27301 add_alloc_dep + #31898 add_scratch in graph_optimize",
+          "impact": "Enables MMQ scratch reuse (#27b) & G2 aliasing fix (#29)",
+          "gate": "test-alloc scratch & alloc_dep PASS across 5 backends"
+        },
+        {
+          "step": "C26 #26",
+          "commit": "d05486e9f",
+          "surface": "gpu",
+          "title": "Subnormal !(d > 0.0f) guard in quantize_q8_1 / quantize_q8_1_1d",
+          "impact": "Correctness hardening (C24-HIP-BUGFIX-HYGIENE-1 closed)",
+          "gate": "30/30 ROCm0 zero/subnormal TBO PASS; EXIT=0"
         }
       ]
     },
     {
       "id": "era-c25",
-      "title": "Wave C25 Overnight \u00b7 MI210 GPU Wave + EPYC WIN_10 CPU Wave (2026-11-30 \u00b7 #1\u2013#25)",
-      "subtitle": "25 atomic commits (473d55fa7 \u2192 e2248eb21) persisted to permanent C25 stores",
+      "title": "Wave C25 Overnight \u00b7 EPYC WIN_10 CPU Wave + MI210 GPU Wave (2026-11-30 \u00b7 #25 \u2192 #1)",
+      "subtitle": "25 atomic commits (e2248eb21 \u2190 473d55fa7) persisted to permanent C25 stores",
       "items": [
         {
-          "step": "C25 #1",
-          "commit": "473d55fa7",
-          "surface": "gpu",
-          "title": "PR #32215 HIP DPP warp_reduce_sum + gfx90a s_nop 2 VOP3P\u2192DPP hazard fix",
-          "impact": "+2.11% A3B MTP \u00b7 +2.23% 27B d16k \u00b7 +1.80% 27B tg64@d32k",
-          "gate": "2,977/2,977 TBO PASS across 7 ops; bit-exact SHA"
-        },
-        {
-          "step": "C25 #2",
-          "commit": "742a43516",
-          "surface": "gpu",
-          "title": "RF7 wave-independent verify FA (PREC=0 default + Clang 18 mraw.y fix)",
-          "impact": "1.45\u20132.37\u00d7 op FA (897 GB/s @128k) \u00b7 +4.15% 27B d32k",
-          "gate": "110/110 TBO PASS; 202 VGPR / 0 spills"
-        },
-        {
-          "step": "C25 #3",
-          "commit": "e75eea124",
-          "surface": "gpu",
-          "title": "AK-RF-27B-TAIL-FUSE-2 (G2 V5I+I8PC, G3, G5 qwen35 expand, G6)",
-          "impact": "+3.55% 27B d4k \u00b7 +3.74% 27B d16k \u00b7 +1.03% A3B pp",
-          "gate": "103/103 TBO PASS; live server stderr witnesses"
-        },
-        {
-          "step": "C25 #4\u2013#5",
-          "commit": "e42b399a4",
-          "surface": "gpu",
-          "title": "HIP quantize hygiene (#32566/#33142) + fail-closed --kl-divergence --chunks",
-          "impact": "Enables 14 s 16-chunk 27B KLD gates & subnormal safety",
-          "gate": "836/836 TBO + 6/6 CLI exit-1 fail-closed tests PASS"
-        },
-        {
-          "step": "C25 #6",
-          "commit": "c79afcb77",
-          "surface": "gpu",
-          "title": "#31750 MTP KV-only catch-up (build_attn_kv_store + qwen4exp)",
-          "impact": "A3B-MTP r1 +1.67% decode / +1.00% pp; Q38FN CPU d26k +7.14% decode",
-          "gate": "Live il=40 witness; 100% bit-identical greedy SHAs"
-        },
-        {
-          "step": "C25 #7",
-          "commit": "4704bdeac",
-          "surface": "gpu",
-          "title": "C25-RF7-V2-SHARED-KV multi-tile verify FA (gv7_mt_kernel<2,3>)",
-          "impact": "915 GB/s @131k nb=1 \u00b7 50.31 TFLOPS (1.41\u00d7 vs C24) @131k nb=8",
-          "gate": "69/69 gqav=1 TBO PASS; gv7<0> VGPRs cut 202\u2192149 (0 scratch)"
-        },
-        {
-          "step": "C25 #8",
-          "commit": "4eb5c6594",
-          "surface": "gpu",
-          "title": "Multi-row quantize_q8_1 DPP + GGML_HIP_Q8_1_REUSE_MOE",
-          "impact": "A3B-MTP +1.34% decode (peak 188.8 t/s) \u00b7 +0.90% pp",
-          "gate": "403/403 MUL_MAT + 69/69 FA TBO PASS; 0 resource violations"
-        },
-        {
-          "step": "C25 #9",
-          "commit": "8e9963404",
-          "surface": "gpu",
-          "title": "AK-BW-27B-ATTN-KV-CONCAT + ggml_cuda_q8ip I8PC/V5I coalescing",
-          "impact": "27B DFlash2 d16k +10.81% (113.5 \u2192 125.8 t/s)",
-          "gate": "test-qkv-concat 4/4 + akqkvc 14/14 PASS; 16-chunk KLD EAR 99.6%"
-        },
-        {
-          "step": "C25 #10\u2013#11",
-          "commit": "2de5c9764",
-          "surface": "gpu",
-          "title": "AK_CONCAT_FLAT + AK_DF2_CONV + PR #30489 GLU-into-quantize_mmq_q8_1",
-          "impact": "Stacked GPU wave: 27B d4k +7.6% / d16k +16.2%; A3B +6.6% vs C24",
-          "gate": "208/208 CONCAT + 12/12 DF2_CONV + 150/150 GLU/MMID PASS"
-        },
-        {
-          "step": "C25 #12\u2013#15",
-          "commit": "2ea626335",
+          "step": "C25 #21,#22,#24,#25",
+          "commit": "e2248eb21",
           "surface": "cpu",
-          "title": "STATIC_CHUNKS + MTP_DRAFT_FA_SPLIT_KV + QSA_IDXK_CACHE + RMS_NORM flatten + TOPK_EXACT",
-          "impact": "3.67M cached indexer rows; +11.0% Q38FN 48T d26k (sparse-off diag)",
-          "gate": "329/329 GDN + 21/21 RMS_NORM + 360/360 TOPK_EXACT PASS; 100% KLD match"
-        },
-        {
-          "step": "C25 #16/#16b",
-          "commit": "fccdd1f10",
-          "surface": "cpu",
-          "title": "GGML_CPU_FA_SPARSE_TOPK=1 v2 constant O(n_top_k) AVX-512 FlashAttention",
-          "impact": "Q38FN 48T d26k +28.79% decode (32.8\u219242.2 t/s) \u00b7 +27.72% prefill",
-          "gate": "12/12 test-fa-sparse-topk PASS; KLD improved (-0.0042 vs ALL_OFF)"
+          "title": "Zen 5 IQK store-forwarding + 1.71\u00d7 BPE tokenize + ZMM spill fix + unified CPU/GPU HEAD",
+          "impact": "WIN_10 Finale: 96T 50.0 t/s (peak 50.13), 48T 47.2 d1k / 41.5 d26k (+29.4%)",
+          "gate": "1,462/1,462 CPU MM/MMID + 4/4 tokenizer PASS; 2-chunk KLD 0.52\u03c3 null"
         },
         {
           "step": "C25 #17,#19,#20,#23",
@@ -2472,59 +2392,107 @@
           "gate": "30/30 wsum + 60/60 sibling-fuse + bitdiff=0 HC fuse; KLD 0.618\u21920.040 fixed"
         },
         {
-          "step": "C25 #21,#22,#24,#25",
-          "commit": "e2248eb21",
+          "step": "C25 #16/#16b",
+          "commit": "fccdd1f10",
           "surface": "cpu",
-          "title": "Zen 5 IQK store-forwarding + 1.71\u00d7 BPE tokenize + ZMM spill fix + unified CPU/GPU HEAD",
-          "impact": "WIN_10 Finale: 96T 50.0 t/s (peak 50.13), 48T 47.2 d1k / 41.5 d26k (+29.4%)",
-          "gate": "1,462/1,462 CPU MM/MMID + 4/4 tokenizer PASS; 2-chunk KLD 0.52\u03c3 null"
+          "title": "GGML_CPU_FA_SPARSE_TOPK=1 v2 constant O(n_top_k) AVX-512 FlashAttention",
+          "impact": "Q38FN 48T d26k +28.79% decode (32.8\u219242.2 t/s) \u00b7 +27.72% prefill",
+          "gate": "12/12 test-fa-sparse-topk PASS; KLD improved (-0.0042 vs ALL_OFF)"
+        },
+        {
+          "step": "C25 #12\u2013#15",
+          "commit": "2ea626335",
+          "surface": "cpu",
+          "title": "STATIC_CHUNKS + MTP_DRAFT_FA_SPLIT_KV + QSA_IDXK_CACHE + RMS_NORM flatten + TOPK_EXACT",
+          "impact": "3.67M cached indexer rows; +11.0% Q38FN 48T d26k (sparse-off diag)",
+          "gate": "329/329 GDN + 21/21 RMS_NORM + 360/360 TOPK_EXACT PASS; 100% KLD match"
+        },
+        {
+          "step": "C25 #10\u2013#11",
+          "commit": "2de5c9764",
+          "surface": "gpu",
+          "title": "AK_CONCAT_FLAT + AK_DF2_CONV + PR #30489 GLU-into-quantize_mmq_q8_1",
+          "impact": "Stacked GPU wave: 27B d4k +7.6% / d16k +16.2%; A3B +6.6% vs C24",
+          "gate": "208/208 CONCAT + 12/12 DF2_CONV + 150/150 GLU/MMID PASS"
+        },
+        {
+          "step": "C25 #9",
+          "commit": "8e9963404",
+          "surface": "gpu",
+          "title": "AK-BW-27B-ATTN-KV-CONCAT + ggml_cuda_q8ip I8PC/V5I coalescing",
+          "impact": "27B DFlash2 d16k +10.81% (113.5 \u2192 125.8 t/s)",
+          "gate": "test-qkv-concat 4/4 + akqkvc 14/14 PASS; 16-chunk KLD EAR 99.6%"
+        },
+        {
+          "step": "C25 #8",
+          "commit": "4eb5c6594",
+          "surface": "gpu",
+          "title": "Multi-row quantize_q8_1 DPP + GGML_HIP_Q8_1_REUSE_MOE",
+          "impact": "A3B-MTP +1.34% decode (peak 188.8 t/s) \u00b7 +0.90% pp",
+          "gate": "403/403 MUL_MAT + 69/69 FA TBO PASS; 0 resource violations"
+        },
+        {
+          "step": "C25 #7",
+          "commit": "4704bdeac",
+          "surface": "gpu",
+          "title": "C25-RF7-V2-SHARED-KV multi-tile verify FA (gv7_mt_kernel<2,3>)",
+          "impact": "915 GB/s @131k nb=1 \u00b7 50.31 TFLOPS (1.41\u00d7 vs C24) @131k nb=8",
+          "gate": "69/69 gqav=1 TBO PASS; gv7<0> VGPRs cut 202\u2192149 (0 scratch)"
+        },
+        {
+          "step": "C25 #6",
+          "commit": "c79afcb77",
+          "surface": "gpu",
+          "title": "#31750 MTP KV-only catch-up (build_attn_kv_store + qwen4exp)",
+          "impact": "A3B-MTP r1 +1.67% decode / +1.00% pp; Q38FN CPU d26k +7.14% decode",
+          "gate": "Live il=40 witness; 100% bit-identical greedy SHAs"
+        },
+        {
+          "step": "C25 #4\u2013#5",
+          "commit": "e42b399a4",
+          "surface": "gpu",
+          "title": "HIP quantize hygiene (#32566/#33142) + fail-closed --kl-divergence --chunks",
+          "impact": "Enables 14 s 16-chunk 27B KLD gates & subnormal safety",
+          "gate": "836/836 TBO + 6/6 CLI exit-1 fail-closed tests PASS"
+        },
+        {
+          "step": "C25 #3",
+          "commit": "e75eea124",
+          "surface": "gpu",
+          "title": "AK-RF-27B-TAIL-FUSE-2 (G2 V5I+I8PC, G3, G5 qwen35 expand, G6)",
+          "impact": "+3.55% 27B d4k \u00b7 +3.74% 27B d16k \u00b7 +1.03% A3B pp",
+          "gate": "103/103 TBO PASS; live server stderr witnesses"
+        },
+        {
+          "step": "C25 #2",
+          "commit": "742a43516",
+          "surface": "gpu",
+          "title": "RF7 wave-independent verify FA (PREC=0 default + Clang 18 mraw.y fix)",
+          "impact": "1.45\u20132.37\u00d7 op FA (897 GB/s @128k) \u00b7 +4.15% 27B d32k",
+          "gate": "110/110 TBO PASS; 202 VGPR / 0 spills"
+        },
+        {
+          "step": "C25 #1",
+          "commit": "473d55fa7",
+          "surface": "gpu",
+          "title": "PR #32215 HIP DPP warp_reduce_sum + gfx90a s_nop 2 VOP3P\u2192DPP hazard fix",
+          "impact": "+2.11% A3B MTP \u00b7 +2.23% 27B d16k \u00b7 +1.80% 27B tg64@d32k",
+          "gate": "2,977/2,977 TBO PASS across 7 ops; bit-exact SHA"
         }
       ]
     },
     {
       "id": "era-c1-c24",
-      "title": "Post-v10 Champion Lineage \u00b7 C1 \u2192 C24 & E22 DDR5-5600 Reset (2026-10 \u2013 2026-11-29)",
-      "subtitle": "From frozen v10 (ffc1bac82) through C9/C10/C13/C20/C22/C23 to C24 Tier-1 (a9c9562ed)",
+      "title": "Post-v10 Champion Lineage \u00b7 C24 \u2190 C1 & E22 DDR5-5600 Reset (2026-11-29 \u2190 2026-10)",
+      "subtitle": "C24 Tier-1 (a9c9562ed) back through C23/C20/C13/C10 to C1\u2013C9",
       "items": [
         {
-          "step": "C1\u2013C9",
-          "commit": "d210f85c2",
+          "step": "C24 Tier-1",
+          "commit": "a9c9562ed",
           "surface": "gpu",
-          "title": "Fused Gated-Delta-Net (GDN), device tree-accept, and DFlash2 GPU verify foundations",
-          "impact": "Established post-v10 GPU speculative & hybrid MoE baseline",
-          "gate": "FOLD_PASS, CPU_PASS, np=4 parity PASS"
-        },
-        {
-          "step": "C10",
-          "commit": "7f1bd044b",
-          "surface": "gpu",
-          "title": "Ratified reference champion: gemmdown MT160\u00d7256\u00d764 + IQ3_S ZMM dot gather + no-logits guard",
-          "impact": "Promoted to reference champion anchor (gpu|cpu-20261109-7f1bd044b-c10fold)",
-          "gate": "Operator ratified 2026-11-10; fork ref verified"
-        },
-        {
-          "step": "C11\u2013C13",
-          "commit": "bda43aa17",
-          "surface": "cpu",
-          "title": "GGML_CPY_BALANCE default ON (1.233\u00d7 geomean) + b12421 upstream bundle + LB4.9 attention sinks",
-          "impact": "CPU r2 1.015\u00d7, GPU r5 1.030\u00d7, CPY 1.233\u00d7 geomean",
-          "gate": "80/80 LB4.9 sinks NMSE <= 1.75e-9; mutant red on all 4 routes"
-        },
-        {
-          "step": "C18\u2013C20",
-          "commit": "af7ad26dd",
-          "surface": "gpu",
-          "title": "GGML_HIP_MMVF_CHUNK=8 + GGML_CUDA_AK_H15=1 (A3B) + ASan dtree stress bounds fix",
-          "impact": "Served A3B np=4 MTP +11.4% (1.1137\u00d7 vs C18)",
-          "gate": "12-block paired t-CI95 PASS; ASan 930/930 zero overflow"
-        },
-        {
-          "step": "C21\u2013C23",
-          "commit": "5b1b1b733",
-          "surface": "cpu",
-          "title": "IQ3_XXS QDEC 0-mismatch fix (eab0af8f3) + C22 consolidation + v11-rc base C23 (incl. V6R-4c)",
-          "impact": "Post-reboot C23 vs v10: 27B GPU +65% np1 / +159% 75k; A3B GPU +50%; A3B CPU 4\u00d724T 151.6 t/s",
-          "gate": "QDEC 0 mismatches across 9 quant types; 0/36 27B step-C hard forks"
+          "title": "LLAMA_KV_PREV_FAST + I8PC_F16_DIRECT (+8.0% 27B pp) + TOPK_MOE_STAGE (+2.5% A3B) + GV_LDS_ALIAS (+4.5% d32k)",
+          "impact": "Eliminated I8PC prefill tax & raised A3B MTP to 159.4\u2013175.5 t/s anchor",
+          "gate": "5/5 I8PC bit-identical + 320/320 TOPK_MOE + 15/15 FA kv=32k PASS"
         },
         {
           "step": "E22 Hardware",
@@ -2535,43 +2503,59 @@
           "gate": "Fail-closed floors >=105 GB/s (24T) & >=420 GB/s (96T) + pagecache guard"
         },
         {
-          "step": "C24 Tier-1",
-          "commit": "a9c9562ed",
+          "step": "C21\u2013C23",
+          "commit": "5b1b1b733",
+          "surface": "cpu",
+          "title": "IQ3_XXS QDEC 0-mismatch fix (eab0af8f3) + C22 consolidation + v11-rc base C23 (incl. V6R-4c)",
+          "impact": "Post-reboot C23 vs v10: 27B GPU +65% np1 / +159% 75k; A3B GPU +50%; A3B CPU 4\u00d724T 151.6 t/s",
+          "gate": "QDEC 0 mismatches across 9 quant types; 0/36 27B step-C hard forks"
+        },
+        {
+          "step": "C18\u2013C20",
+          "commit": "af7ad26dd",
           "surface": "gpu",
-          "title": "LLAMA_KV_PREV_FAST + I8PC_F16_DIRECT (+8.0% 27B pp) + TOPK_MOE_STAGE (+2.5% A3B) + GV_LDS_ALIAS (+4.5% d32k)",
-          "impact": "Eliminated I8PC prefill tax & raised A3B MTP to 159.4\u2013175.5 t/s anchor",
-          "gate": "5/5 I8PC bit-identical + 320/320 TOPK_MOE + 15/15 FA kv=32k PASS"
+          "title": "GGML_HIP_MMVF_CHUNK=8 + GGML_CUDA_AK_H15=1 (A3B) + ASan dtree stress bounds fix",
+          "impact": "Served A3B np=4 MTP +11.4% (1.1137\u00d7 vs C18)",
+          "gate": "12-block paired t-CI95 PASS; ASan 930/930 zero overflow"
+        },
+        {
+          "step": "C11\u2013C13",
+          "commit": "bda43aa17",
+          "surface": "cpu",
+          "title": "GGML_CPY_BALANCE default ON (1.233\u00d7 geomean) + b12421 upstream bundle + LB4.9 attention sinks",
+          "impact": "CPU r2 1.015\u00d7, GPU r5 1.030\u00d7, CPY 1.233\u00d7 geomean",
+          "gate": "80/80 LB4.9 sinks NMSE <= 1.75e-9; mutant red on all 4 routes"
+        },
+        {
+          "step": "C10",
+          "commit": "7f1bd044b",
+          "surface": "gpu",
+          "title": "Ratified reference champion: gemmdown MT160\u00d7256\u00d764 + IQ3_S ZMM dot gather + no-logits guard",
+          "impact": "Promoted to reference champion anchor (gpu|cpu-20261109-7f1bd044b-c10fold)",
+          "gate": "Operator ratified 2026-11-10; fork ref verified"
+        },
+        {
+          "step": "C1\u2013C9",
+          "commit": "d210f85c2",
+          "surface": "gpu",
+          "title": "Fused Gated-Delta-Net (GDN), device tree-accept, and DFlash2 GPU verify foundations",
+          "impact": "Established post-v10 GPU speculative & hybrid MoE baseline (tg128@128k 1.106\u00d7)",
+          "gate": "FOLD_PASS, CPU_PASS, np=4 parity PASS"
         }
       ]
     },
     {
       "id": "era-v10",
       "title": "Frozen Production v10 & INF-70 Foundation (2026-09 \u00b7 ffc1bac82)",
-      "subtitle": "Shipping production kernel (binary 10303) & retained CPU/GPU mechanisms",
+      "subtitle": "Shipping production kernel (binary 10303) & retained INF-70 CPU/GPU mechanisms",
       "items": [
         {
-          "step": "INF-70 d1+b3k",
-          "commit": "5eb7d5f05",
-          "surface": "cpu",
-          "title": "Removed internal batch-1 barrier + contiguous expert slab streaming in mul_mat_id",
-          "impact": "Unlocked low-latency MoE batch-1 & MTP verify scaling on Zen 5",
-          "gate": "Retained in INF-70 champion fold"
-        },
-        {
-          "step": "INF-70 e2+e2b",
-          "commit": "540b1e697",
-          "surface": "cpu",
-          "title": "Ported qwen4exp MTP draft head + 4-commit NextN/MTP recurrent-state rollback stack",
-          "impact": "Enabled lossless multi-token prediction on hybrid GDN/attention MoEs",
-          "gate": "Zero truncated answers on 200 MMLU-Pro & 195 GPQA"
-        },
-        {
-          "step": "INF-70 p0+be2",
-          "commit": "c51e4dabf",
-          "surface": "cpu",
-          "title": "Direct IQK IQ4_XS kernel route + GGML_FA_SPLIT_KV dispatch",
-          "impact": "Fixed IQ4_XS repack defect & balanced long-context KV attention across cores",
-          "gate": "Retained in production-consolidated-v10"
+          "step": "v10 Freeze",
+          "commit": "ffc1bac82",
+          "surface": "gpu",
+          "title": "production-consolidated-v10 (llama.cpp) + production-speech-v1 (whisper.cpp & qwentts.cpp)",
+          "impact": "Frozen shipping baseline: 27B 80.9\u2013184.5 t/s qual, 35B 104.8\u2013229.6 t/s, STT 124 ms, TTS 5.9\u00d7 RT",
+          "gate": "SHA-pinned in production/{cpu,gpu} kernel stores"
         },
         {
           "step": "INF-70 d6\u2013sync15",
@@ -2582,12 +2566,91 @@
           "gate": "5-launch promotion qualification PASS"
         },
         {
-          "step": "v10 Freeze",
-          "commit": "ffc1bac82",
+          "step": "INF-70 p0+be2",
+          "commit": "c51e4dabf",
+          "surface": "cpu",
+          "title": "Direct IQK IQ4_XS kernel route + GGML_FA_SPLIT_KV dispatch",
+          "impact": "Fixed IQ4_XS repack defect & balanced long-context KV attention across cores",
+          "gate": "Retained in production-consolidated-v10"
+        },
+        {
+          "step": "INF-70 e2+e2b",
+          "commit": "540b1e697",
+          "surface": "cpu",
+          "title": "Ported qwen4exp MTP draft head + 4-commit NextN/MTP recurrent-state rollback stack",
+          "impact": "Enabled lossless multi-token prediction on hybrid GDN/attention MoEs",
+          "gate": "Zero truncated answers on 200 MMLU-Pro & 195 GPQA"
+        },
+        {
+          "step": "INF-70 d1+b3k",
+          "commit": "5eb7d5f05",
+          "surface": "cpu",
+          "title": "Removed internal batch-1 barrier + contiguous expert slab streaming in mul_mat_id",
+          "impact": "Unlocked low-latency MoE batch-1 & MTP verify scaling on Zen 5",
+          "gate": "Retained in INF-70 champion fold"
+        }
+      ]
+    },
+    {
+      "id": "era-pre-v10",
+      "title": "Pre-v10 Kernel Generations \u00b7 v9 \u2190 v1 (2026-08 \u2190 2026-02)",
+      "subtitle": "Seven earlier production kernel generations from initial EPYC bring-up to MI210 ROCm enablement",
+      "items": [
+        {
+          "step": "v9 Freeze",
+          "commit": "0db32c06e",
           "surface": "gpu",
-          "title": "production-consolidated-v10 (llama.cpp) + production-speech-v1 (whisper.cpp & qwentts.cpp)",
-          "impact": "Frozen shipping baseline: 27B 80.9\u2013184.5 t/s qual, 35B 104.8\u2013229.6 t/s, STT 124 ms, TTS 5.9\u00d7 RT",
-          "gate": "SHA-pinned in production/{cpu,gpu} kernel stores"
+          "title": "Clean upstream rebuild + 22-file DFlash drafter family + 20-file native MTP + DySpec tree-spec + -funsafe-math removal",
+          "impact": "Retired legacy paged-attn/TIDE/HSD debt & certified MI210 DFlash + qwen36/qwen4exp",
+          "gate": "CH-7 upstream math parity (b861c32fa) & P-GPU-1 foundation"
+        },
+        {
+          "step": "v8 Freeze",
+          "commit": "67a433bf4",
+          "surface": "cpu",
+          "title": "production-consolidated-v8 (binary 10107): widened GGML_IQK AVX-512 to 5 IQ-quant types + draft-tree speculation",
+          "impact": "Unlocked IQ2_XXS/IQ2_XS/IQ2_S/IQ3_XXS/IQ3_S AVX-512 GEMM & Laguna GPU/CPU serving",
+          "gate": "24/24 endpoints + paired 200 MMLU-Pro & 195 GPQA 0-error ties"
+        },
+        {
+          "step": "v7 Freeze",
+          "commit": "6ad45fa3f",
+          "surface": "gpu",
+          "title": "production-consolidated-v7 (binary 10098): NEXTN/MTP + GGML_IQK=1 + relocatable $ORIGIN 4-backend kernel store",
+          "impact": "Gemma-4 26B 126.2 t/s CPU \u00b7 35B-A3B 119.7\u2013122.8 t/s MI210 Gate-R bench",
+          "gate": "First decoupled {cpu,gpu,stt,tts} production store cutover (2026-07-20)"
+        },
+        {
+          "step": "v6 Unification",
+          "commit": "a30214db1",
+          "surface": "gpu",
+          "title": "Rebase onto llama_model_base (#22673/#23398 MTP + EAGLE3), grafted ik_llama AVX-512 iqk_mul_mat, & gfx90a HIP FP8 fix",
+          "impact": "Deprecated separate ik_llama.cpp into ONE kernel & brought Instinct MI210 online",
+          "gate": "Fork PR #1 merged (2026-07-03); 7-commit iqk-port FF-merged"
+        },
+        {
+          "step": "v5 Freeze",
+          "commit": "23bcd6aaf",
+          "surface": "cpu",
+          "title": "production-consolidated-v5: 59-commit consolidation (-940 LOC dead code), native MXFP4 8\u00d78 AVX-512 & qwen35moe GDN",
+          "impact": "Coder-30B 47.5 t/s CPU decode & zero-change MXFP4 / GatedDeltaNet hybrid loading",
+          "gate": "Bit-exact Coder-30B PPL (11.1146 \u00b1 0.624) & 4/4 prod non-regression"
+        },
+        {
+          "step": "v3 \u2192 v4",
+          "commit": "9e048fbc1",
+          "surface": "cpu",
+          "title": "Rebased 23\u201333 EPYC patches across 538+ upstream commits + C++ Attention-Matching KV compaction (L1\u2013L4b) + SSM/MoE fix",
+          "impact": "Self-contained C++ KV compaction & restored hybrid SSM+MoE frontdoor/architect",
+          "gate": "All production hybrid & dense models verified (2026-04)"
+        },
+        {
+          "step": "v1 \u2192 v2",
+          "commit": "b51c905ec",
+          "surface": "cpu",
+          "title": "Initial EPYC 9655 Turin fork (16 core commits): --lookup n-gram spec, double-buffered SSM checkpoints, tree-spec & --kv-hadamard",
+          "impact": "First speculative decoding, SSM state rollback & Hadamard KV smoothing on EPYC",
+          "gate": "Clean build & server speculation suite (2026-02 \u2013 2026-03)"
         }
       ]
     }

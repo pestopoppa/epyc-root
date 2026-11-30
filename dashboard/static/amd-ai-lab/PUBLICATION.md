@@ -4,7 +4,7 @@ This directory is the explicit publication snapshot served by the EPYC dashboard
 hub at `/amd-ai-lab/`.
 
 - Source repository: `epyc-web`
-- Source commit: `306fa6f` (`AMD AI Lab: add d64k & d128k context columns and collection coverage across all matrices`)
+- Source commit: `434ea1d` (`AMD AI Lab: single progressive kernel history panel from C26 back to v1`)
 - Scoreboard export source: `data/serving_scoreboard.json` (`as_of: 2026-11-30`)
 - Snapshot purpose: outward-facing project status & hardware achievement page
   showcasing verified serving speeds for both frozen production `v10` (`ffc1bac82`)

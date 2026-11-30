@@ -72,13 +72,9 @@
   .depth-tbl th,.depth-tbl td{padding:4px 7px;border-bottom:1px solid var(--border)}
   .foot-note{margin-top:14px;padding:12px 14px;background:var(--panel);border:1px solid var(--border);border-radius:8px;font-size:12px;color:var(--muted)}
   .foot-note strong{color:var(--text)}
-  .era-list{display:grid;gap:10px;margin-top:18px}
-  details.era-acc{background:var(--panel);border:1px solid var(--border);border-radius:8px;overflow:hidden}
-  details.era-acc summary{cursor:pointer;padding:11px 14px;font-weight:650;display:flex;justify-content:space-between;align-items:center;gap:12px;list-style:none}
-  details.era-acc summary::-webkit-details-marker{display:none}
-  details.era-acc summary:hover{background:var(--panel2)}
-  details.era-acc summary small{color:var(--muted);font-weight:400;font-size:12px}
-  .era-body{border-top:1px solid var(--border)}
+  .era-sep td{background:var(--panel2);color:var(--accent);font-size:11.5px;font-weight:650;text-transform:uppercase;letter-spacing:.04em}
+  .era-sep td small{color:var(--muted);font-weight:400;text-transform:none;letter-spacing:0;margin-left:8px}
+  .prog-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:11px 14px;background:var(--panel2);border:1px solid var(--border);border-top:0;border-radius:0 0 8px 8px}
   dialog#model-modal{background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:12px;padding:0;width:min(1260px,calc(100% - 24px));max-height:88vh;overflow:auto;box-shadow:0 24px 80px rgba(0,0,0,.7)}
   dialog#model-modal::backdrop{background:rgba(1,4,9,.75);backdrop-filter:blur(4px)}
   .modal-hdr{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:var(--panel2);border-bottom:1px solid var(--border)}
@@ -148,7 +144,7 @@
     <div class="foot-note" id="sb-footnote" style="display:none"></div>
   </section>
 
-  <!-- TAB 2: KERNEL LEVER ATTRIBUTION + FULL HISTORICAL ACCORDIONS -->
+  <!-- TAB 2: KERNEL LEVER ATTRIBUTION + PROGRESSIVE SINGLE-PANEL HISTORY -->
   <section id="pane-levers" class="pane">
     <div class="toolbar">
       <div class="seg" id="lever-filter" role="group" aria-label="Lever surface filter">
@@ -157,27 +153,24 @@
         <button type="button" data-lsurface="cpu">EPYC CPU</button>
       </div>
       <input id="lv-q" type="search" placeholder="Filter step, commit, lever, gate…">
-      <button type="button" class="btn" id="toggle-all-eras">Expand all historical eras</button>
       <span class="summary" id="lv-summary"></span>
     </div>
-    <div class="tbl-wrap">
-      <table id="lv-table">
+    <div class="tbl-wrap" style="border-radius:8px 8px 0 0">
+      <table id="lv-table" data-no-sort="1">
         <thead>
           <tr>
-            <th>Step</th>
+            <th>Wave / Step</th>
             <th>Surface</th>
-            <th>Commit</th>
-            <th>Headline Kernel Lever</th>
-            <th>Isolated Measured Impact</th>
-            <th>Correctness / Resource Gate</th>
-            <th>Verdict</th>
-            <th>Handoff</th>
+            <th>Commit / Date</th>
+            <th>Kernel Breakthrough</th>
+            <th>Measured Impact</th>
+            <th>Verification Gate</th>
           </tr>
         </thead>
         <tbody id="lv-rows"></tbody>
       </table>
     </div>
-    <div class="era-list" id="era-accordions"></div>
+    <div class="prog-footer" id="lv-footer"></div>
   </section>
 
   <!-- TAB 3: READ-ONLY BENCHMARK ARTIFACT INVENTORY (PRESERVED) -->
@@ -213,7 +206,7 @@
   let sbSurface = "all";
   let lvSurface = "all";
   let allExpanded = false;
-  let erasExpanded = false;
+  let lvHistoryStage = 0;
   let artifactModels = [];
 
   /* Tabs */
@@ -397,46 +390,55 @@
       if (!q) return true;
       return JSON.stringify(l).toLowerCase().includes(q);
     };
-    const levers = scoreboard.levers.filter(filterFn);
-    document.getElementById("lv-rows").innerHTML = levers.map((l) =>
-      `<tr>` +
-        `<td><strong>${esc(l.step)}</strong></td>` +
-        `<td><span class="badge b-${esc(l.surface)}">${esc(l.surface.toUpperCase())}</span></td>` +
-        `<td><code>${esc(l.commit)}</code></td>` +
-        `<td>${esc(l.title)}</td>` +
-        `<td class="cand">${esc(l.impact)}</td>` +
-        `<td class="meta">${esc(l.gate)}</td>` +
-        `<td><span class="badge b-verified">${esc(l.verdict)}</span></td>` +
-        `<td><a href="/?id=${encodeURIComponent(l.handoff || "")}"><code>${esc(l.handoff || "")}</code></a></td>` +
-      `</tr>`
-    ).join("") || `<tr><td colspan="8">No matching levers.</td></tr>`;
-
     const eras = scoreboard.lever_history_eras || [];
-    let totalHist = 0;
-    const accEl = document.getElementById("era-accordions");
-    if (accEl) {
-      accEl.innerHTML = eras.map((era, idx) => {
+    const totalAll = eras.reduce((s, e) => s + ((e.items || []).filter(filterFn).length), 0);
+    const effectiveStage = q ? eras.length : lvHistoryStage;
+
+    const rowFmt = (it) =>
+      `<tr>` +
+        `<td><strong>${esc(it.step)}</strong>${it.handoff ? `<br><a href="/?id=${encodeURIComponent(it.handoff)}"><code>${esc(it.handoff)}</code></a>` : ""}</td>` +
+        `<td><span class="badge b-${esc(it.surface)}">${esc((it.surface || "").toUpperCase())}</span></td>` +
+        `<td><code>${esc(it.commit)}</code></td>` +
+        `<td>${esc(it.title)}</td>` +
+        `<td class="cand">${esc(it.impact)}</td>` +
+        `<td class="meta">${esc(it.gate)}</td>` +
+      `</tr>`;
+
+    let html = "";
+    let shownCount = 0;
+    if (effectiveStage === 0 || !eras.length) {
+      const top = scoreboard.levers.filter(filterFn);
+      shownCount = top.length;
+      html = top.map(rowFmt).join("");
+    } else {
+      eras.slice(0, effectiveStage).forEach((era) => {
         const items = (era.items || []).filter(filterFn);
-        totalHist += items.length;
-        if (!items.length && q) return "";
-        const rowsHtml = items.map((it) =>
-          `<tr>` +
-            `<td><strong>${esc(it.step)}</strong></td>` +
-            `<td><span class="badge b-${esc(it.surface)}">${esc((it.surface || "").toUpperCase())}</span></td>` +
-            `<td><code>${esc(it.commit)}</code></td>` +
-            `<td>${esc(it.title)}</td>` +
-            `<td class="cand">${esc(it.impact)}</td>` +
-            `<td class="meta">${esc(it.gate)}</td>` +
-          `</tr>`
-        ).join("");
-        return `<details class="era-acc"${erasExpanded || idx === 0 ? " open" : ""}>` +
-          `<summary><span>${esc(era.title)}</span><small>${esc(era.subtitle || "")} (${items.length} shown) ▾</small></summary>` +
-          `<div class="era-body"><div class="tbl-wrap" style="border:0;border-radius:0"><table data-no-sort="1"><thead><tr><th>Step</th><th>Surface</th><th>Commit / Date</th><th>Engineering Lever</th><th>Measured Gain</th><th>Verification Gate</th></tr></thead><tbody>${rowsHtml}</tbody></table></div></div>` +
-        `</details>`;
-      }).join("");
+        if (!items.length) return;
+        shownCount += items.length;
+        html += `<tr class="era-sep"><td colspan="6">${esc(era.title)}${era.subtitle ? `<small>${esc(era.subtitle)}</small>` : ""}</td></tr>` +
+          items.map(rowFmt).join("");
+      });
     }
-    document.getElementById("lv-summary").textContent = `${levers.length} headline levers · ${totalHist} historical ledger entries across ${eras.length} eras`;
-    if (window.epycEnhanceTables) window.epycEnhanceTables(document.getElementById("pane-levers"));
+    document.getElementById("lv-rows").innerHTML = html || `<tr><td colspan="6">No matching levers.</td></tr>`;
+
+    const foot = document.getElementById("lv-footer");
+    if (foot && eras.length) {
+      const hasMore = effectiveStage < eras.length;
+      const nextEra = hasMore ? eras[effectiveStage] : null;
+      const nextLabel = effectiveStage === 0
+        ? "Expand Wave C26 & C25 detail → older generations"
+        : (nextEra ? `Show older improvements (+${(nextEra.items || []).length} · ${nextEra.title.split("·")[0].trim()})` : "");
+      foot.innerHTML =
+        `<span class="meta">${hasMore ? "Progressive reverse-chronological history (C26 → C25 → C24..C1 → v10 → v9..v1)" : "Complete kernel improvement timeline displayed back to v1 (2026-02)"}</span>` +
+        `<div style="display:flex;gap:8px;flex-wrap:wrap">` +
+          (hasMore ? `<button type="button" class="btn" id="lv-more-btn" style="border-color:var(--accent);color:var(--accent)">${esc(nextLabel)}</button>` : "") +
+          (hasMore && effectiveStage < eras.length - 1 ? `<button type="button" class="btn" id="lv-all-btn">Show all ${totalAll} (back to v1)</button>` : "") +
+          (effectiveStage > 0 && !q ? `<button type="button" class="btn" id="lv-reset-btn">Reset to top headlines</button>` : "") +
+        `</div>`;
+    }
+    document.getElementById("lv-summary").textContent = effectiveStage === 0
+      ? `Showing ${shownCount} headline levers · ${totalAll} total historical milestones back to v1`
+      : `Showing ${shownCount} of ${totalAll} milestones (${effectiveStage}/${eras.length} chapters)`;
   }
 
   function renderArtifacts() {
@@ -472,16 +474,24 @@
     ev.target.textContent = allExpanded ? "Collapse all minutiae" : "Expand all minutiae";
     renderScoreboard();
   });
-  const toggleErasBtn = document.getElementById("toggle-all-eras");
-  if (toggleErasBtn) {
-    toggleErasBtn.addEventListener("click", (ev) => {
-      erasExpanded = !erasExpanded;
-      ev.target.textContent = erasExpanded ? "Collapse historical eras" : "Expand all historical eras";
-      renderLevers();
-    });
-  }
   document.addEventListener("click", (ev) => {
     if (!ev.target || !ev.target.closest) return;
+    if (ev.target.id === "lv-more-btn") {
+      const maxE = (scoreboard && scoreboard.lever_history_eras ? scoreboard.lever_history_eras.length : 0);
+      if (lvHistoryStage < maxE) lvHistoryStage++;
+      renderLevers();
+      return;
+    }
+    if (ev.target.id === "lv-all-btn") {
+      lvHistoryStage = (scoreboard && scoreboard.lever_history_eras ? scoreboard.lever_history_eras.length : 0);
+      renderLevers();
+      return;
+    }
+    if (ev.target.id === "lv-reset-btn") {
+      lvHistoryStage = 0;
+      renderLevers();
+      return;
+    }
     const trigger = ev.target.closest("[data-open-modal]");
     if (trigger) {
       ev.preventDefault();

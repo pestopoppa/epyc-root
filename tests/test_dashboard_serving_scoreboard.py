@@ -51,9 +51,11 @@ class ServingScoreboardTests(unittest.TestCase):
                 self.assertIn("128k", joined, f"missing 128k column on {r['id']}")
 
         eras = payload.get("lever_history_eras") or []
-        self.assertGreaterEqual(len(eras), 4)
+        self.assertEqual(len(eras), 5, "expected 5 chapters from C26 back to pre-v10 (v1-v9)")
+        era_ids = [e.get("id") for e in eras]
+        self.assertEqual(era_ids, ["era-c26", "era-c25", "era-c1-c24", "era-v10", "era-pre-v10"])
         total_hist = sum(len(e.get("items") or []) for e in eras)
-        self.assertGreaterEqual(total_hist, 35)
+        self.assertGreaterEqual(total_hist, 42)
 
         self.assertIn("_freshness", payload)
         self.assertTrue(payload["_freshness"]["artifact_present"])

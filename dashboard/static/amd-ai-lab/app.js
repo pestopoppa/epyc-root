@@ -1,8 +1,8 @@
 const grid = document.querySelector("[data-catalog-grid]");
 const envelopeGrid = document.querySelector("[data-envelope-grid]");
 const leversBody = document.querySelector("[data-levers-body]");
-const eraAccordions = document.querySelector("[data-era-accordions]");
-const toggleErasBtn = document.querySelector("[data-toggle-eras]");
+const leversFooter = document.querySelector("[data-levers-footer]");
+const leversStatus = document.querySelector("[data-levers-status]");
 const trackPillsHost = document.querySelector("[data-track-pills]");
 const asOfEl = document.querySelector("[data-as-of]");
 const promptNoteEl = document.querySelector("[data-prompt-note]");
@@ -23,7 +23,7 @@ let rows = [];
 let records = [];
 let levers = [];
 let leverEras = [];
-let erasExpanded = false;
+let historyStage = 0; // 0 = top C25/C26 headlines; 1..leverEras.length = progressive reveal back to v1
 let selected = null;
 let filter = "all";
 let trackView = "both";
@@ -384,29 +384,81 @@ function renderLeverRows(list) {
 }
 
 function renderLevers() {
-  if (leversBody) {
+  if (!leversBody) return;
+  const totalMilestones = leverEras.reduce(
+    (sum, era) => sum + ((era.items && era.items.length) || 0),
+    0,
+  );
+
+  if (historyStage === 0 || !leverEras.length) {
     leversBody.innerHTML = renderLeverRows(levers);
-  }
-  if (eraAccordions) {
-    eraAccordions.innerHTML = leverEras
+  } else {
+    const shownEras = leverEras.slice(0, historyStage);
+    leversBody.innerHTML = shownEras
       .map(
-        (era, idx) =>
-          '<details class="era-acc"' +
-          (erasExpanded || idx === 0 ? " open" : "") +
-          ">" +
-            "<summary><span>" +
-            esc(era.title) +
-            "</span><small>" +
-            esc(era.subtitle || (era.items || []).length + " entries") +
-            " ▾</small></summary>" +
-            '<div class="era-acc-body"><div class="table-scroll"><table class="data-table levers-table">' +
-              "<thead><tr><th>Step</th><th>Surface</th><th>Commit / Date</th><th>Engineering Lever</th><th>Measured Gain</th><th>Verification Gate</th></tr></thead>" +
-              "<tbody>" +
-              renderLeverRows(era.items || []) +
-              "</tbody></table></div></div>" +
-          "</details>",
+        (era) =>
+          '<tr class="era-sep"><td colspan="6">' +
+          esc(era.title) +
+          (era.subtitle ? "<small>" + esc(era.subtitle) + "</small>" : "") +
+          "</td></tr>" +
+          renderLeverRows(era.items || []),
       )
       .join("");
+  }
+
+  const shownCount =
+    historyStage === 0
+      ? levers.length
+      : leverEras
+          .slice(0, historyStage)
+          .reduce((s, e) => s + ((e.items && e.items.length) || 0), 0);
+
+  if (leversStatus) {
+    leversStatus.textContent =
+      historyStage === 0
+        ? "Showing " + levers.length + " headline breakthroughs · " + totalMilestones + " total milestones back to v1"
+        : "Showing " + shownCount + " of " + totalMilestones + " kernel milestones (" + historyStage + "/" + leverEras.length + " chapters)";
+  }
+
+  if (leversFooter && leverEras.length) {
+    const hasMore = historyStage < leverEras.length;
+    const nextEra = hasMore ? leverEras[historyStage] : null;
+    const nextLabel =
+      historyStage === 0
+        ? "Expand Wave C26 & C25 detail → older generations"
+        : nextEra
+          ? "Show older improvements (+" +
+            (nextEra.items ? nextEra.items.length : 0) +
+            " · " +
+            nextEra.title.split("·")[0].trim() +
+            ")"
+          : "";
+
+    leversFooter.innerHTML =
+      '<span class="muted">' +
+      esc(
+        hasMore
+          ? "Step back progressively from C26 → C25 → C24..C1 → v10 → v9..v1"
+          : "Full kernel improvement timeline displayed (C26 #37a back to initial EPYC v1 fork)",
+      ) +
+      "</span>" +
+      '<div class="levers-footer-actions">' +
+        (hasMore
+          ? '<button type="button" class="ghost-btn accent" data-history-more>' +
+            esc(nextLabel) +
+            "</button>" +
+            (historyStage < leverEras.length - 1
+              ? '<button type="button" class="ghost-btn" data-history-all>Show all ' +
+                totalMilestones +
+                " (back to v1)</button>"
+              : "")
+          : "") +
+        (historyStage > 0
+          ? '<button type="button" class="ghost-btn" data-history-reset>Reset to top ' +
+            levers.length +
+            " headlines</button>"
+          : "") +
+      "</div>";
   }
 }
 
@@ -778,10 +830,20 @@ document.addEventListener("click", (event) => {
     return;
   }
 
-  const toggleEras = event.target.closest("[data-toggle-eras]");
-  if (toggleEras) {
-    erasExpanded = !erasExpanded;
-    toggleEras.textContent = erasExpanded ? "Collapse eras" : "Expand all eras";
+  if (event.target.closest("[data-history-more]")) {
+    if (historyStage < leverEras.length) historyStage += 1;
+    renderLevers();
+    return;
+  }
+
+  if (event.target.closest("[data-history-all]")) {
+    historyStage = leverEras.length;
+    renderLevers();
+    return;
+  }
+
+  if (event.target.closest("[data-history-reset]")) {
+    historyStage = 0;
     renderLevers();
     return;
   }
