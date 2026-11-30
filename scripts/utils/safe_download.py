@@ -53,6 +53,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import fnmatch
 import json
 import os
 import re
@@ -174,6 +175,309 @@ def _load_pin_guard():
     return mod
 
 
+def _load_security_gate():
+    """gguf_security_gate.py lives next to this file; load it by path so safe_download works standalone."""
+    import importlib.util  # noqa: PLC0415
+    existing = sys.modules.get("gguf_security_gate")
+    if existing is not None:
+        return existing
+    spec = importlib.util.spec_from_file_location(
+        "gguf_security_gate", Path(__file__).with_name("gguf_security_gate.py")
+    )
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules["gguf_security_gate"] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+SECURITY_OVERRIDE_SCHEMA = "gguf-security-override/1"
+
+
+def _security_gate_enabled(args: argparse.Namespace) -> bool:
+    """Enabled by default in CLI runs; in pytest runs enabled via --security-scan or SAFE_DOWNLOAD_SECURITY_GATE=1."""
+    if getattr(args, "no_security_scan", False):
+        return False
+    if getattr(args, "security_scan", False):
+        return True
+    raw = os.environ.get("SAFE_DOWNLOAD_SECURITY_GATE", "").strip().lower()
+    if raw in ("1", "true", "yes", "on"):
+        return True
+    if raw in ("0", "false", "no", "off"):
+        return False
+    return "PYTEST_CURRENT_TEST" not in os.environ
+
+
+def _extract_hf_file_filters(cmd: list[str]) -> tuple[list[str], list[str], list[str]]:
+    """Extract (--include patterns, --exclude patterns, explicit positional filenames) from `hf download` argv."""
+    includes: list[str] = []
+    excludes: list[str] = []
+    explicit_files: list[str] = []
+    is_hf = len(cmd) >= 2 and os.path.basename(cmd[0]) in ("hf", "huggingface-cli") and cmd[1] == "download"
+    if not is_hf:
+        return includes, excludes, explicit_files
+    i = 2
+    seen_repo = False
+    value_flags = {
+        "--revision", "--repo-type", "--cache-dir", "--local-dir", "--local-dir-use-symlinks",
+        "--token", "--max-workers", "--endpoint",
+    }
+    while i < len(cmd):
+        tok = cmd[i]
+        if tok == "--include" and i + 1 < len(cmd):
+            includes.append(cmd[i + 1])
+            i += 2
+            continue
+        if tok.startswith("--include="):
+            includes.append(tok.split("=", 1)[1])
+            i += 1
+            continue
+        if tok == "--exclude" and i + 1 < len(cmd):
+            excludes.append(cmd[i + 1])
+            i += 2
+            continue
+        if tok.startswith("--exclude="):
+            excludes.append(tok.split("=", 1)[1])
+            i += 1
+            continue
+        if tok in value_flags and i + 1 < len(cmd):
+            i += 2
+            continue
+        if tok.startswith("-"):
+            i += 1
+            continue
+        if not seen_repo:
+            seen_repo = True
+        else:
+            explicit_files.append(tok)
+        i += 1
+    return includes, excludes, explicit_files
+
+
+def _filter_tree_ggufs(tree_files: list[str], cmd: list[str]) -> list[str]:
+    """Select exact target `.gguf` files from HF tree matching cmd's --include/--exclude/positional args."""
+    ggufs = [f for f in tree_files if f.lower().endswith(".gguf")]
+    includes, excludes, explicit = _extract_hf_file_filters(cmd)
+    if explicit:
+        exp_set = set(explicit)
+        ggufs = [f for f in ggufs if f in exp_set or os.path.basename(f) in exp_set]
+    if includes:
+        ggufs = [
+            f for f in ggufs
+            if any(fnmatch.fnmatch(f, pat) or fnmatch.fnmatch(os.path.basename(f), pat) for pat in includes)
+        ]
+    if excludes:
+        ggufs = [
+            f for f in ggufs
+            if not any(fnmatch.fnmatch(f, pat) or fnmatch.fnmatch(os.path.basename(f), pat) for pat in excludes)
+        ]
+    return ggufs
+
+
+def _security_override_valid(
+    receipt_path: str | None,
+    verdict: str,
+    repo: str | None,
+    sha: str | None,
+) -> tuple[bool, str | None]:
+    if not receipt_path:
+        return False, None
+    try:
+        rec = json.loads(Path(receipt_path).read_text())
+    except (OSError, ValueError) as exc:
+        return False, f"security override receipt unreadable: {exc}"
+    if not isinstance(rec, dict):
+        return False, "security override receipt is not a JSON object"
+    if rec.get("schema") != SECURITY_OVERRIDE_SCHEMA:
+        return False, f"receipt schema is {rec.get('schema')!r}, need {SECURITY_OVERRIDE_SCHEMA!r}"
+    if rec.get("decision") != "approve":
+        return False, f"receipt decision is {rec.get('decision')!r}, need 'approve'"
+    if not str(rec.get("reviewer") or "").strip():
+        return False, "receipt has no reviewer"
+    if repo and str(rec.get("hf_repo", "")).lower() != repo.lower():
+        return False, f"receipt is for {rec.get('hf_repo')!r}, not {repo!r}"
+    if sha and rec.get("to_revision") != sha:
+        return False, f"receipt approves revision {rec.get('to_revision')!r}, not {sha}"
+    if verdict == "MALICIOUS" and rec.get("allow_malicious") is not True:
+        return False, "receipt does not set allow_malicious=true for MALICIOUS verdict"
+    return True, None
+
+
+def _summarize_scan(scan_res) -> dict:
+    """Compact provenance-ledger summary of a gguf_security_gate TargetScanResult."""
+    files_out = []
+    for f in scan_res.files:
+        row = {
+            "target": f.target,
+            "source_type": f.source_type,
+            "verdict": f.verdict,
+            "overlay_bytes": f.overlay_bytes,
+            "slack_nonzero_bytes": f.slack_nonzero_bytes,
+            "dead_block_payloads": f.dead_block_payloads,
+            "template_sha256": f.template_sha256,
+            "template_risk_score": f.template_risk_score,
+            "template_names": sorted(f.templates.keys()),
+        }
+        if f.template_diff is not None:
+            row["template_diff_status"] = f.template_diff.get("status")
+        if f.config_audit is not None:
+            row["config_verdict"] = f.config_audit.get("verdict")
+        files_out.append(row)
+    return {
+        "verdict": scan_res.verdict,
+        "py_files_in_repo": list(scan_res.py_files_in_repo),
+        "files": files_out,
+        "error": scan_res.error,
+    }
+
+
+def _print_scan_findings(stage: str, scan_res) -> None:
+    if scan_res.error:
+        print(f"safe_download: [{stage}] ERROR: {scan_res.error}", file=sys.stderr)
+    for f in scan_res.files:
+        if f.verdict == "CLEAN":
+            continue
+        print(
+            f"safe_download: [{stage}] {f.verdict} {f.target} "
+            f"(overlay={f.overlay_bytes}B slack={f.slack_nonzero_bytes}B "
+            f"dead_payloads={f.dead_block_payloads} tmpl_risk={f.template_risk_score})",
+            file=sys.stderr,
+        )
+        for anom in f.anomalies[:8]:
+            print(f"  anomaly: {anom}", file=sys.stderr)
+        for tf in f.template_findings[:8]:
+            print(f"  template[{tf.template_name}] {tf.severity}/{tf.category}: {tf.description}", file=sys.stderr)
+        if f.template_diff and f.template_diff.get("status") not in ("IDENTICAL", "SKIPPED_LATER_SHARD"):
+            print(f"  template_diff: {f.template_diff.get('status')} vs {f.template_diff.get('base')}", file=sys.stderr)
+        if f.config_audit and f.config_audit.get("verdict") != "CLEAN":
+            for cf in f.config_audit.get("findings", [])[:8]:
+                print(f"  config {cf['severity']}/{cf['category']} @ {cf['path']}: {cf['description']}", file=sys.stderr)
+
+
+def security_scan_remote(
+    repo: str,
+    sha: str,
+    cmd: list[str],
+    *,
+    base_template: str | None = None,
+    allow_auto_map: bool = False,
+):
+    """Pre-download zero-weight HTTP Range scan hook (tests may monkeypatch this function)."""
+    gate = _load_security_gate()
+    tree = fetch_tree(repo, sha)
+    tree_files = [e["path"] for e in tree if e.get("type") == "file" and e.get("path")]
+    target_ggufs = _filter_tree_ggufs(tree_files, cmd)
+    base_tmpls, base_lbl = (None, "")
+    if base_template:
+        base_tmpls, base_lbl = gate.load_templates_from_source(base_template)
+    return gate.scan_remote_repo(
+        repo,
+        revision=sha,
+        target_files=target_ggufs,
+        tree_files=tree_files,
+        base_templates=base_tmpls,
+        base_label=base_lbl,
+        allow_auto_map=allow_auto_map,
+    )
+
+
+def security_scan_local(
+    dest: str,
+    *,
+    base_template: str | None = None,
+    allow_auto_map: bool = False,
+):
+    """Post-download full local scan hook (tests may monkeypatch this function)."""
+    gate = _load_security_gate()
+    base_tmpls, base_lbl = (None, "")
+    if base_template:
+        base_tmpls, base_lbl = gate.load_templates_from_source(base_template)
+    return gate.scan_local_path(
+        dest,
+        inspect_dead_blocks=True,
+        base_templates=base_tmpls,
+        base_label=base_lbl,
+        allow_auto_map=allow_auto_map,
+    )
+
+
+def security_preflight_gate(
+    repo: str | None,
+    sha: str | None,
+    cmd: list[str],
+    *,
+    base_template: str | None,
+    allow_auto_map: bool,
+    override_receipt: str | None,
+) -> tuple[bool, dict | None]:
+    """Pre-download HTTP Range gate. Returns (refused, summary)."""
+    if not repo or not sha:
+        return False, None
+    try:
+        res = security_scan_remote(
+            repo, sha, cmd, base_template=base_template, allow_auto_map=allow_auto_map
+        )
+    except Exception as exc:  # noqa: BLE001
+        print(f"REFUSED: pre-download GGUF security gate error ({exc})", file=sys.stderr)
+        return True, None
+    summary = _summarize_scan(res)
+    if res.verdict == "CLEAN":
+        return False, summary
+    _print_scan_findings("pre-download", res)
+    lifted, problem = _security_override_valid(override_receipt, res.verdict, repo, sha)
+    if lifted:
+        print(
+            f"safe_download: pre-download {res.verdict} lifted by override receipt {override_receipt}",
+            file=sys.stderr,
+        )
+        summary["override_receipt"] = override_receipt
+        return False, summary
+    if problem:
+        print(f"safe_download: override rejected: {problem}", file=sys.stderr)
+    print(
+        f"REFUSED: pre-download GGUF security gate verdict={res.verdict} for {repo}@{sha}; "
+        "aborting before download (pass --allow-suspicious-receipt FILE only after manual audit)",
+        file=sys.stderr,
+    )
+    return True, summary
+
+
+def security_postdownload_gate(
+    dest: str,
+    repo: str | None,
+    sha: str | None,
+    *,
+    base_template: str | None,
+    allow_auto_map: bool,
+    override_receipt: str | None,
+) -> tuple[bool, dict | None]:
+    """Post-download full local scan gate (EOF, unbounded slack, dead blocks, templates, config.json)."""
+    try:
+        res = security_scan_local(dest, base_template=base_template, allow_auto_map=allow_auto_map)
+    except Exception as exc:  # noqa: BLE001
+        print(f"REFUSED: post-download GGUF security gate error ({exc})", file=sys.stderr)
+        return True, None
+    summary = _summarize_scan(res)
+    if res.verdict == "CLEAN":
+        return False, summary
+    _print_scan_findings("post-download", res)
+    lifted, problem = _security_override_valid(override_receipt, res.verdict, repo, sha)
+    if lifted:
+        print(
+            f"safe_download: post-download {res.verdict} lifted by override receipt {override_receipt}",
+            file=sys.stderr,
+        )
+        summary["override_receipt"] = override_receipt
+        return False, summary
+    if problem:
+        print(f"safe_download: override rejected: {problem}", file=sys.stderr)
+    print(
+        f"REFUSED: post-download GGUF security gate verdict={res.verdict} under {dest}; "
+        "artifact quarantined (pass --allow-suspicious-receipt FILE only after manual audit)",
+        file=sys.stderr,
+    )
+    return True, summary
+
+
 def drift_gate(repo: str | None, sha: str | None, dest: str, registry: str, review_path: str | None,
                require_registry: bool):
     """SEC-ART-7. Returns (refused, review_used). Prints every drift; runs BEFORE the download command."""
@@ -268,6 +572,15 @@ def main(argv: list[str] | None = None) -> int:
                     default=os.environ.get("SAFE_DOWNLOAD_REQUIRE_REGISTRY", "") == "1",
                     help="refuse (not warn) when --registry does not exist")
     ap.add_argument("--review-record", help="approving model-review-record/1 JSON that lifts a drift refusal")
+    ap.add_argument("--security-scan", action="store_true",
+                    help="force pre-download HTTP Range + post-download full GGUF security gate ON")
+    ap.add_argument("--no-security-scan", action="store_true",
+                    help="skip GGUF security gate checks")
+    ap.add_argument("--base-template", help="trusted base template file/GGUF/HF repo for mandatory template diffing")
+    ap.add_argument("--allow-suspicious-receipt",
+                    help="approving gguf-security-override/1 JSON that lifts a security gate refusal")
+    ap.add_argument("--allow-auto-map", action="store_true",
+                    help="allow validated auto_map entries in config.json during security gate scan")
     a = ap.parse_args(raw)
 
     if a.check:
@@ -308,6 +621,19 @@ def main(argv: list[str] | None = None) -> int:
     refused, review_used = drift_gate(a.hf_repo, sha, a.dest, a.registry, a.review_record, a.require_registry)
     if refused:
         return 2
+    sec_enabled = _security_gate_enabled(a)
+    pre_sec_summary = None
+    if sec_enabled and a.hf_repo and sha:
+        sec_refused, pre_sec_summary = security_preflight_gate(
+            a.hf_repo,
+            sha,
+            cmd,
+            base_template=a.base_template,
+            allow_auto_map=a.allow_auto_map,
+            override_receipt=a.allow_suspicious_receipt,
+        )
+        if sec_refused:
+            return 2
     os.makedirs(a.dest, exist_ok=True)
     env = dict(os.environ)
     for k, v in PROJECT_ENV.items():
@@ -335,11 +661,28 @@ def main(argv: list[str] | None = None) -> int:
     elif rc < 0:
         rc = 128 - rc
     cleanup(a.dest, start, rc, a.keep_partial, a.ledger, cmd)
+    post_sec_summary = None
+    if rc == 0 and sec_enabled:
+        post_refused, post_sec_summary = security_postdownload_gate(
+            a.dest,
+            a.hf_repo,
+            sha,
+            base_template=a.base_template,
+            allow_auto_map=a.allow_auto_map,
+            override_receipt=a.allow_suspicious_receipt,
+        )
+        if post_refused:
+            return 2
     if sha and rc == 0:
         try:
             rec = provenance_record(a.hf_repo, a.revision, sha, a.dest, rc, cmd)
             if review_used:
                 rec["drift_review"] = {k: review_used.get(k) for k in ("reviewer", "reviewed_at", "to_revision", "diff_path")}
+            if pre_sec_summary is not None or post_sec_summary is not None:
+                rec["gguf_security_gate"] = {
+                    "pre_download": pre_sec_summary,
+                    "post_download": post_sec_summary,
+                }
             ledger_write(a.provenance_ledger, rec)
         except Exception as exc:  # noqa: BLE001 - the download succeeded; say loudly the record did not
             print(f"safe_download: ERROR provenance ledger NOT written: {exc}", file=sys.stderr)

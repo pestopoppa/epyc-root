@@ -9,12 +9,15 @@ Exit code: 1 if any ERRORs found, 0 otherwise.
 
 from __future__ import annotations
 
+import hashlib
+import json
 import os
 import re
 import sys
 import time
-from datetime import date, datetime
+from datetime import date, datetime, timezone
 from pathlib import Path
+from typing import Any
 
 try:
     import yaml
@@ -25,6 +28,9 @@ except ImportError:
         file=sys.stderr,
     )
     sys.exit(1)
+
+_YAML_LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+_INTAKE_CACHE: dict[tuple[str, int, int], list[dict[str, Any]]] = {}
 
 ROOT = Path(__file__).resolve().parents[4]  # epyc-root
 
@@ -39,29 +45,75 @@ ADMIN_WIKI_FILES = {"INDEX.md", "SCHEMA.md"}
 SOURCE_REFERENCE_HEADINGS = {"Source References", "References"}
 
 
-def load_wiki_config() -> dict:
+def load_wiki_config(root_dir: Path | None = None) -> dict:
     """Load wiki.yaml from repo root. Returns empty dict if not found."""
-    wiki_path = ROOT / "wiki.yaml"
+    base = root_dir or ROOT
+    wiki_path = base / "wiki.yaml"
     if wiki_path.exists():
-        with open(wiki_path) as f:
-            return yaml.safe_load(f) or {}
+        with open(wiki_path, encoding="utf-8") as f:
+            return yaml.load(f, Loader=_YAML_LOADER) or {}
     return {}
 
 
 def _get_lint_config(config: dict) -> dict:
     """Extract lint thresholds from config with defaults."""
     lint = config.get("lint", {})
+    default_passes = [
+        "orphan_handoffs", "stale_entries", "wiki_staleness", "contradictory_status",
+        "unactioned_intake", "missing_cross_refs", "wiki_article_structure",
+        "wiki_link_targets", "wiki_orphans", "unsourced_bullets",
+        "overturned_citations", "conflicted_citations", "contradictions",
+    ]
+    configured = list(lint.get("enabled_passes", default_passes))
+    # Auto-enable non-Vidya wiki_staleness alongside stale_entries when wiki.yaml predates it.
+    if "stale_entries" in configured and "wiki_staleness" not in configured:
+        configured.append("wiki_staleness")
     return {
         "stale_days": lint.get("stale_days", 30),
         "aging_days": lint.get("aging_days", 14),
         "unactioned_intake_days": lint.get("unactioned_intake_days", 7),
-        "enabled_passes": lint.get("enabled_passes", [
-            "orphan_handoffs", "stale_entries", "contradictory_status",
-            "unactioned_intake", "missing_cross_refs", "wiki_article_structure",
-            "wiki_link_targets", "wiki_orphans", "unsourced_bullets",
-            "conflicted_citations", "contradictions",
-        ]),
+        "enabled_passes": configured,
     }
+
+
+def _load_intake_entries(index_path: Path) -> list[dict[str, Any]]:
+    """Fast cached loader for research/intake_index.yaml using libyaml CSafeLoader when available."""
+    st = index_path.stat()
+    cache_key = (str(index_path.resolve()), st.st_mtime_ns, st.st_size)
+    cached = _INTAKE_CACHE.get(cache_key)
+    if cached is not None:
+        return cached
+    with open(index_path, encoding="utf-8") as f:
+        raw = yaml.load(f, Loader=_YAML_LOADER)
+    if isinstance(raw, list):
+        entries = [e for e in raw if isinstance(e, dict)]
+    elif isinstance(raw, dict):
+        entries = [e for e in (raw.get("entries") or []) if isinstance(e, dict)]
+    else:
+        entries = []
+    _INTAKE_CACHE[cache_key] = entries
+    return entries
+
+
+def _parse_iso_utc(value: Any) -> float | None:
+    """Parse an ISO-8601 UTC timestamp string into POSIX epoch seconds."""
+    if not isinstance(value, str) or not value.strip():
+        return None
+    try:
+        dt = datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt.timestamp()
+
+
+def _file_sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
 
 
 def _extract_md_links(content: str) -> list[str]:
@@ -209,10 +261,7 @@ def check_unactioned_intake(
     if not index_path.exists():
         return issues
 
-    with open(index_path) as f:
-        entries = yaml.safe_load(f)
-    if not isinstance(entries, list):
-        entries = entries.get("entries", []) if isinstance(entries, dict) else []
+    entries = _load_intake_entries(index_path)
 
     today = date.today()
     actionable_verdicts = {"worth_investigating", "new_opportunity"}
@@ -557,59 +606,482 @@ def check_unsourced_bullets(wiki_dir: Path) -> list[Issue]:
     return issues
 
 
-def check_conflicted_citations(wiki_dir: Path, as_of: str | None = None) -> list[Issue]:
-    """Run `vidya cite-check` over the wiki and report blocking citations (conflicted/refuted/dangling).
+_WIKI_SOURCE_LINK_RE = re.compile(r"\[(?:[^\]]*)\]\(([^)\s]+?\.md)(?:#[^)\s]*)?\)")
+_WIKI_INTAKE_CITE_RE = re.compile(
+    r"(?i)\bintake-(\d+)(?:#(\d+|record))?((?:\s*/\s*(?:intake-)?\d+(?:#(?:\d+|record))?)*)\b"
+)
 
-    Uses the CLI rather than re-implementing it, so the lint and the gate cannot disagree.
-    """
-    import json as _json
-    import subprocess
 
-    as_of = as_of or datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")
-    cli = ROOT / "scripts" / "vidya" / "cli.py"
+def _strip_fenced_code_preserving_lines(text: str) -> str:
+    """Replace fenced code block bodies with empty lines so 1-indexed line numbers stay exact."""
+    out_lines: list[str] = []
+    in_fence = False
+    for line in text.splitlines():
+        if line.lstrip().startswith("```"):
+            in_fence = not in_fence
+            out_lines.append("")
+            continue
+        out_lines.append("" if in_fence else line)
+    return "\n".join(out_lines)
+
+
+def _normalize_repo_rel_link(wiki_file: Path, link_target: str, repo_root: Path) -> str | None:
+    if link_target.startswith(("http://", "https://", "#", "/")):
+        return None
+    resolved = Path(os.path.normpath(str(wiki_file.parent / link_target)))
     try:
-        out = subprocess.run([sys.executable, str(cli), "--json", "cite-check", "--as-of", as_of,
-                              str(wiki_dir)], capture_output=True, text=True, timeout=300, cwd=ROOT)
-        data = _json.loads(out.stdout)
-    except Exception as exc:  # noqa: BLE001 -- an unavailable gate is reported, never silently passed
-        return [(WARNING, "wiki/", f"cite-check unavailable: {exc}")]
-    return [(ERROR if v["status"] in ("conflicted", "overturned") else WARNING, v["path"],
-             f"intake-{v['entry']} citation is {v['status']}")
-            for v in data.get("verdicts", []) if v["status"] in ("conflicted", "overturned", "dangling")]
+        return resolved.relative_to(repo_root).as_posix()
+    except ValueError:
+        return None
+
+
+def check_wiki_staleness(
+    wiki_dir: Path,
+    manifest_path: Path | None = None,
+    aging_days: int = 14,
+    stale_days: int = 30,
+    *,
+    now: float | None = None,
+) -> list[Issue]:
+    """Check `wiki/*.md` freshness against `wiki/source_manifest.json` (non-Vidya, KB-WM-4).
+
+    Detects:
+      - Wiki pages whose cited sources in `wiki/source_manifest.json` are newer than the page
+        (ERROR when lag or page age > stale_days; WARNING when behind manifest sources),
+      - Cited sources whose on-disk content hash drifted past `source_manifest.json` (WARNING),
+      - Wiki pages exceeding `stale_days` (ERROR) or `aging_days` (WARNING) without recompilation,
+      - Leftover retired `wiki/.last_compile` watermark files (INFO).
+    """
+    issues: list[Issue] = []
+    if not wiki_dir.exists():
+        return [(ERROR, str(wiki_dir), "Wiki directory not found")]
+
+    mpath = manifest_path or (wiki_dir / "source_manifest.json")
+    if not mpath.exists():
+        return [(WARNING, "wiki/source_manifest.json", "source_manifest.json missing; cannot verify wiki staleness")]
+
+    try:
+        manifest = json.loads(mpath.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        return [(ERROR, "wiki/source_manifest.json", f"Invalid source_manifest.json: {exc}")]
+
+    if not isinstance(manifest, dict):
+        return [(ERROR, "wiki/source_manifest.json", "source_manifest.json must be a JSON object")]
+
+    if (wiki_dir / ".last_compile").exists():
+        issues.append((
+            INFO,
+            "wiki/.last_compile",
+            "Retired watermark file present (KB-WM-4); wiki/source_manifest.json is authoritative",
+        ))
+
+    repo_root = wiki_dir.parent.resolve()
+    manifest_sources: dict[str, tuple[float | None, str | None]] = {}
+    max_src_ts: float | None = None
+    for entry in manifest.get("sources", []):
+        if not isinstance(entry, dict) or not entry.get("path"):
+            continue
+        rel = str(entry["path"]).lstrip("./")
+        mod_ts = _parse_iso_utc(entry.get("modified"))
+        chash = str(entry["content_hash"]) if entry.get("content_hash") else None
+        manifest_sources[rel] = (mod_ts, chash)
+        if mod_ts is not None and (max_src_ts is None or mod_ts > max_src_ts):
+            max_src_ts = mod_ts
+
+    ts_candidates = [
+        _parse_iso_utc(manifest.get("last_compile")),
+        _parse_iso_utc(manifest.get("scan_time")),
+        _parse_iso_utc((manifest.get("last_touch") or {}).get("at") if isinstance(manifest.get("last_touch"), dict) else None),
+        max_src_ts,
+    ]
+    manifest_ts = max((t for t in ts_candidates if t is not None), default=None)
+    now_ts = float(now) if now is not None else time.time()
+    ref_ts = now_ts if now is not None else max([now_ts] + ([manifest_ts] if manifest_ts is not None else []))
+
+    for md_file in sorted(wiki_dir.glob("*.md")):
+        if md_file.name == "SCHEMA.md":
+            continue
+        target = f"wiki/{md_file.name}"
+        page_mtime = md_file.stat().st_mtime
+        age_days = int(max(0.0, ref_ts - page_mtime) / 86400)
+
+        content = md_file.read_text(encoding="utf-8", errors="replace")
+        stripped = _strip_fenced_code_preserving_lines(content)
+        stripped = re.sub(r"`[^`\n]*`", "", stripped)
+
+        newer_sources: list[tuple[str, float]] = []
+        disk_drifted: list[str] = []
+        seen_rel: set[str] = set()
+        for match in _WIKI_SOURCE_LINK_RE.finditer(stripped):
+            rel = _normalize_repo_rel_link(md_file.resolve(), match.group(1), repo_root)
+            if not rel or rel in seen_rel or rel not in manifest_sources:
+                continue
+            seen_rel.add(rel)
+            src_ts, expected_hash = manifest_sources[rel]
+            if src_ts is not None and src_ts > page_mtime + 1.0:
+                newer_sources.append((rel, src_ts))
+            if expected_hash:
+                disk_path = repo_root / rel
+                if disk_path.is_file():
+                    try:
+                        if _file_sha256(disk_path) != expected_hash:
+                            disk_drifted.append(rel)
+                    except OSError:
+                        pass
+
+        if newer_sources:
+            newest_path, newest_ts = max(newer_sources, key=lambda item: item[1])
+            lag_days = int(max(0.0, newest_ts - page_mtime) / 86400)
+            if lag_days > stale_days or age_days > stale_days:
+                issues.append((
+                    ERROR,
+                    target,
+                    f"STALE ({age_days}d old; {len(newer_sources)} cited source(s) in "
+                    f"source_manifest.json up to {lag_days}d newer, threshold {stale_days}d; "
+                    f"newest: {newest_path})",
+                ))
+            else:
+                issues.append((
+                    WARNING,
+                    target,
+                    f"Behind source_manifest.json ({len(newer_sources)} cited source(s) newer by "
+                    f"up to {lag_days}d; page age {age_days}d, threshold {aging_days}d; "
+                    f"newest: {newest_path})",
+                ))
+        elif disk_drifted:
+            issues.append((
+                WARNING,
+                target,
+                f"Cited source(s) modified on disk past source_manifest.json "
+                f"({len(disk_drifted)} file(s); e.g. {disk_drifted[0]})",
+            ))
+        elif age_days > stale_days:
+            issues.append((
+                ERROR,
+                target,
+                f"STALE ({age_days}d since update, threshold {stale_days}d)",
+            ))
+        elif age_days > aging_days:
+            issues.append((
+                WARNING,
+                target,
+                f"Aging ({age_days}d since update, threshold {aging_days}d)",
+            ))
+
+    return issues
+
+
+def _index_overturned_intake(index_path: Path) -> dict[int, dict[str, Any]]:
+    """Build numeric-ID lookup of intake entries that are dive-overturned or have overturned claims."""
+    out: dict[int, dict[str, Any]] = {}
+    for entry in _load_intake_entries(index_path):
+        raw_id = str(entry.get("id", "")).strip()
+        m = re.match(r"(?i)^intake-(\d+)$", raw_id)
+        if not m:
+            continue
+        num = int(m.group(1))
+        ver = str(entry.get("verification", "")).strip().lower()
+        is_dive_overturned = ver == "dive-overturned"
+        overturned_claims: set[int] = set()
+        unaffected_claims: set[int] = set()
+        for cc in entry.get("claim_corrections") or []:
+            if not isinstance(cc, dict) or "claim_index" not in cc:
+                continue
+            try:
+                cidx = int(cc["claim_index"])
+            except (TypeError, ValueError):
+                continue
+            eff = str(cc.get("effect", "")).strip().lower()
+            if eff == "overturned":
+                overturned_claims.add(cidx)
+            elif eff == "unaffected":
+                unaffected_claims.add(cidx)
+        if is_dive_overturned or overturned_claims:
+            out[num] = {
+                "id": raw_id,
+                "verification": ver or "unknown",
+                "is_dive_overturned": is_dive_overturned,
+                "overturned_claims": overturned_claims,
+                "unaffected_claims": unaffected_claims,
+                "title": str(entry.get("title", ""))[:80],
+            }
+    return out
+
+
+def check_overturned_intake_citations(
+    wiki_dir: Path,
+    index_path: Path | None = None,
+) -> list[Issue]:
+    """Direct non-Vidya check of `wiki/*.md` citations against `research/intake_index.yaml`.
+
+    Flags:
+      - Bare `intake-NNN` citations to entries with `verification: dive-overturned` (ERROR) or
+        any `claim_corrections[].effect == 'overturned'` (ERROR),
+      - Targeted `intake-NNN#CC` citations to an overturned claim (ERROR) or to a
+        `dive-overturned` entry where claim `#CC` is not explicitly marked `unaffected` (ERROR).
+    Meta-references using `intake-NNN#record` are exempt (they discuss the record, asserting nothing).
+    Makes ZERO Vidya imports or subprocess calls.
+    """
+    issues: list[Issue] = []
+    if not wiki_dir.exists():
+        return [(ERROR, str(wiki_dir), "Wiki directory not found")]
+
+    ipath = index_path or (wiki_dir.parent / "research" / "intake_index.yaml")
+    if not ipath.exists():
+        return [(WARNING, str(ipath), "intake_index.yaml not found; cannot verify overturned citations")]
+
+    overturned_map = _index_overturned_intake(ipath)
+    if not overturned_map:
+        return issues
+
+    for md_file in sorted(wiki_dir.glob("*.md")):
+        if md_file.name in ADMIN_WIKI_FILES:
+            continue
+        raw_text = md_file.read_text(encoding="utf-8", errors="replace")
+        cleaned = _strip_fenced_code_preserving_lines(raw_text)
+        seen_in_file: set[tuple[int, str | None]] = set()
+
+        for lineno, line in enumerate(cleaned.splitlines(), 1):
+            for match in _WIKI_INTAKE_CITE_RE.finditer(line):
+                refs: list[tuple[int, str | None]] = [(int(match.group(1)), match.group(2))]
+                tail = match.group(3) or ""
+                if tail:
+                    for sub_m in re.finditer(r"(?:intake-)?(\d+)(?:#(\d+|record))?", tail, flags=re.IGNORECASE):
+                        refs.append((int(sub_m.group(1)), sub_m.group(2)))
+
+                for num, suffix in refs:
+                    info = overturned_map.get(num)
+                    if info is None:
+                        continue
+                    norm_suffix = suffix.lower() if isinstance(suffix, str) else None
+                    if norm_suffix == "record":
+                        continue
+                    dedup_key = (num, norm_suffix)
+                    if dedup_key in seen_in_file:
+                        continue
+
+                    eid = info["id"]
+                    target = f"wiki/{md_file.name}:{lineno}"
+                    if norm_suffix is None:
+                        seen_in_file.add(dedup_key)
+                        if info["is_dive_overturned"]:
+                            issues.append((
+                                ERROR,
+                                target,
+                                f"cites dive-overturned entry {eid} (use {eid}#record or an unaffected claim anchor)",
+                            ))
+                        else:
+                            cc_list = sorted(info["overturned_claims"])
+                            issues.append((
+                                ERROR,
+                                target,
+                                f"bare citation to {eid} with overturned claim_corrections {cc_list} "
+                                f"(cite an unaffected claim or {eid}#record)",
+                            ))
+                    else:
+                        claim_idx = int(norm_suffix)
+                        if claim_idx in info["overturned_claims"]:
+                            seen_in_file.add(dedup_key)
+                            issues.append((
+                                ERROR,
+                                target,
+                                f"cites overturned claim {eid}#{claim_idx:02d} "
+                                f"(claim_corrections effect='overturned')",
+                            ))
+                        elif info["is_dive_overturned"] and claim_idx not in info["unaffected_claims"]:
+                            seen_in_file.add(dedup_key)
+                            issues.append((
+                                ERROR,
+                                target,
+                                f"cites {eid}#{claim_idx:02d} on dive-overturned entry "
+                                f"(claim #{claim_idx} not marked unaffected)",
+                            ))
+
+    return issues
+
+
+def check_conflicted_citations(
+    wiki_dir: Path,
+    as_of: str | None = None,
+    *,
+    index_path: Path | None = None,
+) -> list[Issue]:
+    """Non-Vidya citation check replacing quarantined Vidya `cite-check` (ZERO Vidya calls)."""
+    _ = as_of  # retained strictly for backward-compatible positional/keyword signature
+    return check_overturned_intake_citations(wiki_dir, index_path=index_path)
 
 
 def check_contradictions(queue: Path | None = None) -> list[Issue]:
-    """Pending KT-2 contradiction pairs (quote-hashed, operator-adjudicated, never auto-resolved)."""
-    import json as _json
-
-    queue = queue or ROOT / "data" / "vidya" / "contradiction_queue.jsonl"
-    if not queue.exists():
+    """Read an explicit contradiction JSONL queue when provided; never calls quarantined Vidya paths."""
+    if queue is None or not queue.exists():
         return []
-    rows = [_json.loads(ln) for ln in queue.read_text().splitlines() if ln.strip()]
+    rows = [json.loads(ln) for ln in queue.read_text(encoding="utf-8").splitlines() if ln.strip()]
     return [(WARNING, f"{r['a']['path']}:{r['a']['line']}",
              f"contradicts {r['b']['path']}:{r['b']['line']} ({r['id']}, pending adjudication)")
             for r in rows if r.get("status") == "pending"]
 
 
-def main() -> int:
+def build_wiki_diff_brief(
+    root_dir: Path | None = None,
+    *,
+    aging_days: int | None = None,
+    stale_days: int | None = None,
+    now: float | None = None,
+) -> dict[str, Any]:
+    """Build deterministic zero-LLM, zero-Vidya staleness + overturned-citation wiki diff brief."""
+    base = Path(root_dir) if root_dir is not None else ROOT
+    config = load_wiki_config(base)
+    lint_cfg = _get_lint_config(config)
+    eff_aging = lint_cfg["aging_days"] if aging_days is None else int(aging_days)
+    eff_stale = lint_cfg["stale_days"] if stale_days is None else int(stale_days)
+
+    wiki_dir = base / "wiki"
+    manifest_path = wiki_dir / "source_manifest.json"
+    index_path = base / "research" / "intake_index.yaml"
+
+    manifest_meta: dict[str, Any] = {
+        "present": manifest_path.exists(),
+        "last_compile": None,
+        "scan_time": None,
+        "mode": None,
+        "tracked_sources": 0,
+        "last_touch": None,
+    }
+    if manifest_path.exists():
+        try:
+            mdata = json.loads(manifest_path.read_text(encoding="utf-8"))
+            if isinstance(mdata, dict):
+                manifest_meta.update({
+                    "last_compile": mdata.get("last_compile"),
+                    "scan_time": mdata.get("scan_time"),
+                    "mode": mdata.get("mode"),
+                    "tracked_sources": len(mdata.get("sources") or []),
+                    "last_touch": mdata.get("last_touch"),
+                })
+        except (OSError, ValueError):
+            pass
+
+    staleness_issues = check_wiki_staleness(
+        wiki_dir,
+        manifest_path=manifest_path,
+        aging_days=eff_aging,
+        stale_days=eff_stale,
+        now=now,
+    )
+    overturned_issues = check_overturned_intake_citations(wiki_dir, index_path=index_path)
+
+    stale_errors = [
+        {"severity": sv, "target": t, "message": m}
+        for sv, t, m in staleness_issues if sv == ERROR
+    ]
+    aging_warnings = [
+        {"severity": sv, "target": t, "message": m}
+        for sv, t, m in staleness_issues if sv == WARNING
+    ]
+    overturned_list = [
+        {"severity": sv, "target": t, "message": m}
+        for sv, t, m in overturned_issues if sv in (ERROR, WARNING)
+    ]
+
+    total_errors = sum(1 for sv, _, _ in (*staleness_issues, *overturned_issues) if sv == ERROR)
+    total_warnings = sum(1 for sv, _, _ in (*staleness_issues, *overturned_issues) if sv == WARNING)
+
+    return {
+        "schema": "epyc.wiki/diff_brief/v1",
+        "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "vidya_calls": 0,
+        "thresholds": {"aging_days": eff_aging, "stale_days": eff_stale},
+        "manifest": manifest_meta,
+        "summary": {
+            "errors": total_errors,
+            "warnings": total_warnings,
+            "stale_pages": len(stale_errors),
+            "aging_or_behind_pages": len(aging_warnings),
+            "overturned_citations": len(overturned_list),
+            "status": "FAILED" if total_errors > 0 else "PASSED",
+        },
+        "stale_pages": stale_errors,
+        "aging_or_behind_pages": aging_warnings,
+        "overturned_citations": overturned_list,
+    }
+
+
+def format_wiki_diff_brief(brief: dict[str, Any]) -> str:
+    """Format a concise operator-readable wiki staleness + overturned-citation diff brief."""
+    m = brief["manifest"]
+    s = brief["summary"]
+    lines = [
+        "=== Wiki Diff Brief (non-Vidya, vidya_calls=0) ===",
+        f"Manifest: last_compile={m.get('last_compile')} | scan_time={m.get('scan_time')} | "
+        f"mode={m.get('mode')} | sources={m.get('tracked_sources', 0)}",
+    ]
+    lt = m.get("last_touch")
+    if isinstance(lt, dict):
+        adv = lt.get("advanced") or {}
+        scopes = lt.get("scope_paths") or []
+        lines.append(
+            f"Changed (last_touch @ {lt.get('at')}): "
+            f"+{adv.get('added', 0)} added, ~{adv.get('changed', 0)} changed, "
+            f"-{adv.get('removed', 0)} removed"
+            + (f" | scope: {', '.join(scopes[:5])}" if scopes else "")
+        )
+
+    lines.append(
+        f"Staleness: {s['stale_pages']} STALE error(s), "
+        f"{s['aging_or_behind_pages']} aging/behind warning(s) "
+        f"(thresholds: aging>{brief['thresholds']['aging_days']}d, stale>{brief['thresholds']['stale_days']}d)"
+    )
+    for item in brief["stale_pages"]:
+        lines.append(f"  [ERROR] {item['target']}: {item['message']}")
+    for item in brief["aging_or_behind_pages"]:
+        lines.append(f"  [WARNING] {item['target']}: {item['message']}")
+
+    lines.append(f"Overturned citations: {s['overturned_citations']} finding(s)")
+    for item in brief["overturned_citations"]:
+        lines.append(f"  [{item['severity']}] {item['target']}: {item['message']}")
+
+    lines.append(f"Status: {s['status']} ({s['errors']} errors, {s['warnings']} warnings)")
+    return "\n".join(lines)
+
+
+def main(argv: list[str] | None = None) -> int:
     import argparse
-    import json as _json
 
     ap = argparse.ArgumentParser(description="Lint the project knowledge base")
+    ap.add_argument("--root", type=Path, default=None, help="Override repo root directory (default: epyc-root)")
     ap.add_argument("--json", action="store_true", help="emit a JSON report instead of text")
     ap.add_argument("--json-out", help="also write the JSON report to this path")
     ap.add_argument("--only", help="comma-separated pass names to run (default: wiki.yaml)")
-    args = ap.parse_args()
-    config = load_wiki_config()
+    ap.add_argument(
+        "--wiki-diff-brief",
+        action="store_true",
+        help="emit a concise non-Vidya staleness + overturned-citation diff brief",
+    )
+    args = ap.parse_args(argv)
+    base_root = args.root.resolve() if args.root is not None else ROOT
+
+    if args.wiki_diff_brief:
+        brief = build_wiki_diff_brief(base_root)
+        if args.json_out:
+            Path(args.json_out).parent.mkdir(parents=True, exist_ok=True)
+            Path(args.json_out).write_text(json.dumps(brief, indent=2) + "\n", encoding="utf-8")
+        if args.json:
+            print(json.dumps(brief, indent=2))
+        else:
+            print(format_wiki_diff_brief(brief))
+        return 1 if brief["summary"]["errors"] > 0 else 0
+
+    config = load_wiki_config(base_root)
     lint_cfg = _get_lint_config(config)
     enabled = set(args.only.split(",")) if args.only else set(lint_cfg["enabled_passes"])
 
-    active_dir = ROOT / "handoffs" / "active"
-    completed_dir = ROOT / "handoffs" / "completed"
-    index_path = ROOT / "research" / "intake_index.yaml"
-    wiki_dir = ROOT / "wiki"
+    active_dir = base_root / "handoffs" / "active"
+    completed_dir = base_root / "handoffs" / "completed"
+    index_path = base_root / "research" / "intake_index.yaml"
+    wiki_dir = base_root / "wiki"
 
-    if not active_dir.exists():
+    handoff_passes = {"orphan_handoffs", "stale_entries", "contradictory_status", "missing_cross_refs"}
+    if (enabled & handoff_passes) and not active_dir.exists():
         print(f"ERROR: Active handoffs directory not found at {active_dir}")
         return 1
 
@@ -622,11 +1094,22 @@ def main() -> int:
         all_issues.extend(issues)
         pass_names.append(("Orphan handoffs", issues))
 
-    # Pass 2: Stale entries
+    # Pass 2: Stale entries (handoffs)
     if "stale_entries" in enabled:
         issues = check_stale_entries(active_dir, lint_cfg["aging_days"], lint_cfg["stale_days"])
         all_issues.extend(issues)
         pass_names.append(("Stale entries", issues))
+
+    # Pass 2b: Wiki page staleness against wiki/source_manifest.json (non-Vidya)
+    if "wiki_staleness" in enabled:
+        issues = check_wiki_staleness(
+            wiki_dir,
+            manifest_path=wiki_dir / "source_manifest.json",
+            aging_days=lint_cfg["aging_days"],
+            stale_days=lint_cfg["stale_days"],
+        )
+        all_issues.extend(issues)
+        pass_names.append(("Wiki staleness", issues))
 
     # Pass 3: Contradictory status
     if "contradictory_status" in enabled:
@@ -639,8 +1122,8 @@ def main() -> int:
         issues = check_unactioned_intake(
             index_path,
             lint_cfg["unactioned_intake_days"],
-            active_dir,
-            completed_dir,
+            active_dir if active_dir.exists() else None,
+            completed_dir if completed_dir.exists() else None,
         )
         all_issues.extend(issues)
         pass_names.append(("Intake disposition", issues))
@@ -663,22 +1146,32 @@ def main() -> int:
         all_issues.extend(issues)
         pass_names.append(("Wiki link targets", issues))
 
-    # KT-1 passes
-    for key, label, fn in (
-        ("wiki_orphans", "Wiki orphan pages", lambda: check_wiki_orphans(wiki_dir)),
-        ("unsourced_bullets", "Unsourced bullets", lambda: check_unsourced_bullets(wiki_dir)),
-        ("conflicted_citations", "Conflicted citations", lambda: check_conflicted_citations(wiki_dir)),
-        ("contradictions", "Contradictions", check_contradictions),
-    ):
-        if key in enabled:
-            issues = fn()
-            all_issues.extend(issues)
-            pass_names.append((label, issues))
+    # Non-Vidya wiki hygiene passes
+    if "wiki_orphans" in enabled:
+        issues = check_wiki_orphans(wiki_dir)
+        all_issues.extend(issues)
+        pass_names.append(("Wiki orphan pages", issues))
+
+    if "unsourced_bullets" in enabled:
+        issues = check_unsourced_bullets(wiki_dir)
+        all_issues.extend(issues)
+        pass_names.append(("Unsourced bullets", issues))
+
+    if "overturned_citations" in enabled or "conflicted_citations" in enabled:
+        issues = check_overturned_intake_citations(wiki_dir, index_path=index_path)
+        all_issues.extend(issues)
+        pass_names.append(("Overturned intake citations", issues))
+
+    if "contradictions" in enabled:
+        issues = check_contradictions()
+        all_issues.extend(issues)
+        pass_names.append(("Contradictions", issues))
 
     total_errors = sum(1 for i in all_issues if i[0] == ERROR)
     report = {
         "schema": "epyc.wiki/lint_report/v1",
-        "generated_at": datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "vidya_calls": 0,
         "summary": {"errors": total_errors,
                     "warnings": sum(1 for i in all_issues if i[0] == WARNING)},
         "passes": {name: {"count": len(iss), "issues": [
@@ -687,9 +1180,9 @@ def main() -> int:
     }
     if args.json_out:
         Path(args.json_out).parent.mkdir(parents=True, exist_ok=True)
-        Path(args.json_out).write_text(_json.dumps(report, indent=2) + "\n")
+        Path(args.json_out).write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     if args.json:
-        print(_json.dumps(report, indent=2))
+        print(json.dumps(report, indent=2))
         return 1 if total_errors else 0
 
     # Print report
