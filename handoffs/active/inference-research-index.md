@@ -13,16 +13,16 @@
 | ID | Track | Handoff | Next action | Deps |
 |----|-------|---------|-------------|------|
 | INF-06 | autokernel research loop | [autokernel-loop.md](autokernel-loop.md) | Finish AK-EVAL-FRAMING-DIFF-HARDEN #5 cumulative ValidationBatch diff check; fold AK-BW-27B-ATTN-KV-CONCAT op ms + 8p into census | INF-48 |
-| INF-65 | autokernel aggregate candidate (champion) | [kernel-champion-and-promotion.md](kernel-champion-and-promotion.md) | Advance C25 (2de5c9764 GPU wave complete) through CPU wave & fold gates toward MI210/EPYC roofline before v11 promotion | INF-06, INF-50 |
-| INF-82 | autokernel akx program (keep gate + all dims) | [autokernel-akx-program.md](autokernel-akx-program.md) | Q38FN-DRAFT-FA-WINDOW + INDEXER-TOPK-CPU; C12 IQ3_XXS/Q6_K QDEC r3 + judge; AKX-ALL-14 C14 done; q81 r4 edge; EDGE-HIP-NONFINITE | INF-06, INF-65 |
+| INF-65 | autokernel aggregate candidate (champion) | [kernel-champion-and-promotion.md](kernel-champion-and-promotion.md) | Advance C25 (GPU 2de5c9764 + CPU P0 fccdd1f10: Q38FN d26k +28.8%) through P5b/P5c, CPU P1 & fold gates toward v11 | INF-06, INF-50 |
+| INF-82 | autokernel akx program (keep gate + all dims) | [autokernel-akx-program.md](autokernel-akx-program.md) | Run r2 d32k/64k profile for Q38FN-INDEXER-TOPK-CPU (#13-#15 landed) & draft-FA sweep (#12b landed, W4096 rejected); QDEC r3 | INF-06, INF-65 |
 | INF-83 | v11 promotion checklist | [v11-promotion-checklist.md](v11-promotion-checklist.md) | Track C23->C24+ champion readiness; promote to v11 once operator calls cutover after roofline gains flatten | INF-65 |
-| INF-70 | cpu decode roofline program | [cpu-decode-roofline-program.md](cpu-decode-roofline-program.md) | Run POST1129-CPU-REBASELINE, KV-PREV-FAST-C23-PORT, POST1129-CPU-NONWEIGHT-LEVERS, POST1129-IQK-FA-BUILD | INF-65 |
+| INF-70 | cpu decode roofline program | [cpu-decode-roofline-program.md](cpu-decode-roofline-program.md) | Run C25-CPU-P0-STACK-CONFIRM (48T/96T 3p ABBA + 16c KLD on fccdd1f10), P5a threshold-THP/24T, P5b/P5c & POST1129-CPU-REBASELINE | INF-65 |
 | INF-77 | deepseek v41 flash evaluation | [deepseek-v41-flash-evaluation.md](deepseek-v41-flash-evaluation.md) | W5 closed INVALID; W5d baseline+MMID 10-24 ~10:00Z, C46 j64 repro 10-23 q2; rest held for AK kernel work; W8d ram_admit | INF-48, RTG-58 |
 | INF-79 | conversation stack (speech) | [speech-and-multimodal.md](speech-and-multimodal.md) | Qualify the repaired STT5 offline scorer, retain filed WER, then finish STT3 acceptance and STT7 predictions | — |
 | INF-80 | exl3 cpu mi210 implementation | [quantization-and-low-bit.md](quantization-and-low-bit.md) | EXL3-6c5a: emit epyc.exl3.measurement.v1 rows (10-04 copy + research data/exl3-6c5-quality), ingest, tick; 6c5b p1 margin | — |
 | INF-45 | numa placement and contention program | [numa-placement-and-contention.md](numa-placement-and-contention.md) | Run POST1129-NUMA-TOPOLOGY (96T local vs interleave vs 2x48T vs 4x24T), replacing E5 | — |
 | INF-48 | rocm verify profile backend | [rocm-kernel-authoring.md](rocm-kernel-authoring.md) | Run RF7-v2 d32k/128k e2e (C25-RF7-V2-SHARED-KV), finish tailfuse3 rms_norm+np4, close C24-HIP-BUGFIX-HYGIENE-1 unit test & #31898/#32065 | — |
-| INF-50 | speculative decoding mtp refresh | [speculative-decoding.md](speculative-decoding.md) | Run CPU Q38FN leg of C24-MTP-KVONLY-CATCHUP-SMOKE (test-llama-archs + 20p), then POST1129-CPU-SPECDEC-RECAL & DRAFT-HEAD-SVD-WIRE | — |
+| INF-50 | speculative decoding mtp refresh | [speculative-decoding.md](speculative-decoding.md) | Close C24-MTP-KVONLY-CATCHUP-SMOKE (GPU+CPU KEEP) via test-llama-archs 4-arch + 20p check; then POST1129-CPU-SPECDEC-RECAL | — |
 | INF-59 | yarn context extension research | [long-context-program.md](long-context-program.md) | Run YARN-NATIVE-WINDOW-GATE; then the REPL-EMB-A7 file + bounded-read probe (harness-program.md); ≥256k YaRN parked until C8-1 | RTG-58 |
 
 ## Rows (generated)

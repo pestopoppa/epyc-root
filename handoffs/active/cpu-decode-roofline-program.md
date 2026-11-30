@@ -1,11 +1,11 @@
 # CPU Decode Roofline Program — Qwen3.8-Flash-Next (qwen4exp) at the machine ceiling
-**Status**: ACTIVE (re-baselining post-2026-11-29 3× memory-bandwidth fix; candidate `v11-rc` = `C23 5b1b1b733` + `V6R-4c`)
+**Status**: ACTIVE (post-2026-11-29 DDR5-5600 `E22` era; C25 CPU P0 wave `#12a`–`#16b` HEAD `fccdd1f10` stacked `+28.79%` d26k decode / `+27.72%` pp on Q38FN 48T vs C24 `a9c9562ed`; `P5a` KEEP `GGML_NOHUGEPAGE=1` default-ON for interleaved 48T/96T)
 **Row**: INF-70
 **Domain**: inference-research
 
 **Model**: gpt-6.1-terra
 **Effort**: high
-**Scratch**: `/mnt/raid0/llm/tmp/cpu-roofline/`
+**Scratch**: `/mnt/raid0/llm/tmp/cpu-roofline/` · `/mnt/raid0/llm/tmp/c25-campaign-20261130/`
 
 > **Fold destination** (BRF-T7-F9, BRF-T7-1, route 1b, 2026-11-03): every former handoff of this plan target is a `## Track:` with its own gate marker: `cpu-decode-roofline-program`, `sarathi-serve-cpu-evaluation`, `moe-routing-tap-and-locality-measurement` (rows INF-49, INF-72 retired into INF-70). The former `cpu-decode-roofline-program.md` body is `## Track: cpu-decode-roofline-program`; tracks those handoffs already had are lifted verbatim after their owner.
 
@@ -89,6 +89,7 @@ per launch · no hot absolute compared against a cold one.
       · model: Qwen3.8-Flash-Next (Q38FN) UD-IQ4_XS + MTP · build: experimental C24 indexer cache on `5b1b1b733` · metric: d32k/d64k decode tok/s (higher is better) · rule: keep if >= 1.05x d32k and 0 diffs · region: CPU 48T half and 96T whole-host · est: 50 min
       · inputs: `scripts/session/preflight_membw.sh` `handoffs/active/cpu-decode-roofline-program.md`
       · pointer: `handoffs/active/cpu-decode-roofline-program.md` (INF-70; Tier-2 Q38FN roofline target)
+  - 2026-11-30 (Ckpt #3, `5c73eb80e` `QSA_IDXK_CACHE` + `fccdd1f10`, `step16b_sparse_v2_48t.json`): `test-qsa-idxk-cache` PASS (3.67M/18x bitwise); KLD 100% identical (`0.045122`); stacked d26k `+28.79%`. Open: isolated d32k/64k 3p ABBA + IQ3_S/96T striping.
 
 - [ ] **Q38P-1-POST1129** [inference] Measure `Q38FN` UD-IQ4_XS MTP step bytes, expert union, tokens/step, and effective streaming GB/s on `C23` (`5b1b1b733`) at post-2026-11-29 485-539 GB/s (replacing pre-reboot `Q38P-1` r4 killed by 2.05% vs 2.00% reconciliation; widen reconciliation gate to <= 3.0% for profiled-eval overhead) to unblock `Q38P-2`.
       · done when: profiled plain vs MTP d4 per-op bytes, expert union size, and achieved GB/s (reconciliation <= 3.0%) are filed and `Q38P-2` is decided
@@ -107,6 +108,7 @@ per launch · no hot absolute compared against a cold one.
       · gate: POST1129-CPU-REBASELINE        · inputs: `scripts/session/preflight_membw.sh` `handoffs/active/cpu-decode-roofline-program.md` `repos/epyc-orchestrator/orchestration/model_registry.yaml`
       · model: Q38FN UD-IQ4_XS and Qwen3.6-35B-A3B Q8_0 · build: C23 `5b1b1b733` CPU build (plus optional threshold patch) · metric: decode tok/s and dTLB miss rate (higher tok/s is better) · rule: keep policy achieving >= +1.5% tok/s with 0 NUMA stranding regression · region: CPU 48T half and 96T whole-host · est: 25 min
       · stop rule: stop-on-answer when 3 ABBA pairs complete with `preflight_membw.sh` >= 420 GB/s and DIMM temp < 80C; stop-on-futility if `FilePmdMapped == 0` under all arms or delta < +0.5% on pair 1; gate-class = futility-only
+  - 2026-11-30 (Ckpt #3 Step F2 `P5a`, `preflight_membw_cpu_wave.json` PASS 545 GB/s): Q38FN 48T `--no-mmap --interleave=0,1` `perf stat` — `NOHUGEPAGE=1` `tg64 +4.00%` (`22.94 vs 22.06`), `pp512 +1.26%` (`307.02 vs 303.20`) despite `28.16%` vs `2.63%` dTLB misses (`~1.5 MiB` experts strand on 1 node under 2 MiB THP) → **KEEP `GGML_NOHUGEPAGE=1` default-ON** for interleaved 48T/96T (`2026-11-30-c25-overnight.md` §8.3). Open: `<32 MiB` threshold THP, 24T/local + `mmap` `FilePmdMapped`, A3B, host DIMM.
 
 - [ ] **C24-ZEN5-Q80-IQ4XS-SIMD-SCALES** [inference] Eliminate the `iqk_gemm_kquants.cpp:1422` (`mul_mat_iq4_xs_r8_q8_k`) stack-union store-forwarding stall via ZMM permute/alignr (`#33255` principle) and port `#30036`'s `^0x80` + `comp`-seeded `6x32` ZMM `vpdpbusd` micro-kernel into `iqk_gemm_legacy_quants.cpp` for `Q8_0` verify `ne11 = 2..31`, then run a bounded Zen 5 smoke (`intake-3054`, `intake-3075`, `intake-3085`).
       · done when: `test-backend-ops` passes 100% for `IQ4_XS` and `Q8_0` across `ne11=1..64` and paired Zen 5 `Q38FN` + `Q8_0` `ne11=5,8,16` KEEP/DROP verdict is filed
@@ -233,6 +235,7 @@ per launch · no hot absolute compared against a cold one.
       **Next (2026-11-17, hygiene): STILL LIVE, LOW.** `GGML_STATIC_CHUNKS` does not exist on any current tree (grep of `ggml/src` on v10 is empty) — it is an unwritten two-line patch, so the work is: write it on a `llama.cpp-experimental` branch from C12 (`457d5fc523ba5cc687a333a588c1dc15db9346f4`), then queue one prefill (pp512, FA_EXT + GATED_DELTA_NET) A/B in the autokernel loop; decode is untouched by it. **DONE 2026-11-17:** patch `8c4bcfba05f49ff53b6b75dee599f54488c0f3a0` on `llama.cpp-experimental-wrap8-static-chunks-20261117` (off C12 457d5fc52, pushed to `fork`; the old `ops.cpp:9501/:11256` anchors had drifted to 10546/12400, helper declared above both). PUBLISHED as row `wrap8-static-chunks-ab-20261117` (Q38FN UD-IQ4_XS, llama-bench pp512,2048, same binary, env-only toggle, 5 blocks of ABBA; model/build identity above). stop-on-answer when all 20 visits are valid and RESULT.json is complete (KEEP iff identity holds, geomean >= 1.010, each cell >= 1.005, >= 4/5 blocks > 1.0, A-arm CV <= 1.0%); stop-on-futility on build/identity failure or running geomean < 1.002 after block 3; gate-class = futility-only. The box stays open until the row files its verdict.
   - 2026-11-17 `wrap8-static-chunks-ab-20261117`: **INCONCLUSIVE_NOISE**, rc=0; box stays OPEN pending the quieter rerun prescribed by the rule. Printed PPL and both chunk lines matched (final 2.7199); this is not a token/logit identity proof. Across five ABBA blocks, on/off prefill ratios were 0.9903 at 512 and 1.0417 at 2048 tokens, aggregate 1.0157, with 4/5 block geomeans above 1. The 512-token A-arm CV was 5.7245%, exceeding the 1% ceiling, so neither a keep nor a drop follows. Raw `results.jsonl` SHA-256 `ce5d81ee1a8d303b18b148b636f5904bab595c8acd236421e5182919a94a7dbe`; summary `RESULT.json` SHA-256 `d3847988539d135520e5f8671aca7e6d0a2715c2634e189fe791e78da397af7c`, both under `/mnt/raid0/llm/tmp/wrap8-static-chunks-ab-20261117/out/`. [belief: cc]
     Archived source evidence: `/mnt/raid0/llm/archive/scratch-vault/2026-11/wrap8-static-chunks-ab-20261117.v1.tar.gz`, SHA-256 `21544af57159cec082484782fe91bb5b232c6a0f6aad6c6dcb320b820c131bf0`.
+  - 2026-11-30 (Checkpoint #3, commit `#12a` `247beaf7e` on `llama.cpp-experimental-c24-tier1-20261129`, `/mnt/raid0/llm/tmp/c25-campaign-20261130/step16b_sparse_v2_48t.json`, `q38fn_f32ref_c2.logits`): Ported `GGML_STATIC_CHUNKS=1` (`8c4bcfba0`) onto C25; `329/329` CPU `GATED_DELTA_NET` TBO PASS; 5-way Q38FN 2-chunk KLD 100.000% identical to `ALL_OFF` (`Mean KLD 0.045122`, `EAR 95.175%`); stacked into `fccdd1f10` (`d1000` pp `+5.57%`, `d26000` pp `+27.72%`). Box stays OPEN pending isolated 5-block ABBA `pp512`/`pp2048` rerun (A-arm CV <= 1.0%) under post-2026-11-29 DDR5-5600 physics.
       · section: WRAP-1..WRAP-8 — derived actionables filed at the 2026-09-07 wrap-up sweep
 - [ ] **WRAP-9 — re-derive phase R WITHIN-ARM. ⚠ PART (b) IS ITSELF SUPERSEDED — do NOT restate the
       multiplier as `1.5149×`.**
@@ -359,6 +362,11 @@ per launch · no hot absolute compared against a cold one.
 - [ ] **DRAFTER-CCD-RESIDENCY** [non-inference] Compare resident and streaming layer subsets for a draft head after accounting for per-CCD weight duplication, KV and scratch. Isolate four-row blocking, worker pinning, barriers and THP; include a 27B bandwidth-bound negative control.
       · done when: Size working sets per CCD after KV and scratch. Baselines include current champion, NTA-only and unmodified OS page policy. Record realized page size and NUMA placement plus per-thread work; separate prefill, single-stream and drafts at a later prompt/width. Stop if LLC misses or matched-throughput intervals fail to improve, or if a negative control regresses.
       · gate: none        · inputs: `research/deep-dives/intake-nov27-kernel-systems/stage3-plan.md` `research/deep-dives/intake-nov27-kernel-systems/intake-3012.md`
+- [ ] **C25-CPU-P0-STACK-CONFIRM** [inference] Confirm C25 CPU P0 stack (`#12a`–`#16b` `fccdd1f10` + `P4` `c79afcb77`: `STATIC_CHUNKS`, `DRAFT_FA_SPLIT_KV`, `QSA_IDXK_CACHE`, `RMS_NORM` flatten, `TOPK_EXACT` V2, `FA_SPARSE_TOPK` v2, `KV_ONLY_CATCHUP`) via 3-pair ABBA at 48T/96T (`d1k`/`d26k`/`d64k`) + 16-chunk KLD, then promote KEEP levers to default-ON or `model_registry.yaml`.
+      · done when: 3-pair ABBA at 48T and 96T (d1k/d26k/d64k) under preflight_membw.sh >= 420 GB/s, 16-chunk KLD Pinsker PASS, and default-ON / model_registry.yaml wiring verdict are filed
+      · gate: none        · inputs: `scripts/session/preflight_membw.sh` `handoffs/active/cpu-decode-roofline-program.md` `progress/2026-11/2026-11-30-c25-overnight.md`
+      · model: Q38FN UD-IQ4_XS + MTP · build: C25 `bins/step16b_cpu_p0_final/bin` (`fccdd1f10`) vs C24 `a9c9562ed` · metric: d1k/d26k/d64k decode & pp tok/s (higher is better), 16-chunk KLD (lower is better) · rule: default-ON if d26k/d64k >= 1.10x, d1k >= 0.995x, KLD Pinsker PASS · region: CPU 48T half and 96T whole-host · est: 45 min
+      · stop rule: stop-on-answer at 3 ABBA pairs (48T+96T) >= 1.10x d26k/d64k, d1k >= 0.995x, 16-chunk KLD PASS; stop-on-futility if preflight < 420 GB/s, KLD fails, or 96T d26k < 1.03x pair 1; gate-class = futility-only
 
 ## Track: cpu-prefill-compute-large-models
 
