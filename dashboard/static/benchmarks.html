@@ -40,6 +40,8 @@
   input[type=search]:focus{outline:none;border-color:var(--accent)}
   .btn{background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:6px 10px;font:inherit;font-size:12px;cursor:pointer}
   .btn:hover{border-color:var(--accent)}
+  .btn-inline{background:rgba(96,165,250,.12);color:var(--accent);border:1px solid rgba(96,165,250,.35);border-radius:5px;padding:3px 8px;font:inherit;font-size:11.5px;cursor:pointer;margin-top:5px}
+  .btn-inline:hover{background:rgba(96,165,250,.22)}
   .summary{color:var(--muted);font-size:12px;margin-left:auto}
   .note{color:#f0c088;background:#2b1d12;border:1px solid #4d3518;border-radius:8px;padding:10px 14px;margin:0 0 14px;font-size:12.5px}
   .err-box{color:#fca5a5;background:#2a1215;border:1px solid #5c1f24;border-radius:8px;padding:12px 14px;margin:0 0 14px;font-size:13px}
@@ -70,6 +72,22 @@
   .depth-tbl th,.depth-tbl td{padding:4px 7px;border-bottom:1px solid var(--border)}
   .foot-note{margin-top:14px;padding:12px 14px;background:var(--panel);border:1px solid var(--border);border-radius:8px;font-size:12px;color:var(--muted)}
   .foot-note strong{color:var(--text)}
+  .era-list{display:grid;gap:10px;margin-top:18px}
+  details.era-acc{background:var(--panel);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+  details.era-acc summary{cursor:pointer;padding:11px 14px;font-weight:650;display:flex;justify-content:space-between;align-items:center;gap:12px;list-style:none}
+  details.era-acc summary::-webkit-details-marker{display:none}
+  details.era-acc summary:hover{background:var(--panel2)}
+  details.era-acc summary small{color:var(--muted);font-weight:400;font-size:12px}
+  .era-body{border-top:1px solid var(--border)}
+  dialog#model-modal{background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:12px;padding:0;width:min(1060px,calc(100% - 28px));max-height:88vh;overflow:auto;box-shadow:0 24px 80px rgba(0,0,0,.7)}
+  dialog#model-modal::backdrop{background:rgba(1,4,9,.75);backdrop-filter:blur(4px)}
+  .modal-hdr{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:var(--panel2);border-bottom:1px solid var(--border)}
+  .modal-body{padding:18px 20px}
+  .ctxnp-tbl{border-collapse:separate;border-spacing:6px;width:100%;margin:10px 0 16px}
+  .ctxnp-tbl th{background:var(--panel2);border:1px solid var(--border);border-radius:6px;padding:8px 10px;text-align:center}
+  .ctxnp-tbl tbody th{text-align:left;color:var(--text);min-width:150px}
+  .ctxnp-cell{border:1px solid var(--border);border-radius:7px;padding:9px 11px;min-width:150px;background:var(--bg)}
+  .ctxnp-cell.unm{border-style:dashed;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -87,12 +105,13 @@
 <script defer src="/nav.js"></script>
 <main>
   <div id="scoreboard-err" class="err-box" style="display:none"></div>
+  <div id="scoreboard-drift" class="note" style="display:none"></div>
 
   <section class="banner-grid" id="envelope-grid" aria-label="Hardware roofline and kernel tracks"></section>
 
   <div class="tabs" role="tablist">
     <button type="button" class="tab-btn active" data-tab="scoreboard" role="tab" aria-selected="true">Serving Scoreboard (Full Minutiae)</button>
-    <button type="button" class="tab-btn" data-tab="levers" role="tab" aria-selected="false">C25/C26 Kernel Levers</button>
+    <button type="button" class="tab-btn" data-tab="levers" role="tab" aria-selected="false">Kernel Levers &amp; Full History</button>
     <button type="button" class="tab-btn" data-tab="artifacts" role="tab" aria-selected="false">Artifact Inventory (Read-Only)</button>
   </div>
 
@@ -115,21 +134,20 @@
           <tr>
             <th>Surface</th>
             <th>Model &amp; Quant</th>
-            <th>Spec / Workload</th>
-            <th class="num">Frozen v10</th>
-            <th class="num">C25/C26 Candidate</th>
+            <th>Single-Stream (v10 → C26)</th>
+            <th>Concurrent / Multi-Slot</th>
             <th class="num">Prefill (pp)</th>
             <th>VRAM / RAM</th>
-            <th>Internal Minutiae &amp; Gates</th>
+            <th>Matrix &amp; Internal Minutiae</th>
           </tr>
         </thead>
-        <tbody id="sb-rows"><tr><td colspan="8">Loading…</td></tr></tbody>
+        <tbody id="sb-rows"><tr><td colspan="7">Loading…</td></tr></tbody>
       </table>
     </div>
     <div class="foot-note" id="sb-footnote" style="display:none"></div>
   </section>
 
-  <!-- TAB 2: KERNEL LEVER ATTRIBUTION -->
+  <!-- TAB 2: KERNEL LEVER ATTRIBUTION + FULL HISTORICAL ACCORDIONS -->
   <section id="pane-levers" class="pane">
     <div class="toolbar">
       <div class="seg" id="lever-filter" role="group" aria-label="Lever surface filter">
@@ -138,6 +156,7 @@
         <button type="button" data-lsurface="cpu">EPYC CPU</button>
       </div>
       <input id="lv-q" type="search" placeholder="Filter step, commit, lever, gate…">
+      <button type="button" class="btn" id="toggle-all-eras">Expand all historical eras</button>
       <span class="summary" id="lv-summary"></span>
     </div>
     <div class="tbl-wrap">
@@ -147,7 +166,7 @@
             <th>Step</th>
             <th>Surface</th>
             <th>Commit</th>
-            <th>Kernel Lever</th>
+            <th>Headline Kernel Lever</th>
             <th>Isolated Measured Impact</th>
             <th>Correctness / Resource Gate</th>
             <th>Verdict</th>
@@ -157,6 +176,7 @@
         <tbody id="lv-rows"></tbody>
       </table>
     </div>
+    <div class="era-list" id="era-accordions"></div>
   </section>
 
   <!-- TAB 3: READ-ONLY BENCHMARK ARTIFACT INVENTORY (PRESERVED) -->
@@ -174,6 +194,15 @@
     </div>
   </section>
 </main>
+
+<dialog id="model-modal" aria-label="Model ctx x np matrix and internal minutiae">
+  <div class="modal-hdr">
+    <strong id="modal-title">Model Workspace</strong>
+    <button type="button" class="btn" id="modal-close">Close (Esc)</button>
+  </div>
+  <div class="modal-body" id="modal-body"></div>
+</dialog>
+
 <script>
 (function () {
   "use strict";
@@ -183,6 +212,7 @@
   let sbSurface = "all";
   let lvSurface = "all";
   let allExpanded = false;
+  let erasExpanded = false;
   let artifactModels = [];
 
   /* Tabs */
@@ -242,7 +272,30 @@
       (rules ? `<div class="card" style="grid-column:1/-1"><h2><span>Optimal E22 NUMA Placement Rules</span><span class="meta">Preflight: <code>${esc(cpuInt.preflight_script || "")}</code></span></h2><div class="numa-strip">${rules}</div></div>` : "");
   }
 
-  function renderMinutiae(r) {
+  function renderCtxNpHtml(r) {
+    const m = r.ctx_np_matrix;
+    if (!m || !Array.isArray(m.rows) || !m.rows.length) return "";
+    const nums = [];
+    m.rows.forEach((rw) => (rw.cells || []).forEach((c) => { if (typeof c.num === "number" && c.num > 0) nums.push(c.num); }));
+    const maxN = Math.max(...nums, 1);
+    const head = `<tr><th>${esc(m.row_axis || "np")} \\ ${esc(m.col_axis || "ctx")}</th>${(m.columns || []).map((c) => `<th>${esc(c)}</th>`).join("")}</tr>`;
+    const body = m.rows.map((rw) => {
+      const tds = (rw.cells || []).map((c) => {
+        const ok = typeof c.num === "number" && c.num > 0;
+        const bg = ok ? ` style="background:rgba(52,211,153,${(0.06 + 0.24 * (c.num / maxN)).toFixed(2)})"` : "";
+        return `<td class="ctxnp-cell${ok ? "" : " unm"}"${bg}>` +
+          `<div class="cand">C26: ${esc(c.candidate || "—")}</div>` +
+          `<div class="v10" style="font-size:11.5px;margin-top:2px">v10: ${esc(c.v10 || "—")}</div>` +
+          (c.sub ? `<div class="meta" style="margin-top:4px">${esc(c.sub)}</div>` : "") +
+        `</td>`;
+      }).join("");
+      return `<tr><th>${esc(rw.row)}</th>${tds}</tr>`;
+    }).join("");
+    return `<div class="meta" style="margin-bottom:4px">${esc(m.metric_note || "")}</div>` +
+      `<div style="overflow-x:auto"><table class="ctxnp-tbl" data-no-sort="1"><thead>${head}</thead><tbody>${body}</tbody></table></div>`;
+  }
+
+  function renderMinutiaeBox(r) {
     const it = r.internal || {};
     const depths = (r.depth_points || []).map((pt) =>
       `<tr><td>${esc(pt.label)}</td><td>${esc(pt.v10)}</td><td class="cand">${esc(pt.candidate)}</td></tr>`
@@ -253,24 +306,44 @@
     const commits = (it.commits || []).map((c) => `<code>${esc(c)}</code>`).join(" · ");
     const flags = (it.flags || []).map((f) => `<code>${esc(f)}</code>`).join(" ");
     const artifacts = (it.artifacts || []).map((a) => `<code>${esc(a)}</code>`).join("<br>");
+    return (
+      (depths ? `<table class="depth-tbl" data-no-sort="1"><thead><tr><th>Cell / Workload</th><th>v10</th><th>C25/C26</th></tr></thead><tbody>${depths}</tbody></table>` : "") +
+      `<dl class="minutia-grid">` +
+        (it.port ? `<dt>Port</dt><dd><code>${esc(it.port)}</code></dd>` : "") +
+        (commits ? `<dt>Commits</dt><dd>${commits}</dd>` : "") +
+        (flags ? `<dt>Flags / Env</dt><dd>${flags}</dd>` : "") +
+        (it.gates ? `<dt>Gates</dt><dd>${esc(it.gates)}</dd>` : "") +
+        (artifacts ? `<dt>Artifacts</dt><dd>${artifacts}</dd>` : "") +
+        (handoffs ? `<dt>Handoffs</dt><dd>${handoffs}</dd>` : "") +
+      `</dl>`
+    );
+  }
 
+  function renderMinutiae(r) {
+    const it = r.internal || {};
     return (
       `<div class="meta">${esc(r.notes || "")}</div>` +
+      `<button type="button" class="btn-inline" data-open-modal="${esc(r.id)}">Open ctx × np popup</button>` +
       `<details class="minutia"${allExpanded ? " open" : ""}>` +
-        `<summary>Minutiae (${(r.depth_points || []).length} cells · ${(it.commits || []).length} commits · gates &amp; artifacts)</summary>` +
-        `<div class="minutia-box">` +
-          (depths ? `<table class="depth-tbl" data-no-sort="1"><thead><tr><th>Cell / Workload</th><th>v10</th><th>C25/C26</th></tr></thead><tbody>${depths}</tbody></table>` : "") +
-          `<dl class="minutia-grid">` +
-            (it.port ? `<dt>Port</dt><dd><code>${esc(it.port)}</code></dd>` : "") +
-            (commits ? `<dt>Commits</dt><dd>${commits}</dd>` : "") +
-            (flags ? `<dt>Flags / Env</dt><dd>${flags}</dd>` : "") +
-            (it.gates ? `<dt>Gates</dt><dd>${esc(it.gates)}</dd>` : "") +
-            (artifacts ? `<dt>Artifacts</dt><dd>${artifacts}</dd>` : "") +
-            (handoffs ? `<dt>Handoffs</dt><dd>${handoffs}</dd>` : "") +
-          `</dl>` +
-        `</div>` +
+        `<summary>Inline minutiae (${(it.commits || []).length} commits · gates &amp; artifacts)</summary>` +
+        `<div class="minutia-box">${renderMinutiaeBox(r)}</div>` +
       `</details>`
     );
+  }
+
+  function openModal(id) {
+    if (!scoreboard || !Array.isArray(scoreboard.rows)) return;
+    const r = scoreboard.rows.find((x) => x.id === id);
+    if (!r) return;
+    const dlg = document.getElementById("model-modal");
+    document.getElementById("modal-title").textContent = `${r.model} (${r.quant}) — ${r.spec}`;
+    document.getElementById("modal-body").innerHTML =
+      `<p style="margin-top:0;color:var(--muted)">${esc(r.public_summary || "")}</p>` +
+      `<h3 style="margin:12px 0 6px;font-size:14px">Full ctx × np Matrix</h3>` +
+      renderCtxNpHtml(r) +
+      `<h3 style="margin:14px 0 8px;font-size:14px">Internal Provenance, Gates &amp; Artifacts</h3>` +
+      `<div class="minutia-box" style="max-width:none">${renderMinutiaeBox(r)}</div>`;
+    if (dlg && typeof dlg.showModal === "function") dlg.showModal();
   }
 
   function renderScoreboard() {
@@ -279,39 +352,40 @@
     const rows = scoreboard.rows.filter((r) => {
       if (sbSurface !== "all" && r.surface !== sbSurface) return false;
       if (!q) return true;
-      const hay = JSON.stringify(r).toLowerCase();
-      return hay.includes(q);
+      return JSON.stringify(r).toLowerCase().includes(q);
     });
     const surfLabel = { gpu: "MI210 GPU", cpu: "EPYC CPU", hybrid: "Hybrid" };
     const statusLabel = { verified: "Verified E22", in_flight: "In-Flight", pre_e22: "Pre-E22" };
 
-    document.getElementById("sb-rows").innerHTML = rows.map((r) =>
-      `<tr>` +
+    document.getElementById("sb-rows").innerHTML = rows.map((r) => {
+      const ss = r.single_stream || { v10: r.v10_display, candidate: r.candidate_display };
+      const cc = r.concurrent || { label: "", v10: "—", candidate: "—" };
+      return `<tr>` +
         `<td><span class="badge b-${esc(r.surface)}">${esc(surfLabel[r.surface] || r.surface)}</span><br><span class="badge b-${esc(r.status)}" style="margin-top:4px">${esc(statusLabel[r.status] || r.status)}</span></td>` +
-        `<td><strong>${esc(r.model)}</strong><br><code>${esc(r.quant)}</code> <span class="meta">${esc(r.family || "")}</span></td>` +
-        `<td>${esc(r.spec)}<br><span class="meta">${esc(r.workload)}</span></td>` +
-        `<td class="num v10">${esc(r.v10_display)}</td>` +
-        `<td class="num"><span class="cand">${esc(r.candidate_display)}</span>${r.candidate_peak ? `<br><span class="meta">peak: ${esc(r.candidate_peak)}</span>` : ""}${r.gain_display ? `<br><span class="gain">${esc(r.gain_display)}</span>` : ""}</td>` +
+        `<td><a href="#" data-open-modal="${esc(r.id)}"><strong>${esc(r.model)}</strong></a><br><code>${esc(r.quant)}</code> <span class="meta">${esc(r.spec || "")}</span>${r.gain_display ? `<br><span class="gain">${esc(r.gain_display)}</span>` : ""}</td>` +
+        `<td><span class="cand">${esc(ss.candidate || "—")}</span><br><span class="meta">v10: ${esc(ss.v10 || "—")}</span></td>` +
+        `<td><span class="meta" style="display:block;font-size:11px">${esc(cc.label || "")}</span><span class="cand">${esc(cc.candidate || "—")}</span><br><span class="meta">v10: ${esc(cc.v10 || "—")}</span></td>` +
         `<td class="num">${esc(r.prefill_display || "—")}</td>` +
         `<td>${esc(r.memory_display || "—")}</td>` +
         `<td>${renderMinutiae(r)}</td>` +
-      `</tr>`
-    ).join("") || `<tr><td colspan="8">No matching scoreboard entries.</td></tr>`;
+      `</tr>`;
+    }).join("") || `<tr><td colspan="7">No matching scoreboard entries.</td></tr>`;
 
     const verified = rows.filter((r) => r.status === "verified").length;
     const inflight = rows.filter((r) => r.status === "in_flight").length;
-    document.getElementById("sb-summary").textContent = `${rows.length} entries (${verified} verified E22 · ${inflight} in-flight) · as of ${scoreboard.as_of || "?"}`;
+    document.getElementById("sb-summary").textContent = `${rows.length} models (${verified} verified E22 · ${inflight} in-flight) · as of ${scoreboard.as_of || "?"}`;
     if (window.epycEnhanceTables) window.epycEnhanceTables(document.getElementById("pane-scoreboard"));
   }
 
   function renderLevers() {
     if (!scoreboard || !Array.isArray(scoreboard.levers)) return;
     const q = (document.getElementById("lv-q").value || "").trim().toLowerCase();
-    const levers = scoreboard.levers.filter((l) => {
+    const filterFn = (l) => {
       if (lvSurface !== "all" && l.surface !== lvSurface) return false;
       if (!q) return true;
       return JSON.stringify(l).toLowerCase().includes(q);
-    });
+    };
+    const levers = scoreboard.levers.filter(filterFn);
     document.getElementById("lv-rows").innerHTML = levers.map((l) =>
       `<tr>` +
         `<td><strong>${esc(l.step)}</strong></td>` +
@@ -324,7 +398,32 @@
         `<td><a href="/?id=${encodeURIComponent(l.handoff || "")}"><code>${esc(l.handoff || "")}</code></a></td>` +
       `</tr>`
     ).join("") || `<tr><td colspan="8">No matching levers.</td></tr>`;
-    document.getElementById("lv-summary").textContent = `${levers.length} verified C25/C26 kernel levers`;
+
+    const eras = scoreboard.lever_history_eras || [];
+    let totalHist = 0;
+    const accEl = document.getElementById("era-accordions");
+    if (accEl) {
+      accEl.innerHTML = eras.map((era, idx) => {
+        const items = (era.items || []).filter(filterFn);
+        totalHist += items.length;
+        if (!items.length && q) return "";
+        const rowsHtml = items.map((it) =>
+          `<tr>` +
+            `<td><strong>${esc(it.step)}</strong></td>` +
+            `<td><span class="badge b-${esc(it.surface)}">${esc((it.surface || "").toUpperCase())}</span></td>` +
+            `<td><code>${esc(it.commit)}</code></td>` +
+            `<td>${esc(it.title)}</td>` +
+            `<td class="cand">${esc(it.impact)}</td>` +
+            `<td class="meta">${esc(it.gate)}</td>` +
+          `</tr>`
+        ).join("");
+        return `<details class="era-acc"${erasExpanded || idx === 0 ? " open" : ""}>` +
+          `<summary><span>${esc(era.title)}</span><small>${esc(era.subtitle || "")} (${items.length} shown) ▾</small></summary>` +
+          `<div class="era-body"><div class="tbl-wrap" style="border:0;border-radius:0"><table data-no-sort="1"><thead><tr><th>Step</th><th>Surface</th><th>Commit / Date</th><th>Engineering Lever</th><th>Measured Gain</th><th>Verification Gate</th></tr></thead><tbody>${rowsHtml}</tbody></table></div></div>` +
+        `</details>`;
+      }).join("");
+    }
+    document.getElementById("lv-summary").textContent = `${levers.length} headline levers · ${totalHist} historical ledger entries across ${eras.length} eras`;
     if (window.epycEnhanceTables) window.epycEnhanceTables(document.getElementById("pane-levers"));
   }
 
@@ -361,6 +460,27 @@
     ev.target.textContent = allExpanded ? "Collapse all minutiae" : "Expand all minutiae";
     renderScoreboard();
   });
+  const toggleErasBtn = document.getElementById("toggle-all-eras");
+  if (toggleErasBtn) {
+    toggleErasBtn.addEventListener("click", (ev) => {
+      erasExpanded = !erasExpanded;
+      ev.target.textContent = erasExpanded ? "Collapse historical eras" : "Expand all historical eras";
+      renderLevers();
+    });
+  }
+  document.addEventListener("click", (ev) => {
+    if (!ev.target || !ev.target.closest) return;
+    const trigger = ev.target.closest("[data-open-modal]");
+    if (trigger) {
+      ev.preventDefault();
+      openModal(trigger.getAttribute("data-open-modal"));
+      return;
+    }
+    const dlg = document.getElementById("model-modal");
+    if (ev.target.id === "modal-close" || ev.target === dlg) {
+      if (dlg && typeof dlg.close === "function") dlg.close();
+    }
+  });
 
   /* Fetch both panels independently so one dead artifact never kills the other */
   fetch("/api/serving_scoreboard").then((r) => r.json()).then((d) => {
@@ -368,10 +488,23 @@
       const box = document.getElementById("scoreboard-err");
       box.style.display = "block";
       box.textContent = "Serving scoreboard unavailable: " + (d && d.error ? d.error : "missing data/serving_scoreboard.json");
-      document.getElementById("sb-rows").innerHTML = `<tr><td colspan="8">Scoreboard unavailable</td></tr>`;
+      document.getElementById("sb-rows").innerHTML = `<tr><td colspan="7">Scoreboard unavailable</td></tr>`;
       return;
     }
     scoreboard = d;
+    if (Array.isArray(d._drift_warnings) && d._drift_warnings.length) {
+      const driftBox = document.getElementById("scoreboard-drift");
+      driftBox.style.display = "block";
+      driftBox.innerHTML = `<strong>Scoreboard / Webpage Drift Notice:</strong> ${d._drift_warnings.map(esc).join(" · ")} — update <code>data/serving_scoreboard.json</code> and run <code>python3 scripts/dashboard/export_amd_ai_lab.py</code>.`;
+    } else if (Array.isArray(d._inflight_scratch_commits) && d._inflight_scratch_commits.length) {
+      const driftBox = document.getElementById("scoreboard-drift");
+      driftBox.style.display = "block";
+      driftBox.style.background = "rgba(96,165,250,.10)";
+      driftBox.style.borderColor = "rgba(96,165,250,.35)";
+      driftBox.style.color = "#bfdbfe";
+      driftBox.innerHTML = `<strong>Live In-Flight Kernel Commits Ahead of Published Scoreboard Tip (${d._inflight_scratch_commits.length}):</strong> ` +
+        d._inflight_scratch_commits.map((c) => `<code>${esc(c.sha)}</code> ${esc(c.subject)}`).join(" · ");
+    }
     document.getElementById("era-sub").textContent = (d.era && d.era.label ? d.era.label : "E22") + " · as of " + (d.as_of || "");
     renderEnvelope(d);
     renderScoreboard();

@@ -1,9 +1,10 @@
 """Contract tests for the canonical E22 serving scoreboard, internal /benchmarks,
-and the outward-facing epyc-web / /amd-ai-lab/ publication pipeline.
+outward-facing epyc-web / /amd-ai-lab/ publication pipeline, and event-armed drift checks.
 """
 from __future__ import annotations
 
 import json
+import shutil
 import sys
 import tempfile
 import unittest
@@ -14,6 +15,7 @@ from dashboard import panels, server
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "scripts" / "dashboard"))
+import check_scoreboard_freshness as fresh_check  # noqa: E402
 import export_amd_ai_lab as exporter  # noqa: E402
 
 
@@ -25,12 +27,27 @@ class ServingScoreboardTests(unittest.TestCase):
 
         payload = server.serving_scoreboard_payload()
         self.assertEqual(payload.get("schema"), "epyc.serving_scoreboard.v1")
-        self.assertGreaterEqual(len(payload.get("rows") or []), 12)
-        self.assertGreaterEqual(len(payload.get("levers") or []), 10)
+        rows = payload.get("rows") or []
+        self.assertEqual(len(rows), 13, "expected 13 unified (model, surface) cards")
+        ids = {r["id"] for r in rows}
+        self.assertIn("gpu-qwen38-27b", ids)
+        self.assertNotIn("gpu-qwen38-27b-np4", ids, "single & concurrent should live on one card")
+
+        for r in rows:
+            self.assertIn("single_stream", r, f"missing single_stream on {r['id']}")
+            self.assertIn("ctx_np_matrix", r, f"missing ctx_np_matrix on {r['id']}")
+            self.assertTrue(r["ctx_np_matrix"].get("rows"), f"empty ctx_np_matrix on {r['id']}")
+
+        eras = payload.get("lever_history_eras") or []
+        self.assertGreaterEqual(len(eras), 4)
+        total_hist = sum(len(e.get("items") or []) for e in eras)
+        self.assertGreaterEqual(total_hist, 35)
+
         self.assertIn("_freshness", payload)
         self.assertTrue(payload["_freshness"]["artifact_present"])
         self.assertEqual(payload["_freshness"]["content"], "populated")
         self.assertEqual(payload["_freshness"]["staleness_class"], "fresh")
+        self.assertEqual(payload.get("_drift_warnings"), [])
         self.assertIn("serving_scoreboard", server.panel_envelopes())
 
     def test_missing_scoreboard_fails_honestly_not_empty(self):
@@ -42,9 +59,8 @@ class ServingScoreboardTests(unittest.TestCase):
                 self.assertIsNone(payload.get("rows"))
                 self.assertFalse(payload["_freshness"]["artifact_present"])
 
-    def test_public_export_strips_internal_paths_and_preserves_history(self):
+    def test_public_export_strips_internal_paths_and_carries_eras_and_matrices(self):
         raw_sb = json.loads((REPO / "data" / "serving_scoreboard.json").read_text(encoding="utf-8"))
-        # Confirm internal minutiae ARE present in canonical internal scoreboard
         self.assertIn("/mnt/raid0/", json.dumps(raw_sb))
 
         pub_catalog = json.loads(
@@ -56,7 +72,25 @@ class ServingScoreboardTests(unittest.TestCase):
         self.assertNotIn('"internal"', pub_text, "internal sub-object leaked to public catalog")
         self.assertNotIn('"internal_store"', pub_text, "internal store path leaked to public catalog")
         self.assertEqual(len(pub_catalog.get("scoreboard") or []), len(raw_sb["rows"]))
+        self.assertEqual(len(pub_catalog.get("lever_history_eras") or []), len(raw_sb["lever_history_eras"]))
         self.assertGreaterEqual(len(pub_catalog.get("records") or []), 7)
+
+    def test_freshness_checker_detects_unexported_drift(self):
+        self.assertEqual(fresh_check.check_scoreboard_drift(REPO), [])
+        with tempfile.TemporaryDirectory() as tmp:
+            troot = Path(tmp)
+            (troot / "data").mkdir(parents=True)
+            (troot / "dashboard" / "static" / "amd-ai-lab" / "data").mkdir(parents=True)
+            shutil.copy2(REPO / "data" / "serving_scoreboard.json", troot / "data" / "serving_scoreboard.json")
+            cat = json.loads(
+                (REPO / "dashboard" / "static" / "amd-ai-lab" / "data" / "catalog.json").read_text(encoding="utf-8")
+            )
+            cat["generated_at"] = "2026-09-25T00:00:00+00:00"
+            (troot / "dashboard" / "static" / "amd-ai-lab" / "data" / "catalog.json").write_text(
+                json.dumps(cat), encoding="utf-8"
+            )
+            issues = fresh_check.check_scoreboard_drift(troot, check_git_events=False)
+            self.assertTrue(any("generated_at differs" in i for i in issues), issues)
 
     def test_strip_internal_helper_recursively_sanitizes(self):
         sample = {

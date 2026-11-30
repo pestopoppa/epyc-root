@@ -111,24 +111,52 @@ def main(argv: list[str] | None = None) -> int:
         if issues:
             findings.append((repo, issues))
 
-    if not findings:
+    sb_checker = args.root.expanduser().resolve() / "scripts" / "dashboard" / "check_scoreboard_freshness.py"
+    sb_issues: list[str] = []
+    if sb_checker.exists() and (args.root.expanduser().resolve() / "data" / "serving_scoreboard.json").exists():
+        try:
+            import importlib.util
+            spec = importlib.util.spec_from_file_location("_sb_fresh", sb_checker)
+            if spec and spec.loader:
+                mod = importlib.util.module_from_spec(spec)
+                spec.loader.exec_module(mod)
+                sb_issues = list(mod.check_scoreboard_drift(args.root.expanduser().resolve()))
+        except Exception:
+            sb_issues = []
+
+    if not findings and not sb_issues:
         return 0
 
-    print("## README freshness warnings")
-    print()
-    print(
-        f"`check_readme_freshness.py` flagged {len(findings)} of "
-        f"{len(repos)} owned READMEs. Refreshing them is part of the "
-        "/wrap-up routine itself (step 4b) — there is no owning handoff, and "
-        "there should not be: this is a recurring obligation with no terminal "
-        "state, so it cannot be 'completed'."
-    )
-    print()
-    for repo, issues in findings:
-        print(f"- **{repo.name}** (`{repo / 'README.md'}`)")
-        for issue in issues:
-            print(f"  - {issue}")
-    print()
+    if findings:
+        print("## README freshness warnings")
+        print()
+        print(
+            f"`check_readme_freshness.py` flagged {len(findings)} of "
+            f"{len(repos)} owned READMEs. Refreshing them is part of the "
+            "/wrap-up routine itself (step 4b) — there is no owning handoff, and "
+            "there should not be: this is a recurring obligation with no terminal "
+            "state, so it cannot be 'completed'."
+        )
+        print()
+        for repo, issues in findings:
+            print(f"- **{repo.name}** (`{repo / 'README.md'}`)")
+            for issue in issues:
+                print(f"  - {issue}")
+        print()
+
+    if sb_issues:
+        print("## Dashboard & AMD AI Lab freshness warnings")
+        print()
+        print(
+            "Outward-facing `/amd-ai-lab/` (`epyc-web`) or `data/serving_scoreboard.json` "
+            "is behind recent kernel/registry updates. Refresh `data/serving_scoreboard.json` "
+            "and run `python3 scripts/dashboard/export_amd_ai_lab.py`:"
+        )
+        print()
+        for issue in sb_issues:
+            print(f"- {issue}")
+        print()
+
     return 0
 
 

@@ -74,6 +74,7 @@ def build_public_catalog(scoreboard: dict[str, Any], existing_catalog: dict[str,
         "hardware_envelope": pub["hardware_envelope"],
         "scoreboard": pub["rows"],
         "levers": pub["levers"],
+        "lever_history_eras": pub.get("lever_history_eras", []),
         "prompt_sensitivity_note": pub["prompt_sensitivity_note"],
         # Preserve historical frozen-v10 detailed study matrices/curves for modal tabs
         "records": existing_catalog.get("records", []),

@@ -1,6 +1,8 @@
 const grid = document.querySelector("[data-catalog-grid]");
 const envelopeGrid = document.querySelector("[data-envelope-grid]");
 const leversBody = document.querySelector("[data-levers-body]");
+const eraAccordions = document.querySelector("[data-era-accordions]");
+const toggleErasBtn = document.querySelector("[data-toggle-eras]");
 const trackPillsHost = document.querySelector("[data-track-pills]");
 const asOfEl = document.querySelector("[data-as-of]");
 const promptNoteEl = document.querySelector("[data-prompt-note]");
@@ -20,11 +22,14 @@ let catalog = null;
 let rows = [];
 let records = [];
 let levers = [];
+let leverEras = [];
+let erasExpanded = false;
 let selected = null;
 let filter = "all";
 let trackView = "both";
+let matrixTrack = "both";
 let query = "";
-let tab = "overview";
+let tab = "matrix";
 let mode = "unified";
 let metric = "perreq";
 
@@ -170,6 +175,42 @@ function surfaceChip(row) {
   return '<span class="chip chip-hybrid">HYBRID · IN-FLIGHT</span>';
 }
 
+function renderLaneBox(title, v10Val, candVal) {
+  if (trackView === "production") {
+    return (
+      '<div class="lane-box"><div class="lane-hdr"><span>' +
+      esc(title) +
+      '</span></div><div class="lane-single prod">' +
+      esc(v10Val || "—") +
+      "</div></div>"
+    );
+  }
+  if (trackView === "champion") {
+    return (
+      '<div class="lane-box"><div class="lane-hdr"><span>' +
+      esc(title) +
+      '</span></div><div class="lane-single">' +
+      esc(candVal || "—") +
+      "</div></div>"
+    );
+  }
+  return (
+    '<div class="lane-box">' +
+      '<div class="lane-hdr"><span>' +
+      esc(title) +
+      "</span></div>" +
+      '<div class="lane-vals">' +
+        "<div><small>Frozen v10</small><b>" +
+        esc(v10Val || "—") +
+        "</b></div>" +
+        '<div><small>C25/C26</small><b class="cand">' +
+        esc(candVal || "—") +
+        "</b></div>" +
+      "</div>" +
+    "</div>"
+  );
+}
+
 function renderCard(row) {
   const head = primaryHeadline(row);
   const gainCls =
@@ -178,22 +219,17 @@ function renderCard(row) {
       : row.status === "pre_e22"
         ? "gain-pill muted"
         : "gain-pill";
-  const compareHtml =
-    trackView === "both"
-      ? '<div class="track-compare">' +
-          '<div class="track-col prod"><span>Frozen v10</span><strong>' +
-          esc(row.v10_display || "—") +
-          "</strong></div>" +
-          '<div class="track-col cand"><span>C25/C26 Candidate</span><strong>' +
-          esc(row.candidate_display || "—") +
-          "</strong></div>" +
-        "</div>"
-      : "";
+  const ss = row.single_stream || { v10: row.v10_display, candidate: row.candidate_display };
+  const cc = row.concurrent || null;
 
   return (
     '<article class="card' +
     (row.status === "in_flight" ? " is-inflight" : "") +
-    '">' +
+    '" data-card-model="' +
+    esc(row.id) +
+    '" tabindex="0" role="button" aria-label="Open ' +
+    esc(row.model) +
+    ' ctx × np matrix">' +
       '<div class="card-top"><span class="family">' +
       esc(row.family) +
       "</span>" +
@@ -210,7 +246,7 @@ function renderCard(row) {
       '<div class="metric"><strong>' +
       esc(head.value) +
       "</strong></div>" +
-      '<div class="metric-note" style="margin-bottom:8px">' +
+      '<div class="metric-note" style="margin-bottom:6px">' +
       esc(head.label) +
       "</div>" +
       (row.gain_display
@@ -220,7 +256,12 @@ function renderCard(row) {
           esc(row.gain_display) +
           "</span></div>"
         : "") +
-      compareHtml +
+      '<div class="stream-lanes">' +
+        renderLaneBox("Single-Stream (np=1)", ss.v10, ss.candidate) +
+        (cc
+          ? renderLaneBox("Concurrent · " + (cc.label || "Multi-slot"), cc.v10, cc.candidate)
+          : "") +
+      "</div>" +
       '<div class="card-specs">' +
         (row.prefill_display && row.prefill_display !== "—"
           ? "<span>Prefill <b>" + esc(row.prefill_display) + "</b></span>"
@@ -235,11 +276,11 @@ function renderCard(row) {
           ? "Next milestone"
           : row.status === "pre_e22"
             ? "Pre-E22 baseline"
-            : "Verified E22",
+            : "Click card for ctx × np matrix",
       ) +
-      '</span><button data-model="' +
+      '</span><button type="button" data-model="' +
       esc(row.id) +
-      '">Explore workspace →</button></div>' +
+      '">ctx × np matrix →</button></div>' +
     "</article>"
   );
 }
@@ -274,7 +315,7 @@ function renderCatalog() {
     {
       key: "gpu",
       title: "AMD Instinct MI210 (64 GiB HBM2e · ROCm 6.2)",
-      subtitle: "~1,600 GB/s HBM2e · LLMs, vision & speech",
+      subtitle: "~1,600 GB/s HBM2e · Single-stream & concurrent on one card",
       cls: "catalog-group",
     },
     {
@@ -312,9 +353,8 @@ function renderCatalog() {
     .join("");
 }
 
-function renderLevers() {
-  if (!leversBody) return;
-  leversBody.innerHTML = levers
+function renderLeverRows(list) {
+  return list
     .map(
       (l) =>
         "<tr>" +
@@ -343,6 +383,33 @@ function renderLevers() {
     .join("");
 }
 
+function renderLevers() {
+  if (leversBody) {
+    leversBody.innerHTML = renderLeverRows(levers);
+  }
+  if (eraAccordions) {
+    eraAccordions.innerHTML = leverEras
+      .map(
+        (era, idx) =>
+          '<details class="era-acc"' +
+          (erasExpanded || idx === 0 ? " open" : "") +
+          ">" +
+            "<summary><span>" +
+            esc(era.title) +
+            "</span><small>" +
+            esc(era.subtitle || (era.items || []).length + " entries") +
+            " ▾</small></summary>" +
+            '<div class="era-acc-body"><div class="table-scroll"><table class="data-table levers-table">' +
+              "<thead><tr><th>Step</th><th>Surface</th><th>Commit / Date</th><th>Engineering Lever</th><th>Measured Gain</th><th>Verification Gate</th></tr></thead>" +
+              "<tbody>" +
+              renderLeverRows(era.items || []) +
+              "</tbody></table></div></div>" +
+          "</details>",
+      )
+      .join("");
+  }
+}
+
 function legacyStudyFor(row) {
   if (!row.legacy_catalog_id) return null;
   const rec = recordById(row.legacy_catalog_id);
@@ -350,6 +417,101 @@ function legacyStudyFor(row) {
   if (Array.isArray(rec.study) && rec.study.length) return { kind: "heatmap", rec };
   if (Array.isArray(rec.matrix) && rec.matrix.length) return { kind: "table", rec };
   return null;
+}
+
+function renderCtxNpMatrix(row) {
+  const m = row.ctx_np_matrix;
+  if (!m || !Array.isArray(m.rows) || !m.rows.length) {
+    return "";
+  }
+  const nums = [];
+  m.rows.forEach((r) =>
+    (r.cells || []).forEach((c) => {
+      if (typeof c.num === "number" && Number.isFinite(c.num) && c.num > 0) {
+        nums.push(c.num);
+      }
+    }),
+  );
+  const maxNum = Math.max(...nums, 1);
+
+  const head =
+    "<tr><th>" +
+    esc(m.row_axis || "np") +
+    " \\ " +
+    esc(m.col_axis || "Context") +
+    "</th>" +
+    (m.columns || []).map((c) => "<th>" + esc(c) + "</th>").join("") +
+    "</tr>";
+
+  const body = m.rows
+    .map((r) => {
+      const tds = (r.cells || [])
+        .map((c) => {
+          const hasNum = typeof c.num === "number" && Number.isFinite(c.num) && c.num > 0;
+          const style = hasNum
+            ? ' style="background:rgba(166,139,250,' +
+              (0.11 + 0.44 * (c.num / maxNum)).toFixed(2) +
+              ')"'
+            : "";
+          let inner = "";
+          if (matrixTrack === "production") {
+            inner = '<span class="cell-cand" style="color:#eeeff5">' + esc(c.v10 || "—") + "</span>";
+          } else if (matrixTrack === "champion") {
+            inner = '<span class="cell-cand">' + esc(c.candidate || "—") + "</span>";
+          } else {
+            inner =
+              '<span class="cell-cand">C26: ' +
+              esc(c.candidate || "—") +
+              "</span>" +
+              '<span class="cell-v10">v10: ' +
+              esc(c.v10 || "—") +
+              "</span>";
+          }
+          if (c.sub) {
+            inner += '<span class="cell-sub">' + esc(c.sub) + "</span>";
+          }
+          return (
+            '<td class="ctxnp-cell' +
+            (hasNum ? "" : " unmeasured") +
+            '"' +
+            style +
+            ">" +
+            inner +
+            "</td>"
+          );
+        })
+        .join("");
+      return "<tr><th>" + esc(r.row) + "</th>" + tds + "</tr>";
+    })
+    .join("");
+
+  return (
+    '<div class="controls">' +
+      "<div><strong>" +
+      esc(m.row_axis || "Concurrency") +
+      " × " +
+      esc(m.col_axis || "Context") +
+      '</strong><div class="muted">' +
+      esc(m.metric_note || "") +
+      "</div></div>" +
+      '<div class="segments" aria-label="Popup matrix track">' +
+        '<button data-mtrack="both" class="' +
+        (matrixTrack === "both" ? "active" : "") +
+        '">Both (v10 + C26)</button>' +
+        '<button data-mtrack="champion" class="' +
+        (matrixTrack === "champion" ? "active" : "") +
+        '">C25/C26 only</button>' +
+        '<button data-mtrack="production" class="' +
+        (matrixTrack === "production" ? "active" : "") +
+        '">Frozen v10 only</button>' +
+      "</div>" +
+    "</div>" +
+    '<div class="table-scroll"><table class="ctxnp-heatmap"><thead>' +
+    head +
+    "</thead><tbody>" +
+    body +
+    "</tbody></table></div>"
+  );
 }
 
 function renderHeatmap(rec) {
@@ -456,18 +618,26 @@ function renderCompareBars(row) {
   );
 }
 
+function openModelPopup(modelId) {
+  selected = rows.find((r) => r.id === modelId);
+  if (!selected) return;
+  tab = "matrix";
+  renderDetail();
+  dialog.showModal();
+}
+
 function renderDetail() {
   if (!selected) return;
   const legacy = legacyStudyFor(selected);
   const tabsList = [
-    ["overview", "E22 Comparison & Cells"],
-    ...(legacy ? [["legacy", "Historical v10 Study"]] : []),
+    ["matrix", "ctx × np Matrix"],
+    ...(legacy ? [["legacy", "Historical v10 KV Study"]] : []),
     ["notes", "Methodology & Notes"],
   ];
-  if (!tabsList.some(([id]) => id === tab)) tab = "overview";
+  if (!tabsList.some(([id]) => id === tab)) tab = "matrix";
 
   let panelHtml = "";
-  if (tab === "overview") {
+  if (tab === "matrix") {
     const depthRows = (selected.depth_points || [])
       .map(
         (p) =>
@@ -481,8 +651,9 @@ function renderDetail() {
       )
       .join("");
     panelHtml =
+      renderCtxNpMatrix(selected) +
       renderCompareBars(selected) +
-      "<h3>Measured breakdown</h3>" +
+      "<h3>Key configurations summary</h3>" +
       '<div class="table-scroll"><table class="data-table performance-grid">' +
         "<thead><tr><th>Configuration / Context Cell</th><th>Frozen Production v10</th><th>Unified C25/C26 Candidate</th></tr></thead>" +
         "<tbody>" +
@@ -597,13 +768,30 @@ document.addEventListener("click", (event) => {
     return;
   }
 
+  const toggleEras = event.target.closest("[data-toggle-eras]");
+  if (toggleEras) {
+    erasExpanded = !erasExpanded;
+    toggleEras.textContent = erasExpanded ? "Collapse eras" : "Expand all eras";
+    renderLevers();
+    return;
+  }
+
   const modelBtn = event.target.closest("[data-model]");
   if (modelBtn) {
-    selected = rows.find((r) => r.id === modelBtn.dataset.model);
-    if (!selected) return;
-    tab = "overview";
+    openModelPopup(modelBtn.dataset.model);
+    return;
+  }
+
+  const cardEl = event.target.closest("[data-card-model]");
+  if (cardEl && !event.target.closest("a")) {
+    openModelPopup(cardEl.dataset.cardModel);
+    return;
+  }
+
+  const mtrackBtn = event.target.closest("[data-mtrack]");
+  if (mtrackBtn) {
+    matrixTrack = mtrackBtn.dataset.mtrack;
     renderDetail();
-    dialog.showModal();
     return;
   }
 
@@ -627,6 +815,20 @@ document.addEventListener("click", (event) => {
   }
 });
 
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Enter" && event.key !== " ") return;
+  const cardEl =
+    event.target &&
+    event.target.matches &&
+    event.target.matches("[data-card-model]")
+      ? event.target
+      : null;
+  if (cardEl) {
+    event.preventDefault();
+    openModelPopup(cardEl.dataset.cardModel);
+  }
+});
+
 const searchInput = document.querySelector(".search input");
 if (searchInput) {
   searchInput.addEventListener("input", (event) => {
@@ -642,6 +844,7 @@ fetch("data/catalog.json")
     rows = Array.isArray(data.scoreboard) ? data.scoreboard : [];
     records = Array.isArray(data.records) ? data.records : [];
     levers = Array.isArray(data.levers) ? data.levers : [];
+    leverEras = Array.isArray(data.lever_history_eras) ? data.lever_history_eras : [];
     renderEnvelope();
     renderCatalog();
     renderLevers();

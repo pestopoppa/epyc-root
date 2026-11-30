@@ -1468,17 +1468,41 @@ def _serving_scoreboard_observation(data: dict, *, artifact_present: bool = True
             artifact_present=artifact_present, timestamp=None, source=None,
             populated=None, detail=data[READER_ERROR_KEY])
     rows = data.get("rows")
+    drift = data.get("_drift_warnings") or []
+    detail = data.get("error") or ("; ".join(drift) if drift else None)
     return panels.Observation(
         artifact_present=artifact_present,
         timestamp=_parse_semantic_timestamp(data.get("generated_at")),
         source="generated_at",
         populated=None if rows is None else bool(rows),
-        detail=data.get("error"),
+        detail=detail,
     )
+
+
+def _compute_scoreboard_drift(data: dict) -> tuple[list[str], list[dict]]:
+    helper = REPO / "scripts" / "dashboard" / "check_scoreboard_freshness.py"
+    if not helper.exists():
+        return [], []
+    try:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("_epyc_sb_fresh", helper)
+        if spec is None or spec.loader is None:
+            return [], []
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        drift = list(mod.check_scoreboard_drift(REPO, check_git_events=True))
+        inflight = list(mod.check_inflight_scratch_commits(data))
+        return drift, inflight
+    except Exception:
+        return [], []
 
 
 def serving_scoreboard_payload() -> dict:
     present, data = _read_serving_scoreboard()
+    if present and isinstance(data.get("rows"), list):
+        drift, inflight = _compute_scoreboard_drift(data)
+        data["_drift_warnings"] = drift
+        data["_inflight_scratch_commits"] = inflight
     data["_freshness"] = _panel_envelope(
         "serving_scoreboard", _serving_scoreboard_observation(data, artifact_present=present))
     return data
