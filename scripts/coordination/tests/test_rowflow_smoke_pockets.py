@@ -38,7 +38,7 @@ class SmokeFillOrder(unittest.TestCase):
             self.queue(rid, "0-23", f"2026-11-10T0{i}:00Z")
         logs = []
         placed = rf.place_smokes(self.flags, set(ALL), logs.append, dry=True)
-        self.assertEqual(placed, [("a", "116-119"), ("b", "140-143"), ("c", "164-167")])
+        self.assertEqual(placed, [("a", "116-119"), ("b", "164-167"), ("c", "188-191")])
         self.assertTrue(any(l.startswith("SMOKE-WAIT d:") for l in logs))   # every quarter whole: d waits, none broken
 
     def test_fifo(self):

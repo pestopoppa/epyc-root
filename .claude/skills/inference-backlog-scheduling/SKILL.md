@@ -37,18 +37,20 @@ and the derived plan is the tracked file `coordination/compute-calendar/CALENDAR
 ## 1. The model: bins, items, classes
 
 **Bins.** `q0`=0-23, `q1`=24-47, `q2`=48-71, `q3`=72-95 (claim physical cores; siblings follow);
-explicit lists such as `72-95`; whole host `0-95`; the MI210 (`mi210_0`) **with its host threads
-184-191, which are q3's SMT siblings**; host RAM (bookable ≈ 1069 GiB: 1133 total minus the 64 GiB
-`ram_admit` margin above earlyoom's 40 GiB trigger); time windows with a hard end; and **disk**
-(`/mnt/raid0`, floor 150 GiB free *after* the row's declared `est_output_GiB`; the trash on the
-same filesystem frees nothing until it is swept; see `references/disk-bin.md`, bought by raid0
-reaching 100 % and an ORCH ENOSPC on 10-27).
+explicit lists such as `48-95`; dual-half bins `half-gpu` (`q0+q1` = `0-47` + `mi210_0`) and `half-cpu`
+(`q2+q3` = `48-95`, clean fallback `q0+q2`/`q0+q3`); whole host `0-95`; the MI210 (`mi210_0`) **with its
+PCIe-local NUMA-1 host threads `136-143`, which are `q1`'s SMT siblings (physical cores `40-47`; verified
+`/sys/class/drm/card2/device`: `numa_node=1`, `local_cpulist=24-47,120-143`; D9-ack 2026-11-30)**; host RAM
+(bookable ≈ 1069 GiB: 1133 total minus the 64 GiB `ram_admit` margin above earlyoom's 40 GiB trigger); time
+windows with a hard end; and **disk** (`/mnt/raid0`, floor 150 GiB free *after* the row's declared
+`est_output_GiB`; the trash on the same filesystem frees nothing until it is swept; see
+`references/disk-bin.md`, bought by raid0 reaching 100 % and an ORCH ENOSPC on 10-27).
 
 **Items** are rows: `compute-flags/ready/<id>.json` (`epyc.row.v3`, new flow) or legacy FILLERS.md rows (18 columns; `validate_fillers.py`). Every measurement row's task text carries a **stop rule** (question, checkpoints, stop-on-answer / stop-on-futility; formal-gate cells futility-only) per `docs/guides/agent-workflows/measurement-sufficiency.md`; a row without one is not READY. What the packer reads:
 
 | Field | Meaning for packing |
 |---|---|
-| resources / substrate | the region shape: `qN`, a CPU list, `0-95`, `mi210_0,184-191`; `either` = place on whatever frees first |
+| resources / substrate | the region shape: `qN`, a CPU list, `half-gpu` (`mi210_0,0-47`), `half-cpu` (`48-95`), `0-95`, `mi210_0,136-143`; `either` = place on whatever frees first |
 | min window + duration | the smallest useful slice and the estimate; a run >1.5x estimate is a failure to explain |
 | peak host RAM GiB | private/anon peak **plus** file-mapped weights (mmap counts); DS41-1017 = 739 |
 | resumable vs atomic | resumable rows take any slice ≥ min-window and skip done work; atomic rows (e.g. KPF-64 arms, 4.1-6.6 h, fixed order) need the whole slice in one bin |
@@ -63,13 +65,15 @@ Threads default from affinity (`job_fence.py` sets `OMP_NUM_THREADS`, `GGML_N_TH
 
 | Row | Shape it gets | What stays free beside it |
 |---|---|---|
-| GPU correctness, build, qualification, production (`shape: gpu`) | MI210 + its host threads 184-191 | all of q0-q3 for CPU work (measured: GPU 100 % while 88-95 sit ~1 %) |
-| GPU timing / bench / profile / AK keep gate (`gpu-q3`, **NARROW**, operator 2026-11-05) | gpu-quiet + 184-191 + their SMT-sibling cores 88-95, **never the rest of q3** | 72-87 to any CPU row; q0-q2 unchanged. A row needing a quieter neighbourhood declares it: explicit regions (`mi210_0,72-95,184-191`) + `shape_override "operator: <who> <date>: <why>"`, honoured verbatim |
-| CPU single quarter | the declared quarter (q3 allowed for correctness) | the rest |
-| CPU multi-quarter (`multi-quarter(n)`) | **q0-q2 only** (keeper `ec6aba4b1`, rowflow2 decision 10): 88-95 are the cores behind the GPU host lane | q3 for GPU timing |
-| CPU timing | q0-q2; q3 only with gpu-quiet declared (a q3 timing grant shares 88-95 with the MI210 host lane; iqk-q8-prefill-ab-r6 ran 20-70 % slow beside a 27B reload) | — |
-| Whole host (`0-95`) | only rows that measure whole-host CPU serving (npd1-step5, `-t 48` interleaved), cite a decision-grade baseline, or carry an operator override; a 1-thread job gets a quarter at most | nothing |
-| Quiet host (gpu-quiet exclusive + 0-95) | decision-grade baselines and AK keep gates only | nothing |
+| GPU correctness, build, qualification, production (`shape: gpu`) | MI210 + its PCIe-local `q1` host threads `136-143` (legacy `mi210_0,184-191` remaps onto `136-143`) | all of `q0,q2,q3` + `q1` `24-39` for CPU work (measured: GPU 100 % while host cores sit ~1 %) |
+| GPU timing / bench / profile / AK keep gate (`gpu-q1`, **NARROW**, D9-ack 2026-11-30; backward-compat alias `gpu-q3`) | `gpu-quiet` + `136-143` + their SMT-sibling cores `40-47`, **never the rest of `q1`** | `24-39` (`q1` pocket, incl. `36-39` light pocket) to any CPU row; clean quarters `q0, q2, q3` (`72` cores) unchanged. A row needing a quieter neighbourhood declares it: explicit regions (`mi210_0,24-47,136-143`) + `shape_override "operator: <who> <date>: <why>"`, honoured verbatim |
+| Dual-half hybrid (`shape: half-gpu`, D9-ack 2026-11-30) | `q0+q1` (`0-47`, 48 physical cores, MI210-local `q1` + adjacent `q0`) + `mi210_0` + `136-143` | `half-cpu` (`q2+q3` = `48-95`, 48 physical cores) runs concurrently with zero conflict |
+| Dual-half CPU (`shape: half-cpu`, D9-ack 2026-11-30) | `q2+q3` (`48-95`, 48 physical cores; clean fallback `q0+q2` / `q0+q3`) | `half-gpu` (`q0+q1` + `mi210_0`) or `gpu` / `gpu-q1` (`q1` `40-47,136-143`) |
+| CPU single quarter | the declared quarter (`q0, q2, q3` preferred over `q1`; `q1` narrows to `24-39` while GPU queued) | the rest |
+| CPU multi-quarter (`multi-quarter(n)`) | **clean quarters `q0, q2, q3` only (72 cores)** (D9-ack 2026-11-30): `q1` `40-47` are the cores behind MI210 host threads `136-143` | `q1` (`40-47,136-143` GPU timing + `24-39` build/light pocket) |
+| CPU timing | `q0, q2, q3`; `q1` only with `gpu-quiet` declared (a `q1` timing grant shares `40-47` with the MI210 host lane) | — |
+| Whole host (`0-95`) | only rows that measure whole-host CPU serving (npd1-step5, `-t 48` interleaved across all 4 nodes), cite a decision-grade baseline, or carry an operator override; CPU-only host books `q0,q2,q3` + `24-35` (84 cores), leaving `36-39` light pocket + `40-47/136-143` GPU host free; a 1-thread job gets a quarter at most | `36-39` + `40-47/136-143` for CPU-only host; nothing for `bandwidth_heavy` / `quiet-host` with GPU |
+| Quiet host (`gpu-quiet` exclusive + `0-95`) | decision-grade baselines and AK keep gates only | nothing |
 
 - **Width beyond the evidence contract (CPU rows only, operator 2026-11-06):** a `multi-quarter(n)` declaration is
   admitted without `shape_override` when the spec carries `width_justification` (>= 20 chars naming why extra width
@@ -87,10 +91,11 @@ Threads default from affinity (`job_fence.py` sets `OMP_NUM_THREADS`, `GGML_N_TH
 - **Containers die with the row.** `filler_run15` labels containers the job starts (`epyc.filler.row=<id>`, `docker`
   shim) and stops + removes exactly those at STOP / hard end / exit (operator 2026-11-06). Containers carry
   `--cpuset-cpus "$FILLER_CPUS"`.
-- **Co-residency cost, measured 2026-10-22 (gpu-cpu-noise):** with every GPU thread pinned to 184-191, CPU decode
-  -0.7..-1.05 %, prefill -4.3..-4.8 %, variance not inflated; on the SMT channel (88-95 vs 184-191) prefill -9.6 %.
-  Whole-host CPU models eat it; partial-host models go off q3 when a GPU job is live. One ROCr thread escapes
-  `taskset`; pin with `HSA_OVERRIDE_CPU_AFFINITY_DEBUG=0` or `taskset -a -p` after health.
+- **Co-residency cost, measured 2026-10-22 (gpu-cpu-noise); migrated to PCIe-local `q1` 2026-11-30:** with every GPU
+  thread pinned to `136-143` (PCIe-local NUMA node 1 `q1`), CPU decode -0.7..-1.05 %, prefill -4.3..-4.8 %, variance not
+  inflated; on the SMT channel (`40-47` vs `136-143`) prefill -9.6 %. Whole-host CPU models eat it; partial-host models
+  go off `q1` when a GPU job is live (prefer clean quarters `q0, q2, q3`, or `half-cpu` `q2+q3` beside `half-gpu`
+  `q0+q1`). One ROCr thread escapes `taskset`; pin with `HSA_OVERRIDE_CPU_AFFINITY_DEBUG=0` or `taskset -a -p` after health.
 - **A correctness job that carries a cross-arm timing check** (overhead gate, M-vs-G ratio) is timing-sensitive for
   that check: book it with the GPU idle AND make the harness compare same-source arms in alternating order (ABAB).
   akx-lb3-2 was INVALID twice (co-tenant and quiet host) because of fixed arm order, not co-tenancy; fix = a
@@ -155,8 +160,9 @@ Each Codex worker reads ONE generated file, `compute-flags/BACKLOG-<worker>.md` 
 3. **Place, largest-and-stiffest first.** Order: quiet items into the windows they alone can use
    (night, early morning), then atomic long items wholly inside one bin (a 6.6 h arm on q0 for the
    night), then builds *before* the tests that `--precond-cmd` on them, then resumable fillers to
-   soak every remaining gap. Prefer parallel lanes: q0, q1, q2 each run their own chain while a
-   folded GPU chain owns q3 + MI210, or a no-fold GPU chain co-runs with a 0-95 correctness block.
+   soak every remaining gap. Prefer parallel lanes: `q0`, `q2`, `q3` each run their own chain while a
+   GPU timing chain (`gpu-q1`) owns `q1` (`40-47/136-143`) + MI210, OR dual-half packing runs `half-gpu`
+   (`q0+q1` = `0-47` + MI210) concurrently with `half-cpu` (`q2+q3` = `48-95`).
 4. **Size every window** as `end ≥ start + min_window + poll(45 s) + 60 s`, in practice
    `min + 300 s`. A window equal to the min is refused (`rc=3`) because the launcher sees the grant
    up to one poll late. Cap at the bin's hard end and skip if the cap leaves less than that.

@@ -753,17 +753,17 @@ def check_invariants(ticks, decisions, only=None):
                 v["INV-REGRANT"].append(f"{stamp} {g['id']} re-granted ({g['stop_released_before']} prior grant(s) released without .ended)")
             if c["threads"] is not None and c["threads"] <= 4 and hq >= set(QUARTERS):
                 v["INV-1THREAD"].append(f"{stamp} {g['id']} threads={c['threads']} holds whole host {','.join(sorted(holds))[:80]}")
-            if not c["evidence"] and (hq >= set(QUARTERS) or (c["gpu_uses"] and len(hq - {"q3"}) >= 1)):
+            if not c["evidence"] and (hq >= set(QUARTERS) or (c["gpu_uses"] and len(hq - {"q1"}) >= 1)):
                 v["INV-EVIDENCE"].append(f"{stamp} {g['id']} holds {','.join(sorted(hq))} without whole-host evidence "
                                          f"(declared shape={blob.get('manifest', {}).get('shape')!r}, threads={c['threads']})")
-            # GPU-timing q3 quiet
+            # GPU-timing q1 quiet (migrated from q3 -> PCIe-local q1)
             for oid, o in d["open_before"].items():
                 ob = rows.get(oid) or {}
                 oc = contract_lite(ob)
                 if oc["gpu_uses"] and oc["timing"] and oid != g["id"]:
-                    gq3 = tokens_to_cores(holds) & set(range(72, 96))
-                    if gq3 and (c["timing"] or "q3" in hq):
-                        v["INV-GPU-TIMING-Q3"].append(f"{stamp} {g['id']} (timing={c['timing']}) granted q3 cores beside GPU-timing {oid}")
+                    gq1 = tokens_to_cores(holds) & set(range(24, 48))
+                    if gq1 and (c["timing"] or "q1" in hq):
+                        v["INV-GPU-TIMING-Q3"].append(f"{stamp} {g['id']} (timing={c['timing']}) granted q1 cores beside GPU-timing {oid}")
                 # lock sets: the new grant vs every grant open before it
                 lc_new, xq_new = _lock_of(c, g, holds)
                 lc_old, xq_old = _lock_of(oc, o, set(o["holds"]))

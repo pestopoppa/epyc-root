@@ -54,19 +54,19 @@ def random_state(rng):
 
 
 def tokens(free):
-    """plan()'s token view of an abstract (regions-only) free set since e40203894 / fa37667a2: a free quarter frees its
-    24 core tokens + 16 sibling threads, a free gpu-quiet frees the MI210 host threads t184..t191."""
-    return rf.expand(free) | ({f"t{k}" for k in range(184, 192)} if rf.GPU in free else set())
+    """plan()'s token view of an abstract (regions-only) free set: a free quarter frees its
+    24 core tokens + 16 sibling threads, a free gpu-quiet frees the MI210 host threads t136..t143."""
+    return rf.expand(free) | ({f"t{k}" for k in range(136, 144)} if rf.GPU in free else set())
 
 
 def fits(c, free, ram, gpu_open):
-    """A candidate is placeable iff some option is within `free`, survives the bench/q3 rule and the RAM margin holds."""
+    """A candidate is placeable iff some option is within `free`, survives the bench/q1 rule and the RAM margin holds."""
     if ram - float(c["gib"]) < rf.RAM_MARGIN_GIB:
         return False
     for o in c["options"]:
         if not o or not o <= free:
             continue
-        if c["bench"] and gpu_open and "q3" in o:
+        if c["bench"] and gpu_open and "q1" in o:
             continue
         return True
     return False
@@ -127,38 +127,38 @@ class PlanProperties(unittest.TestCase):
     def test_starved_lane_first_then_rank_then_grant(self):
         # (iv) starved lane: lower lane_count wins the single free region
         # rank 10, not 1: since 47d40629a a rank < URGENT_RANK (10) beats lane starvation (asserted below)
-        a = cand("a", lane="cpu", lane_count=3, rank=rf.URGENT_RANK, options=[{"q1"}])
-        b = cand("b", lane="gpu", lane_count=0, rank=200, options=[{"q1"}])
-        assigned, idle, pending = rf.plan({"q1"}, [a, b], 1000)
+        a = cand("a", lane="cpu", lane_count=3, rank=rf.URGENT_RANK, options=[{"q2"}])
+        b = cand("b", lane="gpu", lane_count=0, rank=200, options=[{"q2"}])
+        assigned, idle, pending = rf.plan({"q2"}, [a, b], 1000)
         self.assertEqual([c["id"] for c, _ in assigned], ["b"])
         self.assertEqual([c["id"] for c in pending], ["a"])
         self.assertEqual(idle, {})
         # 47d40629a: an operator-urgent rank (< URGENT_RANK) beats the starved lane
-        a = cand("a", lane="cpu", lane_count=3, rank=1, options=[{"q1"}])
-        assigned, _, _ = rf.plan({"q1"}, [a, b], 1000)
+        a = cand("a", lane="cpu", lane_count=3, rank=1, options=[{"q2"}])
+        assigned, _, _ = rf.plan({"q2"}, [a, b], 1000)
         self.assertEqual([c["id"] for c, _ in assigned], ["a"])
         # equal lane_count: lower rank wins
-        a = cand("a", lane_count=1, rank=50, options=[{"q1"}])
-        b = cand("b", lane_count=1, rank=10, options=[{"q1"}])
-        assigned, _, _ = rf.plan({"q1"}, [a, b], 1000)
+        a = cand("a", lane_count=1, rank=50, options=[{"q2"}])
+        b = cand("b", lane_count=1, rank=10, options=[{"q2"}])
+        assigned, _, _ = rf.plan({"q2"}, [a, b], 1000)
         self.assertEqual([c["id"] for c, _ in assigned], ["b"])
         # equal rank: grant beats dryrun regardless of list order
-        a = cand("a", kind="dryrun", lane_count=1, rank=10, options=[{"q1"}])
-        b = cand("b", kind="grant", lane_count=1, rank=10, options=[{"q1"}])
+        a = cand("a", kind="dryrun", lane_count=1, rank=10, options=[{"q2"}])
+        b = cand("b", kind="grant", lane_count=1, rank=10, options=[{"q2"}])
         for order in ([a, b], [b, a]):
-            assigned, _, _ = rf.plan({"q1"}, order, 1000)
+            assigned, _, _ = rf.plan({"q2"}, order, 1000)
             self.assertEqual([c["id"] for c, _ in assigned], ["b"], order)
         # RAM: a row that would eat the margin stays pending with a RAM reason
-        big = cand("big", gib=500, options=[{"q1"}])
-        assigned, idle, pending = rf.plan({"q1"}, [big], 500)
+        big = cand("big", gib=500, options=[{"q2"}])
+        assigned, idle, pending = rf.plan({"q2"}, [big], 500)
         self.assertEqual(assigned, [])
-        self.assertIn("RAM", idle["q1"])
-        # bench + GPU grant open: q3 is withheld, with the reason
-        bench = cand("t", bench=True, options=[{"q3"}])
-        assigned, idle, _ = rf.plan({"q3"}, [bench], 1000, gpu_grant_open=True)
+        self.assertIn("RAM", idle["q2"])
+        # bench + GPU grant open: q1 is withheld, with the reason
+        bench = cand("t", bench=True, options=[{"q1"}])
+        assigned, idle, _ = rf.plan({"q1"}, [bench], 1000, gpu_grant_open=True)
         self.assertEqual(assigned, [])
-        self.assertIn("q3", idle["q3"])
-        assigned, _, _ = rf.plan({"q3"}, [bench], 1000, gpu_grant_open=False)
+        self.assertIn("q1", idle["q1"])
+        assigned, _, _ = rf.plan({"q1"}, [bench], 1000, gpu_grant_open=False)
         self.assertEqual(len(assigned), 1)
 
 
@@ -209,11 +209,11 @@ class Incident20261101(unittest.TestCase):
         # regions name; --claim-cpus books cpus only while the engine still region-locks the claim, and filler_run15.sh
         # carries GRANT_CPUS (it locks only the grant's own cpus), so the claim books nothing. bench stays True.
         lp = self.gpu_launcher("gpu-excl", "--class gpu --gpu-quiet exclusive --claim-cpus 0-95")
-        gd = {"regions": "mi210_0,184-191", "launcher": {"path": lp}}
+        gd = {"regions": "mi210_0,136-143", "launcher": {"path": lp}}
         opts, bench = rf.row_shape(gd)
-        self.assertEqual(opts, [frozenset({rf.GPU} | {f"t{k}" for k in range(184, 192)})])
+        self.assertEqual(opts, [frozenset({rf.GPU} | {f"t{k}" for k in range(136, 144)})])
         self.assertTrue(bench)
-        self.assertEqual(rf.grant_regions(gd, opts[0]), "mi210_0,184-191")
+        self.assertEqual(rf.grant_regions(gd, opts[0]), "mi210_0,136-143")
 
     def test_gpu_parser_flag_qual_interpreter(self):
         lp = self.gpu_launcher("gpu-qi", "--class gpu --qual-interpreter python3 --requires-tool /usr/bin/python3")
@@ -223,10 +223,10 @@ class Incident20261101(unittest.TestCase):
         lp2 = self.gpu_launcher("gpu-nofold", "--class gpu --no-fold-siblings --qual-interpreter python3")
         o2 = rf.parse_launcher(lp2)
         self.assertTrue(o2["nofold"])
-        opts, _ = rf.row_shape({"regions": "mi210_0,184-191", "launcher": {"path": lp2}})
-        # fa37667a2: gpu-quiet + the MI210 host threads t184..t191 only; q3 itself stays usable
-        self.assertEqual(opts, [frozenset({rf.GPU} | {f"t{k}" for k in range(184, 192)})], "q3 must stay usable for correctness rows")
-        self.assertNotIn("q3", opts[0])
+        opts, _ = rf.row_shape({"regions": "mi210_0,136-143", "launcher": {"path": lp2}})
+        # gpu-quiet + the MI210 host threads t136..t143 only; q1 itself stays usable
+        self.assertEqual(opts, [frozenset({rf.GPU} | {f"t{k}" for k in range(136, 144)})], "q1 must stay usable for correctness rows")
+        self.assertNotIn("q1", opts[0])
 
     def test_fetch_only_row_held_a_quarter_underused(self):
         cpus = list(range(48, 72)) + list(range(144, 168))

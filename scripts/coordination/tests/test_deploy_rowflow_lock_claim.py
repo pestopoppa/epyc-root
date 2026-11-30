@@ -18,7 +18,7 @@ if "claim" in sys.argv:
     n = len([l for l in open(log) if " claim " in " " + l])
     if n <= int(os.environ.get("STUB_REFUSE", "0")):
         print("LIGHT-REFUSED another light claim is open", file=sys.stderr); sys.exit(2)
-    print("BUILD-GRANT build-tester-1 regions=84-87")
+    print("BUILD-GRANT build-tester-1 regions=36-39")
 '''
 
 
@@ -32,24 +32,23 @@ class DeployLockClaim(unittest.TestCase):
         os.chmod(stub, os.stat(stub).st_mode | stat.S_IEXEC)
         self.log = os.path.join(self.d, "stub.log")
         self.env = dict(os.environ, ROWFLOW_FLAGS=self.flags, STUB_LOG=self.log, DEPLOY_LIGHT_RETRY_S="0", USER="tester")
+        # Hermetic temp repo holding this tree's deploy_rowflow.sh so tests work pre- and post-commit.
+        import shutil
+        subprocess.run(["git", "init", "-q", self.d], check=True)
+        os.makedirs(os.path.join(self.d, "scripts", "coordination", "rowflow"), exist_ok=True)
+        shutil.copy(DEPLOY, os.path.join(self.d, "scripts", "coordination", "rowflow", "deploy_rowflow.sh"))
+        subprocess.run(["git", "-C", self.d, "add", "scripts"], check=True)
+        subprocess.run(["git", "-C", self.d, "-c", "user.name=t", "-c", "user.email=t@t",
+                        "commit", "-q", "-m", "deploy fixture"], check=True)
 
     def run_deploy(self, *args, **env):
-        return subprocess.run(["bash", DEPLOY, *args], env=dict(self.env, **env), capture_output=True, text=True, timeout=60)
+        extra = () if ("--ref" in args or "--repo" in args) else ("--ref", "HEAD", "--repo", self.d)
+        return subprocess.run(["bash", DEPLOY, *extra, *args], env=dict(self.env, **env), capture_output=True, text=True, timeout=60)
 
     def calls(self):
         return open(self.log).read().splitlines() if os.path.exists(self.log) else []
 
     def test_second_deploy_is_refused_by_the_flock(self):
-        subprocess.run(["git", "init", "-q", self.d], check=True)
-        subprocess.run(["git", "-C", self.d, "-c", "user.name=t", "-c", "user.email=t@t",
-                        "commit", "-q", "--allow-empty", "-m", "fixture"], check=True)
-        # Bootstrap pins and validates the deploy script before acquiring the lock.
-        os.makedirs(os.path.join(self.d, "scripts", "coordination", "rowflow"))
-        import shutil
-        shutil.copy(DEPLOY, os.path.join(self.d, "scripts", "coordination", "rowflow", "deploy_rowflow.sh"))
-        subprocess.run(["git", "-C", self.d, "add", "scripts"], check=True)
-        subprocess.run(["git", "-C", self.d, "-c", "user.name=t", "-c", "user.email=t@t",
-                        "commit", "-q", "-m", "deploy fixture"], check=True)
         fd = os.open(os.path.join(self.flags, ".deploy_rowflow.lock"), os.O_CREAT | os.O_RDWR)
         fcntl.flock(fd, fcntl.LOCK_EX)
         try:
@@ -63,9 +62,9 @@ class DeployLockClaim(unittest.TestCase):
     def test_light_claim_taken_gate_prefix_and_released_on_exit(self):
         r = self.run_deploy("--selftest-claim", "--by", "pipeline-mgmt")
         self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertIn("GATE_PREFIX=nice -n 19 taskset -c 84-87", r.stdout)
+        self.assertIn("GATE_PREFIX=nice -n 19 taskset -c 36-39", r.stdout)
         c = self.calls()
-        self.assertTrue(any("claim --build --light --owner pipeline-mgmt --cpus 84-87 --minutes 15" in x for x in c), c)
+        self.assertTrue(any("claim --build --light --owner pipeline-mgmt --cpus 36-39 --minutes 15" in x for x in c), c)
         self.assertTrue(any(x.endswith("release build-tester-1 --by pipeline-mgmt --reason deploy-gate-done") or
                             "release build-tester-1 --by pipeline-mgmt" in x for x in c), c)
 

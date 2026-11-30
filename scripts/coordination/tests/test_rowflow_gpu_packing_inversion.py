@@ -29,7 +29,7 @@ def gpu_row(rid, rank=30, mins=40):
 
 
 def drain_row(rank=30):
-    return cand("draftfa", [{"q0", "q1", "q2"}], rank, shape="multi-quarter(3)", since=NOW - 3 * 3600, window=3 * 3600)
+    return cand("draftfa", [{"q0", "q2", "q3"}], rank, shape="multi-quarter(3)", since=NOW - 3 * 3600, window=3 * 3600)
 
 
 def quarter_rows():
@@ -37,8 +37,8 @@ def quarter_rows():
            [cand("dcp12", [set(rf.QUARTERS) | {rf.GPU}], 57, shape="quiet-host", window=3 * 3600)]
 
 
-FREE = rf.expand({"q1", "q3"}) | {rf.GPU} | {f"t{k}" for k in range(184, 192)}
-ENDS = {r: T for r in rf.expand({"q0", "q2"})}
+FREE = rf.expand({"q1", "q2"}) | {rf.GPU} | {f"t{k}" for k in range(136, 144)}
+ENDS = {r: T for r in rf.expand({"q0", "q3"})}
 
 
 def run(rows):

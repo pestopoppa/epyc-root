@@ -25,14 +25,14 @@ def scenario():
     gq3 = set(rf.GPU_Q3_TOKENS)
     end = NOW + 2 * H
     busy = rf.expand({"q0", "q1", "q2", "q3"})
-    free = {rf.GPU} | {f"t{k}" for k in range(184, 192)}
+    free = {rf.GPU} | {f"t{k}" for k in range(136, 144)}
     rows = [cand("ak-quiet", [{rf.GPU, "q0", "q1", "q2", "q3"}], rank=2, shape="quiet-host", est=1500),
             cand("g-busy", [gq3], rank=40, shape="gpu-q3", est=1700, bench=True),
             cand("g-port", [{rf.GPU}], rank=41, shape="gpu", ports=[8099]),
             cand("g-ram", [{rf.GPU}], rank=42, shape="gpu", gib=10 ** 6),
             dict(cand("g-late", [{rf.GPU}], rank=44, shape="gpu", est=10 * H), min_window_s=5 * H)]
     kw = dict(now=NOW, grant_ends=[end], held_ports=[8099], region_ends={t: end for t in busy},
-              region_holders={"q0": "x0", "q1": "x1", "q2": "x2", "q3": "afc-mild"})
+              region_holders={"q0": "x0", "q1": "afc-mild", "q2": "x2", "q3": "x3"})
     return free, rows, kw, end
 
 
@@ -78,10 +78,10 @@ class PlanUnchanged(unittest.TestCase):
         self.assertEqual(got, ([], ["ak-quiet", "g-port", "g-ram", "g-busy", "g-late"], "ak-quiet", {}))
 
     def test_fixpoint_snapshot(self):
-        rows = [cand("a", [{"q0"}, {"q1"}, {"q2"}, {"q3"}], rank=5), cand("b", [{"q1"}], rank=6),
-                cand("c", [{rf.GPU}], rank=7, shape="gpu"), cand("d", [{"q2"}], rank=8, gib=10 ** 6)]
-        got = self.snap({"q0", "q1", "q2", rf.GPU}, rows, 500, now=NOW)
-        self.assertEqual(got, ([("a", ["q0"]), ("b", ["q1"]), ("c", [rf.GPU])], ["d"], None, {}))
+        rows = [cand("a", [{"q0"}, {"q1"}, {"q2"}, {"q3"}], rank=5), cand("b", [{"q2"}], rank=6),
+                cand("c", [{rf.GPU}], rank=7, shape="gpu"), cand("d", [{"q3"}], rank=8, gib=10 ** 6)]
+        got = self.snap({"q0", "q2", "q3", rf.GPU}, rows, 500, now=NOW)
+        self.assertEqual(got, ([("a", ["q0"]), ("b", ["q2"]), ("c", [rf.GPU])], ["d"], None, {}))
 
 
 def plan_drain_id():

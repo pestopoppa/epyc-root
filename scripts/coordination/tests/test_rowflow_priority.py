@@ -14,7 +14,7 @@ import rowflow as rf  # noqa: E402
 NOW = 1_000_000.0
 QUARTER_OPTS = [frozenset({q}) for q in sorted(rf.QUARTERS)]
 HOST_OPT = [frozenset(rf.QUARTERS)]
-GPU_OPT = [frozenset({rf.GPU, "q3"})]   # a GPU row whose reviewed legacy engine books q3 + the MI210
+GPU_OPT = [frozenset({rf.GPU, "q1"})]   # a GPU row whose reviewed legacy engine books q1 + the MI210
 
 
 def cand(rid, opts, rank, lane="cpu", lane_count=0, **kw):
@@ -30,27 +30,27 @@ def ids(out):
 
 class UrgentBeatsStarvation(unittest.TestCase):
     def test_rank1_cpu_row_beats_starved_gpu_lane(self):
-        # q3 + the MI210 free; the starved GPU lane's rank-100 row would take q3 + gpu and leave the pilot nothing
-        # GPU-Q3-GUARD (D9 2026-11-18): with a GPU row queued the CPU pilot gets q3-narrow (72-87), so it declares 16 threads
+        # q1 + the MI210 free; the starved GPU lane's rank-100 row would take q1 + gpu and leave the pilot nothing
+        # GPU-Q1-GUARD: with a GPU row queued the CPU pilot gets q1-narrow (24-39), so it declares 16 threads
         pilot = cand("brf-exp09-pilot", QUARTER_OPTS, 1, lane_count=27, threads=16)
         gpu = cand("gpu-row", GPU_OPT, 100, lane="gpu", lane_count=10)
-        out, _, pend = rf.plan({"q3", rf.GPU}, [gpu, pilot], 1000, now=NOW)
+        out, _, pend = rf.plan({"q1", rf.GPU}, [gpu, pilot], 1000, now=NOW)
         self.assertEqual(ids(out)[0], "brf-exp09-pilot")
-        self.assertEqual([set(rf.expand(o)) for c, o in out if c["id"] == "brf-exp09-pilot"], [set(rf.Q3_NARROW)])
+        self.assertEqual([set(rf.expand(o)) for c, o in out if c["id"] == "brf-exp09-pilot"], [set(rf.Q1_NARROW)])
         self.assertIn("gpu-row", [c["id"] for c in pend])
 
     def test_old_order_would_have_lost(self):
         # control: with a non-urgent rank the starved lane still goes first (fairness kept for ordinary ranks)
         pilot = cand("p", QUARTER_OPTS, 20, lane_count=27)
         gpu = cand("gpu-row", GPU_OPT, 100, lane="gpu", lane_count=10)
-        out, _, _ = rf.plan({"q3", rf.GPU}, [gpu, pilot], 1000, now=NOW)
+        out, _, _ = rf.plan({"q1", rf.GPU}, [gpu, pilot], 1000, now=NOW)
         self.assertEqual(ids(out), ["gpu-row"])
 
     def test_equal_urgent_rank_keeps_starvation_fairness(self):
         a = cand("cpu-a", QUARTER_OPTS, 1, lane_count=27)
         b = cand("gpu-b", GPU_OPT, 1, lane="gpu", lane_count=10)
         self.assertLess(rf.plan_order(b), rf.plan_order(a))
-        out, _, _ = rf.plan({"q3", rf.GPU}, [a, b], 1000, now=NOW)
+        out, _, _ = rf.plan({"q1", rf.GPU}, [a, b], 1000, now=NOW)
         self.assertEqual(ids(out), ["gpu-b"])
 
     def test_urgent_rows_ordered_by_rank_then_lane(self):

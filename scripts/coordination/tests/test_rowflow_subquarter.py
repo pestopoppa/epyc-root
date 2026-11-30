@@ -35,9 +35,9 @@ class SubQuarter(unittest.TestCase):
         self.assertEqual(rf.grant_regions({"regions": "any-cpu-quarter"}, o), "0,1,2,3,96,97,98,99")
 
     def test_gpu_row_holds_host_threads_not_q3(self):
-        (o,) = shape(cls="gpu", regions="mi210_0,184-187")
-        self.assertEqual(o, frozenset({rf.GPU} | T(184, 185, 186, 187)))
-        self.assertNotIn("q3", o)
+        (o,) = shape(cls="gpu", regions="mi210_0,136-139")
+        self.assertEqual(o, frozenset({rf.GPU} | T(136, 137, 138, 139)))
+        self.assertNotIn("q1", o)
 
     def test_whole_quarter_row_unchanged(self):
         opts = shape()
@@ -70,7 +70,7 @@ class SubQuarter(unittest.TestCase):
 
 
 
-def gshape(regions="mi210_0,184-191", claim="", gq="exclusive", engine_text=None, nofold=False):
+def gshape(regions="mi210_0,136-143", claim="", gq="exclusive", engine_text=None, nofold=False):
     import tempfile
     o = {"class": "gpu", "gpu_quiet": gq, "claim_cpus": claim, "nofold": nofold, "engine": "/nonexistent/filler_run15.sh"}
     if engine_text is not None:
@@ -81,35 +81,35 @@ def gshape(regions="mi210_0,184-191", claim="", gq="exclusive", engine_text=None
 
 
 class GpuHostThreads(unittest.TestCase):
-    """ws58 2026-11-02 18:21Z: inf22-m4-aa-np4-r6 (mi210_0,184-191, --claim-cpus 72-95) waited on q3 behind a host row."""
+    """ws58 2026-11-02 18:21Z: inf22-m4-aa-np4-r6 waited on GPU host quarter behind a host row."""
 
     def test_grant_cpus_engine_books_only_declared_host_threads(self):
-        (o,) = gshape(claim="72-95", engine_text="# GRANT_CPUS\n")
-        self.assertEqual(o, frozenset({rf.GPU} | T(*range(184, 192))))
+        (o,) = gshape(claim="24-47", engine_text="# GRANT_CPUS\n")
+        self.assertEqual(o, frozenset({rf.GPU} | T(*range(136, 144))))
         self.assertFalse(o & set(rf.QUARTERS) or o & set(rf.CORES))
 
     def test_legacy_engine_keeps_its_claim(self):
-        (o,) = gshape(claim="72-95")   # the snapshot engine still region-locks 72-95: booking must match it
-        self.assertEqual(o, frozenset({rf.GPU, "q3"}))
+        (o,) = gshape(claim="24-47")   # the snapshot engine still region-locks 24-47: booking must match it
+        self.assertEqual(o, frozenset({rf.GPU, "q1"}))
         # keeper class fix 2026-11-05: a claimless row is a grant-cpus contract (filler_run15 refuses a claimless
         # gpu exclusive row; it never defaults to 0-95) -> gpu-quiet + its host threads only
         (o,) = gshape(claim="", gq="exclusive")
-        self.assertEqual(o, frozenset({rf.GPU} | T(*range(184, 192))))
+        self.assertEqual(o, frozenset({rf.GPU} | T(*range(136, 144))))
 
     def test_nofold_or_claimless_legacy_row_locks_no_cpu(self):
         (o,) = gshape(nofold=True)
-        self.assertEqual(o, frozenset({rf.GPU} | T(*range(184, 192))))
+        self.assertEqual(o, frozenset({rf.GPU} | T(*range(136, 144))))
         (o,) = gshape(gq="shared")
-        self.assertEqual(o, frozenset({rf.GPU} | T(*range(184, 192))))
+        self.assertEqual(o, frozenset({rf.GPU} | T(*range(136, 144))))
 
     def test_explicit_cpu_region_claims_cpus(self):
-        # keeper class fix 2026-11-05: declared cpus beyond q3 are clipped without evidence; evidence keeps them
-        (o,) = gshape(regions="mi210_0,0-23,184-191", claim="0-23,184-191", engine_text="GRANT_CPUS")
-        self.assertEqual(o, frozenset({rf.GPU} | T(*range(184, 192))))
-        go = {"class": "gpu", "gpu_quiet": "exclusive", "claim_cpus": "0-23,184-191", "engine": "/nonexistent/x.sh"}
+        # keeper class fix 2026-11-05: declared cpus beyond q1 are clipped without evidence; evidence keeps them
+        (o,) = gshape(regions="mi210_0,0-23,136-143", claim="0-23,136-143", engine_text="GRANT_CPUS")
+        self.assertEqual(o, frozenset({rf.GPU} | T(*range(136, 144))))
+        go = {"class": "gpu", "gpu_quiet": "exclusive", "claim_cpus": "0-23,136-143", "engine": "/nonexistent/x.sh"}
         with mock.patch.object(rf, "engine_grant_cpus", return_value=True):
-            (o,) = rf.contract_of({"regions": "mi210_0,0-23,184-191", "baseline_ref": "r"}, go)["options"]
-        self.assertEqual(o, frozenset({rf.GPU, "q0"} | T(*range(184, 192))))
+            (o,) = rf.contract_of({"regions": "mi210_0,0-23,136-143", "baseline_ref": "r"}, go)["options"]
+        self.assertEqual(o, frozenset({rf.GPU, "q0"} | T(*range(136, 144))))
 
     def test_gpu_row_runs_beside_whole_host_row(self):
         host_busy = rf.expand(set(rf.QUARTERS))
@@ -122,51 +122,50 @@ class GpuHostThreads(unittest.TestCase):
 
     def test_whole_quarter_row_beside_gpu_host_threads(self):
         (g,) = gshape(engine_text="GRANT_CPUS")
-        free = ALL - set(g)   # GPU grant open on t184-191
-        out, _, _ = rf.plan(free, [cand("w", [frozenset({"q3"})])], 1000)
-        self.assertEqual([sorted(o) for _, o in out], [["q3"]])
+        free = ALL - set(g)   # GPU grant open on t136-143
+        out, _, _ = rf.plan(free, [cand("w", [frozenset({"q1"})])], 1000)
+        self.assertEqual([sorted(o) for _, o in out], [["q1"]])
 
     def test_quarter_with_a_busy_core_is_not_whole_free(self):
-        free = ALL - {"c88", "t184"}   # a sub-quarter row holds core 88 (+ its sibling)
-        out, _, pend = rf.plan(free, [cand("w", [frozenset({"q3"})])], 1000)
+        free = ALL - {"c40", "t136"}   # a sub-quarter row holds core 40 (+ its sibling)
+        out, _, pend = rf.plan(free, [cand("w", [frozenset({"q1"})])], 1000)
         self.assertEqual(out, [])
-        out, _, _ = rf.plan(free, [cand("s", shape("72-75"))], 1000)
+        out, _, _ = rf.plan(free, [cand("s", shape("24-27"))], 1000)
         self.assertEqual(len(out), 1)
 
     def test_grant_records_exact_cpu_list(self):
         self.assertEqual(rf.grant_cpus("q1"), "24-47,120-135")
-        self.assertEqual(rf.grant_cpus("mi210_0,184-191"), "184-191")
+        self.assertEqual(rf.grant_cpus("mi210_0,136-143"), "136-143")
         self.assertEqual(rf.grant_cpus("0,1,96,97"), "0,1,96,97")
         import tempfile
         d = tempfile.mkdtemp()
         os.makedirs(os.path.join(d, "grants"))
-        line = rf.write_grant(d, "r", "mi210_0,184-191", {rf.GPU} | T(184), 600)
+        line = rf.write_grant(d, "r", "mi210_0,136-143", {rf.GPU} | T(136), 600)
         # explicit-cpu regions: cpus= would repeat them, so the grant keeps exactly regions/start/end/holds
         self.assertEqual(sorted(kv.split("=", 1)[0] for kv in line.split()), ["end", "holds", "regions", "start"], line)
-        self.assertIn("holds=gpu-quiet,t184", line)
+        self.assertIn("holds=gpu-quiet,t136", line)
         line = rf.write_grant(d, "r", "mi210_0,q0", {rf.GPU, "q0"}, 600)
         self.assertTrue(line.endswith("cpus=0-23,96-111"), line)   # a quarter token expands: cpus= carries the list
 
     def test_gpu_row_with_reviewed_legacy_engine_books_q3_and_gpu(self):
-        # inf22 M4 A/A (ws58 2026-11-02): PREDECLARATION holds q3; its reviewed pre-GRANT_CPUS engine locks
-        # --claim-cpus 72-95, so the allocator books q3 + gpu-quiet for regions mi210_0,184-191
+        # inf22 M4 A/A: reviewed pre-GRANT_CPUS engine locks --claim-cpus 24-47, so allocator books q1 + gpu-quiet
         import tempfile
         d = tempfile.mkdtemp()
         eng = os.path.join(d, "filler_run15.sh")
         open(eng, "w").write("#!/bin/bash\n# legacy engine without the marker\n")
         lp = os.path.join(d, "launch.sh")
-        open(lp, "w").write(f"#!/bin/bash\nexec bash {eng} --id r --class gpu --gpu-quiet exclusive --claim-cpus 72-95 "
+        open(lp, "w").write(f"#!/bin/bash\nexec bash {eng} --id r --class gpu --gpu-quiet exclusive --claim-cpus 24-47 "
                             f"--role bench --min-window 1800 --stop {d}/STOP --cmd /bin/true --complete-cmd /bin/true\n")
-        row = {"id": "r", "regions": "mi210_0,184-191", "launcher": {"path": lp}, "lane": "gpu", "gib": 64}
+        row = {"id": "r", "regions": "mi210_0,136-143", "launcher": {"path": lp}, "lane": "gpu", "gib": 64}
         opts, _ = rf.row_shape(row)
         self.assertEqual(len(opts), 1)
-        self.assertIn("q3", opts[0]); self.assertIn(rf.GPU, opts[0])
-        # gpu-q3 NARROW (operator 2026-11-05): a GRANT_CPUS GPU-timing row is gpu-q3 = gpu-quiet + 88-95 + 184-191;
-        # q3 cores 72-87 are not held (and nothing is lent)
+        self.assertIn("q1", opts[0]); self.assertIn(rf.GPU, opts[0])
+        # gpu-q1 NARROW: a GRANT_CPUS GPU-timing row is gpu-q1 = gpu-quiet + 40-47 + 136-143;
+        # q1 cores 24-39 are not held (and nothing is lent)
         open(eng, "a").write("# GRANT_CPUS\n")
         c = rf.contract_of(row)
-        self.assertEqual(c["shape"], "gpu-q3")
-        self.assertNotIn("q3", c["options"][0]); self.assertIn(rf.GPU, c["options"][0]); self.assertIn("c88", c["options"][0])
+        self.assertEqual(c["shape"], "gpu-q1")
+        self.assertNotIn("q1", c["options"][0]); self.assertIn(rf.GPU, c["options"][0]); self.assertIn("c40", c["options"][0])
         self.assertFalse(rf.expand(c["options"][0]) & rf.GPU_TIMING_NEVER_HELD)
 
 class FarDrain(unittest.TestCase):

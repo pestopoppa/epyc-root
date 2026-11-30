@@ -58,29 +58,30 @@ class NoQ3MultiQuarter(Fx):
 
     def test_options_never_hold_q3(self):
         for n in (2, 3):
-            row = self.publish(f"nq3-{n}", n=n)
+            row = self.publish(f"nq1-{n}", n=n)
             k = rf.contract_of(row, flags=self.flags)
             self.assertEqual(k["shape"], f"multi-quarter({n})")
             self.assertTrue(k["options"])
-            self.assertTrue(all("q3" not in o for o in k["options"]), k["options"])
+            self.assertTrue(all("q1" not in o for o in k["options"]), k["options"])
             self.assertTrue(all(len({q for q in o if q in rf.QUARTERS}) == n for o in k["options"]))
 
     def test_waits_when_only_q3_plus_one_is_free(self):
-        row = self.publish("nq3-wait")
+        row = self.publish("nq1-wait")
         free = free_only(rf, {"q1", "q3"})
         out, _, _ = rf.plan(free, [cand(rf, row, self.flags)], 1000)
         self.assertEqual(out, [], "granted a multi-quarter row with only q1+q3 free")
 
     def test_grants_q0_q2_pair_when_free(self):
-        row = self.publish("nq3-ok")
+        row = self.publish("nq1-ok")
         out, _, _ = rf.plan(free_only(rf, {"q1", "q2", "q3"}), [cand(rf, row, self.flags)], 1000)
         self.assertEqual(len(out), 1)
-        self.assertEqual({q for q in out[0][1] if q in rf.QUARTERS}, {"q1", "q2"})
+        self.assertEqual({q for q in out[0][1] if q in rf.QUARTERS}, {"q2", "q3"})
 
     def test_gpu_row_q3_rules_unchanged(self):
-        # gpu-q3 NARROW: a GPU timing row still holds 88-95 (q3 cores) with its host threads; the shape is untouched
+        # gpu-q1 NARROW (with gpu-q3 backward-compat alias): MI210 host lane lives on PCIe-local q1 (24-47/120-143)
+        self.assertIn("gpu-q1", rf.SHAPES)
         self.assertIn("gpu-q3", rf.SHAPES)
-        self.assertEqual(rf.GPU_Q3_ALLOWED_CPUS, frozenset(range(72, 96)) | frozenset(range(168, 192)))
+        self.assertEqual(rf.GPU_Q1_ALLOWED_CPUS, frozenset(range(24, 48)) | frozenset(range(120, 144)))
 
     def test_negative_control_prefix_engine_grants_q1_q3(self):
         old = prefix_engine()

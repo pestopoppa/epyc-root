@@ -13,9 +13,9 @@ sys.path.insert(0, os.path.join(os.path.dirname(_TESTS), "rowflow"))
 import rowflow as rf  # noqa: E402
 
 ALL = set(rf.REGIONS) | set(rf.CORES) | set(rf.THREADS)
-GPU_HOLD = set(rf.GPU_Q3_TOKENS)
-HOST = {f"c{n}" for n in range(88, 96)} | {f"t{n}" for n in range(184, 192)} | {rf.GPU}
-GPUG = {"id": "gpu-timing-1", "regions": "mi210_0,88-95,184-191", "pid": None, "dryrun": False, "started": True, "path": "x",
+GPU_HOLD = set(rf.GPU_Q1_TOKENS)
+HOST = {f"c{n}" for n in range(40, 48)} | {f"t{n}" for n in range(136, 144)} | {rf.GPU}
+GPUG = {"id": "gpu-timing-1", "regions": "mi210_0,40-47,136-143", "pid": None, "dryrun": False, "started": True, "path": "x",
         "holds": set(GPU_HOLD)}
 
 
@@ -43,54 +43,54 @@ class Q3PocketBuild(unittest.TestCase):
         return [x for x in rf.open_grants(self.flags) if x["id"] == gid][0]["holds"]
 
     def test_explicit_pocket_never_holds_host_threads(self):
-        gid, line = self.claim("72-87", [GPUG], bench_ids={GPUG["id"]})   # beside a live GPU TIMING grant
+        gid, line = self.claim("24-39", [GPUG], bench_ids={GPUG["id"]})   # beside a live GPU TIMING grant
         h = self.held(gid)
-        self.assertEqual(h, {f"c{n}" for n in range(72, 88)} | {f"t{n}" for n in range(168, 184)})
-        self.assertFalse(h & HOST); self.assertNotIn("q3", h); self.assertNotIn(rf.GPU, h)
-        self.assertNotIn("88", line)
+        self.assertEqual(h, {f"c{n}" for n in range(24, 40)} | {f"t{n}" for n in range(120, 136)})
+        self.assertFalse(h & HOST); self.assertNotIn("q1", h); self.assertNotIn(rf.GPU, h)
+        self.assertNotIn("40,", line)
 
     def test_gpu_row_grantable_while_pocket_build_live(self):
-        gid, _ = self.claim("72-87", [])
+        gid, _ = self.claim("24-39", [])
         build = {"id": gid, "holds": self.held(gid), "regions": "x"}
         free = free_of([build])
-        self.assertTrue(rf.GPU_Q3_TOKENS <= free | {"q3"} and not (rf.GPU_Q3_TOKENS & rf.expand(build["holds"])))
+        self.assertTrue(rf.GPU_Q1_TOKENS <= free | {"q1"} and not (rf.GPU_Q1_TOKENS & rf.expand(build["holds"])))
         c = {"id": "gpu1", "kind": "grant", "lane": "gpu", "rank": 50, "lane_count": 0, "gib": 4, "bench": True,
-             "options": [frozenset(rf.GPU_Q3_TOKENS)], "shape": "gpu-q3", "since": time.time(), "window_s": 3000, "estimate_s": 3000}
+             "options": [frozenset(rf.GPU_Q1_TOKENS)], "shape": "gpu-q1", "since": time.time(), "window_s": 3000, "estimate_s": 3000}
         out, _, _ = rf.plan(free, [c], 1000)
         self.assertEqual([x["id"] for x, _ in out], ["gpu1"])
 
     def test_count_claim_falls_to_pocket_when_q0_q2_full_never_88_95(self):
-        full = [{"id": f"h{q}", "holds": {q}, "regions": q} for q in ("q0", "q1", "q2")]
+        full = [{"id": f"h{q}", "holds": {q}, "regions": q} for q in ("q0", "q2", "q3")]
         gid, _ = self.claim("12", full + [GPUG])
         h = self.held(gid)
         cores = {t for t in h if t.startswith("c")}
         self.assertEqual(len(cores), 12)
-        self.assertTrue(h <= rf.COEXIST_Q3 and not h & HOST)
+        self.assertTrue(h <= rf.COEXIST_Q1 and not h & HOST)
 
     def test_count_prefers_q0_q2_over_pocket(self):
         gid, line = self.claim("12", [GPUG])
         self.assertIn("q0", line)
 
     def test_count_over_pocket_width_refused_when_q0_q2_full(self):
-        full = [{"id": f"h{q}", "holds": {q}, "regions": q} for q in ("q0", "q1", "q2")]
+        full = [{"id": f"h{q}", "holds": {q}, "regions": q} for q in ("q0", "q2", "q3")]
         with self.assertRaises(rf.Refused):
             self.claim("20", full + [GPUG])
 
     def test_explicit_host_threads_refused(self):
-        for c in ("88-95", "184-191", "72-95", "80-95", "168-191"):
+        for c in ("40-47", "136-143", "24-47", "32-47", "120-143"):
             with self.assertRaises(rf.Refused, msg=c) as e:
                 self.claim(c, [])
-            self.assertIn("88-95", str(e.exception).replace("88-95 / 184-191", "88-95"))
+            self.assertIn("40-47", str(e.exception).replace("40-47 / 136-143", "40-47"))
         self.assertEqual([f for f in os.listdir(os.path.join(self.flags, "grants")) if f.endswith(".grant")], [])
 
     def test_pocket_held_by_other_cpu_row_refused(self):
-        other = {"id": "r", "holds": {f"c{n}" for n in range(80, 88)} | {f"t{n}" for n in range(176, 184)}, "regions": "80-87"}
+        other = {"id": "r", "holds": {f"c{n}" for n in range(32, 40)} | {f"t{n}" for n in range(128, 136)}, "regions": "32-39"}
         with self.assertRaises(rf.Refused):
-            self.claim("72-87", [other, GPUG])
+            self.claim("24-39", [other, GPUG])
 
     def test_whole_q3_free_still_never_booked_whole(self):
-        gid, _ = self.claim("72-87", [])
-        self.assertNotIn("q3", self.held(gid))
+        gid, _ = self.claim("24-39", [])
+        self.assertNotIn("q1", self.held(gid))
         self.assertFalse(self.held(gid) & HOST)
 
 

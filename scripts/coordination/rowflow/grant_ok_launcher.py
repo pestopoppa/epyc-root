@@ -133,7 +133,7 @@ def parse_engine(argv: list[str]) -> dict | None:
     if idx is None:
         return None
     o = {"engine": os.path.basename(argv[idx]), "engine_path": argv[idx], "inner": False, "id": "", "class": "", "min_window": 0,
-         "claim_cpus": "", "gpu_quiet": "", "nofold": False, "self_claim": False, "gpu_threads": "184-191",
+         "claim_cpus": "", "gpu_quiet": "", "nofold": False, "self_claim": False, "gpu_threads": "136-143",
          "role": "", "workdir": "/workspace", "precond_cmd": ""}
     rest = argv[idx + 1:]
     if rest[:1] == ["--inner"]:

@@ -11,10 +11,10 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 import rowflow as rf  # noqa: E402
 
 NOW = 1_800_000_000.0
-Q012 = [{"q0", "q1", "q2"}]
+Q023 = [{"q0", "q2", "q3"}]
 
 
-def cand(rid, est=28000, resumable=False, whole=False, options=Q012, rank=40, shape="multi-quarter(3)"):
+def cand(rid, est=28000, resumable=False, whole=False, options=Q023, rank=40, shape="multi-quarter(3)"):
     return {"id": rid, "kind": "grant", "lane": "cpu", "rank": rank, "lane_count": 1, "gib": 8, "bench": False,
             "options": [frozenset(o) for o in options], "shape": shape, "since": NOW, "window_s": est + 3600,
             "estimate_s": est, "min_window_s": 1800, "resumable": resumable, "whole_host_need": whole}
@@ -83,7 +83,7 @@ class BuildPocket(unittest.TestCase):
         self.assertEqual([c["id"] for c, _ in out], ["long"])
 
     def test_quarter_row_unaffected(self):
-        out, _, _ = run([cand("q", est=30000, options=[{"q1"}], shape="quarter")], True)
+        out, _, _ = run([cand("q", est=30000, options=[{"q2"}], shape="quarter")], True)
         self.assertEqual([c["id"] for c, _ in out], ["q"])
 
     def test_policy_file_loads_and_override(self):
@@ -103,8 +103,8 @@ class BuildPocket(unittest.TestCase):
             self.assertEqual(rf.build_waiters(fl, now=NOW + 1900), [])   # 30-min cap, well inside waiter_ttl_s
             json.dump({"pid": os.getpid(), "regions": ["q0"], "tag": "dtree-q8mf-build", "created_at": NOW - 10},
                       open(os.path.join(qd, "t1.json"), "w"))
-            json.dump({"pid": os.getpid(), "regions": ["q3"], "tag": "x", "created_at": NOW - 10}, open(os.path.join(qd, "t2.json"), "w"))
-            json.dump({"pid": os.getpid(), "regions": ["q1"], "tag": "rowid", "created_at": NOW - 10}, open(os.path.join(qd, "t3.json"), "w"))
+            json.dump({"pid": os.getpid(), "regions": ["q1"], "tag": "x", "created_at": NOW - 10}, open(os.path.join(qd, "t2.json"), "w"))
+            json.dump({"pid": os.getpid(), "regions": ["q2"], "tag": "rowid", "created_at": NOW - 10}, open(os.path.join(qd, "t3.json"), "w"))
             ws = rf.build_waiters(fl, now=NOW, rowids={"rowid"})
             self.assertEqual(sorted(w["src"] for w in ws), ["build-wait", "ticket"])
 

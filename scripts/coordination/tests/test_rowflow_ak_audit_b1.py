@@ -24,10 +24,10 @@ class QuietHostCpuOnly(Fx):
         (o,) = k["options"]
         ex = rf.expand(o)
         self.assertNotIn(rf.GPU, o)
-        self.assertFalse(ex & rf.Q3_GUARD, "88-95 / 184-191 stay with the GPU")
-        self.assertTrue({"q0", "q1", "q2"} <= set(o) and rf.HOST_Q3_CPU <= ex)
-        # LIGHT-POCKET 2026-11-24: never the light-claim pocket 84-87 / 180-183
-        self.assertFalse(ex & ({f"c{n}" for n in range(84, 88)} | {f"t{n}" for n in range(180, 184)}))
+        self.assertFalse(ex & rf.Q1_GUARD, "40-47 / 136-143 stay with the GPU")
+        self.assertTrue({"q0", "q2", "q3"} <= set(o) and rf.HOST_Q1_CPU <= ex)
+        # LIGHT-POCKET: never the light-claim pocket 36-39 / 132-135
+        self.assertFalse(ex & ({f"c{n}" for n in range(36, 40)} | {f"t{n}" for n in range(132, 136)}))
 
     def test_bandwidth_heavy_declaration_keeps_the_gpu(self):
         k = rf.contract_of(self.mk("e5b", bandwidth_heavy=True), flags=self.flags)
@@ -44,14 +44,14 @@ class QuietHostCpuOnly(Fx):
         k = rf.contract_of(row, flags=self.flags)
         (o,) = k["options"]
         regs = rf.grant_regions(row, frozenset(rf.compress(rf.expand(o))))
-        self.assertTrue(regs.startswith("0-23,24-47,48-71,"), regs)
-        self.assertNotIn("88", regs.replace("168", ""))
+        self.assertTrue(regs.startswith("0-23,48-71,72-95,"), regs)
+        self.assertNotIn("40,", regs)
         free = set(rf.REGIONS) | set(rf.CORES) | set(rf.THREADS)
-        free -= rf.GPU_Q3_TOKENS   # a GPU grant holds gpu-quiet + 88-95 + 184-191
+        free -= rf.GPU_Q1_TOKENS   # a GPU grant holds gpu-quiet + 40-47 + 136-143
         free = {t for t in free if t not in rf.QUARTERS or rf.expand({t}) <= free}
         cand = {"id": "e5d", "options": [frozenset(rf.expand(o))], "bench": True, "cpu_only": True, "gib": 8}
-        self.assertTrue(rf._fits(cand, free | {"q0", "q1", "q2"}, 900.0, True))
-        self.assertFalse(rf._fits(dict(cand, cpu_only=False), free | {"q0", "q1", "q2"}, 900.0, True))
+        self.assertTrue(rf._fits(cand, free | {"q0", "q2", "q3"}, 900.0, True))
+        self.assertFalse(rf._fits(dict(cand, cpu_only=False), free | {"q0", "q2", "q3"}, 900.0, True))
 
 
 if __name__ == "__main__":

@@ -26,6 +26,7 @@ class RegionsLint(Fx):
         self.assertIsNone(rf.regions_wider_lint("48-95", c, {"shape_override": "operator: op 2026-11-10: wide"}))
 
     def test_gpu_host_threads_are_not_counted(self):
+        self.assertIsNone(rf.regions_wider_lint("mi210_0,136-143", {"shape": "gpu", "held": 0}))
         self.assertIsNone(rf.regions_wider_lint("mi210_0,184-191", {"shape": "gpu", "held": 0}))
         self.assertIn(LINT, rf.regions_wider_lint("mi210_0,48-95,144-191", {"shape": "gpu", "held": 0}))
 

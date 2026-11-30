@@ -61,8 +61,8 @@ def test_signature_profile_scaffold_lints(tmp_path):
     assert rc == 0
     spec = json.loads((d / "spec.json").read_text())
     assert spec["generator"]["profile"] == "signature" and spec["generator"]["research_commit"] == "deadbeef"
-    # e3faa5b0b: GPU rows reserve the 88-95 timing threads only when requested; a counter profile does not
-    assert spec["lane"] == "gpu" and spec["regions"] == "mi210_0,184-191"
+    # GPU rows reserve the 40-47 timing threads only when requested; a counter profile does not
+    assert spec["lane"] == "gpu" and spec["regions"] == "mi210_0,136-143"
     sealed = (d / "SOURCE.sha256").read_text()
     for n in ("job.py", "bottleneck_signature.py", "rocprof_trace.py", "stream2.hip", "ak_row_harness.py", "launch.sh"):
         assert f"  {n}\n" in sealed, n

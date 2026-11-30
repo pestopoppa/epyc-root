@@ -75,9 +75,9 @@ class HostDrain(unittest.TestCase):
 
     def test_only_hosts_requiring_q3_deferred(self):
         h = dict(host(), shape="quiet-host")
-        off_q3 = dict(h, options=[frozenset(rf.expand({"q0", "q1", "q2"}))])
-        kept, waits = rf.host_after_gpu_filter([h, off_q3, quarter("quarter")], 1)
-        self.assertEqual(kept, [off_q3, quarter("quarter")])
+        off_q1 = dict(h, options=[frozenset(rf.expand({"q0", "q2", "q3"}))])
+        kept, waits = rf.host_after_gpu_filter([h, off_q1, quarter("quarter")], 1)
+        self.assertEqual(kept, [off_q1, quarter("quarter")])
         self.assertEqual(len(waits), 1)
 
     def test_1350z_replay_h_dropped_by_quiet_gate_still_drains(self):
@@ -103,11 +103,11 @@ class HostDrain(unittest.TestCase):
         gid = "ak-c22-knee-batch-gate-gpu-20261125-r4"
         h = host(hid, rank=15, waited=7200)
         q = quarter("rank-60-quarter", rank=60, book=10800, qs=("q0",))
-        tokens = set(rf.GPU_Q3_TOKENS)
+        tokens = set(rf.GPU_Q1_TOKENS)
         grant = {"id": gid, "holds": tokens, "end": "2026-11-25T18:19:00Z"}
         holds = rf.host_drain_gpu_holds("/nonexistent", [grant], {gid: {"lane": "gpu"}}, NOW)
-        free = (set(HOST) | {rf.GPU}) - tokens - {"q3"}
-        rend = {t: NOW + 7200 for t in tokens | {"q3"}}
+        free = (set(HOST) | {rf.GPU}) - tokens - {"q1"}
+        rend = {t: NOW + 7200 for t in tokens | {"q1"}}
         for cands, waiting in (([h, q], []), ([q], [h])):
             kept, lines = rf.host_drain_filter(cands, free, rend, [NOW + 7200], now=NOW,
                                                waiting=waiting, gpu_holds=holds)
@@ -115,7 +115,7 @@ class HostDrain(unittest.TestCase):
             self.assertIn(q["id"], [c["id"] for c, _ in assigned])
             self.assertEqual(lines[hid], f"HOST-DRAIN-SKIP {hid}: blocked by GPU grant {gid} until 2026-11-25T18:19:00Z")
         # A CPU grant holding the same cores remains a drain blocker, not an exclusion.
-        cpu_grant = dict(grant, holds={"c88"})
+        cpu_grant = dict(grant, holds={"c40"})
         cpu_holds = rf.host_drain_gpu_holds("/nonexistent", [cpu_grant], {gid: {"lane": "cpu"}}, NOW)
         kept, lines = rf.host_drain_filter([h, q], free, rend, [NOW + 7200], now=NOW, gpu_holds=cpu_holds)
         self.assertNotIn(q["id"], [c["id"] for c in kept])
@@ -126,7 +126,7 @@ class HostDrain(unittest.TestCase):
             path = os.path.join(flags, "dryrun", "gpu-smoke")
             os.makedirs(path)
             with open(os.path.join(path, "RUNNING.json"), "w") as f:
-                json.dump({"pid": 123, "regions": "mi210_0,88-95", "deadline": "2026-11-25T18:19:00Z"}, f)
+                json.dump({"pid": 123, "regions": "mi210_0,40-47", "deadline": "2026-11-25T18:19:00Z"}, f)
             with mock.patch.object(rf, "alive", return_value=True):
                 holds = rf.host_drain_gpu_holds(flags, [], {}, NOW)
             kept, lines = rf.host_drain_filter([host(), quarter("q", book=10800)], FREE_Q1Q2_BUSY,

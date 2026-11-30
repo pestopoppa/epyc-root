@@ -64,6 +64,6 @@ def test_floating_idle_process_is_ignored_busy_one_blocks(tmp_path):
 
 
 def test_pinned_process_blocks(tmp_path):
-    p = {"pid": 7, "cmd": "stress", "cwd": "/", "affinity": "184-191", "cpu": 186}
+    p = {"pid": 7, "cmd": "stress", "cwd": "/", "affinity": "136-143", "cpu": 138}
     c = {"id": "g", "rank": 4, "options": [OPT]}
     assert run(str(tmp_path), [c], {rf.GPU}, [p])["g"] == [p]

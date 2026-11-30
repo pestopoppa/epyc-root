@@ -23,8 +23,8 @@ def Q(*qs):
     return frozenset(rf.expand(set(qs)))
 
 
-HOST = frozenset(rf.expand({"q0", "q1", "q2"}) | rf.HOST_Q3_CPU)   # the CPU-only host booking 0-83
-GPU_OPT = frozenset(rf.GPU_Q3_TOKENS)
+HOST = frozenset(rf.expand({"q0", "q2", "q3"}) | rf.HOST_Q1_CPU)   # the CPU-only host booking (84 cores, leaves q1 light+GPU free)
+GPU_OPT = frozenset(rf.GPU_Q1_TOKENS)
 
 
 def item(rid, rank=50, opts=(("q0",),), dur=3600, **kw):
@@ -85,7 +85,7 @@ class Constraints(unittest.TestCase):
 
     def test_exclusive_cpu_blocks_new_cpu_starts_not_gpu(self):
         run = [{"id": "x", "tokens": Q("q0"), "end": NOW + 3000, "excl": True}]
-        r = R.solve([item("cpu", 40, opts=(("q1",),)), item("gpu", 40, opts=(GPU_OPT,), lane="gpu")], run, {}, NOW, 900, lock=False)
+        r = R.solve([item("cpu", 40, opts=(("q2",),)), item("gpu", 40, opts=(GPU_OPT,), lane="gpu")], run, {}, NOW, 900, lock=False)
         self.assertEqual(start(r, "cpu"), 3000)
         self.assertEqual(start(r, "gpu"), 0)
 
@@ -312,8 +312,8 @@ class Adapter(unittest.TestCase):
     def test_items_running_estimate_and_busy(self):
         mans = {"run": man_ak("run", 40, 8000, book=6000), "c21": man_c21("c21")}
         g = grant("run", {"q0"}, NOW - 1200, NOW + 9 * 3600)
-        lc = grant("build-pipeline-mgmt-x", {"c84", "c85", "c86", "c87"}, NOW - 60, NOW + 840)
-        free = allfree() - Q("q0") - {"c84", "c85", "c86", "c87", "t180", "t181", "t182", "t183"} - {"c50"}
+        lc = grant("build-pipeline-mgmt-x", {"c36", "c37", "c38", "c39"}, NOW - 60, NOW + 840)
+        free = allfree() - Q("q0") - {"c36", "c37", "c38", "c39", "t132", "t133", "t134", "t135"} - {"c50"}
         its, run, busy = rf.replan_items([cand("c21", 9, [HOST], mans["c21"])], lambda r: mans.get(r, {}), [g, lc], free,
                                          {"c50": NOW + 777}, NOW, light_ids={"build-pipeline-mgmt-x"})
         r0 = next(x for x in run if x["id"] == "run")
@@ -381,7 +381,7 @@ class IncidentReplays(unittest.TestCase):
         cs = [cand(h, 9, [set(HOST) | {tok}], mans[h], since=now - 120, hold="foreign busy 31% on q3"),
               cand(sp, 40, [Q(q) for q in ("q0", "q1", "q2")], mans[sp], since=T + 9 * 3600),
               cand(c18, 60, [Q(q) for q in ("q0", "q1", "q2")], mans[c18], since=T + 9 * 3600)]
-        free = allfree() - {"q3"} - {f"t{k}" for k in range(184, 191)}
+        free = allfree() - {"q1"} - {f"t{k}" for k in range(136, 143)}
         r = snap(cs, mans, [], free, {tok: now + rf.RESERVE_TICK_S}, now, live={sp: Q("q0")})
         self.assertEqual(r["start_now"], [])
         self.assertEqual(start(r, h) + NOW - now, rf.RESERVE_TICK_S)
@@ -400,8 +400,8 @@ class IncidentReplays(unittest.TestCase):
                 "c21-fold-gpu-20261124-r2": {"lane": "gpu", "shape": "gpu-q3", "priority_rank": 4, "estimate_s": 7000, "book_s": 7000}}
         gpu = grant("c21-fold-gpu-20261124-r2", GPU_OPT, T + 11.54 * 3600, T + 13.94 * 3600)
         cs = [cand(h, 9, [HOST], mans[h], since=now - 1260), cand(sp, 40, [Q(q) for q in ("q0", "q1", "q2")], mans[sp], since=T + 9 * 3600)]
-        q3busy = {f"c{k}" for k in range(72, 84)} | {f"t{k}" for k in range(168, 180)}
-        free = allfree() - GPU_OPT - {"q3"} - q3busy
+        q1busy = {f"c{k}" for k in range(24, 36)} | {f"t{k}" for k in range(120, 132)}
+        free = allfree() - GPU_OPT - {"q1"} - q1busy
         r = snap(cs, mans, [gpu], free, {}, now, gpu_q3=True, live={sp: Q("q0")})
         self.assertEqual(r["start_now"], [])
         self.assertLessEqual(start(r, h) + NOW - now, rf.RESERVE_TICK_S)   # not 13:56Z

@@ -12,7 +12,7 @@ import rowflow as rf  # noqa: E402
 NOW = 1_800_000_000.0
 H = 3600.0
 T = NOW + 2.75 * H
-Q012 = [{"q0", "q1", "q2"}]
+Q012 = [{"q0", "q2", "q3"}]
 
 
 def cand(rid, options, rank, shape, est, window, minwin, since=NOW - 3 * H):
@@ -31,8 +31,8 @@ def better_rows():
 
 
 def run(rows, **kw):
-    free = rf.expand({"q0", "q1", "q2"}) | {"q0", "q1", "q2"}
-    ends = {r: T for r in rf.expand({"q3"}) | {"q3"}}
+    free = rf.expand({"q0", "q2", "q3"}) | {"q0", "q2", "q3"}
+    ends = {r: T for r in rf.expand({"q1"}) | {"q1"}}
     return rf.plan(free, rows, 1000, now=NOW, grant_ends=[T], region_ends=ends, **kw)
 
 
@@ -65,8 +65,8 @@ class DrainRankInversion(unittest.TestCase):
 
 
     def test_worse_quarter_row_does_not_fragment_better_mq3(self):
-        # 22:54Z: rank-35 quarter row lsa (starved lane, ordered first) took q0; rank-22 c16 (q0-q2) then could not fit
-        lsa = cand("lsa-cpu-sparse-e2e-bound-20261120-r1", [{"q0"}, {"q1"}, {"q2"}], 35, "quarter", 2 * H, 2.6 * H, H)
+        # 22:54Z: rank-35 quarter row lsa (starved lane, ordered first) took q0; rank-22 c16 (q0,q2,q3) then could not fit
+        lsa = cand("lsa-cpu-sparse-e2e-bound-20261120-r1", [{"q0"}, {"q2"}, {"q3"}], 35, "quarter", 2 * H, 2.6 * H, H)
         lsa["lane_count"] = 0
         c16 = better_rows()[0]
         a, idle, _ = run([lsa, c16])
@@ -75,8 +75,8 @@ class DrainRankInversion(unittest.TestCase):
     def test_idle_why_names_build_pocket_hold(self):
         pol = dict(rf.build_pocket_policy(), long_hold_s=7200, max_hold_s=7200)
         _, idle, _ = run(better_rows(), build_waiting=True, build_policy=pol)
-        self.assertIn("BUILD-POCKET-HELD", idle["q1"])
-        self.assertIn("c16-fold-cpu-20261118", idle["q1"])
+        self.assertIn("BUILD-POCKET-HELD", idle["q2"])
+        self.assertIn("c16-fold-cpu-20261118", idle["q2"])
 
 
 if __name__ == "__main__":

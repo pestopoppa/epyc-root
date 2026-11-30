@@ -50,27 +50,27 @@ class SmokeCpus(unittest.TestCase):
         self.queue("w", 24)
         self.assertEqual(rf.place_smokes(self.flags, set(ALL), print, dry=True), [("w", "0-23")])
         self.queue("w", 24)
-        self.assertEqual(rf.place_smokes(self.flags, free_minus("q0"), print, dry=True), [("w", "24-47")])
+        self.assertEqual(rf.place_smokes(self.flags, free_minus("q0"), print, dry=True), [("w", "48-71")])
 
     def test_24_not_whole_quarter_unless_requested(self):
         self.queue("n", 8)
         logs = []
-        self.assertEqual(rf.place_smokes(self.flags, free_minus(*rf.QUARTERS[:3]) - rf.POCKET_TOKENS, logs.append,
+        self.assertEqual(rf.place_smokes(self.flags, free_minus("q0", "q2", "q3") - rf.POCKET_TOKENS, logs.append,
                                          dry=True), [])
 
     def test_not_on_q3_guard_while_gpu_queued(self):
         self.queue("w", 24)
-        free = free_minus("q0", "q1", "q2")
+        free = free_minus("q0", "q2", "q3")
         logs = []
         self.assertEqual(rf.place_smokes(self.flags, set(free), logs.append, dry=True, gpu_queued=True), [])
         self.assertTrue(any(l.startswith("SMOKE-WAIT w:") for l in logs))
-        placed = rf.place_smokes(self.flags, set(free), print, dry=True)   # no GPU row queued: q3 is allowed
-        self.assertEqual(placed, [("w", "72-95")])
-        self.queue("p", 8)   # a narrower smoke in partly used q3 never lands on 88-95 under the guard
-        free = free_minus("q0", "q1", "q2", "c72")
+        placed = rf.place_smokes(self.flags, set(free), print, dry=True)   # no GPU row queued: q1 is allowed
+        self.assertEqual(placed, [("w", "24-47")])
+        self.queue("p", 8)   # a narrower smoke in partly used q1 never lands on 40-47 under the guard
+        free = free_minus("q0", "q2", "q3", "c24")
         placed = rf.place_smokes(self.flags, set(free), print, dry=True, gpu_queued=True)
         for _, cpus in placed:
-            self.assertFalse(rf.cpu_tokens(cpus, gpu_threads=True) & rf.Q3_GUARD)
+            self.assertFalse(rf.cpu_tokens(cpus, gpu_threads=True) & rf.Q1_GUARD)
 
     def test_not_on_drain_reserved_cores(self):
         self.queue("w", 24)
@@ -80,7 +80,7 @@ class SmokeCpus(unittest.TestCase):
                                          drain_reserved=frozenset({"q0"})), [])
         self.assertTrue(any(l.startswith("SMOKE-WAIT w:") for l in logs))
         self.assertEqual(rf.place_smokes(self.flags, set(ALL), print, dry=True, drain_reserved=frozenset({"q0"})),
-                         [("w", "24-47")])
+                         [("w", "48-71")])
 
     def test_wide_smoke_waits_for_grantable_row_quarter(self):
         self.queue("w", 24)

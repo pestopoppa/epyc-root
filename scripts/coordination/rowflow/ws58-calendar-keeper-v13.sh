@@ -19,7 +19,7 @@
 # KEEPER-REAP-OOB (operator D9, 2026-11-18; the inline reap ran ~7.5 min at 100 % on cores 184 and 88 - the MI210 host
 # threads - and no GPU row was granted while the MI210 sat idle):
 #   * every housekeeping child (the reap python, its git/guarded_rm/trash-sweep subprocesses) runs under
-#     taskset -c $KEEPER_HOUSEKEEPING_CPUS, never on 88-95 or 184-191 (q3's GPU host cores/threads);
+#     taskset -c $KEEPER_HOUSEKEEPING_CPUS, never on 40-47 or 136-143 (q1's PCIe-local MI210 host cores/threads);
 #   * --reap-now only LAUNCHES the pass out of band (setsid, detached) and returns at once; the job (--reap-job) takes a
 #     non-blocking flock on ws58-keeper-state/reap.lock: at most one pass at a time, a second one logs REAP-SKIP and exits;
 #     REAP-START / REAP-END / REAP-SKIP carry durations;
@@ -30,12 +30,11 @@ F=/mnt/raid0/llm/tmp/compute-flags/
 G=/mnt/raid0/llm/tmp/compute-flags/grants/
 S=${WS58_KEEPER_STATE:-/mnt/raid0/llm/tmp/compute-flags/ws58-keeper-state/}
 KLOG=${WS58_KEEPER_LOG:-/mnt/raid0/llm/tmp/compute-flags/ws58-calendar-keeper.log}
-KEEPER_HOUSEKEEPING_CPUS=0-87,96-183   # every cpu except the MI210 host cores 88-95 and threads 184-191
+KEEPER_HOUSEKEEPING_CPUS=0-39,48-135,144-191   # every cpu except the PCIe-local q1 MI210 host cores 40-47 and threads 136-143
 REAP_LOCK="${S}reap.lock"; HK_DIR="${S}housekeeping/"; REAP_PIDFILE="${HK_DIR}reap.pid"
 hk() { taskset -c "$KEEPER_HOUSEKEEPING_CPUS" "$@"; }   # run one housekeeping child pinned off the GPU host threads
-# REAP-LIGHT (pipeline-mgmt 2026-11-24): the reap pass (vault copies, deletes, du scans) is DRAM/IO-heavy and once ran 31 min on
-# 0-87 beside a quiet q0 gate row. It runs ONLY in the light build pocket, at nice 19 and idle IO class; never on quarter cores 0-71.
-KEEPER_REAP_CPUS=84-87
+# REAP-LIGHT: runs ONLY in the q1 light build pocket (36-39), at nice 19 and idle IO class; never on clean CPU quarters.
+KEEPER_REAP_CPUS=36-39
 hk_heavy() { nice -n 19 ionice -c3 taskset -c "$KEEPER_REAP_CPUS" "$@"; }
 STOP_AT=$(date -u -d '2036-01-01T00:00:00Z' +%s)  # v7d: no expiry; the calendar must never lapse (10-31 06:00Z outage)
 DRY=0; REAPONLY=""; REAP_LEGACY=${REAP_LEGACY:-0}

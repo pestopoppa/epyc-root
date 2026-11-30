@@ -522,7 +522,7 @@ def test_receipt_is_the_preflight_replay_and_same_failure_is_refused(tmp_path, m
     got = P.check_replay_receipt(row, ctx)
     assert [c for _l, c, _m in got] == ["REPLAY-RECEIPT-SAME-CLASS"] and "does not change the verdict" in got[0][2]
     assert ctx["replay_decide"][spec_["id"]]["observed"]["verdict"] == "FUTILITY_HARNESS_WITNESS"
-    assert "84-87" in " ".join(P.REPLAY_PIN) and not (d / "out").exists()     # --decide-from writes nothing
+    assert "36-39" in " ".join(P.REPLAY_PIN) and not (d / "out").exists()     # --decide-from writes nothing
     _armed_log(prow)                                                           # a declaration that matches the binary
     ctx = {"flags": str(flags)}
     assert P.check_replay_decide(row, ctx) == [] and P.check_replay_receipt(row, ctx) == []
@@ -790,7 +790,7 @@ def test_gpu_gate_row_regions_units_zero_publish_and_preflight_warnings(tmp_path
     import publish_row as PR
     monkeypatch.setenv("PREFLIGHT_CACHE", str(tmp_path / "pfcache"))
     d, spec_ = gen_row(tmp_path, rid="ak-t-gate-gpu-20261125-r2", extra=["--lower-is-better"])
-    assert spec_["regions"] == "mi210_0,88-95,184-191" and spec_["claim_cpus"] == "88-95,184-191"   # the published GPU shape
+    assert spec_["regions"] == "mi210_0,40-47,136-143" and spec_["claim_cpus"] == "40-47,136-143"   # the published GPU shape
     assert spec_["estimate_basis"]["units"] == 27 and spec_["estimate_basis"]["provisional"] is True
     flags = tmp_path / "flags"
     (flags / "dryrun").mkdir(parents=True)

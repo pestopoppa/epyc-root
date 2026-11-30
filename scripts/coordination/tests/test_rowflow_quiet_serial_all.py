@@ -231,7 +231,7 @@ class QuietUrgentPending(unittest.TestCase):
         rows = {"c21-fold-cpu-20261124-r3": {"shape": "quiet-host", "priority_rank": 9, "requires_quiet_host": True}}
         self.assertEqual(rf.urgent_whole_host_quiet(self.flags, [], rows), "c21-fold-cpu-20261124-r3")
         with self.assertRaises(rf.Refused) as cm:
-            rf._claim_light_locked(self.flags, "pipeline-mgmt", "84-87", 10, grants=[], allrows=rows, free=set())
+            rf._claim_light_locked(self.flags, "pipeline-mgmt", "36-39", 10, grants=[], allrows=rows, free=set())
         self.assertIn("LIGHT-REFUSED urgent-quiet-pending c21-fold-cpu-20261124-r3", str(cm.exception))
         self.assertIsNone(rf.urgent_whole_host_quiet(self.flags, [{"id": "c21-fold-cpu-20261124-r3"}], rows))
 

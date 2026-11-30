@@ -24,22 +24,22 @@ class B3(unittest.TestCase):
                          ("contract_of", lambda d, o=None, flags=None: {"options": [self.opt]})):
             p = mock.patch.object(rf, name, side_effect=fn)
             p.start(); self.addCleanup(p.stop)
-        # 88-95 are held by a running build (so the GPU row waits only on q3 host cores)
-        busy = {f"c{k}" for k in range(88, 96)}
+        # 40-47 are held by a running build (so the GPU row waits only on q1 host cores)
+        busy = {f"c{k}" for k in range(40, 48)}
         self.free = (set(rf.REGIONS) | set(rf.CORES) | set(rf.THREADS)) - busy
         p = mock.patch.object(rf, "host_snapshot", side_effect=lambda f, g: (None, set(self.free), None))
         p.start(); self.addCleanup(p.stop)
 
-    def build(self, cpus="72-87"):
+    def build(self, cpus="24-39"):
         return rf.claim_build(self.flags, "autokernel", cpus, 30, log=lambda m: None, allrows=self.allrows)
 
     def test_waiting_row_detected(self):
-        w = rf.gpu_rows_waiting_on_q3(self.flags, [], self.allrows, self.free)
+        w = rf.gpu_rows_waiting_on_q1(self.flags, [], self.allrows, self.free)
         self.assertEqual(list(w), ["gpu-row"])
 
     def test_new_q3_build_refused(self):
         with self.assertRaises(rf.Refused) as e:
-            self.build("72-87")
+            self.build("24-39")
         self.assertIn("yields", str(e.exception))
         self.assertIn("gpu-row", str(e.exception))
 
@@ -48,25 +48,25 @@ class B3(unittest.TestCase):
         self.assertTrue(gid.startswith("build-"))
 
     def test_row_not_waiting_when_it_fits_or_runs(self):
-        self.assertEqual(rf.gpu_rows_waiting_on_q3(self.flags, [{"id": "gpu-row", "holds": set()}], self.allrows, self.free), {})
+        self.assertEqual(rf.gpu_rows_waiting_on_q1(self.flags, [{"id": "gpu-row", "holds": set()}], self.allrows, self.free), {})
         full = set(rf.REGIONS) | set(rf.CORES) | set(rf.THREADS)
-        self.assertEqual(rf.gpu_rows_waiting_on_q3(self.flags, [], self.allrows, full), {})   # fits: it is placed, not waiting
-        gid, _ = (self.free.update(full), self.build("72-87"))[1]   # nothing waits: the pocket claim is granted
+        self.assertEqual(rf.gpu_rows_waiting_on_q1(self.flags, [], self.allrows, full), {})   # fits: it is placed, not waiting
+        gid, _ = (self.free.update(full), self.build("24-39"))[1]   # nothing waits: the pocket claim is granted
         self.assertTrue(gid)
 
     def test_running_build_never_preempted(self):
-        self.free |= {f"c{k}" for k in range(88, 96)}
-        gid, _ = self.build("72-87")
-        self.free -= {f"c{k}" for k in range(88, 96)}
+        self.free |= {f"c{k}" for k in range(40, 48)}
+        gid, _ = self.build("24-39")
+        self.free -= {f"c{k}" for k in range(40, 48)}
         self.assertIn(gid, [g["id"] for g in rf.open_grants(self.flags)])   # the later GPU-row wait leaves it open
 
     def test_light_claim_84_87_unaffected_unless_overlap(self):
-        gid, _ = rf.claim_build(self.flags, "autokernel", "84-87", 5, log=lambda m: None, allrows=self.allrows, light=True)
+        gid, _ = rf.claim_build(self.flags, "autokernel", "36-39", 5, log=lambda m: None, allrows=self.allrows, light=True)
         self.assertTrue(rf.is_light_build(self.flags, gid))
         rf.release_grant(self.flags, gid, "autokernel", "t")
-        self.opt = frozenset({"gpu-quiet"} | {f"c{k}" for k in range(84, 96)} | {f"t{k}" for k in range(180, 192)})
+        self.opt = frozenset({"gpu-quiet"} | {f"c{k}" for k in range(36, 48)} | {f"t{k}" for k in range(132, 144)})
         with self.assertRaises(rf.Refused) as e:
-            rf.claim_build(self.flags, "autokernel", "84-87", 5, log=lambda m: None, allrows=self.allrows, light=True)
+            rf.claim_build(self.flags, "autokernel", "36-39", 5, log=lambda m: None, allrows=self.allrows, light=True)
         self.assertIn("LIGHT-REFUSED", str(e.exception))
 
 

@@ -209,9 +209,9 @@ class DrainBackfillTests(unittest.TestCase):
         now = 1000.0
         quiet = self._c("akx", [rf.REGIONS], 3600, "quiet-host")
         gpu_long = {**self._c("kvu16a", [{rf.GPU}], 2400), "min_window_s": 1000 * 3600}       # books 0.75*2400 = 1800 s > T on a region the quiet row needs
-        q_short = self._c("short", [{"q1"}], 600)
-        q_longer = self._c("longer", [{"q1"}], 1200)
-        free = {"q1", "q2", rf.GPU}
+        q_short = self._c("short", [{"q2"}], 600)
+        q_longer = self._c("longer", [{"q2"}], 1200)
+        free = {"q2", "q3", rf.GPU}
         out, _, _ = rf.plan(free, [quiet, gpu_long, q_short, q_longer], 1000, now=now, grant_ends=[now + 1500])
         ids = [c["id"] for c, _ in out]
         self.assertNotIn("kvu16a", ids)

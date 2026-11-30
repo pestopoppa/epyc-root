@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(
 import rowflow as rf  # noqa: E402
 
 ALL_TOKENS = set(rf.REGIONS) | set(rf.CORES) | set(rf.THREADS)
-GPU_THR = {f"t{k}" for k in range(184, 192)}
+GPU_THR = {f"t{k}" for k in range(136, 144)}
 
 
 class Fx(unittest.TestCase):
@@ -192,45 +192,45 @@ class GpuQ3(Fx):
         return rf.publish(self.spec(rid, lp, lane="gpu", regions="mi210_0,0-95"), self.flags)
 
     def test_gpu_timing_without_evidence_maps_to_gpu_q3(self):
-        # coexist2 2026-11-05: a wide-claim timing row maps to gpu-q3 but its region-lock claim would fold onto
-        # q3 cores 72-87 (GLOBAL.q3 exclusive): refused at publish; the explicit gpu-q3 form below is admitted
+        # coexist2 2026-11-05: a wide-claim timing row maps to gpu-q1 but its region-lock claim would fold onto
+        # q1 cores 24-39 (GLOBAL.q1 exclusive): refused at publish; the explicit gpu-q1 form below is admitted
         with self.assertRaises(rf.Refused) as e:
             self.npd_like()
-        self.assertRegex(str(e.exception), "gpu-q3 regions must claim only|GPU-lane row locks cpus beyond q3")   # keeper class fix: its claim locks q3 72-87
-        lp = self.launcher("g3", cmd="bench -t 8", cls="gpu", extra="--gpu-quiet exclusive --claim-cpus 88-95 --role bench")
-        row = rf.publish(self.spec("g3", lp, lane="gpu", regions="mi210_0,88-95,184-191", shape="gpu-q3"), self.flags)
-        self.assertEqual(row["shape"], "gpu-q3")
+        self.assertRegex(str(e.exception), "gpu-q[13] regions must claim only|GPU-lane row locks cpus beyond q[13]")
+        lp = self.launcher("g3", cmd="bench -t 8", cls="gpu", extra="--gpu-quiet exclusive --claim-cpus 40-47 --role bench")
+        row = rf.publish(self.spec("g3", lp, lane="gpu", regions="mi210_0,40-47,136-143", shape="gpu-q1"), self.flags)
+        self.assertEqual(row["shape"], "gpu-q1")
         opts, bench = rf.row_shape(row)
         self.assertEqual(len(opts), 1)
-        self.assertEqual(rf.expand(opts[0]), rf.expand(rf.GPU_Q3_TOKENS))   # gpu-q3 NARROW: gpu-quiet + 88-95 + 184-191, never 72-87
+        self.assertEqual(rf.expand(opts[0]), rf.expand(rf.GPU_Q1_TOKENS))   # gpu-q1 NARROW: gpu-quiet + 40-47 + 136-143, never 24-39
         self.assertTrue(bench)
 
     def test_q0_q2_free_under_gpu_q3(self):
-        held = rf.expand(rf.GPU_Q3_TOKENS)
+        held = rf.expand(rf.GPU_Q1_TOKENS)
         free = ALL_TOKENS - held
         c = {"id": "q", "kind": "grant", "lane": "cpu", "rank": 50, "lane_count": 0, "gib": 4, "bench": False,
              "options": [frozenset({q}) for q in rf.QUARTERS], "shape": "quarter", "since": time.time(), "window_s": 600}
         out, _, _ = rf.plan(free, [c], 1000, gpu_grant_open=True)
-        self.assertIn(next(iter(out[0][1])), ("q0", "q1", "q2"))
+        self.assertIn(next(iter(out[0][1])), ("q0", "q2", "q3"))
 
     def test_coexist_backfills_q3_cores_never_gpu_threads(self):
-        held = rf.expand(rf.GPU_Q3_TOKENS)
+        held = rf.expand(rf.GPU_Q1_TOKENS)
         free = ALL_TOKENS - held
         cx = {"id": "gx", "kind": "grant", "lane": "cpu", "rank": 50, "lane_count": 0, "gib": 4, "bench": False,
-              "options": [frozenset(rf.cpu_tokens("72-73"))], "shape": "quarter", "coexist": True, "busy_fraction": 0.05,
+              "options": [frozenset(rf.cpu_tokens("24-25"))], "shape": "quarter", "coexist": True, "busy_fraction": 0.05,
               "since": time.time(), "window_s": 600}
-        lent = rf.COEXIST_Q3   # keeper class fix 2026-11-05: quiet_held = the tokens the gpu-q3 grant LENDS (72-87 + siblings)
+        lent = rf.COEXIST_Q1   # quiet_held = the tokens the gpu-q1 grant LENDS (24-39 + siblings)
         out, _, _ = rf.plan(free, [cx], 1000, gpu_grant_open=True)
         self.assertEqual([c["id"] for c, _ in out], ["gx"])
-        bad = dict(cx, id="gy", options=[frozenset(rf.cpu_tokens("88-89"))])
+        bad = dict(cx, id="gy", options=[frozenset(rf.cpu_tokens("40-41"))])
         out, _, _ = rf.plan(free, [bad], 1000, gpu_grant_open=True)
         self.assertEqual(out, [])
 
     def test_timing_never_backfills_q3(self):
-        held = rf.expand(rf.GPU_Q3_TOKENS)
+        held = rf.expand(rf.GPU_Q1_TOKENS)
         free = ALL_TOKENS - held
         t = {"id": "tb", "kind": "grant", "lane": "cpu", "rank": 50, "lane_count": 0, "gib": 4, "bench": True,
-             "options": [frozenset(rf.cpu_tokens("72-79"))], "shape": "quarter", "since": time.time(), "window_s": 600}
+             "options": [frozenset(rf.cpu_tokens("24-31"))], "shape": "quarter", "since": time.time(), "window_s": 600}
         out, _, _ = rf.plan(free, [t], 1000, gpu_grant_open=True)
         self.assertEqual(out, [])
 
@@ -294,18 +294,18 @@ class GpuLaneOverreach(Fx):
         lp = self.launcher("v15", cmd="bench -t 8", cls="cpu+gpu", extra="--gpu-quiet exclusive --claim-cpus 0-95 --role bench")
         with self.assertRaises(rf.Refused) as e:
             rf.publish(self.spec("v15", lp, lane="gpu", regions="mi210_0,0-95", shape="gpu"), self.flags)
-        self.assertRegex(str(e.exception), "gpu-q3 regions must claim only|GPU-lane row locks cpus beyond q3")   # keeper class fix: contract gpu-q3, claim 0-95
+        self.assertRegex(str(e.exception), "gpu-q[13] regions must claim only|GPU-lane row locks cpus beyond q[13]")
 
     def test_declared_gpu_q3_shape_never_bypasses(self):
         lp = self.launcher("wq3", cmd="bench -t 8", cls="gpu", extra="--gpu-quiet exclusive --claim-cpus 0-23")
         with self.assertRaises(rf.Refused) as e:
-            rf.publish(self.spec("wq3", lp, lane="gpu", regions="mi210_0,88-95,184-191", shape="gpu-q3"), self.flags)
+            rf.publish(self.spec("wq3", lp, lane="gpu", regions="mi210_0,40-47,136-143", shape="gpu-q1"), self.flags)
         self.assertIn("0-23", str(e.exception))
 
     def test_gpu_q3_form_admitted(self):
-        lp = self.launcher("ok", cmd="bench -t 8", cls="gpu", extra="--gpu-quiet exclusive --claim-cpus 88-95,184-191 --role bench")
-        row = rf.publish(self.spec("ok", lp, lane="gpu", regions="mi210_0,88-95,184-191", shape="gpu-q3"), self.flags)
-        self.assertEqual(row["shape"], "gpu-q3")
+        lp = self.launcher("ok", cmd="bench -t 8", cls="gpu", extra="--gpu-quiet exclusive --claim-cpus 40-47,136-143 --role bench")
+        row = rf.publish(self.spec("ok", lp, lane="gpu", regions="mi210_0,40-47,136-143", shape="gpu-q1"), self.flags)
+        self.assertEqual(row["shape"], "gpu-q1")
 
     def test_whole_host_evidence_admits(self):
         lp = self.launcher("t48", cmd="llama-server -t 48", cls="cpu+gpu", extra="--gpu-quiet exclusive --claim-cpus 0-95 --role bench")
@@ -322,46 +322,47 @@ class GpuLaneOverreach(Fx):
         self.assertEqual(rf.contract_of({"lane": "cpu", "regions": "0-95"}, {"class": "cpu", "claim_cpus": "0-95"})["options"],
                          [frozenset(rf.QUARTERS)])
         hthr = frozenset({rf.GPU} | GPU_THR)
+        self.assertEqual(rf.contract_of({"lane": "gpu", "regions": "mi210_0,136-143"}, {"class": "gpu"})["options"], [hthr])
         self.assertEqual(rf.contract_of({"lane": "gpu", "regions": "mi210_0,184-191"}, {"class": "gpu"})["options"], [hthr])
-        self.assertEqual(rf.contract_of({"lane": "gpu", "regions": "mi210_0,q1"}, {})["options"], [hthr])   # q1 clipped
+        self.assertEqual(rf.contract_of({"lane": "gpu", "regions": "mi210_0,q2"}, {})["options"], [hthr])   # q2 clipped
 
 
 class GpuQ3OnlyForTiming(Fx):
-    """gpushape q3-parallel (operator 2026-11-05): non-timing GPU rows leave q3 to CPU rows; timing rows keep it quiet."""
+    """gpushape q1-parallel: non-timing GPU rows leave q1 to CPU rows; timing rows keep it quiet."""
 
     def test_non_timing_gpu_row_booking_q3_refused(self):
-        lp = self.launcher("cq", cmd="python3 check.py", cls="gpu", extra="--gpu-quiet exclusive --claim-cpus 88-95,184-191")
+        lp = self.launcher("cq", cmd="python3 check.py", cls="gpu", extra="--gpu-quiet exclusive --claim-cpus 40-47,136-143")
         with self.assertRaises(rf.Refused) as e:
-            rf.publish(self.spec("cq", lp, lane="gpu", regions="mi210_0,88-95,184-191", shape="gpu-q3"), self.flags)
-        self.assertIn("non-timing GPU row books q3", str(e.exception))
-        lp = self.launcher("co", cmd="python3 check.py", cls="gpu", extra="--gpu-quiet exclusive --claim-cpus 88-95,184-191")
-        rf.publish(self.spec("co", lp, lane="gpu", regions="mi210_0,88-95,184-191", shape="gpu-q3",
-                             shape_override="operator: op 2026-11-05: keep q3 quiet"), self.flags)
+            rf.publish(self.spec("cq", lp, lane="gpu", regions="mi210_0,40-47,136-143", shape="gpu-q1"), self.flags)
+        self.assertIn("non-timing GPU row books q1", str(e.exception))
+        lp = self.launcher("co", cmd="python3 check.py", cls="gpu", extra="--gpu-quiet exclusive --claim-cpus 40-47,136-143")
+        rf.publish(self.spec("co", lp, lane="gpu", regions="mi210_0,40-47,136-143", shape="gpu-q1",
+                             shape_override="operator: op 2026-11-05: keep q1 quiet"), self.flags)
 
     def test_timing_declarations_admit_gpu_q3(self):
         for rid, kw in (("ta", {"timing": "profile"}), ("tb", {"admission_class": "block-timing-quiet"})):
-            lp = self.launcher(rid, cmd="python3 p.py", cls="gpu", extra="--gpu-quiet exclusive --claim-cpus 88-95,184-191")
-            row = rf.publish(self.spec(rid, lp, lane="gpu", regions="mi210_0,88-95,184-191", shape="gpu-q3", **kw), self.flags)
-            self.assertEqual(row["shape"], "gpu-q3")
+            lp = self.launcher(rid, cmd="python3 p.py", cls="gpu", extra="--gpu-quiet exclusive --claim-cpus 40-47,136-143")
+            row = rf.publish(self.spec(rid, lp, lane="gpu", regions="mi210_0,40-47,136-143", shape="gpu-q1", **kw), self.flags)
+            self.assertEqual(row["shape"], "gpu-q1")
 
     def test_non_timing_grant_leaves_q3_grantable(self):
         lp = self.launcher("ng", cmd="python3 check.py", cls="gpu", extra="--no-fold-siblings --gpu-quiet exclusive")
-        row = rf.publish(self.spec("ng", lp, lane="gpu", regions="mi210_0,184-191"), self.flags)
+        row = rf.publish(self.spec("ng", lp, lane="gpu", regions="mi210_0,136-143"), self.flags)
         self.assertEqual(row["shape"], "gpu")
         opts, _ = rf.row_shape(row)
         held = rf.expand(opts[0])
-        q3_cores = {f"c{n}" for n in range(72, 96)}
-        self.assertFalse(held & q3_cores)
-        self.assertNotIn("q3", held)
+        q1_cores = {f"c{n}" for n in range(24, 48)}
+        self.assertFalse(held & q1_cores)
+        self.assertNotIn("q1", held)
 
     def test_timing_grant_keeps_q3_quiet(self):
-        lp = self.launcher("tg", cmd="bench -t 8", cls="gpu", extra="--gpu-quiet exclusive --claim-cpus 88-95,184-191 --role bench")
-        row = rf.publish(self.spec("tg", lp, lane="gpu", regions="mi210_0,88-95,184-191", shape="gpu-q3"), self.flags)
+        lp = self.launcher("tg", cmd="bench -t 8", cls="gpu", extra="--gpu-quiet exclusive --claim-cpus 40-47,136-143 --role bench")
+        row = rf.publish(self.spec("tg", lp, lane="gpu", regions="mi210_0,40-47,136-143", shape="gpu-q1"), self.flags)
         opts, _ = rf.row_shape(row)
-        # gpu-q3 NARROW (operator 2026-11-05): holds the host threads' siblings 88-95, never q3 cores 72-87
-        self.assertTrue({f"c{n}" for n in range(88, 96)} <= rf.expand(opts[0]))
-        self.assertFalse({f"c{n}" for n in range(72, 88)} & rf.expand(opts[0]))
-        self.assertNotIn("q3", rf.expand(opts[0]))
+        # gpu-q1 NARROW: holds the host threads' siblings 40-47, never q1 cores 24-39
+        self.assertTrue({f"c{n}" for n in range(40, 48)} <= rf.expand(opts[0]))
+        self.assertFalse({f"c{n}" for n in range(24, 40)} & rf.expand(opts[0]))
+        self.assertNotIn("q1", rf.expand(opts[0]))
 
 
 class LowBusySkipMessage(unittest.TestCase):

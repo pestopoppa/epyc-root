@@ -39,9 +39,28 @@ if _HERE not in sys.path:
 import hostutil  # noqa: E402
 import rowflow as rf  # noqa: E402
 
-GPU_HOST_THREADS = "184-191"
+GPU_HOST_THREADS = "136-143"
 DEFAULT_TIMEOUT_S = 600
 DEFAULT_WAIT_S = 30
+SHAPE_REGIONS = {
+    "half-gpu": "mi210_0,0-47",
+    "half-cpu": "48-95",
+    "gpu-q1": "mi210_0,40-47,136-143",
+    "gpu-q3": "mi210_0,40-47,136-143",   # backward-compat alias -> PCIe-local q1
+    "gpu": "mi210_0,136-143",
+}
+
+
+def resolve_regions(regions, d=None):
+    """Expand shape aliases ('half-gpu', 'half-cpu', 'gpu-q1', 'gpu-q3', 'gpu') and default abstract row regions."""
+    r = str(regions or "").strip()
+    if r in SHAPE_REGIONS:
+        return SHAPE_REGIONS[r]
+    if r in ("", "any-cpu-quarter") and d:
+        sh = str(d.get("shape") or d.get("declared_shape") or "").strip()
+        if sh in SHAPE_REGIONS:
+            return SHAPE_REGIONS[sh]
+    return r
 
 
 def direct_path(flags, rid):
@@ -57,7 +76,9 @@ def successor_id(rid):
 
 
 def parse_regions(regions, cls):
-    """(cpus, threads, needgpu) exactly as filler_run15.sh parse_regions derives them, or None when unusable."""
+    """(cpus, threads, needgpu) exactly as filler_run15.sh parse_regions derives them, or None when unusable.
+    Also accepts shape shortcuts ('half-gpu', 'half-cpu', 'gpu-q1', 'gpu-q3', 'gpu')."""
+    regions = resolve_regions(regions)
     qs, lst, gpu = [], [], False
     for tok in str(regions).replace(";", ",").split(","):
         tok = tok.strip()
@@ -110,9 +131,11 @@ def build(flags, rid, d, regions, gpu_quiet, window_s, timeout_s, rl=None):
     """PURE given the row: the region-lock argv, the job env and the paths. Refuses via ValueError(cause, fix)."""
     o = rf.parse_launcher(d["launcher"]["path"])
     cls = o["class"]
+    regions = resolve_regions(regions, d)
     pr = parse_regions(regions, cls)
     if pr is None:
-        raise ValueError(f"regions {regions!r} unusable for class {cls}", f"run_direct.sh {rid} --regions <q0..q3 | 0-95 | mi210_0,88-91>")
+        raise ValueError(f"regions {regions!r} unusable for class {cls}",
+                         f"run_direct.sh {rid} --regions <q0..q3 | half-cpu | half-gpu | 0-95 | mi210_0,40-47,136-143>")
     cpus, threads, needgpu = pr
     mode = gpu_quiet or ("none" if cls == "cpu" else "shared")
     if mode not in ("none", "shared", "exclusive"):
@@ -245,7 +268,7 @@ def main(argv=None):
     ap.add_argument("target", help="ready/<id>.json or the row id; or the word stop / status followed by the id")
     ap.add_argument("rid", nargs="?", help="row id for stop/status")
     ap.add_argument("--flags", default=rf.FLAGS)
-    ap.add_argument("--regions", help="override the row's regions (q0..q3 | 0-95 | mi210_0,88-91)")
+    ap.add_argument("--regions", help="override the row's regions (q0..q3 | half-cpu | half-gpu | gpu-q1 | 0-95 | mi210_0,40-47,136-143)")
     ap.add_argument("--gpu-quiet", choices=["none", "shared", "exclusive"], help="opt-in; default none (cpu) / shared (gpu rows)")
     ap.add_argument("--timeout-s", type=int, default=DEFAULT_TIMEOUT_S, help="lock wait budget (default 600; never forever)")
     ap.add_argument("--window-s", type=int, help="override the row's window_s (FILLER_DEADLINE)")

@@ -31,13 +31,13 @@ class ClaimPlace(unittest.TestCase):
                 mock.patch.object(rf, "quiet_required", return_value=False), \
                 mock.patch.object(rf, "quiet_sensitive", return_value=False), \
                 mock.patch.object(rf, "claim_reservation_check", return_value=None), \
-                mock.patch.object(rf, "gpu_rows_waiting_on_q3", return_value=[]):
+                mock.patch.object(rf, "gpu_rows_waiting_on_q1", return_value=[]):
             return rf.claim_build(self.flags, "autokernel", cpus, 14, log=self.logs.append, grants=grants,
                                   allrows=allrows, free=free)
 
     def test_replay_incident_literal_q1_refused_beside_conv_state(self):
-        with self.assertRaises(rf.Refused) as e:   # the 03:18Z q8w8 build: --cpus 24-47 while conv-state held q0
-            self.claim("24-47", [grant(CONV, "q0")])
+        with self.assertRaises(rf.Refused) as e:   # q1 build pocket 24-39 while conv-state holds q0 (same NUMA half)
+            self.claim("24-39", [grant(CONV, "q0")])
         self.assertIn(CONV, str(e.exception))
         with self.assertRaises(rf.Refused):
             self.claim("0-23", [grant(CONV, "q0")])
@@ -56,8 +56,8 @@ class ClaimPlace(unittest.TestCase):
         self.assertEqual([f for f in os.listdir(os.path.join(self.flags, "grants")) if f.endswith(".grant")], [])
 
     def test_non_measurement_neighbour_does_not_block(self):
-        gid, line = self.claim("24-47", [grant("plain-row", "q0")], bench=False)
-        self.assertIn("regions=q1", line)
+        gid, line = self.claim("48-71", [grant("plain-row", "q3")], bench=False)
+        self.assertIn("regions=q2", line)
 
 
 if __name__ == "__main__":

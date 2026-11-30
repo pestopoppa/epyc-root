@@ -71,7 +71,7 @@ class SmokePockets(unittest.TestCase):
         self.assertFalse(rf.expand({"q0"}) & toks)
 
     def test_timing_neighbour_pocket_skipped(self):
-        self.assertEqual(rf.pick_smoke_cpus(set(self.ALL), timing_q={"q0"}), "140-143")
+        self.assertEqual(rf.pick_smoke_cpus(set(self.ALL), timing_q={"q0"}), "164-167")
 
     def test_no_pocket_and_only_whole_quarters_waits(self):
         free = set(self.ALL) - rf.POCKET_TOKENS
@@ -81,21 +81,22 @@ class SmokePockets(unittest.TestCase):
 class TimingShapeGate(unittest.TestCase):
     def test_role_bench_with_gpu_shape_refused(self):
         with self.assertRaises(rf.Refused) as cm:
-            rf.check_timing_shape({"shape": "gpu"}, {"launch_role": "bench"}, "gpu-q3")
+            rf.check_timing_shape({"shape": "gpu"}, {"launch_role": "bench"}, "gpu-q1")
         self.assertIn("--role bench", str(cm.exception))
-        self.assertIn('shape "gpu-q3"', str(cm.exception))
+        self.assertIn('shape "gpu-q1"', str(cm.exception))
 
     def test_timing_class_or_kind_with_gpu_shape_refused(self):
         with self.assertRaises(rf.Refused) as cm:
-            rf.check_timing_shape({"shape": "gpu", "admission_class": rf.GPU_TIMING_CLASSES[0]}, {}, "gpu-q3")
+            rf.check_timing_shape({"shape": "gpu", "admission_class": rf.GPU_TIMING_CLASSES[0]}, {}, "gpu-q1")
         self.assertIn("admission_class", str(cm.exception))
         with self.assertRaises(rf.Refused) as cm:
-            rf.check_timing_shape({"shape": "gpu", "timing": "bench"}, {}, "gpu-q3")
+            rf.check_timing_shape({"shape": "gpu", "timing": "bench"}, {}, "gpu-q1")
         self.assertIn("spec timing", str(cm.exception))
 
     def test_agreeing_undeclared_or_evidence_resolved_passes(self):
-        rf.check_timing_shape({"shape": "gpu-q3"}, {"launch_role": "bench"}, "gpu-q3")
-        rf.check_timing_shape({}, {"launch_role": "bench"}, "gpu-q3")
+        rf.check_timing_shape({"shape": "gpu-q1"}, {"launch_role": "bench"}, "gpu-q1")
+        rf.check_timing_shape({"shape": "gpu-q3"}, {"launch_role": "bench"}, "gpu-q1")
+        rf.check_timing_shape({}, {"launch_role": "bench"}, "gpu-q1")
         rf.check_timing_shape({"shape": "gpu"}, {"launch_role": "bench"}, "quiet-host")   # whole-host evidence
         rf.check_timing_shape({"shape": "gpu"}, {}, "gpu")
 
@@ -117,7 +118,7 @@ class TimingShapePublish(unittest.TestCase):
         lp = os.path.join(d, "launch.sh")
         text = open(lp).read().replace("--class cpu", "--class gpu --no-fold-siblings --role bench")
         open(lp, "w").write(text)
-        spec = fx.spec("t-vidya-20261110", d, lane="gpu", regions="mi210_0,0-23,184-191", shape="gpu",
+        spec = fx.spec("t-vidya-20261110", d, lane="gpu", regions="mi210_0,0-23,136-143", shape="gpu",
                        width_justification="operator: replay 2026-11-10: q0 for the native sweep's tokenizer workers")
         with self.assertRaises(rf.Refused) as cm:
             rf.publish(spec, fx.flags)

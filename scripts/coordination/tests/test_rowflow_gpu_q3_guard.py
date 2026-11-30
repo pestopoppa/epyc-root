@@ -8,7 +8,7 @@ sys.path.insert(0, _RF)
 import rowflow as rf  # noqa: E402
 
 ALL = {"q0", "q1", "q2", "q3", "gpu-quiet"}
-NARROW_CPUS = ",".join(str(c) for c in list(range(72, 88)) + list(range(168, 184)))
+NARROW_CPUS = ",".join(str(c) for c in list(range(24, 40)) + list(range(120, 136)))
 
 
 def cpu(rid="c", threads=16, rank=50, opts=None, shape="quarter"):
@@ -18,7 +18,7 @@ def cpu(rid="c", threads=16, rank=50, opts=None, shape="quarter"):
 
 def gpu(rid="g", rank=60):
     return {"id": rid, "kind": "grant", "lane": "gpu", "rank": rank, "lane_count": 0, "gib": 8, "bench": False,
-            "shape": "gpu-q3", "options": [frozenset(rf.GPU_Q3_TOKENS)]}
+            "shape": "gpu-q1", "options": [frozenset(rf.GPU_Q1_TOKENS)]}
 
 
 def placed(assigned):
@@ -27,38 +27,38 @@ def placed(assigned):
 
 class GpuQ3Guard(unittest.TestCase):
     def test_q3_only_free_narrow_grant_72_87(self):
-        a, idle, pend = rf.plan({"q3"}, [cpu()], 1000, gpu_queued=True)
+        a, idle, pend = rf.plan({"q1"}, [cpu()], 1000, gpu_queued=True)
         o = placed(a)["c"]
-        self.assertNotIn("q3", o)
-        self.assertEqual(set(rf.expand(o)), set(rf.Q3_NARROW))
+        self.assertNotIn("q1", o)
+        self.assertEqual(set(rf.expand(o)), set(rf.Q1_NARROW))
         self.assertEqual(rf.grant_regions({"regions": "any-cpu-quarter"}, o), NARROW_CPUS)
         self.assertEqual(rf.lock_cpus(o), NARROW_CPUS)
 
     def test_q3_only_free_full_quarter_row_waits(self):
-        a, idle, pend = rf.plan({"q3"}, [cpu(threads=24)], 1000, gpu_queued=True)
+        a, idle, pend = rf.plan({"q1"}, [cpu(threads=24)], 1000, gpu_queued=True)
         self.assertEqual(a, [])
-        a, idle, pend = rf.plan({"q3"}, [cpu(threads=None)], 1000, gpu_queued=True)
+        a, idle, pend = rf.plan({"q1"}, [cpu(threads=None)], 1000, gpu_queued=True)
         self.assertEqual(a, [])
 
     def test_gpu_candidate_alone_triggers_guard(self):
         # GPU row is a candidate (gpu-quiet busy so it cannot run): still narrows
-        a, idle, pend = rf.plan({"q3"}, [cpu(threads=24), gpu()], 1000)
+        a, idle, pend = rf.plan({"q1"}, [cpu(threads=24), gpu()], 1000)
         self.assertEqual(a, [])
 
     def test_gpu_queued_q2_free_goes_to_q2(self):
-        a, _, _ = rf.plan({"q2", "q3"}, [cpu()], 1000, gpu_queued=True)
+        a, _, _ = rf.plan({"q1", "q2"}, [cpu()], 1000, gpu_queued=True)
         self.assertEqual(placed(a)["c"], frozenset({"q2"}))
 
     def test_no_gpu_rows_unchanged(self):
-        a, _, _ = rf.plan({"q3"}, [cpu(threads=24)], 1000)
-        self.assertEqual(placed(a)["c"], frozenset({"q3"}))
-        a, _, _ = rf.plan({"q3"}, [cpu(threads=8)], 1000)
-        self.assertEqual(placed(a)["c"], frozenset({"q3"}))
+        a, _, _ = rf.plan({"q1"}, [cpu(threads=24)], 1000)
+        self.assertEqual(placed(a)["c"], frozenset({"q1"}))
+        a, _, _ = rf.plan({"q1"}, [cpu(threads=8)], 1000)
+        self.assertEqual(placed(a)["c"], frozenset({"q1"}))
 
     def test_gpu_q3_row_grantable_beside_narrow(self):
-        a, _, _ = rf.plan({"q3", "gpu-quiet"}, [cpu(rank=10), gpu(rank=60)], 1000)
+        a, _, _ = rf.plan({"q1", "gpu-quiet"}, [cpu(rank=10), gpu(rank=60)], 1000)
         p = placed(a)
-        self.assertEqual(set(rf.expand(p["c"])), set(rf.Q3_NARROW))
+        self.assertEqual(set(rf.expand(p["c"])), set(rf.Q1_NARROW))
         self.assertIn("gpu-quiet", p["g"])
         self.assertFalse(rf.expand(p["c"]) & rf.expand(p["g"]))
 
@@ -81,35 +81,35 @@ def sub(rid, opts, explicit=False, rank=50):
 class GpuQ3GuardSubQuarter(unittest.TestCase):
     def test_sub_blocks_never_offer_gpu_host_cores(self):
         for b in rf._sub_blocks():
-            self.assertFalse(b & rf.Q3_GUARD)
+            self.assertFalse(b & rf.Q1_GUARD)
 
     def test_gpu_queued_sub_row_takes_q2_or_narrow_never_88_95(self):
-        free = rf.expand({"q2"}) | blk(88) | blk(92) | blk(72)
+        free = rf.expand({"q2"}) | blk(40) | blk(44) | blk(24)
         free -= {"q2"} | blk(48)   # q2 partly used, so its blocks are packable
-        a, _, _ = rf.plan(free, [sub("s", [blk(56), blk(88), blk(72)])], 1000, gpu_queued=True)
+        a, _, _ = rf.plan(free, [sub("s", [blk(56), blk(40), blk(24)])], 1000, gpu_queued=True)
         o = rf.expand(placed(a)["s"])
-        self.assertFalse(o & rf.Q3_GUARD)
-        a, _, _ = rf.plan(blk(88) | blk(92), [sub("s", [blk(88)])], 1000, gpu_queued=True)
+        self.assertFalse(o & rf.Q1_GUARD)
+        a, _, _ = rf.plan(blk(40) | blk(44), [sub("s", [blk(40)])], 1000, gpu_queued=True)
         self.assertEqual(a, [])
 
     def test_no_gpu_rows_72_87_preferred_over_88_95(self):
-        free = blk(72) | blk(88)
-        a, _, _ = rf.plan(free, [sub("s", [blk(88), blk(72)])], 1000)
-        self.assertEqual(rf.expand(placed(a)["s"]), blk(72))
+        free = blk(24) | blk(40)
+        a, _, _ = rf.plan(free, [sub("s", [blk(40), blk(24)])], 1000)
+        self.assertEqual(rf.expand(placed(a)["s"]), blk(24))
 
     def test_explicit_pin_on_88_95_still_honoured(self):
-        a, _, _ = rf.plan(blk(88), [sub("s", [blk(88)], explicit=True)], 1000, gpu_queued=True)
-        self.assertEqual(rf.expand(placed(a)["s"]), blk(88))
+        a, _, _ = rf.plan(blk(40), [sub("s", [blk(40)], explicit=True)], 1000, gpu_queued=True)
+        self.assertEqual(rf.expand(placed(a)["s"]), blk(40))
 
     def test_two_sub_rows_and_gpu_q3_row_fit_together(self):
-        free = rf.expand({"q3"}) | set(rf.GPU_Q3_TOKENS)
-        subs = [sub("s1", rf._sub_blocks(("q3",))), sub("s2", rf._sub_blocks(("q3",)))]
+        free = rf.expand({"q1"}) | set(rf.GPU_Q1_TOKENS)
+        subs = [sub("s1", rf._sub_blocks(("q1",))), sub("s2", rf._sub_blocks(("q1",)))]
         a, _, _ = rf.plan(free, subs + [gpu(rank=60)], 1000)
         p = placed(a)
         self.assertEqual(set(p), {"s1", "s2", "g"})
         for k in ("s1", "s2"):
-            self.assertTrue(rf.expand(p[k]) <= rf.Q3_NARROW)
-        self.assertEqual(set(rf.expand(p["g"])), set(rf.GPU_Q3_TOKENS))
+            self.assertTrue(rf.expand(p[k]) <= rf.Q1_NARROW)
+        self.assertEqual(set(rf.expand(p["g"])), set(rf.GPU_Q1_TOKENS))
 
 
 if __name__ == "__main__":

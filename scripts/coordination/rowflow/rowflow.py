@@ -7,7 +7,7 @@ OWNER CONTRACT (two things): the launcher script and a small spec. `publish_row.
     spec (JSON)      required: id, owner, launcher (abs path, runs filler_run15.sh), lane (cpu|gpu),
                                result_path (what the filer reads), decision_rule, estimate_s, handoff_task
                      optional: result_format (jsonl|json|csv|tsv|text-lines|markdown-table|custom:<cmd>; default by
-                               extension), regions (default gpu -> mi210_0,184-191; cpu -> any-cpu-quarter),
+                               extension), regions (default gpu -> mi210_0,136-143; half-gpu -> mi210_0,0-47; cpu -> any-cpu-quarter),
                                quiet_guard_regions (list of booked quarters kept idle on purpose, e.g. ["q0","q2"]: the keeper's
                                UNDERUSED skips them, queue_status shows GUARD),
                                busy_fraction (0..1: share of its claimed cpus the job keeps busy; unset = 1.0; below
@@ -25,11 +25,14 @@ OWNER CONTRACT (two things): the launcher script and a small spec. `publish_row.
                                supersedes, snapshot (true forces the snapshot below),
                                coexist_quiet_host (accepted and ignored since the COEXIST path was deleted, Pass 5 2026-11-07)
 
-    gpu-q3 NARROW (operator 2026-11-05 "Narrow + emergency deploy"): a GPU grant holds gpu-quiet + its host threads
-                    t184-191; a GPU TIMING grant also holds their SMT-sibling cores 88-95 and NEVER the rest of q3 -
-                    cores 72-87 (siblings 168-183) stay grantable to any CPU row beside a GPU timing run. Replaces the
-                    rule that a GPU timing run holds all of q3 (q38p4b-int8 refused "q3 busy" by an 8-core build on
-                    80-87). A quieter neighbourhood is declared explicitly (regions + shape_override).
+    gpu-q1 NARROW (D9-ack 2026-11-30; migrated from q3 -> true MI210 PCIe-local NUMA node 1 q1): a GPU grant holds
+                    gpu-quiet + its host threads t136-143; a GPU TIMING grant also holds their SMT-sibling cores 40-47
+                    and NEVER the rest of q1 - cores 24-39 (siblings 120-135) stay grantable to any CPU row beside a GPU
+                    timing run. Clean CPU quarters q0, q2, q3 (72 cores) stay free for multi-quarter CPU work. Legacy
+                    shape `gpu-q3` and regions `mi210_0,184-191` / `mi210_0,88-95,184-191` are accepted as backward-compat
+                    aliases mapped onto q1 (`40-47`/`136-143`).
+    DUAL-HALF PACKING (D9-ack 2026-11-30): `half-gpu` (q0+q1 = 0-47 + mi210_0) co-runs concurrently with `half-cpu`
+                    (q2+q3 = 48-95, or free clean pair q0+q2 / q0+q3) so 48T+MI210 hybrid runs never idle the other half.
 
     SNAPSHOT RULE   OPT-IN (operator 2026-11-03): only with `"snapshot": true` is the launcher's directory, and every
                     engine/job file under worktrees/ or /workspace (or a /workspace/repos/<x> target), copied at publish
@@ -52,8 +55,8 @@ KEEPER SIDE (deterministic, no LLM): the keeper is the qualifier.
     gpu-batch                 run the queued GPU smokes (publish_row's GPU-busy queue) NOW if the GPU is free; any session
                               may call it, and allocate does the same on every GPU-free tick
     smokes (operator 2026-11-05)  publish_row QUEUES a CPU row's smoke (dryrun/<id>/SMOKE-QUEUED.json); allocate places
-                              queued smokes FIRST, each on 4 genuinely free cores of one quarter (never 184-191, never
-                              a quiet-host/gpu-q3 grant's cores), and runs it detached via publish_row --run-smoke. No
+                              queued smokes FIRST, each on 4 genuinely free cores of one quarter (never 136-143, never
+                              a quiet-host/gpu-q1 grant's cores), and runs it detached via publish_row --run-smoke. No
                               free cores = SMOKE-WAIT, never FAIL. The first-progress timer starts at engine START.
     (the dry run is publish_row.py's smoke: rowflow.dryrun_run, keeper-placed or --smoke-now; no grant. PASS = the job's
      FIRST REAL PROGRESS within first_progress_s - see FirstProgress; "a JSON appeared" is not progress)
@@ -1010,9 +1013,12 @@ def publish(spec, flags=FLAGS, source=None, allow_legacy_engine=False, dry_run=F
                                             and not os.path.isabs(x["path"]) and ".." not in x["path"].split("/")
                                             and x.get("kind") in ("git-worktree", "sha-manifest") for x in sins),
              "scratch_inputs must be [{path (relative to scratch_root), kind: git-worktree|sha-manifest, manifest?, source?}]")
-    regions = str(spec.get("regions") or ("mi210_0,184-191" if lane == "gpu" else ("0-95" if o["claim_cpus"] == "0-95" else "any-cpu-quarter")))
-    if lane == "gpu":
-        need("mi210_0" in regions, "gpu regions must name mi210_0")
+    decl_init = str(spec.get("shape") or "").strip()
+    regions = str(spec.get("regions") or ("mi210_0,0-47" if decl_init == "half-gpu" else
+                                          "mi210_0,136-143" if lane == "gpu" else
+                                          ("0-95" if o["claim_cpus"] == "0-95" else "any-cpu-quarter")))
+    if lane == "gpu" or decl_init == "half-gpu":
+        need("mi210_0" in regions, "gpu / half-gpu regions must name mi210_0")
     minwin = int(spec.get("min_window_s") or o["min_window"])
     need(minwin == o["min_window"], f"spec min_window_s {minwin} != launcher --min-window {o['min_window']}")
     window = max(minwin + 300, int(est * 1.2) + 300)
@@ -1127,9 +1133,10 @@ def publish(spec, flags=FLAGS, source=None, allow_legacy_engine=False, dry_run=F
     decl = str(spec.get("shape") or "").strip()
     need(not decl or decl in SHAPES or re.fullmatch(r"multi-quarter\([2-3]\)", decl), f"shape must be one of {SHAPES} or multi-quarter(n)")
     m = re.fullmatch(r"multi-quarter\((\d)\)", decl)
-    decl_cores = (24 * int(m.group(1)) if m else {"sub-quarter": SUB_CORES, "quarter": 24, "host": 96, "quiet-host": 96, "gpu": 0,
-                  "gpu-q3": 8}[decl]) if decl else (24 if regions == "any-cpu-quarter" or regions.startswith("any-of")
-                                                    else len({x % 96 for x in _cpu_set(ws58_cpus(regions)) if x < 96}))
+    decl_cores = (24 * int(m.group(1)) if m else {"sub-quarter": SUB_CORES, "quarter": 24, "half-cpu": 48, "half-gpu": 48,
+                  "host": 96, "quiet-host": 96, "gpu": 0, "gpu-q1": 8, "gpu-q3": 8}[decl]) if decl else (
+                      24 if regions == "any-cpu-quarter" or regions.startswith("any-of")
+                      else len({x % 96 for x in _cpu_set(ws58_cpus(regions)) if x < 96}))
     over = max(decl_cores - c["need"], c["held"] - c["need"])
     if not str(row.get("shape_override") or "").strip():
         need(c["shape"] not in ("host", "quiet-host") or c["evidence"] or int(row.get("gib") or 0) > 3 * QUARTER_RAM_GIB,
@@ -1154,21 +1161,22 @@ def publish(spec, flags=FLAGS, source=None, allow_legacy_engine=False, dry_run=F
              f"{'= grant' if c['lock'] else '= --claim-cpus ' + (o.get('claim_cpus') or '-')}); republish right-sized "
              f"(shape {c['shape']}, a claim no wider than it), add width_justification \"<why the extra width helps, >= 20 chars>\" "
              "(CPU rows only), or add shape_override \"operator: <who> <date>: <why>\"")
-        wide = {int(t[1:]) for x in c["options"] for t in expand(x) if re.fullmatch(r"[ct]\d+", t)} - GPU_Q3_ALLOWED_CPUS
-        if wj and c["gpu_use"]:   # justified whole q0-q2 quarters beside the GPU grant (operator 2026-11-06)
-            wide -= {int(t[1:]) for q in ("q0", "q1", "q2") if any(q in x for x in c["options"]) for t in expand({q}) if re.fullmatch(r"[ct]\d+", t)}
-        need(not (c["gpu_use"] and wide and not c["evidence"]), f"GPU-lane row locks cpus beyond q3 + 184-191 "
-             f"({compress_cpus(wide)}); a GPU run needs gpu-quiet + q3's host threads (shape gpu-q3: regions "
-             "mi210_0,88-95,184-191, --class gpu --no-fold-siblings) unless it carries whole-host evidence")
-        q3 = {t for x in c["options"] for t in expand(x) if t in COEXIST_Q3 or t in qcores("q3")}
-        need(not (c["gpu_use"] and not c["timing"] and q3 and not c["evidence"]), "non-timing GPU row books q3 cores: q3 CPU use runs in parallel "
-             "with non-timing GPU work; use the plain gpu shape (regions mi210_0,184-191, --class gpu --no-fold-siblings). A "
-             f"timing row declares it: --role bench, admission_class {'|'.join(GPU_TIMING_CLASSES)}, or timing: "
-             f"{'|'.join(GPU_TIMING_KINDS)}; else shape_override")
-        held_q3 = {t for x in c["options"] for t in expand(x)} & GPU_TIMING_NEVER_HELD
-        need(c["shape"] != "gpu-q3" or not held_q3, "gpu-q3 regions must claim only gpu-quiet + 88-95 + 184-191 (operator "
-             f"2026-11-05 NARROW: a GPU timing grant never holds q3 cores 72-87, found {','.join(compress(held_q3))}; they stay "
-             "grantable to CPU rows beside a GPU timing run); a quieter neighbourhood needs explicit regions + shape_override")
+        if c["shape"] != "half-gpu":
+            wide = {int(t[1:]) for x in c["options"] for t in expand(x) if re.fullmatch(r"[ct]\d+", t)} - GPU_Q1_ALLOWED_CPUS
+            if wj and c["gpu_use"]:   # justified whole clean quarters (q0, q2, q3) beside the GPU grant
+                wide -= {int(t[1:]) for q in CPU_CLEAN_QUARTERS if any(q in x for x in c["options"]) for t in expand({q}) if re.fullmatch(r"[ct]\d+", t)}
+            need(not (c["gpu_use"] and wide and not c["evidence"]), f"GPU-lane row locks cpus beyond q1 + 136-143 "
+                 f"({compress_cpus(wide)}); a GPU run needs gpu-quiet + q1's host threads (shape gpu-q1: regions "
+                 "mi210_0,40-47,136-143, --class gpu --no-fold-siblings) or shape half-gpu (mi210_0,0-47) unless it carries whole-host evidence")
+            q1_cores = {t for x in c["options"] for t in expand(x) if t in COEXIST_Q1 or t in qcores(GPU_HOST_QUARTER)}
+            need(not (c["gpu_use"] and not c["timing"] and q1_cores and not c["evidence"]), "non-timing GPU row books q1 cores: q1 CPU use runs in parallel "
+                 "with non-timing GPU work; use the plain gpu shape (regions mi210_0,136-143, --class gpu --no-fold-siblings). A "
+                 f"timing row declares it: --role bench, admission_class {'|'.join(GPU_TIMING_CLASSES)}, or timing: "
+                 f"{'|'.join(GPU_TIMING_KINDS)}; else shape_override")
+            held_q1 = {t for x in c["options"] for t in expand(x)} & GPU_TIMING_NEVER_HELD
+            need(c["shape"] not in GPU_TIMING_SHAPES or not held_q1, "gpu-q1 regions must claim only gpu-quiet + 40-47 + 136-143 "
+                 f"(NARROW: a GPU timing grant never holds q1 cores 24-39, found {','.join(compress(held_q1))}; they stay "
+                 "grantable to CPU rows beside a GPU timing run); a quieter neighbourhood needs explicit regions + shape_override")
     if c.get("widened"):
         wn = f"SHAPE-WIDENED {c['widened']} (opt out: shape_widen=false in the spec)"
         print(f"{rid}: {wn}")
@@ -1929,28 +1937,49 @@ def open_grants(flags):
     return out
 
 
-SHAPES = ("sub-quarter", "quarter", "multi-quarter", "host", "quiet-host", "gpu", "gpu-q3")
+SHAPES = ("sub-quarter", "quarter", "multi-quarter", "half-cpu", "half-gpu", "host", "quiet-host", "gpu", "gpu-q1", "gpu-q3")
+GPU_TIMING_SHAPES = ("gpu-q1", "gpu-q3")   # gpu-q1 is canonical (MI210 PCIe-local NUMA node 1); gpu-q3 kept as backward-compat alias
+GPU_HOST_QUARTER = "q1"                    # verified /sys/class/drm/card2/device: numa_node=1, local_cpulist=24-47,120-143
+CPU_CLEAN_QUARTERS = ("q0", "q2", "q3")    # 3 clean quarters (72 cores) free of MI210 host threads
+HALF_GPU_QUARTERS = ("q0", "q1")           # NUMA half 0 (0-47): MI210-local q1 + adjacent q0
+HALF_CPU_QUARTERS = ("q2", "q3")           # NUMA half 1 (48-95): clean CPU half disjoint from half-gpu
 WHOLE_HOST_THREADS = 48   # operator 2026-11-05: production CPU serving across all NUMA nodes (npd1-step5: -t 48 over 0-95)
-# gpu-q3 NARROW (operator 2026-11-05 "Narrow + emergency deploy"; q38p4b-int8 refused "needs gpu-quiet,q3,t184..t191: q3
-# busy" while an 8-core AITER build sat on 80-87/176-183): a GPU TIMING grant holds gpu-quiet + its host threads 184-191
-# + their SMT-sibling physical cores 88-95 - NEVER the rest of q3. Cores 72-87 (siblings 168-183) stay grantable to CPU
-# rows beside a GPU timing run. This REPLACES the rule that a GPU timing run holds all of q3; a timing row that really
-# needs a quieter neighbourhood declares it (explicit regions, or shape_override).
-GPU_Q3_TOKENS = frozenset({GPU} | {f"c{k}" for k in range(88, 96)} | {f"t{k}" for k in range(184, 192)})   # gpu-quiet + 88-95 + 184-191
-HOST_Q3_CPU = frozenset({f"c{n}" for n in range(72, 84)} | {f"t{n}" for n in range(168, 180)})   # q3 part of a CPU-only host row
-HOST_CPU_CORES = 84   # cores 0-83: the CPU-only host booking (LIGHT-POCKET: 84-87 stay free for light claims)
-GPU_TIMING_NEVER_HELD = frozenset({"q3"} | {f"c{n}" for n in range(72, 88)} | {f"t{n}" for n in range(168, 184)})   # q3 cores 72-87 + siblings
+# gpu-q1 NARROW (D9-ack 2026-11-30; migrated from q3 -> PCIe-local q1): a GPU TIMING grant holds gpu-quiet + its host
+# threads 136-143 + their SMT-sibling physical cores 40-47 - NEVER the rest of q1. Cores 24-39 (siblings 120-135) stay
+# grantable to CPU rows beside a GPU timing run; clean CPU quarters q0, q2, q3 (72 cores) stay free for multi-quarter CPU.
+GPU_HOST_CORES = frozenset(range(40, 48))      # q1 cores behind MI210 host threads (40-47)
+GPU_HOST_THREADS = frozenset(range(136, 144))  # q1 SMT siblings (136-143): PCIe-local MI210 host threads (numa_node=1)
+LEGACY_GPU_Q3_CORES = frozenset(range(88, 96))
+LEGACY_GPU_Q3_THREADS = frozenset(range(184, 192))
+LEGACY_GPU_Q3_CPUS = LEGACY_GPU_Q3_CORES | LEGACY_GPU_Q3_THREADS
+GPU_Q1_TOKENS = frozenset({GPU} | {f"c{k}" for k in range(40, 48)} | {f"t{k}" for k in range(136, 144)})   # gpu-quiet + 40-47 + 136-143
+GPU_Q3_TOKENS = GPU_Q1_TOKENS   # backward-compat alias
+HALF_GPU_TOKENS = frozenset(set(HALF_GPU_QUARTERS) | {GPU} | {f"t{k}" for k in range(136, 144)})   # q0+q1 (0-47) + mi210_0 + host threads
+HOST_Q1_CPU = frozenset({f"c{n}" for n in range(24, 36)} | {f"t{n}" for n in range(120, 132)})   # q1 part of a CPU-only host row (24-35)
+HOST_Q3_CPU = HOST_Q1_CPU       # backward-compat alias
+HOST_CPU_CORES = 84   # q0+q2+q3 (72) + q1 24-35 (12): CPU-only host booking (LIGHT-POCKET 36-39 + GPU host 40-47 stay free)
+GPU_TIMING_NEVER_HELD = frozenset({GPU_HOST_QUARTER} | {f"c{n}" for n in range(24, 40)} | {f"t{n}" for n in range(120, 136)})   # q1 cores 24-39 + siblings
 QUARTER_RAM_GIB = 256   # a quarter's share of the bookable RAM (1069 GiB / 4, rounded): a bigger model is multi-quarter
 SUB_CORES = 4           # a <= SUB_CORES-thread job is a SUB_CORES-core row (any aligned block of one quarter)
 CONTRACT_LOCK_MARKER = "CONTRACT_LOCK"   # an engine containing it locks the grant's lock= cpus instead of --claim-cpus
 SHAPE_TOLERANCE_CORES = 24   # publish refuses a declaration that books >= a quarter more than the contract needs
-GPU_Q3_ALLOWED_CPUS = frozenset(range(72, 96)) | frozenset(range(168, 192))   # q3 cores + their SMT siblings (incl. 184-191)
-# q3 cores whose SMT siblings are NOT the MI210 host threads (72-87 -> siblings 168-183)
-COEXIST_Q3 = frozenset({f"c{n}" for n in range(72, 88)} | {f"t{n}" for n in range(168, 184)})
+GPU_Q1_ALLOWED_CPUS = frozenset(range(24, 48)) | frozenset(range(120, 144))   # q1 cores + their SMT siblings (incl. 136-143)
+GPU_Q3_ALLOWED_CPUS = GPU_Q1_ALLOWED_CPUS   # backward-compat alias
+# q1 cores whose SMT siblings are NOT the MI210 host threads (24-39 -> siblings 120-135)
+COEXIST_Q1 = frozenset({f"c{n}" for n in range(24, 40)} | {f"t{n}" for n in range(120, 136)})
+COEXIST_Q3 = COEXIST_Q1   # backward-compat alias
 GPU_BLOCKED = "gpu-quiet-not-quiet"   # planner-only token: a held-back EXCLUSIVE row's GPU (never free, unknown end)
-GPU_HOST_THREADS = frozenset(range(184, 192))   # filler_run15 GPUTHR default / gpu-quiet reserved MI210 host threads
 GPU_TIMING_KINDS = ("bench", "profile", "ak-keep-gate")
 GPU_TIMING_CLASSES = ("block-timing-pairable", "block-timing-quiet")
+
+
+def _remap_legacy_gpu_cpus(src):
+    """Backward-compat: map legacy MI210 q3 host CPUs (88-95 -> 40-47, 184-191 -> 136-143) onto PCIe-local q1 when the
+    entire CPU set lies inside LEGACY_GPU_Q3_CPUS. Any wider/other CPU list is returned unchanged."""
+    cs = _cpu_set(src)
+    if cs and cs <= LEGACY_GPU_Q3_CPUS:
+        return compress_cpus({c - 48 for c in cs})
+    return src
 
 
 def _engine_has(o, marker):
@@ -1984,30 +2013,27 @@ def engine_contract_lock(d, o, flags=None):
 
 
 def gpu_timing_row(row, o):
-    """A GPU row that measures time on the GPU (holds 88-95 beside its host threads, never 72-87): launcher --role bench, a timing admission_class, or an
-    explicit spec `timing` kind (bench | profile | ak-keep-gate)."""
+    """A GPU row that measures time on the GPU (holds q1 40-47 beside its host threads 136-143, never 24-39): launcher
+    --role bench, a timing admission_class, or an explicit spec `timing` kind (bench | profile | ak-keep-gate)."""
     return ((o or {}).get("launch_role") == "bench" or (row or {}).get("admission_class") in GPU_TIMING_CLASSES
             or str((row or {}).get("timing") or "") in GPU_TIMING_KINDS)
 
 
 def check_timing_shape(spec, o, contract_shape):
-    """Publish gate (coordinator 2026-11-10, vidya-r234-native-sweep-20261104e/f): GPU timing (launcher --role bench, a
-    timing admission_class, a timing kind) makes the contract gpu-q3 and silently overrides a declared shape - the spec
-    said gpu + mi210_0,0-23,184-191 + width_justification, the grant clipped q0 and the job died. Refuse when the contract
-    resolved to gpu-q3 but the declared shape is something else, and name the field to change. (The reverse - declared
-    gpu-q3 without a timing signal - is refused by the "non-timing GPU row books q3" gate; whole-host evidence or a
-    shape_override that resolves a timing row to (quiet-)host is not an override and passes.)"""
+    """Publish gate (coordinator 2026-11-10): GPU timing (launcher --role bench, a timing admission_class, a timing kind)
+    makes the contract gpu-q1 (backward-compat alias gpu-q3) and silently overrides a declared shape. Refuse when the
+    contract resolved to gpu-q1 but the declared shape is something else (half-gpu/host/quiet-host are not overridden)."""
     decl = str(spec.get("shape") or "").strip()
-    if not decl or decl == "gpu-q3" or contract_shape != "gpu-q3":
+    if not decl or decl in GPU_TIMING_SHAPES or contract_shape not in GPU_TIMING_SHAPES:
         return
     if not gpu_timing_row({"admission_class": spec.get("admission_class"), "timing": spec.get("timing")}, o):
         return
     why = ("launcher --role bench" if (o or {}).get("launch_role") == "bench" else
            f"admission_class {spec.get('admission_class')}" if spec.get("admission_class") in GPU_TIMING_CLASSES else
            f"spec timing {spec.get('timing')}")
-    raise Refused(f"declared shape {decl!r} but {why} makes this a GPU-timing row, whose contract is gpu-q3 (gpu-quiet + "
-                  f"q3 cores 88-95 + MI210 host threads 184-191; any other regions are clipped from the grant): set spec "
-                  f"shape \"gpu-q3\" if it times the GPU, or remove {why} if it does not")
+    raise Refused(f"declared shape {decl!r} but {why} makes this a GPU-timing row, whose contract is gpu-q1 (gpu-quiet + "
+                  f"q1 cores 40-47 + MI210 host threads 136-143; any other regions are clipped from the grant): set spec "
+                  f"shape \"gpu-q1\" (or legacy \"gpu-q3\") if it times the GPU, or remove {why} if it does not")
 
 
 def row_threads(d, flags=None):
@@ -2225,46 +2251,61 @@ def contract_of(d, o=None, flags=None):
     dshape = str(d.get("declared_shape") or d.get("shape") or "").strip()
     whole = ((len(quarters_of(cc or decl_cpus, fold=True)) >= 4 or (threads or 0) > 72 or dshape in ("host", "quiet-host"))
              and (evidence or gib > 3 * QUARTER_RAM_GIB))
+    if dshape in ("half-gpu", "half-cpu") and (honours or len(quarters_of(cc, fold=True)) <= 2) and (threads or 0) <= 48 and gib <= 2 * QUARTER_RAM_GIB:
+        whole = False
     gpu_tok = {GPU} if (gpu_row or gq == "exclusive" or gpu_touch(d, o)) and not cpu_declared(d, o) else set()
     lock_tokens, floored, cpu_only = set(), False, False
     if gpu_use and not whole:
-        # GPU work: gpu-quiet + its host threads; a GPU-timing row also holds the host threads' SMT-sibling cores 88-95
-        # (gpu-q3 NARROW, operator 2026-11-05: never the rest of q3 - 72-87 stay grantable); q0-q2 only with evidence
-        grant_cpus_engine = cls == "gpu" and (nofold or engine_grant_cpus(o) or not cc)
-        src = decl_cpus if grant_cpus_engine else cc
-        lock_tokens = cpu_tokens(src, gpu_threads=True) if src else set()
-        if (grant_cpus_engine or honours) and not (evidence or _cpu_set(src) <= GPU_Q3_ALLOWED_CPUS):
-            lock_tokens = {f"t{k}" for k in GPU_HOST_THREADS}   # declared cpus beyond q3: the contract clips them
-            # operator 2026-11-06 ("Allow, q0-q2 only"): a justified GPU row keeps the WHOLE quarters q0-q2 it declares beside
-            # its GPU grant (its correctness reference runs on the ggml CPU backend); never q3 72-87, never the whole host
-            if len(str(d.get("width_justification") or "").strip()) >= WIDTH_JUSTIFICATION_MIN:
-                lock_tokens |= {q for q in cpu_tokens(src, gpu_threads=True) if q in ("q0", "q1", "q2")}
-        if timing:
-            shape, base = "gpu-q3", set(GPU_Q3_TOKENS)   # 72-87 are simply not held
+        # DUAL-HALF PACKING (D9-ack 2026-11-30): half-gpu holds q0+q1 (0-47) + mi210_0 + host threads 136-143,
+        # co-running cleanly beside half-cpu on q2+q3 (48-95).
+        half_gpu = (dshape == "half-gpu") or (not dshape and cls == "cpu+gpu"
+                                              and quarters_of(decl_cpus, fold=True) == set(HALF_GPU_QUARTERS)
+                                              and 24 < (threads or 0) <= 48)
+        if half_gpu:
+            shape = "half-gpu"
+            opts = [HALF_GPU_TOKENS]
         else:
-            shape, base = "gpu", {GPU} | (lock_tokens or {f"t{k}" for k in GPU_HOST_THREADS})
-        opts = [frozenset(base | lock_tokens)]
+            # GPU work: gpu-quiet + its PCIe-local q1 host threads (136-143); a GPU-timing row also holds their
+            # SMT-sibling cores 40-47 (gpu-q1 NARROW: never the rest of q1 - 24-39 stay grantable); clean quarters
+            # (q0, q2, q3) only with width_justification / evidence. Legacy q3 host CPUs (88-95/184-191) map onto q1.
+            grant_cpus_engine = cls == "gpu" and (nofold or engine_grant_cpus(o) or not cc)
+            src = decl_cpus if grant_cpus_engine else cc
+            src_eff = _remap_legacy_gpu_cpus(src) if not str(d.get("shape_override") or "").strip() else src
+            lock_tokens = cpu_tokens(src_eff, gpu_threads=True) if src_eff else set()
+            if (grant_cpus_engine or honours) and not (evidence or _cpu_set(src_eff) <= GPU_Q1_ALLOWED_CPUS):
+                lock_tokens = {f"t{k}" for k in GPU_HOST_THREADS}   # declared cpus beyond q1: the contract clips them
+                # justified whole clean quarters (q0, q2, q3) beside the GPU grant
+                if len(str(d.get("width_justification") or "").strip()) >= WIDTH_JUSTIFICATION_MIN:
+                    lock_tokens |= {q for q in cpu_tokens(src_eff, gpu_threads=True) if q in CPU_CLEAN_QUARTERS}
+            if timing:
+                shape, base = "gpu-q1", set(GPU_Q1_TOKENS)   # q1 cores 24-39 are simply not held
+            else:
+                shape, base = "gpu", {GPU} | (lock_tokens or {f"t{k}" for k in GPU_HOST_THREADS})
+            opts = [frozenset(base | lock_tokens)]
     elif whole:
         shape = "quiet-host" if (gq == "exclusive" or gpu_row) else "host"
         opts = [frozenset(set(QUARTERS) | gpu_tok)]
-        # AK audit B1 (2026-11-23): a quiet / whole-host CPU row holds the CPU quarters ONLY - q0-q2 plus q3's cores 72-87 - and
-        # takes the GPU and its host threads (88-95 / 184-191) only when it declares bandwidth_heavy: true or uses the GPU. The
-        # E5 r8 drain (02:19-04:44Z, ran 5 min) held gpu-quiet + q3 for 145 GPU-min. Only for an engine that locks the grant's
-        # own lock= cpus (CONTRACT_LOCK): a legacy engine locks its --claim-cpus (0-95) whatever the grant says.
-        # LIGHT-POCKET (coordinator 2026-11-24 16:5xZ: draftwin-r2's quiet-host grant held 72-87 + 168-183, so every light claim
-        # was refused until 22:48Z - deploys and tests included): the CPU-only host booking never holds the light pocket 84-87 /
-        # 180-183. Light claims are not loud (quiet_gate ignores them), so the quiet rule does not need those cores; 72-83 stay
-        # in the booking as CAPACITY (a <= 84-thread job), not for quietness. A row needing 85-88 threads books the whole host.
+        # AK audit B1 + LIGHT-POCKET + q1 migration: a CPU-only host booking holds clean quarters q0, q2, q3 (72 cores)
+        # plus q1 cores 24-35 (12 cores) = 84 cores, leaving light pocket 36-39 and GPU host cores 40-47/136-143 free.
         if (honours and not gpu_row and not gpu_work_evidence(d, o) and not _kfd_capable(d, o) and d.get("bandwidth_heavy") is not True
                 and (threads is None or threads <= HOST_CPU_CORES)):
-            opts, gpu_tok, cpu_only = [frozenset(set(QUARTERS[:3]) | HOST_Q3_CPU)], set(), True
+            opts, gpu_tok, cpu_only = [frozenset(set(CPU_CLEAN_QUARTERS) | HOST_Q1_CPU)], set(), True
     else:
         pinned = bool(decl_cpus) and not (cpu_tokens(decl_cpus) & set(QUARTERS))   # concrete sub-quarter regions
         legacy = len(_cpu_set(cc) & set(range(96))) if (cc and not honours) else 0
         nq_ram = -(-gib // QUARTER_RAM_GIB) if gib > QUARTER_RAM_GIB else 1
         if d.get("shape_widen") is False:   # opt-out (shapefix 2026-11-22): never widen on RAM; the owner owns the fit
             nq_ram = 1
-        if pinned:
+        if dshape == "half-cpu" and not gpu_tok:
+            # DUAL-HALF PACKING (D9-ack 2026-11-30): half-cpu prefers q2+q3 (48-95) so q0+q1 stays open for half-gpu,
+            # with clean-quarter fallback pairs (q0+q2, q0+q3) when q2+q3 is unavailable.
+            qs_decl = quarters_of(decl_cpus, fold=True) if decl_cpus else set()
+            if len(qs_decl) == 2 and GPU_HOST_QUARTER not in qs_decl:
+                opts = [frozenset(qs_decl)]
+            else:
+                opts = [frozenset(HALF_CPU_QUARTERS), frozenset({"q0", "q2"}), frozenset({"q0", "q3"})]
+            shape = "half-cpu"
+        elif pinned:
             shape, opts = "sub-quarter", [frozenset(cpu_tokens(decl_cpus) | (cpu_tokens(cc) if legacy else set()))]
         elif threads is not None and legacy <= (SUB_CORES if threads <= SUB_CORES else 24 * -(-threads // 24)):
             n = max(-(-threads // 24), nq_ram)
@@ -2281,7 +2322,7 @@ def contract_of(d, o=None, flags=None):
                 shape, opts = "quarter", [frozenset({q}) for q in QUARTERS]
             else:
                 n = min(n, 3)
-                shape, opts = f"multi-quarter({n})", [frozenset(c) for c in sorted(itertools.combinations(QUARTERS, n), key=lambda c: ("q3" in c, c))]   # q0-q2 combinations first
+                shape, opts = f"multi-quarter({n})", [frozenset(c) for c in sorted(itertools.combinations(QUARTERS, n), key=lambda c: (GPU_HOST_QUARTER in c, c))]   # clean q0,q2,q3 combinations first
         else:   # threads unknown, or a legacy engine whose claim locks more: the claim is what gets locked
             qs = quarters_of(cc, fold=True) if cc else (set() if abstract else quarters_of(decl_cpus, fold=True))
             if cc and not (cpu_tokens(cc) & set(QUARTERS)):
@@ -2303,11 +2344,10 @@ def contract_of(d, o=None, flags=None):
                 within = [x.strip() for x in regs[len("any-of"):].split(",")] if regs.startswith("any-of") else QUARTERS
                 shape, opts = "quarter", [frozenset({q}) for q in within if q in QUARTERS]
         if shape.startswith("multi-quarter(") and not gpu_tok:
-            # operator 2026-11-06 "Yes, both": a CPU row's multi-quarter booking is q0-q2 ONLY. q3's cores 88-95 are the
-            # physical cores behind the MI210 host threads 184-191 (lsa-quality-32k-r5-pca got q1+q3; c7-q38-ppl-bisect-r5
-            # then waited 600 s on the q3 lock, rc75, MI210 idle ~40 min). A multi-quarter row waits for q0-q2 instead.
+            # MI210 host lane lives on PCIe-local q1 (40-47/136-143): CPU multi-quarter bookings use clean quarters
+            # q0, q2, q3 ONLY (72 cores) and never take q1.
             nmq = int(shape[len("multi-quarter("):-1])
-            opts = [o for o in opts if "q3" not in o] or [frozenset(c) for c in itertools.combinations(QUARTERS[:3], nmq)]
+            opts = [o for o in opts if GPU_HOST_QUARTER not in o] or [frozenset(c) for c in itertools.combinations(CPU_CLEAN_QUARTERS, nmq)]
         opts = [frozenset(x | gpu_tok) for x in opts]
     # keeper classfix 2026-11-05 (iqk-q8-prefill-ab-r3 regions q2 + shape_override -> granted 80-83 on q3;
     # inf75-c5-w3-halfb-census-c6-r2 mi210_0,48-95,144-191 + shape_override -> mi210_0,80-83): explicit concrete
@@ -2341,7 +2381,13 @@ def contract_of(d, o=None, flags=None):
         opts = inside or opts
     opts = [frozenset(compress(expand(x))) for x in opts if x] or [frozenset({q} | gpu_tok) for q in QUARTERS]
     held = max((len({t for t in expand(x) if t in CORES}) for x in opts), default=0)
-    need_cores = held if (whole or gpu_use or threads is None or floored) else (SUB_CORES if threads <= SUB_CORES else 24 * -(-threads // 24))
+    if shape in ("half-gpu", "half-cpu"):
+        if threads is not None and threads <= 24 and gib <= QUARTER_RAM_GIB and not str(d.get("width_justification") or "").strip():
+            need_cores = SUB_CORES if threads <= SUB_CORES else 24
+        else:
+            need_cores = 48
+    else:
+        need_cores = held if (whole or gpu_use or threads is None or floored) else (SUB_CORES if threads <= SUB_CORES else 24 * -(-threads // 24))
     widened = ""
     if shape.startswith("multi-quarter(") and not whole and threads is not None and not explicit:
         nmq = int(shape[len("multi-quarter("):-1])
@@ -2383,14 +2429,22 @@ def grant_regions(d, option):
     if "mi210" in regs:
         cpus = _cpu_set(ws58_cpus(regs))
         held = {int(t[1:]) for t in expand(option) if re.fullmatch(r"[ct]\d+", t)}
-        if cpus <= held:
+        qs_opt = sorted(q for q in option if q in QUARTERS)
+        if cpus and cpus <= held:
             return regs
+        if cpus and cpus <= LEGACY_GPU_Q3_CPUS:
+            mapped = {c - 48 for c in cpus}
+            if mapped <= held:
+                return "mi210_0," + compress_cpus(mapped)
+        if qs_opt and not (cpus & held):
+            qcpus = {c for q in qs_opt for c in range(int(q[1]) * 24, int(q[1]) * 24 + 24)}
+            return "mi210_0," + compress_cpus(qcpus)
         return "mi210_0," + compress_cpus((cpus & held) or (held & GPU_HOST_THREADS) or GPU_HOST_THREADS)
     qs = sorted(q for q in option if q in QUARTERS)
     if not qs and any(t in CORES for t in option):
         return tokens_cpus(option)   # sub-quarter grant: the exact cpu list
     extra = {t for t in option if t in CORES or t in THREADS}
-    if qs and extra and not (extra & GPU_Q3_TOKENS):   # B1: whole quarters + q3's 72-87 cores (a CPU-only whole-host grant)
+    if qs and extra and not (extra & GPU_Q1_TOKENS):   # B1: clean quarters + q1's 24-35 cores (CPU-only whole-host grant)
         return ",".join([cpu_list(q) for q in qs] + [tokens_cpus(extra)])
     if regs == "any-cpu-quarter" or regs.startswith("any-of") or quarters_of(ws58_cpus(regs)) != set(qs):
         return ",".join(cpu_list(q) for q in qs) if qs else regs
@@ -2431,7 +2485,7 @@ def build_waiters(flags, now=None, rowids=(), log=None):
     for p in glob.glob(os.path.join(str(pol["queue_dir"]), "*.json")):
         t = load_json(p) or {}
         regs = {str(r) for r in (t.get("regions") or [])}
-        if not (regs & {"q0", "q1", "q2"}) or not _pid_live(t.get("pid")) or str(t.get("tag") or "") in rowids:
+        if not (regs & set(CPU_CLEAN_QUARTERS)) or not _pid_live(t.get("pid")) or str(t.get("tag") or "") in rowids:
             continue
         since = float(t.get("created_at") or now)
         if now - since <= ttl:
@@ -2450,11 +2504,11 @@ def build_waiters(flags, now=None, rowids=(), log=None):
 
 
 def long_q012_cand(c, flags_pol):
-    """A long, undeclared CPU row that books all of q0-q2 (the build-pocket rule applies to it)."""
+    """A long, undeclared CPU row that books all clean quarters q0, q2, q3 (the build-pocket rule applies to it)."""
     if c.get("whole_host_need") or c.get("lane") == "gpu" or c.get("shape") in ("host", "quiet-host"):
         return False
     return hold_s(c) > float(flags_pol["long_hold_s"]) and any(
-        {"q0", "q1", "q2"} <= set(o) and GPU not in o for o in c["options"])
+        set(CPU_CLEAN_QUARTERS) <= set(o) and GPU not in o for o in c["options"])
 
 
 DRAIN_AFTER_S = 3600      # a host / multi-quarter row that waited this long drains the host (age boost; never preempts)
@@ -2467,9 +2521,9 @@ DRAIN_RESERVE_HORIZON_S = 7200   # D9 2026-11-18: a PARTIAL-host drain target st
 
 
 def drain_horizon_applies(c):
-    """True when the drain target's contract shape is a partial host (quarter, sub-quarter, multi-quarter(n))."""
+    """True when the drain target's contract shape is a partial host (quarter, sub-quarter, half-cpu, half-gpu, multi-quarter(n))."""
     shape = str(c.get("shape") or "")
-    return shape in ("quarter", "sub-quarter") or bool(re.fullmatch(r"multi-quarter\(\d\)", shape))
+    return shape in ("quarter", "sub-quarter", "half-cpu", "half-gpu") or bool(re.fullmatch(r"multi-quarter\(\d\)", shape))
 SHORT_ROW_GAP_S = 1800    # B4: the gap assumed when no booked event bounds it (a short GPU row may use it)
 URGENT_RANK = 10          # ws58 2026-11-02: an explicit operator priority_rank below this beats lane starvation (21:25Z
                           # four rank-1 pilots lost the host to a rank-30 whole-host row that was promoted as a drain)
@@ -2707,7 +2761,10 @@ def regions_wider_lint(regions, c, row=None):
     cpus = ws58_cpus(regs)
     if not cpus and re.fullmatch(r"q[0-3](,q[0-3])*", regs.replace(" ", "")):
         cpus = ",".join(cpu_list(q) for q in regs.replace(" ", "").split(","))
-    cores = {x % 96 for x in _cpu_set(cpus) if x not in GPU_HOST_THREADS}   # MI210 host threads are not cores booked
+    ignored_threads = set(GPU_HOST_THREADS)
+    if "mi210_0" in regs and c.get("shape") in ("gpu", "gpu-q1", "gpu-q3"):
+        ignored_threads |= LEGACY_GPU_Q3_THREADS
+    cores = {x % 96 for x in _cpu_set(cpus) if x not in ignored_threads}   # MI210 host threads are not cores booked
     held = int(c.get("held") or 0)
     if len(cores) <= held:
         return None
@@ -2764,6 +2821,8 @@ def claim_wider_refusal(row, c, o):
 def claimed_cpus(regions, claim, shape):
     if shape in ("host", "quiet-host"):
         return 96
+    if shape in ("half-gpu", "half-cpu"):
+        return 48
     n = count_cpus(claim) or (0 if "mi210" in str(regions) else count_cpus(ws58_cpus(regions)))
     if n:
         return n
@@ -2885,8 +2944,8 @@ def stop_reserved(c, contenders, free, stopping, ram, gpu_grant_open, ports, hor
 
 def _fits(c, free, ram, gpu_grant_open):
     opts = [o for o in c["options"] if o and o <= free]
-    if c.get("bench") and gpu_grant_open and not c.get("cpu_only"):   # B1: a CPU-only whole-host row holds q3's 72-87 only
-        opts = [o for o in opts if not (o & expand({"q3"}))]
+    if c.get("bench") and gpu_grant_open and not c.get("cpu_only"):   # B1: a CPU-only whole-host row holds q1's 24-35 only
+        opts = [o for o in opts if not (o & expand({GPU_HOST_QUARTER}))]
     if ram - float(c.get("gib") or 0) < RAM_MARGIN_GIB:
         return []
     return opts
@@ -3010,14 +3069,14 @@ def rank_reservation(c, pending, free, ram, gpu_grant_open, ports, now, grant_en
     return reserved, holds, skips
 
 
-# D9 2026-11-18 GPU-Q3-GUARD (codemode-ab-v2-35b-cpu-20261118-r2 took all of q3 for 24 h at 20:30Z; the MI210 idled with
-# 9 gpu-q3 rows queued): while any GPU-lane row is grantable or queued, a CPU row placed on q3 never takes q3's cores
-# 88-95 (SMT 184-191, the MI210 host threads). For that grant q3 is "q3-narrow" = 72-87 (+168-183), offered only to a
-# row whose declared threads fit 16 cores and only when no q0-q2 option fits; a row needing all 24 cores waits for
-# q0-q2. Host / quiet-host / GPU rows and the no-GPU-queued case are unchanged.
-Q3_NARROW = frozenset({f"c{k}" for k in range(72, 88)} | {f"t{k}" for k in range(168, 184)})
-Q3_NARROW_CORES = 16
-Q3_GUARD = frozenset({f"c{k}" for k in range(88, 96)} | {f"t{k}" for k in range(184, 192)})
+# D9-ack 2026-11-30 GPU-Q1-GUARD (migrated from q3 -> PCIe-local MI210 NUMA node 1 q1): while any GPU-lane row is
+# grantable or queued, a CPU row placed on q1 never takes q1's cores 40-47 (SMT 136-143, the MI210 host threads). For
+# that grant q1 is "q1-narrow" = 24-39 (+120-135), offered only to a row whose declared threads fit 16 cores and only
+# when no clean-quarter (q0, q2, q3) option fits; a row needing all 24 cores waits for q0, q2, or q3.
+Q1_NARROW = frozenset({f"c{k}" for k in range(24, 40)} | {f"t{k}" for k in range(120, 136)})
+Q1_NARROW_CORES = 16
+Q1_GUARD = frozenset({f"c{k}" for k in range(40, 48)} | {f"t{k}" for k in range(136, 144)})
+Q3_NARROW, Q3_NARROW_CORES, Q3_GUARD = Q1_NARROW, Q1_NARROW_CORES, Q1_GUARD   # backward-compat aliases
 
 
 def gpu_lane_cand(c):
@@ -3031,10 +3090,10 @@ HOST_AFTER_GPU_QUEUE = True
 
 
 def host_after_gpu_deferred(c):
-    """A whole-host candidate whose every placement needs some of q3."""
+    """A whole-host candidate whose every placement needs some of the GPU host quarter (q1)."""
     opts = c.get("options") or ()
     return (c.get("shape") in ("host", "quiet-host") and bool(opts)
-            and all(expand(set(o)) & expand({"q3"}) for o in opts))
+            and all(expand(set(o)) & expand({GPU_HOST_QUARTER}) for o in opts))
 
 
 def host_after_gpu_count(flags, allrows, statuses, grants, cands=()):
@@ -3044,11 +3103,12 @@ def host_after_gpu_count(flags, allrows, statuses, grants, cands=()):
         st = statuses.get(rid) or {}
         if st.get("state") not in GPU_QUEUED_STATES or st.get("precond_parked"):
             continue
-        if row.get("lane") == "gpu" or row.get("shape") == "gpu-q3" or row.get("declared_shape") == "gpu-q3":
+        if (row.get("lane") == "gpu" or row.get("shape") in GPU_TIMING_SHAPES + ("half-gpu",)
+                or row.get("declared_shape") in GPU_TIMING_SHAPES + ("half-gpu",)):
             ids.add(rid)
             continue
         try:
-            if contract_of(row, flags=flags)["shape"] == "gpu-q3":
+            if contract_of(row, flags=flags)["shape"] in GPU_TIMING_SHAPES + ("half-gpu",):
                 ids.add(rid)
         except (KeyError, ValueError, TypeError, Refused):
             pass
@@ -3076,28 +3136,30 @@ def host_after_gpu_filter(cands, gpu_count):
 
 
 
-def gpu_q3_guard(c):
-    """The options of CPU candidate c under GPU-Q3-GUARD (options already expanded): a q3 whole-quarter option becomes
-    Q3_NARROW when c's threads fit Q3_NARROW_CORES, else it is dropped; any other option touching 88-95/184-191 is
-    dropped. Host-wide options (all four quarters) and GPU-lane rows are returned unchanged."""
+def gpu_q1_guard(c):
+    """The options of CPU candidate c under GPU-Q1-GUARD (options already expanded): a q1 whole-quarter option becomes
+    Q1_NARROW (24-39) when c's threads fit Q1_NARROW_CORES, else it is dropped; any other option touching 40-47/136-143
+    is dropped. Host-wide options (all four quarters) and GPU-lane rows (incl. half-gpu) are returned unchanged."""
     if gpu_lane_cand(c) or c.get("shape") in ("host", "quiet-host") or c.get("explicit"):
-        # explicit concrete regions stay honoured verbatim (operator 2026-11-18 scope add, rule 4: the declare-only
-        # contract package handles pins)
+        # explicit concrete regions stay honoured verbatim (operator 2026-11-18 scope add, rule 4)
         return list(c["options"])
     th = c.get("threads")
-    fits = th is not None and int(th) <= Q3_NARROW_CORES
+    fits = th is not None and int(th) <= Q1_NARROW_CORES
     out = []
     for o in c["options"]:
         if sum(1 for q in QUARTERS if q in o) >= 4:
             out.append(o)
-        elif "q3" in o:
-            if fits and not any(q in o for q in QUARTERS[:3]):
-                out.append(frozenset((o - expand({"q3"})) | Q3_NARROW))
-        elif o & Q3_GUARD:
+        elif GPU_HOST_QUARTER in o:
+            if fits and not any(q in o for q in CPU_CLEAN_QUARTERS):
+                out.append(frozenset((o - expand({GPU_HOST_QUARTER})) | Q1_NARROW))
+        elif o & Q1_GUARD:
             continue
         else:
             out.append(o)
     return out
+
+
+gpu_q3_guard = gpu_q1_guard   # backward-compat alias
 
 
 def plan(free, cands, ram_gib, gpu_grant_open=False, now=None, grant_ends=(), quiet_ok=True, held_ports=(), drain_prev=None,
@@ -3136,16 +3198,17 @@ def plan(free, cands, ram_gib, gpu_grant_open=False, now=None, grant_ends=(), qu
     free = set(free)
     if not any(t in CORES or t in THREADS for t in free):
         # abstract caller (regions only): a free quarter's cores/threads are free, and so are the MI210's host threads
-        free = expand(free) | ({f"t{k}" for k in range(184, 192)} if GPU in free else set())
+        free = expand(free) | ({f"t{k}" for k in GPU_HOST_THREADS} if GPU in free else set())
     else:   # token-level caller: a quarter is free for a whole-quarter row only when every core/thread it runs on is
         free = {t for t in free if t not in QUARTERS or expand({t}) <= free}
     # ws58 sub-quarter: a whole quarter also holds its core tokens. PURE: expand into shallow copies, never the
     # caller's dicts (e40203894 rewrote c["options"] in place; the returned assigned/pending carry the copies).
     cands = [dict(c, options=[frozenset(expand(o)) for o in c["options"]]) for c in cands]
-    # D9 2026-11-18 GPU-Q3-GUARD: gpu_queued (a GPU-lane row queued but not a candidate) or a GPU-lane candidate
+    # GPU-Q1-GUARD (alias plan.gpu_q3_guard): gpu_queued (a GPU-lane row queued but not a candidate) or a GPU-lane candidate
     plan.gpu_q3_guard = bool(gpu_queued) or any(gpu_lane_cand(c) for c in cands)
-    if plan.gpu_q3_guard:
-        cands = [dict(c, options=gpu_q3_guard(c)) for c in cands]
+    plan.gpu_q1_guard = plan.gpu_q3_guard
+    if plan.gpu_q1_guard:
+        cands = [dict(c, options=gpu_q1_guard(c)) for c in cands]
     bp = dict(build_policy or build_pocket_policy())
     plan.build_held = []
     held = []
@@ -3286,31 +3349,24 @@ def plan(free, cands, ram_gib, gpu_grant_open=False, now=None, grant_ends=(), qu
                         if (c["id"], h["id"], res) not in [(a["id"], b["id"], r) for a, b, r in plan.stop_reserves]:
                             plan.stop_reserves.append((c, h, res))
                         opts = [o for o in opts if not (o & res)]
-            if opts and not any(t in QUARTERS for x in opts for t in x) and not (plan.gpu_q3_guard and Q3_NARROW in opts):
-                # (GPU-Q3-GUARD: a quarter row's q3-narrow option is its whole-quarter grant, not sub-quarter packing)
-                # PACKING (operator "fix it" 2026-11-05): a sub-quarter row goes onto a partly used quarter; it breaks a
-                # whole free quarter only while more are free than the whole-quarter rows that fit now need
-                # AK audit 2026-11-20 (PACKING-GPU-INVERSION, MI210 idle 11:50-12:11Z): a GPU option (gpu-quiet + q3's
-                # host threads 88-95/184-191) never "breaks" q3 - under GPU-Q3-GUARD no CPU row may take those cores -
-                # and wq counts only whole-quarter rows that can really be placed now (not drain-late on every fitting
-                # option); drain-late rank-45/57 quarter rows held rank-30 gpu-q3 rows off an idle MI210.
+            if opts and not any(t in QUARTERS for x in opts for t in x) and not (plan.gpu_q1_guard and Q1_NARROW in opts):
+                # (GPU-Q1-GUARD: a quarter row's q1-narrow option is its whole-quarter grant, not sub-quarter packing)
                 keep = [x for x in opts if GPU in x or not any(q in free and expand({q}) & x for q in QUARTERS)]
                 wq = sum(1 for x in pending if x is not c and any(t in QUARTERS for o2 in x["options"] for t in o2)
                          and _placeable_now(x, free, ram, gpu_grant_open, drain, need_r, now, T))
                 opts = keep or (opts if sum(1 for q in QUARTERS if q in free) > wq else [])
             if not opts:
                 continue
-            if plan.gpu_q3_guard and any(not (x & Q3_NARROW and not x & set(QUARTERS)) for x in opts):
-                # GPU-Q3-GUARD: q3-narrow only when no q0-q2 option fits (it is smaller, so min() would pick it first)
-                opts = [x for x in opts if not (x & Q3_NARROW and not x & set(QUARTERS))] or opts
+            if plan.gpu_q1_guard and any(not (x & Q1_NARROW and not x & set(QUARTERS)) for x in opts):
+                # GPU-Q1-GUARD: q1-narrow only when no clean-quarter (q0, q2, q3) option fits
+                opts = [x for x in opts if not (x & Q1_NARROW and not x & set(QUARTERS))] or opts
             # prefer the smallest option, then the one other pending rows want least (keeps their alternatives open)
             demand = {r: sum(1 for x in pending if x is not c for o2 in x["options"] if r in o2) for r in free}
-            # operator 2026-11-10 ("Prefer q0-q2 for CPU rows"): a whole-quarter option on q3 goes last - q3 holds the
-            # MI210's host cores c88-c95, so a CPU quarter row takes q3 only when it is its only fitting quarter (an
-            # explicit q3 row has no other option; order only, never a reservation)
-            # GPU-Q3-GUARD ordering (operator 2026-11-18): a CPU option touching 88-95/184-191 goes after every other one
-            o = min(opts, key=lambda o: (GPU not in o and bool(o & Q3_GUARD), len(o), not (o & qcores("q3")) and not (o & set(QUARTERS)),
-                                         "q3" in o and GPU not in o, sum(demand.get(r, 0) for r in o), sorted(o)))
+            # Prefer clean quarters (q0, q2, q3) over GPU host quarter q1; half-cpu prefers q2+q3 (leaving q0+q1 open for half-gpu)
+            o = min(opts, key=lambda o: (GPU not in o and bool(o & Q1_GUARD),
+                                         c.get("shape") == "half-cpu" and not (set(HALF_CPU_QUARTERS) <= o),
+                                         len(o), not (o & qcores(GPU_HOST_QUARTER)) and not (o & set(QUARTERS)),
+                                         GPU_HOST_QUARTER in o and GPU not in o, sum(demand.get(r, 0) for r in o), sorted(o)))
             placed = (c, o)
             break
         if not placed:
@@ -3326,7 +3382,7 @@ def plan(free, cands, ram_gib, gpu_grant_open=False, now=None, grant_ends=(), qu
         ge = (gap_rows or {}).get(c["id"])   # B4 SHORT-ROW-SLOT: the grant ends where the gap ends
         if ge and GPU in o and now + hold_s(c) > ge:
             caps.append(ge)
-        if c.get("resumable") and long_q012_cand(c, bp) and {"q0", "q1", "q2"} <= set(o) and GPU not in o:
+        if c.get("resumable") and long_q012_cand(c, bp) and set(CPU_CLEAN_QUARTERS) <= set(o) and GPU not in o:
             # BUILD-POCKET (b): a resumable long row yields its pocket at a checkpoint; anticipatory, so it never cuts
             # below the launcher's gate (min_window_s + MARGIN_S): max(max_hold_s, min_window_s + 300) (2026-11-21 MIN-CAP)
             caps.append(now + max(float(bp["max_hold_s"]), float(c.get("min_window_s") or 0) + 300))
@@ -3347,7 +3403,7 @@ def plan(free, cands, ram_gib, gpu_grant_open=False, now=None, grant_ends=(), qu
     for r in sorted(x for x in free if x in REGIONS):
         want = [c for c in pending if any(r in o for o in c["options"])]
         # PM-INVERSION: the REAL fit reason - build-pocket-held rows wanting r, and rows that do not fit the free shape
-        hw = [f"{x.get('shape') or x['kind']} row {x['id']} (rank {float(x['rank']):g}) BUILD-POCKET-HELD: long q0-q2 "
+        hw = [f"{x.get('shape') or x['kind']} row {x['id']} (rank {float(x['rank']):g}) BUILD-POCKET-HELD: long q0/q2/q3 "
               f"row not booked while a build claim waits" for x in sorted(held, key=lambda x: (float(x["rank"]), x["id"]))
               if any(r in o for o in x["options"])]
         if not want and hw:
@@ -3368,8 +3424,8 @@ def plan(free, cands, ram_gib, gpu_grant_open=False, now=None, grant_ends=(), qu
                 miss = o - free
                 if miss:
                     why.append(f"needs {','.join(compress(o))}: {','.join(compress(miss))} busy")
-                elif c.get("bench") and gpu_grant_open and "q3" in o:
-                    why.append("timing row keeps off q3 while a GPU grant is open")
+                elif c.get("bench") and gpu_grant_open and GPU_HOST_QUARTER in o:
+                    why.append(f"timing row keeps off {GPU_HOST_QUARTER} while a GPU grant is open")
                 elif ram - float(c.get("gib") or 0) < RAM_MARGIN_GIB:
                     why.append(f"RAM: {c.get('gib')} GiB would leave {ram - float(c.get('gib') or 0):.0f} GiB < {RAM_MARGIN_GIB} margin")
         head = f"{c['kind']} {c['id']} " + ("; ".join(why) or "blocked")
@@ -3411,8 +3467,8 @@ def _idle_row_why(c, r, free, ram, gpu_grant_open, ports, drain, T, now, region_
     o = next((o for o in c["options"] if r in o), set())
     if set(o) - set(free):
         return _blocked_by(c, r, free, region_ends, region_holders)
-    if c.get("bench") and gpu_grant_open and "q3" in o:
-        return f"{head} timing row keeps off q3 while a GPU grant is open"
+    if c.get("bench") and gpu_grant_open and GPU_HOST_QUARTER in o:
+        return f"{head} timing row keeps off {GPU_HOST_QUARTER} while a GPU grant is open"
     return f"{head} fits but is held for a better-ranked row (rank reservation)"
 
 
@@ -6649,9 +6705,9 @@ def idle_crash_exempt(g, row):
     never judges it, and its window end / the IDLE-HELD warnings are what bound a crashed one."""
     if g["id"].startswith(BUILD_PREFIX) or str(row.get("kind") or "") == "build":
         return "build"
-    # publish_row normalizes shape gpu-q3 -> gpu and keeps the original in declared_shape (r14 false end)
-    if (str(row.get("shape") or "") in ("quiet-host", "gpu-q3")
-            or str(row.get("declared_shape") or "") in ("quiet-host", "gpu-q3") or row.get("timing")
+    # publish_row normalizes shape gpu-q1/gpu-q3 -> gpu and keeps the original in declared_shape (r14 false end)
+    if (str(row.get("shape") or "") in ("quiet-host",) + GPU_TIMING_SHAPES
+            or str(row.get("declared_shape") or "") in ("quiet-host",) + GPU_TIMING_SHAPES or row.get("timing")
             or row.get("admission_class") in GPU_TIMING_CLASSES):
         return "timing/quiet-host"
     rp = str(row.get("result_path") or "")
@@ -6814,34 +6870,35 @@ def partial_tokens(cores, free):
     return set(cores) | {f"t{int(c[1:]) + 96}" for c in cores if f"t{int(c[1:]) + 96}" in free}
 
 
-# Q3-POCKET BUILD (AK 2026-11-21, D9 standing AK ack): build-autokernel-20261121T033012Z took all of q3 and held 88-95/184-191
-# (the MI210 host threads), so queued GPU rows waited while q0-q2 sat behind long CPU timing rows. A build may instead take the
-# q3 POCKET = cores 72-87 + SMT siblings 168-183 (exactly COEXIST_Q3, the cores gpu-q3 NARROW never gives a GPU grant): never
-# 88-95 / 184-191, never gpu-quiet. Beside a GPU grant (holds gpu-quiet + 88-95 + 184-191) and beside a GPU TIMING grant alike -
-# the same rule subquarter q3 rows already follow (NARROW: 72-87 stay grantable beside a GPU timing run).
-BUILD_Q3_POCKET_CORES = 16
-BUILD_GPU_HOST_CPUS = frozenset(range(88, 96)) | GPU_HOST_THREADS
+# Q1-POCKET BUILD (D9-ack 2026-11-30; migrated from q3 -> PCIe-local q1): a build may take the q1 POCKET = cores 24-39
+# + SMT siblings 120-135 (exactly COEXIST_Q1, the cores gpu-q1 NARROW never gives a GPU grant): never 40-47 / 136-143,
+# never gpu-quiet. Coexists with GPU and GPU-timing grants alike.
+BUILD_Q1_POCKET_CORES = 16
+BUILD_Q3_POCKET_CORES = BUILD_Q1_POCKET_CORES   # backward-compat alias
+BUILD_GPU_HOST_CPUS = GPU_HOST_CORES | GPU_HOST_THREADS
 
 
 def build_cpu_set(s):
     return {x for x in _cpu_set(s)}
 
 
-def q3_pocket_claim(flags, free, n, want=None):
-    """Tokens (cores + free SMT siblings) of a q3-pocket build, or None. n: first n free pocket cores; want: the explicit core
-    tokens (all must be free). Never returns a token outside COEXIST_Q3."""
-    pocket = sorted((c for c in COEXIST_Q3 if c.startswith("c") and c in free), key=lambda c: int(c[1:]))
+def q1_pocket_claim(flags, free, n, want=None):
+    """Tokens (cores + free SMT siblings) of a q1-pocket build, or None. n: first n free pocket cores; want: the explicit core
+    tokens (all must be free). Never returns a token outside COEXIST_Q1."""
+    pocket = sorted((c for c in COEXIST_Q1 if c.startswith("c") and c in free), key=lambda c: int(c[1:]))
     cores = sorted(want, key=lambda c: int(c[1:])) if want else pocket[:n]
     if not cores or (want and not set(want) <= set(pocket)) or (not want and len(cores) < n):
         return None
-    toks = partial_tokens(cores, free) & COEXIST_Q3
+    toks = partial_tokens(cores, free) & COEXIST_Q1
     return toks if toks >= set(cores) else None
 
 
-# LIGHT TEST CLAIM (AutoKernel approved 2026-11-23): `claim --build --light` - a tiny, short, single-process test lane on cores
-# 84-87 that is NOT bandwidth-heavy, so it never blocks or delays a quiet row (quiet_gate skips it; the PM-KEEPER3 and QUIET-RESERVE
-# build refusals do not apply to it). The advisory rules below are not enforced; they are the contract and are printed with the grant.
-LIGHT_CORES = frozenset(range(84, 88))
+q3_pocket_claim = q1_pocket_claim   # backward-compat alias
+
+
+# LIGHT TEST CLAIM (migrated to q1 pocket 36-39 alongside MI210 host lane on q1): `claim --build --light` - a tiny,
+# short, single-process test lane on cores 36-39 that is NOT bandwidth-heavy, so it never blocks or delays a quiet row.
+LIGHT_CORES = frozenset(range(36, 40))
 LIGHT_MAX_CPUS = 4
 LIGHT_MAX_MINUTES = 15
 LIGHT_CONTENDED_WINDOW_S = 600
@@ -6901,10 +6958,10 @@ def contended_try_age(flags, rid, d, now):
     return None if newest is None else now - newest
 
 
-def gpu_rows_waiting_on_q3(flags, grants, allrows, free):
-    """AK audit B3: {row id: tokens} of grantable GPU-lane rows (not running, not ended) that wait ONLY on q3 cores / host threads:
-    some option's missing tokens are a non-empty subset of q3's. A new non-light q3 build claim yields to them."""
-    q3t = expand({"q3"}) | Q3_GUARD
+def gpu_rows_waiting_on_q1(flags, grants, allrows, free):
+    """AK audit B3: {row id: tokens} of grantable GPU-lane rows (not running, not ended) that wait ONLY on q1 cores / host threads:
+    some option's missing tokens are a non-empty subset of q1's. A new non-light q1 build claim yields to them."""
+    q1t = expand({GPU_HOST_QUARTER}) | Q1_GUARD
     running = {g["id"] for g in grants}
     G = os.path.join(flags, "grants")
     out = {}
@@ -6917,12 +6974,15 @@ def gpu_rows_waiting_on_q3(flags, grants, allrows, free):
             for o in contract_of(d, flags=flags)["options"]:
                 eo = expand(set(o))
                 miss = eo - set(free)
-                if miss and miss <= q3t:
+                if miss and miss <= q1t:
                     out[rid] = eo
                     break
         except Exception:  # noqa: BLE001 - an unreadable row never blocks a claim
             continue
     return out
+
+
+gpu_rows_waiting_on_q3 = gpu_rows_waiting_on_q1   # backward-compat alias
 
 
 def _claim_light_locked(flags, owner, cpus, minutes, log=print, now=None, grants=None, allrows=None, free=None, queued=False):
@@ -6936,10 +6996,10 @@ def _claim_light_locked(flags, owner, cpus, minutes, log=print, now=None, grants
         refuse(f"--minutes {minutes}: a light claim is 1..{LIGHT_MAX_MINUTES} minutes")
     s = str(cpus).strip()
     if not re.fullmatch(r"\d+(-\d+)?(,\d+(-\d+)?)*", s):
-        refuse(f"--cpus {s!r}: a light claim names a cpu list within 84-87")
+        refuse(f"--cpus {s!r}: a light claim names a cpu list within 36-39")
     cset = build_cpu_set(s)
     if not cset <= LIGHT_CORES:
-        refuse(f"--cpus {s} names {compress_cpus(cset - LIGHT_CORES)} outside cores 84-87 (a light claim never leaves 84-87)")
+        refuse(f"--cpus {s} names {compress_cpus(cset - LIGHT_CORES)} outside cores 36-39 (a light claim never leaves 36-39)")
     if len(cset) > LIGHT_MAX_CPUS:
         refuse(f"--cpus {s} is {len(cset)} cores; a light claim is at most {LIGHT_MAX_CPUS}")
     grants = open_grants(flags) if grants is None else grants
@@ -6950,7 +7010,7 @@ def _claim_light_locked(flags, owner, cpus, minutes, log=print, now=None, grants
         if held:
             refuse(f"another light claim is open ({held[0]}); one light claim at a time host-wide")
         uq = urgent_whole_host_quiet(flags, grants, allrows, t_now)
-        if uq:   # coordinator 2026-11-24 11:25Z: a light claim on 84-87 kept c21-fold-cpu-r3's whole-host grant (needs c72-87) out
+        if uq:
             refuse(f"urgent-quiet-pending {uq}")
     for g in grants:   # AutoKernel run_quiet rejects contended launches and retries after 90 s: a marker < 10 min old = hands off
         if g["id"].startswith(BUILD_PREFIX):
@@ -6972,7 +7032,7 @@ def _claim_light_locked(flags, owner, cpus, minutes, log=print, now=None, grants
     part = partial_tokens(wc, free)
     want_tokens = expand(set(part))
     try:   # AK audit B3: a light claim yields only when it actually overlaps a grantable GPU row's cores
-        hit = {r: t & want_tokens for r, t in gpu_rows_waiting_on_q3(flags, grants, allrows, free).items() if t & want_tokens}
+        hit = {r: t & want_tokens for r, t in gpu_rows_waiting_on_q1(flags, grants, allrows, free).items() if t & want_tokens}
     except Exception:  # noqa: BLE001
         hit = {}
     if hit:
@@ -6988,8 +7048,8 @@ def _claim_light_locked(flags, owner, cpus, minutes, log=print, now=None, grants
     gid = _new_build_id(flags, owner, t)
     cl = tokens_cpus(part)
     line = write_grant(flags, gid, cl, set(part), minutes * 60)
-    rec = {"id": gid, "owner": owner, "kind": "build", "bandwidth_class": "light", "quarters": ["q3"], "cpus": cl,
-           "minutes": minutes, "at": now_iso(), "partial": sorted(part), "pocket": "q3", "taskset_cpus": compress_cpus(cset)}
+    rec = {"id": gid, "owner": owner, "kind": "build", "bandwidth_class": "light", "quarters": [GPU_HOST_QUARTER], "cpus": cl,
+           "minutes": minutes, "at": now_iso(), "partial": sorted(part), "pocket": GPU_HOST_QUARTER, "taskset_cpus": compress_cpus(cset)}
     atomic_json(os.path.join(flags, "grants", gid + ".build.json"), rec)
     quiet = sorted(g["id"] for g in grants if not g["id"].startswith(BUILD_PREFIX)
                    and quiet_required(allrows.get(g["id"]) or load_json(ready_path(flags, g["id"])) or {}))
@@ -7118,56 +7178,56 @@ def _claim_build_locked(flags, owner, cpus, minutes, log=print, now=None, grants
     if re.fullmatch(r"\d+", s):
         n = int(s)
         need(1 <= n <= BUILD_MAX_CPUS, f"--cpus {n}: a build lane is at most one quarter ({BUILD_MAX_CPUS} cores)")
-        avoided = {sideb[q] for q in QUARTERS[:3] if q in sideb and q not in tq}
-        pick = [q for q in QUARTERS[:3] if q in free and q not in tq and q not in sideb]
+        avoided = {sideb[q] for q in QUARTERS if q in sideb and q not in tq}
+        pick = [q for q in CPU_CLEAN_QUARTERS if q in free and q not in tq and q not in sideb]
         if not pick:   # a quarter held only in part still has free cores: take n of them, never the whole quarter
-            for q in QUARTERS[:3]:
+            for q in CPU_CLEAN_QUARTERS:
                 fc = free_cores(q, free)
                 if q not in tq and q not in sideb and len(fc) >= n:
                     part = partial_tokens(fc[:n], free); pick = [q]; break
-        if not pick and n <= BUILD_Q3_POCKET_CORES:   # q0-q2 have no pocket: the q3 pocket 72-87 (never 88-95), beside GPU grants
-            tg = timing_quarters(flags, [g for g in grants if not g["id"].startswith(BUILD_PREFIX) and g["holds"] & COEXIST_Q3], allrows)
-            part = None if (tg or "q3" in sideb) else q3_pocket_claim(flags, free, n)
+        if not pick and n <= BUILD_Q1_POCKET_CORES:   # q0/q2/q3 have no pocket: the q1 pocket 24-39 (never 40-47), beside GPU grants
+            tg = timing_quarters(flags, [g for g in grants if not g["id"].startswith(BUILD_PREFIX) and g["holds"] & COEXIST_Q1], allrows)
+            part = None if (tg or GPU_HOST_QUARTER in sideb) else q1_pocket_claim(flags, free, n)
             if part:
-                pick = ["q3"]
+                pick = [GPU_HOST_QUARTER]
         if not pick:   # BUILD-POCKET: remember the unmet claim so the planner leaves the next pocket for it
             record_build_wait(flags, owner, now, wait_pid)
-        need(pick, f"no whole-free quarter q0-q2 and none with >= {n} free cores for a build now (" + ", ".join(
+        need(pick, f"no whole-free quarter q0/q2/q3 and none with >= {n} free cores for a build now (" + ", ".join(
              f"{q}: {holder.get(q, 'busy')}" + (" [timing]" if q in tq else "")
-             + (f" [numa-side of {sideb[q]}]" if q in sideb and q not in tq else "") for q in QUARTERS[:3])
+             + (f" [numa-side of {sideb[q]}]" if q in sideb and q not in tq else "") for q in CPU_CLEAN_QUARTERS)
              + "); retry later, never run it unclaimed")
         qs = [pick[0]]
     else:
         need(re.fullmatch(r"\d+(-\d+)?(,\d+(-\d+)?)*", s), f"--cpus {s!r}: a count or a literal cpu list")
         bad = build_cpu_set(s) & BUILD_GPU_HOST_CPUS
-        need(not bad, f"BUILD-REFUSED: --cpus {s} names {compress_cpus(bad)}, the MI210 host threads (cores 88-95 / 184-191); a build "
-                      "never books them or gpu-quiet. Use the q3 pocket --cpus 72-87 (siblings 168-183 come with it)")
+        need(not bad, f"BUILD-REFUSED: --cpus {s} names {compress_cpus(bad)}, the MI210 host threads (cores 40-47 / 136-143); a build "
+                      "never books them or gpu-quiet. Use the q1 pocket --cpus 24-39 (siblings 120-135 come with it)")
         qs = sorted(quarters_of(s, fold=True))
         need(len(qs) == 1, f"--cpus {s} spans {qs or 'no quarter'}; a build lane is one quarter")
-        if qs == ["q3"]:
-            # q3 is never booked whole by a build: only the pocket, whatever the list says (a pocket list is 72-87 / 168-183 cores)
+        if qs == [GPU_HOST_QUARTER]:
+            # q1 is never booked whole by a build: only the pocket, whatever the list says (a pocket list is 24-39 / 120-135 cores)
             wc = {f"c{x % 96}" for x in _cpu_set(s)}
-            need(wc <= COEXIST_Q3, f"BUILD-REFUSED: --cpus {s} is not inside the q3 pocket 72-87 (+168-183)")
+            need(wc <= COEXIST_Q1, f"BUILD-REFUSED: --cpus {s} is not inside the q1 pocket 24-39 (+120-135)")
             miss = sorted(wc - free)
-            need(not miss, f"BUILD-REFUSED: q3 pocket cores {compress_cpus({int(c[1:]) for c in miss})} are held by "
+            need(not miss, f"BUILD-REFUSED: q1 pocket cores {compress_cpus({int(c[1:]) for c in miss})} are held by "
                            f"{', '.join(sorted({g['id'] for g in grants if g['holds'] & set(miss)})) or 'another job'}")
-            tg = timing_quarters(flags, [g for g in grants if not g["id"].startswith(BUILD_PREFIX) and g["holds"] & COEXIST_Q3], allrows)
-            need(not tg, f"BUILD-REFUSED: a timing grant holds q3 pocket cores; a build there would perturb its measurement")
-            part = q3_pocket_claim(flags, free, 0, want=wc)
-            need(part, f"BUILD-REFUSED: q3 pocket {s} is not free")
+            tg = timing_quarters(flags, [g for g in grants if not g["id"].startswith(BUILD_PREFIX) and g["holds"] & COEXIST_Q1], allrows)
+            need(not tg, f"BUILD-REFUSED: a timing grant holds q1 pocket cores; a build there would perturb its measurement")
+            part = q1_pocket_claim(flags, free, 0, want=wc)
+            need(part, f"BUILD-REFUSED: q1 pocket {s} is not free")
         elif qs[0] not in free and qs[0] not in tq and free_cores(qs[0], free):   # held in part: the listed cores must be free
             want = {t for t in cpu_tokens(s) if t in CORES or t in THREADS}
             miss = sorted(want - free)
             if want and not miss:
                 part = want
-    if "q3" in qs or (part and part & COEXIST_Q3):   # AK audit B3: a new q3 build claim yields to a grantable GPU row
-        wait = gpu_rows_waiting_on_q3(flags, grants, allrows, free)
-        need(not wait, f"BUILD-REFUSED: GPU row {','.join(sorted(wait)[:3])} is grantable and waiting only on q3 host cores; a new q3 build "
+    if GPU_HOST_QUARTER in qs or (part and part & COEXIST_Q1):   # AK audit B3: a new q1 build claim yields to a grantable GPU row
+        wait = gpu_rows_waiting_on_q1(flags, grants, allrows, free)
+        need(not wait, f"BUILD-REFUSED: GPU row {','.join(sorted(wait)[:3])} is grantable and waiting only on q1 host cores; a new q1 build "
                        "claim yields to it (running builds are never pre-empted) - retry when it has started")
     for q in qs:   # CLAIM-PLACE: a literal list on a measurement's NUMA half is refused (a queued request keeps waiting)
         need(q not in sideb or q in tq, f"BUILD-REFUSED: {q} shares a NUMA half with measurement grant {sideb.get(q)}; a build "
                                         "there would perturb it. Use a quarter on the other half (or --cpus N to let the keeper pick)")
-    pocket = bool(part) and qs == ["q3"]   # a q3-pocket build holds only 72-87/168-183: a GPU timing grant's 88-95 is not its quarter
+    pocket = bool(part) and qs == [GPU_HOST_QUARTER]   # a q1-pocket build holds only 24-39/120-135: a GPU timing grant's 40-47 is not its quarter
     for q in qs:
         need(pocket or q not in tq, f"BUILD-REFUSED: {q} is held by timing grant {holder.get(q, '?')}; a build there would perturb "
                           "its measurement. Pick another quarter (or --cpus N to let the keeper pick)")
@@ -7185,12 +7245,12 @@ def _claim_build_locked(flags, owner, cpus, minutes, log=print, now=None, grants
     if part:   # core-granular hold: explicit cpus + core/thread tokens, so the rest of the quarter stays claimable
         cl = tokens_cpus(part)
         line = write_grant(flags, gid, cl, set(part), minutes * 60)
-        need(not pocket or set(part) <= COEXIST_Q3, "BUILD-REFUSED: internal: a q3-pocket build would hold tokens outside 72-87/168-183")
+        need(not pocket or set(part) <= COEXIST_Q1, "BUILD-REFUSED: internal: a q1-pocket build would hold tokens outside 24-39/120-135")
     else:
         cl = ",".join(cpu_list(q) for q in qs)
         line = write_grant(flags, gid, ",".join(qs), set(qs), minutes * 60)
     rec = {"id": gid, "owner": owner, "kind": "build", "quarters": qs, "cpus": cl,
-           "minutes": minutes, "at": now_iso(), **({"partial": sorted(part)} if part else {}), **({"pocket": "q3"} if pocket else {})}
+           "minutes": minutes, "at": now_iso(), **({"partial": sorted(part)} if part else {}), **({"pocket": GPU_HOST_QUARTER} if pocket else {})}
     atomic_json(os.path.join(flags, "grants", gid + ".build.json"), rec)
     if avoided:
         msg = f"CLAIM-PLACE {gid} cpus={compress_cpus(build_cpu_set(cl)) if re.fullmatch(r'[0-9,-]+', cl) else cl} avoided {','.join(sorted(avoided))}"
@@ -7697,11 +7757,11 @@ def host_snapshot(flags, grants=None, rl=None):
 # ---------------------------------------------------------------- keeper-scheduled smokes (operator 2026-11-05)
 SMOKE_CPUS = 4
 SMOKE_CPUS_MAX = 24   # D9 2026-11-18: spec smoke_cpus range is SMOKE_CPUS..SMOKE_CPUS_MAX; MAX may take a whole free quarter
-# SMOKE POCKETS (pipeline audit 2026-11-10 #5, operator scope "Scheduling model"): per quarter, the 4 SMT siblings of its
-# last 4 physical cores (q0 c20-23 -> t116-119, q1 t140-143, q2 t164-167). A whole-quarter grant never runs on them
-# (grant_cpus: a-(a+23),(a+96)-(a+111)), so a pocket costs a quarter booking nothing; sub-quarter rows lose the one 4-core
-# block under each pocket. q3 has none: its last 8 siblings are the MI210 host threads (GPU_HOST_THREADS).
-SMOKE_POCKETS = {"q0": range(116, 120), "q1": range(140, 144), "q2": range(164, 168)}
+# SMOKE POCKETS: per clean quarter, the 4 SMT siblings of its last 4 physical cores (q0 c20-23 -> t116-119, q2 t164-167,
+# q3 t188-191). A whole-quarter grant never runs on them (grant_cpus: a-(a+23),(a+96)-(a+111)), so a pocket costs a
+# quarter booking nothing; sub-quarter rows lose the one 4-core block under each pocket. q1 has none: its last 8 siblings
+# (136-143) are the MI210 host threads (GPU_HOST_THREADS).
+SMOKE_POCKETS = {"q0": range(116, 120), "q2": range(164, 168), "q3": range(188, 192)}
 POCKET_TOKENS = frozenset(f"t{n}" for r in SMOKE_POCKETS.values() for n in r)
 
 
@@ -7847,8 +7907,8 @@ def _owner_roots(flags, grants):
 # hk_heavy to KEEPER_REAP_CPUS): every tick an urgent GPU row is blocked ONLY by busy GPU-host tokens, each foreign process
 # running there is logged `GPU-HOST-FOREIGN <pid> <cmd> <owner-guess> cwd=.. affinity=..`; on the 2nd consecutive sample
 # an alert (rowflow-alerts.jsonl + inbox) names it so its owner is told within a minute or two.
-GPU_HOST_CPUS = frozenset(range(88, 96)) | GPU_HOST_THREADS
-GPU_HOST_TOKENS = frozenset({f"c{k}" for k in range(88, 96)} | {f"t{k}" for k in GPU_HOST_THREADS})
+GPU_HOST_CPUS = GPU_HOST_CORES | GPU_HOST_THREADS
+GPU_HOST_TOKENS = frozenset({f"c{k}" for k in GPU_HOST_CORES} | {f"t{k}" for k in GPU_HOST_THREADS})
 GPU_HOST_FOREIGN_SAMPLES = 2
 GPU_HOST_FOREIGN_STATE = "gpu-host-foreign.json"
 # GPU-HOST-FOREIGN-FLOAT (2026-11-25 13:50Z): a firefox -contentproc with affinity 0-191 that merely last ran on cpu 190
@@ -7994,7 +8054,7 @@ def gpu_host_foreign(flags, cands, free, grants, granted, log, dry=False, procs=
             try:
                 emit(flags, "gpu-host-foreign", c["id"], ",".join(str(p["pid"]) for p in foreign[:8]),
                      f"urgent GPU row {c['id']} (rank {_crank(c):g}) not granted: foreign process(es) run on the MI210 host "
-                     f"cores 88-95/184-191 outside every grant: {who}. Pin them off (taskset -c 84-87 or a granted region); "
+                     f"cores 40-47/136-143 outside every grant: {who}. Pin them off (taskset -c 36-39 or a granted region); "
                      "the keeper never kills or repins them.", "warning", owner,
                      {"procs": [{k: p[k] for k in ("pid", "cmd", "cwd", "affinity")} for p in foreign[:8]]})
             except Exception as ex:  # noqa: BLE001 - an alert failure never stops allocation
@@ -8329,7 +8389,7 @@ def quiet_sensitive(d):
     d = d or {}
     if quiet_required(d) or d.get("quiet_sensitive") is True:
         return True
-    if d.get("requires_quiet_host") is False or d.get("lane") == "gpu" or str(d.get("shape") or "") in ("gpu", "gpu-q3"):
+    if d.get("requires_quiet_host") is False or d.get("lane") == "gpu" or str(d.get("shape") or "") in ("gpu", "half-gpu") + GPU_TIMING_SHAPES:
         return False   # owner opt-out; a GPU row's derived guard is about the device, not the CPU quarters
     if "requires_quiet_host" not in d and str(d.get("owner") or "") in QUIET_DEFAULT_OWNERS:
         return True    # owner asked: its CPU rows that do not declare requires_quiet_host are quiet by default
@@ -8371,7 +8431,7 @@ def bandwidth_heavy(d):
         return d["bandwidth_heavy"]
     # A GPU-lane row's busy_fraction is the DEVICE's busy share; its 8 host threads are no DRAM-wide load. Heavy only when
     # it declares `bandwidth_heavy: true` (2026-11-23 quiet-gate fix: c19-fold-a3b-gpu busy_fraction 1.0 starved q0-q2).
-    if str(d.get("shape") or "") == "gpu-q3" or d.get("gpu_use") or "mi210" in str(d.get("regions") or "") or "gpu-quiet" in str(d.get("regions") or ""):
+    if str(d.get("shape") or "") in GPU_TIMING_SHAPES + ("half-gpu",) or d.get("gpu_use") or "mi210" in str(d.get("regions") or "") or "gpu-quiet" in str(d.get("regions") or ""):
         return False
     b = d.get("busy_fraction")
     return isinstance(b, (int, float)) and not isinstance(b, bool) and float(b) >= QUIET_HEAVY_BUSY
@@ -9444,7 +9504,7 @@ def qh_smoke_wait_max_s(flags):
 
 
 SMOKE_WAIT_STARVE_SHAPES = frozenset({"quiet-host", "host"})
-SMOKE_WAIT_GPU_TOKENS = frozenset({GPU, "q3"}) | GPU_HOST_TOKENS
+SMOKE_WAIT_GPU_TOKENS = frozenset({GPU, GPU_HOST_QUARTER}) | GPU_HOST_TOKENS
 
 
 def gpu_smoke_blocker(grants, smoke_tokens=()):
@@ -9549,7 +9609,7 @@ def pick_smoke_cpus(free, n=SMOKE_CPUS, timing_q=frozenset()):
     SMOKE_CPUS_MAX alone may take a whole FREE quarter (q0-q2 first; q3 only when every one of its cores is free here -
     the caller removes Q3_GUARD while a GPU row is queued)."""
     if n >= SMOKE_CPUS_MAX:
-        for q in sorted(QUARTERS, key=lambda q: (q == "q3", q)):
+        for q in sorted(QUARTERS, key=lambda q: (q == GPU_HOST_QUARTER, q)):
             cs = qcores(q)
             if cs <= free and {f"t{int(c[1:]) + 96}" for c in cs} - {f"t{k}" for k in GPU_HOST_THREADS} - POCKET_TOKENS <= free:
                 return cpu_ranges(sorted(int(c[1:]) for c in cs))
@@ -9574,7 +9634,7 @@ def pick_smoke_cpus(free, n=SMOKE_CPUS, timing_q=frozenset()):
               and f"t{int(c[1:]) + 96}" not in POCKET_TOKENS]
         if len(cs) < n:
             continue
-        key = (q != "q3", q)   # q3's non-GPU cores first
+        key = (q != GPU_HOST_QUARTER, q)   # q1's non-GPU cores first
         if best is None or key < best[0]:
             best = (key, cs[:n])
     return cpu_ranges(best[1]) if best else None
@@ -9620,7 +9680,7 @@ def place_smokes(flags, free, log=print, dry=False, n=SMOKE_CPUS, reserved=froze
         if want > SMOKE_CPUS:
             avail -= drain_reserved
         if gpu_queued:
-            avail -= Q3_GUARD | {"q3"}
+            avail -= Q1_GUARD | {GPU_HOST_QUARTER}
         cpus = pick_smoke_cpus(avail, want, timing_q)
         if not cpus:
             log(f"SMOKE-WAIT {rid}: every smoke pocket is busy or beside a timing grant and no partly used quarter has "
@@ -10105,7 +10165,7 @@ def request_claim(flags, owner, cpus, minutes, light=False, rank=None, pid=None,
     s = str(cpus).strip()
     need(re.fullmatch(r"\d+(-\d+)?(,\d+(-\d+)?)*", s), f"--cpus {s!r}: a count or a literal cpu list")
     if light:
-        need(build_cpu_set(s) <= LIGHT_CORES and len(build_cpu_set(s)) <= LIGHT_MAX_CPUS, f"--cpus {s}: a light claim is <= 4 cores within 84-87")
+        need(build_cpu_set(s) <= LIGHT_CORES and len(build_cpu_set(s)) <= LIGHT_MAX_CPUS, f"--cpus {s}: a light claim is <= 4 cores within 36-39")
     now = time.time() if now is None else now
     rid = f"{CLAIM_REQ_PREFIX}{owner}-{dt.datetime.fromtimestamp(now, dt.timezone.utc):%Y%m%dT%H%M%SZ}-{os.urandom(3).hex()}"
     rec = {"id": rid, "owner": owner, "cpus": s, "minutes": int(minutes), "light": bool(light),
@@ -10135,14 +10195,14 @@ def claim_requests(flags, prune=False):
 
 
 def request_options(r):
-    """Planner options of a request: a literal list -> its tokens; a count -> each whole quarter q0-q2 (+ the q3 pocket when
-    it fits there)."""
+    """Planner options of a request: a literal list -> its tokens; a count -> each clean quarter q0, q2, q3 (+ the q1
+    pocket 24-39 when it fits there)."""
     s = str(r["cpus"])
     if re.fullmatch(r"\d+", s):
         n = int(s)
-        opts = [frozenset({q}) for q in QUARTERS[:3]]
-        if n <= BUILD_Q3_POCKET_CORES:
-            opts.append(frozenset({f"c{k}" for k in range(72, 72 + n)} | {f"t{k + 96}" for k in range(72, 72 + n)}))
+        opts = [frozenset({q}) for q in CPU_CLEAN_QUARTERS]
+        if n <= BUILD_Q1_POCKET_CORES:
+            opts.append(frozenset({f"c{k}" for k in range(24, 24 + n)} | {f"t{k + 96}" for k in range(24, 24 + n)}))
         return opts
     return [frozenset(cpu_tokens(s))]
 
@@ -10359,7 +10419,7 @@ def replan_flags(d, c):
     if c.get("kind") == "claim":
         return {"quiet": False, "qh": False, "loud": bool(c.get("loud")), "excl": False}
     shape = str(d.get("shape") or c.get("shape") or "")
-    if gpu_lane_cand(c) or d.get("lane") == "gpu" or shape in ("gpu", "gpu-q3"):
+    if gpu_lane_cand(c) or d.get("lane") == "gpu" or shape in ("gpu", "half-gpu") + GPU_TIMING_SHAPES:
         return {"quiet": False, "qh": False, "loud": False, "excl": False}
     qs = quiet_sensitive(d)
     whole = any(set(QUARTERS) <= option_quarters(o) for o in (c.get("options") or ()))
@@ -10373,9 +10433,11 @@ def replan_flags(d, c):
             "excl": bool(d.get("exclusive_cpu") is True and rank <= EXCLUSIVE_CPU_MAX_RANK and qs)}
 
 
-def replan_option_key(o):
-    """plan()'s option preference (q0-q2 before q3, nothing on the MI210 host cores, smallest first), deterministic."""
-    return (GPU not in o and bool(o & Q3_GUARD), GPU not in o and bool(o & qcores("q3")), len(o), sorted(o))
+def replan_option_key(o, shape=""):
+    """plan()'s option preference (q0/q2/q3 before q1, half-cpu prefers q2+q3, nothing on MI210 host cores, smallest first)."""
+    return (GPU not in o and bool(o & Q1_GUARD),
+            shape == "half-cpu" and not (set(HALF_CPU_QUARTERS) <= o),
+            GPU not in o and bool(o & qcores(GPU_HOST_QUARTER)), len(o), sorted(o))
 
 
 def replan_items(cands, man, grants, free, region_ends, now, gpu_open=False, gpu_q3=False, light_ids=(), interstice=None):
@@ -10395,10 +10457,10 @@ def replan_items(cands, man, grants, free, region_ends, now, gpu_open=False, gpu
         d = man(c["id"]) if c.get("kind") != "claim" else {}
         opts = [frozenset(expand(set(o))) for o in (c.get("options") or ()) if o]
         if gpu_q3:
-            opts = gpu_q3_guard(dict(c, options=opts))
+            opts = gpu_q1_guard(dict(c, options=opts))
         if c.get("bench") and gpu_open and not c.get("cpu_only"):
-            opts = [o for o in opts if not (o & expand({"q3"}))]
-        opts = sorted({o for o in opts if o}, key=replan_option_key)
+            opts = [o for o in opts if not (o & expand({GPU_HOST_QUARTER}))]
+        opts = sorted({o for o in opts if o}, key=lambda o: replan_option_key(o, c.get("shape") or ""))
         if not opts:
             continue
         rel = None
@@ -10629,7 +10691,7 @@ def allocate(flags, keeper_log=None, log=print, dry=False):
     gpu_queued = False   # D9 2026-11-18 GPU-Q3-GUARD: a GPU-lane row queued (grantable, armed or awaiting its smoke)
     for rid, d in allrows.items():
         sd = rule_statuses[rid]
-        if (d.get("lane") == "gpu" or d.get("shape") == "gpu-q3") and sd.get("state") in GPU_QUEUED_STATES and not sd.get("precond_parked"):
+        if (d.get("lane") == "gpu" or d.get("shape") in GPU_TIMING_SHAPES + ("half-gpu",)) and sd.get("state") in GPU_QUEUED_STATES and not sd.get("precond_parked"):
             gpu_queued = True
         if not runnable(sd):
             continue  # operator 2026-11-02: the dry run is publish_row's smoke; only PASSed, unparked rows are granted
@@ -11194,7 +11256,7 @@ def allocate(flags, keeper_log=None, log=print, dry=False):
             log(f"RESERVE-FOR-STOPPING {hid} regions={','.join(compress(res))}: its other regions are held by grants being stopped; "
                 f"worse-ranked rows may take them only if they end within {int(bpol.get('stopping_horizon_s', 600))}s")
         for rid_h in plan.build_held:
-            log(f"BUILD-POCKET-HELD {rid_h}: long q0-q2 row not booked while a build claim waits "
+            log(f"BUILD-POCKET-HELD {rid_h}: long q0/q2/q3 row not booked while a build claim waits "
                 f"({'; '.join(w['who'] for w in bw)}); declare whole_host_need to opt out")
         if not dry:
             atomic_json(dfile, drain_state_next(plan.last_drain, drain_prev, [c["id"] for c in cands if c["id"] not in excluded]
@@ -11783,7 +11845,7 @@ def idle_violation(flags, free, cands, granted, ram_gib, gpu_open=False, held_po
     fr = {r for r in free if r in REGIONS}
     if fr and not granted:
         tok = set(free) if any(t in CORES or t in THREADS for t in free) else \
-            expand(fr) | ({f"t{k}" for k in range(184, 192)} if GPU in fr else set())
+            expand(fr) | ({f"t{k}" for k in GPU_HOST_THREADS} if GPU in fr else set())
         fit = [c for c in cands if _fits(dict(c, options=[frozenset(expand(o)) for o in c["options"]]), tok, float(ram_gib), gpu_open)
                and not ({int(x) for x in held_ports} & {int(x) for x in (c.get("ports") or [])})]
     else:
@@ -12056,14 +12118,14 @@ def main(argv=None):
     s = sub.add_parser("allocate", help="ONE snapshot per tick: heal, assign dry runs + grants together, write grants, log IDLE-WHY/UNDERUSED")
     s.add_argument("--log", help="keeper log the detached dry runs append DRYRUN-RESULT to (default <flags>/ws58-calendar-keeper.log)")
     s.add_argument("--plan", action="store_true", help="snapshot + plan only; change nothing")
-    s = sub.add_parser("claim", help="F7: claim a short build lane: claim --build --owner <id> --cpus N|LIST --minutes M (--cpus 72-87 = the q3 pocket, never 88-95/184-191)")
+    s = sub.add_parser("claim", help="F7: claim a short build lane: claim --build --owner <id> --cpus N|LIST --minutes M (--cpus 24-39 = the q1 pocket, never 40-47/136-143)")
     s.add_argument("--build", action="store_true", required=True); s.add_argument("--owner", required=True)
     s.add_argument("--cpus", required=True); s.add_argument("--minutes", type=int, required=True)
     s.add_argument("--wait-pid", type=int, default=None, help="pid whose liveness keeps a refused claim's build-wait record live (default: the invoking parent)")
     s.add_argument("--rank", type=float, default=None, help=f"CLAIM QUEUE (RESERVATION_MODE enforce): the request's priority_rank (default {CLAIM_RANK_DEFAULT})")
     s.add_argument("--wait", type=int, default=CLAIM_WAIT_DEFAULT_S, help="CLAIM QUEUE (enforce): seconds to wait for the keeper's grant; "
                    "then REFUSED: QUEUED-TIMEOUT position <n> behind <id> (request withdrawn)")
-    s.add_argument("--light", action="store_true", help="LIGHT test claim: --cpus a subset of 84-87 (<= 4 cores), --minutes <= 15, one light claim host-wide, "
+    s.add_argument("--light", action="store_true", help="LIGHT test claim: --cpus a subset of 36-39 (<= 4 cores), --minutes <= 15, one light claim host-wide, "
                    "not bandwidth-heavy (never blocks a quiet row); refused while a running quiet row logged a contended launch in the last 10 min. "
                    "ADVISORY contract (not enforced): " + "; ".join(LIGHT_ADVISORY).replace("%", "%%"))
     s = sub.add_parser("build-window", help="open the BUILD LANE for N minutes (<= 90): no new quiet row is granted and QUIET-RESERVE stops refusing build claims; closes itself")

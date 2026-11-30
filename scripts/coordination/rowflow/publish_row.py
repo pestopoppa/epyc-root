@@ -867,7 +867,9 @@ def preflight_env(spec, flags):
     asked about the job as it stands, not about a smoke."""
     rid = str(spec.get("id") or "")
     dd = rf.dry_dir(flags, rid)
-    regions = str(spec.get("regions") or ("mi210_0,184-191" if spec.get("lane") == "gpu" else "any-cpu-quarter"))
+    decl = str(spec.get("shape") or "").strip()
+    regions = str(spec.get("regions") or ("mi210_0,0-47" if decl == "half-gpu" else
+                                          "mi210_0,136-143" if spec.get("lane") == "gpu" else "any-cpu-quarter"))
     try:
         ws = rf.ws58_cpus(regions)
     except Exception:  # noqa: BLE001 - abstract regions have no cpu list yet
@@ -1636,7 +1638,7 @@ def run_gpu_queue(flags, max_smoke_s=None):
             os.replace(up, rf.ready_path(flags, rid))
             moved = True
         try:
-            regions, smoke_s = qd.get("regions") or "mi210_0,184-191", int(qd.get("smoke_s") or SMOKE_TIMEOUT_S)
+            regions, smoke_s = qd.get("regions") or "mi210_0,136-143", int(qd.get("smoke_s") or SMOKE_TIMEOUT_S)
             # WAIT: a manifest we moved goes back to unpublished.json; one already in ready/ is left for its live smoke
             v, msg = run_smoke(flags, rid, regions, smoke_s) if moved else \
                 run_smoke(flags, rid, regions, smoke_s, keep_on_wait=True)
@@ -2134,16 +2136,17 @@ def publish_smoked(spec, flags, source, queue_cpu=False, identity_spec=None):
     retire_old_verdicts(flags, rid)
     supersede_prior_attempts(flags, rid)
     smoke_s = int(row.get("first_progress_s") or spec.get("first_progress_s") or spec.get("smoke_timeout_s") or SMOKE_TIMEOUT_S)
+    default_gpu_regions = "mi210_0,0-47" if str(spec.get("shape") or "").strip() == "half-gpu" else "mi210_0,136-143"
     if spec.get("lane") == "gpu" and (gpu_busy(flags) or queued_smoke_ahead(flags, rid, spec)):
         unpublish(flags, rid)
-        rf.atomic_json(queued_path(flags, rid), {"id": rid, "regions": spec.get("regions") or "mi210_0,184-191", "smoke_s": smoke_s, "spec": spec,
+        rf.atomic_json(queued_path(flags, rid), {"id": rid, "regions": spec.get("regions") or default_gpu_regions, "smoke_s": smoke_s, "spec": spec,
                                                  "queued_at": rf.now_iso()})
         print(f"GPU busy: smoke queued; it runs in the next GPU gap; your row becomes ready on PASS — move to your next task ({rid})")
         return None
     if spec.get("lane") != "gpu" and queue_cpu:
         queue_cpu_smoke(flags, rid, spec, smoke_s)
         return None
-    regions = smoke_regions(spec.get("lane"), spec.get("regions") or "mi210_0,184-191", flags, want)
+    regions = smoke_regions(spec.get("lane"), spec.get("regions") or default_gpu_regions, flags, want)
     if not regions:
         queue_cpu_smoke(flags, rid, spec, smoke_s, " (no free cores right now)")
         return None

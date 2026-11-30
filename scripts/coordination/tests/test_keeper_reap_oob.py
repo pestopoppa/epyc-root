@@ -14,7 +14,7 @@ KEEPER = os.path.join(RF_DIR, "ws58-calendar-keeper-v13.sh")
 sys.path.insert(0, RF_DIR)
 import hostutil  # noqa: E402
 
-GPU_HOST = set(range(88, 96)) | set(range(184, 192))
+GPU_HOST = set(range(40, 48)) | set(range(136, 144))
 
 # taskset stub: records its argv; a pinned python3 (the reap heredoc) is replaced by a sleep, anything else is exec'd.
 STUB = """#!/bin/bash
@@ -56,7 +56,7 @@ class HousekeepingPinned(Base):
         text = open(KEEPER).read()
         val = text.split("KEEPER_HOUSEKEEPING_CPUS=", 1)[1].split()[0]
         cpus = set(hostutil.parse_cpus(val))
-        self.assertEqual(val, "0-87,96-183")
+        self.assertEqual(val, "0-39,48-135,144-191")
         self.assertFalse(cpus & GPU_HOST)
         self.assertEqual(cpus | GPU_HOST, set(range(192)))
 
@@ -64,7 +64,7 @@ class HousekeepingPinned(Base):
         r = subprocess.run(["bash", KEEPER, "--reap-job"], env=self.env, capture_output=True, text=True, timeout=60)
         self.assertEqual(r.returncode, 0, r.stderr)
         calls = self.lines(self.stub_log)
-        self.assertIn("-c 84-87 python3 -I -", calls)   # REAP-LIGHT: light pocket only, never quarter cores 0-71
+        self.assertIn("-c 36-39 python3 -I -", calls)   # REAP-LIGHT: q1 light pocket only, never clean quarters
         # no python3 heredoc in the keeper escapes the wrapper
         text = open(KEEPER).read()
         for l in text.splitlines():
@@ -79,13 +79,13 @@ class HousekeepingPinned(Base):
         self.assertLess(time.time() - t0, 2.5, "--reap-now must not wait for the pass")
         self.assertTrue(self.wait_for(lambda: any("REAP-END" in l for l in self.lines(self.log))), self.lines(self.log))
         calls = self.lines(self.stub_log)
-        self.assertTrue(any(c.startswith("-c 84-87 bash ") and c.endswith(" --reap-job") for c in calls), calls)
+        self.assertTrue(any(c.startswith("-c 36-39 bash ") and c.endswith(" --reap-job") for c in calls), calls)
 
     def test_reap_runs_niced_idle_io_in_light_pocket(self):
         text = open(KEEPER).read()
         val = text.split("KEEPER_REAP_CPUS=", 1)[1].split()[0]
         cpus = set(hostutil.parse_cpus(val))
-        self.assertTrue(cpus <= set(range(84, 88)), val)   # never quarter cores 0-71, never the GPU host threads
+        self.assertTrue(cpus <= set(range(36, 40)), val)   # q1 light pocket, never clean quarters or GPU host threads
         self.assertIn('hk_heavy() { nice -n 19 ionice -c3 taskset -c "$KEEPER_REAP_CPUS" "$@"; }', text)
         launch = [l for l in text.splitlines() if "setsid -f" in l and "--reap-job" in l]
         self.assertEqual(len(launch), 1, launch)

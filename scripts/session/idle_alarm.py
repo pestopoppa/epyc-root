@@ -119,8 +119,17 @@ def ready_for(region: str, grantable: list[dict]) -> list[dict]:
     out = []
     for r in grantable:
         shape = str(r.get("shape") or "")
-        gpu = "gpu" in shape
-        if (region == "gpu-quiet" and (gpu or shape == "quiet-host")) or (region != "gpu-quiet" and not gpu):
+        if region == "gpu-quiet":
+            if "gpu" in shape or shape == "quiet-host":
+                out.append(r)
+        elif shape == "half-gpu":
+            if region in ("q0", "q1"):
+                out.append(r)
+        elif shape == "half-cpu" or shape.startswith("multi-quarter"):
+            # q1 holds PCIe-local MI210 host threads (40-47/136-143); half-cpu & multi-quarter use clean quarters q0,q2,q3
+            if region != "q1":
+                out.append(r)
+        elif "gpu" not in shape:
             out.append(r)
     return out
 
@@ -221,10 +230,10 @@ def quiet_guards(flags: str, qjson: dict) -> set[str]:
 
 
 def admission_reason(flags: str) -> str | None:
-    d = os.path.join(flags, "bin", "rowflow")
-    try:
-        if d not in sys.path:
+    for d in (os.path.join(flags, "bin", "rowflow"), os.path.join(ROOT, "scripts", "coordination", "rowflow")):
+        if os.path.isdir(d) and d not in sys.path:
             sys.path.insert(0, d)
+    try:
         import diskpause  # type: ignore
         return diskpause.admission_gate(flags, log=lambda *a, **k: None, persist=False)
     except Exception:   # noqa: BLE001 - fall back to the two files the gate reads
@@ -269,16 +278,19 @@ def main(argv=None) -> int:
     ap.add_argument("--flags", default=DEFAULT_FLAGS)
     ap.add_argument("--idle-s", type=float, default=300.0)
     ap.add_argument("--stale-s", type=float, default=360.0)
+    ap.add_argument("--once", action="store_true", help="evaluate once and exit (default)")
+    ap.add_argument("--dry-run", action="store_true", help="evaluate without writing or clearing the flag file")
     ap.add_argument("--watch", action="store_true")
     ap.add_argument("--interval", type=float, default=120.0)
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args(argv)
     if not a.watch:
         res = run_once(a.flags, a.idle_s, a.stale_s)
-        if res["alarm"]:
-            write_flag(a.flags, res)
-        elif os.path.exists(os.path.join(a.flags, FLAG_NAME)):
-            os.replace(os.path.join(a.flags, FLAG_NAME), os.path.join(a.flags, FLAG_NAME + ".cleared"))
+        if not a.dry_run:
+            if res["alarm"]:
+                write_flag(a.flags, res)
+            elif os.path.exists(os.path.join(a.flags, FLAG_NAME)):
+                os.replace(os.path.join(a.flags, FLAG_NAME), os.path.join(a.flags, FLAG_NAME + ".cleared"))
         print(json.dumps(res, indent=1) if a.json else render(res))
         return ALARM if res["alarm"] else NO_ALARM
     lp = os.path.join(a.flags, KEEPER_LOG)

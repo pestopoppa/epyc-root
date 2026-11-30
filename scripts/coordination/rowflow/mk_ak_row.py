@@ -525,9 +525,9 @@ def scaffold(a, served=None):
     port_list = H.alloc_ports(a.id, a.servers) if a.servers else []
     port_arg = f" --port {','.join(map(str, port_list))}" if port_list else ""
     if a.claim is not None and not CLAIM_RX.match(a.claim):
-        raise SystemExit(f"mk_ak_row: --claim {a.claim!r} must be a digit/range list like 184-191 or 0-3,8")
+        raise SystemExit(f"mk_ak_row: --claim {a.claim!r} must be a digit/range list like 136-143 or 0-3,8")
     # CPU lane without an explicit --claim: no C= and no --claim-cpus, so the launcher defaults to the grant's cpus
-    claim = a.claim or ("any-of q0,q1,q2" if a.lane == "cpu" else "184-191")
+    claim = a.claim or ("any-of q0,q2,q3" if a.lane == "cpu" else "136-143")
     regions = "mi210_0," + claim if a.lane == "gpu" else claim
     pin = a.claim is not None or a.lane != "cpu"
     claim_line = "C=${WS58_CPUS:-%s}\n" % claim if pin else ""
@@ -625,7 +625,7 @@ sys.exit(0 if r.get("complete") is True and v and "polar" in r and not v.startsw
          else 1)
 '''
 
-GPU_HOST_CLAIM = "88-95,184-191"   # timing rows reserve the MI210 host threads and their SMT pair
+GPU_HOST_CLAIM = "40-47,136-143"   # timing rows reserve the PCIe-local q1 MI210 host threads and their SMT pair
 
 
 GATE_FRESH_REASON = ("ak_gate: one fresh server per arm visit (resident-server arm bias: the first OFF arm ran slow; "
@@ -1019,7 +1019,7 @@ def gate_scaffold(a, served=None):
                                 argv_source=src, server_argv=_argv_lit(argv), extra_argvs=extra_argvs, spec=body,
                                 timing_desc="op profiling per arm and shape" if op else "the fresh server per visit"))
     port_list = H.alloc_ports(a.id, 1)
-    claim = a.claim or ("any-of q0,q1,q2" if a.lane == "cpu" else GPU_HOST_CLAIM)
+    claim = a.claim or ("any-of q0,q2,q3" if a.lane == "cpu" else GPU_HOST_CLAIM)
     regions = ("mi210_0," + claim) if a.lane == "gpu" else claim   # publish books the GPU lane + its host threads
     pin = a.claim is not None or a.lane != "cpu"
     with open(os.path.join(d, "launch.sh"), "w") as f:
@@ -1403,7 +1403,7 @@ def print_box_stub(a):
 # (RCA ak-row-robustness-rca-20261124 F1: ONE generator). row_scaffold.py is now a shim over these names.
 # CLI: mk_ak_row.py polar new|--lint|--seal ...  (same arguments as the old row_scaffold.py)
 # ======================================================================================================================
-GPU_HOST = set(range(88, 96)) | set(range(184, 192))
+GPU_HOST = set(range(40, 48)) | set(range(136, 144))
 PATH_RE = re.compile(r"/mnt/raid0/llm/tmp/[A-Za-z0-9._/-]+")
 ALLOWED_OUTSIDE = ("/mnt/raid0/llm/tmp/compute-flags/",)
 
@@ -1518,7 +1518,7 @@ def polar_lint(rowdir, box_file=None, repo="/workspace"):
     lane = spec.get("lane", "")
     claimed = cpus(spec.get("claim_cpus") or "") | cpus(re.sub(r"mi210_\d+,?", "", spec.get("regions", "")))
     if lane == "cpu" and claimed & GPU_HOST:
-        errs.append(f"CPU-GPUTHR: cpu lane claims {sorted(claimed & GPU_HOST)[:4]}… (88-95/184-191 are MI210 host threads)")
+        errs.append(f"CPU-GPUTHR: cpu lane claims {sorted(claimed & GPU_HOST)[:4]}… (40-47/136-143 are MI210 host threads)")
     # width
     thr = literal_threads(launch, spec)
     phys = {c for c in claimed if c < 96}
@@ -1804,7 +1804,7 @@ def polar_scaffold(a, fetch=None) -> int:
         print(f"REFUSED: {d} exists")
         return 1
     if a.lane == "cpu" and cpus(a.regions) & GPU_HOST:
-        print("REFUSED: cpu lane regions touch 88-95/184-191")
+        print("REFUSED: cpu lane regions touch 40-47/136-143")
         return 1
     harness, got = {}, None
     if a.lane == "gpu":  # resolve the canonical harness BEFORE creating anything, so a refusal leaves no dir behind
@@ -1821,7 +1821,7 @@ def polar_scaffold(a, fetch=None) -> int:
         print(f"REFUSED: {just}")
         return 1
     os.makedirs(os.path.join(d, "out"))
-    claim = (GPU_HOST_CLAIM if cpus(a.regions) & set(range(88, 96)) else "184-191") if a.lane == "gpu" else a.regions
+    claim = (GPU_HOST_CLAIM if cpus(a.regions) & (set(range(40, 48)) | set(range(88, 96))) else "136-143") if a.lane == "gpu" else a.regions
     regions = "mi210_0," + claim if a.lane == "gpu" else claim
     fmt = dict(id=a.row_id, owner=a.owner, handoff=a.handoff, box=a.box, threads=a.threads, dir=d,
                regions=claim, lane=a.lane, minw=math.ceil(est * 0.8), model=a.model, units=a.units or '?', unit_s=a.unit_s or '?', gpu_block="",

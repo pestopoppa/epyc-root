@@ -4,6 +4,18 @@ Inference-row flow: `publish_row.py` (owner publishes + smokes), `rowflow.py all
 writer), `filler_run15.sh` (launcher wrapper), `notify.py` (terminal-event alerts). Protocol:
 `docs/guides/agent-workflows/backlog-churn-flow.md`.
 
+## MI210 PCIe-local `q1` host lane & Dual-Half Packing (D9-ack 2026-11-30)
+
+- **True MI210 PCIe-local host quarter (`q1`, `/sys/class/drm/card2/device`: `numa_node=1`, `local_cpulist=24-47,120-143`):**
+  - GPU host threads: `136-143`, SMT-sibling physical cores: `40-47`.
+  - Canonical narrow GPU timing shape: `gpu-q1` (`gpu-quiet` + `40-47` + `136-143`; `q1` pocket `24-39` stays free for CPU/builds; light pocket `36-39`). Legacy `gpu-q3` specs and `mi210_0,184-191` / `mi210_0,88-95,184-191` regions remap cleanly onto `q1`.
+  - Clean CPU quarters for `multi-quarter(2|3)`: `q0, q2, q3` (72 cores across 3 clean quarters).
+- **Native dual-half packing (`half-gpu` || `half-cpu`):**
+  - `half-gpu`: `q0+q1` (`0-47`, 48 physical cores) + `mi210_0` + `136-143` (default `regions: "mi210_0,0-47"`).
+  - `half-cpu`: `q2+q3` (`48-95`, 48 physical cores, preferred; clean fallback `q0+q2`/`q0+q3`).
+  - A 48T+MI210 hybrid job (`half-gpu`) co-runs concurrently with an independent 48T CPU job (`half-cpu`) with zero conflict.
+- **Direct runs & idle alarm:** `run_direct.sh <id> [--regions half-gpu|half-cpu|gpu-q1|...]` expands shape shortcuts; `scripts/session/idle_alarm.py --once [--dry-run]` / `--watch` checks for idle bins with queued work.
+
 ## Futility declarations
 
 Publish rehearsal refuses AutoKernel measurement specs without a non-empty

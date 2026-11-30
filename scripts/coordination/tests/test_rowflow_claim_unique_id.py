@@ -42,7 +42,7 @@ class ClaimUniqueId(unittest.TestCase):
         def w():
             bar.wait()
             try:
-                res.append(("ok", self.claim("72-87")[0]))
+                res.append(("ok", self.claim("24-39")[0]))
             except rf.Refused as e:
                 res.append(("refused", str(e)))
         ts = [threading.Thread(target=w) for _ in range(6)]
@@ -54,14 +54,14 @@ class ClaimUniqueId(unittest.TestCase):
         self.assertEqual(len(rf.open_grants(self.flags)), 1)
 
     def test_sequential_second_claim_refused_naming_holder(self):
-        gid, _ = self.claim("72-87")
+        gid, _ = self.claim("24-39")
         with self.assertRaises(rf.Refused) as c:
-            self.claim("72-87")
+            self.claim("24-39")
         self.assertIn(gid, str(c.exception))
 
     def test_different_cores_both_succeed_distinct_ids(self):
-        a, _ = self.claim("72-79")
-        b, _ = self.claim("80-87")
+        a, _ = self.claim("24-31")
+        b, _ = self.claim("32-39")
         self.assertNotEqual(a, b)
         self.assertEqual({g["id"] for g in rf.open_grants(self.flags)}, {a, b})
 
@@ -71,14 +71,14 @@ class ClaimUniqueId(unittest.TestCase):
         self.assertEqual(len(ids), 20)
 
     def test_release_only_affects_own_id(self):
-        a, _ = self.claim("72-79")
-        b, _ = self.claim("80-87")
+        a, _ = self.claim("24-31")
+        b, _ = self.claim("32-39")
         self.assertEqual(rf.release_grant(self.flags, a, "autokernel", "done", log=lambda m: None), "RELEASED")
         self.assertEqual({g["id"] for g in rf.open_grants(self.flags)}, {b})
         # the freed cores are claimable again; b's are still refused
-        self.claim("72-79")
+        self.claim("24-31")
         with self.assertRaises(rf.Refused):
-            self.claim("80-87")
+            self.claim("32-39")
 
 
 if __name__ == "__main__":

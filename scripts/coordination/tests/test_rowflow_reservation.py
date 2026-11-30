@@ -15,7 +15,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(_TESTS), "rowflow"))
 import rowflow as rf  # noqa: E402
 
 NOW = 1_800_000_000.0
-Q012N = frozenset({"q0", "q1", "q2"} | set(rf.Q3_NARROW))   # the pre-LIGHT-POCKET host booking (planner fixtures only)
+Q012N = frozenset({"q0", "q2", "q3"} | set(rf.Q1_NARROW))   # the pre-LIGHT-POCKET host booking (planner fixtures only)
 
 
 def cand(rid, rank, opts, est=3600, **kw):
@@ -139,8 +139,8 @@ class Claims(unittest.TestCase):
 
     def test_refusal_shape(self):
         now = time.time()
-        self.head(now + 600, rf.compress(rf.expand({"q0"}) | set(rf.Q3_NARROW)))
-        light = {f"c{k}" for k in range(84, 88)}
+        self.head(now + 600, rf.compress(rf.expand({"q0"}) | set(rf.Q1_NARROW)))
+        light = {f"c{k}" for k in range(36, 40)}
         self.assertEqual(rf.reservation_refusal(self.flags, light, now + 900, light=True, now=now), "RESERVED-FOR c21 until 2026-11-24T14:25Z")
         self.assertIsNone(rf.reservation_refusal(self.flags, light, now + 300, light=True, now=now))   # ends by T
         self.assertIsNone(rf.reservation_refusal(self.flags, {"c50"}, now + 900, light=True, now=now))   # disjoint, light
@@ -164,13 +164,13 @@ class Claims(unittest.TestCase):
         self.assertTrue(str(e.exception).startswith("RESERVED-FOR c21 until"))
 
     def test_request_queue_roundtrip(self):
-        rid = rf.request_claim(self.flags, "pm", "84-87", 10, light=True, pid=os.getpid())
+        rid = rf.request_claim(self.flags, "pm", "36-39", 10, light=True, pid=os.getpid())
         reqs = rf.claim_requests(self.flags)
         self.assertEqual([r["id"] for r in reqs], [rid])
         c = rf.request_cand(reqs[0])
         self.assertEqual(c["kind"], "claim")
         self.assertFalse(c["loud"])
-        self.assertEqual(c["options"], [frozenset({f"c{k}" for k in range(84, 88)} | {f"t{k}" for k in range(180, 184)})])
+        self.assertEqual(c["options"], [frozenset({f"c{k}" for k in range(36, 40)} | {f"t{k}" for k in range(132, 136)})])
         self.assertEqual(rf.claim_queue_position(self.flags, rid)[0], 1)
         self.assertEqual(rf.withdraw_request(self.flags, rid, "pm"), ("WITHDRAWN", None))
         self.assertEqual(rf.claim_requests(self.flags), [])
@@ -185,7 +185,7 @@ class Claims(unittest.TestCase):
     def test_wait_timeout(self):
         with mock.patch.object(rf, "CLAIM_POLL_S", 0.01):
             with self.assertRaises(rf.Refused) as e:
-                rf.claim_wait(self.flags, "pm", "84-87", 5, light=True, wait_s=0)
+                rf.claim_wait(self.flags, "pm", "36-39", 5, light=True, wait_s=0)
         self.assertTrue(str(e.exception).startswith("QUEUED-TIMEOUT position 1 behind"))
         self.assertEqual(rf.claim_requests(self.flags), [])
 

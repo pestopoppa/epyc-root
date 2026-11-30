@@ -46,7 +46,7 @@ class ResumableWindow(unittest.TestCase):
         self.ended("row", "20261125T010000Z", "2026-11-25T00:00:00Z", "2026-11-25T01:00:00Z")
         window = rf.resumable_window_s(self.flags, "row", self.row)
         cand = dict(self.row, id="row", kind="grant", lane="cpu", rank=40, lane_count=1, gib=8,
-                    bench=False, options=[frozenset({"q0", "q1", "q2"})], shape="multi-quarter(3)",
+                    bench=False, options=[frozenset({"q0", "q2", "q3"})], shape="multi-quarter(3)",
                     since=1800000000, window_s=window, book_s=window)
         out, _, _ = rf.plan({"q0", "q1", "q2", "q3"}, [cand], 900, now=1800000000,
                             build_policy={"long_hold_s": 7200, "max_hold_s": 7200})

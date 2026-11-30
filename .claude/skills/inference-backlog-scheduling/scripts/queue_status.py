@@ -123,7 +123,7 @@ def measure_util():
 
 
 def _grant_covers(regions: str, q: str) -> bool:
-    """True when a grant's regions string ('0-95', '24-47', 'mi210_0,88-91') covers the whole quarter q."""
+    """True when a grant's regions string ('0-95', '24-47', 'mi210_0,40-47') covers the whole quarter q."""
     lo = int(q[1]) * 24
     want = set(range(lo, lo + 24))
     have: set[int] = set()

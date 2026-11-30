@@ -81,21 +81,21 @@ def test_scenario_immune_to_real_host_disk_pressure(work, monkeypatch):
     assert not viol, "\n".join(viol[:10])
 
 
-# ------------------------------------------------------------------ negative control: the rule gpu-q3 NARROW replaces
-OLD_GPU_Q3_LINE = 'GPU_Q3_TOKENS = frozenset({GPU, "q3"} | {f"t{k}" for k in range(184, 192)})   # OLD: whole q3\n'
+# ------------------------------------------------------------------ negative control: the rule gpu-q1 NARROW replaces
+OLD_GPU_Q1_LINE = 'GPU_Q1_TOKENS = frozenset({GPU, "q1"} | {f"t{k}" for k in range(136, 144)})   # OLD: whole q1\n'
 
 
 def test_negative_control_old_gpu_q3_rule_refuses_timing_beside_q3_build(work):
-    """operator 2026-11-05 (NARROW): a copy of the candidate with the pre-NARROW gpu-q3 option (gpu-quiet + ALL of q3 +
-    184-191) must fail the concurrency scenario - proving the scenario detects the q38p4b-int8 refusal, not a tautology."""
+    """NARROW (migrated to PCIe-local q1): a copy of the candidate with the pre-NARROW gpu-q1 option (gpu-quiet + ALL of
+    q1 + 136-143) must fail the concurrency scenario - proving the scenario detects the refusal, not a tautology."""
     import re
     import shutil
-    old = os.path.join(work, "old-gpu-q3-cand")
+    old = os.path.join(work, "old-gpu-q1-cand")
     shutil.copytree(CAND, old, ignore=shutil.ignore_patterns("__pycache__", "*.bak*"))
     src = os.path.join(old, "rowflow.py")
     text = open(src).read()
-    text, n = re.subn(r"^GPU_Q3_TOKENS = .*\n", OLD_GPU_Q3_LINE, text, count=1, flags=re.M)
-    assert n == 1, "GPU_Q3_TOKENS definition not found in the candidate"
+    text, n = re.subn(r"^GPU_Q1_TOKENS = .*\n", OLD_GPU_Q1_LINE, text, count=1, flags=re.M)
+    assert n == 1, "GPU_Q1_TOKENS definition not found in the candidate"
     open(src, "w").write(text)
     name = "gpu-timing-narrow-q3-concurrent-with-8core-build"
     tpath, check = SC.SCENARIOS[name](os.path.join(work, name + ".neg.trace.jsonl"))
@@ -103,7 +103,7 @@ def test_negative_control_old_gpu_q3_rule_refuses_timing_beside_q3_build(work):
     assert dec is not None, err
     viol = list(check(dec))
     assert viol and any("never granted beside" in v or "not concurrent" in v for v in viol), \
-        f"the old whole-q3 rule should refuse the GPU timing row beside the 8-core q3 build; got {viol}"
+        f"the old whole-q1 rule should refuse the GPU timing row beside the 8-core q1 build; got {viol}"
 
 
 # ------------------------------------------------------------------ deploy-blocking: the 2026-11-05 day replay
@@ -192,21 +192,21 @@ def test_negative_control_pass4_old_rule_fails_scenario(flag, name, expect, work
 
 
 def test_negative_control_multiquarter_q3_rule_off_grants_q1_q3(work):
-    """operator 2026-11-06: with the q0-q2-only rule removed (the 15804eaf5 behaviour) the same trace grants q1+q3."""
+    """With the clean-quarter-only rule removed, the same trace grants q1+q3 (touching the MI210 host quarter q1)."""
     import re
     import shutil
-    old = os.path.join(work, "old-mq-q3-cand")
+    old = os.path.join(work, "old-mq-q1-cand")
     shutil.copytree(CAND, old, ignore=shutil.ignore_patterns("__pycache__", "*.bak*"))
     src = os.path.join(old, "rowflow.py")
     text, n = re.subn(r'if shape\.startswith\("multi-quarter\("\) and not gpu_tok:', "if False:", open(src).read(), count=1)
-    assert n == 1, "the multi-quarter q0-q2 rule was not found in the candidate"
+    assert n == 1, "the multi-quarter clean-quarter-only rule was not found in the candidate"
     open(src, "w").write(text)
     name = "multiquarter-never-q3"
     tpath, check = SC.SCENARIOS[name](os.path.join(work, name + ".neg.trace.jsonl"))
     dec, err = RA.worker(old, tpath, os.path.join(work, "out", name + "-old"))
     assert dec is not None, err
     viol = list(check(dec))
-    assert viol and any("q3" in v for v in viol), f"without the rule the row should be granted q1+q3; got {viol}"
+    assert viol and any("q1" in v for v in viol), f"without the rule the row should be granted q1+q3; got {viol}"
 
 
 def test_negative_control_strict_reserve_fails_backfill_incident(work):

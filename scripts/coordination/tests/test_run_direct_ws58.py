@@ -36,8 +36,12 @@ class Pure(unittest.TestCase):
         self.assertEqual(rd.parse_regions("0-95", "cpu"), ("0-95", 96, False))
         self.assertEqual(rd.parse_regions("q1", "cpu"), ("24-47,120-135", 24, False))
         self.assertEqual(rd.parse_regions("q0,q2", "cpu")[0], "0-23,96-111,48-71,144-159")
-        self.assertEqual(rd.parse_regions("mi210_0,88-91", "gpu"), ("88-91", 4, True))
-        self.assertEqual(rd.parse_regions("mi210_0", "gpu"), ("184-191", 8, True))
+        self.assertEqual(rd.parse_regions("mi210_0,40-43", "gpu"), ("40-43", 4, True))
+        self.assertEqual(rd.parse_regions("mi210_0", "gpu"), ("136-143", 8, True))
+        self.assertEqual(rd.parse_regions("half-gpu", "cpu+gpu"), ("0-47", 48, True))
+        self.assertEqual(rd.parse_regions("half-cpu", "cpu"), ("48-95", 48, False))
+        self.assertEqual(rd.parse_regions("gpu-q1", "gpu"), ("40-47,136-143", 16, True))
+        self.assertEqual(rd.parse_regions("gpu-q3", "gpu"), ("40-47,136-143", 16, True))   # backward-compat alias -> q1
         self.assertEqual(rd.parse_regions("mi210_0,0-95", "cpu+gpu"), ("0-95", 96, True))
         self.assertIsNone(rd.parse_regions("mi210_0,0-23", "cpu"))     # a cpu row never names the gpu
         self.assertIsNone(rd.parse_regions("0-23", "gpu"))             # a gpu row must name it

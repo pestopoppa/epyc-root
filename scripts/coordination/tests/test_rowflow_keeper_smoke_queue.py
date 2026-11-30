@@ -74,17 +74,17 @@ class QueueAndPlaceTests(unittest.TestCase):
     def test_pick_prefers_a_partly_used_quarter_and_never_the_mi210_host_threads(self):
         self.assertEqual(rf.pick_smoke_cpus(free_minus("c0")), "116-119")   # a pocket first (audit 2026-11-10 #5)
         self.assertEqual(rf.pick_smoke_cpus(free_minus("c0") - rf.POCKET_TOKENS), "1-4")
-        only_q3_tail = {f"c{n}" for n in range(88, 96)} | {f"t{n}" for n in range(184, 192)}
-        self.assertIsNone(rf.pick_smoke_cpus(only_q3_tail))
+        only_q1_tail = {f"c{n}" for n in range(40, 48)} | {f"t{n}" for n in range(136, 144)}
+        self.assertIsNone(rf.pick_smoke_cpus(only_q1_tail))
 
     def test_quiet_grant_leaves_the_q3_coexist_cores_alone(self):
         self._queue()
-        free = {f"c{n}" for n in range(84, 88)} | {f"t{n}" for n in range(180, 184)}
+        free = {f"c{n}" for n in range(36, 40)} | {f"t{n}" for n in range(132, 136)}
         logs = []
         with mock.patch.object(rf.subprocess, "Popen", side_effect=AssertionError("coexist cores are not free for smokes")):
-            self.assertEqual(rf.place_smokes(self.flags, set(free), logs.append, reserved=rf.COEXIST_Q3), [])
+            self.assertEqual(rf.place_smokes(self.flags, set(free), logs.append, reserved=rf.COEXIST_Q1), [])
         self.assertTrue(any(l.startswith("SMOKE-WAIT") for l in logs), logs)
-        self.assertEqual([p for p in rf.place_smokes(self.flags, set(free), print, dry=True)], [("c1", "84-87")])
+        self.assertEqual([p for p in rf.place_smokes(self.flags, set(free), print, dry=True)], [("c1", "36-39")])
 
     def test_runner_wait_keeps_it_queued_pass_dequeues(self):
         self._queue()

@@ -281,11 +281,11 @@ class RowflowTests(unittest.TestCase):
         opts, bench = rf.row_shape({"regions": "any-cpu-quarter", "launcher": {"path": os.path.join(d, "launch.sh")}})
         self.assertEqual(sorted(sorted(o) for o in opts), [["q0"], ["q1"], ["q2"], ["q3"]])
         self.assertFalse(bench)
-        # the planner keeps off a busy quarter (q0 held by another job) and picks the next free one
+        # the planner keeps off a busy quarter (q0 held by another job) and picks the next clean free one (q2 before GPU-host q1)
         c = {"id": "x", "kind": "dryrun", "lane": "cpu", "rank": 100, "lane_count": 0, "gib": 8, "bench": False, "options": opts}
         assigned, idle, pending = rf.plan({"q1", "q2", "q3", "gpu-quiet"}, [c], 1000)
-        self.assertEqual([(x["id"], sorted(o)) for x, o in assigned], [("x", ["q1"])])
-        self.assertEqual(set(idle), {"q2", "q3", "gpu-quiet"})
+        self.assertEqual([(x["id"], sorted(o)) for x, o in assigned], [("x", ["q2"])])
+        self.assertEqual(set(idle), {"q1", "q3", "gpu-quiet"})
         # a GPU row needs gpu-quiet; nothing is placed on a CPU-only snapshot
         g = {"id": "g", "kind": "grant", "lane": "gpu", "rank": 1, "lane_count": 0, "gib": 8, "bench": False,
              "options": [frozenset({"gpu-quiet", "q3"})]}

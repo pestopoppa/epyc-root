@@ -30,17 +30,17 @@ class MultiQuarter(Fx):
         k = rf.contract_of(row, flags=self.flags)
         self.assertEqual(k["shape"], "multi-quarter(2)")
         self.assertTrue(all(len([q for q in o if q in rf.QUARTERS]) == 2 for o in k["options"]))
-        # preference: q0-q2 combinations before any holding q3
-        firsts = [("q3" in o) for o in k["options"]]
+        # preference: q0,q2,q3 combinations before any holding q1
+        firsts = [("q1" in o) for o in k["options"]]
         self.assertEqual(firsts, sorted(firsts))
         free = ALL_TOKENS
         out, _, _ = rf.plan(free, [cand(row, self.flags)], 1000)
         self.assertEqual(len(out), 1)
         self.assertEqual(len({q for q in out[0][1] if q in rf.QUARTERS}), 2)
-        self.assertNotIn("q3", out[0][1])
+        self.assertNotIn("q1", out[0][1])
         self.assertEqual(len(rf.grant_regions(row, out[0][1]).split(",")), 2)
-        # replay: only q1 and q3 free -> never one quarter. The row waits unless q3 is placeable under its own rules.
-        for free in (ALL_TOKENS - {"q0", "q2"}, ALL_TOKENS - {"q0", "q1", "q3"}):
+        # replay: only q1 and q3 free -> never one quarter. The row waits unless q1 is placeable under its own rules.
+        for free in (ALL_TOKENS - {"q0", "q2"}, ALL_TOKENS - {"q0", "q1", "q2"}):
             out, _, _ = rf.plan(free, [cand(row, self.flags)], 1000)
             for _, o in out:
                 self.assertEqual(len({q for q in o if q in rf.QUARTERS}), 2)
@@ -73,27 +73,27 @@ class GpuWidth(Fx):
         return rf.publish(self.spec(rid, lp, lane="gpu", regions=regions, **kw), self.flags)
 
     def test_justified_gpu_row_plus_q0_granted_unjustified_refused(self):
-        row = self.gpu_row("gj", "mi210_0,0-23,184-191", width_justification=WJ)
+        row = self.gpu_row("gj", "mi210_0,0-23,136-143", width_justification=WJ)
         k = rf.contract_of(row, flags=self.flags)
         self.assertEqual(len(k["options"]), 1)
         opt = k["options"][0]
         self.assertIn("q0", opt)
-        self.assertNotIn("q3", opt)
-        self.assertFalse({"c72", "c80", "c87"} & rf.expand(opt))      # q3 72-87 never added
+        self.assertNotIn("q1", opt)
+        self.assertFalse({"c24", "c32", "c39"} & rf.expand(opt))      # q1 24-39 never added
         out, _, _ = rf.plan(ALL_TOKENS, [cand(row, self.flags) | {"lane": "gpu"}], 1000)
         self.assertEqual(len(out), 1)
-        self.assertEqual(rf.grant_regions(row, out[0][1]), "mi210_0,0-23,184-191")
+        self.assertEqual(rf.grant_regions(row, out[0][1]), "mi210_0,0-23,136-143")
         with self.assertRaises(rf.Refused):   # no justification: the q0 declaration is refused
-            self.gpu_row("gu", "mi210_0,0-23,184-191")
+            self.gpu_row("gu", "mi210_0,0-23,136-143")
 
     def test_justified_gpu_row_never_gets_q3_or_whole_host(self):
-        row = self.gpu_row("gq", "mi210_0,0-23,72-87,184-191", width_justification=WJ)
+        row = self.gpu_row("gq", "mi210_0,0-23,24-39,136-143", width_justification=WJ)
         opt = rf.contract_of(row, flags=self.flags)["options"][0]
-        self.assertNotIn("q3", opt)
-        self.assertEqual(rf.grant_regions(row, opt), "mi210_0,0-23,184-191")
-        row = self.gpu_row("gh", "mi210_0,0-95,184-191", width_justification=WJ)
+        self.assertNotIn("q1", opt)
+        self.assertEqual(rf.grant_regions(row, opt), "mi210_0,0-23,136-143")
+        row = self.gpu_row("gh", "mi210_0,0-95,136-143", width_justification=WJ)
         k = rf.contract_of(row, flags=self.flags)
-        self.assertNotIn("q3", k["options"][0])
+        self.assertNotIn("q1", k["options"][0])
         self.assertNotIn(k["shape"], ("host", "quiet-host"))
 
 

@@ -762,12 +762,12 @@ def check_lane(row, ctx):
         out.append(("FAIL", "INTERLEAVE-CONCURRENT", f"concurrent streams on nodes {sorted(nodes_used)} under numactl "
                                                      "--interleave=all draw every node's DRAM: the streams contend "
                                                      "(c21-cpu-r2); bind each stream to its node (--membind=q --cpunodebind=q)"))
-    gpu_host = set(range(88, 96)) | set(range(184, 192))
+    gpu_host = set(range(40, 48)) | set(range(136, 144))
     shape = str(row.spec.get("shape") or row.spec.get("declared_shape") or "")
     if row.spec.get("lane") == "cpu" and (shape == "host" or granted & gpu_host):
-        out.append(("WARN", "HOST-SHAPE-OVERLAPS-GPU", "HOST-SHAPE-OVERLAPS-GPU: book q0,q1,q2 quiet-host instead (q3 holds "
-                                                       "the GPU host cores 88-95/184-191; a host booking waits on the GPU row "
-                                                       "and idles q0-q2)"))
+        out.append(("WARN", "HOST-SHAPE-OVERLAPS-GPU", "HOST-SHAPE-OVERLAPS-GPU: book q0,q2,q3 quiet-host or half-cpu (q2+q3) instead (q1 holds "
+                                                       "the GPU host cores 40-47/136-143; a host booking waits on the GPU row "
+                                                       "and idles q0/q2/q3)"))
     tvals = {int(v) for v in argv_value(argvs, "-t", "--threads") if v.isdigit()}
     dt = row.spec.get("declared_threads")
     if isinstance(dt, int) and tvals and max(tvals) != dt:
@@ -1515,7 +1515,7 @@ def check_inputs(row, ctx):
 # an offline replay cannot witness. A witness failure is the same failure only while a prior (knob, arm) is still missing.
 # A new job sha alone is never evidence (no fresh_attempt bypass); spec.fix_ref {store, reason} naming a kernel store the
 # failed run did not use is the one escape (the fix is in the binary, so the old log cannot show it).
-REPLAY_PIN = ("/usr/bin/nice", "-n", "19", "/usr/bin/taskset", "-c", "84-87")
+REPLAY_PIN = ("/usr/bin/nice", "-n", "19", "/usr/bin/taskset", "-c", "36-39")
 REPLAY_TIMEOUT_S = 60
 # ak_gate verdict token -> fine class (read FIRST); the free-text regexes below are the fallback for hand-rolled rows
 TOKEN_CLASS = (("NONDET", "nondet"), ("WITNESS", "witness"), ("CORRECTNESS", "correctness"), ("_AA", "aa"),

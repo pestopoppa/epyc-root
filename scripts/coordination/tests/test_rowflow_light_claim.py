@@ -35,7 +35,7 @@ class LightClaim(unittest.TestCase):
         busy |= {q for q in rf.QUARTERS if rf.expand({q}) & busy}
         return None, all_ - busy, None
 
-    def light(self, cpus="84-87", minutes=15, owner="autokernel", **kw):
+    def light(self, cpus="36-39", minutes=15, owner="autokernel", **kw):
         return rf.claim_build(self.flags, owner, cpus, minutes, log=lambda m: None, light=True,
                               allrows={"quiet-a": self.quiet}, **kw)
 
@@ -44,15 +44,15 @@ class LightClaim(unittest.TestCase):
         return open(p).read() if os.path.exists(p) else ""
 
     def test_granted_beside_running_quiet_row(self):
-        gid, _ = self.light("84-87", 10)
+        gid, _ = self.light("36-39", 10)
         bj = json.load(open(os.path.join(self.flags, "grants", gid + ".build.json")))
         self.assertEqual(bj["bandwidth_class"], "light")
         self.assertIn(gid, [g["id"] for g in rf.open_grants(self.flags)])
-        self.assertIn(f"LIGHT-CLAIM {gid} cpus=84-87 beside quiet quiet-a", self.keeper_log())
+        self.assertIn(f"LIGHT-CLAIM {gid} cpus=36-39 beside quiet quiet-a", self.keeper_log())
         self.assertTrue(rf.is_light_build(self.flags, gid))
 
     def test_light_claim_is_not_loud_for_quiet_gate(self):
-        gid, _ = self.light("84-87", 10)
+        gid, _ = self.light("36-39", 10)
         # a quiet candidate on q3 must not be pushed off by the light claim, but is by a heavy (non-light) build grant
         cand = {"id": "q-next", "options": [{"q3"}], "rank": 1, "kind": "row", "shape": "quarter"}
         g = [x for x in rf.open_grants(self.flags) if x["id"] == gid]
@@ -63,27 +63,27 @@ class LightClaim(unittest.TestCase):
         self.assertEqual(kept, [])
 
     def test_second_light_claim_refused(self):
-        self.light("84-85", 5)
+        self.light("36-37", 5)
         with self.assertRaises(rf.Refused) as e:
-            self.light("86-87", 5)
+            self.light("38-39", 5)
         self.assertIn("LIGHT-REFUSED", str(e.exception))
         self.assertIn("one light claim at a time", str(e.exception))
         self.assertIn("LIGHT-REFUSED", self.keeper_log())
 
     def test_refused_over_four_cores(self):
         with self.assertRaises(rf.Refused) as e:
-            self.light("84-88", 5)
+            self.light("36-40", 5)
         self.assertIn("LIGHT-REFUSED", str(e.exception))
 
     def test_refused_outside_84_87(self):
-        for cpus in ("80-83", "72-87", "88", "84,168"):
+        for cpus in ("32-35", "24-39", "40", "84-87"):
             with self.assertRaises(rf.Refused, msg=cpus) as e:
                 self.light(cpus, 5)
-            self.assertIn("outside cores 84-87", str(e.exception))
+            self.assertIn("outside cores 36-39", str(e.exception))
 
     def test_refused_over_15_minutes(self):
         with self.assertRaises(rf.Refused) as e:
-            self.light("84", 16)
+            self.light("36", 16)
         self.assertIn("1..15 minutes", str(e.exception))
 
     def test_refused_after_recent_contended_marker(self):
@@ -93,17 +93,17 @@ class LightClaim(unittest.TestCase):
         utc = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(now - 120))
         open(mk, "w").write(json.dumps({"unit": "u1", "stage": "measure", "probe_p50": 40.0, "max": 15.0, "utc": utc}) + "\n")
         with self.assertRaises(rf.Refused) as e:
-            self.light("84-87", 5)
+            self.light("36-39", 5)
         self.assertIn("LIGHT-REFUSED running quiet row quiet-a logged a contended launch", str(e.exception))
         # the same marker 11 minutes old no longer blocks
         old = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(now - 660))
         open(mk, "w").write(json.dumps({"utc": old}) + "\n")
-        gid, _ = self.light("84-87", 5)
+        gid, _ = self.light("36-39", 5)
         self.assertTrue(gid.startswith("build-autokernel-"))
 
     def test_non_light_claim_still_refused_beside_quiet_row(self):
         with self.assertRaises(rf.Refused) as e:
-            rf.claim_build(self.flags, "autokernel", "72-87", 10, log=lambda m: None, allrows={"quiet-a": self.quiet})
+            rf.claim_build(self.flags, "autokernel", "24-39", 10, log=lambda m: None, allrows={"quiet-a": self.quiet})
         self.assertIn("quiet-host row quiet-a is running", str(e.exception))
         self.assertNotIn("LIGHT", str(e.exception))
 
@@ -112,7 +112,7 @@ class LightClaim(unittest.TestCase):
         rf.atomic_json(os.path.join(rf.state_dir(self.flags), rf.QUIET_RESERVE_STATE),
                        {"active": True, "released": False, "ts": time.time(), "rows": ["quiet-b"]})
         self.assertEqual(rf.quiet_reserve_blocks_build(self.flags), ["quiet-b"])
-        gid, _ = self.light("84-87", 5)   # a non-light build would be QUIET-RESERVE refused here
+        gid, _ = self.light("36-39", 5)   # a non-light build would be QUIET-RESERVE refused here
         self.assertTrue(rf.is_light_build(self.flags, gid))
 
     def test_cli_light_flag_in_help(self):
