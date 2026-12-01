@@ -577,3 +577,27 @@ class UnifiedSuffixCountTests(unittest.TestCase):
     def test_unified_tick_counts_done(self):
         done, total, source, tasks = hp.count_tasks("- [x] **A-1** measure ✅ 2026-11-19 [belief: clm_u1] KEEP +3.1% decode\n- [ ] **A-2** next\n")
         self.assertEqual((done, total, source), (1, 2, "checkboxes"))
+
+    def test_archived_companion_closed_boxes_reunited_without_double_count(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            for st in hp.STATES:
+                (root / st).mkdir()
+            (root / "archived" / "2026-11-pre-reset").mkdir()
+            (root / "active" / "kern.md").write_text(
+                "# Kernel\n**Priority**: HIGH\n## Open\n- [ ] **K-4** open task\n- [x] **K-3** post-reset done\n"
+            )
+            (root / "archived" / "2026-11-pre-reset" / "kern.md").write_text(
+                "# Kernel\n## Archived\n- [x] **K-1** pre-reset done 1\n- [x] **K-2** pre-reset done 2\n- [x] **K-3** post-reset done\n"
+            )
+            (root / "archived" / "kern-history-2026-11-20.md").write_text(
+                "# Kernel History\n## Old\n- [x] **K-0** very old done\n- [x] **K-1** pre-reset done 1\n"
+            )
+            board = hp.build_board(root)
+            card = next(c for c in board["columns"]["active"] if c["id"] == "active/kern")
+            self.assertEqual(card["done_in_file"], 1)
+            self.assertEqual(card["archived_done"], 3)  # K-0, K-1, K-2 (K-3 & K-1 deduplicated)
+            self.assertEqual((card["done"], card["total"]), (4, 5))
+            bk = board["backlog"]
+            self.assertEqual((bk["open_tasks"], bk["open_tasks_done"], bk["open_tasks_total"]), (1, 4, 5))
+            self.assertEqual((bk["all_tasks_done"], bk["all_tasks_total"]), (4, 5))

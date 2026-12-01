@@ -505,6 +505,66 @@ def scan_handoff(path: Path) -> dict:
     return out
 
 
+def companion_history_files(name: str, handoff_root: Path | None = None) -> list[Path]:
+    """Archived/completed companion files holding slimmed-out `[x]` history for `name`.
+
+    Slimming resets (e.g. `handoffs/archived/2026-11-pre-reset/<name>`) and history
+    splits (`<stem>-history*.md`) move completed checkboxes out of `handoffs/active/<name>`
+    to keep active files small for LLM context windows. Reuniting those companion files
+    prevents active handoffs from looking perpetually ~0% complete in progress views.
+    """
+    root = handoff_root if handoff_root is not None else ACTIVE.parent
+    stem = Path(name).stem
+    found: list[Path] = []
+    seen_paths: set[Path] = set()
+    arch = root / "archived"
+    comp = root / "completed"
+    candidates: list[Path] = []
+    if arch.is_dir():
+        candidates.extend(sorted(arch.glob(f"*/{name}")))
+        candidates.extend(sorted(arch.glob(f"{stem}-history*.md")))
+    if comp.is_dir():
+        candidates.extend(sorted(comp.glob(f"{stem}-history*.md")))
+    for c in candidates:
+        if c.is_file() and c not in seen_paths:
+            seen_paths.add(c)
+            found.append(c)
+    return found
+
+
+def _closed_box_key(body: str) -> str:
+    return " ".join(body.split())[:120].casefold()
+
+
+def count_archived_closed(active_path: Path, companions: list[Path]) -> int:
+    """Unique non-rollup `[x]` boxes across `companions` not already in `active_path`."""
+    if not companions:
+        return 0
+    active_closed: set[str] = set()
+    try:
+        active_lines = active_path.read_text(encoding="utf-8", errors="replace").split("\n")
+        for lineno, state, body, _ in brc._boxes(active_path):
+            if state == "x" and not (_ROLLUP.search(body) or _box_std_state(active_lines, lineno) == "rollup"):
+                active_closed.add(_closed_box_key(body))
+    except OSError:
+        pass
+    archived_closed: set[str] = set()
+    for cp in companions:
+        try:
+            cp_lines = cp.read_text(encoding="utf-8", errors="replace").split("\n")
+            for lineno, state, body, _ in brc._boxes(cp):
+                if state != "x":
+                    continue
+                if _ROLLUP.search(body) or _box_std_state(cp_lines, lineno) == "rollup":
+                    continue
+                key = _closed_box_key(body)
+                if key not in active_closed:
+                    archived_closed.add(key)
+        except OSError:
+            continue
+    return len(archived_closed)
+
+
 def task_box_states(refs: set[str]) -> dict[str, dict]:
     """`{task_id: {"open": n, "closed": n, "where": [...]}}` for the referenced task ids.
 
@@ -580,6 +640,13 @@ def collect() -> dict:
         st = scan_handoff(p)
         row = owner.get(name)
         st["prune"] = prune_signal(p, st)
+        if st["total"] > 0:
+            arch_c = count_archived_closed(p, companion_history_files(name, p.parent.parent))
+            if arch_c > 0:
+                st["closed_in_file"] = st["closed"]
+                st["archived_closed"] = arch_c
+                st["closed"] += arch_c
+                st["total"] += arch_c
         st["last_advanced"] = last_advanced(p)
         st["state"] = "blocked" if p.parent == BLOCKED else "active"
         st["owner_index"] = row["index"] if row else None
@@ -1175,6 +1242,9 @@ def build_graph(state: dict) -> dict:
             "last_advanced": la,
             "age_days": age,
         })
+        if st.get("archived_closed"):
+            nodes[-1]["closed_in_file"] = st.get("closed_in_file", 0)
+            nodes[-1]["archived_closed"] = st["archived_closed"]
         if st.get("tracks"):
             # Per-track view of a track-gated (folded) handoff; legacy nodes carry no key.
             nodes[-1]["tracks"] = [{

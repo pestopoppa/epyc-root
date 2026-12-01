@@ -565,7 +565,11 @@ function progressRow(c){
     const bar = el("div","bar"+(c.progress_source==="phases"?" est":""));
     const span = el("span"); span.style.width = pct+"%"; bar.appendChild(span);
     wrap.appendChild(bar);
-    wrap.appendChild(el("span","lbl",`${c.done}/${c.total}`));
+    const lbl = el("span","lbl",`${c.done}/${c.total}`);
+    if(c.archived_done){
+      wrap.title = `${c.done_in_file||0} done in active file + ${c.archived_done} archived (${c.total-c.done} open)`;
+    }
+    wrap.appendChild(lbl);
   } else if(c.progress_source==="markers" && c.done>0){
     wrap.appendChild(el("span","chip mark",`✅ ${c.done}`));
   } else {
@@ -903,7 +907,10 @@ function renderBacklog(bk, act){
     }else{
       pctEl.appendChild(el("span","pct-main", Number(pctOpen).toFixed(1)+"% done · open scope"));
       if(bk.open_tasks_done!=null && bk.open_tasks_total!=null){
-        pctEl.appendChild(el("span","pct-sub", `(${bk.open_tasks_done.toLocaleString()} / ${bk.open_tasks_total.toLocaleString()})`));
+        const archTxt = bk.open_tasks_done_archived
+          ? ` · ${(bk.open_tasks_done_in_file||0).toLocaleString()} in active files + ${bk.open_tasks_done_archived.toLocaleString()} archived`
+          : "";
+        pctEl.appendChild(el("span","pct-sub", `(${bk.open_tasks_done.toLocaleString()} / ${bk.open_tasks_total.toLocaleString()}${archTxt})`));
       }
     }
   }
@@ -1491,19 +1498,23 @@ async function loadGraph(){
     if(n.state==="blocked") halo.setAttribute("stroke-dasharray","4 2.5");
     const c=svgEl("g",{class:"node","data-readiness":n.readiness||""});
     const disc=svgEl("circle",{cx:it.x,cy:it.y,r:it.r,fill:it.fill});
-    // progress pie (inverted): solid disc = remaining work; the DONE fraction is a faint (.25)
-    // wedge from 12 o'clock clockwise. Fresh = full disc, nearly done = thin sliver.
+    // progress pie (inverted): solid wedge = remaining work; the DONE fraction is a faint (.28)
+    // slice with a dashed boundary from 12 o'clock clockwise. Fresh = full disc, nearly done = thin sliver.
     const pTot=(n.open||0)+(n.closed||0), pFrac=pTot?(n.closed||0)/pTot:0;
     if(n.readiness==="no_open") disc.setAttribute("fill-opacity",0.3);
+    c.appendChild(disc);
     if(pFrac>0.001){
-      disc.setAttribute("fill-opacity",0.25);   // done slice: same fill, low opacity; disc stays the full hit area
+      disc.setAttribute("fill-opacity",0.28);   // done slice: same fill, low opacity + dashed rim; disc stays first child + hit area
+      disc.setAttribute("stroke",it.fill);
+      disc.setAttribute("stroke-opacity",0.65);
+      disc.setAttribute("stroke-width",0.9);
+      disc.setAttribute("stroke-dasharray","2 1.8");
       if(pFrac<0.999){ const a=2*Math.PI*pFrac, sx=it.x+it.r*Math.sin(a), sy=it.y-it.r*Math.cos(a);
         const rem=svgEl("path",{d:`M${it.x},${it.y} L${sx},${sy} A${it.r},${it.r} 0 ${pFrac<0.5?1:0} 1 ${it.x},${it.y-it.r} Z`,
           fill:it.fill,class:"pie-remaining"});
         if(n.readiness==="no_open") rem.setAttribute("fill-opacity",0.3);
         c.appendChild(rem); }
     }
-    c.appendChild(disc);
     c.appendChild(halo);   // ring INSIDE the node group so .dimmed fades every part
     if(n.readiness==="blocked")
       c.appendChild(svgEl("circle",{cx:it.x,cy:it.y,r:it.r,fill:"url(#gate-hatch)",
@@ -1560,7 +1571,7 @@ async function loadGraph(){
       tip.classList.remove("hint");
       tip.innerHTML =
         `<span class="tid">${n.id} &middot; ${n.domain}</span><br><b>${n.track}</b>`
-        + `<div class="tmeta">${n.closed}/${(n.open||0)+(n.closed||0)} done`
+        + `<div class="tmeta">${n.closed}/${pTot} done (${Math.round(100*pFrac)}%${n.archived_closed?` &middot; ${n.closed_in_file||0} active + ${n.archived_closed} archived`:""})`
         + (n.readiness?` · ${n.readiness}${(n.blocked_by&&n.blocked_by.length)?" on "+n.blocked_by.join(", "):""}`:"")
         + (pi?` &middot; blocker: <b>${pi.class}</b> &middot; ${pi.activity}${pi.engine?" ("+pi.engine+")":""}`+(pi.ready_rows||pi.running_rows?` &middot; <b>${pi.ready_rows||0} ready rows, ${pi.running_rows||0} running</b>`:""):"")
         + (typeof n.priority==="number"?prioTip(n,g.nodes.length):"")

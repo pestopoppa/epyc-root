@@ -3,48 +3,50 @@
     "inference-research-index.md": {
       "blocked": 7,
       "handoffs": 12,
-      "oldest_advance": "2026-11-18",
-      "open": 495
+      "oldest_advance": "2026-11-29",
+      "open": 392
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
       "handoffs": 1,
-      "oldest_advance": "2026-11-17",
+      "oldest_advance": "2026-11-30",
       "open": 2
     },
     "research-evaluation-index.md": {
-      "blocked": 2,
+      "blocked": 1,
       "handoffs": 3,
-      "oldest_advance": "2026-11-20",
-      "open": 123
+      "oldest_advance": "2026-12-01",
+      "open": 97
     },
     "reviewer-control-plane-index.md": {
       "blocked": 0,
       "handoffs": 1,
-      "oldest_advance": "2026-11-24",
-      "open": 27
+      "oldest_advance": "2026-12-01",
+      "open": 20
     },
     "routing-and-optimization-index.md": {
-      "blocked": 11,
+      "blocked": 10,
       "handoffs": 9,
-      "oldest_advance": "2026-11-05",
-      "open": 494
+      "oldest_advance": "2026-11-29",
+      "open": 432
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
       "handoffs": 2,
-      "oldest_advance": "2026-10-03",
-      "open": 105
+      "oldest_advance": "2026-12-01",
+      "open": 102
     }
   },
   "duplicates": {},
   "handoffs": {
     "autokernel-akx-program.md": {
+      "archived_closed": 153,
       "blocked": 1,
-      "closed": 5,
+      "closed": 170,
+      "closed_in_file": 17,
       "guarded": 0,
-      "last_advanced": "2026-11-29",
-      "open": 48,
+      "last_advanced": "2026-12-01",
+      "open": 38,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -53,14 +55,16 @@
       },
       "row_id": "INF-82",
       "state": "active",
-      "total": 54
+      "total": 209
     },
     "autokernel-loop.md": {
+      "archived_closed": 1269,
       "blocked": 0,
-      "closed": 3,
+      "closed": 1288,
+      "closed_in_file": 19,
       "guarded": 0,
-      "last_advanced": "2026-11-29",
-      "open": 60,
+      "last_advanced": "2026-12-01",
+      "open": 46,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -69,13 +73,15 @@
       },
       "row_id": "INF-06",
       "state": "active",
-      "total": 63
+      "total": 1334
     },
     "autopilot-program.md": {
+      "archived_closed": 314,
       "blocked": 1,
-      "closed": 2,
+      "closed": 316,
+      "closed_in_file": 2,
       "guarded": 0,
-      "last_advanced": "2026-11-28",
+      "last_advanced": "2026-11-29",
       "open": 83,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
@@ -85,15 +91,17 @@
       },
       "row_id": "RTG-02",
       "state": "active",
-      "total": 86
+      "total": 400
     },
     "benchmark-suites.md": {
+      "archived_closed": 75,
       "blocked": 0,
-      "closed": 0,
+      "closed": 78,
+      "closed_in_file": 3,
       "guarded": 0,
-      "last_advanced": "2026-11-20",
+      "last_advanced": "2026-12-01",
       "needs_owner": 30,
-      "open": 33,
+      "open": 30,
       "owner_index": "research-evaluation-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -102,15 +110,17 @@
       },
       "row_id": "EVL-08",
       "state": "active",
-      "total": 33
+      "total": 108
     },
     "churn-pipeline.md": {
+      "archived_closed": 102,
       "blocked": 0,
-      "closed": 1,
+      "closed": 119,
+      "closed_in_file": 17,
       "guarded": 0,
-      "last_advanced": "2026-11-26",
+      "last_advanced": "2026-12-01",
       "needs_owner": 1,
-      "open": 45,
+      "open": 29,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -119,15 +129,17 @@
       },
       "row_id": "RTG-100",
       "state": "active",
-      "total": 46
+      "total": 148
     },
     "context-and-token-economy.md": {
+      "archived_closed": 213,
       "blocked": 0,
-      "closed": 1,
+      "closed": 219,
+      "closed_in_file": 6,
       "guarded": 0,
-      "last_advanced": "2026-11-29",
+      "last_advanced": "2026-12-01",
       "needs_owner": 1,
-      "open": 47,
+      "open": 42,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -136,16 +148,18 @@
       },
       "row_id": "RTG-08",
       "state": "active",
-      "total": 48
+      "total": 261
     },
     "coordination-and-churn-pipeline.md": {
+      "archived_closed": 380,
       "blocked": 0,
-      "closed": 1,
+      "closed": 384,
+      "closed_in_file": 4,
       "frozen": 1,
       "guarded": 0,
-      "last_advanced": "2026-11-25",
-      "needs_owner": 9,
-      "open": 16,
+      "last_advanced": "2026-12-01",
+      "needs_owner": 7,
+      "open": 14,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -154,14 +168,16 @@
       },
       "row_id": "RTG-34",
       "state": "active",
-      "total": 18
+      "total": 399
     },
     "cpu-decode-roofline-program.md": {
+      "archived_closed": 161,
       "blocked": 0,
-      "closed": 1,
+      "closed": 183,
+      "closed_in_file": 22,
       "guarded": 0,
-      "last_advanced": "2026-11-27",
-      "open": 38,
+      "last_advanced": "2026-12-01",
+      "open": 24,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -170,15 +186,17 @@
       },
       "row_id": "INF-70",
       "state": "active",
-      "total": 39
+      "total": 207
     },
     "deepseek-v41-flash-evaluation.md": {
+      "archived_closed": 112,
       "blocked": 0,
-      "closed": 1,
+      "closed": 129,
+      "closed_in_file": 17,
       "guarded": 0,
-      "last_advanced": "2026-11-26",
+      "last_advanced": "2026-12-01",
       "needs_owner": 2,
-      "open": 116,
+      "open": 103,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -187,14 +205,16 @@
       },
       "row_id": "INF-77",
       "state": "active",
-      "total": 117
+      "total": 232
     },
     "engineering-hygiene-backlog.md": {
+      "archived_closed": 317,
       "blocked": 0,
-      "closed": 1,
+      "closed": 325,
+      "closed_in_file": 8,
       "guarded": 0,
-      "last_advanced": "2026-11-24",
-      "open": 70,
+      "last_advanced": "2026-12-01",
+      "open": 65,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -203,14 +223,16 @@
       },
       "row_id": "RTG-22",
       "state": "active",
-      "total": 71
+      "total": 390
     },
     "eval-tower-program.md": {
+      "archived_closed": 240,
       "blocked": 0,
-      "closed": 1,
+      "closed": 256,
+      "closed_in_file": 16,
       "guarded": 1,
-      "last_advanced": "2026-11-25",
-      "open": 45,
+      "last_advanced": "2026-12-01",
+      "open": 34,
       "owner_index": "research-evaluation-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -219,15 +241,17 @@
       },
       "row_id": "EVL-14",
       "state": "active",
-      "total": 47
+      "total": 291
     },
     "harness-program.md": {
+      "archived_closed": 280,
       "blocked": 1,
-      "closed": 3,
+      "closed": 292,
+      "closed_in_file": 12,
       "frozen": 14,
       "guarded": 0,
-      "last_advanced": "2026-11-29",
-      "open": 99,
+      "last_advanced": "2026-12-01",
+      "open": 98,
       "owner_index": "user-facing-harness-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -236,14 +260,16 @@
       },
       "row_id": "UFH-01",
       "state": "active",
-      "total": 117
+      "total": 405
     },
     "kernel-champion-and-promotion.md": {
+      "archived_closed": 336,
       "blocked": 0,
-      "closed": 1,
+      "closed": 344,
+      "closed_in_file": 8,
       "guarded": 0,
-      "last_advanced": "2026-11-29",
-      "open": 28,
+      "last_advanced": "2026-12-01",
+      "open": 22,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -252,13 +278,15 @@
       },
       "row_id": "INF-65",
       "state": "active",
-      "total": 29
+      "total": 366
     },
     "knowledge-pipelines.md": {
+      "archived_closed": 149,
       "blocked": 0,
-      "closed": 0,
+      "closed": 150,
+      "closed_in_file": 1,
       "guarded": 0,
-      "last_advanced": "2026-11-17",
+      "last_advanced": "2026-11-30",
       "needs_owner": 2,
       "open": 2,
       "owner_index": "pipeline-integration-index.md",
@@ -269,14 +297,16 @@
       },
       "row_id": "PIP-04",
       "state": "active",
-      "total": 2
+      "total": 152
     },
     "kv-cache-program.md": {
+      "archived_closed": 450,
       "blocked": 7,
-      "closed": 6,
+      "closed": 468,
+      "closed_in_file": 18,
       "guarded": 0,
-      "last_advanced": "2026-11-26",
-      "open": 101,
+      "last_advanced": "2026-12-01",
+      "open": 92,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -285,13 +315,15 @@
       },
       "row_id": "RTG-58",
       "state": "active",
-      "total": 114
+      "total": 567
     },
     "long-context-program.md": {
+      "archived_closed": 138,
       "blocked": 0,
-      "closed": 1,
+      "closed": 139,
+      "closed_in_file": 1,
       "guarded": 0,
-      "last_advanced": "2026-11-22",
+      "last_advanced": "2026-11-29",
       "open": 36,
       "owner_index": "inference-research-index.md",
       "prune": {
@@ -301,15 +333,17 @@
       },
       "row_id": "INF-59",
       "state": "active",
-      "total": 37
+      "total": 175
     },
     "memory-program.md": {
+      "archived_closed": 139,
       "blocked": 1,
-      "closed": 1,
+      "closed": 152,
+      "closed_in_file": 13,
       "guarded": 0,
-      "last_advanced": "2026-11-20",
-      "needs_owner": 37,
-      "open": 38,
+      "last_advanced": "2026-12-01",
+      "needs_owner": 30,
+      "open": 30,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -318,16 +352,17 @@
       },
       "row_id": "EVL-10",
       "state": "active",
-      "total": 40
+      "total": 183
     },
     "model-evaluation-queue.md": {
-      "blocked": 2,
-      "closed": 1,
+      "archived_closed": 134,
+      "blocked": 1,
+      "closed": 150,
+      "closed_in_file": 16,
       "frozen": 1,
       "guarded": 0,
-      "last_advanced": "2026-11-26",
-      "needs_owner": 2,
-      "open": 45,
+      "last_advanced": "2026-12-01",
+      "open": 33,
       "owner_index": "research-evaluation-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -336,13 +371,15 @@
       },
       "row_id": "EVL-02",
       "state": "active",
-      "total": 49
+      "total": 185
     },
     "numa-placement-and-contention.md": {
+      "archived_closed": 248,
       "blocked": 0,
-      "closed": 1,
+      "closed": 250,
+      "closed_in_file": 2,
       "guarded": 0,
-      "last_advanced": "2026-11-22",
+      "last_advanced": "2026-11-30",
       "open": 7,
       "owner_index": "inference-research-index.md",
       "prune": {
@@ -352,14 +389,16 @@
       },
       "row_id": "INF-45",
       "state": "active",
-      "total": 8
+      "total": 257
     },
     "quantization-and-low-bit.md": {
+      "archived_closed": 72,
       "blocked": 1,
-      "closed": 2,
+      "closed": 99,
+      "closed_in_file": 27,
       "guarded": 0,
-      "last_advanced": "2026-11-26",
-      "open": 42,
+      "last_advanced": "2026-12-01",
+      "open": 23,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -368,15 +407,17 @@
       },
       "row_id": "INF-80",
       "state": "active",
-      "total": 45
+      "total": 123
     },
     "reviewer-control-plane.md": {
+      "archived_closed": 102,
       "blocked": 0,
-      "closed": 0,
+      "closed": 110,
+      "closed_in_file": 8,
       "guarded": 0,
-      "last_advanced": "2026-11-24",
-      "needs_owner": 27,
-      "open": 27,
+      "last_advanced": "2026-12-01",
+      "needs_owner": 20,
+      "open": 20,
       "owner_index": "reviewer-control-plane-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -385,14 +426,16 @@
       },
       "row_id": "REV-02",
       "state": "active",
-      "total": 27
+      "total": 130
     },
     "rocm-kernel-authoring.md": {
+      "archived_closed": 518,
       "blocked": 0,
-      "closed": 0,
+      "closed": 542,
+      "closed_in_file": 24,
       "guarded": 0,
-      "last_advanced": "2026-11-29",
-      "open": 19,
+      "last_advanced": "2026-12-01",
+      "open": 9,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -401,15 +444,17 @@
       },
       "row_id": "INF-48",
       "state": "active",
-      "total": 19
+      "total": 551
     },
     "routing-program.md": {
+      "archived_closed": 185,
       "blocked": 1,
-      "closed": 0,
+      "closed": 196,
+      "closed_in_file": 11,
       "frozen": 7,
       "guarded": 0,
-      "last_advanced": "2026-11-28",
-      "open": 64,
+      "last_advanced": "2026-12-01",
+      "open": 55,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -418,15 +463,17 @@
       },
       "row_id": "RTG-09",
       "state": "active",
-      "total": 72
+      "total": 259
     },
     "speculative-decoding.md": {
+      "archived_closed": 336,
       "blocked": 3,
-      "closed": 2,
+      "closed": 350,
+      "closed_in_file": 14,
       "frozen": 1,
       "guarded": 0,
-      "last_advanced": "2026-11-27",
-      "open": 31,
+      "last_advanced": "2026-12-01",
+      "open": 25,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -435,14 +482,16 @@
       },
       "row_id": "INF-50",
       "state": "active",
-      "total": 37
+      "total": 379
     },
     "speech-and-multimodal.md": {
+      "archived_closed": 121,
       "blocked": 2,
-      "closed": 1,
+      "closed": 133,
+      "closed_in_file": 12,
       "guarded": 0,
-      "last_advanced": "2026-11-19",
-      "open": 59,
+      "last_advanced": "2026-12-01",
+      "open": 48,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -451,14 +500,16 @@
       },
       "row_id": "INF-79",
       "state": "active",
-      "total": 62
+      "total": 183
     },
     "stack-lifecycle-program.md": {
-      "blocked": 1,
-      "closed": 0,
+      "archived_closed": 121,
+      "blocked": 0,
+      "closed": 133,
+      "closed_in_file": 12,
       "guarded": 0,
-      "last_advanced": "2026-11-05",
-      "open": 30,
+      "last_advanced": "2026-12-01",
+      "open": 22,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -467,14 +518,16 @@
       },
       "row_id": "RTG-36",
       "state": "active",
-      "total": 31
+      "total": 155
     },
     "thesis-experiment-orchestrator-vs-strongest-model.md": {
+      "archived_closed": 2,
       "blocked": 0,
-      "closed": 1,
+      "closed": 6,
+      "closed_in_file": 4,
       "guarded": 0,
-      "last_advanced": "2026-10-03",
-      "open": 6,
+      "last_advanced": "2026-12-01",
+      "open": 4,
       "owner_index": "user-facing-harness-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -483,13 +536,15 @@
       },
       "row_id": "UFH-13",
       "state": "active",
-      "total": 7
+      "total": 10
     },
     "v11-promotion-checklist.md": {
+      "archived_closed": 24,
       "blocked": 0,
-      "closed": 1,
+      "closed": 25,
+      "closed_in_file": 1,
       "guarded": 0,
-      "last_advanced": "2026-11-18",
+      "last_advanced": "2026-11-29",
       "open": 11,
       "owner_index": "inference-research-index.md",
       "prune": {
@@ -499,7 +554,7 @@
       },
       "row_id": "INF-83",
       "state": "active",
-      "total": 12
+      "total": 36
     }
   },
   "row_id_collisions": {},
@@ -510,7 +565,7 @@
       "id": "EVL-02",
       "index": "research-evaluation-index.md",
       "line": 13,
-      "next_action": "Rank the queue by lane fit; next: AMSB-C390-1 Coder390 vs 27B same-harness A/B, then the EffiBench-X adoption decision",
+      "next_action": "Run untruncated 4k/8k MI210 Inkling-2-Mini IQ3_S quality, INK2-INKBLOT-ART/SLOTS & AMSB-C390-1",
       "track": "model evaluation queue"
     },
     "EVL-08": {
@@ -519,7 +574,7 @@
       "id": "EVL-08",
       "index": "research-evaluation-index.md",
       "line": 14,
-      "next_action": "Coordinate CJ-13 live agreement/cost acceptance with its MI210 owner; retain CJ-16's separate cascade evaluation",
+      "next_action": "Coordinate CJ-13 live agreement/cost acceptance with MI210 owner; advance TU-MH-1 & TU-DTAP-2-CRM-PAIR",
       "track": "canonical judge suite revamp"
     },
     "EVL-10": {
@@ -528,7 +583,7 @@
       "id": "EVL-10",
       "index": "routing-and-optimization-index.md",
       "line": 21,
-      "next_action": "Write M-12f scoring-validity note (absorbs M-12i; model-free); next re-embed is EG2 swap with EPD-3 folded",
+      "next_action": "Run memt.gguf recall audit (MEM-DSWAP-BIAS-AUDIT-1 merged); write M-12f note & advance UTM-P1a.3/V2",
       "track": "episodic memory integrity"
     },
     "EVL-14": {
@@ -537,7 +592,7 @@
       "id": "EVL-14",
       "index": "research-evaluation-index.md",
       "line": 15,
-      "next_action": "Retain EV-PROTO and live calibration acceptance",
+      "next_action": "Run EV-JUDGE-FPR-1 & EV-4b/EV-25 on stack-up; close AEI-AP-RERUN-ARM",
       "track": "eval tower verification"
     },
     "INF-06": {
@@ -548,7 +603,7 @@
       "id": "INF-06",
       "index": "inference-research-index.md",
       "line": 15,
-      "next_action": "Review the C22 headroom receipts before the next scoped candidate gate.",
+      "next_action": "Apply AK-CHAIN-ABT-FUTILITY patch after D9-ack; run AK-BW-27B & AK-RF-A3B-Q8_1-FOLD",
       "track": "autokernel research loop"
     },
     "INF-45": {
@@ -557,7 +612,7 @@
       "id": "INF-45",
       "index": "inference-research-index.md",
       "line": 23,
-      "next_action": "Run POST1129-NUMA-TOPOLOGY (96T local vs interleave vs 2x48T vs 4x24T), replacing E5",
+      "next_action": "Run POST1129-NUMA-TOPOLOGY Q38FN/A3B 96T sweep; update placement rules in contention_matrix.yaml",
       "track": "numa placement and contention program"
     },
     "INF-48": {
@@ -566,7 +621,7 @@
       "id": "INF-48",
       "index": "inference-research-index.md",
       "line": 24,
-      "next_action": "Fold Tier-1 C24 wins (C15-GV-BW, C16-TOPK-STAGE, I8PC direct F16 prefill) and attack RF7/tailfuse2 roofline gaps",
+      "next_action": "Build GV-MINMAX-PERSEQ-SPLIT on C27-r3 dc7f6eb49; fix Ink2 DSpark BATCH_SLOTS=0 parity & tune kvu/Q8",
       "track": "rocm verify profile backend"
     },
     "INF-50": {
@@ -575,7 +630,7 @@
       "id": "INF-50",
       "index": "inference-research-index.md",
       "line": 25,
-      "next_action": "27B DFlash2 replay V0 vs served (gates sampled-tree v2 8bbc8a26e); SPEC-DISTS-TRUNC served A/B; apply CAFE-1 p-min 0.5",
+      "next_action": "Finish POST1129-CPU-SPECDEC-RECAL d32k/96T CI95 & update model_registry.yaml; advance SPEC-PIT.1 & CAFE-3",
       "track": "speculative decoding mtp refresh"
     },
     "INF-59": {
@@ -598,7 +653,7 @@
       "id": "INF-65",
       "index": "inference-research-index.md",
       "line": 16,
-      "next_action": "Advance C23 (5b1b1b733, incl. V6R-4c) -> C24+ toward 70-85% MI210/EPYC roofline before v11 promotion",
+      "next_action": "Run C27-r3 dc7f6eb49/10829 GPU 3p/16c-KLD gates & C19-AK-H15-GATE-27B-A3B probe",
       "track": "autokernel aggregate candidate (champion)"
     },
     "INF-70": {
@@ -609,7 +664,7 @@
       "id": "INF-70",
       "index": "inference-research-index.md",
       "line": 19,
-      "next_action": "Run POST1129-CPU-REBASELINE, KV-PREV-FAST-C23-PORT, POST1129-CPU-NONWEIGHT-LEVERS, POST1129-IQK-FA-BUILD",
+      "next_action": "Run C27-r3 vs v10 quiet 48T/96T 3p/16c-KLD gates (C25-CPU-P0-STACK-CONFIRM) & Q38P-1-POST1129",
       "track": "cpu decode roofline program"
     },
     "INF-77": {
@@ -621,7 +676,7 @@
       "id": "INF-77",
       "index": "inference-research-index.md",
       "line": 20,
-      "next_action": "W5 closed INVALID; W5d baseline+MMID 10-24 ~10:00Z, C46 j64 repro 10-23 q2; rest held for AK kernel work; W8d ram_admit",
+      "next_action": "Finish C24-MOE-CACHE-CPUSHARE-SMOKE paired verdict (POST1129-DS41-RECHECK & MOE-CACHE-KEEP-ELDR-1 CLOSED)",
       "track": "deepseek v41 flash evaluation"
     },
     "INF-79": {
@@ -639,7 +694,7 @@
       "id": "INF-80",
       "index": "inference-research-index.md",
       "line": 22,
-      "next_action": "EXL3-6c5a: emit epyc.exl3.measurement.v1 rows (10-04 copy + research data/exl3-6c5-quality), ingest, tick; 6c5b p1 margin",
+      "next_action": "Split M4 K/V rot switches; run CDR-A3B-Q4KV-32K, EXL3-LB1b-C23, EXL3-4 MFMA & GGUF-RECIPE-REFTRACES",
       "track": "exl3 cpu mi210 implementation"
     },
     "INF-82": {
@@ -651,7 +706,7 @@
       "id": "INF-82",
       "index": "inference-research-index.md",
       "line": 17,
-      "next_action": "Q38FN-DRAFT-FA-WINDOW + INDEXER-TOPK-CPU; C12 IQ3_XXS/Q6_K QDEC r3 + judge; AKX-ALL-14 C14 done; q81 r4 edge; EDGE-HIP-NONFINITE",
+      "next_action": "Run AKX-P2d W3 CPU floor, AKX-P3a confirmation rows (post-hold) & AKX-ALL-3..34",
       "track": "autokernel akx program (keep gate + all dims)"
     },
     "INF-83": {
@@ -662,7 +717,7 @@
       "id": "INF-83",
       "index": "inference-research-index.md",
       "line": 18,
-      "next_action": "Track C23->C24+ champion readiness; promote to v11 once operator calls cutover after roofline gains flatten",
+      "next_action": "Hold until operator v11 cutover; C26 ce91b69d2/10817 stores + 59536262b/ce91b69d2 + durable data/c26-campaign-20261130 logged",
       "track": "v11 promotion checklist"
     },
     "PIP-04": {
@@ -673,7 +728,7 @@
       "id": "PIP-04",
       "index": "pipeline-integration-index.md",
       "line": 13,
-      "next_action": "Only PIP02-PADDLE-STACK-ENTRY remains (after v11 promotion, before Autopilot relaunch; bundle LightOnOCR entry)",
+      "next_action": "Run PIP02-PADDLE-STACK-ENTRY post-v11 before Autopilot relaunch (WIKI-LINT-NONVIDYA-STALENESS-1 e9ac4c98f closed); AEI-KB-BREADCRUMB-AB",
       "track": "internal kb rag"
     },
     "REV-02": {
@@ -684,7 +739,7 @@
       "id": "REV-02",
       "index": "reviewer-control-plane-index.md",
       "line": 13,
-      "next_action": "GC-1a/2a/3a \u2014 run the DeepSeek-V4.1 claim-grade reviewer gates after its sparse-attention cap settles",
+      "next_action": "Run DS41 GC-1a/2a/3a gates; record HG-4 cadence & LB-6 gate, run HG-8/HG-9 Step 2-3/LB-4",
       "track": "glm52 reviewer capability gates"
     },
     "RTG-02": {
@@ -702,7 +757,7 @@
       "id": "RTG-08",
       "index": "routing-and-optimization-index.md",
       "line": 14,
-      "next_action": "Operator answers Enable decision (options A-D); build shadow flag; CTX-HO-1 is standalone",
+      "next_action": "Operator answers Enable decision (A-D); run CF-AB-A7-PROBE & capture TOC-SUPERSEDE-REPL-LOG live",
       "track": "context folding progressive"
     },
     "RTG-09": {
@@ -711,7 +766,7 @@
       "id": "RTG-09",
       "index": "routing-and-optimization-index.md",
       "line": 15,
-      "next_action": "DAR-SPLIT-1 re-run on fresh snapshot, then RTG-DUR-1 baseline refresh; EG2 boundary in RTG-EG2-1",
+      "next_action": "Run URE-1 shadow/URE-3 ablation; finish RTG-RETRAIN-1 (post-EG2); hold RI-10 / activate TD29 post-relaunch",
       "track": "decision aware routing"
     },
     "RTG-100": {
@@ -722,7 +777,7 @@
       "id": "RTG-100",
       "index": "routing-and-optimization-index.md",
       "line": 18,
-      "next_action": "Run TASKFLOW-STAGE1 beside the old dispatcher for its dated one-week token-efficiency comparison",
+      "next_action": "Run TASKFLOW-STAGE1 comparison & apply AKPL-P1/P5/P6 + compute-guard/estimator after operator D9-ack",
       "track": "churn pipeline"
     },
     "RTG-22": {
@@ -731,7 +786,7 @@
       "id": "RTG-22",
       "index": "routing-and-optimization-index.md",
       "line": 16,
-      "next_action": "TOOLPERM+AGENTFILE-INJECT after prod relaunch+matrix refresh; CTX-DEPTH after v11; NIB2-102.b; NIB2-77 11-16; LOOP-54 CI; refactor",
+      "next_action": "Land agent_hygiene_lint after D9-ack; merge refactor/hermetic-tests (NIB2-102 merged & closed)",
       "track": "non inference backlog"
     },
     "RTG-34": {
@@ -740,7 +795,7 @@
       "id": "RTG-34",
       "index": "routing-and-optimization-index.md",
       "line": 17,
-      "next_action": "FM-4 Phase C: collect 30 prospective dispatch_with_gate records per arm plus one native canary; futility check 2026-12-03; then close and move to completed/",
+      "next_action": "Complete FM-4 Phase C by 2026-12-03 & apply PM-SINGLE-DEPLOY-LOOP/PM-STALE-ROW-SWEEP after operator D9-ack",
       "track": "session bus thin dispatcher"
     },
     "RTG-36": {
@@ -749,7 +804,7 @@
       "id": "RTG-36",
       "index": "routing-and-optimization-index.md",
       "line": 19,
-      "next_action": "OP-72 sign STACKCHG-HYGIENE, then SCG-PRIORS-WARM-b + DRAFT-SEL-2b; SCG-FASTPATH; SCG-TEST-ORDER",
+      "next_action": "Recompile stack_priors (OP-72) & reload for SCG-PRIORS-WARM-b; finish DRAFT-SEL-2; run SSU-F16 & SEC-ART-POST-f/d",
       "track": "stack change governance pipeline"
     },
     "RTG-58": {
@@ -761,7 +816,7 @@
       "id": "RTG-58",
       "index": "routing-and-optimization-index.md",
       "line": 20,
-      "next_action": "Bind the 27B pressure-restore peer gate and continue the recurrent-state ownership census.",
+      "next_action": "Run KPF-PRESSURE-RESTORE-27B-PEER-GATE & KPF-P1-REBASE-C23 (KPF-TOKENCAKE-OFFLOAD-1 merged & closed)",
       "track": "kv prefix fork and paged attention"
     },
     "UFH-01": {
@@ -772,7 +827,7 @@
       "id": "UFH-01",
       "index": "user-facing-harness-index.md",
       "line": 14,
-      "next_action": "CODEMODE-AB-V2 r2 \u2192 CODEMODE-REL-FLIP \u2192 CM-2..CM-5 \u2192 UFH-TE-2, HIL-RE-1.",
+      "next_action": "CODEMODE-AB-V2 r2 -> CODEMODE-REL-FLIP -> CM-2..CM-5 (Shepherd/CRO, token-defang, toolcall-verifier & atomic-hotswap closed); DATAFILTER-8B",
       "track": "harness selection and integration"
     },
     "UFH-13": {
@@ -781,7 +836,7 @@
       "id": "UFH-13",
       "index": "user-facing-harness-index.md",
       "line": 13,
-      "next_action": "Run TE-3 manifest freeze then UFH-13 thesis eval post-v11 (TE-4 Vidya dep dropped under quarantine)",
+      "next_action": "Run TE-pilot then TE-5/TE-6 UFH-13 eval post-v11 & sample ARCHSWAP-3b frontdoor scout",
       "track": "thesis experiment (ACTIVE 2026-10-29)"
     }
   },

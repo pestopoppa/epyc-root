@@ -120,9 +120,56 @@ os.replace(tmp, path)
 PYEOF
 }
 
+STATE_REL="handoffs/active/.index-state.json"
+GRAPH_REL="handoffs/active/.index-graph.json"
+STATE_F="${VIEW}/${STATE_REL}"
+GRAPH_F="${VIEW}/${GRAPH_REL}"
+TIMELINE_F="${VIEW}/data/handoff_timeline.json"
+SIDECAR_BAK="$(mktemp -d "${TMPDIR:-/tmp}/epyc-view-sidecars.XXXXXX")"
+trap 'rm -rf "${SIDECAR_BAK}"' EXIT
+
+mark_skip_worktree() {
+  local rel
+  for rel in "${STATE_REL}" "${GRAPH_REL}"; do
+    if [[ -f "${VIEW}/${rel}" ]] && git -C "${VIEW}" ls-files --error-unmatch "${rel}" >/dev/null 2>&1; then
+      git -C "${VIEW}" update-index --skip-worktree -- "${rel}" >/dev/null 2>&1 || true
+    fi
+  done
+}
+
+clear_skip_worktree() {
+  git -C "${VIEW}" update-index --no-skip-worktree -- "${STATE_REL}" "${GRAPH_REL}" >/dev/null 2>&1 || true
+}
+
+graph_generated_epoch() {
+  [[ -n "${PY}" && -f "$1" ]] || { echo 0; return 0; }
+  "${PY}" - "$1" <<'PYEOF' 2>/dev/null || echo 0
+import datetime, json, sys
+try:
+    ts = json.load(open(sys.argv[1], encoding="utf-8")).get("generated_at") or ""
+    if ts:
+        dt = datetime.datetime.fromisoformat(ts.replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=datetime.timezone.utc)
+        print(int(dt.timestamp()))
+    else:
+        print(0)
+except Exception:
+    print(0)
+PYEOF
+}
+
+# Snapshot existing generated sidecars before Step 2's force-checkout so a tracked
+# stale copy on origin/main (when index_regen.py is paused) cannot clobber a newer
+# hub-regenerated sidecar already sitting in VIEW.
+[[ -f "${STATE_F}" ]] && cp -p "${STATE_F}" "${SIDECAR_BAK}/state.json"
+[[ -f "${GRAPH_F}" ]] && cp -p "${GRAPH_F}" "${SIDECAR_BAK}/graph.json"
+clear_skip_worktree
+
 # --- 2. advance -------------------------------------------------------------- #
 old="$(git -C "${VIEW}" rev-parse -q --verify HEAD 2>/dev/null || echo none)"
 if ! git -C "${VIEW}" fetch --quiet "${REMOTE}" >/dev/null 2>&1; then
+  mark_skip_worktree
   log "fetch ${REMOTE} FAILED in ${VIEW} (offline?) — view left at ${old:0:12}"
   report_status false fetch "git fetch ${REMOTE} failed; view left at ${old:0:12}" 0
   exit 1
@@ -132,6 +179,7 @@ fi
 # bump dashboard/*.py mtimes (and restart the hub) after a mere `touch`.
 git -C "${VIEW}" update-index -q --refresh >/dev/null 2>&1 || true
 if ! git -C "${VIEW}" checkout --quiet --detach --force "${REMOTE}/${BRANCH}" >/dev/null 2>&1; then
+  mark_skip_worktree
   log "checkout --detach --force ${REMOTE}/${BRANCH} FAILED in ${VIEW} — view left at ${old:0:12}"
   report_status false checkout "git checkout ${REMOTE}/${BRANCH} failed; view left at ${old:0:12}" 0
   exit 1
@@ -144,10 +192,17 @@ else
   moved="${old:0:12}->${new:0:12} (+${n})"
 fi
 
-# --- 3. regenerate the hub's untracked artifacts ----------------------------- #
-STATE_F="${VIEW}/handoffs/active/.index-state.json"
-GRAPH_F="${VIEW}/handoffs/active/.index-graph.json"
-TIMELINE_F="${VIEW}/data/handoff_timeline.json"
+# Restore pre-checkout sidecars if they are newer than what checkout wrote from git.
+if [[ -f "${SIDECAR_BAK}/graph.json" ]]; then
+  bak_gen="$(graph_generated_epoch "${SIDECAR_BAK}/graph.json")"
+  cur_gen="$(graph_generated_epoch "${GRAPH_F}")"
+  if (( bak_gen > cur_gen )) || [[ "${old}" == "${new}" && -f "${GRAPH_F}" ]]; then
+    cp -p "${SIDECAR_BAK}/graph.json" "${GRAPH_F}"
+    [[ -f "${SIDECAR_BAK}/state.json" ]] && cp -p "${SIDECAR_BAK}/state.json" "${STATE_F}"
+  fi
+fi
+
+# --- 3. regenerate the hub's untracked/generated artifacts ------------------- #
 regen_reason=""
 gated="no"
 if [[ "${SKIP_REGEN}" == "1" ]]; then
@@ -181,6 +236,12 @@ else
         regen_reason="aged:${f#"${VIEW}"/}"; break
       fi
     done
+    if [[ -z "${regen_reason}" && -f "${GRAPH_F}" ]]; then
+      ggen="$(graph_generated_epoch "${GRAPH_F}")"
+      if (( ggen > 0 && now - ggen > REGEN_MAX_AGE_S )); then
+        regen_reason="aged:${GRAPH_REL}"
+      fi
+    fi
   fi
 fi
 
@@ -227,11 +288,17 @@ if [[ -n "${regen_reason}" ]]; then
       >/dev/null 2>>"${LOG_FILE:-/dev/stderr}" || log "WARN: could not record hub-view regen state"
   fi
   git -C "${VIEW}" update-index -q --refresh >/dev/null 2>&1 || true
+  [[ -f "${STATE_F}" ]] && cp -p "${STATE_F}" "${SIDECAR_BAK}/state.fresh.json"
+  [[ -f "${GRAPH_F}" ]] && cp -p "${GRAPH_F}" "${SIDECAR_BAK}/graph.fresh.json"
+  clear_skip_worktree
   if ! git -C "${VIEW}" diff --quiet 2>/dev/null; then
     git -C "${VIEW}" checkout --quiet --detach --force "${new}" >/dev/null 2>&1 \
       || { log "WARN: could not revert generated edits to tracked files"; rc=1; }
   fi
+  [[ -f "${SIDECAR_BAK}/state.fresh.json" ]] && cp -p "${SIDECAR_BAK}/state.fresh.json" "${STATE_F}"
+  [[ -f "${SIDECAR_BAK}/graph.fresh.json" ]] && cp -p "${SIDECAR_BAK}/graph.fresh.json" "${GRAPH_F}"
 fi
+mark_skip_worktree
 
 # --- 5. C6 daily sample (handoff standard Stage C) ------------------------- #
 # stale_next_action.py --compare-generated --daily appends ONE hand-vs-generated

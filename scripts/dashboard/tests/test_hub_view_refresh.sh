@@ -165,6 +165,18 @@ n1="$(wc -c < "$VIEW/regen.count")"
 HUB_VIEW_GATE_QUIET_S=0 "$REFRESH" "$VIEW" 2>/dev/null
 chk "A9 no further input change -> no second regen" "$(wc -c < "$VIEW/regen.count")" "$n1"
 
+# Tracked stale sidecar regression: when .index-graph.json is force-tracked in git
+# with an old generated_at, Step 4's checkout must NOT overwrite the fresh regen.
+echo '{"generated_at": "2000-01-01T00:00:00Z"}' > "$WORK/handoffs/active/.index-graph.json"
+git -C "$WORK" add -f handoffs/active/.index-graph.json
+git -C "$WORK" commit -qm "force-track stale graph"
+git -C "$WORK" push -q origin main
+HUB_VIEW_GATE_QUIET_S=0 "$REFRESH" "$VIEW" 2>/dev/null
+chk "A13 tracked stale graph -> overwritten with fresh regen" "$(grep -c '2000-01-01' "$VIEW/handoffs/active/.index-graph.json" || true)" 0
+chk "A13 view remains clean (skip-worktree)" "$(git -C "$VIEW" status --porcelain | wc -l)" 0
+HUB_VIEW_GATE_QUIET_S=0 "$REFRESH" "$VIEW" 2>/dev/null
+chk "A13 unchanged pass keeps fresh graph" "$(grep -c '2000-01-01' "$VIEW/handoffs/active/.index-graph.json" || true)" 0
+
 # ----------------------------------------------------------------- B. mtimes #
 SRV="$VIEW/dashboard/server.py"
 touch -d '2020-01-01' "$SRV"; m0="$(stat -c %Y "$SRV")"

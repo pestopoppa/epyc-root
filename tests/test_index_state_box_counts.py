@@ -87,3 +87,21 @@ def test_rtg18_twelve_guarded_boxes_and_folded_track_open_counts(tmp_path):
     assert node["tracks"][0]["name"] == "stack-change-checklist"
     assert node["tracks"][0]["open"] == 12
     assert node["tracks"][0]["dispatchable"] == 0
+
+
+def test_archived_companion_closed_boxes_reunited_and_deduplicated(tmp_path):
+    """Slimmed active handoffs reunite `[x]` boxes from archived/*/<name> and <stem>-history*.md."""
+    for sub in ("active", "blocked", "completed", "archived", "archived/2026-11-pre-reset"):
+        (tmp_path / sub).mkdir(parents=True, exist_ok=True)
+    act = tmp_path / "active" / "rocm.md"
+    act.write_text("# ROCm\n\n## Tasks\n- [ ] **R-4** open\n- [x] **R-3** recent done\n")
+    (tmp_path / "archived" / "2026-11-pre-reset" / "rocm.md").write_text(
+        "# ROCm\n\n## Old\n- [x] **R-1** old 1\n- [x] **R-2** old 2\n- [x] **R-3** recent done\n"
+    )
+    (tmp_path / "archived" / "rocm-history-2026-11-20.md").write_text(
+        "# ROCm History\n\n- [x] **R-0** oldest\n- [x] **R-1** old 1\n- [x] **P-0** [roll-up] ignored\n"
+    )
+    comps = s.companion_history_files("rocm.md", tmp_path)
+    assert len(comps) == 2
+    arch_c = s.count_archived_closed(act, comps)
+    assert arch_c == 3  # R-0, R-1, R-2 (R-3 and duplicate R-1 excluded; roll-up skipped)

@@ -508,6 +508,61 @@ def _scrub_html(md: str) -> str:
 # --------------------------------------------------------------------------- #
 # Card assembly
 # --------------------------------------------------------------------------- #
+def _closed_box_key(text: str) -> str:
+    return " ".join(text.split())[:120].casefold()
+
+
+def _companion_archived_done(path: Path, active_text: str) -> int:
+    """Count unique non-rollup `[x]` boxes in companion archive/history files for `path`.
+
+    Active handoffs periodically archive completed `[x]` boxes into
+    `handoffs/archived/<snapshot>/<name>` (e.g. `2026-11-pre-reset/`) or
+    `<stem>-history*.md` splits to keep active files small for LLM context windows.
+    Reuniting those deduplicated `[x]` counts preserves true completion ratios.
+    """
+    handoff_root = path.parent.parent
+    arch = handoff_root / "archived"
+    comp = handoff_root / "completed"
+    stem = path.stem
+    companions: list[Path] = []
+    seen_files: set[Path] = set()
+    if arch.is_dir():
+        for cp in (*sorted(arch.glob(f"*/{path.name}")), *sorted(arch.glob(f"{stem}-history*.md"))):
+            if cp.is_file() and cp != path and cp not in seen_files:
+                seen_files.add(cp)
+                companions.append(cp)
+    if comp.is_dir():
+        for cp in sorted(comp.glob(f"{stem}-history*.md")):
+            if cp.is_file() and cp != path and cp not in seen_files:
+                seen_files.add(cp)
+                companions.append(cp)
+    if not companions:
+        return 0
+
+    active_done: set[str] = set()
+    for mark, task_text, cont in _boxes_with_continuation(active_text):
+        if ROLLUP_RE.search(task_text) or _ROLLUP_FIELD.search(cont):
+            continue
+        if mark in ("x", "X"):
+            active_done.add(_closed_box_key(task_text))
+
+    extra_done: set[str] = set()
+    for cp in companions:
+        try:
+            cp_text = SENTINEL_RE.sub("", cp.read_text(encoding="utf-8", errors="replace"))
+        except OSError:
+            continue
+        for mark, task_text, cont in _boxes_with_continuation(cp_text):
+            if mark not in ("x", "X"):
+                continue
+            if ROLLUP_RE.search(task_text) or _ROLLUP_FIELD.search(cont):
+                continue
+            key = _closed_box_key(task_text)
+            if key not in active_done:
+                extra_done.add(key)
+    return len(extra_done)
+
+
 def parse_file(state: str, path: Path, *, detail: bool = False) -> dict:
     """Parse one handoff into a card dict.
 
@@ -525,6 +580,13 @@ def parse_file(state: str, path: Path, *, detail: bool = False) -> dict:
     meta = parse_metadata(text)
     dates = parse_dates(meta)
     done, total, source, tasks = count_tasks(text)
+    done_in_file = done
+    archived_done = 0
+    if state in ("active", "blocked") and path.name not in ROUTER_NAMES and source == "checkboxes":
+        archived_done = _companion_archived_done(path, text)
+        if archived_done > 0:
+            done += archived_done
+            total += archived_done
     folded_into = parse_folded(text)
     status_full = meta.get("status", "")
     try:
@@ -559,6 +621,9 @@ def parse_file(state: str, path: Path, *, detail: bool = False) -> dict:
         "updated": dates["updated"],
         "mtime": round(mtime, 3),
     }
+    if archived_done > 0:
+        card["done_in_file"] = done_in_file
+        card["archived_done"] = archived_done
     if detail:
         card["status"] = status_full
         card["categories"] = meta.get("categories", "")
@@ -799,7 +864,7 @@ def _backlog_summary(columns: dict[str, list[dict]]) -> dict:
     """
     outstanding = outstanding_cards(columns)
     open_handoffs = len(outstanding)
-    open_tasks = open_done = open_total = 0
+    open_tasks = open_done = open_total = open_done_in_file = open_done_archived = 0
     now = datetime.now(timezone.utc)
     bucket_map: dict[str, dict[str, int]] = {
         p: {
@@ -831,6 +896,8 @@ def _backlog_summary(columns: dict[str, list[dict]]) -> dict:
         if c.get("progress_source") == "checkboxes":
             open_total += c["total"]
             open_done += c["done"]
+            open_done_in_file += c.get("done_in_file", c["done"])
+            open_done_archived += c.get("archived_done", 0)
             open_tasks += c["total"] - c["done"]
             bucket["open_tasks_total"] += c["total"]
             bucket["open_tasks_done"] += c["done"]
@@ -860,12 +927,22 @@ def _backlog_summary(columns: dict[str, list[dict]]) -> dict:
                 "lane": lane,
             })
 
+    reunited_prefixes = tuple(
+        f"{c['id'].split('/', 1)[1]}-history"
+        for c in outstanding
+        if c.get("archived_done", 0) > 0 and "/" in str(c.get("id", ""))
+    )
     all_done = all_total = 0
-    for cards in columns.values():
+    for col_state, cards in columns.items():
         for c in cards:
-            if c.get("progress_source") == "checkboxes":
-                all_total += c["total"]
-                all_done += c["done"]
+            if c.get("progress_source") != "checkboxes":
+                continue
+            if reunited_prefixes and col_state in ("archived", "completed", "folded"):
+                c_stem = str(c.get("id", "")).split("/", 1)[-1]
+                if c_stem.startswith(reunited_prefixes):
+                    continue
+            all_total += c["total"]
+            all_done += c["done"]
 
     priority_buckets = [
         bucket_map[p]
@@ -893,6 +970,8 @@ def _backlog_summary(columns: dict[str, list[dict]]) -> dict:
         "routers_excluded": routers,
         "open_tasks": open_tasks,
         "open_tasks_done": open_done,
+        "open_tasks_done_in_file": open_done_in_file,
+        "open_tasks_done_archived": open_done_archived,
         "open_tasks_total": open_total,
         "pct_open_done": round(100 * open_done / open_total, 1) if open_total else None,
         "all_tasks_done": all_done,
