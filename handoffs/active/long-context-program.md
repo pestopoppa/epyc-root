@@ -48,6 +48,7 @@ framing (CPU RAM, TurboQuant) is wrong for a GPU-served model.
       · model: Qwen3.8-27B Q8_0 · build: experimental `3dd113132` forward-ported onto `5b1b1b733` · metric: 32k/64k CPU decode tok/s (higher is better) · rule: keep if f16 >= 1.05x or q8_0 >= 1.15x · region: CPU quarter Q0-Q3 and 48T half · est: 40 min
       · inputs: `scripts/session/preflight_membw.sh` `progress/2026-11/2026-11-22-handoff-triattention-kv-selection.md`
       · pointer: `handoffs/active/long-context-program.md` (INF-59; reopens prematurely dropped `LSA-CPU-SPARSE-E2E`)
+  - 2026-12-01 (Checkpoint #60 / Wrap-Up #59 partial — Stage-4 Wave 6 `64e62f641` forward-port & `test-lsa-cpu` PASS, box stays `[ ]` OPEN pending `LSA-QUALITY-32K-REHAB` + live 32k/64k E22 CPU decode A/B; `epyc-inference-research` `fabbb9e33`, `C27-R6-WAVE6-BUILD-AND-TESTS.json`): Forward-ported `LSA-CPU-SPARSE-REHAB` into Wave 6 (`ff20a60cb` / `10863`) behind default-OFF `LLAMA_LSA_CPU` (runtime-dispatched AVX-512 BF16 index-key scorer + `LLAMA_LSA_CPU_MAP`), verified `strings` in `libllama.so` (`LLAMA_LSA_CPU`, `LLAMA_LSA_CPU_MAP`), and passed `test-lsa-cpu` (bitwise dense FA parity at `n_kv=3000` & `n_kv=9000 top_k=1024`).
 
 ## Track: yarn-context-extension-research
   - [ ] **[owner: autokernel (operator handover 2026-11-10; was main-inf22, closed); re-scoped to champion C10 `7f1bd044b` (2026-11-10; was C9 `d210f85c2`, C7r `62cb6a6af`)]** **YARN-E1-A2 — run the A2 negative control at 400K in the next YaRN window.** [inference] (filed 2026-10-04, workspace-ec)
