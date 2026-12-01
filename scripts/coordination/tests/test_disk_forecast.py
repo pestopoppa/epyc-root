@@ -299,3 +299,7 @@ def test_cli_json_line_exit_codes_and_read_only(tmp_path, capsys):
     # Verify strictly read-only: no files created or removed in flags
     after_files = sorted(os.path.relpath(p, flags) for p in flags.rglob("*"))
     assert before_files == after_files
+
+
+if __name__ == "__main__":
+    raise SystemExit("REFUSING: pytest-fixture suite; run: python -m pytest scripts/coordination/tests/test_disk_forecast.py -q")

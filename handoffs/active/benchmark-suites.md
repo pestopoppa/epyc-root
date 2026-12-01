@@ -5,6 +5,7 @@
 **Status**: active. The CJ-1/CJ-3 corpora are acquired and CJ-1 is wired; the judge-verdict semantics (CJ-8/9/11/12) and the CJ-15 cascade fixture landed. Next: CJ-16 (§ Start here). Operator-authorised 2026-08-02.
 **Row**: EVL-08
 **Domain**: research-evaluation
+**Scratch**: /mnt/raid0/llm/tmp/benchmark-suites
 **Created**: 2026-08-03
 **Categories**: benchmark_methodology, evaluation, routing
 **Related (owns adjacent work — do NOT duplicate)**: [`scoring-infra-standardization.md`](eval-tower-program.md#track-scoring-infra-standardization) (Track 2 owns the exec-scorer + coding ladder + LCB contamination refresh), [`architect-model-selection-bench.md`](model-evaluation-queue.md) (owns the architect keep/drop verdict and its SWE/LCB arms), [`eval-tower-verification.md`](eval-tower-program.md) (owns E-era eval-pool registration)

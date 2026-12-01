@@ -446,3 +446,7 @@ def test_cli_invalid_since_returns_2(tmp_path, capsys):
     rc = ad.main(["--repo", str(tmp_path), "--since", "bogus"])
     assert rc == 2
     assert "Invalid --since" in capsys.readouterr().err
+
+
+if __name__ == "__main__":
+    raise SystemExit("REFUSING: pytest-fixture suite; run: python -m pytest scripts/coordination/tests/test_autonomy_digest.py -q")

@@ -267,3 +267,7 @@ def test_concurrent_run_pass_and_file_step_zero_duplicates(tmp_path):
     ids = [r["id"] for r in rows]
     assert len(ids) == len(rids)
     assert set(ids) == set(rids)
+
+
+if __name__ == "__main__":
+    raise SystemExit("REFUSING: pytest-fixture suite; run: python -m pytest scripts/coordination/tests/test_filing_owner_less_lock.py -q")

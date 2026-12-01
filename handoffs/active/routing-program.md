@@ -7,6 +7,7 @@
 **Status**: ACTIVE, mostly waiting — DAR-2 contrastive is live-ON; DAR-3/DAR-6 FROZEN (fable5-02); DAR-3/4/5 re-aimed 2026-07-21 (§ RESCOPE); the reward carries the wall-clock axis since era E18 (2026-09-24); DAR-LAT is ❄ FROZEN (2026-09-27; unfreeze trigger since 2026-09-29: autopilot has trained on the swapped stack AND UFH-13 re-opened). Completed DAR-1/DAR-2/DAR-1.5 record: § Completed Scope.
 **Row**: RTG-09
 **Domain**: routing-and-optimization
+**Scratch**: /mnt/raid0/llm/tmp/routing-program
 **Created**: 2026-04-14 (from deep-dive research on intake-366)
 **Updated**: 2026-07-03 (current-window DAR-1 replay; prior body updates through 2026-04)
 **Priority**: HIGH

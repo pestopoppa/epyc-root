@@ -386,3 +386,7 @@ def test_missing_keeper_log_returns_no_snapshot_without_error(tmp_path: Path):
     assert report["status"] == "no_snapshot"
     assert report["nudge_count"] == 0
     assert report["bins"] == {}
+
+
+if __name__ == "__main__":
+    raise SystemExit("REFUSING: pytest-fixture suite; run: python -m pytest scripts/coordination/tests/test_idle_refill_watcher.py -q")

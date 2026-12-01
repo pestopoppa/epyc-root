@@ -5,6 +5,7 @@
 **Status**: ACTIVE — the model-evaluation queue (backlog refactor 2026-11, BRF-T1-MEQ, operator D2): every candidate-model trial, bake-off and new-quant trial. Route 1a keeps it as 3 gate-homogeneous files; they merge into this file at BRF-T7-MEQ once per-track gates (route 1b) carry the gated groups.
 **Row**: EVL-02
 **Domain**: research-evaluation
+**Scratch**: /mnt/raid0/llm/tmp/model-evaluation-queue
 **Created**: 2026-11-02 (anchor: the former `architect-model-selection-bench.md`, row EVL-02)
 **Parent index**: [research-evaluation-index.md](research-evaluation-index.md)
 
