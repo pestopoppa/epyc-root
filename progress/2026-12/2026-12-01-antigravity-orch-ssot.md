@@ -21,3 +21,24 @@ Hardware partition: Light CPU only (`nice -n 19 taskset -c 20-23`, ports `18500-
 - Per per-task wrap-up cadence, Step 3 index pruning and Step 5 wiki compilation sweep are deferred to operator-invoked `/wrap-up`.
 - `tests/browser.cjs` headless Chromium launch requires host X11/NSS shared libs not installed in the devcontainer; static JS syntax + catalog JSON/assertion checks passed.
 - Continuing immediately into Wave 3 (clearing the last `stack_change_pipeline.py check` error in `src/prompt_builders/constants.py`, SSOT Pillar 5 `stack_env.py` champion profile selection, and `TD-29.M3` `EXACTNESS_CRITICAL_TOOLS` schema trim).
+
+## Wrap-Up Checkpoint #2 (2026-12-01 ~23:43Z)
+
+### Summary of Completed Work
+
+| Task | Repo | Commit | Verification |
+|---|---|---|---|
+| **TD-29.M3: `EXACTNESS_CRITICAL_TOOLS` JSON-mode shadow gate** | `epyc-orchestrator` | `b116ef80` | Wired opt-in `exactness_critical_only` / `TYPED_DECISIONS_EXACTNESS_CRITICAL_ONLY` gate + `is_exactness_critical_tool` / `filter_exactness_critical_tools` in `tool_args_integration.py`; `89/89` pytest + `ruff` PASS |
+| **SSOT Pillar 5: `stack_env.py` champion profile surface override & normalization** | `epyc-orchestrator` | `a6fe2e64` | Added `profile_role`/`surface` (`EPYC_KERNEL_PROFILE_ROLE`/`EPYC_KERNEL_SURFACE`) selection (`frontdoor_mi210_vram`, `architect_general_hybrid`), wave-note stripping & metadata filtering in `stack_env.py`; `43/43` pytest + `ruff` PASS |
+| **UTM-LB2.2: Projector JSONL ingestion into private trace DB** | `epyc-orchestrator` | `e84c50a7` | Added `EventSource.DEV_HARNESS`, `src/trace/ingest_projector.py`, `ingest-projector` CLI subcommand, verbatim `detail_json`, `(source_path, source_line)` dedupe, and hardened live-DB refusal; `42/42` pytest + `ruff` PASS |
+| **`stack_change_pipeline.py check` 100% GREEN (0 errors)** | `epyc-orchestrator` | `14823f70` | Removed redundant retired `"architect_coding"` literal from `_ARCHITECT_ROLE_NAMES` in `src/prompt_builders/constants.py`; `29/29` `test_ct12_and_ct21.py` + `stack_change_pipeline.py check` `summary: ok` (`0` errors) |
+| **TB-6-ROUTER: Wave 8 `frontdoor_mi210_vram` 35B-A3B MI210 surface & arm selector** | `epyc-orchestrator` | `8bd482ac` | Added `frontdoor_mi210_vram` (`Qwen3.6-35B-A3B-MTP-Q8_0`, `q8_0` KV `10880` B/tok, `draft_p_min=0.0`, Wave 8 peaks) + cross-model `select_best_gpu_arm` in `gpu_concurrency_admission.py`; `38/38` pytest + `ruff` PASS |
+| **UTM-B1-MCP-SESSION: Fail-closed per-session MCP stdio launcher** | `epyc-orchestrator` | `b8648ee1` | Added `src/trace/mcp_session_launcher.py` + `scripts/mcp/launch_session_mcp.py` binding `ORCHESTRATOR_MCP_SESSION_ID` cleanly with fail-closed validation, `--dry-run`, and end-to-end `ms.*` isolation tests; `43/43` pytest + `ruff` PASS |
+| **Registry SSOT: Upstream TB-6 `kv_bytes_per_token*` constants to master** | `epyc-inference-research` | `cb8609b13` | Upstreamed lean-only `kv_bytes_per_token*` & `optimal_gpu_serving` blocks into master `model_registry.yaml`; `21/21` `test_serving_profile.py`, `--audit-registry --strict` `IN_SYNC` (`0` drifts), `check_evidence_durability.py` `0` errors |
+| **Registry SSOT: Recompile lean & dtype-aware `kv_dtype` lookup** | `epyc-orchestrator` | `ea400dbf` | Added `kv_dtype` matching to `resolve_registry_kv_bytes_per_token` + recompiled `model_registry.yaml`, `model_descriptors.yaml`, `stack_priors.yaml` from `origin/main@cb8609b13`; `109/109` (`test_tb6_kv_bytes_per_token` 13/13 + `test_tb6_router_admission` 38/38 + registry suite) + `stack_change_pipeline.py check` `summary: ok` (`0` errors) |
+
+### Handoff Checkbox Sync (Checkpoint #2)
+- Flipped `UTM-LB2.2` (`- [x]`, `epyc-orchestrator@e84c50a7`) and `UTM-B1-MCP-SESSION` (`- [x]`, `epyc-orchestrator@b8648ee1`) in `handoffs/active/memory-program.md` (`+2` flips; session cumulative `+4` flips).
+- Added dated progress sub-bullets on `TD-29.M3` (`routing-program.md`) and `TB-6-ROUTER` (`context-and-token-economy.md`).
+- Checked `/mnt/raid0/llm/epyc-inference-research/data/c26-campaign-20261130/`: no newer sealed receipts since `22:45Z` (`epyc-web@ec99207` + `dashboard/static/amd-ai-lab@94c1e0fc7` remain 100% synced).
+- Deferred operator-cadence steps (Step 3 index pruning, Step 5 wiki sweep) per per-task wrap-up cadence.
