@@ -12,11 +12,11 @@
 |----|-------|---------|-------------|------|
 | RTG-02 | autopilot continuous optimization | [autopilot-program.md](autopilot-program.md) | Carry the model-keyed preservation decision into the v11 qualification package. | — |
 | RTG-08 | context folding progressive | [context-and-token-economy.md](context-and-token-economy.md) | Operator answers Enable decision (A-D); run CF-AB-A7-PROBE & capture TOC-SUPERSEDE-REPL-LOG live | — |
-| RTG-09 | decision aware routing | [routing-program.md](routing-program.md) | File TD-19 abstention F1; run URE-1 shadow/URE-3 ablation; finish RTG-RETRAIN-1; activate TD29 post-reshuffle | — |
+| RTG-09 | decision aware routing | [routing-program.md](routing-program.md) | Run URE-1 shadow/URE-3 ablation; finish RTG-RETRAIN-1 (post-EG2); hold RI-10 / activate TD29 post-relaunch | — |
 | RTG-22 | non inference backlog | [engineering-hygiene-backlog.md](engineering-hygiene-backlog.md) | Land agent_hygiene_lint after D9-ack; merge refactor/hermetic-tests (NIB2-102 merged & closed) | — |
 | RTG-34 | session bus thin dispatcher | [coordination-and-churn-pipeline.md](coordination-and-churn-pipeline.md) | Complete FM-4 Phase C by 2026-12-03 & apply PM-SINGLE-DEPLOY-LOOP/PM-STALE-ROW-SWEEP after operator D9-ack | — |
 | RTG-100 | churn pipeline | [churn-pipeline.md](churn-pipeline.md) | Run TASKFLOW-STAGE1 comparison & apply AKPL-P1/P5/P6 + compute-guard/estimator after operator D9-ack | RTG-34 |
-| RTG-36 | stack change governance pipeline | [stack-lifecycle-program.md](stack-lifecycle-program.md) | OP-72 sign STACKCHG-HYGIENE, then SCG-PRIORS-WARM-b; run SSU-F16 live :8074 & SEC-ART-POST-f/d | — |
+| RTG-36 | stack change governance pipeline | [stack-lifecycle-program.md](stack-lifecycle-program.md) | Recompile stack_priors (OP-72) & reload for SCG-PRIORS-WARM-b; finish DRAFT-SEL-2; run SSU-F16 & SEC-ART-POST-f/d | — |
 | RTG-58 | kv prefix fork and paged attention | [kv-cache-program.md](kv-cache-program.md) | Run KPF-PRESSURE-RESTORE-27B-PEER-GATE & KPF-P1-REBASE-C23 (KPF-TOKENCAKE-OFFLOAD-1 merged & closed) | EVL-14, INF-65 |
 | EVL-10 | episodic memory integrity | [memory-program.md](memory-program.md) | Run memt.gguf recall audit (MEM-DSWAP-BIAS-AUDIT-1 merged); write M-12f note & advance UTM-P1a.3/V2 | — |
 

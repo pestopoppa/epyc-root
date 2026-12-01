@@ -309,6 +309,8 @@
 - 2026-12-01 (Checkpoint #49 — `Inkling-2-Mini IQ3_S` V3 `96104d4ff` MI210 Peak & DPM SCLK Discovery, `epyc-inference-research` `da468b63b`, `repos/epyc-inference-research/data/c26-campaign-20261130/INK2-MI210-V3-96104D4FF-300TPS.json`):
   - Passed `test-backend-ops -o MUL_MAT_ID` (`WPR=2`, `rc=0`, `58.01 s`); hit **`94.665 t/s` med / `102.458 t/s` peak** `np=1` (`dspark_n9`, `+121.0%` / `+126.9%` over V2 `42.841`/`45.148 t/s`, `13.760 GiB`) once MI210 SCLK boosts to `1700 MHz` (`amdgpu` auto DPM drops SCLK to `800 MHz` on short cold bursts).
   - `v3_batch0_np4_dspark_n3` (`LLAMA_DSPARK_BATCH_SLOTS=0`): `113.051 t/s` agg / `143.18` sum-slot (`+39.6%` over V2 `80.979`); `v3_default_np8_dspark_n3`: `121.548 t/s` agg / `158.01` sum-slot (`WPR=1` `+21.1%` over `WPR=0` at `np=8`); flagged `LLAMA_DSPARK_BATCH_SLOTS=1` `-26.8%` regression (`82.728` vs `113.051`) + SHA mismatch at `np=4`.
+- 2026-12-01 (Checkpoint #50 — `Inkling-2-Mini IQ3_S V3` Sustained-1700MHz `96104d4ff`, `epyc-inference-research` `640273363`, `repos/epyc-inference-research/data/c26-campaign-20261130/INK2-MI210-V3-SUSTAINED-1700MHZ.json`):
+  - Sustained-1700MHz MI210 sweep: **`108.056 t/s` med / `112.183 t/s` peak** `np=1` (`dspark_n7`, `13.752 GiB`), **`242.319 t/s` agg / `261.11` sum-slot** `np=32` plain (`+31.3%` pure served gain from `WPR=1` compact `MUL_MAT_ID` over `WPR=0` `184.597 t/s` agg / `194.09` sum-slot, `32.163 GiB`), and **`250.280 t/s` agg / `275.48` sum-slot** `np=64` plain (`51.60 GiB`).
 
 ### Q8 / MI210 Experimental Kernel Progress (Non-Box)
 - 2026-12-01 (Checkpoint #44 — `Q8-BW-ROOFLINE` `M=1..8` `8562925c4` offline build & verification):

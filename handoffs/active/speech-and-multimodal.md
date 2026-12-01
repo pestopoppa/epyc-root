@@ -46,6 +46,7 @@
   3. **Routing:** labelled LOCAL vs ORCH turns (social, backchannel, control vs factual, reasoning, code, memory, current events).
   4. **Exact-value fidelity:** numbers, proper nouns, commands and URLs inside orchestrator answers.
   5. **Multi-turn referent and interruption scripts.**
+  - 2026-12-01 (Checkpoint #50 partial — box stays `[ ]` OPEN pending real human PCM recordings; `epyc-inference-research` `4adf95249`, `scripts/benchmark/cs4_voice_corpus_harness.py`, `tests/test_toc_cmp14_and_cs4_corpus.py` `7/7` pytest + `0` ruff, `repos/epyc-inference-research/data/c26-campaign-20261130/CS-4-VOICE-CORPUS-MANIFEST.json`): Built Annex S verifier + `112`-item (`56` selection / `56` confirmation, disjoint) manifest across all 5 sets (`0` synthetic TTS fabricated; real human recording slots explicitly marked `AWAITING_HUMAN_PCM_RECORDING`; audited `1,437` FLEURS WAVs & `0` human recordings on disk).
 
 ### Phase 1: second-GPU bench window (before 35B-A3B is commissioned)
 - [ ] **CS-7 — verify the second MI210 on arrival and place its host lane.** BLOCKED until the second MI210 is physically installed (an external event, expected about 2026-10).
