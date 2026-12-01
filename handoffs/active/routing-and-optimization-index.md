@@ -11,8 +11,8 @@
 | ID | Track | Handoff | Next action | Deps |
 |----|-------|---------|-------------|------|
 | RTG-02 | autopilot continuous optimization | [autopilot-program.md](autopilot-program.md) | Carry the model-keyed preservation decision into the v11 qualification package. | — |
-| RTG-08 | context folding progressive | [context-and-token-economy.md](context-and-token-economy.md) | Operator answers Enable decision (A-D); build shadow flag; CTX-HO-1 standalone (TB-MULTIBUDGET-1 rule & 12-model table 7c2f153dd) | — |
-| RTG-09 | decision aware routing | [routing-program.md](routing-program.md) | File TD-19 abstention F1; wire RTG-ASK-TELEMETRY & RTG-DUR-1; activate TD29-NATIVE-CANARY-ACTIVATE post-reshuffle | — |
+| RTG-08 | context folding progressive | [context-and-token-economy.md](context-and-token-economy.md) | Operator answers Enable decision (A-D); wire UTM-B2-RECOVERY-POINTERS, TOC-CMP-ARM-PROSE-FROZEN & CF-AB-A7-PROBE | — |
+| RTG-09 | decision aware routing | [routing-program.md](routing-program.md) | File TD-19 abstention F1; finish RTG-DUR-1 & URE-1; activate TD29-NATIVE-CANARY-ACTIVATE post-reshuffle | — |
 | RTG-22 | non inference backlog | [engineering-hygiene-backlog.md](engineering-hygiene-backlog.md) | Land agent_hygiene_lint after D9-ack (OP-D3 506ad4617 & CANVAS-SPEC10 77e5a46d closed); TOOLPERM+AGENTFILE-INJECT post-relaunch; NIB2-102.b | — |
 | RTG-34 | session bus thin dispatcher | [coordination-and-churn-pipeline.md](coordination-and-churn-pipeline.md) | Complete FM-4 Phase C by 2026-12-03 & apply PM-SINGLE-DEPLOY-LOOP/PM-STALE-ROW-SWEEP after operator D9-ack | — |
 | RTG-100 | churn pipeline | [churn-pipeline.md](churn-pipeline.md) | Run TASKFLOW-STAGE1 one-week comparison & apply AKPL-P1 patch after operator D9-ack | RTG-34 |
