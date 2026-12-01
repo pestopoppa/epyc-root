@@ -205,8 +205,9 @@
       · section: Review and merge what is already pushed
 - [ ] **LOOP-72** O1 (rest): [A2-02, A2-M1, A2-M2, A2-03, A2-05, A2-11, A2-16]
       · section: Wave 1: bugs, hazards, ruled deletions
-- [ ] **LOOP-73** O5: Dashboard request-path cost and silent-empty panels [A1-04, A1-08, A1-13, A1-11, A1-21]
+- [x] **LOOP-73** O5: Dashboard request-path cost and silent-empty panels [A1-04, A1-08, A1-13, A1-11, A1-21] ✅ 2026-12-01 DONE (`epyc-orchestrator` `dad76a73`): resolved all 5 O5 findings (`A1-04` single-pass port/progress scan + coalesced snapshot frame cache + contention matrix stat cache, `A1-08` stat-keyed autopilot journal memoization + `asyncio.to_thread`, `A1-13` rate-limited `degraded()` WARNING + `_freshness.errors` surfacing, `A1-11` month-subdir progress glob + `_dashboard_tmp_dir()`, `A1-21` AutoPilot-descendant `spawn_main` count + explicit `None` on probe failure) across `src/api/routes/{dashboard,dashboard_freshness,dashboard_panels,dashboard_tap}.py`, `src/scheduling/contention.py`, and `tests/unit/test_dashboard_o5_hygiene.py`; `12/12` new + `328/328` dashboard suite PASS, `ruff --select E9,F` clean.
       · section: Wave 1: bugs, hazards, ruled deletions
+  - 2026-12-01 (Checkpoint #60 CLOSED — `epyc-orchestrator` `dad76a73`): Fixed all 5 O5 findings (`A1-04`, `A1-08`, `A1-13`, `A1-11`, `A1-21`) across `src/api/routes/{dashboard,dashboard_freshness,dashboard_panels,dashboard_tap}.py`, `src/scheduling/contention.py`, and `tests/unit/test_dashboard_o5_hygiene.py`; `12/12` new + `328/328` dashboard suite PASS, `ruff --select E9,F` clean.
 - [ ] **LOOP-74** O7 (rest): [A6-M1, A6-03, A6-12, A6-11, A6-17]; A6-13 belongs to O8 only.
       · section: Wave 1: bugs, hazards, ruled deletions
 - [ ] **LOOP-75** P4: Autopilot satellites: one-shot scripts, dead modules, small bugs [B4-03, B4-02, B4-19, B4-20, B4-13, B2-16, B4-16, B4-12, B4-06, B4-08, B4-09, B4-15, B4-M1, B4-M2, B4-04, B4-05]
