@@ -15,7 +15,7 @@ approach: 'Operational queue, three ordered steps once the stack is up (frontdoo
   proof. First concrete step: prep (2) now, it needs no stack. Box has no done-when; acceptance is the closest check.
 
   '
-acceptance: cd /workspace/repos/epyc-orchestrator && git merge-base --is-ancestor feat/codemode-rel-flip origin/main
+acceptance: git merge-base --is-ancestor feat/codemode-rel-flip origin/main
 non_goals:
 - do not stop autopilot or the model servers
 - no full-stack reload

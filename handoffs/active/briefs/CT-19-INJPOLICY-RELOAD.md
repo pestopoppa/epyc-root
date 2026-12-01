@@ -13,7 +13,7 @@ approach: 'Default is already warn in a0062fe0. At the next API-only reload boun
   First step: write the fixture check script so the confirmation is a single command after the reload.
 
   '
-acceptance: cd /workspace/repos/epyc-orchestrator && python3 -m pytest -q tests/unit/test_document_body_injection_policy.py
+acceptance: python3 -m pytest -q tests/unit/test_document_body_injection_policy.py
 new_tests:
 - tests/unit/test_document_body_injection_policy.py
 non_goals:

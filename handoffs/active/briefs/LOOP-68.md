@@ -14,8 +14,7 @@ approach: 'Adversarial review then merge of refactor/autopilot-loop (P1 stage 1:
   loop harness and autopilot unit tests, review that the harness asserts behaviour not source text, merge via serialized_push.
 
   '
-acceptance: cd /workspace/repos/epyc-orchestrator && git merge-base --is-ancestor refactor/autopilot-loop-reviewed-01a16fc3
-  origin/main
+acceptance: git merge-base --is-ancestor refactor/autopilot-loop-reviewed-01a16fc3 origin/main
 non_goals:
 - no loop decomposition (D1)
 tier: terra

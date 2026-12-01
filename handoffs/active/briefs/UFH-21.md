@@ -24,7 +24,7 @@ approach: 'The code half is decided by reading: serialize() in /mnt/raid0/llm/ha
   Record the finding plus the diff in harness-program.md under UFH-21.
 
   '
-acceptance: cd /mnt/raid0/llm/harness/opencode && node --experimental-strip-types --test packages/core/test/session/role-label.test.ts
+acceptance: node --experimental-strip-types --test /mnt/raid0/llm/harness/opencode/packages/core/test/session/role-label.test.ts
 non_goals:
 - no live /compact run against a model in this step (needs inference and an owner window)
 - do not file or send the upstream advisory; draft text only

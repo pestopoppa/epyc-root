@@ -22,7 +22,7 @@ approach: >-
   from their own body) to a docstring only, so the finder is the only path and the target is never renamed.
 
   Keep the inference_lock behaviour and its two existing tests unchanged.
-acceptance: cd /workspace/repos/epyc-orchestrator && python3 -m pytest -q tests/unit/test_compat_alias_cold_import.py tests/unit/test_inference_lock_concurrent_import.py
+acceptance: python3 -m pytest -q tests/unit/test_compat_alias_cold_import.py tests/unit/test_inference_lock_concurrent_import.py
 new_tests:
 - epyc-orchestrator:tests/unit/test_compat_alias_cold_import.py
 non_goals:

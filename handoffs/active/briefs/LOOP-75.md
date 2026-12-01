@@ -16,7 +16,7 @@ approach: 'P4 bloat package: one-shot operator ratifiers (B4-03) and the era-pin
   files under epyc-root artifacts/operator. First step: the applied-or-not table per script.
 
   '
-acceptance: cd /workspace/repos/epyc-orchestrator && test ! -e scripts/autopilot/operator_candidates/ratify_and_apply_multitier_baseline_v10.py
+acceptance: test ! -e scripts/autopilot/operator_candidates/ratify_and_apply_multitier_baseline_v10.py
 non_goals:
 - no deletion of unapplied ratifiers
 tier: luna

@@ -16,7 +16,7 @@ approach: 'Add default-off FeatureSpec dispatch_prefix_grouping in src/features.
   first step is the flag plus a pure grouping function with a unit test, inert when off.
 
   '
-acceptance: cd /workspace/repos/epyc-orchestrator && python3 -m pytest -q tests/unit/test_dispatch_prefix_grouping.py
+acceptance: python3 -m pytest -q tests/unit/test_dispatch_prefix_grouping.py
 non_goals:
 - no default-on
 - no kernel work

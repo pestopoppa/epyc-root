@@ -32,7 +32,7 @@ control_tests:
 - 'test_reachable_grader_is_flagged: assert the plain child read the sentinel, then assert GraderReachable is raised by assert_grader_unreachable'
 sanctioned_skips:
 - 'test_isolated_launch_denies: pytest.skip only for an explicit namespace setup permission refusal from unshare (e.g. "unshare: write failed /proc/self/uid_map: Operation not permitted"), carrying the original diagnostic'
-acceptance: cd /workspace/repos/epyc-orchestrator && python3 -m pytest -q scripts/autopilot/evals/dtap/tests/test_grader_isolation.py
+acceptance: python3 -m pytest -q scripts/autopilot/evals/dtap/tests/test_grader_isolation.py
 new_tests:
 - epyc-orchestrator:scripts/autopilot/evals/dtap/tests/test_grader_isolation.py
 non_goals:

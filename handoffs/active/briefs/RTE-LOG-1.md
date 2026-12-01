@@ -15,7 +15,7 @@ approach: 'Code, reader and report are done (5d2140f8, e9cf0949, 0226a4c6). Rema
   over dispatch.jsonl and serving_calls.jsonl (exit 0 required; zero records is not a pass). Launcher edit is the prep step.
 
   '
-acceptance: cd /workspace/repos/epyc-orchestrator && grep -rq ORCHESTRATOR_REQUEST_SOURCE scripts/server scripts/autopilot
+acceptance: grep -rq ORCHESTRATOR_REQUEST_SOURCE scripts/server scripts/autopilot
 non_goals:
 - no new logging fields
 tier: local

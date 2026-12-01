@@ -18,7 +18,7 @@ approach: 'Question: does emitting the stable head as a system message ([system,
   is missing; reconstructed at docs/design/ufh14-b4cd-ab-runbook-reconstructed-20261101.md.
 
   '
-acceptance: cd /workspace/repos/epyc-orchestrator && python3 -m pytest -q tests/unit/test_stable_head_system_message.py
+acceptance: python3 -m pytest -q tests/unit/test_stable_head_system_message.py
 new_tests:
 - tests/unit/test_stable_head_system_message.py
 non_goals:

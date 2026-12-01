@@ -14,7 +14,7 @@ approach: 'Source landed (365b20c6, c7f3c8ff). Remaining proof over one hour of 
   the proof is a single run.
 
   '
-acceptance: cd /workspace/repos/epyc-orchestrator && python3 -m pytest -q tests/unit/test_serving_calls_ratio_check.py
+acceptance: python3 -m pytest -q tests/unit/test_serving_calls_ratio_check.py
 new_tests:
 - tests/unit/test_serving_calls_ratio_check.py
 non_goals:

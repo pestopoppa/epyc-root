@@ -13,7 +13,7 @@ approach: 'Merge refactor/hermetic-tests (1 commit ahead of origin/main) into ep
   check.
 
   '
-acceptance: cd /workspace/repos/epyc-orchestrator && git merge-base --is-ancestor refactor/hermetic-tests origin/main
+acceptance: git merge-base --is-ancestor refactor/hermetic-tests origin/main
 non_goals:
 - no other branch merged in this box
 tier: local

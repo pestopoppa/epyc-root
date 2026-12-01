@@ -15,8 +15,7 @@ approach: 'Adversarial review then merge of refactor/test-hazards (O7 partial, 4
   Step: run the suites, review, merge via serialized_push.
 
   '
-acceptance: cd /workspace/repos/epyc-orchestrator && git merge-base --is-ancestor refactor/test-isolation-reviewed-01a16fc3
-  origin/main
+acceptance: git merge-base --is-ancestor refactor/test-isolation-reviewed-01a16fc3 origin/main
 non_goals:
 - no CI workflow added
 tier: terra

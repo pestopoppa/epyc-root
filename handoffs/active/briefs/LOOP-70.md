@@ -15,8 +15,7 @@ approach: 'Merge the AutoKernel live-loop bugs branch (K1; refactor/autokernel-r
   is one command when the hold lifts.
 
   '
-acceptance: cd /workspace/repos/epyc-inference-research && git merge-base --is-ancestor refactor/autokernel-rollback-reviewed-01a16fc3
-  origin/main
+acceptance: git merge-base --is-ancestor refactor/autokernel-rollback-reviewed-01a16fc3 origin/main
 non_goals:
 - no merge while the AutoKernel launch hold is active
 tier: luna

@@ -14,7 +14,7 @@ approach: 'Ablation on the winning pair: reviewer with vs without verifier-reque
   prep: the flag that disables verifier requests for an arm, tested.
 
   '
-acceptance: cd /workspace/repos/epyc-orchestrator && python3 -m pytest -q tests/unit/test_review_service_no_verifier_arm.py
+acceptance: python3 -m pytest -q tests/unit/test_review_service_no_verifier_arm.py
 new_tests:
 - tests/unit/test_review_service_no_verifier_arm.py
 non_goals:

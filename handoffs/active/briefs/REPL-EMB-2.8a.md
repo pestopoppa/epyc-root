@@ -17,7 +17,7 @@ approach: 'Finish the two NOT-done items from the 2026-10-24 note: (1) route the
   (EPYC_REPL_TRACE_CAPTURE=1); enabling at reload is an operator package.
 
   '
-acceptance: cd /workspace/repos/epyc-orchestrator && python3 -m pytest -q tests/unit/test_repl_trace_capture.py
+acceptance: python3 -m pytest -q tests/unit/test_repl_trace_capture.py
 non_goals:
 - no stack change
 - no raw text in records

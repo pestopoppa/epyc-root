@@ -15,7 +15,7 @@ approach: 'Adversarial review then merge of refactor/request-path (O1 stage 1, c
   O1 stage B is LOOP-72.
 
   '
-acceptance: cd /workspace/repos/epyc-orchestrator && git merge-base --is-ancestor refactor/request-reviewed-01a16fc3 origin/main
+acceptance: git merge-base --is-ancestor refactor/request-reviewed-01a16fc3 origin/main
 non_goals:
 - no stage B changes
 tier: terra

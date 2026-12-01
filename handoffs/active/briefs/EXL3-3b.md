@@ -14,7 +14,7 @@ approach: 'The claimed-run teardown guard must pass a binary that passes; source
   device rerun by the inference owner and the test_claimed_run.py regression; files the rerun verdict.
 
   '
-acceptance: cd /workspace/repos/epyc-inference-research && python3 -m pytest -q scripts/kernel_rnd/exl3_gfx90a/test_claimed_run.py
+acceptance: python3 -m pytest -q scripts/kernel_rnd/exl3_gfx90a/test_claimed_run.py
 non_goals:
 - no scope beyond this box; no box-text edit, no tick
 tier: luna

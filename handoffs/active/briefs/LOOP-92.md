@@ -15,7 +15,7 @@ approach: 'Restructure scripts/server/orchestrator_stack.py (A5-10, A5-16, A5-17
   processes.
 
   '
-acceptance: cd /workspace/repos/epyc-orchestrator && python3 -m pytest -q tests/unit/test_orchestrator_stack_import_is_argv_safe.py
+acceptance: python3 -m pytest -q tests/unit/test_orchestrator_stack_import_is_argv_safe.py
 non_goals:
 - no edit while the stack is live
 tier: luna

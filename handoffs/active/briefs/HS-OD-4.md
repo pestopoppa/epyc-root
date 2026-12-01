@@ -16,7 +16,7 @@ approach: 'Implement the decision-prep recommendation A: one per-request generat
   compatibility change: new test pins it.
 
   '
-acceptance: cd /workspace/repos/epyc-orchestrator && python3 -m pytest -q tests/unit/test_openai_compat_max_tokens_budget.py
+acceptance: python3 -m pytest -q tests/unit/test_openai_compat_max_tokens_budget.py
 new_tests:
 - tests/unit/test_openai_compat_max_tokens_budget.py
 non_goals:

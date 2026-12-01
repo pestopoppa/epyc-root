@@ -16,7 +16,7 @@ approach: 'Apply Option A from the stack-change item: the registry role timeout 
   stack-change package (skill stack-change) for the operator signature.
 
   '
-acceptance: cd /workspace/repos/epyc-orchestrator && python3 -m pytest -q tests/unit/test_resolve_timeout_derived_prefill.py
+acceptance: python3 -m pytest -q tests/unit/test_resolve_timeout_derived_prefill.py
 new_tests:
 - tests/unit/test_resolve_timeout_derived_prefill.py
 non_goals:

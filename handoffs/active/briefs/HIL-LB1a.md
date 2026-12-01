@@ -17,7 +17,7 @@ approach: 'Historical request flags were not recorded so the 16 apparent cuts st
   the guard off for JSON-shaped replies.
 
   '
-acceptance: cd /workspace/repos/epyc-orchestrator && python3 -m pytest -q tests/unit/test_hil_lb1a_tap_label.py
+acceptance: python3 -m pytest -q tests/unit/test_hil_lb1a_tap_label.py
 non_goals:
 - no default-on change
 tier: luna

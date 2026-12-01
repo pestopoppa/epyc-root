@@ -17,7 +17,7 @@ approach: 'Code landed flag-gated (b5a30286, ORCHESTRATOR_REPL_TOOL_SEARCH). Rem
   reduction at equal accuracy is shown or refuted. Decision: enable search_tools in default C3.
 
   '
-acceptance: cd /workspace/repos/epyc-orchestrator && python3 -m pytest -q tests/unit/test_codemode_repl_tools.py
+acceptance: python3 -m pytest -q tests/unit/test_codemode_repl_tools.py
 non_goals:
 - no enabling anywhere real before S4 or operator exception
 tier: luna

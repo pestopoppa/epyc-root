@@ -16,7 +16,7 @@ approach: 'Epic; first concrete step: the offline multi-call test. Add a canned 
   corpus, tap join, VB-DISPATCH-S2 wiring) follow. Box has no done-when; acceptance is the closest check.
 
   '
-acceptance: cd /workspace/repos/epyc-orchestrator && python3 -m pytest -q tests/unit/test_v1_multi_tool_calls_passthrough.py
+acceptance: python3 -m pytest -q tests/unit/test_v1_multi_tool_calls_passthrough.py
 new_tests:
 - tests/unit/test_v1_multi_tool_calls_passthrough.py
 non_goals:

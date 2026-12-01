@@ -15,7 +15,7 @@ approach: 'D7: orchestrator scripts structure: src<->scripts layering, sys.path 
   is a live path: no structural edit there (LOOP-92 holds those). Step: A5-03 with an import-layering test.
 
   '
-acceptance: cd /workspace/repos/epyc-orchestrator && python3 -m pytest -q tests/unit -x -q -k import
+acceptance: python3 -m pytest -q tests/unit -x -q -k import
 non_goals:
 - no orchestrator_stack.py edit
 tier: terra

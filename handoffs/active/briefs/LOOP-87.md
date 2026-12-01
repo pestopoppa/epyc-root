@@ -15,7 +15,7 @@ approach: 'D6: REPL/tools consolidation (A4-09 at src/tools/__init__.py:26, tool
   core).
 
   '
-acceptance: cd /workspace/repos/epyc-orchestrator && python3 -m pytest -q tests/unit -x -q -k repl
+acceptance: python3 -m pytest -q tests/unit -x -q -k repl
 non_goals:
 - no new tools
 tier: terra

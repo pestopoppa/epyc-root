@@ -15,7 +15,7 @@ approach: 'Adversarial review then merge of refactor/config-registry (O3, 14 com
   for behaviour change, merge via serialized_push.
 
   '
-acceptance: cd /workspace/repos/epyc-orchestrator && git merge-base --is-ancestor refactor/config-reviewed-01a16fc3 origin/main
+acceptance: git merge-base --is-ancestor refactor/config-reviewed-01a16fc3 origin/main
 non_goals:
 - no D5 consolidation in this box
 tier: terra

@@ -15,7 +15,7 @@ approach: 'O5: dashboard request-path cost and silent-empty panels (A1-04, A1-08
   fold).
 
   '
-acceptance: cd /workspace/repos/epyc-orchestrator && python3 -m pytest -q tests/unit -k dashboard
+acceptance: python3 -m pytest -q tests/unit -k dashboard
 non_goals:
 - no new dashboard pages
 tier: luna

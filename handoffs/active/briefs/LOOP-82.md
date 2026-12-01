@@ -14,7 +14,7 @@ approach: 'D1: decompose the autopilot loop (_run_loop_inner, autopilot.py:8415-
   each stage; never touch evaluator files. First step: stage 1 per the finding with the harness green before and after.
 
   '
-acceptance: cd /workspace/repos/epyc-orchestrator && python3 -m pytest -q tests/unit -x -q -k autopilot_loop
+acceptance: python3 -m pytest -q tests/unit -x -q -k autopilot_loop
 non_goals:
 - no evaluator file edits
 tier: terra

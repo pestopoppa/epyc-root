@@ -15,7 +15,7 @@ approach: 'New stdlib script scripts/benchmark/quant_loopchk.py (imports answer_
   looping output is labelled looped.
 
   '
-acceptance: cd /workspace/repos/epyc-inference-research && python3 -m pytest -q scripts/benchmark/test_quant_loopchk.py
+acceptance: python3 -m pytest -q scripts/benchmark/test_quant_loopchk.py
 new_tests:
 - epyc-inference-research:scripts/benchmark/test_quant_loopchk.py
 non_goals:

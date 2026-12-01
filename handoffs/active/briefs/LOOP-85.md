@@ -16,7 +16,7 @@ approach: 'D4: AutoKernel run.main decomposition (requires K1 and K3 merged; sta
   anything. 20 findings.
 
   '
-acceptance: cd /workspace/repos/epyc-inference-research && python3 -m pytest -q scripts/kernel_rnd/autokernel/loop/test_heartbeat.py
+acceptance: python3 -m pytest -q scripts/kernel_rnd/autokernel/loop/test_heartbeat.py
 non_goals:
 - no code movement before C1-M1 identity handling
 tier: terra

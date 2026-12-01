@@ -15,7 +15,7 @@ approach: 'Screening-tier protocol: small-n per-pairing FA/FR/CR with wide CIs, 
   (Pareto) into the runner with a test.
 
   '
-acceptance: cd /workspace/repos/epyc-orchestrator && python3 -m pytest -q tests/unit/test_screening_tier_promotion_rule.py
+acceptance: python3 -m pytest -q tests/unit/test_screening_tier_promotion_rule.py
 new_tests:
 - tests/unit/test_screening_tier_promotion_rule.py
 non_goals:

@@ -15,7 +15,7 @@ approach: 'O7 rest: A6-M1 (experiment_journal.py:1123, trace emit/store: runtime
   runtime stores per test with a fixture, then one finding per commit with test.
 
   '
-acceptance: cd /workspace/repos/epyc-orchestrator && python3 -m pytest -q tests/unit -x -q -k journal
+acceptance: python3 -m pytest -q tests/unit -x -q -k journal
 non_goals:
 - no CI workflow
 tier: luna

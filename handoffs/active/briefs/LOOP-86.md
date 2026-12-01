@@ -15,7 +15,7 @@ approach: 'D5: config/registry/runtime consolidation (A3-03 at config/__init__.p
   cleanup-flag errors) with tests, no restructuring. Step: A3-03 with test.
 
   '
-acceptance: cd /workspace/repos/epyc-orchestrator && python3 -m pytest -q tests/unit -x -q -k config
+acceptance: python3 -m pytest -q tests/unit -x -q -k config
 non_goals:
 - no region_lock restructuring
 tier: terra

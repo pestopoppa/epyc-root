@@ -15,7 +15,7 @@ approach: 'P5: ONE batched evaluator era event (operator decision 2026-10-24): f
   reports old-method fingerprints), then the remaining 19 B2/B5 findings in the same era. Step: B5-03 with its test.
 
   '
-acceptance: cd /workspace/repos/epyc-orchestrator && python3 -m pytest -q tests/unit/test_infra_fingerprint_normalized.py
+acceptance: python3 -m pytest -q tests/unit/test_infra_fingerprint_normalized.py
 new_tests:
 - tests/unit/test_infra_fingerprint_normalized.py
 non_goals:

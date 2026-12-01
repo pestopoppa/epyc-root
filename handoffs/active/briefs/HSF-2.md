@@ -12,7 +12,7 @@ approach: 'Add --metrics to the CPU llama-server argv in the main role builder (
   ~1355 emits it). Ship only inside the next signed stack-change package, never an ad-hoc relaunch.
 
   '
-acceptance: cd /workspace/repos/epyc-orchestrator && python3 -m pytest -q tests/unit/test_cpu_role_command_metrics.py
+acceptance: python3 -m pytest -q tests/unit/test_cpu_role_command_metrics.py
 new_tests:
 - tests/unit/test_cpu_role_command_metrics.py
 non_goals:

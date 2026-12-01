@@ -16,7 +16,7 @@ approach: 'Add default-off flag per_query_material_at_tail moving CoT prefixes t
   on missed_prefill_share and quality using the reconstructed runbook. First step: the flag + byte-identical-when-off test.
 
   '
-acceptance: cd /workspace/repos/epyc-orchestrator && python3 -m pytest -q tests/unit/test_per_query_material_at_tail.py
+acceptance: python3 -m pytest -q tests/unit/test_per_query_material_at_tail.py
 new_tests:
 - tests/unit/test_per_query_material_at_tail.py
 non_goals:

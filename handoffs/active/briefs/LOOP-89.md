@@ -14,7 +14,7 @@ approach: 'D8: orchestrator test-suite consolidation (A6-10 at tests/conftest.py
   then consolidate conftest fixtures one finding per commit with the full suite green.
 
   '
-acceptance: cd /workspace/repos/epyc-orchestrator && python3 -m pytest -q tests/unit --collect-only -q
+acceptance: python3 -m pytest -q tests/unit --collect-only -q
 non_goals:
 - no start before the other orchestrator packages merge
 tier: terra

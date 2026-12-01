@@ -17,7 +17,7 @@ approach: 'Online shadow: run all retrieval arms on each REPL spill-follow/conte
   closed-shape records.
 
   '
-acceptance: cd /workspace/repos/epyc-orchestrator && python3 -m pytest -q tests/unit/test_repl_trace_capture.py
+acceptance: python3 -m pytest -q tests/unit/test_repl_trace_capture.py
 non_goals:
 - no edit of ContextBundle.get body
 - no production enable

@@ -15,8 +15,7 @@ approach: 'K4: AutoKernel regrowth guard and CI repair (operator decision 2026-1
   C6-01, C5-14, C6-13, C3-11, C2-02, C6-16. The operator re-enables the workflow in GitHub (LOOP-93). Step: C2-04 with test.
 
   '
-acceptance: cd /workspace/repos/epyc-inference-research && python3 scripts/kernel_rnd/autokernel/check_regrowth_guards.py
-  --help
+acceptance: python3 scripts/kernel_rnd/autokernel/check_regrowth_guards.py --help
 non_goals:
 - no workflow re-enable
 tier: terra

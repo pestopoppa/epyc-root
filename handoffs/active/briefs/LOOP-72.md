@@ -17,7 +17,7 @@ approach: 'O1 stage B (backend failure semantics and streaming stop): A2-02 (fou
   per commit with a failing-then-passing test.
 
   '
-acceptance: cd /workspace/repos/epyc-orchestrator && python3 -m pytest -q tests/unit/test_llama_server.py
+acceptance: python3 -m pytest -q tests/unit/test_llama_server.py
 non_goals:
 - no lane de-duplication (D3)
 tier: terra

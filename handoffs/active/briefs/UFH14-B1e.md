@@ -15,7 +15,7 @@ approach: 'Port a non-terminal PROVISIONAL(answer) REPL primitive behind its own
   when off, test asserts that.
 
   '
-acceptance: cd /workspace/repos/epyc-orchestrator && python3 -m pytest -q tests/unit/test_repl_provisional_answer.py
+acceptance: python3 -m pytest -q tests/unit/test_repl_provisional_answer.py
 new_tests:
 - tests/unit/test_repl_provisional_answer.py
 non_goals:

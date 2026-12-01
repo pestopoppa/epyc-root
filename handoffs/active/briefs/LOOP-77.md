@@ -16,8 +16,7 @@ approach: 'K2: evaluator/execution integrity package (C4 findings were never adv
   defect before fixing. Kernel defects go to the champion fold, not here.
 
   '
-acceptance: cd /workspace/repos/epyc-inference-research && python3 -m pytest -q scripts/kernel_rnd/autokernel/evaluator -x
-  -q
+acceptance: python3 -m pytest -q scripts/kernel_rnd/autokernel/evaluator -x -q
 non_goals:
 - no llama.cpp patch
 tier: terra

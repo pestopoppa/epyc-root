@@ -17,7 +17,7 @@ approach: 'Rebuild soft_labels_embedded.npz, training_data.npz (526,661 x 1031) 
   test. Flags default OFF so nothing live depends.
 
   '
-acceptance: cd /workspace/repos/epyc-orchestrator && python3 -m pytest -q tests/unit/test_embed_soft_label_dims.py
+acceptance: python3 -m pytest -q tests/unit/test_embed_soft_label_dims.py
 new_tests:
 - tests/unit/test_embed_soft_label_dims.py
 non_goals:

@@ -14,8 +14,7 @@ approach: 'D10: AutoKernel remaining structure (controller, evaluator, execution
   verified: verify each first-hand. Step: C3-04 with test.
 
   '
-acceptance: cd /workspace/repos/epyc-inference-research && python3 -m pytest -q scripts/kernel_rnd/autokernel/controller -x
-  -q
+acceptance: python3 -m pytest -q scripts/kernel_rnd/autokernel/controller -x -q
 non_goals:
 - no work before K1-K3 merge
 tier: terra

@@ -19,7 +19,7 @@ approach: 'Question: with the harder 16+4 task set (hil15b_tasks.json, pass band
   Stop-on-answer when results DONE; futility on two infra failures.
 
   '
-acceptance: cd /workspace/repos/epyc-orchestrator && python3 -m pytest -q tests/unit/test_hil15b_v2_assets.py
+acceptance: python3 -m pytest -q tests/unit/test_hil15b_v2_assets.py
 non_goals:
 - no redraw of exposed units 03/05
 - no full-cohort completion claim

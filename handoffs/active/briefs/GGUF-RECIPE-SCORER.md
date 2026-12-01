@@ -15,7 +15,7 @@ approach: 'New scorer scripts/benchmark/gguf_recipe_scorer.py: per candidate ten
   the small-model end-to-end run is a separate operational step.
 
   '
-acceptance: cd /workspace/repos/epyc-inference-research && python3 -m pytest -q scripts/benchmark/test_gguf_recipe_scorer.py
+acceptance: python3 -m pytest -q scripts/benchmark/test_gguf_recipe_scorer.py
 new_tests:
 - epyc-inference-research:scripts/benchmark/test_gguf_recipe_scorer.py
 non_goals:

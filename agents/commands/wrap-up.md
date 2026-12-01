@@ -202,6 +202,8 @@ LEASE=(python3 scripts/coordination/serialized_push.py
        --lock-name wrapup
        --token-file "$WRAPUP_TOKEN_FILE")
 if [ -n "${WRAPUP_LOCK_DIR:-}" ]; then LEASE+=(--lock-dir "$WRAPUP_LOCK_DIR"); fi
+WRAPUP_TOKEN_CLEANUP=(python3 scripts/safety/wrapup_token_cleanup.py
+                      --token-dir "$WRAPUP_TOKEN_DIR")
 WRAPUP_LEASE_HELD=0
 
 wrapup_lease_acquire() {
@@ -226,16 +228,14 @@ wrapup_lease_cleanup() {
   trap - EXIT HUP INT TERM
   if ! wrapup_lease_release && [ "$rc" -eq 0 ]; then rc=1; fi
   if [ "$WRAPUP_LEASE_HELD" -eq 0 ]; then
-    rm -f -- "$WRAPUP_TOKEN_FILE"
-    rmdir -- "$WRAPUP_TOKEN_DIR" 2>/dev/null || true
+    "${WRAPUP_TOKEN_CLEANUP[@]}" 2>/dev/null || true
   fi
   exit "$rc"
 }
 
 wrapup_lease_finish() {
   wrapup_lease_release || return 1
-  rm -f -- "$WRAPUP_TOKEN_FILE"
-  rmdir -- "$WRAPUP_TOKEN_DIR" 2>/dev/null || true
+  "${WRAPUP_TOKEN_CLEANUP[@]}"
   trap - EXIT HUP INT TERM
 }
 

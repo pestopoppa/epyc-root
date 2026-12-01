@@ -16,8 +16,7 @@ approach: 'Adversarial review then merge of refactor/autopilot-gate (P2). B2-03 
   then merge via serialized_push.
 
   '
-acceptance: cd /workspace/repos/epyc-orchestrator && git merge-base --is-ancestor refactor/autopilot-gate-reviewed-01a16fc3
-  origin/main
+acceptance: git merge-base --is-ancestor refactor/autopilot-gate-reviewed-01a16fc3 origin/main
 non_goals:
 - do not touch evaluator files (that is P5/LOOP-78)
 tier: terra

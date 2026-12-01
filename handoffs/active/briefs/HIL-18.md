@@ -17,7 +17,7 @@ approach: 'Key, ranking and wrapper are built (6bb9dc05; run refuses without WIN
   10 eligible tasks are ranked or on futility. Role-ablation Shapley (HIL-18b) only if the ranking is usable.
 
   '
-acceptance: cd /workspace/repos/epyc-orchestrator && python3 scripts/trace/spectrum_replay.py report --help
+acceptance: python3 scripts/trace/spectrum_replay.py report --help
 non_goals:
 - no Shapley before ranking is judged usable
 tier: luna

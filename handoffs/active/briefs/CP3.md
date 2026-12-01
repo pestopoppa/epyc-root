@@ -14,8 +14,7 @@ approach: 'Wrap candidate output refs in _render_outputs in an explicit control/
   and update the verbatim-LIVE test to the new contract.
 
   '
-acceptance: cd /workspace/repos/epyc-orchestrator && python3 -m pytest tests/test_candidate_security.py::TestInContentInjectionGap
-  -q
+acceptance: python3 -m pytest tests/test_candidate_security.py::TestInContentInjectionGap -q
 non_goals:
 - No change to the assembly sanitizer; no live reviewer run
 tier: terra

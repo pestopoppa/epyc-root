@@ -16,7 +16,7 @@ approach: 'D2: API layer de-duplication of openai_compat and /chat (A1-05 at ope
   with HS-OD-4 (max_tokens) which edits the same loops.
 
   '
-acceptance: cd /workspace/repos/epyc-orchestrator && python3 -m pytest -q tests/unit/test_openai_compat_default_golden.py
+acceptance: python3 -m pytest -q tests/unit/test_openai_compat_default_golden.py
 non_goals:
 - no behaviour change without a golden update
 tier: terra

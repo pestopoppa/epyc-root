@@ -15,7 +15,7 @@ approach: 'D3 rest: inference hot path (llama_server lanes, _execute_turn, escal
   de-duplication. Requires O1 merged. Step: the cross-lane contract tests.
 
   '
-acceptance: cd /workspace/repos/epyc-orchestrator && python3 -m pytest -q tests/unit/test_llama_server.py tests/unit/test_inference_mixin.py
+acceptance: python3 -m pytest -q tests/unit/test_llama_server.py tests/unit/test_inference_mixin.py
 non_goals:
 - no de-dup before the contract tests pass
 tier: terra

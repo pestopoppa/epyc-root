@@ -16,7 +16,7 @@ approach: 'Handle store landed flag-gated (ORCHESTRATOR_REPL_HANDLES). Remaining
   through GraphHarness checkpoint/restore.
 
   '
-acceptance: cd /workspace/repos/epyc-orchestrator && python3 -m pytest -q tests/unit/test_codemode_handles_checkpoint_restore.py
+acceptance: python3 -m pytest -q tests/unit/test_codemode_handles_checkpoint_restore.py
 new_tests:
 - tests/unit/test_codemode_handles_checkpoint_restore.py
 non_goals:

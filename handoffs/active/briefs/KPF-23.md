@@ -14,7 +14,7 @@ approach: 'Decision, not measurement: id_slot pinning stays session-continuity o
   the closest check.
 
   '
-acceptance: cd /workspace/repos/epyc-orchestrator && python3 -m pytest -q tests/unit/test_prefix_cache_policy.py tests/unit/test_prefix_cache.py
+acceptance: python3 -m pytest -q tests/unit/test_prefix_cache_policy.py tests/unit/test_prefix_cache.py
 non_goals:
 - no new KV-6 measurement run
 - no change to chat lane slot handling

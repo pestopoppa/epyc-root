@@ -14,7 +14,7 @@ approach: 'Add context.search(): repl_view closure plus namespace key, op=''sear
   ContextBundle.search was LOW blast radius; do not touch get.
 
   '
-acceptance: cd /workspace/repos/epyc-orchestrator && python3 -m pytest -q tests/unit/test_oab7_context_bundle.py
+acceptance: python3 -m pytest -q tests/unit/test_oab7_context_bundle.py
 non_goals:
 - no default-on
 tier: luna

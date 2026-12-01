@@ -14,7 +14,7 @@ approach: 'Add a seeded k% sampling knob (review_sample_pct, default 100 = inert
   are deterministic. quick_mode tier wiring and fan-out effort-scaling stay separate follow-ups.
 
   '
-acceptance: cd /workspace/repos/epyc-orchestrator && python3 -m pytest tests/unit/test_review_sampling.py -q
+acceptance: python3 -m pytest tests/unit/test_review_sampling.py -q
 new_tests:
 - tests/unit/test_review_sampling.py
 non_goals:

@@ -14,7 +14,7 @@ approach: 'Bounded LPM bypass: a waiter with longer fp_history prefix match may 
   once here (absorbs KVU-6 / INF-05 KV-3).
 
   '
-acceptance: cd /workspace/repos/epyc-orchestrator && python3 -m pytest -q tests/unit/test_kpf22_fairness_contract.py tests/unit/test_prefix_index_admission.py
+acceptance: python3 -m pytest -q tests/unit/test_kpf22_fairness_contract.py tests/unit/test_prefix_index_admission.py
 non_goals:
 - do not tick KVU-6 or KV-3 boxes (other owners)
 tier: terra

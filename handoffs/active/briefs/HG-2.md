@@ -15,7 +15,7 @@ approach: 'Verifier-disagreement rule: reviewer vs a CONCLUSIVE gate conflict es
   with a truth-table unit test (reviewer verdict x gate state x conclusive flag).
 
   '
-acceptance: cd /workspace/repos/epyc-orchestrator && python3 -m pytest -q tests/unit/test_policy_reducer_disagreement.py
+acceptance: python3 -m pytest -q tests/unit/test_policy_reducer_disagreement.py
 new_tests:
 - tests/unit/test_policy_reducer_disagreement.py
 non_goals:

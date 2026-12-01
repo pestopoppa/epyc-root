@@ -15,7 +15,7 @@ approach: 'RESUME-6: before each K3 deletion stage, reconcile the current INF64 
   imports, python -m and subprocess argv; run it fresh at each stage and bind the reviewed HEAD.
 
   '
-acceptance: cd /workspace/repos/epyc-inference-research && python3 -m pytest -q scripts/kernel_rnd/autokernel/loop/test_prune_closure.py
+acceptance: python3 -m pytest -q scripts/kernel_rnd/autokernel/loop/test_prune_closure.py
 new_tests:
 - scripts/kernel_rnd/autokernel/loop/test_prune_closure.py
 non_goals:

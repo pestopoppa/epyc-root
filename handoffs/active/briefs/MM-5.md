@@ -25,7 +25,7 @@ approach: 'Add a max_pixels: int | None = None kwarg to VLDescribeAnalyzer.__ini
   New test: a 4000x3000 PIL image gets resized to <= max_pixels with sides % 28 == 0; max_pixels=None returns base64 of the
   original bytes exactly and reports (4000,3000); decoded resized dimensions equal the returned dimensions; 4000x100 and 100x4000
   images at max_pixels=784 stay within the cap with positive sides divisible by 28; estimate(896,896) == 1024.'
-acceptance: cd /workspace/repos/epyc-orchestrator && python3 -m pytest -q tests/unit/test_vl_describe_resize.py
+acceptance: python3 -m pytest -q tests/unit/test_vl_describe_resize.py
 new_tests:
 - epyc-orchestrator:tests/unit/test_vl_describe_resize.py
 non_goals:

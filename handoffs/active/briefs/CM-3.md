@@ -16,7 +16,7 @@ approach: 'Code landed flag-gated (ORCHESTRATOR_STRUCTURED_READ_ONLY). Remaining
   on success.
 
   '
-acceptance: cd /workspace/repos/epyc-orchestrator && python3 -m pytest -q tests/unit/test_codemode_shape_all_readonly.py
+acceptance: python3 -m pytest -q tests/unit/test_codemode_shape_all_readonly.py
 new_tests:
 - tests/unit/test_codemode_shape_all_readonly.py
 non_goals:

@@ -18,8 +18,8 @@ approach: 'Operator-approved flip. Make each C3 flag (repl_explicit_final_strict
   Gate: 35B CPU r2 latency gate and 27B GPU r2 stage 1 passed with picker p95 in budget. Acceptance is the flag-default test.
 
   '
-acceptance: cd /workspace/repos/epyc-orchestrator && python3 -m pytest -q tests/unit/test_codemode_prompt_v2.py tests/unit/test_codemode_stubs.py
-  tests/unit/test_codemode_explicit_final.py tests/unit/test_codemode_turn_memory.py
+acceptance: python3 -m pytest -q tests/unit/test_codemode_prompt_v2.py tests/unit/test_codemode_stubs.py tests/unit/test_codemode_explicit_final.py
+  tests/unit/test_codemode_turn_memory.py
 non_goals:
 - do not stop autopilot
 - no full-stack reload

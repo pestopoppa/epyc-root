@@ -15,7 +15,7 @@ approach: 'Three node tables use DOUBLE[1024]; CREATE IF NOT EXISTS will not alt
   taking the dimension from src.embedding_dims. First step: the engine ALTER test and a dimension-from-config change in routing_graph.py.
 
   '
-acceptance: cd /workspace/repos/epyc-orchestrator && python3 -m pytest -q tests/unit/test_routing_graph_dim.py
+acceptance: python3 -m pytest -q tests/unit/test_routing_graph_dim.py
 new_tests:
 - tests/unit/test_routing_graph_dim.py
 non_goals:

@@ -15,8 +15,7 @@ approach: 'Adversarial review then merge of refactor/scripts-cleanup (O6). First
   (27 ahead).
 
   '
-acceptance: cd /workspace/repos/epyc-orchestrator && git merge-base --is-ancestor refactor/scripts-cleanup-reviewed-01a16fc3
-  origin/main
+acceptance: git merge-base --is-ancestor refactor/scripts-cleanup-reviewed-01a16fc3 origin/main
 non_goals:
 - no edit of scripts/server/orchestrator_stack.py (live path)
 tier: terra

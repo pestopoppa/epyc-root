@@ -16,8 +16,7 @@ approach: 'K1 remaining: C1-24 (run.py:668, pyproject.toml:55, autokernel-guards
   a failing test, then fix.
 
   '
-acceptance: cd /workspace/repos/epyc-inference-research && python3 -m pytest -q scripts/kernel_rnd/autokernel/loop -x -q -k
-  validation_semantic
+acceptance: python3 -m pytest -q scripts/kernel_rnd/autokernel/loop -x -q -k validation_semantic
 non_goals:
 - no kernel (llama.cpp) patch
 tier: luna

@@ -14,7 +14,7 @@ approach: 'Confirmation-tier protocol: fully paired (same tasks, prompts, gramma
   the confirmation protocol driver (arms from a promotion list, pairing check refusing unpaired data, Holm) with unit tests.
 
   '
-acceptance: cd /workspace/repos/epyc-orchestrator && python3 -m pytest -q tests/unit/test_confirmation_tier_protocol.py
+acceptance: python3 -m pytest -q tests/unit/test_confirmation_tier_protocol.py
 new_tests:
 - tests/unit/test_confirmation_tier_protocol.py
 non_goals:

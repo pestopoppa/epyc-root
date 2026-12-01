@@ -17,7 +17,7 @@ approach: 'O8: orchestrator CI runs ONLY on pull_request and workflow_dispatch (
   run and exclusion list file.
 
   '
-acceptance: cd /workspace/repos/epyc-orchestrator && grep -q 'pull_request' .github/workflows/*.yml
+acceptance: grep -q 'pull_request' .github/workflows/*.yml
 non_goals:
 - no push-triggered workflows
 tier: terra

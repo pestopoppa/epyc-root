@@ -16,7 +16,7 @@ approach: 'Code is on orchestrator main (hardened C1 picker, pooled-embedder pro
   be regenerated from the v2 evidence. Stop when every stack model has a filed picker verdict or on futility. Feeds CODEMODE-REL-FLIP.
 
   '
-acceptance: cd /workspace/repos/epyc-orchestrator && python3 -m pytest -q tests/unit/test_tool_selector_codemode_ab.py
+acceptance: python3 -m pytest -q tests/unit/test_tool_selector_codemode_ab.py
 non_goals:
 - no default flips
 tier: luna

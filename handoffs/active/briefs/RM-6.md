@@ -14,7 +14,7 @@ approach: 'Question: evidence-first vs verdict-first field order in the review G
   rate; stop when N>=100 paired or futility. Prep: add the verdict-first grammar variant with a validity test.
 
   '
-acceptance: cd /workspace/repos/epyc-orchestrator && python3 -m pytest -q tests/unit/test_review_grammar_field_order.py
+acceptance: python3 -m pytest -q tests/unit/test_review_grammar_field_order.py
 new_tests:
 - tests/unit/test_review_grammar_field_order.py
 non_goals:

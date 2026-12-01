@@ -14,8 +14,7 @@ approach: 'Work on experimental/ear-kld-column-20261022 (fresh from production; 
   by a file-scoped g++ compile.
 
   '
-acceptance: cd /mnt/raid0/llm/llama.cpp-experimental && g++ -std=c++17 -Itools/perplexity tests/test-kld-mask.cpp -o /tmp/test-kld-mask
-  && /tmp/test-kld-mask
+acceptance: g++ -std=c++17 -Itools/perplexity tests/test-kld-mask.cpp -o /tmp/test-kld-mask && /tmp/test-kld-mask
 new_tests:
 - epyc-llama:tests/test-kld-mask.cpp
 non_goals:

@@ -16,7 +16,7 @@ approach: 'Source child VB-HG5-FORCE-SOURCE-CONFORMANCE accepted (force escalati
   step: list the response fields and add them additively behind the existing flag with goldens.
 
   '
-acceptance: cd /workspace/repos/epyc-orchestrator && python3 -m pytest -q tests/unit/test_v1_escalation.py tests/unit/test_v1_escalation_off_golden.py
+acceptance: python3 -m pytest -q tests/unit/test_v1_escalation.py tests/unit/test_v1_escalation_off_golden.py
 non_goals:
 - no activation or efficacy claim
 tier: luna

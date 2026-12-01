@@ -14,7 +14,7 @@ approach: 'D9: autopilot remaining structure (actions.py:1563,1703,1830 etc., pl
   the loop harness.
 
   '
-acceptance: cd /workspace/repos/epyc-orchestrator && python3 -m pytest -q tests/unit -x -q -k actions
+acceptance: python3 -m pytest -q tests/unit -x -q -k actions
 non_goals:
 - no evaluator file edits
 tier: terra

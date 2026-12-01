@@ -16,7 +16,7 @@ approach: 'Threshold policy from H4/H5 reliability-by-confidence-bucket curves, 
   thresholds stay observations until RC-6a merges.
 
   '
-acceptance: cd /workspace/repos/epyc-orchestrator && python3 -m pytest -q tests/unit/test_reliability_buckets.py
+acceptance: python3 -m pytest -q tests/unit/test_reliability_buckets.py
 new_tests:
 - tests/unit/test_reliability_buckets.py
 non_goals:

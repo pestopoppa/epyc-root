@@ -14,7 +14,7 @@ approach: 'Read-only audit, no inference. Add a test that walks every served rol
   that drops tools/tool_choice. Extend the source map doc with the table; unknown GGUF template identity stays listed as unverified.
 
   '
-acceptance: cd /workspace/repos/epyc-orchestrator && python3 -m pytest -q tests/unit/test_tool_rendering_route_table.py
+acceptance: python3 -m pytest -q tests/unit/test_tool_rendering_route_table.py
 new_tests:
 - epyc-orchestrator:tests/unit/test_tool_rendering_route_table.py
 non_goals:

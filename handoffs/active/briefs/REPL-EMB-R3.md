@@ -14,7 +14,7 @@ approach: 'Make LightweightGAT input_dim derive from src.embedding_dims (not 102
   a unit test; training after R2 dataset exists.
 
   '
-acceptance: cd /workspace/repos/epyc-orchestrator && python3 -m pytest -q tests/unit/test_lightweight_gat_dim_check.py
+acceptance: python3 -m pytest -q tests/unit/test_lightweight_gat_dim_check.py
 new_tests:
 - tests/unit/test_lightweight_gat_dim_check.py
 non_goals:
