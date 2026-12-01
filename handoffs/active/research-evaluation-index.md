@@ -10,7 +10,7 @@
 
 | ID | Track | Handoff | Next action | Deps |
 |----|-------|---------|-------------|------|
-| EVL-02 | model evaluation queue | [model-evaluation-queue.md](model-evaluation-queue.md) | Run C27-r3 MI210 Inkling-2-Mini live bench, verify INK2-PORT-2a 4D fa_mask oracle & run AMSB-C390-1 | — |
+| EVL-02 | model evaluation queue | [model-evaluation-queue.md](model-evaluation-queue.md) | Run untruncated 4k/8k MI210 Inkling-2-Mini IQ3_S quality, INK2-INKBLOT-ART/SLOTS & AMSB-C390-1 | — |
 | EVL-08 | canonical judge suite revamp | [benchmark-suites.md](benchmark-suites.md) | Coordinate CJ-13 live agreement/cost acceptance with its MI210 owner; retain CJ-16's separate cascade evaluation | — |
 | EVL-14 | eval tower verification | [eval-tower-program.md](eval-tower-program.md) | Run EV-JUDGE-FPR-1 & EV-4b/EV-25 on stack-up; close AEI-AP-RERUN-ARM | — |
 
