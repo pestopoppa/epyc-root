@@ -72,6 +72,7 @@
 
         **Box left open for the owner:** "verify discrimination" returned *not demonstrated*, and CJ-GATE
         decides adoption.
+      - **2026-12-01 (Checkpoint #51 partial — box stays `[ ]` OPEN pending `CJ-GATE` adoption & E22 `Q38FN`/`Next-80B` runs; `epyc-inference-research` `871f21ef3`, `scripts/analysis/cj_fleet_discrimination_audit.py`, `tests/test_cj_and_akx13a.py` `8/8` pytest PASS, `repos/epyc-inference-research/data/c26-campaign-20261130/CJ-DISCRIMINATION-AND-AKX13A.json`):** Audit verdict **`DISCRIMINATED`** on retained `gpqa_diamond_cot` (`n=198`): `v9` `Qwen3.8-27B-Q8_0` (`81.31%`) vs `Qwen3.6-27B-MTP-Q8_0` (`74.24%`) resolves (McNemar `p=0.028817`) and `letter n=198` `122B` (`55.05%`) resolves vs `35B-A3B` (`43.43%`, `p=0.005918`) and `38-27B` (`42.42%`, `p=0.004626`), while same-era champion pair (`27B-DFlash2` `76.77%` vs `35B-A3B-MTP` `79.80%`) stays unresolved (`p=0.405032`, `28` vs `8` truncations); emitted `E22` launch recipes for `Q38FN` & `Qwen3-Next-80B`.
 
 ### CJ-2 — LiveCodeBench (contamination-resistant via date-windowing; all six models publish it)
 - [ ] **CJ-2a. Acquire corpus** — a **post-cutoff v5/v6 date window**, not the cached 2023-05→2024-03 Steps (absorb 2b/2c/2d): size the v6 window on disk before downloading (cached release 8.8G / 400 rows; 158G headroom); record the execution requirement (code_exec_scorer.py + code_execution dispatch exist); wire a representative sample by the existing hard-slice construction (n=53 precedent).
@@ -98,6 +99,7 @@
       · NEEDS-OWNER: Create and ground the required brief sidecar; this audit lane may edit only this handoff.
       · class: inference
       · done when: A report compares at least two fleet models on the same local LiveCodeBench window under a window-specific benchmark key.
+      - **2026-12-01 (Checkpoint #51 partial — box stays `[ ]` OPEN [`INSUFFICIENT_FLEET_RUNS_NEEDS_INFERENCE`]; `epyc-inference-research` `871f21ef3`, `scripts/analysis/cj_fleet_discrimination_audit.py`, `tests/test_cj_and_akx13a.py` `8/8` pytest PASS, `repos/epyc-inference-research/data/c26-campaign-20261130/CJ-DISCRIMINATION-AND-AKX13A.json`):** `0` retained runs exist for post-cutoff `livecodebench_v6` (awaiting `CJ-2a` corpus acquisition; launch recipes emitted for `27B-DFlash2` & `35B-A3B-MTP`); on cached historical `livecodebench_hard` (`n=53`), `7` retained runs (`26.42%–56.60%`) yield `historical_window_status=DISCRIMINATED` separating fleet Qwen models from `Laguna-2.1` (`p<=0.041389`).
 
 ### CJ-3 — BFCL (execution-verified tool use; would replace the 9-question LLM-judged proxy)
 - [ ] **CJ-3d. Wire a representative sample** [inference] — note that the orchestrator's production tool path is
@@ -274,6 +276,7 @@
       · NEEDS-OWNER: Create and ground the required brief sidecar; this audit lane may edit only this handoff.
       · class: inference
       · done when: A report compares at least two fleet models on the same BFCL key and records the stated diagnostic coverage.
+      - **2026-12-01 (Checkpoint #51 partial — box stays `[ ]` OPEN [`INSUFFICIENT_FLEET_RUNS_NEEDS_INFERENCE`]; `epyc-inference-research` `871f21ef3`, `scripts/analysis/cj_fleet_discrimination_audit.py`, `tests/test_cj_and_akx13a.py` `8/8` pytest PASS, `repos/epyc-inference-research/data/c26-campaign-20261130/CJ-DISCRIMINATION-AND-AKX13A.json`):** `0` complete fleet arms exist on `bfcl_v3_native_supported_frame_local` (`27B`: `15/120` completed, `14` known, `6` passed, `java_90 UNKNOWN`; `35B`: `5/120` completed, `4` known, `3` passed, `java_85 UNKNOWN`; single-turn `35B` `13/14` vs `27B` `8/14` incomplete); launch recipes emitted pending `parse_error` fix.
 
 ### CJ-5 — Cross-cutting
 - [ ] **CJ-5a. Record every result under an explicit benchmark key** in the

@@ -313,6 +313,7 @@ coherent, 0 degenerate; skills a clean post-purge slate. Remaining items are fol
         would be cross-harness but not turn-aligned until replay drives a looped review.
         Running the replay itself needs inference, so this is gated on a window.
         · NEEDS-OWNER: brief sidecar absent; outside lane scope.
+      - 2026-12-01 (Checkpoint #51 partial — box stays `[ ]` OPEN pending live inference window for real-data replay [`PASS_CODE_READY_INFERENCE_GATED`]; `epyc-orchestrator` `fa0e1b77` pushed, `epyc-inference-research` `bacd03f40`, `repos/epyc-inference-research/data/c26-campaign-20261130/{UTM-P1A3-PAIRED-RUNS.json,orch_dec01_utm_p1a3.patch}`): Implemented & verified all 3 clauses — (a) read-only `ATTACH` multi-DB `paired_runs(db_paths=...)`, `merge_trace_dbs()`, `--preserve-trace-db`/`--attach-trace-db` preserving default TM-8 `unlink()`; (b) `src/trace/pairing.py` (`CorpusBridge`, `task_fingerprint`/`corpus_item_id`, `bridge=True`); (c) `turn_ordinal` pass-through, `--looped-review`, `align_null_turns=True` (`90 + 269 = 359` pytest + `3` direct `asyncio.run()` tests PASS, `0` ruff).
   - [ ] **UTM-LB2.2 — Ingest projector events into the unified trace store** (`src/trace/`, new EventSource for
     dev-harness events, detail_json passthrough, dedupe on (source_path, source_line)), private DB path only.
     · NEEDS-OWNER: brief sidecar absent; outside lane scope.
