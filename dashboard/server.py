@@ -109,6 +109,7 @@ import urllib.error
 import urllib.request
 
 
+from dataclasses import replace
 from datetime import datetime, timedelta, timezone
 
 
@@ -771,16 +772,30 @@ def board_payload(*, force: bool = False) -> dict:
         "board", panels.live(populated=any(
             bool(v) for v in columns.values()) if isinstance(columns, dict)
             else bool(columns)))
-    # The served checkout's identity travels with the board, so the page can name the
-    # commit it is showing and how far behind origin/main that commit is.
-    payload["_freshness"]["view"] = _view_state()
+    # The served checkout's identity and refresh freshness travel with the board,
+    # so the page can name the commit it is showing and alarm when refresh stalls.
+    view_state = _view_state()
+    view_env = _evaluate_hub_view(view_state, now=now)
+    payload["_freshness"]["view"] = {
+        **view_state,
+        "staleness_class": view_env["staleness_class"],
+        "age_s": view_env["age_s"],
+        "reporting": view_env["reporting"],
+        "data_health": view_env["data_health"],
+        "data_errors": view_env.get("data_errors") or [],
+        "stale_alarm": view_env["stale_alarm"],
+        "stale_reason": view_env["stale_reason"],
+        "thresholds": view_env["thresholds"],
+    }
     return payload
 
 
+HUB_VIEW_MARKER = os.environ.get("HUB_VIEW_MARKER", ".epyc-view-readonly")
 VIEW_STATUS_PATH = REPO / ".git" / "epyc-view-refresh.json"
 _VIEW_TTL_S = 30.0
 _view_cache: dict | None = None
 _view_cache_ts = 0.0
+_view_cache_repo: str | None = None
 _view_lock = threading.Lock()
 
 
@@ -799,27 +814,61 @@ def _view_state(*, force: bool = False) -> dict:
 
     ``behind`` compares against the local origin/main ref, which only moves when a fetch
     succeeds, so it reads 0 over a dead fetch. ``refresh`` is what catches that.
+    Git metadata is TTL-cached for ``_VIEW_TTL_S``; the status file and marker are
+    read fresh on every call so staleness/recovery updates immediately.
     """
-    global _view_cache, _view_cache_ts
+    global _view_cache, _view_cache_ts, _view_cache_repo
+    repo_key = str(REPO)
     with _view_lock:
         now = time.time()
-        if not force and _view_cache is not None and (now - _view_cache_ts) < _VIEW_TTL_S:
-            return dict(_view_cache)
-        head = _git_out("rev-parse", "HEAD")
-        origin = _git_out("rev-parse", "origin/main")
-        behind = _git_out("rev-list", "--count", "HEAD..origin/main")
-        committed = _git_out("log", "-1", "--format=%ct", "HEAD")
-        # In a linked worktree ``.git`` is a file, so "no report" is the path not being one.
-        present, status, err = ((False, None, None) if not VIEW_STATUS_PATH.is_file() else
-                                _read_json_object(VIEW_STATUS_PATH, "hub view refresh status"))
-        state = {
-            "head": head, "origin_main": origin,
-            "behind": int(behind) if behind and behind.isdigit() else None,
-            "head_committed_at": int(committed) if committed and committed.isdigit() else None,
-            "refresh": status, "refresh_present": present, "refresh_error": err,
-        }
-        _view_cache, _view_cache_ts = state, now
-        return dict(state)
+        if (force or _view_cache is None or _view_cache_repo != repo_key
+                or (now - _view_cache_ts) >= _VIEW_TTL_S):
+            head = _git_out("rev-parse", "HEAD")
+            origin = _git_out("rev-parse", "origin/main")
+            behind = _git_out("rev-list", "--count", "HEAD..origin/main")
+            committed = _git_out("log", "-1", "--format=%ct", "HEAD")
+            _view_cache = {
+                "head": head,
+                "origin_main": origin,
+                "behind": int(behind) if behind and behind.isdigit() else None,
+                "head_committed_at": int(committed) if committed and committed.isdigit() else None,
+            }
+            _view_cache_ts = now
+            _view_cache_repo = repo_key
+        git_state = dict(_view_cache)
+    # In a linked worktree ``.git`` is a file, so "no report" is the path not being one.
+    if not VIEW_STATUS_PATH.is_file():
+        present, status, err, refresh_mtime = False, None, None, None
+    else:
+        present, status, err = _read_json_object(VIEW_STATUS_PATH, "hub view refresh status")
+        try:
+            refresh_mtime = VIEW_STATUS_PATH.stat().st_mtime
+        except OSError:
+            refresh_mtime = None
+    return {
+        **git_state,
+        "is_view": (REPO / HUB_VIEW_MARKER).is_file(),
+        "refresh": status,
+        "refresh_present": present,
+        "refresh_error": err,
+        "refresh_mtime": refresh_mtime,
+    }
+
+
+def _hub_view_source_for_request() -> panels.PanelSource:
+    """Return the hub_view PanelSource, honouring optional HUB_VIEW_STALE_S override."""
+    src = panels.source("hub_view")
+    raw = os.environ.get("HUB_VIEW_STALE_S")
+    if not raw:
+        return src
+    try:
+        stale_s = float(raw)
+    except ValueError:
+        return src
+    if not math.isfinite(stale_s) or stale_s <= 0 or stale_s > panels.MAX_STALE_S:
+        return src
+    warn_s = min(src.warn_s or stale_s, stale_s)
+    return replace(src, warn_s=warn_s, stale_s=stale_s, silent_after_s=stale_s)
 
 
 def _hub_view_observation(state: dict) -> panels.Observation:
@@ -831,29 +880,85 @@ def _hub_view_observation(state: dict) -> panels.Observation:
             artifact_present=False,
             detail="no refresh report in this checkout (not a view, or the supervisor's "
                    "pinned refresh_hub_view.sh predates the report)")
+    ts = _parse_semantic_timestamp(status.get("attempted_at"))
+    if ts is None:
+        return panels.Observation(
+            artifact_present=True,
+            timestamp=None,
+            source="attempted_at",
+            populated=True,
+            detail="hub view refresh report malformed: missing or invalid 'attempted_at'",
+        )
+    mtime = state.get("refresh_mtime")
+    if isinstance(mtime, (int, float)) and not isinstance(mtime, bool) and (ts - mtime) > 60.0:
+        effective_ts = float(mtime)
+        ts_source = "attempted_at (file_mtime older)"
+    else:
+        effective_ts = ts
+        ts_source = "attempted_at"
     return panels.Observation(
         artifact_present=True,
-        timestamp=_parse_semantic_timestamp(status.get("attempted_at")),
-        source="attempted_at", populated=True, detail=status.get("detail"))
+        timestamp=effective_ts,
+        source=ts_source,
+        populated=True,
+        detail=status.get("detail"),
+    )
 
 
-def hub_view_payload() -> dict:
-    """``/api/hub_view`` -- which commit the hub serves and whether its refresh works."""
-    state = _view_state()
-    out = dict(state)
-    env = _panel_envelope("hub_view", _hub_view_observation(state))
+def _evaluate_hub_view(state: dict, *, now: float | None = None) -> dict:
+    """Build the hub_view freshness envelope + stale-alarm / data-health flags."""
+    src = _hub_view_source_for_request()
+    env = _panel_envelope("hub_view", _hub_view_observation(state), now=now, source_override=src)
     status = state.get("refresh")
     errors = []
     if state.get("refresh_error"):
         errors.append(state["refresh_error"])
-    elif isinstance(status, dict) and status.get("ok") is False:
-        errors.append(f"hub view refresh failed at {status.get('stage')}: "
-                      f"{status.get('detail')} (served head {str(state.get('head'))[:12]})")
+    elif status is None:
+        if state.get("is_view"):
+            errors.append(
+                "hub view refresh report missing (.git/epyc-view-refresh.json) on read-only "
+                "view — supervisor/refresher has not reported"
+            )
+    elif isinstance(status, dict):
+        if _parse_semantic_timestamp(status.get("attempted_at")) is None:
+            errors.append("hub view refresh report malformed: missing or invalid 'attempted_at'")
+        if status.get("ok") is False:
+            errors.append(f"hub view refresh failed at {status.get('stage')}: "
+                          f"{status.get('detail')} (served head {str(state.get('head'))[:12]})")
+    else:
+        errors.append("hub view refresh report malformed (not an object)")
+
+    is_stale = (
+        env.get("staleness_class") == panels.CLASS_STALE
+        or (env.get("watchdog") or {}).get("state") in panels.WATCHDOG_ALARMS
+    )
+    if is_stale:
+        attempted = status.get("attempted_at") if isinstance(status, dict) else None
+        stale_msg = (
+            f"hub view refresh report stopped advancing ({env.get('age_s')}s old, "
+            f"threshold {src.stale_s}s; last attempted_at {attempted})"
+        )
+        env["stale_alarm"] = True
+        env["stale_reason"] = stale_msg
+    elif errors:
+        env["stale_alarm"] = True
+        env["stale_reason"] = errors[0]
+    else:
+        env["stale_alarm"] = False
+        env["stale_reason"] = None
+
     if errors:
         env["data_health"], env["data_errors"] = "degraded", errors
     else:
         env["data_health"] = "ok"
-    out["_freshness"] = env
+    return env
+
+
+def hub_view_payload(*, now: float | None = None) -> dict:
+    """``/api/hub_view`` -- which commit the hub serves and whether its refresh works."""
+    state = _view_state()
+    out = dict(state)
+    out["_freshness"] = _evaluate_hub_view(state, now=now)
     return out
 
 
@@ -2043,9 +2148,17 @@ def health_payload() -> dict:
         env = envs[name]
         if env.get("data_health") != "degraded":
             continue
-        entry = {"panel": name, "verdict": panels.STATUS_DEGRADED,
-                 "why": "; ".join(env.get("data_errors") or []), "gates_health": True}
-        verdict["attention"].append(entry)
+        why = "; ".join(env.get("data_errors") or [])
+        existing = next((a for a in verdict["attention"] if a.get("panel") == name), None)
+        if existing is not None:
+            existing["verdict"] = panels.STATUS_DEGRADED
+            if why and why not in existing["why"]:
+                existing["why"] = f"{existing['why']}; {why}"
+            entry = existing
+        else:
+            entry = {"panel": name, "verdict": panels.STATUS_DEGRADED,
+                     "why": why, "gates_health": True}
+            verdict["attention"].append(entry)
         if verdict["status"] != panels.STATUS_DEGRADED:
             verdict.update(status=panels.STATUS_DEGRADED, status_set_by=entry, worst=entry)
     return {

@@ -295,11 +295,16 @@ _PANEL_SOURCE_CATALOG = _index((
             "this checkout has no refresh report: it is not the read-only view, or the "
             "supervisor still runs a pinned refresh script older than the report. The board "
             "still renders, but nothing here can say whether the fetch that advances it works."),
-        warn_s=_HOUR,
-        stale_s=6 * _HOUR,
+        warn_s=10 * _MINUTE,
+        stale_s=30 * _MINUTE,
+        silent_after_s=30 * _MINUTE,
+        watched=True,
         gates_health=True,
         absence_is_anomalous=False,
-        notes="A failed fetch or checkout is data health (degraded), independent of age.",
+        notes="refresh_hub_view.sh runs every ~180s; >30m without advancing attempted_at "
+              "means the supervisor/refresher died. A failed fetch/checkout, malformed report, "
+              "missing attempted_at, or missing report on a marked read-only view is data "
+              "health (degraded), independent of age.",
     ),
     PanelSource(
         panel="handoff_graph",

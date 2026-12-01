@@ -93,6 +93,12 @@
   .flow-spark .b{flex:1;min-width:3px;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
   .flow-spark .b i{display:block;border-radius:1px}
   .flow-foot{font-size:11px;color:var(--muted);margin-top:8px}
+  .flow-foot.alarm{color:#fca5a5}
+  .view-alarm{margin:0 0 16px;padding:10px 14px;border:1px solid var(--p0);border-radius:8px;
+    background:rgba(248,81,73,.12);color:#fca5a5;font-size:12.5px;font-weight:600;line-height:1.4}
+  .view-alarm .va-tag{display:inline-block;padding:1px 6px;border-radius:4px;
+    background:var(--p0);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.4px;
+    text-transform:uppercase;margin-right:8px}
 
   /* backlog banner */
   .backlog{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--border);
@@ -338,6 +344,7 @@
 <script defer src="/nav.js"></script>
 
 <main>
+  <div class="view-alarm" id="flow-view-alarm" role="alert" hidden></div>
   <section class="flow">
     <h2>Flow — is the backlog moving?</h2>
     <p class="why">Tasks closed vs newly filed, from handoff commits. Net = filed − closed;
@@ -678,22 +685,59 @@ function flowVerdict(delta){
   if(delta>0) return "open stock growing";
   return "open stock unchanged";
 }
+function viewAlarmMessage(view){
+  if(!view) return "";
+  if(view.stale_alarm && view.stale_reason) return String(view.stale_reason);
+  if(view.refresh_error) return String(view.refresh_error);
+  if(Array.isArray(view.data_errors) && view.data_errors.length) return view.data_errors.join("; ");
+  const r = view.refresh;
+  if(r && r.ok===false) return "REFRESH FAILED at "+r.stage+(r.detail?" — "+r.detail:"");
+  if(view.staleness_class==="stale"){
+    const age = view.age_s!=null ? Math.round(view.age_s)+"s old" : "age unknown";
+    return "hub view refresh report is stale ("+age+")";
+  }
+  if(view.is_view && view.refresh_present===false) return "hub view refresh report missing on read-only view";
+  return "";
+}
 function viewLine(view, win){
   const bits=[];
+  const alarm = viewAlarmMessage(view);
   if(view && view.head){
     bits.push("serving commit "+view.head.slice(0,10));
-    if(view.behind!=null) bits.push(view.behind+" behind origin/main");
+    if(alarm){
+      bits.push(view.behind!=null && view.behind>0
+        ? view.behind+"+ behind origin/main (UNVERIFIED — view refresh alarm)"
+        : "behind origin/main UNKNOWN (view refresh alarm — local ref may be frozen)");
+    } else if(view.refresh_present===false){
+      bits.push((view.behind!=null ? view.behind+" behind local origin/main" : "origin/main distance unknown")+" (no refresh report)");
+    } else if(view.behind!=null){
+      bits.push(view.behind+" behind origin/main");
+    }
   } else { bits.push("served commit unknown"); }
   const r = view && view.refresh;
   if(r && r.ok===false) bits.push("REFRESH FAILED at "+r.stage);
+  if(alarm && (!r || r.ok!==false)) bits.push("ALARM: "+alarm);
   if(r && r.last_regen_at) bits.push("artifacts regenerated "+r.last_regen_at);
   if(win && win.as_of) bits.push("flow as of "+win.as_of+(win.commit?" ("+String(win.commit).slice(0,10)+")":""));
   return bits.join(" · ");
 }
 function renderFlow(win, act, view){
-  const head=$("#flow-head"), rows=$("#flow-rows"), spark=$("#flow-spark"), viewEl=$("#flow-view");
+  const head=$("#flow-head"), rows=$("#flow-rows"), spark=$("#flow-spark"), viewEl=$("#flow-view"), alarmEl=$("#flow-view-alarm");
   if(!head) return;
-  if(viewEl) viewEl.textContent = viewLine(view, win);
+  const alarm = viewAlarmMessage(view);
+  if(alarmEl){
+    if(alarm){
+      alarmEl.hidden = false;
+      alarmEl.innerHTML = '<span class="va-tag">STALE VIEW ALARM</span>' + esc(alarm);
+    } else {
+      alarmEl.hidden = true;
+      alarmEl.textContent = "";
+    }
+  }
+  if(viewEl){
+    viewEl.textContent = viewLine(view, win);
+    viewEl.classList.toggle("alarm", Boolean(alarm));
+  }
   head.innerHTML = "";
   if(!win || win.available===false || !win.rollups || !win.rollups["7d"]){
     head.innerHTML = '<span class="nt bad">flow unavailable</span> <span class="muted">'+
