@@ -169,13 +169,14 @@
     is absent; the patches and an executable launcher need recovery or recreation. The 2026-10-22
     hold applies to a 1017-model run until the stated AutoKernel work is complete.
   - 2026-11-30 (Checkpoint #9, `/mnt/raid0/llm/tmp/c26-campaign-20261130/{ds41f_engram_prof_decode.json,ds41f_host_prof_decode.json,ds41f_cpu_prof_decode.json}`): Live level-2 Engram profiling (`op_profiler=resolved`, `fault_source=getrusage_thread`, `decode_us_per_token=131,173.9 us`, `host` `28llm_graph_input_dsv41_engram=7.47 us/tok`) measured `GATHER_ROWS_E4M3_E8M0` at `11.5 us / 131,174 us = 0.009%` of decode (`0` page faults) and `0.02%` overall — decisively below the `1%` exoneration bar in `DS41-W-15`. Settled CLOSED: zero Engram caching warranted.
-- [ ] **DS41-W-17** DS41-C14 — `--node-profile` is opt-in in `run.py` (default OFF) because run.py's hermetic
+- [x] **DS41-W-17** DS41-C14 — `--node-profile` is opt-in in `run.py` (default OFF) because run.py's hermetic
   fixtures would gain a real build + a second launch if it defaulted on. Make the fixtures opt out
-  explicitly, then flip the default so no future campaign can launch without the instrument.
+  explicitly, then flip the default so no future campaign can launch without the instrument. ✅ 2026-12-01 DONE (`epyc-inference-research` `ebb40d4c8`, `repos/epyc-inference-research/data/c26-campaign-20261130/DS41-W17-W19-NODE-PROFILE-AND-DRYRUN-COR.json`): hermetic fixtures opt out via `--no-node-profile` (`serial_roster.py` updated) and `--node-profile` flipped default ON (`True`) in `run_args.py` (`82/82` pytest + `49/49` CPU caller suite + `0` new ruff).
+  - 2026-12-01 (Checkpoint #42 CLOSED — `epyc-inference-research` `ebb40d4c8`, `repos/epyc-inference-research/data/c26-campaign-20261130/DS41-W17-W19-NODE-PROFILE-AND-DRYRUN-COR.json`): Flipped `--node-profile` to `argparse.BooleanOptionalAction` (`default=True`) in `scripts/kernel_rnd/autokernel/loop/run_args.py`, added `--no-node-profile` to `serial_roster.py` common-args `switches`, and updated CPU hermetic fixtures (`test_existing_cpu_run.py`, `test_cpu_screen.py`, `test_runtime_arms.py`, `test_matched_serving.py`) to pass `--no-node-profile` (`82/82` pytest + `49/49` CPU caller suite + `0` new ruff).
 - [ ] **DS41-W-18** DS41-C15 — `node_profile` semantics under speculation: `llama-host-prof` counts one batched
   verify call as `n_eval=1`, so `decode_us_per_token` is per graph eval, not per token, when DSpark
   is on (carried as a limitation string; needs a no-drafter cross-check to state the ratio).
-- [ ] **DS41-W-19** DS41-C27 — **The dry run must check the store's champion of record against the anchor.** Run 9's dry run
+- [x] **DS41-W-19** DS41-C27 — **The dry run must check the store's champion of record against the anchor.** Run 9's dry run
   returned rc=0, and the live launch was then refused on COR `ebb68dc55` ≠ anchor `5a60152ae`. A refusal found
   only at launch costs an off-hours window. Fix: `serial_run --dry-run` (and `run.py`'s dry path) reads the store's
   COR the same way the live preflight does and fails with the same refusal text. The failure should name the two
@@ -183,7 +184,7 @@
   resolved anchor makes the dry run exit non-zero with that reason; a matching store passes.
   **Still open 2026-09-25.** Run 10's re-anchor on `00d118d44` took the fresh-store route again, by hand (the old
   store is archived as `store-run9d-cor-5a60152ae/`). Nothing in the dry run checked the COR, so this is the second
-  anchor change that relied on a manual comparison.
+  anchor change that relied on a manual comparison. ✅ 2026-12-01 DONE (`epyc-inference-research` `ebb40d4c8`, `repos/epyc-inference-research/data/c26-campaign-20261130/DS41-W17-W19-NODE-PROFILE-AND-DRYRUN-COR.json`): unified `_cor_mismatch_refusal()` across `--dry-run` and live preflight naming both remedies (DS41-C13 fresh-store route & anchor rebind) with focused mismatch/match regression tests (`82/82` pytest + `0` new ruff).
   - *(2026-11-02 verification.)* Current research `scripts/kernel_rnd/autokernel/loop/run.py`
     `_dry_run_accumulator_and_resume` checks the stored COR against the resolved anchor and refuses a
     mismatch without a verified COR build; matching COR is accepted. The dry-path caller invokes it.
@@ -191,6 +192,7 @@
     assert mismatch refusal text or acceptance without an override. The refusal offers original
     `--cor-build` / `--resume-run`, not the requested fresh-store / rebind-anchor remedies. Keep C27
     open for the missing diagnostic guidance and focused regression cases; the core guard exists.
+  - 2026-12-01 (Checkpoint #42 CLOSED — `epyc-inference-research` `ebb40d4c8`, `repos/epyc-inference-research/data/c26-campaign-20261130/DS41-W17-W19-NODE-PROFILE-AND-DRYRUN-COR.json`): Extracted shared `_cor_mismatch_refusal()` in `scripts/kernel_rnd/autokernel/loop/run.py` used identically by `--dry-run` (`_dry_run_check_cor` via `_dry_run_accumulator_and_resume` / `_dry_run_cor_for_restore`) and live preflight, naming both remedies (DS41-C13 fresh-store route `--new-store` and anchor rebind) with focused mismatch/match regression tests in `test_ds41_w19_w17_dryrun_and_node_profile.py` (`82/82` pytest + `0` new ruff).
 - **[declined: ws58 2026-11-03 content-review: superseded — runs 10m and later ran on newer anchors; the first-results read has no consumer now]** DS41-C33 — **Read run 10's first results on anchor `00d118d44`.**
   - The half-screen floor is written. Compare its interval and between-launch SD with `5a60152ae`'s 5.789%
     (2.91-9.55%): the loader changed, the decode kernels did not.
