@@ -13,7 +13,7 @@
 | ID | Track | Handoff | Next action | Deps |
 |----|-------|---------|-------------|------|
 | INF-06 | autokernel research loop | [autokernel-loop.md](autokernel-loop.md) | Apply AK-CHAIN-ABT-FUTILITY patch after D9-ack; run AK-BW-27B & AK-RF-A3B-Q8_1-FOLD | INF-48 |
-| INF-65 | autokernel aggregate candidate (champion) | [kernel-champion-and-promotion.md](kernel-champion-and-promotion.md) | Run C27-r3 dc7f6eb49/10829 GPU 3p/16c-KLD gates & C19-AK-H15-GATE-27B-A3B probe | INF-06, INF-50 |
+| INF-65 | autokernel aggregate candidate (champion) | [kernel-champion-and-promotion.md](kernel-champion-and-promotion.md) | Run C27-r4 e46ef8f8a/10849 MI210 champion gate & PFXC-ID-REPLICA-1 CPU quarter half | INF-06, INF-50 |
 | INF-82 | autokernel akx program (keep gate + all dims) | [autokernel-akx-program.md](autokernel-akx-program.md) | Run AKX-P2d W3 CPU floor, AKX-P3a confirmation rows (post-hold) & AKX-ALL-3..34 | INF-06, INF-65 |
 | INF-83 | v11 promotion checklist | [v11-promotion-checklist.md](v11-promotion-checklist.md) | Hold until operator v11 cutover; C26 ce91b69d2/10817 stores + 59536262b/ce91b69d2 + durable data/c26-campaign-20261130 logged | INF-65 |
 | INF-70 | cpu decode roofline program | [cpu-decode-roofline-program.md](cpu-decode-roofline-program.md) | Run C27-r3 vs v10 quiet 48T/96T 3p/16c-KLD gates (C25-CPU-P0-STACK-CONFIRM) & Q38P-1-POST1129 | INF-65 |
