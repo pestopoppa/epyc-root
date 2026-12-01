@@ -26,6 +26,10 @@ Control how far the orchestrator can escalate requests through the model tier ch
 | `/escalation B1` | `x_max_escalation` | `"B1"` |
 | `/escalation B2` | `x_max_escalation` | `"B2"` |
 | `/escalation full` | (remove `x_max_escalation`) | — |
+| Per-request escalation switch | `x_escalation` | `"auto"` / `"off"` / `"architect_general"` / `"force_architect_general"` |
+| Harness-agnostic override | `x_escalation_override` | `"auto"` / `"force"` / `"suppress"` |
+| Boolean force / suppress | `x_force_escalation`, `x_suppress_escalation` | `true` / `false` (HTTP 422 on conflicts) |
+| Safety evaluation context | `x_action_context`, `x_verifier_disagreement` | structured HG-3 / HG-2 context objects (fail-closed against suppress) |
 
 ## Escalation Tiers
 
