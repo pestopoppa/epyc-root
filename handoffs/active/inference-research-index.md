@@ -13,13 +13,13 @@
 | ID | Track | Handoff | Next action | Deps |
 |----|-------|---------|-------------|------|
 | INF-06 | autokernel research loop | [autokernel-loop.md](autokernel-loop.md) | Apply AK-CHAIN-ABT-FUTILITY patch after D9-ack; run AK-LOOP-BLOAT-TRIM, AK-lineage-S2 & AK-BW-27B | INF-48 |
-| INF-65 | autokernel aggregate candidate (champion) | [kernel-champion-and-promotion.md](kernel-champion-and-promotion.md) | Run C27-r2 16ba80e29/10824 3p/16c-KLD gates & C19-AK-H15-GATE-27B-A3B probe | INF-06, INF-50 |
+| INF-65 | autokernel aggregate candidate (champion) | [kernel-champion-and-promotion.md](kernel-champion-and-promotion.md) | Run C27-r2 d76495246/10825 GPU 3p/16c-KLD gates & C19-AK-H15-GATE-27B-A3B probe | INF-06, INF-50 |
 | INF-82 | autokernel akx program (keep gate + all dims) | [autokernel-akx-program.md](autokernel-akx-program.md) | Run Q38FN-INDEXER-TOPK-CPU r2 d32k/64k profile, draft-FA sweep & AKX-P2d W3 floor | INF-06, INF-65 |
 | INF-83 | v11 promotion checklist | [v11-promotion-checklist.md](v11-promotion-checklist.md) | Hold until operator v11 cutover; C26 ce91b69d2/10817 stores + 59536262b/ce91b69d2 + durable data/c26-campaign-20261130 logged | INF-65 |
 | INF-70 | cpu decode roofline program | [cpu-decode-roofline-program.md](cpu-decode-roofline-program.md) | Run C27 vs v10 quiet 48T/96T 3p/16c-KLD gates (C25-CPU-P0-STACK-CONFIRM) & Q38P-1-POST1129 | INF-65 |
 | INF-77 | deepseek v41 flash evaluation | [deepseek-v41-flash-evaluation.md](deepseek-v41-flash-evaluation.md) | Finish C24-MOE-CACHE-CPUSHARE-SMOKE paired verdict (POST1129-DS41-RECHECK CLOSED: pure-CPU 90.66 batched / 84.30 HTTP mmap t/s) | INF-48, RTG-58 |
 | INF-79 | conversation stack (speech) | [speech-and-multimodal.md](speech-and-multimodal.md) | Qualify the repaired STT5 offline scorer, retain filed WER, then finish STT3 acceptance and STT7 predictions | — |
-| INF-80 | exl3 cpu mi210 implementation | [quantization-and-low-bit.md](quantization-and-low-bit.md) | Run QUANT-HEAD-1 six-task eval, EXL3-LB1b-C23, GGUF-RECIPE-REFTRACES & NARIQ-TRACE-CORPUS-1 Qwen3-4B gen | — |
+| INF-80 | exl3 cpu mi210 implementation | [quantization-and-low-bit.md](quantization-and-low-bit.md) | Run NARIQ-IMX-1 masked KLD sweep, QUANT-HEAD-1 six-task eval, EXL3-LB1b-C23 & GGUF-RECIPE-REFTRACES | — |
 | INF-45 | numa placement and contention program | [numa-placement-and-contention.md](numa-placement-and-contention.md) | Run POST1129-NUMA-TOPOLOGY Q38FN/A3B 96T sweep (DS41F mmap 4-node interleave recipe verified: 12.42s load, 84.30 t/s steady) | — |
 | INF-48 | rocm verify profile backend | [rocm-kernel-authoring.md](rocm-kernel-authoring.md) | Finish C25-RF7-V2-SHARED-KV d32k/128k, C24-HIP-DPP-REDUCE & GV-MINMAX-PERSEQ-SPLIT on C27 a57f61826 | — |
 | INF-50 | speculative decoding mtp refresh | [speculative-decoding.md](speculative-decoding.md) | Run DRAFT-HEAD-SVD-WIRE, finish POST1129-CPU-SPECDEC-RECAL d32k/96T CI95 & update model_registry.yaml | — |

@@ -76,7 +76,7 @@
       · done when: unit tests cover the region/numa rewrite and the 3/2/1 fallback, and one dry-run plus one
         granted calibration row shows ≥ 2 concurrent streams each within 95 % of solo bandwidth.
         [no-belief: planning]
-- [ ] **AK-RSM-1 — make stop/resume an explicit controller contract before the next long campaign.** [non-inference]
+- [x] **AK-RSM-1 — make stop/resume an explicit controller contract before the next long campaign.** [non-inference] ✅ 2026-12-01 DONE (`epyc-inference-research` `ee2d65db7`, `scripts/kernel_rnd/autokernel/{stage_runner_wiring.py,test_stage_runner_wiring.py}`, `repos/epyc-inference-research/data/c26-campaign-20261130/AK-RSM-1.json`): routed all 4 live standalone work kinds (`runtime_comparison`, `calibration_preparation`, `profile_preparation`, `actor_preparation`) + 5-stage `SourceBuildExecutionOwner` + full 9-stage `LiveCampaignStageController` & native recovery authorities through `StageRunner` with `StopLatch` in `UnifiedCampaignDriver.tick` and versioned `carry_forward` receipts (`+10` net `loop/` LOC; `173/173` core + `278` extended pytest PASS, `0` failed, `ruff` clean).
       Persist content-addressed stage receipts for assignment → planner → critic → authorization →
       build → correctness → attribution → runner → classification; add a graceful stop latch and
       same-graph restart tests proving completed stages never repeat. Graph upgrades use a
@@ -84,6 +84,7 @@
       · history: notes moved to autokernel-loop-box-history-20261122.md
       · done when: live executors run through `StageRunner`, the stop latch is checked in `UnifiedCampaignDriver.tick`, and a versioned carry-forward receipt exists for graph upgrades.
       · 2026-11-23 PARTIAL: research `6cc74b0ddcc5` persists the standalone stop request and hardens receipt, carry and interrupted-intent checks; 58 targeted tests pass. Choice: fence an interrupted intent until its owner is reconciled. Still open: route the real live executors and their native recovery authorities through `StageRunner`, with same-graph restart coverage of those real paths. [no-belief: software]
+  - 2026-12-01 (Checkpoint #23 CLOSED — `epyc-inference-research` `ee2d65db7`, `scripts/kernel_rnd/autokernel/{stage_runner_wiring.py,test_stage_runner_wiring.py}`, `repos/epyc-inference-research/data/c26-campaign-20261130/AK-RSM-1.json`): Routed all 4 live standalone work kinds (`runtime_comparison`, `calibration_preparation`, `profile_preparation`, `actor_preparation`) + 5-stage `SourceBuildExecutionOwner` + full 9-stage `LiveCampaignStageController` & native recovery authorities through `StageRunner` with `StopLatch` in `UnifiedCampaignDriver.tick` and versioned `carry_forward` receipts (`+10` net `loop/` LOC); `173/173` core + `278` extended pytest PASS (`0` failed), `ruff` clean.
 - [ ] **AKU-13** Run an end-to-end campaign that stops at a validated package with zero production writes.
 - [ ] **AKU-14** Run the real restart/crash/resource-preemption/tamper campaign rehearsal. Fixture and
   fault-injection tests are not substitutes for a campaign rehearsal with durable

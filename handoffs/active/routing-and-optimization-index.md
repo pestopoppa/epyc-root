@@ -11,9 +11,9 @@
 | ID | Track | Handoff | Next action | Deps |
 |----|-------|---------|-------------|------|
 | RTG-02 | autopilot continuous optimization | [autopilot-program.md](autopilot-program.md) | Carry the model-keyed preservation decision into the v11 qualification package. | — |
-| RTG-08 | context folding progressive | [context-and-token-economy.md](context-and-token-economy.md) | Operator answers Enable decision (A-D); wire UTM-B2-RECOVERY-POINTERS & CF-AB-A7-PROBE; capture TOC-SUPERSEDE-REPL-LOG live | — |
+| RTG-08 | context folding progressive | [context-and-token-economy.md](context-and-token-economy.md) | Operator answers Enable decision (A-D); run CF-AB-A7-PROBE & capture TOC-SUPERSEDE-REPL-LOG live | — |
 | RTG-09 | decision aware routing | [routing-program.md](routing-program.md) | File TD-19 abstention F1; finish RTG-DUR-1 & URE-1; activate TD29-NATIVE-CANARY-ACTIVATE post-reshuffle | — |
-| RTG-22 | non inference backlog | [engineering-hygiene-backlog.md](engineering-hygiene-backlog.md) | Land agent_hygiene_lint after D9-ack (OP-D3 506ad4617 & CANVAS-SPEC10 77e5a46d closed); TOOLPERM+AGENTFILE-INJECT post-relaunch; NIB2-102.b | — |
+| RTG-22 | non inference backlog | [engineering-hygiene-backlog.md](engineering-hygiene-backlog.md) | Land agent_hygiene_lint after D9-ack; merge refactor/hermetic-tests (LOOP-63) & wire NIB2-102.b | — |
 | RTG-34 | session bus thin dispatcher | [coordination-and-churn-pipeline.md](coordination-and-churn-pipeline.md) | Complete FM-4 Phase C by 2026-12-03 & apply PM-SINGLE-DEPLOY-LOOP/PM-STALE-ROW-SWEEP after operator D9-ack | — |
 | RTG-100 | churn pipeline | [churn-pipeline.md](churn-pipeline.md) | Run TASKFLOW-STAGE1 one-week comparison & apply AKPL-P1 patch after operator D9-ack | RTG-34 |
 | RTG-36 | stack change governance pipeline | [stack-lifecycle-program.md](stack-lifecycle-program.md) | OP-72 sign STACKCHG-HYGIENE, then SCG-PRIORS-WARM-b + DRAFT-SEL-2b (SEC-CONTROL-PLANE & GGUF-SECURITY-GATE/SCAN closed); SCG-FASTPATH | — |
