@@ -1,0 +1,690 @@
+{
+  "schema": "epyc.champion.serving_config.v1",
+  "champion": "C27-r4",
+  "generated_utc": "2026-12-01T16:30:00Z",
+  "branch": "experimental/c27r4-unified-stage4-20261201",
+  "source_sha": "e46ef8f8a1333300919e290b668ed43148514ea9",
+  "short_sha": "e46ef8f8a",
+  "llama_version": 10849,
+  "parent_champion": "C26 (ce91b69d2) -> C27 (a57f61826) -> C27-r2 (16ba80e29) -> C27-r3 (dc7f6eb49)",
+  "era": "E22-cpu-membw-ddr5-5600-20261129",
+  "stores": {
+    "cpu": "/mnt/raid0/llm/kernels/builds/cpu-20261201-e46ef8f8a-c27r4",
+    "gpu": "/mnt/raid0/llm/kernels/builds/gpu-20261201-e46ef8f8a-c27r4",
+    "gpu_resources_json": "/mnt/raid0/llm/kernels/builds/gpu-20261201-e46ef8f8a-c27r4/resources.json",
+    "gpu_resources_sha256": "27746e08890a2e6b334a35670569b19a4c1a4cbcb2c3d951a98ef39c10017865",
+    "cpu_sha256sums_sha256": "8c6309a9c76285a077ebdcab01896acb0d5770ae6f62fc663bcaa94b3d967623",
+    "gpu_sha256sums_sha256": "ec7a7d18981bd7a87246d07c2c4b7116fd89060985ef777fa132e8c75bb3088e",
+    "build_gate_json": "repos/epyc-inference-research/data/c26-campaign-20261130/C27-R4-UNIFIED-BUILD-MANIFEST.json",
+    "build_gate_sha256": "ab68972b9d4eaca40cf29b999a4421991421825a5801354a4c09798ff5230acd",
+    "champion_gate_json": "repos/epyc-inference-research/data/c26-campaign-20261130/C27-R4-MI210-CHAMPION-GATE.json",
+    "champion_gate_sha256": "30794ec6ad724d76c50d206c85c337351cecc53019f38f8cc9192ab4c04affd1"
+  },
+  "folded_in_c27_r4": [
+    {
+      "feature_id": "Q8-MULTICOL-GEMV-1",
+      "commit_sha": "e0f055b05",
+      "base_sha": "dc7f6eb49",
+      "surface": "ROCm0 (gfx90a MI210)",
+      "env": {
+        "GGML_HIP_Q8WV_16": "1"
+      },
+      "summary": "gfx90a 4-WG/CU natural-Q8_0 MFMA16 + wvsk ncols=9..16 (M=9..16): bare C27-r4 pp12 +46.26% (162.28 -> 237.35 t/s) and pp16 +41.30% (214.38 -> 302.94 t/s) vs C27-r3 bare; prior staged mfma16_efc36f1b9 21-knob KVF16-393k np=4 hit 189.51 agg / 246.72 sum-slot.",
+      "gates": "6,207/6,207 ROCm0 TBO PASS (1,699/1,699 MUL_MAT); test-q8wv-multicol16 PASS"
+    },
+    {
+      "feature_id": "Q8-BW-ROOFLINE-M1-8-V2",
+      "commit_sha": "c9061179b..e46ef8f8a",
+      "base_sha": "dc7f6eb49",
+      "surface": "ROCm0 (gfx90a MI210)",
+      "env": {
+        "GGML_HIP_Q8_M1_OPT": "1",
+        "GGML_HIP_Q8WV_MFMA_SMALLM": "1"
+      },
+      "summary": "8-WG/CU fused-quantize M=1 q8m1_gemv with fused 1D F32 MUL_MAT+ADD x_bias (e46ef8f8a, 1,330.2 GB/s SwiGLU / 81.2% HBM2e peak) + M=2..8 13KB-LDS MFMA8. Bare M=1 q8m1_gemv (+x_bias) hits 32.78 t/s (+7.22% over GGML_HIP_Q8_MF=6 30.57 t/s); C27-r5 lever dispatches M=1 to q8m1_gemv ahead of Q8_MF=6 while keeping Q8_MF=6 for M=2..16 (365.65 t/s).",
+      "gates": "1,699/1,699 ROCm0 MUL_MAT TBO PASS; test-q8-bw-roofline-m1-8 PASS (incl. Part 3c M=1 V2 bias fusion)"
+    },
+    {
+      "feature_id": "INK2-MI210-300TPS-V3-AND-BATCH0",
+      "commit_sha": "2d8a11a16..131423adb + bfc7f25ed",
+      "base_sha": "dc7f6eb49",
+      "surface": "ROCm0 (gfx90a MI210)",
+      "env": {
+        "GGML_CUDA_INK2_FUSE": "1",
+        "GGML_HIP_LOWQUANT_RPB4": "1",
+        "GGML_CUDA_AK_CPY_BATCH": "1",
+        "GGML_HIP_MMID_COMPACT_WPR": "1",
+        "LLAMA_DSPARK_BATCH_SLOTS": "0"
+      },
+      "summary": "6-commit V3 Inkling-2-Mini MI210 pipeline + default LLAMA_DSPARK_BATCH_SLOTS=0 fix (bfc7f25ed) + WPR=1 compact MUL_MAT_ID: C27-r4 np=1 DSpark 108.73 med / 110.94 peak t/s (13.68 GiB; 112.18 sustained peak at 1700 MHz), np=4 DSpark 177.05 agg / 195.76 sum-slot (15.56 GiB), np=32 plain WPR=1 315.61 agg / 343.96 sum-slot (21.44 GiB), np=64 plain WPR=1 493.08 agg / 564.64 sum-slot (31.04 GiB).",
+      "gates": "846/846 ROCm0 MUL_MAT_ID TBO PASS; test-ink2-v3-300tps PASS"
+    },
+    {
+      "feature_id": "STAGE4-WAVE1-P1-P2-P3",
+      "commit_sha": "50d17a815, 6f37f47be, 2d1c71bd4",
+      "base_sha": "dc7f6eb49",
+      "surface": "CPU AVX-512 (P2) + ROCm0 (P3, P1)",
+      "env": {},
+      "summary": "P2 multi-threaded AVX-512 SUM_ROWS + 16-row ZMM batching (99.3x at 48T 718.25 GB/s, 169.88x at 24T 1,532.05 GB/s; +8.53% A3B tg128 / +11.64% pp512, +6.65% Q38FN tg128); P3 Wave64 short-row soft_max & sum_rows; P1 indexed kv_rows in-place vec FA for quantized KV (+11.33% 27B KVQ8-262k-UB2048 np=4 short).",
+      "gates": "34/34 test-p2-sum-rows-mt + 10/10 CPU SUM_ROWS TBO PASS; 3,446/3,446 ROCm0 FA + 212/212 SOFT_MAX + 4/4 SUM_ROWS TBO PASS"
+    },
+    {
+      "feature_id": "STAGE4-WAVE2-M4-P6",
+      "commit_sha": "85038154d, 907309bbd",
+      "base_sha": "dc7f6eb49",
+      "surface": "ROCm0 + Speculative ring",
+      "env": {
+        "LLAMA_ATTN_ROT_K": "0",
+        "LLAMA_ATTN_ROT_V": "1"
+      },
+      "summary": "M4 independent LLAMA_ATTN_ROT_K/V switches: values-only rotation (K=0, V=1) achieves lowest 27B q4_0 KV 16-chunk PPL (7.4847, +0.277% vs f16 7.4640), beating unrotated (7.4870), K-only (7.4921), and K+V (7.4993). P6 DF2-SINGLE-SYNC-RING-1 eliminates redundant DFlash2/DSpark host<->device syncs via dirty-bit guard, lifting 27B np=4 KVQ8-262k-UB2048 peak to 197.55 / 197.89 t/s sum-slot.",
+      "gates": "493/493 test-m4-kvrot-split + 135/135 test-p6-df2-single-sync PASS"
+    }
+  ],
+  "numa_pinning_policy": {
+    "gpu_local_q1": "numactl --cpunodebind=1 --membind=1 taskset -c 24-47 (MI210 PCIe-local NUMA Node 1)",
+    "half_gpu": "numactl --cpunodebind=0,1 --interleave=0,1 taskset -c 0-47 (+ mi210_0)",
+    "half_cpu_q38fn_48t": "numactl --cpunodebind=2,3 --interleave=2,3 taskset -c 48-95 --no-mmap (38.87 med / 43.06 peak d1k, +37.2%; 21.18 t/s llama-bench +56.1% vs mmap)",
+    "half_cpu_a3b_48t": "numactl --cpunodebind=2,3 --interleave=all taskset -c 48-95 --no-mmap (43.24 t/s llama-bench +112.9% vs mmap; 34.23 t/s plain / pp ~798 t/s served)",
+    "socket_96t": "numactl --interleave=all taskset -c 0-95 (isolated for 96T hybrid DS41F or pure-CPU DS41F mmap after preflight_membw.sh --reclaim-stale-cache + parallel warm)"
+  },
+  "notes": "Unified C27-r4 champion serving config (e46ef8f8a, llama_version 10849, 20 atomic commits atop C27-r3 dc7f6eb49). Verified Dec 1 C27-r4 MI210 Champion Gate: 6,207/6,207 ROCm0 test-backend-ops PASS (SUM_ROWS 4/4, SOFT_MAX 212/212, FLASH_ATTN_EXT 3446/3446, MUL_MAT 1699/1699, MUL_MAT_ID 846/846), 6,762 HIP kernels (0 violations/spills), and 13/13 CPU test suites PASS. Key C27-r4 records: 27B Q8_0 + DFlash2 np=4 KVQ8-262k-UB2048 197.55 / 197.89 sum-slot peak (np=1 142.31 high-acc peak, 156.18 21-knob peak, PFXC-ID-REPLICA-1 GPU 0/64 A/A floor vs 7/64 cached), bare M=1 q8m1_gemv (+x_bias) 32.78 t/s (+7.22% vs Q8_MF=6) & bare pp16 +41.3% (214.4 -> 302.9), M4 q4_0 KV V-only rotation best (7.4847 PPL, +0.277% vs f16); Inkling-2-Mini IQ3_S C27-r4 V3 108.73 med / 110.94 peak np=1, 177.05 agg / 195.76 sum np=4 DSpark (BATCH_SLOTS=0 fix), 315.61 agg / 343.96 sum np=32 plain, 493.08 agg / 564.64 sum np=64 plain (31.04 GiB VRAM); Q38FN 125B hybrid MI210+16T 83.88 d1k / 64.20 d8k / 58.50 d16k / 51.68 d32k (~52K, 62.38 GiB) & np=4 109.34 sum-slot d1k / 81.48 d4k; E22 CPU 48T --no-mmap --interleave + P2 SUM_ROWS Q38FN 38.87 med (43.06 peak) d1k / 26.91 d16k / 20.21 d32k & A3B 43.24 bench (+112.9% vs mmap) / 34.23 plain served. Frozen production v10 untouched.",
+  "servers": [
+    {
+      "server_mode": "architect_critic",
+      "port": 8083,
+      "model": "Qwen3.8-27B-Q8_0",
+      "device": "ROCm0",
+      "recommended_topology": "gpu_local_q1",
+      "optimal": {
+        "status": "measured",
+        "screen_state": "c27r4_mi210_champion_gate_and_pfxc_replica_verified",
+        "config": {
+          "n_ctx": 393216,
+          "kv_k": "q8_0",
+          "kv_v": "q8_0",
+          "kv_unified": true,
+          "n_parallel": 4,
+          "batch_policy": {
+            "throughput_profile": {
+              "n_batch": 2048,
+              "n_ubatch": 2048,
+              "note": "Peak W1S aggregate 43.36 t/s median (+13.24% vs B512) on 393k ctx; C27-r4 KVQ8-262k-UB2048 np=4 reaches 197.55 / 197.89 t/s sum-slot peak (191.92 / 193.20 t/s mean sum-slot)."
+            },
+            "low_itl_profile": {
+              "n_batch": 2048,
+              "n_ubatch": 512,
+              "note": "Lowest W2L decode ITL p95 (241.92 ms, 3.59x tighter vs B512 867.76 ms) at 49.95 GiB max VRAM on np=4 ctx=393216."
+            }
+          },
+          "drafter": {
+            "spec_type": "draft-dflash",
+            "model": "/mnt/raid0/llm/models/Qwen3.8-27B-DFlash2-Q8_0.gguf",
+            "n_max": 7,
+            "peak_bench_n_max": 15
+          },
+          "env": {
+            "GGML_HIP_Q8_MF": "6",
+            "GGML_HIP_Q8_MF_INPLACE": "1",
+            "GGML_HIP_Q8_MF_DET": "1",
+            "GGML_HIP_Q8_SKINNY_DET": "1",
+            "GGML_HIP_TOPK_CAND": "1",
+            "GGML_HIP_I8PC": "1",
+            "GGML_HIP_I8PC_F16_DIRECT": "1",
+            "GGML_HIP_Q8IP_NOPACK_GETROWS": "1",
+            "GGML_CUDA_AK_ADD_RMS_NORM": "1",
+            "GGML_CUDA_AK_CPY_BATCH": "1",
+            "GGML_HIP_GV_LDS_ALIAS": "1",
+            "LLAMA_DFLASH_DEV_INJECT": "1",
+            "GGML_HIP_VATTN_RF": "7",
+            "GGML_CUDA_AK_TF2_G2": "1",
+            "GGML_CUDA_AK_TF2_G3": "1",
+            "GGML_CUDA_AK_TF2_G5": "1",
+            "GGML_CUDA_AK_TF2_G6": "1",
+            "LLAMA_QKV_CONCAT": "1",
+            "GGML_CUDA_AK_CONCAT_FLAT": "1",
+            "LLAMA_AK_DF2_CONV": "1",
+            "GGML_CUDA_FA_CDNA_D256_MMA_MIN_ROWS": "9"
+          },
+          "optional_kv_q4_rotation_policy": {
+            "kv_k": "q4_0",
+            "kv_v": "q4_0",
+            "LLAMA_ATTN_ROT_K": "0",
+            "LLAMA_ATTN_ROT_V": "1",
+            "note": "M4 values-only rotation achieves 7.4847 PPL (+0.277% vs f16 7.4640), beating rot_off (7.4870), K-only (7.4921), and K+V (7.4993)."
+          }
+        },
+        "provenance": {
+          "row_id": "c27r4-27b-mi210-champion-gate-and-pfxc-replica-20261201",
+          "c27r4_champion_gate_json": "repos/epyc-inference-research/data/c26-campaign-20261130/C27-R4-MI210-CHAMPION-GATE.json",
+          "c27r4_champion_gate_sha256": "30794ec6ad724d76c50d206c85c337351cecc53019f38f8cc9192ab4c04affd1",
+          "c27r4_unified_manifest_json": "repos/epyc-inference-research/data/c26-campaign-20261130/C27-R4-UNIFIED-BUILD-MANIFEST.json",
+          "c27r4_unified_manifest_sha256": "ab68972b9d4eaca40cf29b999a4421991421825a5801354a4c09798ff5230acd",
+          "c27_21knob_peak_json": "repos/epyc-inference-research/data/c26-campaign-20261130/C27-27B-21KNOB-PEAK-MI210.json",
+          "c27_21knob_peak_sha256": "699ca01155a8d3356e2d1e9f9254ed3454950e83f1be4fbdd807332d2450d89d",
+          "pfxc_id_replica_json": "repos/epyc-inference-research/data/c26-campaign-20261130/PFXC-ID-REPLICA-1-27B-MI210.json",
+          "pfxc_id_replica_sha256": "5813c902075c3ff651808cec0a53079b1e3860a50637d99e71e418afb2b7a273",
+          "stage4_wave1_p3_p1_json": "repos/epyc-inference-research/data/c26-campaign-20261130/STAGE4-WAVE1-P3-P1-MI210-GATE.json",
+          "stage4_wave1_p3_p1_sha256": "fe4fcbd1be5ebb4364b28bd448059815212bacd236ade3f08c91eecae6126f99",
+          "ub_sweep_json": "repos/epyc-inference-research/data/c26-campaign-20261130/SERVED-27B-UB-SWEEP-C27R3-MI210.json",
+          "ub_sweep_sha256": "9b337622f9be0b95a468d35014ac8580e92bfa2d3b1d9e9f2ca818d666d78de8",
+          "c26_21knob_result_json": "repos/epyc-inference-research/data/c26-campaign-20261130/c26_step37a_det_27b_champion_smoke.json",
+          "c26_21knob_result_sha256": "aaf53c331fa7c9f66a07ff77dbd1c1cd82c306306fdb7033933192b4bdb6ce9f",
+          "store": "/mnt/raid0/llm/kernels/builds/gpu-20261201-e46ef8f8a-c27r4",
+          "verdict": "PASS_C27R4_MI210_CHAMPION_GATE (6,207/6,207 ROCm0 TBO PASS; np=4 KVQ8-262k-UB2048 197.55 / 197.89 sum-slot peak, np=1 142.31 high-acc peak / 156.18 21-knob peak, np=4 KVF16-393k 189.51 agg / 246.72 sum; bare M=1 q8m1_gemv +x_bias 32.78 t/s [+7.22% vs Q8_MF=6] & pp16 +41.3% [214.38 -> 302.94]; M4 q4_0 KV V-only best 7.4847 PPL [+0.277% vs f16]; PFXC-ID-REPLICA-1 GPU 0/64 A/A floor vs 7/64 cached)"
+        }
+      },
+      "evidence": [
+        {
+          "id": "c27r4-phase0-tbo-6207",
+          "arm": "C27-r4 e46ef8f8a ROCm0 test-backend-ops",
+          "total_tests_passed": 6207,
+          "ops": {
+            "SUM_ROWS": "4/4 (0.7s)",
+            "SOFT_MAX": "212/212 (11.7s)",
+            "FLASH_ATTN_EXT": "3446/3446 (568.1s)",
+            "MUL_MAT": "1699/1699 (155.6s)",
+            "MUL_MAT_ID": "846/846 (53.6s)"
+          },
+          "source": "C27-R4-MI210-CHAMPION-GATE.json"
+        },
+        {
+          "id": "c27r4-part2a-roofline-precedence",
+          "arm": "27B Q8_0 llama-bench roofline precedence (C27-r4 e46ef8f8a vs C27-r3 dc7f6eb49)",
+          "c27r3_bare": "tg128 32.71 / pp12 162.28 / pp16 214.38",
+          "c27r4_bare_m1bias0": "tg128 32.44 / pp12 239.39 / pp16 305.97",
+          "c27r4_bare_m1bias1": "tg128 32.78 / pp12 237.35 (+46.26%) / pp16 302.94 (+41.30%)",
+          "c27r4_q8mf6": "tg128 30.57 / pp12 288.04 / pp16 365.65",
+          "m1_q8m1_bias_vs_q8mf6_pct": 7.22,
+          "m1_pure_x_bias_fusion_pct": 1.05,
+          "c27r5_lever": "Dispatch M=1 to q8m1_gemv (+x_bias, 32.78 t/s, +7.22%) ahead of GGML_HIP_Q8_MF=6 while keeping Q8_MF=6 for M=2..16 (365.65 t/s).",
+          "source": "C27-R4-MI210-CHAMPION-GATE.json"
+        },
+        {
+          "id": "c27r4-part2b-27b-dflash2-high-acc",
+          "arm": "27B Q8_0 + DFlash2 high-acc served (C27-r4 e46ef8f8a)",
+          "c27r3_21knob": "np1 141.83 med (141.91 peak, acc 0.797) / np4 153.45 agg (158.76 peak) / 195.47 sum-slot (196.30 peak)",
+          "c27r4_21knob_p6_off": "np1 141.01 med (142.31 peak) / np4 148.80 agg (155.16 peak) / 191.13 sum-slot (191.55 peak)",
+          "c27r4_21knob_p6_on": "np1 140.94 med (142.13 peak) / np4 148.75 agg (150.75 peak) / 191.92 sum-slot (197.55 peak)",
+          "c27r4_q8m1_mfma_p6_on": "np1 126.56 med (129.79 peak, acc 0.8378) / np4 143.36 agg (148.37 peak) / 193.20 sum-slot (197.89 peak)",
+          "source": "C27-R4-MI210-CHAMPION-GATE.json"
+        },
+        {
+          "id": "c27r4-part2c-m4-kvrot-split",
+          "arm": "27B Q8_0 M4 KV rotation split 16-chunk PPL",
+          "f16_ref_ppl": "7.4640 +/- 0.2944",
+          "q4_rot_off_ppl": "7.4870 (+0.3081%)",
+          "q4_rot_k_only_ppl": "7.4921 (+0.3765%)",
+          "q4_rot_v_only_ppl": "7.4847 +/- 0.29471 (+0.2773%, BEST)",
+          "q4_rot_kv_both_ppl": "7.4993 (+0.4729%)",
+          "source": "C27-R4-MI210-CHAMPION-GATE.json"
+        },
+        {
+          "id": "c27-21knob-peak-mi210",
+          "arm": "27B Q8_0 + DFlash2 n_max=15 full 21-knob peak (C27-27B-21KNOB-PEAK-MI210)",
+          "np1_roofline_8562925c4_kvq8": "131.14 med / 156.18 peak (36.79 GiB, 4/4 bit-exact)",
+          "np4_mfma16_efc36f1b9_kvf16_393k": "189.51 agg / 246.72 sum-slot (63.92 GiB)",
+          "np4_dc7f6eb49_kvq8_262k": "182.58 agg / 241.51 sum-slot (51.82 GiB)",
+          "source": "C27-27B-21KNOB-PEAK-MI210.json"
+        },
+        {
+          "id": "pfxc-id-replica-1-gpu-27b",
+          "arm": "27B Q8_0 + DFlash2 np=1 --cache-ram 8192 (64 prompts x 3 launches)",
+          "cold_aa_max": "0/64",
+          "cached_aa_max": "0/64",
+          "largest_pair_aa_floor": "0/64",
+          "cached_vs_cold_all9": "7/64 (5 tight, 2 narrow)",
+          "vram_gib": "32.661..33.437",
+          "verdict": "OUTSIDE_REPLICA_FLOOR_MARK_CACHED_NONEXACT",
+          "source": "PFXC-ID-REPLICA-1-27B-MI210.json"
+        },
+        {
+          "id": "served-27b-ub-sweep-b2048-and-u512",
+          "arm": "np=4, ctx=393216, kv=q8_0 unified, n_max=7 (B2048 vs B2048U512)",
+          "b2048_w1s_agg_median_tps": 43.36,
+          "b2048u512_w2l_itl_p95_ms": 241.92,
+          "vram_max_gib": "49.95..53.25",
+          "source": "SERVED-27B-UB-SWEEP-C27R3-MI210.json"
+        }
+      ]
+    },
+    {
+      "server_mode": "architect_general_hybrid",
+      "port": 8074,
+      "model": "Qwen3.8-Flash-Next-UD-IQ4_XS",
+      "device": "ROCm0+CPU(16T Node 0)",
+      "recommended_topology": "node0_16t_plus_mi210",
+      "optimal": {
+        "status": "measured",
+        "screen_state": "hybrid_mi210_longctx_52k_np4_and_e22_cpu48t_p2_verified",
+        "config": {
+          "ngl": 99,
+          "ncmoe": 10,
+          "no_mmap": true,
+          "moe_cache_mib": 6144,
+          "moe_cache_cpu_share": 0.0,
+          "kv_k": "q8_0",
+          "kv_v": "q8_0",
+          "n_ubatch": 2048,
+          "n_ctx": 65536,
+          "fa": "on",
+          "threads": 16,
+          "drafter": {
+            "spec_type": "draft-mtp",
+            "model": "/mnt/raid0/llm/models/unsloth/Qwen3.8-Flash-Next-GGUF/MTP/mtp-Qwen3.8-Flash-Next-shared-Q8_0.gguf",
+            "n_max": 3
+          },
+          "env": {
+            "GGML_IQK": "1",
+            "GGML_IQK_IQ4_NL": "1",
+            "GGML_IQK_IQ3S_REUSE": "1",
+            "GGML_IQK_IQ3S_VBMI": "1",
+            "GGML_IQK_SLAB_WEIGHTED_ALL": "1",
+            "GGML_MOE_WSUM_FOLD": "1",
+            "GGML_NOHUGEPAGE_PROCESS": "1"
+          },
+          "note": "MUST keep --moe-cache-cpu-share 0.0 (0.5 collapses throughput -86.6% to 10.30 t/s). Reaches 83.88 t/s d1k (90.6% acc), 64.20 d8k (pp=1,074), 58.50 d16k, 51.68 d32k (51,891 tok ~52K at 62.38 GiB VRAM), plus np=4 109.34 sum-slot d1k / 81.48 d4k (61.73 GiB).",
+          "pure_cpu_48t_e22_interleave_profile": {
+            "device": "CPU (0 GPU)",
+            "recommended_topology": "half_cpu_q38fn_48t (numactl --cpunodebind=2,3 --interleave=2,3 taskset -c 48-95)",
+            "ngl": 0,
+            "no_mmap": true,
+            "threads": 48,
+            "fa": "on",
+            "cpu_iqk_fa": "off",
+            "draft_kv": "f16 full window",
+            "env": {
+              "GGML_IQK": "1",
+              "GGML_IQK_FA": "0",
+              "LLAMA_QSA_IDXK_CACHE": "0",
+              "GGML_CPU_FA_SPLIT_KV": "1",
+              "GGML_CPU_FA_SPARSE_TOPK": "1",
+              "GGML_MOE_WSUM_FOLD": "1",
+              "GGML_NOHUGEPAGE_PROCESS": "1"
+            },
+            "note": "Era E22 --interleave=2,3 --no-mmap + C27-r4 P2 AVX-512 SUM_ROWS: Q38FN 125B + MTP 48T reaches 38.87 t/s med (43.06 peak, +37.2%) d1k / 26.91 d16k / 20.21 d32k, and 21.181 t/s llama-bench (+56.1% vs 13.565 mmap). Keep GGML_IQK_FA=0 and LLAMA_QSA_IDXK_CACHE=0."
+          }
+        },
+        "provenance": {
+          "row_id": "c27r4-q38fn-hybrid-longctx-np4-and-e22-cpu48t-20261201",
+          "hybrid_longctx_d32k_json": "repos/epyc-inference-research/data/c26-campaign-20261130/Q38FN-HYBRID-MI210-LONGCTX-D32K.json",
+          "hybrid_longctx_d32k_sha256": "40fb8a12bb5cde0b88b87e82d5cabb43520a1dfd4d69c47883927f662fa7c520",
+          "hybrid_concurrent_np2_np4_json": "repos/epyc-inference-research/data/c26-campaign-20261130/Q38FN-HYBRID-MI210-CONCURRENT-NP2-NP4.json",
+          "hybrid_concurrent_np2_np4_sha256": "0d7f317246964608c3170d0290b171aa82abfdc1ad7b15ee8475fba183464435",
+          "hybrid_cpushare_json": "repos/epyc-inference-research/data/c26-campaign-20261130/C24-MOE-CACHE-CPUSHARE-Q38FN-HYBRID-MI210.json",
+          "hybrid_cpushare_sha256": "114eff49eabbd4343a30eb8ad7f18f7608b9495a6ec5d3b206c701e24a37cf15",
+          "numa_topology_nodes23_json": "repos/epyc-inference-research/data/c26-campaign-20261130/POST1129-NUMA-TOPOLOGY-NODES23.json",
+          "numa_topology_nodes23_sha256": "04f8195d522da5c71e863b171f1a684d2d6ea29e09ae9119e7ee3750a700ea5a",
+          "p2_sumrows_48t_json": "repos/epyc-inference-research/data/c26-campaign-20261130/STAGE4-WAVE1-P2-SUMROWS-48T-NODES23.json",
+          "p2_sumrows_48t_sha256": "5019cbe230f4e63cf88417f566f4a0f987a370f215dc443aaae815c17db00a18",
+          "cpu_store": "/mnt/raid0/llm/kernels/builds/cpu-20261201-e46ef8f8a-c27r4",
+          "gpu_store": "/mnt/raid0/llm/kernels/builds/gpu-20261201-e46ef8f8a-c27r4",
+          "store": "/mnt/raid0/llm/kernels/builds/gpu-20261201-e46ef8f8a-c27r4",
+          "verdict": "PASS (Hybrid MI210+16T MTP: 83.88 d1k [90.6% acc] / 64.20 d8k [pp=1,074] / 58.50 d16k / 51.68 d32k [~52K, 62.38 GiB], np=4 109.34 sum-slot d1k / 81.48 d4k [61.73 GiB]; CPU 48T --interleave=2,3 --no-mmap + P2 SUM_ROWS: 38.87 med [43.06 peak, +37.2%] d1k / 26.91 d16k / 20.21 d32k, 21.18 t/s bench [+56.1% vs mmap])"
+        }
+      },
+      "evidence": [
+        {
+          "id": "q38fn-hybrid-mi210-longctx-d32k",
+          "arm": "MI210 + 16T (-ncmoe 10 --no-mmap --moe-cache-mib 6144 --moe-cache-cpu-share 0.0, ctk=q8_0, ctv=q8_0, ub=2048)",
+          "mtp_d1k": "83.88 t/s (pp 717.97, 90.62% acc, 62.21 GiB)",
+          "mtp_d8k": "64.20 t/s (pp 1074.35, 84.33% acc, 62.38 GiB)",
+          "mtp_d16k": "58.50 t/s (pp 1021.35, 72.67% acc, 62.38 GiB)",
+          "mtp_d32k": "51.68 t/s (51,891 prompt tok ~52K, pp 983.61, 78.17% acc, 62.38 GiB)",
+          "plain_d1k_d8k_d16k": [35.66, 35.02, 31.45],
+          "source": "Q38FN-HYBRID-MI210-LONGCTX-D32K.json"
+        },
+        {
+          "id": "q38fn-hybrid-mi210-concurrent-np2-np4",
+          "arm": "MI210 + 16T MTP n_max=3 concurrent",
+          "np2_d1k": "46.78 agg / 78.25 sum-slot (39.12/slot, 60.93 GiB)",
+          "np2_d4k": "25.13 agg / 68.77 sum-slot (34.39/slot, 60.93 GiB)",
+          "np4_d1k": "55.01 agg / 109.34 sum-slot (27.33/slot, 61.73 GiB)",
+          "np4_d4k": "26.79 agg / 81.48 sum-slot (20.37/slot, 61.73 GiB)",
+          "source": "Q38FN-HYBRID-MI210-CONCURRENT-NP2-NP4.json"
+        },
+        {
+          "id": "q38fn-cpu-48t-e22-interleave-and-p2",
+          "arm": "EPYC 9655 48T Nodes 2+3 (--interleave=2,3 --no-mmap + P2 SUM_ROWS)",
+          "numa_bench_interleave23_nommap": "21.181 tg128 / 125.557 pp512 (+56.1% vs 13.565 mmap)",
+          "p2_sumrows_48t_bench": "13.984 vs 13.112 tg128 (+6.65%); TBO SUM_ROWS 99.3x (718.25 GB/s)",
+          "served_mtp_interleave23_nommap": "38.87 med (43.06 peak, +37.2%) d1k / 26.91 d16k / 20.21 d32k",
+          "source": "POST1129-NUMA-TOPOLOGY-NODES23.json, STAGE4-WAVE1-P2-SUMROWS-48T-NODES23.json & C27-r4 48T served logs"
+        }
+      ]
+    },
+    {
+      "server_mode": "coder_moe_35b_a3b",
+      "model": "Qwen3.6-35B-A3B-MTP-Q8_0",
+      "device": "CPU (24T/48T) and ROCm0 (MI210)",
+      "recommended_topology": "gpu_local_q1 or 4x24T quarters or half_cpu_a3b_48t",
+      "optimal": {
+        "status": "measured",
+        "screen_state": "c27r4_e22_cpu48t_interleave_p2_and_mi210_verified",
+        "config": {
+          "cpu_48t_e22_profile": {
+            "ngl": 0,
+            "threads": 48,
+            "no_mmap": true,
+            "numa": "numactl --cpunodebind=2,3 --interleave=all taskset -c 48-95",
+            "env": {
+              "GGML_IQK": "1",
+              "GGML_IQK_Q8_0_ZMM": "1",
+              "GGML_IQK_SLAB_WEIGHTED_ALL": "1",
+              "GGML_MOE_WSUM_FOLD": "1"
+            },
+            "note": "E22 --interleave=all --no-mmap reaches 43.24 t/s llama-bench (+112.9% / 2.13x vs 20.31 mmap) and 34.23 t/s plain / pp ~798 t/s served; P2 AVX-512 SUM_ROWS adds +8.53% tg128 / +11.64% pp512."
+          },
+          "cpu_24t_profile": {
+            "ngl": 0,
+            "threads": 24,
+            "no_mmap": true,
+            "numa": "numactl --cpunodebind=1 --membind=1 taskset -c 24-47 (or --interleave=all 30.52 t/s bench)",
+            "kv_k": "q8_0 (d8k+ speed) or f16 (4/4 greedy exact)",
+            "kv_v": "q8_0 (d8k+ speed) or f16 (4/4 greedy exact)",
+            "drafter": {
+              "spec_type": "draft-mtp",
+              "n_max": 4,
+              "p_min": 0.5
+            },
+            "env": {
+              "GGML_IQK": "1",
+              "GGML_IQK_Q8_0_ZMM": "1",
+              "GGML_IQK_SLAB_WEIGHTED_ALL": "1",
+              "GGML_MOE_WSUM_FOLD": "1"
+            }
+          },
+          "mi210_profile": {
+            "ngl": 99,
+            "fa": "on",
+            "drafter": {
+              "spec_type": "draft-mtp"
+            },
+            "env": {
+              "GGML_HIP_MMID_COMPACT": "0"
+            },
+            "note": "MMID_COMPACT=0 (default OFF) beats compact=1 on MI210 A3B MTP (150.37 vs 124.67 d1k, 120.77 vs 118.21 d8k)."
+          }
+        },
+        "provenance": {
+          "row_id": "c27r4-a3b-e22-cpu48t-interleave-p2-20261201",
+          "numa_topology_nodes23_json": "repos/epyc-inference-research/data/c26-campaign-20261130/POST1129-NUMA-TOPOLOGY-NODES23.json",
+          "numa_topology_nodes23_sha256": "04f8195d522da5c71e863b171f1a684d2d6ea29e09ae9119e7ee3750a700ea5a",
+          "p2_sumrows_48t_json": "repos/epyc-inference-research/data/c26-campaign-20261130/STAGE4-WAVE1-P2-SUMROWS-48T-NODES23.json",
+          "p2_sumrows_48t_sha256": "5019cbe230f4e63cf88417f566f4a0f987a370f215dc443aaae815c17db00a18",
+          "quantkv_cpu24t_json": "repos/epyc-inference-research/data/c26-campaign-20261130/B5-SPECDEC-QUANTKV-A3B-CPU-NODE1.json",
+          "quantkv_cpu24t_sha256": "3f80a792174a27bebfc6c1e8c1e91fcb166779f2ace555a2620a7d18c8f64123",
+          "mi210_mmid_compact_json": "repos/epyc-inference-research/data/c26-campaign-20261130/C24-A3B-MMID-COMPACT-LIVE-MI210.json",
+          "mi210_mmid_compact_sha256": "8d4d499fbcb045e4f2ae50ee51ed3a244673f7556179ec56886e16c004f900bb",
+          "store": "/mnt/raid0/llm/kernels/builds/cpu-20261201-e46ef8f8a-c27r4",
+          "verdict": "PASS (48T --interleave=all --no-mmap: 43.24 t/s llama-bench [+112.9% vs 20.31 mmap] & 34.23 t/s plain / pp ~798 t/s served; P2 SUM_ROWS +8.53% tg128 / +11.64% pp512; 24T q8_0 KV 26.17 d8k [+6.84%]; MI210 MTP 150.37 d1k / 120.77 d8k)"
+        }
+      },
+      "evidence": [
+        {
+          "id": "a3b-e22-cpu48t-numa-topology",
+          "arm": "48T Nodes 2+3 llama-bench (--no-mmap vs mmap)",
+          "interleave_all_nommap": "43.239 tg128 / 411.733 pp512 (+112.9% vs 20.313 mmap)",
+          "interleave_23_nommap": "40.787 tg128 / 425.409 pp512 (+98.2% vs 20.581 mmap)",
+          "local_nodes23_nommap": "28.424 tg128 / 423.217 pp512",
+          "quarter_24t_interleave_all_nommap": "30.516 tg128 / 281.539 pp512 (+40.5% vs 21.716 mmap)",
+          "source": "POST1129-NUMA-TOPOLOGY-NODES23.json"
+        },
+        {
+          "id": "a3b-e22-cpu48t-p2-sumrows-and-served",
+          "arm": "48T P2 SUM_ROWS + C27-r4 --interleave=all --no-mmap served",
+          "p2_bench_48t": "21.025 vs 19.372 tg128 (+8.53%) / 402.914 vs 360.916 pp512 (+11.64%)",
+          "c27r4_served_plain": "34.23 t/s decode / pp ~798 t/s (756.3-819.5)",
+          "source": "STAGE4-WAVE1-P2-SUMROWS-48T-NODES23.json & C27-r4 48T served logs"
+        },
+        {
+          "id": "a3b-cpu24t-quantkv-b5",
+          "f16_kv": "32.462 d1k / 24.496 d8k (80.34% acc, PPL 7.3382)",
+          "q8_0_kv": "32.400 d1k / 26.172 d8k (79.34% acc, mean_kld=0.004319, EAR=97.64% PASS)",
+          "source": "B5-SPECDEC-QUANTKV-A3B-CPU-NODE1.json"
+        },
+        {
+          "id": "a3b-mi210-mmid-compact-off",
+          "compact0_d1k_d8k_tg": [150.37, 120.77],
+          "tbo_mul_mat_id": "846/846 PASS",
+          "source": "C24-A3B-MMID-COMPACT-LIVE-MI210.json"
+        }
+      ]
+    },
+    {
+      "server_mode": "deepseek_v4_1_flash_hybrid",
+      "model": "DeepSeek-V4.1-Flash-MXFP4",
+      "device": "ROCm0+CPU(96T)",
+      "recommended_topology": "socket_96t",
+      "optimal": {
+        "status": "measured",
+        "screen_state": "hybrid_d64k_np4_pure_cpu_90tps_and_c27r4_unified_verified",
+        "config": {
+          "ngl": 99,
+          "ncmoe": 37,
+          "fa": "on",
+          "no_mmap": true,
+          "threads": 96,
+          "drafter": {
+            "spec_type": "draft-dspark",
+            "n_max": 4
+          },
+          "env": {
+            "GGML_IQK": "1",
+            "GGML_IQK_MXFP4_ZMM": "1",
+            "GGML_IQK_MXFP4_FUSE_UPGATE": "1",
+            "GGML_FA_MQA512": "1",
+            "GGML_MOE_WSUM_FOLD": "1",
+            "GGML_CUDA_FA_CDNA_D512_MMA": "1",
+            "GGML_HIP_TOPK_CAND": "1",
+            "LLAMA_DSV41_SPARSE": "1",
+            "LLAMA_DSV41_FUSED_INDEXER": "1",
+            "LLAMA_DSV41_CAND_COMPACT": "1",
+            "LLAMA_DFLASH_DEV_INJECT": "1",
+            "LLAMA_SPEC_EXACT": "batched-unsafe"
+          },
+          "multi_slot_np4_profile": {
+            "n_parallel": 4,
+            "n_ctx": 65536,
+            "ncmoe": 36,
+            "kv_unified": true,
+            "threads_draft": 4,
+            "spec_type": "draft-dspark",
+            "spec_draft_n_max": 4,
+            "spec_draft_p_min": 0.0,
+            "extra_env": {
+              "LLAMA_DSPARK_ALLOW_MULTI_SLOT": "1",
+              "LLAMA_DFLASH_DEV_INJECT": "1",
+              "LLAMA_SPEC_EXACT": "batched-greedy-inexact"
+            },
+            "note": "Do NOT enable LLAMA_ZOS2=all on 96T hybrid DS41F (-9 t/s contention). Single-MI210 + 1-socket DDR5-5600 physics ceiling at np=4 is ~50 t/s; 2nd MI210 unlocks 65-75 t/s."
+          },
+          "pure_cpu_mmap_profile": {
+            "device": "CPU (0 GPU)",
+            "recommended_topology": "socket_96t",
+            "ngl": 0,
+            "dev": "none",
+            "threads": 96,
+            "mmap": true,
+            "no_mmap": false,
+            "numa_recipe": "Run scripts/session/preflight_membw.sh --reclaim-stale-cache + parallel warm of shards under numactl --interleave=all, then launch llama-server under numactl --interleave=all taskset -c 0-95 WITH mmap.",
+            "env": {
+              "GGML_IQK": "1",
+              "GGML_IQK_MXFP4": "1",
+              "GGML_IQK_MXFP4_ZMM": "1",
+              "GGML_IQK_MXFP4_FUSE_UPGATE": "1",
+              "GGML_FA_MQA512": "1",
+              "GGML_MOE_WSUM_FOLD": "1",
+              "LLAMA_DSV41_SPARSE": "1",
+              "OMP_PLACES": "cores"
+            },
+            "note": "90.66 t/s batched-bench np=16, 84.30 t/s HTTP mmap steady, load 12.42 s vs 29.18 s --no-mmap. akm-ds41-dense-q8-bscale-cvtph confirmed live."
+          }
+        },
+        "provenance": {
+          "row_id": "c27r4-ds41f-carried-on-e46ef8f8a-20261201",
+          "result_json": "repos/epyc-inference-research/data/c26-campaign-20261130/c26_step35g_lid_recheck_ds41f.json",
+          "result_sha256": "b91870ed97e1ad54faca119624a2ab7da7d24b0b4d3bb9a670e780007e64b6a3",
+          "np4_result_json": "repos/epyc-inference-research/data/c26-campaign-20261130/c26_ds41f_np4_bench_v3_kvu_p0.json",
+          "np4_result_sha256": "45dac993368ae69181c97a63e6233662899774904d54ba7c43578c95d53b6aed",
+          "np4_batched_result_json": "repos/epyc-inference-research/data/c26-campaign-20261130/c26_ds41f_np4_bench_v6c_nc35_nozos_td4.json",
+          "np4_batched_result_sha256": "c734c16f95723a507da2820b6f73126fdeefe5ffb53c3021cf7752fb6ec8f9f2",
+          "pure_cpu_profile_json": "repos/epyc-inference-research/data/c26-campaign-20261130/ds41f_np4_final_35h.json",
+          "pure_cpu_profile_sha256": "95a64673ebcfa5ce694b432f5a740c38b3538e56a6d189867aaeeb0c04a18ee4",
+          "pure_cpu_server_mmap_json": "repos/epyc-inference-research/data/c26-campaign-20261130/c26_ds41f_post1129_recheck_59536262b_mmap.json",
+          "pure_cpu_server_mmap_sha256": "d4d741d74cccfaaafa87d0f345c2e01407e5b783c2584d331f280fb27a638aa7",
+          "bscale_cvtph_receipt_json": "repos/epyc-inference-research/data/c26-campaign-20261130/DS41-W33-BSCALE-CVTPH-RECEIPT.json",
+          "bscale_cvtph_receipt_sha256": "c00d35863affb1d823e2848bfd3ae9f97474e4ab1bdf7a955ba0b8cfdaeb34e1",
+          "store": "/mnt/raid0/llm/kernels/builds/gpu-20261201-e46ef8f8a-c27r4",
+          "verdict": "PASS (hybrid n=1: 25.62 d1k / 23.31 d64k at 70% VRAM; hybrid np=4: 49.49/47.36 d1k, 44.67 d8k; pure-CPU 96T batched-bench np=16 90.66 t/s, HTTP mmap 84.30 t/s steady; unified onto C27-r4 e46ef8f8a)"
+        }
+      }
+    },
+    {
+      "server_mode": "inkling2_mini",
+      "model": "Inkling-2-Mini-GSQ-RCO-IQ3_S",
+      "mi210_model_variant": "Inkling-2-Mini-GSQ-RCO-IQ3_S-hip100.gguf (exact Q2_0->Q4_0 3-tensor embedding, 0.0 RMSE, 10.91 GiB)",
+      "drafter_model": "/mnt/raid0/llm/models/alesha-pro/Inkling-2-Mini-GSQ-RCO-Uncensored-GGUF/dspark-Inkling-2-Mini-Q8_0.gguf",
+      "device": "ROCm0 (MI210) and CPU (24T Node1)",
+      "recommended_topology": "gpu_local_q1 or 24T quarter",
+      "optimal": {
+        "status": "measured",
+        "screen_state": "c27r4_v3_all_hbm_champion_gate_verified",
+        "config": {
+          "mi210_v3_profile": {
+            "ngl": 99,
+            "fa": "on",
+            "kv_k": "f16",
+            "kv_v": "f16",
+            "kv_unified": true,
+            "env": {
+              "GGML_CUDA_INK2_FUSE": "1",
+              "GGML_HIP_LOWQUANT_RPB4": "1",
+              "GGML_CUDA_AK_CPY_BATCH": "1",
+              "GGML_HIP_MMID_COMPACT_WPR": "1",
+              "LLAMA_DSPARK_BATCH_SLOTS": "0"
+            },
+            "note": "C27-r4 (e46ef8f8a) V3 with default LLAMA_DSPARK_BATCH_SLOTS=0 fix (bfc7f25ed) and WPR=1 compact MUL_MAT_ID: 100% ALL-HBM MI210 hits 108.73 med / 110.94 peak np=1 DSpark (13.68 GiB; 112.18 sustained peak @1700 MHz), 177.05 agg / 195.76 sum-slot np=4 DSpark (15.56 GiB), 315.61 agg / 343.96 sum-slot np=32 plain (21.44 GiB, 12.98s), and 493.08 agg / 564.64 sum-slot np=64 plain (31.04 GiB, 16.61s)."
+          },
+          "cpu_24t_profile": {
+            "ngl": 0,
+            "threads": 24,
+            "numa": "numactl --cpunodebind=1 --membind=1 taskset -c 24-47",
+            "drafter": {
+              "spec_type": "draft-dspark",
+              "n_max": 3,
+              "note": "Use DSpark n_max=3 at d8k+ (10.86 vs 9.99 t/s plain, 62.12% acc); plain at d0 (16.85 vs 15.51 t/s). Avoid n_max=7 on CPU (9.93 d0 / 7.91 d8k)."
+            }
+          }
+        },
+        "provenance": {
+          "row_id": "c27r4-inkling2-mini-v3-mi210-and-cpu-20261201",
+          "c27r4_champion_gate_json": "repos/epyc-inference-research/data/c26-campaign-20261130/C27-R4-MI210-CHAMPION-GATE.json",
+          "c27r4_champion_gate_sha256": "30794ec6ad724d76c50d206c85c337351cecc53019f38f8cc9192ab4c04affd1",
+          "v3_sustained_1700mhz_json": "repos/epyc-inference-research/data/c26-campaign-20261130/INK2-MI210-V3-SUSTAINED-1700MHZ.json",
+          "v3_sustained_1700mhz_sha256": "56277f0369f46c2911894d2a08d3e9b440a04694c32a63d11610ccd154b5a3e3",
+          "v3_96104d4ff_json": "repos/epyc-inference-research/data/c26-campaign-20261130/INK2-MI210-V3-96104D4FF-300TPS.json",
+          "v3_96104d4ff_sha256": "529db8af8310c7693a461df4ca8ee5834a555efe252b68d96ced0db010a601e3",
+          "hip100_conversion_json": "repos/epyc-inference-research/data/c26-campaign-20261130/C27-R2-UNIFIED-BUILD-GATE.json",
+          "hip100_conversion_sha256": "29e48d159dc6003a482e68d2744034245af8db31a9d20cbb4e16b5b4137b5f15",
+          "cpu_24t_meas1_json": "repos/epyc-inference-research/data/c26-campaign-20261130/INK2-MEAS-1-NODE1.json",
+          "cpu_24t_meas1_sha256": "9a097cbd4e24c35a01019f49dbc9a31b3a21c5e5813ff04bfb7b429370c166c7",
+          "store": "/mnt/raid0/llm/kernels/builds/gpu-20261201-e46ef8f8a-c27r4",
+          "verdict": "PASS_C27R4_MI210_CHAMPION_GATE (C27-r4 e46ef8f8a V3 100% ALL-HBM: np=1 DSpark 108.73 med / 110.94 peak [112.18 sustained], np=4 DSpark [BATCH_SLOTS=0] 177.05 agg / 195.76 sum-slot, np=32 plain WPR=1 315.61 agg / 343.96 sum-slot [21.44 GiB], np=64 plain WPR=1 493.08 agg / 564.64 sum-slot [31.04 GiB]; 846/846 MMID TBO PASS)"
+        }
+      },
+      "evidence": [
+        {
+          "id": "ink2-mi210-c27r4-v3-champion-gate",
+          "arm": "C27-r4 e46ef8f8a V3 (100% ALL-HBM, default BATCH_SLOTS=0, WPR=1)",
+          "dspark_np1": "108.73 med / 110.94 peak t/s (13.683 GiB, 4/4 bit-exact)",
+          "dspark_np4_batch0": "177.05 agg / 195.76 sum-slot t/s (15.564 GiB)",
+          "plain_np32_wpr1": "315.61 agg / 343.96 sum-slot t/s (21.443 GiB, 12.98 s wall)",
+          "plain_np64_wpr1": "493.08 agg / 564.64 sum-slot t/s (31.035 GiB, 16.61 s wall)",
+          "source": "C27-R4-MI210-CHAMPION-GATE.json"
+        },
+        {
+          "id": "ink2-mi210-v3-sustained-1700mhz",
+          "arm": "V3 96104d4ff sustained 1700 MHz SCLK",
+          "np1_dspark_n7_warm": "108.056 med / 112.183 peak (56.9% acc, 13.752 GiB)",
+          "np4_batch0_dspark_n3": "113.997 agg / 142.42 sum-slot (78.0% acc)",
+          "np32_plain_wpr1_vs_wpr0": "242.319 vs 184.597 agg (+31.3% WPR=1 gain)",
+          "np64_plain_warm": "250.280 agg / 275.48 sum-slot (51.60 GiB)",
+          "source": "INK2-MI210-V3-SUSTAINED-1700MHZ.json"
+        },
+        {
+          "id": "ink2-mi210-v3-96104d4ff-baseline",
+          "arm": "V3 96104d4ff initial 300tps suite",
+          "np1_dspark_n9": "94.665 med / 102.458 peak (13.76 GiB)",
+          "np4_plain": "133.265 agg / 147.58 sum-slot (15.169 GiB)",
+          "np4_batch0_dspark_n3": "113.051 agg / 143.18 sum-slot (17.80 GiB)",
+          "np8_dspark_n3": "121.548 agg / 158.01 sum-slot (18.584 GiB, WPR=1 +21.1%)",
+          "source": "INK2-MI210-V3-96104D4FF-300TPS.json"
+        },
+        {
+          "id": "ink2-cpu-24t-baseline",
+          "bench_24t_tg128_pp512": [18.07, 92.36],
+          "served_plain_d0_d8k": [16.85, 9.99],
+          "served_dspark_n3_d0_d8k": [15.51, 10.86],
+          "ppl_16c": "8.3823 +/- 0.33351",
+          "quality_76": "21/76 (27.63%; contract_6 6/6)",
+          "source": "INK2-MEAS-1-NODE1.json"
+        }
+      ]
+    },
+    {
+      "server_mode": "routing_decider_domain_cpu",
+      "model": "elephant-1.Q8_0.gguf",
+      "model_path": "/mnt/raid0/llm/models/mradermacher/elephant-1-GGUF/elephant-1.Q8_0.gguf",
+      "device": "CPU",
+      "recommended_topology": "half_cpu",
+      "feature_flag": "typed_decisions_cpu_sidecar (default False, epyc-orchestrator 3c6d38b6)",
+      "optimal": {
+        "status": "measured",
+        "screen_state": "40a_cpu_hosted_wired_flag_off",
+        "config": {
+          "ngl": 0,
+          "dev": "none",
+          "threads": 48,
+          "env": {
+            "LLAMA_QWEN35_EULER_LOOP": "14:18:2:block:0.0:overwrite"
+          }
+        },
+        "provenance": {
+          "row_id": "td19-40a-elephant1-q8-cpu-20261130",
+          "result_json": "repos/epyc-inference-research/data/c26-campaign-20261130/elephant1_euler_sweep_summary.json",
+          "result_sha256": "d77576e011a442bfda4171a90fb186d2a010b20b8de73c758d95a7114f9fdc49",
+          "store": "/mnt/raid0/llm/kernels/builds/cpu-20261201-e46ef8f8a-c27r4",
+          "verdict": "PASS (81.85% known +1.62pp, 81.95% fresh_known +0.51pp, ECE=0.0368; 150/150 [100%] GPU<->CPU parity, 1205 ms p50/ticket on 48T CPU, 0 MiB VRAM; wired behind default-False typed_decisions_cpu_sidecar in epyc-orchestrator 3c6d38b6, 1,015 passed 0 failed)"
+        }
+      }
+    },
+    {
+      "server_mode": "routing_decider_priority_cpu",
+      "model": "KnowLine-4B-Gen5.5.Q8_0.gguf",
+      "model_path": "/mnt/raid0/llm/models/mradermacher/KnowLine-4B-Gen5.5-GGUF/KnowLine-4B-Gen5.5.Q8_0.gguf",
+      "device": "CPU",
+      "recommended_topology": "half_cpu",
+      "feature_flag": "typed_decisions_cpu_sidecar (default False, epyc-orchestrator 3c6d38b6)",
+      "optimal": {
+        "status": "measured",
+        "screen_state": "40a_cpu_hosted_wired_flag_off",
+        "config": {
+          "ngl": 0,
+          "dev": "none",
+          "threads": 48,
+          "env": {
+            "LLAMA_QWEN35_EULER_LOOP": "12:16:2:block:0.0:overwrite"
+          }
+        },
+        "provenance": {
+          "row_id": "td19-40a-knowline4b-q8-cpu-20261130",
+          "result_json": "repos/epyc-inference-research/data/c26-campaign-20261130/knowline4b_euler_sweep_summary.json",
+          "result_sha256": "5f2e0f90d54c0252e68dedbff183af84bfb3fdb9dd91247f5388922746dbedfd",
+          "store": "/mnt/raid0/llm/kernels/builds/cpu-20261201-e46ef8f8a-c27r4",
+          "verdict": "PASS (55.15% pfc +0.63pp [+10.01pp vs elephant-1], 56.20% pwu +2.46pp [+9.38pp vs elephant-1], 79.30% tier_ablated +0.33pp; 150/150 [100%] GPU<->CPU parity, 806 ms p50/ticket on 48T CPU, 0 MiB VRAM; wired behind default-False typed_decisions_cpu_sidecar in epyc-orchestrator 3c6d38b6, 1,015 passed 0 failed)"
+        }
+      }
+    }
+  ]
+}
