@@ -12,11 +12,11 @@
 |----|-------|---------|-------------|------|
 | RTG-02 | autopilot continuous optimization | [autopilot-program.md](autopilot-program.md) | Carry the model-keyed preservation decision into the v11 qualification package. | — |
 | RTG-08 | context folding progressive | [context-and-token-economy.md](context-and-token-economy.md) | Operator answers Enable decision (A-D); run CF-AB-A7-PROBE & capture TOC-SUPERSEDE-REPL-LOG live | — |
-| RTG-09 | decision aware routing | [routing-program.md](routing-program.md) | File TD-19 abstention F1; finish RTG-DUR-1 & URE-1; activate TD29-NATIVE-CANARY-ACTIVATE post-reshuffle | — |
+| RTG-09 | decision aware routing | [routing-program.md](routing-program.md) | File TD-19 abstention F1; finish URE-1 & RTG-RETRAIN-1; activate TD29-NATIVE-CANARY-ACTIVATE post-reshuffle | — |
 | RTG-22 | non inference backlog | [engineering-hygiene-backlog.md](engineering-hygiene-backlog.md) | Land agent_hygiene_lint after D9-ack; merge refactor/hermetic-tests (LOOP-63) & wire NIB2-102.b | — |
 | RTG-34 | session bus thin dispatcher | [coordination-and-churn-pipeline.md](coordination-and-churn-pipeline.md) | Complete FM-4 Phase C by 2026-12-03 & apply PM-SINGLE-DEPLOY-LOOP/PM-STALE-ROW-SWEEP after operator D9-ack | — |
 | RTG-100 | churn pipeline | [churn-pipeline.md](churn-pipeline.md) | Run TASKFLOW-STAGE1 one-week comparison & apply AKPL-P1/P5/P6 patches after operator D9-ack | RTG-34 |
-| RTG-36 | stack change governance pipeline | [stack-lifecycle-program.md](stack-lifecycle-program.md) | OP-72 sign STACKCHG-HYGIENE, then SCG-PRIORS-WARM-b + DRAFT-SEL-2b; finish SCG-TEST-ORDER | — |
+| RTG-36 | stack change governance pipeline | [stack-lifecycle-program.md](stack-lifecycle-program.md) | OP-72 sign STACKCHG-HYGIENE, then SCG-PRIORS-WARM-b; finish SCG-TEST-ORDER | — |
 | RTG-58 | kv prefix fork and paged attention | [kv-cache-program.md](kv-cache-program.md) | Run 27B peer gate, KPF-P1-REBASE-C23, KPF-HYBRID-PREFIX-REPLAY CPU leg & KPF-DASC-INT8-CKPT-SMOKE | EVL-14, INF-65 |
 | EVL-10 | episodic memory integrity | [memory-program.md](memory-program.md) | Write M-12f note; re-embed EG2+EPD-3; advance UTM-P1a.3 pairing, UTM-V2 shadow proposer & D-RI-CONTAIN | — |
 
