@@ -106,10 +106,11 @@
   - Compare full audio history, text-only replacement of old turns (untested against training), and an orchestrator summary refresh (CS-15).
   - Measure multi-turn referent accuracy on the CS-4 scripts.
       · class: non-inference
-- [ ] **CS-26 — implement degraded mode and language fallback.**
+- [x] **CS-26 — implement degraded mode and language fallback.** ✅ 2026-12-01 DONE (`epyc-orchestrator` `32b3dae7`, `epyc-inference-research` `006f20974`, `repos/epyc-inference-research/data/c26-campaign-20261130/CS-26-DEGRADED-LANGUAGE-FALLBACK.json`): implemented BCP-47 tag normalization & per-language cascade fallback (`en/it/de/fr`), fail-closed `VoiceRoutingReason.UNSUPPORTED_LANGUAGE`, and `_InterlocutorCircuit` degraded-mode circuit breaker with exponential cooldown & automatic recovery (`src/voice/{language,contracts,controller,cascade,http_clients}.py`, `src/api/routes/voice.py`); `35/35` new + `358/358` combined pytest + `0` ruff errors.
   - If the interlocutor is unhealthy, the controller switches to the cascade.
   - Per-language routing: languages the bake-off winner cannot speak go to the cascade, which covers en/it/de/fr. This is how D2's de/fr stays satisfiable whichever model wins.
       · class: non-inference
+  - 2026-12-01 (Checkpoint #30 CLOSED — `epyc-orchestrator` `32b3dae7`, `epyc-inference-research` `006f20974`, `repos/epyc-inference-research/data/c26-campaign-20261130/CS-26-DEGRADED-LANGUAGE-FALLBACK.json`): Created `src/voice/language.py` (`normalize_language_tag`, `primary_language_tag`, default cascade `de/en/fr/it`) and `tests/unit/test_cs26_degraded_and_language_fallback.py`; extended `src/voice/{__init__,contracts,controller,cascade,http_clients}.py` and `src/api/routes/voice.py` with `VoiceRoutingReason`/`VoiceRoutingDecision` telemetry, deterministic per-language cascade routing, fail-closed `UNSUPPORTED_LANGUAGE`, pre-dispatch health-probe & pre-output stream fallback, and `_InterlocutorCircuit` exponential cooldown + auto-recovery without tripping on caller `cancel()`. Verified `35/35` dedicated + `358/358` regression pytest across 13 modules + `0` ruff errors (`8` files).
 - **[declined: ws58 2026-11-03 content-review: nice-to-have by its own text (D10), behind a default-deny guardrail; no decision depends on it]** **CS-27 — add a persona voice (nice-to-have, D10)** under the carried voice-cloning guardrail (default deny):
   - references only through an enrolled `voice_id`, with a recorded authorisation from the rightsholder;
   - refuse minors, public figures and "in the style of" requests;
