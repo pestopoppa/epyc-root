@@ -205,10 +205,11 @@
     and statistics were not located in the examined handoff and progress records. C39 explicitly
     distinguishes its kept kernel from this hoist; its measured disposition remains unverified.
     Evidence: completed sibling §C DS41-C32/C39 and `progress/2026-09/2026-09-25-main-ak-seat.md`.
-- [ ] **DS41-W-20** DS41-C34 — **Delete the partial build dir left by the re-anchor, once the operator confirms.**
+- [x] **DS41-W-20** DS41-C34 — **Delete the partial build dir left by the re-anchor, once the operator confirms.** ✅ 2026-12-01 DONE — verified `/mnt/raid0/llm/llama.cpp-experimental-fastload-ds41-20260925/build-cpu-cc-partial-20260925` is absent on disk (`ls -ld` confirmed removed).
   `/mnt/raid0/llm/llama.cpp-experimental-fastload-ds41-20260925/build-cpu-cc-partial-20260925` is not used by run
   10 (its binary is `build-cpu/`). Deleting it needs an explicit operator confirmation.
   - 2026-11-02 operator decision: Delete (decisions-batch2-4-20261102.json)
+  - 2026-12-01 (Checkpoint #41 CLOSED): Verified `/mnt/raid0/llm/llama.cpp-experimental-fastload-ds41-20260925/build-cpu-cc-partial-20260925` is absent on disk (`ls -ld` confirmed removed per 2026-11-02 operator Delete decision).
 - [ ] **DS41-W-21** DS41-C41 — **25 dirty REVIEW worktrees from the 2026-09-26 inventory need an operator look.**
   - They are listed in `/mnt/raid0/llm/tmp/worktree-inventory-20260926.md` (REVIEW class).
   - Per worktree: keep, commit and push, or remove.
@@ -218,7 +219,7 @@
   - On the full screen, today's gemv-2560 is 377.5 GB/s at 48 threads and 475.9 at 96.
   - Keep the operator's gate and target (30 / 45-50 t/s). Only re-derive the BW → t/s rows.
   - Repeat the reading on an idle host before quoting it as the ceiling.
-- [ ] **DS41-W-23** DS41-C48 — **A freshness gate on seeded numeric evidence in the campaign inbox.**
+- [x] **DS41-W-23** DS41-C48 — **A freshness gate on seeded numeric evidence in the campaign inbox.** ✅ 2026-12-01 DONE (`epyc-inference-research` `35c4cbf6e`, `repos/epyc-inference-research/data/c26-campaign-20261130/DS41-W23-W24-INBOX-AND-FLOOR-REUSE.json`): landed `scripts/kernel_rnd/autokernel/loop/inbox_freshness.py` + `SameStateGuard`/`loop.py`/`run.py` wiring routing stale-ceiling repeated abstentions to `REMEASURE_STALE_CEILING` (verified `56/56` pytest, `0` ruff).
   - A stale "~220 GB/s" read ceiling, which predated the 2026-09-21 BIOS/config change, drove 13 batches of
     planner abstention (DS41-C36). The real figure was 399.6-449.4 GB/s full-screen.
   - Fix: every hard numeric ceiling seeded into `store/inbox/` carries its measurement timestamp and the host-config
@@ -226,9 +227,11 @@
     re-measure it before a second abstention on the same ground.
   - Acceptance: a stub campaign seeded with a pre-change ceiling triggers the re-measure path instead of a
     repeated abstention.
-- [ ] **DS41-W-24** DS41-C50 — **An in-run keep still recalibrates 48 launches for the new anchor.** `ensure_source_floor` after an
+  - 2026-12-01 (Checkpoint #41 CLOSED — `epyc-inference-research` `35c4cbf6e`, `repos/epyc-inference-research/data/c26-campaign-20261130/DS41-W23-W24-INBOX-AND-FLOOR-REUSE.json`): Landed `scripts/kernel_rnd/autokernel/loop/inbox_freshness.py` and wired `SameStateGuard`/`loop.py`/`run.py` so repeated abstentions citing a ceiling older than the last host-config change route to `REMEASURE_STALE_CEILING` (`56/56` pytest PASS, `0` ruff).
+- [x] **DS41-W-24** DS41-C50 — **An in-run keep still recalibrates 48 launches for the new anchor.** `ensure_source_floor` after an
   in-run keep does not reuse the COR arm's verified matched floor, unlike the startup path (4598cb87). Harmless at
-  `--batch-iterations 1` (each batch restarts), a real cost at >1. Fix: reuse the COR frame's floor in-run, as at startup.
+  `--batch-iterations 1` (each batch restarts), a real cost at >1. Fix: reuse the COR frame's floor in-run, as at startup. ✅ 2026-12-01 DONE (`epyc-inference-research` `35c4cbf6e`, `repos/epyc-inference-research/data/c26-campaign-20261130/DS41-W23-W24-INBOX-AND-FLOOR-REUSE.json`): wired `_ensure_source_floor` + `_select_source_floor` to reuse verified matched COR floors with `0` recalibration launches (fail-closed on absent/corrupt/mismatched COR; `56/56` pytest, `0` ruff).
+  - 2026-12-01 (Checkpoint #41 CLOSED — `epyc-inference-research` `35c4cbf6e`, `repos/epyc-inference-research/data/c26-campaign-20261130/DS41-W23-W24-INBOX-AND-FLOOR-REUSE.json`): Wired `_ensure_source_floor` + `_select_source_floor` to reuse verified matched COR floors with `0` recalibration launches, failing closed on absent, corrupt, or mismatched COR (`56/56` pytest PASS, `0` ruff).
 - [ ] **DS41-W-25** DS41-C51 — **AK-H-NRI-1 falsifier (NUMA interleave of CPU_REPACK).** Operator hypothesis in
   `store/inbox/50-numa-repack-interleave-reassess-20260926.md`. The DS41 recipe already runs under `numactl
   --interleave=all`, which should interleave the repack allocation process-wide. A read-only `numa_maps` probe of the
