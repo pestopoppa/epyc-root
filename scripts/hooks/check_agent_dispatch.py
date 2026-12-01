@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
-"""PreToolUse hook (matcher ``Agent|Task``): audit main-thread subagent dispatches.
+"""PreToolUse hook (matcher ``Agent|Task``): audit and ENFORCE main-thread subagent dispatches.
 
-FM-8 (handoffs/active/coordination-and-churn-pipeline.md). WARN MODE ONLY: this hook
-always exits 0. It never blocks a dispatch, including on malformed input or an
-internal error. Enforce mode is a later, separate operator decision.
+FM-8 (handoffs/active/coordination-and-churn-pipeline.md). ENFORCE MODE: a dispatch
+is DENIED (exit 2, message on stderr, same convention as guard_production_kernel.py)
+when it sets no ``model`` (and the subagent_type's ``.claude/agents/<type>.md`` does
+not declare ``model:``) or no ``effort`` (and that file does not declare ``effort:``).
+Exempt: ``fork`` and ``EXEMPT_TYPES``. Malformed input and internal errors still fail
+OPEN (exit 0). Every other finding below remains a warning.
 
 Acts only on the MAIN thread: a hook payload carrying ``agent_id`` fires inside a
 subagent and is skipped without logging.
 
-Findings (each is a warning, never a denial):
+Findings (each is a warning, never a denial; denials are separate, see above):
   no_model_non_project_type  no ``model`` and ``subagent_type`` is not a project
                              type (``.claude/agents/<name>.md`` with ``model:``
                              frontmatter); the dispatch silently inherits the
@@ -38,7 +41,10 @@ import re
 import sys
 from pathlib import Path
 
-MODE = "warn"
+MODE = "enforce"
+# Harness built-in types that need no model/effort (plus "fork", handled separately).
+EXEMPT_TYPES = frozenset({"Explore", "Plan", "statusline-setup", "claude-code-guide", "web-fetch"})
+CHEAP_TYPES = "explorer, clerk, runner"
 HOOK_PATH = Path(__file__).resolve()
 CHEAPER_MODEL_MARKERS = ("haiku", "sonnet")
 DISPATCH_TOOLS = ("Agent", "Task")
@@ -92,6 +98,27 @@ def project_types() -> dict:
         if meta.get("model"):
             types[meta.get("name") or path.stem] = meta["model"]
     return types
+
+
+def type_meta(subagent_type) -> dict:
+    """Frontmatter of ``.claude/agents/<subagent_type>.md`` ({} if absent/invalid)."""
+    if not isinstance(subagent_type, str) or not re.fullmatch(r"[\w.-]+", subagent_type):
+        return {}
+    return frontmatter(project_dir() / ".claude" / "agents" / f"{subagent_type}.md")
+
+
+def deny_reasons(tool_input: dict) -> list:
+    """Missing-field reasons (``model``/``effort``) that make this dispatch a denial."""
+    st = tool_input.get("subagent_type")
+    if isinstance(st, str) and (st.lower() == "fork" or st in EXEMPT_TYPES):
+        return []
+    meta = type_meta(st)
+    missing = []
+    if not tool_input.get("model") and not meta.get("model"):
+        missing.append("model")
+    if not tool_input.get("effort") and not meta.get("effort"):
+        missing.append("effort")
+    return missing
 
 
 BUILD_VERB = re.compile(r"(?<![\w.-])(cmake|make|hipcc|gcc|g\+\+|clang\+\+|cargo|ninja)(?![\w.-])")
@@ -157,7 +184,7 @@ def base_record(verdict: str, findings: list) -> dict:
     }
 
 
-def handle(raw: str) -> None:
+def handle(raw: str):
     try:
         payload = json.loads(raw)
         if not isinstance(payload, dict):
@@ -181,16 +208,27 @@ def handle(raw: str) -> None:
         return  # mis-registered matcher: not a dispatch
 
     findings = classify(tool_input, project_types())
-    record = base_record("warn" if findings else "ok", findings)
+    missing = deny_reasons(tool_input)
+    record = base_record("deny" if missing else ("warn" if findings else "ok"), findings)
+    if missing:
+        record["denied_missing"] = missing
     record.update(
         tool_name=tool_name,
         subagent_type=tool_input.get("subagent_type"),
         model=tool_input.get("model"),
         session_id=payload.get("session_id"),
     )
-    append_audit(record)
+    try:
+        append_audit(record)
+    except Exception:
+        if not missing:  # a denial must not depend on the audit log being writable
+            raise
     for code in findings:
         sys.stderr.write(f"[check_agent_dispatch] WARN {code}: {NOTES[code]}\n")
+    if missing:
+        return (f"[check_agent_dispatch] DENY: dispatch missing {' and '.join(missing)}. Add "
+                f'model: "haiku"|"sonnet"|"opus" and effort: "low"|"medium"|"high" to the tool input, '
+                f"or use a cheap typed agent ({CHEAP_TYPES}).")
     if "build_without_claim" in findings:   # stderr on exit 0 never reaches the model; this does
         json.dump({"hookSpecificOutput": {
             "hookEventName": "PreToolUse",
@@ -200,8 +238,11 @@ def handle(raw: str) -> None:
 
 def main() -> int:
     try:
-        handle(sys.stdin.read())
-    except Exception as exc:  # warn mode must never block a dispatch
+        deny = handle(sys.stdin.read())
+        if deny:
+            print(deny, file=sys.stderr)
+            return 2
+    except Exception as exc:  # internal errors fail open
         try:
             sys.stderr.write(f"[check_agent_dispatch] internal error allowed: {exc!r}\n")
         except Exception:
