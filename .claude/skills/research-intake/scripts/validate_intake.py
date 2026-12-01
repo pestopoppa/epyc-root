@@ -354,8 +354,11 @@ class _HandoffReferences:
             tgt = Path(tgt_file)
             if (Path(src_file).name != src_file or not src_file.endswith(".md")
                     or (("#" in source) and not src_track.strip())
-                    or len(tgt.parts) != 3 or tgt.parts[0] != "handoffs"
-                    or tgt.parts[1] not in HANDOFF_STATUSES or tgt.suffix != ".md"
+                    or tgt.is_absolute() or ".." in tgt.parts or "." in tgt.parts
+                    or len(tgt.parts) < 3 or tgt.parts[0] != "handoffs"
+                    or tgt.parts[1] not in HANDOFF_STATUSES
+                    or (len(tgt.parts) > 3 and tgt.parts[1] != "archived")
+                    or tgt.suffix != ".md"
                     or (("#" in target) and not tgt_track.strip())):
                 raise ValueError(f"invalid successor {source!r} -> {target!r}")
             if source in self.successors:
@@ -365,13 +368,26 @@ class _HandoffReferences:
             if tgt_track and self._headings(self.root / tgt).count(tgt_track) != 1:
                 raise ValueError(f"successor track missing: {target!r}")
             self.successors[source] = (tgt_file, tgt_track or None)
-        for source, (target, _) in self.successors.items():
-            seen, key = {source}, Path(target).name
+        for source, (target, tgt_track) in self.successors.items():
+            tgt_parts = Path(target).parts
+            tgt_key = f"{Path(target).name}#{tgt_track}" if tgt_track else Path(target).name
+            # Same-basename relocation into handoffs/archived/<subdir>/ is a terminal snapshot target,
+            # not a redirect cycle back to the unresolved basename or live active file.
+            if tgt_key == source:
+                if tgt_parts[1] == "archived" and len(tgt_parts) > 3:
+                    continue
+                raise ValueError(f"cyclic successor chain at {source!r}")
+            seen, key = {source}, tgt_key
             while key in self.successors:
                 if key in seen:
                     raise ValueError(f"cyclic successor chain at {source!r}")
                 seen.add(key)
-                key = Path(self.successors[key][0]).name
+                nxt_target, nxt_track = self.successors[key]
+                nxt_parts = Path(nxt_target).parts
+                nxt_key = f"{Path(nxt_target).name}#{nxt_track}" if nxt_track else Path(nxt_target).name
+                if nxt_key == key and nxt_parts[1] == "archived" and len(nxt_parts) > 3:
+                    break
+                key = nxt_key
 
     def _headings(self, owner: Path) -> list[str]:
         if owner not in self.tracks:

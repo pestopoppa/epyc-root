@@ -1,6 +1,6 @@
 {
   "schema": "brf-archive-successors.v1",
-  "note": "Committed successor records for handoff files/tracks that were renamed on archive or split out after the 1a/1b folds were recorded. Consumed by validate_intake._HandoffReferences. 'from' is '<file>.md' or '<file>.md#<track>'; 'to' is 'handoffs/<status>/<file>.md' or '...#<track>' (omit the fragment when the whole target file is the successor and it has no '## Track:' heading).",
+  "note": "Committed successor records for handoff files/tracks that were renamed on archive, split out after the 1a/1b folds were recorded, or compacted/archived into handoffs/archived/<subdir>/ during the 2026-11-29 reset. Consumed by validate_intake._HandoffReferences. 'from' is '<file>.md' or '<file>.md#<track>'; 'to' is 'handoffs/<status>/<file>.md' (or 'handoffs/archived/<subdir>/<file>.md') optionally followed by '#<track>' (omit the fragment when the whole target file is the successor and it has no '## Track:' heading).",
   "successors": [
     {
       "from": "model-architecture-readiness.md",
@@ -16,6 +16,206 @@
       "from": "numa-placement-and-contention.md#within-role-placement-state-machine",
       "to": "handoffs/completed/dispatch-placement-telemetry.md",
       "commit": "528fe3633faa777a4eb8c7457f49dfe38bf69f02"
+    },
+    {
+      "from": "vidya-belief-substrate-program.md",
+      "to": "handoffs/archived/2026-11-vidya-quarantine/vidya-belief-substrate-program.md",
+      "commit": "b1a257df1232e62a72415740dd723f9af58f42f7"
+    },
+    {
+      "from": "workspace-58-champion-calibration.md",
+      "to": "handoffs/archived/2026-11-pre-reset/workspace-58-champion-calibration.md",
+      "commit": "b1a257df1232e62a72415740dd723f9af58f42f7"
+    },
+    {
+      "from": "autokernel-loop.md#agent-collab-rnd-harness",
+      "to": "handoffs/archived/2026-11-pre-reset/autokernel-loop.md#agent-collab-rnd-harness",
+      "commit": "b1a257df1232e62a72415740dd723f9af58f42f7"
+    },
+    {
+      "from": "autokernel-loop.md#autokernel-concurrent-target-coordination",
+      "to": "handoffs/archived/2026-11-pre-reset/autokernel-loop.md#autokernel-concurrent-target-coordination",
+      "commit": "b1a257df1232e62a72415740dd723f9af58f42f7"
+    },
+    {
+      "from": "autokernel-loop.md#autokernel-rebuild-program",
+      "to": "handoffs/archived/2026-11-pre-reset/autokernel-loop.md#autokernel-rebuild-program",
+      "commit": "b1a257df1232e62a72415740dd723f9af58f42f7"
+    },
+    {
+      "from": "autokernel-loop.md#autokernel-restart-and-strip",
+      "to": "handoffs/archived/2026-11-pre-reset/autokernel-loop.md#autokernel-restart-and-strip",
+      "commit": "b1a257df1232e62a72415740dd723f9af58f42f7"
+    },
+    {
+      "from": "autokernel-loop.md#autokernel-unified-surface-program",
+      "to": "handoffs/archived/2026-11-pre-reset/autokernel-loop.md#autokernel-unified-surface-program",
+      "commit": "b1a257df1232e62a72415740dd723f9af58f42f7"
+    },
+    {
+      "from": "context-and-token-economy.md#memento-block-reasoning-compression",
+      "to": "handoffs/archived/2026-11-pre-reset/context-and-token-economy.md#memento-block-reasoning-compression",
+      "commit": "b1a257df1232e62a72415740dd723f9af58f42f7"
+    },
+    {
+      "from": "coordination-and-churn-pipeline.md#coordinator-role-failure-modes-and-refactor",
+      "to": "handoffs/archived/2026-11-pre-reset/coordination-and-churn-pipeline.md#coordinator-role-failure-modes-and-refactor",
+      "commit": "b1a257df1232e62a72415740dd723f9af58f42f7"
+    },
+    {
+      "from": "coordination-and-churn-pipeline.md#dashboard-architecture-restructure",
+      "to": "handoffs/archived/2026-11-pre-reset/coordination-and-churn-pipeline.md#dashboard-architecture-restructure",
+      "commit": "b1a257df1232e62a72415740dd723f9af58f42f7"
+    },
+    {
+      "from": "coordination-and-churn-pipeline.md#handoff-index-and-backlog-graph",
+      "to": "handoffs/archived/2026-11-pre-reset/coordination-and-churn-pipeline.md#handoff-index-and-backlog-graph",
+      "commit": "b1a257df1232e62a72415740dd723f9af58f42f7"
+    },
+    {
+      "from": "coordination-and-churn-pipeline.md#loop-owned-fleet-implementation",
+      "to": "handoffs/archived/2026-11-pre-reset/coordination-and-churn-pipeline.md#loop-owned-fleet-implementation",
+      "commit": "b1a257df1232e62a72415740dd723f9af58f42f7"
+    },
+    {
+      "from": "cpu-decode-roofline-program.md#large-moe-expert-parallelism",
+      "to": "handoffs/archived/2026-11-pre-reset/cpu-decode-roofline-program.md#large-moe-expert-parallelism",
+      "commit": "b1a257df1232e62a72415740dd723f9af58f42f7"
+    },
+    {
+      "from": "cpu-decode-roofline-program.md#sarathi-serve-cpu-evaluation",
+      "to": "handoffs/archived/2026-11-pre-reset/cpu-decode-roofline-program.md#sarathi-serve-cpu-evaluation",
+      "commit": "b1a257df1232e62a72415740dd723f9af58f42f7"
+    },
+    {
+      "from": "engineering-hygiene-backlog.md#frontier-f4-continuity-backup",
+      "to": "handoffs/archived/2026-11-pre-reset/engineering-hygiene-backlog.md#frontier-f4-continuity-backup",
+      "commit": "b1a257df1232e62a72415740dd723f9af58f42f7"
+    },
+    {
+      "from": "engineering-hygiene-backlog.md#integration-test-coverage",
+      "to": "handoffs/archived/2026-11-pre-reset/engineering-hygiene-backlog.md#integration-test-coverage",
+      "commit": "b1a257df1232e62a72415740dd723f9af58f42f7"
+    },
+    {
+      "from": "eval-tower-program.md#eval-benchmark-cost-reduction",
+      "to": "handoffs/archived/2026-11-pre-reset/eval-tower-program.md#eval-benchmark-cost-reduction",
+      "commit": "b1a257df1232e62a72415740dd723f9af58f42f7"
+    },
+    {
+      "from": "eval-tower-program.md#prompt-construction-determinism",
+      "to": "handoffs/archived/2026-11-pre-reset/eval-tower-program.md#prompt-construction-determinism",
+      "commit": "b1a257df1232e62a72415740dd723f9af58f42f7"
+    },
+    {
+      "from": "kernel-champion-and-promotion.md#autokernel-all-devices-all-dimensions",
+      "to": "handoffs/archived/2026-11-pre-reset/kernel-champion-and-promotion.md#autokernel-all-devices-all-dimensions",
+      "commit": "b1a257df1232e62a72415740dd723f9af58f42f7"
+    },
+    {
+      "from": "kernel-champion-and-promotion.md#autokernel-cross-workload-keep-gate",
+      "to": "handoffs/archived/2026-11-pre-reset/kernel-champion-and-promotion.md#autokernel-cross-workload-keep-gate",
+      "commit": "b1a257df1232e62a72415740dd723f9af58f42f7"
+    },
+    {
+      "from": "kernel-champion-and-promotion.md#laguna-s21-cpu-port",
+      "to": "handoffs/archived/2026-11-pre-reset/kernel-champion-and-promotion.md#laguna-s21-cpu-port",
+      "commit": "b1a257df1232e62a72415740dd723f9af58f42f7"
+    },
+    {
+      "from": "kernel-champion-and-promotion.md#moe-spec-cpu-spec-dec-integration",
+      "to": "handoffs/archived/2026-11-pre-reset/kernel-champion-and-promotion.md#moe-spec-cpu-spec-dec-integration",
+      "commit": "b1a257df1232e62a72415740dd723f9af58f42f7"
+    },
+    {
+      "from": "kernel-champion-and-promotion.md#v9-kernel-per-request-speculative-params",
+      "to": "handoffs/archived/2026-11-pre-reset/kernel-champion-and-promotion.md#v9-kernel-per-request-speculative-params",
+      "commit": "b1a257df1232e62a72415740dd723f9af58f42f7"
+    },
+    {
+      "from": "knowledge-pipelines.md#opendataloader-pipeline-integration",
+      "to": "handoffs/archived/2026-11-pre-reset/knowledge-pipelines.md#opendataloader-pipeline-integration",
+      "commit": "b1a257df1232e62a72415740dd723f9af58f42f7"
+    },
+    {
+      "from": "knowledge-pipelines.md#searxng-search-backend",
+      "to": "handoffs/archived/2026-11-pre-reset/knowledge-pipelines.md#searxng-search-backend",
+      "commit": "b1a257df1232e62a72415740dd723f9af58f42f7"
+    },
+    {
+      "from": "long-context-program.md#multiscreen-attention-evaluation",
+      "to": "handoffs/archived/2026-11-pre-reset/long-context-program.md#multiscreen-attention-evaluation",
+      "commit": "b1a257df1232e62a72415740dd723f9af58f42f7"
+    },
+    {
+      "from": "long-context-program.md#streaming-llm-baseline",
+      "to": "handoffs/archived/2026-11-pre-reset/long-context-program.md#streaming-llm-baseline",
+      "commit": "b1a257df1232e62a72415740dd723f9af58f42f7"
+    },
+    {
+      "from": "model-evaluation-queue.md#angelslim-techniques-evaluation",
+      "to": "handoffs/archived/2026-11-pre-reset/model-evaluation-queue.md#angelslim-techniques-evaluation",
+      "commit": "b1a257df1232e62a72415740dd723f9af58f42f7"
+    },
+    {
+      "from": "model-evaluation-queue.md#gpu-candidates-surface-qwen38-update",
+      "to": "handoffs/archived/2026-11-pre-reset/model-evaluation-queue.md#gpu-candidates-surface-qwen38-update",
+      "commit": "b1a257df1232e62a72415740dd723f9af58f42f7"
+    },
+    {
+      "from": "model-evaluation-queue.md#gpu-cot-scaffold-sidecar",
+      "to": "handoffs/archived/2026-11-pre-reset/model-evaluation-queue.md#gpu-cot-scaffold-sidecar",
+      "commit": "b1a257df1232e62a72415740dd723f9af58f42f7"
+    },
+    {
+      "from": "model-evaluation-queue.md#lightning-attention-port",
+      "to": "handoffs/archived/2026-11-pre-reset/model-evaluation-queue.md#lightning-attention-port",
+      "commit": "b1a257df1232e62a72415740dd723f9af58f42f7"
+    },
+    {
+      "from": "model-evaluation-queue.md#summary-token-attention-readiness",
+      "to": "handoffs/archived/2026-11-pre-reset/model-evaluation-queue.md#summary-token-attention-readiness",
+      "commit": "b1a257df1232e62a72415740dd723f9af58f42f7"
+    },
+    {
+      "from": "model-evaluation-queue.md#tidar-one-pass-variant-b",
+      "to": "handoffs/archived/2026-11-pre-reset/model-evaluation-queue.md#tidar-one-pass-variant-b",
+      "commit": "b1a257df1232e62a72415740dd723f9af58f42f7"
+    },
+    {
+      "from": "numa-placement-and-contention.md#contention-model-device-and-load-axes-rider",
+      "to": "handoffs/archived/2026-11-pre-reset/numa-placement-and-contention.md#contention-model-device-and-load-axes-rider",
+      "commit": "b1a257df1232e62a72415740dd723f9af58f42f7"
+    },
+    {
+      "from": "numa-placement-and-contention.md#shape-keyed-contention-gating",
+      "to": "handoffs/archived/2026-11-pre-reset/numa-placement-and-contention.md#shape-keyed-contention-gating",
+      "commit": "b1a257df1232e62a72415740dd723f9af58f42f7"
+    },
+    {
+      "from": "rocm-kernel-authoring.md#gemma-challenge-kernel-techniques-v7",
+      "to": "handoffs/archived/2026-11-pre-reset/rocm-kernel-authoring.md#gemma-challenge-kernel-techniques-v7",
+      "commit": "b1a257df1232e62a72415740dd723f9af58f42f7"
+    },
+    {
+      "from": "rocm-kernel-authoring.md#llama-cpp-dsa-contribution",
+      "to": "handoffs/archived/2026-11-pre-reset/rocm-kernel-authoring.md#llama-cpp-dsa-contribution",
+      "commit": "b1a257df1232e62a72415740dd723f9af58f42f7"
+    },
+    {
+      "from": "routing-program.md#model-capability-descriptors",
+      "to": "handoffs/archived/2026-11-pre-reset/routing-program.md#model-capability-descriptors",
+      "commit": "b1a257df1232e62a72415740dd723f9af58f42f7"
+    },
+    {
+      "from": "routing-program.md#retrain-routing-models",
+      "to": "handoffs/archived/2026-11-pre-reset/routing-program.md#retrain-routing-models",
+      "commit": "b1a257df1232e62a72415740dd723f9af58f42f7"
+    },
+    {
+      "from": "routing-program.md#x-mas-text-routing",
+      "to": "handoffs/archived/2026-11-pre-reset/routing-program.md#x-mas-text-routing",
+      "commit": "b1a257df1232e62a72415740dd723f9af58f42f7"
     }
   ]
 }

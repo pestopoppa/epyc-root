@@ -93,18 +93,61 @@ def _hostutil():
     return hostutil
 
 
-def _gpu_idle(flags, rid, util):
-    """["gpu-quiet"] only when rowflow.gpu_grant_busy() (own KFD clients incl. FILLER_ID env, VRAM, recent row-dir
-    writes, device %) calls the grant quiet; any error reads busy (a sample between short server loads is not idle)."""
+def _gpu_activity(flags, rid, util):
+    """(busy, why) via rowflow.gpu_grant_busy() (own KFD clients incl. FILLER_ID env, VRAM, recent row-dir
+    writes, device %); any error fails closed toward busy (a sample between short server loads is not idle)."""
     try:
         rf = _rowflow()
         g = next((g for g in rf.open_grants(flags) if g["id"] == rid), None)
         if g is None:
-            return []
-        busy, _ = rf.gpu_grant_busy(flags, g, util, rf.gpu_occupancy())
-        return [] if busy else ["gpu-quiet"]
+            return True, None
+        busy, why = rf.gpu_grant_busy(flags, g, util, rf.gpu_occupancy())
+        return bool(busy), why
     except Exception:  # noqa: BLE001 - fail closed toward busy
-        return []
+        return True, None
+
+
+def _gpu_idle(flags, rid, util):
+    """["gpu-quiet"] only when rowflow.gpu_grant_busy() calls the grant quiet; any error reads busy."""
+    busy, _ = _gpu_activity(flags, rid, util)
+    return [] if busy else ["gpu-quiet"]
+
+
+def _gpu_measured(util, activity=None):
+    """Measured GPU hardware reading (busy %, VRAM %, VRAM GiB, optional keeper activity reason)."""
+    g = (util.get("gpu") if isinstance(util, dict) else None) or {}
+    rec = {
+        "busy_pct": g.get("busy"),
+        "vram_pct": g.get("vram_pct"),
+        "vram_gib": g.get("vram_gib"),
+    }
+    if activity:
+        rec["activity"] = activity
+    return rec
+
+
+def _format_running_measured(x):
+    """Format measured CPU-quarter and GPU util/VRAM fields for a RUNNING row.
+
+    GPU grants report hardware metrics (`gpu=..% vram=..%`) instead of the scheduler token
+    name `gpu-quiet=..%`, and surface keeper-observed GPU activity when instantaneous GPU%
+    dips between turns so a busy GPU grant never reads as `gpu-quiet=0% IDLE-HELD`.
+    """
+    util_map = x.get("util") or {}
+    if not util_map:
+        return ""
+    parts = [f"{k}={'?' if v is None else f'{v:.0f}%'}" for k, v in util_map.items()]
+    gm = x.get("gpu_measured")
+    if isinstance(gm, dict):
+        vram_gib = gm.get("vram_gib")
+        if vram_gib is not None:
+            for i, p in enumerate(parts):
+                if p.startswith("vram="):
+                    parts[i] = f"{p}({vram_gib:.1f}GiB)"
+                    break
+        if gm.get("activity") and "gpu-quiet" not in (x.get("idle_held") or ()):
+            parts.append(f"[gpu-active: {gm['activity']}]")
+    return " measured " + " ".join(parts)
 
 
 def _rowflow():
@@ -397,17 +440,28 @@ def main(argv=None) -> int:
     hu = _hostutil() if util else None
     for x in r["RUNNING"]:   # measured beside the grant: a grant file is never reported as work
         if util and x.get("regions"):
-            toks = [t for t in ("q0", "q1", "q2", "q3") if _grant_covers(x["regions"], t)]
-            if "mi210" in x["regions"] or "gpu" in x["regions"]:
-                toks.append("gpu-quiet")
-            x["util"] = hu.regions_pct(util, toks)
+            cpu_toks = [t for t in ("q0", "q1", "q2", "q3") if _grant_covers(x["regions"], t)]
+            has_gpu = "mi210" in x["regions"] or "gpu" in x["regions"]
+            toks = list(cpu_toks) + (["gpu-quiet"] if has_gpu else [])
+            row_util = hu.regions_pct(util, cpu_toks)
             idle = hu.idle_regions(util, toks)
             guard = [t for t in (x.get("quiet_guard") or []) if t in toks]
             if guard:
                 x["guard"] = guard   # idle on purpose (pre-registered contention guard): GUARD, never IDLE-HELD
             idle = [t for t in idle if t not in guard]
-            if "gpu-quiet" in idle and x.get("id"):   # GPU token: the keeper's own predicate, never device % alone
-                idle = [t for t in idle if t != "gpu-quiet"] + _gpu_idle(a.flags, x["id"], util)
+            gpu_why = None
+            if has_gpu:
+                g = util.get("gpu") if isinstance(util, dict) else None
+                row_util["gpu"] = g.get("busy") if isinstance(g, dict) else None
+                row_util["vram"] = g.get("vram_pct") if isinstance(g, dict) else None
+                if "gpu-quiet" in idle and x.get("id"):   # GPU token: the keeper's own predicate, never device % alone
+                    gpu_busy, gpu_why = _gpu_activity(a.flags, x["id"], util)
+                    idle = [t for t in idle if t != "gpu-quiet"] + ([] if gpu_busy else ["gpu-quiet"])
+                x["gpu_measured"] = _gpu_measured(
+                    util,
+                    activity=gpu_why if gpu_why and "gpu-quiet" not in idle else None,
+                )
+            x["util"] = row_util
             if idle:
                 x["idle_held"] = idle
     if a.json:
@@ -433,7 +487,7 @@ def main(argv=None) -> int:
     print(f"\nRUNNING ({len(r['RUNNING'])})")
     for x in sorted(r["RUNNING"], key=lambda x: x["id"]):
         print(f"  {ow(x):<18} {x['id']:<44} {x.get('regions','?')} until {x.get('end','?')} ({x.get('ends_in_min','?')} min left)"
-              + (" measured " + " ".join(f"{k}={'?' if v is None else f'{v:.0f}%'}" for k, v in x["util"].items()) if x.get("util") else "")
+              + _format_running_measured(x)
               + (f" GUARD {','.join(x['guard'])}" if x.get("guard") else "")
               + (f" IDLE-HELD {','.join(x['idle_held'])}" if x.get("idle_held") else ""))
     print(f"\nGRANTABLE/QUEUED ({len(r['GRANTABLE'])})  (dry run PASSED, waiting for a keeper placement)")

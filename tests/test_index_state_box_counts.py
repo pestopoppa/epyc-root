@@ -1,8 +1,9 @@
 """Graph `open` must equal the file's unticked task boxes, guarded checklists included."""
 import sys
 from pathlib import Path
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts" / "handoffs"))
-import index_state as s  # noqa: E402
+import index_state as s
 
 RTG18 = """# Audit
 ## Update Checklist For Any Model-Stack Change
@@ -47,3 +48,42 @@ def test_unified_tick_counts_closed_and_frozen_bucket(tmp_path):
     b = s.scan_handoff(p)
     assert b["closed"] == 1 and b.get("frozen") == 1 and b["open"] + b["blocked"] + b["guarded"] == 1
     assert s.prune_signal(p, dict(b, open=0, blocked=0, guarded=0))["blocker"] == "frozen-tasks"
+
+
+def test_rtg18_twelve_guarded_boxes_and_folded_track_open_counts(tmp_path):
+    """Exact RTG-18 12-box guarded checklist + folded track-gated handoff must never report open=0."""
+    steps = "\n".join(f"- [ ] Step {i}: execute checklist action" for i in range(1, 13))
+    doc = (
+        "# Model Stack Audit\n\n"
+        "## Track: stack-change-checklist\n"
+        "<!-- gate: none -->\n\n"
+        "### Update Checklist For Any Model-Stack Change\n"
+        "> **THESE BOXES ARE UNCHECKED BY DESIGN — DO NOT DISPATCH OR FLIP THEM.**\n"
+        "> This is a **reusable per-change runbook**, not a task list. Every `- [ ]` below is a step.\n\n"
+        f"{steps}\n"
+        "  - nested detail line\n"
+        "- [x] Initial baseline compiled\n"
+    )
+    p = tmp_path / "rtg18.md"
+    p.write_text(doc)
+    st = s.scan_handoff(p)
+    st.update(last_advanced="2026-11-02", state="active")
+    assert st["guarded"] == 12 and st["open"] == 0 and st["closed"] == 1
+    row = {
+        "id": "RTG-18",
+        "index": "routing-and-optimization-index.md",
+        "track": "stack-change-checklist",
+        "handoff": "rtg18.md",
+        "next_action": "n",
+        "deps": [],
+        "deps_raw": "",
+    }
+    g = s.build_graph({"rows": {"RTG-18": row}, "handoffs": {"rtg18.md": st}})
+    node = next(n for n in g["nodes"] if n["id"] == "RTG-18")
+    assert node["open"] == 12
+    assert node["guarded"] == 12
+    assert node["dispatchable"] == 0
+    assert node["closed"] == 1
+    assert node["tracks"][0]["name"] == "stack-change-checklist"
+    assert node["tracks"][0]["open"] == 12
+    assert node["tracks"][0]["dispatchable"] == 0

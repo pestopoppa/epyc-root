@@ -24,7 +24,7 @@ sys.path.insert(
     0, str(Path(__file__).resolve().parents[2] / ".claude" / "skills" / "research-intake" / "scripts")
 )
 
-from validate_intake import _HandoffReferences  # noqa: E402
+from validate_intake import _HandoffReferences
 
 
 def make_root(tmp_path: Path, folds: list[dict], registry: dict | None = None,
@@ -232,5 +232,49 @@ def test_successor_cycle_is_refused(tmp_path: Path) -> None:
     (root / "handoffs" / "completed" / "b.md").write_text("# b\n")
     write_successors(root, [succ("a.md", "handoffs/completed/b.md"),
                             succ("b.md", "handoffs/completed/a.md")])
+    refs = _HandoffReferences(root, [root / "handoffs" / "active"])
+    assert refs.mapping_error and "cyclic" in refs.mapping_error
+
+
+def test_archived_subdir_successor_for_file_and_compacted_track(tmp_path: Path) -> None:
+    """2026-11-29 reset compaction: files and tracks moved to handoffs/archived/<subdir>/ resolve cleanly."""
+    root = make_root(tmp_path, [fold("handoffs/active/owner.md", "old-track.md", "owner.md#track:t")])
+    (root / "handoffs" / "active" / "owner.md").write_text("# owner (compacted)\n")
+    snap = root / "handoffs" / "archived" / "2026-11-pre-reset"
+    snap.mkdir(parents=True)
+    (snap / "owner.md").write_text("# owner snapshot\n\n## Track: t\n")
+    (snap / "retired.md").write_text("# retired snapshot\n")
+    write_successors(root, [
+        succ("owner.md#t", "handoffs/archived/2026-11-pre-reset/owner.md#t"),
+        succ("retired.md", "handoffs/archived/2026-11-pre-reset/retired.md"),
+    ])
+    refs = _HandoffReferences(root, [root / "handoffs" / "active"])
+    assert refs.mapping_error is None
+    owner, track = refs.resolve("old-track.md")
+    assert owner == (snap / "owner.md").resolve() and track == "t"
+    owner2, track2 = refs.resolve("retired.md")
+    assert owner2 == (snap / "retired.md").resolve() and track2 is None
+
+
+def test_archived_subdir_successor_refuses_non_archived_subdir_and_traversal(tmp_path: Path) -> None:
+    """Subdirectory targets are restricted to handoffs/archived/<subdir>/ and reject traversal."""
+    root = make_root(tmp_path, [])
+    sub_active = root / "handoffs" / "active" / "sub"
+    sub_active.mkdir(parents=True)
+    (sub_active / "a.md").write_text("# a\n")
+    write_successors(root, [succ("a.md", "handoffs/active/sub/a.md")])
+    refs = _HandoffReferences(root, [root / "handoffs" / "active"])
+    assert refs.mapping_error and "invalid successor" in refs.mapping_error
+
+    write_successors(root, [succ("a.md", "handoffs/archived/../active/sub/a.md")])
+    refs2 = _HandoffReferences(root, [root / "handoffs" / "active"])
+    assert refs2.mapping_error and "invalid successor" in refs2.mapping_error
+
+
+def test_same_basename_non_archived_subdir_self_loop_is_refused(tmp_path: Path) -> None:
+    """Same-basename self-loop outside handoffs/archived/<subdir>/ stays rejected as cyclic."""
+    root = make_root(tmp_path, [])
+    (root / "handoffs" / "completed" / "a.md").write_text("# a\n")
+    write_successors(root, [succ("a.md", "handoffs/completed/a.md")])
     refs = _HandoffReferences(root, [root / "handoffs" / "active"])
     assert refs.mapping_error and "cyclic" in refs.mapping_error
