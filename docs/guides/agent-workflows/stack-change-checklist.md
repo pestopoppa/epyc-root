@@ -1,7 +1,7 @@
 # Stack-change checklist (reusable)
 
 Reusable per-change checklist for any model-stack change. It was retired from the handoff
-`model-stack-change-standardization-audit.md` (row RTG-18, retired under backlog-refactor D4 on 2026-11-02).
+`handoffs/completed/model-stack-change-standardization-audit.md` (row RTG-18, retired under backlog-refactor D4 on 2026-11-02).
 The audit and its work packages are kept in
 [`handoffs/completed/model-stack-change-standardization-audit.md`](../../../handoffs/completed/model-stack-change-standardization-audit.md).
 This is a checklist, not a backlog: the steps are plain list items (deliberately not task boxes, so the backlog sweep and task lint never see them) and are copied as boxes into each change's own ticket. The

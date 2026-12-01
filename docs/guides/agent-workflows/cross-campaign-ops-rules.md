@@ -9,7 +9,7 @@ Durable home for the three cross-campaign operational rules codified from the 20
 - **Practice:**
   - Compare `.o` digests directly when checking compiler reproducibility.
   - For linked store images (`.so`), use `epyc-inference-research/scripts/kernel_rnd/fold_gate/fold_gate.py` / `libcmp.py`, which normalize build-ids, build-root paths, and linker layout differences rather than comparing raw `.so` digests.
-  - See also `agents/shared/MEASUREMENT_POLICY.md` and `epyc-inference-research/scripts/kernel_rnd/fold_gate/README.md`.
+  - See also `agents/shared/MEASUREMENT_POLICY.md` and `repos/epyc-inference-research/scripts/kernel_rnd/fold_gate/README.md`.
 
 ## 2. Queue, never poll for bench regions (`region-lock run`)
 

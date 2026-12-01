@@ -53,7 +53,7 @@ A handoff checkbox that launches a measurement includes a `Stop rule:` field —
 Rows say *which handoff*; boxes say *which task*. A box is the task record the dispatcher selects
 (`scripts/coordination/taskflow/select.py`) from the generated `handoffs/active/.box-index.json`
 (gitignored, rebuilt on read by `scripts/handoffs/box_index.load()`; `index_state.py --box-index`
-writes it). Canonical spec: `HANDOFF-STANDARD.md` of the 2026-11-19 dispatcher redesign, binding
+writes it). Canonical spec: `/mnt/raid0/llm/tmp/dispatcher-redesign-20261119/HANDOFF-STANDARD.md` of the 2026-11-19 dispatcher redesign, binding
 operator decisions 1-6.
 
 ```

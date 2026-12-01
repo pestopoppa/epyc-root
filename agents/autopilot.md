@@ -20,7 +20,7 @@ Make the continuous optimizer correct, fully wired and restart-ready. Autopilot 
 
 - Code: `epyc-orchestrator/scripts/autopilot/`, `orchestration/autopilot_journal*.jsonl`, `orchestration/repl_memory/strategies/`.
 - State: newest autopilot-backlog progress file; the 2026-11-09 audit refresh and AP-HOLD-RELEASE-REVIEW in the handoff.
-- Work parked on the down stack: box STACK-UP-RELOAD-QUEUE in `harness-program.md`; check it at session start.
+- Work parked on the down stack: box STACK-UP-RELOAD-QUEUE in `handoffs/active/harness-program.md`; check it at session start.
 - Roster id `autopilot` is proposed (pipeline-mgmt adds it); until then use `SendMessage` plus the handoff, and
   push with `serialized_push.py --agent autopilot-backlog-session`.
 

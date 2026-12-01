@@ -20,7 +20,7 @@ operator-signed promotion; this role prepares, never promotes.
 
 - Owned handoffs: `handoffs/active/autokernel-loop.md`, `handoffs/active/autokernel-akx-program.md`,
   `handoffs/active/kernel-champion-and-promotion.md` (champion tracks only), `handoffs/active/rocm-kernel-authoring.md`,
-  `handoffs/active/workspace-58-champion-calibration.md`, `handoffs/active/speculative-decoding.md` (AK-DTREE program).
+  `handoffs/archived/2026-11-pre-reset/workspace-58-champion-calibration.md`, `handoffs/active/speculative-decoding.md` (AK-DTREE program).
 - Champion manifests `docs/reference/kernel-manifests/`; freeze facts in `CLAUDE.md`.
 
 ## Outputs

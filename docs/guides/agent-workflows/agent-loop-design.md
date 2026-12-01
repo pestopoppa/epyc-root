@@ -69,7 +69,7 @@ this week.
 
 This is the AutoKernel discovery loop, and it is **normative**: if an implementation
 and this block disagree, the block wins until it is deliberately amended in
-[`handoffs/active/autokernel-loop.md`](../../../handoffs/active/autokernel-loop.md#track-autokernel-rebuild-program).
+[`handoffs/active/autokernel-loop.md`](../../../handoffs/archived/2026-11-pre-reset/autokernel-loop.md#autokernel--teardown-and-rebuild-program).
 
 ```
 when the champion changes (at most weekly otherwise):
@@ -862,8 +862,8 @@ experiments, seeds or measurements.
 - The canary runs no inference and stops at context assembly. It passes only if a known historical
   conclusion appears in the assembled context **and** the do-not-repeat history loads. One canary
   per loop: VB-CANARY-GATE (which makes VB-REFOCUS-NONEMPTY-READ-PROOF executable) in
-  `handoffs/active/vidya-belief-substrate-program.md`. Precedent dry run:
-  `/mnt/raid0/llm/tmp/ws58-canary-20261025/CANARY.md`.
+  `handoffs/archived/2026-11-vidya-quarantine/vidya-belief-substrate-program.md`. Precedent dry run:
+  `/mnt/raid0/llm/archive/scratch-evidence-20261125/ws58-canary-20261025/CANARY.md`.
 - The belief reader the planners call runs current code from a views checkout of `origin/main`,
   never the stale shared `/workspace` clone.
 - The write side is part of the proof. A result that never reaches the ledger cannot show up in
@@ -903,7 +903,7 @@ Origin: on 2026-11-01/02, 61 of 63 `AUTO-START` lines in `handoff-sessions.log` 
 
 ## Related
 
-- [`handoffs/active/autokernel-loop.md`](../../../handoffs/active/autokernel-loop.md#track-autokernel-rebuild-program) — the program this convention came out of, with the five verified causes.
+- [`handoffs/active/autokernel-loop.md`](../../../handoffs/archived/2026-11-pre-reset/autokernel-loop.md#autokernel--teardown-and-rebuild-program) — the program this convention came out of, with the five verified causes.
 - [AutoKernel local-actor bring-up retrospective (2026-09-26)](../../design/autokernel-local-actor-bringup-retro-20260926.md) — the 57.5 h bring-up behind the new-actor checklist above.
 - [`docs/reference/kernel-freeze-runbook.md`](../../reference/kernel-freeze-runbook.md) — where the custody belongs: the promotion boundary, seven steps, and it shipped v7, v8 and v9.
 - `agents/shared/OPERATING_CONSTRAINTS.md` → *Parallel Subagent Fan-Out* — the other place this project writes down a working shape rather than describing it.
