@@ -12,13 +12,13 @@
 |----|-------|---------|-------------|------|
 | RTG-02 | autopilot continuous optimization | [autopilot-program.md](autopilot-program.md) | Carry the model-keyed preservation decision into the v11 qualification package. | — |
 | RTG-08 | context folding progressive | [context-and-token-economy.md](context-and-token-economy.md) | Operator answers Enable decision (A-D); build shadow flag; CTX-HO-1 standalone (TB-MULTIBUDGET-1 rule & 12-model table 7c2f153dd) | — |
-| RTG-09 | decision aware routing | [routing-program.md](routing-program.md) | File TD-19 abstention F1 (Option C typed_decisions_cpu_sidecar flag-off landed 3c6d38b6, 1,015 passed; #40a CPU pair 0 VRAM) | — |
+| RTG-09 | decision aware routing | [routing-program.md](routing-program.md) | File TD-19 abstention F1 (sidecar flag-off 3c6d38b6, #40a 0 VRAM; ROUTE-BUDGET-LOOKAHEAD NO-GO 51974878/ca90b8ebc closed) | — |
 | RTG-22 | non inference backlog | [engineering-hygiene-backlog.md](engineering-hygiene-backlog.md) | Land agent_hygiene_lint after D9-ack (OP-D3 506ad4617 & CANVAS-SPEC10 77e5a46d closed); TOOLPERM+AGENTFILE-INJECT post-relaunch; NIB2-102.b | — |
-| RTG-34 | session bus thin dispatcher | [coordination-and-churn-pipeline.md](coordination-and-churn-pipeline.md) | FM-4 Phase C: 30 dispatch_with_gate/arm + 1 canary by 2026-12-03, then close (PM-ROOT-OWNED-SOURCE 97d08649e/90d1ed57 closed) | — |
+| RTG-34 | session bus thin dispatcher | [coordination-and-churn-pipeline.md](coordination-and-churn-pipeline.md) | FM-4 Phase C by 2026-12-03 & operator D9-ack for PM-SINGLE-DEPLOY-LOOP/STALE-ROW-SWEEP (a37633d4a; ROOT-OWNED closed) | — |
 | RTG-100 | churn pipeline | [churn-pipeline.md](churn-pipeline.md) | Run TASKFLOW-STAGE1 beside the old dispatcher for its dated one-week token-efficiency comparison | RTG-34 |
 | RTG-36 | stack change governance pipeline | [stack-lifecycle-program.md](stack-lifecycle-program.md) | OP-72 sign STACKCHG-HYGIENE, then SCG-PRIORS-WARM-b + DRAFT-SEL-2b (SEC-CONTROL-PLANE & GGUF-SECURITY-GATE/SCAN closed); SCG-FASTPATH | — |
 | RTG-58 | kv prefix fork and paged attention | [kv-cache-program.md](kv-cache-program.md) | Bind 27B pressure-restore peer gate & continue recurrent-state census (ORCH-BARTER-SLOT-VAL-1 flag-off done e361aaad); KPF-P1-REBASE-C23 | EVL-14, INF-65 |
-| EVL-10 | episodic memory integrity | [memory-program.md](memory-program.md) | Write M-12f scoring-validity note; next re-embed is EG2+EPD-3 (SKILLBANK-PROVENANCE-ROLLBACK-1 77e5a46d closed; UTM-SAG & VENN flag-off) | — |
+| EVL-10 | episodic memory integrity | [memory-program.md](memory-program.md) | Write M-12f note; next re-embed EG2+EPD-3 (MEM-HARNESS-CANDIDATE-REPLAY fa93b55dd & SKILLBANK 77e5a46d closed; VENN flag-off) | — |
 
 ## Rows (generated)
 

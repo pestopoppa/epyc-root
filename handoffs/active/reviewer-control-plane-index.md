@@ -10,7 +10,7 @@
 
 | ID | Track | Handoff | Next action | Deps |
 |----|-------|---------|-------------|------|
-| REV-02 | glm52 reviewer capability gates | [reviewer-control-plane.md](reviewer-control-plane.md) | GC-1a/2a/3a — run the DeepSeek-V4.1 claim-grade reviewer gates after its sparse-attention cap settles | INF-77 |
+| REV-02 | glm52 reviewer capability gates | [reviewer-control-plane.md](reviewer-control-plane.md) | Run DS41 GC-1a/2a/3a gates post-sparse-attn cap; align HG-1..4 policy (RCP-CONTROL-TWO-REGIME-1 e1a298039 closed) | INF-77 |
 
 ## Rows (generated)
 

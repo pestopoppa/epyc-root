@@ -19,10 +19,10 @@
 | INF-70 | cpu decode roofline program | [cpu-decode-roofline-program.md](cpu-decode-roofline-program.md) | Finish C26-CPU-FA-SPLITKV-MAXN 48T/96T np4 d32k & 3p/16c-KLD gates on C26 ce91b69d2/59536262b | INF-65 |
 | INF-77 | deepseek v41 flash evaluation | [deepseek-v41-flash-evaluation.md](deepseek-v41-flash-evaluation.md) | Finish C24-MOE-CACHE-CPUSHARE-SMOKE paired verdict (POST1129-DS41-RECHECK CLOSED: pure-CPU 90.66 batched / 84.30 HTTP mmap t/s) | INF-48, RTG-58 |
 | INF-79 | conversation stack (speech) | [speech-and-multimodal.md](speech-and-multimodal.md) | Qualify the repaired STT5 offline scorer, retain filed WER, then finish STT3 acceptance and STT7 predictions | — |
-| INF-80 | exl3 cpu mi210 implementation | [quantization-and-low-bit.md](quantization-and-low-bit.md) | Finish QUANT-SILIQWEN-GAUGE-SMOKE (--imatrix IQ4_XS + CPU timing), EXL3-LB1b-C23 & EXL3-6c5a (QUANT-LOOPCHK-1 closed) | — |
+| INF-80 | exl3 cpu mi210 implementation | [quantization-and-low-bit.md](quantization-and-low-bit.md) | Run EXL3-LB1b-C23, QUANT-HEAD-1 & siliqwen imatrix/s^2 (SILIQWEN KEEP, KLD-MASK bf320a878, EXL3-MFMA & BANDHEAD closed) | — |
 | INF-45 | numa placement and contention program | [numa-placement-and-contention.md](numa-placement-and-contention.md) | Run POST1129-NUMA-TOPOLOGY Q38FN/A3B 96T sweep (DS41F mmap 4-node interleave recipe verified: 12.42s load, 84.30 t/s steady) | — |
-| INF-48 | rocm verify profile backend | [rocm-kernel-authoring.md](rocm-kernel-authoring.md) | Finish C26-GDN-SUBLAYER Arm 1 fusion, C25-RF7-V2-SHARED-KV d32k/128k & C24-HIP-DPP-REDUCE-SMOKE on C26 ce91b69d2 | — |
-| INF-50 | speculative decoding mtp refresh | [speculative-decoding.md](speculative-decoding.md) | Fix DF2 ABI bugs (qwen35.cpp/hybrid-iswa/speculative.cpp) & close C24-MTP-KVONLY, LOOPED-QWEN38-K0 & SPEC-ID-NOISE-2 C/D | — |
+| INF-48 | rocm verify profile backend | [rocm-kernel-authoring.md](rocm-kernel-authoring.md) | Finish C25-RF7-V2-SHARED-KV d32k/128k, C24-HIP-DPP-REDUCE & GV-MINMAX-PERSEQ-SPLIT (C26-GDN a4dec2d77 & RKA-TRACE closed) | — |
+| INF-50 | speculative decoding mtp refresh | [speculative-decoding.md](speculative-decoding.md) | Fix DF2 ABI bugs & finish POST1129-CPU-SPECDEC-RECAL 48T Q38FN (24T A3B +11.2%; C24-MTP-KVONLY KEEP_GPU_ONLY ce91b69d2 closed) | — |
 | INF-59 | yarn context extension research | [long-context-program.md](long-context-program.md) | Run YARN-NATIVE-WINDOW-GATE; then the REPL-EMB-A7 file + bounded-read probe (harness-program.md); ≥256k YaRN parked until C8-1 | RTG-58 |
 
 ## Rows (generated)
