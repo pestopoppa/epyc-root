@@ -13,15 +13,15 @@
 | ID | Track | Handoff | Next action | Deps |
 |----|-------|---------|-------------|------|
 | INF-06 | autokernel research loop | [autokernel-loop.md](autokernel-loop.md) | Apply AK-CHAIN-ABT-FUTILITY patch after D9-ack; run AK-BW-27B & AK-RF-A3B-Q8_1-FOLD | INF-48 |
-| INF-65 | autokernel aggregate candidate (champion) | [kernel-champion-and-promotion.md](kernel-champion-and-promotion.md) | Run C27-r4 e46ef8f8a/10849 MI210 champion gate & PFXC-ID-REPLICA-1 CPU quarter half | INF-06, INF-50 |
+| INF-65 | autokernel aggregate candidate (champion) | [kernel-champion-and-promotion.md](kernel-champion-and-promotion.md) | Run PFXC-ID-REPLICA-1 CPU quarter half & C27-r5 hybrid M=1 q8m1_gemv dispatch fold | INF-06, INF-50 |
 | INF-82 | autokernel akx program (keep gate + all dims) | [autokernel-akx-program.md](autokernel-akx-program.md) | Run AKX-P2d W3 CPU floor, AKX-P3a confirmation rows (post-hold) & AKX-ALL-3..34 | INF-06, INF-65 |
 | INF-83 | v11 promotion checklist | [v11-promotion-checklist.md](v11-promotion-checklist.md) | Hold until operator v11 cutover; C26 ce91b69d2/10817 stores + 59536262b/ce91b69d2 + durable data/c26-campaign-20261130 logged | INF-65 |
 | INF-70 | cpu decode roofline program | [cpu-decode-roofline-program.md](cpu-decode-roofline-program.md) | Run C27-r3 vs v10 quiet 48T/96T 3p/16c-KLD gates (C25-CPU-P0-STACK-CONFIRM) & Q38P-1-POST1129 | INF-65 |
 | INF-77 | deepseek v41 flash evaluation | [deepseek-v41-flash-evaluation.md](deepseek-v41-flash-evaluation.md) | Finish C24-MOE-CACHE-CPUSHARE-SMOKE paired verdict (POST1129-DS41-RECHECK & MOE-CACHE-KEEP-ELDR-1 CLOSED) | INF-48, RTG-58 |
 | INF-79 | conversation stack (speech) | [speech-and-multimodal.md](speech-and-multimodal.md) | Qualify the repaired STT5 offline scorer, retain filed WER, then finish STT3 acceptance and STT7 predictions | — |
-| INF-80 | exl3 cpu mi210 implementation | [quantization-and-low-bit.md](quantization-and-low-bit.md) | Split M4 K/V rot switches; run CDR-A3B-Q4KV-32K, EXL3-LB1b-C23, EXL3-4 MFMA & GGUF-RECIPE-REFTRACES | — |
+| INF-80 | exl3 cpu mi210 implementation | [quantization-and-low-bit.md](quantization-and-low-bit.md) | Run EXL3-LB1b-C23, EXL3-4 MFMA, KVQ-KMEAN-SIM-1 & GGUF-RECIPE-REFTRACES | — |
 | INF-45 | numa placement and contention program | [numa-placement-and-contention.md](numa-placement-and-contention.md) | Run POST1129-NUMA-TOPOLOGY Q38FN/A3B 96T sweep; update placement rules in contention_matrix.yaml | — |
-| INF-48 | rocm verify profile backend | [rocm-kernel-authoring.md](rocm-kernel-authoring.md) | Build GV-MINMAX-PERSEQ-SPLIT on C27-r3 dc7f6eb49; fix Ink2 DSpark BATCH_SLOTS=0 parity & tune kvu/Q8 | — |
+| INF-48 | rocm verify profile backend | [rocm-kernel-authoring.md](rocm-kernel-authoring.md) | Build GV-MINMAX-PERSEQ-SPLIT on C27-r4 e46ef8f8a & tune kvu/Q8 | — |
 | INF-50 | speculative decoding mtp refresh | [speculative-decoding.md](speculative-decoding.md) | Finish POST1129-CPU-SPECDEC-RECAL d32k/96T CI95 & update model_registry.yaml; advance SPEC-PIT.1 & CAFE-3 | — |
 | INF-59 | yarn context extension research | [long-context-program.md](long-context-program.md) | Run YARN-NATIVE-WINDOW-GATE; then the REPL-EMB-A7 file + bounded-read probe (harness-program.md); ≥256k YaRN parked until C8-1 | RTG-58 |
 
