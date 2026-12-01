@@ -28,16 +28,22 @@ class ServingScoreboardTests(unittest.TestCase):
         payload = server.serving_scoreboard_payload()
         self.assertEqual(payload.get("schema"), "epyc.serving_scoreboard.v1")
         rows = payload.get("rows") or []
-        self.assertEqual(len(rows), 13, "expected 13 unified (model, surface) cards")
+        self.assertEqual(len(rows), 14, "expected 14 unified (model, surface) cards")
         ids = {r["id"] for r in rows}
         self.assertIn("gpu-qwen38-27b", ids)
+        self.assertIn("gpu-inkling2-mini", ids)
         self.assertNotIn("gpu-qwen38-27b-np4", ids, "single & concurrent should live on one card")
 
         hw = payload.get("hardware_envelope") or {}
         for surf in ("gpu", "cpu"):
             eff = (hw.get(surf) or {}).get("effective_bandwidth") or {}
-            self.assertGreaterEqual(len(eff.get("tiers") or []), 4, f"missing effective_bandwidth tiers on {surf}")
+            tiers = eff.get("tiers") or []
+            self.assertGreaterEqual(len(tiers), 4, f"missing effective_bandwidth tiers on {surf}")
             self.assertTrue(eff.get("spec_callout"), f"missing spec_callout on {surf}")
+            self.assertTrue(
+                any(isinstance(t.get("cuda_ref_pct"), int) and t["cuda_ref_pct"] > 0 for t in tiers),
+                f"missing cuda_ref_pct markers on {surf}",
+            )
 
         for r in rows:
             self.assertIn("single_stream", r, f"missing single_stream on {r['id']}")
@@ -54,15 +60,15 @@ class ServingScoreboardTests(unittest.TestCase):
                     len(cols),
                     f"cell/column count mismatch on {r['id']} row {mrow.get('row')}",
                 )
-            if r.get("category") == "llm" or "vl-30b" in r["id"]:
+            if (r.get("category") == "llm" and r["id"] != "gpu-inkling2-mini") or "vl-30b" in r["id"]:
                 joined = " ".join(cols).lower()
                 self.assertIn("64k", joined, f"missing 64k column on {r['id']}")
                 self.assertIn("128k", joined, f"missing 128k column on {r['id']}")
 
         eras = payload.get("lever_history_eras") or []
-        self.assertEqual(len(eras), 5, "expected 5 chapters from C26 back to pre-v10 (v1-v9)")
+        self.assertEqual(len(eras), 6, "expected 6 chapters from C27 back to pre-v10 (v1-v9)")
         era_ids = [e.get("id") for e in eras]
-        self.assertEqual(era_ids, ["era-c26", "era-c25", "era-c1-c24", "era-v10", "era-pre-v10"])
+        self.assertEqual(era_ids, ["era-c27", "era-c26", "era-c25", "era-c1-c24", "era-v10", "era-pre-v10"])
         total_hist = sum(len(e.get("items") or []) for e in eras)
         self.assertGreaterEqual(total_hist, 42)
 

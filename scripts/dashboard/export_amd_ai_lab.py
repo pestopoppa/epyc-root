@@ -58,14 +58,22 @@ def build_public_catalog(scoreboard: dict[str, Any], existing_catalog: dict[str,
     for lever in pub.get("levers", []):
         lever.pop("handoff", None)
 
+    champ = pub.get("tracks", {}).get("champion", {})
+    staged = champ.get("staged_c27_r4_commits") or []
+    staged_clause = (
+        f", plus staged C27-r4 MI210 bandwidth commits {', '.join(staged)}"
+        if staged
+        else ""
+    )
     out = {
         "schema": "amd-ai-lab.catalog.v2",
         "as_of": pub["as_of"],
         "generated_at": pub["generated_at"],
         "kernel_policy": (
             "Tracks both the frozen production kernel (v10, ffc1bac82) and the "
-            "verified unified C25/C26 champion candidate (e2248eb21..3e74a8ef1) "
-            "in the post-2026-11-29 DDR5-5600 E22 era. In-flight hybrid milestones "
+            f"verified unified {champ.get('short_label', 'C27-r3 Candidate').replace(' Candidate', '')} "
+            f"champion candidate ({champ.get('base_commit', 'e2248eb21')}..{champ.get('tip_commit', 'dc7f6eb49')}"
+            f"{staged_clause}) in the post-2026-11-29 DDR5-5600 E22 era. In-flight hybrid milestones "
             "and pre-E22 baselines are labeled explicitly and never mixed with "
             "verified measurements."
         ),
@@ -136,7 +144,7 @@ def main() -> int:
     existing_catalog = json.loads(catalog_path.read_text(encoding="utf-8")) if catalog_path.exists() else {}
 
     public_catalog = build_public_catalog(scoreboard, existing_catalog)
-    catalog_path.write_text(json.dumps(public_catalog, indent=2) + "\n", encoding="utf-8")
+    catalog_path.write_text(json.dumps(public_catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Wrote {catalog_path} ({len(public_catalog['scoreboard'])} scoreboard rows, {len(public_catalog['records'])} historical v10 records)")
 
     if not args.no_sync_snapshot:

@@ -1218,12 +1218,36 @@ code {
 .bw-tier-hdr {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
   font-size: 10px;
   letter-spacing: 1.2px;
   text-transform: uppercase;
   color: var(--muted);
   margin-bottom: 2px;
+}
+.bw-hdr-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.bw-legend-red {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #ff8a95;
+  letter-spacing: 0.7px;
+  font-weight: 600;
+}
+.bw-legend-red i {
+  display: inline-block;
+  width: 3px;
+  height: 11px;
+  border-radius: 2px;
+  background: #ff4d5e;
+  box-shadow: 0 0 5px rgba(255, 77, 94, 0.8);
 }
 .bw-tier {
   background: #12131a;
@@ -1255,11 +1279,11 @@ code {
   color: #fbbf24;
 }
 .bw-bar-track {
-  height: 5px;
+  position: relative;
+  height: 6px;
   background: #222430;
   border-radius: 999px;
-  overflow: hidden;
-  margin: 6px 0 5px;
+  margin: 9px 0 8px;
 }
 .bw-bar-fill {
   height: 100%;
@@ -1272,10 +1296,53 @@ code {
 .bw-bar-fill.kind-fusion {
   background: linear-gradient(90deg, #b45309, #fbbf24);
 }
+.bw-cuda-marker {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 2.5px;
+  background: #ff4d5e;
+  border-radius: 2px;
+  transform: translateX(-50%);
+  box-shadow:
+    0 0 0 1.5px #12131a,
+    0 0 7px rgba(255, 77, 94, 0.78);
+  z-index: 2;
+}
+.bw-cuda-marker::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ff4d5e;
+  transform: translateX(-50%);
+  box-shadow: 0 0 0 1px #12131a;
+}
+.bw-tier-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px 12px;
+  flex-wrap: wrap;
+}
 .bw-tier-note {
   font-size: 11px;
   color: var(--muted);
   line-height: 1.45;
+}
+.bw-cuda-tag {
+  font-size: 10.5px;
+  color: #ff8a95;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.bw-cuda-tag.na {
+  color: var(--muted);
+  font-weight: 450;
 }
 .bw-callout {
   margin-top: 12px;

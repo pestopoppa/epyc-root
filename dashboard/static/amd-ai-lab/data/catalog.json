@@ -1,8 +1,8 @@
 {
   "schema": "amd-ai-lab.catalog.v2",
-  "as_of": "2026-11-30",
-  "generated_at": "2026-11-30T15:22:00+00:00",
-  "kernel_policy": "Tracks both the frozen production kernel (v10, ffc1bac82) and the verified unified C25/C26 champion candidate (e2248eb21..3e74a8ef1) in the post-2026-11-29 DDR5-5600 E22 era. In-flight hybrid milestones and pre-E22 baselines are labeled explicitly and never mixed with verified measurements.",
+  "as_of": "2026-12-01",
+  "generated_at": "2026-12-01T14:00:00+00:00",
+  "kernel_policy": "Tracks both the frozen production kernel (v10, ffc1bac82) and the verified unified C27-r3 champion candidate (e2248eb21..dc7f6eb49, plus staged C27-r4 MI210 bandwidth commits efc36f1b9, 8562925c4, 7615e2f7a) in the post-2026-11-29 DDR5-5600 E22 era. In-flight hybrid milestones and pre-E22 baselines are labeled explicitly and never mixed with verified measurements.",
   "era": {
     "id": "E22-ddr5-5600-post-20261129",
     "label": "DDR5-5600 E22 memory-bandwidth era (post-2026-11-29)",
@@ -26,15 +26,20 @@
       "release_url": "https://github.com/pestopoppa/llama.cpp/releases/tag/production-consolidated-v10"
     },
     "champion": {
-      "id": "c25_c26",
-      "label": "Unified C25/C26 Champion Candidate",
-      "short_label": "C25/C26 Candidate",
+      "id": "c27_r3",
+      "label": "Unified C27-r3 Champion Candidate (+ staged C27-r4)",
+      "short_label": "C27-r3 Candidate",
       "base_commit": "e2248eb21",
-      "tip_commit": "3e74a8ef1",
-      "wave_range": "C25 (#1-#25) + C26 (#26-#37a)",
-      "branch": "llama.cpp-experimental-c24-tier1-20261129",
-      "profile": "EPYC_KERNEL_PROFILE=c25_overnight_20261130",
-      "updated_on": "2026-11-30"
+      "tip_commit": "dc7f6eb49",
+      "wave_range": "C25 (#1–#25) + C26 (#26–#37a) + C27-r3 (dc7f6eb49)",
+      "staged_c27_r4_commits": [
+        "efc36f1b9",
+        "8562925c4",
+        "7615e2f7a"
+      ],
+      "branch": "c27-r3-ink2-300tps",
+      "profile": "EPYC_KERNEL_PROFILE=c27_r3_20261201",
+      "updated_on": "2026-12-01"
     }
   },
   "hardware_envelope": {
@@ -47,60 +52,80 @@
       "bandwidth_gbs": 1600,
       "effective_bandwidth": {
         "ceiling_gbs": 1638,
-        "ceiling_label": "1,638 GB/s HBM2e nameplate (~1,500\u20131,600 GB/s stream; <1.0 TB/s ops flagged)",
+        "ceiling_label": "1,638 GB/s HBM2e nameplate (~1,500–1,600 GB/s stream; <1.0 TB/s ops flagged)",
         "tiers": [
           {
-            "label": "Dense Q8_0 GEMV/GEMM (V5I / q8wv)",
-            "value": "1,037\u20131,104 GB/s",
-            "pct": 67,
+            "label": "Dense Q8_0 M=1 q8m1_gemv (8562925c4 staged C27-r4)",
+            "value": "1,330.2 GB/s (SwiGLU) · 1,292.8 GB/s (lm_head)",
+            "pct": 81,
             "kind": "wire",
-            "note": "65\u201369% of HBM2e across 27B verify shapes"
+            "note": "81.2% of 1,638 GB/s HBM2e peak (142.4 us SwiGLU, 1.05 ms lm_head); M=9..16 MFMA16 +49.4% pp12 / +42.2% pp16 (efc36f1b9)",
+            "cuda_ref_pct": 80,
+            "cuda_ref_label": "CUDA ~80% (llama.cpp SOL; ExL2 75%)"
           },
           {
-            "label": "RF7 FlashAttention verify (@128k\u2013131k)",
-            "value": "897\u2013915 GB/s",
+            "label": "Dense Q8_0 GEMV/GEMM (V5I / q8wv)",
+            "value": "1,037–1,104 GB/s",
+            "pct": 67,
+            "kind": "wire",
+            "note": "65–69% of HBM2e across 27B verify shapes",
+            "cuda_ref_pct": 80,
+            "cuda_ref_label": "CUDA ~80% (llama.cpp SOL; ExL2 75%)"
+          },
+          {
+            "label": "RF7 FlashAttention verify (@128k–131k)",
+            "value": "897–915 GB/s",
             "pct": 56,
             "kind": "wire",
-            "note": "1.45\u20132.37\u00d7 vs baseline FA (55\u201356% of HBM2e)"
+            "note": "1.45–2.37× vs baseline FA (55–56% of HBM2e)",
+            "cuda_ref_pct": 88,
+            "cuda_ref_label": "CUDA 88% (FA4 H200 @ B≥8)"
           },
           {
             "label": "27B Q8_0 e2e no-spec decode (tg64 @ d32k)",
             "value": "~852 GB/s",
             "pct": 52,
             "kind": "wire",
-            "note": "29.7 tok/s \u00d7 ~28.7 GB weights (~52\u201353% wire utilization)"
+            "note": "29.7 tok/s × ~28.7 GB weights (~52–53% wire utilization)",
+            "cuda_ref_pct": 78,
+            "cuda_ref_label": "CUDA 78% megakernel (~50% stock vLLM)"
           },
           {
             "label": "A3B MoE MUL_MAT_ID experts (n=3)",
-            "value": "750\u2013814 GB/s",
+            "value": "750–814 GB/s",
             "pct": 48,
             "kind": "wire",
-            "note": "46\u201350% of HBM2e \u2014 active headroom target toward 1.1+ TB/s"
+            "note": "46–50% of HBM2e — active headroom target toward 1.1+ TB/s",
+            "cuda_ref_pct": 58,
+            "cuda_ref_label": "CUDA 58% MonoMoE B=8 (49% B=4, vLLM 31%)"
           },
           {
             "label": "Launch-bound tail (router F32, norm, quant)",
-            "value": "18\u201369 GB/s",
+            "value": "18–69 GB/s",
             "pct": 4,
             "kind": "fusion",
-            "note": "Latency-bound, not BW-bound \u2014 why TAIL-FUSE-2 & scratch reuse win"
+            "note": "Latency-bound, not BW-bound — why TAIL-FUSE-2 & scratch reuse win",
+            "cuda_ref_pct": 17,
+            "cuda_ref_label": "CUDA ~17% unfused rotary/tail"
           }
         ],
-        "spec_callout": "Speculative apparent throughput: 27B Q8_0 + DFlash2 at 140 tok/s delivers ~4.0 TB/s equivalent dense weight rate (~2.5\u00d7 physical HBM2e) by amortizing one weight read across accepted draft tokens."
+        "spec_callout": "Speculative apparent throughput: 27B Q8_0 + DFlash2 at 140 tok/s delivers ~4.0 TB/s equivalent dense weight rate (~2.5× physical HBM2e) by amortizing one weight read across accepted draft tokens.",
+        "cuda_ref_note": "Red markers show published CUDA % of HBM peak on equivalent op/workload classes (H100/H200/RTX 5090)."
       }
     },
     "cpu": {
       "name": "AMD EPYC 9655",
-      "topology": "96C/192T \u00b7 NPS4 \u00b7 12\u00d796 GB DDR5-5600 \u00b7 DF interleave ON",
+      "topology": "96C/192T · NPS4 · 12×96 GB DDR5-5600 · DF interleave ON",
       "bios": "4.0 (2026-03-23)",
-      "quarter_24t_gbs": "117.8\u2013124.8 GB/s",
+      "quarter_24t_gbs": "117.8–124.8 GB/s",
       "half_48t_gbs": "248.8 GB/s",
-      "socket_96t_gbs": "485.9\u2013539.3 GB/s",
-      "speedup_vs_pre_e22": "~3.2\u20133.5\u00d7 vs pre-2026-11-29",
+      "socket_96t_gbs": "485.9–539.3 GB/s",
+      "speedup_vs_pre_e22": "~3.2–3.5× vs pre-2026-11-29",
       "numa_placement_rules": [
         {
           "threads": "24T (quarter)",
           "flag": "--membind=<q>",
-          "note": "Pin 1 NUMA quarter for 4\u00d724T multi-stream MoE"
+          "note": "Pin 1 NUMA quarter for 4×24T multi-stream MoE"
         },
         {
           "threads": "48T (half)",
@@ -115,38 +140,47 @@
       ],
       "effective_bandwidth": {
         "ceiling_gbs": 539,
-        "ceiling_label": "STREAM read_sum: 117.8\u2013124.8 GB/s (24T) \u00b7 248.8 GB/s (48T) \u00b7 485.9\u2013539.3 GB/s (96T; 553.7 gemv_2560)",
+        "ceiling_label": "STREAM read_sum: 117.8–124.8 GB/s (24T) · 248.8 GB/s (48T) · 485.9–539.3 GB/s (96T; 553.7 gemv_2560)",
         "tiers": [
           {
             "label": "A3B Q8_0 op kernels (24T quarter census)",
-            "value": "98.7\u2013110.7 GB/s",
+            "value": "98.7–110.7 GB/s",
             "pct": 83,
             "kind": "wire",
-            "note": "76\u201386% of quarter ceiling (lm_head 110.7, fullattn 104.4, GDN 102.5, MMID 101.4)"
+            "note": "76–86% of quarter ceiling (lm_head 110.7, fullattn 104.4, GDN 102.5, MMID 101.4)",
+            "cuda_ref_pct": 80,
+            "cuda_ref_label": "CUDA ~80% dense / 58% MoE (EPYC F16 88%)"
           },
           {
-            "label": "4\u00d724T local-quarter MoE scaling (35B-A3B MTP)",
+            "label": "4×24T local-quarter MoE scaling (35B-A3B MTP)",
             "value": "~500 GB/s eq",
             "pct": 93,
             "kind": "spec",
-            "note": "151.6 tok/s agg across 4 local memory controllers (avoids 96T cross-quarter IF/barrier tax)"
+            "note": "151.6 tok/s agg across 4 local memory controllers (avoids 96T cross-quarter IF/barrier tax)",
+            "cuda_ref_pct": null,
+            "cuda_ref_label": "Speculative apparent (multi-token reuse)"
           },
           {
             "label": "Q38FN UD-IQ4_XS op kernels (C21 24T census)",
-            "value": "90.5\u2013102.9 GB/s",
+            "value": "90.5–102.9 GB/s",
             "pct": 76,
             "kind": "wire",
-            "note": "70\u201380% of quarter ceiling (lm_head 102.9, GDN 102.5, exps_down 97.9); post-E22 96T trace pending"
+            "note": "70–80% of quarter ceiling (lm_head 102.9, GDN 102.5, exps_down 97.9); post-E22 96T trace pending",
+            "cuda_ref_pct": 75,
+            "cuda_ref_label": "CUDA 75% ExL2 4-bit / 58% H200 MoE"
           },
           {
             "label": "460B MXFP4 48T profiler (lm_head vs small dense)",
             "value": "258.5 / 50.8 GB/s",
             "pct": 52,
             "kind": "fusion",
-            "note": "5,405 graph nodes (~2,947 barriers) saturate at 48T (7.98 vs 7.87 tok/s @ 96T); FA 33.8% + dense 22.0% moving to MI210"
+            "note": "5,405 graph nodes (~2,947 barriers) saturate at 48T (7.98 vs 7.87 tok/s @ 96T); FA 33.8% + dense 22.0% moving to MI210",
+            "cuda_ref_pct": 58,
+            "cuda_ref_label": "CUDA 58% H200 MoE (~50% stock vLLM e2e)"
           }
         ],
-        "spec_callout": "Why speculation diverges by MoE sparsity: MTP/DFlash2 shines on 35B-A3B & 125B Q38FN, but pure-CPU DSpark on 460B MXFP4 activates ~5.5\u00d7 more distinct experts per verify batch \u2014 multiplying bytes read per step and cancelling the draft gain."
+        "spec_callout": "Why speculation diverges by MoE sparsity: MTP/DFlash2 shines on 35B-A3B & 125B Q38FN, but pure-CPU DSpark on 460B MXFP4 activates ~5.5× more distinct experts per verify batch — multiplying bytes read per step and cancelling the draft gain.",
+        "cuda_ref_note": "Red markers show equivalent CUDA % of HBM peak (EPYC F16 GEMV ceiling sits at 88%)."
       }
     }
   },
@@ -157,34 +191,34 @@
       "category": "llm",
       "status": "verified",
       "model": "Qwen3.6-35B-A3B",
-      "family": "MIXTURE OF EXPERTS \u00b7 35B / 3B ACTIVE",
+      "family": "MIXTURE OF EXPERTS · 35B / 3B ACTIVE",
       "quant": "Q8_0",
       "spec": "Native MTP",
       "workload": "np=1 single-stream & np=2..8 concurrent",
-      "v10_display": "101\u2013109 t/s (np1) \u00b7 229.6 agg (np8)",
+      "v10_display": "101–109 t/s (np1) · 229.6 agg (np8)",
       "v10_numeric": 105.0,
-      "candidate_display": "187\u2013190 t/s (np1)",
+      "candidate_display": "187–190 t/s (np1)",
       "candidate_peak": "191.9 t/s (np1)",
       "candidate_numeric": 188.5,
       "single_stream": {
-        "v10": "101\u2013109 t/s",
-        "candidate": "187\u2013190 t/s (peak 191.9)"
+        "v10": "101–109 t/s",
+        "candidate": "187–190 t/s (peak 191.9)"
       },
       "concurrent": {
         "label": "np=2 / 4 / 8 wall agg",
         "v10": "118.0 / 173.1 / 229.6 t/s (L2k)",
-        "candidate": "Pending C26 np2\u20138 re-sweep (C20+H15 np4 +11.4%)"
+        "candidate": "Pending C26 np2–8 re-sweep (C20+H15 np4 +11.4%)"
       },
       "unit": "tok/s",
-      "gain_display": "~1.8\u00d7 np=1 vs v10 \u00b7 229.6 t/s v10 np=8",
-      "prefill_display": "2,570\u20132,576 t/s",
-      "memory_display": "~57% VRAM (38\u201345 GiB)",
-      "public_summary": "35B MoE (3B active) at Q8_0 with native MTP on one MI210: 187\u2013190 tok/s single-stream decode on C25/C26 (up from 101\u2013109 on v10), >2,570 tok/s prefill, and up to 229.6 tok/s wall-clock aggregate at np=8 on frozen v10.",
-      "notes": "llama-bench no-spec: tg64 99.8 t/s, pp2048 2,570 t/s. v10 24-cell concurrency matrix completed all np=1,2,4,8 \u00d7 L=2k,8k,32k cells without OOM (38\u201345 GiB VRAM); C26 full np=2..8 re-sweep is queued next.",
+      "gain_display": "~1.8× np=1 vs v10 · 229.6 t/s v10 np=8",
+      "prefill_display": "2,570–2,576 t/s",
+      "memory_display": "~57% VRAM (38–45 GiB)",
+      "public_summary": "35B MoE (3B active) at Q8_0 with native MTP on one MI210: 187–190 tok/s single-stream decode on C25/C26 (up from 101–109 on v10), >2,570 tok/s prefill, and up to 229.6 tok/s wall-clock aggregate at np=8 on frozen v10.",
+      "notes": "llama-bench no-spec: tg64 99.8 t/s, pp2048 2,570 t/s. v10 24-cell concurrency matrix completed all np=1,2,4,8 × L=2k,8k,32k cells without OOM (38–45 GiB VRAM); C26 full np=2..8 re-sweep is queued next.",
       "ctx_np_matrix": {
         "row_axis": "Concurrency (np)",
         "col_axis": "Context / Gen Limit",
-        "metric_note": "Single-slot & wall-clock aggregate tok/s \u00b7 Split/Unified best per cell \u00b7 d64k & d128k queued for collection",
+        "metric_note": "Single-slot & wall-clock aggregate tok/s · Split/Unified best per cell · d64k & d128k queued for collection",
         "columns": [
           "L=2k / Short",
           "L=8k",
@@ -197,8 +231,8 @@
             "row": "np=1 (single)",
             "cells": [
               {
-                "v10": "101\u2013109 t/s (94.8 study)",
-                "candidate": "187\u2013190 t/s (peak 191.9)",
+                "v10": "101–109 t/s (94.8 study)",
+                "candidate": "187–190 t/s (peak 191.9)",
                 "num": 188.5,
                 "sub": "pp 2,570 t/s"
               },
@@ -221,7 +255,7 @@
                 "candidate": "Collect queued",
                 "num": null,
                 "queued": true,
-                "sub": "39 GiB est \u00b7 unified KV"
+                "sub": "39 GiB est · unified KV"
               },
               {
                 "v10": "Collect queued",
@@ -240,21 +274,21 @@
                 "candidate": "Collect queued",
                 "num": 118.0,
                 "queued": true,
-                "sub": "ctx 6,144 \u00b7 38 GiB"
+                "sub": "ctx 6,144 · 38 GiB"
               },
               {
                 "v10": "112.9 agg (71.4/slot)",
                 "candidate": "Collect queued",
                 "num": 112.9,
                 "queued": true,
-                "sub": "ctx 18,432 \u00b7 38 GiB"
+                "sub": "ctx 18,432 · 38 GiB"
               },
               {
                 "v10": "104.7 agg (59.3/slot)",
                 "candidate": "Collect queued",
                 "num": 104.7,
                 "queued": true,
-                "sub": "ctx 67,584 \u00b7 39 GiB"
+                "sub": "ctx 67,584 · 39 GiB"
               },
               {
                 "v10": "Collect queued",
@@ -280,21 +314,21 @@
                 "candidate": "C20+H15 +11.4% (C26 queued)",
                 "num": 173.1,
                 "queued": true,
-                "sub": "ctx 12,288 \u00b7 39 GiB"
+                "sub": "ctx 12,288 · 39 GiB"
               },
               {
                 "v10": "153.7 agg (49.4/slot)",
                 "candidate": "Collect queued",
                 "num": 153.7,
                 "queued": true,
-                "sub": "ctx 36,864 \u00b7 39 GiB"
+                "sub": "ctx 36,864 · 39 GiB"
               },
               {
                 "v10": "152.9 agg (46.9/slot)",
                 "candidate": "Collect queued",
                 "num": 152.9,
                 "queued": true,
-                "sub": "ctx 135,168 \u00b7 41 GiB"
+                "sub": "ctx 135,168 · 41 GiB"
               },
               {
                 "v10": "Collect queued",
@@ -307,7 +341,7 @@
                 "v10": "Exceeds 262k ctx",
                 "candidate": "Exceeds 262k ctx",
                 "num": null,
-                "sub": "4\u00d7128k > 262k native window"
+                "sub": "4×128k > 262k native window"
               }
             ]
           },
@@ -319,21 +353,21 @@
                 "candidate": "Collect queued",
                 "num": 229.6,
                 "queued": true,
-                "sub": "ctx 24,576 \u00b7 40 GiB"
+                "sub": "ctx 24,576 · 40 GiB"
               },
               {
                 "v10": "178.9 agg (32.3/slot)",
                 "candidate": "Collect queued",
                 "num": 178.9,
                 "queued": true,
-                "sub": "ctx 73,728 \u00b7 41 GiB"
+                "sub": "ctx 73,728 · 41 GiB"
               },
               {
                 "v10": "181.0 agg (29.1/slot)",
                 "candidate": "Collect queued",
                 "num": 181.0,
                 "queued": true,
-                "sub": "ctx 270,336 \u00b7 45 GiB"
+                "sub": "ctx 270,336 · 45 GiB"
               },
               {
                 "v10": "Exceeds 262k ctx",
@@ -354,8 +388,8 @@
       "depth_points": [
         {
           "label": "Served np=1 (MTP)",
-          "v10": "101\u2013109 t/s",
-          "candidate": "187\u2013190 t/s (peak 191.9)"
+          "v10": "101–109 t/s",
+          "candidate": "187–190 t/s (peak 191.9)"
         },
         {
           "label": "Concurrent np=2 / 4 / 8 @ L2k",
@@ -365,20 +399,20 @@
         {
           "label": "Concurrent np=8 @ L8k / L32k",
           "v10": "178.9 / 181.0 t/s wall agg (unified KV)",
-          "candidate": "\u2014"
+          "candidate": "—"
         },
         {
           "label": "llama-bench tg64 / pp2048 (no spec)",
-          "v10": "\u2014",
-          "candidate": "99.8 t/s tg64 \u00b7 2,570 t/s pp2048"
+          "v10": "—",
+          "candidate": "99.8 t/s tg64 · 2,570 t/s pp2048"
         }
       ],
       "legacy_catalog_id": "v10-mi210-qwen36-matrix",
       "bandwidth_profile": {
-        "active_bytes": "~3.3\u20133.5 GB / tok active Q8_0 (~37 GB resident)",
-        "realized_bw": "~330\u2013350 GB/s e2e no-spec (99.8 t/s tg64) \u00b7 750\u2013814 GB/s MMID op",
-        "roofline_pct": "46\u201350% on MUL_MAT_ID (n=3) \u00b7 launch-bound tail",
-        "apparent_bw": "~620\u2013660 GB/s eq @ 188.5 t/s (np=1 MTP) \u00b7 ~760 GB/s eq @ np=8 v10",
+        "active_bytes": "~3.3–3.5 GB / tok active Q8_0 (~37 GB resident)",
+        "realized_bw": "~330–350 GB/s e2e no-spec (99.8 t/s tg64) · 750–814 GB/s MMID op",
+        "roofline_pct": "46–50% on MUL_MAT_ID (n=3) · launch-bound tail",
+        "apparent_bw": "~620–660 GB/s eq @ 188.5 t/s (np=1 MTP) · ~760 GB/s eq @ np=8 v10",
         "takeaway": "Sparse 3B-active step touches ~3.1 GB of experts (n=3) plus dense/router ops; kernel launch latency & scratch reuse (#27b/#30) govern single-stream speed alongside HBM2e wire."
       }
     },
@@ -388,18 +422,18 @@
       "category": "llm",
       "status": "verified",
       "model": "Qwen3.8-27B",
-      "family": "DENSE \u00b7 27B TEXT",
+      "family": "DENSE · 27B TEXT",
       "quant": "Q8_0",
       "spec": "DFlash2 Q8_0 (np=1..8)",
-      "workload": "np=1 (d4k\u2013d75k) & np=4 concurrent",
-      "v10_display": "65\u201368 t/s (np1) \u00b7 33.0 agg (np4)",
+      "workload": "np=1 (d4k–d75k) & np=4 concurrent",
+      "v10_display": "65–68 t/s (np1) · 33.0 agg (np4)",
       "v10_numeric": 66.5,
-      "candidate_display": "136\u2013144 (np1) \u00b7 118.4 agg (np4)",
-      "candidate_peak": "144 t/s (np1) \u00b7 118.4 t/s (np4)",
+      "candidate_display": "136–144 (np1) · 118.4 agg (np4)",
+      "candidate_peak": "144 t/s (np1) · 118.4 t/s (np4)",
       "candidate_numeric": 140.0,
       "single_stream": {
-        "v10": "65\u201368 t/s (d4k) \u00b7 53 t/s (75k)",
-        "candidate": "136\u2013144 (d4k) \u00b7 123\u2013127 (d16k) \u00b7 100\u2013108 (d32k)"
+        "v10": "65–68 t/s (d4k) · 53 t/s (75k)",
+        "candidate": "136–144 (d4k) · 123–127 (d16k) · 100–108 (d32k)"
       },
       "concurrent": {
         "label": "np=4 concurrent (d4k / d8k)",
@@ -407,21 +441,21 @@
         "candidate": "118.4 t/s (~30/slot) / 83.8 t/s (~21/slot)"
       },
       "unit": "tok/s",
-      "gain_display": "~2.1\u00d7 np=1 \u00b7 3.6\u00d7 np=4 vs v10",
-      "prefill_display": "845\u2013885 t/s",
-      "memory_display": "~50\u201358% VRAM (33\u201337 GiB)",
-      "public_summary": "Full Q8_0 dense 27B + DFlash2 on one 64 GiB MI210: 136\u2013144 tok/s single-stream at d4k (>100 tok/s at d32k, 126\u2013138 at 75k unified KV) and 118.4 tok/s 4-stream concurrent aggregate (~30 tok/s per slot) with bit-exact deterministic split-K.",
-      "notes": "#29 q8pc_mul_mat_m32 (+58.3% np=4, VRAM 58\u219255%) + #37 RF7 multi-seq (+8.3% at 32.2k active KV) + #37a det-splitK (0 SHA drift, +0.5% d16k). Pure dense no-spec roofline: ~29.7 t/s (tg64 @ d32k).",
+      "gain_display": "~2.1× np=1 · 3.6× np=4 vs v10",
+      "prefill_display": "845–885 t/s",
+      "memory_display": "~50–58% VRAM (33–37 GiB)",
+      "public_summary": "Full Q8_0 dense 27B + DFlash2 on one 64 GiB MI210: 136–144 tok/s single-stream at d4k (>100 tok/s at d32k, 126–138 at 75k unified KV) and 118.4 tok/s 4-stream concurrent aggregate (~30 tok/s per slot) under C26 21-knob deterministic split-K; C27-r3 393k UB sweep adds 43.36 t/s W1S (+13.24% at B2048) and 241.9 ms W2L ITL p95 (3.59x tighter at B2048U512), with staged C27-r4 8562925c4/efc36f1b9 (81.2% HBM roofline) pending full 21-knob re-measure.",
+      "notes": "C26 full-21-knob headline: 136–144 t/s np=1, 118.4 t/s np=4 agg, 0 SHA drift. Dec 1 C27-r3 (efc36f1b9) 393k np=4 UB sweep (4/4 bit-exact SHA 1e3b925a0809): B2048 (b=2048/ub=2048) hits 43.36 t/s W1S median (+13.24% vs B512 38.29 t/s, 53.25 GiB); B2048U512 (b=2048/ub=512) cuts W2L decode ITL p95 3.59x (867.8 -> 241.9 ms, 49.95 GiB). Staged C27-r4 bare-flag smokes: 8562925c4 q8m1_gemv reaches 1,330.2 GB/s SwiGLU (81.2% HBM2e peak) & 1,292.8 GB/s lm_head (+3.4% np=4 DSpark), efc36f1b9 MFMA16 M=9..16 delivers +49.4% pp12 / +42.2% pp16 — full 21-knob C27-r4 re-measure pending.",
       "ctx_np_matrix": {
         "row_axis": "Concurrency (np)",
         "col_axis": "Active Context Depth",
-        "metric_note": "DFlash2 Q8_0 decode tok/s (paired prompts); d64k (65k\u201375k unified KV) measured, d128k e2e queued",
+        "metric_note": "DFlash2 Q8_0 decode tok/s (paired prompts); d64k (65k–75k unified KV) measured, d128k e2e queued",
         "columns": [
           "d4k (Short)",
           "d8k",
           "d16k",
           "d32k",
-          "d64k (65k\u201375k)",
+          "d64k (65k–75k)",
           "d128k"
         ],
         "rows": [
@@ -429,10 +463,10 @@
             "row": "np=1 (single)",
             "cells": [
               {
-                "v10": "65\u201368 t/s",
-                "candidate": "136\u2013144 t/s",
+                "v10": "65–68 t/s",
+                "candidate": "136–144 t/s",
                 "num": 140.0,
-                "sub": "pp 845\u2013885 t/s \u00b7 0 SHA drift"
+                "sub": "pp 845–885 t/s · 0 SHA drift"
               },
               {
                 "v10": "47.2 t/s (MTP)",
@@ -443,19 +477,19 @@
               },
               {
                 "v10": "Collect queued",
-                "candidate": "123\u2013127 t/s",
+                "candidate": "123–127 t/s",
                 "num": 125.0,
                 "sub": "det-splitK +0.54%"
               },
               {
                 "v10": "47.1 t/s (MTP)",
-                "candidate": "100\u2013108 t/s",
+                "candidate": "100–108 t/s",
                 "num": 104.0,
                 "sub": "no-spec tg64: 29.7 t/s"
               },
               {
                 "v10": "53.3 t/s (80.9 qual)",
-                "candidate": "126\u2013138 t/s",
+                "candidate": "126–138 t/s",
                 "num": 132.0,
                 "sub": "75k unified KV (+159%)"
               },
@@ -476,14 +510,14 @@
                 "candidate": "Collect queued",
                 "num": 69.7,
                 "queued": true,
-                "sub": "37.1/slot \u00b7 54 GiB"
+                "sub": "37.1/slot · 54 GiB"
               },
               {
                 "v10": "66.8 agg (MTP)",
                 "candidate": "Collect queued",
                 "num": 66.8,
                 "queued": true,
-                "sub": "41.3/slot \u00b7 54 GiB"
+                "sub": "41.3/slot · 54 GiB"
               },
               {
                 "v10": "Collect queued",
@@ -497,7 +531,7 @@
                 "candidate": "Collect queued",
                 "num": 66.9,
                 "queued": true,
-                "sub": "41.5/slot \u00b7 57 GiB"
+                "sub": "41.5/slot · 57 GiB"
               },
               {
                 "v10": "108.8 summed qual",
@@ -522,13 +556,13 @@
                 "v10": "33.0 live (97.6 MTP)",
                 "candidate": "118.4 agg (~30/slot)",
                 "num": 118.4,
-                "sub": "16k KV \u00b7 55\u201356% VRAM"
+                "sub": "16k KV · 55–56% VRAM"
               },
               {
                 "v10": "102.0 agg (MTP)",
                 "candidate": "83.8 agg (~21/slot)",
                 "num": 83.8,
-                "sub": "32.2k KV \u00b7 RF7 +8.3%"
+                "sub": "32.2k KV · RF7 +8.3%"
               },
               {
                 "v10": "Collect queued",
@@ -542,7 +576,7 @@
                 "candidate": "Collect queued",
                 "num": 100.8,
                 "queued": true,
-                "sub": "131k KV \u00b7 62 GiB VRAM"
+                "sub": "131k KV · 62 GiB VRAM"
               },
               {
                 "v10": "168.6 summed qual",
@@ -556,7 +590,7 @@
                 "candidate": "Shared-128k queued",
                 "num": null,
                 "queued": true,
-                "sub": "4\u00d7128k split >64 GiB; shared fits"
+                "sub": "4×128k split >64 GiB; shared fits"
               }
             ]
           },
@@ -607,13 +641,13 @@
       "depth_points": [
         {
           "label": "np=1 @ d4k / d16k / d32k",
-          "v10": "65\u201368 t/s (d4k)",
-          "candidate": "136\u2013144 / 123\u2013127 / 100\u2013108 t/s"
+          "v10": "65–68 t/s (d4k)",
+          "candidate": "136–144 / 123–127 / 100–108 t/s"
         },
         {
           "label": "np=1 @ 75k unified KV",
           "v10": "53.3 t/s",
-          "candidate": "126\u2013138 t/s"
+          "candidate": "126–138 t/s"
         },
         {
           "label": "np=4 concurrent @ d4k / d8k",
@@ -622,17 +656,27 @@
         },
         {
           "label": "Dense summary prompt / no-spec roofline",
-          "v10": "\u2014",
-          "candidate": "67\u201370 t/s (summary) \u00b7 ~29.7 t/s (tg64 @ d32k no-spec)"
+          "v10": "—",
+          "candidate": "67–70 t/s (summary) · ~29.7 t/s (tg64 @ d32k no-spec)"
+        },
+        {
+          "label": "C27-r3 393k np=4 UB sweep (B2048 / B2048U512)",
+          "v10": "—",
+          "candidate": "43.36 t/s W1S (+13.24% at B2048) · 241.9 ms W2L ITL p95 (3.59x tighter at B2048U512)"
+        },
+        {
+          "label": "Staged C27-r4 Q8 roofline (8562925c4 / efc36f1b9)",
+          "v10": "—",
+          "candidate": "1,330.2 GB/s SwiGLU (81.2% HBM peak) · +49.4% pp12 / +42.2% pp16 (21-knob re-measure pending)"
         }
       ],
       "legacy_catalog_id": "v10-qwen38-kv-unified-matrix",
       "bandwidth_profile": {
         "active_bytes": "~28.7 GB / tok dense Q8_0 (25.7 GB body + 1.35 GB lm_head + KV)",
-        "realized_bw": "~852 GB/s e2e no-spec (29.7 t/s @ d32k) \u00b7 1,037\u20131,104 GB/s V5I GEMM \u00b7 915 GB/s RF7 FA",
-        "roofline_pct": "~53% e2e decode \u00b7 65\u201369% dense GEMM \u00b7 56% FA @ 131k",
-        "apparent_bw": "~3.9\u20134.1 TB/s eq @ 136\u2013144 t/s (np=1) \u00b7 ~3.4 TB/s eq @ 118.4 t/s (np=4)",
-        "takeaway": "DFlash2 amortizes each 28.7 GB weight stream across accepted draft tokens for ~2.5\u00d7 physical HBM2e apparent throughput; #29 q8pc_mul_mat_m32 preserves single-weight-stream reuse up to M=32 at np=4."
+        "realized_bw": "~852 GB/s e2e no-spec (29.7 t/s @ d32k) · 1,037–1,104 GB/s V5I GEMM · 915 GB/s RF7 FA",
+        "roofline_pct": "~53% e2e decode · 65–69% dense GEMM · 56% FA @ 131k",
+        "apparent_bw": "~3.9–4.1 TB/s eq @ 136–144 t/s (np=1) · ~3.4 TB/s eq @ 118.4 t/s (np=4)",
+        "takeaway": "DFlash2 amortizes each 28.7 GB weight stream across accepted draft tokens for ~2.5x physical HBM2e apparent throughput; #29 q8pc_mul_mat_m32 preserves reuse to M=32, while staged C27-r4 8562925c4 q8m1_gemv lifts M=1 SwiGLU to 1,330.2 GB/s (81.2% HBM2e peak) and efc36f1b9 MFMA16 boosts M=9..16 +49.4% pp12."
       }
     },
     {
@@ -641,14 +685,14 @@
       "category": "multimodal",
       "status": "verified",
       "model": "Qwen3-VL-30B-A3B",
-      "family": "VISION-LANGUAGE \u00b7 30B MOE",
+      "family": "VISION-LANGUAGE · 30B MOE",
       "quant": "Q4_K_M",
       "spec": "Vision MMMU & Text np=1..4",
       "workload": "Vision np=1 & Text np=1..4",
-      "v10_display": "112.2 t/s vision \u00b7 192.9 agg (np4)",
+      "v10_display": "112.2 t/s vision · 192.9 agg (np4)",
       "v10_numeric": 112.2,
       "candidate_display": "112.2 t/s (v10; pending C26 re-bench)",
-      "candidate_peak": "178 t/s (vision) \u00b7 192.9 (np4 text)",
+      "candidate_peak": "178 t/s (vision) · 192.9 (np4 text)",
       "candidate_numeric": 112.2,
       "single_stream": {
         "v10": "112.2 t/s med vision (116.0 text)",
@@ -660,7 +704,7 @@
         "candidate": "Pending C26 re-bench"
       },
       "unit": "tok/s",
-      "gain_display": "63.6% MMMU \u00b7 192.9 t/s np=4",
+      "gain_display": "63.6% MMMU · 192.9 t/s np=4",
       "prefill_display": "1,357 t/s",
       "memory_display": "21.0 GiB VRAM",
       "public_summary": "Quality-selected vision-language MoE (63.6% MMMU vs 52.4% Qwen2.5-VL-7B) running at 112.2 tok/s median on vision requests and scaling to 192.9 tok/s summed decode across 4 text streams in 21 GiB VRAM.",
@@ -668,9 +712,9 @@
       "ctx_np_matrix": {
         "row_axis": "Concurrency (np)",
         "col_axis": "Context Depth",
-        "metric_note": "MI210 vision & text decode tok/s (21.0 GiB base VRAM leaves >40 GiB for long-context KV; d8k\u2013d128k queued)",
+        "metric_note": "MI210 vision & text decode tok/s (21.0 GiB base VRAM leaves >40 GiB for long-context KV; d8k–d128k queued)",
         "columns": [
-          "Short (MMMU / \u22644k)",
+          "Short (MMMU / ≤4k)",
           "d8k",
           "d32k",
           "d64k",
@@ -681,11 +725,11 @@
             "row": "np=1 (Vision MMMU)",
             "cells": [
               {
-                "v10": "112.2 t/s med (103\u2013178)",
+                "v10": "112.2 t/s med (103–178)",
                 "candidate": "Collect queued",
                 "num": 112.2,
                 "queued": true,
-                "sub": "pp 1,357 t/s \u00b7 63.6% MMMU"
+                "sub": "pp 1,357 t/s · 63.6% MMMU"
               },
               {
                 "v10": "Collect queued",
@@ -842,22 +886,235 @@
       "depth_points": [
         {
           "label": "Vision MMMU np=1 median (range)",
-          "v10": "112.2 t/s (103\u2013178)",
+          "v10": "112.2 t/s (103–178)",
           "candidate": "Not yet re-benched on C26"
         },
         {
           "label": "Text-only v10 qualification (np 1 / 2 / 4)",
           "v10": "116.0 / 173.5 / 192.9 t/s",
-          "candidate": "\u2014"
+          "candidate": "—"
         }
       ],
       "legacy_catalog_id": "v10-mi210-qwen-vl30b",
       "bandwidth_profile": {
-        "active_bytes": "~1.8\u20132.0 GB / tok active Q4_K_M (21.0 GiB resident w/ vision)",
-        "realized_bw": "~210\u2013230 GB/s e2e @ 116.0 t/s (np=1 no-spec)",
-        "roofline_pct": "~14% single-slot (small-tile/launch bound) \u2192 scales 1.66\u00d7 at np=4",
-        "apparent_bw": "~350\u2013385 GB/s eq @ 192.9 t/s (np=4 text batching)",
-        "takeaway": "3B-active Q4_K_M reads <2 GB per token, leaving >80% of MI210 HBM2e free at np=1 \u2014 explaining why 4-slot concurrency nearly doubles aggregate tok/s in 21 GiB VRAM."
+        "active_bytes": "~1.8–2.0 GB / tok active Q4_K_M (21.0 GiB resident w/ vision)",
+        "realized_bw": "~210–230 GB/s e2e @ 116.0 t/s (np=1 no-spec)",
+        "roofline_pct": "~14% single-slot (small-tile/launch bound) → scales 1.66× at np=4",
+        "apparent_bw": "~350–385 GB/s eq @ 192.9 t/s (np=4 text batching)",
+        "takeaway": "3B-active Q4_K_M reads <2 GB per token, leaving >80% of MI210 HBM2e free at np=1 — explaining why 4-slot concurrency nearly doubles aggregate tok/s in 21 GiB VRAM."
+      }
+    },
+    {
+      "id": "gpu-inkling2-mini",
+      "surface": "gpu",
+      "category": "llm",
+      "status": "verified",
+      "model": "Inkling-2-Mini (IQ3_S)",
+      "family": "LOOPED MOE + MARKOV DSpark · 11 GiB",
+      "quant": "IQ3_S (hip100 lossless Q2_0→Q4_0)",
+      "spec": "C27-r3 INK2_FUSE + DSpark (7615e2f7a staged)",
+      "workload": "MI210 np=1..8 & EPYC 24T CPU",
+      "v10_display": "Unsupported on v10",
+      "v10_numeric": null,
+      "candidate_display": "58.1–76.5 t/s (np1) · 130.6–181.7 agg",
+      "candidate_peak": "76.86 t/s (DSpark np1) · 181.66 (np8)",
+      "candidate_numeric": 76.53,
+      "single_stream": {
+        "v10": "Unsupported on v10",
+        "candidate": "58.1 d0 (C27-r3) → 76.5 plain / 76.9 DSpark (7615e2f7a)"
+      },
+      "concurrent": {
+        "label": "np=4 / np=8 plain · CPU 24T",
+        "v10": "—",
+        "candidate": "130.6 / 181.66 agg (MI210) · 16.9–18.1 t/s (24T CPU)"
+      },
+      "unit": "tok/s",
+      "gain_display": "+59.8% fuse (C27-r3) · +25.4% WPR (7615e2f7a)",
+      "prefill_display": "1,019–1,086 t/s (MI210)",
+      "memory_display": "25–26% VRAM (~11 GiB)",
+      "public_summary": "Looped-core MoE with 48-visit Markov DSpark brought online from scratch in C27-r2/C27-r3 via exact 0.0-RMSE Q2_0→Q4_0 hip100 embedding: 58.5 t/s tg128 / 63.8–80.3 DSpark on C27-r3, climbing to 76.5 t/s plain (76.86 DSpark peak) and 130.6 / 181.7 agg (np=4 / np=8) on staged 7615e2f7a, plus 18.1 t/s on 24T CPU.",
+      "notes": "Requires lossless Q2_0→Q4_0 3-tensor embedding (-hip100 twin, 0.0 max_abs_err, +0.267 GiB to 10.91 GiB). C27-r3 (dc7f6eb49/6182cf594, INK2_FUSE=1): tg128 +59.8% (36.59→58.46 t/s), served plain 58.12 d0 / 55.68 d8k / 48.21 d32k, DSpark n_max=3 63.82 mean (80.31 Python, 69.73 d8k, 63.84 d32k). Staged 7615e2f7a (+LOWQUANT_RPB4=1): tg128 73.99 t/s (+25.43%), pp512 1,086.16 (q8_0 KV), served plain 76.53 d0 / 55.34 d8k / 51.68 d32k, plain batched 130.60 np=4 / 181.66 np=8 (kvu=0), DSpark np=1 n_max=2 72.75 mean (76.86 peak), np=4 n_max=3 91.56 agg (kvu=1, CPY_BATCH=1). EPYC 24T CPU (dc7f6eb49): 18.07 tg128, 16.85 d0 / 10.86 d8k DSpark n=3, PPL 8.3823.",
+      "ctx_np_matrix": {
+        "row_axis": "Surface & Recipe",
+        "col_axis": "Context / Concurrency",
+        "metric_note": "MI210 hip100 lossless twin + EPYC 24T CPU baseline (C27-r3 dc7f6eb49 & staged 7615e2f7a)",
+        "columns": [
+          "d0 / Short (np=1)",
+          "d8k (np=1)",
+          "d32k (np=1)",
+          "np=4 Concurrent",
+          "np=8 Concurrent"
+        ],
+        "rows": [
+          {
+            "row": "MI210 7615e2f7a Plain + WPR (staged)",
+            "cells": [
+              {
+                "v10": "—",
+                "candidate": "76.53 t/s (bench 73.99)",
+                "num": 76.53,
+                "sub": "pp512 1,035–1,086"
+              },
+              {
+                "v10": "—",
+                "candidate": "55.34 t/s",
+                "num": 55.34,
+                "sub": "pp 934.0 t/s"
+              },
+              {
+                "v10": "—",
+                "candidate": "51.68 t/s",
+                "num": 51.68,
+                "sub": "pp 675.4 t/s"
+              },
+              {
+                "v10": "—",
+                "candidate": "130.60 agg (kvu=0)",
+                "num": 130.6,
+                "sub": "~39/slot · 640 tok"
+              },
+              {
+                "v10": "—",
+                "candidate": "181.66 agg (kvu=0)",
+                "num": 181.66,
+                "sub": "1,280 tok in 7.05 s"
+              }
+            ]
+          },
+          {
+            "row": "MI210 7615e2f7a DSpark (staged)",
+            "cells": [
+              {
+                "v10": "—",
+                "candidate": "72.75 mean (76.86 peak)",
+                "num": 76.86,
+                "sub": "n_max=2 · 50.1% acc"
+              },
+              {
+                "v10": "—",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "d8k 7615e2f7a DSpark"
+              },
+              {
+                "v10": "—",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "d32k 7615e2f7a DSpark"
+              },
+              {
+                "v10": "—",
+                "candidate": "91.56 agg (n_max=3)",
+                "num": 91.56,
+                "sub": "kvu=1 + CPY_BATCH=1"
+              },
+              {
+                "v10": "—",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "np=8 DSpark queued"
+              }
+            ]
+          },
+          {
+            "row": "MI210 C27-r3 (dc7f6eb49 / 6182cf594)",
+            "cells": [
+              {
+                "v10": "—",
+                "candidate": "58.12 plain · 63.82 DSpark",
+                "num": 63.82,
+                "sub": "+59.8% fuse · 80.31 code"
+              },
+              {
+                "v10": "—",
+                "candidate": "55.68 plain · 69.73 DSpark",
+                "num": 69.73,
+                "sub": "79.5% DSpark acc"
+              },
+              {
+                "v10": "—",
+                "candidate": "48.21 plain · 63.84 DSpark",
+                "num": 63.84,
+                "sub": "67.5% DSpark acc"
+              },
+              {
+                "v10": "—",
+                "candidate": "48.33 agg (C27-r2 ref)",
+                "num": 48.33,
+                "sub": "pre-fusion C27-r2"
+              },
+              {
+                "v10": "—",
+                "candidate": "—",
+                "num": null,
+                "sub": "see 7615e2f7a above"
+              }
+            ]
+          },
+          {
+            "row": "EPYC 9655 24T CPU (dc7f6eb49)",
+            "cells": [
+              {
+                "v10": "—",
+                "candidate": "16.85 plain (18.07 bench)",
+                "num": 18.07,
+                "sub": "PPL 8.38 · 21/76 qual"
+              },
+              {
+                "v10": "—",
+                "candidate": "10.86 DSpark n=3 (9.99 plain)",
+                "num": 10.86,
+                "sub": "+8.7% · 62.1% acc"
+              },
+              {
+                "v10": "—",
+                "candidate": "Collect queued",
+                "num": null,
+                "queued": true,
+                "sub": "CPU d32k queued"
+              },
+              {
+                "v10": "—",
+                "candidate": "—",
+                "num": null,
+                "sub": "24T quarter baseline"
+              },
+              {
+                "v10": "—",
+                "candidate": "—",
+                "num": null,
+                "sub": "—"
+              }
+            ]
+          }
+        ]
+      },
+      "depth_points": [
+        {
+          "label": "MI210 C27-r3 INK2_FUSE (plain / DSpark n=3)",
+          "v10": "Unsupported on v10",
+          "candidate": "58.1 d0 / 55.7 d8k / 48.2 d32k · DSpark 63.8–80.3"
+        },
+        {
+          "label": "MI210 staged 7615e2f7a (plain / DSpark)",
+          "v10": "—",
+          "candidate": "76.5 plain (76.86 DSpark) · 130.6 np=4 / 181.7 np=8"
+        },
+        {
+          "label": "EPYC 9655 24T CPU (dc7f6eb49)",
+          "v10": "—",
+          "candidate": "18.07 tg128 · 16.85 d0 / 10.86 d8k DSpark"
+        }
+      ],
+      "bandwidth_profile": {
+        "active_bytes": "~2–3 GB active per token in 10.91 GiB hip100 footprint (25–26% VRAM)",
+        "realized_bw": "58.46 t/s (C27-r3 fuse) → 73.99 t/s tg128 (7615e2f7a WPR+LDS)",
+        "roofline_pct": "10.91 GiB fits 5.8x inside MI210 64 GiB; launch/fusion bound at np=1",
+        "apparent_bw": "181.66 agg t/s at np=8 plain · 91.56 agg t/s at np=4 DSpark",
+        "takeaway": "Looped 48-visit architecture packs tiny active weights but ~1,000+ ops/step — C27-r3 INK2_FUSE (+59.8%) and staged 7615e2f7a CDNA2 WPR+LDS (+25.4%) attack launch overhead directly."
       }
     },
     {
@@ -866,7 +1123,7 @@
       "category": "speech",
       "status": "verified",
       "model": "Whisper large-v3-turbo",
-      "family": "SPEECH-TO-TEXT \u00b7 HIP",
+      "family": "SPEECH-TO-TEXT · HIP",
       "quant": "F16",
       "spec": "whisper.cpp HIP",
       "workload": "STT utterance latency",
@@ -882,13 +1139,13 @@
       "concurrent": {
         "label": "CPU thread sweep ref",
         "v10": "4.2 s short / 10.52 s (86.5s clip)",
-        "candidate": "19\u00d7 faster on MI210 HIP"
+        "candidate": "19× faster on MI210 HIP"
       },
       "unit": "ms median",
-      "gain_display": "19\u00d7 faster than CPU",
+      "gain_display": "19× faster than CPU",
       "prefill_display": "110 ms encode",
       "memory_display": "2.56 GiB VRAM",
-      "public_summary": "HIP-accelerated speech recognition on MI210 \u2014 124 ms median transcription latency (110 ms encode) in 2.56 GiB VRAM, 19\u00d7 faster than the 4.2 s CPU floor.",
+      "public_summary": "HIP-accelerated speech recognition on MI210 — 124 ms median transcription latency (110 ms encode) in 2.56 GiB VRAM, 19× faster than the 4.2 s CPU floor.",
       "notes": "Frozen production-speech-v1 (whisper.cpp b30737922). Speech workloads have no LLM context axis; matrix compares MI210 HIP against CPU thread sweeps.",
       "ctx_np_matrix": {
         "row_axis": "Compute Surface / Threads",
@@ -906,13 +1163,13 @@
                 "v10": "124 ms med (218 ms max)",
                 "candidate": "Frozen speech-v1",
                 "num": 190.0,
-                "sub": "110 ms encode \u00b7 2.56 GiB"
+                "sub": "110 ms encode · 2.56 GiB"
               },
               {
                 "v10": "Sub-second HIP batch",
                 "candidate": "Frozen speech-v1",
                 "num": 150.0,
-                "sub": "19\u00d7 vs CPU floor"
+                "sub": "19× vs CPU floor"
               }
             ]
           },
@@ -929,7 +1186,7 @@
                 "v10": "10.52 s (n=2)",
                 "candidate": "CPU fallback",
                 "num": 25.0,
-                "sub": "8.2\u00d7 realtime on 32T"
+                "sub": "8.2× realtime on 32T"
               }
             ]
           }
@@ -943,15 +1200,15 @@
         },
         {
           "label": "CPU baseline floor (32T)",
-          "v10": "4.2 s short \u00b7 10.52 s (86.5s audio)",
-          "candidate": "19\u00d7 speedup on MI210"
+          "v10": "4.2 s short · 10.52 s (86.5s audio)",
+          "candidate": "19× speedup on MI210"
         }
       ],
       "bandwidth_profile": {
         "active_bytes": "~1.6 GB F16 encoder + 4-layer decoder (2.56 GiB VRAM)",
         "realized_bw": "Compute-dense encoder (110 ms) + cache-resident 4-layer decoder",
         "roofline_pct": "MFMA GEMM/conv bound rather than HBM streaming",
-        "apparent_bw": "19\u00d7 faster than 32T CPU floor",
+        "apparent_bw": "19× faster than 32T CPU floor",
         "takeaway": "Audio encoder runs large batched F16 matmuls on MI210 MFMA units (110 ms), while the 4-layer turbo decoder stays tiny and fast."
       }
     },
@@ -961,29 +1218,29 @@
       "category": "speech",
       "status": "verified",
       "model": "Qwen3-TTS 0.6B",
-      "family": "STREAMING TTS \u00b7 HIP",
+      "family": "STREAMING TTS · HIP",
       "quant": "Q8_0",
       "spec": "qwentts.cpp HIP",
       "workload": "Streaming synthesis",
-      "v10_display": "5.9\u00d7 RT (37.8 ms TTFA)",
+      "v10_display": "5.9× RT (37.8 ms TTFA)",
       "v10_numeric": 5.9,
-      "candidate_display": "5.9\u00d7 RT (frozen speech-v1)",
+      "candidate_display": "5.9× RT (frozen speech-v1)",
       "candidate_peak": "37.8 ms TTFA",
       "candidate_numeric": 5.9,
       "single_stream": {
-        "v10": "5.9\u00d7 RT (RTF 0.169) \u00b7 37.8 ms TTFA",
+        "v10": "5.9× RT (RTF 0.169) · 37.8 ms TTFA",
         "candidate": "Frozen production-speech-v1"
       },
       "concurrent": {
         "label": "CPU 24T streaming ref",
-        "v10": "RTF 0.86 \u00b7 67.9\u201375 ms TTFA",
-        "candidate": "5.1\u00d7 faster RTF on MI210"
+        "v10": "RTF 0.86 · 67.9–75 ms TTFA",
+        "candidate": "5.1× faster RTF on MI210"
       },
-      "unit": "\u00d7 realtime",
-      "gain_display": "5.1\u00d7 faster than CPU RTF",
+      "unit": "× realtime",
+      "gain_display": "5.1× faster than CPU RTF",
       "prefill_display": "37.8 ms TTFA",
       "memory_display": "Low VRAM",
-      "public_summary": "Real-time streaming text-to-speech on MI210 \u2014 37.8 ms time-to-first-audio and 5.9\u00d7 realtime synthesis (RTF 0.169 vs CPU RTF 0.86 / 67.9\u201375 ms TTFA).",
+      "public_summary": "Real-time streaming text-to-speech on MI210 — 37.8 ms time-to-first-audio and 5.9× realtime synthesis (RTF 0.169 vs CPU RTF 0.86 / 67.9–75 ms TTFA).",
       "notes": "Frozen production-speech-v1 (qwentts.cpp 2c1b5182e).",
       "ctx_np_matrix": {
         "row_axis": "Compute Surface",
@@ -1004,7 +1261,7 @@
                 "sub": "instantaneous start"
               },
               {
-                "v10": "5.9\u00d7 realtime (RTF 0.169)",
+                "v10": "5.9× realtime (RTF 0.169)",
                 "candidate": "Frozen speech-v1",
                 "num": 180.0,
                 "sub": "low VRAM"
@@ -1012,19 +1269,19 @@
             ]
           },
           {
-            "row": "EPYC CPU (16\u201324T)",
+            "row": "EPYC CPU (16–24T)",
             "cells": [
               {
-                "v10": "67.9\u201375.0 ms",
+                "v10": "67.9–75.0 ms",
                 "candidate": "CPU fallback",
                 "num": 60.0,
-                "sub": "median of 3 (74\u201376 ms @ 24T)"
+                "sub": "median of 3 (74–76 ms @ 24T)"
               },
               {
-                "v10": "1.16\u00d7 realtime (RTF 0.86)",
+                "v10": "1.16× realtime (RTF 0.86)",
                 "candidate": "CPU fallback",
                 "num": 40.0,
-                "sub": "solo affinity 0\u201315"
+                "sub": "solo affinity 0–15"
               }
             ]
           }
@@ -1033,21 +1290,21 @@
       "depth_points": [
         {
           "label": "MI210 HIP synthesis speed",
-          "v10": "5.9\u00d7 realtime (RTF 0.169)",
+          "v10": "5.9× realtime (RTF 0.169)",
           "candidate": "Frozen production-speech-v1"
         },
         {
           "label": "Time to first audio (TTFA)",
-          "v10": "37.8 ms (vs 67.9\u201375 ms CPU)",
-          "candidate": "\u2014"
+          "v10": "37.8 ms (vs 67.9–75 ms CPU)",
+          "candidate": "—"
         }
       ],
       "bandwidth_profile": {
         "active_bytes": "~0.65 GB Q8_0 weights",
         "realized_bw": "L2 / small-GEMV latency regime (37.8 ms TTFA)",
         "roofline_pct": "Kernel-launch & codec latency bound (<5% HBM2e)",
-        "apparent_bw": "5.9\u00d7 realtime streaming (RTF 0.169)",
-        "takeaway": "Sub-1 GB footprint means per-step kernel launch overhead \u2014 not HBM2e bandwidth \u2014 governs the 37.8 ms first-audio latency."
+        "apparent_bw": "5.9× realtime streaming (RTF 0.169)",
+        "takeaway": "Sub-1 GB footprint means per-step kernel launch overhead — not HBM2e bandwidth — governs the 37.8 ms first-audio latency."
       }
     },
     {
@@ -1056,59 +1313,59 @@
       "category": "llm",
       "status": "verified",
       "model": "Qwen3.6-35B-A3B",
-      "family": "MIXTURE OF EXPERTS \u00b7 EPYC 9655",
+      "family": "MIXTURE OF EXPERTS · EPYC 9655",
       "quant": "Q8_0",
       "spec": "Native MTP + Q8_0 ZMM",
-      "workload": "1\u00d748T / 1\u00d796T single & 2\u00d748T / 4\u00d724T concurrent",
-      "v10_display": "64.1 t/s (1\u00d796T)",
+      "workload": "1×48T / 1×96T single & 2×48T / 4×24T concurrent",
+      "v10_display": "64.1 t/s (1×96T)",
       "v10_numeric": 64.1,
-      "candidate_display": "76.8 (1\u00d796T) \u00b7 151.6 agg (4\u00d724T)",
-      "candidate_peak": "154.5 t/s agg (4\u00d724T)",
+      "candidate_display": "76.8 (1×96T) · 151.6 agg (4×24T)",
+      "candidate_peak": "154.5 t/s agg (4×24T)",
       "candidate_numeric": 151.6,
       "single_stream": {
         "v10": "64.1 t/s (96T; 56.9 T=1.0)",
-        "candidate": "76.8 t/s (96T) \u00b7 58.9 t/s (48T)"
+        "candidate": "76.8 t/s (96T) · 58.9 t/s (48T)"
       },
       "concurrent": {
-        "label": "4\u00d724T quarters / 2\u00d748T halves",
-        "v10": "\u2014",
-        "candidate": "151.6 t/s agg (4\u00d737.7) \u00b7 102.0 agg (2\u00d751)"
+        "label": "4×24T quarters / 2×48T halves",
+        "v10": "—",
+        "candidate": "151.6 t/s agg (4×37.7) · 102.0 agg (2×51)"
       },
       "unit": "tok/s",
-      "gain_display": "2.36\u00d7 multi-stream \u00b7 +24% pp",
-      "prefill_display": "828 t/s (96T) \u00b7 781\u2013792 t/s (48T)",
+      "gain_display": "2.36× multi-stream · +24% pp",
+      "prefill_display": "828 t/s (96T) · 781–792 t/s (48T)",
       "memory_display": "4-quarter NUMA pinned",
-      "public_summary": "Delivers 76.8 tok/s single-stream on 96T (58.9 tok/s on half the socket) and scales across all four EPYC 9655 NPS4 quarters to 151.6 tok/s aggregate CPU throughput (37.7 tok/s \u00d7 4; peak 154.5).",
-      "notes": "#31 GGML_IQK_Q8_0_ZMM=1 adds +24.0% prefill and +5.6% decode at 96T; #34 split-KV MAX_N=32 adds +3.6% slot_tg at np=4 (36.9k KV).",
+      "public_summary": "Delivers 76.8 tok/s single-stream on 96T (58.9 tok/s on half the socket) and scales across all four EPYC 9655 NPS4 quarters to 151.6 tok/s aggregate CPU throughput (37.7 tok/s × 4; peak 154.5).",
+      "notes": "#31 GGML_IQK_Q8_0_ZMM=1 adds +24.0% prefill and +5.6% decode at 96T; #34 split-KV MAX_N=32 adds +3.6% slot_tg at np=4. Dec 1 C27-r3 (dc7f6eb49): 24T B5 quant-KV MTP hits 32.46 d1k / 24.50 d8k (f16) and 32.40 d1k / 26.17 d8k (+6.84%, q8_0 KV, mean_kld=0.0043 EAR Pinsker PASS); 48T gate 31.42 vs 30.43 t/s v10.",
       "ctx_np_matrix": {
         "row_axis": "NUMA Topology / Concurrency",
         "col_axis": "Context Depth",
         "metric_note": "Verified post-2026-11-29 E22 DDR5-5600 CPU throughput; d64k & d128k queued for collection",
         "columns": [
           "d1k (Short)",
-          "d8k\u2013d9k",
-          "d18k\u2013d32k",
+          "d8k–d9k",
+          "d18k–d32k",
           "d64k",
           "d128k"
         ],
         "rows": [
           {
-            "row": "1\u00d748T half (--interleave=0,1)",
+            "row": "1×48T half (--interleave=0,1)",
             "cells": [
               {
-                "v10": "\u2014",
-                "candidate": "58.9 t/s \u00b7 pp 792 t/s",
+                "v10": "—",
+                "candidate": "58.9 t/s · pp 792 t/s",
                 "num": 58.9,
                 "sub": "48 cores left completely free"
               },
               {
-                "v10": "\u2014",
-                "candidate": "53.8 t/s \u00b7 pp 781 t/s",
+                "v10": "—",
+                "candidate": "53.8 t/s · pp 781 t/s",
                 "num": 53.8,
                 "sub": "+10.1% pp from #31 ZMM"
               },
               {
-                "v10": "\u2014",
+                "v10": "—",
                 "candidate": "52.0 t/s (d18k)",
                 "num": 52.0,
                 "sub": "iqk_fa=on bit-exact"
@@ -1130,11 +1387,11 @@
             ]
           },
           {
-            "row": "1\u00d796T socket (--interleave=all)",
+            "row": "1×96T socket (--interleave=all)",
             "cells": [
               {
                 "v10": "64.1 t/s (56.9 T=1.0)",
-                "candidate": "76.8 t/s \u00b7 pp 828 t/s",
+                "candidate": "76.8 t/s · pp 828 t/s",
                 "num": 76.8,
                 "sub": "+24.0% pp / +5.6% tg (#31)"
               },
@@ -1169,11 +1426,11 @@
             ]
           },
           {
-            "row": "2\u00d748T concurrent (2 streams)",
+            "row": "2×48T concurrent (2 streams)",
             "cells": [
               {
-                "v10": "\u2014",
-                "candidate": "102.0 t/s agg (~51 \u00d7 2)",
+                "v10": "—",
+                "candidate": "102.0 t/s agg (~51 × 2)",
                 "num": 102.0,
                 "sub": "balanced latency/throughput"
               },
@@ -1208,16 +1465,16 @@
             ]
           },
           {
-            "row": "4\u00d724T concurrent (4 quarters)",
+            "row": "4×24T concurrent (4 quarters)",
             "cells": [
               {
-                "v10": "\u2014",
-                "candidate": "151.6 t/s agg (37.7 \u00d7 4)",
+                "v10": "—",
+                "candidate": "151.6 t/s agg (37.7 × 4)",
                 "num": 151.6,
-                "sub": "peak 154.5 \u00b7 --membind=0..3"
+                "sub": "peak 154.5 · --membind=0..3"
               },
               {
-                "v10": "\u2014",
+                "v10": "—",
                 "candidate": "22.0 t/s agg (1-quarter np=4)",
                 "num": 22.0,
                 "sub": "#34 split-KV +3.6% @ 36.9k KV"
@@ -1249,33 +1506,38 @@
       },
       "depth_points": [
         {
-          "label": "4\u00d724T quarters (--membind=0..3)",
-          "v10": "\u2014",
-          "candidate": "151.6 t/s agg (37.7 \u00d7 4; peak 154.5)"
+          "label": "4×24T quarters (--membind=0..3)",
+          "v10": "—",
+          "candidate": "151.6 t/s agg (37.7 × 4; peak 154.5)"
         },
         {
-          "label": "2\u00d748T halves (--interleave=0,1 / 2,3)",
-          "v10": "\u2014",
-          "candidate": "102.0 t/s agg (~51 \u00d7 2)"
+          "label": "2×48T halves (--interleave=0,1 / 2,3)",
+          "v10": "—",
+          "candidate": "102.0 t/s agg (~51 × 2)"
         },
         {
-          "label": "1\u00d796T full socket (--interleave=all)",
+          "label": "1×96T full socket (--interleave=all)",
           "v10": "64.1 t/s (56.9 T=1.0)",
-          "candidate": "76.8 t/s d1k \u00b7 828 t/s pp"
+          "candidate": "76.8 t/s d1k · 828 t/s pp"
         },
         {
-          "label": "1\u00d748T half socket",
-          "v10": "\u2014",
-          "candidate": "58.9 d1k / 53.8 d8k / 52.0 d18k \u00b7 781\u2013792 t/s pp"
+          "label": "1×48T half socket",
+          "v10": "—",
+          "candidate": "58.9 d1k / 53.8 d8k / 52.0 d18k · 781–792 t/s pp"
+        },
+        {
+          "label": "24T C27-r3 quant-KV MTP (f16 vs q8_0)",
+          "v10": "—",
+          "candidate": "32.46 d1k / 24.50 d8k (f16) · 26.17 d8k (q8_0, KLD 0.0043)"
         }
       ],
       "legacy_catalog_id": "v10-cpu-production-matrix",
       "bandwidth_profile": {
-        "active_bytes": "~3.3\u20133.5 GB / tok active Q8_0",
-        "realized_bw": "98.7\u2013110.7 GB/s op census (24T quarter: 76\u201386% of quarter STREAM)",
-        "roofline_pct": "76\u201386% op-level on 1 quarter; 96T single-stream taxed by cross-quarter sync",
-        "apparent_bw": "~255 GB/s eq (1\u00d796T @ 76.8 t/s) \u00b7 ~500 GB/s eq (4\u00d724T @ 151.6 t/s agg)",
-        "takeaway": "Four independent 24T instances (--membind=0..3) keep expert reads local to each NPS4 memory controller (~124 GB/s \u00d7 4), nearly doubling full-socket 1\u00d796T throughput."
+        "active_bytes": "~3.3–3.5 GB / tok active Q8_0",
+        "realized_bw": "98.7–110.7 GB/s op census (24T quarter: 76–86% of quarter STREAM)",
+        "roofline_pct": "76–86% op-level on 1 quarter; 96T single-stream taxed by cross-quarter sync",
+        "apparent_bw": "~255 GB/s eq (1×96T @ 76.8 t/s) · ~500 GB/s eq (4×24T @ 151.6 t/s agg)",
+        "takeaway": "Four independent 24T instances (--membind=0..3) keep expert reads local to each NPS4 memory controller (~124 GB/s × 4), nearly doubling full-socket 1×96T throughput."
       }
     },
     {
@@ -1284,69 +1546,69 @@
       "category": "llm",
       "status": "verified",
       "model": "Qwen3.8-Flash-Next (125B MoE)",
-      "family": "125B MOE / 6B ACTIVE \u00b7 EPYC 9655",
+      "family": "125B MOE / 6B ACTIVE · EPYC 9655",
       "quant": "UD-IQ4_XS",
       "spec": "MTP (WIN_10) & DFlash2 + AK-DTREE-2",
-      "workload": "1\u00d748T / 1\u00d796T (d1k \u2013 d28.8k)",
+      "workload": "1×48T / 1×96T (d1k – d28.8k)",
       "v10_display": "33.7 t/s (96T d1k)",
       "v10_numeric": 33.7,
-      "candidate_display": "50.0 (96T) / 47.2 (48T) \u00b7 41.5\u201342.2 d26k",
+      "candidate_display": "50.0 (96T) / 47.2 (48T) · 41.5–42.2 d26k",
       "candidate_peak": "50.13 t/s",
       "candidate_numeric": 50.0,
       "single_stream": {
         "v10": "33.7 t/s (96T d1k)",
-        "candidate": "50.0 (96T) / 47.2 (48T) MTP \u00b7 40.4\u201342.3 DFlash2"
+        "candidate": "50.0 (96T) / 47.2 (48T) MTP · 40.4–42.3 DFlash2"
       },
       "concurrent": {
-        "label": "2\u00d748T dual-half / np=4",
+        "label": "2×48T dual-half / np=4",
         "v10": "Unmeasured on v10",
-        "candidate": "47.2 t/s in 1\u00d748T leaves 2nd half free; np=4 d32k queued (#34)"
+        "candidate": "47.2 t/s in 1×48T leaves 2nd half free; np=4 d32k queued (#34)"
       },
       "unit": "tok/s",
-      "gain_display": "+48% d1k \u00b7 +53% hard code",
-      "prefill_display": "271\u2013361 t/s (96T) \u00b7 252\u2013304 (48T)",
+      "gain_display": "+48% d1k · +53% hard code",
+      "prefill_display": "271–361 t/s (96T) · 252–304 (48T)",
       "memory_display": "DDR5-5600 resident",
-      "public_summary": "125B MoE running purely on CPU at up to 50.0 tok/s (47.2 tok/s on just half the socket, leaving 48 cores free), plus native DFlash2 + AK-DTREE-2 beating MTP by +12.5\u201353.1% on harder coding prompts.",
-      "notes": "High-acceptance prompt (0.86\u20130.94): 50.0 (96T) / 47.2 (48T) at d1k, 41.5\u201342.2 at d26k. Harder coding prompts with DFlash2 Q8_0 + #33b AK-DTREE-2: 40.4\u201342.3 t/s (d1k) / 21.7\u201323.7 t/s (d26k) / 18.6 t/s (d28.8k). Frozen v10 quality: 75.5% MMLU-Pro, 65.1% GPQA.",
+      "public_summary": "125B MoE running purely on CPU at up to 50.0 tok/s (47.2 tok/s on half the socket, leaving 48 cores free), plus DFlash2 + AK-DTREE-2 beating MTP +12.5–53.1% on hard code and C27-r3 FULL_C27 delivering 23.41 t/s at d32k (+29.27%) and 20.08 t/s at d64k (+74.0%, -76.72% 1k->64k latency growth).",
+      "notes": "High-acceptance MTP: 50.0 (96T) / 47.2 (48T) d1k, 41.5–42.2 d26k. Hard code DFlash2+AK-DTREE-2: 40.4–42.3 d1k / 21.7–23.7 d26k. Dec 1 C27-r3 48T long-ctx: FULL_C27 sparse-topK FA sustains 25.99 d1k / 23.41 d32k (+29.27%) / 20.08 d64k (+74.0%), cutting 1k->64k latency growth 48.93->11.39 ms (-76.72%); keep GGML_IQK_FA=0 (fa_split_kv beats iqk_fa=1 +14.7% d32k / +32.0% d64k) and full-window F16 draft KV; vs v10 48T plain tg128 14.70 vs 0.80 t/s (+1,745%), MTP +4.3% d4k / +6.6% d16k.",
       "ctx_np_matrix": {
-        "row_axis": "Placement \u00d7 Speculative Recipe",
+        "row_axis": "Placement × Speculative Recipe",
         "col_axis": "Context Depth",
         "metric_note": "Paired E22 CPU decode tok/s; d64k & d128k tracked under C24-Q38FN-INDEXER-CACHE & C25-CPU-P0-STACK-CONFIRM",
         "columns": [
           "d1k (1.4k tok)",
           "d18k",
-          "d26k\u2013d32k",
+          "d26k–d32k",
           "d64k",
           "d128k"
         ],
         "rows": [
           {
-            "row": "1\u00d748T half + MTP (WIN_10)",
+            "row": "1×48T half + MTP (WIN_10)",
             "cells": [
               {
-                "v10": "\u2014",
-                "candidate": "47.2 t/s \u00b7 pp 304 t/s",
+                "v10": "—",
+                "candidate": "47.2 t/s · pp 304 t/s",
                 "num": 47.2,
-                "sub": "acc 0.84 \u00b7 bit-exact"
+                "sub": "acc 0.84 · bit-exact"
               },
               {
-                "v10": "\u2014",
+                "v10": "—",
                 "candidate": "32.9 t/s (C24 base)",
                 "num": 32.9,
                 "sub": "KV_PREV_FAST +2.6%"
               },
               {
-                "v10": "\u2014",
-                "candidate": "41.5\u201342.2 t/s \u00b7 pp 252 t/s",
+                "v10": "—",
+                "candidate": "41.5–42.2 t/s · pp 252 t/s",
                 "num": 41.8,
-                "sub": "+29.4% vs C24 \u00b7 acc 0.94"
+                "sub": "+29.4% vs C24 · acc 0.94"
               },
               {
-                "v10": "Collect queued",
-                "candidate": "Collect queued",
-                "num": null,
-                "queued": true,
-                "sub": "C25-CPU-P0 3p ABBA queued"
+                "v10": "—",
+                "candidate": "20.08 t/s (FULL_C27) · 23.41 d32k",
+                "num": 20.08,
+                "queued": false,
+                "sub": "+74.0% d64k / -76.7% growth"
               },
               {
                 "v10": "Collect queued",
@@ -1358,13 +1620,13 @@
             ]
           },
           {
-            "row": "1\u00d796T socket + MTP (WIN_10)",
+            "row": "1×96T socket + MTP (WIN_10)",
             "cells": [
               {
-                "v10": "33.7 t/s \u00b7 pp 224",
-                "candidate": "50.0 t/s (peak 50.13) \u00b7 pp 361",
+                "v10": "33.7 t/s · pp 224",
+                "candidate": "50.0 t/s (peak 50.13) · pp 361",
                 "num": 50.0,
-                "sub": "+48.4% vs v10 \u00b7 +18.9% pp (#31)"
+                "sub": "+48.4% vs v10 · +18.9% pp (#31)"
               },
               {
                 "v10": "Collect queued",
@@ -1374,10 +1636,10 @@
                 "sub": "queued"
               },
               {
-                "v10": "\u2014",
-                "candidate": "41.5 t/s (peak 43.1) \u00b7 pp 271",
+                "v10": "—",
+                "candidate": "41.5 t/s (peak 43.1) · pp 271",
                 "num": 41.5,
-                "sub": "+21.5% vs C24 \u00b7 bit-exact"
+                "sub": "+21.5% vs C24 · bit-exact"
               },
               {
                 "v10": "Collect queued",
@@ -1396,10 +1658,10 @@
             ]
           },
           {
-            "row": "1\u00d748T + DFlash2 Q8_0 (hard code)",
+            "row": "1×48T + DFlash2 Q8_0 (hard code)",
             "cells": [
               {
-                "v10": "\u2014 (MTP: 26.1)",
+                "v10": "— (MTP: 26.1)",
                 "candidate": "42.3 t/s (chain) / 41.0 (tree)",
                 "num": 42.3,
                 "sub": "+62% vs C25 MTP on code"
@@ -1412,7 +1674,7 @@
                 "sub": "queued"
               },
               {
-                "v10": "\u2014 (MTP: 15.9)",
+                "v10": "— (MTP: 15.9)",
                 "candidate": "23.7 t/s (chain) / 21.7 (tree)",
                 "num": 23.7,
                 "sub": "+49% vs MTP @ d26k"
@@ -1434,13 +1696,13 @@
             ]
           },
           {
-            "row": "1\u00d796T + DFlash2 AK-DTREE-2 (hard code)",
+            "row": "1×96T + DFlash2 AK-DTREE-2 (hard code)",
             "cells": [
               {
-                "v10": "\u2014 (MTP: 26.4)",
+                "v10": "— (MTP: 26.4)",
                 "candidate": "40.4 t/s (+53.1% vs MTP)",
                 "num": 40.4,
-                "sub": "78.6% acc \u00b7 bit-exact"
+                "sub": "78.6% acc · bit-exact"
               },
               {
                 "v10": "Collect queued",
@@ -1450,8 +1712,8 @@
                 "sub": "queued"
               },
               {
-                "v10": "\u2014 (MTP: 17.2)",
-                "candidate": "19.0 (d26k) \u00b7 18.6 t/s (d28.8k)",
+                "v10": "— (MTP: 17.2)",
+                "candidate": "19.0 (d26k) · 18.6 t/s (d28.8k)",
                 "num": 19.0,
                 "sub": "#34 split-KV +4.0% pp"
               },
@@ -1500,14 +1762,14 @@
                 "candidate": "Collect queued",
                 "num": null,
                 "queued": true,
-                "sub": "4\u00d764k = 256k active KV"
+                "sub": "4×64k = 256k active KV"
               },
               {
                 "v10": "Collect queued",
                 "candidate": "Collect queued",
                 "num": null,
                 "queued": true,
-                "sub": "4\u00d7128k = 512k active KV"
+                "sub": "4×128k = 512k active KV"
               }
             ]
           }
@@ -1515,33 +1777,38 @@
       },
       "depth_points": [
         {
-          "label": "1\u00d796T + MTP (WIN_10, high-accept)",
+          "label": "1×96T + MTP (WIN_10, high-accept)",
           "v10": "33.7 t/s d1k",
           "candidate": "50.0 d1k (peak 50.13) / 41.5 d26k"
         },
         {
-          "label": "1\u00d748T + MTP (WIN_10, half socket)",
-          "v10": "\u2014",
-          "candidate": "47.2 d1k / 41.5\u201342.2 d26k"
+          "label": "1×48T + MTP (WIN_10, half socket)",
+          "v10": "—",
+          "candidate": "47.2 d1k / 41.5–42.2 d26k"
         },
         {
           "label": "48T/96T + DFlash2 Q8_0 (AK-DTREE-2, hard code)",
-          "v10": "\u2014",
-          "candidate": "40.4\u201342.3 d1k / 21.7\u201323.7 d26k (+12.5\u201353.1% vs MTP)"
+          "v10": "—",
+          "candidate": "40.4–42.3 d1k / 21.7–23.7 d26k (+12.5–53.1% vs MTP)"
         },
         {
           "label": "Quality (frozen v10 UD-IQ4_XS)",
-          "v10": "75.5% MMLU-Pro \u00b7 65.1% GPQA",
-          "candidate": "Bit-exact greedy SHA & KLD 0.52\u03c3 null"
+          "v10": "75.5% MMLU-Pro · 65.1% GPQA",
+          "candidate": "Bit-exact greedy SHA & KLD 0.52σ null"
+        },
+        {
+          "label": "1×48T FULL_C27 long-ctx (d1k / d32k / d64k)",
+          "v10": "0.80 t/s plain tg128 (v10)",
+          "candidate": "25.99 / 23.41 (+29.3%) / 20.08 t/s (+74.0%, -76.7% growth)"
         }
       ],
       "legacy_catalog_id": "v10-flash-next-mmlu-pro",
       "bandwidth_profile": {
-        "active_bytes": "~3.6\u20134.0 GB / tok active UD-IQ4_XS (~5.7 GB w/ verify step in C21 census)",
-        "realized_bw": "90.5\u2013102.9 GB/s op census (24T quarter) \u00b7 post-E22 96T step trace pending",
-        "roofline_pct": "70\u201380% op-level on 24T quarter; 48T half (47.2 t/s) reaches 94% of 96T (50.0 t/s)",
-        "apparent_bw": "~180\u2013200 GB/s eq @ 47.2\u201350.0 t/s (MTP) \u00b7 ~150\u2013170 GB/s eq (DFlash2 code)",
-        "takeaway": "1\u00d748T half-socket (--interleave=0,1, 248.8 GB/s STREAM) hits 94% of 96T speed while freeing 48 cores; #33b AK-DTREE-2 + LLAMA_DTREE_BATCH_PAD=0 avoids wasted expert reads on pruned branches."
+        "active_bytes": "~3.6–4.0 GB / tok active UD-IQ4_XS (~5.7 GB w/ verify step in C21 census)",
+        "realized_bw": "90.5–102.9 GB/s op census (24T quarter) · post-E22 96T step trace pending",
+        "roofline_pct": "70–80% op-level on 24T quarter; 48T half (47.2 t/s) reaches 94% of 96T (50.0 t/s)",
+        "apparent_bw": "~180–200 GB/s eq @ 47.2–50.0 t/s (MTP) · ~150–170 GB/s eq (DFlash2 code)",
+        "takeaway": "1×48T half-socket (--interleave=0,1, 248.8 GB/s STREAM) hits 94% of 96T speed while freeing 48 cores; #33b AK-DTREE-2 + LLAMA_DTREE_BATCH_PAD=0 avoids wasted expert reads on pruned branches."
       }
     },
     {
@@ -1550,10 +1817,10 @@
       "category": "llm",
       "status": "verified",
       "model": "DeepSeek-V4.1-Flash (460B MoE)",
-      "family": "460B FRONTIER MOE \u00b7 EPYC 9655",
+      "family": "460B FRONTIER MOE · EPYC 9655",
       "quant": "MXFP4",
-      "spec": "C26 #35a\u2013c AVX-512 MXFP4 (no spec)",
-      "workload": "1\u00d748T / 1\u00d796T (d1k / d8k / d24k)",
+      "spec": "C26 #35a–c AVX-512 MXFP4 (no spec)",
+      "workload": "1×48T / 1×96T (d1k / d8k / d24k)",
       "v10_display": "6.50 / 5.67 t/s (unopt)",
       "v10_numeric": 6.5,
       "candidate_display": "7.98 / 7.74 / 7.53 t/s (48T)",
@@ -1569,11 +1836,11 @@
         "candidate": "467.7 GiB RSS (-244 GiB); 48T beats barrier-bound 96T"
       },
       "unit": "tok/s",
-      "gain_display": "+36.5% d8k \u00b7 14\u00d7 load \u00b7 -244 GiB",
-      "prefill_display": "95\u2013145 t/s",
+      "gain_display": "+36.5% d8k · 14× load · -244 GiB",
+      "prefill_display": "95–145 t/s",
       "memory_display": "468 GiB RAM (-244 GiB)",
-      "public_summary": "460B-parameter frontier MoE running locally on half an EPYC 9655 socket at 7.5\u20138.0 tok/s out to 24k context, loading in 11.4 seconds (14\u00d7 faster) while saving 244 GiB RAM.",
-      "notes": "96T is barrier-bound (7.87/7.82/7.41 t/s) and pure-CPU DSpark multiplies active experts ~5.5\u00d7 (7.45/7.42 t/s) \u2014 moving to Hybrid MI210 + #36 llama-moe-cache next.",
+      "public_summary": "460B-parameter frontier MoE running locally on half an EPYC 9655 socket at 7.5–8.0 tok/s out to 24k context, loading in 11.4 seconds (14× faster) while saving 244 GiB RAM.",
+      "notes": "96T is barrier-bound (7.87/7.82/7.41 t/s) and pure-CPU DSpark multiplies active experts ~5.5× (7.45/7.42 t/s) — moving to Hybrid MI210 + #36 llama-moe-cache next.",
       "ctx_np_matrix": {
         "row_axis": "CPU Placement & Mode",
         "col_axis": "Context Depth",
@@ -1587,22 +1854,22 @@
         ],
         "rows": [
           {
-            "row": "1\u00d748T half (no-spec, optimal)",
+            "row": "1×48T half (no-spec, optimal)",
             "cells": [
               {
-                "v10": "6.50 t/s \u00b7 pp 66.2",
-                "candidate": "7.98 t/s \u00b7 pp 145.1",
+                "v10": "6.50 t/s · pp 66.2",
+                "candidate": "7.98 t/s · pp 145.1",
                 "num": 7.98,
-                "sub": "+22.8% tg \u00b7 +119% pp"
+                "sub": "+22.8% tg · +119% pp"
               },
               {
-                "v10": "5.67 t/s \u00b7 pp 59.4",
-                "candidate": "7.74 t/s \u00b7 pp 95.0",
+                "v10": "5.67 t/s · pp 59.4",
+                "candidate": "7.74 t/s · pp 95.0",
                 "num": 7.74,
-                "sub": "+36.5% tg \u00b7 exact SHA"
+                "sub": "+36.5% tg · exact SHA"
               },
               {
-                "v10": "\u2014",
+                "v10": "—",
                 "candidate": "7.53 t/s",
                 "num": 7.53,
                 "sub": "holds 94% of d1k speed"
@@ -1624,22 +1891,22 @@
             ]
           },
           {
-            "row": "1\u00d796T full socket (no-spec)",
+            "row": "1×96T full socket (no-spec)",
             "cells": [
               {
-                "v10": "\u2014",
+                "v10": "—",
                 "candidate": "7.87 t/s",
                 "num": 7.87,
                 "sub": "barrier-bound vs 48T"
               },
               {
-                "v10": "\u2014",
+                "v10": "—",
                 "candidate": "7.82 t/s",
                 "num": 7.82,
                 "sub": "barrier-bound"
               },
               {
-                "v10": "\u2014",
+                "v10": "—",
                 "candidate": "7.41 t/s",
                 "num": 7.41,
                 "sub": "48T wins while freeing 48C"
@@ -1661,34 +1928,34 @@
             ]
           },
           {
-            "row": "1\u00d796T + pure-CPU DSpark spec",
+            "row": "1×96T + pure-CPU DSpark spec",
             "cells": [
               {
-                "v10": "\u2014",
+                "v10": "—",
                 "candidate": "7.45 t/s (79.6% acc)",
                 "num": 7.45,
-                "sub": "~5.5\u00d7 distinct experts \u2192 futility"
+                "sub": "~5.5× distinct experts → futility"
               },
               {
-                "v10": "\u2014",
+                "v10": "—",
                 "candidate": "7.42 t/s",
                 "num": 7.42,
                 "sub": "moved to MI210 Hybrid"
               },
               {
-                "v10": "\u2014",
+                "v10": "—",
                 "candidate": "Stopped (futility)",
                 "num": null,
                 "sub": "see Hybrid card"
               },
               {
-                "v10": "\u2014",
+                "v10": "—",
                 "candidate": "Moved to Hybrid",
                 "num": null,
                 "sub": "see Hybrid card"
               },
               {
-                "v10": "\u2014",
+                "v10": "—",
                 "candidate": "Moved to Hybrid",
                 "num": null,
                 "sub": "see Hybrid card"
@@ -1699,27 +1966,27 @@
       },
       "depth_points": [
         {
-          "label": "1\u00d748T @ d1k / d8k / d24k",
-          "v10": "6.50 / 5.67 / \u2014 t/s",
+          "label": "1×48T @ d1k / d8k / d24k",
+          "v10": "6.50 / 5.67 / — t/s",
           "candidate": "7.98 / 7.74 / 7.53 t/s"
         },
         {
-          "label": "1\u00d796T @ d1k / d8k / d24k",
-          "v10": "\u2014",
+          "label": "1×96T @ d1k / d8k / d24k",
+          "v10": "—",
           "candidate": "7.87 / 7.82 / 7.41 t/s (barrier-bound)"
         },
         {
           "label": "Load time & RSS",
-          "v10": "160.6 s \u00b7 711.8 GiB",
-          "candidate": "11.4 s (14\u00d7) \u00b7 467.7 GiB (-244.1 GiB)"
+          "v10": "160.6 s · 711.8 GiB",
+          "candidate": "11.4 s (14×) · 467.7 GiB (-244.1 GiB)"
         }
       ],
       "bandwidth_profile": {
         "active_bytes": "8.61 GB dense+lm_head + active MXFP4 experts (467.7 GiB resident)",
-        "realized_bw": "258.5 GB/s lm_head \u00b7 50.8 GB/s small dense shapes (48T wall profiler)",
+        "realized_bw": "258.5 GB/s lm_head · 50.8 GB/s small dense shapes (48T wall profiler)",
         "roofline_pct": "FA (33.8%) + MUL_MAT_ID (26.3%) + dense MUL_MAT (22.0%); ~2,947 barriers/eval",
-        "apparent_bw": "No-spec optimal on pure CPU (DSpark activates ~5.5\u00d7 distinct experts \u2192 7.45 vs 7.87 t/s)",
-        "takeaway": "Level-2 CPU profiler proves why 48T (7.98 t/s) beats 96T (7.87 t/s) and why pure-CPU speculation fails: ~2,947 thread barriers tax 96T, and verifying k draft tokens multiplies active MXFP4 expert bytes ~5.5\u00d7."
+        "apparent_bw": "No-spec optimal on pure CPU (DSpark activates ~5.5× distinct experts → 7.45 vs 7.87 t/s)",
+        "takeaway": "Level-2 CPU profiler proves why 48T (7.98 t/s) beats 96T (7.87 t/s) and why pure-CPU speculation fails: ~2,947 thread barriers tax 96T, and verifying k draft tokens multiplies active MXFP4 expert bytes ~5.5×."
       }
     },
     {
@@ -1728,26 +1995,26 @@
       "category": "multimodal",
       "status": "verified",
       "model": "Qwen3-VL-30B-A3B",
-      "family": "VISION-LANGUAGE \u00b7 EPYC 9655",
+      "family": "VISION-LANGUAGE · EPYC 9655",
       "quant": "Q4_K_M",
-      "spec": "1\u00d748T half socket",
-      "workload": "1\u00d748T decode & prefill",
+      "spec": "1×48T half socket",
+      "workload": "1×48T decode & prefill",
       "v10_display": "63.3 t/s",
       "v10_numeric": 63.3,
       "candidate_display": "64.1 t/s (C23)",
       "candidate_peak": "64.1 t/s",
       "candidate_numeric": 64.1,
       "single_stream": {
-        "v10": "63.3 t/s \u00b7 pp 709.5",
-        "candidate": "64.1 t/s \u00b7 pp 884.2 (+24.6%)"
+        "v10": "63.3 t/s · pp 709.5",
+        "candidate": "64.1 t/s · pp 884.2 (+24.6%)"
       },
       "concurrent": {
         "label": "Socket packing",
         "v10": "load 7.5 s",
-        "candidate": "Uses 1\u00d748T half; load cut 3\u00d7 to 2.5 s"
+        "candidate": "Uses 1×48T half; load cut 3× to 2.5 s"
       },
       "unit": "tok/s",
-      "gain_display": "+24.6% prefill \u00b7 3\u00d7 faster load",
+      "gain_display": "+24.6% prefill · 3× faster load",
       "prefill_display": "884 t/s",
       "memory_display": "Half-socket CPU (48T)",
       "public_summary": "30B vision-language MoE running at 64.1 tok/s decode and 884 tok/s prefill (+24.6%) on half an EPYC 9655 socket, cutting model load time from 7.5 s to 2.5 s.",
@@ -1755,9 +2022,9 @@
       "ctx_np_matrix": {
         "row_axis": "CPU Placement",
         "col_axis": "Context Depth",
-        "metric_note": "Post-E22 verified half-socket CPU baseline (load cut 7.5 s \u2192 2.5 s); d8k\u2013d128k queued",
+        "metric_note": "Post-E22 verified half-socket CPU baseline (load cut 7.5 s → 2.5 s); d8k–d128k queued",
         "columns": [
-          "Short (\u22644k)",
+          "Short (≤4k)",
           "d8k",
           "d32k",
           "d64k",
@@ -1765,13 +2032,13 @@
         ],
         "rows": [
           {
-            "row": "1\u00d748T half (--interleave=0,1)",
+            "row": "1×48T half (--interleave=0,1)",
             "cells": [
               {
-                "v10": "63.3 t/s \u00b7 pp 709.5",
-                "candidate": "64.1 t/s \u00b7 pp 884.2",
+                "v10": "63.3 t/s · pp 709.5",
+                "candidate": "64.1 t/s · pp 884.2",
                 "num": 64.1,
-                "sub": "+24.6% pp \u00b7 load 2.5 s"
+                "sub": "+24.6% pp · load 2.5 s"
               },
               {
                 "v10": "Collect queued",
@@ -1804,7 +2071,7 @@
             ]
           },
           {
-            "row": "2\u00d748T concurrent (2 halves)",
+            "row": "2×48T concurrent (2 halves)",
             "cells": [
               {
                 "v10": "Collect queued",
@@ -1847,21 +2114,21 @@
       },
       "depth_points": [
         {
-          "label": "1\u00d748T decode",
+          "label": "1×48T decode",
           "v10": "63.3 t/s",
           "candidate": "64.1 t/s (C23)"
         },
         {
-          "label": "1\u00d748T prefill / load",
-          "v10": "709.5 t/s pp \u00b7 load 7.5 s",
-          "candidate": "884.2 t/s pp \u00b7 load 2.5 s"
+          "label": "1×48T prefill / load",
+          "v10": "709.5 t/s pp · load 7.5 s",
+          "candidate": "884.2 t/s pp · load 2.5 s"
         }
       ],
       "bandwidth_profile": {
-        "active_bytes": "~1.8\u20132.0 GB / tok active Q4_K_M",
-        "realized_bw": "~115\u2013128 GB/s e2e @ 64.1 t/s on 1\u00d748T half (248.8 GB/s STREAM)",
-        "roofline_pct": "~46\u201351% end-to-end of 48T half-socket ceiling (no spec)",
-        "apparent_bw": "~115\u2013128 GB/s (plain decode, speculation off)",
+        "active_bytes": "~1.8–2.0 GB / tok active Q4_K_M",
+        "realized_bw": "~115–128 GB/s e2e @ 64.1 t/s on 1×48T half (248.8 GB/s STREAM)",
+        "roofline_pct": "~46–51% end-to-end of 48T half-socket ceiling (no spec)",
+        "apparent_bw": "~115–128 GB/s (plain decode, speculation off)",
         "takeaway": "Plain no-spec Q4_K_M MoE extracts ~120 GB/s end-to-end from a single 48T half-socket while leaving the second 48T half (~249 GB/s) untouched."
       }
     },
@@ -1871,14 +2138,14 @@
       "category": "multimodal",
       "status": "verified",
       "model": "LightOnOCR-2-1B",
-      "family": "DOCUMENT OCR \u00b7 EPYC 9655",
+      "family": "DOCUMENT OCR · EPYC 9655",
       "quant": "F16",
       "spec": "24T (-np 4, frozen v10)",
       "workload": "4-slot parallel PDF OCR",
-      "v10_display": "4 pages parallel (1.24\u00d7)",
+      "v10_display": "4 pages parallel (1.24×)",
       "v10_numeric": 4.0,
       "candidate_display": "Frozen v10 CPU store",
-      "candidate_peak": "1.24\u00d7 w/ cache_prompt=off",
+      "candidate_peak": "1.24× w/ cache_prompt=off",
       "candidate_numeric": 4.0,
       "single_stream": {
         "v10": "1-page F16 OCR",
@@ -1886,15 +2153,15 @@
       },
       "concurrent": {
         "label": "np=4 parallel pages (24T)",
-        "v10": "4 pages parallel (1.24\u00d7 cache_prompt=off)",
+        "v10": "4 pages parallel (1.24× cache_prompt=off)",
         "candidate": "Pinned to 1 NUMA quarter"
       },
       "unit": "pages parallel",
-      "gain_display": "1.24\u00d7 w/ cache_prompt=off",
-      "prefill_display": "\u2014",
+      "gain_display": "1.24× w/ cache_prompt=off",
+      "prefill_display": "—",
       "memory_display": "1 NUMA quarter (24T)",
       "public_summary": "Dedicated 1-quarter (24T) CPU PDF OCR lane running 4 pages concurrently (`-np 4`) at F16 precision.",
-      "notes": "needs_ocr PDF lane; disabling prompt caching (`cache_prompt=off`) yields 1.24\u00d7 multi-page throughput.",
+      "notes": "needs_ocr PDF lane; disabling prompt caching (`cache_prompt=off`) yields 1.24× multi-page throughput.",
       "ctx_np_matrix": {
         "row_axis": "Concurrency (np)",
         "col_axis": "Prompt Cache Policy",
@@ -1908,13 +2175,13 @@
             "row": "np=4 (24T quarter)",
             "cells": [
               {
-                "v10": "1.00\u00d7 baseline",
+                "v10": "1.00× baseline",
                 "candidate": "Frozen v10",
                 "num": 60.0,
                 "sub": "unnecessary prefix lookup"
               },
               {
-                "v10": "1.24\u00d7 throughput",
+                "v10": "1.24× throughput",
                 "candidate": "Production recipe",
                 "num": 100.0,
                 "sub": "4 pages parallel"
@@ -1926,15 +2193,15 @@
       "depth_points": [
         {
           "label": "24T quarter (-np 4)",
-          "v10": "4 pages parallel (1.24\u00d7 w/ cache_prompt=off)",
+          "v10": "4 pages parallel (1.24× w/ cache_prompt=off)",
           "candidate": "Frozen v10 CPU store"
         }
       ],
       "bandwidth_profile": {
-        "active_bytes": "~2.0 GB F16 weights (pinned to 1\u00d724T quarter)",
+        "active_bytes": "~2.0 GB F16 weights (pinned to 1×24T quarter)",
         "realized_bw": "4-slot batched vision/text GEMMs inside 124 GB/s local quarter",
         "roofline_pct": "Compute + local-quarter memory balanced",
-        "apparent_bw": "1.24\u00d7 page throughput w/ cache_prompt=off",
+        "apparent_bw": "1.24× page throughput w/ cache_prompt=off",
         "takeaway": "At -np 4 inside one 24T NPS4 quarter, 4 concurrent pages share F16 weight reads in L3/local DDR5 without touching the other 3 NUMA quarters."
       }
     },
@@ -1944,9 +2211,9 @@
       "category": "multimodal",
       "status": "pre_e22",
       "model": "ERNIE-Image-Turbo",
-      "family": "IMAGE GENERATION \u00b7 EPYC 9655",
+      "family": "IMAGE GENERATION · EPYC 9655",
       "quant": "Q8_0",
-      "spec": "sd-server \u00b7 1024\u00b2 / 8 steps",
+      "spec": "sd-server · 1024² / 8 steps",
       "workload": "96T CPU diffusion",
       "v10_display": "~40.5 s/img (pre-E22)",
       "v10_numeric": 40.5,
@@ -1954,7 +2221,7 @@
       "candidate_peak": "0.0247 img/s (pre-E22)",
       "candidate_numeric": 40.5,
       "single_stream": {
-        "v10": "~40.5 s/img (1024\u00b2 / 8 steps)",
+        "v10": "~40.5 s/img (1024² / 8 steps)",
         "candidate": "Pending post-E22 re-bench"
       },
       "concurrent": {
@@ -1964,16 +2231,16 @@
       },
       "unit": "s/image",
       "gain_display": "Pre-E22 baseline",
-      "prefill_display": "\u2014",
+      "prefill_display": "—",
       "memory_display": "96T CPU",
-      "public_summary": "1024\u00d71024 8-step local image generation on EPYC CPU (~40.5 s/image measured pre-E22; expected faster under DDR5-5600).",
+      "public_summary": "1024×1024 8-step local image generation on EPYC CPU (~40.5 s/image measured pre-E22; expected faster under DDR5-5600).",
       "notes": "Explicitly labeled pre-E22 baseline; not yet re-benched after the 2026-11-29 DDR5-5600 bandwidth upgrade.",
       "ctx_np_matrix": {
         "row_axis": "Placement",
         "col_axis": "Resolution / Steps",
-        "metric_note": "Pre-2026-11-29 baseline \u2014 not yet re-measured under E22 DDR5-5600",
+        "metric_note": "Pre-2026-11-29 baseline — not yet re-measured under E22 DDR5-5600",
         "columns": [
-          "1024\u00d71024 \u00b7 8 steps"
+          "1024×1024 · 8 steps"
         ],
         "rows": [
           {
@@ -1991,17 +2258,17 @@
       },
       "depth_points": [
         {
-          "label": "96T 1024\u00b2 / 8 steps (pre-E22)",
+          "label": "96T 1024² / 8 steps (pre-E22)",
           "v10": "~40.5 s/img (0.0247 img/s)",
           "candidate": "Pending post-E22 re-bench"
         }
       ],
       "bandwidth_profile": {
-        "active_bytes": "Q8_0 DiT diffusion weights (8 denoising steps @ 1024\u00b2)",
+        "active_bytes": "Q8_0 DiT diffusion weights (8 denoising steps @ 1024²)",
         "realized_bw": "Compute-heavy attention/GEMM per step (pre-E22 baseline)",
         "roofline_pct": "Pending post-E22 DDR5-5600 re-bench",
         "apparent_bw": "0.0247 img/s pre-E22",
-        "takeaway": "Diffusion steps @ 1024\u00d71024 are primarily AVX-512 GEMM compute-bound, with weight-streaming phases expected to benefit modestly from E22 DDR5-5600."
+        "takeaway": "Diffusion steps @ 1024×1024 are primarily AVX-512 GEMM compute-bound, with weight-streaming phases expected to benefit modestly from E22 DDR5-5600."
       }
     },
     {
@@ -2026,20 +2293,20 @@
       "concurrent": {
         "label": "Compute split",
         "v10": "100% CPU",
-        "candidate": "55.7% decode on MI210 + ~35\u201345 GiB hot expert cache"
+        "candidate": "55.7% decode on MI210 + ~35–45 GiB hot expert cache"
       },
       "unit": "in-flight",
       "gain_display": "Next major jump",
       "prefill_display": "MI210 HBM2e offloaded",
-      "memory_display": "~35\u201345 GiB hot experts on MI210 + DDR5",
-      "public_summary": "Shifts 55.7% of 460B decode time (FLASH_ATTN_EXT 33.8% + dense MUL_MAT 22.0%) onto MI210's 1,600 GB/s HBM2e, followed by #36 llama-moe-cache caching ~35\u201345 GiB of hot MXFP4 experts on GPU.",
-      "notes": "Not yet finalized \u2014 displayed as in-flight engineering milestone, not a verified throughput measurement.",
+      "memory_display": "~35–45 GiB hot experts on MI210 + DDR5",
+      "public_summary": "Shifts 55.7% of 460B decode time (FLASH_ATTN_EXT 33.8% + dense MUL_MAT 22.0%) onto MI210's 1,600 GB/s HBM2e, followed by #36 llama-moe-cache caching ~35–45 GiB of hot MXFP4 experts on GPU.",
+      "notes": "Not yet finalized — displayed as in-flight engineering milestone, not a verified throughput measurement.",
       "ctx_np_matrix": {
         "row_axis": "Hybrid Architecture Stage",
         "col_axis": "Context Depth",
         "metric_note": "Roadmap comparison against verified C26 pure-CPU baseline; d64k & d128k included in hybrid sweep",
         "columns": [
-          "d1k\u2013d8k",
+          "d1k–d8k",
           "d24k",
           "d64k",
           "d128k"
@@ -2055,7 +2322,7 @@
                 "sub": "verified E22"
               },
               {
-                "v10": "\u2014",
+                "v10": "—",
                 "candidate": "7.53 t/s",
                 "num": 7.53,
                 "sub": "verified E22"
@@ -2080,28 +2347,28 @@
             "row": "Stage 1: MI210 FA/Dense + DSpark",
             "cells": [
               {
-                "v10": "\u2014",
+                "v10": "—",
                 "candidate": "Running live (-ngl 99 -ncmoe 40)",
                 "num": null,
                 "queued": true,
                 "sub": "55.7% decode on HBM2e"
               },
               {
-                "v10": "\u2014",
+                "v10": "—",
                 "candidate": "Running live",
                 "num": null,
                 "queued": true,
                 "sub": "#35d gfx90a MFMA FA DKQ=512"
               },
               {
-                "v10": "\u2014",
+                "v10": "—",
                 "candidate": "Collect queued",
                 "num": null,
                 "queued": true,
                 "sub": "MI210 FA shines at 64k+"
               },
               {
-                "v10": "\u2014",
+                "v10": "—",
                 "candidate": "Collect queued",
                 "num": null,
                 "queued": true,
@@ -2113,28 +2380,28 @@
             "row": "Stage 2: #36 llama-moe-cache",
             "cells": [
               {
-                "v10": "\u2014",
+                "v10": "—",
                 "candidate": "Ported (b04c41f30), building",
                 "num": null,
                 "queued": true,
-                "sub": "~35\u201345 GiB hot experts"
+                "sub": "~35–45 GiB hot experts"
               },
               {
-                "v10": "\u2014",
+                "v10": "—",
                 "candidate": "Target: 20+ t/s",
                 "num": null,
                 "queued": true,
                 "sub": "--moe-cache-cpu-share"
               },
               {
-                "v10": "\u2014",
+                "v10": "—",
                 "candidate": "Collect queued",
                 "num": null,
                 "queued": true,
                 "sub": "hot-expert residency @ 64k"
               },
               {
-                "v10": "\u2014",
+                "v10": "—",
                 "candidate": "Collect queued",
                 "num": null,
                 "queued": true,
@@ -2152,16 +2419,16 @@
         },
         {
           "label": "Phase 2 (#36 ported, awaiting build)",
-          "v10": "\u2014",
-          "candidate": "llama-moe-cache + --moe-cache-cpu-share (~35\u201345 GiB hot experts \u2192 20+ t/s target)"
+          "v10": "—",
+          "candidate": "llama-moe-cache + --moe-cache-cpu-share (~35–45 GiB hot experts → 20+ t/s target)"
         }
       ],
       "bandwidth_profile": {
-        "active_bytes": "FA + 8.6 GB dense on MI210 HBM2e \u00b7 cold MXFP4 experts on DDR5",
+        "active_bytes": "FA + 8.6 GB dense on MI210 HBM2e · cold MXFP4 experts on DDR5",
         "realized_bw": "Shifts 55.7% of CPU wall time onto 1,600 GB/s HBM2e (In-Flight)",
-        "roofline_pct": "Dual-bus: 1,600 GB/s HBM2e + 249\u2013539 GB/s DDR5-5600",
-        "apparent_bw": "Target: MI210 DSpark + ~35\u201345 GiB hot-expert cache \u2192 20+ t/s",
-        "takeaway": "Moving FA (33.8%) + dense projections (22.0%) + ~35\u201345 GiB of hot experts onto MI210 attacks both pure-CPU bottlenecks: slow small-shape CPU dense ops (50.8 GB/s) and 5.5\u00d7 expert fan-out under DSpark."
+        "roofline_pct": "Dual-bus: 1,600 GB/s HBM2e + 249–539 GB/s DDR5-5600",
+        "apparent_bw": "Target: MI210 DSpark + ~35–45 GiB hot-expert cache → 20+ t/s",
+        "takeaway": "Moving FA (33.8%) + dense projections (22.0%) + ~35–45 GiB of hot experts onto MI210 attacks both pure-CPU bottlenecks: slow small-shape CPU dense ops (50.8 GB/s) and 5.5× expert fan-out under DSpark."
       }
     },
     {
@@ -2176,12 +2443,12 @@
       "workload": "Hybrid decode (Queued)",
       "v10_display": "33.7 t/s (CPU v10)",
       "v10_numeric": 33.7,
-      "candidate_display": "Queued behind #36 (above 42\u201350 t/s CPU ceiling)",
+      "candidate_display": "Queued behind #36 (above 42–50 t/s CPU ceiling)",
       "candidate_peak": "20 GiB co-resident expert cache",
       "candidate_numeric": null,
       "single_stream": {
         "v10": "33.7 t/s (CPU v10)",
-        "candidate": "Queued (above 42\u201350 t/s C26 CPU ceiling)"
+        "candidate": "Queued (above 42–50 t/s C26 CPU ceiling)"
       },
       "concurrent": {
         "label": "Co-residency mode",
@@ -2192,15 +2459,15 @@
       "gain_display": "Queued next",
       "prefill_display": "MI210 accelerated",
       "memory_display": "20 GiB co-resident VRAM + DDR5",
-      "public_summary": "Queued immediately behind #36: exclusive hybrid (-ncmoe 6) and 20 GiB co-resident llama-moe-cache paired with DFlash2 / AK-DTREE-2 to break past the 42\u201350 tok/s pure-CPU ceiling.",
-      "notes": "Queued milestone \u2014 not yet measured.",
+      "public_summary": "Queued immediately behind #36: exclusive hybrid (-ncmoe 6) and 20 GiB co-resident llama-moe-cache paired with DFlash2 / AK-DTREE-2 to break past the 42–50 tok/s pure-CPU ceiling.",
+      "notes": "Queued milestone — not yet measured.",
       "ctx_np_matrix": {
         "row_axis": "Hybrid Mode",
         "col_axis": "Context Depth",
         "metric_note": "Queued behind #36 llama-moe-cache; includes d64k & d128k long-context targets",
         "columns": [
           "d1k Short",
-          "d26k\u2013d32k",
+          "d26k–d32k",
           "d64k",
           "d128k"
         ],
@@ -2210,13 +2477,13 @@
             "cells": [
               {
                 "v10": "33.7 t/s",
-                "candidate": "50.0 (MTP) \u00b7 42.3 (DFlash2)",
+                "candidate": "50.0 (MTP) · 42.3 (DFlash2)",
                 "num": 50.0,
                 "sub": "verified E22"
               },
               {
-                "v10": "\u2014",
-                "candidate": "41.5\u201342.2 (MTP) \u00b7 23.7 (DFlash2)",
+                "v10": "—",
+                "candidate": "41.5–42.2 (MTP) · 23.7 (DFlash2)",
                 "num": 41.8,
                 "sub": "verified E22"
               },
@@ -2240,28 +2507,28 @@
             "row": "Exclusive Hybrid (-ncmoe 6)",
             "cells": [
               {
-                "v10": "\u2014",
+                "v10": "—",
                 "candidate": "Collect queued",
                 "num": null,
                 "queued": true,
                 "sub": "full MI210 budget"
               },
               {
-                "v10": "\u2014",
+                "v10": "—",
                 "candidate": "Collect queued",
                 "num": null,
                 "queued": true,
                 "sub": "GPU FA + DFlash2/tree"
               },
               {
-                "v10": "\u2014",
+                "v10": "—",
                 "candidate": "Collect queued",
                 "num": null,
                 "queued": true,
                 "sub": "MI210 FA crushes 64k KV cost"
               },
               {
-                "v10": "\u2014",
+                "v10": "—",
                 "candidate": "Collect queued",
                 "num": null,
                 "queued": true,
@@ -2273,28 +2540,28 @@
             "row": "Co-Resident (20 GiB moe-cache)",
             "cells": [
               {
-                "v10": "\u2014",
+                "v10": "—",
                 "candidate": "Collect queued",
                 "num": null,
                 "queued": true,
                 "sub": "co-exists with 27B/35B GPU"
               },
               {
-                "v10": "\u2014",
+                "v10": "—",
                 "candidate": "Collect queued",
                 "num": null,
                 "queued": true,
                 "sub": "--moe-cache-cpu-share"
               },
               {
-                "v10": "\u2014",
+                "v10": "—",
                 "candidate": "Collect queued",
                 "num": null,
                 "queued": true,
                 "sub": "20 GiB ClassLRU @ 64k"
               },
               {
-                "v10": "\u2014",
+                "v10": "—",
                 "candidate": "Collect queued",
                 "num": null,
                 "queued": true,
@@ -2308,24 +2575,60 @@
         {
           "label": "Pure-CPU C26 baseline",
           "v10": "33.7 t/s",
-          "candidate": "42\u201350 t/s (MTP) / 40.4\u201342.3 t/s (DFlash2 hard code)"
+          "candidate": "42–50 t/s (MTP) / 40.4–42.3 t/s (DFlash2 hard code)"
         },
         {
           "label": "Hybrid target configs",
-          "v10": "\u2014",
+          "v10": "—",
           "candidate": "-ncmoe 6 exclusive hybrid & 20 GiB co-resident llama-moe-cache + AK-DTREE-2"
         }
       ],
       "bandwidth_profile": {
-        "active_bytes": "Attention/dense + 20 GiB hot experts on MI210 \u00b7 cold experts on DDR5",
+        "active_bytes": "Attention/dense + 20 GiB hot experts on MI210 · cold experts on DDR5",
         "realized_bw": "Queued behind #36 llama-moe-cache",
         "roofline_pct": "Dual-bus HBM2e + DDR5-5600 co-execution",
-        "apparent_bw": "Targeting above 42\u201350 t/s pure-CPU ceiling",
+        "apparent_bw": "Targeting above 42–50 t/s pure-CPU ceiling",
         "takeaway": "Co-resident 20 GiB GPU expert cache + DFlash2 / AK-DTREE-2 aims to serve hot experts at >1 TB/s HBM2e while streaming cold experts from E22 DDR5-5600."
       }
     }
   ],
   "levers": [
+    {
+      "step": "C27-r4 (staged)",
+      "commit": "8562925c4",
+      "surface": "gpu",
+      "title": "Q8-BW-ROOFLINE: 8-WG/CU M=1 q8m1_gemv + 13KB-LDS M=2..8 MFMA8",
+      "impact": "1,330.2 GB/s SwiGLU (81.2% HBM2e peak) · 1,292.8 GB/s lm_head · +3.4% np=4 DSpark",
+      "gate": "1,699/1,699 ROCm0 MUL_MAT TBO PASS; PPL bit-exact 7.4655",
+      "verdict": "KEEP"
+    },
+    {
+      "step": "C27-r4 (staged)",
+      "commit": "efc36f1b9",
+      "surface": "gpu",
+      "title": "Q8-MULTICOL-GEMV-1: 4-WG/CU Q8_0 MFMA16 + wvsk (M=9..16)",
+      "impact": "+49.4% pp12 (236.2 t/s) · +42.2% pp16 (302.2 t/s · 548.6 GB/s); np=4 71.0→77.8",
+      "gate": "ROCm0 MUL_MAT TBO PASS; PPL bit-exact 6.3766",
+      "verdict": "KEEP"
+    },
+    {
+      "step": "C27-r3 (UB)",
+      "commit": "dc7f6eb49",
+      "surface": "gpu",
+      "title": "27B-Q8 393k np=4 batch/ubatch policy (B2048 & B2048U512)",
+      "impact": "B2048 +13.24% W1S (43.36 vs 38.29 t/s); B2048U512 3.59x tighter W2L ITL p95 (241.9 ms)",
+      "gate": "4/4 launches/arm bit-exact SHA 1e3b925a0809",
+      "verdict": "KEEP"
+    },
+    {
+      "step": "C27-r3 (CPU)",
+      "commit": "dc7f6eb49",
+      "surface": "cpu",
+      "title": "Q38FN FULL_C27 long-context sparse-FA + Inkling-2-Mini port",
+      "impact": "+29.27% d32k (23.41 t/s) · +74.0% d64k (20.08 t/s) · -76.72% 1k→64k latency growth",
+      "gate": "472/472 TOP_K + 5,683/5,683 FA TBO + 17/17 C27-r3 CPU unit tests PASS",
+      "verdict": "KEEP"
+    },
     {
       "step": "C26 #37a",
       "commit": "3e74a8ef1",
@@ -2340,25 +2643,25 @@
       "commit": "803e00b9b",
       "surface": "gpu",
       "title": "RF7 multi-sequence FlashAttention (lift n_vseq == 1)",
-      "impact": "+8.30% 27B np=4 @ d8k (77.35 \u2192 83.77 t/s at 32.2k active KV)",
+      "impact": "+8.30% 27B np=4 @ d8k (77.35 → 83.77 t/s at 32.2k active KV)",
       "gate": "3,446/3,446 ROCm0 FLASH_ATTN_EXT TBO PASS; 0 resource violations",
       "verdict": "KEEP"
     },
     {
-      "step": "C26 #35a\u2013c",
+      "step": "C26 #35a–c",
       "commit": "e7d6f8f9c",
       "surface": "cpu",
       "title": "DeepSeek-V4.1-Flash 3-lever CPU (IQK_MXFP4 + AVX-512 HC + sparse rows)",
-      "impact": "14\u00d7 load (160.6\u219211.4 s) \u00b7 -244 GiB RAM \u00b7 +36.5% d8k decode \u00b7 +119% d1k pp",
+      "impact": "14× load (160.6→11.4 s) · -244 GiB RAM · +36.5% d8k decode · +119% d1k pp",
       "gate": "118/118 mxfp4 TBO + 7/7 HC TBO PASS; Engram 0.009% decode exonerated",
       "verdict": "KEEP"
     },
     {
-      "step": "C26 #33\u2013#33b",
+      "step": "C26 #33–#33b",
       "commit": "1274cf9f3",
       "surface": "cpu",
       "title": "Q38FN DFlash2 port + native AK-DTREE-2 (--draft-tree-mode batch)",
-      "impact": "+12.5\u201353.1% vs MTP on harder code prompts (40.4\u201342.3 d1k / 21.7\u201323.7 d26k)",
+      "impact": "+12.5–53.1% vs MTP on harder code prompts (40.4–42.3 d1k / 21.7–23.7 d26k)",
       "gate": "930/930 test-dtree-device-accept PASS; 100% bit-exact greedy SHAs",
       "verdict": "KEEP"
     },
@@ -2367,8 +2670,8 @@
       "commit": "65d328e83",
       "surface": "cpu",
       "title": "GGML_IQK_Q8_0_ZMM=1 AVX-512 SIMD Q8_0 prefill & decode",
-      "impact": "+24.0% A3B 96T pp (828 t/s) \u00b7 +5.6% decode (76.8 t/s) \u00b7 +18.9% Q38FN pp",
-      "gate": "532/532 MUL_MAT + 80/80 MUL_MAT_ID; 4,000\u00d7 lower NMSE; KLD 0.13 sigma null",
+      "impact": "+24.0% A3B 96T pp (828 t/s) · +5.6% decode (76.8 t/s) · +18.9% Q38FN pp",
+      "gate": "532/532 MUL_MAT + 80/80 MUL_MAT_ID; 4,000× lower NMSE; KLD 0.13 sigma null",
       "verdict": "KEEP"
     },
     {
@@ -2376,7 +2679,7 @@
       "commit": "2d3e7210b",
       "surface": "gpu",
       "title": "MMQ scratch reuse + moe-weighted-reduction + quantize_q8_1_vec4 pure-DPP",
-      "impact": "+3.02% A3B pp2048 (2,570 t/s) \u00b7 +1.14% A3B tg64 (99.8 t/s)",
+      "impact": "+3.02% A3B pp2048 (2,570 t/s) · +1.14% A3B tg64 (99.8 t/s)",
       "gate": "846/846 MUL_MAT_ID + 6/6 MOE_WEIGHTED_REDUCTION PASS; 0 spills",
       "verdict": "KEEP"
     },
@@ -2385,16 +2688,16 @@
       "commit": "6ecaf369f",
       "surface": "gpu",
       "title": "q8pc_mul_mat_m32 (M=17..32) + gallocr add_alloc_dep aliasing fix",
-      "impact": "+155\u2013183% op pp17\u201332 (2.83\u00d7) \u00b7 +58.3% 27B np=4 served agg (VRAM 58\u219255%)",
+      "impact": "+155–183% op pp17–32 (2.83×) · +58.3% 27B np=4 served agg (VRAM 58→55%)",
       "gate": "152 VGPR / 0 spills / 3 WG/CU; G2 SwiGLU nmse 1.44e-5",
       "verdict": "KEEP"
     },
     {
-      "step": "C25 #12\u2013#25",
+      "step": "C25 #12–#25",
       "commit": "e2248eb21",
       "surface": "cpu",
-      "title": "Unified C25 CPU WIN_10 (FA_SPARSE_TOPK + HC_FUSE + BPE 1.71\u00d7 + NOHUGEPAGE)",
-      "impact": "+29.4% Q38FN 48T d26k \u00b7 50.13 t/s 96T peak \u00b7 928 ops/step elided",
+      "title": "Unified C25 CPU WIN_10 (FA_SPARSE_TOPK + HC_FUSE + BPE 1.71× + NOHUGEPAGE)",
+      "impact": "+29.4% Q38FN 48T d26k · 50.13 t/s 96T peak · 928 ops/step elided",
       "gate": "KLD 0.52 sigma null; bitdiff=0 HC fuse; permanent store persisted",
       "verdict": "KEEP"
     },
@@ -2403,7 +2706,7 @@
       "commit": "8e9963404",
       "surface": "gpu",
       "title": "AK-RF-27B-TAIL-FUSE-2 (G2/G3/G5/G6) + LLAMA_QKV_CONCAT I8PC coalescing",
-      "impact": "+3.55% 27B d4k \u00b7 +10.81% 27B d16k (stacked +16.16% vs C24)",
+      "impact": "+3.55% 27B d4k · +10.81% 27B d16k (stacked +16.16% vs C24)",
       "gate": "103/103 TF2 + 14/14 QKV TBO PASS; 16-chunk KLD EAR 99.6%",
       "verdict": "KEEP"
     },
@@ -2412,7 +2715,7 @@
       "commit": "4704bdeac",
       "surface": "gpu",
       "title": "RF7 + RF7-v2 shared-KV wave-independent verify FlashAttention",
-      "impact": "915 GB/s @131k nb=1 \u00b7 50.3 TFLOPS (1.41\u00d7) @131k nb=8 \u00b7 +4.15% 27B d32k",
+      "impact": "915 GB/s @131k nb=1 · 50.3 TFLOPS (1.41×) @131k nb=8 · +4.15% 27B d32k",
       "gate": "110/110 + 69/69 TBO PASS; 0 B scratch; bit-exact SHA",
       "verdict": "KEEP"
     },
@@ -2421,23 +2724,94 @@
       "commit": "473d55fa7",
       "surface": "gpu",
       "title": "PR #32215 HIP DPP warp_reduce_sum + gfx90a s_nop 2 hazard fix",
-      "impact": "+2.11% A3B MTP \u00b7 +2.23% 27B d16k \u00b7 +1.80% 27B tg64@d32k",
+      "impact": "+2.11% A3B MTP · +2.23% 27B d16k · +1.80% 27B tg64@d32k",
       "gate": "2,977/2,977 ROCm0 TBO PASS; bit-exact greedy SHA",
       "verdict": "KEEP"
     }
   ],
   "lever_history_eras": [
     {
+      "id": "era-c27",
+      "title": "Wave C27-r3 & Staged C27-r4 · 81.2% HBM2e Roofline, 64k Sparse-FA & Inkling-2-Mini (2026-12-01)",
+      "subtitle": "C27-r3 (dc7f6eb49) atop C27/C27-r2 plus verified staged MI210 roofline & Inkling-2 commits",
+      "items": [
+        {
+          "step": "C27-r4 (staged)",
+          "commit": "8562925c4",
+          "surface": "gpu",
+          "title": "Q8-BW-ROOFLINE: 8-WG/CU fused-quant M=1 q8m1_gemv + 13KB-LDS M=2..8 MFMA8",
+          "impact": "1,330.2 GB/s SwiGLU (81.2% HBM2e peak) · 1,292.8 GB/s lm_head · +3.4% np=4 DSpark",
+          "gate": "1,699/1,699 ROCm0 MUL_MAT TBO PASS; PPL bit-exact 7.4655"
+        },
+        {
+          "step": "C27-r4 (staged)",
+          "commit": "efc36f1b9",
+          "surface": "gpu",
+          "title": "Q8-MULTICOL-GEMV-1: 4-WG/CU natural-Q8_0 MFMA16 + wvsk ncols=9..16",
+          "impact": "+49.4% pp12 (236.2 t/s) · +42.2% pp16 (302.2 t/s · 548.6 GB/s); np=4 71.0→77.8",
+          "gate": "ROCm0 MUL_MAT TBO PASS; PPL bit-exact 6.3766"
+        },
+        {
+          "step": "C27-r4 (staged)",
+          "commit": "7615e2f7a",
+          "surface": "gpu",
+          "title": "INK2-MI210-300TPS-V2: CDNA2 low-quant WPR+LDS + mix-v2-vec4 + ctrl-tbatch",
+          "impact": "tg128 +25.43% (58.99→73.99 t/s) · served 76.53 plain / 76.86 DSpark · 181.66 np=8 agg",
+          "gate": "ROCm0 MMID+MM TBO PASS; 16-chunk PPL 5.9798; 100% KFD/VRAM live"
+        },
+        {
+          "step": "C27-r3 (UB)",
+          "commit": "dc7f6eb49",
+          "surface": "gpu",
+          "title": "SERVED-27B-UB-SWEEP: 393k np=4 batch/ubatch tuning (B2048 & B2048U512)",
+          "impact": "B2048 +13.24% W1S (43.36 t/s); B2048U512 3.59x tighter W2L ITL p95 (241.9 ms)",
+          "gate": "4/4 launches/arm bit-exact SHA 1e3b925a0809"
+        },
+        {
+          "step": "C27-r3 (CPU)",
+          "commit": "dc7f6eb49",
+          "surface": "cpu",
+          "title": "Q38FN FULL_C27 long-context sparse-FA + GGML_IQK_FA=0 default",
+          "impact": "+29.27% d32k (23.41 t/s) · +74.0% d64k (20.08 t/s) · -76.72% 1k→64k latency growth",
+          "gate": "472/472 TOP_K + 5,683/5,683 FA TBO PASS; fa_split_kv beats iqk_fa=1 +14.7..32.0%"
+        },
+        {
+          "step": "C27-r3 (CPU)",
+          "commit": "dc7f6eb49",
+          "surface": "cpu",
+          "title": "B5-SPECDEC-QUANTKV 24T A3B Q8_0 KV + Inkling-2-Mini CPU/MI210 bring-up",
+          "impact": "A3B 24T q8_0 KV 26.17 d8k (+6.84%); Ink2 MI210 fuse=1 +59.8% (58.5 tg128) & CPU 18.1",
+          "gate": "EAR Pinsker PASS (KLD 0.0043); 17/17 C27-r3 CPU tests + 6,659 HIP kernels 0 violations"
+        },
+        {
+          "step": "C27-r2",
+          "commit": "16ba80e29",
+          "surface": "cpu",
+          "title": "KPF-RESTORE-RECOVERY + inkling2_loop + exact Q2_0→Q4_0 hip100 converter",
+          "impact": "Looped 48-visit Inkling-2-Mini runnable 100% on MI210 (0.0 RMSE, 10.91 GiB)",
+          "gate": "78/78 KPF recovery + 14/14 CPU tests + 5/5 surgical GGUF converter PASS"
+        },
+        {
+          "step": "C27",
+          "commit": "a57f61826",
+          "surface": "gpu",
+          "title": "C26-GDN-SUBLAYER (435c582ac) + NARIQ-KLD-MASK-1 + C26-ABI-BUG-1..3",
+          "impact": "48T Q38FN vs v10 +1,745% plain tg128 (14.70 vs 0.80 t/s), MTP +4.3% d4k / +6.6% d16k",
+          "gate": "5,683/5,683 FA TBO + 6,489 HIP kernels 0 violations"
+        }
+      ]
+    },
+    {
       "id": "era-c26",
-      "title": "Wave C26 \u00b7 GPU Roofline, Zen 5 Q8_0 ZMM, DFlash2 Tree & 460B MXFP4 (2026-11-30 \u00b7 #37a \u2192 #26)",
-      "subtitle": "13 atomic commits (3e74a8ef1 \u2190 d05486e9f) atop unified C25",
+      "title": "Wave C26 · GPU Roofline, Zen 5 Q8_0 ZMM, DFlash2 Tree & 460B MXFP4 (2026-11-30 · #37a → #26)",
+      "subtitle": "13 atomic commits (3e74a8ef1 ← d05486e9f) atop unified C25",
       "items": [
         {
           "step": "C26 #37a",
           "commit": "3e74a8ef1",
           "surface": "gpu",
           "title": "Default-ON GGML_HIP_Q8_SKINNY_DET=1 last-CTA ticket barrier + subnormal guard",
-          "impact": "10/10 bit-exact (0 SHA drift) \u00b7 d4k -0.40% \u00b7 d16k +0.54% faster",
+          "impact": "10/10 bit-exact (0 SHA drift) · d4k -0.40% · d16k +0.54% faster",
           "gate": "513/513 ROCm0 q8_0 MUL_MAT PASS; scoped -ffp-contract=on; 0 spills"
         },
         {
@@ -2445,27 +2819,27 @@
           "commit": "803e00b9b",
           "surface": "gpu",
           "title": "Lift n_vseq == 1 in fattn-gqa-verify.cu (RF7 multi-sequence)",
-          "impact": "27B np=4 @ d8k (32.2k KV) 77.35 \u2192 83.77 t/s (+8.30%); d4k 118.41 t/s",
+          "impact": "27B np=4 @ d8k (32.2k KV) 77.35 → 83.77 t/s (+8.30%); d4k 118.41 t/s",
           "gate": "3,446/3,446 ROCm0 FA TBO PASS; 0 resource violations"
         },
         {
-          "step": "C26 #35a\u2013c",
+          "step": "C26 #35a–c",
           "commit": "e7d6f8f9c",
           "surface": "cpu",
           "title": "DeepSeek-V4.1-Flash 3-lever CPU (GGML_IQK_MXFP4 + AVX-512 dsv4_hc + sparse rows)",
-          "impact": "Load 160.6\u219211.4 s (14\u00d7) \u00b7 RSS -244.1 GiB \u00b7 d8k tg +36.5% \u00b7 d1k pp +119%",
+          "impact": "Load 160.6→11.4 s (14×) · RSS -244.1 GiB · d8k tg +36.5% · d1k pp +119%",
           "gate": "118/118 mxfp4 + 7/7 HC TBO PASS; Engram 0.009% decode exonerated"
         },
         {
           "step": "C26 #34",
           "commit": "17ddd0d54",
           "surface": "cpu",
-          "title": "GGML_CPU_FA_SPLIT_KV_MAX_N 8\u219232 + active non-inf window balance + zero-alloc ssm_conv_tree",
+          "title": "GGML_CPU_FA_SPLIT_KV_MAX_N 8→32 + active non-inf window balance + zero-alloc ssm_conv_tree",
           "impact": "A3B np=4 +3.6% slot_tg (iqk_fa=on); Q38FN d28.8k +3.96% pp",
           "gate": "5,683/5,683 CPU FA TBO + 66/66 SSM_CONV + test-fa-rowexact PASS"
         },
         {
-          "step": "C26 #33\u2013#33b",
+          "step": "C26 #33–#33b",
           "commit": "1274cf9f3",
           "surface": "cpu",
           "title": "Q38FN 4-stream HC mean tap + DFlash2 + native AK-DTREE-2 batch tree",
@@ -2486,22 +2860,22 @@
           "surface": "cpu",
           "title": "Default-ON GGML_IQK_Q8_0_ZMM=1 AVX-512 Q8_0 scales",
           "impact": "A3B 96T pp +24.03% (828 t/s), tg +5.60% (76.8 t/s); 48T pp +11.61%; Q38FN pp +18.93%",
-          "gate": "532/532 MUL_MAT + 80/80 MMID PASS; 4,000\u00d7 lower NMSE; KLD 0.13\u03c3 null"
+          "gate": "532/532 MUL_MAT + 80/80 MMID PASS; 4,000× lower NMSE; KLD 0.13σ null"
         },
         {
           "step": "C26 #30",
           "commit": "2d3e7210b",
           "surface": "gpu",
           "title": "#25952 moe-weighted-reduction (min_tokens=16) + pure-DPP quantize_q8_1_vec4",
-          "impact": "Cumulative C26 A3B pp2048 +3.02% (2,570 t/s) \u00b7 tg64 +1.14% (99.8 t/s)",
-          "gate": "6/6 MOE_WEIGHTED_REDUCTION + 846/846 MMID PASS; 13\u201316 VGPR / 0 spills"
+          "impact": "Cumulative C26 A3B pp2048 +3.02% (2,570 t/s) · tg64 +1.14% (99.8 t/s)",
+          "gate": "6/6 MOE_WEIGHTED_REDUCTION + 846/846 MMID PASS; 13–16 VGPR / 0 spills"
         },
         {
           "step": "C26 #27b",
           "commit": "0a3fc22b3",
           "surface": "gpu",
           "title": "GGML_CUDA_MMQ_SCRATCH_REUSE=1 (Q8_1 + ids_dst + expert_bounds)",
-          "impact": "A3B pp512 +1.38% \u00b7 pp2048 +1.47% (-11.78 ms)",
+          "impact": "A3B pp512 +1.38% · pp2048 +1.47% (-11.78 ms)",
           "gate": "846/846 ROCm0 MUL_MAT_ID TBO PASS; bit-exact SHA"
         },
         {
@@ -2509,7 +2883,7 @@
           "commit": "6ecaf369f",
           "surface": "gpu",
           "title": "q8pc_mul_mat_m32 (M=17..32) + gallocr G2 aliasing fix",
-          "impact": "pp17 +183.2% \u00b7 pp24 +164.2% \u00b7 pp32 +155.5% \u00b7 27B np=4 +58.28% agg",
+          "impact": "pp17 +183.2% · pp24 +164.2% · pp32 +155.5% · 27B np=4 +58.28% agg",
           "gate": "152 VGPR / 0 spills / 3 WG/CU; overlap guard verified"
         },
         {
@@ -2517,8 +2891,8 @@
           "commit": "2f894dce8",
           "surface": "gpu",
           "title": "Vectorized q8mf_pre_i8 (float4 z-zero + DPP amax); TF3 gated opt-in OFF",
-          "impact": "27B pp8 +1.53% \u00b7 tg16 +2.29% (stddev 1.22 \u2192 0.11)",
-          "gate": "64/64 test-tf3-norm-q8mf PASS; A3B KLD 0.11\u03c3 null"
+          "impact": "27B pp8 +1.53% · tg16 +2.29% (stddev 1.22 → 0.11)",
+          "gate": "64/64 test-tf3-norm-q8mf PASS; A3B KLD 0.11σ null"
         },
         {
           "step": "C26 #27a",
@@ -2540,16 +2914,16 @@
     },
     {
       "id": "era-c25",
-      "title": "Wave C25 Overnight \u00b7 EPYC WIN_10 CPU Wave + MI210 GPU Wave (2026-11-30 \u00b7 #25 \u2192 #1)",
-      "subtitle": "25 atomic commits (e2248eb21 \u2190 473d55fa7) persisted to permanent C25 stores",
+      "title": "Wave C25 Overnight · EPYC WIN_10 CPU Wave + MI210 GPU Wave (2026-11-30 · #25 → #1)",
+      "subtitle": "25 atomic commits (e2248eb21 ← 473d55fa7) persisted to permanent C25 stores",
       "items": [
         {
           "step": "C25 #21,#22,#24,#25",
           "commit": "e2248eb21",
           "surface": "cpu",
-          "title": "Zen 5 IQK store-forwarding + 1.71\u00d7 BPE tokenize + ZMM spill fix + unified CPU/GPU HEAD",
+          "title": "Zen 5 IQK store-forwarding + 1.71× BPE tokenize + ZMM spill fix + unified CPU/GPU HEAD",
           "impact": "WIN_10 Finale: 96T 50.0 t/s (peak 50.13), 48T 47.2 d1k / 41.5 d26k (+29.4%)",
-          "gate": "1,462/1,462 CPU MM/MMID + 4/4 tokenizer PASS; 2-chunk KLD 0.52\u03c3 null"
+          "gate": "1,462/1,462 CPU MM/MMID + 4/4 tokenizer PASS; 2-chunk KLD 0.52σ null"
         },
         {
           "step": "C25 #17,#19,#20,#23",
@@ -2557,18 +2931,18 @@
           "surface": "cpu",
           "title": "MOE_WSUM_FOLD (with gallocr overlap race fix) + GDNPROJ_FUSE + CPU_HC_FUSE",
           "impact": "Elides 284 HC anchors / 928 ops & -108 GDN barriers per step",
-          "gate": "30/30 wsum + 60/60 sibling-fuse + bitdiff=0 HC fuse; KLD 0.618\u21920.040 fixed"
+          "gate": "30/30 wsum + 60/60 sibling-fuse + bitdiff=0 HC fuse; KLD 0.618→0.040 fixed"
         },
         {
           "step": "C25 #16/#16b",
           "commit": "fccdd1f10",
           "surface": "cpu",
           "title": "GGML_CPU_FA_SPARSE_TOPK=1 v2 constant O(n_top_k) AVX-512 FlashAttention",
-          "impact": "Q38FN 48T d26k +28.79% decode (32.8\u219242.2 t/s) \u00b7 +27.72% prefill",
+          "impact": "Q38FN 48T d26k +28.79% decode (32.8→42.2 t/s) · +27.72% prefill",
           "gate": "12/12 test-fa-sparse-topk PASS; KLD improved (-0.0042 vs ALL_OFF)"
         },
         {
-          "step": "C25 #12\u2013#15",
+          "step": "C25 #12–#15",
           "commit": "2ea626335",
           "surface": "cpu",
           "title": "STATIC_CHUNKS + MTP_DRAFT_FA_SPLIT_KV + QSA_IDXK_CACHE + RMS_NORM flatten + TOPK_EXACT",
@@ -2576,7 +2950,7 @@
           "gate": "329/329 GDN + 21/21 RMS_NORM + 360/360 TOPK_EXACT PASS; 100% KLD match"
         },
         {
-          "step": "C25 #10\u2013#11",
+          "step": "C25 #10–#11",
           "commit": "2de5c9764",
           "surface": "gpu",
           "title": "AK_CONCAT_FLAT + AK_DF2_CONV + PR #30489 GLU-into-quantize_mmq_q8_1",
@@ -2588,7 +2962,7 @@
           "commit": "8e9963404",
           "surface": "gpu",
           "title": "AK-BW-27B-ATTN-KV-CONCAT + ggml_cuda_q8ip I8PC/V5I coalescing",
-          "impact": "27B DFlash2 d16k +10.81% (113.5 \u2192 125.8 t/s)",
+          "impact": "27B DFlash2 d16k +10.81% (113.5 → 125.8 t/s)",
           "gate": "test-qkv-concat 4/4 + akqkvc 14/14 PASS; 16-chunk KLD EAR 99.6%"
         },
         {
@@ -2596,7 +2970,7 @@
           "commit": "4eb5c6594",
           "surface": "gpu",
           "title": "Multi-row quantize_q8_1 DPP + GGML_HIP_Q8_1_REUSE_MOE",
-          "impact": "A3B-MTP +1.34% decode (peak 188.8 t/s) \u00b7 +0.90% pp",
+          "impact": "A3B-MTP +1.34% decode (peak 188.8 t/s) · +0.90% pp",
           "gate": "403/403 MUL_MAT + 69/69 FA TBO PASS; 0 resource violations"
         },
         {
@@ -2604,8 +2978,8 @@
           "commit": "4704bdeac",
           "surface": "gpu",
           "title": "C25-RF7-V2-SHARED-KV multi-tile verify FA (gv7_mt_kernel<2,3>)",
-          "impact": "915 GB/s @131k nb=1 \u00b7 50.31 TFLOPS (1.41\u00d7 vs C24) @131k nb=8",
-          "gate": "69/69 gqav=1 TBO PASS; gv7<0> VGPRs cut 202\u2192149 (0 scratch)"
+          "impact": "915 GB/s @131k nb=1 · 50.31 TFLOPS (1.41× vs C24) @131k nb=8",
+          "gate": "69/69 gqav=1 TBO PASS; gv7<0> VGPRs cut 202→149 (0 scratch)"
         },
         {
           "step": "C25 #6",
@@ -2616,7 +2990,7 @@
           "gate": "Live il=40 witness; 100% bit-identical greedy SHAs"
         },
         {
-          "step": "C25 #4\u2013#5",
+          "step": "C25 #4–#5",
           "commit": "e42b399a4",
           "surface": "gpu",
           "title": "HIP quantize hygiene (#32566/#33142) + fail-closed --kl-divergence --chunks",
@@ -2628,7 +3002,7 @@
           "commit": "e75eea124",
           "surface": "gpu",
           "title": "AK-RF-27B-TAIL-FUSE-2 (G2 V5I+I8PC, G3, G5 qwen35 expand, G6)",
-          "impact": "+3.55% 27B d4k \u00b7 +3.74% 27B d16k \u00b7 +1.03% A3B pp",
+          "impact": "+3.55% 27B d4k · +3.74% 27B d16k · +1.03% A3B pp",
           "gate": "103/103 TBO PASS; live server stderr witnesses"
         },
         {
@@ -2636,30 +3010,30 @@
           "commit": "742a43516",
           "surface": "gpu",
           "title": "RF7 wave-independent verify FA (PREC=0 default + Clang 18 mraw.y fix)",
-          "impact": "1.45\u20132.37\u00d7 op FA (897 GB/s @128k) \u00b7 +4.15% 27B d32k",
+          "impact": "1.45–2.37× op FA (897 GB/s @128k) · +4.15% 27B d32k",
           "gate": "110/110 TBO PASS; 202 VGPR / 0 spills"
         },
         {
           "step": "C25 #1",
           "commit": "473d55fa7",
           "surface": "gpu",
-          "title": "PR #32215 HIP DPP warp_reduce_sum + gfx90a s_nop 2 VOP3P\u2192DPP hazard fix",
-          "impact": "+2.11% A3B MTP \u00b7 +2.23% 27B d16k \u00b7 +1.80% 27B tg64@d32k",
+          "title": "PR #32215 HIP DPP warp_reduce_sum + gfx90a s_nop 2 VOP3P→DPP hazard fix",
+          "impact": "+2.11% A3B MTP · +2.23% 27B d16k · +1.80% 27B tg64@d32k",
           "gate": "2,977/2,977 TBO PASS across 7 ops; bit-exact SHA"
         }
       ]
     },
     {
       "id": "era-c1-c24",
-      "title": "Post-v10 Champion Lineage \u00b7 C24 \u2190 C1 & E22 DDR5-5600 Reset (2026-11-29 \u2190 2026-10)",
-      "subtitle": "C24 Tier-1 (a9c9562ed) back through C23/C20/C13/C10 to C1\u2013C9",
+      "title": "Post-v10 Champion Lineage · C24 ← C1 & E22 DDR5-5600 Reset (2026-11-29 ← 2026-10)",
+      "subtitle": "C24 Tier-1 (a9c9562ed) back through C23/C20/C13/C10 to C1–C9",
       "items": [
         {
           "step": "C24 Tier-1",
           "commit": "a9c9562ed",
           "surface": "gpu",
           "title": "LLAMA_KV_PREV_FAST + I8PC_F16_DIRECT (+8.0% 27B pp) + TOPK_MOE_STAGE (+2.5% A3B) + GV_LDS_ALIAS (+4.5% d32k)",
-          "impact": "Eliminated I8PC prefill tax & raised A3B MTP to 159.4\u2013175.5 t/s anchor",
+          "impact": "Eliminated I8PC prefill tax & raised A3B MTP to 159.4–175.5 t/s anchor",
           "gate": "5/5 I8PC bit-identical + 320/320 TOPK_MOE + 15/15 FA kv=32k PASS"
         },
         {
@@ -2667,54 +3041,54 @@
           "commit": "2026-11-29",
           "surface": "cpu",
           "title": "DDR5-5600 MT/s + DF channel interleaving ON + fail-closed preflight_membw.sh",
-          "impact": "24T 36.3\u2192124.8 GB/s (3.4\u00d7) \u00b7 96T 155.4\u2192539.3 GB/s (3.47\u00d7)",
+          "impact": "24T 36.3→124.8 GB/s (3.4×) · 96T 155.4→539.3 GB/s (3.47×)",
           "gate": "Fail-closed floors >=105 GB/s (24T) & >=420 GB/s (96T) + pagecache guard"
         },
         {
-          "step": "C21\u2013C23",
+          "step": "C21–C23",
           "commit": "5b1b1b733",
           "surface": "cpu",
           "title": "IQ3_XXS QDEC 0-mismatch fix (eab0af8f3) + C22 consolidation + v11-rc base C23 (incl. V6R-4c)",
-          "impact": "Post-reboot C23 vs v10: 27B GPU +65% np1 / +159% 75k; A3B GPU +50%; A3B CPU 4\u00d724T 151.6 t/s",
+          "impact": "Post-reboot C23 vs v10: 27B GPU +65% np1 / +159% 75k; A3B GPU +50%; A3B CPU 4×24T 151.6 t/s",
           "gate": "QDEC 0 mismatches across 9 quant types; 0/36 27B step-C hard forks"
         },
         {
-          "step": "C18\u2013C20",
+          "step": "C18–C20",
           "commit": "af7ad26dd",
           "surface": "gpu",
           "title": "GGML_HIP_MMVF_CHUNK=8 + GGML_CUDA_AK_H15=1 (A3B) + ASan dtree stress bounds fix",
-          "impact": "Served A3B np=4 MTP +11.4% (1.1137\u00d7 vs C18)",
+          "impact": "Served A3B np=4 MTP +11.4% (1.1137× vs C18)",
           "gate": "12-block paired t-CI95 PASS; ASan 930/930 zero overflow"
         },
         {
-          "step": "C11\u2013C13",
+          "step": "C11–C13",
           "commit": "bda43aa17",
           "surface": "cpu",
-          "title": "GGML_CPY_BALANCE default ON (1.233\u00d7 geomean) + b12421 upstream bundle + LB4.9 attention sinks",
-          "impact": "CPU r2 1.015\u00d7, GPU r5 1.030\u00d7, CPY 1.233\u00d7 geomean",
+          "title": "GGML_CPY_BALANCE default ON (1.233× geomean) + b12421 upstream bundle + LB4.9 attention sinks",
+          "impact": "CPU r2 1.015×, GPU r5 1.030×, CPY 1.233× geomean",
           "gate": "80/80 LB4.9 sinks NMSE <= 1.75e-9; mutant red on all 4 routes"
         },
         {
           "step": "C10",
           "commit": "7f1bd044b",
           "surface": "gpu",
-          "title": "Ratified reference champion: gemmdown MT160\u00d7256\u00d764 + IQ3_S ZMM dot gather + no-logits guard",
+          "title": "Ratified reference champion: gemmdown MT160×256×64 + IQ3_S ZMM dot gather + no-logits guard",
           "impact": "Promoted to reference champion anchor (gpu|cpu-20261109-7f1bd044b-c10fold)",
           "gate": "Operator ratified 2026-11-10; fork ref verified"
         },
         {
-          "step": "C1\u2013C9",
+          "step": "C1–C9",
           "commit": "d210f85c2",
           "surface": "gpu",
           "title": "Fused Gated-Delta-Net (GDN), device tree-accept, and DFlash2 GPU verify foundations",
-          "impact": "Established post-v10 GPU speculative & hybrid MoE baseline (tg128@128k 1.106\u00d7)",
+          "impact": "Established post-v10 GPU speculative & hybrid MoE baseline (tg128@128k 1.106×)",
           "gate": "FOLD_PASS, CPU_PASS, np=4 parity PASS"
         }
       ]
     },
     {
       "id": "era-v10",
-      "title": "Frozen Production v10 & INF-70 Foundation (2026-09 \u00b7 ffc1bac82)",
+      "title": "Frozen Production v10 & INF-70 Foundation (2026-09 · ffc1bac82)",
       "subtitle": "Shipping production kernel (binary 10303) & retained INF-70 CPU/GPU mechanisms",
       "items": [
         {
@@ -2722,11 +3096,11 @@
           "commit": "ffc1bac82",
           "surface": "gpu",
           "title": "production-consolidated-v10 (llama.cpp) + production-speech-v1 (whisper.cpp & qwentts.cpp)",
-          "impact": "Frozen shipping baseline: 27B 80.9\u2013184.5 t/s qual, 35B 104.8\u2013229.6 t/s, STT 124 ms, TTS 5.9\u00d7 RT",
+          "impact": "Frozen shipping baseline: 27B 80.9–184.5 t/s qual, 35B 104.8–229.6 t/s, STT 124 ms, TTS 5.9× RT",
           "gate": "SHA-pinned in production/{cpu,gpu} kernel stores"
         },
         {
-          "step": "INF-70 d6\u2013sync15",
+          "step": "INF-70 d6–sync15",
           "commit": "578cb6cc3",
           "surface": "cpu",
           "title": "Row/col GET_ROWS & elementwise split + GGML_NOHUGEPAGE + process-wide THP=0 shim + SYNC-15 V/Q",
@@ -2761,7 +3135,7 @@
     },
     {
       "id": "era-pre-v10",
-      "title": "Pre-v10 Kernel Generations \u00b7 v9 \u2190 v1 (2026-08 \u2190 2026-02)",
+      "title": "Pre-v10 Kernel Generations · v9 ← v1 (2026-08 ← 2026-02)",
       "subtitle": "Seven earlier production kernel generations from initial EPYC bring-up to MI210 ROCm enablement",
       "items": [
         {
@@ -2785,7 +3159,7 @@
           "commit": "6ad45fa3f",
           "surface": "gpu",
           "title": "production-consolidated-v7 (binary 10098): NEXTN/MTP + GGML_IQK=1 + relocatable $ORIGIN 4-backend kernel store",
-          "impact": "Gemma-4 26B 126.2 t/s CPU \u00b7 35B-A3B 119.7\u2013122.8 t/s MI210 Gate-R bench",
+          "impact": "Gemma-4 26B 126.2 t/s CPU · 35B-A3B 119.7–122.8 t/s MI210 Gate-R bench",
           "gate": "First decoupled {cpu,gpu,stt,tts} production store cutover (2026-07-20)"
         },
         {
@@ -2800,37 +3174,37 @@
           "step": "v5 Freeze",
           "commit": "23bcd6aaf",
           "surface": "cpu",
-          "title": "production-consolidated-v5: 59-commit consolidation (-940 LOC dead code), native MXFP4 8\u00d78 AVX-512 & qwen35moe GDN",
+          "title": "production-consolidated-v5: 59-commit consolidation (-940 LOC dead code), native MXFP4 8×8 AVX-512 & qwen35moe GDN",
           "impact": "Coder-30B 47.5 t/s CPU decode & zero-change MXFP4 / GatedDeltaNet hybrid loading",
-          "gate": "Bit-exact Coder-30B PPL (11.1146 \u00b1 0.624) & 4/4 prod non-regression"
+          "gate": "Bit-exact Coder-30B PPL (11.1146 ± 0.624) & 4/4 prod non-regression"
         },
         {
-          "step": "v3 \u2192 v4",
+          "step": "v3 → v4",
           "commit": "9e048fbc1",
           "surface": "cpu",
-          "title": "Rebased 23\u201333 EPYC patches across 538+ upstream commits + C++ Attention-Matching KV compaction (L1\u2013L4b) + SSM/MoE fix",
+          "title": "Rebased 23–33 EPYC patches across 538+ upstream commits + C++ Attention-Matching KV compaction (L1–L4b) + SSM/MoE fix",
           "impact": "Self-contained C++ KV compaction & restored hybrid SSM+MoE frontdoor/architect",
           "gate": "All production hybrid & dense models verified (2026-04)"
         },
         {
-          "step": "v1 \u2192 v2",
+          "step": "v1 → v2",
           "commit": "b51c905ec",
           "surface": "cpu",
           "title": "Initial EPYC 9655 Turin fork (16 core commits): --lookup n-gram spec, double-buffered SSM checkpoints, tree-spec & --kv-hadamard",
           "impact": "First speculative decoding, SSM state rollback & Hadamard KV smoothing on EPYC",
-          "gate": "Clean build & server speculation suite (2026-02 \u2013 2026-03)"
+          "gate": "Clean build & server speculation suite (2026-02 – 2026-03)"
         }
       ]
     }
   ],
-  "prompt_sensitivity_note": "Speculative decode rates vary with prompt acceptance \u2014 e.g. Qwen3.8-27B + DFlash2 runs 123\u2013144 t/s on standard code/prose prompts vs 67\u201370 t/s on denser summary prompts, and Qwen3.8-Flash-Next runs 41.5\u201350.0 t/s on ~90%-acceptance prompts vs 21.7\u201342.3 t/s on harder coding prompts. All frozen v10 vs C25/C26 comparisons are paired on identical prompts.",
+  "prompt_sensitivity_note": "Speculative decode rates vary with prompt acceptance — e.g. Qwen3.8-27B + DFlash2 runs 123–144 t/s on standard code/prose prompts vs 67–70 t/s on denser summary prompts, and Qwen3.8-Flash-Next runs 41.5–50.0 t/s on ~90%-acceptance prompts vs 21.7–42.3 t/s on harder coding prompts. All frozen v10 vs C25/C26 comparisons are paired on identical prompts.",
   "records": [
     {
       "id": "v10-flash-next-mmlu-pro",
       "status": "measured",
       "title": "Qwen3.8-Flash-Next MMLU-Pro quality",
-      "hardware": "AMD EPYC 9655 \u00b7 production-consolidated-v10 \u00b7 UD-IQ4_XS",
-      "headline": "75.50% accuracy \u00b7 151/200 \u00b7 0 truncated",
+      "hardware": "AMD EPYC 9655 · production-consolidated-v10 · UD-IQ4_XS",
+      "headline": "75.50% accuracy · 151/200 · 0 truncated",
       "detail": "CPU production weight file with shared Q8_0 MTP head; generation cap 8,192. Quality accuracy is not a throughput measurement.",
       "source": "artifacts/architect-bench-cpu-20260923/runs/mmlu_pro/flashnext_ud_iq4xs_mtp_cap8192/result.json"
     },
@@ -2838,8 +3212,8 @@
       "id": "v10-flash-next-gpqa",
       "status": "measured",
       "title": "Qwen3.8-Flash-Next GPQA quality",
-      "hardware": "AMD EPYC 9655 \u00b7 production-consolidated-v10 \u00b7 UD-IQ4_XS",
-      "headline": "65.13% accuracy \u00b7 127/195 \u00b7 0 truncated",
+      "hardware": "AMD EPYC 9655 · production-consolidated-v10 · UD-IQ4_XS",
+      "headline": "65.13% accuracy · 127/195 · 0 truncated",
       "detail": "CPU production weight file with shared Q8_0 MTP head; generation cap 16,384. Quality accuracy is not a throughput measurement.",
       "source": "artifacts/architect-bench-cpu-20260923/runs/gpqa/flashnext_ud_iq4xs_mtp_cap16384/result.json"
     },
@@ -2847,7 +3221,7 @@
       "id": "v10-cpu-production-matrix",
       "status": "measured",
       "title": "Frozen v10 CPU production matrix",
-      "hardware": "AMD EPYC 9655 \u00b7 production-consolidated-v10",
+      "hardware": "AMD EPYC 9655 · production-consolidated-v10",
       "headline": "70.97 / 57.19 / 64.38 / 41.26 tok/s",
       "detail": "Gemma 4 26B, Qwen3.5-122B, Qwen3.6-35B, and Qwen3-Next-80B production role cells; 5 repetitions per cell",
       "source": "data/kernel-v9-candidate/promotion-plan-20260921/README.md"
@@ -2856,11 +3230,11 @@
       "id": "v10-mi210-qwen38-dflash2",
       "status": "measured",
       "title": "Qwen3.8-27B on Instinct MI210",
-      "hardware": "AMD Instinct MI210 \u00b7 gfx90a \u00b7 production-consolidated-v10",
+      "hardware": "AMD Instinct MI210 · gfx90a · production-consolidated-v10",
       "headline": "80.87 / 108.75 / 168.64 / 184.48 tok/s",
       "detail": "Accepted v10 qualification, DFlash2, context 65,536; sum of per-request server decode rates at np 1 / 2 / 4 / 8. This is not wall-clock aggregate throughput or the current MTP recipe.",
       "matrix_label": "Current v10 serving curve",
-      "matrix_note": "ctx 65,536 \u00b7 3 launches per point",
+      "matrix_note": "ctx 65,536 · 3 launches per point",
       "matrix_columns": [
         "np",
         "aggregate tok/s",
@@ -2894,7 +3268,7 @@
       "id": "v10-mi210-qwen-vl30b",
       "status": "measured",
       "title": "Qwen3-VL-30B-A3B on Instinct MI210",
-      "hardware": "AMD Instinct MI210 \u00b7 gfx90a \u00b7 production-consolidated-v10",
+      "hardware": "AMD Instinct MI210 · gfx90a · production-consolidated-v10",
       "headline": "116.04 / 173.45 / 192.92 tok/s",
       "detail": "Accepted v10 qualification of a vision-capable model using TEXT-ONLY requests; np 1 / 2 / 4, speculation off. Sum of per-request decode rates, not image-processing throughput.",
       "source": "data/kernel-v9-candidate/promotion-plan-20260921/README.md"
@@ -2903,7 +3277,7 @@
       "id": "v10-qwen38-production-traffic",
       "status": "measured",
       "title": "Qwen3.8-27B production traffic",
-      "hardware": "AMD Instinct MI210 \u00b7 gfx90a \u00b7 production-consolidated-v10",
+      "hardware": "AMD Instinct MI210 · gfx90a · production-consolidated-v10",
       "headline": "38.2 tok/s median decode",
       "detail": "240 depth-8 production requests; 40.8 tok/s median for all solo requests; 39.6 tok/s for solo requests with at least 100 generated tokens",
       "source": "artifacts/np_context_kvu_study_20260924/m3_depth_production.md"
@@ -2912,11 +3286,11 @@
       "id": "v10-qwen38-kv-unified-matrix",
       "status": "observed",
       "title": "Qwen3.8-27B unified-KV matrix",
-      "hardware": "AMD Instinct MI210 \u00b7 gfx90a \u00b7 production-consolidated-v10",
-      "headline": "split vs unified across 9 np \u00d7 context cells",
+      "hardware": "AMD Instinct MI210 · gfx90a · production-consolidated-v10",
+      "headline": "split vs unified across 9 np × context cells",
       "detail": "Headroom matrix; per-request and aggregate values shown in the card detail; n=1 per cell and discovery-grade",
-      "matrix_label": "Concurrency \u00d7 generation limit (context allocated as (L + 1024) \u00d7 np)",
-      "matrix_note": "per-request / aggregate tok/s \u00b7 n=1 per cell",
+      "matrix_label": "Concurrency × generation limit (context allocated as (L + 1024) × np)",
+      "matrix_note": "per-request / aggregate tok/s · n=1 per cell",
       "matrix_columns": [
         "generation limit",
         "np",
@@ -3343,11 +3717,11 @@
       "id": "v10-mi210-qwen36-matrix",
       "status": "observed",
       "title": "Qwen3.6-35B-A3B GPU matrix",
-      "hardware": "AMD Instinct MI210 \u00b7 gfx90a \u00b7 production-consolidated-v10",
-      "headline": "104.8 tok/s best observed per-request cell \u00b7 split KV \u00b7 np1 / L8192 \u00b7 n=1",
+      "hardware": "AMD Instinct MI210 · gfx90a · production-consolidated-v10",
+      "headline": "104.8 tok/s best observed per-request cell · split KV · np1 / L8192 · n=1",
       "detail": "24-cell split versus unified-KV matrix; all cells completed, n=1 per cell",
-      "matrix_label": "Concurrency \u00d7 generation limit (context allocated as (L + 1024) \u00d7 np)",
-      "matrix_note": "per-request decode tok/s \u00b7 n=1 per cell",
+      "matrix_label": "Concurrency × generation limit (context allocated as (L + 1024) × np)",
+      "matrix_note": "per-request decode tok/s · n=1 per cell",
       "matrix_columns": [
         "generation limit",
         "np",
@@ -3797,8 +4171,8 @@
       "id": "speech-production-v1-cpu-baseline",
       "status": "measured",
       "title": "CPU speech baseline",
-      "hardware": "AMD EPYC 9655 \u00b7 production-speech-v1 binaries",
-      "headline": "STT RTF 0.12\u20130.20 \u00b7 TTS RTF 0.55\u20130.60",
+      "hardware": "AMD EPYC 9655 · production-speech-v1 binaries",
+      "headline": "STT RTF 0.12–0.20 · TTS RTF 0.55–0.60",
       "detail": "Both are real-time alone and together; either collapses when sharing cores with the 96-thread frontdoor",
       "source": "artifacts/speech_cpu_realtime_20260924/README.md"
     },
@@ -3806,7 +4180,7 @@
       "id": "v10-qwen38-unified-context",
       "status": "observed",
       "title": "Unified KV context headroom",
-      "hardware": "AMD Instinct MI210 \u00b7 production-consolidated-v10",
+      "hardware": "AMD Instinct MI210 · production-consolidated-v10",
       "headline": "196,608-token per-request ceiling",
       "detail": "Unified KV accepted a 124,174-token prompt where split KV rejected it at the 98,304-token slot ceiling; discovery evidence, n=1",
       "source": "artifacts/np_context_kvu_study_20260924/README.md"

@@ -95,6 +95,11 @@ function renderEnvelope() {
     const tiersHtml = eff.tiers
       .map((t) => {
         const pct = Math.max(2, Math.min(100, Number(t.pct) || 0));
+        const hasRef =
+          typeof t.cuda_ref_pct === "number" &&
+          Number.isFinite(t.cuda_ref_pct) &&
+          t.cuda_ref_pct > 0;
+        const refPct = hasRef ? Math.max(2, Math.min(99, t.cuda_ref_pct)) : null;
         const kindCls = t.kind ? " kind-" + esc(t.kind) : "";
         return (
           '<div class="bw-tier">' +
@@ -105,21 +110,40 @@ function renderEnvelope() {
             '">' +
             esc(t.value) +
             "</strong></div>" +
-            '<div class="bw-bar-track"><div class="bw-bar-fill' +
-            kindCls +
-            '" style="width:' +
-            pct +
-            '%"></div></div>' +
-            (t.note ? '<div class="bw-tier-note">' + esc(t.note) + "</div>" : "") +
+            '<div class="bw-bar-track">' +
+              '<div class="bw-bar-fill' +
+              kindCls +
+              '" style="width:' +
+              pct +
+              '%"></div>' +
+              (hasRef
+                ? '<span class="bw-cuda-marker" style="left:' +
+                  refPct +
+                  '%" title="' +
+                  esc(t.cuda_ref_label || "CUDA reference " + refPct + "%") +
+                  '"></span>'
+                : "") +
+            "</div>" +
+            '<div class="bw-tier-foot">' +
+              (t.note ? '<div class="bw-tier-note">' + esc(t.note) + "</div>" : "<div></div>") +
+              (t.cuda_ref_label
+                ? '<span class="bw-cuda-tag' +
+                  (hasRef ? "" : " na") +
+                  '">' +
+                  esc(t.cuda_ref_label) +
+                  "</span>"
+                : "") +
+            "</div>" +
           "</div>"
         );
       })
       .join("");
     return (
       '<div class="bw-tier-list">' +
-        '<div class="bw-tier-hdr"><span>Achieved Effective Bandwidth</span><span>' +
+        '<div class="bw-tier-hdr"><span>Achieved Effective Bandwidth</span>' +
+        '<span class="bw-hdr-right"><span class="bw-legend-red"><i aria-hidden="true"></i>CUDA eq. % peak</span> · <span>' +
         esc(titleRight || "") +
-        "</span></div>" +
+        "</span></span></div>" +
         tiersHtml +
       "</div>" +
       (eff.spec_callout
@@ -196,10 +220,14 @@ function primaryHeadline(row) {
       label: "Pre-E22 baseline · pending post-E22 re-bench",
     };
   }
+  const champShort =
+    (catalog && catalog.tracks && catalog.tracks.champion && catalog.tracks.champion.short_label) ||
+    "C27-r3 Candidate";
   return {
     value: row.candidate_display || row.v10_display || "—",
     label:
-      "C25/C26 Candidate · " +
+      champShort +
+      " · " +
       (row.workload || "") +
       (row.candidate_peak ? " · peak " + row.candidate_peak : ""),
   };
@@ -243,7 +271,7 @@ function renderLaneBox(title, v10Val, candVal) {
         "<div><small>Frozen v10</small><b>" +
         esc(v10Val || "—") +
         "</b></div>" +
-        '<div><small>C25/C26</small><b class="cand">' +
+        '<div><small>C27-r3</small><b class="cand">' +
         esc(candVal || "—") +
         "</b></div>" +
       "</div>" +
@@ -470,7 +498,7 @@ function renderLevers() {
     const nextEra = hasMore ? leverEras[historyStage] : null;
     const nextLabel =
       historyStage === 0
-        ? "Expand Wave C26 & C25 detail → older generations"
+        ? "Expand Wave C27-r3, C26 & C25 detail → older generations"
         : nextEra
           ? "Show older improvements (+" +
             (nextEra.items ? nextEra.items.length : 0) +
@@ -483,8 +511,8 @@ function renderLevers() {
       '<span class="muted">' +
       esc(
         hasMore
-          ? "Step back progressively from C26 → C25 → C24..C1 → v10 → v9..v1"
-          : "Full kernel improvement timeline displayed (C26 #37a back to initial EPYC v1 fork)",
+          ? "Step back progressively from C27-r3 → C26 → C25 → C24..C1 → v10 → v9..v1"
+          : "Full kernel improvement timeline displayed (C27-r3 back to initial EPYC v1 fork)",
       ) +
       "</span>" +
       '<div class="levers-footer-actions">' +
@@ -562,7 +590,7 @@ function renderCtxNpMatrix(row) {
             inner = '<span class="cell-cand">' + esc(c.candidate || "—") + "</span>";
           } else {
             inner =
-              '<span class="cell-cand">C26: ' +
+              '<span class="cell-cand">Cand: ' +
               esc(c.candidate || "—") +
               "</span>" +
               '<span class="cell-v10">v10: ' +
@@ -604,10 +632,10 @@ function renderCtxNpMatrix(row) {
       '<div class="segments" aria-label="Popup matrix track">' +
         '<button data-mtrack="both" class="' +
         (matrixTrack === "both" ? "active" : "") +
-        '">Both (v10 + C26)</button>' +
+        '">Both (v10 + Cand)</button>' +
         '<button data-mtrack="champion" class="' +
         (matrixTrack === "champion" ? "active" : "") +
-        '">C25/C26 only</button>' +
+        '">C27-r3 only</button>' +
         '<button data-mtrack="production" class="' +
         (matrixTrack === "production" ? "active" : "") +
         '">Frozen v10 only</button>' +
@@ -716,7 +744,7 @@ function renderCompareBars(row) {
       '%"></div></div><strong>' +
       esc(row.v10_display) +
       "</strong></div>" +
-      '<div class="bar-row"><span>C25/C26 Candidate</span><div class="bar-track"><div class="bar cand" style="width:' +
+      '<div class="bar-row"><span>C27-r3 Candidate</span><div class="bar-track"><div class="bar cand" style="width:' +
       ((b / top) * 100).toFixed(1) +
       '%"></div></div><strong style="color:var(--mint)">' +
       esc(row.candidate_display) +
@@ -788,7 +816,7 @@ function renderDetail() {
       renderCompareBars(selected) +
       "<h3>Key configurations summary</h3>" +
       '<div class="table-scroll"><table class="data-table performance-grid">' +
-        "<thead><tr><th>Configuration / Context Cell</th><th>Frozen Production v10</th><th>Unified C25/C26 Candidate</th></tr></thead>" +
+        "<thead><tr><th>Configuration / Context Cell</th><th>Frozen Production v10</th><th>Unified C27-r3 Candidate</th></tr></thead>" +
         "<tbody>" +
         depthRows +
         "</tbody></table></div>" +

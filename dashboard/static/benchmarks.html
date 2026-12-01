@@ -91,10 +91,14 @@
   .bw-mini-top b{color:var(--green);white-space:nowrap}
   .bw-mini-top b.spec{color:var(--purple)}
   .bw-mini-top b.fusion{color:var(--amber)}
-  .bw-mini-bar{height:4px;background:#21262d;border-radius:99px;overflow:hidden;margin:4px 0 3px}
+  .bw-mini-bar{position:relative;height:5px;background:#21262d;border-radius:99px;margin:7px 0 6px}
   .bw-mini-bar i{display:block;height:100%;background:var(--green);border-radius:99px}
   .bw-mini-bar i.spec{background:var(--purple)}
   .bw-mini-bar i.fusion{background:var(--amber)}
+  .bw-mini-ref{position:absolute;top:-3px;bottom:-3px;width:2px;background:#ff4d5e;border-radius:2px;transform:translateX(-50%);box-shadow:0 0 0 1px var(--panel2),0 0 5px rgba(255,77,94,.8)}
+  .bw-mini-foot{display:flex;justify-content:space-between;align-items:baseline;gap:4px 8px;flex-wrap:wrap}
+  .bw-mini-rtag{font-size:10.5px;color:#ff8a95;font-weight:600;white-space:nowrap}
+  .bw-mini-rtag.na{color:var(--muted);font-weight:400}
   .bw-callout-box{margin-top:8px;padding:7px 9px;border-radius:6px;background:rgba(182,161,255,.08);border:1px solid rgba(182,161,255,.28);font-size:11.5px;color:#ddd6fe}
   .bw-strip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin:8px 0}
   .bw-stat-card{background:var(--panel2);border:1px solid var(--border);border-radius:7px;padding:8px 10px}
@@ -257,14 +261,19 @@
       if (!eff || !Array.isArray(eff.tiers) || !eff.tiers.length) return "";
       const rowsHtml = eff.tiers.map((t) => {
         const pct = Math.max(2, Math.min(100, Number(t.pct) || 0));
+        const hasRef = typeof t.cuda_ref_pct === "number" && Number.isFinite(t.cuda_ref_pct) && t.cuda_ref_pct > 0;
+        const refPct = hasRef ? Math.max(2, Math.min(99, t.cuda_ref_pct)) : null;
         const k = t.kind === "spec" ? " spec" : (t.kind === "fusion" ? " fusion" : "");
         return `<div class="bw-mini-row">` +
           `<div class="bw-mini-top"><span>${esc(t.label)}</span><b class="${k.trim()}">${esc(t.value)}</b></div>` +
-          `<div class="bw-mini-bar"><i class="${k.trim()}" style="width:${pct}%"></i></div>` +
-          (t.note ? `<div class="meta" style="font-size:11px">${esc(t.note)}</div>` : "") +
+          `<div class="bw-mini-bar"><i class="${k.trim()}" style="width:${pct}%"></i>${hasRef ? `<span class="bw-mini-ref" style="left:${refPct}%" title="${esc(t.cuda_ref_label || "")}"></span>` : ""}</div>` +
+          `<div class="bw-mini-foot">` +
+            (t.note ? `<div class="meta" style="font-size:11px">${esc(t.note)}</div>` : `<div></div>`) +
+            (t.cuda_ref_label ? `<span class="bw-mini-rtag${hasRef ? "" : " na"}">${esc(t.cuda_ref_label)}</span>` : "") +
+          `</div>` +
         `</div>`;
       }).join("");
-      return `<div class="bw-mini-list">${rowsHtml}</div>` +
+      return `<div class="bw-mini-list"><div style="display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted)"><span>ACHIEVED EFFECTIVE BW</span><span style="color:#ff8a95;font-weight:600">┃ Red pin = CUDA eq. % peak</span></div>${rowsHtml}</div>` +
         (eff.spec_callout ? `<div class="bw-callout-box">${esc(eff.spec_callout)}</div>` : "");
     };
 

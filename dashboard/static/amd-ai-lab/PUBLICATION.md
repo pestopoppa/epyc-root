@@ -4,8 +4,8 @@ This directory is the explicit publication snapshot served by the EPYC dashboard
 hub at `/amd-ai-lab/`.
 
 - Source repository: `epyc-web`
-- Source commit: `7b4e995` (`feat(roofline): add achieved effective bandwidth tiers, popup strips & GB/s reading guide`)
-- Scoreboard export source: `data/serving_scoreboard.json` (`as_of: 2026-11-30`)
+- Source commit: `72b44b6` (`feat(roofline): add red CUDA equivalent efficiency markers on bandwidth progress bars`)
+- Scoreboard export source: `data/serving_scoreboard.json` (`as_of: 2026-12-01`)
 - Snapshot purpose: outward-facing project status & hardware achievement page
   showcasing verified serving speeds for both frozen production `v10` (`ffc1bac82`)
   and the unified `C25/C26` champion candidate (`e2248eb21..3e74a8ef1`) in the
