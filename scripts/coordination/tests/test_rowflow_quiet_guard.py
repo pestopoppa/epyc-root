@@ -158,5 +158,11 @@ class QueueStatusGuard(unittest.TestCase):
         self.assertNotIn("GUARD", line[0])
 
 
+class QuietGuardStaysQuiet(unittest.TestCase):
+    def test_quiet_guard_row_is_classified_quiet(self):
+        self.assertTrue(rf.quiet_required({"quiet_guard_regions": ["q0", "q2"]}))
+        self.assertFalse(rf.quiet_required({"regions": "q0,q1,q2"}))
+
+
 if __name__ == "__main__":
     unittest.main()
