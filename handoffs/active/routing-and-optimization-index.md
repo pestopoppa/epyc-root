@@ -17,7 +17,7 @@
 | RTG-34 | session bus thin dispatcher | [coordination-and-churn-pipeline.md](coordination-and-churn-pipeline.md) | Complete FM-4 Phase C by 2026-12-03 & apply PM-SINGLE-DEPLOY-LOOP/PM-STALE-ROW-SWEEP after operator D9-ack | — |
 | RTG-100 | churn pipeline | [churn-pipeline.md](churn-pipeline.md) | Run TASKFLOW-STAGE1 one-week comparison & apply AKPL-P1/P5/P6 patches after operator D9-ack | RTG-34 |
 | RTG-36 | stack change governance pipeline | [stack-lifecycle-program.md](stack-lifecycle-program.md) | OP-72 sign STACKCHG-HYGIENE, then SCG-PRIORS-WARM-b; finish SCG-TEST-ORDER | — |
-| RTG-58 | kv prefix fork and paged attention | [kv-cache-program.md](kv-cache-program.md) | Run 27B peer gate, KPF-P1-REBASE-C23, KPF-HYBRID-PREFIX-REPLAY CPU leg & KPF-DASC-INT8-CKPT-SMOKE | EVL-14, INF-65 |
+| RTG-58 | kv prefix fork and paged attention | [kv-cache-program.md](kv-cache-program.md) | Run 27B peer gate, KPF-P1-REBASE-C23 & KPF-DASC-INT8-CKPT-SMOKE; fold KPF-HYBRID-PREFIX-BUNDLE into C27-r4 | EVL-14, INF-65 |
 | EVL-10 | episodic memory integrity | [memory-program.md](memory-program.md) | Write M-12f note; re-embed EG2+EPD-3; advance UTM-P1a.3 pairing, UTM-V2 shadow proposer & D-RI-CONTAIN | — |
 
 ## Rows (generated)
