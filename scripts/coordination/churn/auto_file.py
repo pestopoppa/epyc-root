@@ -12,7 +12,7 @@ For every unfiled run in filing-due.jsonl (grants/<id>.ended|.complete, no filin
     filer's queue: it files with `file_result.py <id> --verdict-json V`) and ONE alarm per newly queued batch.
 Each run is attempted once (filing-autofile.state.json); never writes .FILED/.verdict.json itself; kills nothing.
 """
-import argparse, datetime, json, os, subprocess, sys, time
+import argparse, datetime, fcntl, json, os, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -22,6 +22,54 @@ import filing  # noqa: E402  (the end-record / manifest readers)
 
 DEFAULT_FLAGS = os.environ.get("ROWFLOW_FLAGS", "/mnt/raid0/llm/tmp/compute-flags")
 DEFAULT_BUS = os.environ.get("FILING_WATCH_BUS_ROOT", "/workspace/coordination/session-bus")
+OWNER_LESS_QUEUE = "filing-owner-less.jsonl"
+OWNER_LESS_LOCK = "filing-owner-less.jsonl.lock"
+
+
+def read_owner_less_ids(queue_path):
+    """Return the set of row ids already present in filing-owner-less.jsonl."""
+    ids = set()
+    try:
+        with open(queue_path, encoding="utf-8", errors="replace") as f:
+            for line in f:
+                s = line.strip()
+                if not s:
+                    continue
+                try:
+                    rec = json.loads(s)
+                except ValueError:
+                    continue
+                if isinstance(rec, dict) and isinstance(rec.get("id"), str):
+                    ids.add(rec["id"])
+    except FileNotFoundError:
+        pass
+    return ids
+
+
+def append_owner_less(flags, rec):
+    """Append `rec` to filing-owner-less.jsonl under an exclusive flock iff `rec['id']` is not already present.
+
+    Holds LOCK_EX on `<flags>/filing-owner-less.jsonl.lock` across the read-dedup-append critical section so
+    concurrent appenders (churn/auto_file.py and rowflow2.py) cannot race and append duplicate rows.
+    Returns True if appended, False if `rec['id']` was already queued.
+    """
+    rid = rec.get("id")
+    if not isinstance(rid, str) or not rid:
+        raise ValueError("owner-less record requires non-empty string 'id'")
+    os.makedirs(flags, exist_ok=True)
+    queue_path = os.path.join(flags, OWNER_LESS_QUEUE)
+    lock_path = os.path.join(flags, OWNER_LESS_LOCK)
+    with open(lock_path, "a", encoding="utf-8") as lock_fh:
+        fcntl.flock(lock_fh.fileno(), fcntl.LOCK_EX)
+        try:
+            if rid in read_owner_less_ids(queue_path):
+                return False
+            with open(queue_path, "a", encoding="utf-8") as qf:
+                qf.write(json.dumps(rec, sort_keys=True) + "\n")
+                qf.flush()
+            return True
+        finally:
+            fcntl.flock(lock_fh.fileno(), fcntl.LOCK_UN)
 
 
 def now_iso():
@@ -131,8 +179,8 @@ def run_pass(flags, bus_root, dry_run=False, owner_age_s=1800, min_age_s=1200, n
     now = now or time.time()
     state_path = os.path.join(flags, "filing-autofile.state.json")
     state = load_json(state_path, {})
-    queue_path = os.path.join(flags, "filing-owner-less.jsonl")
-    queued = {r.get("id") for r in (json.loads(l) for l in open(queue_path) if l.strip())} if os.path.exists(queue_path) else set()
+    queue_path = os.path.join(flags, OWNER_LESS_QUEUE)
+    queued = read_owner_less_ids(queue_path)
     report = {"filed": [], "failed": [], "queued": [], "owner_live": [], "skipped": [], "alerted": []}
     for row in due_rows(flags):
         rid = row["id"]
@@ -179,10 +227,11 @@ def run_pass(flags, bus_root, dry_run=False, owner_age_s=1800, min_age_s=1200, n
         rec = {"id": rid, "queued_at": now_iso(), "owner": owner or None, "owner_state": why, "decision_rule": rule,
                "result_path": m.get("result_path"), "end_file": ep, "manifest": mp, "handoff_task": m.get("handoff_task"),
                "file_with": f"python3 scripts/coordination/churn/file_result.py {rid} --verdict-json <verdict.json>"}
-        report["queued"].append(rid)
-        if not dry_run:
-            with open(queue_path, "a") as f:
-                f.write(json.dumps(rec, sort_keys=True) + "\n")
+        if dry_run:
+            report["queued"].append(rid)
+        else:
+            if append_owner_less(flags, rec):
+                report["queued"].append(rid)
             queued.add(rid)
     if not dry_run:
         tmp = state_path + ".tmp"

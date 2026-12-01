@@ -22,6 +22,7 @@ from __future__ import annotations
 import argparse
 import ast
 import datetime as dt
+import fcntl
 import glob
 import hashlib
 import itertools
@@ -1687,6 +1688,53 @@ def owner_less_record(rid, spec, why, now):
             "writer": "rowflow2"}
 
 
+def _append_owner_less(flags, rec):
+    """Append `rec` to filing-owner-less.jsonl under the shared exclusive flock (FILING-OWNER-LESS-LOCK).
+
+    Delegates to churn/auto_file.append_owner_less when importable; falls back to an identical LOCK_EX on
+    `<flags>/filing-owner-less.jsonl.lock` so both writers always serialize read-dedup-append on the same lock.
+    """
+    queue_path = os.path.join(flags, "filing-owner-less.jsonl")
+    lock_path = os.path.join(flags, "filing-owner-less.jsonl.lock")
+    if _under_guard(queue_path) or _under_guard(lock_path):
+        raise ShadowWriteRefused(f"shadow mode: refusing write to {queue_path}")
+    try:
+        churn = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "churn")
+        if churn not in sys.path:
+            sys.path.insert(0, churn)
+        import auto_file
+    except ImportError:
+        auto_file = None
+    if auto_file is not None and hasattr(auto_file, "append_owner_less"):
+        return auto_file.append_owner_less(flags, rec)
+    rid = rec.get("id")
+    if not isinstance(rid, str) or not rid:
+        raise ValueError("owner-less record requires non-empty string 'id'")
+    os.makedirs(flags, exist_ok=True)
+    with open(lock_path, "a", encoding="utf-8") as lock_fh:
+        fcntl.flock(lock_fh.fileno(), fcntl.LOCK_EX)
+        try:
+            existing = set()
+            if os.path.exists(queue_path):
+                with open(queue_path, encoding="utf-8", errors="replace") as qf:
+                    for line in qf:
+                        s = line.strip()
+                        if not s:
+                            continue
+                        try:
+                            obj = json.loads(s)
+                        except ValueError:
+                            continue
+                        if isinstance(obj, dict) and isinstance(obj.get("id"), str):
+                            existing.add(obj["id"])
+            if rid in existing:
+                return False
+            write_text(queue_path, json.dumps(rec, sort_keys=True) + "\n", append=True)
+            return True
+        finally:
+            fcntl.flock(lock_fh.fileno(), fcntl.LOCK_UN)
+
+
 def file_step(flags, w, now, log):
     G, F = os.path.join(flags, "grants"), os.path.join(flags, "filing-done")
     for cp in glob.glob(os.path.join(G, "*.complete")):   # a COMPLETE must come from a grant, never from a smoke
@@ -1710,8 +1758,8 @@ def file_step(flags, w, now, log):
         elif a[0] == "owner-less" and rid not in routed:
             owner = str((w.specs.get(rid) or {}).get("owner") or "")
             why = live(owner)[1] if live and owner else "no owner"
-            write_text(os.path.join(flags, "filing-owner-less.jsonl"),
-                       json.dumps(owner_less_record(rid, w.specs.get(rid) or {}, why, now), sort_keys=True) + "\n", append=True)
+            _append_owner_less(flags, owner_less_record(rid, w.specs.get(rid) or {}, why, now))
+            routed.add(rid)
         elif a[0] == "reopen":
             os.replace(os.path.join(flags, "filing-claims", rid + ".json"),
                        os.path.join(flags, "filing-claims", rid + ".json.expired"))

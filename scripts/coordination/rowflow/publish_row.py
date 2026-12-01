@@ -231,9 +231,10 @@ def gpu_quiet_guard_conflicts(spec, read=None, info=None):
 
 
 def check_smoke_estimate(spec):
-    """AK harness 2026-11-23 (ak-rsreplay-q4x-singleslot-repro-cpu-20261123 r1, estimate guessed): a spec with an
-    estimate_basis (a smoke_measure.json from ak_row_harness.write_smoke_measure + units) is REFUSED when estimate_s is below
-    ceil((unit_s x units + loads_s) x margin). An autokernel row without one gets a WARNING (publish continues)."""
+    """AK harness 2026-11-23 (ak-rsreplay-q4x-singleslot-repro-cpu-20261123 r1, estimate guessed) + KEEPER-GRANT-CAP:
+    a spec with an estimate_basis (a smoke_measure.json from ak_row_harness.write_smoke_measure + units) is REFUSED when
+    estimate_s is below ceil((unit_s x units + loads_s) x margin). An autokernel row without one, or any row with
+    estimate_s > UNMEASURED_ESTIMATE_WARN_S without a measured basis, gets a WARNING (publish continues)."""
     try:
         import ak_row_harness as H
     except ImportError:
@@ -243,7 +244,9 @@ def check_smoke_estimate(spec):
     except ValueError as e:
         raise rf.Refused(f"estimate_s: {e}. FIX: set estimate_s >= the derived value (ak_row_harness.py estimate ...)")
     gate_plan = (spec.get("generator") or {}).get("profile") == "gate" and (spec.get("estimate_basis") or {}).get("units")
-    if warns and str(spec.get("owner") or "").startswith("autokernel") and not gate_plan:   # a gate row re-books from its smoke
+    is_ak = str(spec.get("owner") or "").startswith("autokernel")
+    est = int(spec.get("estimate_s") or 0)
+    if warns and not gate_plan and (is_ak or est > rf.UNMEASURED_ESTIMATE_WARN_S):   # a gate row re-books from its smoke
         _warn(spec, "estimate-unmeasured: " + warns[0] + " (publish continues)")
 
 

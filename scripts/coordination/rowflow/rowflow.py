@@ -1036,7 +1036,12 @@ def publish(spec, flags=FLAGS, source=None, allow_legacy_engine=False, dry_run=F
         need(mx >= minwin + 300, f"max_window_s {mx} < min_window_s {minwin} + 300 (the launcher gate refuses a shorter grant)")
         window = min(window, mx)
     window = -(-window // 60) * 60
+    raw_window = window
+    window, grant_capped = cap_non_resumable_window(window, res)
     need(res or est <= window,
+         (f"estimate_s {est} > non-resumable max grant {window}s (NON_RESUMABLE_MAX_GRANT_S={NON_RESUMABLE_MAX_GRANT_S}s): "
+          f"non-resumable rows cannot exceed the keeper grant cap; measure and lower estimate_s, or declare \"resumable\": true")
+         if grant_capped else
          f"estimate_s {est} > window_s {window} on a row that is not resumable: it cannot finish inside one grant; "
          f"raise max_window_s, or declare \"resumable\": true if the job checkpoints and continues on its next grant")
     book = compute_book_s(est, minwin, window)
@@ -1083,6 +1088,17 @@ def publish(spec, flags=FLAGS, source=None, allow_legacy_engine=False, dry_run=F
               "kernel_store", "kernel_store_sha256", "estimate_basis", "max_window_s", "smoke_predicate", "unit_key", "scratch_inputs", "fix_ref", "baseline_ref", "shape_override", "width_justification", "whole_host_need", "gpu_fence_override", "timing", "gpu_use", "verdict_by", "shape_widen", "autorequeue_max", "futility", "keep_rule", "generator", "kind"):
         if spec.get(k) is not None:
             row[k] = spec[k]
+    if grant_capped:
+        pw = list(row.get("publish_warnings") or [])
+        w = (f"grant-cap: non-resumable window_s {raw_window}s capped to {window}s "
+             f"(NON_RESUMABLE_MAX_GRANT_S={NON_RESUMABLE_MAX_GRANT_S}s)")
+        if w not in pw:
+            row["publish_warnings"] = pw + [w]
+    unmeasured_w = estimate_unmeasured_warning(spec, warn_above_s=UNMEASURED_ESTIMATE_WARN_S)
+    if unmeasured_w:
+        pw = list(row.get("publish_warnings") or [])
+        if not any(x.startswith("estimate-unmeasured:") for x in pw):
+            row["publish_warnings"] = pw + [unmeasured_w]
     # refinement 4/5 root cause (2026-11-05 `$D` bug): the STOP file must resolve to an absolute path at publish
     sfp = resolve_stop_path({"stop_file": o["stop"], "launcher": {"path": launcher}})
     need(sfp, f"stop_file {o['stop']!r} is not absolute and does not resolve from the launcher's own D= assignment; "
@@ -2549,6 +2565,10 @@ SMOKE_HOLD_S = 1200       # a live smoke's cores free within this bound (the dry
 BOOK_K = 0.75
 CAP_SLACK_S = 300 + 120   # grant_ok_launcher MARGIN_S + the grant's 1-2 min start back-dating / minute flooring
 RESUMABLE_WINDOW_SIZING = True
+# KEEPER-GRANT-CAP: maximum grant duration for non-resumable rows (origin: 52 h grant on 8 cores from an unmeasured
+# estimate) and threshold above which an unmeasured estimate emits a publish warning.
+NON_RESUMABLE_MAX_GRANT_S = int(os.environ.get("ROWFLOW_NON_RESUMABLE_MAX_GRANT_S", 12 * 3600))
+UNMEASURED_ESTIMATE_WARN_S = int(os.environ.get("ROWFLOW_UNMEASURED_ESTIMATE_WARN_S", 3600))
 
 
 def hold_s(c):
@@ -2576,6 +2596,36 @@ def book_s(c):
 def cap_ok(c, now, T):
     """A grant capped to end at T still clears the launcher gate's window >= min_window + margin."""
     return T - now >= float(c.get("min_window_s") or 0) + CAP_SLACK_S
+
+
+def cap_non_resumable_window(window_s, resumable, max_grant_s=None):
+    """KEEPER-GRANT-CAP: cap a non-resumable row's grant window to NON_RESUMABLE_MAX_GRANT_S.
+    Returns (capped_window_s, was_capped). Resumable rows and max_grant_s <= 0 are left uncapped."""
+    win = int(window_s)
+    cap = NON_RESUMABLE_MAX_GRANT_S if max_grant_s is None else int(max_grant_s)
+    if resumable or cap <= 0 or win <= cap:
+        return win, False
+    return cap, True
+
+
+def estimate_unmeasured_warning(spec, warn_above_s=None):
+    """KEEPER-GRANT-CAP: return a warning string when estimate_s has no measured estimate_basis, else None.
+    When warn_above_s is given (default 0 for keeper-side checks), warns only when estimate_s > warn_above_s."""
+    b = spec.get("estimate_basis")
+    gate_plan = (spec.get("generator") or {}).get("profile") == "gate" and isinstance(b, dict) and b.get("units")
+    if gate_plan:
+        return None
+    est = int(spec.get("estimate_s") or 0)
+    thresh = 0 if warn_above_s is None else int(warn_above_s)
+    if est <= thresh:
+        return None
+    if not b:
+        return (f"estimate-unmeasured: estimate_s={est}s has no estimate_basis "
+                "(unmeasured estimate; add estimate_basis from a smoke measurement)")
+    if isinstance(b, dict) and b.get("provisional"):
+        return (f"estimate-unmeasured: estimate_s={est}s uses a provisional estimate_basis "
+                "(unmeasured until re-booked from smoke)")
+    return None
 
 
 DRAIN_MIN_BUSY = 0.5      # operator 2026-11-03 (session review 3.1): a row whose spec says it keeps < half its claim busy
@@ -4566,6 +4616,7 @@ def rebook_gpu_smoke(row, measure_path):
     window = max(int(row.get("window_s") or 0), -(-max(minimum + 300, int(new * 1.2) + 300) // 60) * 60)
     if row.get("max_window_s") is not None:
         window = min(window, int(row["max_window_s"]))
+    window, _ = cap_non_resumable_window(window, bool(row.get("resumable")))
     need(row.get("resumable") or new <= window,
          f"SMOKE-ESTIMATE: measured estimate {new}s exceeds capped window {window}s; increase max_window_s")
     measured_basis = dict(basis)
@@ -10706,8 +10757,9 @@ def allocate(flags, keeper_log=None, log=print, dry=False):
         k = contract_of(d, flags=flags)
         since = (load_json(pass_path(flags, rid)) or {}).get("passed_at")
         resumed_window = resumable_window_s(flags, rid, d)
-        window = resumed_window if resumed_window is not None else int(d["window_s"])
-        booking = resumed_window if resumed_window is not None else int(book_s(d))
+        raw_window = resumed_window if resumed_window is not None else int(d["window_s"])
+        window, _ = cap_non_resumable_window(raw_window, bool(d.get("resumable")))
+        booking = resumed_window if resumed_window is not None else min(int(book_s(d)), window)
         cands.append({"id": rid, "kind": kind, "lane": d["lane"], "rank": row_rank(d), "lane_count": counts[d["lane"]],
                       "gib": int(d.get("gib") or 0), "bench": k["bench"], "options": k["options"], "shape": k["shape"], "window_s": window,
                       "estimate_s": int(d.get("estimate_s") or 0), "min_window_s": int(d.get("min_window_s") or 0),
@@ -11369,6 +11421,13 @@ def allocate(flags, keeper_log=None, log=print, dry=False):
                 if end_cap:
                     log(f"HARD-END-CAP {rid}: admitted by book_s {int(book_s(d))}s ahead of "
                         f"{dt.datetime.fromtimestamp(end_cap, dt.timezone.utc):%H:%MZ}; grant ends there (engine hard-end kills an overrun)")
+                raw_win = int(d.get("window_s") or c["window_s"])
+                if not d.get("resumable") and raw_win > c["window_s"]:
+                    log(f"GRANT-CAP {rid}: non-resumable grant window {raw_win}s capped to {c['window_s']}s "
+                        f"(NON_RESUMABLE_MAX_GRANT_S={NON_RESUMABLE_MAX_GRANT_S}s; declare resumable: true for longer runs)")
+                unmeasured_w = estimate_unmeasured_warning(d)
+                if unmeasured_w:
+                    log(f"ESTIMATE-UNMEASURED {rid}: {unmeasured_w}")
                 atomic_json(granted_path(flags, rid), {"id": rid, "at": now_iso(), "regions": regions, "pid": pid})  # resets the arm-fail count
                 log(f"GRANT {rid} {gl} ({line[:160]})")
                 out.append(("grant", rid, regions))
