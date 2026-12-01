@@ -19,9 +19,9 @@
 | INF-70 | cpu decode roofline program | [cpu-decode-roofline-program.md](cpu-decode-roofline-program.md) | Run POST1129-CPU-REBASELINE, POST1129-CPU-NONWEIGHT-LEVERS & Q38P-1-POST1129; update model_registry | INF-65 |
 | INF-77 | deepseek v41 flash evaluation | [deepseek-v41-flash-evaluation.md](deepseek-v41-flash-evaluation.md) | Finish C24-MOE-CACHE-CPUSHARE-SMOKE paired verdict (POST1129-DS41-RECHECK & MOE-CACHE-KEEP-ELDR-1 CLOSED) | INF-48, RTG-58 |
 | INF-79 | conversation stack (speech) | [speech-and-multimodal.md](speech-and-multimodal.md) | Qualify the repaired STT5 offline scorer, retain filed WER, then finish STT3 acceptance and STT7 predictions | — |
-| INF-80 | exl3 cpu mi210 implementation | [quantization-and-low-bit.md](quantization-and-low-bit.md) | Run EXL3-LB1b-C23, EXL3-4 MFMA, KVQ-KMEAN-SIM-1 & GGUF-RECIPE-REFTRACES | — |
+| INF-80 | exl3 cpu mi210 implementation | [quantization-and-low-bit.md](quantization-and-low-bit.md) | Run EXL3-LB1b-C23, EXL3-4 MFMA, GGUF-RECIPE-REFTRACES & static K-mean subtraction implementation | — |
 | INF-45 | numa placement and contention program | [numa-placement-and-contention.md](numa-placement-and-contention.md) | Run POST1129-NUMA-TOPOLOGY Q38FN/A3B 96T sweep; update placement rules in contention_matrix.yaml | — |
-| INF-48 | rocm verify profile backend | [rocm-kernel-authoring.md](rocm-kernel-authoring.md) | Run Wave 5 C27-r6 MI210 gates; land Q8-SERVED-IDLE-1 lever A/B fixes; probe Q8-W8-LIMITER-1 PMCs | — |
+| INF-48 | rocm verify profile backend | [rocm-kernel-authoring.md](rocm-kernel-authoring.md) | Run INK2-INLINE-BIAS-COMPACT-1 1-layer r(n)+32K verify; land Q8-SERVED-IDLE-1 Wave 7 fixes; probe Q8-W8-LIMITER-1 PMCs | — |
 | INF-50 | speculative decoding mtp refresh | [speculative-decoding.md](speculative-decoding.md) | Finish POST1129-CPU-SPECDEC-RECAL d32k/96T CI95 & update model_registry.yaml; advance SPEC-PIT.1 & CAFE-3 | — |
 | INF-59 | yarn context extension research | [long-context-program.md](long-context-program.md) | Run YARN-NATIVE-WINDOW-GATE; then the REPL-EMB-A7 file + bounded-read probe (harness-program.md); ≥256k YaRN parked until C8-1 | RTG-58 |
 
