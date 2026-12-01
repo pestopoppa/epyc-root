@@ -11,7 +11,7 @@
 | ID | Track | Handoff | Next action | Deps |
 |----|-------|---------|-------------|------|
 | UFH-13 | thesis experiment (ACTIVE 2026-10-29) | [thesis-experiment-orchestrator-vs-strongest-model.md](thesis-experiment-orchestrator-vs-strongest-model.md) | Run TE-pilot then TE-5/TE-6 UFH-13 eval post-v11 & sample ARCHSWAP-3b frontdoor scout | — |
-| UFH-01 | harness selection and integration | [harness-program.md](harness-program.md) | CODEMODE-AB-V2 r2 -> CODEMODE-REL-FLIP -> CM-2..CM-5 (Shepherd/CRO, token-defang, toolcall-verifier & atomic-hotswap closed); DATAFILTER-8B | RTG-09 |
+| UFH-01 | harness selection and integration | [harness-program.md](harness-program.md) | CODEMODE-AB-V2 r2 -> CODEMODE-REL-FLIP -> CM-2/CM-4/CM-5 (CM-3, CODEMODE-GUARDS/EFFECT closed); CM-COMPACT Step 2; DATAFILTER-8B | RTG-09 |
 
 ## Rows (generated)
 
