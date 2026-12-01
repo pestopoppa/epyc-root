@@ -13,7 +13,7 @@
 | ID | Track | Handoff | Next action | Deps |
 |----|-------|---------|-------------|------|
 | INF-06 | autokernel research loop | [autokernel-loop.md](autokernel-loop.md) | Apply AK-CHAIN-ABT-FUTILITY patch after D9-ack; run AK-BW-27B & AK-RF-A3B-Q8_1-FOLD | INF-48 |
-| INF-65 | autokernel aggregate candidate (champion) | [kernel-champion-and-promotion.md](kernel-champion-and-promotion.md) | Close MMID-UB-CEIL-2 (C21 perf/waiver) & MMVF-I64-OFFSET (hist/A-A); run Wave 4 MI210 probe & C22-SIGNED-SERVING-MATRIX | INF-06, INF-50 |
+| INF-65 | autokernel aggregate candidate (champion) | [kernel-champion-and-promotion.md](kernel-champion-and-promotion.md) | Close MMID-UB-CEIL-2 (n_mats=32 perf gap/waiver) & C22-SIGNED-SERVING-MATRIX; Wave 4 MI210 & MMVF-I64-OFFSET closed | INF-06, INF-50 |
 | INF-82 | autokernel akx program (keep gate + all dims) | [autokernel-akx-program.md](autokernel-akx-program.md) | Run AKX-P2d W3 CPU floor, AKX-P3a confirmation rows (post-hold) & AKX-ALL-3..34 | INF-06, INF-65 |
 | INF-83 | v11 promotion checklist | [v11-promotion-checklist.md](v11-promotion-checklist.md) | Hold until operator v11 cutover; C26 ce91b69d2/10817 stores + 59536262b/ce91b69d2 + durable data/c26-campaign-20261130 logged | INF-65 |
 | INF-70 | cpu decode roofline program | [cpu-decode-roofline-program.md](cpu-decode-roofline-program.md) | Run C27-r3 vs v10 quiet 48T/96T 3p/16c-KLD gates (C25-CPU-P0-STACK-CONFIRM) & Q38P-1-POST1129 | INF-65 |
@@ -21,7 +21,7 @@
 | INF-79 | conversation stack (speech) | [speech-and-multimodal.md](speech-and-multimodal.md) | Qualify the repaired STT5 offline scorer, retain filed WER, then finish STT3 acceptance and STT7 predictions | — |
 | INF-80 | exl3 cpu mi210 implementation | [quantization-and-low-bit.md](quantization-and-low-bit.md) | Run EXL3-LB1b-C23, EXL3-4 MFMA, KVQ-KMEAN-SIM-1 & GGUF-RECIPE-REFTRACES | — |
 | INF-45 | numa placement and contention program | [numa-placement-and-contention.md](numa-placement-and-contention.md) | Run POST1129-NUMA-TOPOLOGY Q38FN/A3B 96T sweep; update placement rules in contention_matrix.yaml | — |
-| INF-48 | rocm verify profile backend | [rocm-kernel-authoring.md](rocm-kernel-authoring.md) | Finish Wave 4 GV-MINMAX-PERSEQ-SPLIT MI210 ABBA & Wave 5 INK2 compact fusion; complete Q8-SERVED-IDLE-1 (3)-(4) | — |
+| INF-48 | rocm verify profile backend | [rocm-kernel-authoring.md](rocm-kernel-authoring.md) | Finish Wave 5 INK2 compact fusion; complete Q8-SERVED-IDLE-1 (3)-(4); probe Q8-W8-LIMITER-1 PMCs | — |
 | INF-50 | speculative decoding mtp refresh | [speculative-decoding.md](speculative-decoding.md) | Finish POST1129-CPU-SPECDEC-RECAL d32k/96T CI95 & update model_registry.yaml; advance SPEC-PIT.1 & CAFE-3 | — |
 | INF-59 | yarn context extension research | [long-context-program.md](long-context-program.md) | Run YARN-NATIVE-WINDOW-GATE; then the REPL-EMB-A7 file + bounded-read probe (harness-program.md); ≥256k YaRN parked until C8-1 | RTG-58 |
 

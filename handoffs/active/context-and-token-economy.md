@@ -281,6 +281,7 @@ All facts below are verified from `repos/epyc-inference-research/orchestration/m
       re-measure under the *production* serving config (real RAG-context prompts, not the short-prompt proxy —
       long prompts shift the collapse leftward) via the prefill-to-depth variant, reconciled with AutoPilot's
       realized budget distribution. Precondition MET 2026-09-24: the MI210 serves architect_critic / coder_escalation / ingest_long_context on :8083 (KVU-11, OP-56), so this is no longer gated. Build the lookup for the :8083 recipe from its np x L surface; done when the router's admission consults it for one role.
+  - 2026-12-01 (Checkpoint #56 partial — box stays `[ ]` OPEN pending live `:8083` serving activation; `epyc-orchestrator` `4fdc141d`, `epyc-inference-research` `f1a4dc23b`, `repos/epyc-inference-research/data/c26-campaign-20261130/TB6-ROUTER-ADMISSION-PREP.json`): Landed default-`False` `gpu_np_budget_admission` (`src/routing/gpu_concurrency_admission.py`) with frozen `C27-r5`/`TB-6-exec` `:8083` `np x budget` lookup and MoE `np=2` exclusion (`96/96` pytest PASS, `0` ruff).
 - [ ] **E-2 — Measure the curve, once per model.** Sweep the levels on the **already-pinned**
       GPQA-Diamond items (`artifacts/architect-bench-gpu-20260720/questions_gpqa_diamond_cot.json`) so
       results are paired with everything measured today. Plot accuracy vs mean tokens → **one Pareto

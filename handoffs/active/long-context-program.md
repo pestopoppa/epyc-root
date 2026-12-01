@@ -29,6 +29,7 @@ framing (CPU RAM, TurboQuant) is wrong for a GPU-served model.
       · model: Qwen3.8-27B Q8_0 · build: C23 `5b1b1b733` experimental RoPE factor override · metric: 128k/256k needle accuracy (higher is better) and 32k/256k PPL (lower is better) · rule: advance if 32k PPL <= +0.5% and 128k/256k beats YaRN >= 5 pts · region: MI210 GPU · est: 60 min
       · inputs: `research/intake_index.yaml` `handoffs/active/long-context-program.md`
       · pointer: `handoffs/active/long-context-program.md` (INF-59; pulls `intake-1901/1903/1905/1912` out of Stage-1 purgatory)
+  - 2026-12-01 (Checkpoint #56 partial — box stays `[ ]` OPEN pending live MI210 32K/128K/256K run; `epyc-inference-research` `d86d71242` + `b9652bbdf`, `repos/epyc-inference-research/data/c26-campaign-20261130/ROPE-EXTRAP-SMOKE-1-FREQ-ANALYSIS.json`): Landed offline `scripts/benchmark/rope_extrap_analyzer.py` (`7/7` pytest PASS); verified `Qwen3.8-27B` partial RoPE `32` pairs (`12/32` native >=128K) where `retrieval_band` cuts low-band phase error `-35.8%` @128K & kernel RMSE `-28.1%` @256K vs YaRN.
 
 - [ ] **LSA-QUALITY-32K-REHAB** [inference] Measure paired dense vs LSA sparse-attention task quality on `Qwen3.8-27B Q8_0` across the frozen 32k quality cohort using task accuracy and KLD (explicitly NOT greedy token-56 bit-exactness, which falsely dropped `LSA-CPU-SPARSE-E2E` despite KLD mean 0.0019).
       · done when: paired dense vs LSA accuracy delta, mean/p99 KLD, and KEEP-QUALITY/DROP-QUALITY verdict are filed to gate `LSA-CPU-SPARSE-REHAB` and `LSA-QUALITY-128K`
