@@ -40,6 +40,48 @@ topology:
   architect_general: {n_ctx: 196608, kv_quant: {k: q8_0, v: q8_0}}
 ```
 
+#### Urgent production fix — fast path first (`SCG-FASTPATH`)
+When live serving is wrong and the operator wants an urgent fix **now**, Phase 0
+MUST NOT offer only `(b)` the full pipeline package. Present both paths in strict
+order:
+
+- **(a) Operator-terminal fast-path relaunch (first):** give the operator the exact
+  target command and `argv` (kernel-store binary path, required `LD_LIBRARY_PATH`,
+  and exact server flags) to relaunch the broken server immediately from their
+  terminal and restore live serving now — without modifying any real repo tree
+  before phase 6.
+- **(b) Permanent stack-change package (behind it):** prepare the complete multi-repo
+  stack-change package (phases 1–9: scratch → preflight → operator signature →
+  apply → serving proof) immediately behind `(a)` so compiled priors and future
+  restarts match the fixed live serving state.
+
+**Anti-bundling refusal:** Phase 0 **explicitly refuses to bundle an unrelated
+lineup move** (or any opportunistic hygiene, cleanup, or model change) into an
+urgent production fix package unless the operator explicitly chooses to bundle it.
+Keep the urgent intent scoped strictly to the serving defect so review and operator
+signature stay narrow; file unrelated moves as separate intents. If an urgent fix
+hits a genuine operator decision (such as a VRAM or placement tradeoff), present
+the options immediately — never sit idle waiting in silence.
+Origin: [`INC-20261003-urgent-fix-slowed-by-bundling`](../../../docs/reference/agent-config/INCIDENT_LOG.md#inc-20261003-urgent-fix-slowed-by-bundling)
+(the `:8083` DFlash2 fix was delayed two days and widened to eight trust-boundary
+items by bundling an unrelated Qwen3-VL-30B move off the MI210 before landing first
+via operator-terminal relaunch with the permanent package behind it).
+
+#### Operator launch-recipe rulings — intake contract (`SCG-RULING-TO-FIELD`)
+At intake, any operator ruling that names a **launch recipe** ("use X for model Y"
+— e.g., quant, flags, drafter, KV type, placement, or env knob) MUST be treated as
+a **stack-change intent**, never stranded as handoff prose:
+
+- Land the ruling as a **registry field plus a compile check** that fails closed on
+  drift (e.g., `DRAFT-SEL-1`'s master `drafters` + topology `drafter_selection`),
+  **or** as an **explicit open `- [ ]` task** tracking that registry field + compile
+  check when it cannot land in the current package.
+- **Never strand an operator recipe ruling in handoff prose.** The handoff carries
+  **only a pointer** to the stack-change package or to that open `- [ ]` task.
+Origin: [`INC-20261003-dflash2-ruling-never-compiled`](../../../docs/reference/agent-config/INCIDENT_LOG.md#inc-20261003-dflash2-ruling-never-compiled)
+(an operator DFlash2 ruling recorded only as handoff prose was silently overridden
+by `draft-mtp` across three subsequent stack updates for five weeks).
+
 ### 1 — scratch
 `scripts/scratch.sh` copies both repos' hand-edited sources to
 `/mnt/raid0/llm/tmp/stack-change-<ts>/`. Everything up to phase 6 happens there.
@@ -109,6 +151,17 @@ per repo, push, `ff-only` main.
 - **Never modify a real tree before phase 6.** A subagent was told exactly this
   on 2026-09-22 and then watched the main violate it, and correctly reverted
   work the operator had asked for.
+- **Never offer only the permanent package `(b)` for an urgent live-serving fix.**
+  Present `(a)` the operator-terminal fast-path relaunch with the exact target
+  `argv` first, then `(b)` the permanent stack-change package behind it
+  (`SCG-FASTPATH`).
+- **Never bundle an unrelated lineup move** (or opportunistic hygiene/model change)
+  into an urgent production fix package unless the operator explicitly chooses to
+  bundle it (`INC-20261003-urgent-fix-slowed-by-bundling`).
+- **Never strand an operator launch-recipe ruling ("use X for model Y") as handoff
+  prose.** Intake turns it into a registry field + compile check (or an explicit
+  open `- [ ]` task tracking both); the handoff carries only a pointer
+  (`SCG-RULING-TO-FIELD`).
 - **Never hand-edit a derived file.** DERIVATION.md lists them.
 - **Never run while another stack-change or kernel promotion holds the region or
   push lock.**
