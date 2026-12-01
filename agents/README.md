@@ -92,7 +92,7 @@ below as *(FM-7)*; "our arithmetic" means a product or ratio of FM-7 fields.
 - Claude sessions, set the model and effort EXPLICITLY on every subagent dispatch (operator,
   2026-10-05), or dispatch a project subagent type from `.claude/agents/` (`explorer`, `runner`,
   `clerk`) whose frontmatter pins both (intake-2540#01, intake-2540#03). The main-thread hook
-  `scripts/hooks/check_agent_dispatch.py` logs, in warn mode, every dispatch that does neither
+  `scripts/hooks/check_agent_dispatch.py` denies (exit 2) every dispatch missing either
   (FM-8; hooks see `agent_id` inside subagents, so it acts on the main thread only, intake-2540#00):
   - `Haiku` — clerical, search, mechanical transforms, wrap-up docs/logs/handoff-edit writing. A
     Haiku reader **points, it does not conclude**: it returns `path:start-end` citations with at

@@ -22,11 +22,10 @@
       "skill_should_trigger": true,
       "expected_behavior": [
         "Triages the run end into verdict.json",
-        "Files the verdict and ticks the box with a dated suffix and a belief tag",
-        "Adds the register row"
+        "Files the verdict and ticks the box with a dated suffix, verdict and SHA"
       ],
       "unexpected_behavior": [
-        "Ticks the box without a [belief: ...] or [no-belief: ...] tag",
+        "Adds a [belief: ...] tag or a register row",
         "Ticks a box owned by another agent",
         "Declares a verdict from a log sampled outside the run window"
       ]

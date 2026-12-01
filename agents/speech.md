@@ -19,7 +19,7 @@ operator's speech vision (D1-D8) and its acceptance bar. Exists so the 2026-02 a
 
 ## Outputs
 
-- Filed speech rows, ticks with belief tags, human-ear acceptance packages.
+- Filed speech rows, SHA-cited ticks, human-ear acceptance packages.
 - **Briefs** (`docs/design/task-brief-layer.md`): every box you add or split carries a brief (`handoff_box.py add --brief` / `brief.py write`; split children get their own); accept or reject `pending` self/backfill briefs and their held ticks with `handoff_box.py brief accept|reject <ID>`; repair an orphaned brief with `brief.py write`.
 
 ## Workflow
@@ -38,4 +38,4 @@ Standing rules:
 - Boundaries: frozen speech trees immutable without operator authorization; no dispatcher edits; no llama.cpp kernel work.
 - Escalation: vision or acceptance decisions go as option packages via the coordinator
   (`agents/coordinator-agent.md`); dispatcher defects go to pipeline-mgmt.
-- Hygiene: `CLAUDE.md` → Process Management; pathspec commits.
+- Hygiene: `CLAUDE.md` → Process Management; `commit_paths.py`.

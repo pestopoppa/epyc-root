@@ -2,7 +2,7 @@
 
 Update all documentation artifacts to reflect work completed in this session, commit changes, **push each affected repo to its remote**, and report the pushed commits.
 
-> **⚠ CADENCE — PER COMPLETED TASK, AS YOU GO.** The operator's BINDING rule of 2026-08-11 governs: **one task done = one wrap-up.** Run this routine at every completed task — not manual-trigger-only, not deferred to session end — and dispatch it to a subagent mid-flight when the session is already in new work. Exactly two BROAD, DESTRUCTIVE steps stay on the **operator cadence** and run ONLY inside an operator-invoked `/wrap-up`: Step 3 index **pruning** (deleting or archiving rows) and the Step 5 **wiki compilation sweep** — the operator wants those reviewed on a controlled, manually-chosen cadence. Everything else — progress report, checkbox sync, handoff updates, `Next action` cell refresh, agent log, pathspec commit and lane promotion — runs at EVERY completed task, autonomous and nightshift sessions included. No hook may ever run the FULL routine. Nothing may auto-trigger it — there is no `Stop`/`SessionEnd`/`PreCompact` hook, cron, or nightshift task that calls it, and there must not be one. A per-task wrap-up is invoked by the session doing the work, never by a hook. Autonomous, scheduled, or nightshift sessions **may commit progress directly** (a focused `git commit` of progress/handoff edits is fine and encouraged for checkpointing) but must **NOT** run the two operator-cadence steps. Every wrap-up, and every checkpoint commit, is bound by the **checklist-sync gate** and the **belief-capture gate** in Step 2: any handoff edit that records completed or newly-discovered work must flip/add the corresponding `- [ ]`/`- [x]` checkboxes, not just append prose — the dashboard's progress metric counts checkbox state only. Cadence contract: `agents/shared/SESSION_LIFECYCLE.md` → *Wrap-up cadence*. (ruling 2026-08-16, `handoffs/active/coordination-and-churn-pipeline.md` P1-3a)
+> **⚠ CADENCE — PER COMPLETED TASK, AS YOU GO.** The operator's BINDING rule of 2026-08-11 governs: **one task done = one wrap-up.** Run this routine at every completed task — not manual-trigger-only, not deferred to session end — and dispatch it to a subagent mid-flight when the session is already in new work. Exactly two BROAD, DESTRUCTIVE steps stay on the **operator cadence** and run ONLY inside an operator-invoked `/wrap-up`: Step 3 index **pruning** (deleting or archiving rows) and the Step 5 **wiki compilation sweep** — the operator wants those reviewed on a controlled, manually-chosen cadence. Everything else — progress report, checkbox sync, handoff updates, `Next action` cell refresh, agent log, pathspec commit and lane promotion — runs at EVERY completed task, autonomous and nightshift sessions included. No hook may ever run the FULL routine. Nothing may auto-trigger it — there is no `Stop`/`SessionEnd`/`PreCompact` hook, cron, or nightshift task that calls it, and there must not be one. A per-task wrap-up is invoked by the session doing the work, never by a hook. Autonomous, scheduled, or nightshift sessions **may commit progress directly** (`scripts/coordination/churn/checkpoint.py` is the one-command checkpoint for a finished task) but must **NOT** run the two operator-cadence steps. Every wrap-up, and every checkpoint commit, is bound by the **checklist-sync gate** in Step 2: any handoff edit that records completed or newly-discovered work must flip/add the corresponding `- [ ]`/`- [x]` checkboxes, not just append prose — the dashboard's progress metric counts checkbox state only. Cadence contract: `agents/shared/SESSION_LIFECYCLE.md` → *Wrap-up cadence*. (ruling 2026-08-16, `handoffs/active/coordination-and-churn-pipeline.md` P1-3a)
 >
 > **Narrow standing exception (retained from the other merge side, written against the previous
 > MANUAL-TRIGGER-ONLY cadence).** `agents/auditor-main.md` authorizes the audit role to run this
@@ -19,7 +19,7 @@ Update all documentation artifacts to reflect work completed in this session, co
 | Step | Every completed task | Operator-invoked `/wrap-up` only |
 |---|---|---|
 | 1. Progress report | ✅ | |
-| 2. Handoff updates · checklist-sync gate · belief-capture gate · derived-actionables gate | ✅ | |
+| 2. Handoff updates · checklist-sync gate · derived-actionables gate | ✅ | |
 | 3. `Next action` cell refresh · a row for a handoff created this session · `index_state.py` + `--check` | ✅ | |
 | 3. Index **pruning**: deleting or archiving rows, and handoff compaction | | ✅ |
 | 4 / 4b. Repo docs · README staleness check and refresh | ✅ | |
@@ -92,65 +92,13 @@ serialization: the coordination runtime plane (session bus, `logs/`), the sub-re
 `repos/*` (symlinks OUT of every worktree — `epyc-orchestrator` and `epyc-inference-research`
 are still one shared clone), and the shared-surface steps named in the lease below.
 
-### ⚠ `git commit -- <path>` BYPASSES THE INDEX — this is the collision mechanism
+### Commit with `scripts/git/commit_paths.py`
 
-`git commit -- <paths>` commits the **working-tree** state of those paths, ignoring what you
-staged. In a shared file that means it sweeps up **a peer's uncommitted hunks in that same
-file** and publishes them under your name and message (proven: commit `dada0bbc` — appendix).
-
-Lane worktrees dissolve it for ordinary work-plane files (a peer's edits are in *their*
-working tree, not yours). It is still live for anything in the shared clone and for the
-sub-repos. So, whenever you commit a file another session may be editing:
-
-```bash
-git diff -- <file>          # LOOK FIRST. Any hunk here that is not yours will ride along.
-```
-
-If the file holds someone else's hunks, do **not** widen the pathspec — stage only your own
-and commit the index:
-
-```bash
-git diff -- <file> > all.patch           # split out your hunks (or use `git add -p`)
-git apply --cached mine.patch            # stage exactly yours
-git commit -m "..."                      # NO pathspec: commits the index, not the worktree
-```
-
-`git add -A` is forbidden in every shared tree, always.
-
-**Even a clean `git add <mine> && git commit` RACES a peer's live staging — use a private
-index when another session is staging concurrently.** The pathspec warning above covers sweeping
-a peer's *worktree*; this is the sibling hazard on the *index*: between your `add` and your
-`commit`, a parallel session can stage files into the shared index, and your commit publishes
-them under your name. Measured 2026-08-21, three incidents in one afternoon across two sessions —
-two commits in a row swept a peer's staged files (the second *during the repair of the first*),
-and a third session's ordinary commit would have swept eight files had it not switched patterns.
-When any session may be staging, commit through a private index; it cannot race by construction:
-
-```bash
-TMPIDX=$(mktemp)
-GIT_INDEX_FILE=$TMPIDX git read-tree HEAD          # private index = HEAD exactly
-GIT_INDEX_FILE=$TMPIDX git add -- <your files>
-TREE=$(GIT_INDEX_FILE=$TMPIDX git write-tree); rm -f $TMPIDX
-git update-ref refs/heads/<branch> "$(git commit-tree $TREE -p HEAD -m "...")"
-git reset -q -- <your files>   # sync the shared index for THESE paths (update-ref alone leaves it stale; LOOP-47 hook blocks the bare form)
-```
-
-The shared index is never touched, so the peer's staging survives intact — verify afterwards with
-`git diff --cached --name-only`, which should still show exactly their set.
-
-**And a pathspec-less `git commit` publishes whatever the shared index HOLDS — which may be STALE.**
-This is the mirror image of the hazard above, and it bites in the opposite direction: the pathspec form
-sweeps a peer's *worktree*, while the index form publishes an *old snapshot*. Measured 2026-09-08 in a lane
-worktree: the shared index held a copy of three files that pre-dated the working tree by **365 lines**, so a
-pathspec-less commit would have silently reverted them while reporting success. Two habits close it, and
-they are complementary — use both:
-
-1. **Commit through the private index above**, so the commit can only ever contain the paths you named.
-2. **After committing, `git reset -q -- <the same paths>`**, so a stale staged copy of your own files
-   cannot be resurrected by a later index-based commit — yours or anyone's.
-
-`git diff --cached --stat` before any pathspec-less commit is the one-command version of this check: if it
-shows files you did not just stage, do not commit the index.
+Commit with `python3 scripts/git/commit_paths.py -m "<msg>" -- <your files>` (its docstring has the
+mechanism). It commits exactly the named files through a private index, so a peer's staged work in
+other files cannot ride along, and it resets the real index for those paths only. Run
+`git diff -- <file>` first: a hunk in a named file that is not yours still rides along. Never
+`git commit -- <paths>`, a pathspec-less `git commit`, or `git add -A` in a shared tree.
 
 **`git stash` is unsafe in the shared clone while daemons are writing.** It captures untracked
 files too, and the runtime plane (`logs/`, `coordination/session-bus/`, `share/`) gains files
@@ -340,14 +288,13 @@ An exit code is not a result. Before ticking anything, run the checklist in
 `.claude/skills/inference-backlog-scheduling/references/post-measurement-analysis.md`: read the
 verdict, judge the metric against its predeclared rule and direction, classify the row
 (capability / performance / reject / correctness-only / invalid), add a dated result sub-bullet to
-the owning box (tick it only when fully met), file follow-up child boxes, add a progress line, note
-belief projection readiness in the `VB-*` task, and list committed-conclusion and wiki candidates.
+the owning box (tick it only when fully met), file follow-up child boxes, add a progress line, and list wiki candidates.
 The Output Format states what each result means, never only "passed". Origin: 10-27, KVU-16b,
 CH-26a and the night chain were reported "passed" with no verdict read.
 
 **Checklist-sync gate (required — do not skip to Step 3 until it passes).** The handoff dashboard's progress metric counts *checkbox state only*; narrative prose is invisible to it. For every handoff this session advanced:
 
-1. **Flip completed tasks — through the ONE tick writer.** A tick ends with the ONE suffix `✅ YYYY-MM-DD [belief: …|no-belief: …] <verdict>` (handoff standard decision 1, 2026-11-19). Write it with `scripts/coordination/churn/wrapup.py` (turn record `ticks` + `belief` + `verdict`; a result tick — `cc`/`clm_*` — must carry a verdict) or `/log` for a checkpoint; `flip_checkbox.py` is their internal primitive, not an agent tool. Never hand-write `✅ date (note)`. Ticks are resolved by the box's TEXT (its first line), never by line number. The timeline generator prefers these in-file dates over commit dates. **A tick is refused when the box's `done when` is machine-checkable and the evidence fails it** (handoff standard C2, `scripts/handoffs/done_when.py`; the same rule runs in `wrapup.py`, `/log completed` and `file_result.py`): put the evidence in the record — `evidence: {verdict, paths, commands: [{cmd, rc}], artifact_class}` — and when the done-when names an artifact class, name an artifact OF that class (`kernels/production/*` is never "loop-built"; a champion / `ak-*` build receipt is). A free-text done-when proceeds and is recorded as `done_when: unchecked` in the report; so does a command done-when (`pytest …`) unless the record lists that command with its rc in `evidence.commands` — nothing is executed at tick time. A `done when: verdict …` box REQUIRES the tick's `verdict`. A filed row whose result misses the done-when keeps `tick_refused` in its `filing-done/<row>.verdict.json`.
+1. **Flip completed tasks — through the ONE tick writer.** A tick ends with the ONE suffix `✅ YYYY-MM-DD <verdict>` (handoff standard decision 1, 2026-11-19); a result tick states its verdict or number on that line plus the commit SHA or artifact path, and carries no belief tag (CLAUDE.md Reset Directive). Write it with `scripts/coordination/churn/checkpoint.py` (or `wrapup.py` for a multi-box turn) or `/log` for a checkpoint; `flip_checkbox.py` is their internal primitive, not an agent tool. Never hand-write `✅ date (note)`. Ticks are resolved by the box's TEXT (its first line), never by line number. The timeline generator prefers these in-file dates over commit dates. **A tick is refused when the box's `done when` is machine-checkable and the evidence fails it** (handoff standard C2, `scripts/handoffs/done_when.py`; the same rule runs in `wrapup.py`, `/log completed` and `file_result.py`): put the evidence in the record — `evidence: {verdict, paths, commands: [{cmd, rc}], artifact_class}` — and when the done-when names an artifact class, name an artifact OF that class (`kernels/production/*` is never "loop-built"; a champion / `ak-*` build receipt is). A free-text done-when proceeds and is recorded as `done_when: unchecked` in the report; so does a command done-when (`pytest …`) unless the record lists that command with its rc in `evidence.commands` — nothing is executed at tick time. A `done when: verdict …` box REQUIRES the tick's `verdict`. A filed row whose result misses the done-when keeps `tick_refused` in its `filing-done/<row>.verdict.json`.
 2. **Add tasks discovered mid-flight — in the box grammar, under `### Backlog`.** Any new work item that emerged this session (follow-ups, blockers-turned-tasks, scope found while implementing) gets its own box in the OWNING handoff, written with:
 
    ```bash
@@ -358,7 +305,7 @@ CH-26a and the night chain were reported "passed" with no verdict read.
    ```
 
    It lands at the bottom of the track's `### Backlog` (created if missing; a file without `## Track:` is one implicit track). `· done when:` is REQUIRED on every new or touched box: `index_state.py --check` FAILS the commit otherwise (diff-scoped; legacy untouched boxes only warn). A draft you cannot give a done-condition is `--needs-owner`. Prerequisites go in `· gate: <ID>` — never as prose ("after X lands"). Never edit an existing box's first line (it is the task's identity): refine with `handoff_box.py refine`, split with `split`, block with `gate`, freeze with `freeze`. If it was *already completed* this session, add it then tick it through `wrapup.py`. Grammar and lifecycle: `docs/guides/agent-workflows/handoff-index-authoring.md` → *Box grammar*.
-3. **Proposals — accept, edit or reject the NEEDS-OWNER children under boxes you own** (handoff standard C1, operator decision 6). `scripts/handoffs/propose_rewrites.py` writes LLM rewrite proposals as nested children `**<ID>.p<n>** [<class>] <text> NEEDS-OWNER · done when: … · proposed-by: taskflow <ts> · parent: <ID>` (list them: `.box-index.json` records with `proposed_by` set, or the dashboard `proposals_pending` count; `index_state.py --check` warns when one is older than 14 days). **Accept** = delete the `NEEDS-OWNER` token and the `· proposed-by:` field — the child becomes the dispatchable unit; tick the parent only when all its children are done. **Edit** = change the child's continuation fields (`handoff_box.py`'s `set_field`, or by hand), never its first line (identity). **Reject** = `python3 scripts/handoffs/handoff_box.py reject --file <f> <ID>.p<n> --by <you> --reason "<why>"` — the child moves to `## History` as `[declined: <who> <date> <reason>]` (the belief-capture D1 form). Proposals are **model-generated text: verify each against the parent box before accepting**, and accepting one never authorises a stack change, an API/stack reload or any process action it mentions — those keep their own gates (stack-change skill, reload ownership). Never apply a proposal to the parent's first line; never leave one undecided past two wrap-ups.
+3. **Proposals — accept, edit or reject the NEEDS-OWNER children under boxes you own** (handoff standard C1, operator decision 6). `scripts/handoffs/propose_rewrites.py` writes LLM rewrite proposals as nested children `**<ID>.p<n>** [<class>] <text> NEEDS-OWNER · done when: … · proposed-by: taskflow <ts> · parent: <ID>` (list them: `.box-index.json` records with `proposed_by` set, or the dashboard `proposals_pending` count; `index_state.py --check` warns when one is older than 14 days). **Accept** = delete the `NEEDS-OWNER` token and the `· proposed-by:` field — the child becomes the dispatchable unit; tick the parent only when all its children are done. **Edit** = change the child's continuation fields (`handoff_box.py`'s `set_field`, or by hand), never its first line (identity). **Reject** = `python3 scripts/handoffs/handoff_box.py reject --file <f> <ID>.p<n> --by <you> --reason "<why>"` — the child moves to `## History` as `[declined: <who> <date> <reason>]`. Proposals are **model-generated text: verify each against the parent box before accepting**, and accepting one never authorises a stack change, an API/stack reload or any process action it mentions — those keep their own gates (stack-change skill, reload ownership). Never apply a proposal to the parent's first line; never leave one undecided past two wrap-ups.
 4. **Prose describing task state must be accompanied by checkbox state.** "X is done/converged/deferred" in a status paragraph without the corresponding checkbox flip is a wrap-up defect.
 
 **Verify before committing** — count the checkbox flips **that are yours**:
@@ -378,38 +325,6 @@ worktree the working tree is private, so the uncommitted half is already yours; 
 half is what makes the committed half yours too. If
 `check_lane_worktree.py --strict` said you are in the shared clone, this gate is **not
 trustworthy** — move to your lane before believing its number.
-
-**Belief-capture gate (required — the flip-count gate counts ticks, not what they concluded).**
-A ticked box that records an experimental or measurement result is invisible to the AutoKernel and
-AutoPilot planners unless it reaches the belief ledger. Every result tick added on this lane carries
-exactly one of these on its checkbox line, and states its verdict or number on that line, not only
-in a prose block below:
-
-- `[belief: clm_<id>]`: a native adapter projected the run; cite its claim.
-- `[belief: cc]`: there is no native adapter, and this line is the committed conclusion. Its
-  register row is added in the same commit once the register exists (VB-CC-PILOT:
-  `cli.py conclusion add`, not landed yet). Until then the marker alone makes the tick findable.
-- `[no-belief: <reason>]`: for example `not-a-result`, `build/landing`, `tooling-repair`,
-  `native-pending:<VB-task>`.
-
-Design and the result-tick definition: `docs/design/committed-conclusions-belief-capture-2026-10-25.md` §7.
-The checker `scripts/handoffs/belief_capture_check.py` is ADVISORY in `scripts/hooks/pre-commit.extras`
-(LOOP-50; blocking 2026-11-02, back to advisory by operator decision 2026-11-03): it warns and never
-refuses a commit (`--strict` refuses, manual use only). Every new tick should carry one of the three
-tags on its item, and every dropped open box a re-add, `[moved: <path>]` or
-`[declined: <who> <YYYY-MM-DD> <reason>]`. A fold that moves boxes verbatim passes. The warning names
-each line and the tag it needs; fix them before you commit. To preview the
-lane's committed half before you commit:
-
-```bash
-# From inside YOUR lane worktree; same scoping as the flip-count gate.
-python3 scripts/handoffs/belief_capture_check.py --range "$(git merge-base main HEAD)..HEAD" --no-receipts --report
-```
-
-Report the count of result ticks as cited / cc / declined in the wrap-up output. A
-`native-pending` tick that survives two consecutive wrap-ups has failed the Act, Don't Defer
-recurrence check: run the ingest, or switch the tick to `[belief: cc]`. This gate never ingests;
-ingest stays event-driven (Step 5b).
 
 **Derived-actionables gate (required — the flip-count gate cannot see this).** The flip-count gate catches un-flipped checkboxes; it has no counterpart for conclusions that never became checkboxes at all. Measured: the 2026-07-21 audit — appendix. Before committing, sweep the session's own output (deep-dive results, sub-agent reports, analysis sections appended to handoffs) for every "we could/should/worth X" sentence and give each one exactly one of:
 
@@ -577,13 +492,6 @@ tracked manifest is missing or unreadable rather than guessing.
 4. Keep compilation incremental — only process sources whose content hash differs from the
    tracked `wiki/source_manifest.json`.
 
-### 5b. Belief-ledger freshness CHECK (report only, never ingest here)
-
-Run `python3 scripts/vidya/cli.py sync --check` and put its one line in the report. Exit 1 = the
-canonical ledger (`/mnt/raid0/llm/state/vidya/ledger.jsonl`) lags the intake index; say so and name
-the lag, but do NOT ingest as a wrap-up step -- ingest is event-driven (intake persistence, the
-post-commit hook on main, `index_state.py` citation phase).
-
 ### 6. Agent Log
 
 If agent logging was active, ensure `agent_task_end` was called for all open tasks.
@@ -592,9 +500,7 @@ If agent logging was active, ensure `agent_task_end` was called for all open tas
 
 - **Commit on your own lane branch, inside your own lane worktree.** `lane/<agent>` in
   `/mnt/raid0/llm/worktrees/mains/<agent>` — never in the shared clone, never on `main`
-  directly. Your working tree is private there, which is what makes an ordinary
-  `git commit -- <paths>` safe again for work-plane files (re-read the pathspec warning at the
-  top for the cases where it still is not: the shared clone and the sub-repos).
+  directly. Commit with `scripts/git/commit_paths.py` (see *Commit with* above).
 - Commit documentation updates in each affected repo separately (root, orchestrator, research, etc.)
 - Use descriptive commit messages summarizing what the session accomplished
 - **Push each affected repo after committing** — never leave a wrap-up with unpushed commits. This is the historical failure mode: work was committed but never reached GitHub (or only reached a non-default branch), so it never registered as a contribution. Push the current branch to its upstream: `git -C <repo> push`.

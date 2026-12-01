@@ -1,12 +1,12 @@
 ---
 name: row-owner-loop
-description: The row OWNER's loop in rowflow — scaffold and lint a measurement row, publish and PROVE it queued, arm one zero-token owner watcher, triage a run end into verdict.json, file it, tick the box with a belief tag and a register row, brief subagents with the versioned hard rules, verify every hand-back claim, and drive multi-phase programs and ratify bundles to a deliverable. Use when your session publishes epyc.row.v3 rows, waits on smokes or grants/<id>.ended, files verdicts, ticks result boxes, or dispatches subagents to build kernels/rows. Not for bin packing, keeper or grant-writer internals (inference-backlog-scheduling) or job-side launcher rules (compute-fillers.md).
+description: The row OWNER's loop in rowflow — scaffold and lint a measurement row, publish and PROVE it queued, arm one zero-token owner watcher, triage a run end into verdict.json, file it, tick the box with its verdict and evidence, brief subagents with the versioned hard rules, verify every hand-back claim, and drive multi-phase programs and ratify bundles to a deliverable. Use when your session publishes epyc.row.v3 rows, waits on smokes or grants/<id>.ended, files verdicts, ticks result boxes, or dispatches subagents to build kernels/rows. Not for bin packing, keeper or grant-writer internals (inference-backlog-scheduling) or job-side launcher rules (compute-fillers.md).
 ---
 
 # Row Owner Loop
 
-prepare → lint → publish → **prove queued** → watch → triage → file → tick (+belief, +register) →
-re-arm. Each step below is one paragraph plus its command; detail lives in `references/`.
+prepare → lint → publish → **prove queued** → watch → triage → file → tick →
+re-arm. Steps 2-4 are ONE blocking command, `scripts/coordination/rowflow/submit_wait.py <spec.json>` (or `--attach <row-id>`; states and exit codes in its docstring); the manual steps below are the fallback. Detail lives in `references/`.
 Canonical protocol (do not restate it): `docs/guides/agent-workflows/compute-fillers.md` (launcher,
 job side, publishing), `docs/guides/agent-workflows/backlog-churn-flow.md` (flow, the one rule no
 gate may break), `.claude/skills/inference-backlog-scheduling/` (bins, keeper, STATUS/ETA format).
@@ -63,7 +63,7 @@ hand-kept exclusions. Re-arm after every event. Never hand-roll per-row `until` 
 `<row>/verdict.json` (DROP/FUTILITY*/STOPPED/rc75/rc143 → inconclusive or fail, never pass; the
 rationale must cite numbers). Review the draft against the pre-registered RULE, edit, then
 `python3 $S/runend.py <row> --file` — it files from a pinned detached `origin/main` worktree,
-confirms `filing-done/<row>.FILED`, and prints the tick-line draft with its belief tag.
+confirms `filing-done/<row>.FILED`, and prints the tick-line draft (drop its `[belief: cc]` tag).
 
 **No result → no claim** (operator ruling 2026-11-21). A row that never produced a FINISHED RESULT
 (no RESULT, job not ended rc 0, or `complete:false`) is filed **SUPERSEDED** when a successor row exists,
@@ -79,11 +79,7 @@ named answer — and split futility as `FUTILITY_HARNESS_<WHY>` (inconclusive) v
 ## 5. Tick
 Re-read the box's own done-when text before ticking; a result on a different binary/tree than the
 box names is a note, not a tick (§2.12). The tick line states the verdict and numbers on the line,
-names the row id and commit, and carries `[belief: clm_<id>]`, `[belief: cc]` or
-`[no-belief: <reason>]` (`agents/shared/SESSION_LIFECYCLE.md` → *Two axioms*). A `[belief: cc]`
-tick gets its register row in the same or the next commit: `python3 scripts/vidya/cli.py
-conclusion add --path … --line … --ref origin/main --stated-json … --actor <id>` (rows only from
-numbers on the line). `runend.py --check-cc <file.md>` lists cc ticks with no register row.
+names the row id and the commit SHA or artifact path, and carries no belief tag (CLAUDE.md Reset Directive).
 The tick path enforces the done-when (handoff standard C2, `scripts/handoffs/done_when.py`):
 `file_result.py` FILES a result whose verdict/file/artifact-class does not meet the box's done-when but
 does NOT tick it (stderr `TICK-REFUSED`, `tick-refused` notify to the owner); `wrapup.py` and `/log`

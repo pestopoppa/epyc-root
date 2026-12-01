@@ -297,15 +297,6 @@ only a reason specific to that entry (duplicate of a dived entry, source unreach
    **`handoffs_updated` and `handoffs_created` stay `[]`** — Stage 4 fills them when writes land.
    Full field list and the verification lifecycle: `references/intake-schema.md`.
 
-   **Then fold the index into the belief ledger (producer-time ingest), once the entries are on
-   origin/main (after the serialized push):** `python3 scripts/vidya/cli.py sync --quiet`. Its
-   default source is `git fetch` + `origin/main:research/intake_index.yaml` (merged truth, any cwd),
-   so an unmerged local copy is never ingested; ledger appends are irreversible. Use
-   `sync --from-worktree` only for a deliberate pre-merge preview. It is idempotent and append-only
-   (~20 s for a large delta, 0.2 s when nothing changed) and writes the one canonical ledger
-   `/mnt/raid0/llm/state/vidya/ledger.jsonl`, not a repo file. Re-run after Stage 2 dive writes and
-   Stage 4 land on main. The optional post-commit hook is only a safety net.
-
 3. **The unverified contract.** No number, quoted metric, or named mechanism from a
    `stage1-unverified` entry may be quoted in a Stage-3 plan item or a handoff task. It must first be
    promoted to `verification: dive-verified` by a Stage-2 dive. Two invented citations reached the
@@ -417,8 +408,7 @@ Begins only when the operator names the intakes. Never self-trigger.
   OUR runs, verify the run command emits a compact end-of-log summary and an echo of its effective
   config. If it does not, the finding is "not judgeable", not a number. Two named rules: **never
   write a metric you have not read out of a run's own output**, and **truncated output is not
-  evidence of absence**. (orx-evidence pattern, intake-883#record; the intake-side expression of the
-  belief-kernel write-side rule.)
+  evidence of absence**. (orx-evidence pattern, intake-883#record.)
 - **Pin `lane_head` and run `dive_preflight.py` first.** Main runs
   `python3 .claude/skills/research-intake/scripts/dive_preflight.py --root <lane worktree> --fetch`
   before dispatch; it refuses (exit 1) if the root is the shared clone or HEAD is behind origin/main.
@@ -634,7 +624,7 @@ After distillation, build ONE plan covering:
    bytes Stage 4 writes. Boxes land at the bottom of the track's `### Backlog`, never at an arbitrary
    section. Refining an existing box = a NEW ID via `handoff_box.py refine` carrying
    `previous_task_text` (the old first line is never edited). Anything a dive already settled is a box
-   added then ticked with the ONE suffix `✅ YYYY-MM-DD [belief: …|no-belief: …] <verdict>`.
+   added then ticked with the ONE suffix `✅ YYYY-MM-DD <verdict>`.
    **Every box must pass `task_lint` dispatch** (handoff standard C1): explicit `[class]` tag, `· done when:`
    (unless drafted NEEDS-OWNER), `· gate:` stated (`none` is explicit), every `· inputs:` path existing.
    `validate_intake.py` (Stage 4) refuses the filing otherwise (`intake_box_lint`), so intake never emits a
@@ -789,7 +779,7 @@ silently into the diff. Then:
   track's `### Backlog`, refuses a reused ID, and never touches another box's first line); hand edits
   only where the tool cannot express the record, and then in the same grammar. `index_state.py --check`
   fails a new box without `· done when:`. Anything already done is ticked through
-  `scripts/coordination/churn/wrapup.py` with the ONE suffix `✅ YYYY-MM-DD [belief: …|no-belief: …] <verdict>`.
+  `scripts/coordination/churn/wrapup.py` with the ONE suffix `✅ YYYY-MM-DD <verdict>`.
 - A NEW handoff from a stub: the stub below plus `**Row**`/`**Owner**`/`**Scratch**` header keys and one
   `## Track: <name>` with an empty `### Backlog`, so `handoff_box.py add` has a home for its boxes.
 - Stage only your own files. A parallel session may share this tree — never `git add` a shared

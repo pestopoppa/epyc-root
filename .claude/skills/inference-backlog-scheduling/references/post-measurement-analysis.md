@@ -1,7 +1,7 @@
 # Post-measurement analysis: mandatory after every row ends
 
 Why: an exit code says the process stopped. It does not say what was learned. A result that never
-reaches project context (the owning handoff, the belief kernel, the wiki, follow-up work) is a
+reaches project context (the owning handoff, the wiki, follow-up work) is a
 measurement run blindly.
 
 Origin: on 10-27 KVU-16b, CH-26a and the night chain were reported as "passed" with no verdict
@@ -28,9 +28,7 @@ granting the freed bin may go ahead first.
    (`- 2026-10-27: <metric> vs <rule> → <class>`). Tick the box only when its exit criterion is
    fully met, and file follow-up child `- [ ]` boxes.
 5. **Add a progress line** in `progress/YYYY-MM/YYYY-MM-DD.md`.
-6. **Belief.** Note the projection readiness in the matching `VB-*` task of
-   `handoffs/active/vidya-belief-substrate-program.md`, and list committed-conclusion register
-   candidates. The tick carries `[belief: …]` or `[no-belief: <reason>]`.
+6. **Evidence.** The tick carries the verdict and the commit SHA or artifact path (no belief tag).
 7. **Wiki.** List wiki-page candidates for the next compilation sweep.
 8. **Report the meaning.** Every status or progress report states what each result means, for
    example `KVU-16b: +3.1 % t/s vs ≥+2 % rule → performance keep`, and never only "passed" or

@@ -233,7 +233,7 @@ EVIDENCE_LINE = ("Evidence: cite by repo path + git object (commit/blob sha) or 
                  "blobs and files over 2000 lines).")
 #: Operator ruling 2 (2026-11-02): the worker persist is light; index files are regenerated centrally (index_regen.py).
 PERSIST_LINE = ("Persist = wrapup.py only: it ticks your boxes with the evidence sha, appends your progress file, commits your "
-                "paths (plus beliefs/wiki notes only if you produced findings) and pushes, then writes report.json. Never run "
+                "paths (plus wiki notes only if you produced findings) and pushes, then writes report.json. Never run "
                 "index_state.py, regenerate the master rollup or prune - one central writer owns the generated index files.")
 
 
@@ -439,12 +439,11 @@ context (rows, open boxes, your handoff's rank), not an order.
 ## Wrap-up contract — at EVERY task boundary, before you end any turn (CAF-2: ONE command)
 - Write ONE JSON: {{"slug": "{slug}", "state": "progress|ready|blocked|failed|idle|dropped", "task_text": "<what you did>",
   "ticks": ["<exact text of each handoff box you completed>"], "progress_md": "<the progress entry>", "paths": ["<files you
-  changed, lane-relative>"], "belief": "cc|clm_<id>|no-belief: <reason>", "message": "<commit subject + body>",
+  changed, lane-relative>"], "message": "<commit subject + body>",
   "question": null, "rows_published": ["<row ids>"], "next": "non-inference|inference|blocked|done",
   "blocked_by": ["<row ids, when next is blocked>"], "trailers": ["Co-Authored-By: ...", "Claude-Session: ..."]}} and run
   `python3 -I {WRAPUP} --json <file> --lane {lane_dir(slug)}`. It merges origin/main into your
-  lane, appends the progress entry (`progress/YYYY-MM/YYYY-MM-DD-handoff-{slug}.md`), ticks the boxes BY TEXT with the
-  belief tag, makes the pathspec commit with your trailers, pushes the lane to main through
+  lane, appends the progress entry (`progress/YYYY-MM/YYYY-MM-DD-handoff-{slug}.md`), ticks the boxes BY TEXT, makes the pathspec commit with your trailers, pushes the lane to main through
   `serialized_push.py`, proves `git cherry origin/main` empty, writes `{flags}/handoff-sessions/{slug}/report.json` (the
   DSH-1 record, with `wrapped_sha`) and prints `WRAPPED <sha>` as its last line - make that the LAST line of your reply.
   You never run progress/tick/commit/push/cherry by hand. The dispatcher reads report.json first and will NOT resume you

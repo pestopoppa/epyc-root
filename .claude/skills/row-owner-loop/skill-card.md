@@ -12,8 +12,7 @@ Layout follows the AMD skill-card plus `evals/evals.json` convention adopted fro
 | Tests | [`tests/test_row_owner_loop.py`](tests/test_row_owner_loop.py) |
 
 ## What it does
-Drives one `epyc.row.v3` measurement row from preparation to a filed verdict and a ticked box with a
-belief tag, and briefs/verifies subagents that build kernels or rows.
+Drives one `epyc.row.v3` measurement row from preparation to a filed verdict and a ticked box, and briefs/verifies subagents that build kernels or rows.
 
 ## When to use
 - Publishing a row, waiting on a smoke or `grants/<id>.ended`, filing a `verdict.json`, ticking a result box.
@@ -26,7 +25,7 @@ belief tag, and briefs/verifies subagents that build kernels or rows.
 
 ## Inputs and outputs
 - Inputs: a handoff box, a row spec, grant/run-end files.
-- Outputs: a published row, one armed zero-token watcher, `verdict.json`, a filed result, a ticked box with `[belief: …]`.
+- Outputs: a published row, one armed zero-token watcher, `verdict.json`, a filed result, a ticked box.
 
 ## Bundled resources
 `scripts/` (`row_scaffold.py` — retired shim over `scripts/coordination/rowflow/mk_ak_row.py`, the one row generator; `brief.py`, `runend.py`, `watch_rows.sh`), `references/` (hard rules, hand-back checklist, program plan, ratify prep, stop-doing).

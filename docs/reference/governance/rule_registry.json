@@ -334,7 +334,7 @@
    "rule": "Role files in agents/*.md keep the minimal schema.",
    "source": {
     "file": "CLAUDE.md",
-    "anchor": "Agents & Automation"
+    "anchor": "Agents and automation"
    },
    "enforcement_class": "hard",
    "enforcement_points": [
@@ -353,7 +353,7 @@
    "rule": "Local markdown references in governance files resolve.",
    "source": {
     "file": "CLAUDE.md",
-    "anchor": "Agents & Automation"
+    "anchor": "Agents and automation"
    },
    "enforcement_class": "hard",
    "enforcement_points": [
@@ -372,7 +372,7 @@
    "rule": "Editing benchmark files uses the /benchmark workflow.",
    "source": {
     "file": "CLAUDE.md",
-    "anchor": "Measurement & Claims"
+    "anchor": "Measurement, claims and debugging"
    },
    "enforcement_class": "soft",
    "enforcement_points": [
@@ -391,7 +391,7 @@
    "rule": "Editing a CLAUDE policy file keeps the accounting matrix in sync.",
    "source": {
     "file": "CLAUDE.md",
-    "anchor": "Agents & Automation"
+    "anchor": "Agents and automation"
    },
    "enforcement_class": "soft",
    "enforcement_points": [
@@ -410,7 +410,7 @@
    "rule": "Command-skills and packaged-skills stay aligned.",
    "source": {
     "file": "CLAUDE.md",
-    "anchor": "Agents & Automation"
+    "anchor": "Agents and automation"
    },
    "enforcement_class": "soft",
    "enforcement_points": [
@@ -448,7 +448,7 @@
    "rule": "A session in the shared clone is told so at birth.",
    "source": {
     "file": "CLAUDE.md",
-    "anchor": "Working-tree identity"
+    "anchor": "Shared checkout."
    },
    "enforcement_class": "soft",
    "enforcement_points": [
@@ -466,7 +466,7 @@
    "rule": "HEAD-changing commands refresh the KB-RAG index.",
    "source": {
     "file": "CLAUDE.md",
-    "anchor": "Progress Tracking"
+    "anchor": "Daily progress:"
    },
    "enforcement_class": "soft",
    "enforcement_points": [
@@ -630,7 +630,7 @@
    "rule": "A build path does not identify its binary; prove contents before reasoning from it.",
    "source": {
     "file": "CLAUDE.md",
-    "anchor": "A build path or directory name does not identify the binary"
+    "anchor": "A path or directory name does not identify the binary in it."
    },
    "enforcement_class": "prose",
    "enforcement_points": [],
@@ -641,7 +641,7 @@
    "rule": "Shell scripts use #!/bin/bash with set -euo pipefail.",
    "source": {
     "file": "CLAUDE.md",
-    "anchor": "Shell: `#!/bin/bash` with `set -euo pipefail`"
+    "anchor": "Shell style: `#!/bin/bash` with `set -euo pipefail`"
    },
    "enforcement_class": "prose",
    "enforcement_points": [],

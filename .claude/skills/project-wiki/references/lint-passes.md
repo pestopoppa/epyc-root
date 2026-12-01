@@ -45,6 +45,5 @@ Detailed documentation for each lint pass in `lint_wiki.py`.
 ## Passes 8-11: KT-1 knowledge-transparency passes (2026-11-02)
 
 `wiki_orphans`, `unsourced_bullets`, `conflicted_citations`, `contradictions` — see SKILL.md
-Operation 1 for semantics. `conflicted_citations` shells out to `vidya cite-check` so the lint and
-the gate cannot disagree; `unsourced_bullets` also scans `### Compiled Update` sections inside a
+Operation 1 for semantics. `conflicted_citations` is a non-Vidya check (no `cite-check`); `unsourced_bullets` also scans `### Compiled Update` sections inside a
 KT-4 `## Compile Log`, so restructuring a page never hides its unsourced bullets.

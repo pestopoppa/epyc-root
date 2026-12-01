@@ -176,7 +176,7 @@ Each Codex worker reads ONE generated file, `compute-flags/BACKLOG-<worker>.md` 
    the audit record. Then refresh the heartbeat and wrap up the task boundary.
 7. **Analyse every row that ended**, before the next operator report. An exit code is not a result:
    read the verdict, judge the metric against its predeclared rule and direction, classify the row,
-   then write the result into the owning handoff, the progress log, the belief task and the wiki
+   then write the result into the owning handoff, the progress log and the wiki
    candidates (`references/post-measurement-analysis.md`). Origin: 10-27, KVU-16b, CH-26a and the
    night chain were reported "passed" with no verdict read.
 

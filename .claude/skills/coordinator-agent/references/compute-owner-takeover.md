@@ -51,7 +51,7 @@ For each `filing-due.jsonl` line without a `.FILED`:
   identical failure series.
 - **Completed** (rc0/75/complete): read `result_path` and the PREDECLARED rule (manifest `decision_rule`, FILLERS row,
   owning handoff); run `.claude/skills/inference-backlog-scheduling/references/post-measurement-analysis.md`; dated
-  result sub-bullet with `[belief: cc]` (or `clm_<id>`), follow-up `- [ ]` boxes, tick only when the rule is fully met;
+  result sub-bullet citing verdict and SHA, follow-up `- [ ]` boxes, tick only when the rule is fully met;
   no predeclared rule ⇒ diagnostic observation, say so; never invent a threshold.
 - Fresh root worktree from `origin/main`; pathspec adds; `index_state.py --check` rc 0; push via
   `serialized_push.py --agent <owner-id> --push`; cherry empty; `worktree_gate.py remove`. Index-row edits are

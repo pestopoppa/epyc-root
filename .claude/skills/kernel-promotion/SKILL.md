@@ -111,12 +111,12 @@ found it before the window opened.
 `--apply` starts one server at a time and stops **the PID it captured**: SIGTERM, confirm
 dead, escalate to SIGKILL. It never matches a process name.
 
-## Step 3b' — fold gate record (Vidya)
+## Step 3b' — fold gate record
 
 **Mandatory Pre-Fold Check:** Before folding any branch into a promotion candidate, verify against the `NO-FOLD List` in [`docs/reference/kernel-manifests/README.md`](../../../docs/reference/kernel-manifests/README.md) (hard exclusions including `feature/tree-draft-v6`, `inf70/sync17-fix2`, and `inf70/retest1-fix1`).
 
-Every fold-gate launch (once for `cpu`, once for `gpu`) passes `--record-json` and is ingested
-afterwards; the text log alone is not ingestable. Tool: research `scripts/kernel_rnd/fold_gate/fold_gate.py`.
+Every fold-gate launch (once for `cpu`, once for `gpu`) passes `--record-json`; the text log alone is
+not a record. No Vidya ingest (quarantined). Tool: research `scripts/kernel_rnd/fold_gate/fold_gate.py`.
 
 ```bash
 RUN=<run-dir>
@@ -124,7 +124,6 @@ python3 /mnt/raid0/llm/epyc-inference-research/scripts/kernel_rnd/fold_gate/fold
   --base-image $STORE/<kind>-<old>/bin --new-image $STORE/<kind>-<new>/bin \
   --src-repo /mnt/raid0/llm/llama.cpp --base-commit <old sha> --cand-commit <new sha> \
   --record-json $RUN/fold_gate_record_<kind>.json
-python3 scripts/vidya/cli.py ingest champion-fold-gate --path $RUN --as-of <ts> --only-new
 ```
 
 ## Step 3c — gfx90a ISA audit, BEFORE any GPU timing (INF03-REGAUDIT-2)

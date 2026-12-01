@@ -48,10 +48,10 @@ manual wiki audit — run them as part of every lint:
 - `wiki_orphans` — wiki page with no inbound wiki link and absent from INDEX.md (WARNING).
 - `unsourced_bullets` — a `Compiled Update` bullet citing no `intake-NNN`, path/link or SHA:
   WARNING when its section has no Source References list, INFO when only section-sourced.
-- `conflicted_citations` — runs `scripts/vidya/cli.py cite-check` over `wiki/`; conflicted/overturned
-  citations are ERROR, dangling WARNING. An unavailable gate is a WARNING, never a silent pass.
-- `contradictions` — pending pairs in `data/vidya/contradiction_queue.jsonl`, filed by the KT-2 gate
-  (`scripts/vidya/contradiction_gate.py`); adjudication is the operator's, nothing auto-resolves.
+- `conflicted_citations` — non-Vidya check of `wiki/` `intake-NNN` citations against
+  `research/intake_index.yaml` (no `cite-check`); overturned citations are ERROR.
+- `contradictions` — pending pairs in an explicit contradiction JSONL queue, when one is given;
+  adjudication is the operator's, nothing auto-resolves.
 
 ### Operation 1b — Readable pages, edges, Obsidian view (KT-4)
 

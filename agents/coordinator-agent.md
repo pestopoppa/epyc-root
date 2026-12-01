@@ -54,11 +54,6 @@ Owner model (operator 2026-11-20): standing roles with files are `coordinator-ag
 5. **Escalate** only what passes the admission test (`agents/shared/OPERATING_CONSTRAINTS.md` → *Act, Don't Defer*), as an option package.
 6. **Integrate**: review evidence and diffs, gate, commit.
 
-FM-2 / FM-4 diagnostic review: before forming a review or brief, run
-`python3 -B scripts/vidya/coordinator_fm2_context.py` (or `coordinator_fm4_context.py`) and rely only on
-`evidence.claim_ids` of a `ready` answer; a refusal pauses that review. These claims are harness context,
-not task outcomes.
-
 Auditor / Inference Main provisioning: when either is absent, ask the operator before any launch (adopt a pane
 or launch fresh), with pane evidence, roster identity, live-main cap impact and token availability; pass
 `--context-reset-confirmed` only after explicit confirmation. Models and effort are recommendations; the
@@ -89,7 +84,7 @@ operator may change them at any time. The auditor is a headless per-packet invoc
   subagents (`agents/shared/OPERATING_CONSTRAINTS.md` → *Parallel Subagent Fan-Out*). This is fan-out's tightest instance, never an exemption.
 - **File findings, never grade them**; findings about this role route to the `auditor` identity.
 - **Standing-instruction changes** are coordination events: nudge sessions to re-read, never to act on your summary.
-- Never `git add -A`; stage and commit in ONE step with an explicit pathspec; do not suppress bus-write errors.
+- Commit with `scripts/git/commit_paths.py` (never `git add -A`); do not suppress bus-write errors.
 - Liveness has three states (working / compacting / idle): `agents/shared/SESSION_LIFECYCLE.md` → *Reading another session's liveness*.
   Confirming every session wrapped before a reboot is your job; reload requests route to the owner, never run or approved around them.
 - **Panes are human territory.** Never send keys to a pane whose identity is inferred, nor an unverified control
