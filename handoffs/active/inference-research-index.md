@@ -13,16 +13,16 @@
 | ID | Track | Handoff | Next action | Deps |
 |----|-------|---------|-------------|------|
 | INF-06 | autokernel research loop | [autokernel-loop.md](autokernel-loop.md) | Wire Leg 5 diff gate (fcffbd146) into actors.py ValidationBatch post-op-ak-hold; fold AK-BW-27B-ATTN-KV-CONCAT op ms + 8p into census | INF-48 |
-| INF-65 | autokernel aggregate candidate (champion) | [kernel-champion-and-promotion.md](kernel-champion-and-promotion.md) | Run 3p/16c-KLD gates on final C26 ce91b69d2/10817 stores (DS41F pure-CPU 90.66/84.30, IQ3_S VBMI ON, 4/4 split-K poison/tamper PASS) | INF-06, INF-50 |
-| INF-82 | autokernel akx program (keep gate + all dims) | [autokernel-akx-program.md](autokernel-akx-program.md) | Run r2 d32k/64k profile for Q38FN-INDEXER-TOPK-CPU (#13-#15 landed) & draft-FA sweep (#12b landed, W4096 rejected); QDEC r3 | INF-06, INF-65 |
+| INF-65 | autokernel aggregate candidate (champion) | [kernel-champion-and-promotion.md](kernel-champion-and-promotion.md) | Run C26 ce91b69d2/10817 3p/16c-KLD gates & C19-AK-H15-GATE-27B-A3B probe (PFXC-A4 verified absent) | INF-06, INF-50 |
+| INF-82 | autokernel akx program (keep gate + all dims) | [autokernel-akx-program.md](autokernel-akx-program.md) | Run Q38FN-INDEXER-TOPK-CPU r2 d32k/64k profile, draft-FA sweep & AKX-DONOR-REOPEN audit (AKX-WAVE64-REDUCE-CODEGEN closed) | INF-06, INF-65 |
 | INF-83 | v11 promotion checklist | [v11-promotion-checklist.md](v11-promotion-checklist.md) | Hold until operator v11 cutover; C26 ce91b69d2/10817 stores + 59536262b/ce91b69d2 + durable data/c26-campaign-20261130 logged | INF-65 |
-| INF-70 | cpu decode roofline program | [cpu-decode-roofline-program.md](cpu-decode-roofline-program.md) | Run 3p ABBA + 16c KLD on C26 ce91b69d2/59536262b (C26-IQK-VBMI-IQ23-SMOKE CLOSED: IQ3_S VBMI default ON 2.12x; #35h-cpu 515 GB/s) | INF-65 |
+| INF-70 | cpu decode roofline program | [cpu-decode-roofline-program.md](cpu-decode-roofline-program.md) | Finish C26-CPU-FA-SPLITKV-MAXN 48T/96T np4 d32k & 3p/16c-KLD gates on C26 ce91b69d2/59536262b | INF-65 |
 | INF-77 | deepseek v41 flash evaluation | [deepseek-v41-flash-evaluation.md](deepseek-v41-flash-evaluation.md) | Finish C24-MOE-CACHE-CPUSHARE-SMOKE paired verdict (POST1129-DS41-RECHECK CLOSED: pure-CPU 90.66 batched / 84.30 HTTP mmap t/s) | INF-48, RTG-58 |
 | INF-79 | conversation stack (speech) | [speech-and-multimodal.md](speech-and-multimodal.md) | Qualify the repaired STT5 offline scorer, retain filed WER, then finish STT3 acceptance and STT7 predictions | — |
-| INF-80 | exl3 cpu mi210 implementation | [quantization-and-low-bit.md](quantization-and-low-bit.md) | Run QUANT-SILIQWEN-GAUGE-SMOKE, EXL3-LB1b-C23 & EXL3-6c5a (direct Q8_0 GGUF streaming merge c8b68fb56 23/23 PASS) | — |
+| INF-80 | exl3 cpu mi210 implementation | [quantization-and-low-bit.md](quantization-and-low-bit.md) | Finish QUANT-SILIQWEN-GAUGE-SMOKE (--imatrix IQ4_XS + CPU timing), EXL3-LB1b-C23 & EXL3-6c5a (QUANT-LOOPCHK-1 closed) | — |
 | INF-45 | numa placement and contention program | [numa-placement-and-contention.md](numa-placement-and-contention.md) | Run POST1129-NUMA-TOPOLOGY Q38FN/A3B 96T sweep (DS41F mmap 4-node interleave recipe verified: 12.42s load, 84.30 t/s steady) | — |
-| INF-48 | rocm verify profile backend | [rocm-kernel-authoring.md](rocm-kernel-authoring.md) | Finish C26-GDN-SUBLAYER Arms 1-2 & RF7-MULTISEQ 3rd pair (C26-SPLITK-DETERMINISTIC-PLAN-1 CLOSED: 4/4 0xa5 poison/tamper PASS) | — |
-| INF-50 | speculative decoding mtp refresh | [speculative-decoding.md](speculative-decoding.md) | Close C24-MTP-KVONLY, LOOPED-QWEN38-K0 (#40a CPU pair + RFC landed) & SPEC-ID-NOISE-2 C/D (Q38FN 62.68/59.16, DS41F np4 47.36/49.49) | — |
+| INF-48 | rocm verify profile backend | [rocm-kernel-authoring.md](rocm-kernel-authoring.md) | Finish C26-GDN-SUBLAYER Arm 1 fusion, C25-RF7-V2-SHARED-KV d32k/128k & C24-HIP-DPP-REDUCE-SMOKE on C26 ce91b69d2 | — |
+| INF-50 | speculative decoding mtp refresh | [speculative-decoding.md](speculative-decoding.md) | Fix DF2 ABI bugs (qwen35.cpp/hybrid-iswa/speculative.cpp) & close C24-MTP-KVONLY, LOOPED-QWEN38-K0 & SPEC-ID-NOISE-2 C/D | — |
 | INF-59 | yarn context extension research | [long-context-program.md](long-context-program.md) | Run YARN-NATIVE-WINDOW-GATE; then the REPL-EMB-A7 file + bounded-read probe (harness-program.md); ≥256k YaRN parked until C8-1 | RTG-58 |
 
 ## Rows (generated)
