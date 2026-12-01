@@ -18,6 +18,7 @@ Operational detail for *how a kind of work is done* lives here, not in agent pro
 - `docs/guides/agent-workflows/filesystem-containment-guard.md` — the INC-20260823 mechanical guard: one shared scanner, two surfaces (Claude PreToolUse hook + opencode plugin), the CLASS A/B policy, and the operator ack/allowlist override forms
 - `docs/guides/agent-workflows/compute-fillers.md` — the filler protocol: `<block>_FREED`, `grants/<id>.grant`, build-role resumable STOP-file-honouring fillers killed by captured PID, registry `/mnt/raid0/llm/tmp/compute-flags/FILLERS.md`; no grant, no run; Codex NI client contract; packing/report skill `.claude/skills/inference-backlog-scheduling/` (calendar plan derived from `handoffs/active/backlog-priority.json`)
 - `docs/guides/agent-workflows/epyc-mi210-experiment-hygiene.md` — compact (<80-line) on-demand EPYC 9655 `E22` DDR5-5600 / MI210 `gfx90a` ROCm 6.2 experiment-hygiene checklist distilled from `intake-3106` + `MEASUREMENT.md`, explicitly excluding all 6 Zen 2 / GeForce inversions (OP-D3 option A)
+- `docs/guides/agent-workflows/cross-campaign-ops-rules.md` — three cross-campaign operational rules (`WRAP-6`): digest `.o` objects rather than linked `.so`, queue via `region-lock run` rather than polling, and verify `git bundle --all` ref counts against `git for-each-ref | wc -l`
 
 ## Design Rule
 
