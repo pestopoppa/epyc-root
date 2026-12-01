@@ -565,6 +565,170 @@ def count_archived_closed(active_path: Path, companions: list[Path]) -> int:
     return len(archived_closed)
 
 
+_INTAKE_REF_RE = re.compile(r"\bintake-(\d{3,5})\b", re.I)
+_BOX_ID_RE = re.compile(r"^\*\*([A-Za-z0-9_.:-]+)\*\*\s*(.*)")
+_RESEARCH_SUBJ_RE = re.compile(r"\b(research|intake|stage[- ]?4|x-distilled|mega-batch)\b", re.I)
+_ADD_OPEN_RE = re.compile(rf"^\+\s*{brc._BULLET}\[ \]\s*(.*)")
+_REM_OPEN_RE = re.compile(rf"^-\s*{brc._BULLET}\[ \]\s*(.*)")
+_ADD_DONE_RE = re.compile(rf"^\+\s*{brc._BULLET}\[[xX]\]\s*(.*)")
+
+
+def _clean_box_snippet(raw: str) -> tuple[str | None, str]:
+    s = " ".join(raw.strip().split())
+    m = _BOX_ID_RE.match(s)
+    if m:
+        bid, rest = m.group(1), m.group(2).lstrip("—:-· ")
+        return bid, (rest[:96] + "…" if len(rest) > 96 else rest)
+    s_plain = re.sub(r"[*`]", "", s)
+    return None, (s_plain[:96] + "…" if len(s_plain) > 96 else s_plain)
+
+
+def collect_inflow_stats(repo_root: Path, handoff_files: dict[str, Path]) -> dict[str, dict]:
+    """Classify per-handoff open-queue origin + 7d/48h inflows into research-intakes vs task follow-ups."""
+    out: dict[str, dict] = {}
+    for name, p in handoff_files.items():
+        open_intake = open_followup = 0
+        try:
+            lines = p.read_text(encoding="utf-8", errors="replace").split("\n")
+            for lineno, state, body, _ in brc._boxes(p):
+                if state == "x":
+                    continue
+                std = _box_std_state(lines, lineno)
+                if _ROLLUP.search(body) or std in ("rollup", "frozen"):
+                    continue
+                # Include indented continuation lines for this box
+                ind = len(lines[lineno - 1]) - len(lines[lineno - 1].lstrip())
+                cont = [body]
+                for nxt in lines[lineno:]:
+                    if not nxt.strip():
+                        continue
+                    if brc._BOX.match(nxt) or nxt.lstrip().startswith("#") or (len(nxt) - len(nxt.lstrip())) <= ind:
+                        break
+                    cont.append(nxt)
+                if _INTAKE_REF_RE.search("\n".join(cont)):
+                    open_intake += 1
+                else:
+                    open_followup += 1
+        except OSError:
+            pass
+        out[name] = {
+            "open_intake_backed": open_intake,
+            "open_followup_backed": open_followup,
+            "intake_7d": 0,
+            "followup_7d": 0,
+            "closed_7d": 0,
+            "intake_48h": 0,
+            "followup_48h": 0,
+            "closed_48h": 0,
+            "recent_intakes": [],
+            "recent_followups": [],
+        }
+
+    now_ts = int(datetime.now(timezone.utc).timestamp())
+    cutoff_48h = now_ts - 48 * 3600
+    try:
+        raw = subprocess.check_output(
+            [
+                "git", "-C", str(repo_root), "log", "--since=7.days", "--no-merges",
+                "--format=COMMIT|%H|%ct|%cs|%s", "-p", "--",
+                "handoffs/active/*.md", "handoffs/blocked/*.md",
+            ],
+            stderr=subprocess.DEVNULL,
+            text=True,
+            errors="replace",
+            timeout=30,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return out
+
+    for cchunk in raw.split("COMMIT|")[1:]:
+        header, _, patch = cchunk.partition("\n")
+        parts = header.split("|", 4)
+        if len(parts) < 4:
+            continue
+        sha, cts_s, cdate, subj = parts[0], parts[1], parts[2], parts[3]
+        # Skip one-time bulk structural slimming reset b1a257df1
+        if sha.startswith("b1a257df1"):
+            continue
+        try:
+            cts = int(cts_s)
+        except ValueError:
+            cts = 0
+        in_48h = cts >= cutoff_48h
+        is_res_subj = bool(_RESEARCH_SUBJ_RE.search(subj))
+
+        for fchunk in patch.split("diff --git a/"):
+            if not fchunk.strip():
+                continue
+            fm = re.match(r"handoffs/(?:active|blocked)/([^\s]+\.md)\s", fchunk)
+            if not fm:
+                continue
+            fname = fm.group(1)
+            rec = out.get(fname)
+            if rec is None:
+                continue
+            flines = fchunk.splitlines()
+            rem_open_keys: set[str] = set()
+            for ln in flines:
+                rm = _REM_OPEN_RE.match(ln)
+                if rm:
+                    rem_open_keys.add(" ".join(rm.group(1).split())[:80].casefold())
+
+            i = 0
+            while i < len(flines):
+                ln = flines[i]
+                dm = _ADD_DONE_RE.match(ln)
+                if dm:
+                    dkey = " ".join(dm.group(1).split())[:80].casefold()
+                    if any(dkey[:36] in rk for rk in rem_open_keys):
+                        rec["closed_7d"] += 1
+                        if in_48h:
+                            rec["closed_48h"] += 1
+                    i += 1
+                    continue
+                om = _ADD_OPEN_RE.match(ln)
+                if om:
+                    okey = " ".join(om.group(1).split())[:80].casefold()
+                    block = [om.group(1)]
+                    j = i + 1
+                    while j < len(flines) and flines[j].startswith("+") and not flines[j].startswith("+++"):
+                        nxt = flines[j][1:]
+                        if brc._BOX.match(nxt) or nxt.lstrip().startswith("#"):
+                            break
+                        block.append(nxt)
+                        j += 1
+                    if okey not in rem_open_keys and not _ROLLUP.search(block[0]):
+                        full_box = "\n".join(block)
+                        intakes = sorted({f"intake-{x}" for x in _INTAKE_REF_RE.findall(full_box)}, reverse=True)
+                        bid, title = _clean_box_snippet(block[0])
+                        if is_res_subj or intakes:
+                            rec["intake_7d"] += 1
+                            if in_48h:
+                                rec["intake_48h"] += 1
+                            if len(rec["recent_intakes"]) < 5:
+                                rec["recent_intakes"].append({
+                                    "id": bid,
+                                    "title": title,
+                                    "intakes": intakes[:3],
+                                    "date": cdate,
+                                })
+                        else:
+                            rec["followup_7d"] += 1
+                            if in_48h:
+                                rec["followup_48h"] += 1
+                            if len(rec["recent_followups"]) < 5:
+                                rec["recent_followups"].append({
+                                    "id": bid,
+                                    "title": title,
+                                    "date": cdate,
+                                    "via": subj[:56],
+                                })
+                    i = j
+                    continue
+                i += 1
+    return out
+
+
 def task_box_states(refs: set[str]) -> dict[str, dict]:
     """`{task_id: {"open": n, "closed": n, "where": [...]}}` for the referenced task ids.
 
@@ -635,8 +799,10 @@ def collect() -> dict:
         dupes[r["handoff"]].append(r)
         owner.setdefault(r["handoff"], r)
 
+    hpaths = handoff_paths()
+    inflows = collect_inflow_stats(REPO_ROOT, hpaths)
     handoffs = {}
-    for name, p in sorted(handoff_paths().items()):
+    for name, p in sorted(hpaths.items()):
         st = scan_handoff(p)
         row = owner.get(name)
         st["prune"] = prune_signal(p, st)
@@ -647,6 +813,8 @@ def collect() -> dict:
                 st["archived_closed"] = arch_c
                 st["closed"] += arch_c
                 st["total"] += arch_c
+        if name in inflows:
+            st["inflow"] = inflows[name]
         st["last_advanced"] = last_advanced(p)
         st["state"] = "blocked" if p.parent == BLOCKED else "active"
         st["owner_index"] = row["index"] if row else None
@@ -1245,6 +1413,8 @@ def build_graph(state: dict) -> dict:
         if st.get("archived_closed"):
             nodes[-1]["closed_in_file"] = st.get("closed_in_file", 0)
             nodes[-1]["archived_closed"] = st["archived_closed"]
+        if st.get("inflow"):
+            nodes[-1]["inflow"] = st["inflow"]
         if st.get("tracks"):
             # Per-track view of a track-gated (folded) handoff; legacy nodes carry no key.
             nodes[-1]["tracks"] = [{
@@ -1317,6 +1487,16 @@ def build_graph(state: dict) -> dict:
             "priority": "0.0 lowest .. 1.0 highest, mid-rank percentile; priority_rank 1 = highest",
             **prio,
         },
+        **(
+            {
+                "inflow_summary": {
+                    k: sum(int((n.get("inflow") or {}).get(k, 0)) for n in nodes)
+                    for k in ("intake_7d", "followup_7d", "closed_7d", "intake_48h", "followup_48h", "closed_48h")
+                }
+            }
+            if any("inflow" in n for n in nodes)
+            else {}
+        ),
     }
 
 

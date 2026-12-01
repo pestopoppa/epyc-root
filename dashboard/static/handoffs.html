@@ -310,6 +310,67 @@
   section.graph .node.hl-up circle:first-child{stroke:#f0883e;stroke-width:3}
   section.graph .node.hl-down circle:first-child{stroke:#58a6ff;stroke-width:3}
   section.graph .domlabel{font-size:11px;fill:var(--muted);text-anchor:middle;letter-spacing:.04em}
+  /* Topology & Inflow Radar (primary backlog graph view) */
+  .graph-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .graph-head h2{margin:0}
+  .gmode-seg{display:inline-flex;background:var(--panel2,#0d1117);border:1px solid var(--border,#30363d);border-radius:7px;padding:2px;gap:2px}
+  .gmode-seg button{background:transparent;border:0;color:var(--muted);padding:5px 11px;border-radius:5px;font:600 11.5px inherit;cursor:pointer}
+  .gmode-seg button.on{background:rgba(88,166,255,.16);color:#58a6ff}
+  .topo-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 11px;background:var(--panel2,#0d1117);border:1px solid var(--border,#30363d);border-radius:8px;margin-bottom:12px}
+  .topo-win{display:inline-flex;border:1px solid var(--border,#30363d);border-radius:6px;overflow:hidden}
+  .topo-win button{background:transparent;border:0;color:var(--muted);padding:4px 9px;font:600 11px inherit;cursor:pointer}
+  .topo-win button.on{background:#21262d;color:var(--text,#e6edf3)}
+  .topo-spot{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;border:1px solid var(--border,#30363d);background:var(--panel,#161b22);color:var(--muted);font:600 11.5px inherit;cursor:pointer;font-variant-numeric:tabular-nums;transition:border-color .15s,background .15s,color .15s}
+  .topo-spot:hover{border-color:#58a6ff;color:var(--text,#e6edf3)}
+  .topo-spot.on-all{border-color:#58a6ff;background:rgba(88,166,255,.13);color:#e6edf3}
+  .topo-spot.on-intake{border-color:#38bdf8;background:rgba(56,189,248,.16);color:#7dd3fc;box-shadow:0 0 12px rgba(56,189,248,.22)}
+  .topo-spot.on-followup{border-color:#c084fc;background:rgba(192,132,252,.16);color:#e9d5ff;box-shadow:0 0 12px rgba(192,132,252,.22)}
+  .topo-spot.on-crit{border-color:#f59e0b;background:rgba(245,158,11,.16);color:#fde68a}
+  .topo-doms{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--muted)}
+  .topo-doms span{display:inline-flex;align-items:center;gap:4px}
+  .topo-doms i{width:8px;height:8px;border-radius:50%;display:inline-block}
+  .topo-layout{display:grid;grid-template-columns:minmax(0,1fr) 336px;gap:12px;align-items:start}
+  @media (max-width:1100px){.topo-layout{grid-template-columns:1fr}}
+  .topo-stage-wrap{background:rgba(0,0,0,.16);border:1px solid var(--border,#30363d);border-radius:8px;padding:6px;overflow-x:auto}
+  #topo-dag-svg{min-width:860px;width:100%;height:auto;display:block;border:0;background:transparent}
+  @keyframes topoStream{to{stroke-dashoffset:-22}}
+  .topo-inflow-arc{fill:none;stroke-dasharray:5 6;animation:topoStream 1.3s linear infinite;pointer-events:none}
+  .topo-dep-edge{fill:none;transition:stroke-opacity .15s,stroke-width .15s;pointer-events:none}
+  .topo-dag-node{cursor:pointer;transition:opacity .15s}
+  .topo-dag-node.dim{opacity:.18}
+  .topo-dag-node:hover rect.tcard-bg{stroke:#8b949e;stroke-width:1.6}
+  .topo-dag-node.pinned rect.tcard-bg{stroke:#f0f6fc;stroke-width:2.2}
+  .topo-dag-node.hl-up rect.tcard-bg{stroke:#f0883e;stroke-width:2}
+  .topo-dag-node.hl-dn rect.tcard-bg{stroke:#58a6ff;stroke-width:2}
+  .topo-indep-sec{margin-top:12px;padding:10px 12px;background:var(--panel2,#0d1117);border:1px solid var(--border,#30363d);border-radius:8px}
+  .topo-indep-hdr{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:8px;font-size:11.5px;color:var(--muted)}
+  .topo-indep-hdr strong{color:var(--text,#e6edf3);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+  .topo-indep-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:8px}
+  .topo-tile{background:var(--panel,#161b22);border:1px solid var(--border,#30363d);border-left:3px solid #58a6ff;border-radius:7px;padding:7px 9px;cursor:pointer;transition:opacity .15s,border-color .15s;font-variant-numeric:tabular-nums}
+  .topo-tile:hover{border-color:#8b949e}
+  .topo-tile.pinned{border-color:#f0f6fc;box-shadow:0 0 0 1px #f0f6fc}
+  .topo-tile.dim{opacity:.2}
+  .topo-tile-r1{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:11.5px}
+  .topo-tile-r1 code{font-size:11px;font-weight:700;color:var(--text,#e6edf3)}
+  .topo-tile-slug{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:2px 0 5px}
+  .topo-pills{display:flex;gap:4px;align-items:center;flex-wrap:wrap;font-size:10.5px;font-weight:600}
+  .tp-in{color:#7dd3fc;background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.32);padding:0 5px;border-radius:4px}
+  .tp-fu{color:#e9d5ff;background:rgba(192,132,252,.14);border:1px solid rgba(192,132,252,.32);padding:0 5px;border-radius:4px}
+  .tp-cl{color:#6ee7b7;background:rgba(16,185,129,.13);border:1px solid rgba(16,185,129,.3);padding:0 5px;border-radius:4px}
+  .tp-q{margin-left:auto;color:var(--muted);font-weight:500;font-size:10px}
+  .topo-qbar{display:flex;height:3px;border-radius:2px;overflow:hidden;background:#21262d;margin-top:5px}
+  .topo-qbar .qi{background:#38bdf8} .topo-qbar .qf{background:#a855f7}
+  .topo-insp{background:var(--panel,#161b22);border:1px solid var(--border,#30363d);border-radius:8px;padding:12px 13px;position:sticky;top:56px;max-height:calc(100vh - 76px);overflow-y:auto;font-size:12px}
+  .topo-insp h3{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:6px}
+  .topo-feed-sec{margin-top:10px;padding-top:9px;border-top:1px solid var(--border,#30363d)}
+  .topo-feed-sec:first-child{margin-top:0;padding-top:0;border-top:0}
+  .topo-feed-row{display:flex;align-items:baseline;justify-content:space-between;gap:6px;padding:4px 6px;border-radius:5px;cursor:pointer}
+  .topo-feed-row:hover{background:var(--panel2,#0d1117)}
+  .topo-box-item{background:var(--panel2,#0d1117);border:1px solid var(--border,#30363d);border-radius:6px;padding:6px 8px;margin-top:5px;font-size:11.5px;line-height:1.4}
+  .topo-box-item code{font-size:10.5px;color:#7dd3fc}
+  .topo-box-item.fu code{color:#e9d5ff}
+  .topo-btn{background:rgba(88,166,255,.14);color:#58a6ff;border:1px solid rgba(88,166,255,.4);border-radius:5px;padding:3px 8px;font:600 11px inherit;cursor:pointer}
+  .topo-btn:hover{background:rgba(88,166,255,.24)}
 /* pipeline section (scoped) */
 #pipeline-sec{--bg:#fff;--fg:#1f2328;--mut:#59636e;--line:#d1d9e0;--card:#f6f8fa;--det-f:#dbeafe;--det-s:#1d4ed8;--ai-f:#ffedd5;--ai-s:#c2410c;--bad:#b91c1c;--ok:#15803d;--warn:#a16207;--hi:#fef9c3;color:var(--fg)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #pipeline-sec{--bg:#0d1117;--fg:#c9d1d9;--mut:#8b949e;--line:#30363d;--card:#161b22;--det-f:#10264a;--det-s:#60a5fa;--ai-f:#3a1d0a;--ai-s:#fb923c;--bad:#fca5a5;--ok:#4ade80;--warn:#facc15;--hi:#3b3512}}
@@ -406,21 +467,61 @@
 
 
   <section class="graph">
-    <h2>Backlog graph — how handoffs relate
-      <span class="badge" id="graph-badge" style="text-transform:none;font-weight:400;margin-left:8px"><span class="dot"></span><span>graph</span></span>
-    </h2>
-    <div class="glegend" id="graph-legend"></div>
-    <p class="gnote muted" id="graph-note"></p>
-    <div class="gwrap">
-      <div class="gzoom">
-        <button id="gz-out" title="zoom out">&minus;</button>
-        <button id="gz-in"  title="zoom in">+</button>
-        <button id="gz-fit" title="fit to box">fit</button>
-        <span class="muted">ctrl/⌘+scroll to zoom · drag to pan · double-click to fit</span>
+    <div class="graph-head">
+      <h2>Topology &amp; Inflow Radar — critical-path gates, research-intakes &amp; follow-up landings
+        <span class="badge" id="graph-badge" style="text-transform:none;font-weight:400;margin-left:8px"><span class="dot"></span><span>graph</span></span>
+      </h2>
+      <div class="gmode-seg" role="tablist" aria-label="Backlog graph view mode">
+        <button type="button" class="on" data-gmode="topo">Topology &amp; Inflow Radar</button>
+        <button type="button" data-gmode="beeswarm">Domain Beeswarm (Classic)</button>
       </div>
-      <svg id="graph-svg" viewBox="0 0 1200 780" role="img" aria-label="handoff reference graph"></svg>
-      <div class="gtipbox" id="graph-tipbox"><button class="gtip-x" id="gtip-x" title="collapse / expand info panel" aria-label="toggle info panel">&minus;</button>
-      <div id="graph-tip" class="gtip hint">Hover a node to preview: handoff, progress, blocker class, activity, priority, next action and dependency counts. Click (or tap) to pin it here.</div></div>
+    </div>
+
+    <div id="topo-radar-pane">
+      <div class="topo-bar" id="topo-controls">
+        <div class="topo-win" role="group" aria-label="Inflow time window">
+          <button type="button" class="on" data-twin="7d">7-Day Inflow</button>
+          <button type="button" data-twin="48h">Last 48h</button>
+        </div>
+        <button type="button" class="topo-spot on-all" data-tspot="all" id="tspot-all">All Signals</button>
+        <button type="button" class="topo-spot" data-tspot="intake" id="tspot-intake">🔬 Research Intakes</button>
+        <button type="button" class="topo-spot" data-tspot="followup" id="tspot-followup">🔧 Task Follow-Ups</button>
+        <button type="button" class="topo-spot" data-tspot="crit" id="tspot-crit">🔓 Critical-Path Gates</button>
+        <div class="topo-doms" id="topo-dom-key"></div>
+      </div>
+      <div class="topo-layout">
+        <div>
+          <div class="topo-stage-wrap">
+            <svg id="topo-dag-svg" viewBox="0 0 1140 500" role="img" aria-label="Topological dependency DAG and research-intake / follow-up inflow streams"></svg>
+          </div>
+          <div class="topo-indep-sec">
+            <div class="topo-indep-hdr">
+              <strong>Independent Parallel Tracks</strong>
+              <span id="topo-indep-sub">Uncoupled handoffs (0 dependency blockers) — sorted by recent inflow &amp; activity</span>
+            </div>
+            <div class="topo-indep-grid" id="topo-indep-grid"></div>
+          </div>
+        </div>
+        <aside class="topo-insp" id="topo-inspector" aria-live="polite">
+          <span class="muted">Loading inflow radar…</span>
+        </aside>
+      </div>
+    </div>
+
+    <div id="beeswarm-pane" style="display:none">
+      <div class="glegend" id="graph-legend"></div>
+      <p class="gnote muted" id="graph-note"></p>
+      <div class="gwrap">
+        <div class="gzoom">
+          <button id="gz-out" title="zoom out">&minus;</button>
+          <button id="gz-in"  title="zoom in">+</button>
+          <button id="gz-fit" title="fit to box">fit</button>
+          <span class="muted">ctrl/⌘+scroll to zoom · drag to pan · double-click to fit</span>
+        </div>
+        <svg id="graph-svg" viewBox="0 0 1200 780" role="img" aria-label="handoff reference graph"></svg>
+        <div class="gtipbox" id="graph-tipbox"><button class="gtip-x" id="gtip-x" title="collapse / expand info panel" aria-label="toggle info panel">&minus;</button>
+        <div id="graph-tip" class="gtip hint">Hover a node to preview: handoff, progress, blocker class, activity, priority, next action and dependency counts. Click (or tap) to pin it here.</div></div>
+      </div>
     </div>
   </section>
 
@@ -1656,6 +1757,7 @@ async function loadGraph(){
     document.addEventListener("keydown",ev=>{ if(ev.key==="Escape" && graphUnpin) graphUnpin(); }); }
   if(pinnedId && pinFns[pinnedId]) pinFns[pinnedId](); else pinnedId=null;   // survive the periodic reload
   setBadge("#graph-badge",(g._freshness&&g._freshness.staleness_class)||"fresh");
+  if(typeof renderTopoRadar==="function") renderTopoRadar(g, PIPE);
 }
 
 /* Zoom/pan over the viewBox. Ctrl/Cmd+wheel rather than bare wheel ON PURPOSE:
@@ -1709,6 +1811,484 @@ function installZoom(svg, W, H){
   bind("#gz-out", ()=>zoomAt(1.3,   view.x+view.w/2, view.y+view.h/2));
   bind("#gz-fit", fit);
   fit();
+}
+
+/* ---------------- Topology & Inflow Radar (primary graph view) ---------------- */
+const _topoState = { win: "7d", spot: "all", pinned: null, hover: null, bound: false, g: null, pipe: {} };
+
+function topoSlug(n){
+  const raw = (n.handoff || n.track || n.id || "").replace(/\.md$/,"").replace(/-program$/,"");
+  return raw.length > 23 ? raw.slice(0, 22) + "…" : raw;
+}
+
+function topoMetrics(n, win){
+  const inf = n.inflow || {};
+  const intake = Number(win === "48h" ? inf.intake_48h : inf.intake_7d) || 0;
+  const followup = Number(win === "48h" ? inf.followup_48h : inf.followup_7d) || 0;
+  const closed = Number(win === "48h" ? inf.closed_48h : inf.closed_7d) || 0;
+  const qi = Number(inf.open_intake_backed) || 0;
+  const qf = Number(inf.open_followup_backed) || 0;
+  return { intake, followup, closed, net: intake + followup - closed, qi, qf, inf };
+}
+
+function topoBindOnce(){
+  if(_topoState.bound) return;
+  _topoState.bound = true;
+  document.querySelectorAll("[data-gmode]").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      const m = btn.getAttribute("data-gmode");
+      document.querySelectorAll("[data-gmode]").forEach(b=>b.classList.toggle("on", b===btn));
+      const tp = $("#topo-radar-pane"), bp = $("#beeswarm-pane");
+      if(tp) tp.style.display = m === "topo" ? "" : "none";
+      if(bp) bp.style.display = m === "beeswarm" ? "" : "none";
+    });
+  });
+  document.querySelectorAll("[data-twin]").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      _topoState.win = btn.getAttribute("data-twin") || "7d";
+      document.querySelectorAll("[data-twin]").forEach(b=>b.classList.toggle("on", b===btn));
+      if(_topoState.g) renderTopoRadar(_topoState.g, _topoState.pipe);
+    });
+  });
+  document.querySelectorAll("[data-tspot]").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      const s = btn.getAttribute("data-tspot") || "all";
+      _topoState.spot = (_topoState.spot === s && s !== "all") ? "all" : s;
+      if(_topoState.g) renderTopoRadar(_topoState.g, _topoState.pipe);
+    });
+  });
+  document.addEventListener("keydown", ev=>{
+    if(ev.key === "Escape" && _topoState.pinned){
+      _topoState.pinned = null;
+      if(_topoState.g) renderTopoRadar(_topoState.g, _topoState.pipe);
+    }
+  });
+}
+
+function renderTopoRadar(g, PIPE){
+  const svg = $("#topo-dag-svg"), indepGrid = $("#topo-indep-grid"), insp = $("#topo-inspector");
+  if(!svg || !indepGrid || !insp || !g || !Array.isArray(g.nodes)) return;
+  topoBindOnce();
+  _topoState.g = g;
+  _topoState.pipe = PIPE || {};
+  const win = _topoState.win, spot = _topoState.spot;
+
+  // Update spotlight button classes & window totals
+  let sumIn = 0, sumFu = 0, sumCl = 0;
+  g.nodes.forEach(n=>{ const m = topoMetrics(n, win); sumIn += m.intake; sumFu += m.followup; sumCl += m.closed; });
+  const bAll = $("#tspot-all"), bIn = $("#tspot-intake"), bFu = $("#tspot-followup"), bCr = $("#tspot-crit");
+  if(bAll) bAll.className = "topo-spot" + (spot==="all" ? " on-all" : "");
+  if(bIn){ bIn.className = "topo-spot" + (spot==="intake" ? " on-intake" : ""); bIn.textContent = `🔬 Research Intakes (+${sumIn})`; }
+  if(bFu){ bFu.className = "topo-spot" + (spot==="followup" ? " on-followup" : ""); bFu.textContent = `🔧 Task Follow-Ups (+${sumFu})`; }
+  if(bCr) bCr.className = "topo-spot" + (spot==="crit" ? " on-crit" : "");
+
+  const domKey = $("#topo-dom-key");
+  if(domKey){
+    const shortDom = {"inference-research":"inference","routing-and-optimization":"routing","research-evaluation":"eval","user-facing-harness":"harness","pipeline-integration":"pipeline","reviewer-control-plane":"reviewer"};
+    domKey.innerHTML = Object.keys(IDX_COLOR).filter(d=>g.nodes.some(n=>n.domain===d))
+      .map(d=>`<span><i style="background:${IDX_COLOR[d]}"></i>${esc(shortDom[d]||d)}</span>`).join("");
+  }
+
+  // Build dependency adjacency: edge {from, to, kind:"dep"} => `from` depends on `to` (`to` blocks `from`)
+  const nodeById = {}; g.nodes.forEach(n=>{ nodeById[n.id] = n; });
+  const depEdges = (g.edges || []).filter(e=>e.kind==="dep" && nodeById[e.from] && nodeById[e.to]);
+  const upDir = {}, dnDir = {};
+  g.nodes.forEach(n=>{ upDir[n.id] = new Set(); dnDir[n.id] = new Set(); });
+  depEdges.forEach(e=>{ upDir[e.from].add(e.to); dnDir[e.to].add(e.from); });
+
+  const walkTrans = (start, map)=>{
+    const seen = new Set(), st = [start];
+    while(st.length){
+      const cur = st.pop();
+      for(const nxt of (map[cur] || [])){
+        if(nxt !== start && !seen.has(nxt)){ seen.add(nxt); st.push(nxt); }
+      }
+    }
+    return seen;
+  };
+  const upTrans = {}, dnTrans = {};
+  g.nodes.forEach(n=>{ upTrans[n.id] = walkTrans(n.id, upDir); dnTrans[n.id] = walkTrans(n.id, dnDir); });
+
+  const dagNodes = g.nodes.filter(n=>upDir[n.id].size > 0 || dnDir[n.id].size > 0);
+  const indepNodes = g.nodes.filter(n=>upDir[n.id].size === 0 && dnDir[n.id].size === 0);
+
+  // Longest-path topological stage assignment (bounded against cycles)
+  const stage = {};
+  dagNodes.forEach(n=>{ stage[n.id] = 0; });
+  for(let pass=0; pass<dagNodes.length; pass++){
+    let moved = false;
+    for(const n of dagNodes){
+      for(const u of upDir[n.id]){
+        if(stage[u] != null && stage[n.id] < stage[u] + 1 && stage[u] + 1 < dagNodes.length){
+          stage[n.id] = stage[u] + 1;
+          moved = true;
+        }
+      }
+    }
+    if(!moved) break;
+  }
+  const maxStage = dagNodes.length ? Math.max(...dagNodes.map(n=>stage[n.id])) : 0;
+  const numCols = Math.max(1, maxStage + 1);
+  const cols = Array.from({length: numCols}, ()=>[]);
+  dagNodes.forEach(n=>cols[stage[n.id]].push(n));
+
+  // Order Stage 0 by transitive unblock count desc; later stages by upstream barycenter to minimize crossings
+  cols[0].sort((a,b)=> (dnTrans[b.id].size - dnTrans[a.id].size) || (b.open - a.open) || a.id.localeCompare(b.id));
+  const ySlot = {};
+  cols[0].forEach((n, idx)=>{ ySlot[n.id] = idx; });
+  for(let s=1; s<numCols; s++){
+    cols[s].sort((a,b)=>{
+      const avg = (nd)=>{
+        const ups = [...upDir[nd.id]].filter(u=>ySlot[u]!=null);
+        return ups.length ? ups.reduce((acc,u)=>acc+ySlot[u],0)/ups.length : 99;
+      };
+      return (avg(a) - avg(b)) || (dnTrans[b.id].size - dnTrans[a.id].size) || a.id.localeCompare(b.id);
+    });
+    cols[s].forEach((n, idx)=>{ ySlot[n.id] = idx; });
+  }
+
+  // Geometry inside viewBox 1140 x H
+  const W = 1140, PAD_X = 14, COL_GAP = 22, CARD_H = 68, ROW_GAP = 13, TOP_Y = 76;
+  const CARD_W = Math.floor((W - 2*PAD_X - (numCols - 1)*COL_GAP) / numCols);
+  const maxRows = Math.max(1, ...cols.map(c=>c.length));
+  const bodyH = maxRows * CARD_H + (maxRows - 1) * ROW_GAP;
+  const H = TOP_Y + bodyH + 18;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  while(svg.firstChild) svg.removeChild(svg.firstChild);
+
+  const defs = svgEl("defs",{});
+  const mkArrow = (id, col)=>{
+    const m = svgEl("marker",{id, viewBox:"0 0 10 10", refX:"8.5", refY:"5", markerWidth:"6", markerHeight:"6", orient:"auto"});
+    m.appendChild(svgEl("path",{d:"M0,1.5 L9,5 L0,8.5 Z", fill:col}));
+    defs.appendChild(m);
+  };
+  mkArrow("tarr-base","#6e7681"); mkArrow("tarr-up","#f0883e"); mkArrow("tarr-dn","#58a6ff");
+  const hPat = svgEl("pattern",{id:"topo-hatch",patternUnits:"userSpaceOnUse",width:6,height:6,patternTransform:"rotate(45)"});
+  hPat.appendChild(svgEl("rect",{x:0,y:0,width:2,height:6,fill:"#0d1117","fill-opacity":"0.65"}));
+  defs.appendChild(hPat);
+  svg.appendChild(defs);
+
+  // Source beacons at top of SVG (y = 10..36)
+  const gBeacons = svgEl("g",{}), gInflow = svgEl("g",{}), gEdges = svgEl("g",{}), gCards = svgEl("g",{});
+  svg.append(gInflow, gEdges, gBeacons, gCards);
+
+  const bInX = Math.round(W * 0.30), bFuX = Math.round(W * 0.70), bY = 22;
+  const drawBeacon = (cx, label, fill, stroke, txtCol)=>{
+    const bw = 276, bh = 24;
+    const gB = svgEl("g",{style:"cursor:pointer"});
+    gB.appendChild(svgEl("rect",{x:cx-bw/2, y:bY-bh/2, width:bw, height:bh, rx:12, fill, stroke, "stroke-width":1.2}));
+    const t = svgEl("text",{x:cx, y:bY+4, "text-anchor":"middle", fill:txtCol, "font-size":"11", "font-weight":"700"});
+    t.textContent = label;
+    gB.appendChild(t);
+    gBeacons.appendChild(gB);
+    return gB;
+  };
+  const bInEl = drawBeacon(bInX, `🔬 Research Intake Funnel (${win}: +${sumIn} boxes)`, "#0c2538", "#38bdf8", "#7dd3fc");
+  bInEl.onclick = ev=>{ ev.stopPropagation(); _topoState.spot = _topoState.spot==="intake"?"all":"intake"; renderTopoRadar(g, PIPE); };
+  const bFuEl = drawBeacon(bFuX, `🔧 Task Follow-Up Funnel (${win}: +${sumFu} boxes)`, "#241338", "#c084fc", "#e9d5ff");
+  bFuEl.onclick = ev=>{ ev.stopPropagation(); _topoState.spot = _topoState.spot==="followup"?"all":"followup"; renderTopoRadar(g, PIPE); };
+
+  // Stage headers & node coordinates
+  const pos = {};
+  cols.forEach((col, cIdx)=>{
+    const x = PAD_X + cIdx * (CARD_W + COL_GAP);
+    const colH = col.length * CARD_H + Math.max(0, col.length - 1) * ROW_GAP;
+    const startY = TOP_Y + Math.round((bodyH - colH) / 2);
+    const stageLbl = cIdx === 0 ? "STAGE 0 · ROOT GATES" : (cIdx === numCols - 1 ? `STAGE ${cIdx} · LEAVES` : `STAGE ${cIdx}`);
+    const th = svgEl("text",{x: x + CARD_W/2, y: 58, "text-anchor":"middle", fill:"#8b949e", "font-size":"9.5", "font-weight":"700", "letter-spacing":".06em"});
+    th.textContent = `${stageLbl} (${col.length})`;
+    gBeacons.appendChild(th);
+    col.forEach((n, rIdx)=>{
+      pos[n.id] = { x, y: startY + rIdx * (CARD_H + ROW_GAP), n };
+    });
+  });
+
+  if(_topoState.pinned && !nodeById[_topoState.pinned]) _topoState.pinned = null;
+  const activeId = _topoState.pinned || _topoState.hover;
+
+  const nodeMatchesSpot = (n)=>{
+    const m = topoMetrics(n, win);
+    if(spot === "intake") return m.intake > 0;
+    if(spot === "followup") return m.followup > 0;
+    if(spot === "crit") return dnTrans[n.id].size > 0;
+    return true;
+  };
+
+  // Draw animated inflow arcs from top beacons into DAG nodes
+  dagNodes.forEach(n=>{
+    const p = pos[n.id], m = topoMetrics(n, win);
+    if(!p) return;
+    const tx = p.x + CARD_W * 0.42, ty = p.y;
+    if(m.intake > 0 && (spot === "all" || spot === "intake" || activeId === n.id)){
+      const focus = spot === "intake" || activeId === n.id;
+      const op = activeId && activeId !== n.id && spot !== "intake" ? 0.05 : (focus ? 0.82 : 0.22);
+      const sw = Math.min(3.4, 1.0 + m.intake * 0.14);
+      gInflow.appendChild(svgEl("path",{
+        d:`M ${bInX} ${bY+12} C ${bInX} ${(bY+12+ty)/2}, ${tx} ${(bY+12+ty)/2}, ${tx} ${ty}`,
+        stroke:"#38bdf8", "stroke-width":sw.toFixed(2), "stroke-opacity":op, class:"topo-inflow-arc"
+      }));
+    }
+    const tx2 = p.x + CARD_W * 0.62;
+    if(m.followup > 0 && (spot === "all" || spot === "followup" || activeId === n.id)){
+      const focus = spot === "followup" || activeId === n.id;
+      const op = activeId && activeId !== n.id && spot !== "followup" ? 0.05 : (focus ? 0.82 : 0.20);
+      const sw = Math.min(3.4, 1.0 + m.followup * 0.09);
+      gInflow.appendChild(svgEl("path",{
+        d:`M ${bFuX} ${bY+12} C ${bFuX} ${(bY+12+ty)/2}, ${tx2} ${(bY+12+ty)/2}, ${tx2} ${ty}`,
+        stroke:"#c084fc", "stroke-width":sw.toFixed(2), "stroke-opacity":op, class:"topo-inflow-arc"
+      }));
+    }
+  });
+
+  // Draw directional cubic Bezier dependency edges: blocker (e.to) -> blocked (e.from)
+  depEdges.forEach(e=>{
+    const src = pos[e.to], dst = pos[e.from];
+    if(!src || !dst) return;
+    const x1 = src.x + CARD_W, y1 = src.y + CARD_H/2;
+    const x2 = dst.x - 2,      y2 = dst.y + CARD_H/2;
+    const dx = Math.max(24, (x2 - x1) * 0.5);
+    let col = "#8b949e", op = 0.38, sw = 1.35, marker = "url(#tarr-base)";
+    if(activeId){
+      const isUp = (e.from === activeId || upTrans[activeId].has(e.from)) && upTrans[activeId].has(e.to);
+      const isDn = (e.to === activeId || dnTrans[activeId].has(e.to)) && dnTrans[activeId].has(e.from);
+      if(isUp){ col = "#f0883e"; op = 0.96; sw = 2.4; marker = "url(#tarr-up)"; }
+      else if(isDn){ col = "#58a6ff"; op = 0.96; sw = 2.4; marker = "url(#tarr-dn)"; }
+      else { op = 0.08; }
+    } else if(spot === "crit"){
+      col = "#f59e0b"; op = 0.65; sw = 1.7;
+    }
+    gEdges.appendChild(svgEl("path",{
+      d:`M ${x1} ${y1} C ${x1+dx} ${y1}, ${x2-dx} ${y2}, ${x2} ${y2}`,
+      stroke:col, "stroke-opacity":op, "stroke-width":sw, "marker-end":marker, class:"topo-dep-edge"
+    }));
+  });
+
+  // Render SVG DAG cards
+  dagNodes.forEach(n=>{
+    const p = pos[n.id], m = topoMetrics(n, win);
+    const domCol = IDX_COLOR[n.domain] || "#58a6ff";
+    const pi = (PIPE || {})[`handoffs/${n.state||"active"}/${n.handoff}`];
+    const unblocks = dnTrans[n.id].size;
+    let cls = "topo-dag-node";
+    if(_topoState.pinned === n.id) cls += " pinned";
+    if(activeId && activeId !== n.id){
+      if(upTrans[activeId] && upTrans[activeId].has(n.id)) cls += " hl-up";
+      else if(dnTrans[activeId] && dnTrans[activeId].has(n.id)) cls += " hl-dn";
+      else cls += " dim";
+    } else if(!activeId && !nodeMatchesSpot(n)){
+      cls += " dim";
+    }
+
+    const gN = svgEl("g",{class:cls, transform:`translate(${p.x},${p.y})`});
+    let borderCol = "#30363d", borderW = 1.1;
+    if(spot === "intake" && m.intake > 0){ borderCol = "#38bdf8"; borderW = 1.7; }
+    else if(spot === "followup" && m.followup > 0){ borderCol = "#c084fc"; borderW = 1.7; }
+    else if(spot === "crit" && unblocks > 0){ borderCol = "#f59e0b"; borderW = 1.7; }
+
+    gN.appendChild(svgEl("rect",{x:0, y:0, width:CARD_W, height:CARD_H, rx:7, fill:"#161b22", stroke:borderCol, "stroke-width":borderW, class:"tcard-bg"}));
+    if(n.readiness === "blocked"){
+      gN.appendChild(svgEl("rect",{x:0, y:0, width:CARD_W, height:CARD_H, rx:7, fill:"url(#topo-hatch)", "pointer-events":"none"}));
+    }
+    gN.appendChild(svgEl("rect",{x:0, y:1, width:3.5, height:CARD_H-2, rx:2, fill:domCol}));
+
+    // Row 1: ID + unblock/blocked badge + live compute dot
+    const idTxt = svgEl("text",{x:9, y:16, fill:"#f0f6fc", "font-size":"11", "font-weight":"700", "font-family":"ui-monospace,SFMono-Regular,Menlo,monospace"});
+    idTxt.textContent = n.id;
+    gN.appendChild(idTxt);
+
+    let rBadgeTxt = "", rBadgeCol = "#8b949e";
+    if(unblocks > 0){ rBadgeTxt = `→${unblocks} gated`; rBadgeCol = n.readiness==="ready" ? "#fbbf24" : "#93c5fd"; }
+    else if(n.readiness === "blocked"){ rBadgeTxt = "⛓ blocked"; rBadgeCol = "#f0883e"; }
+    else { rBadgeTxt = "ready"; rBadgeCol = "#3fb950"; }
+    const rb = svgEl("text",{x:CARD_W-8, y:15.5, "text-anchor":"end", fill:rBadgeCol, "font-size":"9.5", "font-weight":"700"});
+    rb.textContent = rBadgeTxt;
+    gN.appendChild(rb);
+
+    if(pi && pi.running_rows > 0){
+      const pulse = svgEl("circle",{cx:CARD_W-8, cy:30, r:3.2, fill:"#ffd33d"});
+      pulse.appendChild(svgEl("animate",{attributeName:"opacity",values:"1;0.25;1",dur:"1.3s",repeatCount:"indefinite"}));
+      gN.appendChild(pulse);
+    }
+
+    // Row 2: Handoff short slug
+    const slugTxt = svgEl("text",{x:9, y:31, fill:"#9ca3af", "font-size":"10"});
+    slugTxt.textContent = topoSlug(n);
+    gN.appendChild(slugTxt);
+
+    // Row 3: Inflow & drain micro-pills (+intake, +followup, -closed) + open count
+    let px = 9;
+    const drawMiniPill = (txt, fg, bg)=>{
+      const pw = Math.max(26, txt.length * 5.8 + 7);
+      if(px + pw > CARD_W - 36) return;
+      gN.appendChild(svgEl("rect",{x:px, y:38, width:pw, height:15, rx:3.5, fill:bg}));
+      const t = svgEl("text",{x:px + pw/2, y:48.5, "text-anchor":"middle", fill:fg, "font-size":"9.5", "font-weight":"700"});
+      t.textContent = txt;
+      gN.appendChild(t);
+      px += pw + 4;
+    };
+    if(m.intake > 0) drawMiniPill(`+${m.intake} in`, "#7dd3fc", "rgba(56,189,248,0.17)");
+    if(m.followup > 0) drawMiniPill(`+${m.followup} fu`, "#e9d5ff", "rgba(192,132,252,0.17)");
+    if(m.closed > 0) drawMiniPill(`-${m.closed}`, "#6ee7b7", "rgba(16,185,129,0.16)");
+    if(!m.intake && !m.followup && !m.closed){
+      const quiet = svgEl("text",{x:9, y:49, fill:"#6e7681", "font-size":"9.5"});
+      quiet.textContent = "quiet window";
+      gN.appendChild(quiet);
+    }
+
+    const openTxt = svgEl("text",{x:CARD_W-7, y:49, "text-anchor":"end", fill:"#8b949e", "font-size":"9.5", "font-weight":"600"});
+    openTxt.textContent = `${n.open}o`;
+    gN.appendChild(openTxt);
+
+    // Bottom queue-origin split bar (cyan = open intake-backed, violet = open followup-backed)
+    const qTot = Math.max(1, m.qi + m.qf), barW = CARD_W - 16;
+    gN.appendChild(svgEl("rect",{x:8, y:59, width:barW, height:3.5, rx:1.8, fill:"#21262d"}));
+    if(m.qi > 0){
+      gN.appendChild(svgEl("rect",{x:8, y:59, width:Math.round(barW * m.qi / qTot), height:3.5, rx:1.8, fill:"#38bdf8"}));
+    }
+    if(m.qf > 0){
+      const xi = Math.round(barW * m.qi / qTot);
+      gN.appendChild(svgEl("rect",{x:8 + xi, y:59, width:Math.max(0, barW - xi), height:3.5, rx:1.8, fill:"#8b5cf6", "fill-opacity":"0.75"}));
+    }
+
+    gN.addEventListener("mouseenter", ()=>{ if(!_topoState.pinned){ _topoState.hover = n.id; renderTopoRadar(g, PIPE); } });
+    gN.addEventListener("mouseleave", ()=>{ if(!_topoState.pinned && _topoState.hover === n.id){ _topoState.hover = null; renderTopoRadar(g, PIPE); } });
+    gN.addEventListener("click", ev=>{
+      ev.stopPropagation();
+      _topoState.pinned = (_topoState.pinned === n.id) ? null : n.id;
+      _topoState.hover = null;
+      renderTopoRadar(g, PIPE);
+    });
+    gN.addEventListener("dblclick", ev=>{
+      ev.stopPropagation();
+      if(n.handoff) openModal((n.state||"active") + "/" + n.handoff.replace(/\.md$/,""), n.track || n.id);
+    });
+    gCards.appendChild(gN);
+  });
+
+  svg.onclick = ()=>{
+    if(_topoState.pinned){ _topoState.pinned = null; renderTopoRadar(g, PIPE); }
+  };
+
+  // Render Zone B: Independent Parallel Tracks grid
+  const sortedIndep = indepNodes.slice().sort((a,b)=>{
+    const ma = topoMetrics(a, win), mb = topoMetrics(b, win);
+    return ((mb.intake + mb.followup) - (ma.intake + ma.followup)) || (mb.closed - ma.closed) || (b.open - a.open);
+  });
+  const indepSub = $("#topo-indep-sub");
+  if(indepSub){
+    indepSub.textContent = `${sortedIndep.length} uncoupled ready tracks (0 dependency edges) — sorted by ${win} research-intake & follow-up activity`;
+  }
+  indepGrid.innerHTML = "";
+  sortedIndep.forEach(n=>{
+    const m = topoMetrics(n, win);
+    const domCol = IDX_COLOR[n.domain] || "#58a6ff";
+    const dim = (activeId && activeId !== n.id) || (!activeId && !nodeMatchesSpot(n));
+    const tile = el("div", "topo-tile" + (_topoState.pinned===n.id?" pinned":"") + (dim?" dim":""));
+    tile.style.borderLeftColor = domCol;
+    const qTot = Math.max(1, m.qi + m.qf);
+    const qiPct = Math.round(100 * m.qi / qTot), qfPct = 100 - qiPct;
+    let pills = "";
+    if(m.intake > 0) pills += `<span class="tp-in" title="Research intakes landed (${win})">🔬 +${m.intake}</span>`;
+    if(m.followup > 0) pills += `<span class="tp-fu" title="Task follow-ups landed (${win})">🔧 +${m.followup}</span>`;
+    if(m.closed > 0) pills += `<span class="tp-cl" title="Tasks closed (${win})">✓ -${m.closed}</span>`;
+    if(!pills) pills = `<span class="muted" style="font-size:10px;font-weight:400">quiet (${win})</span>`;
+    pills += `<span class="tp-q">${n.open} open</span>`;
+
+    tile.innerHTML =
+      `<div class="topo-tile-r1"><code>${esc(n.id)}</code><span style="font-size:10px;color:#3fb950;font-weight:600">ready</span></div>` +
+      `<div class="topo-tile-slug" title="${esc(n.handoff||n.track)}">${esc(topoSlug(n))}</div>` +
+      `<div class="topo-pills">${pills}</div>` +
+      `<div class="topo-qbar" title="Open queue origin: ${m.qi} research-intake · ${m.qf} follow-up"><span class="qi" style="width:${qiPct}%"></span><span class="qf" style="width:${qfPct}%"></span></div>`;
+    tile.addEventListener("mouseenter", ()=>{ if(!_topoState.pinned){ _topoState.hover = n.id; renderTopoInspector(g, upTrans, dnTrans, nodeById); } });
+    tile.addEventListener("mouseleave", ()=>{ if(!_topoState.pinned && _topoState.hover === n.id){ _topoState.hover = null; renderTopoInspector(g, upTrans, dnTrans, nodeById); } });
+    tile.addEventListener("click", ()=>{
+      _topoState.pinned = (_topoState.pinned === n.id) ? null : n.id;
+      _topoState.hover = null;
+      renderTopoRadar(g, PIPE);
+    });
+    tile.addEventListener("dblclick", ()=>{
+      if(n.handoff) openModal((n.state||"active") + "/" + n.handoff.replace(/\.md$/,""), n.track || n.id);
+    });
+    indepGrid.appendChild(tile);
+  });
+
+  renderTopoInspector(g, upTrans, dnTrans, nodeById);
+}
+
+function renderTopoInspector(g, upTrans, dnTrans, nodeById){
+  const insp = $("#topo-inspector");
+  if(!insp) return;
+  const win = _topoState.win;
+  const focusId = _topoState.pinned || _topoState.hover;
+
+  if(focusId && nodeById[focusId]){
+    const n = nodeById[focusId], m = topoMetrics(n, win);
+    const ups = [...(upTrans[n.id] || [])], dns = [...(dnTrans[n.id] || [])];
+    const rIntakes = (m.inf.recent_intakes || []).slice(0, 4);
+    const rFollows = (m.inf.recent_followups || []).slice(0, 4);
+    insp.innerHTML =
+      `<h3><span>${esc(n.id)} · ${esc(n.domain)}</span>` +
+        (_topoState.pinned ? `<button type="button" class="topo-btn" id="topo-unpin-btn">Unpin (Esc)</button>` : `<span class="muted" style="font-size:10px">hover preview</span>`) +
+      `</h3>` +
+      `<div style="font-weight:650;font-size:13px;margin-bottom:4px">${esc(n.track || n.handoff)}</div>` +
+      `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">` +
+        `<span class="tp-in">🔬 +${m.intake} intakes (${win})</span>` +
+        `<span class="tp-fu">🔧 +${m.followup} follow-ups (${win})</span>` +
+        `<span class="tp-cl">✓ -${m.closed} closed (${win})</span>` +
+      `</div>` +
+      `<div class="muted" style="font-size:11.5px;line-height:1.45">` +
+        `Open queue origin: <b style="color:#7dd3fc">${m.qi}</b> research-intake · <b style="color:#e9d5ff">${m.qf}</b> follow-up/eng (${n.open} open, ${n.closed} cumulative done)` +
+        `<br>Blocks downstream: <b>${dns.length ? dns.map(esc).join(", ") : "none (leaf / independent)"}</b>` +
+        `<br>Blocked upstream by: <b>${ups.length ? ups.map(esc).join(", ") : "none (ready root)"}</b>` +
+      `</div>` +
+      (n.next_action ? `<div class="topo-box-item" style="margin-top:8px"><span class="muted" style="font-size:10px;text-transform:uppercase">Next Action</span><br>${esc(n.next_action)}</div>` : "") +
+      (rIntakes.length ? `<div class="topo-feed-sec"><strong style="font-size:11px;color:#7dd3fc">🔬 Recent Research-Intake Landings</strong>` +
+        rIntakes.map(it=>`<div class="topo-box-item">${it.id?`<code>${esc(it.id)}</code> `:""}${(it.intakes||[]).map(k=>`<code style="margin-right:3px">${esc(k)}</code>`).join("")}<span class="muted" style="font-size:10px">${esc(it.date||"")}</span><div style="margin-top:2px;color:#c9d1d9">${esc(it.title||"")}</div></div>`).join("") +
+      `</div>` : "") +
+      (rFollows.length ? `<div class="topo-feed-sec"><strong style="font-size:11px;color:#e9d5ff">🔧 Recent Task Follow-Up Landings</strong>` +
+        rFollows.map(it=>`<div class="topo-box-item fu">${it.id?`<code>${esc(it.id)}</code> `:""}<span class="muted" style="font-size:10px">${esc(it.date||"")}${it.via?" · "+esc(it.via):""}</span><div style="margin-top:2px;color:#c9d1d9">${esc(it.title||"")}</div></div>`).join("") +
+      `</div>` : "") +
+      (n.handoff ? `<div style="margin-top:10px"><button type="button" class="topo-btn" id="topo-open-modal" style="width:100%;padding:6px">Open Full Handoff (${esc(n.handoff)}) ↗</button></div>` : "");
+    const uBtn = $("#topo-unpin-btn");
+    if(uBtn) uBtn.onclick = ()=>{ _topoState.pinned = null; renderTopoRadar(g, _topoState.pipe); };
+    const mBtn = $("#topo-open-modal");
+    if(mBtn && n.handoff) mBtn.onclick = ()=>openModal((n.state||"active")+"/"+n.handoff.replace(/\.md$/,""), n.track||n.id);
+    return;
+  }
+
+  // Default Inspector: Live Landings & Critical-Path Bottlenecks Leaderboard
+  const byIn = g.nodes.slice().map(n=>({n, m:topoMetrics(n, win)})).filter(x=>x.m.intake>0).sort((a,b)=>b.m.intake - a.m.intake).slice(0, 6);
+  const byFu = g.nodes.slice().map(n=>({n, m:topoMetrics(n, win)})).filter(x=>x.m.followup>0).sort((a,b)=>b.m.followup - a.m.followup).slice(0, 6);
+  const byGate = g.nodes.slice().filter(n=>(dnTrans[n.id]&&dnTrans[n.id].size>0)).sort((a,b)=>dnTrans[b.id].size - dnTrans[a.id].size).slice(0, 5);
+
+  insp.innerHTML =
+    `<h3><span>Where Work Is Landing (${esc(win)})</span><span class="muted" style="font-size:10px;text-transform:none">click any row to inspect</span></h3>` +
+    `<div class="topo-feed-sec">` +
+      `<div style="font-size:11px;font-weight:700;color:#7dd3fc;margin-bottom:4px">🔬 Top Research-Intake Targets</div>` +
+      (byIn.length ? byIn.map(({n,m})=>{
+        const latestIn = ((m.inf.recent_intakes||[])[0]||{}).intakes || [];
+        return `<div class="topo-feed-row" data-tpin="${esc(n.id)}"><span><code>${esc(n.id)}</code> ${esc(topoSlug(n))}${latestIn[0]?` <small class="muted">(${esc(latestIn[0])})</small>`:""}</span><span class="tp-in">+${m.intake}</span></div>`;
+      }).join("") : `<div class="muted" style="font-size:11px">No research intakes in ${esc(win)} window</div>`) +
+    `</div>` +
+    `<div class="topo-feed-sec">` +
+      `<div style="font-size:11px;font-weight:700;color:#e9d5ff;margin-bottom:4px">🔧 Top Task Follow-Up Sinks</div>` +
+      (byFu.length ? byFu.map(({n,m})=>
+        `<div class="topo-feed-row" data-tpin="${esc(n.id)}"><span><code>${esc(n.id)}</code> ${esc(topoSlug(n))}</span><span class="tp-fu">+${m.followup}</span></div>`
+      ).join("") : `<div class="muted" style="font-size:11px">No task follow-ups in ${esc(win)} window</div>`) +
+    `</div>` +
+    `<div class="topo-feed-sec">` +
+      `<div style="font-size:11px;font-weight:700;color:#fbbf24;margin-bottom:4px">🔓 Top Critical-Path Unblockers</div>` +
+      byGate.map(n=>
+        `<div class="topo-feed-row" data-tpin="${esc(n.id)}"><span><code>${esc(n.id)}</code> ${esc(topoSlug(n))} <small class="muted">(${n.open} open)</small></span><span style="color:#fbbf24;font-weight:700;font-size:11px">→${dnTrans[n.id].size} handoffs</span></div>`
+      ).join("") +
+    `</div>`;
+
+  insp.querySelectorAll("[data-tpin]").forEach(row=>{
+    row.addEventListener("click", ()=>{
+      _topoState.pinned = row.getAttribute("data-tpin");
+      renderTopoRadar(g, _topoState.pipe);
+    });
+  });
 }
 
 /* ---------------- kanban interactive filter ---------------- */

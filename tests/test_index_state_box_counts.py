@@ -105,3 +105,20 @@ def test_archived_companion_closed_boxes_reunited_and_deduplicated(tmp_path):
     assert len(comps) == 2
     arch_c = s.count_archived_closed(act, comps)
     assert arch_c == 3  # R-0, R-1, R-2 (R-3 and duplicate R-1 excluded; roll-up skipped)
+
+
+def test_collect_inflow_stats_splits_open_queue_origins(tmp_path):
+    """Open boxes citing intake-NNNN (on first line or continuation) split from follow-up boxes."""
+    (tmp_path / "handoffs" / "active").mkdir(parents=True)
+    h = tmp_path / "handoffs" / "active" / "spec.md"
+    h.write_text(
+        "# Spec\n\n## Queue\n"
+        "- [ ] **S-1** Port SpecZip codec\n"
+        "      · refs: intake-3178, intake-3171\n"
+        "- [ ] **S-2** Follow-up ABBA smoke on MI210\n"
+        "- [ ] **S-3** Inline intake-3204 reference\n"
+        "- [x] **S-0** Already closed (intake-2900)\n"
+    )
+    stats = s.collect_inflow_stats(tmp_path, {"spec.md": h})
+    assert stats["spec.md"]["open_intake_backed"] == 2
+    assert stats["spec.md"]["open_followup_backed"] == 1

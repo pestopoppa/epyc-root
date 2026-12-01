@@ -289,5 +289,22 @@ class ProgressPieContract(unittest.TestCase):
         self.assertIn("n.open===0&&(n.closed||0)>0", html)
 
 
+class TopologyAndInflowRadarContract(unittest.TestCase):
+    def test_topology_and_inflow_radar_markup_and_renderer_present(self):
+        html = _PAGE.read_text(encoding="utf-8")
+        for needle in (
+            'id="topo-radar-pane"',
+            'id="topo-dag-svg"',
+            'id="topo-indep-grid"',
+            'id="topo-inspector"',
+            "function renderTopoRadar(",
+            "Research Intake Funnel",
+            "Task Follow-Up Funnel",
+            "Top Research-Intake Targets",
+            "Top Task Follow-Up Sinks",
+        ):
+            self.assertIn(needle, html)
+
+
 if __name__ == "__main__":
     unittest.main()
