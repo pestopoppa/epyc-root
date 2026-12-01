@@ -216,6 +216,27 @@ Ranked by campaign alignment (`P1`–`P3`), existing partial `c26-campaign-20261
 | 19 | `BEP-2` | `CPU-24T-Node` | `85` | [autopilot-program.md:544](../../handoffs/active/autopilot-program.md#L544) | [BEP2-DCP6-GATES-NONINF.json](../../repos/epyc-inference-research/data/c26-campaign-20261130/BEP2-DCP6-GATES-NONINF.json), [orch_dec01_bep2_dcp6.patch](../../repos/epyc-inference-research/data/c26-campaign-20261130/orch_dec01_bep2_dcp6.patch) | - [ ] **BEP-2 / J8 — CPU latency A/B for the legacy structured patchset path.** Head-to-head bench: batch-edit mode vs interl |
 | 20 | `GPU-27B-SKINNY-SPLITK-DETERMINISM-1` | `MI210-solo` | `80` | [kv-cache-program.md:434](../../handoffs/active/kv-cache-program.md#L434) | — | - [ ] **GPU-27B-SKINNY-SPLITK-DETERMINISM-1** [inference] Make the 27B MI210 skinny Q8 split-K flush (mmq-q8-skinny.cu f32 un |
 
+### 6b. Newly Readied Wave-2/3 Drivers (`READY-TO-RUN`)
+
+19/20 Top-20 `NEEDS-PREP` items now have launchers (rank 20 `GPU-27B-SKINNY-SPLITK-DETERMINISM-1` intentionally skipped: touches `mmq-q8-skinny.cu`). Staged-lever commands: [TOP20-STAGED-LEVERS-READY-PREP.json](../../repos/epyc-inference-research/data/c26-campaign-20261130/TOP20-STAGED-LEVERS-READY-PREP.json). Live runs need `WINDOW_CONFIRMED=1`.
+
+| Driver | Box(es) |
+|---|---|
+| [rus3_driver.py](../../repos/epyc-inference-research/scripts/analysis/rus3_driver.py) | RUS-3 |
+| [ufh14_tools1_ab_driver.py](../../repos/epyc-inference-research/scripts/benchmark/ufh14_tools1_ab_driver.py) | UFH14-TOOLS-1 |
+| [ct12_escaped_cost_probe.py](../../repos/epyc-inference-research/scripts/benchmark/ct12_escaped_cost_probe.py) | CT-12 |
+| [hsf2_cpu_metrics_launcher.py](../../repos/epyc-inference-research/scripts/benchmark/hsf2_cpu_metrics_launcher.py) | HSF-2 |
+| [akx_all32_cross_lane_runner.py](../../repos/epyc-inference-research/scripts/benchmark/akx_all32_cross_lane_runner.py) | AKX-ALL-32 |
+| [ak_cpu_kshift1_bench.py](../../repos/epyc-inference-research/scripts/benchmark/ak_cpu_kshift1_bench.py) | AK-CPU-KSHIFT-1 |
+| [kpf_pressure_restore_27b_peer_gate.py](../../repos/epyc-inference-research/scripts/benchmark/kpf_pressure_restore_27b_peer_gate.py) | KPF-PRESSURE-RESTORE-27B-PEER-GATE |
+| [c22_signed_serving_matrix.py](../../repos/epyc-inference-research/scripts/benchmark/c22_signed_serving_matrix.py) | C22-SIGNED-SERVING-MATRIX |
+| [ink2_inkblot_art_audit.py](../../repos/epyc-inference-research/scripts/benchmark/ink2_inkblot_art_audit.py) | INK2 inkblot art audit |
+| [kpf_dasc_int8_ckpt_sim.py](../../repos/epyc-inference-research/scripts/benchmark/kpf_dasc_int8_ckpt_sim.py) | KPF-DASC-INT8-CKPT-SMOKE |
+| [post1129_cpu_rebaseline_driver.py](../../repos/epyc-inference-research/scripts/benchmark/post1129_cpu_rebaseline_driver.py) | POST1129-CPU-REBASELINE |
+| [ink2_meas2_cpu_quarter_driver.py](../../repos/epyc-inference-research/scripts/benchmark/ink2_meas2_cpu_quarter_driver.py) | INK2-MEAS-2 |
+| [cm2_progressive_tool_discovery_ab.py](../../repos/epyc-inference-research/scripts/benchmark/cm2_progressive_tool_discovery_ab.py) | CM-2 |
+| [top20_staged_levers_runner.py](../../repos/epyc-inference-research/scripts/benchmark/top20_staged_levers_runner.py) | AP-72, EV-16, CF-3c, DCP-6, TD-33, BEP-2 |
+
 ---
 
 ## 7. Held / Blocked Inventory Summary (`40` Open Inference Boxes)
