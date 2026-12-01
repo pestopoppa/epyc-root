@@ -7,7 +7,8 @@ Input = the ONE turn-record schema: {slug, state, task_text, ticks: [text], prog
 [evidence: {verdict, paths, commands: [{cmd, rc}], artifact_class} -- C2: checked against each box's done-when],
 message, question, rows_published, trailers?: [lines], verdict?: str | [str per tick]}. Steps (one log line each; the first failure stops with rc 1):
 validate -> merge origin/main into the lane -> resolve ticks by TEXT (exactly one open box) -> progress append ->
-flip ticks (the ONE suffix `✅ <date> [belief: …|no-belief: …] <verdict>`, handoff standard decision 1, written via
+flip ticks (the ONE suffix `✅ <date> [belief: …|no-belief: …] <verdict>`; while holds.yaml carries the `vidya-belief-quarantine`
+hold, `belief` is optional, ignored if given, and the suffix is `✅ <date> <verdict>` -- handoff standard decision 1, written via
 flip_checkbox.flip_line — this tool is its only agent-facing writer; `verdict` is REQUIRED when belief is cc / clm_*,
 optional (default empty) for a no-belief tick) -> pathspec commit with trailers -> serialized_push.py --repo <lane> (retry while lock-held) -> cherry empty ->
 report.json (+wrapped_sha, wrapped_at) -> `WRAPPED <sha>` as the LAST stdout line. --dry-run prints the plan and
@@ -36,6 +37,7 @@ _HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(_HERE))
 from flip_checkbox import CheckboxFlipError, _unified_diff, flip_line  # noqa: E402  (shared primitive)
 from flip_checkbox import belief_tag as _fc_belief_tag  # noqa: E402
+from flip_checkbox import belief_quarantined  # noqa: E402
 
 STATES = ("progress", "ready", "blocked", "failed", "idle", "dropped")
 BELIEF_RX = re.compile(r"^(cc|clm_[A-Za-z0-9_-]+|no-belief: \S.*)$")
@@ -72,14 +74,18 @@ def _now() -> _dt.datetime:
 
 # ---------------------------------------------------------------- 1. validate
 def validate(rec: dict) -> None:
+    quarantined = belief_quarantined()  # vidya-belief-quarantine hold: belief optional, never written
     for k in ("slug", "state", "task_text", "ticks", "progress_md", "paths", "belief", "message"):
-        if k not in rec:
+        if k not in rec and not (k == "belief" and quarantined):
             raise WrapupError(f"missing key {k!r}")
     if not re.fullmatch(r"[A-Za-z0-9._-]+", str(rec["slug"])):
         raise WrapupError(f"bad slug {rec['slug']!r}")
     if rec["state"] not in STATES:
         raise WrapupError(f"bad state {rec['state']!r}; expected one of {'|'.join(STATES)}")
-    if not isinstance(rec["belief"], str) or not BELIEF_RX.match(rec["belief"]):
+    if quarantined:
+        if rec.get("belief") is not None and not isinstance(rec["belief"], str):
+            raise WrapupError("belief, when given, must be a string (ignored while vidya-belief-quarantine is held)")
+    elif not isinstance(rec["belief"], str) or not BELIEF_RX.match(rec["belief"]):
         raise WrapupError(f"bad belief {rec['belief']!r}; expected cc | clm_<id> | 'no-belief: <reason>'")
     if not isinstance(rec["ticks"], list) or not all(isinstance(t, str) and t.strip() for t in rec["ticks"]):
         raise WrapupError("ticks must be a list of non-empty strings")
@@ -87,7 +93,7 @@ def validate(rec: dict) -> None:
     if v is not None and not (isinstance(v, str) or (isinstance(v, list) and len(v) == len(rec["ticks"])
                                                        and all(isinstance(x, str) for x in v))):
         raise WrapupError("verdict must be a string or a list with one string per tick")
-    if rec["ticks"] and not rec["belief"].startswith("no-belief:") and not all(x.strip() for x in tick_verdicts(rec)):
+    if rec["ticks"] and not quarantined and not rec["belief"].startswith("no-belief:") and not all(x.strip() for x in tick_verdicts(rec)):
         raise WrapupError(f"result tick (belief {rec['belief']!r}) needs a `verdict` for every tick "
                           f"(handoff standard decision 1: `✅ date [belief] verdict`)")
     if rec.get("evidence") is not None and not isinstance(rec["evidence"], (dict, list)):
@@ -188,7 +194,9 @@ def check_done_when(lane: str, hits: list[tuple[str, int, str]], rec: dict) -> l
     return out
 
 
-def belief_tag(belief: str) -> str:
+def belief_tag(belief: str | None) -> str:
+    if belief_quarantined():
+        return "no belief tag (vidya-belief-quarantine)"
     return _fc_belief_tag(belief)
 
 
@@ -435,7 +443,7 @@ def run(rec: dict, lane: str, flags: str, dry_run: bool) -> int:
     prog = progress_target(lane, slug, now)
     pathspec = sorted((set(rec["paths"]) | {prog} | {os.path.relpath(h[0], lane) for h in hits}) - set(GENERATED))
     if dry_run:
-        log("dry-run", f"would append progress to {prog}, tick {len(hits)} box(es) with {belief_tag(rec['belief'])}, "
+        log("dry-run", f"would append progress to {prog}, tick {len(hits)} box(es) with {belief_tag(rec.get('belief'))}, "
                        f"commit pathspec {pathspec}, "
                        f"push lane {lane} as handoff-{slug}, write {os.path.join(flags, 'handoff-sessions', slug, 'report.json')}")
         print("DRY-RUN OK")
@@ -443,7 +451,7 @@ def run(rec: dict, lane: str, flags: str, dry_run: bool) -> int:
     append_progress(lane, prog, slug, rec["task_text"], rec["progress_md"], now)
     log("progress", prog)
     dw = check_done_when(lane, hits, rec)
-    apply_ticks(lane, hits, date, rec["belief"], tick_verdicts(rec))
+    apply_ticks(lane, hits, date, rec.get("belief"), tick_verdicts(rec))
     sha = commit(lane, pathspec, rec["message"], [str(t) for t in rec.get("trailers", [])])
     log("commit", f"{sha[:12]} {len(pathspec)} path(s)")
     push_with_retry(lane, slug)

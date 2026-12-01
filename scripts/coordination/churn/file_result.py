@@ -262,8 +262,9 @@ def token_accounting(m, flags, compute=None):
 
 def tick_line(rid, rc, verdict, values, filed_by):
     vals = " ".join(f"{k}={v:g}" for k, v in values.items())
-    return (f"{rid} … ✅ {datetime.date.today().isoformat()} rc={rc} {verdict} {vals} "
-            f"[no-belief: row verdict filed by {filed_by}]").replace("  ", " ")
+    import flip_checkbox
+    tag = "" if flip_checkbox.belief_quarantined() else f" [no-belief: row verdict filed by {filed_by}]"
+    return (f"{rid} … ✅ {datetime.date.today().isoformat()} rc={rc} {verdict} {vals}{tag}").replace("  ", " ").strip()
 
 
 def done_when_refusal(lane, task, verdict, result_path, rec):

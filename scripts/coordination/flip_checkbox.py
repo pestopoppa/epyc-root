@@ -27,7 +27,8 @@ SINGLE WRITER — allow-list. Ticks are written only by these callers of this mo
   * ``scripts/coordination/churn/file_result.py`` (row filing: ``flip`` with ``belief="cc"`` + result path)
   * the batch loop (``entry_verdict.py`` / ``compile_inference_batch.py``) reads anchors only
     (``_find_anchor_lines``) and never flips.
-A belief is required: ``flip()`` / ``flip_line()`` without one raise ``CheckboxFlipError``.
+A belief is required unless the ``vidya-belief-quarantine`` hold is active in holds.yaml
+(``belief_quarantined()``): then the suffix is ``✅ <date> <verdict>``, no tag, any supplied belief ignored. ``flip()`` / ``flip_line()`` without one raise ``CheckboxFlipError``.
   * ``dry_run`` defaults to True: the diff is computed and returned but the file
     is never written unless the caller passes ``dry_run=False`` explicitly.
 
@@ -40,6 +41,7 @@ Stdlib only.
 from __future__ import annotations
 
 import difflib
+import os
 import re
 from dataclasses import dataclass
 from pathlib import Path
@@ -57,6 +59,51 @@ _TICK_RX = re.compile(r"✅\s*(?P<date>\d{4}-\d{2}-\d{2})(?P<rest>.*)$")
 _TAG_RX = re.compile(r"^\s*\[(?:belief:\s*(?P<b>[^\]]+)|(?P<nb>no-belief:\s*[^\]]*))\]")
 _MARKER_RX = re.compile(r"\s*<!--.*?-->\s*")
 TAG_ANY = re.compile(r"\[(no-belief|belief):\s*([^\]]*)\]", re.I)   # same shape as belief_capture_check.TAG_ANY
+
+
+QUARANTINE_HOLD_ID = "vidya-belief-quarantine"
+
+
+def _holds_path() -> str:
+    """holds.yaml: $EPYC_HOLDS_ROOT pin, else the sibling holds.path() (hub view first), else /workspace."""
+    root = os.environ.get("EPYC_HOLDS_ROOT")
+    if root:
+        return os.path.join(root, "handoffs", "active", "holds.yaml")
+    try:
+        import sys
+        here = os.path.dirname(os.path.abspath(__file__))
+        sys.path.insert(0, here)
+        try:
+            import holds
+            return holds.path()
+        finally:
+            sys.path.remove(here)
+    except Exception:  # noqa: BLE001
+        return "/workspace/handoffs/active/holds.yaml"
+
+
+def belief_quarantined() -> bool:
+    """True iff holds.yaml lists a hold with id `vidya-belief-quarantine` (operator ruling 2026-11-29). While true a
+    tick carries NO belief tag (`✅ <date> <verdict>`), a supplied belief is IGNORED (never written), and an empty belief
+    is valid. A missing/unreadable holds.yaml returns False (the file's own rule is fail-closed): behaviour as before.
+    Stdlib-only: uses PyYAML when installed, else a line scan for `- id: <id>`."""
+    try:
+        text = open(_holds_path(), encoding="utf-8").read()
+    except OSError:
+        return False
+    try:
+        import yaml
+        doc = yaml.safe_load(text)
+        items = doc.get("holds") if isinstance(doc, dict) else None
+        if isinstance(items, dict):
+            return QUARANTINE_HOLD_ID in items
+        if not isinstance(items, list):
+            return False
+        return any(isinstance(h, dict) and h.get("id") == QUARANTINE_HOLD_ID for h in items)
+    except ImportError:
+        return re.search(r"^\s*-\s*id:\s*['\"]?" + re.escape(QUARANTINE_HOLD_ID) + r"['\"]?\s*$", text, re.M) is not None
+    except Exception:  # noqa: BLE001 - unreadable YAML: fail closed = today's behaviour
+        return False
 
 
 def _tag_value(t: re.Match) -> str:
@@ -91,6 +138,11 @@ def tick_suffix(date: str, belief: str | None = None, verdict: str = "", allow_u
     (`cc` / `clm_*`) must carry a verdict."""
     if not re.match(r"^\d{4}-\d{2}-\d{2}$", date or ""):
         raise CheckboxFlipError(f"tick date must be YYYY-MM-DD, got {date!r}")
+    if belief_quarantined():   # vidya-belief-quarantine hold: no tag, supplied belief ignored
+        v = " ".join((verdict or "").split())
+        if _BOX_IN_TEXT_RX.search(v):
+            raise CheckboxFlipError("tick verdict restates a checkbox line (`- [ ] ...`); refusing to duplicate the box")
+        return f"✅ {date} {v}" if v else f"✅ {date}"
     if not belief:
         if not allow_unrecorded:
             raise CheckboxFlipError("tick needs a belief: cc | clm_<id> | 'no-belief: <reason>'")
