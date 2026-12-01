@@ -1616,9 +1616,13 @@ surface and never an absolute rate. See [benchmark-methodology](benchmark-method
 
 DF2-6's non-parity is drafter-blind — DFlash2 AND `draft_simple` fail at the SAME first-differing generation-token indices (34/216/238) — which points at the shared speculative-verify path. The external lead names exactly this shape: **"draft RNG entangled with acceptance RNG."** Check whether the drafter's sampling advances the target's RNG stream under `--spec-type draft-dflash`/`draft-simple` at temp 0.6. If confirmed it also explains the external "DFlash only valid at temp=0" claim: losslessness at temp>0 is a verify-path property on our stack, not a drafter-specific one.
 
-#### RULE-RESCOPE: "spec-dec levers are a single-stream story" no longer stands unqualified
+#### RULE-RESCOPE: "spec-dec levers are a single-stream story" re-scoped to a three-regime concurrency rule (updated 2026-12-01)
 
-The rule (fable5 lever-category matrix, derived on GPU-MoE/gemma4-MTP) is now contradicted by two sources: external MTP is **+51.5% at C1 → +52.3% at C32 (flat)**, and our own DF2-5 is **+28% → +48% from 1 → 8 in-flight** with flat per-slot acceptance. The rule is re-scoped to the regime it was measured in — it must not stand over dense-27B DFlash2.
+The unqualified `fable5` lever-category rule (`handoffs/completed/mi210-serving-program.md:1129`, derived on GPU-MoE/gemma4-MTP) is contradicted outside GPU-MoE by external MTP (`+51.5%` at C1 → `+52.3%` at C32, flat), our own `DF2-5` (`+28.4% → +48.9% → +47.0% → +47.8%` over MTP across `1 → 2 → 4 → 8` in-flight with flat per-slot acceptance `0.6205 → 0.6294`), and retained `C27` serving evidence (`Q8-MULTICOL-GEMV-1`: `np=4` `71.03 → 77.82 agg t/s`, `+9.56%`; `pp16` `212.46 → 302.16 t/s`, `548.6 GB/s`). Replace the blanket single-stream claim with three explicit regimes (detail in [`rule-rescope-specdec-concurrency-20261201.md`](../repos/epyc-inference-research/docs/reports/rule-rescope-specdec-concurrency-20261201.md)):
+
+- **(a) GPU-MoE / gemma4 & A3B MTP:** Single-stream / neutral-to-degrading at batch (`fable5` rule holds here) because verifying `np * (1 + X)` tokens widens the routed active-expert union across slots and saturates expert-MMQ/compute, while plain MoE aggregate scales directly (`408.3 t/s` @ `B=32`, `1548 t/s` @ `B=128`).
+- **(b) Dense GPU block drafters (`Qwen3.8-27B Q8_0 + DFlash2`, `Inkling-2-Mini + DSpark`):** Weight-reuse arithmetic intensity scales cleanly across `np=1..8` when verify `M = np * (1 + X)` stays on multi-column/MFMA16 paths (`q8wv_multicol` removing the `M>8` cliff) and drafter/KV-copy overhead stays bounded (`Q8-MULTICOL-GEMV-1` `np=4 +9.56%`; `INK2` `np=4 n_max=3` `91.56 t/s` with `GGML_CUDA_AK_CPY_BATCH=1` vs `n_max=5` drop).
+- **(c) CPU multi-stream MTP / DSpark (`E22` DDR5-5600):** Single-instance `np=1` MTP pays strongly on `E22` (`117.8–539.3 GB/s`; `Q38FN` 48T `+63.4%/+95.6%` at `d4k/d16k`), while multi-stream (`np > 1`, e.g. `DS41F np=4` `47.36 sum_slot`) hits a dual NUMA-bandwidth and MoE active-expert-union ceiling earlier than dense GPU weight-reuse.
 
 #### The generalisation: a drafter is a per-model capability
 
