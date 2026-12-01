@@ -274,17 +274,19 @@
       contention. OP-41 forbids any broker/scheduler/admission daemon until champion finalised →
       production promotion → host reboot, and the operator owns the design. (a) is unblocked
       zero-compute work; (b) is blocked on that named external sequence. intake-883#record.
-- [ ] **AP-65 (S3-AP-03) — decide whether _proxy_check binds.** It is the only leg built to catch a
+  - **2026-12-01 PARTIAL — Clause (a) DONE, stays `[ ]` OPEN solely on Clause (b) (`OP-41` external sequence):** `epyc-orchestrator` `b15bad09`, `epyc-inference-research` `5df5145c9` (`AP63-AP65-AP67-AUTOPILOT-PRECONDITIONS.json`, `orch_dec01_ap63_ap65_ap67.patch`): added `JournalEntry.run_manifest_sha256` & `JournalEntry.parent_id`, `resolve_parent_id()`, and default-`False` `autopilot_explicit_parent_id` (`175/175` serial pytest PASS, `0` ruff).
+- [x] **AP-65 (S3-AP-03) — decide whether _proxy_check binds.** It is the only leg built to catch a
       candidate whose entire gain is one easy suite, and it returns warnings, never violations ("an
       external checker whose output does not gate the loop", intake-1367#01). Either make it a
       violation at a stated threshold or record why a warning is the right strength. S3-AP-08's
-      rotation-drop data is the empirical basis for any threshold.
+      rotation-drop data is the empirical basis for any threshold. ✅ 2026-12-01 DONE (`epyc-orchestrator` `b15bad09`, `epyc-inference-research` `5df5145c9`, `AP63-AP65-AP67-AUTOPILOT-PRECONDITIONS.json`, `orch_dec01_ap63_ap65_ap67.patch`): empirical decision package across `1,372` retained journal rows (`12,066` per-suite counts: `85.88%` have `n<5`, `147/880` Tier-1 warnings incl. `10/57` frontier trials + rotation draws `rot73..rot75`) records why warning-only is the right default + adds opt-in calibrated threshold gate `AUTOPILOT_PROXY_CHECK_ENFORCE` (`175/175` serial pytest PASS, `0` ruff)
 - [ ] **AP-67 (S3-AP-05) — planner-authored numeric trials must reach the sampler.** The
       explicit-params branch applies and evaluates without any study.tell, so NSGA-II is blind to
       every LLM trial. Record each completed explicit trial into the surface study
       (study.add_trial(create_trial(params, distributions, values)), tagged source=planner). Do NOT
       inject planner-authored FAILURES until AP-66 lands. intake-1372#05.
   - **2026-11-09 (apr2 rtg02-code) PARTIAL, default-off, box stays OPEN:** epyc-orchestrator branch `apr2/rtg02-code-20261109` `4b5765ca`. `NumericSwarm.record_planner_trial` adds a COMPLETE `source=planner` trial (native-qualified provenance, constraint attrs) and `finalize_numeric_trial` feeds it when `AUTOPILOT_PLANNER_NUMERIC_TELL=1` (marker bound to the result by params; failures NOT injected; 13 tests + `test_autopilot_numeric_apply.py` 35 passed). **Finding:** AP-9 limits an explicit planner numeric trial to ONE param, and a one-param trial on a multi-param surface cannot be added without a live-value fill (it would shrink NSGA-II's intersection search space, and `_cluster_select` fills missing params with 0.0), so only full-vector (single-param-surface) trials are told today. Closing the multi-param case needs a decision on where the other params' live values come from (`capture_reversible_param_preimage` needs the live API). [2026-11-09 wrap-up verification: `4b5765ca` is an ancestor of epyc-orchestrator origin/main; box state unchanged — landing is code only, acceptance still as the box states]
+  - **2026-12-01 PARTIAL — Multi-param preimage fill DONE, stays `[ ]` OPEN until first live relaunch trial verifies end-to-end under `AUTOPILOT_PLANNER_NUMERIC_TELL=1`:** `epyc-orchestrator` `b15bad09`, `epyc-inference-research` `5df5145c9` (`AP63-AP65-AP67-AUTOPILOT-PRECONDITIONS.json`, `orch_dec01_ap63_ap65_ap67.patch`): added `_fill_planner_params_from_preimage`, fail-closed on missing/unattested preimage, strict refusal of planner failures (`175/175` serial pytest PASS, `0` ruff).
 - [ ] **AP-70 (S3-AP-08) — rotation-boundary generalisation drop, observe-only.** At every
       core-rotation boundary, score the outgoing incumbent on both the outgoing and the incoming
       draw. Journal drop = q(outgoing) − q(incoming) with both rotation indices. Report mean drop ±
