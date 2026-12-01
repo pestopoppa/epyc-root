@@ -95,14 +95,14 @@
 - [ ] **PM-SINGLE-DEPLOY-LOOP** [non-inference] One owned deploy loop with unique per-loop logs; verify DEPLOYED.json after each deploy
       · done when: a second deploy loop is refused by a lock, logs carry a unique id, and deploy success requires DEPLOYED.json SHA == target; test added
       · gate: none
-  - 2026-12-01 (Checkpoint #16 partial — awaiting operator `D9-ack`): Coded + verified (`101/101` coordination pytest PASS); patch archived at `repos/epyc-inference-research/data/c26-campaign-20261130/pm_deploy_loop_and_stale_sweep_d9_pending.patch` (`epyc-inference-research` `a37633d4a`). Blocked solely on operator `D9-ack` for `scripts/coordination/rowflow/`.
+  - 2026-12-01 (Checkpoint #16/#17 partial — awaiting operator `D9-ack`): Coded + verified (`101/101` coordination pytest PASS); patch archived at `repos/epyc-inference-research/data/c26-campaign-20261130/pm_deploy_loop_and_stale_sweep_d9_pending.patch` (`epyc-inference-research` `a37633d4a`). Blocked solely on explicit operator `D9-ack` to commit under `scripts/coordination/rowflow/`.
 - [ ] **PM-SMOKE-AA-ALL-PROMPTS** [inference] cx59: smoke A/A runs over all prompts (multi-prompt A/A), not a single prompt
       · done when: cx59-REPORT says DONE and its SHA is on main
       · gate: none
 - [ ] **PM-STALE-ROW-SWEEP** [non-inference] Churn check flags rows stopped or smoke-queued for more than 6 h to their owners
       · done when: churn check emits an owner alert for a row stopped/smoke-queued over 6 h; test added
       · gate: none
-  - 2026-12-01 (Checkpoint #16 partial — awaiting operator `D9-ack`): Coded + verified (`101/101` coordination pytest PASS); patch archived at `repos/epyc-inference-research/data/c26-campaign-20261130/pm_deploy_loop_and_stale_sweep_d9_pending.patch` (`epyc-inference-research` `a37633d4a`). Blocked solely on operator `D9-ack` for `scripts/coordination/rowflow/`.
+  - 2026-12-01 (Checkpoint #16/#17 partial — awaiting operator `D9-ack`): Coded + verified (`101/101` coordination pytest PASS); patch archived at `repos/epyc-inference-research/data/c26-campaign-20261130/pm_deploy_loop_and_stale_sweep_d9_pending.patch` (`epyc-inference-research` `a37633d4a`). Blocked solely on explicit operator `D9-ack` to commit under `scripts/coordination/rowflow/`.
 
 ## Track: fleet-fanout-measurement
 

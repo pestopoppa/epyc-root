@@ -10,9 +10,9 @@
 
 | ID | Track | Handoff | Next action | Deps |
 |----|-------|---------|-------------|------|
-| EVL-02 | model evaluation queue | [model-evaluation-queue.md](model-evaluation-queue.md) | Run AMSB-C390-1 & INK2-PORT-2a 4D fa_mask oracle (Inkling2 std quant GSQ-RCO-IQ3_S confirmed; Q8_0 GGUF merge c8b68fb56 landed) | — |
+| EVL-02 | model evaluation queue | [model-evaluation-queue.md](model-evaluation-queue.md) | Land inkling2_loop loader & Q2_0 HIP guard, verify INK2-PORT-2a 4D fa_mask oracle, and run AMSB-C390-1 | — |
 | EVL-08 | canonical judge suite revamp | [benchmark-suites.md](benchmark-suites.md) | Coordinate CJ-13 live agreement/cost acceptance with its MI210 owner; retain CJ-16's separate cascade evaluation | — |
-| EVL-14 | eval tower verification | [eval-tower-program.md](eval-tower-program.md) | Run EV-JUDGE-FPR-1 & EV-4b/EV-25 on stack-up; close AEI-TOKEN-SPAN-RATIO (EV-CENSOR-DENOM-MAJK-1 48260c19b/7398746c1 closed) | — |
+| EVL-14 | eval tower verification | [eval-tower-program.md](eval-tower-program.md) | Run EV-JUDGE-FPR-1 & EV-4b/EV-25 on stack-up; close AEI-TOKEN-SPAN-RATIO & AEI-AP-RERUN-ARM | — |
 
 ## Rows (generated)
 
