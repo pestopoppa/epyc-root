@@ -231,6 +231,7 @@
       · section: Wave 2: decision-dependent and structural
 - [ ] **LOOP-83** D2: API layer: openai_compat and /chat de-duplication [A1-05, A1-06, A1-15, A1-19, A1-20, A1-12, A1-10, A1-14, A1-16, A1-18, A1-09, A1-07]
       · section: Wave 2: decision-dependent and structural
+  - 2026-12-01 (Checkpoint #63 partial, `epyc-orchestrator` `1eb8d58c`): landed 7/12 D2 in-scope items (A1-05/06/14/15/16/17/18/20 dedup across openai_compat, /chat, chat_pipeline); `988` tests PASS, `0` ruff. Stays `[ ]` OPEN for remaining `A1-07`, `A1-09`, `A1-10`, `A1-12`, `A1-19` in `voice.py` / `passthrough.py` / `scheduling/*`. Boundary-laundering lint registry updated (stale `chat.py` entry removed; `build_root_lm_prompt_local` alias recognised as flag-on carrier).
 - [ ] **LOOP-84** D3 (rest): [A2-22, A2-06, A2-09, A2-07, A2-08, A2-10, A2-14, A2-15, A2-17, A2-18, A2-19, A2-20, A2-21]
       · section: Wave 2: decision-dependent and structural
 - [ ] **LOOP-85** D4: AutoKernel run.main decomposition [C1-03, C1-M1, C1-01, C1-08, C1-10, C1-11, C1-12, C1-13, C1-16, C1-17, C1-18, C1-19, C1-20, C1-21, C1-23, C1-09, C1-07, C2-14, C2-15, C2-16]
@@ -240,6 +241,7 @@
   - 2026-12-01 (Checkpoint #62 partial — box stays `[ ]` OPEN solely for out-of-scope `A3-10` worker_pool/draft_cache, `A3-13` typed_decisions, and `A3-20` services/vision; `epyc-orchestrator` `0d2bac1a`): Landed 13/16 D5 findings across 24 files (`src/config/`, `src/registry/`, `src/runtime/`, `tests/unit/` — `5` created, `19` modified: `A3-03`, `A3-11`, `A3-12`, `A3-14`, `A3-15..A3-19`, `A3-21` defect-only, `A3-22..A3-25`); `597 passed, 3 skipped, 0 failed`, `ruff` clean.
 - [ ] **LOOP-87** D6: REPL / tools consolidation [A4-09, A4-12, A4-10, A4-17, A4-05, A4-11, A4-13, A4-15, A4-16, A4-18, A4-19, A4-20, A4-21, A4-22, A4-23, A4-M2]
       · section: Wave 2: decision-dependent and structural
+  - 2026-12-01 (Checkpoint #63 partial, `epyc-orchestrator` `7d1911e5`): landed 11/14 D6 in-scope items (A4-09/12..16/19..23; 8 files deleted, 4 created, 24 modified); `331 + 522` tests PASS, `0` ruff. Stays `[ ]` OPEN for remaining `A4-17`, `A4-18`, `A4-M2` in `session/*` / `kv_pool_admission.py`.
 - [ ] **LOOP-88** D7: Orchestrator scripts structure (src<->scripts layering, sys.path, duplicated helpers) [A5-03, A5-08, A5-09, A5-13, A5-14, A5-15, A5-20, A5-24, A5-25, A5-M3]
       · section: Wave 2: decision-dependent and structural
 - [ ] **LOOP-89** D8: Orchestrator test-suite consolidation [A6-10, A6-05, A6-06, A6-07, A6-08, A6-14, A6-15, A6-16, A6-20, B5-18]
