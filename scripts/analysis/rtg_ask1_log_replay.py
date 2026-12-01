@@ -13,9 +13,25 @@ import random
 import sys
 from collections import Counter, defaultdict
 
-TYPES = ("task_started", "routing_decision", "task_completed", "task_failed",
-         "escalation_triggered", "plan_reviewed")
+TYPES = (
+    "task_started",
+    "routing_decision",
+    "task_completed",
+    "task_failed",
+    "escalation_triggered",
+    "plan_reviewed",
+    "ask_entropy",
+    "escalate_handoff",
+    "consult_event",
+)
 TOP = ("architect",)
+
+
+def _finite_float(val):
+    if isinstance(val, bool) or not isinstance(val, (int, float)):
+        return None
+    f = float(val)
+    return f if math.isfinite(f) else None
 
 
 def sha(path):
@@ -27,7 +43,15 @@ def sha(path):
 
 
 def load(pdir):
-    eps = defaultdict(lambda: {"esc": [], "plan": 0})
+    eps = defaultdict(
+        lambda: {
+            "esc": [],
+            "esc_handoff": [],
+            "consult": [],
+            "plan": 0,
+            "entropy_samples": [],
+        }
+    )
     files = sorted(x for x in os.listdir(pdir) if x.endswith(".jsonl"))
     manifest = []
     for fn in files:
@@ -35,7 +59,7 @@ def load(pdir):
         manifest.append({"file": fn, "bytes": os.path.getsize(p), "sha256": sha(p)})
         with open(p, errors="replace") as f:
             for line in f:
-                if not any(('"%s"' % t) in line[:40] for t in TYPES):
+                if not any(('"%s"' % t) in line[:48] for t in TYPES):
                     continue
                 try:
                     r = json.loads(line)
@@ -72,15 +96,56 @@ def load(pdir):
                     e["start"] = e.get("start") or ts
                 elif et == "plan_reviewed":
                     e["plan"] += 1
+                elif et == "ask_entropy":
+                    avg_e = _finite_float(d.get("avg_token_entropy"))
+                    cur_e = _finite_float(d.get("current_entropy"))
+                    if avg_e is not None and cur_e is not None:
+                        e["entropy_samples"].append(
+                            (avg_e, cur_e, d.get("ask_point") or "", d.get("source") or "")
+                        )
+                        if "avg_entropy" not in e:
+                            e["avg_entropy"] = avg_e
+                            e["current_entropy"] = cur_e
+                        e["last_avg_entropy"] = avg_e
+                        e["last_current_entropy"] = cur_e
+                    e["start"] = e.get("start") or ts
+                elif et == "escalate_handoff":
+                    e["esc_handoff"].append(
+                        {
+                            "from_role": d.get("from_role") or "",
+                            "target_role": d.get("target_role"),
+                            "reason": d.get("reason") or "",
+                            "source": d.get("source") or "",
+                        }
+                    )
+                    if "esc_from" not in e and d.get("from_role"):
+                        e["esc_from"] = d.get("from_role")
+                    avg_e = _finite_float(d.get("avg_token_entropy"))
+                    cur_e = _finite_float(d.get("current_entropy"))
+                    if avg_e is not None and cur_e is not None and "avg_entropy" not in e:
+                        e["avg_entropy"] = avg_e
+                        e["current_entropy"] = cur_e
+                    e["start"] = e.get("start") or ts
+                elif et == "consult_event":
+                    e["consult"].append(
+                        {
+                            "skill": d.get("skill") or "unknown",
+                            "consultant_role": d.get("consultant_role") or "unknown",
+                            "requester_role": d.get("requester_role") or "unknown",
+                            "outcome": d.get("outcome") or "unknown",
+                            "skipped": bool(d.get("skipped", False)),
+                        }
+                    )
+                    e["start"] = e.get("start") or ts
     return eps, manifest
 
 
 def auroc(y, s):
-    pos = [v for v, l in zip(s, y) if l == 1]
-    neg = [v for v, l in zip(s, y) if l == 0]
+    pos = [v for v, lbl in zip(s, y) if lbl == 1]
+    neg = [v for v, lbl in zip(s, y) if lbl == 0]
     if not pos or not neg:
         return None
-    pairs = sorted([(v, l) for v, l in zip(s, y)])
+    pairs = sorted([(v, lbl) for v, lbl in zip(s, y)])
     rank, i, rsum = 1, 0, 0.0
     while i < len(pairs):
         j = i
@@ -134,49 +199,92 @@ def main():
 
     # ---- (a) counts
     all_esc = [(t, e) for t, e in eps.items() if e["esc"]]
+    all_handoff = [(t, e) for t, e in eps.items() if e["esc_handoff"]]
     reasons = Counter()
-    model_init = 0
+    legacy_model_init = 0
     for _, e in all_esc:
         for r in e["esc"]:
             if r.startswith("Model-initiated"):
-                model_init += 1
+                legacy_model_init += 1
             reasons["nudges" if "nudge" in r else "failures" if "failure" in r else "other"] += 1
-    per_role = defaultdict(lambda: {"policy_escalations": 0, "model_initiated_escalate": 0,
-                                    "plan_review_consults": 0, "episodes": 0})
+    esc_handoff_total = sum(len(e["esc_handoff"]) for _, e in all_handoff)
+    consult_by_skill = Counter()
+    consult_by_outcome = Counter()
+    consult_total = 0
+    consult_skipped = 0
+    for e in eps.values():
+        for c in e["consult"]:
+            consult_total += 1
+            consult_by_skill[c["skill"]] += 1
+            consult_by_outcome[c["outcome"]] += 1
+            if c["skipped"]:
+                consult_skipped += 1
+    per_role = defaultdict(
+        lambda: {
+            "policy_escalations": 0,
+            "model_initiated_escalate": 0,
+            "escalate_handoff_events": 0,
+            "consult_events": 0,
+            "plan_review_consults": 0,
+            "episodes": 0,
+            "episodes_with_entropy": 0,
+        }
+    )
     for t, e in eps.items():
         role = e.get("route") or e.get("esc_from") or "unknown"
         pr = per_role[role]
         pr["episodes"] += 1
         pr["plan_review_consults"] += e["plan"]
+        pr["escalate_handoff_events"] += len(e["esc_handoff"])
+        pr["consult_events"] += len(e["consult"])
+        if e.get("avg_entropy") is not None:
+            pr["episodes_with_entropy"] += 1
+        if e["esc_handoff"]:
+            pr["model_initiated_escalate"] += len(e["esc_handoff"])
         for r in e["esc"]:
             pr["policy_escalations"] += 1
-            if r.startswith("Model-initiated"):
+            if not e["esc_handoff"] and r.startswith("Model-initiated"):
                 pr["model_initiated_escalate"] += 1
-    res["a_counts"] = {"escalation_events": sum(len(e["esc"]) for _, e in all_esc),
-                       "episodes_with_escalation": len(all_esc),
-                       "model_initiated_escalate_calls": model_init,
-                       "escalation_reason_kinds": dict(reasons),
-                       "plan_reviewed_consults_total": sum(e["plan"] for e in eps.values()),
-                       "per_role": per_role,
-                       "note": "escalation_triggered here = rule-policy failures/nudges; zero carry the 'Model-initiated:' prefix "
-                               "that graph/nodes.py would write for escalate(). Consults are not tapped as distinct events; "
-                               "plan_reviewed (architect plan review) is the only per-task consult-like record."}
+    n_entropy_episodes = sum(1 for e in eps.values() if e.get("avg_entropy") is not None)
+    model_init = esc_handoff_total if esc_handoff_total > 0 else legacy_model_init
+    res["a_counts"] = {
+        "escalation_events": sum(len(e["esc"]) for _, e in all_esc),
+        "episodes_with_escalation": len(all_esc),
+        "model_initiated_escalate_calls": model_init,
+        "escalate_handoff_events": esc_handoff_total,
+        "episodes_with_escalate_handoff": len(all_handoff),
+        "escalation_reason_kinds": dict(reasons),
+        "consult_events_total": consult_total,
+        "consult_events_skipped": consult_skipped,
+        "consult_events_by_skill": dict(consult_by_skill),
+        "consult_events_by_outcome": dict(consult_by_outcome),
+        "plan_reviewed_consults_total": sum(e["plan"] for e in eps.values()),
+        "episodes_with_logged_entropy": n_entropy_episodes,
+        "per_role": per_role,
+        "note": (
+            "RTG-ASK-TELEMETRY active: escalate_handoff, consult_event, and ask_entropy events parsed directly."
+            if (esc_handoff_total or consult_total or n_entropy_episodes)
+            else "escalation_triggered here = rule-policy failures/nudges; zero carry the 'Model-initiated:' prefix "
+            "that graph/nodes.py would write for escalate(). Consults are not tapped as distinct events; "
+            "plan_reviewed (architect plan review) is the only per-task consult-like record."
+        ),
+    }
 
     # ---- eligible episodes
     elig = [(t, e) for t, e in eps.items()
             if e.get("route") and "outcome" in e and not any(e["route"].startswith(x) for x in TOP)]
     elig.sort(key=lambda te: te[1].get("start") or "")
     res["eligible_episodes"] = len(elig)
-    res["eligible_escalated"] = sum(1 for _, e in elig if e["esc"])
+    res["eligible_escalated"] = sum(1 for _, e in elig if e["esc"] or e["esc_handoff"])
     if len(elig) < 200:
         res["stop"] = "fewer than 200 escalation-eligible episodes; counts only"
         json.dump(res, open(out, "w"), indent=1, default=dict)
         return
 
     # ---- (b) probe
-    noninfra = [(t, e) for t, e in elig if not e["esc"] and not e["infra"]]
+    noninfra = [(t, e) for t, e in elig if not e["esc"] and not e["esc_handoff"] and not e["infra"]]
     res["probe_pool"] = {"non_escalated_non_infra": len(noninfra),
-                         "excluded_infra": sum(1 for _, e in elig if not e["esc"] and e["infra"]),
+                         "excluded_infra": sum(1 for _, e in elig if not e["esc"] and not e["esc_handoff"] and e["infra"]),
                          "excluded_escalated": res["eligible_escalated"]}
     roles = ["frontdoor", "coder_escalation", "worker_general"]
 
@@ -195,17 +303,16 @@ def main():
                           "holdout_range": [noninfra[cut][1]["start"], noninfra[-1][1]["start"]],
                           "train_fail_rate": sum(y[:cut]) / cut,
                           "holdout_fail_rate": sum(y[cut:]) / (len(y) - cut)}
-    res["entropy_only_baseline"] = {"n_episodes_with_logged_entropy": 0,
-                                    "status": "UNAVAILABLE: generation_monitor entropy is not written to progress logs or the "
-                                              "inference tap (0 entropy/logprob fields); no entropy-only AUROC can be computed "
-                                              "without inference. Holdout AUROC for entropy-only = n/a."}
     ho = {}
+    prompt_scorer = None
     for name, full in (("probe_prompt_time_features", False), ("probe_with_post_gen_features", True)):
         X = [feat(e, full) for _, e in noninfra]
         if len(set(y[:cut])) < 2 or len(set(y[cut:])) < 2:
             ho[name] = {"auroc": None, "note": "single-class split"}
             continue
         sc = fit_logistic(X[:cut], y[:cut])
+        if not full:
+            prompt_scorer = sc
         s = [sc(r) for r in X[cut:]]
         yh = y[cut:]
         ho[name] = {"holdout_auroc": auroc(yh, s), "bootstrap95": boot_ci(yh, s), "n": len(yh)}
@@ -217,8 +324,81 @@ def main():
                              "(failed/empty answers are short) and are not available at ask time; only "
                              "probe_prompt_time_features is a valid ask-time probe.")
     res["b_holdout"] = ho
-    res["m4_fired"] = False
-    res["m4_reason"] = "not evaluable: entropy-only baseline has 0 logged samples; the >=0.05 margin cannot be established."
+
+    # ---- entropy-only baseline + M4 decision rule
+    ent_holdout = [
+        (t, e, yi)
+        for (t, e), yi in zip(noninfra[cut:], y[cut:])
+        if e.get("avg_entropy") is not None and e.get("current_entropy") is not None
+    ]
+    if not ent_holdout:
+        res["entropy_only_baseline"] = {
+            "n_episodes_with_logged_entropy": n_entropy_episodes,
+            "n_holdout_with_logged_entropy": 0,
+            "status": (
+                "UNAVAILABLE: generation_monitor entropy is not written to progress logs or the "
+                "inference tap (0 entropy/logprob fields); no entropy-only AUROC can be computed "
+                "without inference. Holdout AUROC for entropy-only = n/a."
+            ),
+        }
+        res["m4_fired"] = False
+        res["m4_reason"] = (
+            "not evaluable: entropy-only baseline has 0 logged samples; "
+            "the >=0.05 margin cannot be established."
+        )
+    else:
+        yh_ent = [yi for _, _, yi in ent_holdout]
+        if len(set(yh_ent)) < 2:
+            res["entropy_only_baseline"] = {
+                "n_episodes_with_logged_entropy": n_entropy_episodes,
+                "n_holdout_with_logged_entropy": len(ent_holdout),
+                "status": "single_class_holdout",
+                "holdout_auroc": None,
+            }
+            res["m4_fired"] = False
+            res["m4_reason"] = "not evaluable: single-class entropy-logged holdout split."
+        else:
+            s_avg = [e["avg_entropy"] for _, e, _ in ent_holdout]
+            s_cur = [e["current_entropy"] for _, e, _ in ent_holdout]
+            ent_avg_auroc = auroc(yh_ent, s_avg)
+            ent_avg_ci = boot_ci(yh_ent, s_avg)
+            ent_cur_auroc = auroc(yh_ent, s_cur)
+            ent_cur_ci = boot_ci(yh_ent, s_cur)
+            probe_matched = None
+            if prompt_scorer is not None:
+                s_probe_ent = [prompt_scorer(feat(e, False)) for _, e, _ in ent_holdout]
+                probe_matched = auroc(yh_ent, s_probe_ent)
+            margin = (
+                (probe_matched - ent_avg_auroc)
+                if (probe_matched is not None and ent_avg_auroc is not None)
+                else None
+            )
+            res["entropy_only_baseline"] = {
+                "n_episodes_with_logged_entropy": n_entropy_episodes,
+                "n_holdout_with_logged_entropy": len(ent_holdout),
+                "status": "EVALUATED",
+                "holdout_auroc": ent_avg_auroc,
+                "bootstrap95": ent_avg_ci,
+                "current_entropy_holdout_auroc": ent_cur_auroc,
+                "current_entropy_bootstrap95": ent_cur_ci,
+                "probe_matched_holdout_auroc": probe_matched,
+                "probe_minus_entropy_margin": margin,
+            }
+            if margin is None:
+                res["m4_fired"] = False
+                res["m4_reason"] = "not evaluable: ask-time probe could not be scored on single-class train split."
+            elif margin >= 0.05:
+                res["m4_fired"] = True
+                res["m4_reason"] = (
+                    f"M4 FIRED: ask-time probe holdout AUROC ({probe_matched:.4f}) beats "
+                    f"entropy-only ({ent_avg_auroc:.4f}) by {margin:+.4f} (>= 0.05)."
+                )
+            else:
+                res["m4_fired"] = False
+                res["m4_reason"] = (
+                    f"M4 did not fire: ask-time probe holdout AUROC ({probe_matched:.4f}) vs "
+                    f"entropy-only ({ent_avg_auroc:.4f}), margin {margin:+.4f} (< 0.05)."
+                )
 
     # ---- (c) budget-priced penalty replay
     cells = defaultdict(lambda: {"esc": [0, 0], "no": [0, 0], "n": 0, "n_esc_events": 0})
@@ -226,13 +406,14 @@ def main():
         if e["infra"]:
             continue
         c = cells[(e["route"], e.get("band") or "none")]
-        k = "esc" if e["esc"] else "no"
+        is_esc = bool(e["esc"] or e["esc_handoff"])
+        k = "esc" if is_esc else "no"
         c[k][0] += 1 if e["outcome"] == "success" else 0
         c[k][1] += 1
         c["n"] += 1
-        c["n_esc_events"] += len(e["esc"])
+        c["n_esc_events"] += len(e["esc"]) + len(e["esc_handoff"])
     total = sum(c["n"] for c in cells.values())
-    budget = sum(1 for _, e in elig if e["esc"] and not e["infra"]) / total
+    budget = sum(1 for _, e in elig if (e["esc"] or e["esc_handoff"]) and not e["infra"]) / total
     rows = []
     for k, c in cells.items():
         if c["esc"][1] >= 5 and c["no"][1] >= 5:
@@ -271,4 +452,5 @@ def main():
     json.dump(res, open(out, "w"), indent=1, default=dict)
 
 
-main()
+if __name__ == "__main__":
+    main()
