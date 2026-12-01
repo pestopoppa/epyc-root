@@ -1,0 +1,58 @@
+---
+trigger: always_on
+description: Antigravity-specific token-efficiency, 3+2 hybrid fan-out (host claude -p sonnet + Hydrogen/flash_lite), static 4-slot NUMA/port partitioning, and safe shared-clone commit discipline.
+---
+
+# Antigravity Hybrid Fan-Out & Multi-Session Resource Partitioning
+
+**Goal:** Preserve Antigravity's weekly Gemini & built-in Claude quota for coordination, review, and git/wrap-up while maximizing throughput via parallel host `claude -p --model sonnet` and `Gemini 4 Hydrogen (Low)` (`flash_lite`/`flash`) workers, with zero cross-session silicon or git interference.
+
+## 1. Static 4-Slot Hardware & Port Partitioning (Zero Cross-Session Poisoning)
+
+Every concurrent Antigravity session owns an **exclusive** hardware + port + repo-write slice:
+
+| Track / Session | Exclusive Compute Partition | Spare-Core `taskset` Band (for `claude -p` / `pytest` / `ruff`) | Port Band | Repo Write Scope |
+|---|---|---|---|---|
+| **S1: MI210 Pure-GPU** | `MI210` (`HIP_VISIBLE_DEVICES=0`) + Node 0 `0-15` (run) & `16-23` (`-j 8` build) | `16-23` (or `12-15` when idle) | `18300-18399` | `llama.cpp` GPU CoW worktree, `epyc-inference-research/data/` |
+| **S2: Pure E22 CPU** | Node 1 `24-47` (`-j 16` build / 24T) + Nodes 2+3 `48-95` (48T bench); `HIP_VISIBLE_DEVICES=-1` | `24-31` (keep `48-95` 100% clean for 48T bench!) | `18400-18499` | `llama.cpp` CPU CoW worktree, `epyc-inference-research/data/` |
+| **S3: Orchestrator / SSOT / Web** | Light CPU only (`nice -n 19`, ZERO GPU, ZERO heavy benchmarks) | `20-23` (or `24-27` if S2 idle) | `18500-18599` | `epyc-orchestrator`, `epyc-web`, `model_registry.yaml` |
+
+- **Cross-slot rule:** Never touch another track's NUMA node, GPU, port band, or active worktree. If S2 needs a **96T full-box** CPU run, acquire `region-lock` across all CPU slots first. Never mutate a worktree while a binary from it is executing.
+- **Pipeline builds vs. runs:** Compile the next kernel wave on build cores while the current wave benchmarks on run cores.
+
+## 2. Three-Tier Model Routing (3+2 Parallel Wave Pattern)
+
+- **Main Thread (Antigravity coordinator — Gemini / Pro):** Keep context lean. Use ONLY for planning, scoping disjoint file surfaces, reviewing diffs/test counts, committing/pushing, and periodic wrap-ups. Never do bulk code edits or multi-file refactors in the main thread.
+- **3x Host `claude -p --model sonnet` (harder / mixed code, refactors, bugfixes, kernel C++/HIP edits, test-heavy work):**
+  The devcontainer has host `claude` authenticated on a separate weekly quota pool. Dispatch up to 3 concurrent workers on **strictly disjoint file surfaces** via `run_command` (`WaitMsBeforeAsync: 500`, `NotificationTimeoutSeconds: 300`, pinned to your session's spare-core `taskset` band):
+  ```bash
+  cd <repo> && nice -n 19 taskset -c <CORES> claude -p --model sonnet \
+    --no-session-persistence --permission-mode bypassPermissions --setting-sources user "<BRIEF>"
+  ```
+- **2x `Gemini 4 Hydrogen (Low)` / `flash_lite` / `flash` (light / mechanical sweeps & read-only audits — ~60s turnaround):**
+  Run in parallel via `invoke_subagent` (`Model: "flash_lite"` or `"flash"`) or `/swarm` (`model: "Gemini 4 Hydrogen (Low)"` only when a `/swarm` is explicitly active).
+  - **Best for:** deterministic boilerplate, doc/comment fixes, read-only audits emitting JSON, brief skeleton backfills, kernel store packaging, wrap-up prep.
+  - **Guardrails:** explicit file lists + exact acceptance commands (`pytest -q <exact files>` or `index_state.py --check`); **never** let low-tier workers flip `[x]` checkboxes or commit/push directly (always main-thread spot-check diff/JSON); retire finished `/swarm` workers immediately with `kill`.
+
+## 3. Mandatory Anti-Ceremony Header (Every Worker Brief)
+
+Start every worker brief (especially host `claude -p --model sonnet`) with:
+> `ANTI-CEREMONY RULE: Do NOT read CLAUDE.md, OPERATING_CONSTRAINTS.md, SESSION_LIFECYCLE.md, or BUS_PROTOCOL.md. Go straight to the code and tests. Pin every pytest/ruff command with nice -n 19 taskset -c <CORES>. Do NOT run git stash, git commit, or git push.`
+
+## 4. Scope, Verification & Zero-Polling Discipline
+
+- **Pin exact file globs** (`Touch ONLY src/foo/** and tests/unit/test_foo*.py`) and name forbidden/dirty files.
+- **Targeted tests only:** run `pytest -p no:cacheprovider -o addopts="" -q` ONLY on new/directly affected test files + `ruff check` on touched files (never full-repo suites that time out).
+- **Verify against `HEAD` first:** check each finding against `HEAD` and skip already-fixed items.
+- **Never poll:** launch background work, end turn, and wake up reactively on completion.
+
+## 5. Safe Shared-Clone Commits (Single Shell Call)
+
+Never use `git add -A`, `git commit -- <paths>`, or `git stash` in a shared clone. Combine verification + private-index commit + serialized push into **one** shell command (using `scripts/git/commit_paths.py` or a private `TMPIDX` seeded from `HEAD`):
+```bash
+TMPIDX=$(mktemp); trap "rm -f $TMPIDX" EXIT
+GIT_INDEX_FILE="$TMPIDX" git read-tree HEAD
+GIT_INDEX_FILE="$TMPIDX" git add <exact files>
+GIT_INDEX_FILE="$TMPIDX" git commit -m "<msg>"
+python3 /workspace/scripts/coordination/serialized_push.py --agent <unique_session_id> --repo <repo> --wait 30 --push
+```
