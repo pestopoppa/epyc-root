@@ -533,6 +533,25 @@ def wait_terminal(flags, rid, t0, timeout_s, poll_s, owner, sleep=time.sleep, cl
         sleep(poll_s)
 
 
+def merge_judge(rec, flags, file=False, **kw):
+    """--judge: when the outcome is needs_judgment, let judge_row.py (a small model + deterministic guards) try it.
+    Merges the result under rec["judge"]. A filed decision clears needs_judgment and restores the state's exit code;
+    anything else leaves the record (and exit 3) exactly as it was. Never raises."""
+    if not rec.get("needs_judgment") or not isinstance(rec.get("judgment_input"), dict):
+        return rec
+    try:
+        import judge_row  # noqa: PLC0415
+        res, _code = judge_row.judge(rec["judgment_input"], rec.get("row_id"), state=rec.get("state"), flags=flags,
+                                     file=file, **kw)
+    except Exception as e:  # noqa: BLE001
+        res = {"decided": False, "escalate": True, "reason": f"judge_row failed: {type(e).__name__}: {e}"}
+    rec["judge"] = res
+    if res.get("filed"):
+        rec.update(needs_judgment=False, filed=True, verdict=res.get("verdict"), file_outcome="filed-by-judge",
+                   filed_by=f"judge_row:{res.get('model')}", exit_code=EXIT.get(rec.get("state"), EXIT["ended-ok"]))
+    return rec
+
+
 def finish(rec, t_start):
     rec["elapsed_s"] = round(time.time() - t_start, 1)
     for k in ("row_id", "state", "verdict", "result_path", "filed", "reason", "needs_judgment", "judgment_input"):
@@ -554,6 +573,12 @@ def run(argv=None):
     ap.add_argument("--lane", help="with --tick: worktree root holding handoffs/ (default: cwd)")
     ap.add_argument("--no-reclaim", action="store_true", help="pass --no-reclaim to file_result.py")
     ap.add_argument("--publish-timeout", type=float, default=1800.0)
+    ap.add_argument("--judge", action="store_true",
+                    help="on needs_judgment, ask judge_row.py (small model + guards) and merge its result as `judge` (default off)")
+    ap.add_argument("--judge-file", action="store_true",
+                    help="with --judge: also file a confident, guard-passing verdict (not with --no-file)")
+    ap.add_argument("--judge-backend", default="claude-cli")
+    ap.add_argument("--judge-model", default=None)
     a = ap.parse_args(argv)
     t_start = time.time()
     rec = {"row_id": None, "flags": a.flags, "mode": "attach" if a.attach else "submit"}
@@ -641,6 +666,8 @@ def run(argv=None):
         rec.update(exit_code=EXIT["absent"])
     else:
         rec["exit_code"] = EXIT.get(state, EXIT["internal"])
+    if a.judge or a.judge_file:
+        merge_judge(rec, a.flags, file=a.judge_file and not a.no_file, backend=a.judge_backend, model=a.judge_model)
     return finish(rec, t_start)
 
 
