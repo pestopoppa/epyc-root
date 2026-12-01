@@ -17,7 +17,7 @@
 | RTG-34 | session bus thin dispatcher | [coordination-and-churn-pipeline.md](coordination-and-churn-pipeline.md) | Complete FM-4 Phase C by 2026-12-03 & apply PM-SINGLE-DEPLOY-LOOP/PM-STALE-ROW-SWEEP after operator D9-ack | — |
 | RTG-100 | churn pipeline | [churn-pipeline.md](churn-pipeline.md) | Run TASKFLOW-STAGE1 beside the old dispatcher for its dated one-week token-efficiency comparison | RTG-34 |
 | RTG-36 | stack change governance pipeline | [stack-lifecycle-program.md](stack-lifecycle-program.md) | OP-72 sign STACKCHG-HYGIENE, then SCG-PRIORS-WARM-b + DRAFT-SEL-2b (SEC-CONTROL-PLANE & GGUF-SECURITY-GATE/SCAN closed); SCG-FASTPATH | — |
-| RTG-58 | kv prefix fork and paged attention | [kv-cache-program.md](kv-cache-program.md) | Bind 27B pressure-restore peer gate & continue recurrent-state census (ORCH-BARTER-SLOT-VAL-1 flag-off done e361aaad); KPF-P1-REBASE-C23 | EVL-14, INF-65 |
+| RTG-58 | kv prefix fork and paged attention | [kv-cache-program.md](kv-cache-program.md) | Run KPF-RESTORE-RECOVERY, KV-EVICT-COST-1 20-cut CPU smoke, 27B pressure-restore peer gate & KPF-P1-REBASE-C23 | EVL-14, INF-65 |
 | EVL-10 | episodic memory integrity | [memory-program.md](memory-program.md) | Write M-12f note; next re-embed EG2+EPD-3 (MEM-HARNESS-CANDIDATE-REPLAY fa93b55dd & SKILLBANK 77e5a46d closed; VENN flag-off) | — |
 
 ## Rows (generated)

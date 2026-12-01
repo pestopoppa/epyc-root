@@ -12,17 +12,17 @@
 
 | ID | Track | Handoff | Next action | Deps |
 |----|-------|---------|-------------|------|
-| INF-06 | autokernel research loop | [autokernel-loop.md](autokernel-loop.md) | Wire Leg 5 diff gate (fcffbd146) post-op-ak-hold; fold AK-BW-27B census (Q4KV-DESIGN/ATTEMPT-DIGEST done; LESSON-DEMOTE NO-GO) | INF-48 |
-| INF-65 | autokernel aggregate candidate (champion) | [kernel-champion-and-promotion.md](kernel-champion-and-promotion.md) | Run C26 ce91b69d2/10817 3p/16c-KLD gates & C19-AK-H15-GATE-27B-A3B probe (PFXC-A4 verified absent) | INF-06, INF-50 |
-| INF-82 | autokernel akx program (keep gate + all dims) | [autokernel-akx-program.md](autokernel-akx-program.md) | Run Q38FN-INDEXER-TOPK-CPU r2 d32k/64k profile, draft-FA sweep & AKX-DONOR-REOPEN audit (AKX-WAVE64-REDUCE-CODEGEN closed) | INF-06, INF-65 |
+| INF-06 | autokernel research loop | [autokernel-loop.md](autokernel-loop.md) | Wire Leg 5 diff gate post-op-ak-hold; run AK-PLATEAU-STOP-1 & AK-KEEP-ANSWER-KEY; fold AK-BW-27B census | INF-48 |
+| INF-65 | autokernel aggregate candidate (champion) | [kernel-champion-and-promotion.md](kernel-champion-and-promotion.md) | Run C27 a57f61826/10822 3p/16c-KLD gates & C19-AK-H15-GATE-27B-A3B probe | INF-06, INF-50 |
+| INF-82 | autokernel akx program (keep gate + all dims) | [autokernel-akx-program.md](autokernel-akx-program.md) | Run Q38FN-INDEXER-TOPK-CPU r2 d32k/64k profile, draft-FA sweep & AKX-P2d W3 floor | INF-06, INF-65 |
 | INF-83 | v11 promotion checklist | [v11-promotion-checklist.md](v11-promotion-checklist.md) | Hold until operator v11 cutover; C26 ce91b69d2/10817 stores + 59536262b/ce91b69d2 + durable data/c26-campaign-20261130 logged | INF-65 |
-| INF-70 | cpu decode roofline program | [cpu-decode-roofline-program.md](cpu-decode-roofline-program.md) | Finish C26-CPU-FA-SPLITKV-MAXN 48T/96T np4 d32k, C26 vs v10 quiet 48T/96T 3p/16c-KLD gates & MOE-PHYSICAL-BANK-REPLAY | INF-65 |
+| INF-70 | cpu decode roofline program | [cpu-decode-roofline-program.md](cpu-decode-roofline-program.md) | Finish C26-CPU-FA-SPLITKV-MAXN 48T/96T np4 d32k & C27 vs v10 quiet 48T/96T 3p/16c-KLD gates | INF-65 |
 | INF-77 | deepseek v41 flash evaluation | [deepseek-v41-flash-evaluation.md](deepseek-v41-flash-evaluation.md) | Finish C24-MOE-CACHE-CPUSHARE-SMOKE paired verdict (POST1129-DS41-RECHECK CLOSED: pure-CPU 90.66 batched / 84.30 HTTP mmap t/s) | INF-48, RTG-58 |
 | INF-79 | conversation stack (speech) | [speech-and-multimodal.md](speech-and-multimodal.md) | Qualify the repaired STT5 offline scorer, retain filed WER, then finish STT3 acceptance and STT7 predictions | — |
-| INF-80 | exl3 cpu mi210 implementation | [quantization-and-low-bit.md](quantization-and-low-bit.md) | Run EXL3-LB1b-C23, QUANT-HEAD-1 & siliqwen imatrix/s^2; build NARIQ-TRACE-CORPUS-1 & GGUF-RECIPE-SCORER | — |
+| INF-80 | exl3 cpu mi210 implementation | [quantization-and-low-bit.md](quantization-and-low-bit.md) | Run QUANT-HEAD-1 six-task eval, EXL3-LB1b-C23 & siliqwen imatrix/s^2; build NARIQ-TRACE-CORPUS-1 & GGUF-RECIPE-SCORER | — |
 | INF-45 | numa placement and contention program | [numa-placement-and-contention.md](numa-placement-and-contention.md) | Run POST1129-NUMA-TOPOLOGY Q38FN/A3B 96T sweep (DS41F mmap 4-node interleave recipe verified: 12.42s load, 84.30 t/s steady) | — |
-| INF-48 | rocm verify profile backend | [rocm-kernel-authoring.md](rocm-kernel-authoring.md) | Finish C25-RF7-V2-SHARED-KV d32k/128k, C24-HIP-DPP-REDUCE & GV-MINMAX-PERSEQ-SPLIT (C26-GDN a4dec2d77 & RKA-TRACE closed) | — |
-| INF-50 | speculative decoding mtp refresh | [speculative-decoding.md](speculative-decoding.md) | Fold C26-DF2-ABI-FIXES into C26; finish POST1129-CPU-SPECDEC-RECAL 48T Q38FN & DRAFT-HEAD-SVD-WIRE | — |
+| INF-48 | rocm verify profile backend | [rocm-kernel-authoring.md](rocm-kernel-authoring.md) | Finish C25-RF7-V2-SHARED-KV d32k/128k, C24-HIP-DPP-REDUCE & GV-MINMAX-PERSEQ-SPLIT on C27 a57f61826 | — |
+| INF-50 | speculative decoding mtp refresh | [speculative-decoding.md](speculative-decoding.md) | Run DRAFT-HEAD-SVD-WIRE, finish POST1129-CPU-SPECDEC-RECAL d32k/96T CI95 & update model_registry.yaml | — |
 | INF-59 | yarn context extension research | [long-context-program.md](long-context-program.md) | Run YARN-NATIVE-WINDOW-GATE; then the REPL-EMB-A7 file + bounded-read probe (harness-program.md); ≥256k YaRN parked until C8-1 | RTG-58 |
 
 ## Rows (generated)
