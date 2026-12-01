@@ -113,6 +113,8 @@ dead, escalate to SIGKILL. It never matches a process name.
 
 ## Step 3b' — fold gate record (Vidya)
 
+**Mandatory Pre-Fold Check:** Before folding any branch into a promotion candidate, verify against the `NO-FOLD List` in [`docs/reference/kernel-manifests/README.md`](../../../docs/reference/kernel-manifests/README.md) (hard exclusions including `feature/tree-draft-v6`, `inf70/sync17-fix2`, and `inf70/retest1-fix1`).
+
 Every fold-gate launch (once for `cpu`, once for `gpu`) passes `--record-json` and is ingested
 afterwards; the text log alone is not ingestable. Tool: research `scripts/kernel_rnd/fold_gate/fold_gate.py`.
 

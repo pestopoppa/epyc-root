@@ -12,6 +12,13 @@ The [provisional C23 experimental base](llama-c23-candidate-base.md) pins the pu
 4. **Presence gate = promotion gate.** Each row names the gate that proves it is still in a candidate (ancestry/`git cherry`, an op test, a `strings` probe, a bench cell). A promotion candidate must pass the presence gate of EVERY row whose status is `in champion`, and every `pending fold` row must be folded, excluded with a reason, or deferred explicitly before the freeze. A row with no gate is a defect.
 5. **At-risk check.** Before a promotion, list rows that are kept but unfolded, local-only (not on the `fork` remote), on a stale base, or owned by a gone session, and resolve each.
 
+## NO-FOLD List (Hard Exclusions)
+
+Before folding any branch or commit into a promotion candidate or champion, verify against the hard-exclusion no-fold list:
+
+1. **`feature/tree-draft-v6`**: Must not fold. The champion carries a later contradicting decision.
+2. **`inf70/sync17-fix2` (@ `2516c9807`) and `inf70/retest1-fix1`**: Must not fold as-is. `GGML_SCALE_SPLIT` and `GGML_SOLO_YIELD_ROWCOL` default ON are the -2.136% regression and must be flipped OFF first; `retest1-fix1` is a measurement instrument, not a lever.
+
 ## Champion serving config (operator directive 2026-11-24)
 
 The [v11 A3B candidate evidence and worker gates](../../reports/v11-performance-closeout.md) track model-specific trials before the promotion package binds a serving role.
