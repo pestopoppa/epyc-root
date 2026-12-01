@@ -79,13 +79,14 @@
   - After CS-12, measure 35B-A3B on the second MI210 (112.68 tok/s solo, measured) as the voice cognition target against :8083 (about 42 tok/s per slot at np4) on the CS-4 routing and fidelity sets.
   - The operator then chooses the default; this is a config change, not a code change.
       · class: non-inference
-- [ ] **CS-19 — write the contract acceptance tests**:
+- [x] **CS-19 — write the contract acceptance tests**: ✅ 2026-12-01 DONE (`epyc-orchestrator` `6df4edb7`, `epyc-inference-research` `0a3db2a84`, `repos/epyc-inference-research/data/c26-campaign-20261130/CS-19-VOICE-CONTRACT-ACCEPTANCE.json`): implemented 6-pillar voice contract acceptance test suite (`tests/unit/test_cs19_voice_contract_acceptance.py`, `17/17` new + `814/814` total runnable pytest across 34 modules + `ruff` PASS): streaming TTFT median `0.1808 ms` (`< 50 ms`), exact-value retention, multi-turn SQLite session continuity & summary refresh, mid-stream cancel latency median **`8.3035 ms`** (`0.1011 ms` signal propagation), zero `/v1` & `/chat` regressions, and real `fastmcp.Client` proving MCP `orchestrator_chat` unaffected; caught & fixed `anyio.CancelScope(shield=True)` livelock in `src/api/routes/voice.py` (`523–9,645 ms` cancel stalls) and `WHERE released_at IS NULL AND expires_at > ?` active-lease filter in `src/session/sqlite_store.py`.
   - a streaming first-token test;
   - exact-value retention through the contract;
   - session continuity across turns;
   - cancel latency;
   - no regression on `/v1` and `/chat` (existing suites);
   - MCP `orchestrator_chat` unaffected.
+  - 2026-12-01 (Checkpoint #29 CLOSED — `epyc-orchestrator` `6df4edb7`, `epyc-inference-research` `0a3db2a84`, `repos/epyc-inference-research/data/c26-campaign-20261130/CS-19-VOICE-CONTRACT-ACCEPTANCE.json`): Implemented 6-pillar voice contract acceptance test suite (`tests/unit/test_cs19_voice_contract_acceptance.py`, `17/17` new + `814/814` total runnable pytest across 34 modules + `ruff` PASS): streaming TTFT median `0.1808 ms` (`< 50 ms`), exact-value retention, multi-turn SQLite session continuity & summary refresh, mid-stream cancel latency median **`8.3035 ms`** (`0.1011 ms` signal propagation), zero `/v1` & `/chat` regressions, and real `fastmcp.Client` proving MCP `orchestrator_chat` unaffected. Caught & fixed 2 real bugs: `anyio.CancelScope(shield=True)` livelock in `src/api/routes/voice.py` (which had caused `523–9,645 ms` cancel stalls) and `WHERE released_at IS NULL AND expires_at > ?` active-lease filter in `src/session/sqlite_store.py`.
 
 ### Phase 4: voice controller and cascade backend (can start now)
 - [ ] **CS-21 — implement the cascade backend**: whisper :9000 → the voice-turn contract (Phase 3) → qwentts :9002, streaming PCM. This is the first end-to-end voice path, the permanent fallback (D8), and the bake-off baseline. It exercises the whole controller and contract before any new model exists.
