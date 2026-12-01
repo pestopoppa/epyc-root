@@ -1,0 +1,16 @@
+{
+  "schema": "epyc.operator_ratification.v1",
+  "id": "RATIFY-20261201-CLAUDE-BELIEF-QUARANTINE",
+  "mode": "apply",
+  "operator": "Daniele",
+  "timestamp_utc": "2026-12-01T21:15:55Z",
+  "targets": {
+    "claude_md": {
+      "path": "/workspace/CLAUDE.md",
+      "status": "applied",
+      "before_sha256": "8b2ea005ef41821727602e7f69625d512d03bdea5e77317414080d81a5fc9704",
+      "after_sha256": "aa4f89b1c841167a1ea184af95b0d11526237020a351056971c7820a4ccf6a7a",
+      "delta_bytes": -1281
+    }
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "constitution_clause": "MEASUREMENT.md \u00a75 \u2014 Consolidated apply-time ratification: the human signs ONCE over protocol + evidence hashes + validation results + exact state diff; and \u00a75 (2026-08-02) \u2014 evidence must be DURABLE, not merely hashed.",
+  "emitted_at_utc": "2026-12-01T21:16:15Z",
+  "evidence": [],
+  "evidence_durability_checker": {
+    "path": "/mnt/raid0/llm/epyc-inference-research/scripts/validate/check_evidence_durability.py",
+    "sha256": "203ad93a7ef73314705cce3b1b0a884e7f8f03cc942a1d4395233ea7af55f159"
+  },
+  "git_head_at_emit": "6a57e4861ce68e33ee0b3ad830da4caa60798257",
+  "git_head_before": "6a57e4861ce68e33ee0b3ad830da4caa60798257",
+  "operator": "Daniele",
+  "protocol_id": "RESET-20261129-HUMAN-ONLY",
+  "ratification_id": "RATIFY-20261201-CLAUDE-BELIEF-QUARANTINE",
+  "ratify_script": {
+    "exists": true,
+    "path": "scripts/operator/ratify_20261201_claude_md_belief_quarantine.sh",
+    "sha256": "d73f4b80503164edfae1c7181c881fa551f00df14ce5019ca0e0ea7d24d2aab5"
+  },
+  "receipt_version": "1.0",
+  "repo_root": "/workspace",
+  "sections": {
+    "coherence": {
+      "data": {
+        "CLAUDE.md": {
+          "declared_restructure": [],
+          "replaced": [
+            {
+              "first_line": "If a process you are working on produces **measurements or verified findings**, surface the wiring",
+              "lines": 5
+            },
+            {
+              "first_line": "Wiring the **write** side is cheap and permanent; retrofitting the **read** side is impossible \u2014 a",
+              "lines": 4
+            },
+            {
+              "first_line": "That forbids inventing a run's **measurement** warrant. It does not forbid recording what was",
+              "lines": 7
+            },
+            {
+              "first_line": "**Do not write a new grading rule.** An adapter *projects* its native record into a `ClaimTuple`",
+              "lines": 3
+            },
+            {
+              "first_line": "**Citing an intake entry as rationale?** `python3 scripts/vidya/cli.py cite-check --as-of <ts>`",
+              "lines": 7
+            }
+          ],
+          "torn": []
+        }
+      },
+      "detail": [
+        "CLAUDE.md: block replaced (5 lines): If a process you are working on produces **measurements or verified fi",
+        "CLAUDE.md: block replaced (4 lines): Wiring the **write** side is cheap and permanent; retrofitting the **r",
+        "CLAUDE.md: block replaced (7 lines): That forbids inventing a run's **measurement** warrant. It does not fo",
+        "CLAUDE.md: block replaced (3 lines): **Do not write a new grading rule.** An adapter *projects* its native ",
+        "CLAUDE.md: block replaced (7 lines): **Citing an intake entry as rationale?** `python3 scripts/vidya/cli.py"
+      ],
+      "verdict": "PASS"
+    },
+    "evidence": {
+      "data": null,
+      "detail": [
+        "no evidence cited, declared reason: Editorial alignment with RATIFY-20261129-RESET (Vidya quarantine); no new measurement"
+      ],
+      "verdict": "PASS"
+    },
+    "operator": {
+      "data": null,
+      "detail": [
+        "typed operator name: Daniele"
+      ],
+      "verdict": "PASS"
+    },
+    "protocol": {
+      "data": null,
+      "detail": [
+        "protocol id RESET-20261129-HUMAN-ONLY is a clause reference, not a registered protocol name; verified via 1 anchor(s) instead",
+        "anchor present in CLAUDE.md: ## Belief Kernel \u2014 QUARANTINED (2026-11-29)"
+      ],
+      "verdict": "PASS"
+    },
+    "state_diff": {
+      "data": null,
+      "detail": [],
+      "verdict": "PASS"
+    },
+    "validation": {
+      "data": null,
+      "detail": [],
+      "verdict": "PASS"
+    }
+  },
+  "state_diff": [
+    {
+      "lines_added": 17,
+      "lines_after": 270,
+      "lines_before": 285,
+      "lines_removed": 32,
+      "path": "CLAUDE.md",
+      "sha256_after": "aa4f89b1c841167a1ea184af95b0d11526237020a351056971c7820a4ccf6a7a",
+      "sha256_before": "8b2ea005ef41821727602e7f69625d512d03bdea5e77317414080d81a5fc9704",
+      "unchanged": false,
+      "unified_diff": [
+        "--- a/CLAUDE.md",
+        "+++ b/CLAUDE.md",
+        "@@ -167,38 +167,23 @@",
+        " - **Never dismiss a research source, model, or technique as \"not applicable\" without asking the user first** \u2014 existing infrastructure often makes things feasible. When in doubt, flag for review.",
+        " - **Missing software, plumbing, kernels, server features, platform ports or upstream \"not supported\" are never a decline reason** \u2014 they are build costs to estimate and plan (operator, 2026-10-21). Only real technical constraints limit; they call for a workaround design. See `agents/shared/OPERATING_CONSTRAINTS.md` \u2192 *Act, Don't Defer*.",
+        " ",
+        "-## Belief Kernel \u2014 wiring new sources",
+        "-",
+        "-If a process you are working on produces **measurements or verified findings**, surface the wiring",
+        "-task *immediately*: add a row to the source table in",
+        "-[`scripts/vidya/adapters/README.md`](scripts/vidya/adapters/README.md) and a task in",
+        "-[`handoffs/active/vidya-belief-substrate-program.md`](handoffs/active/vidya-belief-substrate-program.md).",
+        "-Not later, not \"when the substrate is ready\".",
+        "-",
+        "-Wiring the **write** side is cheap and permanent; retrofitting the **read** side is impossible \u2014 a",
+        "-tuple invented on read claims warrant the original run never captured. `benchmarks/results` is the",
+        "-standing proof: 4,562 files, no write-side hook, 0 of 200 sampled carry a usable claim tuple, so",
+        "-they can never gate a decision.",
+        "-",
+        "-That forbids inventing a run's **measurement** warrant. It does not forbid recording what was",
+        "-**concluded**: a conclusion committed to a handoff or progress report enters as an OBSERVATION",
+        "-(`Judged/Located`) with its commit, path and line, through the committed-conclusion register. A",
+        "-result tick carries `[belief: clm_<id>]`, `[belief: cc]` or `[no-belief: <reason>]` (wrap-up",
+        "-belief-capture gate; `agents/shared/SESSION_LIFECYCLE.md` \u2192 *Two axioms*). A loop is \"wired\"",
+        "-only when its planning-context canary passes",
+        "-(`docs/guides/agent-workflows/agent-loop-design.md` \u2192 *\"Wired\" is a canary result*).",
+        "-",
+        "-**Do not write a new grading rule.** An adapter *projects* its native record into a `ClaimTuple`",
+        "-and `claim_tuple.grade()` decides; the carrier is shared but each source class has exactly one",
+        "-ladder, and the registry refuses a second. Contract: `docs/design/vidya-pilot-spec.md` \u00a74.7.",
+        "-",
+        "-**Citing an intake entry as rationale?** `python3 scripts/vidya/cli.py cite-check --as-of <ts>`",
+        "-gates `intake-NNN` citations in handoffs, wiki and docs (exit 3 on a refuted, conflicted, or",
+        "-dangling one). Three forms: `intake-896` relies on the whole entry and **inherits every defect of",
+        "-every claim in it**; `intake-896#03` relies on one claim; `intake-896#record` *discusses* the record",
+        "-and asserts nothing. Prefer the precise forms \u2014 and note that writing *about* an entry in prose is",
+        "-itself a citation, so a findings write-up needs `#record` or it flags its own report. The consumer",
+        "-table is in [`scripts/vidya/adapters/README.md`](scripts/vidya/adapters/README.md).",
+        "+## Belief Kernel \u2014 QUARANTINED (2026-11-29)",
+        "+",
+        "+The Vidya belief substrate is quarantined (`vidya-belief-quarantine` in",
+        "+[`handoffs/active/holds.yaml`](handoffs/active/holds.yaml); see the Reset Directive above). Until the",
+        "+operator lifts that hold:",
+        "+",
+        "+- **No belief tags.** A result tick does NOT carry `[belief: ...]` or `[no-belief: ...]`.",
+        "+- **No wiring work.** Do not add rows to `scripts/vidya/adapters/README.md`, do not create",
+        "+  `VB-*-WIRE` tasks, and do not write adapters or grading rules.",
+        "+- **No `cite-check`.** `index_state.py` skips it; do not run or require it for `intake-NNN` citations.",
+        "+- **Record provenance directly.** A benchmark verdict or result tick carries its commit SHA and",
+        "+  artifact path.",
+        "+- **Still true:** never invent a run's measurement warrant after the fact \u2014 record only what the run",
+        "+  itself captured.",
+        "+",
+        "+The pre-quarantine wiring rules are reference only:",
+        "+[`handoffs/archived/2026-11-vidya-quarantine/vidya-belief-substrate-program.md`](handoffs/archived/2026-11-vidya-quarantine/vidya-belief-substrate-program.md).",
+        " ",
+        " ## Debugging",
+        " "
+      ]
+    }
+  ],
+  "supersedes": null,
+  "validation": [
+    {
+      "command": "python3 scripts/handoffs/index_state.py --check",
+      "exit_code": 0,
+      "outcome": "PASS",
+      "output_tail": [
+        "    80/103  a=8 b=9 c=39 d=5 e=19 f=32 h=4 s=50 deepseek-v41-flash-evaluation.md",
+        "    30/53   a=14 b=2 c=5 d=2 e=6 f=4 h=5 s=5 engineering-hygiene-backlog.md",
+        "    23/34   a=7 b=3 c=10 d=2 e=12 f=2 h=5 s=11 eval-tower-program.md",
+        "    84/113  a=6 b=9 c=36 d=10 e=46 f=24 h=14 s=39 harness-program.md",
+        "    15/16   a=1 b=1 c=2 d=3 e=11 f=5 h=9 s=2 kernel-champion-and-promotion.md",
+        "     1/2    e=1 h=1                      knowledge-pipelines.md",
+        "    79/97   a=9 b=7 c=41 d=7 e=55 f=25 h=7 s=44 kv-cache-program.md",
+        "    30/35   a=2 c=14 d=3 e=17 f=5 h=21 s=12 long-context-program.md",
+        "    20/29   a=1 c=8 d=4 e=13 f=1 h=4 s=8 memory-program.md",
+        "    30/35   a=4 b=6 c=18 d=1 e=11 f=2 h=3 s=18 model-evaluation-queue.md",
+        "     3/7    c=1 e=2                      numa-placement-and-contention.md",
+        "    19/27   a=3 b=1 c=8 d=1 e=9 f=4 h=3 s=10 quantization-and-low-bit.md",
+        "    11/20   c=7 e=4 h=2 s=8              reviewer-control-plane.md",
+        "    11/11   b=1 c=3 e=10 h=1 s=1         rocm-kernel-authoring.md",
+        "    45/60   a=3 b=7 c=12 d=4 e=35 f=11 h=6 s=18 routing-program.md",
+        "    27/29   a=1 b=5 c=10 d=1 e=16 f=4 h=13 s=6 speculative-decoding.md",
+        "    33/50   a=8 b=10 c=8 d=2 e=18 f=4 h=1 s=13 speech-and-multimodal.md",
+        "    13/21   a=3 b=1 c=5 d=3 e=8 f=2 h=4 s=5 stack-lifecycle-program.md",
+        "     3/4    a=1 c=2 d=1 s=2              thesis-experiment-orchestrator-vs-strongest-model.md",
+        "    10/11   a=1 b=1 c=6 d=1 e=4 f=3 h=4 s=6 v11-promotion-checklist.md"
+      ]
+    }
+  ],
+  "verdict": "RATIFIED"
+}

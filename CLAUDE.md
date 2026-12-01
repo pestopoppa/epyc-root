@@ -167,38 +167,23 @@ The [measurement constitution](MEASUREMENT.md) is authoritative (protocol annexe
 - **Never dismiss a research source, model, or technique as "not applicable" without asking the user first** — existing infrastructure often makes things feasible. When in doubt, flag for review.
 - **Missing software, plumbing, kernels, server features, platform ports or upstream "not supported" are never a decline reason** — they are build costs to estimate and plan (operator, 2026-10-21). Only real technical constraints limit; they call for a workaround design. See `agents/shared/OPERATING_CONSTRAINTS.md` → *Act, Don't Defer*.
 
-## Belief Kernel — wiring new sources
+## Belief Kernel — QUARANTINED (2026-11-29)
 
-If a process you are working on produces **measurements or verified findings**, surface the wiring
-task *immediately*: add a row to the source table in
-[`scripts/vidya/adapters/README.md`](scripts/vidya/adapters/README.md) and a task in
-[`handoffs/active/vidya-belief-substrate-program.md`](handoffs/active/vidya-belief-substrate-program.md).
-Not later, not "when the substrate is ready".
+The Vidya belief substrate is quarantined (`vidya-belief-quarantine` in
+[`handoffs/active/holds.yaml`](handoffs/active/holds.yaml); see the Reset Directive above). Until the
+operator lifts that hold:
 
-Wiring the **write** side is cheap and permanent; retrofitting the **read** side is impossible — a
-tuple invented on read claims warrant the original run never captured. `benchmarks/results` is the
-standing proof: 4,562 files, no write-side hook, 0 of 200 sampled carry a usable claim tuple, so
-they can never gate a decision.
+- **No belief tags.** A result tick does NOT carry `[belief: ...]` or `[no-belief: ...]`.
+- **No wiring work.** Do not add rows to `scripts/vidya/adapters/README.md`, do not create
+  `VB-*-WIRE` tasks, and do not write adapters or grading rules.
+- **No `cite-check`.** `index_state.py` skips it; do not run or require it for `intake-NNN` citations.
+- **Record provenance directly.** A benchmark verdict or result tick carries its commit SHA and
+  artifact path.
+- **Still true:** never invent a run's measurement warrant after the fact — record only what the run
+  itself captured.
 
-That forbids inventing a run's **measurement** warrant. It does not forbid recording what was
-**concluded**: a conclusion committed to a handoff or progress report enters as an OBSERVATION
-(`Judged/Located`) with its commit, path and line, through the committed-conclusion register. A
-result tick carries `[belief: clm_<id>]`, `[belief: cc]` or `[no-belief: <reason>]` (wrap-up
-belief-capture gate; `agents/shared/SESSION_LIFECYCLE.md` → *Two axioms*). A loop is "wired"
-only when its planning-context canary passes
-(`docs/guides/agent-workflows/agent-loop-design.md` → *"Wired" is a canary result*).
-
-**Do not write a new grading rule.** An adapter *projects* its native record into a `ClaimTuple`
-and `claim_tuple.grade()` decides; the carrier is shared but each source class has exactly one
-ladder, and the registry refuses a second. Contract: `docs/design/vidya-pilot-spec.md` §4.7.
-
-**Citing an intake entry as rationale?** `python3 scripts/vidya/cli.py cite-check --as-of <ts>`
-gates `intake-NNN` citations in handoffs, wiki and docs (exit 3 on a refuted, conflicted, or
-dangling one). Three forms: `intake-896` relies on the whole entry and **inherits every defect of
-every claim in it**; `intake-896#03` relies on one claim; `intake-896#record` *discusses* the record
-and asserts nothing. Prefer the precise forms — and note that writing *about* an entry in prose is
-itself a citation, so a findings write-up needs `#record` or it flags its own report. The consumer
-table is in [`scripts/vidya/adapters/README.md`](scripts/vidya/adapters/README.md).
+The pre-quarantine wiring rules are reference only:
+[`handoffs/archived/2026-11-vidya-quarantine/vidya-belief-substrate-program.md`](handoffs/archived/2026-11-vidya-quarantine/vidya-belief-substrate-program.md).
 
 ## Debugging
 
