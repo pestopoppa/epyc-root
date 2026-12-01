@@ -142,6 +142,7 @@
   - Step 1 (no inference): write the topology as a routing/escalation option AutoPilot can mutate (detector role
     pool, fixer role, trigger = "finding emitted"). Check the reuse of the existing escalation path and the TR role
     axis before designing anything new.
+  - 2026-12-01 (Checkpoint #40 partial — Step 1 DONE, box stays `[ ]` OPEN for Step 2/3 inference leg; `epyc-root` `3b4cd329d`, `epyc-inference-research` `f2b672a3e`, `repos/epyc-inference-research/data/c26-campaign-20261130/HG-9-STEP1-DETECT-REPAIR-TOPOLOGY.json`): Landed `docs/design/hg9-detect-repair-split-topology.md` (`hg9.detect_repair_split.v1`), `scripts/eval/hg9_detect_repair_topology.py`, and `tests/test_hg9_detect_repair_topology.py` reusing `EscalationOverride` + `ArchitectReviewService` + `TR-4.4` Verifier->Worker handoff (`14` AutoPilot mutations, `RCP-CONTROL-TWO-REGIME-1` rationale stripping, `HG-2`/`HG-3` override invariance, and pre-registered Step 2/3 stopping rules: `N>=100`, interim futility `n=48`/`n=50`, `LB-6`/`OP-5b`); `33/33` pytest + `0` ruff errors. Inference leg (Step 2 F1 parity & Step 3 paired A/B fix acceptance) remains OPEN.
 
 ## Track: reviewer-latency-and-sampling-budget
 
