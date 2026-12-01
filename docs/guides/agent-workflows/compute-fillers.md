@@ -344,3 +344,11 @@ python3 scripts/coordination/rowflow/rowflow.py release <row-or-build-id> --by <
 - **Champion GPU gate rows on C17 or later must not exclude `LIGHTNING_INDEXER*`.** The flake fix (`066e81796`, on C17 as `d53d75550`) passed 0/10 vs C14 10/10 (`c15-lightning-idx-fix-gpu-20261121`). Do not copy the `LI = 'LIGHTNING_INDEXER'` / `fails_core` split from an older fold row's job.py; a LIGHTNING_INDEXER failure is a core failure.
 - **A row's prompts must fit the slot context in every np cell.** `rka-a3b-router-wide-gpu-20261121-r2` failed its validity check when one prompt (8121 tokens) overflowed an 8192-token slot and was truncated at 70/256 tokens. np4 used only prompts 0-7, so only the np8 cell reached it. Size `-c` from the largest prompt plus `n_predict`, not from the median.
 - **Do not compare `ctime` in a pre-grant identity check.** Arm and keep paths change file attributes but not contents. `vidya-r18d-aa-1p5b-20261122-r1` died at 5 s on a ctime-only change. Compare dev/ino/size/mtime and sha256.
+
+## Standing Gap-Filler Pool & Admission Rule (GAP-POOL-1)
+
+To prevent multi-minute idle gaps when queued chains pause or wait on a quiet window (2026-10-25 directive), a standing pool of 6–10 armed short gap-filler rows (`<= 900 s`, spanning CPU `Node 1 24T` `q1`, `Nodes 2+3 48T` `q2+q3`, and MI210 `gpu` / `gpu-q1` on the post-2026-11-29 `E22` + `C27-r3`+ experimental champion — never frozen `v10`) is maintained in [`docs/guides/agent-workflows/gap-filler-pool.yaml`](gap-filler-pool.yaml).
+
+- **Fail-closed HOLD admission (`scripts/handoffs/gap_pool_admission.py`):** under any active HOLD with `quiet_not_before`, `admit_gap_filler(row, now_utc, active_holds, busy_regions, guard_margin_s=300)` admits a pool row **only if** `now_utc + row.max_duration_s <= quiet_not_before - 300 s`, `row.region` does not collide with `busy_regions`, the row/box is not excluded in `handoffs/active/holds.yaml`, and the row targets an approved experimental champion (refuses frozen `v10`). Missing/unparseable `quiet_not_before` or `max_duration_s <= 0` fails closed.
+- **Validation CLI:** `python3 scripts/handoffs/gap_pool_admission.py --validate-pool [--check-region <r>] [--json]`.
+

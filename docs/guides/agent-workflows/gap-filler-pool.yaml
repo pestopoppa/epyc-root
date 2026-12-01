@@ -1,0 +1,277 @@
+# Standing Gap-Filler Pool Manifest (GAP-POOL-1)
+# Operator directive 2026-10-25 (~20:35Z): standing pool of 6-10 armed short gap-filler rows
+# spanning CPU (Node 1 24T `q1`, Nodes 2+3 48T `q2+q3`) and MI210 GPU (`gpu` / `gpu-q1`),
+# bound to post-2026-11-29 E22 DDR5-5600 physics and C27-r3+ experimental champion lineage
+# (never frozen v10).
+#
+# Admission rule: scripts/handoffs/gap_pool_admission.py
+# Under an active HOLD with `quiet_not_before`, a pool row may start ONLY if:
+#   now_utc + max_duration_s <= quiet_not_before - 300 s
+# and its region does not collide with busy_regions, it is not held in holds.yaml,
+# and it targets an approved experimental champion (never frozen v10).
+schema_version: epyc.gap_filler_pool.v1
+era: E22-cpu-membw-ddr5-5600-20261129
+champion_lineage: C27-r3 (dc7f6eb49, build 10829)
+guard_margin_s: 300
+
+rows:
+  - id: gap-cpu-q1-a3b-rebaseline-c27r3
+    priority: 1
+    status: armed
+    handoff_box: handoffs/active/cpu-decode-roofline-program.md#POST1129-CPU-REBASELINE
+    handoff_file: cpu-decode-roofline-program.md
+    box_id: POST1129-CPU-REBASELINE
+    substrate: cpu
+    shape: quarter
+    region: q1
+    cpu_cores: "24-47"
+    numa_node: 1
+    est_duration_s: 300
+    max_duration_s: 540
+    ram_gib: 42.0
+    model: Qwen3.6-35B-A3B-MTP-Q8_0
+    model_path: /mnt/raid0/llm/models/Qwen3.6-35B-A3B-MTP-Q8_0.gguf
+    build: C27-r3 (dc7f6eb49, build 10829)
+    build_dir: /mnt/raid0/llm/kernels/builds/cpu-20261201-dc7f6eb49-c27r3
+    metric: pp512_tg128_tok_s (higher=better)
+    stop_rule: >-
+      stop-on-answer when 3 repeats of Qwen3.6-35B-A3B-MTP-Q8_0 pp512/tg128
+      complete on Node 1 24T with CV < 2%; stop-on-futility if preflight_membw.sh
+      Node 1 < 105 GB/s or DIMM >= 80C.
+    command: >-
+      LD_LIBRARY_PATH=/mnt/raid0/llm/kernels/builds/cpu-20261201-dc7f6eb49-c27r3/bin
+      numactl --cpunodebind=1 --membind=1 taskset -c 24-47
+      env GGML_NOHUGEPAGE=0 OMP_NUM_THREADS=24
+      /mnt/raid0/llm/kernels/builds/cpu-20261201-dc7f6eb49-c27r3/bin/llama-bench
+      -m /mnt/raid0/llm/models/Qwen3.6-35B-A3B-MTP-Q8_0.gguf
+      -t 24 -p 512 -n 128 -r 3 -fa 1 -o json
+
+  - id: gap-cpu-half-q38fn-numa-48t-c27r3
+    priority: 2
+    status: armed
+    handoff_box: handoffs/active/numa-placement-and-contention.md#POST1129-NUMA-TOPOLOGY
+    handoff_file: numa-placement-and-contention.md
+    box_id: POST1129-NUMA-TOPOLOGY
+    substrate: cpu
+    shape: half-cpu
+    region: q2+q3
+    cpu_cores: "48-95"
+    numa_nodes: "2,3"
+    est_duration_s: 420
+    max_duration_s: 720
+    ram_gib: 96.0
+    model: Qwen3.8-Flash-Next-UD-IQ4_XS
+    model_path: /mnt/raid0/llm/models/unsloth/Qwen3.8-Flash-Next-GGUF/UD-IQ4_XS/Qwen3.8-Flash-Next-UD-IQ4_XS-00001-of-00003.gguf
+    build: C27-r3 (dc7f6eb49, build 10829)
+    build_dir: /mnt/raid0/llm/kernels/builds/cpu-20261201-dc7f6eb49-c27r3
+    metric: pp512_tg128_tok_s (higher=better)
+    stop_rule: >-
+      stop-on-answer when 3 interleaved Nodes 2+3 48T repeats complete with
+      CV < 2%; stop-on-futility if preflight_membw.sh fails or thermal throttle
+      occurs.
+    command: >-
+      LD_LIBRARY_PATH=/mnt/raid0/llm/kernels/builds/cpu-20261201-dc7f6eb49-c27r3/bin
+      numactl --cpunodebind=2,3 --interleave=2,3 taskset -c 48-95
+      env GGML_IQK=1 GGML_NOHUGEPAGE=1 OMP_NUM_THREADS=48
+      /mnt/raid0/llm/kernels/builds/cpu-20261201-dc7f6eb49-c27r3/bin/llama-bench
+      -m /mnt/raid0/llm/models/unsloth/Qwen3.8-Flash-Next-GGUF/UD-IQ4_XS/Qwen3.8-Flash-Next-UD-IQ4_XS-00001-of-00003.gguf
+      -t 48 -p 512 -n 128 -r 3 -fa 1 -mmp 0 -o json
+
+  - id: gap-cpu-half-q38fn-specdec-pmin-c27r3
+    priority: 3
+    status: armed
+    handoff_box: handoffs/active/speculative-decoding.md#POST1129-CPU-SPECDEC-RECAL
+    handoff_file: speculative-decoding.md
+    box_id: POST1129-CPU-SPECDEC-RECAL
+    substrate: cpu
+    shape: half-cpu
+    region: q2+q3
+    cpu_cores: "48-95"
+    numa_nodes: "2,3"
+    est_duration_s: 480
+    max_duration_s: 780
+    ram_gib: 100.0
+    model: Qwen3.8-Flash-Next-UD-IQ4_XS + MTP
+    model_path: /mnt/raid0/llm/models/unsloth/Qwen3.8-Flash-Next-GGUF/UD-IQ4_XS/Qwen3.8-Flash-Next-UD-IQ4_XS-00001-of-00003.gguf
+    drafter_path: /mnt/raid0/llm/models/unsloth/Qwen3.8-Flash-Next-GGUF/MTP/mtp-Qwen3.8-Flash-Next-shared-Q8_0.gguf
+    build: C27-r3 (dc7f6eb49, build 10829)
+    build_dir: /mnt/raid0/llm/kernels/builds/cpu-20261201-dc7f6eb49-c27r3
+    metric: served_decode_tok_s (higher=better) and acceptance_rate
+    stop_rule: >-
+      stop-on-answer when p_min=0.50 baseline cell completes on Nodes 2+3 48T
+      with greedy token SHA and acceptance recorded; stop-on-futility if
+      verify_ggml_linkage.sh fails or acceptance < 0.40.
+    command: >-
+      LD_LIBRARY_PATH=/mnt/raid0/llm/kernels/builds/cpu-20261201-dc7f6eb49-c27r3/bin
+      numactl --cpunodebind=2,3 --interleave=2,3 taskset -c 48-95
+      env GGML_IQK=1 GGML_NOHUGEPAGE=1 OMP_NUM_THREADS=48
+      /mnt/raid0/llm/kernels/builds/cpu-20261201-dc7f6eb49-c27r3/bin/llama-completion
+      -m /mnt/raid0/llm/models/unsloth/Qwen3.8-Flash-Next-GGUF/UD-IQ4_XS/Qwen3.8-Flash-Next-UD-IQ4_XS-00001-of-00003.gguf
+      -md /mnt/raid0/llm/models/unsloth/Qwen3.8-Flash-Next-GGUF/MTP/mtp-Qwen3.8-Flash-Next-shared-Q8_0.gguf
+      --spec-type draft-mtp --spec-draft-n-max 4 --spec-draft-p-min 0.50
+      -t 48 -c 4096 -n 128 --temp 0 --seed 42 -no-cnv
+      -p "Summarize the EPYC 9655 NUMA topology in four bullet points."
+
+  - id: gap-cpu-q1-a3b-quant-ppl-c27r3
+    priority: 4
+    status: armed
+    handoff_box: handoffs/active/quantization-and-low-bit.md#POST1129-CPU-QUANT-LADDER
+    handoff_file: quantization-and-low-bit.md
+    box_id: POST1129-CPU-QUANT-LADDER
+    substrate: cpu
+    shape: quarter
+    region: q1
+    cpu_cores: "24-47"
+    numa_node: 1
+    est_duration_s: 240
+    max_duration_s: 480
+    ram_gib: 42.0
+    model: Qwen3.6-35B-A3B-MTP-Q8_0
+    model_path: /mnt/raid0/llm/models/Qwen3.6-35B-A3B-MTP-Q8_0.gguf
+    dataset_path: /mnt/raid0/llm/data/wiki.test.raw
+    build: C27-r3 (dc7f6eb49, build 10829)
+    build_dir: /mnt/raid0/llm/kernels/builds/cpu-20261201-dc7f6eb49-c27r3
+    metric: wikitext2_ppl (lower=better)
+    stop_rule: >-
+      stop-on-answer when 8-chunk WikiText-2 PPL completes on Node 1 24T;
+      stop-on-futility if preflight_membw.sh fails (< 105 GB/s) or PPL is NaN.
+    command: >-
+      LD_LIBRARY_PATH=/mnt/raid0/llm/kernels/builds/cpu-20261201-dc7f6eb49-c27r3/bin
+      numactl --cpunodebind=1 --membind=1 taskset -c 24-47
+      env OMP_NUM_THREADS=24
+      /mnt/raid0/llm/kernels/builds/cpu-20261201-dc7f6eb49-c27r3/bin/llama-perplexity
+      -m /mnt/raid0/llm/models/Qwen3.6-35B-A3B-MTP-Q8_0.gguf
+      -f /mnt/raid0/llm/data/wiki.test.raw -t 24 -c 512 --chunks 8 -fa 1
+
+  - id: gap-gpu-q1-27b-q8-exl3-anchor-c27r3
+    priority: 5
+    status: armed
+    handoff_box: handoffs/active/quantization-and-low-bit.md#EXL3-LB1b-C23
+    handoff_file: quantization-and-low-bit.md
+    box_id: EXL3-LB1b-C23
+    substrate: gpu
+    shape: gpu-q1
+    region: mi210_0,40-47,136-143
+    cpu_cores: "40-47,136-143"
+    numa_node: 1
+    est_duration_s: 300
+    max_duration_s: 540
+    ram_gib: 36.0
+    model: Qwen3.8-27B-Q8_0
+    model_path: /mnt/raid0/llm/models/Qwen3.8-27B-Q8_0.gguf
+    build: C27-r3 (dc7f6eb49, build 10829)
+    build_dir: /mnt/raid0/llm/kernels/builds/gpu-20261201-dc7f6eb49-c27r3
+    metric: decode_tok_s (higher=better)
+    stop_rule: >-
+      stop-on-answer when 3 repeats of pp512/tg128 complete with MI210 VRAM
+      residency proven; stop-on-futility if verify_ggml_linkage.sh fails or
+      VRAM residency = 0.
+    command: >-
+      LD_LIBRARY_PATH=/mnt/raid0/llm/kernels/builds/gpu-20261201-dc7f6eb49-c27r3/bin:/opt/rocm/lib
+      numactl --membind=1 taskset -c 136-143
+      env HSA_OVERRIDE_CPU_AFFINITY_DEBUG=0 GGML_HIP_VATTN_RF=7 GGML_HIP_Q8_MF=6
+      GGML_HIP_Q8_MF_DET=1 GGML_HIP_Q8_SKINNY_DET=1
+      /mnt/raid0/llm/kernels/builds/gpu-20261201-dc7f6eb49-c27r3/bin/llama-bench
+      -m /mnt/raid0/llm/models/Qwen3.8-27B-Q8_0.gguf
+      -ngl 99 -t 8 -p 512 -n 128 -r 3 -fa 1 -ctk q8_0 -ctv q8_0 -o json
+
+  - id: gap-gpu-27b-df2-lb1-ppl-check-c27r3
+    priority: 6
+    status: armed
+    handoff_box: handoffs/active/speculative-decoding.md#DF2-LB1
+    handoff_file: speculative-decoding.md
+    box_id: DF2-LB1
+    substrate: gpu
+    shape: gpu
+    region: mi210_0,136-143
+    cpu_cores: "136-143"
+    numa_node: 1
+    est_duration_s: 360
+    max_duration_s: 600
+    ram_gib: 38.0
+    model: Qwen3.8-27B-Q8_0 + DFlash2-Q8_0
+    model_path: /mnt/raid0/llm/models/Qwen3.8-27B-Q8_0.gguf
+    drafter_path: /mnt/raid0/llm/models/Qwen3.8-27B-DFlash2-Q8_0.gguf
+    dataset_path: /mnt/raid0/llm/data/wiki.test.raw
+    build: C27-r3 (dc7f6eb49, build 10829)
+    build_dir: /mnt/raid0/llm/kernels/builds/gpu-20261201-dc7f6eb49-c27r3
+    metric: wikitext2_ppl (lower=better) and determinism
+    stop_rule: >-
+      stop-on-answer when 8-chunk PPL with GGML_CUDA_DISABLE_GRAPHS=1 completes
+      with KFD residency; stop-on-futility if verify_ggml_linkage.sh fails or
+      NaN logits occur.
+    command: >-
+      LD_LIBRARY_PATH=/mnt/raid0/llm/kernels/builds/gpu-20261201-dc7f6eb49-c27r3/bin:/opt/rocm/lib
+      numactl --membind=1 taskset -c 136-143
+      env HSA_OVERRIDE_CPU_AFFINITY_DEBUG=0 GGML_CUDA_DISABLE_GRAPHS=1
+      GGML_HIP_Q8_MF_DET=1 GGML_HIP_Q8_SKINNY_DET=1
+      /mnt/raid0/llm/kernels/builds/gpu-20261201-dc7f6eb49-c27r3/bin/llama-perplexity
+      -m /mnt/raid0/llm/models/Qwen3.8-27B-Q8_0.gguf
+      -f /mnt/raid0/llm/data/wiki.test.raw -ngl 99 -t 8 -c 512 --chunks 8
+      -fa 1 -ctk q8_0 -ctv q8_0 -lv 4
+
+  - id: gap-gpu-q1-27b-q8mc-width-sweep-c27r3
+    priority: 7
+    status: armed
+    handoff_box: handoffs/active/rocm-kernel-authoring.md#Q8-MULTICOL-GEMV-1
+    handoff_file: rocm-kernel-authoring.md
+    box_id: Q8-MULTICOL-GEMV-1
+    substrate: gpu
+    shape: gpu-q1
+    region: mi210_0,40-47,136-143
+    cpu_cores: "40-47,136-143"
+    numa_node: 1
+    est_duration_s: 240
+    max_duration_s: 480
+    ram_gib: 34.0
+    model: Qwen3.8-27B-Q8_0
+    model_path: /mnt/raid0/llm/models/Qwen3.8-27B-Q8_0.gguf
+    build: C27-r3 (dc7f6eb49, build 10829)
+    build_dir: /mnt/raid0/llm/kernels/builds/gpu-20261201-dc7f6eb49-c27r3
+    metric: ms_per_step at p=8 vs p=16 (lower=better)
+    stop_rule: >-
+      stop-on-answer when p=1,4,8,12,16 sweep completes 3 repeats with KFD
+      residency; stop-on-futility if verify_ggml_linkage.sh fails or pp16
+      regresses > 10% vs C27-r3 baseline.
+    command: >-
+      LD_LIBRARY_PATH=/mnt/raid0/llm/kernels/builds/gpu-20261201-dc7f6eb49-c27r3/bin:/opt/rocm/lib
+      numactl --membind=1 taskset -c 136-143
+      env HSA_OVERRIDE_CPU_AFFINITY_DEBUG=0 GGML_HIP_Q8_MF=6 GGML_HIP_Q8_MF_DET=1
+      /mnt/raid0/llm/kernels/builds/gpu-20261201-dc7f6eb49-c27r3/bin/llama-bench
+      -m /mnt/raid0/llm/models/Qwen3.8-27B-Q8_0.gguf
+      -ngl 99 -t 8 -p 1,4,8,12,16 -n 0 -r 3 -fa 1 -ctk q8_0 -ctv q8_0 -o json
+
+  - id: gap-gpu-ink2-schema-ppl-oracle-c27r3
+    priority: 8
+    status: armed
+    handoff_box: handoffs/active/model-evaluation-queue.md#INK2-PORT-SCHEMA-AND-PARSERS-1
+    handoff_file: model-evaluation-queue.md
+    box_id: INK2-PORT-SCHEMA-AND-PARSERS-1
+    substrate: gpu
+    shape: gpu
+    region: mi210_0,136-143
+    cpu_cores: "136-143"
+    numa_node: 1
+    est_duration_s: 240
+    max_duration_s: 480
+    ram_gib: 18.0
+    model: Inkling-2-Mini-GSQ-RCO-IQ3_S + DSpark-Q8_0
+    model_path: /mnt/raid0/llm/models/alesha-pro/Inkling-2-Mini-GSQ-RCO-Uncensored-GGUF/Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf
+    drafter_path: /mnt/raid0/llm/models/alesha-pro/Inkling-2-Mini-GSQ-RCO-Uncensored-GGUF/dspark-Inkling-2-Mini-Q8_0.gguf
+    dataset_path: /mnt/raid0/llm/data/wiki.test.raw
+    build: C27-r3 (dc7f6eb49, build 10829)
+    build_dir: /mnt/raid0/llm/kernels/builds/gpu-20261201-dc7f6eb49-c27r3
+    metric: wikitext2_ppl (lower=better) vs CPU 8.3823 oracle
+    stop_rule: >-
+      stop-on-answer when 8-chunk MI210 PPL completes within 0.05 of CPU 8.3823
+      baseline with GGML_CUDA_INK2_FUSE=1; stop-on-futility if PPL > 9.0 or
+      schema load fails.
+    command: >-
+      LD_LIBRARY_PATH=/mnt/raid0/llm/kernels/builds/gpu-20261201-dc7f6eb49-c27r3/bin:/opt/rocm/lib
+      numactl --membind=1 taskset -c 136-143
+      env HSA_OVERRIDE_CPU_AFFINITY_DEBUG=0 GGML_CUDA_DISABLE_GRAPHS=1
+      GGML_CUDA_INK2_FUSE=1
+      /mnt/raid0/llm/kernels/builds/gpu-20261201-dc7f6eb49-c27r3/bin/llama-perplexity
+      -m /mnt/raid0/llm/models/alesha-pro/Inkling-2-Mini-GSQ-RCO-Uncensored-GGUF/Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf
+      -f /mnt/raid0/llm/data/wiki.test.raw -ngl 99
+      -ot 'blk\.[013]\.ffn_down_exps=CPU' -t 8 -c 2048 --chunks 8 -fa 1 -lv 4
