@@ -11,11 +11,12 @@ entries:
     checkbox: RCP-W1
     source_ref: handoffs/active/bulk-inference-campaign.md#L613 (2026-07-17 OP-6 reviewer-plane
       baseline window); master-handoff-index.md OP-6 decision (b)(1)
-    coordination_note: 'Enabling preflight for the whole prologue. The 1-of-6 uvicorn
-      runtime-flag propagation hazard silently corrupts TM-8 coverage if review_decision_shadow
-      is not live on ALL workers, so this MUST pass (all_workers attestation) before
-      any replay. Reference lineup only — no lineup change, reviewer = CPU architect_general
-      alias (A3). Does NOT itself flip a series metric checkbox; it gates RCP-W2/W3.
+    coordination_note: 'Enabling preflight for the whole prologue. Reference lineup
+      only — no lineup change, reviewer = CPU architect_general alias (A3). Note
+      (A4-M2): review_decision_shadow is declarative-only (shadow_decide is
+      unconditional offline in review_replay_50.py) and is not gated here; enforce
+      remains forbidden. Does NOT itself flip a series metric checkbox; it gates
+      RCP-W2/W3.
 
       '
   phase: 0
@@ -25,8 +26,7 @@ entries:
       Qwen3.6-35B-A3B-Q8 / gemma-4-26B-A4B workers; reviewer aliased to CPU architect_general
       (A3); GLM-5.2 NOT resident
     kernel_era: production-consolidated-v9
-    flags_required:
-      review_decision_shadow: 1
+    flags_required: {}
     flags_forbidden:
     - review_decision_enforce
     flag_attestation: all_workers
@@ -53,7 +53,7 @@ entries:
     dry_run: false
     command: 'scripts/server/affinity_preflight.py --require-memory-locality && scripts/server/preflight_gate.py
       --expected-topology-hash 171f86f9188211e9 --require-servers --json && scripts/validate/attest_orchestrator_workers.py
-      --min-workers 6 --expect-feature review_decision_shadow && scripts/validate/attest_flags.py
+      --min-workers 6 && scripts/validate/attest_flags.py
 
       '
     cwd: /mnt/raid0/llm/epyc-orchestrator
