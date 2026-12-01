@@ -218,8 +218,9 @@
 - [ ] **LOOP-76** K1: AutoKernel live-loop bugs and red tests; remaining [C1-24, C2-06]; C1-05 tested/reviewed on `refactor/autokernel-rollback-reviewed-01a16fc3`, held unmerged (RESUME-3).
       · class: non-inference
       · section: Wave 1: bugs, hazards, ruled deletions
-- [ ] **LOOP-77** K2: AutoKernel evaluator/execution integrity package remains open; C4-05 remains incomplete.
+- [x] **LOOP-77** K2: AutoKernel evaluator/execution integrity package remains open; C4-05 remains incomplete. ✅ 2026-12-01 DONE (`epyc-inference-research` `75a1b29d1`): resolved `C4-05` non-inferiority rankability, `C4-08` canonical `under_production_tree`, and `C4-16` exact rational quantile rounding (`C4-06` & `C4-10` verified already fixed at HEAD); `1,706` evaluator + `1,012` execution + `276` readiness tests PASS, `ruff` clean (test-only `C3-02` in `resource/preflight.py` noted).
       · section: Wave 1: bugs, hazards, ruled deletions
+  - 2026-12-01 (Checkpoint #62 CLOSED — `epyc-inference-research` `75a1b29d1`): Landed TDD fixes across `scripts/kernel_rnd/autokernel/{evaluator/{api,correctness,statistics,test_api,test_correctness,test_statistics}.py,execution/{control_runner,microbench,t0_provider}.py}` for `C4-05` (non-inferiority rankability), `C4-08` (canonical `under_production_tree`), and `C4-16` (exact rational quantile rounding); verified `C4-06` & `C4-10` already fixed at HEAD; `1,706` evaluator + `1,012` execution + `276` readiness tests PASS, `ruff` clean; test-only `C3-02` in `resource/preflight.py` noted separately.
 - [ ] **LOOP-78** P5: Autopilot evaluator: ONE batched era event (operator decision 2026-10-24) [B5-03, B2-01, B2-M1, B2-M2, B2-10, B5-06, B5-07, B2-19, B2-04, B2-05, B2-06, B2-07, B2-08, B2-14, B2-15, B2-18, B2-12, B2-13, B5-14, B3-09]
       · section: Wave 2: decision-dependent and structural
 - [ ] **LOOP-80** K4: AutoKernel regrowth guard and CI repair (operator decision 2026-10-24) [C2-04, C5-02, C3-05, C1-02, C1-M3, C5-01, C6-01, C5-14, C6-13, C3-11, C2-02, C6-16]
@@ -236,6 +237,7 @@
       · section: Wave 2: decision-dependent and structural
 - [ ] **LOOP-86** D5: Config / registry / runtime consolidation [A3-03, A3-10, A3-11, A3-12, A3-13, A3-14, A3-17, A3-18, A3-20, A3-21, A3-22, A3-23, A3-24, A3-25]
       · section: Wave 2: decision-dependent and structural
+  - 2026-12-01 (Checkpoint #62 partial — box stays `[ ]` OPEN solely for out-of-scope `A3-10` worker_pool/draft_cache, `A3-13` typed_decisions, and `A3-20` services/vision; `epyc-orchestrator` `0d2bac1a`): Landed 13/16 D5 findings across 24 files (`src/config/`, `src/registry/`, `src/runtime/`, `tests/unit/` — `5` created, `19` modified: `A3-03`, `A3-11`, `A3-12`, `A3-14`, `A3-15..A3-19`, `A3-21` defect-only, `A3-22..A3-25`); `597 passed, 3 skipped, 0 failed`, `ruff` clean.
 - [ ] **LOOP-87** D6: REPL / tools consolidation [A4-09, A4-12, A4-10, A4-17, A4-05, A4-11, A4-13, A4-15, A4-16, A4-18, A4-19, A4-20, A4-21, A4-22, A4-23, A4-M2]
       · section: Wave 2: decision-dependent and structural
 - [ ] **LOOP-88** D7: Orchestrator scripts structure (src<->scripts layering, sys.path, duplicated helpers) [A5-03, A5-08, A5-09, A5-13, A5-14, A5-15, A5-20, A5-24, A5-25, A5-M3]
