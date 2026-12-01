@@ -272,13 +272,14 @@
   - The recalibration ran while pytest/dry-runs/find ran (some pinned to SMT siblings 184-191 of DS41 cores
     0-95); low samples clustered 00:06-00:14 and 00:30-00:48Z (20.9-23.4 vs a 24.2-25.1 band); previous floor
     1.876%. Candidates now need >4.5% to be decisive (gate threshold 11.333%).
-- [ ] **DS41-W-30** DS41-C82 — loop full-CPU pytest fixtures take the real MI210 device lock (claim.DEVICE_LOCK); make fixtures use a private lock by default so tests can't block or hang behind a live loop.
+- [x] **DS41-W-30** DS41-C82 — loop full-CPU pytest fixtures take the real MI210 device lock (claim.DEVICE_LOCK); make fixtures use a private lock by default so tests can't block or hang behind a live loop. ✅ 2026-12-01 DONE (`epyc-inference-research` `e939449bb`, `repos/epyc-inference-research/data/c26-campaign-20261130/DS41-W30-W31-W32-LOOP-HYGIENE.json`): added `DEFAULT_DEVICE_LOCK` + `AUTOKERNEL_GPU_DEVICE_LOCK` env isolation in `claim.py` & `conftest.py` (`_isolate_host_claims` + opt-in `real_device_lock`), verified in `test_gpu_quiet_measurement_window.py` (`112` targeted + custody pytest PASS, `0` new ruff).
   - Path: `_q3_cpu_gpu_quiet_window` (run.py:124) takes `/mnt/raid0/llm/tmp/gpu_device.mi210_0.lock`.
     Workaround meanwhile: private-lock runner `/mnt/raid0/llm/tmp/c78-dry/runtests.py`.
   - Note 2026-09-30: DS41-C84 made pytest fixtures exit when their parent dies, which covers orphaned fixtures
     but not the shared device lock itself; still open.
-- [ ] **DS41-W-31** DS41-C91 — planner "formed but never measured — consider FIRST" list should drop superseded ideas already re-proposed/queued on the new champion (contradicts "do NOT re-propose"; invited both lanes to re-propose at once).
-- [ ] **DS41-W-32** DS41-C92 — floor selection prefers the COR exact floor (4.533%, contaminated) over the cleaner carried lineage floor after each anchor advance; quarantine the 4.533 record or re-order selection (operator decision pending).
+  - 2026-12-01 (Checkpoint #45 CLOSED — `epyc-inference-research` `e939449bb`, `repos/epyc-inference-research/data/c26-campaign-20261130/DS41-W30-W31-W32-LOOP-HYGIENE.json`): `claim.DEVICE_LOCK` now honors `AUTOKERNEL_GPU_DEVICE_LOCK` in-process and in subprocesses; `conftest.py` `_isolate_host_claims` binds per-test private locks by default and provides opt-in `real_device_lock` (`112` targeted + custody pytest PASS, `0` new ruff).
+- [x] **DS41-W-31** DS41-C91 — planner "formed but never measured — consider FIRST" list should drop superseded ideas already re-proposed/queued on the new champion (contradicts "do NOT re-propose"; invited both lanes to re-propose at once). ✅ 2026-12-01 DONE (`epyc-inference-research` `e939449bb`, `repos/epyc-inference-research/data/c26-campaign-20261130/DS41-W30-W31-W32-LOOP-HYGIENE.json`): `_unmeasured_superseded_rows` in `actor_render.py` filters superseded/already-reproposed/queued/at-head ideas while keeping genuinely unmeasured & reopened old-epoch ideas (`test_seed.py` PASS, custody SHA updated, `0` new ruff).
+- [x] **DS41-W-32** DS41-C92 — floor selection prefers the COR exact floor (4.533%, contaminated) over the cleaner carried lineage floor after each anchor advance; quarantine the 4.533 record or re-order selection (operator decision pending). ✅ 2026-12-01 DONE (`epyc-inference-research` `e939449bb`, `repos/epyc-inference-research/data/c26-campaign-20261130/DS41-W30-W31-W32-LOOP-HYGIENE.json`): implemented 2026-11-02 operator decision (`decisions-batch2-4-20261102.json`) via `_has_v2_outlier_guard` + `_prefer_carried_over_cor` in `run.py` (`_select_source_floor` prefers clean v2 carried floor over suspect/wider/older COR exact floor; `test_floor_carry_forward.py` + `test_in_run_cor_floor_reuse.py` PASS, custody SHA updated, `0` new ruff).
   - 2026-11-02 operator decision: Re-order selection (carried lineage floor first after an anchor advance) (decisions-batch2-4-20261102.json)
 - [ ] **DS41-W-33** DS41-C93 — reconstruct the fold receipt for bscale-cvtph 6f8e232aa41f (lost when run10s stopped mid-batch) before the C47/C68 fold.
   2026-10-04: `6f8e232aa` is one of the 14 held keeps (fold inventory `/mnt/raid0/llm/tmp/fold-allkeeps-20261004/inventory.tsv`, now `853a1a00e` on Z'); it was not folded, so the receipt matters only if Z' is re-gated (DS41-C125).
@@ -595,7 +596,7 @@
 - [ ] **DS41-W-50** DS41-T2 — Sparse-attention disposition: dense-mask vs sparse gather, and a top-k /
   candidate-block cap semantics probe **before** any quality run (findings 1-2). Correctness
   findings also update INF-31.
-- [ ] **DS41-W-51** DS41-T3a — **Prompt-rendering parity is available today**: `encoding/encoding.py` is a
+- [x] **DS41-W-51** DS41-T3a — **Prompt-rendering parity is available today**: `encoding/encoding.py` is a
   pure-stdlib renderer with 5 byte-exact goldens, and `tokenizer_config.json` has **no
   chat_template**, so `encoding.py` is the only normative prompt spec — any llama.cpp template is a
   fresh re-derivation. DSML tool tags are space-prefixed (`" calls"`, `" invoke"`, `" parameter"`),
@@ -603,7 +604,8 @@
   double-BOS against llama.cpp's own BOS handling is unverified. **The official harness is NOT a
   usable parity instrument**: it is a TypeScript agent framework speaking the Anthropic Messages
   protocol, needing Docker and external DeepSWE task images; llama-server's OpenAI endpoint cannot
-  serve it without a provider-adapter patch.
+  serve it without a provider-adapter patch. ✅ 2026-12-01 DONE (`epyc-inference-research` `426d25844`, `repos/epyc-inference-research/tests/test_ds41_t3a_prompt_rendering_parity.py`, `repos/epyc-inference-research/docs/reports/ds41-t3a-prompt-rendering-parity-20261201.md`, `repos/epyc-inference-research/data/c26-campaign-20261130/DS41-W51-T3A-PROMPT-PARITY.json`): `27/27` new parity tests + `50/50` upstream `test_encoding.py` + `0` ruff; confirmed `C27-r3` `dc7f6eb49` double-BOS `[0,0,...]` on `/completion` (`add_bos_token=True` in MXFP4 GGUF vs `false` in `tokenizer_config.json`), unspaced vs spaced DSML gap in `common/chat.cpp`, and `token_type=1` BPE fragmentation of `<｜User｜>`.
+  - 2026-12-01 (Checkpoint #45 CLOSED — `epyc-inference-research` `426d25844`, `repos/epyc-inference-research/docs/reports/ds41-t3a-prompt-rendering-parity-20261201.md`, `repos/epyc-inference-research/data/c26-campaign-20261130/DS41-W51-T3A-PROMPT-PARITY.json`): Landed `tests/test_ds41_t3a_prompt_rendering_parity.py` (`27/27` PASS, `0` ruff) alongside `50/50` upstream `encoding/test_encoding.py` PASS (`GAPS_CONFIRMED_TESTS_PASS`, zero inference/servers launched). Verified `C27-r3` `dc7f6eb49` emits double-BOS `[0, 0, ...]` (`15` vs `14` tokens) on raw `/completion` & `llama-tokenize` (`add_bos_token=True` in MXFP4 GGUF & official DSpark vs `false` in `tokenizer_config.json`; Jinja `/v1/chat/completions` strips via `common/chat.cpp:947-950`), `common/chat.cpp` `deepseek_v3_2` lacks V4.1 spaced DSML tags, and `role_token_type=1` fragments `<｜User｜>` in trunk MXFP4 GGUF.
 - [ ] **DS41-W-52** DS41-T3 — **Reference parity**: logits/top-k tokens vs the official `inference/` reference
   on a manageable fixture (the FP8 reference cannot run full-size on this host; use a layer-
   truncated or per-op comparison), plus the V4 quality-gate runner/comparator
