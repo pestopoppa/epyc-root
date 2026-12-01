@@ -12,7 +12,7 @@
 
 | ID | Track | Handoff | Next action | Deps |
 |----|-------|---------|-------------|------|
-| INF-06 | autokernel research loop | [autokernel-loop.md](autokernel-loop.md) | Wire Leg 5 diff gate (fcffbd146) into actors.py ValidationBatch post-op-ak-hold; fold AK-BW-27B-ATTN-KV-CONCAT op ms + 8p into census | INF-48 |
+| INF-06 | autokernel research loop | [autokernel-loop.md](autokernel-loop.md) | Wire Leg 5 diff gate (fcffbd146) post-op-ak-hold; fold AK-BW-27B census (Q4KV-DESIGN/ATTEMPT-DIGEST done; LESSON-DEMOTE NO-GO) | INF-48 |
 | INF-65 | autokernel aggregate candidate (champion) | [kernel-champion-and-promotion.md](kernel-champion-and-promotion.md) | Run C26 ce91b69d2/10817 3p/16c-KLD gates & C19-AK-H15-GATE-27B-A3B probe (PFXC-A4 verified absent) | INF-06, INF-50 |
 | INF-82 | autokernel akx program (keep gate + all dims) | [autokernel-akx-program.md](autokernel-akx-program.md) | Run Q38FN-INDEXER-TOPK-CPU r2 d32k/64k profile, draft-FA sweep & AKX-DONOR-REOPEN audit (AKX-WAVE64-REDUCE-CODEGEN closed) | INF-06, INF-65 |
 | INF-83 | v11 promotion checklist | [v11-promotion-checklist.md](v11-promotion-checklist.md) | Hold until operator v11 cutover; C26 ce91b69d2/10817 stores + 59536262b/ce91b69d2 + durable data/c26-campaign-20261130 logged | INF-65 |

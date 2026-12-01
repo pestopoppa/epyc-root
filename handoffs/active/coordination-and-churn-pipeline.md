@@ -84,9 +84,10 @@
 - [ ] **PM-TRASH-SWEEP-ROBUST** [non-inference] trash-sweep.sh skips and logs unremovable entries and chmods within trash instead of aborting NEEDS-OWNER
       · done when: a trash sweep over a tree containing a root-owned or read-only entry completes, logs the skipped entry, and removes the rest; test added
       · gate: none
-- [ ] **PM-ROOT-OWNED-SOURCE** [non-inference] Find what creates root-owned files under /mnt/raid0/llm and fix or document the source
+- [x] **PM-ROOT-OWNED-SOURCE** [non-inference] Find what creates root-owned files under /mnt/raid0/llm and fix or document the source ✅ 2026-12-01 DONE (`epyc-inference-research` `97d08649e`: `repos/epyc-inference-research/data/c26-campaign-20261130/PM-ROOT-OWNED-SOURCE.json`; `epyc-orchestrator` `90d1ed57`: `scripts/server/stack_docker.py`, `tests/unit/test_stack_docker.py` `13/13` pytest PASS).
       · done when: the creating process is named with evidence (find -user root sample + writer) and a fix or umask/chown guard is committed
       · gate: none
+      · note (2026-12-01): `owner_check.py` flagged `230` foreign-uid items (`254.9 MB`). Five writer classes identified: (1) active daily host cron `/home/daniele/filesystem-agent/scripts/backup-claude-sessions.sh`; (2) intentional operator custody/ratification & immutable locks (`epyc-orchestrator/orchestration/authority_consent.json`, `scripts/operator/ratify_v11_candidate_decisions_20261129.py`, `scripts/coordination/inf75/quantizer_build/prepare.py`, `opencode/readonly`); (3) Docker containers missing `--user` in packet jobs & Docker daemon auto-mkdir on missing NextPLAID host bind-mount dirs; (4) historical privileged `perf`/`unshare --mount` probes; (5) historical pre-hardening root-UID sessions / `autokernel_dirty_retire.py`. Guard landed in `epyc-orchestrator` `90d1ed57` (`_ensure_bind_mount_dirs` pre-creates missing writable absolute host bind-mount dirs as calling user).
 - [x] **PM-IODIE-HALF-RULE** [non-inference] Keeper must not place a bandwidth-heavy row on an IO-die half that an AutoKernel timing row holds or has queued ✓ 2026-11-29 [superseded by POST1129-NUMA-TOPOLOGY under DDR5-5600/DF-ON]
       · done when: keeper placement refuses the overlap, with a unit test covering held and queued AK timing rows
       · gate: none
