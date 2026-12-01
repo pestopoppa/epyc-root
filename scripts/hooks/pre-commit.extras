@@ -11,6 +11,17 @@
 # scripts/hooks/observer_census_precommit.sh for why this is a hook and not a rule.
 "${HOOK_SRC_DIR}/observer_census_precommit.sh" "$@" || status=1
 
+# Stale-index guard -- BLOCKING. Several sessions share this checkout's index, so a plain
+# `git add <mine> && git commit` can record another session's older staged copy of a file and
+# silently revert what was committed to it since (origin: 152953c06, 2026-12-01). Refuses a
+# commit whose recorded content for an added/modified file is not the content on disk; a
+# pathspec commit (`git commit -- <files>`) never trips it. Absent in older worktrees.
+_stale_checker="${HOOK_SRC_DIR}/check_stale_index.py"
+if [[ -f "$_stale_checker" ]]; then
+    python3 "$_stale_checker" || status=1
+fi
+unset _stale_checker
+
 # Vacuous-pass guard: a test file that can report success while executing nothing.
 # CHANGED FILES ONLY, deliberately -- the legacy count is large (2026-08-20: 18
 # epyc-root / 127 research / 26 orchestrator blocking) and gating the whole tree
