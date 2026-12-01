@@ -21,7 +21,7 @@
 | INF-79 | conversation stack (speech) | [speech-and-multimodal.md](speech-and-multimodal.md) | Qualify the repaired STT5 offline scorer, retain filed WER, then finish STT3 acceptance and STT7 predictions | — |
 | INF-80 | exl3 cpu mi210 implementation | [quantization-and-low-bit.md](quantization-and-low-bit.md) | Run EXL3-LB1b-C23, EXL3-4 MFMA perf & GGUF-RECIPE-REFTRACES | — |
 | INF-45 | numa placement and contention program | [numa-placement-and-contention.md](numa-placement-and-contention.md) | Run POST1129-NUMA-TOPOLOGY Q38FN/A3B 96T sweep; update placement rules in contention_matrix.yaml | — |
-| INF-48 | rocm verify profile backend | [rocm-kernel-authoring.md](rocm-kernel-authoring.md) | Build GV-MINMAX-PERSEQ-SPLIT on C27-r3 dc7f6eb49, tune Ink2 7615e2f7a DSpark/kvu & advance Q8-SERVED-IDLE-1 | — |
+| INF-48 | rocm verify profile backend | [rocm-kernel-authoring.md](rocm-kernel-authoring.md) | Build GV-MINMAX-PERSEQ-SPLIT on C27-r3 dc7f6eb49, tune Ink2 DSpark/kvu & queue Q8-BW-ROOFLINE 8562925c4 | — |
 | INF-50 | speculative decoding mtp refresh | [speculative-decoding.md](speculative-decoding.md) | Finish POST1129-CPU-SPECDEC-RECAL d32k/96T CI95 & update model_registry.yaml; advance SPEC-PIT.1 & CAFE-3 | — |
 | INF-59 | yarn context extension research | [long-context-program.md](long-context-program.md) | Run YARN-NATIVE-WINDOW-GATE; then the REPL-EMB-A7 file + bounded-read probe (harness-program.md); ≥256k YaRN parked until C8-1 | RTG-58 |
 

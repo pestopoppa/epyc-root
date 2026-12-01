@@ -246,10 +246,10 @@
   - *(2026-11-07 evening, AutoKernel; SUPERSEDED 2026-11-08 by the Landed note above)* IN FLIGHT, not landed: same branch `ak/sl2-sl4-serving-gate`, `f12fa6c0d` (randomized legacy arm order, opt-in GPU C8 long-context cell). Lands with SL-2; same rebase, re-pin and suite. [no-belief: in-flight checkpoint]
   - [ ] **SL-4-LC — first real run of the opt-in GPU C8 ~32k long-context cell** (`longctx_c8_comparison.py`, research `375972a63`) on a granted row; blocked on AK-SERVING-LONGCTX-DECODE-ONLY (autokernel-loop.md) so the cell measures decode, not prefill+decode.
         · gate: AK-SERVING-LONGCTX-DECODE-ONLY
-- [ ] **RULE-RESCOPE — "all spec-dec levers are a single-stream story" is now contradicted by two
+- [x] **RULE-RESCOPE — "all spec-dec levers are a single-stream story" is now contradicted by two
       sources**: external MTP +51.5% C1 → +52.3% C32 (flat), and our own DF2-5 (+28%→+48% from 1→8
       in-flight, flat per-slot acceptance). The rule (fable5 lever-category matrix) was derived on
-      GPU-MoE/gemma4 MTP; re-scope it to that regime rather than leave it standing over dense-27B DFlash2.
+      GPU-MoE/gemma4 MTP; re-scope it to that regime rather than leave it standing over dense-27B DFlash2. ✅ 2026-12-01 DONE (`epyc-inference-research` `3975d6fa4`, `epyc-root` `5d212d220`, `repos/epyc-inference-research/docs/reports/rule-rescope-specdec-concurrency-20261201.md`, `repos/epyc-inference-research/data/c26-campaign-20261130/RULE-RESCOPE.json`): re-scoped `fable5` single-stream rule into 3 regimes (GPU-MoE/gemma4 MTP vs dense GPU block-drafting `DF2-5`/`Q8-MULTICOL-GEMV-1`/`Ink2` DSpark vs CPU `E22` multi-stream) and updated 4 live wiki articles (`wiki/{speculative-decoding,moe-optimization,local-inference,hardware-optimization}.md`, `lint_wiki.py` `0` errors).
   - *(2026-11-07, main-inf22, operator decision: INF-50 split)* Owner: main-inf22. Informed by row c8-decode-x-sweep-20261107-r2 (DFlash2 X in {3,5,7} at np1/np4; block_size=8 caps X at 7). [no-belief: ownership note]
 - **[declined: ws58 2026-11-03 content-review: merged into DF2-FT-1 — the re-alignment pilot is the first instance of the drafter-training capability; generalize from its pipeline, not before it exists]** **DF2-DRAFTER-CAPABILITY — generalize:** treat "train a DFlash2 drafter for target model X" as a
       reusable capability (the pipeline, not a one-off), since every new serving candidate will need one.

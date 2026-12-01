@@ -548,7 +548,7 @@
 ## Track: agent-world-env-synthesis
 
 ### Agent-World Environment Synthesis
-- [ ] **TB21-UNSOUND — Terminal-Bench 2.1 unsound-task list with provenance (intake-2791).** Flag build-cython-ext (TB2.1 #240), qemu-startup and qemu-alpine-ssh (#233), and protein-assembly (PR #247); carry mcmc-sampling-stan, torch-tensor-parallelism and crack-7z-hash as nanoeval-reported; report a sound-subset rate beside the full rate.
+- [x] **TB21-UNSOUND — Terminal-Bench 2.1 unsound-task list with provenance (intake-2791).** Flag build-cython-ext (TB2.1 #240), qemu-startup and qemu-alpine-ssh (#233), and protein-assembly (PR #247); carry mcmc-sampling-stan, torch-tensor-parallelism and crack-7z-hash as nanoeval-reported; report a sound-subset rate beside the full rate. ✅ 2026-12-01 DONE (`epyc-inference-research` `885e4cbcb`, `repos/epyc-inference-research/benchmarks/terminal_bench/tb21_unsound_tasks.yaml`, `scripts/benchmark/tb_summary.py`, `tests/test_tb21_unsound_summary.py`, `repos/epyc-inference-research/data/c26-campaign-20261130/TB21-UNSOUND-PROVENANCE.json`): cataloged all 7 flagged tasks with upstream links (4 `upstream_issue`: `build-cython-ext` `#240`, `qemu-startup`/`qemu-alpine-ssh` `#233`, `protein-assembly` PR `#247`; 3 `nanoeval_reported`: `mcmc-sampling-stan`, `torch-tensor-parallelism`, `crack-7z-hash`), wired CLI to print `full_rate`, `sound_subset_rate`, and `strict_sound_subset_rate` side by side (`5/5` pytest PASS, `0` ruff).
   - Filed 2026-11-22 by research intake pm-intake-nanocode-20261122 (operator-approved Stage-3 plan "Approve all"); dive report `research/deep-dives/pm-intake-nanocode-20261122/nanocode-org-dive.md`. [no-belief: filing, no result]
       · class: non-inference
     · done when: the unsound-task list with upstream links exists and the TB summary prints a sound-subset rate
@@ -670,17 +670,17 @@
         · class: non-inference
         · done when: After claim close and journal retention, the separate post-capture comparison retains the required hashes and reports whether model identity matches preflight.
         · gate: TU-DTAP-2-CRM-PAIR
-- [ ] **TU-HR-1 — Source-audit the tool-call rendering path per served model** (intake-1339#03,
+- [x] **TU-HR-1 — Source-audit the tool-call rendering path per served model** (intake-1339#03,
   dive-verified). Does each model receive tool definitions and emit tool calls in **its own chat
   template's native convention**, or do we impose one house format across a mixed Qwen / gemma4 /
   GLM-5.2 fleet? We do not post-train, but every model we serve was post-trained by its vendor under
   that vendor's harness, and the schema-shift tables are the mechanism by which a mismatch becomes
   **our** brittleness. The failure signature is greppable in existing traces: plausible-looking
   non-existent tool names (`GoTo(...)`, `GoToLocation(...)`, `goto_dresser()`). **Read-only audit, no
-  inference.** Zero compute.
+  inference.** Zero compute. ✅ 2026-12-01 DONE (`epyc-inference-research` `ae2cb154a`, pinned to `epyc-orchestrator@907040b2` & `epyc-inference-research@d83f48f59`, `repos/epyc-inference-research/docs/reports/tu-hr-1-tool-call-rendering-audit-20261201.md`, `repos/epyc-inference-research/data/c26-campaign-20261130/TU-HR-1-AUDIT.json`): source-bound per-served-model audit covering routes (`/v1/chat/completions` vs `/completion` fallback on `:8083` when `thinking_roles_chat_lane=False`), tool schema forwarding (`x_tool_mode="client"` verbatim vs REPL `CALL(...)` flattening & `/chat` ignore), template authority (`1443ea9a...jinja` on `frontdoor`/27B, Unsloth GGUF `12827f24...` on Q38FN, `worker_vision` no `--jinja` & `dev`/retired/unserved families marked `UNVERIFIED`), and bounded trace scan (`0` live schema-shift hits).
       · class: non-inference
       · done when: A source-bound per-served-model audit records routes, tool schema forwarding and template authority, marking unresolved identities unverified.
-- [ ] **TU-GR-1 — Grader isolation clause.** Add a test to the tool-use harness proving graders and reference artifacts are structurally unreachable from the agent (container mount or separate uid, outside any git worktree the agent can read); done when the test exists and fails on a deliberately reachable grader.
+- [x] **TU-GR-1 — Grader isolation clause.** Add a test to the tool-use harness proving graders and reference artifacts are structurally unreachable from the agent (container mount or separate uid, outside any git worktree the agent can read); done when the test exists and fails on a deliberately reachable grader. ✅ 2026-12-01 DONE (`epyc-inference-research` `ae2cb154a`, `repos/epyc-inference-research/scripts/benchmark/grader_isolation.py`, `repos/epyc-inference-research/scripts/benchmark/tests/test_grader_isolation.py`, `repos/epyc-inference-research/data/c26-campaign-20261130/TU-GR-1-GRADER-ISOLATION.json`): enforces 5 structural reachability vectors (`worktree_or_root_containment`, `container_mount_overlap`, `posix_uid_gid_reachability`, `hardlink_inode_collision`, `git_worktree_leakage`) with deliberate reachable-grader mutation failure proof (`12/12` pytest PASS, `0` ruff).
       · class: non-inference
       · done when: A grader-isolation test detects a deliberately reachable grader and checks the specified agent boundary.
 - [ ] **TU-LED-1 — Solve-failure ledger (observe-only).** Buckets ran-out-of-time / failed-verification / no-valid-tool-call, with gains AND give-backs; first-try-valid-call %, repair-recovery %, tokens spent on still-failing tasks. `intake-1355#record`.
