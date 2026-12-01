@@ -1,0 +1,73 @@
+{
+  "schema": "epyc.operator_ratification.v1",
+  "id": "RATIFY-20261201-AGENT-FILES-CONSISTENCY",
+  "mode": "apply",
+  "operator": "Daniele",
+  "timestamp_utc": "2026-12-01T23:14:09Z",
+  "targets": {
+    "session_lifecycle": {
+      "path": "/workspace/agents/shared/SESSION_LIFECYCLE.md",
+      "status": "applied",
+      "before_sha256": "8c697e18308aecf360c496918d93040607524b109c75ee865503d6a536e1e943",
+      "after_sha256": "962fd19101b5315c2fda36e4ae180b8d82b4ce7deaa9a08d0d27306b837d546b",
+      "before_bytes": 16975,
+      "after_bytes": 16316
+    },
+    "operating_constraints": {
+      "path": "/workspace/agents/shared/OPERATING_CONSTRAINTS.md",
+      "status": "applied",
+      "before_sha256": "7f886e8400b919d1ca8c8561ee9e61350b47cb726a6bb19f4c230ac2009c260c",
+      "after_sha256": "9099abf9ba3e65e710825c0495ecfb8456cb8bcb27d8e9a87a770256950db0c3",
+      "before_bytes": 72603,
+      "after_bytes": 72385
+    },
+    "engineering_standards": {
+      "path": "/workspace/agents/shared/ENGINEERING_STANDARDS.md",
+      "status": "applied",
+      "before_sha256": "f319dece71b2c9fde34e07aa56bcf82ea4eab61d79d85ba4c5cfbf37c9fe5db9",
+      "after_sha256": "efaf5292e6330f034db4c3ac18c32f84db365be4466f8e98367c6678e4e4ff74",
+      "before_bytes": 5598,
+      "after_bytes": 5569
+    },
+    "agent_instructions": {
+      "path": "/workspace/agents/AGENT_INSTRUCTIONS.md",
+      "status": "applied",
+      "before_sha256": "a0f7fc3a5722f3e1f78f25784b239b963a1270df8d47a6d3f8cd10626231e25a",
+      "after_sha256": "eb038051ff1baeee3042eafa10b177e35f521248ccec4e783df5702b747aaf6f",
+      "before_bytes": 5452,
+      "after_bytes": 5447
+    },
+    "invariants": {
+      "path": "/workspace/agents/shared/INVARIANTS.md",
+      "status": "applied",
+      "before_sha256": "a08e3131f7f71f0e7710800fc9247e01b0bc1f25a6f10391565206a41dd97625",
+      "after_sha256": "5ae935b829e18d015fb9b7bf2adb9d970fa700e8e754e89f6b076cee39ef630c",
+      "before_bytes": 2241,
+      "after_bytes": 2268
+    },
+    "engineering_standards.compressed-mild": {
+      "path": "/workspace/agents/shared/ENGINEERING_STANDARDS.compressed-mild.md",
+      "status": "applied",
+      "before_sha256": "98609a2708980ba1bfdcfe6368a2390cd22ee5b6f8c1184e3c7d15ae63acf140",
+      "after_sha256": "50c1bfeacc0073a150aca1ad344c53cd6bc83dfb5262e08a5ca162c7a40993d6",
+      "before_bytes": 5564,
+      "after_bytes": 5535
+    },
+    "engineering_standards.compressed-medium": {
+      "path": "/workspace/agents/shared/ENGINEERING_STANDARDS.compressed-medium.md",
+      "status": "applied",
+      "before_sha256": "108c89a68257e7d2fdf16833434f4ddeb66876445e3ec6e8e232d5ea80c1eec0",
+      "after_sha256": "01eba1c5ba9e2b72b87f8d003e8ed463d29bf7d834b2aa1cf1b687b2519ab6c9",
+      "before_bytes": 4825,
+      "after_bytes": 4796
+    },
+    "engineering_standards.compressed-aggressive": {
+      "path": "/workspace/agents/shared/ENGINEERING_STANDARDS.compressed-aggressive.md",
+      "status": "applied",
+      "before_sha256": "b4dcc85ba882d9307baf6cd13cef540e68d2c6077a5b53475447b33a2dcfc634",
+      "after_sha256": "fa54eb6fd70f052136913ec9a506c72d39c12775d951fe4436f337e179ef7ea3",
+      "before_bytes": 3883,
+      "after_bytes": 3854
+    }
+  }
+}

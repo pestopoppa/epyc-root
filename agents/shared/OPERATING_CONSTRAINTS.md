@@ -140,7 +140,7 @@ investigation; Appendix)
 - **Stop measurements when the question is answered.** Before long runs, use the [measurement sufficiency guide](../../docs/guides/agent-workflows/measurement-sufficiency.md) to reuse evidence, predeclare useful interim decisions and preserve partial results. A practical early stop does not change a fixed protocol or turn incomplete coverage into a gate pass.
 
 - Never launch a process that runs inference ITSELF (llama-bench/cli, a self-launched llama-server, run_benchmark.py, an eval suite driving its own server) without a held CPU-region claim covering the cores the run pins — use `region-lock run --cpu-list <list> -- <command>` (epyc-orchestrator/scripts/region-lock); `bench_canonical.sh` acquires it automatically and refuses to run unlocked. Concurrent runs on overlapping regions silently poison both sides — the claim, not a human, is what prevents that.
-  - **Traffic sent through the orchestrator API (`:8000`) is not such a run, and an outer `region-lock` must never wrap it.** The orchestrator places and region-claims every call itself; an outer claim over the same regions holds the cores that placement needs, and every call fails `placement timeout … reason=race_lost holders=[]` → 503 `contention_denied`. A quiet window for API traffic is coordinated with the session that owns the measurement, not taken with a lock. (origin: HS-4 P0.4 run 1, 2026-09-26 — an outer lock over q0-q3 around an OpenCode→`/v1` client; `handoffs/active/harness-selection-and-integration.md` P0.4)
+  - **Traffic sent through the orchestrator API (`:8000`) is not such a run, and an outer `region-lock` must never wrap it.** The orchestrator places and region-claims every call itself; an outer claim over the same regions holds the cores that placement needs, and every call fails `placement timeout … reason=race_lost holders=[]` → 503 `contention_denied`. A quiet window for API traffic is coordinated with the session that owns the measurement, not taken with a lock. (origin: HS-4 P0.4 run 1, 2026-09-26 — an outer lock over q0-q3 around an OpenCode→`/v1` client; `handoffs/active/harness-program.md` P0.4)
 - Operator approval is required only where the run's `operator_gates[]` names an actual trust boundary (era registry rows, MEASUREMENT.md, AutoPilot baseline applies, production freezes/cutovers, host reboots). Concurrency alone is never grounds for a human gate.
 - Co-residency policy lives in versioned, staleness-guarded data (`orchestration/contention_matrix.yaml` in epyc-orchestrator, guarded by `topology_hash`), never in prose.
 - Throughput numbers only via the codified recipes (`bench_canonical.sh` / `canonical_recipe.py` in epyc-inference-research) — never hand-typed bench commands.
@@ -254,7 +254,7 @@ investigation; Appendix)
   through the same bus path. Nothing above about physical claims, residency evidence or
   drain-at-boundary changes.
 
-An exit code is not a result. Every measurement row that ends gets a post-measurement analysis (verdict vs predeclared rule and direction, classification, owning-handoff result bullet, belief/wiki candidates) before it is reported, and reports state what each result means. Checklist: `.claude/skills/inference-backlog-scheduling/references/post-measurement-analysis.md`. (origin: 2026-10-27)
+An exit code is not a result. Every measurement row that ends gets a post-measurement analysis (verdict vs predeclared rule and direction, classification, owning-handoff result bullet, wiki candidates) before it is reported, and reports state what each result means. Checklist: `.claude/skills/inference-backlog-scheduling/references/post-measurement-analysis.md`. (origin: 2026-10-27)
 
 **Compute fillers.** Work that runs in granted gaps of the compute calendar (fillers: register, grants, `<block>_FREED` flags, launcher contract) follows `docs/guides/agent-workflows/compute-fillers.md`. (origin: OP-OPCONST-3C4, operator 2026-10-21)
 
@@ -537,11 +537,11 @@ including the dispatches whose nudge says nothing about subagents.
   in one block. Do not fan out for a handful of tool calls or a lookup whose target you already know: do it inline.
   This is the ONE canonical statement of the policy; every other file points here instead of restating it.
 - **Every spawn sets model, effort and a token budget explicitly** (ratified token line in *Token-Efficiency
-  Operating Rules*). Pick the cheapest model that can do the job and the lowest adequate effort; Opus/Fable only
+  Operating Rules*; `scripts/hooks/check_agent_dispatch.py` denies a spawn missing model or effort). Pick the cheapest model that can do the job and the lowest adequate effort; Opus/Fable only
   where the reasoning needs it (`agents/README.md` -> Model Routing).
 - **Briefs carry only the context the task needs, never a context dump.** Do not use `fork` for cheap work.
 - **Zero-token watchers, never LLM polling** (*Token-Efficiency Operating Rules*).
-- **Main threads rotate or compact early** (about 60k tokens for dispatched sessions; `token_guards` G4).
+- **Main threads stay under the context budget** (`scripts/session/context_budget.py`; CLAUDE.md → Token economy).
 - **Each wrap-up reports budget fraction per outcome** (ratified token line in *Token-Efficiency Operating Rules*).
 - **Match subagent model and effort to the task** (`agents/README.md` → Model Routing (Task-Based);
   Codex-side sizing in the section below).
@@ -583,7 +583,6 @@ including the dispatches whose nudge says nothing about subagents.
   important work logging in between major/thorough /wrap-up which you should trigger/dispatch at
   major work boundaries"*. The boundary dispatch is in `agents/shared/SESSION_LIFECYCLE.md` →
   *Wrap-up cadence*.
-  - **The close-out wires measurements into the belief kernel.** A subagent whose task produced measurements or verified findings emits its belief record (or names the source-table row and task it filed under `scripts/vidya/adapters/README.md`) as part of the close-out, before it is disposed. (origin: OP-OPCONST-3C4, operator 2026-10-22)
 - **Scratch lifetime is the MAIN's call, stated per brief (operator, 2026-10-07; re-approved 2026-11-09).** Each brief says that, once main approves the work, the subagent clears the scratch it created (exact paths only; worktrees through `scripts/system/worktree_gate.py`) **only if no longer needed**, and reports what it kept and why. The main, not the subagent, decides per brief which paths stay needed for review, promotion, evidence or follow-on work; evidence needed later lands in git before its tmp copy is removed. A per-task wrap-up includes the task's own scratch cleanup (`agents/shared/SESSION_LIFECYCLE.md` → *Wrap-up cadence*). (origin: 2026-10-07 disk crisis)
 - **Dispose of a finished subagent; never reuse it for a new task (operator, 2026-10-21).** Once a
   subagent's task is approved and closed out, it is done. A new task gets a FRESH subagent so stale
@@ -622,7 +621,7 @@ follow-up system the entire central coordination tier was **~11% of compute** an
 workers beat a single worker on *both* wall-clock and token cost at matched completion. So the
 diagnosis order is: first measure the share of subagents whose output was never used, and only then
 consider the number of subagents. Narrowing width to control cost is treating the cheap term.
-(sources: `intake-1304`, `intake-1305`; our own instance is [the active fleet-fanout measurement handoff](../../handoffs/active/fleet-fanout-measurement.md), FM-5.)
+(sources: `intake-1304`, `intake-1305`; our own instance is [the active fleet-fanout measurement handoff](../../handoffs/completed/fleet-fanout-measurement.md), FM-5.)
 
 (origins: 2026-08-12, 1,070 open backlog items while five mains worked serially;
 INC-20260728-idle-mains for the coordinator-side half. Appendix.)
@@ -771,7 +770,7 @@ home — amend here, not by re-deriving the rule at the point of use.
 ## Doctrine rulings — 2026-08-16
 
 Three live self-contradictions in this corpus, each closed by one explicit ruling (P1-3 of
-`handoffs/active/loop-owned-fleet-implementation.md`). **This section is the canonical home**; the
+`handoffs/completed/loop-owned-fleet-implementation.md`). **This section is the canonical home**; the
 handoff records the same text because the task required it. A surface that contradicts a ruling
 below is stale and must be corrected, not reconciled.
 
@@ -780,7 +779,7 @@ AS YOU GO** — not manual-trigger-only, not deferred to session end. Exactly tw
 steps stay at the operator cadence and run ONLY inside an operator-invoked `/wrap-up`: index
 **PRUNING** (deleting or archiving rows, and handoff compaction) and the **wiki compilation
 sweep**. Everything else — progress report, checkbox sync, handoff updates, `Next action` refresh,
-agent log, pathspec commit, lane promotion — runs at every completed task, autonomous and
+agent log, commit (`scripts/git/commit_paths.py`), lane promotion — runs at every completed task, autonomous and
 nightshift sessions included. **Nothing may auto-trigger the full routine**: no `Stop`,
 `SessionEnd` or `PreCompact` hook, no cron, no nightshift task — and there must not be one. A
 per-task wrap-up is invoked by the session doing the work. Cadence contract:
@@ -821,8 +820,8 @@ duties: `agents/coordinator-agent.md` → Guardrails.
 
 Narrative only. Every rule above is complete without this section; nothing here is a directive.
 Full ledgers: `docs/reference/agent-config/INCIDENT_LOG.md`,
-`handoffs/active/coordinator-role-failure-modes-and-refactor.md`,
-`handoffs/active/session-bus-thin-dispatcher.md`.
+`handoffs/completed/coordinator-role-failure-modes-and-refactor.md`,
+`handoffs/archived/2026-11-pre-reset/coordination-and-churn-pipeline.md`.
 
 **C50 — Reporting Units (the "4,602 pending picks" retraction).** A 4,602 figure was reported as a
 backlog. It was a repetition count: a stuck picker re-selecting the same work on consecutive ticks,

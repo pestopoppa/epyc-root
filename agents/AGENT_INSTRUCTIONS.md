@@ -4,7 +4,7 @@ This file is the top-level contract for agents working in the EPYC project.
 
 ## Project Structure
 
-Use the canonical [repository map](../CLAUDE.md#repository-map) and dependency map
+Use the canonical [repository map](../CLAUDE.md#reference) and dependency map
 (`.claude/dependency-map.json`) for cross-repository placement and coupling.
 
 ## Scope

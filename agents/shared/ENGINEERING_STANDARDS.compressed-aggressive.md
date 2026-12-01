@@ -32,7 +32,7 @@
 
 ## Placement Rules (Multi-Repo)
 
-[Repository map](../../CLAUDE.md#repository-map) first.
+[Repository map](../../CLAUDE.md#reference) first.
 
 `epyc-orchestrator`:
 - Feature flags: `src/features.py`
@@ -50,7 +50,7 @@
 
 Production kernels frozen: do not modify, rebase, build, or commit without explicit operator
 authorization. Kernel work: fresh `llama.cpp-experimental`; version past production.
-[CLAUDE.md](../../CLAUDE.md#experimental-kernel-workflow--production-kernel-immutability).
+[CLAUDE.md](../../CLAUDE.md#safety-rules-that-are-never-optional).
 
 ## Incremental Persistence (Mandatory for Eval/Benchmark Scripts)
 

@@ -6,8 +6,8 @@ copy that will miss the next amendment, which is how the fan-out rule's exceptio
 to exist in one of five places.
 
 No origin stories live here. The incidents that produced these rules are in
-`handoffs/active/coordinator-role-failure-modes-and-refactor.md` and
-`handoffs/active/session-bus-thin-dispatcher.md`; the mechanical protocol is in
+`handoffs/completed/coordinator-role-failure-modes-and-refactor.md` and
+`handoffs/archived/2026-11-pre-reset/coordination-and-churn-pipeline.md`; the mechanical protocol is in
 `coordination/session-bus/session_bus.schema.json` and
 `coordination/session-bus/BUS_PROTOCOL.md`. Keeping the
 narrative out of the instruction path is the point: a rule you must read past three

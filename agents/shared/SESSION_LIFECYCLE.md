@@ -14,8 +14,8 @@ short `(origin: …)` pointer and the story lives in the *Appendix — incident 
 - **The handoff dashboard and the generated index rows count CHECKBOX STATE ONLY.** Prose status is
   invisible to them. A box is `[ ]` or `[x]` — the `[~] [>] [!]` markers are retired (handoff standard,
   operator decision 1, 2026-11-19). Any edit recording completed work flips the matching `- [ ]` →
-  `- [x]` with the ONE tick suffix `✅ YYYY-MM-DD [belief: …|no-belief: …] <verdict>`, written by
-  `scripts/coordination/churn/wrapup.py`, `/log` or `churn/file_result.py` through `flip_checkbox`
+  `- [x]` with the ONE tick suffix `✅ YYYY-MM-DD <verdict>`, written by
+  `scripts/coordination/churn/checkpoint.py`, `wrapup.py`, `/log` or `churn/file_result.py` through `flip_checkbox`
   (never by hand); work discovered mid-flight gets its own task line. Un-wrapped work is, from the operator's
   view, work that did not happen.
 
@@ -37,14 +37,11 @@ Four things the axiom does not say, and each one is load-bearing:
   task** — `**<parent>.ck-<n>** [non-inference] … · done when: resume — <action>`, the parent gaining
   `· gate: <child>` on a continuation line — they never flip the parent. Do not hand-reproduce that tool's mutation, commit, push,
   receipt, or bus-publication phases.
-- **A result tick names its belief.** A box ticked on an experimental or measurement result
-  carries `[belief: clm_<id>]`, `[belief: cc]` or `[no-belief: <reason>]` on the same line, and
-  states its verdict or number on that line, not only in a prose block below. The dashboard counts
-  the tick; the planners read only the ledger and the generated `handoffs/active/.box-index.json`, so
-  a result that never reaches them did not happen for them. A committed conclusion is recorded as an OBSERVATION (`Judged/Located`) with its
-  commit, path and line: recording what was concluded is legitimate, while inventing the lost
-  run's protocol, n or attestation is not. Enforced by the wrap-up belief-capture gate
-  (`agents/commands/wrap-up.md`, Step 2).
+- **A result tick names its verdict and evidence.** A box ticked on an experimental or measurement
+  result states its verdict or number on the same line, not only in a prose block below, plus the
+  commit SHA or artifact path (CLAUDE.md → Reset Directive; no belief tag). The dashboard counts the
+  tick; the planners read only the generated `handoffs/active/.box-index.json`, so a result that never
+  reaches it did not happen for them.
 
 ## Reading another session's liveness — three states, not two
 
@@ -112,8 +109,8 @@ is retired: a checkpoint that is never wrapped up did not happen from the operat
 dashboard sees checkbox state only (axiom above).
 
 - **Runs at EVERY completed task**, autonomous and nightshift sessions included: progress report,
-  checkbox sync, handoff updates, `Next action` cell refresh, agent log, pathspec commit, lane
-  promotion.
+  checkbox sync, handoff updates, `Next action` cell refresh, agent log, commit
+  (`scripts/git/commit_paths.py`), lane promotion.
 - **Two BROAD, DESTRUCTIVE steps stay at the operator cadence** and run ONLY inside an
   operator-invoked `/wrap-up`: index **PRUNING** (deleting or archiving rows, handoff compaction)
   and the **wiki compilation sweep**. They are *deferred, not skipped* — report what you saw that
@@ -226,8 +223,3 @@ then do X" lost X: the clear wiped the pending instruction along with the contex
 **INC-20260728-idle-mains — coordinator thread on execution work.** The coordinator worked focused
 execution on its own thread while the mains it was meant to keep saturated sat idle with empty
 queues.
-
-## 2026-11-29 Reset Addendum (Vidya Quarantine)
-
-- Under `vidya-belief-quarantine` (`handoffs/active/holds.yaml`), the wrap-up belief-capture gate (`[belief: clm_<id>]`, `[belief: cc]`, `[no-belief: <reason>]`) is **SUSPENDED**.
-- Ticking a result box requires only the factual verdict + commit SHA / artifact path. Do not open `VB-*-WIRE` follow-up boxes.
