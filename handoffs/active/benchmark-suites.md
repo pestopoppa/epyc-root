@@ -544,6 +544,7 @@
     disagreement-driven adjudication rate. It has no threshold-accept first stage, no fallback attribution and no
     sequential end-to-end latency, and URE-2a (`decision-aware-routing.md`) needs all three. The hosted-Jev arm is
     dropped, so the old credentials / resolved-hosted-identity trigger no longer applies.
+  - 2026-12-01 (Checkpoint #57 partial — box stays `[ ]` OPEN pending live local shadow run; `epyc-inference-research` `24312fb1e` + `28caeee48`, `repos/epyc-inference-research/data/c26-campaign-20261130/CJ16-LOCAL-CASCADE-SHADOW-PREP.json`): Landed `scripts/benchmark/cj16_local_cascade_shadow.py` (`12/12` PASS against frozen `CJ-15` fixture).
       · NEEDS-OWNER: Create and ground the required brief sidecar; this audit lane may edit only this handoff.
       · class: inference
       · done when: The bounded local shadow report records the specified paired quality, calibration, coverage, costs, latency and slice failures against pinned margins.
