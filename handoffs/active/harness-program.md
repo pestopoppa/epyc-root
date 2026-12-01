@@ -621,18 +621,25 @@ Retired ROOT publication custody: `/mnt/raid0/llm/tmp/codex-ni-root-legacy-retir
     window of CORRECTED `serving_params.doomed` counts per role exists (records with a measured `prefill_source`, after
     1d03d9b4). Then one stack-change package, operator signature.
         · inputs-missing: `/mnt/raid0/llm/tmp/ufh14-b1-20261003/orch/STACKCHANGE-ITEM.md`
-  - [ ] **UFH14-B1e — port the `PROVISIONAL(answer)` REPL primitive behind its own flag, default off.** (filed
+  - [x] **UFH14-B1e — port the `PROVISIONAL(answer)` REPL primitive behind its own flag, default off.** (filed
     2026-10-04, workspace-ec; not ported in B1b) Design: `/mnt/raid0/llm/tmp/ufh14-b1-20261003/orch/DESIGN-NOTE.md`
     "JSON-first and last-complete": a non-terminal primitive storing `state.provisional_answers`; at max turns
     (`repl_executor.py:771`) the answer is the last provisional that validates against `output_schema`. Done when it
-    lands flagged off with tests, and an A/B task for enabling it is filed.
+    lands flagged off with tests, and an A/B task for enabling it is filed. ✅ 2026-12-01 DONE (`epyc-orchestrator` `2b50095e`, `epyc-inference-research` `e720434dd`, `repos/epyc-inference-research/data/c26-campaign-20261130/UFH14-B1E-PROVISIONAL-PRIMITIVE.json`): landed non-terminal `PROVISIONAL(answer)` REPL primitive (`REPLEnvironment._provisional` / `select_provisional_answer`) behind default-`False` `provisional_answer` (`ORCHESTRATOR_PROVISIONAL_ANSWER` synced in `orchestration/runtime_flags.spec.yaml`, `0` drift), max-turns last-valid schema rescue + fail-closed fallback, `375` + `373` + `83` pytest + `0` ruff errors (`14` files), and filed follow-up enable A/B `UFH14-B1h`.
         · class: non-inference
         · inputs-missing: `/mnt/raid0/llm/tmp/ufh14-b1-20261003/orch/DESIGN-NOTE.md`
+    - 2026-12-01 (Checkpoint #36 CLOSED — `epyc-orchestrator` `2b50095e`, `epyc-inference-research` `e720434dd`, `repos/epyc-inference-research/data/c26-campaign-20261130/UFH14-B1E-PROVISIONAL-PRIMITIVE.json`): Landed non-terminal `REPLEnvironment._provisional` (exposed as `PROVISIONAL` only when `provisional_answer=True`, `MAX_PROVISIONAL_ANSWERS=64`) behind default-`False` `provisional_answer` / `ORCHESTRATOR_PROVISIONAL_ANSWER` (`orchestration/runtime_flags.spec.yaml` baseline `0` drift across `missing_from_spec`/`unknown_in_spec`/`read_in_code_but_unregistered`), `select_provisional_answer` in `src/graph/helpers.py` wired at max-turns rescue in `src/api/routes/chat_pipeline/repl_executor.py` (terminal `FINAL()`/`FINAL_VAR()` always wins; fail-closed when no provisional validates), and `ChatResponse.provisional_telemetry` (`_omit_when_none`, flag-off payloads byte-identical) across `13` modified files + `tests/unit/test_ufh14_b1e_provisional_primitive.py`. Verified `375` + `373` + `83` pytest (`0` failed) + `0` ruff errors; follow-up enable task `UFH14-B1h` filed below.
   - [ ] **UFH14-B1g — enable decision for `repl_answer_force` (F2).** (filed 2026-10-04, workspace-ec; the
     enable task for a fix that landed OFF) A/B on the eval tower: forced-answer turn at 0.65 of the request budget vs
     off; rescue rate and accuracy per suite. `derived_prefill_timeout`'s enable rides B1d (Option A). Declined, not
     filed: enabling `session_compaction_llm_index` — OFF is the intended posture, because the compacted field is
     never rendered into a turn prompt.
+  - [ ] **UFH14-B1h — enable decision for `provisional_answer` (UFH14-B1e).** (filed 2026-12-01, follow-up enable task for `PROVISIONAL(answer)`) Paired A/B on the eval tower (`ORCHESTRATOR_PROVISIONAL_ANSWER=1` vs `0` control) on REPL tasks with and without `output_schema`: measure max-turns rescue rate (`provisional_rescued`), schema-valid accuracy vs control, false-rescue / premature-compromise rate (`provisional_rejected_count`), and turn latency; enable in production posture only if rescue accuracy improves without regressing terminal `FINAL()` quality.
+        · done when: paired eval-tower A/B (`ORCHESTRATOR_PROVISIONAL_ANSWER=1` vs `0`) metrics (`provisional_rescued`, schema-valid accuracy, `provisional_rejected_count`, latency) and keep/keep-off decision are filed
+        · gate: UFH14-B1e
+        · stop rule: stop-on-answer when rescue accuracy improves >= +1.5 pp with terminal `FINAL()` accuracy delta >= -0.5 pp and no schema-invalid leak; stop-on-futility if max-turns rescue rate < 1% or terminal `FINAL()` regresses > 1.0 pp on the first suite; gate-class = futility-only
+        · class: inference
+        · inputs: `repos/epyc-orchestrator/src/features.py` `repos/epyc-orchestrator/orchestration/runtime_flags.spec.yaml` `repos/epyc-orchestrator/src/graph/helpers.py` `repos/epyc-orchestrator/src/api/routes/chat_pipeline/repl_executor.py` `repos/epyc-inference-research/data/c26-campaign-20261130/UFH14-B1E-PROVISIONAL-PRIMITIVE.json` `handoffs/active/harness-program.md`
   - [ ] **UFH14-B4j — stack change: `--no-cache-idle-slots` on :8083, as a PFX-SEL-1 field.** (filed 2026-10-04,
     workspace-ec, from B4i) Make `cache_idle_slots: false` a `prefix_cache_selection` field for :8083 (design §3.8),
     and ship it in ONE package together with KVU-16f's `-b 512 -ub 512` once that A/B is done
