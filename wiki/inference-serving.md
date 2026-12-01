@@ -495,7 +495,7 @@ it. *(Direction only — the recipe module sets `THP_SHIM["magnitude_claimed"] =
 
 **Consequence for every claim measured on a live port**: a serving number describes the DEPLOYED
 configuration, which may not be the recipe's. The architect quality gate runs against `:8074` at `-t 96`
-without the shim, while the recipe's recorded 43.281 t/s was taken at `-t 48` on build 10241 — the two
+without the shim, while the recipe's recorded 43.281 t/s (`bin-r1 10303 vs ef81196d5` two-commit instrumentation delta, hot harness, retired `IQ4_XS-uniform`; measurement pin is `build 10241`) was taken at `-t 48` — the two
 must never be quoted against each other.
 
 **Separately, the MI210 27B VRAM decomposition is now read from the kernel** (`LLAMA_ARG_LOG_VERBOSITY=4`
@@ -711,7 +711,7 @@ The retained work is the GLM enablement and exact phase-scoped MTP/Q8-prefill re
 
 The champion-descended `c463f601b` candidate passed the fresh alias, rollback/replay, recurrent-state, long-export and real-phase fixtures. Its 31 plain/native-MTP CPU trajectory pairs are token-exact, with 5,419 accepted and 2,949 verified rejected draft tokens. The matched historical-harness Qwen3.8-27B DFlash2 GPU sanity measured 79.5987 tok/s versus the prior 79.2453 median with residency proven; this is a no-slowdown observation, not a speedup claim.
 
-Through the original Flash-Next CPU harness, c463 native MTP measured 32.1526 tok/s versus the historical 43.2807 mean (−25.71%). Outputs and draft counters match and the original host screens passed. This single candidate launch against historical observations is not a paired causal estimate, but it leaves the performance acceptance condition unsatisfied. Champion `ef81196d5` and frozen production remain unchanged.
+Through the original Flash-Next CPU harness, c463 native MTP measured 32.1526 tok/s versus the historical 43.2807 mean (−25.71%) (`bin-r1 10303 vs ef81196d5` two-commit instrumentation delta, hot harness, retired `IQ4_XS-uniform`). Outputs and draft counters match and the original host screens passed. This single candidate launch against historical observations is not a paired causal estimate, but it leaves the performance acceptance condition unsatisfied. Champion `ef81196d5` and frozen production remain unchanged.
 
 The completed work was seeded into AutoKernel as four cross-epoch `measured_null` records under campaign `ak-external-glm53-core-20260909`, with a live planner inbox pointer. Four initial inserts and zero duplicate inserts were verified, and all four records were independently retrieved. These preserve the source, recipes, evidence and unsuccessful experiments for future work; they do not advance the champion. The existing `VB-GLM53-MTP` task owns prospective producer-time measurement wiring; these external memory records are not retrofitted into decision-grade ClaimTuples. See the [memory seed receipt](../docs/reference/models/glm53-autokernel-memory-seed-20260909.md).
 

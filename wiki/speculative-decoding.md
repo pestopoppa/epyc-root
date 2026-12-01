@@ -2845,7 +2845,7 @@ confirm declined — and the dense row obscured that objection rather than suppo
 ### Compiled Update — 2026-09-04 (INF-70 Axis E): α measured on real prompts, and three assumptions that inverted
 
 Qwen3.8-Flash-Next MTP, measured on 24 production prompts (59–682 tokens, chat path, greedy), shared-Q8_0 head,
-linear drafting, against a 12.591 t/s plain baseline:
+linear drafting, against a 12.591 t/s plain baseline (pre-2026-09-07 cold scale; hot/cold scale offset `+4.36%`):
 
 | n-max | α | mean accepted len | ×all | ×coding | ×reasoning | ×general | paired min |
 |---|---|---|---|---|---|---|---|
@@ -2893,8 +2893,8 @@ check that the mechanism producing it is reachable from your architecture.*
 
 MTP on this model is **not lossless**: it diverges from the trunk on the same 11 of 24 prompts at every depth,
 deterministically. The operator's ruling — *"approximate MTP isn't an issue as long as it has a decent acceptance
-rate and doesn't lead to garbage outputs"* — replaced exactness with two measurable criteria: **no garbage** (120/120
-coherent across five arms, classified by reason) and **decent acceptance** (α above). That is a better gate pair than
+rate and doesn't lead to garbage outputs"* — replaced exactness with two measurable criteria: **no garbage** (120/120 [`INVALID METHOD`: per-prompt sum]
+coherent — synthetic-id `COHERENT`/`SHORT` labels per CLS-RECT-1 via INF-70 `classify.py` [words/ascii rules only; replaced by `coherence_gate`] across five arms, classified by reason) and **decent acceptance** (α above). That is a better gate pair than
 bit-exactness for a serving decision, but it carries one permanent consequence: **an MTP run is not token-comparable
 to a plain run**, so no A/B may have MTP on one arm and off the other, and no greedy-identity gate may run through
 the MTP path.

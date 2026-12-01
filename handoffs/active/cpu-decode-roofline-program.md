@@ -20,22 +20,29 @@
 **FINAL MEASURED NUMBERS — 18 launches, none dropped. Unit = LAUNCH; every precision figure is
 between-launch.** Conditions travel with every number: hot harness · 24-prompt production mix ·
 token-weighted decode · both screens live and `screened()` applied · GPU loop down · shim ON verified
-per launch · no hot absolute compared against a cold one.
+per launch · no hot absolute compared against a cold one · measured on retired `IQ4_XS-uniform` (`MEASURED_TRUNK`) · **champion arm = `bin-r1 (10303)` (`inf70/retest1-fix1` `@ 2516c9807`), descending from `ef81196d5` by a two-commit instrumentation delta (`8f6487f38` + `2516c9807`; `bin-r1 10303 vs ef81196d5`)**.
 | configuration | n | central t/s | between-launch sd | 95% CI |
 |---|---:|---:|---:|---|
-| champion plain, shim ON | 6 | **27.893** | 0.609% | ±0.487% |
-| champion MTP, shim ON | 6 | **43.281** | 0.356% | ±0.285% |
-| pristine plain | 3 | 12.762 | 0.360% | ±0.408% |
-**★ HEADLINE FORM IS SIGN CLAIMS WITH BOUNDED MAGNITUDES (operator-ruled):** the champion beats
+| champion plain (`bin-r1 10303` vs `ef81196d5`), shim ON | 6 | **27.893** | 0.609% | ±0.487% |
+| champion MTP (`bin-r1 10303` vs `ef81196d5`), shim ON | 6 | **43.281** | 0.356% | ±0.285% |
+| pristine plain (`bin-p 10221`, `c51e4dabf`) | 3 | 12.762 | 0.360% | ±0.408% |
+| pristine MTP (`bin-p 10221`, `c51e4dabf`) | 3 | 23.709 | 0.926% | ±1.048% |
+
+Ratios (all **recipe-to-recipe, not knob-controlled**; `bin-r1 10303 vs ef81196d5`): plain **2.1857×** [2.1730, 2.1974] · MTP **1.8255×** [1.8081, 1.8399] · MTP/plain **1.5516×** [1.5439, 1.5598].
+**★ HEADLINE FORM IS SIGN CLAIMS WITH BOUNDED MAGNITUDES (operator-ruled):** the champion (`bin-r1 10303 vs ef81196d5`) beats pristine by **≥117% plain** and **≥81% served-MTP** (**recipe-to-recipe, not knob-controlled**); MTP beats plain by **≥54%**. Bounds are lower ends of 95% bootstrap intervals over launches, not point estimates.
 > **⚠ SUPERSEDED — mark, do not silently replace.** `1.5149×`, `+4.50%` and **`1.7151×`** (and the
-> `1.4993×` / `+4.27%` / 117-of-120 / 120-of-120 figures this header used to carry) were all measured
-> on **`champion3`, shim OFF, the old harness** — a configuration that has now been **retired**. They
+> `1.4993×` / `+4.27%` / `117-of-120` [`INVALID METHOD`: per-prompt-paired pseudo-replication] / `120-of-120` [`INVALID METHOD`: per-prompt-paired pseudo-replication] figures this header used to carry) were all measured
+> on **`champion3`, shim OFF, the old pre-2026-09-07 cold harness (hot/cold scale offset +4.36%; champion-vs-pristine ratios are recipe-to-recipe, not knob-controlled)** — a configuration that has now been **retired**. They
 > are not wrong for what they measured. Any document still quoting them must be **annotated
 > SUPERSEDED**, so the supersession itself stays visible. Same for the in-window `33.370 t/s /
-> 29.967 ms` absolute and the `≈36.9 t/s` projection (WRAP-7 is closed by supersession, not by being
-> done — champion-3 is no longer the champion).
+> 29.967 ms` absolute [`SUPERSEDED`, pre-2026-09-07 cold scale, hot/cold scale offset +4.36%], the `≈36.9 t/s` projection [`SUPERSEDED`, referred to pre-2026-09-07 cold `35.407 t/s`, hot/cold scale offset +4.36%] (WRAP-7 is closed by supersession, not by being
+> done — champion-3 is no longer the champion), and `23.16 t/s` / `1.876×` (`SUPERSEDED`, `build-10221`, pre-2026-09-07 cold scale, hot/cold scale offset +4.36%).
 **Evidence, rescued out of scratch and now in git**:
 **⚠ TWO CAVEATS THAT MUST TRAVEL WITH EVERY RATIO** — see the two CLOSE-OUT items CLOSE-4/CLOSE-5:
+1. Every champion-vs-pristine ratio in this campaign is **recipe-to-recipe, not knob-controlled** (`pristine` `c51e4dabf` contains *neither* `GGML_NOHUGEPAGE_PROCESS` nor `GGML_NOHUGEPAGE` — equal shim state is impossible by construction).
+2. **`CHAMPION-DIVERGENCE.md` stays OPEN** (`2.1857×` `bin-r1 10303 vs ef81196d5` vs standing `1.7151×` `SUPERSEDED`).
+3. **PROD-1 prose correction (`/proc/PID/environ` readback `champion3/runs/Q_C3_r1.env`)**: the `23.16 t/s` (`build-10221`, `SUPERSEDED`) arms passed **no `-fa` flag** (ran on `auto`) and **did NOT export `GGML_FA_SPLIT_KV=0`** — the old prose claiming `-fa on` + `GGML_FA_SPLIT_KV=0` was a hybrid nobody executed (the codified recipe in `scripts/lib/qwen38_flash_next_recipe.py` explicitly exports `GGML_IQK=1`, `GGML_FUSED_DECODE_OFF=1`, `GGML_FA_SPLIT_KV=0`, `GGML_NOHUGEPAGE_PROCESS=1` with `-fa on`).
+4. **Retracted framings (`RETRACTED`):** both `"2 MB THP boundary"` (D6-PLACE 37-point sweep proved a smooth monotone ramp from THP raising `--interleave=all` granularity to 2 MiB) and the universal `/3` (`÷3` / `÷2.71`) plain→served haircut (applies to barrier-class levers only, not bandwidth levers) are **RETRACTED**.
 **Status**: AUDITED 2026-09-02 — implementation-ready. Directed by the operator 2026-09-02: the **hard,
 **Created**: 2026-09-02 · **Audited**: 2026-09-02 (every number re-derived from its primary record — see
 **Priority**: MEDIUM — campaign closed out 2026-09-08; what survives is a handful of decisive CPU levers (SYNC-6, CLOSE-6, D6, XFER-4b, CAFE-5), the G2-CONC promotion gate, the Q38P physics measurement and the INF-72 routing tap; everything else was labelling and process residue. Original rationale: the served artifact streams ~4.2 GB of weights per token; at this machine's DRAM
@@ -192,8 +199,7 @@ per launch · no hot absolute compared against a cold one.
       **retired**, and its deletion is the operator's own action. Two corrections to the precondition above:
       the file is **not on HF**, and it is a quant-from-quant that `llama-quantize --allow-requantize <UD
       shard 1> … IQ4_XS` (build 10151, `requant.log`) regenerates; bit-identity of a regeneration is unproven.
-      **Consequence: the CPU-decode measurement epoch resets.** Every INF-70 headline (23.16, 33.370, 43.281 /
-      27.893) is a uniform-file number. UD streams 5.839 GB/token against 4.166 (+40%), and OP-32 measured
+      **Consequence: the CPU-decode measurement epoch resets.** Every INF-70 headline (`23.16` [`SUPERSEDED`, `build-10221`, pre-2026-09-07 cold scale, hot/cold scale offset `+4.36%`], `33.370` [`SUPERSEDED`, `champion3`, shim OFF, pre-2026-09-07 cold scale, hot/cold scale offset `+4.36%`], `43.281 / 27.893` [hot harness, `bin-r1 10303 vs ef81196d5` two-commit instrumentation delta]) is a uniform-file number. UD streams 5.839 GB/token against 4.166 (+40%), and OP-32 measured
       it −13% decode, so a re-bench on the served artifact is expected to read lower. That gap is an artifact
       fact, not a regression. Remaining under this row: the champion-kernel promotion half, plus a G2-CONC and
       speed re-baseline on the UD pair.
@@ -275,15 +281,15 @@ per launch · no hot absolute compared against a cold one.
 - [ ] **WRAP-9 — re-derive phase R WITHIN-ARM. ⚠ PART (b) IS ITSELF SUPERSEDED — do NOT restate the
       multiplier as `1.5149×`.**
       **★ CORRECTED 2026-09-08.** `1.5149×` was a `champion3` / shim-OFF / old-harness figure and is
-      **SUPERSEDED** by the 18-launch characterisation (plain **2.1857×**, MTP **1.8255×**). Part (b)
+      **SUPERSEDED** (and `recipe-to-recipe, not knob-controlled`) by the 18-launch characterisation (plain **2.1857×**, MTP **1.8255×** — both `recipe-to-recipe, not knob-controlled`, champion arm = `bin-r1 10303 vs ef81196d5`). Part (b)
       now reads: **annotate `1.4993×` AND `1.5149×` as SUPERSEDED wherever they were propagated** —
       do not swap one retired number for another. Part (a) (the eviction-imbalance re-derivation) is
       unaffected and still open.
       *Original task:*
       Filed 2026-09-07 from HARNESS-1's backward assessment. Two separate jobs: (a) `R_C3`'s `+8.60%` is
       inflated by ~1–3 points by an eviction imbalance (`R_C1` 125 s vs `R_C3` 74 s) and must be recomputed
-      from comparable rounds; (b) the pristine multiplier computed on 0 s rounds only is **1.5149×**, not
-      1.4993× — the champion table has been annotated but every downstream quotation still carries the old
+      from comparable rounds; (b) the pristine multiplier computed on 0 s rounds only is **1.5149×** [SUPERSEDED; recipe-to-recipe, not knob-controlled], not
+      1.4993× [SUPERSEDED; recipe-to-recipe, not knob-controlled] — the champion table has been annotated but every downstream quotation still carries the old
       figure. **Do NOT pool arms when regressing eviction cost against throughput — the pooled sign inverts.** Scope is part (a) only (the eviction-imbalance re-derivation within-arm); part (b) is LABEL-SWEEP item (5).
       · section: WRAP-1..WRAP-8 — derived actionables filed at the 2026-09-07 wrap-up sweep
 - [ ] **WRAP-11 — decide the fate of the 21 branches carrying unique work.** `inf70/champion3` is pushed to
@@ -293,7 +299,7 @@ per launch · no hot absolute compared against a cold one.
       · section: WRAP-1..WRAP-8 — derived actionables filed at the 2026-09-07 wrap-up sweep
 - [ ] **METH-1 — put the per-(node,thread) OCCUPANCY census into the AK loop's CPU profile stage.** The campaign's instrument recorded per-node wall/compute from thread 0 and ranked by dead%, which hid the winning defect (453 single-task nodes read as honest compute). Build: emit the occupancy census (per node: threads with work / threads in team, from the existing per-(node,thread) dump) in the AK CPU screen's profile step and rank candidates by occupancy loss, not dead%. Done when one AK CPU screen report carries the census column and the planner reads it.
       · class: non-inference
-      · section: ★★★★★ THE CHAMPION KERNEL — `35.407 t/s` SERVED, `1.4834×`, BIT-IDENTICAL. 2026-09-06.
+      · section: ★★★★★ THE CHAMPION KERNEL — `35.407 t/s` SERVED [SUPERSEDED; pre-2026-09-07 cold scale (hot/cold scale offset +4.36%)], `1.4834×` [SUPERSEDED; recipe-to-recipe, not knob-controlled], BIT-IDENTICAL. 2026-09-06.
 - [ ] **RES-VMAB-1 — Make all champion weights lockable.** Options, cheapest first: Acceptance also includes (absorbs RES-VMAB-2): every AK serving arm against :8074 records VMA B Locked/Rss/Swap from /proc/<pid>/smaps at arm start and end, so no arm can carry the swapped-baseline hazard unobserved.
   - (a) `--no-repack` (`common/arg.cpp:2247`) puts every weight in the locked host buffer. Measure tg/pp first: repack feeds the iqk GEMM, so this may cost decode speed.
   - (b) In `llama.cpp-experimental`, lock CPU extra-buffer types (repack and friends) under `--mlock`. This is a v11 candidate, never a v10 patch.
@@ -319,7 +325,7 @@ per launch · no hot absolute compared against a cold one.
 - [ ] **CAFE-5 — REBUILD R2: GDN raw gates + state-rows mode for qwen35moe, CPU, np=1.** Port fork `ggml_gated_delta_net_rows` / `_set_raw_gates`, the CPU kernel branches and `build_rs_cache_view` / `build_rs_write_rows` and wire `qwen35moe.cpp` (the fork wires only qwen35). Rows mode only for np=1 (self-documented reorder hazard, fork llama-graph.cpp:3724+). Gates: P1 unit equivalence, P4/P5 rollback harness, P6 identity 100%, P7 >= +1.0% above floor on `serving:q38fn-...-cpu-t48-mtp-d4`. Do not touch the HIP kernel here. (intake-1925 claim 4) — Owner: workspace-ec (2026-10-06). On a P6/P7 pass, seed AK-A (raw gates) and AK-B (rows mode) in the AK planner with the measured magnitude (absorbs CAFE-6).
       · section: Tasks filed 2026-10-06 — GDN raw gates and rows mode (cafe-llama intake-1925)
 - [ ] **G2-CONC — BLOCKING PROMOTION GATE. Must run on the PROMOTION CANDIDATE BINARY, not on an ancestor.**
-      **This gate is NOT satisfiable by inheritance: citing `10acba0ab`'s COHERENT 4/4 does not close it**,
+      **This gate is NOT satisfiable by inheritance: citing `10acba0ab`'s `COHERENT 4/4` (synthetic-id label per CLS-RECT-1; `classify.py` words/ascii rules only) does not close it**,
       and neither does the ancestry check above — the ancestry proves the fix is present, not that the
       stacked champion still clears the trigger.
       **INSTRUMENT (CLS-RECT, rectified 2026-10-04, operator-approved): the shared deterministic
@@ -365,7 +371,7 @@ per launch · no hot absolute compared against a cold one.
       adjudicated.
       Prove the binary with `strings` before believing any pass (HYG-1b). Prior evidence:
       `/mnt/raid0/llm/tmp/inf70/agents/mtp-conc/`, `/mnt/raid0/llm/tmp/inf70/agents/batch-envelope/`.
-      **Cross-links: PROD-1 (the canonical recipe must carry this gate) and PROD-3 / any champion-artifact
+      **Cross-links: PROD-1 (the canonical recipe in `qwen38_flash_next_recipe.py` — prose corrected per `/proc/PID/environ` readback showing `23.16 t/s` `build-10221` [`SUPERSEDED`; pre-2026-09-07 cold scale, hot/cold scale offset `+4.36%`] arms passed no `-fa` and did NOT export `GGML_FA_SPLIT_KV=0` — must carry this gate) and PROD-3 / any champion-artifact
       promotion. Both cross-references are drafted and handed to the coordinator — do not add them here
       while the PROD-1 agent is running.** Absorbs G2-CONC.MP: the gate also runs a simultaneous multi-prefill arm — c in {2, 3, 5} equal-length salted prompts issued at the same instant, temp 0, speculation on and off, each output compared token for token with a solo np-1 run (the vLLM GDN-state defect only fires when >= 2 prompts prefill in one scheduler step).
       · inputs-missing: `agents/batch-envelope/conc.py`

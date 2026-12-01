@@ -1044,17 +1044,17 @@ failure mode is bimodality, which a median hides — and flags any arm whose max
 ## Host drift: the ~5% evidence floor for cross-window comparisons (2026-09-04)
 
 The EPYC 9655 **drifts ~3% over hours while repeating to ~1.1% within a single lock window.** Same
-configuration, same harness: 23.16 t/s at 12:52 versus 22.58–22.73 t/s at 15:05–15:55.
+configuration, same harness: 23.16 t/s (`SUPERSEDED`, `build-10221`, pre-2026-09-07 cold scale, hot/cold scale offset `+4.36%`) at 12:52 versus 22.58–22.73 t/s (pre-2026-09-07 cold scale, hot/cold scale offset `+4.36%`) at 15:05–15:55.
 
 **Therefore any comparison with an expected effect below ~5% must be SAME-WINDOW and ALTERNATING (A/B/A/B,
-≥3 rounds, one lock hold), reporting per-round ratios and a per-prompt win count — not just means.** A
+≥3 rounds, one lock hold), reporting per-round ratios and a per-prompt win count (note: STAT-1 later established per-prompt-paired statistics are `INVALID METHOD` pseudo-replication — the arm/launch is the unit) — not just means.** A
 sequential arm matrix confounds arm order with time and measures drift as if it were the treatment.
 
 Two published INF-70 results were overturned on 2026-09-04 as cross-window artefacts of exactly this
 magnitude:
 
-- The **23.623 t/s MTP headline** did not reproduce. A 3-round ABA gave **23.16 t/s (sd 0.14, spread 1.1%),
-  ratio 1.876×** as historical observations, with the old figure sitting 2.0% above the mean and
+- The **23.623 t/s MTP headline** (`SUPERSEDED`, pre-2026-09-07 cold scale, hot/cold scale offset `+4.36%`) did not reproduce. A 3-round ABA gave **23.16 t/s (sd 0.14, spread 1.1%),
+  ratio 1.876×** (`SUPERSEDED`, `build-10221`, pre-2026-09-07 cold scale, hot/cold scale offset `+4.36%`) as historical observations, with the old figure sitting 2.0% above the mean and
   **2.6 round-sd out**. The legacy sampler incorrectly called 184-191 disjoint, so this ABA does not
   establish an uncontended or equal-sibling-load window; its old “claim-grade” label is withdrawn. The
   *mechanism* reproduced exactly — α 0.8274 and drafted/token 0.8900, identical to 4 dp across all seven
@@ -1123,8 +1123,8 @@ the solo numbers predict the stack**, and the errors ran in both directions:
 | activation-quant grain split | +3.04% served | **+1.13% marginal** |
 | whole-process `PR_SET_THP_DISABLE` | **+1.0% served** | **−1.39% — NEGATIVE, and dropped** |
 
-The first champion was **super-additive**: the product of four solo gains predicted 1.5017 plain, the measured
-combination was **1.6934** (a 12.8% excess). The second stack was **sub**-additive and one member turned
+The first champion was **super-additive**: the product of four solo gains predicted 1.5017 plain (`SUPERSEDED`), the measured
+combination was **1.6934** (`SUPERSEDED`; `recipe-to-recipe, not knob-controlled`) (a 12.8% excess [`SUPERSEDED`]; the composition finding itself survives). The second stack was **sub**-additive and one member turned
 negative outright.
 
 **The mechanism, in both directions, is that levers interact through what they remove.** Two barrier levers
@@ -1268,7 +1268,7 @@ re-measurement" — including the day's champion headlines. The operator struck 
 
 1. **Absolute headlines are comparable across the boundary, with no era caveat.** Tokens/second is a
    physical quantity, not an instrument-relative score. The day's figures (CPU **27.893** plain /
-   **43.281** served-MTP t/s; GPU 27B **79.25 / 179.12**; 35B **112.68 / 310.96**) are simply the
+   **43.281** served-MTP t/s [hot harness, retired `IQ4_XS-uniform`, `bin-r1 10303 vs ef81196d5` two-commit instrumentation delta]; GPU 27B **79.25 / 179.12**; 35B **112.68 / 310.96**) are simply the
    **pre-change reference point**, and the post-reboot re-measurement is compared against them
    directly. The operational rule is an **asymmetry**: *improvement is a genuine gain; a REGRESSION
    is the signal to investigate the change.*
@@ -1435,7 +1435,7 @@ The [DP-F gate record](../progress/2026-10/2026-10-21-dpf-gates.md) reports nati
 ## Build identity and historical comparison — 2026-11-02
 
 - The R18-A independent v10 rebuild matched the exported CPU, HIP host and gfx90a device symbol-name sets against frozen anchors, with 141 recorded HIP CUIDs replayed. This establishes the stated symbol-set identity, not byte, runtime or performance equivalence. [Evidence](../artifacts/compute/r18a-r4-20261102/README.md).
-- R23-62's formerly reported champion-only shift combined the window-3 paired ratio with a window-1 pristine rate. Raw replay places window 3 at 12.0184 t/s pristine and 20.5891 t/s champion, with mean per-prompt ratio 1.7151 over 60 pairs; unequal observed GPU co-residency and differing windows leave the historical cause unresolved. [Audit](../docs/design/inf70-r2362-evidence-20261102/AUDIT.md).
+- R23-62's formerly reported champion-only shift combined the window-3 paired ratio with a window-1 pristine rate. Raw replay places window 3 at 12.0184 t/s pristine and 20.5891 t/s champion (both pre-2026-09-07 cold scale; hot/cold scale offset `+4.36%`), with mean per-prompt ratio 1.7151 (`SUPERSEDED`; `recipe-to-recipe, not knob-controlled`) over 60 pairs (`INVALID METHOD`: per-prompt-paired pseudo-replication; unit = arm/launch); unequal observed GPU co-residency and differing windows leave the historical cause unresolved. [Audit](../docs/design/inf70-r2362-evidence-20261102/AUDIT.md).
 
 ## Filing discipline and pilot limits — 2026-11-04
 
@@ -1555,7 +1555,7 @@ An older KVU-19a-2 evidence inventory had differing hashes but lacked enough bin
 
 The measurement-sufficiency guide makes the decision the unit of planning: reuse valid evidence first, specify useful interim looks and safe resumption, and stop once the operational question is answered. A resource grant ending is not a scientific completion criterion; fixed gate rules remain authoritative. Sources: [measurement sufficiency](../docs/guides/agent-workflows/measurement-sufficiency.md), [compute fillers](../docs/guides/agent-workflows/compute-fillers.md), [RTG-58 progress](../progress/2026-11/2026-11-02-rtg58-readiness.md).
 
-A source replay corrected the R23-62 window-3 historical comparison to 12.0184 t/s pristine and 20.5891 t/s champion, with mean paired ratio 1.7151 over 60 prompt pairs. The earlier 12.366 t/s pristine figure belonged to window 1; cross-window build, recipe and contention differences prevent causal attribution. A proposed 36-core-equivalent floor for a separate 48-thread run is an unratified proposal, not an established protocol. Sources: [R23-62 audit](../progress/2026-11/2026-11-02-r2362-audit.md), [accounting decision](../docs/design/inf70-r2362-evidence-20261102/ACCOUNTING-DECISION.md), [proposed 48-thread accounting](../docs/design/inf70-r2362-evidence-20261102/PROPOSED-48-ACCOUNTING.md).
+A source replay corrected the R23-62 window-3 historical comparison to 12.0184 t/s pristine and 20.5891 t/s champion (both pre-2026-09-07 cold scale; hot/cold scale offset `+4.36%`), with mean paired ratio 1.7151 (`SUPERSEDED`; `recipe-to-recipe, not knob-controlled`) over 60 prompt pairs (`INVALID METHOD`: per-prompt-paired pseudo-replication; unit = arm/launch). The earlier 12.366 t/s pristine figure (pre-2026-09-07 cold scale; hot/cold scale offset `+4.36%`) belonged to window 1; cross-window build, recipe and contention differences prevent causal attribution. A proposed 36-core-equivalent floor for a separate 48-thread run is an unratified proposal, not an established protocol. Sources: [R23-62 audit](../progress/2026-11/2026-11-02-r2362-audit.md), [accounting decision](../docs/design/inf70-r2362-evidence-20261102/ACCOUNTING-DECISION.md), [proposed 48-thread accounting](../docs/design/inf70-r2362-evidence-20261102/PROPOSED-48-ACCOUNTING.md).
 ### Compiled Update — 2026-11-02 (ws58): measurement sufficiency — stop when the scoped question is answered
 
 - **Every measurement declares a stop contract before launch**: the question/decision, expected effect versus sample-size error, checkpoints, stop-on-answer and stop-on-futility rules, and the valid evidence it reuses first. Incremental records are saved so a stop loses nothing; runs never go to completion for their own sake.
@@ -3147,8 +3147,8 @@ compares an effect to a floor of a different unit REFUSES rather than warns**. S
 **The instability is in the CANDIDATE arm, not the harness — which is why a control that reproduces does
 not clear a headline.** An *identical* champion configuration measured **24.4 → 27.4 tok/s** plain across
 four sessions in one day (~**12%** spread: gate 25.6–25.9, THP-OFF arms 24.4–25.3, FIX-1 controls
-27.3–27.4, characterisation 27.3–27.4), while the pristine control reproduced to **+2.2%** (12.637 vs a
-standing 12.366). The derived ratio therefore reads **2.167×** on the day against a standing **1.7151×**,
+27.3–27.4, characterisation 27.3–27.4 [`bin-r1 10303 vs ef81196d5`]), while the pristine control reproduced to **+2.2%** (12.637 vs a
+standing 12.366 [pre-2026-09-07 cold scale; hot/cold scale offset `+4.36%`]). The derived ratio therefore reads **2.167×** (`recipe-to-recipe, not knob-controlled`; `bin-r1 10303 vs ef81196d5`) on the day against a standing **1.7151×** (`SUPERSEDED`; `recipe-to-recipe, not knob-controlled`),
 and the champion itself reads **+29.1%** over its standing number. A hot-vs-cold harness offset was
 measured at **+4.36%** — but a harness offset moves *both* arms, and only the champion moved. Reading
 rules that follow:
@@ -6244,7 +6244,7 @@ forward**, and the pre-fix control's 231 t/s had to be withdrawn outright.
    made here and was wrong; the node trace refuted it.
 5. **Classify failures by reason, never pass/fail.** The first classifier used scored a 1-token EOS as "degenerate"
    because unique-ratio and top-token-share are both 1.0 at n=1. Classes must separate COHERENT / SALAD / EARLY-EOS /
-   EMPTY / HTTP-ERROR, and statistics must only be computed above a minimum n (16 here). A fix that changes the
+   EMPTY / HTTP-ERROR (CLS-RECT-1 correction: INF-70 `classify.py` chat clients passed synthetic token IDs, so historical `COHERENT`/`SALAD` labels from that client are **synthetic-id labels per CLS-RECT-1**, words/ascii rules only, replaced by `coherence_gate` with real token IDs), and statistics must only be computed above a minimum n (16 here). A fix that changes the
    failure *mode* — salad becoming early-EOS — is evidence, and a pass/fail metric destroys it.
 
 #### The corollary about withdrawal
