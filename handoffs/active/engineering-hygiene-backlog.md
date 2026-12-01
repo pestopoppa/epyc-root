@@ -248,6 +248,7 @@
       · section: Wave 2: decision-dependent and structural
 - [ ] **LOOP-90** D9: Autopilot remaining structure (actions, planner, journal, reports) [B3-10, B3-11, B3-13, B3-14, B3-17, B3-18, B3-19, B3-20, B3-21, B3-22, B3-24, B3-25, B4-07, B4-10, B4-11, B4-14, B4-17, B4-18, B5-04, B5-05, B5-11, B5-15]
       · section: Wave 2: decision-dependent and structural
+  - 2026-12-01 (Checkpoint #64 partial, `epyc-orchestrator` `c3fc4ee5`, 34 files under `scripts/autopilot/**` + autopilot tests): landed 18/22 D9 items (B3-10..B5-04); `888` autopilot tests PASS, `0` ruff. Stays `[ ]` OPEN for remaining `B4-10` (mechanical `prompt_forge` split) and `B5-05/11/15` in `src/autopilot_core/**` / `dashboard.py`.
 - [ ] **LOOP-91** D10: AutoKernel remaining structure (controller, evaluator, execution, schemas, tests) [C3-04, C3-06, C3-07, C3-08, C3-09, C3-10, C3-12, C3-15, C3-16, C3-17, C3-19, C3-20, C3-21, C3-22, C3-M2, C4-04, C4-07, C4-09, C4-12, C4-13, C4-14, C4-15, C4-17, C4-18, C5-09, C5-10, C5-11, C6-02, C6-06, C6-10, C6-11, C6-12, C6-14, C6-15, C6-18, C2-07, C2-10, C2-11]
       · section: Wave 2: decision-dependent and structural
 - [ ] **LOOP-92** A5-10, A5-16, A5-17, A5-19: restructure `scripts/server/orchestrator_stack.py`. Blocked: a live path on the host (workspace-58, 2026-10-24); run when that file is quiet
