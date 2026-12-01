@@ -192,6 +192,9 @@ coherent, 0 degenerate; skills a clean post-purge slate. Remaining items are fol
     · NEEDS-OWNER: brief sidecar absent; outside lane scope.
     - 2026-11-19 request_source label is now the runtime-toggleable flag episodic_source_label (default off); OPEN: re-run the 8-query composition once labelled rows exist, and the eval/external-in-default-pool decision (flagged A/B). [no-belief: source and flag controls]
     - 2026-11-09 (apr2 rtg09-evl10-code) partial: orchestrator `212d583f`: with `ORCHESTRATOR_EPISODIC_SOURCE_LABEL=1` (default off) the API journals the request source (`interactive|autopilot|benchmark|repl_experiment`) at task start and the scorer stamps it in the row's `extra.request_source` (excluded from the embedding; no retrieval change). Test `tests/unit/test_m27d1_source_label.py`. Not done: the 8-query composition re-run (needs labelled writes) and the eval/external-in-default-pool decision (flagged A/B). Stays open. [no-belief: write-path label only]
+- [ ] **MEM-DSWAP-BIAS-AUDIT-1** [non-inference] Adopt MemT eval_v2.py's dswap/dzero (warn_mode_bias) memory-specificity check in MemRL evaluation suites, and run a bounded HIP/CPU build + zero-state/swapped-state recall check on memt.gguf to verify whether recall comes from live state.gguf vs sidecar prior before any INF-50 DFlash2 coexistence test.
+      · done when: MemRL eval suite emits dswap/dzero mode-bias diagnostics on frozen test episodes (pytest pass), and the memt.gguf audit JSON confirms HIP/CPU compilation (0 CUDA-only ops) and records exact empty/swapped/live recall deltas (stop-on-futility if live-minus-empty <+30 pp).
+      · gate: none        · inputs: `research/deep-dives/dec01-2026-morning-brief/sweep1c-harness-adapters-bridgekv-memt.md` `research/deep-dives/dec01-2026-morning-brief/sweep2c-harness-artifacts-thinking-leak-memt-pt.md`
 
 ## Track: repl-session-memory-maturity
 

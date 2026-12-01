@@ -339,3 +339,10 @@
       · done when: per-layer mean-energy share and simulated KL per arm filed under this box with verdict: implement static mean subtraction if mean energy > 30% or simulated KL drops >= 20%; selective rotation kept only if it cuts KL >= 30%
       · gate: none        · inputs: `handoffs/active/quantization-and-low-bit.md`
 - Monitor (intake-ak-1124 M5, operator-approved 2026-11-24, no checkbox): If KVQ-KMEAN-SIM-1 shows the first full-attention layer at >= 2x the median layer's simulated KL: add a per-layer KV-type override for that layer (intake-2870).
+- [ ] **KVQ-CAUSAL-LEAK-GATE-1** [non-inference] Add a reusable 3-test KV-quant causality gate to INF-80 KLD suites — (A) 2^10 suffix-V intervention at coprime cuts c_b=32b+((7b+1)%32), (B) full-vs-prefix top-1 flip rate & KL vs F16, and (C) MatX parallel-vs-AR NLL gap (|dNLL|<=1e-4) — with synthetic leaky-block negative control and FP16/BF16 diagonal requirement for any future <=4-bit token-axis V kernel.
+      · done when: Pytest/unit harness passes on synthetic leaky vs head-dim-blocked fixtures (catching planted 1-block future scale leak with 100% detection) and documents current C27-r3 -fa on (v_trans=false) structural immunity.
+      · gate: none        · inputs: `research/deep-dives/dec01-2026-morning-brief/sweep1a-kernels-fa-shortrow-nanoattention-mxfp8.md` `research/deep-dives/dec01-2026-morning-brief/sweep2a-pr31802-qwegn-matx-keep-engine.md`
+
+### Dec 1, 2026 Morning Brief — Dormant Monitors & Knowledge-Only Closures
+
+- **K4 — Knowledge-only close-out (no checkbox):** e-means (intake-3271) & h3-ncnn-vulkan non-planner video patterns (intake-3234) (intake-3271, intake-3234). *Basis:* Closed knowledge-only: non-EXL3 clustering domain and held video scope (transferable memory planner already in P9).

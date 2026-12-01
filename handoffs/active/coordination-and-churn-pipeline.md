@@ -73,6 +73,9 @@
       · done when: the bootstrap block in agents/commands/wrap-up.md runs acquire, release and token cleanup in one bash call with the hook active and no EPYC_FS_ACK
       · gate: none
   - 2026-12-01 (Checkpoint #25 CLOSED — `epyc-root` `5970ceacc`, `epyc-inference-research` `02ae0e777`, `repos/epyc-inference-research/data/c26-campaign-20261130/WRAPUP-FSGUARD-AND-TRASH-SWEEP.json`): Replaced shell `rm -f -- "$WRAPUP_TOKEN_FILE"` and `rmdir -- "$WRAPUP_TOKEN_DIR"` in `agents/commands/wrap-up.md` with fail-closed helper `scripts/safety/wrapup_token_cleanup.py`; verified `tests/test_wrapup_lease_fsguard.py` (`6/6`) + `tests/coordination/test_concurrent_wrapup.py` (`6/6`) = `12/12` pytest + `ruff` PASS (real INC-20260823 containment hook passes `rc=0` without `EPYC_FS_ACK`; legacy `rm` negative control still refused `rc=2`).
+- [ ] **PM-WORKTREE-DISK-RECLAIM-1** [non-inference] Run a dry-run-first audit and safe cleanup (git worktree remove without --force, verifying git cherry origin/main empty and clean status) of the 79/131 already-merged worktrees and orphaned ignored build* trees across /mnt/raid0/llm/worktrees (151 GiB) and /workspace/.worktrees (40 GiB) to reclaim 100-140 GiB on 94%-full ext4 /dev/md127.
+      · done when: Audit manifest JSON lists every candidate with merge-check/dirty-check status, post-cleanup df -h /mnt/raid0/llm confirms >=100 GiB reclaimed (<=90% used) with zero force-removals and zero unmerged commits lost.
+      · gate: none        · inputs: `research/deep-dives/dec01-2026-morning-brief/sweep1d-rebasekv-trace-h3-zeroapp-coworktree.md`
 
 ## Track: churn-pipeline
 

@@ -133,3 +133,7 @@
 ### NUMA placement defect — two production CPU roles serving at ~half speed
   - [ ] Apply full-trained-window `-c` across the lineup as one stack-change package (stack-change skill), with the compaction policy above the server; needs a running production stack.
     Done when: one signed stack-change package sets each role's `-c` to its full trained window, priors recompile, and the bring-up proves serving through the live API. Blocked on the N25 stack-up (no running production stack today).
+
+### Dec 1, 2026 Morning Brief — Dormant Monitors & Knowledge-Only Closures
+
+- **M3 — Monitor (dormant, no checkbox):** METRO activated-expert EP routing & ELDR multi-replica router (gated on 2nd GPU arrival or R>1.0x NPS4 EP=4) (intake-3267, intake-3281). *Trigger:* Trigger: 2nd MI210/GPU installed and stack reshuffle selects K>=2 independent TP=1 MoE replicas or R>1.0x EP=2/NPS4 EP=4 replicated experts. *Basis:* Closed as dormant monitor: hardware topology precondition (G>=2 with R>1.0x or K>=2 replicas) is not yet present.
