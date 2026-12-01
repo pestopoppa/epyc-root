@@ -41,6 +41,7 @@
   "postCreateCommand": "uv run --no-sync /workspace/.devcontainer/post_install.py",
   "mounts": [
     "source=/mnt/raid0/llm,target=/mnt/raid0/llm,type=bind",
+    "source=/mnt/raid0/llm/worktrees-cow,target=/mnt/raid0/llm/worktrees-cow,type=bind",
     "source=/opt/AMD,target=/opt/AMD,type=bind,readonly",
     "source=commandhistory-epyc,target=/commandhistory,type=volume",
     "source=claude-code-config-epyc,target=/home/node/.claude,type=volume",
@@ -50,7 +51,8 @@
     "source=gh-config-epyc,target=/home/node/.config/gh,type=volume",
     "source=${localEnv:HOME}/.gitconfig,target=/home/node/.gitconfig,type=bind,consistency=cached,readonly",
     "source=/var/run,target=/var/run/host-run,type=bind",
-    "source=/opt/rocm-6.2.0,target=/opt/rocm,type=bind,readonly"
+    "source=/opt/rocm-6.2.0,target=/opt/rocm,type=bind,readonly",
+    "source=/mnt/raid0/llm/tools/antigravity/config/gemini,target=/home/node/.gemini,type=bind"
   ],
   "containerEnv": {
     "NODE_OPTIONS": "--max-old-space-size=4096 --use-openssl-ca",
@@ -80,9 +82,9 @@
     "--device=/dev/dri",
     "--group-add=992"
   ],
-  "postStartCommand": "sudo ln -sfn /var/run/host-run/docker.sock /var/run/docker.sock; sudo groupmod -g $(stat -c '%g' /var/run/host-run/docker.sock) docker 2>/dev/null || true; opencode service set port 49375 >/dev/null 2>&1 || true",
+  "postStartCommand": "sudo ln -sfn /var/run/host-run/docker.sock /var/run/docker.sock; sudo groupmod -g $(stat -c '%g' /var/run/host-run/docker.sock) docker 2>/dev/null || true; sudo ln -sfn /mnt/raid0/llm/tools/antigravity/bin/agy /usr/local/bin/agy; opencode service set port 49375 >/dev/null 2>&1 || true",
   "remoteEnv": {
-    "PATH": "/opt/rocm/bin:${containerEnv:PATH}",
+    "PATH": "/mnt/raid0/llm/tools/bin:/mnt/raid0/llm/tools/antigravity/bin:/opt/rocm/bin:${containerEnv:PATH}",
     "ROCM_PATH": "/opt/rocm",
     "HIP_PATH": "/opt/rocm"
   }
