@@ -195,6 +195,7 @@ coherent, 0 degenerate; skills a clean post-purge slate. Remaining items are fol
 - [ ] **MEM-DSWAP-BIAS-AUDIT-1** [non-inference] Adopt MemT eval_v2.py's dswap/dzero (warn_mode_bias) memory-specificity check in MemRL evaluation suites, and run a bounded HIP/CPU build + zero-state/swapped-state recall check on memt.gguf to verify whether recall comes from live state.gguf vs sidecar prior before any INF-50 DFlash2 coexistence test.
       · done when: MemRL eval suite emits dswap/dzero mode-bias diagnostics on frozen test episodes (pytest pass), and the memt.gguf audit JSON confirms HIP/CPU compilation (0 CUDA-only ops) and records exact empty/swapped/live recall deltas (stop-on-futility if live-minus-empty <+30 pp).
       · gate: none        · inputs: `research/deep-dives/dec01-2026-morning-brief/sweep1c-harness-adapters-bridgekv-memt.md` `research/deep-dives/dec01-2026-morning-brief/sweep2c-harness-artifacts-thinking-leak-memt-pt.md`
+  - 2026-12-01 (Checkpoint #46 partial — `P14`, box stays `[ ]` OPEN; `epyc-inference-research` `811d95994`, `repos/epyc-inference-research/data/c26-campaign-20261130/MEM-DSWAP-BIAS-AUDIT-1.json` [SHA-256 `d728a68ce8e7...`]): MemRL `dswap`/`dzero` (`warn_mode_bias`) mode-bias telemetry landed on isolated `epyc-orchestrator` branch `feat/dec01-p10-p14` (`b0e3d149`); MemT 27B NF4 GGUF (`memt.gguf`) is not cached on disk, so box stays `[ ]` OPEN pending `memt.gguf` recall audit & merge to `epyc-orchestrator` `main`.
 
 ## Track: repl-session-memory-maturity
 

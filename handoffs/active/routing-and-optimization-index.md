@@ -17,8 +17,8 @@
 | RTG-34 | session bus thin dispatcher | [coordination-and-churn-pipeline.md](coordination-and-churn-pipeline.md) | Complete FM-4 Phase C by 2026-12-03 & apply PM-SINGLE-DEPLOY-LOOP/PM-STALE-ROW-SWEEP after operator D9-ack | — |
 | RTG-100 | churn pipeline | [churn-pipeline.md](churn-pipeline.md) | Run TASKFLOW-STAGE1 comparison & apply AKPL-P1/P5/P6 + compute-guard/estimator after operator D9-ack | RTG-34 |
 | RTG-36 | stack change governance pipeline | [stack-lifecycle-program.md](stack-lifecycle-program.md) | OP-72 sign STACKCHG-HYGIENE, then SCG-PRIORS-WARM-b; finish SCG-TEST-ORDER | — |
-| RTG-58 | kv prefix fork and paged attention | [kv-cache-program.md](kv-cache-program.md) | Run 27B peer gate, KPF-P1-REBASE-C23 & KPF-DASC-INT8-CKPT-SMOKE; fold KPF-HYBRID-PREFIX-BUNDLE into C27-r4 | EVL-14, INF-65 |
-| EVL-10 | episodic memory integrity | [memory-program.md](memory-program.md) | Write M-12f note; re-embed EG2+EPD-3; advance UTM-P1a.3 pairing, UTM-V2 shadow proposer & D-RI-CONTAIN | — |
+| RTG-58 | kv prefix fork and paged attention | [kv-cache-program.md](kv-cache-program.md) | Merge feat/dec01-p10-p14 (KPF-TOKENCAKE-OFFLOAD-1) after SCG-TEST-ORDER; run 27B peer gate & KPF-P1-REBASE-C23 | EVL-14, INF-65 |
+| EVL-10 | episodic memory integrity | [memory-program.md](memory-program.md) | Run memt.gguf & merge feat/dec01-p10-p14 (MEM-DSWAP-BIAS-AUDIT-1); write M-12f note & advance UTM-P1a.3/V2 | — |
 
 ## Rows (generated)
 
