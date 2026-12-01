@@ -355,7 +355,7 @@
   out of scope (different modality, different server). Report per-tool: works / works-degraded /
   cloud-bound, with the failing call for each. Preconditions (absorb MM-2/MM-3): use a local checkout with a manifest flip (QMP_REF is inert); security-review the repo before any install (it ships CLAUDE.md, AGENTS.md and a skill/ directory) and install the halves separately.
       · section: 2026-08-10 — Vendor MM plugin suite: repoint at our own endpoint (research-intake Stage-3)
-- [ ] **MM-5 — Dynamic-resolution normalisation for our own VL path (independent of the above).**
+- [x] **MM-5 — Dynamic-resolution normalisation for our own VL path (independent of the above).** ✅ 2026-12-01 DONE [no-belief: landing] (`epyc-orchestrator` `3d150eea`): `src/vision/analyzers/vl_describe.py` `encode_image_for_vl` + `vision_token_estimate` (`57/57` PASS).
   **Verified gap**: `src/vision/analyzers/vl_describe.py:163` base64-encodes the raw file bytes with
   **no resize at all** (`base64.b64encode(image_path.read_bytes())`; zero resize/thumbnail call sites
   in the module). The only resize we have is a max-side clamp on a *different* path. A large screenshot
@@ -364,3 +364,4 @@
   tokens-in as a function of input pixels first, before spending an MMMU-class evaluation window on a
   normalisation whose magnitude we have not measured.
       · section: 2026-08-10 — Vendor MM plugin suite: repoint at our own endpoint (research-intake Stage-3)
+  - 2026-12-01 (Checkpoint #67 CLOSED — `epyc-orchestrator` `3d150eea`): dynamic-resolution normalisation (`encode_image_for_vl` + `vision_token_estimate`) landed with `tests/unit/test_vl_describe_resize.py` (`57/57` PASS).

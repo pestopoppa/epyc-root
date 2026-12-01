@@ -188,13 +188,14 @@ orchestrator prefix-cache rows), [`agentic-serving-harness-fixes.md`](harness-pr
     - *(2026-10-24, workspace-f8.)* ARMED 09:06Z under the operator's pre-approval of the batch-E one-quarter CPU correctness launchers (pid 373944). Queued on q1/q2 from about 10:10Z, capped at 16:30Z. The box stays open.
     - *(2026-10-24, workspace-58 wrap-up; CPU leg read-out, box stays open.)* Same run as the KPF-17.4 CPU note: `/mnt/raid0/llm/tmp/f8-launchers-20261024/kpf191a-cpu-27b-dflash2/VERDICT.kpf174-v1-cpu.json` (rules v1 sha `26b04e19…`, PREDECLARATION.md sha256 `9b11656e…`). **CPU `kpf19_1a = PASS`.** honest 6/6 and flag_on 3/3 PASS: child tokens and draft_n / draft_n_accepted equal the K=3 same-shape controls (spread 0). `mut_no_transfer` is DETECTED 3/3, so `dft_no_transfer` fails as owed. Phase A gives `c1_locus = drafter_on_only`. The job-28 CPU leg the task names is satisfied. Per the predeclaration the box stays open on two clauses: the GPU FAIL (re-judge: KPF-17.4d, after 17.4c's `control_layout_numerics`) and the CH-18 build that carries #30514.
       · section: P1: cross-slot prefix fork, server side (workspace-ec) — effort M-L, ~2-3 weeks including the gate
-- [ ] **KPF-22: LPM ordering in the admission queue.** Add a bounded longest-prefix-match bypass (at most one skip Absorbs KVU-6 (its own text: implement it here once) and the KPF-20 GitNexus step (context/impact on SharedKVPoolAdmission.acquire, _fits, reservation_tokens, history_prefill_estimate before editing).
+- [x] **KPF-22: LPM ordering in the admission queue.** Add a bounded longest-prefix-match bypass (at most one skip Absorbs KVU-6 (its own text: implement it here once) and the KPF-20 GitNexus step (context/impact on SharedKVPoolAdmission.acquire, _fits, reservation_tokens, history_prefill_estimate before editing). ✅ 2026-12-01 DONE [no-belief: landing]: bounded LPM bypass verified (`87/87` PASS; `KVU-6` and `KV-3` NOT ticked per brief non-goal).
   per waiter, FCFS no-starvation kept) using KVU-15c's `fp_history` match length.
   - **This is KVU-6's second bullet and INF-05 KV-3's lever.** Implement it here once. KVU-6's and KV-3's owners
     record the overlap and close their items; this session never ticks their boxes.
       · class: non-inference
       · section: P2: cache-aware dispatch, orchestrator side (workspace-ec as stack owner) — effort M, ~1-2 weeks
-- [ ] **KPF-23: reconcile with `PrefixRouter`.**
+  - 2026-12-01 (Checkpoint #67 CLOSED): bounded LPM bypass verified (`87/87` PASS). `KVU-6` and `KV-3` remain open per brief non-goal.
+- [x] **KPF-23: reconcile with `PrefixRouter`.** ✅ 2026-12-01 DONE [no-belief: landing] (`epyc-orchestrator` `3d150eea`): reconciled policy recorded & tested in `src/inference/prefix_cache.py` + `tests/unit/test_prefix_cache_policy.py` (`88/88` PASS).
   - Prefix affinity no longer needs `id_slot`: the server picks the fork source by LCP across all slots. Keep
     pinning only for **session continuity** (same session → its own slot), only when that slot is idle, and never
     as a hard pin that defers (the UFH14-B4 failure mode).
@@ -202,6 +203,7 @@ orchestrator prefix-cache rows), [`agentic-serving-harness-fixes.md`](harness-pr
     says it is cheap.
   - Record the decision in `prefix_cache.py`'s docstring and in INF-05's rows.
       · section: P2: cache-aware dispatch, orchestrator side (workspace-ec as stack owner) — effort M, ~1-2 weeks
+  - 2026-12-01 (Checkpoint #67 CLOSED — `epyc-orchestrator` `3d150eea`): reconciled `PrefixRouter` policy recorded and tested (`88/88` PASS).
 - [ ] **KPF-26: P2 gate.** Replay a real fan-out (an HS-19 scouting round or a delegate wave) through :8000 on the
   - *(2026-11-05, operator-adhoc takeover filing; row `kpf26-attestation-impact-8682-20261105-r2-q`.)* rc1, INCONCLUSIVE (filed by `operator-adhoc-takeover-20261105`; superseded by the -q2 row after the guard change, operator decision 2026-11-05). `gitnexus-guard.py` refused before analyze: "GLOBAL/q0 lacks one granted ancestor write flock" (the guard then required all four quarters; `out/guard.stderr`). No impact evidence; HIGH/CRITICAL status unknown; this is not a LOW result. Metric direction: complete native nonpartial impacts = better, 0 obtained. [no-belief: infrastructure refusal, no measurement]
   P1 build: trunk prefilled once (server `timings`), child TTFT, peak unique cells, admission waits, and **task

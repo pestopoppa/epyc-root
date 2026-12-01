@@ -256,3 +256,53 @@ def test_nonregular_or_symlink_metadata_refuses_without_reading(tmp_path):
     os.mkfifo(fifo)
     raw, meta = metrics.read_source(fifo)
     assert raw is None and meta["status"] == "unknown"
+
+
+def test_operator_counter_counts_only_day_and_no_text():
+    raw = blob(
+        {"kind": "operator_message", "ts": DAY + "T01:00:00Z"},
+        {"kind": "operator_message", "ts": DAY + "T02:00:00Z"},
+        {"kind": "operator_message", "ts": "2026-11-01T00:00:00Z"},
+    )
+    out = metrics.operator_messages(raw, DAY)
+    assert out["status"] == "observed" and out["value"] == 2
+
+
+def test_operator_counter_missing_is_unknown():
+    assert metrics.operator_messages(None, DAY)["value"] is None
+
+
+@pytest.mark.parametrize(
+    "row",
+    [
+        {"kind": "operator_message", "ts": DAY + "T01:00:00Z", "text": "hi"},
+        {"kind": "nudge", "ts": DAY + "T01:00:00Z"},
+        {"kind": "operator_message", "ts": "2026-10-31T01:00:00"},
+        {"kind": "operator_message"},
+    ],
+)
+def test_operator_counter_refuses_text_or_bad_records(row):
+    out = metrics.operator_messages(blob(row), DAY)
+    assert out["value"] is None and out["malformed_or_partial_records"] == 1
+    assert "hi" not in json.dumps(out)
+
+
+def test_operator_counter_partial_append_unknown():
+    raw = blob({"kind": "operator_message", "ts": DAY + "T01:00:00Z"}) + b'{"kind"'
+    assert metrics.operator_messages(raw, DAY)["value"] is None
+
+
+def test_iowait_exclusion_noted_in_report_and_idle(tmp_path):
+    report = metrics.report(DAY, None, tmp_path / "a", tmp_path / "b")
+    assert "excludes iowait" in report["idle_note"]
+    assert "excludes iowait" in report["idle_hours"]["note"]
+
+
+def test_report_reads_operator_counter_file(tmp_path):
+    path = tmp_path / "ops.jsonl"
+    path.write_bytes(blob({"kind": "operator_message", "ts": DAY + "T03:00:00Z"}))
+    report = metrics.report(
+        DAY, None, tmp_path / "a", tmp_path / "b", operator=path
+    )
+    assert report["operator_messages"]["value"] == 1
+    assert report["sources"]["operator_counter"]["status"] == "read"

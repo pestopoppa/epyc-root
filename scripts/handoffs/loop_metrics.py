@@ -176,10 +176,47 @@ def idle_observations(raw: bytes | None, day: str) -> dict:
     return unknown(
         "keeper emits throttled free-lock point alerts, without all state transitions or uptime coverage",
         unit="hours",
+        note=IOWAIT_NOTE,
         idle_alerts=len(seen),
         region_alerts=regions,
         malformed_or_partial_records=bad,
     )
+
+
+IOWAIT_NOTE = (
+    "kernel-accounted idle excludes iowait (/proc/stat idle field only); "
+    "not physical hardware-idle or whole-resource wall-clock idle"
+)
+OPERATOR_KEYS = {"kind", "ts"}
+
+
+def operator_messages(raw: bytes | None, day: str) -> dict:
+    """Counter-only: accepts exactly {kind, ts}; any other field (e.g. text) refuses the record."""
+    if raw is None:
+        return unknown(
+            "no authorized human-message metadata producer; automated nudges excluded"
+        )
+    rows, bad = records(raw)
+    count = 0
+    for row in rows:
+        try:
+            if set(row) != OPERATOR_KEYS or row["kind"] != "operator_message":
+                raise ValueError("not a counter-only record")
+            if utc_date(row["ts"]) == day:
+                count += 1
+        except (ValueError, TypeError, AttributeError):
+            bad += 1
+    if bad:
+        return unknown(
+            "operator counter has malformed, partial or non-counter records",
+            malformed_or_partial_records=bad,
+        )
+    return {
+        "value": count,
+        "status": "observed",
+        "unit": "operator messages (counter only; no text captured)",
+        "caveat": "counts only the authorized operator-input hook; nudges excluded",
+    }
 
 
 def prospective(raw: bytes | None) -> dict:
@@ -201,15 +238,21 @@ def prospective(raw: bytes | None) -> dict:
         "sessions": sessions,
         "kernel_idle_counter_intervals": idle_intervals,
         "scope": "only named producer sessions; not proof every calendar/launcher was instrumented",
+        "note": IOWAIT_NOTE,
         "hardware_idle_hours": None,
     }
 
 
 def report(
-    day: str, verdict: Path | None, due: Path, idle: Path, events: Path | None = None
+    day: str,
+    verdict: Path | None,
+    due: Path,
+    idle: Path,
+    events: Path | None = None,
+    operator: Path | None = None,
 ) -> dict:
     dt.date.fromisoformat(day)
-    inputs = [read_source(path) for path in (verdict, due, idle, events)]
+    inputs = [read_source(path) for path in (verdict, due, idle, events, operator)]
     return {
         "schema": "daily-loop-metrics/v1",
         "date": day,
@@ -217,9 +260,8 @@ def report(
         "idle_hours": idle_observations(inputs[2][0], day),
         "failed_at_entry_rate": terminal_observations(inputs[1][0], day),
         "prospective_coverage": prospective(inputs[3][0]),
-        "operator_messages": unknown(
-            "no authorized human-message metadata producer; automated nudges excluded"
-        ),
+        "operator_messages": operator_messages(inputs[4][0], day),
+        "idle_note": IOWAIT_NOTE,
         "sources": dict(
             zip(
                 (
@@ -227,6 +269,7 @@ def report(
                     "filing_due",
                     "keeper_alerts",
                     "prospective_events",
+                    "operator_counter",
                 ),
                 (meta for _, meta in inputs),
             )
@@ -248,6 +291,11 @@ def main(argv=None) -> int:
     parser.add_argument(
         "--events", type=Path, help="optional prospective append-only metadata ledger"
     )
+    parser.add_argument(
+        "--operator-counter",
+        type=Path,
+        help="counter-only JSONL {kind:operator_message, ts}; never message text",
+    )
     args = parser.parse_args(argv)
     try:
         result = report(
@@ -256,6 +304,7 @@ def main(argv=None) -> int:
             args.filing_due,
             args.keeper_alerts,
             args.events,
+            args.operator_counter,
         )
     except ValueError as exc:
         parser.error(str(exc))
