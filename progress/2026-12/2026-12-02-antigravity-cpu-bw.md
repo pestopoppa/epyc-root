@@ -214,6 +214,16 @@
   - `Inkling-2-Mini-NVFP4`: `d0` **`tg64 24.996 -> 32.484 t/s (+29.96%, peak 32.709)`** / **`pp512 251.675 -> 297.271 (+18.12%, peak 301.462)`**; `d8k` **`tg64 18.586 -> 22.066 (+18.72%, peak 22.083)`** / **`pp512 205.298 -> 221.726 (+8.0%, peak 222.631)`**; served `-c 32768 -np 1` **`plain 24.723 -> 31.913 t/s (+29.08%, peak 32.268)`**, `dspark_n3 41.31 -> 42.567 t/s (+3.04%, peak 43.627, alpha=0.549 vs 0.6074)`. `ink2fuse=0` greedy parity matches W16 `290/290` chars (`sha12 883809e0bb34`); bare W17 diverges at char `13/258`.
   - `Q38FN d0`: neutral (`pp512 469.386 -> 463.738 [-1.2%]`, `tg64 29.678 -> 29.609 [-0.23%]`).
 
+## Wave 18 Landed Work & Sealed `C27-r7-cpu` Wave 18 Store (`f30cf5e00`, `b10907`)
+
+- **2 New Commits Pushed to `fork/experimental/c27r6-s2-cpu-bw-20261201` (`87abdb232`, `f30cf5e00`; 34 total atop `C27-r6` `339922d77`):**
+  - `87abdb232` (Wave 17): AVX-512 `ggml_vec_tanh_f32` (`GGML_VEC_TANH=1` default-ON), MT/AVX-512 `clamp_f32`, AVX-512 `nc==4` `ssm_conv_rows_f32`, Inkling-2-Mini pure-CPU `clip()`/`LLM_FFN_SITU`/`RMS+RMS+CONCAT` fusions (`GGML_CPU_INK2_FUSE=1` default-ON).
+  - `f30cf5e00` (Wave 18): Promoted `GGML_IQK_IQ4XS_REPACK=1` to default-ON (`=0` kill-switch; verified 4-chunk PPL `2.6054` vs `2.6425`), AVX-512 `gdn-conv-l2-fuse.cpp` (`nc==4` + L2), AVX-512 `l2_norm_f32`, Inkling-2-Mini `control()` `TANH+MUL+SUB/ADD` + `convolve()` `ADD+SCALE` + `mix()` multi-`CONCAT(dim=1)->RMS_NORM` fusions.
+- **E22 48T Nodes 2+3 Uncontended 0-Env Bare Receipts (`epyc-inference-research` `05904fc05`, `S2-WAVE18-INK2-Q38FN-48T-NODES23.json` vs sealed W16 `3a01a3fdd`):**
+  - **`Inkling-2-Mini-NVFP4` (`17.63 GB`, `0.0029 KLD`):** `d0` **`pp512 278.51->311.94 (+12.00%, peak 313.61, +76.8% vs W14 177.39)`** / **`tg64 25.37->33.13 (+30.60%, peak 34.23, +53.5% vs W14 22.30)`**; `d8192` **`pp512 210.80->230.23 (+9.22%)`** / **`tg64 18.43->22.21 (+20.48%)`**; served `-c 32768 -np 1` **`plain 24.47->33.10 (+35.26%)`**, `DSpark n=3` **`43.07->44.23` (`peak 45.17 t/s`)**; 4-chunk WikiText-2 PPL `6.7189` vs `6.7073`.
+  - **`Q38FN 125B` (`UD-IQ4_XS`):** `d0` **`pp512 461.21->503.93 (+9.26%, peak 511.27, +40.5% vs C27-r6 358.69)`**, **`pp2048 454.17->492.39 (+8.42%)`**, `tg64 29.63`; `MTP D5 (pn=21,610)` `pp 350.05->362.96 (+3.69%, wall 63.17s vs 64.97s; tg 35.32 on 168 draft toks vs 39.74 on 150 draft toks due to 1-ULP prefill repack tie-break)`.
+- **Permanent Sealed Store & Gates:** `/mnt/raid0/llm/kernels/builds/cpu-20261202-f30cf5e00-c27r7-cpu/` (`llama_version 10907`, `f30cf5e00ae109e0b4455707d7e02970a698552f`, `82` files + `12` links, `$ORIGIN` first, `SHA256SUMS` `a36e3d6c1c0e5049b1a4acbbeef2ecddcc046683e8a525065f934887409278ed`, `verify_ggml_linkage` 4/4 PASS, `verify_kernel_store` 4/4 PASS, `test-c27r6-champion-defaults` 174/174, `test-gdn-conv-l2-fuse` PASS `<=8.94e-8`, TBO `MUL_MAT`/`MUL_MAT_ID` `iq4_xs|iq3_s` + `L2_NORM` + `RMS_NORM` + `CONCAT` + `TANH` + `CLAMP` + `SSM_CONV` ALL PASS).
+
 ## Active / Next Wave
 
-1. Seal Wave 17 into `C27-r7-cpu` permanent store once `ink2_parity` / final KLD checks finish, and finish `96T` full-box sweep (`Q38FN` + `AKX-ALL-13a` when `q0` is free) + unified `C27-r7` CPU+GPU fold.
+1. Finish `96T` full-box sweep (`Q38FN` + `AKX-ALL-13a` when `q0` is free) + unified `C27-r7` CPU+GPU fold.
