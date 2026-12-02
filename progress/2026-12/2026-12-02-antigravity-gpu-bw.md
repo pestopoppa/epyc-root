@@ -159,3 +159,25 @@ Receipt: `S1-WAVE24-GPU-BW-ABBA-MI210.json`, `S1-WAVE24-932491382.patch`, `C27-R
 | `35B-A3B-MTP` | served `np=1` / `np=4` (0-env) | `149.00 / 331.52` | **`149.90 / 335.56` (`266.16` agg)** | **`+0.61% / +1.22% (+0.81% agg)`** | `np=1` bit-exact `0xd330eaa7d413`, `38.7 / 39.5 GiB` |
 | `Ink2-IQ3_S` | bench `tg64` / `pp16` (0-env) | `75.06 / 272.97` | **`77.60 / 292.29`** | **`+3.38% / +7.08%`** | `KLD 0.002243` (better than `C27-r9` `0.002377`) |
 | `Ink2+dspark` | served `np=1` / `np=4` (0-env) | `76.45 / 91.24 agg` | **`95.47 / 93.96 agg`** | **`+24.87% / +2.98% agg`** | `22.2 / 22.7 GiB` |
+
+
+## Wave 25 -> `C27-r11-GPU` Champion Candidate Advancement (`cf181197d`, `llama_version 10892`)
+
+- **Permanent GPU Store:** `/mnt/raid0/llm/kernels/builds/gpu-20261202-cf181197d-c27r11/` (`269/269` `SHA256SUMS` `d77aae48...`, `264` ELFs `$ORIGIN:/opt/rocm/lib`, `verify_ggml_linkage.sh` 4/4 PASS, `resources.json` `f938d046...`, `6,937` matched + `8` new, `0` violations / `0` spills / all `8` w/s, `12/12` ROCm0 TBO PASS incl. `ROPE 428/428`, `4/4` CPU suites PASS, `rocm-smi` `mclk=1600 MHz / sclk=1700 MHz / 300 W`; frozen `v10` untouched).
+- **Serving Config & Receipts:** `docs/reference/kernel-manifests/serving-configs/C27-r11-gpu.serving-config.json`, `repos/epyc-inference-research/data/c26-campaign-20261130/{C27-R11-GPU-CHAMPION-BUILD-MANIFEST.json,S1-WAVE25-GPU-BW-ABBA-MI210.json,S1-WAVE25-cf181197d.patch}`.
+- **Four zero-spill bit-exact Wave 25 wins:**
+  1. **25A (`mmvf.cu`, `inkling2.cpp`, `ggml-cuda.cu`):** Flat-grid zero-waste `mul_mat_vec_f_cdna_m1_pair<T>` (`GGML_HIP_MMVF_M1_PAIR=1`, `grid(n0+n1, 1, 1)`, distinct `src1` + `inkling2.cpp` `M=1` `r+sinks` adjacency -> `952/952` BF16 pairs on `Ink2`, `-3.85 ms` / `-952` launches).
+  2. **25B (`topk-moe.cu`):** `topk_moe_wave64` `ds_swizzle(16,8,4)` + early-clobber DPP `(2,1)` argmax (`Ink2` `11.47 -> 10.64 us`, bit-exact).
+  3. **25C (`rope.cu`, `ggml-cuda.cu`):** 1-wave64 zero-LDS `k_rms_norm_mul_rope_multi_256<64|128|256>` with exact 4-quadrant RMS sum + `ggml_cuda_check_fusion_memory_ranges` (`GGML_HIP_NORM_ROPE_FUSE=1`, `1.75x` faster, `-340`/`-544` launches on `35B`/`27B`, 100% bit-exact `0xd330eaa7d413` & `0x79071c6cba73`).
+  4. **25D (`fattn-gqa-verify.cu`, `ggml-cuda.cu`):** Fused `gv_merge_fwht64_kernel` & `gv7_merge_fwht64_kernel` (`GGML_HIP_GV_FWHT64_FUSE=1`, `1.92x` faster, `-170`/`-272` launches, bit-exact).
+
+| Model | Workload | `C27-r10-GPU` `932491382` | **`C27-r11-GPU` `cf181197d`** | Delta | Parity / VRAM |
+|---|---|---:|---:|---:|---|
+| `35B-A3B` | bench `tg64` / `pp16` / `pp512` (0-env) | `150.50 / 626.13 / 2667.44` | **`155.55 / 635.39 / 2678.04`** | **`+3.36% / +1.48% / +0.40%`** | `0` spills |
+| `35B-A3B-MTP` | served `np=1` / `np=4` (0-env) | `149.47 / 342.35 (267.64 agg)` | **`151.56 / 343.26 (270.20 agg)`** | **`+1.40% / +0.27% (+0.96% agg)`** | `np=1` 100% bit-exact `0xd330eaa7d413`, `38.7 / 39.5 GiB` |
+| `27B-Q8_0` | bench `tg64` / `pp32` / `pp512` (0-env) | `38.50 / 568.67 / 1243.31` | **`38.92 / 581.31 / 1263.56`** | **`+1.12% / +2.22% / +1.63%`** | `0` spills |
+| `27B-Q8_0` | served pure `np=1` (0-env) | `38.38 t/s` | **`38.97 t/s`** | **`+1.52%`** (`+24.4%` vs `C27-r6`) | 100% bit-exact `0x79071c6cba73`, `29.6 GiB` |
+| `27B+DF2` (`n=7`) | served `np=1` / `np=4` (0-env) | `89.88 / 170.02 (136.85 agg)` | **`90.11 / 179.88 (146.14 agg)`** | **`+0.26% / +5.80% (+6.79% agg)`** | `np=1` bit-exact `0x79071c6cba73`, `35.0 / 39.0 GiB` |
+| `27B` (`I8PC=1`) | served pure `np=1` / `DF2 np=1` | `40.28 / 89.59` | **`40.80 (B2 41.82) / 90.74 (B2 92.43)`** | **`+1.29% / +1.28% (+2.17% agg)`** | bit-exact vs r10 I8PC, `29.8 / 35.1 GiB` |
+| `Ink2-IQ3_S` | bench `tg64` / `pp16` (0-env) | `77.62 / 294.04` | **`79.42 / 295.00`** | **`+2.31% / +0.33%`** | flat-grid 952/952 BF16 pairs |
+| `Ink2+dspark` | served `np=1` / `np=4` (0-env) | `97.41 / 115.41 (86.60 agg)` | **`96.80 (B2 97.82) / 135.06 (96.37 agg)`** | **`-0.63% / +17.03% (+11.28% agg)`** | `np=1` 100% bit-exact `0x4f7707f996c1`, `22.2 / 22.7 GiB` |
