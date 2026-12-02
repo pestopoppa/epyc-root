@@ -219,12 +219,12 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-02T10:32:30Z",
+  "generated_at": "2026-12-02T10:40:46Z",
   "inflow_summary": {
-    "closed_48h": 352,
+    "closed_48h": 345,
     "closed_7d": 477,
     "followup_48h": 11,
-    "followup_7d": 119,
+    "followup_7d": 115,
     "intake_48h": 32,
     "intake_7d": 110
   },
@@ -589,7 +589,7 @@
         "closed_48h": 18,
         "closed_7d": 35,
         "followup_48h": 0,
-        "followup_7d": 20,
+        "followup_7d": 17,
         "intake_48h": 1,
         "intake_7d": 8,
         "open_followup_backed": 40,
@@ -765,7 +765,7 @@
       "handoff": "rocm-kernel-authoring.md",
       "id": "INF-48",
       "inflow": {
-        "closed_48h": 22,
+        "closed_48h": 21,
         "closed_7d": 43,
         "followup_48h": 1,
         "followup_7d": 17,
@@ -891,7 +891,7 @@
       "handoff": "speculative-decoding.md",
       "id": "INF-50",
       "inflow": {
-        "closed_48h": 13,
+        "closed_48h": 12,
         "closed_7d": 19,
         "followup_48h": 0,
         "followup_7d": 3,
@@ -1061,7 +1061,7 @@
       "handoff": "kernel-champion-and-promotion.md",
       "id": "INF-65",
       "inflow": {
-        "closed_48h": 12,
+        "closed_48h": 11,
         "closed_7d": 34,
         "followup_48h": 1,
         "followup_7d": 23,
@@ -1165,7 +1165,7 @@
       "handoff": "cpu-decode-roofline-program.md",
       "id": "INF-70",
       "inflow": {
-        "closed_48h": 25,
+        "closed_48h": 22,
         "closed_7d": 27,
         "followup_48h": 3,
         "followup_7d": 5,
@@ -1413,7 +1413,7 @@
       "handoff": "quantization-and-low-bit.md",
       "id": "INF-80",
       "inflow": {
-        "closed_48h": 26,
+        "closed_48h": 25,
         "closed_7d": 27,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -2252,7 +2252,7 @@
         "closed_48h": 18,
         "closed_7d": 21,
         "followup_48h": 1,
-        "followup_7d": 6,
+        "followup_7d": 5,
         "intake_48h": 1,
         "intake_7d": 7,
         "open_followup_backed": 80,

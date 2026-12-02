@@ -132,3 +132,18 @@ Hybrid fan-out rule `136dd2bf0` active: Hydrogen (Low) pre-scouts before `--max-
 ### Notes & Automatic Hub Dashboard Refresh (`:8100`)
 - Remaining `from tests.unit.test_*` cross-test imports across `epyc-orchestrator/tests/` dropped from `40 -> 9`.
 - Ran unconditional `EPYC_INDEX_WRITER=hub python3 scripts/handoffs/index_state.py` (`--check` `0 problem(s)`), committed & pushed updated index/graph/handoff files, and ran `HUB_VIEW_GATE_QUIET_S=0 bash scripts/dashboard/refresh_hub_view.sh` (`regen=yes`, verified live via `http://127.0.0.1:8100/api/hub_view`).
+
+## Wrap-Up Checkpoint #11 (2026-12-02 ~10:41Z, Wave 16 + Full Hub Dashboard Regen)
+
+### Summary of Completed Work
+
+| Task | Repo | Commit | Verification |
+|---|---|---|---|
+| **Runtime fix: duck-typed `TapWriter` stub fallback** | `epyc-orchestrator` | `91588fa3` | Added `TypeError` fallback in `src/llm_primitives/inference.py::_tap_record_tool_calls` for duck-typed `write_response(text)` stubs lacking `tool_calls` kwarg; `61/61` (`test_hs19d_p0_parallel_tool_calls.py` + `test_inference_tap.py`) + `26/26` isolated `test_openai_client_tool_mode.py` + `ruff` PASS |
+| **Wave 16 Track 1: `A6-14` `thinking_lane_helpers.py` + `A1-06` fix** | `epyc-orchestrator` | `d4576344` | Extracted `tests/support/thinking_lane_helpers.py`, removed 2 cross-test `pytest_plugins` hooks & 3 cross-test imports across 4 test files, and fixed 2 pre-existing `A1-06` `chat.REPLEnvironment` patch-target failures in `test_repl_thinking_budget.py`; `96/96` pytest + `ruff` PASS |
+| **Wave 16 Track 2: `A6-14` `reembed_eg2_helpers.py`** | `epyc-orchestrator` | `90499a2e` | Extracted `tests/support/reembed_eg2_helpers.py`, eliminating 3 cross-test imports across 4 test files (clean module-binding fixtures, 0 `noqa`); `89/89` pytest + `ruff` PASS |
+| **Wave 16 Track 3: `A6-14` `launch_env_helpers.py` & `openai_tool_helpers.py`** | `epyc-orchestrator` | `6f6cd328` | Extracted `tests/support/{launch_env_helpers,openai_tool_helpers}.py`, eliminating 2 cross-test imports across 4 test files; `test_launch_env_every_branch` + `test_diag_env_override` + `test_openai_client_tool_mode` (`88+26` isolated) + `53/53` `test_v1_subagent_link.py` + `ruff` PASS |
+
+### Notes & Automatic Hub Dashboard Refresh (`:8100`)
+- Remaining `from tests.unit.test_*` cross-test imports across `epyc-orchestrator/tests/` dropped from `50+ -> 1` (leaving only pre-existing `test_usage_provenance_log.py`).
+- Ran unconditional `EPYC_INDEX_WRITER=hub python3 scripts/handoffs/index_state.py` (`--check` `0 problem(s)`), committed & pushed updated index/graph/handoff files, and ran `HUB_VIEW_GATE_QUIET_S=0 bash scripts/dashboard/refresh_hub_view.sh` (`regen=yes`, verified live via `http://127.0.0.1:8100/api/hub_view`).
