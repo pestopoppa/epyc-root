@@ -1,0 +1,126 @@
+{
+  "schema": "epyc.champion.serving_config.v1",
+  "champion": "C27-r7-cpu",
+  "generated_utc": "2026-12-02T08:35:00Z",
+  "branch": "experimental/c27r6-s2-cpu-bw-20261201",
+  "remote_branch": "fork/experimental/c27r6-s2-cpu-bw-20261201",
+  "source_sha": "0805082306a8a3d8d4a024aa2e1f1c6db1a5a189",
+  "short_sha": "080508230",
+  "llama_version": 10893,
+  "parent_champion": "C27-r6 Wave 9b (339922d77, b10873) -> C27-r5 (857d70ad1) -> C26 (ce91b69d2)",
+  "era": "E22-cpu-membw-ddr5-5600-20261129",
+  "scope": "pure-cpu-only (zero overlapping files with S1 GPU branch experimental/c27r6-s1-gpu-bw-20261201; ready for unified C27-r7 CPU+GPU fold)",
+  "stores": {
+    "cpu": "/mnt/raid0/llm/kernels/builds/cpu-20261202-080508230-c27r7-cpu",
+    "cpu_sha256sums_sha256": "278e7d18e14a33b9",
+    "gpu_anchor_unchanged": "/mnt/raid0/llm/kernels/builds/gpu-20261201-339922d77-c27r6"
+  },
+  "recommended_cpu_serving_profiles": {
+    "q38fn_125b_cpu_48t_nodes23_mtp_d5": {
+      "model": "/mnt/raid0/llm/models/unsloth/Qwen3.8-Flash-Next-GGUF/UD-IQ4_XS/Qwen3.8-Flash-Next-UD-IQ4_XS-00001-of-00003.gguf",
+      "mtp_drafter": "/mnt/raid0/llm/models/unsloth/Qwen3.8-Flash-Next-GGUF/MTP/mtp-Qwen3.8-Flash-Next-shared-Q8_0.gguf",
+      "numa_cmd": "numactl --cpunodebind=2,3 --interleave=all",
+      "flags": ["-t", "48", "--no-mmap", "-fa", "on", "-ctk", "f16", "-ctv", "f16", "--spec-type", "draft-mtp", "--spec-draft-n-max", "5", "--spec-draft-p-min", "0.5", "-b", "2048", "-ub", "512"],
+      "env": {
+        "HIP_VISIBLE_DEVICES": "-1",
+        "OMP_NUM_THREADS": "48",
+        "OMP_PROC_BIND": "close",
+        "OMP_PLACES": "cores",
+        "OMP_WAIT_POLICY": "active",
+        "OMP_DYNAMIC": "false",
+        "GGML_IQK": "1",
+        "GGML_FUSED_DECODE_OFF": "1",
+        "GGML_NOHUGEPAGE_PROCESS": "1",
+        "LLAMA_MTP_DRAFT_FA_SPLIT_KV": "1",
+        "GGML_CPU_HC_FUSE": "1",
+        "GGML_IQK_IQ4XS_REPACK": "1",
+        "GGML_CPU_FUSED_UPGATE": "1",
+        "LLAMA_QSA_IDXK_CACHE": "1",
+        "LLAMA_KV_PREV_FAST": "1",
+        "GGML_IQK_FUSE_UPGATE_ALL_MT": "1",
+        "LLAMA_GDN_SNAP_INPLACE": "1",
+        "GGML_ROUTER_BF16": "1",
+        "GGML_CONV_STATE_FWD": "1"
+      },
+      "measured_e22_48t_nodes23": {
+        "d0_pp512_tps": 486.65,
+        "d0_pp512_vs_c27r6_pct": 35.21,
+        "d0_tg64_plain_tps": 28.64,
+        "d0_tg64_48t_allnodes_spread_tps": 32.30,
+        "d64k_plain_tg32_tps": 27.35,
+        "d64k_plain_vs_init_pct": 143.09,
+        "d32k_mtp_d5_pp_tps": 310.45,
+        "d32k_mtp_d5_tg_tps": 38.10,
+        "d32k_mtp_d5_vs_c27r6_pct": 64.98,
+        "d64k_mtp_d5_pp_tps": 239.52,
+        "d64k_mtp_d5_tg_tps": 37.31,
+        "d64k_mtp_d5_vs_c27r6_pct": 121.54,
+        "d64k_mtp_d5_vs_wave9b_1370_pct": 172.32
+      },
+      "receipts": [
+        "repos/epyc-inference-research/data/c26-campaign-20261130/S2-WAVE11-Q38FN-48T-NODES23.json",
+        "repos/epyc-inference-research/data/c26-campaign-20261130/S2-WAVE11-Q38FN-MTP-D5-D32K-48T-NODES23.json",
+        "repos/epyc-inference-research/data/c26-campaign-20261130/S2-WAVE11-Q38FN-MTP-D5-D64K-48T-NODES23.json",
+        "repos/epyc-inference-research/data/c26-campaign-20261130/S2-POST1129-NUMA-96T-Q38FN.json"
+      ]
+    },
+    "ds41_mxfp4_cpu_48t_nodes23_q8kv": {
+      "model": "/mnt/raid0/llm/models/antirez/deepseek-v4.1-flash-gguf/DeepSeek-V4.1-Flash-1017-MXFP4-experts-00001-of-00009.gguf",
+      "numa_cmd": "numactl --cpunodebind=2,3 --interleave=all",
+      "flags": ["-t", "48", "-mmp", "1", "-fa", "1", "-ctk", "q8_0", "-ctv", "q8_0"],
+      "env": {
+        "HIP_VISIBLE_DEVICES": "-1",
+        "OMP_NUM_THREADS": "48",
+        "OMP_PROC_BIND": "close",
+        "OMP_PLACES": "cores",
+        "GGML_IQK": "1",
+        "GGML_IQK_MXFP4": "1",
+        "GGML_IQK_MXFP4_NY1_ROWS": "1",
+        "LLAMA_DSV41_ZERO_CONCAT": "1",
+        "GGML_CPU_Q8_0_4ROW_ZMM": "4",
+        "GGML_ROUTER_BF16": "1",
+        "GGML_CPU_HC_FUSE": "1"
+      },
+      "measured_e22_48t_nodes23": {
+        "d0_pp512_tps": 211.03,
+        "d0_tg64_tps": 16.79,
+        "d0_tg64_vs_c27r6_pct": 5.13,
+        "d8k_f16kv_pp_tps": 70.56,
+        "d8k_f16kv_tg_tps": 15.88,
+        "d8k_q8kv_pp_tps": 115.54,
+        "d8k_q8kv_tg_tps": 15.87,
+        "d8k_q8kv_vs_c27r6_pct": 16.18,
+        "d32k_q8kv_tg32_tps": 15.43,
+        "anon_rss_gib_mmap_on": 0.4
+      },
+      "receipts": [
+        "repos/epyc-inference-research/data/c26-campaign-20261130/S2-WAVE11-DS41-48T-NODES23.json",
+        "repos/epyc-inference-research/data/c26-campaign-20261130/S2-POST1129-DS41-W8B-SMAPS-48T-NODES23.json"
+      ]
+    },
+    "a3b_35b_q8_0_lsa_cpu_native_iqkfa": {
+      "notes": "Native LSA-CPU + iqk-fa (sort=0, fused kept-index capture, default-ON FA_SPARSE_TOPK + TOPK_SELECT)",
+      "measured_e22_d32k": {
+        "24t_node1_pp_tps": 185.79,
+        "24t_node1_pp_vs_wave8_pct": 33.97,
+        "24t_node1_tg_tps": 21.29,
+        "48t_nodes23_pp_tps": 326.03,
+        "48t_nodes23_pp_vs_wave8_pct": 29.34
+      },
+      "receipts": [
+        "repos/epyc-inference-research/data/c26-campaign-20261130/S2-LSA-IQK-NATIVE-35B-D32K-24T-NODE1.json",
+        "repos/epyc-inference-research/data/c26-campaign-20261130/S2-LSA-IQK-NATIVE-35B-D32K-48T-NODES23.json"
+      ]
+    }
+  },
+  "gates_passed": [
+    "2,761/2,761 CPU test-backend-ops (MUL_MAT q8_0/f32/iq4_xs/iq3_s/q6_k/iq4_nl/mxfp4, MUL_MAT_ID, GATED_DELTA_NET, CPY, FLASH_ATTN_EXT hsk=512/256, TOP_K 472/472)",
+    "test-c27r6-champion-defaults 157/157 PASS",
+    "test-cpu-hc-fuse ALL OK + test-hc-fuse-plan PASS",
+    "test-cpu-35g-fused-quants PASS",
+    "test-lsa-cpu PASS + test-fa-sparse-topk ALL OK",
+    "test-qsa-idxk-cache PASS + test-kv-prev-tokens 3000/3000 PASS",
+    "SHA256SUMS 55/55 OK + verify_ggml_linkage.sh 4/4 PASS + verify_kernel_store.sh 4/4 PASS",
+    "Live Q38FN greedy parity bit_exact=True vs sealed C27-r6 339922d77 (sha12=6a3931876a29)"
+  ]
+}
