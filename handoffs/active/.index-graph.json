@@ -219,12 +219,12 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-02T15:14:17Z",
+  "generated_at": "2026-12-02T15:28:51Z",
   "inflow_summary": {
-    "closed_48h": 344,
-    "closed_7d": 460,
+    "closed_48h": 346,
+    "closed_7d": 462,
     "followup_48h": 16,
-    "followup_7d": 88,
+    "followup_7d": 87,
     "intake_48h": 32,
     "intake_7d": 121
   },
@@ -721,21 +721,21 @@
       "archived_closed": 518,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 546,
-      "closed_in_file": 28,
-      "dispatchable": 9,
+      "closed": 547,
+      "closed_in_file": 29,
+      "dispatchable": 8,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "rocm-kernel-authoring.md",
       "id": "INF-48",
       "inflow": {
-        "closed_48h": 23,
-        "closed_7d": 42,
+        "closed_48h": 24,
+        "closed_7d": 43,
         "followup_48h": 1,
         "followup_7d": 12,
         "intake_48h": 6,
         "intake_7d": 18,
-        "open_followup_backed": 8,
+        "open_followup_backed": 7,
         "open_intake_backed": 1,
         "recent_followups": [
           {
@@ -804,7 +804,7 @@
       },
       "last_advanced": "2026-12-02",
       "next_action": "Run INK2-INLINE-BIAS-COMPACT-1 1-layer r(n)+32K verify & Wave 9; probe Q8-W8-LIMITER-1 PMCs; run Q8-SERVED-CKPT-COPY-1",
-      "open": 9,
+      "open": 8,
       "priority": 0.8728,
       "priority_basis": {
         "basis": "T5 inference-ready best open item (I): RVP-RACE-1 \u2014 Measure whether the correctness gate can see a race at all (intake-2557#recor",
@@ -840,22 +840,22 @@
       "archived_closed": 336,
       "blocked": 3,
       "blocked_by": [],
-      "closed": 352,
-      "closed_in_file": 16,
-      "dispatchable": 26,
+      "closed": 353,
+      "closed_in_file": 17,
+      "dispatchable": 25,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "speculative-decoding.md",
       "id": "INF-50",
       "inflow": {
-        "closed_48h": 11,
-        "closed_7d": 18,
+        "closed_48h": 12,
+        "closed_7d": 19,
         "followup_48h": 0,
-        "followup_7d": 3,
+        "followup_7d": 2,
         "intake_48h": 4,
         "intake_7d": 11,
         "open_followup_backed": 15,
-        "open_intake_backed": 14,
+        "open_intake_backed": 13,
         "recent_followups": [
           {
             "date": "2026-11-25",
@@ -868,12 +868,6 @@
             "id": "DTREE-PANDO-GATE-R3",
             "title": "[inference] Rerun of DTREE-PANDO-GATE after r2 FUTILITY_HARNESS_NONDET (baseline V5 atomic nonde\u2026",
             "via": "handoffs: DTREE-PANDO-GATE-R3 box"
-          },
-          {
-            "date": "2026-11-25",
-            "id": "DTREE-PANDO-GATE",
-            "title": "[inference] Does the best-first (Pando) tree builder beat the shipped C21 V2 RRS tree at the sam\u2026",
-            "via": "handoffs: DTREE-PANDO-GATE box"
           }
         ],
         "recent_intakes": [
@@ -917,7 +911,7 @@
       },
       "last_advanced": "2026-12-02",
       "next_action": "Finish POST1129-CPU-SPECDEC-RECAL d32k/96T CI95 & update model_registry.yaml; advance SPEC-PIT.1 & CAFE-3",
-      "open": 29,
+      "open": 28,
       "priority": 0.9769,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-gnx-r2-nativeproof-20261026: harness fix: original native read-onl",
