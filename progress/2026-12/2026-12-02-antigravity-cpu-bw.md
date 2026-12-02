@@ -139,6 +139,17 @@
   - `C_w9_repack` (`IQ4XS_REPACK=1`, bit-exact): **`pp512 424.33 (+16.69%)`** / `tg64 27.98`
   - `E_w9_hcfuse` (`HC_FUSE=1`, bit-exact): **`pp512 436.80 (+20.12%) / tg64 29.20 (+4.42%, peak 29.47)`**
   - **`F_w9_all` (`IQ4XS_ZMM + REPACK + FUSED_UPGATE + HC_FUSE`):** **`pp512 476.77 t/s (+31.11%, peak 478.84 on 48T — beats old 96T record 406.17 by +17.4%!)` / `tg64 28.97 (+3.58%)`**.
+- **`S2-WAVE9-DS41-48T-NODES23.json` (`DS41`, 48T Nodes 2+3, `--interleave=all`, `GGML_IQK_MXFP4=1`, paired ABBA vs sealed `339922d77`, auto-evicted 501.6 GB -> 793 GB free):**
+  - `d0` `MXFP4` stream-count ABBA: `A_sealed 198.49/16.55` -> `B_r4 206.28/16.60`, `C_r2 206.61/16.47`, **`D_r1` (`GGML_IQK_MXFP4_NY1_ROWS=1`): `pp512 209.77 (+5.69%) / tg64 17.08 t/s (+3.17%, peak 17.14)`** (`+34.8%` over initial `12.67` DS41 `tg64`!).
+  - `d8k f16 KV` Zero-Concat ABBA: `A_sealed 69.16/15.45` -> `zc0 69.49/16.06 (+3.98%)` -> **`zc1` (`LLAMA_DSV41_ZERO_CONCAT=1`): `pp 71.09 (+2.79%) / tg 16.26 (+5.26%)`**.
+  - `d8k q8_0 KV`: `A_sealed 105.94/14.01` -> **`pp 115.25 (+8.78%) / tg 15.76 (+12.55%)`**.
+
+## Wave 10 Landed Commits (`experimental/c27r6-s2-cpu-bw-20261201`)
+
+17. **`915344a3d` — `cpu: HC_FUSE V2.1 process-wide 8-entry LRU cache, 64B-aligned AVX-512 COMBINE, L1 SCALE_SILU`**
+    - Moved `HC_FUSE` plan cache to a process-wide mutex-guarded 8-entry LRU cache with `active_refs` (survives `llama-server` disposable threadpools), aligned `HC_FUSE_COMBINE` to 64B (`n16`) with bit-exact AVX-512 mul+add (eliminates 4,512 false-sharing bounces/tok), and pinned `N <= 1024` `HC_FUSE_SCALE_SILU` to core 0 L1d (eliminates 1,940 cross-CCD bounces/tok); `test-hc-fuse-plan` PASS, `test-cpu-hc-fuse` ALL OK.
+18. **`ab8155573` — `cpu: Q38FN d64k QSA speedups (MT SCALE, mrope n_dims, AVX-512 F16->F32, fused RELU+SUM_ROWS, dead QSA mask elision)`**
+    - Parallelized `GGML_OP_SCALE` (`nrows>1, ne>=16384`), fixed `ggml_mrope_cache_init` 2× trig loop (`cache_dims = is_vision ? ne0 : n_dims`), hoisted `qsa_mask_f32` cast once per graph + zero-copy `n_tps==1` reshape around `get_rows(cell_blk)`, added multi-threaded AVX-512 `dup_flt<f16,f32>`, fused `RELU->PERMUTE->CONT->SUM_ROWS` in `ggml_cpu_try_fuse_ops`, and elided 48 dead O(n_kv) QSA mask ops (`FILL/SET_ROWS/ADD`) under `FA_SPARSE_TOPK=1`; `157/157` champion defaults + `911/911` `SCALE/CPY/ROPE/SUM_ROWS` + `test-lsa-cpu` + `test-fa-sparse-topk` PASS.
 
 ## Next Wave (DS41 Wave 8+9 ABBA + Q38FN MTP D5 Wave 9 + Wave 10 — Active)
 
