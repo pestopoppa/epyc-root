@@ -98,3 +98,32 @@ Receipt: `epyc-inference-research` `3a318799b` (`S1-WAVE22-GPU-BW-ABBA-MI210.jso
 1. **`Ink2` Wave 9 Blueprint (`INK2-CPY-GETROWS-WAVE9-BLUEPRINT.json`):** Extend `try_match_rel_bias_fa_mask` to the chunked `SET_ROWS` loop (`inkling2.cpp:453-479`) + vectorized `k_ink2_rel_bias_fa_mask_v2` (`-32.15%` 32K GPU time, `0` spills, `8 w/s`).
 2. **`35B-A3B` 24-Op MoE-Reduce + Shexp + Residual + RMSNorm Mega-Fusion:** Reorder `ffn_shexp` before `build_moe_ffn` in `qwen35moe.cpp` (1-line exact reorder) and fold `moe_weighted_reduction` directly into 512T `k_shexp_gate_add_rms_norm_mul_f32` (`-40` more launches/tok, `-180 us/tok`, pushing `35B tg64` past `150+ t/s`!).
 3. **`27B I8PC` `q8pc_mul_mat_m32_det_r64`:** 64-row paired `M=17..32` I8PC kernel so `27B+DF2 np=4` (`M=32`) matches `np=1`'s `+4–8%` I8PC win!
+
+---
+
+## Checkpoint #14 — Wave 23 (`273ee24c3`) & Automatic `C27-r9-GPU` Champion Candidate Advancement (2026-12-02)
+
+### Summary
+- **Wave 23A (`qwen35moe.cpp`, `ggml-cuda.cu` — 23-Op MoE-Reduce + Shared-Expert + Residual + RMSNorm Mega-Fusion):**
+  - Reordered `ffn_shexp` (`build_ffn`) before `moe_out` (`build_moe_ffn`) in `qwen35moe.cpp` (both main decoder & MTP; exact mathematical equivalence) with `ggml_build_forward_expand(gf, ffn_shexp)`, placing `moe_weighted_reduction` (`16` nodes) strictly contiguous before the 7-op `shared_gate → sigmoid → mul → add → residual → rms_norm → mul` tail.
+  - Added 512-thread preloaded `k_moe_red_shexp_add_rms_norm_mul_f32` (`30 VGPR, 32 B LDS, 8 w/s, 0 spills`, `GGML_HIP_MOE_SHEXP_NORM_FUSE=1` default ON) that reduces all 8 L2-resident experts in registers overlapped with `dot(w_shexp, x)` before the first barrier. `rocprofv3` confirmed `680/680` hits (`moe_weighted_reduction_f32_vec4` dropped `680 → 0`, `-2.34 ms` saved, `-40` launches/tok on `35B-A3B`).
+- **Wave 23B (`mmq-q8-mf.cu` — `q8pc_mul_mat_det_r64_m32`):**
+  - Added 64-row paired `M=17..32` deterministic Stream-K I8PC kernel (`140 VGPR, 19,968 B LDS, 3 w/s, 0 spills`). Verified `27B I8PC=1 ub=32` KLD (`Same top p 98.922%`, `Median KLD 0.000191`, `EAR full vocab 99.152%`, `Pinsker pass`), lifting `27B+DF2 np=4 I8PC=1` to **`180.51 t/s`** (`+1.25%` vs `I8PC=0`, deterministic).
+- **Wave 23C (`mmq-q8-m1.cu`, `mmq-q8-m1.cuh`, `ggml-cuda.cu`, `qwen35moe.cpp`, `qwen35.cpp` — `q8m1_gemv_pair`):**
+  - Added twin small-N (`N <= 512`) natural-Q8_0 `M=1` GEMV fusion (`q8m1_gemv_pair<AUX>`, `grid.y = 2`, `42 VGPR, 8,064 B LDS, 8 w/s, 0 spills`, `GGML_HIP_Q8_M1_PAIR=1` default ON) with contiguous `ggml_build_forward_expand` on `ssm_beta+ssm_alpha` (`35B` & `27B`) and `Kcur+Vcur` (`35B`). `rocprofv3` confirmed `680/680` hits (`q8m1_gemv<1,false>` `1,360 → 0`, `-3.66 ms` saved, `-40` launches/tok on `35B-A3B` and `-48` launches/tok on `27B`; also cleared the last `1/48` C7R GDN fallback on `27B`). `35B tg16` is now down to **`645` kernel launches/tok** (`-48.4%` vs Wave 19's `1,251`!).
+- **Permanent Champion Candidate Store Staged:** `/mnt/raid0/llm/kernels/builds/gpu-20261202-273ee24c3-c27r9/` (`llama_version 10890`, `63/63` `SHA256SUMS` `ff9f5d61...`, `$ORIGIN:/opt/rocm/lib` RUNPATH normalized in 63 ELFs, `verify_ggml_linkage.sh` 4/4 PASS, `resources.json` `f55ae88299d25aeb` `6,916` matched + `5` new `0` violations/`0` spills, `10/10` ROCm0 TBO PASS, `4/4` CPU suites PASS, [`C27-r9-gpu.serving-config.json`](../../docs/reference/kernel-manifests/serving-configs/C27-r9-gpu.serving-config.json) written).
+
+### MI210 ABBA (`C27-r9-GPU` `273ee24c3` vs `C27-r8-GPU` `d3c836d57` + `27B` `GGML_HIP_I8PC=1`)
+Receipt: `epyc-inference-research` `5d6544b77` (`S1-WAVE23-GPU-BW-ABBA-MI210.json`, `S1-WAVE23-273ee24c3.patch`, `C27-R9-GPU-CHAMPION-BUILD-MANIFEST.json`).
+
+| Model | Workload | `C27-r8-GPU` `d3c836d57` | **`C27-r9-GPU` `273ee24c3`** | Delta | Parity / VRAM |
+|---|---|---:|---:|---:|---|
+| `35B-A3B` | bench `tg64` (ABBA / r5) | `147.83 t/s` | **`154.25 t/s` (r5 `154.78`)** | **`+4.34%` (`+59.9%` vs `C27-r6`)** | `pp16 +2.64%` (`631.18`), `pp512 +0.28%` (`2638.07`) |
+| `35B-A3B-MTP` | served `np=1` (0-env) | `145.76 t/s` | **`148.12 t/s`** (`B2 150.07`) | **`+1.62%`** | 100% bit-exact `0xd330eaa7d413`, `38.7 GiB` |
+| `35B-A3B-MTP` | served `np=4` (0-env) | `341.44 sum / 264.88 agg` | **`340.31 sum / 270.00 agg`** | **`+1.93%` agg** | `B2 345.68 sum`, `39.5 GiB` |
+| `27B-Q8_0` | bench `tg64` (0-env) | `37.19 t/s` | **`38.08 t/s`** | **`+2.39%` (`+24.2%` vs `C27-r6`)** | bare 0-env |
+| `27B-Q8_0` | served pure `np=1` (0-env) | `37.72 t/s` | **`38.05 t/s`** (`B1 38.32`) | **`+0.89%`** | 100% bit-exact `0x79071c6cba73`, `29.6 GiB` |
+| `27B+DF2` (`n=7`) | served `np=1` / `np=4` (0-env) | `85.86 / 173.34` | **`85.80 / 175.68`** | `-0.08% / +1.34%` | 100% bit-exact `0x79071c6cba73`, `35.0 / 39.0 GiB` |
+| **`27B-Q8_0` (`I8PC=1`)** | **served pure `np=1`** | `38.22 t/s` (`I8PC=0`) | **`41.27 t/s`** (**`B2 41.45`**) | **`+7.95%` (`+31.8%` vs `C27-r6`)** | deterministic, `EAR 99.54%`, `29.8 GiB` |
+| **`27B+DF2` (`I8PC=1`)** | **served `np=1` / `np=4` (`n=7`)** | `84.67 / 178.28` (`I8PC=0`) | **`87.23 / 180.51`** | **`+3.02% / +1.25%`** | deterministic (`r64_m32`), `35.1 / 39.2 GiB` |
+| `Ink2+dspark` | served `np=1` / `np=4` (0-env) | `74.94 / 113.49` | **`76.53 / 117.70` (`93.82` agg)** | **`+2.12% / +3.71% (+4.82% agg)`** | `np=1` bit-exact `0x8a231c1a11bd`, `22.2 / 22.7 GiB` |
