@@ -26,29 +26,31 @@ Every concurrent Antigravity session owns an **exclusive** hardware + port + rep
 - **3x Host `claude -p --model sonnet` (harder / mixed code, refactors, bugfixes, kernel C++/HIP edits, test-heavy work):**
   The devcontainer has host `claude` authenticated on a separate weekly quota pool. Dispatch up to 3 concurrent workers on **strictly disjoint file surfaces** via `run_command` (`WaitMsBeforeAsync: 500`, `NotificationTimeoutSeconds: 300`, pinned to your session's spare-core `taskset` band):
   ```bash
-  cd <repo> && nice -n 19 taskset -c <CORES> claude -p --model sonnet \
+  cd <repo> && nice -n 19 taskset -c <CORES> claude -p --model sonnet --max-turns 20 \
     --no-session-persistence --permission-mode bypassPermissions --setting-sources user "<BRIEF>"
   ```
-- **2x `Gemini 4 Hydrogen (Low)` / `flash_lite` / `flash` (light / mechanical sweeps & read-only audits — ~60s turnaround):**
+- **2x `Gemini 4 Hydrogen (Low)` / `flash_lite` / `flash` (light / mechanical sweeps, pre-scouts & read-only audits — ~30–60s turnaround):**
   Run in parallel via `invoke_subagent` (`Model: "flash_lite"` or `"flash"`) or `/swarm` (`model: "Gemini 4 Hydrogen (Low)"` only when a `/swarm` is explicitly active).
-  - **Best for:** deterministic boilerplate, doc/comment fixes, read-only audits emitting JSON, brief skeleton backfills, kernel store packaging, wrap-up prep.
-  - **Guardrails:** explicit file lists + exact acceptance commands (`pytest -q <exact files>` or `index_state.py --check`); **never** let low-tier workers flip `[x]` checkboxes or commit/push directly (always main-thread spot-check diff/JSON); retire finished `/swarm` workers immediately with `kill`.
+  - **Best for:** **30s pre-scout before `claude -p`** (emit a <=10-line JSON of *verified-open* IDs + exact file paths against `HEAD` so Sonnet workers skip 2–4 turns of grepping and never hit dry-run dispatches — cuts ~30–40% of Sonnet input tokens), deterministic boilerplate, doc/comment fixes, read-only audits, brief skeleton backfills, kernel store packaging, wrap-up prep.
+  - **Guardrails:** explicit file lists + exact acceptance commands (`pytest -p no:cacheprovider -o addopts="" --tb=short <exact files>` or `index_state.py --check | tail -n 5`); **never** let low-tier workers flip `[x]` checkboxes or commit/push directly (always main-thread spot-check diff/JSON); retire finished `/swarm` workers immediately with `kill`.
 
 ## 3. Mandatory Anti-Ceremony Header (Every Worker Brief)
 
 Start every worker brief (especially host `claude -p --model sonnet`) with:
-> `ANTI-CEREMONY RULE: Do NOT read CLAUDE.md, OPERATING_CONSTRAINTS.md, SESSION_LIFECYCLE.md, or BUS_PROTOCOL.md. Go straight to the code and tests. Pin every pytest/ruff command with nice -n 19 taskset -c <CORES>. Do NOT run git stash, git commit, or git push.`
+> `ANTI-CEREMONY RULE: Do NOT read CLAUDE.md, OPERATING_CONSTRAINTS.md, SESSION_LIFECYCLE.md, or BUS_PROTOCOL.md. Go straight to the code and tests. Pin every pytest/ruff command with nice -n 19 taskset -c <CORES>. Do NOT run git stash, git commit, or git push. Reply in <= 15 lines.`
 
 ## 4. Scope, Verification & Zero-Polling Discipline
 
 - **Pin exact file globs** (`Touch ONLY src/foo/** and tests/unit/test_foo*.py`) and name forbidden/dirty files.
-- **Targeted tests only:** run `pytest -p no:cacheprovider -o addopts="" -q` ONLY on new/directly affected test files + `ruff check` on touched files (never full-repo suites that time out).
-- **Verify against `HEAD` first:** check each finding against `HEAD` and skip already-fixed items.
+- **Targeted tests only (NEVER directory-wide):** run `pytest -p no:cacheprovider -o addopts="" --tb=short` ONLY on exact modified/new test files (`<= 10` files) + `ruff check` on touched files. Never pass bare `pytest -q` (`pyproject.toml`'s `-q` suppresses the summary line and causes workers to re-run/spin) and never allow directory-wide `pytest` targets (they hit 10-minute timeouts).
+- **Verify against `HEAD` first:** check each finding against `HEAD` (or consume a Hydrogen pre-scout JSON) and skip already-fixed items.
+- **Cap turns & reply length:** pass `--max-turns 20` on `claude -p` and require `<= 15`-line replies so coordinator context stays lean.
 - **Never poll:** launch background work, end turn, and wake up reactively on completion.
 
-## 5. Safe Shared-Clone Commits (Single Shell Call)
+## 5. Safe Shared-Clone Commits & Batched Wrap-Ups (Single Shell Call)
 
-Never use `git add -A`, `git commit -- <paths>`, or `git stash` in a shared clone. Combine verification + private-index commit + serialized push into **one** shell command (using `scripts/git/commit_paths.py` or a private `TMPIDX` seeded from `HEAD`):
+- **Batch `epyc-root` Wrap-Ups every 2–3 waves** (instead of every single wave) and quiet `index_state.py --check` (`python3 scripts/handoffs/index_state.py --check | tail -n 5` — checking exit code `0` without dumping ~60 lines of `TASK-LINT` table into coordinator context).
+- Never use `git add -A`, `git commit -- <paths>`, or `git stash` in a shared clone. Combine verification + private-index commit + serialized push into **one** shell command (using `scripts/git/commit_paths.py` or a private `TMPIDX` seeded from `HEAD`):
 ```bash
 TMPIDX=$(mktemp); trap "rm -f $TMPIDX" EXIT
 GIT_INDEX_FILE="$TMPIDX" git read-tree HEAD
