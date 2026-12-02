@@ -76,6 +76,11 @@
       · inputs: research/deep-dives/dec01-2026-morning-brief/sweep1b-keep-moe-loopres-rld.md research/deep-dives/dec01-2026-morning-brief/sweep1d-rebasekv-trace-h3-zeroapp-coworktree.md research/deep-dives/dec01-2026-morning-brief/sweep2a-pr31802-qwegn-matx-keep-engine.md research/deep-dives/dec01-2026-morning-brief/sweep3a-pr31234-expertbytes-vardec-exfold-eldr.md
   - 2026-12-01 (Checkpoint #46 CLOSED — `P9`; `epyc-inference-research` `506ed2fbc`, `scripts/benchmark/moe_cache_keep_eldr.py`, `tests/test_moe_cache_keep_eldr.py`, `repos/epyc-inference-research/data/c26-campaign-20261130/MOE-CACHE-KEEP-ELDR-1.json` [SHA-256 `305bb82f8bcd...`]): pytest PASS, `0` ruff. Zero router masking (`0.0000` KLD), GCV ridge fit `5.163 ms/layer` Q38FN / `1.948 ms/layer` DS41, ClassLRU warm-seeded replay `+1.483 pp` (`-27.35 GiB` PCIe uploads) on real retained `INF-72-RT1` Q38FN shards + `+0.734 pp` (`-37.91 GiB`) on calibrated synthetic DS41, ELDR `<=6144 B/block`, and `--estimate-memory` confirms DS41 `-ncmoe 37` (`32.57 GiB` HBM, `97.6%` alias savings) & Q38FN `-ncmoe 6` (`58.55 GiB` HBM, `97.94%` savings).
 
+### Backlog
+- [ ] **MOE-CACHE-RANKSERVE-1** [non-inference] Extend epyc-inference-research/scripts/benchmark/moe_cache_keep_eldr.py (506ed2fbc) with RankServe's token-load-weighted savings-per-byte residency score (saved time vs min(Zen5_CPU_exec, PCIe_fetch+MI210_GPU_exec) divided by expert bytes), online routing-history miss-path selection, and admission-free temporary GPU execution on retained INF-72-RT1 Q38FN and calibrated DS41 MCT1 traces at equal 6144 MiB HBM budget, plus a design spec for C24-MOE-CACHE-CPUSHARE-SMOKE diagnosing the -86.6% static cpu-share=0.5 collapse.
+      · done when: pytest tests/test_moe_cache_keep_eldr.py passes with new RankServe scorer/miss-path/temp-exec tests, and offline replay JSON on held-out INF-72-RT1 Q38FN & DS41 MCT1 traces compares ClassLRU vs KEEP-warm vs RankServe savings-per-byte projected TPOT & PCIe bytes at equal HBM budget (0.0000 KLD, complete denominator) with GO (>=+5% projected TPOT) or stop-on-futility verdict before any C++ port.
+      · gate: none        · inputs: `research/deep-dives/dec02-2026-morning-brief/sweep1b-rankserve-deepinfer-looped-speculativeloop.md`
+
 ## Tasks
 
 ### B — Port (experimental only; production stays frozen)

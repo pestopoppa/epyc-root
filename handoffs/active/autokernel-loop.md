@@ -530,6 +530,9 @@
 - [ ] **SHORTROW-HIP-WAVE64-1** [inference] Fix C27-r3 sumrows.cu:19-47 bypassing sum_rows_f32_cuda and 32-bit reduce_rows.cuh:20 indexing, then port PR #33187 (019951ec + fastdiv 0ad82ed9) one-thread-per-row soft_max/sum_rows to MI210 gfx90a sweeping wave64 cutoffs ncols<=8 vs <=16 (float4) on DS41/Inkling shapes.
       · done when: test-backend-ops SOFT_MAX & SUM_ROWS pass on MI210 including >2^31-element 64-bit offsets, and paired gfx90a timing JSON reports best wave64 cutoff (8 vs 16) with latency on 3.4M x 4 and DS41/Inkling indexer shapes.
       · gate: none        · inputs: `research/deep-dives/dec01-2026-morning-brief/sweep1a-kernels-fa-shortrow-nanoattention-mxfp8.md`
+- [ ] **MI210-BATCH-INVARIANCE-PROBE-1** [inference] Run a bounded A/A determinism and throughput-tax probe of VLLM_BATCH_INVARIANT=1 on MI210 gfx90a (officially supported upstream per intake-3325) with Qwen3-30B-A3B / served MoE target at np=1, 4, and 8 vs default serving, benchmarking the deterministic A/A flip floor and batch-invariance tok/s overhead as a reference for GGML-DETERMINISTIC-KNOB.
+      · done when: Paired MI210 JSON (with rocm-smi clocks/power-cap, request-order permutations, n>=3 repeats per np in {1,4,8}) records byte/token flip rate and tok/s overhead % for VLLM_BATCH_INVARIANT=1 vs default, with clear recommendation on whether deterministic eval mode is viable for KLD/ABBA gates.
+      · gate: none        · inputs: `research/deep-dives/dec02-2026-morning-brief/sweep2c-spork-aospec-partool-kveviction-batchinv.md`
 
 ### Archived-Box C27 Reconciliation & Forensic Hardening Notes (2026-12-01 — no checkboxes)
 
