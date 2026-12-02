@@ -70,3 +70,21 @@ Hybrid fan-out rule `136dd2bf0` active: Hydrogen (Low) pre-scouts before `--max-
 - Net `-1,846` LOC removed across Waves 9–10 with `299/299` targeted pytest + `ruff` PASS.
 - Updated `LOOP-89` sub-bullet in `handoffs/active/engineering-hygiene-backlog.md`; verified `index_state.py --check` (`0 problem(s)`) and refreshed `:8100`.
 - Deferred operator-cadence Step 3 index pruning and Step 5 wiki compilation sweep.
+
+## Wrap-Up Checkpoint #7 (2026-12-02 ~10:11Z, Waves 11–12)
+
+### Summary of Completed Work (`LOOP-89` D8 `tests/support/` Extraction & Fixture Consolidation)
+
+| Task | Repo | Commit | Verification |
+|---|---|---|---|
+| **Wave 11 Track 1: `A6-14` `SkillBank` + `temp_dir` consolidation** | `epyc-orchestrator` | `0c76e78c` | Created `tests/support/skill_bank.py` (`make_skill_bank`) and replaced 8 duplicated `SkillBank` + 10 `tempfile.TemporaryDirectory` fixtures across 6 test modules with `tmp_path` (`-65` net LOC); `122/122` pytest + `ruff` PASS |
+| **Wave 11 Track 2: `A6-14`/`A6-13` `faiss`/`graph` `tmp_path` + dead hooks** | `epyc-orchestrator` | `c61bf62a` | Replaced 6 `tempfile.TemporaryDirectory` `temp_dir` fixtures in `test_faiss_store.py` & `test_graph_integration.py` with `tmp_path` and deleted dead module-level `pytest_configure`/`pytest_addoption` hooks in `tests/integration/test_cache_hits.py` (`-25` net LOC); `48/48` pytest (`4` skipped) + `ruff` PASS |
+| **Wave 11 Track 3: `A6-14` `FakeLlamaServer` & `topology` extraction** | `epyc-orchestrator` | `eeb26e57` | Extracted `TIMINGS`/`FakeLlamaServer` into `tests/support/fakes.py` and `NODES`/`make_topology` into `tests/support/topology.py`, eliminating 4 cross-test imports across 6 test files; `120/120` non-asyncio pytest + `ruff` PASS |
+| **Wave 12 Track 1: `A6-14` `stream_fakes` extraction + `Features` stub fix** | `epyc-orchestrator` | `c51b2be6` | Extracted `_FakeStream`/`_chunk`/`_role_config` into `tests/support/stream_fakes.py` (3 cross-test imports eliminated) and fixed 4 pre-existing `SimpleNamespace` `Features` stub failures in `tests/unit/test_stream_degeneration_guard.py`; `94/94` pytest + `ruff` PASS |
+| **Wave 12 Track 2: `A6-14` `artifact_helpers` extraction** | `epyc-orchestrator` | `17733796` | Extracted `TEMPLATE`/`make_gguf`/`sha` into `tests/support/artifact_helpers.py`, eliminating 2 cross-test imports across 3 test files; `34/34` pytest + `ruff` PASS |
+| **Wave 12 Track 3: `A6-14` `graph_helpers` extraction** | `epyc-orchestrator` | `55d14dca` | Extracted `MockREPLResult`/`MockREPLConfig`/`MockREPL`/`MockPrimitives`/`make_deps`/`make_state` into `tests/support/graph_helpers.py`, eliminating 2 cross-test imports across 3 test files; `73/73` non-asyncio pytest + `ruff` PASS |
+
+### Notes
+- `491/491` non-asyncio targeted pytest + `ruff` PASS across Waves 11–12; 6 new shared modules under `tests/support/` (`skill_bank`, `fakes`, `topology`, `stream_fakes`, `artifact_helpers`, `graph_helpers`), 11 cross-test module imports removed, 16 `tempfile.TemporaryDirectory` fixtures switched to `tmp_path`.
+- Updated `LOOP-89` sub-bullet in `handoffs/active/engineering-hygiene-backlog.md`; verified `index_state.py --check` (`0 problem(s)`) and refreshed `:8100`.
+- Deferred operator-cadence Step 3 index pruning and Step 5 wiki compilation sweep.
