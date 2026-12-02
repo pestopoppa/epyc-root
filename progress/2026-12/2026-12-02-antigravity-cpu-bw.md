@@ -192,9 +192,23 @@
   - `S2-WAVE14-Q38FN-48T-NODES23.json`: 0-env bare `d0` `pp512 466.72 (+30.12% vs C27-r6, peak 473.58)` / **`tg64 29.59 (+5.14% vs C27-r6, +1.72% vs W13, peak 29.74)`** (bit-exact `sha12 6a3931876a29`); **0-env bare `MTP D5 pn=19370` `pp 361.83 (+6.20% vs W13)` / `tg 42.59 t/s` (`+2.30%` vs W13 `41.63`, `+47.2%` vs `C27-r6` bare `28.94`, peak `43.15 t/s`, 100% bit-exact `sha12 a42103837421` across all 6 visits)**.
   - `S2-WAVE14-DS41-48T-NODES23.json` (`-mmp 0`, all 9 shards `501.6 GB` evicted -> `899.7 GB` free): `d0 tg64 16.77 (+1.14% vs W13 bare, peak 16.95 at 0-env)`, `d8k q8_0 KV 15.20 (-1.01%)`.
 - **Permanent Sealed Store & Serving Config Updated:** `/mnt/raid0/llm/kernels/builds/cpu-20261202-1818711cf-c27r7-cpu/` (`llama_version 10901`, `68` files + `12` symlinks, `$ORIGIN` RUNPATH first, `SHA256SUMS` `0657f3eb56d3a289...` OK, `verify_ggml_linkage.sh` 4/4 PASS, `verify_kernel_store.sh` 4/4 PASS); updated `docs/reference/kernel-manifests/serving-configs/C27-r7-cpu.serving-config.json` and `handoffs/active/kernel-champion-and-promotion.md`.
+- **0-Env Bare `Q38FN + MTP D5 d32k & d64k` Confirmation (`epyc-inference-research` `01f8c5785`, `S2-WAVE14-Q38FN-MTP-D5-D32K-D64K-48T-NODES23.json`):** Sealed W14 (`1818711cf`) vs sealed `C27-r6` (`339922d77`) at ZERO extra env vars: `d32k (pn=33,161)` `pp 254.31 -> 319.43 (+25.61%) / tg 20.92 -> 35.09 t/s (+67.68%, peak 35.43)`; `d64k (pn=66,299)` `pp 182.95 -> 222.98 (+21.88%) / tg 14.93 -> 37.31 t/s (+149.96% / 2.50x, peak 37.38, -62s wall)`.
+
+## Wave 15 & Wave 16 Landed Work & Sealed `C27-r7-cpu` Wave 16 Store (`3a01a3fdd`, `b10905`)
+
+- **4 Atomic Commits Pushed to `fork/experimental/c27r6-s2-cpu-bw-20261201` (`64eb4ebca`, `1c05b4921`, `0365b93ba`, `3a01a3fdd`; 32 total atop `339922d77`):**
+  - `64eb4ebca` (Wave 15A+C): DS41 `mqa512` CCD-aligned split mapping (`sp = t/n_groups`, eliminates 6x redundant DRAM KV reads) + pre-packed ZMM `Q8_0` KV + 4-op GDN `build_norm_gated` fusion (`GGML_CPU_RMS_NORM_GATED_FUSE=1`, `-36` barriers/step, bit-exact).
+  - `1c05b4921` (Wave 15B): **`Q38FN` multi-token fused MoE `up+gate+SwiGLU` for `IQ3_S` + `IQ4_XS` (`GGML_IQK_FUSE_UPGATE_IQ34_MT=1` default-ON, covering all 48/48 Q38FN layers)** + `IQ4_NL` `mr` stack-cached bias/scale & `NR=5` & BW-weighted D5 flat-slab + `IQ3_S` prefetch & register-kept `sv`.
+  - `0365b93ba` (Wave 16): **Zen 5 AVX-512 VNNI + `iqk` ZMM `NVFP4` kernel suite** (`GGML_IQK_NVFP4=1` default-ON; 512-bit `ggml_vec_dot_nvfp4_q8_0` fallback in `quants.c` + Zen 5 ZMM `ny=1..8` & fused `up+gate` in `iqk_gemm_legacy_quants.cpp`; `43/43 MUL_MAT` + `73/73 MUL_MAT_ID` PASS; `n=512` `2.57x` `2.52 TFLOPS` vs W14 AVX2 `980 GFLOPS`).
+  - `3a01a3fdd` (MXFP4 cleanup): Dropped 16 KiB `ay_neg_pre` stack buffer in `MXFP4` `ny=1` kernels (kept `da_pre` gated on `nrc_x>=32` + direct `_mm512_mask_sub_epi8` + `+16` T0 prefetch; `GGML_IQK_MXFP4=1` `MUL_MAT` & `MUL_MAT_ID` PASS).
+- **E22 48T Nodes 2+3 Uncontended Receipts (`epyc-inference-research` `dfa1e2172`):**
+  - `S2-WAVE15-Q38FN-48T-NODES23.json`: 0-env bare `d0 tg64 25.96 -> 26.46 (+1.94%)`, live greedy `bit_exact` (`sha12 5a0d94e92357`); **`MTP D5 (pn=21,610)` `A_w14 34.09` / `C_w15_iq34mt=0 33.68` -> `B_w15_bare 36.71 t/s` (`peak 37.90`, `+7.66%` vs W14, `+8.98%` causal gain, `224/224` chars exact)**.
+  - `S2-WAVE15-DS41-48T-NODES23.json`: Warm `d8192 q8_0 KV` `16.16 -> 16.06` (`-0.61%`, `GGML_ROUTER_BF16=0` neutral `-0.38%`), prompting `3a01a3fdd` `ay_neg_pre` removal; all 9 DS41 shards (`501.6 GB`) evicted (`848 GB` free across all 4 NUMA nodes).
+  - `S2-WAVE16-INK2-NVFP4-48T-NODES23.json` (`INK2-NVFP4-PI-DSPARK-EVAL-1` Zen 5 CPU arm): `Inkling-2-Mini-NVFP4.gguf` (`17.63 GB`, `0.0029 KLD`): `d0` **`pp512 177.39 -> 254.29 (+43.35%, +12.1% faster than IQ3_S 226.82)`** / `tg64 22.30 -> 22.78 (+2.13%)`; `d8192` **`pp512 144.96 -> 205.27 (+41.61%, +16.0% faster than IQ3_S 176.93)`** / `tg64 16.41 -> 16.58 (+1.02%)`; served `-c 32768 -np 1` + `DSpark Q8_0`: `plain 22.98` -> **`dspark_n3 37.60 t/s avg (40.30 peak, +63.6%, alpha=0.607)`**.
+- **Permanent Sealed Store & Serving Config Updated:** `/mnt/raid0/llm/kernels/builds/cpu-20261202-3a01a3fdd-c27r7-cpu/` (`llama_version 10905`, `76` files + `12` symlinks, `$ORIGIN` RUNPATH first, `SHA256SUMS` `604efb0ac034417a...` OK, `verify_ggml_linkage.sh` 4/4 PASS, `verify_kernel_store.sh` 4/4 PASS); updated `C27-r7-cpu.serving-config.json`, `kernel-champion-and-promotion.md`, and `model-evaluation-queue.md`.
 
 ## Active / Next Wave
 
-1. Confirm 0-env bare `Q38FN + MTP D5 d32k & d64k` on sealed `cpu-20261202-1818711cf-c27r7-cpu` vs `C27-r6` bare.
-2. Wave 15 pure-CPU kernel-BW improvements (`Q38FN` + `DS41`) & 96T full-box (`AKX-ALL-13a` once S1 releases `q0`).
-3. Unified `C27-r7` CPU+GPU fold (`C27-R7-UNIFIED-FOLD`, 1 benign overlapping file `src/llama-graph.cpp` with S1).
+1. Run offline `SPEC-PARD-ALPHA-CPU-CHECK-1` on `node1-24t` (`PARD-Qwen3-0.6B` vs `Qwen3-4B-Instruct-2507`, `K in {4,8,12,16}`).
+2. Wave 17 pure-CPU barrier-crushing fusions & AVX-512 vectorization: `Inkling-2-Mini` `clip()` (960 barriers/tok) + AVX-512 `ggml_vec_tanh_f32` + `LLM_FFN_SITU` (480 barriers/tok) + shared AVX-512 `ssm_conv_rows_f32` (Inkling2 + Q38FN) + MT/AVX-512 `clamp_f32` (DS41).
+3. 96T full-box (`Q38FN` + `AKX-ALL-13a` once S1 releases `q0`) & unified `C27-r7` CPU+GPU fold.

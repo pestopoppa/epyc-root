@@ -1,22 +1,27 @@
 {
   "schema": "epyc.champion.serving_config.v1",
-  "champion": "C27-r7-cpu-Wave14",
-  "generated_utc": "2026-12-02T11:43:00Z",
+  "champion": "C27-r7-cpu-Wave16",
+  "generated_utc": "2026-12-02T14:08:00Z",
   "branch": "experimental/c27r6-s2-cpu-bw-20261201",
   "remote_branch": "fork/experimental/c27r6-s2-cpu-bw-20261201",
-  "source_sha": "1818711cff637360201dc84ba1536d4e24431373",
-  "short_sha": "1818711cf",
-  "llama_version": 10901,
-  "parent_champion": "C27-r7-cpu Wave 13 (287980f87, b10898) -> Wave 11 (080508230, b10893) -> C27-r6 Wave 9b (339922d77, b10873) -> C27-r5 (857d70ad1) -> C26 (ce91b69d2)",
+  "source_sha": "3a01a3fdda442654be672e870f1686d8243bef38",
+  "short_sha": "3a01a3fdd",
+  "llama_version": 10905,
+  "parent_champion": "C27-r7-cpu Wave 14 (1818711cf, b10901) -> Wave 13 (287980f87, b10898) -> Wave 11 (080508230, b10893) -> C27-r6 Wave 9b (339922d77, b10873) -> C27-r5 (857d70ad1) -> C26 (ce91b69d2)",
   "era": "E22-cpu-membw-ddr5-5600-20261129",
-  "scope": "pure-cpu-only (28 atomic commits atop 339922d77; 1 benign overlapping file src/llama-graph.cpp with S1 GPU branch experimental/c27r6-s1-gpu-bw-20261201; ready for unified C27-r7 CPU+GPU fold)",
+  "scope": "pure-cpu-only (32 atomic commits atop 339922d77; 1 benign overlapping file src/llama-graph.cpp with S1 GPU branch experimental/c27r6-s1-gpu-bw-20261201; ready for unified C27-r7 CPU+GPU fold)",
   "stores": {
-    "cpu": "/mnt/raid0/llm/kernels/builds/cpu-20261202-1818711cf-c27r7-cpu",
-    "cpu_previous_anchor": "/mnt/raid0/llm/kernels/builds/cpu-20261202-287980f87-c27r7-cpu",
-    "cpu_sha256sums_sha256": "0657f3eb56d3a289f3d3c5795818efef4e7622eef7a5f70b17364b0d7edfd236",
+    "cpu": "/mnt/raid0/llm/kernels/builds/cpu-20261202-3a01a3fdd-c27r7-cpu",
+    "cpu_previous_anchor": "/mnt/raid0/llm/kernels/builds/cpu-20261202-1818711cf-c27r7-cpu",
+    "cpu_sha256sums_sha256": "604efb0ac034417adf860b5e63597a50a7f8cfb0087286fed511b00409522638",
     "gpu_anchor_unchanged": "/mnt/raid0/llm/kernels/builds/gpu-20261201-339922d77-c27r6"
   },
   "default_on_cpu_knobs_zero_env": [
+    "GGML_IQK_NVFP4=1 (Wave 16, =0 kill-switch; Zen 5 AVX-512 VNNI ZMM NVFP4 ny=1..8 + fused up+gate, plus 512-bit AVX-512 VNNI ggml_vec_dot_nvfp4_q8_0 fallback in quants.c; 2.57x m=4096 n=512 op, +43.35% d0 / +41.61% d8k Inkling-2-Mini-NVFP4 prefill)",
+    "GGML_IQK_FUSE_UPGATE_IQ34_MT=1 (Wave 15B, =0 kill-switch; multi-token fused MoE up+gate+SwiGLU for IQ3_S + IQ4_XS across all 48/48 Q38FN layers; +7.66% vs W14 / +8.98% causal MTP D5 gain, 224/224 chars exact)",
+    "GGML_CPU_RMS_NORM_GATED_FUSE=1 (Wave 15C, =0 kill-switch; O(1) use-count-guarded 4-op GDN build_norm_gated fusion, -36 barriers/step, bit-exact)",
+    "IQ4_NL mr stack-cached a_bias/a_scale + NR=5 + BW-weighted D5 flat-slab + IQ3_S ZMM prefetch & register-kept sv (Wave 15B, unconditional)",
+    "DS41 mqa512 CCD-aligned split mapping + pre-packed ZMM Q8_0 KV + MXFP4 ny=1 da_pre & direct mask_sub_epi8 + bounded +16 T0 prefetch (Wave 15A + 3a01a3fdd cleanup)",
     "GGML_ROUTER_BF16=1 (Wave 14A, =0 kill-switch; mmap anonymous shadow inherits --interleave=all, >=1 MiB floor, O(1) 4-word spot-check)",
     "GGML_CONV_STATE_FWD=1 (Wave 14A, =0 kill-switch)",
     "GGML_CPU_SIGMOID_MUL_FUSE=1 + MT SIGMOID >=16384 elems (Wave 14A, =0 kill-switch; O(1) use-count guarded)",
@@ -88,12 +93,24 @@
         "mtp_d5_pn19370_vs_w13_bare_pct": 2.3,
         "mtp_d5_pn19370_vs_c27r6_bare_pct": 47.17,
         "mtp_d5_pn19370_bit_exact_sha12": "a42103837421",
-        "d32k_mtp_d5_w11_max_tg_tps": 38.1,
-        "d64k_mtp_d5_w11_max_tg_tps": 37.31,
+        "w15_mtp_d5_pn21610_tg_tps": 36.71,
+        "w15_mtp_d5_pn21610_tg_peak_tps": 37.9,
+        "w15_mtp_d5_pn21610_vs_w14_pct": 7.66,
+        "w15_mtp_d5_iq34mt_causal_gain_pct": 8.98,
+        "w15_d0_tg64_vs_w14_pct": 1.94,
+        "w14_d32k_pn33161_bare_pp_tps": 319.43,
+        "w14_d32k_pn33161_bare_tg_tps": 35.09,
+        "w14_d32k_pn33161_bare_vs_c27r6_pct": 67.68,
+        "w14_d64k_pn66299_bare_pp_tps": 222.98,
+        "w14_d64k_pn66299_bare_tg_tps": 37.31,
+        "w14_d64k_pn66299_bare_tg_peak_tps": 37.38,
+        "w14_d64k_pn66299_bare_vs_c27r6_pct": 149.96,
         "q38fn_8chunk_ppl_w12_bare": 2.0698,
         "q38fn_8chunk_ppl_c27r6_base": 2.0929
       },
       "receipts": [
+        "repos/epyc-inference-research/data/c26-campaign-20261130/S2-WAVE15-Q38FN-48T-NODES23.json",
+        "repos/epyc-inference-research/data/c26-campaign-20261130/S2-WAVE14-Q38FN-MTP-D5-D32K-D64K-48T-NODES23.json",
         "repos/epyc-inference-research/data/c26-campaign-20261130/S2-WAVE14-Q38FN-48T-NODES23.json",
         "repos/epyc-inference-research/data/c26-campaign-20261130/S2-WAVE13-Q38FN-48T-NODES23.json",
         "repos/epyc-inference-research/data/c26-campaign-20261130/S2-WAVE12-Q38FN-48T-NODES23.json",
@@ -155,6 +172,53 @@
         "repos/epyc-inference-research/data/c26-campaign-20261130/S2-WAVE11-DS41-48T-NODES23.json"
       ]
     },
+    "inkling2_mini_nvfp4_cpu_48t_nodes23_dspark": {
+      "model": "/mnt/raid0/llm/models/ggml-org/Inkling-2-Mini-GGUF/Inkling-2-Mini-NVFP4.gguf",
+      "dspark_drafter": "/mnt/raid0/llm/models/alesha-pro/Inkling-2-Mini-GSQ-RCO-Uncensored-GGUF/dspark-Inkling-2-Mini-Q8_0.gguf",
+      "numa_cmd": "numactl --cpunodebind=2,3 --interleave=all",
+      "flags": [
+        "-t",
+        "48",
+        "--no-mmap",
+        "-fa",
+        "on",
+        "-c",
+        "32768",
+        "-np",
+        "1",
+        "--spec-type",
+        "draft-dspark",
+        "--spec-draft-n-max",
+        "3"
+      ],
+      "env": {
+        "HIP_VISIBLE_DEVICES": "-1",
+        "OMP_NUM_THREADS": "48",
+        "OMP_PROC_BIND": "close",
+        "OMP_PLACES": "cores",
+        "GGML_IQK": "1"
+      },
+      "notes": "Wave 16 Zen 5 AVX-512 VNNI + iqk ZMM NVFP4 (GGML_IQK_NVFP4=1 default-ON) on 17.63 GB NVFP4 (0.0029 KLD, -37% weight bytes vs Q8_0). Requires -np 1 for draft-dspark; -c 32768 sized for 48 looped layers.",
+      "measured_e22_48t_nodes23_bare_zero_env": {
+        "d0_pp512_tps": 254.29,
+        "d0_pp512_vs_w14_avx2_pct": 43.35,
+        "d0_pp512_vs_iq3s_pct": 12.11,
+        "d0_tg64_tps": 22.78,
+        "d0_tg64_vs_w14_avx2_pct": 2.13,
+        "d8192_pp512_tps": 205.27,
+        "d8192_pp512_vs_w14_avx2_pct": 41.61,
+        "d8192_pp512_vs_iq3s_pct": 16.02,
+        "d8192_tg64_tps": 16.58,
+        "served_plain_c32768_tg_tps": 22.98,
+        "served_dspark_n3_c32768_tg_tps": 37.6,
+        "served_dspark_n3_c32768_tg_peak_tps": 40.3,
+        "served_dspark_n3_vs_plain_pct": 63.6,
+        "served_dspark_n3_alpha": 0.6074
+      },
+      "receipts": [
+        "repos/epyc-inference-research/data/c26-campaign-20261130/S2-WAVE16-INK2-NVFP4-48T-NODES23.json"
+      ]
+    },
     "a3b_35b_q8_0_lsa_cpu_native_iqkfa": {
       "notes": "Native LSA-CPU + iqk-fa (sort=0, fused kept-index capture, default-ON FA_SPARSE_TOPK + TOPK_SELECT)",
       "measured_e22_d32k": {
@@ -179,6 +243,7 @@
     "test-cpu-hc-fuse ALL OK + test-hc-fuse-plan PASS + test-qsa-idxk-cache PASS + test-kv-prev-tokens 3000/3000 PASS + test-lsa-cpu PASS + test-fa-sparse-topk ALL OK",
     "Q38FN 8-chunk WikiText-2 PPL parity: Wave 12 bare 2.0698 vs C27-r6 base 2.0929 (within intrinsic MoE+GDN FP-reassociation floor; C27-r6 self t16 vs t24 gives Mean KLD 0.0417 / Same top p 93.92%)",
     "Live greedy parity bit-exact: Q38FN d0 sha12 6a3931876a29 (A==C==D), Q38FN MTP D5 pn=19370 sha12 a42103837421 (6/6 visits identical)",
-    "verify_ggml_linkage.sh 4/4 PASS + verify_kernel_store.sh 4/4 PASS + SHA256SUMS 68/68 verified OK"
+    "Wave 16 NVFP4 TBO PASS: GGML_IQK_NVFP4=0 & =1 both 43/43 MUL_MAT + 73/73 MUL_MAT_ID PASS; GGML_IQK_MXFP4=1 MUL_MAT + MUL_MAT_ID PASS; Wave 15 Q38FN IQ3_S/IQ4_XS MT fuse 224/224 chars exact",
+    "verify_ggml_linkage.sh 4/4 PASS + verify_kernel_store.sh 4/4 PASS + SHA256SUMS 76/76 verified OK (604efb0ac034417a...)"
   ]
 }
