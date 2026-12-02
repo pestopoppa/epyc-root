@@ -182,7 +182,19 @@
   - `S2-WAVE13-DS41-48T-NODES23.json`: DS41 (`-mmp 1`, all 9 shards `501.6 GB` auto-evicted -> `836 GB` free): `d0 pp512 105.08 (+8.66%) / tg64 14.37 (+3.31% via W13-C tall shexp vs C27-r6 bare 13.91, +1.55% over ne11>=2-only)`, `d8k q8_0 KV 14.68 (+16.89%, peak 15.56)`, `d8k f16 KV 15.40 (+3.79%, peak 15.67)`.
 - **Permanent Sealed Store & Serving Config Updated:** `/mnt/raid0/llm/kernels/builds/cpu-20261202-287980f87-c27r7-cpu/` (`llama_version 10898`, `$ORIGIN` RUNPATH normalized, `SHA256SUMS` `5f85503b305827a7...` OK, `verify_ggml_linkage.sh` 4/4 PASS, `verify_kernel_store.sh` 4/4 PASS); updated `docs/reference/kernel-manifests/serving-configs/C27-r7-cpu.serving-config.json` and `handoffs/active/kernel-champion-and-promotion.md`.
 
+## Wave 14 Landed Work & Sealed `C27-r7-cpu` Wave 14 Store (`1818711cf`, `b10901`)
+
+- **3 Atomic Commits Pushed to `fork/experimental/c27r6-s2-cpu-bw-20261201` (`110c3c82c`, `8aaa7cec8`, `1818711cf`; 28 total atop `339922d77`; 1 benign overlapping file `src/llama-graph.cpp` with S1 GPU branch):**
+  - `110c3c82c` (Wave 14A): Fixed all 3 `GGML_ROUTER_BF16` bugs (anonymous `mmap` inheriting `MPOL_INTERLEAVE`, `>=1 MiB` byte floor, O(1) 4-word spot-check) + promoted `GGML_ROUTER_BF16` & `GGML_CONV_STATE_FWD` to default-ON (`174/174` `test-c27r6-champion-defaults`, `126/126` `test-router-bf16` PASS) + MT `SIGMOID` (`>=16384`) + O(1) `GGML_CPU_SIGMOID_MUL_FUSE`.
+  - `8aaa7cec8` (Wave 14B): CPU-only default-ON `LLAMA_GDN_SNAP_INPLACE` (`ggml_backend_buft_is_host` + CPU device check; `-1.70 GB/step`, `-36` barriers/step MTP D5) + chain-`par_d` NT-store fix (`-566 MB/step` cold RFO reads) + AVX-512 `MOE_TOPK_NORM` (`329/329` `GATED_DELTA_NET` TBO PASS).
+  - `1818711cf` (Wave 14C): AVX-512 VNNI scattered-pointer multi-row `iq4_nl_8x8` (`nr=2..4`, `GGML_CPU_REPACK_IQ4NL_MR=1` default-ON) + 1-stream `TILE_R=16` `MXFP4` `ny=1` fused `up+gate` (`79/79` `MUL_MAT_ID` `iq4_nl|mxfp4` TBO PASS).
+- **E22 48T Nodes 2+3 Uncontended Receipts (`epyc-inference-research` `7acd86399`):**
+  - `S2-WAVE14-Q38FN-48T-NODES23.json`: 0-env bare `d0` `pp512 466.72 (+30.12% vs C27-r6, peak 473.58)` / **`tg64 29.59 (+5.14% vs C27-r6, +1.72% vs W13, peak 29.74)`** (bit-exact `sha12 6a3931876a29`); **0-env bare `MTP D5 pn=19370` `pp 361.83 (+6.20% vs W13)` / `tg 42.59 t/s` (`+2.30%` vs W13 `41.63`, `+47.2%` vs `C27-r6` bare `28.94`, peak `43.15 t/s`, 100% bit-exact `sha12 a42103837421` across all 6 visits)**.
+  - `S2-WAVE14-DS41-48T-NODES23.json` (`-mmp 0`, all 9 shards `501.6 GB` evicted -> `899.7 GB` free): `d0 tg64 16.77 (+1.14% vs W13 bare, peak 16.95 at 0-env)`, `d8k q8_0 KV 15.20 (-1.01%)`.
+- **Permanent Sealed Store & Serving Config Updated:** `/mnt/raid0/llm/kernels/builds/cpu-20261202-1818711cf-c27r7-cpu/` (`llama_version 10901`, `68` files + `12` symlinks, `$ORIGIN` RUNPATH first, `SHA256SUMS` `0657f3eb56d3a289...` OK, `verify_ggml_linkage.sh` 4/4 PASS, `verify_kernel_store.sh` 4/4 PASS); updated `docs/reference/kernel-manifests/serving-configs/C27-r7-cpu.serving-config.json` and `handoffs/active/kernel-champion-and-promotion.md`.
+
 ## Active / Next Wave
 
-1. Bulk CPU runbook: `POST1129-CPU-SPECDEC-RECAL` (adapted to `$RL port --slot nodes23-48t` + `cpu-20261202-287980f87-c27r7-cpu`) and `AKX-ALL-13a` (96T full-box once S1 releases `q0`).
-2. Unified `C27-r7` CPU+GPU fold (`C27-R7-UNIFIED-FOLD`, zero overlapping files with S1).
+1. Confirm 0-env bare `Q38FN + MTP D5 d32k & d64k` on sealed `cpu-20261202-1818711cf-c27r7-cpu` vs `C27-r6` bare.
+2. Wave 15 pure-CPU kernel-BW improvements (`Q38FN` + `DS41`) & 96T full-box (`AKX-ALL-13a` once S1 releases `q0`).
+3. Unified `C27-r7` CPU+GPU fold (`C27-R7-UNIFIED-FOLD`, 1 benign overlapping file `src/llama-graph.cpp` with S1).
