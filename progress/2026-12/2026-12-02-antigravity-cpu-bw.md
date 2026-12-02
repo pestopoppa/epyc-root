@@ -236,4 +236,5 @@
 
 ## Active / Next Wave
 
-1. Finish per-lever closure sweep (`POST1129-CPU-NONWEIGHT-LEVERS`) + unified `C27-r7` CPU+GPU fold.
+1. **`POST1129-CPU-NONWEIGHT-LEVERS` CLOSED (`[x]`, `epyc-inference-research` `c1b0976b5`, `POST1129-CPU-NONWEIGHT-LEVERS-PER-LEVER-NODES23.json`):** Per-lever 2–3 pair leave-one-in ABBA on sealed Wave 20 `ca0fc3a48` (`Q38FN UD-IQ4_XS + MTP-Q8_0`, 48T Nodes 2+3) finalized all 6 levers: **KEEP** (0-diff, already wired in `c25_overnight_20261130` & `C27-r7-cpu.serving-config.json`): `LLAMA_KV_PREV_FAST` (`d1k +1.17%` `CI95 [+0.69%, +2.07%]`, `d32k +4.95%` `CI95 [-0.21%, +8.68%]`, `3/3` exact) and `GGML_CPU_TOPK_SELECT` (`d1k +3.06%` `CI95 [+1.00%, +6.04%]`, `d32k pp +1.7%`, `d32k tg -1.22%`, `3/3` exact); **DROP**: `GGML_Q38FN_GDNPROJ_FUSE` (`d1k -12.31%`, `d32k +10.37%`, `0/3` exact); **FUTILITY_STOP @ pair 2**: `GGML_CONV_STATE_FWD` (`d1k -0.37%`, `d32k -0.08%`, `2/2` exact, absorbed by Wave 20 `GDN_STATE_FWD` + `GDN_CONV_SCATTER_FUSE`), `GGML_IQK_IQ4_NL` (`d1k -12.88%`, `d32k -6.74%`, `0/2` exact — keep OFF), and `GGML_IQK_IQ3S_REUSE` (`d1k +0.23%`, `d32k -2.52%`, `2/2` exact).
+2. Next: unified `C27-r7` CPU+GPU fold.
