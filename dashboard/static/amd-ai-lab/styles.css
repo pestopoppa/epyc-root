@@ -349,20 +349,23 @@ input {
   margin-left: 5px;
 }
 .metric {
-  margin: 22px 0 2px;
+  margin: 20px 0 4px;
   display: flex;
   align-items: baseline;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 6px 10px;
 }
 .metric strong {
-  font-size: 36px;
-  line-height: 1.1;
+  font-size: 34px;
+  line-height: 1.08;
   letter-spacing: -1px;
-  font-weight: 600;
+  font-weight: 650;
+  white-space: nowrap;
 }
 .metric span {
   color: var(--muted);
   font-size: 12px;
+  line-height: 1.3;
 }
 .metric-note {
   font-size: 11px;
@@ -1751,6 +1754,20 @@ a.bw-cuda-marker:hover {
   gap: 14px;
   align-items: center;
   flex-wrap: wrap;
+}
+.pb-block {
+  margin: 0 0 18px;
+}
+.pb-block h3 {
+  margin: 0 0 8px;
+  font-size: 13.5px;
+  color: var(--text);
+}
+.prompt-breakdown-table .pb-speed {
+  color: var(--mint);
+  font-weight: 600;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 @media (max-width: 960px) {
   .method.method-four,

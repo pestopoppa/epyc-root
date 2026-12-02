@@ -320,26 +320,30 @@ function primaryHeadline(row) {
   if (trackView === "production") {
     return {
       value: row.v10_display || "—",
+      unit: "",
       label: "Frozen Production v10 · " + (row.workload || ""),
     };
   }
   if (row.status === "in_flight") {
     return {
-      value: row.gain_display || "In-flight",
+      value: row.headline_value || row.gain_display || "In-flight",
+      unit: row.headline_unit || "",
       label: row.candidate_display || "In-flight hybrid milestone",
     };
   }
   if (row.status === "pre_e22") {
     return {
-      value: row.v10_display || "—",
+      value: row.headline_value || row.v10_display || "—",
+      unit: row.headline_unit || "",
       label: "Pre-E22 baseline · pending post-E22 re-bench",
     };
   }
   const champShort =
     (catalog && catalog.tracks && catalog.tracks.champion && catalog.tracks.champion.short_label) ||
-    "C27-r10 / W14 Candidate";
+    "C27-r11-GPU / C27-r7-CPU W14";
   return {
-    value: row.candidate_display || row.v10_display || "—",
+    value: row.headline_value || row.candidate_display || row.v10_display || "—",
+    unit: row.headline_unit || "",
     label: champShort + " · " + (row.workload || ""),
   };
 }
@@ -431,7 +435,9 @@ function renderCard(row) {
       "</small></div>" +
       '<div class="metric"><strong>' +
       esc(head.value) +
-      "</strong></div>" +
+      "</strong>" +
+      (head.unit ? "<span>" + esc(head.unit) + "</span>" : "") +
+      "</div>" +
       '<div class="metric-note" style="margin-bottom:6px">' +
       esc(head.label) +
       "</div>" +
@@ -916,6 +922,32 @@ function renderCompareBars(row) {
   );
 }
 
+function renderPromptBreakdown(row) {
+  const list = row && Array.isArray(row.prompt_breakdown) ? row.prompt_breakdown : [];
+  if (!list.length) return "";
+  const trs = list
+    .map(
+      (item) =>
+        "<tr>" +
+          "<td><strong>" + esc(item.regime) + "</strong></td>" +
+          "<td>" + esc(item.setting) + "</td>" +
+          '<td class="pb-speed">' + esc(item.speed) + "</td>" +
+          "<td>" + esc(item.notes) + "</td>" +
+        "</tr>",
+    )
+    .join("");
+  return (
+    '<div class="pb-block">' +
+      "<h3>Performance by prompt &amp; context regime</h3>" +
+      '<div class="table-scroll"><table class="data-table prompt-breakdown-table">' +
+        "<thead><tr><th>Prompt / Context Regime</th><th>Configuration</th><th>Measured Speed</th><th>Notes</th></tr></thead>" +
+        "<tbody>" +
+        trs +
+        "</tbody></table></div>" +
+    "</div>"
+  );
+}
+
 function renderBandwidthStrip(row) {
   const bp = row && row.bandwidth_profile;
   if (!bp) return "";
@@ -974,6 +1006,7 @@ function renderDetail() {
       )
       .join("");
     panelHtml =
+      renderPromptBreakdown(selected) +
       renderBandwidthStrip(selected) +
       renderCtxNpMatrix(selected) +
       renderCompareBars(selected) +
