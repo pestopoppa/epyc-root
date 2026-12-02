@@ -46,8 +46,8 @@
       "closed_in_file": 18,
       "guarded": 0,
       "inflow": {
-        "closed_48h": 11,
-        "closed_7d": 16,
+        "closed_48h": 12,
+        "closed_7d": 17,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 2,
@@ -113,7 +113,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-01",
+      "last_advanced": "2026-12-02",
       "open": 38,
       "owner_index": "inference-research-index.md",
       "prune": {
@@ -578,8 +578,8 @@
       "closed_in_file": 18,
       "guarded": 0,
       "inflow": {
-        "closed_48h": 16,
-        "closed_7d": 19,
+        "closed_48h": 17,
+        "closed_7d": 20,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 3,
@@ -620,7 +620,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-01",
+      "last_advanced": "2026-12-02",
       "needs_owner": 2,
       "open": 103,
       "owner_index": "inference-research-index.md",
@@ -688,8 +688,8 @@
       "closed_in_file": 18,
       "guarded": 1,
       "inflow": {
-        "closed_48h": 16,
-        "closed_7d": 16,
+        "closed_48h": 17,
+        "closed_7d": 17,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
@@ -741,7 +741,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-01",
+      "last_advanced": "2026-12-02",
       "open": 33,
       "owner_index": "research-evaluation-index.md",
       "prune": {
@@ -1295,8 +1295,8 @@
       "closed_in_file": 29,
       "guarded": 0,
       "inflow": {
-        "closed_48h": 25,
-        "closed_7d": 27,
+        "closed_48h": 26,
+        "closed_7d": 28,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 6,
@@ -1344,7 +1344,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-01",
+      "last_advanced": "2026-12-02",
       "open": 24,
       "owner_index": "inference-research-index.md",
       "prune": {
@@ -1405,8 +1405,8 @@
       "closed_in_file": 28,
       "guarded": 0,
       "inflow": {
-        "closed_48h": 21,
-        "closed_7d": 41,
+        "closed_48h": 23,
+        "closed_7d": 43,
         "followup_48h": 1,
         "followup_7d": 14,
         "intake_48h": 7,
@@ -1572,8 +1572,8 @@
       "frozen": 1,
       "guarded": 0,
       "inflow": {
-        "closed_48h": 10,
-        "closed_7d": 19,
+        "closed_48h": 11,
+        "closed_7d": 20,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 4,
@@ -1639,7 +1639,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-01",
+      "last_advanced": "2026-12-02",
       "open": 26,
       "owner_index": "inference-research-index.md",
       "prune": {
