@@ -88,3 +88,19 @@ Hybrid fan-out rule `136dd2bf0` active: Hydrogen (Low) pre-scouts before `--max-
 - `491/491` non-asyncio targeted pytest + `ruff` PASS across Waves 11–12; 6 new shared modules under `tests/support/` (`skill_bank`, `fakes`, `topology`, `stream_fakes`, `artifact_helpers`, `graph_helpers`), 11 cross-test module imports removed, 16 `tempfile.TemporaryDirectory` fixtures switched to `tmp_path`.
 - Updated `LOOP-89` sub-bullet in `handoffs/active/engineering-hygiene-backlog.md`; verified `index_state.py --check` (`0 problem(s)`) and refreshed `:8100`.
 - Deferred operator-cadence Step 3 index pruning and Step 5 wiki compilation sweep.
+
+## Wrap-Up Checkpoint #8 (2026-12-02 ~10:17Z, Wave 13)
+
+### Summary of Completed Work
+
+| Task | Repo | Commit | Verification |
+|---|---|---|---|
+| **Priority 3: `epyc-web` `C27-r9-GPU` (`273ee24c3`, S1 Wave 23) sync** | `epyc-web` | `4365962` | Synced `C27-r9-GPU` (`273ee24c3`, b10890: bit-exact 0-env 35B `tg64 154.25` / `154.78` r5 `+59.89%` vs C27-r6, `np1 148.12 / 150.07 peak`, `np4 340.31 sum / 345.68 peak / 270.00 agg`, 27B pure `38.05`, Ink2 `np4 117.70 sum / 93.82 agg`; opt-in `GGML_HIP_I8PC=1` 27B pure `41.27` / DF2 `np4 180.51` deterministic, 64-row `r64_m32` ub=32 EAR `99.15%`, 23-op MoE mega-fusion + `q8m1_gemv_pair`); `node --check` + 24-lever JSON/zero-leak checks PASS |
+| **SSOT `c27_r9_20261202` GPU + `c27_r7` CPU store registration + lean recompile** | `epyc-inference-research`, `epyc-orchestrator` | `4bff7efb2`, `15189349` | Registered explicit `c27_r9_20261202` split store (`gpu-20261202-273ee24c3-c27r9/bin` + `cpu-20261202-080508230-c27r7-cpu/bin`, frozen `runtime_defaults.binaries` untouched) in master `model_registry.yaml` (`23/23` `test_serving_profile.py`, `ruff`, `--audit-registry --strict` `IN_SYNC`, `0` durability errors) and recompiled lean registry & `stack_priors.yaml` via `stack_change_pipeline.py update && check` (`summary: ok`, `129/129` targeted pytest PASS) |
+| **`LOOP-89` (`A6-14`): `embedder_capture` & `serving_registry` helper extraction** | `epyc-orchestrator` | `234d164d` | Extracted `tests/support/embedder_capture_helpers.py` & `tests/support/serving_registry_helpers.py` eliminating cross-test imports across 4 test files; `72/72` pytest + `ruff` PASS |
+
+### Notes
+- Mirrored `epyc-web@4365962` (`index.html`, `app.js`, `data/catalog.json`) directly into `dashboard/static/amd-ai-lab/`.
+- Noted pre-existing `test_usage_provenance.py` / `test_usage_provenance_log.py` failures (16 tests: `No backend configured for role 'worker'` on `LLMPrimitives(model_server=...)`); left untouched pending dedicated fix.
+- Verified `index_state.py --check` (`0 problem(s)`) and refreshed `:8100`.
+- Deferred operator-cadence Step 3 index pruning and Step 5 wiki compilation sweep.
