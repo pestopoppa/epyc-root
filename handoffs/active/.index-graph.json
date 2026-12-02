@@ -219,14 +219,14 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-02T14:04:26Z",
+  "generated_at": "2026-12-02T14:42:26Z",
   "inflow_summary": {
     "closed_48h": 344,
-    "closed_7d": 469,
+    "closed_7d": 464,
     "followup_48h": 16,
     "followup_7d": 88,
     "intake_48h": 32,
-    "intake_7d": 122
+    "intake_7d": 121
   },
   "nodes": [
     {
@@ -849,11 +849,11 @@
       "id": "INF-50",
       "inflow": {
         "closed_48h": 11,
-        "closed_7d": 20,
+        "closed_7d": 19,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 4,
-        "intake_7d": 12,
+        "intake_7d": 11,
         "open_followup_backed": 15,
         "open_intake_backed": 14,
         "recent_followups": [
@@ -1931,7 +1931,7 @@
       "id": "RTG-100",
       "inflow": {
         "closed_48h": 19,
-        "closed_7d": 24,
+        "closed_7d": 23,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -2031,7 +2031,7 @@
       "id": "RTG-34",
       "inflow": {
         "closed_48h": 5,
-        "closed_7d": 9,
+        "closed_7d": 6,
         "followup_48h": 0,
         "followup_7d": 6,
         "intake_48h": 1,

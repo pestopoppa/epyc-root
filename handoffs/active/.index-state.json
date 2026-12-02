@@ -328,7 +328,7 @@
       "guarded": 0,
       "inflow": {
         "closed_48h": 19,
-        "closed_7d": 24,
+        "closed_7d": 23,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -400,7 +400,7 @@
       "guarded": 0,
       "inflow": {
         "closed_48h": 5,
-        "closed_7d": 9,
+        "closed_7d": 6,
         "followup_48h": 0,
         "followup_7d": 6,
         "intake_48h": 1,
@@ -1561,11 +1561,11 @@
       "guarded": 0,
       "inflow": {
         "closed_48h": 11,
-        "closed_7d": 20,
+        "closed_7d": 19,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 4,
-        "intake_7d": 12,
+        "intake_7d": 11,
         "open_followup_backed": 15,
         "open_intake_backed": 14,
         "recent_followups": [
