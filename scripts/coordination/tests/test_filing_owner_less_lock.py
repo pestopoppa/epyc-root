@@ -271,3 +271,20 @@ def test_concurrent_run_pass_and_file_step_zero_duplicates(tmp_path):
 
 if __name__ == "__main__":
     raise SystemExit("REFUSING: pytest-fixture suite; run: python -m pytest scripts/coordination/tests/test_filing_owner_less_lock.py -q")
+
+
+def test_both_writers_share_one_record_schema(tmp_path):
+    import json
+    import sys
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "churn"))
+    import auto_file
+    flags = str(tmp_path)
+    assert auto_file.append_owner_less(flags, {"id": "a", "queued_at": "T", "owner": "o"})
+    assert auto_file.append_owner_less(flags, {"id": "b", "at": "T2"}, writer="rowflow2")
+    assert not auto_file.append_owner_less(flags, {"id": "a"})
+    recs = [json.loads(x) for x in open(os.path.join(flags, "filing-owner-less.jsonl"))]
+    assert [r["id"] for r in recs] == ["a", "b"]
+    for r in recs:
+        assert set(auto_file.OWNER_LESS_KEYS) <= set(r)
+    assert recs[0]["writer"] == "auto_file" and recs[1]["writer"] == "rowflow2"
+    assert recs[1]["queued_at"] == "T2"

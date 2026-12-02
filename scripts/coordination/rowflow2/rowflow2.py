@@ -1706,7 +1706,7 @@ def _append_owner_less(flags, rec):
     except ImportError:
         auto_file = None
     if auto_file is not None and hasattr(auto_file, "append_owner_less"):
-        return auto_file.append_owner_less(flags, rec)
+        return auto_file.append_owner_less(flags, rec, writer="rowflow2")
     rid = rec.get("id")
     if not isinstance(rid, str) or not rid:
         raise ValueError("owner-less record requires non-empty string 'id'")
