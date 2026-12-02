@@ -1,0 +1,107 @@
+{
+  "schema": "epyc.champion.serving_config.v1",
+  "champion": "C27-r7-GPU",
+  "generated_utc": "2026-12-02T08:41:00Z",
+  "branch": "experimental/c27r6-s1-gpu-bw-20261201",
+  "source_sha": "dad79160d277508c01dbde0604fb6fcbd54ce791",
+  "short_sha": "dad79160d",
+  "llama_version": 10888,
+  "parent_champion": "C27-r6 (339922d77) -> C27-r5 (857d70ad1) -> C27-r4 (e46ef8f8a) -> C27-r3 (dc7f6eb49) -> C27 (a57f61826) -> C26 (ce91b69d2)",
+  "era": "E22-cpu-membw-ddr5-5600-20261129",
+  "note": "MI210 pure-GPU champion candidate advancing C27-r6 GPU store (bare 0-env defaults ON, 0 spills/violations, 9/9 ROCm0 TBO PASS, bit-exact parity). Frozen production v10 (ffc1bac82 / 10303) untouched; CPU store remains C27-r6 (339922d77) pending S2 CPU fold.",
+  "stores": {
+    "gpu": "/mnt/raid0/llm/kernels/builds/gpu-20261202-dad79160d-c27r7",
+    "gpu_resources_json": "/mnt/raid0/llm/kernels/builds/gpu-20261202-dad79160d-c27r7/resources.json",
+    "gpu_resources_sha256": "45da9562ad9e073c",
+    "gpu_sha256sums_sha256": "5d6a9ec11171086cee692deae226d1c4fa125be649d9dbd905eaa8c8ef953d02",
+    "build_manifest_json": "repos/epyc-inference-research/data/c26-campaign-20261130/C27-R7-GPU-CHAMPION-BUILD-MANIFEST.json",
+    "abba_receipt_json": "repos/epyc-inference-research/data/c26-campaign-20261130/S1-WAVE21-GPU-BW-ABBA-MI210.json",
+    "cumulative_patch": "repos/epyc-inference-research/data/c26-campaign-20261130/S1-WAVE21-dad79160d.patch"
+  },
+  "default_env_required": {},
+  "served_profiles": {
+    "qwen38_27b_q8_0_pure_gpu": {
+      "model": "/mnt/raid0/llm/models/Qwen3.8-27B-Q8_0.gguf",
+      "flags": ["-ngl", "99", "-fa", "1", "-ctk", "q8_0", "-ctv", "q8_0", "-c", "32768", "--no-mmap"],
+      "env": {},
+      "verified_mi210": {
+        "np1_tps": 36.96,
+        "np1_peak_tps": 37.03,
+        "delta_vs_c27r6_pct": 18.01,
+        "vram_mib": 29612.2,
+        "bit_exact_sha12": "0x320548ad7ae4",
+        "bench_pp512_tps": 1246.42,
+        "bench_pp2048_tps": 1535.49
+      }
+    },
+    "qwen38_27b_q8_0_dflash2_gpu": {
+      "model": "/mnt/raid0/llm/models/Qwen3.8-27B-Q8_0.gguf",
+      "draft_model": "/mnt/raid0/llm/models/Qwen3.8-27B-DFlash2-Q8_0.gguf",
+      "flags": ["-ngl", "99", "-fa", "1", "-ctk", "q8_0", "-ctv", "q8_0", "-c", "32768", "--no-mmap", "--spec-type", "draft-dflash", "--spec-draft-n-max", "7"],
+      "env": {},
+      "verified_mi210": {
+        "np1_sum_tps": 82.60,
+        "np1_peak_tps": 84.24,
+        "np1_delta_vs_c27r6_pct": 7.04,
+        "np1_vram_mib": 34956.0,
+        "np4_sum_tps": 193.14,
+        "np4_peak_sum_tps": 200.17,
+        "np4_peak_agg_tps": 135.43,
+        "np4_delta_vs_c27r6_pct": 37.41,
+        "np4_vram_mib": 39040.7,
+        "bit_exact_sha12": "0x320548ad7ae4"
+      }
+    },
+    "qwen36_35b_a3b_mtp_q8_0_gpu": {
+      "model": "/mnt/raid0/llm/models/Qwen3.6-35B-A3B-MTP-Q8_0.gguf",
+      "flags": ["-ngl", "99", "-fa", "1", "-ctk", "q8_0", "-ctv", "q8_0", "-c", "65536", "--no-mmap", "--spec-type", "draft-mtp", "--spec-draft-n-max", "3", "--spec-draft-p-min", "0.00"],
+      "env": {},
+      "verified_mi210": {
+        "bench_tg64_tps": 144.31,
+        "bench_tg64_delta_vs_c27r6_pct": 49.60,
+        "bench_pp16_tps": 653.24,
+        "bench_pp512_tps": 2629.41,
+        "np1_sum_tps": 148.09,
+        "np1_peak_tps": 153.39,
+        "np1_delta_vs_c27r6_pct": 19.89,
+        "np1_vram_mib": 38686.6,
+        "np4_sum_tps": 335.38,
+        "np4_peak_sum_tps": 342.22,
+        "np4_peak_agg_tps": 228.62,
+        "np4_delta_vs_c27r6_pct": 21.59,
+        "np4_vram_mib": 39507.6
+      }
+    },
+    "inkling2_mini_iq3_s_dspark_gpu": {
+      "model": "/mnt/raid0/llm/tmp/c26-campaign-20261130/Inkling-2-Mini-GSQ-RCO-IQ3_S-hip100.gguf",
+      "draft_model": "/mnt/raid0/llm/models/alesha-pro/Inkling-2-Mini-GSQ-RCO-Uncensored-GGUF/dspark-Inkling-2-Mini-Q8_0.gguf",
+      "flags": ["-ngl", "99", "-ngld", "99", "-fa", "1", "-ctk", "f16", "-ctv", "f16", "-c", "32768", "--no-mmap", "--spec-type", "draft-dspark", "--spec-draft-n-max", "8"],
+      "env": {},
+      "env_multi_slot_np4": {
+        "LLAMA_DSPARK_ALLOW_MULTI_SLOT": "1"
+      },
+      "verified_mi210": {
+        "bench_tg64_tps": 76.52,
+        "bench_tg64_delta_vs_c27r6_pct": 12.30,
+        "bench_pp16_tps": 304.98,
+        "bench_pp32_tps": 386.84,
+        "bench_pp512_tps": 1196.04,
+        "np1_sum_tps": 92.26,
+        "np1_delta_vs_c27r6_pct": 2.95,
+        "np1_vram_mib": 22155.1,
+        "np1_bit_exact_sha12": "0x05107cd26dba",
+        "np4_sum_tps": 108.99,
+        "np4_peak_sum_tps": 113.79,
+        "np4_delta_vs_c27r6_pct": 10.19,
+        "np4_vram_mib": 22690.0
+      }
+    }
+  },
+  "gates": {
+    "hip_kernel_resources": "PASS (6,834 matched + 61 new, 0 violations, 0 new spills/scratch)",
+    "rocm0_tbo_suites": "9/9 PASS (MUL_MAT q8_0 513/513, f32 218/218, f16 270/270, bf16 165/165, MUL_MAT_ID 854/854, TOP_K 472/472, SET_ROWS 159/159, GATED_DELTA_NET 329/329, FLASH_ATTN_EXT q8_0 PASS)",
+    "cpu_unit_tests": "PASS (test-gdn-sublayer-plan ALL PASS incl. 4 Wave 21A cases, 157/157 test-c27r6-champion-defaults, 60/60 test-mmid-tile-dispatch)",
+    "store_linkage_and_sums": "PASS (55/55 SHA256SUMS, $ORIGIN:/opt/rocm/lib RUNPATH normalized, verify_ggml_linkage PASS)",
+    "frozen_production_v10": "UNTOUCHED (ffc1bac82 / 10303)"
+  }
+}

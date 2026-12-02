@@ -42,3 +42,27 @@ Receipt: `epyc-inference-research` `840726c88` (`data/c26-campaign-20261130/S1-W
 
 ### Deferred Operator-Only Wrap-Up Steps
 - Step 3 index pruning / archiving and Step 5 wiki compilation sweep are operator-only per `wrap-up.md` and intentionally deferred (run `index_state.py --check` read-only only).
+
+---
+
+## Checkpoint #12 — Wave 21 (`dad79160d`) & `C27-r7-GPU` Champion Candidate Advancement (2026-12-02)
+
+### Summary
+- **Wave 21A (`S1-GDN-READ-GETROWS-ELIDE` CLOSED `[x]` — `gdn-sublayer-plan.h`, `gdn-sublayer.cu`, `ggml-cuda.cu`, `tests/test-gdn-sublayer-plan.cpp`):** Elided single-consumer read-side `GET_ROWS` recurrent conv & SSM state copies directly inside `gdn_sublayer_cuda` for `B == 1` (`GGML_HIP_GDN_ELIDE_GETROWS=1`, default ON) using uniform SGPR row loads (`0` extra VGPRs, `0` spills) with graceful `GET_ROWS`-only rollback if any intervening node writes into the state cache (`+4` unit tests in `test-gdn-sublayer-plan`). `rocprofv3` confirmed `k_get_rows_float` on `35B tg16` dropped **`-98.7%` (`6.36 → 0.08 ms`, `1,037 → 17` calls = `-60` calls/tok; `794.8` total calls/tok vs `1,251` in Wave 19)**.
+- **Wave 21B (AITER Audit Rank 1 — `ggml-cuda.cu` `ggml_cuda_install_gemm_down_override`):** Swept MI210 rocBLAS Tensile solutions across all S1 `pp512`/`pp2048` shapes (`1.04×–3.89×` op speedups, `rel_l2 <= 1.0e-6` verified across all 13 `27B`/`35B` shapes; dropped 3 noisy `Ink2` overrides after live A/B showed `-1.2%` on `Ink2 pp512`).
+- **Wave 21C (`topk-moe-asm-gfx90a.cu`, REVERTED):** Live `rocprofv3` proved AITER `topksoftmax_4x256x8` (`5.00 ms`) beats `topk_moe_wave64<256,false>` (`9.14 ms`) by `4.14 ms` on `35B tg16`, so Wave 21C was reverted immediately (lifting `35B tg64` from `140.5 → 144.31 t/s`).
+- **Permanent Champion Candidate Store Staged:** `/mnt/raid0/llm/kernels/builds/gpu-20261202-dad79160d-c27r7/` (`llama_version 10888`, `55/55` `SHA256SUMS` `5d6a9ec1...`, `$ORIGIN:/opt/rocm/lib` RUNPATH normalized, `verify_ggml_linkage.sh` PASS, `resources.json` `6,834` matched + `61` new `0` violations/`0` spills, `C27-r7-gpu.serving-config.json` written, `kernel-champion-and-promotion.md` updated; frozen `v10` untouched).
+
+### Cumulative Bare 0-Env MI210 ABBA (`C27-r7-GPU` `dad79160d` vs `C27-r6` `339922d77`)
+Receipt: `epyc-inference-research` `fb7f861ea` (`S1-WAVE21-GPU-BW-ABBA-MI210.json`, `S1-WAVE21-dad79160d.patch`, `C27-R7-GPU-CHAMPION-BUILD-MANIFEST.json`).
+
+| Model | Workload | `C27-r6` `339922d77` | **`C27-r7-GPU` `dad79160d`** | Delta | Parity / VRAM |
+|---|---|---:|---:|---:|---|
+| `35B-A3B` | bench `tg64` | `96.47 t/s` | **`144.31 t/s`** (`144.44 / 144.19`) | **`+49.60%`** | bare 0-env |
+| `35B-A3B` | bench `pp16` / `pp512` | `465.44 / 2485.05` | **`653.24 / 2629.41 t/s`** | **`+40.35% / +5.81%`** | `pp32 515.92 (-0.09%)` |
+| `35B-A3B-MTP` | served `np=1` / `np=4` sum | `123.52 / 275.82` | **`148.09 (B1 153.39) / 335.38 (B1 342.22)`** | **`+19.89% / +21.59%`** | `38.7 / 39.5 GiB` |
+| `27B-Q8_0` | bench `pp512` / `pp2048` | `983.02 / 1300.96` | **`1246.42 / 1535.49 t/s`** | **`+26.80% / +18.03%`** | `pp32 586.66 (+58.86%)` |
+| `27B-Q8_0` | served pure `np=1` | `31.32 t/s` | **`36.96 t/s`** (`B1 37.03`) | **`+18.01%`** | bit-exact `0x320548ad7ae4`, `29.6 GiB` |
+| `27B+DF2` | served `np=1` / `np=4` sum | `77.17 / 140.56` | **`82.60 (B2 84.24) / 193.14 (B2 200.17)`** | **`+7.04% / +37.41%`** | bit-exact `0x320548ad7ae4`, `35.0 / 39.0 GiB` |
+| `Ink2-IQ3_S` | bench `tg64` / `pp512` | `68.14 / 1173.45` | **`76.52 / 1196.04 t/s`** | **`+12.30% / +1.92%`** | `pp16 +15.52%`, `pp32 +16.01%` |
+| `Ink2+dspark` | served `np=1` / `np=4` sum | `89.62 / 98.91` | **`92.26 / 108.99 (B2 113.79)`** | **`+2.95% / +10.19%`** | `np=1` bit-exact `0x05107cd26dba`, `22.2 / 22.7 GiB` |
