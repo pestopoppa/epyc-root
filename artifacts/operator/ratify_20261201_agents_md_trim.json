@@ -1,0 +1,17 @@
+{
+  "schema": "epyc.operator_ratification.v1",
+  "id": "RATIFY-20261201-AGENTS-TRIM",
+  "mode": "apply",
+  "operator": "Daniele",
+  "timestamp_utc": "2026-12-01T22:46:37Z",
+  "targets": {
+    "claude_md": {
+      "path": "/workspace/CLAUDE.md",
+      "status": "applied",
+      "before_sha256": "aa4f89b1c841167a1ea184af95b0d11526237020a351056971c7820a4ccf6a7a",
+      "after_sha256": "cfa9b007171959e16491e7b56e75dd5376cba2d3daab0fcfa917ea6dfe0e833b",
+      "before_bytes": 26587,
+      "after_bytes": 13999
+    }
+  }
+}
