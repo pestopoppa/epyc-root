@@ -204,3 +204,30 @@ Receipt: `S1-WAVE24-GPU-BW-ABBA-MI210.json`, `S1-WAVE24-932491382.patch`, `C27-R
 | `27B-Q8_0` | served pure `np=1` / `I8PC=1` / `DF2 np=1` | `39.01 / 42.19 / 89.79` | **`38.63 / 42.04 / 89.56`** | `-0.97% / -0.36% / -0.26%` | 100% bit-exact (`0x79071c6cba73` / `0x423d3039898f`), `29.6 / 29.8 / 35.0 GiB` |
 | `Ink2-IQ3_S` | bench `tg64` / `pp16` (0-env) | `78.94 / 295.82` | **`81.28 / 295.76`** | **`+2.96% / -0.02%`** | `0` spills |
 | `Ink2+dspark` | served `np=1` (0-env) | `96.53 t/s` | **`96.82 t/s` (`pk 97.69`)** | **`+0.31%`** | 100% bit-exact `0x4f7707f996c1`, `22.2 GiB` |
+
+
+## Wave 27 -> `C27-r13-GPU` Champion Candidate Advancement (`a3d86069c`, `llama_version 10894`)
+
+- **Permanent GPU Store:** `/mnt/raid0/llm/kernels/builds/gpu-20261202-a3d86069c-c27r13/` (`276/276` `SHA256SUMS` `d6f2c31f905faa448c92b2d3de69b968a019e8aaa536cdc1548d27d40d380e60`, `270` ELFs normalized to `$ORIGIN:/opt/rocm/lib`, `verify_ggml_linkage.sh` 4/4 PASS, `verify_llama_cpp.sh` PASS frozen `v10` untouched, `resources.json` `654979933cfbc87c` `REGRESSION GATE [PASS]`: `6,960` matched, `3` new `gv7_rows*` kernels, `0` removed, `0` violations, `1` improvement `gv7_mt_kernel<3>` `VSp 6->0`, ALL `10` `gv7_*` kernels `0` spills / `0` scratch; `ROCm0 test-backend-ops -b ROCm0 -o FLASH_ATTN_EXT` `3,446/3,446 PASS` incl. `kv=131072`, `tail=1000`, `ROWS_INPLACE`, `FWHT64`; `5/5` targeted CPU ctests PASS; `16c` WikiText-2 PPL `7.465 +/- 0.29446` vs `7.465 +/- 0.29446` `0.0000` exact match; `rocm-smi` `mclk=1600 MHz`, `sclk=1700 MHz`, `socclk=1090 MHz`, `power_cap=300 W`, thermal-gated `HBM <= 56 C`).
+- **Serving Config & EIR Receipts (`epyc-inference-research` `e95d772ed`):** `docs/reference/kernel-manifests/serving-configs/C27-r13-gpu.serving-config.json`, `repos/epyc-inference-research/data/c26-campaign-20261130/{C27-R13-GPU-CHAMPION-BUILD-MANIFEST.json,S1-WAVE27-GPU-BW-ABBA-MI210.json,S1-WAVE27-a3d86069c.patch}`.
+- **Wave 27 Changes (`ggml/src/ggml-cuda/fattn-gqa-verify.cu`):**
+  1. **P1:** Coalesced 4-lane V-share (`5` VMEM loads `-58%`, `1.00x` L1 fetch) + branchless DPP/alignbyte word-streamed unpack (`-29` VGPRs).
+  2. **P2/P3:** Unconditional clamped K/V software pipeline eliminating `vmcnt(0)` stalls + hoisted V prefetch + `NT=3` alpha-rescale guard (`if (__any(am != 1.0f))`) + `0` spills on `gv7_mt_kernel<3>` (`6->0`).
+  3. **P3b:** 4-wave `float4` split-parallel unrolled `gv7_merge_kernel` & `gv7_merge_fwht64_kernel` (`-39%..-48%` merge latency, `0` spills, `8 w/s`).
+  4. **P4:** `KPF-41 ROWS_INPLACE` support in RF7 (`gv7_rows_kernel` `Occ=3`, `gv7_rows_mt_kernel<2/3>` `Occ=1`, `0` spills, `GGML_HIP_VATTN_RF7_ROWS=1` default ON — closes the `fattn-gqa-verify.cu:1825 RF7 kv_rows` guard from `FA-MMA-DEQ-D512-1`).
+- **Short-Context Parity:** `27b_pure_np1` (`0x79071c6cba73` exact), `27b_df2_np1` (`0x79071c6cba73` exact), `ink2_dspark_np1` (`0x4f7707f996c1` exact), `35b_mtp_np1` (`151.07 t/s` `+1.13%`, 1-ULP split-parallel merge order).
+
+| Suite / Model | Workload | `C27-r12-GPU` `9025436f2` | **`C27-r13-GPU` `a3d86069c`** | Delta | Notes / GB/s / VRAM |
+|---|---|---:|---:|---:|---|
+| Op `bench_fa128k` | `27B_d32k_nq1` | `86.7 us` (`822.9` wall GB/s) | **`85.8 us`** (`830.8` wall / `986.0` GPU GB/s) | **`+0.96%`** | `7/7` shapes winning |
+| Op `bench_fa128k` | `27B_d64k_nq1` | `147.2 us` (`969.0` wall GB/s) | **`142.2 us`** (`1003.1` wall / `1119.0` GPU GB/s) | **`+3.52%`** | — |
+| Op `bench_fa128k` | `27B_d128k_nq1` | `259.4 us` (`1099.7` wall GB/s) | **`251.8 us`** (`1132.8` wall / `1201.2` GPU GB/s) | **`+3.01%`** | **`73.3%` HBM2e** |
+| Op `bench_fa128k` | **`27B_d128k_nq8`** | `452.9 us` wall / `439.2 us` GPU (`649.5` GPU GB/s) | **`346.4 us` wall / `326.2 us` GPU (`874.3` GPU GB/s)** | **`+30.76%` wall / `+34.63%` GPU** | `823.5` wall GB/s |
+| Op `bench_fa128k` | `35B_d64k_nq1` | `93.9 us` (`759.2` wall GB/s) | **`88.5 us`** (`805.7` wall / `951.8` GPU GB/s) | **`+6.13%`** | — |
+| Op `bench_fa128k` | `35B_d128k_nq1` | `150.7 us` (`946.6` wall GB/s) | **`147.3 us`** (`967.9` wall / `1090.2` GPU GB/s) | **`+2.24%`** | — |
+| Op `bench_fa128k` | **`35B_d128k_nq4`** | `180.9 us` (`788.0` wall GB/s) | **`167.6 us`** (`851.0` wall / `911.7` GPU GB/s) | **`+7.98%`** | — |
+| `27B+DF2` | served `np=1 @ 35k` | `67.04 t/s` (`4.34` agg) | **`80.09 t/s`** (`4.86` agg) | **`+19.47%` decode / `+11.85%` wall agg** | `det=True`, `37.1 GiB` |
+| `27B+DF2` | served `np=4 @ 5k` (`ROWS_INPLACE` `RF7_ROWS=0` vs `=1`) | `98.15 t/s` | **`103.94 t/s`** | **`+5.90%` sum / `+0.75%` agg** | controlled `RF7_ROWS`, `40.9 GiB` |
+| `35B+MTP` | served `np=4 @ 7k` (`ROWS_INPLACE`) | `28.90 t/s` agg | **`34.66 t/s` agg** | **`+19.91%` wall agg** | `39.8 GiB` |
+| `35B-A3B` | bench `tg32 @ d131072` | `116.22 t/s` | **`125.06 t/s`** | **`+7.60%`** | thermal-gated `HBM <= 56 C` |
+| `27B-Q8_0` | bench `pp8 @ d131072` / `tg32 @ d65536` | `157.76 / 32.43` | **`159.75 / 32.83`** | **`+1.26% / +1.23%`** | thermal-gated `HBM <= 56 C` |
