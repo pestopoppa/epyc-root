@@ -207,8 +207,13 @@
   - `S2-WAVE16-INK2-NVFP4-48T-NODES23.json` (`INK2-NVFP4-PI-DSPARK-EVAL-1` Zen 5 CPU arm): `Inkling-2-Mini-NVFP4.gguf` (`17.63 GB`, `0.0029 KLD`): `d0` **`pp512 177.39 -> 254.29 (+43.35%, +12.1% faster than IQ3_S 226.82)`** / `tg64 22.30 -> 22.78 (+2.13%)`; `d8192` **`pp512 144.96 -> 205.27 (+41.61%, +16.0% faster than IQ3_S 176.93)`** / `tg64 16.41 -> 16.58 (+1.02%)`; served `-c 32768 -np 1` + `DSpark Q8_0`: `plain 22.98` -> **`dspark_n3 37.60 t/s avg (40.30 peak, +63.6%, alpha=0.607)`**.
 - **Permanent Sealed Store & Serving Config Updated:** `/mnt/raid0/llm/kernels/builds/cpu-20261202-3a01a3fdd-c27r7-cpu/` (`llama_version 10905`, `76` files + `12` symlinks, `$ORIGIN` RUNPATH first, `SHA256SUMS` `604efb0ac034417a...` OK, `verify_ggml_linkage.sh` 4/4 PASS, `verify_kernel_store.sh` 4/4 PASS); updated `C27-r7-cpu.serving-config.json`, `kernel-champion-and-promotion.md`, and `model-evaluation-queue.md`.
 
+## Wave 17 & `SPEC-PARD-ALPHA-CPU-CHECK-1` Closure
+
+- **`SPEC-PARD-ALPHA-CPU-CHECK-1` CLOSED (`[x]`, `NO-GO` stop-on-futility; `epyc-inference-research` `81436640d`, `epyc-root` `2191a2c95`):** Offline 24T CPU PyTorch BF16 greedy eval of `PARD-Qwen3-0.6B` vs `Qwen3-4B-Instruct-2507` across 24 frozen prompts (`8 humaneval + 8 gsm8k + 8 math_500`, `64` tok/prompt) measured `K=4 alpha=0.7138`, **`K=8 alpha=0.5500` (`-31.3%` vs `DFlash2 ~0.80`)**, `K=12 alpha=0.4105`, `K=16 alpha=0.3205`, plus vocab (`151936` vs `248320`), `llama.cpp` support, and ROCm `6.2.0-66` vs `6.3.2` blockers.
+- **Wave 17 (`87abdb232`, `epyc-inference-research` `d23178529`, `S2-WAVE17-INK2-Q38FN-48T-NODES23.json`):** Landed AVX-512 `tanh`/`clamp`/`ssm_conv` + Inkling-2-Mini `clip`/`SITU`/`RMS-concat` pure-CPU fusions on `experimental/c27r6-s2-cpu-bw-20261201`. Paired 48T Nodes 2+3 E22 ABBA vs sealed Wave 16 (`3a01a3fdd`):
+  - `Inkling-2-Mini-NVFP4`: `d0` **`tg64 24.996 -> 32.484 t/s (+29.96%, peak 32.709)`** / **`pp512 251.675 -> 297.271 (+18.12%, peak 301.462)`**; `d8k` **`tg64 18.586 -> 22.066 (+18.72%, peak 22.083)`** / **`pp512 205.298 -> 221.726 (+8.0%, peak 222.631)`**; served `-c 32768 -np 1` **`plain 24.723 -> 31.913 t/s (+29.08%, peak 32.268)`**, `dspark_n3 41.31 -> 42.567 t/s (+3.04%, peak 43.627, alpha=0.549 vs 0.6074)`. `ink2fuse=0` greedy parity matches W16 `290/290` chars (`sha12 883809e0bb34`); bare W17 diverges at char `13/258`.
+  - `Q38FN d0`: neutral (`pp512 469.386 -> 463.738 [-1.2%]`, `tg64 29.678 -> 29.609 [-0.23%]`).
+
 ## Active / Next Wave
 
-1. Run offline `SPEC-PARD-ALPHA-CPU-CHECK-1` on `node1-24t` (`PARD-Qwen3-0.6B` vs `Qwen3-4B-Instruct-2507`, `K in {4,8,12,16}`).
-2. Wave 17 pure-CPU barrier-crushing fusions & AVX-512 vectorization: `Inkling-2-Mini` `clip()` (960 barriers/tok) + AVX-512 `ggml_vec_tanh_f32` + `LLM_FFN_SITU` (480 barriers/tok) + shared AVX-512 `ssm_conv_rows_f32` (Inkling2 + Q38FN) + MT/AVX-512 `clamp_f32` (DS41).
-3. 96T full-box (`Q38FN` + `AKX-ALL-13a` once S1 releases `q0`) & unified `C27-r7` CPU+GPU fold.
+1. Seal Wave 17 into `C27-r7-cpu` permanent store once `ink2_parity` / final KLD checks finish, and finish `96T` full-box sweep (`Q38FN` + `AKX-ALL-13a` when `q0` is free) + unified `C27-r7` CPU+GPU fold.
