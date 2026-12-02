@@ -178,3 +178,19 @@ Hybrid fan-out rule `136dd2bf0` active: Hydrogen (Low) pre-scouts before `--max-
 ### Notes & Automatic Hub Dashboard Refresh (`:8100`)
 - Closed **2 full `[ ]` backlog boxes** in `handoffs/active/engineering-hygiene-backlog.md`: **`LOOP-90` (`[x]`)** and **`LOOP-82` (`[x]`)**, plus advanced `LOOP-81` (`A6-13` `requires_server` complete).
 - Ran unconditional `EPYC_INDEX_WRITER=hub python3 scripts/handoffs/index_state.py` (`--check` `0 problem(s)`), committed & pushed updated index/graph/handoff files, and ran `HUB_VIEW_GATE_QUIET_S=0 bash scripts/dashboard/refresh_hub_view.sh` (`regen=yes`, verified live via `http://127.0.0.1:8100/api/hub_view`).
+
+
+## Wrap-Up Checkpoint #14 (2026-12-02 ~11:07Z, Wave 19 — S2 Wave 12-13 C27-r7-CPU Full Sync + LOOP-89 A6-10 + Full Hub Dashboard Regen)
+
+### Summary of Completed Work
+
+| Task | Repo | Commit | Verification |
+|---|---|---|---|
+| **Priority 3: `epyc-web` S2 Wave 12–13 `C27-r7-CPU` (`287980f87`, `b10898`)** | `epyc-web` | `2e5e8fa` | Synced `data/catalog.json` (`25` levers, `0` private path leaks: Q38FN 48T 0-env `d0 pp512 455.70 / tg64 29.06` bit-exact, `d64k plain 26.97 / 2.10x`, `MTP D5 pn=19,370 41.37` peak `42.02`, DS41 `-mmp 1` `d8k q8_0 KV 14.68 +16.89%`) & `tests/browser.cjs` (`node --check` OK) + mirrored into `epyc-root/dashboard/static/amd-ai-lab/data/catalog.json` |
+| **Priority 3: SSOT `c27_r10_20261202` + multi-digit `c27_r(\d+)` audit** | `epyc-inference-research` | `d42e5175e` | Registered explicit anchor-free `c27_r10_20261202` pairing `C27-r9-GPU` (`273ee24c3`, b10890) + `C27-r7-CPU Wave 12–13` (`287980f87`, b10898), upgraded `_has_c27r5_or_newer()` regex to `c27_r(\d+)` (`int >= 5`) with `c27_r4` negative control (`23/23` `tests/test_serving_profile.py`, `--audit-registry --strict` `IN_SYNC`, `0` durability errors, `ruff` clean) |
+| **Priority 3: Lean registry & `stack_priors.yaml` recompile** | `epyc-orchestrator` | `bf46a232` | Recompiled `orchestration/model_registry.yaml`, `model_descriptors.yaml`, `derived/stack_priors.yaml`, and `docs/generated/current_stack_summary.md` (`summary: ok`, `topology_hash=e98d3fcf`) from `origin/main@d42e5175e`; `164/164` targeted registry/priors/guard pytest PASS |
+| **Wave 19 Track 3: `LOOP-89` (`A6-10`) root `tests/conftest.py` consolidation** | `epyc-orchestrator` | `435921f4` | Promoted all 6 unit-only hermetic fixtures & 4 markers into root `tests/conftest.py` and deleted `tests/unit/conftest.py` (`-76` net LOC; `112` passed, `6` skipped across unit+integration+top-level tests, `ruff` clean) |
+
+### Notes & Automatic Hub Dashboard Refresh (`:8100`)
+- All 4 repos (`epyc-web`, `epyc-inference-research`, `epyc-orchestrator`, `epyc-root` mirror) are now 100% synced through **S1 Wave 23 `C27-r9-GPU` (`273ee24c3`, b10890)** and **S2 Wave 12–13 `C27-r7-CPU` (`287980f87`, b10898)**.
+- Ran unconditional `EPYC_INDEX_WRITER=hub python3 scripts/handoffs/index_state.py` (`--check` `0 problem(s)`), committed & pushed updated index/graph/handoff/mirror files, and ran `HUB_VIEW_GATE_QUIET_S=0 bash scripts/dashboard/refresh_hub_view.sh` (`regen=yes`, verified live via `http://127.0.0.1:8100/api/hub_view`).

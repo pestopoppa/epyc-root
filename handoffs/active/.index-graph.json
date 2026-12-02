@@ -219,10 +219,10 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-02T10:58:19Z",
+  "generated_at": "2026-12-02T11:07:28Z",
   "inflow_summary": {
-    "closed_48h": 348,
-    "closed_7d": 480,
+    "closed_48h": 350,
+    "closed_7d": 482,
     "followup_48h": 11,
     "followup_7d": 113,
     "intake_48h": 32,
@@ -1998,7 +1998,7 @@
       "track": "churn pipeline"
     },
     {
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 317,
       "blocked": 0,
       "blocked_by": [],
@@ -2010,8 +2010,8 @@
       "handoff": "engineering-hygiene-backlog.md",
       "id": "RTG-22",
       "inflow": {
-        "closed_48h": 32,
-        "closed_7d": 32,
+        "closed_48h": 34,
+        "closed_7d": 34,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -2039,7 +2039,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-01",
+      "last_advanced": "2026-12-02",
       "next_action": "Land agent_hygiene_lint after D9-ack (all 7/7 LOOP-63..69 orchestrator refactors merged & closed)",
       "open": 38,
       "priority": 0.8844,

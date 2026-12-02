@@ -2,7 +2,7 @@
   "schema": "amd-ai-lab.catalog.v2",
   "as_of": "2026-12-02",
   "generated_at": "2026-12-02T08:30:00+00:00",
-  "kernel_policy": "Tracks both the frozen production kernel (v10, ffc1bac82) and the verified unified C27-r5 champion candidate (857d70ad1, build 10855; 6 atomic commits atop C27-r4 e46ef8f8a) plus Stage-4 Wave 5 (cc512e8cd, b10860), Wave 6 (ff20a60cb, b10863), Wave 7 (8cf8f289b, b10866), Wave 8 (66962c18f, b10868), Wave 9 (8301d39c9, b10871), and Wave 9b (339922d77, b10873) kernels, plus sealed S1 MI210 Waves 10–20 (up to 159cd237e) and S2 E22 CPU Waves 7b–11 receipts measured against the 339922d77 baseline in the post-2026-11-29 DDR5-5600 E22 era. In-flight hybrid milestones and pre-E22 baselines are labeled explicitly and never mixed with verified measurements. Newly sealed C27-r7-GPU (dad79160d, b10888) and C27-r7-CPU (080508230, b10893) are split stores with zero file overlap, awaiting the unified C27-r7 fold. C27-r8-GPU (d3c836d57, b10889, S1 Wave 22) advances the GPU split store with bit-exact 0-env default + opt-in GGML_HIP_I8PC=1 fast profile (27B 40.62 t/s pure / 87.67 t/s DF2). C27-r9-GPU (273ee24c3, b10890, S1 Wave 23) advances the GPU split store (35B tg64 154.25 +59.89% vs C27-r6, 27B pure 38.05 bit-exact / 41.27 I8PC=1, Ink2 np4 117.70 sum).",
+  "kernel_policy": "Tracks both the frozen production kernel (v10, ffc1bac82) and the verified unified C27-r5 champion candidate (857d70ad1, build 10855; 6 atomic commits atop C27-r4 e46ef8f8a) plus Stage-4 Wave 5 (cc512e8cd, b10860), Wave 6 (ff20a60cb, b10863), Wave 7 (8cf8f289b, b10866), Wave 8 (66962c18f, b10868), Wave 9 (8301d39c9, b10871), and Wave 9b (339922d77, b10873) kernels, plus sealed S1 MI210 Waves 10–20 (up to 159cd237e) and S2 E22 CPU Waves 7b–11 receipts measured against the 339922d77 baseline in the post-2026-11-29 DDR5-5600 E22 era. In-flight hybrid milestones and pre-E22 baselines are labeled explicitly and never mixed with verified measurements. Newly sealed C27-r7-GPU (dad79160d, b10888) and C27-r7-CPU (080508230, b10893) are split stores with zero file overlap, awaiting the unified C27-r7 fold. C27-r8-GPU (d3c836d57, b10889, S1 Wave 22) advances the GPU split store with bit-exact 0-env default + opt-in GGML_HIP_I8PC=1 fast profile (27B 40.62 t/s pure / 87.67 t/s DF2). C27-r9-GPU (273ee24c3, b10890, S1 Wave 23) advances the GPU split store (35B tg64 154.25 +59.89% vs C27-r6, 27B pure 38.05 bit-exact / 41.27 I8PC=1, Ink2 np4 117.70 sum). C27-r7-CPU Wave 12-13 (287980f87, b10898) advances the pure-CPU split store with 0-env default-ON levers (Q38FN d0 pp512 455.70 / tg64 29.06, d64k plain 26.97 / 2.10x, MTP D5 pn=19,370 41.37 t/s peak 42.02, DS41 -mmp 1 d8k q8_0 KV 14.68 +16.89%).",
   "era": {
     "id": "E22-ddr5-5600-post-20261129",
     "label": "DDR5-5600 E22 memory-bandwidth era (post-2026-11-29)",
@@ -3535,6 +3535,15 @@
     }
   ],
   "levers": [
+    {
+      "step": "C27-r7-CPU (S2 Wave 12-13)",
+      "commit": "287980f87",
+      "surface": "cpu",
+      "title": "C27-r7-CPU Sealed Champion (287980f87, b10898): S2 Wave 12-13 default-ON CPU levers (FLATSLAB repack, Q8_0 dense up+gate+SwiGLU, HC_FUSE, NC=5 router GEMM, GDN conv+L2 fuse), E22 48T Nodes 2+3",
+      "impact": "0-env bare defaults vs C27-r6: Q38FN 125B d0 pp512 455.70 (+27.97%, peak 463.33), tg64 29.06 (+4.85%, peak 29.34), greedy parity bit-exact · d64k plain 26.97 t/s (peak 27.67, +110.03% / 2.10x vs 12.84, -57s prefill) · MTP D5 (pn=19,370, f16 KV) pp 359.17 (+27.03%), tg 41.37 / 42.02 peak (+42.92% vs 28.94, 100% bit-exact) · Q38FN 8-chunk WikiText-2 PPL 2.0698 vs 2.0929 · DS41 MXFP4 -mmp 1: d0 pp512 105.08 (+8.66%), tg64 14.37 (+3.31%), d8k q8_0 KV 14.68 (+16.89%, peak 15.56), d8k f16 KV 15.40 (+3.79%, peak 15.67). Levers promoted default-ON with =0 kill-switches: GGML_CPU_REPACK_FLATSLAB, GGML_CPU_Q8_0_DENSE_UPGATE, GGML_CPU_HC_FUSE, LLAMA_KV_PREV_FAST, LLAMA_QSA_IDXK_CACHE, GGML_CPU_GDN_CONV_L2_FUSE; single-pass NC=5 AVX-512 F32 router GEMM halves MTP D5 DRAM (503.3 -> 251.7 MB/step). C27-r7-CPU (287980f87, b10898) and C27-r9-GPU (273ee24c3, b10890) are split stores with zero file overlap, awaiting the unified fold.",
+      "gate": "2,761/2,761 CPU TBO PASS + 166/166 champion-defaults + 220/220 fused-quants + 126/126 router-bf16 PASS + verify_ggml_linkage & verify_kernel_store 4/4 PASS",
+      "verdict": "KEEP"
+    },
     {
       "step": "C27-r9-GPU (S1 Wave 23)",
       "commit": "273ee24c3",

@@ -621,8 +621,8 @@
       "closed_in_file": 35,
       "guarded": 0,
       "inflow": {
-        "closed_48h": 32,
-        "closed_7d": 32,
+        "closed_48h": 34,
+        "closed_7d": 34,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -650,7 +650,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-01",
+      "last_advanced": "2026-12-02",
       "open": 38,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
