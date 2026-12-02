@@ -800,6 +800,9 @@
 ## Track: promptforge-mutation-safety-contract
 
 ### PromptForge mutation safety contract (RTG-55)
+- [ ] **MHS-13-IMPL-1** [non-inference] Implement the completed `MHS-13` design addendum in `epyc-orchestrator/scripts/autopilot/species/prompt_forge.py` behind default-off `AUTOPILOT_PROMPTFORGE_SCOPED_COMPOSER=0` (respecting `autopilot-loop-hold` `launch_only: true`): add dual-lens scoped proposals (`INV` process lens + `DOM` domain lens, consuming score-free AP-53 rejected history), `KEEP_BASE` composer (`MERGE`/`ADOPT_INV`/`ADOPT_DOM`/`KEEP_BASE` emitting `kept|revised|dropped -> edit -> evidence(count)` lines citing trajectory moments, with retry-once-then-inherit fallback), deduplicated structural pre-flight validator reusing `src/autopilot_core/mutation_guards.py` + `AP-54` fence + `AP-55` promotion helpers + `MHS-8` `screen_stamp`, and remove the `EV-14F` failure presupposition from `_build_mutation_prompt`/`_build_code_mutation_prompt`.
+      · done when: Verified unit tests pass showing byte-identical flag-off behavior, deterministic `KEEP_BASE` on `known_null_corpus.py` zero-failure fixtures, valid `MERGE` with decision lines on synthetic dual-lens failures, retry-once-then-inherit on malformed output, and fail-closed `MHS-3`/`MHS-8` rejection
+      · gate: none        · inputs: `docs/design/unified-harnessing-roadmap-20261202.md` `repos/epyc-orchestrator/scripts/autopilot/species/prompt_forge.py` `repos/epyc-orchestrator/src/autopilot_core/mutation_guards.py` `repos/epyc-orchestrator/src/autopilot_core/known_null_corpus.py`
 - [ ] **MHS-8 — tighten the apply gate to "only screened effects apply"**, since only `MutationEffect.UNSAFE`
       is refused today so `UNKNOWN` — the default on a hand-constructed `CodeMutation` — still applies; needs
       an audit of every construction site (`scripts/autopilot/species/prompt_forge.py`, apply gate)
