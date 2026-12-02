@@ -219,13 +219,13 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-02T12:19:12Z",
+  "generated_at": "2026-12-02T13:13:23Z",
   "inflow_summary": {
-    "closed_48h": 349,
-    "closed_7d": 470,
+    "closed_48h": 356,
+    "closed_7d": 471,
     "followup_48h": 11,
-    "followup_7d": 94,
-    "intake_48h": 49,
+    "followup_7d": 92,
+    "intake_48h": 32,
     "intake_7d": 122
   },
   "nodes": [
@@ -246,7 +246,7 @@
         "closed_7d": 16,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 2,
+        "intake_48h": 1,
         "intake_7d": 7,
         "open_followup_backed": 21,
         "open_intake_backed": 14,
@@ -379,7 +379,7 @@
         "closed_7d": 16,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 2,
+        "intake_48h": 1,
         "intake_7d": 6,
         "open_followup_backed": 22,
         "open_intake_backed": 5,
@@ -450,7 +450,7 @@
       "track": "episodic memory integrity"
     },
     {
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 240,
       "blocked": 0,
       "blocked_by": [],
@@ -462,11 +462,11 @@
       "handoff": "eval-tower-program.md",
       "id": "EVL-14",
       "inflow": {
-        "closed_48h": 16,
-        "closed_7d": 16,
+        "closed_48h": 17,
+        "closed_7d": 17,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 4,
+        "intake_48h": 2,
         "intake_7d": 7,
         "open_followup_backed": 27,
         "open_intake_backed": 7,
@@ -515,7 +515,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-01",
+      "last_advanced": "2026-12-02",
       "next_action": "Run EV-JUDGE-FPR-1 & EV-4b/EV-25 on stack-up; close AEI-AP-RERUN-ARM",
       "open": 34,
       "priority": 0.5376,
@@ -721,21 +721,21 @@
       "archived_closed": 518,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 546,
-      "closed_in_file": 28,
-      "dispatchable": 9,
+      "closed": 547,
+      "closed_in_file": 29,
+      "dispatchable": 8,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "rocm-kernel-authoring.md",
       "id": "INF-48",
       "inflow": {
-        "closed_48h": 21,
-        "closed_7d": 41,
+        "closed_48h": 23,
+        "closed_7d": 43,
         "followup_48h": 1,
         "followup_7d": 14,
-        "intake_48h": 7,
+        "intake_48h": 6,
         "intake_7d": 18,
-        "open_followup_backed": 8,
+        "open_followup_backed": 7,
         "open_intake_backed": 1,
         "recent_followups": [
           {
@@ -804,7 +804,7 @@
       },
       "last_advanced": "2026-12-02",
       "next_action": "Run INK2-INLINE-BIAS-COMPACT-1 1-layer r(n)+32K verify & Wave 9; probe Q8-W8-LIMITER-1 PMCs; run Q8-SERVED-CKPT-COPY-1",
-      "open": 9,
+      "open": 8,
       "priority": 0.8728,
       "priority_basis": {
         "basis": "T5 inference-ready best open item (I): RVP-RACE-1 \u2014 Measure whether the correctness gate can see a race at all (intake-2557#recor",
@@ -836,7 +836,7 @@
       "track": "rocm verify profile backend"
     },
     {
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 336,
       "blocked": 3,
       "blocked_by": [],
@@ -848,8 +848,8 @@
       "handoff": "speculative-decoding.md",
       "id": "INF-50",
       "inflow": {
-        "closed_48h": 10,
-        "closed_7d": 19,
+        "closed_48h": 11,
+        "closed_7d": 20,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 4,
@@ -915,7 +915,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-01",
+      "last_advanced": "2026-12-02",
       "next_action": "Finish POST1129-CPU-SPECDEC-RECAL d32k/96T CI95 & update model_registry.yaml; advance SPEC-PIT.1 & CAFE-3",
       "open": 29,
       "priority": 0.9769,
@@ -1224,7 +1224,7 @@
       "track": "cpu decode roofline program"
     },
     {
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 112,
       "blocked": 0,
       "blocked_by": [
@@ -1239,11 +1239,11 @@
       "handoff": "deepseek-v41-flash-evaluation.md",
       "id": "INF-77",
       "inflow": {
-        "closed_48h": 16,
-        "closed_7d": 19,
+        "closed_48h": 17,
+        "closed_7d": 20,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 3,
+        "intake_48h": 2,
         "intake_7d": 4,
         "open_followup_backed": 84,
         "open_intake_backed": 19,
@@ -1281,7 +1281,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-01",
+      "last_advanced": "2026-12-02",
       "next_action": "Finish C24-MOE-CACHE-CPUSHARE-SMOKE paired verdict (POST1129-DS41-RECHECK & MOE-CACHE-KEEP-ELDR-1 CLOSED)",
       "open": 103,
       "priority": 0.6069,
@@ -1354,7 +1354,7 @@
       "track": "conversation stack (speech)"
     },
     {
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 72,
       "blocked": 0,
       "blocked_by": [],
@@ -1366,11 +1366,11 @@
       "handoff": "quantization-and-low-bit.md",
       "id": "INF-80",
       "inflow": {
-        "closed_48h": 25,
-        "closed_7d": 27,
+        "closed_48h": 26,
+        "closed_7d": 28,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 6,
+        "intake_48h": 3,
         "intake_7d": 10,
         "open_followup_backed": 17,
         "open_intake_backed": 7,
@@ -1415,7 +1415,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-01",
+      "last_advanced": "2026-12-02",
       "next_action": "Run EXL3-LB1b-C23, EXL3-4 MFMA, GGUF-RECIPE-REFTRACES & static K-mean subtraction implementation",
       "open": 24,
       "priority": 0.8382,
@@ -1436,7 +1436,7 @@
       "track": "exl3 cpu mi210 implementation"
     },
     {
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 153,
       "blocked": 1,
       "blocked_by": [
@@ -1451,8 +1451,8 @@
       "handoff": "autokernel-akx-program.md",
       "id": "INF-82",
       "inflow": {
-        "closed_48h": 11,
-        "closed_7d": 16,
+        "closed_48h": 12,
+        "closed_7d": 17,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 2,
@@ -1518,7 +1518,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-01",
+      "last_advanced": "2026-12-02",
       "next_action": "Run AKX-P2d W3 CPU floor, AKX-P3a confirmation rows (post-hold) & AKX-ALL-3..34",
       "open": 39,
       "priority": 0.0071,
@@ -1591,7 +1591,7 @@
         "closed_7d": 1,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 1,
+        "intake_48h": 0,
         "intake_7d": 1,
         "open_followup_backed": 1,
         "open_intake_backed": 1,
@@ -1978,7 +1978,7 @@
         "closed_7d": 37,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 1,
+        "intake_48h": 0,
         "intake_7d": 2,
         "open_followup_backed": 35,
         "open_intake_backed": 0,
@@ -2037,9 +2037,9 @@
       "id": "RTG-34",
       "inflow": {
         "closed_48h": 5,
-        "closed_7d": 16,
+        "closed_7d": 10,
         "followup_48h": 0,
-        "followup_7d": 12,
+        "followup_7d": 10,
         "intake_48h": 1,
         "intake_7d": 1,
         "open_followup_backed": 10,
@@ -2127,7 +2127,7 @@
         "closed_7d": 13,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 3,
+        "intake_48h": 0,
         "intake_7d": 3,
         "open_followup_backed": 20,
         "open_intake_backed": 1,
@@ -2336,7 +2336,7 @@
         "closed_7d": 21,
         "followup_48h": 4,
         "followup_7d": 5,
-        "intake_48h": 7,
+        "intake_48h": 4,
         "intake_7d": 11,
         "open_followup_backed": 73,
         "open_intake_backed": 19,

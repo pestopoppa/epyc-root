@@ -295,3 +295,25 @@ Hybrid fan-out rule `136dd2bf0` active: Hydrogen (Low) pre-scouts before `--max-
 ### Notes & Automatic Hub Dashboard Refresh (`:8100`)
 - **ALL 11/11 Dec 2 morning intake `[non-inference]` packets (`#1`..`#11`) are now CLOSED `[x]` DONE** with zero GPU execution, zero autonomous loop launches (`op-ak-hold` / `autopilot-loop-hold` respected), and all anti-traps (`M6`, `K1`/`K2`) untouched (**16 full backlog boxes closed today**!).
 - Ran unconditional `EPYC_INDEX_WRITER=hub python3 scripts/handoffs/index_state.py` (`--check` `0 problem(s)`), committed & pushed all handoff/report/progress/index files, and ran `HUB_VIEW_GATE_QUIET_S=0 bash scripts/dashboard/refresh_hub_view.sh` (`regen=yes`, verified live via `http://127.0.0.1:8100/api/hub_view`).
+
+
+## Wrap-Up Checkpoint #21 (2026-12-02 ~13:12Z — `epyc-web` Deep-Linkable CUDA Reference Footnotes, Clean Public Polish, `C27-r11-GPU` Sync & Fastest Served Headlines)
+
+### Summary of Completed Work
+
+| Task | Repo | Commit | Verification |
+|---|---|---|---|
+| **Full `epyc-web` refresh off stale `C27-r5` labels & bandwidths** | `epyc-web`, `epyc-root` | `139d35b`, `790e9b9c2` | Updated `index.html`, `app.js` (dynamic `tracks.champion.short_label`), `data/catalog.json` (`tracks.champion`, GPU/CPU `effective_bandwidth.tiers`, `scoreboard[]`), and `tests/browser.cjs`; mirrored to `dashboard/static/amd-ai-lab/` |
+| **Deep-linkable CUDA reference footnotes (`#cuda-refs` / `#fn-...`) & public visual polish** | `epyc-web`, `epyc-root` | `ac19520`, `b699c749e` | Traced every CUDA equivalent `%` of HBM peak in `mi210_bandwidth_census.json` / `mi210-served-kernel-bandwidth-census-20261122.md`; added 7 shareable footnote anchors (`#fn-cuda-dense-gemv`..`#fn-speculative-apparent`) with clickable markers & superscripts `[1]`–`[7]` and 11 live HTTP-200 verified public citations (arXiv, GitHub Discussions `#17621`/`#11733`, Stanford Hazy Research, Cursor Engineering). Compressed verbose envelope/callout/card copy, tucked NUMA flags and modal notes into `<details>` accordions, defaulted `#breakthroughs` to top-6 headlines with 1-click expand, and added `github.com/pestopoppa/llama.cpp` links across nav/hero/modal/footer (`0` private path or `intake-*` leaks) |
+| **Advance `epyc-web` to `C27-r11-GPU` (`cf181197d`, b10892) + fastest served headlines at reasonable context + per-prompt modal breakdowns** | `epyc-web`, `epyc-root` | `68212d7`, `5c3fc1bfd` | Audited all 14 cards to show fastest **real served** performance at realistic context (eliminated synthetic `llama-bench tg64` / `d0` headlines): `Qwen3.8-27B` **`156.2 t/s`** (`np=1` peak DFlash2, with 5-regime modal breakdown separating `131–156.2` standard `n_max=15` `67.5%`-acc vs `90.1–92.4` Wave 25 hard prose `36%`-acc vs `39.0–41.8` pure), `Qwen3.6-35B-A3B` **`191.9 t/s`**, `Inkling-2-Mini` **`97.8 t/s`** (`135.1` `np=4`, `+17%` r11), `DS41 460B` **`15.9 t/s`** (`48T @ 8k`, `77%` STREAM), `Qwen3-VL-30B` **`50.6 t/s`** (`48T` served), `Q38FN 125B` **`50.0 t/s`** (`96T` / `43.2` `48T @ 19k`). Fixed `.metric strong` mid-unit wrapping (`white-space: nowrap`), validated `node --check`, `0` leaks, `0` bench headlines, mirrored to `dashboard/static/amd-ai-lab/`, and refreshed `:8100` |
+
+### Repository State at Wrap-Up (`2026-12-02 ~13:12Z`)
+- **`epyc-web` (`origin/main`):** `68212d7` (clean, pushed, `0` leaks, `28` current levers, `7` CUDA footnotes, `14` served cards)
+- **`epyc-inference-research` (`origin/main`):** `19bab3b5b` (S1 Wave 25 `C27-r11-GPU` sealed atop our `de39cd6b3` Dec 2 intake packets)
+- **`epyc-orchestrator` (`origin/main`):** `57e32bfd` (`c27_r12_20261202` BOTH-mode lean recompile + Dec 2 intake packets `#1..#4`, `#7`)
+- **`epyc-root` (`origin/main`):** Checkpoint #21 + hub index regen + live `:8100` refresh (`behind=0`)
+
+### Next Queued Items (for next session / continuation)
+1. **SSOT sync of S1 Wave 25 `C27-r11-GPU` (`cf181197d`, b10892)** into `epyc-inference-research/orchestration/model_registry.yaml` and `epyc-orchestrator` lean registry + `--numa-mode both` `stack_priors.yaml` (so all 4 repos share the exact `C27-r11-GPU` + `C27-r7-CPU W14` champion profile).
+2. **Optional private `:8100` kernel improvement dashboard view** (operator noted verbose kernel details belong on the private kernel improvement dashboard rather than public `epyc-web`).
+3. **Optional `epyc-orchestrator` hygiene queue:** `proposed/m12k-probe-write/probe-write.patch` (`src/api/routes/chat_review.py` + native pytest), `src/` 29-error ruff zero-error sweep, and 2 `scripts/` `F821` fixes.
