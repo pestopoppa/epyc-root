@@ -219,12 +219,12 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-02T11:27:56Z",
+  "generated_at": "2026-12-02T11:37:49Z",
   "inflow_summary": {
     "closed_48h": 352,
-    "closed_7d": 480,
+    "closed_7d": 471,
     "followup_48h": 11,
-    "followup_7d": 104,
+    "followup_7d": 103,
     "intake_48h": 49,
     "intake_7d": 122
   },
@@ -463,21 +463,14 @@
       "id": "EVL-14",
       "inflow": {
         "closed_48h": 16,
-        "closed_7d": 24,
+        "closed_7d": 17,
         "followup_48h": 0,
-        "followup_7d": 1,
+        "followup_7d": 0,
         "intake_48h": 4,
         "intake_7d": 7,
         "open_followup_backed": 28,
         "open_intake_backed": 7,
-        "recent_followups": [
-          {
-            "date": "2026-11-25",
-            "id": "HF-TEST-ORDER-DEP",
-            "title": "[non-inference] Make tests/integration/test_graph_harness_replay.py and tests/test_config_consol\u2026",
-            "via": "handoffs: tick HF-TOOL-PIN, HF-CRASH-CLASS, HF-DEPLOY-AN"
-          }
-        ],
+        "recent_followups": [],
         "recent_intakes": [
           {
             "date": "2026-12-02",
@@ -558,7 +551,7 @@
       "id": "INF-06",
       "inflow": {
         "closed_48h": 18,
-        "closed_7d": 34,
+        "closed_7d": 32,
         "followup_48h": 0,
         "followup_7d": 14,
         "intake_48h": 2,
@@ -1973,9 +1966,9 @@
       "archived_closed": 317,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 354,
-      "closed_in_file": 37,
-      "dispatchable": 36,
+      "closed": 355,
+      "closed_in_file": 38,
+      "dispatchable": 35,
       "domain": "routing-and-optimization",
       "guarded": 0,
       "handoff": "engineering-hygiene-backlog.md",
@@ -1987,7 +1980,7 @@
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 2,
-        "open_followup_backed": 36,
+        "open_followup_backed": 35,
         "open_intake_backed": 0,
         "recent_followups": [],
         "recent_intakes": [
@@ -2012,7 +2005,7 @@
       },
       "last_advanced": "2026-12-02",
       "next_action": "Land agent_hygiene_lint after D9-ack (all 7/7 LOOP-63..69 orchestrator refactors merged & closed)",
-      "open": 36,
+      "open": 35,
       "priority": 0.8844,
       "priority_basis": {
         "basis": "T5 inference-ready best open item (I): LOOP-25 \u2014 disk forecast in the depth alarm. Project free space from the ARMED and READY `e",

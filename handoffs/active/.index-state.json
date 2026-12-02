@@ -28,7 +28,7 @@
       "blocked": 10,
       "handoffs": 9,
       "oldest_advance": "2026-12-01",
-      "open": 376
+      "open": 375
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -133,7 +133,7 @@
       "guarded": 0,
       "inflow": {
         "closed_48h": 18,
-        "closed_7d": 34,
+        "closed_7d": 32,
         "followup_48h": 0,
         "followup_7d": 14,
         "intake_48h": 2,
@@ -636,8 +636,8 @@
     "engineering-hygiene-backlog.md": {
       "archived_closed": 317,
       "blocked": 0,
-      "closed": 354,
-      "closed_in_file": 37,
+      "closed": 355,
+      "closed_in_file": 38,
       "guarded": 0,
       "inflow": {
         "closed_48h": 36,
@@ -646,7 +646,7 @@
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 2,
-        "open_followup_backed": 36,
+        "open_followup_backed": 35,
         "open_intake_backed": 0,
         "recent_followups": [],
         "recent_intakes": [
@@ -670,7 +670,7 @@
         ]
       },
       "last_advanced": "2026-12-02",
-      "open": 36,
+      "open": 35,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -689,21 +689,14 @@
       "guarded": 1,
       "inflow": {
         "closed_48h": 16,
-        "closed_7d": 24,
+        "closed_7d": 17,
         "followup_48h": 0,
-        "followup_7d": 1,
+        "followup_7d": 0,
         "intake_48h": 4,
         "intake_7d": 7,
         "open_followup_backed": 28,
         "open_intake_backed": 7,
-        "recent_followups": [
-          {
-            "date": "2026-11-25",
-            "id": "HF-TEST-ORDER-DEP",
-            "title": "[non-inference] Make tests/integration/test_graph_harness_replay.py and tests/test_config_consol\u2026",
-            "via": "handoffs: tick HF-TOOL-PIN, HF-CRASH-CLASS, HF-DEPLOY-AN"
-          }
-        ],
+        "recent_followups": [],
         "recent_intakes": [
           {
             "date": "2026-12-02",

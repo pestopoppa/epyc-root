@@ -229,3 +229,18 @@ Hybrid fan-out rule `136dd2bf0` active: Hydrogen (Low) pre-scouts before `--max-
 ### Notes & Automatic Hub Dashboard Refresh (`:8100`)
 - Closed **2 more full `[ ]` backlog boxes** in `handoffs/active/engineering-hygiene-backlog.md`: **`LOOP-78` (`[x]`, all 20 P5 items)** and **`LOOP-89` (`[x]`, all 10 D8 items)** — **4 full LOOP boxes closed today** (`LOOP-90`, `LOOP-82`, `LOOP-78`, `LOOP-89`).
 - Ran unconditional `EPYC_INDEX_WRITER=hub python3 scripts/handoffs/index_state.py` (`--check` `0 problem(s)`), committed & pushed updated index/graph/handoff files, and ran `HUB_VIEW_GATE_QUIET_S=0 bash scripts/dashboard/refresh_hub_view.sh` (`regen=yes`, verified live via `http://127.0.0.1:8100/api/hub_view`).
+
+
+## Wrap-Up Checkpoint #17 (2026-12-02 ~11:37Z, Waves 24–25 — LOOP-83 D2 CLOSED + stack_priors BOTH-mode fix + Full Hub Dashboard Regen)
+
+### Summary of Completed Work
+
+| Task | Repo | Commit | Verification |
+|---|---|---|---|
+| **Registry fix: `stack_priors.yaml` `BOTH` mode** | `epyc-orchestrator` | `19473d75` | Recompiled `orchestration/derived/stack_priors.yaml` & `docs/generated/current_stack_summary.md` under `ORCHESTRATOR_STACK_NUMA_MODE=both`, restoring sibling ports `8080`/`8180` (`frontdoor.q0`/`q1`) |
+| **Wave 24: `LOOP-83` (`A1-07` Stage 1+2)** | `epyc-orchestrator` | `1a92588b` | Extracted `src/api/routes/dashboard_paths.py` (`DashboardPaths` + `PATHS`), pure IO-free `dashboard_insight_graph.py` (`build_insight_graph`), and 5-pass `dashboard_region_locks.py`, cutting `dashboard.py` by `-1,383` LOC (`346/346` PASS + `ruff`) |
+| **Wave 25: `LOOP-83` (`A1-07` Stage 3) CLOSED** | `epyc-orchestrator` | `85602eb4` | Extracted `src/api/routes/dashboard_autopilot.py` and `src/api/routes/dashboard_live.py` (`-2,103` more LOC from `dashboard.py`, total `-3,486` LOC across 5 plane modules), verified all 36 routes identical, added `tests/unit/test_dashboard_planes_a107.py` (`349/349` across all 19 `test_dashboard_*.py` suites PASS + `ruff`) |
+
+### Notes & Automatic Hub Dashboard Refresh (`:8100`)
+- Closed **5th full `[ ]` backlog box today** in `handoffs/active/engineering-hygiene-backlog.md`: **`LOOP-83` (`[x]`, all 12 D2 items)** (joining `LOOP-90`, `LOOP-82`, `LOOP-78`, `LOOP-89`).
+- Ran unconditional `EPYC_INDEX_WRITER=hub python3 scripts/handoffs/index_state.py` (`--check` `0 problem(s)`), committed & pushed updated index/graph/handoff files, and ran `HUB_VIEW_GATE_QUIET_S=0 bash scripts/dashboard/refresh_hub_view.sh` (`regen=yes`, verified live via `http://127.0.0.1:8100/api/hub_view`).
