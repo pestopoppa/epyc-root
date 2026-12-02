@@ -104,3 +104,17 @@ Hybrid fan-out rule `136dd2bf0` active: Hydrogen (Low) pre-scouts before `--max-
 - Noted pre-existing `test_usage_provenance.py` / `test_usage_provenance_log.py` failures (16 tests: `No backend configured for role 'worker'` on `LLMPrimitives(model_server=...)`); left untouched pending dedicated fix.
 - Verified `index_state.py --check` (`0 problem(s)`) and refreshed `:8100`.
 - Deferred operator-cadence Step 3 index pruning and Step 5 wiki compilation sweep.
+
+## Wrap-Up Checkpoint #9 (2026-12-02 ~10:23Z, Wave 14 + Full Hub Dashboard Regen)
+
+### Summary of Completed Work
+
+| Task | Repo | Commit | Verification |
+|---|---|---|---|
+| **Wave 14 Track 1: `A6-14` repoint 6 callers to existing `tests/support/`** | `epyc-orchestrator` | `83adb0c7` | Repointed 6 callers (`test_embedding_pool_cap_enforcement`, `test_embedder_placement_gate_scheduler`, `test_embedding_pool_client`, `test_prefix_index_flag_off`, `test_tool_call_parse_error_retry`, `test_launcher_artifact_integrity`) onto `tests/support/{topology,fakes,stream_fakes,artifact_helpers}`; `34/34` (+ `4/4` sync) pytest + `ruff` PASS |
+| **Wave 14 Track 2: `A6-14` `aggregation`/`coherence`/`boundary_lint` helpers** | `epyc-orchestrator` | `146386c9` | Created `tests/support/{aggregation_helpers,coherence_helpers,boundary_lint_helpers}.py`, eliminating 7 cross-test imports across 9 test files; `154/154` pytest + `ruff` PASS |
+| **Wave 14 Track 3: `A6-14` `actor_cli` & `kb_retrieval` helpers** | `epyc-orchestrator` | `43feb960` | Created `tests/support/{actor_cli_helpers,kb_retrieval_helpers}.py`, eliminating 6 cross-test imports across 6 test files; `139/139` non-asyncio pytest + `ruff` PASS |
+
+### Notes & Full Hub Dashboard Refresh (`:8100`)
+- Remaining `from tests.unit.test_*` cross-test imports dropped `40 -> 20` (`327/327` Wave 14 non-asyncio pytest + `ruff` PASS).
+- Ran unconditional `EPYC_INDEX_WRITER=hub python3 scripts/handoffs/index_state.py` (`--check` `0 problem(s)`), pushed updated index/graph/handoff files, and ran `HUB_VIEW_GATE_QUIET_S=0 bash scripts/dashboard/refresh_hub_view.sh` so `/mnt/raid0/llm/views/epyc-root-main` regenerated `.index-state.json`, `.index-graph.json`, and `data/handoff_timeline.json` (verified live via `http://127.0.0.1:8100/api/hub_view`).
