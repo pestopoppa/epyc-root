@@ -321,12 +321,13 @@
   - **Wave 21 (`ea2c4b40e`, `b10909`):** `DS41_MOE_ROUTE_FUSE`, `DS41_ROPE_CONCAT_FUSE` (`DS41 d8192 pp512 +4.94%`).
   - **Wave 22 (`93f975c87`, `b10910`):** Flattened 43× `IQ4_NL` quant, AVX-512 bit-exact `MOE_WSUM_FOLD`, in-register `Q8_K bsums`, `Q6_K ny=1` prefetch, `DS41 LID_VNNI`.
   - **Wave 23 (`9cb1c3d61`, `b10911`):** Fixed 8-wave silent CPU `GDN_SNAP_INPLACE` bug (`delta-net-base.cpp:47`, `.device == NULL`), fast parallel `PAD`, parallel AVX-512 `ARGMAX`, branchless 8-bit LSB radix `ARGSORT` + `n_tasks = MIN(nth, nrows)`. **96T full-box headline (`S2-WAVE23-Q38FN-96T-FULLBOX.json`):** `Q38FN d0 tg64 33.48 -> 35.54` (`+6.15%`, peak `35.80`, `+28.5%` vs `C27-r6`), `MTP D4 d1k 53.71 -> 64.91` (`+20.86%`, peak `65.86`, bit-exact `0x33a890e1d281`), `MTP D4 d32k 49.23 -> 62.29` (`+26.55%`, peak `63.70`, `1.99x` vs `C27-r6` `31.32`), `MTP D5 d1k 51.22 -> 65.28` (`+27.45%`, peak `65.77`, bit-exact `0x226f0ce0453d`), **`MTP D5 d32k 54.34 -> 67.04` (peak `68.22 t/s` pure CPU, `2.14x` vs `C27-r6` D4)**.
-  - **Wave 24 (`490ffc87c`, `b10912`, sealed store `/mnt/raid0/llm/kernels/builds/cpu-20261202-490ffc87c-c27r7-cpu`, `SHA256SUMS` `0x9e0433574338...`):** AVX-512 bit-exact `MEAN_D1` + `GGML_CPU_SOLO_EXT=1` (`100%` bit-exact, `+0.66% d0 tg64`, `+0.47% MTP D4 d1k` peak `56.87 t/s` on 48T; verified on 96T during in-flight `POST1129-CPU-REBASELINE`: `Q38FN tg128 35.81`, `A3B 70.06`, `VL-30B 104.72 t/s`).
-- **Staged in Worktree (Uncommitted — Ready Next):** Wave 25 (`GGML_CPU_GDN_ROW_TILE=1` in `/mnt/raid0/llm/worktrees-cow/worktrees/c27r6-s2-cpu-bw-20261201/ggml/src/ggml-cpu/ops.cpp`, `+421` lines — 96T 2× row-slab GDN parallelism + 4-row 2 KiB L1d stack tiling). Untouched during wrap-up; pending commit, unit test, and ABBA after `POST1129-CPU-REBASELINE` completes.
+  - **Wave 24 (`490ffc87c`, `b10912`, sealed store `/mnt/raid0/llm/kernels/builds/cpu-20261202-490ffc87c-c27r7-cpu`, `SHA256SUMS` `0x9e0433574338...`):** AVX-512 bit-exact `MEAN_D1` + `GGML_CPU_SOLO_EXT=1` (`100%` bit-exact, `+0.66% d0 tg64`, `+0.47% MTP D4 d1k` peak `56.87 t/s` on 48T; verified on 96T in closed `POST1129-CPU-REBASELINE`: `Q38FN tg128 35.81`, `A3B 70.06`, `VL-30B 104.72 t/s`).
+- **Staged in Worktree (Uncommitted — Ready Next):** Wave 25 (`GGML_CPU_GDN_ROW_TILE=1` in `/mnt/raid0/llm/worktrees-cow/worktrees/c27r6-s2-cpu-bw-20261201/ggml/src/ggml-cpu/ops.cpp`, `+421` lines — 96T 2× row-slab GDN parallelism + 4-row 2 KiB L1d stack tiling). Untouched during wrap-up; pending commit, unit test, and ABBA next.
 
-### 2. Dashboard Boxes Closed `[x]` Today (9/9 Verified) & In-Flight Work
+### 2. Dashboard Boxes Closed `[x]` Today (10/10 Verified)
 | Box ID | Handoff | Verdict | Evidence / EIR Commit |
 |---|---|---|---|
+| `POST1129-CPU-REBASELINE` | `cpu-decode-roofline-program.md` | `[x] KEEP GGML_NOHUGEPAGE_PROCESS=1` (`preflight 544.7 GB/s`, `peak 56.4C`, `+8.7%/+12.4%/+6.8%` 48T ABBA, 96T `35.81/70.06/104.72`, served `d1k/d8k/d32k`) | `8131d231e` |
 | `SPEC-PARD-ALPHA-CPU-CHECK-1` | `speculative-decoding.md` | `[x] NO-GO` (stop-on-futility) | `0x81436640db32` |
 | `POST1129-CPU-NONWEIGHT-LEVERS` | `cpu-decode-roofline-program.md` | `[x] KEEP` `LLAMA_KV_PREV_FAST` + `GGML_CPU_TOPK_SELECT` | `c1b0976b5` |
 | `AKX-ALL-13a` | `autokernel-akx-program.md` | `[x] KEEP_PRODUCTION -t 96` | `81be72f38` |
@@ -336,9 +337,9 @@
 | `WRAP-8` | `cpu-decode-roofline-program.md` | `[x] DROP_FUTILITY` (geomean `1.00006x`) | `7b1111938` |
 | `Q38P-2` | `cpu-decode-roofline-program.md` | `[x] DROP` (`-6.32%`, `alpha -9.51 pp`) | `7b59c755b` |
 | `XFER-4b` | `cpu-decode-roofline-program.md` | `[x] DROP` (`pp256 -2.0% / pp512 -1.9% / pp2048 -0.5%`) | `4e7090f6e` |
-- **In-Flight (Stays `[ ]` OPEN):** `POST1129-CPU-REBASELINE` (`cpu-decode-roofline-program.md:66`) currently running on `fullbox-96t` (`task-3090`, sealed Wave 24 `cpu-20261202-490ffc87c-c27r7-cpu/bin`).
+- **Closed `POST1129-CPU-REBASELINE` Receipt (`epyc-inference-research` `8131d231e`, `POST1129-CPU-REBASELINE-WAVE24-48T-96T.json`):** `preflight_membw.sh` PASS (`544.7 GB/s` read-sum, `548.7 GB/s` gemv-2560, `333.7 GB/s` triad, `q0..q3 = 114.8/123.5/124.1/119.1 GB/s`, `peak_sensor_c = 56.4C`); 48T `NOHUGEPAGE=0|1` ABBA (`Q38FN +8.7%` `29.10->31.63`, `A3B +12.4%` `53.65->60.30` & `pp512 +56.5%` `703.8->1,101.3`, `VL-30B +6.8%` `85.01->90.79`); 96T `tg128`/`pp512` (`Q38FN 35.81/531.45`, `A3B 70.06/1,138.97`, `VL-30B 104.72/1,304.00`); served `d1k/d8k/d32k`: `Q38FN` (`48T` `50.98/50.61/50.94`, `96T` `58.23/68.37/60.50`), `A3B` (`48T` `75.43/68.84/44.92`, `96T` `87.95/72.67/44.91`), `VL-30B` (`48T` `77.25/63.76/36.62`, `96T` `84.59/71.96/45.84 t/s`).
 
 ### 3. Repo & Hygiene Reconciliation
-- `epyc-inference-research` (`main`, `b35062f87`): clean, `0/0` vs `origin/main`.
+- `epyc-inference-research` (`main`, `8131d231e`): clean, `0/0` vs `origin/main`.
 - `c27r6-s2-cpu-bw-20261201` (`experimental/c27r6-s2-cpu-bw-20261201`, `490ffc87c`): `0/0` vs `fork`, plus intentional staged-uncommitted Wave 25 `ops.cpp` (`+421` lines).
 - `epyc-root` (`main`): reconciled stale status headers in `CURRENT-CAMPAIGN.md`, `cpu-decode-roofline-program.md`, `kernel-champion-and-promotion.md`, `2026-12-02-antigravity-cpu-bw.md`, and `2026-12-02.md`; `index_state.py --check` `0 problem(s)`. Note: `handoffs/active/inference-research-index.md` hand-written `Next action` rows for `INF-70` & `INF-50` prepared for owning-session refresh (`wrap-up.md` Step 3).
