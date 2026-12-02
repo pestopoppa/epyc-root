@@ -4,7 +4,7 @@
       "blocked": 6,
       "handoffs": 12,
       "oldest_advance": "2026-11-29",
-      "open": 381
+      "open": 380
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -1283,7 +1283,7 @@
       "closed_in_file": 2,
       "guarded": 0,
       "inflow": {
-        "closed_48h": 1,
+        "closed_48h": 0,
         "closed_7d": 1,
         "followup_48h": 0,
         "followup_7d": 1,
@@ -1434,17 +1434,17 @@
     "rocm-kernel-authoring.md": {
       "archived_closed": 518,
       "blocked": 0,
-      "closed": 543,
-      "closed_in_file": 25,
+      "closed": 544,
+      "closed_in_file": 26,
       "guarded": 0,
       "inflow": {
         "closed_48h": 22,
-        "closed_7d": 44,
+        "closed_7d": 43,
         "followup_48h": 1,
-        "followup_7d": 23,
+        "followup_7d": 20,
         "intake_48h": 7,
         "intake_7d": 16,
-        "open_followup_backed": 8,
+        "open_followup_backed": 7,
         "open_intake_backed": 1,
         "recent_followups": [
           {
@@ -1518,8 +1518,8 @@
           }
         ]
       },
-      "last_advanced": "2026-12-01",
-      "open": 9,
+      "last_advanced": "2026-12-02",
+      "open": 8,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
