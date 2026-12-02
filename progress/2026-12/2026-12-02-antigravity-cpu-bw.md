@@ -268,3 +268,6 @@
   - `DS41`: `d8192 q8_0 KV pp512 83.52 -> 85.16 (+1.96%, peak 85.44)`, `tg32 14.77 -> 14.91 (+0.98%, peak 14.97)`; all 9 DS41 shards (`501.6 GB`) evicted.
 - **Permanent Sealed Store & Gates:** `/mnt/raid0/llm/kernels/builds/cpu-20261202-93f975c87-c27r7-cpu/` (`llama_version 10910`, `93f975c873002b283961e7cb4bea62822d468893`, `SHA256SUMS` `eaed8dd7dedf2ea69e0f8839cc1abd92efb7c0a46b3c81442f9bf26d7531fa87`, `verify_ggml_linkage.sh` 4/4 PASS, `verify_kernel_store.sh` 4/4 PASS, `test-c27r6-champion-defaults` 174/174, `test-cpu-35g-fused-quants` 220/220).
 - Updated `C27-r7-cpu.serving-config.json`, `kernel-champion-and-promotion.md`, and `2026-12-02.md`.
+- **E22 96T Full-Box Headline Receipt vs `C27-r6` (`epyc-inference-research` `aaa820ed0`, `S2-WAVE22-Q38FN-DS41-96T-FULLBOX.json`):**
+  - `Q38FN`: `d0 pp512 422.5 -> 552.7 (+30.8%) / pp2048 405.4 -> 537.8 (+32.7%) / tg64 27.65 -> 34.33 (+24.2%)`; `MTP D4 d1k pp 351.2 -> 423.7 (+20.6%) / tg 50.57 -> 51.26 (+1.4%)`; `d32k pp 291.7 -> 354.8 (+21.7%) / tg 31.32 -> 54.42 (+73.8%, peak 54.89)`.
+  - `DS41`: `d0 153.3/18.74 -> 155.5/19.03`; `d8192 q8_0 KV pp512 121.4 -> 123.2 (+1.5%) / tg32 16.83 -> 18.92 (+12.4%, peak 19.96)`.
