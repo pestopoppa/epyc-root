@@ -7,7 +7,7 @@
     <title>AMD AI Lab · Verified EPYC 9655 + Instinct MI210 Status &amp; Benchmarks</title>
     <meta
       name="description"
-      content="Outward-facing status and verified serving speeds for AMD EPYC 9655 + Instinct MI210 across frozen production v10 and unified C27-r5 champion candidate kernels."
+      content="Outward-facing status and verified serving speeds for AMD EPYC 9655 + Instinct MI210 across frozen production v10 and sealed C27-r10-GPU / C27-r7-CPU Wave 14 champion candidate kernels."
     />
     <link rel="stylesheet" href="styles.css" />
   </head>
@@ -39,13 +39,13 @@
       <main id="top">
         <section class="hero">
           <div class="eyebrow">
-            <span class="dot"></span> EPYC 9655 + INSTINCT MI210 / PRODUCTION v10 &amp; C27-r5 CANDIDATE
+            <span class="dot"></span> EPYC 9655 + INSTINCT MI210 / PRODUCTION v10 &amp; C27-r10-GPU / C27-r7-CPU CANDIDATES
           </div>
           <h1>More AI.<br /><em>From your AMD hardware.</em></h1>
           <p>
             Verified local inference on one AMD EPYC 9655 and one 64 GiB Instinct MI210.
             Every card tracks both our <strong>frozen production v10 kernel</strong> and
-            our <strong>unified C27-r5 champion candidate</strong> in the post-2026-11-29
+            our <strong>latest sealed C27-r10-GPU (<code>932491382</code>) &amp; C27-r7-CPU Wave 14 (<code>1818711cf</code>) champion candidates</strong> in the post-2026-11-29
             DDR5-5600 <code>E22</code> memory-bandwidth era.
           </p>
           <div class="hero-foot">
@@ -54,7 +54,7 @@
             >
             <div class="track-pills" data-track-pills>
               <span class="track-pill prod">Production: v10 (ffc1bac82)</span>
-              <span class="track-pill cand">Candidate: C27-r5 (857d70ad1)</span>
+              <span class="track-pill cand">Candidate: C27-r10-GPU / C27-r7-CPU W14 (932491382 / 1818711cf)</span>
             </div>
           </div>
           <div class="hero-art" aria-hidden="true">
@@ -88,7 +88,7 @@
               <span class="eyebrow">HARDWARE ROOFLINE &amp; EFFECTIVE BANDWIDTH · VERIFIED LIVE</span>
               <h2>Physical wire ceilings vs achieved kernel bandwidth.</h2>
             </div>
-            <span class="muted" data-as-of>DDR5-5600 E22 era · November 2026</span>
+            <span class="muted" data-as-of>DDR5-5600 E22 era · December 2026</span>
           </div>
           <div class="envelope-grid" data-envelope-grid>
             <p role="status">Loading hardware roofline…</p>
@@ -101,7 +101,7 @@
               <span class="eyebrow">VERIFIED SERVING SPEEDS</span>
               <h2>The hardware. The recipe. The result.</h2>
             </div>
-            <span class="muted">Paired-prompt v10 vs C27-r5 comparisons</span>
+            <span class="muted">Paired-prompt v10 vs Champion Candidate comparisons</span>
           </div>
           <div class="toolbar">
             <div class="toolbar-left">
@@ -120,7 +120,7 @@
                 <button data-track="both" class="active" aria-pressed="true">
                   Both tracks</button
                 ><button data-track="champion" aria-pressed="false">
-                  C27-r5 Candidate</button
+                  C27-r10 / W14 Candidate</button
                 ><button data-track="production" aria-pressed="false">
                   Frozen v10
                 </button>
@@ -147,7 +147,7 @@
             <p role="status">Loading model benchmarks…</p>
           </div>
           <p class="catalog-note" data-prompt-note>
-            Open a model for its depth breakdown, paired v10 vs C27-r5 comparison,
+            Open a model for its depth breakdown, paired v10 vs champion candidate comparison,
             and historical KV matrices. Rates from different recipes are kept separate.
           </p>
         </section>
@@ -155,7 +155,7 @@
         <section id="breakthroughs" class="breakthroughs">
           <div class="section-title">
             <div>
-              <span class="eyebrow">HOW WE GOT HERE · C27-r5 ← v1 KERNEL TIMELINE</span>
+              <span class="eyebrow">HOW WE GOT HERE · C27-r10-GPU / C27-r7-CPU W14 ← v1 KERNEL TIMELINE</span>
               <h2>Verified kernel breakthroughs behind the gains.</h2>
             </div>
             <span class="muted" data-levers-status>Latest breakthroughs · expand to step back through v1</span>
@@ -209,12 +209,12 @@
             <h2>The number is only<br />half the story.</h2>
           </div>
           <div>
-            <h3>Production v10 vs C27-r5 candidate</h3>
+            <h3>Production v10 vs C27-r10-GPU / C27-r7-CPU candidates</h3>
             <p>
               Production stays intentionally frozen on <code>v10</code> (<code>ffc1bac82</code>)
-              while new GPU and CPU optimizations accumulate on the unified
-              <code>C27-r5</code> candidate branch (<code>857d70ad1</code>, build <code>10855</code>)
-              and Stage-4 Wave 5–9b (<code>cc512e8cd</code>..<code>339922d77</code>, build <code>10873</code>), S1 MI210 Waves 10–20 (<code>159cd237e</code>) and S2 E22 CPU Waves 7b–11.
+              while new GPU and CPU optimizations advance across our sealed split-store champions:
+              <strong><code>C27-r10-GPU</code></strong> (<code>932491382</code>, build <code>10891</code>, S1 Wave 24)
+              and <strong><code>C27-r7-CPU Wave 14</code></strong> (<code>1818711cf</code>, build <code>10901</code>, 28 atomic commits atop <code>C27-r6</code> <code>339922d77</code>).
               Both tracks are displayed side by side so verified gains are transparent prior to
               <code>v11</code> promotion.
             </p>

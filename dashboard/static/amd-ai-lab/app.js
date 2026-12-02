@@ -222,7 +222,7 @@ function primaryHeadline(row) {
   }
   const champShort =
     (catalog && catalog.tracks && catalog.tracks.champion && catalog.tracks.champion.short_label) ||
-    "C27-r5 Candidate";
+    "C27-r10 / W14 Candidate";
   return {
     value: row.candidate_display || row.v10_display || "—",
     label:
@@ -273,7 +273,12 @@ function renderLaneBox(title, v10Val, candVal) {
         "<div><small>Frozen v10</small><b>" +
         esc(v10Val || "—") +
         "</b></div>" +
-        '<div><small>C27-r5</small><b class="cand">' +
+        '<div><small>' +
+        esc(
+          (catalog && catalog.tracks && catalog.tracks.champion && catalog.tracks.champion.short_label) ||
+            "C27-r10 / W14",
+        ) +
+        '</small><b class="cand">' +
         esc(candVal || "—") +
         "</b></div>" +
       "</div>" +
@@ -500,7 +505,7 @@ function renderLevers() {
     const nextEra = hasMore ? leverEras[historyStage] : null;
     const nextLabel =
       historyStage === 0
-        ? "Expand Stage-4 Wave 5–9b + S1 W10–20 / S2 W7b–11, C27-r5, C27-r4, C27-r3, C26 & C25 detail → older generations"
+        ? "Expand C27-r10-GPU / C27-r7-CPU W14 + Stage-4 Wave 5–9b, C27-r5..r3, C26 & C25 detail → older generations"
         : nextEra
           ? "Show older improvements (+" +
             (nextEra.items ? nextEra.items.length : 0) +
@@ -513,8 +518,8 @@ function renderLevers() {
       '<span class="muted">' +
       esc(
         hasMore
-          ? "Step back progressively from S1 W10–20 / S2 W7b–11 → Wave 7–9b → Wave 5/6 → C27-r5 → C27-r4 → C27-r3 → C26 → C25 → C24..C1 → v10 → v9..v1"
-          : "Full kernel improvement timeline displayed (S1 Waves 10–20 / S2 Waves 7b–11 + Stage-4 Wave 5–9b back to initial EPYC v1 fork)",
+          ? "Step back progressively from C27-r10-GPU / C27-r7-CPU W14 → C27-r9..r7 → Wave 5–9b → C27-r5..r3 → C26 → C25 → C24..C1 → v10 → v9..v1"
+          : "Full kernel improvement timeline displayed (C27-r10-GPU / C27-r7-CPU W14 back to initial EPYC v1 fork)",
       ) +
       "</span>" +
       '<div class="levers-footer-actions">' +
@@ -637,7 +642,12 @@ function renderCtxNpMatrix(row) {
         '">Both (v10 + Cand)</button>' +
         '<button data-mtrack="champion" class="' +
         (matrixTrack === "champion" ? "active" : "") +
-        '">C27-r5 only</button>' +
+        '">' +
+        esc(
+          (catalog && catalog.tracks && catalog.tracks.champion && catalog.tracks.champion.short_label) ||
+            "Champion",
+        ) +
+        " only</button>" +
         '<button data-mtrack="production" class="' +
         (matrixTrack === "production" ? "active" : "") +
         '">Frozen v10 only</button>' +
@@ -746,7 +756,12 @@ function renderCompareBars(row) {
       '%"></div></div><strong>' +
       esc(row.v10_display) +
       "</strong></div>" +
-      '<div class="bar-row"><span>C27-r5 Candidate</span><div class="bar-track"><div class="bar cand" style="width:' +
+      '<div class="bar-row"><span>' +
+      esc(
+        (catalog && catalog.tracks && catalog.tracks.champion && catalog.tracks.champion.short_label) ||
+          "C27-r10 / W14 Candidate",
+      ) +
+      '</span><div class="bar-track"><div class="bar cand" style="width:' +
       ((b / top) * 100).toFixed(1) +
       '%"></div></div><strong style="color:var(--mint)">' +
       esc(row.candidate_display) +
@@ -818,7 +833,12 @@ function renderDetail() {
       renderCompareBars(selected) +
       "<h3>Key configurations summary</h3>" +
       '<div class="table-scroll"><table class="data-table performance-grid">' +
-        "<thead><tr><th>Configuration / Context Cell</th><th>Frozen Production v10</th><th>Unified C27-r5 Candidate</th></tr></thead>" +
+        "<thead><tr><th>Configuration / Context Cell</th><th>Frozen Production v10</th><th>" +
+        esc(
+          (catalog && catalog.tracks && catalog.tracks.champion && catalog.tracks.champion.short_label) ||
+            "C27-r10 / W14 Candidate",
+        ) +
+        "</th></tr></thead>" +
         "<tbody>" +
         depthRows +
         "</tbody></table></div>" +
