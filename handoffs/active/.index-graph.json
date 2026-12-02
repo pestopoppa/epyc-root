@@ -219,14 +219,14 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-02T11:07:28Z",
+  "generated_at": "2026-12-02T11:16:57Z",
   "inflow_summary": {
     "closed_48h": 350,
-    "closed_7d": 482,
+    "closed_7d": 479,
     "followup_48h": 11,
-    "followup_7d": 113,
+    "followup_7d": 107,
     "intake_48h": 32,
-    "intake_7d": 110
+    "intake_7d": 105
   },
   "nodes": [
     {
@@ -468,9 +468,9 @@
         "closed_48h": 16,
         "closed_7d": 24,
         "followup_48h": 0,
-        "followup_7d": 7,
+        "followup_7d": 1,
         "intake_48h": 3,
-        "intake_7d": 7,
+        "intake_7d": 6,
         "open_followup_backed": 27,
         "open_intake_backed": 7,
         "recent_followups": [
@@ -479,30 +479,6 @@
             "id": "HF-TEST-ORDER-DEP",
             "title": "[non-inference] Make tests/integration/test_graph_harness_replay.py and tests/test_config_consol\u2026",
             "via": "handoffs: tick HF-TOOL-PIN, HF-CRASH-CLASS, HF-DEPLOY-AN"
-          },
-          {
-            "date": "2026-11-25",
-            "id": "HF-TOOL-PIN",
-            "title": "[non-inference] Pin orchestrator tool/REPL subprocesses (child_lane, code_search, external_acces\u2026",
-            "via": "handoffs: file six rowflow-lesson boxes (HF-TOOL-PIN, HF"
-          },
-          {
-            "date": "2026-11-25",
-            "id": "HF-CRASH-CLASS",
-            "title": "[non-inference] Classify a dropped connection as candidate_crash when the role server log shows \u2026",
-            "via": "handoffs: file six rowflow-lesson boxes (HF-TOOL-PIN, HF"
-          },
-          {
-            "date": "2026-11-25",
-            "id": "HF-DEPLOY-ANCESTRY",
-            "title": "[non-inference] Refuse an API reload to a code ref that is not a descendant of the last-deployed\u2026",
-            "via": "handoffs: file six rowflow-lesson boxes (HF-TOOL-PIN, HF"
-          },
-          {
-            "date": "2026-11-25",
-            "id": "HF-AP-WAKE",
-            "title": "[non-inference] Push autopilot health-degraded, smoke-fail and consecutive-failure alerts to a c\u2026",
-            "via": "handoffs: file six rowflow-lesson boxes (HF-TOOL-PIN, HF"
           }
         ],
         "recent_intakes": [
@@ -591,7 +567,7 @@
         "followup_48h": 0,
         "followup_7d": 16,
         "intake_48h": 1,
-        "intake_7d": 8,
+        "intake_7d": 6,
         "open_followup_backed": 40,
         "open_intake_backed": 5,
         "recent_followups": [
@@ -766,11 +742,11 @@
       "id": "INF-48",
       "inflow": {
         "closed_48h": 21,
-        "closed_7d": 43,
+        "closed_7d": 42,
         "followup_48h": 1,
         "followup_7d": 16,
         "intake_48h": 4,
-        "intake_7d": 16,
+        "intake_7d": 15,
         "open_followup_backed": 7,
         "open_intake_backed": 1,
         "recent_followups": [
@@ -896,7 +872,7 @@
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 1,
-        "intake_7d": 10,
+        "intake_7d": 9,
         "open_followup_backed": 14,
         "open_intake_backed": 13,
         "recent_followups": [
@@ -2073,7 +2049,7 @@
       "id": "RTG-34",
       "inflow": {
         "closed_48h": 5,
-        "closed_7d": 21,
+        "closed_7d": 19,
         "followup_48h": 0,
         "followup_7d": 20,
         "intake_48h": 1,

@@ -194,3 +194,22 @@ Hybrid fan-out rule `136dd2bf0` active: Hydrogen (Low) pre-scouts before `--max-
 ### Notes & Automatic Hub Dashboard Refresh (`:8100`)
 - All 4 repos (`epyc-web`, `epyc-inference-research`, `epyc-orchestrator`, `epyc-root` mirror) are now 100% synced through **S1 Wave 23 `C27-r9-GPU` (`273ee24c3`, b10890)** and **S2 Wave 12–13 `C27-r7-CPU` (`287980f87`, b10898)**.
 - Ran unconditional `EPYC_INDEX_WRITER=hub python3 scripts/handoffs/index_state.py` (`--check` `0 problem(s)`), committed & pushed updated index/graph/handoff/mirror files, and ran `HUB_VIEW_GATE_QUIET_S=0 bash scripts/dashboard/refresh_hub_view.sh` (`regen=yes`, verified live via `http://127.0.0.1:8100/api/hub_view`).
+
+
+## Wrap-Up Checkpoint #15 (2026-12-02 ~11:16Z, Waves 20–21 — S1 Wave 24 C27-r10-GPU Full Sync + 5 LOOP-78 P5 Items + Full Hub Dashboard Regen)
+
+### Summary of Completed Work
+
+| Task | Repo | Commit | Verification |
+|---|---|---|---|
+| **Wave 20 Track 1: `LOOP-78` (`B2-01`/`B2-10`)** | `epyc-orchestrator` | `1d8d8840` | Extracted `_drain_scorer_parse_stats()` so `_aggregate_decision_partitions` drains once and preserves parse-failure counts (`parse_failure_scope="full_batch"`), and wired explicit `EVAL_NO_PROGRESS_TIMEOUT` / `EVAL_ORPHAN_CONTAMINATION` / `EVAL_BACKEND_DRAIN_UNPROVEN` infra reasons (`101/101` PASS + `ruff`) |
+| **Wave 20 Track 2: `LOOP-78` (`B5-14`)** | `epyc-orchestrator` | `8cb5a5d4` | Created `src/autopilot_core/journal_fields.py` (`parse_ts`, `trial_id_of`, `as_float`) and deduplicated timestamp/row parsers across 7 core modules + `dashboard.py` + `tests/unit/test_journal_fields.py` (`95/95` PASS + `ruff`) |
+| **Wave 20 Track 3: `LOOP-78` (`B3-09`)** | `epyc-orchestrator` | `edacb9ea` | Eliminated `_autopilot_attr` and all `sys.modules` back-reach from `scripts/autopilot/actions.py` via `_ActionContext.seq_hooks` (`301/301` PASS incl. size ratchet + `ruff`) |
+| **Wave 21 Track 1: `epyc-web` S1 Wave 24 `C27-r10-GPU` (`932491382`, `b10891`)** | `epyc-web` | `3923912` | Synced `data/catalog.json` (`26` levers, `0` private path leaks: Ink2+dspark np1 `95.47 +24.87%` via capture-scoped `q8_1` producer cache & 3.2x argmax, 27B+DF2 `90.08`/`186.54`, 27B pure `38.65` bit-exact / `41.84` `I8PC=1`, 35B-MTP `149.90`/`335.56`) & `tests/browser.cjs` (`node --check` OK) + mirrored into `epyc-root/dashboard/static/amd-ai-lab/data/catalog.json` |
+| **Wave 21 Track 2: SSOT `c27_r11_20261202`** | `epyc-inference-research` | `137b3da8c` | Registered explicit anchor-free `c27_r11_20261202` pairing S1 Wave 24 `C27-r10-GPU` (`932491382`, b10891) + S2 Wave 12–13 `C27-r7-CPU` (`287980f87`, b10898) (`23/23` `tests/test_serving_profile.py`, `--audit-registry --strict` `IN_SYNC`, `0` durability errors, `ruff` clean) |
+| **Wave 21 Track 3: `LOOP-78` (`B2-M1`) + Lean registry recompile** | `epyc-orchestrator` | `bd0a1bb3`, `e6dfd185` | Added `decision_question_outcomes()` in `measurement_guards.py` wired into `paired_stats.py`, `sequential_verdict.py`, and `autopilot.py` (6 suites + `ruff` PASS); recompiled lean registry, descriptors, `stack_priors.yaml`, and `current_stack_summary.md` (`summary: ok`, `topology_hash=e98d3fcf`) from `origin/main@137b3da8c` (`164/164` PASS) |
+
+### Notes & Automatic Hub Dashboard Refresh (`:8100`)
+- All 4 repos are now 100% synced through **S1 Wave 24 `C27-r10-GPU` (`932491382`, b10891)** and **S2 Wave 12–13 `C27-r7-CPU` (`287980f87`, b10898)**.
+- `LOOP-78` (`P5`) now has only 4 remaining items (`B2-18`, `B2-13`/`B2-06`, `B2-14`, `B2-07`).
+- Ran unconditional `EPYC_INDEX_WRITER=hub python3 scripts/handoffs/index_state.py` (`--check` `0 problem(s)`), committed & pushed updated index/graph/handoff/mirror files, and ran `HUB_VIEW_GATE_QUIET_S=0 bash scripts/dashboard/refresh_hub_view.sh` (`regen=yes`, verified live via `http://127.0.0.1:8100/api/hub_view`).
