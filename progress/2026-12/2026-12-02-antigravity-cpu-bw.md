@@ -144,15 +144,31 @@
   - `d8k f16 KV` Zero-Concat ABBA: `A_sealed 69.16/15.45` -> `zc0 69.49/16.06 (+3.98%)` -> **`zc1` (`LLAMA_DSV41_ZERO_CONCAT=1`): `pp 71.09 (+2.79%) / tg 16.26 (+5.26%)`**.
   - `d8k q8_0 KV`: `A_sealed 105.94/14.01` -> **`pp 115.25 (+8.78%) / tg 15.76 (+12.55%)`**.
 
-## Wave 10 Landed Commits (`experimental/c27r6-s2-cpu-bw-20261201`)
+## Wave 10 & Wave 11 Landed Work & E22 Receipts (`experimental/c27r6-s2-cpu-bw-20261201`)
 
 17. **`915344a3d` — `cpu: HC_FUSE V2.1 process-wide 8-entry LRU cache, 64B-aligned AVX-512 COMBINE, L1 SCALE_SILU`**
     - Moved `HC_FUSE` plan cache to a process-wide mutex-guarded 8-entry LRU cache with `active_refs` (survives `llama-server` disposable threadpools), aligned `HC_FUSE_COMBINE` to 64B (`n16`) with bit-exact AVX-512 mul+add (eliminates 4,512 false-sharing bounces/tok), and pinned `N <= 1024` `HC_FUSE_SCALE_SILU` to core 0 L1d (eliminates 1,940 cross-CCD bounces/tok); `test-hc-fuse-plan` PASS, `test-cpu-hc-fuse` ALL OK.
 18. **`ab8155573` — `cpu: Q38FN d64k QSA speedups (MT SCALE, mrope n_dims, AVX-512 F16->F32, fused RELU+SUM_ROWS, dead QSA mask elision)`**
     - Parallelized `GGML_OP_SCALE` (`nrows>1, ne>=16384`), fixed `ggml_mrope_cache_init` 2× trig loop (`cache_dims = is_vision ? ne0 : n_dims`), hoisted `qsa_mask_f32` cast once per graph + zero-copy `n_tps==1` reshape around `get_rows(cell_blk)`, added multi-threaded AVX-512 `dup_flt<f16,f32>`, fused `RELU->PERMUTE->CONT->SUM_ROWS` in `ggml_cpu_try_fuse_ops`, and elided 48 dead O(n_kv) QSA mask ops (`FILL/SET_ROWS/ADD`) under `FA_SPARSE_TOPK=1`; `157/157` champion defaults + `911/911` `SCALE/CPY/ROPE/SUM_ROWS` + `test-lsa-cpu` + `test-fa-sparse-topk` PASS.
+19. **Wave 11A+11B+11C (staged in `$WT`, awaiting DS41 ABBA before final `ny=1` default commit):**
+    - **11A (`quants.h`, `arch/x86/quants.c`, `ggml-cpu.c`, `iqk_gemm_legacy_quants.cpp`)**: Switched `iqk` `Q8_0` `ny=2..8` default from 16-row `zmm_fused` (768 streams @ 48T!) to K-paired `kpaired<2, 2..6>` / `<1, 7..8>` (`GGML_IQK_Q8_0_ZMM_ROWS=1|2|4|16`) and added 1-row XOR-0x80 ZMM pre-packed-`y` `Q8_0` GEMV (`GGML_CPU_Q8_0_4ROW_ZMM=4`).
+    - **11B (`ops.cpp`, `hc-fuse-cpu.cpp`)**: `GATED_DELTA_NET` read-only Pass 1 (saves `108 MiB/tok` plain / `540 MiB/step` MTP) + non-temporal `_mm512_stream_ps` for linear MTP `curr_state_o` snapshots (saves `540 MiB/step` RFO reads + L3 thrash); zero-heap-allocation flat-array `HC_FUSE V2.2` CPU planner (`hc_fast_planner`, cuts `d64k` cache-miss replan from `~3.0 ms` to `<0.08 ms`); templated `mul_mat_f32_avx512_tile<20/16/12/8/4>` with `BR=16`-row L1D staging (eliminates 3× `pooled` re-read & 64 KiB 20-way L1D set aliasing at `ne11=20`).
+    - **11C (`deepseek41.cpp`, `ops.cpp`)**: Moved DS41 `ggml_cast(comp_k)` before `reshape_4d` (`ne01=512` across 48T instead of `ne01=1` Thread 0); multi-threaded AVX-512 `F32→F16` cast; 512-bit ZMM paired-block XOR-0x80 `mqa512` `Q8_0` scoring + `fa_sp_vacc_q8` prefetch + F16 `+768` prefetch; `LIGHTNING_INDEXER` `TBLK=4→8`.
+    - **Verification (`2,761/2,761` CPU `test-backend-ops` + 7 unit suites PASS):** `MUL_MAT q8_0` (`3×513`), `MUL_MAT f32` (`218`), `MUL_MAT_ID q8_0` (`81`), `GATED_DELTA_NET` (`329`), `CPY` (`449`), `FLASH_ATTN_EXT hsk=512` (`113`), `test-hc-fuse-plan`, `test-cpu-hc-fuse`, `test-qsa-idxk-cache`, `test-kv-prev-tokens` (`3000/3000`), `test-c27r6-champion-defaults` (`157/157`), `test-lsa-cpu`, `test-fa-sparse-topk`.
 
-## Next Wave (DS41 Wave 8+9 ABBA + Q38FN MTP D5 Wave 9 + Wave 10 — Active)
+### Wave 6–7 E22 Receipts (`epyc-inference-research/data/c26-campaign-20261130/`)
 
-1. Complete DS41 48T Wave 8+9 ABBA (`S2-WAVE9-DS41-48T-NODES23.json`: `MXFP4_NY1_ROWS=1 vs 2 vs 4` + Two-Segment Zero-Concat `mqa512`).
-2. Benchmark Wave 9 on `Q38FN 125B + MTP D5` at `d32k` & `d64k` (`ny=5` zero-spill `IQ4_XS` ZMM + `IQ3_S` VBMI + `TOPK_EXACT=2` + `HC_FUSE` V2).
-3. Wave 10: attack remaining `~24.8 ms/tok` QSA `d64k` overhead on Q38FN + fix `HC_FUSE` V2 decode cache hit rate at `d64k`.
+- **`S2-WAVE10-Q38FN-48T-NODES23.json` (`153aef8f2`):** 48T `Q38FN` (`--interleave=all`, `-mmp 0`): `d0` `pp512 347.75 -> 460.92 (+32.54%, peak 479.50)` / `tg64 27.91 -> 28.60 (+2.48%)`; `d64k` plain decode `A_w10_base 18.02` (`+6.37%` vs Wave 8 `16.94`) -> `B_w10_hcfuse21 16.82` (`-6.64%` cache-miss planner drag) -> **`C_w10_idxk_cache 26.65 t/s` (`+47.87%`, `+136.85%` vs initial `11.25`)**.
+- **`S2-WAVE11-Q38FN-48T-NODES23.json` (`0b7a65392`):** 48T `Q38FN` (`--interleave=all`, `-mmp 0`):
+  - `d0` `pp512`: **`486.65 t/s` (`+35.21%` vs sealed `359.92`, peak `496.93 t/s` on 48T)**; `tg64`: **`28.64 t/s` (`+3.33%`, peak `29.17`; stock `Q8_0` `28.64` slightly ahead of `1row 28.44`/`2row 28.48` on Q38FN skinny rows)**.
+  - Live greedy parity (`A_sealed` vs `C_w11_full` with `HC_FUSE V2.2 + REPACK + IDXK_CACHE + KV_PREV_FAST`): **`bit_exact = True` (`sha12 6a3931876a29`)**.
+  - `d64k` plain decode: `A_w11_hc0_idx0 17.84` -> **`B_w11_hc1_idx0 18.12 (+1.60%, flat planner V2.2 eliminated -6.64% drag & cut 64k prefill -14.8s)`** -> **`C_w11_hc1_idx1 27.35 ± 0.03 t/s` (`+53.29%` vs `hc0`, `+143.09%` / `2.43×` vs initial `11.25`, 96% of `d0` speed at 64k!)**.
+- **`S2-WAVE11-Q38FN-MTP-D5-D32K-48T-NODES23.json` (`7966bcd1b`):** 48T `Q38FN + MTP D5` `d32k` (`pn=30,622`, `n_predict=128`, `--interleave=all`, `-mmp 0`, `f16` KV):
+  - `A_sealed`: `pp 248.49 / tg 23.09 t/s`
+  - `B_w11_core`: **`pp 307.24 (+23.64%) / tg 37.44 t/s (+62.13% vs A_sealed, +80.77% vs Wave 9b 20.71)`**
+  - **`C_w11_max` (`+ FUSE_UPGATE_ALL_MT=1 + GDN_SNAP_INPLACE=1 + ROUTER_BF16=1 + CONV_STATE_FWD=1`):** **`pp 310.45 (+24.93%) / tg 38.10 t/s` (peak `38.45`, `+64.98%` vs `A_sealed`, `+83.95%` vs Wave 9b `20.71`, `B == C` 100% bit-exact `sha12 05c757829fb3`)**.
+
+## Active / Next Wave
+
+1. Running: Wave 11 `Q38FN + MTP D5` `d64k` ABBA (`S2-WAVE11-Q38FN-MTP-D5-D64K-48T-NODES23.json`, `nodes23-48t`).
+2. Next: Wave 11 `DS41` 48T ABBA (`Q8_0` 1-row/2-row/stock + `ROUTER_BF16` + `HC_FUSE V2.2` + parallel `comp_k` cast + 512-bit ZMM `mqa512` `Q8_0`), then Wave 12 (`S2-W12-REPACK-FLATSLAB`, `S2-W12-Q8-DENSE-UPGATE`, `S2-W12-IDXK-BF16-PROMOTE`).
