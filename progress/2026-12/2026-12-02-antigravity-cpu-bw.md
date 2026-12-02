@@ -85,31 +85,7 @@
 - **Wave 5 `GDN 2-pass + 36-barrier elision` 48T `Q38FN` ABBA (`OMP_PROC_BIND=close`, `-mmp 0`, `GGML_IQK=1`):**
   - Sealed `339922d77` `pp512 355.46 / tg64 24.74` -> Wave 5 **`pp512 365.66 (+2.87%, peak 369.30) / tg64 24.90 t/s (+0.63%)`**.
 
-## Wave 7B Landed Commits (`experimental/c27r6-s2-cpu-bw-20261201`)
+## Next Wave (Wave 7A Benchmarks + Wave 7B — Active)
 
-10. **`9bf648f92` — `cpu: Zen5 AVX-512 VNNI ZMM IQ4_NL GEMV/GEMM (ny=1..8, unsigned +128 LUT)`**
-    - Implemented 512-bit AVX-512 VNNI `IQ4_NL` kernels (`GGML_IQK_IQ4NL_ZMM=1`, `=0` kill-switch) using `load_iq4nl_values_512()` + `-16*isum` per-lane `vpdpbusd` seed; `test-backend-ops` `iq4_nl` `MUL_MAT` & `MUL_MAT_ID` PASS.
-11. **`230d7fceb` — `cpu: HC_FUSE V2 plan ring-cache, K-split AVX-512 RMS_GAMMA, vectorized MIX_TAIL`**
-    - Added 4-entry topology+data-address hash ring cache + flat open-addressing anchor table (cuts per-token replanning from `~1–2 ms` to `~5 us`), AVX-512 K-split FP64 `HC_FUSE_RMS_GAMMA` (fixes 44/48 idle threads at `T=1`) + `ggml_cpu_node_is_solo` anchor guard, and AVX-512 `ggml_v_sigmoid` `HC_FUSE_MIX_TAIL`; `test-hc-fuse-plan` PASS, `test-cpu-hc-fuse` ALL OK (`E=2560 H=4 T=1/5/16 nth=1/8/48`, `max_err <= 4.77e-7`).
-
-## Wave 4 E22 Receipts (`epyc-inference-research/data/c26-campaign-20261130/`)
-
-- **`S2-Q38FN-MTP-D5-D64K-48T-NODES23.json` (`Q38FN 125B + MTP D5`, 48T Nodes 2+3, `d64k`, `prompt_n=58,878`, `f16` KV, `-mmp 0`, ABCCBA):**
-  - `A_base` (`SPARSE_TOPK=0, TOPK_SELECT=0`): `16.65 ± 0.10 t/s` (`pp 201.02`)
-  - `B_topk` (`SPARSE_TOPK=1, TOPK_SELECT=0`): `29.63 ± 0.70 t/s` (**`+78.02%`**, `pp 202.34`)
-  - **`C_topk_select` (`SPARSE_TOPK=1, TOPK_SELECT=1`, default-ON):** **`30.05 ± 0.67 t/s`** (peak `30.52`, `pp 205.41`, **`+80.52%`** vs `A_base`, **`+119.3%` / `2.19×`** vs `13.70 t/s` Wave 9b baseline; `B == C` 100% bit-exact `sha12 fcafa48c6ebf` across all 4 visits).
-- **`S2-WAVE7B-Q38FN-48T-NODES23.json` (`Q38FN 125B`, 48T Nodes 2+3, `--interleave=all`, `-mmp 0`, `ABCDEF-FEDCBA` vs sealed `339922d77`):**
-  - `A_sealed` (`339922d77`, `GGML_IQK=1`): `pp512 355.14 / tg64 28.15 t/s`
-  - `B_w7b_default`: `pp512 359.68 (+1.28%) / tg64 28.10 (-0.20%)`
-  - `C_w7b_iq4nl_ymm` (`GGML_IQK_IQ4_NL=1, ZMM=0`): `pp512 368.93 (+3.88%) / tg64 28.21 (+0.21%)`
-  - `D_w7b_iq4nl_zmm` (`GGML_IQK_IQ4_NL=1, ZMM=1`): `pp512 364.29 (+2.58%) / tg64 28.10 (-0.20%)`
-  - **`E_w7b_hcfuse` (`GGML_CPU_HC_FUSE=1`, 284 anchors, 928 elided ops):** **`pp512 392.08 (+10.40%) / tg64 29.50 t/s (+4.78%, peak 29.83 t/s)`**!
-  - `F_w7b_combo` (`HC_FUSE=1 + IQ4_NL=1`): **`pp512 397.85 (+12.03%, peak 401.88) / tg64 28.97 (+2.91%)`**.
-- **`S2-WRAP8-Q38FN-48T-NODES23.json` (`WRAP-8`, 48T Nodes 2+3, 5-block ABBA `GGML_STATIC_CHUNKS=0|1`):**
-  - `pp512 360.35 -> 362.89` (`1.0071x`), `pp2048 356.11 -> 360.77` (`1.0131x`), geomean `1.0101x` (`2/5` blocks > 1, `A_cv 4.96% > 1.0%`; stays OPEN).
-
-## Next Wave (DS41 48T ABBA + Wave 8 Kernels — Active)
-
-1. Complete DS41 48T ABBA (`S2-DS41-WAVE7B-ABBA-48T-NODES23.json`) + `DS41-W8b smaps_rollup` (`S2-POST1129-DS41-W8B-SMAPS-48T-NODES23.json`).
-2. Land Wave 8 kernels: (a) `MXFP4` MoE 1-row/2-row stream-count fix (`GGML_IQK_MXFP4_NY1_ROWS=1|2|4`, kills 384/768-stream thrash on DS41), (b) `IQ3_S` AVX-512 VBMI `ny=1..8` (kills `vpgatherdd` on Q38FN MTP verify), (c) parallel 2-pass 11-bit radix histogram `GGML_CPU_TOPK_EXACT=2` (15–35× faster `TOP_K` at `d64k`), and (d) DS41 two-segment zero-concat `mqa512`.
-3. Validate `HC_FUSE` V2 KLD/parity on Q38FN and benchmark `HC_FUSE` V2 on `48t_allnodes_interleave_all_spread` (`32.30+ -> ~34 t/s` plain `tg64`) & `MTP D5 d32k/d64k`.
+1. Collect 48T Wave 7A `Q6_K` micro-perf, `WRAP-8` (`S2-WRAP8-Q38FN-48T-NODES23.json`), `Q38FN MTP D5 d64k` (`S2-Q38FN-MTP-D5-D64K-48T-NODES23.json`), and `DS41` sealed vs Wave 7A ABBA + `DS41-W8b smaps_rollup` (`S2-POST1129-DS41-W8B-SMAPS-48T-NODES23.json`).
+2. Implement Wave 7B (`IQ4_NL` AVX-512 ZMM + `HC_FUSE` V2 plan-cache/RMS_GAMMA/AVX-512 MIX_TAIL) once `task-814` releases `$WT`.
