@@ -36,9 +36,34 @@
   - `IPC = 0.59`, `32.57%` LLC miss rate (`6.07 GB/tok`).
   - **`21.0%` of user cycles at 24T are `libgomp.so.1.0.0` OpenMP barrier spin** (`GOMP_SPINCOUNT=0` drops throughput `-35%`; `OMP_PROC_BIND=close OMP_PLACES=cores` adds `+0.95%`).
 
-## Next Wave (Wave 4 — In Progress)
+## Wave 4 & Wave 5 Landed Commits (`experimental/c27r6-s2-cpu-bw-20261201`)
 
-1. Re-run clean `-mmp 0` 48T `Q38FN d32k & d64k` ABCCBA (with AVX-512 `fa_sp_exp_ps` + 32-wide `fa_sp_vacc_f16` + default-ON `TOPK_SELECT=1`).
-2. Fuse `decode_select_op_n + decode_indices_op` in `llama-lsa-cpu.cpp` (cuts 10 single-threaded barriers/token on `35B-A3B`).
-3. Land DS41 surgical CPU kernel patches (`mqa512_f16` `q->ne[1] <= 32` + 8-way SIMD reduce + `fa_sp_exp_ps`; `deepseek41.cpp` eliminate `raw_k` replication/concat).
-4. Execute `POST1129-NUMA-TOPOLOGY` 96T full-box sweep (`fullbox-96t`) on `Q38FN 125B` and `DS41` (`--interleave=all` vs `--interleave=2,3` vs `--numa distribute`, `-mmp 0` vs `mmap`).
+3. **`d32344715` — `cpu: fuse LSA-CPU decode_select kept-index capture + graph-order tests`**
+   - Captures ascending kept cell indices directly into `st.kept_idx` during the single `decode_select_impl` mask pass so `decode_indices_op` becomes a single `memcpy` (>100× faster, zero rescan).
+   - Added `test_decode_fused_capture` (F16/F32 masks, unaligned `n_kv`, overflow `-2`, fallback parity, `sort=0` invariant) and `test_build_attn_mha_graph_order` (verifies `written < scored < mask < topk_3d < FLASH_ATTN_EXT` with `-99` poison check) to `tests/test-lsa-cpu.cpp`.
+4. **`7fcbaf70f` — `cpu: DS41 mqa512_f16 nb<=32, 8-way SIMD horizontal reduce, AVX-512 exp_ps`**
+   - Widened `mqa512_f16` from `q->ne[1] <= 8` to `<= 32`, replaced 8× `_mm512_reduce_add_ps` with 16-op 8-way SIMD horizontal reduction, and replaced table lookup softmax with 16-wide AVX-512 `fa_sp_exp_ps`.
+5. **`8115645c1` — `cpu: 2-row AVX-512 VNNI Q8_0 GEMV (mode=3) + FA neq3 split-KV scratch`**
+   - Added `ggml_gemv_q8_0_q8_0_2row_avx512` (halves concurrent DRAM streams at 48T/96T: 96 vs 192 streams on Q38FN's 66.6% `Q8_0` decode traffic; selectable via `GGML_CPU_Q8_0_4ROW_ZMM=3`) and fixed `ggml_graph_plan` `FLASH_ATTN_EXT` decode scratch to include `neq3` for DS41 gather batches.
+6. **`a28c1d417` — `cpu: GDN 2-pass AVX-512 + barrier elision, 8-ZMM LIGHTNING_INDEXER, mqa512 Q8_0 KV`**
+   - **`GATED_DELTA_NET` (`ops.cpp`):** Elides unconditional `ggml_barrier` when `nchunk == nth` (**kills 36 full-team barriers/token** on Q38FN) and fuses the 5 state passes (`memcpy` + `scale` + `dot_k` + `mad` + `dot_q`) into **2 AVX-512 passes** (2.0–2.5× less 64 KiB/head L2/DRAM traffic).
+   - **`LIGHTNING_INDEXER` (`ops.cpp`, `deepseek41.cpp`):** 8-ZMM K-resident AVX-512 fast path for `n_embd == 128` (`F16`, `Q8_0`, `F32`) with `-inf` mask early-exit (0xFC00) and 4-token K-reuse blocking (8× fewer F16 conversions), plus widened `can_compact` from `nt <= 8` to `nt <= 32`.
+   - **`mqa512` `Q8_0` KV (`ops.cpp`):** Extended `mqa512` to `Q8_0` KV via `fa_sp_scores_q8<8>` + `fa_sp_vacc_q8<8>` (eliminating DS41's 64× redundant scalar `one_chunk` fallback for `-ctk/v q8_0`), fixed ceil `n_splits` utilization for `nt = 2..11`, and added multi-CL prefetch.
+   - **Full Verification (`1,301/1,301` PASS):** `test-lsa-cpu` PASS, `test-fa-sparse-topk` ALL OK, `test-c27r6-champion-defaults` `157/157`, `test-backend-ops` `GATED_DELTA_NET` `329/329`, `FLASH_ATTN_EXT hsk=512` `113/113`, `MUL_MAT q8_0` (mode 3) `513/513`, `MUL_MAT_ID q8_0` (mode 3) `81/81`, `LIGHTNING_INDEXER` `108/108`.
+
+## Wave 2 E22 Receipts & Findings (`epyc-inference-research/data/c26-campaign-20261130/`)
+
+- **Clean `-mmp 0` `Q38FN 125B` `SPARSE_TOPK` + `TOPK_SELECT` ABCCBA:**
+  - `S2-Q38FN-SPARSE-TOPK-D32K-NOMMAP-48T-NODES23.json` (48T `d32k` `f16` KV): `12.99 -> 13.46 (+3.59%) -> 14.47 t/s` (**`+11.34%`**).
+  - `S2-Q38FN-SPARSE-TOPK-D64K-NOMMAP-48T-NODES23.json` (48T `d64k` `f16` KV): `11.25 -> 13.03 (+15.76%) -> 13.60 t/s` (**`+20.87%`**, peak `14.05 t/s` plain decode!).
+  - `S2-Q38FN-SPARSE-TOPK-D32K-Q8KV-24T-NODE1.json` (24T `d32k` `q8_0` KV): `8.63 -> 9.01 (+4.51%) -> 9.84 t/s` (**`+14.08%`**, peak `10.11 t/s`).
+- **48T `Q38FN 125B` OpenMP Pinning & Page-Cache Spill Root Cause (`POST1129-NUMA-TOPOLOGY`):**
+  - `OMP_PROC_BIND=close OMP_PLACES=cores` on 48T `Q38FN` (`-mmp 0`, `GGML_IQK=1`, `--interleave=2,3`): `pp512 305.4 -> 361.05 ± 1.40 t/s` (**`+18.2%`**), `tg64 22.85 -> 24.56 ± 0.40 t/s` (**`+7.5%`**, **`+26.5%`** vs `19.41` bare baseline).
+  - Unprivileged `os.posix_fadvise(fd, 0, 0, os.POSIX_FADV_DONTNEED)` on stale 501 GB DS41 shards cures the `-36.5%` page-cache spill (`15.09 -> 23.78 t/s`, `+57.6%`) without root or Node 0 impact.
+  - Built Wave 5 sweep harness `scripts/benchmark/s2_numa_and_mtp_sweep.py` + `tests/test_s2_numa_and_mtp_sweep.py` (`24/24` pytest + `ruff` clean).
+
+## Next Wave (Wave 5 Benchmarks + Wave 6 — Active)
+
+1. Collect 48T Wave 5 `Q38FN` ABBA (`sealed 339922d77` vs `GDN` + `Q8_0` 1-row/2-row/4-row) & `Q38FN MTP D5` `d32k`/`d64k` ABCCBA.
+2. Execute `fullbox-96t` `POST1129-NUMA-TOPOLOGY` sweep (`Q38FN` & `DS41`, single + `2x48T` + `4x24T`) and `DS41-W8b` `smaps_rollup` + `d8k`/`d32k` `f16`/`q8_0` KV sweep.
+3. Wave 6 kernel push: `Q6_K` AVX-512 VNNI multi-row (`output.weight` = 8.9% Q38FN + every MTP draft step) & DS41 `MXFP4` no-`isum` / `Q8_0_R16U` prefill.
