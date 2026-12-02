@@ -231,3 +231,18 @@ Receipt: `S1-WAVE24-GPU-BW-ABBA-MI210.json`, `S1-WAVE24-932491382.patch`, `C27-R
 | `35B+MTP` | served `np=4 @ 7k` (`ROWS_INPLACE`) | `28.90 t/s` agg | **`34.66 t/s` agg** | **`+19.91%` wall agg** | `39.8 GiB` |
 | `35B-A3B` | bench `tg32 @ d131072` | `116.22 t/s` | **`125.06 t/s`** | **`+7.60%`** | thermal-gated `HBM <= 56 C` |
 | `27B-Q8_0` | bench `pp8 @ d131072` / `tg32 @ d65536` | `157.76 / 32.43` | **`159.75 / 32.83`** | **`+1.26% / +1.23%`** | thermal-gated `HBM <= 56 C` |
+
+
+## Wave 28A (`C27-r14-GPU`, `FA-MMA-DEQ-D512-1` CLOSED `[x]`) + Wave 28B (`INK2-NVFP4-PI-DSPARK-EVAL-1` MI210 Arm)
+
+- **Wave 28A -> `C27-r14-GPU` Champion Candidate (`bcf9c7783` / `llama_version 10895`, EIR `2dbf271bc`):**
+  - **Permanent GPU Store:** `/mnt/raid0/llm/kernels/builds/gpu-20261202-bcf9c7783-c27r14/` (`279/279` `SHA256SUMS` `2323372ee9de15be357587e0b534d284337546712b89de83d0ce176628f54c32`, `$ORIGIN:/opt/rocm/lib` RUNPATH, `verify_ggml_linkage.sh` 4/4 PASS, `verify_llama_cpp.sh` PASS frozen `v10` untouched, `resources.json` `9904488fa34d90d9` `6,963/6,963` matched + `270` new, `0` violations, `0 B` static LDS / `<= 52.7 KiB <= 54 KiB` dynamic LDS).
+  - **Serving Config & EIR Receipts:** `docs/reference/kernel-manifests/serving-configs/C27-r14-gpu.serving-config.json`, `repos/epyc-inference-research/data/c26-campaign-20261130/{C27-R14-GPU-CHAMPION-BUILD-MANIFEST.json,FA-MMA-DEQ-D512-1-MI210.json,S1-WAVE28A-bcf9c7783.patch}`.
+  - **`FA-MMA-DEQ-D512-1` CLOSED `[x]` (`GGML_HIP_FA_MMA_Q=1` default ON):** Zero-extra-LDS (`+0 B`) CDNA2 wave64 DPP register-to-LDS dequantized MFMA FlashAttention (`flash_attn_ext_mma_q`) for `D=128/256/512/576` (`Q8_0/Q8_0`, `Q4_0/Q4_0`, asymmetric `F16K/Q8_0V`, and `D=576/512 F16/F16` MLA) eliminating `need_f16_K/V` scratch allocations (`-98.5%..-99.9%`).
+  - **Verification & KLD:** TBO full `FLASH_ATTN_EXT 3,446/3,446 PASS` + `F16K/Q8_0V 4/4 PASS` + `hsk=512,hsv=512 17/17 PASS` + `hsk=576,hsv=512 49/49 PASS`; `16c` WikiText-2 KLD (`27B q8_0 KV`) `Same top p: 100.000 ± 0.000%`, `Mean Δp: -0.000%`, `RMS Δp: 0.001%`, `EAR: 99.998750%` (Pinsker pass, `KLD << 0.00001 << 0.0005`).
+  - **Op & Real-Model ABBA:** `D512_q8_nq1` `265.1->217.5 us (1.22×)` (`32.03->0.03 MiB -99.9%`), `D512_q8_nq16` `416.9->416.6 us (1.00×)` (`32.50->0.50 MiB -98.5%`), `D512_q4_nq16` `449.6->420.4 us (1.07×)`, `D512_f16q8_nq16` UNLOCKED (`402.2 us, 0.50 MiB`), `D576_q8_nq1` `524.0->234.6 us (2.23×)`, `D576_q8_nq16` `3743.9->810.0 us (4.62×)`, `D576_q4_nq16` `3761.2->835.2 us (4.50×)`, `D576_f16_nq16` `3733.6->715.4 us (5.22×)`, `D256_q8_nq64` `1709.2->1555.5 us (1.10×)`, `D128/D256_f16q8` UNLOCKED (`797.9 / 811.5 us`); `27B pp512 @ d8192 +1.80%` (`1139.38->1159.91 t/s`), served `27B+DF2 np=4 sum +4.30%` (`173.10->180.54 t/s`) / `agg +1.64%` (`126.69->128.76 t/s`).
+- **Wave 28B (`INK2-NVFP4-PI-DSPARK-EVAL-1` MI210 GPU Arm — `INK2-NVFP4-MI210-C27R13.json`, `C27-r13-GPU` `a3d86069c`, EIR `2dbf271bc`):**
+  - `Inkling-2-Mini-NVFP4` (`16.42 GiB / 17.63 GB`): `16c` WikiText-2 PPL `8.7457 ± 0.34483` vs `IQ3_S-hip100` `9.0087 ± 0.35293` (`-0.263` better).
+  - 48-looped-layer VRAM verified: `23.76 GiB` (`-c 32k` plain), `27.79 GiB` (`+ dspark_n3`), `28.32 GiB` (`np=4`), `42.01 GiB <= 64 GiB` all-HBM (`-c 131072 q8_0 KV + dspark_n8`, `46.33 t/s` sum).
+  - Throughput: `d0 pp512 1106.34 / tg64 68.67 t/s` (`d8192 pp512 823.45 / tg64 52.92`), served `-c 32k np=1` `plain 70.04` / `dspark_n3 73.90 t/s` (`alpha=0.3881 > IQ3_S 0.3429`) / `dspark_n8 58.98` (`np=4 88.24` sum / `68.87` agg).
+  - `rocprofv3` hotspot identified: `23.5%` (`57.34 ms`: `35.33 ms` + `22.01 ms`) in generic multi-barrier `mul_mat_vec_q<GGML_TYPE_NVFP4>` because `NVFP4` is not yet in `WPR`/`mmid-compact` -> Wave 29A target.

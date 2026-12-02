@@ -1,0 +1,158 @@
+{
+  "schema": "epyc.champion.serving_config.v1",
+  "champion": "C27-r14-GPU",
+  "generated_utc": "2026-12-02T18:52:35Z",
+  "branch": "experimental/c27r6-s1-gpu-bw-20261201",
+  "source_sha": "bcf9c778327ceaf329098b4c07c2a8ebc5fa21eb",
+  "short_sha": "bcf9c7783",
+  "llama_version": 10895,
+  "parent_champion": "C27-r13-GPU (a3d86069c) -> C27-r12-GPU (9025436f2) -> C27-r11-GPU (cf181197d) -> C27-r10-GPU (932491382) -> C27-r9-GPU (273ee24c3) -> C27-r8-GPU (d3c836d57) -> C27-r7-GPU (dad79160d) -> C27-r6 (339922d77)",
+  "era": "E22-cpu-membw-ddr5-5600-20261129",
+  "rocm_smi_clocks": {
+    "mclk_mhz": 1600,
+    "sclk_mhz": 1700,
+    "socclk_mhz": 1090,
+    "power_cap_w": 300.0,
+    "thermal_gate_hbm_c": 56.0
+  },
+  "note": "MI210 pure-GPU champion candidate advancing C27-r13-GPU (a3d86069c) with Wave 28A (FA-MMA-DEQ-D512-1 CLOSED [x], EIR 2dbf271bc, frozen v10 untouched): GGML_HIP_FA_MMA_Q=1 default ON delivering zero-extra-LDS (+0 B static LDS, <= 52.7 KiB <= 54 KiB dynamic LDS) CDNA2 wave64 DPP register-to-LDS dequantized MFMA FlashAttention (flash_attn_ext_mma_q) for D=128/256/512/576 (Q8_0/Q8_0, Q4_0/Q4_0, asymmetric F16K/Q8_0V, and D=576/512 F16/F16 MLA), eliminating need_f16_K/V scratch allocations (-98.5%..-99.9%).",
+  "stores": {
+    "gpu": "/mnt/raid0/llm/kernels/builds/gpu-20261202-bcf9c7783-c27r14",
+    "gpu_resources_json": "/mnt/raid0/llm/kernels/builds/gpu-20261202-bcf9c7783-c27r14/resources.json",
+    "gpu_resources_sha256": "9904488fa34d90d9",
+    "gpu_sha256sums_sha256": "2323372ee9de15be357587e0b534d284337546712b89de83d0ce176628f54c32",
+    "build_manifest_json": "repos/epyc-inference-research/data/c26-campaign-20261130/C27-R14-GPU-CHAMPION-BUILD-MANIFEST.json",
+    "abba_receipt_json": "repos/epyc-inference-research/data/c26-campaign-20261130/FA-MMA-DEQ-D512-1-MI210.json",
+    "cumulative_patch": "repos/epyc-inference-research/data/c26-campaign-20261130/S1-WAVE28A-bcf9c7783.patch",
+    "eir_commit": "2dbf271bc"
+  },
+  "default_env_required": {},
+  "served_profiles": {
+    "qwen38_27b_q8_0_pure_gpu": {
+      "model": "/mnt/raid0/llm/models/Qwen3.8-27B-Q8_0.gguf",
+      "flags": ["-ngl", "99", "-fa", "1", "-ctk", "q8_0", "-ctv", "q8_0", "-c", "32768", "--no-mmap"],
+      "env": {},
+      "verified_mi210_wave28a": {
+        "bench_pp512_d8192_tps": 1159.91,
+        "bench_pp512_d8192_base_tps": 1139.38,
+        "bench_pp512_d8192_delta_pct": 1.80,
+        "bench_pp2048_d8192_tps": 1451.85,
+        "wikitext2_16c_ppl_q": 7.464988,
+        "wikitext2_16c_ppl_base": 7.460841,
+        "wikitext2_16c_same_top_p_pct": 100.0,
+        "wikitext2_16c_mean_dp_pct": 0.0,
+        "wikitext2_16c_rms_dp_pct": 0.001,
+        "wikitext2_16c_ear_full_vocab_pct": 99.99875,
+        "wikitext2_16c_pinsker_check": "pass"
+      },
+      "verified_mi210_c27r13_inherited": {
+        "np1_tps": 38.26,
+        "np1_agg_tps": 37.29,
+        "vram_mib": 29612.6,
+        "bit_exact_sha12": "0x79071c6cba73"
+      }
+    },
+    "qwen38_27b_q8_0_i8pc_fast_gpu": {
+      "model": "/mnt/raid0/llm/models/Qwen3.8-27B-Q8_0.gguf",
+      "flags": ["-ngl", "99", "-fa", "1", "-ctk", "q8_0", "-ctv", "q8_0", "-c", "32768", "--no-mmap"],
+      "env": {
+        "GGML_HIP_I8PC": "1"
+      },
+      "quality_gate": {
+        "pondered_non_bit_exact_approved": true,
+        "wikitext2_16c_ppl_q": 7.4581,
+        "wikitext2_16c_ppl_base": 7.4645,
+        "same_top_p_ub512_pct": 99.51,
+        "ear_full_vocab_ub512_pct": 99.54,
+        "ear_full_vocab_ub32_r64_pct": 99.15,
+        "same_top_p_ub1_pct": 100.0,
+        "median_kld_ub1": 0.000103
+      },
+      "verified_mi210_c27r12_inherited": {
+        "np1_tps": 42.04,
+        "np1_peak_tps": 42.04,
+        "np1_agg_tps": 40.64,
+        "vram_mib": 29798.5,
+        "bit_exact_sha12": "0x423d3039898f",
+        "deterministic": true
+      }
+    },
+    "qwen38_27b_q8_0_dflash2_gpu": {
+      "model": "/mnt/raid0/llm/models/Qwen3.8-27B-Q8_0.gguf",
+      "draft_model": "/mnt/raid0/llm/models/Qwen3.8-27B-DFlash2-Q8_0.gguf",
+      "flags": ["-ngl", "99", "-fa", "1", "-ctk", "q8_0", "-ctv", "q8_0", "-c", "32768", "--no-mmap", "--spec-type", "draft-dflash", "--spec-draft-n-max", "7"],
+      "env": {},
+      "verified_mi210_wave28a": {
+        "np4_sum_tps": 180.54,
+        "np4_base_sum_tps": 173.10,
+        "np4_delta_sum_pct": 4.30,
+        "np4_agg_tps": 128.76,
+        "np4_base_agg_tps": 126.69,
+        "np4_delta_agg_pct": 1.64,
+        "np4_vram_mib": 39039.0
+      },
+      "verified_mi210_c27r13_inherited": {
+        "np1_sum_tps": 86.68,
+        "np1_agg_tps": 81.36,
+        "np1_vram_mib": 34956.6,
+        "bit_exact_sha12": "0x79071c6cba73",
+        "np1_35k_sum_tps": 80.09,
+        "np1_35k_agg_tps": 4.86,
+        "np4_5k_rows_inplace_sum_tps": 103.94
+      }
+    },
+    "qwen36_35b_a3b_mtp_q8_0_gpu": {
+      "model": "/mnt/raid0/llm/models/Qwen3.6-35B-A3B-MTP-Q8_0.gguf",
+      "flags": ["-ngl", "99", "-fa", "1", "-ctk", "q8_0", "-ctv", "q8_0", "-c", "65536", "--no-mmap", "--spec-type", "draft-mtp", "--spec-draft-n-max", "3", "--spec-draft-p-min", "0.00"],
+      "env": {},
+      "verified_mi210_c27r13_inherited": {
+        "np1_sum_tps": 151.07,
+        "np1_agg_tps": 141.01,
+        "np1_sha12": "0xb101a9b6a9f2",
+        "np1_vram_mib": 38721.0,
+        "bench_tg32_d131072_tps": 125.06,
+        "np4_7k_rows_inplace_agg_tps": 34.66
+      }
+    },
+    "inkling2_mini_iq3_s_dspark_gpu": {
+      "model": "/mnt/raid0/llm/tmp/c26-campaign-20261130/Inkling-2-Mini-GSQ-RCO-IQ3_S-hip100.gguf",
+      "draft_model": "/mnt/raid0/llm/models/alesha-pro/Inkling-2-Mini-GSQ-RCO-Uncensored-GGUF/dspark-Inkling-2-Mini-Q8_0.gguf",
+      "flags": ["-ngl", "99", "-ngld", "99", "-fa", "1", "-ctk", "f16", "-ctv", "f16", "-c", "32768", "--no-mmap", "--spec-type", "draft-dspark", "--spec-draft-n-max", "8"],
+      "env": {},
+      "env_multi_slot_np4": {
+        "LLAMA_DSPARK_ALLOW_MULTI_SLOT": "1"
+      },
+      "verified_mi210_c27r13_inherited": {
+        "np1_sum_tps": 93.55,
+        "np1_agg_tps": 86.58,
+        "np1_bit_exact_sha12": "0x4f7707f996c1",
+        "np1_vram_mib": 22163.4
+      }
+    }
+  },
+  "wave28a_fa_mma_q_verified_mi210": {
+    "lever": "FA-MMA-DEQ-D512-1 (GGML_HIP_FA_MMA_Q=1 default ON)",
+    "description": "Zero-extra-LDS (+0 B) CDNA2 wave64 DPP register-to-LDS dequantized MFMA FlashAttention (flash_attn_ext_mma_q) for D=128/256/512/576 (Q8_0/Q8_0, Q4_0/Q4_0, asymmetric F16K/Q8_0V, and D=576/512 F16/F16 MLA) eliminating need_f16_K/V scratch allocations (-98.5%..-99.9%).",
+    "op_abba": {
+      "D512_q8_nq1": {"off_us": 265.1, "on_us": 217.5, "speedup": 1.219, "scratch_off_mib": 32.03, "scratch_on_mib": 0.03, "scratch_delta_pct": -99.9},
+      "D512_q8_nq16": {"off_us": 416.9, "on_us": 416.6, "speedup": 1.0, "scratch_off_mib": 32.5, "scratch_on_mib": 0.5, "scratch_delta_pct": -98.5},
+      "D512_q4_nq16": {"off_us": 449.6, "on_us": 420.4, "speedup": 1.069, "scratch_off_mib": 32.5, "scratch_on_mib": 0.5},
+      "D512_f16q8_nq16": {"off_us": null, "on_us": 402.2, "speedup": "UNLOCKED_ON_GPU", "scratch_off_mib": null, "scratch_on_mib": 0.5},
+      "D576_q8_nq1": {"off_us": 524.0, "on_us": 234.6, "speedup": 2.234, "scratch_off_mib": 9.03, "scratch_on_mib": 0.03},
+      "D576_q8_nq16": {"off_us": 3743.9, "on_us": 810.0, "speedup": 4.622, "scratch_off_mib": 9.5, "scratch_on_mib": 0.5},
+      "D576_q4_nq16": {"off_us": 3761.2, "on_us": 835.2, "speedup": 4.503, "scratch_off_mib": 9.5, "scratch_on_mib": 0.5},
+      "D576_f16_nq16": {"off_us": 3733.6, "on_us": 715.4, "speedup": 5.219, "scratch_off_mib": 0.5, "scratch_on_mib": 0.5},
+      "D256_q8_nq64": {"off_us": 1709.2, "on_us": 1555.5, "speedup": 1.099, "scratch_off_mib": 1.5, "scratch_on_mib": 1.5},
+      "D128_f16q8_nq64": {"off_us": null, "on_us": 797.9, "speedup": "UNLOCKED_ON_GPU", "scratch_off_mib": null, "scratch_on_mib": 17.0},
+      "D256_f16q8_nq64": {"off_us": null, "on_us": 811.5, "speedup": "UNLOCKED_ON_GPU", "scratch_off_mib": null, "scratch_on_mib": 17.5}
+    }
+  },
+  "gates": {
+    "hip_resources": "PASS (6,963/6,963 matched + 270 new, 0 removed, 0 violations, 0 B static LDS, <= 52.7 KiB <= 54 KiB dynamic LDS)",
+    "rocm0_tbo": "FLASH_ATTN_EXT 3,446/3,446 PASS + F16K/Q8_0V 4/4 PASS + hsk=512,hsv=512 17/17 PASS + hsk=576,hsv=512 49/49 PASS",
+    "wikitext2_27b_16c_kld": "Same top p 100.000 +/- 0.000%, Mean dp -0.000%, RMS dp 0.001%, EAR 99.998750% (Pinsker pass, KLD << 0.00001 << 0.0005)",
+    "linkage": "PASS (verify_ggml_linkage.sh 4/4 PASS; RUNPATH $ORIGIN:/opt/rocm/lib; 279/279 SHA256SUMS)",
+    "verify_llama_cpp": "PASS",
+    "frozen_v10_untouched": true
+  }
+}
