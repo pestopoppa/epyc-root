@@ -139,3 +139,9 @@
 ### Dec 1, 2026 Morning Brief — Dormant Monitors & Knowledge-Only Closures
 
 - **M3 — Monitor (dormant, no checkbox):** METRO activated-expert EP routing & ELDR multi-replica router (gated on 2nd GPU arrival or R>1.0x NPS4 EP=4) (intake-3267, intake-3281). *Trigger:* Trigger: 2nd MI210/GPU installed and stack reshuffle selects K>=2 independent TP=1 MoE replicas or R>1.0x EP=2/NPS4 EP=4 replicated experts. *Basis:* Closed as dormant monitor: hardware topology precondition (G>=2 with R>1.0x or K>=2 replicas) is not yet present.
+
+### Dec 2, 2026 Morning Brief — Dormant Monitors & Knowledge-Only Closures
+
+*Operator-approved 2026-12-02 via [`research/deep-dives/dec02-2026-morning-brief/stage3-plan.md`](../../research/deep-dives/dec02-2026-morning-brief/stage3-plan.md) — durable prose only (no active checkboxes).*
+
+- **M2 (`monitor`):** Monitor: Multi-MI210 PCIe P2P + RCCL BusBW under NPS4 & IOMMU. *Trigger / Conditions:* Fires automatically on physical installation of the 2nd MI210 GPU; blocked by absent hardware today. *Basis:* Closed as hardware-gated monitor: single-MI210 host has no P2P peer today; NVIDIA P2P kernel patches are non-portable to amdgpu, leaving only the multi-GPU measurement checklist.

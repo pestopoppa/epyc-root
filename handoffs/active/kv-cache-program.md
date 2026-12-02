@@ -981,3 +981,9 @@ orchestrator prefix-cache rows), [`agentic-serving-harness-fixes.md`](harness-pr
 
 - **M4 — Monitor (dormant, no checkbox):** OasisKV sparse lookahead KV prefetch & TokenDance/RelayCaching pure-attention cross-agent KV sharing (gated on pure-attention HBM saturation or multi-agent KPF-62 bottleneck) (intake-3260, intake-3273, intake-3274, intake-3282). *Trigger:* Trigger: pure-attention/MLA serving (DS41F/Qwen3-VL-30B-A3B) hits 64 GiB HBM KV saturation at N>=32 under an explicit lossy-KV waiver (OasisKV) or multi-agent pure-attention TTFT dominates KPF-62 (TokenDance/RelayCaching). *Basis:* Closed as dormant monitor: GDN hybrids block RoPE-shift methods and lossless TokenCake (P10) covers current MI210+DDR5 workloads.
 - **K5 — Knowledge-only close-out (no checkbox):** FastMAS/KVCOMM (intake-3276) & DroidSpeak (intake-3284) — multi-agent KV sharing negative close-out (intake-3276, intake-3284). *Basis:* Closed knowledge-only: superseded by offline BF16 merge (P11) and GDN-safe TokenCake offload (P10).
+
+### Dec 2, 2026 Morning Brief — Dormant Monitors & Knowledge-Only Closures
+
+*Operator-approved 2026-12-02 via [`research/deep-dives/dec02-2026-morning-brief/stage3-plan.md`](../../research/deep-dives/dec02-2026-morning-brief/stage3-plan.md) — durable prose only (no active checkboxes).*
+
+- **M6 (`monitor`):** Monitor: Shared-Prefix-Exempt Agent KV Eviction & Suffix-KV Reuse Design Constraint. *Trigger / Conditions:* Reopen runtime eviction experiments ONLY on pure-attention KV-saturated serving lanes with prefix caching enabled. *Basis:* Closed as dormant design-constraint monitor: hybrid GDN PFXC-A4 constraint prevents immediate runtime experiments on Qwen3.6, while the accounting and preregistration rules are preserved durably.
