@@ -259,3 +259,19 @@ Hybrid fan-out rule `136dd2bf0` active: Hydrogen (Low) pre-scouts before `--max-
 ### Notes & Automatic Hub Dashboard Refresh (`:8100`)
 - Closed **3 more full `[ ]` backlog boxes** across `autopilot-program.md`, `routing-program.md`, and `harness-program.md` (**8 full backlog boxes closed today**: `LOOP-90`, `LOOP-82`, `LOOP-78`, `LOOP-89`, `LOOP-83`, `AP-LEARNABILITY-EFFICIENCY-GATE-1`, `ORCH-HOTPATH-PROFILE-GATE-1`, `HARNESS-TOOLWAIT-CONTAINMENT-STUDY-1`).
 - Ran unconditional `EPYC_INDEX_WRITER=hub python3 scripts/handoffs/index_state.py` (`--check` `0 problem(s)`), committed & pushed updated index/graph/handoff files, and ran `HUB_VIEW_GATE_QUIET_S=0 bash scripts/dashboard/refresh_hub_view.sh` (`regen=yes`, verified live via `http://127.0.0.1:8100/api/hub_view`).
+
+
+## Wrap-Up Checkpoint #19 (2026-12-02 ~11:57Z, Wave 27 — S2 Wave 14 `C27-r7-CPU` 4-Repo Sync + `HARNESS-ULTRATERM-QUARANTINE-1` CLOSED + Full Hub Dashboard Regen)
+
+### Summary of Completed Work
+
+| Task | Repo | Commit | Verification |
+|---|---|---|---|
+| **Wave 27 Track 1: `epyc-web` S2 Wave 14 `C27-r7-CPU` (`1818711cf`, `b10901`)** | `epyc-web` | `3a32a36` | Synced `data/catalog.json` (`27` levers, `0` private path leaks: `Q38FN` 48T 0-env `d0 pp512 466.72 / tg64 29.59` peak `29.74`, `MTP D5 pn=19,370 42.59 t/s` peak `43.15` `+47.17%` vs `C27-r6` bit-exact, `DS41 -mmp 0 d0 tg64 16.77` peak `16.95`) & `tests/browser.cjs` (`node --check` OK) + mirrored into `epyc-root/dashboard/static/amd-ai-lab/data/catalog.json` |
+| **Wave 27 Track 2: SSOT `c27_r12_20261202` + Lean Recompile** | `epyc-inference-research`, `epyc-orchestrator` | `e0c114b09`, `1b6cfe4e` | Registered explicit anchor-free `c27_r12_20261202` pairing S1 W24 `C27-r10-GPU` (`932491382`, b10891) + S2 W14 `C27-r7-CPU` (`1818711cf`, b10901) (`23/23` `tests/test_serving_profile.py`, `--audit-registry --strict` `IN_SYNC`, `ruff` clean); recompiled `epyc-orchestrator` lean registry, descriptors, `--numa-mode both` `stack_priors.yaml`, and `current_stack_summary.md` (`summary: ok`, `300/300` non-asyncio PASS incl. `test_port_hints_follow_current_both_mode_priors`) |
+| **Wave 27 Track 3: `HARNESS-ULTRATERM-QUARANTINE-1` CLOSED** | `epyc-orchestrator` | `be4e3aca` | Landed fail-closed `src/autopilot_core/data_admission_guard.py` blocking `coding_baseline`, `usage=quarantine_only`, `training_admissible=false`, and missing/invalid `source_license_spdx` (while permitting inference-only Apache-2.0 adapters), wired into `export_rlvr_environment.py` & `distillation_pool_capture.py`, plus `scripts/analysis/ultraterm_quarantine_audit.py` + receipt `docs/reports/HARNESS-ULTRATERM-QUARANTINE-1-20261202.json` (`1,431` IDs reconciled: `522` SWE-style -> `CONFIRMED_QUARANTINED_POOL_ORIGIN`, `9` `tasksmith-*` -> `AMBIGUOUS_REQUIRES_ROW_MANIFEST`, `85/85` pytest + `ruff` PASS) |
+
+### Notes & Automatic Hub Dashboard Refresh (`:8100`)
+- All 4 repos are 100% synced through **S1 Wave 24 `C27-r10-GPU` (`932491382`, b10891)** and **S2 Wave 14 `C27-r7-CPU` (`1818711cf`, b10901)**.
+- Closed **9th full `[ ]` backlog box today** (`HARNESS-ULTRATERM-QUARANTINE-1`, joining `LOOP-90`, `LOOP-82`, `LOOP-78`, `LOOP-89`, `LOOP-83`, `AP-LEARNABILITY-EFFICIENCY-GATE-1`, `ORCH-HOTPATH-PROFILE-GATE-1`, `HARNESS-TOOLWAIT-CONTAINMENT-STUDY-1`).
+- Ran unconditional `EPYC_INDEX_WRITER=hub python3 scripts/handoffs/index_state.py` (`--check` `0 problem(s)`), committed & pushed updated index/graph/handoff/mirror files, and ran `HUB_VIEW_GATE_QUIET_S=0 bash scripts/dashboard/refresh_hub_view.sh` (`regen=yes`, verified live via `http://127.0.0.1:8100/api/hub_view`).

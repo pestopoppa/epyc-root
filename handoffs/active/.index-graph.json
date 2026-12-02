@@ -219,12 +219,12 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-02T11:46:58Z",
+  "generated_at": "2026-12-02T11:57:33Z",
   "inflow_summary": {
-    "closed_48h": 345,
-    "closed_7d": 472,
+    "closed_48h": 348,
+    "closed_7d": 470,
     "followup_48h": 11,
-    "followup_7d": 101,
+    "followup_7d": 94,
     "intake_48h": 49,
     "intake_7d": 122
   },
@@ -463,7 +463,7 @@
       "id": "EVL-14",
       "inflow": {
         "closed_48h": 16,
-        "closed_7d": 17,
+        "closed_7d": 16,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
@@ -551,7 +551,7 @@
       "id": "INF-06",
       "inflow": {
         "closed_48h": 18,
-        "closed_7d": 32,
+        "closed_7d": 31,
         "followup_48h": 0,
         "followup_7d": 14,
         "intake_48h": 2,
@@ -1688,7 +1688,7 @@
       "track": "glm52 reviewer capability gates"
     },
     {
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 314,
       "blocked": 1,
       "blocked_by": [],
@@ -1700,8 +1700,8 @@
       "handoff": "autopilot-program.md",
       "id": "RTG-02",
       "inflow": {
-        "closed_48h": 4,
-        "closed_7d": 11,
+        "closed_48h": 5,
+        "closed_7d": 12,
         "followup_48h": 1,
         "followup_7d": 8,
         "intake_48h": 1,
@@ -1749,7 +1749,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-01",
+      "last_advanced": "2026-12-02",
       "next_action": "Carry the model-keyed preservation decision into the v11 qualification package.",
       "open": 80,
       "priority": 0.6763,
@@ -1826,7 +1826,7 @@
       "track": "context folding progressive"
     },
     {
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 185,
       "blocked": 1,
       "blocked_by": [],
@@ -1838,8 +1838,8 @@
       "handoff": "routing-program.md",
       "id": "RTG-09",
       "inflow": {
-        "closed_48h": 16,
-        "closed_7d": 18,
+        "closed_48h": 17,
+        "closed_7d": 19,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 1,
@@ -1892,7 +1892,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-01",
+      "last_advanced": "2026-12-02",
       "next_action": "Run URE-1 shadow/URE-3 ablation; finish RTG-RETRAIN-1 (post-EG2); hold RI-10 / activate TD29 post-relaunch",
       "open": 50,
       "priority": 0.1445,
@@ -2037,9 +2037,9 @@
       "id": "RTG-34",
       "inflow": {
         "closed_48h": 5,
-        "closed_7d": 19,
+        "closed_7d": 16,
         "followup_48h": 0,
-        "followup_7d": 19,
+        "followup_7d": 12,
         "intake_48h": 1,
         "intake_7d": 1,
         "open_followup_backed": 10,
@@ -2318,28 +2318,28 @@
       "track": "kv prefix fork and paged attention"
     },
     {
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [
         "RTG-09"
       ],
-      "closed": 300,
-      "closed_in_file": 20,
-      "dispatchable": 92,
+      "closed": 301,
+      "closed_in_file": 21,
+      "dispatchable": 91,
       "domain": "user-facing-harness",
       "guarded": 0,
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "closed_48h": 16,
-        "closed_7d": 19,
+        "closed_48h": 17,
+        "closed_7d": 20,
         "followup_48h": 4,
         "followup_7d": 5,
         "intake_48h": 7,
         "intake_7d": 11,
         "open_followup_backed": 73,
-        "open_intake_backed": 20,
+        "open_intake_backed": 19,
         "recent_followups": [
           {
             "date": "2026-12-01",
@@ -2411,9 +2411,9 @@
           }
         ]
       },
-      "last_advanced": "2026-12-01",
+      "last_advanced": "2026-12-02",
       "next_action": "CODEMODE-AB-V2 r2 -> CODEMODE-REL-FLIP -> CM-2/CM-4/CM-5 (CM-3, CODEMODE-GUARDS/EFFECT closed); CM-COMPACT Step 2; DATAFILTER-8B",
-      "open": 93,
+      "open": 92,
       "priority": 0.9364,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-usage-prov1-r4-20261025: harness fix: validation result is FAIL (g",
