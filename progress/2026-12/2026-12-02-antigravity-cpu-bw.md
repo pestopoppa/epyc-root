@@ -62,8 +62,30 @@
   - Unprivileged `os.posix_fadvise(fd, 0, 0, os.POSIX_FADV_DONTNEED)` on stale 501 GB DS41 shards cures the `-36.5%` page-cache spill (`15.09 -> 23.78 t/s`, `+57.6%`) without root or Node 0 impact.
   - Built Wave 5 sweep harness `scripts/benchmark/s2_numa_and_mtp_sweep.py` + `tests/test_s2_numa_and_mtp_sweep.py` (`24/24` pytest + `ruff` clean).
 
-## Next Wave (Wave 5 Benchmarks + Wave 6 — Active)
+## Wave 6 & Wave 7A Landed Commits (`experimental/c27r6-s2-cpu-bw-20261201`)
 
-1. Collect 48T Wave 5 `Q38FN` ABBA (`sealed 339922d77` vs `GDN` + `Q8_0` 1-row/2-row/4-row) & `Q38FN MTP D5` `d32k`/`d64k` ABCCBA.
-2. Execute `fullbox-96t` `POST1129-NUMA-TOPOLOGY` sweep (`Q38FN` & `DS41`, single + `2x48T` + `4x24T`) and `DS41-W8b` `smaps_rollup` + `d8k`/`d32k` `f16`/`q8_0` KV sweep.
-3. Wave 6 kernel push: `Q6_K` AVX-512 VNNI multi-row (`output.weight` = 8.9% Q38FN + every MTP draft step) & DS41 `MXFP4` no-`isum` / `Q8_0_R16U` prefill.
+7. **`f64bd577d` — `cpu: Zen5 AVX-512 VNNI multi-row Q6_K GEMV/GEMM (ny=1..8, unsigned vpdpbusd)`**
+   - Unpacks unsigned `q6 ∈ [0..63]` via `vpternlogd` into 4 ZMMs, runs 4× `_mm512_dpbusd_epi32`, and removes hoisted exact `32*bsum16` integer bias (identical to AVX2 to all 9 decimal digits; `+9.9%` on 96T `Q38FN lm_head n=5` MTP verify: `1700 -> 1547 us`, `3.74 -> 4.11 TFLOPS`).
+8. **`a025fe472` — `cpu: single-pass AVX-512 quantize_row_q8_2_x4_h + vectorized MXFP4->Q8_0_R16U prefill`**
+   - Eliminated stack `tmp[4]` bounce and second pass in `quantize_row_q8_2_x4_h` (benefits `Q8_0`, `MXFP4`, `IQ4_NL`) and added vectorized AVX-512 `iqk_convert_mxfp4_q80_r16u` prefill converter (incl. `skinny-Nx` `R16U` for DS41 `Nx=2304` at 96T; `MXFP4` `44/44` `MUL_MAT`, `74/74` `MUL_MAT_ID`, `Q8_0` `513/513` PASS).
+9. **`62cdd4b57` — `cpu: Q6_K ZMM 1-row ny<=2 / 2-row ny=3..6 stream tune + L1-bitset FA_SPARSE_TOPK sort`**
+   - Tuned `Q6_K` ZMM to `R_ROWS=1` for `ny<=2` (avoiding 384-stream DDR5-5600 thrash at 96T) and `R_ROWS=2` for `ny=3..6`, and replaced `std::sort + std::unique` in `FA_SPARSE_TOPK` with an L1-resident `uint64_t` bitset + `__builtin_ctzll` (~20× faster at `d32k`/`d64k`).
+
+## Wave 3 E22 Receipts (`epyc-inference-research/data/c26-campaign-20261130/`)
+
+- **`S2-Q38FN-MTP-D5-D32K-48T-NODES23.json` (`Q38FN 125B + MTP D5`, 48T Nodes 2+3, `d32k`, `llama-server` ABCCBA):**
+  - `A_base` (`SPARSE_TOPK=0, TOPK_SELECT=0`, Wave 5 + `OMP_PROC_BIND=close`): `23.67 ± 0.14 t/s` (`tpot 42.2 ms`)
+  - `B_topk` (`SPARSE_TOPK=1, TOPK_SELECT=0`): `31.56 ± 0.66 t/s` (**`+33.33%`**)
+  - **`C_topk_select` (`SPARSE_TOPK=1, TOPK_SELECT=1`, default-ON):** **`32.68 ± 0.04 t/s`** (`CV 0.132%`, `tpot 30.6 ms`, **`+38.09%`** vs `A_base`, **`+57.8%`** vs `20.71` Wave 9b prompt baseline, **`bit_exact_all: true`**, `sha12 d960d84d5534`, `48/64` draft accepted).
+- **`S2-POST1129-NUMA-96T-Q38FN.json` (`POST1129-NUMA-TOPOLOGY`, `Q38FN 125B UD-IQ4_XS`, `fullbox-96t`):**
+  - **`48t_allnodes_interleave_all_spread`:** **`32.30 t/s` plain `tg64`** (`+66.4%` vs `19.41` bare, `+19.0%` faster than 96T `27.14 t/s`), `pp512 373.20 t/s`.
+  - `48t_nodes23_interleave_all_close` (`28.09`) beats `48t_nodes23_interleave23_close` (`24.28`) by **`+15.7%`**.
+  - `96t_interleave_all_nommap_close` peaks `pp512` at **`406.17 t/s`** (`tg64 27.14`; vs `local_default 13.77`, `mmap 14.41`, `numa_distribute 14.88`).
+  - Concurrent box throughput: **`concurrent_2x48t`: `47.87 t/s` agg `tg64` / `558.22` agg `pp512`**; **`concurrent_4x24t`: `54.16 t/s` agg `tg64` / `702.36` agg `pp512`** (`13.49..13.60`/quarter, `<0.8%` imbalance).
+- **Wave 5 `GDN 2-pass + 36-barrier elision` 48T `Q38FN` ABBA (`OMP_PROC_BIND=close`, `-mmp 0`, `GGML_IQK=1`):**
+  - Sealed `339922d77` `pp512 355.46 / tg64 24.74` -> Wave 5 **`pp512 365.66 (+2.87%, peak 369.30) / tg64 24.90 t/s (+0.63%)`**.
+
+## Next Wave (Wave 7A Benchmarks + Wave 7B — Active)
+
+1. Collect 48T Wave 7A `Q6_K` micro-perf, `WRAP-8` (`S2-WRAP8-Q38FN-48T-NODES23.json`), `Q38FN MTP D5 d64k` (`S2-Q38FN-MTP-D5-D64K-48T-NODES23.json`), and `DS41` sealed vs Wave 7A ABBA + `DS41-W8b smaps_rollup` (`S2-POST1129-DS41-W8B-SMAPS-48T-NODES23.json`).
+2. Implement Wave 7B (`IQ4_NL` AVX-512 ZMM + `HC_FUSE` V2 plan-cache/RMS_GAMMA/AVX-512 MIX_TAIL) once `task-814` releases `$WT`.
