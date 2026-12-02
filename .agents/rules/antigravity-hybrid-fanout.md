@@ -50,6 +50,7 @@ Start every worker brief (especially host `claude -p --model sonnet`) with:
 ## 5. Safe Shared-Clone Commits & Batched Wrap-Ups (Single Shell Call)
 
 - **Batch `epyc-root` Wrap-Ups every 2–3 waves** (instead of every single wave) and quiet `index_state.py --check` (`python3 scripts/handoffs/index_state.py --check | tail -n 5` — checking exit code `0` without dumping ~60 lines of `TASK-LINT` table into coordinator context).
+- **Designated index-regen writer when dispatcher is idle:** If `handoffs/active/master-handoff-index.md` is >30 min stale (meaning the background `index_regen.py` dispatcher isn't running), the **non-inference coordinator (`S3` / backlog session)** runs `EPYC_INDEX_WRITER=hub python3 scripts/handoffs/index_state.py` at its batched Wrap-Up, commits the regenerated index files via private `TMPIDX` + `serialized_push.py`, and runs `nice -n 19 taskset -c <CORES> bash scripts/dashboard/refresh_hub_view.sh` so `:8100` reflects the new counts. **`S1` (GPU) and `S2` (CPU)** keep running `index_state.py --check` only (preserving the single-writer invariant with zero merge conflicts).
 - Never use `git add -A`, `git commit -- <paths>`, or `git stash` in a shared clone. Combine verification + private-index commit + serialized push into **one** shell command (using `scripts/git/commit_paths.py` or a private `TMPIDX` seeded from `HEAD`):
 ```bash
 TMPIDX=$(mktemp); trap "rm -f $TMPIDX" EXIT
