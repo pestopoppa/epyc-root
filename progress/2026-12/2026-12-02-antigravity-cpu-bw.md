@@ -115,8 +115,33 @@
   - `-mmp 1` + `GGML_IQK_MXFP4=1`: `Rss 467.6 GiB` (`467.2 GiB` file-backed, **only `0.4 GiB` Anon** vs 276 GiB repack), balanced across `N0..N3`, `pp512 207.06 / tg64 16.65 t/s` (**`+39.3%`** over `-mmp 0` `11.95 t/s` / `320.8 GiB Anon`).
   - `d32k`: `q8_0` KV (`15.13 t/s`, wall `317.2s`) matches `f16` KV (`15.23 t/s`, wall `755.7s`) at **`2.38×` faster total wall time**.
 
-## Next Wave (DS41 48T ABBA + Wave 8 Kernels — Active)
+## Wave 8 & Wave 9 Landed Commits (`experimental/c27r6-s2-cpu-bw-20261201`)
 
-1. Complete DS41 48T ABBA (`S2-DS41-WAVE7B-ABBA-48T-NODES23.json`) + `DS41-W8b smaps_rollup` (`S2-POST1129-DS41-W8B-SMAPS-48T-NODES23.json`).
-2. Land Wave 8 kernels: (a) `MXFP4` MoE 1-row/2-row stream-count fix (`GGML_IQK_MXFP4_NY1_ROWS=1|2|4`, kills 384/768-stream thrash on DS41), (b) `IQ3_S` AVX-512 VBMI `ny=1..8` (kills `vpgatherdd` on Q38FN MTP verify), (c) parallel 2-pass 11-bit radix histogram `GGML_CPU_TOPK_EXACT=2` (15–35× faster `TOP_K` at `d64k`), and (d) DS41 two-segment zero-concat `mqa512`.
-3. Validate `HC_FUSE` V2 KLD/parity on Q38FN and benchmark `HC_FUSE` V2 on `48t_allnodes_interleave_all_spread` (`32.30+ -> ~34 t/s` plain `tg64`) & `MTP D5 d32k/d64k`.
+12. **`de93b4c89` — `cpu: MXFP4 MoE 1-row/2-row DDR5-5600 stream fix (GGML_IQK_MXFP4_NY1_ROWS) + IQ4_NL ZMM opt-in`**
+    - Added runtime-selectable 1-row/2-row/4-row `MXFP4` `ny=1` streaming (`GGML_IQK_MXFP4_NY1_ROWS=1|2|4`, default `1`) to eliminate 384/768-stream DRAM thrash in DS41 `up_gate_ny1` & `ny1`, capped `ny=2..4` to `R_ROWS<=2`, and flipped `IQ4_NL_ZMM` default OFF (YMM faster on 48T); `44/44` `MUL_MAT` & `74/74` `MUL_MAT_ID` PASS across all 3 modes.
+13. **`84f9312ca` — `cpu: Zen5 AVX-512 VBMI vpermi2b IQ3_S ny=1..8 (GGML_IQK_IQ3S_ZMM, R_ROWS=1, 0-spill)`**
+    - Extended zero-gather `vpermi2b` `IQ3_S` kernel across `ny=1..8` (replacing `vpgatherdd` in `mul_mat_iq3s_q8_K_reuse` for Q38FN MTP verify & prefill), dropping 5 scale-constant ZMMs via L1 `sv[4]`; `MUL_MAT` & `MUL_MAT_ID` PASS.
+14. **`7a9293152` — `cpu: parallel 2-pass 11-bit radix histogram TOP_K (GGML_CPU_TOPK_EXACT=2, AVX-512 compressstore)`**
+    - Replaced single-threaded `nr=1` `TOP_K` heap scan with parallel 2-pass 11-bit radix histogram + AVX-512 `_mm512_mask_compressstoreu_epi32` (`-0.0f` normalized to `+0.0f`, exact ascending-index tie-break); `472/472` `TOP_K` PASS.
+15. **`e1bdf9938` — `cpu: fix Q8_K_R16 iqk_block_q8_K_sum *d bug + zero-spill IQ4_XS ZMM + 1-stream tiled fused up+gate`**
+    - Fixed missing `* b.d` in `iqk_block_q8_K_sum` (`iqk_ext_blocks.h:238`, root cause of `~1e3` "token salad" error in `IQ4_XS`/`IQ3_S` `Q8_K_R16` prefill repacking!) + folded `-128*isum` in int32 inside `mul_mat_q8_k_r16_q8_k`; added zero-spill L1d-prepared `mul_mat_iq4_xs_q8_K_zmm_fast<1..8>` (`15..22` live regs vs `28..42`) and 1-stream 2-pass L1d-tiled fused `IQ4_XS` up+gate; `19/19` + `3/3` `IQ4_XS` (`REPACK=0` and `REPACK=1`) & `46/46` + `16/16` `IQ3_S/Q2_K/Q3_K` PASS.
+16. **`54977f209` — `cpu: DS41 two-segment zero-concat mqa512 (src[7..8]) + default-ON GGML_CPU_TOPK_EXACT=2 radix histogram`**
+    - Added two-segment zero-concat `mqa512` (`src[7]=comp_k`, `src[8]=sel_mask_2d`, `LLAMA_DSV41_ZERO_CONCAT=1`) eliminating `38×` `k_all` concats (`85–423 MiB/step`) + `38×` `raw_k_rep` repeats on DS41 CPU, and promoted `GGML_CPU_TOPK_EXACT=2` to default ON; `157/157` champion defaults + `472/472` `TOP_K` + `113/113` `FLASH_ATTN_EXT hsk=512` + `test-lsa-cpu` + `test-fa-sparse-topk` PASS.
+
+## Wave 5 E22 Receipts (`epyc-inference-research/data/c26-campaign-20261130/`)
+
+- **`S2-WAVE8-Q38FN-48T-NODES23.json` (`Q38FN 125B` plain `d64k`, 48T Nodes 2+3, `--interleave=all`, `-mmp 0`, ABBA):**
+  - `A_w7b_ref`: `15.47 t/s` (`15.46/15.48`, wall `336.1s`) -> **`B_topk_ex2` (`GGML_CPU_TOPK_EXACT=2 + IQ3S_ZMM=1`): `16.94 t/s` (`16.92/16.97`, `+9.51%`, wall `313.0s`, `+50.6%` over initial `11.25` plain `d64k` baseline!)**; `C_w8_full` (`+ HC_FUSE=1`) cut 64k prefill wall to `301.5s` (`-10.3%`) with `tg32 15.95 t/s` (cache-miss / thermal soak under Wave 10 audit).
+- **`S2-WAVE9-Q38FN-48T-NODES23.json` (`Q38FN 125B`, 48T Nodes 2+3, `--interleave=all`, `-mmp 0`, `ABCDEF-FEDCBA` vs sealed `339922d77`):**
+  - Live greedy parity (64-tok prompt > 48 tokens triggering `Q8_K_R16` `ny>=32`): **`C_w9_repack` (`IQ4XS_REPACK=1`) and `E_w9_hcfuse` (`HC_FUSE=1`) are BOTH 100% bit-exact identical to sealed `339922d77` (`sha12 5d79e1817625`)!**
+  - `A_sealed` (`339922d77`): `pp512 363.65 / tg64 27.97 t/s`
+  - `B_w9_iq4xs_zmm` (default ON): **`pp512 415.93 (+14.38%)`** / `tg64 27.99`
+  - `C_w9_repack` (`IQ4XS_REPACK=1`, bit-exact): **`pp512 424.33 (+16.69%)`** / `tg64 27.98`
+  - `E_w9_hcfuse` (`HC_FUSE=1`, bit-exact): **`pp512 436.80 (+20.12%) / tg64 29.20 (+4.42%, peak 29.47)`**
+  - **`F_w9_all` (`IQ4XS_ZMM + REPACK + FUSED_UPGATE + HC_FUSE`):** **`pp512 476.77 t/s (+31.11%, peak 478.84 on 48T — beats old 96T record 406.17 by +17.4%!)` / `tg64 28.97 (+3.58%)`**.
+
+## Next Wave (DS41 Wave 8+9 ABBA + Q38FN MTP D5 Wave 9 + Wave 10 — Active)
+
+1. Complete DS41 48T Wave 8+9 ABBA (`S2-WAVE9-DS41-48T-NODES23.json`: `MXFP4_NY1_ROWS=1 vs 2 vs 4` + Two-Segment Zero-Concat `mqa512`).
+2. Benchmark Wave 9 on `Q38FN 125B + MTP D5` at `d32k` & `d64k` (`ny=5` zero-spill `IQ4_XS` ZMM + `IQ3_S` VBMI + `TOPK_EXACT=2` + `HC_FUSE` V2).
+3. Wave 10: attack remaining `~24.8 ms/tok` QSA `d64k` overhead on Q38FN + fix `HC_FUSE` V2 decode cache hit rate at `d64k`.
