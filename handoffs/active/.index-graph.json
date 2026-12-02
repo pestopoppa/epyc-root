@@ -219,7 +219,7 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-02T15:08:06Z",
+  "generated_at": "2026-12-02T15:14:17Z",
   "inflow_summary": {
     "closed_48h": 344,
     "closed_7d": 460,
@@ -1686,8 +1686,8 @@
       "archived_closed": 314,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 322,
-      "closed_in_file": 8,
+      "closed": 325,
+      "closed_in_file": 11,
       "dispatchable": 79,
       "domain": "routing-and-optimization",
       "guarded": 0,
@@ -2312,8 +2312,8 @@
       "blocked_by": [
         "RTG-09"
       ],
-      "closed": 304,
-      "closed_in_file": 24,
+      "closed": 308,
+      "closed_in_file": 28,
       "dispatchable": 92,
       "domain": "user-facing-harness",
       "guarded": 0,

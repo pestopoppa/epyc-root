@@ -224,8 +224,8 @@
     "autopilot-program.md": {
       "archived_closed": 314,
       "blocked": 1,
-      "closed": 322,
-      "closed_in_file": 8,
+      "closed": 325,
+      "closed_in_file": 11,
       "guarded": 0,
       "inflow": {
         "closed_48h": 6,
@@ -287,7 +287,7 @@
       },
       "row_id": "RTG-02",
       "state": "active",
-      "total": 402
+      "total": 405
     },
     "benchmark-suites.md": {
       "archived_closed": 75,
@@ -750,8 +750,8 @@
     "harness-program.md": {
       "archived_closed": 280,
       "blocked": 1,
-      "closed": 304,
-      "closed_in_file": 24,
+      "closed": 308,
+      "closed_in_file": 28,
       "frozen": 14,
       "guarded": 0,
       "inflow": {
@@ -844,7 +844,7 @@
       },
       "row_id": "UFH-01",
       "state": "active",
-      "total": 411
+      "total": 415
     },
     "kernel-champion-and-promotion.md": {
       "archived_closed": 336,
