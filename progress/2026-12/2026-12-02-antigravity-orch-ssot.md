@@ -162,3 +162,19 @@ Hybrid fan-out rule `136dd2bf0` active: Hydrogen (Low) pre-scouts before `--max-
 ### Notes & Automatic Hub Dashboard Refresh (`:8100`)
 - Cross-test module imports (`from tests.unit.test_*`) across `epyc-orchestrator/tests/` are now **0** (down from 50+ at Wave 11 start), and 22 pre-existing unit test failures were resolved in Wave 17 (`402/402` PASS across all 14 touched test files, `-129` net LOC).
 - Ran unconditional `EPYC_INDEX_WRITER=hub python3 scripts/handoffs/index_state.py` (`--check` `0 problem(s)`), committed & pushed updated index/graph/handoff files, and ran `HUB_VIEW_GATE_QUIET_S=0 bash scripts/dashboard/refresh_hub_view.sh` (`regen=yes`, verified live via `http://127.0.0.1:8100/api/hub_view`).
+
+
+## Wrap-Up Checkpoint #13 (2026-12-02 ~10:58Z, Wave 18 — LOOP-90 & LOOP-82 CLOSED + Full Hub Dashboard Regen)
+
+### Summary of Completed Work
+
+| Task | Repo | Commit | Verification |
+|---|---|---|---|
+| **Wave 18 Track 1: `LOOP-90` (`B5-15`) CLOSED** | `epyc-orchestrator` | `6dfba625` | Extended `load_scoped_era_rows()` for multi-scope iterables in `src/autopilot_core/instrument_era_guard.py`, aligned `src/api/routes/dashboard.py::_autopilot_era_regions()` onto it (fail-closed on malformed timestamps, removed unused `yaml` import), added regression tests (`24/24` PASS + `ruff`) |
+| **Bonus bugfix: `MultitierState.retire_external_change`** | `epyc-orchestrator` | `322533c3` | Propagated `status="rejected_external_change"` and `blocked_reason` into `public_pending` inside `scripts/autopilot/multitier_state.py` before recording `multitier_last_rejected`, fixing pre-existing `test_fix2_external_change_is_not_overwritten` failure |
+| **Wave 18 Track 2: `LOOP-82` (`B1-11`/`B1-16`) CLOSED** | `epyc-orchestrator` | `498d06d7` | Created `scripts/autopilot/autopilot_settings.py` (frozen `AutopilotSettings` + single `truthy()` parser), aliased all 43 module knobs in `autopilot.py` (`-56` net LOC), unified `actions.py::_multitier_runtime_enabled` + `_ActionContext.settings`, updated `STEPPING_STONE_ABLATION_PROTOCOL.md`, added `tests/unit/test_autopilot_settings.py` (`130/130` autopilot pytest incl. size ratchet + `ruff` PASS) |
+| **Wave 18 Track 3: `LOOP-81` (`A6-13`) `requires_server` hook** | `epyc-orchestrator` | `57b99ff2` | Centralized `@pytest.mark.requires_server` skip hook in `tests/conftest.py::pytest_collection_modifyitems`, deleted duplicate per-class `skip_without_server` fixtures in `tests/integration/test_cache_{hits,integration}.py`, added regression test in `tests/unit/test_o8_ci_hygiene.py` (`26` passed, `6` skipped + `ruff`) |
+
+### Notes & Automatic Hub Dashboard Refresh (`:8100`)
+- Closed **2 full `[ ]` backlog boxes** in `handoffs/active/engineering-hygiene-backlog.md`: **`LOOP-90` (`[x]`)** and **`LOOP-82` (`[x]`)**, plus advanced `LOOP-81` (`A6-13` `requires_server` complete).
+- Ran unconditional `EPYC_INDEX_WRITER=hub python3 scripts/handoffs/index_state.py` (`--check` `0 problem(s)`), committed & pushed updated index/graph/handoff files, and ran `HUB_VIEW_GATE_QUIET_S=0 bash scripts/dashboard/refresh_hub_view.sh` (`regen=yes`, verified live via `http://127.0.0.1:8100/api/hub_view`).

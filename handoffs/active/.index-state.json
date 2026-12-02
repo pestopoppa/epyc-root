@@ -4,7 +4,7 @@
       "blocked": 6,
       "handoffs": 12,
       "oldest_advance": "2026-11-29",
-      "open": 380
+      "open": 377
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -28,7 +28,7 @@
       "blocked": 10,
       "handoffs": 9,
       "oldest_advance": "2026-12-01",
-      "open": 378
+      "open": 376
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -129,7 +129,7 @@
         "closed_48h": 18,
         "closed_7d": 35,
         "followup_48h": 0,
-        "followup_7d": 17,
+        "followup_7d": 16,
         "intake_48h": 1,
         "intake_7d": 8,
         "open_followup_backed": 40,
@@ -457,17 +457,17 @@
     "cpu-decode-roofline-program.md": {
       "archived_closed": 161,
       "blocked": 0,
-      "closed": 187,
-      "closed_in_file": 26,
+      "closed": 190,
+      "closed_in_file": 29,
       "guarded": 0,
       "inflow": {
-        "closed_48h": 22,
-        "closed_7d": 27,
+        "closed_48h": 25,
+        "closed_7d": 30,
         "followup_48h": 3,
         "followup_7d": 5,
         "intake_48h": 1,
         "intake_7d": 11,
-        "open_followup_backed": 17,
+        "open_followup_backed": 14,
         "open_intake_backed": 6,
         "recent_followups": [
           {
@@ -546,8 +546,8 @@
           }
         ]
       },
-      "last_advanced": "2026-12-01",
-      "open": 23,
+      "last_advanced": "2026-12-02",
+      "open": 20,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -617,8 +617,8 @@
     "engineering-hygiene-backlog.md": {
       "archived_closed": 317,
       "blocked": 0,
-      "closed": 350,
-      "closed_in_file": 33,
+      "closed": 352,
+      "closed_in_file": 35,
       "guarded": 0,
       "inflow": {
         "closed_48h": 32,
@@ -627,7 +627,7 @@
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 2,
-        "open_followup_backed": 40,
+        "open_followup_backed": 38,
         "open_intake_backed": 0,
         "recent_followups": [],
         "recent_intakes": [
@@ -651,7 +651,7 @@
         ]
       },
       "last_advanced": "2026-12-01",
-      "open": 40,
+      "open": 38,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",

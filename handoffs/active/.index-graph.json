@@ -219,12 +219,12 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-02T10:49:13Z",
+  "generated_at": "2026-12-02T10:58:19Z",
   "inflow_summary": {
-    "closed_48h": 345,
-    "closed_7d": 477,
+    "closed_48h": 348,
+    "closed_7d": 480,
     "followup_48h": 11,
-    "followup_7d": 114,
+    "followup_7d": 113,
     "intake_48h": 32,
     "intake_7d": 110
   },
@@ -589,7 +589,7 @@
         "closed_48h": 18,
         "closed_7d": 35,
         "followup_48h": 0,
-        "followup_7d": 17,
+        "followup_7d": 16,
         "intake_48h": 1,
         "intake_7d": 8,
         "open_followup_backed": 40,
@@ -1151,27 +1151,27 @@
       "track": "autokernel aggregate candidate (champion)"
     },
     {
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 161,
       "blocked": 0,
       "blocked_by": [
         "INF-65"
       ],
-      "closed": 187,
-      "closed_in_file": 26,
-      "dispatchable": 23,
+      "closed": 190,
+      "closed_in_file": 29,
+      "dispatchable": 20,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "cpu-decode-roofline-program.md",
       "id": "INF-70",
       "inflow": {
-        "closed_48h": 22,
-        "closed_7d": 27,
+        "closed_48h": 25,
+        "closed_7d": 30,
         "followup_48h": 3,
         "followup_7d": 5,
         "intake_48h": 1,
         "intake_7d": 11,
-        "open_followup_backed": 17,
+        "open_followup_backed": 14,
         "open_intake_backed": 6,
         "recent_followups": [
           {
@@ -1250,9 +1250,9 @@
           }
         ]
       },
-      "last_advanced": "2026-12-01",
+      "last_advanced": "2026-12-02",
       "next_action": "Run POST1129-CPU-REBASELINE, POST1129-CPU-NONWEIGHT-LEVERS & Q38P-1-POST1129; update model_registry",
-      "open": 23,
+      "open": 20,
       "priority": 0.9191,
       "priority_basis": {
         "basis": "T4 inference-ready best open item (I): G2-CONC \u2014 BLOCKING PROMOTION GATE. Must run on the PROMOTION CANDIDATE BINARY, not on an a",
@@ -2002,9 +2002,9 @@
       "archived_closed": 317,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 350,
-      "closed_in_file": 33,
-      "dispatchable": 40,
+      "closed": 352,
+      "closed_in_file": 35,
+      "dispatchable": 38,
       "domain": "routing-and-optimization",
       "guarded": 0,
       "handoff": "engineering-hygiene-backlog.md",
@@ -2016,7 +2016,7 @@
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 2,
-        "open_followup_backed": 40,
+        "open_followup_backed": 38,
         "open_intake_backed": 0,
         "recent_followups": [],
         "recent_intakes": [
@@ -2041,7 +2041,7 @@
       },
       "last_advanced": "2026-12-01",
       "next_action": "Land agent_hygiene_lint after D9-ack (all 7/7 LOOP-63..69 orchestrator refactors merged & closed)",
-      "open": 40,
+      "open": 38,
       "priority": 0.8844,
       "priority_basis": {
         "basis": "T5 inference-ready best open item (I): LOOP-25 \u2014 disk forecast in the depth alarm. Project free space from the ARMED and READY `e",
