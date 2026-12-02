@@ -52,3 +52,21 @@ Hybrid fan-out rule `136dd2bf0` active: Hydrogen (Low) pre-scouts before `--max-
 - Updated `TR-4.1` sub-bullet in `handoffs/active/routing-program.md`.
 - Verified `index_state.py --check` (`0 problem(s)`) and refreshed `:8100` via `scripts/dashboard/refresh_hub_view.sh`.
 - Deferred operator-cadence Step 3 index pruning and Step 5 wiki compilation sweep.
+
+## Wrap-Up Checkpoint #6 (2026-12-02 ~10:03Z, Waves 9–10)
+
+### Summary of Completed Work (`LOOP-89` D8 Test-Suite Consolidation & Dead-Code Hygiene)
+
+| Task | Repo | Commit | Verification |
+|---|---|---|---|
+| **Wave 9 Track 1: `A6-15` `test_model_gate_report.py` monolith split** | `epyc-orchestrator` | `b4a5fdb0` | Split 455-line, 101-assert `test_build_report_blocks_on_underlying_fable5_gates` into 1 shared fixture + 12 focused per-section tests (longest 47 lines, all assertions preserved verbatim); `46/46` pytest + `ruff` PASS |
+| **Wave 9 Track 2: `A6-15` simulated swap parametrization** | `epyc-orchestrator` | `67fd3ad6` | Parametrized 4 near-duplicate swap tests (`frontdoor`, `worker`, `vision`, `ingest`) via `_SWAP_CASES` table in `tests/unit/test_stack_change_pipeline_simulated_fixtures.py` (`-139` net LOC, all assertions preserved); `13/13` pytest + `ruff` PASS |
+| **Wave 9 Track 3: `A6-16` `answer_resolution` facade deduplication** | `epyc-orchestrator` | `42577d64` | Removed 45 duplicate facade-path tests + 4 private `src.graph.helpers` imports from `tests/unit/test_graph_nodes.py` and migrated 15 unique cases directly onto `src.graph.answer_resolution` in `tests/unit/test_answer_resolution.py` (`-140` net LOC); `152/152` non-asyncio pytest + `ruff` PASS |
+| **Wave 10 Track 1: `A6-06` retire dead `server_lifecycle` & `deepconf_runner`** | `epyc-orchestrator` | `f791a6b5` | Verified zero production importers; deleted `src/backends/server_lifecycle.py`, `src/test_time/deepconf_runner.py`, and their 2 unit test files (`-821` LOC); `import src.api, src.backends, src.test_time` OK |
+| **Wave 10 Track 2: `A6-06` retire dead `procedure_scheduler.py`** | `epyc-orchestrator` | `96256838` | Verified zero production importers; deleted `orchestration/procedure_scheduler.py` (`530` LOC) and stripped scheduler-only tests/docs from `tests/unit/test_procedure_registry.py`, `orchestration/README.md`, and `docs/chapters/11-procedure-registry.md` (`-785` net LOC; note `escalation_sink.py` verified now live in `review_service.py` so kept); `15/15` `test_procedure_registry.py` + `ruff` PASS |
+| **Wave 10 Track 3: `A6-08` zero-assert seeding replay tests + TUI patch fix** | `epyc-orchestrator` | `69f5be54` | Added concrete behavioral output/warning assertions to the remaining 3 zero-assert replay tests + strengthened legacy recovery check + fixed `scripts.benchmark.seeding_tui` `sys.modules` patch path in `tests/unit/test_seed_specialist_routing_main_and_retry.py`; `73/73` pytest + `ruff` PASS |
+
+### Notes
+- Net `-1,846` LOC removed across Waves 9–10 with `299/299` targeted pytest + `ruff` PASS.
+- Updated `LOOP-89` sub-bullet in `handoffs/active/engineering-hygiene-backlog.md`; verified `index_state.py --check` (`0 problem(s)`) and refreshed `:8100`.
+- Deferred operator-cadence Step 3 index pruning and Step 5 wiki compilation sweep.
