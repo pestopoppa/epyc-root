@@ -271,3 +271,7 @@
 - **E22 96T Full-Box Headline Receipt vs `C27-r6` (`epyc-inference-research` `aaa820ed0`, `S2-WAVE22-Q38FN-DS41-96T-FULLBOX.json`):**
   - `Q38FN`: `d0 pp512 422.5 -> 552.7 (+30.8%) / pp2048 405.4 -> 537.8 (+32.7%) / tg64 27.65 -> 34.33 (+24.2%)`; `MTP D4 d1k pp 351.2 -> 423.7 (+20.6%) / tg 50.57 -> 51.26 (+1.4%)`; `d32k pp 291.7 -> 354.8 (+21.7%) / tg 31.32 -> 54.42 (+73.8%, peak 54.89)`.
   - `DS41`: `d0 153.3/18.74 -> 155.5/19.03`; `d8192 q8_0 KV pp512 121.4 -> 123.2 (+1.5%) / tg32 16.83 -> 18.92 (+12.4%, peak 19.96)`.
+- **`Q38P-1-POST1129` CLOSED (`[x]`, `LEVER_OPEN(f_plain=0.834, f_mtp_union=0.544)`, **`UNBLOCK_Q38P2`**, `epyc-inference-research` `cd474c7bc`, `Q38P-1-POST1129-48T-NODES23.json`):**
+  - Wave 22 `93f975c87` on 48T Nodes 2+3 (`E22`, same-window `read-sum` median `277.60 GB/s`, 3P+3N paired visits/mode): reconciliation PASS (`plain G1=1.582%/G2=0.378%`, `mtp G1=0.975%/G2=0.836%`), `100%` bit-exact `N==P` on `S` & `SX` (`0x16f4be0234d1` / `0x0e6d5cb521e2`), profiler overhead `0.56%` (plain) / `0.98%` (mtp).
+  - Plain `Q38FN`: `S=30.16`, `SX=30.05`, `P2(code16k)=29.54 t/s`, `pathrow 5.1528 GB/eval` in `22.27 ms` = **`231.40 GB/s` (`83.36%` of `read-sum`)**, eval wall `32.36 ms`.
+  - MTP D4 `Q38FN`: `S=32.82 t/s` (`2.2165 tok/step`, `acc=0.5072`, `R_eff=3`, `union=21.42 experts/L`), `SX=38.45`, `P2(code16k)=51.82 t/s`; union-based step `10.207 GB` / `67.53 ms` = **`151.16 GB/s` (`54.45%` of `read-sum`)**; `draft_nodes_wall_share = 44.75%` (`>> 5.0%`) -> **`UNBLOCK_Q38P2`**.
