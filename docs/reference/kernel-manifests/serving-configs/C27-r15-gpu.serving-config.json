@@ -1,0 +1,244 @@
+{
+  "schema": "epyc.champion.serving_config.v1",
+  "champion": "C27-r15-GPU",
+  "generated_utc": "2026-12-02T19:50:19Z",
+  "branch": "experimental/c27r6-s1-gpu-bw-20261201",
+  "source_sha": "a8ae931778d89233f5b4583622188c74123bc0ae",
+  "short_sha": "a8ae93177",
+  "llama_version": 10896,
+  "parent_champion": "C27-r14-GPU (bcf9c7783) -> C27-r13-GPU (a3d86069c) -> C27-r12-GPU (9025436f2) -> C27-r11-GPU (cf181197d) -> C27-r10-GPU (932491382) -> C27-r9-GPU (273ee24c3) -> C27-r8-GPU (d3c836d57) -> C27-r7-GPU (dad79160d) -> C27-r6 (339922d77)",
+  "era": "E22-cpu-membw-ddr5-5600-20261129",
+  "rocm_smi_clocks": {
+    "mclk_mhz": 1600,
+    "sclk_mhz": 1700,
+    "socclk_mhz": 1090,
+    "power_cap_w": 300.0,
+    "thermal_gate_hbm_c": 56.0
+  },
+  "note": "MI210 pure-GPU champion candidate advancing C27-r14-GPU (bcf9c7783) with Wave 29A (INK2-NVFP4-CDNA2-WPR-1: GGML_HIP_NVFP4_WPR=1 default ON, packed-tail M=1/M=2..8 WPR + G=4 expert-grouped compact WPR with fused per-expert x_scale, 12 new 0-spill kernels; plus INK2-CTRL-APPLY-BATCHED-REDUCE-FIX: warp_reduce_sum<WAVE, true> -> <WAVE, false> in k_ink2_ctrl_apply_batched restoring 31/32 looped controller outputs for T>1) and Wave 29B (INK2-INLINE-BIAS-COMPACT-1 CLOSED [x], EIR 5602bcf5b, frozen v10 untouched).",
+  "stores": {
+    "gpu": "/mnt/raid0/llm/kernels/builds/gpu-20261202-a8ae93177-c27r15",
+    "gpu_resources_json": "/mnt/raid0/llm/kernels/builds/gpu-20261202-a8ae93177-c27r15/resources.json",
+    "gpu_resources_sha256": "6f22a2e1d6d031cb18f4f83854dbac46f913db692c0419045dfe51e3871503fd",
+    "gpu_sha256sums_sha256": "14109d4a36484274cd9b1639b634eacf14fa4300fd58588b23e66e1c6620b816",
+    "gpu_sha256sums_file_count": 296,
+    "build_manifest_json": "repos/epyc-inference-research/data/c26-campaign-20261130/C27-R15-GPU-CHAMPION-BUILD-MANIFEST.json",
+    "wave29a_receipt_json": "repos/epyc-inference-research/data/c26-campaign-20261130/INK2-NVFP4-CDNA2-WPR-1-MI210.json",
+    "wave29b_receipt_json": "repos/epyc-inference-research/data/c26-campaign-20261130/INK2-INLINE-BIAS-COMPACT-1-MI210.json",
+    "cumulative_patch": "repos/epyc-inference-research/data/c26-campaign-20261130/S1-WAVE29-a8ae93177.patch",
+    "eir_commit": "5602bcf5b"
+  },
+  "default_env_required": {},
+  "served_profiles": {
+    "qwen38_27b_q8_0_pure_gpu": {
+      "model": "/mnt/raid0/llm/models/Qwen3.8-27B-Q8_0.gguf",
+      "flags": ["-ngl", "99", "-fa", "1", "-ctk", "q8_0", "-ctv", "q8_0", "-c", "32768", "--no-mmap"],
+      "env": {},
+      "verified_mi210_c27r14_inherited": {
+        "bench_pp512_d8192_tps": 1159.91,
+        "bench_pp512_d8192_base_tps": 1139.38,
+        "bench_pp512_d8192_delta_pct": 1.80,
+        "bench_pp2048_d8192_tps": 1451.85,
+        "wikitext2_16c_ppl_q": 7.464988,
+        "wikitext2_16c_ppl_base": 7.460841,
+        "wikitext2_16c_same_top_p_pct": 100.0,
+        "wikitext2_16c_mean_dp_pct": 0.0,
+        "wikitext2_16c_rms_dp_pct": 0.001,
+        "wikitext2_16c_ear_full_vocab_pct": 99.99875,
+        "wikitext2_16c_pinsker_check": "pass"
+      },
+      "verified_mi210_c27r13_inherited": {
+        "np1_tps": 38.26,
+        "np1_agg_tps": 37.29,
+        "vram_mib": 29612.6,
+        "bit_exact_sha12": "0x79071c6cba73"
+      }
+    },
+    "qwen38_27b_q8_0_i8pc_fast_gpu": {
+      "model": "/mnt/raid0/llm/models/Qwen3.8-27B-Q8_0.gguf",
+      "flags": ["-ngl", "99", "-fa", "1", "-ctk", "q8_0", "-ctv", "q8_0", "-c", "32768", "--no-mmap"],
+      "env": {
+        "GGML_HIP_I8PC": "1"
+      },
+      "quality_gate": {
+        "pondered_non_bit_exact_approved": true,
+        "wikitext2_16c_ppl_q": 7.4581,
+        "wikitext2_16c_ppl_base": 7.4645,
+        "same_top_p_ub512_pct": 99.51,
+        "ear_full_vocab_ub512_pct": 99.54,
+        "ear_full_vocab_ub32_r64_pct": 99.15,
+        "same_top_p_ub1_pct": 100.0,
+        "median_kld_ub1": 0.000103
+      },
+      "verified_mi210_c27r12_inherited": {
+        "np1_tps": 42.04,
+        "np1_peak_tps": 42.04,
+        "np1_agg_tps": 40.64,
+        "vram_mib": 29798.5,
+        "bit_exact_sha12": "0x423d3039898f",
+        "deterministic": true
+      }
+    },
+    "qwen38_27b_q8_0_dflash2_gpu": {
+      "model": "/mnt/raid0/llm/models/Qwen3.8-27B-Q8_0.gguf",
+      "draft_model": "/mnt/raid0/llm/models/Qwen3.8-27B-DFlash2-Q8_0.gguf",
+      "flags": ["-ngl", "99", "-fa", "1", "-ctk", "q8_0", "-ctv", "q8_0", "-c", "32768", "--no-mmap", "--spec-type", "draft-dflash", "--spec-draft-n-max", "7"],
+      "env": {},
+      "verified_mi210_c27r14_inherited": {
+        "np4_sum_tps": 180.54,
+        "np4_base_sum_tps": 173.10,
+        "np4_delta_sum_pct": 4.30,
+        "np4_agg_tps": 128.76,
+        "np4_base_agg_tps": 126.69,
+        "np4_delta_agg_pct": 1.64,
+        "np4_vram_mib": 39039.0
+      },
+      "verified_mi210_c27r13_inherited": {
+        "np1_sum_tps": 86.68,
+        "np1_agg_tps": 81.36,
+        "np1_vram_mib": 34956.6,
+        "bit_exact_sha12": "0x79071c6cba73",
+        "np1_35k_sum_tps": 80.09,
+        "np1_35k_agg_tps": 4.86,
+        "np4_5k_rows_inplace_sum_tps": 103.94
+      }
+    },
+    "qwen36_35b_a3b_mtp_q8_0_gpu": {
+      "model": "/mnt/raid0/llm/models/Qwen3.6-35B-A3B-MTP-Q8_0.gguf",
+      "flags": ["-ngl", "99", "-fa", "1", "-ctk", "q8_0", "-ctv", "q8_0", "-c", "65536", "--no-mmap", "--spec-type", "draft-mtp", "--spec-draft-n-max", "3", "--spec-draft-p-min", "0.00"],
+      "env": {},
+      "verified_mi210_c27r13_inherited": {
+        "np1_sum_tps": 151.07,
+        "np1_agg_tps": 141.01,
+        "np1_sha12": "0xb101a9b6a9f2",
+        "np1_vram_mib": 38721.0,
+        "bench_tg32_d131072_tps": 125.06,
+        "np4_7k_rows_inplace_agg_tps": 34.66
+      }
+    },
+    "inkling2_mini_iq3_s_dspark_gpu": {
+      "model": "/mnt/raid0/llm/tmp/c26-campaign-20261130/Inkling-2-Mini-GSQ-RCO-IQ3_S-hip100.gguf",
+      "draft_model": "/mnt/raid0/llm/models/alesha-pro/Inkling-2-Mini-GSQ-RCO-Uncensored-GGUF/dspark-Inkling-2-Mini-Q8_0.gguf",
+      "flags": ["-ngl", "99", "-ngld", "99", "-fa", "1", "-ctk", "f16", "-ctv", "f16", "-c", "32768", "--no-mmap", "--spec-type", "draft-dspark", "--spec-draft-n-max", "8"],
+      "env": {},
+      "env_multi_slot_np4": {
+        "LLAMA_DSPARK_ALLOW_MULTI_SLOT": "1"
+      },
+      "verified_mi210_wave29": {
+        "dspark_n3_np1_agg_tps": 88.05,
+        "dspark_n3_np1_sum_tps": 102.43,
+        "dspark_n8_np1_agg_tps": 67.93,
+        "dspark_n8_np1_sum_tps": 79.33,
+        "wikitext2_16c_c512_ppl_before_ctrl_fix": 8.9937,
+        "wikitext2_16c_c512_ppl_after_ctrl_fix": 8.3952,
+        "wikitext2_16c_c512_ppl_unfused": 8.4094
+      },
+      "verified_mi210_c27r13_inherited": {
+        "np1_sum_tps": 93.55,
+        "np1_agg_tps": 86.58,
+        "np1_bit_exact_sha12": "0x4f7707f996c1",
+        "np1_vram_mib": 22163.4
+      }
+    },
+    "inkling2_mini_nvfp4_dspark_gpu": {
+      "model": "/mnt/raid0/llm/models/ggml-org/Inkling-2-Mini-GGUF/Inkling-2-Mini-NVFP4.gguf",
+      "draft_model": "/mnt/raid0/llm/models/alesha-pro/Inkling-2-Mini-GSQ-RCO-Uncensored-GGUF/dspark-Inkling-2-Mini-Q8_0.gguf",
+      "flags": ["-ngl", "99", "-ngld", "99", "-fa", "1", "-ctk", "f16", "-ctv", "f16", "-c", "32768", "--no-mmap", "--spec-type", "draft-dspark", "--spec-draft-n-max", "8"],
+      "env": {},
+      "env_multi_slot_np4": {
+        "LLAMA_DSPARK_ALLOW_MULTI_SLOT": "1"
+      },
+      "verified_mi210_wave29a": {
+        "bench_pp16_d0_tps": 333.43,
+        "bench_pp16_d0_base_tps": 229.88,
+        "bench_pp16_d0_delta_pct": 45.05,
+        "bench_tg64_d0_tps": 78.69,
+        "bench_tg64_d0_base_tps": 71.95,
+        "bench_tg64_d0_delta_pct": 9.37,
+        "bench_tg64_d8k_tps": 59.10,
+        "bench_tg64_d8k_base_tps": 54.93,
+        "bench_tg64_d8k_delta_pct": 7.59,
+        "plain_np1_tps": 70.97,
+        "plain_np1_delta_pct": 6.07,
+        "plain_np4_agg_tps": 113.00,
+        "plain_np4_sum_tps": 161.93,
+        "plain_np4_vram_mib": 24370.9,
+        "plain_np16_agg_tps": 160.13,
+        "plain_np16_sum_tps": 268.81,
+        "plain_np16_delta_agg_pct": 17.79,
+        "plain_np16_delta_sum_pct": 35.96,
+        "plain_np16_vram_mib": 33425.0,
+        "dspark_n3_np1_post_fix_agg_tps": 75.45,
+        "dspark_n3_np1_post_fix_sum_tps": 91.73,
+        "dspark_n8_np1_post_fix_agg_tps": 68.38,
+        "dspark_n8_np1_post_fix_sum_tps": 77.77,
+        "dspark_n8_np4_agg_tps": 79.01,
+        "dspark_n8_np4_sum_tps": 118.90,
+        "dspark_n8_np4_post_fix_agg_tps": 79.26,
+        "dspark_n8_np4_post_fix_sum_tps": 116.61,
+        "dspark_n8_np4_vram_mib": 28353.0,
+        "wikitext2_16c_c2048_ppl": 6.2143,
+        "wikitext2_16c_c512_ppl_before_ctrl_fix": 8.7457,
+        "wikitext2_16c_c512_ppl_after_ctrl_fix": 8.1490
+      }
+    }
+  },
+  "wave29a_nvfp4_wpr_verified_mi210": {
+    "levers": [
+      "INK2-NVFP4-CDNA2-WPR-1 (GGML_HIP_NVFP4_WPR=1 default ON): packed-tail M=1/M=2..8 WPR + G=4 compact WPR with fused per-expert x_scale",
+      "INK2-CTRL-APPLY-BATCHED-REDUCE-FIX: warp_reduce_sum<WAVE, true> -> <WAVE, false> in k_ink2_ctrl_apply_batched restoring 31/32 looped controller outputs for T>1"
+    ],
+    "new_kernels": 12,
+    "spills": 0,
+    "unit_tests": "8/8 CPU unit tests PASS",
+    "kld_wpr0_vs_wpr1": {
+      "mean_kld": -0.0,
+      "median_kld": -0.0,
+      "same_top_p_pct": 100.0,
+      "rms_dp_pct": 0.001,
+      "ear_full_vocab_pct": 99.998617,
+      "pinsker": "pass"
+    }
+  },
+  "wave29b_inline_bias_compact_closed_mi210": {
+    "box": "INK2-INLINE-BIAS-COMPACT-1",
+    "status": "CLOSED [x]",
+    "chunked_set_rows_v1": {
+      "pp8_d32768_base_tps": 100.10,
+      "pp8_d32768_v1_tps": 128.05,
+      "pp8_d32768_delta_pct": 27.9,
+      "verify_latency_delta_pct": -22.2,
+      "tg16_d32768_base_tps": 32.05,
+      "tg16_d32768_v1_tps": 56.36,
+      "tg16_d32768_delta_pct": 75.8,
+      "rel_bias_v2_pp8_tps": 98.99
+    },
+    "fa_inlining_disposition": "STOP-ON-FUTILITY (k_ink2_rel_bias_fa_mask is 2.15% of 32K GPU time per INK2-32K-BASELINE-PROFILE-C27R5.json)",
+    "isolated_16c_kld": {
+      "rel_bias_mean_kld": -0.0,
+      "rel_bias_same_top_p_pct": 100.0,
+      "rel_bias_ear_full_vocab_pct": 99.998592,
+      "mmid_compact_fuse_mean_kld": -0.0,
+      "mmid_compact_fuse_same_top_p_pct": 100.0,
+      "ctrl_apply_fix_kld_before": 0.079596,
+      "ctrl_apply_fix_kld_after": 0.001572,
+      "ctrl_apply_fix_kld_drop_factor": 50.6
+    },
+    "paired_rn": {
+      "ink2_iq3s_pp32_delta_pct": 7.06,
+      "ink2_iq3s_pp32_tps": "357.33 -> 382.55",
+      "ink2_iq3s_r32": "5.351 -> 5.190",
+      "q35b_a3b_q8_r4": "1.500 -> 1.421",
+      "q35b_a3b_q8_r16": "2.637 -> 2.505"
+    }
+  },
+  "gates": {
+    "hip_resources": "PASS (7,233/7,233 matched + 12 new NVFP4 WPR kernels, 0 removed, 0 violations, 0 spills)",
+    "rocm0_tbo": "MUL_MAT_ID 854/854 PASS (73 NVFP4) + MUL_MAT 1,699/1,699 PASS (76 NVFP4)",
+    "wikitext2_ink2_16c_kld": "NVFP4 WPR Mean KLD -0.000000 / Same top p 100.000% / EAR 99.998617% (Pinsker pass); REL_BIAS & MMID_COMPACT_FUSE isolated Mean KLD -0.000000 / Same top p 100.000% (<= 0.0005 PASS); ctrl_apply fix: Ink2-IQ3_S PPL 8.9937->8.3952 (50.6x KLD drop), Ink2-NVFP4 PPL 8.7457->8.1490",
+    "cpu_unit_tests": "8/8 PASS",
+    "linkage": "PASS (verify_ggml_linkage.sh 4/4 PASS; RUNPATH $ORIGIN:/opt/rocm/lib; 296/296 SHA256SUMS)",
+    "verify_llama_cpp": "PASS",
+    "frozen_v10_untouched": true
+  }
+}
