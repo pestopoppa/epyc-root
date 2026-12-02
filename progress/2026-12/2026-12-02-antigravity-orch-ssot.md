@@ -34,3 +34,21 @@ Hybrid fan-out rule `136dd2bf0` active: Hydrogen (Low) pre-scouts before `--max-
 - Mirrored `epyc-web@65cc345` (`index.html`, `app.js`, `data/catalog.json`) directly into `dashboard/static/amd-ai-lab/`.
 - Ran designated-single-writer hub `EPYC_INDEX_WRITER=hub python3 scripts/handoffs/index_state.py` (`master-handoff-index.md` was >60 min stale / `1 problem(s)`), verified `--check` `0 problem(s)`, and refreshed `:8100` via `scripts/dashboard/refresh_hub_view.sh`.
 - Deferred operator-cadence Step 3 index pruning and Step 5 wiki compilation sweep.
+
+## Wrap-Up Checkpoint #5 (2026-12-02 ~09:50Z, Waves 7–8)
+
+### Summary of Completed Work
+
+| Task | Repo | Commit | Verification |
+|---|---|---|---|
+| **Wave 7 Track 1: `ni63_capacity_child` closure repair** | `epyc-orchestrator` | `c114b112` | Added `src/config/env_overlay.py`, `src/registry/stack_priors_compiler.py`, `src/registry/stack_priors_reader.py` (with exact `git hash-object` blob SHA-1s + SHA-256s) to `tests/fixtures/ni63_capacity_child/source_clone.py`; fixed all 5 pre-existing failures in `test_orchestrator_stack_import_is_argv_safe.py` (`5/5` PASS + `ruff`) |
+| **Wave 7 Track 2: `TD-29` shadow `RequestScope` isolation fix** | `epyc-orchestrator` | `b8ac2f9b` | Gave `shadow_primitives` its own fresh `RequestScope` & private `_request_scope_ctx` `ContextVar` in `src/typed_decisions/tool_args_integration.py` so shadow calls never clobber foreground `total_calls`/`call_log`; fixed pre-existing `test_real_primitives_usage_ledger_isolated_during_shadow` (`51/51` PASS + `ruff`) |
+| **Wave 7 Track 3 + Wave 8 Track 3: `TR-4.1/4.2/4.3/4.4` role-aware composition & consumers** | `epyc-orchestrator` | `9bb22915`, `c07f1260` | Created `src/routing/role_model_composition.py` (decoupled `(L + 3)` independent softmax, physical-model affinity table grounded in all 4 descriptor-v3 models from `model_descriptors.yaml`, `stack_priors.yaml` alias->physical resolver, `ROLE_TEMPLATE_DIRECTIVES`, `apply_role_template_guidance`, `extract_prior_role_from_request`, fail-closed `evaluate_verifier_short_circuit`) and wired default-OFF behind `ORCHESTRATOR_ROLE_AWARE_ROUTING` across `routing.py`, `chat_utils.py`, `direct_stage.py`, `delegation_stage.py`; `143/143` (`test_tr4_role_model_composition.py`, `test_pipeline_routing.py`, `test_episodic_store_assigned_role.py`) + `ruff` PASS |
+| **Wave 8 Track 1: `epyc-web` `C27-r8-GPU` (`d3c836d57`, S1 Wave 22) sync** | `epyc-web` | `0d0263f` | Synced `C27-r8-GPU` (`d3c836d57`, b10889: bit-exact 0-env default 35B `tg64 144.45` / `148.26` warm r5, `np1 144.35 +7.48%`, 27B pure `37.56`, DF2 `np4 144.76 agg +2.85%`, 7.93x `float4` argmax, 7-op shexp mega-fusion `-40` launches/tok; opt-in `GGML_HIP_I8PC=1` approved 27B pure `40.62` / DF2 `87.67`, 16c PPL `7.4581` vs `7.4645`, EAR `99.54%`); `node --check` + 23-lever JSON/zero-leak checks PASS |
+| **Wave 8 Track 2: SSOT `c27_r8_20261202` GPU + `c27_r7` CPU store registration + lean recompile** | `epyc-inference-research`, `epyc-orchestrator` | `656373f9a`, `4b83ecdb` | Registered explicit `c27_r8_20261202` split store (`gpu-20261202-d3c836d57-c27r8/bin` + `cpu-20261202-080508230-c27r7-cpu/bin`, frozen `runtime_defaults.binaries` untouched) in master `model_registry.yaml` (`23/23` `test_serving_profile.py`, `ruff`, `--audit-registry --strict` `IN_SYNC`, `0` durability errors) and recompiled lean registry & `stack_priors.yaml` via `stack_change_pipeline.py update && check` (`summary: ok`, `129/129` targeted pytest PASS) |
+
+### Notes & Hub Mirror
+- Mirrored `epyc-web@0d0263f` (`index.html`, `app.js`, `data/catalog.json`) directly into `dashboard/static/amd-ai-lab/`.
+- Updated `TR-4.1` sub-bullet in `handoffs/active/routing-program.md`.
+- Verified `index_state.py --check` (`0 problem(s)`) and refreshed `:8100` via `scripts/dashboard/refresh_hub_view.sh`.
+- Deferred operator-cadence Step 3 index pruning and Step 5 wiki compilation sweep.
