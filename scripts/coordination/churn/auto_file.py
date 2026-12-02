@@ -46,7 +46,23 @@ def read_owner_less_ids(queue_path):
     return ids
 
 
-def append_owner_less(flags, rec):
+OWNER_LESS_KEYS = ("id", "at", "queued_at", "owner", "owner_state", "decision_rule", "result_path", "end_file", "manifest",
+                   "handoff_task", "file_with", "writer")
+
+
+def normalize_owner_less(rec, writer=None):
+    """One queue schema for both writers: every OWNER_LESS_KEYS key present (None if unknown); `at` mirrors `queued_at`."""
+    out = dict(rec)
+    out.setdefault("queued_at", out.get("at") or now_iso())
+    out.setdefault("at", out["queued_at"])
+    if writer:
+        out.setdefault("writer", writer)
+    for k in OWNER_LESS_KEYS:
+        out.setdefault(k, None)
+    return out
+
+
+def append_owner_less(flags, rec, writer="auto_file"):
     """Append `rec` to filing-owner-less.jsonl under an exclusive flock iff `rec['id']` is not already present.
 
     Holds LOCK_EX on `<flags>/filing-owner-less.jsonl.lock` across the read-dedup-append critical section so
@@ -56,6 +72,7 @@ def append_owner_less(flags, rec):
     rid = rec.get("id")
     if not isinstance(rid, str) or not rid:
         raise ValueError("owner-less record requires non-empty string 'id'")
+    rec = normalize_owner_less(rec, writer)
     os.makedirs(flags, exist_ok=True)
     queue_path = os.path.join(flags, OWNER_LESS_QUEUE)
     lock_path = os.path.join(flags, OWNER_LESS_LOCK)

@@ -4,7 +4,7 @@
       "blocked": 6,
       "handoffs": 12,
       "oldest_advance": "2026-11-29",
-      "open": 381
+      "open": 382
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -34,7 +34,7 @@
       "blocked": 1,
       "handoffs": 2,
       "oldest_advance": "2026-12-01",
-      "open": 95
+      "open": 96
     }
   },
   "duplicates": {},
@@ -47,9 +47,9 @@
       "guarded": 0,
       "inflow": {
         "closed_48h": 12,
-        "closed_7d": 17,
+        "closed_7d": 16,
         "followup_48h": 0,
-        "followup_7d": 3,
+        "followup_7d": 2,
         "intake_48h": 2,
         "intake_7d": 5,
         "open_followup_backed": 34,
@@ -66,12 +66,6 @@
             "id": "SERVED-27B-UB1024-1",
             "title": "[inference] If ak-27b-served-ub-deepctx-gpu-20261125-r2 files SCREENED_RISK for ub2048 at deep c\u2026",
             "via": "handoffs: autokernel wrap-up 4 follow-up boxes (Q8-GEMV-"
-          },
-          {
-            "date": "2026-11-25",
-            "id": "SERVED-27B-UB-DEEPCTX-1",
-            "title": "[inference] Decide whether ub2048 is safe for the served 27B at deep context, given its worse ma\u2026",
-            "via": "autokernel wrap-up 2026-11-25 (3): 5 new boxes (q8wt, kn"
           }
         ],
         "recent_intakes": [
@@ -133,9 +127,9 @@
       "guarded": 0,
       "inflow": {
         "closed_48h": 18,
-        "closed_7d": 31,
+        "closed_7d": 29,
         "followup_48h": 0,
-        "followup_7d": 14,
+        "followup_7d": 13,
         "intake_48h": 2,
         "intake_7d": 7,
         "open_followup_backed": 40,
@@ -230,19 +224,25 @@
     "autopilot-program.md": {
       "archived_closed": 314,
       "blocked": 1,
-      "closed": 321,
-      "closed_in_file": 7,
+      "closed": 325,
+      "closed_in_file": 11,
       "guarded": 0,
       "inflow": {
-        "closed_48h": 5,
-        "closed_7d": 12,
-        "followup_48h": 1,
-        "followup_7d": 8,
+        "closed_48h": 6,
+        "closed_7d": 13,
+        "followup_48h": 2,
+        "followup_7d": 9,
         "intake_48h": 1,
         "intake_7d": 1,
         "open_followup_backed": 68,
         "open_intake_backed": 12,
         "recent_followups": [
+          {
+            "date": "2026-12-02",
+            "id": "MHS-13-IMPL-1",
+            "title": "[non-inference] Implement the completed `MHS-13` design addendum in `epyc-orchestrator/scripts/a\u2026",
+            "via": "docs(harness): file approved unified harnessing roadmap "
+          },
           {
             "date": "2026-12-01",
             "id": null,
@@ -266,12 +266,6 @@
             "id": "AP-LOCAL-DRIVING-PILOT",
             "title": "[inference] Run a bounded fresh-task pilot of artifact-aware guidance and escalation with succes\u2026",
             "via": "Assign local canary integration routing and driving foll"
-          },
-          {
-            "date": "2026-11-27",
-            "id": "AP-W66-TRACE",
-            "title": "[non-inference] Reconstruct the W66 timing breakdown and identify a comparable kernel benchmark \u2026",
-            "via": "Queue W66 serving attribution and shadow planner work fo"
           }
         ],
         "recent_intakes": [
@@ -293,7 +287,7 @@
       },
       "row_id": "RTG-02",
       "state": "active",
-      "total": 401
+      "total": 405
     },
     "benchmark-suites.md": {
       "archived_closed": 75,
@@ -334,7 +328,7 @@
       "guarded": 0,
       "inflow": {
         "closed_48h": 19,
-        "closed_7d": 24,
+        "closed_7d": 21,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -406,9 +400,9 @@
       "guarded": 0,
       "inflow": {
         "closed_48h": 5,
-        "closed_7d": 10,
+        "closed_7d": 5,
         "followup_48h": 0,
-        "followup_7d": 10,
+        "followup_7d": 6,
         "intake_48h": 1,
         "intake_7d": 1,
         "open_followup_backed": 10,
@@ -578,7 +572,7 @@
       "closed_in_file": 18,
       "guarded": 0,
       "inflow": {
-        "closed_48h": 17,
+        "closed_48h": 15,
         "closed_7d": 20,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -640,7 +634,7 @@
       "closed_in_file": 38,
       "guarded": 0,
       "inflow": {
-        "closed_48h": 37,
+        "closed_48h": 36,
         "closed_7d": 37,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -688,7 +682,7 @@
       "closed_in_file": 18,
       "guarded": 1,
       "inflow": {
-        "closed_48h": 17,
+        "closed_48h": 15,
         "closed_7d": 17,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -756,49 +750,49 @@
     "harness-program.md": {
       "archived_closed": 280,
       "blocked": 1,
-      "closed": 301,
-      "closed_in_file": 21,
+      "closed": 308,
+      "closed_in_file": 28,
       "frozen": 14,
       "guarded": 0,
       "inflow": {
-        "closed_48h": 18,
-        "closed_7d": 21,
-        "followup_48h": 4,
-        "followup_7d": 5,
+        "closed_48h": 17,
+        "closed_7d": 24,
+        "followup_48h": 8,
+        "followup_7d": 9,
         "intake_48h": 4,
         "intake_7d": 11,
-        "open_followup_backed": 73,
+        "open_followup_backed": 74,
         "open_intake_backed": 19,
         "recent_followups": [
+          {
+            "date": "2026-12-02",
+            "id": "ORCH-FOLD-CACHE-1",
+            "title": "[non-inference] Upgrade `src/context_compression.py` and `src/api/routes/openai_compat.py` behin\u2026",
+            "via": "docs(harness): file approved unified harnessing roadmap "
+          },
+          {
+            "date": "2026-12-02",
+            "id": "UFH-CLIENT-SPIKE-1",
+            "title": "[inference] Run a 1-day CLI client spike comparing OpenCode vs. Pi vs. a Hermes upstream delta c\u2026",
+            "via": "docs(harness): file approved unified harnessing roadmap "
+          },
+          {
+            "date": "2026-12-02",
+            "id": "UFH-OFFLINE-LOOP-SPEC-1",
+            "title": "[non-inference] Draft the lightweight governance and architecture spec (`docs/design/ufh-cloud-o\u2026",
+            "via": "docs(harness): file approved unified harnessing roadmap "
+          },
+          {
+            "date": "2026-12-02",
+            "id": "UFH-OFFLINE-LOOP-BUILD-1",
+            "title": "[non-inference] Build and dry-run the Track B MVP runner inside `epyc-orchestrator/src/harness_l\u2026",
+            "via": "docs(harness): file approved unified harnessing roadmap "
+          },
           {
             "date": "2026-12-01",
             "id": null,
             "title": "UFH14-B1h \u2014 enable decision for provisional_answer (UFH14-B1e). (filed 2026-12-01, follow-up ena\u2026",
             "via": "wrap-up(#36): close DRAFT-HEAD-SVD-WIRE, CS-21, UFH14-B1"
-          },
-          {
-            "date": "2026-12-01",
-            "id": null,
-            "title": "HS-4-P4 \u2014 delegation MCP tool + /v1 routing parity (doc \u00a73.5).",
-            "via": "wrap-up #21: close 6 boxes (1287->1281) + C27-r2 lossles"
-          },
-          {
-            "date": "2026-12-01",
-            "id": null,
-            "title": "HS-4-P6 \u2014 serve the REPL exploration tools over the orchestrator MCP server, one implementation.\u2026",
-            "via": "wrap-up #21: close 6 boxes (1287->1281) + C27-r2 lossles"
-          },
-          {
-            "date": "2026-12-01",
-            "id": null,
-            "title": "HS-4-P0.4-CARRY \u2014 live /v1 override validation, shell-agnostic (moved 2026-09-16 from the closed\u2026",
-            "via": "wrap-up #21: close 6 boxes (1287->1281) + C27-r2 lossles"
-          },
-          {
-            "date": "2026-11-28",
-            "id": "HS-LOCAL-CANARY-INTEGRATE",
-            "title": "[non-inference] Integrate the qualified local OpenCode harness through its canonical Taskflow en\u2026",
-            "via": "Assign local canary integration routing and driving foll"
           }
         ],
         "recent_intakes": [
@@ -841,7 +835,7 @@
         ]
       },
       "last_advanced": "2026-12-02",
-      "open": 91,
+      "open": 92,
       "owner_index": "user-facing-harness-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -850,7 +844,7 @@
       },
       "row_id": "UFH-01",
       "state": "active",
-      "total": 407
+      "total": 415
     },
     "kernel-champion-and-promotion.md": {
       "archived_closed": 336,
@@ -938,7 +932,7 @@
       "closed_in_file": 1,
       "guarded": 0,
       "inflow": {
-        "closed_48h": 1,
+        "closed_48h": 0,
         "closed_7d": 1,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -980,9 +974,9 @@
       "guarded": 0,
       "inflow": {
         "closed_48h": 17,
-        "closed_7d": 21,
+        "closed_7d": 20,
         "followup_48h": 1,
-        "followup_7d": 5,
+        "followup_7d": 4,
         "intake_48h": 1,
         "intake_7d": 7,
         "open_followup_backed": 80,
@@ -1011,12 +1005,6 @@
             "id": "GPU-27B-LONGCTX-SECOND-NONDET",
             "title": "[inference] (model: Qwen3.8-27B Q8_0 + DFlash2 Q8_0, MI210, served llama-server np1 greedy -c 16\u2026",
             "via": "kv-cache: box GPU-27B-LONGCTX-SECOND-NONDET (long-ctx se"
-          },
-          {
-            "date": "2026-11-25",
-            "id": "Q8IP-DET2-GATE-1",
-            "title": "[inference] Gate DET2, a cheaper deterministic V5 q8ip half-tile reduction, against served atomi\u2026",
-            "via": "autokernel wrap-up 2026-11-25 (3): 5 new boxes (q8wt, kn"
           }
         ],
         "recent_intakes": [
@@ -1110,7 +1098,7 @@
       "closed_in_file": 17,
       "guarded": 0,
       "inflow": {
-        "closed_48h": 14,
+        "closed_48h": 13,
         "closed_7d": 16,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -1295,7 +1283,7 @@
       "closed_in_file": 29,
       "guarded": 0,
       "inflow": {
-        "closed_48h": 26,
+        "closed_48h": 24,
         "closed_7d": 28,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -1401,17 +1389,17 @@
     "rocm-kernel-authoring.md": {
       "archived_closed": 518,
       "blocked": 0,
-      "closed": 547,
-      "closed_in_file": 29,
+      "closed": 546,
+      "closed_in_file": 28,
       "guarded": 0,
       "inflow": {
         "closed_48h": 23,
-        "closed_7d": 43,
+        "closed_7d": 42,
         "followup_48h": 1,
-        "followup_7d": 14,
+        "followup_7d": 12,
         "intake_48h": 6,
         "intake_7d": 18,
-        "open_followup_backed": 7,
+        "open_followup_backed": 8,
         "open_intake_backed": 1,
         "recent_followups": [
           {
@@ -1479,7 +1467,7 @@
         ]
       },
       "last_advanced": "2026-12-02",
-      "open": 8,
+      "open": 9,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1573,11 +1561,11 @@
       "guarded": 0,
       "inflow": {
         "closed_48h": 11,
-        "closed_7d": 20,
+        "closed_7d": 18,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 4,
-        "intake_7d": 12,
+        "intake_7d": 11,
         "open_followup_backed": 15,
         "open_intake_backed": 14,
         "recent_followups": [
@@ -1688,7 +1676,7 @@
       "closed_in_file": 13,
       "guarded": 0,
       "inflow": {
-        "closed_48h": 13,
+        "closed_48h": 10,
         "closed_7d": 13,
         "followup_48h": 0,
         "followup_7d": 0,
