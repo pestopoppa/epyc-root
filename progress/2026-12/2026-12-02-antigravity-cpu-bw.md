@@ -311,3 +311,34 @@
   - Negative ablation (`w24_solo12k`, `GGML_TINY_SOLO_MAX=12288`): regressed `d0 -0.8%` and `MTP d1k -3.6%` and diverged SHA (`0xbe0068815fc2` / `0xb38419a725b3`) -> keep `GGML_TINY_SOLO_MAX=4096`.
 - **Permanent Sealed Store & Gates:** `/mnt/raid0/llm/kernels/builds/cpu-20261202-490ffc87c-c27r7-cpu/` (`llama_version 10912`, `SHA256SUMS` `9e04335743389541a44cf87d59e165d4684e1b14836c995c662bed920c299e34` across 97 entries, `verify_ggml_linkage.sh` 4/4 PASS on `llama-bench`/`llama-server`/`llama-cli`/`llama-perplexity`, `test-backend-ops test -b CPU -o SOFT_MAX,ARGSORT,SET_ROWS,GET_ROWS,REPEAT` (48T) PASS, `test-c27r6-champion-defaults` PASS, `test-cpu-35g-fused-quants` `220/220` PASS).
 - Updated `C27-r7-cpu.serving-config.json`, `kernel-champion-and-promotion.md`, and `2026-12-02.md`.
+
+## End-of-Day Wrap-Up Summary (2026-12-02, Session S2 `antigravity-cpu-bw`)
+
+### 1. Pure-CPU Champion Candidate Lineage (`fork/experimental/c27r6-s2-cpu-bw-20261201`)
+- **Committed & Pushed (`39` atomic commits atop `C27-r6` `339922d77` -> Wave 24 `490ffc87c`, `b10912`):**
+  - **Waves 1–18 (`f30cf5e00`, `b10907`):** `TOPK_SELECT`/`TOPK_EXACT=2`/`FA_SPARSE_TOPK`, `HC_FUSE V2.2`, `IQ4_XS` ZMM + `Q8_K_R16` `* b.d` fix, `GDN_CONV_L2_FUSE`, `FUSE_UPGATE_IQ34_MT`, `RMS_NORM_GATED_FUSE`, `Q38FN d64k` `13.97 -> 28.10 t/s` (`2.011x`, `98%` of `d0`).
+  - **Waves 19–20 (`ca0fc3a48`, `b10908`):** `GDN_STATE_FWD`, `GDN_CONV_SCATTER_FUSE`, `SHEXP_GATE_ADD_FUSE`, `QSA_IDXK_POOL_FUSE`, `GDN_GATE_FUSE`, `IQ4XS_SKINNY_REPACK`, `BLOCK8_MAXPOOL_FUSE`.
+  - **Wave 21 (`ea2c4b40e`, `b10909`):** `DS41_MOE_ROUTE_FUSE`, `DS41_ROPE_CONCAT_FUSE` (`DS41 d8192 pp512 +4.94%`).
+  - **Wave 22 (`93f975c87`, `b10910`):** Flattened 43× `IQ4_NL` quant, AVX-512 bit-exact `MOE_WSUM_FOLD`, in-register `Q8_K bsums`, `Q6_K ny=1` prefetch, `DS41 LID_VNNI`.
+  - **Wave 23 (`9cb1c3d61`, `b10911`):** Fixed 8-wave silent CPU `GDN_SNAP_INPLACE` bug (`delta-net-base.cpp:47`, `.device == NULL`), fast parallel `PAD`, parallel AVX-512 `ARGMAX`, branchless 8-bit LSB radix `ARGSORT` + `n_tasks = MIN(nth, nrows)`. **96T full-box headline (`S2-WAVE23-Q38FN-96T-FULLBOX.json`):** `Q38FN d0 tg64 33.48 -> 35.54` (`+6.15%`, peak `35.80`, `+28.5%` vs `C27-r6`), `MTP D4 d1k 53.71 -> 64.91` (`+20.86%`, peak `65.86`, bit-exact `0x33a890e1d281`), `MTP D4 d32k 49.23 -> 62.29` (`+26.55%`, peak `63.70`, `1.99x` vs `C27-r6` `31.32`), `MTP D5 d1k 51.22 -> 65.28` (`+27.45%`, peak `65.77`, bit-exact `0x226f0ce0453d`), **`MTP D5 d32k 54.34 -> 67.04` (peak `68.22 t/s` pure CPU, `2.14x` vs `C27-r6` D4)**.
+  - **Wave 24 (`490ffc87c`, `b10912`, sealed store `/mnt/raid0/llm/kernels/builds/cpu-20261202-490ffc87c-c27r7-cpu`, `SHA256SUMS` `0x9e0433574338...`):** AVX-512 bit-exact `MEAN_D1` + `GGML_CPU_SOLO_EXT=1` (`100%` bit-exact, `+0.66% d0 tg64`, `+0.47% MTP D4 d1k` peak `56.87 t/s` on 48T; verified on 96T during in-flight `POST1129-CPU-REBASELINE`: `Q38FN tg128 35.81`, `A3B 70.06`, `VL-30B 104.72 t/s`).
+- **Staged in Worktree (Uncommitted — Ready Next):** Wave 25 (`GGML_CPU_GDN_ROW_TILE=1` in `/mnt/raid0/llm/worktrees-cow/worktrees/c27r6-s2-cpu-bw-20261201/ggml/src/ggml-cpu/ops.cpp`, `+421` lines — 96T 2× row-slab GDN parallelism + 4-row 2 KiB L1d stack tiling). Untouched during wrap-up; pending commit, unit test, and ABBA after `POST1129-CPU-REBASELINE` completes.
+
+### 2. Dashboard Boxes Closed `[x]` Today (9/9 Verified) & In-Flight Work
+| Box ID | Handoff | Verdict | Evidence / EIR Commit |
+|---|---|---|---|
+| `SPEC-PARD-ALPHA-CPU-CHECK-1` | `speculative-decoding.md` | `[x] NO-GO` (stop-on-futility) | `0x81436640db32` |
+| `POST1129-CPU-NONWEIGHT-LEVERS` | `cpu-decode-roofline-program.md` | `[x] KEEP` `LLAMA_KV_PREV_FAST` + `GGML_CPU_TOPK_SELECT` | `c1b0976b5` |
+| `AKX-ALL-13a` | `autokernel-akx-program.md` | `[x] KEEP_PRODUCTION -t 96` | `81be72f38` |
+| `POST1129-CPU-QUANT-LADDER` | `quantization-and-low-bit.md` | `[x] UD-IQ4_XS` (`Q38FN`); `Q4_K_M`/`Q8_0` (`A3B`) | `30e846f9f` |
+| `POST1129-CPU-SPECDEC-RECAL` | `speculative-decoding.md` | `[x] KEEP` default `mtp_D4_p50` (`34.505 ± 0.456 t/s`) | `26ae26def` |
+| `Q38P-1-POST1129` | `cpu-decode-roofline-program.md` | `[x] LEVER_OPEN` + `UNBLOCK_Q38P2` | `cd474c7bc` |
+| `WRAP-8` | `cpu-decode-roofline-program.md` | `[x] DROP_FUTILITY` (geomean `1.00006x`) | `7b1111938` |
+| `Q38P-2` | `cpu-decode-roofline-program.md` | `[x] DROP` (`-6.32%`, `alpha -9.51 pp`) | `7b59c755b` |
+| `XFER-4b` | `cpu-decode-roofline-program.md` | `[x] DROP` (`pp256 -2.0% / pp512 -1.9% / pp2048 -0.5%`) | `4e7090f6e` |
+- **In-Flight (Stays `[ ]` OPEN):** `POST1129-CPU-REBASELINE` (`cpu-decode-roofline-program.md:66`) currently running on `fullbox-96t` (`task-3090`, sealed Wave 24 `cpu-20261202-490ffc87c-c27r7-cpu/bin`).
+
+### 3. Repo & Hygiene Reconciliation
+- `epyc-inference-research` (`main`, `b35062f87`): clean, `0/0` vs `origin/main`.
+- `c27r6-s2-cpu-bw-20261201` (`experimental/c27r6-s2-cpu-bw-20261201`, `490ffc87c`): `0/0` vs `fork`, plus intentional staged-uncommitted Wave 25 `ops.cpp` (`+421` lines).
+- `epyc-root` (`main`): reconciled stale status headers in `CURRENT-CAMPAIGN.md`, `cpu-decode-roofline-program.md`, `kernel-champion-and-promotion.md`, `2026-12-02-antigravity-cpu-bw.md`, and `2026-12-02.md`; `index_state.py --check` `0 problem(s)`. Note: `handoffs/active/inference-research-index.md` hand-written `Next action` rows for `INF-70` & `INF-50` prepared for owning-session refresh (`wrap-up.md` Step 3).
