@@ -127,3 +127,35 @@ Receipt: `epyc-inference-research` `5d6544b77` (`S1-WAVE23-GPU-BW-ABBA-MI210.jso
 | **`27B-Q8_0` (`I8PC=1`)** | **served pure `np=1`** | `38.22 t/s` (`I8PC=0`) | **`41.27 t/s`** (**`B2 41.45`**) | **`+7.95%` (`+31.8%` vs `C27-r6`)** | deterministic, `EAR 99.54%`, `29.8 GiB` |
 | **`27B+DF2` (`I8PC=1`)** | **served `np=1` / `np=4` (`n=7`)** | `84.67 / 178.28` (`I8PC=0`) | **`87.23 / 180.51`** | **`+3.02% / +1.25%`** | deterministic (`r64_m32`), `35.1 / 39.2 GiB` |
 | `Ink2+dspark` | served `np=1` / `np=4` (0-env) | `74.94 / 113.49` | **`76.53 / 117.70` (`93.82` agg)** | **`+2.12% / +3.71% (+4.82% agg)`** | `np=1` bit-exact `0x8a231c1a11bd`, `22.2 / 22.7 GiB` |
+
+---
+
+## Checkpoint #15 — Wave 24 (`932491382`) & Automatic `C27-r10-GPU` Champion Candidate Advancement (2026-12-02)
+
+### Summary
+- **Wave 24A (`argmax.cu`, `norm.cu` — Non-Div-4 Multi-WG Argmax + Unrolled `ncols=5120` Residual-Norm):**
+  - Relaxed `argmax.cu` multi-WG `float4` guard to `((ne00 & 3) == 0 || nrows == 1)`, cutting `Ink2` `M=1` `argmax` **`44.05 → 13.76 us` (`3.20×` faster, bit-exact)**.
+  - Added compile-time unrolled 5-register `ak_add_rms_norm_mul_f32_5120` (`21 VGPR, 0 LDS, 8 w/s, 0 spills`), eliminating global `sum[col]` re-reads and cutting `27B` norm **`6.95 → 4.53 us` (`15.01 → 9.78 ms`, `-5.23 ms` on `27B tg16`, 100% bit-exact)**.
+- **Wave 24B (`set-rows.cu`, `unary.cu`, `llama-graph.cpp`, `ggml-cuda.cu` — Full-Attention `FWHT+SET_ROWS(64)` & `CONT+SIGMOID+MUL`):**
+  - Reordered `v_cur` immediately before `cpy_v` in `llama-graph.cpp` (`build_attn` & `build_attn_kv_store`, mathematically exact) and added wave64 `k_fwht_set_rows_q8_0<64>` (`21 VGPR, 0 LDS, 8 w/s, 0 spills`, `GGML_HIP_FWHT_SET_ROWS_FUSE=1` gated to `hadamard_n == 64 && T <= 32` after `rocprofv3` + toggle ABBA proved `N=64` runs `4.79 us` vs `9.16 us` unfused `1.91×` while `N=256` was `9.72 us`).
+  - Added `k_sigmoid_mul_strided_3d_vec4_f32` (`22 VGPR, 0 LDS, 8 w/s, 0 spills`, `GGML_HIP_GATE_SIGMOID_FUSE=1` default ON), eliminating **100% of `cpy_scalar`** on `35B` (`170 → 0`) and `27B` (`272 → 0`).
+- **Wave 24C (`mmvq.cu`, `inkling2-fuse.cu`, `norm.cu`, `unary.cu` — Capture-Scoped `q8_1` Producer Cache for `Ink2`):**
+  - Exposed `ggml_cuda_mmvq_q8_1_graph_cache_alloc` (`GGML_HIP_Q8_1_PRODUCER_FUSE=1` default ON, HIP graph capture only) and fused direct `q8_1` emission into `k_ink2_situ_q8_1` (`12 VGPR / 8 w/s`), `k_ink2_rms_norm_3x_e2304_q8_1` (`19 VGPR / 8 w/s`, 576T `float4` + 3-DPP), `k_ink2_mix_e2304_1pass` (`52 VGPR / 8 w/s`), `k_rms_norm_mul_e2304_q8_1` (`19 VGPR / 8 w/s`), and `k_unary_mul_q8_1_f32<sigmoid>` (`16 VGPR / 8 w/s`).
+  - `rocprofv3` confirmed `Ink2` `quantize_q8_1*` calls plummeted **`4,180 → 676` (`-3,504` launches, `18.82 → 3.01 ms`, total `Ink2 tg16` GPU time `213.98 → 198.96 ms`, `+7.55%`)** while KLD vs unfused `INK2_FUSE=0` ground truth (`PPL 6.9580`) **improved** over `C27-r9-GPU` (`Mean PPL 7.0621 → 6.9966`, `Mean KLD 0.002377 → 0.002243`, `Max KLD 0.1680 → 0.0909` `-46%`, `Median Δp = 0.000%`).
+- **Permanent Champion Candidate Store Staged:** `/mnt/raid0/llm/kernels/builds/gpu-20261202-932491382-c27r10/` (`llama_version 10891`, `70/70` `SHA256SUMS` `fdc19019...`, `$ORIGIN:/opt/rocm/lib` RUNPATH normalized in 70 ELFs, `verify_ggml_linkage.sh` 4/4 PASS, `resources.json` `94d6a831e237c94c` `6,921` matched + `16` new `0` violations/`0` spills/all `8 w/s`, `11/11` ROCm0 TBO PASS, `4/4` CPU suites PASS, [`C27-r10-gpu.serving-config.json`](../../docs/reference/kernel-manifests/serving-configs/C27-r10-gpu.serving-config.json) written).
+
+### MI210 ABBA (`C27-r10-GPU` `932491382` vs `C27-r9-GPU` `273ee24c3`)
+Receipt: `S1-WAVE24-GPU-BW-ABBA-MI210.json`, `S1-WAVE24-932491382.patch`, `C27-R10-GPU-CHAMPION-BUILD-MANIFEST.json`.
+
+| Model | Workload | `C27-r9-GPU` `273ee24c3` | **`C27-r10-GPU` `932491382`** | Delta | Parity / VRAM |
+|---|---|---:|---:|---:|---|
+| `27B-Q8_0` | bench `tg64` (0-env) | `37.85 t/s` | **`38.45 t/s`** | **`+1.57%`** | `pp16 +0.90%`, `pp512 +0.65%` |
+| `27B-Q8_0` | served pure `np=1` (0-env) | `37.88 t/s` | **`38.65 t/s`** | **`+2.03%`** | 100% bit-exact `0x79071c6cba73`, `29.6 GiB` |
+| `27B+DF2` (`n=7`) | served `np=1` (0-env) | `85.09 t/s` | **`90.08 t/s`** (`B1 91.17`) | **`+5.86%`** (`+5.53%` agg) | 100% bit-exact `0x79071c6cba73`, `35.0 GiB` |
+| `27B+DF2` (`n=7`) | served `np=4` (0-env) | `178.09 / 136.49` | **`186.54 / 146.14`** | **`+4.74% sum / +7.07% agg`** | 100% bit-exact `0x79071c6cba73`, `39.0 GiB` |
+| **`27B-Q8_0` (`I8PC=1`)** | **served pure `np=1`** | `41.47 t/s` | **`41.84 t/s`** (**`B2 42.09`**) | **`+0.87%` (`+33.6%` vs `C27-r6`)** | deterministic, `29.8 GiB` |
+| **`27B+DF2` (`I8PC=1`)** | **served `np=1` / `np=4`** | `89.14 / 175.78` | **`91.52 / 186.30` (`147.65` agg)** | **`+2.66% / +5.98% (+11.08% agg)`** | deterministic, `35.1 / 39.2 GiB` |
+| `35B-A3B` | bench `tg64` / `pp512` (0-env) | `152.30 / 2669.41` | **`152.95 / 2676.26`** | **`+0.43% / +0.26%`** | `pp16 +0.57%` (`609.08`) |
+| `35B-A3B-MTP` | served `np=1` / `np=4` (0-env) | `149.00 / 331.52` | **`149.90 / 335.56` (`266.16` agg)** | **`+0.61% / +1.22% (+0.81% agg)`** | `np=1` bit-exact `0xd330eaa7d413`, `38.7 / 39.5 GiB` |
+| `Ink2-IQ3_S` | bench `tg64` / `pp16` (0-env) | `75.06 / 272.97` | **`77.60 / 292.29`** | **`+3.38% / +7.08%`** | `KLD 0.002243` (better than `C27-r9` `0.002377`) |
+| `Ink2+dspark` | served `np=1` / `np=4` (0-env) | `76.45 / 91.24 agg` | **`95.47 / 93.96 agg`** | **`+24.87% / +2.98% agg`** | `22.2 / 22.7 GiB` |
