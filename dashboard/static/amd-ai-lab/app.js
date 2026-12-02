@@ -500,7 +500,7 @@ function renderLevers() {
     const nextEra = hasMore ? leverEras[historyStage] : null;
     const nextLabel =
       historyStage === 0
-        ? "Expand Stage-4 Wave 5–9b, C27-r5, C27-r4, C27-r3, C26 & C25 detail → older generations"
+        ? "Expand Stage-4 Wave 5–9b + S1 W10–20 / S2 W7b–11, C27-r5, C27-r4, C27-r3, C26 & C25 detail → older generations"
         : nextEra
           ? "Show older improvements (+" +
             (nextEra.items ? nextEra.items.length : 0) +
@@ -513,8 +513,8 @@ function renderLevers() {
       '<span class="muted">' +
       esc(
         hasMore
-          ? "Step back progressively from Wave 7–9b → Wave 5/6 → C27-r5 → C27-r4 → C27-r3 → C26 → C25 → C24..C1 → v10 → v9..v1"
-          : "Full kernel improvement timeline displayed (Stage-4 Wave 5–9b back to initial EPYC v1 fork)",
+          ? "Step back progressively from S1 W10–20 / S2 W7b–11 → Wave 7–9b → Wave 5/6 → C27-r5 → C27-r4 → C27-r3 → C26 → C25 → C24..C1 → v10 → v9..v1"
+          : "Full kernel improvement timeline displayed (S1 Waves 10–20 / S2 Waves 7b–11 + Stage-4 Wave 5–9b back to initial EPYC v1 fork)",
       ) +
       "</span>" +
       '<div class="levers-footer-actions">' +

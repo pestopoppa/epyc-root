@@ -1,8 +1,8 @@
 {
   "schema": "amd-ai-lab.catalog.v2",
-  "as_of": "2026-12-01",
-  "generated_at": "2026-12-01T22:50:00+00:00",
-  "kernel_policy": "Tracks both the frozen production kernel (v10, ffc1bac82) and the verified unified C27-r5 champion candidate (857d70ad1, build 10855; 6 atomic commits atop C27-r4 e46ef8f8a) plus Stage-4 Wave 5 (cc512e8cd, b10860), Wave 6 (ff20a60cb, b10863), Wave 7 (8cf8f289b, b10866), Wave 8 (66962c18f, b10868), Wave 9 (8301d39c9, b10871), and Wave 9b (339922d77, b10873) kernels in the post-2026-11-29 DDR5-5600 E22 era. In-flight hybrid milestones and pre-E22 baselines are labeled explicitly and never mixed with verified measurements.",
+  "as_of": "2026-12-02",
+  "generated_at": "2026-12-02T08:30:00+00:00",
+  "kernel_policy": "Tracks both the frozen production kernel (v10, ffc1bac82) and the verified unified C27-r5 champion candidate (857d70ad1, build 10855; 6 atomic commits atop C27-r4 e46ef8f8a) plus Stage-4 Wave 5 (cc512e8cd, b10860), Wave 6 (ff20a60cb, b10863), Wave 7 (8cf8f289b, b10866), Wave 8 (66962c18f, b10868), Wave 9 (8301d39c9, b10871), and Wave 9b (339922d77, b10873) kernels, plus sealed S1 MI210 Waves 10–20 (up to 159cd237e) and S2 E22 CPU Waves 7b–11 receipts measured against the 339922d77 baseline in the post-2026-11-29 DDR5-5600 E22 era. In-flight hybrid milestones and pre-E22 baselines are labeled explicitly and never mixed with verified measurements.",
   "era": {
     "id": "E22-ddr5-5600-post-20261129",
     "label": "DDR5-5600 E22 memory-bandwidth era (post-2026-11-29)",
@@ -32,7 +32,7 @@
       "base_commit": "e2248eb21",
       "tip_commit": "857d70ad1",
       "llama_version": "10855",
-      "wave_range": "C25 (#1–#25) + C26 (#26–#37a) + C27-r3 (dc7f6eb49) + C27-r4 (e46ef8f8a) + C27-r5 (857d70ad1, b10855) + Stage-4 Wave 5–9b (cc512e8cd..339922d77, b10873)",
+      "wave_range": "C25 (#1–#25) + C26 (#26–#37a) + C27-r3 (dc7f6eb49) + C27-r4 (e46ef8f8a) + C27-r5 (857d70ad1, b10855) + Stage-4 Wave 5–9b (cc512e8cd..339922d77, b10873) + S1 MI210 Pure-GPU Waves 10–20 (baseline 339922d77 → 159cd237e) + S2 Pure E22 CPU Waves 7b–11 (48T nodes 2+3)",
       "folded_from_c27_r4": "e46ef8f8a",
       "branch": "experimental/c27r5-unified-20261201",
       "profile": "EPYC_KERNEL_PROFILE=c27_r5_20261201",
@@ -3523,6 +3523,24 @@
   ],
   "levers": [
     {
+      "step": "S1 Waves 10–20 (159cd237e)",
+      "commit": "159cd237e",
+      "surface": "gpu",
+      "title": "S1 MI210 Pure-GPU Waves 10–20: CDNA2 GDN sublayer default ON + 4-op shared-expert tail fusion + wave64 topk_moe / zero-LDS M=1 MMVF (ABBA vs 339922d77)",
+      "impact": "Wave 20 ABBA vs 339922d77: 35B-A3B tg64 95.29→135.76 (+42.47%), pp16 622.06 (+33.74%), MTP np=4 270.62→346.50 sum (+28.04%, not bit-exact) · 27B tg64 30.66→35.95 (+17.25%), pp32 582.30 (+59.19%), served np1 36.17 (+17.83%, bit-exact) · 27B+DF2 np=4 138.29→192.52 sum (+39.22%, bit-exact) · Ink2 tg64 67.48→74.87 (+10.94%); Wave 19 (a8ca0cc48) Ink2 tg64 75.00 (+12.24%) · rocprofv3 35B-A3B tg16 kernels/tok 1251→854 (-31.7%), GPU 159.36→132.68 ms (-16.74%, per 159cd237e commit message). Intermediate commits: W16 fb8fa78fe, W17 9886b15be, W18 97873eae1, W19 a8ca0cc48",
+      "gate": "S1-WAVE10..20-GPU-BW-ABBA-MI210.json PASS (Wave 20: ROCm0 TBO 9/9 suites PASS, 0 HIP resource violations/spills, linkage PASS, CPU 157/157 + 60/60 + 2051/2051)",
+      "verdict": "KEEP"
+    },
+    {
+      "step": "S2 Waves 7b–11 (E22 48T nodes 2+3)",
+      "commit": "ab8155573-w11",
+      "surface": "cpu",
+      "title": "S2 Pure E22 CPU Waves 7b–11: Q38FN Hybrid pp512 +35.21% + d64k idx-k cache +53.29% + MTP D5 d32k/d64k + DS41 MXFP4 + 96T NUMA topology",
+      "impact": "Q38FN UD-IQ4_XS 48T nodes 2+3 vs sealed 339922d77: Wave 11 d0 pp512 359.92→486.65 (+35.21%), tg64 27.71→28.44 (+2.63%), greedy bit-exact · Wave 11 d64k tg 17.84→27.35 (+53.29%, hc1+idx-k cache) · Wave 10 d0 pp512 347.75→460.92 (+32.54%); d64k idx-k cache 26.65 (+47.87%; hcfuse21 alone -6.64%) · Wave 9 pp512 363.65→476.77 (+31.11%) · Wave 7b combo pp512 +12.03%, hcfuse tg64 +4.78% · MTP D5 d32k tg 23.09→38.10 (+64.98%, not bit-exact, draft acc 0.7398→0.6815) · MTP D5 d64k tg 16.84→37.31 (+121.54%, output SHA differs from sealed arm) · DS41 Wave 9 d0 pp512 198.49→209.77 (+5.69%), tg64 +3.17%; d8k q8_0 zero-concat tg +12.55% · 96T POST1129: best single tg 32.30 (48T all-nodes interleave), 4×24T concurrent agg 54.16",
+      "gate": "S2-WAVE7B / WAVE8 / WAVE9 / WAVE10 / WAVE11 (+MTP-D5-D32K/D64K) Q38FN, S2-DS41-WAVE7B, S2-WAVE9-DS41, S2-POST1129-NUMA-96T receipts PASS (git_sha 230d7fceb → ab8155573-w11; FAIL_DRIFT receipts excluded)",
+      "verdict": "KEEP"
+    },
+    {
       "step": "Wave 9b (b10873)",
       "commit": "339922d77",
       "surface": "gpu",
@@ -3686,6 +3704,31 @@
     }
   ],
   "lever_history_eras": [
+    {
+      "id": "era-c27-r6-s1-s2-waves",
+      "title": "S1 MI210 Pure-GPU Waves 10–20 + S2 Pure E22 CPU Waves 7b–11 (159cd237e · 2026-12-02)",
+      "subtitle": "Sealed PASS ABBA receipts vs 339922d77 baseline; FAIL_DRIFT receipts excluded",
+      "items": [
+        {
+          "step": "S1 Waves 10–20 (159cd237e)",
+          "commit": "159cd237e",
+          "surface": "gpu",
+          "title": "S1 MI210 Pure-GPU Waves 10–20: CDNA2 GDN sublayer default ON + 4-op shared-expert tail fusion + wave64 topk_moe / zero-LDS M=1 MMVF (ABBA vs 339922d77)",
+          "impact": "Wave 20 ABBA vs 339922d77: 35B-A3B tg64 95.29→135.76 (+42.47%), pp16 622.06 (+33.74%), MTP np=4 270.62→346.50 sum (+28.04%, not bit-exact) · 27B tg64 30.66→35.95 (+17.25%), pp32 582.30 (+59.19%), served np1 36.17 (+17.83%, bit-exact) · 27B+DF2 np=4 138.29→192.52 sum (+39.22%, bit-exact) · Ink2 tg64 67.48→74.87 (+10.94%); Wave 19 (a8ca0cc48) Ink2 tg64 75.00 (+12.24%) · rocprofv3 35B-A3B tg16 kernels/tok 1251→854 (-31.7%), GPU 159.36→132.68 ms (-16.74%, per 159cd237e commit message). Intermediate commits: W16 fb8fa78fe, W17 9886b15be, W18 97873eae1, W19 a8ca0cc48",
+          "gate": "S1-WAVE10..20-GPU-BW-ABBA-MI210.json PASS (Wave 20: ROCm0 TBO 9/9 suites PASS, 0 HIP resource violations/spills, linkage PASS, CPU 157/157 + 60/60 + 2051/2051)",
+          "verdict": "KEEP"
+        },
+        {
+          "step": "S2 Waves 7b–11 (E22 48T nodes 2+3)",
+          "commit": "ab8155573-w11",
+          "surface": "cpu",
+          "title": "S2 Pure E22 CPU Waves 7b–11: Q38FN Hybrid pp512 +35.21% + d64k idx-k cache +53.29% + MTP D5 d32k/d64k + DS41 MXFP4 + 96T NUMA topology",
+          "impact": "Q38FN UD-IQ4_XS 48T nodes 2+3 vs sealed 339922d77: Wave 11 d0 pp512 359.92→486.65 (+35.21%), tg64 27.71→28.44 (+2.63%), greedy bit-exact · Wave 11 d64k tg 17.84→27.35 (+53.29%, hc1+idx-k cache) · Wave 10 d0 pp512 347.75→460.92 (+32.54%); d64k idx-k cache 26.65 (+47.87%; hcfuse21 alone -6.64%) · Wave 9 pp512 363.65→476.77 (+31.11%) · Wave 7b combo pp512 +12.03%, hcfuse tg64 +4.78% · MTP D5 d32k tg 23.09→38.10 (+64.98%, not bit-exact, draft acc 0.7398→0.6815) · MTP D5 d64k tg 16.84→37.31 (+121.54%, output SHA differs from sealed arm) · DS41 Wave 9 d0 pp512 198.49→209.77 (+5.69%), tg64 +3.17%; d8k q8_0 zero-concat tg +12.55% · 96T POST1129: best single tg 32.30 (48T all-nodes interleave), 4×24T concurrent agg 54.16",
+          "gate": "S2-WAVE7B / WAVE8 / WAVE9 / WAVE10 / WAVE11 (+MTP-D5-D32K/D64K) Q38FN, S2-DS41-WAVE7B, S2-WAVE9-DS41, S2-POST1129-NUMA-96T receipts PASS (git_sha 230d7fceb → ab8155573-w11; FAIL_DRIFT receipts excluded)",
+          "verdict": "KEEP"
+        }
+      ]
+    },
     {
       "id": "era-c27-wave7-9b",
       "title": "Stage-4 Wave 7–9b + Bare 0-Env Peaks + Real Engaged LSA-CPU + 35B vs Ink2 + E22 48T (339922d77, b10873 · 2026-12-01)",
