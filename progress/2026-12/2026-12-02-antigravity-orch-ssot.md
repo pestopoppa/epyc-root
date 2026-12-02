@@ -118,3 +118,17 @@ Hybrid fan-out rule `136dd2bf0` active: Hydrogen (Low) pre-scouts before `--max-
 ### Notes & Full Hub Dashboard Refresh (`:8100`)
 - Remaining `from tests.unit.test_*` cross-test imports dropped `40 -> 20` (`327/327` Wave 14 non-asyncio pytest + `ruff` PASS).
 - Ran unconditional `EPYC_INDEX_WRITER=hub python3 scripts/handoffs/index_state.py` (`--check` `0 problem(s)`), pushed updated index/graph/handoff files, and ran `HUB_VIEW_GATE_QUIET_S=0 bash scripts/dashboard/refresh_hub_view.sh` so `/mnt/raid0/llm/views/epyc-root-main` regenerated `.index-state.json`, `.index-graph.json`, and `data/handoff_timeline.json` (verified live via `http://127.0.0.1:8100/api/hub_view`).
+
+## Wrap-Up Checkpoint #10 (2026-12-02 ~10:32Z, Wave 15 + Full Hub Dashboard Regen)
+
+### Summary of Completed Work
+
+| Task | Repo | Commit | Verification |
+|---|---|---|---|
+| **Wave 15 Track 1: `A6-14` `oab_helpers.py` extraction** | `epyc-orchestrator` | `9f709ffb` | Extracted OAB7/OAB8 shared helpers & fixtures into `tests/support/oab_helpers.py` (clean module-binding fixture pattern, 0 `F811` / 0 `noqa`), eliminating 4 cross-test imports across 5 test files; `109/109` non-asyncio pytest + `ruff` PASS |
+| **Wave 15 Track 2: `A6-14` `stack_pipeline_helpers.py` extraction** | `epyc-orchestrator` | `0767d8c6` | Extracted stack-pipeline shared helpers & autouse/named fixtures into `tests/support/stack_pipeline_helpers.py`, eliminating 4 cross-test imports across 6 test files; `199/199` pytest (`1` slow skip) + `ruff` PASS |
+| **Wave 15 Track 3: `A6-14` `repl_fakes`, `v1_escalation` & `era_fence` helpers** | `epyc-orchestrator` | `9701689c` | Extracted `tests/support/{repl_fakes,v1_escalation_helpers,era_fence_helpers}.py`, eliminating 3 cross-test imports across 6 test files; `215/215` pytest (isolated `37/37` `test_hg5_server_escalation_surfacing.py`) + `ruff` PASS |
+
+### Notes & Automatic Hub Dashboard Refresh (`:8100`)
+- Remaining `from tests.unit.test_*` cross-test imports across `epyc-orchestrator/tests/` dropped from `40 -> 9`.
+- Ran unconditional `EPYC_INDEX_WRITER=hub python3 scripts/handoffs/index_state.py` (`--check` `0 problem(s)`), committed & pushed updated index/graph/handoff files, and ran `HUB_VIEW_GATE_QUIET_S=0 bash scripts/dashboard/refresh_hub_view.sh` (`regen=yes`, verified live via `http://127.0.0.1:8100/api/hub_view`).
