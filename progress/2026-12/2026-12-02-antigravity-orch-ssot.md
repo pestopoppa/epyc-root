@@ -147,3 +147,18 @@ Hybrid fan-out rule `136dd2bf0` active: Hydrogen (Low) pre-scouts before `--max-
 ### Notes & Automatic Hub Dashboard Refresh (`:8100`)
 - Remaining `from tests.unit.test_*` cross-test imports across `epyc-orchestrator/tests/` dropped from `50+ -> 1` (leaving only pre-existing `test_usage_provenance_log.py`).
 - Ran unconditional `EPYC_INDEX_WRITER=hub python3 scripts/handoffs/index_state.py` (`--check` `0 problem(s)`), committed & pushed updated index/graph/handoff files, and ran `HUB_VIEW_GATE_QUIET_S=0 bash scripts/dashboard/refresh_hub_view.sh` (`regen=yes`, verified live via `http://127.0.0.1:8100/api/hub_view`).
+
+
+## Wrap-Up Checkpoint #12 (2026-12-02 ~10:49Z, Wave 17 + Zero Cross-Test Imports + Full Hub Dashboard Regen)
+
+### Summary of Completed Work
+
+| Task | Repo | Commit | Verification |
+|---|---|---|---|
+| **Wave 17 Track 1: `A6-14` `usage_helpers.py` + 16 worker-stub fixes** | `epyc-orchestrator` | `d4aefd58` | Extracted `tests/support/usage_helpers.py`, eliminated the final `from tests.unit.test_*` cross-test import across the entire repo (`1 -> 0`!), and wired `primitives._backends["worker"] = server` fixing 16 pre-existing provenance failures (`41/41` PASS + `ruff`) |
+| **Wave 17 Track 2: `A6-14` 17 `topology.py` consolidations + 6 pre-existing stub fixes** | `epyc-orchestrator` | `7083fdf4` | Consolidated 17 duplicate `_registry_server_mode`/`_host_fleet_of` helpers across 12 test files onto `tests/support/topology.py` and fixed 6 pre-existing stub failures (`5` `active_region_holders(owners=...)` in `test_fleet_layer_dispatch.py` + `1` unpatched `state_store.BLACKLIST_PATH` in `test_autopilot_preflight_audit.py`); `361/361` non-asyncio pytest + `ruff` PASS |
+| **Wave 17 Track 3: `A6-14` `tests/conftest.py` live-telemetry fixture collapse** | `epyc-orchestrator` | `703b272c` | Collapsed 4 identical session-scoped live-telemetry env fixtures into one table-driven `_disable_live_telemetry_env()` fixture (`-47` net LOC in `tests/conftest.py`, `ruff` clean) |
+
+### Notes & Automatic Hub Dashboard Refresh (`:8100`)
+- Cross-test module imports (`from tests.unit.test_*`) across `epyc-orchestrator/tests/` are now **0** (down from 50+ at Wave 11 start), and 22 pre-existing unit test failures were resolved in Wave 17 (`402/402` PASS across all 14 touched test files, `-129` net LOC).
+- Ran unconditional `EPYC_INDEX_WRITER=hub python3 scripts/handoffs/index_state.py` (`--check` `0 problem(s)`), committed & pushed updated index/graph/handoff files, and ran `HUB_VIEW_GATE_QUIET_S=0 bash scripts/dashboard/refresh_hub_view.sh` (`regen=yes`, verified live via `http://127.0.0.1:8100/api/hub_view`).

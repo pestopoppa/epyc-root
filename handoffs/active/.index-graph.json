@@ -219,12 +219,12 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-02T10:40:46Z",
+  "generated_at": "2026-12-02T10:49:13Z",
   "inflow_summary": {
     "closed_48h": 345,
     "closed_7d": 477,
     "followup_48h": 11,
-    "followup_7d": 115,
+    "followup_7d": 114,
     "intake_48h": 32,
     "intake_7d": 110
   },
@@ -768,7 +768,7 @@
         "closed_48h": 21,
         "closed_7d": 43,
         "followup_48h": 1,
-        "followup_7d": 17,
+        "followup_7d": 16,
         "intake_48h": 4,
         "intake_7d": 16,
         "open_followup_backed": 7,
