@@ -28,13 +28,13 @@
       "blocked": 10,
       "handoffs": 9,
       "oldest_advance": "2026-12-01",
-      "open": 375
+      "open": 373
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
       "handoffs": 2,
       "oldest_advance": "2026-12-01",
-      "open": 97
+      "open": 96
     }
   },
   "duplicates": {},
@@ -230,8 +230,8 @@
     "autopilot-program.md": {
       "archived_closed": 314,
       "blocked": 1,
-      "closed": 320,
-      "closed_in_file": 6,
+      "closed": 321,
+      "closed_in_file": 7,
       "guarded": 0,
       "inflow": {
         "closed_48h": 4,
@@ -240,7 +240,7 @@
         "followup_7d": 8,
         "intake_48h": 1,
         "intake_7d": 1,
-        "open_followup_backed": 69,
+        "open_followup_backed": 68,
         "open_intake_backed": 12,
         "recent_followups": [
           {
@@ -284,7 +284,7 @@
         ]
       },
       "last_advanced": "2026-12-01",
-      "open": 80,
+      "open": 79,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -408,7 +408,7 @@
         "closed_48h": 5,
         "closed_7d": 19,
         "followup_48h": 0,
-        "followup_7d": 20,
+        "followup_7d": 19,
         "intake_48h": 1,
         "intake_7d": 1,
         "open_followup_backed": 10,
@@ -640,8 +640,8 @@
       "closed_in_file": 38,
       "guarded": 0,
       "inflow": {
-        "closed_48h": 36,
-        "closed_7d": 36,
+        "closed_48h": 37,
+        "closed_7d": 37,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -756,8 +756,8 @@
     "harness-program.md": {
       "archived_closed": 280,
       "blocked": 1,
-      "closed": 299,
-      "closed_in_file": 19,
+      "closed": 300,
+      "closed_in_file": 20,
       "frozen": 14,
       "guarded": 0,
       "inflow": {
@@ -767,7 +767,7 @@
         "followup_7d": 5,
         "intake_48h": 7,
         "intake_7d": 11,
-        "open_followup_backed": 74,
+        "open_followup_backed": 73,
         "open_intake_backed": 20,
         "recent_followups": [
           {
@@ -841,7 +841,7 @@
         ]
       },
       "last_advanced": "2026-12-01",
-      "open": 93,
+      "open": 92,
       "owner_index": "user-facing-harness-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -979,7 +979,7 @@
       "closed_in_file": 24,
       "guarded": 0,
       "inflow": {
-        "closed_48h": 18,
+        "closed_48h": 17,
         "closed_7d": 21,
         "followup_48h": 1,
         "followup_7d": 5,
@@ -1110,7 +1110,7 @@
       "closed_in_file": 17,
       "guarded": 0,
       "inflow": {
-        "closed_48h": 16,
+        "closed_48h": 14,
         "closed_7d": 16,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -1185,7 +1185,7 @@
       "frozen": 1,
       "guarded": 0,
       "inflow": {
-        "closed_48h": 15,
+        "closed_48h": 14,
         "closed_7d": 16,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -1408,7 +1408,7 @@
         "closed_48h": 21,
         "closed_7d": 42,
         "followup_48h": 1,
-        "followup_7d": 15,
+        "followup_7d": 14,
         "intake_48h": 7,
         "intake_7d": 18,
         "open_followup_backed": 10,
@@ -1493,18 +1493,18 @@
     "routing-program.md": {
       "archived_closed": 185,
       "blocked": 1,
-      "closed": 202,
-      "closed_in_file": 17,
+      "closed": 203,
+      "closed_in_file": 18,
       "frozen": 7,
       "guarded": 0,
       "inflow": {
-        "closed_48h": 17,
+        "closed_48h": 16,
         "closed_7d": 18,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 1,
         "intake_7d": 4,
-        "open_followup_backed": 39,
+        "open_followup_backed": 38,
         "open_intake_backed": 12,
         "recent_followups": [
           {
@@ -1553,7 +1553,7 @@
         ]
       },
       "last_advanced": "2026-12-01",
-      "open": 50,
+      "open": 49,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1572,7 +1572,7 @@
       "frozen": 1,
       "guarded": 0,
       "inflow": {
-        "closed_48h": 12,
+        "closed_48h": 10,
         "closed_7d": 19,
         "followup_48h": 0,
         "followup_7d": 3,
@@ -1749,7 +1749,7 @@
       "closed_in_file": 4,
       "guarded": 0,
       "inflow": {
-        "closed_48h": 3,
+        "closed_48h": 2,
         "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 0,

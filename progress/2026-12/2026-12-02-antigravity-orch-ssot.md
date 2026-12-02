@@ -244,3 +244,18 @@ Hybrid fan-out rule `136dd2bf0` active: Hydrogen (Low) pre-scouts before `--max-
 ### Notes & Automatic Hub Dashboard Refresh (`:8100`)
 - Closed **5th full `[ ]` backlog box today** in `handoffs/active/engineering-hygiene-backlog.md`: **`LOOP-83` (`[x]`, all 12 D2 items)** (joining `LOOP-90`, `LOOP-82`, `LOOP-78`, `LOOP-89`).
 - Ran unconditional `EPYC_INDEX_WRITER=hub python3 scripts/handoffs/index_state.py` (`--check` `0 problem(s)`), committed & pushed updated index/graph/handoff files, and ran `HUB_VIEW_GATE_QUIET_S=0 bash scripts/dashboard/refresh_hub_view.sh` (`regen=yes`, verified live via `http://127.0.0.1:8100/api/hub_view`).
+
+
+## Wrap-Up Checkpoint #18 (2026-12-02 ~11:46Z, Wave 26 — 3 Dec 2 `[non-inference]` Gate/Study Boxes CLOSED + Full Hub Dashboard Regen)
+
+### Summary of Completed Work
+
+| Task | Repo | Commit | Verification |
+|---|---|---|---|
+| **Wave 26 Track 1: `AP-LEARNABILITY-EFFICIENCY-GATE-1` CLOSED** | `epyc-orchestrator` | `c9b771ef` | Added per-model Wilson learnability filter (`wilson_interval`, `screen_model_learnability`, `filter_learnable_tasks_for_model` in `src/autopilot_core/rlvr_tiers.py`) + default-OFF efficiency-shaped reward & generous-budget (`>=256k`/4h, `<1.0pp` drop) fail-closed non-regression guard (`src/autopilot_core/measurement_guards.py`), plus `tests/unit/test_ap_learnability_efficiency_gate.py` (`9/9` PASS; `54/54` with existing `test_rlvr*.py` & `test_measurement_guards_b2m1.py`, `ruff` clean) |
+| **Wave 26 Track 2: `ORCH-HOTPATH-PROFILE-GATE-1` CLOSED (`STOP_ON_FUTILITY`)** | `epyc-orchestrator` | `c9b771ef` | Landed reusable native hot-path gate (`src/runtime/native_hotpath_gate.py`: 10% share gate, `k%5==4` holdout, `ORCHESTRATOR_DISABLE_NATIVE_HOTPATH` kill-switch, `NativePortProvenance` sandbox/review guard) + `scripts/analysis/orch_hotpath_cprofile.py` + receipt `docs/reports/ORCH-HOTPATH-PROFILE-GATE-1-20261202.json` (`1.86 ms`/req = `0.7434%` of `250 ms` wall -> `STOP_ON_FUTILITY`, `8/8` PASS + `ruff`) |
+| **Wave 26 Track 3: `HARNESS-TOOLWAIT-CONTAINMENT-STUDY-1` CLOSED (`M5: NO_GO`, `SPORK: NO_GO`)** | `epyc-orchestrator` | `c9b771ef` | Landed offline read-only trace replay (`scripts/analysis/harness_toolwait_containment_study.py`) loading `60`-tool live `orchestration/tool_registry.yaml` allowlist & replaying `data/trace/events.sqlite` + `logs/tool_call_audit.jsonl` + `logs/progress` (`170,793` eps / `89` tool-bearing / `114` calls: `23` RO, `91` mutating, `0` unknown; `tool_wait_share_pct = 3.93e-6%`, `containment_hit_rate = 0.0%` -> `M5 NO_GO`, `SPORK NO_GO`, `8/8` PASS + `ruff`) |
+
+### Notes & Automatic Hub Dashboard Refresh (`:8100`)
+- Closed **3 more full `[ ]` backlog boxes** across `autopilot-program.md`, `routing-program.md`, and `harness-program.md` (**8 full backlog boxes closed today**: `LOOP-90`, `LOOP-82`, `LOOP-78`, `LOOP-89`, `LOOP-83`, `AP-LEARNABILITY-EFFICIENCY-GATE-1`, `ORCH-HOTPATH-PROFILE-GATE-1`, `HARNESS-TOOLWAIT-CONTAINMENT-STUDY-1`).
+- Ran unconditional `EPYC_INDEX_WRITER=hub python3 scripts/handoffs/index_state.py` (`--check` `0 problem(s)`), committed & pushed updated index/graph/handoff files, and ran `HUB_VIEW_GATE_QUIET_S=0 bash scripts/dashboard/refresh_hub_view.sh` (`regen=yes`, verified live via `http://127.0.0.1:8100/api/hub_view`).
