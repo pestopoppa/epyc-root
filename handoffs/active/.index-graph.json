@@ -219,10 +219,10 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-02T12:19:58Z",
+  "generated_at": "2026-12-02T12:19:12Z",
   "inflow_summary": {
-    "closed_48h": 356,
-    "closed_7d": 477,
+    "closed_48h": 349,
+    "closed_7d": 470,
     "followup_48h": 11,
     "followup_7d": 94,
     "intake_48h": 49,
@@ -450,7 +450,7 @@
       "track": "episodic memory integrity"
     },
     {
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 240,
       "blocked": 0,
       "blocked_by": [],
@@ -462,8 +462,8 @@
       "handoff": "eval-tower-program.md",
       "id": "EVL-14",
       "inflow": {
-        "closed_48h": 17,
-        "closed_7d": 17,
+        "closed_48h": 16,
+        "closed_7d": 16,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
@@ -515,7 +515,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-02",
+      "last_advanced": "2026-12-01",
       "next_action": "Run EV-JUDGE-FPR-1 & EV-4b/EV-25 on stack-up; close AEI-AP-RERUN-ARM",
       "open": 34,
       "priority": 0.5376,
@@ -729,8 +729,8 @@
       "handoff": "rocm-kernel-authoring.md",
       "id": "INF-48",
       "inflow": {
-        "closed_48h": 23,
-        "closed_7d": 43,
+        "closed_48h": 21,
+        "closed_7d": 41,
         "followup_48h": 1,
         "followup_7d": 14,
         "intake_48h": 7,
@@ -836,7 +836,7 @@
       "track": "rocm verify profile backend"
     },
     {
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 336,
       "blocked": 3,
       "blocked_by": [],
@@ -848,8 +848,8 @@
       "handoff": "speculative-decoding.md",
       "id": "INF-50",
       "inflow": {
-        "closed_48h": 11,
-        "closed_7d": 20,
+        "closed_48h": 10,
+        "closed_7d": 19,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 4,
@@ -915,7 +915,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-02",
+      "last_advanced": "2026-12-01",
       "next_action": "Finish POST1129-CPU-SPECDEC-RECAL d32k/96T CI95 & update model_registry.yaml; advance SPEC-PIT.1 & CAFE-3",
       "open": 29,
       "priority": 0.9769,
@@ -1224,7 +1224,7 @@
       "track": "cpu decode roofline program"
     },
     {
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 112,
       "blocked": 0,
       "blocked_by": [
@@ -1239,8 +1239,8 @@
       "handoff": "deepseek-v41-flash-evaluation.md",
       "id": "INF-77",
       "inflow": {
-        "closed_48h": 17,
-        "closed_7d": 20,
+        "closed_48h": 16,
+        "closed_7d": 19,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 3,
@@ -1281,7 +1281,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-02",
+      "last_advanced": "2026-12-01",
       "next_action": "Finish C24-MOE-CACHE-CPUSHARE-SMOKE paired verdict (POST1129-DS41-RECHECK & MOE-CACHE-KEEP-ELDR-1 CLOSED)",
       "open": 103,
       "priority": 0.6069,
@@ -1354,7 +1354,7 @@
       "track": "conversation stack (speech)"
     },
     {
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 72,
       "blocked": 0,
       "blocked_by": [],
@@ -1366,8 +1366,8 @@
       "handoff": "quantization-and-low-bit.md",
       "id": "INF-80",
       "inflow": {
-        "closed_48h": 26,
-        "closed_7d": 28,
+        "closed_48h": 25,
+        "closed_7d": 27,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 6,
@@ -1415,7 +1415,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-02",
+      "last_advanced": "2026-12-01",
       "next_action": "Run EXL3-LB1b-C23, EXL3-4 MFMA, GGUF-RECIPE-REFTRACES & static K-mean subtraction implementation",
       "open": 24,
       "priority": 0.8382,
@@ -1436,7 +1436,7 @@
       "track": "exl3 cpu mi210 implementation"
     },
     {
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 153,
       "blocked": 1,
       "blocked_by": [
@@ -1451,8 +1451,8 @@
       "handoff": "autokernel-akx-program.md",
       "id": "INF-82",
       "inflow": {
-        "closed_48h": 12,
-        "closed_7d": 17,
+        "closed_48h": 11,
+        "closed_7d": 16,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 2,
@@ -1518,7 +1518,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-02",
+      "last_advanced": "2026-12-01",
       "next_action": "Run AKX-P2d W3 CPU floor, AKX-P3a confirmation rows (post-hold) & AKX-ALL-3..34",
       "open": 39,
       "priority": 0.0071,

@@ -29,32 +29,43 @@
           <a href="#envelope">Hardware</a>
           <a href="#models">Models</a>
           <a href="#breakthroughs">Kernels</a>
+          <a href="#cuda-refs">CUDA Refs</a>
           <a href="#method">How to read</a>
           <a
-            href="https://github.com/pestopoppa/llama.cpp/releases/tag/production-consolidated-v10"
-            >Get v10 kernel ↗</a
+            href="https://github.com/pestopoppa/llama.cpp"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GitHub Kernels ↗</a
           >
         </nav>
       </header>
       <main id="top">
         <section class="hero">
           <div class="eyebrow">
-            <span class="dot"></span> EPYC 9655 + INSTINCT MI210 / PRODUCTION v10 &amp; C27-r10-GPU / C27-r7-CPU CANDIDATES
+            <span class="dot"></span> EPYC 9655 + INSTINCT MI210 · PRODUCTION v10 &amp; SEALED CANDIDATES
           </div>
           <h1>More AI.<br /><em>From your AMD hardware.</em></h1>
           <p>
             Verified local inference on one AMD EPYC 9655 and one 64 GiB Instinct MI210.
-            Every card tracks both our <strong>frozen production v10 kernel</strong> and
-            our <strong>latest sealed C27-r10-GPU (<code>932491382</code>) &amp; C27-r7-CPU Wave 14 (<code>1818711cf</code>) champion candidates</strong> in the post-2026-11-29
-            DDR5-5600 <code>E22</code> memory-bandwidth era.
+            Compare our frozen <strong>production v10</strong> release against our latest
+            <strong>C27-r10-GPU / C27-r7-CPU</strong> candidate kernels in the DDR5-5600 <code>E22</code> era.
           </p>
           <div class="hero-foot">
-            <a class="primary" href="#models"
-              >Explore serving speeds <span>↘</span></a
-            >
+            <div class="hero-actions">
+              <a class="primary" href="#models"
+                >Explore serving speeds <span>↘</span></a
+              >
+              <a
+                class="secondary-link"
+                href="https://github.com/pestopoppa/llama.cpp"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Browse kernels on GitHub ↗</a
+              >
+            </div>
             <div class="track-pills" data-track-pills>
               <span class="track-pill prod">Production: v10 (ffc1bac82)</span>
-              <span class="track-pill cand">Candidate: C27-r10-GPU / C27-r7-CPU W14 (932491382 / 1818711cf)</span>
+              <span class="track-pill cand">Candidate: C27-r10-GPU / C27-r7-CPU W14</span>
             </div>
           </div>
           <div class="hero-art" aria-hidden="true">
@@ -209,35 +220,52 @@
             <h2>The number is only<br />half the story.</h2>
           </div>
           <div>
-            <h3>Production v10 vs C27-r10-GPU / C27-r7-CPU candidates</h3>
+            <h3>Production v10 vs candidate kernels</h3>
             <p>
-              Production stays intentionally frozen on <code>v10</code> (<code>ffc1bac82</code>)
-              while new GPU and CPU optimizations advance across our sealed split-store champions:
-              <strong><code>C27-r10-GPU</code></strong> (<code>932491382</code>, build <code>10891</code>, S1 Wave 24)
-              and <strong><code>C27-r7-CPU Wave 14</code></strong> (<code>1818711cf</code>, build <code>10901</code>, 28 atomic commits atop <code>C27-r6</code> <code>339922d77</code>).
-              Both tracks are displayed side by side so verified gains are transparent prior to
-              <code>v11</code> promotion.
+              Production stays frozen on
+              <a href="https://github.com/pestopoppa/llama.cpp/releases/tag/production-consolidated-v10" target="_blank" rel="noopener noreferrer"><code>v10</code></a>
+              while new GPU and CPU optimizations advance on
+              <a href="https://github.com/pestopoppa/llama.cpp" target="_blank" rel="noopener noreferrer">GitHub</a>
+              (<code>C27-r10-GPU</code> &amp; <code>C27-r7-CPU W14</code>). Both tracks appear side by side prior to <code>v11</code> promotion.
             </p>
           </div>
           <div>
             <h3>Three kinds of GB/s</h3>
             <p>
               We separate <strong>physical wire ceilings</strong> (<code>~1,600 GB/s</code> HBM2e,
-              <code>486–539 GB/s</code> DDR5-5600 STREAM), <strong>realized streaming GB/s</strong>
-              (actual weight/KV bytes moved per step), and <strong>speculative apparent GB/s</strong>
-              (amortizing one weight read across accepted draft tokens — e.g. <code>~4.0–4.5 TB/s</code>
-              equivalent on 27B + DFlash2).
+              <code>486–539 GB/s</code> DDR5-5600), <strong>realized streaming GB/s</strong>
+              (bytes moved per step), and <strong>speculative apparent GB/s</strong>
+              (amortizing one weight read across accepted draft tokens). Red markers link to
+              <a href="#cuda-refs">CUDA reference footnotes</a>.
             </p>
           </div>
           <div>
             <h3>Prompt sensitivity &amp; era boundaries</h3>
             <p>
-              Speculative acceptance varies by prompt structure (standard code/prose vs
-              denser summaries or harder coding prompts). All v10-vs-C26 comparisons are
-              paired on identical prompts, and post-2026-11-29 DDR5-5600 <code>E22</code>
-              CPU results are kept strictly separate from pre-E22 baselines.
+              Speculative acceptance varies by prompt structure. Production-vs-candidate comparisons
+              are paired on identical prompts, and post-2026-11-29 DDR5-5600 <code>E22</code>
+              CPU results stay strictly separate from pre-E22 baselines.
             </p>
           </div>
+        </section>
+
+        <section id="cuda-refs" class="cuda-refs-section" aria-label="CUDA reference footnotes and methodology">
+          <div class="section-title">
+            <div>
+              <span class="eyebrow">CUDA REFERENCE FOOTNOTES &amp; METHODOLOGY</span>
+              <h2>How the CUDA equivalent % of peak numbers were collected.</h2>
+            </div>
+            <a class="muted fn-top-link" href="#envelope">↑ Back to roofline</a>
+          </div>
+          <p class="cuda-refs-intro">
+            Every red marker in the <a href="#envelope">Hardware Roofline</a> normalizes a published CUDA kernel or serving engine
+            against its own GPU&rsquo;s peak HBM bandwidth (or measured single-socket bandwidth for the EPYC F16 reference),
+            so AMD MI210 and EPYC 9655 are compared on <strong>bandwidth efficiency</strong> rather than raw silicon size.
+            Click any footnote number below for a shareable anchor link.
+          </p>
+          <ol class="fn-list" data-cuda-refs-list>
+            <li role="status">Loading CUDA reference footnotes…</li>
+          </ol>
         </section>
       </main>
       <footer>
@@ -253,7 +281,12 @@
           AMD AI LAB</a
         ><span
           >Independent AMD benchmarks · EPYC 9655 + Instinct MI210 · Model weights downloaded separately.</span
-        ><a href="data/catalog.json">Download evidence JSON ↗</a>
+        >
+        <div class="footer-links">
+          <a href="https://github.com/pestopoppa/llama.cpp" target="_blank" rel="noopener noreferrer">Kernel GitHub ↗</a>
+          <a href="#cuda-refs">CUDA Ref Sources</a>
+          <a href="data/catalog.json">Evidence JSON ↗</a>
+        </div>
       </footer>
     </div>
     <dialog aria-labelledby="detail-title">

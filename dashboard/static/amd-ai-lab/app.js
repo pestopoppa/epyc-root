@@ -3,11 +3,15 @@ const envelopeGrid = document.querySelector("[data-envelope-grid]");
 const leversBody = document.querySelector("[data-levers-body]");
 const leversFooter = document.querySelector("[data-levers-footer]");
 const leversStatus = document.querySelector("[data-levers-status]");
+const cudaRefsList = document.querySelector("[data-cuda-refs-list]");
 const trackPillsHost = document.querySelector("[data-track-pills]");
 const asOfEl = document.querySelector("[data-as-of]");
 const promptNoteEl = document.querySelector("[data-prompt-note]");
 const dialog = document.querySelector("dialog");
 const detail = document.querySelector("[data-detail]");
+
+const DEFAULT_HEADLINE_LEVERS = 6;
+const KERNEL_REPO_URL = "https://github.com/pestopoppa/llama.cpp";
 
 const esc = (value) =>
   String(value == null ? "" : value).replace(
@@ -23,7 +27,10 @@ let rows = [];
 let records = [];
 let levers = [];
 let leverEras = [];
-let historyStage = 0; // 0 = top C25/C26 headlines; 1..leverEras.length = progressive reveal back to v1
+let cudaFootnotes = [];
+let footnoteById = new Map();
+let showAllCurrentLevers = false;
+let historyStage = 0; // 0 = top headlines; 1..leverEras.length = progressive reveal back to v1
 let selected = null;
 let filter = "all";
 let trackView = "both";
@@ -61,20 +68,28 @@ function renderEnvelope() {
       catalog.as_of;
   }
   if (trackPillsHost) {
+    const prodUrl = prod.release_url || KERNEL_REPO_URL + "/releases";
+    const champUrl = champ.repo_url || KERNEL_REPO_URL;
     trackPillsHost.innerHTML =
-      '<span class="track-pill prod">Production: ' +
+      '<a class="track-pill prod" href="' +
+      esc(prodUrl) +
+      '" target="_blank" rel="noopener noreferrer">Production: ' +
       esc(prod.short_label || "Frozen v10") +
       " (" +
       esc(prod.commit || "ffc1bac82") +
-      ")</span>" +
-      '<span class="track-pill cand">Candidate: ' +
-      esc(champ.short_label || "C25/C26") +
-      " (" +
-      esc(champ.tip_commit || "3e74a8ef1") +
-      ")</span>";
+      ") ↗</a>" +
+      '<a class="track-pill cand" href="' +
+      esc(champUrl) +
+      '" target="_blank" rel="noopener noreferrer">Candidate: ' +
+      esc(champ.short_label || "C27-r10-GPU / C27-r7-CPU W14") +
+      " ↗</a>";
   }
   if (promptNoteEl && catalog.prompt_sensitivity_note) {
-    promptNoteEl.textContent = catalog.prompt_sensitivity_note;
+    promptNoteEl.innerHTML =
+      esc(catalog.prompt_sensitivity_note) +
+      ' <a class="inline-link" href="' +
+      esc((champ && champ.repo_url) || KERNEL_REPO_URL) +
+      '" target="_blank" rel="noopener noreferrer">Browse kernels on GitHub ↗</a>';
   }
 
   const numaHtml = (cpu.numa_placement_rules || [])
@@ -101,6 +116,33 @@ function renderEnvelope() {
           t.cuda_ref_pct > 0;
         const refPct = hasRef ? Math.max(2, Math.min(99, t.cuda_ref_pct)) : null;
         const kindCls = t.kind ? " kind-" + esc(t.kind) : "";
+        const fnIds = Array.isArray(t.cuda_ref_footnotes) ? t.cuda_ref_footnotes : [];
+        const fnObjs = fnIds.map((id) => footnoteById.get(id)).filter(Boolean);
+        const primaryFn = fnObjs.length ? "#" + esc(fnObjs[0].id) : "#cuda-refs";
+        const fnSupsHtml = fnObjs
+          .map(
+            (fn) =>
+              '<a class="bw-fn-sup" href="#' +
+              esc(fn.id) +
+              '" title="' +
+              esc(fn.title) +
+              '">[' +
+              esc(fn.num) +
+              "]</a>",
+          )
+          .join("");
+        const refLabelHtml = t.cuda_ref_label
+          ? '<span class="bw-cuda-tag' +
+            (hasRef ? "" : " na") +
+            '">' +
+            '<a class="bw-cuda-tag-link" href="' +
+            primaryFn +
+            '" title="Jump to CUDA reference methodology &amp; sources">' +
+            esc(t.cuda_ref_label) +
+            "</a>" +
+            (fnSupsHtml ? " " + fnSupsHtml : "") +
+            "</span>"
+          : "";
         return (
           '<div class="bw-tier">' +
             '<div class="bw-tier-top"><span>' +
@@ -117,22 +159,20 @@ function renderEnvelope() {
               pct +
               '%"></div>' +
               (hasRef
-                ? '<span class="bw-cuda-marker" style="left:' +
+                ? '<a class="bw-cuda-marker" href="' +
+                  primaryFn +
+                  '" style="left:' +
                   refPct +
                   '%" title="' +
                   esc(t.cuda_ref_label || "CUDA reference " + refPct + "%") +
-                  '"></span>'
+                  ' — click for methodology &amp; sources" aria-label="' +
+                  esc(t.cuda_ref_label || "CUDA reference " + refPct + "%") +
+                  '"></a>'
                 : "") +
             "</div>" +
             '<div class="bw-tier-foot">' +
               (t.note ? '<div class="bw-tier-note">' + esc(t.note) + "</div>" : "<div></div>") +
-              (t.cuda_ref_label
-                ? '<span class="bw-cuda-tag' +
-                  (hasRef ? "" : " na") +
-                  '">' +
-                  esc(t.cuda_ref_label) +
-                  "</span>"
-                : "") +
+              refLabelHtml +
             "</div>" +
           "</div>"
         );
@@ -141,14 +181,18 @@ function renderEnvelope() {
     return (
       '<div class="bw-tier-list">' +
         '<div class="bw-tier-hdr"><span>Achieved Effective Bandwidth</span>' +
-        '<span class="bw-hdr-right"><span class="bw-legend-red"><i aria-hidden="true"></i>CUDA eq. % peak</span> · <span>' +
+        '<span class="bw-hdr-right"><a class="bw-legend-red" href="#cuda-refs" title="How CUDA equivalent % of peak numbers were collected"><i aria-hidden="true"></i>CUDA eq. % peak <sup>?</sup></a> · <span>' +
         esc(titleRight || "") +
         "</span></span></div>" +
         tiersHtml +
       "</div>" +
       (eff.spec_callout
         ? '<div class="bw-callout">' + esc(eff.spec_callout) + "</div>"
-        : "")
+        : "") +
+      '<div class="bw-refs-link">' +
+        esc(eff.cuda_ref_note || "Red markers show published CUDA % of HBM peak.") +
+        ' <a href="#cuda-refs">Methodology &amp; sources ↓</a>' +
+      "</div>"
     );
   }
 
@@ -193,12 +237,83 @@ function renderEnvelope() {
       renderEffBwBlock(cpu.effective_bandwidth, "vs STREAM read_sum") +
     "</article>" +
     (numaHtml
-      ? '<article class="env-card full">' +
-          '<div class="env-head"><span class="eyebrow">OPTIMAL E22 NUMA PLACEMENT RULES</span><span class="muted">Verified on NPS4 DDR5-5600</span></div>' +
-          '<div class="env-subgrid">' +
+      ? '<details class="env-card full env-accordion">' +
+          '<summary class="env-accordion-summary">' +
+            '<span class="eyebrow">OPTIMAL E22 NUMA PLACEMENT GUIDE (24T / 48T / 96T)</span>' +
+            '<span class="muted">Click to expand NPS4 DDR5-5600 flags</span>' +
+          "</summary>" +
+          '<div class="env-subgrid" style="margin-top:12px">' +
           numaHtml +
-          "</div></article>"
+          "</div></details>"
       : "");
+}
+
+function renderCudaRefs() {
+  if (!cudaRefsList) return;
+  if (!cudaFootnotes.length) {
+    cudaRefsList.innerHTML =
+      '<li class="fn-item">No CUDA reference footnotes loaded.</li>';
+    return;
+  }
+  cudaRefsList.innerHTML = cudaFootnotes
+    .map((fn) => {
+      const sourcesHtml = (fn.sources || [])
+        .map(
+          (s) =>
+            '<a class="fn-source-link" href="' +
+            esc(s.url) +
+            '" target="_blank" rel="noopener noreferrer">' +
+            esc(s.label) +
+            " ↗</a>",
+        )
+        .join("");
+      return (
+        '<li id="' +
+        esc(fn.id) +
+        '" class="fn-item">' +
+          '<div class="fn-head">' +
+            '<div class="fn-title-wrap">' +
+              '<a class="fn-anchor" href="#' +
+              esc(fn.id) +
+              '" title="Direct shareable link to footnote [' +
+              esc(fn.num) +
+              ']">[' +
+              esc(fn.num) +
+              "]</a>" +
+              "<h3>" +
+              esc(fn.title) +
+              "</h3>" +
+            "</div>" +
+            '<div class="fn-badges">' +
+              (fn.ref_pct_label
+                ? '<span class="fn-pct-pill">' + esc(fn.ref_pct_label) + "</span>"
+                : "") +
+              (fn.status
+                ? '<span class="fn-status-pill">' + esc(fn.status) + "</span>"
+                : "") +
+            "</div>" +
+          "</div>" +
+          (fn.hardware_and_workload
+            ? '<div class="fn-hw">' + esc(fn.hardware_and_workload) + "</div>"
+            : "") +
+          '<p class="fn-body">' +
+          esc(fn.methodology) +
+          "</p>" +
+          (fn.caveat
+            ? '<p class="fn-caveat"><strong>Normalization note:</strong> ' +
+              esc(fn.caveat) +
+              "</p>"
+            : "") +
+          '<div class="fn-foot">' +
+            '<div class="fn-sources">' +
+            sourcesHtml +
+            "</div>" +
+            '<a class="fn-back" href="#envelope">↑ Roofline</a>' +
+          "</div>" +
+        "</li>"
+      );
+    })
+    .join("");
 }
 
 function primaryHeadline(row) {
@@ -225,11 +340,7 @@ function primaryHeadline(row) {
     "C27-r10 / W14 Candidate";
   return {
     value: row.candidate_display || row.v10_display || "—",
-    label:
-      champShort +
-      " · " +
-      (row.workload || "") +
-      (row.candidate_peak ? " · peak " + row.candidate_peak : ""),
+    label: champShort + " · " + (row.workload || ""),
   };
 }
 
@@ -407,7 +518,7 @@ function renderCatalog() {
     {
       key: "hybrid",
       title: "Hybrid MI210 + EPYC 9655 (Live Verified & In-Flight)",
-      subtitle: "Verified #36 llama-moe-cache 83.88 d1k / 51.68 d32k (~52K) / 109.34 np4 + Wave 7 d45k 52.60 (+35.7% vs C27-r5 38.76) & active 460B milestones",
+      subtitle: "MI210 HBM hot-expert cache + EPYC DDR5 serving for 125B–460B MoE models",
       cls: "catalog-group epyc",
     },
   ];
@@ -469,9 +580,13 @@ function renderLevers() {
     (sum, era) => sum + ((era.items && era.items.length) || 0),
     0,
   );
+  const currentList =
+    showAllCurrentLevers || levers.length <= DEFAULT_HEADLINE_LEVERS
+      ? levers
+      : levers.slice(0, DEFAULT_HEADLINE_LEVERS);
 
   if (historyStage === 0 || !leverEras.length) {
-    leversBody.innerHTML = renderLeverRows(levers);
+    leversBody.innerHTML = renderLeverRows(currentList);
   } else {
     const shownEras = leverEras.slice(0, historyStage);
     leversBody.innerHTML = shownEras
@@ -488,16 +603,35 @@ function renderLevers() {
 
   const shownCount =
     historyStage === 0
-      ? levers.length
+      ? currentList.length
       : leverEras
           .slice(0, historyStage)
           .reduce((s, e) => s + ((e.items && e.items.length) || 0), 0);
 
   if (leversStatus) {
-    leversStatus.textContent =
-      historyStage === 0
-        ? "Showing " + levers.length + " headline breakthroughs · " + totalMilestones + " total milestones back to v1"
-        : "Showing " + shownCount + " of " + totalMilestones + " kernel milestones (" + historyStage + "/" + leverEras.length + " chapters)";
+    leversStatus.innerHTML =
+      esc(
+        historyStage === 0
+          ? "Showing top " +
+              currentList.length +
+              " of " +
+              levers.length +
+              " recent breakthroughs · " +
+              totalMilestones +
+              " total since v1"
+          : "Showing " +
+              shownCount +
+              " of " +
+              totalMilestones +
+              " milestones (" +
+              historyStage +
+              "/" +
+              leverEras.length +
+              " eras)",
+      ) +
+      ' · <a class="inline-link" href="' +
+      esc(KERNEL_REPO_URL) +
+      '" target="_blank" rel="noopener noreferrer">View commits on GitHub ↗</a>';
   }
 
   if (leversFooter && leverEras.length) {
@@ -505,9 +639,9 @@ function renderLevers() {
     const nextEra = hasMore ? leverEras[historyStage] : null;
     const nextLabel =
       historyStage === 0
-        ? "Expand C27-r10-GPU / C27-r7-CPU W14 + Stage-4 Wave 5–9b, C27-r5..r3, C26 & C25 detail → older generations"
+        ? "Explore full timeline back to v1"
         : nextEra
-          ? "Show older improvements (+" +
+          ? "Show older era (+" +
             (nextEra.items ? nextEra.items.length : 0) +
             " · " +
             nextEra.title.split("·")[0].trim() +
@@ -517,14 +651,23 @@ function renderLevers() {
     leversFooter.innerHTML =
       '<span class="muted">' +
       esc(
-        hasMore
-          ? "Step back progressively from C27-r10-GPU / C27-r7-CPU W14 → C27-r9..r7 → Wave 5–9b → C27-r5..r3 → C26 → C25 → C24..C1 → v10 → v9..v1"
-          : "Full kernel improvement timeline displayed (C27-r10-GPU / C27-r7-CPU W14 back to initial EPYC v1 fork)",
+        historyStage === 0
+          ? "Latest highlights shown — expand for full campaign history or browse source commits on GitHub."
+          : hasMore
+            ? "Step back progressively from C27-r10-GPU / C27-r7-CPU W14 through C25 → v10 → v1."
+            : "Full kernel improvement timeline displayed back to v1.",
       ) +
       "</span>" +
       '<div class="levers-footer-actions">' +
+        (historyStage === 0 && !showAllCurrentLevers && levers.length > DEFAULT_HEADLINE_LEVERS
+          ? '<button type="button" class="ghost-btn accent" data-levers-all-current>Show all ' +
+            levers.length +
+            " recent breakthroughs</button>"
+          : "") +
         (hasMore
-          ? '<button type="button" class="ghost-btn accent" data-history-more>' +
+          ? '<button type="button" class="ghost-btn' +
+            (historyStage > 0 || showAllCurrentLevers ? " accent" : "") +
+            '" data-history-more>' +
             esc(nextLabel) +
             "</button>" +
             (historyStage < leverEras.length - 1
@@ -533,11 +676,14 @@ function renderLevers() {
                 " (back to v1)</button>"
               : "")
           : "") +
-        (historyStage > 0
-          ? '<button type="button" class="ghost-btn" data-history-reset>Reset to top ' +
-            levers.length +
-            " headlines</button>"
+        (historyStage > 0 || showAllCurrentLevers
+          ? '<button type="button" class="ghost-btn" data-history-reset>Collapse to top ' +
+            DEFAULT_HEADLINE_LEVERS +
+            "</button>"
           : "") +
+        '<a class="ghost-btn" href="' +
+        esc(KERNEL_REPO_URL) +
+        '" target="_blank" rel="noopener noreferrer">Kernel GitHub ↗</a>' +
       "</div>";
   }
 }
@@ -875,18 +1021,21 @@ function renderDetail() {
     }
   } else {
     panelHtml =
-      "<h3>Engineering notes &amp; measurement discipline</h3>" +
-      '<p class="note">' +
-      esc(selected.notes || selected.public_summary) +
-      "</p>" +
+      "<h3>Measurement discipline &amp; kernel source</h3>" +
       "<p>" +
       esc((catalog && catalog.prompt_sensitivity_note) || "") +
       "</p>" +
+      '<details class="detail-accordion">' +
+        "<summary>Detailed verification receipts &amp; wave log</summary>" +
+        '<p class="note">' +
+        esc(selected.notes || selected.public_summary) +
+        "</p>" +
+      "</details>" +
       facts([
         ["Production kernel", (catalog.tracks && catalog.tracks.production ? catalog.tracks.production.tag + " (" + catalog.tracks.production.commit + ")" : "v10")],
-        ["Champion candidate", (catalog.tracks && catalog.tracks.champion ? catalog.tracks.champion.wave_range + " (" + catalog.tracks.champion.tip_commit + ")" : "C25/C26")],
+        ["Champion candidate", (catalog.tracks && catalog.tracks.champion ? catalog.tracks.champion.short_label + " (" + catalog.tracks.champion.tip_commit + ")" : "C27-r10 / W14")],
         ["Hardware era", (catalog.era && catalog.era.label) || "E22 DDR5-5600"],
-        ["Evidence JSON", "Available via data/catalog.json"],
+        ["Kernel source", "github.com/pestopoppa/llama.cpp"],
       ]);
   }
 
@@ -900,10 +1049,15 @@ function renderDetail() {
       esc(selected.quant) +
       "</strong> · " +
       esc(selected.spec) +
+      ' · <a class="inline-link" href="' +
+      esc(KERNEL_REPO_URL) +
+      '" target="_blank" rel="noopener noreferrer">Kernel GitHub ↗</a>' +
       "</div>" +
-      "<p>" +
-      esc(selected.public_summary) +
-      "</p>" +
+      (selected.public_summary
+        ? '<details class="detail-accordion compact"><summary>Detailed model summary</summary><p>' +
+          esc(selected.public_summary) +
+          "</p></details>"
+        : "") +
     "</div>" +
     '<div class="tabs" role="tablist">' +
       tabsList
@@ -951,6 +1105,12 @@ document.addEventListener("click", (event) => {
     return;
   }
 
+  if (event.target.closest("[data-levers-all-current]")) {
+    showAllCurrentLevers = true;
+    renderLevers();
+    return;
+  }
+
   if (event.target.closest("[data-history-more]")) {
     if (historyStage < leverEras.length) historyStage += 1;
     renderLevers();
@@ -964,6 +1124,7 @@ document.addEventListener("click", (event) => {
   }
 
   if (event.target.closest("[data-history-reset]")) {
+    showAllCurrentLevers = false;
     historyStage = 0;
     renderLevers();
     return;
@@ -1038,9 +1199,14 @@ fetch("data/catalog.json")
     records = Array.isArray(data.records) ? data.records : [];
     levers = Array.isArray(data.levers) ? data.levers : [];
     leverEras = Array.isArray(data.lever_history_eras) ? data.lever_history_eras : [];
+    cudaFootnotes = Array.isArray(data.cuda_reference_footnotes)
+      ? data.cuda_reference_footnotes
+      : [];
+    footnoteById = new Map(cudaFootnotes.map((fn) => [fn.id, fn]));
     renderEnvelope();
     renderCatalog();
     renderLevers();
+    renderCudaRefs();
   })
   .catch(() => {
     grid.innerHTML =
