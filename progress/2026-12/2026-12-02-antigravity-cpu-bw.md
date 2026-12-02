@@ -254,3 +254,17 @@
 - **Permanent Sealed Store & Gates:** `/mnt/raid0/llm/kernels/builds/cpu-20261202-ea2c4b40e-c27r7-cpu/` (`llama_version 10909`, `ea2c4b40e40ea13b7b528ec837f6a8eb705bc05b`, `SHA256SUMS` `3d0eb6dfba3a1c078b86a7d7fc053599c6cd023dd409604bc6726b907f05ec4f` across 88 files, `verify_ggml_linkage.sh` 4/4 PASS, `verify_kernel_store.sh` 4/4 PASS, `test-c27r6-champion-defaults` 174/174, `test-fa-sparse-topk` ALL OK).
 - Updated `C27-r7-cpu.serving-config.json`, `kernel-champion-and-promotion.md`, and `2026-12-02.md`.
 - **`POST1129-CPU-SPECDEC-RECAL` CLOSED (`[x]`, `epyc-inference-research` `26ae26def`, `POST1129-CPU-SPECDEC-RECAL-Q38FN-D32K-CI95-NODES23.json`):** 3-block CI95 on sealed Wave 21 `cpu-20261202-ea2c4b40e-c27r7-cpu` (`Q38FN 125B` 48T, `pn=29,899`, `--interleave=all --no-mmap`): `mtp_D4_p50` (default) `34.505 ± 0.456 t/s` (`1.181x` vs `plain 29.222 ± 0.148`, `acc=0.7105`, `3/3` exact `0x3501e53e0494`), `mtp_D5_p50` `33.020 ± 0.120 t/s` (`-4.29%` vs `D4_p50`, CI95 `[-5.56%, -2.53%]`, `acc=0.6795`, `3/3` exact), `mtp_D4_p00` `31.191 ± 0.320 t/s` (`-9.60%` vs `D4_p50`, CI95 `[-10.87%, -8.85%]`, `acc=0.4621`). Verdict: KEEP default `(D=4, p_min=0.50, draft_head=exact, draft_window=OFF)` for `Q38FN` CPU (`model_registry.yaml` unchanged) and `(D=4, p_min=0.50..0.75)` up to `d16k` / MTP-OFF past `d16k` for `A3B` CPU.
+
+## Wave 22 Landed Work & Sealed `C27-r7-cpu` Wave 22 Store (`93f975c87`, `b10910`)
+
+- **Commit Pushed to `fork/experimental/c27r6-s2-cpu-bw-20261201` (`93f975c87`, 37 total atop `C27-r6` `339922d77`, 100% pure-CPU `ggml/src/ggml-cpu/`):**
+  - Flattened 43x `IQ4_NL` `down_proj` activation quant across all threads (`repack.cpp:4508`).
+  - AVX-512 bit-exact `MOE_WSUM_FOLD` (`ggml-cpu.c:6056`).
+  - In-register AVX-512 `Q8_K` `bsums` (`arch/x86/quants.c:580`).
+  - `Q6_K` `ny=1` prefetch (`iqk_gemm_kquants.cpp:1361`, `5x/verify` MTP `lm_head`).
+  - `GGML_CPU_LID_VNNI=1` DS41 AVX-512 VNNI `lightning_indexer` (`ops.cpp:17358`).
+- **E22 48T Nodes 2+3 Uncontended Receipt (`epyc-inference-research` `a5df473ed`, `S2-WAVE22-Q38FN-DS41-48T-NODES23.json`, vs Wave 21 `ea2c4b40e`):**
+  - `Q38FN`: `d0 pp512 523.31 -> 525.84` (new 48T record), `tg64 30.38 -> 30.41` (peak `30.66`), `MTP D5 d1k pp 414.58 -> 424.46 (+2.38%)`, `d32k tg 50.33 -> 50.53` (`100%` bit-exact `0x981d18feb011` / `0x8e53ce74eecb`).
+  - `DS41`: `d8192 q8_0 KV pp512 83.52 -> 85.16 (+1.96%, peak 85.44)`, `tg32 14.77 -> 14.91 (+0.98%, peak 14.97)`; all 9 DS41 shards (`501.6 GB`) evicted.
+- **Permanent Sealed Store & Gates:** `/mnt/raid0/llm/kernels/builds/cpu-20261202-93f975c87-c27r7-cpu/` (`llama_version 10910`, `93f975c873002b283961e7cb4bea62822d468893`, `SHA256SUMS` `eaed8dd7dedf2ea69e0f8839cc1abd92efb7c0a46b3c81442f9bf26d7531fa87`, `verify_ggml_linkage.sh` 4/4 PASS, `verify_kernel_store.sh` 4/4 PASS, `test-c27r6-champion-defaults` 174/174, `test-cpu-35g-fused-quants` 220/220).
+- Updated `C27-r7-cpu.serving-config.json`, `kernel-champion-and-promotion.md`, and `2026-12-02.md`.
