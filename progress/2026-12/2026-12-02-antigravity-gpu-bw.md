@@ -181,3 +181,26 @@ Receipt: `S1-WAVE24-GPU-BW-ABBA-MI210.json`, `S1-WAVE24-932491382.patch`, `C27-R
 | `27B` (`I8PC=1`) | served pure `np=1` / `DF2 np=1` | `40.28 / 89.59` | **`40.80 (B2 41.82) / 90.74 (B2 92.43)`** | **`+1.29% / +1.28% (+2.17% agg)`** | bit-exact vs r10 I8PC, `29.8 / 35.1 GiB` |
 | `Ink2-IQ3_S` | bench `tg64` / `pp16` (0-env) | `77.62 / 294.04` | **`79.42 / 295.00`** | **`+2.31% / +0.33%`** | flat-grid 952/952 BF16 pairs |
 | `Ink2+dspark` | served `np=1` / `np=4` (0-env) | `97.41 / 115.41 (86.60 agg)` | **`96.80 (B2 97.82) / 135.06 (96.37 agg)`** | **`-0.63% / +17.03% (+11.28% agg)`** | `np=1` 100% bit-exact `0x4f7707f996c1`, `22.2 / 22.7 GiB` |
+
+
+## Wave 26A -> `C27-r12-GPU` Champion Candidate Advancement (`9025436f2`, `llama_version 10893`) + Negative Closures
+
+- **Permanent GPU Store:** `/mnt/raid0/llm/kernels/builds/gpu-20261202-9025436f2-c27r12/` (`273/273` `SHA256SUMS` `ae89a1b4...`, `$ORIGIN:/opt/rocm/lib` RUNPATH normalized, `verify_ggml_linkage.sh` 4/4 PASS, `resources.json` `1c7bcb81...`, `6,941` matched + `19` new / `4` removed, `0` violations / `0` spills / all `8` w/s, `12/12` ROCm0 TBO `5,535/5,535` PASS, `5/5` CPU ctests PASS, `rocm-smi` `mclk=1600 MHz / sclk=1700 MHz / 300 W`; frozen `v10` untouched).
+- **Serving Config & Receipts:** `docs/reference/kernel-manifests/serving-configs/C27-r12-gpu.serving-config.json`, `repos/epyc-inference-research/data/c26-campaign-20261130/{C27-R12-GPU-CHAMPION-BUILD-MANIFEST.json,S1-WAVE26A-GPU-BW-ABBA-MI210.json,S1-WAVE26-9025436f2.patch,MMVQ-GCN-NWARPS-NONQ8-1-MI210.json,DF2-HIPGRAPH-VERIFY-1-PROBE-MI210.json}`.
+- **Wave 26A (`q8_m1_preq` Producer-Fused L2-Hot Pre-Quantized 1-Wave64 Zero-LDS Q8_0 MoE & MF6 GEMV):**
+  - Persistent `128 KiB` `{aq, ad}` cache (`common.cuh`, `ggml-cuda.cu`, `mmq-q8-m1.cuh`) with overlap invalidation and `I8PC=1 K=5120` claim guard.
+  - Producer-fused `{aq, ad}` emission in `ak_add_rms_norm_mul_f32<1024>` (`22 VGPR`), `ak_add_rms_norm_mul_f32_5120` (`22 VGPR`), and `k_moe_red_shexp_add_rms_norm_mul_f32` (`32 VGPR`).
+  - Zero-LDS 1-wave64 MoE consumers (`q8_moe_m1_w64_preq<1,true>/<2,false>/hw16`, cache-hit-only `allow_launch=false`; `35B` MoE gate+up `19.79 -> 16.93 us` `-14.5%`, `1,053 GB/s`) and MF6 consumers (`q8mf6_direct_m1_nosk_preq/r8/ksplit<2>/glu`, standalone quant gated to `>=24 MiB` weights; `58.47 -> 51.66 us` `-11.6%`, `lm_head 1,384 GB/s`).
+  - `rocprofv3` hardware kernel total: `35B-A3B -3.78 ms (+3.30%)`, `27B -7.16 ms (+1.37%)`.
+- **Same-Cycle Negative Closures / Reverts:**
+  - **`MMVQ-GCN-NWARPS-NONQ8-1` CLOSED `[x]` (`STOP-ON-FUTILITY`):** 3-round ABBA showed `nwarps=4` regressed `-6.07%..-26.27%` vs `nwarps=2` on 6/7 ops and lost `-7.65%..-37.07%` vs default zero-barrier `WPR` on 7/7 ops; `WPR c_nwarps=4` on `Ink2 tg64` gave `+0.38%` (below `+1.5%` & `>2x` spread gate). `mmvq.cu` reverted cleanly.
+  - **Wave 26B (`DF2-HIPGRAPH-VERIFY-1` Multi-Bucket HIP Graph Pool REVERTED; box stays open):** `rocprofv3` probe confirmed host idle gap `>= 3%` (`27b_df2_np1 8.70% / 4.14% steady`, `ink2_dspark_np1 12.74% / 6.46% steady`), but pure `GGML_HIP_GRAPH_BUCKET_POOL` (`POOL_MAX>=2`) caused `Ink2` `ctx_tgt` parity drift (`0x4f7707f996c1 -> 0x6611fe7aa40a`, `-8.87%`) and regressed `35b_mtp_np4` (`-1.27%`) / `27b_df2_np4` (`-2.47%`). Cleanly reverted.
+
+| Model | Workload | `C27-r11-GPU` `cf181197d` | **`C27-r12-GPU` `9025436f2`** | Delta | Parity / VRAM |
+|---|---|---:|---:|---:|---|
+| `35B-A3B` | bench `tg128` / `pp16` (0-env) | `154.57 / 641.40` | **`157.06 / 644.15`** | **`+1.60% / +0.43%`** | `pp512 2682.82 (-0.15%)` |
+| `35B-A3B-MTP` | served `np=1` / `np=4` (0-env) | `150.81 / 340.05` | **`151.64 (pk 155.20) / 341.88 (pk 346.54)`** | **`+0.56% / +0.54%`** | `np=1` bit-exact `0xd330eaa7d413`, `38.7 / 39.5 GiB` |
+| `27B-Q8_0` | bench `tg128` / `pp32` / `pp512` (0-env) | `37.70 / 571.78 / 1260.08` | **`38.95 / 571.47 / 1259.13`** | **`+3.30% / -0.05% / -0.08%`** | `0` spills |
+| `27B-Q8_0` | served pure `np=1` / `I8PC=1` / `DF2 np=1` | `39.01 / 42.19 / 89.79` | **`38.63 / 42.04 / 89.56`** | `-0.97% / -0.36% / -0.26%` | 100% bit-exact (`0x79071c6cba73` / `0x423d3039898f`), `29.6 / 29.8 / 35.0 GiB` |
+| `Ink2-IQ3_S` | bench `tg64` / `pp16` (0-env) | `78.94 / 295.82` | **`81.28 / 295.76`** | **`+2.96% / -0.02%`** | `0` spills |
+| `Ink2+dspark` | served `np=1` (0-env) | `96.53 t/s` | **`96.82 t/s` (`pk 97.69`)** | **`+0.31%`** | 100% bit-exact `0x4f7707f996c1`, `22.2 GiB` |
