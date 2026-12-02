@@ -66,3 +66,35 @@ Receipt: `epyc-inference-research` `fb7f861ea` (`S1-WAVE21-GPU-BW-ABBA-MI210.jso
 | `27B+DF2` | served `np=1` / `np=4` sum | `77.17 / 140.56` | **`82.60 (B2 84.24) / 193.14 (B2 200.17)`** | **`+7.04% / +37.41%`** | bit-exact `0x320548ad7ae4`, `35.0 / 39.0 GiB` |
 | `Ink2-IQ3_S` | bench `tg64` / `pp512` | `68.14 / 1173.45` | **`76.52 / 1196.04 t/s`** | **`+12.30% / +1.92%`** | `pp16 +15.52%`, `pp32 +16.01%` |
 | `Ink2+dspark` | served `np=1` / `np=4` sum | `89.62 / 98.91` | **`92.26 / 108.99 (B2 113.79)`** | **`+2.95% / +10.19%`** | `np=1` bit-exact `0x05107cd26dba`, `22.2 / 22.7 GiB` |
+
+---
+
+## Checkpoint #13 — Wave 22 (`d3c836d57`) & Automatic `C27-r8-GPU` Champion Candidate Advancement (2026-12-02)
+
+### Summary
+- **Wave 22A (`mmq-q8-mf.cu`, `ggml-cuda.cu` — `I8PC` Direct-M1 + Fused GLU + Auto Wide `I8PC_F16_DIRECT`):**
+  - Added 5 zero-spill `q8pc` kernels (`q8pc_direct_m1_nosk` `34 VGPR / 8 w/s`, `q8pc_direct_m1_nosk_r8` `45 VGPR / 8 w/s`, `q8pc_direct_m1_glu` `43 VGPR / 8 w/s`, `q8pc_mul_mat_det_glu` `118 VGPR / 4 w/s`, `q8pc_mul_mat_det_glu_m32` `122 VGPR / 3 w/s`), widened `I8PC_F16_DIRECT` to `n >= 129` and auto-enabled it whenever `GGML_HIP_I8PC=1` is set (keeping `q8pc_shape_ok` strictly scoped to `K in {5120, 6144, 17408}` after `35B` smoke proved `q8m1_gemv` beats `I8PC` on `35B` skinny shapes).
+  - **Multi-batch KLD vs `27b_i8pc_base_c16.logits`:** `ub=512` `Mean PPL 7.4581 vs 7.4645` (`-0.086%`), `Same top p 99.51%`, `EAR full vocab 99.54%`; `ub=16` `EAR 99.11%` (beats `I8PC=0` `ub=16` `98.73%`); `ub=1` (`M=1` direct kernels) **`Same top p 100.00%`, `Median KLD 0.000103`, `EAR 99.33%`** (beats `I8PC=0` `ub=1` `99.04%`).
+- **Wave 22B-1 (`argmax.cu`):** Multi-WG vectorized `float4` 2-stage `argmax_f32` (`argmax_f32_stage1` `20 VGPR / 8 w/s` + `argmax_f32_stage2` `11 VGPR / 8 w/s`, exact lowest-index tie-breaking via `ctx.pool()`). `rocprofv3` confirmed `248,320`-vocab `M=1` argmax dropped **`101.9 → 12.8 us` (`7.93×` faster, `-89.1 us/tok`)**.
+- **Wave 22B-2 (`ggml-cuda.cu`):** 512-thread preloaded 7-op `k_shexp_gate_add_rms_norm_mul_f32` (`30 VGPR, 32 B LDS, 8 w/s, 0 spills`, `GGML_HIP_SHEXP_NORM_FUSE=1` default ON) fusing `MUL_MAT(w_shexp) → SIGMOID → MUL(shexp_out) → ADD(moe_out) → ADD(residual) → RMS_NORM → MUL(norm_w)` with 2 outputs (`dst_res`, `dst_norm`). `rocprofv3` confirmed `680/680` hits (`-40` launches/tok on `35B-A3B`, `6.35 → 3.93 ms`).
+- **Wave 22C (`q8m1-gemv-plan.h`, `mmq-q8-m1.cu`):** Added `YT=1` specialization (`q8m1_gemv<1, true>` `61 VGPR / 8 w/s`, `q8m1_gemv<1, false>` `42 VGPR / 8 w/s`) for `has_gate && N <= 1024` and `!has_gate && N <= 512` (doubling WGs on `35B` `shexp gate+up` & `attn_k/v` from `64 → 128` for full 104-CU saturation; `shexp gate+up` dropped `8.99 → 7.28 us`).
+- **Permanent Champion Candidate Store Staged:** `/mnt/raid0/llm/kernels/builds/gpu-20261202-d3c836d57-c27r8/` (`llama_version 10889`, `60/60` `SHA256SUMS` `d30ab527...`, `$ORIGIN:/opt/rocm/lib` RUNPATH normalized in 60 ELFs, `verify_ggml_linkage.sh` 4/4 PASS, `resources.json` `c8a2ae76c671f2f4` `6,895` matched + `21` new `0` violations/`0` spills, `10/10` ROCm0 TBO PASS, `4/4` CPU unit suites PASS, [`C27-r8-gpu.serving-config.json`](../../docs/reference/kernel-manifests/serving-configs/C27-r8-gpu.serving-config.json) written).
+
+### MI210 ABBA (`C27-r8-GPU` `d3c836d57` vs `C27-r7-GPU` `dad79160d` + `27B` `GGML_HIP_I8PC=1`)
+Receipt: `epyc-inference-research` `3a318799b` (`S1-WAVE22-GPU-BW-ABBA-MI210.json`, `S1-WAVE22-d3c836d57.patch`, `C27-R8-GPU-CHAMPION-BUILD-MANIFEST.json`).
+
+| Model | Workload | Baseline | **`C27-r8-GPU` `d3c836d57`** | Delta | Parity / VRAM |
+|---|---|---:|---:|---:|---|
+| `35B-A3B` | bench `tg64` (ABBA / warm r5) | `142.34 t/s` | **`144.45 t/s` (warm r5 `148.26`)** | **`+1.48%` (`+53.7%` vs `C27-r6`)** | `pp16 +2.53%` (`631.13`), `pp512 +0.83%` (`2634.14`) |
+| `35B-A3B-MTP` | served `np=1` (0-env) | `134.31 t/s` | **`144.35 t/s`** (`B2 145.39`) | **`+7.48%`** | `38.7 GiB` (`np=4` `319.58` / `251.10` agg) |
+| `27B-Q8_0` | bench `tg64` (0-env) | `36.70 t/s` | **`37.34 t/s`** | **`+1.72%`** | `pp512 +0.18%` (`1247.27`) |
+| `27B-Q8_0` | served pure `np=1` (0-env) | `37.12 t/s` | **`37.56 t/s`** | **`+1.19%`** | `0x79071c6cba73` (matches DF2!), `29.6 GiB` |
+| `27B+DF2` (`n=7`) | served `np=1` / `np=4` (0-env) | `84.88 / 180.00` | **`85.72 / 183.09` (`144.76` agg)** | **`+0.98% / +1.72% (+2.85% agg)`** | 100% bit-exact `0x79071c6cba73`, `35.0 / 39.0 GiB` |
+| **`27B-Q8_0` (`I8PC=1`)** | **served pure `np=1`** | `37.41 t/s` (`I8PC=0`) | **`40.62 t/s`** (**`B1 40.88`**) | **`+8.57%` (`+29.7%` vs `C27-r6`)** | deterministic `0xb742fbaea4e9`, `EAR 99.54%`, `29.8 GiB` |
+| **`27B+DF2` (`I8PC=1`)** | **served `np=1` (`n=7`)** | `84.59 t/s` (`I8PC=0`) | **`87.67 t/s`** (**`B2 88.73`**) | **`+3.63%`** | deterministic `0xb742fbaea4e9`, `acc 0.3448`, `35.1 GiB` |
+| `Ink2+dspark` | served `np=1` (0-env) | `74.50 t/s` | `73.97 t/s` | `-0.71%` | 100% bit-exact `0x8a231c1a11bd`, `22.2 GiB` |
+
+### Next Target (Wave 23)
+1. **`Ink2` Wave 9 Blueprint (`INK2-CPY-GETROWS-WAVE9-BLUEPRINT.json`):** Extend `try_match_rel_bias_fa_mask` to the chunked `SET_ROWS` loop (`inkling2.cpp:453-479`) + vectorized `k_ink2_rel_bias_fa_mask_v2` (`-32.15%` 32K GPU time, `0` spills, `8 w/s`).
+2. **`35B-A3B` 24-Op MoE-Reduce + Shexp + Residual + RMSNorm Mega-Fusion:** Reorder `ffn_shexp` before `build_moe_ffn` in `qwen35moe.cpp` (1-line exact reorder) and fold `moe_weighted_reduction` directly into 512T `k_shexp_gate_add_rms_norm_mul_f32` (`-40` more launches/tok, `-180 us/tok`, pushing `35B tg64` past `150+ t/s`!).
+3. **`27B I8PC` `q8pc_mul_mat_m32_det_r64`:** 64-row paired `M=17..32` I8PC kernel so `27B+DF2 np=4` (`M=32`) matches `np=1`'s `+4–8%` I8PC win!
