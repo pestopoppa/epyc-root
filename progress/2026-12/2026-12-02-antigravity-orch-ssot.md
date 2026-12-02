@@ -213,3 +213,19 @@ Hybrid fan-out rule `136dd2bf0` active: Hydrogen (Low) pre-scouts before `--max-
 - All 4 repos are now 100% synced through **S1 Wave 24 `C27-r10-GPU` (`932491382`, b10891)** and **S2 Wave 12–13 `C27-r7-CPU` (`287980f87`, b10898)**.
 - `LOOP-78` (`P5`) now has only 4 remaining items (`B2-18`, `B2-13`/`B2-06`, `B2-14`, `B2-07`).
 - Ran unconditional `EPYC_INDEX_WRITER=hub python3 scripts/handoffs/index_state.py` (`--check` `0 problem(s)`), committed & pushed updated index/graph/handoff/mirror files, and ran `HUB_VIEW_GATE_QUIET_S=0 bash scripts/dashboard/refresh_hub_view.sh` (`regen=yes`, verified live via `http://127.0.0.1:8100/api/hub_view`).
+
+
+## Wrap-Up Checkpoint #16 (2026-12-02 ~11:25Z, Waves 22–23 — LOOP-78 & LOOP-89 CLOSED + Full Hub Dashboard Regen)
+
+### Summary of Completed Work
+
+| Task | Repo | Commit | Verification |
+|---|---|---|---|
+| **Wave 22 Track 1: `LOOP-78` (`B2-18`)** | `epyc-orchestrator` | `0d0f339c` | Created `src/autopilot_core/env.py` (`env_float`/`env_int`), deduplicated `mutation_guards.stable_question_qid` onto `question_identity`, unified `eval_task_coverage_report.py` & `preflight_audit.py` onto `journal_shards.resolve_journal_paths`, added `tests/unit/test_autopilot_core_env_and_b218.py` (`61/61` PASS + `ruff`) |
+| **Wave 22 Track 2: `LOOP-78` (`B2-13`/`B2-06`/`B2-07`)** | `epyc-orchestrator` | `5594eec9` | Added injectable `http_get`/`clock`/`sleep` drain poller seams + keep-alive `httpx.Client` reuse in `eval_tower.py` + `try/finally` writer close in `_eval_batch`, added `tests/unit/test_eval_tower_poller_b213.py` (`101/101` PASS + `ruff`) |
+| **Wave 23 Track 1: `LOOP-78` (`B2-14`/`B2-18`/`B2-07`) CLOSED** | `epyc-orchestrator` | `bab74089` | Extracted `_unmeasured_result` & `_run_role_arm` (computing `_question_sidecar_status` once per role; `eval_calibration` kept separate per spec), deduplicated subset/resume identity onto `_question_identity_set(..., include_computed=False)`, wired `eval_tower._env_int` onto `autopilot_core.env`, dropped dead in-loop stores (`-66` net LOC, `105/105` PASS + `ruff`) |
+| **Wave 23 Track 2: `LOOP-89` (`A6-07`) CLOSED** | `epyc-orchestrator` | `b3a6abcc` | Rewrote remaining 3 brittle source-text tests (`test_tool_call_parse_error_retry.py`, `test_codemode_explicit_final.py`, `test_gate_frontier_c_and_b.py`) into seam-level behavioral tests (`132/132` PASS + `ruff`) |
+
+### Notes & Automatic Hub Dashboard Refresh (`:8100`)
+- Closed **2 more full `[ ]` backlog boxes** in `handoffs/active/engineering-hygiene-backlog.md`: **`LOOP-78` (`[x]`, all 20 P5 items)** and **`LOOP-89` (`[x]`, all 10 D8 items)** — **4 full LOOP boxes closed today** (`LOOP-90`, `LOOP-82`, `LOOP-78`, `LOOP-89`).
+- Ran unconditional `EPYC_INDEX_WRITER=hub python3 scripts/handoffs/index_state.py` (`--check` `0 problem(s)`), committed & pushed updated index/graph/handoff files, and ran `HUB_VIEW_GATE_QUIET_S=0 bash scripts/dashboard/refresh_hub_view.sh` (`regen=yes`, verified live via `http://127.0.0.1:8100/api/hub_view`).

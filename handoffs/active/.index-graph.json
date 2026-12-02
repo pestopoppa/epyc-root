@@ -219,12 +219,12 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-02T11:16:57Z",
+  "generated_at": "2026-12-02T11:25:28Z",
   "inflow_summary": {
     "closed_48h": 350,
-    "closed_7d": 479,
+    "closed_7d": 478,
     "followup_48h": 11,
-    "followup_7d": 107,
+    "followup_7d": 105,
     "intake_48h": 32,
     "intake_7d": 105
   },
@@ -563,9 +563,9 @@
       "id": "INF-06",
       "inflow": {
         "closed_48h": 18,
-        "closed_7d": 35,
+        "closed_7d": 34,
         "followup_48h": 0,
-        "followup_7d": 16,
+        "followup_7d": 14,
         "intake_48h": 1,
         "intake_7d": 6,
         "open_followup_backed": 40,
@@ -1978,9 +1978,9 @@
       "archived_closed": 317,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 352,
-      "closed_in_file": 35,
-      "dispatchable": 38,
+      "closed": 354,
+      "closed_in_file": 37,
+      "dispatchable": 36,
       "domain": "routing-and-optimization",
       "guarded": 0,
       "handoff": "engineering-hygiene-backlog.md",
@@ -1992,7 +1992,7 @@
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 2,
-        "open_followup_backed": 38,
+        "open_followup_backed": 36,
         "open_intake_backed": 0,
         "recent_followups": [],
         "recent_intakes": [
@@ -2017,7 +2017,7 @@
       },
       "last_advanced": "2026-12-02",
       "next_action": "Land agent_hygiene_lint after D9-ack (all 7/7 LOOP-63..69 orchestrator refactors merged & closed)",
-      "open": 38,
+      "open": 36,
       "priority": 0.8844,
       "priority_basis": {
         "basis": "T5 inference-ready best open item (I): LOOP-25 \u2014 disk forecast in the depth alarm. Project free space from the ARMED and READY `e",
