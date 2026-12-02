@@ -219,10 +219,10 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-02T14:42:26Z",
+  "generated_at": "2026-12-02T14:59:19Z",
   "inflow_summary": {
     "closed_48h": 344,
-    "closed_7d": 464,
+    "closed_7d": 460,
     "followup_48h": 16,
     "followup_7d": 88,
     "intake_48h": 32,
@@ -849,7 +849,7 @@
       "id": "INF-50",
       "inflow": {
         "closed_48h": 11,
-        "closed_7d": 19,
+        "closed_7d": 18,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 4,
@@ -1931,7 +1931,7 @@
       "id": "RTG-100",
       "inflow": {
         "closed_48h": 19,
-        "closed_7d": 23,
+        "closed_7d": 21,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -2031,7 +2031,7 @@
       "id": "RTG-34",
       "inflow": {
         "closed_48h": 5,
-        "closed_7d": 6,
+        "closed_7d": 5,
         "followup_48h": 0,
         "followup_7d": 6,
         "intake_48h": 1,
