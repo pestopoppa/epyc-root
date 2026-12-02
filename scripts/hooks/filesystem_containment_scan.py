@@ -97,7 +97,10 @@ realpath'd roots. ``~`` and the literal ``$HOME`` expand (known-safe literals).
 Quoted text is read (``"/x"`` is /x), but a target holding a quoted or escaped
 special character (``"$D"``, ``my\\ file``), a ``$OTHER`` variable, a command
 substitution or an rclone ``remote:`` is REFUSED with ``unresolvable_target``.
-The guard does NOT fail open on ambiguity. Brace lists are expanded and globs
+The guard does NOT fail open on ambiguity. ONE exception, ``static_variables()``
+below: a variable that the SAME command string assigns exactly once, as a plain
+literal, at top level, before the use, is replaced by that literal and the resulting
+path takes the unchanged allow/deny decision. Brace lists are expanded and globs
 matched on disk (a match may be a symlink out of the root); a target under a
 link made earlier in the same command is refused, since realpath cannot see it yet.
 Relative targets resolve against ``--cwd`` (the plugin passes the session's
@@ -122,7 +125,10 @@ and document):
     operands fed on stdin (``... | xargs rm``). ``xargs``- and ``find
     -exec``-dispatched verbs with literal operands ARE caught.
   * A path spelled with a variable other than ``$HOME`` is refused as
-    unresolvable, not silently allowed.
+    unresolvable, not silently allowed — unless this command assigns it exactly
+    once, as a plain literal, at top level, earlier (``static_variables()``).
+    State the shell holds before the command (a profile function or readonly
+    variable that rebinds the name, an exported ``IFS``) is invisible to it.
   * A link moved or copied into place within ONE command (``mv``/``cp -a``/
     ``tar x`` of a symlink) is not followed; realpath sees it from the next
     command on. ``git -C DIR`` subcommands other than clone/init/worktree add
@@ -154,6 +160,7 @@ ACKNOWLEDGED OPERATOR OVERRIDES — both visible in the record, never silent:
 
 from __future__ import annotations
 
+import contextvars
 import glob
 import itertools
 import json
@@ -763,6 +770,13 @@ def _resolve(raw: str, cwd: str | None) -> tuple[str | None, str | None]:
         # refused the same way; an escaped plain one is already itself.
         return None, (f"target '{raw}' holds a quoted, escaped or substituted "
                       "character the guard does not interpret — write the path plainly")
+    known = _KNOWN.get()      # set by _scan around ONE segment's CLASS B check, else None
+    if known and "$" in raw:
+        if raw.startswith("~"):
+            # bash tilde-expands BEFORE parameter expansion: `~$S/x` stays a literal
+            # `~...` name, while the code below would read it as $HOME/...
+            return None, f"target '{raw}' puts a variable after a tilde"
+        raw = _expand_known(raw, known)   # a `$` left over is refused below
     raw = raw.strip(_PATH_TRIM)
     if not raw or raw.startswith("-"):
         return None, "not a target"
@@ -1072,6 +1086,157 @@ def _groups(text: str, bodies: list[str]) -> str:
     return "".join(out)
 
 
+# --------------------------------------------------------------------------- #
+# Static variables — a `$VAR` write target whose value THIS command fixes
+# --------------------------------------------------------------------------- #
+# Origin 2026-12-01: `S=/tmp/.../scratchpad && mkdir -p $S && git diff > $S/x`
+# was refused as an unresolvable target although S is a literal, allowed path
+# assigned one segment earlier (2,858 blocks in two months, about half of all
+# hook blocks, a large share of them this shape). The rule below resolves a
+# variable ONLY when its value is provable from the command text alone; the
+# resolved literal then takes the same realpath + roots + allowlist decision as
+# a literal path. Everything it cannot prove stays the old refusal.
+#
+# A name N is STATIC at segment k when ALL hold:
+#   * one segment, earlier than k, is nothing but `N=VALUE` (optionally
+#     `export|readonly` first, several assignments allowed) — not a prefix
+#     assignment (`N=/a cmd` sets N for cmd only);
+#   * that segment is at top level: no separator before it except `;` / newline
+#     (so not `a && N=...`, not `a || N=...`), the one after it is not `|` or `&`
+#     (a pipeline stage or background job is a subshell), and it sits outside
+#     any if/for/while/case/function/brace compound (tracked by keyword depth);
+#   * N occurs nowhere else in the command except as `$N` / `${N}` reads: any
+#     other whole-word occurrence (a second assignment, `${N:-x}`, `${N:=x}`,
+#     `read N`, `for N in`, `unset N`, `declare -n r=N`, `N+=`, `N[0]=`, a
+#     subshell's `N=`) disqualifies it, in any scope, quoted or not;
+#   * VALUE is plain path characters only (no quote, escape, `$`, backtick,
+#     `~`, glob, brace, space), or `$M`/`${M}` references to variables that are
+#     themselves static at that earlier segment;
+#   * the command has no way to rebind a name dynamically — `eval`, `source`,
+#     `.`, `read`, `mapfile`, `declare`, `let`, `getopts`, `unset`, `select`,
+#     `printf -v`, `((`, `[[ ... -eq ... ]]` or an `export|local|readonly` with
+#     a flag or a computed name, or any `local`, disable ALL resolution.
+# A use counts only at top level (not in a group body, `sh -c` string, find
+# -exec body) and only in a segment AFTER the assignment's. Quoted uses
+# (`"$N"/x`) stay refused: lex() turns the `$` of a double- and a single-quoted
+# word into the same stand-in, and `'$N'` is a literal name, not an expansion.
+# Variables static_variables() proved for the segment being checked; consulted by
+# _resolve and nowhere else (a ContextVar so check_path and cd handling, which run
+# outside the set/reset in _scan, can never see it).
+_KNOWN: contextvars.ContextVar[dict[str, str] | None] = contextvars.ContextVar(
+    "static_known", default=None)
+_NAME = r"[A-Za-z_][A-Za-z0-9_]*"
+_ASSIGN_TOK = re.compile(rf"({_NAME})=(.*)\Z", re.S)
+_PLAIN_VALUE = re.compile(r"[A-Za-z0-9_./+,:=@%-]+\Z")
+_VAR_REF = re.compile(rf"\$(?:\{{({_NAME})\}}|({_NAME}))")
+_DECL = frozenset("export readonly".split())
+_POISON_WORDS = frozenset(
+    "eval source read mapfile readarray declare typeset let getopts unset select coproc local".split())
+# `local` is in the poison set and is not a definition keyword: at top level bash
+# REFUSES it ("can only be used in a function"), so `local S=/ok; > $S/x` leaves S
+# unset and writes /x; inside a function the compound rule already refuses.
+_OPEN_KW = frozenset("if for while until case select function {".split())
+_CLOSE_KW = frozenset("fi done esac }".split())
+_LEAD_KW = frozenset("! time then do else elif if while until command builtin".split())
+_ARITH_OPS = frozenset("-eq -ne -lt -le -gt -ge".split())
+# Words whose mere presence disables resolution: IFS re-splits every unquoted
+# expansion (`IFS=/` turns `$S` = /workspace/a into two words), GLOBIGNORE
+# changes what a pattern matches.
+_GLOBAL_OFF = frozenset("IFS GLOBIGNORE".split())
+# Names the shell treats specially — dynamic (RANDOM, SECONDS), or steering how
+# later words are read (HOME, PATH, PWD, ...). Never resolved, even when assigned.
+_SPECIAL_NAMES = frozenset(
+    """_ HOME PATH PWD OLDPWD IFS CDPATH GLOBIGNORE SHELLOPTS ENV RANDOM SRANDOM SECONDS
+       LINENO UID EUID PPID OPTIND OPTARG OPTERR REPLY FUNCNAME TIMEFORMAT PROMPT_COMMAND
+       PS1 PS2 PS4 TMOUT HISTFILE MAIL MAILPATH""".split())
+_SPECIAL_PREFIXES = ("BASH", "COMP_", "LC_", "LANG", "EPOCH")
+
+
+def _expand_known(raw: str, known: dict[str, str]) -> str:
+    """RAW with each `$N` / `${N}` of a static name replaced by its literal."""
+    def sub(m: re.Match) -> str:
+        return known.get(m.group(1) or m.group(2), m.group(0))
+    return _VAR_REF.sub(sub, raw)
+
+
+def _reads(name: str, text: str) -> int:
+    return len(re.findall(rf"\$(?:{re.escape(name)}(?![A-Za-z0-9_])|\{{{re.escape(name)}\}})", text))
+
+
+def _mentions(name: str, text: str) -> int:
+    """Whole-word occurrences of NAME (a path component `/N` or `.N` is not one)."""
+    return len(re.findall(rf"(?<![A-Za-z0-9_/.]){re.escape(name)}(?![A-Za-z0-9_])", text))
+
+
+def static_variables(text: str, parts: list[str],
+                     raw: str) -> dict[str, tuple[str, int]]:
+    """{name: (literal value, index of the assigning segment)} for the names the
+    outermost command fixes statically (rules above). TEXT is the lexed command
+    (quotes dropped, so `'S'=/x` reads as `S=/x`, which bash does NOT treat as an
+    assignment, and `$S''x` as `$Sx`), PARTS its `_SPLIT` of the group-cut text
+    (segments at even indexes), RAW the command as typed. RAW is used to prove
+    quoting and escaping cannot make the lexed text lie: any backslash (other than a
+    line continuation) disables resolution; a quote right after `$` or after a
+    variable name outside quotes does too; and each assigned name must also stand
+    unquoted in front of its `=` in the quote-blanked lex. Returns {} whenever
+    anything is in doubt: refusing is always the safe answer."""
+    if "\\" in raw.replace("\\\n", ""):
+        return {}                                      # `\S=/x`, `$\S`, `S\=/x`: not what lex shows
+    blank = lex(raw)                                   # quoted contents blanked, quote marks kept
+    if re.search(rf"\$['\"]|\$\{{?{_NAME}\}}?['\"]", blank):
+        return {}                                      # `$'S'` is not $S; `$S''x` is $S then x
+    blank_parts = _SPLIT.split(_groups(blank.replace(">|", "> "), []))
+    if len(blank_parts) != len(parts):
+        return {}                                      # the two reads disagree about the command
+    words = set(re.split(r"[\s;&|(){}<>`]+", text))
+    if "((" in text or words & _POISON_WORDS or any(_mentions(w, text) for w in _GLOBAL_OFF):
+        return {}
+    segs = [parts[i].strip() for i in range(0, len(parts), 2)]
+    seps = [parts[i] for i in range(1, len(parts), 2)]       # seps[j] follows segs[j]
+    depth, plain_prefix, candidates = 0, True, []
+    for idx, seg in enumerate(segs):
+        toks = _argv(seg)
+        lead = toks
+        while lead and lead[0] in _LEAD_KW:
+            lead = lead[1:]
+        if lead[:1] == ["."] or "printf" in toks and any(re.fullmatch(r"-\w*v\w*", t) for t in toks):
+            return {}                                  # `. file` / `printf -v NAME`
+        if "[[" in toks and _ARITH_OPS & set(toks):
+            return {}                                  # [[ ]] evaluates operands as arithmetic
+        first = toks[0] if toks else ""
+        if first in _CLOSE_KW:
+            if depth == 0:
+                return {}                              # a close the scan did not see opened
+            depth -= 1
+        top = depth == 0
+        depth += (first in _OPEN_KW and first != "{") + toks.count("{")
+        decl = first in _DECL
+        args = toks[1:] if decl else toks
+        if any(t in _DECL for t in lead[:1]) and not all(
+                re.fullmatch(rf"{_NAME}(=.*)?", t, re.S) for t in lead[1:]):
+            return {}                                  # export -n, export "$r=x", ...
+        after = seps[idx] if idx < len(seps) else ";"
+        pure = bool(args) and all(_ASSIGN_TOK.fullmatch(t) for t in args)
+        if top and plain_prefix and pure and after not in ("|", "&"):
+            candidates += [(m.group(1), m.group(2), idx)
+                           for m in map(_ASSIGN_TOK.fullmatch, args)
+                           if re.search(rf"(?<![^\s]){re.escape(m.group(1))}=", blank_parts[2 * idx])]
+        # `&&` after a literal assignment always proceeds (status 0), so the next
+        # segment is still unconditional; after anything else it is not.
+        plain_prefix = plain_prefix and (after in (";", "\n") or after == "&&" and pure)
+    out: dict[str, tuple[str, int]] = {}
+    for name, value, idx in candidates:
+        if name in _SPECIAL_NAMES or name.startswith(_SPECIAL_PREFIXES):
+            continue
+        if _mentions(name, text) - _reads(name, text) != 1:
+            continue                                   # assigned/rebound elsewhere, or in doubt
+        known = {n: v for n, (v, at) in out.items() if at < idx}
+        value = _expand_known(value, known)
+        if _PLAIN_VALUE.fullmatch(value):
+            out[name] = (value, idx)
+    return out
+
+
 def _find_exec(args: list[str], cwd: str | None) -> list[tuple[str, str | None]]:
     """(command text, cwd) for what `find` runs: `-delete` is `rm START...`,
     `-exec CMD {} ;` is CMD with {} as each START (`-execdir` runs in it).
@@ -1108,8 +1273,12 @@ def _scan(text: str, cwd: str | None, ctx: dict) -> None:
                                     "detail": "commands nested over 40 deep are not "
                                               "scanned; the guard does not fail open."}
         return
+    orig = text
     text = _groups(text.replace(">|", "> "), ctx["groups"])
     parts = _SPLIT.split(text)
+    # Static variables are resolved for the OUTERMOST command only: a group body,
+    # a `sh -c` string or a find -exec body runs in another scope (or process).
+    statics = static_variables(orig, parts, ctx.get("raw", "")) if ctx["depth"] == 1 else {}
     vcwd: str | None = cwd
     dirs: list[str | None] = []   # pushd's stack
     for k in range(0, len(parts), 2):
@@ -1158,8 +1327,13 @@ def _scan(text: str, cwd: str | None, ctx: dict) -> None:
         a = class_a_verdict(tokens, verb)
         if a is not None and ctx.get("a") is None:
             ctx["a"] = a
-        b = class_b_verdict(seg, tokens, verb, verb_idx, vcwd, roots, allowlist)
-        b = b or _link_verdict(seg, tokens, verb, verb_idx, vcwd, ctx["links"])
+        # the statics proved BEFORE this segment, for this segment's CLASS B check only
+        slot = _KNOWN.set({n: v for n, (v, at) in statics.items() if at < k // 2})
+        try:
+            b = class_b_verdict(seg, tokens, verb, verb_idx, vcwd, roots, allowlist)
+            b = b or _link_verdict(seg, tokens, verb, verb_idx, vcwd, ctx["links"])
+        finally:
+            _KNOWN.reset(slot)
         if b is not None and ctx.get("b") is None:
             ctx["b"] = b
     ctx["depth"] -= 1
@@ -1172,6 +1346,7 @@ def scan_command(command: str, cwd: str | None = None,
     ctx = {"roots": containment_roots(), "links": set(), "bodies": [], "groups": [],
            "allowlist": load_allowlist(allowlist_path or ALLOWLIST_PATH),
            "cdpath": "CDPATH" in command or bool(os.environ.get("CDPATH"))}
+    ctx["raw"] = command
     _scan(lex(command, keep_quoted=True, bodies=ctx["bodies"]), cwd, ctx)
     verdict = ctx.get("a") or ctx.get("b") or {"verdict": "allowed"}
     if verdict.get("verdict") != "allowed":

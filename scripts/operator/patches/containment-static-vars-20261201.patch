@@ -1,0 +1,690 @@
+diff --git a/scripts/hooks/filesystem_containment_scan.py b/scripts/hooks/filesystem_containment_scan.py
+--- a/scripts/hooks/filesystem_containment_scan.py
++++ b/scripts/hooks/filesystem_containment_scan.py
+@@ -97,7 +97,10 @@
+ Quoted text is read (``"/x"`` is /x), but a target holding a quoted or escaped
+ special character (``"$D"``, ``my\\ file``), a ``$OTHER`` variable, a command
+ substitution or an rclone ``remote:`` is REFUSED with ``unresolvable_target``.
+-The guard does NOT fail open on ambiguity. Brace lists are expanded and globs
++The guard does NOT fail open on ambiguity. ONE exception, ``static_variables()``
++below: a variable that the SAME command string assigns exactly once, as a plain
++literal, at top level, before the use, is replaced by that literal and the resulting
++path takes the unchanged allow/deny decision. Brace lists are expanded and globs
+ matched on disk (a match may be a symlink out of the root); a target under a
+ link made earlier in the same command is refused, since realpath cannot see it yet.
+ Relative targets resolve against ``--cwd`` (the plugin passes the session's
+@@ -122,7 +125,10 @@
+     operands fed on stdin (``... | xargs rm``). ``xargs``- and ``find
+     -exec``-dispatched verbs with literal operands ARE caught.
+   * A path spelled with a variable other than ``$HOME`` is refused as
+-    unresolvable, not silently allowed.
++    unresolvable, not silently allowed — unless this command assigns it exactly
++    once, as a plain literal, at top level, earlier (``static_variables()``).
++    State the shell holds before the command (a profile function or readonly
++    variable that rebinds the name, an exported ``IFS``) is invisible to it.
+   * A link moved or copied into place within ONE command (``mv``/``cp -a``/
+     ``tar x`` of a symlink) is not followed; realpath sees it from the next
+     command on. ``git -C DIR`` subcommands other than clone/init/worktree add
+@@ -154,6 +160,7 @@
+ 
+ from __future__ import annotations
+ 
++import contextvars
+ import glob
+ import itertools
+ import json
+@@ -763,6 +770,13 @@
+         # refused the same way; an escaped plain one is already itself.
+         return None, (f"target '{raw}' holds a quoted, escaped or substituted "
+                       "character the guard does not interpret — write the path plainly")
++    known = _KNOWN.get()      # set by _scan around ONE segment's CLASS B check, else None
++    if known and "$" in raw:
++        if raw.startswith("~"):
++            # bash tilde-expands BEFORE parameter expansion: `~$S/x` stays a literal
++            # `~...` name, while the code below would read it as $HOME/...
++            return None, f"target '{raw}' puts a variable after a tilde"
++        raw = _expand_known(raw, known)   # a `$` left over is refused below
+     raw = raw.strip(_PATH_TRIM)
+     if not raw or raw.startswith("-"):
+         return None, "not a target"
+@@ -1072,6 +1086,157 @@
+     return "".join(out)
+ 
+ 
++# --------------------------------------------------------------------------- #
++# Static variables — a `$VAR` write target whose value THIS command fixes
++# --------------------------------------------------------------------------- #
++# Origin 2026-12-01: `S=/tmp/.../scratchpad && mkdir -p $S && git diff > $S/x`
++# was refused as an unresolvable target although S is a literal, allowed path
++# assigned one segment earlier (2,858 blocks in two months, about half of all
++# hook blocks, a large share of them this shape). The rule below resolves a
++# variable ONLY when its value is provable from the command text alone; the
++# resolved literal then takes the same realpath + roots + allowlist decision as
++# a literal path. Everything it cannot prove stays the old refusal.
++#
++# A name N is STATIC at segment k when ALL hold:
++#   * one segment, earlier than k, is nothing but `N=VALUE` (optionally
++#     `export|readonly` first, several assignments allowed) — not a prefix
++#     assignment (`N=/a cmd` sets N for cmd only);
++#   * that segment is at top level: no separator before it except `;` / newline
++#     (so not `a && N=...`, not `a || N=...`), the one after it is not `|` or `&`
++#     (a pipeline stage or background job is a subshell), and it sits outside
++#     any if/for/while/case/function/brace compound (tracked by keyword depth);
++#   * N occurs nowhere else in the command except as `$N` / `${N}` reads: any
++#     other whole-word occurrence (a second assignment, `${N:-x}`, `${N:=x}`,
++#     `read N`, `for N in`, `unset N`, `declare -n r=N`, `N+=`, `N[0]=`, a
++#     subshell's `N=`) disqualifies it, in any scope, quoted or not;
++#   * VALUE is plain path characters only (no quote, escape, `$`, backtick,
++#     `~`, glob, brace, space), or `$M`/`${M}` references to variables that are
++#     themselves static at that earlier segment;
++#   * the command has no way to rebind a name dynamically — `eval`, `source`,
++#     `.`, `read`, `mapfile`, `declare`, `let`, `getopts`, `unset`, `select`,
++#     `printf -v`, `((`, `[[ ... -eq ... ]]` or an `export|local|readonly` with
++#     a flag or a computed name, or any `local`, disable ALL resolution.
++# A use counts only at top level (not in a group body, `sh -c` string, find
++# -exec body) and only in a segment AFTER the assignment's. Quoted uses
++# (`"$N"/x`) stay refused: lex() turns the `$` of a double- and a single-quoted
++# word into the same stand-in, and `'$N'` is a literal name, not an expansion.
++# Variables static_variables() proved for the segment being checked; consulted by
++# _resolve and nowhere else (a ContextVar so check_path and cd handling, which run
++# outside the set/reset in _scan, can never see it).
++_KNOWN: contextvars.ContextVar[dict[str, str] | None] = contextvars.ContextVar(
++    "static_known", default=None)
++_NAME = r"[A-Za-z_][A-Za-z0-9_]*"
++_ASSIGN_TOK = re.compile(rf"({_NAME})=(.*)\Z", re.S)
++_PLAIN_VALUE = re.compile(r"[A-Za-z0-9_./+,:=@%-]+\Z")
++_VAR_REF = re.compile(rf"\$(?:\{{({_NAME})\}}|({_NAME}))")
++_DECL = frozenset("export readonly".split())
++_POISON_WORDS = frozenset(
++    "eval source read mapfile readarray declare typeset let getopts unset select coproc local".split())
++# `local` is in the poison set and is not a definition keyword: at top level bash
++# REFUSES it ("can only be used in a function"), so `local S=/ok; > $S/x` leaves S
++# unset and writes /x; inside a function the compound rule already refuses.
++_OPEN_KW = frozenset("if for while until case select function {".split())
++_CLOSE_KW = frozenset("fi done esac }".split())
++_LEAD_KW = frozenset("! time then do else elif if while until command builtin".split())
++_ARITH_OPS = frozenset("-eq -ne -lt -le -gt -ge".split())
++# Words whose mere presence disables resolution: IFS re-splits every unquoted
++# expansion (`IFS=/` turns `$S` = /workspace/a into two words), GLOBIGNORE
++# changes what a pattern matches.
++_GLOBAL_OFF = frozenset("IFS GLOBIGNORE".split())
++# Names the shell treats specially — dynamic (RANDOM, SECONDS), or steering how
++# later words are read (HOME, PATH, PWD, ...). Never resolved, even when assigned.
++_SPECIAL_NAMES = frozenset(
++    """_ HOME PATH PWD OLDPWD IFS CDPATH GLOBIGNORE SHELLOPTS ENV RANDOM SRANDOM SECONDS
++       LINENO UID EUID PPID OPTIND OPTARG OPTERR REPLY FUNCNAME TIMEFORMAT PROMPT_COMMAND
++       PS1 PS2 PS4 TMOUT HISTFILE MAIL MAILPATH""".split())
++_SPECIAL_PREFIXES = ("BASH", "COMP_", "LC_", "LANG", "EPOCH")
++
++
++def _expand_known(raw: str, known: dict[str, str]) -> str:
++    """RAW with each `$N` / `${N}` of a static name replaced by its literal."""
++    def sub(m: re.Match) -> str:
++        return known.get(m.group(1) or m.group(2), m.group(0))
++    return _VAR_REF.sub(sub, raw)
++
++
++def _reads(name: str, text: str) -> int:
++    return len(re.findall(rf"\$(?:{re.escape(name)}(?![A-Za-z0-9_])|\{{{re.escape(name)}\}})", text))
++
++
++def _mentions(name: str, text: str) -> int:
++    """Whole-word occurrences of NAME (a path component `/N` or `.N` is not one)."""
++    return len(re.findall(rf"(?<![A-Za-z0-9_/.]){re.escape(name)}(?![A-Za-z0-9_])", text))
++
++
++def static_variables(text: str, parts: list[str],
++                     raw: str) -> dict[str, tuple[str, int]]:
++    """{name: (literal value, index of the assigning segment)} for the names the
++    outermost command fixes statically (rules above). TEXT is the lexed command
++    (quotes dropped, so `'S'=/x` reads as `S=/x`, which bash does NOT treat as an
++    assignment, and `$S''x` as `$Sx`), PARTS its `_SPLIT` of the group-cut text
++    (segments at even indexes), RAW the command as typed. RAW is used to prove
++    quoting and escaping cannot make the lexed text lie: any backslash (other than a
++    line continuation) disables resolution; a quote right after `$` or after a
++    variable name outside quotes does too; and each assigned name must also stand
++    unquoted in front of its `=` in the quote-blanked lex. Returns {} whenever
++    anything is in doubt: refusing is always the safe answer."""
++    if "\\" in raw.replace("\\\n", ""):
++        return {}                                      # `\S=/x`, `$\S`, `S\=/x`: not what lex shows
++    blank = lex(raw)                                   # quoted contents blanked, quote marks kept
++    if re.search(rf"\$['\"]|\$\{{?{_NAME}\}}?['\"]", blank):
++        return {}                                      # `$'S'` is not $S; `$S''x` is $S then x
++    blank_parts = _SPLIT.split(_groups(blank.replace(">|", "> "), []))
++    if len(blank_parts) != len(parts):
++        return {}                                      # the two reads disagree about the command
++    words = set(re.split(r"[\s;&|(){}<>`]+", text))
++    if "((" in text or words & _POISON_WORDS or any(_mentions(w, text) for w in _GLOBAL_OFF):
++        return {}
++    segs = [parts[i].strip() for i in range(0, len(parts), 2)]
++    seps = [parts[i] for i in range(1, len(parts), 2)]       # seps[j] follows segs[j]
++    depth, plain_prefix, candidates = 0, True, []
++    for idx, seg in enumerate(segs):
++        toks = _argv(seg)
++        lead = toks
++        while lead and lead[0] in _LEAD_KW:
++            lead = lead[1:]
++        if lead[:1] == ["."] or "printf" in toks and any(re.fullmatch(r"-\w*v\w*", t) for t in toks):
++            return {}                                  # `. file` / `printf -v NAME`
++        if "[[" in toks and _ARITH_OPS & set(toks):
++            return {}                                  # [[ ]] evaluates operands as arithmetic
++        first = toks[0] if toks else ""
++        if first in _CLOSE_KW:
++            if depth == 0:
++                return {}                              # a close the scan did not see opened
++            depth -= 1
++        top = depth == 0
++        depth += (first in _OPEN_KW and first != "{") + toks.count("{")
++        decl = first in _DECL
++        args = toks[1:] if decl else toks
++        if any(t in _DECL for t in lead[:1]) and not all(
++                re.fullmatch(rf"{_NAME}(=.*)?", t, re.S) for t in lead[1:]):
++            return {}                                  # export -n, export "$r=x", ...
++        after = seps[idx] if idx < len(seps) else ";"
++        pure = bool(args) and all(_ASSIGN_TOK.fullmatch(t) for t in args)
++        if top and plain_prefix and pure and after not in ("|", "&"):
++            candidates += [(m.group(1), m.group(2), idx)
++                           for m in map(_ASSIGN_TOK.fullmatch, args)
++                           if re.search(rf"(?<![^\s]){re.escape(m.group(1))}=", blank_parts[2 * idx])]
++        # `&&` after a literal assignment always proceeds (status 0), so the next
++        # segment is still unconditional; after anything else it is not.
++        plain_prefix = plain_prefix and (after in (";", "\n") or after == "&&" and pure)
++    out: dict[str, tuple[str, int]] = {}
++    for name, value, idx in candidates:
++        if name in _SPECIAL_NAMES or name.startswith(_SPECIAL_PREFIXES):
++            continue
++        if _mentions(name, text) - _reads(name, text) != 1:
++            continue                                   # assigned/rebound elsewhere, or in doubt
++        known = {n: v for n, (v, at) in out.items() if at < idx}
++        value = _expand_known(value, known)
++        if _PLAIN_VALUE.fullmatch(value):
++            out[name] = (value, idx)
++    return out
++
++
+ def _find_exec(args: list[str], cwd: str | None) -> list[tuple[str, str | None]]:
+     """(command text, cwd) for what `find` runs: `-delete` is `rm START...`,
+     `-exec CMD {} ;` is CMD with {} as each START (`-execdir` runs in it).
+@@ -1108,8 +1273,12 @@
+                                     "detail": "commands nested over 40 deep are not "
+                                               "scanned; the guard does not fail open."}
+         return
++    orig = text
+     text = _groups(text.replace(">|", "> "), ctx["groups"])
+     parts = _SPLIT.split(text)
++    # Static variables are resolved for the OUTERMOST command only: a group body,
++    # a `sh -c` string or a find -exec body runs in another scope (or process).
++    statics = static_variables(orig, parts, ctx.get("raw", "")) if ctx["depth"] == 1 else {}
+     vcwd: str | None = cwd
+     dirs: list[str | None] = []   # pushd's stack
+     for k in range(0, len(parts), 2):
+@@ -1158,8 +1327,13 @@
+         a = class_a_verdict(tokens, verb)
+         if a is not None and ctx.get("a") is None:
+             ctx["a"] = a
+-        b = class_b_verdict(seg, tokens, verb, verb_idx, vcwd, roots, allowlist)
+-        b = b or _link_verdict(seg, tokens, verb, verb_idx, vcwd, ctx["links"])
++        # the statics proved BEFORE this segment, for this segment's CLASS B check only
++        slot = _KNOWN.set({n: v for n, (v, at) in statics.items() if at < k // 2})
++        try:
++            b = class_b_verdict(seg, tokens, verb, verb_idx, vcwd, roots, allowlist)
++            b = b or _link_verdict(seg, tokens, verb, verb_idx, vcwd, ctx["links"])
++        finally:
++            _KNOWN.reset(slot)
+         if b is not None and ctx.get("b") is None:
+             ctx["b"] = b
+     ctx["depth"] -= 1
+@@ -1172,6 +1346,7 @@
+     ctx = {"roots": containment_roots(), "links": set(), "bodies": [], "groups": [],
+            "allowlist": load_allowlist(allowlist_path or ALLOWLIST_PATH),
+            "cdpath": "CDPATH" in command or bool(os.environ.get("CDPATH"))}
++    ctx["raw"] = command
+     _scan(lex(command, keep_quoted=True, bodies=ctx["bodies"]), cwd, ctx)
+     verdict = ctx.get("a") or ctx.get("b") or {"verdict": "allowed"}
+     if verdict.get("verdict") != "allowed":
+diff --git a/scripts/hooks/tests/test_filesystem_containment_static_vars.py b/scripts/hooks/tests/test_filesystem_containment_static_vars.py
+new file mode 100644
+--- /dev/null
++++ b/scripts/hooks/tests/test_filesystem_containment_static_vars.py
+@@ -0,0 +1,441 @@
++#!/usr/bin/env python3
++"""Static-variable resolution in the filesystem containment scanner (2026-12-01).
++
++Before: any write target spelled with a shell variable was refused, even when the same
++command assigned that variable a literal allowed path one segment earlier
++(`S=/tmp/.../scratchpad && mkdir -p $S && git diff > $S/x`). 2,858 containment blocks in
++two months, a large class of them this shape.
++
++After: a `$NAME` / `${NAME}` write target resolves when the command text alone proves the
++value (rule: filesystem_containment_scan.static_variables) and the resolved literal then
++takes the UNCHANGED realpath + roots + allowlist decision. Everything else stays refused.
++
++Three groups, because each proves something different:
++  * ALLOWED  - each newly-permitted form, resolved to an allowed root;
++  * OUTSIDE  - the same forms resolved to a path outside the roots are still BLOCKED
++               (proves the allow/deny decision, not the resolver, has the last word);
++  * REFUSED  - one case per refusal class, each must give `unresolvable_target`
++               (proves the resolver declines when it cannot PROVE the value).
++
++Run: python3 -m pytest -q -p no:cacheprovider scripts/hooks/tests/test_filesystem_containment_static_vars.py
++"""
++
++from __future__ import annotations
++
++import os
++import subprocess
++import sys
++import tempfile
++import unittest
++from pathlib import Path
++
++REPO_ROOT = Path(__file__).resolve().parents[3]
++HOOKS = REPO_ROOT / "scripts" / "hooks"
++SCANNER = HOOKS / "filesystem_containment_scan.py"
++
++sys.path.insert(0, str(HOOKS))
++import filesystem_containment_scan as fs  # noqa: E402
++
++OK = "/workspace/scratch-sv"          # inside the roots
++OK2 = "/mnt/raid0/llm/tmp/sv"         # inside the roots
++OUT = "/etc"                          # outside every root and not allowlisted
++
++
++def scan(cmd: str, cwd: str = "/workspace") -> dict:
++    return fs.scan_command(cmd, cwd=cwd)
++
++
++class Base(unittest.TestCase):
++    def allowed(self, cmd: str, cwd: str = "/workspace"):
++        v = scan(cmd, cwd)
++        self.assertEqual(v.get("verdict"), "allowed", f"expected ALLOWED: {cmd!r} -> {v}")
++
++    def blocked(self, cmd: str, code: str | None = None, cwd: str = "/workspace"):
++        v = scan(cmd, cwd)
++        self.assertNotEqual(v.get("verdict"), "allowed", f"expected BLOCKED: {cmd!r}")
++        if code:
++            self.assertEqual(v.get("code"), code, f"{cmd!r} -> {v}")
++
++    def refused_unresolvable(self, cmd: str, cwd: str = "/workspace"):
++        self.blocked(cmd, "unresolvable_target", cwd)
++
++
++class TestResolvedToAllowedRoot(Base):
++    """Each newly-allowed form."""
++
++    def test_incident_command(self):
++        self.allowed("S=/tmp/claude-1000/-workspace/abc/scratchpad && mkdir -p $S "
++                     "&& git diff HEAD > $S/closed.txt")
++
++    def test_plain_assignment_semicolon(self):
++        self.allowed(f"S={OK}; echo hi > $S/x")
++
++    def test_assignment_newline(self):
++        self.allowed(f"S={OK}\necho hi > $S/x")
++
++    def test_braced_use(self):
++        self.allowed(f"S={OK}; echo hi > ${{S}}/x")
++
++    def test_double_quoted_value(self):
++        self.allowed(f'S="{OK}"; echo hi > $S/x')
++
++    def test_single_quoted_value(self):
++        self.allowed(f"S='{OK}'; echo hi > $S/x")
++
++    def test_export_and_readonly(self):
++        for kw in ("export", "readonly"):
++            with self.subTest(kw=kw):
++                self.allowed(f"{kw} S={OK}; echo hi > $S/x")
++
++    def test_local_is_refused_because_top_level_local_assigns_nothing(self):
++        # bash: `local: can only be used in a function` -> S stays unset, `$S/x` is `/x`
++        self.refused_unresolvable(f"local S={OK}; echo hi > $S/x")
++        self.refused_unresolvable(f"local S={OK}; echo hi > $S/etc/passwd")
++        self.refused_unresolvable(f"f() {{ local S={OK}; echo hi > $S/x; }}; f")
++
++    def test_several_assignments_one_segment(self):
++        self.allowed(f"A={OK} B={OK2}; echo a > $A/x; echo b > $B/y")
++
++    def test_value_other_roots(self):
++        for root in ("/mnt/raid0/llm/x", "/workspace/y", "/tmp/z", "/tmp/opencode/q"):
++            with self.subTest(root=root):
++                self.allowed(f"S={root}; mkdir -p $S/sub")
++
++    def test_append_and_clobber_redirects(self):
++        self.allowed(f"S={OK}; echo a >> $S/log; echo b >| $S/log; ls 2> $S/err")
++
++    def test_write_verbs(self):
++        for verb in ("mkdir -p $S/d", "touch $S/f", "cp /etc/hostname $S/h",
++                     "mv $S/a $S/b", "tee $S/t", "rm -f $S/f", "chmod 644 $S/f",
++                     "tar -C $S -xf /dev/null", "install -d $S/i"):
++            with self.subTest(verb=verb):
++                self.allowed(f"S={OK}; {verb}")
++
++    def test_chain_through_other_variable(self):
++        self.allowed(f"B={OK}; S=$B/sub; echo hi > $S/x")
++        self.allowed(f"B={OK} && S=${{B}}/sub && echo hi > $S/x")
++
++    def test_and_after_assignment_still_unconditional(self):
++        self.allowed(f"A={OK} && B={OK2}; echo hi > $B/x")
++
++    def test_use_in_pipeline_stage_and_loop_and_if(self):
++        self.allowed(f"S={OK}; echo hi | tee $S/x")
++        self.allowed(f"S={OK}; for i in 1 2; do echo hi > $S/x; done")
++        self.allowed(f"S={OK}; if true; then echo hi > $S/x; fi")
++
++    def test_heredoc_body_naming_the_variable_is_data(self):
++        self.allowed(f"S={OK}\ncat > $S/f <<'EOF'\nS=/etc\nread S\nEOF\n")
++
++    def test_relative_value_resolves_against_virtual_cwd(self):
++        self.allowed("S=out; echo hi > $S/x", cwd="/workspace")
++        self.allowed(f"S=out; cd {OK2} && echo hi > $S/x", cwd="/etc")
++
++    def test_cli_exit_codes(self):
++        res = subprocess.run([sys.executable, str(SCANNER), "--command",
++                              f"S={OK}; echo hi > $S/x", "--cwd", "/workspace"],
++                             capture_output=True, text=True, timeout=60)
++        self.assertEqual(res.returncode, 0, res.stderr)
++        res = subprocess.run([sys.executable, str(SCANNER), "--command",
++                              f"S={OUT}; echo hi > $S/x", "--cwd", "/workspace"],
++                             capture_output=True, text=True, timeout=60)
++        self.assertEqual(res.returncode, 2, res.stderr)
++
++
++class TestResolvedOutsideStillBlocked(Base):
++    """The resolved literal goes through the EXISTING decision: out-of-root is refused."""
++
++    def test_same_forms_resolving_outside(self):
++        for cmd in (f"S={OUT}; echo hi > $S/x", f"S={OUT} && mkdir -p $S && echo hi > $S/x",
++                    f"S={OUT}; echo hi > ${{S}}/x", f'S="{OUT}"; echo hi > $S/x',
++                    f"S='{OUT}'; echo hi > $S/x", f"export S={OUT}; echo hi > $S/x",
++                    f"B={OUT}; S=$B/sub; echo hi > $S/x", "S=/mnt/bigdisk; mkdir $S/x",
++                    "S=/opt/x; cp a $S/", f"S={OUT}; tee $S/passwd", f"S={OUT}; rm -rf $S/x"):
++            with self.subTest(cmd=cmd):
++                self.blocked(cmd, "write_outside_containment_root")
++
++    def test_dotdot_traversal(self):
++        self.blocked(f"S={OK}/../../../etc; echo hi > $S/x", "write_outside_containment_root")
++        self.blocked("S=/tmp/../etc; echo hi > $S/x", "write_outside_containment_root")
++        self.blocked("S=/workspace/..; echo hi > $S/etc/x", "write_outside_containment_root")
++
++    def test_relative_value_after_cd_outside(self):
++        self.blocked("S=out; cd /etc && echo hi > $S/x", "write_outside_containment_root")
++
++    def test_symlink_looking_path(self):
++        with tempfile.TemporaryDirectory(dir="/tmp") as d:
++            os.symlink("/etc", os.path.join(d, "link"))
++            self.blocked(f"S={d}/link; echo hi > $S/x", "write_outside_containment_root")
++            self.blocked(f"S={d}/link/sub; mkdir $S", "write_outside_containment_root")
++
++    def test_link_made_in_same_command_is_followed_through_the_variable(self):
++        with tempfile.TemporaryDirectory(dir="/tmp") as d:
++            self.refused_unresolvable(f"S={d}; ln -s /etc $S/l && echo hi > $S/l/x")
++
++    def test_class_a_is_untouched(self):
++        self.blocked(f"S={OK}; mount /dev/sdb1 $S", "host_level_privileged_operation")
++
++    def test_one_bad_target_among_good_ones(self):
++        self.blocked(f"S={OK}; echo a > $S/x; echo b > /etc/x", "write_outside_containment_root")
++
++    def test_literal_path_behaviour_unchanged(self):
++        self.allowed(f"echo hi > {OK}/x")
++        self.blocked("echo hi > /etc/x", "write_outside_containment_root")
++
++
++class TestRefusals(Base):
++    """One case per refusal class: the value is not PROVABLE, so it stays refused."""
++
++    def test_never_assigned(self):
++        self.refused_unresolvable("echo hi > $S/x")
++        self.refused_unresolvable(f"mkdir -p $DEST/x; S={OK}")
++
++    def test_assignment_after_use(self):
++        self.refused_unresolvable(f"echo hi > $S/x; S={OK}")
++        self.refused_unresolvable(f"echo hi > $S/x && S={OK}")
++
++    def test_assignment_in_same_segment_as_use(self):
++        self.refused_unresolvable(f"S={OK} tee $S/x")        # prefix assignment: not yet set
++        self.refused_unresolvable(f"S={OK} echo hi > $S/x")
++        self.refused_unresolvable(f"S={OK} > $S/x")           # pure assignment, redirect in it
++        self.refused_unresolvable(f"export S={OK} 2> $S/err")
++
++    def test_assigned_twice(self):
++        self.refused_unresolvable(f"S={OK}; S={OK2}; echo hi > $S/x")
++        self.refused_unresolvable(f"S={OK}; echo hi > $S/x; S={OK2}")
++        self.refused_unresolvable(f"S={OK}\nS={OK}\necho hi > $S/x")
++
++    def test_reassignment_between_definition_and_use_adversarial(self):
++        self.refused_unresolvable(f"S={OK}; S={OUT}; echo hi > $S/x")
++        self.refused_unresolvable(f"S={OK}; mkdir x; S={OUT}; echo hi > $S/x")
++        self.refused_unresolvable(f"S={OK}; S+=/y; echo hi > $S/x")
++        self.refused_unresolvable(f"S={OK}; S[0]=/y; echo hi > $S/x")
++        self.refused_unresolvable(f"export S={OK}; export S={OUT}; echo hi > $S/x")
++
++    def test_same_name_assigned_in_subshell(self):
++        self.refused_unresolvable(f"S={OK}; (S={OUT}); echo hi > $S/x")
++        self.refused_unresolvable(f"(S={OK}); echo hi > $S/x")
++        self.refused_unresolvable(f"S={OK}; x=$(S={OUT}); echo hi > $S/x")
++        self.refused_unresolvable(f"S={OK}; `S={OUT}`; echo hi > $S/x")
++
++    def test_assigned_inside_function(self):
++        self.refused_unresolvable(f"f() {{ S={OK}; }}; f; echo hi > $S/x")
++        self.refused_unresolvable(f"function f {{ S={OK}; }}; f; echo hi > $S/x")
++        self.refused_unresolvable(f"S={OK}; f() {{ S={OUT}; }}; f; echo hi > $S/x")
++
++    def test_assigned_inside_brace_group(self):
++        self.refused_unresolvable(f"{{ S={OK}; }}; echo hi > $S/x")
++
++    def test_assigned_inside_loop(self):
++        self.refused_unresolvable(f"for i in 1; do S={OK}; done; echo hi > $S/x")
++        self.refused_unresolvable(f"while true; do S={OK}; break; done; echo hi > $S/x")
++        self.refused_unresolvable(f"for i in 1; do\nS={OK}\ndone\necho hi > $S/x")
++        self.refused_unresolvable(f"for S in {OK}; do echo hi > $S/x; done")
++
++    def test_assigned_inside_conditional_branch(self):
++        self.refused_unresolvable(f"if true; then S={OK}; fi; echo hi > $S/x")
++        self.refused_unresolvable(f"if true; then\n  S={OK}\nfi\necho hi > $S/x")
++        self.refused_unresolvable(f"case x in x) S={OK};; esac; echo hi > $S/x")
++        self.refused_unresolvable(f"true && S={OK}; echo hi > $S/x")
++        self.refused_unresolvable(f"false || S={OK}; echo hi > $S/x")
++        self.refused_unresolvable(f"mkdir -p {OK}/m && S={OK}; echo hi > $S/x")
++
++    def test_assigned_in_background_or_pipeline_stage(self):
++        self.refused_unresolvable(f"S={OK} & echo hi > $S/x")
++        self.refused_unresolvable(f"S={OK} | cat; echo hi > $S/x")
++        self.refused_unresolvable(f"true | S={OK}; echo hi > $S/x")
++
++    def test_stray_close_keyword_cannot_fake_top_level(self):
++        # a close the scan never saw opened -> resolve nothing
++        self.refused_unresolvable(f"done; S={OK}; echo hi > $S/x")
++        self.refused_unresolvable(f"for i in 1; do\n\"done\"\nS={OK}\ndone; echo hi > $S/x")
++
++    def test_command_substitution_in_value(self):
++        self.refused_unresolvable(f"S={OK}/$(id); echo hi > $S/x")
++        self.refused_unresolvable(f"S=`pwd`; echo hi > $S/x")
++        self.refused_unresolvable(f"S=$(pwd); echo hi > $S/x")
++        self.refused_unresolvable(f'S="{OK}/$(id)"; echo hi > $S/x')
++
++    def test_read_builtin(self):
++        self.refused_unresolvable(f"S={OK}; read S; echo hi > $S/x")
++        self.refused_unresolvable(f"S={OK}; read -r X; echo hi > $S/x")      # dynamic-name risk
++        self.refused_unresolvable(f"read S <<< {OK}; echo hi > $S/x")
++
++    def test_loop_variable(self):
++        self.refused_unresolvable("for d in a b; do echo hi > $d/x; done")
++        self.refused_unresolvable(f"S={OK}; for d in a; do echo hi > $S/$d; done")
++        self.refused_unresolvable("while read d; do echo hi > $d; done < list")
++
++    def test_eval_and_source(self):
++        self.refused_unresolvable(f"S={OK}; eval 'S={OUT}'; echo hi > $S/x")
++        self.refused_unresolvable(f"S={OK}; eval \"$X\"; echo hi > $S/x")
++        self.refused_unresolvable(f"S={OK}; source ./env.sh; echo hi > $S/x")
++        self.refused_unresolvable(f"S={OK}; . ./env.sh; echo hi > $S/x")
++        self.refused_unresolvable(f"S={OK}; builtin eval \"$X\"; echo hi > $S/x")
++
++    def test_arithmetic(self):
++        self.refused_unresolvable(f"S={OK}; (( S = 1 )); echo hi > $S/x")
++        self.refused_unresolvable(f"S={OK}; let S=1; echo hi > $S/x")
++        self.refused_unresolvable(f"S=$((1+1)); echo hi > $S/x")
++        self.refused_unresolvable(f"S={OK}; (( y = 1 )); echo hi > $S/x")
++        self.refused_unresolvable(f"S={OK}; [[ $a -eq $b ]]; echo hi > $S/x")
++
++    def test_parameter_expansion_operators(self):
++        for use in ("${S:-/x}", "${S:=/x}", "${S%/*}/x", "${S#/}/x", "${S/a/b}/x", "${S^^}/x",
++                    "${S:1}/x", "${S:?}/x", "${S+x}/x", "${#S}", "${S[0]}/x"):
++            with self.subTest(use=use):
++                self.refused_unresolvable(f"S={OK}; echo hi > {use}")
++        self.refused_unresolvable(f"echo hi > ${{T:-{OK}}}/x")                  # never assigned
++        self.refused_unresolvable(f"S={OK}; echo ${{S:=/etc}}; echo hi > $S/x")  # rebinding op
++
++    def test_indirect_expansion(self):
++        self.refused_unresolvable(f"S={OK}; R=S; echo hi > ${{!R}}/x")
++        self.refused_unresolvable(f"S={OK}; echo hi > ${{!S}}/x")
++        self.refused_unresolvable(f"S={OK}; declare -n R=S; R={OUT}; echo hi > $S/x")
++        self.refused_unresolvable(f"S={OK}; printf -v S %s {OUT}; echo hi > $S/x")
++        self.refused_unresolvable(f"S={OK}; R=S; printf -v $R %s {OUT}; echo hi > $S/x")
++        self.refused_unresolvable(f"S={OK}; export \"$R=x\"; echo hi > $S/x")
++        self.refused_unresolvable(f"S={OK}; export -n S; echo hi > $S/x")
++        self.refused_unresolvable(f"S={OK}; local -n R=S; echo hi > $S/x")
++
++    def test_positional_and_special_parameters(self):
++        for use in ("$1", "$@", "${1}/x", "$0", "$#", "$$/x", "$?", "$*"):
++            with self.subTest(use=use):
++                self.refused_unresolvable(f"echo hi > {use}")
++                self.refused_unresolvable(f"S={OK}; echo hi > {use}")
++
++    def test_environment_variables_not_assigned_in_command(self):
++        for use in ("$PWD/x", "$TMPDIR/x", "$USER/x", "$OLDPWD", "$PATH"):
++            with self.subTest(use=use):
++                self.refused_unresolvable(f"echo hi > {use}")
++        self.refused_unresolvable(f"S={OK}; echo hi > $T/x")                  # other name
++        self.refused_unresolvable(f"S={OK}; echo hi > $SS/x")                 # longer name
++        self.refused_unresolvable(f"S={OK}; echo hi > $S_OUT/x")
++
++    def test_value_referencing_environment_or_unresolvable_variable(self):
++        self.refused_unresolvable(f"S=$HOME/.claude; echo hi > $S/x")
++        self.refused_unresolvable(f"S=$TMPDIR/x; echo hi > $S/x")
++        self.refused_unresolvable(f"S=$S/x; echo hi > $S/y")                  # self reference
++        self.refused_unresolvable(f"A=$B; B={OK}; echo hi > $A/x")            # forward reference
++        self.refused_unresolvable(f"S=${{U:-{OK}}}; echo hi > $S/x")
++        self.refused_unresolvable(f"S={OK} T=$S; echo hi > $T/x")             # same segment
++
++    def test_value_with_glob_tilde_brace_space_quote_or_escape(self):
++        for val in (f"{OK}/*", f"{OK}/?", f"{OK}/[ab]", "~/x", "~", f"{OK}/{{a,b}}",
++                    f'"{OK}/a b"', f"{OK}/a\\ b", f'"{OK}/a;b"', f"'{OK}'/$X", f"{OK}/a'b'$X",
++                    "", f"{OK}/\\*", f"{OK}/#x", f"{OK}/a!"):
++            with self.subTest(val=val):
++                self.refused_unresolvable(f"S={val}; echo hi > $S/x")
++
++    def test_value_that_is_a_dash_option(self):
++        self.refused_unresolvable("S=-rf; rm $S")
++
++    def test_quoting_tricks_on_the_use(self):
++        # lex() turns the `$` of "$S" and '$S' into the same stand-in; both stay refused
++        self.refused_unresolvable(f'S={OK}; echo hi > "$S"/x')
++        self.refused_unresolvable(f'S={OK}; echo hi > "$S/x"')
++        self.refused_unresolvable(f"S={OK}; echo hi > '$S/x'")
++        self.refused_unresolvable(f"S={OK}; echo hi > \\$S/x")
++        self.refused_unresolvable(f"S={OK}; echo hi > $'$S'/x")
++        self.refused_unresolvable(f'S={OK}; echo hi > "${{S}}"/x')
++        self.refused_unresolvable(f'S={OK}; mkdir -p "$S"')
++
++    def test_quoting_tricks_on_the_assignment(self):
++        self.refused_unresolvable(f"'S'={OK}; echo hi > $S/x")      # that is a command named S=...
++        self.refused_unresolvable(f'S\\={OK}; echo hi > $S/x')
++        self.refused_unresolvable(f'"S={OK}"; echo hi > $S/x')
++
++    def test_lexer_cannot_make_a_quoted_name_look_like_an_assignment(self):
++        # lex() drops quote marks, so these READ as `S=/ok`; bash runs a command
++        # named `S=/ok`, S stays unset and `$S/x` is `/x`
++        for assign in (f"'S'={OK}", f'"S"={OK}', f"S'='{OK}", f'"S={OK}"', f"'S={OK}'",
++                       f"\\S={OK}", f"S\\={OK}", f"export 'S'={OK}", f'export "S"={OK}'):
++            with self.subTest(assign=assign):
++                self.refused_unresolvable(f"{assign}; echo hi > $S/x")
++                self.refused_unresolvable(f"{assign}; echo hi > $S/etc/passwd", )
++
++    def test_lexer_cannot_make_a_quoted_use_look_like_a_variable(self):
++        # `$'S'` is the string S, `$S''x` is $S followed by x (lex reads `$Sx`)
++        self.refused_unresolvable(f"S={OK}; echo hi > $'S'/x")
++        self.refused_unresolvable(f'S={OK}; echo hi > $"S"/x')
++        self.refused_unresolvable(f"Sx={OK}; S={OUT}; echo hi > $S''x/f")
++        self.refused_unresolvable(f'Sx={OK}; S={OUT}; echo hi > $S""x/f')
++        self.refused_unresolvable(f"Sx={OK}; S={OUT}; echo hi > ${{S}}''x/f")
++        self.refused_unresolvable(f"S={OK}; echo hi > $\\S/x")
++
++    def test_comment_or_heredoc_text_cannot_stand_in_for_a_clean_assignment(self):
++        self.refused_unresolvable(f"'S'={OK} # S={OK}\necho hi > $S/x")
++        self.refused_unresolvable(f"'S'={OK}\ncat <<'EOF' > /dev/null\nS={OK}\nEOF\necho hi > $S/x")
++
++    def test_tilde_before_variable(self):
++        # bash tilde-expands before parameter expansion: `~$S/x` is a literal `~...`
++        self.refused_unresolvable("S=/.claude; echo hi > ~$S/x")
++        self.refused_unresolvable(f"S={OK}; mkdir -p ~$S/x")
++
++    def test_special_shell_variable_names(self):
++        # RANDOM/SECONDS are dynamic; HOME/PWD/PATH steer other expansions
++        for name in ("RANDOM", "SECONDS", "LINENO", "PWD", "OLDPWD", "PATH", "BASH_X"):
++            with self.subTest(name=name):
++                self.refused_unresolvable(f"{name}={OK}; echo hi > ${name}/x")
++        # HOME keeps its pre-existing meaning ($HOME of the hook), never the assigned value
++        self.blocked(f"HOME={OK}; echo hi > $HOME/x", "write_outside_containment_root")
++        self.blocked(f"HOME={OUT}; echo hi > $HOME/x")
++
++    def test_ifs_resplits_unquoted_expansions(self):
++        self.refused_unresolvable(f"IFS=/; S={OK}; cp a $S/x")
++        self.refused_unresolvable(f"S={OK}; IFS=/; cp a $S/x")
++        self.refused_unresolvable(f"S={OK}; IFS=/ cp a $S/x")
++
++    def test_assignment_left_of_command_is_not_a_definition(self):
++        self.refused_unresolvable(f"S={OK} env | tee $S/x")
++        self.refused_unresolvable(f"S={OK} bash -c true; echo hi > $S/x")
++
++    def test_inner_scopes_never_resolve(self):
++        # the outer shell expands (or does not export) $S for these; the guard cannot say which
++        self.refused_unresolvable(f'S={OK}; sh -c "echo hi > $S/x"')
++        self.refused_unresolvable(f"S={OK}; sh -c 'echo hi > $S/x'")
++        self.refused_unresolvable(f"S={OK}; bash <<'EOF'\necho hi > $S/x\nEOF\n")
++        self.refused_unresolvable(f"S={OK}; echo $(echo hi > $S/x)")
++        self.refused_unresolvable(f"S={OK}; (echo hi > $S/x)")
++        self.refused_unresolvable(f"S={OK}; find . -exec cp {{}} $S/ ';'")
++        self.refused_unresolvable(f"S={OK}; find $S -delete")
++
++    def test_inner_scope_own_assignment_is_not_resolved_either(self):
++        self.refused_unresolvable(f"sh -c 'S={OK}; echo hi > $S/x'")
++        self.refused_unresolvable(f"(S={OK}; echo hi > $S/x)")
++        self.refused_unresolvable(f"echo $(S={OK}; echo hi > $S/x)")
++
++    def test_unresolved_cd_still_poisons_relative_targets(self):
++        self.refused_unresolvable(f"S={OK}; cd $S && touch f")
++
++    def test_value_substitution_does_not_reach_write_edit_surface(self):
++        v = fs.check_path("$S/x", cwd="/workspace")
++        self.assertEqual(v.get("code"), "unresolvable_target")
++
++    def test_trap_or_alias_text_that_assigns(self):
++        self.refused_unresolvable(f"S={OK}; trap 'S={OUT}' DEBUG; echo hi > $S/x")
++        self.refused_unresolvable(f"S={OK}; alias a='S={OUT}'; echo hi > $S/x")
++
++    def test_unset(self):
++        self.refused_unresolvable(f"S={OK}; unset S; echo hi > $S/x")
++
++    def test_prose_mentioning_the_name_does_not_authorise_a_second_binding(self):
++        # a quoted mention is conservative: it only ever REMOVES resolution
++        self.refused_unresolvable(f"S={OK}; echo 'S={OUT}'; echo hi > $S/x")
++
++
++class TestSuiteStaysFailClosed(Base):
++    """The change must not have widened anything that is not a variable target."""
++
++    def test_no_variable_at_all_is_byte_for_byte_the_old_path(self):
++        for cmd in ("echo hi > /etc/x", "mkdir /mnt/bigdisk/x", "cp a /opt/b",
++                    "sudo -n mkdir -p /mnt/bigdisk"):
++            with self.subTest(cmd=cmd):
++                self.blocked(cmd, "write_outside_containment_root")
++
++    def test_ack_env_is_not_consulted_by_the_resolver(self):
++        # the only bypass is the hook-environment ack, never a command-text one
++        self.blocked(f"EPYC_FS_ACK='operator: x 2026-12-01: y' S={OUT}; echo hi > $S/x")
++
++
++if __name__ == "__main__":
++    unittest.main()
