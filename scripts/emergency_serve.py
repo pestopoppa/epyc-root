@@ -379,14 +379,80 @@ def wait_for_health(host: str, port: int, proc: subprocess.Popen, log_path: Path
     return False
 
 
+def cmd_man() -> int:
+    print(
+        """EMERGENCY LOCAL MODEL LAUNCHER — MANUAL (production-consolidated-v11)
+========================================================================
+
+SYNOPSIS
+  emergency_serve.py [OPTIONS]
+
+DESCRIPTION
+  Standalone, zero-dependency interactive launcher for local max-performance
+  llama-server instances using the frozen production-consolidated-v11 kernel
+  store (/mnt/raid0/llm/kernels/production/{gpu,cpu}/llama-server).
+
+OPTIONS
+  (no flags)   Interactive foreground wizard (Ctrl+C stops the server cleanly)
+  --bg         Leave the server running in the background once /health is OK
+  --dry-run    Run the wizard and print the exact env + command without starting
+  --list       List currently running llama-server processes
+  --stop       Interactively stop one or all running llama-server processes
+  --man        Print this full manual and exit
+  -h, --help   Print short CLI usage
+
+COMPUTE RESOURCES
+  GPU          AMD Instinct MI210 (64 GiB HBM2e, ROCm 6.2)
+  HYBRID       MI210 GPU + CPU MoE offload (-ncmoe 10 on Q38FN, -ncmoe 37 on DS41)
+  24T          CPU Quarter (NUMA Node 1, cores 24-47, --membind=1)
+  48T          CPU Half    (NUMA Nodes 2,3, cores 48-95, --interleave=2,3)
+  96T          CPU Full    (All 4 NUMA nodes, cores 0-95, --interleave=all)
+
+MODELS & MAX-PERFORMANCE RECIPES"""
+    )
+    for i, m in enumerate(MODELS, 1):
+        rec = m.recommended_resource.upper()
+        spd = m.est_speed.get(m.recommended_resource, "")
+        modes = ", ".join(r.upper() for r in m.allowed_resources)
+        print(f"  [{i}] {m.name}")
+        print(f"      Recommended: {rec} ({spd})  |  Supported: {modes}")
+        print(f"      Default: -c {m.default_ctx} -np {m.default_np} --port {m.default_port}")
+    print(
+        """
+ENVIRONMENT & SAFETY GUARANTEES
+  - Unsets ambient LD_LIBRARY_PATH and LLAMA_ARG_* before launch.
+  - CPU & HYBRID automatically prepend /usr/lib/llvm-20/lib (LLVM-20 libomp),
+    set GGML_IQK=1, canonical OMP flags, and GGML_NOHUGEPAGE_PROCESS=1 (CPU).
+  - GPU omits GGML_NOHUGEPAGE_PROCESS (R23-58); Qwen3.8-27B enables
+    LLAMA_KV_HEAD_MAJOR=1 + GGML_HIP_I8PC=1.
+  - DS41 HYBRID enables LLAMA_DSPARK_SPECFIT=1 (and LLAMA_DSPARK_ALLOW_MULTI_SLOT=1
+    automatically when -np > 1).
+  - Logs are written to /tmp/emergency-llama-servers/<model>-<resource>-<port>.log.
+
+EXAMPLES
+  # Quick interactive foreground launch (press Enter to accept recommended defaults):
+  /mnt/raid0/llm/epyc-root/scripts/emergency_serve.py
+
+  # Launch in background, then check or stop later:
+  /mnt/raid0/llm/epyc-root/scripts/emergency_serve.py --bg
+  /mnt/raid0/llm/epyc-root/scripts/emergency_serve.py --list
+  /mnt/raid0/llm/epyc-root/scripts/emergency_serve.py --stop
+"""
+    )
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Emergency standalone v11 llama-server launcher")
     ap.add_argument("--list", action="store_true", help="List running llama-server processes")
     ap.add_argument("--stop", action="store_true", help="Interactively stop a running llama-server")
     ap.add_argument("--dry-run", action="store_true", help="Print the exact launch command without starting")
     ap.add_argument("--bg", action="store_true", help="Leave server running in background after /health is OK")
+    ap.add_argument("--man", action="store_true", help="Print full manual (flags, models, recipes, examples)")
     args = ap.parse_args()
 
+    if args.man:
+        return cmd_man()
     if args.list:
         return cmd_list()
     if args.stop:
