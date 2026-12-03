@@ -85,3 +85,69 @@ All `11` pure-CPU boxes below were closed `[x]` with durable git receipts; `1` s
 - **`T2-POST1129-TRELLIS` (`IQ4_KT`):** Declined promotion (`NO_PROMOTE_T3`) — passes `>= 0.95x` speed (`0.954–0.989x`) but fails KLD gate (`1.94x` vs `Q4_K_M` without imatrix); imatrix re-quant not warranted while `C27-r7-cpu-final` freezes for `v11`.
 - **`CAFE-4` MI210 HIP arm:** Deferred to S1 / GPU owner — blocked by S2 pure-CPU scope fence (S2 does not touch MI210/HIP).
 - **`v11` unified merge & promotion gates (`v11-promotion-checklist.md`):** Blocked on operator ratification lifting the `2026-11-18` `HOLD` gate; carry-in log entry for `C27-r7-cpu-final` appended in `handoffs/active/v11-promotion-checklist.md`.
+
+
+---
+
+# Part II — Post-v11 Pure-CPU Backlog Burn-Down Campaign (Waves 1–9, `08:00Z–15:00Z`)
+
+**Branch / Lineage:** `fork/experimental/s2-postv11-cpu-20261203` (`7` atomic pure-CPU commits atop promoted unified `v11` `32a68f07a` / `b10944`, HEAD **`590492357`**, **0 GPU/HIP changes**, frozen `v11` store untouched)  
+**Test Baseline at HEAD (`590492357`):** `test-c27r6-champion-defaults` **`178/178` PASS**, `test-snapslot-ckpt` (live 48T `Qwen3.6-35B-A3B-MTP-Q8_0`) **`PASS (0 failures)`**, `epyc-inference-research` Wave 7+8 pytest **`80/80` PASS** (`serving.py` `98/98`), `epyc-root` `tests/session/test_preflight_membw_numa.py` **`7/7` PASS**, `ruff` 0 errors.  
+**EIR Receipts:** `891f5cef9`, `61b316dd3`, `0a637d31d`, `8eb782b63`, `815748d4b`, `1477df210`.  
+**`epyc-root` Commits:** `8d94d86c5`, `9c3ddf63a`, `ada904ebd`, `a6d08c076`.
+
+---
+
+## 6. Post-v11 Commit Lineage (`fork/experimental/s2-postv11-cpu-20261203`)
+
+| Commit | Wave | Scope & Key Verification |
+|---|---|---|
+| `4ac00fb90` | Wave 1 | `INF50-SPEC-REPLAY-LIVELOCK-AUDIT-1` (temp-0 re-accept-on-checkpoint-replay + non-mutating rollback-streak watchdog) & `CPU-KV-WRR-NPS4-AB-1` (opt-in `MAP_NORESERVE` + skip-zero-fill + `MADV_DONTNEED`). |
+| `bc4e2d0b9` | Wave 2 | `CAFE-5` opt-in GDN raw-gates fusion (`+3.07%` on `Q38FN` 48T) & `RT-10` DS41 hash-layer I32 cast + trunk-layer MTP tap filter (`test-rt10-ds41-tap` PASS). |
+| `d62455a5d` | Wave 5 | `DS41-INDEXER-MASK-MEM-1` (`-512 MiB` compute buffer, bit-exact), `KPF-DASC-INT8-CKPT-SMOKE` (`LLAMA_RS_CKPT_COMP=off\|bf16\|int8`), `CAFE-5` P6 bit-exact replica, `K27` Part 1 (`Q8_0_4x8` VNNI repack `GGML_CPU_K27_Q8_REPACK=1`). |
+| `e3c4ee5ef` | Wave 6 | `DS41-W-25` (`GGML_CPU_REPACK_NUMA_INTERLEAVE=1` `mmap` + `SYS_mbind`), `K27` Part 2 (`Q5_0_4x8` VNNI `GGML_CPU_K27_Q5_REPACK=1`, `1440/1440` PASS, `3.30×–6.08×`), `NEW-6(a)` (`GGML_IQK_IQ_FUNC16=1`) & `NEW-6(b)` (`GGML_IQK_IQ23_REPACK=1`). |
+| `cd5d97915` | Wave 7 | `NEW-6(e)` `test-new6e-iq3xxs-nmse` (`1,008` cases, `0.000e+00` NMSE), `KPF-64-SNAPSLOT-COPY` forward-port (default-OFF `LLAMA_SNAPSLOT_CKPT=1`), `SPEC-PIT.1` (`LLAMA_SPEC_PIT_DIAG=1` + `test-spec-pit-diag` PASS), `METH-1` C occupancy producer. |
+| `7862f4854` | Wave 8 | `KPF-32` (`--kv-affine-chunk N`, default `0`, `100% -> 0%` mixed 256-cell blocks, `test-kpf32-affine-chunk` PASS) & `RES-VMAB-1(b)` (`GGML_CPU_REPACK_MLOCK=1`, `1457/1457` PASS). |
+| `590492357` | Wave 9 | `deepseek41.cpp:1298`: guard `use_zero_concat` with `(nt == 1 \|\| raw_k->ne[3] == nt)` eliminating pre-existing `q->ne[3] % mask->ne[3] == 0` crash on single-slot `nt in 2..32` batches while preserving `nt == 1` & `n_stream == nt` fast paths. |
+
+---
+
+## 7. Post-v11 Backlog Items Closed `[x]` DONE (`15` Additional Items; `26` Total Across Dec 2–3)
+
+| # | Box ID | Handoff | Verdict & Key Evidence |
+|---|---|---|---|
+| 1 | `INF50-SPEC-REPLAY-LIVELOCK-AUDIT-1` | `speculative-decoding.md` | `[x]` DONE (`4ac00fb90`) — Ported `#33373` temp-0 re-accept guard + non-mutating rollback-streak watchdog; rejected `#25819` silent drop. |
+| 2 | `CPU-KV-WRR-NPS4-AB-1` | `numa-placement-and-contention.md` | `[x]` DONE (`4ac00fb90`, EIR `891f5cef9`) — Opt-in lazy KV + `MADV_DONTNEED` releases RSS cleanly on slot free; paired 48T NPS4 ABBA filed (`CPU-KV-WRR-NPS4-AB-48T-NODES23.json`). |
+| 3 | `Q8PK-GEMM-AB` | `cpu-decode-roofline-program.md` | `[x]` DONE (`NO`, EIR `891f5cef9`, `Q8PK-GEMM-AB-NODE2-E22.json`) — PR `#32613` AVX-512 8×8 loses to `iqk Q8_0_R8` on Q38FN/frontdoor shapes on E22. |
+| 4 | `DS41-INDEXER-MASK-MEM-1` | `deepseek-v41-flash-evaluation.md` | `[x]` DONE (`d62455a5d`, `epyc-root` `8d94d86c5`) — `-512 MiB` compute buffer, bit-exact. |
+| 5 | `DS41-W-25` | `deepseek-v41-flash-evaluation.md` | `[x]` DONE (`e3c4ee5ef`, EIR `0a637d31d` + `8eb782b63`) — Opt-in `GGML_CPU_REPACK_NUMA_INTERLEAVE=1` (`SYS_mbind`, zero `libnuma` dep) verified via `/proc/pid/numa_maps` + `NRI-1` falsifier filed. |
+| 6 | `CAFE-5` | `cpu-decode-roofline-program.md` | `[x]` DONE (`bc4e2d0b9` + `d62455a5d`, EIR `8eb782b63`, `CAFE5-RAW-GATES-Q38FN-48T-NODES23-R3-CLEAN.json`) — Raw-gates fusion + P6 bit-exact replica verified cleanly on 48T `Q38FN`. |
+| 7 | `K27` | `cpu-decode-roofline-program.md` | `[x]` DONE (`d62455a5d` + `e3c4ee5ef`, EIR `8eb782b63`, `K27-X86-REPACK-48T-NODES23.json`) — `Q8_0_4x8` & `Q5_0_4x8` VNNI repack (`1440/1440` PASS, `3.30×–6.08×` microbench) + 48T E22 characterization. |
+| 8 | `KPF-DASC-INT8-CKPT-SMOKE` | `kv-cache-program.md` | `[x]` DONE (`WEAVE_ESCALATION_STOP_RULE`, `d62455a5d`, EIR `8eb782b63`, `KPF-DASC-INT8-CKPT-SMOKE-CPU-Q38FN-48T.json`) — `3.88×` compression / `2.25×` faster restore (`58.75 -> 26.15 ms`), but `mean_kld=0.940 > 0.005` on 45-layer GDN `Q38FN` (even BF16 `0.870`). |
+| 9 | `NEW-6` | `quantization-and-low-bit.md` | `[x]` DONE (`e3c4ee5ef` + `cd5d97915`, EIR `8eb782b63` + `815748d4b`) — `(a)` `IQ3_S +1.03%`, `(b)` IQ2/3/4_XS repack `1.32–1.51×` 1T & `Qwen3.5-2B-IQ2_M +1.06% pp512` (`mean_kld=0.0`), `(e)` `IQ3_XXS` `0.000e+00` NMSE across `1,008` cases. |
+| 10 | `CLOSE-6` | `cpu-decode-roofline-program.md` | `[x]` DONE (EIR `815748d4b`, `CLOSE6-TOPK-SELECT-Q38FN-48T.json`) — Top-K selection verified on 48T `Q38FN`. |
+| 11 | `METH-1` | `autokernel-loop.md` | `[x]` DONE (`cd5d97915`, EIR `815748d4b`, `METH1-OCCUPANCY-CENSUS-FIXTURE.json`) — Full C producer + `node_profile.py`/`profile_report.py`/`bnsig_planner.py` wiring & tests PASS. |
+| 12 | `RES-VMAB-1` | `memory-program.md` | `[x]` DONE (`7862f4854`, EIR `815748d4b`, `RES-VMAB-1A/1B*.json` + `smaps_vmab_guard.py`) — `--no-repack` costs `-9.45%` (`41.00 -> 37.13 t/s`), whereas `--mlock` + `GGML_CPU_REPACK_MLOCK=1` locks `100.0%` (`89,332.16 MiB`, `0` swap) with zero decode loss. |
+| 13 | `RT-10` | `cpu-decode-roofline-program.md` | `[x]` DONE (`bc4e2d0b9` + `590492357`, EIR `1477df210`, `RT10-DS41F-TRACE-MANIFEST.json`) — Live 468 GB `DS41F` prose+code traces captured (`40` trunk MoE layers, `384` experts, `top_k=6`, `1,088` rows/domain, zero MTP leak). |
+| 14 | `RT-6` | `cpu-decode-roofline-program.md` | `[x]` DONE (`POSITIVE_3OF3_WORKLOADS`, EIR `815748d4b` + `1477df210`, `RT6-PLACEMENT-REPLAY-{35B,Q38FN,DS41F}.json`) — 4-NUMA `decode_1` passes `>= 1.10` on all 3 models (`35B 1.65`, `Q38FN 1.375`, `DS41F 1.2375`; `DS41F decode_3/4 1.498`, `prefill/4 1.65`). |
+| 15 | `RT-7` | `cpu-decode-roofline-program.md` | `[x]` DONE (`OPEN_CAFE7_3OF3_WORKLOADS`, EIR `815748d4b` + `1477df210`, `RT7-RESIDENCY-CURVE-{35B,Q38FN,DS41F}.json`) — Cross-domain `prose->code` `h(53) >= 0.30` on all 3 models (`35B 0.3257`, `Q38FN 0.3181`, **`DS41F 0.4217`**; `DS41F h(39)=0.3624, h(63)=0.4496`). |
+
+---
+
+## 8. Shared / Open Items Advanced & Infrastructure Landed
+
+- **Host Preflight Guard (`epyc-root` `9c3ddf63a`):** Landed `scripts/session/preflight_membw_numa.py` + `preflight_membw.sh` + `tests/session/test_preflight_membw_numa.py` (`7/7` PASS) adding `PREFLIGHT_WARN_NUMA_NOMMAP_INTERLEAVE_SKEW` (`MemFree < 32 GiB` & `Inactive(file) >= 32 GiB`).
+- **`KPF-64-SNAPSLOT-COPY` (`kv-cache-program.md`):** Forward-ported onto post-v11 (default-OFF `LLAMA_SNAPSLOT_CKPT=1`), `-19.8%` `prompt_ms` on 48T `35B-A3B`, and rebuilt standalone `test-snapslot-ckpt` **`PASS (0 failures)`** on live 48T `Qwen3.6-35B-A3B-MTP-Q8_0` (`KLD 0.0 / 7.93e-4 / 4.72e-4 < 1e-3`, `top1 18/18` across all 3 cases). Stays `[ ]` open solely for GPU 27B DF2 leg (`ak-kpf64-snapslot-27b-df2-gpu-20261121`).
+- **`DS41-W-26` & `DS41-W-27` (`deepseek-v41-flash-evaluation.md`):** Built `check_gemm4xn_spills.py` (audited `184` symbols in live `libggml-cpu.so`) and `ds41_w27_hcnorm_probe.py` (true Node 1 cross-CCD `core 24 <-> core 32` adds `+0.36 µs`, remote N3 cold `+0.84 µs` — falsifying both cross-CCD coherency and remote-NUMA placement `< 1 µs << 20 µs` C57 gap).
+- **Other Factual Progress Filed:** `POST1129-NUMA-TOPOLOGY` (`35B-A3B` 96T leg filed in EIR `61b316dd3`), `G2-CONC` (`v11` 48T leg filed), `SPEC-PIT.1` (`sum_smaller_probs` + `spec_pit_ks_gate.py`), `SPEC-GRAM-DSPARK` (CPU Ink2 48T baseline), `SL-2`/`SL-4` (`serving.py` hygiene `98/98` PASS), `KPF-32` (`--kv-affine-chunk`), `SPEC-STOP-EQ7-1`, `CAPACITY-CURVE`/`CAPACITY-FIT`.
+
+---
+
+## 9. Scratch, Worktree & Host Hygiene Inventory (Wrap-Up Gate)
+
+- **Retained reusable lane worktree:** `/mnt/raid0/llm/worktrees-cow/worktrees/s2-postv11-cpu-20261203` (`experimental/s2-postv11-cpu-20261203` @ `590492357`, clean working tree, pushed to `fork`, kept for future post-v11 CPU promotion/cherry-pick).
+- **Cleaned temporary paths:** Removed `/tmp/rt_trace_*`, `/tmp/rt_corpus_*`, `/tmp/s2_tok_*`, `/tmp/wave9_*`; reclaimed 468 GB DS41F pagecache via `preflight_membw_numa.py --reclaim-dir`.
+- **Host & lock state (`15:00Z`):** `region-lock` all free (`q0..q3`, `gpu-quiet`), zero S2 processes running, disk headroom `301 GiB` free (`> 100 GiB` floor). S1 is actively running `v11_ds41f_hybrid_complete.json` on MI210 + Node 0 `0-15` (`port 18318`) — untouched.
+- **Deferred operator-cadence steps (not skipped):** Hub index regeneration (`EPYC_INDEX_WRITER=hub python3 scripts/handoffs/index_state.py` — S3 owns hub regen; S2 verified `index_state.py --check` zero errors on all touched handoffs), index pruning, and wiki compilation sweep (operator `/wrap-up` cadence).
+
+**Next:** S1 (`antigravity-gpu-bw`) to pick up newly unlocked `CAFE-7` (MI210 HIP resident MXFP4 MoE kernel check) and `KPF-64-SNAPSLOT-COPY` 27B DF2 GPU leg; S2 (`antigravity-cpu-bw`) to run the final `POST1129-NUMA-TOPOLOGY` `Q38FN` 96T leg + `CPU96-MASTER-WALL-COST` once S1 frees Node 0 for a quiet full-box window; S3 (`antigravity-orch-ssot`) to regenerate hub indices on its next batched wrap-up.
