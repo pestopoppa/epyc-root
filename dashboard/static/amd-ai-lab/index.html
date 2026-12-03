@@ -26,16 +26,15 @@
           AMD AI LAB<span class="beta">STATUS · E22</span></a
         >
         <nav>
-          <a href="#envelope">Hardware</a>
           <a href="#models">Models</a>
-          <a href="#breakthroughs">Kernels</a>
+          <a href="#envelope">Hardware</a>
           <a href="#cuda-refs">CUDA Refs</a>
-          <a href="#method">How to read</a>
+          <a href="#breakthroughs">Kernels</a>
           <a
-            href="https://github.com/pestopoppa/llama.cpp"
+            href="https://github.com/pestopoppa/llama.cpp/tree/production-consolidated-v11"
             target="_blank"
             rel="noopener noreferrer"
-            >GitHub Kernels ↗</a
+            >v11 on GitHub ↗</a
           >
         </nav>
       </header>
@@ -46,9 +45,12 @@
           </div>
           <h1>More AI.<br /><em>From your AMD hardware.</em></h1>
           <p>
-            Verified local inference on one AMD EPYC 9655 and one 64 GiB Instinct MI210
-            on our unified <strong>production-consolidated-v11</strong> release
-            (<code>32a68f07a</code>, <code>b10944</code>) in the DDR5-5600 <code>E22</code> era.
+            Verified local inference on one AMD EPYC 9655 (DDR5-5600 <code>E22</code>) and one
+            64 GiB Instinct MI210 running our unified <strong>production-consolidated-v11</strong>
+            release (<code>32a68f07a</code>, <code>b10944</code>). Every benchmark uses
+            reproducible paired prompts and separates physical wire ceilings, realized streaming
+            GB/s, and speculative apparent GB/s (<a href="#cuda-refs">CUDA reference footnotes</a>)
+            — and we help teams bring these Zen 5 CPU and ROCm/HIP recipes to their own stacks.
           </p>
           <div class="hero-foot">
             <div class="hero-actions">
@@ -88,19 +90,6 @@
               ><i style="--v: 0.1"></i><i style="--v: 0.4"></i>
             </div>
             <span class="art-caption">MEASURE. COMPARE. REPRODUCE.</span>
-          </div>
-        </section>
-
-        <section id="envelope" class="envelope-section" aria-label="Verified hardware roofline and effective bandwidth">
-          <div class="section-title">
-            <div>
-              <span class="eyebrow">HARDWARE ROOFLINE &amp; EFFECTIVE BANDWIDTH · VERIFIED LIVE</span>
-              <h2>Physical wire ceilings vs achieved kernel bandwidth.</h2>
-            </div>
-            <span class="muted" data-as-of>DDR5-5600 E22 era · December 2026</span>
-          </div>
-          <div class="envelope-grid" data-envelope-grid>
-            <p role="status">Loading hardware roofline…</p>
           </div>
         </section>
 
@@ -154,6 +143,38 @@
           </p>
         </section>
 
+        <section id="envelope" class="envelope-section" aria-label="Verified hardware roofline and effective bandwidth">
+          <div class="section-title">
+            <div>
+              <span class="eyebrow">HARDWARE ROOFLINE &amp; EFFECTIVE BANDWIDTH · VERIFIED LIVE</span>
+              <h2>Physical wire ceilings vs achieved kernel bandwidth.</h2>
+            </div>
+            <span class="muted" data-as-of>DDR5-5600 E22 era · December 2026</span>
+          </div>
+          <div class="envelope-grid" data-envelope-grid>
+            <p role="status">Loading hardware roofline…</p>
+          </div>
+        </section>
+
+        <section id="cuda-refs" class="cuda-refs-section" aria-label="CUDA reference footnotes and methodology">
+          <div class="section-title">
+            <div>
+              <span class="eyebrow">CUDA REFERENCE FOOTNOTES &amp; METHODOLOGY</span>
+              <h2>How the CUDA equivalent % of peak numbers were collected.</h2>
+            </div>
+            <a class="muted fn-top-link" href="#envelope">↑ Back to roofline</a>
+          </div>
+          <p class="cuda-refs-intro">
+            Every red marker in the <a href="#envelope">Hardware Roofline</a> normalizes a published CUDA kernel or serving engine
+            against its own GPU&rsquo;s peak HBM bandwidth (or measured single-socket bandwidth for the EPYC F16 reference),
+            so AMD MI210 and EPYC 9655 are compared on <strong>bandwidth efficiency</strong> rather than raw silicon size.
+            Click any footnote number below for a shareable anchor link.
+          </p>
+          <ol class="fn-list" data-cuda-refs-list>
+            <li role="status">Loading CUDA reference footnotes…</li>
+          </ol>
+        </section>
+
         <section id="breakthroughs" class="breakthroughs">
           <div class="section-title">
             <div>
@@ -181,83 +202,6 @@
             <div class="levers-footer" data-levers-footer></div>
           </div>
         </section>
-
-        <section id="implementation" class="method">
-          <div>
-            <span class="eyebrow">AMD INFERENCE IMPLEMENTATION</span>
-            <h2>Bring this performance<br />to your own stack.</h2>
-          </div>
-          <div>
-            <h3>From hardware to a working recipe</h3>
-            <p>
-              I help teams select models, deploy optimized Zen 5 CPU and ROCm/HIP
-              kernels, and tune speculative decoding, NUMA memory placement, and
-              concurrency for their workloads.
-            </p>
-          </div>
-          <div>
-            <h3>Measure what your users experience</h3>
-            <p>
-              Implementation support includes reproducible paired-prompt benchmarking
-              and workload-specific validation, so you can choose the right balance
-              of decode speed, context capacity, and serving cost.
-            </p>
-          </div>
-        </section>
-
-        <section id="method" class="method method-four">
-          <div>
-            <span class="eyebrow">A QUICK READING GUIDE</span>
-            <h2>The number is only<br />half the story.</h2>
-          </div>
-          <div>
-            <h3>Unified production v11 release</h3>
-            <p>
-              All verified serving speeds reflect the unified
-              <a href="https://github.com/pestopoppa/llama.cpp/releases/tag/production-consolidated-v11" target="_blank" rel="noopener noreferrer"><code>production-consolidated-v11</code></a>
-              release (commit <code>32a68f07a</code>, build <code>b10944</code>) on
-              <a href="https://github.com/pestopoppa/llama.cpp" target="_blank" rel="noopener noreferrer">GitHub</a>,
-              consolidating GPU and CPU kernel breakthroughs into a single production binary.
-            </p>
-          </div>
-          <div>
-            <h3>Three kinds of GB/s</h3>
-            <p>
-              We separate <strong>physical wire ceilings</strong> (<code>~1,600 GB/s</code> HBM2e,
-              <code>486–539 GB/s</code> DDR5-5600), <strong>realized streaming GB/s</strong>
-              (bytes moved per step), and <strong>speculative apparent GB/s</strong>
-              (amortizing one weight read across accepted draft tokens). Red markers link to
-              <a href="#cuda-refs">CUDA reference footnotes</a>.
-            </p>
-          </div>
-          <div>
-            <h3>Prompt sensitivity &amp; era boundaries</h3>
-            <p>
-              Speculative acceptance varies by prompt structure. Benchmarks use reproducible
-              paired prompts on <code>production-consolidated-v11</code>, and post-2026-11-29 DDR5-5600 <code>E22</code>
-              CPU results stay strictly separate from pre-E22 baselines.
-            </p>
-          </div>
-        </section>
-
-        <section id="cuda-refs" class="cuda-refs-section" aria-label="CUDA reference footnotes and methodology">
-          <div class="section-title">
-            <div>
-              <span class="eyebrow">CUDA REFERENCE FOOTNOTES &amp; METHODOLOGY</span>
-              <h2>How the CUDA equivalent % of peak numbers were collected.</h2>
-            </div>
-            <a class="muted fn-top-link" href="#envelope">↑ Back to roofline</a>
-          </div>
-          <p class="cuda-refs-intro">
-            Every red marker in the <a href="#envelope">Hardware Roofline</a> normalizes a published CUDA kernel or serving engine
-            against its own GPU&rsquo;s peak HBM bandwidth (or measured single-socket bandwidth for the EPYC F16 reference),
-            so AMD MI210 and EPYC 9655 are compared on <strong>bandwidth efficiency</strong> rather than raw silicon size.
-            Click any footnote number below for a shareable anchor link.
-          </p>
-          <ol class="fn-list" data-cuda-refs-list>
-            <li role="status">Loading CUDA reference footnotes…</li>
-          </ol>
-        </section>
       </main>
       <footer>
         <a class="brand" href="#top"
@@ -274,7 +218,7 @@
           >Independent AMD benchmarks · EPYC 9655 + Instinct MI210 · Model weights downloaded separately.</span
         >
         <div class="footer-links">
-          <a href="https://github.com/pestopoppa/llama.cpp" target="_blank" rel="noopener noreferrer">Kernel GitHub ↗</a>
+          <a href="https://github.com/pestopoppa/llama.cpp/tree/production-consolidated-v11" target="_blank" rel="noopener noreferrer">v11 on GitHub ↗</a>
           <a href="#cuda-refs">CUDA Ref Sources</a>
           <a href="data/catalog.json">Evidence JSON ↗</a>
         </div>
