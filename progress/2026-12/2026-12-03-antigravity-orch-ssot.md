@@ -32,3 +32,17 @@ Completed full non-inference S3 sprint across Waves 1–8 (`nice -n 19 taskset -
 - **`AP-DGM-PROV`** (`64/64` PASS): `src/autopilot_core/selector_replay_freeze.py` (write-once SHA-256 selector-replay package freezer & verifier; stays `[ ]` pending `AUTOPILOT_SELECTOR_MENU_CAPTURE=1` journals).
 - **`T1.1`–`T5.1`** (`22/22` PASS): `src/autopilot_core/scaffold_nothink_composite.py` (offline composite executor, blended cost, episodic eligibility Q-table, replay learner, `SCAFFOLD-NOTHINK-DEPLOY-GATE-v1` protocol).
 - **Unified P11/P12/P7/P6 Runtime Hooks Facade** (`13/13` PASS): `src/security/runtime_hooks.py` (default-off `ORCHESTRATOR_RUNTIME_HOOKS` facade composing canary->taint->preexec_gate->envelope, sandwich, REPL bindings, timeout clamp & turn meter).
+
+## Waves 11–12 Addendum (`epyc-orchestrator@f8bbac57` + Wave 12, `482/482` pytest PASS, `0` ruff)
+- **Wave 11 (`f8bbac57`, `236/236` PASS, `0` ruff, all 5 ticked `[x]`):**
+  - `BSV-3` (`36/36`): `src/autopilot_core/conflict_aware_accept.py`
+  - `MHS-8` (`53/53`): `src/autopilot_core/mutation_apply_gate.py`
+  - `P17.BT-5c` (`50/50`): `src/autopilot_core/pair_content_logger.py`
+  - `AP-70` (`51/51`): `src/autopilot_core/rotation_generalisation_observer.py`
+  - `AP-48` (`46/46`): `src/autopilot_core/adaptive_admission.py`
+- **Wave 12 (`246/246` PASS, `0` ruff, all 5 ticked `[x]`):**
+  - `CF-PB-1` (`51/51`): `src/context_plan_boundary_compaction.py`
+  - `DCP-13` (`49/49`): `src/routing/delegation_handoff_fidelity.py`
+  - `RC-CVEC-HOOKS` (`55/55`): `src/runtime/control_vector_hook_guard.py`
+  - `TB-6-ROUTER` (`38/38`): `src/routing/np_budget_surface.py`
+  - `TB-6` (`53/53`): `src/routing/vram_bandwidth_admission.py`

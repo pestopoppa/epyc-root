@@ -28,7 +28,7 @@
       "blocked": 10,
       "handoffs": 9,
       "oldest_advance": "2026-12-01",
-      "open": 371
+      "open": 361
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -197,18 +197,18 @@
     "autopilot-program.md": {
       "archived_closed": 314,
       "blocked": 1,
-      "closed": 328,
-      "closed_in_file": 14,
+      "closed": 333,
+      "closed_in_file": 19,
       "guarded": 0,
       "inflow": {
-        "closed_48h": 7,
-        "closed_7d": 14,
+        "closed_48h": 9,
+        "closed_7d": 16,
         "followup_48h": 1,
         "followup_7d": 9,
         "intake_48h": 3,
         "intake_7d": 3,
-        "open_followup_backed": 66,
-        "open_intake_backed": 12,
+        "open_followup_backed": 63,
+        "open_intake_backed": 10,
         "recent_followups": [
           {
             "date": "2026-12-02",
@@ -269,7 +269,7 @@
         ]
       },
       "last_advanced": "2026-12-03",
-      "open": 77,
+      "open": 72,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -345,8 +345,8 @@
     "context-and-token-economy.md": {
       "archived_closed": 213,
       "blocked": 0,
-      "closed": 222,
-      "closed_in_file": 9,
+      "closed": 227,
+      "closed_in_file": 14,
       "guarded": 0,
       "inflow": {
         "closed_48h": 4,
@@ -355,8 +355,8 @@
         "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 1,
-        "open_followup_backed": 26,
-        "open_intake_backed": 13,
+        "open_followup_backed": 23,
+        "open_intake_backed": 11,
         "recent_followups": [],
         "recent_intakes": [
           {
@@ -371,7 +371,7 @@
       },
       "last_advanced": "2026-12-01",
       "needs_owner": 1,
-      "open": 39,
+      "open": 34,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
