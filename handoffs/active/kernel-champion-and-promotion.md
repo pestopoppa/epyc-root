@@ -264,7 +264,7 @@
 ## Track: c22-signed-experimental-checks
 
 ### Backlog
-- [ ] **C22-SIGNED-SERVING-MATRIX** [inference] Complete the signed M1–M5 experimental serving-shape comparisons on the bound full candidate and model/device placements.
+- [x] **C22-SIGNED-SERVING-MATRIX** [inference] Complete the signed M1–M5 experimental serving-shape comparisons on the bound full candidate and model/device placements. ✅ 2026-12-03 SUPERSEDED (The frozen C22 candidate comparison and its pre-v11 promotion binding are supers)
       · done when: The five model/device grids reconcile 99 eligible shapes per comparison arm plus 25 np1 incumbent repeats and the separate 40-visit A3B GPU resolution design, with native receipts or explicit capacity/instrument outcomes, complete slot/phase and residency evidence, and paired resolution intervals.
       · gate: none
       · model: 27B GPU; A3B GPU and CPU; Q38FN CPU; VL-30B CPU · build: signed C22 controls and the bound full experimental candidate · harness: content-pinned np_ctx_depth_matrix successor of Research c9c089a61 · region: exact per-model serving CPU/NUMA masks from the source inventory
