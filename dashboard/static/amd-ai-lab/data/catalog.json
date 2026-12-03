@@ -469,9 +469,9 @@
                 "sub": "steady-state overlap \u00b7 4\u00d764k (256k KV)"
               },
               {
-                "value": "Fits (unmeasured)",
-                "num": null,
-                "sub": "--kv-unified 512k pool; YaRN >262k"
+                "value": "218.1 sum",
+                "num": 218.1,
+                "sub": "steady-state overlap \u00b7 4\u00d7128k (512k KV)"
               }
             ]
           }
