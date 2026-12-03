@@ -88,11 +88,11 @@
             ]
           },
           {
-            "label": "FlashAttention long-context verify (128k)",
-            "value": "897–915 GB/s",
-            "pct": 56,
+            "label": "FlashAttention long-context (128k · v11)",
+            "value": "1,217 GB/s Q8/Q8 (74%) · 1,518 GB/s Q8/Q4 eq (93%)",
+            "pct": 74,
             "kind": "wire",
-            "note": "55–56% of HBM2e across 128k verify shapes.",
+            "note": "27B d128k: 1,216.8 GB/s nq=1 (74.3% HBM2e) & 878.4 GB/s nq=8 verify (0 spills) on Q8/Q8; 1,517.6 GB/s nq=1 / 1,223.1 GB/s nq=4 Q8-eq on asymmetric Q8/Q4 KV (−23.5% KV VRAM).",
             "cuda_ref_pct": 88,
             "cuda_ref_label": "CUDA 88% (FA4 H200 @ B≥8)",
             "cuda_ref_footnotes": [
@@ -185,10 +185,10 @@
           },
           {
             "label": "460B DeepSeek-V4.1 MXFP4 (v11)",
-            "value": "191 GB/s served @ 8k",
-            "pct": 77,
+            "value": "515 GB/s MXFP4 op (94%) · 16.3 t/s served @ 8k",
+            "pct": 94,
             "kind": "fusion",
-            "note": "Fused MXFP4 up+gate kernels sustain 16.3 t/s (96T) and 15.6 t/s (48T) at d8k q8_0 KV.",
+            "note": "AVX-512 MXFP4 balanced slabs reach 515.0 GB/s (94% of 545.3 GB/s DDR5-5600 peak); 96T sustains 16.3 t/s (pp 120.3) at d8k q8_0 KV.",
             "cuda_ref_pct": 58,
             "cuda_ref_label": "CUDA 58% H200 MoE (~50% vLLM e2e)",
             "cuda_ref_footnotes": [
