@@ -439,14 +439,14 @@
                 "sub": "steady-state overlap \u00b7 2\u00d732k unified KV"
               },
               {
-                "value": "Fits (unmeasured)",
-                "num": null,
-                "sub": "--kv-unified 128k pool (GDN hybrid)"
+                "value": "191.0 sum",
+                "num": 191.0,
+                "sub": "steady-state overlap \u00b7 2\u00d764k (128k KV)"
               },
               {
-                "value": "Fits (unmeasured)",
-                "num": null,
-                "sub": "--kv-unified 256k pool (GDN hybrid)"
+                "value": "177.3 sum",
+                "num": 177.3,
+                "sub": "steady-state overlap \u00b7 2\u00d7128k (256k KV)"
               }
             ]
           },
@@ -464,9 +464,9 @@
                 "sub": "steady-state overlap \u00b7 4\u00d732k unified KV"
               },
               {
-                "value": "Fits (unmeasured)",
-                "num": null,
-                "sub": "--kv-unified 256k pool"
+                "value": "274.9 sum",
+                "num": 274.9,
+                "sub": "steady-state overlap \u00b7 4\u00d764k (256k KV)"
               },
               {
                 "value": "Fits (unmeasured)",
