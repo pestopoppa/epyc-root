@@ -388,19 +388,6 @@ function renderLaneBox(title, value) {
 
 function renderCard(row) {
   const head = primaryHeadline(row);
-  const gainText = row.highlight_display || row.gain_display;
-  const gainCls =
-    row.status === "in_flight"
-      ? "gain-pill amber"
-      : row.status === "pre_e22"
-        ? "gain-pill muted"
-        : "gain-pill";
-  const ssVal = pickProdValue(
-    row.single_stream,
-    row.production_display || row.candidate_display || row.v10_display,
-  );
-  const cc = row.concurrent || null;
-  const ccVal = cc ? pickProdValue(cc, null) : null;
 
   return (
     '<article class="card' +
@@ -409,7 +396,7 @@ function renderCard(row) {
     esc(row.id) +
     '" tabindex="0" role="button" aria-label="Open ' +
     esc(row.model) +
-    ' ctx × np matrix">' +
+    ' details">' +
       '<div class="card-top"><span class="family">' +
       esc(row.family) +
       "</span>" +
@@ -431,19 +418,6 @@ function renderCard(row) {
       '<div class="metric-note" style="margin-bottom:6px">' +
       esc(head.label) +
       "</div>" +
-      (gainText
-        ? '<div><span class="' +
-          gainCls +
-          '">' +
-          esc(gainText) +
-          "</span></div>"
-        : "") +
-      '<div class="stream-lanes">' +
-        renderLaneBox("Single-Stream (np=1)", ssVal) +
-        (cc
-          ? renderLaneBox("Concurrent · " + (cc.label || "Multi-slot"), ccVal)
-          : "") +
-      "</div>" +
       '<div class="card-specs">' +
         (row.prefill_display && row.prefill_display !== "—"
           ? "<span>Prefill <b>" + esc(row.prefill_display) + "</b></span>"
@@ -452,17 +426,6 @@ function renderCard(row) {
           ? "<span>Footprint <b>" + esc(row.memory_display) + "</b></span>"
           : "") +
       "</div>" +
-      '<div class="card-foot"><span>' +
-      esc(
-        row.status === "in_flight"
-          ? "Next milestone"
-          : row.status === "pre_e22"
-            ? "Pre-E22 baseline"
-            : "Click card for ctx × np matrix",
-      ) +
-      '</span><button type="button" data-model="' +
-      esc(row.id) +
-      '">ctx × np matrix →</button></div>' +
     "</article>"
   );
 }
