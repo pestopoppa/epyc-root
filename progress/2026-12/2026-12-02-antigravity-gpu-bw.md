@@ -384,3 +384,8 @@ Receipt: `epyc-inference-research` `73d09a5a2` (`S1-WAVE24-GPU-BW-ABBA-MI210.jso
 ### Next Steps
 1. **Evaluation Boxes & `v11` Convergence:** MI210 kernel-BW track is ready to freeze at **`C27-r20-GPU` (`48b191b4c`)** under the 2-consecutive-wave `< +3%` stopping rule (hit single-wave CDNA2 compute floor on `mt=3`; architectural/layout/precision levers and eval boxes carved out). Execute remaining evaluation boxes (`MI210-BATCH-INVARIANCE-PROBE-1`, etc.) and fold sealed `C27-r20-GPU` (`48b191b4c`) with S2 pure-CPU champion for `v11` convergence.
 2. **Deferred Operator-Cadence Wrap-Up Steps (per `.claude/commands/wrap-up.md`):** Step 3 index pruning/archival & index row regen (`INF-48` `Next action` refresh handed to owning session) and Step 5 wiki compilation sweep remain operator-invoked only.
+
+---
+
+## Final Pre-`v11` Freeze Pointer (2026-12-03)
+- **`GPU Kernel-BW Track: FROZEN FOR v11 MERGE`** (`C27-r20-GPU`, `fork/experimental/c27r6-s1-gpu-bw-20261201 @ 48b191b4c` / `b10902`, `29` atomic commits atop `C27-r6` `339922d77`, store `/mnt/raid0/llm/kernels/builds/gpu-20261203-48b191b4c-c27r20`, `300` `SHA256SUMS` `0x906844be100d...`): see [`2026-12-03.md`](2026-12-03.md), [`C27-r20-gpu.serving-config.json`](../../docs/reference/kernel-manifests/serving-configs/C27-r20-gpu.serving-config.json), and `epyc-inference-research` `64873dcdf` + `789bc5e49` (`MI210-BATCH-INVARIANCE-PROBE-1` `np={1,4,8}` baseline). Ready for unified `production-consolidated-v11` merge alongside S2 `C27-r7-cpu-final` (`d8e3ccea4`, `0` backend-dir overlap, `4` shared files only).
