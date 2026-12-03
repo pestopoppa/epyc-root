@@ -1547,7 +1547,7 @@
       },
       "unit": "in-flight",
       "gain_display": "Next major milestone",
-      "prefill_display": "153.5 t/s (d32k)",
+      "prefill_display": "153.5 t/s (d32k) \u00b7 110.7 t/s (d64k) \u00b7 75.1 t/s (d128k)",
       "memory_display": "~35\u201345 GiB VRAM + DDR5",
       "public_summary": "Shifts 55.7% of 460B decode time (FLASH_ATTN_EXT 33.8% + dense MUL_MAT 22.0%) onto MI210's 1,600 GB/s HBM2e, followed by #36 llama-moe-cache caching ~35\u201345 GiB of hot MXFP4 experts on GPU.",
       "notes": "Not yet finalized \u2014 displayed as in-flight engineering milestone, not a verified throughput measurement.",
@@ -1576,14 +1576,14 @@
                 "sub": "pp 153.5 t/s \u00b7 32k ctx"
               },
               {
-                "value": "Fits (unmeasured)",
-                "num": null,
-                "sub": "--kv-unified MI210 FA @ 64k"
+                "value": "11.8 t/s",
+                "num": 11.8,
+                "sub": "pp 110.7 t/s \u00b7 64k native"
               },
               {
-                "value": "Fits (unmeasured)",
-                "num": null,
-                "sub": "--kv-unified MI210 FA @ 128k"
+                "value": "11.7 t/s",
+                "num": 11.7,
+                "sub": "pp 75.1 t/s \u00b7 128k native"
               }
             ]
           },
