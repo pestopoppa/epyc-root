@@ -222,7 +222,7 @@
       },
       "unit": "tok/s",
       "gain_display": "draft-mtp only \u00b7 340.3 sum np=4 \u00b7 394.1 sum np=8",
-      "prefill_display": "\u2014",
+      "prefill_display": "2,638 t/s (pp512) \u00b7 1,740 t/s (d32k)",
       "memory_display": "36.8\u201341.0 GiB VRAM",
       "public_summary": "35B MoE (3B active) at Q8_0 with native draft-mtp on one 64 GiB MI210 (v11): 151.1 sum (141.0 agg) short np=1, 151.6 t/s at d32k, 121.3 t/s at d64k, and 125.1 t/s at d128k; concurrent draft-mtp scales to 340.3 sum (270.0 agg) at np=4 and 394.1 sum (295.4 agg) at np=8.",
       "notes": "Verified production-consolidated-v11 (32a68f07a, b10944) max-performance draft-mtp numbers: np=1 short 151.1 sum (141.0 agg), d32k 151.6 t/s, d64k 121.3 t/s, d128k 125.1 t/s; np=4 short 340.3 sum (270.0 agg); np=8 short 394.1 sum (295.4 agg).",
@@ -364,7 +364,7 @@
       ],
       "preview_np1": "151.6 t/s",
       "preview_np4": "178.5 t/s",
-      "preview_pp": "1,732 t/s"
+      "preview_pp": "1,740 t/s"
     },
     {
       "id": "gpu-qwen38-27b",
@@ -385,7 +385,7 @@
       },
       "unit": "tok/s",
       "gain_display": "DFlash2 only \u00b7 191.0 sum np=2 \u00b7 180.5 sum np=4",
-      "prefill_display": "962\u20131,049 t/s",
+      "prefill_display": "1,166 t/s (d8k) \u00b7 1,185 t/s (d32k)",
       "memory_display": "36.8\u201342.3 GiB VRAM",
       "public_summary": "27B dense Q8_0 with DFlash2 on one 64 GiB MI210 (v11, LLAMA_KV_HEAD_MAJOR=1 GGML_HIP_I8PC=1): np=1 delivers 132.3 t/s on code and 113.8 t/s on general prompts at short context, reaching 175.4 t/s at d8k (pp 1,049) and d32k (pp 962); np=2 hits 138.6 sum short and 191.0 sum at d8k (pp 840); np=4 hits 180.5 sum (128.8 agg) short.",
       "notes": "Verified production-consolidated-v11 (32a68f07a, b10944) max-performance DFlash2 numbers (LLAMA_KV_HEAD_MAJOR=1 GGML_HIP_I8PC=1): np=1 short 132.3 code / 113.8 general, d8k 175.4 (pp 1,049), d32k 175.4 (pp 962); np=2 short 138.6 sum, d8k 191.0 sum (pp 840); np=4 short 180.5 sum (128.8 agg).",
@@ -410,12 +410,12 @@
               {
                 "value": "175.4 t/s",
                 "num": 175.4,
-                "sub": "pp 1,049 t/s"
+                "sub": "pp 1,166 t/s"
               },
               {
                 "value": "175.4 t/s",
                 "num": 175.4,
-                "sub": "pp 962 t/s"
+                "sub": "pp 1,185 t/s"
               }
             ]
           },
@@ -433,9 +433,9 @@
                 "sub": "pp 840 t/s"
               },
               {
-                "value": "\u2014",
+                "value": "Fits (GDN)",
                 "num": null,
-                "sub": "see d8k / np=1 d32k"
+                "sub": "pp 1,185 t/s \u00b7 2\u00d732k unified KV"
               }
             ]
           },
@@ -448,14 +448,14 @@
                 "sub": "DFlash2 4 slots"
               },
               {
-                "value": "\u2014",
+                "value": "Fits (GDN)",
                 "num": null,
-                "sub": "see short np=4 / d8k np=2"
+                "sub": "pp 1,166 t/s \u00b7 4\u00d78k unified KV"
               },
               {
-                "value": "\u2014",
+                "value": "Fits (GDN)",
                 "num": null,
-                "sub": "see short np=4"
+                "sub": "pp 1,171 t/s \u00b7 4\u00d732k unified KV"
               }
             ]
           }
@@ -510,8 +510,8 @@
         }
       ],
       "preview_np1": "175.4 t/s",
-      "preview_np4": "212.2 t/s",
-      "preview_pp": "962 t/s"
+      "preview_np4": "180.5 t/s (short)",
+      "preview_pp": "1,185 t/s"
     },
     {
       "id": "gpu-qwen3-vl-30b",
@@ -1148,7 +1148,7 @@
       ],
       "preview_np1": "60.4 t/s",
       "preview_np4": "\u2014",
-      "preview_pp": "338 t/s"
+      "preview_pp": "417 t/s"
     },
     {
       "id": "cpu-deepseek-v41-flash",
@@ -2088,9 +2088,9 @@
           "notes": "Outperforms 96T pure-CPU max (50.0 t/s) by >2\u00d7"
         }
       ],
-      "preview_np1": "83.9 t/s",
-      "preview_np4": "118.4 t/s",
-      "preview_pp": "1,658 t/s"
+      "preview_np1": "52.0 t/s",
+      "preview_np4": "109.3 t/s (short)",
+      "preview_pp": "1,021 t/s (d16k)"
     }
   ],
   "levers": [
