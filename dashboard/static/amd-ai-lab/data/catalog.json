@@ -363,7 +363,7 @@
         }
       ],
       "preview_np1": "1,732 / 151.6 t/s",
-      "preview_np4": "\u2014 / 178.5 t/s"
+      "preview_np4": "178.5 t/s"
     },
     {
       "id": "gpu-qwen38-27b",
@@ -509,7 +509,7 @@
         }
       ],
       "preview_np1": "1,182 / 175.4 t/s",
-      "preview_np4": "\u2014 / 212.2 t/s"
+      "preview_np4": "212.2 t/s"
     },
     {
       "id": "gpu-qwen3-vl-30b",
@@ -2080,7 +2080,7 @@
         }
       ],
       "preview_np1": "1,658 / 83.9 t/s",
-      "preview_np4": "\u2014 / 118.4 t/s"
+      "preview_np4": "118.4 t/s"
     }
   ],
   "levers": [

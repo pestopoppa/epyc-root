@@ -415,9 +415,11 @@ function renderCard(row) {
         ? '<div class="metric"><strong>' +
           esc(row.preview_np1 || "—") +
           '</strong><span>np=1</span></div>' +
-          '<div class="metric" style="margin-top:4px;font-size:0.86em;opacity:0.9"><strong>' +
-          esc(row.preview_np4 || "—") +
-          '</strong><span>np=4</span></div>'
+          (row.preview_np4 && row.preview_np4 !== "—"
+            ? '<div class="metric" style="margin-top:4px;font-size:0.86em;opacity:0.9"><strong>' +
+              esc(row.preview_np4) +
+              '</strong><span>np=4</span></div>'
+            : "")
         : '<div class="metric"><strong>' +
           esc(head.value) +
           "</strong>" +
