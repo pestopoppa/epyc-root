@@ -46,3 +46,10 @@ Completed full non-inference S3 sprint across Waves 1–8 (`nice -n 19 taskset -
   - `RC-CVEC-HOOKS` (`55/55`): `src/runtime/control_vector_hook_guard.py`
   - `TB-6-ROUTER` (`38/38`): `src/routing/np_budget_surface.py`
   - `TB-6` (`53/53`): `src/routing/vram_bandwidth_admission.py`
+
+## Wave 13 Addendum (`epyc-orchestrator`, `272/272` pytest PASS, `0` ruff, all 5 ticked `[x]`)
+- `EV-10a` (`39/39`): `scripts/eval/skill_efficacy_check.py` (paired skill-vs-no-skill efficacy checker, McNemar + token overhead ratio)
+- `EV-10b` (`62/62`): `scripts/eval/surrogate_verifier_scorer.py` (blind surrogate-verifier scorer + gold-leak sanitizer + calibration check)
+- `EV-16` (`67/67`): `scripts/eval/judge_validity_gate.py` (8-check fail-closed judge-validity gate for `AUTOPILOT_RUBRIC_JUDGE_ROLES`)
+- `EV-32` (`58/58`): `src/runtime/cgroup_pids_guard.py` (cgroup v2 `pids.max` + `RLIMIT_NPROC` fallback + BLAS thread clamp)
+- `EPD-3` (`46/46`): `src/routing/embedding_text_normalizer.py` (canonical writer-agnostic embedding text normalizer + AUC leakage detector)

@@ -219,10 +219,10 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-03T10:48:40Z",
+  "generated_at": "2026-12-03T10:52:19Z",
   "inflow_summary": {
-    "closed_48h": 232,
-    "closed_7d": 476,
+    "closed_48h": 242,
+    "closed_7d": 486,
     "followup_48h": 10,
     "followup_7d": 60,
     "intake_48h": 60,
@@ -454,9 +454,9 @@
       "archived_closed": 240,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 258,
-      "closed_in_file": 18,
-      "dispatchable": 33,
+      "closed": 262,
+      "closed_in_file": 22,
+      "dispatchable": 29,
       "domain": "research-evaluation",
       "guarded": 1,
       "handoff": "eval-tower-program.md",
@@ -468,8 +468,8 @@
         "followup_7d": 0,
         "intake_48h": 2,
         "intake_7d": 6,
-        "open_followup_backed": 27,
-        "open_intake_backed": 7,
+        "open_followup_backed": 24,
+        "open_intake_backed": 6,
         "recent_followups": [],
         "recent_intakes": [
           {
@@ -517,7 +517,7 @@
       },
       "last_advanced": "2026-12-02",
       "next_action": "Run EV-JUDGE-FPR-1 & EV-4b/EV-25 on stack-up; close AEI-AP-RERUN-ARM",
-      "open": 34,
+      "open": 30,
       "priority": 0.5376,
       "priority_basis": {
         "basis": "T6 inference-ready best open item (I): EV-4 \u2014 Complete the decision-grade HE-R+ calibration baseline through the inference-batch ",
@@ -1683,8 +1683,8 @@
       "handoff": "autopilot-program.md",
       "id": "RTG-02",
       "inflow": {
-        "closed_48h": 9,
-        "closed_7d": 16,
+        "closed_48h": 14,
+        "closed_7d": 21,
         "followup_48h": 1,
         "followup_7d": 9,
         "intake_48h": 3,
@@ -1774,7 +1774,7 @@
       "track": "autopilot continuous optimization"
     },
     {
-      "age_days": 2,
+      "age_days": 0,
       "archived_closed": 213,
       "blocked": 0,
       "blocked_by": [],
@@ -1786,8 +1786,8 @@
       "handoff": "context-and-token-economy.md",
       "id": "RTG-08",
       "inflow": {
-        "closed_48h": 4,
-        "closed_7d": 11,
+        "closed_48h": 9,
+        "closed_7d": 16,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -1806,7 +1806,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-01",
+      "last_advanced": "2026-12-03",
       "next_action": "Operator answers Enable decision (A-D); run CF-AB-A7-PROBE & capture TOC-SUPERSEDE-REPL-LOG live",
       "open": 34,
       "priority": 0.5087,
@@ -1831,9 +1831,9 @@
       "archived_closed": 185,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 203,
-      "closed_in_file": 18,
-      "dispatchable": 49,
+      "closed": 204,
+      "closed_in_file": 19,
+      "dispatchable": 48,
       "domain": "routing-and-optimization",
       "guarded": 0,
       "handoff": "routing-program.md",
@@ -1845,7 +1845,7 @@
         "followup_7d": 1,
         "intake_48h": 1,
         "intake_7d": 4,
-        "open_followup_backed": 38,
+        "open_followup_backed": 37,
         "open_intake_backed": 12,
         "recent_followups": [
           {
@@ -1895,7 +1895,7 @@
       },
       "last_advanced": "2026-12-02",
       "next_action": "Run URE-1 shadow/URE-3 ablation; finish RTG-RETRAIN-1 (post-EG2); hold RI-10 / activate TD29 post-relaunch",
-      "open": 50,
+      "open": 49,
       "priority": 0.1445,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): URE-2a \u2014 Non-authoritative live cascade shadow. After CJ-16 \u2014 now a LOCAL judge cascade (o",

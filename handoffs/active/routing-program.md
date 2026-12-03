@@ -250,7 +250,7 @@
       artifact.
 - [ ] **EPD-1b** EPD-1b — **(operator-gated, live store)** backfill historical labels: `UPDATE memories SET outcome = CASE WHEN q_value > 0.5 THEN 'success' ELSE 'failure' END WHERE update_count > 0`. Until then rows never updated again keep their first-observation label; EP-5 should filter to rows updated after 24b43990 or run after the backfill.
   - 2026-11-09 audit: SV, operator-gated live store. The SQL threshold `q_value > 0.5` spans two reward eras (E9 and E18, duration axis from 2026-09-24), so one cut mislabels pre-E18 rows; split by era or recompute from the progress logs before applying. Not an Autopilot dependency.
-- [ ] **EPD-3 — the embedding index mixes >=3 text conventions, so the vector leaks the writer path.**
+- [x] **EPD-3 — the embedding index mixes >=3 text conventions, so the vector leaks the writer path.** ✅ 2026-12-03 [no-belief: build/landing]
       Observed conventions: `"type:{t} | objective:{o[:200]} | priority:{p}"`,
       `"type:chat | objective:{p[:200]}"`, and raw <=450-char text from
       `scripts/maintenance/repair_episodic_embeddings.py`'s FAISS rebuild. Consequence: a probe can
