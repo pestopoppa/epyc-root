@@ -4,7 +4,7 @@
 it is the cheapest hop, so it stays short. Work lives in the domain indices; history lives in `progress/`
 and `handoffs/completed|archived/`.
 
-> **Live campaign state** (2026-11-29 post-reboot memory-BW era, `v11` ship sequence, active holds):
+> **Live campaign state** (2026-11-29 post-reboot memory-BW era, `production-consolidated-v11` `32a68f07a` / `b10944` PROMOTED & LIVE `2026-12-03`, active holds):
 > [`CURRENT-CAMPAIGN.md`](CURRENT-CAMPAIGN.md) — read it before touching the production stack or CPU benchmarks.
 
 > **UFH-13 (thesis experiment) — ACTIVE (operator unparked 2026-10-29):**
@@ -34,9 +34,10 @@ Historical resolved/pruned operator items are preserved in [`../archived/2026-11
 | ID | Decision | Owner | Open since |
 |----|----------|-------|-----------|
 | OP-RESET-RATIFY | Sign single consolidated trust-boundary reset script (`scripts/operator/ratify_20261129_reset.sh`): post-2026-11-29 memory-BW era in `instrument_eras.yaml`, Vidya quarantine, intake throttling, feature-flag discipline, narrowed ratification boundary. | [CURRENT-CAMPAIGN.md](CURRENT-CAMPAIGN.md) | 2026-11-29 |
-| OP-V11-PROMOTE | Sign `v11` production kernel promotion (`C23` (`5b1b1b733`, includes `V6R-4c`), once paired post-reboot `v10` vs `v11-rc` serving smoke completes) and authorize bringing the live stack up. | [v11-promotion-checklist.md](v11-promotion-checklist.md) | 2026-11-29 |
 | OP-83 | `DHM-4`: label the 30-item private pilot set, then run `dhm4_pilot_check.py`; the other 70 only if it prints `PROCEED_TO_70`. | [memory-program.md](memory-program.md) DHM-4 | 2026-10-22 |
 | OP-29 | OPEN (reconfirmed 2026-11-26: keep open, no downloads now). Video generation scope (165 GB download). | [model-evaluation-queue.md](model-evaluation-queue.md) EVL-02 | 2026-08-30 |
+
+> **Resolved (`2026-12-03`) — `OP-V11-PROMOTE`:** Operator authorized & promoted **`production-consolidated-v11`** (`32a68f07aa52a7ece99bcccd365119071bb7feea` / `b10944`, `-DLLAMA_LLGUIDANCE=ON`, unified merge of `C27-r20-GPU` `48b191b4c` + `C27-r7-cpu-final` `d8e3ccea4`); `v10` archived, live stack & Step 9 `verify_serving.sh` PASS (`artifacts/operator/v11-ratification-package-20261203-32a68f07a.json`).
 
 ## Standing contracts
 

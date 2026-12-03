@@ -1,6 +1,6 @@
 # Kernel release manifests
 
-A manifest is the running ledger of one next-production kernel set: one table, one row per feature, keep, fix, model-support or test-harness item that the champion carries, may carry, or has excluded. Current manifests: [`llama-v11-manifest.md`](llama-v11-manifest.md) (next llama.cpp production, built from `ak/champion/llama-cpp-ffc1bac82eec`) and [`speech-v2-manifest.md`](speech-v2-manifest.md) (`production-speech-v2`: whisper.cpp + qwentts.cpp).
+A manifest is the running ledger of one next-production kernel set: one table, one row per feature, keep, fix, model-support or test-harness item that the champion carries, may carry, or has excluded. Current manifests: [`llama-v11-manifest.md`](llama-v11-manifest.md) (**`production-consolidated-v11` PROMOTED `2026-12-03` @ `32a68f07aa52a7ece99bcccd365119071bb7feea` / `b10944`, `-DLLAMA_LLGUIDANCE=ON`**, unified merge of `C27-r20-GPU` `48b191b4c` + `C27-r7-cpu-final` `d8e3ccea4`; `v10` `ffc1bac82` archived) and [`speech-v2-manifest.md`](speech-v2-manifest.md) (`production-speech-v2`: whisper.cpp + qwentts.cpp).
 
 The [provisional C23 experimental base](llama-c23-candidate-base.md) pins the published source, CPU and HIP builds, selected Q38FN qualification recipe, and ledger for stacking further tested changes. C22 remains the ratified AutoKernel champion. [C22 ratification](../../../artifacts/operator/ratify_c22_champion_20261126.json)
 

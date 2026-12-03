@@ -1,7 +1,7 @@
 # v11 promotion checklist — the requirements that close only at the v11 production promotion
 
 **Owner**: **autokernel** (operator handover 2026-11-10; was main-inf22), until v11 is promoted (operator 2026-11-07: no official v11 promotion owner is needed yet, because v11 is not being promoted).
-> **⛔ HOLD — OPERATOR GATE (2026-11-18).** No v11 prep work, gates, promotion rows or `v11-*` rows of any kind until the operator ratifies a v11 promotion in writing. Champions are still accumulating (C14, C15 in flight). Operator 2026-11-18: "we're not promoting the kernel yet! only I can approve it … it doesn't even make sense to begin v11 prep work". Do not publish, unpark, or dispatch anything that works these boxes. The only permitted edit is appending a champion carry-in log line when a champion CAS lands. The Codex v11 prep commits f25d31f5c..979f5f746 (2026-11-18) were REVERTED on operator order (f4d9a5510, 06da27d11), except the champion work: the C13 llguidance gates and evidence, the CH-17 diagnostics, and ceb114a99, 5a435264b, 10575c62a, b18252aed, d8d08f6a8. Enforced by operator_gate (270cbee0a): unpark refuses this handoff and publish_row refuses v11-..v14- rows without operator ratification.
+> **✅ HOLD LIFTED & `v11` PROMOTED (2026-12-03):** Operator lifted the `2026-11-18` hold and authorized **`production-consolidated-v11`** (`32a68f07aa52a7ece99bcccd365119071bb7feea` / `b10944`, `-DLLAMA_LLGUIDANCE=ON`, unified merge of `C27-r20-GPU` `48b191b4c` + `C27-r7-cpu-final` `d8e3ccea4`) on `2026-12-03` (`artifacts/operator/v11-ratification-package-20261203-32a68f07a.json`, `artifacts/operator/production-baseline.32a68f07a.json`, `epyc-inference-research` `819143ac8` + `d7ecadb26`, `epyc-orchestrator` `ab2f9aa3`). *(Historical 2026-11-18 hold context: no v11 prep work until operator ratified; Codex v11 prep commits `f25d31f5c..979f5f746` were reverted via `f4d9a5510`/`06da27d11` except C13 llguidance, CH-17 diagnostics, and `ceb114a99`/`5a435264b`/`10575c62a`/`b18252aed`/`d8d08f6a8`.)*
 
 **Status**: PROMOTED (`production-consolidated-v11` @ `32a68f07aa52a7ece99bcccd365119071bb7feea` / `b10944`, `-DLLAMA_LLGUIDANCE=ON`, operator-authorized 2026-12-03; `verify_llama_cpp.sh` + `verify_kernel_store.sh` + `verify_serving.sh` ALL PASS). Post-promotion follow-ups (`V11-POST-PADDLE`, `v12` carry list `CH-18`) remain open below.
 **Row**: INF-83
@@ -16,7 +16,7 @@
 
 > **2026-11-29 Compaction Note:** Closed checkboxes (`24`) and historical prose/tracks were archived verbatim to [`../archived/2026-11-pre-reset/v11-promotion-checklist.md`](../archived/2026-11-pre-reset/v11-promotion-checklist.md). All active open boxes below are preserved intact (including multi-line wrapped text).
 
-## Champion Carry-In Log (non-dispatchable runbook record under operator hold)
+## Champion Carry-In Log (promoted into `production-consolidated-v11` @ `32a68f07a` on `2026-12-03`)
 
 - **2026-12-03 — `C27-r7-cpu-final` pure-CPU frozen candidate `d8e3ccea4`** (`llama_version 10914`, branch `fork/experimental/c27r6-s2-cpu-bw-20261201`, `41` atomic pure-CPU commits atop `C27-r6` `339922d77`, **ZERO GPU/HIP changes** — ready for clean unified merge with S1 `C27-r20-GPU` `48b191b4c` when operator lifts the `v11` hold; frozen `v10` `ffc1bac82`, `whisper.cpp`, and `qwentts.cpp` untouched):
   - **Persisted final CPU store** (`SHA256SUMS` digest `0x748c204f44de2bcb7170cff483d972bcff22c844fa081a6fda325781e9c013fe`, `verify_ggml_linkage.sh` `4/4` PASS): `/mnt/raid0/llm/kernels/builds/cpu-20261203-d8e3ccea4-c27r7-final/`.
