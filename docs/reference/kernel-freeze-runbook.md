@@ -481,7 +481,16 @@ Every production kernel promotion (`production-consolidated-vN`) requires rebuil
 5. **Aggregate prefill measurement (`np=1`):**
    - Record **Prefill (`pp_tps`)** from `np=1` at each depth (`d32k`, `d64k`, `d128k`). Because `-ub 2048` saturates compute, server-wide aggregate prefill is independent of `-np`; concurrent `prompt_per_second` in `llama-server` reports per-slot wall-clock share (`≈ aggregate / np`).
 
-6. **NUMA-partitioned pipelining & incremental live publication:**
+6. **CPU model cards (`96T` / `48T` / `24T` EPYC 9655 DDR5-5600 `E22`):**
+   - Cover every Pure-CPU showcase card (`Qwen3.6-35B-A3B` Q8_0 + `draft-mtp`, `Qwen3.8-Flash-Next` UD-IQ4_XS + `draft-mtp` D5/D4, `DeepSeek-V4.1-Flash` MXFP4, `Qwen3-VL-30B-A3B` Q4_K_M, plus `LightOnOCR` 4-slot and `ERNIE-Image` 96T).
+   - Use the canonical CPU launch env on every run: unset ambient `LD_LIBRARY_PATH` & `LLAMA_ARG_*`, prepend `LD_LIBRARY_PATH=/usr/lib/llvm-20/lib`, set `HIP_VISIBLE_DEVICES=-1`, `GGML_IQK=1`, `GGML_NOHUGEPAGE_PROCESS=1` (CPU-only — never GPU), `OMP_PROC_BIND=close`, `OMP_PLACES=cores`, `OMP_WAIT_POLICY=active` (and `GGML_IQK_MXFP4=1 GGML_IQK_MXFP4_NY1_ROWS=1 LLAMA_DSV41_ZERO_CONCAT=1` for `DeepSeek-V4.1-Flash`).
+   - Enforce exact NUMA placement per thread tier:
+     - **`24T` quarter-socket:** `numactl --cpunodebind=1 --membind=1 taskset -c 24-47`
+     - **`48T` half-socket:** `numactl --cpunodebind=2,3 --interleave=2,3 taskset -c 48-95` (can run concurrently with Pure-GPU on MI210 + Node 0!)
+     - **`96T` full-socket:** `numactl --interleave=all` across all 4 NUMA nodes (acquire `region-lock` across all CPU slots first so no concurrent session poisons DDR5-5600 bandwidth!).
+   - Apply the same single-load server, `/tokenize` calibration, incremental `cache_prompt: true` prefix extension (`d1k → d8k → d32k → d64k`), and SSE overlap-window decode rules (`np=1` and `np=4` where applicable) on CPU cards as on GPU/Hybrid cards.
+
+7. **NUMA-partitioned pipelining & incremental live publication:**
    - Run **Pure-GPU** sweeps strictly on **MI210 + Node 0** (`numactl --cpunodebind=0 --membind=0 taskset -c 0-15`, `HIP_VISIBLE_DEVICES=0`, ports `18300–18399`) concurrently with **Pure-CPU** sweeps on **Nodes 2+3** (`48-95`, `HIP_VISIBLE_DEVICES=-1`, ports `18400–18499`) — zero cross-session interference.
    - Hold **Hybrid (`MI210 + CPU --interleave=all`)** sweeps until Nodes 2+3 are idle (or hold `region-lock`) so DDR5 bandwidth is uncontested.
    - Pipeline publication: immediately after each model completes, launch the next model on MI210 while updating `epyc-web/data/catalog.json` → copying to `epyc-root/dashboard/static/amd-ai-lab/data/catalog.json` → committing & pushing both repos via `commit_paths.py` + `serialized_push.py` → running `scripts/dashboard/refresh_hub_view.sh` and live-verifying `http://localhost:8100/amd-ai-lab/`.
