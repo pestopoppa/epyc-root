@@ -229,7 +229,7 @@
       "ctx_np_matrix": {
         "row_axis": "Concurrency (np)",
         "col_axis": "Active Context Depth",
-        "metric_note": "Production v11 (32a68f07a) max-performance draft-mtp throughput (tok/s)",
+        "metric_note": "Production v11 (32a68f07a) max-performance draft-mtp steady-state tok/s",
         "columns": [
           "Short",
           "d32k",
@@ -276,14 +276,14 @@
                 "sub": "draft-mtp \u00b7 4\u00d732k unified KV"
               },
               {
-                "value": "\u2014",
-                "num": null,
-                "sub": "see np=1 d64k"
+                "value": "181.4 sum",
+                "num": 181.4,
+                "sub": "steady-state overlap \u00b7 4\u00d764k (256k KV)"
               },
               {
-                "value": "Fits (unmeasured)",
-                "num": null,
-                "sub": "--kv-unified 512k pool (5.2 GiB KV); YaRN >262k"
+                "value": "141.9 sum",
+                "num": 141.9,
+                "sub": "steady-state overlap \u00b7 4\u00d7128k (512k KV)"
               }
             ]
           },
@@ -296,19 +296,19 @@
                 "sub": "draft-mtp \u00b7 8 slots"
               },
               {
-                "value": "\u2014",
-                "num": null,
-                "sub": "see np=8 short"
+                "value": "235.1 sum",
+                "num": 235.1,
+                "sub": "steady-state overlap \u00b7 8\u00d732k (256k KV)"
               },
               {
-                "value": "Fits (unmeasured)",
-                "num": null,
-                "sub": "--kv-unified 512k pool (5.2 GiB KV); YaRN >262k"
+                "value": "185.7 sum",
+                "num": 185.7,
+                "sub": "steady-state overlap \u00b7 8\u00d764k (512k KV)"
               },
               {
                 "value": "Exceeds 64 GiB",
                 "num": null,
-                "sub": "exceeds 64 GiB HBM2e"
+                "sub": "8\u00d7128k (1M KV) exceeds 64 GiB HBM2e"
               }
             ]
           }
