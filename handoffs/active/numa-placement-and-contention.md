@@ -27,9 +27,6 @@
 
 ## Track: numa-placement-and-contention
 ### Backlog
-- [ ] **CPU-KV-WRR-NPS4-AB-1** [non-inference] Prototype Write/Return/Reserve lazy KV commit (MAP_NORESERVE, skip zero-fill, per-request madvise(MADV_DONTNEED) page return, and max-KV admission reservation; arXiv 2612.02487, intake-3344) behind a default-off flag in epyc-llama CPU KV buffer allocation, plus an NPS4 first-touch NUMA placement test harness (measuring peak RSS, numastat cross-node traffic, and slot throughput).
-      · done when: Default-off lazy-commit + MADV_DONTNEED patch compiles cleanly on CPU with unit/synthetic test confirming RSS drops after slot release and numastat/page-fault instrumentation ready for a gated multi-slot Zen 5 NPS4 A/B.
-      · gate: none        · inputs: `research/deep-dives/dec03-2026-morning-brief/sweep1a-kernels-hw-kv.md` `research/deep-dives/dec03-2026-morning-brief/sweep2a-kernels-jaz-specdec-exp.md`
 - [x] **POST1129-PREFLIGHT-PAGECACHE-GUARD** [non-inference] Add per-NUMA-node MemFree and Inactive(file) telemetry plus an opt-in POSIX_FADV_DONTNEED reclaim helper to scripts/session/preflight_membw.sh so stale model page cache under zone_reclaim_mode=0 cannot falsely degrade 96T read-sum below 420 GB/s. ✅ 2026-11-30 DONE (`epyc-root` `69489c5db`; `scripts/session/preflight_membw_numa.py`, `scripts/session/preflight_membw.sh`, `tests/session/test_preflight_membw_numa.py`): 3/3 pytest PASS + live `preflight_membw.sh` PASS (`q0=124.6`, `96T=488.3 GB/s`, `node2 mem_free=11,234.8 MiB`, `inactive_file=119,195.2 MiB`)
       · done when: scripts/session/preflight_membw.sh emits per-node MemFree/Inactive(file) in JSON, warns when any node MemFree < 4 GiB with Inactive(file) > 32 GiB, exposes --reclaim-stale-cache (os.posix_fadvise POSIX_FADV_DONTNEED), and unit tests pass
       · gate: none        · inputs: `scripts/session/preflight_membw.sh` `progress/2026-11/2026-11-30-c25-overnight.md`

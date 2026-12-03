@@ -312,9 +312,6 @@
 ## Track: agentic-rocm-kernel-authoring
 
 ### Backlog
-- [ ] **INK2-GDN-FUSION-AUDIT-AND-DEPTHMIX-1** [non-inference] Audit epyc-llama ggml/src/ggml-cuda/ggml-cuda.cu:2930-3125 and ssm-conv.cu to determine whether ggml_cuda_check_fusion_memory_ranges rejects in-place SSM_CONV+SILU / SSM_CONV+ADD+SILU fusions on Inkling-2 and Qwen3.6/3.8 DeltaNet decode (llama.cpp PR #33504, intake-3336), instrument fusion hit/miss counters, and scope a CDNA2 wave64-tuned alignment-gated float4 depth_mix port (PR #33507, intake-3335; re-deriving block size for 3-4 wave64/block occupancy without PDL).
-      · done when: Audit note + unit/graph test proves exact SSM_CONV fusion hit vs alias-rejection behavior on in-place recurrent cells in epyc-llama, patches alias-safe read-to-registers fusion if silently missed, and records the wave64 block-size derivation for depth_mix float4 ready for post-v11 GPU bench.
-      · gate: none        · inputs: `research/deep-dives/dec03-2026-morning-brief/sweep1a-kernels-hw-kv.md` `repos/epyc-llama/ggml/src/ggml-cuda/ggml-cuda.cu`
 - [x] **F32-ROUTER-SPLITK-CENSUS** [non-inference] Join actual ffn_gate_inp and skinny F32 dispatches to shape, backend, duration and CU count; bound saved served time against current rocBLAS. If material, compare fixed-order two-pass slice reduction with unsplit reference and repeat identical inputs bitwise. ✅ 2026-12-01 DONE (`epyc-inference-research` `88a65178a`; `repos/epyc-inference-research/data/c26-campaign-20261130/F32-ROUTER-SPLITK-CENSUS.json`): verdict `STOP_IMMATERIAL` (MI210 2-launch floor `>= 8.32 us` p1 / `>= 8.96 us` med caps `M=1` `8.62 us/call` saving at `<= +0.0478%`; `M=256` decode already solved by C26 `GGML_HIP_MMVF_CHUNK=8` `256` WGs on `104` CUs; 27B DFlash2 has `0` F32 weight matmuls)
       · done when: Reuse retained A3B router traces at decode and prefill. Baseline is the resolved Tensile solution; keep a later request window. Record M/N/K, workgroups, slices and all partial-buffer writes. The upstream half-CU test bounds unsplit tile count, not slices. Stop if even eliminating targeted time would miss the owner’s served gate. Test CPU splitting only for underoccupied cores after NPS4-local partitioning.
       · gate: none        · inputs: `research/deep-dives/intake-nov27-kernel-systems/stage3-plan.md` `research/deep-dives/intake-nov27-kernel-systems/intake-3008.md`
@@ -390,7 +387,3 @@
 *Operator-approved 2026-12-02 via [`research/deep-dives/dec02-2026-morning-brief/stage3-plan.md`](../../research/deep-dives/dec02-2026-morning-brief/stage3-plan.md) — durable prose only (no active checkboxes).*
 
 - **M1 (`monitor`):** Monitor: Loom MI210 LLM Serving (gfx90a) & llama.cpp kv_rows FA Rebase (PR #33427). *Trigger / Conditions:* Reopen Loom serving ONLY when hrx-loom-library publishes gfx90a LLM decode benchmarks or P2 confirms usable amdgpu/gfx90a driver AND GPU queue is empty for tiny-text smoke; reopen PR #33427 (386e414) ONLY on upstream kv_rows rebase. *Basis:* Closed as dormant monitor: immediate driver/witness probe is active in P2, while full Loom MI210 serving and kv_rows conversion lack upstream gfx90a artifacts / fork plumbing today.
-
-### Dec 3, 2026 Morning Brief — Dormant Monitors & Knowledge-Only Closures
-
-- **M1 (`monitor`):** AMD-AGI/TraceLens MI210 rocprofv3 Trial (intake-3387). *Trigger / Conditions:* Trigger ONLY when a post-v11 MI210 profiling window opens: run one trial rocprofv3 trace through TraceLens before adopting. *Basis:* Closed as dormant monitor: gfx90a and ggml compatibility unverified.

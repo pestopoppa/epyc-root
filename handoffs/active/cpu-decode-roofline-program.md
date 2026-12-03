@@ -512,7 +512,3 @@ Ratios (all **recipe-to-recipe, not knob-controlled**; `bin-r1 10303 vs ef81196d
 ### Dec 1, 2026 Morning Brief — Dormant Monitors & Knowledge-Only Closures
 
 - **K3 — Knowledge-only close-out (no checkbox):** Zero-App OS / ZeroApp-2B (intake-3231/3232) & quarantined nanoattention X thread (intake-3230) (intake-3230, intake-3231, intake-3232). *Basis:* Closed knowledge-only: non-serving bare-metal AVX2 demo and unverified companion social thread.
-
-### Dec 3, 2026 Morning Brief — Dormant Monitors & Knowledge-Only Closures
-
-- **M3 (`monitor`):** EXL3 v1.6.8/9 Offload Split, MLP Cache & llm.asm CPU GQA/Deq Fixtures (intakes 3338, 3346, 3347, 3375). *Trigger / Conditions:* Revisit post-v11 merge if EXL3-LB1b needs draft/target offload split or CPU attention bandwidth becomes bottlenecked on GQA K/V reads. *Basis:* Closed as dormant monitor: CUDA/SM86-only or lossy/unverified during v11 freeze.
