@@ -1776,3 +1776,69 @@ a.bw-cuda-marker:hover {
     grid-template-columns: 1fr;
   }
 }
+
+/* Visually distinct surface frames & prominent banners */
+.catalog-section {
+  padding: 20px 22px 24px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.02);
+  margin-bottom: 26px;
+}
+.catalog-section.surface-gpu {
+  border-color: rgba(166, 139, 250, 0.32);
+  background: linear-gradient(180deg, rgba(166, 139, 250, 0.06) 0%, rgba(16, 17, 22, 0.25) 100%);
+}
+.catalog-section.surface-cpu {
+  border-color: rgba(96, 165, 250, 0.32);
+  background: linear-gradient(180deg, rgba(96, 165, 250, 0.06) 0%, rgba(16, 17, 22, 0.25) 100%);
+}
+.catalog-section.surface-hybrid {
+  border-color: rgba(245, 158, 11, 0.34);
+  background: linear-gradient(180deg, rgba(245, 158, 11, 0.06) 0%, rgba(16, 17, 22, 0.25) 100%);
+}
+.catalog-section .catalog-group-heading {
+  padding: 12px 16px;
+  margin-bottom: 18px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.035);
+  border-left: 4px solid rgba(255, 255, 255, 0.2);
+}
+.catalog-section.surface-gpu .catalog-group-heading {
+  border-left-color: #a78bfa;
+}
+.catalog-section.surface-cpu .catalog-group-heading {
+  border-left-color: #60a5fa;
+}
+.catalog-section.surface-hybrid .catalog-group-heading {
+  border-left-color: #f59e0b;
+}
+.catalog-group-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.surface-banner-badge {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+.surface-badge-gpu {
+  color: #ddd6fe;
+  background: rgba(166, 139, 250, 0.2);
+  border: 1px solid rgba(166, 139, 250, 0.45);
+}
+.surface-badge-cpu {
+  color: #bfdbfe;
+  background: rgba(96, 165, 250, 0.2);
+  border: 1px solid rgba(96, 165, 250, 0.45);
+}
+.surface-badge-hybrid {
+  color: #fde68a;
+  background: rgba(245, 158, 11, 0.2);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+}

@@ -11,7 +11,7 @@ const dialog = document.querySelector("dialog");
 const detail = document.querySelector("[data-detail]");
 
 const DEFAULT_HEADLINE_LEVERS = 6;
-const KERNEL_REPO_URL = "https://github.com/pestopoppa/llama.cpp";
+const KERNEL_REPO_URL = "https://github.com/pestopoppa/llama.cpp/tree/production-consolidated-v11";
 
 const esc = (value) =>
   String(value == null ? "" : value).replace(
@@ -36,7 +36,7 @@ let filter = "all";
 let query = "";
 let tab = "matrix";
 let mode = "unified";
-let metric = "perreq";
+let metric = "aggregate";
 
 const recordById = (id) => records.find((r) => r.id === id);
 
@@ -470,20 +470,23 @@ function renderCatalog() {
   const groups = [
     {
       key: "gpu",
+      badge: "MI210 GPU",
       title: "AMD Instinct MI210 (64 GiB HBM2e · ROCm 6.2)",
       subtitle: "~1,600 GB/s HBM2e · Single-stream & concurrent on one card",
       cls: "catalog-group",
     },
     {
       key: "cpu",
+      badge: "EPYC 9655 CPU",
       title: "AMD EPYC 9655 CPU (96C/192T · DDR5-5600 E22)",
       subtitle: "485.9–539.3 GB/s socket · 125B–460B MoE, OCR & vision",
       cls: "catalog-group",
     },
     {
       key: "hybrid",
-      title: "Hybrid MI210 + EPYC 9655 (Live Verified & In-Flight)",
-      subtitle: "MI210 HBM hot-expert cache + EPYC DDR5 serving for 125B–460B MoE models",
+      badge: "HYBRID MI210 + CPU",
+      title: "Hybrid MI210 + EPYC 9655 (Live Verified)",
+      subtitle: "MI210 HBM hot-expert offload + EPYC DDR5 serving for 125B–460B MoE models",
       cls: "catalog-group epyc",
     },
   ];
@@ -493,12 +496,24 @@ function renderCatalog() {
       const list = visible.filter((r) => r.surface === g.key);
       if (!list.length) return "";
       return (
-        '<div class="catalog-section">' +
-          '<div class="catalog-group-heading"><h3>' +
-          esc(g.title) +
-          "</h3><span>" +
-          esc(g.subtitle) +
-          "</span></div>" +
+        '<div class="catalog-section surface-' +
+        g.key +
+        '">' +
+          '<div class="catalog-group-heading">' +
+            '<div class="catalog-group-title">' +
+              '<span class="surface-banner-badge surface-badge-' +
+              g.key +
+              '">' +
+              esc(g.badge) +
+              "</span>" +
+              "<h3>" +
+              esc(g.title) +
+              "</h3>" +
+            "</div>" +
+            "<span>" +
+            esc(g.subtitle) +
+            "</span>" +
+          "</div>" +
           '<div class="' +
           g.cls +
           '">' +
@@ -653,13 +668,9 @@ function renderLevers() {
   }
 }
 
-function legacyStudyFor(row) {
-  if (!row.legacy_catalog_id) return null;
-  const rec = recordById(row.legacy_catalog_id);
-  if (!rec) return null;
-  if (Array.isArray(rec.study) && rec.study.length) return { kind: "heatmap", rec };
-  if (Array.isArray(rec.matrix) && rec.matrix.length) return { kind: "table", rec };
-  return null;
+function parseNpFromRowLabel(label) {
+  const match = String(label || "").match(/\bnp\s*=\s*(\d+)/i);
+  return match ? Math.max(1, Number(match[1])) : 1;
 }
 
 function renderCtxNpMatrix(row) {
@@ -667,20 +678,19 @@ function renderCtxNpMatrix(row) {
   if (!m || !Array.isArray(m.rows) || !m.rows.length) {
     return "";
   }
-  const nums = [];
-  let measuredCount = 0;
-  let queuedCount = 0;
-  m.rows.forEach((r) =>
+  const hasMultiSlot = m.rows.some((r) => parseNpFromRowLabel(r.row) > 1);
+  const activeMode = hasMultiSlot && metric === "perreq" ? "perreq" : "aggregate";
+
+  const displayVals = [];
+  m.rows.forEach((r) => {
+    const np = parseNpFromRowLabel(r.row);
     (r.cells || []).forEach((c) => {
       if (typeof c.num === "number" && Number.isFinite(c.num) && c.num > 0) {
-        nums.push(c.num);
-        measuredCount++;
-      } else if (c.queued) {
-        queuedCount++;
+        displayVals.push(activeMode === "perreq" ? c.num / np : c.num);
       }
-    }),
-  );
-  const maxNum = Math.max(...nums, 1);
+    });
+  });
+  const maxNum = Math.max(...displayVals, 1);
 
   const head =
     "<tr><th>" +
@@ -693,30 +703,59 @@ function renderCtxNpMatrix(row) {
 
   const body = m.rows
     .map((r) => {
+      const np = parseNpFromRowLabel(r.row);
       const tds = (r.cells || [])
         .map((c) => {
           const hasNum = typeof c.num === "number" && Number.isFinite(c.num) && c.num > 0;
-          const style = hasNum
-            ? ' style="background:rgba(166,139,250,' +
-              (0.11 + 0.44 * (c.num / maxNum)).toFixed(2) +
-              ')"'
-            : "";
-          const cellVal = pickProdValue(c, "—");
-          let inner = '<span class="cell-cand">' + esc(cellVal) + "</span>";
-          if (c.sub) {
-            inner += '<span class="cell-sub">' + esc(c.sub) + "</span>";
+          if (!hasNum) {
+            const missText = pickProdValue(c, "—");
+            return (
+              '<td class="missing">' +
+              esc(missText) +
+              (c.sub ? "<small>" + esc(c.sub) + "</small>" : "") +
+              "</td>"
+            );
           }
-          const cellCls = hasNum
-            ? "ctxnp-cell"
-            : c.queued
-              ? "ctxnp-cell unmeasured queued"
-              : "ctxnp-cell unmeasured";
-          return '<td class="' + cellCls + '"' + style + ">" + inner + "</td>";
+          const shownNum = activeMode === "perreq" ? c.num / np : c.num;
+          const alpha = (0.14 + 0.62 * (shownNum / maxNum)).toFixed(2);
+          const primaryText = hasMultiSlot
+            ? shownNum.toFixed(1)
+            : pickProdValue(c, shownNum.toFixed(1));
+          const subText =
+            activeMode === "perreq" && np > 1
+              ? "per-slot (sum " + c.num.toFixed(1) + ")" + (c.sub ? " · " + c.sub : "")
+              : c.sub || "";
+          return (
+            '<td style="background:rgba(166,139,250,' +
+            alpha +
+            ')">' +
+            esc(primaryText) +
+            (subText ? "<small>" + esc(subText) + "</small>" : "") +
+            "</td>"
+          );
         })
         .join("");
       return "<tr><th>" + esc(r.row) + "</th>" + tds + "</tr>";
     })
     .join("");
+
+  const toggleHtml = hasMultiSlot
+    ? '<div class="segments" aria-label="Metric">' +
+        '<button data-control="metric" data-value="aggregate" class="' +
+        (activeMode === "aggregate" ? "active" : "") +
+        '">Aggregate (sum)</button>' +
+        '<button data-control="metric" data-value="perreq" class="' +
+        (activeMode === "perreq" ? "active" : "") +
+        '">Per-request</button>' +
+      "</div>"
+    : "";
+
+  const captionText =
+    (hasMultiSlot
+      ? (activeMode === "perreq"
+          ? "Per-request decode (tok/s) · "
+          : "Aggregate decode throughput (sum tok/s) · ")
+      : "") + (m.metric_note || "");
 
   return (
     '<div class="controls">' +
@@ -724,19 +763,12 @@ function renderCtxNpMatrix(row) {
       esc(m.row_axis || "Concurrency") +
       " × " +
       esc(m.col_axis || "Context") +
-      '</strong><div class="muted">' +
-      esc(m.metric_note || "") +
-      "</div>" +
-      (queuedCount > 0
-        ? '<span class="matrix-cov">' +
-          measuredCount +
-          " measured · " +
-          queuedCount +
-          " cells queued for collection (incl. d64k &amp; d128k)</span>"
-        : "") +
-      "</div>" +
+      "</strong></div>" +
+      toggleHtml +
     "</div>" +
-    '<div class="table-scroll"><table class="ctxnp-heatmap"><thead>' +
+    '<div class="table-scroll"><table class="heatmap"><caption>' +
+    esc(captionText) +
+    "</caption><thead>" +
     head +
     "</thead><tbody>" +
     body +
@@ -877,92 +909,44 @@ function openModelPopup(modelId) {
 
 function renderDetail() {
   if (!selected) return;
-  const legacy = legacyStudyFor(selected);
-  const tabsList = [
-    ["matrix", "ctx × np Matrix"],
-    ...(legacy ? [["legacy", "Historical v10 KV Study"]] : []),
-    ["notes", "Methodology & Notes"],
-  ];
-  if (!tabsList.some(([id]) => id === tab)) tab = "matrix";
-
-  let panelHtml = "";
   const prodInfo = productionTrackInfo();
-  if (tab === "matrix") {
-    const depthRows = (selected.depth_points || [])
-      .map(
-        (p) =>
-          "<tr><td>" +
-          esc(p.label) +
-          "</td><td>" +
-          esc(pickProdValue(p, "—")) +
-          "</td></tr>",
-      )
-      .join("");
-    panelHtml =
-      renderPromptBreakdown(selected) +
-      renderBandwidthStrip(selected) +
-      renderCtxNpMatrix(selected) +
-      "<h3>Key configurations summary</h3>" +
-      '<div class="table-scroll"><table class="data-table performance-grid">' +
-        "<thead><tr><th>Configuration / Context Cell</th><th>Production " +
-        esc(prodInfo.rawLabel) +
-        " (" +
-        esc(prodInfo.commit) +
-        " · " +
-        esc(prodInfo.build) +
-        ")</th></tr></thead>" +
-        "<tbody>" +
-        depthRows +
-        "</tbody></table></div>" +
-      facts([
-        ["Compute surface", selected.surface === "gpu" ? "AMD Instinct MI210 (64 GiB HBM2e)" : selected.surface === "cpu" ? "AMD EPYC 9655 (96C/192T DDR5-5600)" : "Hybrid MI210 + EPYC 9655"],
-        ["Weight quantization", selected.quant],
-        ["Acceleration / Recipe", selected.spec],
-        ["Prefill throughput", selected.prefill_display || "—"],
-        ["Memory footprint", selected.memory_display || "—"],
-        ["Verification status", selected.status === "in_flight" ? "In-flight engineering milestone" : selected.status === "pre_e22" ? "Pre-E22 baseline" : "Verified post-2026-11-29 E22"],
-      ]);
-  } else if (tab === "legacy" && legacy) {
-    if (legacy.kind === "heatmap") {
-      panelHtml =
-        "<h3>" + esc(legacy.rec.title) + "</h3>" +
-        "<p>" + esc(legacy.rec.detail) + "</p>" +
-        renderHeatmap(legacy.rec);
-    } else {
-      const cols = legacy.rec.matrix_columns || [];
-      const rowsHtml = (legacy.rec.matrix || [])
-        .map(
-          (r) =>
-            "<tr>" + r.map((c) => "<td>" + esc(c) + "</td>").join("") + "</tr>",
-        )
-        .join("");
-      panelHtml =
-        "<h3>" + esc(legacy.rec.title) + "</h3>" +
-        "<p>" + esc(legacy.rec.detail) + "</p>" +
-        '<div class="table-scroll"><table class="data-table"><thead><tr>' +
-        cols.map((c) => "<th>" + esc(c) + "</th>").join("") +
-        "</tr></thead><tbody>" +
-        rowsHtml +
-        "</tbody></table></div>";
-    }
-  } else {
-    panelHtml =
-      "<h3>Measurement discipline &amp; kernel source</h3>" +
-      "<p>" +
-      esc((catalog && catalog.prompt_sensitivity_note) || "") +
-      "</p>" +
-      '<details class="detail-accordion">' +
-        "<summary>Detailed verification receipts &amp; wave log</summary>" +
-        '<p class="note">' +
-        esc(selected.notes || selected.public_summary) +
-        "</p>" +
-      "</details>" +
-      facts([
-        ["Production kernel", prodInfo.tag + " (" + prodInfo.commit + " · " + prodInfo.build + ")"],
-        ["Hardware era", (catalog.era && catalog.era.label) || "E22 DDR5-5600"],
-        ["Kernel source", "github.com/pestopoppa/llama.cpp"],
-      ]);
-  }
+  const depthRows = (selected.depth_points || [])
+    .map(
+      (p) =>
+        "<tr><td>" +
+        esc(p.label) +
+        "</td><td>" +
+        esc(pickProdValue(p, "—")) +
+        "</td></tr>",
+    )
+    .join("");
+
+  const panelHtml =
+    renderCtxNpMatrix(selected) +
+    renderBandwidthStrip(selected) +
+    renderPromptBreakdown(selected) +
+    (depthRows
+      ? "<h3>Key configurations summary</h3>" +
+        '<div class="table-scroll"><table class="data-table performance-grid">' +
+          "<thead><tr><th>Configuration / Context Cell</th><th>Production " +
+          esc(prodInfo.rawLabel) +
+          " (" +
+          esc(prodInfo.commit) +
+          " · " +
+          esc(prodInfo.build) +
+          ")</th></tr></thead>" +
+          "<tbody>" +
+          depthRows +
+          "</tbody></table></div>"
+      : "") +
+    facts([
+      ["Compute surface", selected.surface === "gpu" ? "AMD Instinct MI210 (64 GiB HBM2e)" : selected.surface === "cpu" ? "AMD EPYC 9655 (96C/192T DDR5-5600)" : "Hybrid MI210 + EPYC 9655"],
+      ["Weight quantization", selected.quant],
+      ["Acceleration / Recipe", selected.spec],
+      ["Prefill throughput", selected.prefill_display || "—"],
+      ["Memory footprint", selected.memory_display || "—"],
+      ["Verification status", selected.status === "in_flight" ? "In-flight engineering milestone" : selected.status === "pre_e22" ? "Pre-E22 baseline" : "Verified post-2026-11-29 E22"],
+    ]);
 
   detail.innerHTML =
     '<div class="detail-heading">' +
@@ -976,29 +960,13 @@ function renderDetail() {
       esc(selected.spec) +
       ' · <a class="inline-link" href="' +
       esc(KERNEL_REPO_URL) +
-      '" target="_blank" rel="noopener noreferrer">Kernel GitHub ↗</a>' +
+      '" target="_blank" rel="noopener noreferrer">v11 on GitHub ↗</a>' +
       "</div>" +
       (selected.public_summary
         ? '<details class="detail-accordion compact"><summary>Detailed model summary</summary><p>' +
           esc(selected.public_summary) +
           "</p></details>"
         : "") +
-    "</div>" +
-    '<div class="tabs" role="tablist">' +
-      tabsList
-        .map(
-          ([id, label]) =>
-            '<button data-tab="' +
-            id +
-            '" class="' +
-            (tab === id ? "active" : "") +
-            '" role="tab" aria-selected="' +
-            (tab === id ? "true" : "false") +
-            '">' +
-            esc(label) +
-            "</button>",
-        )
-        .join("") +
     "</div>" +
     '<div class="panel">' +
       panelHtml +
