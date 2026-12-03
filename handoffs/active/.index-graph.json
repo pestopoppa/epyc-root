@@ -219,10 +219,10 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-03T10:24:55Z",
+  "generated_at": "2026-12-03T10:28:54Z",
   "inflow_summary": {
-    "closed_48h": 230,
-    "closed_7d": 468,
+    "closed_48h": 239,
+    "closed_7d": 476,
     "followup_48h": 10,
     "followup_7d": 60,
     "intake_48h": 60,
@@ -551,7 +551,7 @@
       "id": "INF-06",
       "inflow": {
         "closed_48h": 4,
-        "closed_7d": 23,
+        "closed_7d": 22,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 2,
@@ -808,7 +808,7 @@
         ]
       },
       "last_advanced": "2026-12-03",
-      "next_action": "GPU Kernel-BW track FROZEN (C27-r20-GPU 48b191b4c) for v11 merge; VATTN-ROOFLINE-5 closed; remaining boxes post-v11",
+      "next_action": "C27-r20-GPU (48b191b4c) PROMOTED in v11 (32a68f07a, 2026-12-03); MI210-BATCH-INVARIANCE-PROBE-1 & post-v11 boxes open",
       "open": 3,
       "priority": 0.8728,
       "priority_basis": {
@@ -983,28 +983,28 @@
       "track": "yarn context extension research"
     },
     {
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [
         "INF-06",
         "INF-50"
       ],
-      "closed": 351,
-      "closed_in_file": 15,
-      "dispatchable": 16,
+      "closed": 352,
+      "closed_in_file": 16,
+      "dispatchable": 15,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "kernel-champion-and-promotion.md",
       "id": "INF-65",
       "inflow": {
-        "closed_48h": 7,
-        "closed_7d": 34,
+        "closed_48h": 8,
+        "closed_7d": 35,
         "followup_48h": 1,
         "followup_7d": 21,
         "intake_48h": 0,
         "intake_7d": 2,
-        "open_followup_backed": 13,
+        "open_followup_backed": 12,
         "open_intake_backed": 3,
         "recent_followups": [
           {
@@ -1058,9 +1058,9 @@
           }
         ]
       },
-      "last_advanced": "2026-12-02",
-      "next_action": "Close MMID-UB-CEIL-2 (n_mats=32 perf gap/waiver) & C22-SIGNED-SERVING-MATRIX; Wave 4 MI210 & MMVF-I64-OFFSET closed",
-      "open": 16,
+      "last_advanced": "2026-12-03",
+      "next_action": "production-consolidated-v11 (32a68f07a/b10944) PROMOTED 2026-12-03; close C22-SIGNED-SERVING-MATRIX & remaining post-v11 boxes",
+      "open": 15,
       "priority": 0.9075,
       "priority_basis": {
         "basis": "T5 inference-ready best open item (I): CH-26b - re-measure the DS41-1017 noise floor on 49550eda5 before any DS41 judgement: `gat",
@@ -1188,7 +1188,7 @@
         ]
       },
       "last_advanced": "2026-12-02",
-      "next_action": "CPU Kernel-BW track FROZEN (C27-r7-cpu-final d8e3ccea4, 96T validated) for v11 merge; remaining open boxes are RT-7/post-v11",
+      "next_action": "C27-r7-cpu-final (d8e3ccea4) PROMOTED in v11 (32a68f07a, 2026-12-03); remaining open boxes are RT-7/post-v11",
       "open": 14,
       "priority": 0.9191,
       "priority_basis": {
@@ -1363,8 +1363,8 @@
       "handoff": "quantization-and-low-bit.md",
       "id": "INF-80",
       "inflow": {
-        "closed_48h": 9,
-        "closed_7d": 30,
+        "closed_48h": 10,
+        "closed_7d": 31,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 5,
@@ -1434,7 +1434,7 @@
       "track": "exl3 cpu mi210 implementation"
     },
     {
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 153,
       "blocked": 1,
       "blocked_by": [
@@ -1449,8 +1449,8 @@
       "handoff": "autokernel-akx-program.md",
       "id": "INF-82",
       "inflow": {
-        "closed_48h": 8,
-        "closed_7d": 15,
+        "closed_48h": 9,
+        "closed_7d": 16,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
@@ -1501,7 +1501,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-02",
+      "last_advanced": "2026-12-03",
       "next_action": "Run AKX-P2d W3 CPU floor, AKX-P3a confirmation rows (post-hold) & AKX-ALL-3..34",
       "open": 38,
       "priority": 0.0071,
@@ -1542,7 +1542,7 @@
         "recent_intakes": []
       },
       "last_advanced": "2026-12-03",
-      "next_action": "Hold until operator v11 cutover; C27-r7-cpu-final (d8e3ccea4) + C27-r20-GPU (48b191b4c) frozen & logged for unified merge",
+      "next_action": "production-consolidated-v11 (32a68f07a/b10944) PROMOTED & LIVE 2026-12-03; run V11-POST-PADDLE, V11-MI210-PREFILL-RUNBOOK & v12 CH-18",
       "open": 4,
       "priority": 0.0412,
       "priority_basis": {
@@ -1671,7 +1671,7 @@
       "track": "glm52 reviewer capability gates"
     },
     {
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 314,
       "blocked": 1,
       "blocked_by": [],
@@ -1683,8 +1683,8 @@
       "handoff": "autopilot-program.md",
       "id": "RTG-02",
       "inflow": {
-        "closed_48h": 6,
-        "closed_7d": 13,
+        "closed_48h": 7,
+        "closed_7d": 14,
         "followup_48h": 1,
         "followup_7d": 9,
         "intake_48h": 3,
@@ -1750,7 +1750,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-02",
+      "last_advanced": "2026-12-03",
       "next_action": "Carry the model-keyed preservation decision into the v11 qualification package.",
       "open": 80,
       "priority": 0.6763,
@@ -2081,7 +2081,7 @@
       "track": "session bus thin dispatcher"
     },
     {
-      "age_days": 2,
+      "age_days": 0,
       "archived_closed": 121,
       "blocked": 0,
       "blocked_by": [],
@@ -2093,8 +2093,8 @@
       "handoff": "stack-lifecycle-program.md",
       "id": "RTG-36",
       "inflow": {
-        "closed_48h": 4,
-        "closed_7d": 13,
+        "closed_48h": 5,
+        "closed_7d": 14,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -2153,7 +2153,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-01",
+      "last_advanced": "2026-12-03",
       "next_action": "Recompile stack_priors (OP-72) & reload for SCG-PRIORS-WARM-b; finish DRAFT-SEL-2; run SSU-F16 & SEC-ART-POST-f/d",
       "open": 21,
       "priority": 0.1387,
@@ -2282,7 +2282,7 @@
       "track": "kv prefix fork and paged attention"
     },
     {
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [
@@ -2296,8 +2296,8 @@
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "closed_48h": 14,
-        "closed_7d": 24,
+        "closed_48h": 18,
+        "closed_7d": 28,
         "followup_48h": 4,
         "followup_7d": 9,
         "intake_48h": 12,
@@ -2372,7 +2372,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-02",
+      "last_advanced": "2026-12-03",
       "next_action": "CODEMODE-AB-V2 r2 -> CODEMODE-REL-FLIP -> CM-2/CM-4/CM-5 (CM-3, CODEMODE-GUARDS/EFFECT closed); CM-COMPACT Step 2; DATAFILTER-8B",
       "open": 93,
       "priority": 0.9364,

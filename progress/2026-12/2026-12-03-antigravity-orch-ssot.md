@@ -1,0 +1,25 @@
+# Progress Report — 2026-12-03 (`antigravity-orch-ssot` / Session S3)
+
+## Summary
+Completed full non-inference S3 sprint across Waves 1–8 (`nice -n 19 taskset -c 20-23`, zero GPU / llama.cpp / live inference) covering AutoPilot readiness, CI regression repairs, compaction/orchestration polish, P0 security & supply-chain defenses, JAZ REPL/typed-decisions & FreeHand meter/timeout helpers, AKX Arbor receipt schema v2, offline KVQ Local Affine simulation + scale/SWA gates, and hub index maintenance.
+
+## Changes by Repository
+
+| Repo | Commit(s) | Scope | Verification |
+|------|-----------|-------|--------------|
+| `epyc-orchestrator` | `8018851b` | 2 CI regressions (`test_ev14f_known_null_corpus.py`, `test_harness_loop_skeleton.py`) + `ORCH-FOLD-CACHE-1` injectable `LLMPrimitives` summarizer seam & `/v1` `post_fold_prompt_tokens` usage metadata | `70/70` pytest PASS, `0` ruff |
+| `epyc-orchestrator` | `9e3043f1` | Migrated `src/autopilot_core/known_null_corpus.py` off removed `MetaOptimizer.detect_stagnation` + `HARNESS-TOOL-PREFIX-DIAG-1` + `HARNESS-NOOA-CONTEXT-API-1` | `43/43` pytest PASS, `0` ruff |
+| `epyc-orchestrator` | `5d07aaf9`, `e4d8a034` | `AP-29` episodic-only `KnowledgeDistiller` arm + `WP-15` offline KV-length replay scorer (`1.05×` speed-weighted fleet-mean cap) | `39/39` + `19/19` pytest PASS, `0` ruff |
+| `epyc-orchestrator` | `0d001f54` | Refreshed `stack_priors.yaml`, `model_descriptors.yaml`, `current_stack_summary.md` (`epyc-inference-research@81436640d`) + 31 `TD-34` edge-case tests | `74/74` pytest PASS, `0` ruff |
+| `epyc-orchestrator` | `e8030105` | `W-30` realized-state manifest acceptance test + `W-31` `--compare-env` heterogeneity check | `16/16` pytest PASS, `0` ruff |
+| `epyc-orchestrator` | `94c464f5` | 8 non-inference boxes: P11 (`SEC-TOOL-OUTPUT-ENVELOPE-AND-ATTEST-CANARY-1`), P12 (`SEC-PEER-NOTE-SANDWICH-AND-CANARY-1`), P13 (`AP-HERMETIC-EVAL-AND-VERIFIER-BLINDNESS-1`), P14 (`SEC-SUPPLYCHAIN-HERETIC-AND-GGUF-PIN-1`), P7 (`ORCH-JAZ-TYPED-INVOKE-AND-BUDGET-1`), P6 (`UFH-FREEHAND-METER-AND-TIMEOUT-1`), P5 (`AKX-ARBOR-RECEIPT-AND-ATTRIBUTION-1`), P4 (`KVQ-LOCAL-AFFINE-AND-SCALE-GATES-1`) | `394/394` pytest PASS, `0` ruff |
+| `epyc-inference-research` | `9203cbf21` | P5 `scripts/kernel_rnd/autokernel/arbor_receipt_schema.py` mirror + P4 `scripts/benchmark/kvq_local_affine_sim.py` offline K-bias simulation | `0` ruff (validated by `test_akx_arbor_receipt.py` & `test_kvq_local_affine_and_scale_gates.py`) |
+| `/mnt/raid0/llm/harness/opencode` | working tree | `UFH-21` compaction-laundering patch (`escapeRoleLabels`) + hostile-tool-output unit tests in `packages/core` & `packages/opencode` | Written; pending `bun` runtime (`bun` not installed in container) |
+| `epyc-root` | `cfcd10153..31389bbb8` | `AUTOFILE-PATH-RECONCILE` (`620694ebe`, `D9-ack`ed, `21/21` PASS), 8 `[x]` box closures (`31389bbb8`), 7 non-inference sub-box ticks (`0a4c92d10`), hub index regens, `:8100` view refreshes | `21/21` pytest PASS, `index_state.py --check` `0 problem(s)` |
+
+## Deferred Work (Named Blockers)
+- **Live-inference / post-relaunch verification** (`AP-ALFWORLD-SUITE`, `AP-ME-1`, `AP-67`, `AP-72`, `AP-29`, `WP-15`, `W-30`, `W-31`, `UFH14-LB2`, `HS-4-P6`, `WORKER-TASK-BRIEF`, `TD-34`): blocked on `autopilot-loop-hold` / `dispatch-stack-lifecycle-program` and second MI210 install.
+- **`UFH-21` `bun test` + live `/compact` probe**: blocked on `bun` / `node_modules` not installed in devcontainer.
+- **`SCRATCH-LEASE-P4`**: blocked on `SCRATCH-LEASE-P3` (live `cleanup_scratch` caller at `scripts/coordination/handoff_sessions.py:2026`).
+- **Wiki compilation sweep (Step 5)**: 188-source fleet-wide drift (`+133` added, `55` changed, `2` removed); deferred to dedicated operator wiki-compile pass to avoid advancing the shared `wiki/source_manifest.json` watermark past uncompiled S1/S2 sources.
+- **Dashboard `serving_scoreboard.json` / `amd-ai-lab` export**: S1/S2 minted new kernel stores (`c27r20`, `v11`, `c27r7-final`) after `serving_scoreboard.json`; refresh when S1/S2 finalize v11 scoreboard numbers.
