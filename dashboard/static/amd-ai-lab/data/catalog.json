@@ -306,9 +306,9 @@
                 "sub": "steady-state overlap \u00b7 8\u00d764k (512k KV)"
               },
               {
-                "value": "Exceeds 64 GiB",
-                "num": null,
-                "sub": "8\u00d7128k (1M KV) exceeds 64 GiB HBM2e"
+                "value": "100.7 sum",
+                "num": 100.7,
+                "sub": "steady-state overlap \u00b7 8\u00d7128k (1M unified KV)"
               }
             ]
           }
