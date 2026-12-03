@@ -1,10 +1,10 @@
 {
   "domains": {
     "inference-research-index.md": {
-      "blocked": 6,
-      "handoffs": 12,
-      "oldest_advance": "2026-11-30",
-      "open": 357
+      "blocked": 4,
+      "handoffs": 11,
+      "oldest_advance": "2026-12-01",
+      "open": 168
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -16,45 +16,76 @@
       "blocked": 1,
       "handoffs": 3,
       "oldest_advance": "2026-12-01",
-      "open": 91
+      "open": 90
     },
     "reviewer-control-plane-index.md": {
       "blocked": 0,
       "handoffs": 1,
-      "oldest_advance": "2026-12-01",
-      "open": 20
+      "oldest_advance": "2026-12-03",
+      "open": 17
     },
     "routing-and-optimization-index.md": {
-      "blocked": 10,
+      "blocked": 8,
       "handoffs": 9,
       "oldest_advance": "2026-12-01",
-      "open": 360
+      "open": 308
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
       "handoffs": 2,
       "oldest_advance": "2026-12-01",
-      "open": 95
+      "open": 92
     }
   },
   "duplicates": {},
   "handoffs": {
     "autokernel-akx-program.md": {
       "archived_closed": 153,
-      "blocked": 1,
-      "closed": 173,
-      "closed_in_file": 20,
+      "blocked": 0,
+      "closed": 200,
+      "closed_in_file": 47,
       "guarded": 0,
       "inflow": {
-        "closed_48h": 9,
-        "closed_7d": 15,
-        "followup_48h": 0,
-        "followup_7d": 0,
-        "intake_48h": 4,
+        "closed_48h": 30,
+        "closed_7d": 42,
+        "followup_48h": 15,
+        "followup_7d": 15,
+        "intake_48h": 3,
         "intake_7d": 7,
-        "open_followup_backed": 33,
-        "open_intake_backed": 5,
-        "recent_followups": [],
+        "open_followup_backed": 9,
+        "open_intake_backed": 2,
+        "recent_followups": [
+          {
+            "date": "2026-12-03",
+            "id": null,
+            "title": "AKX-P0d \u2014 base census for W1\u2013W6 on the current champion-of-record. [inference] \u00b7 done when: the \u2026",
+            "via": "handoffs(radar-triage): fold 109 + close 25 superseded b"
+          },
+          {
+            "date": "2026-12-03",
+            "id": null,
+            "title": "AKX-P1d \u2014 negative and positive controls. [inference] 2026-11-07 (AutoKernel): fixture half land\u2026",
+            "via": "handoffs(radar-triage): fold 109 + close 25 superseded b"
+          },
+          {
+            "date": "2026-12-03",
+            "id": null,
+            "title": "AKX-P2d \u2014 floors for every production workload [inference] at its production-optimal recipe, n \u2265\u2026",
+            "via": "handoffs(radar-triage): fold 109 + close 25 superseded b"
+          },
+          {
+            "date": "2026-12-03",
+            "id": null,
+            "title": "AKX-P2e \u2014 first live refuse-mode keep [inference] in a GPU campaign. \u00b7 done when: a granted GPU \u2026",
+            "via": "handoffs(radar-triage): fold 109 + close 25 superseded b"
+          },
+          {
+            "date": "2026-12-03",
+            "id": null,
+            "title": "AKX-ALL-3: GPU measurements take the q3 CPU-region claim. [inference] Checked 2026-11-07 (AutoKe\u2026",
+            "via": "handoffs(radar-triage): fold 109 + close 25 superseded b"
+          }
+        ],
         "recent_intakes": [
           {
             "date": "2026-12-03",
@@ -99,7 +130,7 @@
         ]
       },
       "last_advanced": "2026-12-03",
-      "open": 37,
+      "open": 11,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -113,19 +144,37 @@
     "autokernel-loop.md": {
       "archived_closed": 1269,
       "blocked": 0,
-      "closed": 1290,
-      "closed_in_file": 21,
+      "closed": 1331,
+      "closed_in_file": 62,
       "guarded": 0,
       "inflow": {
-        "closed_48h": 4,
-        "closed_7d": 22,
-        "followup_48h": 0,
-        "followup_7d": 1,
-        "intake_48h": 2,
+        "closed_48h": 52,
+        "closed_7d": 73,
+        "followup_48h": 3,
+        "followup_7d": 4,
+        "intake_48h": 1,
         "intake_7d": 6,
-        "open_followup_backed": 39,
-        "open_intake_backed": 6,
+        "open_followup_backed": 2,
+        "open_intake_backed": 3,
         "recent_followups": [
+          {
+            "date": "2026-12-03",
+            "id": "AKU-13",
+            "title": "[inference] Run an end-to-end campaign that stops at a validated package with zero production wr\u2026",
+            "via": "handoffs(radar-triage): fold 109 + close 25 superseded b"
+          },
+          {
+            "date": "2026-12-03",
+            "id": "AKU-14",
+            "title": "[inference] Run the real restart/crash/resource-preemption/tamper campaign rehearsal. Fixture an\u2026",
+            "via": "handoffs(radar-triage): fold 109 + close 25 superseded b"
+          },
+          {
+            "date": "2026-12-03",
+            "id": "AK-ASM-I8GEMM-PERCHANNEL",
+            "title": "[inference] [non-inference then inference] Follow-up to AK-ASM-PORT-I8GEMM-C13 (operator 2026-11\u2026",
+            "via": "handoffs(radar-triage): fold 109 + close 25 superseded b"
+          },
           {
             "date": "2026-11-29",
             "id": null,
@@ -176,8 +225,8 @@
           }
         ]
       },
-      "last_advanced": "2026-12-02",
-      "open": 45,
+      "last_advanced": "2026-12-03",
+      "open": 5,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -186,7 +235,7 @@
       },
       "row_id": "INF-06",
       "state": "active",
-      "total": 1335
+      "total": 1336
     },
     "autopilot-program.md": {
       "archived_closed": 314,
@@ -195,7 +244,7 @@
       "closed_in_file": 19,
       "guarded": 0,
       "inflow": {
-        "closed_48h": 14,
+        "closed_48h": 10,
         "closed_7d": 21,
         "followup_48h": 1,
         "followup_7d": 9,
@@ -281,7 +330,7 @@
       "closed_in_file": 5,
       "guarded": 0,
       "inflow": {
-        "closed_48h": 5,
+        "closed_48h": 0,
         "closed_7d": 5,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -308,24 +357,64 @@
     "churn-pipeline.md": {
       "archived_closed": 102,
       "blocked": 0,
-      "closed": 122,
-      "closed_in_file": 20,
+      "closed": 129,
+      "closed_in_file": 27,
       "guarded": 0,
       "inflow": {
-        "closed_48h": 8,
-        "closed_7d": 21,
-        "followup_48h": 0,
-        "followup_7d": 0,
-        "intake_48h": 0,
-        "intake_7d": 0,
-        "open_followup_backed": 25,
+        "closed_48h": 7,
+        "closed_7d": 26,
+        "followup_48h": 13,
+        "followup_7d": 13,
+        "intake_48h": 1,
+        "intake_7d": 1,
+        "open_followup_backed": 18,
         "open_intake_backed": 1,
-        "recent_followups": [],
-        "recent_intakes": []
+        "recent_followups": [
+          {
+            "date": "2026-12-03",
+            "id": null,
+            "title": "Sub-quarter packing [non-inference]: rows sized under one CPU quarter are not packed several-per\u2026",
+            "via": "handoffs(radar-triage): fold 109 + close 25 superseded b"
+          },
+          {
+            "date": "2026-12-03",
+            "id": "PIPE-EVE-RAM-MARGIN",
+            "title": "[non-inference] Raise RAM margin from 64 to 100 GiB with `ram_gib` injection. [no-belief: toolin\u2026",
+            "via": "handoffs(radar-triage): fold 109 + close 25 superseded b"
+          },
+          {
+            "date": "2026-12-03",
+            "id": null,
+            "title": "1 half-cleaned worktree dir remains [non-inference]: /mnt/raid0/llm/worktrees/noninf-20260924/ (\u2026",
+            "via": "handoffs(radar-triage): fold 109 + close 25 superseded b"
+          },
+          {
+            "date": "2026-12-03",
+            "id": null,
+            "title": "Dirty/unlanded trees under tmp/ and autokernel/ never processed [non-inference] by the reclaim. \u2026",
+            "via": "handoffs(radar-triage): fold 109 + close 25 superseded b"
+          },
+          {
+            "date": "2026-12-03",
+            "id": "KEEPER-DRAIN-HOLDS-GPU",
+            "title": "[non-inference] A multi-quarter row needing gpu-quiet+q2+q3 (inf75 W3) put the keeper into DRAIN\u2026",
+            "via": "handoffs(radar-triage): fold 109 + close 25 superseded b"
+          }
+        ],
+        "recent_intakes": [
+          {
+            "date": "2026-12-03",
+            "id": "JEV-3",
+            "intakes": [
+              "intake-2604"
+            ],
+            "title": "[non-inference] [M] REPLACE the regex failure classifier (`rowflow/publish_row.py:82-104`, `UNKN\u2026"
+          }
+        ]
       },
-      "last_advanced": "2026-12-01",
+      "last_advanced": "2026-12-03",
       "needs_owner": 1,
-      "open": 26,
+      "open": 19,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -343,8 +432,8 @@
       "closed_in_file": 14,
       "guarded": 0,
       "inflow": {
-        "closed_48h": 8,
-        "closed_7d": 16,
+        "closed_48h": 5,
+        "closed_7d": 14,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -384,11 +473,11 @@
       "frozen": 1,
       "guarded": 0,
       "inflow": {
-        "closed_48h": 2,
+        "closed_48h": 0,
         "closed_7d": 5,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 1,
+        "intake_48h": 0,
         "intake_7d": 1,
         "open_followup_backed": 10,
         "open_intake_backed": 2,
@@ -418,18 +507,18 @@
     "cpu-decode-roofline-program.md": {
       "archived_closed": 161,
       "blocked": 0,
-      "closed": 196,
-      "closed_in_file": 35,
+      "closed": 205,
+      "closed_in_file": 44,
       "guarded": 0,
       "inflow": {
-        "closed_48h": 23,
-        "closed_7d": 36,
+        "closed_48h": 18,
+        "closed_7d": 45,
         "followup_48h": 3,
         "followup_7d": 5,
-        "intake_48h": 1,
+        "intake_48h": 0,
         "intake_7d": 9,
-        "open_followup_backed": 10,
-        "open_intake_backed": 4,
+        "open_followup_backed": 5,
+        "open_intake_backed": 0,
         "recent_followups": [
           {
             "date": "2026-12-02",
@@ -507,8 +596,8 @@
           }
         ]
       },
-      "last_advanced": "2026-12-02",
-      "open": 14,
+      "last_advanced": "2026-12-03",
+      "open": 5,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -522,18 +611,18 @@
     "deepseek-v41-flash-evaluation.md": {
       "archived_closed": 112,
       "blocked": 0,
-      "closed": 130,
-      "closed_in_file": 18,
+      "closed": 217,
+      "closed_in_file": 105,
       "guarded": 0,
       "inflow": {
-        "closed_48h": 14,
-        "closed_7d": 20,
+        "closed_48h": 88,
+        "closed_7d": 104,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 4,
+        "intake_48h": 3,
         "intake_7d": 6,
-        "open_followup_backed": 84,
-        "open_intake_backed": 20,
+        "open_followup_backed": 6,
+        "open_intake_backed": 11,
         "recent_followups": [],
         "recent_intakes": [
           {
@@ -575,9 +664,8 @@
           }
         ]
       },
-      "last_advanced": "2026-12-02",
-      "needs_owner": 2,
-      "open": 104,
+      "last_advanced": "2026-12-03",
+      "open": 17,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -595,7 +683,7 @@
       "closed_in_file": 38,
       "guarded": 0,
       "inflow": {
-        "closed_48h": 33,
+        "closed_48h": 5,
         "closed_7d": 37,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -643,11 +731,11 @@
       "closed_in_file": 23,
       "guarded": 1,
       "inflow": {
-        "closed_48h": 7,
-        "closed_7d": 21,
+        "closed_48h": 6,
+        "closed_7d": 22,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 2,
+        "intake_48h": 1,
         "intake_7d": 6,
         "open_followup_backed": 23,
         "open_intake_backed": 6,
@@ -711,78 +799,83 @@
     "harness-program.md": {
       "archived_closed": 280,
       "blocked": 1,
-      "closed": 313,
-      "closed_in_file": 33,
-      "frozen": 14,
+      "closed": 330,
+      "closed_in_file": 50,
       "guarded": 0,
       "inflow": {
-        "closed_48h": 18,
-        "closed_7d": 28,
-        "followup_48h": 4,
-        "followup_7d": 9,
-        "intake_48h": 12,
-        "intake_7d": 19,
-        "open_followup_backed": 74,
+        "closed_48h": 27,
+        "closed_7d": 46,
+        "followup_48h": 39,
+        "followup_7d": 44,
+        "intake_48h": 14,
+        "intake_7d": 23,
+        "open_followup_backed": 71,
         "open_intake_backed": 18,
         "recent_followups": [
           {
-            "date": "2026-12-02",
-            "id": "ORCH-FOLD-CACHE-1",
-            "title": "[non-inference] Upgrade `src/context_compression.py` and `src/api/routes/openai_compat.py` behin\u2026",
-            "via": "docs(harness): file approved unified harnessing roadmap "
-          },
-          {
-            "date": "2026-12-02",
-            "id": "UFH-CLIENT-SPIKE-1",
-            "title": "[inference] Run a 1-day CLI client spike comparing OpenCode vs. Pi vs. a Hermes upstream delta c\u2026",
-            "via": "docs(harness): file approved unified harnessing roadmap "
-          },
-          {
-            "date": "2026-12-02",
-            "id": "UFH-OFFLINE-LOOP-SPEC-1",
-            "title": "[non-inference] Draft the lightweight governance and architecture spec (`docs/design/ufh-cloud-o\u2026",
-            "via": "docs(harness): file approved unified harnessing roadmap "
-          },
-          {
-            "date": "2026-12-02",
-            "id": "UFH-OFFLINE-LOOP-BUILD-1",
-            "title": "[non-inference] Build and dry-run the Track B MVP runner inside `epyc-orchestrator/src/harness_l\u2026",
-            "via": "docs(harness): file approved unified harnessing roadmap "
-          },
-          {
-            "date": "2026-12-01",
+            "date": "2026-12-03",
             "id": null,
-            "title": "UFH14-B1h \u2014 enable decision for provisional_answer (UFH14-B1e). (filed 2026-12-01, follow-up ena\u2026",
-            "via": "wrap-up(#36): close DRAFT-HEAD-SVD-WIRE, CS-21, UFH14-B1"
+            "title": "HS-TD-1 \u2014 Pre-dispatch classification (risk/intent over a closed set). [non-inference] One typed\u2026",
+            "via": "handoffs(radar-triage): fold 109 + close 25 superseded b"
+          },
+          {
+            "date": "2026-12-03",
+            "id": null,
+            "title": "HS-TD-2 \u2014 Per-turn self-check (noul). [inference] Ask whether the turn satisfied the task before\u2026",
+            "via": "handoffs(radar-triage): fold 109 + close 25 superseded b"
+          },
+          {
+            "date": "2026-12-03",
+            "id": "UFH14-B-7",
+            "title": "[non-inference] Compare RLM budget constants against ours (`ORCHESTRATOR_REPL_TURN_N_TOKENS`, sw\u2026",
+            "via": "handoffs(radar-triage): fold 109 + close 25 superseded b"
+          },
+          {
+            "date": "2026-12-03",
+            "id": null,
+            "title": "Gate: taskflow r7 (strong briefs) vs r6 (no briefs), same 8 tasks. [inference] Pipeline-mgmt sen\u2026",
+            "via": "handoffs(radar-triage): fold 109 + close 25 superseded b"
+          },
+          {
+            "date": "2026-12-03",
+            "id": null,
+            "title": "Plan, then build behind a default-off flag [inference] (worker_task_brief): map the brief fields\u2026",
+            "via": "handoffs(radar-triage): fold 109 + close 25 superseded b"
           }
         ],
         "recent_intakes": [
           {
             "date": "2026-12-03",
-            "id": "SEC-TOOL-OUTPUT-ENVELOPE-AND-ATTEST-CANARY-1",
-            "intakes": [],
-            "title": "[non-inference] Implement P0 reverse-prompt-injection and multi-surface defenses (intakes 3364-3\u2026"
-          },
-          {
-            "date": "2026-12-03",
-            "id": "UFH-FREEHAND-METER-AND-TIMEOUT-1",
-            "intakes": [],
-            "title": "[non-inference] Port ONLY the model-tier-safe mechanisms from FreeHand (arXiv 2612.02442, intake\u2026"
-          },
-          {
-            "date": "2026-12-03",
-            "id": "ORCH-JAZ-TYPED-INVOKE-AND-BUDGET-1",
-            "intakes": [],
-            "title": "[non-inference] Adapt JAZ's three operator-requested patterns (arXiv 2609.26891, intakes 3351-33\u2026"
-          },
-          {
-            "date": "2026-12-03",
-            "id": "SEC-PEER-NOTE-SANDWICH-AND-CANARY-1",
+            "id": "UFH14-B-8",
             "intakes": [
-              "intake-3383",
-              "intake-3367"
+              "intake-537"
             ],
-            "title": "[non-inference] Implement multi-agent peer-note rule-erosion defenses (arXiv 2612.04114, intake-\u2026"
+            "title": "[non-inference] **Run the repaired RTE-Prefix live A/B and semantic gate** under a granted infer\u2026"
+          },
+          {
+            "date": "2026-12-03",
+            "id": null,
+            "intakes": [
+              "intake-2789"
+            ],
+            "title": "CM-COMPACT \u2014 compact code-mode prompt A/B (intake-2789). [non-inference] Step 1 (no inference): \u2026"
+          },
+          {
+            "date": "2026-12-03",
+            "id": null,
+            "intakes": [
+              "intake-2680"
+            ],
+            "title": "CM-5 \u2014 Addressable result handles and a branch-replayed store/load. [inference] After the CODEMO\u2026"
+          },
+          {
+            "date": "2026-12-03",
+            "id": "PFXC-SAVE-2",
+            "intakes": [
+              "intake-2823",
+              "intake-2800"
+            ],
+            "title": "[non-inference] [code] Forward-port, one feature per commit on a fresh `llama.cpp-experimental` \u2026"
           },
           {
             "date": "2026-12-03",
@@ -793,7 +886,7 @@
         ]
       },
       "last_advanced": "2026-12-03",
-      "open": 91,
+      "open": 88,
       "owner_index": "user-facing-harness-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -807,17 +900,17 @@
     "kernel-champion-and-promotion.md": {
       "archived_closed": 336,
       "blocked": 0,
-      "closed": 352,
-      "closed_in_file": 16,
+      "closed": 356,
+      "closed_in_file": 20,
       "guarded": 0,
       "inflow": {
-        "closed_48h": 8,
-        "closed_7d": 34,
+        "closed_48h": 6,
+        "closed_7d": 37,
         "followup_48h": 1,
         "followup_7d": 21,
         "intake_48h": 0,
         "intake_7d": 2,
-        "open_followup_backed": 12,
+        "open_followup_backed": 8,
         "open_intake_backed": 3,
         "recent_followups": [
           {
@@ -872,7 +965,7 @@
         ]
       },
       "last_advanced": "2026-12-03",
-      "open": 15,
+      "open": 11,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -926,31 +1019,49 @@
     },
     "kv-cache-program.md": {
       "archived_closed": 450,
-      "blocked": 7,
-      "closed": 474,
-      "closed_in_file": 24,
+      "blocked": 5,
+      "closed": 521,
+      "closed_in_file": 71,
       "guarded": 0,
       "inflow": {
-        "closed_48h": 9,
-        "closed_7d": 18,
-        "followup_48h": 0,
-        "followup_7d": 2,
-        "intake_48h": 1,
+        "closed_48h": 47,
+        "closed_7d": 65,
+        "followup_48h": 21,
+        "followup_7d": 23,
+        "intake_48h": 0,
         "intake_7d": 4,
-        "open_followup_backed": 80,
-        "open_intake_backed": 13,
+        "open_followup_backed": 35,
+        "open_intake_backed": 11,
         "recent_followups": [
           {
-            "date": "2026-12-01",
+            "date": "2026-12-03",
             "id": null,
-            "title": "KPF-64.3-REDESIGN \u2014 EB/F/FB redesign (filed 2026-10-24; adopted 2026-10-25). The 2026-11-02 audi\u2026",
-            "via": "wrap-up #21: close 6 boxes (1287->1281) + C27-r2 lossles"
+            "title": "KPF-13.1 \u2014 drafter restore vs re-prefill A/B at the fork point. [inference] On the P1 build with\u2026",
+            "via": "handoffs(radar-triage): fold 109 + close 25 superseded b"
           },
           {
-            "date": "2026-11-28",
-            "id": "KPF-PRESSURE-RESTORE-27B-PEER-GATE",
-            "title": "[inference] Compare isolated C22 idle-cache recovery with the incumbent on the 27B MI210 unified\u2026",
-            "via": "Reconcile C22 result verdicts, follow-up and merge prove"
+            "date": "2026-12-03",
+            "id": null,
+            "title": "KPF-17: tests. [inference] Model: Qwen3.5-0.8B Q8 for the partial-restore conformance, with sour\u2026",
+            "via": "handoffs(radar-triage): fold 109 + close 25 superseded b"
+          },
+          {
+            "date": "2026-12-03",
+            "id": null,
+            "title": "KPF-19.1 \u2014 explicit drafter restore before any rebase that takes #30514. [inference] Today ckpt.\u2026",
+            "via": "handoffs(radar-triage): fold 109 + close 25 superseded b"
+          },
+          {
+            "date": "2026-12-03",
+            "id": null,
+            "title": "KPF-26: P2 gate. [inference] Replay a real fan-out (an HS-19 scouting round or a delegate wave) \u2026",
+            "via": "handoffs(radar-triage): fold 109 + close 25 superseded b"
+          },
+          {
+            "date": "2026-12-03",
+            "id": null,
+            "title": "KPF-30: measure the mixed-block fraction. [inference] Add a debug counter to KVU-19a's block-liv\u2026",
+            "via": "handoffs(radar-triage): fold 109 + close 25 superseded b"
           }
         ],
         "recent_intakes": [
@@ -989,8 +1100,8 @@
           }
         ]
       },
-      "last_advanced": "2026-12-01",
-      "open": 86,
+      "last_advanced": "2026-12-03",
+      "open": 41,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1004,23 +1115,63 @@
     "long-context-program.md": {
       "archived_closed": 138,
       "blocked": 0,
-      "closed": 140,
-      "closed_in_file": 2,
+      "closed": 145,
+      "closed_in_file": 7,
       "guarded": 0,
       "inflow": {
-        "closed_48h": 1,
-        "closed_7d": 1,
-        "followup_48h": 0,
-        "followup_7d": 0,
-        "intake_48h": 0,
-        "intake_7d": 0,
-        "open_followup_backed": 29,
-        "open_intake_backed": 6,
-        "recent_followups": [],
-        "recent_intakes": []
+        "closed_48h": 5,
+        "closed_7d": 6,
+        "followup_48h": 7,
+        "followup_7d": 7,
+        "intake_48h": 1,
+        "intake_7d": 1,
+        "open_followup_backed": 25,
+        "open_intake_backed": 5,
+        "recent_followups": [
+          {
+            "date": "2026-12-03",
+            "id": null,
+            "title": "DS-F1 \u2014 KVCOMM feasibility fork [inference]: after [attention-matching-kv-compaction.md](long-co\u2026",
+            "via": "handoffs(radar-triage): fold 109 + close 25 superseded b"
+          },
+          {
+            "date": "2026-12-03",
+            "id": null,
+            "title": "S8 autopilot exploration [inference]: sweep keep_ratio and layer_weights per production role; pe\u2026",
+            "via": "handoffs(radar-triage): fold 109 + close 25 superseded b"
+          },
+          {
+            "date": "2026-12-03",
+            "id": null,
+            "title": "S9 orchestrator auto-trigger [non-inference]: blocked until S8 produces stable role profiles. Wi\u2026",
+            "via": "handoffs(radar-triage): fold 109 + close 25 superseded b"
+          },
+          {
+            "date": "2026-12-03",
+            "id": null,
+            "title": "W1 \u2014 D2 PR spearhead [non-inference] (1\u20132 weeks; specced in llama-cpp-dsa-contribution.md): the \u2026",
+            "via": "handoffs(radar-triage): fold 109 + close 25 superseded b"
+          },
+          {
+            "date": "2026-12-03",
+            "id": null,
+            "title": "K31 (P3, audits) \u2014 Expected-Attention server wiring + DSA prompt-path audit [non-inference]: (a)\u2026",
+            "via": "handoffs(radar-triage): fold 109 + close 25 superseded b"
+          }
+        ],
+        "recent_intakes": [
+          {
+            "date": "2026-12-03",
+            "id": null,
+            "intakes": [
+              "intake-1334"
+            ],
+            "title": "S8-c recency reservation (third S8 axis) [inference]: add keep_recent / recency_ratio to llama_k\u2026"
+          }
+        ]
       },
-      "last_advanced": "2026-12-01",
-      "open": 35,
+      "last_advanced": "2026-12-03",
+      "open": 30,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1038,11 +1189,11 @@
       "closed_in_file": 17,
       "guarded": 0,
       "inflow": {
-        "closed_48h": 8,
+        "closed_48h": 0,
         "closed_7d": 16,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 1,
+        "intake_48h": 0,
         "intake_7d": 6,
         "open_followup_backed": 22,
         "open_intake_backed": 5,
@@ -1108,19 +1259,19 @@
     "model-evaluation-queue.md": {
       "archived_closed": 134,
       "blocked": 1,
-      "closed": 150,
-      "closed_in_file": 16,
+      "closed": 151,
+      "closed_in_file": 17,
       "frozen": 1,
       "guarded": 0,
       "inflow": {
-        "closed_48h": 9,
+        "closed_48h": 1,
         "closed_7d": 16,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 3,
         "intake_7d": 9,
         "open_followup_backed": 21,
-        "open_intake_backed": 15,
+        "open_intake_backed": 14,
         "recent_followups": [],
         "recent_intakes": [
           {
@@ -1167,8 +1318,8 @@
           }
         ]
       },
-      "last_advanced": "2026-12-01",
-      "open": 35,
+      "last_advanced": "2026-12-03",
+      "open": 34,
       "owner_index": "research-evaluation-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1182,18 +1333,18 @@
     "numa-placement-and-contention.md": {
       "archived_closed": 248,
       "blocked": 0,
-      "closed": 250,
-      "closed_in_file": 2,
+      "closed": 251,
+      "closed_in_file": 3,
       "guarded": 0,
       "inflow": {
-        "closed_48h": 0,
-        "closed_7d": 1,
+        "closed_48h": 1,
+        "closed_7d": 2,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 2,
         "intake_7d": 2,
         "open_followup_backed": 7,
-        "open_intake_backed": 1,
+        "open_intake_backed": 0,
         "recent_followups": [
           {
             "date": "2026-11-30",
@@ -1221,8 +1372,8 @@
           }
         ]
       },
-      "last_advanced": "2026-11-30",
-      "open": 8,
+      "last_advanced": "2026-12-03",
+      "open": 7,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1236,18 +1387,18 @@
     "quantization-and-low-bit.md": {
       "archived_closed": 72,
       "blocked": 0,
-      "closed": 104,
-      "closed_in_file": 32,
+      "closed": 109,
+      "closed_in_file": 37,
       "guarded": 0,
       "inflow": {
-        "closed_48h": 10,
-        "closed_7d": 31,
+        "closed_48h": 9,
+        "closed_7d": 35,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 5,
+        "intake_48h": 4,
         "intake_7d": 12,
-        "open_followup_backed": 15,
-        "open_intake_backed": 7,
+        "open_followup_backed": 12,
+        "open_intake_backed": 6,
         "recent_followups": [],
         "recent_intakes": [
           {
@@ -1291,7 +1442,7 @@
         ]
       },
       "last_advanced": "2026-12-03",
-      "open": 22,
+      "open": 18,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1300,25 +1451,73 @@
       },
       "row_id": "INF-80",
       "state": "active",
-      "total": 126
+      "total": 127
     },
     "reviewer-control-plane.md": {
       "archived_closed": 102,
       "blocked": 0,
-      "closed": 110,
-      "closed_in_file": 8,
+      "closed": 113,
+      "closed_in_file": 11,
       "guarded": 0,
       "inflow": {
-        "closed_48h": 0,
-        "closed_7d": 7,
-        "followup_48h": 0,
-        "followup_7d": 0,
-        "intake_48h": 0,
-        "intake_7d": 1,
-        "open_followup_backed": 16,
-        "open_intake_backed": 4,
-        "recent_followups": [],
+        "closed_48h": 3,
+        "closed_7d": 10,
+        "followup_48h": 14,
+        "followup_7d": 14,
+        "intake_48h": 2,
+        "intake_7d": 3,
+        "open_followup_backed": 14,
+        "open_intake_backed": 3,
+        "recent_followups": [
+          {
+            "date": "2026-12-03",
+            "id": null,
+            "title": "GC-1a \u2014 Strict-IF / typed-emission claim-grade gate (P-REV-1) [inference]: rerun on the approved\u2026",
+            "via": "handoffs(radar-triage): fold 109 + close 25 superseded b"
+          },
+          {
+            "date": "2026-12-03",
+            "id": null,
+            "title": "GC-2a \u2014 Rubric-authoring claim-grade/repair gate [inference]: broaden the task set against front\u2026",
+            "via": "handoffs(radar-triage): fold 109 + close 25 superseded b"
+          },
+          {
+            "date": "2026-12-03",
+            "id": null,
+            "title": "HG-4 \u2014 Escalation-precision human-audit protocol [non-inference]: sampling rate + operator caden\u2026",
+            "via": "handoffs(radar-triage): fold 109 + close 25 superseded b"
+          },
+          {
+            "date": "2026-12-03",
+            "id": null,
+            "title": "HG-9 \u2014 Detect/repair split topology (operator idea 2026-09-17) [inference]: small models REVIEW \u2026",
+            "via": "handoffs(radar-triage): fold 109 + close 25 superseded b"
+          },
+          {
+            "date": "2026-12-03",
+            "id": null,
+            "title": "LB-4 \u2014 Paired throughput A/B per policy [inference] under P-AB-1 + P-SPEED-OBJ (task-rate axis, \u2026",
+            "via": "handoffs(radar-triage): fold 109 + close 25 superseded b"
+          }
+        ],
         "recent_intakes": [
+          {
+            "date": "2026-12-03",
+            "id": null,
+            "intakes": [
+              "intake-836"
+            ],
+            "title": "GC-3a \u2014 Why-diagnosis corpus/claim-grade gate [inference]: retest on corpus-v1 after P-REV-1 sig\u2026"
+          },
+          {
+            "date": "2026-12-03",
+            "id": null,
+            "intakes": [
+              "intake-837",
+              "intake-836"
+            ],
+            "title": "RM-6 \u2014 RA-8 field-order A/B [inference] (evidence-first vs verdict-first GBNF) on the leading ar\u2026"
+          },
           {
             "date": "2026-11-30",
             "id": "RCP-CONTROL-TWO-REGIME-1",
@@ -1331,9 +1530,9 @@
           }
         ]
       },
-      "last_advanced": "2026-12-01",
-      "needs_owner": 20,
-      "open": 20,
+      "last_advanced": "2026-12-03",
+      "needs_owner": 17,
+      "open": 17,
       "owner_index": "reviewer-control-plane-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1344,104 +1543,6 @@
       "state": "active",
       "total": 130
     },
-    "rocm-kernel-authoring.md": {
-      "archived_closed": 518,
-      "blocked": 0,
-      "closed": 553,
-      "closed_in_file": 35,
-      "guarded": 0,
-      "inflow": {
-        "closed_48h": 13,
-        "closed_7d": 43,
-        "followup_48h": 1,
-        "followup_7d": 10,
-        "intake_48h": 8,
-        "intake_7d": 20,
-        "open_followup_backed": 2,
-        "open_intake_backed": 1,
-        "recent_followups": [
-          {
-            "date": "2026-12-02",
-            "id": "S1-GDN-READ-GETROWS-ELIDE",
-            "title": "[inference] Elide read-side GET_ROWS recurrent conv and SSM state copies directly inside gdn-sub\u2026",
-            "via": "S1 Wave 20 wrap-up (Checkpoint #11): progress shard + ro"
-          },
-          {
-            "date": "2026-11-30",
-            "id": "C25-RF7-V2-SHARED-KV",
-            "title": "[inference] Design and implement RF7-v2 shared-KV multi-tile streaming verify FA (eliminating th\u2026",
-            "via": "wrap-up checkpoint #1: C25 GPU wave 1 (PR #32215, RF7 PR"
-          },
-          {
-            "date": "2026-11-30",
-            "id": "C25-TAILFUSE3-RMSNORM-KVCONCAT",
-            "title": "[inference] Complete the second tail-fusion wave split from C24-TAILFUSE2-REHAB (e75eea124 lande\u2026",
-            "via": "wrap-up checkpoint #1: C25 GPU wave 1 (PR #32215, RF7 PR"
-          },
-          {
-            "date": "2026-11-29",
-            "id": "C22-I8PC-STAGE-TIMING",
-            "title": "[inference] Measure matched resident unpack plus H20 versus direct packed-to-F16 staging on the \u2026",
-            "via": "Record corrected live-context fidelity and ready native "
-          },
-          {
-            "date": "2026-11-29",
-            "id": "C22-I8PC-STAGE-ORACLE",
-            "title": "[inference] Compare extracted exact-parent I8PC unpack/H20 operators with fused packed-to-F16 st\u2026",
-            "via": "Record signed CPU accuracy and bounded post-R5 kernel ch"
-          }
-        ],
-        "recent_intakes": [
-          {
-            "date": "2026-12-03",
-            "id": "INK2-GDN-FUSION-AUDIT-AND-DEPTHMIX-1",
-            "intakes": [
-              "intake-3336",
-              "intake-3335"
-            ],
-            "title": "[non-inference] Audit epyc-llama ggml/src/ggml-cuda/ggml-cuda.cu:2930-3125 and ssm-conv.cu to de\u2026"
-          },
-          {
-            "date": "2026-12-03",
-            "id": "INK2-GDN-FUSION-AUDIT-AND-DEPTHMIX-1",
-            "intakes": [
-              "intake-3336",
-              "intake-3335"
-            ],
-            "title": "[non-inference] Audit epyc-llama ggml/src/ggml-cuda/ggml-cuda.cu:2930-3125 and ssm-conv.cu to de\u2026"
-          },
-          {
-            "date": "2026-12-02",
-            "id": "GPU-BW-ROCM-CLOCKS-RECEIPT-1",
-            "intakes": [],
-            "title": "[non-inference] Add mandatory read-only rocm-smi (--showclocks --showpower --showtemp --json) mc\u2026"
-          },
-          {
-            "date": "2026-12-02",
-            "id": "AKX-LOOM-GFX90A-WITNESS-1",
-            "intakes": [],
-            "title": "[non-inference] Install ROCm/hrx-system Loom (5fbb30ba) into an isolated Python 3.12+ venv on ou\u2026"
-          },
-          {
-            "date": "2026-12-02",
-            "id": "MMVQ-GCN-NWARPS-NONQ8-1",
-            "intakes": [],
-            "title": "[inference] Run a bounded paired ABBA microbenchmark on MI210 gfx90a (C27-r9 273ee24c3 ggml/src/\u2026"
-          }
-        ]
-      },
-      "last_advanced": "2026-12-03",
-      "open": 3,
-      "owner_index": "inference-research-index.md",
-      "prune": {
-        "blocker": "open-tasks",
-        "candidate": false,
-        "evidence": null
-      },
-      "row_id": "INF-48",
-      "state": "active",
-      "total": 556
-    },
     "routing-program.md": {
       "archived_closed": 185,
       "blocked": 1,
@@ -1450,7 +1551,7 @@
       "frozen": 7,
       "guarded": 0,
       "inflow": {
-        "closed_48h": 10,
+        "closed_48h": 2,
         "closed_7d": 20,
         "followup_48h": 0,
         "followup_7d": 1,
@@ -1518,20 +1619,20 @@
     },
     "speculative-decoding.md": {
       "archived_closed": 336,
-      "blocked": 3,
-      "closed": 356,
-      "closed_in_file": 20,
+      "blocked": 2,
+      "closed": 366,
+      "closed_in_file": 30,
       "frozen": 1,
       "guarded": 0,
       "inflow": {
-        "closed_48h": 9,
-        "closed_7d": 19,
+        "closed_48h": 15,
+        "closed_7d": 29,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 8,
+        "intake_48h": 7,
         "intake_7d": 13,
-        "open_followup_backed": 12,
-        "open_intake_backed": 15,
+        "open_followup_backed": 7,
+        "open_intake_backed": 10,
         "recent_followups": [],
         "recent_intakes": [
           {
@@ -1576,8 +1677,8 @@
           }
         ]
       },
-      "last_advanced": "2026-12-02",
-      "open": 24,
+      "last_advanced": "2026-12-03",
+      "open": 15,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1595,7 +1696,7 @@
       "closed_in_file": 14,
       "guarded": 0,
       "inflow": {
-        "closed_48h": 3,
+        "closed_48h": 0,
         "closed_7d": 13,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -1625,7 +1726,7 @@
       "closed_in_file": 14,
       "guarded": 0,
       "inflow": {
-        "closed_48h": 4,
+        "closed_48h": 1,
         "closed_7d": 14,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -1704,7 +1805,7 @@
       "closed_in_file": 4,
       "guarded": 0,
       "inflow": {
-        "closed_48h": 2,
+        "closed_48h": 0,
         "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -1741,23 +1842,23 @@
     "v11-promotion-checklist.md": {
       "archived_closed": 24,
       "blocked": 0,
-      "closed": 32,
-      "closed_in_file": 8,
+      "closed": 33,
+      "closed_in_file": 9,
       "guarded": 0,
       "inflow": {
-        "closed_48h": 7,
-        "closed_7d": 7,
+        "closed_48h": 8,
+        "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 0,
         "open_followup_backed": 3,
-        "open_intake_backed": 1,
+        "open_intake_backed": 0,
         "recent_followups": [],
         "recent_intakes": []
       },
       "last_advanced": "2026-12-03",
-      "open": 4,
+      "open": 3,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1808,9 +1909,7 @@
       "track": "eval tower verification"
     },
     "INF-06": {
-      "deps": [
-        "INF-48"
-      ],
+      "deps": [],
       "handoff": "autokernel-loop.md",
       "id": "INF-06",
       "index": "inference-research-index.md",
@@ -1827,21 +1926,12 @@
       "next_action": "Run POST1129-NUMA-TOPOLOGY Q38FN/A3B 96T sweep; update placement rules in contention_matrix.yaml",
       "track": "numa placement and contention program"
     },
-    "INF-48": {
-      "deps": [],
-      "handoff": "rocm-kernel-authoring.md",
-      "id": "INF-48",
-      "index": "inference-research-index.md",
-      "line": 24,
-      "next_action": "C27-r20-GPU (48b191b4c) PROMOTED in v11 (32a68f07a, 2026-12-03); MI210-BATCH-INVARIANCE-PROBE-1 & post-v11 boxes open",
-      "track": "rocm verify profile backend"
-    },
     "INF-50": {
       "deps": [],
       "handoff": "speculative-decoding.md",
       "id": "INF-50",
       "index": "inference-research-index.md",
-      "line": 25,
+      "line": 24,
       "next_action": "Advance SPEC-PIT.1, CAFE-3 & CAFE-4 MI210 HIP arm (POST1129-CPU-SPECDEC-RECAL closed; update model_registry.yaml)",
       "track": "speculative decoding mtp refresh"
     },
@@ -1852,7 +1942,7 @@
       "handoff": "long-context-program.md",
       "id": "INF-59",
       "index": "inference-research-index.md",
-      "line": 26,
+      "line": 25,
       "next_action": "Run YARN-NATIVE-WINDOW-GATE; then the REPL-EMB-A7 file + bounded-read probe (harness-program.md); \u2265256k YaRN parked until C8-1",
       "track": "yarn context extension research"
     },
@@ -1881,7 +1971,6 @@
     },
     "INF-77": {
       "deps": [
-        "INF-48",
         "RTG-58"
       ],
       "handoff": "deepseek-v41-flash-evaluation.md",

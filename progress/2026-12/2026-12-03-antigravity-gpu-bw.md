@@ -114,3 +114,33 @@
 - r1: native C6 split-mode oracle + 3 candidate legs + reopen passed (`c6-receipt.json` status=complete, result=PASS, zero empty-stdio error). `test-backend-ops` MUL_MAT 1699/1699 OK.
 - r1 refused only on stale v10 `expected_cases=1202`. Updated to 1699 (pytest 155/155 PASS). Cleared stale tmux socket.
 - Status: r2 running live on MI210 (not yet verified).
+
+---
+
+## Session S1 — Wave 7 Closeout (2026-12-03)
+
+### INF-48 — CLOSED & ARCHIVED
+- epyc-root `6fb4c5ddd`; EIR `ecfb4b062`.
+- `INF48-C6-CONTROLLER-PROOF` — PASS_PROOF_CLOSED:
+  - r1: `c6-receipt.json` PASS; 1699/1699 MUL_MAT OK.
+  - r2: `expected_cases=1699`; 155/155 pytest PASS; typed `screen_refused`.
+- `INF48-LIVE-1`:
+  - C6-21: +70.0 pp blind Claude judge gap.
+  - C6-26(a): 0/15 FPR; WARNING→FAIL promotion; 307/307 pytest.
+- `INF48-FOLD-PLAN` — closed [x].
+- Moved `rocm-kernel-authoring.md` to `handoffs/completed/`; removed INF-48 active row, BAD DEP refs, and `holds.yaml` entries. `index_state.py --check`: 0 problems.
+
+### AutoKernel Loop Retirement
+- epyc-root `199269dcb`.
+- Retired 31 remaining open stale autonomous MI210 search-loop boxes across 5 handoffs (operator decision).
+- `autokernel-loop.md` now has 8 open boxes; standalone C6/hardening gate library retained.
+
+### SPEC-CONF.1 — Step 1 PASS (offline)
+- 48-request MI210 lattice capture: 29,484 positions / 4,212 steps; 48/48 parity.
+- Cumulative confidence product AUROC **0.938** vs CAFE-3 EMA 0.745 and position prior 0.679 (+0.193 vs +0.05 bar).
+- Simulated accept +22.8% at n_max=4.
+- Artifact: `data/c26-campaign-20261130/SPEC-CONF-1-MI210.json`.
+
+### Overnight MI210 Pure-GPU Pipeline — active
+- Live now: `SPEC-COPY-PROBE-1` (99% GPU).
+- Queued in order: `VL-ENCODER-PREFILL-A3` (regex verified on real MI210 log); `SPEC-PIT.1` (27B+DFlash2 T>0; v11 `pit_probs` verified); `DF2-CARD-CONFORMANCE-1`; `SPEC-ID-NOISE-2` Arm C.
