@@ -673,6 +673,22 @@ function parseNpFromRowLabel(label) {
   return match ? Math.max(1, Number(match[1])) : 1;
 }
 
+function shortTileSub(colLabel, np, cell) {
+  const col = String(colLabel || "").trim();
+  const sub = String((cell && cell.sub) || "");
+  if (np === 1) {
+    const ppMatch = sub.match(/\bpp\s+[\d,.]+\s*(?:t\/s)?/i);
+    if (ppMatch) return ppMatch[0].replace(/\s*t\/s$/i, "") + " t/s";
+    return "";
+  }
+  const m = col.match(/^d(\d+)k$/i);
+  if (m) {
+    const totalK = Number(m[1]) * np;
+    return totalK >= 1024 ? "ctx " + (totalK / 1024).toFixed(0) + "M" : "ctx " + totalK + "k";
+  }
+  return "";
+}
+
 function renderCtxNpMatrix(row) {
   const m = row.ctx_np_matrix;
   if (!m || !Array.isArray(m.rows) || !m.rows.length) {
@@ -680,6 +696,7 @@ function renderCtxNpMatrix(row) {
   }
   const hasMultiSlot = m.rows.some((r) => parseNpFromRowLabel(r.row) > 1);
   const activeMode = hasMultiSlot && metric === "perreq" ? "perreq" : "aggregate";
+  const cols = m.columns || [];
 
   const displayVals = [];
   m.rows.forEach((r) => {
@@ -698,33 +715,25 @@ function renderCtxNpMatrix(row) {
     " \\ " +
     esc(m.col_axis || "Context") +
     "</th>" +
-    (m.columns || []).map((c) => "<th>" + esc(c) + "</th>").join("") +
+    cols.map((c) => "<th>" + esc(c) + "</th>").join("") +
     "</tr>";
 
   const body = m.rows
     .map((r) => {
       const np = parseNpFromRowLabel(r.row);
       const tds = (r.cells || [])
-        .map((c) => {
+        .map((c, colIdx) => {
           const hasNum = typeof c.num === "number" && Number.isFinite(c.num) && c.num > 0;
           if (!hasNum) {
             const missText = pickProdValue(c, "—");
-            return (
-              '<td class="missing">' +
-              esc(missText) +
-              (c.sub ? "<small>" + esc(c.sub) + "</small>" : "") +
-              "</td>"
-            );
+            return '<td class="missing">' + esc(missText) + "</td>";
           }
           const shownNum = activeMode === "perreq" ? c.num / np : c.num;
           const alpha = (0.14 + 0.62 * (shownNum / maxNum)).toFixed(2);
           const primaryText = hasMultiSlot
             ? shownNum.toFixed(1)
             : pickProdValue(c, shownNum.toFixed(1));
-          const subText =
-            activeMode === "perreq" && np > 1
-              ? "per-slot (sum " + c.num.toFixed(1) + ")" + (c.sub ? " · " + c.sub : "")
-              : c.sub || "";
+          const subText = shortTileSub(cols[colIdx], np, c);
           return (
             '<td style="background:rgba(166,139,250,' +
             alpha +
