@@ -1,0 +1,257 @@
+{
+  "schema": "epyc.kernel_promotion_ratification_package.v2",
+  "status": "READY_FOR_OPERATOR_SIGNATURE",
+  "target_version": "production-consolidated-v11",
+  "generated_utc": "2026-12-03T09:23:16.951338+00:00",
+  "incumbent": {
+    "version": "production-consolidated-v10",
+    "commit": "ffc1bac82eeca6f9099e1ccd9ba49703c460a115",
+    "build_number": 10303,
+    "rollback_anchors": {
+      "cpu": "/mnt/raid0/llm/kernels/archive/cpu-20261203-ffc1bac82",
+      "gpu": "/mnt/raid0/llm/kernels/archive/gpu-20261203-ffc1bac82",
+      "standalone_linkage_proven": true
+    }
+  },
+  "candidate": {
+    "branch": "fork/experimental/v11-unified-20261203",
+    "commit": "32a68f07a",
+    "build_number": 10944,
+    "merge_parents": {
+      "gpu_s1": {
+        "champion": "C27-r20-GPU",
+        "branch": "fork/experimental/c27r6-s1-gpu-bw-20261201",
+        "commit": "48b191b4c",
+        "commits_atop_c27r6": 29
+      },
+      "cpu_s2": {
+        "champion": "C27-r7-cpu-final",
+        "branch": "fork/experimental/c27r6-s2-cpu-bw-20261201",
+        "commit": "d8e3ccea4",
+        "commits_atop_c27r6": 41
+      },
+      "merge_conflicts": 0,
+      "backend_dir_overlap": 0,
+      "shared_files_auto_merged": [
+        "src/llama-graph.cpp",
+        "src/llama-kv-cache.cpp",
+        "tests/CMakeLists.txt",
+        "tests/test-c27r6-champion-defaults.cpp"
+      ]
+    },
+    "llguidance_v11_122": {
+      "enabled": true,
+      "pinned_source": "/mnt/raid0/llm/kernels/inputs/llguidance-v1.0.1-d795912/src",
+      "rustc": "rustc 1.99.1 (standalone offline)",
+      "unit_test_cpu": "PASS",
+      "unit_test_gpu": "PASS",
+      "live_server_json_schema_roundtrip": {
+        "status": "ok",
+        "version": 11
+      }
+    },
+    "stores": {
+      "cpu": {
+        "path": "/mnt/raid0/llm/kernels/builds/cpu-20261203-32a68f07a-v11/bin",
+        "sha256sums_sha256": "3d66939db90fb67de12cbadb98bef2d09e9fd027a59c6b89587865ca37fb689e",
+        "llama_server_sha256": "630b580e12f64abf8a047f6d4cbe5b8d391277c2bc4dba89c13608b0e28fd8fc",
+        "runpath": "$ORIGIN"
+      },
+      "gpu": {
+        "path": "/mnt/raid0/llm/kernels/builds/gpu-20261203-32a68f07a-v11/bin",
+        "sha256sums_sha256": "6d1457ce9f5ed32d7714c5b6ed91bf076c2308b013126b0728dffad963c4dac6",
+        "llama_server_sha256": "058c96315c9b86a5d0cba594e52bb5ca416e0c1b7df36780fd030f2a367ee5a9",
+        "runpath": "$ORIGIN:/opt/rocm/lib"
+      }
+    }
+  },
+  "derived_scope": {
+    "cpu_roles_10": [
+      {
+        "model": "Qwen3.6-35B-A3B-MTP-Q8_0.gguf",
+        "roles": [
+          "frontdoor",
+          "toolrunner",
+          "worker",
+          "worker_explore",
+          "worker_general",
+          "worker_math",
+          "worker_summarize"
+        ],
+        "drafter": "draft-mtp (unchanged)"
+      },
+      {
+        "model": "Qwen3-VL-30B-A3B-Instruct-Q4_K_M.gguf",
+        "roles": [
+          "vision_escalation",
+          "worker_vision"
+        ],
+        "drafter": "none (unchanged)"
+      },
+      {
+        "model": "Qwen3.8-Flash-Next-UD-IQ4_XS-00001-of-00003.gguf",
+        "roles": [
+          "architect_general"
+        ],
+        "drafter": "draft-mtp (unchanged; MTP D4/D5 validated 62-70.8 t/s on S2)"
+      }
+    ],
+    "gpu_roles_3": [
+      {
+        "model": "Qwen3.8-27B-Q8_0.gguf",
+        "roles": [
+          "architect_critic",
+          "coder_escalation",
+          "ingest_long_context"
+        ],
+        "drafter": "draft-dflash (Qwen3.8-27B-DFlash2-Q8_0, unchanged; verified 92.28 t/s np=1 + dev_inject=1)"
+      }
+    ]
+  },
+  "serving_configs": {
+    "gpu": {
+      "path": "docs/reference/kernel-manifests/serving-configs/C27-r20-gpu.serving-config.json",
+      "sha256": "2ae9f098232ecea7628bfbe30e9360840b30d1ba759ac0cbc50f1bfc9a06dd32"
+    },
+    "cpu": {
+      "path": "docs/reference/kernel-manifests/serving-configs/C27-r7-cpu.serving-config.json",
+      "sha256": "f0587cf69d55d53b57f4bd4dd9c403309895b5d212fa6a86d0fb52026f0014fd"
+    }
+  },
+  "gates": {
+    "rollback_rehearsal": {
+      "status": "pass",
+      "cpu_anchor": "/mnt/raid0/llm/kernels/archive/cpu-20261203-ffc1bac82",
+      "gpu_anchor": "/mnt/raid0/llm/kernels/archive/gpu-20261203-ffc1bac82"
+    },
+    "relocatable_runtime_and_binary_parity": {
+      "status": "pass",
+      "cpu": "PREFLIGHT PASS (RUNPATH=[$ORIGIN], standalone linkage OK, 91/91 parity)",
+      "gpu": "PREFLIGHT PASS (RUNPATH=[$ORIGIN:/opt/rocm/lib], standalone linkage OK, 91/91 parity)"
+    },
+    "load_only_preflight": {
+      "status": "pass",
+      "cpu": "4/4 LOADED",
+      "gpu": "2/2 LOADED"
+    },
+    "hip_kernel_resources": {
+      "status": "pass",
+      "matched": "7281/7281 vs C27-r20",
+      "violations": 0,
+      "new_spills": 0
+    },
+    "no_fold_and_v6r4a": {
+      "status": "pass",
+      "ancestors": [
+        "25132e042",
+        "90c12df42"
+      ],
+      "no_fold_2516c9807_absent": true,
+      "test_repack_parallel": "150/150 PASS"
+    },
+    "v11_122_llguidance": {
+      "status": "pass",
+      "unit_tests": "CPU+GPU PASS",
+      "live_server_json_schema": {
+        "status": "ok",
+        "version": 11
+      }
+    },
+    "ch24_fused_decode_tmp_guard": {
+      "status": "pass",
+      "rc": 0,
+      "new_tmp_files": 0,
+      "source_sites_all_env_gated": true,
+      "source_sites_count": 51,
+      "default_fused_off": true
+    },
+    "travelling_unit_tests": {
+      "status": "pass",
+      "passed": [
+        "test-c27r6-champion-defaults (178/178)",
+        "test-repack-parallel (150/150)",
+        "test-grammar-llguidance (CPU+GPU)",
+        "test-i8gemm-asm-dispatch (0 fail)",
+        "test-fa-sparse-topk",
+        "test-gdn-conv-l2-fuse",
+        "test-moe-wsum-fold (30/30)",
+        "test-cpu-hc-fuse",
+        "test-qsa-idxk-cache",
+        "test-topk-exact (120/120)",
+        "test-qkv-concat"
+      ]
+    },
+    "speed_vs_v10": {
+      "status": "pass",
+      "receipt": "repos/epyc-inference-research/data/c26-campaign-20261130/V11-UNIFIED-32A68F07A-PROMOTION-GATE.json",
+      "gpu_27b_d0": {
+        "v10": {
+          "p512_n0_d0": 842.54,
+          "p2048_n0_d0": 835.63,
+          "p0_n64_d0": 32.84
+        },
+        "v11_default": {
+          "p512_n0_d0": 1253.59,
+          "p2048_n0_d0": 1258.79,
+          "p0_n64_d0": 36.57
+        },
+        "v11_i8pc1": {
+          "p512_n0_d0": 1253.64,
+          "p2048_n0_d0": 1259.12,
+          "p0_n64_d0": 40.51
+        }
+      },
+      "gpu_27b_dflash2_np1_tps": 92.28,
+      "cpu_35b_96t": {
+        "v10": {
+          "p512_n0_d0": 658.61,
+          "p0_n64_d0": 56.8
+        },
+        "v11": {
+          "p512_n0_d0": 773.1,
+          "p0_n64_d0": 70.66
+        }
+      },
+      "cpu_vl30b_96t": {
+        "v10": {
+          "p512_n0_d0": 762.83,
+          "p0_n64_d0": 89.32
+        },
+        "v11": {
+          "p512_n0_d0": 814.0,
+          "p0_n64_d0": 95.16
+        }
+      },
+      "cpu_q38fn_96t": {
+        "v10": {
+          "p512_n0_d0": 219.91,
+          "p0_n64_d0": 0.83
+        },
+        "v11": {
+          "p512_n0_d0": 217.44,
+          "p0_n64_d0": 31.37
+        }
+      }
+    },
+    "quality_and_kld": {
+      "status": "pass",
+      "method": "Lean SKILL.md (943435c13): KLD + TBO 3,450/3,450 + travelling unit tests + live llguidance JSON-schema proof (stale max_tokens=64 MMLU-Pro/GPQA retired)",
+      "s1_gpu_receipts": [
+        "64873dcdf (W34 KLD 0.000000 / 100% Same top p; W35A 100.00% bit-exact; W35B Q8/Q4 KLD 0.001482 / 98.06% Same top p; TBO 3450/3450)"
+      ],
+      "s2_cpu_receipts": [
+        "886b2e87c (t24_nt max_abs_err=5.66e-6 @ 8T/48T/96T; n_ctx=8192 KLD w28bc==w28b bit-identical)"
+      ]
+    }
+  },
+  "ch17_drafter_selection": {
+    "status": "unchanged",
+    "rationale": "All 4 derived scope models retain their verified optimal drafters (Qwen3.8-27B -> draft-dflash DFlash2; Qwen3.6-35B-A3B & Qwen3.8-Flash-Next -> draft-mtp; Qwen3-VL-30B-A3B -> none). Flip ORCHESTRATOR_GRAMMAR_LLGUIDANCE default to ON at Step 8 (V11-122-PROMOTE-FLAG)."
+  },
+  "rewind_3_steps": [
+    "1. store:   ln -sfn /mnt/raid0/llm/kernels/builds/cpu-20260921-ffc1bac82/bin /mnt/raid0/llm/kernels/production/cpu && ln -sfn /mnt/raid0/llm/kernels/builds/gpu-20260921-ffc1bac82/bin /mnt/raid0/llm/kernels/production/gpu",
+    "2. tree:    cd /mnt/raid0/llm/llama.cpp && git checkout production-consolidated-v10",
+    "3. derived: cd /mnt/raid0/llm/epyc-orchestrator && uv run python scripts/registry/stack_change_pipeline.py update --numa-mode both && uv run python scripts/registry/stack_change_pipeline.py check --run-promotion-gate",
+    "4. prove:   bash /mnt/raid0/llm/epyc-root/.claude/skills/kernel-promotion/scripts/verify_serving.sh"
+  ]
+}
