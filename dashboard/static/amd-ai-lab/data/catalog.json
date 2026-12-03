@@ -1,7 +1,7 @@
 {
   "schema": "amd-ai-lab.catalog.v2",
   "as_of": "2026-12-03",
-  "generated_at": "2026-12-03T20:12:17Z",
+  "generated_at": "2026-12-03T20:38:49Z",
   "kernel_policy": "Unified production-consolidated-v11 release (32a68f07a, b10944, built with -DLLAMA_LLGUIDANCE=ON) consolidating verified MI210 GPU and EPYC 9655 DDR5-5600 E22 CPU kernel optimizations into a single production binary. All serving speeds reflect max-performance production configurations on the post-2026-11-29 E22 hardware baseline.",
   "era": {
     "id": "E22-ddr5-5600-post-20261129",
@@ -1025,22 +1025,22 @@
       "spec": "Native draft-mtp · GGML_NOHUGEPAGE_PROCESS=1",
       "workload": "d32k single-stream · 96T CPU",
       "single_stream": {
-        "value": "96T: 88.0 (d1k) · 72.7 (d8k) · 44.9 (d32k)"
+        "value": "96T MTP D4: 86.3 (Short) · 40.0 (d32k) · 21.0 (d64k) · 14.4 (d128k)"
       },
       "concurrent": {
-        "label": "48T half-socket (draft-mtp)",
-        "value": "48T: 75.4 (d1k) · 68.8 (d8k) · 44.9 (d32k)"
+        "label": "NUMA-local multi-instance (96T --no-mmap)",
+        "value": "2×48T: 114.1 Short / 61.7 d32k / 34.1 d128k · 4×24T: 143.9 Short / 78.6 d32k / 57.2 d64k"
       },
       "unit": "tok/s",
       "gain_display": "draft-mtp only · NOHUGEPAGE_PROCESS=1 · 44.9 @ 32k",
-      "prefill_display": "1,368 t/s (Short) · 256 t/s (d32k) · d64k/d128k queued",
+      "prefill_display": "991 t/s (d32k) · 665 t/s (d64k) · 449 t/s (d128k)",
       "memory_display": "48T half / 96T full NUMA",
       "public_summary": "35B MoE (Q8_0) with native draft-mtp and GGML_NOHUGEPAGE_PROCESS=1 on EPYC 9655 (v11): 96T full socket reaches 88.0 t/s (d1k), 72.7 t/s (d8k), and 44.9 t/s (d32k); 48T half socket reaches 75.4 t/s (d1k), 68.8 t/s (d8k), and 44.9 t/s (d32k) while keeping half the socket free.",
       "notes": "Verified production-consolidated-v11 (32a68f07a, b10944) draft-mtp with GGML_NOHUGEPAGE_PROCESS=1: 96T full d1k 88.0 t/s, d8k 72.7 t/s, d32k 44.9 t/s; 48T half d1k 75.4 t/s, d8k 68.8 t/s, d32k 44.9 t/s.",
       "ctx_np_matrix": {
         "row_axis": "Concurrency (np · NUMA)",
         "col_axis": "Active Context Depth",
-        "metric_note": "Production v11 (32a68f07a) max-performance draft-mtp D4 (q8_0 KV, GGML_NOHUGEPAGE_PROCESS=1, NUMA-local multi-instance)",
+        "metric_note": "Production v11 (32a68f07a) 96T (Nodes 0-3) draft-mtp D4 · NUMA-local multi-instance --no-mmap · q8_0 KV · GGML_NOHUGEPAGE_PROCESS=1",
         "columns": [
           "Short",
           "d32k",
@@ -1052,26 +1052,24 @@
             "row": "np=1 (1×96T · full)",
             "cells": [
               {
-                "value": "88.0 t/s",
-                "num": 88.0,
-                "sub": "draft-mtp · d1k (d8k: 72.7)"
+                "value": "86.3 t/s",
+                "num": 86.3,
+                "sub": "pp 1,013 t/s"
               },
               {
-                "value": "44.9 t/s",
-                "num": 44.9,
-                "sub": "draft-mtp · 32k ctx"
+                "value": "40.0 t/s",
+                "num": 40.0,
+                "sub": "pp 991 t/s"
               },
               {
-                "value": "Queued",
-                "num": null,
-                "queued": true,
-                "sub": "Queued (96T MTP D4)"
+                "value": "21.0 t/s",
+                "num": 21.0,
+                "sub": "pp 665 t/s"
               },
               {
-                "value": "Queued",
-                "num": null,
-                "queued": true,
-                "sub": "Queued (96T MTP D4)"
+                "value": "14.4 t/s",
+                "num": 14.4,
+                "sub": "pp 449 t/s"
               }
             ]
           },
@@ -1079,28 +1077,24 @@
             "row": "np=2 (2×48T · halves)",
             "cells": [
               {
-                "value": "Queued",
-                "num": null,
-                "queued": true,
-                "sub": "Queued (96T NUMA-local sweep)"
+                "value": "114.1 sum",
+                "num": 114.1,
+                "sub": "2×48T"
               },
               {
-                "value": "Queued",
-                "num": null,
-                "queued": true,
-                "sub": "Queued (96T NUMA-local sweep)"
+                "value": "61.7 sum",
+                "num": 61.7,
+                "sub": "ctx 64k"
               },
               {
-                "value": "Queued",
-                "num": null,
-                "queued": true,
-                "sub": "Queued (96T NUMA-local sweep)"
+                "value": "51.0 sum",
+                "num": 51.0,
+                "sub": "ctx 128k"
               },
               {
-                "value": "Queued",
-                "num": null,
-                "queued": true,
-                "sub": "Queued (96T NUMA-local sweep)"
+                "value": "34.1 sum",
+                "num": 34.1,
+                "sub": "ctx 256k"
               }
             ]
           },
@@ -1108,78 +1102,44 @@
             "row": "np=4 (4×24T · quad-local)",
             "cells": [
               {
-                "value": "Queued",
-                "num": null,
-                "queued": true,
-                "sub": "Queued (96T NUMA-local sweep)"
+                "value": "143.9 sum",
+                "num": 143.9,
+                "sub": "4×24T"
+              },
+              {
+                "value": "78.6 sum",
+                "num": 78.6,
+                "sub": "ctx 128k"
+              },
+              {
+                "value": "57.2 sum",
+                "num": 57.2,
+                "sub": "ctx 256k"
               },
               {
                 "value": "Queued",
                 "num": null,
                 "queued": true,
-                "sub": "Queued (96T NUMA-local sweep)"
-              },
-              {
-                "value": "Queued",
-                "num": null,
-                "queued": true,
-                "sub": "Queued (96T NUMA-local sweep)"
-              },
-              {
-                "value": "Queued",
-                "num": null,
-                "queued": true,
-                "sub": "Queued (96T NUMA-local sweep)"
-              }
-            ]
-          },
-          {
-            "row": "np=8 (8×12T · quad-local)",
-            "cells": [
-              {
-                "value": "Queued",
-                "num": null,
-                "queued": true,
-                "sub": "Queued (96T NUMA-local sweep)"
-              },
-              {
-                "value": "Queued",
-                "num": null,
-                "queued": true,
-                "sub": "Queued (96T NUMA-local sweep)"
-              },
-              {
-                "value": "Queued",
-                "num": null,
-                "queued": true,
-                "sub": "Queued (96T NUMA-local sweep)"
-              },
-              {
-                "value": "Queued",
-                "num": null,
-                "queued": true,
-                "sub": "Queued (96T NUMA-local sweep)"
+                "sub": "Deferred (cut 96T short to free q0)"
               }
             ]
           }
         ],
         "prefill_by_col": [
           {
-            "num": 1368.4,
-            "sub": "Short (pp512)"
+            "num": 1013.0,
+            "sub": "Short (1k)"
           },
           {
-            "num": 256.0,
+            "num": 991.4,
             "sub": "32k ctx"
           },
           {
-            "value": "Queued",
-            "num": null,
+            "num": 665.3,
             "sub": "64k ctx"
           },
           {
-            "value": "Queued",
-            "num": null,
+            "num": 448.5,
             "sub": "128k ctx"
           }
         ]
@@ -1202,7 +1162,7 @@
         "apparent_bw": "~290 GB/s eq (96T @ 88.0 t/s) · ~250 GB/s eq (48T @ 75.4 t/s)",
         "takeaway": "Disabling 2 MiB transparent hugepages via GGML_NOHUGEPAGE_PROCESS=1 with native draft-mtp hits 88.0 t/s on 96T and 75.4 t/s on 48T, matching at 44.9 t/s by 32k context."
       },
-      "headline_value": "44.9 t/s",
+      "headline_value": "40.0 t/s",
       "headline_unit": "96T d1k · 75.4 t/s (48T)",
       "prompt_breakdown": [
         {
@@ -1218,9 +1178,9 @@
           "notes": "Matches 96T at 32k while leaving half the socket free"
         }
       ],
-      "preview_np1": "44.9 t/s",
-      "preview_np4": "—",
-      "preview_pp": "256 t/s"
+      "preview_np1": "40.0 t/s",
+      "preview_np4": "78.6 t/s",
+      "preview_pp": "991 t/s"
     },
     {
       "id": "cpu-qwen38-flash-next",
