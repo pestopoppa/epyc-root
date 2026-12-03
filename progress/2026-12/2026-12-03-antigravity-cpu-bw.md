@@ -151,3 +151,52 @@ All `11` pure-CPU boxes below were closed `[x]` with durable git receipts; `1` s
 - **Deferred operator-cadence steps (not skipped):** Hub index regeneration (`EPYC_INDEX_WRITER=hub python3 scripts/handoffs/index_state.py` — S3 owns hub regen; S2 verified `index_state.py --check` zero errors on all touched handoffs), index pruning, and wiki compilation sweep (operator `/wrap-up` cadence).
 
 **Next:** S1 (`antigravity-gpu-bw`) to pick up newly unlocked `CAFE-7` (MI210 HIP resident MXFP4 MoE kernel check) and `KPF-64-SNAPSLOT-COPY` 27B DF2 GPU leg; S2 (`antigravity-cpu-bw`) to run the final `POST1129-NUMA-TOPOLOGY` `Q38FN` 96T leg + `CPU96-MASTER-WALL-COST` once S1 frees Node 0 for a quiet full-box window; S3 (`antigravity-orch-ssot`) to regenerate hub indices on its next batched wrap-up.
+
+
+---
+
+# Part III — Post-Promotion Pure-CPU `np × ctx` Showcase Matrices & `epyc-web` Standardization (`15:15Z–23:10Z`)
+
+**Production Binary Measured:** `/mnt/raid0/llm/kernels/production/cpu/llama-server` (`production-consolidated-v11`, `32a68f07a` / `b10944`, verified via `verify_kernel_store.sh`, `verify_llama_cpp.sh`, and `verify_speech_kernels.sh` — all PASS)  
+**Reusable Collector & Tests:** `epyc-inference-research/scripts/benchmark/collect_cpu_showcase_matrix.py` + `tests/test_collect_cpu_showcase_matrix.py` (**`56/56` pytest PASS**, `ruff` 0 errors; documented in `docs/reference/kernel-freeze-runbook.md` §6 @ `d30330ea6` + `921e1f0a5`)  
+**Published Commits:** `epyc-web` (`72a5b85` → `0916dea` → `c968be6` → `3cf5f0a` → `2a16adc` → `8a13924` → `b9c7be2` → **`9f8761f`**) · `epyc-root` (`d30330ea6` → `921e1f0a5` → `cf6279aca` → `2617447d3` → `6b320d4af` → `d5ef6f063` → `3516bd514` → `606457a4f` → `9e5bff215` → **`cf0ffc860`**) · `epyc-inference-research` (`abafa088a` → `52d54fc95` → `7fe12f447` → `8f67c0035` → `5326ad05d` → `cc9ed1c89` → `9ec2fd241` → `542d600b4` → **`3ea0a66e5`**).
+
+---
+
+## 10. Major Pure-CPU Systems Discoveries Made During Showcase Collection
+
+1. **Single-server `np > 1` CPU FlashAttention `6.5×–15×` long-context collapse (Opus root-cause audit):**
+   - On `v11` (`32a68f07a`), every fast AVX-512 CPU FlashAttention path (`iqk_flash_attn.cpp:242`, `:395`, mask-trim `:187`) requires `neq1 == 1 && neq3 == 1`. Under Split KV (`--no-kv-unified`), `ops.cpp:12592` rejects `mask->ne[3] != 1` and drops to generic scalar `one_chunk` (`ops.cpp:14137`); under Unified KV (`--kv-unified`), `neq1 = np > 1` drops to `iqk_flash_attn.cpp:478` (no mask trim, no split-KV threading, no 8× GQA K/V reuse).
+   - **Live verification on `Qwen3-VL-30B-A3B` at `d32k` (`np=2`, same 48 cores Nodes 2+3):** single-server Split KV `3.66 sum` / Unified KV `4.80 sum` vs **NUMA-local `2×24T` multi-instance (`-np 1` per process) `31.23 sum` (`6.5×–8.5×` faster!)**.
+   - **Post-v11 (`v12`) kernel opportunity identified:** relax `iqk_flash_attn.cpp:242` to loop per stream/row `(iq3, iq1)` and allow `mask->ne[3] > 1` at `ops.cpp:12592` via `iq3 * nb3` offset.
+2. **Mandatory `--no-mmap` for NUMA-local multi-instance (caught in `/proc/pid/numa_maps`):**
+   - Without `--no-mmap`, Linux shares a single `mmap` pagecache copy across all `numactl --membind=<node>` instances (`mapmax=4`, `N0=25% N1=25% N2=25% N3=25%` even under `bind:2`), causing 75% remote UPI reads.
+   - Adding `--no-mmap` jumped `Q38FN` `4×24T · quad-local` by **`+53%` at `Short`** (`44.8 → 68.6 sum`), **`+60%` at `d32k`** (`45.8 → 73.5 sum`), and `2×48T d128k` by **`+36%`** (`33.3 → 45.3 sum`).
+3. **Mandatory `--no-cache-idle-slots --cache-ram 0` + GDN `--ctx-checkpoints 40 --checkpoint-min-step 4096 --checkpoint-after-gen`:**
+   - Default `--cache-idle-slots` evicted pre-warmed slots under `--kv-unified` causing `cache_n = 0` prefill collisions; disabling idle-slot eviction + setting `--ctx-checkpoints 40 --checkpoint-min-step 4096` achieved **`99.97%–99.99%` monotonic prefix reuse** across `Short → d32k → d64k → d128k` even on 45-layer GDN (`Q38FN`) and 30-layer GDN (`35B-A3B`) models.
+
+---
+
+## 11. Live Pure-CPU Showcase Matrices Published to `epyc-web` & `:8100/amd-ai-lab/`
+
+All 5 Pure-CPU LLM cards standardized on S1's `amd-ai-lab.catalog.v2` schema (`Short / d32k / d64k / d128k`, `Concurrency (np · NUMA)` axis preserving `parseNpFromRowLabel`, 3-way `Aggregate / Per-request / Prefill` toggle via `prefill_by_col`, standardized `d32k` 3-number previews, `node --check app.js` PASS, HTTP `200` on `:8100/` & `:8100/amd-ai-lab/`):
+
+| Card ID | Config & Tier | Coverage | `d32k` Preview (`pp / np=1 / np=4`) | Key Verified Matrix Numbers (`Short / d32k / d64k / d128k`) |
+|---|---|---|---|---|
+| **`cpu-qwen38-flash-next`** | `96T --no-mmap MTP D5` *(D4 dropped)* | **`12/12`** | `462 / 41.9 / 73.5 t/s` | `1×96T`: `54.5 / 41.9 / 36.5 / 43.7` · `2×48T`: `71.1 / 64.5 / 48.4 / 45.3` · **`4×24T`**: `68.6 / 73.5 / 61.0 / 59.9 sum` (`512k` KV) |
+| **`cpu-deepseek-v41-flash`** | `48T` Nodes 2+3 `--interleave=1,2,3` *(MLA single-server)* | **`12/12`** | `114.5 / 13.5 / 31.0 t/s` | `1×48T`: `14.2 / 13.5 / 13.6 / 13.6` · `np=2`: `20.7 / 21.3 / 21.1 / 19.4` · **`np=4`**: `30.0 / 31.0 / 30.0 / 28.8 sum` (`512k` KV; `pp 135/115/102/93`) |
+| **`cpu-qwen3-vl-30b`** | `48T` Nodes 2+3 NUMA-local | **`12/12`** | `467 / 26.9 / —` *(Vision)* | `1×48T`: `47.2 / 26.9 / 18.4 / 11.2` (`pp 1,094/467/197/102`) · `2×24T`: `59.7 / 31.0 / 20.7 / 12.4` · `4×12T`: `59.4 / 28.9 / 16.3 / 11.3 sum` |
+| **`cpu-qwen36-35b-a3b`** | `96T --no-mmap MTP D4` | **`11/12`** | `991 / 40.0 / 78.6 t/s` | `1×96T`: `86.4 / 40.0 / 21.0 / 14.4` (`pp 1,013/991/665/449`) · `2×48T`: `114.1 / 61.7 / 51.0 / 34.1` · **`4×24T`**: `143.9 / 78.6 / 57.3 sum` (`np4@d128k` stopped on user directive to unblock `q0`) |
+| **`cpu-inkling2-mini`** *(NEW)* | `96T --no-mmap IQ3_S + DSpark` | `3/12` | `100.0 / 17.4 / —` | `1×96T`: `39.6 (pp 216)` · `17.4 (pp 100.0)` · `10.7 t/s (pp 35.7)` (`d128k` & `np={2,4}` checkpointed/queued) |
+
+---
+
+## 12. Final Session S2 Hygiene & Close-Out Inventory (`23:10Z`)
+
+- **All verification scripts PASS:** `verify_kernel_store.sh` PASS, `verify_llama_cpp.sh` PASS (`cpu` + `gpu` `32a68f07a-v11` in-tree linkage), `verify_speech_kernels.sh` PASS (`2/2`), `node --check /mnt/raid0/llm/epyc-web/app.js` PASS, `:8100/` & `:8100/amd-ai-lab/` HTTP `200`, `index_state.py --check` zero errors on all S2-touched files.
+- **Zero unpushed S2 commits** across `llama.cpp` (`fork/experimental/s2-postv11-cpu-20261203` @ `590492357`), `epyc-inference-research` (`3ea0a66e5`), `epyc-web` (`9f8761f`), and `epyc-root`.
+- **Retained reusable lane worktree:** `/mnt/raid0/llm/worktrees-cow/worktrees/s2-postv11-cpu-20261203` (`590492357`, clean working tree).
+- **Cleaned temporary paths & pagecache:** Removed `/tmp/rt_*`, `/tmp/s2_tok_*`, `/tmp/test_splitkv_*`, `/tmp/test_2x24t_*`, `/tmp/wave9_*`; reclaimed 468 GiB DS41F pagecache (`N0 121.9 / N1 130.1 / N2 132.1 / N3 211.0 GiB` free); `270 GiB` free disk (`> 100 GiB` floor); zero S2 `llama-server` processes running; zero active S2 locks.
+- **Deferred operator/S3 cadence steps (not skipped):** Hub index regeneration (`EPYC_INDEX_WRITER=hub python3 scripts/handoffs/index_state.py` — owned by S3), index pruning, and wiki compilation sweep (operator `/wrap-up` cadence).
+
+**Next:** S2 (`antigravity-cpu-bw`) can optionally finish `cpu-inkling2-mini` (`48T` Nodes 2+3, zero `q0` lock), re-bench `cpu-ernie-image` (`E22`), and land the `v12` `iqk_flash_attn.cpp:242` + `ops.cpp:12592` multi-stream CPU FlashAttention fix on `fork/experimental/s2-postv11-cpu-20261203`; S1 (`antigravity-gpu-bw`) continues MI210/Node 0 work (`CAFE-7`, `KPF-64` 27B DF2) uncontested; S3 (`antigravity-orch-ssot`) owns hub index regeneration on its next batched wrap-up.
