@@ -779,9 +779,9 @@
                 "sub": "steady-state overlap \u00b7 4\u00d764k (256k KV)"
               },
               {
-                "value": "binbcast assert",
-                "num": null,
-                "sub": "uint32 stride assert @ 86k (-ub 2048)"
+                "value": "65.4 sum",
+                "num": 65.4,
+                "sub": "steady-state overlap \u00b7 4\u00d7128k (-ub 256)"
               }
             ]
           }
