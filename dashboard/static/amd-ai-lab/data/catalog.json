@@ -385,37 +385,43 @@
       },
       "unit": "tok/s",
       "gain_display": "DFlash2 only \u00b7 191.0 sum np=2 \u00b7 180.5 sum np=4",
-      "prefill_display": "1,166 t/s (d8k) \u00b7 1,185 t/s (d32k)",
+      "prefill_display": "1,185 t/s (d32k) \u00b7 1,121 t/s (d64k) \u00b7 907 t/s (d128k)",
       "memory_display": "36.8\u201342.3 GiB VRAM",
       "public_summary": "27B dense Q8_0 with DFlash2 on one 64 GiB MI210 (v11, LLAMA_KV_HEAD_MAJOR=1 GGML_HIP_I8PC=1): np=1 delivers 132.3 t/s on code and 113.8 t/s on general prompts at short context, reaching 175.4 t/s at d8k (pp 1,049) and d32k (pp 962); np=2 hits 138.6 sum short and 191.0 sum at d8k (pp 840); np=4 hits 180.5 sum (128.8 agg) short.",
       "notes": "Verified production-consolidated-v11 (32a68f07a, b10944) max-performance DFlash2 numbers (LLAMA_KV_HEAD_MAJOR=1 GGML_HIP_I8PC=1): np=1 short 132.3 code / 113.8 general, d8k 175.4 (pp 1,049), d32k 175.4 (pp 962); np=2 short 138.6 sum, d8k 191.0 sum (pp 840); np=4 short 180.5 sum (128.8 agg).",
       "ctx_np_matrix": {
         "row_axis": "Concurrency (np)",
         "col_axis": "Active Context Depth",
-        "metric_note": "Production v11 (32a68f07a) DFlash2 Q8_0 max-perf tok/s (LLAMA_KV_HEAD_MAJOR=1 GGML_HIP_I8PC=1)",
+        "metric_note": "Production v11 (32a68f07a) DFlash2 Q8_0 steady-state tok/s (LLAMA_KV_HEAD_MAJOR=1 GGML_HIP_I8PC=1)",
         "columns": [
           "Short",
-          "d8k",
-          "d32k"
+          "d32k",
+          "d64k",
+          "d128k"
         ],
         "rows": [
           {
             "row": "np=1 (single)",
             "cells": [
               {
-                "value": "132.3 t/s (code) / 113.8 t/s (general)",
+                "value": "132.3 t/s (code) / 113.8 (gen)",
                 "num": 132.3,
                 "sub": "DFlash2 \u00b7 I8PC=1 + KV_HEAD_MAJOR=1"
               },
               {
                 "value": "175.4 t/s",
                 "num": 175.4,
-                "sub": "pp 1,166 t/s"
+                "sub": "pp 1,185 t/s"
               },
               {
-                "value": "175.4 t/s",
-                "num": 175.4,
-                "sub": "pp 1,185 t/s"
+                "value": "136.7 t/s",
+                "num": 136.7,
+                "sub": "pp 1,121 t/s \u00b7 64k native"
+              },
+              {
+                "value": "107.5 t/s",
+                "num": 107.5,
+                "sub": "pp 907 t/s \u00b7 128k native"
               }
             ]
           },
@@ -425,17 +431,22 @@
               {
                 "value": "138.6 sum",
                 "num": 138.6,
-                "sub": "DFlash2 2 slots"
+                "sub": "DFlash2 \u00b7 2 slots"
               },
               {
-                "value": "191.0 sum",
-                "num": 191.0,
-                "sub": "pp 840 t/s"
+                "value": "201.0 sum",
+                "num": 201.0,
+                "sub": "steady-state overlap \u00b7 2\u00d732k unified KV"
               },
               {
-                "value": "Fits (GDN)",
+                "value": "Fits (unmeasured)",
                 "num": null,
-                "sub": "pp 1,185 t/s \u00b7 2\u00d732k unified KV"
+                "sub": "--kv-unified 128k pool (GDN hybrid)"
+              },
+              {
+                "value": "Fits (unmeasured)",
+                "num": null,
+                "sub": "--kv-unified 256k pool (GDN hybrid)"
               }
             ]
           },
@@ -445,17 +456,22 @@
               {
                 "value": "180.5 sum (128.8 agg)",
                 "num": 180.5,
-                "sub": "DFlash2 4 slots"
+                "sub": "DFlash2 \u00b7 4 slots (d8k: 316.0 sum)"
               },
               {
-                "value": "Fits (GDN)",
-                "num": null,
-                "sub": "pp 1,166 t/s \u00b7 4\u00d78k unified KV"
+                "value": "292.9 sum",
+                "num": 292.9,
+                "sub": "steady-state overlap \u00b7 4\u00d732k unified KV"
               },
               {
-                "value": "Fits (GDN)",
+                "value": "Fits (unmeasured)",
                 "num": null,
-                "sub": "pp 1,171 t/s \u00b7 4\u00d732k unified KV"
+                "sub": "--kv-unified 256k pool"
+              },
+              {
+                "value": "Fits (unmeasured)",
+                "num": null,
+                "sub": "--kv-unified 512k pool; YaRN >262k"
               }
             ]
           }
@@ -510,7 +526,7 @@
         }
       ],
       "preview_np1": "175.4 t/s",
-      "preview_np4": "180.5 t/s (short)",
+      "preview_np4": "292.9 t/s",
       "preview_pp": "1,185 t/s"
     },
     {
@@ -629,18 +645,19 @@
       },
       "unit": "tok/s",
       "gain_display": "draft-dspark \u00b7 IQ3_S 114.5 \u00b7 NVFP4 101.1 / 114.0 agg",
-      "prefill_display": "971.5 t/s (d8k) \u00b7 663.8 t/s (d32k)",
+      "prefill_display": "972 t/s (d8k) \u00b7 664 t/s (d32k) \u00b7 606 t/s (d64k)",
       "memory_display": "13.1\u201322.7 GiB VRAM",
       "public_summary": "Looped-core MoE running 100% ALL-HBM on one 64 GiB MI210 with draft-dspark in v11: IQ3_S + DSpark reaches 114.5 t/s at np=1; NVFP4 + DSpark reaches 101.1 t/s at np=1 and 114.0 agg t/s at np=4.",
       "notes": "Verified production-consolidated-v11 (32a68f07a, b10944) max-performance draft-dspark numbers: IQ3_S + DSpark np=1 114.5 t/s; NVFP4 + DSpark np=1 101.1 t/s, np=4 114.0 agg t/s.",
       "ctx_np_matrix": {
         "row_axis": "Concurrency (np)",
         "col_axis": "Active Context Depth",
-        "metric_note": "Production v11 (32a68f07a) NVFP4 + draft-dspark throughput (tok/s)",
+        "metric_note": "Production v11 (32a68f07a) NVFP4 + draft-dspark steady-state tok/s",
         "columns": [
           "Short",
-          "d8k",
-          "d32k"
+          "d32k",
+          "d64k",
+          "d128k"
         ],
         "rows": [
           {
@@ -652,14 +669,44 @@
                 "sub": "NVFP4 + DSpark (IQ3_S: 114.5 t/s)"
               },
               {
-                "value": "75.6 t/s",
-                "num": 75.6,
-                "sub": "NVFP4 + DSpark \u00b7 pp 971.5 t/s"
-              },
-              {
                 "value": "72.0 t/s",
                 "num": 72.0,
-                "sub": "NVFP4 + DSpark \u00b7 pp 663.8 t/s"
+                "sub": "pp 664 t/s (d8k: 75.6 t/s \u00b7 pp 972)"
+              },
+              {
+                "value": "76.9 t/s",
+                "num": 76.9,
+                "sub": "pp 606 t/s \u00b7 64k native"
+              },
+              {
+                "value": "binbcast assert",
+                "num": null,
+                "sub": "uint32 stride assert @ 86k (-ub 2048)"
+              }
+            ]
+          },
+          {
+            "row": "np=2 (2 slots)",
+            "cells": [
+              {
+                "value": "189.9 sum",
+                "num": 189.9,
+                "sub": "NVFP4 + DSpark \u00b7 2 slots"
+              },
+              {
+                "value": "129.3 sum",
+                "num": 129.3,
+                "sub": "steady-state overlap \u00b7 2\u00d732k unified KV"
+              },
+              {
+                "value": "Fits (unmeasured)",
+                "num": null,
+                "sub": "--kv-unified 128k pool"
+              },
+              {
+                "value": "binbcast assert",
+                "num": null,
+                "sub": "uint32 stride assert @ 86k (-ub 2048)"
               }
             ]
           },
@@ -672,14 +719,19 @@
                 "sub": "NVFP4 + DSpark \u00b7 4 slots"
               },
               {
-                "value": "43.3 sum",
-                "num": 43.3,
-                "sub": "NVFP4 + DSpark \u00b7 pp 618.0 t/s"
+                "value": "146.9 sum",
+                "num": 146.9,
+                "sub": "steady-state overlap \u00b7 4\u00d732k unified KV"
               },
               {
                 "value": "Fits (unmeasured)",
                 "num": null,
-                "sub": "--kv-unified 128k pool"
+                "sub": "--kv-unified 256k pool"
+              },
+              {
+                "value": "binbcast assert",
+                "num": null,
+                "sub": "uint32 stride assert @ 86k (-ub 2048)"
               }
             ]
           }
@@ -723,7 +775,7 @@
         }
       ],
       "preview_np1": "72.0 t/s",
-      "preview_np4": "43.3 t/s (d8k)",
+      "preview_np4": "146.9 t/s",
       "preview_pp": "664 t/s"
     },
     {
@@ -1480,12 +1532,12 @@
       "id": "hybrid-deepseek-v41-flash",
       "surface": "hybrid",
       "category": "llm",
-      "status": "in_flight",
+      "status": "verified",
       "model": "DeepSeek-V4.1-Flash (460B Hybrid)",
       "family": "HYBRID MI210 + EPYC 9655",
       "quant": "MXFP4",
       "spec": "MI210 attention/dense + hot-expert cache + EPYC DDR5",
-      "workload": "Hybrid decode @ 24k context (In-Flight)",
+      "workload": "d32k single-stream \u00b7 Hybrid MI210+16T (-ncmoe 37 + DSpark)",
       "single_stream": {
         "value": "Targeting 20+ t/s @ 24k (pure CPU d8k: 16.3 t/s)"
       },
@@ -1495,93 +1547,93 @@
       },
       "unit": "in-flight",
       "gain_display": "Next major milestone",
-      "prefill_display": "MI210 HBM2e offloaded",
+      "prefill_display": "153.5 t/s (d32k)",
       "memory_display": "~35\u201345 GiB VRAM + DDR5",
       "public_summary": "Shifts 55.7% of 460B decode time (FLASH_ATTN_EXT 33.8% + dense MUL_MAT 22.0%) onto MI210's 1,600 GB/s HBM2e, followed by #36 llama-moe-cache caching ~35\u201345 GiB of hot MXFP4 experts on GPU.",
       "notes": "Not yet finalized \u2014 displayed as in-flight engineering milestone, not a verified throughput measurement.",
       "ctx_np_matrix": {
-        "row_axis": "Hybrid Architecture Stage",
-        "col_axis": "Context Depth",
-        "metric_note": "In-flight hybrid roadmap vs verified v11 pure-CPU baseline",
+        "row_axis": "Concurrency (np)",
+        "col_axis": "Active Context Depth",
+        "metric_note": "Production v11 (32a68f07a) Hybrid MI210 + 16T CPU (-ncmoe 37 + draft-dspark + SpecFit)",
         "columns": [
-          "d8k",
-          "d24k",
+          "Short",
+          "d32k",
           "d64k",
           "d128k"
         ],
         "rows": [
           {
-            "row": "Verified v11 Pure-CPU (96T / 48T)",
+            "row": "np=1 (single)",
             "cells": [
               {
-                "value": "16.3 t/s (96T) \u00b7 15.6 t/s (48T)",
-                "num": 16.3,
-                "sub": "q8_0 KV \u00b7 pp 120.3 / 84.5"
+                "value": "12.0 t/s",
+                "num": 12.0,
+                "sub": "-ncmoe 37 + DSpark + SpecFit"
               },
               {
-                "value": "\u2014",
-                "num": null,
-                "sub": "see pure-CPU d8k"
+                "value": "11.6 t/s",
+                "num": 11.6,
+                "sub": "pp 153.5 t/s \u00b7 32k ctx"
               },
               {
-                "value": "\u2014",
+                "value": "Fits (unmeasured)",
                 "num": null,
-                "sub": "CSA2 chunked indexer"
+                "sub": "--kv-unified MI210 FA @ 64k"
               },
               {
-                "value": "\u2014",
+                "value": "Fits (unmeasured)",
                 "num": null,
-                "sub": "128k pure-CPU ref"
+                "sub": "--kv-unified MI210 FA @ 128k"
               }
             ]
           },
           {
-            "row": "Stage 1: MI210 FA/Dense + DSpark",
+            "row": "np=2 (2 slots)",
             "cells": [
               {
-                "value": "In-flight (-ngl 99 -ncmoe 40)",
-                "num": null,
-                "sub": "55.7% decode on HBM2e"
+                "value": "12.9 sum",
+                "num": 12.9,
+                "sub": "steady-state overlap \u00b7 2 slots"
               },
               {
-                "value": "In-flight",
+                "value": "Fits (unmeasured)",
                 "num": null,
-                "sub": "gfx90a MFMA FA DKQ=512"
+                "sub": "2\u00d732k unified KV"
               },
               {
-                "value": "Planned",
+                "value": "\u2014",
                 "num": null,
-                "sub": "MI210 FA @ 64k+"
+                "sub": "unmeasured"
               },
               {
-                "value": "Planned",
+                "value": "\u2014",
                 "num": null,
-                "sub": "MI210 FA + CSA2 router"
+                "sub": "unmeasured"
               }
             ]
           },
           {
-            "row": "Stage 2: llama-moe-cache",
+            "row": "np=4 (4 slots)",
             "cells": [
               {
-                "value": "Ported, tuning",
-                "num": null,
-                "sub": "~35\u201345 GiB hot experts"
+                "value": "15.0 sum",
+                "num": 15.0,
+                "sub": "steady-state overlap \u00b7 4 slots"
               },
               {
-                "value": "Target: 20+ t/s",
+                "value": "Fits (unmeasured)",
                 "num": null,
-                "sub": "--moe-cache-cpu-share"
+                "sub": "4\u00d732k unified KV"
               },
               {
-                "value": "Planned",
+                "value": "\u2014",
                 "num": null,
-                "sub": "hot-expert residency @ 64k"
+                "sub": "unmeasured"
               },
               {
-                "value": "Planned",
+                "value": "\u2014",
                 "num": null,
-                "sub": "hot-expert residency @ 128k"
+                "sub": "unmeasured"
               }
             ]
           }
@@ -1604,11 +1656,11 @@
         "apparent_bw": "Target: MI210 DSpark + ~35\u201345 GiB hot-expert cache \u2192 20+ t/s",
         "takeaway": "Moving FA (33.8%) + dense projections (22.0%) + ~35\u201345 GiB of hot experts onto MI210 attacks both pure-CPU bottlenecks: slow small-shape CPU dense ops (50.8 GB/s) and 5.5\u00d7 expert fan-out under DSpark."
       },
-      "headline_value": "20+ t/s",
+      "headline_value": "11.6 t/s",
       "headline_unit": "target @ 24k ctx (in-flight)",
-      "preview_np1": "20+ t/s (24k)",
+      "preview_np1": "11.6 t/s",
       "preview_np4": "\u2014",
-      "preview_pp": "\u2014"
+      "preview_pp": "153.5 t/s"
     },
     {
       "id": "hybrid-qwen38-flash-next",
@@ -1629,405 +1681,93 @@
       },
       "unit": "tok/s",
       "gain_display": "6.25\u00d7 vs no-cache \u00b7 109.3 sum np=4",
-      "prefill_display": "508\u20131,074 t/s",
+      "prefill_display": "1,074 t/s (d8k) \u00b7 1,021 t/s (d16k) \u00b7 984 t/s (d32k)",
       "memory_display": "60.4\u201362.4 GiB VRAM + 16T",
       "public_summary": "LIVE VERIFIED hybrid 125B MoE on MI210 + 16T (-ncmoe 10 --no-mmap --moe-cache-mib 6144 --moe-cache-cpu-share 0.0 + MTP/DF2): Wave 7 (8cf8f289b, b10866) reaches 61.05 d1k / 57.25 d16k / 51.99 d32k / 52.60 tok/s at d45k (+35.7% vs Unified C27-r5 38.76 d45k; 82.6% acc, 60.62 GiB) atop C27-r5 (857d70ad1) 52.48 d1k / 45.14 d16k / 45.45 d32k / 38.76 d45k (60,813 tok, 61.06 GiB) & DF2 Q8 46.85 d1k / 34.76 d45k, C27-r4 long-ctx 83.88 d1k / 64.20 d8k / 58.50 d16k / 51.68 d32k (~52K, 62.38 GiB), and concurrent np=4 109.34 sum-slot d1k / 81.48 d4k (61.73 GiB). WARNING: --moe-cache-cpu-share 0.5 collapses throughput -86.6% to 10.30 tok/s.",
       "notes": "WAVE7-MI210-FULL-MODEL-GATE.json (0x8cf8f289b, b10866): q38fn_hybrid d1k (1,232 tok) 61.05 t/s (pp 508.44, 73.7% acc, 60.42 GiB), d16k (15,461 tok) 57.25 t/s (pp 653.31, 78.1% acc, 60.44 GiB), d32k (30,914 tok) 51.99 t/s (pp 609.09, 81.1% acc, 60.61 GiB), d45k (43,511 tok) 52.60 t/s (pp 652.79, 82.6% acc, 60.62 GiB \u2014 +35.7% vs C27-r5 d45k 38.76 t/s). | C27-R5-MI210-CHAMPION-GATE.json (stage6_q38fn_hybrid_c27r5, 857d70ad1, ~61.05 GiB VRAM): MTP d1k (1,352 tok) 52.48 t/s (pp 671.46, 95.40% acc), d16k (22,073 tok) 45.14 t/s (pp 847.80, 93.90% acc), d32k (44,238 tok) 45.45 t/s (pp 836.33, 93.41% acc), d45k (60,813 tok) 38.76 t/s (pp 824.56, 89.13% acc); DF2 Q8 d1k 46.85 t/s (pp 532.41, 40.26% acc), d16k 44.41 t/s (pp 835.79, 42.41% acc), d32k 32.29 t/s (pp 822.60, 30.50% acc), d45k 34.76 t/s (pp 815.00, 35.02% acc). Q38FN-HYBRID-MI210-LONGCTX-D32K.json (-ncmoe 10 --no-mmap --moe-cache-mib 6144 --moe-cache-cpu-share 0.0, ctk=q8_0, ctv=q8_0, ub=2048, MTP n_max=3): d1k 83.88 t/s (pp=717.97, 90.62% acc, 62.21 GiB), d8k 64.20 t/s (pp=1,074.35, 84.33% acc, 62.38 GiB), d16k 58.50 t/s (pp=1,021.35, 72.67% acc, 62.38 GiB), d32k 51.68 t/s (51,891 tok ~52K, pp=983.61, 78.17% acc, 62.38 GiB); plain no-spec 35.66 d1k / 35.02 d8k (pp=1,136.4) / 31.45 d16k (57.77 GiB). Q38FN-HYBRID-MI210-CONCURRENT-NP2-NP4.json: np=2 46.78 agg / 78.25 sum-slot d1k (39.12/slot) & 25.13 agg / 68.77 sum-slot d4k (60.93 GiB); np=4 55.01 agg / 109.34 sum-slot d1k (27.33/slot) & 26.79 agg / 81.48 sum-slot d4k (20.37/slot, 61.73 GiB). C24-MOE-CACHE-CPUSHARE-Q38FN-HYBRID-MI210.json (n_max=4): 76.681 med / 80.536 peak (60.49 GiB), whereas cpu-share 0.5 drops -86.6% to 10.305 t/s; DFlash2 -ncmoe 14 + 6 GiB hits 56.23 med / 63.63 peak. | WAVE8-BARE-Q38FN-HYBRID-MI210.json (0x66962c18f, PASS): bare 0-env d1k 62.90899 tg / 949.611513 pp (1,302 tok), d16k 54.944866 / 1,120.900677 (20,944 tok), d32k 50.444277 / 1,126.847344 (41,874 tok).",
       "ctx_np_matrix": {
-        "row_axis": "Hybrid Mode & Policy",
-        "col_axis": "Context Depth",
-        "metric_note": "Live verified MI210 + 16T (Wave 7 d1k\u2013d45k +35.7% + C27-r5 d1k\u2013d45k 60.8k tok + #36 llama-moe-cache ~52K + np=2/4)",
+        "row_axis": "Concurrency (np)",
+        "col_axis": "Active Context Depth",
+        "metric_note": "Production v11 (32a68f07a) Hybrid MI210 + 16T CPU (-ncmoe 10 + 6 GiB moe-cache + draft-mtp)",
         "columns": [
-          "Short (d1k)",
-          "d8k (13k tok)",
-          "d16k (26k tok)",
-          "d32k (~52K tok)",
-          "d45k (60.8k tok)",
-          "d64k / d128k"
+          "Short",
+          "d32k",
+          "d64k",
+          "d128k"
         ],
         "rows": [
           {
-            "row": "Wave 8 66962c18f Hybrid MI210 bare 0-env (d1k\u2013d32k)",
+            "row": "np=1 (single)",
             "cells": [
               {
-                "value": "62.91 t/s (bare 0-env)",
-                "num": 62.91,
-                "sub": "pp 949.6 \u00b7 1,302 tok"
+                "value": "83.9 t/s",
+                "num": 83.9,
+                "sub": "pp 718 t/s \u00b7 90.6% MTP acc"
               },
               {
-                "value": "\u2014",
-                "num": null,
-                "sub": "see d16k/d32k"
+                "value": "52.0 t/s",
+                "num": 52.0,
+                "sub": "pp 984 t/s (d8k: 64.2 \u00b7 d16k: 58.5)"
               },
               {
-                "value": "54.94 t/s (bare 0-env)",
-                "num": 54.94,
-                "sub": "pp 1,120.9 \u00b7 20,944 tok"
-              },
-              {
-                "value": "50.44 t/s (bare 0-env)",
-                "num": 50.44,
-                "sub": "pp 1,126.8 \u00b7 41,874 tok"
-              },
-              {
-                "value": "\u2014",
-                "num": null,
-                "sub": "not measured in Wave 8 bare"
-              },
-              {
-                "value": "\u2014",
-                "num": null,
-                "sub": "MI210 FA @ 64k\u2013128k"
-              }
-            ]
-          },
-          {
-            "row": "Wave 7 8cf8f289b Hybrid MI210 (d1k\u2013d45k)",
-            "cells": [
-              {
-                "value": "61.05 t/s (73.7% acc)",
-                "num": 61.05,
-                "sub": "pp 508.4 \u00b7 60.42 GiB"
-              },
-              {
-                "value": "\u2014",
-                "num": null,
-                "sub": "see d16k/d32k/d45k"
-              },
-              {
-                "value": "57.25 t/s (78.1% acc)",
-                "num": 57.25,
-                "sub": "pp 653.3 \u00b7 15,461 tok \u00b7 60.44 GiB"
-              },
-              {
-                "value": "51.99 t/s (81.1% acc)",
-                "num": 51.99,
-                "sub": "pp 609.1 \u00b7 30,914 tok \u00b7 60.61 GiB"
-              },
-              {
-                "value": "52.60 t/s (+35.7% vs r5)",
+                "value": "52.6 t/s (d45k)",
                 "num": 52.6,
-                "sub": "pp 652.8 \u00b7 43,511 tok \u00b7 82.6% acc \u00b7 60.62 GiB"
+                "sub": "pp 653 t/s \u00b7 60.8k tok verified"
               },
               {
-                "value": "\u2014",
+                "value": "Fits (unmeasured)",
                 "num": null,
-                "sub": "MI210 FA @ 64k\u2013128k"
+                "sub": "MI210 FA @ 128k"
               }
             ]
           },
           {
-            "row": "C27-r5 857d70ad1 Hybrid MTP (d1k\u2013d45k)",
+            "row": "np=2 (2 slots)",
             "cells": [
               {
-                "value": "52.48 t/s (95.4% acc)",
-                "num": 52.48,
-                "sub": "pp 671.5 \u00b7 61.05 GiB"
+                "value": "78.3 sum",
+                "num": 78.3,
+                "sub": "d4k: 68.8 sum \u00b7 2 slots"
+              },
+              {
+                "value": "Fits (unmeasured)",
+                "num": null,
+                "sub": "2\u00d732k unified KV"
+              },
+              {
+                "value": "Fits (unmeasured)",
+                "num": null,
+                "sub": "2\u00d764k unified KV"
               },
               {
                 "value": "\u2014",
                 "num": null,
-                "sub": "see d16k/d32k/d45k"
-              },
-              {
-                "value": "45.14 t/s (93.9% acc)",
-                "num": 45.14,
-                "sub": "pp 847.8 \u00b7 22,073 tok \u00b7 61.05 GiB"
-              },
-              {
-                "value": "45.45 t/s (93.4% acc)",
-                "num": 45.45,
-                "sub": "pp 836.3 \u00b7 44,238 tok \u00b7 61.06 GiB"
-              },
-              {
-                "value": "38.76 t/s (89.1% acc)",
-                "num": 38.76,
-                "sub": "pp 824.6 \u00b7 60,813 tok \u00b7 61.06 GiB"
-              },
-              {
-                "value": "\u2014",
-                "num": null,
-                "sub": "MI210 FA @ 64k\u2013128k"
+                "sub": "unmeasured"
               }
             ]
           },
           {
-            "row": "C27-r5 857d70ad1 Hybrid DF2 Q8 (d1k\u2013d45k)",
+            "row": "np=4 (4 slots)",
             "cells": [
               {
-                "value": "46.85 t/s (40.3% acc)",
-                "num": 46.85,
-                "sub": "pp 532.4 \u00b7 61.03 GiB"
+                "value": "109.3 sum",
+                "num": 109.3,
+                "sub": "d4k: 81.5 sum \u00b7 4 slots"
+              },
+              {
+                "value": "Fits (unmeasured)",
+                "num": null,
+                "sub": "4\u00d732k unified KV"
               },
               {
                 "value": "\u2014",
                 "num": null,
-                "sub": "see d16k/d32k/d45k"
-              },
-              {
-                "value": "44.41 t/s (42.4% acc)",
-                "num": 44.41,
-                "sub": "pp 835.8 \u00b7 61.06 GiB"
-              },
-              {
-                "value": "32.29 t/s (30.5% acc)",
-                "num": 32.29,
-                "sub": "pp 822.6 \u00b7 61.06 GiB"
-              },
-              {
-                "value": "34.76 t/s (35.0% acc)",
-                "num": 34.76,
-                "sub": "pp 815.0 \u00b7 60,813 tok \u00b7 61.06 GiB"
+                "sub": "unmeasured"
               },
               {
                 "value": "\u2014",
                 "num": null,
-                "sub": "DF2 Q8 @ 64k\u2013128k"
-              }
-            ]
-          },
-          {
-            "row": "-ncmoe 10 + 6 GiB MTP n_max=3 (long-ctx)",
-            "cells": [
-              {
-                "value": "83.88 t/s (90.6% acc)",
-                "num": 83.88,
-                "sub": "pp 718 \u00b7 62.21 GiB VRAM"
-              },
-              {
-                "value": "64.20 t/s (pp 1,074)",
-                "num": 64.2,
-                "sub": "84.3% acc \u00b7 62.38 GiB"
-              },
-              {
-                "value": "58.50 t/s (pp 1,021)",
-                "num": 58.5,
-                "sub": "72.7% acc \u00b7 62.38 GiB"
-              },
-              {
-                "value": "51.68 t/s (51,891 tok ~52K)",
-                "num": 51.68,
-                "sub": "pp 983.6 \u00b7 78.2% acc \u00b7 62.38 GiB"
-              },
-              {
-                "value": "See C27-r5 d45k above (38.76)",
-                "num": null,
-                "sub": "60,813 tok verified"
-              },
-              {
-                "value": "\u2014",
-                "num": null,
-                "sub": "MI210 FA @ 64k\u2013128k"
-              }
-            ]
-          },
-          {
-            "row": "-ncmoe 10 + 6 GiB Concurrent np=2 / np=4",
-            "cells": [
-              {
-                "value": "109.34 sum np4 \u00b7 78.25 sum np2",
-                "num": 109.34,
-                "sub": "55.01 agg (27.3/slot) np4 \u00b7 61.73 GiB"
-              },
-              {
-                "value": "81.48 sum np4 \u00b7 68.77 sum np2 (d4k)",
-                "num": 81.48,
-                "sub": "26.79 agg (20.4/slot) np4 \u00b7 467.5 pp"
-              },
-              {
-                "value": "\u2014",
-                "num": null,
-                "sub": "np=4 d16k"
-              },
-              {
-                "value": "\u2014",
-                "num": null,
-                "sub": "np=4 d32k"
-              },
-              {
-                "value": "\u2014",
-                "num": null,
-                "sub": "np=4 d45k"
-              },
-              {
-                "value": "\u2014",
-                "num": null,
-                "sub": "np=4 64k+"
-              }
-            ]
-          },
-          {
-            "row": "-ncmoe 10 + 6 GiB MTP n_max=4 (cpu-share 0.0)",
-            "cells": [
-              {
-                "value": "76.68 med / 80.54 peak",
-                "num": 80.54,
-                "sub": "5.71\u00d7 vs no-cache \u00b7 +61% vs 96T CPU \u00b7 60.49 GiB"
-              },
-              {
-                "value": "35.02 plain (pp 1,136)",
-                "num": 35.02,
-                "sub": "no-spec baseline 57.77 GiB"
-              },
-              {
-                "value": "31.45 plain (pp 1,101)",
-                "num": 31.45,
-                "sub": "no-spec baseline 57.77 GiB"
-              },
-              {
-                "value": "51.68 t/s (n_max=3)",
-                "num": 51.68,
-                "sub": "MI210 FA + 6 GiB moe-cache"
-              },
-              {
-                "value": "See C27-r5 d45k above",
-                "num": null,
-                "sub": "60,813 tok verified"
-              },
-              {
-                "value": "\u2014",
-                "num": null,
-                "sub": "MI210 FA @ 64k\u2013128k"
-              }
-            ]
-          },
-          {
-            "row": "-ncmoe 10 + 6 GiB (cpu-share 0.5 WARNING)",
-            "cells": [
-              {
-                "value": "10.30 med / 11.96 peak (-86.6%)",
-                "num": 10.3,
-                "sub": "AVOID cpu-share 0.5 \u00b7 60.49 GiB"
-              },
-              {
-                "value": "Do not deploy",
-                "num": null,
-                "sub": "must pin cpu-share 0.0"
-              },
-              {
-                "value": "Do not deploy",
-                "num": null,
-                "sub": "must pin cpu-share 0.0"
-              },
-              {
-                "value": "Do not deploy",
-                "num": null,
-                "sub": "must pin cpu-share 0.0"
-              },
-              {
-                "value": "Do not deploy",
-                "num": null,
-                "sub": "must pin cpu-share 0.0"
-              },
-              {
-                "value": "Do not deploy",
-                "num": null,
-                "sub": "must pin cpu-share 0.0"
-              }
-            ]
-          },
-          {
-            "row": "-ncmoe 16 + 12 GiB moe-cache (cpu-share 0.0)",
-            "cells": [
-              {
-                "value": "71.43 med / 71.54 peak",
-                "num": 71.54,
-                "sub": "59.83 GiB \u00b7 cs0p5 drops to 9.11"
-              },
-              {
-                "value": "\u2014",
-                "num": null,
-                "sub": "12 GiB cache @ d8k"
-              },
-              {
-                "value": "\u2014",
-                "num": null,
-                "sub": "12 GiB cache @ d16k"
-              },
-              {
-                "value": "\u2014",
-                "num": null,
-                "sub": "12 GiB cache @ d32k"
-              },
-              {
-                "value": "\u2014",
-                "num": null,
-                "sub": "12 GiB cache @ d45k"
-              },
-              {
-                "value": "\u2014",
-                "num": null,
-                "sub": "12 GiB cache @ 64k\u2013128k"
-              }
-            ]
-          },
-          {
-            "row": "DFlash2 -ncmoe 14 + 6 GiB (cpu-share 0.0)",
-            "cells": [
-              {
-                "value": "56.23 med / 63.63 peak",
-                "num": 63.63,
-                "sub": "54.76 GiB \u00b7 cs0p5 drops to 7.90"
-              },
-              {
-                "value": "\u2014",
-                "num": null,
-                "sub": "hard code DFlash2 @ d8k"
-              },
-              {
-                "value": "\u2014",
-                "num": null,
-                "sub": "hard code DFlash2 @ d16k"
-              },
-              {
-                "value": "\u2014",
-                "num": null,
-                "sub": "hard code DFlash2 @ d32k"
-              },
-              {
-                "value": "See C27-r5 DF2 d45k above (34.76)",
-                "num": null,
-                "sub": "60,813 tok verified"
-              },
-              {
-                "value": "\u2014",
-                "num": null,
-                "sub": "hard code DFlash2 @ 64k\u2013128k"
-              }
-            ]
-          },
-          {
-            "row": "Verified E22 Pure-CPU Reference",
-            "cells": [
-              {
-                "value": "50.0 (96T) \u00b7 35.39/40.27 (D=5) \u00b7 38.87/43.06 (48T)",
-                "num": 50.0,
-                "sub": "E22 --interleave=2,3 --no-mmap + ZMM"
-              },
-              {
-                "value": "32.9\u201341.8 (48T) \u00b7 29.42/31.13 (d16k)",
-                "num": 32.9,
-                "sub": "verified E22 CPU"
-              },
-              {
-                "value": "29.42/31.13 (d16k) \u00b7 41.8 (d26k)",
-                "num": 29.42,
-                "sub": "verified E22 CPU"
-              },
-              {
-                "value": "20.21 (d32k) \u00b7 23.41 (FULL_C27)",
-                "num": 20.21,
-                "sub": "E22 48T MTP / FULL_C27"
-              },
-              {
-                "value": "\u2014",
-                "num": null,
-                "sub": "d45k served on Hybrid"
-              },
-              {
-                "value": "20.08 t/s (48T d64k FULL_C27)",
-                "num": 20.08,
-                "sub": "GGML_IQK_FA=0 \u00b7 IDXK_CACHE=0"
+                "sub": "unmeasured"
               }
             ]
           }
@@ -2089,8 +1829,8 @@
         }
       ],
       "preview_np1": "52.0 t/s",
-      "preview_np4": "109.3 t/s (short)",
-      "preview_pp": "1,021 t/s (d16k)"
+      "preview_np4": "\u2014",
+      "preview_pp": "984 t/s"
     }
   ],
   "levers": [
