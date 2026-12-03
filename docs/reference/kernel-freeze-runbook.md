@@ -456,6 +456,36 @@ step 8 named the promoted build dir and must be reverted with it. Plan a rollbac
 it re-execs the restored binary; a running server holds its own argv and will not follow
 a symlink that moved underneath it.
 
+## Post-Promotion `np × ctx` Showcase Matrix Collection (Optimal Protocol)
+
+Every production kernel promotion (`production-consolidated-vN`) requires rebuilding the outward-facing `epyc-web` + `/amd-ai-lab/` serving matrices (`data/catalog.json`) with verified live numbers. To avoid wasting GPU/CPU hours and prevent prefill-collision measurement bugs, follow this standardized protocol:
+
+1. **Canonical grid & single-load server per model:**
+   - Target the uniform matrix **`np={1, 2, 4}` × `Short, d32k, d64k, d128k`** across all LLM cards (plus `np=8` on `Qwen3.6-35B-A3B`). Card previews show three `d32k` numbers: **Prefill**, **`np=1` decode**, and **`np=4` decode (sum t/s)** (hiding `np=4` on single-stream-only cards such as Vision).
+   - Launch **one** `llama-server` per model with `--kv-unified -np <max_np> -c <max_pool>` (e.g., `-c 540000` for `4×128k` / `8×64k`, `-c 1060000` for `8×128k`) rather than restarting the server per cell — eliminates repeated 30–200+ GiB weight reloads.
+   - Probe VRAM fit once up front before starting long sweeps so real OOM ceilings are verified in seconds rather than guessed.
+
+2. **Exact token calibration via `/tokenize`:**
+   - Always size prompts using `POST /tokenize` on the live server (never heuristic char-to-token division, which can silently overshoot `-c` and serialize slots).
+
+3. **Incremental KV prefix extension (`cache_prompt: true`, ~50% prefill savings):**
+   - For pure-attention / MLA / non-GDN models (`Inkling-2-Mini`, `Hybrid Q38FN`, `Hybrid DS41F`, pure-CPU MoE), pin requests with `"id_slot": i` and `"cache_prompt": true` and **grow each slot monotonically in place (`Short → d32k → +32k → d64k → +64k → d128k`)**. Reusing cached KV cuts total prefill wall-clock roughly in half.
+   - For GDN/Mamba hybrid recurrent models (`Qwen3.8-27B`, `Qwen3.6-35B-A3B`), enable `--ctx-checkpoints` when extending prefixes or run fresh prompts per depth (recurrent state cannot be arbitrarily prefix-shifted without checkpoints).
+
+4. **Zero-collision steady-state concurrent decode (SSE overlap-window method):**
+   - Never read `timings.predicted_per_second` from short (`n_predict=64`) concurrent `d32k+` requests: because `llama-server` prefills slots sequentially, slot 0 decodes while slots 1..N are still prefilling and its `eval time` collapses to ~2–3 t/s.
+   - Stream (`"stream": true, "ignore_eos": true`) with `n_predict` exceeding the prefill-stall advance (`~400–650` @ `d32k`, `~900–1200` @ `d64k`, `~1400–2000` @ `d128k`), record per-token arrival timestamps across all `np` streams, and compute:
+     `steady_sum_tps = tokens_in([max(t_first), min(t_last)]) / (min(t_last) - max(t_first))`
+     requiring `overlap_s >= 2.0 s` and `overlap_toks >= 100`.
+
+5. **Aggregate prefill measurement (`np=1`):**
+   - Record **Prefill (`pp_tps`)** from `np=1` at each depth (`d32k`, `d64k`, `d128k`). Because `-ub 2048` saturates compute, server-wide aggregate prefill is independent of `-np`; concurrent `prompt_per_second` in `llama-server` reports per-slot wall-clock share (`≈ aggregate / np`).
+
+6. **NUMA-partitioned pipelining & incremental live publication:**
+   - Run **Pure-GPU** sweeps strictly on **MI210 + Node 0** (`numactl --cpunodebind=0 --membind=0 taskset -c 0-15`, `HIP_VISIBLE_DEVICES=0`, ports `18300–18399`) concurrently with **Pure-CPU** sweeps on **Nodes 2+3** (`48-95`, `HIP_VISIBLE_DEVICES=-1`, ports `18400–18499`) — zero cross-session interference.
+   - Hold **Hybrid (`MI210 + CPU --interleave=all`)** sweeps until Nodes 2+3 are idle (or hold `region-lock`) so DDR5 bandwidth is uncontested.
+   - Pipeline publication: immediately after each model completes, launch the next model on MI210 while updating `epyc-web/data/catalog.json` → copying to `epyc-root/dashboard/static/amd-ai-lab/data/catalog.json` → committing & pushing both repos via `commit_paths.py` + `serialized_push.py` → running `scripts/dashboard/refresh_hub_view.sh` and live-verifying `http://localhost:8100/amd-ai-lab/`.
+
 ## What this does not cover
 
 Changing *which* backend a role uses is a topology change, not a kernel freeze. That
