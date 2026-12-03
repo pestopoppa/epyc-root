@@ -219,39 +219,55 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-02T15:28:51Z",
+  "generated_at": "2026-12-03T10:24:55Z",
   "inflow_summary": {
-    "closed_48h": 346,
-    "closed_7d": 462,
-    "followup_48h": 16,
-    "followup_7d": 87,
-    "intake_48h": 32,
-    "intake_7d": 121
+    "closed_48h": 230,
+    "closed_7d": 468,
+    "followup_48h": 10,
+    "followup_7d": 60,
+    "intake_48h": 60,
+    "intake_7d": 140
   },
   "nodes": [
     {
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 134,
       "blocked": 1,
       "blocked_by": [],
       "closed": 150,
       "closed_in_file": 16,
-      "dispatchable": 34,
+      "dispatchable": 35,
       "domain": "research-evaluation",
       "guarded": 0,
       "handoff": "model-evaluation-queue.md",
       "id": "EVL-02",
       "inflow": {
-        "closed_48h": 14,
+        "closed_48h": 9,
         "closed_7d": 16,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 1,
-        "intake_7d": 7,
+        "intake_48h": 3,
+        "intake_7d": 9,
         "open_followup_backed": 21,
-        "open_intake_backed": 14,
+        "open_intake_backed": 15,
         "recent_followups": [],
         "recent_intakes": [
+          {
+            "date": "2026-12-03",
+            "id": "UNIFIED-TUNE-POCKETRL-ROCM-SPIKE-1",
+            "intakes": [
+              "intake-3380"
+            ],
+            "title": "[non-inference] Audit dualverse-ai/pocketrl (arXiv 2611.37942, intakes 3354-3355, 3379) for ROCm\u2026"
+          },
+          {
+            "date": "2026-12-03",
+            "id": "UNIFIED-TUNE-POCKETRL-ROCM-SPIKE-1",
+            "intakes": [
+              "intake-3380"
+            ],
+            "title": "[non-inference] Audit dualverse-ai/pocketrl (arXiv 2611.37942, intakes 3354-3355, 3379) for ROCm\u2026"
+          },
           {
             "date": "2026-12-02",
             "id": "INK2-NVFP4-PI-DSPARK-EVAL-1",
@@ -277,28 +293,12 @@
               "intake-3157"
             ],
             "title": "[non-inference] Build parameterized CPU-streaming `unified_qwen_tune.py` (`Qwen4-27B` ready) cov\u2026"
-          },
-          {
-            "date": "2026-11-28",
-            "id": "INK2-GSQ-BASE-SCREEN",
-            "intakes": [
-              "intake-3038"
-            ],
-            "title": "[non-inference] Freeze the four allocation manifests, model and converter revisions, map tensor \u2026"
-          },
-          {
-            "date": "2026-11-27",
-            "id": "INK2-INKBLOT-ART",
-            "intakes": [
-              "intake-3026"
-            ],
-            "title": "[non-inference] Build a matched IQ4_NL artifact pair from the pinned Base and Inkblot releases a\u2026"
           }
         ]
       },
       "last_advanced": "2026-12-01",
       "next_action": "Run untruncated 4k/8k MI210 Inkling-2-Mini IQ3_S quality, INK2-INKBLOT-ART/SLOTS & AMSB-C390-1",
-      "open": 35,
+      "open": 36,
       "priority": 0.8208,
       "priority_basis": {
         "basis": "T6 inference-ready best open item (I): AMS-TCAP-1 \u2014 A/B a thinking-on effort mode for architect_general with ThinkingCap-Qwen3.8-",
@@ -317,7 +317,7 @@
       "track": "model evaluation queue"
     },
     {
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 75,
       "blocked": 0,
       "blocked_by": [],
@@ -363,7 +363,7 @@
       "track": "canonical judge suite revamp"
     },
     {
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 139,
       "blocked": 1,
       "blocked_by": [],
@@ -375,7 +375,7 @@
       "handoff": "memory-program.md",
       "id": "EVL-10",
       "inflow": {
-        "closed_48h": 13,
+        "closed_48h": 10,
         "closed_7d": 16,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -450,7 +450,7 @@
       "track": "episodic memory integrity"
     },
     {
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 240,
       "blocked": 0,
       "blocked_by": [],
@@ -462,12 +462,12 @@
       "handoff": "eval-tower-program.md",
       "id": "EVL-14",
       "inflow": {
-        "closed_48h": 15,
+        "closed_48h": 5,
         "closed_7d": 17,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
-        "intake_7d": 7,
+        "intake_7d": 6,
         "open_followup_backed": 27,
         "open_intake_backed": 7,
         "recent_followups": [],
@@ -542,21 +542,21 @@
       "blocked_by": [
         "INF-48"
       ],
-      "closed": 1289,
-      "closed_in_file": 20,
-      "dispatchable": 46,
+      "closed": 1290,
+      "closed_in_file": 21,
+      "dispatchable": 45,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "autokernel-loop.md",
       "id": "INF-06",
       "inflow": {
-        "closed_48h": 18,
-        "closed_7d": 29,
+        "closed_48h": 4,
+        "closed_7d": 23,
         "followup_48h": 0,
-        "followup_7d": 13,
+        "followup_7d": 2,
         "intake_48h": 2,
-        "intake_7d": 7,
-        "open_followup_backed": 40,
+        "intake_7d": 6,
+        "open_followup_backed": 39,
         "open_intake_backed": 6,
         "recent_followups": [
           {
@@ -570,24 +570,6 @@
             "id": "AK-LOOP-BLOAT-TRIM",
             "title": "[non-inference] Shrink the AutoKernel loop/ code (guard 130,181 of 130,183) by deleting proven z\u2026",
             "via": "autokernel-loop: file AK-LOOP-BLOAT-TRIM with the partia"
-          },
-          {
-            "date": "2026-11-25",
-            "id": "AK-BNSIG-CENSUS-KERNEL-KEYS",
-            "title": "[non-inference] Give census records a kernel identity (kernel template substring plus grid) so b\u2026",
-            "via": "autokernel-loop: file AK-BNSIG-CENSUS-KERNEL-KEYS (3 of "
-          },
-          {
-            "date": "2026-11-25",
-            "id": "AK-BNSIG-GDN-DECODE",
-            "title": "[inference] Measure the bottleneck signature of the served 27B gated_delta_net decode kernel (ga\u2026",
-            "via": "autokernel-loop: file AK-BNSIG-GDN-DECODE (decode-shaped"
-          },
-          {
-            "date": "2026-11-25",
-            "id": "AK-BNSIG-CENSUS-TOPN",
-            "title": "[inference] Run the bottleneck-signature row ak-bnsig-census-topn-gpu-20261126 over the 27B DF2 \u2026",
-            "via": "autokernel-loop: file AK-BNSIG boxes (census top-N signa"
           }
         ],
         "recent_intakes": [
@@ -633,9 +615,9 @@
           }
         ]
       },
-      "last_advanced": "2026-12-01",
+      "last_advanced": "2026-12-02",
       "next_action": "Apply AK-CHAIN-ABT-FUTILITY patch after D9-ack; run AK-BW-27B & AK-RF-A3B-Q8_1-FOLD",
-      "open": 46,
+      "open": 45,
       "priority": 0.896,
       "priority_basis": {
         "basis": "T5 inference-ready best open item (I): AK-HR-2.2 \u2014 compare the next DS41/Q38FN campaign's keep yield, repeat-null and abstain rat",
@@ -666,13 +648,13 @@
       "track": "autokernel research loop"
     },
     {
-      "age_days": 2,
+      "age_days": 3,
       "archived_closed": 248,
       "blocked": 0,
       "blocked_by": [],
       "closed": 250,
       "closed_in_file": 2,
-      "dispatchable": 7,
+      "dispatchable": 8,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "numa-placement-and-contention.md",
@@ -682,10 +664,10 @@
         "closed_7d": 1,
         "followup_48h": 0,
         "followup_7d": 1,
-        "intake_48h": 0,
-        "intake_7d": 0,
+        "intake_48h": 2,
+        "intake_7d": 2,
         "open_followup_backed": 7,
-        "open_intake_backed": 0,
+        "open_intake_backed": 1,
         "recent_followups": [
           {
             "date": "2026-11-30",
@@ -694,11 +676,28 @@
             "via": "wrap-up(c25-4): CPU P1 Wave (#17-#24, WIN_10 48T/96T B-A"
           }
         ],
-        "recent_intakes": []
+        "recent_intakes": [
+          {
+            "date": "2026-12-03",
+            "id": "CPU-KV-WRR-NPS4-AB-1",
+            "intakes": [
+              "intake-3344"
+            ],
+            "title": "[non-inference] Prototype Write/Return/Reserve lazy KV commit (MAP_NORESERVE, skip zero-fill, pe\u2026"
+          },
+          {
+            "date": "2026-12-03",
+            "id": "CPU-KV-WRR-NPS4-AB-1",
+            "intakes": [
+              "intake-3344"
+            ],
+            "title": "[non-inference] Prototype Write/Return/Reserve lazy KV commit (MAP_NORESERVE, skip zero-fill, pe\u2026"
+          }
+        ]
       },
       "last_advanced": "2026-11-30",
       "next_action": "Run POST1129-NUMA-TOPOLOGY Q38FN/A3B 96T sweep; update placement rules in contention_matrix.yaml",
-      "open": 7,
+      "open": 8,
       "priority": 0.0751,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): Note this regression is independent of ngram \u2014 it reproduces on `draft-mtp`",
@@ -721,21 +720,21 @@
       "archived_closed": 518,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 547,
-      "closed_in_file": 29,
-      "dispatchable": 8,
+      "closed": 553,
+      "closed_in_file": 35,
+      "dispatchable": 3,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "rocm-kernel-authoring.md",
       "id": "INF-48",
       "inflow": {
-        "closed_48h": 24,
+        "closed_48h": 17,
         "closed_7d": 43,
         "followup_48h": 1,
-        "followup_7d": 12,
-        "intake_48h": 6,
-        "intake_7d": 18,
-        "open_followup_backed": 7,
+        "followup_7d": 10,
+        "intake_48h": 8,
+        "intake_7d": 20,
+        "open_followup_backed": 2,
         "open_intake_backed": 1,
         "recent_followups": [
           {
@@ -771,6 +770,24 @@
         ],
         "recent_intakes": [
           {
+            "date": "2026-12-03",
+            "id": "INK2-GDN-FUSION-AUDIT-AND-DEPTHMIX-1",
+            "intakes": [
+              "intake-3336",
+              "intake-3335"
+            ],
+            "title": "[non-inference] Audit epyc-llama ggml/src/ggml-cuda/ggml-cuda.cu:2930-3125 and ssm-conv.cu to de\u2026"
+          },
+          {
+            "date": "2026-12-03",
+            "id": "INK2-GDN-FUSION-AUDIT-AND-DEPTHMIX-1",
+            "intakes": [
+              "intake-3336",
+              "intake-3335"
+            ],
+            "title": "[non-inference] Audit epyc-llama ggml/src/ggml-cuda/ggml-cuda.cu:2930-3125 and ssm-conv.cu to de\u2026"
+          },
+          {
             "date": "2026-12-02",
             "id": "GPU-BW-ROCM-CLOCKS-RECEIPT-1",
             "intakes": [],
@@ -787,24 +804,12 @@
             "id": "MMVQ-GCN-NWARPS-NONQ8-1",
             "intakes": [],
             "title": "[inference] Run a bounded paired ABBA microbenchmark on MI210 gfx90a (C27-r9 273ee24c3 ggml/src/\u2026"
-          },
-          {
-            "date": "2026-12-01",
-            "id": "FA-MMA-DEQ-D512-1",
-            "intakes": [],
-            "title": "[inference] Port zero-extra-LDS register-to-LDS Q8_0/Q4_0 KV dequant (#31234 4-thread ds_write_b\u2026"
-          },
-          {
-            "date": "2026-12-01",
-            "id": "HIP-DISASM-WAITCNT-AUDIT-1",
-            "intakes": [],
-            "title": "[non-inference] Extend epyc-inference-research/scripts/utils/check_hip_kernel_resources.py (f465\u2026"
           }
         ]
       },
-      "last_advanced": "2026-12-02",
-      "next_action": "Run INK2-INLINE-BIAS-COMPACT-1 1-layer r(n)+32K verify & Wave 9; probe Q8-W8-LIMITER-1 PMCs; run Q8-SERVED-CKPT-COPY-1",
-      "open": 8,
+      "last_advanced": "2026-12-03",
+      "next_action": "GPU Kernel-BW track FROZEN (C27-r20-GPU 48b191b4c) for v11 merge; VATTN-ROOFLINE-5 closed; remaining boxes post-v11",
+      "open": 3,
       "priority": 0.8728,
       "priority_basis": {
         "basis": "T5 inference-ready best open item (I): RVP-RACE-1 \u2014 Measure whether the correctness gate can see a race at all (intake-2557#recor",
@@ -836,41 +841,60 @@
       "track": "rocm verify profile backend"
     },
     {
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 336,
       "blocked": 3,
       "blocked_by": [],
-      "closed": 353,
-      "closed_in_file": 17,
-      "dispatchable": 25,
+      "closed": 356,
+      "closed_in_file": 20,
+      "dispatchable": 24,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "speculative-decoding.md",
       "id": "INF-50",
       "inflow": {
-        "closed_48h": 12,
+        "closed_48h": 11,
         "closed_7d": 19,
         "followup_48h": 0,
-        "followup_7d": 2,
-        "intake_48h": 4,
-        "intake_7d": 11,
-        "open_followup_backed": 15,
-        "open_intake_backed": 13,
-        "recent_followups": [
+        "followup_7d": 0,
+        "intake_48h": 8,
+        "intake_7d": 13,
+        "open_followup_backed": 12,
+        "open_intake_backed": 15,
+        "recent_followups": [],
+        "recent_intakes": [
           {
-            "date": "2026-11-25",
-            "id": "DTREE-PANDO-GATE-R4",
-            "title": "[inference] Rerun of DTREE-PANDO-GATE-R3 after r3 FUTILITY_HARNESS_NONDET: identity unit env now\u2026",
-            "via": "handoffs: DTREE-PANDO-GATE-R4 box"
+            "date": "2026-12-03",
+            "id": "INF50-SPEC-REPLAY-LIVELOCK-AUDIT-1",
+            "intakes": [
+              "intake-3361"
+            ],
+            "title": "[non-inference] Audit epyc-llama tools/server/server-context.cpp (:31, :2967-2969, :3932, :4130-\u2026"
           },
           {
-            "date": "2026-11-25",
-            "id": "DTREE-PANDO-GATE-R3",
-            "title": "[inference] Rerun of DTREE-PANDO-GATE after r2 FUTILITY_HARNESS_NONDET (baseline V5 atomic nonde\u2026",
-            "via": "handoffs: DTREE-PANDO-GATE-R3 box"
-          }
-        ],
-        "recent_intakes": [
+            "date": "2026-12-03",
+            "id": "INF50-FREELONG-DISTANCE-DIAG-1",
+            "intakes": [
+              "intake-3358"
+            ],
+            "title": "[inference] Add a needle-distance vs acceptance diagnostic sweep (d4k, d8k, d16k, d32k) to the I\u2026"
+          },
+          {
+            "date": "2026-12-03",
+            "id": "INF50-SPEC-REPLAY-LIVELOCK-AUDIT-1",
+            "intakes": [
+              "intake-3361"
+            ],
+            "title": "[non-inference] Audit epyc-llama tools/server/server-context.cpp (:31, :2967-2969, :3932, :4130-\u2026"
+          },
+          {
+            "date": "2026-12-03",
+            "id": "INF50-FREELONG-DISTANCE-DIAG-1",
+            "intakes": [
+              "intake-3358"
+            ],
+            "title": "[inference] Add a needle-distance vs acceptance diagnostic sweep (d4k, d8k, d16k, d32k) to the I\u2026"
+          },
           {
             "date": "2026-12-02",
             "id": "SPEC-PARD-ALPHA-CPU-CHECK-1",
@@ -878,40 +902,12 @@
               "intake-3332"
             ],
             "title": "[inference] Measure token acceptance (alpha) of AMD-AGI/PARD checkpoints (PARD-Qwen3-0.6B / PARD\u2026"
-          },
-          {
-            "date": "2026-12-02",
-            "id": "DF2-HIPGRAPH-VERIFY-1",
-            "intakes": [],
-            "title": "[inference] Measure per-step host-dispatch gap across DFlash2/DSpark verify, accept, and samplin\u2026"
-          },
-          {
-            "date": "2026-12-02",
-            "id": "LOOPED-FLASH-RESCORE-AND-PORT-NOTE-1",
-            "intakes": [],
-            "title": "[non-inference] Download and offline re-score the 10 paired T1/T2 JSONL files (~44.7 MB, includi\u2026"
-          },
-          {
-            "date": "2026-12-01",
-            "id": "DF2-SINGLE-SYNC-RING-1",
-            "intakes": [],
-            "title": "[inference] Collapse common/speculative.cpp:1700-2025 multi-sync host-GPU round-trips (incl. lla\u2026"
-          },
-          {
-            "date": "2026-11-30",
-            "id": "Q38FN-DF2-PORT-1",
-            "intakes": [
-              "intake-3158",
-              "intake-3147",
-              "intake-3146"
-            ],
-            "title": "[non-inference] Port the 15-LOC 4-stream HC mean tap (`dsv4_hc_mean` pattern) into `qwen4exp.cpp\u2026"
           }
         ]
       },
       "last_advanced": "2026-12-02",
-      "next_action": "Finish POST1129-CPU-SPECDEC-RECAL d32k/96T CI95 & update model_registry.yaml; advance SPEC-PIT.1 & CAFE-3",
-      "open": 28,
+      "next_action": "Advance SPEC-PIT.1, CAFE-3 & CAFE-4 MI210 HIP arm (POST1129-CPU-SPECDEC-RECAL closed; update model_registry.yaml)",
+      "open": 27,
       "priority": 0.9769,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-gnx-r2-nativeproof-20261026: harness fix: original native read-onl",
@@ -941,7 +937,7 @@
       "track": "speculative decoding mtp refresh"
     },
     {
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 138,
       "blocked": 0,
       "blocked_by": [
@@ -994,21 +990,21 @@
         "INF-06",
         "INF-50"
       ],
-      "closed": 350,
-      "closed_in_file": 14,
-      "dispatchable": 17,
+      "closed": 351,
+      "closed_in_file": 15,
+      "dispatchable": 16,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "kernel-champion-and-promotion.md",
       "id": "INF-65",
       "inflow": {
-        "closed_48h": 11,
+        "closed_48h": 7,
         "closed_7d": 34,
         "followup_48h": 1,
-        "followup_7d": 23,
+        "followup_7d": 21,
         "intake_48h": 0,
         "intake_7d": 2,
-        "open_followup_backed": 14,
+        "open_followup_backed": 13,
         "open_intake_backed": 3,
         "recent_followups": [
           {
@@ -1062,9 +1058,9 @@
           }
         ]
       },
-      "last_advanced": "2026-12-01",
+      "last_advanced": "2026-12-02",
       "next_action": "Close MMID-UB-CEIL-2 (n_mats=32 perf gap/waiver) & C22-SIGNED-SERVING-MATRIX; Wave 4 MI210 & MMVF-I64-OFFSET closed",
-      "open": 17,
+      "open": 16,
       "priority": 0.9075,
       "priority_basis": {
         "basis": "T5 inference-ready best open item (I): CH-26b - re-measure the DS41-1017 noise floor on 49550eda5 before any DS41 judgement: `gat",
@@ -1092,28 +1088,28 @@
       "track": "autokernel aggregate candidate (champion)"
     },
     {
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 161,
       "blocked": 0,
       "blocked_by": [
         "INF-65"
       ],
-      "closed": 190,
-      "closed_in_file": 29,
-      "dispatchable": 20,
+      "closed": 196,
+      "closed_in_file": 35,
+      "dispatchable": 14,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "cpu-decode-roofline-program.md",
       "id": "INF-70",
       "inflow": {
-        "closed_48h": 25,
-        "closed_7d": 30,
+        "closed_48h": 23,
+        "closed_7d": 36,
         "followup_48h": 3,
         "followup_7d": 5,
         "intake_48h": 1,
-        "intake_7d": 11,
-        "open_followup_backed": 14,
-        "open_intake_backed": 6,
+        "intake_7d": 9,
+        "open_followup_backed": 10,
+        "open_intake_backed": 4,
         "recent_followups": [
           {
             "date": "2026-12-02",
@@ -1192,8 +1188,8 @@
         ]
       },
       "last_advanced": "2026-12-02",
-      "next_action": "Run POST1129-CPU-REBASELINE, POST1129-CPU-NONWEIGHT-LEVERS & Q38P-1-POST1129; update model_registry",
-      "open": 20,
+      "next_action": "CPU Kernel-BW track FROZEN (C27-r7-cpu-final d8e3ccea4, 96T validated) for v11 merge; remaining open boxes are RT-7/post-v11",
+      "open": 14,
       "priority": 0.9191,
       "priority_basis": {
         "basis": "T4 inference-ready best open item (I): G2-CONC \u2014 BLOCKING PROMOTION GATE. Must run on the PROMOTION CANDIDATE BINARY, not on an a",
@@ -1218,7 +1214,7 @@
       "track": "cpu decode roofline program"
     },
     {
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 112,
       "blocked": 0,
       "blocked_by": [
@@ -1227,22 +1223,38 @@
       ],
       "closed": 130,
       "closed_in_file": 18,
-      "dispatchable": 103,
+      "dispatchable": 104,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "deepseek-v41-flash-evaluation.md",
       "id": "INF-77",
       "inflow": {
-        "closed_48h": 15,
+        "closed_48h": 14,
         "closed_7d": 20,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 2,
-        "intake_7d": 4,
+        "intake_48h": 4,
+        "intake_7d": 6,
         "open_followup_backed": 84,
-        "open_intake_backed": 19,
+        "open_intake_backed": 20,
         "recent_followups": [],
         "recent_intakes": [
+          {
+            "date": "2026-12-03",
+            "id": "DS41-INDEXER-MASK-MEM-1",
+            "intakes": [
+              "intake-3337"
+            ],
+            "title": "[non-inference] Audit epyc-llama src/models/deepseek4.cpp:703-729 (build_top_k_mask) and indexer\u2026"
+          },
+          {
+            "date": "2026-12-03",
+            "id": "DS41-INDEXER-MASK-MEM-1",
+            "intakes": [
+              "intake-3337"
+            ],
+            "title": "[non-inference] Audit epyc-llama src/models/deepseek4.cpp:703-729 (build_top_k_mask) and indexer\u2026"
+          },
           {
             "date": "2026-12-02",
             "id": "MOE-CACHE-RANKSERVE-1",
@@ -1263,21 +1275,12 @@
               "intake-3201"
             ],
             "title": "[non-inference] Adopt `int32[512]` + 1-bit candidate-block chunked CSA2 indexer (`<=2 GiB` cap),\u2026"
-          },
-          {
-            "date": "2026-11-30",
-            "id": "C24-MOE-CACHE-CPUSHARE-SMOKE",
-            "intakes": [
-              "intake-3083",
-              "intake-3074"
-            ],
-            "title": "[inference] Port the 8-PR HIP-clean upstream `llama-moe-cache` stack (`#29887..#33133`, `#30966`\u2026"
           }
         ]
       },
       "last_advanced": "2026-12-02",
       "next_action": "Finish C24-MOE-CACHE-CPUSHARE-SMOKE paired verdict (POST1129-DS41-RECHECK & MOE-CACHE-KEEP-ELDR-1 CLOSED)",
-      "open": 103,
+      "open": 104,
       "priority": 0.6069,
       "priority_basis": {
         "basis": "T6 inference-ready best open item (I): DS41-W5d \u2014 1017 baseline + MUL_MAT_ID premise microbench (operator choice \"1017-only + mic",
@@ -1304,7 +1307,7 @@
       "track": "deepseek v41 flash evaluation"
     },
     {
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 121,
       "blocked": 2,
       "blocked_by": [],
@@ -1316,7 +1319,7 @@
       "handoff": "speech-and-multimodal.md",
       "id": "INF-79",
       "inflow": {
-        "closed_48h": 13,
+        "closed_48h": 4,
         "closed_7d": 13,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -1352,24 +1355,44 @@
       "archived_closed": 72,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 101,
-      "closed_in_file": 29,
-      "dispatchable": 24,
+      "closed": 104,
+      "closed_in_file": 32,
+      "dispatchable": 22,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "quantization-and-low-bit.md",
       "id": "INF-80",
       "inflow": {
-        "closed_48h": 24,
-        "closed_7d": 28,
+        "closed_48h": 9,
+        "closed_7d": 30,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 3,
-        "intake_7d": 10,
-        "open_followup_backed": 17,
+        "intake_48h": 5,
+        "intake_7d": 12,
+        "open_followup_backed": 15,
         "open_intake_backed": 7,
         "recent_followups": [],
         "recent_intakes": [
+          {
+            "date": "2026-12-03",
+            "id": "KVQ-LOCAL-AFFINE-AND-SCALE-GATES-1",
+            "intakes": [
+              "intake-3388",
+              "intake-3373",
+              "intake-3372"
+            ],
+            "title": "[non-inference] Extend the closed KVQ-KMEAN-SIM-1 simulation and quant-loader gate suite with: (\u2026"
+          },
+          {
+            "date": "2026-12-03",
+            "id": "KVQ-LOCAL-AFFINE-AND-SCALE-GATES-1",
+            "intakes": [
+              "intake-3388",
+              "intake-3373",
+              "intake-3372"
+            ],
+            "title": "[non-inference] Extend the closed KVQ-KMEAN-SIM-1 simulation and quant-loader gate suite with: (\u2026"
+          },
           {
             "date": "2026-12-02",
             "id": "QUANT-LOOPCHK-QWER-ACC-1",
@@ -1387,31 +1410,12 @@
             "id": "KVQ-CAUSAL-LEAK-GATE-1",
             "intakes": [],
             "title": "[non-inference] Add a reusable 3-test KV-quant causality gate to INF-80 KLD suites \u2014 (A) 2^10 su\u2026"
-          },
-          {
-            "date": "2026-11-30",
-            "id": "EVAL-DIFR-PREFILL-PARITY-1",
-            "intakes": [
-              "intake-3220",
-              "intake-3209"
-            ],
-            "title": "[non-inference] Add single-pass greedy `Token-DiFR` logit-margin, tail-pooled `p99.99` outlier d\u2026"
-          },
-          {
-            "date": "2026-11-30",
-            "id": "EXL3-SUSHI-PARITY-MI210-1",
-            "intakes": [
-              "intake-3227",
-              "intake-3217",
-              "intake-3200"
-            ],
-            "title": "[non-inference] Unblock `EXL3-3a` using summand-relative `Exl3GemmParity` bounds + MIT `128x128`\u2026"
           }
         ]
       },
-      "last_advanced": "2026-12-02",
+      "last_advanced": "2026-12-03",
       "next_action": "Run EXL3-LB1b-C23, EXL3-4 MFMA, GGUF-RECIPE-REFTRACES & static K-mean subtraction implementation",
-      "open": 24,
+      "open": 22,
       "priority": 0.8382,
       "priority_basis": {
         "basis": "T6 inference-ready best open item (I): EXL3-6c5 \u2014 full-model window (main session, memory/CPU heavy). Load + greedy smoke, then s",
@@ -1430,44 +1434,51 @@
       "track": "exl3 cpu mi210 implementation"
     },
     {
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 153,
       "blocked": 1,
       "blocked_by": [
         "INF-06",
         "INF-65"
       ],
-      "closed": 171,
-      "closed_in_file": 18,
-      "dispatchable": 38,
+      "closed": 173,
+      "closed_in_file": 20,
+      "dispatchable": 37,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "autokernel-akx-program.md",
       "id": "INF-82",
       "inflow": {
-        "closed_48h": 12,
-        "closed_7d": 16,
+        "closed_48h": 8,
+        "closed_7d": 15,
         "followup_48h": 0,
-        "followup_7d": 2,
-        "intake_48h": 2,
-        "intake_7d": 5,
-        "open_followup_backed": 34,
+        "followup_7d": 0,
+        "intake_48h": 4,
+        "intake_7d": 7,
+        "open_followup_backed": 33,
         "open_intake_backed": 5,
-        "recent_followups": [
+        "recent_followups": [],
+        "recent_intakes": [
           {
-            "date": "2026-11-25",
-            "id": "SERVED-27B-UB1024-1",
-            "title": "[inference] Screen -b/-ub 1024 for the served Qwen3.8-27B Q8_0 + DFlash2 (production v10 GPU ker\u2026",
-            "via": "handoffs: SERVED-27B-UB1024-1 box identity/stop/done-whe"
+            "date": "2026-12-03",
+            "id": "AKX-ARBOR-RECEIPT-AND-ATTRIBUTION-1",
+            "intakes": [
+              "intake-3386",
+              "intake-3374",
+              "intake-3369"
+            ],
+            "title": "[non-inference] Extend AKX and benchmark receipt schemas (respecting op-ak-hold launch_only: tru\u2026"
           },
           {
-            "date": "2026-11-25",
-            "id": "SERVED-27B-UB1024-1",
-            "title": "[inference] If ak-27b-served-ub-deepctx-gpu-20261125-r2 files SCREENED_RISK for ub2048 at deep c\u2026",
-            "via": "handoffs: autokernel wrap-up 4 follow-up boxes (Q8-GEMV-"
-          }
-        ],
-        "recent_intakes": [
+            "date": "2026-12-03",
+            "id": "AKX-ARBOR-RECEIPT-AND-ATTRIBUTION-1",
+            "intakes": [
+              "intake-3386",
+              "intake-3374",
+              "intake-3369"
+            ],
+            "title": "[non-inference] Extend AKX and benchmark receipt schemas (respecting op-ak-hold launch_only: tru\u2026"
+          },
           {
             "date": "2026-12-02",
             "id": "AKX-EVALRATE-LINEAGE-1",
@@ -1487,28 +1498,12 @@
               "intake-3062"
             ],
             "title": "[non-inference] Implement a zero-GPU static `gfx90a` register, AGPR, scratch-frame, LDS, and occ\u2026"
-          },
-          {
-            "date": "2026-11-28",
-            "id": "AKX-DONOR-REOPEN",
-            "intakes": [
-              "intake-3039"
-            ],
-            "title": "[non-inference] Replay archived donor and parent identities after workspace removal and bind rec\u2026"
-          },
-          {
-            "date": "2026-11-28",
-            "id": "AKX-WAVE64-REDUCE-CODEGEN",
-            "intakes": [
-              "intake-3040"
-            ],
-            "title": "[non-inference] Compare retained MI210 TileLang build failures and archived reduction code with \u2026"
           }
         ]
       },
       "last_advanced": "2026-12-02",
       "next_action": "Run AKX-P2d W3 CPU floor, AKX-P3a confirmation rows (post-hold) & AKX-ALL-3..34",
-      "open": 39,
+      "open": 38,
       "priority": 0.0071,
       "priority_basis": {
         "campaign": 0,
@@ -1521,34 +1516,34 @@
       "track": "autokernel akx program (keep gate + all dims)"
     },
     {
-      "age_days": 3,
+      "age_days": 0,
       "archived_closed": 24,
       "blocked": 0,
       "blocked_by": [
         "INF-65"
       ],
-      "closed": 25,
-      "closed_in_file": 1,
-      "dispatchable": 11,
+      "closed": 32,
+      "closed_in_file": 8,
+      "dispatchable": 4,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "v11-promotion-checklist.md",
       "id": "INF-83",
       "inflow": {
-        "closed_48h": 0,
-        "closed_7d": 0,
+        "closed_48h": 7,
+        "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 0,
-        "open_followup_backed": 10,
+        "open_followup_backed": 3,
         "open_intake_backed": 1,
         "recent_followups": [],
         "recent_intakes": []
       },
-      "last_advanced": "2026-11-29",
-      "next_action": "Hold until operator v11 cutover; C26 ce91b69d2/10817 stores + 59536262b/ce91b69d2 + durable data/c26-campaign-20261130 logged",
-      "open": 11,
+      "last_advanced": "2026-12-03",
+      "next_action": "Hold until operator v11 cutover; C27-r7-cpu-final (d8e3ccea4) + C27-r20-GPU (48b191b4c) frozen & logged for unified merge",
+      "open": 4,
       "priority": 0.0412,
       "priority_basis": {
         "campaign": 0,
@@ -1561,7 +1556,7 @@
       "track": "v11 promotion checklist"
     },
     {
-      "age_days": 2,
+      "age_days": 3,
       "archived_closed": 149,
       "blocked": 0,
       "blocked_by": [
@@ -1617,7 +1612,7 @@
       "track": "internal kb rag"
     },
     {
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 102,
       "blocked": 0,
       "blocked_by": [
@@ -1631,7 +1626,7 @@
       "handoff": "reviewer-control-plane.md",
       "id": "REV-02",
       "inflow": {
-        "closed_48h": 7,
+        "closed_48h": 3,
         "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -1676,12 +1671,12 @@
       "track": "glm52 reviewer capability gates"
     },
     {
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 314,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 325,
-      "closed_in_file": 11,
+      "closed": 326,
+      "closed_in_file": 12,
       "dispatchable": 79,
       "domain": "routing-and-optimization",
       "guarded": 0,
@@ -1690,10 +1685,10 @@
       "inflow": {
         "closed_48h": 6,
         "closed_7d": 13,
-        "followup_48h": 2,
+        "followup_48h": 1,
         "followup_7d": 9,
-        "intake_48h": 1,
-        "intake_7d": 1,
+        "intake_48h": 3,
+        "intake_7d": 3,
         "open_followup_backed": 68,
         "open_intake_backed": 12,
         "recent_followups": [
@@ -1730,6 +1725,24 @@
         ],
         "recent_intakes": [
           {
+            "date": "2026-12-03",
+            "id": "AP-HERMETIC-EVAL-AND-VERIFIER-BLINDNESS-1",
+            "intakes": [
+              "intake-3384",
+              "intake-3382"
+            ],
+            "title": "[non-inference] Harden AutoPilot and src/harness_loop/ against transmissible reward hacking (arX\u2026"
+          },
+          {
+            "date": "2026-12-03",
+            "id": "AP-HERMETIC-EVAL-AND-VERIFIER-BLINDNESS-1",
+            "intakes": [
+              "intake-3384",
+              "intake-3382"
+            ],
+            "title": "[non-inference] Harden AutoPilot and src/harness_loop/ against transmissible reward hacking (arX\u2026"
+          },
+          {
             "date": "2026-12-02",
             "id": "AP-LEARNABILITY-EFFICIENCY-GATE-1",
             "intakes": [],
@@ -1761,7 +1774,7 @@
       "track": "autopilot continuous optimization"
     },
     {
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 213,
       "blocked": 0,
       "blocked_by": [],
@@ -1773,7 +1786,7 @@
       "handoff": "context-and-token-economy.md",
       "id": "RTG-08",
       "inflow": {
-        "closed_48h": 8,
+        "closed_48h": 4,
         "closed_7d": 11,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -1814,7 +1827,7 @@
       "track": "context folding progressive"
     },
     {
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 185,
       "blocked": 1,
       "blocked_by": [],
@@ -1826,7 +1839,7 @@
       "handoff": "routing-program.md",
       "id": "RTG-09",
       "inflow": {
-        "closed_48h": 17,
+        "closed_48h": 9,
         "closed_7d": 19,
         "followup_48h": 0,
         "followup_7d": 1,
@@ -1910,7 +1923,7 @@
       "track": "decision aware routing"
     },
     {
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 102,
       "blocked": 0,
       "blocked_by": [
@@ -1924,7 +1937,7 @@
       "handoff": "churn-pipeline.md",
       "id": "RTG-100",
       "inflow": {
-        "closed_48h": 19,
+        "closed_48h": 8,
         "closed_7d": 21,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -1950,7 +1963,7 @@
       "track": "churn pipeline"
     },
     {
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 317,
       "blocked": 0,
       "blocked_by": [],
@@ -1962,7 +1975,7 @@
       "handoff": "engineering-hygiene-backlog.md",
       "id": "RTG-22",
       "inflow": {
-        "closed_48h": 36,
+        "closed_48h": 34,
         "closed_7d": 37,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -2012,7 +2025,7 @@
       "track": "non inference backlog"
     },
     {
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 380,
       "blocked": 0,
       "blocked_by": [],
@@ -2024,46 +2037,15 @@
       "handoff": "coordination-and-churn-pipeline.md",
       "id": "RTG-34",
       "inflow": {
-        "closed_48h": 5,
+        "closed_48h": 2,
         "closed_7d": 5,
         "followup_48h": 0,
-        "followup_7d": 6,
+        "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 1,
         "open_followup_backed": 10,
         "open_intake_backed": 2,
-        "recent_followups": [
-          {
-            "date": "2026-11-25",
-            "id": "PM-TRASH-SWEEP-ROBUST",
-            "title": "[non-inference] trash-sweep.sh skips and logs unremovable entries and chmods within trash instea\u2026",
-            "via": "wrap-up pipeline-mgmt 2026-11-25 evening: progress + les"
-          },
-          {
-            "date": "2026-11-25",
-            "id": "PM-ROOT-OWNED-SOURCE",
-            "title": "[non-inference] Find what creates root-owned files under /mnt/raid0/llm and fix or document the \u2026",
-            "via": "wrap-up pipeline-mgmt 2026-11-25 evening: progress + les"
-          },
-          {
-            "date": "2026-11-25",
-            "id": "PM-IODIE-HALF-RULE",
-            "title": "[non-inference] Keeper must not place a bandwidth-heavy row on an IO-die half that an AutoKernel\u2026",
-            "via": "wrap-up pipeline-mgmt 2026-11-25 evening: progress + les"
-          },
-          {
-            "date": "2026-11-25",
-            "id": "PM-SINGLE-DEPLOY-LOOP",
-            "title": "[non-inference] One owned deploy loop with unique per-loop logs; verify DEPLOYED.json after each\u2026",
-            "via": "wrap-up pipeline-mgmt 2026-11-25 evening: progress + les"
-          },
-          {
-            "date": "2026-11-25",
-            "id": "PM-SMOKE-AA-ALL-PROMPTS",
-            "title": "[inference] cx59: smoke A/A runs over all prompts (multi-prompt A/A), not a single prompt",
-            "via": "wrap-up pipeline-mgmt 2026-11-25 evening: progress + les"
-          }
-        ],
+        "recent_followups": [],
         "recent_intakes": [
           {
             "date": "2026-12-01",
@@ -2099,28 +2081,46 @@
       "track": "session bus thin dispatcher"
     },
     {
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 121,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 134,
-      "closed_in_file": 13,
+      "closed": 135,
+      "closed_in_file": 14,
       "dispatchable": 21,
       "domain": "routing-and-optimization",
       "guarded": 0,
       "handoff": "stack-lifecycle-program.md",
       "id": "RTG-36",
       "inflow": {
-        "closed_48h": 10,
+        "closed_48h": 4,
         "closed_7d": 13,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 0,
-        "intake_7d": 3,
+        "intake_48h": 2,
+        "intake_7d": 5,
         "open_followup_backed": 20,
         "open_intake_backed": 1,
         "recent_followups": [],
         "recent_intakes": [
+          {
+            "date": "2026-12-03",
+            "id": "SEC-SUPPLYCHAIN-HERETIC-AND-GGUF-PIN-1",
+            "intakes": [
+              "intake-3366",
+              "intake-3182"
+            ],
+            "title": "[non-inference] Advance SEC-ART-4 (stack-lifecycle-program.md:171, executed explicitly by owning\u2026"
+          },
+          {
+            "date": "2026-12-03",
+            "id": "SEC-SUPPLYCHAIN-HERETIC-AND-GGUF-PIN-1",
+            "intakes": [
+              "intake-3366",
+              "intake-3182"
+            ],
+            "title": "[non-inference] Advance SEC-ART-4 (stack-lifecycle-program.md:171, executed explicitly by owning\u2026"
+          },
           {
             "date": "2026-11-30",
             "id": "GGUF-SECURITY-GATE-1",
@@ -2186,7 +2186,7 @@
       "track": "stack change governance pipeline"
     },
     {
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 450,
       "blocked": 7,
       "blocked_by": [
@@ -2201,12 +2201,12 @@
       "handoff": "kv-cache-program.md",
       "id": "RTG-58",
       "inflow": {
-        "closed_48h": 17,
-        "closed_7d": 20,
-        "followup_48h": 1,
-        "followup_7d": 4,
+        "closed_48h": 10,
+        "closed_7d": 18,
+        "followup_48h": 0,
+        "followup_7d": 2,
         "intake_48h": 1,
-        "intake_7d": 7,
+        "intake_7d": 4,
         "open_followup_backed": 80,
         "open_intake_backed": 13,
         "recent_followups": [
@@ -2221,18 +2221,6 @@
             "id": "KPF-PRESSURE-RESTORE-27B-PEER-GATE",
             "title": "[inference] Compare isolated C22 idle-cache recovery with the incumbent on the 27B MI210 unified\u2026",
             "via": "Reconcile C22 result verdicts, follow-up and merge prove"
-          },
-          {
-            "date": "2026-11-26",
-            "id": "GPU-27B-SKINNY-SPLITK-DETERMINISM-1",
-            "title": "[inference] Make the 27B MI210 skinny Q8 split-K flush (mmq-q8-skinny.cu f32 unsafeAtomicAdd) ru\u2026",
-            "via": "autokernel wrap-up 2026-11-26: C22 READY TO SIGN, 8 resu"
-          },
-          {
-            "date": "2026-11-25",
-            "id": "GPU-27B-LONGCTX-SECOND-NONDET",
-            "title": "[inference] (model: Qwen3.8-27B Q8_0 + DFlash2 Q8_0, MI210, served llama-server np1 greedy -c 16\u2026",
-            "via": "kv-cache: box GPU-27B-LONGCTX-SECOND-NONDET (long-ctx se"
           }
         ],
         "recent_intakes": [
@@ -2268,12 +2256,6 @@
               "intake-3044"
             ],
             "title": "[non-inference] Replay recorded return-turn timelines under identical unified KV and RAM limits,\u2026"
-          },
-          {
-            "date": "2026-11-26",
-            "id": "KPF-RESTORE-RECOVERY",
-            "intakes": [],
-            "title": "[non-inference] Restore destination-only error recovery for device checkpoints on the experiment\u2026"
           }
         ]
       },
@@ -2300,26 +2282,26 @@
       "track": "kv prefix fork and paged attention"
     },
     {
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [
         "RTG-09"
       ],
-      "closed": 308,
-      "closed_in_file": 28,
+      "closed": 312,
+      "closed_in_file": 32,
       "dispatchable": 92,
       "domain": "user-facing-harness",
       "guarded": 0,
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "closed_48h": 17,
+        "closed_48h": 14,
         "closed_7d": 24,
-        "followup_48h": 8,
+        "followup_48h": 4,
         "followup_7d": 9,
-        "intake_48h": 4,
-        "intake_7d": 11,
+        "intake_48h": 12,
+        "intake_7d": 19,
         "open_followup_backed": 74,
         "open_intake_backed": 19,
         "recent_followups": [
@@ -2356,40 +2338,37 @@
         ],
         "recent_intakes": [
           {
-            "date": "2026-12-02",
-            "id": "HARNESS-TOOLWAIT-CONTAINMENT-STUDY-1",
+            "date": "2026-12-03",
+            "id": "SEC-TOOL-OUTPUT-ENVELOPE-AND-ATTEST-CANARY-1",
             "intakes": [],
-            "title": "[non-inference] Run an offline replay study over retained epyc-orchestrator and AutoPilot REPL/M\u2026"
+            "title": "[non-inference] Implement P0 reverse-prompt-injection and multi-surface defenses (intakes 3364-3\u2026"
           },
           {
-            "date": "2026-12-02",
-            "id": "HARNESS-ULTRATERM-QUARANTINE-1",
+            "date": "2026-12-03",
+            "id": "UFH-FREEHAND-METER-AND-TIMEOUT-1",
+            "intakes": [],
+            "title": "[non-inference] Port ONLY the model-tier-safe mechanisms from FreeHand (arXiv 2612.02442, intake\u2026"
+          },
+          {
+            "date": "2026-12-03",
+            "id": "ORCH-JAZ-TYPED-INVOKE-AND-BUDGET-1",
+            "intakes": [],
+            "title": "[non-inference] Adapt JAZ's three operator-requested patterns (arXiv 2609.26891, intakes 3351-33\u2026"
+          },
+          {
+            "date": "2026-12-03",
+            "id": "SEC-PEER-NOTE-SANDWICH-AND-CANARY-1",
             "intakes": [
-              "intake-3319",
-              "intake-3318",
-              "intake-3315"
+              "intake-3383",
+              "intake-3367"
             ],
-            "title": "[non-inference] Add a fail-closed data-admission guard blocking UltraTerminal coding_baseline, q\u2026"
+            "title": "[non-inference] Implement multi-agent peer-note rule-erosion defenses (arXiv 2612.04114, intake-\u2026"
           },
           {
-            "date": "2026-12-01",
-            "id": "HARNESS-ADAPTER-MERGE-EVAL-1",
+            "date": "2026-12-03",
+            "id": "SEC-TOOL-OUTPUT-ENVELOPE-AND-ATTEST-CANARY-1",
             "intakes": [],
-            "title": "[inference] Offline BF16-merge harness-hub/Qwen3.8-27B-super-adapter (for :8083 thinking-medium)\u2026"
-          },
-          {
-            "date": "2026-12-01",
-            "id": "HARNESS-ATIF-SAFE-CRC-1",
-            "intakes": [],
-            "title": "[non-inference] Port MIT atif-scan channel-typed tamper/code detectors + safeagents dual raw/dec\u2026"
-          },
-          {
-            "date": "2026-11-30",
-            "id": "ORCH-SPECIAL-TOKEN-DEFANG-1",
-            "intakes": [
-              "intake-3214"
-            ],
-            "title": "[non-inference] Port MIT `special_tokens` dynamic `/props` + `/tokenize` control-token defanging\u2026"
+            "title": "[non-inference] Implement P0 reverse-prompt-injection and multi-surface defenses (intakes 3364-3\u2026"
           }
         ]
       },
@@ -2422,7 +2401,7 @@
       "track": "harness selection and integration"
     },
     {
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 2,
       "blocked": 0,
       "blocked_by": [],
