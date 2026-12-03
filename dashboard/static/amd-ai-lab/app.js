@@ -33,14 +33,38 @@ let showAllCurrentLevers = false;
 let historyStage = 0; // 0 = top headlines; 1..leverEras.length = progressive reveal back to v1
 let selected = null;
 let filter = "all";
-let trackView = "both";
-let matrixTrack = "both";
 let query = "";
 let tab = "matrix";
 let mode = "unified";
 let metric = "perreq";
 
 const recordById = (id) => records.find((r) => r.id === id);
+
+const pickProdValue = (item, fallback) => {
+  if (item == null) return fallback || "—";
+  if (typeof item === "string" || typeof item === "number") return String(item);
+  return item.value || item.production || item.candidate || item.v10 || fallback || "—";
+};
+
+const productionTrackInfo = () => {
+  const prod = (catalog && catalog.tracks && catalog.tracks.production) || {};
+  const isV11 =
+    (prod.id && String(prod.id).includes("v11")) ||
+    (prod.tag && String(prod.tag).includes("v11"));
+  const rawLabel =
+    isV11 && prod.short_label
+      ? String(prod.short_label).replace(/^Production\s+/i, "")
+      : "v11";
+  const commit = isV11 && prod.commit ? prod.commit : "32a68f07a";
+  const rawBuild = isV11 && prod.binary_id ? String(prod.binary_id) : "b10944";
+  const build = rawBuild.startsWith("b") ? rawBuild : "b" + rawBuild;
+  const tag = isV11 && prod.tag ? prod.tag : "production-consolidated-v11";
+  const releaseUrl =
+    isV11 && prod.release_url
+      ? prod.release_url
+      : KERNEL_REPO_URL + "/releases/tag/production-consolidated-v11";
+  return { rawLabel, commit, build, tag, releaseUrl, repoUrl: prod.repo_url || KERNEL_REPO_URL };
+};
 
 const facts = (pairs) =>
   '<div class="facts">' +
@@ -58,8 +82,7 @@ function renderEnvelope() {
   const gpu = hw.gpu || {};
   const cpu = hw.cpu || {};
   const tracks = catalog.tracks || {};
-  const prod = tracks.production || {};
-  const champ = tracks.champion || {};
+  const prodInfo = productionTrackInfo();
 
   if (asOfEl && catalog.as_of) {
     asOfEl.textContent =
@@ -68,27 +91,22 @@ function renderEnvelope() {
       catalog.as_of;
   }
   if (trackPillsHost) {
-    const prodUrl = prod.release_url || KERNEL_REPO_URL + "/releases";
-    const champUrl = champ.repo_url || KERNEL_REPO_URL;
     trackPillsHost.innerHTML =
       '<a class="track-pill prod" href="' +
-      esc(prodUrl) +
+      esc(prodInfo.releaseUrl) +
       '" target="_blank" rel="noopener noreferrer">Production: ' +
-      esc(prod.short_label || "Frozen v10") +
+      esc(prodInfo.rawLabel) +
       " (" +
-      esc(prod.commit || "ffc1bac82") +
-      ") ↗</a>" +
-      '<a class="track-pill cand" href="' +
-      esc(champUrl) +
-      '" target="_blank" rel="noopener noreferrer">Candidate: ' +
-      esc(champ.short_label || "C27-r10-GPU / C27-r7-CPU W14") +
-      " ↗</a>";
+      esc(prodInfo.commit) +
+      " · " +
+      esc(prodInfo.build) +
+      ") ↗</a>";
   }
   if (promptNoteEl && catalog.prompt_sensitivity_note) {
     promptNoteEl.innerHTML =
       esc(catalog.prompt_sensitivity_note) +
       ' <a class="inline-link" href="' +
-      esc((champ && champ.repo_url) || KERNEL_REPO_URL) +
+      esc(prodInfo.repoUrl || KERNEL_REPO_URL) +
       '" target="_blank" rel="noopener noreferrer">Browse kernels on GitHub ↗</a>';
   }
 
@@ -143,6 +161,13 @@ function renderEnvelope() {
             (fnSupsHtml ? " " + fnSupsHtml : "") +
             "</span>"
           : "";
+        const tierVal = pickProdValue(t, "—");
+        const pctSuffix =
+          Number.isFinite(Number(t.pct)) &&
+          Number(t.pct) > 0 &&
+          !String(tierVal).includes("%")
+            ? " · " + Math.round(Number(t.pct)) + "% peak"
+            : "";
         return (
           '<div class="bw-tier">' +
             '<div class="bw-tier-top"><span>' +
@@ -150,7 +175,7 @@ function renderEnvelope() {
             '</span><strong class="' +
             kindCls.trim() +
             '">' +
-            esc(t.value) +
+            esc(tierVal + pctSuffix) +
             "</strong></div>" +
             '<div class="bw-bar-track">' +
               '<div class="bw-bar-fill' +
@@ -317,34 +342,25 @@ function renderCudaRefs() {
 }
 
 function primaryHeadline(row) {
-  if (trackView === "production") {
-    return {
-      value: row.v10_display || "—",
-      unit: "",
-      label: "Frozen Production v10 · " + (row.workload || ""),
-    };
-  }
   if (row.status === "in_flight") {
     return {
       value: row.headline_value || row.gain_display || "In-flight",
       unit: row.headline_unit || "",
-      label: row.candidate_display || "In-flight hybrid milestone",
+      label: row.production_display || row.candidate_display || "In-flight hybrid milestone",
     };
   }
   if (row.status === "pre_e22") {
     return {
-      value: row.headline_value || row.v10_display || "—",
+      value: row.headline_value || row.production_display || row.v10_display || "—",
       unit: row.headline_unit || "",
       label: "Pre-E22 baseline · pending post-E22 re-bench",
     };
   }
-  const champShort =
-    (catalog && catalog.tracks && catalog.tracks.champion && catalog.tracks.champion.short_label) ||
-    "C27-r11-GPU / C27-r7-CPU W14";
+  const prodInfo = productionTrackInfo();
   return {
-    value: row.headline_value || row.candidate_display || row.v10_display || "—",
+    value: row.headline_value || row.production_display || row.candidate_display || row.v10_display || "—",
     unit: row.headline_unit || "",
-    label: champShort + " · " + (row.workload || ""),
+    label: "Production " + prodInfo.rawLabel + (row.workload ? " · " + row.workload : ""),
   };
 }
 
@@ -360,57 +376,31 @@ function surfaceChip(row) {
     : '<span class="chip chip-hybrid">HYBRID · IN-FLIGHT</span>';
 }
 
-function renderLaneBox(title, v10Val, candVal) {
-  if (trackView === "production") {
-    return (
-      '<div class="lane-box"><div class="lane-hdr"><span>' +
-      esc(title) +
-      '</span></div><div class="lane-single prod">' +
-      esc(v10Val || "—") +
-      "</div></div>"
-    );
-  }
-  if (trackView === "champion") {
-    return (
-      '<div class="lane-box"><div class="lane-hdr"><span>' +
-      esc(title) +
-      '</span></div><div class="lane-single">' +
-      esc(candVal || "—") +
-      "</div></div>"
-    );
-  }
+function renderLaneBox(title, value) {
   return (
-    '<div class="lane-box">' +
-      '<div class="lane-hdr"><span>' +
-      esc(title) +
-      "</span></div>" +
-      '<div class="lane-vals">' +
-        "<div><small>Frozen v10</small><b>" +
-        esc(v10Val || "—") +
-        "</b></div>" +
-        '<div><small>' +
-        esc(
-          (catalog && catalog.tracks && catalog.tracks.champion && catalog.tracks.champion.short_label) ||
-            "C27-r10 / W14",
-        ) +
-        '</small><b class="cand">' +
-        esc(candVal || "—") +
-        "</b></div>" +
-      "</div>" +
-    "</div>"
+    '<div class="lane-box"><div class="lane-hdr"><span>' +
+    esc(title) +
+    '</span></div><div class="lane-single">' +
+    esc(value || "—") +
+    "</div></div>"
   );
 }
 
 function renderCard(row) {
   const head = primaryHeadline(row);
+  const gainText = row.highlight_display || row.gain_display;
   const gainCls =
     row.status === "in_flight"
       ? "gain-pill amber"
       : row.status === "pre_e22"
         ? "gain-pill muted"
         : "gain-pill";
-  const ss = row.single_stream || { v10: row.v10_display, candidate: row.candidate_display };
+  const ssVal = pickProdValue(
+    row.single_stream,
+    row.production_display || row.candidate_display || row.v10_display,
+  );
   const cc = row.concurrent || null;
+  const ccVal = cc ? pickProdValue(cc, null) : null;
 
   return (
     '<article class="card' +
@@ -441,17 +431,17 @@ function renderCard(row) {
       '<div class="metric-note" style="margin-bottom:6px">' +
       esc(head.label) +
       "</div>" +
-      (row.gain_display
+      (gainText
         ? '<div><span class="' +
           gainCls +
           '">' +
-          esc(row.gain_display) +
+          esc(gainText) +
           "</span></div>"
         : "") +
       '<div class="stream-lanes">' +
-        renderLaneBox("Single-Stream (np=1)", ss.v10, ss.candidate) +
+        renderLaneBox("Single-Stream (np=1)", ssVal) +
         (cc
-          ? renderLaneBox("Concurrent · " + (cc.label || "Multi-slot"), cc.v10, cc.candidate)
+          ? renderLaneBox("Concurrent · " + (cc.label || "Multi-slot"), ccVal)
           : "") +
       "</div>" +
       '<div class="card-specs">' +
@@ -660,7 +650,7 @@ function renderLevers() {
         historyStage === 0
           ? "Latest highlights shown — expand for full campaign history or browse source commits on GitHub."
           : hasMore
-            ? "Step back progressively from C27-r10-GPU / C27-r7-CPU W14 through C25 → v10 → v1."
+            ? "Step back progressively from production-consolidated-v11 through C27 → C25 → v10 → v1."
             : "Full kernel improvement timeline displayed back to v1.",
       ) +
       "</span>" +
@@ -742,20 +732,8 @@ function renderCtxNpMatrix(row) {
               (0.11 + 0.44 * (c.num / maxNum)).toFixed(2) +
               ')"'
             : "";
-          let inner = "";
-          if (matrixTrack === "production") {
-            inner = '<span class="cell-cand" style="color:#eeeff5">' + esc(c.v10 || "—") + "</span>";
-          } else if (matrixTrack === "champion") {
-            inner = '<span class="cell-cand">' + esc(c.candidate || "—") + "</span>";
-          } else {
-            inner =
-              '<span class="cell-cand">Cand: ' +
-              esc(c.candidate || "—") +
-              "</span>" +
-              '<span class="cell-v10">v10: ' +
-              esc(c.v10 || "—") +
-              "</span>";
-          }
+          const cellVal = pickProdValue(c, "—");
+          let inner = '<span class="cell-cand">' + esc(cellVal) + "</span>";
           if (c.sub) {
             inner += '<span class="cell-sub">' + esc(c.sub) + "</span>";
           }
@@ -787,22 +765,6 @@ function renderCtxNpMatrix(row) {
           queuedCount +
           " cells queued for collection (incl. d64k &amp; d128k)</span>"
         : "") +
-      "</div>" +
-      '<div class="segments" aria-label="Popup matrix track">' +
-        '<button data-mtrack="both" class="' +
-        (matrixTrack === "both" ? "active" : "") +
-        '">Both (v10 + Cand)</button>' +
-        '<button data-mtrack="champion" class="' +
-        (matrixTrack === "champion" ? "active" : "") +
-        '">' +
-        esc(
-          (catalog && catalog.tracks && catalog.tracks.champion && catalog.tracks.champion.short_label) ||
-            "Champion",
-        ) +
-        " only</button>" +
-        '<button data-mtrack="production" class="' +
-        (matrixTrack === "production" ? "active" : "") +
-        '">Frozen v10 only</button>' +
       "</div>" +
     "</div>" +
     '<div class="table-scroll"><table class="ctxnp-heatmap"><thead>' +
@@ -885,43 +847,6 @@ function renderHeatmap(rec) {
   );
 }
 
-function renderCompareBars(row) {
-  const a = Number(row.v10_numeric);
-  const b = Number(row.candidate_numeric);
-  if (
-    !Number.isFinite(a) ||
-    !Number.isFinite(b) ||
-    a <= 0 ||
-    b <= 0 ||
-    row.status === "in_flight" ||
-    row.unit === "ms median" ||
-    row.unit === "s/image" ||
-    row.unit === "pages parallel"
-  ) {
-    return "";
-  }
-  const top = Math.max(a, b, 1);
-  return (
-    '<div class="compare-bars">' +
-      '<div class="bar-row"><span>Frozen v10</span><div class="bar-track"><div class="bar v10" style="width:' +
-      ((a / top) * 100).toFixed(1) +
-      '%"></div></div><strong>' +
-      esc(row.v10_display) +
-      "</strong></div>" +
-      '<div class="bar-row"><span>' +
-      esc(
-        (catalog && catalog.tracks && catalog.tracks.champion && catalog.tracks.champion.short_label) ||
-          "C27-r10 / W14 Candidate",
-      ) +
-      '</span><div class="bar-track"><div class="bar cand" style="width:' +
-      ((b / top) * 100).toFixed(1) +
-      '%"></div></div><strong style="color:var(--mint)">' +
-      esc(row.candidate_display) +
-      "</strong></div>" +
-    "</div>"
-  );
-}
-
 function renderPromptBreakdown(row) {
   const list = row && Array.isArray(row.prompt_breakdown) ? row.prompt_breakdown : [];
   if (!list.length) return "";
@@ -992,6 +917,7 @@ function renderDetail() {
   if (!tabsList.some(([id]) => id === tab)) tab = "matrix";
 
   let panelHtml = "";
+  const prodInfo = productionTrackInfo();
   if (tab === "matrix") {
     const depthRows = (selected.depth_points || [])
       .map(
@@ -999,9 +925,7 @@ function renderDetail() {
           "<tr><td>" +
           esc(p.label) +
           "</td><td>" +
-          esc(p.v10) +
-          "</td><td>" +
-          esc(p.candidate) +
+          esc(pickProdValue(p, "—")) +
           "</td></tr>",
       )
       .join("");
@@ -1009,15 +933,15 @@ function renderDetail() {
       renderPromptBreakdown(selected) +
       renderBandwidthStrip(selected) +
       renderCtxNpMatrix(selected) +
-      renderCompareBars(selected) +
       "<h3>Key configurations summary</h3>" +
       '<div class="table-scroll"><table class="data-table performance-grid">' +
-        "<thead><tr><th>Configuration / Context Cell</th><th>Frozen Production v10</th><th>" +
-        esc(
-          (catalog && catalog.tracks && catalog.tracks.champion && catalog.tracks.champion.short_label) ||
-            "C27-r10 / W14 Candidate",
-        ) +
-        "</th></tr></thead>" +
+        "<thead><tr><th>Configuration / Context Cell</th><th>Production " +
+        esc(prodInfo.rawLabel) +
+        " (" +
+        esc(prodInfo.commit) +
+        " · " +
+        esc(prodInfo.build) +
+        ")</th></tr></thead>" +
         "<tbody>" +
         depthRows +
         "</tbody></table></div>" +
@@ -1065,8 +989,7 @@ function renderDetail() {
         "</p>" +
       "</details>" +
       facts([
-        ["Production kernel", (catalog.tracks && catalog.tracks.production ? catalog.tracks.production.tag + " (" + catalog.tracks.production.commit + ")" : "v10")],
-        ["Champion candidate", (catalog.tracks && catalog.tracks.champion ? catalog.tracks.champion.short_label + " (" + catalog.tracks.champion.tip_commit + ")" : "C27-r10 / W14")],
+        ["Production kernel", prodInfo.tag + " (" + prodInfo.commit + " · " + prodInfo.build + ")"],
         ["Hardware era", (catalog.era && catalog.era.label) || "E22 DDR5-5600"],
         ["Kernel source", "github.com/pestopoppa/llama.cpp"],
       ]);
@@ -1126,18 +1049,6 @@ document.addEventListener("click", (event) => {
     return;
   }
 
-  const trackBtn = event.target.closest("[data-track]");
-  if (trackBtn) {
-    trackView = trackBtn.dataset.track;
-    document.querySelectorAll("[data-track]").forEach((b) => {
-      const active = b === trackBtn;
-      b.classList.toggle("active", active);
-      b.setAttribute("aria-pressed", String(active));
-    });
-    renderCatalog();
-    return;
-  }
-
   if (event.target.closest("[data-levers-all-current]")) {
     showAllCurrentLevers = true;
     renderLevers();
@@ -1172,13 +1083,6 @@ document.addEventListener("click", (event) => {
   const cardEl = event.target.closest("[data-card-model]");
   if (cardEl && !event.target.closest("a")) {
     openModelPopup(cardEl.dataset.cardModel);
-    return;
-  }
-
-  const mtrackBtn = event.target.closest("[data-mtrack]");
-  if (mtrackBtn) {
-    matrixTrack = mtrackBtn.dataset.mtrack;
-    renderDetail();
     return;
   }
 
