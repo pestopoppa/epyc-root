@@ -271,9 +271,9 @@
                 "sub": "draft-mtp \u00b7 4 slots"
               },
               {
-                "value": "\u2014",
-                "num": null,
-                "sub": "see np=1 d32k"
+                "value": "178.5 sum",
+                "num": 178.5,
+                "sub": "draft-mtp \u00b7 4\u00d732k unified KV"
               },
               {
                 "value": "\u2014",
@@ -281,9 +281,9 @@
                 "sub": "see np=1 d64k"
               },
               {
-                "value": "Exceeds 262k ctx",
+                "value": "Fits (unmeasured)",
                 "num": null,
-                "sub": "4\u00d7128k > 262k native window"
+                "sub": "--kv-unified 512k pool (5.2 GiB KV); YaRN >262k"
               }
             ]
           },
@@ -301,9 +301,9 @@
                 "sub": "see np=8 short"
               },
               {
-                "value": "Exceeds 262k ctx",
+                "value": "Fits (unmeasured)",
                 "num": null,
-                "sub": "8\u00d764k > 262k native window"
+                "sub": "--kv-unified 512k pool (5.2 GiB KV); YaRN >262k"
               },
               {
                 "value": "Exceeds 64 GiB",
@@ -361,7 +361,9 @@
           "speed": "340.3 sum / 270.0 agg (np=4) \u00b7 394.1 sum / 295.4 agg (np=8)",
           "notes": "Scales nearly to 400 sum-slot t/s on 8 concurrent streams"
         }
-      ]
+      ],
+      "preview_np1": "1,732 / 151.6 t/s",
+      "preview_np4": "\u2014 / 178.5 t/s"
     },
     {
       "id": "gpu-qwen38-27b",
@@ -505,7 +507,9 @@
           "speed": "191.0 sum (np=2 d8k, pp 840) \u00b7 180.5 sum / 128.8 agg (np=4 short)",
           "notes": "138.6 sum at np=2 short"
         }
-      ]
+      ],
+      "preview_np1": "1,182 / 175.4 t/s",
+      "preview_np4": "\u2014 / 212.2 t/s"
     },
     {
       "id": "gpu-qwen3-vl-30b",
@@ -599,7 +603,9 @@
           "speed": "72.8 t/s (8k, pp 1,076) \u00b7 39.0 t/s (32k, pp 401)",
           "notes": "Leaves >40 GiB HBM2e headroom for multimodal KV"
         }
-      ]
+      ],
+      "preview_np1": "401 / 39.0 t/s",
+      "preview_np4": "\u2014"
     },
     {
       "id": "gpu-inkling2-mini",
@@ -625,41 +631,52 @@
       "public_summary": "Looped-core MoE running 100% ALL-HBM on one 64 GiB MI210 with draft-dspark in v11: IQ3_S + DSpark reaches 114.5 t/s at np=1; NVFP4 + DSpark reaches 101.1 t/s at np=1 and 114.0 agg t/s at np=4.",
       "notes": "Verified production-consolidated-v11 (32a68f07a, b10944) max-performance draft-dspark numbers: IQ3_S + DSpark np=1 114.5 t/s; NVFP4 + DSpark np=1 101.1 t/s, np=4 114.0 agg t/s.",
       "ctx_np_matrix": {
-        "row_axis": "Quantization + Recipe",
-        "col_axis": "Concurrency (np)",
-        "metric_note": "Production v11 (32a68f07a) max-performance draft-dspark throughput (tok/s)",
+        "row_axis": "Concurrency (np)",
+        "col_axis": "Active Context Depth",
+        "metric_note": "Production v11 (32a68f07a) NVFP4 + draft-dspark throughput (tok/s)",
         "columns": [
-          "np=1 (Single-Stream)",
-          "np=4 (4 Slots)"
+          "Short",
+          "d8k",
+          "d32k"
         ],
         "rows": [
           {
-            "row": "IQ3_S + draft-dspark",
+            "row": "np=1 (single)",
             "cells": [
               {
-                "value": "114.5 t/s",
-                "num": 114.5,
-                "sub": "All-HBM MI210 \u00b7 draft-dspark"
+                "value": "93.2 t/s",
+                "num": 93.2,
+                "sub": "NVFP4 + DSpark (IQ3_S: 114.5 t/s)"
               },
               {
-                "value": "\u2014",
-                "num": null,
-                "sub": "see NVFP4 np=4"
+                "value": "75.6 t/s",
+                "num": 75.6,
+                "sub": "NVFP4 + DSpark \u00b7 pp 971.5 t/s"
+              },
+              {
+                "value": "72.0 t/s",
+                "num": 72.0,
+                "sub": "NVFP4 + DSpark \u00b7 pp 663.8 t/s"
               }
             ]
           },
           {
-            "row": "NVFP4 + draft-dspark",
+            "row": "np=4 (4 slots)",
             "cells": [
               {
-                "value": "101.1 t/s",
-                "num": 101.1,
-                "sub": "All-HBM MI210 \u00b7 draft-dspark"
+                "value": "148.5 sum (101.9 agg)",
+                "num": 148.5,
+                "sub": "NVFP4 + DSpark \u00b7 4 slots"
               },
               {
-                "value": "114.0 agg t/s",
-                "num": 114.0,
-                "sub": "4 concurrent slots"
+                "value": "43.3 sum",
+                "num": 43.3,
+                "sub": "NVFP4 + DSpark \u00b7 pp 618.0 t/s"
+              },
+              {
+                "value": "Fits (unmeasured)",
+                "num": null,
+                "sub": "--kv-unified 128k pool"
               }
             ]
           }
@@ -702,82 +719,8 @@
           "notes": "Scales aggregate throughput cleanly at np=4"
         }
       ],
-      "matrix": {
-        "row_header": "Concurrency (np) \\ Active Context Depth",
-        "columns": [
-          "Short",
-          "d8k",
-          "d32k"
-        ],
-        "rows": [
-          {
-            "label": "np=1 (single)",
-            "cells": [
-              {
-                "value": "93.2 t/s",
-                "sub": "NVFP4 + DSpark (IQ3_S: 114.5 t/s)",
-                "highlight": true
-              },
-              {
-                "value": "75.6 t/s",
-                "sub": "NVFP4 + DSpark \u00b7 pp 971.5 t/s",
-                "highlight": true
-              },
-              {
-                "value": "72.0 t/s",
-                "sub": "NVFP4 + DSpark \u00b7 pp 663.8 t/s",
-                "highlight": true
-              }
-            ]
-          },
-          {
-            "label": "np=4 (4 slots)",
-            "cells": [
-              {
-                "value": "148.5 sum (101.9 agg)",
-                "sub": "NVFP4 + DSpark \u00b7 4 slots",
-                "highlight": true
-              },
-              {
-                "value": "43.3 sum",
-                "sub": "NVFP4 + DSpark \u00b7 pp 618.0 t/s",
-                "highlight": true
-              },
-              {
-                "value": "Fits (unmeasured)",
-                "sub": "--kv-unified 128k pool",
-                "highlight": false
-              }
-            ]
-          }
-        ]
-      },
-      "key_configs": [
-        {
-          "label": "NVFP4 + draft-dspark (np=1, short)",
-          "value": "93.2 t/s"
-        },
-        {
-          "label": "NVFP4 + draft-dspark (np=1, d8k)",
-          "value": "75.6 t/s"
-        },
-        {
-          "label": "NVFP4 + draft-dspark (np=1, d32k)",
-          "value": "72.0 t/s"
-        },
-        {
-          "label": "NVFP4 + draft-dspark (np=4, short)",
-          "value": "148.5 sum / 101.9 agg t/s"
-        },
-        {
-          "label": "NVFP4 + draft-dspark (np=4, d8k)",
-          "value": "43.3 sum t/s"
-        },
-        {
-          "label": "IQ3_S + draft-dspark (np=1, short)",
-          "value": "114.5 t/s"
-        }
-      ]
+      "preview_np1": "664 / 72.0 t/s",
+      "preview_np4": "618 / 43.3 t/s (d8k)"
     },
     {
       "id": "gpu-whisper-turbo",
@@ -1055,7 +998,9 @@
           "speed": "75.4 (d1k) \u00b7 68.8 (d8k) \u00b7 44.9 (d32k)",
           "notes": "Matches 96T at 32k while leaving half the socket free"
         }
-      ]
+      ],
+      "preview_np1": "256 / 44.9 t/s",
+      "preview_np4": "\u2014"
     },
     {
       "id": "cpu-qwen38-flash-next",
@@ -1195,7 +1140,9 @@
           "speed": "55.1 (d1k, pp 440) \u00b7 54.6 (d32k, pp 426) \u00b7 51.2 (d64k, pp 376)",
           "notes": "Sustains >51 t/s on 125B out to 64k in half a socket"
         }
-      ]
+      ],
+      "preview_np1": "338 / 60.4 t/s",
+      "preview_np4": "\u2014"
     },
     {
       "id": "cpu-deepseek-v41-flash",
@@ -1282,7 +1229,9 @@
           "speed": "15.6 t/s decode \u00b7 84.5 t/s prefill",
           "notes": "96% of 96T decode speed in half a socket"
         }
-      ]
+      ],
+      "preview_np1": "124 / 16.3 t/s (d8k)",
+      "preview_np4": "\u2014"
     },
     {
       "id": "cpu-qwen3-vl-30b",
@@ -1391,7 +1340,9 @@
           "speed": "79.0 (d0, pp 1,282) \u00b7 59.0 (d8k, pp 660) \u00b7 32.2 (d32k, pp 260)",
           "notes": "Peak 1,282 t/s prefill in half a socket"
         }
-      ]
+      ],
+      "preview_np1": "260 / 45.8 t/s",
+      "preview_np4": "\u2014"
     },
     {
       "id": "cpu-lighton-ocr",
@@ -1646,7 +1597,9 @@
         "takeaway": "Moving FA (33.8%) + dense projections (22.0%) + ~35\u201345 GiB of hot experts onto MI210 attacks both pure-CPU bottlenecks: slow small-shape CPU dense ops (50.8 GB/s) and 5.5\u00d7 expert fan-out under DSpark."
       },
       "headline_value": "20+ t/s",
-      "headline_unit": "target @ 24k ctx (in-flight)"
+      "headline_unit": "target @ 24k ctx (in-flight)",
+      "preview_np1": "\u2014 / 20+ t/s (24k)",
+      "preview_np4": "\u2014"
     },
     {
       "id": "hybrid-qwen38-flash-next",
@@ -2125,7 +2078,9 @@
           "speed": "109.3 sum (d1k) \u00b7 81.5 sum (d4k)",
           "notes": "Outperforms 96T pure-CPU max (50.0 t/s) by >2\u00d7"
         }
-      ]
+      ],
+      "preview_np1": "1,658 / 83.9 t/s",
+      "preview_np4": "\u2014 / 118.4 t/s"
     }
   ],
   "levers": [

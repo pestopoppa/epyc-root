@@ -388,6 +388,7 @@ function renderLaneBox(title, value) {
 
 function renderCard(row) {
   const head = primaryHeadline(row);
+  const hasDual = row.preview_np1 || row.preview_np4;
 
   return (
     '<article class="card' +
@@ -410,22 +411,20 @@ function renderCard(row) {
       "</strong><small>" +
       esc(row.spec) +
       "</small></div>" +
-      '<div class="metric"><strong>' +
-      esc(head.value) +
-      "</strong>" +
-      (head.unit ? "<span>" + esc(head.unit) + "</span>" : "") +
-      "</div>" +
-      '<div class="metric-note" style="margin-bottom:6px">' +
-      esc(head.label) +
-      "</div>" +
-      '<div class="card-specs">' +
-        (row.prefill_display && row.prefill_display !== "—"
-          ? "<span>Prefill <b>" + esc(row.prefill_display) + "</b></span>"
-          : "") +
-        (row.memory_display
-          ? "<span>Footprint <b>" + esc(row.memory_display) + "</b></span>"
-          : "") +
-      "</div>" +
+      (hasDual
+        ? '<div class="metric"><strong>' +
+          esc(row.preview_np1 || "—") +
+          '</strong><span>np=1</span></div>' +
+          '<div class="metric" style="margin-top:4px;font-size:0.86em;opacity:0.9"><strong>' +
+          esc(row.preview_np4 || "—") +
+          '</strong><span>np=4</span></div>'
+        : '<div class="metric"><strong>' +
+          esc(head.value) +
+          "</strong>" +
+          (head.unit ? "<span>" + esc(head.unit) + "</span>" : "") +
+          '</div><div class="metric-note" style="margin-bottom:6px">' +
+          esc(head.label) +
+          "</div>") +
     "</article>"
   );
 }
