@@ -645,7 +645,7 @@
       },
       "unit": "tok/s",
       "gain_display": "draft-dspark \u00b7 IQ3_S 114.5 \u00b7 NVFP4 101.1 / 114.0 agg",
-      "prefill_display": "972 t/s (d8k) \u00b7 664 t/s (d32k) \u00b7 606 t/s (d64k)",
+      "prefill_display": "972 t/s (d8k) \u00b7 664 t/s (d32k) \u00b7 606 t/s (d64k) \u00b7 376 t/s (d128k, -ub 512)",
       "memory_display": "13.1\u201322.7 GiB VRAM",
       "public_summary": "Looped-core MoE running 100% ALL-HBM on one 64 GiB MI210 with draft-dspark in v11: IQ3_S + DSpark reaches 114.5 t/s at np=1; NVFP4 + DSpark reaches 101.1 t/s at np=1 and 114.0 agg t/s at np=4.",
       "notes": "Verified production-consolidated-v11 (32a68f07a, b10944) max-performance draft-dspark numbers: IQ3_S + DSpark np=1 114.5 t/s; NVFP4 + DSpark np=1 101.1 t/s, np=4 114.0 agg t/s.",
@@ -679,9 +679,9 @@
                 "sub": "pp 606 t/s \u00b7 64k native"
               },
               {
-                "value": "binbcast assert",
-                "num": null,
-                "sub": "uint32 stride assert @ 86k (-ub 2048)"
+                "value": "60.5 t/s",
+                "num": 60.5,
+                "sub": "pp 376 t/s \u00b7 128k (-ub 512)"
               }
             ]
           },
@@ -699,14 +699,14 @@
                 "sub": "steady-state overlap \u00b7 2\u00d732k unified KV"
               },
               {
-                "value": "Fits (unmeasured)",
-                "num": null,
-                "sub": "--kv-unified 128k pool"
+                "value": "109.0 sum",
+                "num": 109.0,
+                "sub": "steady-state overlap \u00b7 2\u00d764k (128k KV)"
               },
               {
-                "value": "binbcast assert",
-                "num": null,
-                "sub": "uint32 stride assert @ 86k (-ub 2048)"
+                "value": "76.5 sum",
+                "num": 76.5,
+                "sub": "steady-state overlap \u00b7 2\u00d7128k (-ub 512)"
               }
             ]
           },
@@ -724,9 +724,9 @@
                 "sub": "steady-state overlap \u00b7 4\u00d732k unified KV"
               },
               {
-                "value": "Fits (unmeasured)",
-                "num": null,
-                "sub": "--kv-unified 256k pool"
+                "value": "99.8 sum",
+                "num": 99.8,
+                "sub": "steady-state overlap \u00b7 4\u00d764k (256k KV)"
               },
               {
                 "value": "binbcast assert",
