@@ -219,10 +219,10 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-03T10:28:54Z",
+  "generated_at": "2026-12-03T10:38:59Z",
   "inflow_summary": {
-    "closed_48h": 239,
-    "closed_7d": 476,
+    "closed_48h": 230,
+    "closed_7d": 474,
     "followup_48h": 10,
     "followup_7d": 60,
     "intake_48h": 60,
@@ -462,7 +462,7 @@
       "handoff": "eval-tower-program.md",
       "id": "EVL-14",
       "inflow": {
-        "closed_48h": 5,
+        "closed_48h": 3,
         "closed_7d": 17,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -728,7 +728,7 @@
       "handoff": "rocm-kernel-authoring.md",
       "id": "INF-48",
       "inflow": {
-        "closed_48h": 17,
+        "closed_48h": 15,
         "closed_7d": 43,
         "followup_48h": 1,
         "followup_7d": 10,
@@ -853,7 +853,7 @@
       "handoff": "speculative-decoding.md",
       "id": "INF-50",
       "inflow": {
-        "closed_48h": 11,
+        "closed_48h": 9,
         "closed_7d": 19,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -999,7 +999,7 @@
       "id": "INF-65",
       "inflow": {
         "closed_48h": 8,
-        "closed_7d": 35,
+        "closed_7d": 34,
         "followup_48h": 1,
         "followup_7d": 21,
         "intake_48h": 0,
@@ -1319,7 +1319,7 @@
       "handoff": "speech-and-multimodal.md",
       "id": "INF-79",
       "inflow": {
-        "closed_48h": 4,
+        "closed_48h": 3,
         "closed_7d": 13,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -1450,7 +1450,7 @@
       "id": "INF-82",
       "inflow": {
         "closed_48h": 9,
-        "closed_7d": 16,
+        "closed_7d": 15,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
@@ -1675,9 +1675,9 @@
       "archived_closed": 314,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 326,
-      "closed_in_file": 12,
-      "dispatchable": 79,
+      "closed": 328,
+      "closed_in_file": 14,
+      "dispatchable": 77,
       "domain": "routing-and-optimization",
       "guarded": 0,
       "handoff": "autopilot-program.md",
@@ -1689,7 +1689,7 @@
         "followup_7d": 9,
         "intake_48h": 3,
         "intake_7d": 3,
-        "open_followup_backed": 68,
+        "open_followup_backed": 66,
         "open_intake_backed": 12,
         "recent_followups": [
           {
@@ -1752,7 +1752,7 @@
       },
       "last_advanced": "2026-12-03",
       "next_action": "Carry the model-keyed preservation decision into the v11 qualification package.",
-      "open": 80,
+      "open": 78,
       "priority": 0.6763,
       "priority_basis": {
         "basis": "T6 inference-ready best open item (I): AP-29b \u2014 Compare correctness-first LEXICOGRAPHIC selection against the scalarized cost-awa",
@@ -1975,7 +1975,7 @@
       "handoff": "engineering-hygiene-backlog.md",
       "id": "RTG-22",
       "inflow": {
-        "closed_48h": 34,
+        "closed_48h": 33,
         "closed_7d": 37,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -2201,7 +2201,7 @@
       "handoff": "kv-cache-program.md",
       "id": "RTG-58",
       "inflow": {
-        "closed_48h": 10,
+        "closed_48h": 9,
         "closed_7d": 18,
         "followup_48h": 0,
         "followup_7d": 2,

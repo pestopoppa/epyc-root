@@ -23,3 +23,12 @@ Completed full non-inference S3 sprint across Waves 1–8 (`nice -n 19 taskset -
 - **`SCRATCH-LEASE-P4`**: blocked on `SCRATCH-LEASE-P3` (live `cleanup_scratch` caller at `scripts/coordination/handoff_sessions.py:2026`).
 - **Wiki compilation sweep (Step 5)**: 188-source fleet-wide drift (`+133` added, `55` changed, `2` removed); deferred to dedicated operator wiki-compile pass to avoid advancing the shared `wiki/source_manifest.json` watermark past uncompiled S1/S2 sources.
 - **Dashboard `serving_scoreboard.json` / `amd-ai-lab` export**: S1/S2 minted new kernel stores (`c27r20`, `v11`, `c27r7-final`) after `serving_scoreboard.json`; refresh when S1/S2 finalize v11 scoreboard numbers.
+
+## Waves 9–10 Addendum (`epyc-orchestrator`, `302/302` pytest PASS, `0` ruff)
+- **`MEM-DSWAP-BIAS-AUDIT-1`** (`56/56` PASS): `scripts/eval/mem_dswap_bias_audit.py` + exact rational `dzero`/`dswap` precision bugfix in `orchestration/repl_memory/mode_bias_audit.py` (`7/7` new PASS, `71/71` combined; stays `[ ]` pending `memt.gguf` on disk).
+- **`DATAFILTER-8B-PREP`** (`60/60` PASS): `src/security/datafilter_prep.py` (default-off adapter, config/SHA-256 pin validator, disk preflight, 24 IB2 fixture dry run; stays `[ ]` pending real weight staging).
+- **`BEP-5`** (`44/44` PASS, ticked `[x]`): `src/autopilot_core/sandbox_patch_apply.py` (sandbox-before-disk, per-file/per-hunk accept/reject, whole-repo check, atomic rollback).
+- **`BSV-2`** (`36/36` PASS, ticked `[x]`): `src/autopilot_core/differential_accept_gate.py` (paired question-by-question differential accept gate with exact McNemar p-value & snapshot verification).
+- **`AP-DGM-PROV`** (`64/64` PASS): `src/autopilot_core/selector_replay_freeze.py` (write-once SHA-256 selector-replay package freezer & verifier; stays `[ ]` pending `AUTOPILOT_SELECTOR_MENU_CAPTURE=1` journals).
+- **`T1.1`–`T5.1`** (`22/22` PASS): `src/autopilot_core/scaffold_nothink_composite.py` (offline composite executor, blended cost, episodic eligibility Q-table, replay learner, `SCAFFOLD-NOTHINK-DEPLOY-GATE-v1` protocol).
+- **Unified P11/P12/P7/P6 Runtime Hooks Facade** (`13/13` PASS): `src/security/runtime_hooks.py` (default-off `ORCHESTRATOR_RUNTIME_HOOKS` facade composing canary->taint->preexec_gate->envelope, sandwich, REPL bindings, timeout clamp & turn meter).
