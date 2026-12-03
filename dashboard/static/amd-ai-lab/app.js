@@ -673,15 +673,9 @@ function parseNpFromRowLabel(label) {
   return match ? Math.max(1, Number(match[1])) : 1;
 }
 
-function shortTileSub(colLabel, np, cell) {
-  const col = String(colLabel || "").trim();
-  const sub = String((cell && cell.sub) || "");
-  if (np === 1) {
-    const ppMatch = sub.match(/\bpp\s+[\d,.]+\s*(?:t\/s)?/i);
-    if (ppMatch) return ppMatch[0].replace(/\s*t\/s$/i, "") + " t/s";
-    return "";
-  }
-  const m = col.match(/^d(\d+)k$/i);
+function shortTileSub(colLabel, np) {
+  if (np <= 1) return "";
+  const m = String(colLabel || "").trim().match(/^d(\d+)k$/i);
   if (m) {
     const totalK = Number(m[1]) * np;
     return totalK >= 1024 ? "ctx " + (totalK / 1024).toFixed(0) + "M" : "ctx " + totalK + "k";
@@ -695,76 +689,130 @@ function renderCtxNpMatrix(row) {
     return "";
   }
   const hasMultiSlot = m.rows.some((r) => parseNpFromRowLabel(r.row) > 1);
-  const activeMode = hasMultiSlot && metric === "perreq" ? "perreq" : "aggregate";
+  const ppCols = Array.isArray(m.prefill_by_col) ? m.prefill_by_col : null;
+  const hasPrefill = Boolean(ppCols && ppCols.some((c) => c && typeof c.num === "number" && c.num > 0));
+  const activeMode =
+    metric === "prefill" && hasPrefill
+      ? "prefill"
+      : hasMultiSlot && metric === "perreq"
+        ? "perreq"
+        : "aggregate";
   const cols = m.columns || [];
-
-  const displayVals = [];
-  m.rows.forEach((r) => {
-    const np = parseNpFromRowLabel(r.row);
-    (r.cells || []).forEach((c) => {
-      if (typeof c.num === "number" && Number.isFinite(c.num) && c.num > 0) {
-        displayVals.push(activeMode === "perreq" ? c.num / np : c.num);
-      }
-    });
-  });
-  const maxNum = Math.max(...displayVals, 1);
 
   const head =
     "<tr><th>" +
-    esc(m.row_axis || "np") +
+    esc(activeMode === "prefill" ? "Metric" : m.row_axis || "np") +
     " \\ " +
     esc(m.col_axis || "Context") +
     "</th>" +
     cols.map((c) => "<th>" + esc(c) + "</th>").join("") +
     "</tr>";
 
-  const body = m.rows
-    .map((r) => {
+  let body = "";
+  if (activeMode === "prefill") {
+    const ppVals = ppCols
+      .map((c) => (c && typeof c.num === "number" && c.num > 0 ? c.num : 0))
+      .filter((n) => n > 0);
+    const maxPp = Math.max(...ppVals, 1);
+    const tds = cols
+      .map((_, idx) => {
+        const c = ppCols[idx];
+        const hasNum = c && typeof c.num === "number" && Number.isFinite(c.num) && c.num > 0;
+        if (!hasNum) {
+          return '<td class="missing">' + esc((c && c.value) || "—") + "</td>";
+        }
+        const alpha = (0.14 + 0.62 * (c.num / maxPp)).toFixed(2);
+        return (
+          '<td style="background:rgba(166,139,250,' +
+          alpha +
+          ')">' +
+          esc(c.num >= 1000 ? Math.round(c.num).toLocaleString("en-US") : c.num.toFixed(1)) +
+          (c.sub ? "<small>" + esc(c.sub) + "</small>" : "") +
+          "</td>"
+        );
+      })
+      .join("");
+    body = "<tr><th>Prefill (tok/s)</th>" + tds + "</tr>";
+  } else {
+    const displayVals = [];
+    m.rows.forEach((r) => {
       const np = parseNpFromRowLabel(r.row);
-      const tds = (r.cells || [])
-        .map((c, colIdx) => {
-          const hasNum = typeof c.num === "number" && Number.isFinite(c.num) && c.num > 0;
-          if (!hasNum) {
-            const missText = pickProdValue(c, "—");
-            return '<td class="missing">' + esc(missText) + "</td>";
-          }
-          const shownNum = activeMode === "perreq" ? c.num / np : c.num;
-          const alpha = (0.14 + 0.62 * (shownNum / maxNum)).toFixed(2);
-          const primaryText = hasMultiSlot
-            ? shownNum.toFixed(1)
-            : pickProdValue(c, shownNum.toFixed(1));
-          const subText = shortTileSub(cols[colIdx], np, c);
-          return (
-            '<td style="background:rgba(166,139,250,' +
-            alpha +
-            ')">' +
-            esc(primaryText) +
-            (subText ? "<small>" + esc(subText) + "</small>" : "") +
-            "</td>"
-          );
-        })
-        .join("");
-      return "<tr><th>" + esc(r.row) + "</th>" + tds + "</tr>";
-    })
-    .join("");
+      (r.cells || []).forEach((c) => {
+        if (typeof c.num === "number" && Number.isFinite(c.num) && c.num > 0) {
+          displayVals.push(activeMode === "perreq" ? c.num / np : c.num);
+        }
+      });
+    });
+    const maxNum = Math.max(...displayVals, 1);
 
-  const toggleHtml = hasMultiSlot
-    ? '<div class="segments" aria-label="Metric">' +
-        '<button data-control="metric" data-value="aggregate" class="' +
+    body = m.rows
+      .map((r) => {
+        const np = parseNpFromRowLabel(r.row);
+        const tds = (r.cells || [])
+          .map((c, colIdx) => {
+            const hasNum = typeof c.num === "number" && Number.isFinite(c.num) && c.num > 0;
+            if (!hasNum) {
+              const missText = pickProdValue(c, "—");
+              return '<td class="missing">' + esc(missText) + "</td>";
+            }
+            const shownNum = activeMode === "perreq" ? c.num / np : c.num;
+            const alpha = (0.14 + 0.62 * (shownNum / maxNum)).toFixed(2);
+            const primaryText = hasMultiSlot
+              ? shownNum.toFixed(1)
+              : pickProdValue(c, shownNum.toFixed(1));
+            const subText = shortTileSub(cols[colIdx], np);
+            return (
+              '<td style="background:rgba(166,139,250,' +
+              alpha +
+              ')">' +
+              esc(primaryText) +
+              (subText ? "<small>" + esc(subText) + "</small>" : "") +
+              "</td>"
+            );
+          })
+          .join("");
+        return "<tr><th>" + esc(r.row) + "</th>" + tds + "</tr>";
+      })
+      .join("");
+  }
+
+  const toggleButtons = [];
+  if (hasMultiSlot) {
+    toggleButtons.push(
+      '<button data-control="metric" data-value="aggregate" class="' +
         (activeMode === "aggregate" ? "active" : "") +
-        '">Aggregate (sum)</button>' +
-        '<button data-control="metric" data-value="perreq" class="' +
+        '">Aggregate (sum)</button>',
+      '<button data-control="metric" data-value="perreq" class="' +
         (activeMode === "perreq" ? "active" : "") +
-        '">Per-request</button>' +
-      "</div>"
+        '">Per-request</button>',
+    );
+  } else if (hasPrefill) {
+    toggleButtons.push(
+      '<button data-control="metric" data-value="aggregate" class="' +
+        (activeMode === "aggregate" ? "active" : "") +
+        '">Decode</button>',
+    );
+  }
+  if (hasPrefill) {
+    toggleButtons.push(
+      '<button data-control="metric" data-value="prefill" class="' +
+        (activeMode === "prefill" ? "active" : "") +
+        '">Prefill</button>',
+    );
+  }
+
+  const toggleHtml = toggleButtons.length
+    ? '<div class="segments" aria-label="Metric">' + toggleButtons.join("") + "</div>"
     : "";
 
   const captionText =
-    (hasMultiSlot
-      ? (activeMode === "perreq"
-          ? "Per-request decode (tok/s) · "
-          : "Aggregate decode throughput (sum tok/s) · ")
-      : "") + (m.metric_note || "");
+    activeMode === "prefill"
+      ? "Server-wide aggregate prefill (tok/s, independent of -np) · " + (m.metric_note || "")
+      : (hasMultiSlot
+          ? activeMode === "perreq"
+            ? "Per-request decode (tok/s) · "
+            : "Aggregate decode throughput (sum tok/s) · "
+          : "") + (m.metric_note || "");
 
   return (
     '<div class="controls">' +

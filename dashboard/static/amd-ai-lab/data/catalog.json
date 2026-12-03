@@ -222,7 +222,7 @@
       },
       "unit": "tok/s",
       "gain_display": "draft-mtp only \u00b7 340.3 sum np=4 \u00b7 394.1 sum np=8",
-      "prefill_display": "2,638 t/s (pp512) \u00b7 1,740 t/s (d32k)",
+      "prefill_display": "3,023 t/s (d32k) \u00b7 2,678 t/s (d64k) \u00b7 2,170 t/s (d128k)",
       "memory_display": "36.8\u201341.0 GiB VRAM",
       "public_summary": "35B MoE (3B active) at Q8_0 with native draft-mtp on one 64 GiB MI210 (v11): 151.1 sum (141.0 agg) short np=1, 151.6 t/s at d32k, 121.3 t/s at d64k, and 125.1 t/s at d128k; concurrent draft-mtp scales to 340.3 sum (270.0 agg) at np=4 and 394.1 sum (295.4 agg) at np=8.",
       "notes": "Verified production-consolidated-v11 (32a68f07a, b10944) max-performance draft-mtp numbers: np=1 short 151.1 sum (141.0 agg), d32k 151.6 t/s, d64k 121.3 t/s, d128k 125.1 t/s; np=4 short 340.3 sum (270.0 agg); np=8 short 394.1 sum (295.4 agg).",
@@ -312,6 +312,24 @@
               }
             ]
           }
+        ],
+        "prefill_by_col": [
+          {
+            "num": 2638.1,
+            "sub": "pp512"
+          },
+          {
+            "num": 3022.7,
+            "sub": "32k ctx"
+          },
+          {
+            "num": 2678.3,
+            "sub": "64k ctx"
+          },
+          {
+            "num": 2170.1,
+            "sub": "128k ctx"
+          }
         ]
       },
       "depth_points": [
@@ -364,7 +382,7 @@
       ],
       "preview_np1": "151.6 t/s",
       "preview_np4": "178.5 t/s",
-      "preview_pp": "1,740 t/s"
+      "preview_pp": "3,023 t/s"
     },
     {
       "id": "gpu-qwen38-27b",
@@ -475,6 +493,24 @@
               }
             ]
           }
+        ],
+        "prefill_by_col": [
+          {
+            "num": 1165.7,
+            "sub": "d8k"
+          },
+          {
+            "num": 1184.8,
+            "sub": "32k ctx"
+          },
+          {
+            "num": 1120.6,
+            "sub": "64k ctx"
+          },
+          {
+            "num": 906.7,
+            "sub": "128k ctx"
+          }
         ]
       },
       "depth_points": [
@@ -581,6 +617,20 @@
                 "sub": "pp 401 t/s"
               }
             ]
+          }
+        ],
+        "prefill_by_col": [
+          {
+            "num": 2402.7,
+            "sub": "short"
+          },
+          {
+            "num": 1075.5,
+            "sub": "8k ctx"
+          },
+          {
+            "num": 401.3,
+            "sub": "32k ctx"
           }
         ]
       },
@@ -734,6 +784,24 @@
                 "sub": "uint32 stride assert @ 86k (-ub 2048)"
               }
             ]
+          }
+        ],
+        "prefill_by_col": [
+          {
+            "num": 971.5,
+            "sub": "d8k"
+          },
+          {
+            "num": 663.8,
+            "sub": "32k ctx"
+          },
+          {
+            "num": 606.1,
+            "sub": "64k ctx"
+          },
+          {
+            "num": 376.1,
+            "sub": "128k (-ub 512)"
           }
         ]
       },
@@ -1365,6 +1433,20 @@
               }
             ]
           }
+        ],
+        "prefill_by_col": [
+          {
+            "num": 1282.1,
+            "sub": "short"
+          },
+          {
+            "num": 660.4,
+            "sub": "8k ctx"
+          },
+          {
+            "num": 260.3,
+            "sub": "32k ctx"
+          }
         ]
       },
       "depth_points": [
@@ -1637,6 +1719,24 @@
               }
             ]
           }
+        ],
+        "prefill_by_col": [
+          {
+            "num": 153.5,
+            "sub": "short/32k"
+          },
+          {
+            "num": 153.5,
+            "sub": "32k ctx"
+          },
+          {
+            "num": 110.7,
+            "sub": "64k ctx"
+          },
+          {
+            "num": 75.1,
+            "sub": "128k ctx"
+          }
         ]
       },
       "depth_points": [
@@ -1770,6 +1870,24 @@
                 "sub": "4\u00d7128k > -c 140k ceiling at -ncmoe 10"
               }
             ]
+          }
+        ],
+        "prefill_by_col": [
+          {
+            "num": 1074.0,
+            "sub": "d8k"
+          },
+          {
+            "num": 983.6,
+            "sub": "32k ctx"
+          },
+          {
+            "num": 1063.4,
+            "sub": "64k ctx"
+          },
+          {
+            "num": 1045.4,
+            "sub": "128k ctx"
           }
         ]
       },
