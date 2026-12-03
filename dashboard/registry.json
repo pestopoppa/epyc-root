@@ -72,7 +72,7 @@
       "path": "/benchmarks",
       "owner_repo": "epyc-root",
       "health_path": "/health",
-      "blurb": "E22 verified serving scoreboard (full internal minutiae: v10 vs C25/C26 commits, flags, NUMA rules, verification gates, artifact paths), C25/C26 lever attribution, and read-only benchmark artifact inventory"
+      "blurb": "E22 verified serving scoreboard (full internal minutiae: archived v10 vs live production-consolidated-v11 [32a68f07a / b10944, C27-r20-GPU + C27-r7-cpu-final] commits, flags, NUMA rules, verification gates, artifact paths), v11/C27 lever attribution, and read-only benchmark artifact inventory"
     },
     {
       "id": "amd-ai-lab",
@@ -82,7 +82,7 @@
       "path": "/amd-ai-lab/",
       "owner_repo": "epyc-web",
       "health_path": "/health",
-      "blurb": "Outward-facing project status & hardware achievement showcase (frozen production v10 + unified C25/C26 champion candidate in the E22 DDR5-5600 era) — explicit publication snapshot from epyc-web",
+      "blurb": "Outward-facing project status & hardware achievement showcase (live production-consolidated-v11 [32a68f07a / b10944] vs archived v10 in the E22 DDR5-5600 era) — explicit publication snapshot from epyc-web",
       "freshness": {
         "kind": "static-snapshot",
         "source": "epyc-web",

@@ -304,6 +304,59 @@ def test_missing_expected_and_observed_identity_cannot_match(tmp_path):
     assert report["checkout"]["error"]
 
 
+def test_v2_ratification_package_normalizes_for_kernel_identity(tmp_path, monkeypatch):
+    import subprocess
+    repo = tmp_path / "llama-v11"
+    repo.mkdir()
+    subprocess.run(["git", "init", "-q", "-b", "production-consolidated-v11", str(repo)], check=True)
+    (repo / "tracked").write_text("v11\n", encoding="utf-8")
+    subprocess.run(["git", "-C", str(repo), "add", "tracked"], check=True)
+    subprocess.run(
+        ["git", "-C", str(repo), "-c", "user.name=test", "-c", "user.email=test@example.invalid",
+         "commit", "-qm", "v11"], check=True)
+    full_sha = subprocess.run(
+        ["git", "-C", str(repo), "rev-parse", "HEAD"],
+        capture_output=True, text=True, check=True).stdout.strip()
+    short_sha = full_sha[:9]
+    pkg = tmp_path / "v11-ratification.json"
+    pkg.write_text(json.dumps({
+        "schema": "epyc.kernel_promotion_ratification_package.v2",
+        "target_version": "production-consolidated-v11",
+        "generated_utc": "2026-12-03T09:23:16Z",
+        "incumbent": {"version": "production-consolidated-v10"},
+        "candidate": {
+            "commit": short_sha,
+            "build_number": 10944,
+            "merge_parents": {
+                "gpu_s1": {"champion": "C27-r20-GPU"},
+                "cpu_s2": {"champion": "C27-r7-cpu-final"},
+            },
+            "stores": {
+                "cpu": {"path": str(tmp_path / "cpu/bin"), "llama_server_sha256": "a" * 64},
+                "gpu": {"path": str(tmp_path / "gpu/bin"), "llama_server_sha256": "b" * 64},
+            },
+        },
+    }), encoding="utf-8")
+    summary = KI._production_kernel_summary(pkg, repo)
+    assert summary["available"] is True
+    assert summary["branch"] == "production-consolidated-v11"
+    assert summary["version"] == f"10944 ({short_sha})"
+    assert summary["binary_sha256"] == {"cpu": "a" * 64, "hip": "b" * 64}
+    assert summary["checkout"]["matches_attestation"] is True
+
+    # Companion production-baseline.<short_sha>.json supplies the full 40-hex commit
+    (tmp_path / f"production-baseline.{short_sha}.json").write_text(
+        json.dumps({"production": {"commit": full_sha}}), encoding="utf-8")
+    summary_full = KI._production_kernel_summary(pkg, repo)
+    assert summary_full["head"] == full_sha
+    assert summary_full["checkout"]["matches_attestation"] is True
+
+    monkeypatch.setattr(KI, "PRODUCTION_KERNEL_ATTESTATION", pkg)
+    links = KI.production_link_targets()
+    assert links["cpu"] == (str(tmp_path / "cpu/bin"), "llama-server")
+    assert links["gpu"] == (str(tmp_path / "gpu/bin"), "llama-server")
+
+
 @pytest.fixture(autouse=True)
 def _frozen_set_fixture(tmp_path, monkeypatch):
     """Original synthetic attestations and passive ELF output; no production reads."""

@@ -1880,8 +1880,7 @@ function renderChampion(d){
    from the champion_vs_production bundle, or a labelled comparison pair when the bundle
    carries one (`comparison`: {label, a, b, date, metric, direction, cells:[{cell,
    geomean_ratio, ci_low, ci_high}]}). Never composes marginals into a headline. Pure. */
-const CH_NEXT = "Next numbers: C21 (champion generation 21) vs C18 per cell, geomean ratio with confidence interval, " +
-  "from rows c21-fold-cpu-20261124-r3 and c21-fold-gpu-20261124-r2. The production v10 comparison comes with the promotion A/B (side-by-side benchmark).";
+const CH_NEXT = "The side-by-side benchmark against the live resolved production kernel comes with the next champion promotion A/B.";
 function chPairHtml(p){
   const cells = Array.isArray(p.cells) ? p.cells : [];
   const ratio = v => num(v) ? v.toFixed(3) + "×" : "—";

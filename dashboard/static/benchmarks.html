@@ -151,7 +151,7 @@
           <tr>
             <th>Surface</th>
             <th>Model &amp; Quant</th>
-            <th>Single-Stream (v10 → C26)</th>
+            <th id="sb-ss-col">Single-Stream (v10 → v11)</th>
             <th>Concurrent / Multi-Slot</th>
             <th class="num">Prefill (pp)</th>
             <th>VRAM / RAM</th>
@@ -229,6 +229,17 @@
   let lvHistoryStage = 0;
   let artifactModels = [];
 
+  function trackTags(d) {
+    const tracks = (d && d.tracks) || {};
+    const prod = tracks.production || {};
+    const champ = tracks.champion || {};
+    const prev = prod.predecessor || {};
+    const isV11 = String(prod.id || "").toLowerCase() === "v11";
+    const baseTag = prev.id || (isV11 ? "v10" : (prod.id || "v10"));
+    const liveTag = prod.short_tag || (isV11 ? "v11" : (champ.short_tag || "v11"));
+    return { prod, champ, prev, baseTag, liveTag };
+  }
+
   /* Tabs */
   document.querySelectorAll(".tab-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -249,9 +260,9 @@
     const hw = d.hardware_envelope || {};
     const gpu = hw.gpu || {};
     const cpu = hw.cpu || {};
-    const tracks = d.tracks || {};
-    const prod = tracks.production || {};
-    const champ = tracks.champion || {};
+    const { prod, champ, prev, baseTag, liveTag } = trackTags(d);
+    const ssCol = document.getElementById("sb-ss-col");
+    if (ssCol) ssCol.textContent = `Single-Stream (${baseTag} → ${liveTag})`;
     const rules = (cpu.numa_placement_rules || []).map((r) =>
       `<div class="numa-item"><strong>${esc(r.threads)}</strong> → <code>${esc(r.flag)}</code><div class="meta">${esc(r.note)}</div></div>`
     ).join("");
@@ -277,13 +288,16 @@
         (eff.spec_callout ? `<div class="bw-callout-box">${esc(eff.spec_callout)}</div>` : "");
     };
 
+    const prodLabel = prod.short_label || prod.label || "Live Prod";
+    const prodVer = prod.binary_id ? `b${prod.binary_id}` : "";
     grid.innerHTML =
       `<div class="card">` +
         `<h2><span>MI210 GPU Roofline &amp; Achieved BW</span><span class="badge b-gpu">${esc(gpu.arch || "gfx90a")}</span></h2>` +
         `<div class="big">${esc(gpu.bandwidth_label || "~1,600 GB/s HBM2e")}</div>` +
         `<div class="meta">${esc(gpu.name || "")} · ${esc(gpu.memory || "")} · ${esc(gpu.stack || "")}</div>` +
         `<div class="kv-list">` +
-          `<span><b>Prod v10:</b> <code>${esc(prod.commit || "")}</code> (${esc(prod.frozen_on || "")})</span>` +
+          `<span><b>${esc(prodLabel)}:</b> <code>${esc(prod.commit || "")}</code>${prodVer ? ` <code>${esc(prodVer)}</code>` : ""} (${esc(prod.frozen_on || "")})</span>` +
+          (prev.commit ? `<span><b>Archived ${esc(prev.id || "v10")}:</b> <code>${esc(prev.commit)}</code> (${esc(prev.frozen_on || "")})</span>` : "") +
           `<span><b>Speech:</b> <code>${esc(prod.speech_tag || "")}</code></span>` +
           (gpuInt.live_dashboard ? `<span><b>Op Census:</b> <a href="${esc(gpuInt.live_dashboard)}"><code>/loop</code></a> (<a href="${esc(gpuInt.live_api || "/api/bw_census")}"><code>/api/bw_census</code></a>)</span>` : "") +
         `</div>` +
@@ -298,8 +312,8 @@
         renderEffMini(cpu.effective_bandwidth) +
       `</div>` +
       `<div class="card">` +
-        `<h2><span>Champion Candidate Track</span><span class="badge b-verified">${esc(d.as_of || "")}</span></h2>` +
-        `<div class="big">${esc(champ.wave_range || "C25/C26")}</div>` +
+        `<h2><span>${esc(champ.card_title || "Promoted Kernel Track")}</span><span class="badge b-verified">${esc(d.as_of || "")}</span></h2>` +
+        `<div class="big">${esc(champ.wave_range || "v11")}</div>` +
         `<div class="meta">Base <code>${esc(champ.base_commit || "")}</code> → Tip <code>${esc(champ.tip_commit || "")}</code> · branch <code>${esc(champ.branch || "")}</code></div>` +
         `<div class="kv-list">` +
           (champ.profile ? `<span><b>Profile:</b> <code>${esc(champ.profile)}</code></span>` : "") +
@@ -312,6 +326,7 @@
   function renderCtxNpHtml(r) {
     const m = r.ctx_np_matrix;
     if (!m || !Array.isArray(m.rows) || !m.rows.length) return "";
+    const { baseTag, liveTag } = trackTags(scoreboard);
     const nums = [];
     let measured = 0, queued = 0;
     m.rows.forEach((rw) => (rw.cells || []).forEach((c) => {
@@ -326,8 +341,8 @@
         const bg = ok ? ` style="background:rgba(52,211,153,${(0.06 + 0.24 * (c.num / maxN)).toFixed(2)})"` : "";
         const cls = ok ? "ctxnp-cell" : (c.queued ? "ctxnp-cell unm queued" : "ctxnp-cell unm");
         return `<td class="${cls}"${bg}>` +
-          `<div class="${ok ? "cand" : ""}">C26: ${esc(c.candidate || "—")}</div>` +
-          `<div class="v10" style="font-size:11.5px;margin-top:2px">v10: ${esc(c.v10 || "—")}</div>` +
+          `<div class="${ok ? "cand" : ""}">${esc(liveTag)}: ${esc(c.candidate || "—")}</div>` +
+          `<div class="v10" style="font-size:11.5px;margin-top:2px">${esc(baseTag)}: ${esc(c.v10 || "—")}</div>` +
           (c.sub ? `<div class="meta" style="margin-top:4px">${esc(c.sub)}</div>` : "") +
         `</td>`;
       }).join("");
@@ -355,6 +370,7 @@
   function renderMinutiaeBox(r) {
     const it = r.internal || {};
     const bp = r.bandwidth_profile || {};
+    const { baseTag, liveTag } = trackTags(scoreboard);
     const depths = (r.depth_points || []).map((pt) =>
       `<tr><td>${esc(pt.label)}</td><td>${esc(pt.v10)}</td><td class="cand">${esc(pt.candidate)}</td></tr>`
     ).join("");
@@ -365,7 +381,7 @@
     const flags = (it.flags || []).map((f) => `<code>${esc(f)}</code>`).join(" ");
     const artifacts = (it.artifacts || []).map((a) => `<code>${esc(a)}</code>`).join("<br>");
     return (
-      (depths ? `<table class="depth-tbl" data-no-sort="1"><thead><tr><th>Cell / Workload</th><th>v10</th><th>C25/C26</th></tr></thead><tbody>${depths}</tbody></table>` : "") +
+      (depths ? `<table class="depth-tbl" data-no-sort="1"><thead><tr><th>Cell / Workload</th><th>${esc(baseTag)}</th><th>${esc(liveTag)}</th></tr></thead><tbody>${depths}</tbody></table>` : "") +
       `<dl class="minutia-grid">` +
         (bp.realized_bw ? `<dt>Realized BW</dt><dd class="cand">${esc(bp.realized_bw)}</dd>` : "") +
         (bp.apparent_bw ? `<dt>Apparent BW</dt><dd style="color:var(--purple)">${esc(bp.apparent_bw)}</dd>` : "") +
@@ -417,6 +433,7 @@
     });
     const surfLabel = { gpu: "MI210 GPU", cpu: "EPYC CPU", hybrid: "Hybrid" };
     const statusLabel = { verified: "Verified E22", in_flight: "In-Flight", pre_e22: "Pre-E22" };
+    const { baseTag, liveTag } = trackTags(scoreboard);
 
     document.getElementById("sb-rows").innerHTML = rows.map((r) => {
       const ss = r.single_stream || { v10: r.v10_display, candidate: r.candidate_display };
@@ -424,8 +441,8 @@
       return `<tr>` +
         `<td><span class="badge b-${esc(r.surface)}">${esc(surfLabel[r.surface] || r.surface)}</span><br><span class="badge b-${esc(r.status)}" style="margin-top:4px">${esc(statusLabel[r.status] || r.status)}</span></td>` +
         `<td><a href="#" data-open-modal="${esc(r.id)}"><strong>${esc(r.model)}</strong></a><br><code>${esc(r.quant)}</code> <span class="meta">${esc(r.spec || "")}</span>${r.gain_display ? `<br><span class="gain">${esc(r.gain_display)}</span>` : ""}</td>` +
-        `<td><span class="cand">${esc(ss.candidate || "—")}</span><br><span class="meta">v10: ${esc(ss.v10 || "—")}</span></td>` +
-        `<td><span class="meta" style="display:block;font-size:11px">${esc(cc.label || "")}</span><span class="cand">${esc(cc.candidate || "—")}</span><br><span class="meta">v10: ${esc(cc.v10 || "—")}</span></td>` +
+        `<td><span class="cand">${esc(liveTag)}: ${esc(ss.candidate || "—")}</span><br><span class="meta">${esc(baseTag)}: ${esc(ss.v10 || "—")}</span></td>` +
+        `<td><span class="meta" style="display:block;font-size:11px">${esc(cc.label || "")}</span><span class="cand">${esc(liveTag)}: ${esc(cc.candidate || "—")}</span><br><span class="meta">${esc(baseTag)}: ${esc(cc.v10 || "—")}</span></td>` +
         `<td class="num">${esc(r.prefill_display || "—")}</td>` +
         `<td>${esc(r.memory_display || "—")}</td>` +
         `<td>${renderMinutiae(r)}</td>` +
@@ -487,10 +504,10 @@
       const hasMore = effectiveStage < eras.length;
       const nextEra = hasMore ? eras[effectiveStage] : null;
       const nextLabel = effectiveStage === 0
-        ? "Expand Wave C26 & C25 detail → older generations"
+        ? "Expand v11 / C27 & C26 detail → older generations"
         : (nextEra ? `Show older improvements (+${(nextEra.items || []).length} · ${nextEra.title.split("·")[0].trim()})` : "");
       foot.innerHTML =
-        `<span class="meta">${hasMore ? "Progressive reverse-chronological history (C26 → C25 → C24..C1 → v10 → v9..v1)" : "Complete kernel improvement timeline displayed back to v1 (2026-02)"}</span>` +
+        `<span class="meta">${hasMore ? "Progressive reverse-chronological history (v11 / C27 → C26 → C25 → C24..C1 → v10 → v9..v1)" : "Complete kernel improvement timeline displayed back to v1 (2026-02)"}</span>` +
         `<div style="display:flex;gap:8px;flex-wrap:wrap">` +
           (hasMore ? `<button type="button" class="btn" id="lv-more-btn" style="border-color:var(--accent);color:var(--accent)">${esc(nextLabel)}</button>` : "") +
           (hasMore && effectiveStage < eras.length - 1 ? `<button type="button" class="btn" id="lv-all-btn">Show all ${totalAll} (back to v1)</button>` : "") +

@@ -19,7 +19,7 @@ REPO = Path(__file__).resolve().parents[1]
 _REPO_ROOT = REPO
 PRODUCTION_KERNEL_ATTESTATION = Path(os.environ.get(
     "PRODUCTION_KERNEL_ATTESTATION",
-    str(REPO / "artifacts/operator/ratify_v10_final_freeze_20260922.json")))
+    str(REPO / "artifacts/operator/v11-ratification-package-20261203-32a68f07a.json")))
 
 
 PRODUCTION_KERNEL_REPO = Path(os.environ.get(
@@ -79,12 +79,76 @@ def _read_json_object(path: Path, what: str) -> tuple:
     return True, data, None
 
 
+def _resolve_full_commit_from_baseline(attestation_path: Path, short_sha: str) -> str:
+    """Resolve full 40-hex SHA from companion production-baseline.<sha>.json when present."""
+    if not short_sha or len(short_sha) >= 40:
+        return short_sha
+    baseline_path = attestation_path.parent / f"production-baseline.{short_sha}.json"
+    _, baseline, _ = _read_json_object(baseline_path, "production baseline")
+    full = ((baseline or {}).get("production") or {}).get("commit")
+    if isinstance(full, str) and len(full) == 40 and full.startswith(short_sha):
+        return full
+    return short_sha
+
+
+def _normalize_production_attestation(attestation_path: Path, data: dict) -> dict:
+    """Normalize v1 freeze attestations and v2 kernel promotion ratification packages."""
+    if data.get("schema") != "epyc.kernel_promotion_ratification_package.v2":
+        return data
+    cand = data.get("candidate") or {}
+    target_version = data.get("target_version") or "production-consolidated-v11"
+    raw_commit = str(cand.get("commit") or "")
+    full_commit = _resolve_full_commit_from_baseline(attestation_path, raw_commit)
+    build_number = cand.get("build_number")
+    short_sha = raw_commit[:9] if raw_commit else ""
+    version = f"{build_number} ({short_sha})" if build_number and short_sha else (short_sha or str(build_number or ""))
+    stores = cand.get("stores") or {}
+    cpu_store = stores.get("cpu") or {}
+    gpu_store = stores.get("gpu") or {}
+    merge_parents = cand.get("merge_parents") or {}
+    gpu_s1 = (merge_parents.get("gpu_s1") or {}).get("champion") or "S1 GPU"
+    cpu_s2 = (merge_parents.get("cpu_s2") or {}).get("champion") or "S2 CPU"
+    incumbent = (data.get("incumbent") or {}).get("version") or "predecessor"
+    return {
+        **data,
+        "decision": f"PROMOTE-{target_version.upper()}",
+        "status": "production_promoted_frozen",
+        "production_frozen": True,
+        "production_branch": target_version,
+        "production_head": full_commit or None,
+        "production_version": version or None,
+        "production_binary_sha256": {
+            "cpu": cpu_store.get("llama_server_sha256"),
+            "hip": gpu_store.get("llama_server_sha256"),
+        },
+        "ratified_at": data.get("generated_utc"),
+        "scope": (
+            f"operator-authorized promotion to {target_version} ({short_sha} / b{build_number}): "
+            f"unified merge of {gpu_s1} + {cpu_s2} superseding {incumbent}"
+        ),
+        "binary_location": {
+            "cpu": cpu_store.get("path") or "",
+            "gpu": gpu_store.get("path") or "",
+        },
+    }
+
+
+def _head_matches(observed_head: str | None, expected_head: str | None) -> bool | None:
+    if not observed_head or not expected_head:
+        return None
+    if len(expected_head) >= 40:
+        return observed_head == expected_head
+    if len(expected_head) >= 7:
+        return observed_head.startswith(expected_head)
+    return observed_head == expected_head
+
+
 def _production_kernel_summary(attestation_path: Path,
                                production_repo: Path) -> dict:
     """Read the operator freeze attestation and compare the canonical checkout."""
-    present, data, err = _read_json_object(attestation_path,
-                                           "production kernel attestation")
-    if data is None:
+    present, raw_data, err = _read_json_object(attestation_path,
+                                               "production kernel attestation")
+    if raw_data is None:
         if err is None:
             # D-1 residual (KRD-AUDIT-20260812). `_read_json_object` returns err=None
             # for a simply-absent file, and this function used to pass that straight
@@ -97,6 +161,7 @@ def _production_kernel_summary(attestation_path: Path,
                    f"UNPROVEN; do not read this page as confirming which kernel is live.")
         return {"available": False, "artifact_present": present,
                 "evidence": str(attestation_path), "error": err}
+    data = _normalize_production_attestation(attestation_path, raw_data)
     observed_branch = observed_head = checkout_error = None
     try:
         proc = subprocess.run(
@@ -118,6 +183,7 @@ def _production_kernel_summary(attestation_path: Path,
         checkout_error = str(exc)
     expected_branch = data.get("production_branch")
     expected_head = data.get("production_head")
+    head_ok = _head_matches(observed_head, expected_head)
     working_tree = _working_tree_state(production_repo)
     return {
         "available": True,
@@ -137,8 +203,8 @@ def _production_kernel_summary(attestation_path: Path,
             "branch": observed_branch,
             "head": observed_head,
             "matches_attestation": (
-                observed_branch == expected_branch and observed_head == expected_head
-                if observed_branch and observed_head and expected_branch and expected_head
+                observed_branch == expected_branch and head_ok
+                if observed_branch and expected_branch and head_ok is not None
                 else None),
             "error": checkout_error,
             **working_tree,
@@ -643,13 +709,19 @@ def production_kernel_set(attestation_path: Path | None = None,
 def production_link_targets() -> dict:
     """Resolve store targets declared by the ratification, with no import-time I/O."""
     links = dict(PRODUCTION_STABLE_LINKS)
-    _, manifest, _ = _read_json_object(PRODUCTION_KERNEL_ATTESTATION, "freeze manifest")
+    _, raw_manifest, _ = _read_json_object(PRODUCTION_KERNEL_ATTESTATION, "freeze manifest")
+    manifest = _normalize_production_attestation(PRODUCTION_KERNEL_ATTESTATION, raw_manifest) if raw_manifest else None
     for slot, name in (("cpu", "cpu"), ("gpu", "hip")):
         if links.get(slot, (None,))[0] is not None:
             continue
         declared = (manifest or {}).get("binary_location", {}).get(slot, "")
-        target = declared.split(" -> ", 1)[-1].split(" (", 1)[0] if " -> " in declared else ""
-        # The manifest records targets relative to kernels/.
-        expected = str(PRODUCTION_STABLE_LINK_ROOT.parent / target) if target else "/unverified-store-target"
+        if " -> " in declared:
+            target = declared.split(" -> ", 1)[-1].split(" (", 1)[0]
+            # The v1 manifest records targets relative to kernels/.
+            expected = str(PRODUCTION_STABLE_LINK_ROOT.parent / target) if target else "/unverified-store-target"
+        elif declared:
+            expected = declared
+        else:
+            expected = "/unverified-store-target"
         links[slot] = (expected, "llama-server")
     return links
