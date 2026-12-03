@@ -219,12 +219,12 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-03T10:52:19Z",
+  "generated_at": "2026-12-03T11:01:43Z",
   "inflow_summary": {
-    "closed_48h": 242,
-    "closed_7d": 486,
+    "closed_48h": 238,
+    "closed_7d": 491,
     "followup_48h": 10,
-    "followup_7d": 60,
+    "followup_7d": 59,
     "intake_48h": 60,
     "intake_7d": 140
   },
@@ -375,7 +375,7 @@
       "handoff": "memory-program.md",
       "id": "EVL-10",
       "inflow": {
-        "closed_48h": 10,
+        "closed_48h": 8,
         "closed_7d": 16,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -450,25 +450,25 @@
       "track": "episodic memory integrity"
     },
     {
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 240,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 262,
-      "closed_in_file": 22,
-      "dispatchable": 29,
+      "closed": 263,
+      "closed_in_file": 23,
+      "dispatchable": 28,
       "domain": "research-evaluation",
       "guarded": 1,
       "handoff": "eval-tower-program.md",
       "id": "EVL-14",
       "inflow": {
-        "closed_48h": 3,
-        "closed_7d": 17,
+        "closed_48h": 7,
+        "closed_7d": 21,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
         "intake_7d": 6,
-        "open_followup_backed": 24,
+        "open_followup_backed": 23,
         "open_intake_backed": 6,
         "recent_followups": [],
         "recent_intakes": [
@@ -515,9 +515,9 @@
           }
         ]
       },
-      "last_advanced": "2026-12-02",
+      "last_advanced": "2026-12-03",
       "next_action": "Run EV-JUDGE-FPR-1 & EV-4b/EV-25 on stack-up; close AEI-AP-RERUN-ARM",
-      "open": 30,
+      "open": 29,
       "priority": 0.5376,
       "priority_basis": {
         "basis": "T6 inference-ready best open item (I): EV-4 \u2014 Complete the decision-grade HE-R+ calibration baseline through the inference-batch ",
@@ -553,7 +553,7 @@
         "closed_48h": 4,
         "closed_7d": 22,
         "followup_48h": 0,
-        "followup_7d": 2,
+        "followup_7d": 1,
         "intake_48h": 2,
         "intake_7d": 6,
         "open_followup_backed": 39,
@@ -564,12 +564,6 @@
             "id": null,
             "title": "Q38FN-CPU-HOST-DEPTH-C22-CARRY \u2014 validate the history-lookup feature on the actual C22 + N10 can\u2026",
             "via": "docs: close C21 host-depth gate and prepare actual C22 c"
-          },
-          {
-            "date": "2026-11-26",
-            "id": "AK-LOOP-BLOAT-TRIM",
-            "title": "[non-inference] Shrink the AutoKernel loop/ code (guard 130,181 of 130,183) by deleting proven z\u2026",
-            "via": "autokernel-loop: file AK-LOOP-BLOAT-TRIM with the partia"
           }
         ],
         "recent_intakes": [
@@ -728,7 +722,7 @@
       "handoff": "rocm-kernel-authoring.md",
       "id": "INF-48",
       "inflow": {
-        "closed_48h": 15,
+        "closed_48h": 13,
         "closed_7d": 43,
         "followup_48h": 1,
         "followup_7d": 10,
@@ -1626,7 +1620,7 @@
       "handoff": "reviewer-control-plane.md",
       "id": "REV-02",
       "inflow": {
-        "closed_48h": 3,
+        "closed_48h": 0,
         "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -1786,7 +1780,7 @@
       "handoff": "context-and-token-economy.md",
       "id": "RTG-08",
       "inflow": {
-        "closed_48h": 9,
+        "closed_48h": 8,
         "closed_7d": 16,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -1827,7 +1821,7 @@
       "track": "context folding progressive"
     },
     {
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 185,
       "blocked": 1,
       "blocked_by": [],
@@ -1839,8 +1833,8 @@
       "handoff": "routing-program.md",
       "id": "RTG-09",
       "inflow": {
-        "closed_48h": 9,
-        "closed_7d": 19,
+        "closed_48h": 10,
+        "closed_7d": 20,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 1,
@@ -1893,7 +1887,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-02",
+      "last_advanced": "2026-12-03",
       "next_action": "Run URE-1 shadow/URE-3 ablation; finish RTG-RETRAIN-1 (post-EG2); hold RI-10 / activate TD29 post-relaunch",
       "open": 49,
       "priority": 0.1445,
@@ -2093,7 +2087,7 @@
       "handoff": "stack-lifecycle-program.md",
       "id": "RTG-36",
       "inflow": {
-        "closed_48h": 5,
+        "closed_48h": 4,
         "closed_7d": 14,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -2288,9 +2282,9 @@
       "blocked_by": [
         "RTG-09"
       ],
-      "closed": 312,
-      "closed_in_file": 32,
-      "dispatchable": 92,
+      "closed": 313,
+      "closed_in_file": 33,
+      "dispatchable": 91,
       "domain": "user-facing-harness",
       "guarded": 0,
       "handoff": "harness-program.md",
@@ -2303,7 +2297,7 @@
         "intake_48h": 12,
         "intake_7d": 19,
         "open_followup_backed": 74,
-        "open_intake_backed": 19,
+        "open_intake_backed": 18,
         "recent_followups": [
           {
             "date": "2026-12-02",
@@ -2374,7 +2368,7 @@
       },
       "last_advanced": "2026-12-03",
       "next_action": "CODEMODE-AB-V2 r2 -> CODEMODE-REL-FLIP -> CM-2/CM-4/CM-5 (CM-3, CODEMODE-GUARDS/EFFECT closed); CM-COMPACT Step 2; DATAFILTER-8B",
-      "open": 93,
+      "open": 92,
       "priority": 0.9364,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-usage-prov1-r4-20261025: harness fix: validation result is FAIL (g",

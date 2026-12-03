@@ -53,3 +53,7 @@ Completed full non-inference S3 sprint across Waves 1–8 (`nice -n 19 taskset -
 - `EV-16` (`67/67`): `scripts/eval/judge_validity_gate.py` (8-check fail-closed judge-validity gate for `AUTOPILOT_RUBRIC_JUDGE_ROLES`)
 - `EV-32` (`58/58`): `src/runtime/cgroup_pids_guard.py` (cgroup v2 `pids.max` + `RLIMIT_NPROC` fallback + BLAS thread clamp)
 - `EPD-3` (`46/46`): `src/routing/embedding_text_normalizer.py` (canonical writer-agnostic embedding text normalizer + AUC leakage detector)
+
+## Wave 14 Final Addendum (`epyc-orchestrator`, `88/88` pytest PASS, `0` ruff, both ticked `[x]`)
+- `EV-33` (`50/50`): `src/runtime/bwrap_isolation.py` (bubblewrap `--unshare-net`/`--unshare-pid`/`--die-with-parent` argv builder, env sanitizer, userns probe, fail-closed policy)
+- `HIL-15` (`38/38`): `src/runtime/tool_dependency_logger.py` (observed read/write/artifact-handle provenance edge logger, JSONL round-trip, DAG export & cycle check)

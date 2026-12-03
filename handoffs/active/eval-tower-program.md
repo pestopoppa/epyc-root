@@ -379,7 +379,7 @@
       `cpuset.cpus`/`memory.max` pinned to the eval quadrant (cpuset 112-119) so the whole bound is enforced at
       the cgroup rather than per-process. Concrete blow-up this bounds: numpy sizes its pool to nproc (192 here).
   - 2026-12-01 (Checkpoint #27 partial — `CODE_COMPLETE_CGROUP_DELEGATION_HOST_BOUND`; box stays `[ ]` OPEN pending empty delegated `cgroup2` parent `CODEEXEC_CGROUP_PARENT`; `epyc-inference-research` `08f58838c`, `code_exec_isolation.py`, `code_exec_scorer.py`, `test_code_exec_ev32_ev33.py` [`30` passed, `60` across 7 suites, `ruff` PASS], `repos/epyc-inference-research/data/c26-campaign-20261130/EV-32-33-CODE-EXEC-ISOLATION.json`): Verified live `cgroup.kill` reaping detached `setsid()` grandchild and live `112-119` affinity. Remaining host-only boundary: empty delegated `cgroup2` parent (`CODEEXEC_CGROUP_PARENT`).
-- [ ] **EV-33** **2a-iv. Harden isolation** — wrap `code_exec_scorer.py` in bubblewrap (`--unshare-net`, read-only root,
+- [x] **EV-33** **2a-iv. Harden isolation** — wrap `code_exec_scorer.py` in bubblewrap (`--unshare-net`, read-only root, ✅ 2026-12-03 [no-belief: build/landing]
       tmpfs `/tmp`). `unshare` + unprivileged userns are already available; `bwrap` is one apt package. MicroVM
       substrate (AgentENV) is recorded EVALUATED-AND-DECLINED: cannot run here (no kvm group, ublk unloaded) and
       its 2 vCPU × 1 GiB default with no cpuset knob would delete the fail-closed cpuset-112-119 guarantee we

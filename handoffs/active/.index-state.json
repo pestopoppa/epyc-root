@@ -16,7 +16,7 @@
       "blocked": 1,
       "handoffs": 3,
       "oldest_advance": "2026-12-01",
-      "open": 92
+      "open": 91
     },
     "reviewer-control-plane-index.md": {
       "blocked": 0,
@@ -34,7 +34,7 @@
       "blocked": 1,
       "handoffs": 2,
       "oldest_advance": "2026-12-01",
-      "open": 96
+      "open": 95
     }
   },
   "duplicates": {},
@@ -120,7 +120,7 @@
         "closed_48h": 4,
         "closed_7d": 22,
         "followup_48h": 0,
-        "followup_7d": 2,
+        "followup_7d": 1,
         "intake_48h": 2,
         "intake_7d": 6,
         "open_followup_backed": 39,
@@ -131,12 +131,6 @@
             "id": null,
             "title": "Q38FN-CPU-HOST-DEPTH-C22-CARRY \u2014 validate the history-lookup feature on the actual C22 + N10 can\u2026",
             "via": "docs: close C21 host-depth gate and prepare actual C22 c"
-          },
-          {
-            "date": "2026-11-26",
-            "id": "AK-LOOP-BLOAT-TRIM",
-            "title": "[non-inference] Shrink the AutoKernel loop/ code (guard 130,181 of 130,183) by deleting proven z\u2026",
-            "via": "autokernel-loop: file AK-LOOP-BLOAT-TRIM with the partia"
           }
         ],
         "recent_intakes": [
@@ -349,7 +343,7 @@
       "closed_in_file": 14,
       "guarded": 0,
       "inflow": {
-        "closed_48h": 9,
+        "closed_48h": 8,
         "closed_7d": 16,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -645,17 +639,17 @@
     "eval-tower-program.md": {
       "archived_closed": 240,
       "blocked": 0,
-      "closed": 262,
-      "closed_in_file": 22,
+      "closed": 263,
+      "closed_in_file": 23,
       "guarded": 1,
       "inflow": {
-        "closed_48h": 3,
-        "closed_7d": 17,
+        "closed_48h": 7,
+        "closed_7d": 21,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
         "intake_7d": 6,
-        "open_followup_backed": 24,
+        "open_followup_backed": 23,
         "open_intake_backed": 6,
         "recent_followups": [],
         "recent_intakes": [
@@ -702,8 +696,8 @@
           }
         ]
       },
-      "last_advanced": "2026-12-02",
-      "open": 29,
+      "last_advanced": "2026-12-03",
+      "open": 28,
       "owner_index": "research-evaluation-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -717,8 +711,8 @@
     "harness-program.md": {
       "archived_closed": 280,
       "blocked": 1,
-      "closed": 312,
-      "closed_in_file": 32,
+      "closed": 313,
+      "closed_in_file": 33,
       "frozen": 14,
       "guarded": 0,
       "inflow": {
@@ -729,7 +723,7 @@
         "intake_48h": 12,
         "intake_7d": 19,
         "open_followup_backed": 74,
-        "open_intake_backed": 19,
+        "open_intake_backed": 18,
         "recent_followups": [
           {
             "date": "2026-12-02",
@@ -799,7 +793,7 @@
         ]
       },
       "last_advanced": "2026-12-03",
-      "open": 92,
+      "open": 91,
       "owner_index": "user-facing-harness-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1044,7 +1038,7 @@
       "closed_in_file": 17,
       "guarded": 0,
       "inflow": {
-        "closed_48h": 10,
+        "closed_48h": 8,
         "closed_7d": 16,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -1315,7 +1309,7 @@
       "closed_in_file": 8,
       "guarded": 0,
       "inflow": {
-        "closed_48h": 3,
+        "closed_48h": 0,
         "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -1357,7 +1351,7 @@
       "closed_in_file": 35,
       "guarded": 0,
       "inflow": {
-        "closed_48h": 15,
+        "closed_48h": 13,
         "closed_7d": 43,
         "followup_48h": 1,
         "followup_7d": 10,
@@ -1456,8 +1450,8 @@
       "frozen": 7,
       "guarded": 0,
       "inflow": {
-        "closed_48h": 9,
-        "closed_7d": 19,
+        "closed_48h": 10,
+        "closed_7d": 20,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 1,
@@ -1510,7 +1504,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-02",
+      "last_advanced": "2026-12-03",
       "open": 48,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
@@ -1631,7 +1625,7 @@
       "closed_in_file": 14,
       "guarded": 0,
       "inflow": {
-        "closed_48h": 5,
+        "closed_48h": 4,
         "closed_7d": 14,
         "followup_48h": 0,
         "followup_7d": 0,
