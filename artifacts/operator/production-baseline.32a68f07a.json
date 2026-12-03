@@ -1,0 +1,68 @@
+{
+  "schema": "epyc.production_baseline.v1",
+  "generated_utc": "2026-12-03T09:47:00Z",
+  "production": {
+    "label": "production-consolidated-v11",
+    "commit": "32a68f07aa52a7ece99bcccd365119071bb7feea",
+    "short_sha": "32a68f07a",
+    "llama_version": 10944,
+    "llguidance": true
+  },
+  "stores": {
+    "cpu": "/mnt/raid0/llm/kernels/builds/cpu-20261203-32a68f07a-v11/bin",
+    "gpu": "/mnt/raid0/llm/kernels/builds/gpu-20261203-32a68f07a-v11/bin",
+    "cpu_llama_server_sha256": "630b580e12f64abf8a047f6d4cbe5b8d391277c2bc4dba89c13608b0e28fd8fc",
+    "gpu_llama_server_sha256": "058c96315c9b86a5d0cba594e52bb5ca416e0c1b7df36780fd030f2a367ee5a9"
+  },
+  "era": "E22-cpu-membw-ddr5-5600-20261129",
+  "host_preflight_96t_read_gbs": 545.3,
+  "receipts": {
+    "ratification_package": "artifacts/operator/v11-ratification-package-20261203-32a68f07a.json",
+    "unified_promotion_gate": "repos/epyc-inference-research/data/c26-campaign-20261130/V11-UNIFIED-32A68F07A-PROMOTION-GATE.json",
+    "s1_gpu_serving_config": "docs/reference/kernel-manifests/serving-configs/C27-r20-gpu.serving-config.json",
+    "s2_cpu_serving_config": "docs/reference/kernel-manifests/serving-configs/C27-r7-cpu.serving-config.json"
+  },
+  "baselines": {
+    "architect_critic_27b_q8_mi210": {
+      "promoted_env": {
+        "LLAMA_KV_HEAD_MAJOR": "1",
+        "GGML_HIP_I8PC": "1"
+      },
+      "bench_d0_pp512_tps": 1253.64,
+      "bench_d0_pp2048_tps": 1259.12,
+      "bench_d0_tg64_default_tps": 36.57,
+      "bench_d0_tg64_i8pc1_tps": 40.51,
+      "bench_d128k_tg32_hm1_i8pc1_tps": 32.31,
+      "served_dflash2_np1_default_tps": 92.28,
+      "served_dflash2_np1_hm1_i8pc1_tps": 132.30
+    },
+    "frontdoor_35b_a3b_q8_cpu": {
+      "promoted_env": {
+        "GGML_NOHUGEPAGE_PROCESS": "1"
+      },
+      "bench_96t_pp512_tps": 773.10,
+      "bench_96t_tg64_tps": 70.66,
+      "fullbox_96t_tg128_tps": 74.28
+    },
+    "worker_vision_vl30b_q4km_cpu": {
+      "promoted_env": {
+        "GGML_NOHUGEPAGE_PROCESS": "1"
+      },
+      "bench_96t_pp512_tps": 814.00,
+      "bench_96t_tg64_tps": 95.16
+    },
+    "architect_general_q38fn_iq4xs_cpu": {
+      "promoted_env": {
+        "GGML_FA_SPLIT_KV": "0",
+        "GGML_NOHUGEPAGE_PROCESS": "1"
+      },
+      "bench_96t_d0_pp2048_tps": 602.19,
+      "bench_96t_d0_tg64_tps": 36.26,
+      "bench_96t_d64k_tg32_tps": 33.88,
+      "served_96t_mtp_d4_d1k_tps": 62.06,
+      "served_96t_mtp_d4_d32k_tps": 58.79,
+      "served_96t_mtp_d4_d64k_tps": 65.96,
+      "served_96t_mtp_d5_d1k_tps": 70.81
+    }
+  }
+}

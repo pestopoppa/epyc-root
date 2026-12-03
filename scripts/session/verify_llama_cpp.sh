@@ -119,7 +119,7 @@ check_server_identity() {
     echo -e "${RED}✗ $label --version failed${NC}"
     return 1
   fi
-  version_line="${version_output%%$'\n'*}"
+  version_line=$(printf '%s\n' "$version_output" | grep -m1 '^version:' || printf '%s' "${version_output%%$'\n'*}")
   if [[ "$version_line" != "$expected_version_line" ]]; then
     echo -e "${RED}✗ $label version: expected '$expected_version_line', got '$version_line'${NC}"
     return 1
