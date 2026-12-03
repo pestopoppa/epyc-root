@@ -362,8 +362,9 @@
           "notes": "Scales nearly to 400 sum-slot t/s on 8 concurrent streams"
         }
       ],
-      "preview_np1": "1,732 / 151.6 t/s",
-      "preview_np4": "178.5 t/s"
+      "preview_np1": "151.6 t/s",
+      "preview_np4": "178.5 t/s",
+      "preview_pp": "1,732 t/s"
     },
     {
       "id": "gpu-qwen38-27b",
@@ -508,8 +509,9 @@
           "notes": "138.6 sum at np=2 short"
         }
       ],
-      "preview_np1": "1,182 / 175.4 t/s",
-      "preview_np4": "212.2 t/s"
+      "preview_np1": "175.4 t/s",
+      "preview_np4": "212.2 t/s",
+      "preview_pp": "962 t/s"
     },
     {
       "id": "gpu-qwen3-vl-30b",
@@ -604,8 +606,9 @@
           "notes": "Leaves >40 GiB HBM2e headroom for multimodal KV"
         }
       ],
-      "preview_np1": "401 / 39.0 t/s",
-      "preview_np4": "\u2014"
+      "preview_np1": "39.0 t/s",
+      "preview_np4": "\u2014",
+      "preview_pp": "401 t/s"
     },
     {
       "id": "gpu-inkling2-mini",
@@ -719,8 +722,9 @@
           "notes": "Scales aggregate throughput cleanly at np=4"
         }
       ],
-      "preview_np1": "664 / 72.0 t/s",
-      "preview_np4": "618 / 43.3 t/s (d8k)"
+      "preview_np1": "72.0 t/s",
+      "preview_np4": "43.3 t/s (d8k)",
+      "preview_pp": "664 t/s"
     },
     {
       "id": "gpu-whisper-turbo",
@@ -999,8 +1003,9 @@
           "notes": "Matches 96T at 32k while leaving half the socket free"
         }
       ],
-      "preview_np1": "256 / 44.9 t/s",
-      "preview_np4": "\u2014"
+      "preview_np1": "44.9 t/s",
+      "preview_np4": "\u2014",
+      "preview_pp": "256 t/s"
     },
     {
       "id": "cpu-qwen38-flash-next",
@@ -1141,8 +1146,9 @@
           "notes": "Sustains >51 t/s on 125B out to 64k in half a socket"
         }
       ],
-      "preview_np1": "338 / 60.4 t/s",
-      "preview_np4": "\u2014"
+      "preview_np1": "60.4 t/s",
+      "preview_np4": "\u2014",
+      "preview_pp": "338 t/s"
     },
     {
       "id": "cpu-deepseek-v41-flash",
@@ -1230,8 +1236,9 @@
           "notes": "96% of 96T decode speed in half a socket"
         }
       ],
-      "preview_np1": "124 / 16.3 t/s (d8k)",
-      "preview_np4": "\u2014"
+      "preview_np1": "16.3 t/s (d8k)",
+      "preview_np4": "\u2014",
+      "preview_pp": "124 t/s"
     },
     {
       "id": "cpu-qwen3-vl-30b",
@@ -1341,8 +1348,9 @@
           "notes": "Peak 1,282 t/s prefill in half a socket"
         }
       ],
-      "preview_np1": "260 / 45.8 t/s",
-      "preview_np4": "\u2014"
+      "preview_np1": "45.8 t/s",
+      "preview_np4": "\u2014",
+      "preview_pp": "260 t/s"
     },
     {
       "id": "cpu-lighton-ocr",
@@ -1598,8 +1606,9 @@
       },
       "headline_value": "20+ t/s",
       "headline_unit": "target @ 24k ctx (in-flight)",
-      "preview_np1": "\u2014 / 20+ t/s (24k)",
-      "preview_np4": "\u2014"
+      "preview_np1": "20+ t/s (24k)",
+      "preview_np4": "\u2014",
+      "preview_pp": "\u2014"
     },
     {
       "id": "hybrid-qwen38-flash-next",
@@ -2079,8 +2088,9 @@
           "notes": "Outperforms 96T pure-CPU max (50.0 t/s) by >2\u00d7"
         }
       ],
-      "preview_np1": "1,658 / 83.9 t/s",
-      "preview_np4": "118.4 t/s"
+      "preview_np1": "83.9 t/s",
+      "preview_np4": "118.4 t/s",
+      "preview_pp": "1,658 t/s"
     }
   ],
   "levers": [

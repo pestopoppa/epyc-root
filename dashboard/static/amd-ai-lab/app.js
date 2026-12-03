@@ -388,7 +388,7 @@ function renderLaneBox(title, value) {
 
 function renderCard(row) {
   const head = primaryHeadline(row);
-  const hasDual = row.preview_np1 || row.preview_np4;
+  const hasTri = row.preview_pp || row.preview_np1 || row.preview_np4;
 
   return (
     '<article class="card' +
@@ -411,8 +411,13 @@ function renderCard(row) {
       "</strong><small>" +
       esc(row.spec) +
       "</small></div>" +
-      (hasDual
-        ? '<div class="metric"><strong>' +
+      (hasTri
+        ? (row.preview_pp && row.preview_pp !== "—"
+            ? '<div class="metric" style="font-size:0.86em;opacity:0.9"><strong>' +
+              esc(row.preview_pp) +
+              '</strong><span>prefill</span></div>'
+            : "") +
+          '<div class="metric" style="margin-top:4px"><strong>' +
           esc(row.preview_np1 || "—") +
           '</strong><span>np=1</span></div>' +
           (row.preview_np4 && row.preview_np4 !== "—"
