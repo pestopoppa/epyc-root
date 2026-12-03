@@ -4,29 +4,32 @@
     "handoff-active": 31,
     "handoff-blocked": 1,
     "handoff-completed": 382,
-    "progress": 1536,
+    "progress": 1539,
     "research": 634
   },
   "kind": "project-wiki-source-manifest",
   "last_compile": "2026-11-23T10:09:00Z",
   "last_touch": {
     "advanced": {
-      "added": 2,
-      "changed": 1,
+      "added": 3,
+      "changed": 3,
       "removed": 0
     },
-    "at": "2026-11-29T19:50:09Z",
+    "at": "2026-12-03T08:00:32Z",
     "scope_paths": [
-      "docs/reports/gpu-prefill-e2e-20261129.md",
-      "docs/reports/perf20-c22-rf7-correctness-20261129.md",
-      "docs/reports/v11-performance-closeout.md"
+      "handoffs/active/cpu-decode-roofline-program.md",
+      "handoffs/active/quantization-and-low-bit.md",
+      "handoffs/active/speculative-decoding.md",
+      "progress/2026-12/2026-12-02.md",
+      "progress/2026-12/2026-12-03-antigravity-cpu-bw.md",
+      "progress/2026-12/2026-12-03.md"
     ],
     "scope_types": []
   },
   "mode": "touch:scoped",
-  "scan_time": "2026-11-29T19:50:09Z",
+  "scan_time": "2026-12-03T08:00:32Z",
   "schema_version": 1,
-  "source_set_hash": "667681d5a38e5cf24e8601f7f034bb61abcccfda887eb8c916a9ae923be9b55f",
+  "source_set_hash": "82753cf3dd04be65a7a2b0b04588c16c2c2b0c40c1076828a8f27189b10fdc46",
   "sources": [
     {
       "content_hash": "759a5b77353ec899937277e53f857f60e1b9d687be3fc40a9b107cc9af003233",
@@ -93,10 +96,10 @@
       "type": "handoff-active"
     },
     {
-      "content_hash": "871c61ff0af92e18a53385142b86fcd53e4135a73b4230eca626123f0a56bd87",
-      "modified": "2026-11-25T12:48:46Z",
+      "content_hash": "fefaabbb4305e0a28bae18282a2953d242309d4c88796a1fbb38d684108d972d",
+      "modified": "2026-12-03T04:01:28Z",
       "path": "handoffs/active/cpu-decode-roofline-program.md",
-      "size": 635726,
+      "size": 145685,
       "title": "CPU Decode Roofline Program \u2014 Qwen3.8-Flash-Next (qwen4exp) at the machine ceiling",
       "type": "handoff-active"
     },
@@ -189,10 +192,10 @@
       "type": "handoff-active"
     },
     {
-      "content_hash": "87d6db84db831ba6bf6b5f5eecc7823f3301028a8040870ad2385095b3c771c7",
-      "modified": "2026-11-28T21:13:16Z",
+      "content_hash": "833bb8e64990eff9a0c4607a0c844080191eeb6f49c3fdd7fce7ec8a0f7b09f9",
+      "modified": "2026-12-03T00:36:43Z",
       "path": "handoffs/active/quantization-and-low-bit.md",
-      "size": 221341,
+      "size": 122146,
       "title": "EXL3 CPU and MI210 Implementation",
       "type": "handoff-active"
     },
@@ -221,10 +224,10 @@
       "type": "handoff-active"
     },
     {
-      "content_hash": "cffeb5f8e520583243e4f404ce2060470ae3cf4ff2d2306126041d7c604871e4",
-      "modified": "2026-11-25T12:48:46Z",
+      "content_hash": "fd223a3e4c51c63a9024d7f3ef42cd1e544e736ee17f67950d5169982a264224",
+      "modified": "2026-12-03T00:04:05Z",
       "path": "handoffs/active/speculative-decoding.md",
-      "size": 822804,
+      "size": 156272,
       "title": "Speculative-Decoding / MTP Refresh",
       "type": "handoff-active"
     },
@@ -258,22 +261,6 @@
       "path": "handoffs/active/v11-promotion-checklist.md",
       "size": 76412,
       "title": "v11 promotion checklist \u2014 the requirements that close only at the v11 production promotion",
-      "type": "handoff-active"
-    },
-    {
-      "content_hash": "4602a8f7b0d2420000a266063aeead92104cbaf955ba97fe7e8d0e1dde6c3f92",
-      "modified": "2026-11-28T21:19:29Z",
-      "path": "handoffs/active/vidya-belief-substrate-program.md",
-      "size": 1322050,
-      "title": "Vidya Belief-Substrate Program",
-      "type": "handoff-active"
-    },
-    {
-      "content_hash": "8324ec16695bd6e8df81fcc83c98ea0e59cc57e9ded201aaa3d57bb3298cc013",
-      "modified": "2026-11-23T09:36:21Z",
-      "path": "handoffs/active/workspace-58-champion-calibration.md",
-      "size": 42929,
-      "title": "workspace-58 champion calibration \u2014 Q38FN floors, the batch-invariance defect, GPU host-thread pinning, keep-tail floors",
       "type": "handoff-active"
     },
     {
@@ -20565,6 +20552,30 @@
       "type": "progress"
     },
     {
+      "content_hash": "c5b5523680de9de66a23db0dd6ae0c7b73678a6b41fb60f5a530a46e5cc3cb46",
+      "modified": "2026-12-03T04:01:30Z",
+      "path": "progress/2026-12/2026-12-02.md",
+      "size": 70594,
+      "title": "Progress Report \u2014 2026-12-02 (S1 Wave 10 Checkpoint #1 \u2014 MI210 Pure-GPU Kernel-BW Prizes 1 & 2 Landed, 0 Spills)",
+      "type": "progress"
+    },
+    {
+      "content_hash": "9a8569715ff48e562069c1f006a5b1cd1e836f207fbc96809f9290b322b435a9",
+      "modified": "2026-12-03T07:58:02Z",
+      "path": "progress/2026-12/2026-12-03-antigravity-cpu-bw.md",
+      "size": 8845,
+      "title": "Progress Report \u2014 2026-12-03 (`antigravity-cpu-bw`, Session S2)",
+      "type": "progress"
+    },
+    {
+      "content_hash": "ba37623f76c40092c0aaf9d7c53a2f5fdd6c1e6a73fe55f4d7f1ff0c0e8eb97e",
+      "modified": "2026-12-03T07:59:50Z",
+      "path": "progress/2026-12/2026-12-03.md",
+      "size": 9975,
+      "title": "Progress Report \u2014 2026-12-03",
+      "type": "progress"
+    },
+    {
       "content_hash": "619ad894ef109967fac5529e928bae68dfcb6e202d968e05434bfebbe7ab6f3f",
       "modified": "2026-11-23T18:02:41Z",
       "path": "progress/evidence/kpf131-external-observer-20261104/PREDECLARATION.md",
@@ -25651,9 +25662,25 @@
       "size": 32349,
       "title": "Runbook \u2014 Deterministic `vision_escalation` \u2192 MiniCPM-o Promotion (port 8087, MI210)",
       "type": "docs"
+    },
+    {
+      "content_hash": "4602a8f7b0d2420000a266063aeead92104cbaf955ba97fe7e8d0e1dde6c3f92",
+      "modified": "2026-11-28T21:19:29Z",
+      "path": "handoffs/active/vidya-belief-substrate-program.md",
+      "size": 1322050,
+      "title": "Vidya Belief-Substrate Program",
+      "type": "handoff-active"
+    },
+    {
+      "content_hash": "8324ec16695bd6e8df81fcc83c98ea0e59cc57e9ded201aaa3d57bb3298cc013",
+      "modified": "2026-11-23T09:36:21Z",
+      "path": "handoffs/active/workspace-58-champion-calibration.md",
+      "size": 42929,
+      "title": "workspace-58 champion calibration \u2014 Q38FN floors, the batch-invariance defect, GPU host-thread pinning, keep-tail floors",
+      "type": "handoff-active"
     }
   ],
-  "total_new": 3203,
+  "total_new": 3206,
   "writer_evidence_policy": {
     "applies_to": "generated-wiki-article-writes",
     "minimum_confidence": "verified",

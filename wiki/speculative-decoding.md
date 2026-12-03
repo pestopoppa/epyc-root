@@ -3548,3 +3548,11 @@ Sources: [progress 2026-11-23 autokernel](../progress/2026-11/2026-11-23-autoker
 #### Source References (2026-11-25, operator wiki sweep 2, kspec plan and DF2 progress slice)
 - [kspec stage-3 plan](../research/deep-dives/intake-kspec-1125/stage3-plan.md), [digest 2956-2981](../research/deep-dives/intake-digests/2026-11-25-ids-2956-2981.md)
 - [progress df2 11-23](../progress/2026-11/2026-11-23-handoff-df2.md), [11-24](../progress/2026-11/2026-11-24-handoff-df2.md), [11-25](../progress/2026-11/2026-11-25-handoff-df2.md), [AK progress 11-24](../progress/2026-11/2026-11-24-autokernel.md), [11-25](../progress/2026-11/2026-11-25-autokernel.md)
+
+### Compiled Update — 2026-12-03 (S2 `antigravity-cpu-bw`, pure-CPU MTP recalibration & `CAFE-4` CPU rollback diagnostic)
+
+- **DDR5-5600 pure-CPU spec-decode recalibration closed (`POST1129-CPU-SPECDEC-RECAL`, `SPEC-PARD-ALPHA-CPU-CHECK-1`).** On frozen `C27-r7-cpu-final` (`0xd8e3ccea4`), 96T `Q38FN` served `MTP D4` reached `62.06 / 58.79 / 65.96 t/s` (`d1k / d32k / d64k`) and `MTP D5` reached `70.81 / 60.36 / 66.15 t/s`, with Wave 25+26 `GGML_IQK_Q6K_R1_MTP=1` adding `+2.62%` at 48T `d32k` (`49.66 -> 50.96 t/s`, bit-exact) and Wave 28B+28C cutting `d64k` served TTFT by `-84s` (`+51.2%` prompt speed) ([S2 progress 2026-12-03](../progress/2026-12/2026-12-03-antigravity-cpu-bw.md), [speculative-decoding handoff](../handoffs/active/speculative-decoding.md)).
+- **`CAFE-4` pure-CPU rollback diagnostic logged (box remains OPEN for MI210 HIP arm).** Running `-ngl 0 --verify-batch {2,4,8}` measured exact rollback (`off_observe = 0.0`, `off_error == floor = 0.9079`, `fault_error = 18.57–22.29`, `20.6–24.7x` floor), proving the observed `rc=2 UNKNOWN` is caused by R8's hardcoded HIP tolerance (`0.743863867 < CPU floor 0.907920361`) rather than rollback failure ([S2 progress 2026-12-03](../progress/2026-12/2026-12-03-antigravity-cpu-bw.md), [speculative-decoding handoff](../handoffs/active/speculative-decoding.md)).
+
+#### Source References (2026-12-03, S2 `antigravity-cpu-bw` spec-decode slice)
+- [S2 progress 2026-12-03](../progress/2026-12/2026-12-03-antigravity-cpu-bw.md), [speculative-decoding handoff](../handoffs/active/speculative-decoding.md)

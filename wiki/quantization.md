@@ -1418,3 +1418,11 @@ Sources: [kernel champion](../handoffs/active/kernel-champion-and-promotion.md) 
 
 #### Source References (2026-11-25, operator wiki sweep 2, quantization slice)
 - [kspec stage-3 plan](../research/deep-dives/intake-kspec-1125/stage3-plan.md), [digest 2956-2981](../research/deep-dives/intake-digests/2026-11-25-ids-2956-2981.md), [AK progress 11-25](../progress/2026-11/2026-11-25-autokernel.md)
+
+### Compiled Update — 2026-12-03 (S2 `antigravity-cpu-bw`, DDR5-5600 `E22` pure-CPU quant & Trellis evaluation)
+
+- **`T2-POST1129-TRELLIS` (`IQ4_KT` via `ik_llama.cpp`) closed `NO_PROMOTE_T3`.** On Zen 5 DDR5-5600 (`24T`/`48T`/`96T`), `IQ4_KT` cleared the `>= 0.95x` throughput bar (`0.958x / 0.989x / 0.954x` vs `Q4_K_M`) after header-stripping the `blk.40.nextn.*` MTP tensors on scratch copies, but failed the quality gate without an imatrix (`Mean KLD 0.0845` vs `0.0436`, `1.94x` baseline) and was declined for Tier-3 promotion ([S2 progress 2026-12-03](../progress/2026-12/2026-12-03-antigravity-cpu-bw.md), [quantization handoff](../handoffs/active/quantization-and-low-bit.md)).
+- **`POST1129-CPU-QUANT-LADDER` and `Q38P-2` closed on DDR5-5600.** Re-baselining the pure-CPU quant ladder and `Q38P-2` on `C27-r7-cpu` (`E22` 48T/96T) closed `Q38P-2` as `DROP` on Wave 23 (`0x9cb1c3d61`) and locked the `Q38FN` serving artifact recipe for `C27-r7-cpu-final` ([S2 progress 2026-12-03](../progress/2026-12/2026-12-03-antigravity-cpu-bw.md), [quantization handoff](../handoffs/active/quantization-and-low-bit.md)).
+
+#### Source References (2026-12-03, S2 `antigravity-cpu-bw` quant slice)
+- [S2 progress 2026-12-03](../progress/2026-12/2026-12-03-antigravity-cpu-bw.md), [quantization handoff](../handoffs/active/quantization-and-low-bit.md)
