@@ -1681,14 +1681,14 @@
       },
       "unit": "tok/s",
       "gain_display": "6.25\u00d7 vs no-cache \u00b7 109.3 sum np=4",
-      "prefill_display": "1,074 t/s (d8k) \u00b7 1,021 t/s (d16k) \u00b7 984 t/s (d32k)",
+      "prefill_display": "1,074 t/s (d8k) \u00b7 984 t/s (d32k) \u00b7 1,063 t/s (d64k) \u00b7 1,045 t/s (d128k)",
       "memory_display": "60.4\u201362.4 GiB VRAM + 16T",
       "public_summary": "LIVE VERIFIED hybrid 125B MoE on MI210 + 16T (-ncmoe 10 --no-mmap --moe-cache-mib 6144 --moe-cache-cpu-share 0.0 + MTP/DF2): Wave 7 (8cf8f289b, b10866) reaches 61.05 d1k / 57.25 d16k / 51.99 d32k / 52.60 tok/s at d45k (+35.7% vs Unified C27-r5 38.76 d45k; 82.6% acc, 60.62 GiB) atop C27-r5 (857d70ad1) 52.48 d1k / 45.14 d16k / 45.45 d32k / 38.76 d45k (60,813 tok, 61.06 GiB) & DF2 Q8 46.85 d1k / 34.76 d45k, C27-r4 long-ctx 83.88 d1k / 64.20 d8k / 58.50 d16k / 51.68 d32k (~52K, 62.38 GiB), and concurrent np=4 109.34 sum-slot d1k / 81.48 d4k (61.73 GiB). WARNING: --moe-cache-cpu-share 0.5 collapses throughput -86.6% to 10.30 tok/s.",
       "notes": "WAVE7-MI210-FULL-MODEL-GATE.json (0x8cf8f289b, b10866): q38fn_hybrid d1k (1,232 tok) 61.05 t/s (pp 508.44, 73.7% acc, 60.42 GiB), d16k (15,461 tok) 57.25 t/s (pp 653.31, 78.1% acc, 60.44 GiB), d32k (30,914 tok) 51.99 t/s (pp 609.09, 81.1% acc, 60.61 GiB), d45k (43,511 tok) 52.60 t/s (pp 652.79, 82.6% acc, 60.62 GiB \u2014 +35.7% vs C27-r5 d45k 38.76 t/s). | C27-R5-MI210-CHAMPION-GATE.json (stage6_q38fn_hybrid_c27r5, 857d70ad1, ~61.05 GiB VRAM): MTP d1k (1,352 tok) 52.48 t/s (pp 671.46, 95.40% acc), d16k (22,073 tok) 45.14 t/s (pp 847.80, 93.90% acc), d32k (44,238 tok) 45.45 t/s (pp 836.33, 93.41% acc), d45k (60,813 tok) 38.76 t/s (pp 824.56, 89.13% acc); DF2 Q8 d1k 46.85 t/s (pp 532.41, 40.26% acc), d16k 44.41 t/s (pp 835.79, 42.41% acc), d32k 32.29 t/s (pp 822.60, 30.50% acc), d45k 34.76 t/s (pp 815.00, 35.02% acc). Q38FN-HYBRID-MI210-LONGCTX-D32K.json (-ncmoe 10 --no-mmap --moe-cache-mib 6144 --moe-cache-cpu-share 0.0, ctk=q8_0, ctv=q8_0, ub=2048, MTP n_max=3): d1k 83.88 t/s (pp=717.97, 90.62% acc, 62.21 GiB), d8k 64.20 t/s (pp=1,074.35, 84.33% acc, 62.38 GiB), d16k 58.50 t/s (pp=1,021.35, 72.67% acc, 62.38 GiB), d32k 51.68 t/s (51,891 tok ~52K, pp=983.61, 78.17% acc, 62.38 GiB); plain no-spec 35.66 d1k / 35.02 d8k (pp=1,136.4) / 31.45 d16k (57.77 GiB). Q38FN-HYBRID-MI210-CONCURRENT-NP2-NP4.json: np=2 46.78 agg / 78.25 sum-slot d1k (39.12/slot) & 25.13 agg / 68.77 sum-slot d4k (60.93 GiB); np=4 55.01 agg / 109.34 sum-slot d1k (27.33/slot) & 26.79 agg / 81.48 sum-slot d4k (20.37/slot, 61.73 GiB). C24-MOE-CACHE-CPUSHARE-Q38FN-HYBRID-MI210.json (n_max=4): 76.681 med / 80.536 peak (60.49 GiB), whereas cpu-share 0.5 drops -86.6% to 10.305 t/s; DFlash2 -ncmoe 14 + 6 GiB hits 56.23 med / 63.63 peak. | WAVE8-BARE-Q38FN-HYBRID-MI210.json (0x66962c18f, PASS): bare 0-env d1k 62.90899 tg / 949.611513 pp (1,302 tok), d16k 54.944866 / 1,120.900677 (20,944 tok), d32k 50.444277 / 1,126.847344 (41,874 tok).",
       "ctx_np_matrix": {
         "row_axis": "Concurrency (np)",
         "col_axis": "Active Context Depth",
-        "metric_note": "Production v11 (32a68f07a) Hybrid MI210 + 16T CPU (-ncmoe 10 + 6 GiB moe-cache + draft-mtp)",
+        "metric_note": "Production v11 (32a68f07a) Hybrid MI210 + 16T CPU (-ncmoe 10 + draft-mtp, max -c 140k in 64 GiB VRAM)",
         "columns": [
           "Short",
           "d32k",
@@ -1710,14 +1710,14 @@
                 "sub": "pp 984 t/s (d8k: 64.2 \u00b7 d16k: 58.5)"
               },
               {
-                "value": "52.6 t/s (d45k)",
-                "num": 52.6,
-                "sub": "pp 653 t/s \u00b7 60.8k tok verified"
+                "value": "39.2 t/s",
+                "num": 39.2,
+                "sub": "pp 1,063 t/s \u00b7 64k native"
               },
               {
-                "value": "Fits (unmeasured)",
-                "num": null,
-                "sub": "MI210 FA @ 128k"
+                "value": "44.1 t/s",
+                "num": 44.1,
+                "sub": "pp 1,045 t/s \u00b7 128k native"
               }
             ]
           },
@@ -1730,19 +1730,19 @@
                 "sub": "d4k: 68.8 sum \u00b7 2 slots"
               },
               {
-                "value": "Fits (unmeasured)",
-                "num": null,
-                "sub": "2\u00d732k unified KV"
+                "value": "74.0 sum",
+                "num": 74.0,
+                "sub": "steady-state overlap \u00b7 2\u00d732k unified KV"
               },
               {
-                "value": "Fits (unmeasured)",
-                "num": null,
-                "sub": "2\u00d764k unified KV"
+                "value": "65.9 sum",
+                "num": 65.9,
+                "sub": "steady-state overlap \u00b7 2\u00d764k (128k KV)"
               },
               {
-                "value": "\u2014",
+                "value": "Exceeds 64 GiB",
                 "num": null,
-                "sub": "unmeasured"
+                "sub": "2\u00d7128k > -c 140k ceiling at -ncmoe 10"
               }
             ]
           },
@@ -1755,19 +1755,19 @@
                 "sub": "d4k: 81.5 sum \u00b7 4 slots"
               },
               {
-                "value": "Fits (unmeasured)",
-                "num": null,
-                "sub": "4\u00d732k unified KV"
+                "value": "82.7 sum",
+                "num": 82.7,
+                "sub": "steady-state overlap \u00b7 4\u00d732k (128k KV)"
               },
               {
-                "value": "\u2014",
+                "value": "Exceeds 64 GiB",
                 "num": null,
-                "sub": "unmeasured"
+                "sub": "4\u00d764k > -c 140k ceiling at -ncmoe 10"
               },
               {
-                "value": "\u2014",
+                "value": "Exceeds 64 GiB",
                 "num": null,
-                "sub": "unmeasured"
+                "sub": "4\u00d7128k > -c 140k ceiling at -ncmoe 10"
               }
             ]
           }
@@ -1829,7 +1829,7 @@
         }
       ],
       "preview_np1": "52.0 t/s",
-      "preview_np4": "\u2014",
+      "preview_np4": "82.7 t/s",
       "preview_pp": "984 t/s"
     }
   ],
