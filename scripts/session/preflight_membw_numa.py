@@ -17,7 +17,6 @@ import json
 import os
 import pathlib
 import re
-import sys
 from typing import Any
 
 _MEMINFO_LINE_RE = re.compile(r"^Node\s+(\d+)\s+([^:]+):\s+(\d+)\s+kB$")
@@ -25,6 +24,11 @@ _MEMINFO_LINE_RE = re.compile(r"^Node\s+(\d+)\s+([^:]+):\s+(\d+)\s+kB$")
 DEFAULT_MIN_FREE_MIB = 4096.0
 DEFAULT_HIGH_INACTIVE_FILE_MIB = 16384.0
 DEFAULT_RECLAIM_MIN_FILE_MIB = 64.0
+# DS41-W-25: MemFree in [4, 32) GiB with >= 32 GiB stale Inactive(file) escapes the
+# 4 GiB pressure guard, yet a large --no-mmap load under numactl --interleave=all
+# silently lands CPU_REPACK on the one unstarved node (75 pp skew, -15% decode BW).
+DEFAULT_NOMMAP_MIN_FREE_MIB = 32768.0
+DEFAULT_NOMMAP_HIGH_INACTIVE_FILE_MIB = 32768.0
 
 
 def parse_node_meminfo_text(text: str) -> dict[str, float]:
@@ -89,6 +93,42 @@ def detect_pagecache_pressure(
     return warnings
 
 
+def detect_nommap_interleave_skew(
+    numa_meminfo: dict[str, dict[str, float | None]],
+    *,
+    nommap_min_free_mib: float = DEFAULT_NOMMAP_MIN_FREE_MIB,
+    nommap_high_inactive_file_mib: float = DEFAULT_NOMMAP_HIGH_INACTIVE_FILE_MIB,
+) -> list[str]:
+    """DS41-W-25: warn when a node's free memory cannot absorb its interleave share of a
+    large --no-mmap load because stale Inactive(file) is not reclaimed (zone_reclaim_mode=0)."""
+    warnings: list[str] = []
+    for node_name in sorted(numa_meminfo):
+        stats = numa_meminfo[node_name]
+        free_mib = stats.get("mem_free_mib")
+        inact_mib = stats.get("inactive_file_mib")
+        if free_mib is None or inact_mib is None:
+            continue
+        if free_mib < nommap_min_free_mib and inact_mib >= nommap_high_inactive_file_mib:
+            warnings.append(
+                f"PREFLIGHT_WARN_NUMA_NOMMAP_INTERLEAVE_SKEW: {node_name} has MemFree={free_mib:.1f} MiB "
+                f"(< {nommap_min_free_mib:.0f} MiB) with Inactive(file)={inact_mib:.1f} MiB "
+                f"(>= {nommap_high_inactive_file_mib:.0f} MiB); a large --no-mmap load under "
+                f"numactl --interleave=all can silently skew CPU_REPACK onto other nodes (DS41-W-25). "
+                f"Run --reclaim-stale-cache <dir> before large --no-mmap interleaved runs."
+            )
+    return warnings
+
+
+def summarize_numa_meminfo(numa_meminfo: dict[str, dict[str, float | None]]) -> dict[str, float | None]:
+    """Return min MemFree and max Inactive(file) across nodes (None if unavailable)."""
+    frees = [v["mem_free_mib"] for v in numa_meminfo.values() if v.get("mem_free_mib") is not None]
+    inacts = [v["inactive_file_mib"] for v in numa_meminfo.values() if v.get("inactive_file_mib") is not None]
+    return {
+        "min_node_mem_free_mib": min(frees) if frees else None,
+        "max_node_inactive_file_mib": max(inacts) if inacts else None,
+    }
+
+
 def reclaim_stale_cache(
     directories: list[str | pathlib.Path],
     *,
@@ -149,16 +189,23 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--reclaim-dir", action="append", default=[], help="Directory/file to advise POSIX_FADV_DONTNEED")
     p.add_argument("--min-file-mib", type=float, default=DEFAULT_RECLAIM_MIN_FILE_MIB)
     p.add_argument("--sys-node-root", default="/sys/devices/system/node")
+    p.add_argument("--nommap-min-free-mib", type=float, default=DEFAULT_NOMMAP_MIN_FREE_MIB)
+    p.add_argument("--nommap-high-inactive-file-mib", type=float, default=DEFAULT_NOMMAP_HIGH_INACTIVE_FILE_MIB)
     args = p.parse_args(argv)
 
     reclaim_report = None
     if args.reclaim_dir:
         reclaim_report = reclaim_stale_cache(args.reclaim_dir, min_file_mib=args.min_file_mib)
     numa_meminfo = collect_numa_meminfo(args.sys_node_root)
-    warnings = detect_pagecache_pressure(numa_meminfo)
+    warnings = detect_pagecache_pressure(numa_meminfo) + detect_nommap_interleave_skew(
+        numa_meminfo,
+        nommap_min_free_mib=args.nommap_min_free_mib,
+        nommap_high_inactive_file_mib=args.nommap_high_inactive_file_mib,
+    )
     print(json.dumps({
         "reclaim": reclaim_report,
         "numa_meminfo": numa_meminfo,
+        **summarize_numa_meminfo(numa_meminfo),
         "warnings": warnings,
     }, indent=2))
     return 0

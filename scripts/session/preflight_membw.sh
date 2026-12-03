@@ -97,7 +97,12 @@ python3 - "$OUT_JSON" "$MIN_NODE_GBS" "$MIN_SOCKET_GBS" "$MAX_DIMM_C" \
   "$Q0_READ" "$Q0_GEMV" "$Q0_TRIAD" "$Q1_READ" "$Q2_READ" "$Q3_READ" \
   "$SOCK_READ" "$SOCK_GEMV" "$SOCK_TRIAD" <<'PY'
 import datetime, glob, json, os, pathlib, shutil, subprocess, sys
-from scripts.session.preflight_membw_numa import collect_numa_meminfo, detect_pagecache_pressure
+from scripts.session.preflight_membw_numa import (
+    collect_numa_meminfo,
+    detect_nommap_interleave_skew,
+    detect_pagecache_pressure,
+    summarize_numa_meminfo,
+)
 
 (out_path, min_node, min_sock, max_dimm_c,
  q0_r, q0_g, q0_t, q1_r, q2_r, q3_r,
@@ -160,7 +165,8 @@ for k, v in thermals["dimm_temps_c"].items():
         failures.append(f"PREFLIGHT_FAIL_DIMM_THERMAL: {k} = {v:.1f}C >= {max_dimm_c:.1f}C limit (85C alarm)")
 
 numa_meminfo = collect_numa_meminfo()
-warnings = detect_pagecache_pressure(numa_meminfo)
+warnings = detect_pagecache_pressure(numa_meminfo) + detect_nommap_interleave_skew(numa_meminfo)
+numa_summary = summarize_numa_meminfo(numa_meminfo)
 reclaim_raw = os.environ.get("RECLAIM_JSON", "").strip()
 reclaim_info = json.loads(reclaim_raw).get("reclaim") if reclaim_raw else None
 
@@ -186,6 +192,8 @@ rec = {
         "socket_96t_triad": f_or_none(s_t),
     },
     "numa_meminfo": numa_meminfo,
+    "min_node_mem_free_mib": numa_summary["min_node_mem_free_mib"],
+    "max_node_inactive_file_mib": numa_summary["max_node_inactive_file_mib"],
     "pagecache_reclaim": reclaim_info,
     "thermals": thermals,
     "warnings": warnings,

@@ -7,9 +7,12 @@ import pathlib
 
 from scripts.session.preflight_membw_numa import (
     collect_numa_meminfo,
+    detect_nommap_interleave_skew,
     detect_pagecache_pressure,
+    main,
     parse_node_meminfo_text,
     reclaim_stale_cache,
+    summarize_numa_meminfo,
 )
 
 SAMPLE_NODE2_STARVED = """\
@@ -74,3 +77,52 @@ def test_reclaim_stale_cache_invokes_fadvise_on_large_files_only(tmp_path: pathl
     assert report["errors"] == []
     assert len(calls) == 1
     assert calls[0][1:] == (0, 0, getattr(os, "POSIX_FADV_DONTNEED", 4))
+
+
+def _node(free_gib: float, inact_gib: float) -> dict[str, float]:
+    return {"mem_free_mib": free_gib * 1024.0, "inactive_file_mib": inact_gib * 1024.0}
+
+
+def test_ds41_w25_mid_free_high_inactive_warns_skew_but_not_pressure() -> None:
+    meminfo = {
+        "node0": _node(8.0, 200.0),
+        "node1": _node(14.0, 128.0),
+        "node2": _node(11.0, 160.0),
+        "node3": _node(120.0, 20.0),
+    }
+    assert detect_pagecache_pressure(meminfo) == []  # legacy guard blind here
+    warns = detect_nommap_interleave_skew(meminfo)
+    assert len(warns) == 3
+    assert all("PREFLIGHT_WARN_NUMA_NOMMAP_INTERLEAVE_SKEW" in w for w in warns)
+    assert all("--reclaim-stale-cache" in w for w in warns)
+    assert [w.split()[1] for w in warns] == ["node0", "node1", "node2"]
+    summary = summarize_numa_meminfo(meminfo)
+    assert summary == {"min_node_mem_free_mib": 8192.0, "max_node_inactive_file_mib": 204800.0}
+
+
+def test_clean_free_at_or_above_32gib_no_skew_warning() -> None:
+    meminfo = {f"node{i}": _node(32.0 + i, 200.0) for i in range(4)}
+    assert detect_nommap_interleave_skew(meminfo) == []
+    assert detect_pagecache_pressure(meminfo) == []
+    # low free but small stale cache is not the DS41-W-25 pattern
+    assert detect_nommap_interleave_skew({"node0": _node(8.0, 16.0)}) == []
+
+
+def test_skew_threshold_configurable() -> None:
+    meminfo = {"node0": _node(40.0, 64.0)}
+    assert detect_nommap_interleave_skew(meminfo) == []
+    assert len(detect_nommap_interleave_skew(meminfo, nommap_min_free_mib=65536.0)) == 1
+
+
+def test_main_json_reports_summary_and_skew(tmp_path: pathlib.Path, capsys) -> None:
+    import json
+
+    (tmp_path / "node0").mkdir()
+    (tmp_path / "node0" / "meminfo").write_text(
+        "Node 0 MemFree:        10485760 kB\nNode 0 Inactive(file): 167772160 kB\n", encoding="utf-8"
+    )
+    assert main(["--sys-node-root", str(tmp_path)]) == 0
+    out = json.loads(capsys.readouterr().out)
+    assert out["min_node_mem_free_mib"] == 10240.0
+    assert out["max_node_inactive_file_mib"] == 163840.0
+    assert any("NOMMAP_INTERLEAVE_SKEW" in w for w in out["warnings"])
