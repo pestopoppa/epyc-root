@@ -29,7 +29,7 @@ operator to sign, then cuts the freeze and verifies it serves.
 - Outputs: candidate build in `kernels/`, gate results, one ratification package, post-freeze serving proof.
 
 ## Bundled resources
-`scripts/` (`scope.sh`, `anchor.sh`, `preflight.sh`, `loadcheck.sh`, `quality_parity.py`, `resident_plan.py`, `package.sh`, `verify_serving.sh`), `promotion_gates.yaml`.
+`scripts/` (`scope.sh`, `anchor.sh`, `preflight.sh`, `loadcheck.sh`, `quality_parity.py`, `package.sh`, `verify_serving.sh`), `promotion_gates.yaml`.
 
 ## Safety and limits
 - Stops exactly once for the operator signature; no freeze is cut without it.
