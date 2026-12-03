@@ -285,20 +285,51 @@ Receipt: `epyc-inference-research` `73d09a5a2` (`S1-WAVE24-GPU-BW-ABBA-MI210.jso
 
 ---
 
-## Wave 31A (`DF2-HIPGRAPH-VERIFY-1` CLOSED `[x]` `CLOSE_FUTILITY`), Wave 31B (`MMID-UB-CEIL-2` In-Flight), & End-of-Day Wrap-Up
+## Wave 31A (`DF2-HIPGRAPH-VERIFY-1` CLOSED `[x]` `CLOSE_FUTILITY`), Wave 31B (`C27-r18-GPU`, `MMID-UB-CEIL-2` CLOSED `[x]`), & End-of-Day Wrap-Up
 
 - **Wave 31A — `DF2-HIPGRAPH-VERIFY-1` CLOSED `[x]` (`CLOSE_FUTILITY`, EIR `d5ebc97cd`, `epyc-root` `e4a596f7c`):**
   - Receipt: `repos/epyc-inference-research/data/c26-campaign-20261130/DF2-HIPGRAPH-VERIFY-1-MI210.json` (on sealed `C27-r17-GPU` `66c620f8e` / `b10898`).
   - `rocprofv3` HIP-runtime + kernel trace proved both `Qwen3.8-27B+DFlash2` (`57` steady verify cycles, `100%` `hipGraphLaunch`) and `Inkling-2-Mini NVFP4+DSpark` (`89` steady cycles, `0` steady `hipLaunchKernel`) ALREADY execute inside HIP graphs.
   - Verify→Accept→Next host gap: **`0.512 ms / 40.749 ms = 1.26%` median (`1.83%` mean)** on `27B+DFlash2` (`< 3%` hard futility gate); **`0.904 ms / 25.972 ms = 3.48%` median (`3.29%` mean)** on `Ink2-NVFP4+DSpark`, of which `~0.61 ms` (`2.35%`) is dynamic non-capturable CPU accept/KV-cell/graph-rebuild work and only `~0.29 ms` (`1.13%`) is H2D DMA + sync (`< 3%` capturable ceiling).
-  - Both implementation levers failed multi-model/`np=4` gates: Wave 28 `GGML_HIP_GRAPH_BUCKET_POOL` regressed `ink2_iq3s_np4 -8.87%` (SHA drift), `27b_df2_np4 -2.47%`, `35b_mtp_np4 -1.27%`; Wave 31A `GGML_HIP_COALESCE_H2D` (`hipDeviceSynchronize 133/218 -> 0`, `k_h2d_scatter_coalesced` `20 VGPR / 0 LDS / 0 spills / 8/8 occ`) won `27b_df2_np1 +2.48%` (`111.805 -> 114.577 t/s`, `-0.992 ms/cyc`, `3/3` SHA exact) and `ink2_iq3s_np1 +0.09%`, but regressed `27b_df2_np4 -9.88%` (`123.086 -> 110.925 agg`, `graphs_reused 177 -> 147`), `ink2_nvfp4_np4 -6.13%` (`129.16 -> 121.242`), `ink2_nvfp4_np1 -1.01%` (`102.025 -> 100.995`), and `35b_mtp_np1 -1.50%` (`195.87 -> 192.93`). Reverted Wave 31A edits; **`C27-r17-GPU` (`66c620f8e`) remains sealed MI210 GPU champion**.
-- **Wave 31B — `MMID-UB-CEIL-2` (IN-FLIGHT):**
-  - Continuing routing diagnosis atop `C27-r17-GPU` (`66c620f8e`) for the two remaining `n_mats=32, n_used=4` intermediate regressions vs `C21 98ff8a42a` (`MMID-UB-CEIL-2-C21-VS-C27R17-MI210.json`, EIR `8c416e6e6`): `32x4 q4_0 n=32` (`0.6009×`, `224.345 -> 373.345 us`) and `32x4 q8_0 n=256` (`0.7955×`, `1355.525 -> 1703.89 us`).
+  - Both implementation levers failed multi-model/`np=4` gates: Wave 28 `GGML_HIP_GRAPH_BUCKET_POOL` regressed `ink2_iq3s_np4 -8.87%` (SHA drift), `27b_df2_np4 -2.47%`, `35b_mtp_np4 -1.27%`; Wave 31A `GGML_HIP_COALESCE_H2D` (`hipDeviceSynchronize 133/218 -> 0`, `k_h2d_scatter_coalesced` `20 VGPR / 0 LDS / 0 spills / 8/8 occ`) won `27b_df2_np1 +2.48%` (`111.805 -> 114.577 t/s`, `-0.992 ms/cyc`, `3/3` SHA exact) and `ink2_iq3s_np1 +0.09%`, but regressed `27b_df2_np4 -9.88%` (`123.086 -> 110.925 agg`, `graphs_reused 177 -> 147`), `ink2_nvfp4_np4 -6.13%` (`129.16 -> 121.242`), `ink2_nvfp4_np1 -1.01%` (`102.025 -> 100.995`), and `35b_mtp_np1 -1.50%` (`195.87 -> 192.93`). Reverted Wave 31A edits; **`C27-r17-GPU` (`66c620f8e`) remained sealed MI210 GPU champion until Wave 31B**.
+- **Wave 31B — `MMID-UB-CEIL-2` CLOSED `[x]` (`PASS_MMID_UB_CEIL_2`, `C27-r18-GPU` `c547e47f2` / `version 10899`, EIR `55d02e1ee`, `epyc-root` `1fe911301`):**
+  - Permanent GPU store `/mnt/raid0/llm/kernels/builds/gpu-20261202-c547e47f2-c27r18` (`304/304` `SHA256SUMS` `2b9052c1...`, `4/4` `verify_ggml_linkage.sh` PASS, `7,248/7,248` matched HIP kernels `0` violations / `0` spills, `5/5` CPU unit suites PASS); receipt `repos/epyc-inference-research/data/c26-campaign-20261130/{MMID-UB-CEIL-2-WAVE31B-MI210.json,C27-R18-GPU-CHAMPION-BUILD-MANIFEST.json,S1-WAVE31B-c547e47f2.patch}`.
+  - Promoted `GGML_HIP_MMID_EXPERT_MMQ=1` default-ON (`TILED_SK=0` stays OFF) + guarded `compact_wpr` (`n_experts < 64 && n_tokens > 16` -> MFMA `MMQ_MMID`): high-`n` `8/8 PASS` (`q4_0`/`q8_0` `n=16384..65536`, `0` aborts), `ROCm0 MUL_MAT_ID 854/854 PASS`, `4×2` `q4_0 n=4096 0.9944×` / `n=16384 0.9938×`, and `32×4` `q8_0 n=256 3.0056×` (`1414.76 -> 470.71 us`), `q8_0 n=512 2.2990×` (`1857.45 -> 807.94 us`), `q4_0 n=32 1.0102×` (`222.78 -> 220.53 us`).
 - **End-of-Day Handoff Filing (`handoffs/active/rocm-kernel-authoring.md`):**
   - **`[x] Q8-W8-LIMITER-1`** (`LIMITER_MIXED`, `/mnt/raid0/llm/tmp/ak-27b-q8wv-w8-counters-gpu-20261125-r2/out/RESULT.json`, `complete: true`, `polar: PASS`, `450/450` cells, `0` rejected): `w8` medians `856.1 GB/s` (`52.3%` peak), `issue_busy=0.494`, `valu_busy=0.418`, `wait_any_frac=0.429`, `insts_per_wbyte=0.1014`, `frac_32b=0.000` (refuting partial-32B DRAM page touches), `ea_over_w=1.048`, plus all 6 shapes (`attn_q` `915.7`, `attn_qkv` `820.1`, `attn_out` `744.8`, `attn_gate` `800.2`, `ffn_gateup` `919.8`, `ffn_down` `892.0 GB/s`) & `w4`/`w1` contrast (`757.6`/`1158.6 GB/s`); next w8 design already landed via `Q8_MF V5I` + `Q8-MULTICOL-GEMV-1 [x]`.
   - **`[x] VERIFY-KERNEL-ROOFLINE-CENSUS-1`** (`CENSUS_COMPLETE`, `/mnt/raid0/llm/tmp/ak-27b-verify-kernel-roofline-census-gpu-20261124-r2/out/RESULT.json`, `/mnt/raid0/llm/tmp/verify-kernel-roofline-20261124.md`, `complete: true`, `polar: PASS`, `9/9` shapes `0.95-1.05x` bytes sanity): filed top-10 pooled recoverable-time table and mapped every top-10 kernel outside attention to its landed lever (`#1 q8wv` -> `Q8-W8-LIMITER-1`/`Q8-MULTICOL-GEMV-1`/`Q8_MF V5I`, `#2/#4/#5 mul_mat_vec_q` -> `q8m1_gemv`/`q8wv_mfma8`/`Q8_MF V5I`, `#3 gv_fattn_kernel` -> `RF7`/`gv7_rows`/`FA-MMA-DEQ-D512-1`, `#6 rms_norm` & `#8 k_bin_bcast` & `#10 quantize_q8_1` -> `AK-RF-27B-TAIL-FUSE-2`/`C26-MMQ-SCRATCH`, `#7 gated_delta_net` -> `GDN-SUBLAYER`, `#9 k_get_rows` -> `Q8-SERVED-IDLE-1`).
 
-### Today's S1 GPU Champion Lineage (`C27-r6` -> `C27-r17-GPU`)
+---
+
+## Waves 32A / 32B / 33 (`C27-r19-GPU` SEALED, `3d9acf320` / `version 10900`)
+
+- **Permanent GPU Store (`C27-r19-GPU`, `3d9acf320` / `version 10900`, EIR `672883e9d`):** `/mnt/raid0/llm/kernels/builds/gpu-20261202-3d9acf320-c27r19` (`308` lines in `SHA256SUMS` `be6ce2bab5f3e4dc74d2c48f0841389b50b34898d299c111b626d073cc11f73e`).
+- **EIR Receipts (`672883e9d`):** `repos/epyc-inference-research/data/c26-campaign-20261130/{C27-R19-GPU-CHAMPION-BUILD-MANIFEST.json,WAVES32A-32B-33-C27R19-MI210.json,S1-WAVES32A-32B-33-3d9acf320.patch}`.
+- **Gates (All PASS):**
+  - `289` ELF64 RUNPATHs normalized
+  - `verify_ggml_linkage.sh`: `4/4 PASS` (`llama-server`, `llama-bench`, `llama-perplexity`, `llama-cli`)
+  - `verify_llama_cpp.sh`: `VERIFICATION PASSED` (frozen `production-consolidated-v10` untouched)
+  - `check_hip_kernel_resources.py`: PASS (`matched=7248, candidate=7262, violations=0`)
+  - `test-i8gemm-asm-dispatch`: `OK (0 failures)`
+  - `TBO FLASH_ATTN_EXT`: `3450/3450 PASS` (`FA_CVT_VEC=1, WG1=1`)
+  - `verify_i8gemm_accuracy`: `OK` (`0` failing configs across all 9 `.gfx90a.co` tiles × `ks={1,2,4}`, `nan=0, oob=0`)
+- **Wave 32A (AITER Rank 3b, opt-in `GGML_HIP_I8GEMM_ASM=1` + `GGML_HIP_I8GEMM_ASM_CACHE_B=1`, `MIN_M=33`):**
+  - 9 SHA-256-pinned retargeted `gfx90a` `I8gemm_bf16_perTokenI8_BpreShuffle` `.co` kernels + lifetime-safe VRAM-budgeted `BpreShuffle` cache (`mmq-q8-mf.cu` invalidation hook) + `MAX_K`/`FORCE_TILE` knobs.
+  - `Qwen3.8-27B-Q8_0`: `p64` **`+86.9%`** (`408.6 -> 763.7 t/s`), `p128` **`+95.8%`** (`544.0 -> 1,064.9 t/s`), `p512` **`+32.4%`** (`1,260.1 -> 1,668.0 t/s`), `p2048` **`+32.1%`** (`1,258.7 -> 1,662.6 t/s`), `tg32` intact (`41.87 t/s`).
+  - Explicit W8A8 tradeoff (truncating BF16 epilogue + per-token INT8 activation quant): 16c WikiText-2 `PPL 7.5555` (`EAR 93.09%`, `Same top-1 91.42%`) all layers / `PPL 7.5276` (`EAR 94.86%`, `Same top-1 93.90%`) with `MAX_K=5120` vs `7.4581` baseline -> kept opt-in (`default=0`).
+- **Wave 32B (AITER Rank 4c, default-ON `GGML_HIP_FA_CVT_VEC=1`):**
+  - Vectorized `fa_q8_0_cvt_bshd_vec<D, BF16>` Q8_0->F16/BF16 BSHD KV converter (`+0.60%` / `+0.78%` on `27B pp512 @ d32k/d64k`).
+- **Wave 33 (Long-context FA, default-ON `GGML_HIP_VATTN_RF7_WG1=1` for `mt == 1 && n_kv >= 16384`):**
+  - 1 WG/CU eliminates L2/HBM split contention: op-level `27B d128k nq1` **`1,216.8 GB/s (+7.7%, 74.3% HBM2e)`** contig / **`1,047.7 GB/s (+14.6%)`** strided; `35B d128k nq1` **`1,119.6 GB/s (+16.1%, 68.4% HBM2e)`** contig / **`954.5 GB/s (+25.2%)`** strided.
+  - End-to-end ABBA (`C27-r18` vs `C27-r19`): `27B p512@d64k` **`+1.73%`** (`822.0 -> 836.2 t/s`), `27B p512@d32k` **`+0.89%`** (`991.6 -> 1,000.5 t/s`), `27B tg32@d64k` **`+0.62%`** (`33.28 -> 33.49`); `35B-A3B tg32@d64k` **`+2.95%`** (`142.73 -> 146.94 t/s`), `35B-A3B p512@d64k` **`+1.04%`** (`1,644.9 -> 1,662.0`), `35B-A3B p512@d32k` **`+0.97%`** (`2,037.2 -> 2,056.9`).
+- **Falsified / Do-Not-Revive Entries (exact `rocprofv3` receipts):**
+  - `gv7_coop_mt_kernel` (unshared multi-wave-group coop): exact `1/NT` slowdown (`555 GB/s` NT=2, `375 GB/s` NT=3) from TA/L1/VALU duplication.
+  - `gv7_lds_coop_mt_kernel` (LDS-staged dequant-once coop): hit `0.000e+00` parity and literal `0` LDS bank conflicts (`b64` bijective XOR swizzle), yet still lost `-24.7%` (`635.7` vs `844.6 GB/s`) due to `192 KiB` LDS traffic + 2 barriers/64 keys (`SQ_WAIT_INST_LDS=1.08M`).
+  - `gv7_mt_kernel` `mnext`-ahead prefetch: regressed `35B nq4` (`844.6 -> 783.7 GB/s`, `SQ_WAIT_INST_ANY 13M -> 23M`) and spilled 8 VGPRs on `NT=3`.
+- **Remaining Long-Context FA Headroom (`VATTN-ROOFLINE-5` still open — next lever clearly identified):**
+  - Real-serving strided `[D, H_kv, S]` KV vs per-head contiguous `[D, S, H_kv]` KV (`RF6 Candidate E` / `LLAMA_KV_HEAD_MAJOR=1`) measured **`+14.6%`** (`27B nq1`), **`+16.5%`** (`35B nq1`), and **`+12.0%`** (`35B nq4`) headroom on MI210.
+
+### Today's S1 GPU Champion Lineage (`C27-r6` -> `C27-r19-GPU`)
 
 | Wave | Champion Tag | `llama.cpp` SHA (`v`) | EIR SHA | `epyc-root` SHA | Key Deliverables / Closures |
 |---|---|---|---|---|---|
@@ -312,11 +343,12 @@ Receipt: `epyc-inference-research` `73d09a5a2` (`S1-WAVE24-GPU-BW-ABBA-MI210.jso
 | 28A/B | `C27-r14-GPU` | `bcf9c7783` (`10895`) | `2dbf271bc` | `b9f66c8dd` | **`FA-MMA-DEQ-D512-1 [x]`** (`flash_attn_ext_mma_q` D=128..576) + `Ink2-NVFP4` MI210 baseline eval |
 | 29A/B | `C27-r15-GPU` | `a8ae93177` (`10896`) | `5602bcf5b` | `7f03ca340` | `INK2-NVFP4-CDNA2-WPR-1` + `k_ink2_ctrl_apply_batched` fix + **`INK2-INLINE-BIAS-COMPACT-1 [x]`** |
 | 30A | `C27-r16-GPU` | `a85d71b87` (`10897`) | `af3cd68b7` | `c65170738` | **`SHORTROW-HIP-WAVE64-1 [x]`** (`float4` `vec16`/`c8`/`c16`, `MAX_COLS=16`, `>2^31` 64-bit offset) |
-| 30B/C | **`C27-r17-GPU`** | **`66c620f8e`** (`10898`) | `8c416e6e6` | `1a21f7a0a` | **`DF2-SINGLE-SYNC-RING-1 [x]`** + **`Q8-SERVED-CKPT-COPY-1 [x]`** + `MMID-UB-CEIL-2` partial; sealed store `/mnt/raid0/llm/kernels/builds/gpu-20261202-66c620f8e-c27r17` |
+| 30B/C | `C27-r17-GPU` | `66c620f8e` (`10898`) | `8c416e6e6` | `1a21f7a0a` | **`DF2-SINGLE-SYNC-RING-1 [x]`** + **`Q8-SERVED-CKPT-COPY-1 [x]`** + `MMID-UB-CEIL-2` partial |
 | 31A | `C27-r17-GPU` | `66c620f8e` (`10898`) | `d5ebc97cd` | `e4a596f7c` | **`DF2-HIPGRAPH-VERIFY-1 [x]`** (`CLOSE_FUTILITY`; `GGML_HIP_COALESCE_H2D` reverted) |
-| 31B | `C27-r17-GPU` | `66c620f8e` (`10898`) | in-flight | — | `MMID-UB-CEIL-2` routing diagnosis (`32x4 q4_0 n=32` `0.6009×` & `32x4 q8_0 n=256` `0.7955×`) |
+| 31B | `C27-r18-GPU` | `c547e47f2` (`10899`) | `55d02e1ee` | `1fe911301` | **`MMID-UB-CEIL-2 [x]`** (`GGML_HIP_MMID_EXPERT_MMQ=1` + guarded `compact_wpr`, `854/854` PASS, `32×4 q8_0` `3.01×`/`2.30×`) |
+| 32A/32B/33 | **`C27-r19-GPU`** | **`3d9acf320`** (`10900`) | `672883e9d` | *(this commit)* | Opt-in AITER Rank 3b `I8gemm` `.co` (`27B p64 +86.9%`/`p128 +95.8%`), default-ON Rank 4c `fa_q8_0_cvt_bshd_vec`, default-ON Wave 33 `GGML_HIP_VATTN_RF7_WG1=1` (`27B d128k 1,216.8 GB/s`); sealed store `/mnt/raid0/llm/kernels/builds/gpu-20261202-3d9acf320-c27r19` |
 
 ### Next Steps
-1. **Wave 31B (In-Flight):** Close `MMID-UB-CEIL-2` (`32x4 q4_0 n=32` & `q8_0 n=256` routing fix on `C27-r17-GPU` `66c620f8e`).
-2. **Wave 32 (Next):** AITER Rank 3b `I8gemm_bf16_perTokenI8_BpreShuffle` `.co` + Rank 4c vectorized `fa_ck_q8_0_to_f16_bshd`.
+1. **Long-Context FA Next Lever (`VATTN-ROOFLINE-5` still open):** Implement/gate `RF6 Candidate E` / `LLAMA_KV_HEAD_MAJOR=1` (per-head contiguous `[D, S, H_kv]` KV vs strided `[D, H_kv, S]` KV: `+14.6%` `27B nq1`, `+16.5%` `35B nq1`, `+12.0%` `35B nq4` headroom on MI210).
+2. **Unified `C27-r7` Fold:** Fold sealed `C27-r19-GPU` (`3d9acf320`) with S2 pure-CPU champion when ready.
 3. **Deferred Operator-Cadence Wrap-Up Steps (per `.claude/commands/wrap-up.md`):** Step 3 index pruning/archival & index row regen (`INF-48` `Next action` refresh handed to owning session) and Step 5 wiki compilation sweep remain operator-invoked only.
