@@ -16,10 +16,10 @@ One entry point for promoting a champion kernel to production. Derive every fact
 3. pre-flight        scripts/preflight.sh + check_hip_kernel_resources.py + unit tests + CH-24
 3b. load-only        scripts/loadcheck.sh <build-dir> --backend <cpu|gpu> --apply
 4. lean gate         recipe-to-recipe speed per derived model + KLD / test-backend-ops parity
-5. package           ONE self-contained ratification JSON (store, scope, gates, CH-17, serving config, rewind)
+5. package           ONE self-contained ratification JSON (store, scope, gates, CH-17, serving-config diff, rewind)
 6. OPERATOR SIGNS    single human trust boundary — stop before moving symlinks or cutting branch
 7. freeze            branch cut · overlay bake · verify_llama_cpp.sh pins · CLAUDE.md · store repoint
-8. stack change      stack_change_pipeline.py update --numa-mode <declared> && check --run-promotion-gate
+8. stack change      promote serving configs -> model_registry.yaml + stack_change_pipeline.py update && check
 9. post-promotion    scripts/verify_serving.sh + baseline carry-forward + marker sweep + champion reseed
 ```
 
@@ -120,9 +120,14 @@ Stop. Production freeze/cutover is the single human trust boundary. Present the 
 3. Update cutover manifests, `scripts/session/verify_llama_cpp.sh` constants, and the `CLAUDE.md` freeze block.
 4. Repoint `/mnt/raid0/llm/kernels/production/{cpu,gpu}` to the sealed candidate `bin` directories.
 
-## Step 8 — Stack Change
+## Step 8 — Serving Config Promotion & Stack Change
 
-Compose [`stack-change`](../stack-change/SKILL.md) phases 7–8; do not re-implement them:
+1. **Promote validated serving configs into live production (mandatory — never leave them only in `docs/reference/kernel-manifests/serving-configs/` or an opt-in `EPYC_KERNEL_PROFILE`):**
+   - Diff the candidate's `<champion>.serving-config.json` (both CPU & GPU) against `epyc-inference-research/orchestration/model_registry.yaml` (`server_mode.<role>.recipe.env`, flags, throughput priors, and `drafter_selection`) for every role in the derived scope.
+   - Promote every verified default-safe / approved optimization (e.g., lossless KV layout, approved per-role `GGML_*` / `LLAMA_*` env knobs, `GGML_NOHUGEPAGE_PROCESS` per-surface rules, updated drafter params) directly into `server_mode.<role>.recipe.env` so `stack_env.py::build_launch_env()` applies them on every production launch without requiring `EPYC_KERNEL_PROFILE`.
+   - Smoke-verify any newly promoted opt-in env knob against the exact production `(model, drafter, --kv-unified, -ctk/-ctv)` shape before committing.
+   - Add the frozen `v<N>` profile under `champion_kernel_profiles.profiles` pointing at `/mnt/raid0/llm/kernels/production/{cpu,gpu}` and validate the master registry (`validate_model_registry.py` `0 error(s)`).
+2. **Compose [`stack-change`](../stack-change/SKILL.md) phases 7–8; do not re-implement them:**
 
 ```bash
 cd /mnt/raid0/llm/epyc-orchestrator
@@ -131,7 +136,7 @@ uv run python scripts/registry/stack_change_pipeline.py check --run-promotion-ga
 ```
 
 - **Never** run `python -m src.registry.stack_priors` or a `numa_mode`-blind wrapper (production declares `numa_mode: both`).
-- Apply signed serving-config registry updates in the master registry (`origin/main` by default; never sync/edit the shared research clone unless deliberate). If the promotion also changes which models serve, run `stack-change` from phase 0.
+- Apply signed serving-config registry updates in the master registry (`epyc-inference-research/orchestration/model_registry.yaml`, which compiles into the lean orchestrator registry). If the promotion also changes which models serve, run `stack-change` from phase 0.
 
 ## Step 9 — Post-Promotion Proof
 
@@ -141,7 +146,7 @@ uv run python scripts/registry/stack_change_pipeline.py check --run-promotion-ga
 
 ## Never
 
-- Report a store repoint alone as a completed promotion.
+- Report a store repoint alone as a completed promotion, or leave validated champion serving configs behind in `serving-configs/` / opt-in profiles instead of promoting them into `model_registry.yaml` `server_mode.<role>.recipe.env`.
 - Promote a partial `--target` build or trust an un-derived scope count.
 - Bench before `loadcheck.sh --apply` passes over the derived scope.
 - Skip `stack_change_pipeline.py` or use `python -m src.registry.stack_priors`.

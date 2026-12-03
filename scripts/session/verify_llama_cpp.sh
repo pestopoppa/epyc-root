@@ -11,11 +11,11 @@ source "$SCRIPT_DIR/../lib/env.sh"
 
 # Configuration (derived from env.sh)
 LLAMA_CPP_DIR="${LLM_ROOT}/llama.cpp"
-EXPECTED_BRANCH="production-consolidated-v10"  # 2026-09-22 v10 cutover: AutoKernel champion off the v9 tip, with the gemma4 nextn ordering and the all-CPU MoE fusion gate repaired in-candidate.
-EXPECTED_COMMIT="ffc1bac82eeca6f9099e1ccd9ba49703c460a115"
-EXPECTED_VERSION_LINE="version: 10303 (ffc1bac82)"
-EXPECTED_CPU_SERVER_SHA256="4483bcfc92c5c3bb0005df31e1c668cb565d49f7b40ba94f4df5a126cbbb648c"
-EXPECTED_HIP_SERVER_SHA256="2b49713f0e3c022132393bf302dab954a1e2c1974b91c28d01ce2d192abdfa7b"
+EXPECTED_BRANCH="production-consolidated-v11"  # 2026-12-03 v11 cutover: unified S1 C27-r20-GPU (48b191b4c) + S2 C27-r7-cpu-final (d8e3ccea4), -DLLAMA_LLGUIDANCE=ON.
+EXPECTED_COMMIT="32a68f07aa52a7ece99bcccd365119071bb7feea"
+EXPECTED_VERSION_LINE="version: 10944 (32a68f07a)"
+EXPECTED_CPU_SERVER_SHA256="630b580e12f64abf8a047f6d4cbe5b8d391277c2bc4dba89c13608b0e28fd8fc"
+EXPECTED_HIP_SERVER_SHA256="058c96315c9b86a5d0cba594e52bb5ca416e0c1b7df36780fd030f2a367ee5a9"
 EXPERIMENTAL_DIR="${LLM_ROOT}/llama.cpp-experimental"
 
 # WHERE THE PRODUCTION BINARIES LIVE — changed at v10.
