@@ -495,6 +495,11 @@ Every production kernel promotion (`production-consolidated-vN`) requires rebuil
    - Hold **Hybrid (`MI210 + CPU --interleave=all`)** sweeps until Nodes 2+3 are idle (or hold `region-lock`) so DDR5 bandwidth is uncontested.
    - Pipeline publication: immediately after each model completes, launch the next model on MI210 while updating `epyc-web/data/catalog.json` → copying to `epyc-root/dashboard/static/amd-ai-lab/data/catalog.json` → committing & pushing both repos via `commit_paths.py` + `serialized_push.py` → running `scripts/dashboard/refresh_hub_view.sh` and live-verifying `http://localhost:8100/amd-ai-lab/`.
 
+8. **Final `epyc-web` + Kernel Dashboard push & thorough wrap-up:**
+   - Verify every card in `epyc-web/data/catalog.json` reflects the promoted `production-consolidated-vN` release (production-only, max-performance-only, consistent `d32k` 3-number previews, zero unmeasured placeholders on fitting cells) and update `epyc-web/README.md` + `epyc-web/index.html` release links.
+   - Run `node --check /mnt/raid0/llm/epyc-web/app.js`, sync `{index.html, app.js, data/catalog.json}` to `epyc-root/dashboard/static/amd-ai-lab/`, commit & push both `epyc-web` and `epyc-root` via `commit_paths.py` + `serialized_push.py`, run `bash scripts/dashboard/refresh_hub_view.sh`, and live-verify both `http://localhost:8100/` (Kernel Dashboard) and `http://localhost:8100/amd-ai-lab/` via HTTP assertions.
+   - Finish with a thorough wrap-up: run `verify_llama_cpp.sh`, `verify_kernel_store.sh`, `verify_speech_kernels.sh`, and `python3 scripts/handoffs/index_state.py --check | tail -n 5`, and confirm `0` unpushed commits (`git cherry origin/main HEAD` empty) across `llama.cpp`, `epyc-inference-research`, `epyc-orchestrator`, `epyc-web`, and `epyc-root`.
+
 ## What this does not cover
 
 Changing *which* backend a role uses is a topology change, not a kernel freeze. That
