@@ -1,7 +1,7 @@
 {
   "schema": "amd-ai-lab.catalog.v2",
   "as_of": "2026-12-03",
-  "generated_at": "2026-12-03T20:38:49Z",
+  "generated_at": "2026-12-03T21:40:36Z",
   "kernel_policy": "Unified production-consolidated-v11 release (32a68f07a, b10944, built with -DLLAMA_LLGUIDANCE=ON) consolidating verified MI210 GPU and EPYC 9655 DDR5-5600 E22 CPU kernel optimizations into a single production binary. All serving speeds reflect max-performance production configurations on the post-2026-11-29 E22 hardware baseline.",
   "era": {
     "id": "E22-ddr5-5600-post-20261129",
@@ -1382,22 +1382,22 @@
       "spec": "Fused MXFP4 up+gate + AVX-512 ZMM (no drafter, q8_0 KV)",
       "workload": "96T full & 48T half socket @ d8k",
       "single_stream": {
-        "value": "96T: 16.3 t/s @ d8k (pp 120.3)"
+        "value": "48T: 14.2 (Short) · 13.5 (d32k) · 13.6 (d64k)"
       },
       "concurrent": {
-        "label": "48T half-socket (q8_0 KV)",
-        "value": "48T: 15.6 t/s @ d8k (pp 84.5)"
+        "label": "48T half-socket single-server MLA (Nodes 2+3)",
+        "value": "np=2: 20.7 Short / 21.3 d32k / 21.1 d64k · np=4: 30.0 Short / 31.0 d32k / 30.0 d64k"
       },
       "unit": "tok/s",
       "gain_display": "460B MXFP4 · pp 120.3 (96T) · 468 GiB RAM",
-      "prefill_display": "120.3 t/s (96T) · 84.5 t/s (48T)",
+      "prefill_display": "114.5 t/s (d32k) · 102.2 t/s (d64k) · d128k collecting",
       "memory_display": "468 GiB RAM",
       "public_summary": "460B-parameter frontier MoE (MXFP4, no drafter, q8_0 KV) running locally on EPYC 9655 in v11: 96T full socket reaches 16.3 t/s decode (120.3 t/s prefill) at d8k, while 48T half socket reaches 15.6 t/s (84.5 t/s prefill) leaving half the socket free.",
       "notes": "Verified production-consolidated-v11 (32a68f07a, b10944) q8_0 KV d8k numbers (no drafter): 96T full 16.3 t/s (pp 120.3); 48T half 15.6 t/s (pp 84.5).",
       "ctx_np_matrix": {
         "row_axis": "Concurrency (np)",
         "col_axis": "Active Context Depth",
-        "metric_note": "Production v11 (32a68f07a) 460B MXFP4 96T full-socket (q8_0 KV, GGML_NOHUGEPAGE_PROCESS=1, no drafter, 468 GiB RAM)",
+        "metric_note": "Production v11 (32a68f07a) 48T (Nodes 2+3) MXFP4 no drafter · single-server --no-mmap · q8_0 KV · GGML_NOHUGEPAGE_PROCESS=1",
         "columns": [
           "Short",
           "d32k",
@@ -1406,105 +1406,95 @@
         ],
         "rows": [
           {
-            "row": "np=1 (1×96T · full)",
+            "row": "np=1 (1×48T)",
             "cells": [
               {
-                "value": "16.3 t/s",
-                "num": 16.3,
-                "sub": "d8k · pp 120.3 t/s"
+                "value": "14.2 t/s",
+                "num": 14.2,
+                "sub": "pp 135.4 t/s"
+              },
+              {
+                "value": "13.5 t/s",
+                "num": 13.5,
+                "sub": "pp 114.5 t/s"
+              },
+              {
+                "value": "13.6 t/s",
+                "num": 13.6,
+                "sub": "pp 102.2 t/s"
               },
               {
                 "value": "Queued",
                 "num": null,
                 "queued": true,
-                "sub": "Queued (96T full-socket)"
-              },
-              {
-                "value": "Queued",
-                "num": null,
-                "queued": true,
-                "sub": "Queued (96T full-socket)"
-              },
-              {
-                "value": "Queued",
-                "num": null,
-                "queued": true,
-                "sub": "Queued (96T full-socket)"
+                "sub": "Collecting d128k (in progress)"
               }
             ]
           },
           {
-            "row": "np=2 (2 slots · 96T)",
+            "row": "np=2 (2 slots · 48T)",
             "cells": [
               {
-                "value": "Queued",
-                "num": null,
-                "queued": true,
-                "sub": "Queued (96T NUMA-local sweep)"
+                "value": "20.7 sum",
+                "num": 20.7,
+                "sub": "2 slots · 48T"
+              },
+              {
+                "value": "21.3 sum",
+                "num": 21.3,
+                "sub": "ctx 64k"
+              },
+              {
+                "value": "21.1 sum",
+                "num": 21.1,
+                "sub": "ctx 128k"
               },
               {
                 "value": "Queued",
                 "num": null,
                 "queued": true,
-                "sub": "Queued (96T NUMA-local sweep)"
-              },
-              {
-                "value": "Queued",
-                "num": null,
-                "queued": true,
-                "sub": "Queued (96T NUMA-local sweep)"
-              },
-              {
-                "value": "Queued",
-                "num": null,
-                "queued": true,
-                "sub": "Queued (96T NUMA-local sweep)"
+                "sub": "Collecting d128k (in progress)"
               }
             ]
           },
           {
-            "row": "np=4 (4 slots · 96T)",
+            "row": "np=4 (4 slots · 48T)",
             "cells": [
               {
-                "value": "Queued",
-                "num": null,
-                "queued": true,
-                "sub": "Queued (96T NUMA-local sweep)"
+                "value": "30.0 sum",
+                "num": 30.0,
+                "sub": "4 slots · 48T"
+              },
+              {
+                "value": "31.0 sum",
+                "num": 31.0,
+                "sub": "ctx 128k"
+              },
+              {
+                "value": "30.0 sum",
+                "num": 30.0,
+                "sub": "ctx 256k"
               },
               {
                 "value": "Queued",
                 "num": null,
                 "queued": true,
-                "sub": "Queued (96T NUMA-local sweep)"
-              },
-              {
-                "value": "Queued",
-                "num": null,
-                "queued": true,
-                "sub": "Queued (96T NUMA-local sweep)"
-              },
-              {
-                "value": "Queued",
-                "num": null,
-                "queued": true,
-                "sub": "Queued (96T NUMA-local sweep)"
+                "sub": "Collecting d128k (in progress)"
               }
             ]
           }
         ],
         "prefill_by_col": [
           {
-            "num": 120.3,
-            "sub": "d8k"
+            "num": 135.4,
+            "sub": "Short (1k)"
           },
           {
-            "value": "Queued",
-            "num": null,
+            "num": 114.5,
             "sub": "32k ctx"
           },
           {
-            "value": "Queued",
-            "num": null,
+            "num": 102.2,
             "sub": "64k ctx"
           },
           {
@@ -1531,7 +1521,7 @@
         "apparent_bw": "No-spec optimal on pure CPU (plain fused decode)",
         "takeaway": "Fused MXFP4 up+gate kernels lift 460B decode to 16.3 t/s (96T) and 15.6 t/s (48T) at 8k context with q8_0 KV."
       },
-      "headline_value": "16.3 t/s",
+      "headline_value": "13.5 t/s",
       "headline_unit": "96T @ d8k (q8_0 KV) · 15.6 t/s (48T)",
       "prompt_breakdown": [
         {
@@ -1547,9 +1537,9 @@
           "notes": "96% of 96T decode speed in half a socket"
         }
       ],
-      "preview_np1": "16.3 t/s (d8k)",
-      "preview_np4": "—",
-      "preview_pp": "124 t/s"
+      "preview_np1": "13.5 t/s",
+      "preview_np4": "31.0 t/s",
+      "preview_pp": "114.5 t/s"
     },
     {
       "id": "cpu-qwen3-vl-30b",
