@@ -48,12 +48,18 @@ class ModelSpec:
     kv_k: str = "q8_0"
     kv_v: str = "q8_0"
     draft_model: str | None = None
+    hybrid_draft_model: str | None = None
     mmproj: str | None = None
     spec_flags: tuple[str, ...] = ()
+    hybrid_spec_flags: tuple[str, ...] = ()
     extra_gpu_flags: tuple[str, ...] = ()
     extra_cpu_flags: tuple[str, ...] = ()
+    extra_hybrid_flags: tuple[str, ...] = ()
+    hybrid_kv_k: str | None = None
+    hybrid_kv_v: str | None = None
     gpu_env: dict[str, str] = field(default_factory=dict)
     cpu_env: dict[str, str] = field(default_factory=dict)
+    hybrid_env: dict[str, str] = field(default_factory=dict)
     est_speed: dict[str, str] = field(default_factory=dict)
 
 
@@ -95,20 +101,26 @@ MODELS: tuple[ModelSpec, ...] = (
     ModelSpec(
         key="qwen38-flash-next",
         name="Qwen3.8-Flash-Next 125B (UD-IQ4_XS) + MTP",
-        summary="Heavyweight 125B architect/planner (CPU-only, MTP D5)",
+        summary="Heavyweight 125B architect/planner (96T CPU or MI210+16T Hybrid)",
         model_path="/mnt/raid0/llm/models/unsloth/Qwen3.8-Flash-Next-GGUF/UD-IQ4_XS/Qwen3.8-Flash-Next-UD-IQ4_XS-00001-of-00003.gguf",
         draft_model="/mnt/raid0/llm/models/unsloth/Qwen3.8-Flash-Next-GGUF/MTP/mtp-Qwen3.8-Flash-Next-shared-Q8_0.gguf",
+        hybrid_draft_model="/mnt/raid0/llm/models/unsloth/Qwen3.8-Flash-Next-GGUF/MTP/mtp-Qwen3.8-Flash-Next-shared-Q8_0.gguf",
         recommended_resource="96t",
-        allowed_resources=("96t", "48t", "24t"),
+        allowed_resources=("96t", "hybrid", "48t", "24t"),
         default_ctx=65536,
         default_np=1,
         default_port=8080,
         kv_k="f16",
         kv_v="f16",
+        hybrid_kv_k="q8_0",
+        hybrid_kv_v="q8_0",
         spec_flags=("--spec-type", "draft-mtp", "--spec-draft-n-max", "5", "--spec-draft-p-min", "0.0"),
+        hybrid_spec_flags=("--spec-type", "draft-mtp", "--spec-draft-n-max", "3"),
         extra_cpu_flags=("-b", "2048", "-ub", "1024"),
+        extra_hybrid_flags=("-ngl", "99", "-ncmoe", "10", "-t", "16", "-tb", "16", "-b", "2048", "-ub", "2048", "--kv-unified"),
         cpu_env={"GGML_FA_SPLIT_KV": "0"},
-        est_speed={"96t": "~60–71 t/s (MTP D5)", "48t": "~51–55 t/s (MTP D4)", "24t": "~28–32 t/s"},
+        hybrid_env={"GGML_IQK": "1", "GGML_NOHUGEPAGE_PROCESS": "1"},
+        est_speed={"96t": "~60–71 t/s (MTP D5)", "hybrid": "~59–63 t/s, ~950 pp (MI210+16T)", "48t": "~51–55 t/s (MTP D4)", "24t": "~28–32 t/s"},
     ),
     ModelSpec(
         key="qwen3-vl-30b",
@@ -146,25 +158,36 @@ MODELS: tuple[ModelSpec, ...] = (
     ModelSpec(
         key="deepseek-v41-flash",
         name="DeepSeek-V4.1-Flash 460B (MXFP4)",
-        summary="Frontier 460B MoE (pure CPU, ~468 GiB RAM)",
+        summary="Frontier 460B MoE (96T CPU or MI210+16T Hybrid w/ DSpark+SpecFit)",
         model_path="/mnt/raid0/llm/models/antirez/deepseek-v4.1-flash-gguf/DeepSeek-V4.1-Flash-1017-MXFP4-experts-00001-of-00009.gguf",
+        hybrid_draft_model="/mnt/raid0/llm/models/deepseek-ai/DeepSeek-V4.1-Flash-1017-DSpark.gguf",
         recommended_resource="96t",
-        allowed_resources=("96t", "48t"),
+        allowed_resources=("96t", "hybrid", "48t"),
         default_ctx=32768,
         default_np=1,
         default_port=8080,
         kv_k="q8_0",
         kv_v="q8_0",
+        hybrid_spec_flags=("--spec-type", "draft-dspark", "--spec-draft-n-max", "4"),
+        extra_hybrid_flags=("-ngl", "99", "-ngld", "99", "-ncmoe", "37", "-t", "16", "-tb", "16", "--kv-unified"),
         cpu_env={"GGML_IQK_MXFP4": "1", "GGML_IQK_MXFP4_NY1_ROWS": "1", "LLAMA_DSV41_ZERO_CONCAT": "1"},
-        est_speed={"96t": "~16.3 t/s (pp 120)", "48t": "~15.6 t/s (pp 85)"},
+        hybrid_env={
+            "GGML_IQK": "1",
+            "GGML_IQK_MXFP4": "1",
+            "LLAMA_DSPARK_SPECFIT": "1",
+            "LLAMA_DSPARK_SPECFIT_COSTS": "1.000,1.634,2.917,4.327",
+            "LLAMA_DSPARK_SPECFIT_CUM": "1",
+        },
+        est_speed={"96t": "~16.3 t/s (pp 120)", "hybrid": "~11.9 t/s np=1 / ~49.5 sum np=4 (DSpark+SpecFit)", "48t": "~15.6 t/s (pp 85)"},
     ),
 )
 
 RESOURCES = {
-    "gpu": {"label": "GPU  — AMD Instinct MI210 (64 GiB HBM2e)", "threads": None, "numa": []},
-    "24t": {"label": "24T  — CPU Quarter (Node 1, cores 24-47)", "threads": 24, "numa": ["numactl", "--cpunodebind=1", "--membind=1"]},
-    "48t": {"label": "48T  — CPU Half    (Nodes 2,3, cores 48-95)", "threads": 48, "numa": ["numactl", "--cpunodebind=2,3", "--interleave=2,3"]},
-    "96t": {"label": "96T  — CPU Full    (All 4 NUMA nodes, cores 0-95)", "threads": 96, "numa": ["numactl", "--interleave=all"]},
+    "gpu": {"label": "GPU    — AMD Instinct MI210 (64 GiB HBM2e)", "threads": None, "numa": []},
+    "hybrid": {"label": "HYBRID — MI210 GPU + CPU MoE Offload (-ncmoe)", "threads": 16, "numa": ["numactl", "--interleave=all"]},
+    "24t": {"label": "24T    — CPU Quarter (Node 1, cores 24-47)", "threads": 24, "numa": ["numactl", "--cpunodebind=1", "--membind=1"]},
+    "48t": {"label": "48T    — CPU Half    (Nodes 2,3, cores 48-95)", "threads": 48, "numa": ["numactl", "--cpunodebind=2,3", "--interleave=2,3"]},
+    "96t": {"label": "96T    — CPU Full    (All 4 NUMA nodes, cores 0-95)", "threads": 96, "numa": ["numactl", "--interleave=all"]},
 }
 
 
@@ -219,7 +242,8 @@ def build_command_and_env(
     spec: ModelSpec, resource: str, host: str, port: int, ctx: int, np_slots: int
 ) -> tuple[list[str], dict[str, str]]:
     is_gpu = resource == "gpu"
-    binary = PROD_GPU_SERVER if is_gpu else PROD_CPU_SERVER
+    is_hybrid = resource == "hybrid"
+    binary = PROD_GPU_SERVER if (is_gpu or is_hybrid) else PROD_CPU_SERVER
     if not binary.is_file():
         raise FileNotFoundError(f"Production binary missing: {binary}")
     if not Path(spec.model_path).is_file():
@@ -229,28 +253,35 @@ def build_command_and_env(
     if not is_gpu:
         cmd.extend(RESOURCES[resource]["numa"])
 
+    kv_k = spec.hybrid_kv_k if (is_hybrid and spec.hybrid_kv_k) else spec.kv_k
+    kv_v = spec.hybrid_kv_v if (is_hybrid and spec.hybrid_kv_v) else spec.kv_v
     cmd.extend([
         str(binary),
         "-m", spec.model_path,
         "-fa", "on",
         "--no-mmap",
-        "-ctk", spec.kv_k,
-        "-ctv", spec.kv_v,
+        "-ctk", kv_k,
+        "-ctv", kv_v,
         "-c", str(ctx),
         "-np", str(np_slots),
         "--host", host,
         "--port", str(port),
     ])
 
-    if spec.draft_model and Path(spec.draft_model).is_file():
-        cmd.extend(["-md", spec.draft_model])
+    draft = spec.hybrid_draft_model if is_hybrid else spec.draft_model
+    if draft and Path(draft).is_file():
+        cmd.extend(["-md", draft])
     if spec.mmproj and Path(spec.mmproj).is_file():
         cmd.extend(["--mmproj", spec.mmproj])
-    if spec.spec_flags:
-        cmd.extend(spec.spec_flags)
+
+    spec_flags = spec.hybrid_spec_flags if (is_hybrid and spec.hybrid_spec_flags) else spec.spec_flags
+    if spec_flags:
+        cmd.extend(spec_flags)
 
     if is_gpu:
         cmd.extend(spec.extra_gpu_flags)
+    elif is_hybrid:
+        cmd.extend(spec.extra_hybrid_flags)
     else:
         threads = RESOURCES[resource]["threads"]
         cmd.extend(["-t", str(threads), "-tb", str(threads)])
@@ -263,6 +294,20 @@ def build_command_and_env(
     }
     if is_gpu:
         env.update(spec.gpu_env)
+    elif is_hybrid:
+        if Path(LLVM20_LIBDIR).is_dir():
+            env["LD_LIBRARY_PATH"] = LLVM20_LIBDIR
+        env.update({
+            "OMP_PROC_BIND": "spread",
+            "OMP_PLACES": "cores",
+            "OMP_WAIT_POLICY": "active",
+            "OMP_DYNAMIC": "false",
+            "KMP_BLOCKTIME": "10",
+            "GGML_IQK": "1",
+        })
+        env.update(spec.hybrid_env)
+        if np_slots > 1 and "--spec-type" in cmd and "draft-dspark" in cmd:
+            env["LLAMA_DSPARK_ALLOW_MULTI_SLOT"] = "1"
     else:
         if Path(LLVM20_LIBDIR).is_dir():
             env["LD_LIBRARY_PATH"] = LLVM20_LIBDIR
