@@ -918,36 +918,9 @@ function openModelPopup(modelId) {
 
 function renderDetail() {
   if (!selected) return;
-  const prodInfo = productionTrackInfo();
-  const depthRows = (selected.depth_points || [])
-    .map(
-      (p) =>
-        "<tr><td>" +
-        esc(p.label) +
-        "</td><td>" +
-        esc(pickProdValue(p, "—")) +
-        "</td></tr>",
-    )
-    .join("");
-
   const panelHtml =
     renderCtxNpMatrix(selected) +
     renderBandwidthStrip(selected) +
-    renderPromptBreakdown(selected) +
-    (depthRows
-      ? "<h3>Key configurations summary</h3>" +
-        '<div class="table-scroll"><table class="data-table performance-grid">' +
-          "<thead><tr><th>Configuration / Context Cell</th><th>Production " +
-          esc(prodInfo.rawLabel) +
-          " (" +
-          esc(prodInfo.commit) +
-          " · " +
-          esc(prodInfo.build) +
-          ")</th></tr></thead>" +
-          "<tbody>" +
-          depthRows +
-          "</tbody></table></div>"
-      : "") +
     facts([
       ["Compute surface", selected.surface === "gpu" ? "AMD Instinct MI210 (64 GiB HBM2e)" : selected.surface === "cpu" ? "AMD EPYC 9655 (96C/192T DDR5-5600)" : "Hybrid MI210 + EPYC 9655"],
       ["Weight quantization", selected.quant],
