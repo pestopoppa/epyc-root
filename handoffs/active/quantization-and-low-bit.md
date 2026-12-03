@@ -176,6 +176,10 @@
 
 ## Track: iqk-iquant-enablement
 
+
+- [ ] **KVQ-LOCAL-AFFINE-AND-SCALE-GATES-1** [non-inference] Extend the closed KVQ-KMEAN-SIM-1 simulation and quant-loader gate suite with: (1) rotated key-projection bias subtract/restore + token-vs-channel 2/4-bit K-cache grouping gated on task loss/KLD (arXiv 2612.03029, intake-3345); (2) mandatory non-unit scale (k_scale != 1.0) vs dequantized-FP32 reference tests in KV-quant gates (sglang #46528, intake-3372); (3) fail-closed missing-scale checks on repack/convert loaders naming missing tensors (vLLM #57108, intake-3388); and (4) greedy SWA window-boundary probes (w-1, w, w+1, 2w) for Gemma4 hybrid layers (sglang #45295, intake-3373).
+      · done when: Offline simulation script and unit tests pass on synthetic & stored K-cache tensors covering bias-subtract vs baseline KLD/loss, non-unit k_scale != 1.0 bug-injection catch, missing-scale fail-closed refusal, and SWA boundary probe fixtures.
+      · gate: none        · inputs: `research/deep-dives/dec03-2026-morning-brief/sweep1a-kernels-hw-kv.md` `research/deep-dives/dec03-2026-morning-brief/sweep2a-kernels-jaz-specdec-exp.md` `research/deep-dives/dec03-2026-morning-brief/sweep3a-wave3-expansions.md`
 - M3 monitor (intake-nov30-mega-batch, operator-approved 2026-11-30): `RTAQ` ~2.2% `blk.%d.ffn_*_exps_hi` pinned termination-expert sidecar (`intake-3090`, `intake-3138`): materialize the ~180-LOC `llama-graph.cpp:2648` dual-dispatch sidecar ONLY if sub-3-bit MoE quantization (`Q38FN` / `A3B` `IQ2`/`IQ3`) fails `QUANT-LOOPCHK-AND-GATE-1` on `</think>` termination or loop rate.
 - **Secondary Gate (`QUANT-LOOPCHK-1`, `epyc-inference-research` `631073311`):** Every new low-bit GGUF arm must run `scripts/benchmark/quant_loopchk.py score` at a fixed generation cap alongside `P-KLD-1` against the `Q8_0` (or `BF16`) reference; emit per-prompt `looped` / `cut_off` / `wrong` / `ok` labels and `FLAG` any arm whose `cut_off` or `looped` count exceeds `2×` the reference (`> 20%` reference cut-off triggers `reference_futility` warning to re-declare the cap).
 
@@ -374,3 +378,7 @@
 
 - **M4 (`monitor`):** Monitor: LAQuant W3G128 Code Release & QWER Branch-Sensitivity KV Allocation. *Trigger / Conditions:* Reopen LAQuant ONLY on public code release + P8 confirming viable gfx90a/Zen5 INT3 GEMV; reopen QWER KV allocation ONLY after upstream kvq results publish. *Basis:* Closed as dormant monitor: immediate transferable kernel feasibility and accuracy-gate work are in P8; remaining LAQuant/QWER follow-ons await upstream code/kvq publication.
 - **K2 (`knowledge-only`):** Knowledge-only: Tenet De-Refusal Layer Selection (22-29) & tenet-lab Install Rejection. *Trigger / Conditions:* No operational trigger; any future per-layer precision recipe must be derived from our own GGUF-RECIPE-REFTRACES KLD profiles. *Basis:* Closed as knowledge-only rejection: zero GGUF evidence supports Tenet's layer list, and the reusable --tensor-type override pattern is preserved in P9.
+
+### Dec 3, 2026 Morning Brief — Dormant Monitors & Knowledge-Only Closures
+
+- **M2 (`monitor`):** Dual-Phase Low-Bit Storage -> Wide-Matrix Prefill Pattern (ROCm GLM-5.3 MXFP4, intake-3339). *Trigger / Conditions:* Trigger ONLY if a future production checkpoint guarantees exact 4-bit->FP16/INT8/BF16 representability and KV capacity becomes binding. *Basis:* Closed as dormant monitor: FP8 hardware absent on MI210 gfx90a.
