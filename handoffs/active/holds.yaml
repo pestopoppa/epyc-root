@@ -30,7 +30,6 @@ holds:
   - autokernel-loop.md
   - autokernel-akx-program.md
   - kernel-champion-and-promotion.md
-  - rocm-kernel-authoring.md
   since: '2026-10-24'
   by: operator (reconfirmed 2026-11-09, 2026-11-26, 2026-11-29 reset)
   reason: 'Autonomous AutoKernel search daemon (autokernel/loop/) stays permanently held; run targeted kernel A/Bs directly via paired scripts.'
@@ -89,13 +88,6 @@ holds:
   since: '2026-11-19'
   by: operator (2026-11-19; normalized 2026-11-29)
   reason: 'Stack bring-up changes executed explicitly by owning session, never autonomous dispatcher.'
-- id: a3b-standalone-two-pass-gate
-  scope: all-rows
-  boxes:
-  - F32-ROUTER-SPLITK-CENSUS
-  since: '2026-11-27'
-  by: operator
-  reason: 'Standalone two-pass A3B gate parked; reopen only on fused design or larger C22 workload share.'
 - id: rowprefix-v11-
   scope: all-rows
   row_prefixes:
