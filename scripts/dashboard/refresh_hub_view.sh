@@ -342,6 +342,9 @@ if [[ -n "${regen_reason}" ]]; then
     [[ -f "${SIDECAR_BAK}/fresh.${i}" ]] && cp -p "${SIDECAR_BAK}/fresh.${i}" "${VIEW}/${rel}"
     i=$((i+1))
   done
+  if [[ "${rc}" == "0" && "${deferred}" == "0" && -f "${VIEW}/handoffs/active/.box-index.json" ]]; then
+    touch "${VIEW}/handoffs/active/.box-index.json"
+  fi
 fi
 mark_skip_worktree
 
