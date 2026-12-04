@@ -328,3 +328,12 @@
 - **Champion `1de00aa9b` ROCm0 `test-backend-ops` (explicit non-zero executed pass counts; resolves the v12 receipt `ok_lines: 0` parser-regex concern):** `TOPK_QSA` **4/4**, `LIGHTNING_INDEXER` **96/96**, `GATED_DELTA_NET` **329/329**, `RMS_NORM` **21/21**, `MUL_MAT_ID` **854/854**. Subtotal 1,304/1,304 PASS; plus `FLASH_ATTN_EXT` 4,326/4,326 PASS = **5,630/5,630 PASS, 0 FAIL**.
 - **Receipt pushed:** EIR@60dc06a54.
 - **In flight on MI210:** Wave 16A (3-way piggyback GEMV, 34 VGPRs, 0 spills, -40 launches/tok) and Wave 14B-Fix (HIP-graph-safe all-WG `mix8/cmix8`). No checkboxes changed.
+
+## Wrap-Up #32 — S1 Pure-GPU Wave 16A 3-Way Piggyback GEMV `5eca1729e`; EIR@67c53924e
+
+- **Wave 16A** (3-way piggyback GEMV, `GGML_HIP_Q8MF_TRIPLE_W16A=1` default ON; 34 VGPRs, 0 spills, 0 LDS, 8 waves/SIMD) committed cleanly at `5eca1729e`.
+- **Zero-env gates:** P8 8/8 PASS; Q36 10k-tok KLD `-0.000000` (`100.000%` Same top p); Q4 5k-tok KLD `-0.000000` (`100.000%` Same top p).
+- **New All-Time Records (single-binary ABBA):**
+  - **Qwen3.6:** `tg128@d1024` **193.58 ± 0.26 / 193.54 ± 0.14 t/s** vs `185.17 / 185.92` OFF (**+8.0 t/s / +4.3%**); **632.0 GB/s = 50.6% of MI210 1,250 GB/s ceiling**. `rocprofv3` launches `36,846 -> 34,961` (`-29 launches/tok`; 1,885 triple GEMVs at `10.06 us` eliminated `q8m1_gemv_pair` from top-15); total GPU time `714.88 ms` (all-time low).
+  - **Qwen4:** `tg128@d1024` **143.62 ± 2.13 t/s** (**542.3 GB/s** whole-model eff HBM BW, **2.14x** unfused 67.1 t/s); total GPU time `917.58 ms` (all-time low).
+- **Receipt:** EIR@67c53924e. **In parallel:** Wave 14B-Fix (HIP-graph-safe all-WG `mix8/cmix8`) finishing.
