@@ -322,3 +322,9 @@
 
 - **Wave 14A-Fix** (`shexp_t24` routed-only at T=2..4): restored exact `0.000000` KLD (`100.000%` Same top p) at `-b 4 -ub 4` and `-b 512` on both Q36 & Q4, proving the original 14A T=4 KLD drift was purely the `q8_moe_m1` FP32 scale vs `mmq` FP16 scale on the shared expert. However, restoring standalone shared-expert launches eliminated the MTP win: Q4 d=2 `137.4 -> 127.7` t/s, Q36 d=3 `188.9 -> 185.1` t/s; Q4 np=4 d1k gained `47.1 -> 48.6`/slot. Cleanly declined & reverted to Champion `1de00aa9b`.
 - **Receipt:** EIR@8edeeb790. **Running in parallel:** Wave 16A (3-way piggyback GEMV, -40 launches/tok) and Wave 14B-Fix (non-cooperative HIP-graph-safe all-WG `mix8/cmix8`).
+
+## Wrap-Up #31 — S1 Pure-GPU Champion `1de00aa9b` ROCm0 backend-ops verification PASS; EIR@60dc06a54
+
+- **Champion `1de00aa9b` ROCm0 `test-backend-ops` (explicit non-zero executed pass counts; resolves the v12 receipt `ok_lines: 0` parser-regex concern):** `TOPK_QSA` **4/4**, `LIGHTNING_INDEXER` **96/96**, `GATED_DELTA_NET` **329/329**, `RMS_NORM` **21/21**, `MUL_MAT_ID` **854/854**. Subtotal 1,304/1,304 PASS; plus `FLASH_ATTN_EXT` 4,326/4,326 PASS = **5,630/5,630 PASS, 0 FAIL**.
+- **Receipt pushed:** EIR@60dc06a54.
+- **In flight on MI210:** Wave 16A (3-way piggyback GEMV, 34 VGPRs, 0 spills, -40 launches/tok) and Wave 14B-Fix (HIP-graph-safe all-WG `mix8/cmix8`). No checkboxes changed.
