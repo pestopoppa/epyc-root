@@ -312,3 +312,8 @@
   - **Qwen4:** `tg128@d1024` **143.57 ± 2.34 t/s** (**542.1 GB/s** whole-model eff HBM BW, **2.14x** original unfused 67.1 t/s); `gdn_sublayer_cuda` **13.54 us** (from 16.38 us, -17.3%, 310 GB/s state BW); `FA256` **22.61 us** (-48.3%).
   - **Qwen3.6:** `tg128` **192.79 t/s**; `tg128@d1024` **192.84 ± 2.28 t/s** (**629.6 GB/s = 50.4% of MI210 1,250 GB/s ceiling**); `gdn_sublayer_cuda` **13.38 us** (-11.4%, 313.5 GB/s state BW); `FA256` **19.83 us** (-46.2%).
 - **Receipt:** EIR@3027a824a. **Running in parallel:** Wave 15A (wave64 zero-LDS `out-proj`, 33/30 VGPRs, 0-ULP) and Wave 14A-Fix (`T=4` KLD fix for +15.8% MTP).
+
+## Wrap-Up #29 — S1 Pure-GPU Wave 15A wave64 out-proj Declined Receipt; EIR@27ffe407e
+
+- **Wave 15A** (`q8mf6_outproj_w64_w15a`, 33/30 VGPRs, 0 spills, 0 LDS): passed P8 8/8 and bit-exact `-0.000000` KLD on both Q36 & Q4, but `rocprofv3` showed `14.72/14.90 us` (R1) and `13.03 us` (R2) vs `11.55/11.89 us` baseline `ksplit_preq<2,0>` (+1.14..3.17 us slower from crossbar shuffles). Cleanly declined & reverted on `1de00aa9b`.
+- **Receipt:** EIR@27ffe407e. **Running in parallel:** Wave 14A-Fix (`T=4` KLD-clean `shexp_t24`) on MI210 `-b 4 -ub 4` KLD + MTP + `np=4` gate, alongside Wave 16A (3-way piggyback GEMV).
