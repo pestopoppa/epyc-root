@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 11,
       "oldest_advance": "2026-12-03",
-      "open": 164
+      "open": 163
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -64,7 +64,7 @@
         "closed_7d": 40,
         "followup_48h": 9,
         "followup_7d": 9,
-        "intake_48h": 3,
+        "intake_48h": 2,
         "intake_7d": 7,
         "open_followup_backed": 9,
         "open_intake_backed": 2,
@@ -210,7 +210,7 @@
             "title": "[non-inference] Extend epyc-inference-research/scripts/kernel_rnd/autokernel/qd_niche_archive.py\u2026",
             "ts": "2026-12-02T11:23:56+00:00",
             "via": "research(dec02-stage4): file approved Dec 2 brief (50+4 ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-01",
@@ -260,8 +260,8 @@
     "autokernel-loop.md": {
       "archived_closed": 1269,
       "blocked": 0,
-      "closed": 1331,
-      "closed_in_file": 62,
+      "closed": 1332,
+      "closed_in_file": 63,
       "guarded": 0,
       "inflow": {
         "churn_48h": 41,
@@ -282,10 +282,10 @@
         "closed_7d": 128,
         "followup_48h": 0,
         "followup_7d": 1,
-        "intake_48h": 1,
+        "intake_48h": 0,
         "intake_7d": 6,
         "open_followup_backed": 2,
-        "open_intake_backed": 3,
+        "open_intake_backed": 2,
         "recent_churns": [
           {
             "date": "2026-12-03",
@@ -381,7 +381,7 @@
             "title": "[inference] Run a bounded A/A determinism and throughput-tax probe of VLLM_BATCH_INVARIANT=1 on \u2026",
             "ts": "2026-12-02T11:23:56+00:00",
             "via": "research(dec02-stage4): file approved Dec 2 brief (50+4 ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-01",
@@ -430,7 +430,7 @@
         ]
       },
       "last_advanced": "2026-12-03",
-      "open": 5,
+      "open": 4,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -466,7 +466,7 @@
         "closed_7d": 23,
         "followup_48h": 1,
         "followup_7d": 9,
-        "intake_48h": 3,
+        "intake_48h": 2,
         "intake_7d": 3,
         "open_followup_backed": 63,
         "open_intake_backed": 10,
@@ -611,7 +611,7 @@
             "title": "[non-inference] Implement per-trained-model learnability screening (requiring mixed pass/fail ov\u2026",
             "ts": "2026-12-02T11:23:56+00:00",
             "via": "research(dec02-stage4): file approved Dec 2 brief (50+4 ",
-            "window_48h": true
+            "window_48h": false
           }
         ]
       },
@@ -1370,7 +1370,7 @@
         "closed_7d": 56,
         "followup_48h": 0,
         "followup_7d": 1,
-        "intake_48h": 7,
+        "intake_48h": 6,
         "intake_7d": 10,
         "open_followup_backed": 6,
         "open_intake_backed": 12,
@@ -1544,12 +1544,12 @@
       "closed_in_file": 38,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 3,
+        "churn_48h": 1,
         "churn_7d": 54,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1558,7 +1558,7 @@
           "ticked": 36,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
+        "closed_48h": 1,
         "closed_7d": 52,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -1583,7 +1583,7 @@
             "kind": "ticked",
             "sha": "4b8a2cb408ae281bf1f4d4b16accfc37a942258c",
             "text": "P5: Autopilot evaluator: ONE batched era event (operator decision 2026-10-24) [B5-03, B2-01, B2-\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-02",
@@ -1592,7 +1592,7 @@
             "kind": "ticked",
             "sha": "4b8a2cb408ae281bf1f4d4b16accfc37a942258c",
             "text": "D8: Orchestrator test-suite consolidation [A6-10, A6-05, A6-06, A6-07, A6-08, A6-14, A6-15, A6-1\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-02",
@@ -1704,7 +1704,7 @@
         "closed_7d": 24,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 1,
+        "intake_48h": 0,
         "intake_7d": 6,
         "open_followup_backed": 23,
         "open_intake_backed": 6,
@@ -1791,7 +1791,7 @@
             "title": "[non-inference] Audit ABBA and P-KLD-1 receipt generators and eval scorers across epyc-inference\u2026",
             "ts": "2026-12-02T11:23:56+00:00",
             "via": "research(dec02-stage4): file approved Dec 2 brief (50+4 ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-01",
@@ -1879,7 +1879,7 @@
         "closed_7d": 46,
         "followup_48h": 16,
         "followup_7d": 27,
-        "intake_48h": 10,
+        "intake_48h": 8,
         "intake_7d": 25,
         "open_followup_backed": 71,
         "open_intake_backed": 18,
@@ -2051,7 +2051,7 @@
             "title": "[non-inference] Run an offline replay study over retained epyc-orchestrator and AutoPilot REPL/M\u2026",
             "ts": "2026-12-02T11:23:56+00:00",
             "via": "research(dec02-stage4): file approved Dec 2 brief (50+4 ",
-            "window_48h": true
+            "window_48h": false
           }
         ]
       },
@@ -2951,7 +2951,7 @@
         "closed_7d": 17,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 3,
+        "intake_48h": 2,
         "intake_7d": 9,
         "open_followup_backed": 20,
         "open_intake_backed": 14,
@@ -3049,7 +3049,7 @@
             "title": "[inference] Run a bounded dual-HW Inkling-2-Mini evaluation on C27-r9 (273ee24c3) / C27-r7-cpu (\u2026",
             "ts": "2026-12-02T11:23:56+00:00",
             "via": "research(dec02-stage4): file approved Dec 2 brief (50+4 ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-11-30",
@@ -3240,7 +3240,7 @@
         "closed_7d": 36,
         "followup_48h": 0,
         "followup_7d": 3,
-        "intake_48h": 4,
+        "intake_48h": 2,
         "intake_7d": 13,
         "open_followup_backed": 12,
         "open_intake_backed": 6,
@@ -3368,7 +3368,7 @@
             "title": "[non-inference] Upgrade epyc-inference-research/scripts/benchmark/quant_loopchk.py (QUANT-LOOPCH\u2026",
             "ts": "2026-12-02T11:23:56+00:00",
             "via": "research(dec02-stage4): file approved Dec 2 brief (50+4 ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-02",
@@ -3377,7 +3377,7 @@
             "title": "[inference] Inside GGUF-RECIPE-REFTRACES, run a bounded P-KLD-1 (vs Q8_0 reference) + QUANT-LOOP\u2026",
             "ts": "2026-12-02T11:23:56+00:00",
             "via": "research(dec02-stage4): file approved Dec 2 brief (50+4 ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-01",
@@ -3573,7 +3573,7 @@
         "closed_7d": 20,
         "followup_48h": 0,
         "followup_7d": 2,
-        "intake_48h": 1,
+        "intake_48h": 0,
         "intake_7d": 5,
         "open_followup_backed": 37,
         "open_intake_backed": 12,
@@ -3679,7 +3679,7 @@
             "title": "[non-inference] Run a profile-only cProfile scan (under nice -n 19 taskset -c 84-87; zero Rust c\u2026",
             "ts": "2026-12-02T11:23:56+00:00",
             "via": "research(dec02-stage4): file approved Dec 2 brief (50+4 ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-11-30",
@@ -3771,7 +3771,7 @@
         "closed_7d": 35,
         "followup_48h": 0,
         "followup_7d": 2,
-        "intake_48h": 8,
+        "intake_48h": 5,
         "intake_7d": 15,
         "open_followup_backed": 4,
         "open_intake_backed": 8,
@@ -3914,7 +3914,7 @@
             "title": "[inference] Measure token acceptance (alpha) of AMD-AGI/PARD checkpoints (PARD-Qwen3-0.6B / PARD\u2026",
             "ts": "2026-12-02T11:23:56+00:00",
             "via": "research(dec02-stage4): file approved Dec 2 brief (50+4 ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-02",
@@ -3923,7 +3923,7 @@
             "title": "[inference] Measure per-step host-dispatch gap across DFlash2/DSpark verify, accept, and samplin\u2026",
             "ts": "2026-12-02T11:23:56+00:00",
             "via": "research(dec02-stage4): file approved Dec 2 brief (50+4 ",
-            "window_48h": true
+            "window_48h": false
           }
         ]
       },
@@ -4476,7 +4476,7 @@
       "closed_7d": 45,
       "followup_48h": 1,
       "followup_7d": 17,
-      "intake_48h": 5,
+      "intake_48h": 2,
       "intake_7d": 20,
       "open_followup_backed": 0,
       "open_intake_backed": 0,
@@ -4621,7 +4621,7 @@
           "title": "[non-inference] Add mandatory read-only rocm-smi (--showclocks --showpower --showtemp --json) mc\u2026",
           "ts": "2026-12-02T11:23:56+00:00",
           "via": "research(dec02-stage4): file approved Dec 2 brief (50+4 ",
-          "window_48h": true
+          "window_48h": false
         },
         {
           "date": "2026-12-02",
@@ -4630,7 +4630,7 @@
           "title": "[non-inference] Install ROCm/hrx-system Loom (5fbb30ba) into an isolated Python 3.12+ venv on ou\u2026",
           "ts": "2026-12-02T11:23:56+00:00",
           "via": "research(dec02-stage4): file approved Dec 2 brief (50+4 ",
-          "window_48h": true
+          "window_48h": false
         },
         {
           "date": "2026-12-02",
@@ -4639,7 +4639,7 @@
           "title": "[inference] Run a bounded paired ABBA microbenchmark on MI210 gfx90a (C27-r9 273ee24c3 ggml/src/\u2026",
           "ts": "2026-12-02T11:23:56+00:00",
           "via": "research(dec02-stage4): file approved Dec 2 brief (50+4 ",
-          "window_48h": true
+          "window_48h": false
         },
         {
           "date": "2026-12-01",

@@ -116,6 +116,12 @@
 - **Checkpoint `s1-df2-fuse-20261204@724a4168d` built & matcher-verified (5 files `+911/-161`):** Fixed `DFLASH2-DRAFT-FLOOR-FUSE` conv `NO_FIRE` (pinned `hidden`/`dynamic` DFS order in `dflash.cpp` before conv nodes) AND implemented opt-in 1-launch DFlash2 selector lattice fusion (`GGML_CUDA_AK_DF2_SELECTOR_FUSE=1`, default OFF, collapsing ~95-100 selector HIP launches/round -> 1 launch). `tests/test-df2-fuse-match.cpp` CPU graph matcher passed `100%` (`0` rejections across conv `side=0/1`, `n_blocks=1,4`, `block_size=1,8` and selector `F32/F16/Q8_0`). Built `build-hip-df2fuse/bin/llama-server` cleanly.
 - **Queued MI210 gates (`epyc-inference-research@e20b70cda` + `f6d3aa23a`):** Chained `CHAIN_N` (`v12_moe_mmq_mi210.py`), `CHAIN_O` (`v12_cafe7_mxfp4_mi210.py`), and `CHAIN_P` (`v12_df2_conv_and_selector_mi210.py`) behind `CHAIN_M` (`0.0s` gap); building `s1-p6-specfit-20261204` (`fa6678f4a` cherry-pick) on cores `16-23` to chain P6 Hybrid MI210 next.
 
+## Checkpoint — DFLASH2-DRAFT-FLOOR-FUSE KEEP_V12 (2026-12-04 S1)
+
+- **`DFLASH2-DRAFT-FLOOR-FUSE` closed `[x]` `KEEP_V12`** (`+2.81%` np=1 / `+3.88%` np=4 end-to-end served speedup, `100%` np=1 bit-identical; `epyc-inference-research@5a4b9a296`, `data/c26-campaign-20261130/V12-DF2-CONV-SEL-FUSE-MI210.json`, `s1-df2-fuse-20261204@724a4168d`). Details in `handoffs/active/autokernel-loop.md`.
+- **`V12-DF2-EXL3-HIP-PARITY-MI210` note:** `M=32/64` MFMA parity `PASS` (`rel_l2=0.000207`); `M=1/4` GEMV `rel_l2=0.0056-0.0071` under fix.
+- **P6 Hybrid MI210 live launch:** chained behind the DF2 gate (`CHAIN_P`) on cores `16-23`; result not yet verified in this checkpoint.
+
 ## Checkpoint — V12-LI-MFMA-MI210 KEEP_V12 (2026-12-04 S1)
 
 - **`V12-LI-MFMA-MI210` (`#29050` CDNA2 MFMA Lightning Indexer + `#32179` `PAD_REFLECT_1D`): `KEEP_V12` (`+95.84%` geomean / `1.958x` speedup)** (`epyc-inference-research@5f7e3bff4`, `data/c26-campaign-20261130/V12-LI-MFMA-MI210.json`, `s1-postv11-gpu-20261203@c1f2d3daa`):
