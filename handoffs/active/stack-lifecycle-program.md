@@ -165,6 +165,11 @@ completed governance history through 2026-06-19 is compacted under
 ## Track: model-artifact-integrity
 
 
+### Backlog
+- [ ] **SEC-ART-4-QWEN4-TOKEN-PARSER-GATE-1** [non-inference] Extend `scripts/utils/gguf_security_gate.py` (template analysis `L2791`, verdict `L3493`, `--require-base` `L4232-4233`) and the open `SEC-ART-4` served-template pin (`stack-lifecycle-program.md:L175`) to Qwen4-35B-A3B: add conformance fixtures proving (a) user-typed `<think>`/`<|im_start|>`/`<tool_call>` never become control IDs `248044..248319`, (b) `</parameter>`/`</function>` inside tool args are escaped, (c) schema-typed args keep string `"75001"` a string, (d) text between tool calls is retained, and (e) `encode()` defaults to `allow_special=False` (`intake-3472`, `intake-3493`, `intake-3505`); pin the sanitized Qwen4 template SHA.
+      · done when: Six Qwen4 tokenizer/parser/template fixtures pass, gguf_security_gate.py flags the unsanitized compat template with a failing verdict, and a one-byte-modified Qwen4 template copy is refused by the SEC-ART-4 pin test.
+      · gate: none        · inputs: `handoffs/active/stack-lifecycle-program.md` `scripts/utils/gguf_security_gate.py`
+
 - [x] **SEC-SUPPLYCHAIN-HERETIC-AND-GGUF-PIN-1** [non-inference] Advance SEC-ART-4 (stack-lifecycle-program.md:171, executed explicitly by owning session under dispatch-stack-lifecycle-program) closing verified supply-chain gaps from MalSpark re-encounter (intake-3182) and heretic-security-audit (verified F-01/F-02/F-05/F-06, intake-3366): (1) require existing gguf_security_gate (EOF overlay, non-zero alignment padding, ZIP polyglot, SHA-256) plus repo-owned --chat-template-file override (SEC-ART-POST-f) before any community GGUF enters the registry; (2) forbid community reproduce.json / Optuna checkpoints and unpinned trust_remote_code=True (require revision=<sha>, use_safetensors=True, torch>=2.6) in UNIFIED-TUNE-STAGE0 / loader preflight; and (3) adopt uv exclude-newer='7 days' cooldown for harness tool envs. ✅ 2026-12-03 [no-belief: build/landing]
       · done when: Preflight validator and unit tests refuse unpinned HF trust_remote_code, community reproduce.json, missing --chat-template-file on community GGUFs, and planted EOF-overlay/ZIP-polyglot fixtures (zero live stack reload without owning session).
       · gate: none        · inputs: `research/deep-dives/dec03-2026-morning-brief/sweep1c-security-supplychain.md` `handoffs/active/stack-lifecycle-program.md`
@@ -217,6 +222,11 @@ completed governance history through 2026-06-19 is compacted under
     - *(2026-10-24, workspace-f8 sweep.)* The flag is still applied on the current API pid 3663075 (restarted 16:19:44Z 10-23). The live proof waits on the same trigger as SEC-EXEC-POST-d: no post-reload tool call has happened, because the stack is down.
 
 ## Track: model-stack-single-source-update-pipeline
+
+### Backlog
+- [ ] **QWEN4-35B-LINEUP-SWAP-PACKAGE-1** [non-inference] Author (do not apply) the Qwen3.6-35B-A3B-MTP-Q8_0 -> Qwen4-35B-A3B lineup swap package for frontdoor `:8070` and its aliases across the 14 orchestrator files (`stack_templates/default.yaml:L91`, `stack_topology.yaml:L80-81`, `launch_manifest.yaml:L72-76,L346`, `model_registry.yaml`, `model_descriptors.yaml`, `derived/stack_priors.yaml`, `routing_classifier_manifest.yaml:L24`, `gpu_shadow_lane_np_ceiling.yaml`, `gpu_shadow_lane_tenancy.yaml`, `autopilot_speed_ceilings.yaml`, `public_benchmarks.yaml`, `role_model_composition.py:L47`, `lrc1_routing_policy.py:L108-112`, `gpu_concurrency_admission.py:L328-405`) plus dashboards, using only `QWEN4-35B-MI210-CPU-BRINGUP-AND-KLD-1` measurements and the `SEC-ART-4-QWEN4-TOKEN-PARSER-GATE-1` template SHA, with a byte-identical rollback package.
+      · done when: Dry-run apply leaves zero qwen3.6-35b-a3b-mtp-q8_0 references in the 14 files, registry validators pass, ceilings cite only P3 artifacts, the template SHA matches the P2 pin, and the rollback package restores byte-identical files.
+      · gate: QWEN4-35B-MI210-CPU-BRINGUP-AND-KLD-1, SEC-ART-4-QWEN4-TOKEN-PARSER-GATE-1        · inputs: `handoffs/active/stack-lifecycle-program.md`
 
 ### Model Stack Single-Source Update Pipeline
 - [ ] **SSU-F4 — make the stack-change surfaces derive instead of restate.**

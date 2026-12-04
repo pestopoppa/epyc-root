@@ -217,6 +217,9 @@
     only; W1 and W2 are never pooled (MEASUREMENT.md:434-438). Record the verdict and, on A2 loss, the BOUNDED-NULL-1
     power bound + positive-control readback.
     ❄ FROZEN 2026-09-27 (operator, narrowed plan): DAR-LAT is frozen once DAR-LAT-3h's G1 is recorded; the load-sweep programme is not on the thesis path; unfreeze trigger: DAR-LAT-3h's G1 is recorded (the only DAR-LAT work that proceeds) AND (operator ruling Q2, 2026-09-29, replacing "the UFH-13 thesis experiment shows that selection under load matters", which cannot fire while UFH-13 is PARKED) autopilot has trained on the swapped stack AND UFH-13 re-opened. The box stays open: frozen is not done.
+- [ ] **ROUTING-EMEANS-SPHERICAL-AB-1** [non-inference] Offline A/B standalone spherical `NumpyEmeans` (`intake-3441`: faiss `contrib/e_means` ships `e_means_spherical.py` + NumPy CPU backend; overturns `intake-3271`) against Euclidean `MiniBatchKMeans(seed=42, batch=256)` in `epyc-orchestrator:orchestration/repl_memory/routing_graph.py:L252-320 @ ab2f9aa` with identical BGE-large (1024d) / embeddinggemma2 (256d, `routing_classifier_manifest.yaml:L12-18`) embeddings, scoring held-out routing replay against the IndexFlatIP cosine objective.
+      · done when: Offline report over 5 seeds per arm gives held-out routing replay accuracy, cosine purity and runtime for spherical e-means vs MiniBatchKMeans with an A/A floor, and a keep/close verdict (embedders unchanged).
+      · gate: none        · inputs: `handoffs/active/routing-program.md`
 
 ## Track: internal-interaction-lifecycle
 

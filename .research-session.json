@@ -1,1187 +1,137 @@
 {
-  "session_id": "ds41-verify-20261204",
-  "started_at": "2026-12-03T23:43:15Z",
-  "last_checkpoint": "2026-12-04T00:27:00Z",
-  "previous_session": "dec03-2026-morning-brief",
-  "lane_head": "199269dcb51bd329dadf61e0f599a97fc718e49b",
-  "stage": "stage4-complete",
+  "session_id": "dec04-2026-morning-brief",
+  "started_at": "2026-12-04T11:19:37Z",
+  "last_checkpoint": "2026-12-04T11:31:57.419015Z",
   "phase": 5,
+  "stage": "stage4",
+  "lane_head": "5c00afcea55ad5593770f39084647bcb210fd2de",
   "entries_processed": [
-    "intake-3390",
-    "intake-3391",
-    "intake-3392",
-    "intake-3393",
-    "intake-3394",
-    "intake-3395",
-    "intake-3396",
-    "intake-3397",
-    "intake-3398",
-    "intake-3399",
-    "intake-3400",
-    "intake-3401",
-    "intake-3402",
-    "intake-3403",
-    "intake-3404",
-    "intake-3405",
-    "intake-3406",
-    "intake-3407",
-    "intake-3408",
-    "intake-3409",
-    "intake-3410",
-    "intake-3411",
-    "intake-3412",
-    "intake-3413",
-    "intake-3414",
-    "intake-3415",
-    "intake-3416",
-    "intake-3417",
-    "intake-3418",
-    "intake-3419",
-    "intake-3420",
-    "intake-3421",
-    "intake-3422",
-    "intake-3423",
-    "intake-3424",
-    "intake-3425",
-    "intake-3426",
-    "intake-3427",
-    "intake-3428",
-    "intake-3429",
-    "intake-3430"
+    "intake-3431",
+    "intake-3432",
+    "intake-3433",
+    "intake-3434",
+    "intake-3435",
+    "intake-3436",
+    "intake-3437",
+    "intake-3438",
+    "intake-3439",
+    "intake-3440",
+    "intake-3441",
+    "intake-3442",
+    "intake-3443",
+    "intake-3444",
+    "intake-3445",
+    "intake-3446",
+    "intake-3447",
+    "intake-3448",
+    "intake-3449",
+    "intake-3450",
+    "intake-3451",
+    "intake-3452",
+    "intake-3453",
+    "intake-3454",
+    "intake-3455",
+    "intake-3456",
+    "intake-3457",
+    "intake-3458",
+    "intake-3459",
+    "intake-3460",
+    "intake-3461",
+    "intake-3462",
+    "intake-3463",
+    "intake-3464",
+    "intake-3465",
+    "intake-3466",
+    "intake-3467",
+    "intake-3468",
+    "intake-3469",
+    "intake-3470",
+    "intake-3471",
+    "intake-3472",
+    "intake-3473",
+    "intake-3474",
+    "intake-3475",
+    "intake-3476",
+    "intake-3477",
+    "intake-3478",
+    "intake-3479",
+    "intake-3480",
+    "intake-3481",
+    "intake-3482",
+    "intake-3483",
+    "intake-3484",
+    "intake-3485",
+    "intake-3486",
+    "intake-3487",
+    "intake-3488",
+    "intake-3489",
+    "intake-3490",
+    "intake-3491",
+    "intake-3492",
+    "intake-3493",
+    "intake-3494",
+    "intake-3495",
+    "intake-3496",
+    "intake-3497",
+    "intake-3498",
+    "intake-3499",
+    "intake-3500",
+    "intake-3501",
+    "intake-3502",
+    "intake-3503",
+    "intake-3504",
+    "intake-3505",
+    "intake-3506",
+    "intake-3507",
+    "intake-3508",
+    "intake-3509",
+    "intake-3510",
+    "intake-3511",
+    "intake-3512"
   ],
-  "entries_updated": [],
+  "entries_reencountered": [
+    "intake-2725",
+    "intake-3271"
+  ],
   "entries_remaining": [],
-  "sweeps_completed": [
-    "1A",
-    "1B",
-    "1C",
-    "1D",
-    "1E",
-    "1F",
-    "2A",
-    "2B",
-    "2C",
-    "2D",
-    "2E",
-    "3A",
-    "3B"
-  ],
-  "wave_cap": 4,
-  "subagent_counts_by_model": {
-    "opus": 3,
-    "sonnet": 7,
-    "haiku": 3,
-    "codex_gpt_6_1_sol": 1,
-    "codex_gpt_6_1_terra": 4
-  },
-  "expansion_refused": [],
   "steering_ledger": [
     {
       "seq": 1,
       "stage": 1,
-      "verbatim": "I have drafted a handoff with ideas on how the CPU session S2 can potentially make progress advancing the performance of the DS41F model. Please run the research intake skill on my draft handoff.",
+      "ts": "2026-12-04T11:19:37Z",
+      "verbatim": "Scope: Dec 4 morning brief. The operator requested Qwen4-35B-A3B as TOP PRIORITY, to replace the 35B-A3B slot in lineups and dashboards. The clones show no 'qwen-3.8-35b-a3b' anywhere; the live 35B-A3B slot is Qwen3.6-35B-A3B-MTP-Q8_0 (frontdoor CPU :8070 plus aliases), so treat that as the swap target. The operator also requested NarrowSpec (also used by the graphene-root side quest), e-means, Hatchery, Letta, Looped DeepSeek-V4.1, fa4-amd, DSpine2, MiniMax-M4 and Factory Router. Operator steering covers items 1-19 (Qwen4-35B-A3B Q8_0 w/ host-mmapped PLE + later Q4_K_M on 4x24T CPU + RadixArk DFlash2 + SEC-ART-4 template pin; MiniMax-M4 speculative online softmax + lookahead indexer; Strata qwen4-opt; fa4-amd + follow-up to share MI210 results with @stablequan if keep; llm.asm #107; SiblingAttention; Dovetail FP4 KV; XPool; TensorLean; Qwen4 lineup swap; NarrowSpec; DSpine2; Budget/HeadStart/CurveK; Hatchery/Letta/Mem-inf; e-means explicit answers on (a) project embedders/clustering and (b) LLM token embeddings/PLE compression; Looped DS41; Factory Router; HarnessTax/RLVR; SlowMist fake-Qwen GGUF). Automatically accept every recommended deep dive and literature expansion for up to four Stage 2 sweeps. While you can use a cheap subagent to WRITE the Stage 3 plan, your main thread should use its reasoning power to digest, guide, and construct it.",
       "disposition": "planned",
       "plan_ref": "P1",
-      "reason": "Grounded every section of DS41-VERIFY (§§0-7.3) against epyc-llama@32a68f07a and 40 dive-verified arXiv papers into structured packets P1-P6 + monitors M1-M3 + explicit declines K1-K3.",
-      "ts": "2026-12-04T00:15:00Z"
+      "reason": "Qwen4-35B-A3B made top priority: load path P1, token/parser safety P2, MI210/CPU bring-up + BF16 KLD + built-in MTP P3, 14-file Qwen3.6-35B-A3B-MTP-Q8_0 swap package P4, DFlash2 audit P5 (M1 port gated); remaining items routed to P6-P12, M1-M6, K1-K4 incl. explicit e-means (a)/(b) answers (P10/M4), @stablequan manual follow-up (P6), SlowMist quarantine (K3). Four Stage-2 sweeps auto-accepted and capped at 4."
     },
     {
       "seq": 2,
       "stage": 1,
-      "verbatim": "Accept all recommended deep dives and literature exapansions for up to four Stage 2 waves.",
-      "disposition": "context-only",
-      "plan_ref": null,
-      "reason": "Executed 3 Stage-2 waves (16 Wave 1 + 18 Wave 2 + 6 Wave 3 = 40 full-HTML arXiv papers, 222 stamped anchors; natural termination at Wave 3 within Wave Cap 4).",
-      "ts": "2026-12-04T00:15:00Z"
-    },
-    {
-      "seq": 3,
-      "stage": 1,
-      "verbatim": "Let me know when Stage 3 plan is ready for my review. Leverage the fanout policy aggressively please but use your main session to draft the stage 3 plan",
-      "disposition": "context-only",
-      "plan_ref": null,
-      "reason": "Fanned out 18 parallel workers across Claude Opus/Sonnet/Haiku and Codex gpt-6.1-sol/terra; compiled and validated this format_version 2 Stage-3 plan directly on the main Neon XHigh thread and stopped pre-approval.",
-      "ts": "2026-12-04T00:15:00Z"
-    },
-    {
-      "seq": 4,
-      "stage": 1,
-      "verbatim": "DS41-VERIFY §2: Immediate correctness and calibration audit (SpecFit 4-cost depth mismatch, d=0 sunk draft cost, LLAMA_SPEC_EXACT, DS41-CONF.1 survival calibration).",
+      "ts": "2026-12-04T11:25:18Z",
+      "verbatim": "A colleague of mine working with NVIDIA cards said he did the followign to squeeze even more performance from the Qwen4-35b-a3b model:\n\nWhat I patched in Strata (v0.2.25 + PR #7774) on branch qwen4-opt:\n\n1. Fused the 256x8 MoE router and resident expert planner into one CUDA kernel (route_and_plan_256x8, since the fast path previously only handled 512x10).\n2. Enabled QFUSE, Q8_INPLACE, and LFUSE on sm_86, plus Gated DeltaNet and native_bf16 kernel optimizations.\n3. Packed native Qwen4 MTP (Q4_0 experts + 40.5K EN draft vocab) and wired CPU strata-vision.\n\nUD-IQ4_NL also fits 256K q4_0 KV + MTP + Vision on one 3090 (23,708 MiB) at 279.6 tok/s decode. Fork and launch command in the reply below.",
       "disposition": "planned",
-      "plan_ref": "P1",
-      "reason": "Confirmed live bug in src/llama-sync-plan.h:L63-97 + scripts/emergency_serve.py:L171-179; split cleanly into offline repair/tests (P1) and bounded live calibration sweep (P6).",
-      "ts": "2026-12-04T00:15:00Z"
-    },
-    {
-      "seq": 5,
-      "stage": 1,
-      "verbatim": "DS41-VERIFY §4: Verify-route census and exact-route oracle (>5% held-out uplift gate before predictor training).",
-      "disposition": "planned",
-      "plan_ref": "P2",
-      "reason": "Routed to P2 DS41-VERIFY-1-CENSUS-ORACLE-1 with overturned hash-layer premise corrected (V4.1 has 0 hash layers) and EcoSpec/PagedMoE/DISCO/AdaOffload rigor.",
-      "ts": "2026-12-04T00:15:00Z"
-    },
-    {
-      "seq": 6,
-      "stage": 1,
-      "verbatim": "DS41-VERIFY §5: Exact CPU verifier optimization (expert-major weight-once MXFP4 at m=1..4, NUMA placement without 269 GiB repack, sparse attention/CSA2 rollback).",
-      "disposition": "planned",
-      "plan_ref": "P3",
-      "reason": "Routed to P3 DS41-VERIFY-2-CPU-MXFP4-NUMA-1 (MXFP4/WSUM_FOLD audit + ne[1]<=4 batch invariance + HiNa-MoE zero-copy local-first NPS4 arm + TreeSD-DS4 CSA2 rollback tests).",
-      "ts": "2026-12-04T00:15:00Z"
-    },
-    {
-      "seq": 7,
-      "stage": 1,
-      "verbatim": "DS41-VERIFY §6: Hybrid static hot-expert HBM residency + CPU cold execution + CAFE-7 parity & pipelining (plus 2x MI210 sensitivity).",
-      "disposition": "planned",
-      "plan_ref": "P4",
-      "reason": "Static hot-expert + CPU cold path locked as sole hybrid arm in P4 (with IsoMoE split parity, SeqMoE fixed slot pool, AdaOffload contention scorer); 2x MI210 sensitivity recorded in M1.",
-      "ts": "2026-12-04T00:15:00Z"
-    },
-    {
-      "seq": 8,
-      "stage": 1,
-      "verbatim": "DS41-VERIFY §7: Route-aware SpecFit controller & bolt-on frozen-DSpark auxiliary routing predictor ladder (R0-R5, exact target routing preserved).",
-      "disposition": "planned",
-      "plan_ref": "P5",
-      "reason": "Exact zero-training controllers & R0/Fate baselines routed to P5; trained R1-R5 predictors gated in dormant monitor M2 behind P2 oracle; lossy/routing-altering papers explicitly declined in K1.",
-      "ts": "2026-12-04T00:15:00Z"
+      "plan_ref": "P6",
+      "reason": "Strata@3c7556d8 qwen4-opt verified: route_and_plan_256x8 fused router+planner and ffn_gate_inp_shexp concat (QFUSE/Q8_INPLACE/LFUSE) transfer as modest MI210 (P6) and CPU (P7) levers; 279.6/319.6 tok/s numbers are unreproducible and the draft-vocab pack claim was overturned by code audit (K1)."
     }
   ],
-  "actionable_ledger": [
+  "actionable_ledger": [],
+  "expansion_refused": [
     {
-      "ledger_id": "L01",
-      "source": "intake-3392, intake-3393, intake-3410, intake-3411, intake-3425",
-      "action": "Repair confirmed live SpecFit depth-4 unreachability & clamped-log bug, charge sunk DSpark draft latency at d=0, pin chat-template date strings (avoiding up to 37.6% false divergence), and extend DS41-CONF.1 calibration harness with uncensored survival metrics.",
-      "target_handoff": "handoffs/active/deepseek-v41-flash-evaluation.md",
-      "disposition": "P1 DS41-VERIFY-0-SPECFIT-AUDIT-1",
-      "terminal_mapping": "P1 DS41-VERIFY-0-SPECFIT-AUDIT-1"
-    },
-    {
-      "ledger_id": "L02",
-      "source": "intake-3391, intake-3400, intake-3401, intake-3421, intake-3426",
-      "action": "Quantify exact DS41F verify-route expert-union bytes and upper-bound throughput headroom offline before authorizing any §7 learned routing predictor (EcoSpec cut only 31.4->31.2 experts/layer on DS-V3.1).",
-      "target_handoff": "handoffs/active/deepseek-v41-flash-evaluation.md",
-      "disposition": "P2 DS41-VERIFY-1-CENSUS-ORACLE-1",
-      "terminal_mapping": "P2 DS41-VERIFY-1-CENSUS-ORACLE-1"
-    },
-    {
-      "ledger_id": "L03",
-      "source": "intake-3395, intake-3405, intake-3406, intake-3411, intake-3421, intake-3428",
-      "action": "Determine whether CPU DS41F verify cost can be bent via exact MXFP4 weight-once grouping, zero-copy NPS4 local-first scheduling over interleaved mmap, and CSA2 compression-boundary transactional rollback.",
-      "target_handoff": "handoffs/active/cpu-decode-roofline-program.md",
-      "disposition": "P3 DS41-VERIFY-2-CPU-MXFP4-NUMA-1",
-      "terminal_mapping": "P3 DS41-VERIFY-2-CPU-MXFP4-NUMA-1"
-    },
-    {
-      "ledger_id": "L04",
-      "source": "intake-3394, intake-3396, intake-3397, intake-3398, intake-3399, intake-3400, intake-3401, intake-3411, intake-3414, intake-3415, intake-3418",
-      "action": "Lock static/slow-epoch hot-expert HBM residency + exact CPU cold execution as the sole hybrid arm (closing on-demand PCIe decode paging), harden CAFE-7 parity & graph-safe slot pooling, and build a realistic critical-path HBM scorer.",
-      "target_handoff": "handoffs/active/deepseek-v41-flash-evaluation.md",
-      "disposition": "P4 DS41-VERIFY-3-HYBRID-STATIC-PARITY-1",
-      "terminal_mapping": "P4 DS41-VERIFY-3-HYBRID-STATIC-PARITY-1"
-    },
-    {
-      "ledger_id": "L05",
-      "source": "intake-3404, intake-3408, intake-3417, intake-3419, intake-3420, intake-3425, intake-3427, intake-3429, intake-3430",
-      "action": "Establish exact, zero-training cost-aware SpecFit & R0/R4 baselines (including np>1 multi-slot and zero-sync constraints) before any trained routing predictor is ever considered.",
-      "target_handoff": "handoffs/active/speculative-decoding.md",
-      "disposition": "P5 DS41-VERIFY-4-COST-CONTROLLER-SPEC-1",
-      "terminal_mapping": "P5 DS41-VERIFY-4-COST-CONTROLLER-SPEC-1"
-    },
-    {
-      "ledger_id": "L06",
-      "source": "intake-3392, intake-3393, intake-3401, intake-3410, intake-3411, intake-3425",
-      "action": "Produce complete, same-era post-2026-11-29 measured SpecFit cost profiles (d=0..4 + true no-spec) and uncensored >=500-round DS41-CONF.1 calibration traces for both CPU-only and 1x MI210 hybrid lanes.",
-      "target_handoff": "handoffs/active/deepseek-v41-flash-evaluation.md",
-      "disposition": "P6 DS41-VERIFY-0-LIVE-COST-CALIB-1",
-      "terminal_mapping": "P6 DS41-VERIFY-0-LIVE-COST-CALIB-1"
-    },
-    {
-      "ledger_id": "L07",
-      "source": "intake-3401, intake-3413, intake-3422, intake-3423",
-      "action": "Monitor 2x MI210 Dual-GPU Hybrid Offload Sensitivity Arm (AdaOffload, MoE-Infinity, fMoE, NEO)",
-      "target_handoff": "handoffs/active/deepseek-v41-flash-evaluation.md",
-      "disposition": "M1",
-      "terminal_mapping": "M1"
-    },
-    {
-      "ledger_id": "L08",
-      "source": "intake-3402, intake-3404, intake-3418, intake-3430",
-      "action": "Monitor Trained Auxiliary Routing / Activation Predictors R1-R5 (SpecExperts, SeqMoE Forecaster, MoE-SpAc, ST-MoE)",
-      "target_handoff": "handoffs/active/deepseek-v41-flash-evaluation.md",
-      "disposition": "M2",
-      "terminal_mapping": "M2"
-    },
-    {
-      "ledger_id": "L09",
-      "source": "intake-3399, intake-3400",
-      "action": "Monitor Sub-Expert Vertical FFN Splitting & Nested Cross-Precision Storage (MoEpic, PagedMoE)",
-      "target_handoff": "handoffs/active/quantization-and-low-bit.md",
-      "disposition": "M3",
-      "terminal_mapping": "M3"
-    },
-    {
-      "ledger_id": "L10",
-      "source": "intake-3402, intake-3403, intake-3405, intake-3414, intake-3416, intake-3420",
-      "action": "Record Rejected Lossy / Routing-Altering Mechanisms (PSR, SpecExperts Shortcut, SPICE Surrogates, Fate INT2, SpecMD Dropping, Unguarded FlashMemory Eviction) as knowledge-only / declined",
-      "target_handoff": "handoffs/active/deepseek-v41-flash-evaluation.md",
-      "disposition": "K1",
-      "terminal_mapping": "K1"
-    },
-    {
-      "ledger_id": "L11",
-      "source": "intake-3393, intake-3407, intake-3409, intake-3417, intake-3419, intake-3427",
-      "action": "Record Rejected Weak-Baseline / Non-Applicable Speculative & Accuracy-Inflated Papers (GammaTune, LTD RL, DDD, Specter Quantized-Copy Drafter, ExpertFlow-25, MoE-Beyond) as knowledge-only / declined",
-      "target_handoff": "handoffs/active/speculative-decoding.md",
-      "disposition": "K2",
-      "terminal_mapping": "K2"
-    },
-    {
-      "ledger_id": "L12",
-      "source": "intake-3390, intake-3396, intake-3412, intake-3424",
-      "action": "Record Intel-AMX / PCIe-Only Baselines & Quarantined Operator Draft Anchor (TPP-Nano, CoX-MoE, ExpertFlow-24, Inline DS41-VERIFY Draft) as knowledge-only / declined",
-      "target_handoff": "handoffs/active/cpu-decode-roofline-program.md",
-      "disposition": "K3",
-      "terminal_mapping": "K3"
+      "seed": "intake-3443/3453/3456/3458",
+      "reason": "Stage-1 Phase-3 expansion cap of 10 reached (intake-3461..intake-3470); remaining observed references (LongMemEval 2410.10813v2, SWE-Effi 2509.09853v2, TapOut 2511.02017v1, HeteroSpec 2505.13254v2, AdaEDL 2410.18351v1, TensorLean repo, CurveK repo, mlx-stq-trainer, tencent/dspine, SpecForge, unsloth Qwen4 GGUF, transformers#51678) deferred to uncapped Stage-2b dive-surfaced gate."
     }
   ],
-  "dive_surfaced_declines": [
-    "RULER (2404.06654), Michelangelo (2409.12640), LongMemEval (2410.10813), LongBench v2 (2412.15204): benchmark datasets, not inference mechanisms.",
-    "2504.12463 (Dense Backprop for MoE Training): training-only, outside frozen-checkpoint serving.",
-    "2508.18983 & 2412.00099 (Importance-driven substitution & Cache-Conditional routing bias): lossy / routing-altering, forbidden by DS41-VERIFY exactness contract.",
-    "2304.12576 (generic CPU threading), 2305.19414 (duplicate/unverified ProMoE ref; already intake-1193), 2309.08168 (Draft&Verify 2023), Gante HF blog, anonymous SPICE review mirror, CG-MoE (paywalled/no arXiv): low-ROI or unreachable after Wave 3 natural convergence."
-  ],
-  "next_intake_id": "intake-3431",
-  "stage3_filing": {
-    "format_version": 2,
-    "entry_updates": [
-      {
-        "id": "intake-3390",
-        "integration_disposition": "knowledge_only",
-        "handoffs_updated": [],
-        "handoffs_created": [],
-        "disposition_evidence": [
-          "DS41-VERIFY Stage-3 K3: inline operator draft quarantined as stage1-unverified; every grounded mechanism independently routed to P1-P6 via dive-verified intake-3391..3430 + live epyc-llama@32a68f07a."
-        ]
-      },
-      {
-        "id": "intake-3391",
-        "integration_disposition": "integrated",
-        "handoffs_updated": [
-          "handoffs/active/deepseek-v41-flash-evaluation.md"
-        ],
-        "handoffs_created": [],
-        "disposition_evidence": [
-          "DS41-VERIFY Stage-3 P2: EcoSpec ~1% DS-V3.1 expert-union reduction enforces >5% offline oracle headroom gate before any §7 predictor."
-        ]
-      },
-      {
-        "id": "intake-3392",
-        "integration_disposition": "integrated",
-        "handoffs_updated": [
-          "handoffs/active/deepseek-v41-flash-evaluation.md"
-        ],
-        "handoffs_created": [],
-        "disposition_evidence": [
-          "DS41-VERIFY Stage-3 P1/P6: SpecBound per-position temperature scaling added as DS41-CONF.1 calibration baseline (noting missing calibration metrics in paper)."
-        ]
-      },
-      {
-        "id": "intake-3393",
-        "integration_disposition": "integrated",
-        "handoffs_updated": [
-          "handoffs/active/deepseek-v41-flash-evaluation.md"
-        ],
-        "handoffs_created": [],
-        "disposition_evidence": [
-          "DS41-VERIFY Stage-3 P1/P6/K2: LTD throughput-over-acceptance & context-keyed cost curve adopted under renewal rate; RL policy declined in K2."
-        ]
-      },
-      {
-        "id": "intake-3394",
-        "integration_disposition": "integrated",
-        "handoffs_updated": [
-          "handoffs/active/deepseek-v41-flash-evaluation.md"
-        ],
-        "handoffs_created": [],
-        "disposition_evidence": [
-          "DS41-VERIFY Stage-3 P4: IsoMoE 15.8% CPU/GPU routing divergence drives CAFE-7 split route-pinned exactness (-ffp-contract=off, fixed top-6 merge) + free-route KLD gate."
-        ]
-      },
-      {
-        "id": "intake-3395",
-        "integration_disposition": "integrated",
-        "handoffs_updated": [
-          "handoffs/active/cpu-decode-roofline-program.md"
-        ],
-        "handoffs_created": [],
-        "disposition_evidence": [
-          "DS41-VERIFY Stage-3 P3: HiNa-MoE zero-copy local-first scheduling over interleaved mmap added to RT-6 NPS4 placement replay (AMX kernel skipped)."
-        ]
-      },
-      {
-        "id": "intake-3396",
-        "integration_disposition": "integrated",
-        "handoffs_updated": [
-          "handoffs/active/deepseek-v41-flash-evaluation.md"
-        ],
-        "handoffs_created": [],
-        "disposition_evidence": [
-          "DS41-VERIFY Stage-3 P4/K3: CoX-MoE micro-batch expert re-read warning & Eq. 7-9 cost model folded into P4; AMX offline batching closed in K3."
-        ]
-      },
-      {
-        "id": "intake-3397",
-        "integration_disposition": "integrated",
-        "handoffs_updated": [
-          "handoffs/active/deepseek-v41-flash-evaluation.md"
-        ],
-        "handoffs_created": [],
-        "disposition_evidence": [
-          "DS41-VERIFY Stage-3 P4: CollabMoE/Apex max(CPU, GPU+copy) model & Fig. 3c sublinear CPU scaling (-19% time for -31pp share) temper §6.1 ceiling."
-        ]
-      },
-      {
-        "id": "intake-3398",
-        "integration_disposition": "integrated",
-        "handoffs_updated": [
-          "handoffs/active/deepseek-v41-flash-evaluation.md"
-        ],
-        "handoffs_created": [],
-        "disposition_evidence": [
-          "DS41-VERIFY Stage-3 P4: DALI solver overhead evidence (55% exact / 4.5% greedy) locks placement optimization strictly offline."
-        ]
-      },
-      {
-        "id": "intake-3399",
-        "integration_disposition": "integrated",
-        "handoffs_updated": [
-          "handoffs/active/deepseek-v41-flash-evaluation.md"
-        ],
-        "handoffs_created": [],
-        "disposition_evidence": [
-          "DS41-VERIFY Stage-3 P4/M3: MoEpic per-layer local-exchange optimizer with rollback folded into P4; vertical FFN splitting monitored in M3."
-        ]
-      },
-      {
-        "id": "intake-3400",
-        "integration_disposition": "integrated",
-        "handoffs_updated": [
-          "handoffs/active/deepseek-v41-flash-evaluation.md"
-        ],
-        "handoffs_created": [],
-        "disposition_evidence": [
-          "DS41-VERIFY Stage-3 P2/P4/M3: PagedMoE 5-20 pp object-vs-byte hit gap & direct-packed MXFP4 read witness folded into P2/P4 (lossy dynamic precision in M3; haiku flagged 79x vs 3.94-8.79x discrepancy)."
-        ]
-      },
-      {
-        "id": "intake-3401",
-        "integration_disposition": "integrated",
-        "handoffs_updated": [
-          "handoffs/active/deepseek-v41-flash-evaluation.md"
-        ],
-        "handoffs_created": [],
-        "disposition_evidence": [
-          "DS41-VERIFY Stage-3 P2/P4/P6/M1: AdaOffload concurrent CPU+GPU DDR5 contention cost model adopted in P2/P4/P6; 2x MI210 sensitivity monitored in M1."
-        ]
-      },
-      {
-        "id": "intake-3402",
-        "integration_disposition": "monitor",
-        "handoffs_updated": [],
-        "handoffs_created": [],
-        "disposition_evidence": [
-          "DS41-VERIFY Stage-3 M2/K1: SpecExperts execution shortcut rejected in K1 (violates exact routing); hidden-state prefetching deferred to M2 pending P2 oracle."
-        ]
-      },
-      {
-        "id": "intake-3403",
-        "integration_disposition": "declined",
-        "handoffs_updated": [],
-        "handoffs_created": [],
-        "disposition_evidence": [
-          "DS41-VERIFY Stage-3 K1: Prefetch-Steered Routing cache-biased routing bonus violates DS41-VERIFY exact target semantics invariant."
-        ]
-      },
-      {
-        "id": "intake-3404",
-        "integration_disposition": "integrated",
-        "handoffs_updated": [
-          "handoffs/active/speculative-decoding.md"
-        ],
-        "handoffs_created": [],
-        "disposition_evidence": [
-          "DS41-VERIFY Stage-3 P5/M2: MoE-SpAc historical activation utility baseline folded into P5 R0 evaluation; async prefetch deferred to M2."
-        ]
-      },
-      {
-        "id": "intake-3405",
-        "integration_disposition": "integrated",
-        "handoffs_updated": [
-          "handoffs/active/cpu-decode-roofline-program.md"
-        ],
-        "handoffs_created": [],
-        "disposition_evidence": [
-          "DS41-VERIFY Stage-3 P3/K1: FlashMemory-DS4 76%->48% MRCR drop enforces dense-retrieval parity guard in P3; unguarded eviction declined in K1."
-        ]
-      },
-      {
-        "id": "intake-3406",
-        "integration_disposition": "integrated",
-        "handoffs_updated": [
-          "handoffs/active/cpu-decode-roofline-program.md"
-        ],
-        "handoffs_created": [],
-        "disposition_evidence": [
-          "DS41-VERIFY Stage-3 P3: TreeSD-DS4 branch-isolated CSA2 scratch & atomic accepted-path commit folded into P3 compression-boundary rollback tests."
-        ]
-      },
-      {
-        "id": "intake-3407",
-        "integration_disposition": "knowledge_only",
-        "handoffs_updated": [],
-        "handoffs_created": [],
-        "disposition_evidence": [
-          "DS41-VERIFY Stage-3 K2: Specter requires a full quantized target copy as drafter (inapplicable to DSpark); expert-wise verify ordering already covered in P3."
-        ]
-      },
-      {
-        "id": "intake-3408",
-        "integration_disposition": "integrated",
-        "handoffs_updated": [
-          "handoffs/active/speculative-decoding.md"
-        ],
-        "handoffs_created": [],
-        "disposition_evidence": [
-          "DS41-VERIFY Stage-3 P5: AdaSpec per-request multi-slot (np>1) adaptive depth control folded into P5 offline SpecFit controller suite."
-        ]
-      },
-      {
-        "id": "intake-3409",
-        "integration_disposition": "declined",
-        "handoffs_updated": [],
-        "handoffs_created": [],
-        "disposition_evidence": [
-          "DS41-VERIFY Stage-3 K2: GammaTune ignores verification cost and benchmarks against average of fixed depths 1-24 rather than best fixed depth or no-spec."
-        ]
-      },
-      {
-        "id": "intake-3410",
-        "integration_disposition": "integrated",
-        "handoffs_updated": [
-          "handoffs/active/deepseek-v41-flash-evaluation.md"
-        ],
-        "handoffs_created": [],
-        "disposition_evidence": [
-          "DS41-VERIFY Stage-3 P1/P6: SVIP draft-entropy stop signal added as zero-training comparator in DS41-CONF.1 calibration."
-        ]
-      },
-      {
-        "id": "intake-3411",
-        "integration_disposition": "integrated",
-        "handoffs_updated": [
-          "handoffs/active/deepseek-v41-flash-evaluation.md"
-        ],
-        "handoffs_created": [],
-        "disposition_evidence": [
-          "DS41-VERIFY Stage-3 P1/P3/P4/P6: CrossArch-Det fixed-order FP32 parity contract + P0 pinned chat-template dates (preventing 37.6% false divergence) adopted across P1/P3/P4/P6."
-        ]
-      },
-      {
-        "id": "intake-3412",
-        "integration_disposition": "knowledge_only",
-        "handoffs_updated": [],
-        "handoffs_created": [],
-        "disposition_evidence": [
-          "DS41-VERIFY Stage-3 K3: TPP-Nano targets Intel AMX BF16 dense matmul with no Zen5 AVX-512 MXFP4/int8 decode evaluation."
-        ]
-      },
-      {
-        "id": "intake-3413",
-        "integration_disposition": "monitor",
-        "handoffs_updated": [],
-        "handoffs_created": [],
-        "disposition_evidence": [
-          "DS41-VERIFY Stage-3 M1: MoE-Infinity activation-aware offloading retained as dual-GPU/offload reference in M1."
-        ]
-      },
-      {
-        "id": "intake-3414",
-        "integration_disposition": "integrated",
-        "handoffs_updated": [
-          "handoffs/active/deepseek-v41-flash-evaluation.md"
-        ],
-        "handoffs_created": [],
-        "disposition_evidence": [
-          "DS41-VERIFY Stage-3 P4/K1: SPICE ~21-use PCIe break-even & exact CPU cold fallback folded into P4; lossy low-rank surrogates (-3.0 to -3.5 GSM8K) rejected in K1."
-        ]
-      },
-      {
-        "id": "intake-3415",
-        "integration_disposition": "integrated",
-        "handoffs_updated": [
-          "handoffs/active/deepseek-v41-flash-evaluation.md"
-        ],
-        "handoffs_created": [],
-        "disposition_evidence": [
-          "DS41-VERIFY Stage-3 P4: LayerScope ICS'26 GPU-vs-CPU per-expert cost model & break-even gate folded into P4 offline scorer."
-        ]
-      },
-      {
-        "id": "intake-3416",
-        "integration_disposition": "knowledge_only",
-        "handoffs_updated": [],
-        "handoffs_created": [],
-        "disposition_evidence": [
-          "DS41-VERIFY Stage-3 K1: SpecMD lossy expert dropping/biasing rejected; finding that higher prediction accuracy did not improve caching reinforces M2 oracle gate."
-        ]
-      },
-      {
-        "id": "intake-3417",
-        "integration_disposition": "integrated",
-        "handoffs_updated": [
-          "handoffs/active/speculative-decoding.md"
-        ],
-        "handoffs_created": [],
-        "disposition_evidence": [
-          "DS41-VERIFY Stage-3 P5/K2: ExpertFlow-25 lookahead formula proves MI210 PCIe needs ~8-layer lookahead for 5-row verify; inflated binary accuracy rejected in P5/K2."
-        ]
-      },
-      {
-        "id": "intake-3418",
-        "integration_disposition": "integrated",
-        "handoffs_updated": [
-          "handoffs/active/deepseek-v41-flash-evaluation.md"
-        ],
-        "handoffs_created": [],
-        "disposition_evidence": [
-          "DS41-VERIFY Stage-3 P4/M2: SeqMoE fixed-address HBM slot pool + ID-to-slot table adopted in P4 CAFE-7 spec; history-only forecaster deferred to M2."
-        ]
-      },
-      {
-        "id": "intake-3419",
-        "integration_disposition": "declined",
-        "handoffs_updated": [],
-        "handoffs_created": [],
-        "disposition_evidence": [
-          "DS41-VERIFY Stage-3 K2: MoE-Beyond is simulator-only with contradictory metric definitions and inflated binary accuracy."
-        ]
-      },
-      {
-        "id": "intake-3420",
-        "integration_disposition": "integrated",
-        "handoffs_updated": [
-          "handoffs/active/speculative-decoding.md"
-        ],
-        "handoffs_created": [],
-        "disposition_evidence": [
-          "DS41-VERIFY Stage-3 P5/K1: Fate zero-training next-layer router probe adopted as mandatory R4 floor in P5; lossy INT2 fallback & 4x PCIe overfetch rejected in K1."
-        ]
-      },
-      {
-        "id": "intake-3421",
-        "integration_disposition": "integrated",
-        "handoffs_updated": [
-          "handoffs/active/deepseek-v41-flash-evaluation.md"
-        ],
-        "handoffs_created": [],
-        "disposition_evidence": [
-          "DS41-VERIFY Stage-3 P2/P3: DeepSeek-V4 technical report confirms V4 3-layer hash routing vs DS4.1's zero hash-routed layers and CSA/HCA compression-cache rollback boundaries."
-        ]
-      },
-      {
-        "id": "intake-3422",
-        "integration_disposition": "monitor",
-        "handoffs_updated": [],
-        "handoffs_created": [],
-        "disposition_evidence": [
-          "DS41-VERIFY Stage-3 M1: fMoE latency-memory trade-off retained in M1 dual-GPU/offload sensitivity monitor."
-        ]
-      },
-      {
-        "id": "intake-3423",
-        "integration_disposition": "monitor",
-        "handoffs_updated": [],
-        "handoffs_created": [],
-        "disposition_evidence": [
-          "DS41-VERIFY Stage-3 M1: NEO asymmetric CPU-GPU offloading retained in M1 sensitivity monitor."
-        ]
-      },
-      {
-        "id": "intake-3424",
-        "integration_disposition": "knowledge_only",
-        "handoffs_updated": [],
-        "handoffs_created": [],
-        "disposition_evidence": [
-          "DS41-VERIFY Stage-3 K3: ExpertFlow-24 PCIe dynamic prefetch baseline superseded by static hot-expert + CPU cold path on EPYC 9655."
-        ]
-      },
-      {
-        "id": "intake-3425",
-        "integration_disposition": "integrated",
-        "handoffs_updated": [
-          "handoffs/active/speculative-decoding.md"
-        ],
-        "handoffs_created": [],
-        "disposition_evidence": [
-          "DS41-VERIFY Stage-3 P1/P5/P6: TurboSpec goodput controller adopted as P5 baseline extended with d=0 sunk-draft check and non-linear expert-union cost."
-        ]
-      },
-      {
-        "id": "intake-3426",
-        "integration_disposition": "integrated",
-        "handoffs_updated": [
-          "handoffs/active/deepseek-v41-flash-evaluation.md"
-        ],
-        "handoffs_created": [],
-        "disposition_evidence": [
-          "DS41-VERIFY Stage-3 P2: DISCO retrospective optimal-depth upper bound folded into P2 exact-route oracle (flat-cost assumption rejected for DS41)."
-        ]
-      },
-      {
-        "id": "intake-3427",
-        "integration_disposition": "integrated",
-        "handoffs_updated": [
-          "handoffs/active/speculative-decoding.md"
-        ],
-        "handoffs_created": [],
-        "disposition_evidence": [
-          "DS41-VERIFY Stage-3 P5/K2: DDD sync-per-check hazard enforced in P5 MI210 graph-replay budget; inflated 44% headline (+4% real gain) declined in K2."
-        ]
-      },
-      {
-        "id": "intake-3428",
-        "integration_disposition": "integrated",
-        "handoffs_updated": [
-          "handoffs/active/cpu-decode-roofline-program.md"
-        ],
-        "handoffs_created": [],
-        "disposition_evidence": [
-          "DS41-VERIFY Stage-3 P3: MoE-Gen module-based batching trigger recorded in P3 for np>=4 overlap check (8-31x offline GPU headline not portable to interactive CPU)."
-        ]
-      },
-      {
-        "id": "intake-3429",
-        "integration_disposition": "integrated",
-        "handoffs_updated": [
-          "handoffs/active/speculative-decoding.md"
-        ],
-        "handoffs_created": [],
-        "disposition_evidence": [
-          "DS41-VERIFY Stage-3 P5: Prediction Is All MoE Needs sliding-window/EWMA load tracking adopted as zero-training R0 baseline in P5."
-        ]
-      },
-      {
-        "id": "intake-3430",
-        "integration_disposition": "integrated",
-        "handoffs_updated": [
-          "handoffs/active/speculative-decoding.md"
-        ],
-        "handoffs_created": [],
-        "disposition_evidence": [
-          "DS41-VERIFY Stage-3 P5/M2: ST-MoE spatio-temporal history statistics folded into P5 R0/R4 evaluation; simulated custom-accelerator prefetch deferred to M2."
-        ]
-      }
-    ],
-    "opportunity_reviews": {
-      "P1": {
-        "project_objective": "Repair confirmed live SpecFit depth-4 unreachability & clamped-log bug, charge sunk DSpark draft latency at d=0, pin chat-template date strings (avoiding up to 37.6% false divergence), and extend DS41-CONF.1 calibration harness with uncensored survival metrics.",
-        "implementation_ref": "epyc-llama@32a68f07a src/llama-sync-plan.h:L63-97, common/speculative.cpp:L1602-1622,L2327,L2513-2541, tools/server/server-context.cpp:L43,L92-113; epyc-root@199269dcb scripts/emergency_serve.py:L171-179.",
-        "gap": "scripts/emergency_serve.py:L177-179 passes 4 SpecFit costs (1.000,1.634,2.917,4.327) with --spec-draft-n-max 4 while llama_specfit_select_depth computes K=min(n_max,n_costs-1)=3, making depth 4 unreachable and masking it via a clamped c4 log; llama_decode(ctx_dft) at speculative.cpp:L2327 runs before SpecFit truncation so d=0 pays sunk draft compute; chat-template date strings are unpinned in parity scripts.",
-        "operational_change": "Fail-closed SpecFit cost-table parser/validator + unit tests (d=0..K renewal-rate search with explicit sunk draft accounting and context/concurrency keying) + DS41-CONF.1 uncensored survival/temperature-scaling/entropy calibration harness + pinned template dates.",
-        "benefit_direction": "Eliminates silent mis-indexing of depth 3/4, prevents false parity regressions from dynamic dates, and establishes exact cost-aware calibration prerequisites before live measurements.",
-        "owner": "handoffs/active/deepseek-v41-flash-evaluation.md",
-        "execution_conditions": "Offline non-inference code, unit tests, and launcher/registry reconciliation on S3/S2 spare cores (no frozen v11 mutation; experimental branch only).",
-        "closure_basis": "Immediate bounded work retained as P1 (DS41-VERIFY-0-SPECFIT-AUDIT-1); live serving activation gated on acceptance criteria."
-      },
-      "P2": {
-        "project_objective": "Quantify exact DS41F verify-route expert-union bytes and upper-bound throughput headroom offline before authorizing any §7 learned routing predictor (EcoSpec cut only 31.4->31.2 experts/layer on DS-V3.1).",
-        "implementation_ref": "epyc-llama@32a68f07a src/models/deepseek41.cpp:L109-111 (hash_layer_count=0; NO hash-routed early layers in V4.1); epyc-inference-research data/c26-campaign-20261130/RT10-DS41F-TRACE-MANIFEST.json.",
-        "gap": "Draft DS41-VERIFY assumed V4-style hash-routed early layers (overturned by deepseek41.cpp:L109-111 and DeepSeek-V4 report intake-3421), RT-7 reported unweighted object hit rates rather than byte-weighted hit rates (5-20 pp gap in PagedMoE intake-3400), and no offline exact-route oracle bounds attainable SpecFit uplift over context-conditioned C(d,z).",
-        "operational_change": "Build offline verify-route census and retrospective optimal-depth oracle (DISCO pattern intake-3426) over retained RT-10 + verify traces across all 40 learned MoE trunk layers using exact per-layer byte unions, concurrent CPU+GPU contention fits (AdaOffload intake-3401), and renewal-rate replay.",
-        "benefit_direction": "Prevents wasted ML/predictor engineering if expert-union variance yields <5% held-out gain (EcoSpec warning), while generating exact occupancy (m=1..8) and byte-weighted residency tables needed by P3 and P4.",
-        "owner": "handoffs/active/deepseek-v41-flash-evaluation.md",
-        "execution_conditions": "Fully offline non-inference Python analysis over retained RT-10 / C26 traces first; optional live verify-route diagnostic tap capture gated behind P6.",
-        "closure_basis": "Immediate bounded work retained as P2 (DS41-VERIFY-1-CENSUS-ORACLE-1); live serving activation gated on acceptance criteria."
-      },
-      "P3": {
-        "project_objective": "Determine whether CPU DS41F verify cost can be bent via exact MXFP4 weight-once grouping, zero-copy NPS4 local-first scheduling over interleaved mmap, and CSA2 compression-boundary transactional rollback.",
-        "implementation_ref": "epyc-llama@32a68f07a ggml/src/ggml-cpu/ggml-cpu.c:L4500-4512 (GGML_IQK_MXFP4 ne[1]<=4), L6022,L8562-8564 (WSUM_FOLD), src/models/deepseek41.cpp:L695-712,L1183.",
-        "gap": "Live grounding showed GGML_IQK_MXFP4=1 has an ne[1]<=4 branch without proven weight-once expert weight reuse and WSUM_FOLD default-on status is contradictory; RT-6 placement replay lacks HiNa-MoE's zero-copy local-page-affinity arm over existing 96T interleaved mmap; CSA2 partial-acceptance rollback across compression boundaries lacks explicit unit tests.",
-        "operational_change": "Audit and microbench MXFP4 MUL_MAT_ID weight-once reuse + batch-invariance across the ne[1]<=4 switch (intake-3411/3421) + resolve WSUM_FOLD default + add HiNa-MoE zero-copy local-first interleave arm (intake-3395) to RT-6 replay + add TreeSD-DS4 branch-isolated CSA2 compression-boundary rollback unit tests (intake-3406; keeping MRCR dense-retrieval guard against FlashMemory's 76%->48% collapse, intake-3405).",
-        "benefit_direction": "Targets real CPU DDR5-5600 byte reuse and NPS4 cross-node traffic without a 269 GiB duplicate repack, while hardening speculative rollback correctness on DS41F CSA2 long context.",
-        "owner": "handoffs/active/cpu-decode-roofline-program.md",
-        "execution_conditions": "Offline code audit, RT-6 placement replay, and synthetic CPU kernel/rollback unit tests first (zero 96T production contention); live S2 EPYC 9655 timed microbench gated behind S2 CPU slot + preflight_membw.sh.",
-        "closure_basis": "Immediate bounded work retained as P3 (DS41-VERIFY-2-CPU-MXFP4-NUMA-1); live serving activation gated on acceptance criteria."
-      },
-      "P4": {
-        "project_objective": "Lock static/slow-epoch hot-expert HBM residency + exact CPU cold execution as the sole hybrid arm (closing on-demand PCIe decode paging), harden CAFE-7 parity & graph-safe slot pooling, and build a realistic critical-path HBM scorer.",
-        "implementation_ref": "epyc-inference-research scripts/benchmark/moe_cache_keep_eldr.py; handoffs/active/deepseek-v41-flash-evaluation.md:L51-85 (C24-MOE-CACHE-CPUSHARE-SMOKE, MOE-CACHE-RANKSERVE-1).",
-        "gap": "Seven independent papers prove on-demand PCIe expert transfer (~783 us vs ~35-39 us DDR5, ~21-use break-even) loses at DS41 decode; CAFE-7 lacks a split route-pinned vs free-route KLD parity contract (IsoMoE intake-3394 proved rounding flips 15.8% of MoE routes), direct-packed MXFP4 check (PagedMoE intake-3400), and graph-safe fixed-address slot pool (SeqMoE intake-3418); existing offline scorer lacks concurrent CPU+GPU contention and sublinear CPU scaling (Apex Fig. 3c intake-3397).",
-        "operational_change": "Upgrade moe_cache_keep_eldr.py with concurrent critical-path max(CPU, GPU+copy) per-HBM-byte scoring + MoEpic local-exchange with rollback (intake-3397/3398/3399/3401/3415) + author CAFE-7 exactness & SeqMoE fixed-address HBM slot-pool spec (route-pinned exactness with -ffp-contract=off & fixed top-6 merge order + free-route KLD gate + direct-packed MXFP4 read check; warning against CoX-MoE micro-batch expert re-reads, intake-3396).",
-        "benefit_direction": "Prevents silent free-route parity blowups, avoids PCIe dynamic-cache regressions (like C24's 9.32 vs 12.78 tok/s loss), preserves HIP graph capture, and replaces optimistic 1.73x linear ceilings with measured critical-path sizing.",
-        "owner": "handoffs/active/deepseek-v41-flash-evaluation.md",
-        "execution_conditions": "Offline non-inference scorer upgrade + CAFE-7 kernel/parity specification now; MI210 resident MXFP4 kernel benchmark gated to S1 MI210 slot.",
-        "closure_basis": "Immediate bounded work retained as P4 (DS41-VERIFY-3-HYBRID-STATIC-PARITY-1); live serving activation gated on acceptance criteria."
-      },
-      "P5": {
-        "project_objective": "Establish exact, zero-training cost-aware SpecFit & R0/R4 baselines (including np>1 multi-slot and zero-sync constraints) before any trained routing predictor is ever considered.",
-        "implementation_ref": "epyc-llama@32a68f07a src/llama-sync-plan.h:L63-97, common/speculative.cpp:L2513-2541; handoffs/active/speculative-decoding.md.",
-        "gap": "Current SpecFit uses one static 1D cost array with no np>1 batch awareness (AdaSpec intake-3408), no d=0 sunk-draft goodput comparator (TurboSpec intake-3425 omits d=0), no zero-training R0 spatio-temporal history baseline (intake-3429/3430/3404), and no zero-training Fate next-layer router baseline (intake-3420) for R4; papers like ExpertFlow/MoE-Beyond used misleading binary all-inactive accuracy.",
-        "operational_change": "Implement offline SpecFit controller simulation comparing exact-routing-only zero-training baselines: TurboSpec+d=0 non-linear renewal controller, AdaSpec per-request np>1 depth scheduler, R0 EWMA/ST-MoE history cost lookup, and Fate zero-training next-layer router probe (scored strictly on top-k recall/F1, byte-union MAE, and renewal-rate regret; zero extra device syncs per DDD intake-3427).",
-        "benefit_direction": "Captures most low-hanging cost-aware scheduling wins with zero ML training, zero routing approximation, and near-zero latency overhead, while setting a rigorous floor for M2.",
-        "owner": "handoffs/active/speculative-decoding.md",
-        "execution_conditions": "Fully offline non-inference Python simulation/replay using P2 census outputs; live runtime wiring gated behind P6 measured cost curves.",
-        "closure_basis": "Immediate bounded work retained as P5 (DS41-VERIFY-4-COST-CONTROLLER-SPEC-1); live serving activation gated on acceptance criteria."
-      },
-      "P6": {
-        "project_objective": "Produce complete, same-era post-2026-11-29 measured SpecFit cost profiles (d=0..4 + true no-spec) and uncensored >=500-round DS41-CONF.1 calibration traces for both CPU-only and 1x MI210 hybrid lanes.",
-        "implementation_ref": "epyc-llama@32a68f07a (production-consolidated-v11); scripts/emergency_serve.py:L171-187 (hybrid -ncmoe 37 -t 16).",
-        "gap": "Historical C27-r17 cost curve omitted depth 3, mixed 16T emergency hybrid with historical 96T C26 numbers, never separated d=0 sunk draft from true no-spec, and DS41-CONF.1 has remained deferred without fixed-depth uncensored traces.",
-        "operational_change": "Run bounded paired calibration sweeps on experimental v11-based build after P1 lands: measure every depth d=0,1,2,3,4 plus true no-spec at d1k and d32k under pinned chat-template dates (intake-3411) and preflight_membw.sh, separately for CPU-only (48T/96T) and Hybrid (MI210 + 16T/48T), logging >=500 uncensored rounds for DS41-CONF.1.",
-        "benefit_direction": "Replaces broken 4-element SpecFit tables and mismatched historical baselines with exact same-era cost curves and real survival probabilities to drive P2/P4/P5 decisions.",
-        "owner": "handoffs/active/deepseek-v41-flash-evaluation.md",
-        "execution_conditions": "Bounded inference calibration run gated behind P1 landing and respective S2 (CPU) / S1 (MI210) hardware slots under region-lock + preflight_membw.sh; zero frozen v11 binary mutation.",
-        "closure_basis": "Immediate bounded work retained as P6 (DS41-VERIFY-0-LIVE-COST-CALIB-1); live serving activation gated on acceptance criteria."
-      },
-      "M1": {
-        "project_objective": "2x MI210 Dual-GPU Hybrid Offload Sensitivity Arm (AdaOffload, MoE-Infinity, fMoE, NEO)",
-        "implementation_ref": "handoffs/active/deepseek-v41-flash-evaluation.md; intake-3401, intake-3413, intake-3422, intake-3423.",
-        "gap": "Closed as dormant monitor: second MI210 is not yet installed; single-MI210 static hot-expert + CPU cold path takes precedence (P4).",
-        "operational_change": "Dormant monitor only; Trigger ONLY after second MI210 is installed, host PCIe switch topology is verified (bandwidth doubles only across separate switches), and single-MI210 static hot-expert baseline (P4) completes.",
-        "benefit_direction": "Avoids premature engineering until prerequisites/oracle clear.",
-        "owner": "handoffs/active/deepseek-v41-flash-evaluation.md",
-        "execution_conditions": "Trigger ONLY after second MI210 is installed, host PCIe switch topology is verified (bandwidth doubles only across separate switches), and single-MI210 static hot-expert baseline (P4) completes.",
-        "closure_basis": "Closed as dormant monitor: second MI210 is not yet installed; single-MI210 static hot-expert + CPU cold path takes precedence (P4)."
-      },
-      "M2": {
-        "project_objective": "Trained Auxiliary Routing / Activation Predictors R1-R5 (SpecExperts, SeqMoE Forecaster, MoE-SpAc, ST-MoE)",
-        "implementation_ref": "handoffs/active/deepseek-v41-flash-evaluation.md; intake-3402, intake-3404, intake-3418, intake-3430.",
-        "gap": "Closed as dormant monitor: EcoSpec (intake-3391) showed ~1% expert-union byte variance on DeepSeek-V3.1 and SpecMD (intake-3416) showed higher route recall did not guarantee faster caching; oracle headroom must be proven first.",
-        "operational_change": "Dormant monitor only; Trigger ONLY if P2 offline exact-route oracle clears >5% held-out renewal-rate uplift beyond context-conditioned C(d,z) AND P5 zero-training R0/Fate baselines leave >5% recoverable gap net of predictor overhead.",
-        "benefit_direction": "Avoids premature engineering until prerequisites/oracle clear.",
-        "owner": "handoffs/active/deepseek-v41-flash-evaluation.md",
-        "execution_conditions": "Trigger ONLY if P2 offline exact-route oracle clears >5% held-out renewal-rate uplift beyond context-conditioned C(d,z) AND P5 zero-training R0/Fate baselines leave >5% recoverable gap net of predictor overhead.",
-        "closure_basis": "Closed as dormant monitor: EcoSpec (intake-3391) showed ~1% expert-union byte variance on DeepSeek-V3.1 and SpecMD (intake-3416) showed higher route recall did not guarantee faster caching; oracle headroom must be proven first."
-      },
-      "M3": {
-        "project_objective": "Sub-Expert Vertical FFN Splitting & Nested Cross-Precision Storage (MoEpic, PagedMoE)",
-        "implementation_ref": "handoffs/active/quantization-and-low-bit.md; intake-3399, intake-3400.",
-        "gap": "Closed as dormant monitor: DS41F currently targets exact MXFP4 semantics and whole-expert static placement; PagedMoE dynamic precision is lossy and SSD-to-DRAM driven.",
-        "operational_change": "Dormant monitor only; Trigger ONLY if whole-expert static HBM residency hits severe fragmentation at small residual budgets (4-16 GiB) or operator explicitly authorizes a lossy nested-precision tier.",
-        "benefit_direction": "Avoids premature engineering until prerequisites/oracle clear.",
-        "owner": "handoffs/active/quantization-and-low-bit.md",
-        "execution_conditions": "Trigger ONLY if whole-expert static HBM residency hits severe fragmentation at small residual budgets (4-16 GiB) or operator explicitly authorizes a lossy nested-precision tier.",
-        "closure_basis": "Closed as dormant monitor: DS41F currently targets exact MXFP4 semantics and whole-expert static placement; PagedMoE dynamic precision is lossy and SSD-to-DRAM driven."
-      },
-      "K1": {
-        "project_objective": "Rejected Lossy / Routing-Altering Mechanisms (PSR, SpecExperts Shortcut, SPICE Surrogates, Fate INT2, SpecMD Dropping, Unguarded FlashMemory Eviction)",
-        "implementation_ref": "handoffs/active/deepseek-v41-flash-evaluation.md; intake-3402, intake-3403, intake-3405, intake-3414, intake-3416, intake-3420.",
-        "gap": "Closed as knowledge-only / declined mechanism: altering MoE routing or substituting low-rank/INT2 experts violates DS41-VERIFY's exact target semantics (SPICE lost 3.0-3.5 pts GSM8K; FlashMemory dropped 76%->48% on MRCR). Portable exact scheduling/cost pieces are already extracted into P3/P4/P5.",
-        "operational_change": "Knowledge-only / explicit decline record; zero checkbox.",
-        "benefit_direction": "Prevents re-deriving rejected lossy/routing-altering or weak-baseline mechanisms.",
-        "owner": "handoffs/active/deepseek-v41-flash-evaluation.md",
-        "execution_conditions": "Complete; no further action.",
-        "closure_basis": "Closed as knowledge-only / declined mechanism: altering MoE routing or substituting low-rank/INT2 experts violates DS41-VERIFY's exact target semantics (SPICE lost 3.0-3.5 pts GSM8K; FlashMemory dropped 76%->48% on MRCR). Portable exact scheduling/cost pieces are already extracted into P3/P4/P5."
-      },
-      "K2": {
-        "project_objective": "Rejected Weak-Baseline / Non-Applicable Speculative & Accuracy-Inflated Papers (GammaTune, LTD RL, DDD, Specter Quantized-Copy Drafter, ExpertFlow-25, MoE-Beyond)",
-        "implementation_ref": "handoffs/active/speculative-decoding.md; intake-3393, intake-3407, intake-3409, intake-3417, intake-3419, intake-3427.",
-        "gap": "Closed as knowledge-only: GammaTune benchmarks against average of depths 1-24 with no cost model; Specter requires a full quantized target copy as drafter (inapplicable to DSpark); ExpertFlow/MoE-Beyond report inflated all-inactive binary accuracy (~98.4% trivial on 6/384) and simulator-only numbers; DDD real gain is +4% with sync-per-check overhead. Extracted methodological lessons (renewal rate, sync budget, lookahead bound) are preserved in P1/P4/P5.",
-        "operational_change": "Knowledge-only / explicit decline record; zero checkbox.",
-        "benefit_direction": "Prevents re-deriving rejected lossy/routing-altering or weak-baseline mechanisms.",
-        "owner": "handoffs/active/speculative-decoding.md",
-        "execution_conditions": "Complete; no further action.",
-        "closure_basis": "Closed as knowledge-only: GammaTune benchmarks against average of depths 1-24 with no cost model; Specter requires a full quantized target copy as drafter (inapplicable to DSpark); ExpertFlow/MoE-Beyond report inflated all-inactive binary accuracy (~98.4% trivial on 6/384) and simulator-only numbers; DDD real gain is +4% with sync-per-check overhead. Extracted methodological lessons (renewal rate, sync budget, lookahead bound) are preserved in P1/P4/P5."
-      },
-      "K3": {
-        "project_objective": "Intel-AMX / PCIe-Only Baselines & Quarantined Operator Draft Anchor (TPP-Nano, CoX-MoE, ExpertFlow-24, Inline DS41-VERIFY Draft)",
-        "implementation_ref": "handoffs/active/cpu-decode-roofline-program.md; intake-3390, intake-3396, intake-3412, intake-3424.",
-        "gap": "Closed as knowledge-only: TPP-Nano is Intel AMX BF16-only (no Zen5 MXFP4/int8 decode eval); CoX-MoE targets AMX offline batching (micro-batch re-read caution captured in P4); ExpertFlow-24 relies on PCIe dynamic prefetch; intake-3390 is the operator's inline draft handoff (`stage1-unverified`), whose verified actionable items are independently grounded in P1-P6 via dive-verified intake-3391..3430 and live epyc-llama@32a68f07a.",
-        "operational_change": "Knowledge-only / explicit decline record; zero checkbox.",
-        "benefit_direction": "Prevents re-deriving rejected lossy/routing-altering or weak-baseline mechanisms.",
-        "owner": "handoffs/active/cpu-decode-roofline-program.md",
-        "execution_conditions": "Complete; no further action.",
-        "closure_basis": "Closed as knowledge-only: TPP-Nano is Intel AMX BF16-only (no Zen5 MXFP4/int8 decode eval); CoX-MoE targets AMX offline batching (micro-batch re-read caution captured in P4); ExpertFlow-24 relies on PCIe dynamic prefetch; intake-3390 is the operator's inline draft handoff (`stage1-unverified`), whose verified actionable items are independently grounded in P1-P6 via dive-verified intake-3391..3430 and live epyc-llama@32a68f07a."
-      }
-    },
-    "opportunity_scan": [
-      {
-        "scan_id": "S1",
-        "source_ref": "intake-3392, intake-3393, intake-3410, intake-3411, intake-3425",
-        "implementation_ref": "epyc-llama@32a68f07a src/llama-sync-plan.h:L63-97, common/speculative.cpp:L1602-1622,L2327,L2513-2541, tools/server/server-context.cpp:L43,L92-113; epyc-root@199269dcb scripts/emergency_serve.py:L171-179.",
-        "mechanism": "DS41-VERIFY-0-SPECFIT-AUDIT-1 — Repair confirmed live SpecFit depth-4 unreachability & clamped-log bug, charge sunk DSpark draft latency at d=0, pin chat-template date strings (avoiding up to 37.6% false divergence), and extend DS41-CONF.1 calibration harness with uncensored survival metrics.",
-        "consumer": "handoffs/active/deepseek-v41-flash-evaluation.md (Tasks)",
-        "application": "Fail-closed SpecFit cost-table parser/validator + unit tests (d=0..K renewal-rate search with explicit sunk draft accounting and context/concurrency keying) + DS41-CONF.1 uncensored survival/temperature-scaling/entropy calibration harness + pinned template dates.",
-        "disposition": "actionable",
-        "ledger_ids": [
-          "L01"
-        ],
-        "basis": "Eliminates silent mis-indexing of depth 3/4, prevents false parity regressions from dynamic dates, and establishes exact cost-aware calibration prerequisites before live measurements."
-      },
-      {
-        "scan_id": "S2",
-        "source_ref": "intake-3391, intake-3400, intake-3401, intake-3421, intake-3426",
-        "implementation_ref": "epyc-llama@32a68f07a src/models/deepseek41.cpp:L109-111 (hash_layer_count=0; NO hash-routed early layers in V4.1); epyc-inference-research data/c26-campaign-20261130/RT10-DS41F-TRACE-MANIFEST.json.",
-        "mechanism": "DS41-VERIFY-1-CENSUS-ORACLE-1 — Quantify exact DS41F verify-route expert-union bytes and upper-bound throughput headroom offline before authorizing any §7 learned routing predictor (EcoSpec cut only 31.4->31.2 experts/layer on DS-V3.1).",
-        "consumer": "handoffs/active/deepseek-v41-flash-evaluation.md (Tasks)",
-        "application": "Build offline verify-route census and retrospective optimal-depth oracle (DISCO pattern intake-3426) over retained RT-10 + verify traces across all 40 learned MoE trunk layers using exact per-layer byte unions, concurrent CPU+GPU contention fits (AdaOffload intake-3401), and renewal-rate replay.",
-        "disposition": "actionable",
-        "ledger_ids": [
-          "L02"
-        ],
-        "basis": "Prevents wasted ML/predictor engineering if expert-union variance yields <5% held-out gain (EcoSpec warning), while generating exact occupancy (m=1..8) and byte-weighted residency tables needed by P3 and P4."
-      },
-      {
-        "scan_id": "S3",
-        "source_ref": "intake-3395, intake-3405, intake-3406, intake-3411, intake-3421, intake-3428",
-        "implementation_ref": "epyc-llama@32a68f07a ggml/src/ggml-cpu/ggml-cpu.c:L4500-4512 (GGML_IQK_MXFP4 ne[1]<=4), L6022,L8562-8564 (WSUM_FOLD), src/models/deepseek41.cpp:L695-712,L1183.",
-        "mechanism": "DS41-VERIFY-2-CPU-MXFP4-NUMA-1 — Determine whether CPU DS41F verify cost can be bent via exact MXFP4 weight-once grouping, zero-copy NPS4 local-first scheduling over interleaved mmap, and CSA2 compression-boundary transactional rollback.",
-        "consumer": "handoffs/active/cpu-decode-roofline-program.md (cpu-decode-roofline-program)",
-        "application": "Audit and microbench MXFP4 MUL_MAT_ID weight-once reuse + batch-invariance across the ne[1]<=4 switch (intake-3411/3421) + resolve WSUM_FOLD default + add HiNa-MoE zero-copy local-first interleave arm (intake-3395) to RT-6 replay + add TreeSD-DS4 branch-isolated CSA2 compression-boundary rollback unit tests (intake-3406; keeping MRCR dense-retrieval guard against FlashMemory's 76%->48% collapse, intake-3405).",
-        "disposition": "actionable",
-        "ledger_ids": [
-          "L03"
-        ],
-        "basis": "Targets real CPU DDR5-5600 byte reuse and NPS4 cross-node traffic without a 269 GiB duplicate repack, while hardening speculative rollback correctness on DS41F CSA2 long context."
-      },
-      {
-        "scan_id": "S4",
-        "source_ref": "intake-3394, intake-3396, intake-3397, intake-3398, intake-3399, intake-3400, intake-3401, intake-3411, intake-3414, intake-3415, intake-3418",
-        "implementation_ref": "epyc-inference-research scripts/benchmark/moe_cache_keep_eldr.py; handoffs/active/deepseek-v41-flash-evaluation.md:L51-85 (C24-MOE-CACHE-CPUSHARE-SMOKE, MOE-CACHE-RANKSERVE-1).",
-        "mechanism": "DS41-VERIFY-3-HYBRID-STATIC-PARITY-1 — Lock static/slow-epoch hot-expert HBM residency + exact CPU cold execution as the sole hybrid arm (closing on-demand PCIe decode paging), harden CAFE-7 parity & graph-safe slot pooling, and build a realistic critical-path HBM scorer.",
-        "consumer": "handoffs/active/deepseek-v41-flash-evaluation.md (Tasks)",
-        "application": "Upgrade moe_cache_keep_eldr.py with concurrent critical-path max(CPU, GPU+copy) per-HBM-byte scoring + MoEpic local-exchange with rollback (intake-3397/3398/3399/3401/3415) + author CAFE-7 exactness & SeqMoE fixed-address HBM slot-pool spec (route-pinned exactness with -ffp-contract=off & fixed top-6 merge order + free-route KLD gate + direct-packed MXFP4 read check; warning against CoX-MoE micro-batch expert re-reads, intake-3396).",
-        "disposition": "actionable",
-        "ledger_ids": [
-          "L04"
-        ],
-        "basis": "Prevents silent free-route parity blowups, avoids PCIe dynamic-cache regressions (like C24's 9.32 vs 12.78 tok/s loss), preserves HIP graph capture, and replaces optimistic 1.73x linear ceilings with measured critical-path sizing."
-      },
-      {
-        "scan_id": "S5",
-        "source_ref": "intake-3404, intake-3408, intake-3417, intake-3419, intake-3420, intake-3425, intake-3427, intake-3429, intake-3430",
-        "implementation_ref": "epyc-llama@32a68f07a src/llama-sync-plan.h:L63-97, common/speculative.cpp:L2513-2541; handoffs/active/speculative-decoding.md.",
-        "mechanism": "DS41-VERIFY-4-COST-CONTROLLER-SPEC-1 — Establish exact, zero-training cost-aware SpecFit & R0/R4 baselines (including np>1 multi-slot and zero-sync constraints) before any trained routing predictor is ever considered.",
-        "consumer": "handoffs/active/speculative-decoding.md (speculative-decoding-mtp-refresh)",
-        "application": "Implement offline SpecFit controller simulation comparing exact-routing-only zero-training baselines: TurboSpec+d=0 non-linear renewal controller, AdaSpec per-request np>1 depth scheduler, R0 EWMA/ST-MoE history cost lookup, and Fate zero-training next-layer router probe (scored strictly on top-k recall/F1, byte-union MAE, and renewal-rate regret; zero extra device syncs per DDD intake-3427).",
-        "disposition": "actionable",
-        "ledger_ids": [
-          "L05"
-        ],
-        "basis": "Captures most low-hanging cost-aware scheduling wins with zero ML training, zero routing approximation, and near-zero latency overhead, while setting a rigorous floor for M2."
-      },
-      {
-        "scan_id": "S6",
-        "source_ref": "intake-3392, intake-3393, intake-3401, intake-3410, intake-3411, intake-3425",
-        "implementation_ref": "epyc-llama@32a68f07a (production-consolidated-v11); scripts/emergency_serve.py:L171-187 (hybrid -ncmoe 37 -t 16).",
-        "mechanism": "DS41-VERIFY-0-LIVE-COST-CALIB-1 — Produce complete, same-era post-2026-11-29 measured SpecFit cost profiles (d=0..4 + true no-spec) and uncensored >=500-round DS41-CONF.1 calibration traces for both CPU-only and 1x MI210 hybrid lanes.",
-        "consumer": "handoffs/active/deepseek-v41-flash-evaluation.md (Tasks)",
-        "application": "Run bounded paired calibration sweeps on experimental v11-based build after P1 lands: measure every depth d=0,1,2,3,4 plus true no-spec at d1k and d32k under pinned chat-template dates (intake-3411) and preflight_membw.sh, separately for CPU-only (48T/96T) and Hybrid (MI210 + 16T/48T), logging >=500 uncensored rounds for DS41-CONF.1.",
-        "disposition": "actionable",
-        "ledger_ids": [
-          "L06"
-        ],
-        "basis": "Replaces broken 4-element SpecFit tables and mismatched historical baselines with exact same-era cost curves and real survival probabilities to drive P2/P4/P5 decisions."
-      },
-      {
-        "scan_id": "S7",
-        "source_ref": "intake-3401, intake-3413, intake-3422, intake-3423",
-        "implementation_ref": "handoffs/active/deepseek-v41-flash-evaluation.md; intake-3401, intake-3413, intake-3422, intake-3423.",
-        "mechanism": "2x MI210 Dual-GPU Hybrid Offload Sensitivity Arm (AdaOffload, MoE-Infinity, fMoE, NEO)",
-        "consumer": "handoffs/active/deepseek-v41-flash-evaluation.md",
-        "application": "Dormant monitor only; Trigger ONLY after second MI210 is installed, host PCIe switch topology is verified (bandwidth doubles only across separate switches), and single-MI210 static hot-expert baseline (P4) completes.",
-        "disposition": "context-only",
-        "ledger_ids": [
-          "L07"
-        ],
-        "basis": "Closed as dormant monitor: second MI210 is not yet installed; single-MI210 static hot-expert + CPU cold path takes precedence (P4)."
-      },
-      {
-        "scan_id": "S8",
-        "source_ref": "intake-3402, intake-3404, intake-3418, intake-3430",
-        "implementation_ref": "handoffs/active/deepseek-v41-flash-evaluation.md; intake-3402, intake-3404, intake-3418, intake-3430.",
-        "mechanism": "Trained Auxiliary Routing / Activation Predictors R1-R5 (SpecExperts, SeqMoE Forecaster, MoE-SpAc, ST-MoE)",
-        "consumer": "handoffs/active/deepseek-v41-flash-evaluation.md",
-        "application": "Dormant monitor only; Trigger ONLY if P2 offline exact-route oracle clears >5% held-out renewal-rate uplift beyond context-conditioned C(d,z) AND P5 zero-training R0/Fate baselines leave >5% recoverable gap net of predictor overhead.",
-        "disposition": "context-only",
-        "ledger_ids": [
-          "L08"
-        ],
-        "basis": "Closed as dormant monitor: EcoSpec (intake-3391) showed ~1% expert-union byte variance on DeepSeek-V3.1 and SpecMD (intake-3416) showed higher route recall did not guarantee faster caching; oracle headroom must be proven first."
-      },
-      {
-        "scan_id": "S9",
-        "source_ref": "intake-3399, intake-3400",
-        "implementation_ref": "handoffs/active/quantization-and-low-bit.md; intake-3399, intake-3400.",
-        "mechanism": "Sub-Expert Vertical FFN Splitting & Nested Cross-Precision Storage (MoEpic, PagedMoE)",
-        "consumer": "handoffs/active/quantization-and-low-bit.md",
-        "application": "Dormant monitor only; Trigger ONLY if whole-expert static HBM residency hits severe fragmentation at small residual budgets (4-16 GiB) or operator explicitly authorizes a lossy nested-precision tier.",
-        "disposition": "context-only",
-        "ledger_ids": [
-          "L09"
-        ],
-        "basis": "Closed as dormant monitor: DS41F currently targets exact MXFP4 semantics and whole-expert static placement; PagedMoE dynamic precision is lossy and SSD-to-DRAM driven."
-      },
-      {
-        "scan_id": "S10",
-        "source_ref": "intake-3402, intake-3403, intake-3405, intake-3414, intake-3416, intake-3420",
-        "implementation_ref": "handoffs/active/deepseek-v41-flash-evaluation.md; intake-3402, intake-3403, intake-3405, intake-3414, intake-3416, intake-3420.",
-        "mechanism": "Rejected Lossy / Routing-Altering Mechanisms (PSR, SpecExperts Shortcut, SPICE Surrogates, Fate INT2, SpecMD Dropping, Unguarded FlashMemory Eviction)",
-        "consumer": "handoffs/active/deepseek-v41-flash-evaluation.md",
-        "application": "Knowledge-only / explicit decline record; zero checkbox.",
-        "disposition": "context-only",
-        "ledger_ids": [
-          "L10"
-        ],
-        "basis": "Closed as knowledge-only / declined mechanism: altering MoE routing or substituting low-rank/INT2 experts violates DS41-VERIFY's exact target semantics (SPICE lost 3.0-3.5 pts GSM8K; FlashMemory dropped 76%->48% on MRCR). Portable exact scheduling/cost pieces are already extracted into P3/P4/P5."
-      },
-      {
-        "scan_id": "S11",
-        "source_ref": "intake-3393, intake-3407, intake-3409, intake-3417, intake-3419, intake-3427",
-        "implementation_ref": "handoffs/active/speculative-decoding.md; intake-3393, intake-3407, intake-3409, intake-3417, intake-3419, intake-3427.",
-        "mechanism": "Rejected Weak-Baseline / Non-Applicable Speculative & Accuracy-Inflated Papers (GammaTune, LTD RL, DDD, Specter Quantized-Copy Drafter, ExpertFlow-25, MoE-Beyond)",
-        "consumer": "handoffs/active/speculative-decoding.md",
-        "application": "Knowledge-only / explicit decline record; zero checkbox.",
-        "disposition": "context-only",
-        "ledger_ids": [
-          "L11"
-        ],
-        "basis": "Closed as knowledge-only: GammaTune benchmarks against average of depths 1-24 with no cost model; Specter requires a full quantized target copy as drafter (inapplicable to DSpark); ExpertFlow/MoE-Beyond report inflated all-inactive binary accuracy (~98.4% trivial on 6/384) and simulator-only numbers; DDD real gain is +4% with sync-per-check overhead. Extracted methodological lessons (renewal rate, sync budget, lookahead bound) are preserved in P1/P4/P5."
-      },
-      {
-        "scan_id": "S12",
-        "source_ref": "intake-3390, intake-3396, intake-3412, intake-3424",
-        "implementation_ref": "handoffs/active/cpu-decode-roofline-program.md; intake-3390, intake-3396, intake-3412, intake-3424.",
-        "mechanism": "Intel-AMX / PCIe-Only Baselines & Quarantined Operator Draft Anchor (TPP-Nano, CoX-MoE, ExpertFlow-24, Inline DS41-VERIFY Draft)",
-        "consumer": "handoffs/active/cpu-decode-roofline-program.md",
-        "application": "Knowledge-only / explicit decline record; zero checkbox.",
-        "disposition": "context-only",
-        "ledger_ids": [
-          "L12"
-        ],
-        "basis": "Closed as knowledge-only: TPP-Nano is Intel AMX BF16-only (no Zen5 MXFP4/int8 decode eval); CoX-MoE targets AMX offline batching (micro-batch re-read caution captured in P4); ExpertFlow-24 relies on PCIe dynamic prefetch; intake-3390 is the operator's inline draft handoff (`stage1-unverified`), whose verified actionable items are independently grounded in P1-P6 via dive-verified intake-3391..3430 and live epyc-llama@32a68f07a."
-      }
-    ],
-    "actionable_additions": [],
-    "steering_reconciliation": [
-      {
-        "seq": 1,
-        "stage": 1,
-        "verbatim": "I have drafted a handoff with ideas on how the CPU session S2 can potentially make progress advancing the performance of the DS41F model. Please run the research intake skill on my draft handoff.",
-        "disposition": "planned",
-        "plan_ref": "P1",
-        "reason": "Grounded every section of DS41-VERIFY (§§0-7.3) against epyc-llama@32a68f07a and 40 dive-verified arXiv papers into structured packets P1-P6 + monitors M1-M3 + explicit declines K1-K3.",
-        "ts": "2026-12-04T00:15:00Z"
-      },
-      {
-        "seq": 2,
-        "stage": 1,
-        "verbatim": "Accept all recommended deep dives and literature exapansions for up to four Stage 2 waves.",
-        "disposition": "context-only",
-        "plan_ref": null,
-        "reason": "Executed 3 Stage-2 waves (16 Wave 1 + 18 Wave 2 + 6 Wave 3 = 40 full-HTML arXiv papers, 222 stamped anchors; natural termination at Wave 3 within Wave Cap 4).",
-        "ts": "2026-12-04T00:15:00Z"
-      },
-      {
-        "seq": 3,
-        "stage": 1,
-        "verbatim": "Let me know when Stage 3 plan is ready for my review. Leverage the fanout policy aggressively please but use your main session to draft the stage 3 plan",
-        "disposition": "context-only",
-        "plan_ref": null,
-        "reason": "Fanned out 18 parallel workers across Claude Opus/Sonnet/Haiku and Codex gpt-6.1-sol/terra; compiled and validated this format_version 2 Stage-3 plan directly on the main Neon XHigh thread and stopped pre-approval.",
-        "ts": "2026-12-04T00:15:00Z"
-      },
-      {
-        "seq": 4,
-        "stage": 1,
-        "verbatim": "DS41-VERIFY §2: Immediate correctness and calibration audit (SpecFit 4-cost depth mismatch, d=0 sunk draft cost, LLAMA_SPEC_EXACT, DS41-CONF.1 survival calibration).",
-        "disposition": "planned",
-        "plan_ref": "P1",
-        "reason": "Confirmed live bug in src/llama-sync-plan.h:L63-97 + scripts/emergency_serve.py:L171-179; split cleanly into offline repair/tests (P1) and bounded live calibration sweep (P6).",
-        "ts": "2026-12-04T00:15:00Z"
-      },
-      {
-        "seq": 5,
-        "stage": 1,
-        "verbatim": "DS41-VERIFY §4: Verify-route census and exact-route oracle (>5% held-out uplift gate before predictor training).",
-        "disposition": "planned",
-        "plan_ref": "P2",
-        "reason": "Routed to P2 DS41-VERIFY-1-CENSUS-ORACLE-1 with overturned hash-layer premise corrected (V4.1 has 0 hash layers) and EcoSpec/PagedMoE/DISCO/AdaOffload rigor.",
-        "ts": "2026-12-04T00:15:00Z"
-      },
-      {
-        "seq": 6,
-        "stage": 1,
-        "verbatim": "DS41-VERIFY §5: Exact CPU verifier optimization (expert-major weight-once MXFP4 at m=1..4, NUMA placement without 269 GiB repack, sparse attention/CSA2 rollback).",
-        "disposition": "planned",
-        "plan_ref": "P3",
-        "reason": "Routed to P3 DS41-VERIFY-2-CPU-MXFP4-NUMA-1 (MXFP4/WSUM_FOLD audit + ne[1]<=4 batch invariance + HiNa-MoE zero-copy local-first NPS4 arm + TreeSD-DS4 CSA2 rollback tests).",
-        "ts": "2026-12-04T00:15:00Z"
-      },
-      {
-        "seq": 7,
-        "stage": 1,
-        "verbatim": "DS41-VERIFY §6: Hybrid static hot-expert HBM residency + CPU cold execution + CAFE-7 parity & pipelining (plus 2x MI210 sensitivity).",
-        "disposition": "planned",
-        "plan_ref": "P4",
-        "reason": "Static hot-expert + CPU cold path locked as sole hybrid arm in P4 (with IsoMoE split parity, SeqMoE fixed slot pool, AdaOffload contention scorer); 2x MI210 sensitivity recorded in M1.",
-        "ts": "2026-12-04T00:15:00Z"
-      },
-      {
-        "seq": 8,
-        "stage": 1,
-        "verbatim": "DS41-VERIFY §7: Route-aware SpecFit controller & bolt-on frozen-DSpark auxiliary routing predictor ladder (R0-R5, exact target routing preserved).",
-        "disposition": "planned",
-        "plan_ref": "P5",
-        "reason": "Exact zero-training controllers & R0/Fate baselines routed to P5; trained R1-R5 predictors gated in dormant monitor M2 behind P2 oracle; lossy/routing-altering papers explicitly declined in K1.",
-        "ts": "2026-12-04T00:15:00Z"
-      }
-    ],
-    "outcome_reviews": {
-      "L01": {
-        "required_outcome": "Repair confirmed live SpecFit depth-4 unreachability & clamped-log bug, charge sunk DSpark draft latency at d=0, pin chat-template date strings (avoiding up to 37.6% false divergence), and extend DS41-CONF.1 calibration harness with uncensored survival metrics.",
-        "review_status": "preserved",
-        "review_basis": "Main Neon XHigh review confirms DS41-VERIFY-0-SPECFIT-AUDIT-1 in handoffs/active/deepseek-v41-flash-evaluation.md (Tasks) preserves the required operational outcome with exact code/literature bindings.",
-        "task_refs": [
-          {
-            "owner": "handoffs/active/deepseek-v41-flash-evaluation.md",
-            "task_id": "DS41-VERIFY-0-SPECFIT-AUDIT-1",
-            "task_text": "- [ ] **DS41-VERIFY-0-SPECFIT-AUDIT-1** [non-inference] Repair the confirmed live SpecFit depth-4 unreachability bug (`epyc-llama@32a68f07a` `src/llama-sync-plan.h:L63-97`, `common/speculative.cpp:L1602-1622,L2513-2541`, `scripts/emergency_serve.py:L171-179` passing 4 costs for `--spec-draft-n-max 4` with clamped `c4` log): enforce fail-closed complete depth-keyed cost profiles `(context_bucket, concurrency, placement)` enumerating all `d=0..K` under long-run renewal rate (`intake-3393`, `intake-3425`), explicitly charge sunk DSpark draft latency (`speculative.cpp:L2327`) when `d=0` is selected, audit `LLAMA_SPEC_EXACT` (`tools/server/server-context.cpp:L43,L92-113`), pin chat-template date strings across all DS41 A/A and parity harnesses (`intake-3411`), and extend `DS41-CONF.1` offline analysis with fixed-depth uncensored survival Brier/log-loss/regret, per-position temperature scaling (`intake-3392`), and draft-entropy (`intake-3410`) comparators.",
-            "acceptance": "Unit tests pass covering fail-closed SpecFit table validation, depth-4 winning synthetic selection, explicit d=0 sunk-draft accounting, LLAMA_SPEC_EXACT mode audit, pinned chat-template dates, and DS41-CONF.1 survival/temperature/entropy calibration fixtures (zero frozen v11 mutation)."
-          }
-        ]
-      },
-      "L02": {
-        "required_outcome": "Quantify exact DS41F verify-route expert-union bytes and upper-bound throughput headroom offline before authorizing any §7 learned routing predictor (EcoSpec cut only 31.4->31.2 experts/layer on DS-V3.1).",
-        "review_status": "preserved",
-        "review_basis": "Main Neon XHigh review confirms DS41-VERIFY-1-CENSUS-ORACLE-1 in handoffs/active/deepseek-v41-flash-evaluation.md (Tasks) preserves the required operational outcome with exact code/literature bindings.",
-        "task_refs": [
-          {
-            "owner": "handoffs/active/deepseek-v41-flash-evaluation.md",
-            "task_id": "DS41-VERIFY-1-CENSUS-ORACLE-1",
-            "task_text": "- [ ] **DS41-VERIFY-1-CENSUS-ORACLE-1** [non-inference] Build the offline DS41F verify-route census and exact-route oracle over retained `RT-10` traces (`epyc-inference-research/data/c26-campaign-20261130/`) covering all 40 learned MoE trunk layers uniformly (correcting the overturned V4 hash-routed-layer premise per `deepseek41.cpp:L109-111` and `intake-3421`): compute per-layer expert-union curves `U_l(r)`, `m=1..8` occupancy histograms, byte-weighted (not object-count, per `intake-3400`) residency hit rates, concurrent-contention cost fits (`intake-3401`), and a retrospective optimal-depth upper bound (`intake-3426`) comparing no-spec, context-conditioned `C(d,z)`, and exact-route oracle under renewal rate (`intake-3391` warns DS-V3.1 union variance was ~1% bytes).",
-            "acceptance": "Offline script produces `DS41-VERIFY-CENSUS-bytes-ledger.json` and `DS41-VERIFY-ORACLE.json` on prompt/domain holdout splits with <5% cost residual (or explicit residual accounting) and a clear GO/NO-GO verdict on the >5% held-out uplift gate for learned routing predictors."
-          }
-        ]
-      },
-      "L03": {
-        "required_outcome": "Determine whether CPU DS41F verify cost can be bent via exact MXFP4 weight-once grouping, zero-copy NPS4 local-first scheduling over interleaved mmap, and CSA2 compression-boundary transactional rollback.",
-        "review_status": "preserved",
-        "review_basis": "Main Neon XHigh review confirms DS41-VERIFY-2-CPU-MXFP4-NUMA-1 in handoffs/active/cpu-decode-roofline-program.md (cpu-decode-roofline-program) preserves the required operational outcome with exact code/literature bindings.",
-        "task_refs": [
-          {
-            "owner": "handoffs/active/cpu-decode-roofline-program.md",
-            "task_id": "DS41-VERIFY-2-CPU-MXFP4-NUMA-1",
-            "task_text": "- [ ] **DS41-VERIFY-2-CPU-MXFP4-NUMA-1** [non-inference] Audit and harden exact CPU DS41F verification paths (`epyc-llama@32a68f07a`): (1) inspect `GGML_IQK_MXFP4=1` (`ggml-cpu.c:L4500-4512`) and `WSUM_FOLD` (`L6022,L8562-8564`) to verify weight-once expert streaming across `m=1..8` real trace occupancies and test batch-invariance across the `ne[1]<=4` kernel switch (`intake-3411`, `intake-3421`); (2) add a zero-copy `HiNa-MoE` local-page-affinity arm (`intake-3395`, keeping 96T interleaved mmap with zero 269 GiB repack and verifying MXFP4 17-byte page-boundary `/proc` NUMA maps) to `RT-6` placement replay; and (3) add `TreeSD-DS4`-style branch-isolated CSA2 compression-boundary rollback unit tests (`intake-3406`, preserving dense-retrieval MRCR parity against `intake-3405` eviction loss).",
-            "acceptance": "Audit report + offline tests pass verifying exact MXFP4 weight-once/WSUM_FOLD behavior and ne[1]<=4 batch invariance, RT-6 replay outputs NPS4 local-first vs interleave remote-traffic metrics, and CSA2 compression-boundary partial-acceptance rollback matches serial replay bit-for-bit."
-          }
-        ]
-      },
-      "L04": {
-        "required_outcome": "Lock static/slow-epoch hot-expert HBM residency + exact CPU cold execution as the sole hybrid arm (closing on-demand PCIe decode paging), harden CAFE-7 parity & graph-safe slot pooling, and build a realistic critical-path HBM scorer.",
-        "review_status": "preserved",
-        "review_basis": "Main Neon XHigh review confirms DS41-VERIFY-3-HYBRID-STATIC-PARITY-1 in handoffs/active/deepseek-v41-flash-evaluation.md (Tasks) preserves the required operational outcome with exact code/literature bindings.",
-        "task_refs": [
-          {
-            "owner": "handoffs/active/deepseek-v41-flash-evaluation.md",
-            "task_id": "DS41-VERIFY-3-HYBRID-STATIC-PARITY-1",
-            "task_text": "- [ ] **DS41-VERIFY-3-HYBRID-STATIC-PARITY-1** [non-inference] Upgrade `epyc-inference-research/scripts/benchmark/moe_cache_keep_eldr.py` and the `CAFE-7` MI210 contract for static/slow-epoch hot-expert HBM residency with exact CPU cold execution (closing on-demand PCIe decode transfer given the ~20-22x PCIe-vs-DDR5 penalty and ~21-use break-even in `intake-3397`, `intake-3401`, `intake-3414`): (1) score per-HBM-byte critical-path savings `max(CPU, GPU+copy)` with concurrent CPU+GPU DDR5 contention (`intake-3401`, `intake-3415`), byte-weighted hit rates (`intake-3400`), sublinear CPU scaling check (`intake-3397` Fig. 3c), `MoEpic` local-exchange rollback (`intake-3399`), and `CoX-MoE` micro-batch re-read guard (`intake-3396`); and (2) specify `CAFE-7` split parity (`IsoMoE` `intake-3394` & `CrossArch-Det` `intake-3411`: route-pinned exactness with `-ffp-contract=off` and fixed top-6 merge order + free-route KLD gate), direct-packed MXFP4 read witness (`intake-3400`), and `SeqMoE` fixed-address HBM slot pool with ID-to-slot indirection (`intake-3418`) to preserve HIP graph capture.",
-            "acceptance": "Updated `moe_cache_keep_eldr.py` + unit tests emit equal-HBM static-vs-whole-layer critical-path rankings on held-out DS41 traces (accounting for concurrent DDR5 contention and residual VRAM), and the `CAFE-7` split-parity + direct-MXFP4 + fixed-slot-pool spec/test harness passes offline."
-          }
-        ]
-      },
-      "L05": {
-        "required_outcome": "Establish exact, zero-training cost-aware SpecFit & R0/R4 baselines (including np>1 multi-slot and zero-sync constraints) before any trained routing predictor is ever considered.",
-        "review_status": "preserved",
-        "review_basis": "Main Neon XHigh review confirms DS41-VERIFY-4-COST-CONTROLLER-SPEC-1 in handoffs/active/speculative-decoding.md (speculative-decoding-mtp-refresh) preserves the required operational outcome with exact code/literature bindings.",
-        "task_refs": [
-          {
-            "owner": "handoffs/active/speculative-decoding.md",
-            "task_id": "DS41-VERIFY-4-COST-CONTROLLER-SPEC-1",
-            "task_text": "- [ ] **DS41-VERIFY-4-COST-CONTROLLER-SPEC-1** [non-inference] Build an offline exact-routing-only SpecFit controller & zero-training baseline benchmark over `DS41-VERIFY-1-CENSUS-ORACLE-1` traces comparing: (1) `TurboSpec` goodput control (`intake-3425`) extended with `d=0` sunk-draft vs true no-spec comparison and non-linear expert-union cost; (2) `AdaSpec` multi-slot `np>1` per-request depth scheduling (`intake-3408`); (3) `R0` sliding-window/EWMA + `ST-MoE` spatio-temporal route-history cost estimation (`intake-3404`, `intake-3429`, `intake-3430`); and (4) `Fate` zero-training next-layer router probe (`intake-3420`, excluding lossy INT2 fallback) as the mandatory `R4` floor, enforcing zero extra per-step syncs (`intake-3427`) and top-k recall/F1 + renewal-rate regret metrics (banning inflated binary accuracy per `intake-3417`, `intake-3419`).",
-            "acceptance": "Offline controller simulation + unit tests report held-out renewal-rate throughput, p95 latency, depth-choice regret, and controller overhead across all 4 zero-training baselines vs corrected static SpecFit and no-spec, issuing a GO/NO-GO verdict before any runtime or trained-predictor work."
-          }
-        ]
-      },
-      "L06": {
-        "required_outcome": "Produce complete, same-era post-2026-11-29 measured SpecFit cost profiles (d=0..4 + true no-spec) and uncensored >=500-round DS41-CONF.1 calibration traces for both CPU-only and 1x MI210 hybrid lanes.",
-        "review_status": "preserved",
-        "review_basis": "Main Neon XHigh review confirms DS41-VERIFY-0-LIVE-COST-CALIB-1 in handoffs/active/deepseek-v41-flash-evaluation.md (Tasks) preserves the required operational outcome with exact code/literature bindings.",
-        "task_refs": [
-          {
-            "owner": "handoffs/active/deepseek-v41-flash-evaluation.md",
-            "task_id": "DS41-VERIFY-0-LIVE-COST-CALIB-1",
-            "task_text": "- [ ] **DS41-VERIFY-0-LIVE-COST-CALIB-1** [inference] Run a bounded same-era (`preflight_membw.sh`, pinned chat-template dates per `intake-3411`) SpecFit & `DS41-CONF.1` calibration sweep on an experimental post-`v11` build (`DS41-VERIFY-0-SPECFIT-AUDIT-1`): measure every depth `d=0,1,2,3,4` plus true no-spec (without draft compute) at `d1k` and `d32k` separately on **CPU-only (S2 48T/96T)** and **Hybrid (S1 MI210 + 16T/48T)**, collecting `>=500` uncensored fixed-depth verify rounds (`p_min=0`) to calibrate native DSpark confidence vs position-only, temperature-scaled (`intake-3392`), and draft-entropy (`intake-3410`) survival curves under renewal rate (`intake-3393`, `intake-3425`).",
-            "acceptance": "Signed calibration JSON records complete `d=0..4` + true no-spec ms tables (CV <=4%) for both CPU-only and hybrid recipes plus >=500-round uncensored `DS41-CONF.1` Brier/log-loss/regret report, with a clear stop-on-futility verdict for CPU-only speculation."
-          }
-        ]
-      },
-      "L07": {
-        "required_outcome": "Monitor 2x MI210 Dual-GPU Hybrid Offload Sensitivity Arm (AdaOffload, MoE-Infinity, fMoE, NEO)",
-        "review_status": "closed-with-basis",
-        "review_basis": "Closed as dormant monitor: second MI210 is not yet installed; single-MI210 static hot-expert + CPU cold path takes precedence (P4). (M1 in handoffs/active/deepseek-v41-flash-evaluation.md; Trigger ONLY after second MI210 is installed, host PCIe switch topology is verified (bandwidth doubles only across separate switches), and single-MI210 static hot-expert baseline (P4) completes.).",
-        "task_refs": []
-      },
-      "L08": {
-        "required_outcome": "Monitor Trained Auxiliary Routing / Activation Predictors R1-R5 (SpecExperts, SeqMoE Forecaster, MoE-SpAc, ST-MoE)",
-        "review_status": "closed-with-basis",
-        "review_basis": "Closed as dormant monitor: EcoSpec (intake-3391) showed ~1% expert-union byte variance on DeepSeek-V3.1 and SpecMD (intake-3416) showed higher route recall did not guarantee faster caching; oracle headroom must be proven first. (M2 in handoffs/active/deepseek-v41-flash-evaluation.md; Trigger ONLY if P2 offline exact-route oracle clears >5% held-out renewal-rate uplift beyond context-conditioned C(d,z) AND P5 zero-training R0/Fate baselines leave >5% recoverable gap net of predictor overhead.).",
-        "task_refs": []
-      },
-      "L09": {
-        "required_outcome": "Monitor Sub-Expert Vertical FFN Splitting & Nested Cross-Precision Storage (MoEpic, PagedMoE)",
-        "review_status": "closed-with-basis",
-        "review_basis": "Closed as dormant monitor: DS41F currently targets exact MXFP4 semantics and whole-expert static placement; PagedMoE dynamic precision is lossy and SSD-to-DRAM driven. (M3 in handoffs/active/quantization-and-low-bit.md; Trigger ONLY if whole-expert static HBM residency hits severe fragmentation at small residual budgets (4-16 GiB) or operator explicitly authorizes a lossy nested-precision tier.).",
-        "task_refs": []
-      },
-      "L10": {
-        "required_outcome": "Record Rejected Lossy / Routing-Altering Mechanisms (PSR, SpecExperts Shortcut, SPICE Surrogates, Fate INT2, SpecMD Dropping, Unguarded FlashMemory Eviction) as knowledge-only / declined",
-        "review_status": "closed-with-basis",
-        "review_basis": "Closed as knowledge-only / declined mechanism: altering MoE routing or substituting low-rank/INT2 experts violates DS41-VERIFY's exact target semantics (SPICE lost 3.0-3.5 pts GSM8K; FlashMemory dropped 76%->48% on MRCR). Portable exact scheduling/cost pieces are already extracted into P3/P4/P5. (K1 in handoffs/active/deepseek-v41-flash-evaluation.md).",
-        "task_refs": []
-      },
-      "L11": {
-        "required_outcome": "Record Rejected Weak-Baseline / Non-Applicable Speculative & Accuracy-Inflated Papers (GammaTune, LTD RL, DDD, Specter Quantized-Copy Drafter, ExpertFlow-25, MoE-Beyond) as knowledge-only / declined",
-        "review_status": "closed-with-basis",
-        "review_basis": "Closed as knowledge-only: GammaTune benchmarks against average of depths 1-24 with no cost model; Specter requires a full quantized target copy as drafter (inapplicable to DSpark); ExpertFlow/MoE-Beyond report inflated all-inactive binary accuracy (~98.4% trivial on 6/384) and simulator-only numbers; DDD real gain is +4% with sync-per-check overhead. Extracted methodological lessons (renewal rate, sync budget, lookahead bound) are preserved in P1/P4/P5. (K2 in handoffs/active/speculative-decoding.md).",
-        "task_refs": []
-      },
-      "L12": {
-        "required_outcome": "Record Intel-AMX / PCIe-Only Baselines & Quarantined Operator Draft Anchor (TPP-Nano, CoX-MoE, ExpertFlow-24, Inline DS41-VERIFY Draft) as knowledge-only / declined",
-        "review_status": "closed-with-basis",
-        "review_basis": "Closed as knowledge-only: TPP-Nano is Intel AMX BF16-only (no Zen5 MXFP4/int8 decode eval); CoX-MoE targets AMX offline batching (micro-batch re-read caution captured in P4); ExpertFlow-24 relies on PCIe dynamic prefetch; intake-3390 is the operator's inline draft handoff (`stage1-unverified`), whose verified actionable items are independently grounded in P1-P6 via dive-verified intake-3391..3430 and live epyc-llama@32a68f07a. (K3 in handoffs/active/cpu-decode-roofline-program.md).",
-        "task_refs": []
-      }
-    },
-    "proposed_tasks": [
-      {
-        "owner": "handoffs/active/deepseek-v41-flash-evaluation.md",
-        "task_text": "- [ ] **DS41-VERIFY-0-SPECFIT-AUDIT-1** [non-inference] Repair the confirmed live SpecFit depth-4 unreachability bug (`epyc-llama@32a68f07a` `src/llama-sync-plan.h:L63-97`, `common/speculative.cpp:L1602-1622,L2513-2541`, `scripts/emergency_serve.py:L171-179` passing 4 costs for `--spec-draft-n-max 4` with clamped `c4` log): enforce fail-closed complete depth-keyed cost profiles `(context_bucket, concurrency, placement)` enumerating all `d=0..K` under long-run renewal rate (`intake-3393`, `intake-3425`), explicitly charge sunk DSpark draft latency (`speculative.cpp:L2327`) when `d=0` is selected, audit `LLAMA_SPEC_EXACT` (`tools/server/server-context.cpp:L43,L92-113`), pin chat-template date strings across all DS41 A/A and parity harnesses (`intake-3411`), and extend `DS41-CONF.1` offline analysis with fixed-depth uncensored survival Brier/log-loss/regret, per-position temperature scaling (`intake-3392`), and draft-entropy (`intake-3410`) comparators."
-      },
-      {
-        "owner": "handoffs/active/deepseek-v41-flash-evaluation.md",
-        "task_text": "- [ ] **DS41-VERIFY-1-CENSUS-ORACLE-1** [non-inference] Build the offline DS41F verify-route census and exact-route oracle over retained `RT-10` traces (`epyc-inference-research/data/c26-campaign-20261130/`) covering all 40 learned MoE trunk layers uniformly (correcting the overturned V4 hash-routed-layer premise per `deepseek41.cpp:L109-111` and `intake-3421`): compute per-layer expert-union curves `U_l(r)`, `m=1..8` occupancy histograms, byte-weighted (not object-count, per `intake-3400`) residency hit rates, concurrent-contention cost fits (`intake-3401`), and a retrospective optimal-depth upper bound (`intake-3426`) comparing no-spec, context-conditioned `C(d,z)`, and exact-route oracle under renewal rate (`intake-3391` warns DS-V3.1 union variance was ~1% bytes)."
-      },
-      {
-        "owner": "handoffs/active/cpu-decode-roofline-program.md",
-        "task_text": "- [ ] **DS41-VERIFY-2-CPU-MXFP4-NUMA-1** [non-inference] Audit and harden exact CPU DS41F verification paths (`epyc-llama@32a68f07a`): (1) inspect `GGML_IQK_MXFP4=1` (`ggml-cpu.c:L4500-4512`) and `WSUM_FOLD` (`L6022,L8562-8564`) to verify weight-once expert streaming across `m=1..8` real trace occupancies and test batch-invariance across the `ne[1]<=4` kernel switch (`intake-3411`, `intake-3421`); (2) add a zero-copy `HiNa-MoE` local-page-affinity arm (`intake-3395`, keeping 96T interleaved mmap with zero 269 GiB repack and verifying MXFP4 17-byte page-boundary `/proc` NUMA maps) to `RT-6` placement replay; and (3) add `TreeSD-DS4`-style branch-isolated CSA2 compression-boundary rollback unit tests (`intake-3406`, preserving dense-retrieval MRCR parity against `intake-3405` eviction loss)."
-      },
-      {
-        "owner": "handoffs/active/deepseek-v41-flash-evaluation.md",
-        "task_text": "- [ ] **DS41-VERIFY-3-HYBRID-STATIC-PARITY-1** [non-inference] Upgrade `epyc-inference-research/scripts/benchmark/moe_cache_keep_eldr.py` and the `CAFE-7` MI210 contract for static/slow-epoch hot-expert HBM residency with exact CPU cold execution (closing on-demand PCIe decode transfer given the ~20-22x PCIe-vs-DDR5 penalty and ~21-use break-even in `intake-3397`, `intake-3401`, `intake-3414`): (1) score per-HBM-byte critical-path savings `max(CPU, GPU+copy)` with concurrent CPU+GPU DDR5 contention (`intake-3401`, `intake-3415`), byte-weighted hit rates (`intake-3400`), sublinear CPU scaling check (`intake-3397` Fig. 3c), `MoEpic` local-exchange rollback (`intake-3399`), and `CoX-MoE` micro-batch re-read guard (`intake-3396`); and (2) specify `CAFE-7` split parity (`IsoMoE` `intake-3394` & `CrossArch-Det` `intake-3411`: route-pinned exactness with `-ffp-contract=off` and fixed top-6 merge order + free-route KLD gate), direct-packed MXFP4 read witness (`intake-3400`), and `SeqMoE` fixed-address HBM slot pool with ID-to-slot indirection (`intake-3418`) to preserve HIP graph capture."
-      },
-      {
-        "owner": "handoffs/active/speculative-decoding.md",
-        "task_text": "- [ ] **DS41-VERIFY-4-COST-CONTROLLER-SPEC-1** [non-inference] Build an offline exact-routing-only SpecFit controller & zero-training baseline benchmark over `DS41-VERIFY-1-CENSUS-ORACLE-1` traces comparing: (1) `TurboSpec` goodput control (`intake-3425`) extended with `d=0` sunk-draft vs true no-spec comparison and non-linear expert-union cost; (2) `AdaSpec` multi-slot `np>1` per-request depth scheduling (`intake-3408`); (3) `R0` sliding-window/EWMA + `ST-MoE` spatio-temporal route-history cost estimation (`intake-3404`, `intake-3429`, `intake-3430`); and (4) `Fate` zero-training next-layer router probe (`intake-3420`, excluding lossy INT2 fallback) as the mandatory `R4` floor, enforcing zero extra per-step syncs (`intake-3427`) and top-k recall/F1 + renewal-rate regret metrics (banning inflated binary accuracy per `intake-3417`, `intake-3419`)."
-      },
-      {
-        "owner": "handoffs/active/deepseek-v41-flash-evaluation.md",
-        "task_text": "- [ ] **DS41-VERIFY-0-LIVE-COST-CALIB-1** [inference] Run a bounded same-era (`preflight_membw.sh`, pinned chat-template dates per `intake-3411`) SpecFit & `DS41-CONF.1` calibration sweep on an experimental post-`v11` build (`DS41-VERIFY-0-SPECFIT-AUDIT-1`): measure every depth `d=0,1,2,3,4` plus true no-spec (without draft compute) at `d1k` and `d32k` separately on **CPU-only (S2 48T/96T)** and **Hybrid (S1 MI210 + 16T/48T)**, collecting `>=500` uncensored fixed-depth verify rounds (`p_min=0`) to calibrate native DSpark confidence vs position-only, temperature-scaled (`intake-3392`), and draft-entropy (`intake-3410`) survival curves under renewal rate (`intake-3393`, `intake-3425`)."
-      }
-    ],
-    "plan_sha256": "baa4d31f8f57b6a61f34d66756aff8e169848b4129631bc31693320dcb2e6c07"
-  }
+  "state": {
+    "stage2_waves_completed": 4,
+    "stage2_wave_cap": 4,
+    "anchors_stamped": 510,
+    "s2r_totals": {
+      "yes": 266,
+      "partial": 242,
+      "no": 2
+    }
+  },
+  "stage4_completed_at": "2026-12-04T12:35:06Z",
+  "stage4_boxes_filed": 12,
+  "stage4_entries_updated": 82
 }

@@ -479,6 +479,9 @@ Ratios (all **recipe-to-recipe, not knob-controlled**; `bin-r1 10303 vs ef81196d
       · done when: test-c27r6-champion-defaults, test-router-bf16, test-qsa-idxk-cache, test-cpu-hc-fuse, and IQ3_S/IQ4_XS KLD check pass with 0 regressions on 48T Q38FN and DS41.
       · gate: none        · inputs: `repos/epyc-llama/ggml/src/ggml-cpu/vec.cpp` `repos/epyc-llama/ggml/src/ggml-cpu/ops.cpp`
   - 2026-12-02 (CLOSED — `fork/experimental/c27r6-s2-cpu-bw-20261201` `83faf56d9` + `287980f87` -> sealed `cpu-20261202-287980f87-c27r7-cpu`, `epyc-inference-research` `21a1eefdb`): Promoted `GGML_CPU_HC_FUSE`, `LLAMA_KV_PREV_FAST`, `LLAMA_QSA_IDXK_CACHE` to default ON (`166/166` `test-c27r6-champion-defaults` PASS); vectorized `ggml_vec_dot_bf16_f32_exact` + wired multi-col BF16 shadow & unconditional single-pass `NC=5` (`126/126` `test-router-bf16` PASS; kept `GGML_ROUTER_BF16` & `IQ4XS_REPACK` default-OFF after clean 48T ABBA proved single-node malloc shadow & repack regress `d0 tg64`); 8-chunk Q38FN PPL `2.0698 vs 2.0929`; 0-env bare `Q38FN` `d0 455.70 / 29.06 (+27.97% / +4.85%)`, `d64k 26.97 (+110.03%)`, `MTP D5 41.37 (+42.92%)`, `DS41 d8k q8_0 14.68 (+16.89%)`.
+- [ ] **CPU-FA-PREFETCH-AND-HEADMAJOR-KV-1** [non-inference] Microbench `paged-kv #70` x86 long-context FA recovery (`intake-3449`: software prefetch + head-major KV layout) in the CPU flash-attention paths (`ops.cpp:L11603` one_chunk, `L12111` tiled, `L12651-12672` sparse top-k) on Zen 5 at d32k/d64k and 24T/48T/96T, plus the CPU half of the Strata `ffn_gate_inp_shexp` gate concat, keeping bit-exact outputs.
+      · done when: Microbench report with bit-exact parity gives per-shape (threads/ctx) isolated FA deltas for prefetch and head-major layout, and a keep/close verdict under the >=2% isolated / >=5% E2E rule.
+      · gate: none        · inputs: `handoffs/active/cpu-decode-roofline-program.md`
 
 ## Track: cpu-prefill-compute-large-models
 

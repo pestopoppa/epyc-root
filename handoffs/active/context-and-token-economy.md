@@ -332,6 +332,9 @@ All facts below are verified from `repos/epyc-inference-research/orchestration/m
       · done when: tests assert the cleared-output placeholder carries a peek pointer matching the recorded byte offset and that compaction text names grep_history only when registered; flags-off output is byte-identical
       · gate: UTM-B2-GREP-HISTORY
   - 2026-12-01 (Checkpoint #23 CLOSED — `epyc-orchestrator` `2de09d6c`, `epyc-inference-research` `1dacad6c0`, `repos/epyc-inference-research/data/c26-campaign-20261130/UTM-B2-RECOVERY-POINTERS.json`): Implemented byte-addressed `peek(file_path, offset, length)` recovery pointers on tool-result clearing, spill truncation, and compaction + conditional `grep_history` mention only when registered behind existing default-off flags (`0` new flags); verified `172/172` core + `267` extended pytest + `12/12` golden SHA-256 byte-identity checks + `ruff` PASS.
+- [ ] **HARNESS-COST-LEDGER-AND-TOOLCAP-AB-1** [non-inference] Add a per-task harness cost ledger (prompt, tool-output and reasoning tokens) and A/B a 2,000-token tool-output cap on a fixed coding task set (HarnessTax `intake-3458`: 14-26% cost cut with zero detectable success drop; Prompt-Induced Waste `intake-3491`), classifying truncation-caused failures.
+      · done when: Paired capped vs uncapped runs report success with CI, token cost by category and truncation-caused failures, with an adopt/close verdict and an N/2 futility look.
+      · gate: none        · inputs: `handoffs/active/context-and-token-economy.md`
 
 ### CF-AB-1 Frame — A7 Lossless-Log Arm Declaration (Amended 2026-12-01, CF-AB-A7-SURFACE)
 
