@@ -43,3 +43,15 @@
   - Upstream PR MUST gate W32 to low-block-count / decode shapes (e.g. n_rows <= 64 / low n_blocks) before submission.
 - AMD-UP-4 checkbox left `[ ]`: pending low-block-count dispatch gate, ROCm >= 6.3 clean upstream build, operator DCO/submission approval.
 - Evidence: epyc-inference-research@4c4245c55 (data/amd-up4-20261204/amd_up4_rocm624_abba_receipt.json, amd_up4_provenance_audit.json).
+
+## Wrap-up #6 — QWEN4-35B-SYNC-ORACLE-1 (P1 DONE, box flipped [x])
+
+- Branch: `experimental/s1-qwen4-sync-20261204@69d855455` off frozen `production-consolidated-v11@32a68f07a` (zero v11 mutation); also merged into unified v12 candidate `experimental/s1-v12-candidate-20261204`.
+- Sync order: #33380 (3D PLE conv + TENSOR_ALLOW_RESHAPE; 2D Flash-Next kept bit-exact) -> #33626 (case 40 35B_A3B, dense-FFN guard, max(n_expert_used,1), tokenizer_pre=qwen4, jinja) -> #31185 (--ple split) + upstream HIP lightning-indexer + #31028 fused tensors.
+- Verification (all PASS):
+  - Synthetic transformers reference (CPU f32, 3/3 seqs): cos >= 0.99999988, top1=100%, top5=100%.
+  - ROCm0 --ngl 99 vs CPU (f16, 3/3 seqs): cos >= 0.99999750, max_abs <= 0.0101, top1=100%.
+  - Backend ops (ROCm0): TOPK_QSA 4/4, LIGHTNING_INDEXER 96/96, MUL_MAT+MUL_MAT_ID 2553/2553, GDN/SSM/SET_ROWS/GET_ROWS/TOPK_MOE/SOFT_MAX/ROPE/RMS_NORM 1668/1668; test-arg-parser PASS.
+  - 2D Flash-Next (Qwen3.8-Flash-Next-UD-IQ4_XS) vs frozen v11@32a68f07a: CPU 3/3 BIT-EXACT (max_abs_diff=0.0, identical SHA-256).
+  - Real ggml-org Qwen4-35B-A3B-Q8_0 (49.00 GB, 3 shards + 2.01 GB MTP): CPU smoke PASS (load 12.75s); MI210 ROCm0 HIP smoke PASS (-ot per_layer_token_embd.weight=CPU, load 8.69s, token-identical to CPU); standalone MTP layer-40 draft PASS; tokenizer parity 28/28 EXACT vs tokenization_qwen4.py.
+- Evidence: epyc-inference-research@2c6da206a (data/qwen4-bringup-20261204/{p1_qwen4_oracle_cpu.json, p1_qwen4_hip_vs_cpu_f16.json, p1_flash_next_2d_cpu.json, p1_real_q8_tokenizer_parity.json, p1_real_q8_load_receipt.json}).
