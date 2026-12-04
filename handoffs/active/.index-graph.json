@@ -203,10 +203,10 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-04T09:46:40Z",
+  "generated_at": "2026-12-04T09:53:07Z",
   "inflow_summary": {
-    "closed_48h": 348,
-    "closed_7d": 717,
+    "closed_48h": 349,
+    "closed_7d": 718,
     "followup_48h": 113,
     "followup_7d": 157,
     "intake_48h": 60,
@@ -722,8 +722,8 @@
       "handoff": "speculative-decoding.md",
       "id": "INF-50",
       "inflow": {
-        "closed_48h": 16,
-        "closed_7d": 30,
+        "closed_48h": 17,
+        "closed_7d": 31,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 10,
@@ -1135,9 +1135,9 @@
       "blocked_by": [
         "RTG-58"
       ],
-      "closed": 218,
-      "closed_in_file": 106,
-      "dispatchable": 20,
+      "closed": 219,
+      "closed_in_file": 107,
+      "dispatchable": 19,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "deepseek-v41-flash-evaluation.md",
@@ -1150,7 +1150,7 @@
         "intake_48h": 11,
         "intake_7d": 14,
         "open_followup_backed": 6,
-        "open_intake_backed": 14,
+        "open_intake_backed": 13,
         "recent_followups": [],
         "recent_intakes": [
           {
@@ -1207,7 +1207,7 @@
       },
       "last_advanced": "2026-12-04",
       "next_action": "Finish C24-MOE-CACHE-CPUSHARE-SMOKE paired verdict (POST1129-DS41-RECHECK & MOE-CACHE-KEEP-ELDR-1 CLOSED)",
-      "open": 20,
+      "open": 19,
       "priority": 0.6069,
       "priority_basis": {
         "basis": "T6 inference-ready best open item (I): DS41-W5d \u2014 1017 baseline + MUL_MAT_ID premise microbench (operator choice \"1017-only + mic",

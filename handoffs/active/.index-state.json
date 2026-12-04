@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 11,
       "oldest_advance": "2026-12-01",
-      "open": 170
+      "open": 169
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -611,8 +611,8 @@
     "deepseek-v41-flash-evaluation.md": {
       "archived_closed": 112,
       "blocked": 0,
-      "closed": 218,
-      "closed_in_file": 106,
+      "closed": 219,
+      "closed_in_file": 107,
       "guarded": 0,
       "inflow": {
         "closed_48h": 88,
@@ -622,7 +622,7 @@
         "intake_48h": 11,
         "intake_7d": 14,
         "open_followup_backed": 6,
-        "open_intake_backed": 14,
+        "open_intake_backed": 13,
         "recent_followups": [],
         "recent_intakes": [
           {
@@ -678,7 +678,7 @@
         ]
       },
       "last_advanced": "2026-12-04",
-      "open": 20,
+      "open": 19,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1638,8 +1638,8 @@
       "frozen": 1,
       "guarded": 0,
       "inflow": {
-        "closed_48h": 16,
-        "closed_7d": 30,
+        "closed_48h": 17,
+        "closed_7d": 31,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 10,

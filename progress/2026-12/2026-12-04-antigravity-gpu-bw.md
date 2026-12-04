@@ -104,3 +104,11 @@
 - **`SPEC-CONF.1` [x]: DONE — Step 1 PASS + Step 2 FUTILITY (MI210, default-off retained):** `epyc-inference-research@72cb79f13` (`data/c26-campaign-20261130/SPEC-CONF-2-MI210.json`; `Qwen3.8-27B-Q8_0` + `DFlash2-Q8_0`; `-np 4`). Phase 0 `np=1` bit-identity PASS; Phase 1 verify-cost flatness PASS (`T_ratio=1.824`); Phase 2 5-pair ABBA: `conf_budget16` `0.982x` (`-1.80%`), `conf_budget12` `0.968x` (`-3.18%`). Terminal closure; flag not promoted.
 - **P4 hybrid static scorer receipt:** `epyc-inference-research@29d6831f7` (`DS41-VERIFY-3-HYBRID-STATIC-SCORER.json`): `783.36 us` PCIe vs `37.60 us` DDR5, break-even `21` uses. `static_hot_moepic` / `static_hot_greedy` rank #1-#2 over `whole_layer_ncmoe`; `on_demand_pcie_lru` closed across 4-24 GiB.
 - **MI210 scheduling:** `task-1350` (`v12_li_mfma_mi210.py`) took MI210 with `0.0s` wait.
+
+## Checkpoint — P4 DS41-VERIFY-3-HYBRID-STATIC-PARITY-1 closed (2026-12-04 S1)
+
+
+
+- **`DS41-VERIFY-3-HYBRID-STATIC-PARITY-1` [x]: DONE (Part 1 + Part 2).** Scorer: `epyc-inference-research@f19a9f66c` (receipt `29d6831f7`, `DS41-VERIFY-3-HYBRID-STATIC-SCORER.json`, `20/20` pytest PASS). Kernel: `llama.cpp` `s1-p4-cafe7-20261204@6f5f52c3e` (8 files `+1020/-3`; `libggml-hip.so`, `llama-bench`, `test-cafe7-seqmoe` built cleanly); MXFP4 exact parity `384/384` rows, top-6 merge `46,080/46,080` bit-identical, free-route KLD `0.091516`, `SeqMoE` slot pool `200` epoch swaps address-invariant, `200/200` in-flight commits refused. `[belief: cc]`
+
+- **Build log:** `s1-moe-mmq-20261204@db6e603d6` (`#31047 + #32067`, 6 files `+235/-172`; `libggml-hip.so` + `llama-bench` + `test-backend-ops` built cleanly).
