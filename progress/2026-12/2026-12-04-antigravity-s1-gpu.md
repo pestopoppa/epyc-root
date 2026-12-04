@@ -217,3 +217,14 @@
 - **rocprofv3 Qwen4 np=1:** GPU 553.49 ms = 8.648 ms/tok (-23.8% vs 726.8 ms; 436.6 GB/s GPU eff BW). Launches/tok 622.7 (-73.3% vs 2,333 baseline). 0 k_q4hc_combine launches remain.
 - **Next:** Wave 10B (single-launch 9-slot MoE+shexp mega-kernel, 0 spills, building now); Wave 10A (Codex Sol k_q4hc_mix8<Q8_0> 22.43 us -> <=12 us); Wave 10C (FA256 48 GB/s -> 300+ GB/s).
 - Receipt: `/mnt/raid0/llm/tmp/s1-q4-fuse/w9d_gate/w9d_receipt.json`. Checkboxes unchanged.
+
+## Wrap-Up #20 — Wave 10B DECLINED on rocprofv3; champion 6ede0b1fc Qwen3.6 tg128 178.88 t/s record (base 6ede0b1fc)
+
+- **Wave 10B (k_moe_fused_gu_down_q8, single-launch 9-slot MoE mega-kernel):** gates PASS. P8 8/8. -0.000000 KLD on Qwen3.6 (10k tok) and Qwen4 (5k tok). Launches/tok 584.2 on Q4.
+- **Decision: DECLINED and reverted to champion 6ede0b1fc.** The 1,152-wave phase-1 occupancy (vs 4,608 waves for 2-launch) made the 1-launch path slower than 7D-R1.
+  - Q4: 32.63 vs 31.04 us per kernel (+7.49 ms GPU, 553.49 -> 560.98 ms).
+  - Q36: 33.46 vs 31.28 us (+33.80 ms GPU, 413.42 -> 447.22 ms).
+- **Champion 6ede0b1fc Qwen3.6 llama-bench tg128: 178.88 ± 1.20 t/s** (new record). 584.0 GB/s whole-model effective HBM BW = 46.7% of MI210 ceiling; +20.1% vs pre-Wave-6 148.92 t/s.
+- ABBA tg128 (Qwen3.6, off/mega/off): 172.92 / 176.53 / 178.88 t/s. Qwen4 (off/mega/off): 102.43 / 128.11 / 128.41 t/s.
+- **Next:** d32k 6-cell baseline on champion 6ede0b1fc, while Wave 10A (Codex Sol, high effort: k_q4hc_mix8<Q8_0> 22.43 us -> <=12 us) and Wave 10C (Opus, high effort: FA256 48 GB/s -> 250+ GB/s at d1k and d32k) finish.
+- Receipt: `/mnt/raid0/llm/tmp/s1-q4-fuse/w10b_gate/w10b_receipt.json`. Checkboxes unchanged.
