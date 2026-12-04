@@ -337,3 +337,10 @@
   - **Qwen3.6:** `tg128@d1024` **193.58 ± 0.26 / 193.54 ± 0.14 t/s** vs `185.17 / 185.92` OFF (**+8.0 t/s / +4.3%**); **632.0 GB/s = 50.6% of MI210 1,250 GB/s ceiling**. `rocprofv3` launches `36,846 -> 34,961` (`-29 launches/tok`; 1,885 triple GEMVs at `10.06 us` eliminated `q8m1_gemv_pair` from top-15); total GPU time `714.88 ms` (all-time low).
   - **Qwen4:** `tg128@d1024` **143.62 ± 2.13 t/s** (**542.3 GB/s** whole-model eff HBM BW, **2.14x** unfused 67.1 t/s); total GPU time `917.58 ms` (all-time low).
 - **Receipt:** EIR@67c53924e. **In parallel:** Wave 14B-Fix (HIP-graph-safe all-WG `mix8/cmix8`) finishing.
+
+## Wrap-Up #33 — S1 Pure-GPU Wave 14B-Fix Split Discovery & Qwen4 Record 145.34 t/s; EIR@704da7c4f
+
+- **Champion `5eca1729e` (`W14B=0`) new all-time Qwen4 record:** `tg128@d1024` **145.34 ± 1.47 t/s** (**548.8 GB/s** whole-model eff HBM BW, **2.17x** unfused 67.1 t/s); total GPU time **908.48 ms** (all-time low).
+- **Wave 14B-Fix** (ordinary launch + atomic generation barrier): HIP-graph replay 0 faults; P8 8/8; Q4 5k-tok KLD `-0.000000`; `T=1` greedy 32-tok exact parity.
+- **`rocprofv3` split:** BF16 `21.37 -> 19.56 us` (**-1.81 us / -8.5%** win); Q8_0 `15.12 -> 17.76 us` (+2.64 us regression). Narrowed to BF16-only; ABBA on MI210 in progress.
+- **Receipt:** EIR@704da7c4f. **In parallel:** Wave 16B (3-way piggyback GEMV extension to Q4 + remaining 11 Q36 layers) running.
