@@ -23,3 +23,11 @@
 - Caveat: 23.10% is whole-run attention across trunk + suffixes, not trunk-only.
 - Decision: KPF-50 remains [ ] open for cascade-attention design/gating; not closed as <20%.
 - Evidence: epyc-inference-research@abd58279d (data/kpf50-mi210-20261204/kpf50_rocprof_receipt.json, kpf50_top30_kernels.csv).
+
+## Wrap-up #4 — SPEC-ID-NOISE-2 Arm C (MI210) EQUAL_HASHES (box stays open for Arm D)
+
+- Run: Qwen3.8-27B-Q8_0 + Qwen3.8-27B-DFlash2-Q8_0, `--spec-type draft-dflash --spec-draft-n-max 7`, unified v12 candidate s1-v12-candidate-20261204@582d798bb with `LLAMA_CB_EVAL_NODE_HASH` hook; 2 launches L0 vs L1 across the 3 DF2-13 prompts.
+- Rows: bcb_BigCodeBench/439 [146,386 cb_eval rows]; math500_Intermediate Algebra_00036 [123,622 rows]; olympiadbench_algebra_2818 [146,386 rows].
+- Verdict: EQUAL_HASHES; all_equal=true; tokens_equal=true; first_divergence=null for all 3; stop_on_futility=true (equal node hashes per Arm C stop rule).
+- Evidence: epyc-inference-research@216f42c92, data/c26-campaign-20261130/SPEC-ID-NOISE-2-ARM-C-MI210-v12.json.
+- SPEC-ID-NOISE-2 checkbox left `[ ]`; Arm D (CPU quarter, Qwen3-4B) or operator closure still outstanding.

@@ -1475,22 +1475,22 @@
       "closed_in_file": 110,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 92,
-        "churn_7d": 110,
+        "churn_48h": 93,
+        "churn_7d": 111,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 52,
-          "ticked": 40,
+          "ticked": 41,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 54,
-          "ticked": 56,
+          "ticked": 57,
           "transferred_folded": 0
         },
-        "closed_48h": 40,
-        "closed_7d": 56,
+        "closed_48h": 41,
+        "closed_7d": 57,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 6,
@@ -1498,6 +1498,15 @@
         "open_followup_backed": 6,
         "open_intake_backed": 10,
         "recent_churns": [
+          {
+            "date": "2026-12-04",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "41b3f79c04dd2336bf43efeaa0d12848a745f23c",
+            "text": "DS41-KV.1 \u2014 Compressed-plane KV type A/B on the DS41 port (intake-2116#record, intake-2122#recor\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-04",
             "dest": null,
@@ -1559,15 +1568,6 @@
             "kind": "removed_declined",
             "sha": "b8f56e0f0d99e98f1d004f4794173092abe8ec88",
             "text": "DS41-B5 \u2014 Attention deltas: sliding window 128, cross-layer KV sharing, indexer sharing,",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": "DS41-W-13",
-            "kind": "removed_declined",
-            "sha": "b8f56e0f0d99e98f1d004f4794173092abe8ec88",
-            "text": "DS41-K1 \u2014 Cross-workload admission of the ported branch vs v10 on the current CPU roles,",
             "window_48h": true
           }
         ],

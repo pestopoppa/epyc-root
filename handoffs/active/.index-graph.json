@@ -213,25 +213,25 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-04T16:05:53Z",
-  "head_sha": "990f99db7848bf5ca98be327d13bf18b3e93d467",
+  "generated_at": "2026-12-04T16:22:29Z",
+  "head_sha": "41b3f79c04dd2336bf43efeaa0d12848a745f23c",
   "inflow_summary": {
-    "churn_48h": 403,
-    "churn_7d": 1148,
+    "churn_48h": 404,
+    "churn_7d": 1149,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 100,
-      "ticked": 260,
+      "ticked": 261,
       "transferred_folded": 43
     },
     "churn_breakdown_7d": {
       "completed_archive": 285,
       "removed_declined": 135,
-      "ticked": 685,
+      "ticked": 686,
       "transferred_folded": 43
     },
-    "closed_48h": 260,
-    "closed_7d": 970,
+    "closed_48h": 261,
+    "closed_7d": 971,
     "followup_48h": 69,
     "followup_7d": 152,
     "intake_48h": 46,
@@ -2219,22 +2219,22 @@
       "handoff": "deepseek-v41-flash-evaluation.md",
       "id": "INF-77",
       "inflow": {
-        "churn_48h": 92,
-        "churn_7d": 110,
+        "churn_48h": 93,
+        "churn_7d": 111,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 52,
-          "ticked": 40,
+          "ticked": 41,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 54,
-          "ticked": 56,
+          "ticked": 57,
           "transferred_folded": 0
         },
-        "closed_48h": 40,
-        "closed_7d": 56,
+        "closed_48h": 41,
+        "closed_7d": 57,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 6,
@@ -2242,6 +2242,15 @@
         "open_followup_backed": 6,
         "open_intake_backed": 10,
         "recent_churns": [
+          {
+            "date": "2026-12-04",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "41b3f79c04dd2336bf43efeaa0d12848a745f23c",
+            "text": "DS41-KV.1 \u2014 Compressed-plane KV type A/B on the DS41 port (intake-2116#record, intake-2122#recor\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-04",
             "dest": null,
@@ -2303,15 +2312,6 @@
             "kind": "removed_declined",
             "sha": "b8f56e0f0d99e98f1d004f4794173092abe8ec88",
             "text": "DS41-B5 \u2014 Attention deltas: sliding window 128, cross-layer KV sharing, indexer sharing,",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": "DS41-W-13",
-            "kind": "removed_declined",
-            "sha": "b8f56e0f0d99e98f1d004f4794173092abe8ec88",
-            "text": "DS41-K1 \u2014 Cross-workload admission of the ported branch vs v10 on the current CPU roles,",
             "window_48h": true
           }
         ],
