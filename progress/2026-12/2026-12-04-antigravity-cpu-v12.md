@@ -8,3 +8,12 @@
   - `test-sampling`: **PASS**.
   - `test-backend-ops -b CPU`: **2,882/2,882 PASS** (0 failures).
 - **Next:** Stacking +19 additional cross-family audited-CLEAN patches (`OPT-287, 302, 303, 307, 309..313, 315, 316, 318..325`) -> **SUPER-230** (`build-w13-exp`), plus live 48T 5-model + DS41F spec-verify & parity gates PID-chained on Nodes 2+3 (`48-95`, ports `18487-18493`). Production kernel `/mnt/raid0/llm/kernels/production/cpu` remains untouched.
+
+### Live 48T Benchmark Chain #9 Complete — OPT-15 (DS41F) & OPT-16 (Qwen3.8-27B) Ablation (2026-12-04)
+- **Receipt:** `epyc-inference-research` `ab7791a32` (`data/ds41-verify-20261204/opt15_opt16_48t_chain9_receipt.json`), Nodes 2+3 (`48-95`, `--interleave=2,3`, `-t 48 -fa 1 -r 2`).
+- **DS41F (`opt15_ds41f`):**
+  - `arm0_off` (`GGML_IQK=1 GGML_IQK_MXFP4=1 GGML_IQK_MXFP4_PRIV_QUANT=1`): `pp512 = 199.85 tok/s`, `pp2048 = 167.73 tok/s`, **`tg128 = 13.78 tok/s`** (+17.6% vs stock `11.72 tok/s` baseline!).
+  - `arm1_engram_fwht` (`+ GGML_CPU_ENGRAM_AVX512=1 GGML_CPU_FWHT_AVX512=1`): `pp512 = 200.50` (+0.32%), `pp2048 = 163.62` (-2.45%), `tg128 = 12.92` (-6.27%). **Empirical guard:** keep Engram/FWHT AVX-512 flags OFF in default DS41F profile.
+- **Qwen3.8-27B-Q8_0 (`opt16_qwen38`):**
+  - `arm0_off` (`GGML_CPU_GDN_CONV_L2_FUSE=1`): `pp4 = 15.73`, `pp512 = 123.61`, `pp2048 = 125.93`, `tg64 = 4.10 tok/s`.
+  - `arm1_gdn_t4` (`+ GGML_CPU_GDN_CONV_T4=1`): `pp512 = 127.39` (**+3.06%**), `tg64 = 4.11` (+0.41%), `pp2048 = 125.05` (-0.70%), `pp4 = 15.54` (-1.25%).
