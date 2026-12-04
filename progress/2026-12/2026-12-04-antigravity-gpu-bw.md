@@ -92,3 +92,9 @@
   - `B1` (reasoning ON, BF16 drafter, `168/200` DONE): mean **`4.244`** (`0.884x` card; `drafter_precision` factor = **`-0.067`**). Q8_0 quant is NOT the gap; reasoning ON accounts for ~95% of the drop.
   - Receipt: `repos/epyc-inference-research/data/c26-campaign-20261130/DF2-CARD-CONFORMANCE-1.json` (not present in this worktree; `repos/` submodule not checked out here). Box stays `[ ]` OPEN until the final 32 `B1` items finish (`600/600`).
 - **MI210 live now (`0.0s` wait, 7th consecutive zero-gap handoff):** `task-1225` (`SPEC-PIT.1` resume from `plain-c2` traj #8).
+
+## Checkpoint — SPEC-PIT.1 PASS (2026-12-04 S1)
+
+- **`SPEC-PIT.1` [x] PASS (MI210, 3/3 cells):** `epyc-inference-research@927efdbce` (`data/c26-campaign-20261130/SPEC-PIT-1-MI210.json`; `v11` `32a68f07a`; `Qwen3.8-27B-Q8_0` + `DFlash2-Q8_0`; `-np 4`). Cell0 `(T=1.0, top_p=1.0)` 128/128 traj, 131,072 tok each, `ks_2samp p=0.610`, accept 22.32% → PASS. Cell1 `(T=1.0, top_p=0.95)` 128/128, `ks_2samp p=0.832`, accept 22.93% → PASS. Cell2 `(T=4.0, top_p=0.95)` 104/94 valid (24/34 `v11` raw-`/completion` chat-parser HTTP 500s on high-temp trajectories; bug fixed post-`v11` at `c1f2d3daa`), `ks_2samp p=0.279`, accept 2.75% → PASS. Support violations 0/0 in all cells.
+- **P6 MI210 hybrid runner hardened & pushed:** `epyc-inference-research@bbb3eb372` (`13/13` pytest PASS, DSpark flags verified against `arg.cpp`, built-in 512-round `DS41-CONF.1` live capture).
+- **MI210 scheduling:** `task-1310` (`v12_df2_conv_fuse_mi210.py`) took MI210 with `0.0s` wait, exited `NO_FIRE` (investigating `dflash.cpp` conv graph matcher); `task-1339` (`spec_conf_2_mi210.py`) immediately took MI210 with `0.0s` wait.
