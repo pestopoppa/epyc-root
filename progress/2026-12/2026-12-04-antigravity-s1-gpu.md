@@ -294,3 +294,11 @@
 - **Qwen3.6 MTP d1k:** d=1 167.57 (85.5% acc), d=2 182.02 (74.4%), d=3 189.33 (64.6%).
 - **Receipts:** EIR@3c7da9c75 (`q36_b0ed9220c_p3_matrix.json`, `q36_b0ed9220c_mtp.json`). Checkboxes unchanged.
 - **Next:** Wave 14A (`shexp T=2..4`), Wave 14B (cooperative all-WG `mix8/cmix8`), Wave 14C (64-WG fused `router+topk`) building now for MI210 gate + ablation, including `13C cmix6` Q4 MTP check.
+
+## Wrap-Up #27 — S1 Pure-GPU Wave 14 Diagnostic & Clean Champion `d220e0754`; EIR@ec8a4366e
+
+- **Clean 7-lever bit-exact Champion** committed at `d220e0754`. Wave 13C `cmix6` cleanly reverted: MTP ablation showed it cost **-11.8 t/s** on Q4 MTP d=3 (`138.61 -> 126.81 t/s`).
+- **Wave 14A (`shexp_t24`)**: large MTP gains — Q4 d=2 `129.2 -> 146.2 t/s` (+13.1%), d=3 `119.7 -> 138.6 t/s` (+15.8%); Q36 d=2 `183.9 -> 192.9 t/s`, d=3 `174.3 -> 190.5 t/s` (+9.3%). **Held**: strict `-b 4 -ub 4` KLD check caught `T=4` drift (`0.0032` Q36 / `0.0159` Q4). Pending Wave 14A-Fix (in flight) to recover the +15.8% bit-exact.
+- **Wave 14B** (cooperative `mix8/cmix8`) — GPU memory fault; cleanly declined.
+- **Wave 14C** (64-WG fused `router+topk`) — `15.6/15.5 us` vs 2-launch `13.4/12.2 us`; slower; cleanly declined.
+- **Receipt:** EIR@ec8a4366e. **Running in parallel:** Wave 15A (wave64 zero-LDS `out-proj`), Wave 15C (`combine_w7` 1-wave fix + `GDN T==1` state hoist), Wave 14A-Fix.
