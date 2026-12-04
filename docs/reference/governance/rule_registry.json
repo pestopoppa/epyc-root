@@ -92,20 +92,20 @@
   },
   {
    "id": "GIT-D9-COORDINATION-ACK",
-   "rule": "A commit touching scripts/coordination/** carries the operator D9 ack.",
+   "rule": "A commit touching scripts/coordination/** prints a loop-plane notice; an ack is required only with EPYC_D9_ENFORCE=1.",
    "source": {
     "file": "agents/shared/OPERATING_CONSTRAINTS.md",
     "anchor": "Doctrine rulings"
    },
-   "enforcement_class": "hard",
+   "enforcement_class": "soft",
    "enforcement_points": [
     {
      "kind": "git-hook",
      "path": "scripts/hooks/install_git_hooks.sh",
-     "mode": "block"
+     "mode": "warn"
     }
    ],
-   "notes": "Commit-time half of D9; promote_lane.py holds the merge-time half."
+   "notes": "Advisory since RATIFY-20261204-CEREMONY-CUT. promote_lane.py still holds the merge-time half."
   },
   {
    "id": "OPERATOR-APPLY-NO-COPY",

@@ -40,9 +40,13 @@ tokens per turn; 38% of their shell commands were scheduling by hand
   finish the step, checkpoint, and tell the operator a fresh session is due. Do not run 1M-context mains.
 - **Never poll from a main session** (`sleep` / `until` / `while` loops, re-reading flag files). Use one
   blocking call or a background watcher that notifies on completion.
-- **Compute rows: one call.** `scripts/coordination/rowflow/submit_wait.py <spec.json>` publishes, waits,
-  applies the row's verdict rule, files the result and prints one JSON line. Do not hand-read
-  `compute-flags/`. Judgment is needed only when its output says `needs_judgment: true`.
+- **Compute: fixed slices, chained runs, cheap gates first.** No keeper or dispatcher runs while
+  `op-token-dispatcher-restart` is in `handoffs/active/holds.yaml`. Each session owns a fixed hardware
+  slice (cores, GPU, port band: table in `.agents/rules/antigravity-hybrid-fanout.md` §1) and takes
+  `region-lock` only for a whole-host run. Queue runs by chaining each to the previous one's PID
+  (`tail --pid=<PID> -f /dev/null && <next>`): no idle gap, and every exit wakes the session.
+- **Gate ladder before any long run:** microbenchmark + bit-exactness, then the targeted backend/unit
+  tests, then the long A/B. Drop a candidate at the first gate it fails; never re-run a failing smoke.
 - **Every subagent spawn sets model and effort explicitly**, cheapest capable first. Reading, searching,
   log and clerical work never goes to a top-tier model. Width 3–5 concurrent is a ceiling, not a floor.
 - **Checkpoint after every finished task, unprompted,** with one command:
