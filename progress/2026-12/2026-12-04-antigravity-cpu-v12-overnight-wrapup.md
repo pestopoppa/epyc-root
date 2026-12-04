@@ -203,3 +203,14 @@ likely cause is conflict-resolved re-application. Diff before retiring them.
 6. **CH-19**: still open. The fusion-never-engages blocker is unchanged.
 7. Champion promotion of anything from SUPER-230 requires Chain #48 and parity receipts plus a same-binary
    stock-arm A/B for the IQK_MXFP4+PRIV_QUANT DS41F profile. No Wave/OPT generation should resume.
+
+## Addendum (09:34 UTC) — Chain #48 Live 48T Single-Binary SUPER-230 5-Model A/B Complete (`epyc-inference-research@9d7e1c5e6`)
+
+Single-binary live 48T (`--physcpubind=48-95 --interleave=2,3`, `q8_0` KV) `baseline_off` vs `super230_all` / `super225_core` (`data/ds41-verify-20261204/super230_5model_48t_receipt.json`, 0 failures):
+- **DS41F (MXFP4, d=0):** `pp512` `75.51 → 146.32 tok/s` (**+93.8%**, 1.94×), `tg64` `10.52 → 12.09 tok/s` (**+14.85%** on `super230_all`).
+- **Qwen3.8-27B (Q8_0):** `d=0` `pp512` `116.68 → 298.05` (**+155.5%**), `tg64` flat (`-0.54%`); `d=8192` `pp512` `47.78 → 133.21` (**+178.8%**), `tg64` `3.67 → 4.03` (**+9.76%**).
+- **Qwen3.8-Flash-Next:** `d=0` `pp512` `141.41 → 448.60` (**+217.2%**), `tg64` `13.09 → 14.73` (**+12.54%**); `d=8192` `pp512` `152.50 → 400.39` (**+162.6%**), `tg64` **-6.01% / -7.06%** (flag to bisect).
+- **Nemotron-Bolt:** `d=0` `pp512` `121.36 → 355.49` (**+192.9%**), `tg64` `17.52 → 18.09` (**+3.30%**); `d=8192` `pp512` `70.89 → 231.31` (**+226.3%**), `tg64` `15.79 → 17.57` (**+11.28%**).
+- **Inkling-2-Mini (NVFP4):** `d=0` `pp512` `171.73 → 329.50` (**+91.9%**), `tg64` flat (`+0.24%`); `d=8192` `pp512` `77.92 → 111.55` (**+43.2%**), `tg64` **-14.13% / -16.30%** (flag to bisect).
+- **DS41-KV.1 offline stop-rule (`ds41_kv1_offline_audit.json`):** **STOP NVFP4 KV arm** — with default Hadamard rotation, NVFP4 NMSE is `1.21–2.10×` worse than `q4_0` across all 3 distributions at equal 4.5 bpw (`q8_0` NMSE `1.4e-5..1.2e-4`).
+- **DS41-VERIFY-3 (P4) CAFE-7 offline contract:** `ds41_cafe7_hybrid_parity_contract.py` + unit tests landed alongside S1 `f19a9f66c` `moe_cache_keep_eldr.py`.

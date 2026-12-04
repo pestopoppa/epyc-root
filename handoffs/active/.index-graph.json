@@ -203,10 +203,10 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-04T09:31:28Z",
+  "generated_at": "2026-12-04T09:36:10Z",
   "inflow_summary": {
-    "closed_48h": 347,
-    "closed_7d": 716,
+    "closed_48h": 348,
+    "closed_7d": 717,
     "followup_48h": 113,
     "followup_7d": 157,
     "intake_48h": 60,
@@ -722,8 +722,8 @@
       "handoff": "speculative-decoding.md",
       "id": "INF-50",
       "inflow": {
-        "closed_48h": 15,
-        "closed_7d": 29,
+        "closed_48h": 16,
+        "closed_7d": 30,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 10,

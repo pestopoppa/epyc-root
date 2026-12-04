@@ -1638,8 +1638,8 @@
       "frozen": 1,
       "guarded": 0,
       "inflow": {
-        "closed_48h": 15,
-        "closed_7d": 29,
+        "closed_48h": 16,
+        "closed_7d": 30,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 10,
