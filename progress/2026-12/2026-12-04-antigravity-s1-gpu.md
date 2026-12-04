@@ -92,3 +92,11 @@
 - Qwen3.6-35B-A3B-MTP-Q8_0 MI210 E2E vs frozen v11@32a68f07a (`EIR@ff08b9dc2`), t/s: np=1 d1k 152.60 vs 152.21 (+0.3%); np=1 d32k 127.24 vs 124.10 (+2.5%); np=4 d1k 69.15 vs 53.36 (+29.6%); np=4 d32k 18.95 vs 16.18 (+17.1%); np=8 d1k 38.74 vs 32.14 (+20.5%); np=8 d32k 8.21 vs 8.29 (-1.0%); MTP d=0..4 +1.8%..+6.0% (d=3 peak 180.24 vs 176.99, AL 2.92).
 - Qwen4 default-PLE vs explicit `-ot` (host-mmapped PLE): identical HBM (36.24 GiB np=1 d1k). np=1 d1k 75.62 vs 71.08 (+6.4%); np=1 d32k 60.46 vs 50.34 (+20.1%); np=4 d1k 29.37 vs 25.94 (+13.2%); np=4 d32k 7.42 vs 7.02 (+5.8%). Evidence: `epyc-inference-research@4f97521b7` (`data/qwen4-bringup-20261204/qwen4_mi210_matrix_default_ple.json`).
 - Checkbox `QWEN4-35B-MI210-CPU-BRINGUP-AND-KLD-1` stays `[ ]` (S2 CPU arm and BF16-ref KLD still open). Kernel-champion coordination note added; no checkboxes flipped.
+
+## Wrap-up #9 — v12 gate receipt confirmation + Qwen4 unified matrices / launch-overhead root cause (boxes unchanged)
+
+- `v12_mi210_gate_receipt.json` backend-ops parser repaired (trailing whitespace/ANSI regex); confirms 100/100 tests passed on ROCm0 (TOPK_QSA 4/4 + LIGHTNING_INDEXER 96/96, 0 FAIL). Raw log `v12_backend_ops.log` sha256 `66f6ed53840c...`, pushed in `epyc-inference-research@2039fcb6e`.
+- Unified v12 (`9811e364a`) Qwen4-35B-A3B-Q8_0 MI210, default PLE: np=1 d1k 74.87, d32k 60.34 t/s; np=4 d1k 28.52, d32k 7.30 t/s. Default-PLE MTP d=1..4 identical AL 1.95..2.92, 56.3..63.6 t/s vs d=0 74.36 t/s.
+- rocprofv3 64-tok decode root cause (apples-to-apples): Qwen4 2,333 tiny kernel launches/tok (16.43 ms/tok, ~73% micro-op dispatch floor) vs Qwen3.6 609 launches/tok (7.29 ms/tok). Heavy MoE/attn GEMVs are only ~27% (~4.4 ms/tok).
+- Bulk 3-track HIP fusion wave (Track A HC, Track B GDN/MoE/Norm reuse, Track C PLE/QSA tails) built cleanly in `experimental/s1-qwen4-hip-fuse-20261204`; gating now.
+- Evidence: `epyc-inference-research@a543a720d` & `@2039fcb6e`. Checkboxes unchanged (`QWEN4-35B-MI210-CPU-BRINGUP-AND-KLD-1` stays `[ ]`).
