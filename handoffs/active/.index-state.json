@@ -4,7 +4,7 @@
       "blocked": 3,
       "handoffs": 11,
       "oldest_advance": "2026-12-01",
-      "open": 167
+      "open": 173
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -515,10 +515,10 @@
         "closed_7d": 45,
         "followup_48h": 3,
         "followup_7d": 5,
-        "intake_48h": 0,
-        "intake_7d": 9,
+        "intake_48h": 1,
+        "intake_7d": 10,
         "open_followup_backed": 5,
-        "open_intake_backed": 0,
+        "open_intake_backed": 1,
         "recent_followups": [
           {
             "date": "2026-12-02",
@@ -553,6 +553,16 @@
         ],
         "recent_intakes": [
           {
+            "date": "2026-12-04",
+            "id": "DS41-VERIFY-2-CPU-MXFP4-NUMA-1",
+            "intakes": [
+              "intake-3421",
+              "intake-3411",
+              "intake-3406"
+            ],
+            "title": "[non-inference] Audit and harden exact CPU DS41F verification paths (`epyc-llama@32a68f07a`): (1\u2026"
+          },
+          {
             "date": "2026-12-01",
             "id": "CPU-SUMROWS-MT-AVX512-1",
             "intakes": [],
@@ -583,21 +593,11 @@
               "intake-3076"
             ],
             "title": "[inference] Measure paired `GGML_NOHUGEPAGE=0|1` plus size-thresholded `MADV_NOHUGEPAGE` (`< 32 \u2026"
-          },
-          {
-            "date": "2026-11-30",
-            "id": "C24-ZEN5-Q80-IQ4XS-SIMD-SCALES",
-            "intakes": [
-              "intake-3085",
-              "intake-3075",
-              "intake-3054"
-            ],
-            "title": "[inference] Eliminate the `iqk_gemm_kquants.cpp:1422` (`mul_mat_iq4_xs_r8_q8_k`) stack-union sto\u2026"
           }
         ]
       },
       "last_advanced": "2026-12-03",
-      "open": 5,
+      "open": 6,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -606,7 +606,7 @@
       },
       "row_id": "INF-70",
       "state": "active",
-      "total": 210
+      "total": 211
     },
     "deepseek-v41-flash-evaluation.md": {
       "archived_closed": 112,
@@ -619,53 +619,64 @@
         "closed_7d": 104,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 3,
-        "intake_7d": 6,
+        "intake_48h": 7,
+        "intake_7d": 10,
         "open_followup_backed": 6,
-        "open_intake_backed": 11,
+        "open_intake_backed": 15,
         "recent_followups": [],
         "recent_intakes": [
           {
+            "date": "2026-12-04",
+            "id": "DS41-VERIFY-0-SPECFIT-AUDIT-1",
+            "intakes": [
+              "intake-3425",
+              "intake-3411",
+              "intake-3410"
+            ],
+            "title": "[non-inference] Repair the confirmed live SpecFit depth-4 unreachability bug (`epyc-llama@32a68f\u2026"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "DS41-VERIFY-1-CENSUS-ORACLE-1",
+            "intakes": [
+              "intake-3426",
+              "intake-3421",
+              "intake-3401"
+            ],
+            "title": "[non-inference] Build the offline DS41F verify-route census and exact-route oracle over retained\u2026"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "DS41-VERIFY-3-HYBRID-STATIC-PARITY-1",
+            "intakes": [
+              "intake-3418",
+              "intake-3415",
+              "intake-3414"
+            ],
+            "title": "[non-inference] Upgrade `epyc-inference-research/scripts/benchmark/moe_cache_keep_eldr.py` and t\u2026"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "DS41-VERIFY-0-LIVE-COST-CALIB-1",
+            "intakes": [
+              "intake-3425",
+              "intake-3411",
+              "intake-3410"
+            ],
+            "title": "[inference] Run a bounded same-era (`preflight_membw.sh`, pinned chat-template dates per `intake\u2026"
+          },
+          {
             "date": "2026-12-03",
             "id": "DS41-INDEXER-MASK-MEM-1",
             "intakes": [
               "intake-3337"
             ],
             "title": "[non-inference] Audit epyc-llama src/models/deepseek4.cpp:703-729 (build_top_k_mask) and indexer\u2026"
-          },
-          {
-            "date": "2026-12-03",
-            "id": "DS41-INDEXER-MASK-MEM-1",
-            "intakes": [
-              "intake-3337"
-            ],
-            "title": "[non-inference] Audit epyc-llama src/models/deepseek4.cpp:703-729 (build_top_k_mask) and indexer\u2026"
-          },
-          {
-            "date": "2026-12-02",
-            "id": "MOE-CACHE-RANKSERVE-1",
-            "intakes": [],
-            "title": "[non-inference] Extend epyc-inference-research/scripts/benchmark/moe_cache_keep_eldr.py (506ed2f\u2026"
-          },
-          {
-            "date": "2026-12-01",
-            "id": "MOE-CACHE-KEEP-ELDR-1",
-            "intakes": [],
-            "title": "[non-inference] Offline-fit KEEP's GCV-regularized ridge predictor r_p T (<15 ms/layer) WITHOUT \u2026"
-          },
-          {
-            "date": "2026-11-30",
-            "id": "DS41-INDEXER-MEMBILL-1",
-            "intakes": [
-              "intake-3218",
-              "intake-3201"
-            ],
-            "title": "[non-inference] Adopt `int32[512]` + 1-bit candidate-block chunked CSA2 indexer (`<=2 GiB` cap),\u2026"
           }
         ]
       },
       "last_advanced": "2026-12-03",
-      "open": 17,
+      "open": 21,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -674,7 +685,7 @@
       },
       "row_id": "INF-77",
       "state": "active",
-      "total": 234
+      "total": 238
     },
     "engineering-hygiene-backlog.md": {
       "archived_closed": 317,
@@ -1629,27 +1640,21 @@
         "closed_7d": 29,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 7,
-        "intake_7d": 13,
+        "intake_48h": 8,
+        "intake_7d": 14,
         "open_followup_backed": 5,
-        "open_intake_backed": 10,
+        "open_intake_backed": 11,
         "recent_followups": [],
         "recent_intakes": [
           {
-            "date": "2026-12-03",
-            "id": "INF50-SPEC-REPLAY-LIVELOCK-AUDIT-1",
+            "date": "2026-12-04",
+            "id": "DS41-VERIFY-4-COST-CONTROLLER-SPEC-1",
             "intakes": [
-              "intake-3361"
+              "intake-3430",
+              "intake-3429",
+              "intake-3427"
             ],
-            "title": "[non-inference] Audit epyc-llama tools/server/server-context.cpp (:31, :2967-2969, :3932, :4130-\u2026"
-          },
-          {
-            "date": "2026-12-03",
-            "id": "INF50-FREELONG-DISTANCE-DIAG-1",
-            "intakes": [
-              "intake-3358"
-            ],
-            "title": "[inference] Add a needle-distance vs acceptance diagnostic sweep (d4k, d8k, d16k, d32k) to the I\u2026"
+            "title": "[non-inference] Build an offline exact-routing-only SpecFit controller & zero-training baseline \u2026"
           },
           {
             "date": "2026-12-03",
@@ -1668,17 +1673,25 @@
             "title": "[inference] Add a needle-distance vs acceptance diagnostic sweep (d4k, d8k, d16k, d32k) to the I\u2026"
           },
           {
-            "date": "2026-12-02",
-            "id": "SPEC-PARD-ALPHA-CPU-CHECK-1",
+            "date": "2026-12-03",
+            "id": "INF50-SPEC-REPLAY-LIVELOCK-AUDIT-1",
             "intakes": [
-              "intake-3332"
+              "intake-3361"
             ],
-            "title": "[inference] Measure token acceptance (alpha) of AMD-AGI/PARD checkpoints (PARD-Qwen3-0.6B / PARD\u2026"
+            "title": "[non-inference] Audit epyc-llama tools/server/server-context.cpp (:31, :2967-2969, :3932, :4130-\u2026"
+          },
+          {
+            "date": "2026-12-03",
+            "id": "INF50-FREELONG-DISTANCE-DIAG-1",
+            "intakes": [
+              "intake-3358"
+            ],
+            "title": "[inference] Add a needle-distance vs acceptance diagnostic sweep (d4k, d8k, d16k, d32k) to the I\u2026"
           }
         ]
       },
       "last_advanced": "2026-12-04",
-      "open": 14,
+      "open": 15,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1687,7 +1700,7 @@
       },
       "row_id": "INF-50",
       "state": "active",
-      "total": 384
+      "total": 385
     },
     "speech-and-multimodal.md": {
       "archived_closed": 121,
