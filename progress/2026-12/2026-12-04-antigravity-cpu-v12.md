@@ -31,3 +31,5 @@
 - [x] P2 DS41-VERIFY-1-CENSUS-ORACLE-1 (epyc-inference-research@10ea5a4c3): 12/12 pytest + ruff; 40 learned MoE / 0 hash layers; C(d) fit max |resid| 0.62%; NO-GO on >5% trained-predictor gate (+2.17% @ alpha=0.75, <=4.10% all alpha). Caveats: spec_accepted=255 routing-only; configured DDR5 inputs.
 - [x] P5 DS41-VERIFY-4-COST-CONTROLLER-SPEC-1 (epyc-inference-research@4fdfc976d): 22/22 pytest + ruff; 0 extra syncs, 26-565 us overhead; NO_GO (-2.3% to -13.4% vs static SpecFit).
 - Open progress logged: DS41-CONF.1 (d=1 512r AUC 0.8788; n_max=4 queued), DS41-CED.1 (spike bee9ade4a; checkpoint run OOM 137), DS41-W8b (8a1ebf912; RSS 2.00x->1.00x; live VmHWM A/B queued), CH-19 (2cf4169d9; offline gate PASS; A3B live screen queued).
+- P6 CPU-only DS41-VERIFY-0-LIVE-COST-CALIB-1 fixed sweep (`epyc-inference-research@5fcc53d9b`, 12 arms x 10 reps): box stays `[ ]`; all DSpark arms futile, verdict INCONCLUSIVE_CV_GATE (d32k d1/d2 contention); S1 MI210 hybrid arm pending.
+- CH-19 [x] closure, DECLINE_KEEP_DEFAULT_OFF (`epyc-inference-research@0e550a852`): live 48T A3B tg128 -3.08%, pp512 -0.88%; lever stays default-OFF.

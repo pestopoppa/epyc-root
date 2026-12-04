@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 11,
       "oldest_advance": "2026-12-03",
-      "open": 166
+      "open": 165
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -467,7 +467,7 @@
         },
         "closed_48h": 9,
         "closed_7d": 23,
-        "followup_48h": 1,
+        "followup_48h": 0,
         "followup_7d": 9,
         "intake_48h": 2,
         "intake_7d": 3,
@@ -555,7 +555,7 @@
             "title": "[non-inference] Implement the completed `MHS-13` design addendum in `epyc-orchestrator/scripts/a\u2026",
             "ts": "2026-12-02T13:23:05+00:00",
             "via": "docs(harness): file approved unified harnessing roadmap ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-01",
@@ -890,22 +890,22 @@
       "closed_in_file": 15,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 15,
+        "churn_48h": 6,
+        "churn_7d": 16,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 15,
+          "ticked": 16,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 15,
+        "closed_48h": 6,
+        "closed_7d": 16,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -913,6 +913,15 @@
         "open_followup_backed": 23,
         "open_intake_backed": 11,
         "recent_churns": [
+          {
+            "date": "2026-12-04",
+            "dest": null,
+            "id": "HARNESS-COST-LEDGER-AND-TOOLCAP-AB-1",
+            "kind": "ticked",
+            "sha": "43f7142e3661d5d62a762499e3191707e9defd46",
+            "text": "[non-inference] Add a per-task harness cost ledger (prompt, tool-output and reasoning tokens) an\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-03",
             "dest": null,
@@ -975,15 +984,6 @@
             "sha": "e5a6595f1f5176f31e19fef8968429b810eca5e2",
             "text": "TB-SEM-1 \u2014 Run and interpret a finite native thinking-budget semantics probe before deciding the\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-01",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "3ec1d9b946bdf399de5d1872dada49129a361f5e",
-            "text": "TB-6-exec-followups (GPU-owned) \u2014 remaining scope: (d) per-model kv_bytes/token for every GPU-re\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -1013,7 +1013,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-03",
+      "last_advanced": "2026-12-04",
       "needs_owner": 1,
       "open": 34,
       "owner_index": "routing-and-optimization-index.md",
@@ -1701,22 +1701,22 @@
       "closed_in_file": 24,
       "guarded": 1,
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 25,
+        "churn_48h": 6,
+        "churn_7d": 26,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 1,
           "removed_declined": 1,
-          "ticked": 23,
+          "ticked": 24,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 24,
+        "closed_48h": 6,
+        "closed_7d": 25,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -1724,6 +1724,15 @@
         "open_followup_backed": 23,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-04",
+            "dest": null,
+            "id": "EV-RLVR-MULTISEED-AND-BEHAVIOR-TAXONOMY-1",
+            "kind": "ticked",
+            "sha": "43f7142e3661d5d62a762499e3191707e9defd46",
+            "text": "[non-inference] Add multi-seed (>=3) pass@1 with spread, pass@k vs base, and a coding-agent beha\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-03",
             "dest": null,
@@ -1786,15 +1795,6 @@
             "sha": "e5a6595f1f5176f31e19fef8968429b810eca5e2",
             "text": "EV-15a \u2014 Clean-room port of the eight read-out formulas. Implement mode, mean, rounded mean, Abs\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-01",
-            "dest": null,
-            "id": "EV-THINKLEAK-PARSER-GUARD-1",
-            "kind": "ticked",
-            "sha": "a5d00b27841a7ed8c3a66ea0676a44d738cbad5c",
-            "text": "[non-inference] Fix live parser bug in epyc-orchestrator/scripts/benchmark/debug_scorer.py:388-3\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -1856,7 +1856,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-03",
+      "last_advanced": "2026-12-04",
       "open": 28,
       "owner_index": "research-evaluation-index.md",
       "prune": {
@@ -1891,7 +1891,7 @@
         },
         "closed_48h": 10,
         "closed_7d": 46,
-        "followup_48h": 16,
+        "followup_48h": 12,
         "followup_7d": 27,
         "intake_48h": 8,
         "intake_7d": 24,
@@ -2084,8 +2084,8 @@
     "kernel-champion-and-promotion.md": {
       "archived_closed": 336,
       "blocked": 0,
-      "closed": 357,
-      "closed_in_file": 21,
+      "closed": 358,
+      "closed_in_file": 22,
       "guarded": 0,
       "inflow": {
         "churn_48h": 7,
@@ -2109,7 +2109,7 @@
         "intake_48h": 0,
         "intake_7d": 2,
         "open_followup_backed": 7,
-        "open_intake_backed": 3,
+        "open_intake_backed": 2,
         "recent_churns": [
           {
             "date": "2026-12-04",
@@ -2258,7 +2258,7 @@
         ]
       },
       "last_advanced": "2026-12-04",
-      "open": 10,
+      "open": 9,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2769,22 +2769,22 @@
       "closed_in_file": 18,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 17,
+        "churn_48h": 1,
+        "churn_7d": 18,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 1,
           "removed_declined": 0,
-          "ticked": 16,
+          "ticked": 17,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 17,
+        "closed_48h": 1,
+        "closed_7d": 18,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -2792,6 +2792,15 @@
         "open_followup_backed": 21,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-04",
+            "dest": null,
+            "id": "MEMRL-RAW-LOG-HYBRID-FTS5-AND-MEME-EVAL-1",
+            "kind": "ticked",
+            "sha": "43f7142e3661d5d62a762499e3191707e9defd46",
+            "text": "[non-inference] Build a hybrid SQLite FTS5 + dense + reranker raw-log retrieval baseline on `str\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-01",
             "dest": null,
@@ -2853,15 +2862,6 @@
             "kind": "ticked",
             "sha": "a5d00b27841a7ed8c3a66ea0676a44d738cbad5c",
             "text": "D-i \u2014 Enumerate and BOUND every kernel-to-context channel; make auto-rendering of the cell",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-01",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "76944964bd39f29dda86f8168012c04abd7a2fdf",
-            "text": "CFI-2 \u2014 decide the memory-k widening needed to reach 256-token blocks on the episodic path. retr\u2026",
             "window_48h": false
           }
         ],
@@ -2927,7 +2927,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-01",
+      "last_advanced": "2026-12-04",
       "needs_owner": 26,
       "open": 26,
       "owner_index": "routing-and-optimization-index.md",
@@ -3571,22 +3571,22 @@
       "frozen": 7,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 20,
+        "churn_48h": 2,
+        "churn_7d": 21,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 20,
+          "ticked": 21,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 20,
+        "closed_48h": 2,
+        "closed_7d": 21,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 1,
@@ -3594,6 +3594,15 @@
         "open_followup_backed": 37,
         "open_intake_backed": 12,
         "recent_churns": [
+          {
+            "date": "2026-12-04",
+            "dest": null,
+            "id": "ROUTING-EMEANS-SPHERICAL-AB-1",
+            "kind": "ticked",
+            "sha": "43f7142e3661d5d62a762499e3191707e9defd46",
+            "text": "[non-inference] Offline A/B standalone spherical `NumpyEmeans` (`intake-3441`: faiss `contrib/e_\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-03",
             "dest": null,
@@ -3655,15 +3664,6 @@
             "kind": "ticked",
             "sha": "218f520a31cc841ee70c31db18fa298791726be2",
             "text": ". Integration-quality metrics:",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-01",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "218f520a31cc841ee70c31db18fa298791726be2",
-            "text": "LRC-RI-CONCURRENCY \u2014 PROPOSED: qualify and repair blocking embedding/retrieval in the complete r\u2026",
             "window_48h": false
           }
         ],
@@ -3749,7 +3749,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-03",
+      "last_advanced": "2026-12-04",
       "open": 48,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
@@ -3769,22 +3769,22 @@
       "frozen": 1,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 22,
-        "churn_7d": 39,
+        "churn_48h": 23,
+        "churn_7d": 40,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 19,
+          "ticked": 20,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 35,
+          "ticked": 36,
           "transferred_folded": 0
         },
-        "closed_48h": 19,
-        "closed_7d": 35,
+        "closed_48h": 20,
+        "closed_7d": 36,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 6,
@@ -3792,6 +3792,15 @@
         "open_followup_backed": 4,
         "open_intake_backed": 8,
         "recent_churns": [
+          {
+            "date": "2026-12-04",
+            "dest": null,
+            "id": "INF50-QWEN4-DFLASH2-AND-SPECFIT-CONTROLLER-1",
+            "kind": "ticked",
+            "sha": "43f7142e3661d5d62a762499e3191707e9defd46",
+            "text": "[non-inference] Offline-audit `RadixArk/Qwen4-35B-A3B-Dflash2` (`intake-3435`; AL `4.354` is GB3\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-04",
             "dest": null,
@@ -3853,15 +3862,6 @@
             "kind": "ticked",
             "sha": "199269dcb51bd329dadf61e0f599a97fc718e49b",
             "text": "SL-2 \u2014 verifier steps/s in the serving keep gate (loop/serving.py): emit sum-over-slots Harvest \u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "199269dcb51bd329dadf61e0f599a97fc718e49b",
-            "text": "SL-4 \u2014 serving-gate hygiene: add one long-context cell (~32k prompt) and randomise arm order",
             "window_48h": true
           }
         ],
@@ -4098,22 +4098,22 @@
       "closed_in_file": 15,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 15,
+        "churn_48h": 3,
+        "churn_7d": 16,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 14,
+          "ticked": 15,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 14,
+        "closed_48h": 2,
+        "closed_7d": 15,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
@@ -4121,6 +4121,15 @@
         "open_followup_backed": 21,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-04",
+            "dest": null,
+            "id": "SEC-ART-4-QWEN4-TOKEN-PARSER-GATE-1",
+            "kind": "ticked",
+            "sha": "43f7142e3661d5d62a762499e3191707e9defd46",
+            "text": "[non-inference] Extend `scripts/utils/gguf_security_gate.py` (template analysis `L2791`, verdict\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-03",
             "dest": null,
@@ -4182,15 +4191,6 @@
             "kind": "ticked",
             "sha": "8e68be2b0e7065d8ffebbc871652008311a31949",
             "text": "DRAFT-SEL-2b \u2014 the drafter residuals STACKCHG-HYGIENE left (PACKAGE \u00a78 A-5). (filed 2026-10-04,",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-01",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "17b8d8078bc4d1e2f14032f0927473fe9ed0aa20",
-            "text": "W3 \u2014 safe role-restart applicator (~2\u20133 days): config_applicator.restart_role(role, env_override\u2026",
             "window_48h": false
           }
         ],
@@ -4258,7 +4258,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-03",
+      "last_advanced": "2026-12-04",
       "open": 22,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {

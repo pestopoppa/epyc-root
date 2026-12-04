@@ -203,26 +203,26 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-04T12:55:29Z",
-  "head_sha": "36576f2d5917d4d92291a0355c2a4626d6af2714",
+  "generated_at": "2026-12-04T13:34:07Z",
+  "head_sha": "5cfe8f7f587614c7c6c5bceabbeb05ee1350dc6b",
   "inflow_summary": {
-    "churn_48h": 384,
-    "churn_7d": 1133,
+    "churn_48h": 390,
+    "churn_7d": 1139,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 97,
-      "ticked": 244,
+      "ticked": 250,
       "transferred_folded": 43
     },
     "churn_breakdown_7d": {
       "completed_archive": 285,
       "removed_declined": 132,
-      "ticked": 673,
+      "ticked": 679,
       "transferred_folded": 43
     },
-    "closed_48h": 244,
-    "closed_7d": 958,
-    "followup_48h": 45,
+    "closed_48h": 250,
+    "closed_7d": 964,
+    "followup_48h": 40,
     "followup_7d": 128,
     "intake_48h": 46,
     "intake_7d": 146,
@@ -583,7 +583,7 @@
       "track": "canonical judge suite revamp"
     },
     {
-      "age_days": 3,
+      "age_days": 0,
       "archived_closed": 139,
       "blocked": 1,
       "blocked_by": [],
@@ -595,22 +595,22 @@
       "handoff": "memory-program.md",
       "id": "EVL-10",
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 17,
+        "churn_48h": 1,
+        "churn_7d": 18,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 1,
           "removed_declined": 0,
-          "ticked": 16,
+          "ticked": 17,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 17,
+        "closed_48h": 1,
+        "closed_7d": 18,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -618,6 +618,15 @@
         "open_followup_backed": 21,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-04",
+            "dest": null,
+            "id": "MEMRL-RAW-LOG-HYBRID-FTS5-AND-MEME-EVAL-1",
+            "kind": "ticked",
+            "sha": "43f7142e3661d5d62a762499e3191707e9defd46",
+            "text": "[non-inference] Build a hybrid SQLite FTS5 + dense + reranker raw-log retrieval baseline on `str\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-01",
             "dest": null,
@@ -679,15 +688,6 @@
             "kind": "ticked",
             "sha": "a5d00b27841a7ed8c3a66ea0676a44d738cbad5c",
             "text": "D-i \u2014 Enumerate and BOUND every kernel-to-context channel; make auto-rendering of the cell",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-01",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "76944964bd39f29dda86f8168012c04abd7a2fdf",
-            "text": "CFI-2 \u2014 decide the memory-k widening needed to reach 256-token blocks on the episodic path. retr\u2026",
             "window_48h": false
           }
         ],
@@ -753,7 +753,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-01",
+      "last_advanced": "2026-12-04",
       "next_action": "Run memt.gguf recall audit (MEM-DSWAP-BIAS-AUDIT-1 merged); write M-12f note & advance UTM-P1a.3/V2",
       "open": 27,
       "priority": 0.815,
@@ -774,7 +774,7 @@
       "track": "episodic memory integrity"
     },
     {
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 240,
       "blocked": 0,
       "blocked_by": [],
@@ -786,22 +786,22 @@
       "handoff": "eval-tower-program.md",
       "id": "EVL-14",
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 25,
+        "churn_48h": 6,
+        "churn_7d": 26,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 1,
           "removed_declined": 1,
-          "ticked": 23,
+          "ticked": 24,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 24,
+        "closed_48h": 6,
+        "closed_7d": 25,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -809,6 +809,15 @@
         "open_followup_backed": 23,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-04",
+            "dest": null,
+            "id": "EV-RLVR-MULTISEED-AND-BEHAVIOR-TAXONOMY-1",
+            "kind": "ticked",
+            "sha": "43f7142e3661d5d62a762499e3191707e9defd46",
+            "text": "[non-inference] Add multi-seed (>=3) pass@1 with spread, pass@k vs base, and a coding-agent beha\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-03",
             "dest": null,
@@ -871,15 +880,6 @@
             "sha": "e5a6595f1f5176f31e19fef8968429b810eca5e2",
             "text": "EV-15a \u2014 Clean-room port of the eight read-out formulas. Implement mode, mean, rounded mean, Abs\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-01",
-            "dest": null,
-            "id": "EV-THINKLEAK-PARSER-GUARD-1",
-            "kind": "ticked",
-            "sha": "a5d00b27841a7ed8c3a66ea0676a44d738cbad5c",
-            "text": "[non-inference] Fix live parser bug in epyc-orchestrator/scripts/benchmark/debug_scorer.py:388-3\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -941,7 +941,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-03",
+      "last_advanced": "2026-12-04",
       "next_action": "Run EV-JUDGE-FPR-1 & EV-4b/EV-25 on stack-up; close AEI-AP-RERUN-ARM",
       "open": 29,
       "priority": 0.5376,
@@ -1311,22 +1311,22 @@
       "handoff": "speculative-decoding.md",
       "id": "INF-50",
       "inflow": {
-        "churn_48h": 22,
-        "churn_7d": 39,
+        "churn_48h": 23,
+        "churn_7d": 40,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 19,
+          "ticked": 20,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 35,
+          "ticked": 36,
           "transferred_folded": 0
         },
-        "closed_48h": 19,
-        "closed_7d": 35,
+        "closed_48h": 20,
+        "closed_7d": 36,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 6,
@@ -1334,6 +1334,15 @@
         "open_followup_backed": 4,
         "open_intake_backed": 8,
         "recent_churns": [
+          {
+            "date": "2026-12-04",
+            "dest": null,
+            "id": "INF50-QWEN4-DFLASH2-AND-SPECFIT-CONTROLLER-1",
+            "kind": "ticked",
+            "sha": "43f7142e3661d5d62a762499e3191707e9defd46",
+            "text": "[non-inference] Offline-audit `RadixArk/Qwen4-35B-A3B-Dflash2` (`intake-3435`; AL `4.354` is GB3\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-04",
             "dest": null,
@@ -1395,15 +1404,6 @@
             "kind": "ticked",
             "sha": "199269dcb51bd329dadf61e0f599a97fc718e49b",
             "text": "SL-2 \u2014 verifier steps/s in the serving keep gate (loop/serving.py): emit sum-over-slots Harvest \u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "199269dcb51bd329dadf61e0f599a97fc718e49b",
-            "text": "SL-4 \u2014 serving-gate hygiene: add one long-context cell (~32k prompt) and randomise arm order",
             "window_48h": true
           }
         ],
@@ -1744,9 +1744,9 @@
         "INF-06",
         "INF-50"
       ],
-      "closed": 357,
-      "closed_in_file": 21,
-      "dispatchable": 10,
+      "closed": 358,
+      "closed_in_file": 22,
+      "dispatchable": 9,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "kernel-champion-and-promotion.md",
@@ -1773,7 +1773,7 @@
         "intake_48h": 0,
         "intake_7d": 2,
         "open_followup_backed": 7,
-        "open_intake_backed": 3,
+        "open_intake_backed": 2,
         "recent_churns": [
           {
             "date": "2026-12-04",
@@ -1923,7 +1923,7 @@
       },
       "last_advanced": "2026-12-04",
       "next_action": "production-consolidated-v11 (32a68f07a/b10944) PROMOTED 2026-12-03; close C22-SIGNED-SERVING-MATRIX & remaining post-v11 boxes",
-      "open": 10,
+      "open": 9,
       "priority": 0.9075,
       "priority_basis": {
         "basis": "T5 inference-ready best open item (I): CH-26b - re-measure the DS41-1017 noise floor on 49550eda5 before any DS41 judgement: `gat",
@@ -3392,7 +3392,7 @@
         },
         "closed_48h": 9,
         "closed_7d": 23,
-        "followup_48h": 1,
+        "followup_48h": 0,
         "followup_7d": 9,
         "intake_48h": 2,
         "intake_7d": 3,
@@ -3480,7 +3480,7 @@
             "title": "[non-inference] Implement the completed `MHS-13` design addendum in `epyc-orchestrator/scripts/a\u2026",
             "ts": "2026-12-02T13:23:05+00:00",
             "via": "docs(harness): file approved unified harnessing roadmap ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-01",
@@ -3567,7 +3567,7 @@
       "track": "autopilot continuous optimization"
     },
     {
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 213,
       "blocked": 0,
       "blocked_by": [],
@@ -3579,22 +3579,22 @@
       "handoff": "context-and-token-economy.md",
       "id": "RTG-08",
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 15,
+        "churn_48h": 6,
+        "churn_7d": 16,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 15,
+          "ticked": 16,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 15,
+        "closed_48h": 6,
+        "closed_7d": 16,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -3602,6 +3602,15 @@
         "open_followup_backed": 23,
         "open_intake_backed": 11,
         "recent_churns": [
+          {
+            "date": "2026-12-04",
+            "dest": null,
+            "id": "HARNESS-COST-LEDGER-AND-TOOLCAP-AB-1",
+            "kind": "ticked",
+            "sha": "43f7142e3661d5d62a762499e3191707e9defd46",
+            "text": "[non-inference] Add a per-task harness cost ledger (prompt, tool-output and reasoning tokens) an\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-03",
             "dest": null,
@@ -3664,15 +3673,6 @@
             "sha": "e5a6595f1f5176f31e19fef8968429b810eca5e2",
             "text": "TB-SEM-1 \u2014 Run and interpret a finite native thinking-budget semantics probe before deciding the\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-01",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "3ec1d9b946bdf399de5d1872dada49129a361f5e",
-            "text": "TB-6-exec-followups (GPU-owned) \u2014 remaining scope: (d) per-model kv_bytes/token for every GPU-re\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -3702,7 +3702,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-03",
+      "last_advanced": "2026-12-04",
       "next_action": "Operator answers Enable decision (A-D); run CF-AB-A7-PROBE & capture TOC-SUPERSEDE-REPL-LOG live",
       "open": 34,
       "priority": 0.5087,
@@ -3723,7 +3723,7 @@
       "track": "context folding progressive"
     },
     {
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 185,
       "blocked": 1,
       "blocked_by": [],
@@ -3735,22 +3735,22 @@
       "handoff": "routing-program.md",
       "id": "RTG-09",
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 20,
+        "churn_48h": 2,
+        "churn_7d": 21,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 20,
+          "ticked": 21,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 20,
+        "closed_48h": 2,
+        "closed_7d": 21,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 1,
@@ -3758,6 +3758,15 @@
         "open_followup_backed": 37,
         "open_intake_backed": 12,
         "recent_churns": [
+          {
+            "date": "2026-12-04",
+            "dest": null,
+            "id": "ROUTING-EMEANS-SPHERICAL-AB-1",
+            "kind": "ticked",
+            "sha": "43f7142e3661d5d62a762499e3191707e9defd46",
+            "text": "[non-inference] Offline A/B standalone spherical `NumpyEmeans` (`intake-3441`: faiss `contrib/e_\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-03",
             "dest": null,
@@ -3819,15 +3828,6 @@
             "kind": "ticked",
             "sha": "218f520a31cc841ee70c31db18fa298791726be2",
             "text": ". Integration-quality metrics:",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-01",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "218f520a31cc841ee70c31db18fa298791726be2",
-            "text": "LRC-RI-CONCURRENCY \u2014 PROPOSED: qualify and repair blocking embedding/retrieval in the complete r\u2026",
             "window_48h": false
           }
         ],
@@ -3913,7 +3913,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-03",
+      "last_advanced": "2026-12-04",
       "next_action": "Run URE-1 shadow/URE-3 ablation; finish RTG-RETRAIN-1 (post-EG2); hold RI-10 / activate TD29 post-relaunch",
       "open": 49,
       "priority": 0.1445,
@@ -4398,7 +4398,7 @@
       "track": "session bus thin dispatcher"
     },
     {
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 121,
       "blocked": 0,
       "blocked_by": [],
@@ -4410,22 +4410,22 @@
       "handoff": "stack-lifecycle-program.md",
       "id": "RTG-36",
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 15,
+        "churn_48h": 3,
+        "churn_7d": 16,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 14,
+          "ticked": 15,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 14,
+        "closed_48h": 2,
+        "closed_7d": 15,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
@@ -4433,6 +4433,15 @@
         "open_followup_backed": 21,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-04",
+            "dest": null,
+            "id": "SEC-ART-4-QWEN4-TOKEN-PARSER-GATE-1",
+            "kind": "ticked",
+            "sha": "43f7142e3661d5d62a762499e3191707e9defd46",
+            "text": "[non-inference] Extend `scripts/utils/gguf_security_gate.py` (template analysis `L2791`, verdict\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-03",
             "dest": null,
@@ -4494,15 +4503,6 @@
             "kind": "ticked",
             "sha": "8e68be2b0e7065d8ffebbc871652008311a31949",
             "text": "DRAFT-SEL-2b \u2014 the drafter residuals STACKCHG-HYGIENE left (PACKAGE \u00a78 A-5). (filed 2026-10-04,",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-01",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "17b8d8078bc4d1e2f14032f0927473fe9ed0aa20",
-            "text": "W3 \u2014 safe role-restart applicator (~2\u20133 days): config_applicator.restart_role(role, env_override\u2026",
             "window_48h": false
           }
         ],
@@ -4570,7 +4570,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-03",
+      "last_advanced": "2026-12-04",
       "next_action": "Recompile stack_priors (OP-72) & reload for SCG-PRIORS-WARM-b; finish DRAFT-SEL-2; run SSU-F16 & SEC-ART-POST-f/d",
       "open": 22,
       "priority": 0.1387,
@@ -4876,7 +4876,7 @@
         },
         "closed_48h": 10,
         "closed_7d": 46,
-        "followup_48h": 16,
+        "followup_48h": 12,
         "followup_7d": 27,
         "intake_48h": 8,
         "intake_7d": 24,
