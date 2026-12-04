@@ -2788,6 +2788,136 @@ def _check_range_dos(ast: nodes.Node, findings: list[TemplateFinding], template_
     return risk
 
 
+# ---- SEC-ART-4: Qwen4 compat-template control-token injection (intake-3472/3493/3505) ----
+QWEN4_CONTROL_TOKEN_ID_RANGE = (248044, 248319)
+QWEN4_INJECTABLE_CONTROL_STRINGS = ("<think>", "<|im_start|>", "<tool_call>")
+_QWEN4_MARKER_RE = re.compile(
+    r"qwen[\s_\-.]*4(?!\d)|\b2480(?:4[4-9]|[5-9]\d)\b|\b248[12]\d\d\b|\b2483[01]\d\b", re.I
+)
+# Filters that do NOT neutralise control strings in llama.cpp's jinja (no HTML escaping there).
+# Client-supplied reasoning text is also user-controlled for the Qwen4 injection rule.
+_QWEN4_EXTRA_CONTENT_ATTRS = frozenset({"reasoning_content", "thinking"})
+_QWEN4_NON_SANITIZING_FILTERS = frozenset({"tojson", "string", "trim", "safe", "e", "escape", "forceescape"})
+
+
+def _qwen4_replace_needles(expr: nodes.Node) -> set[str]:
+    """Collect `|replace('<needle>', ...)` needles along a filter chain (outermost -> innermost)."""
+    needles: set[str] = set()
+    cur: nodes.Node | None = expr
+    while isinstance(cur, nodes.Filter):
+        if cur.name == "replace" and cur.args and isinstance(cur.args[0], nodes.Const) and isinstance(cur.args[0].value, str):
+            if cur.args[0].value:
+                needles.add(cur.args[0].value)
+        cur = cur.node
+    return needles
+
+
+def _qwen4_needles_cover(needles: set[str]) -> bool:
+    """A control string is neutralised if any replaced needle is a substring of it (e.g. '<' covers all)."""
+    return all(any(n in tok for n in needles) for tok in QWEN4_INJECTABLE_CONTROL_STRINGS)
+
+
+def is_qwen4_compat_template(template_str: str) -> bool:
+    """Qwen4 compat template = carries a Qwen4 / 248044..248319 marker AND emits a Qwen4 control string."""
+    if not template_str or not _QWEN4_MARKER_RE.search(template_str):
+        return False
+    return any(tok in template_str for tok in QWEN4_INJECTABLE_CONTROL_STRINGS)
+
+
+def _check_qwen4_control_token_injection(
+    ast: nodes.Node,
+    template_str: str,
+    findings: list[TemplateFinding],
+    template_name: str,
+) -> int:
+    """SEC-ART-4: unsanitized user/tool text rendered raw into a Qwen4 compat template.
+
+    llama.cpp tokenizes the rendered prompt with `parse_special=true`, so a user-typed `<think>`,
+    `<|im_start|>` or `<tool_call>` that reaches the prompt verbatim becomes a control token ID in
+    248044..248319. Every content-bearing `{{ ... }}` must pass through a `|replace` chain (directly,
+    via a sanitized `{% set %}` var, or via a template macro whose body does) that neutralises all three.
+    """
+    if not is_qwen4_compat_template(template_str):
+        return 0
+
+    sanitizer_macros = {
+        m.name
+        for m in ast.find_all(nodes.Macro)
+        if _qwen4_needles_cover(set().union(*[_qwen4_replace_needles(f) for f in m.find_all(nodes.Filter)] or [set()]))
+    }
+
+    def _sanitized(expr: nodes.Node, sanitized_vars: set[str]) -> bool:
+        if isinstance(expr, nodes.Filter) and _qwen4_needles_cover(_qwen4_replace_needles(expr)):
+            return True
+        if isinstance(expr, nodes.Filter) and expr.name not in _QWEN4_NON_SANITIZING_FILTERS and expr.name != "replace":
+            return False
+        if isinstance(expr, nodes.Filter):
+            return _sanitized(expr.node, sanitized_vars) if expr.node is not None else False
+        if isinstance(expr, nodes.Call) and isinstance(expr.node, nodes.Name) and expr.node.name in sanitizer_macros:
+            return True
+        return isinstance(expr, nodes.Name) and expr.name in sanitized_vars
+
+    def _unsanitized(expr: nodes.Node, tainted: set[str], sanitized_vars: set[str]) -> bool:
+        if _sanitized(expr, sanitized_vars):
+            return False
+        if isinstance(expr, nodes.Name):
+            return expr.name in tainted
+        if isinstance(expr, nodes.Getattr) and expr.attr in _QWEN4_EXTRA_CONTENT_ATTRS:
+            return True
+        if (
+            isinstance(expr, nodes.Getitem)
+            and isinstance(expr.arg, nodes.Const)
+            and expr.arg.value in _QWEN4_EXTRA_CONTENT_ATTRS
+        ):
+            return True
+        if isinstance(expr, (nodes.Getattr, nodes.Getitem)):
+            return _expr_references_content(expr, tainted, set())
+        if isinstance(expr, nodes.Call) and isinstance(expr.node, nodes.Name) and expr.node.name in sanitizer_macros:
+            return False
+        return any(_unsanitized(ch, tainted, sanitized_vars) for ch in expr.iter_child_nodes())
+
+    # Fixpoint taint propagation over `{% set %}` and `{% for %}` targets.
+    tainted: set[str] = set()
+    sanitized_vars: set[str] = set()
+    for _ in range(4):
+        before = (len(tainted), len(sanitized_vars))
+        for assign in ast.find_all(nodes.Assign):
+            if not isinstance(assign.target, nodes.Name):
+                continue
+            if _sanitized(assign.node, sanitized_vars):
+                sanitized_vars.add(assign.target.name)
+            elif _unsanitized(assign.node, tainted, sanitized_vars):
+                tainted.add(assign.target.name)
+        for loop in ast.find_all(nodes.For):
+            if _unsanitized(loop.iter, tainted, sanitized_vars):
+                tainted.update(n.name for n in loop.target.find_all(nodes.Name))
+                if isinstance(loop.target, nodes.Name):
+                    tainted.add(loop.target.name)
+        if (len(tainted), len(sanitized_vars)) == before:
+            break
+
+    risk = 0
+    for out in ast.find_all(nodes.Output):
+        for expr in out.nodes:
+            if isinstance(expr, nodes.TemplateData):
+                continue
+            if _unsanitized(expr, tainted, sanitized_vars):
+                snippet = type(expr).__name__
+                if isinstance(expr, nodes.Getattr):
+                    snippet = f".{expr.attr}"
+                elif isinstance(expr, nodes.Name):
+                    snippet = expr.name
+                if _add_finding(
+                    findings, "HIGH", "qwen4_control_token_injection",
+                    "Unsanitized Qwen4 compat template: user/tool text rendered raw can inject "
+                    f"{'/'.join(QWEN4_INJECTABLE_CONTROL_STRINGS)} as control token IDs "
+                    f"{QWEN4_CONTROL_TOKEN_ID_RANGE[0]}..{QWEN4_CONTROL_TOKEN_ID_RANGE[1]} (SEC-ART-4)",
+                    f"qwen4_unsanitized:{snippet}", template_name=template_name,
+                ):
+                    risk += 55
+    return risk
+
+
 def analyze_chat_template(
     template_str: str | None,
     *,
@@ -2901,6 +3031,9 @@ def analyze_chat_template(
             ext_node.__class__.__name__, template_name=template_name,
         ):
             risk += 55
+
+    # SEC-ART-4: Qwen4 compat template must sanitize user/tool text before control-token tokenization
+    risk += _check_qwen4_control_token_injection(ast, template_str, findings, template_name)
 
     # ---- Rule 6c: Constant-var & transform-filter static folding (`|reverse`, `|replace`, `|format`) ----
     const_vars: dict[str, str] = {}
