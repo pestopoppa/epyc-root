@@ -1253,11 +1253,11 @@
       "closed_in_file": 45,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 13,
+        "churn_48h": 12,
         "churn_7d": 55,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 4,
+          "removed_declined": 3,
           "ticked": 9,
           "transferred_folded": 0
         },

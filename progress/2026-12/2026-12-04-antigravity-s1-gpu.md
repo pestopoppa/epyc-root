@@ -173,3 +173,18 @@
 - **Wave 8C (`gdn` CTAS=4): DECLINED.** Slowed Qwen3.6 `177.64 -> 171.13` and shifted KLD (`0.002564` Qwen3.6 / `0.015673` Qwen4). Dropping 8C restores `-0.000000` KLD and unlocks the full R1+R3+R5+8A+8D stack.
 - In flight: Part 2 (P3 np=1/4/8, MTP d=1..3, rocprofv3 BW traces) on MI210; Wave 9B (single-wave64 `topksoftmax_256x8`) and Wave 9C (PLE 26-launch fusion).
 - Checkboxes unchanged.
+
+## Wrap-Up #16 — Wave 7+8v2 Part 2 (P3 matrix, MTP d=1..3, rocprofv3 effective-BW scorecard)
+
+- Base: `975387c92`; receipt: `/mnt/raid0/llm/tmp/s1-q4-fuse/w78v2_gate/w78v2_part2_receipt.json`.
+- **rocprofv3 np=1 (64 tok):**
+  - Qwen4: GPU time `622.75 → 573.20 ms` (`8.956 ms/tok`, `-21.1%` vs `1a779556a` 726.8 ms); launches/tok `734.9 → 651.9` (`-72.1%` vs 2,333 baseline); GPU eff BW `421.6 GB/s`.
+  - Qwen3.6: GPU time `417.34 ms` (`6.521 ms/tok`); `522.1` launches/tok; `500.7 GB/s` GPU eff BW.
+- **Wave 7D-R1 (`shexp9`):** 0 standalone `q8m1_gemv` shexp launches; marginal cost `+1.55 µs/layer`; `-0.546 ms/tok` measured on BOTH models; combined 9-slot MoE `950 GB/s` eff BW.
+- **P3 server (np=1 / MTP):** Qwen4 np=1 `102.91 → 113.96 t/s` (`+10.7%`); Qwen4 MTP d=2 new record `130.25 t/s`; Qwen3.6 np=1 `153.47 t/s`.
+- **Verified wins:** Wave 7C-R3 out-proj `12.24 / 11.79 µs` (`727 / 755 GB/s`); Wave 7C-R5 `combine_w7 9.15 → 6.49 µs` (`-29.1%`); Wave 8A `mix8 BF16 21.52 → 19.30 µs`.
+- **Declined on rocprofv3/P3 evidence:**
+  - Wave 8D (rope+set_rows) regressed `13.18 → 16.19 µs`.
+  - Wave 8C (gdn CTAS=4) regressed np=4/MTP `-16..-19%` and shifted KLD.
+- **Next:** commit clean bit-exact Wave 7+8 (R3+R5+R1-T1+8A); then stack Wave 9B (single-wave64 zero-LDS `topksoftmax_256x8`, `-0.20 ms/tok` both models) and Wave 9D (fold 40x `hc_combine` into mix8).
+- Checkboxes unchanged.

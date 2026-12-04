@@ -213,14 +213,14 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-04T21:50:39Z",
-  "head_sha": "8d692c80f37676de42de11808dc2a0a04381cea2",
+  "generated_at": "2026-12-04T21:54:22Z",
+  "head_sha": "2df9261e064fa1cd1e42e61d99b6891240938e1c",
   "inflow_summary": {
-    "churn_48h": 395,
+    "churn_48h": 394,
     "churn_7d": 1150,
     "churn_breakdown_48h": {
       "completed_archive": 0,
-      "removed_declined": 100,
+      "removed_declined": 99,
       "ticked": 252,
       "transferred_folded": 43
     },
@@ -1975,11 +1975,11 @@
       "handoff": "cpu-decode-roofline-program.md",
       "id": "INF-70",
       "inflow": {
-        "churn_48h": 13,
+        "churn_48h": 12,
         "churn_7d": 55,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 4,
+          "removed_declined": 3,
           "ticked": 9,
           "transferred_folded": 0
         },
