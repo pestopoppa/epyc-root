@@ -7,18 +7,19 @@ written: '2026-12-04'
 accepted: owner
 where:
 - epyc-inference-research:tests/test_rt6_rt7_replay.py
-approach: 'Inspect GGML_IQK_MXFP4 ne[1]<=4 weight-once streaming and WSUM_FOLD defaults, add batch-invariance tests across
-  m=1..8, extend test_rt6_rt7_replay.py with HiNa-MoE zero-copy local-first NPS4 interleave scoring, and add CSA2 partial-acceptance
-  compression-boundary rollback unit tests.
+approach: 'Base on v12-unified-20261204 (96dc34adc); MOE_WSUM_FOLD (93f975c87) and GGML_IQK_MXFP4_NY1_ROWS=1 / ny=2..4 R_ROWS<=2
+  (de93b4c89) are already landed—do NOT re-implement them. Verify WSUM_FOLD default-on consistency, audit m=1..8 verify-occupancy
+  weight-once streaming, add ne[1]<=4 batch-invariance tests, extend test_rt6_rt7_replay.py with a HiNa-MoE zero-copy local-first
+  NPS4 interleave scoring arm, and add CSA2 partial-acceptance compression-boundary rollback unit tests.
 
   '
-acceptance: Audit report + offline tests pass verifying exact MXFP4 weight-once/WSUM_FOLD behavior and ne[1]<=4 batch invariance,
-  RT-6 replay outputs NPS4 local-first vs interleave remote-traffic metrics, and CSA2 compression-boundary partial-acceptance
-  rollback matches serial replay bit-for-bit.
+acceptance: Audit report + offline tests pass on v12-unified-20261204 (96dc34adc) verifying WSUM_FOLD default-on consistency,
+  m=1..8 weight-once streaming, and ne[1]<=4 batch invariance; RT-6 replay outputs NPS4 local-first vs interleave remote-traffic
+  metrics; CSA2 compression-boundary partial-acceptance rollback matches serial replay bit-for-bit.
 non_goals: []
 tier: local
 grounded:
   at: '2026-12-04'
   blobs:
-    epyc-inference-research:tests/test_rt6_rt7_replay.py: 6abca23c6997642fba5c1bc82eef7a378fba8937
+    epyc-inference-research:tests/test_rt6_rt7_replay.py: 5ce90d4799eedae8c21d7168a6f04c7e38cdb471
 ---
