@@ -140,3 +140,9 @@
   - Correctness: `MUL_MAT_ID` **`854/854 PASS`**.
   - 3-pair ABBA: `pp512` `2690.3 -> 2647.7 t/s` (`-1.58%`), `pp2048` `2645.5 -> 2578.1 t/s` (`-2.55%`), `tg128` `153.09 -> 155.09 t/s` (`+1.31%`), geomean `-0.95%`. Not merged into `s1-postv11-gpu-20261203` (`#32067` empty-tile skip was already present in `v11`).
 - **MI210 handoff (`0.0s` wait):** `task-1587` (`v12_cafe7_mxfp4_mi210.py`) took MI210 cleanly.
+
+## Checkpoint — V12-CAFE7-MXFP4-MI210 KEEP (2026-12-04 S1)
+
+- **`V12-CAFE7-MXFP4-MI210` (P4 `CAFE-7` live MI210 `ROCm0` direct-packed exact MXFP4 gate): `KEEP_V12` (`5,106/5,106` live ops PASS)** (`epyc-inference-research@c755d3fc7`, `data/c26-campaign-20261130/V12-CAFE7-MXFP4-MI210.json`, `s1-p4-cafe7-20261204@6f5f52c3e`):
+  - `test-cafe7-seqmoe` host suite `PASS`; `ROCm0` `MUL_MAT` `EXACT=1`: `1,699/1,699 PASS` (`[CAFE7-MXFP4]` witness `true`); `MUL_MAT` `EXACT=0`: `1,699/1,699 PASS` (witness `false`); `MUL_MAT_ID` `EXACT=1`: `854/854 PASS` (witness `true`); `MUL_MAT_ID` `EXACT=0`: `854/854 PASS` (witness `false`). Ready to merge onto `s1-postv11-gpu-20261203` (default-off opt-in).
+- **MI210 handoff (`0.0s` wait):** `task-1615` (`v12_df2_conv_and_selector_mi210.py`, 4-arm DF2 conv + 1-launch selector lattice fusion) took MI210 cleanly.
