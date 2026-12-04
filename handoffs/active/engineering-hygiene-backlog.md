@@ -205,7 +205,7 @@
       · class: non-inference
       · section: Review and merge what is already pushed
   - 2026-12-01 (Checkpoint #55 CLOSED — `epyc-orchestrator` `main` `94d2ed01`, `epyc-inference-research` `5d2c6326f`, `repos/epyc-inference-research/data/c26-campaign-20261130/{LOOP-69-SCRIPTS-CLEANUP.json,orch_dec01_loop69_scripts_cleanup.patch}`): Completed adversarial reference audit across all 3 repos and landed `O6` (`108` files changed, `62` deleted, `-44,839` LOC; skipped `A5-05` deletion after catching live `test_ev24_gaia_web_egress_guard.py` caller; added `test_scripts_no_name_pattern_kill.py` & `test_seeding_coverage_contracts.py`; `1,553` worktree & `183/183` main-checkout serial pytest PASS, `0` ruff).
-- [ ] **LOOP-70** Merge `refactor/autokernel-loop-bugs` only after the AutoKernel launch hold lifts, with a deliberate re-pin (workspace-58); finish the C1-05 WIP first (regression test + loop suite)
+- [x] **LOOP-70** Merge `refactor/autokernel-loop-bugs` only after the AutoKernel launch hold lifts, with a deliberate re-pin (workspace-58); finish the C1-05 WIP first (regression test + loop suite) *(SUPERSEDED 2026-12-04 S3 audit: AutoKernel continuous autonomous loops retired at 199269dcb; merge/re-pin of refactor/autokernel-loop-bugs superseded)*
       · class: non-inference
       · section: Review and merge what is already pushed
 - [ ] **LOOP-71** Delete the superseded `claude/vigilant-thompson-shpyh0` branches in epyc-root and epyc-orchestrator (operator)
@@ -267,7 +267,7 @@
 - [x] **LOOP-84** D3 (rest): [A2-22, A2-06, A2-09, A2-07, A2-08, A2-10, A2-14, A2-15, A2-17, A2-18, A2-19, A2-20, A2-21] ✅ 2026-12-01 DONE (Checkpoint #73, `epyc-orchestrator` `9f5d69c5` + `61556397`): final `A2-17` (`read_lock_owner_snapshot`), `A2-18` (`src/tool_output/compress.py`), and `A2-19` (`src/runtime_env_flags.py`, `237/237` non-asyncio PASS, `ruff` clean) landed; 13/13 D3 complete. [no-belief: refactor]
       · section: Wave 2: decision-dependent and structural
   - 2026-12-01 (Checkpoint #66 partial, `epyc-orchestrator` `9f5d69c5`, 32 files: `src/backends/**`, `src/llm_primitives/**`, `src/graph/**` + 6 tests): landed 10/13 D3 in-scope items, net `-2,288` LOC; `499` tests PASS (per executor reports; not re-run in full here). Stays `[ ]` OPEN for the remaining 3 D3 items.
-- [ ] **LOOP-85** D4: AutoKernel run.main decomposition [C1-03, C1-M1, C1-01, C1-08, C1-10, C1-11, C1-12, C1-13, C1-16, C1-17, C1-18, C1-19, C1-20, C1-21, C1-23, C1-09, C1-07, C2-14, C2-15, C2-16]
+- [x] **LOOP-85** D4: AutoKernel run.main decomposition [C1-03, C1-M1, C1-01, C1-08, C1-10, C1-11, C1-12, C1-13, C1-16, C1-17, C1-18, C1-19, C1-20, C1-21, C1-23, C1-09, C1-07, C2-14, C2-15, C2-16] *(SUPERSEDED 2026-12-04 S3 audit: AutoKernel loop/run.py decomposition superseded by continuous autonomous loop retirement 199269dcb)*
       · section: Wave 2: decision-dependent and structural
   - 2026-12-01 (Checkpoint #73 partial, `epyc-inference-research` `bde7f6d14`): `C1-03` (behavioural `_accumulator_state` tests + `run.py` `read_text` ratchet at baseline 56) and `C1-12` partial (`loop/gitutil.py` + `test_gitutil.py`, `run`/`champion`/`seed_bundle` delegated; `25/25` PASS, `ruff` clean) landed. Stays `[ ]` OPEN for remaining D4 items.
   - 2026-12-01 (Checkpoint #74 partial, `epyc-inference-research` `f9ca85275`, 11 files): `C1-12` complete — migrated remaining 10 `autokernel/loop/*.py` git wrappers onto `loop/gitutil.py` (`280` passed across 8 test suites, `ruff` clean on modified lines). Stays `[ ]` OPEN for remaining D4 items.
