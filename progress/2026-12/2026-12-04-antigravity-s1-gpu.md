@@ -283,3 +283,14 @@
   - `d32k np=4` **10.58** (+3.7% vs 10.20). `d32k np=8` **5.87** (+27.3% vs pre-Wave-6 4.61).
 - **Qwen4 MTP d1k:** d=1 122.89 (96.9% acc), d=2 136.09 (83.2%), d=3 118.81 (59.6%). Flag: slight MTP d=1/d=3 softness vs 6ede0b1fc (134.4 / 123.0); immediate `GGML_HIP_Q4_CMIX6=0` ablation queued right after Q36 P3+MTP finishes.
 - **Receipts:** EIR@59452b308 (`q4_b0ed9220c_p3_matrix.json`, `q4_b0ed9220c_mtp.json`). Checkboxes unchanged.
+
+## Wrap-Up #26 — S1 Pure-GPU Champion `b0ed9220c` Qwen3.6 full P3 6-cell records + MTP sweep; EIR@3c7da9c75
+
+- **P3 server 6-cell matrix** (zero env vars, all 6 cells status=ok, all-time records in every cell; t/s/slot unless noted):
+  - `d1k np=1` **187.77** (**+22.4%** vs 6ede0b1fc 153.47; **613.1 GB/s** server eff HBM BW; pp 2,961.7 t/s).
+  - `d32k np=1` **152.00** (**+29.0%** vs 6ede0b1fc 117.87; pp 3,717.9 t/s).
+  - `d1k np=4` **72.23** (288.9 agg; +2.8% vs 70.26). `d1k np=8` **37.93** (**303.4 agg**, first >300 t/s).
+  - `d32k np=4` **22.33** (+15.5% vs 19.33). `d32k np=8` **11.59** (+10.0% vs 10.53; +25.5% vs pre-Wave-6 9.23).
+- **Qwen3.6 MTP d1k:** d=1 167.57 (85.5% acc), d=2 182.02 (74.4%), d=3 189.33 (64.6%).
+- **Receipts:** EIR@3c7da9c75 (`q36_b0ed9220c_p3_matrix.json`, `q36_b0ed9220c_mtp.json`). Checkboxes unchanged.
+- **Next:** Wave 14A (`shexp T=2..4`), Wave 14B (cooperative all-WG `mix8/cmix8`), Wave 14C (64-WG fused `router+topk`) building now for MI210 gate + ablation, including `13C cmix6` Q4 MTP check.
