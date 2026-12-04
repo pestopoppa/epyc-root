@@ -31,6 +31,16 @@ The hybrid track (section 7) is split into its own row and runs in parallel; it 
 - [x] **AMD-UP-2 — HIP / llama.cpp / AITER:** inventory accepted MI210 improvements from C27-r20 and earlier accepted changes; map to AITER or native ggml interfaces. Check actual gfx90a support at operator level, not just repository marketing. Identify top three. ✅ 2026-12-04 DONE: `docs/reports/amd-upstream/gpu-candidates.md` (top three: Q8_0 `SET_ROWS` sub-warp kernel, multi-block `ARGMAX`, M=1 wave64 GEMV; about 20 of 29 commits live in fork-only files; read-only, nothing built or measured; AITER mapping not done).
 - [ ] **AMD-UP-3 — library / runtime / compiler scout:** inspect current CK, hipBLASLt, ROCm Systems, Triton, vLLM and ZenDNN ownership; check duplicate issues/PRs; determine whether a root-cause library fix is justified. No speculative multi-repo ports.
 - [ ] **AMD-UP-4 — measurement and license reviewer:** review candidate provenance and measurement sufficiency, architecture dispatch, third-party lineage and applicable licenses; independent correctness and benchmark review of the selected patch.
+  - 2026-12-04 (S1 MI210 Pure-GPU, wrap-up #5; box stays `[ ]`):
+    - Provenance/license audit of 97873eae1 (`ggml/src/ggml-cuda/set-rows.cu`, +117 lines): MIT-clean, fork-owner authored, no third-party/AITER/Apache code; guarded by `#if defined(GGML_USE_HIP)` + `GGML_CUDA_CC_IS_CDNA2(cc)`.
+    - Upstream rebase: clean onto origin/master@a274a3948 (branch `s1-amd-up4-upstream-20261204`, adds `std::is_same_v<src_t, float>` guard for upstream #32387 BF16 SET_ROWS). Clean upstream host build blocked: origin/master `ggml/src/ggml-hip/CMakeLists.txt:55` requires ROCm/HIP >= 6.3; host has ROCm 6.2.4.
+    - ROCm 6.2.4 single-binary ABBA on MI210 gfx90a (branch `s1-amd-up4-rocm624-abba` off 32a68f07a; `GGML_HIP_SET_ROWS_Q8_0_W32=0/1`; 4x ABBA over 30 KV shapes, d_head={128,256} x n_kv_head={2,4,8} x n_rows={1,4,16,64,512}):
+      - bit_exact=true on all 16 ABBA runs (SHA-256 f083ab555a0f...); `test-backend-ops test -o SET_ROWS` PASS both arms.
+      - n_rows <= 64: -4.3% to -17.3% faster on 24/24 shapes (peak -17.29%, d_head=256, n_kv_head=8, n_rows=4).
+      - Prefill regression at n_rows=512: +3.84% to +50.40% slower (d_head=256, n_kv_head=8: 25.91 -> 38.97 us) once n_blocks saturates MI210 CUs.
+    - Gate before any upstream PR: restrict W32 to low-block-count / decode shapes (e.g. n_rows <= 64 / low n_blocks).
+    - Still open pending: low-block-count dispatch gate, ROCm >= 6.3 clean upstream build, operator DCO/submission approval.
+    - Evidence: epyc-inference-research@4c4245c55 (`data/amd-up4-20261204/amd_up4_rocm624_abba_receipt.json`, `amd_up4_provenance_audit.json`).
 - [ ] **AMD-UP-5 — publications / collaboration:** prepare evidence-linked articles, a short technical brief and a scoped MI350P evaluation request; check current ROCm Blogs submission destination and program routes.
 - [ ] **AMD-UP-6 — hybrid/speculation liaison:** reconcile existing hybrid inference and speculative-decoding handoffs, distinguish demonstrated results from hypotheses, and assemble a bounded cross-generation experiment plan. Do not reopen retired work or introduce unapproved serving changes.
 

@@ -31,3 +31,15 @@
 - Verdict: EQUAL_HASHES; all_equal=true; tokens_equal=true; first_divergence=null for all 3; stop_on_futility=true (equal node hashes per Arm C stop rule).
 - Evidence: epyc-inference-research@216f42c92, data/c26-campaign-20261130/SPEC-ID-NOISE-2-ARM-C-MI210-v12.json.
 - SPEC-ID-NOISE-2 checkbox left `[ ]`; Arm D (CPU quarter, Qwen3-4B) or operator closure still outstanding.
+
+## Wrap-up #5 — AMD-UP-4 measurement/license review (box stays `[ ]`)
+
+- Provenance/license audit of 97873eae1 (`ggml/src/ggml-cuda/set-rows.cu` +117 lines): MIT-clean, fork-owner authored, no third-party/AITER/Apache code; guarded by `#if defined(GGML_USE_HIP)` + `GGML_CUDA_CC_IS_CDNA2(cc)`.
+- Upstream rebase: clean onto origin/master@a274a3948 (`s1-amd-up4-upstream-20261204`, adds `std::is_same_v<src_t, float>` guard for upstream #32387 BF16 SET_ROWS). Blocked on clean upstream host build: origin/master `ggml/src/ggml-hip/CMakeLists.txt:55` requires ROCm/HIP >= 6.3 (host ROCm 6.2.4).
+- ROCm 6.2.4 single-binary ABBA on MI210 gfx90a (`s1-amd-up4-rocm624-abba` off 32a68f07a; `GGML_HIP_SET_ROWS_Q8_0_W32=0/1`; 4x ABBA, 30 KV shapes: d_head={128,256} x n_kv_head={2,4,8} x n_rows={1,4,16,64,512}):
+  - bit_exact=true across all 16 ABBA runs (SHA-256 f083ab555a0f...); `test-backend-ops test -o SET_ROWS` PASS both arms.
+  - n_rows <= 64 (decode / small batch): -4.3% to -17.3% faster on 24/24 shapes (peak -17.29%, d_head=256, n_kv_head=8, n_rows=4).
+  - Prefill crossover regression at n_rows=512: +3.84% to +50.40% slower (d_head=256, n_kv_head=8: 25.91 -> 38.97 us) once n_blocks saturates MI210 CUs.
+  - Upstream PR MUST gate W32 to low-block-count / decode shapes (e.g. n_rows <= 64 / low n_blocks) before submission.
+- AMD-UP-4 checkbox left `[ ]`: pending low-block-count dispatch gate, ROCm >= 6.3 clean upstream build, operator DCO/submission approval.
+- Evidence: epyc-inference-research@4c4245c55 (data/amd-up4-20261204/amd_up4_rocm624_abba_receipt.json, amd_up4_provenance_audit.json).
