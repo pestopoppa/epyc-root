@@ -203,7 +203,7 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-03T23:55:25Z",
+  "generated_at": "2026-12-04T00:08:17Z",
   "inflow_summary": {
     "closed_48h": 346,
     "closed_7d": 715,
@@ -214,13 +214,13 @@
   },
   "nodes": [
     {
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 134,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 151,
-      "closed_in_file": 17,
-      "dispatchable": 34,
+      "closed": 152,
+      "closed_in_file": 18,
+      "dispatchable": 33,
       "domain": "research-evaluation",
       "guarded": 0,
       "handoff": "model-evaluation-queue.md",
@@ -232,7 +232,7 @@
         "followup_7d": 0,
         "intake_48h": 3,
         "intake_7d": 9,
-        "open_followup_backed": 21,
+        "open_followup_backed": 20,
         "open_intake_backed": 14,
         "recent_followups": [],
         "recent_intakes": [
@@ -282,7 +282,7 @@
       },
       "last_advanced": "2026-12-03",
       "next_action": "Run untruncated 4k/8k MI210 Inkling-2-Mini IQ3_S quality, INK2-INKBLOT-ART/SLOTS & AMSB-C390-1",
-      "open": 35,
+      "open": 34,
       "priority": 0.8208,
       "priority_basis": {
         "basis": "T6 inference-ready best open item (I): AMS-TCAP-1 \u2014 A/B a thinking-on effort mode for architect_general with ThinkingCap-Qwen3.8-",
@@ -301,7 +301,7 @@
       "track": "model evaluation queue"
     },
     {
-      "age_days": 2,
+      "age_days": 3,
       "archived_closed": 75,
       "blocked": 0,
       "blocked_by": [],
@@ -347,7 +347,7 @@
       "track": "canonical judge suite revamp"
     },
     {
-      "age_days": 2,
+      "age_days": 3,
       "archived_closed": 139,
       "blocked": 1,
       "blocked_by": [],
@@ -434,7 +434,7 @@
       "track": "episodic memory integrity"
     },
     {
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 240,
       "blocked": 0,
       "blocked_by": [],
@@ -520,7 +520,7 @@
       "track": "eval tower verification"
     },
     {
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 1269,
       "blocked": 0,
       "blocked_by": [],
@@ -642,7 +642,7 @@
       "track": "autokernel research loop"
     },
     {
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 248,
       "blocked": 0,
       "blocked_by": [],
@@ -710,13 +710,13 @@
       "track": "numa placement and contention program"
     },
     {
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 336,
-      "blocked": 2,
+      "blocked": 1,
       "blocked_by": [],
-      "closed": 366,
-      "closed_in_file": 30,
-      "dispatchable": 15,
+      "closed": 368,
+      "closed_in_file": 32,
+      "dispatchable": 14,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "speculative-decoding.md",
@@ -728,7 +728,7 @@
         "followup_7d": 0,
         "intake_48h": 7,
         "intake_7d": 13,
-        "open_followup_backed": 7,
+        "open_followup_backed": 5,
         "open_intake_backed": 10,
         "recent_followups": [],
         "recent_intakes": [
@@ -776,7 +776,7 @@
       },
       "last_advanced": "2026-12-03",
       "next_action": "Advance SPEC-PIT.1, CAFE-3 & CAFE-4 MI210 HIP arm (POST1129-CPU-SPECDEC-RECAL closed; update model_registry.yaml)",
-      "open": 17,
+      "open": 15,
       "priority": 0.9769,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-gnx-r2-nativeproof-20261026: harness fix: original native read-onl",
@@ -806,7 +806,7 @@
       "track": "speculative decoding mtp refresh"
     },
     {
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 138,
       "blocked": 0,
       "blocked_by": [
@@ -892,7 +892,7 @@
       "track": "yarn context extension research"
     },
     {
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [
@@ -997,7 +997,7 @@
       "track": "autokernel aggregate candidate (champion)"
     },
     {
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 161,
       "blocked": 0,
       "blocked_by": [
@@ -1123,7 +1123,7 @@
       "track": "cpu decode roofline program"
     },
     {
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 112,
       "blocked": 0,
       "blocked_by": [
@@ -1215,7 +1215,7 @@
       "track": "deepseek v41 flash evaluation"
     },
     {
-      "age_days": 2,
+      "age_days": 3,
       "archived_closed": 121,
       "blocked": 2,
       "blocked_by": [],
@@ -1259,7 +1259,7 @@
       "track": "conversation stack (speech)"
     },
     {
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 72,
       "blocked": 0,
       "blocked_by": [],
@@ -1342,7 +1342,7 @@
       "track": "exl3 cpu mi210 implementation"
     },
     {
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 153,
       "blocked": 0,
       "blocked_by": [
@@ -1455,7 +1455,7 @@
       "track": "autokernel akx program (keep gate + all dims)"
     },
     {
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 24,
       "blocked": 0,
       "blocked_by": [
@@ -1495,7 +1495,7 @@
       "track": "v11 promotion checklist"
     },
     {
-      "age_days": 3,
+      "age_days": 4,
       "archived_closed": 149,
       "blocked": 0,
       "blocked_by": [
@@ -1551,7 +1551,7 @@
       "track": "internal kb rag"
     },
     {
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 102,
       "blocked": 0,
       "blocked_by": [
@@ -1658,7 +1658,7 @@
       "track": "glm52 reviewer capability gates"
     },
     {
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 314,
       "blocked": 1,
       "blocked_by": [],
@@ -1761,7 +1761,7 @@
       "track": "autopilot continuous optimization"
     },
     {
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 213,
       "blocked": 0,
       "blocked_by": [],
@@ -1814,7 +1814,7 @@
       "track": "context folding progressive"
     },
     {
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 185,
       "blocked": 1,
       "blocked_by": [],
@@ -1910,7 +1910,7 @@
       "track": "decision aware routing"
     },
     {
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 102,
       "blocked": 0,
       "blocked_by": [
@@ -1990,7 +1990,7 @@
       "track": "churn pipeline"
     },
     {
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 317,
       "blocked": 0,
       "blocked_by": [],
@@ -2052,7 +2052,7 @@
       "track": "non inference backlog"
     },
     {
-      "age_days": 2,
+      "age_days": 3,
       "archived_closed": 380,
       "blocked": 0,
       "blocked_by": [],
@@ -2108,7 +2108,7 @@
       "track": "session bus thin dispatcher"
     },
     {
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 121,
       "blocked": 0,
       "blocked_by": [],
@@ -2213,7 +2213,7 @@
       "track": "stack change governance pipeline"
     },
     {
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 450,
       "blocked": 5,
       "blocked_by": [
@@ -2327,7 +2327,7 @@
       "track": "kv prefix fork and paged attention"
     },
     {
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [
@@ -2452,7 +2452,7 @@
       "track": "harness selection and integration"
     },
     {
-      "age_days": 2,
+      "age_days": 3,
       "archived_closed": 2,
       "blocked": 0,
       "blocked_by": [],

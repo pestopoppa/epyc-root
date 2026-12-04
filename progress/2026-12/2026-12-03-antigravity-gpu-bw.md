@@ -144,3 +144,10 @@
 ### Overnight MI210 Pure-GPU Pipeline — active
 - Live now: `SPEC-COPY-PROBE-1` (99% GPU).
 - Queued in order: `VL-ENCODER-PREFILL-A3` (regex verified on real MI210 log); `SPEC-PIT.1` (27B+DFlash2 T>0; v11 `pit_probs` verified); `DF2-CARD-CONFORMANCE-1`; `SPEC-ID-NOISE-2` Arm C.
+
+### Wave 8 closeout — 2026-12-04 (EIR a84e7fa1d)
+- `SPEC-COPY-PROBE-1` CLOSED FUTILITY_LOSS: ON 106.89 vs OFF 110.90 t/s (0.9639x, -3.61%); A/A jitter 0.27%; copy path closed for DFlash2.
+- `Q8MF-DRAFTER-AB` RETIRED (prerequisite closed below floor; covered by V5I).
+- `SPEC-CONF.1` Step 1 PASS: cumulative-product AUROC 0.938 vs EMA 0.745 / position 0.679 (+0.193); +22.8% sim accept @ n_max=4. Stays open for Step 2.
+- `VL-ENCODER-PREFILL-A3` DONE: 36/36 cells clean; 1536px encoder 1.40 s (quadratic ViT); -ub 2048 cuts pp ~10% at >=1024px.
+- `WG-LFMI-2` MI210 GPU arm filed (Q4 tg128 495.5 / Q8 479.8 t/s; 8/12 exact agreement); CPU leg open.

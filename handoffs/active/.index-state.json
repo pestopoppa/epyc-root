@@ -1,10 +1,10 @@
 {
   "domains": {
     "inference-research-index.md": {
-      "blocked": 4,
+      "blocked": 3,
       "handoffs": 11,
       "oldest_advance": "2026-12-01",
-      "open": 168
+      "open": 167
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -16,7 +16,7 @@
       "blocked": 1,
       "handoffs": 3,
       "oldest_advance": "2026-12-01",
-      "open": 90
+      "open": 89
     },
     "reviewer-control-plane-index.md": {
       "blocked": 0,
@@ -1259,8 +1259,8 @@
     "model-evaluation-queue.md": {
       "archived_closed": 134,
       "blocked": 1,
-      "closed": 151,
-      "closed_in_file": 17,
+      "closed": 152,
+      "closed_in_file": 18,
       "frozen": 1,
       "guarded": 0,
       "inflow": {
@@ -1270,7 +1270,7 @@
         "followup_7d": 0,
         "intake_48h": 3,
         "intake_7d": 9,
-        "open_followup_backed": 21,
+        "open_followup_backed": 20,
         "open_intake_backed": 14,
         "recent_followups": [],
         "recent_intakes": [
@@ -1319,7 +1319,7 @@
         ]
       },
       "last_advanced": "2026-12-03",
-      "open": 34,
+      "open": 33,
       "owner_index": "research-evaluation-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1619,9 +1619,9 @@
     },
     "speculative-decoding.md": {
       "archived_closed": 336,
-      "blocked": 2,
-      "closed": 366,
-      "closed_in_file": 30,
+      "blocked": 1,
+      "closed": 368,
+      "closed_in_file": 32,
       "frozen": 1,
       "guarded": 0,
       "inflow": {
@@ -1631,7 +1631,7 @@
         "followup_7d": 0,
         "intake_48h": 7,
         "intake_7d": 13,
-        "open_followup_backed": 7,
+        "open_followup_backed": 5,
         "open_intake_backed": 10,
         "recent_followups": [],
         "recent_intakes": [
@@ -1678,7 +1678,7 @@
         ]
       },
       "last_advanced": "2026-12-03",
-      "open": 15,
+      "open": 14,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
