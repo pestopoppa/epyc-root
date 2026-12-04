@@ -2807,14 +2807,14 @@ def kernel_progress_payload() -> dict[str, Any]:
 
 
 def candidate_payload() -> dict[str, Any]:
-    """The unified champion candidate: checked-in pointer + live git scan."""
+    """The unified champion candidate: champion branch tip + commit-bound receipts."""
     from dashboard import champion_candidate
     data = dict(champion_candidate.read_candidate())
     data["_freshness"] = _panel_envelope("champion_candidate", panels.Observation(
         artifact_present=bool(data.get("present")),
         timestamp=None,
         source="live-scan",
-        populated=bool((data.get("git") or {}).get("scanned")),
+        populated=bool(data.get("present")),
     ))
     return data
 

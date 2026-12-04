@@ -40,6 +40,16 @@ Record the **3-step rewind** in the ratification package:
 
 ## Step 1 — Derive Scope
 
+**The candidate is the tip of the champion branch, nothing else.** Read it, do not recall it:
+
+```bash
+python3 /workspace/scripts/kernel/champion.py status   # tip, gates, branches not yet folded in
+```
+
+A branch listed under `unfolded_branches` is not in the candidate. Merge it into `champion/llama-cpp`
+(or `champion.py adopt <branch>` when it already contains the champion) before building, or it does
+not exist at this promotion.
+
 ```bash
 scripts/scope.sh
 scripts/scope.sh --backend gpu --json scope-gpu.json
@@ -94,6 +104,18 @@ Opens every distinct `(model, drafter)` pair in the derived scope once to `/heal
 
 ## Step 5 — Ratification Package
 
+Record each gate result against the commit it ran on, then prove the package describes the champion tip:
+
+```bash
+python3 /workspace/scripts/kernel/champion.py receipt --gate gpu-gate --status pass --evidence <receipt.json>
+python3 /workspace/scripts/kernel/champion.py receipt --gate cpu-gate --status pass --evidence <receipt.json>
+python3 /workspace/scripts/kernel/champion.py receipt --gate no-regression --status pass --evidence <lean-gate.json>
+python3 /workspace/scripts/kernel/champion.py verify --commit <candidate-sha>   # must exit 0
+```
+
+`verify` refuses a commit that is not the champion tip and any required gate without a pass receipt
+AT that commit. Do not emit the package while it refuses.
+
 Emit **ONE** self-contained ratification JSON artifact containing:
 - Store paths, `SHA256SUMS`, `--version` / source commit identity
 - Derived scope
@@ -142,7 +164,9 @@ uv run python scripts/registry/stack_change_pipeline.py check --run-promotion-ga
 
 - Run `scripts/verify_serving.sh` to verify every server's `argv[0]` resolves into the store, `/proc/<pid>/maps` loads `libggml*` only from the store (critical because `llama.cpp` `dlopen`s `libggml-hip.so`), and per-port `/health` + live inference pass.
 - Carry the champion's last measured standing forward as `loop-memory/production-baseline.<sha>.json` before setting aside old receipts.
-- Complete the marker sweep and reseed the champion off the newly frozen kernel.
+- Complete the marker sweep and reseed the champion off the newly frozen kernel:
+  `python3 /workspace/scripts/kernel/champion.py adopt production-consolidated-v<N>` (the one legal
+  non-fast-forward: the old champion is contained in the new production state).
 
 ## Never
 

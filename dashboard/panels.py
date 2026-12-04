@@ -854,12 +854,12 @@ _PANEL_SOURCE_CATALOG = _index((
         route="/api/candidate",
         producer="dashboard.champion_candidate.read_candidate (this hub)",
         producer_repo="epyc-root",
-        evidence="dashboard/data/champion_candidate.json + git scan of llama.cpp-experimental",
+        evidence="git: tip of the champion branch in llama.cpp-experimental + data/champion/receipts/*.json",
         timestamp_field="sampled_at",
         absence_means=(
-            "the candidate pointer is missing or malformed, so the hub cannot say "
-            "which branch is the champion candidate; nothing about the candidate "
-            "is shown rather than a guessed branch."),
+            "the champion branch named by dashboard/data/champion_policy.json does not "
+            "exist or does not descend from live production, so there is no candidate; "
+            "nothing is shown rather than a guessed branch."),
         gates_health=False,
     ),
     PanelSource(

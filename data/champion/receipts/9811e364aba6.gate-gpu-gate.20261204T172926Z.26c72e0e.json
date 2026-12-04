@@ -1,0 +1,11 @@
+{
+  "schema": "epyc.champion.receipt.v1",
+  "tree": "llama.cpp",
+  "commit": "9811e364aba6d6774a77e6d900ded1b72e17a502",
+  "recorded_at": "2026-12-04T17:29:26Z",
+  "evidence": "epyc-inference-research@1ebd9df99: data/v12-candidate-20261204/v12_mi210_gate_receipt.json",
+  "kind": "gate",
+  "gate": "gpu-gate",
+  "status": "pass",
+  "detail": "Full MI210 gate, 4/4 rc=0: 8/8 HIP boundary and race canaries, TOPK_QSA and LIGHTNING_INDEXER op tests, Qwen3.6 10k-token KLD mean 0.0 against frozen v11, and a Qwen4-35B-A3B Q8_0 MI210 smoke."
+}

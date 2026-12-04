@@ -1,0 +1,11 @@
+{
+  "schema": "epyc.champion.receipt.v1",
+  "tree": "llama.cpp",
+  "commit": "96dc34adcc6fedda9915ef10c756f3b891efe653",
+  "recorded_at": "2026-12-04T17:29:26Z",
+  "evidence": "progress/2026-12/2026-12-03-antigravity-cpu-bw.md (Part V)",
+  "kind": "gate",
+  "gate": "cpu-gate",
+  "status": "pass",
+  "detail": "Node 1 cores 24-31, HIP_VISIBLE_DEVICES=-1: c27r6 champion defaults 178/178, IQK FA multistream 288/288, FA worksize PASS (6/6 mutants detected), snapslot checkpoint PASS, kv-seq-share bit-identical, backend-ops FLASH_ATTN_EXT 5683/5683, slot_fork 12/12, slot_save 15/15."
+}

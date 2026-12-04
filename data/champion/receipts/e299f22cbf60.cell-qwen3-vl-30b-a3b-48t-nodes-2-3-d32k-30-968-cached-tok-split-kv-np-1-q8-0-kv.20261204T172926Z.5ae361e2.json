@@ -1,0 +1,16 @@
+{
+  "schema": "epyc.champion.receipt.v1",
+  "tree": "llama.cpp",
+  "commit": "e299f22cbf60c4887d97f5d324165dd589eb354c",
+  "recorded_at": "2026-12-04T17:29:26Z",
+  "evidence": "repos/epyc-inference-research/data/c26-campaign-20261130/V12-IQK-FA-MULTISTREAM-CPU-48T-NODES23.json",
+  "kind": "cell",
+  "model": "Qwen3-VL-30B-A3B",
+  "quant": "Q4_K_M",
+  "surface": "cpu",
+  "shape": "48T nodes 2+3 · d32k (30,968 cached tok) · split KV · np=1 · q8_0 KV",
+  "metric": "decode t/s (higher is better)",
+  "baseline": 33.75,
+  "baseline_label": "fix off (v11 path)",
+  "candidate": 34.02
+}

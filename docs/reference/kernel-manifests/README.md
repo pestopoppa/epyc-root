@@ -19,6 +19,20 @@ Before folding any branch or commit into a promotion candidate or champion, veri
 1. **`feature/tree-draft-v6`**: Must not fold. The champion carries a later contradicting decision.
 2. **`inf70/sync17-fix2` (@ `2516c9807`) and `inf70/retest1-fix1`**: Must not fold as-is. `GGML_SCALE_SPLIT` and `GGML_SOLO_YIELD_ROWCOL` default ON are the -2.136% regression and must be flipped OFF first; `retest1-fix1` is a measurement instrument, not a lever.
 
+## Champion branch and gate receipts (2026-12-04)
+
+The champion candidate is the tip of ONE stable branch, `champion/llama-cpp`, in the shared
+llama.cpp git dir. It is advanced by merging into it, or by
+`scripts/kernel/champion.py adopt <branch>` for a unify branch that already contains it. Dated
+unify branches (`experimental/v12-unified-…`) are lanes until adopted; the Kernel R&D dashboard
+(`/loop`) lists them as "ahead of the champion" and reads everything else live from that branch.
+
+Gate results and measured cells are commit-bound receipts in `data/champion/receipts/`, written by
+`champion.py receipt` / `champion.py cell`. A gate counts only at the exact commit the champion
+points at, so any advance resets the gates without anyone editing a status file.
+`champion.py verify` is the promotion preflight. Policy (branch name, gate list):
+`dashboard/data/champion_policy.json`.
+
 ## Champion serving config (operator directive 2026-11-24)
 
 The [v11 A3B candidate evidence and worker gates](../../reports/v11-performance-closeout.md) track model-specific trials before the promotion package binds a serving role.

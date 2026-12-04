@@ -686,18 +686,37 @@ AutoKernel-loop panel is unchanged but lives in the collapsed `#sec-akloop` bloc
 because the loop is held (`op-ak-hold`) and its feeds are days stale.
 
 Data: `/api/candidate` (`dashboard/champion_candidate.py`, panel
-`champion_candidate`). Two sources, kept apart:
+`champion_candidate`). **Nothing on it is hand-maintained status**; three sources,
+all read at request time:
 
-- **Pointer** `dashboard/data/champion_candidate.json` — which branch is the
-  candidate, the commit its gates were recorded at, the gates and the measured
-  cells. **Whoever advances the candidate updates it in the same commit.** A
-  missing or malformed pointer renders "no candidate is declared"; the hub never
-  guesses a branch.
-- **Live git scan** of `llama.cpp-experimental` — branch head, non-merge commits
-  past the production tag (surface inferred from the subject prefix), and local
-  branches that contain the head and are ahead of it. When the head is not the
-  gated commit, `gates_cover_head` is false and every PASS renders as
-  "pass · older commit".
+- **git** — the candidate is the tip of ONE stable branch, `champion/llama-cpp`
+  (`champion_ref` in `dashboard/data/champion_policy.json`). A merge into that
+  branch is the whole update: the next scan shows the new tip, its commits past
+  production (surface inferred from the subject prefix) and nothing needs editing.
+  Production is resolved live from the frozen tree's HEAD and the ref it carries,
+  so a promotion renames the candidate (`v11` → candidate `v12`) by itself.
+- **receipts** — `data/champion/receipts/*.json` (`epyc.champion.receipt.v1`), each
+  bound to the commit it was recorded at. A gate is PASS only while a pass
+  receipt exists for the exact commit the branch points at, so **every advance
+  resets the gates by construction**; a receipt at an ancestor renders
+  "pass · older commit (N behind)" and is not counted; a receipt for a commit the
+  candidate does not contain is ignored. Measured cells are receipts too.
+- **policy** — `dashboard/data/champion_policy.json`: branch name and gate
+  definitions. It changes when the policy changes, never when the candidate does.
+
+The one tool, `scripts/kernel/champion.py`:
+
+| Command | What it does |
+|---|---|
+| `adopt <branch>` | Fast-forwards the champion branch to a branch that contains it (and live production). Refuses a sibling: the champion is never replaced, only extended. |
+| `receipt --gate ID --status pass\|fail --evidence PATH` | Records a gate result for the champion tip (or `--commit`). |
+| `cell --model … --shape … --baseline N --candidate N --evidence PATH` | Records one measured candidate-vs-baseline cell. |
+| `status` | Tip, gates, cells, and branches ahead of the champion. |
+| `verify [--commit SHA]` | Exit 0 only if SHA is the champion tip and every required gate has a pass receipt at it. The promotion preflight. |
+
+A branch that contains the champion tip and carries more is listed under "Lanes
+ahead" and raises a banner in the hero: it is visibly not the candidate until it
+is merged or adopted.
 
 The production baseline table is the production site's own
 `/amd-ai-lab/data/catalog.json`; the roofline table is the top of

@@ -3630,7 +3630,7 @@ bwcLoad();setInterval(bwcLoad,60000);
     if (!cand || !cand.present) {
       el.innerHTML = `<span class="cand-eyebrow"><span class="dot"></span>Champion candidate</span>
         <h2>No candidate is declared.</h2>
-        <p>${esc((cand && cand.error) || "The candidate pointer could not be read.")} The hub does not guess a branch; nothing about the candidate is shown.</p>`;
+        <p>${esc((cand && cand.error) || "The champion branch could not be read.")} The hub does not guess a branch; nothing about the candidate is shown.</p>`;
       if (hdr) hdr.textContent = "not declared";
       return;
     }
@@ -3640,18 +3640,17 @@ bwcLoad();setInterval(bwcLoad,60000);
     const gates = cand.gates || [];
     const good = x => x.status === "pass" && (!g.scanned || x.covers_head === true);
     const passed = gates.filter(good).length, next = gates.find(x => !good(x));
+    const lanes = (g.lanes || []);
     let alert = "";
     if (!g.scanned) alert = `<div class="cand-alert">Git scan unavailable: ${esc(g.error || "unknown reason")}. Branch head, commit list and lanes below are not live.</div>`;
     else if (!g.gates_cover_head) alert = `<div class="cand-alert">${esc((g.passes_not_covering_head || []).length)} passed gate(s) were recorded at an older commit than the branch head <code>${esc(head)}</code> and are not counted: they describe an earlier tree and have to be re-run.</div>`;
-    else if (g.production_ahead_of_candidate) alert = `<div class="cand-alert">Production carries ${esc(g.production_ahead_of_candidate)} commit(s) the candidate does not: pull fresh production into the candidate before gating.</div>`;
-    const lanes = (g.lanes || []);
+    if (g.scanned && lanes.length) alert += `<div class="cand-alert">${lanes.length} branch(es) carry work on top of the champion (<code>${esc(lanes[0].branch)}</code>${lanes.length > 1 ? " and others" : ""}). It is not part of the candidate until merged or adopted: <code>${esc(cand.advance_command || "")}</code>.</div>`;
     el.innerHTML = `<span class="cand-eyebrow"><span class="dot"></span>Champion candidate · unified GPU + CPU lineage</span>
       <h2>${esc(c.title || c.label || "Candidate")} <em>@ ${esc(head)}</em></h2>
-      <p>The next production kernel, as one tree: <code>${esc(c.branch)}</code>, ${esc(c.composition || "")}. It versions past the frozen production kernel <strong>${esc(p.label || "")}</strong> (<code>${esc((p.commit || "").slice(0, 9))}</code>, <code>b${esc(p.binary_id || "?")}</code>), which stays untouched until the operator promotes.</p>
+      <p>The next production kernel, as one tree: the tip of the branch <code>${esc(c.branch)}</code>${g.head_subject ? `, last advanced by “${esc(g.head_subject)}”` : ""}. Whatever is merged into that branch is the candidate; nothing else is. It versions past the frozen production kernel <strong>${esc(p.label || "")}</strong> (<code>${esc((p.commit || "").slice(0, 9))}</code>, <code>b${esc(p.binary_id || "?")}</code>), which stays untouched until the operator promotes.</p>
       <div class="cand-pills">
         <a class="cand-pill prod" href="${esc(p.page || "/amd-ai-lab/")}">Production: ${esc(p.label || "")} (${esc((p.commit || "").slice(0, 9))} · b${esc(p.binary_id || "?")}) — verified speeds →</a>
-        ${c.branch_url ? `<a class="cand-pill candp" href="${esc(c.branch_url)}" target="_blank" rel="noopener noreferrer">Candidate branch on GitHub ↗</a>` : ""}
-        <span class="cand-pill">pointer as of ${esc(cand.as_of || "?")}${g.head_date ? " · head dated " + esc(g.head_date) : ""}</span>
+        <span class="cand-pill candp">read live from git${g.head_date ? " · tip dated " + esc(g.head_date) : ""} · scanned ${esc((cand.sampled_at || "").slice(11, 16))} UTC</span>
       </div>
       <div class="cand-tiles">
         <div class="cand-tile"><b>${g.scanned ? esc(g.commits_past_production) : "—"}</b><span>commits past production ${esc(p.label || "")}</span></div>
@@ -3675,7 +3674,7 @@ bwcLoad();setInterval(bwcLoad,60000);
         <h3>${esc(x.step != null ? x.step + ". " : "")}${esc(x.title)}</h3>
         <p>${esc(x.detail || "")}</p>
         ${x.evidence ? `<p style="margin-top:6px">Evidence: <code>${esc(x.evidence)}</code>${x.recorded_at_commit ? " @ <code>" + esc(x.recorded_at_commit) + "</code>" : ""}</p>` : ""}</div>`;
-    }).join("") + `</div>`;
+    }).join("") + `</div><div class="pad cand-sub">A gate counts only while a pass receipt exists for the exact commit the champion branch points at, so every advance resets the gates. Receipts are written by <code>scripts/kernel/champion.py receipt</code> into <code>data/champion/receipts/</code>${(cand.receipts && cand.receipts.refused || []).length ? `; ${cand.receipts.refused.length} malformed receipt file(s) were refused` : ""}.</div>`;
   }
 
   function renderSpeeds(){
@@ -3695,9 +3694,9 @@ bwcLoad();setInterval(bwcLoad,60000);
           <td class="cand-num">${num(r.baseline)}<div class="cand-sub">${esc(r.baseline_label || "production")}</div></td>
           <td class="cand-num"><strong>${num(r.candidate)}</strong></td>
           <td class="cand-num ${cls}">${change}</td>
-          <td><code>${esc(r.measured_at_commit || "—")}</code><div class="cand-sub" title="${esc(r.evidence || "")}">${esc((r.evidence || "").split("/").pop())}</div></td></tr>`;
+          <td><code>${esc((r.commit || "").slice(0, 9) || "—")}</code>${r.commits_since ? ` <span class="cand-sub">${esc(r.commits_since)} behind tip</span>` : ""}<div class="cand-sub" title="${esc(r.evidence || "")}">${esc((r.evidence || "").split("/").pop())}</div></td></tr>`;
       }).join("") + `</tbody></table>
-      <div class="pad cand-sub">Each row is one measured cell with its own shape; rows are not comparable to each other or to the served production numbers. Cells not listed here have not been measured on the candidate.</div>`;
+      <div class="pad cand-sub">Each row is one measured cell with its own shape, recorded at a commit the candidate contains; rows are not comparable to each other or to the served production numbers. Cells not listed here have not been measured on the candidate.</div>`;
   }
 
   function renderBaseline(){
@@ -3741,8 +3740,8 @@ bwcLoad();setInterval(bwcLoad,60000);
     const lanes = g.lanes || [];
     el.innerHTML = lanes.length ? `<table><thead><tr><th>Branch</th><th>Head</th><th>Last commit</th><th>Commits ahead of the candidate</th></tr></thead><tbody>` +
       lanes.map(l => `<tr><td><code>${esc(l.branch)}</code></td><td><code>${esc(l.head)}</code></td><td class="cand-num">${esc(l.date)}</td><td class="cand-num"><strong>${esc(l.ahead)}</strong></td></tr>`).join("") +
-      `</tbody></table><div class="pad cand-sub">Local branches of the experimental repository that contain the candidate head and carry more. They are not part of the candidate, and its gates say nothing about them, until they are merged and the gates re-run.</div>`
-      : `<div class="pad muted">No local branch is ahead of the candidate: everything built on it has been folded in.</div>`;
+      `</tbody></table><div class="pad cand-sub">Local branches that contain the champion tip and carry more. They are not part of the candidate, and its gates say nothing about them, until they are merged into the champion branch or adopted with <code>${esc(cand.advance_command || "")}</code>.</div>`
+      : `<div class="pad muted">No local branch is ahead of the champion: everything built on it has been folded in.</div>`;
   }
 
   function renderRoof(){

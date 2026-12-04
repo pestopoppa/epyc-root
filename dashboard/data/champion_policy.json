@@ -1,0 +1,46 @@
+{
+  "schema": "epyc.champion.policy.v1",
+  "tree": "llama.cpp",
+  "champion_ref": "champion/llama-cpp",
+  "repo": "/mnt/raid0/llm/llama.cpp-experimental",
+  "production_tree": "/mnt/raid0/llm/llama.cpp",
+  "production_page": "/amd-ai-lab/",
+  "repo_url": "https://github.com/pestopoppa/llama.cpp",
+  "advance_command": "scripts/kernel/champion.py adopt <branch>",
+  "rule": "The champion candidate is the tip of champion_ref, nothing else. A branch advances the candidate only by being merged into (or adopted as) that ref; receipts are bound to a commit, so every advance resets the gates. This file is policy: it does not change when the candidate advances.",
+  "gates": [
+    {
+      "id": "gpu-gate",
+      "step": 1,
+      "surface": "gpu",
+      "required": true,
+      "title": "MI210 build and GPU gate",
+      "what": "HIP build of the champion tip plus the ROCm0 op and serving gates, with GPU residency proven during the run."
+    },
+    {
+      "id": "cpu-gate",
+      "step": 2,
+      "surface": "cpu",
+      "required": true,
+      "title": "CPU unit and regression gate",
+      "what": "CPU-only build of the champion tip: champion defaults, FlashAttention, KV sharing, snapshot and server slot suites."
+    },
+    {
+      "id": "no-regression",
+      "step": 3,
+      "surface": "both",
+      "required": true,
+      "title": "No speed regression against production, GPU and CPU",
+      "what": "The full candidate validated as a whole against the frozen production kernel store on the served configurations."
+    },
+    {
+      "id": "promotion",
+      "step": 4,
+      "surface": "both",
+      "kind": "operator",
+      "required": false,
+      "title": "Promotion to the next production version",
+      "what": "Operator's call. One ratification package, then the freeze and the stack change. It shows here as done when the production tag moves and the cycle restarts."
+    }
+  ]
+}
