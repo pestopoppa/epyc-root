@@ -513,7 +513,7 @@
       "inflow": {
         "closed_48h": 18,
         "closed_7d": 45,
-        "followup_48h": 3,
+        "followup_48h": 0,
         "followup_7d": 5,
         "intake_48h": 1,
         "intake_7d": 10,
@@ -919,7 +919,7 @@
       "inflow": {
         "closed_48h": 6,
         "closed_7d": 37,
-        "followup_48h": 1,
+        "followup_48h": 0,
         "followup_7d": 21,
         "intake_48h": 0,
         "intake_7d": 2,

@@ -92,3 +92,8 @@
   - `B1` (reasoning ON, BF16 drafter, `168/200` DONE): mean **`4.244`** (`0.884x` card; `drafter_precision` factor = **`-0.067`**). Q8_0 quant is NOT the gap; reasoning ON accounts for ~95% of the drop.
   - Receipt: `repos/epyc-inference-research/data/c26-campaign-20261130/DF2-CARD-CONFORMANCE-1.json` (not present in this worktree; `repos/` submodule not checked out here). Box stays `[ ]` OPEN until the final 32 `B1` items finish (`600/600`).
 - **MI210 live now (`0.0s` wait, 7th consecutive zero-gap handoff):** `task-1225` (`SPEC-PIT.1` resume from `plain-c2` traj #8).
+
+## Checkpoint — P4 wrap (2026-12-04 S1)
+
+- **`DS41-VERIFY-3-HYBRID-STATIC-PARITY-1` (P4 Part 1 — offline critical-path scorer + tests):** Pushed `epyc-inference-research@f19a9f66c` (`scripts/benchmark/moe_cache_keep_eldr.py` + `tests/test_moe_cache_keep_eldr.py`, `20/20` pytest PASS, `ruff` clean): concurrent `max(CPU, GPU+copy)` DDR5-contention critical-path per-HBM-byte scoring (reproducing `783.36 us` PCIe vs `37.6 us` DDR5, ~21-use break-even), count + byte-weighted `RT-7` hit rates, `MoEpic` local-exchange with exact rollback, and `CoX-MoE` micro-batch re-read guard. (`CAFE-7` C++/HIP kernel/slot-pool worker + held-out trace run in progress.)
+- **Queued MI210 verification tails (`epyc-inference-research@d05868af3`):** Pre-built `test_snake_parity` (`CS-43.1`; offline `hip` vs `hip-nofusion` diff found `7/16` bit-identical tensors, `codes-full` divergence, `out.wav` cossim `0.852` / SNR `5.2 dB`), PID-chained `CHAIN_L` (`cs43_1_snake_and_fusion_mi210.py --stage gpu`) -> `CHAIN_M` (`mi210_batch_invariance_and_h17_mi210.py`) behind `task-1375`.

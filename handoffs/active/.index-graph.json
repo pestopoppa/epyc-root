@@ -203,11 +203,11 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-04T05:07:11Z",
+  "generated_at": "2026-12-04T09:26:08Z",
   "inflow_summary": {
     "closed_48h": 347,
     "closed_7d": 716,
-    "followup_48h": 117,
+    "followup_48h": 113,
     "followup_7d": 157,
     "intake_48h": 60,
     "intake_7d": 140
@@ -915,7 +915,7 @@
       "inflow": {
         "closed_48h": 6,
         "closed_7d": 37,
-        "followup_48h": 1,
+        "followup_48h": 0,
         "followup_7d": 21,
         "intake_48h": 0,
         "intake_7d": 2,
@@ -1019,7 +1019,7 @@
       "inflow": {
         "closed_48h": 18,
         "closed_7d": 45,
-        "followup_48h": 3,
+        "followup_48h": 0,
         "followup_7d": 5,
         "intake_48h": 1,
         "intake_7d": 10,
