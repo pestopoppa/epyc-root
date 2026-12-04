@@ -213,11 +213,11 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-04T15:58:53Z",
-  "head_sha": "db41b641e155c4f30c5c8ced5624bd943d6123e4",
+  "generated_at": "2026-12-04T16:05:53Z",
+  "head_sha": "990f99db7848bf5ca98be327d13bf18b3e93d467",
   "inflow_summary": {
     "churn_48h": 403,
-    "churn_7d": 1150,
+    "churn_7d": 1148,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 100,
@@ -227,11 +227,11 @@
     "churn_breakdown_7d": {
       "completed_archive": 285,
       "removed_declined": 135,
-      "ticked": 687,
+      "ticked": 685,
       "transferred_folded": 43
     },
     "closed_48h": 260,
-    "closed_7d": 972,
+    "closed_7d": 970,
     "followup_48h": 69,
     "followup_7d": 152,
     "intake_48h": 46,
@@ -256,13 +256,13 @@
         "completed_archive": 0,
         "date": "2026-12-03",
         "dest_state": "completed",
-        "exits": 46,
+        "exits": 45,
         "file": "handoffs/active/rocm-kernel-authoring.md",
         "id": "INF-03",
         "removed_declined": 2,
         "sha": "6fb4c5dddc152c6bbe0362f85e58d265b7f5540a",
         "slug": "rocm-kernel-authoring",
-        "ticked": 43,
+        "ticked": 42,
         "transferred_folded": 1
       },
       {
@@ -985,7 +985,7 @@
       "id": "INF-06",
       "inflow": {
         "churn_48h": 42,
-        "churn_7d": 137,
+        "churn_7d": 136,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 4,
@@ -995,11 +995,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 71,
           "removed_declined": 8,
-          "ticked": 58,
+          "ticked": 57,
           "transferred_folded": 0
         },
         "closed_48h": 38,
-        "closed_7d": 129,
+        "closed_7d": 128,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 0,
@@ -2211,9 +2211,9 @@
       "blocked_by": [
         "RTG-58"
       ],
-      "closed": 221,
-      "closed_in_file": 109,
-      "dispatchable": 17,
+      "closed": 222,
+      "closed_in_file": 110,
+      "dispatchable": 16,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "deepseek-v41-flash-evaluation.md",
@@ -2240,7 +2240,7 @@
         "intake_48h": 6,
         "intake_7d": 10,
         "open_followup_backed": 6,
-        "open_intake_backed": 11,
+        "open_intake_backed": 10,
         "recent_churns": [
           {
             "date": "2026-12-04",
@@ -2394,7 +2394,7 @@
       },
       "last_advanced": "2026-12-04",
       "next_action": "Finish C24-MOE-CACHE-CPUSHARE-SMOKE paired verdict (POST1129-DS41-RECHECK & MOE-CACHE-KEEP-ELDR-1 CLOSED)",
-      "open": 17,
+      "open": 16,
       "priority": 0.6069,
       "priority_basis": {
         "basis": "T6 inference-ready best open item (I): DS41-W5d \u2014 1017 baseline + MUL_MAT_ID premise microbench (operator choice \"1017-only + mic",

@@ -35,3 +35,4 @@
 - CH-19 [x] closure, DECLINE_KEEP_DEFAULT_OFF (`epyc-inference-research@0e550a852`): live 48T A3B tg128 -3.08%, pp512 -0.88%; lever stays default-OFF.
 - DS41-CONF.1 [x] closed 2026-12-04 S2: `opens_cost_aware_truncation` (main delta=+0.3176, holdout delta=+0.2961; both clear +0.05; `epyc-inference-research@2c200a1e3` `data/ds41-verify-20261204/ds41_conf1_multipos_report.json`). [belief: cc]
 - C-L3-Q38FN Step 2 live 48T (2026-12-04, `epyc-inference-research@d7651c0f0`): `GGML_CPU_Q2_0_AVX512=1` GSQ-IQ3_XXS `pp512 149.83 (+18.9%) / tg128 20.26 (+6.82%)` vs UD-IQ4_XS `145.96 / 20.07`; box stays `[ ]` pending Step 3 NEW-13 quality gate. [belief: cc]
+- DS41-KV.1 [x] CLOSED 2026-12-04 S2 (KEEP q8_0 KV; NVFP4 arm STOPPED): offline NMSE audit + live 48T 8K/32K PPL (q8_0 +0.049%/+0.23% vs f16) + ABBA speed d=32768 pp512 3.05x at half KV bytes; handoff deepseek-v41-flash-evaluation.md updated. [belief: cc]
