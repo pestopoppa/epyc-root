@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 11,
       "oldest_advance": "2026-12-01",
-      "open": 167
+      "open": 165
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -1633,8 +1633,8 @@
     "speculative-decoding.md": {
       "archived_closed": 336,
       "blocked": 0,
-      "closed": 371,
-      "closed_in_file": 35,
+      "closed": 372,
+      "closed_in_file": 36,
       "frozen": 1,
       "guarded": 0,
       "inflow": {
@@ -1644,7 +1644,7 @@
         "followup_7d": 0,
         "intake_48h": 10,
         "intake_7d": 16,
-        "open_followup_backed": 5,
+        "open_followup_backed": 4,
         "open_intake_backed": 8,
         "recent_followups": [],
         "recent_intakes": [
@@ -1697,7 +1697,7 @@
         ]
       },
       "last_advanced": "2026-12-04",
-      "open": 13,
+      "open": 12,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1711,8 +1711,8 @@
     "speech-and-multimodal.md": {
       "archived_closed": 121,
       "blocked": 2,
-      "closed": 135,
-      "closed_in_file": 14,
+      "closed": 136,
+      "closed_in_file": 15,
       "guarded": 0,
       "inflow": {
         "closed_48h": 0,
@@ -1722,12 +1722,12 @@
         "intake_48h": 0,
         "intake_7d": 0,
         "open_followup_backed": 31,
-        "open_intake_backed": 17,
+        "open_intake_backed": 16,
         "recent_followups": [],
         "recent_intakes": []
       },
       "last_advanced": "2026-12-01",
-      "open": 46,
+      "open": 45,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",

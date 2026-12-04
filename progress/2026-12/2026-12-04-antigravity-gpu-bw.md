@@ -122,3 +122,8 @@
   - Correctness: `LIGHTNING_INDEXER` MFMA ON `96/96 PASS`, OFF `96/96 PASS`; `PAD_REFLECT_1D` `2/2 PASS`.
   - Perf (288 shapes x 2 ABBA reps): **geomean `1.958x` (`+95.84%`)**, **median `2.126x` (`+112.58%`)**, **`267/288` shapes faster** (`9/288 < 0.99x`, worst `0.921x` `-7.92%` on `f32 kv=256 nb=512`), peak **`5.854x` (`+485.42%`)** (`hsk=128, nh=64, kv=256, nb=1, f16`: `58.22 -> 9.95 us`). Kept default ON in `s1-postv11-gpu-20261203`.
 - **MI210 handoff (`0.0s` wait):** `task-1375` (`DF2-CARD-CONFORMANCE-1`, final 32 `B1` items -> `600/600`) immediately acquired MI210.
+
+## Checkpoint — MI210 gate closures (2026-12-04 S1)
+
+- **Closed `[x]`:** `DF2-CARD-CONFORMANCE-1` (`BELOW_CARD`, KEEP Q8_0 drafter; `epyc-inference-research@293006a22`) and `CS-43.1` (`PASS`, KEEP default HIP fusion ON; `epyc-inference-research@9d8901b74` + `293006a22`).
+- **MI210 handoff:** `task-1442` (`MI210-BATCH-INVARIANCE-PROBE-1` + `C8-1-H17`) took MI210 with `0.0s` wait.

@@ -203,7 +203,7 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-04T10:42:48Z",
+  "generated_at": "2026-12-04T10:52:19Z",
   "inflow_summary": {
     "closed_48h": 352,
     "closed_7d": 721,
@@ -714,9 +714,9 @@
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 371,
-      "closed_in_file": 35,
-      "dispatchable": 13,
+      "closed": 372,
+      "closed_in_file": 36,
+      "dispatchable": 12,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "speculative-decoding.md",
@@ -728,7 +728,7 @@
         "followup_7d": 0,
         "intake_48h": 10,
         "intake_7d": 16,
-        "open_followup_backed": 5,
+        "open_followup_backed": 4,
         "open_intake_backed": 8,
         "recent_followups": [],
         "recent_intakes": [
@@ -782,7 +782,7 @@
       },
       "last_advanced": "2026-12-04",
       "next_action": "Advance SPEC-PIT.1, CAFE-3 & CAFE-4 MI210 HIP arm (POST1129-CPU-SPECDEC-RECAL closed; update model_registry.yaml)",
-      "open": 13,
+      "open": 12,
       "priority": 0.9769,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-gnx-r2-nativeproof-20261026: harness fix: original native read-onl",
@@ -1238,9 +1238,9 @@
       "archived_closed": 121,
       "blocked": 2,
       "blocked_by": [],
-      "closed": 135,
-      "closed_in_file": 14,
-      "dispatchable": 46,
+      "closed": 136,
+      "closed_in_file": 15,
+      "dispatchable": 45,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "speech-and-multimodal.md",
@@ -1253,13 +1253,13 @@
         "intake_48h": 0,
         "intake_7d": 0,
         "open_followup_backed": 31,
-        "open_intake_backed": 17,
+        "open_intake_backed": 16,
         "recent_followups": [],
         "recent_intakes": []
       },
       "last_advanced": "2026-12-01",
       "next_action": "Run live STT5 FLEURS/MUSAN/AA arms (offline WER scorer qualified), STT3 whisper acceptance & STT7 predictions",
-      "open": 48,
+      "open": 47,
       "priority": 0.948,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-parakeet-observed-canary-20261027: harness fix",
