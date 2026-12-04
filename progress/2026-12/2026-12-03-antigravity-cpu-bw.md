@@ -194,12 +194,12 @@ All 5 Pure-CPU LLM cards standardized on S1's `amd-ai-lab.catalog.v2` schema (`S
 ## 12. Final Session S2 Hygiene & Close-Out Inventory (`23:10Z`)
 
 - **All verification scripts PASS:** `verify_kernel_store.sh` PASS, `verify_llama_cpp.sh` PASS (`cpu` + `gpu` `32a68f07a-v11` in-tree linkage), `verify_speech_kernels.sh` PASS (`2/2`), `node --check /mnt/raid0/llm/epyc-web/app.js` PASS, `:8100/` & `:8100/amd-ai-lab/` HTTP `200`, `index_state.py --check` zero errors on all S2-touched files.
-- **Zero unpushed S2 commits** across `llama.cpp` (`fork/experimental/s2-postv11-cpu-20261203` @ `590492357`), `epyc-inference-research` (`3ea0a66e5`), `epyc-web` (`9f8761f`), and `epyc-root`.
-- **Retained reusable lane worktree:** `/mnt/raid0/llm/worktrees-cow/worktrees/s2-postv11-cpu-20261203` (`590492357`, clean working tree).
+- **Zero unpushed S2 commits** across `llama.cpp` (`fork/experimental/s2-postv11-cpu-20261203` @ `e299f22cb` & unified `fork/experimental/v12-unified-20261204` @ `96dc34adc`), `epyc-inference-research` (`3ea0a66e5`), `epyc-web` (`9f8761f`), and `epyc-root`.
+- **Retained reusable lane worktree:** `/mnt/raid0/llm/worktrees-cow/worktrees/s2-postv11-cpu-20261203` (`e299f22cb`) + `/mnt/raid0/llm/worktrees-cow/worktrees/v12-unified-20261204` (`96dc34adc`).
 - **Cleaned temporary paths & pagecache:** Removed `/tmp/rt_*`, `/tmp/s2_tok_*`, `/tmp/test_splitkv_*`, `/tmp/test_2x24t_*`, `/tmp/wave9_*`; reclaimed 468 GiB DS41F pagecache (`N0 121.9 / N1 130.1 / N2 132.1 / N3 211.0 GiB` free); `270 GiB` free disk (`> 100 GiB` floor); zero S2 `llama-server` processes running; zero active S2 locks.
 - **Deferred operator/S3 cadence steps (not skipped):** Hub index regeneration (`EPYC_INDEX_WRITER=hub python3 scripts/handoffs/index_state.py` — owned by S3), index pruning, and wiki compilation sweep (operator `/wrap-up` cadence).
 
-**Next:** S2 (`antigravity-cpu-bw`) can optionally finish `cpu-inkling2-mini` (`48T` Nodes 2+3, zero `q0` lock), re-bench `cpu-ernie-image` (`E22`), and land the `v12` `iqk_flash_attn.cpp:242` + `ops.cpp:12592` multi-stream CPU FlashAttention fix on `fork/experimental/s2-postv11-cpu-20261203`; S1 (`antigravity-gpu-bw`) continues MI210/Node 0 work (`CAFE-7`, `KPF-64` 27B DF2) uncontested; S3 (`antigravity-orch-ssot`) owns hub index regeneration on its next batched wrap-up.
+**Next:** S2 (`antigravity-cpu-bw`) can optionally finish `cpu-inkling2-mini` (`48T` Nodes 2+3, zero `q0` lock), re-bench `cpu-ernie-image` (`E22`), (v12 multi-stream CPU FA fix landed as `e299f22cb` and unified into `v12-unified-20261204` @ `96dc34adc`, see Parts IV–V); S1 (`antigravity-gpu-bw`) continues MI210/Node 0 work (`CAFE-7`, `KPF-64` 27B DF2) uncontested; S3 (`antigravity-orch-ssot`) owns hub index regeneration on its next batched wrap-up.
 
 ---
 
@@ -222,3 +222,19 @@ All 5 Pure-CPU LLM cards standardized on S1's `amd-ai-lab.catalog.v2` schema (`S
   - **`Qwen3.6-35B-A3B-MTP` (`Q8_0`, MTP D4, `--kv-unified`, `d32k` = `30,966` cached tok)**:
     - **`np=1` (`neq1 = 5` verify batch)**: **`39.26 → 53.73 t/s` (`1.37×` / `+36.9%`)**.
     - **`np=2` (`neq1 = 10` verify batch)**: **`51.44 → 63.41 t/s` (`1.23×` / `+23.3%`)** — validates keeping the `neq1 <= 16` threshold over `iqk_repack_k`.
+
+---
+
+## Part V — Unified `v12` Champion Candidate Cut & Full CPU Gate (`00:10Z–00:35Z`)
+
+- **Unified Candidate Branch**: `fork/experimental/v12-unified-20261204` @ `96dc34adc` (clean 0-conflict merge of **20 commits** off `v11` `32a68f07a`: S1 GPU `78503640d` [4] + S1 KPF-P1 `953b4bf52` [8] + S2 CPU `e299f22cb` [8]).
+- **Full Unified CPU Gate (Node 1 `24-31`, `HIP_VISIBLE_DEVICES=-1`) — 100% PASS**:
+  - `test-c27r6-champion-defaults`: `178/178` PASS
+  - `test-iqk-fa-multistream`: `288/288` PASS (`0` NaN/Inf; `26.33×` unified / `6.20×` split at `nk=16384`)
+  - `test-iqk-fa-worksize`: PASS (`24,544,392` checks/shape, `6/6` mutants detected)
+  - `test-snapslot-ckpt` (`Qwen3.5-2B-Q4_K_M`): PASS (`0` failures, top-1 `18/18`)
+  - `test-kv-seq-share` (`qwen3-0.6b` pure-attn + `Qwen3.5-2B` hybrid): OK (`max|d| = 0`, bit-identical)
+  - `test-backend-ops test -b CPU -o FLASH_ATTN_EXT`: `5683/5683` PASS (`Backend CPU: OK`)
+  - `tools/server/tests/unit/test_slot_fork.py` (`Qwen3.5-2B` hybrid): `12/12` PASS (+ `8/8` pure-attention PASS)
+  - `tools/server/tests/unit/test_slot_save.py`: `15/15` PASS
+- **Handoff to S1**: `fork/experimental/v12-unified-20261204` (`96dc34adc`) is pushed and CPU-gated; S1 can now check it out for the MI210 GPU build/gate (`SKILL.md` Steps 0–5) and `production-consolidated-v12` promotion.
