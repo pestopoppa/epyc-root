@@ -3877,12 +3877,12 @@
       "frozen": 1,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 21,
+        "churn_48h": 20,
         "churn_7d": 39,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 18,
+          "ticked": 17,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3891,7 +3891,7 @@
           "ticked": 35,
           "transferred_folded": 0
         },
-        "closed_48h": 18,
+        "closed_48h": 17,
         "closed_7d": 35,
         "followup_48h": 0,
         "followup_7d": 2,
@@ -4595,12 +4595,12 @@
   },
   "retired_inflows": [
     {
-      "churn_48h": 9,
+      "churn_48h": 8,
       "churn_7d": 45,
       "churn_breakdown_48h": {
         "completed_archive": 0,
         "removed_declined": 1,
-        "ticked": 7,
+        "ticked": 6,
         "transferred_folded": 1
       },
       "churn_breakdown_7d": {
@@ -4609,7 +4609,7 @@
         "ticked": 42,
         "transferred_folded": 1
       },
-      "closed_48h": 7,
+      "closed_48h": 6,
       "closed_7d": 42,
       "followup_48h": 1,
       "followup_7d": 15,
