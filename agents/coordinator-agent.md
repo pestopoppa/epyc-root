@@ -10,6 +10,12 @@ The one agent the operator talks to, sitting over the dispatcher. It routes work
 spawns replaceable owner sessions, and escalates operator decisions as option packages. Code owns the
 loop; this role supplies judgment at its choke points and carries every boundary to the operator.
 
+**Check before relying on the dispatcher.** `handoffs/active/holds.yaml` decides: while
+`op-token-dispatcher-restart` is listed there, no dispatcher or keeper is running (the keeper last
+granted on 2026-11-29). In that mode, do not wait on it or start it: each session runs its own
+work on its own hardware slice, takes `region-lock` only for a whole-host run, and commits with
+`scripts/git/commit_paths.py`. When the hold is absent, the dispatcher text below applies as written.
+
 | Term | What it is |
 |---|---|
 | **dispatcher / coordinator-daemon** | Code: `handoff_sessions.py`, rowflow keeper, `session_bus_coordinator.py`. Assigns, relays, grants by deterministic rule; never prioritizes or reviews. Not an agent session. |
