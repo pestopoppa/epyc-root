@@ -1253,12 +1253,12 @@
       "closed_in_file": 45,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 15,
+        "churn_48h": 13,
         "churn_7d": 55,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 11,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1267,7 +1267,7 @@
           "ticked": 39,
           "transferred_folded": 0
         },
-        "closed_48h": 11,
+        "closed_48h": 9,
         "closed_7d": 49,
         "followup_48h": 0,
         "followup_7d": 10,
@@ -1475,22 +1475,22 @@
       "closed_in_file": 111,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 93,
-        "churn_7d": 111,
+        "churn_48h": 94,
+        "churn_7d": 112,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 52,
-          "ticked": 41,
+          "ticked": 42,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 54,
-          "ticked": 57,
+          "ticked": 58,
           "transferred_folded": 0
         },
-        "closed_48h": 41,
-        "closed_7d": 57,
+        "closed_48h": 42,
+        "closed_7d": 58,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 6,
@@ -1498,6 +1498,15 @@
         "open_followup_backed": 6,
         "open_intake_backed": 9,
         "recent_churns": [
+          {
+            "date": "2026-12-04",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "e5ca59de260a8b750ce01df11962126cf1176204",
+            "text": "DS41-B3.1 \u2014 Make the Engram gate exact at dot == +0.0 (intake-2124#record). Replace ggml_sgn(dot\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-04",
             "dest": null,
@@ -1559,15 +1568,6 @@
             "kind": "removed_declined",
             "sha": "b8f56e0f0d99e98f1d004f4794173092abe8ec88",
             "text": "DS41-B4 \u2014 Hyper-connections (`hc_*`, 4 streams, 20 Sinkhorn iterations): reuse the",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": "DS41-W-12",
-            "kind": "removed_declined",
-            "sha": "b8f56e0f0d99e98f1d004f4794173092abe8ec88",
-            "text": "DS41-B5 \u2014 Attention deltas: sliding window 128, cross-layer KV sharing, indexer sharing,",
             "window_48h": true
           }
         ],

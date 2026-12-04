@@ -132,3 +132,22 @@
 - AMD-UP-4 78-shape MI210 crossover: `n_q8_blocks <= 6144` universal win; `>= 8192` regresses. Staged upstream PR patch in EIR `d147772cc`.
 - Declined: Wave 4A-v2 (-2.6% per-step recapture); Wave 4D (mix1 near HBM BW floor).
 - Evidence: branches `experimental/s1-qwen4-hip-fuse-20261204@1a779556a`, `experimental/s1-v12-candidate-20261204@1a779556a`; EIR `d147772cc`, `59dfe3018`, `ba34a1aaf`. Checkbox `QWEN4-35B-MI210-CPU-BRINGUP-AND-KLD-1` stays `[ ]` (S2 CPU arm and BF16-ref KLD/requant decision still open).
+
+## Wrap-up #13 — Wave 6A-6H MI210 results + effective HBM BW scorecard + Wave 7/8 staged (boxes unchanged)
+
+- Wave 6 scope: 6A `k_q4hc_mix6`; 6B batched Q8 fix for `ne[2]>1` (1-line `ne[1]` variant in MTP path); 6C FA256 dead-chunk skip + LDS bitonic sort; 6D float4 getrows; 6E GDN B>1 elision; 6F QSA short_skip; 6G mmvf U=8 (F32) / U=4 (BF16); 6H MTP PLE gap.
+- Gates: P8 8/8 PASS; 681/681 backend ops PASS (ARGSORT, TOP_K, GET_ROWS, TOPK_QSA, LIGHTNING_INDEXER); Qwen3.6 10k-tok KLD -0.000000 (100.000% same top-p); Qwen4 6A / 6B / 6CDEGH KLD 0.000000 (99.902% same top-p at c512 bisect); 6F bit-exact KLD -0.000001 vs `-fa off` (100.000% same top-p).
+- MI210 throughput (all tok/s, workload stated):
+  - Qwen4 llama-bench tg128 97.27 → 112.87 (+16.0%); pp1024 1987 → 2117 (+6.5%); whole-model eff BW 426.2 GB/s = 34.1% of 1,250 GB/s.
+  - Qwen4 P3 server d1k: np=1 90.17 → 102.91 (+14.1%); np=4 42.02 → 46.47 t/s/slot (+10.6%; +56.2% vs original 29.74); np=8 21.47 → 23.45 t/s/slot (+9.2%).
+  - Qwen4 MTP: d=1 115.77 → 126.74; d=3 98.49 → 119.50 (+21.3%, after the 1-line Wave 6B `ne[1]` fix).
+  - Qwen3.6 llama-bench tg128 148.92 → 160.42 (+7.7%; eff BW 523.8 GB/s = 41.9%); P3 d1k np=1 145.65 → 149.53 (+2.7%), np=4 68.82 → 69.69 t/s/slot (+1.3%).
+- rocprofv3 Qwen4 np=1 (64 tok): GPU ms 726.8 → 622.75 (-14.3%; 11.356 → 9.731 ms/tok); launches/tok 934.2 → 734.9 (-21.3%; -68.5% vs 2,333 baseline); FA256 70.91 → 45.06 us (-36.4%); MoE router 6.72 → 5.16 us (-23.2%, 407 GB/s); ple_proj 7.85 → 4.54 us (-42.2%); gdn_sublayer 16.80 → 16.78 us (250 GB/s, unchanged).
+- Staged Wave 7/8 (all compiled gfx90a, 0 spill, ready to stack next):
+  - Wave 7C: R3 out-proj preq + R5 64-WG combine.
+  - Wave 7D: R1 shared expert as 9th MoE slot (~-0.50 ms/tok, both models).
+  - Wave 7F: R4 single-launch MoE mega-kernel.
+  - Wave 8B: router + topksoftmax fusion (~-0.35 ms/tok, both models).
+  - In flight: Wave 8A (`k_q4hc_mix6` T=1), Wave 8C (`gdn_sublayer` BW).
+- Checkbox `QWEN4-35B-MI210-CPU-BRINGUP-AND-KLD-1` stays `[ ]` (S2 CPU arm and BF16-ref KLD still open).
+- Evidence: `/mnt/raid0/llm/tmp/s1-q4-fuse/wave6_full/wave6_summary_receipt.json` (base `1a779556a`).

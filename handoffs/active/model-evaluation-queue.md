@@ -246,6 +246,7 @@
         - Wave 5 (`GGML_HIP_Q8_MOE_PREQ_EMIT=1`, default ON): ping-pong Q8_1 prequant emission in `q8_moe_m1_w64_preq`; eliminates all 40 remaining decode `q8_prequant_vecs_f32` launches/tok. Qwen4 np=1 98.44 t/s; Qwen3.6 np=1 157.11 t/s.
         - Zero-env MI210 gate: P8 8/8 PASS (2.36 s); UNARY+TOPK_QSA+LIGHTNING_INDEXER 100/100 PASS (2/2 backends); Qwen3.6 10k-tok KLD -0.000000 (0.001% / 100.000%); Qwen4 Wave-5-vs-Wave-4C 10k-tok KLD -0.000000 (0.001% / 99.980%; Wave 4C GPU-pure PPL 7.5647). Legacy `strided=0` delta proven 1-ULP CPU AVX-512 vs GPU expf amplification.
         - Declined: Wave 4A-v2 (-2.6% per-step recapture); Wave 4D (mix1 already near HBM BW floor).
+      · 2026-12-04 Wrap-Up #13 — Wave 6A-6H (`k_q4hc_mix6`, 6B ne[2]>1 Q8 fix, 6C FA256 dead-chunk skip, 6D float4 getrows, 6E GDN B>1 elision, 6F QSA short_skip, 6G mmvf U=8/U=4, 6H MTP PLE): Qwen4 llama-bench tg128 97.27→112.87 t/s (+16.0%), P3 np=1 90.17→102.91, MTP d=3 98.49→119.50; gates P8 8/8, 681/681 ops, KLD 0.000000 (6F -0.000001 vs -fa off); box stays `[ ]`. Wave 7/8 staged (0-spill gfx90a). Receipt `/mnt/raid0/llm/tmp/s1-q4-fuse/wave6_full/wave6_summary_receipt.json`.
 
 ## Track: delta-mem-reproduction
 - [ ] Gate 2 MemoryAgentBench accuracy reproduction - GPU-only (CPU-infeasible)
