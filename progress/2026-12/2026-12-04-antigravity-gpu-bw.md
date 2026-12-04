@@ -133,3 +133,10 @@
 - **Closed `[x]`:** `C8-1-H17` (`AT_OR_ABOVE_40PCT`, NO-KEEP / no fix needed: `v11` at `70.1%-72.9%` HBM peak through `128k`; `epyc-inference-research@abc4a87fb`, `MI210-BATCH-INVARIANCE-AND-H17.json`).
 - **Kept `[ ]` OPEN:** `MI210-BATCH-INVARIANCE-PROBE-1` (no ROCm vLLM container on host). Det knobs: `0/16` np=1 self-flips at `1.78%` tax, still `DET_NOT_INVARIANT` at np>=4.
 - **MI210 handoff:** `task-1584` (`v12_moe_mmq_mi210.py`) took MI210 with `0.0s` wait.
+
+## Checkpoint — V12-MOE-MMQ-MI210 NO-KEEP (2026-12-04 S1)
+
+- **`V12-MOE-MMQ-MI210` (`#31047` MoE MMQ/MMF linearization + `#32067` empty-tile skip): `NEUTRAL` (`-0.95%` geomean) — NO-KEEP** (`epyc-inference-research@6c6f8dda4`, `data/c26-campaign-20261130/V12-MOE-MMQ-MI210.json`, `s1-moe-mmq-20261204@db6e603d6` vs `s1-postv11-gpu-20261203@c1f2d3daa` on `Qwen3.6-35B-A3B-MTP-Q8_0`):
+  - Correctness: `MUL_MAT_ID` **`854/854 PASS`**.
+  - 3-pair ABBA: `pp512` `2690.3 -> 2647.7 t/s` (`-1.58%`), `pp2048` `2645.5 -> 2578.1 t/s` (`-2.55%`), `tg128` `153.09 -> 155.09 t/s` (`+1.31%`), geomean `-0.95%`. Not merged into `s1-postv11-gpu-20261203` (`#32067` empty-tile skip was already present in `v11`).
+- **MI210 handoff (`0.0s` wait):** `task-1587` (`v12_cafe7_mxfp4_mi210.py`) took MI210 cleanly.
