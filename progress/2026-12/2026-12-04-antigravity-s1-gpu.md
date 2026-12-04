@@ -100,3 +100,16 @@
 - rocprofv3 64-tok decode root cause (apples-to-apples): Qwen4 2,333 tiny kernel launches/tok (16.43 ms/tok, ~73% micro-op dispatch floor) vs Qwen3.6 609 launches/tok (7.29 ms/tok). Heavy MoE/attn GEMVs are only ~27% (~4.4 ms/tok).
 - Bulk 3-track HIP fusion wave (Track A HC, Track B GDN/MoE/Norm reuse, Track C PLE/QSA tails) built cleanly in `experimental/s1-qwen4-hip-fuse-20261204`; gating now.
 - Evidence: `epyc-inference-research@a543a720d` & `@2039fcb6e`. Checkboxes unchanged (`QWEN4-35B-MI210-CPU-BRINGUP-AND-KLD-1` stays `[ ]`).
+
+## Wrap-up #10 — Qwen4 HIP fusion Wave 1+2A+2B checkpoint (boxes unchanged)
+
+- Branch `experimental/s1-qwen4-hip-fuse-20261204` off unified v12 `9811e364a`; single binary, default PLE. Track C (buggy, KLD 0.017 after bisect) disabled via `GGML_HIP_Q4_TAIL_FUSE=0`.
+- Qwen4-35B-A3B Q8_0 MI210 decode, t/s (d1k / d32k):
+  - Baseline (all_off): 74.41 t/s (13.44 ms/tok), 2,333 launches/tok, 1,051.3 ms GPU (64 tok).
+  - Track B (`GGML_HIP_Q4_REUSE_FUSE=1`): 83.03 (+10.9%) / 65.87 (+9.2%), KLD -0.000000 (RMS Δp 0.001%, A/A floor).
+  - Wave 2A+B (`GGML_HIP_Q4_HC_FUSE=1 GGML_HIP_Q4_HC_FUSE_1K=1`, spill-free single-launch `k_q4hc_mix1`): 91.29 (+21.9%) / 71.22 (+18.0%), 1,164 launches/tok.
+  - Wave 2A+2B+B (+`GGML_HIP_Q4_WAVE2B=1`): 96.38 t/s d1k (+28.7% vs default-PLE 74.87; +35.6% vs -ot 71.08) / 73.46 t/s d32k (+21.7% vs 60.34; +45.9% vs -ot 50.34); np=4 29.38 d1k / 7.72 d32k t/s/slot; 1,064.5 launches/tok (-54.4%), 740.5 ms GPU (-29.6%).
+  - Final checkpoint KLD -0.000000 (10,240 tok), RMS Δp 0.004%, Same top p 100.000%.
+- Wave 3 in progress: Q8_1 prequant fused into `k_q4hc_mix1` (~-32 ms), T=2..8 batching for np=4 and MTP.
+- Evidence: `epyc-inference-research@dc53d3f87` `data/qwen4-hip-fuse-20261204/{trackB_only_matrix.json,trackB_only_mtp.json,w2ab_1k1_matrix.json,w2ab_1k1_mtp.json,w2ab_2b_matrix.json,w2full_kernel_stats.csv}`.
+- Checkbox `QWEN4-35B-MI210-CPU-BRINGUP-AND-KLD-1` stays `[ ]` (S2 CPU arm and BF16-ref KLD still open).

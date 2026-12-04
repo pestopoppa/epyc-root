@@ -154,12 +154,12 @@
       "closed_in_file": 48,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 40,
+        "churn_48h": 39,
         "churn_7d": 53,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 28,
+          "ticked": 27,
           "transferred_folded": 9
         },
         "churn_breakdown_7d": {
@@ -168,7 +168,7 @@
           "ticked": 41,
           "transferred_folded": 9
         },
-        "closed_48h": 28,
+        "closed_48h": 27,
         "closed_7d": 41,
         "followup_48h": 9,
         "followup_7d": 9,
@@ -1253,12 +1253,12 @@
       "closed_in_file": 45,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 16,
+        "churn_48h": 15,
         "churn_7d": 55,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 12,
+          "ticked": 11,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1267,7 +1267,7 @@
           "ticked": 39,
           "transferred_folded": 0
         },
-        "closed_48h": 12,
+        "closed_48h": 11,
         "closed_7d": 49,
         "followup_48h": 0,
         "followup_7d": 10,

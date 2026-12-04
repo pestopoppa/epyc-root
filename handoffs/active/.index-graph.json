@@ -213,15 +213,15 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-04T17:47:33Z",
-  "head_sha": "c2ac31be5346af773702ccbe15fdfdf9b7dde7d3",
+  "generated_at": "2026-12-04T18:21:16Z",
+  "head_sha": "8f6e1dec47abe35ee3d82d2c76cd673927dcb17c",
   "inflow_summary": {
-    "churn_48h": 405,
+    "churn_48h": 403,
     "churn_7d": 1149,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 100,
-      "ticked": 262,
+      "ticked": 260,
       "transferred_folded": 43
     },
     "churn_breakdown_7d": {
@@ -230,7 +230,7 @@
       "ticked": 686,
       "transferred_folded": 43
     },
-    "closed_48h": 262,
+    "closed_48h": 260,
     "closed_7d": 971,
     "followup_48h": 69,
     "followup_7d": 152,
@@ -1975,12 +1975,12 @@
       "handoff": "cpu-decode-roofline-program.md",
       "id": "INF-70",
       "inflow": {
-        "churn_48h": 16,
+        "churn_48h": 15,
         "churn_7d": 55,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 12,
+          "ticked": 11,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1989,7 +1989,7 @@
           "ticked": 39,
           "transferred_folded": 0
         },
-        "closed_48h": 12,
+        "closed_48h": 11,
         "closed_7d": 49,
         "followup_48h": 0,
         "followup_7d": 10,
@@ -2795,12 +2795,12 @@
       "handoff": "autokernel-akx-program.md",
       "id": "INF-82",
       "inflow": {
-        "churn_48h": 40,
+        "churn_48h": 39,
         "churn_7d": 53,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 28,
+          "ticked": 27,
           "transferred_folded": 9
         },
         "churn_breakdown_7d": {
@@ -2809,7 +2809,7 @@
           "ticked": 41,
           "transferred_folded": 9
         },
-        "closed_48h": 28,
+        "closed_48h": 27,
         "closed_7d": 41,
         "followup_48h": 9,
         "followup_7d": 9,
