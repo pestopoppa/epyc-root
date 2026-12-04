@@ -338,7 +338,7 @@ global.location = { port: '8100', protocol: 'http:', hostname: 'h',
         self.assertTrue(links[kernel_rnd[0]].endswith("/loop"))
         self.assertFalse([h for h in links.values() if h.endswith("/kernel")],
                          f"the nav still offers the retired route: {links}")
-        self.assertEqual(chips.get("Kernel R&D"), "held")
+        self.assertEqual(chips.get("Kernel R&D"), "candidate")
         self.assertEqual(chips.get("AMD AI Lab"), "public",
                          "an unrelated row's chip was lost")
         self.assertNotIn("Handoffs", chips,
@@ -571,7 +571,10 @@ class TestTheRetiredSubsystemDidNotComeAlong(unittest.TestCase):
         js = _strip_comments(_inline_js(LOOP_PAGE))
         self.assertNotIn("/api/kernel", js)
         fetched = re.findall(r'fetch\(\s*"([^"]+)"', js)
-        self.assertEqual(sorted(fetched), ["/api/loop", "/api/rnd_progress"],
+        # 2026-12-04: the candidate lead reads its own route and the production
+        # site's catalog (the baseline); the raw-commit tab (/api/rnd_progress) is gone.
+        self.assertEqual(sorted(fetched),
+                         ["/amd-ai-lab/data/catalog.json", "/api/candidate", "/api/loop"],
                          f"the page fetches more than its own contract: {fetched}")
 
     def test_the_prose_that_explains_the_retirement_is_still_there(self):
@@ -618,6 +621,11 @@ class TestThePageOpensWithTheHeadline(unittest.TestCase):
         self.assertNotIn("three producers", visible,
                          "the producer-taxonomy lecture is still rendered")
         main = html.split("<main>", 1)[1]
+        # 2026-12-04: the champion candidate leads the page; the AutoKernel loop
+        # panels keep their order inside the collapsed #sec-akloop block.
+        self.assertTrue(_strip_html_comments(main).lstrip().startswith('<div id="cand-hero"'),
+                        "the page no longer opens with the champion candidate")
+        main = main.split('<div class="akgrid">', 1)[1]
         ids = re.findall(r'<section[^>]*id="([A-Za-z0-9_-]+)"', main)
         # 2026-11-24 operator-approved layout: the health strip opens the page;
         # the champion-vs-production headline is the first panel after it.

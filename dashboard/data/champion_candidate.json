@@ -1,0 +1,136 @@
+{
+  "schema": "epyc.dashboard.champion_candidate_pointer.v1",
+  "as_of": "2026-12-04",
+  "source_doc": "handoffs/active/kernel-champion-and-promotion.md",
+  "upkeep": "Whoever advances the unified candidate updates this file in the same commit: candidate.branch, each gate's status + recorded_at_commit + evidence, and any measured cell. /api/candidate scans git live and marks every PASS recorded at a commit other than the branch head.",
+  "candidate": {
+    "label": "v12",
+    "title": "v12 unified candidate",
+    "branch": "experimental/s1-v12-candidate-20261204",
+    "cut_on": "2026-12-04",
+    "composition": "zero-conflict union of the CPU-gated unified branch v12-unified (96dc34adc), the S1 post-v11 GPU lane (51bc74537), the Qwen4 sync (69d855455), the HIP boundary canaries (d82dced2f) and the AOT cache-key validation",
+    "repo_url": "https://github.com/pestopoppa/llama.cpp"
+  },
+  "production": {
+    "label": "v11",
+    "tag": "production-consolidated-v11",
+    "commit": "32a68f07aa52a7ece99bcccd365119071bb7feea",
+    "binary_id": "10944",
+    "frozen_on": "2026-12-03",
+    "page": "/amd-ai-lab/"
+  },
+  "gates": [
+    {
+      "id": "gpu-gate",
+      "step": 1,
+      "surface": "gpu",
+      "title": "MI210 build and GPU gate",
+      "status": "pass",
+      "recorded_at_commit": "9811e364a",
+      "detail": "Full MI210 gate, 4/4 rc=0: 8/8 HIP boundary and race canaries, TOPK_QSA and LIGHTNING_INDEXER op tests, Qwen3.6 10k-token KLD mean 0.0 against frozen v11, and a Qwen4-35B-A3B Q8_0 MI210 smoke.",
+      "evidence": "epyc-inference-research@1ebd9df99: data/v12-candidate-20261204/v12_mi210_gate_receipt.json"
+    },
+    {
+      "id": "cpu-gate",
+      "step": 2,
+      "surface": "cpu",
+      "title": "CPU unit and regression gate",
+      "status": "pass",
+      "recorded_at_commit": "96dc34adc",
+      "detail": "Node 1 cores 24-31, HIP_VISIBLE_DEVICES=-1: c27r6 champion defaults 178/178, IQK FA multistream 288/288, FA worksize PASS (6/6 mutants detected), snapslot checkpoint PASS, kv-seq-share bit-identical, backend-ops FLASH_ATTN_EXT 5683/5683, slot_fork 12/12, slot_save 15/15. Recorded on the earlier unified branch; the S2 CPU leg has to re-run it on the current head.",
+      "evidence": "progress/2026-12/2026-12-03-antigravity-cpu-bw.md (Part V)"
+    },
+    {
+      "id": "no-regression",
+      "step": 3,
+      "surface": "both",
+      "title": "No speed regression against production v11, GPU and CPU",
+      "status": "pending",
+      "detail": "The full candidate validated as a whole against the frozen v11 kernel store on the served configurations. No speed A/B is recorded for the current head.",
+      "evidence": null
+    },
+    {
+      "id": "promotion",
+      "step": 4,
+      "surface": "both",
+      "title": "Promotion to production-consolidated-v12",
+      "status": "pending",
+      "detail": "Operator's call. One ratification package, then the freeze and the stack change.",
+      "evidence": null
+    }
+  ],
+  "measurements": [
+    {
+      "model": "Qwen3-VL-30B-A3B",
+      "quant": "Q4_K_M",
+      "surface": "cpu",
+      "shape": "48T nodes 2+3 · d32k (30,968 cached tok) · split KV · np=2 · q8_0 KV",
+      "metric": "decode sum t/s (higher is better)",
+      "baseline_label": "fix off (v11 path)",
+      "baseline": 4.08,
+      "candidate": 38.68,
+      "measured_at_commit": "e299f22cb",
+      "evidence": "repos/epyc-inference-research/data/c26-campaign-20261130/V12-IQK-FA-MULTISTREAM-CPU-48T-NODES23.json"
+    },
+    {
+      "model": "Qwen3-VL-30B-A3B",
+      "quant": "Q4_K_M",
+      "surface": "cpu",
+      "shape": "48T nodes 2+3 · d32k (30,968 cached tok) · split KV · np=4 · q8_0 KV",
+      "metric": "decode sum t/s (higher is better)",
+      "baseline_label": "fix off (v11 path)",
+      "baseline": 4.4,
+      "candidate": 45.27,
+      "measured_at_commit": "e299f22cb",
+      "evidence": "repos/epyc-inference-research/data/c26-campaign-20261130/V12-IQK-FA-MULTISTREAM-CPU-48T-NODES23.json"
+    },
+    {
+      "model": "Qwen3-VL-30B-A3B",
+      "quant": "Q4_K_M",
+      "surface": "cpu",
+      "shape": "48T nodes 2+3 · d32k (30,968 cached tok) · unified KV · np=4 · q8_0 KV",
+      "metric": "decode sum t/s (higher is better)",
+      "baseline_label": "fix off (v11 path)",
+      "baseline": 7.71,
+      "candidate": 31.55,
+      "measured_at_commit": "e299f22cb",
+      "evidence": "repos/epyc-inference-research/data/c26-campaign-20261130/V12-IQK-FA-MULTISTREAM-CPU-48T-NODES23.json"
+    },
+    {
+      "model": "Qwen3-VL-30B-A3B",
+      "quant": "Q4_K_M",
+      "surface": "cpu",
+      "shape": "48T nodes 2+3 · d32k (30,968 cached tok) · split KV · np=1 · q8_0 KV",
+      "metric": "decode t/s (higher is better)",
+      "baseline_label": "fix off (v11 path)",
+      "baseline": 33.75,
+      "candidate": 34.02,
+      "measured_at_commit": "e299f22cb",
+      "evidence": "repos/epyc-inference-research/data/c26-campaign-20261130/V12-IQK-FA-MULTISTREAM-CPU-48T-NODES23.json"
+    },
+    {
+      "model": "Qwen3.6-35B-A3B-MTP",
+      "quant": "Q8_0",
+      "surface": "cpu",
+      "shape": "48T nodes 2+3 · d32k (30,966 cached tok) · MTP D4 · unified KV · np=1 · q8_0 KV",
+      "metric": "decode t/s (higher is better)",
+      "baseline_label": "fix off (v11 path)",
+      "baseline": 39.26,
+      "candidate": 53.73,
+      "measured_at_commit": "e299f22cb",
+      "evidence": "repos/epyc-inference-research/data/c26-campaign-20261130/V12-IQK-FA-MULTISTREAM-CPU-48T-NODES23.json"
+    },
+    {
+      "model": "Qwen3.6-35B-A3B-MTP",
+      "quant": "Q8_0",
+      "surface": "cpu",
+      "shape": "48T nodes 2+3 · d32k (30,966 cached tok) · MTP D4 · unified KV · np=2 · q8_0 KV",
+      "metric": "decode sum t/s (higher is better)",
+      "baseline_label": "fix off (v11 path)",
+      "baseline": 51.44,
+      "candidate": 63.41,
+      "measured_at_commit": "e299f22cb",
+      "evidence": "repos/epyc-inference-research/data/c26-campaign-20261130/V12-IQK-FA-MULTISTREAM-CPU-48T-NODES23.json"
+    }
+  ]
+}

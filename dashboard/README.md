@@ -676,6 +676,33 @@ producer: `epyc-orchestrator/tests/unit/test_decision_cockpit.py`.
 
 ## Kernel R&D (`/loop`) — THE surface
 
+### Champion-candidate lead (2026-12-04)
+
+`/loop` now opens with the **unified champion candidate**, in the section order of
+the production site (`/amd-ai-lab/` covers production; `/loop` covers what comes
+next): identity hero → promotion gates → candidate vs production → what changed
+since production → lanes ahead of the candidate → roofline headroom. Every
+AutoKernel-loop panel is unchanged but lives in the collapsed `#sec-akloop` block,
+because the loop is held (`op-ak-hold`) and its feeds are days stale.
+
+Data: `/api/candidate` (`dashboard/champion_candidate.py`, panel
+`champion_candidate`). Two sources, kept apart:
+
+- **Pointer** `dashboard/data/champion_candidate.json` — which branch is the
+  candidate, the commit its gates were recorded at, the gates and the measured
+  cells. **Whoever advances the candidate updates it in the same commit.** A
+  missing or malformed pointer renders "no candidate is declared"; the hub never
+  guesses a branch.
+- **Live git scan** of `llama.cpp-experimental` — branch head, non-merge commits
+  past the production tag (surface inferred from the subject prefix), and local
+  branches that contain the head and are ahead of it. When the head is not the
+  gated commit, `gates_cover_head` is false and every PASS renders as
+  "pass · older commit".
+
+The production baseline table is the production site's own
+`/amd-ai-lab/data/catalog.json`; the roofline table is the top of
+`/api/bw_census` and says in words that it predates the candidate.
+
 ### Unified campaign consumer — source integration, 2026-09-09
 
 The same registered `/loop` page can select a research-owned

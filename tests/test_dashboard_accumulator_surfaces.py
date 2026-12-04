@@ -98,7 +98,9 @@ class SurfaceCardTests(unittest.TestCase):
     def test_page_renders_estimate_label_and_adds_no_section_before_trajectory(self):
         self.assertIn("aksCard", PAGE)
         self.assertIn("/api/accumulator_surfaces", PAGE)
-        body = PAGE[PAGE.index("<main>"):]
+        # 2026-12-04: the page leads with the champion candidate; the AutoKernel
+        # loop panels sit in the collapsed #sec-akloop block, in their old order.
+        body = PAGE[PAGE.index('id="sec-akloop"'):]
         self.assertEqual(re.findall(r'<section id="([a-z-]+)"', body)[:2],
                          ["sec-health", "sec-headline"])
 

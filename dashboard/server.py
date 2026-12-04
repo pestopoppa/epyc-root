@@ -2268,6 +2268,7 @@ def panel_envelopes() -> dict:
         "knowledge_claim": lambda: panels.live(),
         "host_telemetry": lambda: panels.live(),
         "kernel_progress": lambda: panels.live(),
+        "champion_candidate": lambda: panels.live(),
     }
     out: dict = {}
     for name in panels.PANELS:
@@ -2805,6 +2806,19 @@ def kernel_progress_payload() -> dict[str, Any]:
     return data
 
 
+def candidate_payload() -> dict[str, Any]:
+    """The unified champion candidate: checked-in pointer + live git scan."""
+    from dashboard import champion_candidate
+    data = dict(champion_candidate.read_candidate())
+    data["_freshness"] = _panel_envelope("champion_candidate", panels.Observation(
+        artifact_present=bool(data.get("present")),
+        timestamp=None,
+        source="live-scan",
+        populated=bool((data.get("git") or {}).get("scanned")),
+    ))
+    return data
+
+
 API_ROUTES = {
     "/api/handoff_board": board_payload,
     "/api/handoff_timeline": timeline_payload,
@@ -2813,6 +2827,7 @@ API_ROUTES = {
     "/api/loop": loop_payload,
     "/api/loop/progression": progression_payload,
     "/api/rnd_progress": kernel_progress_payload,
+    "/api/candidate": candidate_payload,
     "/api/host_telemetry": host_telemetry_payload,
     "/api/bus": bus_payload,
     "/api/diagnostic-overrides": diagnostic_overrides_payload,

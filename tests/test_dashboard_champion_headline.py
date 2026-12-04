@@ -1490,7 +1490,12 @@ class Wiring(unittest.TestCase):
     def test_the_headline_is_the_first_section_on_the_page(self):
         """Position is part of the ruling: nothing competes for this slot."""
         html = PAGE.read_text(encoding="utf-8")
-        body = html[html.index("<main>"):]
+        # 2026-12-04: the page leads with the champion candidate (cand-* sections);
+        # the ruling below now orders the collapsed AutoKernel block #sec-akloop.
+        self.assertEqual(
+            re.findall(r'<section id="([a-z-]+)"', html[html.index("<main>"):])[:2],
+            ["cand-gates-sec", "cand-speeds-sec"])
+        body = html[html.index('id="sec-akloop"'):]
         ids = re.findall(r'<section id="([a-z-]+)"', body)
         # 2026-11-24 operator-approved layout: the health strip opens the page and
         # the champion-vs-production headline is the first panel after it. The

@@ -848,6 +848,21 @@ _PANEL_SOURCE_CATALOG = _index((
         gates_health=False,
     ),
     PanelSource(
+        panel="champion_candidate",
+        kind=KIND_LIVE,
+        payload_func="candidate_payload",
+        route="/api/candidate",
+        producer="dashboard.champion_candidate.read_candidate (this hub)",
+        producer_repo="epyc-root",
+        evidence="dashboard/data/champion_candidate.json + git scan of llama.cpp-experimental",
+        timestamp_field="sampled_at",
+        absence_means=(
+            "the candidate pointer is missing or malformed, so the hub cannot say "
+            "which branch is the champion candidate; nothing about the candidate "
+            "is shown rather than a guessed branch."),
+        gates_health=False,
+    ),
+    PanelSource(
         panel="transport_probe",
         kind=KIND_LIVE,
         payload_func="transport_probe_payload",

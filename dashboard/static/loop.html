@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EPYC — Kernel R&amp;D</title>
+<title>EPYC — Kernel R&amp;D · champion candidate</title>
 <!--
   THE Kernel R&D surface. One page, not two.
 
@@ -348,8 +348,10 @@
   /* 2026-11-24 layout: two columns >=1100px, one below; DOM order is the narrow order. */
   main{grid-template-columns:minmax(0,1fr)}
   main > *{min-width:0}
+  .akgrid{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);padding:0 0 14px}
+  .akgrid > *{min-width:0}
   @media(min-width:1100px){
-    main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    .akgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);
       grid-template-areas:"health health" "champ gate" "needs run" "bw bw" "out batch" "det det"}
     #sec-health{grid-area:health}.c-champ{grid-area:champ}.c-gate{grid-area:gate}.c-needs{grid-area:needs}
     .c-run{grid-area:run}.c-bw{grid-area:bw}.c-out{grid-area:out}.c-batch{grid-area:batch}#sec-details{grid-area:det}
@@ -383,16 +385,53 @@
   #bwc-surfaces,#akflow-items,#needs-you,#run-queue,#last-outcomes,#aks-cards,#bwc-batch,#health-strip{overflow-x:auto}
   .rq td{word-break:break-word}
   @media(max-width:600px){main{padding:12px 16px}header{padding:10px 16px}.ch-big{font-size:22px}}
+  /* ---- Champion-candidate page (2026-12-04). Same section order as the
+     production site /amd-ai-lab/: identity, speeds, roofline, what changed. ---- */
+  .cand-hero{background:linear-gradient(135deg,#161b22 0%,#1a2233 100%);border:1px solid var(--border);border-radius:12px;padding:22px 24px}
+  .cand-eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:650}
+  .cand-eyebrow .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:6px}
+  .cand-hero h2{margin:8px 0 6px;font-size:28px;line-height:1.15;font-weight:700}
+  .cand-hero h2 em{font-style:normal;color:var(--accent)}
+  .cand-hero p{margin:0 0 12px;color:var(--text);max-width:980px}
+  .cand-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .cand-pill{display:inline-block;padding:4px 12px;border-radius:20px;border:1px solid var(--border);font-size:12px;color:var(--text);background:var(--panel2)}
+  .cand-pill.prod{border-color:#1f4d38;color:var(--good)}
+  .cand-pill.candp{border-color:#1e3a5f;color:var(--accent)}
+  .cand-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+  .cand-tile{background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:10px 12px}
+  .cand-tile b{display:block;font-size:22px;line-height:1.2}
+  .cand-tile span{font-size:11.5px;color:var(--muted)}
+  .cand-toc{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;font-size:12.5px}
+  .cand-alert{margin-top:12px;padding:8px 12px;border:1px solid #5c3a1e;border-radius:8px;color:var(--amber);font-size:12.5px}
+  .cand-gates{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1px;background:var(--border)}
+  .cand-gate{background:var(--panel);padding:14px 16px}
+  .cand-gate h3{margin:6px 0 6px;font-size:14px}
+  .cand-gate p{margin:0;font-size:12.5px;color:var(--muted)}
+  .cand-chip{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.06em;padding:1px 8px;border-radius:10px;border:1px solid var(--border);color:var(--muted);text-transform:uppercase}
+  .cand-chip.pass{color:var(--good);border-color:#1f4d38}.cand-chip.fail{color:var(--bad);border-color:#5c2321}
+  .cand-chip.pending{color:var(--warn);border-color:#5c4a1e}.cand-chip.unverified{color:var(--amber);border-color:#5c3a1e}
+  .cand-chip.gpu{color:#f0883e;border-color:#5c3a1e}.cand-chip.cpu{color:#60a5fa;border-color:#1e3a5f}
+  .cand-chip.serving{color:#bc8cff;border-color:#3d2a5c}
+  .cand-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:10px 16px;border-bottom:1px solid var(--border)}
+  .cand-bar button{font:600 12px inherit;padding:4px 12px;border-radius:14px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer}
+  .cand-bar button.on{border-color:var(--accent);color:var(--accent);background:rgba(96,165,250,.12)}
+  .cand-bar input{margin-left:auto;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:5px 10px;font:12.5px inherit;width:240px;max-width:100%}
+  .cand-scroll{overflow-x:auto}
+  .cand-num{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .cand-up{color:var(--good);font-weight:650}.cand-down{color:var(--bad);font-weight:650}
+  .cand-meter{display:inline-block;width:120px;height:8px;background:var(--panel2);border:1px solid var(--border);border-radius:4px;vertical-align:middle;overflow:hidden}
+  .cand-meter i{display:block;height:100%;background:var(--accent)}
+  .cand-sub{font-size:12px;color:var(--muted)}
+  #sec-akloop{background:transparent;border:1px dashed var(--border);border-radius:10px;padding:0 14px}
+  #sec-akloop > summary{cursor:pointer;padding:12px 2px;font-size:13px}
+  #sec-akloop > summary .count{color:var(--muted);font-weight:400}
+  .akhead{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:0 2px 12px;color:var(--muted);font-size:12px}
 </style>
 </head>
 <body>
 <header>
   <h1>Kernel R&amp;D</h1>
-  <span class="sub">AutoKernel loop &middot; <span id="hdr-campaign" class="mono">—</span></span>
-  <span id="fresh" class="badge absent"><span class="dot"></span><span id="freshtxt">…</span></span>
-  <span id="hdr-state" class="state">—</span>
-  <span id="hdr-step" class="sub mono"></span>
-  <span id="actorhealth" class="sub mono" title="planner/critic CLI health from the loop's own status body (R23-52b)"></span>
+  <span class="sub">champion candidate &middot; <span id="cand-hdr" class="mono">—</span></span>
   <!-- RTG-47: the ONE shared nav, rendered from dashboard/registry.json. Do not
        hand-add cross-dashboard links here; add a registry row. -->
   <nav id="epyc-nav"></nav>
@@ -405,6 +444,51 @@
        collapsed "Details for agents" at the foot. The legacy serial loop feed
        (/api/loop's `loop` body) is RETIRED: under the AutoKernel hold no campaign
        window exists, so the health strip says so and loop-only panels take one line. -->
+  <div id="cand-hero" class="cand-hero"><span class="cand-eyebrow"><span class="dot"></span>Champion candidate</span><h2>Loading the candidate…</h2></div>
+
+  <section id="cand-gates-sec">
+    <h2>Promotion gates <span class="count">How far is the candidate from becoming production?</span>
+      <span class="infolinks">ⓘ data <a href="/api/candidate">candidate</a></span></h2>
+    <div id="cand-gates"><div class="pad muted">…</div></div>
+  </section>
+
+  <section id="cand-speeds-sec">
+    <h2>Candidate vs production <span class="count">What has been measured on the candidate, and what must it not regress?</span></h2>
+    <div id="cand-speeds"><div class="pad muted">…</div></div>
+    <details class="pad tight" id="cand-baseline-wrap"><summary>Production baseline the candidate is held to <span class="count" id="cand-baseline-count"></span></summary>
+      <div id="cand-baseline" class="cand-scroll"></div></details>
+  </section>
+
+  <section id="cand-changes-sec">
+    <h2>What changed since production <span class="count">Which commits does the candidate carry past the frozen kernel?</span></h2>
+    <div class="cand-bar" id="cand-filter">
+      <button type="button" data-surface="all" class="on">All</button><button type="button" data-surface="gpu">MI210 GPU</button><button type="button" data-surface="cpu">EPYC CPU</button><button type="button" data-surface="serving">Serving / KV</button><button type="button" data-surface="tests">Tests</button><button type="button" data-surface="other">Models / other</button>
+      <input id="cand-q" type="search" placeholder="Find a commit…" aria-label="Find a commit">
+    </div>
+    <div id="cand-changes" class="cand-scroll"><div class="pad muted">…</div></div>
+  </section>
+
+  <section id="cand-lanes-sec">
+    <h2>Lanes ahead of the candidate <span class="count">Which device branches hold work not yet folded in?</span></h2>
+    <div id="cand-lanes" class="cand-scroll"><div class="pad muted">…</div></div>
+  </section>
+
+  <section id="cand-roof-sec">
+    <h2>Roofline headroom <span class="count">Where is the most step time still left against the hardware ceiling?</span>
+      <span class="infolinks">ⓘ data <a href="/api/bw_census">census</a></span></h2>
+    <div id="cand-roof" class="cand-scroll"><div class="pad muted">…</div></div>
+  </section>
+
+  <details id="sec-akloop">
+    <summary><strong>AutoKernel loop</strong> <span class="count">held under op-ak-hold since the 2026-11-29 reset · flow, queue, serving gate, bandwidth census, details for agents</span></summary>
+    <div class="akhead">
+      <span>AutoKernel loop &middot; <span id="hdr-campaign" class="mono">—</span></span>
+      <span id="fresh" class="badge absent"><span class="dot"></span><span id="freshtxt">…</span></span>
+      <span id="hdr-state" class="state">—</span>
+      <span id="hdr-step" class="sub mono"></span>
+      <span id="actorhealth" class="sub mono" title="planner/critic CLI health from the loop's own status body (R23-52b)"></span>
+    </div>
+    <div class="akgrid">
   <section id="sec-health" class="full akf">
     <h2>Health <span class="count">Is the kernel loop working, and are its feeds current?</span>
       <span id="akflow-badge" class="badge absent" style="margin-left:auto"><span class="dot"></span><span id="akflow-badgetxt">…</span></span>
@@ -581,6 +665,8 @@
   Auto-refresh 20s.
 </footer>
       <div class="full pad muted">ⓘ raw data: <a href="/api/loop">/api/loop</a> (full, ~1.2 MB) · <a href="/api/loop?lite=1">lite</a> · <a href="/api/akflow">/api/akflow</a> · <a href="/api/accumulator_surfaces">/api/accumulator_surfaces</a> · <a href="/api/bw_census">/api/bw_census</a> · probes: <a href="/api/loop/health">loop</a> · <a href="/api/akflow/health">flow</a> · <a href="/api/accumulator_surfaces/health">gate</a> · <a href="/api/bw_census/health">census</a> · refresh: loop 20 s, flow 30 s, gate and census 60 s</div>
+    </div>
+  </details>
     </div>
   </details>
 </main>
@@ -3525,79 +3611,188 @@ function bwcRender(){const d=bwcData||{},f=d._freshness||{};
  document.getElementById('bwc-batch').innerHTML=bwcBatch(d.parity);}
 async function bwcLoad(){try{bwcData=await (await fetch('/api/bw_census')).json();}catch(e){bwcData={present:false,error:'/api/bw_census unreachable: '+e};}bwcRender();}
 bwcLoad();setInterval(bwcLoad,60000);
+// ---- Champion-candidate page. Reads /api/candidate (pointer + live git scan),
+// the production site's catalog for the baseline, and the census the legacy
+// loader below already holds. Each source renders its own absence in words.
 (function(){
   try {
-  if (typeof document === "undefined" || typeof document.querySelector !== "function" || typeof document.querySelectorAll !== "function") return;
-  const mainEl = document.querySelector("main");
-  if (!mainEl || !mainEl.children || typeof mainEl.insertBefore !== "function") return;
-  if (!document.getElementById("krnd-tabs")) {
-    const tabsEl = document.createElement("div");
-    tabsEl.id = "krnd-tabs";
-    tabsEl.style.cssText = "display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px;border-bottom:1px solid var(--border,#30363d);padding-bottom:10px";
-    tabsEl.innerHTML =
-      '<button type="button" class="krnd-tab on" data-tab="progress" style="font:600 13px inherit;padding:6px 14px;border-radius:6px;border:1px solid var(--accent,#60a5fa);background:rgba(96,165,250,.14);color:var(--accent,#60a5fa);cursor:pointer">Kernel Progress (Live Git)</button>' +
-      '<button type="button" class="krnd-tab" data-tab="legacy" style="font:600 13px inherit;padding:6px 14px;border-radius:6px;border:1px solid var(--border,#30363d);background:transparent;color:var(--muted,#9ca3af);cursor:pointer">AutoKernel Loop &amp; Census (Held)</button>' +
-      '<input id="kp-filter" type="search" placeholder="Filter commits or branches…" style="margin-left:auto;background:#0d1117;color:var(--text,#c9d1d9);border:1px solid var(--border,#30363d);border-radius:6px;padding:6px 10px;font:12.5px inherit;width:260px;max-width:100%">';
-    const paneEl = document.createElement("div");
-    paneEl.id = "krnd-progress-pane";
-    paneEl.style.cssText = "margin-bottom:18px";
-    paneEl.innerHTML = '<div id="kp-meta" style="font-size:12px;color:var(--muted,#9ca3af);margin-bottom:12px">Loading kernel repository progress…</div><div id="kp-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px"></div>';
-    mainEl.insertBefore(paneEl, mainEl.firstChild);
-    mainEl.insertBefore(tabsEl, mainEl.firstChild);
+  if (typeof document === "undefined" || typeof document.getElementById !== "function") return;
+  const $ = id => document.getElementById(id);
+  if (!$("cand-hero")) return;
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const SURF = {gpu:"MI210 GPU", cpu:"EPYC CPU", serving:"Serving / KV", tests:"Tests", other:"Models / other", both:"GPU + CPU", hybrid:"Hybrid"};
+  const chip = (cls, text) => `<span class="cand-chip ${esc(cls)}">${esc(text)}</span>`;
+  const num = v => v == null ? "—" : Number(v).toLocaleString("en-US", {maximumFractionDigits: 2});
+  let cand = null, catalog = null, surface = "all", query = "";
+
+  function renderHero(){
+    const el = $("cand-hero"), hdr = $("cand-hdr");
+    if (!cand || !cand.present) {
+      el.innerHTML = `<span class="cand-eyebrow"><span class="dot"></span>Champion candidate</span>
+        <h2>No candidate is declared.</h2>
+        <p>${esc((cand && cand.error) || "The candidate pointer could not be read.")} The hub does not guess a branch; nothing about the candidate is shown.</p>`;
+      if (hdr) hdr.textContent = "not declared";
+      return;
+    }
+    const c = cand.candidate || {}, p = cand.production || {}, g = cand.git || {};
+    const head = g.head_short || "—";
+    if (hdr) hdr.textContent = `${c.label || "candidate"} @ ${head}`;
+    const gates = cand.gates || [];
+    const good = x => x.status === "pass" && (!g.scanned || x.covers_head === true);
+    const passed = gates.filter(good).length, next = gates.find(x => !good(x));
+    let alert = "";
+    if (!g.scanned) alert = `<div class="cand-alert">Git scan unavailable: ${esc(g.error || "unknown reason")}. Branch head, commit list and lanes below are not live.</div>`;
+    else if (!g.gates_cover_head) alert = `<div class="cand-alert">${esc((g.passes_not_covering_head || []).length)} passed gate(s) were recorded at an older commit than the branch head <code>${esc(head)}</code> and are not counted: they describe an earlier tree and have to be re-run.</div>`;
+    else if (g.production_ahead_of_candidate) alert = `<div class="cand-alert">Production carries ${esc(g.production_ahead_of_candidate)} commit(s) the candidate does not: pull fresh production into the candidate before gating.</div>`;
+    const lanes = (g.lanes || []);
+    el.innerHTML = `<span class="cand-eyebrow"><span class="dot"></span>Champion candidate · unified GPU + CPU lineage</span>
+      <h2>${esc(c.title || c.label || "Candidate")} <em>@ ${esc(head)}</em></h2>
+      <p>The next production kernel, as one tree: <code>${esc(c.branch)}</code>, ${esc(c.composition || "")}. It versions past the frozen production kernel <strong>${esc(p.label || "")}</strong> (<code>${esc((p.commit || "").slice(0, 9))}</code>, <code>b${esc(p.binary_id || "?")}</code>), which stays untouched until the operator promotes.</p>
+      <div class="cand-pills">
+        <a class="cand-pill prod" href="${esc(p.page || "/amd-ai-lab/")}">Production: ${esc(p.label || "")} (${esc((p.commit || "").slice(0, 9))} · b${esc(p.binary_id || "?")}) — verified speeds →</a>
+        ${c.branch_url ? `<a class="cand-pill candp" href="${esc(c.branch_url)}" target="_blank" rel="noopener noreferrer">Candidate branch on GitHub ↗</a>` : ""}
+        <span class="cand-pill">pointer as of ${esc(cand.as_of || "?")}${g.head_date ? " · head dated " + esc(g.head_date) : ""}</span>
+      </div>
+      <div class="cand-tiles">
+        <div class="cand-tile"><b>${g.scanned ? esc(g.commits_past_production) : "—"}</b><span>commits past production ${esc(p.label || "")}</span></div>
+        <div class="cand-tile"><b>${passed} / ${gates.length}</b><span>promotion gates passed on this head</span></div>
+        <div class="cand-tile"><b>${esc((cand.measurements || []).length)}</b><span>measured candidate cells</span></div>
+        <div class="cand-tile"><b>${g.scanned ? lanes.length : "—"}</b><span>lanes ahead, not yet folded in</span></div>
+        <div class="cand-tile"><b style="font-size:15px;line-height:1.6">${next ? esc(next.title) : "all gates passed"}</b><span>next gate</span></div>
+      </div>${alert}
+      <div class="cand-toc"><a href="#cand-gates-sec">Gates</a><a href="#cand-speeds-sec">Speeds</a><a href="#cand-changes-sec">What changed</a><a href="#cand-lanes-sec">Lanes</a><a href="#cand-roof-sec">Roofline</a><a href="#sec-akloop">AutoKernel loop (held)</a></div>`;
   }
-  const esc = s => String(s ?? "").replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
-  let kpData = null;
-  function setTab(which){
-    const isProg = which === "progress";
-    document.querySelectorAll("#krnd-tabs .krnd-tab").forEach(b => {
-      const on = b.dataset.tab === which;
-      b.style.borderColor = on ? "var(--accent,#60a5fa)" : "var(--border,#30363d)";
-      b.style.background = on ? "rgba(96,165,250,.14)" : "transparent";
-      b.style.color = on ? "var(--accent,#60a5fa)" : "var(--muted,#9ca3af)";
+
+  function renderGates(){
+    const el = $("cand-gates");
+    if (!cand || !cand.present) { el.innerHTML = `<div class="pad muted">No candidate declared, so no gates.</div>`; return; }
+    const gates = cand.gates || [], g = cand.git || {};
+    if (!gates.length) { el.innerHTML = `<div class="pad muted">The pointer lists no gates.</div>`; return; }
+    el.innerHTML = `<div class="cand-gates">` + gates.map(x => {
+      const st = (x.status === "pass" && g.scanned && x.covers_head !== true) ? "unverified" : (x.status || "pending");
+      const label = st === "unverified" ? `pass · older commit${x.commits_since ? " (" + x.commits_since + " behind)" : ""}` : st;
+      return `<div class="cand-gate">${chip(st, label)} ${chip(x.surface || "", SURF[x.surface] || x.surface || "")}
+        <h3>${esc(x.step != null ? x.step + ". " : "")}${esc(x.title)}</h3>
+        <p>${esc(x.detail || "")}</p>
+        ${x.evidence ? `<p style="margin-top:6px">Evidence: <code>${esc(x.evidence)}</code>${x.recorded_at_commit ? " @ <code>" + esc(x.recorded_at_commit) + "</code>" : ""}</p>` : ""}</div>`;
+    }).join("") + `</div>`;
+  }
+
+  function renderSpeeds(){
+    const el = $("cand-speeds");
+    if (!cand || !cand.present) { el.innerHTML = `<div class="pad muted">No candidate declared.</div>`; return; }
+    const rows = cand.measurements || [];
+    if (!rows.length) { el.innerHTML = `<div class="pad muted">Nothing has been measured on this candidate yet. The production numbers it is held to are below.</div>`; return; }
+    el.innerHTML = `<table><thead><tr><th>Model</th><th>Surface</th><th>Shape</th><th>Baseline</th><th>Candidate</th><th>Change</th><th>Measured at</th></tr></thead><tbody>` +
+      rows.map(r => {
+        const ok = r.baseline > 0 && r.candidate != null;
+        const ratio = ok ? r.candidate / r.baseline : null;
+        const change = ratio == null ? "—" : ratio >= 2 ? ratio.toFixed(2) + "×" : ((ratio - 1) * 100 >= 0 ? "+" : "") + ((ratio - 1) * 100).toFixed(1) + "%";
+        const cls = ratio == null ? "" : ratio >= 1.02 ? "cand-up" : ratio <= 0.98 ? "cand-down" : "";
+        return `<tr><td><strong>${esc(r.model)}</strong><div class="cand-sub">${esc(r.quant || "")}</div></td>
+          <td>${chip(r.surface || "", SURF[r.surface] || r.surface || "")}</td>
+          <td>${esc(r.shape || "")}<div class="cand-sub">${esc(r.metric || "")}</div></td>
+          <td class="cand-num">${num(r.baseline)}<div class="cand-sub">${esc(r.baseline_label || "production")}</div></td>
+          <td class="cand-num"><strong>${num(r.candidate)}</strong></td>
+          <td class="cand-num ${cls}">${change}</td>
+          <td><code>${esc(r.measured_at_commit || "—")}</code><div class="cand-sub" title="${esc(r.evidence || "")}">${esc((r.evidence || "").split("/").pop())}</div></td></tr>`;
+      }).join("") + `</tbody></table>
+      <div class="pad cand-sub">Each row is one measured cell with its own shape; rows are not comparable to each other or to the served production numbers. Cells not listed here have not been measured on the candidate.</div>`;
+  }
+
+  function renderBaseline(){
+    const el = $("cand-baseline"), count = $("cand-baseline-count");
+    if (!el) return;
+    const rows = catalog && Array.isArray(catalog.scoreboard) ? catalog.scoreboard.filter(r => r.category === "llm" || !r.category) : null;
+    if (!rows) { el.innerHTML = `<div class="muted">The production catalog (/amd-ai-lab/data/catalog.json) could not be read; open the <a href="/amd-ai-lab/">production page</a>.</div>`; if (count) count.textContent = ""; return; }
+    if (count) count.textContent = `${rows.length} verified production cells · catalog as of ${catalog.as_of || "?"}`;
+    el.innerHTML = `<table><thead><tr><th>Model</th><th>Surface</th><th>Workload</th><th>Prefill</th><th>np=1 decode</th><th>np=4 decode (sum)</th></tr></thead><tbody>` +
+      rows.map(r => `<tr><td><strong>${esc(r.model)}</strong><div class="cand-sub">${esc(r.quant || "")}</div></td>
+        <td>${chip(r.surface || "", SURF[r.surface] || r.surface || "")}</td><td>${esc(r.workload || "")}</td>
+        <td class="cand-num">${esc(r.preview_pp || "—")}</td><td class="cand-num">${esc(r.preview_np1 || r.headline_value || "—")}</td><td class="cand-num">${esc(r.preview_np4 || "—")}</td></tr>`).join("") +
+      `</tbody></table><div class="cand-sub" style="padding:8px 0">Production numbers, copied from the production page. A candidate that lowers any of them at the same shape fails the no-regression gate.</div>`;
+  }
+
+  function renderChanges(){
+    const el = $("cand-changes"), g = cand && cand.present ? (cand.git || {}) : null;
+    if (!g) { el.innerHTML = `<div class="pad muted">No candidate declared.</div>`; return; }
+    if (!g.scanned) { el.innerHTML = `<div class="pad muted">Commit list unavailable: ${esc(g.error || "git scan failed")}.</div>`; return; }
+    const all = g.commits || [], q = query.trim().toLowerCase();
+    const rows = all.filter(c => (surface === "all" || c.surface === surface) && (!q || (c.sha + " " + c.date + " " + c.subject).toLowerCase().includes(q)));
+    const counts = g.by_surface || {};
+    document.querySelectorAll("#cand-filter button").forEach(b => {
+      const s = b.dataset.surface, n = s === "all" ? all.length : (counts[s] || 0);
+      b.textContent = `${s === "all" ? "All" : SURF[s] || s} ${n}`;
+      b.className = s === surface ? "on" : "";
     });
-    const progPane = document.getElementById("krnd-progress-pane");
-    const flt = document.getElementById("kp-filter");
-    if(progPane) progPane.style.display = isProg ? "block" : "none";
-    if(flt) flt.style.display = isProg ? "" : "none";
-    Array.from(mainEl.children).forEach(el => {
-      if(el.id === "krnd-tabs" || el.id === "krnd-progress-pane" || el.tagName === "SCRIPT") return;
-      el.style.display = isProg ? "none" : "";
-    });
+    const url = (cand.candidate || {}).repo_url;
+    el.innerHTML = rows.length ? `<table><thead><tr><th>Surface</th><th>Commit</th><th>Date</th><th>Change</th></tr></thead><tbody>` +
+      rows.map(c => `<tr><td>${chip(c.surface, SURF[c.surface] || c.surface)}</td>
+        <td>${url ? `<a href="${esc(url)}/commit/${esc(c.sha)}" target="_blank" rel="noopener noreferrer"><code>${esc(c.sha)}</code></a>` : `<code>${esc(c.sha)}</code>`}</td>
+        <td class="cand-num">${esc(c.date)}</td><td>${esc(c.subject)}</td></tr>`).join("") + `</tbody></table>
+      <div class="pad cand-sub">${rows.length} of ${all.length} non-merge commits${g.commits_truncated ? " (list truncated)" : ""} · ${esc(g.merges_past_production)} merge commit(s) not listed · surface is inferred from the subject prefix.</div>`
+      : `<div class="pad muted">No commit matches this filter.</div>`;
   }
-  function renderKP(){
-    if(!kpData) return;
-    const q = (document.getElementById("kp-filter")?.value || "").trim().toLowerCase();
-    const meta = document.getElementById("kp-meta");
-    if(meta) meta.innerHTML = `Era: <code>${esc(kpData.era)}</code> · ${esc(kpData.autokernel_loop_hold)} · sampled ${esc((kpData.sampled_at||"").replace("T"," ").replace("Z"," UTC"))}`;
-    const grid = document.getElementById("kp-grid");
-    if(!grid) return;
-    grid.innerHTML = (kpData.repos || []).map(r => {
-      const commits = (r.commits || []).filter(c => !q || (c.sha + " " + c.date + " " + c.subject).toLowerCase().includes(q));
-      const branches = (r.branches || []).slice(0, 5).map(b => `<span style="display:inline-block;padding:1px 6px;border-radius:6px;border:1px solid #30363d;font-size:11px;margin:2px 4px 2px 0;color:#9ca3af">${esc(b.name)}</span>`).join("");
-      return `<div style="background:var(--panel,#161b22);border:1px solid var(--border,#30363d);border-radius:10px;padding:14px">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px">
-          <strong style="font-size:14px">${esc(r.repo)}</strong>
-          <code style="font-size:11.5px;color:#60a5fa">${esc(r.branch || "—")} @ ${esc(r.head || "—")}</code>
-        </div>
-        ${branches ? `<div style="margin-bottom:8px">${branches}</div>` : ""}
-        <div style="display:flex;flex-direction:column;gap:6px;max-height:420px;overflow-y:auto">
-          ${commits.map(c => `<div style="font-size:12px;border-top:1px solid rgba(48,54,61,.5);padding-top:5px"><code style="color:#34d399">${esc(c.sha)}</code> <span style="color:#9ca3af">${esc(c.date)}</span> · ${esc(c.subject)}</div>`).join("") || `<div style="font-size:12px;color:#9ca3af">No matching commits.</div>`}
-        </div>
-      </div>`;
-    }).join("");
+
+  function renderLanes(){
+    const el = $("cand-lanes"), g = cand && cand.present ? (cand.git || {}) : null;
+    if (!g) { el.innerHTML = `<div class="pad muted">No candidate declared.</div>`; return; }
+    if (!g.scanned) { el.innerHTML = `<div class="pad muted">Lanes unavailable: ${esc(g.error || "git scan failed")}.</div>`; return; }
+    const lanes = g.lanes || [];
+    el.innerHTML = lanes.length ? `<table><thead><tr><th>Branch</th><th>Head</th><th>Last commit</th><th>Commits ahead of the candidate</th></tr></thead><tbody>` +
+      lanes.map(l => `<tr><td><code>${esc(l.branch)}</code></td><td><code>${esc(l.head)}</code></td><td class="cand-num">${esc(l.date)}</td><td class="cand-num"><strong>${esc(l.ahead)}</strong></td></tr>`).join("") +
+      `</tbody></table><div class="pad cand-sub">Local branches of the experimental repository that contain the candidate head and carry more. They are not part of the candidate, and its gates say nothing about them, until they are merged and the gates re-run.</div>`
+      : `<div class="pad muted">No local branch is ahead of the candidate: everything built on it has been folded in.</div>`;
   }
-  document.querySelectorAll("#krnd-tabs .krnd-tab").forEach(b => b.addEventListener("click", () => setTab(b.dataset.tab)));
-  const flt = document.getElementById("kp-filter");
-  if(flt) flt.addEventListener("input", renderKP);
-  setTab("progress");
-  if(typeof fetch === "function"){
-    fetch("/api/rnd_progress").then(r => r.json()).then(d => { kpData = d; renderKP(); }).catch(e => {
-      const meta = document.getElementById("kp-meta");
-      if(meta) meta.textContent = "Unable to load /api/rnd_progress: " + e;
-    });
+
+  function renderRoof(){
+    const el = $("cand-roof");
+    const d = (typeof bwcData !== "undefined") ? bwcData : null;
+    if (!d) { el.innerHTML = `<div class="pad muted">Loading the bandwidth census…</div>`; return; }
+    if (d.present === false) { el.innerHTML = `<div class="pad muted">Bandwidth census unavailable: ${esc(d.error || "the census file is absent")}.</div>`; return; }
+    const rows = (d.surfaces || []).filter(r => r.saving_ms_per_step != null && r.ours_measured)
+      .sort((a, b) => b.saving_ms_per_step - a.saving_ms_per_step).slice(0, 8);
+    const when = d.census_mtime ? new Date(d.census_mtime * 1000).toISOString().slice(0, 10) : "?";
+    const after = (d.ak_rows_ended_after_census || []).length;
+    const cpu = (d.cpu || {}).ceiling_gbps || {};
+    el.innerHTML = `<div class="pad cand-sub">Ceilings: MI210 ${esc(d.ceiling_gbps)} GB/s · CPU ${Object.entries(cpu).map(([k, v]) => esc(k) + " " + esc(v) + " GB/s").join(" · ")}. Census written ${esc(when)} on earlier candidate builds${after ? `; ${after} measurement row(s) have ended since and are not in it` : ""}. It ranks where to work next; it is not a measurement of this candidate.</div>` +
+      (rows.length ? `<table><thead><tr><th>Device</th><th>Kernel surface</th><th>Achieved % of ceiling</th><th>Share of step</th><th>Time still on the table</th></tr></thead><tbody>` +
+      rows.map(r => `<tr><td>${chip(r.device === "mi210" ? "gpu" : "cpu", r.device === "mi210" ? "MI210" : "CPU")}</td>
+        <td>${esc(r.op)}<div class="cand-sub">${esc(r.path)}${r.served ? " · served path" : ""}</div></td>
+        <td class="cand-num"><span class="cand-meter"><i style="width:${Math.max(0, Math.min(100, r.ours_pct || 0))}%"></i></span> ${esc(r.ours_pct)}%${r.best_pct != null && r.best_pct !== r.ours_pct ? ` <span class="cand-sub">best run ${esc(r.best_pct)}%</span>` : ""}</td>
+        <td class="cand-num">${r.share_of_step != null ? (r.share_of_step * 100).toFixed(1) + "%" : "—"}</td>
+        <td class="cand-num"><strong>${esc(r.saving_ms_per_step)} ms/step</strong></td></tr>`).join("") +
+      `</tbody></table><div class="pad cand-sub">Top ${rows.length} measured surfaces by step time recoverable at the target. The full census with references and owners is under AutoKernel loop below.</div>` : `<div class="pad muted">The census holds no measured surface with a priced saving.</div>`);
   }
-  } catch (_e) {}
+
+  function render(){ renderHero(); renderGates(); renderSpeeds(); renderChanges(); renderLanes(); renderRoof(); }
+
+  async function load(){
+    try {
+      const res = await fetch("/api/candidate", {cache: "no-store"});
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      cand = await res.json();
+    } catch (e) { cand = {present: false, error: "/api/candidate unreachable: " + e + "."}; }
+    render();
+  }
+  async function loadCatalog(){
+    try {
+      const res = await fetch("/amd-ai-lab/data/catalog.json", {cache: "no-store"});
+      catalog = res.ok ? await res.json() : null;
+    } catch (e) { catalog = null; }
+    renderBaseline();
+  }
+
+  document.querySelectorAll("#cand-filter button").forEach(b => b.addEventListener("click", () => { surface = b.dataset.surface; renderChanges(); }));
+  const qEl = $("cand-q");
+  if (qEl) qEl.addEventListener("input", () => { query = qEl.value || ""; renderChanges(); });
+  if (typeof fetch === "function") {
+    load(); loadCatalog();
+    if (typeof setInterval === "function") { setInterval(load, 60000); setInterval(renderRoof, 5000); }
+  }
+  } catch (_e) { if (typeof console !== "undefined") console.error("candidate page:", _e); }
 })();
+
 </script>
 </body>
 </html>
