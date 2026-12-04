@@ -122,3 +122,13 @@
 - v12 candidate `experimental/s1-v12-candidate-20261204` fast-forwarded `9811e364a` → `e2a55dea8`.
 - Evidence: branches `experimental/s1-qwen4-hip-fuse-20261204@e2a55dea8`, `experimental/s1-v12-candidate-20261204@e2a55dea8`; EIR `b677f02da` `data/qwen4-hip-fuse-20261204/`.
 - Staged next: Wave 4A (Opus MTP D2D transport) and Wave 4B (Codex Sol HIP kernels). Checkbox `QWEN4-35B-MI210-CPU-BRINGUP-AND-KLD-1` stays `[ ]` (S2 CPU arm and BF16-ref KLD still open).
+
+## Wrap-up #12 — Wave 4C + Wave 5 + v12@1a779556a (boxes unchanged)
+
+- Wave 4C (`GGML_HIP_UNARY_STRIDED=1`, default ON): fixed contiguous-only `GGML_OP_UNARY` supports_op that split every Qwen4 layer into 9 CPU↔GPU splits at T*B>1; 27/27 unary ops bit-exact on gfx90a. Unlocked HC+GDN fusion at T=2..8 and np=4/8. Qwen4 MTP d=1 62.47→112.08 t/s (+79.4%, 1.18x net), d=2 68.93→111.34 (+61.5%, 1.17x), d=3 71.00→100.17 (+41.1%, 1.05x), d=4 80.00. np=4 d1k 29.74→42.27 t/s/slot (+42.1%; 105.8 agg); np=4 d32k 7.77→9.94; np=8 d1k 19.61→23.08; np=8 d32k 3.59→4.61; np=1 d32k pp 2,546 t/s.
+- Wave 5 (`GGML_HIP_Q8_MOE_PREQ_EMIT=1`, default ON): ping-pong Q8_1 prequant in `q8_moe_m1_w64_preq`; removes all 40 decode `q8_prequant_vecs_f32` launches/tok. Qwen4 np=1 98.44 t/s; Qwen3.6 np=1 157.11 t/s.
+- Zero-env MI210 gate: P8 8/8 PASS (2.36 s); UNARY+TOPK_QSA+LIGHTNING_INDEXER 100/100 PASS (2/2 backends); Qwen3.6 10k-tok KLD -0.000000; Qwen4 Wave-5-vs-Wave-4C 10k-tok KLD -0.000000 (99.980% top-p; Wave 4C GPU-pure PPL 7.5647). Legacy `strided=0` delta = 1-ULP CPU AVX-512 vs GPU expf amplification.
+- v12 candidate `experimental/s1-v12-candidate-20261204` → `1a779556a` (from `e2a55dea8`). Qwen3.6 6-cell non-regression: np=1/4/8 d1k 145.65/68.82/39.83, d32k 124.70/19.53/9.23; MTP d=3 180.58 t/s (EIR `59dfe3018`, `ba34a1aaf`).
+- AMD-UP-4 78-shape MI210 crossover: `n_q8_blocks <= 6144` universal win; `>= 8192` regresses. Staged upstream PR patch in EIR `d147772cc`.
+- Declined: Wave 4A-v2 (-2.6% per-step recapture); Wave 4D (mix1 near HBM BW floor).
+- Evidence: branches `experimental/s1-qwen4-hip-fuse-20261204@1a779556a`, `experimental/s1-v12-candidate-20261204@1a779556a`; EIR `d147772cc`, `59dfe3018`, `ba34a1aaf`. Checkbox `QWEN4-35B-MI210-CPU-BRINGUP-AND-KLD-1` stays `[ ]` (S2 CPU arm and BF16-ref KLD/requant decision still open).

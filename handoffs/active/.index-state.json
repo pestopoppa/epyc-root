@@ -3346,12 +3346,12 @@
       "closed_in_file": 37,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 8,
+        "churn_48h": 7,
         "churn_7d": 37,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 7,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3360,7 +3360,7 @@
           "ticked": 36,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
+        "closed_48h": 6,
         "closed_7d": 36,
         "followup_48h": 0,
         "followup_7d": 3,
@@ -3439,7 +3439,7 @@
             "kind": "ticked",
             "sha": "ecb559e03b2dd1b9c12eb01886bdd48143819004",
             "text": "[inference] Re-measure the CPU quantization speed-vs-quality ladder (`Q8_0` vs `Q4_K_M` vs `IQ4_\u2026",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -3877,12 +3877,12 @@
       "frozen": 1,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 22,
+        "churn_48h": 21,
         "churn_7d": 39,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 19,
+          "ticked": 18,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3891,7 +3891,7 @@
           "ticked": 35,
           "transferred_folded": 0
         },
-        "closed_48h": 19,
+        "closed_48h": 18,
         "closed_7d": 35,
         "followup_48h": 0,
         "followup_7d": 2,
@@ -4595,12 +4595,12 @@
   },
   "retired_inflows": [
     {
-      "churn_48h": 11,
+      "churn_48h": 9,
       "churn_7d": 45,
       "churn_breakdown_48h": {
         "completed_archive": 0,
         "removed_declined": 1,
-        "ticked": 9,
+        "ticked": 7,
         "transferred_folded": 1
       },
       "churn_breakdown_7d": {
@@ -4609,7 +4609,7 @@
         "ticked": 42,
         "transferred_folded": 1
       },
-      "closed_48h": 9,
+      "closed_48h": 7,
       "closed_7d": 42,
       "followup_48h": 1,
       "followup_7d": 15,

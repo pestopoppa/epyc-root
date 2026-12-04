@@ -213,15 +213,15 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-04T18:53:33Z",
-  "head_sha": "339fed3f122b4a3489f33923011b7622f5848f14",
+  "generated_at": "2026-12-04T20:23:26Z",
+  "head_sha": "2985e342e2a1a69dc0a6202cfd1a71eb51528c91",
   "inflow_summary": {
-    "churn_48h": 403,
+    "churn_48h": 399,
     "churn_7d": 1149,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 100,
-      "ticked": 260,
+      "ticked": 256,
       "transferred_folded": 43
     },
     "churn_breakdown_7d": {
@@ -230,7 +230,7 @@
       "ticked": 686,
       "transferred_folded": 43
     },
-    "closed_48h": 260,
+    "closed_48h": 256,
     "closed_7d": 971,
     "followup_48h": 69,
     "followup_7d": 152,
@@ -241,13 +241,13 @@
         "completed_archive": 0,
         "date": "2026-12-03",
         "dest_state": "completed",
-        "exits": 11,
+        "exits": 9,
         "file": "handoffs/active/rocm-kernel-authoring.md",
         "id": "INF-03",
         "removed_declined": 1,
         "sha": "6fb4c5dddc152c6bbe0362f85e58d265b7f5540a",
         "slug": "rocm-kernel-authoring",
-        "ticked": 9,
+        "ticked": 7,
         "transferred_folded": 1
       }
     ],
@@ -1321,12 +1321,12 @@
       "handoff": "speculative-decoding.md",
       "id": "INF-50",
       "inflow": {
-        "churn_48h": 22,
+        "churn_48h": 21,
         "churn_7d": 39,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 19,
+          "ticked": 18,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1335,7 +1335,7 @@
           "ticked": 35,
           "transferred_folded": 0
         },
-        "closed_48h": 19,
+        "closed_48h": 18,
         "closed_7d": 35,
         "followup_48h": 0,
         "followup_7d": 2,
@@ -2579,12 +2579,12 @@
       "handoff": "quantization-and-low-bit.md",
       "id": "INF-80",
       "inflow": {
-        "churn_48h": 8,
+        "churn_48h": 7,
         "churn_7d": 37,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 7,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2593,7 +2593,7 @@
           "ticked": 36,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
+        "closed_48h": 6,
         "closed_7d": 36,
         "followup_48h": 0,
         "followup_7d": 3,
@@ -2672,7 +2672,7 @@
             "kind": "ticked",
             "sha": "ecb559e03b2dd1b9c12eb01886bdd48143819004",
             "text": "[inference] Re-measure the CPU quantization speed-vs-quality ladder (`Q8_0` vs `Q4_K_M` vs `IQ4_\u2026",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_followups": [
