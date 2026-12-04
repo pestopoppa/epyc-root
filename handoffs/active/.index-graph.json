@@ -213,15 +213,15 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-04T20:32:15Z",
-  "head_sha": "b027359596975be8a9276b2f9e1760177527733d",
+  "generated_at": "2026-12-04T20:36:52Z",
+  "head_sha": "6c39339e92d8db064e73f925ff7ded832c04f9a8",
   "inflow_summary": {
-    "churn_48h": 399,
+    "churn_48h": 398,
     "churn_7d": 1149,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 100,
-      "ticked": 256,
+      "ticked": 255,
       "transferred_folded": 43
     },
     "churn_breakdown_7d": {
@@ -230,7 +230,7 @@
       "ticked": 686,
       "transferred_folded": 43
     },
-    "closed_48h": 256,
+    "closed_48h": 255,
     "closed_7d": 971,
     "followup_48h": 69,
     "followup_7d": 152,
@@ -984,12 +984,12 @@
       "handoff": "autokernel-loop.md",
       "id": "INF-06",
       "inflow": {
-        "churn_48h": 42,
+        "churn_48h": 41,
         "churn_7d": 136,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 38,
+          "ticked": 37,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -998,7 +998,7 @@
           "ticked": 57,
           "transferred_folded": 0
         },
-        "closed_48h": 38,
+        "closed_48h": 37,
         "closed_7d": 128,
         "followup_48h": 0,
         "followup_7d": 1,
@@ -2211,9 +2211,9 @@
       "blocked_by": [
         "RTG-58"
       ],
-      "closed": 222,
-      "closed_in_file": 110,
-      "dispatchable": 16,
+      "closed": 223,
+      "closed_in_file": 111,
+      "dispatchable": 15,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "deepseek-v41-flash-evaluation.md",
@@ -2240,7 +2240,7 @@
         "intake_48h": 6,
         "intake_7d": 10,
         "open_followup_backed": 6,
-        "open_intake_backed": 10,
+        "open_intake_backed": 9,
         "recent_churns": [
           {
             "date": "2026-12-04",
@@ -2394,7 +2394,7 @@
       },
       "last_advanced": "2026-12-04",
       "next_action": "Finish C24-MOE-CACHE-CPUSHARE-SMOKE paired verdict (POST1129-DS41-RECHECK & MOE-CACHE-KEEP-ELDR-1 CLOSED)",
-      "open": 16,
+      "open": 15,
       "priority": 0.6069,
       "priority_basis": {
         "basis": "T6 inference-ready best open item (I): DS41-W5d \u2014 1017 baseline + MUL_MAT_ID premise microbench (operator choice \"1017-only + mic",
