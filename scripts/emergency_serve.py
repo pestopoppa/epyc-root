@@ -16,7 +16,10 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import contextlib
+import datetime as _dt
 import json
+import math
 import os
 import shlex
 import signal
@@ -61,6 +64,107 @@ class ModelSpec:
     cpu_env: dict[str, str] = field(default_factory=dict)
     hybrid_env: dict[str, str] = field(default_factory=dict)
     est_speed: dict[str, str] = field(default_factory=dict)
+
+
+
+# ---------------------------------------------------------------------------
+# DS41-VERIFY-0-SPECFIT-AUDIT-1: launcher-side mirror of src/llama-sync-plan.h SpecFit validation.
+# Fail-closed: a table must carry a finite > 0 cost for EVERY depth 0..n_max (no truncation).
+# ---------------------------------------------------------------------------
+DS41_SPECFIT_COSTS = "0:1.000,1:1.634,2:2.917,3:3.622,4:4.327"
+DS41_SPECFIT_D0_SUNK = "0.634"
+
+
+def parse_specfit_costs(text: str) -> dict[int, float]:
+    """Parse positional ("1,1.4,...") or depth-keyed ("0:1,1:1.4,4:2.9") cost tables. Raises ValueError."""
+    if not text or not text.strip():
+        raise ValueError("empty SpecFit cost table")
+    keyed = ":" in text
+    out: dict[int, float] = {}
+    for i, raw in enumerate(text.split(",")):
+        item = raw.strip()
+        if keyed:
+            if ":" not in item:
+                raise ValueError(f"mixed positional/keyed entry {item!r}")
+            d_s, v_s = item.split(":", 1)
+            depth = int(d_s.strip())
+        else:
+            depth, v_s = i, item
+        if depth < 0 or depth > 64:
+            raise ValueError(f"depth out of range: {depth}")
+        if depth in out:
+            raise ValueError(f"duplicate depth {depth}")
+        v = float(v_s)
+        if not math.isfinite(v) or v <= 0.0:
+            raise ValueError(f"cost for d={depth} must be finite and > 0, got {v_s!r}")
+        out[depth] = v
+    return out
+
+
+def validate_specfit_costs(costs: dict[int, float], n_max: int, d0_sunk: float = 0.0) -> list[float]:
+    """Return dense costs[0..n_max] or raise ValueError (missing/NaN/non-positive/short table)."""
+    if n_max <= 0:
+        raise ValueError(f"n_max must be > 0, got {n_max}")
+    if not math.isfinite(d0_sunk) or d0_sunk < 0.0:
+        raise ValueError(f"d0 sunk draft cost must be finite and >= 0, got {d0_sunk}")
+    missing = [d for d in range(n_max + 1) if d not in costs]
+    if missing:
+        raise ValueError(f"SpecFit cost table missing depth(s) {missing} for n_max={n_max}")
+    dense = [float(costs[d]) for d in range(n_max + 1)]
+    for d, c in enumerate(dense):
+        if not math.isfinite(c) or c <= 0.0:
+            raise ValueError(f"cost for d={d} must be finite and > 0, got {c}")
+    return dense
+
+
+def specfit_select_depth(probs, n_max: int, n_min: int, costs: list[float],
+                         cumulative: bool = True, d0_sunk: float = 0.0) -> int:
+    """Python mirror of llama_specfit_select_depth: full d=n_min..K renewal-rate argmax."""
+    dense = validate_specfit_costs(dict(enumerate(costs)), n_max, d0_sunk)
+    lo = min(max(n_min, 0), n_max)
+    best_rate, best_d, exp_toks, surv = -1.0, lo, 1.0, 1.0
+    for d in range(n_max + 1):
+        if d > 0:
+            p = probs[d - 1]
+            p = min(max(p, 0.0), 1.0) if math.isfinite(p) else 0.0
+            surv = surv * p if cumulative else p
+            exp_toks += surv
+        if d >= lo:
+            rate = exp_toks / (dense[d] + (d0_sunk if d == 0 else 0.0))
+            if rate > best_rate:
+                best_rate, best_d = rate, d
+    return best_d
+
+
+def spec_draft_n_max(flags: tuple[str, ...]) -> int | None:
+    for i, f in enumerate(flags):
+        if f == "--spec-draft-n-max" and i + 1 < len(flags):
+            return int(flags[i + 1])
+    return None
+
+
+def check_specfit_env(env: dict[str, str], flags: tuple[str, ...]) -> None:
+    """Fail closed before launch if SpecFit is on and its table cannot reach --spec-draft-n-max."""
+    if env.get("LLAMA_DSPARK_SPECFIT", "0").strip() in ("", "0"):
+        return
+    n_max = spec_draft_n_max(flags)
+    if n_max is None:
+        raise ValueError("LLAMA_DSPARK_SPECFIT=1 requires --spec-draft-n-max")
+    if "LLAMA_DSPARK_SPECFIT_COSTS" not in env:
+        raise ValueError("LLAMA_DSPARK_SPECFIT=1 requires an explicit LLAMA_DSPARK_SPECFIT_COSTS table")
+    sunk = float(env.get("LLAMA_DSPARK_SPECFIT_D0_SUNK", "nan"))
+    validate_specfit_costs(parse_specfit_costs(env["LLAMA_DSPARK_SPECFIT_COSTS"]), min(n_max, 16), sunk)
+
+
+# Pinned chat-template date (A/A + parity runs). common/chat.cpp injects date_string ("%d %b %Y") and
+# datetime ("%b %d %Y") from the wall clock; --chat-template-kwargs entries override them. NOTE: a
+# template that calls strftime_now() directly is NOT pinned by this.
+def pinned_chat_template_kwargs(date_iso: str) -> str:
+    d = _dt.date.fromisoformat(date_iso)
+    if d.isoformat() != date_iso:
+        raise ValueError(f"pinned template date must be YYYY-MM-DD, got {date_iso!r}")
+    return json.dumps({"date_string": d.strftime("%d %b %Y"), "datetime": d.strftime("%b %d %Y")},
+                      sort_keys=True)
 
 
 MODELS: tuple[ModelSpec, ...] = (
@@ -175,7 +279,12 @@ MODELS: tuple[ModelSpec, ...] = (
             "GGML_IQK": "1",
             "GGML_IQK_MXFP4": "1",
             "LLAMA_DSPARK_SPECFIT": "1",
-            "LLAMA_DSPARK_SPECFIT_COSTS": "1.000,1.634,2.917,4.327",
+            # DS41-VERIFY-0-SPECFIT-AUDIT-1: depth-keyed. Measured d=0/1/2/4 = 261.8/427.8/763.4/1132.6 ms;
+            # the old positional "1.000,1.634,2.917,4.327" read 4.327 as d=3 and made d=4 unreachable.
+            # d=3 is NOT measured: linear interpolation of d=2/d=4 (re-measure before trusting d=3 choices).
+            "LLAMA_DSPARK_SPECFIT_COSTS": DS41_SPECFIT_COSTS,
+            # d=0 sunk DSpark draft latency, explicit: upper bound c1-c0 (draft already ran at selection).
+            "LLAMA_DSPARK_SPECFIT_D0_SUNK": DS41_SPECFIT_D0_SUNK,
             "LLAMA_DSPARK_SPECFIT_CUM": "1",
         },
         est_speed={"96t": "~16.3 t/s (pp 120)", "hybrid": "~11.9 t/s np=1 / ~49.5 sum np=4 (DSpark+SpecFit)", "48t": "~15.6 t/s (pp 85)"},
@@ -239,7 +348,8 @@ def prompt_int(label: str, default: int, min_val: int = 1) -> int:
 
 
 def build_command_and_env(
-    spec: ModelSpec, resource: str, host: str, port: int, ctx: int, np_slots: int
+    spec: ModelSpec, resource: str, host: str, port: int, ctx: int, np_slots: int,
+    pin_template_date: str | None = None,
 ) -> tuple[list[str], dict[str, str]]:
     is_gpu = resource == "gpu"
     is_hybrid = resource == "hybrid"
@@ -277,6 +387,8 @@ def build_command_and_env(
     spec_flags = spec.hybrid_spec_flags if (is_hybrid and spec.hybrid_spec_flags) else spec.spec_flags
     if spec_flags:
         cmd.extend(spec_flags)
+    if pin_template_date:
+        cmd.extend(["--chat-template-kwargs", pinned_chat_template_kwargs(pin_template_date)])
 
     if is_gpu:
         cmd.extend(spec.extra_gpu_flags)
@@ -306,6 +418,7 @@ def build_command_and_env(
             "GGML_IQK": "1",
         })
         env.update(spec.hybrid_env)
+        check_specfit_env(env, spec_flags)
         if np_slots > 1 and "--spec-type" in cmd and "draft-dspark" in cmd:
             env["LLAMA_DSPARK_ALLOW_MULTI_SLOT"] = "1"
     else:
@@ -365,15 +478,13 @@ def wait_for_health(host: str, port: int, proc: subprocess.Popen, log_path: Path
             try:
                 lines = log_path.read_text(errors="replace").splitlines()[-25:]
                 print("\n".join("  " + l for l in lines))
-            except Exception:
-                pass
+            except OSError as exc:
+                print(f"  (could not read log: {exc})")
             return False
-        try:
-            with urllib.request.urlopen(url, timeout=2) as r:
-                if b'"ok"' in r.read():
-                    return True
-        except Exception:
-            pass
+        # not up yet: refused/reset/timeout/bad status
+        with contextlib.suppress(OSError, ValueError), urllib.request.urlopen(url, timeout=2) as r:
+            if b'"ok"' in r.read():
+                return True
         time.sleep(1)
     print(f"\nTimed out waiting for {url} after {timeout_s}s (still loading? check {log_path}).")
     return False
@@ -448,6 +559,8 @@ def main() -> int:
     ap.add_argument("--stop", action="store_true", help="Interactively stop a running llama-server")
     ap.add_argument("--dry-run", action="store_true", help="Print the exact launch command without starting")
     ap.add_argument("--bg", action="store_true", help="Leave server running in background after /health is OK")
+    ap.add_argument("--pin-template-date", metavar="YYYY-MM-DD", default=None,
+                    help="Pin chat-template date_string/datetime (A/A and parity runs)")
     ap.add_argument("--man", action="store_true", help="Print full manual (flags, models, recipes, examples)")
     args = ap.parse_args()
 
@@ -498,7 +611,7 @@ def main() -> int:
     ctx = prompt_int("5. Context size (-c)", spec.default_ctx, min_val=2048)
     np_slots = prompt_int("6. Parallel slots (-np)", spec.default_np, min_val=1)
 
-    cmd, env = build_command_and_env(spec, resource, host, port, ctx, np_slots)
+    cmd, env = build_command_and_env(spec, resource, host, port, ctx, np_slots, args.pin_template_date)
     env_preview = {k: v for k, v in env.items() if k.startswith(("GGML_", "LLAMA_", "HIP_", "OMP_", "KMP_")) or k == "LD_LIBRARY_PATH"}
 
     print("\n--- Launch Plan ---")
@@ -520,7 +633,7 @@ def main() -> int:
     log_path = LOG_DIR / f"{spec.key}-{resource}-{port}.log"
     print(f"\nStarting {spec.name} on {resource.upper()} (log: {log_path}) ...")
 
-    log_f = open(log_path, "w")
+    log_f = open(log_path, "w")  # noqa: SIM115 -- handed to Popen, closed on every exit path below
     proc = subprocess.Popen(cmd, env=env, stdout=log_f, stderr=subprocess.STDOUT, start_new_session=args.bg)
 
     if not wait_for_health(host, port, proc, log_path):
