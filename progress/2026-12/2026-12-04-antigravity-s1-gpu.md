@@ -208,3 +208,12 @@
 - **Wave 9B (topk_moe_fast256) confirmed slower than aiter on Q36 (8.28 vs 6.78 us) -> reverted cleanly.**
 - **Next:** Wave 9D (k_q4hc_cmix8 folding all 40 k_q4hc_combine launches into k_q4hc_mix8; 0 spills; building now). Wave 10A (Codex Sol high-effort ISA attack on k_q4hc_mix8<Q8_0>, 23.7 us -> <=12 us).
 - Receipt: `/mnt/raid0/llm/tmp/s1-q4-fuse/w9b_gate/w9b_part2_receipt.json`. Checkboxes unchanged.
+
+## Wrap-Up #19 — Wave 9D k_q4hc_cmix8 BIT-EXACT (base b2de2810a, EIR 53817443e; zero env vars)
+
+- **Wave 9D:** k_q4hc_cmix8 folds all 40 `k_q4hc_combine` launches into `k_q4hc_mix8`; 0 spills.
+- **Gates:** P8 8/8 PASS. Qwen3.6 10k-tok KLD -0.000000 (100.000% same top-p). Qwen4 5k-tok KLD -0.000000 (100.000% same top-p).
+- **Throughput:** Qwen4 llama-bench tg128 126.37 -> 131.06 ± 0.21 t/s (+3.7%; 494.9 GB/s whole-model eff HBM BW = 39.6% of MI210 ceiling; 1.95x vs unfused 67.1). P3 server np=1 113.96 -> 120.42 t/s (+5.7%); np=4 46.48 t/s/slot. MTP ABBA d=1 131.33 -> 132.21 t/s; d=2 132.34 -> 137.50 t/s (+3.9%, new all-time record).
+- **rocprofv3 Qwen4 np=1:** GPU 553.49 ms = 8.648 ms/tok (-23.8% vs 726.8 ms; 436.6 GB/s GPU eff BW). Launches/tok 622.7 (-73.3% vs 2,333 baseline). 0 k_q4hc_combine launches remain.
+- **Next:** Wave 10B (single-launch 9-slot MoE+shexp mega-kernel, 0 spills, building now); Wave 10A (Codex Sol k_q4hc_mix8<Q8_0> 22.43 us -> <=12 us); Wave 10C (FA256 48 GB/s -> 300+ GB/s).
+- Receipt: `/mnt/raid0/llm/tmp/s1-q4-fuse/w9d_gate/w9d_receipt.json`. Checkboxes unchanged.

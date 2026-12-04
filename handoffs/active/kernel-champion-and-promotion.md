@@ -291,3 +291,5 @@
       · owner: codex-ni-main
 
 - Breakthrough (Wrap-Up #15, 2026-12-04): Wave 7D-R1 shexp9 + O(N) fix lifts Qwen3.6 tg128 to 177.64 ± 1.48 t/s and Qwen4 to 121.28 t/s all-on (Wave 8C declined). Evidence: `/mnt/raid0/llm/tmp/s1-q4-fuse/w78v2_gate/w78v2_part1_receipt.json`. Checkboxes unchanged.
+
+- Breakthrough (Wrap-Up #19, 2026-12-04): Wave 9D k_q4hc_cmix8 bit-exact (KLD -0.000000, 100.000% same top-p on Qwen3.6 10k and Qwen4 5k) lifts Qwen4 tg128 to 131.06 ± 0.21 t/s at 494.9 GB/s, and MTP d=2 to 137.50 t/s (new all-time record). Evidence: `/mnt/raid0/llm/tmp/s1-q4-fuse/w9d_gate/w9d_receipt.json`. Checkboxes unchanged.
