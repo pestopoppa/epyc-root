@@ -86,17 +86,9 @@
     "file": "agents/shared/INVARIANTS.md",
     "anchor": "Never commit another session's in-flight work."
    },
-   "enforcement_class": "hard",
-   "enforcement_points": [
-    {
-     "kind": "claude-hook",
-     "path": "scripts/hooks/check_commit_hygiene.py",
-     "mode": "block",
-     "event": "PreToolUse",
-     "matcher": "Bash"
-    }
-   ],
-   "notes": "No explicit prose statement of the staging rule exists in CLAUDE.md/OPERATING_CONSTRAINTS/INVARIANTS; it lives in memory feedback files and the hook. Anchored to invariant 11, which it serves."
+   "enforcement_class": "prose",
+   "enforcement_points": [],
+   "notes": "No explicit prose statement of the staging rule exists in CLAUDE.md/OPERATING_CONSTRAINTS/INVARIANTS; it lives in memory feedback files and the hook. Anchored to invariant 11, which it serves. Hook unwired by the 2026-11-29 reset; prose only since."
   },
   {
    "id": "GIT-D9-COORDINATION-ACK",
@@ -107,13 +99,6 @@
    },
    "enforcement_class": "hard",
    "enforcement_points": [
-    {
-     "kind": "claude-hook",
-     "path": "scripts/hooks/check_d9_loop_plane.py",
-     "mode": "block",
-     "event": "PreToolUse",
-     "matcher": "Bash"
-    },
     {
      "kind": "git-hook",
      "path": "scripts/hooks/install_git_hooks.sh",
@@ -129,17 +114,9 @@
     "file": "agents/shared/INVARIANTS.md",
     "anchor": "Trust boundaries are human-only."
    },
-   "enforcement_class": "hard",
-   "enforcement_points": [
-    {
-     "kind": "claude-hook",
-     "path": "scripts/hooks/check_operator_apply_copy.sh",
-     "mode": "block",
-     "event": "PreToolUse",
-     "matcher": "Bash"
-    }
-   ],
-   "notes": ""
+   "enforcement_class": "prose",
+   "enforcement_points": [],
+   "notes": "Hook unwired by the 2026-11-29 reset; prose only since."
   },
   {
    "id": "FS-SCRATCH-TRASH-FIRST",
@@ -172,13 +149,6 @@
     {
      "kind": "claude-hook",
      "path": "scripts/hooks/check_git_clean.sh",
-     "mode": "block",
-     "event": "PreToolUse",
-     "matcher": "Bash"
-    },
-    {
-     "kind": "claude-hook",
-     "path": "scripts/hooks/check_git_clean_untracked.py",
      "mode": "block",
      "event": "PreToolUse",
      "matcher": "Bash"
@@ -243,17 +213,9 @@
     "file": "agents/shared/OPERATING_CONSTRAINTS.md",
     "anchor": "Inference and Benchmarks"
    },
-   "enforcement_class": "hard",
-   "enforcement_points": [
-    {
-     "kind": "claude-hook",
-     "path": "scripts/hooks/check_llama_cli_guard.sh",
-     "mode": "block",
-     "event": "PreToolUse",
-     "matcher": "Bash"
-    }
-   ],
-   "notes": ""
+   "enforcement_class": "prose",
+   "enforcement_points": [],
+   "notes": "Hook unwired by the 2026-11-29 reset; prose only since."
   },
   {
    "id": "INF-REGION-CLAIM",
@@ -262,17 +224,9 @@
     "file": "agents/shared/INVARIANTS.md",
     "anchor": "Claims are ACQUIRED, never observed."
    },
-   "enforcement_class": "hard",
-   "enforcement_points": [
-    {
-     "kind": "claude-hook",
-     "path": "scripts/hooks/check_inference_region_claim.sh",
-     "mode": "block",
-     "event": "PreToolUse",
-     "matcher": "Bash"
-    }
-   ],
-   "notes": "REG-ENF-2. Fail-closed on a detected unclaimed launch; fail-open on unreadable input; override EPYC_ALLOW_UNCLAIMED_INFERENCE=1."
+   "enforcement_class": "prose",
+   "enforcement_points": [],
+   "notes": "REG-ENF-2. Fail-closed on a detected unclaimed launch; fail-open on unreadable input; override EPYC_ALLOW_UNCLAIMED_INFERENCE=1. Hook unwired by the 2026-11-29 reset; prose only since."
   },
   {
    "id": "INF-GRANTED-WINDOWS",
@@ -336,17 +290,9 @@
     "file": "CLAUDE.md",
     "anchor": "Agents and automation"
    },
-   "enforcement_class": "hard",
-   "enforcement_points": [
-    {
-     "kind": "claude-hook",
-     "path": "scripts/hooks/agents_schema_guard.sh",
-     "mode": "block",
-     "event": "PreToolUse",
-     "matcher": "Write|Edit"
-    }
-   ],
-   "notes": ""
+   "enforcement_class": "prose",
+   "enforcement_points": [],
+   "notes": "Hook unwired by the 2026-11-29 reset; prose only since."
   },
   {
    "id": "AGENTS-LOCAL-REFS",
@@ -355,17 +301,9 @@
     "file": "CLAUDE.md",
     "anchor": "Agents and automation"
    },
-   "enforcement_class": "hard",
-   "enforcement_points": [
-    {
-     "kind": "claude-hook",
-     "path": "scripts/hooks/agents_reference_guard.sh",
-     "mode": "block",
-     "event": "PreToolUse",
-     "matcher": "Write|Edit"
-    }
-   ],
-   "notes": ""
+   "enforcement_class": "prose",
+   "enforcement_points": [],
+   "notes": "Hook unwired by the 2026-11-29 reset; prose only since."
   },
   {
    "id": "BENCH-SKILL-REMINDER",
@@ -374,17 +312,9 @@
     "file": "CLAUDE.md",
     "anchor": "Measurement, claims and debugging"
    },
-   "enforcement_class": "soft",
-   "enforcement_points": [
-    {
-     "kind": "claude-hook",
-     "path": "scripts/hooks/benchmark_context.sh",
-     "mode": "inject",
-     "event": "PreToolUse",
-     "matcher": "Write|Edit"
-    }
-   ],
-   "notes": ""
+   "enforcement_class": "prose",
+   "enforcement_points": [],
+   "notes": "Hook unwired by the 2026-11-29 reset; prose only since."
   },
   {
    "id": "CLAUDE-MD-ACCOUNTING",
@@ -393,17 +323,9 @@
     "file": "CLAUDE.md",
     "anchor": "Agents and automation"
    },
-   "enforcement_class": "soft",
-   "enforcement_points": [
-    {
-     "kind": "claude-hook",
-     "path": "scripts/hooks/claude_accounting_context.sh",
-     "mode": "inject",
-     "event": "PreToolUse",
-     "matcher": "Write|Edit"
-    }
-   ],
-   "notes": ""
+   "enforcement_class": "prose",
+   "enforcement_points": [],
+   "notes": "Hook unwired by the 2026-11-29 reset; prose only since."
   },
   {
    "id": "SKILLS-ALIGNED",
@@ -412,17 +334,9 @@
     "file": "CLAUDE.md",
     "anchor": "Agents and automation"
    },
-   "enforcement_class": "soft",
-   "enforcement_points": [
-    {
-     "kind": "claude-hook",
-     "path": "scripts/hooks/skills_context.sh",
-     "mode": "inject",
-     "event": "PreToolUse",
-     "matcher": "Write|Edit"
-    }
-   ],
-   "notes": ""
+   "enforcement_class": "prose",
+   "enforcement_points": [],
+   "notes": "Hook unwired by the 2026-11-29 reset; prose only since."
   },
   {
    "id": "FANOUT-DISPATCH-AUDIT",
@@ -450,16 +364,9 @@
     "file": "CLAUDE.md",
     "anchor": "Shared checkout."
    },
-   "enforcement_class": "soft",
-   "enforcement_points": [
-    {
-     "kind": "claude-hook",
-     "path": "scripts/hooks/session_start_lane_notice.py",
-     "mode": "inject",
-     "event": "SessionStart"
-    }
-   ],
-   "notes": ""
+   "enforcement_class": "prose",
+   "enforcement_points": [],
+   "notes": "Hook unwired by the 2026-11-29 reset; prose only since."
   },
   {
    "id": "KB-RAG-REFRESH",
@@ -468,17 +375,9 @@
     "file": "CLAUDE.md",
     "anchor": "Daily progress:"
    },
-   "enforcement_class": "soft",
-   "enforcement_points": [
-    {
-     "kind": "claude-hook",
-     "path": "scripts/hooks/posttool_kb_rag_update.sh",
-     "mode": "inject",
-     "event": "PostToolUse",
-     "matcher": "Bash"
-    }
-   ],
-   "notes": "Maintenance hook, not a prohibition."
+   "enforcement_class": "prose",
+   "enforcement_points": [],
+   "notes": "Maintenance hook, not a prohibition. Hook unwired by the 2026-11-29 reset; prose only since."
   },
   {
    "id": "PII-PRECOMMIT",
@@ -665,17 +564,9 @@
     "file": "agents/shared/OPERATING_CONSTRAINTS.md",
     "anchor": "Never launch a process that runs inference ITSELF"
    },
-   "enforcement_class": "hard",
-   "enforcement_points": [
-    {
-     "kind": "claude-hook",
-     "path": "scripts/hooks/check_inference_launch_claim.sh",
-     "mode": "block",
-     "event": "PreToolUse",
-     "matcher": "Bash"
-    }
-   ],
-   "notes": "REG-ENF-2. Fail-open on non-launch; fail-closed on unreadable claim state. Operator override EPYC_ALLOW_UNCLAIMED_LAUNCH=1."
+   "enforcement_class": "prose",
+   "enforcement_points": [],
+   "notes": "REG-ENF-2. Fail-open on non-launch; fail-closed on unreadable claim state. Operator override EPYC_ALLOW_UNCLAIMED_LAUNCH=1. Hook unwired by the 2026-11-29 reset; prose only since."
   },
   {
    "id": "GIT-NO-WRITE-DURING-SEQUENCER",
@@ -684,17 +575,35 @@
     "file": "scripts/hooks/git_sequencer_scan.py",
     "anchor": "refuse a git WRITE in a shared child clone while another op's sequencer is live"
    },
+   "enforcement_class": "prose",
+   "enforcement_points": [],
+   "notes": "DP-4. Sequencer controls (--continue/--abort/--skip/--quit) are allowed; owner override SEQUENCER_OWNER=1. Hook unwired by the 2026-11-29 reset; prose only since."
+  },
+  {
+   "id": "KERNEL-PRODUCTION-FROZEN",
+   "rule": "Production kernel trees and the kernel store are not modified without explicit operator authorization.",
+   "source": {
+    "file": "CLAUDE.md",
+    "anchor": "Safety rules that are never optional"
+   },
    "enforcement_class": "hard",
    "enforcement_points": [
     {
      "kind": "claude-hook",
-     "path": "scripts/hooks/check_git_sequencer.sh",
+     "path": "scripts/hooks/guard_production_kernel.py",
      "mode": "block",
      "event": "PreToolUse",
      "matcher": "Bash"
+    },
+    {
+     "kind": "claude-hook",
+     "path": "scripts/hooks/guard_production_kernel.py",
+     "mode": "block",
+     "event": "PreToolUse",
+     "matcher": "Write|Edit"
     }
    ],
-   "notes": "DP-4. Sequencer controls (--continue/--abort/--skip/--quit) are allowed; owner override SEQUENCER_OWNER=1."
+   "notes": ""
   }
  ]
 }
