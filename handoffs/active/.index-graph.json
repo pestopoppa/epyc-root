@@ -203,10 +203,10 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-04T10:52:19Z",
+  "generated_at": "2026-12-04T11:06:06Z",
   "inflow_summary": {
-    "closed_48h": 352,
-    "closed_7d": 721,
+    "closed_48h": 349,
+    "closed_7d": 723,
     "followup_48h": 113,
     "followup_7d": 157,
     "intake_48h": 60,
@@ -722,8 +722,8 @@
       "handoff": "speculative-decoding.md",
       "id": "INF-50",
       "inflow": {
-        "closed_48h": 18,
-        "closed_7d": 32,
+        "closed_48h": 19,
+        "closed_7d": 33,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 10,
@@ -905,9 +905,9 @@
         "INF-06",
         "INF-50"
       ],
-      "closed": 356,
-      "closed_in_file": 20,
-      "dispatchable": 11,
+      "closed": 357,
+      "closed_in_file": 21,
+      "dispatchable": 10,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "kernel-champion-and-promotion.md",
@@ -919,7 +919,7 @@
         "followup_7d": 21,
         "intake_48h": 0,
         "intake_7d": 2,
-        "open_followup_backed": 8,
+        "open_followup_backed": 7,
         "open_intake_backed": 3,
         "recent_followups": [
           {
@@ -975,7 +975,7 @@
       },
       "last_advanced": "2026-12-03",
       "next_action": "production-consolidated-v11 (32a68f07a/b10944) PROMOTED 2026-12-03; close C22-SIGNED-SERVING-MATRIX & remaining post-v11 boxes",
-      "open": 11,
+      "open": 10,
       "priority": 0.9075,
       "priority_basis": {
         "basis": "T5 inference-ready best open item (I): CH-26b - re-measure the DS41-1017 noise floor on 49550eda5 before any DS41 judgement: `gat",
@@ -1017,7 +1017,7 @@
       "handoff": "cpu-decode-roofline-program.md",
       "id": "INF-70",
       "inflow": {
-        "closed_48h": 18,
+        "closed_48h": 15,
         "closed_7d": 45,
         "followup_48h": 0,
         "followup_7d": 5,
@@ -1234,7 +1234,7 @@
       "track": "deepseek v41 flash evaluation"
     },
     {
-      "age_days": 3,
+      "age_days": 0,
       "archived_closed": 121,
       "blocked": 2,
       "blocked_by": [],
@@ -1246,8 +1246,8 @@
       "handoff": "speech-and-multimodal.md",
       "id": "INF-79",
       "inflow": {
-        "closed_48h": 0,
-        "closed_7d": 13,
+        "closed_48h": 1,
+        "closed_7d": 14,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -1257,7 +1257,7 @@
         "recent_followups": [],
         "recent_intakes": []
       },
-      "last_advanced": "2026-12-01",
+      "last_advanced": "2026-12-04",
       "next_action": "Run live STT5 FLEURS/MUSAN/AA arms (offline WER scorer qualified), STT3 whisper acceptance & STT7 predictions",
       "open": 47,
       "priority": 0.948,
@@ -2021,7 +2021,7 @@
       "handoff": "engineering-hygiene-backlog.md",
       "id": "RTG-22",
       "inflow": {
-        "closed_48h": 5,
+        "closed_48h": 3,
         "closed_7d": 37,
         "followup_48h": 0,
         "followup_7d": 0,

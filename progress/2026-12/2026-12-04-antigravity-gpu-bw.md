@@ -127,3 +127,9 @@
 
 - **Closed `[x]`:** `DF2-CARD-CONFORMANCE-1` (`BELOW_CARD`, KEEP Q8_0 drafter; `epyc-inference-research@293006a22`) and `CS-43.1` (`PASS`, KEEP default HIP fusion ON; `epyc-inference-research@9d8901b74` + `293006a22`).
 - **MI210 handoff:** `task-1442` (`MI210-BATCH-INVARIANCE-PROBE-1` + `C8-1-H17`) took MI210 with `0.0s` wait.
+
+## Checkpoint — MI210 batch-invariance + H17 closure (2026-12-04 S1)
+
+- **Closed `[x]`:** `C8-1-H17` (`AT_OR_ABOVE_40PCT`, NO-KEEP / no fix needed: `v11` at `70.1%-72.9%` HBM peak through `128k`; `epyc-inference-research@abc4a87fb`, `MI210-BATCH-INVARIANCE-AND-H17.json`).
+- **Kept `[ ]` OPEN:** `MI210-BATCH-INVARIANCE-PROBE-1` (no ROCm vLLM container on host). Det knobs: `0/16` np=1 self-flips at `1.78%` tax, still `DET_NOT_INVARIANT` at np>=4.
+- **MI210 handoff:** `task-1584` (`v12_moe_mmq_mi210.py`) took MI210 with `0.0s` wait.

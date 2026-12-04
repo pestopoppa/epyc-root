@@ -3,8 +3,8 @@
     "inference-research-index.md": {
       "blocked": 2,
       "handoffs": 11,
-      "oldest_advance": "2026-12-01",
-      "open": 165
+      "oldest_advance": "2026-12-03",
+      "open": 164
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -511,7 +511,7 @@
       "closed_in_file": 45,
       "guarded": 0,
       "inflow": {
-        "closed_48h": 18,
+        "closed_48h": 15,
         "closed_7d": 45,
         "followup_48h": 0,
         "followup_7d": 5,
@@ -696,7 +696,7 @@
       "closed_in_file": 38,
       "guarded": 0,
       "inflow": {
-        "closed_48h": 5,
+        "closed_48h": 3,
         "closed_7d": 37,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -913,8 +913,8 @@
     "kernel-champion-and-promotion.md": {
       "archived_closed": 336,
       "blocked": 0,
-      "closed": 356,
-      "closed_in_file": 20,
+      "closed": 357,
+      "closed_in_file": 21,
       "guarded": 0,
       "inflow": {
         "closed_48h": 6,
@@ -923,7 +923,7 @@
         "followup_7d": 21,
         "intake_48h": 0,
         "intake_7d": 2,
-        "open_followup_backed": 8,
+        "open_followup_backed": 7,
         "open_intake_backed": 3,
         "recent_followups": [
           {
@@ -978,7 +978,7 @@
         ]
       },
       "last_advanced": "2026-12-03",
-      "open": 11,
+      "open": 10,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1638,8 +1638,8 @@
       "frozen": 1,
       "guarded": 0,
       "inflow": {
-        "closed_48h": 18,
-        "closed_7d": 32,
+        "closed_48h": 19,
+        "closed_7d": 33,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 10,
@@ -1715,8 +1715,8 @@
       "closed_in_file": 15,
       "guarded": 0,
       "inflow": {
-        "closed_48h": 0,
-        "closed_7d": 13,
+        "closed_48h": 1,
+        "closed_7d": 14,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -1726,7 +1726,7 @@
         "recent_followups": [],
         "recent_intakes": []
       },
-      "last_advanced": "2026-12-01",
+      "last_advanced": "2026-12-04",
       "open": 45,
       "owner_index": "inference-research-index.md",
       "prune": {
