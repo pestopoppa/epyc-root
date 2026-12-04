@@ -213,15 +213,15 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-04T22:43:11Z",
-  "head_sha": "9371be322e71c44b2583ebd98c9651a3a8941f53",
+  "generated_at": "2026-12-04T22:49:40Z",
+  "head_sha": "d9fa9bb7f304626443786a337f01186e393ca69c",
   "inflow_summary": {
-    "churn_48h": 392,
+    "churn_48h": 390,
     "churn_7d": 1150,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 99,
-      "ticked": 250,
+      "ticked": 248,
       "transferred_folded": 43
     },
     "churn_breakdown_7d": {
@@ -230,7 +230,7 @@
       "ticked": 687,
       "transferred_folded": 43
     },
-    "closed_48h": 250,
+    "closed_48h": 248,
     "closed_7d": 972,
     "followup_48h": 69,
     "followup_7d": 152,
@@ -241,13 +241,13 @@
         "completed_archive": 0,
         "date": "2026-12-03",
         "dest_state": "completed",
-        "exits": 8,
+        "exits": 6,
         "file": "handoffs/active/rocm-kernel-authoring.md",
         "id": "INF-03",
         "removed_declined": 1,
         "sha": "6fb4c5dddc152c6bbe0362f85e58d265b7f5540a",
         "slug": "rocm-kernel-authoring",
-        "ticked": 6,
+        "ticked": 4,
         "transferred_folded": 1
       }
     ],

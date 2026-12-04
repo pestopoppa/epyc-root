@@ -4595,12 +4595,12 @@
   },
   "retired_inflows": [
     {
-      "churn_48h": 8,
+      "churn_48h": 6,
       "churn_7d": 45,
       "churn_breakdown_48h": {
         "completed_archive": 0,
         "removed_declined": 1,
-        "ticked": 6,
+        "ticked": 4,
         "transferred_folded": 1
       },
       "churn_breakdown_7d": {
@@ -4609,7 +4609,7 @@
         "ticked": 42,
         "transferred_folded": 1
       },
-      "closed_48h": 6,
+      "closed_48h": 4,
       "closed_7d": 42,
       "followup_48h": 1,
       "followup_7d": 15,
@@ -4679,7 +4679,7 @@
           "kind": "ticked",
           "sha": "77165673a7853eafee7fc7b779f5022a2fb49ff5",
           "text": "[inference] Find what limits STOCK q8wv at ne11 = 8 on the six big 27B Q8_0 shapes before a four\u2026",
-          "window_48h": true
+          "window_48h": false
         },
         {
           "date": "2026-12-02",
@@ -4688,7 +4688,7 @@
           "kind": "ticked",
           "sha": "77165673a7853eafee7fc7b779f5022a2fb49ff5",
           "text": "[inference] Find every low-efficiency kernel in one 27B verify step now, not only attention (ope\u2026",
-          "window_48h": true
+          "window_48h": false
         }
       ],
       "recent_followups": [
