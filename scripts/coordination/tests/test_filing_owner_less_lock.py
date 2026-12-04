@@ -114,17 +114,21 @@ def test_read_owner_less_ids_tolerates_missing_and_corrupt_lines(tmp_path):
     assert auto_file.read_owner_less_ids(q_path) == {"ok-1"}
 
 
-def test_rowflow2_fallback_path_locks_and_dedups(tmp_path, monkeypatch):
+def test_rowflow2_requires_canonical_writer(tmp_path, monkeypatch):
     flags = str(tmp_path / "flags")
-    os.makedirs(flags)
     monkeypatch.setitem(sys.modules, "auto_file", None)
     rec = rf.owner_less_record("row-fb", {"decision_rule": "prose"}, "no owner", 1_700_000_000.0)
-    assert rf._append_owner_less(flags, rec) is True
-    assert rf._append_owner_less(flags, rec) is False
-    assert os.path.exists(os.path.join(flags, auto_file.OWNER_LESS_LOCK))
-    with open(os.path.join(flags, auto_file.OWNER_LESS_QUEUE), encoding="utf-8") as f:
-        rows = [json.loads(line) for line in f if line.strip()]
-    assert [r["id"] for r in rows] == ["row-fb"]
+    with pytest.raises(ImportError):
+        rf._append_owner_less(flags, rec)
+    assert not os.path.exists(flags)
+
+
+def test_rowflow2_delegates_to_canonical_writer(tmp_path, monkeypatch):
+    calls = []
+    monkeypatch.setattr(auto_file, "append_owner_less", lambda flags, rec, writer: calls.append((flags, rec, writer)) or True)
+    rec = {"id": "row-delegate"}
+    assert rf._append_owner_less(str(tmp_path), rec)
+    assert calls == [(str(tmp_path), rec, "rowflow2")]
 
 
 def test_rowflow2_shadow_guard_refuses_append(tmp_path):
