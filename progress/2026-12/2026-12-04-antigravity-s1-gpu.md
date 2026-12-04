@@ -198,3 +198,13 @@
 - **Wave 9B (single-wave64 `topksoftmax_256x8`): DECLINED.** Shifted KLD (Qwen3.6 0.002684 mean KLD / 98.235% same-top-p; Qwen4 0.020850 / 94.275%) and regressed Qwen4 127.80 → 125.75 t/s (Qwen3.6 ABBA 172.01/172.37 off vs 175.95 on, not accepted).
 - **Next:** revert 9B after Part 2; verify `b2de2810a` bit-exact KLD; stack Wave 7F-R4 (single-launch MoE mega-kernel) and Wave 9D (40x `hc_combine` folded into mix8).
 - Receipt: `/mnt/raid0/llm/tmp/s1-q4-fuse/w9b_gate/w9b_part1_receipt.json`. Checkboxes unchanged.
+
+## Wrap-Up #18 — ALL-TIME RECORDS on Qwen4 & Qwen3.6 (base b2de2810a; Wave 8C/8D dropped; strict T==1 guard on shexp9_order)
+
+- **Qwen4 P3 np=4 d1k: 46.83 t/s/slot (187.3 t/s agg, +57.5% vs 29.74).** np=8 d1k: 25.62 t/s/slot (204.9 t/s agg).
+- **Qwen4 MTP: d=1 134.36 t/s, d=2 135.98 t/s, d=3 122.96 t/s** (+24.8% vs 98.5; +115% vs pre-Wave-4C 62.5).
+- **Qwen3.6 P3 np=4 d1k: 70.26 t/s/slot (281.0 t/s agg); MTP d=3: 191.58 t/s** (+6.1% vs 180.6).
+- **rocprofv3 np=1 (64 tok):** Qwen4 GPU 560.53 ms = 8.758 ms/tok (-22.9% vs 726.8 ms), 431.1 GB/s GPU eff BW. Qwen3.6 413.42 ms = 6.460 ms/tok, 505.4 GB/s.
+- **Wave 9B (topk_moe_fast256) confirmed slower than aiter on Q36 (8.28 vs 6.78 us) -> reverted cleanly.**
+- **Next:** Wave 9D (k_q4hc_cmix8 folding all 40 k_q4hc_combine launches into k_q4hc_mix8; 0 spills; building now). Wave 10A (Codex Sol high-effort ISA attack on k_q4hc_mix8<Q8_0>, 23.7 us -> <=12 us).
+- Receipt: `/mnt/raid0/llm/tmp/s1-q4-fuse/w9b_gate/w9b_part2_receipt.json`. Checkboxes unchanged.
