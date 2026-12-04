@@ -615,8 +615,8 @@
       "closed_in_file": 108,
       "guarded": 0,
       "inflow": {
-        "closed_48h": 89,
-        "closed_7d": 105,
+        "closed_48h": 90,
+        "closed_7d": 106,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 11,
@@ -1638,8 +1638,8 @@
       "frozen": 1,
       "guarded": 0,
       "inflow": {
-        "closed_48h": 17,
-        "closed_7d": 31,
+        "closed_48h": 18,
+        "closed_7d": 32,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 10,

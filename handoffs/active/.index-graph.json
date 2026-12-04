@@ -203,10 +203,10 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-04T10:14:03Z",
+  "generated_at": "2026-12-04T10:15:46Z",
   "inflow_summary": {
-    "closed_48h": 350,
-    "closed_7d": 719,
+    "closed_48h": 352,
+    "closed_7d": 721,
     "followup_48h": 113,
     "followup_7d": 157,
     "intake_48h": 60,
@@ -722,8 +722,8 @@
       "handoff": "speculative-decoding.md",
       "id": "INF-50",
       "inflow": {
-        "closed_48h": 17,
-        "closed_7d": 31,
+        "closed_48h": 18,
+        "closed_7d": 32,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 10,
@@ -1143,8 +1143,8 @@
       "handoff": "deepseek-v41-flash-evaluation.md",
       "id": "INF-77",
       "inflow": {
-        "closed_48h": 89,
-        "closed_7d": 105,
+        "closed_48h": 90,
+        "closed_7d": 106,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 11,
