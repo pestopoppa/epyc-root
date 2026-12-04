@@ -203,10 +203,10 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-04T00:08:17Z",
+  "generated_at": "2026-12-04T00:24:24Z",
   "inflow_summary": {
-    "closed_48h": 346,
-    "closed_7d": 715,
+    "closed_48h": 347,
+    "closed_7d": 716,
     "followup_48h": 117,
     "followup_7d": 157,
     "intake_48h": 48,
@@ -214,7 +214,7 @@
   },
   "nodes": [
     {
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 134,
       "blocked": 1,
       "blocked_by": [],
@@ -226,8 +226,8 @@
       "handoff": "model-evaluation-queue.md",
       "id": "EVL-02",
       "inflow": {
-        "closed_48h": 1,
-        "closed_7d": 16,
+        "closed_48h": 2,
+        "closed_7d": 17,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 3,
@@ -280,7 +280,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-03",
+      "last_advanced": "2026-12-04",
       "next_action": "Run untruncated 4k/8k MI210 Inkling-2-Mini IQ3_S quality, INK2-INKBLOT-ART/SLOTS & AMSB-C390-1",
       "open": 34,
       "priority": 0.8208,
@@ -710,7 +710,7 @@
       "track": "numa placement and contention program"
     },
     {
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 336,
       "blocked": 1,
       "blocked_by": [],
@@ -774,7 +774,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-03",
+      "last_advanced": "2026-12-04",
       "next_action": "Advance SPEC-PIT.1, CAFE-3 & CAFE-4 MI210 HIP arm (POST1129-CPU-SPECDEC-RECAL closed; update model_registry.yaml)",
       "open": 15,
       "priority": 0.9769,

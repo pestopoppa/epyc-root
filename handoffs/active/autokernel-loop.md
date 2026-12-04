@@ -9,8 +9,8 @@
 
 > **Fold destination** (BRF-T7-F5, BRF-T7-1, route 1b, 2026-11-03): renamed from `autokernel-research-loop.md`; every former handoff of this plan target is a `## Track:` with its own gate marker: `autokernel-research-loop`, `agent-collab-rnd-harness`, `autokernel-rebuild-program`, `autokernel-unified-surface-program`, `autokernel-concurrent-target-coordination`, `autokernel-orchestrator-actor-backend` (rows INF-02, INF-66, INF-73, INF-74, INF-78 retired into INF-06). The former `autokernel-research-loop.md` body is `## Track: autokernel-research-loop`; tracks those handoffs already had are lifted verbatim after their owner.
 
-**Status:** Active handoff. The DS41 CPU decode campaign (INF-77) is not running as of 2026-11-09: the operator's AutoKernel hold stands except one floor-only window (AK-C9-Q38FN-FLOOR in `autokernel-akx-program.md`), owner now the AutoKernel session (workspace-18). The GLM campaign was stopped by the operator on 2026-09-18 and its subject was deleted on 2026-09-22. The 2026-09-08 kernel-research gate was lifted on 2026-09-27, so the GPU MMQ seeds are open. See *Current status — 2026-09-27* below.
-**Priority:** HIGH after the current production-topology work settles
+**Status:** 2026-12-03 operator decision: autonomous continuous AutoKernel search loops are RETIRED/PARKED at the production-consolidated-v11 roofline floor. Only the standalone C6/hardening/determinism gate library and 8 retained standalone kernel/hardening/determinism boxes remain open (31 stale autonomous-loop boxes retired in 199269dcb; see also 524fcc35c). Earlier status (superseded by the 2026-12-03 decision): the DS41 CPU decode campaign (INF-77) is not running as of 2026-11-09: the operator's AutoKernel hold stands except one floor-only window (AK-C9-Q38FN-FLOOR in `autokernel-akx-program.md`), owner now the AutoKernel session (workspace-18). The GLM campaign was stopped by the operator on 2026-09-18 and its subject was deleted on 2026-09-22. The 2026-09-08 kernel-research gate was lifted on 2026-09-27, so the GPU MMQ seeds are open. See *Current status — 2026-09-27* below.
+**Priority:** LOW (autonomous loop retired 2026-12-03; 8 standalone kernel/hardening/determinism boxes retained)
 **Owner:** Inference Acceleration
 **Runtime owner repository:** `epyc-inference-research`
 **Scratch**: /mnt/raid0/llm/tmp/codex-ni-ak-pm16-20261030/ · `/mnt/raid0/llm/tmp/codex-ni-ak-pm16-20261030/p2-p5-c22-dispatch-20261128` · `/mnt/raid0/llm/tmp/ak-q38fn-cpu-hostdepth-gate-20261125-r2`
@@ -21,12 +21,12 @@
 **Supersedes as loop owner:** [`mi210-kernel-rnd-loop-proposal.md`](../completed/mi210-kernel-rnd-loop-proposal.md)
 **Absorbed 2026-08-02:** the bootstrap-corpus design pass (now §19) and the full design audit
 (findings folded into §§2–15; the standalone audit document is retired)
-**Consumes rather than replaces:** [`agentic-rocm-kernel-authoring.md`](rocm-kernel-authoring.md#track-agentic-rocm-kernel-authoring),
-[`rocm-verify-profile-backend.md`](rocm-kernel-authoring.md#track-rocm-verify-profile-backend),
+**Consumes rather than replaces:** [`agentic-rocm-kernel-authoring.md`](../completed/rocm-kernel-authoring.md#track-agentic-rocm-kernel-authoring),
+[`rocm-verify-profile-backend.md`](../completed/rocm-kernel-authoring.md#track-rocm-verify-profile-backend),
 [`agent-collab-rnd-harness.md`](autokernel-loop.md#track-agent-collab-rnd-harness),
 [`kernel-freeze-runbook.md`](../../docs/reference/kernel-freeze-runbook.md)
-**Production baseline at authoring:** `production-consolidated-v10 (ffc1bac82)` at
-`67a433bf45a8a091d83b4ea0b32ff0735fd51800`; the production kernel set is frozen.
+**Production baseline:** `production-consolidated-v11 (32a68f07a)`; the production kernel set is frozen. Authoring baseline was `production-consolidated-v10 (ffc1bac82)` at
+`67a433bf45a8a091d83b4ea0b32ff0735fd51800`.
 
 > **2026-11-29 MEMORY-BANDWIDTH ERA FENCE (POST-REBOOT VERIFIED):** Host memory subsystem restored to **12×96 GB DDR5-5600 MT/s + DF channel interleaving ON** (live `scripts/session/preflight_membw.sh`: **1-NUMA 24T = 117.8–124.8 GB/s** [was 36.3], **48T half = 248.8 GB/s**, **96T local = 539.3 GB/s / `--interleave=all` = 485.9 GB/s** [was 155.4]). All pre-2026-11-29 CPU bandwidth, decode-roofline, and NUMA/`--interleave=all` timings are **INVALID for cross-era comparison** — re-baseline under `scripts/session/preflight_membw.sh` (`hsmp.py` retired; do NOT reopen DF-interleave/APBDIS/FCLK; monitor host DIMMA~F vs 85°C alarm).
 

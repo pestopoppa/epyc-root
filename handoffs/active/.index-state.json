@@ -1264,8 +1264,8 @@
       "frozen": 1,
       "guarded": 0,
       "inflow": {
-        "closed_48h": 1,
-        "closed_7d": 16,
+        "closed_48h": 2,
+        "closed_7d": 17,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 3,
@@ -1318,7 +1318,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-03",
+      "last_advanced": "2026-12-04",
       "open": 33,
       "owner_index": "research-evaluation-index.md",
       "prune": {
@@ -1677,7 +1677,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-03",
+      "last_advanced": "2026-12-04",
       "open": 14,
       "owner_index": "inference-research-index.md",
       "prune": {
