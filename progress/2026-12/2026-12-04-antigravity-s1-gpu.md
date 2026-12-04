@@ -273,3 +273,13 @@
   - **Qwen3.6-35B-A3B-MTP-Q8_0:** tg128 **189.85 t/s**; tg128@d1024 **191.66 ± 2.29 t/s** (**625.8 GB/s** = 50.1% of MI210 ceiling); tg64@d32768 **154.41 t/s** (+31% vs pre-Wave-10C 117.9). Wave 13B alone +9.45 t/s (`moe_norm` 9.64->5.88 us, -39%; `add_norm` 6.86->5.35 us, -22%).
 - **Receipt:** `EIR@ba37dc29c` (`data/s1_qwen4_hip_fuse/champion_b0ed9220c_gate_receipt.json`).
 - **Next:** full P3 `d1k/d32k np=1,4,8` + `MTP d=1..3` sweep on `b0ed9220c` on MI210, alongside Wave 14A (`T=2..4 shexp9`) and Wave 14B (cooperative all-WG `mix8/cmix8`).
+
+## Wrap-Up #25 — S1 Pure-GPU Champion `b0ed9220c` Qwen4 full P3 6-cell matrix + MTP sweep; EIR@59452b308
+
+- **P3 server 6-cell matrix** (zero env vars, all 6 cells status=ok; t/s/slot unless noted):
+  - `d1k np=1` **130.31** (+8.2% vs 6ede0b1fc 120.42; +44.5% vs pre-Wave-6 90.17; pp 2,181.9 t/s).
+  - `d32k np=1` **81.46** (**+20.4%** vs 6ede0b1fc 67.68; pp 2,564.8 t/s).
+  - `d1k np=4` **47.56** (190.2 agg; +59.9% vs pre-Wave-6 29.74). `d1k np=8` 24.65 (197.2 agg).
+  - `d32k np=4` **10.58** (+3.7% vs 10.20). `d32k np=8` **5.87** (+27.3% vs pre-Wave-6 4.61).
+- **Qwen4 MTP d1k:** d=1 122.89 (96.9% acc), d=2 136.09 (83.2%), d=3 118.81 (59.6%). Flag: slight MTP d=1/d=3 softness vs 6ede0b1fc (134.4 / 123.0); immediate `GGML_HIP_Q4_CMIX6=0` ablation queued right after Q36 P3+MTP finishes.
+- **Receipts:** EIR@59452b308 (`q4_b0ed9220c_p3_matrix.json`, `q4_b0ed9220c_mtp.json`). Checkboxes unchanged.
