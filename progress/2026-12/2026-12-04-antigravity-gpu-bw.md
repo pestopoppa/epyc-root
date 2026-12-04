@@ -98,3 +98,9 @@
 - **`SPEC-PIT.1` [x] PASS (MI210, 3/3 cells):** `epyc-inference-research@927efdbce` (`data/c26-campaign-20261130/SPEC-PIT-1-MI210.json`; `v11` `32a68f07a`; `Qwen3.8-27B-Q8_0` + `DFlash2-Q8_0`; `-np 4`). Cell0 `(T=1.0, top_p=1.0)` 128/128 traj, 131,072 tok each, `ks_2samp p=0.610`, accept 22.32% → PASS. Cell1 `(T=1.0, top_p=0.95)` 128/128, `ks_2samp p=0.832`, accept 22.93% → PASS. Cell2 `(T=4.0, top_p=0.95)` 104/94 valid (24/34 `v11` raw-`/completion` chat-parser HTTP 500s on high-temp trajectories; bug fixed post-`v11` at `c1f2d3daa`), `ks_2samp p=0.279`, accept 2.75% → PASS. Support violations 0/0 in all cells.
 - **P6 MI210 hybrid runner hardened & pushed:** `epyc-inference-research@bbb3eb372` (`13/13` pytest PASS, DSpark flags verified against `arg.cpp`, built-in 512-round `DS41-CONF.1` live capture).
 - **MI210 scheduling:** `task-1310` (`v12_df2_conv_fuse_mi210.py`) took MI210 with `0.0s` wait, exited `NO_FIRE` (investigating `dflash.cpp` conv graph matcher); `task-1339` (`spec_conf_2_mi210.py`) immediately took MI210 with `0.0s` wait.
+
+## Checkpoint — SPEC-CONF.1 closed + P4 scorer receipt (2026-12-04)
+
+- **`SPEC-CONF.1` [x]: DONE — Step 1 PASS + Step 2 FUTILITY (MI210, default-off retained):** `epyc-inference-research@72cb79f13` (`data/c26-campaign-20261130/SPEC-CONF-2-MI210.json`; `Qwen3.8-27B-Q8_0` + `DFlash2-Q8_0`; `-np 4`). Phase 0 `np=1` bit-identity PASS; Phase 1 verify-cost flatness PASS (`T_ratio=1.824`); Phase 2 5-pair ABBA: `conf_budget16` `0.982x` (`-1.80%`), `conf_budget12` `0.968x` (`-3.18%`). Terminal closure; flag not promoted.
+- **P4 hybrid static scorer receipt:** `epyc-inference-research@29d6831f7` (`DS41-VERIFY-3-HYBRID-STATIC-SCORER.json`): `783.36 us` PCIe vs `37.60 us` DDR5, break-even `21` uses. `static_hot_moepic` / `static_hot_greedy` rank #1-#2 over `whole_layer_ncmoe`; `on_demand_pcie_lru` closed across 4-24 GiB.
+- **MI210 scheduling:** `task-1350` (`v12_li_mfma_mi210.py`) took MI210 with `0.0s` wait.
