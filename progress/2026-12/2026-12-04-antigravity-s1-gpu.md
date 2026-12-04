@@ -228,3 +228,13 @@
 - ABBA tg128 (Qwen3.6, off/mega/off): 172.92 / 176.53 / 178.88 t/s. Qwen4 (off/mega/off): 102.43 / 128.11 / 128.41 t/s.
 - **Next:** d32k 6-cell baseline on champion 6ede0b1fc, while Wave 10A (Codex Sol, high effort: k_q4hc_mix8<Q8_0> 22.43 us -> <=12 us) and Wave 10C (Opus, high effort: FA256 48 GB/s -> 250+ GB/s at d1k and d32k) finish.
 - Receipt: `/mnt/raid0/llm/tmp/s1-q4-fuse/w10b_gate/w10b_receipt.json`. Checkboxes unchanged.
+
+## Wrap-Up #21 — Champion 6ede0b1fc d32k 6-cell baseline; Wave 10C FA256 vmcnt discovery
+
+- **Champion 6ede0b1fc d32k 6-cell baseline (pre-Wave 10C):**
+  - Qwen4 np=1/4/8 = 67.68 / 10.20 / 5.78 t/s/slot (np=8 +25.4% vs 1a779556a 4.61).
+  - Qwen3.6 np=1/4/8 = 117.87 / 19.33 / 10.53 t/s/slot (np=8 +14.1% vs 1a779556a 9.23).
+- **Wave 10C (FA256 D=256 F16/Q8_0) root cause:** an `asm volatile` in `ggml_cuda_mad` (common.cuh:786) serialized every K/V load into 76 `vmcnt(0)` full-memory stalls per 128-cell chunk.
+  - Wave 10C cuts `vmcnt(0)` 76 -> 9 (-88%, 0 spills).
+  - Building now for d1k + d32k benchmark, alongside Wave 10A (Codex Sol packed `v_pk_fma_f32`, cutting `k_q4hc_mix8<Q8_0>` VALU 1,652 -> 1,078).
+- **Receipt:** `/mnt/raid0/llm/tmp/s1-q4-fuse/champ_6ede_d32k/champ_6ede_d32k_receipt.json`. Checkboxes unchanged.
