@@ -155,12 +155,7 @@ def compute(flags=FLAGS, repo=REPO, since=None, day=None, top=3):
     now = _dt.datetime.now(_dt.timezone.utc)
     day = day or now.date()
     since = since or _dt.datetime.combine(day, _dt.time(0, tzinfo=_dt.timezone.utc))
-    reg = (json.load(open(os.path.join(flags, "handoff-sessions.json"))) or {}).get("sessions", {})
-    sid2slug = {e.get("session_id"): s for s, e in reg.items() if e.get("session_id")}
-    for s, e in reg.items():
-        for prev in (e.get("transferred_from") or []) + ([e.get("rotated_from")] if e.get("rotated_from") else []):
-            if prev and prev.get("session_id"):
-                sid2slug.setdefault(prev["session_id"], s)
+    sid2slug = session_map(flags)
     per, turns_all = {}, []
     for f in rollout_files(day):
         tid, cwd, inp, out, turns, ctx = scan_rollout(f, since)
@@ -196,6 +191,93 @@ def compute(flags=FLAGS, repo=REPO, since=None, day=None, top=3):
         t["subject"] = subj or "(no landed wrap-up within 10 min: partial/no-op turn)"
     turns_all.sort(key=lambda t: -t["tokens"])
     return {"since": since.isoformat(), "per": per, "top_turns": turns_all[:top]}
+
+
+def session_map(flags):
+    """session_id -> slug from the registry (incl. transferred/rotated predecessors)."""
+    with open(os.path.join(flags, "handoff-sessions.json")) as fh:
+        reg = (json.load(fh) or {}).get("sessions", {})
+    sid2slug = {e.get("session_id"): s for s, e in reg.items() if e.get("session_id")}
+    for s, e in reg.items():
+        for prev in (e.get("transferred_from") or []) + ([e.get("rotated_from")] if e.get("rotated_from") else []):
+            if prev and prev.get("session_id"):
+                sid2slug.setdefault(prev["session_id"], s)
+    return sid2slug
+
+
+def row_window(end_path, flags=FLAGS, rid=None):
+    """(start, end, source) of a row run: `started=` / `time=` of grants/<id>.ended; start falls back to the grant
+    json's granted_at/at. Missing values stay None - never guessed."""
+    start = end = None
+    src = []
+    try:
+        txt = ""
+        if end_path:
+            with open(end_path, errors="replace") as fh:
+                txt = fh.read()
+    except OSError:
+        txt = ""
+    m = re.search(r"\bstarted=(\S+)", txt)
+    if m:
+        start = _ts(m.group(1))
+        src.append("ended:started")
+    m = re.search(r"\btime=(\S+)", txt)
+    if m:
+        end = _ts(m.group(1))
+        src.append("ended:time")
+    if start is None and rid:
+        try:
+            with open(os.path.join(flags, "grants", f"{rid}.json")) as fh:
+                g = json.load(fh)
+            start = _ts(g.get("granted_at") or g.get("at"))
+            if start:
+                src.append("grant:granted_at")
+        except (OSError, ValueError, AttributeError):
+            pass
+    return start, end, src
+
+
+def row_tokens(slug, start, end, flags=FLAGS, sid2slug=None, files_for_day=None):
+    """Tokens of `slug`'s rollout turns matched to the row-run window [start, end].
+
+    lower = turns wholly inside the window; upper = lower + turns that merely overlap it (incl. still-open turns).
+    Status: "unknown" when the window or the rollout logs are missing, "partial" when some day in the window has no
+    rollout files or the bounds differ, else "complete". Concurrent rows of the same owner are NOT disambiguated: the
+    figure is the owner's spend during the run, an upper bound on what the row itself cost. Never fabricates."""
+    if start is None or end is None or end < start:
+        return {"status": "unknown", "reason": "row-run window missing or inverted", "lower": None, "upper": None}
+    files_for_day = files_for_day or rollout_files
+    sid2slug = sid2slug if sid2slug is not None else session_map(flags)
+    days, d = [], start.date()
+    while d <= end.date():
+        days.append(d)
+        d += _dt.timedelta(days=1)
+    lower = extra = n_in = n_over = 0
+    missing = []
+    for day in days:
+        fs = files_for_day(day)
+        if not fs:
+            missing.append(day.isoformat())
+            continue
+        for f in fs:
+            tid, cwd, _i, _o, turns, _c = scan_rollout(f, None)
+            if attribute(tid, cwd, sid2slug)[0] != slug:
+                continue
+            for st, en, ti, to in turns:
+                if st > end or (en is not None and en < start):
+                    continue
+                if st >= start and en is not None and en <= end:
+                    lower += ti + to
+                    n_in += 1
+                else:
+                    extra += ti + to
+                    n_over += 1
+    if len(missing) == len(days):
+        return {"status": "unknown", "reason": "no rollout logs for any day of the row window", "lower": None,
+                "upper": None, "missing_days": missing}
+    status = "partial" if (missing or extra) else "complete"
+    return {"status": status, "lower": lower, "upper": lower + extra, "turns_inside": n_in, "turns_overlapping": n_over,
+            "missing_days": missing, "concurrency": "owner spend in window; concurrent rows not disambiguated"}
 
 
 def fmt_m(n):

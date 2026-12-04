@@ -239,6 +239,20 @@ def keep_tail_report(m, metrics, rid, flags, journal=None):
         return {"reported": False, "reason": f"keep_tail failed: {type(e).__name__}: {e}"}
 
 
+def row_token_accounting(m, flags, end_path, rid, row_tokens=None):
+    """TOKEN-AUDIT-6 per-row: owner rollout turns matched to the row-run window (grants/<id>.ended started=/time=).
+    Reports lower/upper bounds with status complete/partial/unknown; never raises, never invents numbers."""
+    try:
+        import tokens_per_task as tpt
+        slug = re.sub(r"^(handoff-|h-)", "", str(m.get("owner") or ""))
+        start, end, src = tpt.row_window(end_path, flags=flags, rid=rid)
+        out = (row_tokens or tpt.row_tokens)(slug, start, end, flags=flags)
+        return dict(out, owner_slug=slug, window_start=start.isoformat() if start else None,
+                    window_end=end.isoformat() if end else None, window_source=src)
+    except Exception as e:  # noqa: BLE001
+        return {"status": "unknown", "lower": None, "upper": None, "reason": f"row token accounting failed: {type(e).__name__}: {e}"}
+
+
 def token_accounting(m, flags, compute=None):
     """TOKEN-AUDIT-6: the filing record carries the token figure of the row's owner session (churn/tokens_per_task.py).
 
@@ -591,6 +605,7 @@ def main(argv=None):
     if kt is not None:
         rec["keep_tail"] = kt
     rec["tokens"] = token_accounting(m, flags)
+    rec["tokens"]["row"] = row_token_accounting(m, flags, ep, rid)
     done = os.path.join(flags, "filing-done")
     summary = (f"FILED {rid}: {verdict} rc={rc} rule={rule!r} values={json.dumps(values)} by={filed_by}"
                + (" source=smoke-complete" if end_source(ep) == "smoke-complete" else "")) + (" (dry-run)" if a.dry_run else "")
