@@ -2196,12 +2196,12 @@
       "closed_in_file": 22,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 8,
+        "churn_48h": 7,
         "churn_7d": 38,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 6,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2210,7 +2210,7 @@
           "ticked": 33,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
+        "closed_48h": 5,
         "closed_7d": 33,
         "followup_48h": 0,
         "followup_7d": 19,
@@ -2289,7 +2289,7 @@
             "kind": "ticked",
             "sha": "1fe911301549c91caa9c1595e1199b7ddca1d429",
             "text": "[inference] Gate the C22 MUL_MAT_ID token-tiling fix (`a6d2fd281`, branch `llama.cpp-experimenta\u2026",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_followups": [

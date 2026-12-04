@@ -213,15 +213,15 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-04T22:56:45Z",
-  "head_sha": "e883ed23959f6c5447d99bb4ef7a92ca01bb459e",
+  "generated_at": "2026-12-04T23:06:07Z",
+  "head_sha": "634d636001499234393fee555d50ecd2e3396218",
   "inflow_summary": {
-    "churn_48h": 389,
+    "churn_48h": 388,
     "churn_7d": 1150,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 99,
-      "ticked": 247,
+      "ticked": 246,
       "transferred_folded": 43
     },
     "churn_breakdown_7d": {
@@ -230,7 +230,7 @@
       "ticked": 687,
       "transferred_folded": 43
     },
-    "closed_48h": 247,
+    "closed_48h": 246,
     "closed_7d": 972,
     "followup_48h": 69,
     "followup_7d": 152,
@@ -1762,12 +1762,12 @@
       "handoff": "kernel-champion-and-promotion.md",
       "id": "INF-65",
       "inflow": {
-        "churn_48h": 8,
+        "churn_48h": 7,
         "churn_7d": 38,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 6,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1776,7 +1776,7 @@
           "ticked": 33,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
+        "closed_48h": 5,
         "closed_7d": 33,
         "followup_48h": 0,
         "followup_7d": 19,
@@ -1855,7 +1855,7 @@
             "kind": "ticked",
             "sha": "1fe911301549c91caa9c1595e1199b7ddca1d429",
             "text": "[inference] Gate the C22 MUL_MAT_ID token-tiling fix (`a6d2fd281`, branch `llama.cpp-experimenta\u2026",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_followups": [

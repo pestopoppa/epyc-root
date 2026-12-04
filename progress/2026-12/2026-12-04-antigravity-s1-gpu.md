@@ -262,3 +262,14 @@
 - **DECLINED & REVERTED:** `12A` (MoE YT=2, +2.15 us slower from lost 2-stage prefetch); `11B-1` (out-proj no-LDS, +0.19..0.60 us slower).
 - **Receipt:** `EIR@0387e2be5` (`data/s1_qwen4_hip_fuse/wave11_12_ablation_receipt.json`).
 - **Next:** curated winning build (`10A + 12B + 11B-2 + 11A(min_kv=4096) + 11C-1/2 + 13A RoPE+set_rows + 13C T=2..8 cmix6`) compiling now for full MI210 gate + P3/MTP/d32k sweep.
+
+## Wrap-Up #24 — S1 Pure-GPU Clean 8-Lever Champion `b0ed9220c`; EIR@ba37dc29c
+
+- **Clean 8-lever Champion** committed at `b0ed9220c` (`experimental/s1-qwen4-hip-fuse-20261204`): `10A/11D` (`mix8/cmix8<Q8_0>`), `11A` (FA256 GQA=4 `min_kv=4096`), `11B-2` (GDN T==1), `11C-1` (`mmq-q8-mf` ne2=2..8), `11C-2` (`common.cuh` novolatile), `12B` (`cmix8<BF16>`), `13B` (Q36 moe_norm+add_norm), `13C` (T=2..8 cmix6).
+- **Wave 13A** (`RoPE+set_rows`) isolated as KLD culprit (`0.00256/0.01567`; Q4 `140.85->139.12` slower) and cleanly reverted.
+- **Zero-env gates:** P8 8/8 PASS; Q36 10k-tok KLD `-0.000000` (100.000% Same top p); Q4 5k-tok KLD `-0.000000` (100.000% Same top p).
+- **New All-Time Records (zero env vars):**
+  - **Qwen4-35B-A3B-Q8_0:** tg128 **140.85 ± 0.12 t/s** (**531.9 GB/s** whole-model eff HBM BW = 42.6% of ceiling; **2.10x** original unfused 67.1 t/s); `k_q4hc_mix8<Q8_0>` **14.81 us** (-38.7% vs 24.17 us).
+  - **Qwen3.6-35B-A3B-MTP-Q8_0:** tg128 **189.85 t/s**; tg128@d1024 **191.66 ± 2.29 t/s** (**625.8 GB/s** = 50.1% of MI210 ceiling); tg64@d32768 **154.41 t/s** (+31% vs pre-Wave-10C 117.9). Wave 13B alone +9.45 t/s (`moe_norm` 9.64->5.88 us, -39%; `add_norm` 6.86->5.35 us, -22%).
+- **Receipt:** `EIR@ba37dc29c` (`data/s1_qwen4_hip_fuse/champion_b0ed9220c_gate_receipt.json`).
+- **Next:** full P3 `d1k/d32k np=1,4,8` + `MTP d=1..3` sweep on `b0ed9220c` on MI210, alongside Wave 14A (`T=2..4 shexp9`) and Wave 14B (cooperative all-WG `mix8/cmix8`).
