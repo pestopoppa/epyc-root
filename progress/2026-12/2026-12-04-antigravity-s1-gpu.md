@@ -317,3 +317,8 @@
 
 - **Wave 15A** (`q8mf6_outproj_w64_w15a`, 33/30 VGPRs, 0 spills, 0 LDS): passed P8 8/8 and bit-exact `-0.000000` KLD on both Q36 & Q4, but `rocprofv3` showed `14.72/14.90 us` (R1) and `13.03 us` (R2) vs `11.55/11.89 us` baseline `ksplit_preq<2,0>` (+1.14..3.17 us slower from crossbar shuffles). Cleanly declined & reverted on `1de00aa9b`.
 - **Receipt:** EIR@27ffe407e. **Running in parallel:** Wave 14A-Fix (`T=4` KLD-clean `shexp_t24`) on MI210 `-b 4 -ub 4` KLD + MTP + `np=4` gate, alongside Wave 16A (3-way piggyback GEMV).
+
+## Wrap-Up #30 — S1 Pure-GPU Wave 14A-Fix Declined Receipt; EIR@8edeeb790
+
+- **Wave 14A-Fix** (`shexp_t24` routed-only at T=2..4): restored exact `0.000000` KLD (`100.000%` Same top p) at `-b 4 -ub 4` and `-b 512` on both Q36 & Q4, proving the original 14A T=4 KLD drift was purely the `q8_moe_m1` FP32 scale vs `mmq` FP16 scale on the shared expert. However, restoring standalone shared-expert launches eliminated the MTP win: Q4 d=2 `137.4 -> 127.7` t/s, Q36 d=3 `188.9 -> 185.1` t/s; Q4 np=4 d1k gained `47.1 -> 48.6`/slot. Cleanly declined & reverted to Champion `1de00aa9b`.
+- **Receipt:** EIR@8edeeb790. **Running in parallel:** Wave 16A (3-way piggyback GEMV, -40 launches/tok) and Wave 14B-Fix (non-cooperative HIP-graph-safe all-WG `mix8/cmix8`).
