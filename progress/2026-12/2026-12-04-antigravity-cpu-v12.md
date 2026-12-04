@@ -25,3 +25,9 @@
   - `test-backend-ops -b CPU -o SET_ROWS,TRI,MUL_MAT,MUL_MAT_ID`: **3,044/3,044 PASS** (0 failures).
   - `test-jinja`: **320/320 PASS**; `test-chat-peg-parser`: **32/32 PASS**; `test-json-schema-to-grammar`: **PASS**; `test-ngram-simple-index`: **PASS**.
 - **Worktree Isolation:** Because live 48T Chains #15+ are now executing from `build-w13-exp/bin/`, `cpu-v12-wave13-super-20261204` is frozen while running; upcoming **SUPER-240+** (`OPT-317`, `OPT-326`, `OPT-328`, `OPT-330..348` once cross-family audited) will stack in a fresh CoW worktree off `83ca1bf72`. Production kernel `/mnt/raid0/llm/kernels/production/cpu` remains untouched.
+
+## 2026-12-04 S2 — P2 + P5 closure & active handoff update
+
+- [x] P2 DS41-VERIFY-1-CENSUS-ORACLE-1 (epyc-inference-research@10ea5a4c3): 12/12 pytest + ruff; 40 learned MoE / 0 hash layers; C(d) fit max |resid| 0.62%; NO-GO on >5% trained-predictor gate (+2.17% @ alpha=0.75, <=4.10% all alpha). Caveats: spec_accepted=255 routing-only; configured DDR5 inputs.
+- [x] P5 DS41-VERIFY-4-COST-CONTROLLER-SPEC-1 (epyc-inference-research@4fdfc976d): 22/22 pytest + ruff; 0 extra syncs, 26-565 us overhead; NO_GO (-2.3% to -13.4% vs static SpecFit).
+- Open progress logged: DS41-CONF.1 (d=1 512r AUC 0.8788; n_max=4 queued), DS41-CED.1 (spike bee9ade4a; checkpoint run OOM 137), DS41-W8b (8a1ebf912; RSS 2.00x->1.00x; live VmHWM A/B queued), CH-19 (2cf4169d9; offline gate PASS; A3B live screen queued).

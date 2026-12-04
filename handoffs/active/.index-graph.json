@@ -203,10 +203,10 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-04T09:53:07Z",
+  "generated_at": "2026-12-04T10:14:03Z",
   "inflow_summary": {
-    "closed_48h": 349,
-    "closed_7d": 718,
+    "closed_48h": 350,
+    "closed_7d": 719,
     "followup_48h": 113,
     "followup_7d": 157,
     "intake_48h": 60,
@@ -714,9 +714,9 @@
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 370,
-      "closed_in_file": 34,
-      "dispatchable": 14,
+      "closed": 371,
+      "closed_in_file": 35,
+      "dispatchable": 13,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "speculative-decoding.md",
@@ -729,7 +729,7 @@
         "intake_48h": 10,
         "intake_7d": 16,
         "open_followup_backed": 5,
-        "open_intake_backed": 9,
+        "open_intake_backed": 8,
         "recent_followups": [],
         "recent_intakes": [
           {
@@ -782,7 +782,7 @@
       },
       "last_advanced": "2026-12-04",
       "next_action": "Advance SPEC-PIT.1, CAFE-3 & CAFE-4 MI210 HIP arm (POST1129-CPU-SPECDEC-RECAL closed; update model_registry.yaml)",
-      "open": 14,
+      "open": 13,
       "priority": 0.9769,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-gnx-r2-nativeproof-20261026: harness fix: original native read-onl",
@@ -1135,22 +1135,22 @@
       "blocked_by": [
         "RTG-58"
       ],
-      "closed": 219,
-      "closed_in_file": 107,
-      "dispatchable": 19,
+      "closed": 220,
+      "closed_in_file": 108,
+      "dispatchable": 18,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "deepseek-v41-flash-evaluation.md",
       "id": "INF-77",
       "inflow": {
-        "closed_48h": 88,
-        "closed_7d": 104,
+        "closed_48h": 89,
+        "closed_7d": 105,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 11,
         "intake_7d": 14,
         "open_followup_backed": 6,
-        "open_intake_backed": 13,
+        "open_intake_backed": 12,
         "recent_followups": [],
         "recent_intakes": [
           {
@@ -1207,7 +1207,7 @@
       },
       "last_advanced": "2026-12-04",
       "next_action": "Finish C24-MOE-CACHE-CPUSHARE-SMOKE paired verdict (POST1129-DS41-RECHECK & MOE-CACHE-KEEP-ELDR-1 CLOSED)",
-      "open": 19,
+      "open": 18,
       "priority": 0.6069,
       "priority_basis": {
         "basis": "T6 inference-ready best open item (I): DS41-W5d \u2014 1017 baseline + MUL_MAT_ID premise microbench (operator choice \"1017-only + mic",
