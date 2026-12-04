@@ -1887,6 +1887,20 @@ function topoBindOnce(){
       if(_topoState.g) renderTopoRadar(_topoState.g, _topoState.pipe);
     });
   });
+  // Clicking empty background anywhere in the radar (DAG canvas, track-grid gaps, panel padding)
+  // resets to the page-load view: All Signals, nothing pinned, nothing hovered — everything lit.
+  // Cards, tiles, beacons, buttons, links and the inspector keep their own click behaviour.
+  const pane = $("#topo-radar-pane");
+  if(pane) pane.addEventListener("click", ev=>{
+    const t = ev.target;
+    if(!(t instanceof Element)) return;
+    if(t.closest("button, a, input, select, textarea, label, [data-tpin], .topo-tile, .topo-dag-node, .topo-insp, .topo-doms")) return;
+    const sel = window.getSelection && window.getSelection();
+    if(sel && !sel.isCollapsed && String(sel).trim()) return;   // don't reset at the end of a text drag-select
+    if(_topoState.spot === "all" && !_topoState.pinned && !_topoState.hover) return;
+    _topoState.spot = "all"; _topoState.pinned = null; _topoState.hover = null;
+    if(_topoState.g) renderTopoRadar(_topoState.g, _topoState.pipe);
+  });
   document.addEventListener("keydown", ev=>{
     if(ev.key === "Escape" && _topoState.pinned){
       _topoState.pinned = null;
@@ -2209,9 +2223,7 @@ function renderTopoRadar(g, PIPE){
     gCards.appendChild(gN);
   });
 
-  svg.onclick = ()=>{
-    if(_topoState.pinned){ _topoState.pinned = null; renderTopoRadar(g, PIPE); }
-  };
+  // Empty-space clicks on the canvas bubble to the #topo-radar-pane reset handler (topoBindOnce).
 
   // Render Zone B: Independent Parallel Tracks grid
   const sortedIndep = indepNodes.slice().sort((a,b)=>{
