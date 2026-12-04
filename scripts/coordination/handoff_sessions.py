@@ -2023,7 +2023,7 @@ def dispatch_once(flags, runner=None, now=None, seed=False, repo=None, priority=
             e["status"], e["done_at"] = "retired", now_iso()  # never resumed; the slot goes to the next handoff
             kill_window(slug)
             remove_lane(flags, slug, repo)
-            cleanup_scratch(flags, slug, e, repo)  # ws58 2026-11-02: completed tasks clean their scratch
+            release_scratch(flags, slug, e, repo)  # SCRATCH-LEASE-P4: completed tasks expire their scratch leases
             st.setdefault("dones", []).append(now)
             log(flags, f"DONE {slug}: {why}; session retired, slot freed; tmux window {window_name(slug)} killed")
         else:
@@ -2388,38 +2388,57 @@ def scratch_lead(flags, slug, e, now=None, du=du_gib, copies=find_copies) -> str
                       for r, g in e.get("scratch_over") or []))
 
 
-SCRATCH_CLEANUP = "scripts/system/scratch_cleanup.py"
 WORKTREES_ROOT = "/mnt/raid0/llm/worktrees"
+SCRATCH_LEASE = "scripts/system/scratch_lease.py"
+_SCRATCH_DECL_RE = re.compile(r"^\*\*Scratch\*\*:\s*(.*)$", re.M)
+_SCRATCH_PATH_RE = re.compile(r"/[^\s`;,·()\[\]|]+")
 
 
-def scratch_cleanup_args(slug, e, repo=None) -> list:
-    """The handoff's declared **Scratch** roots when its file (active or completed) declares them, else the default
-    /mnt/raid0/llm/tmp/<slug> + /mnt/raid0/llm/worktrees/<slug>-*."""
+def scratch_release_targets(slug, e, repo=None) -> list:
+    """Paths (dirs or globs) whose leases a finished task releases: the handoff's declared **Scratch** paths when its
+    file (active or completed) declares them, else the default /mnt/raid0/llm/tmp/<slug> + worktrees/<slug>-*.
+    `**Scratch**: none` => []. Same declaration grammar as scripts/system/scratch_cleanup.parse_scratch."""
     h = e.get("handoff") or ""
     for base in (repo or ROOT, ROOT):
         for cand in (os.path.join(base, h), os.path.join(base, "handoffs", "completed", os.path.basename(h))):
             try:
-                if h and re.search(r"^\*\*Scratch\*\*:", open(cand, encoding="utf-8").read(), re.M):
-                    return ["--handoff", cand]
+                m = _SCRATCH_DECL_RE.search(open(cand, encoding="utf-8").read()) if h else None
             except OSError:
                 continue
-    return ["--root", os.path.join(TMP_ROOT, slug), "--worktree-glob", f"{WORKTREES_ROOT}/{slug}-*"]
+            if m:
+                v = m.group(1).strip()
+                if v.strip("`").lower().startswith("none"):
+                    return []
+                return [t.rstrip(".").rstrip("/") for t in _SCRATCH_PATH_RE.findall(v)]
+    return [os.path.join(TMP_ROOT, slug), f"{WORKTREES_ROOT}/{slug}-*"]
 
 
-def cleanup_scratch(flags, slug, e, repo=None, run=subprocess.run) -> None:
-    """On done/retired (ws58 2026-11-02): scratch_cleanup.py apply (guarded_rm + worktree_gate decide every entry). Logged
-    SCRATCH-CLEANUP; never raises (the dispatcher loop must survive any cleanup failure)."""
-    args = scratch_cleanup_args(slug, e, repo)
-    if args[0] == "--root" and not os.path.exists(args[1]) and not glob.glob(args[3]):
-        log(flags, f"SCRATCH-CLEANUP {slug}: nothing under {args[1]} or {args[3]}")
-        return
-    tool = os.path.join(repo or ROOT, SCRATCH_CLEANUP)
+def _scratch_lease_mod(repo=None):
+    """scratch_lease from THIS checkout's scripts/system (not `repo`/ROOT: a lane must not import a stale copy)."""
+    d = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "system")
+    if d not in sys.path:
+        sys.path.insert(0, d)
+    import scratch_lease  # noqa: PLC0415
+    return scratch_lease
+
+
+def release_scratch(flags, slug, e, repo=None, now=None, ldir=None) -> dict | None:
+    """On done/retired (SCRATCH-LEASE-P4, replaces the ws58 2026-11-02 scratch_cleanup.py apply call): expire the
+    task's scratch leases via scratch_lease.release. Deletes nothing; the reapers then treat the released targets as
+    unmarked scratch under all their other guards (busy/evidence/worktree gate). Logged SCRATCH-RELEASE; never raises
+    (the dispatcher loop must survive any release failure)."""
+    targets = scratch_release_targets(slug, e, repo)
+    if not targets:
+        log(flags, f"SCRATCH-RELEASE {slug}: handoff declares **Scratch**: none")
+        return None
     try:
-        r = run([sys.executable, tool, "apply", *args], capture_output=True, text=True, timeout=1800)
-        tail = (r.stdout or r.stderr or "").strip().splitlines()
-        log(flags, f"SCRATCH-CLEANUP {slug} rc={r.returncode} {' '.join(args)}: {tail[-1][:200] if tail else ''}")
+        res = _scratch_lease_mod(repo).release(targets, by=f"handoff_sessions:{slug}", now=now, ldir=ldir)
     except Exception as exc:  # noqa: BLE001
-        log(flags, f"SCRATCH-CLEANUP {slug} FAILED {' '.join(args)}: {exc!r}")
+        log(flags, f"SCRATCH-RELEASE {slug} FAILED {' '.join(targets)}: {exc!r}")
+        return None
+    log(flags, f"SCRATCH-RELEASE {slug} released={len(res['released'])} already={len(res['already'])} "
+               f"errors={len(res['errors'])} {' '.join(targets)}")
+    return res
 
 
 ALERT_WAKE_GAP_S = 30 * 60  # one alert wake per session per this gap; the max_live cap still applies

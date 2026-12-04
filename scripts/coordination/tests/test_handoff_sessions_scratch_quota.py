@@ -67,26 +67,39 @@ class ScratchQuota(unittest.TestCase):
         self.assertIn(f"SCRATCH-COPY {cp} 2.0 GiB", logs)
         self.assertTrue(os.path.isdir(cp))  # flagged, never deleted
 
-    def test_done_cleanup_uses_declared_scratch_or_default(self):
+    def test_done_release_targets_declared_scratch_or_default(self):
         repo = os.path.join(self.tmp, "repo2")
         os.makedirs(os.path.join(repo, "handoffs", "completed"))
         with open(os.path.join(repo, "handoffs", "completed", "h.md"), "w") as fh:
             fh.write("# h\n**Scratch**: /mnt/raid0/llm/tmp/h/ · worktrees: /mnt/raid0/llm/worktrees/h-*\n")
-        self.assertEqual(hs.scratch_cleanup_args("demo", {"handoff": "handoffs/active/h.md"}, repo),
-                         ["--handoff", os.path.join(repo, "handoffs", "completed", "h.md")])
-        self.assertEqual(hs.scratch_cleanup_args("demo", {"handoff": "handoffs/active/none.md"}, repo),
-                         ["--root", os.path.join(self.tmp, "demo"), "--worktree-glob", "/mnt/raid0/llm/worktrees/demo-*"])
-        calls = []
+        with open(os.path.join(repo, "handoffs", "completed", "n.md"), "w") as fh:
+            fh.write("# n\n**Scratch**: none\n")
+        self.assertEqual(hs.scratch_release_targets("demo", {"handoff": "handoffs/active/h.md"}, repo),
+                         ["/mnt/raid0/llm/tmp/h", "/mnt/raid0/llm/worktrees/h-*"])
+        self.assertEqual(hs.scratch_release_targets("demo", {"handoff": "handoffs/active/none.md"}, repo),
+                         [os.path.join(self.tmp, "demo"), "/mnt/raid0/llm/worktrees/demo-*"])
+        self.assertEqual(hs.scratch_release_targets("demo", {"handoff": "handoffs/active/n.md"}, repo), [])
 
-        class R:
-            returncode, stdout, stderr = 0, "x\n1 entry under ...; 0 kept\n", ""
-        hs.cleanup_scratch(self.flags, "demo", {"handoff": "handoffs/active/none.md"}, repo,
-                           run=lambda argv, **k: calls.append(argv) or R())
-        self.assertEqual(calls[0][1:3], [os.path.join(repo, hs.SCRATCH_CLEANUP), "apply"])
-        hs.cleanup_scratch(self.flags, "demo", {}, repo, run=lambda *a, **k: (_ for _ in ()).throw(OSError("boom")))
+    def test_done_releases_leases_via_scratch_lease_and_deletes_nothing(self):
+        sl = hs._scratch_lease_mod()
+        ldir = os.path.join(self.tmp, ".leases")
+        mine = sl.allocate("w1", owner="ws1", ttl_days=5, root=os.path.join(self.tmp, "demo"), now=1000.0, ldir=ldir)
+        other = sl.allocate("x", owner="ws2", ttl_days=5, root=self.tmp, now=1000.0, ldir=ldir)
+        res = hs.release_scratch(self.flags, "demo", {"handoff": "handoffs/active/none.md"}, self.tmp,
+                                 now=2000.0, ldir=ldir)
+        self.assertEqual(res["released"], [mine["target"]])
+        self.assertFalse(sl.marker_blocks(mine["target"], 2001.0, ldir))
+        self.assertTrue(sl.marker_blocks(other["target"], 2001.0, ldir))
+        self.assertTrue(os.path.isdir(mine["target"]))
+        orig = hs._scratch_lease_mod
+        hs._scratch_lease_mod = lambda repo=None: (_ for _ in ()).throw(OSError("boom"))
+        try:
+            self.assertIsNone(hs.release_scratch(self.flags, "demo", {}, self.tmp))  # never raises
+        finally:
+            hs._scratch_lease_mod = orig
         logs = "".join(open(os.path.join(self.flags, f)).read() for f in os.listdir(self.flags) if f.endswith(".log"))
-        self.assertIn("SCRATCH-CLEANUP demo rc=0", logs)
-        self.assertIn("SCRATCH-CLEANUP demo FAILED", logs)
+        self.assertIn("SCRATCH-RELEASE demo released=1 already=0 errors=0", logs)
+        self.assertIn("SCRATCH-RELEASE demo FAILED", logs)
 
     def test_under_quota_is_silent(self):
         self.assertEqual(hs.scratch_lead(self.flags, "demo", {}, now=1.0, du=lambda p: 3.0), "")

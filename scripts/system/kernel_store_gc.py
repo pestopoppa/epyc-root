@@ -5,7 +5,7 @@ Dry-run unless --apply. Zero-token; meant for the periodic disk janitor. Fail-cl
 check that cannot be completed keeps the build (KEEP-UNVERIFIABLE). The ONLY deletion path is
 scripts/safety/guarded_rm.sh (trash-first move); this file never deletes anything itself.
 
-Keep rules (first match wins): KEEP-PRODUCTION, KEEP-MARKED, KEEP-LINEAGE, KEEP-REFERENCED,
+Keep rules (first match wins): KEEP-PRODUCTION, KEEP-LEASED, KEEP-MARKED, KEEP-LINEAGE, KEEP-REFERENCED,
 KEEP-BUSY, KEEP-RECENT. Everything else is REAP (at most --max per pass).
 """
 from __future__ import annotations
@@ -24,6 +24,7 @@ from datetime import datetime, timezone
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import worktree_gate as wg  # noqa: E402
+import scratch_lease  # noqa: E402  - SCRATCH-LEASE-P3: kernels/builds/* honour leases like tmp/ and worktrees/
 
 REPO = os.path.dirname(os.path.dirname(HERE))
 GUARDED_RM = os.path.join(REPO, "scripts", "safety", "guarded_rm.sh")
@@ -159,13 +160,17 @@ def newest_mtime(path: str) -> tuple[float, int, bool]:
 
 
 def classify(name, path, *, targets, suffixes, ref_tokens, refs_bad, commit_text, probe,
-             open_paths, open_ok, min_age_s, now):
+             open_paths, open_ok, min_age_s, now, ldir=None):
     real = os.path.realpath(path)
     for t in targets:
         if _under(t, real):
             return "KEEP-PRODUCTION", f"symlink target {t}"
+    # A live lease keeps the build with or without a marker; a marker blocks unless its lease has expired
+    # (no lease = legacy permanent keep; malformed lease fails closed) - scratch_lease.marker_blocks semantics.
+    if scratch_lease.is_retained(path, now, ldir):
+        return "KEEP-LEASED", "unexpired scratch lease"
     for m in wg.KEEP_MARKERS:
-        if os.path.exists(os.path.join(path, m)):
+        if os.path.exists(os.path.join(path, m)) and scratch_lease.marker_blocks(path, now, ldir):
             return "KEEP-MARKED", f"marker {m}"
     for s in suffixes:
         if name.endswith(s):

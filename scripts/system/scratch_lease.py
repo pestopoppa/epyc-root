@@ -26,6 +26,10 @@ CLI:
     scratch_lease.py report [--root ...] [--json]
     scratch_lease.py show <dir>
     scratch_lease.py allocate <name> --owner OWNER --ttl-days N [--row ROW] [--budget-gib G] [--reason TXT] [--root ...]
+    scratch_lease.py release <path-or-glob>... [--by WHO] [--dry-run]
+roots: tmp/, worktrees/ and kernels/builds/ (SCRATCH_ROOTS); backfill/report accept --all-roots.
+release (SCRATCH-LEASE-P4) expires every lease whose target is at/under the given paths (a done task's scratch):
+it deletes nothing; the reapers then treat the target as unmarked scratch under their other guards.
 allocate (Phase 2) is THE way to create scratch: it makes <root>/<name>, writes the KEEP marker and the
 lease (owner + expiry) in one step, so nothing is ever born unowned. Owner and TTL are mandatory.
 backfill is idempotent: a target that already has a lease is never rewritten.
@@ -44,6 +48,11 @@ import time
 
 SCHEMA = "epyc.scratch_lease.v1"
 TMP_ROOT = "/mnt/raid0/llm/" + "tmp"  # split: NIB2-108 hook matches the literal root
+WORKTREES_ROOT = "/mnt/raid0/llm/worktrees"
+KERNEL_BUILDS_ROOT = "/mnt/raid0/llm/kernels/builds"  # kernel_store_gc's reap set: <store>/builds/*
+# SCRATCH-LEASE-P3: every scratch root a reaper deletes from. A lease is keyed by realpath, so it is valid for a
+# target under ANY of these; backfill/report/allocate take --root <one of them> (or --all-roots for backfill/report).
+SCRATCH_ROOTS = (TMP_ROOT, WORKTREES_ROOT, KERNEL_BUILDS_ROOT)
 DEFAULT_LEASE_DIR = os.path.join(TMP_ROOT, ".scratch-leases")
 KEEP_MARKERS = (".epyc-keep", ".epyc-load-bearing", "KEEP", "LOAD-BEARING")  # == worktree_gate.KEEP_MARKERS
 FIELDS = ("owner", "target", "handoff_or_row", "created", "expires", "budget_gib", "reason")
@@ -274,6 +283,49 @@ def allocate(name: str, *, owner: str, ttl_days: float, root: str = TMP_ROOT, ro
     return lease
 
 
+def _lease_files(ldir: str | None = None):
+    d = ldir or lease_dir()
+    try:
+        names = sorted(os.listdir(d))
+    except OSError:
+        return
+    for n in names:
+        if n.endswith(".json"):
+            yield os.path.join(d, n)
+
+
+def release(paths: list[str], *, by: str = "release", now: float | None = None, ldir: str | None = None,
+            apply: bool = True) -> dict:
+    """Expire (never delete) every lease whose target is a path in `paths` or under one; entries may be globs.
+
+    Idempotent: an already-expired lease is reported as `already`. Malformed lease files are reported, untouched.
+    The lease file is kept (with released_at/released_by) as the audit trail; only `expires` moves to `now`.
+    """
+    import fnmatch
+    now = time.time() if now is None else now
+    pats = [os.path.realpath(p.rstrip("/")) if not any(c in p for c in "*?[") else p.rstrip("/") for p in paths if p]
+    res = {"released": [], "already": [], "errors": []}
+    for f in _lease_files(ldir):
+        try:
+            with open(f) as fh:
+                d = json.load(fh)
+            tgt = os.path.realpath(str(d["target"]))
+            exp = _epoch(d["expires"])
+        except (OSError, ValueError, KeyError, TypeError) as e:
+            res["errors"].append(f"{f}: {e!r}")
+            continue
+        if not any(tgt == p or tgt.startswith(p + "/") or fnmatch.fnmatch(tgt, p) for p in pats):
+            continue
+        if exp is not None and exp <= now:
+            res["already"].append(tgt)
+            continue
+        if apply:
+            d.update(expires=_iso(now), released_at=_iso(now), released_by=by)
+            write_lease(d, ldir or os.path.dirname(f))
+        res["released"].append(tgt)
+    return res
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -283,9 +335,11 @@ def main(argv: list[str] | None = None) -> int:
     g.add_argument("--apply", action="store_true")
     b.add_argument("--ttl-days", type=float, default=14.0)
     b.add_argument("--root", default=TMP_ROOT)
+    b.add_argument("--all-roots", action="store_true", help="every SCRATCH_ROOTS entry that exists")
     b.add_argument("--json", action="store_true")
     r = sub.add_parser("report")
     r.add_argument("--root", default=TMP_ROOT)
+    r.add_argument("--all-roots", action="store_true")
     r.add_argument("--json", action="store_true")
     s = sub.add_parser("show")
     s.add_argument("target")
@@ -297,7 +351,21 @@ def main(argv: list[str] | None = None) -> int:
     al.add_argument("--budget-gib", type=float)
     al.add_argument("--reason", default="")
     al.add_argument("--root", default=TMP_ROOT)
+    rl = sub.add_parser("release")
+    rl.add_argument("paths", nargs="+")
+    rl.add_argument("--by", default="release")
+    rl.add_argument("--dry-run", action="store_true")
     a = ap.parse_args(argv)
+    roots = [r for r in SCRATCH_ROOTS if os.path.isdir(r)] if getattr(a, "all_roots", False) else [getattr(a, "root", None)]
+    if a.cmd == "release":
+        res = release(a.paths, by=a.by, apply=not a.dry_run)
+        for t in res["released"]:
+            print(f"{'WOULD-RELEASE' if a.dry_run else 'RELEASED'}\t{t}")
+        for t in res["already"]:
+            print(f"ALREADY-EXPIRED\t{t}")
+        for e in res["errors"]:
+            print(f"ERROR\t{e}")
+        return 1 if res["errors"] else 0
     if a.cmd == "allocate":
         try:
             le = allocate(a.name, owner=a.owner, ttl_days=a.ttl_days, root=a.root, row=a.row,
@@ -317,7 +385,10 @@ def main(argv: list[str] | None = None) -> int:
         print("marker_blocks=%s" % marker_blocks(a.target))
         return 0
     if a.cmd == "backfill":
-        res = backfill(a.root, apply=a.apply, ttl_days=a.ttl_days)
+        res = {"created": [], "existing": [], "errors": []}
+        for root in roots:
+            for k, v in backfill(root, apply=a.apply, ttl_days=a.ttl_days).items():
+                res[k] += v
         if a.json:
             print(json.dumps(res, indent=1))
         else:
@@ -332,7 +403,15 @@ def main(argv: list[str] | None = None) -> int:
             print(f"SUMMARY\t{verb.lower()}={len(res['created'])} ({tot:.1f} GiB) "
                   f"existing={len(res['existing'])} errors={len(res['errors'])} lease_dir={lease_dir()}")
         return 1 if res["errors"] else 0
-    owners = report(a.root)
+    owners: dict[str, dict] = {}
+    for root in roots:
+        for k, o in report(root).items():
+            t = owners.setdefault(k, {"count": 0, "gib": 0.0, "earliest_expiry": None, "expired": 0})
+            t["count"] += o["count"]
+            t["gib"] = round(t["gib"] + o["gib"], 2)
+            t["expired"] += o["expired"]
+            if o["earliest_expiry"] and (t["earliest_expiry"] is None or o["earliest_expiry"] < t["earliest_expiry"]):
+                t["earliest_expiry"] = o["earliest_expiry"]
     if a.json:
         print(json.dumps(owners, indent=1))
     else:
