@@ -68,3 +68,18 @@
 
 - **SPEC-ID-NOISE-2 Arm C (MI210, `dac329868`, `LLAMA_CB_EVAL_NODE_HASH`) -> `EQUAL_HASHES` (0/3 divergence):** `bcb_BigCodeBench/439`, `math500_Intermediate Algebra_00036`, `olympiadbench_algebra_2818`, `n_predict=128`. Box stays OPEN for CPU Arm D (`Qwen3-4B`). Receipt: `repos/epyc-inference-research/data/c26-campaign-20261130/SPEC-ID-NOISE-2-ARM-C-MI210.json`.
 - **CS-43.1 (`task-1165`) live on MI210 (`0.0s` wait).**
+
+## Checkpoint 03:20 UTC — Per-task results (2026-12-04)
+
+- **CS-43.1 MI210 verification (qwentts.cpp `5916bf7` + ggml `cc5df49`, unpatched, HIP gfx90a ROCm 6.2 + CPU control; `linkage_hip=true`, `vram_peak_used=19.27 GB`):**
+  - Check (1): `ARGSORT` `98/98 PASS` (cols `1025/2047/2048`), `TOP_K` `533/533 PASS`, full `test-backend-ops` `18,469/18,522 PASS` (`53` `FLASH_ATTN_EXT` bf16 edge failures).
+  - Check (2): `COL2IM_1D` `33/33 PASS`; `SNAKE` absent from `test-backend-ops` (`missing_op_followup: ['SNAKE']`).
+  - Check (3): HIP graphs on/off `bit_identical=true`; op fusion on/off `bit_identical=false` (FP rounding delta).
+  - Check (4): CPU (`89.86s`, RTF `4.39`) vs HIP (`4.68s`, RTF `0.228`, `19.2x`): `codes-step0` bit-exact (`max_rel=0.0`); `talker-hidden-prefill-l0..l21` `max_rel=3.3e-4..6.8e-4` (`cossim=0.999999`); `codes-full` `cossim=0.99853`; `output-audio` `cossim=0.98007`.
+  - Check (5): HIP vs frozen `production-speech-v1` (`2c1b5182e`): `codes-step0` bit-exact; `talker-logits-prefill` `cossim=0.999956`; `codes-full` `cossim=0.999969`; `output-audio` `cossim=0.999690` (`max_rel=0.0258`).
+  - Receipt: `repos/epyc-inference-research/data/c26-campaign-20261130/CS-43-1-QWENTTS-MI210.json`. CS-43.1 stays `[ ]` open (remaining: fixed-tensor `SNAKE` check, `fusion_off` delta check, SP2-004 tick at speech-v2 packaging).
+- **Branch advance:** `fork/experimental/s1-postv11-gpu-20261203` advanced to `c1f2d3daa` (`version 10965`, `0` conflicts vs S2):
+  - `fc9477fb8`: GDN-MMA opt-in `GGML_CUDA_ENABLE_GDN_MMA=1`.
+  - `f60a2c6ed`: `ak_log_once` stderr witness.
+  - `c1f2d3daa`: skip `common_chat_parse` on raw `/completion` `TASK_RESPONSE_TYPE_NONE` (fixes `T=4.0` HTTP 500).
+- **MI210 queue:** `DF2-CARD-CONFORMANCE-1` (`task-1169`) live on MI210 (`0.0s` wait); `SPEC-PIT.1` (`task-1225`) and `v12_df2_conv_fuse_mi210.py` (`task-1310`) PID-chained behind it.
