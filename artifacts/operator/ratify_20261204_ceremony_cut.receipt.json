@@ -1,0 +1,280 @@
+{
+  "constitution_clause": "MEASUREMENT.md \u00a75 \u2014 Consolidated apply-time ratification: the human signs ONCE over protocol + evidence hashes + validation results + exact state diff; and \u00a75 (2026-08-02) \u2014 evidence must be DURABLE, not merely hashed.",
+  "emitted_at_utc": "2026-12-04T13:49:38Z",
+  "evidence": [],
+  "evidence_durability_checker": {
+    "path": "/mnt/raid0/llm/epyc-inference-research/scripts/validate/check_evidence_durability.py",
+    "sha256": "203ad93a7ef73314705cce3b1b0a884e7f8f03cc942a1d4395233ea7af55f159"
+  },
+  "git_head_at_emit": "5c923ab2f9e3c47bff33b940f379ebdb8a7538d9",
+  "git_head_before": "5c923ab2f9e3c47bff33b940f379ebdb8a7538d9",
+  "operator": "Daniele",
+  "protocol_id": "RESET-20261129-HUMAN-ONLY",
+  "ratification_id": "RATIFY-20261204-CEREMONY-CUT",
+  "ratify_script": {
+    "exists": true,
+    "path": "scripts/operator/ratify_20261204_ceremony_cut.sh",
+    "sha256": "49c3428bc846fd9828b4da949e30be1878186801ceccc5a0f6d1d5639b6b3628"
+  },
+  "receipt_version": "1.0",
+  "repo_root": "/workspace",
+  "sections": {
+    "coherence": {
+      "data": {
+        "CLAUDE.md": {
+          "declared_restructure": [],
+          "replaced": [
+            {
+              "first_line": "- **Compute rows: one call.** `scripts/coordination/rowflow/submit_wait.py <spec.json>` publishes, waits,",
+              "lines": 3
+            }
+          ],
+          "torn": []
+        },
+        "docs/reference/governance/RULE_REGISTRY.md": {
+          "declared_restructure": [],
+          "replaced": [
+            {
+              "first_line": "41 rules: 14 hard, 3 soft, 24 prose.",
+              "lines": 3
+            }
+          ],
+          "torn": []
+        }
+      },
+      "detail": [
+        "CLAUDE.md: block replaced (3 lines): - **Compute rows: one call.** `scripts/coordination/rowflow/submit_wai",
+        "docs/reference/governance/RULE_REGISTRY.md: block replaced (3 lines): 41 rules: 14 hard, 3 soft, 24 prose."
+      ],
+      "verdict": "PASS"
+    },
+    "evidence": {
+      "data": null,
+      "detail": [
+        "no evidence cited, declared reason: Guard and prose change, no measurement; rationale in docs/reports/coordination/session-efficiency-review-20261201.md; operator direction 2026-12-04"
+      ],
+      "verdict": "PASS"
+    },
+    "operator": {
+      "data": null,
+      "detail": [
+        "typed operator name: Daniele"
+      ],
+      "verdict": "PASS"
+    },
+    "protocol": {
+      "data": null,
+      "detail": [
+        "protocol id RESET-20261129-HUMAN-ONLY is a clause reference, not a registered protocol name; verified via 2 anchor(s) instead",
+        "anchor present in CLAUDE.md: Gate ladder before any long run",
+        "anchor present in docs/reference/governance/RULE_REGISTRY.md, docs/reference/governance/rule_registry.json, scripts/hooks/check_d9_loop_plane.py, scripts/hooks/tests/test_d9_loop_plane.py: EPYC_D9_ENFORCE"
+      ],
+      "verdict": "PASS"
+    },
+    "state_diff": {
+      "data": null,
+      "detail": [],
+      "verdict": "PASS"
+    },
+    "validation": {
+      "data": null,
+      "detail": [],
+      "verdict": "PASS"
+    }
+  },
+  "state_diff": [
+    {
+      "lines_added": 7,
+      "lines_after": 199,
+      "lines_before": 195,
+      "lines_removed": 3,
+      "path": "CLAUDE.md",
+      "sha256_after": "fbf073e845055af791cef6e84c7792e267e4e46f5a1111a93bb6a8d9e369668d",
+      "sha256_before": "735d130dee7c63a0d92fdc0429006ac9ac7f6848f176dce446baa9e9e3b14f88",
+      "unchanged": false,
+      "unified_diff": [
+        "--- a/CLAUDE.md",
+        "+++ b/CLAUDE.md",
+        "@@ -40,9 +40,13 @@",
+        "   finish the step, checkpoint, and tell the operator a fresh session is due. Do not run 1M-context mains.",
+        " - **Never poll from a main session** (`sleep` / `until` / `while` loops, re-reading flag files). Use one",
+        "   blocking call or a background watcher that notifies on completion.",
+        "-- **Compute rows: one call.** `scripts/coordination/rowflow/submit_wait.py <spec.json>` publishes, waits,",
+        "-  applies the row's verdict rule, files the result and prints one JSON line. Do not hand-read",
+        "-  `compute-flags/`. Judgment is needed only when its output says `needs_judgment: true`.",
+        "+- **Compute: fixed slices, chained runs, cheap gates first.** No keeper or dispatcher runs while",
+        "+  `op-token-dispatcher-restart` is in `handoffs/active/holds.yaml`. Each session owns a fixed hardware",
+        "+  slice (cores, GPU, port band: table in `.agents/rules/antigravity-hybrid-fanout.md` \u00a71) and takes",
+        "+  `region-lock` only for a whole-host run. Queue runs by chaining each to the previous one's PID",
+        "+  (`tail --pid=<PID> -f /dev/null && <next>`): no idle gap, and every exit wakes the session.",
+        "+- **Gate ladder before any long run:** microbenchmark + bit-exactness, then the targeted backend/unit",
+        "+  tests, then the long A/B. Drop a candidate at the first gate it fails; never re-run a failing smoke.",
+        " - **Every subagent spawn sets model and effort explicitly**, cheapest capable first. Reading, searching,",
+        "   log and clerical work never goes to a top-tier model. Width 3\u20135 concurrent is a ceiling, not a floor.",
+        " - **Checkpoint after every finished task, unprompted,** with one command:"
+      ]
+    },
+    {
+      "lines_added": 2,
+      "lines_after": 53,
+      "lines_before": 53,
+      "lines_removed": 2,
+      "path": "docs/reference/governance/RULE_REGISTRY.md",
+      "sha256_after": "e72744d2748e18bd36460542d12fba34a73ea03634fb095d562efd00efd4f074",
+      "sha256_before": "0babdb1b993f341f1f8b504a2c8f5ad8e649b2beaf07ca5b86c4df00e9262907",
+      "unchanged": false,
+      "unified_diff": [
+        "--- a/docs/reference/governance/RULE_REGISTRY.md",
+        "+++ b/docs/reference/governance/RULE_REGISTRY.md",
+        "@@ -3,7 +3,7 @@",
+        " <!-- GENERATED by scripts/governance/rule_registry.py --render from",
+        "      docs/reference/governance/rule_registry.json. Do not hand-edit; edit the JSON and re-render. -->",
+        " ",
+        "-41 rules: 14 hard, 3 soft, 24 prose.",
+        "+41 rules: 13 hard, 4 soft, 24 prose.",
+        " `hard` = a hook or deny list blocks the act; `soft` = warn/inject hook or an",
+        " out-of-band validator; `prose` = stated only.",
+        " ",
+        "@@ -11,7 +11,6 @@",
+        " |---|---|---|---|---|",
+        " | FS-CONTAINMENT | hard | Write only under the containment roots; no privileged host operations. | `agents/shared/OPERATING_CONSTRAINTS.md` | claude-hook:`check_filesystem_containment.sh` PreToolUse/Bash [block]; claude-hook:`check_filesystem_containment.sh` PreToolUse/Write\\|Edit [block]; opencode-deny:`opencode.json` [block] |",
+        " | FS-SCRATCH-TRASH-FIRST | hard | Recursive deletes under /mnt/raid0/llm/{tmp,worktrees,.trash,state} go through the guarded tools. | `agents/shared/OPERATING_CONSTRAINTS.md` | claude-hook:`check_destructive_scratch.sh` PreToolUse/Bash [block] |",
+        "-| GIT-D9-COORDINATION-ACK | hard | A commit touching scripts/coordination/** carries the operator D9 ack. | `agents/shared/OPERATING_CONSTRAINTS.md` | git-hook:`install_git_hooks.sh` [block] |",
+        " | GIT-NO-CLEAN | hard | No agent-typed clean that deletes untracked files. | `agents/shared/OPERATING_CONSTRAINTS.md` | claude-hook:`check_git_clean.sh` PreToolUse/Bash [block] |",
+        " | GIT-NO-PRUNE-GC-REPAIR | hard | No worktree repair/prune, gc or maintenance-gc on the shared clones. | `agents/shared/OPERATING_CONSTRAINTS.md` | claude-hook:`check_destructive_git.sh` PreToolUse/Bash [block] |",
+        " | INSTRUCTION-SURFACE-RATIFIED | hard | Changes to instruction surfaces carry ratification (AUD-15). | `agents/shared/INVARIANTS.md` | git-hook:`check_instruction_surface_ratified.py` [block] |",
+        "@@ -24,6 +23,7 @@",
+        " | TEST-PYTEST-WORKERS | hard | Never run pytest -n auto (or more than 16 workers) on this host. | `agents/shared/OPERATING_CONSTRAINTS.md` | claude-hook:`check_pytest_safety.sh` PreToolUse/Bash [block] |",
+        " | TRUST-BOUNDARY-HUMAN-ONLY | hard | Trust-boundary files (human_only_paths.yaml set) are human-only. | `agents/shared/INVARIANTS.md` | claude-hook:`check_trust_boundary_edit.sh` PreToolUse/Write\\|Edit [block] |",
+        " | FANOUT-DISPATCH-AUDIT | soft | Subagent dispatches use the cheapest capable model/effort, set explicitly. | `CLAUDE.md` | claude-hook:`check_agent_dispatch.py` PreToolUse/Agent\\|Task [warn] |",
+        "+| GIT-D9-COORDINATION-ACK | soft | A commit touching scripts/coordination/** prints a loop-plane notice; an ack is required only with EPYC_D9_ENFORCE=1. | `agents/shared/OPERATING_CONSTRAINTS.md` | git-hook:`install_git_hooks.sh` [warn] |",
+        " | INF-GRANTED-WINDOWS | soft | Compute windows are requested via the bus and granted per policy. | `agents/shared/INVARIANTS.md` | validator:`grant_ok_launcher.py` [block] |",
+        " | KERNEL-FROZEN | soft | Production kernels are never modified, rebased, built or committed to without explicit operator authorization. | `CLAUDE.md` | validator:`verify_llama_cpp.sh` [block] |",
+        " | ACT-DONT-DEFER | prose | Escalate only a decision only the operator can make; otherwise finish the work. | `CLAUDE.md` | \u2014 |"
+      ]
+    },
+    {
+      "lines_added": 6,
+      "lines_after": 610,
+      "lines_before": 610,
+      "lines_removed": 6,
+      "path": "docs/reference/governance/rule_registry.json",
+      "sha256_after": "82e0e5829b8bf80138a6a035987f226680a762bba70fd97d19d2a13920c6d37a",
+      "sha256_before": "c3e870fd15c9403693a7cf0472f9bedda86b74c3dae4c3c00aefa6854e108729",
+      "unchanged": false,
+      "unified_diff": [
+        "--- a/docs/reference/governance/rule_registry.json",
+        "+++ b/docs/reference/governance/rule_registry.json",
+        "@@ -92,20 +92,20 @@",
+        "   },",
+        "   {",
+        "    \"id\": \"GIT-D9-COORDINATION-ACK\",",
+        "-   \"rule\": \"A commit touching scripts/coordination/** carries the operator D9 ack.\",",
+        "+   \"rule\": \"A commit touching scripts/coordination/** prints a loop-plane notice; an ack is required only with EPYC_D9_ENFORCE=1.\",",
+        "    \"source\": {",
+        "     \"file\": \"agents/shared/OPERATING_CONSTRAINTS.md\",",
+        "     \"anchor\": \"Doctrine rulings\"",
+        "    },",
+        "-   \"enforcement_class\": \"hard\",",
+        "+   \"enforcement_class\": \"soft\",",
+        "    \"enforcement_points\": [",
+        "     {",
+        "      \"kind\": \"git-hook\",",
+        "      \"path\": \"scripts/hooks/install_git_hooks.sh\",",
+        "-     \"mode\": \"block\"",
+        "-    }",
+        "-   ],",
+        "-   \"notes\": \"Commit-time half of D9; promote_lane.py holds the merge-time half.\"",
+        "+     \"mode\": \"warn\"",
+        "+    }",
+        "+   ],",
+        "+   \"notes\": \"Advisory since RATIFY-20261204-CEREMONY-CUT. promote_lane.py still holds the merge-time half.\"",
+        "   },",
+        "   {",
+        "    \"id\": \"OPERATOR-APPLY-NO-COPY\","
+      ]
+    },
+    {
+      "lines_added": 9,
+      "lines_after": 636,
+      "lines_before": 630,
+      "lines_removed": 3,
+      "path": "scripts/hooks/check_d9_loop_plane.py",
+      "sha256_after": "ba8efb0055ddbc4dcc68d7e2d1cf3ccf04c2e933650d05e58965e61f0344e8e0",
+      "sha256_before": "3bd4c584e8b2a99d406df0eae5b99de131ee5584b4803872c92b8a01cc97f88d",
+      "unchanged": false,
+      "unified_diff": [
+        "--- a/scripts/hooks/check_d9_loop_plane.py",
+        "+++ b/scripts/hooks/check_d9_loop_plane.py",
+        "@@ -504,9 +504,15 @@",
+        "         return 0",
+        "     if os.environ.get(\"EPYC_D9_ACK\", \"\").strip() or _message_has_ack(msg_file):",
+        "         return 0",
+        "-    _print_refusal(guarded, _ACK_HOWTO.replace(",
+        "-        \"To proceed,\", \"This is the commit-msg hook, judging the exact index being committed. To proceed,\"))",
+        "-    return 1",
+        "+    if os.environ.get(\"EPYC_D9_ENFORCE\", \"\").strip() == \"1\":",
+        "+        _print_refusal(guarded, _ACK_HOWTO.replace(",
+        "+            \"To proceed,\", \"This is the commit-msg hook, judging the exact index being committed. To proceed,\"))",
+        "+        return 1",
+        "+    # Advisory since RATIFY-20261204-CEREMONY-CUT: the ack was a line any committer could type,",
+        "+    # so refusing added a step without adding a check. EPYC_D9_ENFORCE=1 restores the refusal.",
+        "+    print(\"D9 notice: this commit changes the loop plane (\" + \", \".join(sorted(guarded)[:3])",
+        "+          + (\"\u2026\" if len(guarded) > 3 else \"\") + \"); no ack required.\", file=sys.stderr)",
+        "+    return 0",
+        " ",
+        " ",
+        " # --------------------------------------------------------------------------------------"
+      ]
+    },
+    {
+      "lines_added": 8,
+      "lines_after": 447,
+      "lines_before": 439,
+      "lines_removed": 0,
+      "path": "scripts/hooks/tests/test_d9_loop_plane.py",
+      "sha256_after": "975a15f8b88917cb20f39c427438e890c0dd7ef6e5db7388718986b842d1e4e3",
+      "sha256_before": "5b6f009682cc1e137b7e63877c01b230fcea144de12a8251164e4f682e9ad9a2",
+      "unchanged": false,
+      "unified_diff": [
+        "--- a/scripts/hooks/tests/test_d9_loop_plane.py",
+        "+++ b/scripts/hooks/tests/test_d9_loop_plane.py",
+        "@@ -240,6 +240,7 @@",
+        "     full = dict(os.environ)",
+        "     full.pop(\"EPYC_D9_ACK\", None)",
+        "     full[\"EPYC_HOOK_SRC_DIR\"] = str(REPO_ROOT / \"scripts\" / \"hooks\")",
+        "+    full[\"EPYC_D9_ENFORCE\"] = \"1\"   # these tests exercise the opt-in refusing mode",
+        "     if env:",
+        "         full.update(env)",
+        "     return subprocess.run([\"git\", *args], cwd=cwd, capture_output=True, text=True, env=full)",
+        "@@ -396,6 +397,13 @@",
+        "                                cwd=self.repo, capture_output=True, text=True).stdout.split()",
+        "         self.assertEqual(shown, [DOC])",
+        " ",
+        "+    def test_default_is_advisory_guarded_commit_lands_with_a_notice(self):",
+        "+        self.touch(GUARDED)",
+        "+        self.assertEqual(_try(self.repo, \"add\", GUARDED).returncode, 0)",
+        "+        r = _try(self.repo, \"commit\", \"-q\", \"-m\", \"x\", env={\"EPYC_D9_ENFORCE\": \"\"})",
+        "+        self.assertEqual(r.returncode, 0, r.stderr)",
+        "+        self.assertIn(\"D9 notice\", r.stderr)",
+        "+",
+        "     def test_private_index_guarded_commit_requires_ack(self):",
+        "         env = self._private_index()",
+        "         self.touch(GUARDED)"
+      ]
+    }
+  ],
+  "supersedes": null,
+  "validation": [
+    {
+      "command": "python3 -m pytest -q -p no:cacheprovider scripts/hooks/tests/test_d9_loop_plane.py scripts/governance/tests/test_rule_registry.py",
+      "exit_code": 0,
+      "outcome": "PASS",
+      "output_tail": [
+        "...............................................                          [100%]",
+        "47 passed in 2.52s"
+      ]
+    }
+  ],
+  "verdict": "RATIFIED"
+}

@@ -2,9 +2,9 @@
   "domains": {
     "inference-research-index.md": {
       "blocked": 2,
-      "handoffs": 11,
+      "handoffs": 12,
       "oldest_advance": "2026-12-03",
-      "open": 164
+      "open": 191
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -28,7 +28,7 @@
       "blocked": 8,
       "handoffs": 9,
       "oldest_advance": "2026-12-01",
-      "open": 309
+      "open": 308
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -39,6 +39,49 @@
   },
   "duplicates": {},
   "handoffs": {
+    "amd-upstream-contribution.md": {
+      "blocked": 0,
+      "closed": 2,
+      "guarded": 0,
+      "inflow": {
+        "churn_48h": 0,
+        "churn_7d": 0,
+        "churn_breakdown_48h": {
+          "completed_archive": 0,
+          "removed_declined": 0,
+          "ticked": 0,
+          "transferred_folded": 0
+        },
+        "churn_breakdown_7d": {
+          "completed_archive": 0,
+          "removed_declined": 0,
+          "ticked": 0,
+          "transferred_folded": 0
+        },
+        "closed_48h": 0,
+        "closed_7d": 0,
+        "followup_48h": 0,
+        "followup_7d": 0,
+        "intake_48h": 0,
+        "intake_7d": 0,
+        "open_followup_backed": 27,
+        "open_intake_backed": 0,
+        "recent_churns": [],
+        "recent_followups": [],
+        "recent_intakes": []
+      },
+      "last_advanced": null,
+      "open": 27,
+      "owner_index": "inference-research-index.md",
+      "prune": {
+        "blocker": "open-tasks",
+        "candidate": false,
+        "evidence": null
+      },
+      "row_id": "INF-88",
+      "state": "active",
+      "total": 29
+    },
     "autokernel-akx-program.md": {
       "archived_closed": 153,
       "blocked": 0,
@@ -468,7 +511,7 @@
         "closed_48h": 8,
         "closed_7d": 23,
         "followup_48h": 0,
-        "followup_7d": 9,
+        "followup_7d": 5,
         "intake_48h": 2,
         "intake_7d": 3,
         "open_followup_backed": 63,
@@ -1555,8 +1598,8 @@
     "engineering-hygiene-backlog.md": {
       "archived_closed": 317,
       "blocked": 0,
-      "closed": 355,
-      "closed_in_file": 38,
+      "closed": 356,
+      "closed_in_file": 39,
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
@@ -1579,7 +1622,7 @@
         "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 2,
-        "open_followup_backed": 35,
+        "open_followup_backed": 34,
         "open_intake_backed": 0,
         "recent_churns": [
           {
@@ -1683,7 +1726,7 @@
         ]
       },
       "last_advanced": "2026-12-02",
-      "open": 35,
+      "open": 34,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -4487,12 +4530,12 @@
   },
   "retired_inflows": [
     {
-      "churn_48h": 12,
+      "churn_48h": 11,
       "churn_7d": 48,
       "churn_breakdown_48h": {
         "completed_archive": 0,
         "removed_declined": 1,
-        "ticked": 10,
+        "ticked": 9,
         "transferred_folded": 1
       },
       "churn_breakdown_7d": {
@@ -4501,7 +4544,7 @@
         "ticked": 45,
         "transferred_folded": 1
       },
-      "closed_48h": 10,
+      "closed_48h": 9,
       "closed_7d": 45,
       "followup_48h": 1,
       "followup_7d": 17,
@@ -4707,7 +4750,7 @@
       "closed_48h": 0,
       "closed_7d": 137,
       "followup_48h": 0,
-      "followup_7d": 6,
+      "followup_7d": 5,
       "intake_48h": 0,
       "intake_7d": 0,
       "open_followup_backed": 0,
@@ -4986,7 +5029,7 @@
       "handoff": "numa-placement-and-contention.md",
       "id": "INF-45",
       "index": "inference-research-index.md",
-      "line": 23,
+      "line": 24,
       "next_action": "Run POST1129-NUMA-TOPOLOGY Q38FN/A3B 96T sweep; update placement rules in contention_matrix.yaml",
       "track": "numa placement and contention program"
     },
@@ -4995,7 +5038,7 @@
       "handoff": "speculative-decoding.md",
       "id": "INF-50",
       "index": "inference-research-index.md",
-      "line": 24,
+      "line": 25,
       "next_action": "Advance SPEC-PIT.1, CAFE-3 & CAFE-4 MI210 HIP arm (POST1129-CPU-SPECDEC-RECAL closed; update model_registry.yaml)",
       "track": "speculative decoding mtp refresh"
     },
@@ -5006,7 +5049,7 @@
       "handoff": "long-context-program.md",
       "id": "INF-59",
       "index": "inference-research-index.md",
-      "line": 25,
+      "line": 26,
       "next_action": "Run YARN-NATIVE-WINDOW-GATE; then the REPL-EMB-A7 file + bounded-read probe (harness-program.md); \u2265256k YaRN parked until C8-1",
       "track": "yarn context extension research"
     },
@@ -5029,7 +5072,7 @@
       "handoff": "cpu-decode-roofline-program.md",
       "id": "INF-70",
       "index": "inference-research-index.md",
-      "line": 19,
+      "line": 20,
       "next_action": "C27-r7-cpu-final (d8e3ccea4) PROMOTED in v11 (32a68f07a, 2026-12-03); remaining open boxes are RT-7/post-v11",
       "track": "cpu decode roofline program"
     },
@@ -5040,7 +5083,7 @@
       "handoff": "deepseek-v41-flash-evaluation.md",
       "id": "INF-77",
       "index": "inference-research-index.md",
-      "line": 20,
+      "line": 21,
       "next_action": "Finish C24-MOE-CACHE-CPUSHARE-SMOKE paired verdict (POST1129-DS41-RECHECK & MOE-CACHE-KEEP-ELDR-1 CLOSED)",
       "track": "deepseek v41 flash evaluation"
     },
@@ -5049,7 +5092,7 @@
       "handoff": "speech-and-multimodal.md",
       "id": "INF-79",
       "index": "inference-research-index.md",
-      "line": 21,
+      "line": 22,
       "next_action": "Run live STT5 FLEURS/MUSAN/AA arms (offline WER scorer qualified), STT3 whisper acceptance & STT7 predictions",
       "track": "conversation stack (speech)"
     },
@@ -5058,7 +5101,7 @@
       "handoff": "quantization-and-low-bit.md",
       "id": "INF-80",
       "index": "inference-research-index.md",
-      "line": 22,
+      "line": 23,
       "next_action": "Run EXL3-LB1b-C23, EXL3-4 MFMA, GGUF-RECIPE-REFTRACES & static K-mean subtraction implementation",
       "track": "exl3 cpu mi210 implementation"
     },
@@ -5084,6 +5127,18 @@
       "line": 18,
       "next_action": "production-consolidated-v11 (32a68f07a/b10944) PROMOTED & LIVE 2026-12-03; run V11-POST-PADDLE, V11-MI210-PREFILL-RUNBOOK & v12 CH-18",
       "track": "v11 promotion checklist"
+    },
+    "INF-88": {
+      "deps": [
+        "INF-65",
+        "INF-70"
+      ],
+      "handoff": "amd-upstream-contribution.md",
+      "id": "INF-88",
+      "index": "inference-research-index.md",
+      "line": 19,
+      "next_action": "Run AMD-UP-0 source and overlap preflight, then first-wave scouts AMD-UP-1, AMD-UP-2, AMD-UP-4",
+      "track": "amd upstream contribution and collaboration"
     },
     "PIP-04": {
       "deps": [

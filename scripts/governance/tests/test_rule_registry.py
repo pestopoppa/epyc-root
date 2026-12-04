@@ -25,11 +25,11 @@ class Live(unittest.TestCase):
     def test_live_registry_checks_clean(self):
         self.assertEqual(rr.main(["--check", "--root", str(ROOT)]), 0)
 
-    def test_region_claim_hook_is_registered_hard(self):
+    def test_containment_hook_is_registered_hard(self):
         reg = rr.load(ROOT)
-        row = next(r for r in reg["rules"] if r["id"] == "INF-REGION-CLAIM")
+        row = next(r for r in reg["rules"] if r["id"] == "FS-CONTAINMENT")
         self.assertEqual(row["enforcement_class"], "hard")
-        self.assertIn("scripts/hooks/check_inference_region_claim.sh",
+        self.assertIn("scripts/hooks/check_filesystem_containment.sh",
                       [p["path"] for p in row["enforcement_points"]])
 
     def test_every_class_present(self):
@@ -93,14 +93,14 @@ class Mutations(unittest.TestCase):
 
     def test_unwired_hook_point(self):
         reg = copy.deepcopy(self.reg)
-        r = next(r for r in reg["rules"] if r["id"] == "INF-REGION-CLAIM")
-        r["enforcement_points"][0]["matcher"] = "Write|Edit"
+        r = next(r for r in reg["rules"] if r["id"] == "FS-CONTAINMENT")
+        r["enforcement_points"][0]["matcher"] = "NoSuchTool"
         self.assertTrue(any("not wired" in e for e in self.errs(reg)))
 
     def test_unregistered_hook_in_settings(self):
         reg = copy.deepcopy(self.reg)
-        reg["rules"] = [r for r in reg["rules"] if r["id"] != "INF-REGION-CLAIM"]
-        self.assertTrue(any("unregistered hook" in e and "check_inference_region_claim" in e
+        reg["rules"] = [r for r in reg["rules"] if r["id"] != "FS-CONTAINMENT"]
+        self.assertTrue(any("unregistered hook" in e and "check_filesystem_containment" in e
                             for e in self.errs(reg)))
 
     def test_missing_point_path(self):

@@ -1,0 +1,135 @@
+{
+  "constitution_clause": "MEASUREMENT.md \u00a75 \u2014 Consolidated apply-time ratification: the human signs ONCE over protocol + evidence hashes + validation results + exact state diff; and \u00a75 (2026-08-02) \u2014 evidence must be DURABLE, not merely hashed.",
+  "emitted_at_utc": "2026-12-04T14:17:26Z",
+  "evidence": [],
+  "evidence_durability_checker": {
+    "path": "/mnt/raid0/llm/epyc-inference-research/scripts/validate/check_evidence_durability.py",
+    "sha256": "203ad93a7ef73314705cce3b1b0a884e7f8f03cc942a1d4395233ea7af55f159"
+  },
+  "git_head_at_emit": "a093fbf76ccaf9689f911998a4f7ab5ce2c702e7",
+  "git_head_before": "a093fbf76ccaf9689f911998a4f7ab5ce2c702e7",
+  "operator": "Daniele",
+  "protocol_id": "RESET-20261129-HUMAN-ONLY",
+  "ratification_id": "RATIFY-20261204-CHAMPION-TRACKS-REBASE",
+  "ratify_script": {
+    "exists": true,
+    "path": "scripts/operator/ratify_20261204_champion_tracks_and_rebase.sh",
+    "sha256": "bfc1dc3d38954ffd1c098f61254562f2d71bccb848bee133322b72cff461fc84"
+  },
+  "receipt_version": "1.0",
+  "repo_root": "/workspace",
+  "sections": {
+    "coherence": {
+      "data": {
+        "agents/shared/OPERATING_CONSTRAINTS.md": {
+          "declared_restructure": [],
+          "replaced": [],
+          "torn": []
+        }
+      },
+      "detail": [],
+      "verdict": "PASS"
+    },
+    "evidence": {
+      "data": null,
+      "detail": [
+        "no evidence cited, declared reason: Operator policy decisions of 2026-12-04 on kernel lineage; no measurement claim. Context: handoffs/active/amd-upstream-contribution.md (INF-88)"
+      ],
+      "verdict": "PASS"
+    },
+    "operator": {
+      "data": null,
+      "detail": [
+        "typed operator name: Daniele"
+      ],
+      "verdict": "PASS"
+    },
+    "protocol": {
+      "data": null,
+      "detail": [
+        "protocol id RESET-20261129-HUMAN-ONLY is a clause reference, not a registered protocol name; verified via 2 anchor(s) instead",
+        "anchor present in agents/shared/OPERATING_CONSTRAINTS.md: - **Device tracks are one lineage, not two champions**",
+        "anchor present in agents/shared/OPERATING_CONSTRAINTS.md: - **The upstream rebase happens once per cycle, right after a promotio"
+      ],
+      "verdict": "PASS"
+    },
+    "state_diff": {
+      "data": null,
+      "detail": [],
+      "verdict": "PASS"
+    },
+    "validation": {
+      "data": null,
+      "detail": [],
+      "verdict": "PASS"
+    }
+  },
+  "state_diff": [
+    {
+      "lines_added": 14,
+      "lines_after": 891,
+      "lines_before": 877,
+      "lines_removed": 0,
+      "path": "agents/shared/OPERATING_CONSTRAINTS.md",
+      "sha256_after": "3f75ac7601ba01b3514e3bfd8fc805dbdec604961a0910fbf5776f0500244ec6",
+      "sha256_before": "9099abf9ba3e65e710825c0495ecfb8456cb8bcb27d8e9a87a770256950db0c3",
+      "unchanged": false,
+      "unified_diff": [
+        "--- a/agents/shared/OPERATING_CONSTRAINTS.md",
+        "+++ b/agents/shared/OPERATING_CONSTRAINTS.md",
+        "@@ -288,6 +288,20 @@",
+        " - **A champion exists so that promotion is \"take the one precompiled branch\"** \u2014 never a hunt",
+        "   across worktrees. Whatever is not merged into its tree's champion does not exist at promotion",
+        "   time.",
+        "+- **Device tracks are one lineage, not two champions** (operator 2026-12-04). The operator may",
+        "+  run parallel kernel sessions split by device on the same tree (today: one pure-CPU, one",
+        "+  pure-GPU plus experimental hybrid kernels). Each keeps its own track branch on the current",
+        "+  frozen production state, and the tracks are unified into the ONE champion candidate, which is",
+        "+  validated as a whole before promotion (v11 = `C27-r20-GPU` + `C27-r7-cpu-final`). A track is",
+        "+  not a second champion; a branch never unified into the candidate does not exist at promotion",
+        "+  time.",
+        "+- **The upstream rebase happens once per cycle, right after a promotion** (operator 2026-12-04).",
+        "+  The first act after promotion N is to rebase that production state onto current upstream, on",
+        "+  its own branch, and validate it as its own version with no feature change mixed in; it is",
+        "+  promoted like any other version and the next cycle's tracks start from it. Never rebase onto",
+        "+  upstream mid-cycle, inside a candidate, or on a frozen tree, and no session rebases its own",
+        "+  branches onto upstream. Work left outside the promoted champion is forward-ported onto the",
+        "+  rebased base afterwards, one feature per commit.",
+        " - **Enforced in code, not memory**: `autokernel.loop.run` refuses to start if its worktree or",
+        "   anchor provenance disagrees with the champion branch tip. Do not bypass or weaken that",
+        "   refusal; a run that cannot prove its anchor is the champion is run 18/19/20 again."
+      ]
+    }
+  ],
+  "supersedes": null,
+  "validation": [
+    {
+      "command": "python3 scripts/handoffs/index_state.py --check",
+      "exit_code": 0,
+      "outcome": "PASS",
+      "output_tail": [
+        "    80/102  a=8 b=9 c=39 d=5 e=22 f=31 h=4 s=51 deepseek-v41-flash-evaluation.md",
+        "    17/37   a=1 b=1 c=5 d=2 e=8 f=5 h=2 s=5 engineering-hygiene-backlog.md",
+        "    23/34   a=7 b=3 c=10 d=2 e=12 f=2 h=5 s=11 eval-tower-program.md",
+        "    86/114  a=6 b=9 c=37 d=10 e=48 f=24 h=14 s=40 harness-program.md",
+        "    10/11   b=1 d=2 e=8 f=4 h=8          kernel-champion-and-promotion.md",
+        "     1/2    e=1 h=1                      knowledge-pipelines.md",
+        "    79/94   a=8 b=7 c=41 d=7 e=55 f=23 h=7 s=44 kv-cache-program.md",
+        "    30/35   a=2 c=14 d=3 e=17 f=5 h=21 s=12 long-context-program.md",
+        "    19/27   a=1 c=7 d=4 e=13 f=1 h=4 s=7 memory-program.md",
+        "    31/36   a=4 b=6 c=19 d=1 e=12 f=1 h=3 s=18 model-evaluation-queue.md",
+        "     4/7    c=1 e=3                      numa-placement-and-contention.md",
+        "    17/24   a=2 b=1 c=8 d=1 e=7 f=4 h=3 s=9 quantization-and-low-bit.md",
+        "    11/20   c=7 e=4 h=2 s=8              reviewer-control-plane.md",
+        "     3/3    b=1 c=1 e=3 h=1              rocm-kernel-authoring.md",
+        "    43/57   a=2 b=6 c=13 d=3 e=34 f=9 h=6 s=19 routing-program.md",
+        "    20/23   b=4 c=7 d=1 e=13 f=2 h=9 s=4 speculative-decoding.md",
+        "    33/49   a=8 b=10 c=8 d=2 e=18 f=4 h=1 s=13 speech-and-multimodal.md",
+        "    13/21   a=3 b=1 c=5 d=3 e=8 f=2 h=4 s=5 stack-lifecycle-program.md",
+        "     3/4    a=1 c=2 d=1 s=2              thesis-experiment-orchestrator-vs-strongest-model.md",
+        "     4/4    a=1 c=1 d=1 e=2 f=1 h=2 s=2  v11-promotion-checklist.md"
+      ]
+    }
+  ],
+  "verdict": "RATIFIED"
+}

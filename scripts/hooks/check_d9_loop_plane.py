@@ -504,9 +504,15 @@ def git_hook_main(phase: str, msg_file: str | None) -> int:
         return 0
     if os.environ.get("EPYC_D9_ACK", "").strip() or _message_has_ack(msg_file):
         return 0
-    _print_refusal(guarded, _ACK_HOWTO.replace(
-        "To proceed,", "This is the commit-msg hook, judging the exact index being committed. To proceed,"))
-    return 1
+    if os.environ.get("EPYC_D9_ENFORCE", "").strip() == "1":
+        _print_refusal(guarded, _ACK_HOWTO.replace(
+            "To proceed,", "This is the commit-msg hook, judging the exact index being committed. To proceed,"))
+        return 1
+    # Advisory since RATIFY-20261204-CEREMONY-CUT: the ack was a line any committer could type,
+    # so refusing added a step without adding a check. EPYC_D9_ENFORCE=1 restores the refusal.
+    print("D9 notice: this commit changes the loop plane (" + ", ".join(sorted(guarded)[:3])
+          + ("…" if len(guarded) > 3 else "") + "); no ack required.", file=sys.stderr)
+    return 0
 
 
 # --------------------------------------------------------------------------------------

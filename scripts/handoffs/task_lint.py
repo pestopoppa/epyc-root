@@ -346,7 +346,7 @@ def run_dispatch(paths, as_json=False):
 # HANDOFF_BOX_GATE overrides: default (per-rule table below) | warn (everything warns) | off | enforce (a and f fail).
 # ---------------------------------------------------------------------------------------------------------------------
 DIFF_GATE_ENV = 'HANDOFF_BOX_GATE'
-DIFF_GATE_DEFAULT = 'default'  # restored in Stage B after the S1/S1b touched-box fix (tests: test_handoff_standard_b.py)
+DIFF_GATE_DEFAULT = 'warn'  # operator 2026-12-04: advisory by default; HANDOFF_BOX_GATE=default|enforce restores blocking
 # Rule k (task-brief layer P2, operator amendment 2026-11-20: EVERY box must have a brief). Rolled out like rule a:
 #   k          touched open box has no brief sidecar (handoffs/active/briefs/<ID>.md) or no ID to key one: WARN first
 #   k-mismatch the brief's box_text_sha != the box's text_sha (box text changed / brief for another box):  FAILS

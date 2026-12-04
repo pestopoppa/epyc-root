@@ -53,6 +53,16 @@
       "to": "INF-65"
     },
     {
+      "from": "INF-88",
+      "kind": "dep",
+      "to": "INF-65"
+    },
+    {
+      "from": "INF-88",
+      "kind": "dep",
+      "to": "INF-70"
+    },
+    {
       "from": "PIP-04",
       "kind": "dep",
       "to": "INF-83"
@@ -203,15 +213,15 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-04T14:56:19Z",
-  "head_sha": "25a43c7726ea0718cf3dac19bcabb92a15795020",
+  "generated_at": "2026-12-04T15:09:39Z",
+  "head_sha": "0c06a611ce722074cb1011be2a2a20f1028460db",
   "inflow_summary": {
-    "churn_48h": 387,
+    "churn_48h": 386,
     "churn_7d": 1141,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 98,
-      "ticked": 246,
+      "ticked": 245,
       "transferred_folded": 43
     },
     "churn_breakdown_7d": {
@@ -220,10 +230,10 @@
       "ticked": 680,
       "transferred_folded": 43
     },
-    "closed_48h": 246,
+    "closed_48h": 245,
     "closed_7d": 965,
     "followup_48h": 40,
-    "followup_7d": 128,
+    "followup_7d": 124,
     "intake_48h": 46,
     "intake_7d": 143,
     "retired_churn_48h": [
@@ -231,13 +241,13 @@
         "completed_archive": 0,
         "date": "2026-12-03",
         "dest_state": "completed",
-        "exits": 12,
+        "exits": 11,
         "file": "handoffs/active/rocm-kernel-authoring.md",
         "id": "INF-03",
         "removed_declined": 1,
         "sha": "6fb4c5dddc152c6bbe0362f85e58d265b7f5540a",
         "slug": "rocm-kernel-authoring",
-        "ticked": 10,
+        "ticked": 9,
         "transferred_folded": 1
       }
     ],
@@ -1151,7 +1161,7 @@
         "source": "file",
         "tier": 5,
         "tier_name": "T5 inference ready",
-        "unblocks": 9,
+        "unblocks": 10,
         "unblocks_rows": [
           "EVL-49",
           "INF-62",
@@ -1501,7 +1511,7 @@
         "source": "file",
         "tier": 0,
         "tier_name": "T0 inference-prep",
-        "unblocks": 9,
+        "unblocks": 10,
         "unblocks_rows": [
           "INF-62",
           "INF-65",
@@ -1933,7 +1943,7 @@
         "source": "file",
         "tier": 5,
         "tier_name": "T5 inference ready",
-        "unblocks": 8,
+        "unblocks": 9,
         "unblocks_rows": [
           "INF-66",
           "INF-73",
@@ -2180,7 +2190,7 @@
         "source": "file",
         "tier": 4,
         "tier_name": "T4 inference live",
-        "unblocks": 0,
+        "unblocks": 1,
         "unblocks_rows": [
           "INF-72",
           "INF-73",
@@ -2990,7 +3000,7 @@
       "last_advanced": "2026-12-03",
       "next_action": "Run AKX-P2d W3 CPU floor, AKX-P3a confirmation rows (post-hold) & AKX-ALL-3..34",
       "open": 13,
-      "priority": 0.0073,
+      "priority": 0.0071,
       "priority_basis": {
         "campaign": 0,
         "source": "heuristic",
@@ -3118,7 +3128,7 @@
       "last_advanced": "2026-12-03",
       "next_action": "production-consolidated-v11 (32a68f07a/b10944) PROMOTED & LIVE 2026-12-03; run V11-POST-PADDLE, V11-MI210-PREFILL-RUNBOOK & v12 CH-18",
       "open": 3,
-      "priority": 0.0428,
+      "priority": 0.0424,
       "priority_basis": {
         "campaign": 0,
         "source": "heuristic",
@@ -3128,6 +3138,60 @@
       "readiness": "blocked",
       "state": "active",
       "track": "v11 promotion checklist"
+    },
+    {
+      "age_days": null,
+      "blocked": 0,
+      "blocked_by": [
+        "INF-65",
+        "INF-70"
+      ],
+      "closed": 2,
+      "dispatchable": 27,
+      "domain": "inference-research",
+      "guarded": 0,
+      "handoff": "amd-upstream-contribution.md",
+      "id": "INF-88",
+      "inflow": {
+        "churn_48h": 0,
+        "churn_7d": 0,
+        "churn_breakdown_48h": {
+          "completed_archive": 0,
+          "removed_declined": 0,
+          "ticked": 0,
+          "transferred_folded": 0
+        },
+        "churn_breakdown_7d": {
+          "completed_archive": 0,
+          "removed_declined": 0,
+          "ticked": 0,
+          "transferred_folded": 0
+        },
+        "closed_48h": 0,
+        "closed_7d": 0,
+        "followup_48h": 0,
+        "followup_7d": 0,
+        "intake_48h": 0,
+        "intake_7d": 0,
+        "open_followup_backed": 27,
+        "open_intake_backed": 0,
+        "recent_churns": [],
+        "recent_followups": [],
+        "recent_intakes": []
+      },
+      "last_advanced": null,
+      "next_action": "Run AMD-UP-0 source and overlap preflight, then first-wave scouts AMD-UP-1, AMD-UP-2, AMD-UP-4",
+      "open": 27,
+      "priority": 0.0071,
+      "priority_basis": {
+        "campaign": 0,
+        "source": "heuristic",
+        "unblocks": 0
+      },
+      "priority_rank": 26,
+      "readiness": "blocked",
+      "state": "active",
+      "track": "amd upstream contribution and collaboration"
     },
     {
       "age_days": 4,
@@ -3393,7 +3457,7 @@
         "closed_48h": 8,
         "closed_7d": 23,
         "followup_48h": 0,
-        "followup_7d": 9,
+        "followup_7d": 5,
         "intake_48h": 2,
         "intake_7d": 3,
         "open_followup_backed": 63,
@@ -4101,7 +4165,7 @@
       "last_advanced": "2026-12-03",
       "next_action": "Run TASKFLOW-STAGE1 comparison & apply AKPL-P1/P5/P6 + compute-guard/estimator after operator D9-ack",
       "open": 19,
-      "priority": 0.0073,
+      "priority": 0.0071,
       "priority_basis": {
         "campaign": 0,
         "source": "heuristic",
@@ -4117,9 +4181,9 @@
       "archived_closed": 317,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 355,
-      "closed_in_file": 38,
-      "dispatchable": 35,
+      "closed": 356,
+      "closed_in_file": 39,
+      "dispatchable": 34,
       "domain": "routing-and-optimization",
       "guarded": 0,
       "handoff": "engineering-hygiene-backlog.md",
@@ -4145,7 +4209,7 @@
         "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 2,
-        "open_followup_backed": 35,
+        "open_followup_backed": 34,
         "open_intake_backed": 0,
         "recent_churns": [
           {
@@ -4250,7 +4314,7 @@
       },
       "last_advanced": "2026-12-02",
       "next_action": "Land agent_hygiene_lint after D9-ack (all 7/7 LOOP-63..69 orchestrator refactors merged & closed)",
-      "open": 35,
+      "open": 34,
       "priority": 0.8844,
       "priority_basis": {
         "basis": "T5 inference-ready best open item (I): LOOP-25 \u2014 disk forecast in the depth alarm. Project free space from the ARMED and READY `e",
@@ -5353,13 +5417,14 @@
     "open_rows_missing_from_file": [
       "INF-82",
       "INF-83",
+      "INF-88",
       "RTG-100"
     ],
     "order": "per node, priority_basis.source says which won. file/override: the operator's ordering method (tier + rank in backlog-priority.json). heuristic: has open work > CURRENT-CAMPAIGN.md membership (2 newest block, 1 older) > rows transitively gated via dep edges > ready before blocked; heuristic rows sit below file rows",
     "priority": "0.0 lowest .. 1.0 highest, mid-rank percentile; priority_rank 1 = highest",
     "sources": {
       "file": 24,
-      "heuristic": 3,
+      "heuristic": 4,
       "override": 0
     },
     "tiers": {
@@ -5374,7 +5439,7 @@
     }
   },
   "readiness_counts": {
-    "blocked": 11,
+    "blocked": 12,
     "no_open": 0,
     "ready": 16
   },

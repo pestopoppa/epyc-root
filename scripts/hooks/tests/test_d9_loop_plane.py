@@ -240,6 +240,7 @@ def _try(cwd: Path, *args: str, env: dict | None = None) -> subprocess.Completed
     full = dict(os.environ)
     full.pop("EPYC_D9_ACK", None)
     full["EPYC_HOOK_SRC_DIR"] = str(REPO_ROOT / "scripts" / "hooks")
+    full["EPYC_D9_ENFORCE"] = "1"   # these tests exercise the opt-in refusing mode
     if env:
         full.update(env)
     return subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True, env=full)
@@ -395,6 +396,13 @@ class D9GitHookModeTest(unittest.TestCase):
         shown = subprocess.run(["git", "show", "--name-only", "--format=", "HEAD"],
                                cwd=self.repo, capture_output=True, text=True).stdout.split()
         self.assertEqual(shown, [DOC])
+
+    def test_default_is_advisory_guarded_commit_lands_with_a_notice(self):
+        self.touch(GUARDED)
+        self.assertEqual(_try(self.repo, "add", GUARDED).returncode, 0)
+        r = _try(self.repo, "commit", "-q", "-m", "x", env={"EPYC_D9_ENFORCE": ""})
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("D9 notice", r.stderr)
 
     def test_private_index_guarded_commit_requires_ack(self):
         env = self._private_index()

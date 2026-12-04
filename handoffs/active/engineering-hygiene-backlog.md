@@ -138,8 +138,11 @@
 ## Track: amd-ai-lab-website-publication
 
 ### Backlog
-- [ ] **WEB-1 — operator publication choice:** provide the contact destination (email, booking link, or contact page) and confirm the reviewed page is ready for public GitHub Pages launch. Recommendation: use a dedicated contact email unless a booking flow already exists. This choice is needed to make the services section actionable and to fix the public launch point.
+- [x] **WEB-1 — operator publication choice:** provide the contact destination (email, booking link, or contact page) and confirm the reviewed page is ready for public GitHub Pages launch. Recommendation: use a dedicated contact email unless a booking flow already exists. This choice is needed to make the services section actionable and to fix the public launch point.
   - *(workspace-f2 audit 2026-11-09.)* Operator decided 2026-11-09: hold launch; the site stays private and WEB-2 stays gated.
+  - 2026-12-04: operator lifted the hold and chose the contact destinations (email, X profile, `epyc-root` on GitHub). `epyc-web` made public after a clean full-history scan; footer links and MIT LICENSE landed in `epyc-web@bc43580`.
+  - 2026-12-04 (WEB-2 progress): GitHub Pages enabled from `main`; https://pestopoppa.github.io/epyc-web/ verified HTTP 200 with no internal paths in the served page. Custom domain: see next note.
+  - 2026-12-04 (WEB-2 progress): operator added the `amd-lab` CNAME; custom domain set on Pages. https://amd-lab.pestopoppa.com/ verified HTTP 200 with an approved certificate and enforced HTTPS; http and the old github.io address both 301 to it. 2026-12-04 later: site renamed PestoPoppa Inference Lab with a non-affiliation notice (`epyc-web@84373ba`) and moved to `epyc.pestopoppa.com`; the `amd-lab` subdomain is retired. Remaining for WEB-2: responsive-layout check in a real browser (Playwright is not installed in the agent environment).
       · section: Next actions
 - [ ] **WEB-2 — publish the reviewed snapshot:** configure GitHub Pages for the private `epyc-web` repo under the available plan, verify its public URL, connect the GoDaddy domain, then check HTTPS, links, responsive layout, and that no private research paths or credentials are exposed.
       · section: Next actions
