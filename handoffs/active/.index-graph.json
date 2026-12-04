@@ -203,25 +203,25 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-04T13:34:07Z",
-  "head_sha": "5cfe8f7f587614c7c6c5bceabbeb05ee1350dc6b",
+  "generated_at": "2026-12-04T13:42:04Z",
+  "head_sha": "6fc56a456b085d35101623075d4ea7693cf1e602",
   "inflow_summary": {
-    "churn_48h": 390,
-    "churn_7d": 1139,
+    "churn_48h": 387,
+    "churn_7d": 1140,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 97,
-      "ticked": 250,
+      "ticked": 247,
       "transferred_folded": 43
     },
     "churn_breakdown_7d": {
       "completed_archive": 285,
       "removed_declined": 132,
-      "ticked": 679,
+      "ticked": 680,
       "transferred_folded": 43
     },
-    "closed_48h": 250,
-    "closed_7d": 964,
+    "closed_48h": 247,
+    "closed_7d": 965,
     "followup_48h": 40,
     "followup_7d": 128,
     "intake_48h": 46,
@@ -1752,22 +1752,22 @@
       "handoff": "kernel-champion-and-promotion.md",
       "id": "INF-65",
       "inflow": {
-        "churn_48h": 7,
-        "churn_7d": 37,
+        "churn_48h": 8,
+        "churn_7d": 38,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 32,
+          "ticked": 33,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 32,
+        "closed_48h": 6,
+        "closed_7d": 33,
         "followup_48h": 0,
         "followup_7d": 19,
         "intake_48h": 0,
@@ -1775,6 +1775,15 @@
         "open_followup_backed": 7,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-04",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "6fc56a456b085d35101623075d4ea7693cf1e602",
+            "text": "CH-19 \u2014 Screen the dead iqk_moe_fused_up_gate hook as a default-off fused MoE up+gate+SwiGLU nod\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-04",
             "dest": null,
@@ -1837,15 +1846,6 @@
             "sha": "1fe911301549c91caa9c1595e1199b7ddca1d429",
             "text": "[inference] Gate the C22 MUL_MAT_ID token-tiling fix (`a6d2fd281`, branch `llama.cpp-experimenta\u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-01",
-            "dest": null,
-            "id": "MMVF-I64-OFFSET",
-            "kind": "ticked",
-            "sha": "b9690a1b16639ec35b0621ecf10519c30f26a05b",
-            "text": "[inference] Gate the two MMVF fixes already committed on fork branch llama.cpp-experimental-c22-\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -2201,9 +2201,9 @@
       "blocked_by": [
         "RTG-58"
       ],
-      "closed": 220,
-      "closed_in_file": 108,
-      "dispatchable": 18,
+      "closed": 221,
+      "closed_in_file": 109,
+      "dispatchable": 17,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "deepseek-v41-flash-evaluation.md",
@@ -2230,7 +2230,7 @@
         "intake_48h": 6,
         "intake_7d": 10,
         "open_followup_backed": 6,
-        "open_intake_backed": 12,
+        "open_intake_backed": 11,
         "recent_churns": [
           {
             "date": "2026-12-04",
@@ -2384,7 +2384,7 @@
       },
       "last_advanced": "2026-12-04",
       "next_action": "Finish C24-MOE-CACHE-CPUSHARE-SMOKE paired verdict (POST1129-DS41-RECHECK & MOE-CACHE-KEEP-ELDR-1 CLOSED)",
-      "open": 18,
+      "open": 17,
       "priority": 0.6069,
       "priority_basis": {
         "basis": "T6 inference-ready best open item (I): DS41-W5d \u2014 1017 baseline + MUL_MAT_ID premise microbench (operator choice \"1017-only + mic",
@@ -3376,12 +3376,12 @@
       "handoff": "autopilot-program.md",
       "id": "RTG-02",
       "inflow": {
-        "churn_48h": 10,
+        "churn_48h": 9,
         "churn_7d": 25,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 9,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3390,7 +3390,7 @@
           "ticked": 23,
           "transferred_folded": 0
         },
-        "closed_48h": 9,
+        "closed_48h": 8,
         "closed_7d": 23,
         "followup_48h": 0,
         "followup_7d": 9,
@@ -4860,12 +4860,12 @@
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 27,
+        "churn_48h": 24,
         "churn_7d": 67,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 10,
+          "ticked": 7,
           "transferred_folded": 12
         },
         "churn_breakdown_7d": {
@@ -4874,7 +4874,7 @@
           "ticked": 34,
           "transferred_folded": 12
         },
-        "closed_48h": 10,
+        "closed_48h": 7,
         "closed_7d": 46,
         "followup_48h": 12,
         "followup_7d": 27,

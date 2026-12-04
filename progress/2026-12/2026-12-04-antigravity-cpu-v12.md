@@ -33,3 +33,4 @@
 - Open progress logged: DS41-CONF.1 (d=1 512r AUC 0.8788; n_max=4 queued), DS41-CED.1 (spike bee9ade4a; checkpoint run OOM 137), DS41-W8b (8a1ebf912; RSS 2.00x->1.00x; live VmHWM A/B queued), CH-19 (2cf4169d9; offline gate PASS; A3B live screen queued).
 - P6 CPU-only DS41-VERIFY-0-LIVE-COST-CALIB-1 fixed sweep (`epyc-inference-research@5fcc53d9b`, 12 arms x 10 reps): box stays `[ ]`; all DSpark arms futile, verdict INCONCLUSIVE_CV_GATE (d32k d1/d2 contention); S1 MI210 hybrid arm pending.
 - CH-19 [x] closure, DECLINE_KEEP_DEFAULT_OFF (`epyc-inference-research@0e550a852`): live 48T A3B tg128 -3.08%, pp512 -0.88%; lever stays default-OFF.
+- DS41-CONF.1 [x] closed 2026-12-04 S2: `opens_cost_aware_truncation` (main delta=+0.3176, holdout delta=+0.2961; both clear +0.05; `epyc-inference-research@2c200a1e3` `data/ds41-verify-20261204/ds41_conf1_multipos_report.json`). [belief: cc]

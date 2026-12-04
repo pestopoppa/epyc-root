@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 11,
       "oldest_advance": "2026-12-03",
-      "open": 165
+      "open": 164
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -451,12 +451,12 @@
       "closed_in_file": 19,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 10,
+        "churn_48h": 9,
         "churn_7d": 25,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 9,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -465,7 +465,7 @@
           "ticked": 23,
           "transferred_folded": 0
         },
-        "closed_48h": 9,
+        "closed_48h": 8,
         "closed_7d": 23,
         "followup_48h": 0,
         "followup_7d": 9,
@@ -1363,8 +1363,8 @@
     "deepseek-v41-flash-evaluation.md": {
       "archived_closed": 112,
       "blocked": 0,
-      "closed": 220,
-      "closed_in_file": 108,
+      "closed": 221,
+      "closed_in_file": 109,
       "guarded": 0,
       "inflow": {
         "churn_48h": 91,
@@ -1388,7 +1388,7 @@
         "intake_48h": 6,
         "intake_7d": 10,
         "open_followup_backed": 6,
-        "open_intake_backed": 12,
+        "open_intake_backed": 11,
         "recent_churns": [
           {
             "date": "2026-12-04",
@@ -1541,7 +1541,7 @@
         ]
       },
       "last_advanced": "2026-12-04",
-      "open": 18,
+      "open": 17,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1875,12 +1875,12 @@
       "closed_in_file": 50,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 27,
+        "churn_48h": 24,
         "churn_7d": 67,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 10,
+          "ticked": 7,
           "transferred_folded": 12
         },
         "churn_breakdown_7d": {
@@ -1889,7 +1889,7 @@
           "ticked": 34,
           "transferred_folded": 12
         },
-        "closed_48h": 10,
+        "closed_48h": 7,
         "closed_7d": 46,
         "followup_48h": 12,
         "followup_7d": 27,
@@ -2088,22 +2088,22 @@
       "closed_in_file": 22,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 7,
-        "churn_7d": 37,
+        "churn_48h": 8,
+        "churn_7d": 38,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 32,
+          "ticked": 33,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 32,
+        "closed_48h": 6,
+        "closed_7d": 33,
         "followup_48h": 0,
         "followup_7d": 19,
         "intake_48h": 0,
@@ -2111,6 +2111,15 @@
         "open_followup_backed": 7,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-04",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "6fc56a456b085d35101623075d4ea7693cf1e602",
+            "text": "CH-19 \u2014 Screen the dead iqk_moe_fused_up_gate hook as a default-off fused MoE up+gate+SwiGLU nod\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-04",
             "dest": null,
@@ -2173,15 +2182,6 @@
             "sha": "1fe911301549c91caa9c1595e1199b7ddca1d429",
             "text": "[inference] Gate the C22 MUL_MAT_ID token-tiling fix (`a6d2fd281`, branch `llama.cpp-experimenta\u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-01",
-            "dest": null,
-            "id": "MMVF-I64-OFFSET",
-            "kind": "ticked",
-            "sha": "b9690a1b16639ec35b0621ecf10519c30f26a05b",
-            "text": "[inference] Gate the two MMVF fixes already committed on fork branch llama.cpp-experimental-c22-\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [
