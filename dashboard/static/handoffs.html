@@ -1897,10 +1897,26 @@ function topoBindOnce(){
     if(t.closest("button, a, input, select, textarea, label, [data-tpin], .topo-tile, .topo-dag-node, .topo-insp, .topo-doms")) return;
     const sel = window.getSelection && window.getSelection();
     if(sel && !sel.isCollapsed && String(sel).trim()) return;   // don't reset at the end of a text drag-select
-    if(_topoState.spot === "all" && !_topoState.pinned && !_topoState.hover) return;
+    // Always redraw: the canvas can show a stale hover highlight even when the state is already clear.
     _topoState.spot = "all"; _topoState.pinned = null; _topoState.hover = null;
     if(_topoState.g) renderTopoRadar(_topoState.g, _topoState.pipe);
   });
+  // Hovering a card re-renders the SVG, which detaches the card under the cursor so its own
+  // mouseleave never fires and the hover highlight sticks. Clear it from the persistent <svg>
+  // when the pointer moves onto background or leaves the canvas.
+  const dagSvg = $("#topo-dag-svg");
+  if(dagSvg){
+    const clearHover = ()=>{
+      if(_topoState.pinned || !_topoState.hover) return;
+      _topoState.hover = null;
+      if(_topoState.g) renderTopoRadar(_topoState.g, _topoState.pipe);
+    };
+    dagSvg.addEventListener("mouseover", ev=>{
+      if(ev.target instanceof Element && ev.target.closest(".topo-dag-node")) return;
+      clearHover();
+    });
+    dagSvg.addEventListener("mouseleave", clearHover);
+  }
   document.addEventListener("keydown", ev=>{
     if(ev.key === "Escape" && _topoState.pinned){
       _topoState.pinned = null;
@@ -2208,7 +2224,7 @@ function renderTopoRadar(g, PIPE){
       gN.appendChild(svgEl("rect",{x:8 + xi, y:59, width:Math.max(0, barW - xi), height:3.5, rx:1.8, fill:"#8b5cf6", "fill-opacity":"0.75"}));
     }
 
-    gN.addEventListener("mouseenter", ()=>{ if(!_topoState.pinned){ _topoState.hover = n.id; renderTopoRadar(g, PIPE); } });
+    gN.addEventListener("mouseenter", ()=>{ if(!_topoState.pinned && _topoState.hover !== n.id){ _topoState.hover = n.id; renderTopoRadar(g, PIPE); } });
     gN.addEventListener("mouseleave", ()=>{ if(!_topoState.pinned && _topoState.hover === n.id){ _topoState.hover = null; renderTopoRadar(g, PIPE); } });
     gN.addEventListener("click", ev=>{
       ev.stopPropagation();
