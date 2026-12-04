@@ -214,3 +214,12 @@ Single-binary live 48T (`--physcpubind=48-95 --interleave=2,3`, `q8_0` KV) `base
 - **Inkling-2-Mini (NVFP4):** `d=0` `pp512` `171.73 → 329.50` (**+91.9%**), `tg64` flat (`+0.24%`); `d=8192` `pp512` `77.92 → 111.55` (**+43.2%**), `tg64` **-14.13% / -16.30%** (flag to bisect).
 - **DS41-KV.1 offline stop-rule (`ds41_kv1_offline_audit.json`):** **STOP NVFP4 KV arm** — with default Hadamard rotation, NVFP4 NMSE is `1.21–2.10×` worse than `q4_0` across all 3 distributions at equal 4.5 bpw (`q8_0` NMSE `1.4e-5..1.2e-4`).
 - **DS41-VERIFY-3 (P4) CAFE-7 offline contract:** `ds41_cafe7_hybrid_parity_contract.py` + unit tests landed alongside S1 `f19a9f66c` `moe_cache_keep_eldr.py`.
+
+## Addendum (09:42 UTC) — Chains #49/#50 Live 48T + Clean `build-verify` (`aa1a1a1ea`) Ready (`epyc-inference-research@4d187c4d8`)
+
+- **Chain #50 DS41F 3-node (`--interleave=1,2,3`) `f16` vs `q8_0` (`ds41f_kv1_3node_super230_48t_receipt.json`):**
+  - `f16`: `pp512` `94.21 → 157.06 tok/s` (**+66.70%**), `tg64` `10.71 → 12.23 tok/s` (**+14.24%**).
+  - `q8_0`: `pp512` `65.82 → 131.56 tok/s` (**+99.86%**, 2.00×), `tg64` `10.41 → 12.35 tok/s` (**+18.58%** on `super225_core`, beating `f16` at half KV size).
+- **Chain #49 SUPER-230 4-model parity (`super230_4model_parity_receipt.json`):** `qwen38_27b` & `qwen38_flash_next` **96/96** exact tokens (`max_lp_diff 0.052/0.067`), `nemotron_bolt` **79/96** & `inkling_nvfp4` **86/96** (flagged for bisection before any promotion).
+- **Clean DS41-VERIFY binary (`cpu-v12-ds41-verify-clean-20261204@aa1a1a1ea`):** Built `llama-server`, `llama-moe-trace`, `llama-bench` atop P1 `fa6678f4a` with ONLY `W85-01` (0 SIGABRT across 30 reserve + 532 two-segment cases) + `LLAMA_DSPARK_CONF_LOG` (confirmed via `strings`).
+- **Live 48T Handoff Closure Pipeline active on `48-95`:** Chain #51 (P2/P5 native RT-10 recapture) RUNNING NOW → PID-chained Chain #52 (`DS41-CONF.1` 512r+holdout native `LLAMA_DSPARK_CONF_LOG`) → PID-chained Chain #53 (P6 fixed CPU-only calib with `--spec-type draft-dspark`).
