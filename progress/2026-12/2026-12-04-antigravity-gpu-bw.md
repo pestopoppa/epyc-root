@@ -48,3 +48,12 @@
 ### MI210 live status
 - LIVE: SPEC-PIT.1 at 105/128 trajectories in `plain-c0.jsonl` (PID 1584092).
 - Queued directly behind it, zero-gap Wave 9B (5 gates, in order): v12_gdn_mma -> v12_df2_conv_fuse -> spec_conf_2 -> spec_id_noise_2_arm_c -> cs43_1.
+
+## Checkpoint 02:40 UTC — Per-task results (2026-12-04)
+
+- **V12-GDN-MMA-MI210 (`dac329868`, ABBA n=6/arm, EIR `4815d10f7`) -> `REGRESS` (REJECT default-on; keep v11 HIP GDN default):** upstream CDNA2 GDN-MMA (#29353+#31327, `cf351b1f5`) passed 8/8 greedy parity (`1.0` match, `0.0` max_abs_logprob_diff) but lost to our v11 custom HIP GDN kernel on every cell:
+  - Qwen3.8-27B Q8_0: `pp512 1261.80->1238.35 (-1.86%)`, `pp2048 1254.73->1234.61 (-1.60%)`, `pp8192 1218.52->1196.13 (-1.84%)`, `tg128 36.39->36.19 (-0.56%)`.
+  - Qwen3.6-35B-A3B Q8_0: `pp512 2667.42->2517.56 (-5.62%)`, `pp2048 2645.03->2479.64 (-6.25%)`, `tg128 158.81->156.98 (-1.15%)`.
+  - Decision: revert `cf351b1f5` once Wave 9B finishes executing from `s1-postv11-gpu-20261203`. Receipt: `repos/epyc-inference-research/data/c26-campaign-20261130/V12-GDN-MMA-MI210.json`.
+- **V12-DF2-CONV-FUSE-MI210 (`dac329868`) -> `NO_FIRE` (fail-fast in 80s):** `ggml_cuda_ak_df2_conv_try` (`GGML_CUDA_AK_DF2_CONV_FUSE=1`) did not emit its `ak_log_once` firing witness on `np1-rep0-1-ON`. Diagnosing graph node order offline while `SPEC-CONF.2` runs live on MI210 (`0.0s` gap). Receipt: `repos/epyc-inference-research/data/c26-campaign-20261130/V12-DF2-CONV-FUSE-MI210.json`.
+- **SPEC-PIT.1 checkpoint (`8498dd55b`):** `plain-c0` (`128/128`) and `plain-c1` (`128/128`) saved cleanly. Caught `v11` `server-task.h` unconditional `common_chat_parse` throwing HTTP 500 (`Content-only format`) at `T=4.0` (`plain-c2`). Fixed `spec_pit_1_mi210.py` (`as_completed` + 500 logging) and re-chained behind `DF2-CARD-CONFORMANCE-1`.

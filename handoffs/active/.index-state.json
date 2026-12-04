@@ -4,7 +4,7 @@
       "blocked": 3,
       "handoffs": 11,
       "oldest_advance": "2026-12-01",
-      "open": 173
+      "open": 171
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -507,8 +507,8 @@
     "cpu-decode-roofline-program.md": {
       "archived_closed": 161,
       "blocked": 0,
-      "closed": 205,
-      "closed_in_file": 44,
+      "closed": 206,
+      "closed_in_file": 45,
       "guarded": 0,
       "inflow": {
         "closed_48h": 18,
@@ -518,7 +518,7 @@
         "intake_48h": 1,
         "intake_7d": 10,
         "open_followup_backed": 5,
-        "open_intake_backed": 1,
+        "open_intake_backed": 0,
         "recent_followups": [
           {
             "date": "2026-12-02",
@@ -596,8 +596,8 @@
           }
         ]
       },
-      "last_advanced": "2026-12-03",
-      "open": 6,
+      "last_advanced": "2026-12-04",
+      "open": 5,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -611,30 +611,20 @@
     "deepseek-v41-flash-evaluation.md": {
       "archived_closed": 112,
       "blocked": 0,
-      "closed": 217,
-      "closed_in_file": 105,
+      "closed": 218,
+      "closed_in_file": 106,
       "guarded": 0,
       "inflow": {
         "closed_48h": 88,
         "closed_7d": 104,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 7,
-        "intake_7d": 10,
+        "intake_48h": 11,
+        "intake_7d": 14,
         "open_followup_backed": 6,
-        "open_intake_backed": 15,
+        "open_intake_backed": 14,
         "recent_followups": [],
         "recent_intakes": [
-          {
-            "date": "2026-12-04",
-            "id": "DS41-VERIFY-0-SPECFIT-AUDIT-1",
-            "intakes": [
-              "intake-3425",
-              "intake-3411",
-              "intake-3410"
-            ],
-            "title": "[non-inference] Repair the confirmed live SpecFit depth-4 unreachability bug (`epyc-llama@32a68f\u2026"
-          },
           {
             "date": "2026-12-04",
             "id": "DS41-VERIFY-1-CENSUS-ORACLE-1",
@@ -647,16 +637,6 @@
           },
           {
             "date": "2026-12-04",
-            "id": "DS41-VERIFY-3-HYBRID-STATIC-PARITY-1",
-            "intakes": [
-              "intake-3418",
-              "intake-3415",
-              "intake-3414"
-            ],
-            "title": "[non-inference] Upgrade `epyc-inference-research/scripts/benchmark/moe_cache_keep_eldr.py` and t\u2026"
-          },
-          {
-            "date": "2026-12-04",
             "id": "DS41-VERIFY-0-LIVE-COST-CALIB-1",
             "intakes": [
               "intake-3425",
@@ -666,17 +646,39 @@
             "title": "[inference] Run a bounded same-era (`preflight_membw.sh`, pinned chat-template dates per `intake\u2026"
           },
           {
-            "date": "2026-12-03",
-            "id": "DS41-INDEXER-MASK-MEM-1",
+            "date": "2026-12-04",
+            "id": "DS41-VERIFY-1-CENSUS-ORACLE-1",
             "intakes": [
-              "intake-3337"
+              "intake-3426",
+              "intake-3421",
+              "intake-3401"
             ],
-            "title": "[non-inference] Audit epyc-llama src/models/deepseek4.cpp:703-729 (build_top_k_mask) and indexer\u2026"
+            "title": "*(IN PROGRESS 2026-12-04 S2: `scripts/ds41_verify_p2_census_oracle.py` + 14 tests landed on `epy\u2026"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "DS41-VERIFY-0-LIVE-COST-CALIB-1",
+            "intakes": [
+              "intake-3425",
+              "intake-3411",
+              "intake-3410"
+            ],
+            "title": "*(IN PROGRESS 2026-12-04 S2 CPU-only 48T Nodes 2+3: harness + 21 tests + `DS41-CONF.1` collector\u2026"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "DS41-VERIFY-0-SPECFIT-AUDIT-1",
+            "intakes": [
+              "intake-3425",
+              "intake-3411",
+              "intake-3410"
+            ],
+            "title": "[non-inference] Repair the confirmed live SpecFit depth-4 unreachability bug (`epyc-llama@32a68f\u2026"
           }
         ]
       },
-      "last_advanced": "2026-12-03",
-      "open": 21,
+      "last_advanced": "2026-12-04",
+      "open": 20,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1640,8 +1642,8 @@
         "closed_7d": 29,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 8,
-        "intake_7d": 14,
+        "intake_48h": 10,
+        "intake_7d": 16,
         "open_followup_backed": 5,
         "open_intake_backed": 11,
         "recent_followups": [],
@@ -1657,20 +1659,24 @@
             "title": "[non-inference] Build an offline exact-routing-only SpecFit controller & zero-training baseline \u2026"
           },
           {
-            "date": "2026-12-03",
-            "id": "INF50-SPEC-REPLAY-LIVELOCK-AUDIT-1",
+            "date": "2026-12-04",
+            "id": "DS41-VERIFY-4-COST-CONTROLLER-SPEC-1",
             "intakes": [
-              "intake-3361"
+              "intake-3430",
+              "intake-3429",
+              "intake-3427"
             ],
-            "title": "[non-inference] Audit epyc-llama tools/server/server-context.cpp (:31, :2967-2969, :3932, :4130-\u2026"
+            "title": "*(IN PROGRESS 2026-12-04 S2: `scripts/ds41_verify_p5_cost_controller.py` + 11 tests landed on `e\u2026"
           },
           {
-            "date": "2026-12-03",
-            "id": "INF50-FREELONG-DISTANCE-DIAG-1",
+            "date": "2026-12-04",
+            "id": "DS41-VERIFY-4-COST-CONTROLLER-SPEC-1",
             "intakes": [
-              "intake-3358"
+              "intake-3430",
+              "intake-3429",
+              "intake-3427"
             ],
-            "title": "[inference] Add a needle-distance vs acceptance diagnostic sweep (d4k, d8k, d16k, d32k) to the I\u2026"
+            "title": "[non-inference] Build an offline exact-routing-only SpecFit controller & zero-training baseline \u2026"
           },
           {
             "date": "2026-12-03",

@@ -203,14 +203,14 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-04T01:06:15Z",
+  "generated_at": "2026-12-04T02:41:40Z",
   "inflow_summary": {
     "closed_48h": 347,
     "closed_7d": 716,
     "followup_48h": 117,
     "followup_7d": 157,
-    "intake_48h": 54,
-    "intake_7d": 134
+    "intake_48h": 60,
+    "intake_7d": 140
   },
   "nodes": [
     {
@@ -726,8 +726,8 @@
         "closed_7d": 29,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 8,
-        "intake_7d": 14,
+        "intake_48h": 10,
+        "intake_7d": 16,
         "open_followup_backed": 5,
         "open_intake_backed": 11,
         "recent_followups": [],
@@ -743,20 +743,24 @@
             "title": "[non-inference] Build an offline exact-routing-only SpecFit controller & zero-training baseline \u2026"
           },
           {
-            "date": "2026-12-03",
-            "id": "INF50-SPEC-REPLAY-LIVELOCK-AUDIT-1",
+            "date": "2026-12-04",
+            "id": "DS41-VERIFY-4-COST-CONTROLLER-SPEC-1",
             "intakes": [
-              "intake-3361"
+              "intake-3430",
+              "intake-3429",
+              "intake-3427"
             ],
-            "title": "[non-inference] Audit epyc-llama tools/server/server-context.cpp (:31, :2967-2969, :3932, :4130-\u2026"
+            "title": "*(IN PROGRESS 2026-12-04 S2: `scripts/ds41_verify_p5_cost_controller.py` + 11 tests landed on `e\u2026"
           },
           {
-            "date": "2026-12-03",
-            "id": "INF50-FREELONG-DISTANCE-DIAG-1",
+            "date": "2026-12-04",
+            "id": "DS41-VERIFY-4-COST-CONTROLLER-SPEC-1",
             "intakes": [
-              "intake-3358"
+              "intake-3430",
+              "intake-3429",
+              "intake-3427"
             ],
-            "title": "[inference] Add a needle-distance vs acceptance diagnostic sweep (d4k, d8k, d16k, d32k) to the I\u2026"
+            "title": "[non-inference] Build an offline exact-routing-only SpecFit controller & zero-training baseline \u2026"
           },
           {
             "date": "2026-12-03",
@@ -999,15 +1003,15 @@
       "track": "autokernel aggregate candidate (champion)"
     },
     {
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 161,
       "blocked": 0,
       "blocked_by": [
         "INF-65"
       ],
-      "closed": 205,
-      "closed_in_file": 44,
-      "dispatchable": 6,
+      "closed": 206,
+      "closed_in_file": 45,
+      "dispatchable": 5,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "cpu-decode-roofline-program.md",
@@ -1020,7 +1024,7 @@
         "intake_48h": 1,
         "intake_7d": 10,
         "open_followup_backed": 5,
-        "open_intake_backed": 1,
+        "open_intake_backed": 0,
         "recent_followups": [
           {
             "date": "2026-12-02",
@@ -1098,9 +1102,9 @@
           }
         ]
       },
-      "last_advanced": "2026-12-03",
+      "last_advanced": "2026-12-04",
       "next_action": "C27-r7-cpu-final (d8e3ccea4) PROMOTED in v11 (32a68f07a, 2026-12-03); remaining open boxes are RT-7/post-v11",
-      "open": 6,
+      "open": 5,
       "priority": 0.9191,
       "priority_basis": {
         "basis": "T4 inference-ready best open item (I): G2-CONC \u2014 BLOCKING PROMOTION GATE. Must run on the PROMOTION CANDIDATE BINARY, not on an a",
@@ -1125,15 +1129,15 @@
       "track": "cpu decode roofline program"
     },
     {
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 112,
       "blocked": 0,
       "blocked_by": [
         "RTG-58"
       ],
-      "closed": 217,
-      "closed_in_file": 105,
-      "dispatchable": 21,
+      "closed": 218,
+      "closed_in_file": 106,
+      "dispatchable": 20,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "deepseek-v41-flash-evaluation.md",
@@ -1143,22 +1147,12 @@
         "closed_7d": 104,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 7,
-        "intake_7d": 10,
+        "intake_48h": 11,
+        "intake_7d": 14,
         "open_followup_backed": 6,
-        "open_intake_backed": 15,
+        "open_intake_backed": 14,
         "recent_followups": [],
         "recent_intakes": [
-          {
-            "date": "2026-12-04",
-            "id": "DS41-VERIFY-0-SPECFIT-AUDIT-1",
-            "intakes": [
-              "intake-3425",
-              "intake-3411",
-              "intake-3410"
-            ],
-            "title": "[non-inference] Repair the confirmed live SpecFit depth-4 unreachability bug (`epyc-llama@32a68f\u2026"
-          },
           {
             "date": "2026-12-04",
             "id": "DS41-VERIFY-1-CENSUS-ORACLE-1",
@@ -1171,16 +1165,6 @@
           },
           {
             "date": "2026-12-04",
-            "id": "DS41-VERIFY-3-HYBRID-STATIC-PARITY-1",
-            "intakes": [
-              "intake-3418",
-              "intake-3415",
-              "intake-3414"
-            ],
-            "title": "[non-inference] Upgrade `epyc-inference-research/scripts/benchmark/moe_cache_keep_eldr.py` and t\u2026"
-          },
-          {
-            "date": "2026-12-04",
             "id": "DS41-VERIFY-0-LIVE-COST-CALIB-1",
             "intakes": [
               "intake-3425",
@@ -1190,18 +1174,40 @@
             "title": "[inference] Run a bounded same-era (`preflight_membw.sh`, pinned chat-template dates per `intake\u2026"
           },
           {
-            "date": "2026-12-03",
-            "id": "DS41-INDEXER-MASK-MEM-1",
+            "date": "2026-12-04",
+            "id": "DS41-VERIFY-1-CENSUS-ORACLE-1",
             "intakes": [
-              "intake-3337"
+              "intake-3426",
+              "intake-3421",
+              "intake-3401"
             ],
-            "title": "[non-inference] Audit epyc-llama src/models/deepseek4.cpp:703-729 (build_top_k_mask) and indexer\u2026"
+            "title": "*(IN PROGRESS 2026-12-04 S2: `scripts/ds41_verify_p2_census_oracle.py` + 14 tests landed on `epy\u2026"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "DS41-VERIFY-0-LIVE-COST-CALIB-1",
+            "intakes": [
+              "intake-3425",
+              "intake-3411",
+              "intake-3410"
+            ],
+            "title": "*(IN PROGRESS 2026-12-04 S2 CPU-only 48T Nodes 2+3: harness + 21 tests + `DS41-CONF.1` collector\u2026"
+          },
+          {
+            "date": "2026-12-04",
+            "id": "DS41-VERIFY-0-SPECFIT-AUDIT-1",
+            "intakes": [
+              "intake-3425",
+              "intake-3411",
+              "intake-3410"
+            ],
+            "title": "[non-inference] Repair the confirmed live SpecFit depth-4 unreachability bug (`epyc-llama@32a68f\u2026"
           }
         ]
       },
-      "last_advanced": "2026-12-03",
+      "last_advanced": "2026-12-04",
       "next_action": "Finish C24-MOE-CACHE-CPUSHARE-SMOKE paired verdict (POST1129-DS41-RECHECK & MOE-CACHE-KEEP-ELDR-1 CLOSED)",
-      "open": 21,
+      "open": 20,
       "priority": 0.6069,
       "priority_basis": {
         "basis": "T6 inference-ready best open item (I): DS41-W5d \u2014 1017 baseline + MUL_MAT_ID premise microbench (operator choice \"1017-only + mic",
