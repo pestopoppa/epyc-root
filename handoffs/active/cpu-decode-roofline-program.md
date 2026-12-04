@@ -521,3 +521,15 @@ Ratios (all **recipe-to-recipe, not knob-controlled**; `bin-r1 10303 vs ef81196d
 ### Dec 3, 2026 Morning Brief — Dormant Monitors & Knowledge-Only Closures
 
 - **M3 (`monitor`):** EXL3 v1.6.8/9 Offload Split, MLP Cache & llm.asm CPU GQA/Deq Fixtures (intakes 3338, 3346, 3347, 3375). *Trigger / Conditions:* Revisit post-v11 merge if EXL3-LB1b needs draft/target offload split or CPU attention bandwidth becomes bottlenecked on GQA K/V reads. *Basis:* Closed as dormant monitor: CUDA/SM86-only or lossy/unverified during v11 freeze.
+
+## Research intake 2026-12-04 — DS41-VERIFY (`intake-3390`..`3430`)
+
+### DS41-VERIFY Research Intake Backlog (`2026-12-04`, `intake-3390`..`3430`)
+
+- [ ] **DS41-VERIFY-2-CPU-MXFP4-NUMA-1** [non-inference] Audit and harden exact CPU DS41F verification paths (`epyc-llama@32a68f07a`): (1) inspect `GGML_IQK_MXFP4=1` (`ggml-cpu.c:L4500-4512`) and `WSUM_FOLD` (`L6022,L8562-8564`) to verify weight-once expert streaming across `m=1..8` real trace occupancies and test batch-invariance across the `ne[1]<=4` kernel switch (`intake-3411`, `intake-3421`); (2) add a zero-copy `HiNa-MoE` local-page-affinity arm (`intake-3395`, keeping 96T interleaved mmap with zero 269 GiB repack and verifying MXFP4 17-byte page-boundary `/proc` NUMA maps) to `RT-6` placement replay; and (3) add `TreeSD-DS4`-style branch-isolated CSA2 compression-boundary rollback unit tests (`intake-3406`, preserving dense-retrieval MRCR parity against `intake-3405` eviction loss).
+      · done when: Audit report + offline tests pass verifying exact MXFP4 weight-once/WSUM_FOLD behavior and ne[1]<=4 batch invariance, RT-6 replay outputs NPS4 local-first vs interleave remote-traffic metrics, and CSA2 compression-boundary partial-acceptance rollback matches serial replay bit-for-bit.
+      · gate: none        · inputs: `handoffs/active/cpu-decode-roofline-program.md` `repos/epyc-inference-research/tests/test_rt6_rt7_replay.py`
+
+### DS41-VERIFY Monitors & Closures (`2026-12-04`, zero checkboxes)
+
+- **Knowledge-Only / Declined `K3` (`intake-3390`, `3396`, `3412`, `3424`):** TPP-Nano (Intel AMX BF16 only), CoX-MoE (AMX offline batching; micro-batch expert re-read warning retained in `DS41-VERIFY-3`), ExpertFlow-24 (PCIe dynamic prefetch), and quarantined inline draft `intake-3390` closed as knowledge-only.

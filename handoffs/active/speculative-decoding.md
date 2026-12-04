@@ -365,3 +365,15 @@
 ### Dec 3, 2026 Morning Brief — Dormant Monitors & Knowledge-Only Closures
 
 - **M4 (`monitor`):** LinearSpec Shared-GDN Drafter & Cadence Multi-Slot Verify-Batch Capping (intakes 3359, 3360). *Trigger / Conditions:* Trigger LinearSpec ONLY after DFlash2 d32k + P10 distance diagnostic finishes; trigger Cadence ONLY if concurrent spec slots exceed np=4. *Basis:* Closed as dormant monitor: training/concurrency gates not yet met.
+
+## Research intake 2026-12-04 — DS41-VERIFY (`intake-3390`..`3430`)
+
+### DS41-VERIFY Research Intake Backlog (`2026-12-04`, `intake-3390`..`3430`)
+
+- [ ] **DS41-VERIFY-4-COST-CONTROLLER-SPEC-1** [non-inference] Build an offline exact-routing-only SpecFit controller & zero-training baseline benchmark over `DS41-VERIFY-1-CENSUS-ORACLE-1` traces comparing: (1) `TurboSpec` goodput control (`intake-3425`) extended with `d=0` sunk-draft vs true no-spec comparison and non-linear expert-union cost; (2) `AdaSpec` multi-slot `np>1` per-request depth scheduling (`intake-3408`); (3) `R0` sliding-window/EWMA + `ST-MoE` spatio-temporal route-history cost estimation (`intake-3404`, `intake-3429`, `intake-3430`); and (4) `Fate` zero-training next-layer router probe (`intake-3420`, excluding lossy INT2 fallback) as the mandatory `R4` floor, enforcing zero extra per-step syncs (`intake-3427`) and top-k recall/F1 + renewal-rate regret metrics (banning inflated binary accuracy per `intake-3417`, `intake-3419`).
+      · done when: Offline controller simulation + unit tests report held-out renewal-rate throughput, p95 latency, depth-choice regret, and controller overhead across all 4 zero-training baselines vs corrected static SpecFit and no-spec, issuing a GO/NO-GO verdict before any runtime or trained-predictor work.
+      · gate: DS41-VERIFY-1-CENSUS-ORACLE-1        · inputs: `handoffs/active/speculative-decoding.md` `handoffs/active/deepseek-v41-flash-evaluation.md`
+
+### DS41-VERIFY Monitors & Closures (`2026-12-04`, zero checkboxes)
+
+- **Knowledge-Only / Declined `K2` (`intake-3393`, `3407`, `3409`, `3417`, `3419`, `3427`):** GammaTune (cost-blind, averaged against fixed depths 1–24), LTD RL policy (per-round ratio objective; renewal-rate lesson kept in `DS41-VERIFY-0`), DDD (`+4%` real gain, sync-per-check hazard enforced in `DS41-VERIFY-4`), Specter quantized-copy drafter (inapplicable to DSpark), and ExpertFlow-25/MoE-Beyond (inflated all-inactive binary accuracy & simulator-only) closed as knowledge-only.

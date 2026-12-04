@@ -384,3 +384,9 @@
 ### Dec 3, 2026 Morning Brief — Dormant Monitors & Knowledge-Only Closures
 
 - **M2 (`monitor`):** Dual-Phase Low-Bit Storage -> Wide-Matrix Prefill Pattern (ROCm GLM-5.3 MXFP4, intake-3339). *Trigger / Conditions:* Trigger ONLY if a future production checkpoint guarantees exact 4-bit->FP16/INT8/BF16 representability and KV capacity becomes binding. *Basis:* Closed as dormant monitor: FP8 hardware absent on MI210 gfx90a.
+
+## Research intake 2026-12-04 — DS41-VERIFY (`intake-3390`..`3430`)
+
+### DS41-VERIFY Monitors & Closures (`2026-12-04`, zero checkboxes)
+
+- **Dormant Monitor `M3` (Sub-Expert Vertical FFN Splitting & Nested Cross-Precision Storage; `intake-3399`, `3400`):** Trigger ONLY if whole-expert static HBM residency hits severe fragmentation at small residual budgets (`4–16 GiB`) or operator explicitly authorizes a lossy nested-precision tier.
