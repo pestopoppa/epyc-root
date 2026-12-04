@@ -16,6 +16,9 @@ set -euo pipefail
 #   bash scripts/operator/ratify_20261204_champion_branch_rule.sh --dry-run
 #   RATIFY_OPERATOR="<name>" bash scripts/operator/ratify_20261204_champion_branch_rule.sh --apply --attest RATIFY-20261204-CHAMPION-BRANCH-RULE
 #
+# When /workspace cannot be pulled (other sessions' uncommitted work), run from a clean worktree:
+#   cd <worktree at origin/main> && RATIFY_ROOT="$PWD" RATIFY_OPERATOR="<name>" bash scripts/operator/ratify_20261204_champion_branch_rule.sh --apply --attest RATIFY-20261204-CHAMPION-BRANCH-RULE
+#
 # ratify-targets: agents/shared/OPERATING_CONSTRAINTS.md
 
 MODE="dry-run"
@@ -29,7 +32,9 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
-ROOT="/workspace"
+# The shared /workspace checkout usually carries other sessions' uncommitted work and cannot be
+# fast-forwarded. RATIFY_ROOT points the ratifier at a clean worktree of origin/main instead.
+ROOT="${RATIFY_ROOT:-/workspace}"
 RID="RATIFY-20261204-CHAMPION-BRANCH-RULE"
 TARGET="agents/shared/OPERATING_CONSTRAINTS.md"
 SELF="scripts/operator/ratify_20261204_champion_branch_rule.sh"
@@ -118,5 +123,5 @@ if [[ "$MODE" == "apply" ]]; then
     --out "$ROOT/artifacts/operator/ratify_20261204_champion_branch_rule.receipt.json"
   echo
   echo "Commit (name the files on the commit itself in this shared checkout):"
-  echo "  python3 scripts/git/commit_paths.py -m \"RATIFIED: $RID — the champion is one named branch; gates are commit-bound receipts\" --trailer \"Operator-Ratified: yes\" -- $TARGET $SELF artifacts/operator/ratify_20261204_champion_branch_rule.json artifacts/operator/ratify_20261204_champion_branch_rule.receipt.json"
+  echo "  python3 scripts/git/commit_paths.py -C $ROOT -m \"RATIFIED: $RID — the champion is one named branch; gates are commit-bound receipts\" --trailer \"Operator-Ratified: yes\" -- $TARGET $SELF artifacts/operator/ratify_20261204_champion_branch_rule.json artifacts/operator/ratify_20261204_champion_branch_rule.receipt.json"
 fi
