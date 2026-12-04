@@ -15,3 +15,11 @@
 - Strata 256x8 router+planner (GGML_HIP_STRATA_ROUTE_PLAN=1): 320/320 TOPK_MOE + 64/64 TOPK_MOE_ASM PASS; isolated +1.16% (A/A 5.16%); E2E Q36 d8k +3.19% (A/A 6.64%). DECLINE_KEEP_DEFAULT_OFF.
 - Shared-expert concat (GGML_HIP_SHEXP_CONCAT=1): 208/208 CONCAT PASS (0 perf cases). DECLINE_KEEP_DEFAULT_OFF.
 - SiblingAttention (intake-3450): MI210 gfx90a feasibility note filed.
+
+## Wrap-up #3 — KPF-50 rocprofv3 4x80k gate: DESIGN_TRIGGER (box stays open)
+
+- Setup: Qwen3.8-27B-Q8_0, unified v12 candidate s1-v12-candidate-20261204@582d798bb; 60k shared trunk + 4x20k suffixes; prompt_tokens=[80000,80000,80000,80000], tokens_predicted=[1,1,1,1].
+- Whole-run attention GPU time = 23.10% (CK-tile BlockFmhaPipelineQRKSVS 21.93%, 9,872 calls, 73.28s; flash_attn_ext_f16<256> 1.16%, 160 calls, 3.88s). Exceeds 20.0% gate.
+- Caveat: 23.10% is whole-run attention across trunk + suffixes, not trunk-only.
+- Decision: KPF-50 remains [ ] open for cascade-attention design/gating; not closed as <20%.
+- Evidence: epyc-inference-research@abd58279d (data/kpf50-mi210-20261204/kpf50_rocprof_receipt.json, kpf50_top30_kernels.csv).

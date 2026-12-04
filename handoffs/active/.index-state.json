@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 12,
       "oldest_advance": "2026-12-03",
-      "open": 190
+      "open": 188
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -28,7 +28,7 @@
       "blocked": 8,
       "handoffs": 9,
       "oldest_advance": "2026-12-01",
-      "open": 308
+      "open": 297
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -154,22 +154,22 @@
       "closed_in_file": 48,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 39,
-        "churn_7d": 52,
+        "churn_48h": 40,
+        "churn_7d": 53,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 27,
+          "ticked": 28,
           "transferred_folded": 9
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 40,
+          "ticked": 41,
           "transferred_folded": 9
         },
-        "closed_48h": 27,
-        "closed_7d": 40,
+        "closed_48h": 28,
+        "closed_7d": 41,
         "followup_48h": 9,
         "followup_7d": 9,
         "intake_48h": 4,
@@ -177,6 +177,15 @@
         "open_followup_backed": 9,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-04",
+            "dest": null,
+            "id": "MI210-FA4-SPLITKV-AND-SPARSE-SOFTMAX-1",
+            "kind": "ticked",
+            "sha": "251fd31ab72d7165e670169bb0529f564ffef2c7",
+            "text": "[non-inference] Port to gfx90a wave64 (`fattn.cu:L676,L1180,L1761`, `ggml-hip/CMakeLists.txt:L92\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-03",
             "dest": null,
@@ -238,15 +247,6 @@
             "kind": "ticked",
             "sha": "199269dcb51bd329dadf61e0f599a97fc718e49b",
             "text": "C5-ISA-2 \u2014 GCN-Gym: LLM-edited AMDGCN for a compute-bound gfx90a kernel. [inference] Host half g\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
-            "text": "AKX-P3a \u2014 Spec D on ValidationBatch freeze: composed census, composed footprint vs production_re\u2026",
             "window_48h": true
           }
         ],
@@ -356,7 +356,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-03",
+      "last_advanced": "2026-12-04",
       "open": 12,
       "owner_index": "inference-research-index.md",
       "prune": {
@@ -560,7 +560,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 9,
-        "churn_7d": 25,
+        "churn_7d": 22,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
@@ -570,11 +570,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 23,
+          "ticked": 20,
           "transferred_folded": 0
         },
         "closed_48h": 8,
-        "closed_7d": 23,
+        "closed_7d": 20,
         "followup_48h": 0,
         "followup_7d": 5,
         "intake_48h": 2,
@@ -1254,7 +1254,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 16,
-        "churn_7d": 57,
+        "churn_7d": 55,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 4,
@@ -1264,13 +1264,13 @@
         "churn_breakdown_7d": {
           "completed_archive": 10,
           "removed_declined": 6,
-          "ticked": 41,
+          "ticked": 39,
           "transferred_folded": 0
         },
         "closed_48h": 12,
-        "closed_7d": 51,
+        "closed_7d": 49,
         "followup_48h": 0,
-        "followup_7d": 11,
+        "followup_7d": 10,
         "intake_48h": 2,
         "intake_7d": 8,
         "open_followup_backed": 5,
@@ -1663,104 +1663,104 @@
     "engineering-hygiene-backlog.md": {
       "archived_closed": 317,
       "blocked": 0,
-      "closed": 356,
-      "closed_in_file": 39,
+      "closed": 367,
+      "closed_in_file": 50,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 55,
+        "churn_48h": 12,
+        "churn_7d": 66,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 0,
-          "ticked": 1,
+          "removed_declined": 2,
+          "ticked": 10,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 16,
-          "removed_declined": 2,
-          "ticked": 37,
+          "removed_declined": 4,
+          "ticked": 46,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 53,
+        "closed_48h": 10,
+        "closed_7d": 62,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 2,
-        "open_followup_backed": 34,
+        "open_followup_backed": 23,
         "open_intake_backed": 0,
         "recent_churns": [
           {
             "date": "2026-12-04",
             "dest": null,
-            "id": null,
+            "id": "LOOP-88",
             "kind": "ticked",
-            "sha": "2d59cea2a0d8af9c87fa1d806620813ecf012288",
-            "text": "WEB-1 \u2014 operator publication choice: provide the contact destination (email, booking link, or co\u2026",
+            "sha": "db41b641e155c4f30c5c8ced5624bd943d6123e4",
+            "text": "D7: Orchestrator scripts structure (src<->scripts layering, sys.path, duplicated helpers) [A5-03\u2026",
             "window_48h": true
           },
           {
-            "date": "2026-12-02",
+            "date": "2026-12-04",
             "dest": null,
-            "id": "LOOP-83",
+            "id": "LOOP-92",
             "kind": "ticked",
-            "sha": "3d812381e0fcaab21d227148f3e9fd1ba6efc1bc",
-            "text": "D2: API layer: openai_compat and /chat de-duplication [A1-05, A1-06, A1-15, A1-19, A1-20, A1-12,\u2026",
-            "window_48h": false
+            "sha": "db41b641e155c4f30c5c8ced5624bd943d6123e4",
+            "text": "A5-10, A5-16, A5-17, A5-19: restructure `scripts/server/orchestrator_stack.py`. Blocked: a live \u2026",
+            "window_48h": true
           },
           {
-            "date": "2026-12-02",
+            "date": "2026-12-04",
             "dest": null,
-            "id": "LOOP-78",
+            "id": "LOOP-12",
             "kind": "ticked",
-            "sha": "4b8a2cb408ae281bf1f4d4b16accfc37a942258c",
-            "text": "P5: Autopilot evaluator: ONE batched era event (operator decision 2026-10-24) [B5-03, B2-01, B2-\u2026",
-            "window_48h": false
+            "sha": "684c3b512093539eda3707c6e143b4c62ebaa049",
+            "text": "the keeper is supervised by `churn/ws58-keeper-watchdog.sh`, but the watchdog itself has no supe\u2026",
+            "window_48h": true
           },
           {
-            "date": "2026-12-02",
+            "date": "2026-12-04",
             "dest": null,
-            "id": "LOOP-89",
+            "id": "LOOP-81",
             "kind": "ticked",
-            "sha": "4b8a2cb408ae281bf1f4d4b16accfc37a942258c",
-            "text": "D8: Orchestrator test-suite consolidation [A6-10, A6-05, A6-06, A6-07, A6-08, A6-14, A6-15, A6-1\u2026",
-            "window_48h": false
+            "sha": "684c3b512093539eda3707c6e143b4c62ebaa049",
+            "text": "O8: Orchestrator CI, honest gates, and the ni63 pin design (operator decision 2026-10-24) [A6-04\u2026",
+            "window_48h": true
           },
           {
-            "date": "2026-12-02",
+            "date": "2026-12-04",
             "dest": null,
-            "id": "LOOP-82",
+            "id": null,
             "kind": "ticked",
-            "sha": "867cce114cfc8d15a2a2939a503af46bdc0ba6aa",
-            "text": "D1: Decompose the autopilot loop (_run_loop_inner) behind the P1 safety net [B1-02, B1-05, B1-12\u2026",
-            "window_48h": false
+            "sha": "1868cf3c0f0ed38836301604ad2742e298c86937",
+            "text": "AUTOFILE-PATH-RECONCILE \u2014 reconcile the keeper auto-file and rowflow2 file_step filing paths int\u2026",
+            "window_48h": true
           },
           {
-            "date": "2026-12-02",
+            "date": "2026-12-04",
             "dest": null,
-            "id": "LOOP-90",
+            "id": null,
             "kind": "ticked",
-            "sha": "867cce114cfc8d15a2a2939a503af46bdc0ba6aa",
-            "text": "D9: Autopilot remaining structure (actions, planner, journal, reports) [B3-10, B3-11, B3-13, B3-\u2026",
-            "window_48h": false
+            "sha": "1868cf3c0f0ed38836301604ad2742e298c86937",
+            "text": "TOKEN-AUDIT-6-PER-ROW-ACCOUNTING \u2014 per-row token accounting at filing (audit docs/reports/coordi\u2026",
+            "window_48h": true
           },
           {
-            "date": "2026-12-01",
+            "date": "2026-12-04",
             "dest": null,
-            "id": "LOOP-84",
+            "id": null,
             "kind": "ticked",
-            "sha": "aa898cb4d03b527a010fa819dfd67afac3a02e1b",
-            "text": "D3 (rest): [A2-22, A2-06, A2-09, A2-07, A2-08, A2-10, A2-14, A2-15, A2-17, A2-18, A2-19, A2-20, \u2026",
-            "window_48h": false
+            "sha": "1868cf3c0f0ed38836301604ad2742e298c86937",
+            "text": "LOOP-38 \u2014 tmux-based Codex liveness and nudge, replacing channel files. ws58 reached the idle \"G\u2026",
+            "window_48h": true
           },
           {
-            "date": "2026-12-01",
+            "date": "2026-12-04",
             "dest": null,
-            "id": "LOOP-87",
+            "id": null,
             "kind": "ticked",
-            "sha": "0fdeb3e01dd8351b71ec17750e85bef4a972a9e2",
-            "text": "D6: REPL / tools consolidation [A4-09, A4-12, A4-10, A4-17, A4-05, A4-11, A4-13, A4-15, A4-16, A\u2026",
-            "window_48h": false
+            "sha": "1868cf3c0f0ed38836301604ad2742e298c86937",
+            "text": "PIN-CLOSURE-CHECK \u2014 installer must verify every file the pinned scripts source is pinned. On 202\u2026",
+            "window_48h": true
           }
         ],
         "recent_followups": [],
@@ -1791,7 +1791,7 @@
         ]
       },
       "last_advanced": "2026-12-04",
-      "open": 34,
+      "open": 23,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3878,7 +3878,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 22,
-        "churn_7d": 40,
+        "churn_7d": 39,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
@@ -3888,11 +3888,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 36,
+          "ticked": 35,
           "transferred_folded": 0
         },
         "closed_48h": 19,
-        "closed_7d": 36,
+        "closed_7d": 35,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 6,
@@ -4070,33 +4070,51 @@
     "speech-and-multimodal.md": {
       "archived_closed": 121,
       "blocked": 2,
-      "closed": 136,
-      "closed_in_file": 15,
+      "closed": 138,
+      "closed_in_file": 17,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 40,
+        "churn_48h": 3,
+        "churn_7d": 42,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 25,
           "removed_declined": 0,
-          "ticked": 15,
+          "ticked": 17,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 40,
+        "closed_48h": 3,
+        "closed_7d": 42,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 1,
-        "open_followup_backed": 31,
+        "open_followup_backed": 29,
         "open_intake_backed": 16,
         "recent_churns": [
+          {
+            "date": "2026-12-04",
+            "dest": null,
+            "id": "CS-54",
+            "kind": "ticked",
+            "sha": "1868cf3c0f0ed38836301604ad2742e298c86937",
+            "text": "**Verify the fix after the OCR service's next restart.** `CLI_PATH` resolves at module import, s\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-04",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "4245f37e86bc79f88539bc178ec5ea71e5bf9e08",
+            "text": "CS-43 \u2014 upstream the gfx90a argsort fix (thread-strided bitonic sort) to the qwentts.cpp / ggml \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-04",
             "dest": null,
@@ -4150,24 +4168,6 @@
             "sha": "285bb7ff686036ddcdf0105de9acdf7cce3ab7ae",
             "text": "CS-24 \u2014 implement the D5 routing policy in the controller and measure it. Options:",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-01",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "2ab49453c24fd2fb075a240e09384a52b6c41248",
-            "text": "CS-21 \u2014 implement the cascade backend: whisper :9000 \u2192 the voice-turn contract (Phase 3) \u2192 qwent\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-01",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "8e68be2b0e7065d8ffebbc871652008311a31949",
-            "text": "CS-23 \u2014 implement the barge-in cancellation chain: stop the queued audio, then the interlocutor \u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -4188,7 +4188,7 @@
         ]
       },
       "last_advanced": "2026-12-04",
-      "open": 45,
+      "open": 43,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -4596,7 +4596,7 @@
   "retired_inflows": [
     {
       "churn_48h": 11,
-      "churn_7d": 48,
+      "churn_7d": 46,
       "churn_breakdown_48h": {
         "completed_archive": 0,
         "removed_declined": 1,
@@ -4606,13 +4606,13 @@
       "churn_breakdown_7d": {
         "completed_archive": 0,
         "removed_declined": 2,
-        "ticked": 45,
+        "ticked": 43,
         "transferred_folded": 1
       },
       "closed_48h": 9,
-      "closed_7d": 45,
+      "closed_7d": 43,
       "followup_48h": 1,
-      "followup_7d": 17,
+      "followup_7d": 16,
       "intake_48h": 2,
       "intake_7d": 17,
       "open_followup_backed": 0,
@@ -4815,7 +4815,7 @@
       "closed_48h": 0,
       "closed_7d": 137,
       "followup_48h": 0,
-      "followup_7d": 5,
+      "followup_7d": 4,
       "intake_48h": 0,
       "intake_7d": 0,
       "open_followup_backed": 0,
@@ -4929,15 +4929,6 @@
           "title": "[non-inference] Project the signed serving-shape producer's original self-hashed per-cell record\u2026",
           "ts": "2026-11-28T16:40:42+00:00",
           "via": "Checkpoint N10 and A3B quality experiments before host-h",
-          "window_48h": false
-        },
-        {
-          "date": "2026-11-27",
-          "id": "VB-KERNEL-CENSUS-REPLAY-WIRE",
-          "intakes": [],
-          "title": "[non-inference] Project prospective dispatch-time censuses, attention code-object joins, and Q15\u2026",
-          "ts": "2026-11-27T15:40:04+00:00",
-          "via": "Replay native sampling on the original four-token bounda",
           "window_48h": false
         }
       ],
