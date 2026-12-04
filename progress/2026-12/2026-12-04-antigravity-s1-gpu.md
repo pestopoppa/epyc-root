@@ -238,3 +238,14 @@
   - Wave 10C cuts `vmcnt(0)` 76 -> 9 (-88%, 0 spills).
   - Building now for d1k + d32k benchmark, alongside Wave 10A (Codex Sol packed `v_pk_fma_f32`, cutting `k_q4hc_mix8<Q8_0>` VALU 1,652 -> 1,078).
 - **Receipt:** `/mnt/raid0/llm/tmp/s1-q4-fuse/champ_6ede_d32k/champ_6ede_d32k_receipt.json`. Checkboxes unchanged.
+
+## Wrap-Up #22 — S1 Pure-GPU Wave 10C committed (0e159d62a); EIR@3cca206c0
+
+- **Wave 10C** (`0e159d62a`, branch `experimental/s1-qwen4-hip-fuse-20261204`, `fattn-vec.cuh`): drop `asm volatile` on `v_dot2_f32_f16` + 4x4 K/V batching; `vmcnt(0)` 76 -> 9, 0 spills; `GGML_HIP_FA256_WAVE10C=1` default ON.
+- **Gates:** P8 8/8 PASS; `FLASH_ATTN_EXT` backend ops 4326/4326 PASS; KLD Qwen3.6 10k-tok `-0.000000` (100.000% Same top p); KLD Qwen4 5k-tok `-0.000000` (100.000% Same top p).
+- **Single-binary ABBA:**
+  - Qwen4 tg128: 123.25 -> 132.43 avg / 133.82 peak (505.3 GB/s eff BW); tg128@d1024: 122.43 -> 131.61 avg / 136.87 peak.
+  - Qwen3.6 tg128: 175.60 -> 181.67 avg / 184.15 peak (601.3 GB/s eff BW); tg128@d1024: 166.88 -> 181.76 avg / 184.76 peak; tg64@d32768: 126.13 -> 139.23 (+10.4%).
+- **rocprofv3 (d=1024), FA256:** Qwen4 43.75 -> 28.24 us (-35.5%); Qwen3.6 36.86 -> 20.61 us (-44.1%).
+- **Receipt:** `EIR@3cca206c0` (`data/s1_qwen4_hip_fuse/wave10c_0e159d62a_gate_receipt.json`).
+- **Next:** 8 zero-conflict Wave 11+12A+12B env-gated levers (GQA=4 FA256, cmix8<Q8_0/BF16>, out-proj no-LDS, GDN T==1, mf ne[2]>1, common.cuh no-volatile, MoE YT=2 33 VGPRs) building now.
