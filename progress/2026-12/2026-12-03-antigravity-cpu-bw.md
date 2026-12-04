@@ -200,3 +200,25 @@ All 5 Pure-CPU LLM cards standardized on S1's `amd-ai-lab.catalog.v2` schema (`S
 - **Deferred operator/S3 cadence steps (not skipped):** Hub index regeneration (`EPYC_INDEX_WRITER=hub python3 scripts/handoffs/index_state.py` — owned by S3), index pruning, and wiki compilation sweep (operator `/wrap-up` cadence).
 
 **Next:** S2 (`antigravity-cpu-bw`) can optionally finish `cpu-inkling2-mini` (`48T` Nodes 2+3, zero `q0` lock), re-bench `cpu-ernie-image` (`E22`), and land the `v12` `iqk_flash_attn.cpp:242` + `ops.cpp:12592` multi-stream CPU FlashAttention fix on `fork/experimental/s2-postv11-cpu-20261203`; S1 (`antigravity-gpu-bw`) continues MI210/Node 0 work (`CAFE-7`, `KPF-64` 27B DF2) uncontested; S3 (`antigravity-orch-ssot`) owns hub index regeneration on its next batched wrap-up.
+
+---
+
+## Part IV — `v12` Multi-Stream & Unified-KV CPU FlashAttention Fix (`GGML_IQK_FA_MULTI_STREAM`, `23:14Z–00:10Z`)
+
+- **Branch / Commit**: `fork/experimental/s2-postv11-cpu-20261203` @ `e299f22cb` (`5 files changed, 456 insertions(+), 8 deletions(-)`: `ggml/src/ggml-cpu/ops.cpp`, `ggml/src/ggml-cpu/iqk/iqk_flash_attn.{h,cpp}`, `tests/test-iqk-fa-multistream.cpp`, `tests/CMakeLists.txt`).
+- **Root Cause & Fix**:
+  - **Split KV (`--no-kv-unified`, `neq3 = np > 1`, `mask->ne[3] == q->ne[3]`)**: `ops.cpp:12592` previously rejected `mask->ne[3] != 1`, falling back to scalar `one_chunk` (`10×–15×` collapse). Now passes per-stream `mask_nb3` via `iqk_flash_attn_noalibi_ms` (source-compatible `iqk_flash_attn_noalibi` wrapper passes `0`) under default-ON kill-switch `GGML_IQK_FA_MULTI_STREAM=1` (`=0` reverts both paths for exact A/B).
+  - **Unified KV (`--kv-unified`, `neq1 = np > 1`) & MTP verify (`neq1 <= 16`)**: small multi-row / multi-stream GQA decode batches (`neq1 <= 16 && neq1*neq3 <= 32`, `rk2 > 1`) now run per-`(iq1, iq3)` single-row slices with `barrier(barrier_data)` between slices, giving every slice per-row `-inf` mask trimming, GQA K/V reuse, and full `nth` split-KV threading at zero extra workspace beyond the proven single-row `iqk_fa_work_buffer_size` extent.
+- **Unit & Regression Tests (Node 1 `24-31`)**:
+  - `test-iqk-fa-multistream`: **288/288 PASS**, `0` NaN/Inf (`nk=16384` GQA 32:4 F16 8T: unified `2.55 → 0.40 ms` `6.4×`, split `13.74 → 2.26 ms` `6.1×`).
+  - `test-c27r6-champion-defaults`: **178/178 PASS**.
+  - `test-backend-ops test -o FLASH_ATTN_EXT`: **PASS**.
+  - `test-iqk-fa-worksize`: **PASS** (`24,544,392` checks/shape).
+- **Live `48T` Nodes 2+3 A/B + Greedy Parity Receipt** (`epyc-inference-research/data/c26-campaign-20261130/V12-IQK-FA-MULTISTREAM-CPU-48T-NODES23.json`, `HIP_VISIBLE_DEVICES=-1`, `taskset -c 48-95 numactl --cpunodebind=2,3 --interleave=2,3`, `q8_0` KV):
+  - **`Qwen3-VL-30B-A3B` (`Q4_K_M`, `d32k` = `30,968` cached tok)**:
+    - Split KV (`--no-kv-unified`): `np=1` `33.75 → 34.02 t/s` (`1.01×`), **`np=2` `4.08 → 38.68 t/s` (`9.48×`)**, **`np=4` `4.40 → 45.27 t/s` (`10.29×`)** — beats `v11` NUMA-local `2×24T` (`31.0 t/s`) by `+25%` and `4×12T` (`28.9 t/s`) by `+57%` with a single model copy.
+    - Unified KV (`--kv-unified`): `np=1` `22.47 → 23.05 t/s` (`1.03×`), **`np=2` `2.68 → 24.36 t/s` (`9.09×`)**, **`np=4` `7.71 → 31.55 t/s` (`4.09×`)**.
+    - Short `d4k` (`3,936` cached tok): Split KV `np=2` `28.17 → 109.12 t/s` (`3.87×`, 3/3 exact byte-for-byte greedy match); Unified KV `np=2` `33.79 → 105.89 t/s` (`3.13×`, 2/3 exact + 160+ char prefix match).
+  - **`Qwen3.6-35B-A3B-MTP` (`Q8_0`, MTP D4, `--kv-unified`, `d32k` = `30,966` cached tok)**:
+    - **`np=1` (`neq1 = 5` verify batch)**: **`39.26 → 53.73 t/s` (`1.37×` / `+36.9%`)**.
+    - **`np=2` (`neq1 = 10` verify batch)**: **`51.44 → 63.41 t/s` (`1.23×` / `+23.3%`)** — validates keeping the `neq1 <= 16` threshold over `iqk_repack_k`.
