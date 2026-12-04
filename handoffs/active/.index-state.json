@@ -3877,12 +3877,12 @@
       "frozen": 1,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 20,
+        "churn_48h": 19,
         "churn_7d": 39,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 17,
+          "ticked": 16,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3891,7 +3891,7 @@
           "ticked": 35,
           "transferred_folded": 0
         },
-        "closed_48h": 17,
+        "closed_48h": 16,
         "closed_7d": 35,
         "followup_48h": 0,
         "followup_7d": 2,

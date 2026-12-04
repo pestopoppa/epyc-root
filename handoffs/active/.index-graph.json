@@ -213,15 +213,15 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-04T22:20:02Z",
-  "head_sha": "af8778d9dbd9f99005ce87f1df5dab0e22431271",
+  "generated_at": "2026-12-04T22:23:13Z",
+  "head_sha": "94848aa25f12c9fe67374cf55750dfe08069c224",
   "inflow_summary": {
-    "churn_48h": 393,
+    "churn_48h": 392,
     "churn_7d": 1150,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 99,
-      "ticked": 251,
+      "ticked": 250,
       "transferred_folded": 43
     },
     "churn_breakdown_7d": {
@@ -230,7 +230,7 @@
       "ticked": 687,
       "transferred_folded": 43
     },
-    "closed_48h": 251,
+    "closed_48h": 250,
     "closed_7d": 972,
     "followup_48h": 69,
     "followup_7d": 152,
@@ -1321,12 +1321,12 @@
       "handoff": "speculative-decoding.md",
       "id": "INF-50",
       "inflow": {
-        "churn_48h": 20,
+        "churn_48h": 19,
         "churn_7d": 39,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 17,
+          "ticked": 16,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1335,7 +1335,7 @@
           "ticked": 35,
           "transferred_folded": 0
         },
-        "closed_48h": 17,
+        "closed_48h": 16,
         "closed_7d": 35,
         "followup_48h": 0,
         "followup_7d": 2,
