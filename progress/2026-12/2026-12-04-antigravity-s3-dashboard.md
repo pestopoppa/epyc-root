@@ -10,3 +10,4 @@
 ## Operational Notes
 - Wrap-up scripts can pass `--force` (or `HUB_VIEW_FORCE_REGEN=1`) to `refresh_hub_view.sh` for immediate post-wrap-up regeneration.
 - `/api/pipeline` (`compute-flags`) remains honestly flagged `stale` (~4.6d) in its own freshness chip until its upstream exporter resumes.
+- **`5cfe8f7f5`** — `dashboard(amd-ai-lab): update PUBLICATION.md to v11 (epyc-web@d89c8b1 + cf0ffc860)` — verified `dashboard/static/amd-ai-lab/` on `origin/main` is byte-identical to `epyc-web@d89c8b1` + S2 `cf0ffc860` (the `/workspace` diff was only due to diverged local `HEAD` `014090579`), updated `PUBLICATION.md` from `v10`/`C25-C26` to `production-consolidated-v11` (`32a68f07a`/`b10944`), refreshed hub view, and verified live `/amd-ai-lab/` HTTP 200.
