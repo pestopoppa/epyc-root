@@ -21,3 +21,10 @@
   - LOOP-5B: 841a2c939 scoped idle-hours & admission-failure observation; 29/29 PASS.
   - LOOP-80 & LOOP-91: epyc-inference-research@bd16f75a9 standalone C6 evaluator+sandbox push/PR CI job; 174 passed. Continuous autonomous loop sub-items retired at 199269dcb. (Same bullet recorded under both boxes.)
   - LR-8: host_hygiene_tick.py already merges opencode-event-duty (96/96 PASS); awaiting owner handover, live pid 22853 unchanged.
+
+## Wave 2 update (2026-12-04 S3 wrap-up #2)
+
+- LOOP-12 ticked [x]: d426287bf hardened keeper watchdog supervision + crash-recovery suite (14/14 PASS).
+- LOOP-81 ticked [x]: epyc-orchestrator@f03323ba finished A6-13 (redundant asyncio marks removed, 53 files, -475 LOC, 29/29 PASS).
+- LOOP-41: worktree audit logged (92 non-main worktrees; receipt `receipts/loop41_worktree_audit.json`); box stays [ ].
+- LOOP-88 / LOOP-92: epyc-orchestrator@8a65bfb2 extracted launch_argv.py + feature_waves.py with 7 layering tests (129/129 PASS); Wave 2 finishing A5-10/A5-16/A5-19. Both boxes stay [ ].
