@@ -288,6 +288,20 @@ for the same tree is a defect the moment the second one exists.
 - **A champion exists so that promotion is "take the one precompiled branch"** — never a hunt
   across worktrees. Whatever is not merged into its tree's champion does not exist at promotion
   time.
+- **Device tracks are one lineage, not two champions** (operator 2026-12-04). The operator may
+  run parallel kernel sessions split by device on the same tree (today: one pure-CPU, one
+  pure-GPU plus experimental hybrid kernels). Each keeps its own track branch on the current
+  frozen production state, and the tracks are unified into the ONE champion candidate, which is
+  validated as a whole before promotion (v11 = `C27-r20-GPU` + `C27-r7-cpu-final`). A track is
+  not a second champion; a branch never unified into the candidate does not exist at promotion
+  time.
+- **The upstream rebase happens once per cycle, right after a promotion** (operator 2026-12-04).
+  The first act after promotion N is to rebase that production state onto current upstream, on
+  its own branch, and validate it as its own version with no feature change mixed in; it is
+  promoted like any other version and the next cycle's tracks start from it. Never rebase onto
+  upstream mid-cycle, inside a candidate, or on a frozen tree, and no session rebases its own
+  branches onto upstream. Work left outside the promoted champion is forward-ported onto the
+  rebased base afterwards, one feature per commit.
 - **Enforced in code, not memory**: `autokernel.loop.run` refuses to start if its worktree or
   anchor provenance disagrees with the champion branch tip. Do not bypass or weaken that
   refusal; a run that cannot prove its anchor is the champion is run 18/19/20 again.

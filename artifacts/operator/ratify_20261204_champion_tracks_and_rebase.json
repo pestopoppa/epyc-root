@@ -1,0 +1,16 @@
+{
+  "schema": "epyc.operator_ratification.v1",
+  "id": "RATIFY-20261204-CHAMPION-TRACKS-REBASE",
+  "mode": "apply",
+  "operator": "Daniele",
+  "timestamp_utc": "2026-12-04T14:17:11Z",
+  "targets": {
+    "operating_constraints": {
+      "path": "/workspace/agents/shared/OPERATING_CONSTRAINTS.md",
+      "status": "applied",
+      "before_sha256": "9099abf9ba3e65e710825c0495ecfb8456cb8bcb27d8e9a87a770256950db0c3",
+      "after_sha256": "3f75ac7601ba01b3514e3bfd8fc805dbdec604961a0910fbf5776f0500244ec6",
+      "added_text": "- **Device tracks are one lineage, not two champions** (operator 2026-12-04). The operator may\n  run parallel kernel sessions split by device on the same tree (today: one pure-CPU, one\n  pure-GPU plus experimental hybrid kernels). Each keeps its own track branch on the current\n  frozen production state, and the tracks are unified into the ONE champion candidate, which is\n  validated as a whole before promotion (v11 = `C27-r20-GPU` + `C27-r7-cpu-final`). A track is\n  not a second champion; a branch never unified into the candidate does not exist at promotion\n  time.\n- **The upstream rebase happens once per cycle, right after a promotion** (operator 2026-12-04).\n  The first act after promotion N is to rebase that production state onto current upstream, on\n  its own branch, and validate it as its own version with no feature change mixed in; it is\n  promoted like any other version and the next cycle's tracks start from it. Never rebase onto\n  upstream mid-cycle, inside a candidate, or on a frozen tree, and no session rebases its own\n  branches onto upstream. Work left outside the promoted champion is forward-ported onto the\n  rebased base afterwards, one feature per commit.\n"
+    }
+  }
+}
