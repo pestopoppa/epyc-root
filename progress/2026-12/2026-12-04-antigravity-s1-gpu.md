@@ -249,3 +249,16 @@
 - **rocprofv3 (d=1024), FA256:** Qwen4 43.75 -> 28.24 us (-35.5%); Qwen3.6 36.86 -> 20.61 us (-44.1%).
 - **Receipt:** `EIR@3cca206c0` (`data/s1_qwen4_hip_fuse/wave10c_0e159d62a_gate_receipt.json`).
 - **Next:** 8 zero-conflict Wave 11+12A+12B env-gated levers (GQA=4 FA256, cmix8<Q8_0/BF16>, out-proj no-LDS, GDN T==1, mf ne[2]>1, common.cuh no-volatile, MoE YT=2 33 VGPRs) building now.
+
+## Wrap-Up #23 — S1 Pure-GPU Wave 11+12A+12B 8-lever ablation & rocprofv3; EIR@0387e2be5
+
+- **Single-binary 8-lever ablation** on MI210 (base `0e159d62a`), ALL 8 ON gates: P8 8/8 PASS; Q36 10k-tok KLD `-0.000000` (100.000% Same top p); Q4 5k-tok KLD `-0.000000` (100.000% Same top p).
+- **KEEP winners** (rocprofv3 + ABBA):
+  - `10A/11D` (`k_q4hc_mix8<Q8_0>`): 22.62 -> 16.99 us (-24.9%, -0.225 ms/tok); Q4 tg128@d1024 **139.63 t/s**.
+  - `12B` (`k_q4hc_cmix8<BF16>`): 21.32 -> 19.49 us (-8.6%, -0.073 ms/tok); Q4 tg128 **136.69 t/s**.
+  - `11B-2` (`gdn_sublayer_cuda` T==1): Q4 16.07 -> 13.93 us (-13.3%); Q36 14.90 -> 13.42 us (-9.9%); Q36 tg128@d1024 **190.45 t/s** (621.8 GB/s whole-model eff BW).
+  - `11A` (FA256 GQA=4): Q4 d32k 72.37 -> 81.15 t/s (+12.1%); Q36 d32k 139.31 -> 154.94 t/s (+11.2%); gated to `min_kv=4096` to avoid short-context occ=2 drag.
+  - `11C-1` (`mmq-q8-mf` ne[2]=2..8) + `11C-2` (`common.cuh` no-volatile).
+- **DECLINED & REVERTED:** `12A` (MoE YT=2, +2.15 us slower from lost 2-stage prefetch); `11B-1` (out-proj no-LDS, +0.19..0.60 us slower).
+- **Receipt:** `EIR@0387e2be5` (`data/s1_qwen4_hip_fuse/wave11_12_ablation_receipt.json`).
+- **Next:** curated winning build (`10A + 12B + 11B-2 + 11A(min_kv=4096) + 11C-1/2 + 13A RoPE+set_rows + 13C T=2..8 cmix6`) compiling now for full MI210 gate + P3/MTP/d32k sweep.
