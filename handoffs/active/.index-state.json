@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 12,
       "oldest_advance": "2026-12-03",
-      "open": 191
+      "open": 190
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -44,33 +44,98 @@
       "closed": 2,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 0,
+        "churn_48h": 2,
+        "churn_7d": 2,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 2,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 0,
-        "followup_48h": 0,
-        "followup_7d": 0,
+        "closed_48h": 2,
+        "closed_7d": 2,
+        "followup_48h": 29,
+        "followup_7d": 29,
         "intake_48h": 0,
         "intake_7d": 0,
         "open_followup_backed": 27,
         "open_intake_backed": 0,
-        "recent_churns": [],
-        "recent_followups": [],
+        "recent_churns": [
+          {
+            "date": "2026-12-04",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "9f0ca9578a46f19b5036e5c87f2e6cb1e9fbde26",
+            "text": "AMD-UP-1 \u2014 CPU / llama.cpp: inventory separable CPU contributions from C27-r7 and earlier accept\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-04",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "9f0ca9578a46f19b5036e5c87f2e6cb1e9fbde26",
+            "text": "AMD-UP-2 \u2014 HIP / llama.cpp / AITER: inventory accepted MI210 improvements from C27-r20 and earli\u2026",
+            "window_48h": true
+          }
+        ],
+        "recent_followups": [
+          {
+            "date": "2026-12-04",
+            "id": null,
+            "intakes": [],
+            "title": "AMD-UP-0 \u2014 coordinator: establish current source refs, check existing handoff overlap, allocate \u2026",
+            "ts": "2026-12-04T14:17:44+00:00",
+            "via": "handoffs(INF-88): AMD upstream contribution handoff, ind",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-04",
+            "id": null,
+            "intakes": [],
+            "title": "AMD-UP-1 \u2014 CPU / llama.cpp: inventory separable CPU contributions from C27-r7 and earlier accept\u2026",
+            "ts": "2026-12-04T14:17:44+00:00",
+            "via": "handoffs(INF-88): AMD upstream contribution handoff, ind",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-04",
+            "id": null,
+            "intakes": [],
+            "title": "AMD-UP-2 \u2014 HIP / llama.cpp / AITER: inventory accepted MI210 improvements from C27-r20 and earli\u2026",
+            "ts": "2026-12-04T14:17:44+00:00",
+            "via": "handoffs(INF-88): AMD upstream contribution handoff, ind",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-04",
+            "id": null,
+            "intakes": [],
+            "title": "AMD-UP-3 \u2014 library / runtime / compiler scout: inspect current CK, hipBLASLt, ROCm Systems, Trit\u2026",
+            "ts": "2026-12-04T14:17:44+00:00",
+            "via": "handoffs(INF-88): AMD upstream contribution handoff, ind",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-04",
+            "id": null,
+            "intakes": [],
+            "title": "AMD-UP-4 \u2014 measurement and license reviewer: review candidate provenance and measurement suffici\u2026",
+            "ts": "2026-12-04T14:17:44+00:00",
+            "via": "handoffs(INF-88): AMD upstream contribution handoff, ind",
+            "window_48h": true
+          }
+        ],
         "recent_intakes": []
       },
-      "last_advanced": null,
+      "last_advanced": "2026-12-04",
       "open": 27,
       "owner_index": "inference-research-index.md",
       "prune": {
@@ -85,8 +150,8 @@
     "autokernel-akx-program.md": {
       "archived_closed": 153,
       "blocked": 0,
-      "closed": 200,
-      "closed_in_file": 47,
+      "closed": 201,
+      "closed_in_file": 48,
       "guarded": 0,
       "inflow": {
         "churn_48h": 39,
@@ -110,7 +175,7 @@
         "intake_48h": 4,
         "intake_7d": 9,
         "open_followup_backed": 9,
-        "open_intake_backed": 4,
+        "open_intake_backed": 3,
         "recent_churns": [
           {
             "date": "2026-12-03",
@@ -292,7 +357,7 @@
         ]
       },
       "last_advanced": "2026-12-03",
-      "open": 13,
+      "open": 12,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1602,22 +1667,22 @@
       "closed_in_file": 39,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 54,
+        "churn_48h": 1,
+        "churn_7d": 55,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 16,
           "removed_declined": 2,
-          "ticked": 36,
+          "ticked": 37,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 52,
+        "closed_48h": 1,
+        "closed_7d": 53,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -1625,6 +1690,15 @@
         "open_followup_backed": 34,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-04",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "2d59cea2a0d8af9c87fa1d806620813ecf012288",
+            "text": "WEB-1 \u2014 operator publication choice: provide the contact destination (email, booking link, or co\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-02",
             "dest": null,
@@ -1687,15 +1761,6 @@
             "sha": "0fdeb3e01dd8351b71ec17750e85bef4a972a9e2",
             "text": "D6: REPL / tools consolidation [A4-09, A4-12, A4-10, A4-17, A4-05, A4-11, A4-13, A4-15, A4-16, A\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-01",
-            "dest": null,
-            "id": "NI-IDLE-REFILL-WATCHER",
-            "kind": "ticked",
-            "sha": "5e5cdf37addbfeba4ea2f1956c4a8377abf9317e",
-            "text": "the keeper's 120 s `allocate` tick already arms READY rows onto idle bins and logs `IDLE-WHY`; t\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -1725,7 +1790,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-02",
+      "last_advanced": "2026-12-04",
       "open": 34,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {

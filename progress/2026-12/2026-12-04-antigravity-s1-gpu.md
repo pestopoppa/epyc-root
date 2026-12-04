@@ -5,3 +5,13 @@
   - d1k np=1/4/8 tg/slot: 152.21 / 53.36 / 32.14 t/s
   - d32k np=1/4/8 tg/slot: 124.10 / 16.18 / 8.29 t/s
   - MTP depth 0..4: peak d=3 176.99 t/s, 1.2045x, AL=2.902
+
+## Wrap-up #2 — P6 (MI210-FA4-SPLITKV-AND-SPARSE-SOFTMAX-1) CLOSED
+
+- epyc-llama@94de97ca2 (branch experimental/s1-p6-fa4-20261204), EIR@5a7e33b6e; artifacts tmp/s1-p6-notes/ (p6_mi210_verdict.json, sibling_attention_mi210.md).
+- AOT cache key validation: PASS (336 split-budget + invalidation checks; live rebuild on fattn.cu change). KEEP candidate for v12.
+- fa4-amd CU-aware split-KV (GGML_HIP_FA_CU_SPLITKV=1): 3450/3450 FA PASS; isolated nb=1 -130.3% (A/A 0.50%); E2E Q36 d8k -24.74%, d32k -49.65%. DECLINE_KEEP_DEFAULT_OFF.
+- MiniMax-M4 QSA top-1 softmax skip (GGML_HIP_QSA_TOP1_SOFTMAX_SKIP=1): 3450/3450 FA + 34/34 qsa=1 PASS; isolated +0.203% (A/A 0.963%). DECLINE_KEEP_DEFAULT_OFF.
+- Strata 256x8 router+planner (GGML_HIP_STRATA_ROUTE_PLAN=1): 320/320 TOPK_MOE + 64/64 TOPK_MOE_ASM PASS; isolated +1.16% (A/A 5.16%); E2E Q36 d8k +3.19% (A/A 6.64%). DECLINE_KEEP_DEFAULT_OFF.
+- Shared-expert concat (GGML_HIP_SHEXP_CONCAT=1): 208/208 CONCAT PASS (0 perf cases). DECLINE_KEEP_DEFAULT_OFF.
+- SiblingAttention (intake-3450): MI210 gfx90a feasibility note filed.
