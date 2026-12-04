@@ -213,25 +213,25 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-04T16:38:09Z",
-  "head_sha": "4fa8f170ec325c0535c45ecd41aa12d3026a69a5",
+  "generated_at": "2026-12-04T16:52:42Z",
+  "head_sha": "ec945c32c65498360d05bee4807557abed7a8b07",
   "inflow_summary": {
-    "churn_48h": 404,
-    "churn_7d": 1149,
+    "churn_48h": 405,
+    "churn_7d": 1150,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 100,
-      "ticked": 261,
+      "ticked": 262,
       "transferred_folded": 43
     },
     "churn_breakdown_7d": {
       "completed_archive": 285,
       "removed_declined": 135,
-      "ticked": 686,
+      "ticked": 687,
       "transferred_folded": 43
     },
-    "closed_48h": 261,
-    "closed_7d": 971,
+    "closed_48h": 262,
+    "closed_7d": 972,
     "followup_48h": 69,
     "followup_7d": 152,
     "intake_48h": 46,
@@ -307,22 +307,22 @@
       "handoff": "model-evaluation-queue.md",
       "id": "EVL-02",
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 19,
+        "churn_48h": 4,
+        "churn_7d": 20,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 17,
+          "ticked": 18,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 17,
+        "closed_48h": 3,
+        "closed_7d": 18,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
@@ -330,6 +330,15 @@
         "open_followup_backed": 20,
         "open_intake_backed": 15,
         "recent_churns": [
+          {
+            "date": "2026-12-04",
+            "dest": null,
+            "id": "QWEN4-35B-SYNC-ORACLE-1",
+            "kind": "ticked",
+            "sha": "2604857b9d25e8d0d52d8962b56fedbc4d0c3d2f",
+            "text": "[non-inference] Sync the Qwen4-35B-A3B load path onto an experimental epyc-llama branch off `pro\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-04",
             "dest": null,
@@ -391,15 +400,6 @@
             "kind": "ticked",
             "sha": "e33d5ca1d008ff408043d38097334dac2d982573",
             "text": "[non-inference, code] Port #32694 loop arch (`inkling2-loop.cpp`, 48-slot memory filter attn+rec\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-01",
-            "dest": null,
-            "id": "INK2-PORT-1d",
-            "kind": "ticked",
-            "sha": "e33d5ca1d008ff408043d38097334dac2d982573",
-            "text": "[non-inference, code] Port #32704 scale-pass re-share via the `post_arch_tensors` hook. Model: I\u2026",
             "window_48h": false
           }
         ],

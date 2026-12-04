@@ -55,3 +55,33 @@
   - 2D Flash-Next (Qwen3.8-Flash-Next-UD-IQ4_XS) vs frozen v11@32a68f07a: CPU 3/3 BIT-EXACT (max_abs_diff=0.0, identical SHA-256).
   - Real ggml-org Qwen4-35B-A3B-Q8_0 (49.00 GB, 3 shards + 2.01 GB MTP): CPU smoke PASS (load 12.75s); MI210 ROCm0 HIP smoke PASS (-ot per_layer_token_embd.weight=CPU, load 8.69s, token-identical to CPU); standalone MTP layer-40 draft PASS; tokenizer parity 28/28 EXACT vs tokenization_qwen4.py.
 - Evidence: epyc-inference-research@2c6da206a (data/qwen4-bringup-20261204/{p1_qwen4_oracle_cpu.json, p1_qwen4_hip_vs_cpu_f16.json, p1_flash_next_2d_cpu.json, p1_real_q8_tokenizer_parity.json, p1_real_q8_load_receipt.json}).
+
+## Wrap-up #7 — QWEN4-35B-MI210-CPU-BRINGUP-AND-KLD-1 S1 MI210 GPU arm (box stays `[ ]`)
+
+- Branch: `experimental/s1-qwen4-sync-20261204@69d855455`. Model: official ggml-org Qwen4-35B-A3B Q8_0 (49.004 GB / 45.638 GiB, 3 shards) + `mtp-Qwen4-35B-A3B-Q8_0.gguf` (2.007 GB / 1.869 GiB).
+- Tensor-quant audit (explains ggml-org card KLD 0.0359 anomaly): trunk Q8_0 (424 tensors, 37.001 GB / 34.460 GiB) + BF16/F32 (0.472 GB); the 20.48B-param PLE table `per_layer_token_embd.weight` [128, 160003584] is IQ4_NL (11.520 GB / 10.729 GiB), NOT Q8_0 (21.8 GB).
+- PPL / A/A KLD (10,240 tok wiki.test.raw, MI210 ROCm0, `-ot per_layer_token_embd.weight=CPU`): PPL 7.5375 (Qwen3.6-35B-A3B-MTP-Q8_0 6.9233); aa_kld_floor_mean -0.0 (deterministic HIP); peak VRAM 37.09 GiB (~27 GiB HBM spare).
+- BF16 reference not run: official BF16 safetensors 113.65 GB vs ~78 GB free on /dev/md127. 567 GiB /dev/shm available if operator authorizes BF16-ref KLD or local Q8_0-PLE requant (would remove the IQ4_NL PLE penalty at zero HBM cost when host-mmapped).
+- Host-mmapped PLE matrix vs same-era Qwen3.6-35B-A3B-MTP-Q8_0 (frozen v11, EIR@4e3299e9a), t/s/slot:
+
+| shape | Qwen4 | Qwen3.6 | ratio | HBM |
+|---|---|---|---|---|
+| np=1 d1k | 71.08 | 152.21 | 0.467x | 36.24 GiB |
+| np=1 d32k | 50.34 | 124.10 | 0.406x | 38.04 GiB |
+| np=4 d1k | 25.94 | 53.36 | 0.486x | 36.69 GiB |
+| np=4 d32k | 7.02 | 16.18 | 0.434x | 40.85 GiB |
+| np=8 d1k | 19.44 | 32.14 | 0.605x | 37.23 GiB |
+| np=8 d32k | 3.61 | 8.29 | 0.435x | 44.59 GiB |
+
+- Built-in `--spec-type draft-mtp` (np=1, d1k, >=207 rounds each, `-md mtp-Qwen4-35B-A3B-Q8_0.gguf`); d=0 baseline 73.52 t/s:
+
+| depth | accept | AL | t/s | vs d=0 |
+|---|---|---|---|---|
+| 1 | 94.98% | 1.950 | 62.92 | 0.856x |
+| 2 | 71.63% | 2.440 | 66.27 | 0.901x (peak) |
+| 3 | 56.15% | 2.697 | 63.23 | 0.860x (vs Qwen3.6 d=3: 176.99 t/s, 1.205x) |
+| 4 | 47.53% | 2.921 | 61.62 | 0.838x |
+
+- Verdict: acceptance is strong (AL up to 2.92) but net slower than d=0 under host-mmapped PLE (separate `-md` draft + PLE CPU sync overhead). All-HBM PLE ablation and unified v12 run queued next.
+- Still open: S2 CPU arm (4x24T Q8_0 then Q4_K_M), all-HBM PLE ablation, BF16-ref KLD / requant decision. Checkbox stays `[ ]`.
+- Evidence: epyc-inference-research@1309287b5 (data/qwen4-bringup-20261204/{p3_qwen4_q8_ppl_aa.json, qwen4_mi210_matrix_hostmmap.json, qwen4_mi210_mtp_d1_to_d4.json}); same-era Qwen3.6 baseline EIR@4e3299e9a.
