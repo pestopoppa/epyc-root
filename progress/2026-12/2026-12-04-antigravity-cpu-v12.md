@@ -17,3 +17,11 @@
 - **Qwen3.8-27B-Q8_0 (`opt16_qwen38`):**
   - `arm0_off` (`GGML_CPU_GDN_CONV_L2_FUSE=1`): `pp4 = 15.73`, `pp512 = 123.61`, `pp2048 = 125.93`, `tg64 = 4.10 tok/s`.
   - `arm1_gdn_t4` (`+ GGML_CPU_GDN_CONV_T4=1`): `pp512 = 127.39` (**+3.06%**), `tg64 = 4.11` (+0.41%), `pp2048 = 125.05` (-0.70%), `pp4 = 15.54` (-1.25%).
+
+### Experimental CPU v12 Candidate Champion Milestone — SUPER-230 (`83ca1bf72`) Gate 100% PASS (2026-12-04)
+- **Worktree / Branch:** `/mnt/raid0/llm/llama-worktrees/cpu-v12-wave13-super-20261204` (`experimental/cpu-v12-wave13-super-20261204`), `HEAD=83ca1bf72` (**320 commits** ahead of immutable `production-consolidated-v11` / `32a68f07a`).
+- **Stacked (+19 cross-family audited-CLEAN patches / 22 commits onto Super-211 `c98e85e00`):** `OPT-287`, `OPT-302`, `OPT-303`, `OPT-307`, `OPT-309..313`, `OPT-315`, `OPT-316`, `OPT-318..325` (multi-token direct host KV pos-gather, fast ngram-cache/indexed ngram-simple, non-IQK FA opt, server SSE/SIMD control-scan, schema ASCII & SET_ROWS F16 direct, mtmd FFT/mel/Pillow resize, Jinja zero-copy, TRI runs & NVFP4 SIMD, paired-R4 ZMM for Q2_K/Q3_K/IQ4_K/IQ5_K/IQ4_KS/IQ2_K/IQ3_K/IQ1_M/Q4_0_R8/Q5_0_R4/KT, CPU backend sched fast, incremental PEG parser, AVX-512 IQ4 index search).
+- **Verification Gate (`build-w13-exp`, all 23 new flags ON):**
+  - `test-backend-ops -b CPU -o SET_ROWS,TRI,MUL_MAT,MUL_MAT_ID`: **3,044/3,044 PASS** (0 failures).
+  - `test-jinja`: **320/320 PASS**; `test-chat-peg-parser`: **32/32 PASS**; `test-json-schema-to-grammar`: **PASS**; `test-ngram-simple-index`: **PASS**.
+- **Worktree Isolation:** Because live 48T Chains #15+ are now executing from `build-w13-exp/bin/`, `cpu-v12-wave13-super-20261204` is frozen while running; upcoming **SUPER-240+** (`OPT-317`, `OPT-326`, `OPT-328`, `OPT-330..348` once cross-family audited) will stack in a fresh CoW worktree off `83ca1bf72`. Production kernel `/mnt/raid0/llm/kernels/production/cpu` remains untouched.
