@@ -151,3 +151,13 @@
   - In flight: Wave 8A (`k_q4hc_mix6` T=1), Wave 8C (`gdn_sublayer` BW).
 - Checkbox `QWEN4-35B-MI210-CPU-BRINGUP-AND-KLD-1` stays `[ ]` (S2 CPU arm and BF16-ref KLD still open).
 - Evidence: `/mnt/raid0/llm/tmp/s1-q4-fuse/wave6_full/wave6_summary_receipt.json` (base `1a779556a`).
+
+## Wrap-Up #14 — Wave 7C+7D+8B Part 1 gate & per-wave ABBA (boxes unchanged)
+
+- Base: `975387c92`; EIR receipt: `a8bbe5458`. Scope: 7C (`R3` out-proj inline Q8_1 prequant, `R5` 64-WG combine), 7D (`R1` shared expert as 9th MoE slot), 8B (router+topksoftmax fusion).
+- Gates vs Wave 6 `975387c92`: P8 8/8 PASS; Qwen3.6 10k-tok KLD `-0.000000` (`100.000%` same top-p); Qwen4 5k-tok KLD `-0.000000` (`100.000%` same top-p).
+- Measured `llama-bench tg128` + `rocprofv3`:
+  - **Wave 7C-R3 (`out-proj` preq):** Qwen4 **`116.60 ± 0.42 t/s`** (`440.3 GB/s` whole-model eff BW, `+5.6%` vs `110.43` off, new record!), Qwen3.6 **`160.38 ± 0.94 t/s`** (`+3.4%`, `523.7 GB/s`); out-proj `13.73 → 12.47 µs` (`648 → 714 GB/s`).
+  - **Wave 7C-R5 (`combine` 64-WG):** `k_q4_moe_shexp_hc_combine` `9.15 → 6.92 µs` (`-24.4%`).
+  - **Wave 8B (`router+topksoftmax`):** **DECLINED** — `rocprofv3` proved `17.92 µs` vs `14.85 µs` 2-kernel (`+3.07 µs` slower).
+  - **Wave 7D-R1 (`shexp9`):** bit-exact (`-0.000000` KLD) but hit an `O(N^3)` CPU stall (`83.87 / 120.52 t/s`) in `ggml_cuda_shexp9_order`; `O(N)` rewrite (`r1_fast_order.diff`) staged and applying next alongside Wave 8C (`gdn_sublayer` CTAS=4) + Wave 8D (`K_norm+RoPE+set_rows`) + Wave 8A (`mix8 T=1`).
