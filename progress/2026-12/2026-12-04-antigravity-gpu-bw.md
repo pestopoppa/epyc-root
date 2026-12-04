@@ -63,3 +63,8 @@
 - **SPEC-CONF.1 Step 2 (`SPEC-CONF-2-MI210`, `dac329868`, `np=4` `Qwen3.8-27B+DFlash2`):** Phase 1 verify-cost flatness gate **PASSED** (`T_ratio = 1.355 >= 1.25`: `n_max=1` `42.43 t/s` `120.0 ms/step` -> `n_max=7` `89.94 t/s` `162.6 ms/step`). Pair 0 showed positive throughput lift: `conf_budget16` **`110.62 t/s` (+1.50% vs `n_max=7` `108.99 t/s`, +13.46% vs `n_max=4` `97.50 t/s`, accept `64.6%` vs `63.8%`)** and `conf_budget12` **`110.54 t/s` (+1.43% vs `n_max=7`)**, but stopped on strict `np=4` bit-identity fail-fast (`5/16` prompts differed vs `baseline_nmax7` due to MI210 batched GEMM reduction-order variance; verify `np=1` bit-identity + A/A `n_max=4 vs 7` mismatch floor in follow-up). Receipt: `repos/epyc-inference-research/data/c26-campaign-20261130/SPEC-CONF-2-MI210.json`.
 - **V12-DF2-CONV-FUSE-MI210 `NO_FIRE` root cause:** `llama-server` default `-lv 3` filters `GGML_LOG_INFO`, so `ak_log_once` never printed (`np1-rep0-1-ON` actually ran faster on task 0: `115.96 -> 119.53 t/s`, `+3.08%`). Pushed `-lv 4` fix to `v12_df2_conv_fuse_mi210.py` (`6db559358`).
 - **MI210 live now (`0.0s` wait):** `task-1163` (`spec_id_noise_2_arm_c_mi210.py`).
+
+## Checkpoint 03:11 UTC — Per-task results (2026-12-04)
+
+- **SPEC-ID-NOISE-2 Arm C (MI210, `dac329868`, `LLAMA_CB_EVAL_NODE_HASH`) -> `EQUAL_HASHES` (0/3 divergence):** `bcb_BigCodeBench/439`, `math500_Intermediate Algebra_00036`, `olympiadbench_algebra_2818`, `n_predict=128`. Box stays OPEN for CPU Arm D (`Qwen3-4B`). Receipt: `repos/epyc-inference-research/data/c26-campaign-20261130/SPEC-ID-NOISE-2-ARM-C-MI210.json`.
+- **CS-43.1 (`task-1165`) live on MI210 (`0.0s` wait).**
