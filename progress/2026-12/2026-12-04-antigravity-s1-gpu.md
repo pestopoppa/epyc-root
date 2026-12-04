@@ -113,3 +113,12 @@
 - Wave 3 in progress: Q8_1 prequant fused into `k_q4hc_mix1` (~-32 ms), T=2..8 batching for np=4 and MTP.
 - Evidence: `epyc-inference-research@dc53d3f87` `data/qwen4-hip-fuse-20261204/{trackB_only_matrix.json,trackB_only_mtp.json,w2ab_1k1_matrix.json,w2ab_1k1_mtp.json,w2ab_2b_matrix.json,w2full_kernel_stats.csv}`.
 - Checkbox `QWEN4-35B-MI210-CPU-BRINGUP-AND-KLD-1` stays `[ ]` (S2 CPU arm and BF16-ref KLD still open).
+
+## Wrap-up #11 — Qwen4 HIP fusion Waves 3A+3B + default-env gate PASS (boxes unchanged)
+
+- Wave 3A (inline Q8_1 prequant, 0 flat loads in `k_q4hc_mix1<Q8_0>`): 98.03 t/s 64-tok decode (10.20 ms/tok; +31.7% vs 74.41 default-PLE, +37.9% vs 71.08 `-ot`); 994.5 launches/tok (-57.4%); 732.5 ms GPU (-30.3%); 10k-tok KLD -0.000000 (RMS Δp 0.004%, Same top p 100.000%).
+- Wave 3B (T=2..8 small-batch fusion): np=1 d1k 93.67 / d32k 75.81 t/s; np=4 d1k 29.74 / d32k 7.77; np=8 d1k 19.61 / d32k 3.59. MTP d=0..3: 93.14 / 62.47 / 68.93 / 71.00 t/s (AL 1.96 / 2.45 / 2.69). Remaining MTP/np=4 ceiling: `MTP_WIDE_HIDDEN_TRANSPORT` host round-trip, `ctx->synchronize()` in `src/llama-context.cpp`, T==1 caps.
+- Zero-env-var default gate (commit `e2a55dea8`; `GGML_HIP_Q4_TAIL_FUSE=0`, `GGML_HIP_Q4_HC_FUSE_1K=1` default): PASS. P8 8/8 canaries (2.47 s); TOPK_QSA + LIGHTNING_INDEXER 100/100 (2/2 backends); Qwen4 10k-tok KLD -0.000000; Qwen3.6 10k-tok KLD -0.000000; default-env 64-tok decode 96.14 / 93.01 t/s.
+- v12 candidate `experimental/s1-v12-candidate-20261204` fast-forwarded `9811e364a` → `e2a55dea8`.
+- Evidence: branches `experimental/s1-qwen4-hip-fuse-20261204@e2a55dea8`, `experimental/s1-v12-candidate-20261204@e2a55dea8`; EIR `b677f02da` `data/qwen4-hip-fuse-20261204/`.
+- Staged next: Wave 4A (Opus MTP D2D transport) and Wave 4B (Codex Sol HIP kernels). Checkbox `QWEN4-35B-MI210-CPU-BRINGUP-AND-KLD-1` stays `[ ]` (S2 CPU arm and BF16-ref KLD still open).
