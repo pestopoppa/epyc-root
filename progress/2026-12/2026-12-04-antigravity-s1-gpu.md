@@ -188,3 +188,13 @@
   - Wave 8C (gdn CTAS=4) regressed np=4/MTP `-16..-19%` and shifted KLD.
 - **Next:** commit clean bit-exact Wave 7+8 (R3+R5+R1-T1+8A); then stack Wave 9B (single-wave64 zero-LDS `topksoftmax_256x8`, `-0.20 ms/tok` both models) and Wave 9D (fold 40x `hc_combine` into mix8).
 - Checkboxes unchanged.
+
+## Wrap-Up #17 — Clean Wave 7+8 (b2de2810a) NEW RECORD; Wave 9B DECLINED
+
+- **Clean Wave 7+8 commit `b2de2810a`** (7C-R3 out-proj preq + 7C-R5 64-WG combine + 7D-R1 O(N) T=1 shexp9 + 8A mix8; Wave 8C/8D dropped).
+- **Qwen4 llama-bench tg128: 127.80 ± 0.30 t/s** (ABBA 127.51 / 128.08). +31.4% vs 97.27 pre-Wave-6; +90.5% vs 67.1 unfused. Whole-model effective HBM BW **482.6 GB/s = 38.6% of MI210 ceiling**.
+- **Qwen3.6 tg128: 172.2 t/s** (562 GB/s).
+- **P8 canaries: 8/8 PASS.**
+- **Wave 9B (single-wave64 `topksoftmax_256x8`): DECLINED.** Shifted KLD (Qwen3.6 0.002684 mean KLD / 98.235% same-top-p; Qwen4 0.020850 / 94.275%) and regressed Qwen4 127.80 → 125.75 t/s (Qwen3.6 ABBA 172.01/172.37 off vs 175.95 on, not accepted).
+- **Next:** revert 9B after Part 2; verify `b2de2810a` bit-exact KLD; stack Wave 7F-R4 (single-launch MoE mega-kernel) and Wave 9D (40x `hc_combine` folded into mix8).
+- Receipt: `/mnt/raid0/llm/tmp/s1-q4-fuse/w9b_gate/w9b_part1_receipt.json`. Checkboxes unchanged.
