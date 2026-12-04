@@ -203,20 +203,20 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-04T13:42:04Z",
-  "head_sha": "6fc56a456b085d35101623075d4ea7693cf1e602",
+  "generated_at": "2026-12-04T13:44:56Z",
+  "head_sha": "a30af9a6fc83aec3c6929e054e2acd24b6407a44",
   "inflow_summary": {
-    "churn_48h": 387,
-    "churn_7d": 1140,
+    "churn_48h": 388,
+    "churn_7d": 1141,
     "churn_breakdown_48h": {
       "completed_archive": 0,
-      "removed_declined": 97,
+      "removed_declined": 98,
       "ticked": 247,
       "transferred_folded": 43
     },
     "churn_breakdown_7d": {
       "completed_archive": 285,
-      "removed_declined": 132,
+      "removed_declined": 133,
       "ticked": 680,
       "transferred_folded": 43
     },
@@ -2209,17 +2209,17 @@
       "handoff": "deepseek-v41-flash-evaluation.md",
       "id": "INF-77",
       "inflow": {
-        "churn_48h": 91,
-        "churn_7d": 109,
+        "churn_48h": 92,
+        "churn_7d": 110,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 51,
+          "removed_declined": 52,
           "ticked": 40,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 53,
+          "removed_declined": 54,
           "ticked": 56,
           "transferred_folded": 0
         },
@@ -2232,6 +2232,15 @@
         "open_followup_backed": 6,
         "open_intake_backed": 11,
         "recent_churns": [
+          {
+            "date": "2026-12-04",
+            "dest": null,
+            "id": null,
+            "kind": "removed_declined",
+            "sha": "a30af9a6fc83aec3c6929e054e2acd24b6407a44",
+            "text": "DS41-CONF.1 \u2014 DSpark confidence-head reliability probe (intake-2116#record, intake-2116#record).\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-04",
             "dest": null,
@@ -2293,15 +2302,6 @@
             "kind": "removed_declined",
             "sha": "b8f56e0f0d99e98f1d004f4794173092abe8ec88",
             "text": "DS41-K1 \u2014 Cross-workload admission of the ported branch vs v10 on the current CPU roles,",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": "DS41-W-14",
-            "kind": "removed_declined",
-            "sha": "b8f56e0f0d99e98f1d004f4794173092abe8ec88",
-            "text": "DS41-B7c \u2014 re-screen the op as an ordinary keep once the deepseek41 graph emits it, and run",
             "window_48h": true
           }
         ],
