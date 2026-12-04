@@ -161,3 +161,15 @@
   - **Wave 7C-R5 (`combine` 64-WG):** `k_q4_moe_shexp_hc_combine` `9.15 → 6.92 µs` (`-24.4%`).
   - **Wave 8B (`router+topksoftmax`):** **DECLINED** — `rocprofv3` proved `17.92 µs` vs `14.85 µs` 2-kernel (`+3.07 µs` slower).
   - **Wave 7D-R1 (`shexp9`):** bit-exact (`-0.000000` KLD) but hit an `O(N^3)` CPU stall (`83.87 / 120.52 t/s`) in `ggml_cuda_shexp9_order`; `O(N)` rewrite (`r1_fast_order.diff`) staged and applying next alongside Wave 8C (`gdn_sublayer` CTAS=4) + Wave 8D (`K_norm+RoPE+set_rows`) + Wave 8A (`mix8 T=1`).
+
+## Wrap-Up #15 — Wave 7+8v2 Part 1 breakthrough (boxes unchanged)
+
+- Base: `975387c92`; receipt: `/mnt/raid0/llm/tmp/s1-q4-fuse/w78v2_gate/w78v2_part1_receipt.json`. Gates: P8 8/8 canaries PASS.
+- **Wave 7D-R1 (`GGML_HIP_MOE_SHEXP9=1` + O(N) graph order fix):** single-lever jump on both models.
+  - Qwen3.6 tg128: `160.42 -> 177.64 ± 1.48 t/s` (+10.7% single lever; +19.3% vs pre-Wave-6 `148.92`; `580.0 GB/s` whole-model eff BW = 46.4% of 1,250 GB/s MI210 ceiling).
+  - Qwen4 tg128: `112.87 -> 120.93 ± 4.40 t/s` (R1 alone).
+- **Wave 8A (`k_q4hc_mix8` T=1, `s_waitcnt` 203->62, register-direct Wave 3A prequant):** Qwen4 `113.85 t/s` (+8.3% vs `105.10` off).
+- **All ON (7C-R3 + 7C-R5 + 7D-R1 + 8A + 8D, no 8C):** Qwen4 `121.28 t/s` (`458.0 GB/s`, 36.6% of ceiling; +24.7% vs pre-Wave-6 `97.27`).
+- **Wave 8C (`gdn` CTAS=4): DECLINED.** Slowed Qwen3.6 `177.64 -> 171.13` and shifted KLD (`0.002564` Qwen3.6 / `0.015673` Qwen4). Dropping 8C restores `-0.000000` KLD and unlocks the full R1+R3+R5+8A+8D stack.
+- In flight: Part 2 (P3 np=1/4/8, MTP d=1..3, rocprofv3 BW traces) on MI210; Wave 9B (single-wave64 `topksoftmax_256x8`) and Wave 9C (PLE 26-launch fusion).
+- Checkboxes unchanged.

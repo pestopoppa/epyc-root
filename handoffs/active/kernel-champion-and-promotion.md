@@ -289,3 +289,5 @@
       · gate: isolated experimental source only; quiet whole-host authorization for any 96-worker execution; retain the failed full-observer result and unchanged native gates; no model, production change or public kernel publication under this task.
       · inputs: private `T/mtp-coldreset-prof-build/bounded-writer-v1/master-wall-offline-20261129/`; [bounded native disposition](../../docs/reports/perf20-c22-cpu96-attribution-20261129.md).
       · owner: codex-ni-main
+
+- Breakthrough (Wrap-Up #15, 2026-12-04): Wave 7D-R1 shexp9 + O(N) fix lifts Qwen3.6 tg128 to 177.64 ± 1.48 t/s and Qwen4 to 121.28 t/s all-on (Wave 8C declined). Evidence: `/mnt/raid0/llm/tmp/s1-q4-fuse/w78v2_gate/w78v2_part1_receipt.json`. Checkboxes unchanged.
