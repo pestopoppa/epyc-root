@@ -301,8 +301,35 @@ def test_iowait_exclusion_noted_in_report_and_idle(tmp_path):
 def test_report_reads_operator_counter_file(tmp_path):
     path = tmp_path / "ops.jsonl"
     path.write_bytes(blob({"kind": "operator_message", "ts": DAY + "T03:00:00Z"}))
-    report = metrics.report(
-        DAY, None, tmp_path / "a", tmp_path / "b", operator=path
-    )
+    report = metrics.report(DAY, None, tmp_path / "a", tmp_path / "b", operator=path)
     assert report["operator_messages"]["value"] == 1
     assert report["sources"]["operator_counter"]["status"] == "read"
+
+
+def test_scoped_event_metrics_refuse_cross_day_and_ambiguous_intervals():
+    start = 1793404800 * 10**9  # 2026-10-31 UTC
+    interval = {
+        "status": "observed",
+        "covered_from_ns": start,
+        "covered_to_ns": start + 100,
+        "kernel_accounted_cpu_idle_hours": 2,
+    }
+    session = {
+        "status": "sealed",
+        "covered_from_ns": start,
+        "covered_to_ns": start + 100,
+        "attempt_phases": {
+            "launcher-admission": {"attempts": 2, "failures": 1, "failure_rate": 0.5}
+        },
+    }
+    coverage = {
+        "status": "observed",
+        "kernel_idle_counter_intervals": [interval],
+        "sessions": [session],
+    }
+    idle, entry = metrics.scoped_event_metrics(coverage, DAY)
+    assert idle["value"] == 2 and entry["value"] == 0.5
+    assert "not daily total" in idle["scope"] and "not daily total" in entry["scope"]
+    coverage["kernel_idle_counter_intervals"].append(interval)
+    session["covered_to_ns"] = start + 86400 * 10**9 + 1
+    assert metrics.scoped_event_metrics(coverage, DAY) == (None, None)

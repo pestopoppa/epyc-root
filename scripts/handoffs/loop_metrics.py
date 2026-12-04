@@ -76,10 +76,10 @@ def records(raw: bytes | None) -> tuple[list[dict], int]:
 
 
 def utc_date(value: str) -> str:
-    stamp = dt.datetime.fromisoformat(value.replace("Z", "+00:00"))
+    stamp = dt.datetime.fromisoformat(value)
     if stamp.tzinfo is None:
         raise ValueError("timestamp lacks timezone")
-    return stamp.astimezone(dt.timezone.utc).date().isoformat()
+    return stamp.astimezone(dt.UTC).date().isoformat()
 
 
 def decisions(raw: bytes | None, day: str) -> dict:
@@ -243,6 +243,54 @@ def prospective(raw: bytes | None) -> dict:
     }
 
 
+def scoped_event_metrics(coverage: dict, day: str) -> tuple[dict | None, dict | None]:
+    """Expose a single, wholly contained interval/session, never a daily total."""
+    start = (
+        int(dt.datetime.fromisoformat(day).replace(tzinfo=dt.UTC).timestamp()) * 10**9
+    )
+    end = start + 86400 * 10**9
+    if coverage.get("status") != "observed":
+        return None, None
+    intervals = [
+        i
+        for i in coverage["kernel_idle_counter_intervals"]
+        if i.get("status") == "observed"
+        and start <= i["covered_from_ns"] < i["covered_to_ns"] <= end
+    ]
+    sessions = [
+        s
+        for s in coverage["sessions"]
+        if s.get("status") == "sealed"
+        and start <= s["covered_from_ns"] < s["covered_to_ns"] <= end
+    ]
+    idle = None
+    if len(intervals) == 1:
+        i = intervals[0]
+        idle = {
+            "value": i["kernel_accounted_cpu_idle_hours"],
+            "status": "observed",
+            "unit": "kernel-accounted CPU idle-hours",
+            "scope": "single sampled interval, not daily total",
+            "note": IOWAIT_NOTE,
+            "observation": i,
+        }
+    admission = None
+    if len(sessions) == 1:
+        session = sessions[0]
+        phase = session["attempt_phases"]["launcher-admission"]
+        if phase["attempts"]:
+            admission = {
+                "value": phase["failure_rate"],
+                "status": "observed",
+                "unit": "failed launcher admissions / completed launcher admissions",
+                "scope": "single sealed producer session, not daily total",
+                "attempts": phase["attempts"],
+                "failures": phase["failures"],
+                "observation": session,
+            }
+    return idle, admission
+
+
 def report(
     day: str,
     verdict: Path | None,
@@ -253,13 +301,15 @@ def report(
 ) -> dict:
     dt.date.fromisoformat(day)
     inputs = [read_source(path) for path in (verdict, due, idle, events, operator)]
+    coverage = prospective(inputs[3][0])
+    event_idle, event_entry = scoped_event_metrics(coverage, day)
     return {
         "schema": "daily-loop-metrics/v1",
         "date": day,
         "decision_results": decisions(inputs[0][0], day),
-        "idle_hours": idle_observations(inputs[2][0], day),
-        "failed_at_entry_rate": terminal_observations(inputs[1][0], day),
-        "prospective_coverage": prospective(inputs[3][0]),
+        "idle_hours": event_idle or idle_observations(inputs[2][0], day),
+        "failed_at_entry_rate": event_entry or terminal_observations(inputs[1][0], day),
+        "prospective_coverage": coverage,
         "operator_messages": operator_messages(inputs[4][0], day),
         "idle_note": IOWAIT_NOTE,
         "sources": dict(
@@ -280,9 +330,7 @@ def report(
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--date", default=dt.datetime.now(dt.timezone.utc).date().isoformat()
-    )
+    parser.add_argument("--date", default=dt.datetime.now(dt.UTC).date().isoformat())
     parser.add_argument("--verdict-snapshot", type=Path)
     parser.add_argument("--filing-due", type=Path, default=FLAGS / "filing-due.jsonl")
     parser.add_argument(
