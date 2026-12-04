@@ -2967,7 +2967,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
-        "intake_7d": 11,
+        "intake_7d": 8,
         "open_followup_backed": 20,
         "open_intake_backed": 16,
         "recent_churns": [
@@ -3769,12 +3769,12 @@
       "frozen": 1,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 23,
+        "churn_48h": 22,
         "churn_7d": 40,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 20,
+          "ticked": 19,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3783,7 +3783,7 @@
           "ticked": 36,
           "transferred_folded": 0
         },
-        "closed_48h": 20,
+        "closed_48h": 19,
         "closed_7d": 36,
         "followup_48h": 0,
         "followup_7d": 2,

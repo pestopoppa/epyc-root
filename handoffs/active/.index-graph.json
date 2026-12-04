@@ -203,15 +203,15 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-04T13:49:10Z",
-  "head_sha": "51087dffe4b0fe63ca7dba6800e8d296c8cbb538",
+  "generated_at": "2026-12-04T14:56:19Z",
+  "head_sha": "25a43c7726ea0718cf3dac19bcabb92a15795020",
   "inflow_summary": {
-    "churn_48h": 388,
+    "churn_48h": 387,
     "churn_7d": 1141,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 98,
-      "ticked": 247,
+      "ticked": 246,
       "transferred_folded": 43
     },
     "churn_breakdown_7d": {
@@ -220,12 +220,12 @@
       "ticked": 680,
       "transferred_folded": 43
     },
-    "closed_48h": 247,
+    "closed_48h": 246,
     "closed_7d": 965,
     "followup_48h": 40,
     "followup_7d": 128,
     "intake_48h": 46,
-    "intake_7d": 146,
+    "intake_7d": 143,
     "retired_churn_48h": [
       {
         "completed_archive": 0,
@@ -316,7 +316,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
-        "intake_7d": 11,
+        "intake_7d": 8,
         "open_followup_backed": 20,
         "open_intake_backed": 16,
         "recent_churns": [
@@ -1311,12 +1311,12 @@
       "handoff": "speculative-decoding.md",
       "id": "INF-50",
       "inflow": {
-        "churn_48h": 23,
+        "churn_48h": 22,
         "churn_7d": 40,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 20,
+          "ticked": 19,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1325,7 +1325,7 @@
           "ticked": 36,
           "transferred_folded": 0
         },
-        "closed_48h": 20,
+        "closed_48h": 19,
         "closed_7d": 36,
         "followup_48h": 0,
         "followup_7d": 2,
