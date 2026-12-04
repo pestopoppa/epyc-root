@@ -601,3 +601,103 @@ class UnifiedSuffixCountTests(unittest.TestCase):
             bk = board["backlog"]
             self.assertEqual((bk["open_tasks"], bk["open_tasks_done"], bk["open_tasks_total"]), (1, 4, 5))
             self.assertEqual((bk["all_tasks_done"], bk["all_tasks_total"]), (4, 5))
+
+
+class W3TrustTests(unittest.TestCase):
+    """W3: continuation roll-up counting, blocked_reason, active-lead fix, ?bust / git-lag freshness."""
+
+    ROLLUP_DOC = """# Rollups
+
+**Status**: active — work in progress
+
+- [ ] **A-1** plain open
+- [ ] **A-2** parent box
+  · roll-up: closes when children close
+- [ ] **A-3** [roll-up] inline parent
+- [ ] **A-4** NEEDS-OWNER orphan
+- [x] **A-5** done
+"""
+
+    def test_continuation_rollup_counted_separately(self):
+        out = hp.classify_boxes(self.ROLLUP_DOC)
+        self.assertEqual(out["rollup"], 2)
+        self.assertEqual(out["owned_open"], 1)
+        self.assertEqual(out["needs_owner"], 1)
+        self.assertEqual(out["raw_total"], 4)
+        self.assertEqual(out["done"], 1)
+
+    def test_board_reconciliation_agrees_with_open_tasks(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            for s in hp.STATES:
+                (root / s).mkdir()
+            (root / "active" / "r.md").write_text(self.ROLLUP_DOC)
+            rec = hp.build_board(root)["backlog"]["reconciliation"]
+            for k in ("actionable", "owned_open", "needs_owner", "rollup", "frozen", "raw_total"):
+                self.assertIn(k, rec)
+            self.assertEqual(rec["actionable"], rec["owned_open"] + rec["needs_owner"])
+            self.assertTrue(rec["agrees"])
+
+    def test_active_lead_with_later_frozen_mention_not_blocked(self):
+        self.assertFalse(hp._is_blocked_status("active — HS-4 decided; HS-19b ❄ FROZEN pending owner"))
+        self.assertTrue(hp._is_blocked_status("BLOCKED on MI210 access"))
+
+    def test_blocked_reason_never_empty(self):
+        self.assertEqual(hp._blocked_reason({"blocked_on": "GPU queue"}), "GPU queue")
+        self.assertIn("BLOCKED", hp._blocked_reason({}, "Phase 1 done. BLOCKED on upstream fix"))
+        self.assertTrue(hp._blocked_reason({"id": "blocked/x"}).strip())
+        self.assertTrue(hp._blocked_reason({}).strip())
+
+
+class W3FreshnessTests(unittest.TestCase):
+    def setUp(self):
+        server._head_cache.clear()
+
+    def tearDown(self):
+        server._head_cache.clear()
+
+    def test_query_flag_bust(self):
+        self.assertTrue(server._query_flag("bust=1", "bust"))
+        self.assertFalse(server._query_flag("", "bust"))
+        self.assertEqual(server.BUSTABLE_ROUTES, frozenset(
+            {"/api/handoff_board", "/api/handoff_timeline", "/api/handoff_graph"}))
+
+    def _fake_git(self, behind):
+        calls = []
+
+        def fake(*args):
+            calls.append(args)
+            if args[0] == "rev-parse":
+                return "a" * 40
+            if args[0] == "log":
+                return "2000"
+            if args[0] == "cat-file":
+                return ""
+            if args[0] == "rev-list":
+                return str(behind)
+            return None
+        return fake, calls
+
+    def test_commits_behind_degrades_class(self):
+        from unittest import mock
+        for behind, want in ((0, server.panels.CLASS_FRESH), (2, server.panels.CLASS_AGING),
+                             (7, server.panels.CLASS_STALE)):
+            server._head_cache.clear()
+            fake, _ = self._fake_git(behind)
+            with mock.patch.object(server, "_git_out", fake):
+                env = server._apply_git_lag({"staleness_class": server.panels.CLASS_FRESH},
+                                            artifact_sha="b" * 40, artifact_ts=1990.0)
+            self.assertEqual(env["commits_behind_handoffs"], behind)
+            self.assertEqual(env["head_sha"], "a" * 9)
+            self.assertEqual(env["staleness_class"], want)
+
+    def test_bust_skips_head_and_lag_cache(self):
+        from unittest import mock
+        fake, calls = self._fake_git(1)
+        with mock.patch.object(server, "_git_out", fake):
+            server._commits_behind_handoffs("b" * 40, None)
+            n = len(calls)
+            server._commits_behind_handoffs("b" * 40, None)
+            self.assertEqual(len(calls), n)          # memoised
+            server._commits_behind_handoffs("b" * 40, None, bust=True)
+            self.assertGreater(len(calls), n)        # bust re-queries git

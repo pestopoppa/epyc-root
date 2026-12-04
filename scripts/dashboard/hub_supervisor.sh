@@ -115,7 +115,8 @@ DEPLOY_SYNC_ENABLED="${DEPLOY_SYNC_ENABLED:-1}"
 # Read-only view refresh (see header). Runs only when the hub source carries the
 # marker and is not a linked worktree. Rate-limited like deploy-sync.
 HUB_VIEW_REFRESH_ENABLED="${HUB_VIEW_REFRESH_ENABLED:-1}"
-HUB_VIEW_REFRESH_INTERVAL_S="${HUB_VIEW_REFRESH_INTERVAL_S:-180}"
+# 110 (< the 120 s cron tick) so every 2-min tick refreshes, not every other one.
+HUB_VIEW_REFRESH_INTERVAL_S="${HUB_VIEW_REFRESH_INTERVAL_S:-110}"
 HUB_VIEW_MARKER="${HUB_VIEW_MARKER:-.epyc-view-readonly}"
 # The supervisor's OWN sibling copy, never the view's: the refresher rewrites the
 # view's files, and bash reads a running script incrementally.
@@ -383,10 +384,18 @@ resolve_hub_spec() {
       if [[ "${HUB_M_PORT:-}" != "${HUB_PORT}" ]]; then
         log "WARN: manifest ${HUB_SERVICE_NAME} port=${HUB_M_PORT:-?} but supervisor watches :${HUB_PORT}"
       fi
-      log "launch spec: manifest ${HUB_LAUNCH_MANIFEST} [${HUB_SERVICE_NAME}] resolver=${HUB_M_RESOLVER:-?} hub source=${HUB_SRC}"
+      # Each cron tick is a fresh process, so the mtime cache above cannot dedupe this line;
+      # persist the last logged spec and log only when it changes.
+      local spec_line spec_f="${LOG_DIR}/hub_supervisor.launch_spec"
+      spec_line="launch spec: manifest ${HUB_LAUNCH_MANIFEST} [${HUB_SERVICE_NAME}] resolver=${HUB_M_RESOLVER:-?} hub source=${HUB_SRC}"
+      if [[ "$(cat "${spec_f}" 2>/dev/null || true)" != "${spec_line}" ]]; then
+        log "${spec_line}"
+        printf '%s\n' "${spec_line}" >"${spec_f}" 2>/dev/null || true
+      fi
       return 0
     fi
   fi
+  rm -f "${LOG_DIR}/hub_supervisor.launch_spec" 2>/dev/null || true   # recovery re-logs the spec
   log "!!!! WARNING: launch manifest UNREADABLE (${HUB_LAUNCH_MANIFEST} [${HUB_SERVICE_NAME}]) !!!!"
   log "!!!! FALLING BACK to cwd=EPYC_ROOT=${EPYC_ROOT}; this may NOT be the hub source the stack declares !!!!"
   HUB_SPEC_SOURCE="fallback"

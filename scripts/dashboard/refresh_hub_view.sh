@@ -33,25 +33,36 @@
 # using the supervisor's OWN sibling copy of this script — never the view's copy,
 # which this script overwrites while bash may still be reading it.
 #
-# Usage: refresh_hub_view.sh [VIEW_DIR]     (default $HUB_VIEW_DIR)
+# Usage: refresh_hub_view.sh [--force] [VIEW_DIR]     (default $HUB_VIEW_DIR)
+#        --force (or HUB_VIEW_FORCE_REGEN=1): regenerate now, bypassing the batch gate
+#        (wrap-up callers); a live whole-host quiet-host grant still defers it.
 # Exit:  0 refreshed (or already current) · 1 fetch/checkout/regen failure
 #        3 refused (no marker / not a view)
 # Env:   HUB_VIEW_DIR HUB_VIEW_MARKER HUB_VIEW_REMOTE HUB_VIEW_BRANCH
 #        HUB_VIEW_REGEN_MAX_AGE_S HUB_VIEW_PYTHON HUB_VIEW_LOG HUB_VIEW_SKIP_REGEN
+#        HUB_VIEW_FORCE_REGEN HUB_VIEW_GATE_QUIET_S
 # =============================================================================
 set -euo pipefail
 
-VIEW="${1:-${HUB_VIEW_DIR:-/mnt/raid0/llm/views/epyc-root-main}}"
+FORCE="${HUB_VIEW_FORCE_REGEN:-0}"
+VIEW_ARG=""
+for arg in "$@"; do
+  case "${arg}" in
+    --force) FORCE=1 ;;
+    *) VIEW_ARG="${arg}" ;;
+  esac
+done
+VIEW="${VIEW_ARG:-${HUB_VIEW_DIR:-/mnt/raid0/llm/views/epyc-root-main}}"
 MARKER="${HUB_VIEW_MARKER:-.epyc-view-readonly}"
 REMOTE="${HUB_VIEW_REMOTE:-origin}"
 BRANCH="${HUB_VIEW_BRANCH:-main}"
-REGEN_MAX_AGE_S="${HUB_VIEW_REGEN_MAX_AGE_S:-3600}"
+REGEN_MAX_AGE_S="${HUB_VIEW_REGEN_MAX_AGE_S:-300}"
 SKIP_REGEN="${HUB_VIEW_SKIP_REGEN:-0}"
 LOG_FILE="${HUB_VIEW_LOG:-}"
 PY="${HUB_VIEW_PYTHON:-$(command -v python3 || true)}"
 GATE="${HUB_VIEW_REGEN_GATE:-$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/../coordination/index_regen.py}"
 GATE_FLAGS="${HUB_VIEW_GATE_FLAGS:-/mnt/raid0/llm/tmp/compute-flags}"
-GATE_QUIET_S="${HUB_VIEW_GATE_QUIET_S:-180}"
+GATE_QUIET_S="${HUB_VIEW_GATE_QUIET_S:-45}"
 # The ONE quiet-host check (scripts/coordination/quiet_host.py). Heavy regeneration (index_state.py, and
 # build_handoff_timeline.py's `git log -M -p` over handoffs/) defers under a live whole-host grant and otherwise
 # runs niced; the cheap fetch + checkout above it always runs. Origin: 2026-11-10 23:36Z, AutoKernel
@@ -112,13 +123,23 @@ except (OSError, ValueError):
 success = ok == "true"
 doc = {"attempted_at": now, "ok": success, "stage": stage, "detail": detail or None, "head": head,
        "last_ok_at": now if success else prev.get("last_ok_at"),
-       "last_regen_at": now if regen == "1" else prev.get("last_regen_at")}
+       "last_regen_at": now if regen == "1" else prev.get("last_regen_at"),
+       # The SHA the artifacts were last regenerated at. Survives passes where another process already
+       # moved HEAD (pre-fetch old == post-fetch new), so a missed head move is still detected.
+       "last_regen_sha": head if regen == "1" else prev.get("last_regen_sha")}
 tmp = f"{path}.tmp.{os.getpid()}"
 with open(tmp, "w", encoding="utf-8") as fh:
     json.dump(doc, fh)
 os.replace(tmp, path)
 PYEOF
 }
+
+last_regen_sha() {
+  [[ -n "${PY}" && -f "${STATUS_F}" ]] || return 0
+  "${PY}" -c 'import json,sys; print(json.load(open(sys.argv[1])).get("last_regen_sha") or "")' \
+    "${STATUS_F}" 2>/dev/null || true
+}
+LAST_REGEN_SHA="$(last_regen_sha)"
 
 STATE_REL="handoffs/active/.index-state.json"
 GRAPH_REL="handoffs/active/.index-graph.json"
@@ -191,6 +212,20 @@ else
   n="$(git -C "${VIEW}" rev-list --count "${old}..${new}" 2>/dev/null || echo '?')"
   moved="${old:0:12}->${new:0:12} (+${n})"
 fi
+# Missed head move: someone else already checked out origin/main here (old == new) but the
+# artifacts were last regenerated at an older SHA. Treat it as a head move when handoff
+# inputs changed since then (or the old SHA is unknown to git).
+head_moved=0
+[[ "${old}" != "${new}" ]] && head_moved=1
+if [[ "${head_moved}" == "0" && -n "${LAST_REGEN_SHA}" && "${LAST_REGEN_SHA}" != "${new}" ]]; then
+  drc=0
+  git -C "${VIEW}" diff --quiet "${LAST_REGEN_SHA}" "${new}" -- handoffs/ scripts/handoffs/ >/dev/null 2>&1 || drc=$?
+  if [[ "${drc}" != "0" ]]; then
+    head_moved=1
+    n="$(git -C "${VIEW}" rev-list --count "${LAST_REGEN_SHA}..${new}" 2>/dev/null || echo '?')"
+    moved="unchanged(since-regen ${LAST_REGEN_SHA:0:12}->${new:0:12} +${n})"
+  fi
+fi
 
 # Restore pre-checkout sidecars if they are newer than what checkout wrote from git.
 if [[ -f "${SIDECAR_BAK}/graph.json" ]]; then
@@ -207,6 +242,8 @@ regen_reason=""
 gated="no"
 if [[ "${SKIP_REGEN}" == "1" ]]; then
   regen_reason=""
+elif [[ "${FORCE}" == "1" ]]; then
+  regen_reason="forced"   # wrap-up: bypass the batch gate; quiet_host.py below still defers under a grant
 else
   # TOKEN-REGEN-TRIPLE-DEBOUNCE: a head move alone is not a reason -- every batch
   # commit and the central index-regen commit each moved it, so the view regenerated
@@ -222,10 +259,10 @@ else
       --quiet-s "${GATE_QUIET_S}" >/dev/null 2>>"${LOG_FILE:-/dev/stderr}" || grc=$?
   fi
   if [[ "${grc}" == "0" ]]; then
-    if [[ "${old}" != "${new}" ]]; then regen_reason="head-moved"; else regen_reason="batch-ended"; fi
+    if [[ "${head_moved}" == "1" ]]; then regen_reason="head-moved"; else regen_reason="batch-ended"; fi
   elif [[ "${grc}" == "10" ]]; then
-    if [[ "${old}" != "${new}" ]]; then gated="yes"; fi
-  elif [[ "${old}" != "${new}" ]]; then
+    gated="yes"   # always honest: the gate held regen, whether or not HEAD moved this pass
+  elif [[ "${head_moved}" == "1" ]]; then
     regen_reason="head-moved"
   fi
   if [[ -z "${regen_reason}" ]]; then
@@ -288,15 +325,23 @@ if [[ -n "${regen_reason}" ]]; then
       >/dev/null 2>>"${LOG_FILE:-/dev/stderr}" || log "WARN: could not record hub-view regen state"
   fi
   git -C "${VIEW}" update-index -q --refresh >/dev/null 2>&1 || true
-  [[ -f "${STATE_F}" ]] && cp -p "${STATE_F}" "${SIDECAR_BAK}/state.fresh.json"
-  [[ -f "${GRAPH_F}" ]] && cp -p "${GRAPH_F}" "${SIDECAR_BAK}/graph.fresh.json"
+  # Preserve every freshly generated artifact across the revert (any of them may be tracked on main).
+  FRESH_RELS=("${STATE_REL}" "${GRAPH_REL}" "handoffs/active/.box-index.json" "data/handoff_timeline.json")
+  i=0
+  for rel in "${FRESH_RELS[@]}"; do
+    [[ -f "${VIEW}/${rel}" ]] && cp -p "${VIEW}/${rel}" "${SIDECAR_BAK}/fresh.${i}"
+    i=$((i+1))
+  done
   clear_skip_worktree
   if ! git -C "${VIEW}" diff --quiet 2>/dev/null; then
     git -C "${VIEW}" checkout --quiet --detach --force "${new}" >/dev/null 2>&1 \
       || { log "WARN: could not revert generated edits to tracked files"; rc=1; }
   fi
-  [[ -f "${SIDECAR_BAK}/state.fresh.json" ]] && cp -p "${SIDECAR_BAK}/state.fresh.json" "${STATE_F}"
-  [[ -f "${SIDECAR_BAK}/graph.fresh.json" ]] && cp -p "${SIDECAR_BAK}/graph.fresh.json" "${GRAPH_F}"
+  i=0
+  for rel in "${FRESH_RELS[@]}"; do
+    [[ -f "${SIDECAR_BAK}/fresh.${i}" ]] && cp -p "${SIDECAR_BAK}/fresh.${i}" "${VIEW}/${rel}"
+    i=$((i+1))
+  done
 fi
 mark_skip_worktree
 
@@ -314,7 +359,7 @@ if [[ "${HUB_C6_SAMPLE:-1}" == "1" && -n "${PY}" && -f "${C6_SAMPLER}" && "${def
   if [[ "${c6rc}" != "0" && "${c6rc}" != "1" ]]; then log "WARN: C6 sample failed rc=${c6rc}"; fi
 fi
 
-[[ "${gated}" == "yes" ]] && regen="no(gated)"
+[[ "${gated}" == "yes" && -z "${regen_reason}" ]] && regen="no(gated)"
 [[ "${deferred}" == "1" ]] && regen="no(quiet-host-deferred)"
 log "refresh view=${VIEW} head=${moved} regen=${regen} rc=${rc}"
 if [[ "${rc}" == "0" ]]; then

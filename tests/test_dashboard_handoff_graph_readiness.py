@@ -90,6 +90,7 @@ const byId = {"#graph-svg": new El("svg"), "#graph-tip": new El("div"),
 globalThis.document = { createElementNS:(ns,t)=>new El(t), createElement:t=>new El(t) };
 globalThis.$ = s => byId[s];
 globalThis.setBadge = ()=>{};
+globalThis.window = {updateFreshness(){}};
 globalThis.installZoom = ()=>{};
 globalThis.loadDetail = ()=>{};
 const graph = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
@@ -290,6 +291,17 @@ class ProgressPieContract(unittest.TestCase):
 
 
 class TopologyAndInflowRadarContract(unittest.TestCase):
+    def test_churn_funnel_contract(self):
+        html = _PAGE.read_text(encoding="utf-8")
+        for needle in (
+            'data-tspot="churn"', 'Churn Funnel', 'topo-outflow-arc',
+            'marker-end":"url(#tarr-churn)', 'CARD_W*0.78',
+            'inf.churn_48h ?? inf.closed_48h', 'summary.churn_7d ?? summary.closed_7d',
+            'churn_breakdown_', 'retired_churn_', 'Recent Outflow / Churn',
+            'm.inf.recent_churns', 'it.window_48h === true', 'dep-gated',
+        ):
+            self.assertIn(needle, html)
+
     def test_topology_and_inflow_radar_markup_and_renderer_present(self):
         html = _PAGE.read_text(encoding="utf-8")
         for needle in (

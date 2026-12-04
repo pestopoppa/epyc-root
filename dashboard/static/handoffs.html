@@ -325,6 +325,9 @@
   .topo-spot.on-all{border-color:#58a6ff;background:rgba(88,166,255,.13);color:#e6edf3}
   .topo-spot.on-intake{border-color:#38bdf8;background:rgba(56,189,248,.16);color:#7dd3fc;box-shadow:0 0 12px rgba(56,189,248,.22)}
   .topo-spot.on-followup{border-color:#c084fc;background:rgba(192,132,252,.16);color:#e9d5ff;box-shadow:0 0 12px rgba(192,132,252,.22)}
+  .topo-spot.on-churn{border-color:#10b981;background:rgba(16,185,129,.16);color:#6ee7b7}
+  .topo-outflow-arc{fill:none;stroke-dasharray:5 6;animation:topoStream 1.3s linear infinite;pointer-events:none}
+  .freshness-bar{display:flex;gap:8px;flex-wrap:wrap;padding:6px 12px;font-size:12px}.freshness-bar .bad{color:#f0883e;font-weight:700}
   .topo-spot.on-crit{border-color:#f59e0b;background:rgba(245,158,11,.16);color:#fde68a}
   .topo-doms{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--muted)}
   .topo-doms span{display:inline-flex;align-items:center;gap:4px}
@@ -400,14 +403,28 @@
   <span class="badge" id="board-badge"><span class="dot"></span><span>board</span></span>
   <!-- RTG-47: the ONE shared nav, rendered from dashboard/registry.json. Do not
        hand-add cross-dashboard links here; add a registry row. -->
+  <button type="button" id="refresh-all">↻ Refresh</button>
   <nav id="epyc-nav"></nav>
 </header>
 <script defer src="/nav.js"></script>
+<script>
+window.updateFreshness = function(name, data, error){
+ const badge=document.getElementById("fresh-"+name); if(!badge) return;
+ const f=(data && data._freshness)||data||{};
+ const lag=Number(f.commits_behind_handoffs ?? data?.commits_behind_handoffs ?? 0);
+ const state=error ? "error: "+error.message : (f.staleness_class || f.reporting || (data?.available === false ? "unavailable" : "live"));
+ badge.textContent=({board:"Board",graph:"Graph",timeline:"Timeline",box:"Box Index",pipeline:"Pipeline"}[name]||name)+": "+state+(lag>0?" · "+lag+" commits behind handoffs":"");
+ badge.classList.toggle("bad",!!error || lag>0 || /stale|missing|unavailable|error/i.test(state));
+ const sha=f.head_sha || data?.head_sha;
+ if(sha && typeof sha === "string") document.getElementById("fresh-head").textContent="HEAD @ "+sha.slice(0,12);
+};
+</script>
 
+<div class="freshness-bar" id="freshness-bar"><span id="fresh-head">HEAD @ unknown</span><span id="fresh-board">Board: loading</span><span id="fresh-graph">Graph: loading</span><span id="fresh-timeline">Timeline: loading</span><span id="fresh-box">Box Index: loading</span><span id="fresh-pipeline">Pipeline: loading</span></div>
 <main>
   <div class="view-alarm" id="flow-view-alarm" role="alert" hidden></div>
   <section class="flow">
-    <h2>Flow — is the backlog moving?</h2>
+    <h2>Flow — is the backlog moving? (rolling 7d)</h2>
     <p class="why">Tasks closed vs newly filed, from handoff commits. Net = filed − closed;
       <b>negative is good</b> (backlog shrinking). A completion % can't tell a stalled backlog
       from a fast treadmill — this can.</p>
@@ -445,7 +462,7 @@
     </h2>
     <div class="charts">
       <div>
-        <p class="chart-title">Weekly checkbox flow — boxes first seen vs completed per ISO week (completions dated by their ✅ date; fold moves excluded) <span id="tasks-total" class="muted"></span></p>
+        <p class="chart-title">Weekly checkbox flow — boxes first seen vs completed per ISO week (Mon-Sun) (completions dated by their ✅ date; fold moves excluded) <span id="tasks-total" class="muted"></span></p>
         <svg id="chart-tasks" viewBox="0 0 600 200" role="img" aria-label="checkboxes first seen vs completed per week"></svg>
         <div class="legend">
           <span><i style="background:var(--completed)"></i>completed</span>
@@ -486,6 +503,7 @@
         <button type="button" class="topo-spot on-all" data-tspot="all" id="tspot-all">All Signals</button>
         <button type="button" class="topo-spot" data-tspot="intake" id="tspot-intake">🔬 Research Intakes</button>
         <button type="button" class="topo-spot" data-tspot="followup" id="tspot-followup">🔧 Task Follow-Ups</button>
+        <button type="button" class="topo-spot" data-tspot="churn" id="tspot-churn">✅ Churn Funnel</button>
         <button type="button" class="topo-spot" data-tspot="crit" id="tspot-crit">🔓 Critical-Path Gates</button>
         <div class="topo-doms" id="topo-dom-key"></div>
       </div>
@@ -618,14 +636,15 @@ function render(d){
  h+=`<h3>Rows not yet running</h3><table><tr><th>row</th><th>state</th></tr>${d.ready_rows.map(r=>`<tr><td><code>${pesc(r.id)}</code></td><td><span class=chip>${pesc(r.state)}</span></td></tr>`).join('')||'<tr><td colspan=2>none</td></tr>'}</table>`;
  return h;
 }
-async function load(){
+async function load(bust=false){
  const out=document.querySelector('#pipeline-sec #out');let d;
- try{d=await (await fetch('/api/pipeline')).json()}catch(e){out.innerHTML=`<p class=err>/api/pipeline unreachable: ${pesc(e)}</p>`;return}
+ try{const r=await fetch('/api/pipeline'+(bust?'?bust=1':''), {cache:'no-store'}); if(!r.ok) throw new Error('HTTP '+r.status); d=await r.json()}catch(e){out.innerHTML=`<p class=err>/api/pipeline unreachable: ${pesc(e)}</p>`; window.updateFreshness('pipeline', null, e); return}
+ window.updateFreshness('pipeline', d);
  const f=d._freshness||{};
  document.querySelector('#pipeline-sec #fresh').textContent=`freshness: ${f.staleness_class||f.reporting||'?'} · source ${f.source||'-'} · age ${f.age_s!=null?Math.round(f.age_s)+' s':'-'}${f.detail?' · '+f.detail:''} · loaded ${new Date().toLocaleTimeString()}`;
  out.innerHTML=render(d);
 }
-load();setInterval(load,30000);
+window.loadPipeline=load; load();setInterval(()=>load(),30000);
 })();
 </script></section>
 </main>
@@ -657,7 +676,7 @@ const esc = s => String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&
 
 async function getJSON(url){
   const r = await fetch(url, {cache:"no-store"});
-  if(!r.ok && r.status!==404) throw new Error(url+" -> "+r.status);
+  if(!r.ok) throw new Error(url+" -> "+r.status);
   return r.json();
 }
 function setBadge(id, cls){
@@ -701,7 +720,8 @@ function cardEl(c){
   }
   if(meta.children.length) card.appendChild(meta);
   const pr = progressRow(c); if(pr) card.appendChild(pr);
-  if(c.blocked_on) card.appendChild(el("div","blk","⛔ "+c.blocked_on));
+  const reason = c.blocked_on || (c.state === "blocked" || c.status === "blocked" ? (c.blocked_reason || c.status_short) : "");
+  if(reason) card.appendChild(el("div","blk","⛔ "+reason));
   const open = ()=>openModal(c.id, c.title);
   card.addEventListener("click", open);
   card.addEventListener("keydown", e=>{ if(e.key==="Enter"||e.key===" "){e.preventDefault(); open();}});
@@ -770,6 +790,7 @@ function renderBoard(data){
     `${data.counts.active-(data.counts.routers||0)} active · ${data.counts.blocked} blocked · ${data.counts.completed} completed · ${data.counts.archived} archived${data.counts.folded?` · ${data.counts.folded} folded`:""}${data.counts.routers?` · ${data.counts.routers} routers (not handoffs)`:""}${gen}`;
   renderBacklog(data.backlog||{}, data.activity_today);
   renderBoxIndex(data.box_index||{});
+  window.updateFreshness("board", data); window.updateFreshness("box", data._freshness?.sources?.box_index || data.box_index || {available:false});
   renderFlow(data.activity_window, data.activity_today, (data._freshness||{}).view);
 }
 
@@ -978,6 +999,11 @@ function renderBacklog(bk, act){
     if(it.n==null) continue;
     addItem(it.n, it.l, it.cls);
   }
+  if(bk.reconciliation){
+    const r=bk.reconciliation;
+    const text=typeof r === "string" ? r : (r.text || r.summary || (r.actionable != null ? `${r.actionable} actionable = ${r.owned_open} owned + ${r.needs_owner} needs-owner · ${r.raw_total} raw incl. ${r.rollup} roll-up, ${r.frozen} frozen` : Object.entries(r).filter(([,v])=>typeof v !== "object").map(([k,v])=>`${k.replace(/_/g," ")}: ${v}`).join(" · ")));
+    stats.appendChild(el("div","bk-reconciliation",text));
+  }
   if(priorityWrap){
     priorityWrap.innerHTML = "";
     const buckets = Array.isArray(bk.priority_buckets) ? bk.priority_buckets : [];
@@ -1096,9 +1122,9 @@ function renderBacklog(bk, act){
     }
   }
 }
-async function loadBoard(){
-  try{ renderBoard(await getJSON("/api/handoff_board")); }
-  catch(e){ setBadge("#board-badge","stale"); console.error(e); }
+async function loadBoard(bust=false){
+  try{ renderBoard(await getJSON("/api/handoff_board"+(bust?"?bust=1":""))); }
+  catch(e){ setBadge("#board-badge","stale"); window.updateFreshness("board",null,e); window.updateFreshness("box",null,e); }
 }
 
 /* ---------------- modal ---------------- */
@@ -1280,14 +1306,14 @@ function barChart(svg, weeks){
     seg.push(`${(pad.l+idx*bw+bw/2).toFixed(1)},${(pad.t+ih-ih*filed(w)/max).toFixed(1)}`); });
   flush();
 }
-function lineChart(svg, series){
+function lineChart(svg, series, asOf=null){
   const W=600,H=200,pad={l:34,r:8,t:10,b:24};
   svg.innerHTML="";
   if(!series.length){ svg.appendChild(svgNS("text",{x:W/2,y:H/2,fill:"#8b949e","text-anchor":"middle","font-size":12})).textContent="no data"; return; }
   const keys=[["active","#58a6ff"],["completed","#3fb950"],["archived","#8b949e"]];
   const max=Math.max(1,...series.flatMap(p=>keys.map(([k])=>p[k]||0)));
   const iw=W-pad.l-pad.r, ih=H-pad.t-pad.b, n=series.length;
-  const X=idx=> n<=1?pad.l:pad.l+iw*idx/(n-1);
+  const X=idx=> n<=1?pad.l:pad.l+iw*idx/(n-1+(asOf?0.2:0));
   const Y=v=> pad.t+ih-(ih*v/max);
   for(let g=0;g<=2;g++){ const val=Math.round(max*g/2); const y=pad.t+ih-(ih*g/2);
     svg.appendChild(svgNS("line",{x1:pad.l,y1:y,x2:W-pad.r,y2:y,stroke:"#21262d","stroke-width":1}));
@@ -1296,22 +1322,24 @@ function lineChart(svg, series){
   for(const [k,color] of keys){
     const pts=series.map((p,idx)=>`${X(idx).toFixed(1)},${Y(p[k]||0).toFixed(1)}`).join(" ");
     svg.appendChild(svgNS("polyline",{points:pts,fill:"none",stroke:color,"stroke-width":1.8,"stroke-linejoin":"round"}));
+    if(asOf){ const y=Y(series[n-1][k]||0); svg.appendChild(svgNS("line",{x1:X(n-1),y1:y,x2:W-pad.r,y2:y,stroke:color,"stroke-width":1.8,"stroke-dasharray":"4 4"})); }
   }
   // x-axis end labels
+  if(asOf){ const warning=svgNS("text",{x:W-pad.r,y:20,fill:"#f0883e","font-size":10,"text-anchor":"end"}); warning.textContent="as of "+asOf; svg.appendChild(warning); }
   const first=series[0].date, last=series[series.length-1].date;
   const lt=svgNS("text",{x:pad.l,y:H-6,fill:"#8b949e","font-size":8}); lt.textContent=first; svg.appendChild(lt);
   const rt=svgNS("text",{x:W-pad.r,y:H-6,fill:"#8b949e","font-size":8,"text-anchor":"end"}); rt.textContent=last; svg.appendChild(rt);
 }
-async function loadTimeline(){
+async function loadTimeline(bust=false){
   let d;
-  try{ d = await getJSON("/api/handoff_timeline"); }
-  catch(e){ setBadge("#timeline-badge","stale"); return; }
+  try{ d = await getJSON("/api/handoff_timeline"+(bust?"?bust=1":"")); }
+  catch(e){ setBadge("#timeline-badge","stale"); window.updateFreshness("timeline",null,e); return; }
+  window.updateFreshness("timeline",d);
   const flow=d.daily_flow||[];
   barChart($("#chart-tasks"), d.tasks_weekly||[]);
-  // extend the step series to today so the line does not stop at the last change
   const st=(d.series||[]).slice(), today=new Date().toISOString().slice(0,10);
-  if(st.length && st[st.length-1].date<today) st.push({...st[st.length-1],date:today});
-  lineChart($("#chart-state"), st);
+  const asOf=st.length && st[st.length-1].date<today ? st[st.length-1].date : null;
+  lineChart($("#chart-state"), st, asOf);
   const completed=(d.totals&&d.totals.tasks_completed)||0;
   const filed=(d.totals&&((d.totals.tasks_newly_filed!=null)
     ?d.totals.tasks_newly_filed:d.totals.tasks_opened))||0;
@@ -1453,10 +1481,11 @@ function packBands(items, colX, half, o){
 
 const GRAPH_HINT="Hover a node to preview: handoff, progress, blocker class, activity, priority, next action and dependency counts. Click (or tap) to pin it here.";
 let pinnedId=null, graphUnpin=null, graphKeyBound=false;
-async function loadGraph(){
+async function loadGraph(bust=false){
   let g;
-  try{ g = await getJSON("/api/handoff_graph"); }
-  catch(e){ setBadge("#graph-badge","stale"); return; }
+  try{ g = await getJSON("/api/handoff_graph"+(bust?"?bust=1":"")); }
+  catch(e){ setBadge("#graph-badge","stale"); window.updateFreshness("graph",null,e); return; }
+  window.updateFreshness("graph",g);
   const svg=$("#graph-svg"), tip=$("#graph-tip");
   { const bx=$("#graph-tipbox"), xb=$("#gtip-x"); if(xb&&bx) xb.onclick=()=>{ const c=bx.classList.toggle("collapsed"); xb.textContent=c?"+":"\u2212"; }; }
   // Pipeline overlay: per-handoff blocker class + live activity from /api/pipeline (same nodes, no second graph).
@@ -1825,7 +1854,7 @@ function topoMetrics(n, win){
   const inf = n.inflow || {};
   const intake = Number(win === "48h" ? inf.intake_48h : inf.intake_7d) || 0;
   const followup = Number(win === "48h" ? inf.followup_48h : inf.followup_7d) || 0;
-  const closed = Number(win === "48h" ? inf.closed_48h : inf.closed_7d) || 0;
+  const closed = Number(win === "48h" ? (inf.churn_48h ?? inf.closed_48h) : (inf.churn_7d ?? inf.closed_7d)) || 0;
   const qi = Number(inf.open_intake_backed) || 0;
   const qf = Number(inf.open_followup_backed) || 0;
   return { intake, followup, closed, net: intake + followup - closed, qi, qf, inf };
@@ -1854,6 +1883,7 @@ function topoBindOnce(){
     btn.addEventListener("click", ()=>{
       const s = btn.getAttribute("data-tspot") || "all";
       _topoState.spot = (_topoState.spot === s && s !== "all") ? "all" : s;
+      _topoState.pinned = null; _topoState.hover = null;
       if(_topoState.g) renderTopoRadar(_topoState.g, _topoState.pipe);
     });
   });
@@ -1876,7 +1906,10 @@ function renderTopoRadar(g, PIPE){
   // Update spotlight button classes & window totals
   let sumIn = 0, sumFu = 0, sumCl = 0;
   g.nodes.forEach(n=>{ const m = topoMetrics(n, win); sumIn += m.intake; sumFu += m.followup; sumCl += m.closed; });
-  const bAll = $("#tspot-all"), bIn = $("#tspot-intake"), bFu = $("#tspot-followup"), bCr = $("#tspot-crit");
+  const summary=g.inflow_summary||{};
+  const sumChurn=Number(win === "48h" ? (summary.churn_48h ?? summary.closed_48h ?? sumCl) : (summary.churn_7d ?? summary.closed_7d ?? sumCl)) || 0;
+  const bAll = $("#tspot-all"), bIn = $("#tspot-intake"), bFu = $("#tspot-followup"), bCh = $("#tspot-churn"), bCr = $("#tspot-crit");
+  if(bCh){ bCh.className="topo-spot"+(spot==="churn"?" on-churn":""); bCh.textContent=`✅ Churn Funnel (-${sumChurn})`; }
   if(bAll) bAll.className = "topo-spot" + (spot==="all" ? " on-all" : "");
   if(bIn){ bIn.className = "topo-spot" + (spot==="intake" ? " on-intake" : ""); bIn.textContent = `🔬 Research Intakes (+${sumIn})`; }
   if(bFu){ bFu.className = "topo-spot" + (spot==="followup" ? " on-followup" : ""); bFu.textContent = `🔧 Task Follow-Ups (+${sumFu})`; }
@@ -1962,7 +1995,7 @@ function renderTopoRadar(g, PIPE){
     m.appendChild(svgEl("path",{d:"M0,1.5 L9,5 L0,8.5 Z", fill:col}));
     defs.appendChild(m);
   };
-  mkArrow("tarr-base","#6e7681"); mkArrow("tarr-up","#f0883e"); mkArrow("tarr-dn","#58a6ff");
+  mkArrow("tarr-churn","#10b981"); mkArrow("tarr-base","#6e7681"); mkArrow("tarr-up","#f0883e"); mkArrow("tarr-dn","#58a6ff");
   const hPat = svgEl("pattern",{id:"topo-hatch",patternUnits:"userSpaceOnUse",width:6,height:6,patternTransform:"rotate(45)"});
   hPat.appendChild(svgEl("rect",{x:0,y:0,width:2,height:6,fill:"#0d1117","fill-opacity":"0.65"}));
   defs.appendChild(hPat);
@@ -1972,11 +2005,11 @@ function renderTopoRadar(g, PIPE){
   const gBeacons = svgEl("g",{}), gInflow = svgEl("g",{}), gEdges = svgEl("g",{}), gCards = svgEl("g",{});
   svg.append(gInflow, gEdges, gBeacons, gCards);
 
-  const bInX = Math.round(W * 0.30), bFuX = Math.round(W * 0.70), bY = 22;
+  const bInX = 190, bFuX = 570, bChX = 950, bY = 22;
   const drawBeacon = (cx, label, fill, stroke, txtCol)=>{
-    const bw = 276, bh = 24;
+    const bw = 286, bh = 26;
     const gB = svgEl("g",{style:"cursor:pointer"});
-    gB.appendChild(svgEl("rect",{x:cx-bw/2, y:bY-bh/2, width:bw, height:bh, rx:12, fill, stroke, "stroke-width":1.2}));
+    gB.appendChild(svgEl("rect",{x:cx-bw/2, y:bY-bh/2, width:bw, height:bh, rx:13, fill, stroke, "stroke-width":1.2}));
     const t = svgEl("text",{x:cx, y:bY+4, "text-anchor":"middle", fill:txtCol, "font-size":"11", "font-weight":"700"});
     t.textContent = label;
     gB.appendChild(t);
@@ -1987,6 +2020,9 @@ function renderTopoRadar(g, PIPE){
   bInEl.onclick = ev=>{ ev.stopPropagation(); _topoState.spot = _topoState.spot==="intake"?"all":"intake"; renderTopoRadar(g, PIPE); };
   const bFuEl = drawBeacon(bFuX, `🔧 Task Follow-Up Funnel (${win}: +${sumFu} boxes)`, "#241338", "#c084fc", "#e9d5ff");
   bFuEl.onclick = ev=>{ ev.stopPropagation(); _topoState.spot = _topoState.spot==="followup"?"all":"followup"; renderTopoRadar(g, PIPE); };
+
+  const bChEl = drawBeacon(bChX, `✅ Churn Funnel (${win}: -${sumChurn} out)`, "#062b24", "#10b981", "#6ee7b7");
+  bChEl.onclick = ev=>{ ev.stopPropagation(); _topoState.spot = _topoState.spot==="churn"?"all":"churn"; _topoState.pinned=null; _topoState.hover=null; renderTopoRadar(g, PIPE); };
 
   // Stage headers & node coordinates
   const pos = {};
@@ -2010,6 +2046,7 @@ function renderTopoRadar(g, PIPE){
     const m = topoMetrics(n, win);
     if(spot === "intake") return m.intake > 0;
     if(spot === "followup") return m.followup > 0;
+    if(spot === "churn") return m.closed > 0;
     if(spot === "crit") return dnTrans[n.id].size > 0;
     return true;
   };
@@ -2027,6 +2064,12 @@ function renderTopoRadar(g, PIPE){
         d:`M ${bInX} ${bY+12} C ${bInX} ${(bY+12+ty)/2}, ${tx} ${(bY+12+ty)/2}, ${tx} ${ty}`,
         stroke:"#38bdf8", "stroke-width":sw.toFixed(2), "stroke-opacity":op, class:"topo-inflow-arc"
       }));
+    }
+    if(m.closed > 0 && (spot === "all" || spot === "churn" || activeId === n.id)){
+      const x=p.x+CARD_W*0.78, y=p.y, endY=bY+13;
+      const focus=spot === "churn" || activeId === n.id;
+      const op=activeId && activeId !== n.id && spot !== "churn" ? 0.05 : Math.min(0.9, (focus?0.65:0.18)+m.closed*0.025);
+      gInflow.appendChild(svgEl("path",{d:`M ${x} ${y} C ${x} ${(y+endY)/2}, ${bChX} ${(y+endY)/2}, ${bChX} ${endY}`,stroke:"#10b981","stroke-width":Math.min(3.4,1+m.closed*0.14),"stroke-opacity":op,"marker-end":"url(#tarr-churn)",class:"topo-outflow-arc"}));
     }
     const tx2 = p.x + CARD_W * 0.62;
     if(m.followup > 0 && (spot === "all" || spot === "followup" || activeId === n.id)){
@@ -2083,6 +2126,7 @@ function renderTopoRadar(g, PIPE){
     let borderCol = "#30363d", borderW = 1.1;
     if(spot === "intake" && m.intake > 0){ borderCol = "#38bdf8"; borderW = 1.7; }
     else if(spot === "followup" && m.followup > 0){ borderCol = "#c084fc"; borderW = 1.7; }
+    else if(spot === "churn" && m.closed > 0){ borderCol = "#10b981"; borderW = 1.7; }
     else if(spot === "crit" && unblocks > 0){ borderCol = "#f59e0b"; borderW = 1.7; }
 
     gN.appendChild(svgEl("rect",{x:0, y:0, width:CARD_W, height:CARD_H, rx:7, fill:"#161b22", stroke:borderCol, "stroke-width":borderW, class:"tcard-bg"}));
@@ -2097,8 +2141,8 @@ function renderTopoRadar(g, PIPE){
     gN.appendChild(idTxt);
 
     let rBadgeTxt = "", rBadgeCol = "#8b949e";
-    if(unblocks > 0){ rBadgeTxt = `→${unblocks} gated`; rBadgeCol = n.readiness==="ready" ? "#fbbf24" : "#93c5fd"; }
-    else if(n.readiness === "blocked"){ rBadgeTxt = "⛓ blocked"; rBadgeCol = "#f0883e"; }
+    if(n.readiness === "blocked"){ rBadgeTxt = `dep-gated${unblocks ? ` · →${unblocks} gated` : ""}`; rBadgeCol = "#f0883e"; }
+    else if(unblocks > 0){ rBadgeTxt = `→${unblocks} gated`; rBadgeCol = "#fbbf24"; }
     else { rBadgeTxt = "ready"; rBadgeCol = "#3fb950"; }
     const rb = svgEl("text",{x:CARD_W-8, y:15.5, "text-anchor":"end", fill:rBadgeCol, "font-size":"9.5", "font-weight":"700"});
     rb.textContent = rBadgeTxt;
@@ -2128,7 +2172,7 @@ function renderTopoRadar(g, PIPE){
     };
     if(m.intake > 0) drawMiniPill(`+${m.intake} in`, "#7dd3fc", "rgba(56,189,248,0.17)");
     if(m.followup > 0) drawMiniPill(`+${m.followup} fu`, "#e9d5ff", "rgba(192,132,252,0.17)");
-    if(m.closed > 0) drawMiniPill(`-${m.closed}`, "#6ee7b7", "rgba(16,185,129,0.16)");
+    if(m.closed > 0) drawMiniPill(`-${m.closed} out`, "#6ee7b7", "rgba(16,185,129,0.16)");
     if(!m.intake && !m.followup && !m.closed){
       const quiet = svgEl("text",{x:9, y:49, fill:"#6e7681", "font-size":"9.5"});
       quiet.textContent = "quiet window";
@@ -2176,7 +2220,7 @@ function renderTopoRadar(g, PIPE){
   });
   const indepSub = $("#topo-indep-sub");
   if(indepSub){
-    indepSub.textContent = `${sortedIndep.length} uncoupled ready tracks (0 dependency edges) — sorted by ${win} research-intake & follow-up activity`;
+    indepSub.textContent = `${sortedIndep.length} uncoupled tracks (0 dependency edges) — sorted by ${win} research-intake & follow-up activity`;
   }
   indepGrid.innerHTML = "";
   sortedIndep.forEach(n=>{
@@ -2184,18 +2228,18 @@ function renderTopoRadar(g, PIPE){
     const domCol = IDX_COLOR[n.domain] || "#58a6ff";
     const dim = (activeId && activeId !== n.id) || (!activeId && !nodeMatchesSpot(n));
     const tile = el("div", "topo-tile" + (_topoState.pinned===n.id?" pinned":"") + (dim?" dim":""));
-    tile.style.borderLeftColor = domCol;
+    tile.style.borderLeftColor = spot === "churn" && m.closed > 0 ? "#10b981" : domCol;
     const qTot = Math.max(1, m.qi + m.qf);
     const qiPct = Math.round(100 * m.qi / qTot), qfPct = 100 - qiPct;
     let pills = "";
     if(m.intake > 0) pills += `<span class="tp-in" title="Research intakes landed (${win})">🔬 +${m.intake}</span>`;
     if(m.followup > 0) pills += `<span class="tp-fu" title="Task follow-ups landed (${win})">🔧 +${m.followup}</span>`;
-    if(m.closed > 0) pills += `<span class="tp-cl" title="Tasks closed (${win})">✓ -${m.closed}</span>`;
+    if(m.closed > 0) pills += `<span class="tp-cl" title="Recent outflow (${win})">-${m.closed} out</span>`;
     if(!pills) pills = `<span class="muted" style="font-size:10px;font-weight:400">quiet (${win})</span>`;
     pills += `<span class="tp-q">${n.open} open</span>`;
 
     tile.innerHTML =
-      `<div class="topo-tile-r1"><code>${esc(n.id)}</code><span style="font-size:10px;color:#3fb950;font-weight:600">ready</span></div>` +
+      `<div class="topo-tile-r1"><code>${esc(n.id)}</code><span style="font-size:10px;color:${n.readiness === "blocked" || n.state === "blocked" || n.status === "blocked" ? "#f0883e" : "#3fb950"};font-weight:600">${n.readiness === "blocked" ? "dep-gated" : (n.state === "blocked" || n.status === "blocked" ? "status blocked" : "ready")}</span></div>` +
       `<div class="topo-tile-slug" title="${esc(n.handoff||n.track)}">${esc(topoSlug(n))}</div>` +
       `<div class="topo-pills">${pills}</div>` +
       `<div class="topo-qbar" title="Open queue origin: ${m.qi} research-intake · ${m.qf} follow-up"><span class="qi" style="width:${qiPct}%"></span><span class="qf" style="width:${qfPct}%"></span></div>`;
@@ -2224,8 +2268,10 @@ function renderTopoInspector(g, upTrans, dnTrans, nodeById){
   if(focusId && nodeById[focusId]){
     const n = nodeById[focusId], m = topoMetrics(n, win);
     const ups = [...(upTrans[n.id] || [])], dns = [...(dnTrans[n.id] || [])];
-    const rIntakes = (m.inf.recent_intakes || []).slice(0, 4);
-    const rFollows = (m.inf.recent_followups || []).slice(0, 4);
+    const inWindow = items => (items||[]).filter(it=>win !== "48h" || it.window_48h === true || it.window_48h == null).slice(0,4);
+    const rIntakes = inWindow(m.inf.recent_intakes);
+    const rFollows = inWindow(m.inf.recent_followups);
+    const rChurns = inWindow(m.inf.recent_churns);
     insp.innerHTML =
       `<h3><span>${esc(n.id)} · ${esc(n.domain)}</span>` +
         (_topoState.pinned ? `<button type="button" class="topo-btn" id="topo-unpin-btn">Unpin (Esc)</button>` : `<span class="muted" style="font-size:10px">hover preview</span>`) +
@@ -2234,7 +2280,7 @@ function renderTopoInspector(g, upTrans, dnTrans, nodeById){
       `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">` +
         `<span class="tp-in">🔬 +${m.intake} intakes (${win})</span>` +
         `<span class="tp-fu">🔧 +${m.followup} follow-ups (${win})</span>` +
-        `<span class="tp-cl">✓ -${m.closed} closed (${win})</span>` +
+        `<span class="tp-cl">✅ -${m.closed} out (${win})</span>` +
       `</div>` +
       `<div class="muted" style="font-size:11.5px;line-height:1.45">` +
         `Open queue origin: <b style="color:#7dd3fc">${m.qi}</b> research-intake · <b style="color:#e9d5ff">${m.qf}</b> follow-up/eng (${n.open} open, ${n.closed} cumulative done)` +
@@ -2248,11 +2294,25 @@ function renderTopoInspector(g, upTrans, dnTrans, nodeById){
       (rFollows.length ? `<div class="topo-feed-sec"><strong style="font-size:11px;color:#e9d5ff">🔧 Recent Task Follow-Up Landings</strong>` +
         rFollows.map(it=>`<div class="topo-box-item fu">${it.id?`<code>${esc(it.id)}</code> `:""}<span class="muted" style="font-size:10px">${esc(it.date||"")}${it.via?" · "+esc(it.via):""}</span><div style="margin-top:2px;color:#c9d1d9">${esc(it.title||"")}</div></div>`).join("") +
       `</div>` : "") +
+      `<div class="topo-feed-sec"><strong style="font-size:11px;color:#6ee7b7">✅ Recent Outflow / Churn</strong>` +
+        (rChurns.map(it=>`<div class="topo-box-item"><span class="tp-cl">${esc(it.kind||"outflow")}</span> ${esc(it.title||it.id||"")} ${it.dest || it.destination ? " → "+esc(it.dest||it.destination) : ""} <span class="muted">${esc(it.sha||"")} ${esc(it.date||"")}</span></div>`).join("") || `<div class="muted">No recent outflow</div>`) + `</div>` +
       (n.handoff ? `<div style="margin-top:10px"><button type="button" class="topo-btn" id="topo-open-modal" style="width:100%;padding:6px">Open Full Handoff (${esc(n.handoff)}) ↗</button></div>` : "");
     const uBtn = $("#topo-unpin-btn");
     if(uBtn) uBtn.onclick = ()=>{ _topoState.pinned = null; renderTopoRadar(g, _topoState.pipe); };
     const mBtn = $("#topo-open-modal");
     if(mBtn && n.handoff) mBtn.onclick = ()=>openModal((n.state||"active")+"/"+n.handoff.replace(/\.md$/,""), n.track||n.id);
+    return;
+  }
+
+  if(_topoState.spot === "churn"){
+    const summary=g.inflow_summary||{}, suffix=win === "48h" ? "48h" : "7d";
+    const breakdown=summary["churn_breakdown_"+suffix]||{};
+    const rows=Object.entries(breakdown).sort((a,b)=>Number(b[1])-Number(a[1]));
+    const retired=summary["retired_churn_"+suffix]||[];
+    const retiredRows=Array.isArray(retired) ? retired : Object.entries(retired).map(([id,value])=>({id, value}));
+    insp.innerHTML=`<h3>Churn Breakdown (${esc(win)})</h3><div class="muted">Ticked [x] · retired/archived handoffs · declined/removed · folded/transferred</div>` +
+      (rows.map(([kind,count])=>`<div class="topo-feed-row"><span>${esc(kind.replace(/_/g," "))}</span><b>${esc(count)}</b></div>`).join("") || `<div class="muted">No breakdown available</div>`) +
+      `<div class="topo-feed-sec"><strong>Retired handoffs</strong>` + (retiredRows.map(it=>`<div class="topo-box-item">${esc(typeof it === "string" ? it : (it.id||it.handoff||it.name||""))} ${esc(it.count ?? it.value ?? "")}</div>`).join("") || `<div class="muted">None reported</div>`) + `</div>`;
     return;
   }
 
@@ -2330,8 +2390,9 @@ function applyKanbanFilter(){
 /* ---------------- boot ---------------- */
 loadBoard().then(applyKanbanFilter); loadTimeline(); loadGraph();
 setInterval(()=>loadBoard().then(applyKanbanFilter), 45000);
-setInterval(loadTimeline, 120000);
-setInterval(loadGraph, 120000);
+setInterval(()=>loadTimeline(), 45000);
+setInterval(()=>loadGraph(), 45000);
+$("#refresh-all").addEventListener("click",()=>{ loadBoard(true).then(applyKanbanFilter); loadTimeline(true); loadGraph(true); window.loadPipeline(true); });
 </script>
 </body>
 </html>

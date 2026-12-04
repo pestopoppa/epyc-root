@@ -261,24 +261,92 @@ _FROZEN_FIELD = re.compile(r"·\s*(?:❄\s*)?frozen until\s*:", re.I)
 _FROZEN_HEAD = re.compile(r"❄\s*FROZEN|❄\s*frozen until\s*:", re.I)
 
 
+def _block_end(lines: list[str], i: int, ind: int) -> int:
+    """Index one past the continuation block of the checkbox at ``lines[i]`` (indent ``ind``).
+
+    Mirrors ``task_lint_core.block``: the block runs until a blank line, a heading, a checkbox at
+    the same/shallower indent, or a dedented non-indented line. Nested child checkboxes and their
+    sub-bullets stay inside the block (so ``· roll-up:`` / ``· frozen until:`` written 2-5 lines
+    down, after progress/owner sub-bullets or ``· class:``, is still seen)."""
+    j = i + 1
+    while j < len(lines):
+        nxt = lines[j]
+        if not nxt.strip() or nxt.lstrip().startswith("#"):
+            break
+        cm = CHECKBOX_RE.match(nxt)
+        nind = len(nxt) - len(nxt.lstrip())
+        if cm and nind <= ind:
+            break
+        if not cm and nind <= ind and not nxt.startswith(" "):
+            break
+        j += 1
+    return j
+
+
 def _boxes_with_continuation(text: str) -> list[tuple[str, str, str]]:
-    """(mark, first-line text, own continuation text) per checkbox; continuation = deeper-indented
-    non-checkbox lines up to the next checkbox, heading, or dedent."""
+    """(mark, first-line text, own continuation text) per checkbox.
+
+    The OWN continuation (``task_lint_core.own_block`` semantics) is the box's full continuation
+    block minus nested checkbox descendants and their deeper lines, so a child's ``· roll-up:`` never
+    marks its parent while the parent's own annotation lines are found wherever they sit."""
     out: list[tuple[str, str, str]] = []
     lines = text.split("\n")
+    in_fence = False
     for i, line in enumerate(lines):
+        if re.match(r"^\s*(```|~~~)", line):
+            in_fence = not in_fence
+            continue
+        if in_fence:
+            continue
         m = CHECKBOX_RE.match(line)
         if not m:
             continue
         ind = len(line) - len(line.lstrip())
-        cont = []
-        for nxt in lines[i + 1:]:
-            if not nxt.strip():
+        cont, skip = [], None
+        for nxt in lines[i + 1:_block_end(lines, i, ind)]:
+            nind = len(nxt) - len(nxt.lstrip())
+            if CHECKBOX_RE.match(nxt):
+                skip = nind
+            elif skip is not None and nind > skip:
                 continue
-            if CHECKBOX_RE.match(nxt) or nxt.lstrip().startswith("#") or len(nxt) - len(nxt.lstrip()) <= ind:
-                break
-            cont.append(nxt)
+            else:
+                skip = None
+                cont.append(nxt)
         out.append((m.group(1), m.group(2), "\n".join(cont)))
+    return out
+
+
+_CLASS_ROLLUP_FIELD = re.compile(r"·\s*class\s*:\s*\[?roll-up\b", re.I)
+
+
+def _is_rollup_box(task_text: str, cont: str) -> bool:
+    return bool(ROLLUP_RE.search(task_text) or _ROLLUP_FIELD.search(cont) or _CLASS_ROLLUP_FIELD.search(cont))
+
+
+def _is_frozen_box(task_text: str, cont: str) -> bool:
+    return bool(_FROZEN_HEAD.search(task_text) or _FROZEN_FIELD.search(cont))
+
+
+def classify_boxes(text: str) -> dict[str, int]:
+    """Open-box breakdown ``{owned_open, needs_owner, rollup, frozen, raw_total, done}``.
+
+    ``raw_total`` = every unticked box (owned_open + needs_owner + rollup + frozen); ``done`` is the
+    ticked non-rollup boxes. ``owned_open + needs_owner`` equals the open count of ``count_tasks``."""
+    out = {"owned_open": 0, "needs_owner": 0, "rollup": 0, "frozen": 0, "raw_total": 0, "done": 0}
+    for mark, task_text, cont in _boxes_with_continuation(text):
+        rollup = _is_rollup_box(task_text, cont)
+        if mark in ("x", "X"):
+            out["done"] += 0 if rollup else 1
+            continue
+        out["raw_total"] += 1
+        if rollup:
+            out["rollup"] += 1
+        elif _is_frozen_box(task_text, cont):
+            out["frozen"] += 1
+        elif "NEEDS-OWNER" in task_text or "NEEDS-OWNER" in cont:
+            out["needs_owner"] += 1
+        else:
+            out["owned_open"] += 1
     return out
 
 
@@ -302,10 +370,10 @@ def count_tasks(text: str) -> tuple[int, int, str, list[dict]]:
     tasks: list[dict] = []
     checked = 0
     for mark, task_text, cont in _boxes_with_continuation(text):
-        if ROLLUP_RE.search(task_text) or _ROLLUP_FIELD.search(cont):
+        if _is_rollup_box(task_text, cont):
             continue
         is_done = mark in ("x", "X")
-        if not is_done and (_FROZEN_HEAD.search(task_text) or _FROZEN_FIELD.search(cont)):
+        if not is_done and _is_frozen_box(task_text, cont):
             continue
         checked += 1 if is_done else 0
         tasks.append({"done": is_done, "text": task_text.strip()})
@@ -471,6 +539,8 @@ _BLOCKED_NEG_RE = re.compile(
 _BLOCKED_LEAD_RE = re.compile(
     r"^\s*\**\s*(?:BLOCKED|QUEUED|PARKED|PROPOSAL|ON[\s-]*HOLD|DEFERRED|PAUSED|AWAITING)\b",
     re.I)
+_ACTIVE_LEAD_RE = re.compile(r"^\s*\**\s*active\b", re.I)
+_LEAD_CLAUSE_SPLIT = re.compile(r"\s[—–]\s|\s-\s|;|\.\s")
 _BLOCKED_POS_RE = re.compile(
     r"\bblocked\s+(?:on|by|pending|awaiting|until)\b|\bwaiting\s+(?:on|for)\b|"
     r"\bawaiting\b|\bon\s+hold\b|\bparked\b|\bneeds?\s+operator\b|"
@@ -488,7 +558,30 @@ def _is_blocked_status(status: str) -> bool:
     s = status or ""
     if _BLOCKED_NEG_RE.search(s):
         return False
+    if _ACTIVE_LEAD_RE.match(s):
+        # An explicit ``active — …`` status is active work; a later mention of a frozen/parked
+        # sub-track (harness-program: "active — HS-4 decided … HS-19b ❄ FROZEN …") must not
+        # reroute the whole handoff. Only a blocked signal in the LEADING clause counts.
+        lead = _LEAD_CLAUSE_SPLIT.split(s, 1)[0]
+        return bool(_BLOCKED_POS_RE.search(lead))
     return bool(_BLOCKED_LEAD_RE.match(s) or _BLOCKED_POS_RE.search(s))
+
+
+def _blocked_reason(card: dict, status_full: str = "", limit: int = 120) -> str:
+    """A concise, always-non-empty reason for a card in the Blocked column."""
+    if str(card.get("blocked_on") or "").strip():
+        return _status_short(str(card["blocked_on"]), limit)
+    flat = re.sub(r"\s+", " ", status_full or "").strip()
+    m = _BLOCKED_LEAD_RE.match(flat) or _BLOCKED_POS_RE.search(flat)
+    if m:
+        dot = flat.rfind(". ", 0, m.start())
+        start = dot + 2 if dot >= 0 else 0
+        return _status_short(flat[start:], limit)
+    if flat:
+        return _status_short(flat, limit)
+    if str(card.get("status_short") or "").strip():
+        return _status_short(card["status_short"], limit)
+    return "in blocked/ (no status recorded)" if str(card.get("id", "")).startswith("blocked/") else "blocked (no reason recorded)"
 
 
 def _scrub_html(md: str) -> str:
@@ -541,7 +634,7 @@ def _companion_archived_done(path: Path, active_text: str) -> int:
 
     active_done: set[str] = set()
     for mark, task_text, cont in _boxes_with_continuation(active_text):
-        if ROLLUP_RE.search(task_text) or _ROLLUP_FIELD.search(cont):
+        if _is_rollup_box(task_text, cont):
             continue
         if mark in ("x", "X"):
             active_done.add(_closed_box_key(task_text))
@@ -555,7 +648,7 @@ def _companion_archived_done(path: Path, active_text: str) -> int:
         for mark, task_text, cont in _boxes_with_continuation(cp_text):
             if mark not in ("x", "X"):
                 continue
-            if ROLLUP_RE.search(task_text) or _ROLLUP_FIELD.search(cont):
+            if _is_rollup_box(task_text, cont):
                 continue
             key = _closed_box_key(task_text)
             if key not in active_done:
@@ -580,6 +673,7 @@ def parse_file(state: str, path: Path, *, detail: bool = False) -> dict:
     meta = parse_metadata(text)
     dates = parse_dates(meta)
     done, total, source, tasks = count_tasks(text)
+    box_breakdown = classify_boxes(text)
     done_in_file = done
     archived_done = 0
     if state in ("active", "blocked") and path.name not in ROUTER_NAMES and source == "checkboxes":
@@ -621,6 +715,10 @@ def parse_file(state: str, path: Path, *, detail: bool = False) -> dict:
         "updated": dates["updated"],
         "mtime": round(mtime, 3),
     }
+    if state == "blocked" or card["blocked_hint"]:
+        card["blocked_reason"] = _blocked_reason(card, status_full)
+    if box_breakdown["raw_total"]:
+        card["open_breakdown"] = {k: v for k, v in box_breakdown.items() if k != "done"}
     if archived_done > 0:
         card["done_in_file"] = done_in_file
         card["archived_done"] = archived_done
@@ -765,6 +863,10 @@ def build_board(handoff_root: Path, *, file_activity: dict | None = None,
             columns[state].append(card)
 
     columns["blocked"].extend(parse_blocked_table(handoff_root))
+    # Every Blocked card carries a visible reason (BLOCKED.md ``blocked_on``, else the status).
+    for c in columns["blocked"]:
+        if not str(c.get("blocked_reason") or "").strip():
+            c["blocked_reason"] = _blocked_reason(c)
 
     # Stable, useful ordering per column.
     for state, cards in columns.items():
@@ -780,13 +882,49 @@ def build_board(handoff_root: Path, *, file_activity: dict | None = None,
             if got:
                 c["box_counts"] = got
     bix.pop("_per_file", None)
+    # Recursive totals: the columns are top-level only (nested snapshot dirs such as
+    # ``archived/2026-11-pre-reset/`` are not cards), so expose the full file count alongside.
+    for s_ in ("archived", "completed"):
+        d = handoff_root / s_
+        counts[f"{s_}_total"] = (sum(1 for p in d.rglob("*.md") if p.name not in _SKIP_NAMES)
+                                 if d.is_dir() else 0)
+    backlog = _backlog_summary(columns)
+    backlog["reconciliation"] = _reconciliation(columns, backlog, bix)
     return {
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "columns": columns,
         "counts": counts,
-        "backlog": _backlog_summary(columns),
+        "backlog": backlog,
         "box_index": bix,
     }
+
+
+def _reconciliation(columns: dict[str, list[dict]], backlog: dict, bix: dict) -> dict:
+    """One canonical open-box count with its full breakdown.
+
+    ``actionable`` (= owned_open + needs_owner) is the board's ``open_tasks`` and the graph's open
+    sum; ``raw_total`` additionally includes unticked roll-up parents and frozen boxes. Uses the
+    ``.box-index.json`` counts when that index is available and fresh, else the parser's own counts
+    (``source`` says which)."""
+    parser = {"owned_open": 0, "needs_owner": 0, "rollup": 0, "frozen": 0, "raw_total": 0}
+    for c in outstanding_cards(columns):
+        for k, v in (c.get("open_breakdown") or {}).items():
+            if k in parser:
+                parser[k] += v
+    parser["actionable"] = parser["owned_open"] + parser["needs_owner"]
+    out = dict(parser)
+    out["source"] = "handoff_parser"
+    bc = bix.get("counts") or {}
+    if bix.get("available") and not bix.get("stale") and bc:
+        owned, nown, frozen = int(bc.get("open", 0)), int(bc.get("needs-owner", 0)), int(bc.get("frozen", 0))
+        out.update({"owned_open": owned, "needs_owner": nown, "frozen": frozen,
+                    "actionable": owned + nown,
+                    "raw_total": owned + nown + frozen + parser["rollup"],
+                    "source": "box_index"})
+    out["open_tasks"] = backlog.get("open_tasks", 0)
+    out["parser"] = parser
+    out["agrees"] = out["actionable"] == out["open_tasks"]
+    return out
 
 
 BRIEF_COUNT_KEYS = ("briefed", "brief_total", "brief_unverified", "brief_fresh", "brief_drift", "brief_stale",

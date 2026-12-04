@@ -436,3 +436,47 @@ class UnifiedSuffixTests(unittest.TestCase):
         # handoff standard decision 1: `✅ date [belief] verdict` is a flip decoration too
         self.assertEqual(bt._task_key("**S1: instrument relevance logging**"),
                          bt._task_key("**S1: instrument relevance logging** ✅ 2026-11-19 [belief: clm_u1] KEEP +3.1% decode"))
+
+
+def test_live_head_anchors_stock_and_state(tmp_path, monkeypatch):
+    repo = GitRepo(tmp_path)
+    repo.git("init", "-q", "-b", "main")
+    for state in bt.STATES:
+        (tmp_path / "handoffs" / state).mkdir(parents=True)
+    (tmp_path / "handoffs/active/a.md").write_text(
+        "# Tasks\n- [ ] **A-1** actionable\n"
+        "- [ ] **P-1** [roll-up] parent\n"
+        "- [ ] **P-2** parent\n    · roll-up: children\n"
+        "- [ ] **F-1** later\n    · ❄ frozen until: operator\n"
+        "```\n- [ ] example\n```\n")
+    (tmp_path / "handoffs/blocked/b.md").write_text("# B\n- [ ] blocked task\n")
+    (tmp_path / "handoffs/active/CURRENT-CAMPAIGN.md").write_text("- [ ] router box\n")
+    (tmp_path / "handoffs/completed/c.md").write_text("# C\n")
+    (tmp_path / "handoffs/archived/d.md").write_text("# D\n")
+    repo.commit("2026-03-01T10:00:00")
+    today = bt.datetime.now(bt.timezone.utc).date().isoformat()
+    monkeypatch.setattr(bt, "build_daily_flow", lambda *a, **kw: [
+        {"date": today, "open_stock": 150}])
+    data = bt.build_timeline(tmp_path)
+    assert data["head_open_stock"] == data["closing_stock"] == 2
+    assert data["daily_flow"][-1]["open_stock"] == 2
+    assert data["replay_drift"] == 148
+    assert data["series"][-1] == {
+        "date": today, "active": 1, "blocked": 1, "completed": 1,
+        "archived": 1, "is_live_head": True}
+    assert sum(p["date"] == today for p in data["series"]) == 1
+
+
+def test_flow_excludes_continuation_rollups_and_frozen(tmp_path):
+    repo = GitRepo(tmp_path)
+    repo.git("init", "-q", "-b", "main")
+    active = tmp_path / "handoffs/active"
+    active.mkdir(parents=True)
+    (active / "a.md").write_text(
+        "# A\n- [ ] actual\n- [ ] parent\n    · roll-up: actual\n"
+        "- [ ] frozen\n    · ❄ frozen until: operator\n"
+        "- [ ] [roll-up] another parent\n")
+    repo.commit("2026-03-01T10:00:00")
+    flow = bt.build_daily_flow(bt._run_git_log(tmp_path), today="2026-03-01")
+    assert flow[-1]["open_stock"] == 1
+    assert flow[-1]["new_open"] == 1

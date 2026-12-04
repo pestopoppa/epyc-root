@@ -91,6 +91,7 @@ _ADDED_CHECKBOX_RE = re.compile(rf"^\+[ \t]*{_BOX_MARKER}[ \t]*(.*)$")
 _REMOVED_CHECKBOX_RE = re.compile(rf"^-[ \t]*{_BOX_MARKER}[ \t]*(.*)$")
 # An added ``> **Folded into …`` banner: the block is a fold stub, not a completed handoff.
 _FOLDED_BANNER_ADD_RE = re.compile(r"^\+>\s*\*\*Folded into\b", re.I)
+_FOLDED_BANNER_RE = re.compile(r"^>\s*\*\*Folded into\b", re.I | re.M)
 _ADDED_META_RE = re.compile(r"^\+\s*\*\*(Created|Updated|Date)\*\*:\s*(.*)$", re.I)
 _PATH_RE = re.compile(r"^handoffs/(active|blocked|completed|archived)/(.+)\.md$")
 _DATE_RE = re.compile(r"(\d{4})-(\d{2})-(\d{2})")
@@ -290,6 +291,73 @@ def _row_next_action(row: str) -> str | None:
     return cells[3] if len(cells) == 5 else None
 
 
+def _canonical_boxes(text: str) -> list[dict]:
+    """Use the box index's grammar, own-block annotations and inherited freezes."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import box_index as bi
+    import task_lint as tl
+
+    lines = text.splitlines()
+    sections = bi.sections(lines)
+    frozen = bi.file_frozen(lines)
+    boxes = []
+    for i, line in enumerate(lines):
+        m = re.match(r"^\s*" + _BOX_MARKER, line)
+        if not m or sections[i][4]:
+            continue
+        own, _ = bi.L1.own_block(lines, i)
+        state = tl.box_state(own)
+        if _ROLLUP_RE.search(line) or state == "rollup":
+            continue
+        is_open = m.group(1) == " "
+        if is_open and (state == "frozen" or sections[i][3] or frozen):
+            continue
+        body = re.sub(r"^\s*" + _BOX_MARKER + r"\s*", "", line)
+        ident = re.match(r"^\*\*([A-Za-z0-9_.:-]+)\*\*", body)
+        plain = re.sub(r"[*_`]+", "", body)
+        plain = re.split(r"✅|—|–|\bDONE\b", plain, maxsplit=1)[0]
+        key = ("id:" + ident.group(1).casefold() if ident else
+               "text:" + " ".join(plain.split()).casefold())
+        boxes.append({"key": key, "id": ident.group(1) if ident else None,
+                      "text": body, "block": own, "open": is_open, "line": i})
+    return boxes
+
+
+def _filter_box_patch(log_text: str) -> str:
+    """Exclude annotated non-tasks using both sides of each patch, including context."""
+    lines = log_text.splitlines()
+    sides = {"-": [], "+": []}
+    positions = {"-": [], "+": []}
+    excluded = set()
+
+    def flush():
+        for side, side_lines in sides.items():
+            allowed = {b["line"] for b in _canonical_boxes("\n".join(side_lines))}
+            for i, pos in enumerate(positions[side]):
+                if pos is not None and _ANY_CHECKBOX_RE.match(lines[pos]) and i not in allowed:
+                    excluded.add(pos)
+            side_lines.clear()
+            positions[side].clear()
+
+    hunk = False
+    for pos, line in enumerate(lines):
+        if line.startswith("diff --git ") or _COMMIT_RE.match(line):
+            flush()
+            hunk = False
+        elif line.startswith("@@"):
+            for side, side_lines in sides.items():
+                side_lines.append("# hunk boundary")
+                positions[side].append(None)
+            hunk = True
+        elif hunk and line[:1] in (" ", "+", "-"):
+            for side, side_lines in sides.items():
+                if line[0] in (" ", side):
+                    side_lines.append(line[1:])
+                    positions[side].append(pos if line[0] == side else None)
+    flush()
+    return "\n".join(line for i, line in enumerate(lines) if i not in excluded)
+
+
 def _parse_commits(log_text: str, flags: dict | None = None):
     """Return ``[(sha, iso_ts, [blocks]), ...]`` in chronological order.
 
@@ -299,7 +367,7 @@ def _parse_commits(log_text: str, flags: dict | None = None):
     blocks: list[_Block] = []
     current: _Block | None = None
     results = []
-    for line in log_text.splitlines():
+    for line in _filter_box_patch(log_text).splitlines():
         mcommit = _COMMIT_RE.match(line)
         if mcommit:
             if sha is not None:
@@ -586,7 +654,7 @@ def _replay(log_text: str, *, monotonic: bool = False) -> tuple[dict, dict, dict
             _pair_commit([r[:2] for r in removed], [[a[0], a[1], a[3]] for a in added], flow)
         stock_eod[day] = sum(n for k, n in counts.items() if state_of.get(k) in _LIVE)
 
-    for line in log_text.splitlines():
+    for line in _filter_box_patch(log_text).splitlines():
         mc = _COMMIT_RE.match(line)
         if mc:
             flush()
@@ -927,9 +995,31 @@ def build_timeline(repo: Path) -> dict:
                         total_completions += 1
 
     series = _build_series(records)
-    final = series[-1] if series else {s: 0 for s in STATES}
     daily_flow = build_daily_flow(_run_git_log(repo, first_parent=True),
                                   flow_log=_run_git_log(repo, no_merges=True))
+    today = datetime.now(timezone.utc).date().isoformat()
+    live = {"date": today, **{state: 0 for state in STATES}, "is_live_head": True}
+    head_open_stock = 0
+    for state in STATES:
+        directory = repo / "handoffs" / state
+        for path in directory.glob("*.md"):
+            if _path_state_stem(f"handoffs/{state}/{path.name}") is None or _is_router(path.stem):
+                continue
+            text = path.read_text(encoding="utf-8", errors="replace")
+            if _FOLDED_BANNER_RE.search(text):
+                continue  # fold stub: its work moved, not a handoff of this state
+            live[state] += 1
+            if state in _LIVE:
+                head_open_stock += sum(b["open"] for b in _canonical_boxes(text))
+    series = [point for point in series if point["date"] < today] + [live]
+    final = live
+    raw_replay_stock = daily_flow[-1]["open_stock"] if daily_flow else 0
+    if not daily_flow:
+        daily_flow = [{"date": today, "open_stock": head_open_stock,
+                       **{field: 0 for field in _FLOW_FIELDS},
+                       "closed": 0, "filed": 0, "removed": 0, "net": 0,
+                       "touched": [], "fold_commits": []}]
+    daily_flow[-1]["open_stock"] = head_open_stock
 
     def _week_row(w: str) -> dict:
         ev = box_events_weekly.get(w, 0)
@@ -945,6 +1035,9 @@ def build_timeline(repo: Path) -> dict:
     return {
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "last_sha": _head_sha(repo),
+        "head_open_stock": head_open_stock,
+        "closing_stock": head_open_stock,
+        "replay_drift": raw_replay_stock - head_open_stock,
         "method": "git-log-p + in-file-date-seeding + file-activity",
         "series": series,
         "file_activity": file_activity,
@@ -964,6 +1057,7 @@ def build_timeline(repo: Path) -> dict:
         ], {"created": 0, "completed": 0}),
         "totals": {
             "active": final.get("active", 0),
+            "blocked": final.get("blocked", 0),
             "completed": final.get("completed", 0),
             "archived": final.get("archived", 0),
             "tasks_completed": total_completions,

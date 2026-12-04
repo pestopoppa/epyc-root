@@ -311,7 +311,7 @@ _PANEL_SOURCE_CATALOG = _index((
         kind=KIND_ARTIFACT,
         payload_func="graph_payload",
         route="/api/handoff_graph",
-        producer="scripts/handoffs/index_state.py (wrap-up, research-intake Stage 4, git hooks)",
+        producer="scripts/handoffs/index_state.py (hub writer: scripts/dashboard/refresh_hub_view.sh when HEAD moves)",
         producer_repo="epyc-root",
         evidence="handoffs/active/.index-graph.json",
         timestamp_field="generated_at",
@@ -319,7 +319,7 @@ _PANEL_SOURCE_CATALOG = _index((
             "index_state.py has never run in this checkout. The indices themselves are "
             "unaffected — this panel is a VIEW of them — so the hub degrades to 'no graph' "
             "rather than failing. A graph that stops advancing while handoffs change means "
-            "the regeneration hook died, and every liveness colour on the page is frozen."),
+            "the hub refresher (refresh_hub_view.sh) died, and every liveness colour on the page is frozen."),
         warn_s=6 * _HOUR,
         stale_s=2 * _DAY,
         silent_after_s=2 * _DAY,
@@ -348,15 +348,15 @@ _PANEL_SOURCE_CATALOG = _index((
         kind=KIND_ARTIFACT,
         payload_func="timeline_payload",
         route="/api/handoff_timeline",
-        producer="scripts/dashboard/build_handoff_timeline (git post-commit hook)",
+        producer="scripts/handoffs/build_handoff_timeline.py (hub writer: scripts/dashboard/refresh_hub_view.sh when HEAD moves)",
         producer_repo="epyc-root",
         evidence="data/handoff_timeline.json",
         timestamp_field="generated_at",
         absence_means=(
-            "the regeneration hook has never run in this checkout (or was removed). "
+            "refresh_hub_view.sh has never regenerated it in this checkout. "
             "The board does not depend on it, so the hub degrades to 'no history' "
             "rather than failing — but a timeline that STOPS advancing means the "
-            "hook died and every trend on the page is frozen."),
+            "hub refresher died and every trend on the page is frozen."),
         warn_s=6 * _HOUR,
         stale_s=2 * _DAY,
         silent_after_s=2 * _DAY,

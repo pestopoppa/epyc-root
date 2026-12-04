@@ -744,8 +744,11 @@ def _dirty_handoff_ids() -> set:
     return ids
 
 
-def board_payload(*, force: bool = False) -> dict:
-    """Live directory scan of the four state dirs, cached for ``_BOARD_TTL_S``."""
+def board_payload(*, force: bool = False, bust: bool = False) -> dict:
+    """Live directory scan of the four state dirs, cached for ``_BOARD_TTL_S``.
+
+    ``bust`` (``?bust=1``) bypasses both the board TTL cache and the git-HEAD cache."""
+    force = force or bust
     global _board_cache, _board_cache_ts
     with _board_lock:
         now = time.time()
@@ -787,7 +790,141 @@ def board_payload(*, force: bool = False) -> dict:
         "stale_reason": view_env["stale_reason"],
         "thresholds": view_env["thresholds"],
     }
+    _attach_board_sources(payload, bust=bust)
     return payload
+
+
+# --------------------------------------------------------------------------- #
+# Git-HEAD-aware freshness: an artifact dated "just now" can still describe an
+# older tree. Count the handoffs/ commits it has not seen and degrade the class.
+# --------------------------------------------------------------------------- #
+_HEAD_TTL_S = 10.0
+_head_lock = threading.Lock()
+_head_cache: dict = {}
+_GIT_LAG_STALE_COMMITS = 5
+_GIT_LAG_STALE_S = 15 * 60
+BOX_INDEX_PATH = REPO / "handoffs" / "active" / ".box-index.json"
+_CLASS_RANK = {panels.CLASS_FRESH: 0, panels.CLASS_AGING: 1, panels.CLASS_MISSING: 2, panels.CLASS_STALE: 3}
+
+
+def _head_git_state(*, bust: bool = False) -> dict:
+    """``{head_sha, head_full, last_handoffs_commit_ts}``, cached ``_HEAD_TTL_S`` (``bust`` skips the cache).
+    The lag memo for artifact SHAs/timestamps lives in the same cache and is dropped when HEAD moves."""
+    now = time.time()
+    with _head_lock:
+        if bust or not _head_cache or (now - _head_cache.get("_ts", 0.0)) >= _HEAD_TTL_S:
+            full = _git_out("rev-parse", "HEAD")
+            if full != _head_cache.get("head_full"):
+                _head_cache.clear()
+            last = _git_out("log", "-1", "--format=%ct", "HEAD", "--", "handoffs/")
+            _head_cache.update({
+                "_ts": now, "head_full": full, "head_sha": full[:9] if full else None,
+                "last_handoffs_commit_ts": int(last) if last and last.isdigit() else None})
+            if bust:
+                _head_cache.pop("_lag", None)
+        return {k: v for k, v in _head_cache.items() if not k.startswith("_")}
+
+
+def _commits_behind_handoffs(artifact_sha: str | None, artifact_ts: float | None, *,
+                             bust: bool = False) -> tuple[int | None, str]:
+    """Commits touching ``handoffs/`` that are in HEAD but not in the artifact. Prefers the artifact's
+    own SHA (``sha..HEAD``); falls back to commits newer than its timestamp. ``(None, basis)`` if unknown."""
+    head = _head_git_state(bust=bust)
+    if not head.get("head_full"):
+        return None, "git HEAD unavailable"
+    key = (artifact_sha, None if artifact_ts is None else int(artifact_ts))
+    with _head_lock:
+        memo = _head_cache.setdefault("_lag", {})
+        if key in memo:
+            return memo[key]
+    out: tuple[int | None, str] = (None, "artifact carries no sha or timestamp")
+    if artifact_sha and _git_out("cat-file", "-e", f"{artifact_sha}^{{commit}}") is not None:
+        n = _git_out("rev-list", "--count", f"{artifact_sha}..HEAD", "--", "handoffs/")
+        if n is not None and n.isdigit():
+            out = (int(n), f"sha {artifact_sha[:9]}..HEAD")
+    if out[0] is None and artifact_ts is not None:
+        n = _git_out("rev-list", "--count", f"--since=@{int(artifact_ts)}", "HEAD", "--", "handoffs/")
+        if n is not None and n.isdigit():
+            out = (int(n), "commits since artifact timestamp")
+    with _head_lock:
+        _head_cache.setdefault("_lag", {})[key] = out
+    return out
+
+
+def _apply_git_lag(env: dict, *, artifact_sha: str | None, artifact_ts: float | None,
+                   bust: bool = False) -> dict:
+    """Stamp ``head_sha`` / ``commits_behind_handoffs`` on a freshness envelope and degrade a
+    ``fresh`` (or ``aging``) class when the artifact lags HEAD: ``aging`` for 1-4 handoffs/ commits,
+    ``stale`` at >=5 commits or when HEAD's last handoffs/ commit is >15 min newer than the artifact."""
+    head = _head_git_state(bust=bust)
+    n, basis = _commits_behind_handoffs(artifact_sha, artifact_ts, bust=bust)
+    env["head_sha"] = head.get("head_sha")
+    env["artifact_sha"] = artifact_sha[:9] if isinstance(artifact_sha, str) and artifact_sha else None
+    env["commits_behind_handoffs"] = n
+    env["commits_behind_basis"] = basis
+    last = head.get("last_handoffs_commit_ts")
+    lag_s = (last - artifact_ts) if (n and last is not None and artifact_ts is not None) else None
+    env["behind_head_s"] = int(lag_s) if lag_s is not None and lag_s > 0 else (0 if n == 0 else None)
+    if n:
+        lagging_cls = (panels.CLASS_STALE
+                       if n >= _GIT_LAG_STALE_COMMITS or (lag_s is not None and lag_s > _GIT_LAG_STALE_S)
+                       else panels.CLASS_AGING)
+        cur = env.get("staleness_class")
+        if _CLASS_RANK.get(lagging_cls, 0) > _CLASS_RANK.get(cur, 0):
+            env["staleness_class"] = lagging_cls
+            reason = (f"{n} handoffs/ commit(s) on HEAD {head.get('head_sha')} not reflected "
+                      f"({basis}" + (f", {int(lag_s // 60)} min behind" if lag_s and lag_s > 0 else "") + ")")
+            env["git_lag_reason"] = reason
+            env["stale_reason"] = reason
+    return env
+
+
+def _attach_board_sources(payload: dict, *, bust: bool = False) -> None:
+    """``_freshness.head_sha`` + ``_freshness.sources`` (board/graph/timeline/box_index), and the board
+    badge degraded to the worst git-lag class among them, so it never reads fresh over a lagging feed."""
+    fr = payload["_freshness"]
+    head = _head_git_state(bust=bust)
+    fr["head_sha"] = head.get("head_sha")
+    sources: dict[str, dict] = {"board": {
+        "generated_at": payload.get("generated_at"), "sha": head.get("head_sha"),
+        "staleness_class": fr.get("staleness_class"), "commits_behind_handoffs": 0,
+        "basis": "live filesystem scan"}}
+    for name, read, fresh in (("graph", _read_graph_contract, _graph_freshness),
+                              ("timeline", _read_timeline_contract, _timeline_freshness)):
+        try:
+            present, doc = read()        # artifact + freshness only (no step counts / folded map)
+            env = fresh(doc, present, bust=bust)
+        except Exception as exc:  # noqa: BLE001 — a broken feed is reported, never fatal to the board
+            doc, env = {}, {"staleness_class": panels.CLASS_MISSING, "stale_reason": f"{type(exc).__name__}: {exc}"}
+        sources[name] = {k: env.get(k) for k in ("staleness_class", "commits_behind_handoffs",
+                                                 "behind_head_s", "stale_reason")}
+        sources[name]["generated_at"] = doc.get("generated_at")
+        sources[name]["sha"] = env.get("artifact_sha")
+    bix = payload.get("box_index") or {}
+    try:
+        bmt = BOX_INDEX_PATH.stat().st_mtime
+    except OSError:
+        bmt = None
+    benv = {"staleness_class": (panels.CLASS_MISSING if bmt is None or not bix.get("available")
+                                else panels.CLASS_STALE if bix.get("stale") else panels.CLASS_FRESH)}
+    if bix.get("stale") and bix.get("stale_reason"):
+        benv["stale_reason"] = bix.get("stale_reason")
+    if bmt is not None:
+        _apply_git_lag(benv, artifact_sha=None, artifact_ts=bmt, bust=bust)
+    sources["box_index"] = {
+        "mtime": (datetime.fromtimestamp(bmt, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+                  if bmt is not None else None),
+        "sha": None, **{k: benv.get(k) for k in ("staleness_class", "commits_behind_handoffs",
+                                                 "behind_head_s", "stale_reason")}}
+    fr["sources"] = sources
+    lagging = {n: v for n, v in sources.items() if v.get("commits_behind_handoffs")}
+    if lagging:
+        worst = max((v.get("staleness_class") for v in lagging.values()),
+                    key=lambda c: _CLASS_RANK.get(c, 0))
+        if _CLASS_RANK.get(worst, 0) > _CLASS_RANK.get(fr.get("staleness_class"), 0):
+            fr["staleness_class"] = worst
+            fr["stale_reason"] = "lagging HEAD " + str(head.get("head_sha")) + ": " + ", ".join(
+                f"{n} {v['commits_behind_handoffs']} handoffs/ commit(s) behind" for n, v in lagging.items())
 
 
 HUB_VIEW_MARKER = os.environ.get("HUB_VIEW_MARKER", ".epyc-view-readonly")
@@ -1065,12 +1202,22 @@ def _timeline_observation(data: dict, *, artifact_present: bool = True) -> panel
     )
 
 
-def timeline_payload() -> dict:
-    """Read the git-derived timeline artifact, tolerating absence/corruption."""
+def timeline_payload(*, bust: bool = False) -> dict:
+    """Read the git-derived timeline artifact, tolerating absence/corruption.
+
+    ``_freshness`` is git-HEAD aware: handoffs/ commits after ``last_sha`` degrade its class."""
     present, data = _read_timeline_contract()
-    data["_freshness"] = _panel_envelope(
-        "timeline", _timeline_observation(data, artifact_present=present))
+    data["_freshness"] = _timeline_freshness(data, present, bust=bust)
     return data
+
+
+def _timeline_freshness(data: dict, present: bool, *, bust: bool = False) -> dict:
+    obs = _timeline_observation(data, artifact_present=present)
+    env = _panel_envelope("timeline", obs)
+    if present and not data.get(READER_ERROR_KEY):
+        sha = data.get("last_sha") if isinstance(data.get("last_sha"), str) else None
+        _apply_git_lag(env, artifact_sha=sha, artifact_ts=obs.timestamp, bust=bust)
+    return env
 
 
 _BUS_ROOT = _REPO_ROOT / "coordination" / "session-bus"
@@ -2575,8 +2722,10 @@ def handoff_step_counts(sessions_dir: str = HANDOFF_SESSIONS_DIR) -> dict:
     return out
 
 
-def graph_payload() -> dict:
-    """Read the index graph artifact, tolerating absence/corruption."""
+def graph_payload(*, bust: bool = False) -> dict:
+    """Read the index graph artifact, tolerating absence/corruption.
+
+    ``_freshness`` is git-HEAD aware (``head_sha`` if the graph carries one, else ``generated_at``)."""
     present, data = _read_graph_contract()
     steps = handoff_step_counts()
     # The D5 redirect map rides with the graph so a bookmarked retired row id or
@@ -2585,9 +2734,21 @@ def graph_payload() -> dict:
     for node in data.get("nodes") or ():
         if isinstance(node, dict) and node.get("handoff") in steps:
             node["steps_since_tick"] = steps[node["handoff"]]
-    data["_freshness"] = _panel_envelope(
-        "handoff_graph", _graph_observation(data, artifact_present=present))
+    data["_freshness"] = _graph_freshness(data, present, bust=bust)
     return data
+
+
+def _graph_freshness(data: dict, present: bool, *, bust: bool = False) -> dict:
+    obs = _graph_observation(data, artifact_present=present)
+    env = _panel_envelope("handoff_graph", obs)
+    if present and not data.get(READER_ERROR_KEY):
+        sha = data.get("head_sha") if isinstance(data.get("head_sha"), str) else None
+        _apply_git_lag(env, artifact_sha=sha, artifact_ts=obs.timestamp, bust=bust)
+    return env
+
+
+# ``?bust=1`` on these skips the TTL / git-HEAD caches for an immediate honest re-read.
+BUSTABLE_ROUTES = frozenset({"/api/handoff_board", "/api/handoff_timeline", "/api/handoff_graph"})
 
 
 HTML_ROUTES = {
@@ -2763,6 +2924,8 @@ class _Handler(BaseHTTPRequestHandler):
                 self._send_asset(content_type, build())
             elif route == "/api/loop" and _query_flag(parsed.query, "lite"):
                 self._send_json(loop_payload(lite=True))
+            elif route in BUSTABLE_ROUTES and _query_flag(parsed.query, "bust"):
+                self._send_json(API_ROUTES[route](bust=True))
             elif route in API_ROUTES:
                 self._send_json(API_ROUTES[route]())
             elif route in API_ROUTES_WITH_STATUS:

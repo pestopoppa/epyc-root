@@ -121,6 +121,30 @@ class StaticJsTest(unittest.TestCase):
                 f"{dupes}. Legal JS, so nothing errors — the later definition "
                 f"just wins and the earlier feature silently stops working.")
 
+    def test_handoff_freshness_and_refresh_controls(self):
+        html = (_STATIC / "handoffs.html").read_text(encoding="utf-8")
+        for needle in ('id="refresh-all"', 'HEAD @', 'fresh-board', 'fresh-graph',
+                       'fresh-timeline', 'fresh-box', 'fresh-pipeline',
+                       'commits_behind_handoffs', '?bust=1', "cache:'no-store'",
+                       'loadBoard(true)', 'loadTimeline(true)', 'loadGraph(true)',
+                       'window.loadPipeline(true)', 'setInterval(()=>loadTimeline(), 45000)',
+                       'setInterval(()=>loadGraph(), 45000)', 'as of ', 'stroke-dasharray',
+                       'ISO week (Mon-Sun)', 'rolling 7d', 'bk.reconciliation'):
+            self.assertIn(needle, html)
+
+    @unittest.skipIf(shutil.which("node") is None, "node unavailable")
+    def test_churn_metrics_fallback_and_window(self):
+        html = (_STATIC / "handoffs.html").read_text(encoding="utf-8")
+        js = html[html.index("function topoMetrics("):html.index("function topoBindOnce(")]
+        code = js + """
+const assert = require('assert');
+assert.equal(topoMetrics({inflow:{churn_7d:0, closed_7d:8}}, '7d').closed, 0);
+assert.equal(topoMetrics({inflow:{closed_48h:3}}, '48h').closed, 3);
+assert.equal(topoMetrics({inflow:{churn_48h:4, closed_48h:3}}, '48h').closed, 4);
+"""
+        proc = subprocess.run([shutil.which("node"), "-e", code], capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+
     @unittest.skipIf(shutil.which("node") is None, "node unavailable")
     def test_scripts_parse(self):
         """Full syntax check of each inline block via ``node --check``.

@@ -177,6 +177,36 @@ chk "A13 view remains clean (skip-worktree)" "$(git -C "$VIEW" status --porcelai
 HUB_VIEW_GATE_QUIET_S=0 "$REFRESH" "$VIEW" 2>/dev/null
 chk "A13 unchanged pass keeps fresh graph" "$(grep -c '2000-01-01' "$VIEW/handoffs/active/.index-graph.json" || true)" 0
 
+# A14. lost HEAD-moved signal: another process already checked out origin/main into the view
+# (pre-fetch old == post-fetch new). last_regen_sha != HEAD with handoffs/ changed must still
+# count as a head move (fail-open path: no gate), not 'head=unchanged regen=no'.
+push_change handoffs/active/h1.md "- [x] moved behind our back"
+git -C "$VIEW" fetch -q origin; git -C "$VIEW" checkout -q --detach --force origin/main
+n2="$(wc -c < "$VIEW/regen.count")"
+out="$(HUB_VIEW_REGEN_GATE="$TMP/no-gate.py" "$REFRESH" "$VIEW" 2>&1)"
+chk "A14 missed head move -> regen" "$(grep -c 'head=unchanged(since-regen .*) regen=yes(head-moved)' <<<"$out")" 1
+chk "A14 generator ran" "$(wc -c < "$VIEW/regen.count")" "$((n2+1))"
+chk "A14 status records last_regen_sha" "$("$PY" -c 'import json,sys;print(json.load(open(sys.argv[1]))["last_regen_sha"])' "$VIEW/.git/epyc-view-refresh.json")" "$(git -C "$VIEW" rev-parse HEAD)"
+out="$(HUB_VIEW_REGEN_GATE="$TMP/no-gate.py" "$REFRESH" "$VIEW" 2>&1)"
+chk "A14 next pass -> plain unchanged, no regen" "$(grep -c 'head=unchanged regen=no rc=0' <<<"$out")" 1
+
+# A15. gate exit 10 with HEAD unchanged still reports regen=no(gated).
+out="$("$REFRESH" "$VIEW" 2>&1)"
+chk "A15 gated with unchanged head says gated" "$(grep -c 'head=unchanged regen=no(gated)' <<<"$out")" 1
+
+# A16. --force / HUB_VIEW_FORCE_REGEN=1 regenerate immediately; a live grant still defers.
+n3="$(wc -c < "$VIEW/regen.count")"
+out="$("$REFRESH" --force "$VIEW" 2>&1)"
+chk "A16 --force -> regen=yes(forced)" "$(grep -c 'regen=yes(forced) rc=0' <<<"$out")" 1
+out="$(HUB_VIEW_FORCE_REGEN=1 "$REFRESH" "$VIEW" 2>&1)"
+chk "A16 env force -> regen=yes(forced)" "$(grep -c 'regen=yes(forced) rc=0' <<<"$out")" 1
+chk "A16 generator ran twice" "$(wc -c < "$VIEW/regen.count")" "$((n3+2))"
+printf 'holds=q0,q1,q2,q3,gpu-quiet owner=test\n' > "$QUIET_HOST_FLAGS/grants/g-force.grant"
+out="$("$REFRESH" --force "$VIEW" 2>&1)"
+chk "A16 --force under grant -> deferred" "$(grep -c 'regen=no(quiet-host-deferred)' <<<"$out")" 1
+rm -f "$QUIET_HOST_FLAGS/grants/g-force.grant"
+chk "A16 view clean after forced passes" "$(git -C "$VIEW" status --porcelain | wc -l)" 0
+
 # ----------------------------------------------------------------- B. mtimes #
 SRV="$VIEW/dashboard/server.py"
 touch -d '2020-01-01' "$SRV"; m0="$(stat -c %Y "$SRV")"
@@ -216,7 +246,7 @@ for fn in is_linked_worktree is_hub_view view_refresh_age_s refresh_hub_view; do
   eval "$(sed -n "/^${fn}()/,/^}/p" "$SUP")"
 done
 eval "$(sed -n '/^HUB_VIEW_REFRESH_STATE=/p' "$SUP")"
-chk "C0 default interval 180s" "$HUB_VIEW_REFRESH_INTERVAL_S" 180
+chk "C0 default interval 110s" "$HUB_VIEW_REFRESH_INTERVAL_S" 110
 
 CALLS="$TMP/calls"; : >"$CALLS"
 FAKE_REFRESHER="$TMP/fake_refresher.sh"
@@ -284,7 +314,7 @@ out="$(env EPYC_ROOT="$CANON" HUB_CANONICAL_ROOT="$CANON" HUB_LAUNCH_MANIFEST="$
         bash "$SUP" plan 2>/dev/null)" || true
 chk "C10 plan: hub source is the view" "$(grep -c "hub source  : $VIEW\$" <<<"$out")" 1
 chk "C10 plan: deploy-sync skipped for view" "$(grep -c 'deploy-sync : SKIP (hub source is a read-only view' <<<"$out")" 1
-chk "C10 plan: view-refresh enabled, sibling refresher" "$(grep -c "view-refresh: enabled=1 every 180s via $REPO_DIR/scripts/dashboard/refresh_hub_view.sh " <<<"$out")" 1
+chk "C10 plan: view-refresh enabled, sibling refresher" "$(grep -c "view-refresh: enabled=1 every 110s via $REPO_DIR/scripts/dashboard/refresh_hub_view.sh " <<<"$out")" 1
 git -C "$VIEW" worktree remove --force "$LANE"
 
 echo "  ---- $pass passed, $fail failed"
