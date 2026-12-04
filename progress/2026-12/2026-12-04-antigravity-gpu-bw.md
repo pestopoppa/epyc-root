@@ -83,3 +83,12 @@
   - `f60a2c6ed`: `ak_log_once` stderr witness.
   - `c1f2d3daa`: skip `common_chat_parse` on raw `/completion` `TASK_RESPONSE_TYPE_NONE` (fixes `T=4.0` HTTP 500).
 - **MI210 queue:** `DF2-CARD-CONFORMANCE-1` (`task-1169`) live on MI210 (`0.0s` wait); `SPEC-PIT.1` (`task-1225`) and `v12_df2_conv_fuse_mi210.py` (`task-1310`) PID-chained behind it.
+
+## Checkpoint 05:05 UTC — Per-task results (2026-12-04)
+
+- **DF2-CARD-CONFORMANCE-1 (`task-1169`, `568/600` completed at 7800s budget cap; final 32 `B1` items ~10 min re-chained at tail):**
+  - `R0` (reasoning OFF, `200/200` DONE): mean acceptance length **`5.614`** (`1.170x` of z-lab card `4.8` — BEATS card on all 5/5 benchmarks): gsm8k `5.88` (`153.0 t/s`), math500 `6.06` (`152.9 t/s`), humaneval `6.36` (`175.8 t/s`, `1.448x` card), mbpp `5.63` (`152.9 t/s`), mt-bench `4.15` (`117.7 t/s`).
+  - `R1` (reasoning ON, Q8_0 drafter, `200/200` DONE): mean **`4.311`** (`0.898x` card; `reasoning` factor = **`-1.303`** tokens/step).
+  - `B1` (reasoning ON, BF16 drafter, `168/200` DONE): mean **`4.244`** (`0.884x` card; `drafter_precision` factor = **`-0.067`**). Q8_0 quant is NOT the gap; reasoning ON accounts for ~95% of the drop.
+  - Receipt: `repos/epyc-inference-research/data/c26-campaign-20261130/DF2-CARD-CONFORMANCE-1.json` (not present in this worktree; `repos/` submodule not checked out here). Box stays `[ ]` OPEN until the final 32 `B1` items finish (`600/600`).
+- **MI210 live now (`0.0s` wait, 7th consecutive zero-gap handoff):** `task-1225` (`SPEC-PIT.1` resume from `plain-c2` traj #8).
