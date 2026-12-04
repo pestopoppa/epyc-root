@@ -264,22 +264,22 @@
       "closed_in_file": 63,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 41,
-        "churn_7d": 136,
+        "churn_48h": 42,
+        "churn_7d": 137,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 37,
+          "ticked": 38,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 71,
           "removed_declined": 8,
-          "ticked": 57,
+          "ticked": 58,
           "transferred_folded": 0
         },
-        "closed_48h": 37,
-        "closed_7d": 128,
+        "closed_48h": 38,
+        "closed_7d": 129,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 0,
@@ -287,6 +287,15 @@
         "open_followup_backed": 2,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-04",
+            "dest": null,
+            "id": "DFLASH2-DRAFT-FLOOR-FUSE",
+            "kind": "ticked",
+            "sha": "965b720552763816657b7ee1d3c395a24703d8d1",
+            "text": "[inference] Cut the 27B DFlash2 drafter's tiny-kernel floor (488 of 560 dispatches per round und\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-03",
             "dest": null,
@@ -348,15 +357,6 @@
             "kind": "ticked",
             "sha": "199269dcb51bd329dadf61e0f599a97fc718e49b",
             "text": "AK-HR-2.2 \u2014 compare the next DS41/Q38FN campaign's keep yield, repeat-null and abstain rates aga\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "199269dcb51bd329dadf61e0f599a97fc718e49b",
-            "text": "AK-RF-C21-CENSUS-REFRESH \u2014 C21 census refresh rows for the cells flagged C21-refresh [inference]\u2026",
             "window_48h": true
           }
         ],
@@ -429,7 +429,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-03",
+      "last_advanced": "2026-12-04",
       "open": 4,
       "owner_index": "inference-research-index.md",
       "prune": {
@@ -1544,12 +1544,12 @@
       "closed_in_file": 38,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
+        "churn_48h": 0,
         "churn_7d": 54,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1558,7 +1558,7 @@
           "ticked": 36,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
+        "closed_48h": 0,
         "closed_7d": 52,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -1574,7 +1574,7 @@
             "kind": "ticked",
             "sha": "3d812381e0fcaab21d227148f3e9fd1ba6efc1bc",
             "text": "D2: API layer: openai_compat and /chat de-duplication [A1-05, A1-06, A1-15, A1-19, A1-20, A1-12,\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-02",
