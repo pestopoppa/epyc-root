@@ -213,15 +213,15 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-04T22:49:40Z",
-  "head_sha": "d9fa9bb7f304626443786a337f01186e393ca69c",
+  "generated_at": "2026-12-04T22:53:51Z",
+  "head_sha": "eec3ccc1747a641539a6069f99e632e3b5882779",
   "inflow_summary": {
-    "churn_48h": 390,
+    "churn_48h": 389,
     "churn_7d": 1150,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 99,
-      "ticked": 248,
+      "ticked": 247,
       "transferred_folded": 43
     },
     "churn_breakdown_7d": {
@@ -230,7 +230,7 @@
       "ticked": 687,
       "transferred_folded": 43
     },
-    "closed_48h": 248,
+    "closed_48h": 247,
     "closed_7d": 972,
     "followup_48h": 69,
     "followup_7d": 152,
@@ -1975,12 +1975,12 @@
       "handoff": "cpu-decode-roofline-program.md",
       "id": "INF-70",
       "inflow": {
-        "churn_48h": 11,
+        "churn_48h": 10,
         "churn_7d": 55,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 8,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1989,7 +1989,7 @@
           "ticked": 39,
           "transferred_folded": 0
         },
-        "closed_48h": 8,
+        "closed_48h": 7,
         "closed_7d": 49,
         "followup_48h": 0,
         "followup_7d": 10,
