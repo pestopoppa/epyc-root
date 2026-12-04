@@ -302,3 +302,13 @@
 - **Wave 14B** (cooperative `mix8/cmix8`) — GPU memory fault; cleanly declined.
 - **Wave 14C** (64-WG fused `router+topk`) — `15.6/15.5 us` vs 2-launch `13.4/12.2 us`; slower; cleanly declined.
 - **Receipt:** EIR@ec8a4366e. **Running in parallel:** Wave 15A (wave64 zero-LDS `out-proj`), Wave 15C (`combine_w7` 1-wave fix + `GDN T==1` state hoist), Wave 14A-Fix.
+
+## Wrap-Up #28 — S1 Pure-GPU Wave 15C-1 GDN T==1 State Hoist `1de00aa9b`; EIR@3027a824a
+
+- **Wave 15C-1** (`gdn-sublayer.cu`: T==1 state hoist before Phase-0) committed at `1de00aa9b`: 69 VGPRs, occ=7, 0 spills, CTAS=2, bit-exact.
+- **Wave 15C-2** (`combine_w15<8,4>`, 14.19 us vs 6.63 us `combine_w7`) cleanly declined & reverted.
+- **Zero-env gates:** P8 8/8 PASS; Q36 10k-tok KLD `-0.000000` (`100.000%` Same top p); Q4 5k-tok KLD `-0.000000` (`100.000%` Same top p).
+- **New All-Time Records:**
+  - **Qwen4:** `tg128@d1024` **143.57 ± 2.34 t/s** (**542.1 GB/s** whole-model eff HBM BW, **2.14x** original unfused 67.1 t/s); `gdn_sublayer_cuda` **13.54 us** (from 16.38 us, -17.3%, 310 GB/s state BW); `FA256` **22.61 us** (-48.3%).
+  - **Qwen3.6:** `tg128` **192.79 t/s**; `tg128@d1024` **192.84 ± 2.28 t/s** (**629.6 GB/s = 50.4% of MI210 1,250 GB/s ceiling**); `gdn_sublayer_cuda` **13.38 us** (-11.4%, 313.5 GB/s state BW); `FA256` **19.83 us** (-46.2%).
+- **Receipt:** EIR@3027a824a. **Running in parallel:** Wave 15A (wave64 zero-LDS `out-proj`, 33/30 VGPRs, 0-ULP) and Wave 14A-Fix (`T=4` KLD fix for +15.8% MTP).
