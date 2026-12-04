@@ -85,3 +85,10 @@
 - Verdict: acceptance is strong (AL up to 2.92) but net slower than d=0 under host-mmapped PLE (separate `-md` draft + PLE CPU sync overhead). All-HBM PLE ablation and unified v12 run queued next.
 - Still open: S2 CPU arm (4x24T Q8_0 then Q4_K_M), all-HBM PLE ablation, BF16-ref KLD / requant decision. Checkbox stays `[ ]`.
 - Evidence: epyc-inference-research@1309287b5 (data/qwen4-bringup-20261204/{p3_qwen4_q8_ppl_aa.json, qwen4_mi210_matrix_hostmmap.json, qwen4_mi210_mtp_d1_to_d4.json}); same-era Qwen3.6 baseline EIR@4e3299e9a.
+
+## Wrap-up #8 — unified v12 candidate gate + Qwen4 default-PLE ablation (boxes unchanged)
+
+- Unified v12 candidate: branch `experimental/s1-v12-candidate-20261204@9811e364a`, zero conflicts, zero frozen v11 mutation. Full MI210 gate PASS (4/4 rc=0, `pass=true`): P8 8/8 canaries, TOPK_QSA + LIGHTNING_INDEXER PASS, Qwen3.6 10k-token KLD mean=0.0 vs frozen v11, Qwen4-35B-A3B-Q8_0 MI210 smoke PASS (72.0 t/s). Evidence: `epyc-inference-research@1ebd9df99` (`data/v12-candidate-20261204/{v12_mi210_gate_receipt.json,v12_p8_canaries.json}`).
+- Qwen3.6-35B-A3B-MTP-Q8_0 MI210 E2E vs frozen v11@32a68f07a (`EIR@ff08b9dc2`), t/s: np=1 d1k 152.60 vs 152.21 (+0.3%); np=1 d32k 127.24 vs 124.10 (+2.5%); np=4 d1k 69.15 vs 53.36 (+29.6%); np=4 d32k 18.95 vs 16.18 (+17.1%); np=8 d1k 38.74 vs 32.14 (+20.5%); np=8 d32k 8.21 vs 8.29 (-1.0%); MTP d=0..4 +1.8%..+6.0% (d=3 peak 180.24 vs 176.99, AL 2.92).
+- Qwen4 default-PLE vs explicit `-ot` (host-mmapped PLE): identical HBM (36.24 GiB np=1 d1k). np=1 d1k 75.62 vs 71.08 (+6.4%); np=1 d32k 60.46 vs 50.34 (+20.1%); np=4 d1k 29.37 vs 25.94 (+13.2%); np=4 d32k 7.42 vs 7.02 (+5.8%). Evidence: `epyc-inference-research@4f97521b7` (`data/qwen4-bringup-20261204/qwen4_mi210_matrix_default_ple.json`).
+- Checkbox `QWEN4-35B-MI210-CPU-BRINGUP-AND-KLD-1` stays `[ ]` (S2 CPU arm and BF16-ref KLD still open). Kernel-champion coordination note added; no checkboxes flipped.
