@@ -36,6 +36,10 @@ The hybrid track (section 7) is split into its own row and runs in parallel; it 
 
 **Article evidence (2026-12-04):** claim ledger at `docs/reports/amd-upstream/article-claim-ledger.md`. No measurement of unmodified upstream llama.cpp on the MI210 exists, no GPU receipt carries a protocol id, and several bandwidth figures on the public site lack receipts or exceed the measured 1,433 GB/s HBM ceiling; see its sections B, C and E before drafting.
 
+**First PR selected (operator 2026-12-04):** the Q8_0 `SET_ROWS` 32-lane kernel (hunk of `97873eae1`, `set-rows.cu`, HIP and CDNA2 guarded). Next: clean upstream worktree, bit-exactness test, paired microbenchmark with a receipt on an MI210 slot from the GPU session. Second PR, weeks later and after attribution review: AVX-512 `quantize_row_q8_K`.
+
+**Site bandwidth figures corrected 2026-12-04** (`epyc-web` catalog): measured 1,433 GB/s ceiling stated, 27B end-to-end recomputed from v11 gate rates, Q8/Q4 attention shown as physical. Ledger correction: the 1,330.2 GB/s SwiGLU figure does have a source, feature `Q8-BW-ROOFLINE-M1-8-V2` (`e46ef8f8a`) in `C27-r5.serving-config.json`; no raw timing receipt was located.
+
 First checkpoint: all scouts return structured evidence rows, not free-form wish lists. Coordinator selects one fast upstream win and one strategically important portable candidate. If the latter is blocked on hardware, keep work on the first independent. Use worktrees and existing resource locks; no concurrent jobs on overlapping measurement footprints. Keep context and scheduling within current project rules. Finish with the native wrap-up, progress log and index updates.
 
 ## 1. Ground truth and mandatory preflight
