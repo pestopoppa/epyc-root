@@ -144,6 +144,50 @@ if [[ "$mode" == "all" ]]; then
     in_ctr git -C "$ROOT" cat-file -e "${pin_sha}:${f}" \
       || { echo "ERROR: ${pin_sha:0:12} lacks ${f}" >&2; exit 3; }
   done
+  # PIN-CLOSURE-CHECK (2026-12-04): on 2026-11-09 a pin passed the file-list check above and
+  # still died, because hub_supervisor.sh sourced observer_guard.sh, which was not pinned.
+  # Every `source`/`.` in a pinned shell script, read AT THE PINNED SHA, must resolve to a
+  # file in PIN_FILES. Unresolvable *.sh sources fail closed; non-*.sh sources (.env data)
+  # are runtime data, not code, and are skipped.
+  closure_missing=()
+  for f in "${PIN_FILES[@]}"; do
+    [[ "$f" == *.sh ]] || continue
+    self_dir="$(dirname "$f")"
+    body="$(in_ctr git -C "$ROOT" show "${pin_sha}:${f}")" \
+      || { echo "ERROR: cannot read ${f} at ${pin_sha:0:12} for the closure check" >&2; exit 3; }
+    # Variables set to the script's own dir: X="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)".
+    selfvars="$(grep -E '^[[:space:]]*[A-Za-z_][A-Za-z0-9_]*="\$\(cd "\$\(dirname "\$\{BASH_SOURCE\[0\]\}"\)" && pwd\)"' <<<"$body" \
+      | sed -E 's/^[[:space:]]*([A-Za-z_][A-Za-z0-9_]*)=.*/\1/' || true)"
+    while IFS= read -r line; do
+      tgt="$(sed -E 's/^[[:space:]]*(source|\.)[[:space:]]+//; s/[[:space:]]+(2>|>|\|\||;).*$//; s/[[:space:]]*$//' <<<"$line")"
+      tgt="${tgt//\"/}"
+      [[ "$tgt" == *.sh ]] || continue
+      rel=""
+      re_self='dirname \$\{BASH_SOURCE\[0\]\}\)(/[^ ]*)? && pwd\)(/.+)$'
+      if [[ "$tgt" =~ $re_self ]]; then
+        rel="${self_dir}${BASH_REMATCH[1]}${BASH_REMATCH[2]}"
+      else
+        for v in $selfvars; do
+          if [[ "$tgt" == "\${${v}}/"* || "$tgt" == "\$${v}/"* ]]; then
+            rel="${self_dir}/${tgt#*/}"
+          fi
+        done
+      fi
+      if [[ -z "$rel" ]]; then
+        closure_missing+=("${f}: cannot resolve sourced '${tgt}'")
+        continue
+      fi
+      rel="$(realpath -m "/__pin/${rel}")"; rel="${rel#/__pin/}"
+      found=0
+      for p in "${PIN_FILES[@]}"; do [[ "$p" == "$rel" ]] && found=1; done
+      (( found )) || closure_missing+=("${f} sources ${rel}, which is not in PIN_FILES")
+    done < <(grep -E '^[[:space:]]*(source|\.)[[:space:]]+[^[:space:]]' <<<"$body" || true)
+  done
+  if (( ${#closure_missing[@]} )); then
+    echo "ERROR: pin closure incomplete at ${pin_sha:0:12}; refusing to install:" >&2
+    printf '  missing: %s\n' "${closure_missing[@]}" >&2
+    exit 3
+  fi
   in_ctr git -C "$ROOT" grep -q 'HUB_SUPERVISOR_MANIFEST_LAUNCH_V1' "$pin_sha" -- scripts/dashboard/hub_supervisor.sh \
     || { echo "ERROR: hub_supervisor.sh at ${pin_sha:0:12} lacks the manifest-launch fix (034dccbe+31d95ad8)" >&2; exit 3; }
 

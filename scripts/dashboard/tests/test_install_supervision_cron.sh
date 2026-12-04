@@ -103,6 +103,21 @@ chk "dry-run names the origin/main pin" "$(grep -c "pin: $SHA1 -> /mnt/raid0/llm
 chk "dry-run created no pin dir" "$([[ -e "$FX/ops" ]] && echo yes || echo no)" "no"
 chk "dry-run left the crontab alone" "$(wc -l < "$FAKE_CRONTAB" | tr -d ' ')" "1"
 
+echo "1b. PIN-CLOSURE-CHECK: the shipped PIN_FILES pass; a pin missing a sourced helper is refused"
+rc=0; out="$(run --all --dry-run 2>&1)" || rc=$?
+chk "complete closure passes" "$(grep -c 'pin closure incomplete' <<<"$out" || true)" "0"
+INCOMPLETE="$TMP/installer_no_observer_guard.sh"
+sed 's# scripts/coordination/observer_guard.sh##' "$INSTALLER" > "$INCOMPLETE"
+chk "fixture pin list really lacks observer_guard.sh" "$(grep -c '^PIN_FILES=.*observer_guard' "$INCOMPLETE" || true)" "0"
+before="$(cat "$FAKE_CRONTAB")"
+rc=0; out="$(PATH="$BIN:$PATH" SUPERVISION_CRON_ALLOW_CONTAINER=1 SUPERVISION_CRON_BACKUP_DIR="$TMP/backup" \
+  bash "$INCOMPLETE" --all 2>&1)" || rc=$?
+chk "incomplete closure exit" "$rc" "3"
+chk "incomplete closure names the missing helper" \
+  "$(grep -c 'missing: scripts/dashboard/hub_supervisor.sh sources scripts/coordination/observer_guard.sh, which is not in PIN_FILES' <<<"$out" || true)" "1"
+chk "incomplete closure made no pin" "$([[ -e "$FX/ops" ]] && echo yes || echo no)" "no"
+chk "incomplete closure crontab unchanged" "$([[ "$(cat "$FAKE_CRONTAB")" == "$before" ]] && echo same || echo diff)" "same"
+
 echo "2. --all pins and installs"
 rc=0; out="$(run --all 2>&1)" || rc=$?
 chk "install exit" "$rc" "0"
