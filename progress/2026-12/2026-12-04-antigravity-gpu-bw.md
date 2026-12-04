@@ -157,3 +157,10 @@
 
 - **`V12-DF2-EXL3-HIP-PARITY-MI210`: `KEEP_V12` (`16/16 PASS`)** — `s1-df2-exl3-20261204@b27cffec2` merged into `fork/experimental/s1-postv11-gpu-20261203`; receipt `V12-DF2-EXL3-HIP-PARITY-MI210.json`. Matrix: `EXL3_4`/`EXL3M_4` x `MUL_MAT`/`MUL_MAT_ID` x `M={1,4,32,64}`; `rel_l2=0.000185-0.000222` vs CPU F32 ref (13-16x below the `0.003` gate). Parent `DF2-EXL3` stays `[ ]` open for end-to-end checkpoint serving.
 - **P6 Hybrid MI210 relaunch:** `--interleave=all`, `LLAMA_DSPARK_SPECFIT=0`.
+
+## Checkpoint — P6 DS41-VERIFY-0-LIVE-COST-CALIB-1 S1 Hybrid MI210 arm COMPLETE (2026-12-04 S1) — box stays OPEN
+
+- **Receipt:** `epyc-inference-research@c14b4beef` (`data/c26-campaign-20261130/DS41-VERIFY-0-LIVE-COST-CALIB-1-MI210-HYBRID.json` + `data/ds41-verify-20261204/p6_mi210_conf1_rounds.jsonl`); run `s1-p6-specfit-20261204@429aab7b1`, `-ncmoe 37 -t 16`, `LLAMA_DSPARK_SPECFIT=0` relaunch with `--interleave=all`.
+- **Verdict:** `futile: false` (CPU-only arm was `futile: true`). `d1k`: best `d4` `11.90 t/s` (`+5.56%` vs nospec `11.28`, CV 0.65%) → KEEP `d=4` at short ctx. `d32k`: `d0` `12.49` (`+5.42%` vs nospec `11.85`, CV 6.3%); `d1..d4` all below `d0` → `d=0` at long ctx. Context-dependent SpecFit switching confirmed.
+- **DS41-CONF.1 (512 rounds, 0 censored / 0 bad):** brier `0.1516->0.1502` (T=0.951), log_loss `0.5217->0.5215`, entropy `0.5329`, regret `0.0938`.
+- **Gate:** box stays `[ ]` — `CV<=4%` not met on `d1k d2` (10.8%) and `d32k` nospec/`d2` (6.3%/5.2%) under shared host DDR5 traffic; script verdict `INCONCLUSIVE_CV_GATE`. Re-run needed for a clean CV pass.
