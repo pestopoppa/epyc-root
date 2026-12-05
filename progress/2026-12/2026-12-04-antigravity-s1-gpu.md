@@ -719,3 +719,9 @@
 - **Wave 30C independently fixed the 1-line `init_update()` `idxk_reset()` bug.**
 - **Clean 12-diff Wave 29+30 gate launched on MI210** (28E+29A-R2+29B+29D+29E+29F+29G+29H+30A+30B+30C+30D): full P8, F16 and Q8_0 20k KLD, TAIL_FUSE=1 check, and d0..d128k decode + pp2048 ABBA.
 - **Receipt:** EIR@`925c0609b`.
+
+## Wrap-Up #79 — Wave 29C-Fix Sniped (Unsafe F16 Bypass Removed); Clean Re-Gate Ready (EIR@daba580a9)
+
+- **Wave 29C-Fix (Codex Sol) DONE:** removed the unsafe F16 cast bypass in `qsa-expand-fuse.cuh` where the planner missed prior buffer overwrites.
+- **CPU repro at 20480x2048:** 39,846,912 mismatches → 0. Full HIP compile passed with 0 spills.
+- **Receipt:** EIR@`daba580a9`. `wave29_c_fixed.diff` ready to re-gate on MI210.
