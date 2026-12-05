@@ -620,3 +620,10 @@
 - **Wave 29E launched** (12-bit prefill top-k).
 - **Wave 29G (Claude Opus) launched**, attacking `concat_non_cont<unsigned int, 0>` (35.5–36.8 ms pp2k / 180–235 ms pp24k on both Q4 and Q3.6).
 - **Receipt:** EIR@`1b830c4a9`.
+
+## Wrap-Up #67 — Wave 29E Compiled; Wave 29H Launched on Q8_0-KV Decode; Wave 28 MI210 Checkpoints (EIR@9fd1e710a)
+
+- **Wave 29E (Codex Sol, `wave29_e_prefill_topk.diff`) compiled cleanly** (0 spills, 216 CPU-model cases PASS, `git apply --check` OK): cuts prefill TOP_K from 5 full HBM scans (~50 GiB/chunk at d128k) to 2-3 scans with deterministic lowest-index tie-breaking. Opt-in `GGML_HIP_TOPK_PREFILL_W29E=1`.
+- **Wave 29H (Codex Sol) launched:** fast Q8_0-KV decode in qsa-sparse w25d (dp4a + vectorized loads + occ 3+).
+- **MI210 Wave 28 gate (task-3191) checkpoints:** P8 8/8 PASS; Q3.6 28F greedy EXACT_PASS; 28B-2 alone Q4 d131072 95.29 -> 96.78 t/s (+1.49 t/s). Continuing +28D/+28F/+28C/pp2048/Q3.6 ABBA.
+- **Receipt:** EIR@`9fd1e710a`.
