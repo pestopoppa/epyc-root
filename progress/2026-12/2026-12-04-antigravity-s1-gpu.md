@@ -510,7 +510,16 @@
 
 ## Wrap-Up #55 — S1 MI210 Wave 21A-Fix committed; Waves 21C/21D/22B declined; Wave 22A root cause
 
-- **Wave 21A-Fix COMMITTED (`d9ead5f30`, synced):** GPU IQ4_NL GET_ROWS + safe zero-env auto-VRAM PLE offload (TBD -> TBD when TBD, TBD buffer, TBD override). Gates: P8 PASS (8/8), ROCm0 67/67 PASS, Q4 matched KLD (TBD; same top p, Max TBD), greedy TBD. Monotonic ABBA Q4: TBD (TBD, TBD), TBD (= **TBD**, new Q4 peak!).
-- **Declined & Reverted:** Wave 21C (FA sigmoid epilogue skipped at TBD), Wave 21D (TBD neutral), Wave 22B (TBD regressed).
+- **Wave 21A-Fix COMMITTED (`d9ead5f30`, synced):** GPU IQ4_NL GET_ROWS + safe zero-env auto-VRAM PLE offload (10986 MiB IQ4_NL -> ROCm0 buffer 46723 MiB). Gates: P8 PASS (8/8), ROCm0 GET_ROWS 67/67 PASS, Q4 -b 4 KLD -0.000001 (100.000% Same top p, Max 0.000044), greedy EXACT_PASS. Monotonic ABBA Q4: d=0 142.44->144.57 / 147.94 (-mmp 0), d=1024 146.15->148.40 / **150.73** (= 569.2 GB/s, new Q4 peak!).
+- **Declined & Reverted:** Wave 21C (FA sigmoid epilogue), Wave 21D, Wave 22B.
 - **Wave 22A root cause + Wave 23/24B now gating:** proved server drops were prefill-decode head-of-line blocking (Slot 7 decoded Q4 / Q36) while Q4 TBD came from CPU-only QSA pooled indexer key cache (TBD) recomputing all TBD blocks every token. Now gating Wave 24B (fused MoE router+topk TBD launches/tok) + Waves 23A/23B/23C (GPU QSA pooled-key cache + TBD KV GQA-4x + 130-WG).
 - **Receipt:** EIR@`985c2f0c8` (`data/s1-qwen4-hip-fuse/wave21a_fix_d9ead5f30_and_declines_20261205.json`).
+
+## Wrap-Up #56 — S1 MI210 Waves 23A+23B+23C committed; Wave 24B declined & reverted; EIR@c13809455
+
+- **Waves 23A+23B+23C COMMITTED (`d104797e5`, s1-v12-candidate synced):** GPU QSA pooled-key cache (`LLAMA_QSA_IDXK_CACHE_GPU` default ON, `test-qsa-idxk-cache` bit-identical) + Q8_0 KV GQA-4x decode (`GGML_HIP_FA256_GQA_Q8`) + 130-WG qsa-sparse (`GGML_HIP_QSA_W23C`).
+- **Long-context tg64 wins (MI210):** Q4 F16-KV d32k 84.58->92.39 (+9.2%), d64k 69.37->88.80 (+28.0%), d128k 55.05->76.86 (+39.6%, -5.16 ms/tok); Q4 Q8_0-KV d32k 94.15 / d64k 83.08 / d128k 74.72; Q3.6 Q8_0-KV d32k 180.42 (+20.8% vs F16 149.40), d64k 174.13 (+25.7%), d128k 152.19 (+42.3% vs F16 106.97).
+- **Gates:** P8 PASS (8/8), Q3.6 20k Q8_0 KLD 0.000000 (100.000% Same top p, greedy EXACT_PASS), Q4/Q3.6 -b 4 KLD -0.000001/0.000000 (100.000%), Q4 20k KLD 0.004665 (below 0.005596 OFF-vs-OFF A/A floor).
+- **Wave 24B (fused router+topk) DECLINED & REVERTED:** 14.16 vs 11.71 us/call; regressed Q36 208.9->198.8.
+- **Next targets (d23k rocprof):** top 2 remaining O(L) costs are `k_cand_exact_refine` (632.6 us/tok, 1 CU) and `k_qsa_sparse_attn`+combine (736 us/tok, 54 GB/s). Waves 25C & 25D active now alongside Wave 24A/24C/25A MI210 gate.
+- **Receipt:** EIR@`c13809455` (`data/s1-qwen4-hip-fuse/waves23abc_d104797e5_and_w24b_decline_20261205.json`).
