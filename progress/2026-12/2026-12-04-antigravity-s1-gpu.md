@@ -349,3 +349,9 @@
 
 - **Wave 14B-Fix BF16-only** ABBA on Qwen4: BF16 `coop14b` itself dropped `21.37 -> 19.75 us`, but its 132-WG L2 footprint pushed the following `k_q4hc_mix8<Q8_0>` from `15.12 -> 19.15 us` (**+4.03 us**); net GPU time `908.48 -> 919.99 ms`, ABBA `141.1 -> 139.5 t/s`. Cleanly declined & reverted to Champion `5eca1729e`.
 - **Receipt pushed:** EIR@9b7e5ef82. **Awaiting:** Wave 16B (3-way piggyback GEMV extension to Q4 + remaining 11 Q36 layers).
+
+## Wrap-Up #35 — S1 Pure-GPU Champion 5eca1729e P3 np=1 (d1k/d32k) + MTP Sweeps; EIR@2291b5a86
+
+- **Qwen3.6 (zero env vars, P3 Server `np=1`):** `d1k` **188.04 t/s** (`pp` 2,966.9); `d32k` **156.24 t/s** (`pp` 3,728.9) — **new all-time server record**, **+32.6%** vs pre-Wave-10C 117.87. MTP d=1/2/3 = 167.99 / 181.76 / 187.27 t/s.
+- **Qwen4 (same config):** `d1k` **129.95 t/s** (`pp` 2,202.7); `d32k` **80.84 t/s** (`pp` 2,580.0). MTP d=1/2/3 = 128.75 / 129.64 / 121.40 t/s.
+- **Receipt pushed:** EIR@2291b5a86. **Awaiting:** Wave 16B (3-way piggyback GEMV extension to Q4 + remaining 11 Q36 layers).
