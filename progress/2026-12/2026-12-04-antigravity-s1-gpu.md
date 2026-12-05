@@ -462,3 +462,12 @@
 - **d32k:** np=1 = 162.98 t/s (+6.50 vs 156.48; +38.3% vs pre-W6 117.87; pp 3,738). np=4 = 22.17/slot. np=8 = 10.44/slot.
 - **MTP d1k:** d=1 167.86, d=2 179.41, d=3 183.73 t/s (63.9% acc, AL=2.92).
 - **Now gating Wave 19A** on MI210: `mmq-q8-mf.cu` activation-first staging + paired loops to fix partial prefetch drains across 33.7% of Q36 and 23.7% of Q4 (0 spills, 8 waves/SIMD).
+
+## Wrap-Up #49 — S1 MI210 NEW CHAMPION e84ff5aae (Wave 19A); Q36 SMASHES 210 t/s; EIR@2b95ad926
+
+- **NEW CHAMPION `e84ff5aae`** committed on `s1-qwen4-hip-fuse-20261204`. Wave 19A (`mmq-q8-mf.cu` activation-first staging + FMA-preserving paired loops; `GGML_HIP_Q8MF_W19A=1`; 0 spills, 8 waves/SIMD).
+- **Gates:** P8 8/8 PASS. Q36 10k KLD `-0.000000` (100.000% Same top p). Q4 5k KLD `-0.000000`. T=1 greedy parity EXACT_PASS on Q36 and Q4.
+- **Q36 (Wave 19A):** d=0 `207.05/207.54 ± 1.35` t/s (vs 201.8/204.7 OFF). d=1024 `210.08 ± 1.68` / `207.27 ± 1.29` t/s (vs 205.9/200.7 OFF). Whole-model effective HBM BW `685.9 GB/s` = 54.9% of the 1,250 GB/s ceiling. GPU busy -165.8 us/tok to `4,677.2 us/tok` (213.8 t/s GPU-only).
+- **Q4 (Wave 19A):** d=1024 `147.01/148.79 ± 1.87` t/s (vs 146.51/145.11 OFF). GPU busy all-time low `6,565.8 us/tok`.
+- **Per-op BW:** out-proj ksplit 11.79-11.83 us (756 GB/s). Quad GDN 22.89-23.29 us (1,175 GB/s). lm_head 381.7 us (1,415 GB/s). Q36 RoPE 4.74 us. Q36 moe_norm_512 5.41 us. Q4 HC cmix8 19.09 us, mix8 15.52 us.
+- **Now gating Wave 19C-Patch** on MI210 (batched T=2..8 MoE 61->35 VGPR early staging + rope_multi prefill powf hoist).
