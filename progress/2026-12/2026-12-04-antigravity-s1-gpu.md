@@ -627,3 +627,11 @@
 - **Wave 29H (Codex Sol) launched:** fast Q8_0-KV decode in qsa-sparse w25d (dp4a + vectorized loads + occ 3+).
 - **MI210 Wave 28 gate (task-3191) checkpoints:** P8 8/8 PASS; Q3.6 28F greedy EXACT_PASS; 28B-2 alone Q4 d131072 95.29 -> 96.78 t/s (+1.49 t/s). Continuing +28D/+28F/+28C/pp2048/Q3.6 ABBA.
 - **Receipt:** EIR@`9fd1e710a`.
+
+## Wrap-Up #68 — Wave 29G + 29D Compiled; Wave 28 MI210 ABBA Wins; Wave 29I Launched (EIR@43198bbdc)
+
+- **Wave 29G (Opus, `wave29_g_concat_fast.diff`) compiled cleanly** (27-29 VGPRs, 0 spills, 6-shape CPU emulation 0 mismatches, +20 CONCAT tests): replaces the 32 KB-stride GDN concat transpose with 64x64 padded LDS tiles. Estimated -28..31 ms pp2k / -150..200 ms pp24k on both Q4 and Q3.6 (estimates, not yet measured).
+- **Wave 29D (Codex Sol, `wave29_d_hc_bf16_seam.diff`) compiled cleanly** (3 .cu files, host and planner checks PASS): adds vectorized F32<->BF16 conversion and BF16-input HC mix-tail fusion. Targets 40.05 ms pp2k / 241 ms pp24k (targets, not yet measured).
+- **MI210 Wave 28 live ABBA wins:** +28D Q4 d32k 109.85 -> 112.24 t/s (+2.39); d64k 105.63 -> 109.17 (+3.54). +28B-2 d128k 95.29 -> 96.78 (+1.49). +28F d0 133.14 -> 135.05; d1024 146.90 -> 148.52.
+- **Launched:** Wave 29I (Opus, ssm_conv + GDN prefill) and an 11-diff Wave 29 rebase/compile verifier.
+- **Receipt:** EIR@`43198bbdc`.

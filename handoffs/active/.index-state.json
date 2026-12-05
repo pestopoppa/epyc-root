@@ -1457,12 +1457,12 @@
       "closed_in_file": 111,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 93,
+        "churn_48h": 91,
         "churn_7d": 112,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 51,
-          "ticked": 42,
+          "ticked": 40,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1471,7 +1471,7 @@
           "ticked": 58,
           "transferred_folded": 0
         },
-        "closed_48h": 42,
+        "closed_48h": 40,
         "closed_7d": 58,
         "followup_48h": 0,
         "followup_7d": 1,
