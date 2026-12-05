@@ -656,3 +656,14 @@
 - **10-for-10 Wave 29 clean sweep:** all 10 diffs (28E, 29A-R2, 29B, 29C, 29D, 29E, 29F, 29G, 29H, 29I) stack cleanly with zero conflicts on top of Wave 28.
 - **Wave 28C (opt-in BF16 -> Q8 HC) MI210 decode check:** only +0.6..0.9 t/s at d32k..128k, at 95.88% same-top-p; this is a lossy trade-off, not a bit-exact win.
 - **Receipt:** EIR@`60f302e56`.
+
+## Wrap-Up #72 — NEW CHAMPION 83a71a59f (QSA mask elide + fused QSA score + FA sigmoid fix); Mega Wave 29 Build Launched (EIR@81cd03d0a)
+
+- **NEW CHAMPION `83a71a59f`** (synced to both W1 & W2): Wave 28B-2 (QSA mask elide) + 28D (fused QSA score, -60 launches) + 28F (fixed FA sigmoid epilogue). Wave 28C (BF16 -> Q8 HC) cleanly declined & reverted (lossy, 95.88% Same top p for minimal gain).
+- **Verified MI210 gates:** P8 8/8 PASS; Q4 `-b 4` 100.000% Same top p (Max 0.000044); Q3.6 `-b 4` 100.000% (Max 0.000049); Q4 20k 97.939% (above 97.695% A/A floor); Q3.6 greedy EXACT_PASS.
+- **Verified MI210 records on `83a71a59f`:**
+  - Q4 F16 tg64: d1024=150.21, d32k=114.20 (+35.0% vs pre-W23), d64k=110.75 (+59.7%), d128k=103.01 (+8.1% vs 76ac532e2; +87.1% vs pre-W23).
+  - Q4 pp2048: d64k=2142.81 (+2.0%), d128k=1849.63 (+3.6%).
+  - Q3.6 F16 d1k=211.33 (**all-time record**); Q3.6 Q8_0 d32k=185.08, d128k=152.98 (**all-time record**).
+- **Mega Wave 29 MI210 build + gate launched on W1:** all 10 diffs (28E, 29A-R2, 29B, 29C, 29D, 29E, 29F, 29G, 29H, 29I) on top of 83a71a59f.
+- **Receipt:** EIR@`81cd03d0a`.
