@@ -560,3 +560,19 @@
 - **Gates:** P8 `8/8` PASS, `SET_ROWS` `159/159` PASS, Q36/Q4 greedy `EXACT_PASS`, Q4 `20k` KLD `0.004662` (`98.222%` Same top p, below `0.005596` A/A floor).
 - **Wave 27A/27B saved on disk:** 42-line `run_p3_gpu_matrix.py` `--spec-draft-n-max 0` fix (`/mnt/raid0/llm/tmp/s1-q4-fuse/wave27_a_mtp_d0_gap/wave27_a.diff`) + steady-state `d32k/d64k np=1/4/8` harness (`/mnt/raid0/llm/tmp/s1-q4-fuse/bench_steady_longctx.py`).
 - **Receipt:** EIR@`48807d03a` (`data/s1-qwen4-hip-fuse/waves25cd_26b_76ac532e2_20261205.json`).
+
+## Wrap-Up #60 — Wave 28 Hybrid Fanout Launch (Champion 76ac532e2; Q4 Prefill Gap -30.8%; EIR@b727dc4dc)
+
+- **Session resumed at champion `76ac532e2`.** Recorded Q4 vs Q3.6 prefill baseline (`bdb278b11`): Q4 pp/slot `2,248.8` d1k / `2,584.7` d32k vs Q3.6 `2,964.8` / `3,737.6` = **-30.8% gap**.
+- **Launched 9-stream aggressive hybrid fanout** (MI210 + Codex Sol/Terra + Claude Opus/Sonnet; all spare-core workers `HIP_VISIBLE_DEVICES=-1`):
+  - **MI210:** pp2048 at d=0, 32k, 64k, 128k (F16 & Q8_0 KV) + `rocprofv3` pp2k/pp24k Q4 vs Q3.6; W2 build sync at `76ac532e2`.
+  - **Prefill & d128k:**
+    - Wave 28A (Codex Sol high): Q4 -30% prefill audit.
+    - Wave 28B-2 (Opus): unused O(L) dense QSA mask elision.
+    - Wave 28D (Opus): fused QSA indexer score, 60 -> 10 launches.
+    - Wave 28E (Codex Sol): incremental O(1) `set_input_qsa`.
+  - **Short-ctx & HC:**
+    - Wave 28B-1 (Sonnet): fix Wave 24C blk.1 PLE KLD 0.0138.
+    - Wave 28C (Codex Terra): opt-in load-time BF16->Q8_0 HC quant, -158 MB/tok.
+    - Wave 28F (Sonnet): fix Wave 26A FA-vec pb==1 sigmoid guard.
+- **Receipt:** EIR@`b727dc4dc` (`data/s1-qwen4-hip-fuse/wave28_fanout_launch_20261205.json`).
