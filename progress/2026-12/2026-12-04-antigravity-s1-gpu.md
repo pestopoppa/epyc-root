@@ -689,3 +689,15 @@
 - **Wave 30D (Opus + Sonnet, `wave30_d.diff`) compiled cleanly:** 28/26 VGPRs, 0 spills, 0 LDS, max occupancy 8 waves/SIMD, `git apply --check` OK. Adds `k_rms_norm_mul_rope_multi_128` (opt-in `GGML_HIP_QSA_NORM_ROPE_W30D=1`), cutting 40 launches/tok across Qwen4's 10 QSA layers (est. -80..120 us/tok, not yet measured).
 - **Mega Wave 29 d32k..128k decode regression (103 -> 66 t/s) root-caused:** `wave28_e_incr_qsa.diff` line 434 added an unconditional `idxk_reset()` in `llama_memory_hybrid_idx::init_update()`, wiping the Wave 23A pooled-key cache every step. Fixing that 1 line restores 103+ t/s plus 28E's +2.87 t/s incremental win (fix not yet gated on MI210).
 - **Receipt:** EIR@`0747885d5`.
+
+## Wrap-Up #76 — Wave 30C Compiled (multi-seq incremental QSA); 4-for-4 Wave 30 Diffs Ready; Mega Wave 29 H Live Checkpoint (EIR@066ff1874)
+
+- **Wave 30C (Codex Sol, `wave30_c_on_w28e.diff`) compiled cleanly:** CPU tests PASS for np=2/4/8/16, unified and separate layouts, invalidation, disjoint uploads, byte-identical through 262,144 cells. Extends Wave 28E O(1) incremental `set_input_qsa` to concurrent multi-sequence serving.
+- **4-for-4 Wave 30 compile-checked diffs ready:** 30A (T=2..8 QSA score), 30B (`combine_w30`, occ 8), 30C (multi-seq incremental QSA), 30D (norm+rope_multi_128, -40 launches).
+- **Mega Wave 29 MI210 live checkpoint:** Wave 29H (Q8_0-KV dp4a, occ 2->4) already +3.8
+## Wrap-Up #76 — Wave 30C Compiled (multi-seq incremental QSA); 4-for-4 Wave 30 Diffs Ready; Mega Wave 29 H Live Checkpoint (EIR@066ff1874)
+
+- **Wave 30C (Codex Sol, `wave30_c_on_w28e.diff`) compiled cleanly:** CPU tests PASS for np=2/4/8/16, unified and separate layouts, invalidation, disjoint uploads, byte-identical through 262,144 cells. Extends Wave 28E O(1) incremental `set_input_qsa` to concurrent multi-sequence serving.
+- **4-for-4 Wave 30 compile-checked diffs ready:** 30A (T=2..8 QSA score), 30B (`combine_w30`, occ 8), 30C (multi-seq incremental QSA), 30D (norm+rope_multi_128, -40 launches).
+- **Mega Wave 29 MI210 live checkpoint:** Wave 29H (Q8_0-KV dp4a, occ 2->4) already +3.8% at d128k (65.67 -> 68.18 t/s), measured under the init_update bug. pp2048 matrix streaming now.
+- **Receipt:** EIR@`066ff1874`.

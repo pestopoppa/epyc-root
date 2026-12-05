@@ -213,15 +213,15 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-05T13:13:16Z",
-  "head_sha": "85009104a8b1e3736662a086aa962d5ea18d1673",
+  "generated_at": "2026-12-05T13:23:58Z",
+  "head_sha": "bf9eab03444e64872dab11fbf6e7000356c3a6ee",
   "inflow_summary": {
-    "churn_48h": 332,
+    "churn_48h": 329,
     "churn_7d": 1149,
     "churn_breakdown_48h": {
       "completed_archive": 0,
-      "removed_declined": 83,
-      "ticked": 206,
+      "removed_declined": 82,
+      "ticked": 204,
       "transferred_folded": 43
     },
     "churn_breakdown_7d": {
@@ -230,7 +230,7 @@
       "ticked": 686,
       "transferred_folded": 43
     },
-    "closed_48h": 206,
+    "closed_48h": 204,
     "closed_7d": 971,
     "followup_48h": 72,
     "followup_7d": 151,
@@ -1975,11 +1975,11 @@
       "handoff": "cpu-decode-roofline-program.md",
       "id": "INF-70",
       "inflow": {
-        "churn_48h": 9,
+        "churn_48h": 8,
         "churn_7d": 55,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 3,
+          "removed_declined": 2,
           "ticked": 6,
           "transferred_folded": 0
         },
@@ -2579,12 +2579,12 @@
       "handoff": "quantization-and-low-bit.md",
       "id": "INF-80",
       "inflow": {
-        "churn_48h": 4,
+        "churn_48h": 3,
         "churn_7d": 37,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2593,7 +2593,7 @@
           "ticked": 36,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
+        "closed_48h": 3,
         "closed_7d": 36,
         "followup_48h": 0,
         "followup_7d": 3,
@@ -2636,7 +2636,7 @@
             "kind": "ticked",
             "sha": "9c3ddf63a080a3c01963aee7afcb80401d216749",
             "text": "K27 (P1, CPU) \u2014 x86 repack gaps: no Q5_0/Q6_0 repack; Q8_0 still lacks a promotable optimized x8\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -4720,12 +4720,12 @@
       "handoff": "kv-cache-program.md",
       "id": "RTG-58",
       "inflow": {
-        "churn_48h": 56,
+        "churn_48h": 55,
         "churn_7d": 80,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 11,
-          "ticked": 36,
+          "ticked": 35,
           "transferred_folded": 9
         },
         "churn_breakdown_7d": {
@@ -4734,7 +4734,7 @@
           "ticked": 58,
           "transferred_folded": 9
         },
-        "closed_48h": 36,
+        "closed_48h": 35,
         "closed_7d": 58,
         "followup_48h": 9,
         "followup_7d": 30,
