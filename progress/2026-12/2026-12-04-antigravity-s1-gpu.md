@@ -423,3 +423,10 @@
 - **Perf (Q36):** `k_q36_moe_norm` 7.27 -> 6.32 us (-38.2 us/tok). Q36 GPU busy 4,945.6 -> 4,919.4 us (203.3 t/s GPU-only).
 - **Wave 17H-b (8 KB LDS MoE combine folded into `cmix8<Q8_0>`) DECLINED & REVERTED:** bit-exact (KLD `-0.000000`, launches/tok 535 -> 497), but 128 WGs redundantly loading 8 experts (64 KB) added 8 MB/layer L2 traffic (+182 us/tok). Q4 145.1/144.0 -> 142.5/141.5 t/s.
 - **Now gating:** Wave 18B-FA (`flash_attn_combine` + `sigmoid_mul` + `q8_preq`) and Wave 17B (SLC non-evicting L2 weight streaming, bitmask 1/2/4/7) on MI210.
+
+## Wrap-Up #44 — S1 MI210 Q36 200.89 t/s Milestone + Wave 18B-FA & 17B Declined; EIR@756403e1d
+
+- **MILESTONE (committed `4a34c1d9a`, Wave 17A + Wave 18B-Norm):** Qwen3.6-35B-A3B-MTP-Q8_0 crossed 200 t/s on MI210. llama-bench tg128 @ d1024 = 199.56 / 200.89 ± 1.59 t/s. Whole-model effective HBM BW 655.9 GB/s = 52.5% of the 1,250 GB/s ceiling. GPU busy down to 4,830.3 us/tok (207.0 t/s GPU-only). `k_q36_moe_norm_w13b_512` = 5.65 us (-64.8 us/tok vs 290.8 us).
+- **Wave 18B-FA (`flash_attn_combine` + `sigmoid_mul`) DECLINED & REVERTED:** passed P8, KLD -0.000000, greedy EXACT_PASS. But CONT(gate) was not adjacent to FLASH_ATTN_EXT->RESHAPE in the scheduled graph, so the fusion matcher never fired.
+- **Wave 17B (SLC non-evicting L2 weight streaming) DECLINED & REVERTED:** SLC=1 slowed HC (+2.31 us cmix8, +1.14 us mix8). SLC=2/4/6 regressed Q36 (200.2 -> 196.8-198.6 t/s).
+- **Now gating on MI210:** Wave 18A (MoE early activation staging to fix the s_waitcnt drain on the #1 bottleneck) and Wave 17D-HC-Fix (0-spill, 56/56 bitwise-exact T=2..8 Q4 HC).

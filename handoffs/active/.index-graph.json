@@ -213,8 +213,8 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-05T00:55:10Z",
-  "head_sha": "694600d863f8f41bb75293f4e91bbca00e4152f4",
+  "generated_at": "2026-12-05T01:07:10Z",
+  "head_sha": "6654f6345c3c1c5746605bfbaaffd0afc5775da2",
   "inflow_summary": {
     "churn_48h": 387,
     "churn_7d": 1150,
