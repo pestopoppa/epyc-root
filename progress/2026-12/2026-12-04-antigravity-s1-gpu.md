@@ -500,3 +500,10 @@
 - **Decision:** Waves 20A and 20B both DECLINED & REVERTED cleanly at champion `a98fb77dd`.
 - **Branch:** fast-forwarded `s1-v12-candidate-20261204` `c52182442..a98fb77dd`; both S1 worktrees synced at Unified v12 Champion `a98fb77dd`.
 - **Receipt:** EIR@`3d6bc2818` (`data/s1-qwen4-hip-fuse/wave20ab_decline_20261205.json`).
+
+## Wrap-Up #54 — S1 MI210 Qwen3.6 a98fb77dd Official P3 6-cell + MTP; EIR@100ca7b42
+
+- **Official P3 (a98fb77dd):** d1k np=1 hit new live HTTP server record **201.84 t/s** (659.0 GB/s, up from 200.38 on bdb278b11). MTP d=3 **184.22 t/s** (AL=2.9234, +0.49 vs bdb278b11).
+- **Matrix** (concurrent with Node-0 spare-core HIP builds/audits): d1k np=4 73.30/slot, np=8 30.97/slot; d32k np=1 149.56, np=4 17.46/slot, np=8 10.49/slot (d32k np=4/8 FlashAttention 3-6% HBM BW collapse under active Wave 22A emergency fix).
+- **Parallel Wave 21/22 breakthroughs ready:** Wave 21A-Fix (GPU IQ4_NL GET_ROWS) + Wave 21C (fattn-vec sigmoid epilogue) compiling now; Wave 21D (128-WG 53-VGPR CTAS=4 GDN, 48/48 bitwise PASS); Wave 22B (Q4HC P0+P2+P3); Wave 22E (blk.1 PLE 37->1 launch fusion); Wave 22F (Q8_0 KV Wave 10C/11A GQA-4x port for d32k..1M).
+- **Receipt:** EIR@`100ca7b42` (`data/s1-qwen4-hip-fuse/q36_p3_a98fb77dd_20261205.json`).
