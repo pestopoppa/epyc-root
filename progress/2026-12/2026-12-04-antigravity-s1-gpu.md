@@ -576,3 +576,14 @@
     - Wave 28C (Codex Terra): opt-in load-time BF16->Q8_0 HC quant, -158 MB/tok.
     - Wave 28F (Sonnet): fix Wave 26A FA-vec pb==1 sigmoid guard.
 - **Receipt:** EIR@`b727dc4dc` (`data/s1-qwen4-hip-fuse/wave28_fanout_launch_20261205.json`).
+
+## Wrap-Up #61 — Champion 76ac532e2 pp2048 Matrix; Wave 28C/28F Compiled; 4 Diffs Queued (EIR@564753a1d)
+
+- **Apples-to-apples pp2048 matrix** (MI210, `-b 2048 -ub 2048`, champion `76ac532e2`):
+  - **Q4 F16 KV:** d0 `3092.70` / d32k `2231.64` / d64k `2105.16` (**+6.4%** vs Q3.6 `1978.63`) / d128k `1790.99` (**+55.5%** vs Q3.6 `1151.53`).
+  - **Q4 Q8_0 KV:** d0 `3043.44` / d32k `2089.24` / d64k `1925.93` / d128k `1493.42` (**+7.5%** vs Q3.6 `1389.26`).
+  - Short-ctx gap remains: **-15.9%** (d0) / **-20.7%** (d32k).
+- **Wave 28C (Codex Terra, `wave28_c_hc_q8.diff`) compiled:** opt-in `LLAMA_Q4_HC_BF16_TO_Q8=1` converts 80 FFN BF16 HC matrices to Q8_0. Pending MI210 KLD + speed gate.
+- **Wave 28F (Claude Sonnet, `wave28_f_fa_sigmoid.diff`) compiled:** FA sigmoid epilogue in 18B/21C/26A never fired because the VIEW of external Q|gate was rejected by `ggml_can_fuse_subgraph`. Fix: 6-node `ggml_can_fuse_subgraph_ext`. Pending MI210 gate.
+- **Queue:** all 4 ready diffs (28B-2, 28C, 28D, 28F) queued for immediate MI210 gating right after task-3107 rocprofv3 finishes.
+- **Receipt:** EIR@`564753a1d`.
