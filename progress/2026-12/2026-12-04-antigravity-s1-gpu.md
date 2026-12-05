@@ -606,3 +606,9 @@
 - **Wave 28B-2+28D+28F+28C built cleanly on W1** and already passed `-b 4` KLD (Q4 `100.000%` Same top p, Max `0.000044`; Q3.6 `100.000%` Same top p, Max `0.000049`). Full P8 + 20k KLD + per-feature ABBA running on MI210 (task-3191).
 - **Wave 29D (Codex Sol) launched**, attacking the BF16 HC conversion seam (`convert_unary` 40.05 ms pp2k / 241 ms pp24k) alongside Wave 28E, 29B, 29C.
 - **Receipt:** EIR@`9991a7c15`.
+
+## Wrap-Up #65 — Wave 28E Incremental QSA Input Compiled; Wave 29F Launched on Q4 HC Fuse Mix8 (EIR@f271affdf)
+
+- **Wave 28E (Codex Sol, `wave28_e_incr_qsa.diff`) compiled cleanly** (4 TUs). CPU tests PASS with `LLAMA_QSA_INCR_INPUT` default, `=0`, and `=1`; output byte-identical through 1M cells. The diff adds O(1) incremental `set_input_qsa` (opt-in `LLAMA_QSA_INCR_INPUT=1`), eliminating the per-decode-token CPU scan and full H2D upload: ~2.5 MB/tok at d128k, ~20 MB/tok at 1M.
+- **Wave 29F (Claude Opus, high) launched** on `qwen4-hc-fuse.cu`, targeting `mix8<Q8_0>` (289 GB/s, 621 us/tok) and `cmix8<BF16>` (443 GB/s, 764 us/tok) to push Q4 short- and long-ctx decode toward Q3.6 parity. No MI210 gate result yet.
+- **Receipt:** EIR@`f271affdf`.
