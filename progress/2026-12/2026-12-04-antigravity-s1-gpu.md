@@ -599,3 +599,10 @@
 - **task-3109 Wave 28A** (Codex Sol high) completed M=2048 prefill audit (`prefill_audit.md` + `ple_gated_default.diff`).
 - **Active:** MI210 gating Wave 28B-2 + 28D + 28F + 28C on W1. Wave 29A (Opus, ck_tile fix), 29B (Opus, qsa-sparse prefill), 29C (Codex Sol, QSA expand+transpose+mask fusion) running in parallel.
 - **Receipt:** EIR@`fff090374`.
+
+## Wrap-Up #63 — Wave 29A-R2 Q4 QSA Sparse Controls Compiled; Wave 28 Gating Running; Wave 29D Launched (EIR@9991a7c15)
+
+- **Wave 29A-R2 (Codex Sol, `wave29_a_ck_tile_q4.diff`) compiled cleanly** (gfx90a host+device; `git apply --check` OK): adds HIP global/prefill QSA sparse ratio controls (ratio=1 admits L=4096, attacking the 1060 ms 2k<L<16k dense rocWMMA fallback) plus an opt-in dense MFMA override.
+- **Wave 28B-2+28D+28F+28C built cleanly on W1** and already passed `-b 4` KLD (Q4 `100.000%` Same top p, Max `0.000044`; Q3.6 `100.000%` Same top p, Max `0.000049`). Full P8 + 20k KLD + per-feature ABBA running on MI210 (task-3191).
+- **Wave 29D (Codex Sol) launched**, attacking the BF16 HC conversion seam (`convert_unary` 40.05 ms pp2k / 241 ms pp24k) alongside Wave 28E, 29B, 29C.
+- **Receipt:** EIR@`9991a7c15`.
