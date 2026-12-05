@@ -355,3 +355,16 @@
 - **Qwen3.6 (zero env vars, P3 Server `np=1`):** `d1k` **188.04 t/s** (`pp` 2,966.9); `d32k` **156.24 t/s** (`pp` 3,728.9) — **new all-time server record**, **+32.6%** vs pre-Wave-10C 117.87. MTP d=1/2/3 = 167.99 / 181.76 / 187.27 t/s.
 - **Qwen4 (same config):** `d1k` **129.95 t/s** (`pp` 2,202.7); `d32k` **80.84 t/s** (`pp` 2,580.0). MTP d=1/2/3 = 128.75 / 129.64 / 121.40 t/s.
 - **Receipt pushed:** EIR@2291b5a86. **Awaiting:** Wave 16B (3-way piggyback GEMV extension to Q4 + remaining 11 Q36 layers).
+
+## Wrap-Up #36 — S1 Pure-GPU Wave 16B Unified v12 Champion d31ccb7a6 (40/40 piggyback GEMV); EIR@be20c2326
+
+- **Wave 16B** (`d31ccb7a6`; 40/40 piggyback GEMV on both Qwen4 [30 BF16 appends + 10 Q8 triples] and Qwen3.6 [40 Q8 triples]; 0 new spills across 480 specializations) committed and `s1-v12-candidate-20261204` cleanly fast-forwarded (`1a779556a..d31ccb7a6`).
+- **Zero-env gates:** P8 8/8 PASS; Q36 10k-tok KLD `-0.000000` (`100.000
+## Wrap-Up #36 — S1 Pure-GPU Wave 16B Unified v12 Champion d31ccb7a6 (40/40 piggyback GEMV); EIR@be20c2326
+
+- **Wave 16B** (`d31ccb7a6`; 40/40 piggyback GEMV on both Qwen4 [30 BF16 appends + 10 Q8 triples] and Qwen3.6 [40 Q8 triples]; 0 new spills across 480 specializations) committed and `s1-v12-candidate-20261204` cleanly fast-forwarded (`1a779556a..d31ccb7a6`).
+- **Zero-env gates:** P8 8/8 PASS; Q36 10k-tok KLD `-0.000000` (`100.000%` Same top p); Q4 5k-tok KLD `-0.000000` (`100.000%` Same top p); `T=1` greedy 32-tok exact parity PASS on Q4 and Q36.
+- **All-Time Records (single-binary ABBA):**
+  - **Qwen4:** `tg128` `137.7 -> 143.77 ± 0.15 t/s` (+6.0); `tg128@d1024` **146.21 ± 1.63 t/s** (**552.1 GB/s = 44.2%** of ceiling, **2.18x** unfused 67.1 t/s); `rocprofv3` launches `43,826 -> 41,226` (**-40.0/tok**, 40/40 layers); total GPU time **902.24 ms** (all-time low).
+  - **Qwen3.6:** `tg128` `186.8 -> 194.08 ± 0.70 t/s` (+7.2); `tg128@d1024` **195.43 ± 2.59 t/s** (**638.1 GB/s = 51.0%** of MI210 ceiling); `rocprofv3` launches `36,846 -> 34,246` (**-40.0/tok**, 40/40 layers); total GPU time **701.52 ms** (all-time low).
+- **Receipt:** EIR@be20c2326. **In progress:** final unified v12 `d31ccb7a6` P3 6-cell + MTP promotion verification on MI210; rebuilding `s1-v12-candidate-20261204/build-hip`.
