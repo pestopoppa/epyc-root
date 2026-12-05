@@ -587,3 +587,15 @@
 - **Wave 28F (Claude Sonnet, `wave28_f_fa_sigmoid.diff`) compiled:** FA sigmoid epilogue in 18B/21C/26A never fired because the VIEW of external Q|gate was rejected by `ggml_can_fuse_subgraph`. Fix: 6-node `ggml_can_fuse_subgraph_ext`. Pending MI210 gate.
 - **Queue:** all 4 ready diffs (28B-2, 28C, 28D, 28F) queued for immediate MI210 gating right after task-3107 rocprofv3 finishes.
 - **Receipt:** EIR@`564753a1d`.
+
+## Wrap-Up #62 — rocprofv3 Q4 vs Q3.6 Prefill Traces on 76ac532e2; W2 Rebuilt; Wave 28A Audit; Wave 29A/B/C Running (EIR@fff090374)
+
+- **task-3107 rocprofv3 Q4 vs Q3.6 prefill** (champion `76ac532e2`): pp2k Q4 `1080.30` ms vs Q3.6 `847.77` ms; pp24k Q4 `8777.90` ms vs Q3.6 `6348.75` ms (**+2429 ms gap**). Four smoking guns:
+  1. **ck_tile fallback:** Q4 drops from ck_tile (0.89 ms / 6.24 ms per call) to slow `flash_attn_ext_f16` (3.00 ms at 2k, 15.14 ms at 24k = **1060.13 ms / 12.1% of pp24k**).
+  2. **QSA sparse attention:** `k_qsa_sparse_attn_w25d` prefill **475.74 ms** (11.89 ms/call) + `k_top_k_radix` **85.13 ms**.
+  3. **QSA score expand+transpose+mask:** `cpy_scalar_transpose` 106.8 ms + `k_bin_bcast` 121.6 ms (~46 GiB/chunk at d128k).
+  4. **F32<->BF16 HC convert:** `convert_unary` **40.05 ms** on pp2k (241 ms on pp24k).
+- **task-3108 W2** (`s1-v12-candidate-20261204`) rebuilt cleanly at `76ac532e2`.
+- **task-3109 Wave 28A** (Codex Sol high) completed M=2048 prefill audit (`prefill_audit.md` + `ple_gated_default.diff`).
+- **Active:** MI210 gating Wave 28B-2 + 28D + 28F + 28C on W1. Wave 29A (Opus, ck_tile fix), 29B (Opus, qsa-sparse prefill), 29C (Codex Sol, QSA expand+transpose+mask fusion) running in parallel.
+- **Receipt:** EIR@`fff090374`.
