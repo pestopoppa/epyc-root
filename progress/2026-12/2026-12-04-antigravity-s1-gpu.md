@@ -446,3 +446,11 @@
 - **Wave 18C** (`qwen4-hc-fuse.cu`: 132 down + 64 up WGs filling all 104 MI210 CUs; 96/86 VGPRs, occ=5, 0 spills; `GGML_HIP_Q4HC_W18C=1`): Q4 ABBA d=0 142.3/142.7 -> 143.8/145.81 ± 0.42 t/s (+3.1 t/s); d=1024 145.6/145.6 -> 147.6/149.68 ± 2.06 t/s. **New all-time Qwen4 record:** 565.2 GB/s whole-model effective HBM BW = 45.2% of MI210 ceiling; 2.23x the original unfused 67.1 t/s. GPU busy 6,624.8 us/tok.
 - **Wave 18E-RoPE** (`rope.cu` 8-line powf hoist out of 8 divergent M-RoPE branches; gfx90a ISA 2077 -> 864 lines, 7 -> 1 `v_exp_f32`): `k_rms_norm_mul_rope_multi_256<64>` Q4 181.9 -> 114.1 us/tok (-67.8, 5.70 us/call); Q36 148.0 -> 96.8 us/tok (-51.2, 4.84 us/call).
 - **Running now:** full Q4 P3 server benchmark (np=1/4/8, d1k/d32k) + MTP (d=1/2/3) on `bdb278b11`; Wave 19A (q8mf6 ISA) and Wave 19B (FA256 Q4 vs Q36 ISA) on spare cores. Results pending; no serving numbers recorded here yet.
+
+## Wrap-Up #47 — S1 MI210 Qwen4 champion bdb278b11 Official P3 6-Cell + MTP Showcase; EIR@2920cfa2a
+
+- **Qwen4-35B-A3B-Q8_0 official P3 6-cell + MTP d=1..3** on champion `bdb278b11` (Waves 18A + 17D-HC-Fix + 18C + 18E-RoPE, zero env vars).
+- **d1k:** np=1 = 144.70 t/s (+7.41 vs d31ccb7a6 137.29; +60.5% vs pre-W6; 546.4 GB/s live server eff HBM BW; pp 2,249). np=4 = 57.40/slot (229.6 agg; +21.1% vs 47.40; +93.0% vs pre-W6). np=8 = 31.92/slot (255.4 agg; +26.5% vs 25.23; +94.6% vs pre-W6).
+- **d32k:** np=1 = 87.93 t/s (+5.0% vs 83.76; +29.9% vs pre-W6; pp 2,585). np=4 = 11.06/slot (+6.5% vs 10.39). np=8 = 5.35/slot (+16.1% vs pre-W6).
+- **MTP d1k:** d=1 = 141.40 t/s (+10.88 vs 130.52; 96.1% acc; AL=1.96). d=2 = 132.62 (67.8%; AL=2.36). d=3 = 130.51 (+8.25 vs 122.26; 55.0%; AL=2.66).
+- **Running now:** official Q36 P3 6-cell + MTP on `bdb278b11`, while Wave 19A (q8mf6 ISA diff) finishes verification. Q36 results pending.
