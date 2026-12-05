@@ -733,3 +733,11 @@
 - **Wave 29I-Fix-R2 (Codex Sol) DONE:** root-caused the `ssm_conv_long_token_f32` KLD shift (full unrolling turned separate mul/add into FMA). CPU emulation: 0 mismatches across 219,947,008 outputs; all 10 gfx90a variants 0 spills / 0 scratch. `wave29_i_fixed.diff` ready alongside `wave29_c_fixed.diff`.
 - **MI210 task-3407 now running** the full Wave 29+30 speed + per-feature isolation matrix (F16 + Q8_0, d0..d128k decode & pp2048).
 - **Receipt:** EIR@`73c220386`.
+
+## Wrap-Up #81 — Wave 29+30 ABBA Isolation Complete; 29F/29H Declined; Super-Champion Gate Launched (EIR@2e3d8707b)
+
+- **task-3407 MI210 Wave 29+30 ABBA isolation DONE. KEPT:** 28E+30C (+4.67 t/s d128k), 30D (+2.91 t/s d1024), 29B+29D+29E+29G (Q4 pp2048 d0=3255, d32k=2525, d64k=2293, d128k=1970 F16 / 1923 Q8_0 [+28.8%]; Q3.6 d0=3717), 30A, 29A-R2.
+- **DECLINED & REVERTED 29F** (HC polling regressed -3.2..-7.3 t/s; 29F=0 hit 115.13 t/s NEW d32k RECORD, not attributable to 29F). **DECLINED & REVERTED 29H** (Q8_0 dp4a regressed d128k 98.29->95.56 despite 99.990% Same top p).
+- **Freshly fixed:** Wave 29C-Fix (39.8M -> 0 mismatches, 0 spills) and Wave 29I-Fix-R2 (219.9M outputs, 0 mismatches).
+- **MI210 Super-Champion Gate launched:** re-checks 30B cleanly without 29F, plus full F16/Q8_0 decode & pp2048.
+- **Receipt:** EIR@`2e3d8707b`.
