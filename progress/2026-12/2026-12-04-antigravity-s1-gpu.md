@@ -378,3 +378,13 @@
   - `d32k np=4`: 10.39/slot; `d32k np=8`: 5.76/slot (+24.9% vs pre-Wave-6 4.61).
 - **Qwen4 MTP `d1k`:** d=1 130.52, d=2 136.14, d=3 122.26 t/s.
 - **Receipts pushed:** EIR@c17c4ef97. **In progress:** PID-chained Q36 v12 `d31ccb7a6` P3 6-cell + MTP on MI210, alongside Wave 17A (4-way quad piggyback GEMV, targeting 200+ t/s Q36).
+
+## Wrap-Up #38 — S1 Pure-GPU Unified v12 Champion d31ccb7a6 Qwen3.6 Full P3 6-Cell Records + MTP; EIR@2d9222f14
+
+- **Qwen3.6-35B-A3B-MTP-Q8_0 P3 Server 6-Cell Matrix** (zero env vars; all 6 cells ok; **NEW ALL-TIME RECORDS ACROSS EVERY CELL**):
+  - `d1k np=1`: **190.71 t/s** (**+24.3%** vs 6ede0b1fc 153.47); **622.7 GB/s** HTTP server eff BW (first >190 t/s on server); `pp` 2,962.2 t/s.
+  - `d32k np=1`: **156.48 t/s** (**+32.8%** vs 6ede0b1fc 117.87); `pp` 3,708.0 t/s.
+  - `d1k np=4`: 73.83/slot (**295.3 t/s agg**); `d1k np=8`: 38.01/slot (**304.1 t/s agg**).
+  - `d32k np=4`: 22.34/slot (+15.6%); `d32k np=8`: 11.71/slot (+26.9% vs pre-Wave-6 9.23).
+- **Qwen3.6 MTP `d1k`:** d=1 167.84, d=2 184.08, d=3 187.75 t/s.
+- **Receipts pushed:** EIR@2d9222f14. **Awaiting:** Wave 17A (4-way quad piggyback GEMV, targeting 200+ t/s on Q36).
