@@ -344,3 +344,8 @@
 - **Wave 14B-Fix** (ordinary launch + atomic generation barrier): HIP-graph replay 0 faults; P8 8/8; Q4 5k-tok KLD `-0.000000`; `T=1` greedy 32-tok exact parity.
 - **`rocprofv3` split:** BF16 `21.37 -> 19.56 us` (**-1.81 us / -8.5%** win); Q8_0 `15.12 -> 17.76 us` (+2.64 us regression). Narrowed to BF16-only; ABBA on MI210 in progress.
 - **Receipt:** EIR@704da7c4f. **In parallel:** Wave 16B (3-way piggyback GEMV extension to Q4 + remaining 11 Q36 layers) running.
+
+## Wrap-Up #34 — S1 Pure-GPU Wave 14B-Fix BF16-only Declined Receipt; EIR@9b7e5ef82
+
+- **Wave 14B-Fix BF16-only** ABBA on Qwen4: BF16 `coop14b` itself dropped `21.37 -> 19.75 us`, but its 132-WG L2 footprint pushed the following `k_q4hc_mix8<Q8_0>` from `15.12 -> 19.15 us` (**+4.03 us**); net GPU time `908.48 -> 919.99 ms`, ABBA `141.1 -> 139.5 t/s`. Cleanly declined & reverted to Champion `5eca1729e`.
+- **Receipt pushed:** EIR@9b7e5ef82. **Awaiting:** Wave 16B (3-way piggyback GEMV extension to Q4 + remaining 11 Q36 layers).
