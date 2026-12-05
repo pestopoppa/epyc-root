@@ -532,3 +532,15 @@
 - **Declined & Reverted:** Wave 24C (blk.1 PLE fuse; KLD 0.013837 / greedy DIFF); Wave 25A (1-CU wave-hist slowed `k_cand_exact_refine` 632.6->749.6 us/tok).
 - **Now gating 4-rocket MI210 wave:** Wave 25C (12-bit + 104-CU parallel top-k.cu) + Wave 25D (4-wave zero-LDS coalesced qsa-sparse + 64-WG combine) + Wave 26A (FA-vec pb==1 sigmoid epilogue) + Wave 26B (bit-exact paired K+V `k_set_rows_multi`).
 - **Receipt:** EIR@`19672f7c5` (`data/s1-qwen4-hip-fuse/wave23afix_24a_3dbfd9864_and_declines_20261205.json`).
+
+## Wrap-Up #58 — End-of-Week Session Handoff Checkpoint; champion 3dbfd9864; EIR@b139942b2
+
+- **Champion Commit:** `3dbfd9864` (`s1-v12-candidate-20261204` CLEAN at `3dbfd9864`; `s1-qwen4-hip-fuse-20261204` committed at `3dbfd9864` with Waves 25C+25D+26A+26B gating in `/mnt/raid0/llm/tmp/s1-q4-fuse/wave25cd_26ab_gate/`).
+- **Cumulative Verified Scorecard** (zero env vars, P8 8/8 PASS, touched backend-ops 1732/1732 + GET_ROWS 67/67 + `test-qsa-idxk-cache` OK, strict zero-KLD):
+  - **Qwen3.6-35B-A3B-Q8_0 (3.265 GB/tok):** tg128 d1024 210.08 t/s (685.9 GB/s = 54.9% ceiling); live HTTP d1k np=1 201.84 t/s (659.0 GB/s); long-ctx Q8_0 KV (+W23B) d32k 180.42 / d64k 174.13 / d128k 152.19 t/s (+20.8%..+42.3% vs F16).
+  - **Qwen4-35B-A3B-Q8_0 (3.776 GB/tok):** tg128 d1024 150.73 t/s (569.2 GB/s = 45.5% ceiling, 2.25x unfused 67.1 t/s; GPU IQ4_NL auto-VRAM PLE); long-ctx F16-KV (+W23A/23C) d32k 84.58->96.05 (+13.6%), d64k 69.37->88.80 (+28.0%), d128k 55.05->76.86 (+39.6%, -5.16 ms/tok); Q8_0-KV d32k 94.15 / d64k 83.08 / d128k 74.72; MTP d=1 (+W24A GPU zero-copy h_nextn) +2.94 t/s (1.105x, exact 93.89% accept).
+- **Ready-to-Resume Next Session Queue** (all diffs pre-compiled on disk, zero wasted work):
+  1. Check results of in-flight MI210 gate `/mnt/raid0/llm/tmp/s1-q4-fuse/wave25cd_26ab_gate/` (Wave 25C 12-bit/104-CU top-k.cu, Wave 25D 4-wave zero-LDS qsa-sparse.cu + 64-WG combine, Wave 26A FA-vec pb==1 sigmoid, Wave 26B bit-exact paired SET_ROWS) -> commit winners & sync s1-v12-candidate.
+  2. Review Wave 27A (`/mnt/raid0/llm/tmp/s1-q4-fuse/wave27_a_mtp_d0_gap/`) to restore Q4 MTP d=0 from 121.7->145 t/s (unlocking ~160 t/s Q4 MTP d=1).
+  3. Run steady-state concurrent long-ctx d32k/d64k np=1/4/8 + `--prefill-budget-decoding` benchmark via `/mnt/raid0/llm/tmp/s1-q4-fuse/bench_steady_longctx.py` (Wave 27B) and final P3 6-cell+MTP on both Q36 & Q4.
+- **Receipt:** EIR@`b139942b2` (`data/s1-qwen4-hip-fuse/s1_session_handoff_3dbfd9864_20261205.json`).
