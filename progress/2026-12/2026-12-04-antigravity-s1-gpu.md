@@ -635,3 +635,10 @@
 - **MI210 Wave 28 live ABBA wins:** +28D Q4 d32k 109.85 -> 112.24 t/s (+2.39); d64k 105.63 -> 109.17 (+3.54). +28B-2 d128k 95.29 -> 96.78 (+1.49). +28F d0 133.14 -> 135.05; d1024 146.90 -> 148.52.
 - **Launched:** Wave 29I (Opus, ssm_conv + GDN prefill) and an 11-diff Wave 29 rebase/compile verifier.
 - **Receipt:** EIR@`43198bbdc`.
+
+## Wrap-Up #69 — Wave 28 Combined Zero-KLD Live; Wave 29I Compiled; Wave 29 Rebase Bundle Ready (EIR@b19943625)
+
+- **MI210 Wave 28 combined zero-KLD (28B-2 + 28D + 28F, task-3191 live):** Q4 F16-KV tg64 broke **103.01 +/- 0.68 t/s** at d131072 (+8.1% vs 76ac532e2, +87.1% vs pre-W23 55.05). d65536 110.75 (+59.7%), d32768 114.20 (+35.0%), d1024 150.21 t/s.
+- **Wave 29I (Opus, `wave29_i_gdn_ssm_prefill.diff`) compiled cleanly** (0 spills across 10 templates, bit-exact): fixes the 37-load/37-waitcnt stall in `ssm_conv_long_token_f32` (est 302 -> 100 us = -12 ms pp2k / -120 ms pp24k on both Q4 and Q3.6; estimate, not yet measured).
+- **Wave 29 Rebase Bundle (Sonnet, `wave29_bundle_on_w28.diff`, 2297 lines: 28E + 29A-R2 + 29B + 29C + 29D + 29E + 29G) passed hipcc gfx90a syntax-check on top of Wave 28,** ready for 0s-delay MI210 build+gate.
+- **Receipt:** EIR@`b19943625`.
