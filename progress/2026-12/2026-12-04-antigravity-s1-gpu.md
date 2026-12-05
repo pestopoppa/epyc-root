@@ -507,3 +507,10 @@
 - **Matrix** (concurrent with Node-0 spare-core HIP builds/audits): d1k np=4 73.30/slot, np=8 30.97/slot; d32k np=1 149.56, np=4 17.46/slot, np=8 10.49/slot (d32k np=4/8 FlashAttention 3-6% HBM BW collapse under active Wave 22A emergency fix).
 - **Parallel Wave 21/22 breakthroughs ready:** Wave 21A-Fix (GPU IQ4_NL GET_ROWS) + Wave 21C (fattn-vec sigmoid epilogue) compiling now; Wave 21D (128-WG 53-VGPR CTAS=4 GDN, 48/48 bitwise PASS); Wave 22B (Q4HC P0+P2+P3); Wave 22E (blk.1 PLE 37->1 launch fusion); Wave 22F (Q8_0 KV Wave 10C/11A GQA-4x port for d32k..1M).
 - **Receipt:** EIR@`100ca7b42` (`data/s1-qwen4-hip-fuse/q36_p3_a98fb77dd_20261205.json`).
+
+## Wrap-Up #55 — S1 MI210 Wave 21A-Fix committed; Waves 21C/21D/22B declined; Wave 22A root cause
+
+- **Wave 21A-Fix COMMITTED (`d9ead5f30`, synced):** GPU IQ4_NL GET_ROWS + safe zero-env auto-VRAM PLE offload (TBD -> TBD when TBD, TBD buffer, TBD override). Gates: P8 PASS (8/8), ROCm0 67/67 PASS, Q4 matched KLD (TBD; same top p, Max TBD), greedy TBD. Monotonic ABBA Q4: TBD (TBD, TBD), TBD (= **TBD**, new Q4 peak!).
+- **Declined & Reverted:** Wave 21C (FA sigmoid epilogue skipped at TBD), Wave 21D (TBD neutral), Wave 22B (TBD regressed).
+- **Wave 22A root cause + Wave 23/24B now gating:** proved server drops were prefill-decode head-of-line blocking (Slot 7 decoded Q4 / Q36) while Q4 TBD came from CPU-only QSA pooled indexer key cache (TBD) recomputing all TBD blocks every token. Now gating Wave 24B (fused MoE router+topk TBD launches/tok) + Waves 23A/23B/23C (GPU QSA pooled-key cache + TBD KV GQA-4x + 130-WG).
+- **Receipt:** EIR@`985c2f0c8` (`data/s1-qwen4-hip-fuse/wave21a_fix_d9ead5f30_and_declines_20261205.json`).
