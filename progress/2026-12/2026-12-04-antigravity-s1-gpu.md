@@ -675,3 +675,11 @@
 - **Finding:** Wave 28E currently rejects multi-sequence np=4/8 batches.
 - **Wave 30C (Codex Sol) launched:** extends Wave 28E O(1) incremental `set_input_qsa` to multi-sequence np=4/8 concurrent long-context serving.
 - **Receipt:** EIR@`b135db533`.
+
+## Wrap-Up #74 — Wave 30B Compiled; W2 Rebuild Done; Wave 30D Launched; Mega Wave 29 Gate Bisect (EIR@7784b6402)
+
+- **Wave 30B (Opus):** compiled cleanly (64 VGPRs, occ 8, 0 spills, 0 loads after barrier). `wave30_b.diff` eliminates 8 serial L2 round-trips in `k_q4_moe_shexp_hc_combine_w7<8>` (est -90..130 us/tok); disjoint from Wave 29F.
+- **W2 (`s1-v12-candidate-20261204`):** full HIP rebuild at champion `83a71a59f` DONE.
+- **Wave 30D (Opus) launched:** fuses QSA `rms_norm<256>` + `rope_multi` (est -80..120 us/tok).
+- **Mega Wave 29 MI210 gate checkpoint:** Q4 `-b 4` 100.000% + Q4_D0_GREEDY=EXACT_PASS + Q3.6 `-b 4` 100.000% (29D/29F/29G/29I clean). Q4 20k KLD 95.38% and d128k 66.25 t/s were caught by the gate — bisecting 28E/29B/29C/29E now.
+- **Receipt:** EIR@`7784b6402`.
