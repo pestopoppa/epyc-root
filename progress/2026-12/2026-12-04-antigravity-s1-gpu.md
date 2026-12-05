@@ -478,3 +478,10 @@
 - **Gates:** P8 8/8 PASS. Q36 / Q4 `-b 512` KLD `-0.000000` (100.000% Same top p). Matched strict `-b 4 -ub 4` KLD `0.000000` Q36 / `-0.000001` Q4 (100.000% Same top p).
 - **T=4 rocprofv3:** Q36 MoE hw16 27.20->25.82 us (-5.1%); w64 53.66->53.02 us (-20.8 ms total Q36 T=4 MoE). Q4 MoE w64 55.28->53.69 us; hw16 26.90->26.55 us.
 - **Now gating Wave 19D** on MI210 (Q4 T=2..8 `k_q4hc_mix17` 8-row down tiles: 68->132 down WGs; Q8_0 116->88 VGPRs, occ 4->5; BF16 78 VGPRs, occ 6; 0 spills across all 14 variants).
+
+## Wrap-Up #51 — S1 MI210 Wave 19D COMMITTED `a98fb77dd`; EIR@dc3ff3f6c
+
+- **Wave 19D committed** as `a98fb77dd` on `s1-qwen4-hip-fuse-20261204` (champion `a98fb77dd`): Q4 T=2..8 `k_q4hc_mix17` 8-row down tiles (`GGML_HIP_Q4HC_T28_W19D=1`; 68->132 down WGs; Q8_0 116->88 VGPRs, occ 4->5; BF16 78 VGPRs, occ 6; 0 spills across all 14 variants).
+- **Gates:** P8 8/8 PASS. Q4 `-b 512` KLD `-0.000000` (100.000% Same top p). Matched strict `-b 4 -ub 4` KLD `-0.000001` (100.000% Same top p).
+- **Perf (ABBA, monotonic win across all four T sizes):** pp2 142.2->143.4, pp3 192.3->193.6, pp4 226.8->227.5, pp8 328.7->331.2 t/s. Q4 T=4 total GPU time all-time low `3,851.5 ms` (-15.4% vs pre-W17D 4,551 ms).
+- **Now running:** full ROCm0 `test-backend-ops` certification on `a98fb77dd`, while Wave 20A (512T Q4 `combine_w7`) and Wave 20B (Q4HC up-pass CU-fill & 2-stage K-loop ISA) complete on spare cores.
