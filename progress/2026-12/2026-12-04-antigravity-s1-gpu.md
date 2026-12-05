@@ -523,3 +523,12 @@
 - **Wave 24B (fused router+topk) DECLINED & REVERTED:** 14.16 vs 11.71 us/call; regressed Q36 208.9->198.8.
 - **Next targets (d23k rocprof):** top 2 remaining O(L) costs are `k_cand_exact_refine` (632.6 us/tok, 1 CU) and `k_qsa_sparse_attn`+combine (736 us/tok, 54 GB/s). Waves 25C & 25D active now alongside Wave 24A/24C/25A MI210 gate.
 - **Receipt:** EIR@`c13809455` (`data/s1-qwen4-hip-fuse/waves23abc_d104797e5_and_w24b_decline_20261205.json`).
+
+## Wrap-Up #57 — S1 MI210 Wave 23A-Fix + Wave 24A committed; Waves 24C/25A declined & reverted; EIR@19672f7c5
+
+- **Wave 23A-Fix + Wave 24A COMMITTED (`3dbfd9864`, s1-v12-candidate synced):**
+  - **Wave 23A-Fix:** caught & fixed short_skip idxk regression (-13.8 t/s at d<=1024; `get_idxk_plan` broke HIP graph reuse every 4 tokens when n_kv<=2048). Restored Q4 d=0 to 146.74 t/s; new Q4 d=32k F16-KV peak 96.05 t/s (`test-qsa-idxk-cache` OK).
+  - **Wave 24A** (`LLAMA_MTP_ZEROCOPY_H` default ON): zero-copy GPU-to-GPU h_nextn handoff for draft-MTP + Qwen4 catch-up fix. Bit-exact, 131 rounds / 93.89% accept (AL=1.9389). Q4 MTP d=1 131.58->134.52 t/s (+2.94 t/s, 1.081x->1.105x).
+- **Declined & Reverted:** Wave 24C (blk.1 PLE fuse; KLD 0.013837 / greedy DIFF); Wave 25A (1-CU wave-hist slowed `k_cand_exact_refine` 632.6->749.6 us/tok).
+- **Now gating 4-rocket MI210 wave:** Wave 25C (12-bit + 104-CU parallel top-k.cu) + Wave 25D (4-wave zero-LDS coalesced qsa-sparse + 64-WG combine) + Wave 26A (FA-vec pb==1 sigmoid epilogue) + Wave 26B (bit-exact paired K+V `k_set_rows_multi`).
+- **Receipt:** EIR@`19672f7c5` (`data/s1-qwen4-hip-fuse/wave23afix_24a_3dbfd9864_and_declines_20261205.json`).
