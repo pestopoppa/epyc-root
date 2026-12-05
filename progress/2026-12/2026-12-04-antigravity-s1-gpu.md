@@ -402,3 +402,10 @@
 - **Wave 17G DECLINED pre-GPU:** disassembly confirmed `aiter::topksoftmax_4x256x8` is already 1-wave / 0-LDS / 24-VGPR hand-tuned GCN ASM; no standalone `topksoftmax_256x8` gain.
 - **Wave 17D (T=4 batched/MTP profile):** Q4 T=4 time 29.6% in `k_q4hc_mix6` (Q8_0 69.0 us = 65.1 GB/s = 5.2% of ceiling; BF16 58.9 us = 143.5 GB/s). Q36 T=4 time 22.6% in unfused `mul_mat_vec_q` + prequant.
 - **Wave 17F root cause:** Q4 346.4 us/tok mid-graph dead GPU idle gap = CPU-side `get_rows` on the 10.7 GiB IQ4_NL `per_layer_tok_embd` between layer 0 MoE and layer 1 PLE. Zero-VRAM host-input fix (Wave 17F-Fix) now gating on MI210.
+
+## Wrap-Up #41 — S1 MI210 Wave 17F-Fix DECLINED & REVERTED; EIR@3ba7eb756
+
+- **Wave 17F-Fix DECLINED & REVERTED** to `a61802472`: host-side IQ4_NL PLE gather in `llm_graph_input_ple::set_input`.
+- **Mechanism confirmed, win not realized:** eliminated the 346.4 us/tok mid-graph GPU idle gap (wall 7061.3 -> 6719.3 us == busy), but the CPU gather simply moved to pre-graph `set_input`. Net only +0.18..0.44 t/s vs warm OFF_2 144.42 (-> 144.60-144.86 t/s), with -30 t/s on pp512.
+- **Quality drift:** Q4 KLD 0.016898, 94.353% Same top p. Rejected.
+- **Next:** gating Wave 17I-B (rope+set_rows F16 fusion) and Wave 17J-Inline (dense M=2..8 inline MF6) on MI210.
