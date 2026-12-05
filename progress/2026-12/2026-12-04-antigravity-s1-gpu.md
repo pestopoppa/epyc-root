@@ -388,3 +388,10 @@
   - `d32k np=4`: 22.34/slot (+15.6%); `d32k np=8`: 11.71/slot (+26.9% vs pre-Wave-6 9.23).
 - **Qwen3.6 MTP `d1k`:** d=1 167.84, d=2 184.08, d=3 187.75 t/s.
 - **Receipts pushed:** EIR@2d9222f14. **Awaiting:** Wave 17A (4-way quad piggyback GEMV, targeting 200+ t/s on Q36).
+
+## Wrap-Up #39 — S1 MI210 Wave 17A: 4-way Quad Piggyback GEMV on Q36 GDN (committed a61802472; EIR@ec4ec35ee)
+
+- **Commit:** `a61802472` on `s1-qwen4-hip-fuse-20261204`. Quad piggyback GEMV (qkv+z+alpha+beta) on Q36 GDN layers, gated by `GGML_HIP_Q8MF_QUAD_W17A=1` (default ON).
+- **Gates:** P8 `8/8` PASS. Q36 10k KLD `-0.000000` (100.000% Same top p, max 0.000065). Q4 5k KLD `-0.000000` (100.000% Same top p, max 0.000058). T=1 greedy 32-tok parity EXACT_PASS on Q36 and Q4.
+- **Perf (Q36):** launches/tok `34,246 -> 32,296` (-30.0). GDN projections `62.63 -> 58.06 ms` (-71.4 us/tok). llama-bench tg128 d=0 `196.42-196.92 t/s` (vs 191.33-195.76 OFF); d=1024 `198.04-198.56 t/s`. Whole-model effective HBM BW `648.3 GB/s` = 51.9% of MI210 1,250 GB/s ceiling.
+- **Q4:** already merges wqkv_z at load time, so W16B already ran 4-way (23.46 us); no change from 17A.
