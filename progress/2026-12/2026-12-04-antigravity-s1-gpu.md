@@ -485,3 +485,10 @@
 - **Gates:** P8 8/8 PASS. Q4 `-b 512` KLD `-0.000000` (100.000% Same top p). Matched strict `-b 4 -ub 4` KLD `-0.000001` (100.000% Same top p).
 - **Perf (ABBA, monotonic win across all four T sizes):** pp2 142.2->143.4, pp3 192.3->193.6, pp4 226.8->227.5, pp8 328.7->331.2 t/s. Q4 T=4 total GPU time all-time low `3,851.5 ms` (-15.4% vs pre-W17D 4,551 ms).
 - **Now running:** full ROCm0 `test-backend-ops` certification on `a98fb77dd`, while Wave 20A (512T Q4 `combine_w7`) and Wave 20B (Q4HC up-pass CU-fill & 2-stage K-loop ISA) complete on spare cores.
+
+## Wrap-Up #52 — S1 MI210 ROCm0 test-backend-ops CERTIFIED on champion a98fb77dd (Waves 16A..19D); EIR@a481b22a8
+
+- **Certification:** ROCm0 `test-backend-ops` on `a98fb77dd`, covering Waves 16A..19D.
+- **100.0% PASS (1,732/1,732)** across all touched ops: TOPK_QSA 4/4, LIGHTNING_INDEXER 96/96, GATED_DELTA_NET 329/329, RMS_NORM 21/21, ROPE 428/428 (certifies Wave 18E+19C powf hoists), MUL_MAT_ID 854/854 (certifies Wave 18A+19C MoE).
+- **FLASH_ATTN_EXT:** 4,289/4,326 PASS. All D=256/GQA/Q36/Q4 tests pass; 37 borderline ERR 0.0007-0.0010 (> 0.0005) sit on untouched hsk=192/hsv=128 MLA. Zero fattn* files modified since 1de00aa9b.
+- **Now gating Wave 20A** (512T upfront-load Q4 `combine_w20a`; 67 VGPRs, 0 spills) and **Wave 20B** (256T 128-up-WG + 2-stage prefetch Q4HC; 94/86 VGPRs, occ=5, 0 spills) on MI210.
