@@ -213,15 +213,15 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-05T14:03:10Z",
-  "head_sha": "d9d3953d213186c3d3fa8d1859310e9ca055473f",
+  "generated_at": "2026-12-05T14:35:31Z",
+  "head_sha": "ecefffbdb64560743663263158951b76cb8ec78b",
   "inflow_summary": {
-    "churn_48h": 329,
+    "churn_48h": 322,
     "churn_7d": 1149,
     "churn_breakdown_48h": {
       "completed_archive": 0,
-      "removed_declined": 82,
-      "ticked": 204,
+      "removed_declined": 81,
+      "ticked": 198,
       "transferred_folded": 43
     },
     "churn_breakdown_7d": {
@@ -230,7 +230,7 @@
       "ticked": 686,
       "transferred_folded": 43
     },
-    "closed_48h": 204,
+    "closed_48h": 198,
     "closed_7d": 971,
     "followup_48h": 72,
     "followup_7d": 151,
@@ -1975,12 +1975,12 @@
       "handoff": "cpu-decode-roofline-program.md",
       "id": "INF-70",
       "inflow": {
-        "churn_48h": 8,
+        "churn_48h": 2,
         "churn_7d": 55,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 2,
-          "ticked": 6,
+          "removed_declined": 1,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1989,7 +1989,7 @@
           "ticked": 39,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
+        "closed_48h": 1,
         "closed_7d": 49,
         "followup_48h": 0,
         "followup_7d": 10,
@@ -2023,7 +2023,7 @@
             "kind": "ticked",
             "sha": "a6d08c0761b9d00aebf736866bf5f7ffa509f40b",
             "text": "RT-6 \u2014 Offline expert-placement replay on RT-1 traces, DS41 + frontdoor (intake-2116#record, int\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -2032,7 +2032,7 @@
             "kind": "ticked",
             "sha": "a6d08c0761b9d00aebf736866bf5f7ffa509f40b",
             "text": "RT-7 \u2014 Residency hit-rate curve h(k) and stationarity for DS41 hot experts on the MI210 (intake-\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -2041,7 +2041,7 @@
             "kind": "removed_declined",
             "sha": "a6d08c0761b9d00aebf736866bf5f7ffa509f40b",
             "text": "RT-10 \u2014 DS41 tap hook and DS41 trace, then RT-6/RT-7 on DS41. The Q38FN tap records ffn_moe_topk\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -2050,7 +2050,7 @@
             "kind": "ticked",
             "sha": "ada904ebd5263d56756e9bd6a8e2c9fe210316d9",
             "text": "CLOSE-6 \u2014 SYNC-16 WAS NOT REACHED BY RETEST-1. Its partial-selection top-k is a real",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -2059,7 +2059,7 @@
             "kind": "ticked",
             "sha": "ada904ebd5263d56756e9bd6a8e2c9fe210316d9",
             "text": "METH-1 \u2014 put the per-(node,thread) OCCUPANCY census into the AK loop's CPU profile stage. The ca\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -2068,7 +2068,7 @@
             "kind": "ticked",
             "sha": "ada904ebd5263d56756e9bd6a8e2c9fe210316d9",
             "text": "RES-VMAB-1 \u2014 Make all champion weights lockable. Options, cheapest first: Acceptance also includ\u2026",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -2579,12 +2579,12 @@
       "handoff": "quantization-and-low-bit.md",
       "id": "INF-80",
       "inflow": {
-        "churn_48h": 3,
+        "churn_48h": 2,
         "churn_7d": 37,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2593,7 +2593,7 @@
           "ticked": 36,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
+        "closed_48h": 2,
         "closed_7d": 36,
         "followup_48h": 0,
         "followup_7d": 3,
@@ -2627,7 +2627,7 @@
             "kind": "ticked",
             "sha": "ada904ebd5263d56756e9bd6a8e2c9fe210316d9",
             "text": "NEW-6 (prefill headroom, post-v8 riders, one bundle): (a) func16 16-wide kernels",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",

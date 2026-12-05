@@ -1235,12 +1235,12 @@
       "closed_in_file": 45,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 8,
+        "churn_48h": 2,
         "churn_7d": 55,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 2,
-          "ticked": 6,
+          "removed_declined": 1,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1249,7 +1249,7 @@
           "ticked": 39,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
+        "closed_48h": 1,
         "closed_7d": 49,
         "followup_48h": 0,
         "followup_7d": 10,
@@ -1283,7 +1283,7 @@
             "kind": "ticked",
             "sha": "a6d08c0761b9d00aebf736866bf5f7ffa509f40b",
             "text": "RT-6 \u2014 Offline expert-placement replay on RT-1 traces, DS41 + frontdoor (intake-2116#record, int\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -1292,7 +1292,7 @@
             "kind": "ticked",
             "sha": "a6d08c0761b9d00aebf736866bf5f7ffa509f40b",
             "text": "RT-7 \u2014 Residency hit-rate curve h(k) and stationarity for DS41 hot experts on the MI210 (intake-\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -1301,7 +1301,7 @@
             "kind": "removed_declined",
             "sha": "a6d08c0761b9d00aebf736866bf5f7ffa509f40b",
             "text": "RT-10 \u2014 DS41 tap hook and DS41 trace, then RT-6/RT-7 on DS41. The Q38FN tap records ffn_moe_topk\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -1310,7 +1310,7 @@
             "kind": "ticked",
             "sha": "ada904ebd5263d56756e9bd6a8e2c9fe210316d9",
             "text": "CLOSE-6 \u2014 SYNC-16 WAS NOT REACHED BY RETEST-1. Its partial-selection top-k is a real",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -1319,7 +1319,7 @@
             "kind": "ticked",
             "sha": "ada904ebd5263d56756e9bd6a8e2c9fe210316d9",
             "text": "METH-1 \u2014 put the per-(node,thread) OCCUPANCY census into the AK loop's CPU profile stage. The ca\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -1328,7 +1328,7 @@
             "kind": "ticked",
             "sha": "ada904ebd5263d56756e9bd6a8e2c9fe210316d9",
             "text": "RES-VMAB-1 \u2014 Make all champion weights lockable. Options, cheapest first: Acceptance also includ\u2026",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -3328,12 +3328,12 @@
       "closed_in_file": 37,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 3,
+        "churn_48h": 2,
         "churn_7d": 37,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3342,7 +3342,7 @@
           "ticked": 36,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
+        "closed_48h": 2,
         "closed_7d": 36,
         "followup_48h": 0,
         "followup_7d": 3,
@@ -3376,7 +3376,7 @@
             "kind": "ticked",
             "sha": "ada904ebd5263d56756e9bd6a8e2c9fe210316d9",
             "text": "NEW-6 (prefill headroom, post-v8 riders, one bundle): (a) func16 16-wide kernels",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",

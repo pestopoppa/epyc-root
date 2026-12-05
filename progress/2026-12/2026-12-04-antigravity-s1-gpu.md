@@ -741,3 +741,15 @@
 - **Freshly fixed:** Wave 29C-Fix (39.8M -> 0 mismatches, 0 spills) and Wave 29I-Fix-R2 (219.9M outputs, 0 mismatches).
 - **MI210 Super-Champion Gate launched:** re-checks 30B cleanly without 29F, plus full F16/Q8_0 decode & pp2048.
 - **Receipt:** EIR@`2e3d8707b`.
+
+## Wrap-Up #82 — Super-Champion Commit 6ed192bfc: 10 Zero-KLD Wave 29+30 Winners Synced to W1+W2; Steady-State Long-Context Bench Launched (EIR@37a941a67)
+
+- **NEW SUPER-CHAMPION COMMIT `6ed192bfc`** (25 files, synced to both W1 & W2). KEPT 10 verified zero-KLD winners: 28E+30C, 29A-R2, 29B, 29D, 29E, 29G, 29I-Fix-R2, 30A, 30B, 30D. **Cleanly DECLINED & REVERTED:** 29C, 29F, 29H.
+- **Certified MI210 gates:** CONCAT/SSM_CONV/TOP_K/ROPE OK; P8 8/8 PASS; Q4 `-b 4` 100.000% (Max 0.000044); Q3.6 `-b 4` 100.000% (Max 0.000049); Q4 20k F16-KV 97.842% (Max 0.781143, above the 97.695% A/A floor); Q4 d0 greedy EXACT_PASS.
+- **Verified MI210 numbers on `6ed192bfc`** (np=1, single-stream; metric is tg64 or pp2048 t/s):
+  - Q4 F16 tg64 d32k = 115.32 (+36.3% vs pre-W23).
+  - Q4 F16 pp2048 d0 = 3267.36 (+5.6%); d32k = 2530.33 (+13.4%); d64k = 2296.59 (+16.1% vs Q3.6); d128k = 1976.93 (+71.7% vs Q3.6).
+  - Q4 Q8_0 pp2048 d128k = 1922.84 (+28.8%).
+  - Q3.6 F16 pp2048 d0 = 3727.02 (+50 t/s).
+- **Steady-state concurrent long-context benchmark launched:** `bench_steady_longctx.py` (np=1/4/8 at 32k/64k/128k, plus mixed-budget) on Q4 and Q3.6 on MI210, with W2 mirror rebuild in parallel. These are serving-side numbers still pending; the figures above are single-stream observations, not steady-state results.
+- **Receipt:** EIR@`37a941a67`.
