@@ -642,3 +642,10 @@
 - **Wave 29I (Opus, `wave29_i_gdn_ssm_prefill.diff`) compiled cleanly** (0 spills across 10 templates, bit-exact): fixes the 37-load/37-waitcnt stall in `ssm_conv_long_token_f32` (est 302 -> 100 us = -12 ms pp2k / -120 ms pp24k on both Q4 and Q3.6; estimate, not yet measured).
 - **Wave 29 Rebase Bundle (Sonnet, `wave29_bundle_on_w28.diff`, 2297 lines: 28E + 29A-R2 + 29B + 29C + 29D + 29E + 29G) passed hipcc gfx90a syntax-check on top of Wave 28,** ready for 0s-delay MI210 build+gate.
 - **Receipt:** EIR@`b19943625`.
+
+## Wrap-Up #70 — Wave 29H Compiled Stacked on 29B; Wave 28 pp2048 Gains; Wave 29F cand.o (EIR@3ac8d885a)
+
+- **Wave 29H (Codex Sol, `wave29_h_qsa_q8_dp4a.diff`) compiled cleanly standalone AND stacked on Wave 29B** (0 spills / 0 scratch across 5 specializations). Optimizes Q8_0-KV decode in qsa-sparse w25d (`GGML_HIP_QSA_Q8_DP4A=1`): G=8 VGPRs 176 -> 108, occupancy 2 -> 4 (mean synthetic KLD 1.38e-5).
+- **MI210 Wave 28 (task-3191) also boosted Q4 F16-KV prefill:** pp2048 @ d65536 2100.68 -> 2142.81 t/s (+2.0%); d131072 1785.28 -> 1849.63 t/s (+3.6%).
+- **Wave 29F (Opus) compiled `cand.o` for `qwen4-hc-fuse.cu`;** Sonnet finisher (task-3279) is packaging `wave29_f_hc_w29f.diff` now.
+- **Receipt:** EIR@`3ac8d885a`.
