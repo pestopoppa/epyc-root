@@ -544,3 +544,19 @@
   2. Review Wave 27A (`/mnt/raid0/llm/tmp/s1-q4-fuse/wave27_a_mtp_d0_gap/`) to restore Q4 MTP d=0 from 121.7->145 t/s (unlocking ~160 t/s Q4 MTP d=1).
   3. Run steady-state concurrent long-ctx d32k/d64k np=1/4/8 + `--prefill-budget-decoding` benchmark via `/mnt/raid0/llm/tmp/s1-q4-fuse/bench_steady_longctx.py` (Wave 27B) and final P3 6-cell+MTP on both Q36 & Q4.
 - **Receipt:** EIR@`b139942b2` (`data/s1-qwen4-hip-fuse/s1_session_handoff_3dbfd9864_20261205.json`).
+
+## Wrap-Up #59 — S1 MI210 GRAND FINALE: Waves 25C+25D+26B COMMITTED (76ac532e2, BOTH Worktrees Clean & Synced!); Q4 d128k +74.7% (96.15 t/s)!; EIR@48807d03a
+
+- **Committed Champion `76ac532e2`** (`s1-qwen4-hip-fuse-20261204` & `s1-v12-candidate-20261204` both clean & synced):
+  - **Wave 25C (`top-k.cu`, 12-bit pass-1 + 104-CU parallel refinement, 0 spills):** slashed `k_cand_exact_refine` `632.6 -> <60 us/tok` (`>10x!`) and `k_cand_threshold` `153.3 -> 103.7 us/tok`.
+  - **Wave 25D (`qsa-sparse.cu`, 4-wave zero-LDS coalesced attn + 64-WG parallel combine, 0 spills):** slashed `k_qsa_sparse_attn` `472.2 -> 227.7 us/tok` (`2.07x`) and `k_qsa_sparse_combine` `263.8 -> 62.9 us/tok` (`4.19x`).
+  - **Wave 26B (`set-rows.cu`, bit-exact paired K+V `k_set_rows_multi`):** cut `k_set_rows` `88.5 -> 45.8 us/tok` (`-10` launches/tok on both Q3.6 & Q4; `SET_ROWS` 159/159 PASS, Q36/Q4 greedy `EXACT_PASS`).
+  - **Wave 26A** (FA-vec pb==1 sigmoid) did not fire; cleanly reverted.
+- **Qwen4 Long-Context `tg64` F16-KV Rocket Trajectory (Pre-W23 -> `76ac532e2`):**
+  - `d=32,768`: `84.58` -> **`108.74 ± 0.43 t/s` (`+28.6%`!)**
+  - `d=65,536`: `69.37` -> **`104.95 ± 1.06 t/s` (`+51.3%`!)**
+  - `d=131,072`: `55.05` -> **`96.15 ± 1.30 t/s` (`+74.7%`!)**
+  - `d=23k` `rocprofv3` total wall: `8,977.8 -> 8,097.5 us/tok` (`-880.3 us/tok` in one wave!).
+- **Gates:** P8 `8/8` PASS, `SET_ROWS` `159/159` PASS, Q36/Q4 greedy `EXACT_PASS`, Q4 `20k` KLD `0.004662` (`98.222%` Same top p, below `0.005596` A/A floor).
+- **Wave 27A/27B saved on disk:** 42-line `run_p3_gpu_matrix.py` `--spec-draft-n-max 0` fix (`/mnt/raid0/llm/tmp/s1-q4-fuse/wave27_a_mtp_d0_gap/wave27_a.diff`) + steady-state `d32k/d64k np=1/4/8` harness (`/mnt/raid0/llm/tmp/s1-q4-fuse/bench_steady_longctx.py`).
+- **Receipt:** EIR@`48807d03a` (`data/s1-qwen4-hip-fuse/waves25cd_26b_76ac532e2_20261205.json`).

@@ -213,8 +213,8 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-05T03:47:59Z",
-  "head_sha": "fab36f2c7bf4acdfb286eadec035847aed18cea6",
+  "generated_at": "2026-12-05T04:05:41Z",
+  "head_sha": "9fda3ecc06481a77a4f25f9423d4a5c95384d9a6",
   "inflow_summary": {
     "churn_48h": 386,
     "churn_7d": 1150,
@@ -232,8 +232,8 @@
     },
     "closed_48h": 244,
     "closed_7d": 972,
-    "followup_48h": 69,
-    "followup_7d": 152,
+    "followup_48h": 72,
+    "followup_7d": 155,
     "intake_48h": 46,
     "intake_7d": 143,
     "retired_churn_48h": [
@@ -1756,7 +1756,7 @@
       ],
       "closed": 358,
       "closed_in_file": 22,
-      "dispatchable": 9,
+      "dispatchable": 12,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "kernel-champion-and-promotion.md",
@@ -1778,11 +1778,11 @@
         },
         "closed_48h": 5,
         "closed_7d": 33,
-        "followup_48h": 0,
-        "followup_7d": 19,
+        "followup_48h": 3,
+        "followup_7d": 22,
         "intake_48h": 0,
         "intake_7d": 2,
-        "open_followup_backed": 7,
+        "open_followup_backed": 10,
         "open_intake_backed": 2,
         "recent_churns": [
           {
@@ -1860,6 +1860,33 @@
         ],
         "recent_followups": [
           {
+            "date": "2026-12-05",
+            "id": "CH-CPU-GATE-TIP",
+            "intakes": [],
+            "title": "[inference] Re-run the CPU gate on champion/llama-cpp at its current tip and record it with scri\u2026",
+            "ts": "2026-12-05T03:54:08+00:00",
+            "via": "wrap-up(claude-kernel-page): champion-branch rule ratifi",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-05",
+            "id": "CH-NOREG-GATE-TIP",
+            "intakes": [],
+            "title": "[inference] Run the no-regression gate (GPU and CPU vs production v11) on the champion/llama-cpp\u2026",
+            "ts": "2026-12-05T03:54:08+00:00",
+            "via": "wrap-up(claude-kernel-page): champion-branch rule ratifi",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-05",
+            "id": "CH-RATIFY-COMMIT-HINT",
+            "intakes": [],
+            "title": "[non-inference] Make operator ratify scripts print a commit command that names only paths that d\u2026",
+            "ts": "2026-12-05T03:54:08+00:00",
+            "via": "wrap-up(claude-kernel-page): champion-branch rule ratifi",
+            "window_48h": true
+          },
+          {
             "date": "2026-12-02",
             "id": "C27-R7-UNIFIED-FOLD",
             "intakes": [],
@@ -1875,33 +1902,6 @@
             "title": "[inference] Complete the signed M1\u2013M5 experimental serving-shape comparisons on the bound full c\u2026",
             "ts": "2026-11-29T19:50:44+00:00",
             "via": "Record cache serving screen and reconcile kernel handoff",
-            "window_48h": false
-          },
-          {
-            "date": "2026-11-29",
-            "id": "C23-QSA-SCORE-REGISTERED-QUAL",
-            "intakes": [],
-            "title": "[inference] Qualify the registered experimental QSA scorer CPU callback against stock and frozen\u2026",
-            "ts": "2026-11-29T15:49:33+00:00",
-            "via": "Record scoped PREC0 pass and ready executable serving co",
-            "window_48h": false
-          },
-          {
-            "date": "2026-11-29",
-            "id": "C23-QSA-SCORE-SERVING-READINESS",
-            "intakes": [],
-            "title": "[inference] Prove the registered QSA scorer takes the intended Q38FN CPU96 cached-suffix route o\u2026",
-            "ts": "2026-11-29T15:49:33+00:00",
-            "via": "Record scoped PREC0 pass and ready executable serving co",
-            "window_48h": false
-          },
-          {
-            "date": "2026-11-29",
-            "id": "C23-QSA-SCORE-SERVING-TIMING",
-            "intakes": [],
-            "title": "[inference] Measure fixed cached 2,048-token Q38FN suffix prefill throughput with the registered\u2026",
-            "ts": "2026-11-29T15:49:33+00:00",
-            "via": "Record scoped PREC0 pass and ready executable serving co",
             "window_48h": false
           }
         ],
@@ -1933,7 +1933,7 @@
       },
       "last_advanced": "2026-12-04",
       "next_action": "production-consolidated-v11 (32a68f07a/b10944) PROMOTED 2026-12-03; close C22-SIGNED-SERVING-MATRIX & remaining post-v11 boxes",
-      "open": 9,
+      "open": 12,
       "priority": 0.9075,
       "priority_basis": {
         "basis": "T5 inference-ready best open item (I): CH-26b - re-measure the DS41-1017 noise floor on 49550eda5 before any DS41 judgement: `gat",
