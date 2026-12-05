@@ -683,3 +683,9 @@
 - **Wave 30D (Opus) launched:** fuses QSA `rms_norm<256>` + `rope_multi` (est -80..120 us/tok).
 - **Mega Wave 29 MI210 gate checkpoint:** Q4 `-b 4` 100.000% + Q4_D0_GREEDY=EXACT_PASS + Q3.6 `-b 4` 100.000% (29D/29F/29G/29I clean). Q4 20k KLD 95.38% and d128k 66.25 t/s were caught by the gate — bisecting 28E/29B/29C/29E now.
 - **Receipt:** EIR@`7784b6402`.
+
+## Wrap-Up #75 — Wave 30D Compiled (QSA norm+RoPE fusion); Mega Wave 29 d32k..128k Regression Root-Caused (EIR@0747885d5)
+
+- **Wave 30D (Opus + Sonnet, `wave30_d.diff`) compiled cleanly:** 28/26 VGPRs, 0 spills, 0 LDS, max occupancy 8 waves/SIMD, `git apply --check` OK. Adds `k_rms_norm_mul_rope_multi_128` (opt-in `GGML_HIP_QSA_NORM_ROPE_W30D=1`), cutting 40 launches/tok across Qwen4's 10 QSA layers (est. -80..120 us/tok, not yet measured).
+- **Mega Wave 29 d32k..128k decode regression (103 -> 66 t/s) root-caused:** `wave28_e_incr_qsa.diff` line 434 added an unconditional `idxk_reset()` in `llama_memory_hybrid_idx::init_update()`, wiping the Wave 23A pooled-key cache every step. Fixing that 1 line restores 103+ t/s plus 28E's +2.87 t/s incremental win (fix not yet gated on MI210).
+- **Receipt:** EIR@`0747885d5`.
