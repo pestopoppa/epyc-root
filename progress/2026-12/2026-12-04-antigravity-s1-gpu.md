@@ -725,3 +725,11 @@
 - **Wave 29C-Fix (Codex Sol) DONE:** removed the unsafe F16 cast bypass in `qsa-expand-fuse.cuh` where the planner missed prior buffer overwrites.
 - **CPU repro at 20480x2048:** 39,846,912 mismatches → 0. Full HIP compile passed with 0 spills.
 - **Receipt:** EIR@`daba580a9`. `wave29_c_fixed.diff` ready to re-gate on MI210.
+
+## Wrap-Up #80 — Clean 12-Diff Wave 29+30 Stack PASSES MI210 Quality Gates; Wave 29I-Fix-R2 Done (EIR@73c220386)
+
+- **Clean 12-Diff Wave 29+30 stack PASSED ALL MI210 QUALITY GATES:** CONCAT/TOP_K/ROPE OK; P8 8/8 PASS; Q4 `-b 4` 100.000% (Max 0.000044); Q3.6 `-b 4` 100.000% (Max 0.000049); Q4 20k F16-KV 97.842% (Max 0.781, above 97.695% A/A floor).
+- **`GGML_HIP_Q4_TAIL_FUSE=1` (MASK=15) confirmed lossy (94.902%) — kept OFF.**
+- **Wave 29I-Fix-R2 (Codex Sol) DONE:** root-caused the `ssm_conv_long_token_f32` KLD shift (full unrolling turned separate mul/add into FMA). CPU emulation: 0 mismatches across 219,947,008 outputs; all 10 gfx90a variants 0 spills / 0 scratch. `wave29_i_fixed.diff` ready alongside `wave29_c_fixed.diff`.
+- **MI210 task-3407 now running** the full Wave 29+30 speed + per-feature isolation matrix (F16 + Q8_0, d0..d128k decode & pp2048).
+- **Receipt:** EIR@`73c220386`.
