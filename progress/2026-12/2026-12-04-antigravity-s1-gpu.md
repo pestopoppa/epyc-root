@@ -409,3 +409,9 @@
 - **Mechanism confirmed, win not realized:** eliminated the 346.4 us/tok mid-graph GPU idle gap (wall 7061.3 -> 6719.3 us == busy), but the CPU gather simply moved to pre-graph `set_input`. Net only +0.18..0.44 t/s vs warm OFF_2 144.42 (-> 144.60-144.86 t/s), with -30 t/s on pp512.
 - **Quality drift:** Q4 KLD 0.016898, 94.353% Same top p. Rejected.
 - **Next:** gating Wave 17I-B (rope+set_rows F16 fusion) and Wave 17J-Inline (dense M=2..8 inline MF6) on MI210.
+
+## Wrap-Up #42 — S1 MI210 Wave 17I-B & Wave 17J-Inline DECLINED; EIR@564e26c84
+
+- **Wave 17I-B (F16 SET_ROWS fusion into `k_rms_norm_mul_rope_multi_256`) DECLINED & REVERTED** to `a61802472`: KLD shifted (Q36 0.002564, Q4 0.015673) and `k_rms_norm_mul_rope_multi_256` slowed +75 us/tok. Q36 194.6 -> 191.0 t/s, Q4 144.7 -> 141.6 t/s.
+- **Wave 17J-Inline (dense M=2..8 inline MF6 quantization) DECLINED & REVERTED:** per-WG inline quantization regressed Q36 pp4@d1024 300.7/298.6 -> 281.6/283.9 t/s (-17 t/s); Q4 pp4@d1024 194.1 -> 185.3 t/s.
+- **Now gating:** Wave 17H-b (Q4 8 KB LDS MoE combine folded into `cmix8<Q8_0>`; 0 spills, occ=4, -37..38 launches/tok) and Wave 18B-Norm (Q36 512T `k_q36_moe_norm_w13b_512`) on MI210.
