@@ -753,3 +753,15 @@
   - Q3.6 F16 pp2048 d0 = 3727.02 (+50 t/s).
 - **Steady-state concurrent long-context benchmark launched:** `bench_steady_longctx.py` (np=1/4/8 at 32k/64k/128k, plus mixed-budget) on Q4 and Q3.6 on MI210, with W2 mirror rebuild in parallel. These are serving-side numbers still pending; the figures above are single-stream observations, not steady-state results.
 - **Receipt:** EIR@`37a941a67`.
+
+## Wrap-Up #83 — W2 Clean HIP Rebuild at Super-Champion 6ed192bfc; Steady-State Concurrent Long-Context Records on Qwen4 (EIR@dfda4bec9)
+
+- **W2 (s1-v12-candidate-20261204) clean HIP rebuild at Super-Champion `6ed192bfc`: DONE.**
+- **Live llama-server Qwen4 steady-state concurrent long-context records on `6ed192bfc`** (live HTTP):
+  - Q4 Q8_0-KV nearly FLAT across 32k->64k->128k: 108.00 -> 106.87 -> 106.66 t/s; 9.38 ms ITL at 128k (+93.8% vs pre-W23 55.05).
+  - np=4 @ 32k: 126.83 agg F16 (2.87x vs old 44.2) / 123.88 agg Q8_0.
+  - np=8 @ 32k: 141.07 agg Q8_0 (17.63/slot, 3.30x vs old 42.8); 52.6 GiB HBM for 256k total KV.
+  - np=4 @ 64k Q8_0: 82.86 agg (20.72/slot, 53.2 GiB).
+- **Cold mixed prefill+decode** with `--prefill-budget-decoding 64 --prefill-budget-target-ms 20` (np=4 @ 32k): 33.31/slot = 133.24 agg (3.01x vs old 44.2 agg).
+- **Pending:** apples-to-apples Q3.6 steady-state 32k/64k/128k is running in task-3450.
+- **Receipt:** EIR@`dfda4bec9`.
