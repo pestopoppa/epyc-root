@@ -368,3 +368,13 @@
   - **Qwen4:** `tg128` `137.7 -> 143.77 ± 0.15 t/s` (+6.0); `tg128@d1024` **146.21 ± 1.63 t/s** (**552.1 GB/s = 44.2%** of ceiling, **2.18x** unfused 67.1 t/s); `rocprofv3` launches `43,826 -> 41,226` (**-40.0/tok**, 40/40 layers); total GPU time **902.24 ms** (all-time low).
   - **Qwen3.6:** `tg128` `186.8 -> 194.08 ± 0.70 t/s` (+7.2); `tg128@d1024` **195.43 ± 2.59 t/s** (**638.1 GB/s = 51.0%** of MI210 ceiling); `rocprofv3` launches `36,846 -> 34,246` (**-40.0/tok**, 40/40 layers); total GPU time **701.52 ms** (all-time low).
 - **Receipt:** EIR@be20c2326. **In progress:** final unified v12 `d31ccb7a6` P3 6-cell + MTP promotion verification on MI210; rebuilding `s1-v12-candidate-20261204/build-hip`.
+
+## Wrap-Up #37 — S1 Pure-GPU Unified v12 Champion d31ccb7a6 Qwen4 Full P3 6-Cell Records + MTP; EIR@c17c4ef97
+
+- **Qwen4-35B-A3B-Q8_0 P3 Server 6-Cell Matrix** (zero env vars; all 6 cells ok; **NEW ALL-TIME RECORDS**):
+  - `d1k np=1`: **137.29 t/s** (+52.3% vs pre-Wave-6 90.17; +7.0 vs b0ed9220c 130.31); **518.4 GB/s** server eff BW; `pp` 2,235.8 t/s.
+  - `d32k np=1`: **83.76 t/s** (+23.8% vs 6ede0b1fc 67.68); `pp` 2,574.4 t/s.
+  - `d1k np=4`: 47.40/slot (189.6 t/s agg, +59.4% vs pre-Wave-6); `d1k np=8`: 25.23/slot (201.9 t/s agg).
+  - `d32k np=4`: 10.39/slot; `d32k np=8`: 5.76/slot (+24.9% vs pre-Wave-6 4.61).
+- **Qwen4 MTP `d1k`:** d=1 130.52, d=2 136.14, d=3 122.26 t/s.
+- **Receipts pushed:** EIR@c17c4ef97. **In progress:** PID-chained Q36 v12 `d31ccb7a6` P3 6-cell + MTP on MI210, alongside Wave 17A (4-way quad piggyback GEMV, targeting 200+ t/s Q36).
