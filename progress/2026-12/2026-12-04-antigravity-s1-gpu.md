@@ -454,3 +454,11 @@
 - **d32k:** np=1 = 87.93 t/s (+5.0% vs 83.76; +29.9% vs pre-W6; pp 2,585). np=4 = 11.06/slot (+6.5% vs 10.39). np=8 = 5.35/slot (+16.1% vs pre-W6).
 - **MTP d1k:** d=1 = 141.40 t/s (+10.88 vs 130.52; 96.1% acc; AL=1.96). d=2 = 132.62 (67.8%; AL=2.36). d=3 = 130.51 (+8.25 vs 122.26; 55.0%; AL=2.66).
 - **Running now:** official Q36 P3 6-cell + MTP on `bdb278b11`, while Wave 19A (q8mf6 ISA diff) finishes verification. Q36 results pending.
+
+## Wrap-Up #48 — S1 MI210 LIVE-SERVER 200.38 t/s MILESTONE on champion bdb278b11; EIR@9b005034f
+
+- **HISTORIC LIVE-SERVER MILESTONE** on champion `bdb278b11` (zero env vars): Qwen3.6-35B-A3B-MTP-Q8_0 official P3 6-cell + MTP d=1..3.
+- **d1k:** np=1 = 200.38 t/s (+9.67 vs d31ccb7a6 190.71; +30.6% vs pre-W6 153.47; pp 2,965); 654.2 GB/s live HTTP server eff HBM BW = 52.3% of MI210 ceiling. np=4 = 74.73/slot (298.9 agg). np=8 = 41.57/slot (332.6 agg; +9.4% vs 304.1 agg).
+- **d32k:** np=1 = 162.98 t/s (+6.50 vs 156.48; +38.3% vs pre-W6 117.87; pp 3,738). np=4 = 22.17/slot. np=8 = 10.44/slot.
+- **MTP d1k:** d=1 167.86, d=2 179.41, d=3 183.73 t/s (63.9% acc, AL=2.92).
+- **Now gating Wave 19A** on MI210: `mmq-q8-mf.cu` activation-first staging + paired loops to fix partial prefetch drains across 33.7% of Q36 and 23.7% of Q4 (0 spills, 8 waves/SIMD).
