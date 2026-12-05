@@ -471,3 +471,10 @@
 - **Q4 (Wave 19A):** d=1024 `147.01/148.79 ± 1.87` t/s (vs 146.51/145.11 OFF). GPU busy all-time low `6,565.8 us/tok`.
 - **Per-op BW:** out-proj ksplit 11.79-11.83 us (756 GB/s). Quad GDN 22.89-23.29 us (1,175 GB/s). lm_head 381.7 us (1,415 GB/s). Q36 RoPE 4.74 us. Q36 moe_norm_512 5.41 us. Q4 HC cmix8 19.09 us, mix8 15.52 us.
 - **Now gating Wave 19C-Patch** on MI210 (batched T=2..8 MoE 61->35 VGPR early staging + rope_multi prefill powf hoist).
+
+## Wrap-Up #50 — S1 MI210 Wave 19C COMMITTED `3defc9754`; Wave 19D gating; EIR@5bfe383e6
+
+- **Wave 19C committed** as `3defc9754` on `s1-qwen4-hip-fuse-20261204` (champion `3defc9754`): batched T=2..8 MoE Wave 18A early staging (61->35 VGPRs; `GGML_HIP_MOE_T28_W19C=1`) + rope_multi prefill powf hoist (8 divergent branches -> 1).
+- **Gates:** P8 8/8 PASS. Q36 / Q4 `-b 512` KLD `-0.000000` (100.000% Same top p). Matched strict `-b 4 -ub 4` KLD `0.000000` Q36 / `-0.000001` Q4 (100.000% Same top p).
+- **T=4 rocprofv3:** Q36 MoE hw16 27.20->25.82 us (-5.1%); w64 53.66->53.02 us (-20.8 ms total Q36 T=4 MoE). Q4 MoE w64 55.28->53.69 us; hw16 26.90->26.55 us.
+- **Now gating Wave 19D** on MI210 (Q4 T=2..8 `k_q4hc_mix17` 8-row down tiles: 68->132 down WGs; Q8_0 116->88 VGPRs, occ 4->5; BF16 78 VGPRs, occ 6; 0 spills across all 14 variants).
