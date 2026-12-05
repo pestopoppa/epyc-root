@@ -710,3 +710,12 @@
 - **Q3.6 F16 pp2048 (29G+29I):** d0=3724.38 (+46 t/s), d32k=2840.44, d128k=1602.60 t/s.
 - **Open:** Q4 20k KLD (95.38%) bisect across 29B/29C/29E/28E now, before fixing the 1-line init_update idxk_reset bug and stacking Wave 30.
 - **Receipt:** EIR@`d14b61cef`.
+
+## Wrap-Up #78 — Single-Feature Q4 20k KLD Certification; 29C/29I Isolated and Fix Sniped; Clean 12-Diff Wave 29+30 Gate Launched (EIR@925c0609b)
+
+- **Single-feature-ON Q4 20k KLD certification** (all_W29_off = 98.066% / Max 0.682; A/A floor 97.695%):
+  - CERTIFIED ZERO-KLD: 29B (98.193%), 29E (97.734%), 29D+29G+29F+28E (98.056%).
+  - Isolated regressions: 29C (96.045%) and 29I (95.644%). Both reverted; parallel Codex Sol sniper fixes dispatched (Wave 29C-Fix and 29I-Fix-R2).
+- **Wave 30C independently fixed the 1-line `init_update()` `idxk_reset()` bug.**
+- **Clean 12-diff Wave 29+30 gate launched on MI210** (28E+29A-R2+29B+29D+29E+29F+29G+29H+30A+30B+30C+30D): full P8, F16 and Q8_0 20k KLD, TAIL_FUSE=1 check, and d0..d128k decode + pp2048 ABBA.
+- **Receipt:** EIR@`925c0609b`.
