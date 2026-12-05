@@ -612,3 +612,11 @@
 - **Wave 28E (Codex Sol, `wave28_e_incr_qsa.diff`) compiled cleanly** (4 TUs). CPU tests PASS with `LLAMA_QSA_INCR_INPUT` default, `=0`, and `=1`; output byte-identical through 1M cells. The diff adds O(1) incremental `set_input_qsa` (opt-in `LLAMA_QSA_INCR_INPUT=1`), eliminating the per-decode-token CPU scan and full H2D upload: ~2.5 MB/tok at d128k, ~20 MB/tok at 1M.
 - **Wave 29F (Claude Opus, high) launched** on `qwen4-hc-fuse.cu`, targeting `mix8<Q8_0>` (289 GB/s, 621 us/tok) and `cmix8<BF16>` (443 GB/s, 764 us/tok) to push Q4 short- and long-ctx decode toward Q3.6 parity. No MI210 gate result yet.
 - **Receipt:** EIR@`f271affdf`.
+
+## Wrap-Up #66 — Wave 29B/29C Compiled; Wave 29E Launched; Wave 29G Launched on concat_non_cont (EIR@1b830c4a9)
+
+- **Wave 29B (Opus + Sonnet, `wave29_b_qsa_prefill.diff`, 432 lines) compiled cleanly** across all 10 F16+Q8_0 variants with 0 spills / 0 scratch; G=8 occ 3 for both F16 and Q8_0. Adds `GGML_HIP_QSA_PREFILL_W29B=1` (n_tokens>=16) with LDS-shared K/V across 8 Q heads.
+- **Wave 29C (EIR@`45bd5ff1f`) compiled with 0 spills**: QSA prefill score expand + transpose + mask fusion. Estimated ~46 GiB/chunk of traffic at d128k.
+- **Wave 29E launched** (12-bit prefill top-k).
+- **Wave 29G (Claude Opus) launched**, attacking `concat_non_cont<unsigned int, 0>` (35.5–36.8 ms pp2k / 180–235 ms pp24k on both Q4 and Q3.6).
+- **Receipt:** EIR@`1b830c4a9`.
