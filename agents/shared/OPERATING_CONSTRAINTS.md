@@ -302,6 +302,17 @@ for the same tree is a defect the moment the second one exists.
   upstream mid-cycle, inside a candidate, or on a frozen tree, and no session rebases its own
   branches onto upstream. Work left outside the promoted champion is forward-ported onto the
   rebased base afterwards, one feature per commit.
+- **The champion is one named branch, read by tools, never recalled** (operator 2026-12-04).
+  For `llama.cpp` it is `champion/llama-cpp`; the name and the gate list live in
+  `dashboard/data/champion_policy.json`. The candidate is the tip of that branch and nothing
+  else. It advances only by a merge into it, or by `scripts/kernel/champion.py adopt <branch>`
+  for a unify branch that already contains it; `adopt` fast-forwards and refuses a sibling. A
+  dated unify or track branch is a lane until then. Gate results and measured cells are
+  commit-bound receipts written by `champion.py receipt` / `cell`; a gate counts only at the
+  exact commit the branch points at, so every advance resets the gates. Promotion requires
+  `champion.py verify` to exit 0, and after promotion the branch is reseeded with
+  `champion.py adopt <new production branch>`. Never record candidate identity or gate status
+  in a hand-edited file; `/loop` reads the branch and the receipts live.
 - **Enforced in code, not memory**: `autokernel.loop.run` refuses to start if its worktree or
   anchor provenance disagrees with the champion branch tip. Do not bypass or weaken that
   refusal; a run that cannot prove its anchor is the champion is run 18/19/20 again.

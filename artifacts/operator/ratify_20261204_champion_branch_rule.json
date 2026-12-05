@@ -1,0 +1,16 @@
+{
+  "schema": "epyc.operator_ratification.v1",
+  "id": "RATIFY-20261204-CHAMPION-BRANCH-RULE",
+  "mode": "apply",
+  "operator": "Daniele",
+  "timestamp_utc": "2026-12-05T02:19:40Z",
+  "targets": {
+    "operating_constraints": {
+      "path": "/mnt/raid0/llm/worktrees-cow/worktrees/root-kernel-candidate-page-20261204/agents/shared/OPERATING_CONSTRAINTS.md",
+      "status": "applied",
+      "before_sha256": "3f75ac7601ba01b3514e3bfd8fc805dbdec604961a0910fbf5776f0500244ec6",
+      "after_sha256": "76ff33f5b451ee010d0cd008026a31c22ebe3bb6d16ef87a91369f961964ab40",
+      "added_text": "- **The champion is one named branch, read by tools, never recalled** (operator 2026-12-04).\n  For `llama.cpp` it is `champion/llama-cpp`; the name and the gate list live in\n  `dashboard/data/champion_policy.json`. The candidate is the tip of that branch and nothing\n  else. It advances only by a merge into it, or by `scripts/kernel/champion.py adopt <branch>`\n  for a unify branch that already contains it; `adopt` fast-forwards and refuses a sibling. A\n  dated unify or track branch is a lane until then. Gate results and measured cells are\n  commit-bound receipts written by `champion.py receipt` / `cell`; a gate counts only at the\n  exact commit the branch points at, so every advance resets the gates. Promotion requires\n  `champion.py verify` to exit 0, and after promotion the branch is reseeded with\n  `champion.py adopt <new production branch>`. Never record candidate identity or gate status\n  in a hand-edited file; `/loop` reads the branch and the receipts live.\n"
+    }
+  }
+}
