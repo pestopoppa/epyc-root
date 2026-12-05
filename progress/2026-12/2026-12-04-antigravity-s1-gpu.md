@@ -765,3 +765,18 @@
 - **Cold mixed prefill+decode** with `--prefill-budget-decoding 64 --prefill-budget-target-ms 20` (np=4 @ 32k): 33.31/slot = 133.24 agg (3.01x vs old 44.2 agg).
 - **Pending:** apples-to-apples Q3.6 steady-state 32k/64k/128k is running in task-3450.
 - **Receipt:** EIR@`dfda4bec9`.
+
+## Wrap-Up #84 — Apples-to-Apples Steady-State Concurrent Long-Context Showcase: Qwen4 vs Qwen3.6 on Super-Champion `6ed192bfc` (EIR@78dce5141)
+
+- **task-3450 DONE:** 32k/64k/128k, np=1/4/8 + mixed-budget, BOTH Qwen4 and Qwen3.6 on `6ed192bfc` (synced & built on W1 & W2).
+- **Q4 cold mixed prefill+decode** (`--prefill-budget-decoding 64 --prefill-budget-target-ms 20`):
+  - np=4 @ 32k: 33.31/slot = 133.24 agg (3.01x vs old 44.2).
+  - np=8 @ 32k: 19.51/slot = 156.04 agg (3.65x vs old 42.8).
+- **Q4 vs Q3.6 Q8_0-KV np=1 scaling (32k -> 64k -> 128k):**
+  - Q4: 108.00 -> 106.87 -> 106.66 t/s (-1.2%).
+  - Q3.6: 180.91 -> 169.51 -> 134.61 t/s (-25.6%).
+- **Q3.6 Q8_0-KV concurrent steady:**
+  - np=4 @ 32k: 70.11/slot = 280.45 agg (wall_agg 252.3).
+  - np=8 @ 32k: wall_agg 324.4 (min 47.47/slot).
+  - np=4 @ 64k: wall_agg 295.3 (min 85.36/slot); 1 early-EOS slot in each of the 32k/64k runs noted above.
+- **Receipt:** EIR@`78dce5141`.
