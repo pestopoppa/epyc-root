@@ -701,3 +701,12 @@
 - **4-for-4 Wave 30 compile-checked diffs ready:** 30A (T=2..8 QSA score), 30B (`combine_w30`, occ 8), 30C (multi-seq incremental QSA), 30D (norm+rope_multi_128, -40 launches).
 - **Mega Wave 29 MI210 live checkpoint:** Wave 29H (Q8_0-KV dp4a, occ 2->4) already +3.8% at d128k (65.67 -> 68.18 t/s), measured under the init_update bug. pp2048 matrix streaming now.
 - **Receipt:** EIR@`066ff1874`.
+
+## Wrap-Up #77 — Mega Wave 29 MI210 Gate: pp2048 Prefill Gains on Q4 and Q3.6; 20k KLD Bisect Started (EIR@d14b61cef)
+
+- **task-3298 Mega Wave 29 MI210 gate PASS for pp2048 prefill.**
+- **Q4 F16 pp2048:** d0=3274.59 (+5.6%), d8k=2745.70 (+11.3%, via 29A-R2 RATIO=1; MFMA=1 is slower), d32k=2572.87 (+15.3% vs pre-W28), d64k=2376.88 (+20.1%, faster than Q3.6), d128k=2068.04 (+15.5%, +79.6% faster than Q3.6).
+- **Q4 Q8_0 pp2048:** d0=3250.23 (+6.8%), d32k=2497.60 (+19.5%), d64k=2311.55 (+20.0%), d128k=2022.71 (+35.4%, +45.6% faster than Q3.6 Q8_0).
+- **Q3.6 F16 pp2048 (29G+29I):** d0=3724.38 (+46 t/s), d32k=2840.44, d128k=1602.60 t/s.
+- **Open:** Q4 20k KLD (95.38%) bisect across 29B/29C/29E/28E now, before fixing the 1-line init_update idxk_reset bug and stacking Wave 30.
+- **Receipt:** EIR@`d14b61cef`.
