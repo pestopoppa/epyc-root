@@ -649,3 +649,10 @@
 - **MI210 Wave 28 (task-3191) also boosted Q4 F16-KV prefill:** pp2048 @ d65536 2100.68 -> 2142.81 t/s (+2.0%); d131072 1785.28 -> 1849.63 t/s (+3.6%).
 - **Wave 29F (Opus) compiled `cand.o` for `qwen4-hc-fuse.cu`;** Sonnet finisher (task-3279) is packaging `wave29_f_hc_w29f.diff` now.
 - **Receipt:** EIR@`3ac8d885a`.
+
+## Wrap-Up #71 — Wave 29F Compiled Clean (HC Grid-Barrier Removal); 10-for-10 Wave 29 Stack; Wave 28C Check (EIR@60f302e56)
+
+- **Wave 29F (Opus + Sonnet, `wave29_f_hc_w29f.diff`, `GGML_HIP_Q4_HC_W29F=1`) compiled cleanly** (0 spills / 0 scratch, 298 lines). Removes the grid-counter barrier in `qwen4-hc-fuse.cu` via tagged-slot down->up pipelining: cmix8<BF16> VGPR 96 -> 72, occupancy 5 -> 7 (+40%); mix8<Q8_0> VGPR 86 -> 80, occupancy 5 -> 6 (+20%).
+- **10-for-10 Wave 29 clean sweep:** all 10 diffs (28E, 29A-R2, 29B, 29C, 29D, 29E, 29F, 29G, 29H, 29I) stack cleanly with zero conflicts on top of Wave 28.
+- **Wave 28C (opt-in BF16 -> Q8 HC) MI210 decode check:** only +0.6..0.9 t/s at d32k..128k, at 95.88% same-top-p; this is a lossy trade-off, not a bit-exact win.
+- **Receipt:** EIR@`60f302e56`.
