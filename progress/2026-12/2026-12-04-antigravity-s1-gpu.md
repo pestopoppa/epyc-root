@@ -492,3 +492,11 @@
 - **100.0% PASS (1,732/1,732)** across all touched ops: TOPK_QSA 4/4, LIGHTNING_INDEXER 96/96, GATED_DELTA_NET 329/329, RMS_NORM 21/21, ROPE 428/428 (certifies Wave 18E+19C powf hoists), MUL_MAT_ID 854/854 (certifies Wave 18A+19C MoE).
 - **FLASH_ATTN_EXT:** 4,289/4,326 PASS. All D=256/GQA/Q36/Q4 tests pass; 37 borderline ERR 0.0007-0.0010 (> 0.0005) sit on untouched hsk=192/hsv=128 MLA. Zero fattn* files modified since 1de00aa9b.
 - **Now gating Wave 20A** (512T upfront-load Q4 `combine_w20a`; 67 VGPRs, 0 spills) and **Wave 20B** (256T 128-up-WG + 2-stage prefetch Q4HC; 94/86 VGPRs, occ=5, 0 spills) on MI210.
+
+## Wrap-Up #53 — S1 MI210 Waves 20A/20B DECLINED & REVERTED at champion a98fb77dd; s1-v12-candidate fast-forwarded; EIR@3d6bc2818
+
+- **Wave 20A** (`k_q4_moe_shexp_hc_combine_w20a`, 512T, 1..8 WG): 1WG +124 us/tok; 4/8WG tied `146.21` vs `146.22` t/s. P8/KLD/greedy parity PASS.
+- **Wave 20B** (`k_q4hc_mix20b`, 128-up-WG 256T): `1501.1` vs `1400.1` us/tok, -1.3 t/s from 512 KB->1 MB partial traffic. P8/KLD/greedy parity PASS.
+- **Decision:** Waves 20A and 20B both DECLINED & REVERTED cleanly at champion `a98fb77dd`.
+- **Branch:** fast-forwarded `s1-v12-candidate-20261204` `c52182442..a98fb77dd`; both S1 worktrees synced at Unified v12 Champion `a98fb77dd`.
+- **Receipt:** EIR@`3d6bc2818` (`data/s1-qwen4-hip-fuse/wave20ab_decline_20261205.json`).
