@@ -667,3 +667,11 @@
   - Q3.6 F16 d1k=211.33 (**all-time record**); Q3.6 Q8_0 d32k=185.08, d128k=152.98 (**all-time record**).
 - **Mega Wave 29 MI210 build + gate launched on W1:** all 10 diffs (28E, 29A-R2, 29B, 29C, 29D, 29E, 29F, 29G, 29H, 29I) on top of 83a71a59f.
 - **Receipt:** EIR@`81cd03d0a`.
+
+## Wrap-Up #73 — Mega Wave 29 Gates PASS on 83a71a59f; Wave 30A/30C Launched (EIR@b135db533)
+
+- **Mega Wave 29 (all 10 diffs on `83a71a59f`):** built cleanly on first shot. Passed MI210 backend-ops & canary gates: CONCAT (incl. 20 new GDN tests) OK, SSM_CONV OK, TOP_K OK, P8 8/8 PASS. KLD & tg/pp ABBA running now (task-3298).
+- **Wave 30A (Codex Sol):** compiled cleanly (0 spills / 0 scratch, 99 matcher checks PASS). `wave30_a.diff` extends Wave 28D QSA score fusion to T=2..8.
+- **Finding:** Wave 28E currently rejects multi-sequence np=4/8 batches.
+- **Wave 30C (Codex Sol) launched:** extends Wave 28E O(1) incremental `set_input_qsa` to multi-sequence np=4/8 concurrent long-context serving.
+- **Receipt:** EIR@`b135db533`.
