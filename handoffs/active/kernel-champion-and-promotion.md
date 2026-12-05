@@ -260,6 +260,17 @@
 - [x] **C27-R7-UNIFIED-FOLD** [inference] Fold S1 GPU branch (experimental/c27r6-s1-gpu-bw-20261201) and S2 CPU branch (fork/experimental/c27r6-s2-cpu-bw-20261201, 0 overlapping files) into unified C27-r7 CPU+GPU kernel stores and serving-config. ✓ 2026-12-03 DONE / SUPERSEDED BY `production-consolidated-v11` (`32a68f07aa52a7ece99bcccd365119071bb7feea` / `b10944`, `-DLLAMA_LLGUIDANCE=ON`): 0-conflict merge of S1 `C27-r20-GPU` (`48b191b4c`) + S2 `C27-r7-cpu-final` (`d8e3ccea4`), minted `{cpu,gpu}-20261203-32a68f07a-v11/bin` (`223/223` + `224/224` `SHA256SUMS`), `verify_llama_cpp.sh` + `verify_kernel_store.sh` + `verify_serving.sh` PASS, `check_hip_kernel_resources` `7281/7281` `0` violations, `test-c27r6-champion-defaults` `178/178` PASS, and serving configs (`C27-r20-gpu.serving-config.json` + `C27-r7-cpu.serving-config.json`) promoted directly into `model_registry.yaml` via `artifacts/operator/v11-ratification-package-20261203-32a68f07a.json` (`epyc-inference-research` `819143ac8` + `d7ecadb26`, `epyc-orchestrator` `ab2f9aa3`).
       · done when: Unified C27-r7 {cpu,gpu} stores minted with SHA256SUMS, verify_ggml_linkage PASS, check_hip_kernel_resources 0 violations, test-c27r6-champion-defaults PASS, and C27-r7.serving-config.json filed.
       · gate: none        · inputs: `docs/reference/kernel-manifests/serving-configs/C27-r7-cpu.serving-config.json` `handoffs/active/kernel-champion-and-promotion.md`
+- [ ] **CH-CPU-GATE-TIP** [inference] Re-run the CPU gate on champion/llama-cpp at its current tip and record it with scripts/kernel/champion.py receipt --gate cpu-gate
+      · done when: python3 scripts/kernel/champion.py status shows cpu-gate pass with covers_head true
+      · gate: none
+      · owner: S2
+- [ ] **CH-NOREG-GATE-TIP** [inference] Run the no-regression gate (GPU and CPU vs production v11) on the champion/llama-cpp tip and record it with champion.py receipt --gate no-regression
+      · done when: python3 scripts/kernel/champion.py verify exits 0
+      · gate: none
+      · owner: S1
+- [ ] **CH-RATIFY-COMMIT-HINT** [non-inference] Make operator ratify scripts print a commit command that names only paths that differ from HEAD
+      · done when: a ratify script whose own file is already committed prints a commit_paths.py command that commit_paths.py accepts
+      · gate: none
 
 ## Track: cpu-fused-decoder-blocks
 
