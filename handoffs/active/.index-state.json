@@ -4584,7 +4584,7 @@
       },
       "closed_48h": 3,
       "closed_7d": 42,
-      "followup_48h": 1,
+      "followup_48h": 0,
       "followup_7d": 15,
       "intake_48h": 0,
       "intake_7d": 17,
@@ -4672,7 +4672,7 @@
           "title": "[inference] Zero unused size-1 dimension strides (`for (int i = 1; i < 4; ++i) { if (cne[i]==1) \u2026",
           "ts": "2026-12-03T15:35:06+00:00",
           "via": "handoffs(rocm): add BINBCAST-SIZE1-STRIDE-1 backlog item",
-          "window_48h": true
+          "window_48h": false
         },
         {
           "date": "2026-12-02",
