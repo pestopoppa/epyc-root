@@ -213,8 +213,8 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-05T15:58:00Z",
-  "head_sha": "05f01e8cbb82f810bfddfb491add8d3e50f70269",
+  "generated_at": "2026-12-05T16:02:59Z",
+  "head_sha": "c98cf8241ecf156740f4e9047b1b9f18b3a75cc3",
   "inflow_summary": {
     "churn_48h": 322,
     "churn_7d": 1149,
@@ -233,7 +233,7 @@
     "closed_48h": 198,
     "closed_7d": 971,
     "followup_48h": 72,
-    "followup_7d": 151,
+    "followup_7d": 150,
     "intake_48h": 20,
     "intake_7d": 143,
     "retired_churn_48h": [
@@ -3522,7 +3522,7 @@
         "closed_48h": 0,
         "closed_7d": 18,
         "followup_48h": 0,
-        "followup_7d": 3,
+        "followup_7d": 2,
         "intake_48h": 0,
         "intake_7d": 3,
         "open_followup_backed": 63,
@@ -3618,15 +3618,6 @@
             "title": "DCP-6-AP \u2014 deploy attestation + inference gate: launch-code provenance is satisfied (server_laun\u2026",
             "ts": "2026-12-01T04:45:05+00:00",
             "via": "wrap-up #21: close 6 boxes (1287->1281) + C27-r2 lossles",
-            "window_48h": false
-          },
-          {
-            "date": "2026-11-28",
-            "id": "AP-W66-PRESERVE-QUALITY",
-            "intakes": [],
-            "title": "[inference] Grade natural A3B continuations under matched preserved and original history before \u2026",
-            "ts": "2026-11-28T15:59:38+00:00",
-            "via": "Prioritize C22 N10 qualification and file A3B serving qu",
             "window_48h": false
           }
         ],
