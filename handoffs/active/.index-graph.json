@@ -213,15 +213,15 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-05T00:32:53Z",
-  "head_sha": "2832c2da921747743e22c6b02d1d93de17c314da",
+  "generated_at": "2026-12-05T00:39:07Z",
+  "head_sha": "70b66c23556f67665a852873ffa18b93063e3966",
   "inflow_summary": {
-    "churn_48h": 388,
+    "churn_48h": 387,
     "churn_7d": 1150,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 99,
-      "ticked": 246,
+      "ticked": 245,
       "transferred_folded": 43
     },
     "churn_breakdown_7d": {
@@ -230,7 +230,7 @@
       "ticked": 687,
       "transferred_folded": 43
     },
-    "closed_48h": 246,
+    "closed_48h": 245,
     "closed_7d": 972,
     "followup_48h": 69,
     "followup_7d": 152,
@@ -2579,12 +2579,12 @@
       "handoff": "quantization-and-low-bit.md",
       "id": "INF-80",
       "inflow": {
-        "churn_48h": 7,
+        "churn_48h": 6,
         "churn_7d": 37,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 6,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2593,7 +2593,7 @@
           "ticked": 36,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
+        "closed_48h": 5,
         "closed_7d": 36,
         "followup_48h": 0,
         "followup_7d": 3,
@@ -2663,7 +2663,7 @@
             "kind": "ticked",
             "sha": "bc703ac4e7f3add837bccff03cc397254c8bd2d0",
             "text": "[inference] Re-evaluate `IQ4_KT` trellis quantization vs `Q4_K_M` and `IQ4_NL` in `/mnt/raid0/ll\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-02",

@@ -3346,12 +3346,12 @@
       "closed_in_file": 37,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 7,
+        "churn_48h": 6,
         "churn_7d": 37,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 6,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3360,7 +3360,7 @@
           "ticked": 36,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
+        "closed_48h": 5,
         "closed_7d": 36,
         "followup_48h": 0,
         "followup_7d": 3,
@@ -3430,7 +3430,7 @@
             "kind": "ticked",
             "sha": "bc703ac4e7f3add837bccff03cc397254c8bd2d0",
             "text": "[inference] Re-evaluate `IQ4_KT` trellis quantization vs `Q4_K_M` and `IQ4_NL` in `/mnt/raid0/ll\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-02",

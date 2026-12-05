@@ -395,3 +395,10 @@
 - **Gates:** P8 `8/8` PASS. Q36 10k KLD `-0.000000` (100.000% Same top p, max 0.000065). Q4 5k KLD `-0.000000` (100.000% Same top p, max 0.000058). T=1 greedy 32-tok parity EXACT_PASS on Q36 and Q4.
 - **Perf (Q36):** launches/tok `34,246 -> 32,296` (-30.0). GDN projections `62.63 -> 58.06 ms` (-71.4 us/tok). llama-bench tg128 d=0 `196.42-196.92 t/s` (vs 191.33-195.76 OFF); d=1024 `198.04-198.56 t/s`. Whole-model effective HBM BW `648.3 GB/s` = 51.9% of MI210 1,250 GB/s ceiling.
 - **Q4:** already merges wqkv_z at load time, so W16B already ran 4-way (23.46 us); no change from 17A.
+
+## Wrap-Up #40 — S1 MI210 Wave 17E/17G Declines + Wave 17D/17F Diagnostics; EIR@d3e19f6fd
+
+- **Wave 17E DECLINED & REVERTED** to `a61802472`: deferred S_new store + CTAS=1 A/B on `gdn_sublayer_cuda`. Gates: P8/KLD `-0.000000`, greedy EXACT_PASS. Cut gdn 14.02 -> 12.83 us (326.9 GB/s) and lifted Q36 d=0 to 198.27 t/s, BUT spilled L2 writeback backpressure onto the following `ssm_out` (+0.77 ms) and regressed Q4 (-0.7 to -1.2 t/s).
+- **Wave 17G DECLINED pre-GPU:** disassembly confirmed `aiter::topksoftmax_4x256x8` is already 1-wave / 0-LDS / 24-VGPR hand-tuned GCN ASM; no standalone `topksoftmax_256x8` gain.
+- **Wave 17D (T=4 batched/MTP profile):** Q4 T=4 time 29.6% in `k_q4hc_mix6` (Q8_0 69.0 us = 65.1 GB/s = 5.2% of ceiling; BF16 58.9 us = 143.5 GB/s). Q36 T=4 time 22.6% in unfused `mul_mat_vec_q` + prequant.
+- **Wave 17F root cause:** Q4 346.4 us/tok mid-graph dead GPU idle gap = CPU-side `get_rows` on the 10.7 GiB IQ4_NL `per_layer_tok_embd` between layer 0 MoE and layer 1 PLE. Zero-VRAM host-input fix (Wave 17F-Fix) now gating on MI210.
