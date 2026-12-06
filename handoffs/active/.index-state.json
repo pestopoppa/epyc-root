@@ -1595,22 +1595,22 @@
       "closed_in_file": 54,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 67,
+        "churn_48h": 4,
+        "churn_7d": 70,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 16,
           "removed_declined": 4,
-          "ticked": 47,
+          "ticked": 50,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 63,
+        "closed_48h": 4,
+        "closed_7d": 66,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 6,
@@ -1618,6 +1618,33 @@
         "open_followup_backed": 24,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-06",
+            "dest": null,
+            "id": "AMD-AI-LAB-EXPORTER-LEVER-DRIFT-1",
+            "kind": "ticked",
+            "sha": "85753031ff7fd82844141fa4eedd6177c9e653ae",
+            "text": "[non-inference] Fix the AMD AI Lab exporter drift before adding any lever field: `data/serving_s\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-06",
+            "dest": null,
+            "id": "AMD-AI-LAB-TRACE-RECEIPTS-1",
+            "kind": "ticked",
+            "sha": "85753031ff7fd82844141fa4eedd6177c9e653ae",
+            "text": "[non-inference] Preserve the per-dispatch rocprofv3 traces behind launch-count lever rows before\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-06",
+            "dest": null,
+            "id": "AMD-AI-LAB-CHAIN-TIMELINE-1",
+            "kind": "ticked",
+            "sha": "85753031ff7fd82844141fa4eedd6177c9e653ae",
+            "text": "[non-inference] Add an optional `levers[].chain_timeline` (schema `amd-ai-lab.chain_timeline.v1`\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-06",
             "dest": null,
@@ -1661,33 +1688,6 @@
             "kind": "ticked",
             "sha": "684c3b512093539eda3707c6e143b4c62ebaa049",
             "text": "O8: Orchestrator CI, honest gates, and the ni63 pin design (operator decision 2026-10-24) [A6-04\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-04",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "1868cf3c0f0ed38836301604ad2742e298c86937",
-            "text": "AUTOFILE-PATH-RECONCILE \u2014 reconcile the keeper auto-file and rowflow2 file_step filing paths int\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-04",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "1868cf3c0f0ed38836301604ad2742e298c86937",
-            "text": "TOKEN-AUDIT-6-PER-ROW-ACCOUNTING \u2014 per-row token accounting at filing (audit docs/reports/coordi\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-04",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "1868cf3c0f0ed38836301604ad2742e298c86937",
-            "text": "LOOP-38 \u2014 tmux-based Codex liveness and nudge, replacing channel files. ws58 reached the idle \"G\u2026",
             "window_48h": false
           }
         ],
@@ -1767,22 +1767,22 @@
       "closed_in_file": 25,
       "guarded": 1,
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 26,
+        "churn_48h": 1,
+        "churn_7d": 27,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 1,
           "removed_declined": 1,
-          "ticked": 24,
+          "ticked": 25,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 25,
+        "closed_48h": 1,
+        "closed_7d": 26,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -1790,6 +1790,15 @@
         "open_followup_backed": 23,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-06",
+            "dest": null,
+            "id": "EV-TTC-ADOPTION-RECEIPT-1",
+            "kind": "ticked",
+            "sha": "85753031ff7fd82844141fa4eedd6177c9e653ae",
+            "text": "[non-inference] Add a test-time-compute adoption rule and receipt fields to the eval tower: any \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-04",
             "dest": null,
@@ -1852,15 +1861,6 @@
             "sha": "8f08a9b38bcec86533342aeeb188b759df14cf6c",
             "text": "[non-inference] Audit ABBA and P-KLD-1 receipt generators and eval scorers across epyc-inference\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-01",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "e5a6595f1f5176f31e19fef8968429b810eca5e2",
-            "text": "EV-15a \u2014 Clean-room port of the eight read-out formulas. Implement mode, mean, rounded mean, Abs\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -1918,7 +1918,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-04",
+      "last_advanced": "2026-12-06",
       "open": 28,
       "owner_index": "research-evaluation-index.md",
       "prune": {
@@ -1937,22 +1937,22 @@
       "closed_in_file": 51,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 64,
+        "churn_48h": 1,
+        "churn_7d": 65,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 12,
           "removed_declined": 9,
-          "ticked": 31,
+          "ticked": 32,
           "transferred_folded": 12
         },
-        "closed_48h": 0,
-        "closed_7d": 43,
+        "closed_48h": 1,
+        "closed_7d": 44,
         "followup_48h": 0,
         "followup_7d": 26,
         "intake_48h": 6,
@@ -1960,6 +1960,15 @@
         "open_followup_backed": 74,
         "open_intake_backed": 20,
         "recent_churns": [
+          {
+            "date": "2026-12-06",
+            "dest": null,
+            "id": "HARNESS-ADAPTER-ADOPT-ARTIFACT-AUDIT-1",
+            "kind": "ticked",
+            "sha": "85753031ff7fd82844141fa4eedd6177c9e653ae",
+            "text": "[non-inference] Audit the published harness-adapter artifacts before any adopt decision: from th\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-03",
             "dest": null,
@@ -2021,15 +2030,6 @@
             "kind": "transferred_folded",
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "REPL-EMB-2.11 - run the package gates that need no quiet host (correctness class, any window; pa\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "transferred_folded",
-            "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
-            "text": "REPL-EMB-2.12 - EG2 throughput, decode interference and memory in the v11 full-stack window. G-T\u2026",
             "window_48h": false
           }
         ],
@@ -2140,7 +2140,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-03",
+      "last_advanced": "2026-12-06",
       "needs_owner": 1,
       "open": 93,
       "owner_index": "user-facing-harness-index.md",
@@ -3328,22 +3328,22 @@
       "closed_in_file": 38,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 37,
+        "churn_48h": 1,
+        "churn_7d": 38,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 36,
+          "ticked": 37,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 36,
+        "closed_48h": 1,
+        "closed_7d": 37,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 3,
@@ -3351,6 +3351,15 @@
         "open_followup_backed": 14,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-06",
+            "dest": null,
+            "id": "EXL3-SAGE-KHIST-FIXTURE-1",
+            "kind": "ticked",
+            "sha": "85753031ff7fd82844141fa4eedd6177c9e653ae",
+            "text": "[non-inference] Read the safetensors headers of the two public SAGE-EXL3 Qwen4-35B-A3B packs (4.\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-03",
             "dest": null,
@@ -3412,15 +3421,6 @@
             "kind": "ticked",
             "sha": "bc703ac4e7f3add837bccff03cc397254c8bd2d0",
             "text": "[inference] Re-evaluate `IQ4_KT` trellis quantization vs `Q4_K_M` and `IQ4_NL` in `/mnt/raid0/ll\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-02",
-            "dest": null,
-            "id": "POST1129-CPU-QUANT-LADDER",
-            "kind": "ticked",
-            "sha": "ecb559e03b2dd1b9c12eb01886bdd48143819004",
-            "text": "[inference] Re-measure the CPU quantization speed-vs-quality ladder (`Q8_0` vs `Q4_K_M` vs `IQ4_\u2026",
             "window_48h": false
           }
         ],
@@ -3505,7 +3505,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-03",
+      "last_advanced": "2026-12-06",
       "open": 20,
       "owner_index": "inference-research-index.md",
       "prune": {
