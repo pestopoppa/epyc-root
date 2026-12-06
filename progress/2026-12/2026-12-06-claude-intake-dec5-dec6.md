@@ -34,3 +34,16 @@ and asked for Stage 4 to run on the host from the Dec 5 session.
 
 - Dec 6 anchor marks: their raw sources were stored only in the cloud container, so on the host they read as
   source-unavailable until re-fetched; the fixed mark writer leaves them untouched.
+
+## Wrap-up: after the filing
+
+- **GPU traces secured (partial work on AMD-AI-LAB-TRACE-RECEIPTS-1).** 107 kernel traces plus 8,812 small context files
+  copied out of `/mnt/raid0/llm/tmp/{s1-q4-fuse,c26-campaign-20261130}` to
+  `/mnt/raid0/llm/state/retained-traces/amd-ai-lab-20261206/`, each decompressed and compared with its original. The copy
+  is on the same disk. Commit and lever mapping and the committed receipt remain open.
+- **Backlog briefs for S1, S2 and S3** drafted from the 35 open boxes (16 / 8 / 11, split by hardware); the operator
+  confirmed them handled.
+- **Follow-ups filed:** TASK-LINT-LANE-ROOT-1 (box lint hard-codes `/workspace`) and INTAKE-DEC6-ANCHOR-REFETCH-1
+  (602 Dec 6 anchors need their sources on the host).
+- **Not filed:** rewriting the 728 block-style anchor marks to the flow form. They are valid YAML, and the next
+  write-marks run converts them.
