@@ -213,25 +213,25 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-06T22:31:55Z",
-  "head_sha": "be4a86e9d2ee1c174db8373ecc861ed06f00b260",
+  "generated_at": "2026-12-06T22:36:50Z",
+  "head_sha": "28dcb69e7ee1dbb1b1661b87e6e0d32a6b95afc0",
   "inflow_summary": {
-    "churn_48h": 17,
-    "churn_7d": 1136,
+    "churn_48h": 18,
+    "churn_7d": 1137,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 17,
+      "ticked": 18,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 285,
       "removed_declined": 135,
-      "ticked": 673,
+      "ticked": 674,
       "transferred_folded": 43
     },
-    "closed_48h": 17,
-    "closed_7d": 958,
+    "closed_48h": 18,
+    "closed_7d": 959,
     "followup_48h": 3,
     "followup_7d": 130,
     "intake_48h": 38,
@@ -1703,37 +1703,46 @@
         "INF-06",
         "INF-50"
       ],
-      "closed": 361,
-      "closed_in_file": 25,
-      "dispatchable": 14,
+      "closed": 362,
+      "closed_in_file": 26,
+      "dispatchable": 13,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "kernel-champion-and-promotion.md",
       "id": "INF-65",
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 25,
+        "churn_48h": 4,
+        "churn_7d": 26,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 20,
+          "ticked": 21,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 20,
+        "closed_48h": 4,
+        "closed_7d": 21,
         "followup_48h": 3,
         "followup_7d": 4,
         "intake_48h": 5,
         "intake_7d": 6,
         "open_followup_backed": 11,
-        "open_intake_backed": 3,
+        "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-06",
+            "dest": null,
+            "id": "FA-VERIFY-P-TAIL-FTZ-PROBE-1",
+            "kind": "ticked",
+            "sha": "28dcb69e7ee1dbb1b1661b87e6e0d32a6b95afc0",
+            "text": "[inference] Probe the suspected softmax-tail flush bias in the default v11 HIP verify attention \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-06",
             "dest": null,
@@ -1795,15 +1804,6 @@
             "kind": "removed_declined",
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "[inference] Complete the signed M1\u2013M5 experimental serving-shape comparisons on the bound full c\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "de051c5b03a9020356f9133cb7643059e5b8b354",
-            "text": "C6-HIP-FA-SHAPES \u2014 HIP FA f16 head sizes 192/320/512/576 unsupported for non-GQA-opt shapes (gqa\u2026",
             "window_48h": false
           }
         ],
@@ -1900,7 +1900,7 @@
       },
       "last_advanced": "2026-12-06",
       "next_action": "production-consolidated-v11 (32a68f07a/b10944) PROMOTED 2026-12-03; close C22-SIGNED-SERVING-MATRIX & remaining post-v11 boxes",
-      "open": 14,
+      "open": 13,
       "priority": 0.9075,
       "priority_basis": {
         "basis": "T5 inference-ready best open item (I): CH-26b - re-measure the DS41-1017 noise floor on 49550eda5 before any DS41 judgement: `gat",
