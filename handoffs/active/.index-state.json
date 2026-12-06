@@ -3040,22 +3040,22 @@
       "frozen": 1,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 20,
+        "churn_48h": 1,
+        "churn_7d": 21,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 18,
+          "ticked": 19,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 18,
+        "closed_48h": 1,
+        "closed_7d": 19,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -3063,6 +3063,15 @@
         "open_followup_backed": 21,
         "open_intake_backed": 15,
         "recent_churns": [
+          {
+            "date": "2026-12-06",
+            "dest": null,
+            "id": "QWEN4-MTP-EHPROJ-PR33702-PORT-1",
+            "kind": "ticked",
+            "sha": "d3896b9cdd976440e0af302e7eef9bf4a3c2bd45",
+            "text": "[inference] Forward-port llama.cpp PR #33702 (merge `a105b1924`; the MTP eh_proj input becomes o\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-04",
             "dest": null,
@@ -3124,15 +3133,6 @@
             "kind": "ticked",
             "sha": "e33d5ca1d008ff408043d38097334dac2d982573",
             "text": "[non-inference, code] Port #32429 attention-mask fixes (prerequisite of #32694). Model: Inkling \u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-01",
-            "dest": null,
-            "id": "INK2-PORT-1c",
-            "kind": "ticked",
-            "sha": "e33d5ca1d008ff408043d38097334dac2d982573",
-            "text": "[non-inference, code] Port #32694 loop arch (`inkling2-loop.cpp`, 48-slot memory filter attn+rec\u2026",
             "window_48h": false
           }
         ],
@@ -3196,7 +3196,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-04",
+      "last_advanced": "2026-12-06",
       "open": 35,
       "owner_index": "research-evaluation-index.md",
       "prune": {

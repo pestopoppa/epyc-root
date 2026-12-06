@@ -213,25 +213,25 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-06T22:42:11Z",
-  "head_sha": "e78eb102736cc96633355faeefaf514303df3a4d",
+  "generated_at": "2026-12-06T22:53:53Z",
+  "head_sha": "d3896b9cdd976440e0af302e7eef9bf4a3c2bd45",
   "inflow_summary": {
-    "churn_48h": 18,
-    "churn_7d": 1137,
+    "churn_48h": 19,
+    "churn_7d": 1138,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 18,
+      "ticked": 19,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 285,
       "removed_declined": 135,
-      "ticked": 674,
+      "ticked": 675,
       "transferred_folded": 43
     },
-    "closed_48h": 18,
-    "closed_7d": 959,
+    "closed_48h": 19,
+    "closed_7d": 960,
     "followup_48h": 3,
     "followup_7d": 130,
     "intake_48h": 38,
@@ -281,7 +281,7 @@
   },
   "nodes": [
     {
-      "age_days": 2,
+      "age_days": 0,
       "archived_closed": 134,
       "blocked": 1,
       "blocked_by": [],
@@ -293,22 +293,22 @@
       "handoff": "model-evaluation-queue.md",
       "id": "EVL-02",
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 20,
+        "churn_48h": 1,
+        "churn_7d": 21,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 18,
+          "ticked": 19,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 18,
+        "closed_48h": 1,
+        "closed_7d": 19,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -316,6 +316,15 @@
         "open_followup_backed": 21,
         "open_intake_backed": 15,
         "recent_churns": [
+          {
+            "date": "2026-12-06",
+            "dest": null,
+            "id": "QWEN4-MTP-EHPROJ-PR33702-PORT-1",
+            "kind": "ticked",
+            "sha": "d3896b9cdd976440e0af302e7eef9bf4a3c2bd45",
+            "text": "[inference] Forward-port llama.cpp PR #33702 (merge `a105b1924`; the MTP eh_proj input becomes o\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-04",
             "dest": null,
@@ -377,15 +386,6 @@
             "kind": "ticked",
             "sha": "e33d5ca1d008ff408043d38097334dac2d982573",
             "text": "[non-inference, code] Port #32429 attention-mask fixes (prerequisite of #32694). Model: Inkling \u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-01",
-            "dest": null,
-            "id": "INK2-PORT-1c",
-            "kind": "ticked",
-            "sha": "e33d5ca1d008ff408043d38097334dac2d982573",
-            "text": "[non-inference, code] Port #32694 loop arch (`inkling2-loop.cpp`, 48-slot memory filter attn+rec\u2026",
             "window_48h": false
           }
         ],
@@ -449,7 +449,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-04",
+      "last_advanced": "2026-12-06",
       "next_action": "Run untruncated 4k/8k MI210 Inkling-2-Mini IQ3_S quality, INK2-INKBLOT-ART/SLOTS & AMSB-C390-1",
       "open": 36,
       "priority": 0.8208,
