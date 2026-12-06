@@ -1842,3 +1842,9 @@ a.bw-cuda-marker:hover {
   background: rgba(245, 158, 11, 0.2);
   border: 1px solid rgba(245, 158, 11, 0.45);
 }
+
+.chain-timeline { width: 100%; max-width: 720px; height: auto; color: inherit; }
+.chain-timeline .ct-label { font-size: 11px; fill: currentColor; }
+.ct-meta { font-size: 12px; opacity: 0.8; }
+.ct-legend { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 11px; opacity: 0.8; }
+.ct-legend i { display: inline-block; width: 9px; height: 9px; margin-right: 4px; }

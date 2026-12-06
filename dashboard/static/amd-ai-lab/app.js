@@ -524,6 +524,49 @@ function renderCatalog() {
     .join("");
 }
 
+function chainTimelineSvg(ct) {
+  if (!ct || !ct.before || !ct.after) return "";
+  const W = 720, L = 70, R = 10, barH = 22, top = 24;
+  const span = Math.max(ct.before.span_us, ct.after.span_us, 1);
+  const sx = (W - L - R) / span;
+  const palette = ["#4c78a8", "#f58518", "#54a24b", "#e45756", "#72b7b2", "#b279a2", "#9d755d", "#eeca3b", "#79706e", "#ff9da6", "#bab0ac"];
+  const colorOf = {};
+  ct.before.kernels.concat(ct.after.kernels).forEach((k) => {
+    if (!(k.name in colorOf)) colorOf[k.name] = palette[Object.keys(colorOf).length % palette.length];
+  });
+  const lane = (data, y, label) => {
+    let out = '<text x="0" y="' + (y + 15) + '" class="ct-label">' + esc(label) + "</text>";
+    data.kernels.forEach((k) => {
+      out +=
+        '<rect x="' + (L + k.start_us * sx).toFixed(1) + '" y="' + y + '" width="' +
+        Math.max(k.dur_us * sx, 0.5).toFixed(1) + '" height="' + barH + '" fill="' + colorOf[k.name] +
+        '"><title>' + esc(k.name) + " \u00b7 " + k.dur_us.toFixed(0) + " us \u00b7 " + k.launches + " launches</title></rect>";
+    });
+    return out;
+  };
+  const yA = top + barH + 18;
+  const xb = L + ct.after.span_us * sx;
+  const xe = L + ct.before.span_us * sx;
+  let svg =
+    '<svg class="chain-timeline" viewBox="0 0 ' + W + " " + (yA + barH + 26) +
+    '" role="img" aria-label="Measured kernel time before vs after">' +
+    lane(ct.before, top, "Before") + lane(ct.after, yA, "After") +
+    '<path d="M' + xb.toFixed(1) + " " + (yA + barH + 6) + "v6H" + xe.toFixed(1) + "v-6" +
+    '" fill="none" stroke="currentColor"/>' +
+    '<text x="' + ((xb + xe) / 2).toFixed(1) + '" y="' + (yA + barH + 24) +
+    '" text-anchor="middle" class="ct-label">saved ' + (ct.saved_us / 1000).toFixed(1) + " ms</text></svg>";
+  const legend = ct.before.kernels
+    .map((k) => '<span><i style="background:' + colorOf[k.name] + '"></i>' + esc(k.name) + "</span>")
+    .join("");
+  return (
+    '<div class="chain-timeline-wrap">' + svg +
+    '<div class="ct-meta">n_windows=' + esc(ct.n_windows) + " (" + esc(ct.window) + ") \u00b7 launches " +
+    ct.before.launches + " \u2192 " + ct.after.launches + " \u00b7 span " + (ct.before.span_us / 1000).toFixed(1) +
+    " \u2192 " + (ct.after.span_us / 1000).toFixed(1) + " ms (measured kernel GPU time)</div>" +
+    '<div class="ct-legend">' + legend + "</div></div>"
+  );
+}
+
 function renderLeverRows(list) {
   return list
     .map(
@@ -549,7 +592,10 @@ function renderLeverRows(list) {
           "<td>" +
           esc(l.gate) +
           "</td>" +
-        "</tr>",
+        "</tr>" +
+        (l.chain_timeline
+          ? '<tr class="chain-timeline-row"><td colspan="6">' + chainTimelineSvg(l.chain_timeline) + "</td></tr>"
+          : ""),
     )
     .join("");
 }
