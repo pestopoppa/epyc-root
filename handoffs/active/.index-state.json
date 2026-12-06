@@ -1182,22 +1182,22 @@
       "closed_in_file": 47,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 56,
+        "churn_48h": 2,
+        "churn_7d": 57,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 10,
           "removed_declined": 6,
-          "ticked": 40,
+          "ticked": 41,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 50,
+        "closed_48h": 2,
+        "closed_7d": 51,
         "followup_48h": 0,
         "followup_7d": 10,
         "intake_48h": 4,
@@ -1205,6 +1205,15 @@
         "open_followup_backed": 5,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-06",
+            "dest": null,
+            "id": "CPU-LOGIT-HASH-DETERMINISM-PROBE-1",
+            "kind": "ticked",
+            "sha": "ca2b2c1ad33caa85884710268644ab750be646cd",
+            "text": "[inference] Build and run a full-logit hash determinism probe on an experimental CPU build (neve\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-06",
             "dest": null,
@@ -1266,15 +1275,6 @@
             "kind": "ticked",
             "sha": "ada904ebd5263d56756e9bd6a8e2c9fe210316d9",
             "text": "CLOSE-6 \u2014 SYNC-16 WAS NOT REACHED BY RETEST-1. Its partial-selection top-k is a real",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "ada904ebd5263d56756e9bd6a8e2c9fe210316d9",
-            "text": "METH-1 \u2014 put the per-(node,thread) OCCUPANCY census into the AK loop's CPU profile stage. The ca\u2026",
             "window_48h": false
           }
         ],
