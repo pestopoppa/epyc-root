@@ -562086,17 +562086,34 @@
   verdict: worth_investigating
   credibility_score: null
   ingested_date: '2026-12-06'
-  verification: stage1-unverified
+  verification: dive-verified
   key_claims:
-  - Mixed-precision EXL3 with per-tensor K values; the SAGE allocation method is unpublished.
-  - Card reports KLD 0.0290 and top-1 93.70% vs BF16 at 4.65 bpw, 21.81 GiB on device.
-  - The BF16 n-gram table stays unquantized and host-resident or streamed.
+  - 'Quality protocol as stated: mean forward KLD 0.0290 and greedy top-1 agreement 93.70% against the Qwen/Qwen4-35B-A3B
+    BF16 source checkpoint, float64 logits, full vocabulary. NOT disclosed: dataset, token count, context length, how the
+    BF16 reference was run (engine), KLD direction convention beyond ''forward'', seeds, or error bars.'
+  - SAGE (per-tensor mixed-K allocation) is unpublished; the card discloses only that tensors use different EXL3 K values
+    read from each trellis tensor. No per-tensor K map, objective, calibration data or search procedure is given.
+  - Device-resident size 23,420,371,996 B (21.81 GiB / 23.42 GB) over 3 trunk shards plus MTP mixer patch; the BF16 n-gram
+    sidecar is 40,960,917,784 B (38.15 GiB), streamed from NVMe by default or held in host RAM with EXL3_NGRAM_STREAM=0, and
+    uses 0 GPU VRAM.
+  - KV cost over the 10 QSA layers plus 1 MTP layer is ~6,195 B/token (Q4), ~11,827 B/token (Q8), 22,528 B/token (FP16), plus
+    ~0.25 GiB GDN/conv state and ~1.5 GiB scratch; 262K context needs ~25.1 GiB (Q4) to ~29.1 GiB (FP16) total VRAM.
+  - The comparison chart (52.6% lower KL than EXLR8, 54.8% vs TensorFold TFQ, 61.5% vs Unsloth Q4_K_XL, 45.9% vs official
+    FP8) is NOT on this card or in the recipe; it exists only in the operator-supplied post. The card contains no comparison
+    to other quants.
   techniques:
-  - per-tensor variable-K trellis allocation
-  - KLD vs BF16 with float64 logits
+  - per-tensor mixed K (bits per weight) EXL3 trellis allocation, method undisclosed
+  - unquantized BF16 hashed n-gram sidecar kept off-GPU (NVMe-streamed or RAM)
+  - KLD/top-1 vs BF16 with float64 logits
   reported_results:
-  - '4.65 bpw: KLD 0.0290, top-1 93.70% (author card)'
-  contradicting_evidence: null
+  - '4.65 bpw SAGE REXL3 of Qwen4-35B-A3B: mean KLD 0.0290, top-1 93.70% vs BF16 (author card; protocol shape incomplete:
+    no dataset/token count)'
+  - 21.81 GiB device-resident, 38.15 GiB host n-gram
+  - author-only, unreproduced; no third-party measurement found
+  contradicting_evidence:
+  - Lane Dec 4 entry reports Q8_0 KLD 0.0359 vs BF16 (20 x 512 tokens, ggml-org card). A 4.65 bpw pack below that figure is
+    not plausible as a same-protocol result and suggests different corpus/length/engine floor; no source states either protocol
+    enough to reconcile.
   cross_references:
     chapters: []
     handoffs:
@@ -562107,8 +562124,250 @@
     - intake-3578
   handoffs_updated: []
   handoffs_created: []
-  notes: 'Stage 1 (2026-12-06, Dec 6 morning brief): claims taken from the operator brief distillation and re-worded; source
-    fetched to disk and title-checked; unverified until dived.'
+  notes: 'Read: hf-sage465 card in full (SAGE section, quality table, KV/hardware table, pack table, upstream Qwen card skimmed);
+    diffed against the 3.27 card; cross-read recipe README, dgx-spark/README, rtx-4090/README at SHA fe2bc98a. Pack revision
+    pinned by recipe: 439827025e0040aeba4bdab40dc3c1bb4892e5e2.'
+  read_depth: FULL
+  lane_head: 5d731fe8a29e7059cf20fdcd9df500a542e95691
+  claim_anchors:
+  - claim_index: 0
+    kind: page-and-quote
+    locator: card / Measured quality
+    quote: Greedy top-1 token agreement and mean forward KL divergence against the `Qwen/Qwen4-35B-A3B` BF16 source checkpoint,
+      float64 logits, full vocabulary.
+    quote_sha256: 9bb13d0500c0db9e07ba0025e99361a2c398dc9412178699f1888b2a03feb9b1
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 17c34a16e6c8551ac399daba80628ac162e3ccf47293828fe584c18dbf32a8d3, found: true}
+    located_by: human
+    verified_by: research-intake/dec06-stage2
+    source_artifact:
+      entry_url: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-4.65bpw
+      requested_url: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-4.65bpw/raw/main/README.md
+      effective_url: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-4.65bpw/raw/main/README.md
+      retrieved_at_utc: '2026-12-06T10:05:03.247060Z'
+      media_type: text/plain
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:17c34a16e6c8551ac399daba80628ac162e3ccf47293828fe584c18dbf32a8d3
+      relative_path: sha256/17/17c34a16e6c8551ac399daba80628ac162e3ccf47293828fe584c18dbf32a8d3.raw
+      raw_sha256: 17c34a16e6c8551ac399daba80628ac162e3ccf47293828fe584c18dbf32a8d3
+      byte_length: 20672
+    source_revision: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-4.65bpw/raw/main/README.md
+  - claim_index: 0
+    kind: page-and-quote
+    locator: card / Measured quality table
+    quote: '| Top-1 Agreement | 93.70% | | Mean KLD | 0.0290 |'
+    quote_sha256: 07a7c2443fbfccb56bee70b2669744cd9b183c9bb828cfe028592901cd194a2b
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 17c34a16e6c8551ac399daba80628ac162e3ccf47293828fe584c18dbf32a8d3, found: true}
+    located_by: human
+    verified_by: research-intake/dec06-stage2
+    source_artifact:
+      entry_url: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-4.65bpw
+      requested_url: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-4.65bpw/raw/main/README.md
+      effective_url: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-4.65bpw/raw/main/README.md
+      retrieved_at_utc: '2026-12-06T10:05:03.247060Z'
+      media_type: text/plain
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:17c34a16e6c8551ac399daba80628ac162e3ccf47293828fe584c18dbf32a8d3
+      relative_path: sha256/17/17c34a16e6c8551ac399daba80628ac162e3ccf47293828fe584c18dbf32a8d3.raw
+      raw_sha256: 17c34a16e6c8551ac399daba80628ac162e3ccf47293828fe584c18dbf32a8d3
+      byte_length: 20672
+    source_revision: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-4.65bpw/raw/main/README.md
+  - claim_index: 1
+    kind: page-and-quote
+    locator: card / header and About SAGE
+    quote: SAGE is our own mixed-precision quantization method for EXL3. The method is not published.
+    quote_sha256: c10ff61bfc24e358eb968e1ff9b2b76a1513e9720d94ab8cb369772ce457190e
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 17c34a16e6c8551ac399daba80628ac162e3ccf47293828fe584c18dbf32a8d3, found: true}
+    located_by: human
+    verified_by: research-intake/dec06-stage2
+    source_artifact:
+      entry_url: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-4.65bpw
+      requested_url: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-4.65bpw/raw/main/README.md
+      effective_url: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-4.65bpw/raw/main/README.md
+      retrieved_at_utc: '2026-12-06T10:05:03.247060Z'
+      media_type: text/plain
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:17c34a16e6c8551ac399daba80628ac162e3ccf47293828fe584c18dbf32a8d3
+      relative_path: sha256/17/17c34a16e6c8551ac399daba80628ac162e3ccf47293828fe584c18dbf32a8d3.raw
+      raw_sha256: 17c34a16e6c8551ac399daba80628ac162e3ccf47293828fe584c18dbf32a8d3
+      byte_length: 20672
+    source_revision: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-4.65bpw/raw/main/README.md
+  - claim_index: 1
+    kind: page-and-quote
+    locator: card / Pack
+    quote: Tensors use different EXL3 `K` values; the kernels read `K` from each trellis tensor at load.
+    quote_sha256: 953c86d527145234ae28411851c554db125d38c8a6e4ffa21805a677d142a020
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 17c34a16e6c8551ac399daba80628ac162e3ccf47293828fe584c18dbf32a8d3, found: true}
+    located_by: human
+    verified_by: research-intake/dec06-stage2
+    source_artifact:
+      entry_url: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-4.65bpw
+      requested_url: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-4.65bpw/raw/main/README.md
+      effective_url: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-4.65bpw/raw/main/README.md
+      retrieved_at_utc: '2026-12-06T10:05:03.247060Z'
+      media_type: text/plain
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:17c34a16e6c8551ac399daba80628ac162e3ccf47293828fe584c18dbf32a8d3
+      relative_path: sha256/17/17c34a16e6c8551ac399daba80628ac162e3ccf47293828fe584c18dbf32a8d3.raw
+      raw_sha256: 17c34a16e6c8551ac399daba80628ac162e3ccf47293828fe584c18dbf32a8d3
+      byte_length: 20672
+    source_revision: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-4.65bpw/raw/main/README.md
+  - claim_index: 2
+    kind: page-and-quote
+    locator: card / Footprint
+    quote: 23,420,371,996 bytes (21.81 GiB / 23.42 GB) device-resident across 3 trunk shards + MTP mixer patch
+    quote_sha256: e7e7a99d0e2be74130cd51fcafa9e0ad422a5ba750f2b9a85debcaaaad793317
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 17c34a16e6c8551ac399daba80628ac162e3ccf47293828fe584c18dbf32a8d3, found: true}
+    located_by: human
+    verified_by: research-intake/dec06-stage2
+    source_artifact:
+      entry_url: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-4.65bpw
+      requested_url: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-4.65bpw/raw/main/README.md
+      effective_url: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-4.65bpw/raw/main/README.md
+      retrieved_at_utc: '2026-12-06T10:05:03.247060Z'
+      media_type: text/plain
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:17c34a16e6c8551ac399daba80628ac162e3ccf47293828fe584c18dbf32a8d3
+      relative_path: sha256/17/17c34a16e6c8551ac399daba80628ac162e3ccf47293828fe584c18dbf32a8d3.raw
+      raw_sha256: 17c34a16e6c8551ac399daba80628ac162e3ccf47293828fe584c18dbf32a8d3
+      byte_length: 20672
+    source_revision: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-4.65bpw/raw/main/README.md
+  - claim_index: 2
+    kind: page-and-quote
+    locator: card / Footprint
+    quote: plus 40,960,917,784 bytes (38.15 GiB / 40.96 GB) unquantized BF16 host-resident `ngram_embedding.safetensors`
+    quote_sha256: 4892ec409c9d24ec3967ac5b5a07e63a6366344f7701ba629bb74ec571648116
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 17c34a16e6c8551ac399daba80628ac162e3ccf47293828fe584c18dbf32a8d3, found: true}
+    located_by: human
+    verified_by: research-intake/dec06-stage2
+    source_artifact:
+      entry_url: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-4.65bpw
+      requested_url: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-4.65bpw/raw/main/README.md
+      effective_url: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-4.65bpw/raw/main/README.md
+      retrieved_at_utc: '2026-12-06T10:05:03.247060Z'
+      media_type: text/plain
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:17c34a16e6c8551ac399daba80628ac162e3ccf47293828fe584c18dbf32a8d3
+      relative_path: sha256/17/17c34a16e6c8551ac399daba80628ac162e3ccf47293828fe584c18dbf32a8d3.raw
+      raw_sha256: 17c34a16e6c8551ac399daba80628ac162e3ccf47293828fe584c18dbf32a8d3
+      byte_length: 20672
+    source_revision: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-4.65bpw/raw/main/README.md
+  - claim_index: 2
+    kind: page-and-quote
+    locator: card / Hardware & KV cache fit
+    quote: streams from NVMe by default (`EXL3_NGRAM_STREAM=0` holds it in host RAM on 64 GB+ RAM hosts)
+    quote_sha256: 1ce1449db0f7c442a755081fb095d0a1c469f90de1b2b25be8b1e38248fd1512
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 17c34a16e6c8551ac399daba80628ac162e3ccf47293828fe584c18dbf32a8d3, found: true}
+    located_by: human
+    verified_by: research-intake/dec06-stage2
+    source_artifact:
+      entry_url: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-4.65bpw
+      requested_url: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-4.65bpw/raw/main/README.md
+      effective_url: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-4.65bpw/raw/main/README.md
+      retrieved_at_utc: '2026-12-06T10:05:03.247060Z'
+      media_type: text/plain
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:17c34a16e6c8551ac399daba80628ac162e3ccf47293828fe584c18dbf32a8d3
+      relative_path: sha256/17/17c34a16e6c8551ac399daba80628ac162e3ccf47293828fe584c18dbf32a8d3.raw
+      raw_sha256: 17c34a16e6c8551ac399daba80628ac162e3ccf47293828fe584c18dbf32a8d3
+      byte_length: 20672
+    source_revision: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-4.65bpw/raw/main/README.md
+  - claim_index: 3
+    kind: page-and-quote
+    locator: card / Hardware & KV cache fit
+    quote: '**~6,195 B/token** (Q4), **~11,827 B/token** (Q8), or **22,528 B/token** (FP16)'
+    quote_sha256: 830202c8dc1ef503e90fbd89c4b6faa0cc4f4c3610762e98fe9fc2da4011df9a
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 17c34a16e6c8551ac399daba80628ac162e3ccf47293828fe584c18dbf32a8d3, found: true}
+    located_by: human
+    verified_by: research-intake/dec06-stage2
+    source_artifact:
+      entry_url: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-4.65bpw
+      requested_url: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-4.65bpw/raw/main/README.md
+      effective_url: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-4.65bpw/raw/main/README.md
+      retrieved_at_utc: '2026-12-06T10:05:03.247060Z'
+      media_type: text/plain
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:17c34a16e6c8551ac399daba80628ac162e3ccf47293828fe584c18dbf32a8d3
+      relative_path: sha256/17/17c34a16e6c8551ac399daba80628ac162e3ccf47293828fe584c18dbf32a8d3.raw
+      raw_sha256: 17c34a16e6c8551ac399daba80628ac162e3ccf47293828fe584c18dbf32a8d3
+      byte_length: 20672
+    source_revision: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-4.65bpw/raw/main/README.md
+  - claim_index: 3
+    kind: page-and-quote
+    locator: card / VRAM table
+    quote: '| 24 GB (e.g. RTX 4090 / 3090) | 21.81 GiB | Up to 64K (Q4 KV) | — |'
+    quote_sha256: 46c887a85e36741baf9c85d0ee141e1f7e8a686856a5eb02737587c675ca3da0
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 17c34a16e6c8551ac399daba80628ac162e3ccf47293828fe584c18dbf32a8d3, found: true}
+    located_by: human
+    verified_by: research-intake/dec06-stage2
+    source_artifact:
+      entry_url: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-4.65bpw
+      requested_url: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-4.65bpw/raw/main/README.md
+      effective_url: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-4.65bpw/raw/main/README.md
+      retrieved_at_utc: '2026-12-06T10:05:03.247060Z'
+      media_type: text/plain
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:17c34a16e6c8551ac399daba80628ac162e3ccf47293828fe584c18dbf32a8d3
+      relative_path: sha256/17/17c34a16e6c8551ac399daba80628ac162e3ccf47293828fe584c18dbf32a8d3.raw
+      raw_sha256: 17c34a16e6c8551ac399daba80628ac162e3ccf47293828fe584c18dbf32a8d3
+      byte_length: 20672
+    source_revision: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-4.65bpw/raw/main/README.md
+  claim_corrections:
+  - claim_index: 0
+    effect: narrowed
+    note: 'PARTIAL: Numbers, reference and logit precision confirmed; dataset, token count and context are absent, so the
+      0.0290 cannot be reproduced or compared like-for-like.'
+  - claim_index: 1
+    effect: unaffected
+    note: 'CONFIRMED: Card says the method is not published and only that K is per-tensor and self-describing; nothing else
+      is disclosed.'
+  - claim_index: 2
+    effect: unaffected
+    note: 'CONFIRMED: Byte counts exact on card; stream-vs-RAM default depends on host (recipe: stream on rtx-4090, RAM on
+      dgx-spark).'
+  - claim_index: 3
+    effect: unaffected
+    note: 'CONFIRMED: 22,528 B/token x 262,144 = 5.50 GiB and 6,195 x 262,144 = 1.51 GiB agree with recipe text; derived by
+      author, not measured per layer in the card.'
+  - claim_index: 4
+    effect: uncertain
+    note: 'NOT-FOUND-IN-SOURCE: No chart, EXLR8, TensorFold or Unsloth comparison appears in either card or the recipe at
+      fe2bc98a; the chart claims cannot be attributed to own-measured vs extended-from-others from sources on disk.'
+  dive_corrections: '2026-12-06: Stage-1 stated KLD/top-1 correctly but omitted that the protocol is incomplete: reference
+    (BF16 source), logits (float64) and vocab (full) are stated; dataset, token count, context length and reference engine
+    are NOT-FOUND-IN-SOURCE. The 4.65 pack is pinned by the recipe at 439827025e0040aeba4bdab40dc3c1bb4892e5e2 (card read
+    at main). Comparison-chart percentages are not on any author source on disk; they remain operator-supplied. Note effective
+    bits: 23.42 GB*8/35e9 params = 5.35 bit, above the named 4.65, so bpw likely excludes unquantized tensors (BF16 MTP, hc,
+    vision, norms); the card does not say (inference, not stated). Dual-hardware: no ROCm/CPU path exists in the author''s
+    stack (fork pinned 63dc3d4, CUDA sm_80+ CoopMK kernels, TabbyAPI). INF-80 already has an in-house EXL3 gfx90a GEMV (EXL3-3a/3b
+    verified live on MI210 2026-12-01), mixed-K MoE dispatch (EXL3-5) and a CPU EXL3 executor; EXL3-4 MFMA prefill is open.
+    So the pack is a real-model fixture and quality target for those, not a runnable artifact today; port cost = a Qwen4 MoE/GDN/QSA
+    graph in the fork plus the BF16 n-gram gather, which needs a read on the host/fork code. Memory fit is easy: 21.81 GiB
+    (4.65) or 16.16 GiB (3.27) resident plus KV of 1.5 GiB (Q4) to 5.5 GiB (FP16) at 262K fits 64 GB HBM2e with large headroom;
+    the 38.15 GiB BF16 n-gram table sits in host RAM of the 1.13 TB EPYC host with no pressure. Zen 5 AVX-512 decode of the
+    trellis is the existing EXL3-6 CPU path (its Qwen3.8-Flash-Next result was a decisive pp5 cost vs UD-IQ4_XS, quantization-and-low-bit.md:L127-128
+    @ 5d731fe).'
+  reader_should_conclude: 'Cite for: byte-exact sizes, KV bytes/token, n-gram sidecar handling, and the existence of a mixed-K
+    EXL3 Qwen4 MoE pack that is a candidate fixture for INF-80. Do NOT cite 0.0290/93.70% as a quality target for GGUF recipes
+    until the corpus, token count and reference engine are known; do NOT cite the chart percentages (not in source); SAGE
+    allocation is not reproducible from disclosed material.'
 - id: intake-3577
   arxiv_id: null
   url: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-3.27bpw
@@ -562126,15 +562385,28 @@
   verdict: worth_investigating
   credibility_score: null
   ingested_date: '2026-12-06'
-  verification: stage1-unverified
+  verification: dive-verified
   key_claims:
-  - Card reports KLD 0.0581 and top-1 91.06% vs BF16 at 3.27 bpw, 16.16 GiB on device.
-  - KV cost is stated per token for Q4 and Q8 cache modes across the QSA layers plus MTP.
+  - At 3.27 bpw the card reports mean KLD 0.0581 and top-1 agreement 91.06% against the BF16 source; the protocol text is
+    word-for-word identical to the 4.65 card (BF16 reference, float64 logits, full vocabulary) and equally lacks dataset,
+    token count and context length.
+  - Device-resident 17,356,915,740 B (16.16 GiB / 17.36 GB); 17,373,854,428 B on disk for trunk plus MTP patch; total safetensors
+    58,334,793,524 B including the same 40,960,917,784 B BF16 n-gram sidecar, which is 0 GPU VRAM.
+  - 'Sized for 24 GB cards at full 262K context: ~19.4 GiB total with Q4 KV, ~20.8 GiB with Q8 KV (card estimate); recipe
+    measures 19,040 MiB loaded on an RTX 4090 with DFlash2 at 262,144 Q4.'
+  - Halving the bits from 4.65 to 3.27 doubles KLD (0.0290 to 0.0581) and costs 2.64 points of top-1 (93.70 to 91.06) under
+    the author's protocol; this is one author-run point pair with no spread.
+  - As on the 4.65 card, K is per-tensor and self-describing on the trellis and SAGE is unpublished; the 3.27 allocation is
+    likewise undisclosed.
   techniques:
-  - per-tensor variable-K trellis allocation
+  - per-tensor mixed K EXL3 at 3.27 bpw, method undisclosed
+  - BF16 n-gram sidecar off-GPU
   reported_results:
-  - '3.27 bpw: KLD 0.0581, top-1 91.06% (author card)'
-  contradicting_evidence: null
+  - '3.27 bpw SAGE REXL3: mean KLD 0.0581, top-1 91.06% vs BF16 (author card, protocol incomplete, unreproduced)'
+  - 16.16 GiB device-resident
+  contradicting_evidence:
+  - Lane Dec 4 ggml-org Q4_K_M KLD 0.1252 (87.9% top-1) vs BF16 on 20 x 512 tokens; the 3.27 bpw pack at 0.0581 would be 2.2x
+    lower at 16.16 GiB vs 21.9 GB resident, but protocols are not shown to match, so the gap is not evidence of superiority.
   cross_references:
     chapters: []
     handoffs:
@@ -562145,8 +562417,197 @@
     - intake-3578
   handoffs_updated: []
   handoffs_created: []
-  notes: 'Stage 1 (2026-12-06, Dec 6 morning brief): claims taken from the operator brief distillation and re-worded; source
-    fetched to disk and title-checked; unverified until dived.'
+  notes: 'Read: hf-sage327 card in full (diffed line-by-line against the 4.65 card; differences are only title, bpw, sizes,
+    metrics, VRAM table, load path); recipe READMEs at fe2bc98a. Pack revision pinned by recipe: 634a808a77c81b984a513bc2d8d42b07b37dfb76.'
+  read_depth: FULL
+  lane_head: 5d731fe8a29e7059cf20fdcd9df500a542e95691
+  claim_anchors:
+  - claim_index: 0
+    kind: page-and-quote
+    locator: card / Footprint
+    quote: '**Top-1 Agreement 91.06%**, **mean KLD 0.0581** against the source BF16 checkpoint.'
+    quote_sha256: 34cecb96e6b73868e5e41562c778633539807537ee8e0e0d4707633b62bcd546
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 1c7313ecc9fa1c9ef4f81efcb3b69dddac5275ece0896eff6895a392e788d83c, found: true}
+    located_by: human
+    verified_by: research-intake/dec06-stage2
+    source_artifact:
+      entry_url: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-3.27bpw
+      requested_url: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-3.27bpw/raw/main/README.md
+      effective_url: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-3.27bpw/raw/main/README.md
+      retrieved_at_utc: '2026-12-06T10:05:03.407111Z'
+      media_type: text/plain
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:1c7313ecc9fa1c9ef4f81efcb3b69dddac5275ece0896eff6895a392e788d83c
+      relative_path: sha256/1c/1c7313ecc9fa1c9ef4f81efcb3b69dddac5275ece0896eff6895a392e788d83c.raw
+      raw_sha256: 1c7313ecc9fa1c9ef4f81efcb3b69dddac5275ece0896eff6895a392e788d83c
+      byte_length: 20731
+    source_revision: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-3.27bpw/raw/main/README.md
+  - claim_index: 0
+    kind: page-and-quote
+    locator: card / Measured quality table
+    quote: '| Top-1 Agreement | 91.06% | | Mean KLD | 0.0581 |'
+    quote_sha256: d8b943e94245ee2ebdd5a9d414793f56a0ca8c164f27fb78849fb3cbbb898400
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 1c7313ecc9fa1c9ef4f81efcb3b69dddac5275ece0896eff6895a392e788d83c, found: true}
+    located_by: human
+    verified_by: research-intake/dec06-stage2
+    source_artifact:
+      entry_url: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-3.27bpw
+      requested_url: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-3.27bpw/raw/main/README.md
+      effective_url: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-3.27bpw/raw/main/README.md
+      retrieved_at_utc: '2026-12-06T10:05:03.407111Z'
+      media_type: text/plain
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:1c7313ecc9fa1c9ef4f81efcb3b69dddac5275ece0896eff6895a392e788d83c
+      relative_path: sha256/1c/1c7313ecc9fa1c9ef4f81efcb3b69dddac5275ece0896eff6895a392e788d83c.raw
+      raw_sha256: 1c7313ecc9fa1c9ef4f81efcb3b69dddac5275ece0896eff6895a392e788d83c
+      byte_length: 20731
+    source_revision: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-3.27bpw/raw/main/README.md
+  - claim_index: 1
+    kind: page-and-quote
+    locator: card / Footprint
+    quote: 17,356,915,740 bytes (16.16 GiB / 17.36 GB) device-resident across 3 trunk shards + MTP mixer patch
+    quote_sha256: 9a4912b01f6a75ac2bcc60424afe2d338ccc8a0e128a84b92b6224f554845861
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 1c7313ecc9fa1c9ef4f81efcb3b69dddac5275ece0896eff6895a392e788d83c, found: true}
+    located_by: human
+    verified_by: research-intake/dec06-stage2
+    source_artifact:
+      entry_url: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-3.27bpw
+      requested_url: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-3.27bpw/raw/main/README.md
+      effective_url: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-3.27bpw/raw/main/README.md
+      retrieved_at_utc: '2026-12-06T10:05:03.407111Z'
+      media_type: text/plain
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:1c7313ecc9fa1c9ef4f81efcb3b69dddac5275ece0896eff6895a392e788d83c
+      relative_path: sha256/1c/1c7313ecc9fa1c9ef4f81efcb3b69dddac5275ece0896eff6895a392e788d83c.raw
+      raw_sha256: 1c7313ecc9fa1c9ef4f81efcb3b69dddac5275ece0896eff6895a392e788d83c
+      byte_length: 20731
+    source_revision: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-3.27bpw/raw/main/README.md
+  - claim_index: 1
+    kind: page-and-quote
+    locator: card / Footprint
+    quote: (58,334,793,524 bytes total safetensors on disk)
+    quote_sha256: 7fad8f403f7e062c191883c8302a8b1d48cf32aad8e1e1d9ae623220e9cf74b2
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 1c7313ecc9fa1c9ef4f81efcb3b69dddac5275ece0896eff6895a392e788d83c, found: true}
+    located_by: human
+    verified_by: research-intake/dec06-stage2
+    source_artifact:
+      entry_url: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-3.27bpw
+      requested_url: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-3.27bpw/raw/main/README.md
+      effective_url: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-3.27bpw/raw/main/README.md
+      retrieved_at_utc: '2026-12-06T10:05:03.407111Z'
+      media_type: text/plain
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:1c7313ecc9fa1c9ef4f81efcb3b69dddac5275ece0896eff6895a392e788d83c
+      relative_path: sha256/1c/1c7313ecc9fa1c9ef4f81efcb3b69dddac5275ece0896eff6895a392e788d83c.raw
+      raw_sha256: 1c7313ecc9fa1c9ef4f81efcb3b69dddac5275ece0896eff6895a392e788d83c
+      byte_length: 20731
+    source_revision: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-3.27bpw/raw/main/README.md
+  - claim_index: 2
+    kind: page-and-quote
+    locator: card / VRAM table
+    quote: '| 24 GB (e.g. RTX 4090 / 3090) | 16.16 GiB | **Full 262K (Q4 or Q8 KV)** | ~19.4 GiB (Q4) · ~20.8 GiB (Q8) |'
+    quote_sha256: c9c0cb661316a418e5447e7809f23e839153e319b85e780f1ed9b251752aebfb
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 1c7313ecc9fa1c9ef4f81efcb3b69dddac5275ece0896eff6895a392e788d83c, found: true}
+    located_by: human
+    verified_by: research-intake/dec06-stage2
+    source_artifact:
+      entry_url: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-3.27bpw
+      requested_url: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-3.27bpw/raw/main/README.md
+      effective_url: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-3.27bpw/raw/main/README.md
+      retrieved_at_utc: '2026-12-06T10:05:03.407111Z'
+      media_type: text/plain
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:1c7313ecc9fa1c9ef4f81efcb3b69dddac5275ece0896eff6895a392e788d83c
+      relative_path: sha256/1c/1c7313ecc9fa1c9ef4f81efcb3b69dddac5275ece0896eff6895a392e788d83c.raw
+      raw_sha256: 1c7313ecc9fa1c9ef4f81efcb3b69dddac5275ece0896eff6895a392e788d83c
+      byte_length: 20731
+    source_revision: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-3.27bpw/raw/main/README.md
+  - claim_index: 2
+    kind: page-and-quote
+    locator: card / intro
+    quote: sized for **single 24 GB GPUs (RTX 4090 / 3090) at full 262K context**
+    quote_sha256: 13c21fd05ce40de0d4d5c9a5fc7816ca7db9909f7f5a442084744b3af8c99335
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 1c7313ecc9fa1c9ef4f81efcb3b69dddac5275ece0896eff6895a392e788d83c, found: true}
+    located_by: human
+    verified_by: research-intake/dec06-stage2
+    source_artifact:
+      entry_url: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-3.27bpw
+      requested_url: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-3.27bpw/raw/main/README.md
+      effective_url: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-3.27bpw/raw/main/README.md
+      retrieved_at_utc: '2026-12-06T10:05:03.407111Z'
+      media_type: text/plain
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:1c7313ecc9fa1c9ef4f81efcb3b69dddac5275ece0896eff6895a392e788d83c
+      relative_path: sha256/1c/1c7313ecc9fa1c9ef4f81efcb3b69dddac5275ece0896eff6895a392e788d83c.raw
+      raw_sha256: 1c7313ecc9fa1c9ef4f81efcb3b69dddac5275ece0896eff6895a392e788d83c
+      byte_length: 20731
+    source_revision: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-3.27bpw/raw/main/README.md
+  - claim_index: 4
+    kind: page-and-quote
+    locator: card / Pack
+    quote: If a tensor is EXL3, its `K` is self-describing on the trellis.
+    quote_sha256: c6cb72540f9823a34322a289c3332d60d0e9a660f27f2ec95e2db1f2083a571e
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 1c7313ecc9fa1c9ef4f81efcb3b69dddac5275ece0896eff6895a392e788d83c, found: true}
+    located_by: human
+    verified_by: research-intake/dec06-stage2
+    source_artifact:
+      entry_url: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-3.27bpw
+      requested_url: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-3.27bpw/raw/main/README.md
+      effective_url: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-3.27bpw/raw/main/README.md
+      retrieved_at_utc: '2026-12-06T10:05:03.407111Z'
+      media_type: text/plain
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:1c7313ecc9fa1c9ef4f81efcb3b69dddac5275ece0896eff6895a392e788d83c
+      relative_path: sha256/1c/1c7313ecc9fa1c9ef4f81efcb3b69dddac5275ece0896eff6895a392e788d83c.raw
+      raw_sha256: 1c7313ecc9fa1c9ef4f81efcb3b69dddac5275ece0896eff6895a392e788d83c
+      byte_length: 20731
+    source_revision: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-3.27bpw/raw/main/README.md
+  claim_corrections:
+  - claim_index: 0
+    effect: narrowed
+    note: 'PARTIAL: Numbers confirmed; protocol incomplete (no dataset/tokens/context).'
+  - claim_index: 1
+    effect: unaffected
+    note: 'CONFIRMED: Byte counts exact on card.'
+  - claim_index: 2
+    effect: unaffected
+    note: 'CONFIRMED: Card estimate 19.4/20.8 GiB; recipe 4090 table shows 19,040 MiB measured at 262,144 Q4 with DFlash2
+      (rtx-4090/README).'
+  - claim_index: 3
+    effect: unaffected
+    note: 'CONFIRMED: Arithmetic of the two card values; 0.0581/0.0290 = 2.00. No confidence intervals exist.'
+  - claim_index: 4
+    effect: unaffected
+    note: 'CONFIRMED: Same sentences as the 4.65 card.'
+  dive_corrections: '2026-12-06: Stage-1 relevance medium kept but protocol gap added: nothing on this card states the dataset,
+    token count or context. KV claim from Stage-1 (per-token Q4/Q8) is not on this card''s unique content: it is shared text
+    with the 4.65 card, so it is cited there. Pack pinned by recipe at 634a808a77c81b984a513bc2d8d42b07b37dfb76. Chart percentages
+    are not on this card either. Dual-hardware: no ROCm/CPU path exists in the author''s stack (fork pinned 63dc3d4, CUDA
+    sm_80+ CoopMK kernels, TabbyAPI). INF-80 already has an in-house EXL3 gfx90a GEMV (EXL3-3a/3b verified live on MI210 2026-12-01),
+    mixed-K MoE dispatch (EXL3-5) and a CPU EXL3 executor; EXL3-4 MFMA prefill is open. So the pack is a real-model fixture
+    and quality target for those, not a runnable artifact today; port cost = a Qwen4 MoE/GDN/QSA graph in the fork plus the
+    BF16 n-gram gather, which needs a read on the host/fork code. Memory fit is easy: 21.81 GiB (4.65) or 16.16 GiB (3.27)
+    resident plus KV of 1.5 GiB (Q4) to 5.5 GiB (FP16) at 262K fits 64 GB HBM2e with large headroom; the 38.15 GiB BF16 n-gram
+    table sits in host RAM of the 1.13 TB EPYC host with no pressure. Zen 5 AVX-512 decode of the trellis is the existing
+    EXL3-6 CPU path (its Qwen3.8-Flash-Next result was a decisive pp5 cost vs UD-IQ4_XS, quantization-and-low-bit.md:L127-128
+    @ 5d731fe).'
+  reader_should_conclude: Cite for the 3.27 bpw byte sizes and the 24 GB fit. Treat 0.0581/91.06% as an unreproduced author
+    number under an incompletely specified protocol; never place it next to our GGUF KLD values without a re-measure on a
+    shared reference.
 - id: intake-3578
   arxiv_id: null
   url: https://github.com/vcruz305/Qwen4-35B-A3B-SAGE-EXL3-recipe
@@ -562165,15 +562626,43 @@
   verdict: worth_investigating
   credibility_score: null
   ingested_date: '2026-12-06'
-  verification: stage1-unverified
+  verification: dive-verified
   key_claims:
-  - The recipe measures single-stream decode with DFlash2 and MTP on a DGX Spark and has an RTX 4090 variant.
-  - The quants are CUDA-only through ExLlamaV3/TabbyAPI.
+  - 'Quality line in the recipe repeats the model-card numbers (4.65 bpw: top-1 93.70%, KLD 0.0290; 3.27 bpw: 91.06%, 0.0581)
+    and labels them ''model card, float64 logits, full vocabulary''; the recipe adds no quality measurement of its own and
+    no KLD script, dataset or token count.'
+  - 'Measured speed on one DGX Spark (GB10, 121 GiB unified, CUDA 13.0, sm_121, FP16 KV, ctx 262144, BF16 n-gram in RAM):
+    4.65 bpw single stream, temp 0, 300 new tokens, 3 fixed prompts x 4 repeats (n=12 for ''all'', n=4 per prompt): DFlash2
+    77.4 tok/s (code 126.2, prose 65.0), MTP 61.7, no draft 53.3; 3.27 bpw DFlash2 78.6 (code 187.9, prose 65.0), MTP 74.6,
+    off 62.1.'
+  - 'RTX 4090 (WSL2, Q4 KV) 3.27 bpw at 262,144 context: DFlash2 full head 77.6 / sparse head 74.2 tok/s temp 0, MTP 63.4,
+    off 47.6; 4.65 bpw only at 32,768 context (MTP 62.7, off 45.8); loaded VRAM 19,040 MiB for 3.27 + DFlash2 at 262,144 Q4.'
+  - 'Throughput caveats the author states: whole-token CUDA graphs not implemented, draft-on is not guaranteed token-identical
+    to draft-off, the sparse draft head warms up across requests (figures are steady-state after warmup), long-prompt rows
+    are one request each, concurrency rows use draft off and short prompts, 3-4 rounds; ''Nothing else has been verified''.'
+  - 'The stack is fork-only and CUDA-only: Qwen4Moe support, DFlash2 attn_input taps, the row_dim=128 n-gram path, fused GDN
+    norm, one-row SiLU MoE and sm_80+ CoopMK kernels exist only in vcruz305/exllamav3 @ 63dc3d4; stock exllamav3 will not
+    load the packs. Nothing targets ROCm or CPU.'
+  - 'n-gram handling: BF16 table of 38.15 GiB is NVMe-streamed (default on the 4090 folder) or RAM-resident (default on Spark,
+    68.75 GiB total footprint with draft off for 4.65 bpw); optional mlock needs RLIMIT_MEMLOCK >= 40 GiB. Memory is MemAvailable-based,
+    not per-token gather bandwidth; the recipe gives no n-gram lookup cost.'
   techniques:
-  - ExLlamaV3/TabbyAPI serving recipe
+  - TabbyAPI + ExLlamaV3 fork serving with DFlash2 7-token block-diffusion drafter (sparse 32768-column draft head) or built-in
+    MTP
+  - BF16 n-gram table RAM-resident or NVMe-streamed
+  - one-row SiLU MoE decode kernel, CoopMK mixed-K verify kernel (sm_80+)
+  - sha256-pinned download and verify
   reported_results:
-  - 77.4 tok/s single-stream DFlash2 on DGX Spark (author)
-  contradicting_evidence: null
+  - 'DGX Spark GB10, 4.65 bpw, temp 0, n=12 requests (4 per prompt), 300 tokens: DFlash2 77.4 tok/s, MTP 61.7, off 53.3 (author)'
+  - 'DGX Spark 3.27 bpw: DFlash2 78.6 (code 187.9, n=4), MTP 74.6, off 62.1'
+  - 'RTX 4090 WSL2 3.27 bpw 262K Q4: DFlash2 74.2-77.6, MTP 63.4, off 47.6 (author)'
+  - 'Long prompts, one request each: 4.65 bpw DFlash2 82.5-89.6 decode at 5,971-67,547 tokens; prefill ~1.9-2.1K tok/s'
+  - 'DGX concurrency draft-off: 4.65 bpw 4 streams 124.2 total; 4090 3.27 bpw 4 streams 149.7'
+  - all author-only, no third-party reproduction found; GB10 clocks capped at 1976 MHz
+  contradicting_evidence:
+  - Recipe README says 20.97B n-gram parameters; byte size implies 20.48B at BF16.
+  - Draft-on output is not guaranteed identical to draft-off (stated), while DFlash2 is described elsewhere as lossless; only
+    one 256-token JSON parity check is reported.
   cross_references:
     chapters: []
     handoffs:
@@ -562185,8 +562674,343 @@
     - intake-3577
   handoffs_updated: []
   handoffs_created: []
-  notes: 'Stage 1 (2026-12-06, Dec 6 morning brief): claims taken from the operator brief distillation and re-worded; source
-    fetched to disk and title-checked; unverified until dived.'
+  notes: 'Read: git clone at fe2bc98a6a0ae5635aeb6ac86e812a893b605f19: README.md, dgx-spark/README.md, rtx-4090/README.md
+    fully; bench.py (first 60 lines: prompts and rate definition), env.sh diff between the two folders, SHA256SUMS.dflash2;
+    file list of all 27 tracked files (scripts, checksums) inventoried. Registered for anchors: recipe-readme, recipe-dgx,
+    recipe-4090 (raw.githubusercontent at that SHA). Not read: setup.sh, serve.sh, guard.sh, smoke.sh, run.sh, download_and_verify.sh
+    and bench_concurrency.py bodies (shell/ops glue; not needed for claims); the pinned vcruz305/exllamav3 and tabbyAPI forks
+    (not in container, the kernels and n-gram streaming code are NOT-FOUND here).'
+  read_depth: FULL
+  lane_head: 5d731fe8a29e7059cf20fdcd9df500a542e95691
+  claim_anchors:
+  - claim_index: 0
+    kind: page-and-quote
+    locator: dgx-spark/README.md Correctness table @ fe2bc98
+    quote: 'Quality against `Qwen/Qwen4-35B-A3B` BF16 source checkpoint (model card, float64 logits, full vocabulary) | 4.65
+      bpw: top-1 agreement 93.70%, mean KLD 0.0290 · 3.27 bpw: top-1 agreement 91.06%, mean KLD 0.0581'
+    quote_sha256: 9cccfe401b347a8ce38e7beece2f86af776dcd578e0db3af053a5689b3ae4296
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 4dc63e0999420b9c560afbcdee0d1f797ed93637a13909dc2f0e683ba4f4c12f, found: true}
+    located_by: human
+    verified_by: research-intake/dec06-stage2
+    source_artifact:
+      entry_url: https://github.com/vcruz305/Qwen4-35B-A3B-SAGE-EXL3-recipe
+      requested_url: https://raw.githubusercontent.com/vcruz305/Qwen4-35B-A3B-SAGE-EXL3-recipe/fe2bc98a6a0ae5635aeb6ac86e812a893b605f19/dgx-spark/README.md
+      effective_url: https://raw.githubusercontent.com/vcruz305/Qwen4-35B-A3B-SAGE-EXL3-recipe/fe2bc98a6a0ae5635aeb6ac86e812a893b605f19/dgx-spark/README.md
+      retrieved_at_utc: '2026-12-06T10:13:51.497924Z'
+      media_type: text/plain
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:4dc63e0999420b9c560afbcdee0d1f797ed93637a13909dc2f0e683ba4f4c12f
+      relative_path: sha256/4d/4dc63e0999420b9c560afbcdee0d1f797ed93637a13909dc2f0e683ba4f4c12f.raw
+      raw_sha256: 4dc63e0999420b9c560afbcdee0d1f797ed93637a13909dc2f0e683ba4f4c12f
+      byte_length: 15527
+    source_revision: https://raw.githubusercontent.com/vcruz305/Qwen4-35B-A3B-SAGE-EXL3-recipe/fe2bc98a6a0ae5635aeb6ac86e812a893b605f19/dgx-spark/README.md
+  - claim_index: 1
+    kind: page-and-quote
+    locator: dgx-spark/README.md Measured speed @ fe2bc98
+    quote: '| `dgx-spark/` | 4.65 bpw | **DFlash2** (`sp=32768`) | **77.4** | **126.2** | **65.0** | 56.7 | 110.1 | 50.3 |'
+    quote_sha256: 608a2ec86778bbe5f732754f01e45a715c6c6ee6ad31028f831ed6e7acdfb777
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 4dc63e0999420b9c560afbcdee0d1f797ed93637a13909dc2f0e683ba4f4c12f, found: true}
+    located_by: human
+    verified_by: research-intake/dec06-stage2
+    source_artifact:
+      entry_url: https://github.com/vcruz305/Qwen4-35B-A3B-SAGE-EXL3-recipe
+      requested_url: https://raw.githubusercontent.com/vcruz305/Qwen4-35B-A3B-SAGE-EXL3-recipe/fe2bc98a6a0ae5635aeb6ac86e812a893b605f19/dgx-spark/README.md
+      effective_url: https://raw.githubusercontent.com/vcruz305/Qwen4-35B-A3B-SAGE-EXL3-recipe/fe2bc98a6a0ae5635aeb6ac86e812a893b605f19/dgx-spark/README.md
+      retrieved_at_utc: '2026-12-06T10:13:51.497924Z'
+      media_type: text/plain
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:4dc63e0999420b9c560afbcdee0d1f797ed93637a13909dc2f0e683ba4f4c12f
+      relative_path: sha256/4d/4dc63e0999420b9c560afbcdee0d1f797ed93637a13909dc2f0e683ba4f4c12f.raw
+      raw_sha256: 4dc63e0999420b9c560afbcdee0d1f797ed93637a13909dc2f0e683ba4f4c12f
+      byte_length: 15527
+    source_revision: https://raw.githubusercontent.com/vcruz305/Qwen4-35B-A3B-SAGE-EXL3-recipe/fe2bc98a6a0ae5635aeb6ac86e812a893b605f19/dgx-spark/README.md
+  - claim_index: 1
+    kind: page-and-quote
+    locator: dgx-spark/README.md Method @ fe2bc98
+    quote: Short prompts are the three fixed prompts in `bench.py` (code, prose, devops), four repeats each
+    quote_sha256: 191c97c0c86d24ad575cf8fc0580bdfcb3b41244798370bcb3182987e18dcf9c
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 4dc63e0999420b9c560afbcdee0d1f797ed93637a13909dc2f0e683ba4f4c12f, found: true}
+    located_by: human
+    verified_by: research-intake/dec06-stage2
+    source_artifact:
+      entry_url: https://github.com/vcruz305/Qwen4-35B-A3B-SAGE-EXL3-recipe
+      requested_url: https://raw.githubusercontent.com/vcruz305/Qwen4-35B-A3B-SAGE-EXL3-recipe/fe2bc98a6a0ae5635aeb6ac86e812a893b605f19/dgx-spark/README.md
+      effective_url: https://raw.githubusercontent.com/vcruz305/Qwen4-35B-A3B-SAGE-EXL3-recipe/fe2bc98a6a0ae5635aeb6ac86e812a893b605f19/dgx-spark/README.md
+      retrieved_at_utc: '2026-12-06T10:13:51.497924Z'
+      media_type: text/plain
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:4dc63e0999420b9c560afbcdee0d1f797ed93637a13909dc2f0e683ba4f4c12f
+      relative_path: sha256/4d/4dc63e0999420b9c560afbcdee0d1f797ed93637a13909dc2f0e683ba4f4c12f.raw
+      raw_sha256: 4dc63e0999420b9c560afbcdee0d1f797ed93637a13909dc2f0e683ba4f4c12f
+      byte_length: 15527
+    source_revision: https://raw.githubusercontent.com/vcruz305/Qwen4-35B-A3B-SAGE-EXL3-recipe/fe2bc98a6a0ae5635aeb6ac86e812a893b605f19/dgx-spark/README.md
+  - claim_index: 1
+    kind: page-and-quote
+    locator: dgx-spark/README.md Short prompts table @ fe2bc98
+    quote: '| 3.27 bpw | **DFlash2** (`sp=32768`) | 0 | **78.6** | **187.9** | **65.0** | **78.6** | **190.9** | 77.2 |'
+    quote_sha256: fd06f785c1e18fe726ddfa7d220b24a5d926f1b8bc2f8c3e5431be56352cafb0
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 4dc63e0999420b9c560afbcdee0d1f797ed93637a13909dc2f0e683ba4f4c12f, found: true}
+    located_by: human
+    verified_by: research-intake/dec06-stage2
+    source_artifact:
+      entry_url: https://github.com/vcruz305/Qwen4-35B-A3B-SAGE-EXL3-recipe
+      requested_url: https://raw.githubusercontent.com/vcruz305/Qwen4-35B-A3B-SAGE-EXL3-recipe/fe2bc98a6a0ae5635aeb6ac86e812a893b605f19/dgx-spark/README.md
+      effective_url: https://raw.githubusercontent.com/vcruz305/Qwen4-35B-A3B-SAGE-EXL3-recipe/fe2bc98a6a0ae5635aeb6ac86e812a893b605f19/dgx-spark/README.md
+      retrieved_at_utc: '2026-12-06T10:13:51.497924Z'
+      media_type: text/plain
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:4dc63e0999420b9c560afbcdee0d1f797ed93637a13909dc2f0e683ba4f4c12f
+      relative_path: sha256/4d/4dc63e0999420b9c560afbcdee0d1f797ed93637a13909dc2f0e683ba4f4c12f.raw
+      raw_sha256: 4dc63e0999420b9c560afbcdee0d1f797ed93637a13909dc2f0e683ba4f4c12f
+      byte_length: 15527
+    source_revision: https://raw.githubusercontent.com/vcruz305/Qwen4-35B-A3B-SAGE-EXL3-recipe/fe2bc98a6a0ae5635aeb6ac86e812a893b605f19/dgx-spark/README.md
+  - claim_index: 2
+    kind: page-and-quote
+    locator: rtx-4090/README.md Measured speed @ fe2bc98
+    quote: '| `rtx-4090/` | 3.27 bpw | 262,144 | **DFlash2** (`sp=32768`) | **74.2** | **124.2** | **67.5** | **66.9** | 88.6
+      | **55.4** |'
+    quote_sha256: 17315cbce530260318008f4ba44a8f5e6ae24aa961d699e700460090b6639fb2
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 852035ab2f74e1d3791aeef870bc6b62c9a38c547ef82bbd3995243e616e773c, found: true}
+    located_by: human
+    verified_by: research-intake/dec06-stage2
+    source_artifact:
+      entry_url: https://github.com/vcruz305/Qwen4-35B-A3B-SAGE-EXL3-recipe
+      requested_url: https://raw.githubusercontent.com/vcruz305/Qwen4-35B-A3B-SAGE-EXL3-recipe/fe2bc98a6a0ae5635aeb6ac86e812a893b605f19/rtx-4090/README.md
+      effective_url: https://raw.githubusercontent.com/vcruz305/Qwen4-35B-A3B-SAGE-EXL3-recipe/fe2bc98a6a0ae5635aeb6ac86e812a893b605f19/rtx-4090/README.md
+      retrieved_at_utc: '2026-12-06T10:13:51.722215Z'
+      media_type: text/plain
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:852035ab2f74e1d3791aeef870bc6b62c9a38c547ef82bbd3995243e616e773c
+      relative_path: sha256/85/852035ab2f74e1d3791aeef870bc6b62c9a38c547ef82bbd3995243e616e773c.raw
+      raw_sha256: 852035ab2f74e1d3791aeef870bc6b62c9a38c547ef82bbd3995243e616e773c
+      byte_length: 12865
+    source_revision: https://raw.githubusercontent.com/vcruz305/Qwen4-35B-A3B-SAGE-EXL3-recipe/fe2bc98a6a0ae5635aeb6ac86e812a893b605f19/rtx-4090/README.md
+  - claim_index: 2
+    kind: page-and-quote
+    locator: rtx-4090/README.md VRAM table @ fe2bc98
+    quote: '| 3.27 bpw | 262,144 Q4 | DFlash2 (`sp=32768`) | 1 | **19,040** | **5.39 GiB** | 28.6 s |'
+    quote_sha256: 9152d25ebc94c353b0d6b1d246094c0ab44c8da34752018b6012968aa7942f51
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 852035ab2f74e1d3791aeef870bc6b62c9a38c547ef82bbd3995243e616e773c, found: true}
+    located_by: human
+    verified_by: research-intake/dec06-stage2
+    source_artifact:
+      entry_url: https://github.com/vcruz305/Qwen4-35B-A3B-SAGE-EXL3-recipe
+      requested_url: https://raw.githubusercontent.com/vcruz305/Qwen4-35B-A3B-SAGE-EXL3-recipe/fe2bc98a6a0ae5635aeb6ac86e812a893b605f19/rtx-4090/README.md
+      effective_url: https://raw.githubusercontent.com/vcruz305/Qwen4-35B-A3B-SAGE-EXL3-recipe/fe2bc98a6a0ae5635aeb6ac86e812a893b605f19/rtx-4090/README.md
+      retrieved_at_utc: '2026-12-06T10:13:51.722215Z'
+      media_type: text/plain
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:852035ab2f74e1d3791aeef870bc6b62c9a38c547ef82bbd3995243e616e773c
+      relative_path: sha256/85/852035ab2f74e1d3791aeef870bc6b62c9a38c547ef82bbd3995243e616e773c.raw
+      raw_sha256: 852035ab2f74e1d3791aeef870bc6b62c9a38c547ef82bbd3995243e616e773c
+      byte_length: 12865
+    source_revision: https://raw.githubusercontent.com/vcruz305/Qwen4-35B-A3B-SAGE-EXL3-recipe/fe2bc98a6a0ae5635aeb6ac86e812a893b605f19/rtx-4090/README.md
+  - claim_index: 3
+    kind: page-and-quote
+    locator: dgx-spark/README.md Known limits @ fe2bc98
+    quote: '**Draft on is not guaranteed to be token-identical to draft off.**'
+    quote_sha256: e16635fc87efa6c5638537f3d4a171cbc7ff679d47e25f61a3b8a6694368550b
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 4dc63e0999420b9c560afbcdee0d1f797ed93637a13909dc2f0e683ba4f4c12f, found: true}
+    located_by: human
+    verified_by: research-intake/dec06-stage2
+    source_artifact:
+      entry_url: https://github.com/vcruz305/Qwen4-35B-A3B-SAGE-EXL3-recipe
+      requested_url: https://raw.githubusercontent.com/vcruz305/Qwen4-35B-A3B-SAGE-EXL3-recipe/fe2bc98a6a0ae5635aeb6ac86e812a893b605f19/dgx-spark/README.md
+      effective_url: https://raw.githubusercontent.com/vcruz305/Qwen4-35B-A3B-SAGE-EXL3-recipe/fe2bc98a6a0ae5635aeb6ac86e812a893b605f19/dgx-spark/README.md
+      retrieved_at_utc: '2026-12-06T10:13:51.497924Z'
+      media_type: text/plain
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:4dc63e0999420b9c560afbcdee0d1f797ed93637a13909dc2f0e683ba4f4c12f
+      relative_path: sha256/4d/4dc63e0999420b9c560afbcdee0d1f797ed93637a13909dc2f0e683ba4f4c12f.raw
+      raw_sha256: 4dc63e0999420b9c560afbcdee0d1f797ed93637a13909dc2f0e683ba4f4c12f
+      byte_length: 15527
+    source_revision: https://raw.githubusercontent.com/vcruz305/Qwen4-35B-A3B-SAGE-EXL3-recipe/fe2bc98a6a0ae5635aeb6ac86e812a893b605f19/dgx-spark/README.md
+  - claim_index: 3
+    kind: page-and-quote
+    locator: dgx-spark/README.md Known limits @ fe2bc98
+    quote: '**Long prompts are one request per length and temperature.** Their rates have no spread.'
+    quote_sha256: 42dbf2bd3d6c6481e4f87dbbd0b92664f8dd969561829d702e7c146afd981b80
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 4dc63e0999420b9c560afbcdee0d1f797ed93637a13909dc2f0e683ba4f4c12f, found: true}
+    located_by: human
+    verified_by: research-intake/dec06-stage2
+    source_artifact:
+      entry_url: https://github.com/vcruz305/Qwen4-35B-A3B-SAGE-EXL3-recipe
+      requested_url: https://raw.githubusercontent.com/vcruz305/Qwen4-35B-A3B-SAGE-EXL3-recipe/fe2bc98a6a0ae5635aeb6ac86e812a893b605f19/dgx-spark/README.md
+      effective_url: https://raw.githubusercontent.com/vcruz305/Qwen4-35B-A3B-SAGE-EXL3-recipe/fe2bc98a6a0ae5635aeb6ac86e812a893b605f19/dgx-spark/README.md
+      retrieved_at_utc: '2026-12-06T10:13:51.497924Z'
+      media_type: text/plain
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:4dc63e0999420b9c560afbcdee0d1f797ed93637a13909dc2f0e683ba4f4c12f
+      relative_path: sha256/4d/4dc63e0999420b9c560afbcdee0d1f797ed93637a13909dc2f0e683ba4f4c12f.raw
+      raw_sha256: 4dc63e0999420b9c560afbcdee0d1f797ed93637a13909dc2f0e683ba4f4c12f
+      byte_length: 15527
+    source_revision: https://raw.githubusercontent.com/vcruz305/Qwen4-35B-A3B-SAGE-EXL3-recipe/fe2bc98a6a0ae5635aeb6ac86e812a893b605f19/dgx-spark/README.md
+  - claim_index: 3
+    kind: page-and-quote
+    locator: dgx-spark/README.md Method @ fe2bc98
+    quote: steady-state DFlash2 figures are reported after warmup.
+    quote_sha256: 62ecee3ca876626a4fdf939c062586c99db9e4dbd5ae9a6ff810f2f1c31516a7
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 4dc63e0999420b9c560afbcdee0d1f797ed93637a13909dc2f0e683ba4f4c12f, found: true}
+    located_by: human
+    verified_by: research-intake/dec06-stage2
+    source_artifact:
+      entry_url: https://github.com/vcruz305/Qwen4-35B-A3B-SAGE-EXL3-recipe
+      requested_url: https://raw.githubusercontent.com/vcruz305/Qwen4-35B-A3B-SAGE-EXL3-recipe/fe2bc98a6a0ae5635aeb6ac86e812a893b605f19/dgx-spark/README.md
+      effective_url: https://raw.githubusercontent.com/vcruz305/Qwen4-35B-A3B-SAGE-EXL3-recipe/fe2bc98a6a0ae5635aeb6ac86e812a893b605f19/dgx-spark/README.md
+      retrieved_at_utc: '2026-12-06T10:13:51.497924Z'
+      media_type: text/plain
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:4dc63e0999420b9c560afbcdee0d1f797ed93637a13909dc2f0e683ba4f4c12f
+      relative_path: sha256/4d/4dc63e0999420b9c560afbcdee0d1f797ed93637a13909dc2f0e683ba4f4c12f.raw
+      raw_sha256: 4dc63e0999420b9c560afbcdee0d1f797ed93637a13909dc2f0e683ba4f4c12f
+      byte_length: 15527
+    source_revision: https://raw.githubusercontent.com/vcruz305/Qwen4-35B-A3B-SAGE-EXL3-recipe/fe2bc98a6a0ae5635aeb6ac86e812a893b605f19/dgx-spark/README.md
+  - claim_index: 4
+    kind: page-and-quote
+    locator: dgx-spark/README.md Do not @ fe2bc98
+    quote: '`Qwen4MoeForConditionalGeneration`, DFlash2 `attn_input` taps, and the `row_dim=128` n-gram / fused sigmoid GDN
+      / one-row SiLU MoE / `sm_80+` CoopMK paths exist only in the pinned fork commit.'
+    quote_sha256: 3f67d5f4a9b223b9c3a27bc784d205e6f16194c61e163263f4c547caf8023259
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 4dc63e0999420b9c560afbcdee0d1f797ed93637a13909dc2f0e683ba4f4c12f, found: true}
+    located_by: human
+    verified_by: research-intake/dec06-stage2
+    source_artifact:
+      entry_url: https://github.com/vcruz305/Qwen4-35B-A3B-SAGE-EXL3-recipe
+      requested_url: https://raw.githubusercontent.com/vcruz305/Qwen4-35B-A3B-SAGE-EXL3-recipe/fe2bc98a6a0ae5635aeb6ac86e812a893b605f19/dgx-spark/README.md
+      effective_url: https://raw.githubusercontent.com/vcruz305/Qwen4-35B-A3B-SAGE-EXL3-recipe/fe2bc98a6a0ae5635aeb6ac86e812a893b605f19/dgx-spark/README.md
+      retrieved_at_utc: '2026-12-06T10:13:51.497924Z'
+      media_type: text/plain
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:4dc63e0999420b9c560afbcdee0d1f797ed93637a13909dc2f0e683ba4f4c12f
+      relative_path: sha256/4d/4dc63e0999420b9c560afbcdee0d1f797ed93637a13909dc2f0e683ba4f4c12f.raw
+      raw_sha256: 4dc63e0999420b9c560afbcdee0d1f797ed93637a13909dc2f0e683ba4f4c12f
+      byte_length: 15527
+    source_revision: https://raw.githubusercontent.com/vcruz305/Qwen4-35B-A3B-SAGE-EXL3-recipe/fe2bc98a6a0ae5635aeb6ac86e812a893b605f19/dgx-spark/README.md
+  - claim_index: 4
+    kind: page-and-quote
+    locator: README.md Cards tested on @ fe2bc98
+    quote: Nothing else has been verified.
+    quote_sha256: c8a8ecdac073e900c0ec518207585fe1e3f7149ce71613587b0c1fe7162b8c07
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 95c4c8722a83496fe40bd30100710ed8cedbc30267525724f9d3f9a4119db4d5, found: true}
+    located_by: human
+    verified_by: research-intake/dec06-stage2
+    source_artifact:
+      entry_url: https://github.com/vcruz305/Qwen4-35B-A3B-SAGE-EXL3-recipe
+      requested_url: https://raw.githubusercontent.com/vcruz305/Qwen4-35B-A3B-SAGE-EXL3-recipe/fe2bc98a6a0ae5635aeb6ac86e812a893b605f19/README.md
+      effective_url: https://raw.githubusercontent.com/vcruz305/Qwen4-35B-A3B-SAGE-EXL3-recipe/fe2bc98a6a0ae5635aeb6ac86e812a893b605f19/README.md
+      retrieved_at_utc: '2026-12-06T10:13:51.160430Z'
+      media_type: text/plain
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:95c4c8722a83496fe40bd30100710ed8cedbc30267525724f9d3f9a4119db4d5
+      relative_path: sha256/95/95c4c8722a83496fe40bd30100710ed8cedbc30267525724f9d3f9a4119db4d5.raw
+      raw_sha256: 95c4c8722a83496fe40bd30100710ed8cedbc30267525724f9d3f9a4119db4d5
+      byte_length: 7114
+    source_revision: https://raw.githubusercontent.com/vcruz305/Qwen4-35B-A3B-SAGE-EXL3-recipe/fe2bc98a6a0ae5635aeb6ac86e812a893b605f19/README.md
+  - claim_index: 5
+    kind: page-and-quote
+    locator: README.md Packs and drafter @ fe2bc98
+    quote: Both packs keep the 20.97B-parameter hashed n-gram table (`ngram_embedding.safetensors`, 38.15 GiB unquantized
+      BF16)
+    quote_sha256: bec6e77bb94f9e0989bff5d5a0a3b16807521b69193c06439106b0822dd35dab
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 95c4c8722a83496fe40bd30100710ed8cedbc30267525724f9d3f9a4119db4d5, found: true}
+    located_by: human
+    verified_by: research-intake/dec06-stage2
+    source_artifact:
+      entry_url: https://github.com/vcruz305/Qwen4-35B-A3B-SAGE-EXL3-recipe
+      requested_url: https://raw.githubusercontent.com/vcruz305/Qwen4-35B-A3B-SAGE-EXL3-recipe/fe2bc98a6a0ae5635aeb6ac86e812a893b605f19/README.md
+      effective_url: https://raw.githubusercontent.com/vcruz305/Qwen4-35B-A3B-SAGE-EXL3-recipe/fe2bc98a6a0ae5635aeb6ac86e812a893b605f19/README.md
+      retrieved_at_utc: '2026-12-06T10:13:51.160430Z'
+      media_type: text/plain
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:95c4c8722a83496fe40bd30100710ed8cedbc30267525724f9d3f9a4119db4d5
+      relative_path: sha256/95/95c4c8722a83496fe40bd30100710ed8cedbc30267525724f9d3f9a4119db4d5.raw
+      raw_sha256: 95c4c8722a83496fe40bd30100710ed8cedbc30267525724f9d3f9a4119db4d5
+      byte_length: 7114
+    source_revision: https://raw.githubusercontent.com/vcruz305/Qwen4-35B-A3B-SAGE-EXL3-recipe/fe2bc98a6a0ae5635aeb6ac86e812a893b605f19/README.md
+  - claim_index: 5
+    kind: page-and-quote
+    locator: dgx-spark/README.md Known limits @ fe2bc98
+    quote: Memory footprint with `EXL3_NGRAM_STREAM=0` includes the 38.15 GiB unquantized BF16 n-gram table in RAM.
+    quote_sha256: 70e5d7d12d8e1189972e27ed42e9bc34df8e07eb47b48788e2e24619479c9e30
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 4dc63e0999420b9c560afbcdee0d1f797ed93637a13909dc2f0e683ba4f4c12f, found: true}
+    located_by: human
+    verified_by: research-intake/dec06-stage2
+    source_artifact:
+      entry_url: https://github.com/vcruz305/Qwen4-35B-A3B-SAGE-EXL3-recipe
+      requested_url: https://raw.githubusercontent.com/vcruz305/Qwen4-35B-A3B-SAGE-EXL3-recipe/fe2bc98a6a0ae5635aeb6ac86e812a893b605f19/dgx-spark/README.md
+      effective_url: https://raw.githubusercontent.com/vcruz305/Qwen4-35B-A3B-SAGE-EXL3-recipe/fe2bc98a6a0ae5635aeb6ac86e812a893b605f19/dgx-spark/README.md
+      retrieved_at_utc: '2026-12-06T10:13:51.497924Z'
+      media_type: text/plain
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:4dc63e0999420b9c560afbcdee0d1f797ed93637a13909dc2f0e683ba4f4c12f
+      relative_path: sha256/4d/4dc63e0999420b9c560afbcdee0d1f797ed93637a13909dc2f0e683ba4f4c12f.raw
+      raw_sha256: 4dc63e0999420b9c560afbcdee0d1f797ed93637a13909dc2f0e683ba4f4c12f
+      byte_length: 15527
+    source_revision: https://raw.githubusercontent.com/vcruz305/Qwen4-35B-A3B-SAGE-EXL3-recipe/fe2bc98a6a0ae5635aeb6ac86e812a893b605f19/dgx-spark/README.md
+  claim_corrections:
+  - claim_index: 0
+    effect: unaffected
+    note: 'CONFIRMED: Recipe quality row copies the card values; the recipe provides no independent measurement.'
+  - claim_index: 1
+    effect: narrowed
+    note: 'CONFIRMED: Stage-1 quoted 77.4 only; shape added: 4.65, temp 0, n=12 (4 per prompt), 300 tokens, short prompts.
+      The 3.27 pack on the same Spark is faster (78.6; code 187.9) and draft-off 62.1 vs 53.3.'
+  - claim_index: 2
+    effect: unaffected
+    note: 'CONFIRMED: 4090 table values and VRAM row read from rtx-4090/README.'
+  - claim_index: 3
+    effect: unaffected
+    note: 'CONFIRMED: Listed under Known limits and Method in dgx-spark/README.'
+  - claim_index: 4
+    effect: unaffected
+    note: 'CONFIRMED: Do-not list and Required repositories table; fork not on disk so kernel content is unverified.'
+  - claim_index: 5
+    effect: narrowed
+    note: 'PARTIAL: Host-resident vs streamed confirmed; the 20.97B-parameter figure in the recipe README does not match 40,960,917,784
+      B / 2 B = 20.48B params (card and upstream say ~20B); internal inconsistency of ~2.4%, unexplained.'
+  dive_corrections: '2026-12-06: Stage-1 gave a single throughput (77.4) without shape; dive adds hardware (GB10 sm_121 vs
+    RTX 4090 WSL2), drafter (RadixArk Qwen4-35B-A3B-Dflash2 @ cb9d9b2, sparse head 32768), workload (3 fixed short prompts,
+    300 new tokens, temp 0/1), n (12 requests, 4 per prompt, long prompts n=1) and that 3.27 bpw is faster than 4.65 on the
+    same Spark. Recipe pinned at fe2bc98a6a0ae5635aeb6ac86e812a893b605f19; forks pinned at exllamav3 63dc3d46 and tabbyAPI
+    a2898191 (not read). The ''chart vs other quants'' claim does not exist in the recipe. Throughput is author-only; hardware
+    (GB10 273 GB/s-class unified memory, a 3B-active MoE) differs from MI210 so tok/s does not transfer. Dual-hardware: no
+    ROCm/CPU path exists in the author''s stack (fork pinned 63dc3d4, CUDA sm_80+ CoopMK kernels, TabbyAPI). INF-80 already
+    has an in-house EXL3 gfx90a GEMV (EXL3-3a/3b verified live on MI210 2026-12-01), mixed-K MoE dispatch (EXL3-5) and a CPU
+    EXL3 executor; EXL3-4 MFMA prefill is open. So the pack is a real-model fixture and quality target for those, not a runnable
+    artifact today; port cost = a Qwen4 MoE/GDN/QSA graph in the fork plus the BF16 n-gram gather, which needs a read on the
+    host/fork code. Memory fit is easy: 21.81 GiB (4.65) or 16.16 GiB (3.27) resident plus KV of 1.5 GiB (Q4) to 5.5 GiB (FP16)
+    at 262K fits 64 GB HBM2e with large headroom; the 38.15 GiB BF16 n-gram table sits in host RAM of the 1.13 TB EPYC host
+    with no pressure. Zen 5 AVX-512 decode of the trellis is the existing EXL3-6 CPU path (its Qwen3.8-Flash-Next result was
+    a decisive pp5 cost vs UD-IQ4_XS, quantization-and-low-bit.md:L127-128 @ 5d731fe).'
+  reader_should_conclude: 'Cite for: the shape of one author''s EXL3+DFlash2 serving numbers on GB10 and a 4090, the n-gram
+    residency options, and that the stack is a CUDA-only fork. Do NOT cite tok/s as expected MI210 or Zen 5 performance, and
+    do NOT cite quality numbers from this repo (they are copies of the card).'
 - id: intake-3579
   arxiv_id: null
   url: https://github.com/MiaAI-Lab/exl3-fast-quant
@@ -562242,24 +563066,51 @@
   - hardware_optimization
   - local_inference
   - quantization
-  novelty: medium
-  relevance: high
+  novelty: low
+  relevance: medium
   discovered_via: input
   expanded_from: null
   verdict: adopt_patterns
   credibility_score: null
   ingested_date: '2026-12-06'
-  verification: stage1-unverified
+  verification: dive-verified
   key_claims:
-  - On AVX-512 VNNI CPUs the batched Q8_0 prefill kernel runs 16 rows against 16 tokens with vpdpbusd.
-  - It performs the same float steps per block as the AVX2 kernel, so output is byte-identical; other CPUs keep the AVX2 path.
-  - PR text reports prefill gains on Zen 4 and Sapphire Rapids while llama.cpp stays faster at 16 threads.
+  - 'The kernel q8r_vnni_range computes a 16-row x 16-token tile: per 32-byte Q8_0 block the 16 rows'' bytes are transposed
+    so each dword lane holds 4 consecutive k bytes of one row, then 8 vpdpbusd per token (128 per block per tile, 16 zmm accumulators)
+    give the block integer total T_b for all 16 rows; it runs only when K is a multiple of 128.'
+  - Signed x signed int8 is made to fit vpdpbusd (u8 x s8) by XOR 0x80 on the weights (w+128 as u8) and seeding every block
+    accumulator with xc = -128 * sum(activation codes), precomputed once per token-block in quantize_x_q8_0_to; the result
+    is the exact integer sum w*x. Per-block int32 headroom is ~2000x (max intermediate 1,036,320), and |T_b| <= 520,192 <
+    2^24 so float(T_b) is exact.
+  - 'The float side is one convert, one product fl(ws*xs) and one fused multiply-add into F[b%4] per block, per row and token,
+    with final ((F0+F1)+(F2+F3))+0, which is the same operation sequence as the AVX2 ROWDOT_A5 of #134; because T_b is exact
+    in both kernels the bytes agree by construction (no test or CI check for this is in the PR diff).'
+  - Dispatch is build-time (FAST_Q8, not AVX1, not QWEN35, Q8_VNNI=1) plus a CPUID/XGETBV check in matmul_set_fp16 (AVX512
+    F/DQ/BW/VL, VNNI, OSXSAVE, XCR0 & 0xE6) plus a per-call K%128==0 test; everything else keeps the AVX2 batched kernel.
+    A Zen 4 or Zen 5 EPYC passes.
+  - 'Thread-count determinism is not produced by the VNNI kernel: each (row, token) output is computed independently by a
+    fixed sequence, and threads.asm hands out whole-row slices, so any slicing (including slices that do not start on a multiple
+    of 16 rows, handled by clamped row offsets and a store mask) gives the same bytes. The threads.asm header comment still
+    says 4-row-aligned but the FAST_Q8 code is ceiling-balanced.'
+  - 'The PR-body numbers (438->750 tok/s at 8T, 500->661 at 16T on EPYC 9R14, 253->610 on Sapphire Rapids, llama.cpp 742/1237/1002,
+    identical logits at -t 1/8/16) are NOT-FOUND-IN-SOURCE: no benchmark figures, tests or docs/VERIFICATION.md exist in the
+    repo at f9e1d34.'
   techniques:
-  - 16x16 vpdpbusd tile
-  - one float step per block
+  - 16x16 vpdpbusd tile (16 rows on dword lanes x 16 tokens, 8 vpdpbusd per token per 32-byte block)
+  - u8 bias (w^0x80) with activation-sum compensation seeded into the accumulator (s8s8 via u8s8)
+  - one convert + one fma per block per (row, token) into 4 round-robin float accumulators, fixed final reduction
+  - CPUID + XGETBV runtime dispatch with per-call K%128 fallback to the AVX2 kernel
+  - row-lane-independent compute so any thread slicing gives identical bytes
   reported_results:
-  - EPYC 9R14 prefill 438 -> 750 tok/s at 8T (PR text relayed by operator)
-  contradicting_evidence: null
+  - 'None measured by this source in repo text. Operator-relayed from the PR body (unverified, Qwen3-0.6B Q8_0, 667-token
+    prompt, best of 5-7): EPYC 9R14 prefill 438->750 (8T), 500->661 (16T); Sapphire Rapids 253->610 (8T); llama.cpp b12855
+    742/1237/1002.'
+  contradicting_evidence:
+  - threads.asm header says 4-row-aligned partitioning but the FAST_Q8 code is ceiling-balanced (arbitrary row boundaries);
+    harmless for determinism.
+  - matmul.asm header places the VNNI note under 'FAST_Q8=0 (legacy)' though the code is FAST_Q8=1 only (comment misplacement).
+  - '''Same bytes'' is stated in code comments and commit message only; the diff adds no test, and docs/VERIFICATION.md referenced
+    by the A5 comment does not exist in the repo.'
   cross_references:
     chapters: []
     handoffs:
@@ -562269,8 +563120,416 @@
     intake_entries: []
   handoffs_updated: []
   handoffs_created: []
-  notes: 'Stage 1 (2026-12-06, Dec 6 morning brief): claims taken from the operator brief distillation and re-worded; source
-    fetched to disk and title-checked; unverified until dived.'
+  notes: 'Read: Merge commit f9e1d3434208d3a7b253e6c55ecdcdae21b36f81 (message + full 453-line diff, only shared/matmul.asm
+    and shared/transformer.asm change); merged shared/matmul.asm, shared/threads.asm and shared/transformer.asm at f9e1d34
+    (registered raw); PR #134 commit 22f9298 diff (A5 arithmetic); clone at f9e1d34. In-house: intake-3057/3058/3516/3517
+    dive_corrections, w1c-llmasm-qwen4-determinism.md, cpu-decode-roofline-program.md lines 163/437-441/489, operator-brief
+    item 5. No code was assembled or run (no VNNI test host here). Not read: PR #137 web page/body (blocked): all benchmark
+    tables (EPYC 9R14, Sapphire Rapids, Zen 2, llama.cpp b12855 comparisons, -t 1/8/16 logit claims) are operator-relayed
+    only. The in-house llama.cpp fork code (ggml vec_dot, iqk Q8_0 zmm kernel) was not readable.'
+  read_depth: FULL
+  lane_head: 5d731fe8a29e7059cf20fdcd9df500a542e95691
+  claim_anchors:
+  - claim_index: 0
+    kind: page-and-quote
+    locator: shared/matmul.asm:1320-1328 @ f9e1d34 (kernel header)
+    quote: 16 rows (one per dword lane) against 16 tokens at a time
+    quote_sha256: 7db86559d81df434ee9b787a7c05eab5ea67474e8b237391bcc2a1df6d2b089e
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 1ffcf913a0d375017fbc9a506b94f4ffebb708621f30f1d13d4c9a770add8c98, found: true}
+    located_by: human
+    verified_by: research-intake/dec06-stage2
+    source_artifact:
+      entry_url: https://github.com/alesha-pro/llm.asm/pull/137
+      requested_url: https://raw.githubusercontent.com/alesha-pro/llm.asm/f9e1d3434208d3a7b253e6c55ecdcdae21b36f81/shared/matmul.asm
+      effective_url: https://raw.githubusercontent.com/alesha-pro/llm.asm/f9e1d3434208d3a7b253e6c55ecdcdae21b36f81/shared/matmul.asm
+      retrieved_at_utc: '2026-12-06T10:14:24.513445Z'
+      media_type: text/plain
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:1ffcf913a0d375017fbc9a506b94f4ffebb708621f30f1d13d4c9a770add8c98
+      relative_path: sha256/1f/1ffcf913a0d375017fbc9a506b94f4ffebb708621f30f1d13d4c9a770add8c98.raw
+      raw_sha256: 1ffcf913a0d375017fbc9a506b94f4ffebb708621f30f1d13d4c9a770add8c98
+      byte_length: 62760
+    source_revision: https://raw.githubusercontent.com/alesha-pro/llm.asm/f9e1d3434208d3a7b253e6c55ecdcdae21b36f81/shared/matmul.asm
+  - claim_index: 0
+    kind: page-and-quote
+    locator: shared/matmul.asm:1395 @ f9e1d34 (8 vpdpbusd x 16 tokens per block)
+    quote: vpdpbusd zmm%[qr_t], zmm%[qr_w]
+    quote_sha256: acf01e3eecdde7168a746cf125724110afb57864f2b0ee5d5d8acc81831eea67
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 1ffcf913a0d375017fbc9a506b94f4ffebb708621f30f1d13d4c9a770add8c98, found: true}
+    located_by: human
+    verified_by: research-intake/dec06-stage2
+    source_artifact:
+      entry_url: https://github.com/alesha-pro/llm.asm/pull/137
+      requested_url: https://raw.githubusercontent.com/alesha-pro/llm.asm/f9e1d3434208d3a7b253e6c55ecdcdae21b36f81/shared/matmul.asm
+      effective_url: https://raw.githubusercontent.com/alesha-pro/llm.asm/f9e1d3434208d3a7b253e6c55ecdcdae21b36f81/shared/matmul.asm
+      retrieved_at_utc: '2026-12-06T10:14:24.513445Z'
+      media_type: text/plain
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:1ffcf913a0d375017fbc9a506b94f4ffebb708621f30f1d13d4c9a770add8c98
+      relative_path: sha256/1f/1ffcf913a0d375017fbc9a506b94f4ffebb708621f30f1d13d4c9a770add8c98.raw
+      raw_sha256: 1ffcf913a0d375017fbc9a506b94f4ffebb708621f30f1d13d4c9a770add8c98
+      byte_length: 62760
+    source_revision: https://raw.githubusercontent.com/alesha-pro/llm.asm/f9e1d3434208d3a7b253e6c55ecdcdae21b36f81/shared/matmul.asm
+  - claim_index: 0
+    kind: page-and-quote
+    locator: shared/matmul.asm:1221 @ f9e1d34
+    quote: whole 128-byte groups only
+    quote_sha256: e40f3f17250b66c829c1d00cf03eda3e3e224ea262b068267a68e6542361dda9
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 1ffcf913a0d375017fbc9a506b94f4ffebb708621f30f1d13d4c9a770add8c98, found: true}
+    located_by: human
+    verified_by: research-intake/dec06-stage2
+    source_artifact:
+      entry_url: https://github.com/alesha-pro/llm.asm/pull/137
+      requested_url: https://raw.githubusercontent.com/alesha-pro/llm.asm/f9e1d3434208d3a7b253e6c55ecdcdae21b36f81/shared/matmul.asm
+      effective_url: https://raw.githubusercontent.com/alesha-pro/llm.asm/f9e1d3434208d3a7b253e6c55ecdcdae21b36f81/shared/matmul.asm
+      retrieved_at_utc: '2026-12-06T10:14:24.513445Z'
+      media_type: text/plain
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:1ffcf913a0d375017fbc9a506b94f4ffebb708621f30f1d13d4c9a770add8c98
+      relative_path: sha256/1f/1ffcf913a0d375017fbc9a506b94f4ffebb708621f30f1d13d4c9a770add8c98.raw
+      raw_sha256: 1ffcf913a0d375017fbc9a506b94f4ffebb708621f30f1d13d4c9a770add8c98
+      byte_length: 62760
+    source_revision: https://raw.githubusercontent.com/alesha-pro/llm.asm/f9e1d3434208d3a7b253e6c55ecdcdae21b36f81/shared/matmul.asm
+  - claim_index: 1
+    kind: page-and-quote
+    locator: shared/matmul.asm:1320-1326 @ f9e1d34
+    quote: 8 vpdpbusd of (w + 128) as u8 against the token's codes broadcast give T_b ; of all 16 rows, exact.
+    quote_sha256: f7e4eef48a341edf3112d77d28d6af181855e50e8d033b5f80aea166f3189f5a
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 1ffcf913a0d375017fbc9a506b94f4ffebb708621f30f1d13d4c9a770add8c98, found: true}
+    located_by: human
+    verified_by: research-intake/dec06-stage2
+    source_artifact:
+      entry_url: https://github.com/alesha-pro/llm.asm/pull/137
+      requested_url: https://raw.githubusercontent.com/alesha-pro/llm.asm/f9e1d3434208d3a7b253e6c55ecdcdae21b36f81/shared/matmul.asm
+      effective_url: https://raw.githubusercontent.com/alesha-pro/llm.asm/f9e1d3434208d3a7b253e6c55ecdcdae21b36f81/shared/matmul.asm
+      retrieved_at_utc: '2026-12-06T10:14:24.513445Z'
+      media_type: text/plain
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:1ffcf913a0d375017fbc9a506b94f4ffebb708621f30f1d13d4c9a770add8c98
+      relative_path: sha256/1f/1ffcf913a0d375017fbc9a506b94f4ffebb708621f30f1d13d4c9a770add8c98.raw
+      raw_sha256: 1ffcf913a0d375017fbc9a506b94f4ffebb708621f30f1d13d4c9a770add8c98
+      byte_length: 62760
+    source_revision: https://raw.githubusercontent.com/alesha-pro/llm.asm/f9e1d3434208d3a7b253e6c55ecdcdae21b36f81/shared/matmul.asm
+  - claim_index: 1
+    kind: page-and-quote
+    locator: shared/matmul.asm:1380 @ f9e1d34
+    quote: w + 128 as u8
+    quote_sha256: 0271603c8843e713f138e0a66fa46a993955d2735a2e948f786f177c4efe0906
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 1ffcf913a0d375017fbc9a506b94f4ffebb708621f30f1d13d4c9a770add8c98, found: true}
+    located_by: human
+    verified_by: research-intake/dec06-stage2
+    source_artifact:
+      entry_url: https://github.com/alesha-pro/llm.asm/pull/137
+      requested_url: https://raw.githubusercontent.com/alesha-pro/llm.asm/f9e1d3434208d3a7b253e6c55ecdcdae21b36f81/shared/matmul.asm
+      effective_url: https://raw.githubusercontent.com/alesha-pro/llm.asm/f9e1d3434208d3a7b253e6c55ecdcdae21b36f81/shared/matmul.asm
+      retrieved_at_utc: '2026-12-06T10:14:24.513445Z'
+      media_type: text/plain
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:1ffcf913a0d375017fbc9a506b94f4ffebb708621f30f1d13d4c9a770add8c98
+      relative_path: sha256/1f/1ffcf913a0d375017fbc9a506b94f4ffebb708621f30f1d13d4c9a770add8c98.raw
+      raw_sha256: 1ffcf913a0d375017fbc9a506b94f4ffebb708621f30f1d13d4c9a770add8c98
+      byte_length: 62760
+    source_revision: https://raw.githubusercontent.com/alesha-pro/llm.asm/f9e1d3434208d3a7b253e6c55ecdcdae21b36f81/shared/matmul.asm
+  - claim_index: 1
+    kind: page-and-quote
+    locator: shared/matmul.asm:351 @ f9e1d34
+    quote: dst_c[b] = -128 * sum
+    quote_sha256: fb5582225597089bb361bdbac81ee745e315662e3a3b7f43bb46dd28ce8a774b
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 1ffcf913a0d375017fbc9a506b94f4ffebb708621f30f1d13d4c9a770add8c98, found: true}
+    located_by: human
+    verified_by: research-intake/dec06-stage2
+    source_artifact:
+      entry_url: https://github.com/alesha-pro/llm.asm/pull/137
+      requested_url: https://raw.githubusercontent.com/alesha-pro/llm.asm/f9e1d3434208d3a7b253e6c55ecdcdae21b36f81/shared/matmul.asm
+      effective_url: https://raw.githubusercontent.com/alesha-pro/llm.asm/f9e1d3434208d3a7b253e6c55ecdcdae21b36f81/shared/matmul.asm
+      retrieved_at_utc: '2026-12-06T10:14:24.513445Z'
+      media_type: text/plain
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:1ffcf913a0d375017fbc9a506b94f4ffebb708621f30f1d13d4c9a770add8c98
+      relative_path: sha256/1f/1ffcf913a0d375017fbc9a506b94f4ffebb708621f30f1d13d4c9a770add8c98.raw
+      raw_sha256: 1ffcf913a0d375017fbc9a506b94f4ffebb708621f30f1d13d4c9a770add8c98
+      byte_length: 62760
+    source_revision: https://raw.githubusercontent.com/alesha-pro/llm.asm/f9e1d3434208d3a7b253e6c55ecdcdae21b36f81/shared/matmul.asm
+  - claim_index: 1
+    kind: page-and-quote
+    locator: shared/matmul.asm:~336 @ f9e1d34 (quantizer clamp so x is never -128)
+    quote: clamp >= -127 (prevents -128 overflow)
+    quote_sha256: 8ae582f266b948acf4a0a566c00183b381abc21438c0e7488e9f2789edb59493
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 1ffcf913a0d375017fbc9a506b94f4ffebb708621f30f1d13d4c9a770add8c98, found: true}
+    located_by: human
+    verified_by: research-intake/dec06-stage2
+    source_artifact:
+      entry_url: https://github.com/alesha-pro/llm.asm/pull/137
+      requested_url: https://raw.githubusercontent.com/alesha-pro/llm.asm/f9e1d3434208d3a7b253e6c55ecdcdae21b36f81/shared/matmul.asm
+      effective_url: https://raw.githubusercontent.com/alesha-pro/llm.asm/f9e1d3434208d3a7b253e6c55ecdcdae21b36f81/shared/matmul.asm
+      retrieved_at_utc: '2026-12-06T10:14:24.513445Z'
+      media_type: text/plain
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:1ffcf913a0d375017fbc9a506b94f4ffebb708621f30f1d13d4c9a770add8c98
+      relative_path: sha256/1f/1ffcf913a0d375017fbc9a506b94f4ffebb708621f30f1d13d4c9a770add8c98.raw
+      raw_sha256: 1ffcf913a0d375017fbc9a506b94f4ffebb708621f30f1d13d4c9a770add8c98
+      byte_length: 62760
+    source_revision: https://raw.githubusercontent.com/alesha-pro/llm.asm/f9e1d3434208d3a7b253e6c55ecdcdae21b36f81/shared/matmul.asm
+  - claim_index: 2
+    kind: page-and-quote
+    locator: shared/matmul.asm:1326-1329 @ f9e1d34
+    quote: 'F[b % 4] += float(T_b) * fl(ws_b * xs_b) ; (fused) per row and token, and out = ((F0 + F1) + (F2 + F3)) + 0: the
+      ; sequence of ROWDOT_A5, so the same bytes as the AVX2 kernel.'
+    quote_sha256: d2efffca1fd7a539986d42b2822b3d90776980fe8cf8c41262b787c06a528b7c
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 1ffcf913a0d375017fbc9a506b94f4ffebb708621f30f1d13d4c9a770add8c98, found: true}
+    located_by: human
+    verified_by: research-intake/dec06-stage2
+    source_artifact:
+      entry_url: https://github.com/alesha-pro/llm.asm/pull/137
+      requested_url: https://raw.githubusercontent.com/alesha-pro/llm.asm/f9e1d3434208d3a7b253e6c55ecdcdae21b36f81/shared/matmul.asm
+      effective_url: https://raw.githubusercontent.com/alesha-pro/llm.asm/f9e1d3434208d3a7b253e6c55ecdcdae21b36f81/shared/matmul.asm
+      retrieved_at_utc: '2026-12-06T10:14:24.513445Z'
+      media_type: text/plain
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:1ffcf913a0d375017fbc9a506b94f4ffebb708621f30f1d13d4c9a770add8c98
+      relative_path: sha256/1f/1ffcf913a0d375017fbc9a506b94f4ffebb708621f30f1d13d4c9a770add8c98.raw
+      raw_sha256: 1ffcf913a0d375017fbc9a506b94f4ffebb708621f30f1d13d4c9a770add8c98
+      byte_length: 62760
+    source_revision: https://raw.githubusercontent.com/alesha-pro/llm.asm/f9e1d3434208d3a7b253e6c55ecdcdae21b36f81/shared/matmul.asm
+  - claim_index: 2
+    kind: page-and-quote
+    locator: shared/matmul.asm:605-612 @ f9e1d34 (A5 definition, AVX2)
+    quote: (x is never -128), vpmaddubsw (pairs <= 2 * 128 * 127, no saturation), ; vpmaddwd
+    quote_sha256: a45ec241c09a9bdb4dffd50102dbe428df6b271dedb6b3d43627c749b978a7fd
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 1ffcf913a0d375017fbc9a506b94f4ffebb708621f30f1d13d4c9a770add8c98, found: true}
+    located_by: human
+    verified_by: research-intake/dec06-stage2
+    source_artifact:
+      entry_url: https://github.com/alesha-pro/llm.asm/pull/137
+      requested_url: https://raw.githubusercontent.com/alesha-pro/llm.asm/f9e1d3434208d3a7b253e6c55ecdcdae21b36f81/shared/matmul.asm
+      effective_url: https://raw.githubusercontent.com/alesha-pro/llm.asm/f9e1d3434208d3a7b253e6c55ecdcdae21b36f81/shared/matmul.asm
+      retrieved_at_utc: '2026-12-06T10:14:24.513445Z'
+      media_type: text/plain
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:1ffcf913a0d375017fbc9a506b94f4ffebb708621f30f1d13d4c9a770add8c98
+      relative_path: sha256/1f/1ffcf913a0d375017fbc9a506b94f4ffebb708621f30f1d13d4c9a770add8c98.raw
+      raw_sha256: 1ffcf913a0d375017fbc9a506b94f4ffebb708621f30f1d13d4c9a770add8c98
+      byte_length: 62760
+    source_revision: https://raw.githubusercontent.com/alesha-pro/llm.asm/f9e1d3434208d3a7b253e6c55ecdcdae21b36f81/shared/matmul.asm
+  - claim_index: 3
+    kind: page-and-quote
+    locator: shared/matmul.asm:122-136 @ f9e1d34
+    quote: g_q8vnni = 1 when the CPU and OS give AVX-512 F/DQ/BW/VL + VNNI
+    quote_sha256: c3355205da5d00e6b1fbc07eff8978c0b696065e93b32dff1e0ad0d1ddd5bded
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 1ffcf913a0d375017fbc9a506b94f4ffebb708621f30f1d13d4c9a770add8c98, found: true}
+    located_by: human
+    verified_by: research-intake/dec06-stage2
+    source_artifact:
+      entry_url: https://github.com/alesha-pro/llm.asm/pull/137
+      requested_url: https://raw.githubusercontent.com/alesha-pro/llm.asm/f9e1d3434208d3a7b253e6c55ecdcdae21b36f81/shared/matmul.asm
+      effective_url: https://raw.githubusercontent.com/alesha-pro/llm.asm/f9e1d3434208d3a7b253e6c55ecdcdae21b36f81/shared/matmul.asm
+      retrieved_at_utc: '2026-12-06T10:14:24.513445Z'
+      media_type: text/plain
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:1ffcf913a0d375017fbc9a506b94f4ffebb708621f30f1d13d4c9a770add8c98
+      relative_path: sha256/1f/1ffcf913a0d375017fbc9a506b94f4ffebb708621f30f1d13d4c9a770add8c98.raw
+      raw_sha256: 1ffcf913a0d375017fbc9a506b94f4ffebb708621f30f1d13d4c9a770add8c98
+      byte_length: 62760
+    source_revision: https://raw.githubusercontent.com/alesha-pro/llm.asm/f9e1d3434208d3a7b253e6c55ecdcdae21b36f81/shared/matmul.asm
+  - claim_index: 3
+    kind: page-and-quote
+    locator: shared/matmul.asm:~150 @ f9e1d34
+    quote: SSE, AVX, opmask, ZMM_Hi256, Hi16_ZMM
+    quote_sha256: 0843534a50db1cb8037657332dcae8d17e1ea6e8fdc4517068460b52fe7d09b6
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 1ffcf913a0d375017fbc9a506b94f4ffebb708621f30f1d13d4c9a770add8c98, found: true}
+    located_by: human
+    verified_by: research-intake/dec06-stage2
+    source_artifact:
+      entry_url: https://github.com/alesha-pro/llm.asm/pull/137
+      requested_url: https://raw.githubusercontent.com/alesha-pro/llm.asm/f9e1d3434208d3a7b253e6c55ecdcdae21b36f81/shared/matmul.asm
+      effective_url: https://raw.githubusercontent.com/alesha-pro/llm.asm/f9e1d3434208d3a7b253e6c55ecdcdae21b36f81/shared/matmul.asm
+      retrieved_at_utc: '2026-12-06T10:14:24.513445Z'
+      media_type: text/plain
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:1ffcf913a0d375017fbc9a506b94f4ffebb708621f30f1d13d4c9a770add8c98
+      relative_path: sha256/1f/1ffcf913a0d375017fbc9a506b94f4ffebb708621f30f1d13d4c9a770add8c98.raw
+      raw_sha256: 1ffcf913a0d375017fbc9a506b94f4ffebb708621f30f1d13d4c9a770add8c98
+      byte_length: 62760
+    source_revision: https://raw.githubusercontent.com/alesha-pro/llm.asm/f9e1d3434208d3a7b253e6c55ecdcdae21b36f81/shared/matmul.asm
+  - claim_index: 3
+    kind: page-and-quote
+    locator: shared/matmul.asm:66-68 @ f9e1d34
+    quote: '0: never the AVX-512 VNNI batched kernel'
+    quote_sha256: 336957bf813467e72b9435d1066c1674a9aa720fd3504713e9f73cecd1bd592a
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 1ffcf913a0d375017fbc9a506b94f4ffebb708621f30f1d13d4c9a770add8c98, found: true}
+    located_by: human
+    verified_by: research-intake/dec06-stage2
+    source_artifact:
+      entry_url: https://github.com/alesha-pro/llm.asm/pull/137
+      requested_url: https://raw.githubusercontent.com/alesha-pro/llm.asm/f9e1d3434208d3a7b253e6c55ecdcdae21b36f81/shared/matmul.asm
+      effective_url: https://raw.githubusercontent.com/alesha-pro/llm.asm/f9e1d3434208d3a7b253e6c55ecdcdae21b36f81/shared/matmul.asm
+      retrieved_at_utc: '2026-12-06T10:14:24.513445Z'
+      media_type: text/plain
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:1ffcf913a0d375017fbc9a506b94f4ffebb708621f30f1d13d4c9a770add8c98
+      relative_path: sha256/1f/1ffcf913a0d375017fbc9a506b94f4ffebb708621f30f1d13d4c9a770add8c98.raw
+      raw_sha256: 1ffcf913a0d375017fbc9a506b94f4ffebb708621f30f1d13d4c9a770add8c98
+      byte_length: 62760
+    source_revision: https://raw.githubusercontent.com/alesha-pro/llm.asm/f9e1d3434208d3a7b253e6c55ecdcdae21b36f81/shared/matmul.asm
+  - claim_index: 4
+    kind: page-and-quote
+    locator: shared/threads.asm:229 @ f9e1d34
+    quote: 'Ceiling-balanced partitioning: r0 = (tid*M + N - 1) / N, r1 = ((tid+1)*M + N - 1) / N'
+    quote_sha256: 82bc2d5197ce0ad85dd7ffa178d599ac0e904b75ccb9ad9ddce35795b55a7109
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: e41e81e7470ce0dc5a0e33aa2dd661a86580ed8b566a3c4906ab9aa5b357a2ea, found: true}
+    located_by: human
+    verified_by: research-intake/dec06-stage2
+    source_artifact:
+      entry_url: https://github.com/alesha-pro/llm.asm/pull/137
+      requested_url: https://raw.githubusercontent.com/alesha-pro/llm.asm/f9e1d3434208d3a7b253e6c55ecdcdae21b36f81/shared/threads.asm
+      effective_url: https://raw.githubusercontent.com/alesha-pro/llm.asm/f9e1d3434208d3a7b253e6c55ecdcdae21b36f81/shared/threads.asm
+      retrieved_at_utc: '2026-12-06T10:14:24.789198Z'
+      media_type: text/plain
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:e41e81e7470ce0dc5a0e33aa2dd661a86580ed8b566a3c4906ab9aa5b357a2ea
+      relative_path: sha256/e4/e41e81e7470ce0dc5a0e33aa2dd661a86580ed8b566a3c4906ab9aa5b357a2ea.raw
+      raw_sha256: e41e81e7470ce0dc5a0e33aa2dd661a86580ed8b566a3c4906ab9aa5b357a2ea
+      byte_length: 24906
+    source_revision: https://raw.githubusercontent.com/alesha-pro/llm.asm/f9e1d3434208d3a7b253e6c55ecdcdae21b36f81/shared/threads.asm
+  - claim_index: 4
+    kind: page-and-quote
+    locator: shared/matmul.asm:657 @ f9e1d34 (pre-existing AVX2 comment)
+    quote: 100% bit-for-bit identical per row for ANY partitioning
+    quote_sha256: 541d098fa3cd07a62ae3a81f63968b1e76c0a061b658c3920f59ed19920f345a
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 1ffcf913a0d375017fbc9a506b94f4ffebb708621f30f1d13d4c9a770add8c98, found: true}
+    located_by: human
+    verified_by: research-intake/dec06-stage2
+    source_artifact:
+      entry_url: https://github.com/alesha-pro/llm.asm/pull/137
+      requested_url: https://raw.githubusercontent.com/alesha-pro/llm.asm/f9e1d3434208d3a7b253e6c55ecdcdae21b36f81/shared/matmul.asm
+      effective_url: https://raw.githubusercontent.com/alesha-pro/llm.asm/f9e1d3434208d3a7b253e6c55ecdcdae21b36f81/shared/matmul.asm
+      retrieved_at_utc: '2026-12-06T10:14:24.513445Z'
+      media_type: text/plain
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:1ffcf913a0d375017fbc9a506b94f4ffebb708621f30f1d13d4c9a770add8c98
+      relative_path: sha256/1f/1ffcf913a0d375017fbc9a506b94f4ffebb708621f30f1d13d4c9a770add8c98.raw
+      raw_sha256: 1ffcf913a0d375017fbc9a506b94f4ffebb708621f30f1d13d4c9a770add8c98
+      byte_length: 62760
+    source_revision: https://raw.githubusercontent.com/alesha-pro/llm.asm/f9e1d3434208d3a7b253e6c55ecdcdae21b36f81/shared/matmul.asm
+  - claim_index: 4
+    kind: page-and-quote
+    locator: shared/threads.asm:12 @ f9e1d34 (stale 4-row-aligned wording)
+    quote: 'Deterministic 4-row-aligned static partitioning: outputs are BIT-FOR-BIT'
+    quote_sha256: 559919d290a6d6188f9a1d5551c7515b3ed8828df955f2d4fe745e188143094a
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: e41e81e7470ce0dc5a0e33aa2dd661a86580ed8b566a3c4906ab9aa5b357a2ea, found: true}
+    located_by: human
+    verified_by: research-intake/dec06-stage2
+    source_artifact:
+      entry_url: https://github.com/alesha-pro/llm.asm/pull/137
+      requested_url: https://raw.githubusercontent.com/alesha-pro/llm.asm/f9e1d3434208d3a7b253e6c55ecdcdae21b36f81/shared/threads.asm
+      effective_url: https://raw.githubusercontent.com/alesha-pro/llm.asm/f9e1d3434208d3a7b253e6c55ecdcdae21b36f81/shared/threads.asm
+      retrieved_at_utc: '2026-12-06T10:14:24.789198Z'
+      media_type: text/plain
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:e41e81e7470ce0dc5a0e33aa2dd661a86580ed8b566a3c4906ab9aa5b357a2ea
+      relative_path: sha256/e4/e41e81e7470ce0dc5a0e33aa2dd661a86580ed8b566a3c4906ab9aa5b357a2ea.raw
+      raw_sha256: e41e81e7470ce0dc5a0e33aa2dd661a86580ed8b566a3c4906ab9aa5b357a2ea
+      byte_length: 24906
+    source_revision: https://raw.githubusercontent.com/alesha-pro/llm.asm/f9e1d3434208d3a7b253e6c55ecdcdae21b36f81/shared/threads.asm
+  - claim_index: 2
+    kind: page-and-quote
+    locator: shared/transformer.asm bb_matmul @ f9e1d34
+    quote: its block code sums (VNNI kernel)
+    quote_sha256: d12433e03336f700af21f07b5bda74945aff6b7254553f0180fd147e15573eee
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: eae22d9edf79e83a3f66bb2e18d4d1f73448cfbc1665bc94a350ae7b760e8b17, found: true}
+    located_by: human
+    verified_by: research-intake/dec06-stage2
+    source_artifact:
+      entry_url: https://github.com/alesha-pro/llm.asm/pull/137
+      requested_url: https://raw.githubusercontent.com/alesha-pro/llm.asm/f9e1d3434208d3a7b253e6c55ecdcdae21b36f81/shared/transformer.asm
+      effective_url: https://raw.githubusercontent.com/alesha-pro/llm.asm/f9e1d3434208d3a7b253e6c55ecdcdae21b36f81/shared/transformer.asm
+      retrieved_at_utc: '2026-12-06T10:14:25.156050Z'
+      media_type: text/plain
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:eae22d9edf79e83a3f66bb2e18d4d1f73448cfbc1665bc94a350ae7b760e8b17
+      relative_path: sha256/ea/eae22d9edf79e83a3f66bb2e18d4d1f73448cfbc1665bc94a350ae7b760e8b17.raw
+      raw_sha256: eae22d9edf79e83a3f66bb2e18d4d1f73448cfbc1665bc94a350ae7b760e8b17
+      byte_length: 114096
+    source_revision: https://raw.githubusercontent.com/alesha-pro/llm.asm/f9e1d3434208d3a7b253e6c55ecdcdae21b36f81/shared/transformer.asm
+  claim_corrections:
+  - claim_index: 0
+    effect: narrowed
+    note: 'CONFIRMED: Tile shape confirmed from the kernel header and Q8R_BLK macro; narrowed: only K%128==0, max 32 tokens
+      per batch so two 16-token passes re-transpose the weights, and accumulators F live in a 4 KB stack array, not registers.'
+  - claim_index: 1
+    effect: unaffected
+    note: 'CONFIRMED: Not in Stage-1; the bias trick is vpxord with 0x80 plus a -128*sum(x) seed. Integer identity checked
+      numerically here on 20,000 random blocks incl. w=-128 (0 mismatches); bound arithmetic from the code comments.'
+  - claim_index: 2
+    effect: narrowed
+    note: 'CONFIRMED: Same sequence as ROWDOT_A5 verified line by line (cvt, vmulps ws*xs, vfmadd231ps, ((F0+F1)+(F2+F3))+0).
+      ''Byte-identical'' is by construction from the code; no test in the diff, and the ''one float step'' is one convert
+      + one fma but still a separate fl(ws*xs) rounding.'
+  - claim_index: 3
+    effect: unaffected
+    note: 'CONFIRMED: Stage-1 said ''other CPUs keep AVX2''; code adds the exact conditions, including OS XCR0 and K%128 fallback.'
+  - claim_index: 4
+    effect: reattributed
+    note: 'PARTIAL: Thread-count invariance is inherited from whole-row-per-thread partitioning and per-row independence (as
+      the Dec 5 dive already found for #134), not created by the VNNI tile.'
+  - claim_index: 5
+    effect: uncertain
+    note: 'NOT-FOUND-IN-SOURCE: grep of README/docs/tests at f9e1d34 for 750, 661, 9R14, VNNI, 438, 610, b12855 found no benchmark
+      text; operator-relayed only.'
+  dive_corrections: '2026-12-06: Read f9e1d34 (diff, merged matmul/threads/transformer) and #134 (22f9298). Settled from assembly:
+    tile = 16 rows x 16 tokens per pass (batch max 32 tokens = 2 passes), K%128==0 only; s8xs8 handled by w^0x80 (u8) with
+    accumulator seeded by -128*sum(x) (xc from quantize_x_q8_0_to); int32 exact with ~2000x headroom, float(T_b) exact (<2^24);
+    float step per block = vcvtdq2ps, vmulps ws*xs, vfmadd231ps into F[b%4] (kept in a 4 KB stack array), final ((F0+F1)+(F2+F3))+0
+    identical to ROWDOT_A5, so byte-identity holds by construction (no test in PR). Dispatch: FAST_Q8 && !AVX1 && !QWEN35
+    && Q8_VNNI, CPUID.7 EBX F/DQ/BW/VL + ECX VNNI + OSXSAVE + XCR0&0xE6, plus K%128. Thread determinism is inherited from
+    whole-row slices, not from the tile (consistent with the Dec 5 correction to #134). Benchmarks NOT-FOUND-IN-SOURCE. Stage-1
+    ''worth diffing against ggml'' narrowed: our fork already carries a ^0x80 + comp-seeded 6x32 ZMM vpdpbusd Q8_0 kernel
+    (GGML_IQK_Q8_0_ZMM, cpu-decode-roofline-program.md:163 @ 5d731fe), i.e. the same bias trick; the A5 association order
+    is NOT ggml''s (ggml: one 8-lane float accumulator in block order, Dec 5 dive), so bytes will differ from llm.asm by design.
+    Dual-hardware: Zen 5 works as-is (VNNI + full-width 512-bit; no port needed, only as an oracle); MI210: no per-block-float-step
+    analogue needed, an i8 MFMA (16x16x16) accumulates int32 exactly and the same ''exact int32 per block then one float step
+    in fixed order'' structure is expressible, but there is no CPU-style reason to port; value is conceptual only.'
+  reader_should_conclude: 'Cite this for: the exact VNNI s8xs8 bias+compensation recipe, the exact-integer-then-fixed-float-order
+    design that makes ISA kernels byte-interchangeable, and the thread-slicing independence argument. Do NOT cite the PR-body
+    speed numbers (not read; operator-relayed), do NOT claim byte-identity was tested (no test in the diff) and do NOT expect
+    ggml/iqk bytes to equal llm.asm bytes (different float association). Not a speed target: operator-relayed numbers show
+    it below llama.cpp at 16T.'
+  depends_on:
+  - entry: intake-3517
+    claim_index: 0
+    why: 'byte-identity claim relies on the #134 A5 sequence being the canonical reference'
 - id: intake-3581
   arxiv_id: null
   url: https://business.pcific.ai/blogs/perence
@@ -562283,29 +563542,69 @@
   - speculative_decoding
   - hardware_optimization
   - moe_optimization
-  novelty: high
-  relevance: high
+  novelty: medium
+  relevance: medium
   discovered_via: input
   expanded_from: null
-  verdict: adopt_patterns
+  verdict: worth_investigating
   credibility_score: null
   ingested_date: '2026-12-06'
-  verification: stage1-unverified
+  verification: dive-verified
   key_claims:
-  - A Rust host plus sm_120a CUDA engine with a 5-layer FP8 parallel block drafter and lossless stochastic verification.
-  - Reported progression over 24 versions from 198.3 to 1,082.9 tok/s effective single-stream.
-  - 'Named levers: zero-spill kernels, fused MoE preludes, L2 pinning of hot SSM state, hardware PDL, one graph replay per
-    step, fused Hyper-Connections.'
-  - Cold-L2 profiling favoured FP8 drafter weights over 4-bit after the verify sweep.
+  - 'Measured progression (author''s chart, text only gives milestones): V1 198.3 tok/s (5.04 ms/tok); V7 372.3 (2.90 ms/tok;
+    zero-spill kernels, fused MoE preludes, split-KV FP8 attention); V8-V12 467.4 -> 544.3 (on-GPU stochastic verification,
+    PDL, ping-pong recurrent state banks, L2 pinning, fused linear-attention projections, lm_head 160.6 us at 93.8% of 1,792
+    GB/s, B=8 verify 6.92 ms); V13-V18.1 580.2 -> 1,167.4 raw / 1,003.0 effective (16-slot batching, 5-layer drafter, two
+    Tensor Core waves, B=8 verify 5.54 ms); V20-V24 reach 1,082.9 effective / 1,246.7 raw. Only 21 of 24 versions have published
+    numbers and per-version values for V2-V6, V9-V11, V14-V17, V19, V21-V23 are chart-only, not in the page text.'
+  - 'Drafter and verification: a 5-layer FP8 parallel block drafter with a vocabulary shortlist (397.2 us full pass, 57.0
+    us graphed context ingest) plus a host-RAM n-gram/structural drafter for JSON and tool syntax; candidates (B=8) are verified
+    in one 4.96 ms 40-layer target pass by on-GPU stateless stochastic rejection sampling at T=0.2, resampling from the residual
+    distribution at the first rejection. T=0.2 is the sampling temperature of the verified output; no separate drafter temperature,
+    draft/accept-length statistics or acceptance rate are stated.'
+  - 'Execution claims: one unbroken CUDA Graph over the whole 40-layer forward plus hardware PDL; recurrent SSM state for
+    all 40 layers pinned in ''part of'' the 96 MiB L2 via hardware L2 persistence (no byte size given); fused Hyper-Connections
+    (~80 fewer launches); parallel-router zero-barrier MoE (B=8 verify 4.99 ms at V20, 4.96 ms at V24); 3.18x faster Tensor
+    Core GQA. No per-launch-count totals, no ablation per lever, no PDL-on/off number.'
+  - 'Cold-L2 drafter precision: at V22.1 the author profiled the drafter right after the 40-layer verify swept L2 and found
+    4-bit weights slower than FP8 because of unpacking cost, so the drafter stays FP8 (397.2 us for 5 layers); quantizing
+    the drafter context projection to FP8 freed 21 MB. No 4-bit timing number is published.'
+  - 'Serving numbers (author-measured, one RTX 5090, T=0.2): C=16 aggregate 1,439.1 tok/s, 66.2 tok/s median and 106.1 mean
+    per user, 21.55 ms p95 ITL; C=16 server TTFT p50 504.2 -> 229.0 ms (client median 3.47 s, p95 6.59 s); lone-straggler
+    promotion onto the single-stream CUDA graph lifted C=16 per-user mean decode 63.3 -> 106.1 tok/s (+68%); drafter boot
+    3,234.6 -> 270.1 ms, non-weight boot 706.0 ms; warm 55-token text TTFT 32.8 ms; 4,002-token hybrid KV+SSM prefix restore
+    0.26 ms (0.02-0.36); 5,114-token 3-photo prompt 214.4 ms.'
+  - 'Provenance and limits: closed-source, single-vendor (PCIFIC) benchmark on its own harness, no independent reproduction
+    found, tuned for PCIFIC workloads; 64K context cap, 16 slots; engine comparisons against vLLM/SGLang/llama.cpp/clouds
+    use published ranges from other sources, not same-harness runs; ''lossless'' is asserted by construction with no distribution
+    test shown; the blog''s own author later said the post sounded too good to be true and lacked benchmarks.'
   techniques:
-  - full-step CUDA graph replay
-  - fused Hyper-Connections
-  - L2-resident recurrent state
-  - cold-cache drafter precision choice
+  - single CUDA graph per decode step with hardware PDL (CUDA-only)
+  - SSM recurrent-state pinning via persisting-L2 window
+  - ping-pong recurrent state banks (no rollback copy)
+  - on-GPU stateless stochastic rejection sampling (speculative sampling, residual resample)
+  - 5-layer FP8 block drafter + host-RAM n-gram/structural drafter, 16-slot continuous batching
+  - fused Hyper-Connections, parallel-router zero-barrier MoE, expert-major grouping
+  - lone-straggler promotion from batched graph to single-stream graph
+  - pre-quantized drafter cache, flat GPU-layout O_DIRECT weight streaming
+  - hybrid KV+SSM prefix snapshot restore by D2D copy
   reported_results:
-  - 1,082.9 tok/s effective, 4.96 ms 40-layer B=8 verify (vendor blog)
+  - '1x RTX 5090, Qwen4-35B-A3B-NVFP4 + 5-layer FP8 drafter, T=0.2, author harness: 1,082.9 tok/s effective / 1,246.7 raw
+    single-stream (V24); 198.3 at V1.'
+  - 'Same: C=16 1,439.1 tok/s aggregate, 66.2 median / 106.1 mean per user, 21.55 ms p95 ITL, server TTFT p50 229.0 ms.'
+  - B=8 40-layer verify 4.96 ms; drafter block 397.2 us; lm_head 160.6 us (93.8% of 1,792 GB/s) at V12.
+  - 'Boot: drafter 270.1 ms (from 3,234.6), non-weight 706.0 ms; TTFT 32.8 ms warm text, 214.4 ms 3-photo 5,114-token, 0.26
+    ms 4K prefix restore.'
   contradicting_evidence:
-  - Author follow-up (inline source) says the post lacked benchmarks and the engine is unfinished and stack-specific.
+  - 'Author''s own follow-up (INLINE SOURCE 2, 2026-12-06 03:33 UTC, thread-only, unverified): the post ''made it sound too
+    good to be true'', lacked benchmarks, the engine is unfinished and heavily tuned for the PCIFIC stack; contradicts the
+    blog''s framing that every number comes from a production harness and that it is a ready serving engine.'
+  - 'Thread comparison (author claim): Basalt ties single-stream (1,080 vs 1,083) and batches far better (5,581 tok/s at 32
+    streams vs 1,439 at 16), so the blog''s headline is not a unique single-stream lead.'
+  - 'Internal consistency: 4.96 ms verify + 0.40 ms draft for B=8 caps raw at about 1,490 tok/s (8 tokens / 5.36 ms, my arithmetic),
+    so 1,246.7 raw implies ~6.7 accepted tokens per cycle on its own harness; acceptance is not reported and the harness (structured
+    JSON, tool calls) favours n-gram drafting, so this does not transfer to open prose.'
+  - No independent reproduction found in 2 WebSearch queries (provisional negative).
   cross_references:
     chapters: []
     handoffs:
@@ -562318,8 +563617,504 @@
     - intake-3584
   handoffs_updated: []
   handoffs_created: []
-  notes: 'Stage 1 (2026-12-06, Dec 6 morning brief): claims taken from the operator brief distillation and re-worded; source
-    fetched to disk and title-checked; unverified until dived.'
+  notes: 'Read: $S/src/perence.txt in full (48,169 chars; business.pcific.ai/blogs/perence, retrieved 2026-12-06T10:05:02Z,
+    raw_sha256 1643b0f7d731...). Operator brief item 6 and INLINE SOURCE 2 read. Lane files read: handoffs/active/speculative-decoding.md:251-257,313;
+    kernel-champion-and-promotion.md:241; progress/2026-12/2026-12-05-s1.md:8,46,66,100; Dec 5 dives w2a-pdl-figure-hip-vocabsplit.md
+    and w3a-hip-launch-bitwise-equivalence.md (grep) @ 5d731fe.'
+  read_depth: FULL
+  lane_head: 5d731fe8a29e7059cf20fdcd9df500a542e95691
+  claim_anchors:
+  - claim_index: 0
+    kind: page-and-quote
+    locator: V1 to V7 section
+    quote: 'V1 to V7 (198.3 → 372.3 tok/s): zero-spill kernels and split-KV FP8.'
+    quote_sha256: f468ebebf4f68638e3ae1bffe4894afdc6ebb1bd2e2afedd4511c68e5c68348b
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3, found: true}
+    located_by: human
+    verified_by: research-intake/dec06-stage2
+    source_artifact:
+      entry_url: https://business.pcific.ai/blogs/perence
+      requested_url: https://business.pcific.ai/blogs/perence
+      effective_url: https://business.pcific.ai/blogs/perence
+      retrieved_at_utc: '2026-12-06T10:05:02.249526Z'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
+      relative_path: sha256/16/1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3.raw
+      raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
+      byte_length: 125116
+    source_revision: https://business.pcific.ai/blogs/perence
+  - claim_index: 0
+    kind: page-and-quote
+    locator: V8 to V12 section
+    quote: 'V8 to V12 (467.4 → 544.3 tok/s): 93.8% GDDR7 saturation and L2 pinning.'
+    quote_sha256: 130cc2c18d51274c7742ccc34ce5cd89175f142aff12a5f0ef1012c2d7c3d98c
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3, found: true}
+    located_by: human
+    verified_by: research-intake/dec06-stage2
+    source_artifact:
+      entry_url: https://business.pcific.ai/blogs/perence
+      requested_url: https://business.pcific.ai/blogs/perence
+      effective_url: https://business.pcific.ai/blogs/perence
+      retrieved_at_utc: '2026-12-06T10:05:02.249526Z'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
+      relative_path: sha256/16/1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3.raw
+      raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
+      byte_length: 125116
+    source_revision: https://business.pcific.ai/blogs/perence
+  - claim_index: 0
+    kind: page-and-quote
+    locator: V13 to V18.1 section
+    quote: V13 to V18.1 (580.2 → 1,167.4 raw / 1,003.0 eff tok/s)
+    quote_sha256: be235e2b33a495794d16369ad7b3f6eae26c383286603e357d0fcf2c64b161d6
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3, found: true}
+    located_by: human
+    verified_by: research-intake/dec06-stage2
+    source_artifact:
+      entry_url: https://business.pcific.ai/blogs/perence
+      requested_url: https://business.pcific.ai/blogs/perence
+      effective_url: https://business.pcific.ai/blogs/perence
+      retrieved_at_utc: '2026-12-06T10:05:02.249526Z'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
+      relative_path: sha256/16/1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3.raw
+      raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
+      byte_length: 125116
+    source_revision: https://business.pcific.ai/blogs/perence
+  - claim_index: 0
+    kind: page-and-quote
+    locator: V20 to V24 section
+    quote: V22.1 hit 397.4 us drafter block and 57.0 us graphed ingest
+    quote_sha256: f82b4a4147171d93f464a202cd66aab8cb1a3eece6af29138647bbbc53af3279
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3, found: true}
+    located_by: human
+    verified_by: research-intake/dec06-stage2
+    source_artifact:
+      entry_url: https://business.pcific.ai/blogs/perence
+      requested_url: https://business.pcific.ai/blogs/perence
+      effective_url: https://business.pcific.ai/blogs/perence
+      retrieved_at_utc: '2026-12-06T10:05:02.249526Z'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
+      relative_path: sha256/16/1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3.raw
+      raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
+      byte_length: 125116
+    source_revision: https://business.pcific.ai/blogs/perence
+  - claim_index: 1
+    kind: page-and-quote
+    locator: Lossless speculation section
+    quote: a 5-layer FP8 parallel block drafter with a tight vocabulary shortlist (397.2 us full pass, 57.0 us CUDA-Graphed
+      context ingest)
+    quote_sha256: ea5aaaedb64d7a8522f26c98e70fb99294d1420b6230a03d0fdf1f39e332c6f4
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3, found: true}
+    located_by: human
+    verified_by: research-intake/dec06-stage2
+    source_artifact:
+      entry_url: https://business.pcific.ai/blogs/perence
+      requested_url: https://business.pcific.ai/blogs/perence
+      effective_url: https://business.pcific.ai/blogs/perence
+      retrieved_at_utc: '2026-12-06T10:05:02.249526Z'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
+      relative_path: sha256/16/1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3.raw
+      raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
+      byte_length: 125116
+    source_revision: https://business.pcific.ai/blogs/perence
+  - claim_index: 1
+    kind: page-and-quote
+    locator: Lossless speculation section
+    quote: All candidate tokens are verified in a single 4.96 ms B = 8 target pass across all 40 layers using on-GPU stateless
+      stochastic rejection sampling at T = 0.2.
+    quote_sha256: 8da179cd06e2c441a33c097ff879199c78982e5e3b54101e5223df5e8fffdc64
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3, found: true}
+    located_by: human
+    verified_by: research-intake/dec06-stage2
+    source_artifact:
+      entry_url: https://business.pcific.ai/blogs/perence
+      requested_url: https://business.pcific.ai/blogs/perence
+      effective_url: https://business.pcific.ai/blogs/perence
+      retrieved_at_utc: '2026-12-06T10:05:02.249526Z'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
+      relative_path: sha256/16/1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3.raw
+      raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
+      byte_length: 125116
+    source_revision: https://business.pcific.ai/blogs/perence
+  - claim_index: 1
+    kind: page-and-quote
+    locator: Lossless speculation section
+    quote: on the first rejection, the GPU samples from the exact residual probability distribution
+    quote_sha256: 334a404f7c3412ef7bdd87145a1f6790f51999a56c28d907fcd220fc70f42611
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3, found: true}
+    located_by: human
+    verified_by: research-intake/dec06-stage2
+    source_artifact:
+      entry_url: https://business.pcific.ai/blogs/perence
+      requested_url: https://business.pcific.ai/blogs/perence
+      effective_url: https://business.pcific.ai/blogs/perence
+      retrieved_at_utc: '2026-12-06T10:05:02.249526Z'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
+      relative_path: sha256/16/1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3.raw
+      raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
+      byte_length: 125116
+    source_revision: https://business.pcific.ai/blogs/perence
+  - claim_index: 2
+    kind: page-and-quote
+    locator: Intro / launch pipeline
+    quote: Once a decode step enters the GPU, Perence replays a single unbroken CUDA Graph across the entire 40-layer forward
+      pass
+    quote_sha256: 296325b561915f386f95277323201e61a65ef36960c062cfe29c5597b7eda3bb
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3, found: true}
+    located_by: human
+    verified_by: research-intake/dec06-stage2
+    source_artifact:
+      entry_url: https://business.pcific.ai/blogs/perence
+      requested_url: https://business.pcific.ai/blogs/perence
+      effective_url: https://business.pcific.ai/blogs/perence
+      retrieved_at_utc: '2026-12-06T10:05:02.249526Z'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
+      relative_path: sha256/16/1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3.raw
+      raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
+      byte_length: 125116
+    source_revision: https://business.pcific.ai/blogs/perence
+  - claim_index: 2
+    kind: page-and-quote
+    locator: L2 cache layer
+    quote: Hardware L2 persistence pins hot recurrent SSM state on-chip across all 40 layers inside the 96 MiB L2 pool
+    quote_sha256: d36a3f48ccb88a7d225389581fb0700758ab07d5dc25b2f222ad320346f7c3e7
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3, found: true}
+    located_by: human
+    verified_by: research-intake/dec06-stage2
+    source_artifact:
+      entry_url: https://business.pcific.ai/blogs/perence
+      requested_url: https://business.pcific.ai/blogs/perence
+      effective_url: https://business.pcific.ai/blogs/perence
+      retrieved_at_utc: '2026-12-06T10:05:02.249526Z'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
+      relative_path: sha256/16/1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3.raw
+      raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
+      byte_length: 125116
+    source_revision: https://business.pcific.ai/blogs/perence
+  - claim_index: 2
+    kind: page-and-quote
+    locator: V20 to V24 summary
+    quote: V21.1 fused Hyper-Connections (~80 fewer launches) and accelerated drafter attention 4.00x
+    quote_sha256: 5f036d4bb621397b03bc567ad10b8622094010c85b0c8eae7e0a6d205e535d6b
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3, found: true}
+    located_by: human
+    verified_by: research-intake/dec06-stage2
+    source_artifact:
+      entry_url: https://business.pcific.ai/blogs/perence
+      requested_url: https://business.pcific.ai/blogs/perence
+      effective_url: https://business.pcific.ai/blogs/perence
+      retrieved_at_utc: '2026-12-06T10:05:02.249526Z'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
+      relative_path: sha256/16/1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3.raw
+      raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
+      byte_length: 125116
+    source_revision: https://business.pcific.ai/blogs/perence
+  - claim_index: 2
+    kind: page-and-quote
+    locator: V20 to V24 summary
+    quote: V20 broke 5 ms B = 8 verify (4.99 ms) via parallel-router zero-barrier MoE and 3.18x faster Tensor Core GQA
+    quote_sha256: 8494d7f7c706e6a0403b5825b03eaeecbf63a2e88286e1b9401ee8a254ea07cd
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3, found: true}
+    located_by: human
+    verified_by: research-intake/dec06-stage2
+    source_artifact:
+      entry_url: https://business.pcific.ai/blogs/perence
+      requested_url: https://business.pcific.ai/blogs/perence
+      effective_url: https://business.pcific.ai/blogs/perence
+      retrieved_at_utc: '2026-12-06T10:05:02.249526Z'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
+      relative_path: sha256/16/1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3.raw
+      raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
+      byte_length: 125116
+    source_revision: https://business.pcific.ai/blogs/perence
+  - claim_index: 3
+    kind: page-and-quote
+    locator: Cold-L2 realism paragraph
+    quote: the extra unpacking work made 4-bit slower
+    quote_sha256: 38c3ddef69d711ccb590c40fb27e8994cef265998a9b1d1e0a5197b11ebc286a
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3, found: true}
+    located_by: human
+    verified_by: research-intake/dec06-stage2
+    source_artifact:
+      entry_url: https://business.pcific.ai/blogs/perence
+      requested_url: https://business.pcific.ai/blogs/perence
+      effective_url: https://business.pcific.ai/blogs/perence
+      retrieved_at_utc: '2026-12-06T10:05:02.249526Z'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
+      relative_path: sha256/16/1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3.raw
+      raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
+      byte_length: 125116
+    source_revision: https://business.pcific.ai/blogs/perence
+  - claim_index: 3
+    kind: page-and-quote
+    locator: Cold-L2 realism paragraph
+    quote: Quantizing the drafter context projection to FP8 saved 21 MB VRAM while keeping the full 5-layer parallel draft
+      block at 397.2 us
+    quote_sha256: 01bcc9145f90189a50fe6fb1c6e88c704678d845eb743e380280994248395b17
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3, found: true}
+    located_by: human
+    verified_by: research-intake/dec06-stage2
+    source_artifact:
+      entry_url: https://business.pcific.ai/blogs/perence
+      requested_url: https://business.pcific.ai/blogs/perence
+      effective_url: https://business.pcific.ai/blogs/perence
+      retrieved_at_utc: '2026-12-06T10:05:02.249526Z'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
+      relative_path: sha256/16/1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3.raw
+      raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
+      byte_length: 125116
+    source_revision: https://business.pcific.ai/blogs/perence
+  - claim_index: 4
+    kind: page-and-quote
+    locator: Concurrency section
+    quote: promotes the lone straggler back onto the single-stream CUDA graph fast path with pinned control staging, lifting
+      C = 16 per-user mean decode +68% (63.3 → 106.1 tok/s
+    quote_sha256: 820abf9df3ad4d1c4210e4d48203d26a7e4b51b81f0d6b4935cf4c243c60d1fa
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3, found: true}
+    located_by: human
+    verified_by: research-intake/dec06-stage2
+    source_artifact:
+      entry_url: https://business.pcific.ai/blogs/perence
+      requested_url: https://business.pcific.ai/blogs/perence
+      effective_url: https://business.pcific.ai/blogs/perence
+      retrieved_at_utc: '2026-12-06T10:05:02.249526Z'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
+      relative_path: sha256/16/1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3.raw
+      raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
+      byte_length: 125116
+    source_revision: https://business.pcific.ai/blogs/perence
+  - claim_index: 4
+    kind: page-and-quote
+    locator: Concurrency section
+    quote: 1,439.1 tok/s aggregate at C = 16; 66.2 tok/s median per user, 106.1 tok/s mean, 21.55 ms p95 ITL
+    quote_sha256: 92bc5d442241b4a38bc71889fd5fdbe932fcd8e9d83b52fe0bc88924fa056a88
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3, found: true}
+    located_by: human
+    verified_by: research-intake/dec06-stage2
+    source_artifact:
+      entry_url: https://business.pcific.ai/blogs/perence
+      requested_url: https://business.pcific.ai/blogs/perence
+      effective_url: https://business.pcific.ai/blogs/perence
+      retrieved_at_utc: '2026-12-06T10:05:02.249526Z'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
+      relative_path: sha256/16/1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3.raw
+      raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
+      byte_length: 125116
+    source_revision: https://business.pcific.ai/blogs/perence
+  - claim_index: 4
+    kind: page-and-quote
+    locator: Boot / TTFT section
+    quote: dropped drafter boot 12.0x (3,234.6 → 270.1 ms; total non-weight boot 706.0 ms)
+    quote_sha256: dd6f09aa21873dc6b4815617da07abc764057d012d4cfbdf4e711882bc0834ff
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3, found: true}
+    located_by: human
+    verified_by: research-intake/dec06-stage2
+    source_artifact:
+      entry_url: https://business.pcific.ai/blogs/perence
+      requested_url: https://business.pcific.ai/blogs/perence
+      effective_url: https://business.pcific.ai/blogs/perence
+      retrieved_at_utc: '2026-12-06T10:05:02.249526Z'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
+      relative_path: sha256/16/1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3.raw
+      raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
+      byte_length: 125116
+    source_revision: https://business.pcific.ai/blogs/perence
+  - claim_index: 4
+    kind: page-and-quote
+    locator: TTFT section
+    quote: restores 4,002 hybrid prefix tokens in 0.26 ms (0.02 to 0.36 ms range)
+    quote_sha256: 02b837e2e7c2ca9f1db35edd5040b7b3fa0e3be40e94d40280d4de3f732fb0fa
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3, found: true}
+    located_by: human
+    verified_by: research-intake/dec06-stage2
+    source_artifact:
+      entry_url: https://business.pcific.ai/blogs/perence
+      requested_url: https://business.pcific.ai/blogs/perence
+      effective_url: https://business.pcific.ai/blogs/perence
+      retrieved_at_utc: '2026-12-06T10:05:02.249526Z'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
+      relative_path: sha256/16/1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3.raw
+      raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
+      byte_length: 125116
+    source_revision: https://business.pcific.ai/blogs/perence
+  - claim_index: 5
+    kind: page-and-quote
+    locator: Context roadmap
+    quote: Our current single-RTX-5090 deployment caps context at 64K tokens intentionally
+    quote_sha256: 22492af7924fa4758940c7d7119ac58210a758c3c85908de51cd248e9dc7738d
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3, found: true}
+    located_by: human
+    verified_by: research-intake/dec06-stage2
+    source_artifact:
+      entry_url: https://business.pcific.ai/blogs/perence
+      requested_url: https://business.pcific.ai/blogs/perence
+      effective_url: https://business.pcific.ai/blogs/perence
+      retrieved_at_utc: '2026-12-06T10:05:02.249526Z'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
+      relative_path: sha256/16/1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3.raw
+      raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
+      byte_length: 125116
+    source_revision: https://business.pcific.ai/blogs/perence
+  - claim_index: 5
+    kind: page-and-quote
+    locator: Comparison section
+    quote: Right now, Perence is laser-optimized for our own PCIFIC infrastructure.
+    quote_sha256: 4c4aec2dde17bddc33322a0c2875470db937bd731838f864dc36ea9a8d0ad5ca
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3, found: true}
+    located_by: human
+    verified_by: research-intake/dec06-stage2
+    source_artifact:
+      entry_url: https://business.pcific.ai/blogs/perence
+      requested_url: https://business.pcific.ai/blogs/perence
+      effective_url: https://business.pcific.ai/blogs/perence
+      retrieved_at_utc: '2026-12-06T10:05:02.249526Z'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
+      relative_path: sha256/16/1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3.raw
+      raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
+      byte_length: 125116
+    source_revision: https://business.pcific.ai/blogs/perence
+  - claim_index: 5
+    kind: page-and-quote
+    locator: Intro
+    quote: Every number below comes from our own production benchmark harness
+    quote_sha256: 36c10911758c7fef7874573fc726b33c3741548ea61079051020c8196070f9f3
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3, found: true}
+    located_by: human
+    verified_by: research-intake/dec06-stage2
+    source_artifact:
+      entry_url: https://business.pcific.ai/blogs/perence
+      requested_url: https://business.pcific.ai/blogs/perence
+      effective_url: https://business.pcific.ai/blogs/perence
+      retrieved_at_utc: '2026-12-06T10:05:02.249526Z'
+      media_type: text/html
+      extractor_id: vidya/machine_anchor-html-text/v1
+      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
+      schema_version: 1
+      snapshot_id: sha256:1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
+      relative_path: sha256/16/1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3.raw
+      raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
+      byte_length: 125116
+    source_revision: https://business.pcific.ai/blogs/perence
+  claim_corrections:
+  - claim_index: 0
+    effect: narrowed
+    note: 'PARTIAL: Milestone numbers confirmed as stated in text; the Stage-1 ''V1-V24 progression'' is only partly recoverable:
+      text gives ~9 labelled points, the rest is in an interactive chart not in the extracted text. Operator brief ''V20:
+      B=8 verify under 5 ms'' is 4.99 ms (V20), 4.96 ms (V24). V22.1 drafter block appears as both 397.4 us (V22.1 line) and
+      397.2 us (elsewhere).'
+  - claim_index: 1
+    effect: narrowed
+    note: 'PARTIAL: 5-layer FP8 drafter, B=8, 4.96 ms verify and residual resampling confirmed. ''Drafter at T=0.2'' (operator
+      brief) is not supported: T=0.2 is the output sampling temperature; drafter temperature, acceptance rate and tokens/cycle
+      are NOT-FOUND-IN-SOURCE. The distribution-preservation claim is an author assertion, not tested.'
+  - claim_index: 2
+    effect: narrowed
+    note: 'PARTIAL: Single graph, PDL, L2 pinning of SSM state, fused HC (~80 launches) and parallel router all stated in
+      text. L2 pinned size, launch counts before/after, and per-lever gains are NOT-FOUND-IN-SOURCE; lm_head 160.6 us/93.8%
+      is stated at V12 (implies ~270 MB streamed, my arithmetic: 1,792 GB/s x 0.938 x 160.6 us).'
+  - claim_index: 3
+    effect: unaffected
+    note: 'CONFIRMED: Cold-L2 FP8-over-4-bit drafter finding is stated twice and the 21 MB saving and 397.2 us figure are
+      given; but it is an unquantified author statement (no 4-bit us), on one GPU with a 96 MiB L2.'
+  - claim_index: 4
+    effect: unaffected
+    note: 'CONFIRMED: All concurrency, straggler, boot and TTFT numbers appear in the text as listed. 1,439.1 aggregate over
+      16 users is only 1.33x the 1,082.9 single-stream; median user gets 66.2 tok/s (about 0.06x of the single-stream rate),
+      and straggler promotion lifts the mean, not the aggregate.'
+  - claim_index: 5
+    effect: unaffected
+    note: 'CONFIRMED: Closed source and no reproduction (two WebSearch queries found nothing independent; provisional). Cap
+      64K and ''laser-optimized for our own PCIFIC infrastructure'' stated on page.'
+  dive_corrections: '2026-12-06: Read the blog in full (sha256 1643b0f7d731..., retrieved 2026-12-06T10:05Z). Changes versus
+    Stage 1/operator brief: (1) ''drafter at T=0.2'' is wrong; T=0.2 is the output sampling temperature and no drafter temperature
+    is stated. (2) The V-progression is only partly in text; ~9 labelled points, 21 of 24 versions published, the rest chart-only.
+    (3) V20 B=8 verify is 4.99 ms (V20) and 4.96 ms (V24); V8-V12 verify was 6.92 ms. (4) L2 pinned state size is not stated;
+    only ''part of the 96 MiB L2'', all 40 layers (the blog says recurrent SSM state ''across all 40 layers'' while the operator
+    brief says 30 GDN layers; the blog does not reconcile this, so the pinned footprint cannot be estimated from the page).
+    (5) mmap + 2 MiB hugepage warm-up of the ~20 GB Engram table is NOT in the blog (only ''syscall-free host-RAM n-gram lookups'');
+    thread-only. (6) Cold-L2 finding has no 4-bit number. Dual-hardware: graph-replay, straggler promotion, fused HC, router
+    fusion, drafter-precision-under-cold-cache are portable concepts to MI210 (HIP graphs, wave64); PDL has no gfx90a equivalent
+    (Dec 5 dives); NVFP4 tensor-core path is Blackwell-only; the 96 MiB L2 residency does not transfer (MI210 L2 8 MB). Zen
+    5: hugepage warm-up of a read-only table is portable but unsupported by blog evidence.'
+  reader_should_conclude: Cite this for (a) the named engineering levers and the author's own milestone timings on one RTX
+    5090, (b) the lone-straggler N->1 graph promotion idea (+68% per-user mean at the tail, author-measured), (c) the cold-L2
+    drafter precision principle as a hypothesis to measure on our hardware. Do NOT cite it as a reproduced or general speedup,
+    as evidence that PDL or L2-pinning gains transfer to gfx90a, as proof of lossless verification, or for the hugepage/Engram
+    claim (thread-only). Treat all numbers as unreproduced vendor benchmarks on a harness favourable to n-gram drafting.
 - id: intake-3582
   arxiv_id: null
   url: inline:selzer25-perence-thread
@@ -562330,8 +564125,8 @@
   categories:
   - inference_serving
   - speculative_decoding
-  novelty: medium
-  relevance: medium
+  novelty: low
+  relevance: low
   discovered_via: input
   expanded_from: null
   verdict: worth_investigating
@@ -562339,14 +564134,33 @@
   ingested_date: '2026-12-06'
   verification: stage1-unverified
   key_claims:
-  - 16 concurrent users give 1,439 tok/s total; the single-stream figure is one user.
-  - The n-gram table is mmap-ed from safetensors and warmed into host RAM with 2 MiB hugepages by a background task.
-  - Author states Basalt batches better and recommends it as the open-source option; Perence stays closed source.
-  - Follow-up correction says the post sounded too good and lacked benchmarks.
+  - 'Headline and concurrency (author claim, corroborated by the blog): 1,083 tok/s end-to-end single stream, 198 tok/s on
+    day one, 24 versions (5.46x); 16 concurrent users give 1,439 tok/s total (~66 tok/s median each); boot and TTFT figures
+    270 ms drafter boot, 706 ms non-weight boot, 32.8 ms warm TTFT, 0.26 ms 4K prefix restore, 214 ms with 3 photos. CONFIRMED-by-blog.'
+  - 'Kernel notes (author claim): hot state kept in the 96 MiB L2 and each decode step replayed as one full CUDA Graph with
+    PDL. CONFIRMED-by-blog in outline (blog narrows L2 content to recurrent SSM state); NVFP4 16-value/FP8-scale vs MXFP4
+    32-value block comparison and ''a 4090 port would need FP8 or INT4'' are thread-only.'
+  - 'Memory (thread-only): ~22 GB NVFP4 core; the ~20 GB FP8 Engram/n-gram table is read-only during decode, mmap''d from
+    safetensors and warmed into host RAM with 2 MiB hugepages by a low-priority background task. The blog confirms only the
+    ~22 GB figure and ''host-RAM n-gram lookups''; the table size, FP8 format, mmap and hugepage warm-up are NOT-FOUND-IN-SOURCE
+    in the blog.'
+  - 'Context (thread vs blog): thread says 64K is the sweet spot on 32 GB, more ''crumbles'', 1M untested; blog says 64K is
+    an intentional cap with 128K to 1M on a roadmap. Same number, different framing.'
+  - 'Comparison with Basalt (thread-only, author''s numbers): ~tied single stream (1,080 vs 1,083), Basalt 5,581 tok/s across
+    32 streams vs Perence 1,439 across 16, Basalt prompt reading 32.7K tok/s; target 32 concurrent users at ~270+ tok/s each,
+    then batch 64. The blog contains no Basalt comparison and does not mention batch 32.'
+  - 'Follow-up correction (thread-only, 2026-12-06 03:33 UTC): the post ''made it sound too good to be true'' and lacked benchmarks;
+    the engine is unfinished, heavily tuned for the PCIFIC stack, closed source for now; he recommends Basalt as the open-source
+    option. This contradicts the blog''s tone and is the strongest caveat on item 6.'
   techniques:
-  - mmap + hugepage warm-up of the n-gram table
-  reported_results: []
-  contradicting_evidence: null
+  - mmap of read-only n-gram/Engram table + background 2 MiB hugepage warm-up (thread-only)
+  - NVFP4 16-value blocks with FP8 scales (thread-only)
+  reported_results:
+  - 'Author claims only: 1,083 tok/s single stream; 1,439 tok/s at C=16; Basalt comparison 1,080 / 5,581 (32 streams); batch-32
+    target ~270+ tok/s each. No new measurement beyond the blog.'
+  contradicting_evidence:
+  - 'The author''s own 2026-12-06 03:33 UTC follow-up contradicts the blog''s confident framing: unfinished, tuned for the
+    PCIFIC stack, lacks benchmarks, closed source, and he points to Basalt for open source.'
   cross_references:
     chapters: []
     handoffs:
@@ -562358,12 +564172,55 @@
     - intake-3584
   handoffs_updated: []
   handoffs_created: []
-  notes: 'Stage 1 (2026-12-06, Dec 6 morning brief): claims taken from the operator brief distillation and re-worded; source
-    fetched to disk and title-checked; unverified until dived.'
+  notes: 'Read: INLINE SOURCE 2 in the operator brief (operator-distilled paste of the @selzer25 X thread, 2026-12-05 20:19
+    UTC to 2026-12-06 03:33 UTC), cross-checked against the full Perence blog text ($S/src/perence.txt). Not read: The original
+    X thread and replies (no retrievable artifact; operator paste only). The Chinese kernel-notes reply is read only in the
+    operator''s English distillation.'
   locator_note: 'Operator-supplied inline material: X thread by @selzer25 (CTO, PCIFIC), 2026-12-05 20:19 UTC, self-replies
     through 2026-12-06 02:59 UTC and follow-up 2026-12-06 03:33 UTC, distilled by the operator into the Dec 6 brief (INLINE
     SOURCE 2, locator inline:operator-paste-2026-12-06-selzer25-perence-thread). No retrievable artifact; author claims under
     External Content Quarantine. Companion: the Perence blog entry.'
+  claim_corrections:
+  - claim_index: 0
+    effect: unaffected
+    note: 'CONFIRMED: CONFIRMED-by-blog: every figure also appears in perence.txt. This is a restatement by the same author,
+      not independent corroboration.'
+  - claim_index: 1
+    effect: narrowed
+    note: 'PARTIAL: CONFIRMED-by-blog for CUDA Graph + PDL and 96 MiB L2 residency (blog: recurrent SSM state, ''part of''
+      L2); NVFP4 block-format comparison and 4090 FP8/INT4 remark are NOT-FOUND-IN-SOURCE in the blog, thread-only, effect
+      uncertain.'
+  - claim_index: 2
+    effect: uncertain
+    note: 'NOT-FOUND-IN-SOURCE: Thread-only. Blog says ''syscall-free host-RAM n-gram lookups'' and ~22 GB weights but nothing
+      about a 20 GB FP8 Engram table, mmap or 2 MiB hugepages. Also unexplained: 22 GB + 20 GB exceeds 32 GB VRAM, consistent
+      with the table living in host RAM.'
+  - claim_index: 3
+    effect: narrowed
+    note: 'PARTIAL: 64K figure CONFIRMED-by-blog; the ''sweet spot / crumbles beyond'' wording and ''not tested at 1M'' are
+      thread-only (blog says capped intentionally for VRAM headroom and 1M is R&D).'
+  - claim_index: 4
+    effect: uncertain
+    note: 'NOT-FOUND-IN-SOURCE: Thread-only. Basalt 1,080 / 5,581 (32 streams) / 32.7K prompt tok/s and the 32-user ~270+
+      tok/s target are not in the blog; Basalt figures are second-hand author claims about another project.'
+  - claim_index: 5
+    effect: uncertain
+    note: 'NOT-FOUND-IN-SOURCE: Thread-only correction; no blog text corresponds, and the blog still says ''Every number below
+      comes from our own production benchmark harness''. Read as the author''s retraction of tone, not of numbers.'
+  dive_corrections: '2026-12-06: Stage-1 treated the thread as supplementary evidence. Dive result: about half of it restates
+    the blog (same author), the other half (Engram table + hugepage warm-up, NVFP4 block format, Basalt comparison, batch-32
+    target, follow-up correction) is thread-only, unverified, and cannot be anchored. No anchors produced; entry stays stage1-unverified.
+    The mmap + 2 MiB hugepage claim must not be cited as a Perence result. Dual-hardware: the hugepage warm-up idea is portable
+    to Zen 5 in principle but the lane measured hugepages negative for expert decode (cpu-decode-roofline-program.md:160),
+    so it applies only to a read-only large table, which the lane has not shown it has.'
+  reader_should_conclude: Cite only for the existence and content of the author's follow-up correction and the stated Basalt
+    comparison as author claims. Do not cite for any mechanism, number or hugepage claim as established. Anything marked thread-only
+    cannot be checked.
+  depends_on:
+  - entry: intake-3581
+    claim_index: 5
+    why: The thread's follow-up correction is evidence about the blog's reliability; most other thread claims duplicate the
+      blog.
 - id: intake-3583
   arxiv_id: null
   url: https://github.com/turbo-tan/tqllm
