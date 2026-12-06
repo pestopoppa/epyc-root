@@ -213,25 +213,25 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-06T20:06:37Z",
-  "head_sha": "273f33a781387d2aca374744e3de566fe241f69f",
+  "generated_at": "2026-12-06T20:08:48Z",
+  "head_sha": "036eb47e7667e8d7b5f882b7f2891e9076205b14",
   "inflow_summary": {
-    "churn_48h": 8,
-    "churn_7d": 1126,
+    "churn_48h": 9,
+    "churn_7d": 1127,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 8,
+      "ticked": 9,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 285,
       "removed_declined": 135,
-      "ticked": 663,
+      "ticked": 664,
       "transferred_folded": 43
     },
-    "closed_48h": 8,
-    "closed_7d": 948,
+    "closed_48h": 9,
+    "closed_7d": 949,
     "followup_48h": 3,
     "followup_7d": 130,
     "intake_48h": 38,
@@ -1928,7 +1928,7 @@
       "track": "autokernel aggregate candidate (champion)"
     },
     {
-      "age_days": 2,
+      "age_days": 0,
       "archived_closed": 161,
       "blocked": 0,
       "blocked_by": [
@@ -1942,22 +1942,22 @@
       "handoff": "cpu-decode-roofline-program.md",
       "id": "INF-70",
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 55,
+        "churn_48h": 1,
+        "churn_7d": 56,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 10,
           "removed_declined": 6,
-          "ticked": 39,
+          "ticked": 40,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 49,
+        "closed_48h": 1,
+        "closed_7d": 50,
         "followup_48h": 0,
         "followup_7d": 10,
         "intake_48h": 4,
@@ -1965,6 +1965,15 @@
         "open_followup_backed": 5,
         "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-06",
+            "dest": null,
+            "id": "CPU-Q8-BATCH-THREAD-BYTE-EXACT-1",
+            "kind": "ticked",
+            "sha": "036eb47e7667e8d7b5f882b7f2891e9076205b14",
+            "text": "[non-inference] Add a test that byte-compares the fork's Q8_0 mul_mat output per row and token a\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-04",
             "dest": null,
@@ -2026,15 +2035,6 @@
             "kind": "ticked",
             "sha": "ada904ebd5263d56756e9bd6a8e2c9fe210316d9",
             "text": "METH-1 \u2014 put the per-(node,thread) OCCUPANCY census into the AK loop's CPU profile stage. The ca\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "ada904ebd5263d56756e9bd6a8e2c9fe210316d9",
-            "text": "RES-VMAB-1 \u2014 Make all champion weights lockable. Options, cheapest first: Acceptance also includ\u2026",
             "window_48h": false
           }
         ],
@@ -2144,7 +2144,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-04",
+      "last_advanced": "2026-12-06",
       "next_action": "C27-r7-cpu-final (d8e3ccea4) PROMOTED in v11 (32a68f07a, 2026-12-03); remaining open boxes are RT-7/post-v11",
       "open": 9,
       "priority": 0.9191,

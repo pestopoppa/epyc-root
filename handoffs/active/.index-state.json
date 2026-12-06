@@ -1182,22 +1182,22 @@
       "closed_in_file": 46,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 55,
+        "churn_48h": 1,
+        "churn_7d": 56,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 10,
           "removed_declined": 6,
-          "ticked": 39,
+          "ticked": 40,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 49,
+        "closed_48h": 1,
+        "closed_7d": 50,
         "followup_48h": 0,
         "followup_7d": 10,
         "intake_48h": 4,
@@ -1205,6 +1205,15 @@
         "open_followup_backed": 5,
         "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-06",
+            "dest": null,
+            "id": "CPU-Q8-BATCH-THREAD-BYTE-EXACT-1",
+            "kind": "ticked",
+            "sha": "036eb47e7667e8d7b5f882b7f2891e9076205b14",
+            "text": "[non-inference] Add a test that byte-compares the fork's Q8_0 mul_mat output per row and token a\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-04",
             "dest": null,
@@ -1266,15 +1275,6 @@
             "kind": "ticked",
             "sha": "ada904ebd5263d56756e9bd6a8e2c9fe210316d9",
             "text": "METH-1 \u2014 put the per-(node,thread) OCCUPANCY census into the AK loop's CPU profile stage. The ca\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "ada904ebd5263d56756e9bd6a8e2c9fe210316d9",
-            "text": "RES-VMAB-1 \u2014 Make all champion weights lockable. Options, cheapest first: Acceptance also includ\u2026",
             "window_48h": false
           }
         ],
@@ -1384,7 +1384,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-04",
+      "last_advanced": "2026-12-06",
       "open": 9,
       "owner_index": "inference-research-index.md",
       "prune": {
