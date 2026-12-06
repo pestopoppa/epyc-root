@@ -213,8 +213,8 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-06T19:56:05Z",
-  "head_sha": "9cb5e45180d4acb02bdf804944161fa3c1260a92",
+  "generated_at": "2026-12-06T19:57:42Z",
+  "head_sha": "c124723e0356ce34b5159d394202b99650a145ce",
   "inflow_summary": {
     "churn_48h": 2,
     "churn_7d": 1120,
@@ -772,9 +772,9 @@
       "archived_closed": 240,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 264,
-      "closed_in_file": 24,
-      "dispatchable": 29,
+      "closed": 265,
+      "closed_in_file": 25,
+      "dispatchable": 28,
       "domain": "research-evaluation",
       "guarded": 1,
       "handoff": "eval-tower-program.md",
@@ -800,7 +800,7 @@
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 7,
-        "open_followup_backed": 24,
+        "open_followup_backed": 23,
         "open_intake_backed": 6,
         "recent_churns": [
           {
@@ -933,7 +933,7 @@
       },
       "last_advanced": "2026-12-04",
       "next_action": "Run EV-JUDGE-FPR-1 & EV-4b/EV-25 on stack-up; close AEI-AP-RERUN-ARM",
-      "open": 30,
+      "open": 29,
       "priority": 0.5376,
       "priority_basis": {
         "basis": "T6 inference-ready best open item (I): EV-4 \u2014 Complete the decision-grade HE-R+ calibration baseline through the inference-batch ",
@@ -2537,9 +2537,9 @@
       "archived_closed": 72,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 109,
-      "closed_in_file": 37,
-      "dispatchable": 21,
+      "closed": 110,
+      "closed_in_file": 38,
+      "dispatchable": 20,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "quantization-and-low-bit.md",
@@ -2565,7 +2565,7 @@
         "followup_7d": 3,
         "intake_48h": 3,
         "intake_7d": 14,
-        "open_followup_backed": 15,
+        "open_followup_backed": 14,
         "open_intake_backed": 6,
         "recent_churns": [
           {
@@ -2724,7 +2724,7 @@
       },
       "last_advanced": "2026-12-03",
       "next_action": "Run EXL3-LB1b-C23, EXL3-4 MFMA, GGUF-RECIPE-REFTRACES & static K-mean subtraction implementation",
-      "open": 21,
+      "open": 20,
       "priority": 0.8382,
       "priority_basis": {
         "basis": "T6 inference-ready best open item (I): EXL3-6c5 \u2014 full-model window (main session, memory/CPU heavy). Load + greedy smoke, then s",
@@ -4161,9 +4161,9 @@
       "archived_closed": 317,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 368,
-      "closed_in_file": 51,
-      "dispatchable": 28,
+      "closed": 371,
+      "closed_in_file": 54,
+      "dispatchable": 25,
       "domain": "routing-and-optimization",
       "guarded": 0,
       "handoff": "engineering-hygiene-backlog.md",
@@ -4189,8 +4189,8 @@
         "followup_7d": 0,
         "intake_48h": 6,
         "intake_7d": 8,
-        "open_followup_backed": 25,
-        "open_intake_backed": 3,
+        "open_followup_backed": 24,
+        "open_intake_backed": 1,
         "recent_churns": [
           {
             "date": "2026-12-06",
@@ -4324,7 +4324,7 @@
       },
       "last_advanced": "2026-12-06",
       "next_action": "Land agent_hygiene_lint after D9-ack (all 7/7 LOOP-63..69 orchestrator refactors merged & closed)",
-      "open": 28,
+      "open": 25,
       "priority": 0.8844,
       "priority_basis": {
         "basis": "T5 inference-ready best open item (I): LOOP-25 \u2014 disk forecast in the depth alarm. Project free space from the ARMED and READY `e",
@@ -4919,9 +4919,9 @@
       "blocked_by": [
         "RTG-09"
       ],
-      "closed": 330,
-      "closed_in_file": 50,
-      "dispatchable": 94,
+      "closed": 331,
+      "closed_in_file": 51,
+      "dispatchable": 93,
       "domain": "user-facing-harness",
       "guarded": 0,
       "handoff": "harness-program.md",
@@ -4948,7 +4948,7 @@
         "intake_48h": 6,
         "intake_7d": 29,
         "open_followup_backed": 74,
-        "open_intake_backed": 21,
+        "open_intake_backed": 20,
         "recent_churns": [
           {
             "date": "2026-12-03",
@@ -5132,7 +5132,7 @@
       },
       "last_advanced": "2026-12-03",
       "next_action": "CODEMODE-AB-V2 r2 -> CODEMODE-REL-FLIP -> CM-2/CM-4/CM-5 (CM-3, CODEMODE-GUARDS/EFFECT closed); CM-COMPACT Step 2; DATAFILTER-8B",
-      "open": 95,
+      "open": 94,
       "priority": 0.9364,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-usage-prov1-r4-20261025: harness fix: validation result is FAIL (g",

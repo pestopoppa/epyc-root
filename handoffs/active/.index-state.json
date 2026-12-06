@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 12,
       "oldest_advance": "2026-12-03",
-      "open": 210
+      "open": 209
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -16,7 +16,7 @@
       "blocked": 1,
       "handoffs": 3,
       "oldest_advance": "2026-12-01",
-      "open": 93
+      "open": 92
     },
     "reviewer-control-plane-index.md": {
       "blocked": 0,
@@ -28,13 +28,13 @@
       "blocked": 8,
       "handoffs": 9,
       "oldest_advance": "2026-12-01",
-      "open": 304
+      "open": 301
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
       "handoffs": 2,
       "oldest_advance": "2026-12-01",
-      "open": 98
+      "open": 97
     }
   },
   "duplicates": {},
@@ -1591,8 +1591,8 @@
     "engineering-hygiene-backlog.md": {
       "archived_closed": 317,
       "blocked": 0,
-      "closed": 368,
-      "closed_in_file": 51,
+      "closed": 371,
+      "closed_in_file": 54,
       "guarded": 0,
       "inflow": {
         "churn_48h": 1,
@@ -1615,8 +1615,8 @@
         "followup_7d": 0,
         "intake_48h": 6,
         "intake_7d": 8,
-        "open_followup_backed": 25,
-        "open_intake_backed": 3,
+        "open_followup_backed": 24,
+        "open_intake_backed": 1,
         "recent_churns": [
           {
             "date": "2026-12-06",
@@ -1749,7 +1749,7 @@
         ]
       },
       "last_advanced": "2026-12-06",
-      "open": 28,
+      "open": 25,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1763,8 +1763,8 @@
     "eval-tower-program.md": {
       "archived_closed": 240,
       "blocked": 0,
-      "closed": 264,
-      "closed_in_file": 24,
+      "closed": 265,
+      "closed_in_file": 25,
       "guarded": 1,
       "inflow": {
         "churn_48h": 0,
@@ -1787,7 +1787,7 @@
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 7,
-        "open_followup_backed": 24,
+        "open_followup_backed": 23,
         "open_intake_backed": 6,
         "recent_churns": [
           {
@@ -1919,7 +1919,7 @@
         ]
       },
       "last_advanced": "2026-12-04",
-      "open": 29,
+      "open": 28,
       "owner_index": "research-evaluation-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1933,8 +1933,8 @@
     "harness-program.md": {
       "archived_closed": 280,
       "blocked": 1,
-      "closed": 330,
-      "closed_in_file": 50,
+      "closed": 331,
+      "closed_in_file": 51,
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
@@ -1958,7 +1958,7 @@
         "intake_48h": 6,
         "intake_7d": 29,
         "open_followup_backed": 74,
-        "open_intake_backed": 21,
+        "open_intake_backed": 20,
         "recent_churns": [
           {
             "date": "2026-12-03",
@@ -2142,7 +2142,7 @@
       },
       "last_advanced": "2026-12-03",
       "needs_owner": 1,
-      "open": 94,
+      "open": 93,
       "owner_index": "user-facing-harness-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3324,8 +3324,8 @@
     "quantization-and-low-bit.md": {
       "archived_closed": 72,
       "blocked": 0,
-      "closed": 109,
-      "closed_in_file": 37,
+      "closed": 110,
+      "closed_in_file": 38,
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
@@ -3348,7 +3348,7 @@
         "followup_7d": 3,
         "intake_48h": 3,
         "intake_7d": 14,
-        "open_followup_backed": 15,
+        "open_followup_backed": 14,
         "open_intake_backed": 6,
         "recent_churns": [
           {
@@ -3506,7 +3506,7 @@
         ]
       },
       "last_advanced": "2026-12-03",
-      "open": 21,
+      "open": 20,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
