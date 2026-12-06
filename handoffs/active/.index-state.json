@@ -154,22 +154,22 @@
       "closed_in_file": 49,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 53,
+        "churn_48h": 1,
+        "churn_7d": 54,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 41,
+          "ticked": 42,
           "transferred_folded": 9
         },
-        "closed_48h": 0,
-        "closed_7d": 41,
+        "closed_48h": 1,
+        "closed_7d": 42,
         "followup_48h": 0,
         "followup_7d": 9,
         "intake_48h": 4,
@@ -177,6 +177,15 @@
         "open_followup_backed": 11,
         "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-06",
+            "dest": null,
+            "id": "MMASIM-CDNA2-MI210-EQUIV-1",
+            "kind": "ticked",
+            "sha": "be4a86e9d2ee1c174db8373ecc861ed06f00b260",
+            "text": "[inference] Read, then run, MMA-Sim's CDNA2 equivalence test on the MI210 in an isolated venv (R\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-04",
             "dest": null,
@@ -238,15 +247,6 @@
             "kind": "ticked",
             "sha": "199269dcb51bd329dadf61e0f599a97fc718e49b",
             "text": "AKX-ALL-22: first GPU campaign batch in a granted window. [inference] After AKX-ALL-14..18. One \u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "199269dcb51bd329dadf61e0f599a97fc718e49b",
-            "text": "C5-ISA-2 \u2014 GCN-Gym: LLM-edited AMDGCN for a compute-bound gfx90a kernel. [inference] Host half g\u2026",
             "window_48h": false
           }
         ],
@@ -355,7 +355,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-04",
+      "last_advanced": "2026-12-06",
       "open": 15,
       "owner_index": "inference-research-index.md",
       "prune": {
