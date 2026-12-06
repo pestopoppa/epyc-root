@@ -373,3 +373,9 @@
   normalisation whose magnitude we have not measured.
       · section: 2026-08-10 — Vendor MM plugin suite: repoint at our own endpoint (research-intake Stage-3)
   - 2026-12-01 (Checkpoint #67 CLOSED — `epyc-orchestrator` `3d150eea`): dynamic-resolution normalisation (`encode_image_for_vl` + `vision_token_estimate`) landed with `tests/unit/test_vl_describe_resize.py` (`57/57` PASS).
+
+### Dec 5 and Dec 6, 2026 Morning Briefs — Dormant Monitors & Knowledge-Only Closures
+
+*Operator-approved 2026-12-06 via [`research/deep-dives/intake-20261206-dec6/stage3-plan.md`](../../research/deep-dives/intake-20261206-dec6/stage3-plan.md) (combined Dec 5 + Dec 6 intake, intake-3513..3627) — durable prose only: no checkbox and no index next action. Reopen an item only when its trigger fires, as a new box through the normal path.*
+
+- **M18 (`monitor`):** Constellation closed-form audio bridge probe. *Trigger / Conditions:* Reopen when the multimodal-pipeline track schedules an audio-understanding probe for a text-only local model (then the CPU ridge R@5 probe with 3 seeds and a shuffled control). *Why no task now:* The verified result is 100-way latent retrieval with n=100 and one seed, not generation; INF-79 Phase 0 has not started build work.

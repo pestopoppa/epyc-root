@@ -659,3 +659,9 @@
 ### Dec 1, 2026 Morning Brief — Dormant Monitors & Knowledge-Only Closures
 
 - **M5 — Monitor (dormant, no checkbox):** BridgeKV cross-model KV translation (PDF-only stage1-unverified; gated on HTML/code release + GDN recurrent-state support beating DFlash2) (intake-3240). *Trigger:* Trigger: verified HTML or open-source code release adds hybrid SSM/GDN state translation AND demonstrates quality/latency superiority over DFlash2 on MI210+EPYC. *Basis:* Closed as dormant monitor: unverified PDF-only status, zero code, and hard architectural gap on GDN hybrids.
+
+### Dec 5 and Dec 6, 2026 Morning Briefs — Dormant Monitors & Knowledge-Only Closures
+
+*Operator-approved 2026-12-06 via [`research/deep-dives/intake-20261206-dec6/stage3-plan.md`](../../research/deep-dives/intake-20261206-dec6/stage3-plan.md) (combined Dec 5 + Dec 6 intake, intake-3513..3627) — durable prose only: no checkbox and no index next action. Reopen an item only when its trigger fires, as a new box through the normal path.*
+
+- **M7 (`monitor`):** Remaining-step-aware queue ordering. *Trigger / Conditions:* Orchestrator traffic showing sustained queueing beyond the slot count. *Why no task now:* At np<=8 decode latency dominates; no queue exists to reorder.

@@ -791,3 +791,9 @@
 - **Dormant Monitor `M1` (`2x MI210` Dual-GPU Hybrid Offload Sensitivity; `intake-3401`, `3413`, `3422`, `3423`):** Trigger ONLY after second MI210 installation, PCIe switch topology verification, and single-MI210 static hot-expert baseline (`DS41-VERIFY-3-HYBRID-STATIC-PARITY-1`) completion.
 - **Dormant Monitor `M2` (Trained Auxiliary Routing Predictors `R1`–`R5`; `intake-3402`, `3404`, `3418`, `3430`):** Trigger ONLY if `DS41-VERIFY-1-CENSUS-ORACLE-1` clears `>5%` held-out renewal-rate uplift beyond context-conditioned `C(d,z)` AND `DS41-VERIFY-4-COST-CONTROLLER-SPEC-1` zero-training `R0`/`Fate` baselines leave `>5%` recoverable gap net of predictor overhead.
 - **Knowledge-Only / Declined `K1` (Lossy & Routing-Altering Mechanisms; `intake-3402`, `3403`, `3405`, `3414`, `3416`, `3420`):** Prefetch-Steered Routing bonus, SpecExperts execution shortcut, SPICE low-rank surrogates (`-3.0 to -3.5` GSM8K), Fate INT2 miss fallback, SpecMD expert dropping/biasing, and unguarded FlashMemory eviction (`76%->48%` MRCR) are explicitly declined under DS41-VERIFY exact target semantics; portable exact scheduling/cost pieces are captured in `DS41-VERIFY-2/3/4`.
+
+### Dec 5 and Dec 6, 2026 Morning Briefs — Dormant Monitors & Knowledge-Only Closures
+
+*Operator-approved 2026-12-06 via [`research/deep-dives/intake-20261206-dec6/stage3-plan.md`](../../research/deep-dives/intake-20261206-dec6/stage3-plan.md) (combined Dec 5 + Dec 6 intake, intake-3513..3627) — durable prose only: no checkbox and no index next action. Reopen an item only when its trigger fires, as a new box through the normal path.*
+
+- **M8 (`monitor`):** Decayed swap-round expert placement as a replay arm. *Trigger / Conditions:* The next expert-cache policy replay being scheduled. *Why no task now:* Adding an arm is only useful inside a replay that is already running.

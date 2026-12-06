@@ -545726,8 +545726,14 @@
     - handoffs/active/engineering-hygiene-backlog.md
     experiments: []
     intake_entries: []
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/engineering-hygiene-backlog.md
+  - handoffs/active/kernel-champion-and-promotion.md
   handoffs_created: []
+  integration_disposition: integrated
+  disposition_evidence:
+  - 'Combined Dec 5/Dec 6 Stage-3 plan (research/deep-dives/intake-20261206-dec6/stage3-plan.md), Dec 5 part, P16/P19: dashboard
+    strip and trace receipts (P16) plus hyper-connection fusion sizing (P19).'
   reader_should_conclude: Cite the B300 numbers only as vLLM self-report at SPEED-Bench, temp 1.0. Do NOT quote any speedup
     from Figure 3 (schematic). Do NOT treat PDL as available on gfx90a; the MI210 analog is fusion or persistent kernels with
     prefetch before an in-kernel barrier.
@@ -546148,6 +546154,10 @@
     intake_entries: []
   handoffs_updated: []
   handoffs_created: []
+  integration_disposition: knowledge_only
+  disposition_evidence:
+  - 'Combined Dec 5/Dec 6 Stage-3 plan (research/deep-dives/intake-20261206-dec6/stage3-plan.md), Dec 5 part, K9: architecture/capacity
+    knowledge, no immediate consumer.'
   reader_should_conclude: Cite for deployment facts and the -22% monokernel per-step figure (MI350X/MI355X, c=1). Do NOT read
     it as MI300/MI210 support.
   notes: 'Read full .txt (8.8 KB). Principle: persistent decode for <=16 rows -> gfx90a: persistent kernel with atomic generation
@@ -546441,6 +546451,10 @@
     - intake-1200
   handoffs_updated: []
   handoffs_created: []
+  integration_disposition: monitor
+  disposition_evidence:
+  - 'Combined Dec 5/Dec 6 Stage-3 plan (research/deep-dives/intake-20261206-dec6/stage3-plan.md), Dec 5 part, M12: dormant until
+    the CPU-only KLD probe passes.'
   reader_should_conclude: 'Cite: in-shader polling hand-off (4.9 us vs 111-222 us scheduler split, Arc/Vulkan) and the intra-layer
     export/apply overlap pattern; cite the method''s KL numbers only with shape (top-40+tail KL vs Q4_K_M, 4,096 tokens, 4
     CPU layers uncorrected). Do NOT carry: ''~2x speed at near-Q4 quality'' (MMLU-Pro shows no recovery from decode corrections),
@@ -546966,6 +546980,10 @@
     - intake-3449
   handoffs_updated: []
   handoffs_created: []
+  integration_disposition: knowledge_only
+  disposition_evidence:
+  - 'Combined Dec 5/Dec 6 Stage-3 plan (research/deep-dives/intake-20261206-dec6/stage3-plan.md), Dec 5 part, K8: settled kernel/numerics
+    answer, no separate work.'
   reader_should_conclude: 'Cite ea7512b only as an author-reported example that MTP verify batches (K+1<=4) must stay on the
     split-KV decode attention path at multi-K context. Do NOT carry 79.8->121.7 (+52.5%) as an attention-kernel gain (different
     contexts, four bundled changes, single runs), do NOT carry 134.8 @ 12.2K, and do NOT open an MI210 port: the HIP vec FA
@@ -547300,8 +547318,13 @@
     - intake-3057
     - intake-3338
     - intake-3449
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/cpu-decode-roofline-program.md
   handoffs_created: []
+  integration_disposition: integrated
+  disposition_evidence:
+  - 'Combined Dec 5/Dec 6 Stage-3 plan (research/deep-dives/intake-20261206-dec6/stage3-plan.md), Dec 5 part, P18: CPU logit-hash
+    probe and split-KV prototype.'
   reader_should_conclude: 'Cite #134 for: one rounding per quant block; a canonical per-row reduction order that makes different
     SIMD kernels byte-identical; shared 1-token/batch row-dot. Do NOT cite it as the cause of thread-count invariance (row
     partitioning is), do NOT cite ''any machine'' (AVX2 build only), and do NOT cite its speed numbers (mixed, best-of-3,
@@ -547619,8 +547642,13 @@
     intake_entries:
     - intake-3453
     - intake-3462
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/autokernel-akx-program.md
   handoffs_created: []
+  integration_disposition: integrated
+  disposition_evidence:
+  - 'Combined Dec 5/Dec 6 Stage-3 plan (research/deep-dives/intake-20261206-dec6/stage3-plan.md), Dec 5 part, P18: AK keep-gate
+    canaries and numeric classes.'
   reader_should_conclude: Cite README for 72-bug list and release contents. Do NOT cite '16 merged/45 PRs/11 filed' or '30.8K
     PTX semantics' as repo facts. No independent replication found. The upstream bug list is a ready-made test-case corpus
     (shape/overflow triggers) for HIP gates; the Lean toolchain is NVIDIA-PTX-only and not portable.
@@ -547801,6 +547829,10 @@
     - intake-3290
   handoffs_updated: []
   handoffs_created: []
+  integration_disposition: declined
+  disposition_evidence:
+  - 'Combined Dec 5/Dec 6 Stage-3 plan (research/deep-dives/intake-20261206-dec6/stage3-plan.md), Dec 5 part, none: relevance
+    low (operator note 5: nothing in the kernel path transfers); not dived; no figure cited.'
   reader_should_conclude: Unverified (Stage 1) — do not cite any figure from this entry until a Stage-2 dive promotes it.
   notes: 'Read the PR API body and the test-and-scope sections from the source; the PR is open and stacked on #411, #358 and
     #332, so commits are not all on master. Hardware fit: GP102 GDDR5X on a Pascal GTX 1080 Ti has no direct analogue on EPYC
@@ -547850,8 +547882,13 @@
     - handoffs/active/model-evaluation-queue.md
     experiments: []
     intake_entries: []
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/model-evaluation-queue.md
   handoffs_created: []
+  integration_disposition: integrated
+  disposition_evidence:
+  - 'Combined Dec 5/Dec 6 Stage-3 plan (research/deep-dives/intake-20261206-dec6/stage3-plan.md), Dec 5 part, P19: PR #33702
+    forward-port box.'
   reader_should_conclude: Cite for the 3D-activation anti-pattern and its prefill numbers on GB10. Do NOT claim a decode gain
     or a HIP-measured gain.
   notes: 'Principle: collapse broadcast batch dims before GEMM so the weight streams once -> gfx90a: same ggml graph change
@@ -548127,8 +548164,13 @@
     - intake-3542
     - intake-955
     - intake-941
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/harness-program.md
   handoffs_created: []
+  integration_disposition: integrated
+  disposition_evidence:
+  - 'Combined Dec 5/Dec 6 Stage-3 plan (research/deep-dives/intake-20261206-dec6/stage3-plan.md), Dec 5 part, P15: routed to
+    the harness-adapter boxes in harness-program.md.'
   reader_should_conclude: Cite avg@3 +14.0+/-9.9 and the always-solved-subset efficiency deltas with their n; do NOT cite
     pass@3 +8.0 as a significant gain, do NOT treat 14.3k/8.6k as tokens per eval task or per step, and do NOT derive tasks/step
     from 'gradient accumulation 16'.
@@ -548569,8 +548611,13 @@
     - intake-3521
     - intake-3235
     - intake-3254
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/harness-program.md
   handoffs_created: []
+  integration_disposition: integrated
+  disposition_evidence:
+  - 'Combined Dec 5/Dec 6 Stage-3 plan (research/deep-dives/intake-20261206-dec6/stage3-plan.md), Dec 5 part, P15: routed to
+    the harness-adapter boxes in harness-program.md.'
   reader_should_conclude: Cite rollouts/step=100, groups mean 4.5-8.6 and 8.1-16.1 min/step with the snapshot timestamp; do
     NOT cite a GPU count or per-step token total for Qwen4 (not in source) and do NOT treat out_tokens as per-solved-rollout
     without the dashboard's definition.
@@ -548820,8 +548867,13 @@
     intake_entries:
     - intake-3542
     - intake-3521
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/harness-program.md
   handoffs_created: []
+  integration_disposition: integrated
+  disposition_evidence:
+  - 'Combined Dec 5/Dec 6 Stage-3 plan (research/deep-dives/intake-20261206-dec6/stage3-plan.md), Dec 5 part, P15: routed to
+    the harness-adapter boxes in harness-program.md.'
   reader_should_conclude: Cite as the index to find GGUF adapters per harness; do NOT cite download counts as quality evidence.
   notes: Read the first ~5 KB plus whole-file scan; page is UI-chrome-dominated; dual-HW n/a (index).
   read_depth: FULL
@@ -548950,8 +549002,13 @@
     intake_entries:
     - intake-3235
     - intake-2552
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/harness-program.md
   handoffs_created: []
+  integration_disposition: integrated
+  disposition_evidence:
+  - 'Combined Dec 5/Dec 6 Stage-3 plan (research/deep-dives/intake-20261206-dec6/stage3-plan.md), Dec 5 part, P15: routed to
+    the harness-adapter boxes in harness-program.md.'
   reader_should_conclude: Cite the recipe table and the +10.7 +/-6.7 result with its CI. Do NOT carry '+10.7 pp' as a go-threshold-clearing
     effect, and do NOT carry -37% tool calls as an all-task figure.
   notes: Read FULL card from disk. Derived CI = diff +/- half-width. HF run pins vLLM fac2ce2e with patched lfm3.py/causal_conv1d.py
@@ -549218,8 +549275,13 @@
     - intake-3541
     - intake-3235
     - intake-3254
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/harness-program.md
   handoffs_created: []
+  integration_disposition: integrated
+  disposition_evidence:
+  - 'Combined Dec 5/Dec 6 Stage-3 plan (research/deep-dives/intake-20261206-dec6/stage3-plan.md), Dec 5 part, P15: routed to
+    the harness-adapter boxes in harness-program.md.'
   reader_should_conclude: 'Cite the 7.2 h / 400 rollouts / 45 updates / 35.5 GiB template and the 150-task holdout design.
     Do NOT carry +18.67 pp as an expected effect: it includes an arm-order confound and 3 leaked-input tasks; do NOT confuse
     MLX allocator GiB with MI210 HBM need.'
@@ -549545,6 +549607,10 @@
     - intake-1071
   handoffs_updated: []
   handoffs_created: []
+  integration_disposition: monitor
+  disposition_evidence:
+  - 'Combined Dec 5/Dec 6 Stage-3 plan (research/deep-dives/intake-20261206-dec6/stage3-plan.md), Dec 5 part, M15: dormant until
+    a MemRL credit-assignment design starts.'
   reader_should_conclude: 'Cite: causal suffix-return credit with position-matched leave-one-out (formula Eq. 2) and the 20.8->24.6
     ablation; the finding that a 9B writer cannot create notes without SFT (RL from base has near-zero reward variance). Do
     NOT carry: 53.8 as an expected memory gain for our stack, or any claim that the training recipe is affordable here (70
@@ -549785,6 +549851,10 @@
     - intake-028
   handoffs_updated: []
   handoffs_created: []
+  integration_disposition: monitor
+  disposition_evidence:
+  - 'Combined Dec 5/Dec 6 Stage-3 plan (research/deep-dives/intake-20261206-dec6/stage3-plan.md), Dec 5 part, M17: dormant until
+    an EV/AutoPilot selection uses an LLM judge.'
   reader_should_conclude: 'Cite: filter with deterministic checks first; always report headroom and a zero-call prior next
     to a judge''s gain. Do NOT carry 87-97% as judge accuracy or 17.45 pp as the typical cost of unfiltered judging. Code-contest
     result; transfer to our EV suites is unmeasured.'
@@ -550020,8 +550090,13 @@
     - intake-3537
     - intake-546
     - intake-889
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/harness-program.md
   handoffs_created: []
+  integration_disposition: integrated
+  disposition_evidence:
+  - 'Combined Dec 5/Dec 6 Stage-3 plan (research/deep-dives/intake-20261206-dec6/stage3-plan.md), Dec 5 part, P15: routed to
+    the harness-adapter boxes in harness-program.md.'
   reader_should_conclude: 'Cite: token-priced allocation idea and outcome-length asymmetry as a measurable quantity (all-wrong
     groups 3.1-3.3x longer). Do NOT carry 5-6 pt or 2.4-3.0x as expected gains for a 30-task agentic pilot; none of it was
     measured on multi-turn agents, small prompt sets or async trainers.'
@@ -550268,6 +550343,10 @@
     - intake-1285
   handoffs_updated: []
   handoffs_created: []
+  integration_disposition: knowledge_only
+  disposition_evidence:
+  - 'Combined Dec 5/Dec 6 Stage-3 plan (research/deep-dives/intake-20261206-dec6/stage3-plan.md), Dec 5 part, K9: architecture/capacity
+    knowledge, no immediate consumer.'
   reader_should_conclude: Unverified (no dive-verifiable artifact) — do not cite any figure from this entry; cite the dive-verified
     companion entries named in dive_corrections instead.
   notes: 'PDF-only paper: verification stays stage1-unverified, read_depth omitted, no claim_anchors; all claim_verdict quotes
@@ -550381,6 +550460,10 @@
     - intake-2775
   handoffs_updated: []
   handoffs_created: []
+  integration_disposition: monitor
+  disposition_evidence:
+  - 'Combined Dec 5/Dec 6 Stage-3 plan (research/deep-dives/intake-20261206-dec6/stage3-plan.md), Dec 5 part, M13: dormant until
+    EA-POOL-SCREEN scores or Ark code ships.'
   reader_should_conclude: 'Cite Ark as evidence that LEARNED write-time per-entry allocation beats training-free eviction
     at equal memory (Table 6) and that content matters more than budget (Table 11). Do NOT carry it as a drop-in KV-compaction
     method for existing checkpoints: it is trained from scratch, its router is trained against its own linear branch, and
@@ -550698,6 +550781,10 @@
     - intake-3530
   handoffs_updated: []
   handoffs_created: []
+  integration_disposition: monitor
+  disposition_evidence:
+  - 'Combined Dec 5/Dec 6 Stage-3 plan (research/deep-dives/intake-20261206-dec6/stage3-plan.md), Dec 5 part, M13: dormant until
+    EA-POOL-SCREEN scores or Ark code ships.'
   reader_should_conclude: Cite only as the promised code location for intake-3530; nothing to read or run. Do not cite it
     as released code.
   notes: Read the whole API metadata file; contents API re-checked once (empty). No code reviewed. Hardware fit cannot be
@@ -550822,6 +550909,10 @@
     intake_entries: []
   handoffs_updated: []
   handoffs_created: []
+  integration_disposition: monitor
+  disposition_evidence:
+  - 'Combined Dec 5/Dec 6 Stage-3 plan (research/deep-dives/intake-20261206-dec6/stage3-plan.md), Dec 5 part, M16: PHOTON watch
+    (December release unreachable; only the July critique verified).'
   reader_should_conclude: Unverified (Stage 1) — do not cite any figure from this entry until a Stage-2 dive promotes it.
   notes: 'Fetch failed: direct fetch HTTP 429, WebFetch HTTP 429. Title and content are unknown; the title is the placeholder
     from the brief. Relevance is a placeholder low because nothing could be read.'
@@ -550873,6 +550964,10 @@
     - intake-3534
   handoffs_updated: []
   handoffs_created: []
+  integration_disposition: monitor
+  disposition_evidence:
+  - 'Combined Dec 5/Dec 6 Stage-3 plan (research/deep-dives/intake-20261206-dec6/stage3-plan.md), Dec 5 part, M18: dormant until
+    the multimodal track schedules an audio probe.'
   reader_should_conclude: 'Cite as: single-seed, n=100, 100-way caption retrieval in Qwen3-8B L-3 state space (chance 5%),
     1,200-pair ridge fit; shuffled = chance. Do NOT carry it as ''Qwen3-8B understands audio''. Use only as a recipe for a
     cheap probe.'
@@ -551045,6 +551140,10 @@
     - intake-3533
   handoffs_updated: []
   handoffs_created: []
+  integration_disposition: knowledge_only
+  disposition_evidence:
+  - 'Combined Dec 5/Dec 6 Stage-3 plan (research/deep-dives/intake-20261206-dec6/stage3-plan.md), Dec 5 part, K9: architecture/capacity
+    knowledge, no immediate consumer.'
   reader_should_conclude: Cite only for text-text hidden-state transfer (41% median, n=20 pairs). Do not cite for multimodal.
     Latent-transfer idea has no direct serving use on our stack today.
   notes: 'Full blog text read; figures data only as text. No EPYC/MI210 action: Procrustes SVD is trivial on CPU.'
@@ -551177,6 +551276,10 @@
     - intake-3254
   handoffs_updated: []
   handoffs_created: []
+  integration_disposition: monitor
+  disposition_evidence:
+  - 'Combined Dec 5/Dec 6 Stage-3 plan (research/deep-dives/intake-20261206-dec6/stage3-plan.md), Dec 5 part, M11: dormant adapter-ecosystem
+    trigger (inline/unverified claims cited by no plan number).'
   reader_should_conclude: Unverified (no dive-verifiable artifact) — do not cite any figure from this entry; cite the dive-verified
     companion entries named in dive_corrections instead.
   notes: Inline source read in full; no URL; WebSearch adversarial pass not run (inline/no anchors).
@@ -551233,6 +551336,10 @@
     - intake-3513
   handoffs_updated: []
   handoffs_created: []
+  integration_disposition: knowledge_only
+  disposition_evidence:
+  - 'Combined Dec 5/Dec 6 Stage-3 plan (research/deep-dives/intake-20261206-dec6/stage3-plan.md), Dec 5 part, K8: settled kernel/numerics
+    answer, no separate work.'
   reader_should_conclude: Unverified (no dive-verifiable artifact) — do not cite any figure from this entry; cite the dive-verified
     companion entries named in dive_corrections instead.
   notes: 'No anchors by contract (inline source). [Dive scoring rationale — novelty: Low beyond the blog: adds that launch_dependents
@@ -551297,6 +551404,10 @@
     - intake-3513
   handoffs_updated: []
   handoffs_created: []
+  integration_disposition: knowledge_only
+  disposition_evidence:
+  - 'Combined Dec 5/Dec 6 Stage-3 plan (research/deep-dives/intake-20261206-dec6/stage3-plan.md), Dec 5 part, K7: drift is measured,
+    not matched bitwise; carried as the basis of the P15 preflight.'
   reader_should_conclude: 'Cite: mismatch has two sources (weight lag benign, kernel mismatch spiky), fixed by aligned kernels
     at 2-17% rollout cost on NVIDIA/vLLM. Do NOT cite it as support for llama.cpp rollouts or MI210 training; do NOT carry
     the 97.8% figure from here (absent).'
@@ -551526,8 +551637,13 @@
     intake_entries:
     - intake-3521
     - intake-3522
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/harness-program.md
   handoffs_created: []
+  integration_disposition: integrated
+  disposition_evidence:
+  - 'Combined Dec 5/Dec 6 Stage-3 plan (research/deep-dives/intake-20261206-dec6/stage3-plan.md), Dec 5 part, P15: routed to
+    the harness-adapter boxes in harness-program.md.'
   reader_should_conclude: Cite batch shape as 'GA 16 = 3-5 groups per step in this recipe'; do NOT multiply GA by 8 to get
     rollouts per step; do NOT apply 1,000-step effort-none settings to the 200-step Codex run.
   notes: 'Read page whole. Dual-HW: training requires B300/B200/H200 with BF16 trainer + vLLM; MI210 (64 GB, no FP8) could
@@ -551780,8 +551896,13 @@
     intake_entries:
     - intake-3524
     - intake-3235
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/harness-program.md
   handoffs_created: []
+  integration_disposition: integrated
+  disposition_evidence:
+  - 'Combined Dec 5/Dec 6 Stage-3 plan (research/deep-dives/intake-20261206-dec6/stage3-plan.md), Dec 5 part, P15: routed to
+    the harness-adapter boxes in harness-program.md.'
   reader_should_conclude: Cite the capture contract; do NOT cite it for cost, throughput, or ROCm support (none stated).
   notes: FULL README read; async_grpo_harbor.py and launcher.py were not among sources (not read).
   read_depth: FULL
@@ -551956,6 +552077,10 @@
     - intake-3526
   handoffs_updated: []
   handoffs_created: []
+  integration_disposition: monitor
+  disposition_evidence:
+  - 'Combined Dec 5/Dec 6 Stage-3 plan (research/deep-dives/intake-20261206-dec6/stage3-plan.md), Dec 5 part, M15: dormant until
+    a MemRL credit-assignment design starts.'
   reader_should_conclude: Cite as code-availability evidence (training code only, 8-GPU Slime node). Do not cite the '16 steps
     of 256' figure.
   notes: 'README read in full; repo code not read. Dual-HW: SGLang/Megatron on MI210 is a port-cost item (ROCm Slime exists
@@ -552110,8 +552235,13 @@
     intake_entries:
     - intake-3525
     - intake-3524
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/harness-program.md
   handoffs_created: []
+  integration_disposition: integrated
+  disposition_evidence:
+  - 'Combined Dec 5/Dec 6 Stage-3 plan (research/deep-dives/intake-20261206-dec6/stage3-plan.md), Dec 5 part, P15: routed to
+    the harness-adapter boxes in harness-program.md.'
   reader_should_conclude: Cite protocol and cost numbers; treat as the same evidence as intake-3525, not a second replication.
   notes: FULL card read.
   read_depth: FULL
@@ -552404,8 +552534,13 @@
     intake_entries:
     - intake-3521
     - intake-3523
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/harness-program.md
   handoffs_created: []
+  integration_disposition: integrated
+  disposition_evidence:
+  - 'Combined Dec 5/Dec 6 Stage-3 plan (research/deep-dives/intake-20261206-dec6/stage3-plan.md), Dec 5 part, P15: routed to
+    the harness-adapter boxes in harness-program.md.'
   reader_should_conclude: Cite only the conversion recipe and the 'not re-evaluated' caveat; do NOT cite the 28 GB size or
     the SBP numbers as llama.cpp-verified.
   notes: 'Dual-HW: merged Q8_0 serves via CPU AVX-512 VNNI path with Zen 5 repack; runtime --lora would disable QKV-concat/repack
@@ -552582,8 +552717,13 @@
     - intake-1191
     - intake-3399
     - intake-3400
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/cpu-decode-roofline-program.md
   handoffs_created: []
+  integration_disposition: integrated
+  disposition_evidence:
+  - 'Combined Dec 5/Dec 6 Stage-3 plan (research/deep-dives/intake-20261206-dec6/stage3-plan.md), Dec 5 part, P19: CPU-only
+    top-r expert-correction KLD probe.'
   reader_should_conclude: 'Cite: the residual-split + top-r critical + overlapped CPU refinement design as the best-evidenced
     hybrid precision mechanism (235B-671B, benchmark accuracy parity with Q4_K_M, A800/4090). Do NOT carry: 3.5x as a latency
     number; ''matches Q4'' as ''matches BF16''; any claim that it fits a 64 GB card for DS41.'
@@ -552919,6 +553059,10 @@
     - intake-3399
   handoffs_updated: []
   handoffs_created: []
+  integration_disposition: knowledge_only
+  disposition_evidence:
+  - 'Combined Dec 5/Dec 6 Stage-3 plan (research/deep-dives/intake-20261206-dec6/stage3-plan.md), Dec 5 part, K9: architecture/capacity
+    knowledge, no immediate consumer.'
   reader_should_conclude: 'Cite: low-rank compensators cost ~0.75-6% of an INT2 expert and kurtosis-guided rank beats uniform.
     Do NOT carry: the 3-8x speedups (baseline is PCIe fetch offload); any quality number as ''recovers FP16''.'
   notes: 'Whole .txt read. Principle table: low-rank add U V x is two skinny GEMMs: MI210 yes (rocBLAS/hipBLASLt or MFMA,
@@ -553232,6 +553376,10 @@
     - intake-3515
   handoffs_updated: []
   handoffs_created: []
+  integration_disposition: knowledge_only
+  disposition_evidence:
+  - 'Combined Dec 5/Dec 6 Stage-3 plan (research/deep-dives/intake-20261206-dec6/stage3-plan.md), Dec 5 part, K9: architecture/capacity
+    knowledge, no immediate consumer.'
   reader_should_conclude: 'Cite: confidence-gated little/big fallback, using the little pass''s router output as a free prefetch
     plan, as an idea only. Do NOT carry: the speedup (vs PCIe-fetch baseline on a 16 GB card, 14B-class models) or ''negligible
     degradation''.'
@@ -553515,6 +553663,10 @@
     - intake-3530
   handoffs_updated: []
   handoffs_created: []
+  integration_disposition: knowledge_only
+  disposition_evidence:
+  - 'Combined Dec 5/Dec 6 Stage-3 plan (research/deep-dives/intake-20261206-dec6/stage3-plan.md), Dec 5 part, K9: architecture/capacity
+    knowledge, no immediate consumer.'
   reader_should_conclude: Cite Raven for the routing/forgetting decomposition (RSM view) and as evidence that sparse writes
     extend fixed-state NIAH-1 length generalization. Do NOT carry 'consistently beats SWA-RoPE' and do NOT treat it as a long-value
     recall solution (NIAH-3 -> 0 at 32K). No serving action.
@@ -553761,8 +553913,13 @@
     - intake-3536
     - intake-3335
     - intake-3063
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/engineering-hygiene-backlog.md
   handoffs_created: []
+  integration_disposition: integrated
+  disposition_evidence:
+  - 'Combined Dec 5/Dec 6 Stage-3 plan (research/deep-dives/intake-20261206-dec6/stage3-plan.md), Dec 5 part, P16: visual-form-only
+    reuse in AMD-AI-LAB-CHAIN-TIMELINE-1.'
   notes: 'FULL read of both .txt files; inline figkit.css/figkit.js are generic drawing helpers (FK.svg/text/player), only
     the last <script> block encodes the figure. Principle x HW: MI210 gfx90a - no griddepcontrol, same-stream kernels serialize;
     the strip''s representable content is fusion (N bars -> 1) and shorter dur from in-kernel prefetch, not gaps/prologues.
@@ -554150,8 +554307,13 @@
     - intake-3514
     - intake-2755
     - intake-2361
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/speculative-decoding.md
   handoffs_created: []
+  integration_disposition: integrated
+  disposition_evidence:
+  - 'Combined Dec 5/Dec 6 Stage-3 plan (research/deep-dives/intake-20261206-dec6/stage3-plan.md), Dec 5 part, P19: CPU verify-sampler
+    timing box.'
   notes: 'Read: PR body (FULL), final kernel file (FULL, reconstructed), patch subjects 01-33; NOT read: tests/v1/sample/test_topk_topp_sampler.py
     hunks, benchmark_topk_topp.py, sampler/model_runner wiring, review comments. In-house @ v11 32a68f07a (git show, read-only):
     tools/server/server-context.cpp:2872-2886 disables backend sampling when slot.can_speculate() (''speculative decoding
@@ -554614,6 +554776,10 @@
     - intake-3063
   handoffs_updated: []
   handoffs_created: []
+  integration_disposition: knowledge_only
+  disposition_evidence:
+  - 'Combined Dec 5/Dec 6 Stage-3 plan (research/deep-dives/intake-20261206-dec6/stage3-plan.md), Dec 5 part, K8: settled kernel/numerics
+    answer, no separate work.'
   notes: 'FULL read. In-house: ggml-cuda/common.cuh:119-134 @ 32a68f07a defines GGML_CUDA_USE_PDL only when !defined(GGML_USE_HIP),
     so ggml_cuda_pdl_sync/_lc compile to no-ops on HIP; :1717-1724 sets cudaLaunchAttributeProgrammaticStreamSerialization
     for CUDA only. dashboard/static/amd-ai-lab/README.md:4-5 @ d6f22d3 states the MI210 stack is ROCm 6.2 (not host-verified
@@ -554856,8 +555022,13 @@
     intake_entries:
     - intake-3517
     - intake-3516
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/cpu-decode-roofline-program.md
   handoffs_created: []
+  integration_disposition: integrated
+  disposition_evidence:
+  - 'Combined Dec 5/Dec 6 Stage-3 plan (research/deep-dives/intake-20261206-dec6/stage3-plan.md), Dec 5 part, P18: CPU full-logit
+    hash determinism probe design.'
   notes: 'In-house split-KV finding (chunk=ceil(kv_active/nth), ops.cpp:14105 @ llama.cpp 32a68f0) comes from w1c dive by
     code reading; NOT measured. Dual-HW table: MI210 - fixed-config + same-op-sequence rule maps to HIP vec FA parallel_blocks
     (device-fixed) and to Triton-free HIP kernels; no verifier port (Triton/Z3 analyzer is Triton-only, ROCm Triton backend
@@ -555149,8 +555320,13 @@
     - harness-program.md#track-opencode-shell-integration
     experiments: []
     intake_entries: []
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/harness-program.md
   handoffs_created: []
+  integration_disposition: integrated
+  disposition_evidence:
+  - 'Combined Dec 5/Dec 6 Stage-3 plan (research/deep-dives/intake-20261206-dec6/stage3-plan.md), Dec 5 part, P15: routed to
+    the harness-adapter boxes in harness-program.md.'
   notes: 'Dual-HW table in report. MI210: trainer side supported (aiter-flash-attn kernel for ROCm listed; LFM2 short convs
     need transformers>=5.22.0, LFM3 not named); vLLM rollout side needs a second GPU, which the host lacks, so rollouts must
     go to CPU llama.cpp and the vLLM contract be re-implemented. Zen 5: rollouts via llama.cpp CPU lanes; no logprob/NCCL
@@ -555534,6 +555710,10 @@
     intake_entries: []
   handoffs_updated: []
   handoffs_created: []
+  integration_disposition: monitor
+  disposition_evidence:
+  - 'Combined Dec 5/Dec 6 Stage-3 plan (research/deep-dives/intake-20261206-dec6/stage3-plan.md), Dec 5 part, M11: dormant adapter-ecosystem
+    trigger (inline/unverified claims cited by no plan number).'
   notes: 'Dual-HW: allocation logic is CPU-side bookkeeping; predictor 0.6B scoring is cheap on either device (1.4-1.9% of
     runtime reported on their GPUs). Training stack is verl/FSDP with vLLM, not portable as-is to one MI210 + llama.cpp; tree
     rollouts need prefix-resume from mid-trajectory state, which an executable-sandbox harness may not support. Unread detail:
@@ -555804,8 +555984,13 @@
     - harness-program.md#track-opencode-shell-integration
     experiments: []
     intake_entries: []
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/harness-program.md
   handoffs_created: []
+  integration_disposition: integrated
+  disposition_evidence:
+  - 'Combined Dec 5/Dec 6 Stage-3 plan (research/deep-dives/intake-20261206-dec6/stage3-plan.md), Dec 5 part, P15: routed to
+    the harness-adapter boxes in harness-program.md.'
   notes: 'Dual-HW: pure scheduling logic, CPU-side; no kernel content. A cheap local form exists without PC: pilot pass-rate
     from a prior eval screening (w1e: 376 shared screening attempts) used via AsyncGRPO filter_prompt. Evaluated on H200 clusters;
     code at github.com/databricks/pilot-commit named in source, not read.'
@@ -556084,8 +556269,13 @@
     - intake-3518
     - intake-3453
     - intake-3462
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/autokernel-akx-program.md
   handoffs_created: []
+  integration_disposition: integrated
+  disposition_evidence:
+  - 'Combined Dec 5/Dec 6 Stage-3 plan (research/deep-dives/intake-20261206-dec6/stage3-plan.md), Dec 5 part, P18: AK keep-gate
+    canaries and numeric classes.'
   notes: 'Dual-HW: MI210 gfx90a - symbolic PTX engine NOT portable (would need GCN/CDNA semantics, wave64, MFMA, LDS model;
     large cost); the testing taxonomy is directly portable as HIP canaries (poison-filled outputs, red-zone guard bands, boundary
     values, config-variation self-comparison). Zen 5 - not applicable as a tool (PTX); canary taxonomy applies to CPU fused
@@ -556404,6 +556594,10 @@
     - intake-3530
   handoffs_updated: []
   handoffs_created: []
+  integration_disposition: monitor
+  disposition_evidence:
+  - 'Combined Dec 5/Dec 6 Stage-3 plan (research/deep-dives/intake-20261206-dec6/stage3-plan.md), Dec 5 part, M16: PHOTON watch
+    (December release unreachable; only the July critique verified).'
   notes: 'Read FULL (26.9 KB). Dual-HW: PHOTON''s lever is fewer KV bytes per generated token via chunk-level global context
     + bounded local decoder; on MI210 the gain tracks HBM-bound decode and slot count (64 GB HBM); on Zen 5 DDR5 decode is
     bandwidth-bound so KV-bytes cuts transfer directly, but only if a converted model exists. Fujitsu MONAKA / SVE2 CPU behaviour:
@@ -556762,6 +556956,10 @@
     intake_entries: []
   handoffs_updated: []
   handoffs_created: []
+  integration_disposition: monitor
+  disposition_evidence:
+  - 'Combined Dec 5/Dec 6 Stage-3 plan (research/deep-dives/intake-20261206-dec6/stage3-plan.md), Dec 5 part, M15: dormant until
+    a MemRL credit-assignment design starts.'
   notes: 'Dual-HW: retrieval of short text notes is CPU-trivial; the RL-with-abstraction-prompts mode would need the same
     trainer plumbing as the pilot. memory-program.md grep found no mention of this paper or "experiential abstraction"; nearest
     owners are the StrategyStore/SkillBank rows. Pilot relevance: self-extracted abstractions could prompt-augment the pilot
@@ -556968,6 +557166,10 @@
     - intake-3530
   handoffs_updated: []
   handoffs_created: []
+  integration_disposition: monitor
+  disposition_evidence:
+  - 'Combined Dec 5/Dec 6 Stage-3 plan (research/deep-dives/intake-20261206-dec6/stage3-plan.md), Dec 5 part, M13: dormant until
+    EA-POOL-SCREEN scores or Ark code ships.'
   notes: 'Read Sec 1-6, Tables 1-4 (Table 1 skimmed), App A.1-A.2; not read App A.3/A.4. Dual-HW: head-level (not layer-level)
     retention gives ragged per-layer KV -> on gfx90a needs split-KV over variable heads/layer (a few heads per layer) which
     wastes wave64 lanes unless heads are packed; on Zen 5 a handful of KV heads per layer is cache-friendly and cuts DDR5
@@ -557340,6 +557542,10 @@
     - intake-3557
   handoffs_updated: []
   handoffs_created: []
+  integration_disposition: knowledge_only
+  disposition_evidence:
+  - 'Combined Dec 5/Dec 6 Stage-3 plan (research/deep-dives/intake-20261206-dec6/stage3-plan.md), Dec 5 part, K9: architecture/capacity
+    knowledge, no immediate consumer.'
   notes: 'Read Sec 1-5, 8, A.2; not read App A.1 kernels/B-E. Dual-HW: attention over dynamic sparse cache via FlexAttention+BlockMask
     (Triton/PyTorch) and fla GDN kernels: gfx90a would need ragged per-layer split-KV and chunked GDN, which our llama.cpp
     GDN hybrids already partly have; on Zen 5 a router-gated sparse cache is a per-token gather. Zyphra trains on AMD (ZAYA1,
@@ -557696,8 +557902,13 @@
     - intake-2570
     - intake-3453
     - intake-3462
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/autokernel-akx-program.md
   handoffs_created: []
+  integration_disposition: integrated
+  disposition_evidence:
+  - 'Combined Dec 5/Dec 6 Stage-3 plan (research/deep-dives/intake-20261206-dec6/stage3-plan.md), Dec 5 part, P18: AK keep-gate
+    canaries and numeric classes.'
   notes: 'Read FULL (96,180 chars incl. appendices A-F). In-house code read: ggml-cuda/common.cuh:266-268,334-340 and mma.cuh
     MFMA intrinsics @ llama.cpp 32a68f07a (v11): AMD_MFMA_AVAILABLE on all CDNA incl. gfx90a; MMQ uses __builtin_amdgcn_mfma_i32_16x16x16i8
     / 32x32x8i8 (exact integer accumulate) while f16/bf16/f32 paths use mfma_f32_16x16x16f16 / 16x16x8bf16 / 16x16x4f32. Principle
@@ -558025,8 +558236,13 @@
     - handoffs/active/cpu-decode-roofline-program.md
     experiments: []
     intake_entries: []
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/cpu-decode-roofline-program.md
   handoffs_created: []
+  integration_disposition: integrated
+  disposition_evidence:
+  - 'Combined Dec 5/Dec 6 Stage-3 plan (research/deep-dives/intake-20261206-dec6/stage3-plan.md), Dec 5 part, P18: CPU full-logit
+    hash determinism probe design.'
   notes: 'Dual-HW: technique is engine-level (logit margin + verifier replay), no kernel content. CPU llama.cpp: margin is
     free (top-2 of logits already computed) but a deterministic verifier path needs a second fixed-config decode (cost unmeasured
     on Zen 5); MI210: same, via a second fixed-plan HIP decode; no ROCm-specific blocker. Read: full text through Limitations
@@ -558219,8 +558435,13 @@
     - handoffs/active/cpu-decode-roofline-program.md
     experiments: []
     intake_entries: []
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/cpu-decode-roofline-program.md
   handoffs_created: []
+  integration_disposition: integrated
+  disposition_evidence:
+  - 'Combined Dec 5/Dec 6 Stage-3 plan (research/deep-dives/intake-20261206-dec6/stage3-plan.md), Dec 5 part, P18: CPU full-logit
+    hash determinism probe design.'
   notes: 'Dual-HW: GPU principle (no cross-program KV reduction; tile config sealed from head_dim) is portable to HIP FA on
     gfx90a with wave64 tile re-tuning; Triton verifier not portable (CUDA/Triton, tile IR+Z3). CPU: the principle maps to
     a fixed KV chunk size independent of nth (cost: fewer parallel units at decode; unmeasured on Zen 5). Read at 866ba33:
@@ -558432,8 +558653,13 @@
     - intake-3453
     - intake-3462
     - intake-664
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/autokernel-akx-program.md
   handoffs_created: []
+  integration_disposition: integrated
+  disposition_evidence:
+  - 'Combined Dec 5/Dec 6 Stage-3 plan (research/deep-dives/intake-20261206-dec6/stage3-plan.md), Dec 5 part, P18: AK keep-gate
+    canaries and numeric classes.'
   notes: 'Read FULL (73,740 chars). Principle x HW: MI210 - the location heuristic ports as-is with wave64 boundaries (lanes
     63/64, last workgroup) and becomes a cheap canary in test-backend-ops; the SMT/PTX engine does not port (needs a GCN/CDNA
     symbolic model). EPYC - same heuristic for CPU fused ops (first/last thread chunk, AVX-512 16-lane tail). Relation: AKX-ALL-31.QDEC
@@ -558759,8 +558985,13 @@
     - handoffs/active/harness-program.md
     experiments: []
     intake_entries: []
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/harness-program.md
   handoffs_created: []
+  integration_disposition: integrated
+  disposition_evidence:
+  - 'Combined Dec 5/Dec 6 Stage-3 plan (research/deep-dives/intake-20261206-dec6/stage3-plan.md), Dec 5 part, P15: routed to
+    the harness-adapter boxes in harness-program.md.'
   notes: 'Dual-HW: no kernel content. EPYC: CPU llama.cpp rollout lanes act as the disaggregated inference pool; MI210: trainer
     pool, PyTorch ROCm, no FP8, LoRA r=32 on a 1.7B-class model fits easily, so adapter-only sync is a file copy, not NCCL.
     Read all text through section 6 and the start of comments; skipped avatar/comment JSON. Adversarial pass: 1 search for
@@ -558957,8 +559188,13 @@
     - handoffs/active/harness-program.md
     experiments: []
     intake_entries: []
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/harness-program.md
   handoffs_created: []
+  integration_disposition: integrated
+  disposition_evidence:
+  - 'Combined Dec 5/Dec 6 Stage-3 plan (research/deep-dives/intake-20261206-dec6/stage3-plan.md), Dec 5 part, P15: routed to
+    the harness-adapter boxes in harness-program.md.'
   notes: 'Dual-HW: no kernel content. EPYC CPU llama-server can emit token ids and logprobs in principle (not verified here;
     build cost to estimate); sandbox could be a local container instead of E2B (needs an OpenEnv server shim, not read). MI210:
     trainer side only; docs list no ROCm. Read: the whole page including Harbor section and TOC. No search used (page is documentation;
@@ -559161,6 +559397,10 @@
     intake_entries: []
   handoffs_updated: []
   handoffs_created: []
+  integration_disposition: monitor
+  disposition_evidence:
+  - 'Combined Dec 5/Dec 6 Stage-3 plan (research/deep-dives/intake-20261206-dec6/stage3-plan.md), Dec 5 part, M13: dormant until
+    EA-POOL-SCREEN scores or Ark code ships.'
   notes: 'Dual-HW: probe is forward-only ablation; MI210 PyTorch ROCm can host a 27B bf16 (about 54 GB, tight in 64 GB HBM,
     unmeasured) or a Q8_0 GGUF through a head-mask patch; EPYC CPU can run it via llama.cpp only with a per-head output mask
     (not present, build cost). Per-head EA budgets would need per-head KV selection in llama_kv_compress (not known to exist;
@@ -559359,6 +559599,10 @@
     - intake-3513
   handoffs_updated: []
   handoffs_created: []
+  integration_disposition: knowledge_only
+  disposition_evidence:
+  - 'Combined Dec 5/Dec 6 Stage-3 plan (research/deep-dives/intake-20261206-dec6/stage3-plan.md), Dec 5 part, K8: settled kernel/numerics
+    answer, no separate work.'
   notes: 'Whole page read (10,272 chars). Principle x HW: no launch-level overlap primitive on the page; MI210 route stays
     fusion/persistent kernel; EPYC N/A (no launch layer). Superseded for the attribute question by intake-3567 (6.2.1 header)
     and W2-A''s 7.14.0 Execution-control read.'
@@ -559540,6 +559784,10 @@
     - intake-3513
   handoffs_updated: []
   handoffs_created: []
+  integration_disposition: monitor
+  disposition_evidence:
+  - 'Combined Dec 5/Dec 6 Stage-3 plan (research/deep-dives/intake-20261206-dec6/stage3-plan.md), Dec 5 part, M14: ROCm-upgrade
+    re-check trigger.'
   notes: 'PARTIAL: 269K-char doxygen page grepped, not read whole. Regions read: lines ~779-814 (flags), 1281-1331 (attributes),
     1393-1402 (graph instantiate flags), 1614-1660 (graph edge), 2400-2737 (stream, priority, CU mask, wait/write value),
     5630-5706 (cooperative/multi-device), 5988-6021 (hipExtLaunchKernel), 6896-6950 (capture), 7030-7076 and 7458-7471 (graph
@@ -559868,8 +560116,13 @@
     - harness-program.md#track-opencode-shell-integration
     experiments: []
     intake_entries: []
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/harness-program.md
   handoffs_created: []
+  integration_disposition: integrated
+  disposition_evidence:
+  - 'Combined Dec 5/Dec 6 Stage-3 plan (research/deep-dives/intake-20261206-dec6/stage3-plan.md), Dec 5 part, P15: routed to
+    the harness-adapter boxes in harness-program.md.'
   notes: 'Read FULL body text (TOC and comment JSON skimmed). Repos read: /mnt/raid0/llm/llama.cpp @ 32a68f0 (tools/server/README.md:1126-1165,
     server.cpp:280-281, server-context.cpp:2774-2802 per-request lora by id, README:510-591 n_probs/return_tokens/post_sampling_probs),
     epyc-orchestrator decision_backend_pin.py:40-55, test_td19_provenance_and_graft.py:178. Dual-HW: MI210 trainer side is
@@ -560497,6 +560750,10 @@
     intake_entries: []
   handoffs_updated: []
   handoffs_created: []
+  integration_disposition: monitor
+  disposition_evidence:
+  - 'Combined Dec 5/Dec 6 Stage-3 plan (research/deep-dives/intake-20261206-dec6/stage3-plan.md), Dec 5 part, M11: dormant adapter-ecosystem
+    trigger (inline/unverified claims cited by no plan number).'
   notes: 'Read FULL body (TeX math noise skimmed). PULSE paper itself not read. Dual-HW: MI210 trainer: bf16 snapshot + diff
     on CPU via optimizer hooks, fine under ROCm PyTorch; EPYC: a delta applies to a bf16 snapshot, requires rebuilding a Q8_0
     GGUF or a new load path in llama.cpp, no such path exists.'
@@ -560915,8 +561172,14 @@
     - intake-2555
     - intake-3453
     - intake-3462
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/autokernel-akx-program.md
+  - handoffs/active/kernel-champion-and-promotion.md
   handoffs_created: []
+  integration_disposition: integrated
+  disposition_evidence:
+  - 'Combined Dec 5/Dec 6 Stage-3 plan (research/deep-dives/intake-20261206-dec6/stage3-plan.md), Dec 5 part, P18: MFMA numeric
+    classes, MMA-Sim MI210 equivalence and the verify-attention FTZ probe.'
   notes: 'Read: the whole v3 HTML text (100,622 characters, folded copy /tmp scratch), including Tables I-VI, Algorithms 1-11
     and the artifact appendix. Not read: the MMA-Sim repo code, or v1/v2. In-house code read with git show at llama.cpp v11
     32a68f07a: common.cuh:L266-268 (AMD_MFMA_AVAILABLE on all CDNA); mma.cuh:L1051-1347 (f16, bf16_1k, bf16, f32 and i8 MFMA);
@@ -561327,6 +561590,10 @@
     - intake-2733
   handoffs_updated: []
   handoffs_created: []
+  integration_disposition: knowledge_only
+  disposition_evidence:
+  - 'Combined Dec 5/Dec 6 Stage-3 plan (research/deep-dives/intake-20261206-dec6/stage3-plan.md), Dec 5 part, K8: settled kernel/numerics
+    answer, no separate work.'
   notes: 'Whole page read. MI210 = MI200 family (gfx90a), so the FTZ applies to our card. Zen 5 is not applicable (no MFMA);
     the CPU only serves as an un-flushed reference. The fp16 to bf16 conversion workaround is portable to our HIP kernels
     but loses precision. Scaling (3570 Workaround 1) or f32 MFMA (in-house GGML_HIP_VATTN_RF7_PREC) is preferable. Credibility
@@ -561512,8 +561779,14 @@
     - autokernel-akx-program.md#track-autokernel-cross-workload-keep-gate
     experiments: []
     intake_entries: []
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/autokernel-akx-program.md
+  - handoffs/active/kernel-champion-and-promotion.md
   handoffs_created: []
+  integration_disposition: integrated
+  disposition_evidence:
+  - 'Combined Dec 5/Dec 6 Stage-3 plan (research/deep-dives/intake-20261206-dec6/stage3-plan.md), Dec 5 part, P18: MFMA numeric
+    classes, MMA-Sim MI210 equivalence and the verify-attention FTZ probe.'
   notes: 'Read from disk: front matter, Sections 1, 4.1.1, 4.2 (CDNA2 fp16/bf16, fully), 4.3.1 partial, 5 intro, 5.3, 6, 9;
     unread: CDNA3 bf16/XF32/binary8 detail, Section 7-8 applications, references. SHAs: n/a. Dual-HW: MI210 gfx90a directly
     validated for fp16/bf16 (matches MMA-Sim); Zen 5 N/A (reference side only, MATLAB/Octave models are not a fast CPU oracle).'
@@ -561792,8 +562065,16 @@
     - autokernel-akx-program.md#track-autokernel-cross-workload-keep-gate
     experiments: []
     intake_entries: []
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/autokernel-akx-program.md
+  - handoffs/active/kernel-champion-and-promotion.md
   handoffs_created: []
+  integration_disposition: integrated
+  disposition_evidence:
+  - 'Combined Dec 5/Dec 6 Stage-3 plan (research/deep-dives/intake-20261206-dec6/stage3-plan.md), Dec 5 part, P18: MFMA numeric
+    classes, MMA-Sim MI210 equivalence and the verify-attention FTZ probe.'
+  - 'Operator decision D1: claim 2 narrowed to "the CDNA2 equivalence test compares raw bits and raises on the first mismatch"
+    (tests/equivalence/test_amd_cdna2.py:8-17 @ b953d74); recorded in claim_corrections at Stage 4.'
   notes: 'Read: README full; repo files isa_mfma.py, sim.py, ftz_mul_add.py, fma.py (head), cdna2.py, Makefile, pyproject
     x2, tests/equivalence/test_amd_cdna2.py, helper.py (partial). Not read: CDNA2 .hip kernel bodies beyond one sample, fdpa.py,
     NV/TPU code. Commit b953d74. Dual-HW: MI210 runs the equivalence test; Zen 5 runs the simulator on CPU (fma_cpu.cpp, -fopenmp
@@ -561942,8 +562223,11 @@
     effect: unaffected
     note: examined in Stage-2 dive
   - claim_index: 2
-    effect: unaffected
-    note: examined in Stage-2 dive
+    effect: narrowed
+    note: 'Narrowed by operator decision D1 (2026-12-05, combined Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md):
+      the 1000-iteration torch.equal example is a README example for another device; what the repo ships for CDNA2 is tests/equivalence/test_amd_cdna2.py:8-17
+      @ b953d74, which compares raw output bits over random raw-bit inputs (trials=100 default, allow_different_nan=True)
+      and raises on the first mismatch. No MI210 pass is claimed until MMASIM-CDNA2-MI210-EQUIV-1 runs it.'
   dive_corrections: '2026-12-05: Repo @ b953d74 read, never executed. License MIT (LICENSE.txt:1-3 @ b953d74; Copyright Microsoft).
     Install: pip install mmasim (src/mmasim/pyproject.toml: v2.1.2, requires torch>=2.9, ninja; python>=3.10) and mmasim-kernels
     (GPU test kernels). CDNA2 instructions implemented (src/mmasim/mmasim/amd/isa_mfma.py:36-45 @ b953d74): f64_16x16x4f64,
@@ -562031,8 +562315,12 @@
     - kernel-champion-and-promotion.md
     experiments: []
     intake_entries: []
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/kernel-champion-and-promotion.md
   handoffs_created: []
+  integration_disposition: integrated
+  disposition_evidence:
+  - 'Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: rows D6-3574-00 map to boxes HIP-MMVQ-MMQ-GFX90A-CROSSOVER-1'
   notes: 'Read: Merge commit fda623ac3b302a1b92824e5abaf1974954935e7c message + full diff (src/pr33448.commit.diff, one hunk
     in ggml/src/ggml-cuda/mmvq.cu). Post-merge files registered at that SHA: mmvq.cu (whole dispatch fn ggml_cuda_should_use_mmvq,
     calc_nwarps, calc_rows_per_block, get_device_table_id), mmvq.cuh (MMVQ_MAX_BATCH_SIZE), common.cuh (CC constants and IS_CDNA/IS_GCN
@@ -562435,8 +562723,14 @@
     - amd-upstream-contribution.md
     experiments: []
     intake_entries: []
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/autokernel-akx-program.md
+  - handoffs/active/kv-cache-program.md
   handoffs_created: []
+  integration_disposition: integrated
+  disposition_evidence:
+  - 'Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: rows D6-3575-00, D6-3575-01, D6-3575-03 map to boxes
+    AKX-FTZ-DENORMAL-RULE-1, KV-ATTN-SHARE-RECEIPT-1, KV-OCTAVE-OFFLINE-QUALITY-1'
   notes: 'Read: Blog full text ($S/src/octave.txt/.flat.txt, raw sha256 14f1d5269dca, retrieved 2026-12-06T10:04Z). vLLM PR
     #59774 head 678cc6e19d26fad082649268969d9eb942897574 (merge commit 2026-10-25, fetched by git refs/pull/59774/head): read
     docs/design/rocm_octave.md (all), csrc/attention/octave_format.cuh, octave_arch.cuh, octave_decode_mfma_cdna.cu (all 719
@@ -562943,8 +563237,12 @@
     intake_entries:
     - intake-3577
     - intake-3578
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/quantization-and-low-bit.md
   handoffs_created: []
+  integration_disposition: integrated
+  disposition_evidence:
+  - 'Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: rows D6-3576-00 map to boxes EXL3-SAGE-KHIST-FIXTURE-1'
   notes: 'Read: hf-sage465 card in full (SAGE section, quality table, KV/hardware table, pack table, upstream Qwen card skimmed);
     diffed against the 3.27 card; cross-read recipe README, dgx-spark/README, rtx-4090/README at SHA fe2bc98a. Pack revision
     pinned by recipe: 439827025e0040aeba4bdab40dc3c1bb4892e5e2.'
@@ -563214,8 +563512,12 @@
     intake_entries:
     - intake-3576
     - intake-3578
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/quantization-and-low-bit.md
   handoffs_created: []
+  integration_disposition: integrated
+  disposition_evidence:
+  - 'Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: rows D6-3577-00 map to boxes EXL3-SAGE-KHIST-FIXTURE-1'
   notes: 'Read: hf-sage327 card in full (diffed line-by-line against the 4.65 card; differences are only title, bpw, sizes,
     metrics, VRAM table, load path); recipe READMEs at fe2bc98a. Pack revision pinned by recipe: 634a808a77c81b984a513bc2d8d42b07b37dfb76.'
   read_depth: FULL
@@ -563473,6 +563775,9 @@
     - intake-3577
   handoffs_updated: []
   handoffs_created: []
+  integration_disposition: monitor
+  disposition_evidence:
+  - 'Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: monitor M2, M3 with a stated trigger; no task filed'
   notes: 'Read: git clone at fe2bc98a6a0ae5635aeb6ac86e812a893b605f19: README.md, dgx-spark/README.md, rtx-4090/README.md
     fully; bench.py (first 60 lines: prompts and rate definition), env.sh diff between the two folders, SHA256SUMS.dflash2;
     file list of all 27 tracked files (scripts, checksums) inventoried. Registered for anchors: recipe-readme, recipe-dgx,
@@ -563867,6 +564172,9 @@
     intake_entries: []
   handoffs_updated: []
   handoffs_created: []
+  integration_disposition: monitor
+  disposition_evidence:
+  - 'Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: monitor M2 with a stated trigger; no task filed'
   notes: 'Read: exl3-fast-quant @ ce20cf6 (single commit ''Version release as v1.1.0'', 2026-12-03): README, CHANGELOG, patches/exl3_fast_quant.patch
     (all hunks incl. argmin and backward), proof/*.json (v2_spark5_research, gate1_gate2_summary, gate3_e2e_2layer), tests/verify_bit_exact.py
     and verify_multigpu_determinism.py (head), quantize_tiles_kernel.cuh in full, quantize.py quantize_exl3_batch/g_scale_search_batch/RNG
@@ -564497,8 +564805,12 @@
     - kernel-champion-and-promotion.md
     experiments: []
     intake_entries: []
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/cpu-decode-roofline-program.md
   handoffs_created: []
+  integration_disposition: integrated
+  disposition_evidence:
+  - 'Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: rows D6-3580-00 map to boxes CPU-Q8-BATCH-THREAD-BYTE-EXACT-1'
   notes: 'Read: Merge commit f9e1d3434208d3a7b253e6c55ecdcdae21b36f81 (message + full 453-line diff, only shared/matmul.asm
     and shared/transformer.asm change); merged shared/matmul.asm, shared/threads.asm and shared/transformer.asm at f9e1d34
     (registered raw); PR #134 commit 22f9298 diff (A5 arithmetic); clone at f9e1d34. In-house: intake-3057/3058/3516/3517
@@ -564928,8 +565240,12 @@
     intake_entries:
     - intake-3582
     - intake-3584
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/kernel-champion-and-promotion.md
   handoffs_created: []
+  integration_disposition: integrated
+  disposition_evidence:
+  - 'Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: rows D6-3581-00 map to boxes HIP-GRAPH-REUSE-TAIL-PROBE-1'
   notes: 'Read: $S/src/perence.txt in full (48,169 chars; business.pcific.ai/blogs/perence, retrieved 2026-12-06T10:05:02Z,
     raw_sha256 1643b0f7d731...). Operator brief item 6 and INLINE SOURCE 2 read. Lane files read: handoffs/active/speculative-decoding.md:251-257,313;
     kernel-champion-and-promotion.md:241; progress/2026-12/2026-12-05-s1.md:8,46,66,100; Dec 5 dives w2a-pdl-figure-hip-vocabsplit.md
@@ -565463,6 +565779,9 @@
     - intake-3584
   handoffs_updated: []
   handoffs_created: []
+  integration_disposition: monitor
+  disposition_evidence:
+  - 'Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: monitor M9 with a stated trigger; no task filed'
   notes: 'Read: INLINE SOURCE 2 in the operator brief (operator-distilled paste of the @selzer25 X thread, 2026-12-05 20:19
     UTC to 2026-12-06 03:33 UTC), cross-checked against the full Perence blog text ($S/src/perence.txt). Not read: The original
     X thread and replies (no retrievable artifact; operator paste only). The Chinese kernel-notes reply is read only in the
@@ -565607,8 +565926,12 @@
     - model-evaluation-queue.md
     experiments: []
     intake_entries: []
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/speculative-decoding.md
   handoffs_created: []
+  integration_disposition: integrated
+  disposition_evidence:
+  - 'Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: rows D6-3583-00 map to boxes MTP-DRAFTVOCAB-CTXROWS-AB-1'
   notes: 'Read: turbo-tan/tqllm @ 67c26c5 (single-commit shallow clone): README.md, CHANGELOG.md sections 2.1.2 through 2.0.0
     and the 1.9.x/1.8.x performance entries, docs/BENCHMARKS.md, docs/guides/speculative-decoding.md, docs/MOE_STATUS.md,
     docs/reference/options.md (MoE/QSA/draft rows), tools/coherence_gate.py, AGENTS.md rules 12-14, tools/build_draft_vocab.py,
@@ -566153,6 +566476,9 @@
     - intake-3581
   handoffs_updated: []
   handoffs_created: []
+  integration_disposition: monitor
+  disposition_evidence:
+  - 'Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: monitor M1, M8 with a stated trigger; no task filed'
   notes: 'Read: jesdga95/basalt @ 29b8870c7d1e83f3d7dfe54f61595151f1ea57e3 (single commit): README.md in full; docs/models/qwen4-35b-a3b.md,
     docs/precision/qwen4-35b-a3b.md, docs/model-file.md, docs/model-file/qwen4-35b-a3b.md, docs/configuration/adaptive.md,
     docs/models/qwen38-flash-next.md, docs/architecture/batching.md and serving.md, docs/platforms.md, docs/community.md,
@@ -566679,6 +567005,9 @@
     intake_entries: []
   handoffs_updated: []
   handoffs_created: []
+  integration_disposition: monitor
+  disposition_evidence:
+  - 'Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: monitor M19 with a stated trigger; no task filed'
   notes: 'Read: $S/src/tacit.txt and tacit.flat.txt in full: body, example, ''Proving equivalence'', Results table, Limitations,
     What''s next and all 12 footnotes (retrieved 2026-12-06T10:05Z). Cross-read the lane files named in the task.'
   read_depth: FULL
@@ -567145,6 +567474,10 @@
     - intake-3587
   handoffs_updated: []
   handoffs_created: []
+  integration_disposition: knowledge_only
+  disposition_evidence:
+  - 'Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: no actionable row; kept as context for the entries
+    it relates to'
   notes: 'Stage 1 (2026-12-06, Dec 6 morning brief): claims taken from the operator brief distillation and re-worded; source
     fetched to disk and title-checked; unverified until dived.'
 - id: intake-3587
@@ -567179,6 +567512,10 @@
     - intake-3586
   handoffs_updated: []
   handoffs_created: []
+  integration_disposition: knowledge_only
+  disposition_evidence:
+  - 'Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: no actionable row; kept as context for the entries
+    it relates to'
   notes: 'Stage 1 (2026-12-06, Dec 6 morning brief): claims taken from the operator brief distillation and re-worded; source
     fetched to disk and title-checked; unverified until dived.'
 - id: intake-3588
@@ -567212,6 +567549,10 @@
     intake_entries: []
   handoffs_updated: []
   handoffs_created: []
+  integration_disposition: knowledge_only
+  disposition_evidence:
+  - 'Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: no actionable row; kept as context for the entries
+    it relates to'
   notes: 'Stage 1 (2026-12-06, Dec 6 morning brief): claims taken from the operator brief distillation and re-worded; source
     fetched to disk and title-checked; unverified until dived.'
 - id: intake-3589
@@ -567283,8 +567624,12 @@
     - autokernel-akx-program.md
     experiments: []
     intake_entries: []
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/quantization-and-low-bit.md
   handoffs_created: []
+  integration_disposition: integrated
+  disposition_evidence:
+  - 'Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: rows D6-3589-00 map to boxes GGUF-RECIPE-LAYER-PROXY-1'
   notes: 'Read: ax-2609.34680 (arXiv HTML v3, 2026-12-03): abstract, sections 1-6 in full incl. Tables 1-4 and Figs 1-2 captions;
     App. B.1-B.4 (protocols, roles, 56-round trace Tables 8-10); App. D.1 (baseline list, Tables 12-19 per-model C4/WT2/Fit-7
     incl. Qwen3-32B), D.2 Table 22, D.3 Tables 23-24 start, D.6 cost Tables 32,43,44; App. E.1 (Tables 47-52) and E.7 (Tables
@@ -567624,8 +567969,12 @@
     - quantization-and-low-bit.md
     experiments: []
     intake_entries: []
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/quantization-and-low-bit.md
   handoffs_created: []
+  integration_disposition: integrated
+  disposition_evidence:
+  - 'Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: rows D6-3590-00 map to boxes Q4K-HESSIAN-SCALE-REFIT-PROBE-1'
   notes: 'Read: ax-2612.04850 (arXiv HTML v1, 2026-12-03) all text: abstract, sections 1-6, Tables 1-7, Figures 1-4 captions,
     Appendices A-E (derivations, Theorems 1-3, complexity, pseudocode).'
   read_depth: FULL
@@ -567940,6 +568289,9 @@
     intake_entries: []
   handoffs_updated: []
   handoffs_created: []
+  integration_disposition: monitor
+  disposition_evidence:
+  - 'Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: monitor M19, M4 with a stated trigger; no task filed'
   notes: 'Read: arXiv 2612.04382v1 HTML ($S/src/ax-2612.04382.txt/.flat.txt, 87 KB) in full: abstract, sections 1-6, Tables
     1-12, Figures 1-4 captions, Appendices A and B, references. Lane context cross-read.'
   read_depth: FULL
@@ -568457,8 +568809,13 @@
     - model-evaluation-queue.md
     experiments: []
     intake_entries: []
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/model-evaluation-queue.md
   handoffs_created: []
+  integration_disposition: integrated
+  disposition_evidence:
+  - 'Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: rows D6-3592-00, D6-3592-01, D6-3592-02 map to boxes
+    QWEN4-MTP-HNORM-AB-1'
   notes: 'Read: Commit 0a069810e605f3d5486bfea489164dba46647614 message + full diff ($S/src/pr33778.commit.diff); post-merge
     src/models/qwen4exp.cpp at 0a06981 (registered as pr33778-qwen4exp; graph_mtp ctor, load_arch_tensors nextn block, trunk
     t_h_nextn emit read in full around L545-L670 via git show on the blob-less clone). Lane: speculative-decoding.md L30,L62;
@@ -568646,8 +569003,12 @@
     - speculative-decoding.md
     experiments: []
     intake_entries: []
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/speculative-decoding.md
   handoffs_created: []
+  integration_disposition: integrated
+  disposition_evidence:
+  - 'Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: rows D6-3593-00 map to boxes MTP-LMHEAD-SHARE-1'
   notes: 'Read: Commit 04b24aa534b51bb268162bf5e80bc9c81a3a5dbe message + full diff ($S/src/pr29143.commit.diff, 2 files:
     src/models/qwen35.cpp, src/models/qwen35moe.cpp); post-merge qwen35.cpp, qwen35moe.cpp, dflash.cpp, conversion/qwen.py
     (registered as pr29143-*); also read via git show at 04b24aa: src/llama-model.cpp nextn_flags, src/llama-model.h d2t member
@@ -568971,8 +569332,12 @@
     - intake-3595
     - intake-3596
     - intake-3597
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/eval-tower-program.md
   handoffs_created: []
+  integration_disposition: integrated
+  disposition_evidence:
+  - 'Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: rows D6-3594-00 map to boxes EV-TTC-ADOPTION-RECEIPT-1'
   notes: 'Read: tiltas.txt/.flat.txt (blog post, Dec 4 2026, fully read); jasontitus/loopedqwen @2ac91104 docs/SCORECARD_QWEN4_35B.md
     (registered as jt-scorecard) and scripts/vllm_eval_v4_six_arm.py (registered as jt-sixarm) for harness/temperature/seed;
     recomputed McNemar p-values and power with $S/tools/d11_power.py. Not read: Per-problem raw outputs of the Tiltas runs
@@ -569272,6 +569637,10 @@
     - intake-3596
   handoffs_updated: []
   handoffs_created: []
+  integration_disposition: knowledge_only
+  disposition_evidence:
+  - 'Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: no actionable row; kept as context for the entries
+    it relates to'
   notes: 'Read: hf-looped.txt/.flat.txt (model card, whole file) compared line by line with tiltas.txt. Not read: Weight files
     (sidecars, checkpoints) were not downloaded; the repo file listing was not cloned.'
   read_depth: FULL
@@ -569485,8 +569854,12 @@
     - intake-3594
     - intake-3595
     - intake-3597
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/eval-tower-program.md
   handoffs_created: []
+  integration_disposition: integrated
+  disposition_evidence:
+  - 'Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: rows D6-3596-00 map to boxes EV-TTC-ADOPTION-RECEIPT-1'
   notes: 'Read: hf-rebuttal.txt (card), modal_qwen4_eval.py (hf-rebuttal-modal) and modal_aime_4seeds.py (hf-rebuttal-4seeds)
     at dataset commit a508dfeb; data/traces.jsonl (27,300,081 bytes, 950 per-problem traces, downloaded from the resolve URL,
     not registered: not an extractable text artifact) fully parsed by $S/tools/d11_rebuttal_stats.py and d11_trunc.py; arXiv
@@ -569796,6 +570169,9 @@
     - intake-3596
   handoffs_updated: []
   handoffs_created: []
+  integration_disposition: monitor
+  disposition_evidence:
+  - 'Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: monitor M3 with a stated trigger; no task filed'
   notes: 'Read: hf-loop4hc.txt/.flat.txt (card); HF repo clone 0xBakeer/Loop4-HC-v3.0-Qwen4-35B-A3B at 4799cbc4 (Dec 5 2026):
     file listing, sidecar JSON config, grep of vllm-loop4hc for code-execution surfaces. Not read: Plugin modeling code beyond
     grep, training code, the PNG charts, per-problem outputs (none published).'
@@ -570045,6 +570421,9 @@
     intake_entries: []
   handoffs_updated: []
   handoffs_created: []
+  integration_disposition: monitor
+  disposition_evidence:
+  - 'Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: monitor M6 with a stated trigger; no task filed'
   notes: 'Read: hf-mubit (model card README.md, full), hf-mubit-config (config.json raw/main), hf-mubit-patchptr (LFS pointer
     of the sparse patch); git clone --depth 1 (LFS skipped) of the repo at 393bac34 (file list, model.safetensors.index.json,
     generation_config.json); the 10,208,432-byte patch itself downloaded from huggingface.co resolve/main and its safetensors
@@ -570371,8 +570750,12 @@
     - eval-tower-program.md
     experiments: []
     intake_entries: []
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/harness-program.md
   handoffs_created: []
+  integration_disposition: integrated
+  disposition_evidence:
+  - 'Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: rows D6-3599-00 map to boxes HARNESS-QWEN4-SAMPLER-AB-1'
   notes: 'Read: hf-harness (Space README), hf-harness-changelog (CHANGELOG.md raw/main, v0.1.15 and v0.1.16 entries), hf-harness-labnotes
     (docs/harness-settings.md, Sampling sent table; the registered NAME is misleading); git clone --depth 1 of the Space at
     df15407d (v0.1.16, 2026-12-05 15:15 UTC): hlb/results.py, hlb/data/release_highlights.json, hlb/data/meter.py, hlb/config.py;
@@ -570711,8 +571094,12 @@
     experiments: []
     intake_entries:
     - intake-3599
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/harness-program.md
   handoffs_created: []
+  integration_disposition: integrated
+  disposition_evidence:
+  - 'Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: rows D6-3600-00 map to boxes HARNESS-QWEN4-SAMPLER-AB-1'
   notes: 'Read: INLINE SOURCE 1 in the operator brief (operator paste distilled from an X post and screenshot; not independently
     fetched); for corroboration only: official Qwen/Qwen4-35B-A3B README.md and generation_config.json (huggingface.co raw/main,
     read 2026-12-06) and the harness-board changelog/settings table (see key harness). Not read: The original X post and screenshot
@@ -570820,6 +571207,9 @@
     intake_entries: []
   handoffs_updated: []
   handoffs_created: []
+  integration_disposition: monitor
+  disposition_evidence:
+  - 'Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: monitor M10 with a stated trigger; no task filed'
   notes: 'Read: ax-2610.03198 (arXiv HTML v3, 03 Dec 2026) in full: abstract, sections 1-6, Table 1 (LongBench), Figures 4-9
     captions, Appendices A-E incl. Tables 3-5 (RULER 16K Llama/Qwen, InfiniteBench). Figure 6 bar values are images and not
     in the text.'
@@ -571231,8 +571621,14 @@
     - kernel-champion-and-promotion.md
     experiments: []
     intake_entries: []
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/kernel-champion-and-promotion.md
+  - handoffs/active/speculative-decoding.md
   handoffs_created: []
+  integration_disposition: integrated
+  disposition_evidence:
+  - 'Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: rows D6-3602-00, D6-3602-01 map to boxes HIP-GRAPH-SLOTMODE-KEY-DESIGN-1,
+    SPEC-NP-ONOFF-CURVE-1'
   notes: 'Read: ax-2611.38629 (arXiv HTML v2, 03 Dec 2026) in full: abstract, sections 1-6, Tables 1-2, Figure captions 1-11,
     Appendices A-F incl. Tables 3-9. Figures 3(a), 7, 8, 9, 10 are images; their values are not in the text.'
   read_depth: FULL
@@ -571725,8 +572121,12 @@
     - speculative-decoding.md
     experiments: []
     intake_entries: []
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/kv-cache-program.md
   handoffs_created: []
+  integration_disposition: integrated
+  disposition_evidence:
+  - 'Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: rows D6-3603-00 map to boxes KV-ATTN-SHARE-RECEIPT-1'
   notes: 'Read: arXiv 2612.04814v1 HTML ($S/src/ax-2612.04814.txt) all sections, Tables 1-3, figure captions, Appendices A-H
     incl. limitations; plus clone of apple-aiml-research/ml-dStreamer @7f46cfd (README, inference/dstreamer/modeling.py, accept.py,
     vllm-port/README.md) read for mechanism, not registered as anchors.'
@@ -572118,6 +572518,9 @@
     intake_entries: []
   handoffs_updated: []
   handoffs_created: []
+  integration_disposition: monitor
+  disposition_evidence:
+  - 'Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: monitor M3 with a stated trigger; no task filed'
   notes: 'Read: arXiv 2612.05048v1 HTML ($S/src/ax-2612.05048.txt): abstract, intro, related work, Sec 3 (method), Sec 4 (Tables
     1-4 and text), Limitations, Appendix A (algorithms), B, C (Table 6), D.1-D.6 (Tables 7-12), E intro + Table 13 start (Qwen3-8B),
     F (Tables 34-36), G Table 37; plus clone Hoyant-Su/Spancast @e57a57a README and file tree. Not read: Appendix E per-model
@@ -572602,8 +573005,13 @@
     experiments: []
     intake_entries:
     - intake-3575
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/kv-cache-program.md
   handoffs_created: []
+  integration_disposition: integrated
+  disposition_evidence:
+  - 'Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: rows D6-3605-00, D6-3605-01 map to boxes KV-ATTN-SHARE-RECEIPT-1,
+    KV-OCTAVE-OFFLINE-QUALITY-1'
   notes: 'Read: vLLM PR #59774 head 678cc6e19d26fad082649268969d9eb942897574 read from the local blob-less clone (git show),
     registered as vllmoct-*: vllm/v1/attention/ops/rocm_octave.py (all 390 lines), vllm/v1/attention/backends/rocm_octave_attn.py
     (L1-160, L255-496), csrc/attention/octave_format.cuh, octave_arch.cuh (full), octave_attn.cu (L1-330 store/quantize, L925-1050
@@ -573177,6 +573585,9 @@
     - intake-3590
   handoffs_updated: []
   handoffs_created: []
+  integration_disposition: knowledge_only
+  disposition_evidence:
+  - 'Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: knowledge closure K1'
   notes: 'Read: ax-2605.12245 (arXiv v1 HTML, 12 May 2026): abstract, Sec 3-5, Tables 1-8, appendix A-D; plus CHALICE ax-2612.04850
     Tables 1,2,4 and related work for the cross-check'
   read_depth: FULL
@@ -573502,8 +573913,12 @@
     experiments: []
     intake_entries:
     - intake-3590
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/quantization-and-low-bit.md
   handoffs_created: []
+  integration_disposition: integrated
+  disposition_evidence:
+  - 'Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: rows D6-3607-00 map to boxes Q4K-HESSIAN-SCALE-REFIT-PROBE-1'
   notes: 'Read: ax-2611.16426 (arXiv v1 HTML, 12 Nov 2026): abstract, intro, method, Algorithm 1, Tables 1-4, text, references.
     No appendix exists in the HTML.'
   read_depth: FULL
@@ -573821,6 +574236,9 @@
     - intake-3591
   handoffs_updated: []
   handoffs_created: []
+  integration_disposition: monitor
+  disposition_evidence:
+  - 'Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: monitor M19 with a stated trigger; no task filed'
   notes: 'Read: arXiv 2607.20518v1 (8 Jul 2026), full HTML text from disk (ax-2607.20518): abstract, sections 1-4, Tables
     1-7, Figure 1-2 captions, Appendix A; reference list skimmed. Cross-read ax-2612.04382 (season 2) sections 3.6, 4.1, 4.2,
     Fig 1/4 captions for what season 1 shipped and observed. Not read: cannbench.com leaderboard, gitcode.com/cann/cann-bench
@@ -574269,6 +574687,9 @@
     - intake-3585
   handoffs_updated: []
   handoffs_created: []
+  integration_disposition: monitor
+  disposition_evidence:
+  - 'Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: monitor M19 with a stated trigger; no task filed'
   notes: 'Read: arXiv 2610.30188v1 (20 Oct 2026) HTML text from disk (ax-2610.30188): abstract, sections 1-7 in full, Table
     1-2, Figure 1-5 captions, Appendix A (correctness checks), B (migration pipeline, mutation audit), C (ablations), D (case
     studies incl. LIS proof). Not read: Reference list [1]-[92] skimmed for names only; Figure 6 and bar-chart contents (images)
@@ -574731,6 +575152,9 @@
     - intake-3589
   handoffs_updated: []
   handoffs_created: []
+  integration_disposition: monitor
+  disposition_evidence:
+  - 'Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: monitor M2 with a stated trigger; no task filed'
   notes: 'Read: ax-2512.07419 (arXiv v3 HTML, 20 Sep 2026): abstract, Sec 1-5, Tables 1-12, references. The HTML text contains
     no appendices A-G. Not read: Appendices A-G (prompts, extended ablations, limitations in App E, visualizations of searched
     MPQ results, related work) are cited by the paper but absent from the fetched text; the full discovered-proxy code and
@@ -575038,8 +575462,12 @@
     experiments: []
     intake_entries:
     - intake-3583
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/harness-program.md
   handoffs_created: []
+  integration_disposition: integrated
+  disposition_evidence:
+  - 'Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: rows D6-3611-00 map to boxes HARNESS-QWEN4-SAMPLER-AB-1'
   notes: 'Read: $S/src/akita.txt in full (28,134 chars; blog post dated 2026-12-04, as fetched); lane context: model-evaluation-queue.md:L233-L249,L362
     @ 5d731fe; index entry intake-2322 (llm-coding-benchmark repo) at research/intake_index.yaml:L327300-L327420 @ 5d731fe.
     The linked repo llm-opensource-benchmark was not fetched.'
@@ -575398,6 +575826,9 @@
     - intake-3601
   handoffs_updated: []
   handoffs_created: []
+  integration_disposition: monitor
+  disposition_evidence:
+  - 'Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: monitor M10 with a stated trigger; no task filed'
   notes: 'Read: JohannesWesch/KVsquared @ 1d7d5bd724ec7b3babebcbbe4019001e8fdd5935 (single squashed commit ''Merge pull request
     #3'', 2026-12-05): README.md, LICENSE head, pyproject.toml, kvpress/presses/kvsquared_press.py (168 lines, all), kvzip_press.py
     (403, all), keydiff_press.py, attention_patch.py, base_press.py SUPPORTED_MODELS and __call__, evaluation/evaluate_registry.py
@@ -575869,8 +576300,14 @@
     experiments: []
     intake_entries:
     - intake-3602
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/kernel-champion-and-promotion.md
+  - handoffs/active/speculative-decoding.md
   handoffs_created: []
+  integration_disposition: integrated
+  disposition_evidence:
+  - 'Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: rows D6-3613-00, D6-3613-01 map to boxes HIP-GRAPH-SLOTMODE-KEY-DESIGN-1,
+    SPEC-NP-ONOFF-CURVE-1'
   notes: 'Read: Wenz0101/JS2 @ 9b91689d2a10fce5b59a38c3c894933aa51b7899 (single commit ''Add scheduler source code'', 2026-11-11):
     README.md, scheduler/ThunderAgent/__main__.py, config.py, scheduler/router.py (SD switching 1205-1330, resume priority
     954-1018, init 60-210), scheduler/predictor.py (header, predict_remaining_steps, prediction_context_from_payload start),
@@ -576450,8 +576887,12 @@
     experiments: []
     intake_entries:
     - intake-3601
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/long-context-program.md
   handoffs_created: []
+  integration_disposition: integrated
+  disposition_evidence:
+  - 'Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: rows D6-3614-00 map to boxes KVC-GDN-SCORER-REPLAY-1'
   notes: 'Read: arXiv 2610.14754v2 HTML (2 Dec 2026) in full from disk: abstract, Secs 1-7, Tables 1-17 (incl. appendix per-budget
     tables 8-10, 12-17), figure captions, Appendices A-J; plus released-code README at hideinsewer/GateSight @ 328b5e31ebed
     (cloned, README, repo layout, LICENSE head read; code not read). Not read: Figure images (Fig 4/5/12-15 plotted values
@@ -576954,8 +577395,12 @@
     experiments: []
     intake_entries:
     - intake-3608
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/autokernel-akx-program.md
   handoffs_created: []
+  integration_disposition: integrated
+  disposition_evidence:
+  - 'Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: rows D6-3615-00, D6-3615-01 map to boxes AKX-MUTATION-KILL-TABLE-1'
   notes: 'Read: arXiv 2609.22220v1 HTML (sections 1-10, Tables 1-5, figure captions, references); appendices A-C only as headings
     in the table of contents.'
   read_depth: FULL
@@ -577365,6 +577810,9 @@
     - intake-3608
   handoffs_updated: []
   handoffs_created: []
+  integration_disposition: monitor
+  disposition_evidence:
+  - 'Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: monitor M4 with a stated trigger; no task filed'
   notes: 'Read: arXiv 2611.04998v1 HTML: abstract, sections 1-7, Tables 1-3 and Appendices A-D (Appendix D table partially
     skimmed, Appendix E not read). Not read: Appendix E (knowledge-reuse provenance matrix) and second half of Appendix D
     per-task speedup tables.'
@@ -577688,8 +578136,12 @@
     experiments: []
     intake_entries:
     - intake-3614
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/long-context-program.md
   handoffs_created: []
+  integration_disposition: integrated
+  disposition_evidence:
+  - 'Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: rows D6-3617-00 map to boxes KVC-GDN-SCORER-REPLAY-1'
   notes: 'Read: hideinsewer/GateSight @ 328b5e31ebedb103ea747bbadc576bf9e71c6e46 (cloned, depth 1): full file tree; README,
     LICENSE, plugin/qwen38_27b/kvc_plugin/scorer.py (function list, build_X, scorer_scores, select_keep, budget_layers, _load_scorer),
     worker_patch.py (_stash_features and the GDN fused-hook wiring, L150-L200, L1325-L1360), tests/test_pure864 test names;
@@ -578066,8 +578518,12 @@
     experiments: []
     intake_entries:
     - intake-3614
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/long-context-program.md
   handoffs_created: []
+  integration_disposition: integrated
+  disposition_evidence:
+  - 'Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: rows D6-3618-00 map to boxes KVC-GDN-SCORER-REPLAY-1'
   notes: 'Read: arXiv 2611.07605v1 HTML (5 Nov 2026) from disk: abstract, Secs 1-4 and tables 1-8, related work, future work,
     appendix C and D, E.3-E.4, H-I headings and the throughput measurement protocol. Figures not read. Not read: Appendix
     B kernel details, appendix F-J per-task tables beyond Tables 5-8, figure images.'
@@ -578457,6 +578913,9 @@
     - intake-3607
   handoffs_updated: []
   handoffs_created: []
+  integration_disposition: knowledge_only
+  disposition_evidence:
+  - 'Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: knowledge closure K1'
   notes: 'Read: arXiv 2608.28113v1 HTML (28 Aug 2026), full main text, Tables 1-7, Sec 3.2-3.5, Fig 1-2 text, App A, B, D,
     E, F text; sha256 6d429786886b'
   read_depth: FULL
@@ -578746,6 +579205,10 @@
     - intake-3607
   handoffs_updated: []
   handoffs_created: []
+  integration_disposition: knowledge_only
+  disposition_evidence:
+  - 'Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: no actionable row; kept as context for the entries
+    it relates to'
   notes: 'Read: arXiv 2605.12464v1 HTML (12 May 2026, MLSys 2026), main text Sec 1-6, Tables 1-7, Algorithm 1; sha256 536e1c2899d5;
     appendix A (proof of magnitude reduction) not relevant and skimmed Not read: Appendix A proof; figures are not readable
     as text (Fig 3-7 values taken from captions/text only).'
@@ -579023,8 +579486,12 @@
     experiments: []
     intake_entries:
     - intake-3606
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/quantization-and-low-bit.md
   handoffs_created: []
+  integration_disposition: integrated
+  disposition_evidence:
+  - 'Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: rows D6-3621-00 map to boxes Q4K-HESSIAN-SCALE-REFIT-PROBE-1'
   notes: 'Read: Entry URL (pr-preview/pr-2570) now 404; read the live page https://nvidia.github.io/Model-Optimizer/announcements/20260909-local-hessian.html
     (sha256 5e58e02a8d18, reached via redirect stub from announcements/local-hessian.html) in full; plus ModelOpt repo at
     d63def425b15f7f2a158617acf74a6b030bbc066: modelopt/torch/quantization/model_calib.py (local_hessian_calibrate docstring,
@@ -579447,8 +579914,13 @@
     experiments: []
     intake_entries:
     - intake-3599
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/harness-program.md
   handoffs_created: []
+  integration_disposition: integrated
+  disposition_evidence:
+  - 'Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: rows D6-3622-00, D6-3622-01 map to boxes HARNESS-QWEN4-PROPERTY-ARMS-1,
+    HARNESS-QWEN4-SAMPLER-AB-1'
   notes: 'Read: Space README.md; harnesses/{claude-code,openhands,pi,mistral-vibe,opencode}/harness.yaml (dimension headlines,
     summaries, fields); leaderboard docs/harness-settings.md and changelog (already on disk) for the sampler/reasoning facts
     the Lens lacks. Fetched 2026-12-06 from main (no SHA pinned by the Space page; each yaml carries its own harness ref/sha:
@@ -579815,6 +580287,9 @@
     - intake-3598
   handoffs_updated: []
   handoffs_created: []
+  integration_disposition: declined
+  disposition_evidence:
+  - 'Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: every ledger row declined with a technical reason'
   notes: 'Read: arXiv:2610.10533v1 HTML (2026-10-07): abstract, Sec 3-4, Tables 1-2, Apps B.1-B.4, C.1.1, C.1.4, C.3.1-C.3.3
     text. Figures (3, 4, 8) are images: their numbers were not read.'
   read_depth: FULL
@@ -580042,8 +580517,12 @@
     experiments: []
     intake_entries:
     - intake-3575
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/autokernel-akx-program.md
   handoffs_created: []
+  integration_disposition: integrated
+  disposition_evidence:
+  - 'Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: rows D6-3624-00 map to boxes AKX-FTZ-DENORMAL-RULE-1'
   notes: 'Read: Whole page text, including the ''Reduced Precision FP16 and BF16 GEMMs and Convolutions on AMD Instinct MI200
     devices'' section (retrieved 2026-12-06, raw sha256 f367bad64b5d).'
   read_depth: FULL
@@ -580237,8 +580716,12 @@
     experiments: []
     intake_entries:
     - intake-3615
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/autokernel-akx-program.md
   handoffs_created: []
+  integration_disposition: integrated
+  disposition_evidence:
+  - 'Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: rows D6-3625-00 map to boxes AKX-MUTATION-KILL-TABLE-1'
   notes: 'Read: arXiv 2611.15441v1 HTML ($S/src/kernelmutate.flat.txt, 85,830 chars): abstract, Sec 1-8 incl. Tables 1-12,
     Threats, Related Work. Appendix A tables did not render in the HTML extraction (see not_read). Not read: Appendix A.5
     operator-catalog table body (names of the 16 mutation operators, except reduction_reorder, and their rewrites) did not
@@ -580602,6 +581085,9 @@
     - intake-3615
   handoffs_updated: []
   handoffs_created: []
+  integration_disposition: monitor
+  disposition_evidence:
+  - 'Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: monitor M19 with a stated trigger; no task filed'
   notes: 'Read: arXiv 2610.38983v1 HTML ($S/src/soundoracles.flat.txt, 165,388 chars): abstract, Sec 1-10 incl. Tables 1-8,
     Sec 3.3 assumptions A1-A4, Sec 4.4/4.6 calculus, 5.3 single-run limit, 6.2-6.3 calibration, 7.1-7.7 evaluation. Appendix
     proofs and Appendix B only skimmed. Not read: Appendix A proofs, Appendix B per-case tables (missed mutants, percentile
@@ -580959,6 +581445,9 @@
     - intake-3623
   handoffs_updated: []
   handoffs_created: []
+  integration_disposition: monitor
+  disposition_evidence:
+  - 'Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: monitor M6 with a stated trigger; no task filed'
   notes: 'Read: arXiv 2610.21553v1 HTML ($S/src/addrmem.flat.txt, 89,463 chars): abstract, Sec 1-10, Tables 3-6, Appendix
     A per-seed tables partially. Appendices B-J (prompt lists, saved continuations, training-dose controlled-bed notes) only
     skimmed. Not read: Appendix B-J detail (saved continuations, Appendix I replay record, Appendix J earlier dose experiments).

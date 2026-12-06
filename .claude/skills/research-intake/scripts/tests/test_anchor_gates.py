@@ -138,6 +138,47 @@ class AnchorGate(unittest.TestCase):
         got = yaml.safe_load(idx.read_text())[0]["claim_anchors"][0]
         self.assertTrue(got["anchor_mark"]["found"])
 
+    def test_write_marks_replaces_block_style_mark_without_orphans(self):
+        """INTAKE-ANCHOR-MARK-ORPHAN-FIX-1: a block-style mark's child lines must go with it."""
+        import yaml
+        f, _ = self.run_anchors([self.entry("intake-9", self.VERBATIM)])
+        f[0]["quote_sha256"] = sha(self.VERBATIM)
+        idx = Path(self.tmp.name) / "idx_block.yaml"
+        idx.write_text(
+            f"- id: intake-9\n  claim_anchors:\n  - quote_sha256: {sha(self.VERBATIM)}\n"
+            "    anchor_mark:\n      verifier: old-verifier\n      source_raw_sha256: deadbeef\n"
+            "      found: false\n    quote: x\n  - quote_sha256: other\n    quote: y\n"
+            "- id: intake-10\n  title: next entry\n")
+        self.assertEqual(v.write_anchor_marks(idx, f), 1)
+        text = idx.read_text()
+        for orphan in ("verifier: old-verifier", "source_raw_sha256: deadbeef", "found: false"):
+            self.assertNotIn(orphan, text)
+        self.assertEqual(text.count("anchor_mark:"), 1)
+
+        # Zero duplicate keys: a loader that refuses duplicate mapping keys must accept the result.
+        class Strict(yaml.SafeLoader):
+            pass
+
+        def no_dupes(loader, node, deep=False):
+            keys = [loader.construct_object(k, deep=deep) for k, _ in node.value]
+            if len(keys) != len(set(keys)):
+                raise yaml.constructor.ConstructorError(None, None, f"duplicate keys {keys}", node.start_mark)
+            return loader.construct_mapping(node, deep)
+        Strict.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, no_dupes)
+        doc = yaml.load(text, Loader=Strict)
+        first = doc[0]["claim_anchors"][0]
+        self.assertTrue(first["anchor_mark"]["found"])
+        self.assertEqual(first["quote"], "x")
+        self.assertEqual(doc[0]["claim_anchors"][1], {"quote_sha256": "other", "quote": "y"})
+        self.assertEqual(doc[1], {"id": "intake-10", "title": "next entry"})
+
+    def test_extract_cache_keeps_extractor_identity(self):
+        """Memoising must not change the extractor source that _extractor_sha256 hashes."""
+        raw = b"<p>alpha &amp; beta</p>"
+        self.assertEqual(ma._extract_text_cached(raw, "text/html"), ma._extract_text(raw, "text/html"))
+        self.assertEqual(ma._extract_text_cached(raw, "text/html"), "alpha & beta")
+        self.assertEqual(self.art["extractor_sha256"], ma._extractor_sha256())
+
 
 def git(root, *a):
     return subprocess.run(["git", "-C", str(root), *a], capture_output=True, text=True, check=True).stdout.strip()

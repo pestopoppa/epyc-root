@@ -81,6 +81,28 @@ def _extract_text(raw: bytes, media_type: str) -> str:
     return re.sub(r"\s+", " ", source).strip()
 
 
+_EXTRACT_CACHE: dict[tuple[str, str], str] = {}
+_EXTRACT_CACHE_MAX = 512
+
+
+def _extract_text_cached(raw: bytes, media_type: str) -> str:
+    """Memoise `_extract_text` by (raw digest, media type).
+
+    Many anchors share one retained artifact, and a full-index anchor check re-extracted the same
+    page once per anchor. The cache wraps the extractor instead of decorating it, because the
+    extractor's own source text is part of `_extractor_sha256()`; decorating it would change every
+    retained artifact's extractor identity.
+    """
+    key = (hashlib.sha256(raw).hexdigest(), media_type)
+    hit = _EXTRACT_CACHE.get(key)
+    if hit is None:
+        hit = _extract_text(raw, media_type)
+        if len(_EXTRACT_CACHE) >= _EXTRACT_CACHE_MAX:
+            _EXTRACT_CACHE.clear()
+        _EXTRACT_CACHE[key] = hit
+    return hit
+
+
 def _extractor_sha256() -> str:
     import inspect
     identity = "\0".join((
@@ -205,7 +227,7 @@ def verify_source_anchor(
         if anchor.get("source_revision") != artifact.get("effective_url"):
             raise ArtifactUnavailable("anchor source revision disagrees with effective URL")
         raw = read_raw_bytes(artifact)
-        document = _extract_text(raw, artifact["media_type"])
+        document = _extract_text_cached(raw, artifact["media_type"])
         quote = anchor.get("quote")
         if not isinstance(quote, str) or not quote or quote not in document:
             raise ArtifactUnavailable("quoted span is absent from the extracted original")

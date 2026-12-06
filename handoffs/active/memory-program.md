@@ -407,3 +407,10 @@ coherent, 0 degenerate; skills a clean post-purge slate. Remaining items are fol
   · NEEDS-OWNER: brief sidecar absent; outside lane scope.
 - [ ] **KT-5** [S] Split the Claude memory `MEMORY.md` index into category index files under the load limit, and include memory and progress files in the KT-3 map's search by reusing the kb-search index (DHM-5 measures the always-on cost). Note 2026-11-02: proposal at `/mnt/raid0/llm/tmp/ws58-kt5-memory-split-proposal.md`; ws58 applies the memory split. The kb-search indexer config is not in any of our repos, so the search half needs its owner located. removes: the truncated-on-load single index and grep-only access to memory files.
   · NEEDS-OWNER: brief sidecar absent; outside lane scope.
+
+### Dec 5 and Dec 6, 2026 Morning Briefs — Dormant Monitors & Knowledge-Only Closures
+
+*Operator-approved 2026-12-06 via [`research/deep-dives/intake-20261206-dec6/stage3-plan.md`](../../research/deep-dives/intake-20261206-dec6/stage3-plan.md) (combined Dec 5 + Dec 6 intake, intake-3513..3627) — durable prose only: no checkbox and no index next action. Reopen an item only when its trigger fires, as a new box through the normal path.*
+
+- **M6 (`monitor`):** Mubit fact set, table-only patch and recall check with same-relation controls. *Trigger / Conditions:* The authors releasing the fact set, or the overlay probe passing its ability check; the recall check must then score full answers, at least two unseen paraphrases per fact and a same-relation control set. *Why no task now:* Recall cannot be measured without the facts; the ability check is the step that can run now and is a box.
+- **M15 (`monitor`):** Experiential-memory credit assignment (NoteTaker advantage replay, Notes to Self). *Trigger / Conditions:* Reopen when memory-program starts a MemRL credit-assignment design over episodic logs (then replay NoteTaker's suffix-return advantage offline on existing logs). *Why no task now:* NoteTaker's gains need a trained per-benchmark notebook model; only the advantage logic is reusable, and no memory consumer currently assigns credit across tasks.

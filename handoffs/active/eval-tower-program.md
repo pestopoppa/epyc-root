@@ -335,6 +335,9 @@
 - [x] **EV-RLVR-MULTISEED-AND-BEHAVIOR-TAXONOMY-1** ✅ 2026-12-04 DONE (`epyc-root@e924b0f6d`: `scripts/benchmark/rlvr_multiseed_eval.py`, `tests/test_rlvr_multiseed_taxonomy.py`; `3/3` pytest PASS, `0` ruff; >=3-seed spread, unbiased pass@k vs base regression flag, coding-agent behavior taxonomy + Cohen's kappa.) [non-inference] Add multi-seed (>=3) pass@1 with spread, pass@k vs base, and a coding-agent behavior taxonomy to the eval tower scoring infra (small-model RLVR `intake-3459`: single-seed pass@1 hides a 52 pp spread and 22/30 pass@64 regressions below base; `intake-3469` behavioral drivers), with a regression-detection fixture.
       · done when: Eval reports carry seed spread, pass@k vs base and behavior-taxonomy tags, and a seeded pass@k regression fixture is detected.
       · gate: none        · inputs: `handoffs/active/eval-tower-program.md`
+- [ ] **EV-TTC-ADOPTION-RECEIPT-1** [non-inference] Add a test-time-compute adoption rule and receipt fields to the eval tower: any loop, depth or thinking-budget adoption claim needs paired per-item outcomes on at least 400 items with an exact McNemar test and interval, a same-config rerun or identity-control arm, a both-stopped (not length-truncated) subset result, and wall-clock per correct answer; ship a required-n calculator and re-score the public looped-versus-stock trace set as the worked example.
+      · done when: the receipt schema and scorer reject a claim missing any of the four fields in a unit test, the calculator returns the paired n for a given discordance rate and effect, and the worked example reproduces the public rebuttal counts (368 vs 368 solved of 475, 22 gained and 22 lost) from its traces.
+      · gate: none        · inputs: `research/deep-dives/intake-20261206-dec6/d11-looped-qwen4-and-rebuttal.md`
 
 ### Scoring Infrastructure Standardization + Tool-Use Eval Harness
 - [ ] **1c-fix (PRODUCTION-TOUCHING, GATED — scoped by the audit).** (a) Vendor the canonical `answer_scoring`
@@ -418,3 +421,9 @@
     1. `SCORER-EM-OCR-BYPASS` (`debug_scorer.py:472-492`): OCR quote/colon prose fallback runs under `if not matched and normalize:` without checking `not structured`, letting quoted/colon-delimited gold in prose override a wrong committed final (`contradictory_finals`, `partial_answer`, `missing_marker`).
     2. `SCORER-EM-LASTLINE-OPTIN` (`debug_scorer.py:438-441`): unconditional bare-last-line fallback gives `FPR=1.000` on `missing_marker/bare_last_line` across GSM8K & MATH-500; gate behind opt-in `scoring_config["allow_bare_last_line"]` for strict math suites at next ratified era.
     3. `SCORER-SF-MD-H4-HEADING` (`debug_scorer.py:604-605`): unanchored `####` regex in `_structured_finals` misparses Markdown H4/H5 headings (`#### Solution`, `##### Final Step`) and `<answer>#### g</answer>` as conflicting finals (`FNR=1.000` on valid completions in both `exact_match` and `math_verify`).
+
+### Dec 5 and Dec 6, 2026 Morning Briefs — Dormant Monitors & Knowledge-Only Closures
+
+*Operator-approved 2026-12-06 via [`research/deep-dives/intake-20261206-dec6/stage3-plan.md`](../../research/deep-dives/intake-20261206-dec6/stage3-plan.md) (combined Dec 5 + Dec 6 intake, intake-3513..3627) — durable prose only: no checkbox and no index next action. Reopen an item only when its trigger fires, as a new box through the normal path.*
+
+- **M17 (`monitor`):** Code-judge selection probe (filter before judging). *Trigger / Conditions:* Reopen when an EV lane or AutoPilot selection adopts an LLM judge over candidate pools (then run the public-filter vs judge headroom probe on an existing best-of-N pool). *Why no task now:* The verified gain holds only on public-pass subsets and the paper's own prospective joint test failed; no current EPYC selection path uses an LLM judge over unfiltered pools.

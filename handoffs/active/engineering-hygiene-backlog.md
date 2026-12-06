@@ -149,6 +149,15 @@
       · section: Next actions
 - [ ] **WEB-2 — publish the reviewed snapshot:** configure GitHub Pages for the private `epyc-web` repo under the available plan, verify its public URL, connect the GoDaddy domain, then check HTTPS, links, responsive layout, and that no private research paths or credentials are exposed.
       · section: Next actions
+- [ ] **AMD-AI-LAB-EXPORTER-LEVER-DRIFT-1** [non-inference] Fix the AMD AI Lab exporter drift before adding any lever field: `data/serving_scoreboard.json` holds 8 levers / 6 eras while the hand-mirrored `dashboard/static/amd-ai-lab/data/catalog.json` holds 28 / 12, so running `scripts/dashboard/export_amd_ai_lab.py` today drops 20 levers; back-fill the scoreboard from the catalog (the scoreboard stays the single source) and add a test that fails when export would change the lever or era count.
+      · done when: Running export_amd_ai_lab.py reproduces catalog.json with 28 levers and 12 eras (no lever lost), and a new test fails on any lever/era count drift between data/serving_scoreboard.json and the exported catalog.
+      · gate: none        · inputs: `scripts/dashboard/export_amd_ai_lab.py` `data/serving_scoreboard.json` `dashboard/static/amd-ai-lab/data/catalog.json`
+- [ ] **AMD-AI-LAB-TRACE-RECEIPTS-1** [non-inference] Preserve the per-dispatch rocprofv3 traces behind launch-count lever rows before scratch cleanup deletes them: compress and sha256 the before/after `kernel_trace.csv` pairs (the 89 under `/mnt/raid0/llm/tmp/s1-q4-fuse/` and `/mnt/raid0/llm/tmp/c26-campaign-20261130/w5_ink2_trace_{off,on}`) into an `epyc-inference-research` retained-raw path keyed by commit SHA, and record which lever rows have a complete before/after pair (`intake-3513`).
+      · done when: A committed receipt in epyc-inference-research lists every preserved trace with commit SHA, sha256 and lever row, and names the lever rows that have a complete before/after pair.
+      · gate: none        · inputs: `research/deep-dives/intake-20261205-dec5/w1a-vllm-qwen4-pdl-mtp.md`
+- [ ] **AMD-AI-LAB-CHAIN-TIMELINE-1** [non-inference] Add an optional `levers[].chain_timeline` (schema `amd-ai-lab.chain_timeline.v1`: unit us, window decode_token or moe_block, before/after commit, launches, span_us, kernels with start_us and dur_us, saved_us, n_windows) to `data/serving_scoreboard.json` and render it in `app.js` as a static two-lane SVG strip in Figure 3's visual form only: measured durations with n and the saved bracket, NO launch-gap or prologue bars (not observable on gfx90a), seeded from preserved traces (`intake-3513`, `intake-3547`).
+      · done when: At least one lever row (Wave 5 Ink2) renders a before/after strip whose saved_us equals the row's measured GPU-ms delta from its preserved trace pair, the export round-trips through export_amd_ai_lab.py, and no strip contains gap or prologue segments.
+      · gate: AMD-AI-LAB-EXPORTER-LEVER-DRIFT-1, AMD-AI-LAB-TRACE-RECEIPTS-1        · inputs: `research/deep-dives/intake-20261205-dec5/w1a-vllm-qwen4-pdl-mtp.md` `research/deep-dives/intake-20261205-dec5/w2a-pdl-figure-hip-vocabsplit.md`
 
 ## Track: loop-state-offraid-backup
 
@@ -364,3 +373,6 @@
   - When it runs: P-BENCH-1 with `-d` depths of roughly 0, 4k, 16k and 32k, n=10, quiet-host.
   - Owner workspace-f2.
       · section: 2026-11-05 operator-adhoc follow-ups (operator-adhoc-ops-20261105 wrap-up)
+- [ ] **INTAKE-ANCHOR-MARK-ORPHAN-FIX-1** [non-inference] Fix `write_anchor_marks` in `.claude/skills/research-intake/scripts/validate_intake.py` (L847-874): when the line after `quote_sha256` is a block-style `anchor_mark:` it deletes only that line and leaves the three child lines, corrupting the index YAML (733 pre-existing marks were hit by a full `--check-anchors --write-marks` run on 2026-12-05); also delete the more-indented child lines, add a regression test with a block-style mark, and memoise `machine_anchor._extract_text` plus the quadratic quote_sha256 back-fill so a full check stops taking about 35 minutes.
+      · done when: A new test in test_anchor_gates.py writes marks over a block-style anchor_mark and the result parses with zero duplicate keys and no orphan lines, and a full --check-anchors --write-marks run on a copy of research/intake_index.yaml leaves validate_intake.sh at exit 0 with no line changes outside the rewritten marks.
+      · gate: none        · inputs: `.claude/skills/research-intake/scripts/validate_intake.py` `.claude/skills/research-intake/scripts/tests/test_anchor_gates.py`

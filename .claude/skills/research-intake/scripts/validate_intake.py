@@ -850,21 +850,36 @@ def write_anchor_marks(index_path: Path, findings: list[dict]) -> int:
     text = index_path.read_text(encoding="utf-8")
     lines = text.split("\n")
     n = 0
+    # One pass over the index, not one per finding; edits then go bottom-up so line numbers stay valid.
+    sha_lines: dict[str, list[int]] = {}
+    for k, ln in enumerate(lines):
+        if "quote_sha256:" in ln:
+            m = re.match(r"^\s*(?:- )?quote_sha256:\s*['\"]?([^\s'\"]+)['\"]?\s*$", ln)
+            if m:
+                sha_lines.setdefault(m.group(1), []).append(k)
+    targets = []
     for f in findings:
-        mark = f.get("anchor_mark")
-        if not mark:
-            continue
-        sha = _find_sha_for(f)
-        hits = [k for k, ln in enumerate(lines)
-                if re.match(r"^\s*(- )?quote_sha256:\s*['\"]?" + re.escape(sha) + r"['\"]?\s*$", ln)]
-        if len(hits) != 1:
-            continue
-        ln = lines[hits[0]]
+        hits = sha_lines.get(_find_sha_for(f), []) if f.get("anchor_mark") else []
+        if len(hits) == 1:
+            targets.append((hits[0], f["anchor_mark"]))
+    for at, mark in sorted(targets, key=lambda x: x[0], reverse=True):
+        hits = [at]
+        ln = lines[at]
         indent = len(ln) - len(ln.lstrip(" "))
         if ln.lstrip(" ").startswith("- "):
             indent += 2
-        if hits[0] + 1 < len(lines) and lines[hits[0] + 1].lstrip().startswith("anchor_mark:"):
-            del lines[hits[0] + 1]
+        nxt = hits[0] + 1
+        if nxt < len(lines) and lines[nxt].lstrip().startswith("anchor_mark:"):
+            # A block-style mark (`anchor_mark:` then indented `verifier:` / `source_raw_sha256:` /
+            # `found:` lines) has child lines; deleting only the key line left them orphaned under the
+            # anchor and corrupted the index (733 marks hit on 2026-12-05). Delete every following
+            # line that is more indented than the mark key, then the key itself.
+            mark_indent = len(lines[nxt]) - len(lines[nxt].lstrip(" "))
+            end = nxt + 1
+            while end < len(lines) and lines[end].strip() and \
+                    len(lines[end]) - len(lines[end].lstrip(" ")) > mark_indent:
+                end += 1
+            del lines[nxt:end]
         raw = mark["source_raw_sha256"]
         lines.insert(hits[0] + 1, " " * indent + "anchor_mark: {verifier: %s, source_raw_sha256: %s, found: %s}" % (
             mark["verifier"], raw if raw else "null", "true" if mark["found"] else "false"))
@@ -1788,9 +1803,12 @@ def main() -> int:
         if args.check_anchors:
             findings, errs = check_anchors(ents)
             errs += check_anchor_marks(ents, findings)
+            # Index the back-fill by (entry, anchor index): the old per-finding scan over every entry
+            # was quadratic and dominated a full-index run.
+            by_key = {(str(e.get("id")), j): a.get("quote_sha256")
+                      for e in ents for j, a in enumerate(e.get("claim_anchors") or []) if isinstance(a, dict)}
             for f in findings:
-                f["quote_sha256"] = next((a.get("quote_sha256") for e in ents if str(e.get("id")) == f["entry"]
-                                          for j, a in enumerate(e.get("claim_anchors") or []) if j == f["index"]), "")
+                f["quote_sha256"] = by_key.get((f["entry"], f["index"])) or ""
             if args.write_marks:
                 print(f"anchor_marks written: {write_anchor_marks(INDEX_PATH, findings)}")
             from collections import Counter
