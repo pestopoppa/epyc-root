@@ -28,7 +28,7 @@
       "blocked": 8,
       "handoffs": 9,
       "oldest_advance": "2026-12-01",
-      "open": 302
+      "open": 304
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -1613,10 +1613,10 @@
         "closed_7d": 63,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 4,
-        "intake_7d": 6,
-        "open_followup_backed": 24,
-        "open_intake_backed": 2,
+        "intake_48h": 6,
+        "intake_7d": 8,
+        "open_followup_backed": 25,
+        "open_intake_backed": 3,
         "recent_churns": [
           {
             "date": "2026-12-06",
@@ -1695,6 +1695,27 @@
         "recent_intakes": [
           {
             "date": "2026-12-06",
+            "id": "TASK-LINT-LANE-ROOT-1",
+            "intakes": [],
+            "title": "[non-inference] Make the box lint resolve epyc-root paths against the checkout it runs in: `scri\u2026",
+            "ts": "2026-12-06T19:54:16+00:00",
+            "via": "wrap-up 2026-12-06 (intake Dec 5+6): GPU traces secured ",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-06",
+            "id": "INTAKE-DEC6-ANCHOR-REFETCH-1",
+            "intakes": [
+              "intake-3627",
+              "intake-3574"
+            ],
+            "title": "[non-inference] Re-fetch the sources behind the intake-3574 to intake-3627 claim anchors into th\u2026",
+            "ts": "2026-12-06T19:54:16+00:00",
+            "via": "wrap-up 2026-12-06 (intake Dec 5+6): GPU traces secured ",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-06",
             "id": "AMD-AI-LAB-EXPORTER-LEVER-DRIFT-1",
             "intakes": [],
             "title": "[non-inference] Fix the AMD AI Lab exporter drift before adding any lever field: `data/serving_s\u2026",
@@ -1724,31 +1745,11 @@
             "ts": "2026-12-06T18:47:49+00:00",
             "via": "research-intake 2026-12-05/06: Stage 4 filing of the app",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-06",
-            "id": "INTAKE-ANCHOR-MARK-ORPHAN-FIX-1",
-            "intakes": [],
-            "title": "[non-inference] Fix `write_anchor_marks` in `.claude/skills/research-intake/scripts/validate_int\u2026",
-            "ts": "2026-12-06T18:47:49+00:00",
-            "via": "research-intake 2026-12-05/06: Stage 4 filing of the app",
-            "window_48h": true
-          },
-          {
-            "date": "2026-11-30",
-            "id": "CANVAS-SPEC10-CONFORMANCE-1",
-            "intakes": [
-              "intake-3191"
-            ],
-            "title": "[non-inference] Fix all four JSON Canvas 1.0 conformance bugs in `src/canvas_export.py` and `src\u2026",
-            "ts": "2026-11-30T12:57:32+00:00",
-            "via": "research(intake): land Nov 30 X-Distilled Stage 4 (47 en",
-            "window_48h": false
           }
         ]
       },
       "last_advanced": "2026-12-06",
-      "open": 26,
+      "open": 28,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1757,7 +1758,7 @@
       },
       "row_id": "RTG-22",
       "state": "active",
-      "total": 394
+      "total": 396
     },
     "eval-tower-program.md": {
       "archived_closed": 240,

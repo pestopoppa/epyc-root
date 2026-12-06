@@ -213,8 +213,8 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-06T19:52:42Z",
-  "head_sha": "3fe02f71ea132a6ad09537739e4edf0d5970fdf1",
+  "generated_at": "2026-12-06T19:56:05Z",
+  "head_sha": "9cb5e45180d4acb02bdf804944161fa3c1260a92",
   "inflow_summary": {
     "churn_48h": 2,
     "churn_7d": 1120,
@@ -234,8 +234,8 @@
     "closed_7d": 942,
     "followup_48h": 3,
     "followup_7d": 130,
-    "intake_48h": 36,
-    "intake_7d": 169,
+    "intake_48h": 38,
+    "intake_7d": 171,
     "retired_churn_48h": [],
     "retired_churn_7d": [
       {
@@ -4163,7 +4163,7 @@
       "blocked_by": [],
       "closed": 368,
       "closed_in_file": 51,
-      "dispatchable": 26,
+      "dispatchable": 28,
       "domain": "routing-and-optimization",
       "guarded": 0,
       "handoff": "engineering-hygiene-backlog.md",
@@ -4187,10 +4187,10 @@
         "closed_7d": 63,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 4,
-        "intake_7d": 6,
-        "open_followup_backed": 24,
-        "open_intake_backed": 2,
+        "intake_48h": 6,
+        "intake_7d": 8,
+        "open_followup_backed": 25,
+        "open_intake_backed": 3,
         "recent_churns": [
           {
             "date": "2026-12-06",
@@ -4269,6 +4269,27 @@
         "recent_intakes": [
           {
             "date": "2026-12-06",
+            "id": "TASK-LINT-LANE-ROOT-1",
+            "intakes": [],
+            "title": "[non-inference] Make the box lint resolve epyc-root paths against the checkout it runs in: `scri\u2026",
+            "ts": "2026-12-06T19:54:16+00:00",
+            "via": "wrap-up 2026-12-06 (intake Dec 5+6): GPU traces secured ",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-06",
+            "id": "INTAKE-DEC6-ANCHOR-REFETCH-1",
+            "intakes": [
+              "intake-3627",
+              "intake-3574"
+            ],
+            "title": "[non-inference] Re-fetch the sources behind the intake-3574 to intake-3627 claim anchors into th\u2026",
+            "ts": "2026-12-06T19:54:16+00:00",
+            "via": "wrap-up 2026-12-06 (intake Dec 5+6): GPU traces secured ",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-06",
             "id": "AMD-AI-LAB-EXPORTER-LEVER-DRIFT-1",
             "intakes": [],
             "title": "[non-inference] Fix the AMD AI Lab exporter drift before adding any lever field: `data/serving_s\u2026",
@@ -4298,32 +4319,12 @@
             "ts": "2026-12-06T18:47:49+00:00",
             "via": "research-intake 2026-12-05/06: Stage 4 filing of the app",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-06",
-            "id": "INTAKE-ANCHOR-MARK-ORPHAN-FIX-1",
-            "intakes": [],
-            "title": "[non-inference] Fix `write_anchor_marks` in `.claude/skills/research-intake/scripts/validate_int\u2026",
-            "ts": "2026-12-06T18:47:49+00:00",
-            "via": "research-intake 2026-12-05/06: Stage 4 filing of the app",
-            "window_48h": true
-          },
-          {
-            "date": "2026-11-30",
-            "id": "CANVAS-SPEC10-CONFORMANCE-1",
-            "intakes": [
-              "intake-3191"
-            ],
-            "title": "[non-inference] Fix all four JSON Canvas 1.0 conformance bugs in `src/canvas_export.py` and `src\u2026",
-            "ts": "2026-11-30T12:57:32+00:00",
-            "via": "research(intake): land Nov 30 X-Distilled Stage 4 (47 en",
-            "window_48h": false
           }
         ]
       },
       "last_advanced": "2026-12-06",
       "next_action": "Land agent_hygiene_lint after D9-ack (all 7/7 LOOP-63..69 orchestrator refactors merged & closed)",
-      "open": 26,
+      "open": 28,
       "priority": 0.8844,
       "priority_basis": {
         "basis": "T5 inference-ready best open item (I): LOOP-25 \u2014 disk forecast in the depth alarm. Project free space from the ARMED and READY `e",
