@@ -87,6 +87,8 @@ def build_public_catalog(scoreboard: dict[str, Any], existing_catalog: dict[str,
         # Preserve historical frozen-v10 detailed study matrices/curves for modal tabs
         "records": existing_catalog.get("records", []),
     }
+    if "cuda_reference_footnotes" in existing_catalog:
+        out["cuda_reference_footnotes"] = existing_catalog["cuda_reference_footnotes"]
     return out
 
 
@@ -137,9 +139,20 @@ def main() -> int:
     parser.add_argument("--snapshot-dir", type=Path, default=HUB_SNAPSHOT_DIR)
     parser.add_argument("--no-sync-snapshot", action="store_true",
                         help="Only update epyc-web/data/catalog.json without copying to dashboard/static/amd-ai-lab")
+    parser.add_argument("--snapshot-only", action="store_true",
+                        help="Read/write only <snapshot-dir>/data/catalog.json; never touch --web-dir "
+                             "or PUBLICATION.md")
     args = parser.parse_args()
 
     scoreboard = json.loads(args.scoreboard.read_text(encoding="utf-8"))
+    if args.snapshot_only:
+        snap_catalog = args.snapshot_dir / "data" / "catalog.json"
+        existing = json.loads(snap_catalog.read_text(encoding="utf-8")) if snap_catalog.exists() else {}
+        public_catalog = build_public_catalog(scoreboard, existing)
+        snap_catalog.write_text(json.dumps(public_catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(f"Wrote {snap_catalog} ({len(public_catalog['levers'])} levers, "
+              f"{len(public_catalog['lever_history_eras'])} eras)")
+        return 0
     catalog_path = args.web_dir / "data" / "catalog.json"
     existing_catalog = json.loads(catalog_path.read_text(encoding="utf-8")) if catalog_path.exists() else {}
 
