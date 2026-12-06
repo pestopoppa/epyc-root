@@ -213,8 +213,8 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-06T20:08:48Z",
-  "head_sha": "036eb47e7667e8d7b5f882b7f2891e9076205b14",
+  "generated_at": "2026-12-06T20:11:33Z",
+  "head_sha": "b761b85f343d8a9b0a5426f20cba2b9e97f996f1",
   "inflow_summary": {
     "churn_48h": 9,
     "churn_7d": 1127,
@@ -1934,9 +1934,9 @@
       "blocked_by": [
         "INF-65"
       ],
-      "closed": 207,
-      "closed_in_file": 46,
-      "dispatchable": 9,
+      "closed": 208,
+      "closed_in_file": 47,
+      "dispatchable": 8,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "cpu-decode-roofline-program.md",
@@ -1963,7 +1963,7 @@
         "intake_48h": 4,
         "intake_7d": 12,
         "open_followup_backed": 5,
-        "open_intake_backed": 4,
+        "open_intake_backed": 3,
         "recent_churns": [
           {
             "date": "2026-12-06",
@@ -2146,7 +2146,7 @@
       },
       "last_advanced": "2026-12-06",
       "next_action": "C27-r7-cpu-final (d8e3ccea4) PROMOTED in v11 (32a68f07a, 2026-12-03); remaining open boxes are RT-7/post-v11",
-      "open": 9,
+      "open": 8,
       "priority": 0.9191,
       "priority_basis": {
         "basis": "T4 inference-ready best open item (I): G2-CONC \u2014 BLOCKING PROMOTION GATE. Must run on the PROMOTION CANDIDATE BINARY, not on an a",

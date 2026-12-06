@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 12,
       "oldest_advance": "2026-12-03",
-      "open": 208
+      "open": 207
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -1178,8 +1178,8 @@
     "cpu-decode-roofline-program.md": {
       "archived_closed": 161,
       "blocked": 0,
-      "closed": 207,
-      "closed_in_file": 46,
+      "closed": 208,
+      "closed_in_file": 47,
       "guarded": 0,
       "inflow": {
         "churn_48h": 1,
@@ -1203,7 +1203,7 @@
         "intake_48h": 4,
         "intake_7d": 12,
         "open_followup_backed": 5,
-        "open_intake_backed": 4,
+        "open_intake_backed": 3,
         "recent_churns": [
           {
             "date": "2026-12-06",
@@ -1385,7 +1385,7 @@
         ]
       },
       "last_advanced": "2026-12-06",
-      "open": 9,
+      "open": 8,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
