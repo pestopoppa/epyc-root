@@ -3127,7 +3127,167 @@
       "title": "Stage-4 Wave 5: INK2 Compact Fusion (4fbe174d2) + #35g Quants (876f0e5da) + KVQ Dump Hook",
       "impact": "Ink2 -6.58% GPU ms (3,581.8→3,346.2) & +1.91% np=16 (95.89/153.90) · VL-30B-A3B 24T +8.07% tg / +9.42% pp",
       "gate": "854/854 MMID TBO + 1,809/1,809 Ink2 + 183/183 #35g + 149/149 KVQ hook PASS",
-      "verdict": "KEEP"
+      "verdict": "KEEP",
+      "chain_timeline": {
+        "schema": "amd-ai-lab.chain_timeline.v1",
+        "unit": "us",
+        "window": "capture_total",
+        "n_windows": 1,
+        "basis": "measured kernel durations summed per kernel name over the whole ABBA capture; no gap/prologue segments (not observable on gfx90a)",
+        "before": {
+          "commit": "cc512e8cd",
+          "launches": 122555,
+          "span_us": 3581826.631,
+          "kernels": [
+            {
+              "name": "mul_mat_q<",
+              "start_us": 0.0,
+              "dur_us": 885763.231,
+              "launches": 8369
+            },
+            {
+              "name": "mul_mat_vec_q_lowquant_wpr_moe_qk256_compact<",
+              "start_us": 885763.231,
+              "dur_us": 473521.077,
+              "launches": 1104
+            },
+            {
+              "name": "mul_mat_vec_q_lowquant_wpr_moe_vdr4_compact<",
+              "start_us": 1359284.308,
+              "dur_us": 425755.946,
+              "launches": 1104
+            },
+            {
+              "name": "k_ink2_ctrl_apply_batched",
+              "start_us": 1785040.254,
+              "dur_us": 92027.769,
+              "launches": 2064
+            },
+            {
+              "name": "mul_mat_f32_tiny_k",
+              "start_us": 1877068.023,
+              "dur_us": 84823.733,
+              "launches": 24
+            },
+            {
+              "name": "k_ink2_ctrl_down_batched",
+              "start_us": 1961891.756,
+              "dur_us": 81579.402,
+              "launches": 2064
+            },
+            {
+              "name": "Cijk_Alik_Bljk_BBS_BH_MT128x128x64_MI32x32x8x1_S",
+              "start_us": 2043471.158,
+              "dur_us": 83923.218,
+              "launches": 1280
+            },
+            {
+              "name": "mul_mat_vec_q_lowquant_wpr_moe_qk256<",
+              "start_us": 2127394.376,
+              "dur_us": 86324.368,
+              "launches": 1346
+            },
+            {
+              "name": "mul_mat_q_stream_k_fixup<",
+              "start_us": 2213718.744,
+              "dur_us": 71564.949,
+              "launches": 8369
+            },
+            {
+              "name": "Cijk_Alik_Bljk_SB_MT32x64x32_MI16x16x4x1_SE_1LDS",
+              "start_us": 2285283.693,
+              "dur_us": 55799.595,
+              "launches": 1056
+            },
+            {
+              "name": "other kernels (119 names)",
+              "start_us": 2341083.288,
+              "dur_us": 1240743.343,
+              "launches": 95775
+            }
+          ]
+        },
+        "after": {
+          "commit": "cc512e8cd",
+          "launches": 114280,
+          "span_us": 3346206.327,
+          "kernels": [
+            {
+              "name": "mul_mat_q<",
+              "start_us": 0.0,
+              "dur_us": 779394.783,
+              "launches": 7818
+            },
+            {
+              "name": "mul_mat_vec_q_lowquant_wpr_moe_qk256_compact<",
+              "start_us": 779394.783,
+              "dur_us": 491703.767,
+              "launches": 1200
+            },
+            {
+              "name": "mul_mat_vec_q_lowquant_wpr_moe_vdr4_compact<",
+              "start_us": 1271098.55,
+              "dur_us": 440862.873,
+              "launches": 1200
+            },
+            {
+              "name": "k_ink2_ctrl_apply_batched",
+              "start_us": 1711961.423,
+              "dur_us": 91039.583,
+              "launches": 1968
+            },
+            {
+              "name": "mul_mat_f32_tiny_k",
+              "start_us": 1803001.006,
+              "dur_us": 84634.615,
+              "launches": 16
+            },
+            {
+              "name": "k_ink2_ctrl_down_batched",
+              "start_us": 1887635.621,
+              "dur_us": 79984.024,
+              "launches": 1968
+            },
+            {
+              "name": "Cijk_Alik_Bljk_BBS_BH_MT128x128x64_MI32x32x8x1_S",
+              "start_us": 1967619.645,
+              "dur_us": 74084.945,
+              "launches": 1120
+            },
+            {
+              "name": "mul_mat_vec_q_lowquant_wpr_moe_qk256<",
+              "start_us": 2041704.59,
+              "dur_us": 62685.867,
+              "launches": 939
+            },
+            {
+              "name": "mul_mat_q_stream_k_fixup<",
+              "start_us": 2104390.457,
+              "dur_us": 65585.889,
+              "launches": 7818
+            },
+            {
+              "name": "Cijk_Alik_Bljk_SB_MT32x64x32_MI16x16x4x1_SE_1LDS",
+              "start_us": 2169976.346,
+              "dur_us": 53232.08,
+              "launches": 1008
+            },
+            {
+              "name": "other kernels (119 names)",
+              "start_us": 2223208.426,
+              "dur_us": 1122997.901,
+              "launches": 89225
+            }
+          ]
+        },
+        "saved_us": 235620.304,
+        "internal": {
+          "before_trace": "/mnt/raid0/llm/state/retained-traces/amd-ai-lab-20261206/c26-campaign-20261130/w5_ink2_trace_off/3124826_kernel_trace.csv.xz",
+          "after_trace": "/mnt/raid0/llm/state/retained-traces/amd-ai-lab-20261206/c26-campaign-20261130/w5_ink2_trace_on/3125102_kernel_trace.csv.xz",
+          "before_sha256": "6f2553272f1b597259fdeff0df6f01eb8d40a9004413e16365f5bba05eb9385f",
+          "after_sha256": "ab3261d064e4da95c39e1dbd912ecb1108e529bcfe513e7044958378baf46850"
+        }
+      }
     },
     {
       "step": "KVQ-KMEAN-SIM-1",

@@ -2160,7 +2160,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 23,
+        "churn_7d": 22,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2170,13 +2170,13 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 18,
+          "ticked": 17,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 18,
+        "closed_7d": 17,
         "followup_48h": 3,
-        "followup_7d": 5,
+        "followup_7d": 4,
         "intake_48h": 5,
         "intake_7d": 6,
         "open_followup_backed": 13,
@@ -2290,15 +2290,6 @@
             "title": "[inference] Fold S1 GPU branch (experimental/c27r6-s1-gpu-bw-20261201) and S2 CPU branch (fork/e\u2026",
             "ts": "2026-12-02T08:36:46+00:00",
             "via": "champion(s2-cpu-bw): seal C27-r7-cpu Wave 11 store (0805",
-            "window_48h": false
-          },
-          {
-            "date": "2026-11-29",
-            "id": "C22-SIGNED-SERVING-MATRIX",
-            "intakes": [],
-            "title": "[inference] Complete the signed M1\u2013M5 experimental serving-shape comparisons on the bound full c\u2026",
-            "ts": "2026-11-29T19:50:44+00:00",
-            "via": "Record cache serving screen and reconcile kernel handoff",
             "window_48h": false
           }
         ],
