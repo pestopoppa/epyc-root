@@ -213,25 +213,25 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-06T23:45:03Z",
-  "head_sha": "63c36c41b054904584a0feffdc44603106e0bbe1",
+  "generated_at": "2026-12-06T23:57:56Z",
+  "head_sha": "5ac5366d0c6ad64c8702ab5e79939af218bbd7da",
   "inflow_summary": {
-    "churn_48h": 20,
-    "churn_7d": 815,
+    "churn_48h": 21,
+    "churn_7d": 816,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 20,
+      "ticked": 21,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 119,
-      "ticked": 653,
+      "ticked": 654,
       "transferred_folded": 43
     },
-    "closed_48h": 20,
-    "closed_7d": 653,
+    "closed_48h": 21,
+    "closed_7d": 654,
     "followup_48h": 3,
     "followup_7d": 88,
     "intake_48h": 38,
@@ -1866,22 +1866,22 @@
       "handoff": "cpu-decode-roofline-program.md",
       "id": "INF-70",
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 46,
+        "churn_48h": 3,
+        "churn_7d": 47,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 41,
+          "ticked": 42,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 41,
+        "closed_48h": 3,
+        "closed_7d": 42,
         "followup_48h": 0,
         "followup_7d": 4,
         "intake_48h": 4,
@@ -1889,6 +1889,15 @@
         "open_followup_backed": 5,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-06",
+            "dest": null,
+            "id": "CPU-FA-SPLITKV-NTH-INVARIANT-1",
+            "kind": "ticked",
+            "sha": "5ac5366d0c6ad64c8702ab5e79939af218bbd7da",
+            "text": "[inference] If the determinism probe confirms nth-dependent bytes, prototype an nth-independent \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-06",
             "dest": null,
@@ -1950,15 +1959,6 @@
             "kind": "removed_declined",
             "sha": "a6d08c0761b9d00aebf736866bf5f7ffa509f40b",
             "text": "RT-10 \u2014 DS41 tap hook and DS41 trace, then RT-6/RT-7 on DS41. The Q38FN tap records ffn_moe_topk\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "ada904ebd5263d56756e9bd6a8e2c9fe210316d9",
-            "text": "CLOSE-6 \u2014 SYNC-16 WAS NOT REACHED BY RETEST-1. Its partial-selection top-k is a real",
             "window_48h": false
           }
         ],
@@ -2613,9 +2613,9 @@
         "INF-06",
         "INF-65"
       ],
-      "closed": 203,
-      "closed_in_file": 50,
-      "dispatchable": 14,
+      "closed": 205,
+      "closed_in_file": 52,
+      "dispatchable": 12,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "autokernel-akx-program.md",
@@ -2641,8 +2641,8 @@
         "followup_7d": 9,
         "intake_48h": 4,
         "intake_7d": 11,
-        "open_followup_backed": 10,
-        "open_intake_backed": 4,
+        "open_followup_backed": 9,
+        "open_intake_backed": 3,
         "recent_churns": [
           {
             "date": "2026-12-06",
@@ -2824,7 +2824,7 @@
       },
       "last_advanced": "2026-12-06",
       "next_action": "Run AKX-P2d W3 CPU floor, AKX-P3a confirmation rows (post-hold) & AKX-ALL-3..34",
-      "open": 14,
+      "open": 12,
       "priority": 0.0071,
       "priority_basis": {
         "campaign": 0,

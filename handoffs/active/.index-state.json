@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 12,
       "oldest_advance": "2026-12-03",
-      "open": 197
+      "open": 195
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -150,8 +150,8 @@
     "autokernel-akx-program.md": {
       "archived_closed": 153,
       "blocked": 0,
-      "closed": 203,
-      "closed_in_file": 50,
+      "closed": 205,
+      "closed_in_file": 52,
       "guarded": 0,
       "inflow": {
         "churn_48h": 2,
@@ -174,8 +174,8 @@
         "followup_7d": 9,
         "intake_48h": 4,
         "intake_7d": 11,
-        "open_followup_backed": 10,
-        "open_intake_backed": 4,
+        "open_followup_backed": 9,
+        "open_intake_backed": 3,
         "recent_churns": [
           {
             "date": "2026-12-06",
@@ -356,7 +356,7 @@
         ]
       },
       "last_advanced": "2026-12-06",
-      "open": 14,
+      "open": 12,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1159,22 +1159,22 @@
       "closed_in_file": 48,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 46,
+        "churn_48h": 3,
+        "churn_7d": 47,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 41,
+          "ticked": 42,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 41,
+        "closed_48h": 3,
+        "closed_7d": 42,
         "followup_48h": 0,
         "followup_7d": 4,
         "intake_48h": 4,
@@ -1182,6 +1182,15 @@
         "open_followup_backed": 5,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-06",
+            "dest": null,
+            "id": "CPU-FA-SPLITKV-NTH-INVARIANT-1",
+            "kind": "ticked",
+            "sha": "5ac5366d0c6ad64c8702ab5e79939af218bbd7da",
+            "text": "[inference] If the determinism probe confirms nth-dependent bytes, prototype an nth-independent \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-06",
             "dest": null,
@@ -1243,15 +1252,6 @@
             "kind": "removed_declined",
             "sha": "a6d08c0761b9d00aebf736866bf5f7ffa509f40b",
             "text": "RT-10 \u2014 DS41 tap hook and DS41 trace, then RT-6/RT-7 on DS41. The Q38FN tap records ffn_moe_topk\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "ada904ebd5263d56756e9bd6a8e2c9fe210316d9",
-            "text": "CLOSE-6 \u2014 SYNC-16 WAS NOT REACHED BY RETEST-1. Its partial-selection top-k is a real",
             "window_48h": false
           }
         ],
