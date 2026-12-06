@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 12,
       "oldest_advance": "2026-12-03",
-      "open": 207
+      "open": 206
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -2156,33 +2156,42 @@
     "kernel-champion-and-promotion.md": {
       "archived_closed": 336,
       "blocked": 0,
-      "closed": 358,
-      "closed_in_file": 22,
+      "closed": 359,
+      "closed_in_file": 23,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 22,
+        "churn_48h": 1,
+        "churn_7d": 23,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 17,
+          "ticked": 18,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 17,
+        "closed_48h": 1,
+        "closed_7d": 18,
         "followup_48h": 3,
         "followup_7d": 4,
         "intake_48h": 5,
         "intake_7d": 6,
-        "open_followup_backed": 13,
+        "open_followup_backed": 12,
         "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-06",
+            "dest": null,
+            "id": "HIP-GRAPH-REUSE-TAIL-PROBE-1",
+            "kind": "ticked",
+            "sha": "f9925ad82bb83b66f502754b39d2fba092e4cc1b",
+            "text": "[inference] Count HIP graph reuse and rebuilds per decode step in MI210 np=4 and np=8 bursts as \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-04",
             "dest": null,
@@ -2244,15 +2253,6 @@
             "kind": "removed_declined",
             "sha": "4e2db0159fc8ded41935c79e6feedabb8c984363",
             "text": "[inference] Fold S1 GPU branch (experimental/c27r6-s1-gpu-bw-20261201) and S2 CPU branch (fork/e\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-02",
-            "dest": null,
-            "id": "MMID-UB-CEIL-2",
-            "kind": "ticked",
-            "sha": "1fe911301549c91caa9c1595e1199b7ddca1d429",
-            "text": "[inference] Gate the C22 MUL_MAT_ID token-tiling fix (`a6d2fd281`, branch `llama.cpp-experimenta\u2026",
             "window_48h": false
           }
         ],
@@ -2347,8 +2347,8 @@
           }
         ]
       },
-      "last_advanced": "2026-12-04",
-      "open": 17,
+      "last_advanced": "2026-12-06",
+      "open": 16,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",

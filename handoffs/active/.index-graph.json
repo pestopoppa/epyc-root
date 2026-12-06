@@ -213,25 +213,25 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-06T21:08:28Z",
-  "head_sha": "847d7ab932ff3f6441e2fd739779d90a79166e71",
+  "generated_at": "2026-12-06T21:12:38Z",
+  "head_sha": "f9925ad82bb83b66f502754b39d2fba092e4cc1b",
   "inflow_summary": {
-    "churn_48h": 9,
-    "churn_7d": 1128,
+    "churn_48h": 10,
+    "churn_7d": 1129,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 9,
+      "ticked": 10,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 285,
       "removed_declined": 135,
-      "ticked": 665,
+      "ticked": 666,
       "transferred_folded": 43
     },
-    "closed_48h": 9,
-    "closed_7d": 950,
+    "closed_48h": 10,
+    "closed_7d": 951,
     "followup_48h": 3,
     "followup_7d": 130,
     "intake_48h": 38,
@@ -1696,44 +1696,53 @@
       "track": "yarn context extension research"
     },
     {
-      "age_days": 2,
+      "age_days": 0,
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [
         "INF-06",
         "INF-50"
       ],
-      "closed": 358,
-      "closed_in_file": 22,
-      "dispatchable": 17,
+      "closed": 359,
+      "closed_in_file": 23,
+      "dispatchable": 16,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "kernel-champion-and-promotion.md",
       "id": "INF-65",
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 22,
+        "churn_48h": 1,
+        "churn_7d": 23,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 17,
+          "ticked": 18,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 17,
+        "closed_48h": 1,
+        "closed_7d": 18,
         "followup_48h": 3,
         "followup_7d": 4,
         "intake_48h": 5,
         "intake_7d": 6,
-        "open_followup_backed": 13,
+        "open_followup_backed": 12,
         "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-06",
+            "dest": null,
+            "id": "HIP-GRAPH-REUSE-TAIL-PROBE-1",
+            "kind": "ticked",
+            "sha": "f9925ad82bb83b66f502754b39d2fba092e4cc1b",
+            "text": "[inference] Count HIP graph reuse and rebuilds per decode step in MI210 np=4 and np=8 bursts as \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-04",
             "dest": null,
@@ -1795,15 +1804,6 @@
             "kind": "removed_declined",
             "sha": "4e2db0159fc8ded41935c79e6feedabb8c984363",
             "text": "[inference] Fold S1 GPU branch (experimental/c27r6-s1-gpu-bw-20261201) and S2 CPU branch (fork/e\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-02",
-            "dest": null,
-            "id": "MMID-UB-CEIL-2",
-            "kind": "ticked",
-            "sha": "1fe911301549c91caa9c1595e1199b7ddca1d429",
-            "text": "[inference] Gate the C22 MUL_MAT_ID token-tiling fix (`a6d2fd281`, branch `llama.cpp-experimenta\u2026",
             "window_48h": false
           }
         ],
@@ -1898,9 +1898,9 @@
           }
         ]
       },
-      "last_advanced": "2026-12-04",
+      "last_advanced": "2026-12-06",
       "next_action": "production-consolidated-v11 (32a68f07a/b10944) PROMOTED 2026-12-03; close C22-SIGNED-SERVING-MATRIX & remaining post-v11 boxes",
-      "open": 17,
+      "open": 16,
       "priority": 0.9075,
       "priority_basis": {
         "basis": "T5 inference-ready best open item (I): CH-26b - re-measure the DS41-1017 noise floor on 49550eda5 before any DS41 judgement: `gat",
