@@ -576841,48 +576841,6 @@
       raw_sha256: 2071d8908c321300092a3cbf788d3b838b918d8b018c847dc084e1bed8ac9f9a
       byte_length: 712241
     source_revision: https://arxiv.org/html/2610.14754v2
-  - claim_index: 5
-    kind: page-and-quote
-    locator: README.md Environment @ 328b5e3
-    quote: The plugins require eager execution, prefix caching off and one sequence at a time
-    quote_sha256: c6c7689081714f3e5f1995ffeac2e46dedb5e3ba4db6d1df864311416be49c16
-    located_by: human
-    verified_by: research-intake/dec06-stage2
-    source_artifact:
-      entry_url: https://arxiv.org/abs/2610.14754v2
-      requested_url: https://raw.githubusercontent.com/hideinsewer/GateSight/328b5e31ebedb103ea747bbadc576bf9e71c6e46/README.md
-      effective_url: https://raw.githubusercontent.com/hideinsewer/GateSight/328b5e31ebedb103ea747bbadc576bf9e71c6e46/README.md
-      retrieved_at_utc: '2026-12-06T10:33:28.050177Z'
-      media_type: text/plain
-      extractor_id: vidya/machine_anchor-html-text/v1
-      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
-      schema_version: 1
-      snapshot_id: sha256:076dc5ade0cf02599207c0288bfdc633e22ecbf9f64e1f65e5b66f5e38b7e8d2
-      relative_path: sha256/07/076dc5ade0cf02599207c0288bfdc633e22ecbf9f64e1f65e5b66f5e38b7e8d2.raw
-      raw_sha256: 076dc5ade0cf02599207c0288bfdc633e22ecbf9f64e1f65e5b66f5e38b7e8d2
-      byte_length: 10256
-    source_revision: https://raw.githubusercontent.com/hideinsewer/GateSight/328b5e31ebedb103ea747bbadc576bf9e71c6e46/README.md
-  - claim_index: 5
-    kind: page-and-quote
-    locator: README.md Models and artifacts @ 328b5e3
-    quote: The trained GateSight estimators and calibration artifacts are included in `configs/`.
-    quote_sha256: 9813af4c813dc74eaa587a3d30bc6fcca34d4465adf86b8ffefa4739d125fd02
-    located_by: human
-    verified_by: research-intake/dec06-stage2
-    source_artifact:
-      entry_url: https://arxiv.org/abs/2610.14754v2
-      requested_url: https://raw.githubusercontent.com/hideinsewer/GateSight/328b5e31ebedb103ea747bbadc576bf9e71c6e46/README.md
-      effective_url: https://raw.githubusercontent.com/hideinsewer/GateSight/328b5e31ebedb103ea747bbadc576bf9e71c6e46/README.md
-      retrieved_at_utc: '2026-12-06T10:33:28.050177Z'
-      media_type: text/plain
-      extractor_id: vidya/machine_anchor-html-text/v1
-      extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
-      schema_version: 1
-      snapshot_id: sha256:076dc5ade0cf02599207c0288bfdc633e22ecbf9f64e1f65e5b66f5e38b7e8d2
-      relative_path: sha256/07/076dc5ade0cf02599207c0288bfdc633e22ecbf9f64e1f65e5b66f5e38b7e8d2.raw
-      raw_sha256: 076dc5ade0cf02599207c0288bfdc633e22ecbf9f64e1f65e5b66f5e38b7e8d2
-      byte_length: 10256
-    source_revision: https://raw.githubusercontent.com/hideinsewer/GateSight/328b5e31ebedb103ea747bbadc576bf9e71c6e46/README.md
   claim_corrections:
   - claim_index: 0
     effect: unaffected
@@ -577944,6 +577902,7 @@
     locator: Environment @ 328b5e3
     quote: The plugins require eager execution, prefix caching off and one sequence at a time
     quote_sha256: c6c7689081714f3e5f1995ffeac2e46dedb5e3ba4db6d1df864311416be49c16
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 076dc5ade0cf02599207c0288bfdc633e22ecbf9f64e1f65e5b66f5e38b7e8d2, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
@@ -579811,7 +579770,7 @@
   - Wenjie Li
   categories:
   - memory_augmented
-  - knowledge_editing
+  - memory_augmented
   novelty: high
   relevance: medium
   discovered_via: search
@@ -580943,7 +580902,7 @@
   - Jianqing Yin
   categories:
   - memory_augmented
-  - knowledge_editing
+  - memory_augmented
   novelty: medium
   relevance: medium
   discovered_via: search
