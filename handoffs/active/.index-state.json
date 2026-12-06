@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 12,
       "oldest_advance": "2026-12-03",
-      "open": 203
+      "open": 201
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -3842,34 +3842,52 @@
     "speculative-decoding.md": {
       "archived_closed": 336,
       "blocked": 0,
-      "closed": 374,
-      "closed_in_file": 38,
+      "closed": 376,
+      "closed_in_file": 40,
       "frozen": 1,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 40,
+        "churn_48h": 3,
+        "churn_7d": 42,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 36,
+          "ticked": 38,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 36,
+        "closed_48h": 3,
+        "closed_7d": 38,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 4,
         "intake_7d": 20,
-        "open_followup_backed": 6,
-        "open_intake_backed": 9,
+        "open_followup_backed": 5,
+        "open_intake_backed": 8,
         "recent_churns": [
+          {
+            "date": "2026-12-06",
+            "dest": null,
+            "id": "MTP-LMHEAD-SHARE-1",
+            "kind": "ticked",
+            "sha": "b87efdf0f42092c8e3054bc60a95ddc1d549a871",
+            "text": "[inference] Measure the lm_head share of one MTP draft step on MI210 and on Zen 5 for Qwen3.6-35\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-06",
+            "dest": null,
+            "id": "SPEC-VERIFY-CPU-SAMPLER-TIMING-1",
+            "kind": "ticked",
+            "sha": "b87efdf0f42092c8e3054bc60a95ddc1d549a871",
+            "text": "[inference] Time the served verify sampler, which runs on the CPU in llama-server v11 (`server-c\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-06",
             "dest": null,
@@ -3922,24 +3940,6 @@
             "kind": "ticked",
             "sha": "1d445e63967e43230efb836567941c2b6f706d4b",
             "text": "SPEC-PIT.1 \u2014 PIT/KS distribution gate for temperature > 0 speculative decoding (intake-2116#reco\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-04",
-            "dest": null,
-            "id": "SPEC-COPY-PROBE-1",
-            "kind": "ticked",
-            "sha": "38c916a928bb01c808ce214114bb8e848a71ec0b",
-            "text": "[inference] M5 copy-proposal half (SPEC-COPY-COV-1 fired; CoPyro training half in DF2-FT-1 defer\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-04",
-            "dest": null,
-            "id": "Q8MF-DRAFTER-AB",
-            "kind": "ticked",
-            "sha": "38c916a928bb01c808ce214114bb8e848a71ec0b",
-            "text": "[inference] Paired DFlash2 decode A/B, commit arm vs V5I, recipe as V5I-SERVED-27B (ABBA, 3 prom\u2026",
             "window_48h": false
           }
         ],
@@ -4018,7 +4018,7 @@
         ]
       },
       "last_advanced": "2026-12-06",
-      "open": 15,
+      "open": 13,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",

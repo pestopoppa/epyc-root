@@ -213,25 +213,25 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-06T22:09:59Z",
-  "head_sha": "68c6fc130d61aa8b83df8a470ea5155680c85be1",
+  "generated_at": "2026-12-06T22:13:30Z",
+  "head_sha": "b87efdf0f42092c8e3054bc60a95ddc1d549a871",
   "inflow_summary": {
-    "churn_48h": 14,
-    "churn_7d": 1133,
+    "churn_48h": 16,
+    "churn_7d": 1135,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 14,
+      "ticked": 16,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 285,
       "removed_declined": 135,
-      "ticked": 670,
+      "ticked": 672,
       "transferred_folded": 43
     },
-    "closed_48h": 14,
-    "closed_7d": 955,
+    "closed_48h": 16,
+    "closed_7d": 957,
     "followup_48h": 3,
     "followup_7d": 130,
     "intake_48h": 38,
@@ -1261,37 +1261,55 @@
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 374,
-      "closed_in_file": 38,
-      "dispatchable": 15,
+      "closed": 376,
+      "closed_in_file": 40,
+      "dispatchable": 13,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "speculative-decoding.md",
       "id": "INF-50",
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 40,
+        "churn_48h": 3,
+        "churn_7d": 42,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 36,
+          "ticked": 38,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 36,
+        "closed_48h": 3,
+        "closed_7d": 38,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 4,
         "intake_7d": 20,
-        "open_followup_backed": 6,
-        "open_intake_backed": 9,
+        "open_followup_backed": 5,
+        "open_intake_backed": 8,
         "recent_churns": [
+          {
+            "date": "2026-12-06",
+            "dest": null,
+            "id": "MTP-LMHEAD-SHARE-1",
+            "kind": "ticked",
+            "sha": "b87efdf0f42092c8e3054bc60a95ddc1d549a871",
+            "text": "[inference] Measure the lm_head share of one MTP draft step on MI210 and on Zen 5 for Qwen3.6-35\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-06",
+            "dest": null,
+            "id": "SPEC-VERIFY-CPU-SAMPLER-TIMING-1",
+            "kind": "ticked",
+            "sha": "b87efdf0f42092c8e3054bc60a95ddc1d549a871",
+            "text": "[inference] Time the served verify sampler, which runs on the CPU in llama-server v11 (`server-c\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-06",
             "dest": null,
@@ -1344,24 +1362,6 @@
             "kind": "ticked",
             "sha": "1d445e63967e43230efb836567941c2b6f706d4b",
             "text": "SPEC-PIT.1 \u2014 PIT/KS distribution gate for temperature > 0 speculative decoding (intake-2116#reco\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-04",
-            "dest": null,
-            "id": "SPEC-COPY-PROBE-1",
-            "kind": "ticked",
-            "sha": "38c916a928bb01c808ce214114bb8e848a71ec0b",
-            "text": "[inference] M5 copy-proposal half (SPEC-COPY-COV-1 fired; CoPyro training half in DF2-FT-1 defer\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-04",
-            "dest": null,
-            "id": "Q8MF-DRAFTER-AB",
-            "kind": "ticked",
-            "sha": "38c916a928bb01c808ce214114bb8e848a71ec0b",
-            "text": "[inference] Paired DFlash2 decode A/B, commit arm vs V5I, recipe as V5I-SERVED-27B (ABBA, 3 prom\u2026",
             "window_48h": false
           }
         ],
@@ -1441,7 +1441,7 @@
       },
       "last_advanced": "2026-12-06",
       "next_action": "Advance SPEC-PIT.1, CAFE-3 & CAFE-4 MI210 HIP arm (POST1129-CPU-SPECDEC-RECAL closed; update model_registry.yaml)",
-      "open": 15,
+      "open": 13,
       "priority": 0.9769,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-gnx-r2-nativeproof-20261026: harness fix: original native read-onl",
