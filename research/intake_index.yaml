@@ -112355,6 +112355,7 @@
     configuration from a ~720-configuration search and the same cell yields +1.00 under the paper''s own
     stated default cache mode.
   notes: >-
+    [Re-encountered 2026-12-06 (Dec 6 morning brief): cited by the Looped-Qwen4 rebuttal thread; arXiv still v1; the Qwen4 loop entries are intake-3594..3597.]
     Surfaced by the Stage-1 analysis of arXiv 2608.17981 as the direct comparator it claims to beat. THE
     CPU COST STORY MAY INVERT AND THE PAPER CANNOT TELL US WHICH WAY - two competing hypotheses, both
     unverified and neither assertable from this paper: (A) decode-side looping of a 4-layer window
@@ -460400,7 +460401,7 @@
   - 'Stage DA-D2: port build_loop_mixed_pack.py offline G1–G2 gauge equilibration + loop-aware Q4/Q6/Q8 llama-quantize recipe (1–2 eng-days).'
   - 'Stage DA-D3: wire SpecZip 16x PCA-RWF cache into scripts/speculative/dflash2_ft/ so full DFlash2 recalibration fits in 15.4 GB EPYC /dev/shm and costs 0.87–1.24 MI210 card-days once deferral lifts.'
   - 'Stage DA-D5: watch for a trained Looped-Qwen3.8-Flash-Next (qwen4_exp 125B-A6B MoE) adapter drop targeting EPYC 9655 :8074.'
-  notes: 'Cloned and audited at HEAD 7c8cecca78e74cb7c4532446d1d1fbbae367efd9 (MIT license). Raw files pinned to that exact commit SHA under raw-sources/cluster-d/. 2026-11-30T10:20Z X4 live GitHub API re-check: main HEAD unchanged at 7c8cecca78e74cb7c4532446d1d1fbbae367efd9 (0 new commits, 0 open PRs; PRs #1-#3 closed Nov 29). Enriched with three X4 findings: (1) SUPPLY-CHAIN SECURITY FLAG verified in install_mac.sh (L371, L428-437) and install_cuda.sh (L12, L179) — unpinned main curl|bash, brew trust ddalcu/mlx-serve, unverified binary download of liblooped_qwen38.dylib with zero SHA-256 check plus xattr -d com.apple.quarantine, and unpinned pip git+https install; NEVER run installers on EPYC; (2) DeepSeek V4.1 strategic watch — author''s intake-3198 thread confirms GPUs are currently on a DeepSeek V4.1 port (corroborated by jasontitus/mlx-stream, queued as Sweep-2 P1) while Qwen3.8 Flash scaffolding is ready; (3) confirmed local 127.0.0.1:11234 chat UI + MLX-Serve launcher and reconciled
+  notes: '[Re-encountered 2026-12-06 (Dec 6 morning brief, operator-requested via @NFT_Chen): repo HEAD now 2ac91104 (2026-12-05) and carries a Qwen4 loop; the Qwen4 looped write-up, model card and independent rebuttal are intake-3594..3597.] Cloned and audited at HEAD 7c8cecca78e74cb7c4532446d1d1fbbae367efd9 (MIT license). Raw files pinned to that exact commit SHA under raw-sources/cluster-d/. 2026-11-30T10:20Z X4 live GitHub API re-check: main HEAD unchanged at 7c8cecca78e74cb7c4532446d1d1fbbae367efd9 (0 new commits, 0 open PRs; PRs #1-#3 closed Nov 29). Enriched with three X4 findings: (1) SUPPLY-CHAIN SECURITY FLAG verified in install_mac.sh (L371, L428-437) and install_cuda.sh (L12, L179) — unpinned main curl|bash, brew trust ddalcu/mlx-serve, unverified binary download of liblooped_qwen38.dylib with zero SHA-256 check plus xattr -d com.apple.quarantine, and unpinned pip git+https install; NEVER run installers on EPYC; (2) DeepSeek V4.1 strategic watch — author''s intake-3198 thread confirms GPUs are currently on a DeepSeek V4.1 port (corroborated by jasontitus/mlx-stream, queued as Sweep-2 P1) while Qwen3.8 Flash scaffolding is ready; (3) confirmed local 127.0.0.1:11234 chat UI + MLX-Serve launcher and reconciled
     all 3 dual-hardware mechanisms (WY GDN scan, loop-aware Q4/Q6/Q8 + G1-G2 folding, 1.25x/1.50x weight-traffic vs -52..-68% <think> break-even on MI210 & Zen 5).'
   handoffs_updated:
   - handoffs/active/speculative-decoding.md
@@ -496225,7 +496226,7 @@
   handoffs_updated:
   - handoffs/completed/rocm-kernel-authoring.md
   handoffs_created: []
-  notes: 'Clone @db720ba: ~391k lines .rs vs ~90k .c (kernel-open shim); scope is genuine Rust. Lesson for MI210: memory clock
+  notes: '[Re-encountered 2026-12-06 (Dec 6 morning brief, operator-requested via @cha0tik): repo now lives at github.com/nvdriver/nvdriver; git ls-remote of the QuixiAI path and the nvdriver path returned the same HEAD 33642f71 on 2026-12-06, so the old path redirects. No new entry minted.] Clone @db720ba: ~391k lines .rs vs ~90k .c (kernel-open shim); scope is genuine Rust. Lesson for MI210: memory clock
     is the decode ceiling; MI210 HBM2e 1.6 TB/s is spec-locked by amdgpu/SMU (rocm-smi --setmclk only within VBIOS PP table)
     — the transferable item is to log mclk/power-cap with every BW receipt, not to overclock. Overclock produced NaN on one
     card: a correctness-oracle concern.'
@@ -561978,3 +561979,1277 @@
   reader_should_conclude: 'Cite for: MIT license, pip install path, the exact CDNA2 instruction list, and the test script.
     Do NOT claim an MI210 pass until it is run (README example is RTX Blackwell). Do NOT assume i8 or the f16 non-1k default
     tests stress FTZ edges.'
+- id: intake-3574
+  arxiv_id: null
+  url: https://github.com/ggml-org/llama.cpp/pull/33448
+  source_type: repo
+  title: 'llama.cpp PR #33448: HIP Vega20 MMVQ-to-MMQ batch crossover for speculative verify'
+  authors:
+  - Remiehneppo
+  - tieubaoca
+  - Johannes Gaessler (review)
+  categories:
+  - hardware_optimization
+  - speculative_decoding
+  - local_inference
+  novelty: medium
+  relevance: high
+  discovered_via: input
+  expanded_from: null
+  verdict: adopt_patterns
+  credibility_score: null
+  ingested_date: '2026-12-06'
+  verification: stage1-unverified
+  key_claims:
+  - On gfx906 (Vega20, MI50) the MUL_MAT dispatch switches from MMVQ to MMQ at ne11 > 4 for Q4_0/Q4_1 and ne11 > 5 for Q3_K/Q4_K/Q5_K/Q6_K/IQ4_XS/Q8_0.
+  - The author reports pp8 +38.6% on Q4_0 and +33.9% on UD-Q4_K_XL on Qwen3.8-27B, and 185/185 MUL_MAT backend tests passing.
+  - The change is gated to the Vega20 compute-capability constant and does not alter the gfx90a path as merged.
+  techniques:
+  - per-quant MMVQ->MMQ batch crossover
+  - dispatch-only tuning
+  reported_results:
+  - pp8 Q4_0 80.99 -> 112.23 t/s; UD-Q4_K_XL 66.75 -> 89.41 t/s (author, MI50)
+  contradicting_evidence: null
+  cross_references:
+    chapters: []
+    handoffs:
+    - amd-upstream-contribution.md
+    - speculative-decoding.md
+    - kernel-champion-and-promotion.md
+    experiments: []
+    intake_entries: []
+  handoffs_updated: []
+  handoffs_created: []
+  notes: 'Stage 1 (2026-12-06, Dec 6 morning brief): claims taken from the operator brief distillation and re-worded; source
+    fetched to disk and title-checked; unverified until dived.'
+- id: intake-3575
+  arxiv_id: null
+  url: https://rocm.blogs.amd.com/software-tools-optimization/octave-kv/README.html
+  source_type: blog
+  title: 'Octave KV: A Native 3-bit KV Cache for AMD GPUs in vLLM'
+  authors:
+  - AMD ROCm blog authors
+  categories:
+  - kv_cache
+  - quantization
+  - hardware_optimization
+  - context_extension
+  novelty: high
+  relevance: high
+  discovered_via: input
+  expanded_from: null
+  verdict: adopt_patterns
+  credibility_score: null
+  ingested_date: '2026-12-06'
+  verification: stage1-unverified
+  key_claims:
+  - Each (token, KV head) vector is sign-flipped, Walsh-Hadamard rotated over 256 dims and coded with a fixed Lloyd-Max 3-
+    or 4-bit codebook plus one fp16 norm-preserving scale.
+  - QK runs as int8 matrix-core multiplies straight from packed codes; PV runs in fp16 with the V scale folded into the probabilities.
+  - Loader waves unpack token tiles into double-buffered LDS ahead of compute waves.
+  - 'Reported capacity: one MI300X holds 7.01M tokens vs 3.60M with fp8; quality close to fp16 on GSM8K and long-context NLL.'
+  - The backend supports gfx942 and gfx1100 only and head size 256 only.
+  techniques:
+  - Hadamard rotation + Lloyd-Max codebook
+  - int8 MFMA QK from packed codes
+  - producer/consumer wave split with double-buffered LDS
+  - V-scale fold into softmax
+  reported_results:
+  - 7.01M vs 3.60M tokens on MI300X; 4x RX 7900 XTX 2.07M vs 446k fp16; GSM8K 92.4 vs 91.8 (vendor blog)
+  contradicting_evidence: null
+  cross_references:
+    chapters: []
+    handoffs:
+    - kv-cache-program.md
+    - long-context-program.md
+    - amd-upstream-contribution.md
+    experiments: []
+    intake_entries: []
+  handoffs_updated: []
+  handoffs_created: []
+  notes: 'Stage 1 (2026-12-06, Dec 6 morning brief): claims taken from the operator brief distillation and re-worded; source
+    fetched to disk and title-checked; unverified until dived.'
+- id: intake-3576
+  arxiv_id: null
+  url: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-4.65bpw
+  source_type: repo
+  title: vcruz305/Qwen4-35B-A3B-SAGE-REXL3-4.65bpw (mixed-precision EXL3 quant)
+  authors:
+  - vcruz305 (@ViC305)
+  categories:
+  - quantization
+  - local_inference
+  novelty: medium
+  relevance: high
+  discovered_via: input
+  expanded_from: null
+  verdict: worth_investigating
+  credibility_score: null
+  ingested_date: '2026-12-06'
+  verification: stage1-unverified
+  key_claims:
+  - Mixed-precision EXL3 with per-tensor K values; the SAGE allocation method is unpublished.
+  - Card reports KLD 0.0290 and top-1 93.70% vs BF16 at 4.65 bpw, 21.81 GiB on device.
+  - The BF16 n-gram table stays unquantized and host-resident or streamed.
+  techniques:
+  - per-tensor variable-K trellis allocation
+  - KLD vs BF16 with float64 logits
+  reported_results:
+  - '4.65 bpw: KLD 0.0290, top-1 93.70% (author card)'
+  contradicting_evidence: null
+  cross_references:
+    chapters: []
+    handoffs:
+    - quantization-and-low-bit.md
+    experiments: []
+    intake_entries:
+    - intake-3577
+    - intake-3578
+  handoffs_updated: []
+  handoffs_created: []
+  notes: 'Stage 1 (2026-12-06, Dec 6 morning brief): claims taken from the operator brief distillation and re-worded; source
+    fetched to disk and title-checked; unverified until dived.'
+- id: intake-3577
+  arxiv_id: null
+  url: https://huggingface.co/vcruz305/Qwen4-35B-A3B-SAGE-REXL3-3.27bpw
+  source_type: repo
+  title: vcruz305/Qwen4-35B-A3B-SAGE-REXL3-3.27bpw (mixed-precision EXL3 quant)
+  authors:
+  - vcruz305 (@ViC305)
+  categories:
+  - quantization
+  - local_inference
+  novelty: medium
+  relevance: medium
+  discovered_via: input
+  expanded_from: null
+  verdict: worth_investigating
+  credibility_score: null
+  ingested_date: '2026-12-06'
+  verification: stage1-unverified
+  key_claims:
+  - Card reports KLD 0.0581 and top-1 91.06% vs BF16 at 3.27 bpw, 16.16 GiB on device.
+  - KV cost is stated per token for Q4 and Q8 cache modes across the QSA layers plus MTP.
+  techniques:
+  - per-tensor variable-K trellis allocation
+  reported_results:
+  - '3.27 bpw: KLD 0.0581, top-1 91.06% (author card)'
+  contradicting_evidence: null
+  cross_references:
+    chapters: []
+    handoffs:
+    - quantization-and-low-bit.md
+    experiments: []
+    intake_entries:
+    - intake-3576
+    - intake-3578
+  handoffs_updated: []
+  handoffs_created: []
+  notes: 'Stage 1 (2026-12-06, Dec 6 morning brief): claims taken from the operator brief distillation and re-worded; source
+    fetched to disk and title-checked; unverified until dived.'
+- id: intake-3578
+  arxiv_id: null
+  url: https://github.com/vcruz305/Qwen4-35B-A3B-SAGE-EXL3-recipe
+  source_type: repo
+  title: vcruz305/Qwen4-35B-A3B-SAGE-EXL3-recipe (serving recipes for the SAGE EXL3 quants)
+  authors:
+  - vcruz305
+  categories:
+  - quantization
+  - local_inference
+  - speculative_decoding
+  novelty: medium
+  relevance: medium
+  discovered_via: input
+  expanded_from: null
+  verdict: worth_investigating
+  credibility_score: null
+  ingested_date: '2026-12-06'
+  verification: stage1-unverified
+  key_claims:
+  - The recipe measures single-stream decode with DFlash2 and MTP on a DGX Spark and has an RTX 4090 variant.
+  - The quants are CUDA-only through ExLlamaV3/TabbyAPI.
+  techniques:
+  - ExLlamaV3/TabbyAPI serving recipe
+  reported_results:
+  - 77.4 tok/s single-stream DFlash2 on DGX Spark (author)
+  contradicting_evidence: null
+  cross_references:
+    chapters: []
+    handoffs:
+    - quantization-and-low-bit.md
+    - speculative-decoding.md
+    experiments: []
+    intake_entries:
+    - intake-3576
+    - intake-3577
+  handoffs_updated: []
+  handoffs_created: []
+  notes: 'Stage 1 (2026-12-06, Dec 6 morning brief): claims taken from the operator brief distillation and re-worded; source
+    fetched to disk and title-checked; unverified until dived.'
+- id: intake-3579
+  arxiv_id: null
+  url: https://github.com/MiaAI-Lab/exl3-fast-quant
+  source_type: repo
+  title: 'MiaAI-Lab/exl3-fast-quant: bit-exact speedups for the ExLlamaV3 trellis quantizer'
+  authors:
+  - MiaAI-Lab (@MiaAI_lab)
+  categories:
+  - quantization
+  - hardware_optimization
+  - tool_implementation
+  novelty: medium
+  relevance: high
+  discovered_via: input
+  expanded_from: null
+  verdict: adopt_patterns
+  credibility_score: null
+  ingested_date: '2026-12-06'
+  verification: stage1-unverified
+  key_claims:
+  - The quantize_tiles kernel is reported 1.83x-2.47x faster by K with zero bit differences across K x codebook instantiations.
+  - v1.1.0 fixes an upstream argmin_cost off-by-1 read and adds a closed-form post-LDLQ per-column scale and a warm-started
+    g_scale search.
+  - An end-to-end 2-layer MoE conversion is reported about 2x faster.
+  techniques:
+  - bit-packed Viterbi traceback
+  - branchless packed argmin
+  - closed-form Hessian-optimal scale fold
+  reported_results:
+  - quantize_tiles 2.47x at K=2, 2.17x K=3, 1.83x K=4 (author)
+  contradicting_evidence:
+  - Operator brief relays an X community note that most kernel changes are already in mainline ExLlamaV3 since 2026-09-12
+    (unverified-in-stage1).
+  cross_references:
+    chapters: []
+    handoffs:
+    - quantization-and-low-bit.md
+    experiments: []
+    intake_entries: []
+  handoffs_updated: []
+  handoffs_created: []
+  notes: 'Stage 1 (2026-12-06, Dec 6 morning brief): claims taken from the operator brief distillation and re-worded; source
+    fetched to disk and title-checked; unverified until dived.'
+- id: intake-3580
+  arxiv_id: null
+  url: https://github.com/alesha-pro/llm.asm/pull/137
+  source_type: repo
+  title: 'llm.asm PR #137: AVX-512 VNNI kernel for batched Q8_0 prefill, byte-identical'
+  authors:
+  - Jordan Ritter (jpr5)
+  - alesha-pro (maintainer)
+  categories:
+  - hardware_optimization
+  - local_inference
+  - quantization
+  novelty: medium
+  relevance: high
+  discovered_via: input
+  expanded_from: null
+  verdict: adopt_patterns
+  credibility_score: null
+  ingested_date: '2026-12-06'
+  verification: stage1-unverified
+  key_claims:
+  - On AVX-512 VNNI CPUs the batched Q8_0 prefill kernel runs 16 rows against 16 tokens with vpdpbusd.
+  - It performs the same float steps per block as the AVX2 kernel, so output is byte-identical; other CPUs keep the AVX2 path.
+  - PR text reports prefill gains on Zen 4 and Sapphire Rapids while llama.cpp stays faster at 16 threads.
+  techniques:
+  - 16x16 vpdpbusd tile
+  - one float step per block
+  reported_results:
+  - EPYC 9R14 prefill 438 -> 750 tok/s at 8T (PR text relayed by operator)
+  contradicting_evidence: null
+  cross_references:
+    chapters: []
+    handoffs:
+    - cpu-decode-roofline-program.md
+    - kernel-champion-and-promotion.md
+    experiments: []
+    intake_entries: []
+  handoffs_updated: []
+  handoffs_created: []
+  notes: 'Stage 1 (2026-12-06, Dec 6 morning brief): claims taken from the operator brief distillation and re-worded; source
+    fetched to disk and title-checked; unverified until dived.'
+- id: intake-3581
+  arxiv_id: null
+  url: https://business.pcific.ai/blogs/perence
+  source_type: blog
+  title: 'Perence (PCIFIC): closed-source Qwen4-35B-A3B NVFP4 engine on one RTX 5090'
+  authors:
+  - PCIFIC (@selzer25)
+  categories:
+  - inference_serving
+  - speculative_decoding
+  - hardware_optimization
+  - moe_optimization
+  novelty: high
+  relevance: high
+  discovered_via: input
+  expanded_from: null
+  verdict: adopt_patterns
+  credibility_score: null
+  ingested_date: '2026-12-06'
+  verification: stage1-unverified
+  key_claims:
+  - A Rust host plus sm_120a CUDA engine with a 5-layer FP8 parallel block drafter and lossless stochastic verification.
+  - Reported progression over 24 versions from 198.3 to 1,082.9 tok/s effective single-stream.
+  - 'Named levers: zero-spill kernels, fused MoE preludes, L2 pinning of hot SSM state, hardware PDL, one graph replay per
+    step, fused Hyper-Connections.'
+  - Cold-L2 profiling favoured FP8 drafter weights over 4-bit after the verify sweep.
+  techniques:
+  - full-step CUDA graph replay
+  - fused Hyper-Connections
+  - L2-resident recurrent state
+  - cold-cache drafter precision choice
+  reported_results:
+  - 1,082.9 tok/s effective, 4.96 ms 40-layer B=8 verify (vendor blog)
+  contradicting_evidence:
+  - Author follow-up (inline source) says the post lacked benchmarks and the engine is unfinished and stack-specific.
+  cross_references:
+    chapters: []
+    handoffs:
+    - speculative-decoding.md
+    - kernel-champion-and-promotion.md
+    - cpu-decode-roofline-program.md
+    experiments: []
+    intake_entries:
+    - intake-3582
+    - intake-3584
+  handoffs_updated: []
+  handoffs_created: []
+  notes: 'Stage 1 (2026-12-06, Dec 6 morning brief): claims taken from the operator brief distillation and re-worded; source
+    fetched to disk and title-checked; unverified until dived.'
+- id: intake-3582
+  arxiv_id: null
+  url: inline:selzer25-perence-thread
+  source_type: blog
+  title: '@selzer25 thread: Perence remarks beyond the blog (inline)'
+  authors:
+  - '@selzer25 (CTO, PCIFIC)'
+  categories:
+  - inference_serving
+  - speculative_decoding
+  novelty: medium
+  relevance: medium
+  discovered_via: input
+  expanded_from: null
+  verdict: worth_investigating
+  credibility_score: null
+  ingested_date: '2026-12-06'
+  verification: stage1-unverified
+  key_claims:
+  - 16 concurrent users give 1,439 tok/s total; the single-stream figure is one user.
+  - The n-gram table is mmap-ed from safetensors and warmed into host RAM with 2 MiB hugepages by a background task.
+  - Author states Basalt batches better and recommends it as the open-source option; Perence stays closed source.
+  - Follow-up correction says the post sounded too good and lacked benchmarks.
+  techniques:
+  - mmap + hugepage warm-up of the n-gram table
+  reported_results: []
+  contradicting_evidence: null
+  cross_references:
+    chapters: []
+    handoffs:
+    - speculative-decoding.md
+    - cpu-decode-roofline-program.md
+    experiments: []
+    intake_entries:
+    - intake-3581
+    - intake-3584
+  handoffs_updated: []
+  handoffs_created: []
+  notes: 'Stage 1 (2026-12-06, Dec 6 morning brief): claims taken from the operator brief distillation and re-worded; source
+    fetched to disk and title-checked; unverified until dived.'
+  locator_note: 'Operator-supplied inline material: X thread by @selzer25 (CTO, PCIFIC), 2026-12-05 20:19 UTC, self-replies
+    through 2026-12-06 02:59 UTC and follow-up 2026-12-06 03:33 UTC, distilled by the operator into the Dec 6 brief (INLINE
+    SOURCE 2, locator inline:operator-paste-2026-12-06-selzer25-perence-thread). No retrievable artifact; author claims under
+    External Content Quarantine. Companion: the Perence blog entry.'
+- id: intake-3583
+  arxiv_id: null
+  url: https://github.com/turbo-tan/tqllm
+  source_type: repo
+  title: 'turbo-tan/tqllm: C++ engine for Qwen models and TurboQuant GGUF on CUDA and Metal'
+  authors:
+  - turbo-tan
+  categories:
+  - local_inference
+  - speculative_decoding
+  - inference_serving
+  novelty: medium
+  relevance: medium
+  discovered_via: input
+  expanded_from: null
+  verdict: worth_investigating
+  credibility_score: null
+  ingested_date: '2026-12-06'
+  verification: stage1-unverified
+  key_claims:
+  - Release card claims 556.3 tok/s MTP decode at 8K context on one RTX 3090 for Qwen4 UD-IQ4_XS.
+  - Has an MTP draft vocabulary extension, tensor-core QSA prefill and an automatic MoE host-spill policy.
+  - Runs a coherence gate per (file, GPU) pair before release.
+  techniques:
+  - MTP with extended draft vocabulary
+  - --moe-host-mb auto expert spill
+  - per-(file,GPU) coherence gate
+  reported_results:
+  - 556.3 tok/s MTP at 8K (release card, relayed)
+  contradicting_evidence: null
+  cross_references:
+    chapters: []
+    handoffs:
+    - speculative-decoding.md
+    - model-evaluation-queue.md
+    experiments: []
+    intake_entries: []
+  handoffs_updated: []
+  handoffs_created: []
+  notes: 'Stage 1 (2026-12-06, Dec 6 morning brief): claims taken from the operator brief distillation and re-worded; source
+    fetched to disk and title-checked; unverified until dived.'
+- id: intake-3584
+  arxiv_id: null
+  url: https://github.com/jesdga95/basalt
+  source_type: repo
+  title: 'jesdga95/basalt: local LLM engine for NVIDIA Blackwell (NVFP4, MTP/DFlash2 drafters)'
+  authors:
+  - jesdga95
+  categories:
+  - local_inference
+  - inference_serving
+  - moe_optimization
+  - speculative_decoding
+  novelty: medium
+  relevance: medium
+  discovered_via: input
+  expanded_from: null
+  verdict: worth_investigating
+  credibility_score: null
+  ingested_date: '2026-12-06'
+  verification: stage1-unverified
+  key_claims:
+  - Blackwell-only engine with NVFP4 packs, MTP/DFlash2/DSpark drafters and MoE experts resident in system RAM.
+  - Third parties cite about 1,080 tok/s single-stream and 5,581 tok/s across 32 streams for Qwen4; these numbers are not
+    in the README.
+  techniques:
+  - host-resident MoE experts with scheduling
+  - n-gram table on SSD
+  reported_results: []
+  contradicting_evidence: null
+  cross_references:
+    chapters: []
+    handoffs:
+    - speculative-decoding.md
+    - kv-cache-program.md
+    experiments: []
+    intake_entries:
+    - intake-3581
+  handoffs_updated: []
+  handoffs_created: []
+  notes: 'Stage 1 (2026-12-06, Dec 6 morning brief): claims taken from the operator brief distillation and re-worded; source
+    fetched to disk and title-checked; unverified until dived.'
+- id: intake-3585
+  arxiv_id: null
+  url: https://tacitresearch.com/blog/proved-faster-machine-code/
+  source_type: blog
+  title: 'Tacit Research: kernel-checked equivalence proofs for agent-optimized machine code'
+  authors:
+  - Tacit Research
+  categories:
+  - autonomous_research
+  - hardware_optimization
+  - benchmark_methodology
+  novelty: high
+  relevance: medium
+  discovered_via: input
+  expanded_from: null
+  verdict: adopt_patterns
+  credibility_score: null
+  ingested_date: '2026-12-06'
+  verification: stage1-unverified
+  key_claims:
+  - An agent rewrites hot Arm64 functions and proves a fixed, pre-declared equivalence statement in Lean, re-checked by the
+    Lean kernel against the exact bytes.
+  - 'Reported speedups on Graviton4: unzip 1.61x, ICU 1.28x, libsignal 1.13x.'
+  - A loader patches the binary only if the build matches; limits include single thread and one function at a time.
+  techniques:
+  - fixed acceptance statement
+  - simulation-relation proofs
+  - byte-pinned loading
+  reported_results:
+  - 1.33x average over three programs (vendor blog)
+  contradicting_evidence: null
+  cross_references:
+    chapters: []
+    handoffs:
+    - autokernel-akx-program.md
+    experiments: []
+    intake_entries: []
+  handoffs_updated: []
+  handoffs_created: []
+  notes: 'Stage 1 (2026-12-06, Dec 6 morning brief): claims taken from the operator brief distillation and re-worded; source
+    fetched to disk and title-checked; unverified until dived.'
+- id: intake-3586
+  arxiv_id: null
+  url: https://github.com/dougallj/applegpu
+  source_type: repo
+  title: 'dougallj/applegpu: Apple G13 GPU architecture reverse-engineering'
+  authors:
+  - Dougall Johnson
+  categories:
+  - hardware_optimization
+  - tool_implementation
+  novelty: low
+  relevance: low
+  discovered_via: input
+  expanded_from: null
+  verdict: worth_investigating
+  credibility_score: null
+  ingested_date: '2026-12-06'
+  verification: stage1-unverified
+  key_claims:
+  - Documents the M1/A14 GPU ISA with a Python assembler, disassembler and emulator.
+  techniques:
+  - ISA documentation from disassembler + emulator
+  reported_results: []
+  contradicting_evidence: null
+  cross_references:
+    chapters: []
+    handoffs:
+    - autokernel-akx-program.md
+    experiments: []
+    intake_entries:
+    - intake-3587
+  handoffs_updated: []
+  handoffs_created: []
+  notes: 'Stage 1 (2026-12-06, Dec 6 morning brief): claims taken from the operator brief distillation and re-worded; source
+    fetched to disk and title-checked; unverified until dived.'
+- id: intake-3587
+  arxiv_id: null
+  url: https://dougallj.github.io/applegpu/docs.html
+  source_type: blog
+  title: Apple G13 GPU Architecture Reference (dougallj)
+  authors:
+  - Dougall Johnson
+  categories:
+  - hardware_optimization
+  novelty: low
+  relevance: low
+  discovered_via: input
+  expanded_from: null
+  verdict: worth_investigating
+  credibility_score: null
+  ingested_date: '2026-12-06'
+  verification: stage1-unverified
+  key_claims:
+  - 'Generated reference of the G13 instruction set: register model, variable-length encoding and per-instruction semantics.'
+  techniques:
+  - generated ISA reference
+  reported_results: []
+  contradicting_evidence: null
+  cross_references:
+    chapters: []
+    handoffs:
+    - autokernel-akx-program.md
+    experiments: []
+    intake_entries:
+    - intake-3586
+  handoffs_updated: []
+  handoffs_created: []
+  notes: 'Stage 1 (2026-12-06, Dec 6 morning brief): claims taken from the operator brief distillation and re-worded; source
+    fetched to disk and title-checked; unverified until dived.'
+- id: intake-3588
+  arxiv_id: null
+  url: https://github.com/0xtlt/forge
+  source_type: repo
+  title: '0xtlt/forge: drop-in Cargo replacement with a Rust-native compiler backend'
+  authors:
+  - 0xtlt (@zeroxtlt)
+  categories:
+  - tool_implementation
+  novelty: low
+  relevance: low
+  discovered_via: input
+  expanded_from: null
+  verdict: worth_investigating
+  credibility_score: null
+  ingested_date: '2026-12-06'
+  verification: stage1-unverified
+  key_claims:
+  - Claims a Rust-native backend without LLVM and a content-addressed build store shared across git worktrees.
+  - Author claims large build-time and binary-size improvements; replies report failures on some crates.
+  techniques:
+  - content-addressed build store
+  reported_results: []
+  contradicting_evidence: null
+  cross_references:
+    chapters: []
+    handoffs: []
+    experiments: []
+    intake_entries: []
+  handoffs_updated: []
+  handoffs_created: []
+  notes: 'Stage 1 (2026-12-06, Dec 6 morning brief): claims taken from the operator brief distillation and re-worded; source
+    fetched to disk and title-checked; unverified until dived.'
+- id: intake-3589
+  arxiv_id: '2609.34680'
+  url: https://arxiv.org/abs/2609.34680v3
+  source_type: paper
+  title: 'QuantForge: Discovering Residual Decompositions for MXFP4 Post-Training Quantization'
+  authors:
+  - Shang, Qiulin
+  - Wu, Zhoutong
+  - Hu, Jie
+  - Yuan, Kun
+  categories:
+  - quantization
+  - autonomous_research
+  novelty: high
+  relevance: medium
+  discovered_via: input
+  expanded_from: null
+  verdict: adopt_patterns
+  credibility_score: 2
+  ingested_date: '2026-12-06'
+  verification: stage1-unverified
+  key_claims:
+  - LLM program search over multi-stage MXFP4 W4A4 PTQ guided by a paired BF16 twin with local counterfactual controls.
+  - The discovered method (HiRes) is reported best on C4 perplexity across 7 models.
+  techniques:
+  - paired full-precision twin
+  - per-stage residual remeasurement
+  - program search over PTQ pipelines
+  reported_results:
+  - -41% degradation on Qwen3-32B vs WUSH (abstract, relayed)
+  contradicting_evidence: null
+  cross_references:
+    chapters: []
+    handoffs:
+    - quantization-and-low-bit.md
+    - autokernel-akx-program.md
+    experiments: []
+    intake_entries: []
+  handoffs_updated: []
+  handoffs_created: []
+  notes: 'Stage 1 (2026-12-06, Dec 6 morning brief): claims taken from the operator brief distillation and re-worded; source
+    fetched to disk and title-checked; unverified until dived.'
+- id: intake-3590
+  arxiv_id: '2612.04850'
+  url: https://arxiv.org/abs/2612.04850v1
+  source_type: paper
+  title: 'CHALICE: Hardware-Legal Code and Scale Optimization for FP4 Quantization'
+  authors:
+  - Gu, Hongyaoxing
+  - Li, Keke
+  - Wu, Zhuoyuan
+  - Ma, Hengrui
+  - Hu, Ruilin
+  - Zhang, Jun
+  - Du, Xinle
+  - Zhang, Jie
+  - Zhang, Wei
+  - Li, Yue
+  - Wan, Mingcheng
+  categories:
+  - quantization
+  novelty: high
+  relevance: medium
+  discovered_via: input
+  expanded_from: null
+  verdict: adopt_patterns
+  credibility_score: 2
+  ingested_date: '2026-12-06'
+  verification: stage1-unverified
+  key_claims:
+  - Jointly optimizes FP4 codes, stored scales and the global multiplier under one frozen quadratic layer-output objective.
+  - Reports perplexity within 0.09 of the best baseline in 8 of 10 blocks and an ablation improving WikiText-2 perplexity.
+  techniques:
+  - joint code+scale optimization
+  - exact incremental verifier
+  reported_results:
+  - WikiText-2 ppl 9.28 -> 8.81 in ablation (abstract, relayed)
+  contradicting_evidence: null
+  cross_references:
+    chapters: []
+    handoffs:
+    - quantization-and-low-bit.md
+    experiments: []
+    intake_entries: []
+  handoffs_updated: []
+  handoffs_created: []
+  notes: 'Stage 1 (2026-12-06, Dec 6 morning brief): claims taken from the operator brief distillation and re-worded; source
+    fetched to disk and title-checked; unverified until dived.'
+- id: intake-3591
+  arxiv_id: '2612.04382'
+  url: https://arxiv.org/abs/2612.04382v1
+  source_type: paper
+  title: 'CANN Bench 2: Evolving a Hardware-Anchored Kernel Benchmark to the Frontier'
+  authors:
+  - Li, Jiasheng
+  - Gao, Xue-Jian
+  - Pan, Deng
+  - Fan, Junyi
+  - Chen, Xinxian
+  - Su, Yueming
+  - Wang, Dongxu
+  - Jiao, Yiming
+  - Yan, Zhi
+  - Liu, Jiawei
+  - Chen, Zhenyu
+  - Zheng, Lingchao
+  - Li, Jun
+  - Fan, Yuwei
+  categories:
+  - benchmark_methodology
+  - hardware_optimization
+  - autonomous_research
+  novelty: medium
+  relevance: medium
+  discovered_via: input
+  expanded_from: null
+  verdict: adopt_patterns
+  credibility_score: 2
+  ingested_date: '2026-12-06'
+  verification: stage1-unverified
+  key_claims:
+  - 60 Ascend operators with public and hidden cases scored against analytical time anchors.
+  - The evaluator restricts built-in kernel calls and rotates input addresses during timing to stop reward hacking.
+  techniques:
+  - hidden cases
+  - address rotation
+  - banned library calls
+  - analytical time anchors
+  reported_results: []
+  contradicting_evidence: null
+  cross_references:
+    chapters: []
+    handoffs:
+    - autokernel-akx-program.md
+    experiments: []
+    intake_entries: []
+  handoffs_updated: []
+  handoffs_created: []
+  notes: 'Stage 1 (2026-12-06, Dec 6 morning brief): claims taken from the operator brief distillation and re-worded; source
+    fetched to disk and title-checked; unverified until dived.'
+- id: intake-3592
+  arxiv_id: null
+  url: https://github.com/ggml-org/llama.cpp/pull/33778
+  source_type: repo
+  title: 'llama.cpp PR #33778: qwen4exp MTP hidden norm over the full hc*n_embd width'
+  authors:
+  - Aman Gupta
+  categories:
+  - speculative_decoding
+  - local_inference
+  novelty: medium
+  relevance: high
+  discovered_via: input
+  expanded_from: null
+  verdict: adopt_component
+  credibility_score: null
+  ingested_date: '2026-12-06'
+  verification: stage1-unverified
+  key_claims:
+  - The MTP pre-FC hidden norm (nextn.hnorm) was applied per HC stream; the fix applies one RMSNorm over the whole hc*n_embd
+    residual.
+  - The GGUF already stores the weight 1D, so no re-conversion is needed; target output is unchanged.
+  - Draft acceptance improves on self-fed draft steps (depth 3); depth 1 is unchanged.
+  techniques:
+  - global RMSNorm over HC residual before stream split
+  reported_results:
+  - code copy/edit acceptance 66.8% -> 73.2% at depth 3 (PR text relayed by operator)
+  contradicting_evidence: null
+  cross_references:
+    chapters: []
+    handoffs:
+    - speculative-decoding.md
+    - model-evaluation-queue.md
+    experiments: []
+    intake_entries: []
+  handoffs_updated: []
+  handoffs_created: []
+  notes: 'Stage 1 (2026-12-06, Dec 6 morning brief): claims taken from the operator brief distillation and re-worded; source
+    fetched to disk and title-checked; unverified until dived.'
+- id: intake-3593
+  arxiv_id: null
+  url: https://github.com/ggml-org/llama.cpp/pull/29143
+  source_type: repo
+  title: 'llama.cpp PR #29143: d2t draft-vocabulary trim for MTP on qwen35/qwen35moe'
+  authors:
+  - Sreesanth R
+  categories:
+  - speculative_decoding
+  - local_inference
+  novelty: medium
+  relevance: high
+  discovered_via: input
+  expanded_from: null
+  verdict: adopt_component
+  credibility_score: null
+  ingested_date: '2026-12-06'
+  verification: stage1-unverified
+  key_claims:
+  - The MTP head can use a trimmed draft vocabulary through a d2t map, cutting the lm_head cost of each draft step.
+  - The merge text carries no performance numbers.
+  techniques:
+  - d2t draft-to-target vocabulary map
+  reported_results: []
+  contradicting_evidence: null
+  cross_references:
+    chapters: []
+    handoffs:
+    - speculative-decoding.md
+    experiments: []
+    intake_entries: []
+  handoffs_updated: []
+  handoffs_created: []
+  notes: 'Stage 1 (2026-12-06, Dec 6 morning brief): claims taken from the operator brief distillation and re-worded; source
+    fetched to disk and title-checked; unverified until dived.'
+- id: intake-3594
+  arxiv_id: null
+  url: https://blog.tiltastech.com/projects/looped-qwen4-35b-recurrent-depth/
+  source_type: blog
+  title: 'Tiltas: Looped Qwen4-35B-A3B recurrent depth write-up'
+  authors:
+  - Tiltas Tech (Jason Titus)
+  categories:
+  - training_distillation
+  - ssm_hybrid
+  - benchmark_methodology
+  novelty: medium
+  relevance: medium
+  discovered_via: input
+  expanded_from: null
+  verdict: worth_investigating
+  credibility_score: null
+  ingested_date: '2026-12-06'
+  verification: stage1-unverified
+  key_claims:
+  - Layers 12..27 are looped T=3 with a small zero-initialised LoRA sidecar; base weights are untouched.
+  - Reports LiveCodeBench v6 48.3 -> 66.7% on 60 problems and an 8-suite macro gain.
+  techniques:
+  - recurrent-depth loop with sidecar mixers
+  reported_results:
+  - 8-suite macro 75.4 -> 81.1 (author)
+  contradicting_evidence:
+  - The independent rebuttal dataset entry reports 368 vs 368 solved over 475 problems per arm and 2.06x slower.
+  cross_references:
+    chapters: []
+    handoffs:
+    - model-evaluation-queue.md
+    - eval-tower-program.md
+    experiments: []
+    intake_entries:
+    - intake-3595
+    - intake-3596
+    - intake-3597
+  handoffs_updated: []
+  handoffs_created: []
+  notes: 'Stage 1 (2026-12-06, Dec 6 morning brief): claims taken from the operator brief distillation and re-worded; source
+    fetched to disk and title-checked; unverified until dived.'
+- id: intake-3595
+  arxiv_id: null
+  url: https://huggingface.co/sliderforthewin/Looped-Qwen4-35B-A3B
+  source_type: repo
+  title: sliderforthewin/Looped-Qwen4-35B-A3B (looped-depth sidecar model card)
+  authors:
+  - sliderforthewin (Jason Titus)
+  categories:
+  - training_distillation
+  - benchmark_methodology
+  novelty: medium
+  relevance: medium
+  discovered_via: input
+  expanded_from: null
+  verdict: worth_investigating
+  credibility_score: null
+  ingested_date: '2026-12-06'
+  verification: stage1-unverified
+  key_claims:
+  - Model card for the looped Qwen4 sidecar with benchmark deltas against stock.
+  techniques:
+  - zero-LoRA sidecar
+  reported_results: []
+  contradicting_evidence: null
+  cross_references:
+    chapters: []
+    handoffs:
+    - model-evaluation-queue.md
+    experiments: []
+    intake_entries:
+    - intake-3594
+    - intake-3596
+  handoffs_updated: []
+  handoffs_created: []
+  notes: 'Stage 1 (2026-12-06, Dec 6 morning brief): claims taken from the operator brief distillation and re-worded; source
+    fetched to disk and title-checked; unverified until dived.'
+- id: intake-3596
+  arxiv_id: null
+  url: https://huggingface.co/datasets/akhilaaa3/qwen4-35b-looped-vs-stock-eval
+  source_type: repo
+  title: akhilaaa3/qwen4-35b-looped-vs-stock-eval (independent looped-vs-stock evaluation dataset)
+  authors:
+  - akhilaaa3 (@Akhila_988)
+  categories:
+  - benchmark_methodology
+  novelty: high
+  relevance: medium
+  discovered_via: input
+  expanded_from: null
+  verdict: adopt_patterns
+  credibility_score: null
+  ingested_date: '2026-12-06'
+  verification: stage1-unverified
+  key_claims:
+  - '475 problems per arm (AIME24/25 avg@5 plus LiveCodeBench v6) at temperature 0.6 on vLLM: 368 vs 368 solved, looped 2.06x
+    slower.'
+  - Released sidecar gates pass almost all of the hidden state through the residual.
+  - The 60-problem run-to-run spread is 6-12 problems.
+  techniques:
+  - paired large-n replication
+  reported_results:
+  - 77.47% each arm, +22/-22 (dataset card)
+  contradicting_evidence: null
+  cross_references:
+    chapters: []
+    handoffs:
+    - eval-tower-program.md
+    - model-evaluation-queue.md
+    experiments: []
+    intake_entries:
+    - intake-3594
+    - intake-3595
+    - intake-3597
+  handoffs_updated: []
+  handoffs_created: []
+  notes: 'Stage 1 (2026-12-06, Dec 6 morning brief): claims taken from the operator brief distillation and re-worded; source
+    fetched to disk and title-checked; unverified until dived.'
+- id: intake-3597
+  arxiv_id: null
+  url: https://huggingface.co/0xBakeer/Loop4-HC-v3.0-Qwen4-35B-A3B
+  source_type: repo
+  title: 0xBakeer/Loop4-HC-v3.0-Qwen4-35B-A3B (depth-attention loop sidecar)
+  authors:
+  - 0xBakeer
+  categories:
+  - training_distillation
+  - benchmark_methodology
+  novelty: medium
+  relevance: low
+  discovered_via: input
+  expanded_from: null
+  verdict: worth_investigating
+  credibility_score: null
+  ingested_date: '2026-12-06'
+  verification: stage1-unverified
+  key_claims:
+  - A 17.41M-parameter zero-LoRA depth-attention sidecar served through a vLLM plugin that needs trust-remote-code.
+  - 'Its own card shows mixed results: gains on some no-think suites and losses on LiveCodeBench v6, HumanEval+ and IFEval.'
+  techniques:
+  - depth-attention sidecar
+  reported_results: []
+  contradicting_evidence: null
+  cross_references:
+    chapters: []
+    handoffs:
+    - model-evaluation-queue.md
+    experiments: []
+    intake_entries:
+    - intake-3594
+    - intake-3596
+  handoffs_updated: []
+  handoffs_created: []
+  notes: 'Stage 1 (2026-12-06, Dec 6 morning brief): claims taken from the operator brief distillation and re-worded; source
+    fetched to disk and title-checked; unverified until dived.'
+- id: intake-3598
+  arxiv_id: null
+  url: https://huggingface.co/MubitLabs/Mubit-Qwen4-35B-A3B-NGram-Memory-512
+  source_type: repo
+  title: MubitLabs/Mubit-Qwen4-35B-A3B-NGram-Memory-512 (n-gram table knowledge edit)
+  authors:
+  - MubitLabs
+  categories:
+  - memory_augmented
+  - knowledge_management
+  novelty: high
+  relevance: medium
+  discovered_via: input
+  expanded_from: null
+  verdict: worth_investigating
+  credibility_score: null
+  ingested_date: '2026-12-06'
+  verification: stage1-unverified
+  key_claims:
+  - Writes 512 new facts into the Qwen4 n-gram (PLE) table through a small sparse safetensors patch.
+  - Reports high canonical and rephrase recall with low off-topic KL and fast selective unlearning.
+  - Author reply (relayed) says the 100% figure also partially edits shared experts in the last layers.
+  techniques:
+  - sparse n-gram table patch
+  - selective unlearning by row removal
+  reported_results:
+  - 'k=512: 100.0% canonical, 90.5% rephrase recall (author card)'
+  contradicting_evidence: null
+  cross_references:
+    chapters: []
+    handoffs:
+    - memory-program.md
+    experiments: []
+    intake_entries: []
+  handoffs_updated: []
+  handoffs_created: []
+  notes: 'Stage 1 (2026-12-06, Dec 6 morning brief): claims taken from the operator brief distillation and re-worded; source
+    fetched to disk and title-checked; unverified until dived.'
+- id: intake-3599
+  arxiv_id: null
+  url: https://huggingface.co/spaces/harness-hub/harness-leaderboard
+  source_type: repo
+  title: 'HF Harness Leaderboard (harness-hub): Qwen4-35B-A3B across 20 harnesses'
+  authors:
+  - Joel Niklaus (harness-hub)
+  categories:
+  - benchmark_methodology
+  - agent_architecture
+  novelty: medium
+  relevance: high
+  discovered_via: input
+  expanded_from: null
+  verdict: adopt_patterns
+  credibility_score: null
+  ingested_date: '2026-12-06'
+  verification: stage1-unverified
+  key_claims:
+  - Qwen4-35B-A3B-FP8 at high reasoning effort was run on Terminal-Bench 2.1 and DeepSWE tasks, three attempts each, with
+    cheating counted as failure.
+  - Top harnesses resolve about 62%; a harness that hardcodes temperature 0.2 does markedly worse.
+  - Harness rank order for Qwen4 correlates weakly with the order for other models.
+  techniques:
+  - per-harness macro resolve rate
+  - atif-scan cheating check
+  reported_results:
+  - Claude Code 62.1%, OpenHands SDK 62.0%, Mistral Vibe 48.3% (relayed)
+  contradicting_evidence: null
+  cross_references:
+    chapters: []
+    handoffs:
+    - harness-program.md
+    - eval-tower-program.md
+    experiments: []
+    intake_entries: []
+  handoffs_updated: []
+  handoffs_created: []
+  notes: 'Stage 1 (2026-12-06, Dec 6 morning brief): claims taken from the operator brief distillation and re-worded; source
+    fetched to disk and title-checked; unverified until dived. Submitted as huggingface.co/spaces/joelniklaus/harness-leaderboard;
+    HTTP 307 to /spaces/harness-hub/harness-leaderboard (2026-12-06). Dedup run against both.'
+- id: intake-3600
+  arxiv_id: null
+  url: inline:aestherml-qwen4-sampling
+  source_type: blog
+  title: '@AestherML post: Qwen4-35B-A3B sampling recommendations (inline)'
+  authors:
+  - '@AestherML'
+  categories:
+  - local_inference
+  - benchmark_methodology
+  novelty: low
+  relevance: medium
+  discovered_via: input
+  expanded_from: null
+  verdict: worth_investigating
+  credibility_score: null
+  ingested_date: '2026-12-06'
+  verification: stage1-unverified
+  key_claims:
+  - Recommends temperature 0.6-1.0, top_p 0.95, top_k 20 and min_p 0.05-0.15 for Qwen4 35B.
+  - The author's own settings are temperature 0.60, top_p 0.95, min_p 0.15, repeat penalty 1.00, DRY 1.
+  - The post carries no measurements.
+  techniques:
+  - sampler defaults
+  reported_results: []
+  contradicting_evidence: null
+  cross_references:
+    chapters: []
+    handoffs:
+    - harness-program.md
+    - routing-program.md
+    experiments: []
+    intake_entries:
+    - intake-3599
+  handoffs_updated: []
+  handoffs_created: []
+  notes: 'Stage 1 (2026-12-06, Dec 6 morning brief): claims taken from the operator brief distillation and re-worded; source
+    fetched to disk and title-checked; unverified until dived.'
+  locator_note: 'Operator-supplied inline material: X post by @AestherML, 2026-12-04 20:26 UTC, and its attached settings
+    screenshot, distilled by the operator into the Dec 6 brief (INLINE SOURCE 1, locator inline:operator-paste-2026-12-06-aestherml-qwen4-sampling).
+    No retrievable artifact; author claims under External Content Quarantine.'
+- id: intake-3601
+  arxiv_id: '2610.03198'
+  url: https://arxiv.org/abs/2610.03198v3
+  source_type: paper
+  title: 'KV^2: A Self-Refining KV Cache'
+  authors:
+  - Wesch, Johannes
+  - Liu, Danni
+  - Niehues, Jan
+  categories:
+  - kv_cache
+  - context_management
+  novelty: high
+  relevance: high
+  discovered_via: input
+  expanded_from: null
+  verdict: new_opportunity
+  credibility_score: 2
+  ingested_date: '2026-12-06'
+  verification: stage1-unverified
+  key_claims:
+  - 'Query-agnostic KV compression for reused prefixes: a lightweight proxy scorer picks informative tokens and only that
+    subset is reprocessed to compute final eviction scores.'
+  - Reported best on RULER and LongBench at 2-5% budgets with lower compression runtime and peak memory than full-context
+    reconstruction.
+  techniques:
+  - proxy scorer
+  - subset reprocessing for eviction scores
+  reported_results:
+  - 'RULER 16K at 2% budget: >40 points over next-best on Qwen3-8B (abstract, relayed)'
+  contradicting_evidence: null
+  cross_references:
+    chapters: []
+    handoffs:
+    - kv-cache-program.md
+    - long-context-program.md
+    experiments: []
+    intake_entries: []
+  handoffs_updated: []
+  handoffs_created: []
+  notes: 'Stage 1 (2026-12-06, Dec 6 morning brief): claims taken from the operator brief distillation and re-worded; source
+    fetched to disk and title-checked; unverified until dived.'
+- id: intake-3602
+  arxiv_id: '2611.38629'
+  url: https://arxiv.org/abs/2611.38629v2
+  source_type: paper
+  title: 'JS^2: Joint Scheduling and Speculative Decoding for Efficient Agentic LLM Inference'
+  authors:
+  - Wen, Zijian
+  - Chen, Liangkun
+  - Cao, Jiamin
+  - Zhai, Ennan
+  - Huang, Songjun
+  - Chen, Xu
+  - Zhang, Xiaoxi
+  categories:
+  - inference_serving
+  - speculative_decoding
+  - cost_aware_routing
+  novelty: high
+  relevance: high
+  discovered_via: input
+  expanded_from: null
+  verdict: new_opportunity
+  credibility_score: 2
+  ingested_date: '2026-12-06'
+  verification: stage1-unverified
+  key_claims:
+  - The bottleneck moves from decode latency at low concurrency to queueing at high concurrency, where speculation can hurt.
+  - JS^2 prioritizes jobs with fewer remaining LLM requests and switches SD on or off per iteration using separate CUDA graphs
+    and offline load profiles.
+  techniques:
+  - remaining-request priority
+  - per-iteration SD switch
+  - graph per mode
+  reported_results:
+  - up to 2.10x average job completion time vs best baselines (abstract, relayed)
+  contradicting_evidence: null
+  cross_references:
+    chapters: []
+    handoffs:
+    - speculative-decoding.md
+    - routing-program.md
+    - kernel-champion-and-promotion.md
+    experiments: []
+    intake_entries: []
+  handoffs_updated: []
+  handoffs_created: []
+  notes: 'Stage 1 (2026-12-06, Dec 6 morning brief): claims taken from the operator brief distillation and re-worded; source
+    fetched to disk and title-checked; unverified until dived.'
+- id: intake-3603
+  arxiv_id: '2612.04814'
+  url: https://arxiv.org/abs/2612.04814v1
+  source_type: paper
+  title: 'DStreamer: Acceptance-Aligned Diffusion Streaming for High-Throughput Serving and Online RLVR'
+  authors:
+  - Bhendawade, Nikhil
+  - Bartels, Chris
+  - Boominathan, Lokesh
+  - Dezfooli, Seyed Mohsen Moosavi
+  - Nabi, Moin
+  - Belousova, Irina
+  categories:
+  - speculative_decoding
+  - inference_serving
+  - training_distillation
+  novelty: high
+  relevance: high
+  discovered_via: input
+  expanded_from: null
+  verdict: worth_investigating
+  credibility_score: 2
+  ingested_date: '2026-12-06'
+  verification: stage1-unverified
+  key_claims:
+  - A lossless single-pass diffusion in-model drafter that reuses the target KV, so no separate draft KV cache is kept.
+  - Trained by consistency distillation then an acceptance-aligned RL objective; reported to beat DFlash and EAGLE-3 at high
+    concurrency.
+  techniques:
+  - in-model diffusion drafter
+  - shared target KV
+  - acceptance-aligned RL
+  reported_results:
+  - up to 3.8x aggregate throughput over autoregressive decoding (abstract, relayed)
+  contradicting_evidence: null
+  cross_references:
+    chapters: []
+    handoffs:
+    - speculative-decoding.md
+    experiments: []
+    intake_entries: []
+  handoffs_updated: []
+  handoffs_created: []
+  notes: 'Stage 1 (2026-12-06, Dec 6 morning brief): claims taken from the operator brief distillation and re-worded; source
+    fetched to disk and title-checked; unverified until dived.'
+- id: intake-3604
+  arxiv_id: '2612.05048'
+  url: https://arxiv.org/abs/2612.05048v1
+  source_type: paper
+  title: Native Draft Architectures for Speculative Decoding in the Coding Era (Spancast)
+  authors:
+  - Su, Haoyang
+  - Huang, Weiran
+  categories:
+  - speculative_decoding
+  - ssm_hybrid
+  novelty: high
+  relevance: medium
+  discovered_via: input
+  expanded_from: null
+  verdict: worth_investigating
+  credibility_score: 2
+  ingested_date: '2026-12-06'
+  verification: stage1-unverified
+  key_claims:
+  - A non-Transformer code-native drafter with a grouped state-channel recurrence, null-key attention and masked parallel
+    tree decoding.
+  - Claims longer acceptance than learned and retrieval baselines and zero-shot transfer to unseen targets.
+  techniques:
+  - Grouped State Channel recurrence
+  - Null-Key Attention
+  - masked parallel tree decoding
+  reported_results: []
+  contradicting_evidence: null
+  cross_references:
+    chapters: []
+    handoffs:
+    - speculative-decoding.md
+    experiments: []
+    intake_entries: []
+  handoffs_updated: []
+  handoffs_created: []
+  notes: 'Stage 1 (2026-12-06, Dec 6 morning brief): claims taken from the operator brief distillation and re-worded; source
+    fetched to disk and title-checked; unverified until dived.'
