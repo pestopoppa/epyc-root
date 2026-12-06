@@ -2160,22 +2160,22 @@
       "closed_in_file": 25,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 24,
+        "churn_48h": 3,
+        "churn_7d": 25,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 19,
+          "ticked": 20,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 19,
+        "closed_48h": 3,
+        "closed_7d": 20,
         "followup_48h": 3,
         "followup_7d": 4,
         "intake_48h": 5,
@@ -2183,6 +2183,15 @@
         "open_followup_backed": 11,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-06",
+            "dest": null,
+            "id": "QWEN4-HC-CHAIN-FUSION-SIZING-1",
+            "kind": "ticked",
+            "sha": "14542d025fc70df4964e923fb71e29e678f283f9",
+            "text": "[inference] Size the gfx90a substitute for PDL on the Qwen4 hyper-connection chain (combine+norm\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-06",
             "dest": null,
@@ -2244,15 +2253,6 @@
             "kind": "ticked",
             "sha": "de051c5b03a9020356f9133cb7643059e5b8b354",
             "text": "C6-HIP-FA-SHAPES \u2014 HIP FA f16 head sizes 192/320/512/576 unsupported for non-GQA-opt shapes (gqa\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "de051c5b03a9020356f9133cb7643059e5b8b354",
-            "text": "FUSED-DECODE-ZERO-ROW-LOGITS \u2014 fix the 0-row t_logits reuse in the fused decode path in the next\u2026",
             "window_48h": false
           }
         ],
