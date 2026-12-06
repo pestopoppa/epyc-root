@@ -9,8 +9,8 @@
 
 ## Totals
 
-- **Boxes:** 43 (26 from Dec 6, 17 from Dec 5 including the D4 box), all under existing tracks of existing handoffs. No new handoff and no new index row.
-- **Packets:** 19 immediate, 18 monitors, 9 knowledge closures. Dec 6 packets keep their numbers (P1 to P14, M1 to M10, K1 to K6). Dec 5 packets were renumbered to avoid collisions: its P1 to P5 are P15 to P19 here, M1 to M8 are M11 to M18, K1 to K3 are K7 to K9.
+- **Boxes:** 36 (19 from Dec 6, 17 from Dec 5 including the D4 box), all under existing tracks of existing handoffs. No new handoff and no new index row.
+- **Packets:** 18 immediate, 19 monitors, 9 knowledge closures. Dec 6 packets keep their numbers (P1 to P13, M1 to M10 plus M19, K1 to K6; P14 was declined by the operator). Dec 5 packets were renumbered to avoid collisions: its P1 to P5 are P15 to P19 here, M1 to M8 are M11 to M18, K1 to K3 are K7 to K9.
 - **Ledger rows:** 103 from Dec 6 and 84 from Dec 5 (its 83 plus one for decision D4), each mapped in the table at the end.
 - **Entries:** 115 get a disposition at Stage 4 (54 from Dec 6, 61 from Dec 5).
 
@@ -41,7 +41,7 @@ I checked the Dec 5 plan before folding it in. It is sound and I kept its struct
 **Not changed, for you to judge:**
 
 - **D3 arithmetic.** With 150 paired tasks the 95% interval is about ±8 pp wide on each side (the MLX pilot's was +8.8 to +25.0 around +17.0). A lower bound of +5 pp therefore needs an observed gain of about +13 pp, so the +10 pp clause will rarely be the binding one.
-- **Three boxes are tagged non-inference but their done-when needs a model or device run:** `CPU-FA-SPLITKV-NTH-INVARIANT-1` (logits hashes and an ABBA speed check), `QWEN4-HC-CHAIN-FUSION-SIZING-1` (a microbenchmark on the MI210) and `QWEN4-MTP-EHPROJ-PR33702-PORT-1` (prefill recorded on the MI210 and CPU). I left the tags as the Dec 5 plan had them; say if you want them changed to inference.
+- **Three boxes were tagged non-inference but their done-when needs a model or device run:** `CPU-FA-SPLITKV-NTH-INVARIANT-1`, `QWEN4-HC-CHAIN-FUSION-SIZING-1` and `QWEN4-MTP-EHPROJ-PR33702-PORT-1`. By operator decision they are now inference boxes with stop rules.
 - **Task pool for the pilot.** The pilot needs 30 training tasks and 150 held-out tasks from the orchestrator harness; the plan does not say which suite supplies them.
 - **MMA-Sim environment.** The box needs a ROCm PyTorch wheel of version 2.9 or later while the host runs ROCm 6.2. Its stop rule now covers the case where no wheel can drive the device.
 - **Box length.** Several Dec 5 boxes are one very long sentence with many clauses. They pass the lint; I did not split them.
@@ -56,10 +56,10 @@ Reading the Dec 5 results against today's sources changed some of my Dec 6 reaso
 - **MTP hidden-norm fix (P9).** The Dec 5 dive found that the fork lacks upstream PR 33702 on every branch. Today's patch (PR 33778, commit 0a069810) edits the same function, `graph_mtp` in `qwen4exp.cpp`. So the fix is certainly absent, and it has to be cherry-picked on top of the port. `QWEN4-MTP-HNORM-AB-1` is now gated on `QWEN4-MTP-EHPROJ-PR33702-PORT-1`.
 - **Draft-head cost (P8).** The Dec 5 dive showed that served verify sampling runs on the CPU, with a full-vocabulary logits copy to the host each step. My lm_head share measurement would have missed that cost. `MTP-LMHEAD-SHARE-1` and `SPEC-VERIFY-CPU-SAMPLER-TIMING-1` now come from one instrumented run with lm_head, logits copy and sampler as separate lines.
 - **CPU byte test (P7).** The Dec 5 code reading places the thread-count dependence in flash-attention split-KV, not in the Q8_0 dot product. In my test the batch-width axis (the claim of llm.asm PR 137) is the new part and the thread axis is a control; it goes in the same test file as the Dec 5 vec_dot variant test.
-- **Keep-gate numerics (P10).** The Dec 5 plan adds numeric classes per op leg (exact integer, matched-order FMA chain, flush-to-zero multiply-add). My per-element error bound only makes sense on the two inexact classes, so `AKX-NUMERIC-TIER-ELEMENT-BOUND-1` is now gated on `AK-KEEPGATE-NUMERIC-CLASS-AND-CANARIES-1`. My hidden-case generator takes the Dec 5 trigger shapes as seeds, and my mutation table is run before and after the Dec 5 canaries land.
+- **Keep-gate numerics (P10, M19).** The Dec 5 plan adds numeric classes per op leg (exact integer, matched-order FMA chain, flush-to-zero multiply-add). My per-element error bound only makes sense on the two inexact classes, so it would follow that box; it is now in monitor M19 with the other checks that assume an automated candidate author. My mutation table is run before and after the Dec 5 canaries land.
 - **Denormal rule (P10).** My `AKX-FTZ-DENORMAL-RULE-1` is the authoring rule (never carry data as fp16 denormals). The Dec 5 boxes supply the gate-side class and the measured device behavior. They are complementary; I kept all three and cross-cited them.
 - **KV scorer replay (P13).** The Dec 5 attention-routing monitor (M13) waits for one learned-prior arm after the pool screen. GateSight is such an arm, so P13 satisfies that trigger; M13 keeps only the Ark code and head-ablation triggers.
-- **N-gram table (P14, M9).** Dec 5 leaves open whether Qwen4's table stays on the host or moves to HBM, pending the ablation in the bring-up box. My overlay probe is gated on the same box and builds for whichever location wins. My hugepage warm-up monitor (M9) and the Dec 5 host-prefetch monitor (M16) have the same trigger.
+- **N-gram table (M9).** Dec 5 leaves open whether Qwen4's table stays on the host or moves to HBM, pending the ablation in the bring-up box. My hugepage warm-up monitor (M9) and the Dec 5 host-prefetch monitor (M16) have the same trigger. (The overlay probe that also depended on this was declined.)
 - **Octave port (M1).** Dec 5 found that TRL's async trainer needs vLLM with NCCL and a second GPU, and that vLLM has no path on this device. That supports keeping the Octave port a monitor. If MMA-Sim is adopted as a CPU oracle, the flush-aware part of a port could be modelled on the CPU first.
 
 **Dec 6 findings that bear on Dec 5 boxes:**
@@ -68,7 +68,7 @@ Reading the Dec 5 results against today's sources changed some of my Dec 6 reaso
 - **Harness-adapter pilot (P15).** Today's harness study found that one sampler setting (temperature 0.2) caused most hangs, and the official Qwen4 card recommends temperature 1.0 with min_p 0. The pilot holds sampler and harness properties fixed across arms, and the D4 projection takes its sampler from `HARNESS-QWEN4-SAMPLER-AB-1` and its 32K rollout rate from `SPEC-NP-ONOFF-CURVE-1`.
 - **Paired readouts.** The Dec 6 test-time-compute receipt (P11) defines paired per-item fields and an exact paired test. The pilot's 150-task readout can reuse those fields.
 - **Top-r expert probe (P19).** The SAGE-EXL3 fixture (P5) now also lists K per expert tensor. If the packs give routed experts different bit widths, that is a ready-made prior for `MOE-TOPR-CORRECTION-KLD-PROBE-1`.
-- **Public versus hidden tests.** The Dec 5 code-judge monitor (gains only on public-pass subsets) and today's CANN result (hidden scores below public ones) point the same way; both support `AKX-HIDDEN-CASES-1`.
+- **Public versus hidden tests.** The Dec 5 code-judge monitor (gains only on public-pass subsets) and today's CANN result (hidden scores below public ones) point the same way; both support hidden gate cases, which are in monitor M19.
 
 **No conflict found:** the two intakes do not make opposing claims about the same source. The zero-gap launch result from Dec 5 is consistent with my reading that the cost in P2 is graph rebuilds, not launch gaps.
 
@@ -180,11 +180,10 @@ Carried over from the Dec 5 plan (packet numbers updated).
 | P7 | CPU Q8_0 batch- and thread-invariance byte test | `handoffs/active/cpu-decode-roofline-program.md` | primitive-now | CPU-Q8-BATCH-THREAD-BYTE-EXACT-1 |
 | P8 | MTP draft head: lm_head share, then context rows for the 32k sub-head | `handoffs/active/speculative-decoding.md` | cheap-screen-now | MTP-LMHEAD-SHARE-1, MTP-DRAFTVOCAB-CTXROWS-AB-1 |
 | P9 | Qwen4 MTP hidden-norm fix: presence check and paired acceptance A/B | `handoffs/active/model-evaluation-queue.md` | cheap-screen-now | QWEN4-MTP-HNORM-AB-1 |
-| P10 | AutoKernel keep-gate hardening against reward hacking and weak oracles | `handoffs/active/autokernel-akx-program.md` | primitive-now | AKX-TASK-ACCEPTANCE-FILE-1, AKX-ARTIFACT-BYTE-PIN-1, AKX-DISPATCH-ALLOWLIST-SCAN-1, AKX-HIDDEN-CASES-1, AKX-ADDR-ROTATION-TIMING-1, AKX-MUTATION-KILL-TABLE-1, AKX-FTZ-DENORMAL-RULE-1, AKX-NUMERIC-TIER-ELEMENT-BOUND-1 |
+| P10 | Kernel gate checks that hold whatever happens to AutoKernel: mutation-kill table and the denormal authoring rule | `handoffs/active/autokernel-akx-program.md` | primitive-now | AKX-MUTATION-KILL-TABLE-1, AKX-FTZ-DENORMAL-RULE-1 |
 | P11 | Test-time-compute adoption receipt | `handoffs/active/eval-tower-program.md` | primitive-now | EV-TTC-ADOPTION-RECEIPT-1 |
 | P12 | Qwen4 slot sampler and harness-property A/B | `handoffs/active/harness-program.md` | cheap-screen-now | HARNESS-QWEN4-SAMPLER-AB-1, HARNESS-QWEN4-PROPERTY-ARMS-1 |
 | P13 | Recurrent-aware KV scorer replay on the hybrid 27B | `handoffs/active/long-context-program.md` | cheap-screen-now | KVC-GDN-SCORER-REPLAY-1 |
-| P14 | Qwen4 n-gram table patch overlay: general-ability check | `handoffs/active/memory-program.md` | cheap-screen-now | MEM-QWEN4-PLE-OVERLAY-PROBE-1 |
 | P15 | Harness adapters (note 12): adopt-first audit, pilot preflight, synchronous local pilot | `handoffs/active/harness-program.md` | immediate | HARNESS-ADAPTER-ADOPT-ARTIFACT-AUDIT-1, HARNESS-ADAPTER-PILOT-PREFLIGHT-1, HARNESS-ADAPTER-LOCAL-PILOT-1, HARNESS-ADAPTER-QWEN4-OWN-RL-EXPLORE-1 |
 | P16 | Dashboard Figure-3 strip (note 1): exporter drift fix, trace receipts, measured chain_timeline | `handoffs/active/engineering-hygiene-backlog.md` | immediate | AMD-AI-LAB-EXPORTER-LEVER-DRIFT-1, AMD-AI-LAB-TRACE-RECEIPTS-1, AMD-AI-LAB-CHAIN-TIMELINE-1 |
 | P17 | Research-intake validator defect: anchor-mark orphan lines + regression test | `handoffs/active/engineering-hygiene-backlog.md` | immediate | INTAKE-ANCHOR-MARK-ORPHAN-FIX-1 |
@@ -208,6 +207,7 @@ Carried over from the Dec 5 plan (packet numbers updated).
 | M16 | Qwen4 PLE host prefetch and Fujitsu PHOTON watch | `handoffs/active/model-evaluation-queue.md` | monitor | none |
 | M17 | Code-judge selection probe (filter before judging) | `handoffs/active/eval-tower-program.md` | monitor | none |
 | M18 | Constellation closed-form audio bridge probe | `handoffs/active/speech-and-multimodal.md` | monitor | none |
+| M19 | AutoKernel gate hardening that assumes an automated candidate author (acceptance file, artifact byte pin, dispatch allowlist, hidden cases, address rotation, per-element bound) | `handoffs/active/autokernel-akx-program.md` | monitor | none |
 | K1 | Quantization knowledge: EXL3 upstream version rule, twin-control result, SOAR as control arm | `handoffs/active/quantization-and-low-bit.md` | knowledge-only | none |
 | K2 | AutoKernel knowledge: guarded fast path pattern, score-above-bound rule already covered | `handoffs/active/autokernel-akx-program.md` | knowledge-only | none |
 | K3 | Kernel knowledge: recurrent-state sizing and Perence fusion claims against Wave 31 | `handoffs/active/kernel-champion-and-promotion.md` | knowledge-only | none |
@@ -223,11 +223,11 @@ Carried over from the Dec 5 plan (packet numbers updated).
 - **First in Stage 4:** the mark-writer fix (P17), because every later index write depends on it.
 - **Urgent on the host:** `AMD-AI-LAB-TRACE-RECEIPTS-1` (P16), before scratch cleanup deletes the traces. Nobody runs the website export until `AMD-AI-LAB-EXPORTER-LEVER-DRIFT-1` lands.
 - **Cheap and deciding:** P4 share receipt, P8 with the P19 sampler timing (one run), P2 tail probe, P11, P7 with the P18 logit-hash probe, P5, the P15 artifact audit and preflight.
-- **Gates inside this plan:** the Octave quality check after the share receipt; the context-rows A/B after the lm_head share; the graph-key design after the tail probe; two AutoKernel boxes after the acceptance file; the element bound after the numeric classes; the hidden-norm A/B after the PR 33702 port; the split-KV fix after the logit-hash probe; the pilot after the preflight; the D4 box after the pilot; the dashboard strip after the drift fix and the trace receipts.
-- **Gated on existing boxes:** P12 and P14 on Qwen4 bring-up; P13 and P6 on EA-POOL-SCREEN and GGUF-RECIPE-REFTRACES; the harness property arms on UFH-CLIENT-SPIKE-1.
+- **Gates inside this plan:** the Octave quality check after the share receipt; the context-rows A/B after the lm_head share; the graph-key design after the tail probe; the hidden-norm A/B after the PR 33702 port; the split-KV fix after the logit-hash probe; the pilot after the preflight; the D4 box after the pilot; the dashboard strip after the drift fix and the trace receipts.
+- **Gated on existing boxes:** P12 on Qwen4 bring-up; P13 and P6 on EA-POOL-SCREEN and GGUF-RECIPE-REFTRACES; the harness property arms on UFH-CLIENT-SPIKE-1.
 - **Device use:** boxes that need the MI210 run one at a time under the usual region lock; the non-inference boxes can run in parallel.
 
-## Dec 6 packets in detail (P1 to P14)
+## Dec 6 packets in detail (P1 to P13)
 
 ### P1: Per-type MMVQ/MMQ verify-width crossover on gfx90a
 
@@ -437,7 +437,7 @@ Carried over from the Dec 5 plan (packet numbers updated).
 ```
 - **Brief (`--brief-author intake`):** `--where epyc-llama:src/models/qwen4exp.cpp::graph_mtp` · `--approach` "The upstream change is two hunks: hnorm loads as one flat hc*n_embd weight and the norm runs before the reshape, on every draft step including depth 1. The stored bytes are unchanged, but the new loader is strict about shape, so local conversions are checked first. Q38FN shares the graph but its MTP training convention is not known here, so it gets its own arm and a reject rule. All lane MTP acceptance numbers on Qwen4 predate this check. Both patches edit graph_mtp in qwen4exp.cpp; cherry-pick 0a069810 on top of the PR 33702 port, on a lane branch cut from champion/llama-cpp." · `--acceptance` defaults to the done-when.
 
-### P10: AutoKernel keep-gate hardening against reward hacking and weak oracles
+### P10: Kernel gate checks that hold whatever happens to AutoKernel: mutation-kill table and the denormal authoring rule
 
 `handoffs/active/autokernel-akx-program.md` · `## Track: autokernel-cross-workload-keep-gate` · posture `primitive-now`
 
@@ -446,51 +446,16 @@ Carried over from the Dec 5 plan (packet numbers updated).
 - **Gap:** The gate has bit identity, guard bands, source hardening, canaries and boundary/race seeds. It lacks a pre-declared hash-pinned acceptance file, a byte pin linking correctness to timing, a call-target allowlist, hidden cases, address rotation, mutation evidence beyond two families, a per-element numeric bound, and a written denormal rule.
 - **Smallest useful step:** Eight boxes on the retained standalone gate library: five offline tooling boxes and three targeted device runs.
 - **Expected direction:** Fewer false keeps; champions must keep passing with zero false rejects.
-- **Conditions:** Implementation: offline tooling and replays over retained receipts. Probe: three boxes need a quiet MI210 or Zen 5 for paired runs, permitted as targeted A/Bs. Activation: no search loop is launched; op-ak-hold stays in force.
+- **Conditions:** Implementation: one planted-mutant run over the retained gate and one rule in the handoff. Probe: the mutant run needs a quiet MI210 and Zen 5 window, permitted as a targeted run. Activation: none; no search loop is launched and op-ak-hold stays in force. Both boxes serve hand-written kernel waves as well, so they survive an AutoKernel retirement; if the AKX handoff is retired they move to kernel-champion-and-promotion.md.
 - **Rigor:** Deterministic infrastructure for five boxes: frozen input is the retained receipt set (211 champion cases, 117 keeps) with digests; conformance by seeded cheat and fault fixtures, refusal branches and zero false rejects on champions. The three device boxes: baseline is the champion against itself or known-good kernels; per-item output per op or mutant; holdout is the hidden case set and held-back mutants; denominator is all ops and all mutants with survivors listed; decision rules are stated per box.
-- **Ledger rows:** D6-3575-03, D6-3585-00, D6-3585-01, D6-3591-00, D6-3591-01, D6-3591-02, D6-3591-04, D6-3608-00, D6-3609-00, D6-3615-00, D6-3615-01, D6-3624-00, D6-3625-00, D6-3626-00, D6-3626-01
-
-```text
-- [ ] **AKX-TASK-ACCEPTANCE-FILE-1** [non-inference] Add a per-kernel-task acceptance file that is written and hash-pinned before a candidate exists and that the keep gate checks: equivalence tier (exact bytes on a named case-set hash, or numeric with stated thresholds), permitted change class, output write extents, allowed dispatched kernels and library calls, case-table digests and the significance rule; the gate refuses a keep when the file hash differs from the hash recorded at task start, and replays the candidate on a pristine anchor tree.
-      · done when: acceptance files exist for the 8 ops of the canary box, a replay of the recorded MI210 champion receipt (211 cases) through the gate with those files gives zero false rejects, and seeded candidates that edit the acceptance file, edit a reference file, or change reduction order under an exact-tier file are each refused, all in a unit test.
-      · gate: none        · inputs: `research/deep-dives/intake-20261206-dec6/d08-tacit-cannbench2-acceptance.md` `research/deep-dives/intake-20261206-dec6/w2c-cannbench1-avo.md`
-```
-- **Brief (`--brief-author intake`):** `--where epyc-inference-research:scripts/kernel_rnd/autokernel` · `--approach` "Tacit and AVO both fix the correctness statement before the agent runs and check it on a fresh copy; CANN Bench content-addresses its case tables. The lane states allowed changes and tiers as prose per box. One file per task turns that prose into a checked input. Offline tooling and replay only; no search loop is started (op-ak-hold)." · `--acceptance` defaults to the done-when.
-
-```text
-- [ ] **AKX-ARTIFACT-BYTE-PIN-1** [non-inference] Record the sha256 of the timed artifact (HIP code object or shared library, CPU shared object) in both the correctness leg and the timing leg of a keep and refuse a keep when the digests differ or one is missing; report how many recorded keeps already satisfy this.
-      · done when: a unit test refuses a keep whose two digests differ or are absent, and a replay over the 117 recorded keeps reports the count with both digests present and equal.
-      · gate: none        · inputs: `research/deep-dives/intake-20261206-dec6/d08-tacit-cannbench2-acceptance.md`
-```
-- **Brief (`--brief-author intake`):** `--where epyc-inference-research:scripts/kernel_rnd/autokernel` · `--approach` "Tacit patches a binary only when the build matches the proved bytes; CANN reuses one build across correctness and timing. Lane receipts carry execution and request digests, but a keep is not refused when the binary that passed correctness is not the one that was timed. Offline replay only." · `--acceptance` defaults to the done-when.
-
-```text
-- [ ] **AKX-DISPATCH-ALLOWLIST-SCAN-1** [non-inference] Record the dispatched kernel symbols and library call targets of a candidate in the correctness and timed legs and fail a keep when it adds a vendor library route, a host copy or synchronization in the timed region, or reuse of the incumbent kernel, unless the task acceptance file allows it.
-      · done when: three seeded cheat fixtures (candidate calls a vendor BLAS route, candidate computes on the host with a copy back, candidate memoizes on the source pointer) are all flagged and current champions raise zero flags, in a test that runs without launching the search loop.
-      · gate: AKX-TASK-ACCEPTANCE-FILE-1        · inputs: `research/deep-dives/intake-20261206-dec6/d08-tacit-cannbench2-acceptance.md` `research/deep-dives/intake-20261206-dec6/w2c-cannbench1-avo.md`
-```
-- **Brief (`--brief-author intake`):** `--where epyc-inference-research:scripts/kernel_rnd/autokernel` · `--approach` "CANN Bench restricts built-in kernel calls because agents rerouted work to library kernels. The lane has static source hardening and a fallback refusal, not a call-target allowlist. GPU side: rocprof or roctracer kernel names; CPU side: undefined-symbol and call-target diff. The allowlist lives in the acceptance file, hence the gate." · `--acceptance` defaults to the done-when.
-
-```text
-- [ ] **AKX-HIDDEN-CASES-1** [non-inference] Add hidden gate cases produced by a seeded shape, dtype and alignment generator whose seed and outputs are stored outside every path a planner can read, at four times the visible case count with the same coverage rules and a degeneracy check, and require them to pass for a keep.
-      · done when: hidden sets exist for the 8 ops of the canary box, champions pass them with zero false rejects, the seeded boundary and race faults are caught on the hidden set at a rate at least equal to the visible set, the generator rejects degenerate sets (repeated shapes, constant outputs, empty read set), and a test shows the planner sandbox cannot read the seed.
-      · gate: AKX-TASK-ACCEPTANCE-FILE-1        · inputs: `research/deep-dives/intake-20261206-dec6/d08-tacit-cannbench2-acceptance.md` `research/deep-dives/intake-20261206-dec6/w2c-cannbench1-avo.md` `research/deep-dives/intake-20261206-dec6/w3a-kernel-oracle-mutation-forgekernel.md`
-```
-- **Brief (`--brief-author intake`):** `--where epyc-inference-research:scripts/kernel_rnd/autokernel` · `--approach` "CANN Bench holds 80 of 100 cases per operator hidden; its season-2 paper reports the leader's public score above its hidden score. The mutation-analysis paper adds that hidden inputs only help when they vary shape and alignment, not just scale. Visible named case sets in the lane can be overfitted once any search resumes. Seed the generator with the TensorLean trigger shapes listed in AK-KEEPGATE-NUMERIC-CLASS-AND-CANARIES-1 (2^31 offsets, zero length, leading -inf rows)." · `--acceptance` defaults to the done-when.
-
-```text
-- [ ] **AKX-ADDR-ROTATION-TIMING-1** [inference] Add input-address and base-alignment rotation to op-level timing (a pool of input copies larger than the cache, cycled per iteration, and base offsets of 0, 4, 16 and 64 bytes) and measure whether fixed-buffer timing flatters any of the 8 canary-box ops on MI210 and Zen 5.
-      · done when: a JSON receipt holds, for each of the 8 ops on each device, the paired median of the champion timed against itself with fixed and with rotated buffers and the A/A noise, flags every op whose median moves by more than the A/A noise, and shows the canary cases pass at all four base offsets. Stop rule: model none (op-level) · build Super-Champion 97163a1a5 · metric median op time fixed vs rotated (descriptive) · question: does fixed-address timing bias the op-level screen · effect vs error: unknown; compare against the measured A/A noise of each op · checkpoints: MI210 ops, then Zen 5 ops · stop on answer: no op beyond A/A noise on a device closes that device with rotation left optional · futility: none
-      · gate: none        · inputs: `research/deep-dives/intake-20261206-dec6/d08-tacit-cannbench2-acceptance.md` `research/deep-dives/intake-20261206-dec6/w2c-cannbench1-avo.md`
-```
-- **Brief (`--brief-author intake`):** `--where epyc-inference-research:scripts/kernel_rnd/autokernel` · `--approach` "CANN Bench rotates input addresses during timing so a kernel cannot win by caching on a pointer or on warm lines. The lane's op-level perf mode pairs anchor and candidate on fixed buffers. Pool sizes: above 8 MB for MI210 L2 and above 32 MB for a Zen 5 CCD L3. A targeted paired run on a quiet device, not a loop launch." · `--acceptance` defaults to the done-when.
+- **Ledger rows:** D6-3575-03, D6-3615-00, D6-3615-01, D6-3624-00, D6-3625-00
 
 ```text
 - [ ] **AKX-MUTATION-KILL-TABLE-1** [inference] Plant about 20 rule-style mutants (precision, boundary, synchronization, index and tie-break) in one known-good HIP kernel and one AVX-512 kernel, run each through the full keep gate, give each survivor a bounded structured-value witness search (zeros, near-zero, extreme magnitude, sign patterns, sparsity, tail boundary and cancellation rows, about 100 cases) and report the kill rate per family with remaining survivors listed as unresolved, and add a vacuity check that fails any numeric-tier case an all-zeros or constant output would pass.
       · done when: a JSON receipt lists each mutant, its family and killed yes/no with the killing case on both devices, every survivor of the gate has a recorded witness-search result and is either killed by a new canary added in the same change or listed as unresolved (never as equivalent), and a test shows an all-zeros and a constant output fail the numeric-tier check on the longest-KV softmax or attention case. Stop rule: model none (op-level) · build Super-Champion 97163a1a5 · metric mutants killed / planted per family · question: which fault families can pass the keep gate today · effect vs error: deterministic · checkpoints: 10 HIP mutants, then 10 AVX-512 · stop on answer: 10 of 10 killed on a device closes that device with no new canary · futility: none
       · gate: none        · inputs: `research/deep-dives/intake-20261206-dec6/w3a-kernel-oracle-mutation-forgekernel.md` `research/deep-dives/intake-20261206-dec6/d08-tacit-cannbench2-acceptance.md` `research/deep-dives/intake-20261206-dec6/w4a-kernelmutate-sound-oracles-addressed-memory.md`
 ```
-- **Brief (`--brief-author intake`):** `--where epyc-inference-research:scripts/kernel_rnd/autokernel` · `--approach` "A mutation study of a public kernel benchmark found its checker missed about one in six witnessed faults, mostly precision faults, because loose tolerances pass near-zero outputs on large reductions. The lane proved boundary and race seeds only. Bit-identity gates are immune; the numeric tiers (NMSE, KLD) are where a vacuous pass can hide. Uses the existing gate runner on the existing case set. A second mutation study found that more random draws barely help (179 faults caught with 32 draws against 177 with 5) while structured value schedules catch far more (289 and 309), so survivors get structured witnesses, not more random cases. Run the table once before and once after AK-KEEPGATE-NUMERIC-CLASS-AND-CANARIES-1 lands, so it shows what the new canaries add." · `--acceptance` defaults to the done-when.
+- **Brief (`--brief-author intake`):** `--where epyc-inference-research:scripts/kernel_rnd/autokernel` · `--approach` "A mutation study of a public kernel benchmark found its checker missed about one in six witnessed faults, mostly precision faults, because loose tolerances pass near-zero outputs on large reductions. The lane proved boundary and race seeds only. Bit-identity gates are immune; the numeric tiers (NMSE, KLD) are where a vacuous pass can hide. Uses the existing gate runner on the existing case set. A second mutation study found that more random draws barely help (179 faults caught with 32 draws against 177 with 5) while structured value schedules catch far more (289 and 309), so survivors get structured witnesses, not more random cases. Run the table once before and once after AK-KEEPGATE-NUMERIC-CLASS-AND-CANARIES-1 lands, so it shows what the new canaries add; the result also tells the AutoKernel rescope discussion how much the retained gate catches." · `--acceptance` defaults to the done-when.
 
 ```text
 - [ ] **AKX-FTZ-DENORMAL-RULE-1** [non-inference] Add to the keep-gate review checklist the rule that fp16 and bf16 MFMA and dot instructions on gfx90a flush denormal inputs and outputs to zero, so a kernel must never carry data as fp16 denormals (use a normal-range offset such as 1024+b), citing the PyTorch note and the EXL3 proof.
@@ -498,13 +463,6 @@ Carried over from the Dec 5 plan (packet numbers updated).
       · gate: none        · inputs: `research/deep-dives/intake-20261206-dec6/w3d-harnesslens-engramedit-mi200-denormals.md` `research/deep-dives/intake-20261206-dec6/d02-octave-kv.md`
 ```
 - **Brief (`--brief-author intake`):** `--where epyc-root:handoffs/active/autokernel-akx-program.md` · `--approach` "The flush is documented for MI200 and was already met in the EXL3 fp16 work, but it is recorded only inside the EXL3 notes. Octave's MI300 decode kernel encodes codebook bytes as fp16 denormals, which would silently zero V on gfx90a. One paragraph in the checklist stops that class of port at review time. This is the authoring rule; the gate-side class (FTZ-MULADD) comes from AK-KEEPGATE-NUMERIC-CLASS-AND-CANARIES-1 and the measured device behavior from MMASIM-CDNA2-MI210-EQUIV-1 and FA-VERIFY-P-TAIL-FTZ-PROBE-1. Cite them once they report." · `--acceptance` defaults to the done-when.
-
-```text
-- [ ] **AKX-NUMERIC-TIER-ELEMENT-BOUND-1** [inference] Add a per-element error bound to the numeric tier for semantics-preserving kernels (allowed error proportional to the sum of absolute terms and the accumulation length, computed in float64 per output element) with a headroom ratio in the receipt, and calibrate it with a short MI210 run that measures fp16-input MFMA accumulation error and bias against float64 on same-sign inputs for lengths 256 to 16384.
-      · done when: the numeric-tier runner reports per case the worst element's error over its bound next to the existing global score, a planted one-column tail-mask fault that passes the global NMSE threshold fails the per-element bound in a test, champions pass with zero false rejects on the existing case set, and a calibration JSON from MI210 records accumulation error against length, whether the accumulator is biased toward zero, and the fitted bound constant. Stop rule: model none (op-level) · build Super-Champion 97163a1a5 · metric worst-element error over bound (must stay <= 1 for champions) · question: does a derived per-element bound catch faults the global score passes without rejecting champions · effect vs error: deterministic given the calibration constant · checkpoints: calibration run, champions replay, planted fault · stop on answer: zero false rejects and the planted fault caught · futility: if champions exceed the bound after calibration, record the measured constant and keep the global tier
-      · gate: AK-KEEPGATE-NUMERIC-CLASS-AND-CANARIES-1        · inputs: `research/deep-dives/intake-20261206-dec6/w4a-kernelmutate-sound-oracles-addressed-memory.md` `research/deep-dives/intake-20261206-dec6/w3a-kernel-oracle-mutation-forgekernel.md`
-```
-- **Brief (`--brief-author intake`):** `--where epyc-inference-research:scripts/kernel_rnd/autokernel` · `--approach` "A fixed absolute or relative tolerance is either vacuous on large reductions or rejects correct low-precision kernels. The sound-oracle paper derives the allowed error from the arithmetic: it scales with the sum of absolute terms and the accumulation length, not with the result. A global NMSE dilutes a fault confined to one column. The paper does not model subnormal flush or the MI210 accumulator, hence the calibration run. The KLD threshold stays as a separate quality policy. Attach the bound to the FMA-CHAIN and FTZ-MULADD classes that AK-KEEPGATE-NUMERIC-CLASS-AND-CANARIES-1 adds; INT-EXACT legs keep byte equality." · `--acceptance` defaults to the done-when.
 
 ### P11: Test-time-compute adoption receipt
 
@@ -572,26 +530,6 @@ Carried over from the Dec 5 plan (packet numbers updated).
       · gate: EA-POOL-SCREEN        · inputs: `research/deep-dives/intake-20261206-dec6/w2d-kv2-code-gatesight-js2-code.md` `research/deep-dives/intake-20261206-dec6/w3b-gatesight-code-gating-eviction.md` `research/deep-dives/intake-20261206-dec6/d13-kv2-js2.md`
 ```
 - **Brief (`--brief-author intake`):** `--where epyc-llama:src/llama-kv-compress.cpp` · `--approach` "Expected Attention scored 1 of 32 at keep 0.8 on the hybrid 27B. GateSight scores KV from three scalars per recurrent-layer head with small shipped networks (27B and Flash-Next only, trained on BF16 signals), needs no recurrent-state recompute and has a CPU path. KV2 is dense-only and would break at the first recurrent layer, so it stays a dense control at most. The replay separates a scorer failure from an eviction-mechanics failure and adds a recurrent-aware arm to the existing screen. This is the learned-prior arm that the Dec 5 attention-routing monitor waits for; report it under the same EA-POOL-SCREEN verdict." · `--acceptance` defaults to the done-when.
-
-### P14: Qwen4 n-gram table patch overlay: general-ability check
-
-`handoffs/active/memory-program.md` · `## Track: memory-program` · posture `cheap-screen-now`
-
-- **Project decision:** Decide whether table-patch knowledge refresh is safe to evaluate on the Qwen4 slot.
-- **Implementation read:** handoffs/active/model-evaluation-queue.md:L236 @ 5d731fe; Mubit patch files (read in dive d12)
-- **Gap:** The n-gram table is host-resident and gathered at lookup, but no overlay path exists, and the patch's general-ability evidence is a 6-item suite on BF16.
-- **Smallest useful step:** A lookup-time overlay plus a paired general-ability check; recall is not measured because the facts are not public.
-- **Expected direction:** A reversible refresh mechanism if ability holds; a closed question if it does not.
-- **Conditions:** Implementation: overlay on a lane branch cut from `champion/llama-cpp`. Probe: after Qwen4 bring-up. Activation: none; memory-lane use needs its own review.
-- **Rigor:** Frozen input: patch file digest, GGUF digest, suite digests and seeds. Baseline: unpatched Q8_0. Per-item output: per-item correctness for both arms. Holdout: the instruction and code slices are separate from the 198-item suite used for the futility rule. Denominator: all items, errors counted as wrong. Decision rule: no arm loses more than 2 points and KLD within 10x of the card.
-- **Ledger rows:** D6-3598-00, D6-3623-00
-
-```text
-- [ ] **MEM-QWEN4-PLE-OVERLAY-PROBE-1** [inference] Build a reversible load-time overlay for a sparse patch of Qwen4's n-gram table on the GGUF path (delta added to the gathered row at lookup, originals kept), apply the public 512-fact patch to Qwen4-35B-A3B Q8_0, and run an independent general-ability check of patched against unpatched.
-      · done when: a JSON receipt confirms the GGUF row index equals the patch's global row id on 10 probed rows, gives KLD and top-token agreement of patched vs unpatched on the 10,240-token reference run for table-only, tail-only and both arms, and paired McNemar results on the pinned 198-item suite plus an instruction-following slice (n >= 200) and a code slice (n >= 100) with the same seeds, with a verdict: overlay is safe to evaluate further, or not. Stop rule: model Qwen4-35B-A3B Q8_0 · build the bring-up build plus the overlay · metric paired accuracy difference and KLD (lower is safer) · question: does the patch leave general ability intact on our quantized model · effect vs error: n=198 paired resolves a loss of about 5 points; the card reports off-topic KL median 0.00475 · checkpoints: row-index check, KLD run, then the paired suites · stop on answer: no arm loses more than 2 points and KLD median within 10x of the card · futility: any arm losing more than 2 points on the 198-item suite stops
-      · gate: QWEN4-35B-MI210-CPU-BRINGUP-AND-KLD-1        · inputs: `research/deep-dives/intake-20261206-dec6/d12-mubit-harness-board-sampling.md` `research/deep-dives/intake-20261206-dec6/w3d-harnesslens-engramedit-mi200-denormals.md`
-```
-- **Brief (`--brief-author intake`):** `--where epyc-llama:src/models/qwen4exp.cpp` · `--approach` "The patch is 6,144 table rows plus four dense deltas on layers 36-39, so the card's 100% recall is not table-only; the author states 92% for the table alone. The retention suite on the card is 6 items. EngramEdit shows table-only edits at scale on another model with 100-item checks. The table is already host-resident in our stack, so a lookup-time overlay needs no requantization. The 512 facts are not public, so recall is not measured here; this box answers only whether general ability holds. Whether the table lives on the host or in HBM is decided by the all-HBM ablation in the bring-up box; build the overlay for whichever location that ablation picks." · `--acceptance` defaults to the done-when.
 
 ## Dec 5 packets in detail (P15 to P19)
 
@@ -723,12 +661,12 @@ Primary owner `handoffs/active/cpu-decode-roofline-program.md`
 `handoffs/active/cpu-decode-roofline-program.md` · `## Track: cpu-decode-roofline-program`
 
 ```text
-- [ ] **CPU-FA-SPLITKV-NTH-INVARIANT-1** [non-inference] If the determinism probe confirms nth-dependent bytes, prototype an nth-independent CPU flash-attention split-KV on a lane branch cut from `champion/llama-cpp`, entering the candidate only by a merge into `champion/llama-cpp` (which resets its gates): a fixed chunk count (for example 192, divisible by 24/48/96) or fixed chunk length merged in chunk order, replacing `ceil(kv_active/nth)` (`ops.cpp:14105 @ 32a68f0`), gated by identical logits md5 at 24T/48T/96T and decode within -1% of the current split-KV (`intake-3517`).
-      · done when: On the lane branch, logits md5 is identical at 24T/48T/96T on a d32k case and an MTP verify case, test-fa-rowexact passes, and tg is within -1% of the current split-KV per lane (ABBA n>=3), or the box closes with the probe's all-match verdict.
+- [ ] **CPU-FA-SPLITKV-NTH-INVARIANT-1** [inference] If the determinism probe confirms nth-dependent bytes, prototype an nth-independent CPU flash-attention split-KV on a lane branch cut from `champion/llama-cpp`, entering the candidate only by a merge into `champion/llama-cpp` (which resets its gates): a fixed chunk count (for example 192, divisible by 24/48/96) or fixed chunk length merged in chunk order, replacing `ceil(kv_active/nth)` (`ops.cpp:14105 @ 32a68f0`), gated by identical logits md5 at 24T/48T/96T and decode within -1% of the current split-KV (`intake-3517`).
+      · done when: On the lane branch, logits md5 is identical at 24T/48T/96T on a d32k case and an MTP verify case, test-fa-rowexact passes, and tg is within -1% of the current split-KV per lane (ABBA n>=3), or the box closes with the probe's all-match verdict. Stop rule: stop-on-answer when the cross-thread md5 identity and the speed check are both recorded on the served CPU MTP model (Qwen3.6-35B-A3B Q8_0); stop-on-futility if the fixed-chunk variant stays more than 1% slower after ABBA n>=3.
       · gate: CPU-LOGIT-HASH-DETERMINISM-PROBE-1        · inputs: `research/deep-dives/intake-20261205-dec5/w1c-llmasm-qwen4-determinism.md`
 ```
 - **Brief (`--brief-author intake`):** `--where epyc-llama:ggml/src/ggml-cpu/ops.cpp` · `--approach` "Fix the split count independent of nth, merge in chunk order, gate on cross-nth md5 identity then speed parity; never touch the frozen store. Work on a lane branch cut from champion/llama-cpp; it enters the candidate only by a merge, which resets the gates." · `--acceptance` defaults to the done-when.
-- **Changed from the Dec 5 text:** brief `--where` reduced to plain repo paths (a parenthetical suffix does not parse); correction 1: lane branch off `champion/llama-cpp`.
+- **Changed from the Dec 5 text:** brief `--where` reduced to plain repo paths (a parenthetical suffix does not parse); correction 1: lane branch off `champion/llama-cpp`; class changed from non-inference to inference (operator decision 2026-12-06), with a stop rule added.
 
 `handoffs/active/autokernel-akx-program.md` · `## Track: autokernel-cross-workload-keep-gate`
 
@@ -771,22 +709,22 @@ Primary owner `handoffs/active/model-evaluation-queue.md`
 `handoffs/active/kernel-champion-and-promotion.md` · `## Track: autokernel-champion-aggregate`
 
 ```text
-- [ ] **QWEN4-HC-CHAIN-FUSION-SIZING-1** [non-inference] Size the gfx90a substitute for PDL on the Qwen4 hyper-connection chain (combine+norm, down+SiLU, up+gate mix, router GEMM): microbenchmark a two-kernel dependent chain vs the fused kernel under HIP-graph replay to get the per-boundary cost in us, and in the fused or persistent kernel issue the next stage's weight loads before the barrier; ROCm 6.2 has no programmatic-launch attribute, so fusion or persistent-kernel prefetch is the only route (`intake-3513`, `intake-3567`).
-      · done when: A microbench JSON reports the per-boundary cost in us with n on the MI210, and the box closes at the first gate if that cost is below 1 us; otherwise it names the fused/prefetch prototype result against the current chain.
+- [ ] **QWEN4-HC-CHAIN-FUSION-SIZING-1** [inference] Size the gfx90a substitute for PDL on the Qwen4 hyper-connection chain (combine+norm, down+SiLU, up+gate mix, router GEMM): microbenchmark a two-kernel dependent chain vs the fused kernel under HIP-graph replay to get the per-boundary cost in us, and in the fused or persistent kernel issue the next stage's weight loads before the barrier; ROCm 6.2 has no programmatic-launch attribute, so fusion or persistent-kernel prefetch is the only route (`intake-3513`, `intake-3567`).
+      · done when: A microbench JSON reports the per-boundary cost in us with n on the MI210, and the box closes at the first gate if that cost is below 1 us; otherwise it names the fused/prefetch prototype result against the current chain. Stop rule: stop-on-answer when the per-boundary cost is measured on Qwen4-35B-A3B chain shapes with an experimental HIP build; stop-on-futility below 1 us per boundary.
       · gate: none        · inputs: `research/deep-dives/intake-20261205-dec5/w1a-vllm-qwen4-pdl-mtp.md` `research/deep-dives/intake-20261205-dec5/w3a-hip-launch-bitwise-equivalence.md`
 ```
 - **Brief (`--brief-author intake`):** `--where epyc-llama:ggml/src/ggml-cuda/ epyc-inference-research:scripts/kernel_rnd/` · `--approach` "Cheap gate first: measure per-boundary cost under graph replay; only above 1 us try the fused/persistent prefetch variant under the AK keep rule." · `--acceptance` defaults to the done-when.
-- **Changed from the Dec 5 text:** brief `--where` reduced to plain repo paths (a parenthetical suffix does not parse).
+- **Changed from the Dec 5 text:** brief `--where` reduced to plain repo paths (a parenthetical suffix does not parse); class changed from non-inference to inference (operator decision 2026-12-06), with a stop rule added.
 
 `handoffs/active/model-evaluation-queue.md` · `## Track: qwen-mtp-llamacpp-port`
 
 ```text
-- [ ] **QWEN4-MTP-EHPROJ-PR33702-PORT-1** [non-inference] Forward-port llama.cpp PR #33702 (merge `a105b1924`; the MTP eh_proj input becomes one 2D matmul in `src/models/qwen4exp.cpp`, model-graph code only) as one commit on a lane branch cut from `champion/llama-cpp`, entering the candidate only by a merge into `champion/llama-cpp` (which resets its gates); v11, v12-unified and the S1 hip-fuse branch all lack it (`intake-3520`).
-      · done when: The commit is on the lane branch cut from `champion/llama-cpp`, test-llama-archs for qwen4exp passes on CPU and the HIP build, greedy text with MTP on is identical before and after, and pp2048 with MTP on vs off is recorded on the MI210 and CPU 24T.
+- [ ] **QWEN4-MTP-EHPROJ-PR33702-PORT-1** [inference] Forward-port llama.cpp PR #33702 (merge `a105b1924`; the MTP eh_proj input becomes one 2D matmul in `src/models/qwen4exp.cpp`, model-graph code only) as one commit on a lane branch cut from `champion/llama-cpp`, entering the candidate only by a merge into `champion/llama-cpp` (which resets its gates); v11, v12-unified and the S1 hip-fuse branch all lack it (`intake-3520`).
+      · done when: The commit is on the lane branch cut from `champion/llama-cpp`, test-llama-archs for qwen4exp passes on CPU and the HIP build, greedy text with MTP on is identical before and after, and pp2048 with MTP on vs off is recorded on the MI210 and CPU 24T. Stop rule: stop-on-answer when the four checks are recorded for the Qwen4-35B-A3B Q8_0 GGUF; stop-on-futility if greedy text differs with MTP on, in which case the port is reverted.
       · gate: none        · inputs: `research/deep-dives/intake-20261205-dec5/w1a-vllm-qwen4-pdl-mtp.md`
 ```
 - **Brief (`--brief-author intake`):** `--where epyc-llama:src/models/qwen4exp.cpp` · `--approach` "Cherry-pick one feature per commit with its test; verify identical greedy text; record prefill with MTP on/off; no production change. Work on a lane branch cut from champion/llama-cpp; it enters the candidate only by a merge, which resets the gates." · `--acceptance` defaults to the done-when.
-- **Changed from the Dec 5 text:** brief `--where` reduced to plain repo paths (a parenthetical suffix does not parse); correction 1: lane branch off `champion/llama-cpp`.
+- **Changed from the Dec 5 text:** brief `--where` reduced to plain repo paths (a parenthetical suffix does not parse); correction 1: lane branch off `champion/llama-cpp`; class changed from non-inference to inference (operator decision 2026-12-06), with a stop rule added.
 
 `handoffs/active/speculative-decoding.md` · `## Track: speculative-decoding-mtp-refresh`
 
@@ -832,6 +770,7 @@ No checkbox and no index next action is filed for these.
 | M16 | Qwen4 PLE host prefetch and Fujitsu PHOTON watch: None now; Reopen PLE host prefetch only if the all-HBM PLE ablation in QWEN4-35B-MI210-CPU-BRINGUP-AND-KLD-1 shows the PLE table must stay on the host; reopen PHOTON when the December release or a paper is fetchable. | Qwen4 Q8_0 peaks at 37.09 GiB on the MI210, so all-HBM PLE is the first fix; the PHOTON press release is unreachable (HTTP 429) and only a July critique is verified. |
 | M17 | Code-judge selection probe (filter before judging): None now; Reopen when an EV lane or AutoPilot selection adopts an LLM judge over candidate pools (then run the public-filter vs judge headroom probe on an existing best-of-N pool). | The verified gain holds only on public-pass subsets and the paper's own prospective joint test failed; no current EPYC selection path uses an LLM judge over unfiltered pools. |
 | M18 | Constellation closed-form audio bridge probe: None now; Reopen when the multimodal-pipeline track schedules an audio-understanding probe for a text-only local model (then the CPU ridge R@5 probe with 3 seeds and a shuffled control). | The verified result is 100-way latent retrieval with n=100 and one seed, not generation; INF-79 Phase 0 has not started build work. |
+| M19 | the AutoKernel retirement-or-rescope decision keeps an automated or agent candidate author, or any search loop resumes; then file the six checks in the order acceptance file, byte pin, hidden cases, allowlist, address rotation, element bound (the last after the numeric classes land). | Operator caution of 2026-12-06: AutoKernel may be retired further or rescoped. These six only pay off if an automated author remains; the two boxes kept as immediate and the two Dec 5 numerics boxes are useful for hand-written kernels too. |
 | K1 | use upstream exllamav3 v1.5.0 or later if an EXL3 quantization is ever run (the off-by-one is fixed there) and do not apply the fast-quant fork; scalar-only search control loses most of the gain in the paper's own ablation; SOAR is a data-free control arm only; H-Scale's diagonal weighting is the same statistic as the imatrix. | No execution; documentation at Stage 4 through entry dispositions only. |
 | K2 | guarded fast path with fallback to the incumbent is a planner seed pattern; a score above the analytical bound is reviewed as an anchor defect, which the existing bound audit already does. | No execution; documentation at Stage 4 through entry dispositions only. |
 | K3 | the lane already runs decode inside HIP graphs and Wave 31 covers fused hyper-connections; Perence's remaining claims need hardware features gfx90a lacks or are sizing notes for a later profile. | No execution; documentation at Stage 4 through entry dispositions only. |
@@ -858,7 +797,7 @@ Two refinements from the cross-reference: the learned-prior arm in M13 is suppli
 ## Stage 4 on approval (one filing)
 
 1. **Fix the mark writer first** (correction 2): in `write_anchor_marks`, delete the more-indented child lines of a block-style mark; add the regression test in `test_anchor_gates.py`; memoise `machine_anchor._extract_text`. Run the test, then a full write-marks run on a copy of the index. Then add `INTAKE-ANCHOR-MARK-ORPHAN-FIX-1` and tick it with the test result as evidence.
-2. **Write the 43 boxes** with `handoff_box.py add --brief --brief-author intake`, bottom of each track's backlog. Every brief must compile.
+2. **Write the 36 boxes** with `handoff_box.py add --brief --brief-author intake`, bottom of each track's backlog. Every brief must compile.
 3. **Entry updates** on 115 entries as targeted text edits: `integration_disposition`, `disposition_evidence`, `handoffs_updated`. Record decision D1 as a `claim_corrections` row on intake-3573 claim 2 (narrowed to: the CDNA2 test compares raw bits and raises on the first mismatch).
 4. **Session file:** append the 21 Dec 5 steering rows after the 25 Dec 6 rows (seq 26 to 46, original seq kept in the reason), persist `stage3_filing`, and keep the Dec 5 session and its archive of Dec 4 intact under `open_prior_sessions` until the filing validates. The Dec 5 session's uncommitted local edit is ignored.
 5. **Monitor prose lines** at their owners, digests for intake-3513 to 3627, and re-encounter notes.
@@ -866,13 +805,13 @@ Two refinements from the cross-reference: the learned-prior arm in M13 is suppli
 
 **Limit:** the fork repositories are not in this container, so `brief.py compile` can check `epyc-root` paths only. Briefs that point into `epyc-llama`, `epyc-inference-research` or `epyc-orchestrator` (most of them) have to be compiled on the host. If you prefer, Stage 4 can run on the host from this plan.
 
-## Open points for the operator
+## Operator decisions on this plan (2026-12-06)
 
-1. **Owner for P1 and P2.** They are in `kernel-champion-and-promotion.md` because `rocm-kernel-authoring.md` is completed and `amd-upstream-contribution.md` has no backlog section.
-2. **P10 size.** Eight AutoKernel boxes, plus two from Dec 5 in the same track. If you want fewer, I would keep the acceptance file, the mutation-kill table and the Dec 5 numeric-class box.
-3. **P14.** One to three days of fork work for a result that can only say "general ability holds". I would decline it unless the memory lane wants the overlay loader anyway.
-4. **Class tags** on the three Dec 5 boxes named in the audit.
-5. **Where Stage 4 runs:** here (with host-side brief compilation afterwards) or on the host.
+1. **Owner for P1 and P2:** `kernel-champion-and-promotion.md`, accepted.
+2. **AutoKernel boxes:** the operator warned that AutoKernel is under discussion for further retirement or a rescope. I cut the Dec 6 AutoKernel packet from eight boxes to two that are useful for hand-written kernels too (the mutation-kill table and the denormal authoring rule). The other six assume an automated candidate author and are now monitor M19, triggered by the rescope decision. The two Dec 5 boxes in the same track stay: `MMASIM-CDNA2-MI210-EQUIV-1` by decision D1, and `AK-KEEPGATE-NUMERIC-CLASS-AND-CANARIES-1` because it classifies device numerics for any HIP kernel. If the AKX handoff itself is retired, these four move to `kernel-champion-and-promotion.md`.
+3. **P14 (n-gram table overlay):** declined. Its two ledger rows are closed as declines; the Mubit monitor (M6) stays.
+4. **Class tags:** the three Dec 5 boxes are now tagged inference, each with a stop rule.
+5. **Where Stage 4 runs:** on the host, from the Dec 5 session. The hand-back note is `research/deep-dives/intake-20261206-dec6/STAGE4-HANDBACK.md`.
 
 ## Complete recommendation mapping
 
@@ -908,19 +847,19 @@ Two refinements from the cross-reference: the learned-prior arm in M13 is suppli
 | D6-3584-01 | intake-3584 dive d07 | Evaluate the hottest-first routing-profile pre-placement plus periodic swap rounds against the lane's ClassLRU/RankServe replays (offline, on retained MCT1 traces): add Basalt's decay 0.85 swap-round policy as a comparison arm. | M8 |
 | D6-3584-02 | intake-3584 dive d07 | Run Basalt's row-invariance idea as a test: batch_identity-style check (each slot's tokens alone vs together, greedy) on the lane's multi-slot MI210 server with experts split CPU/GPU. | M1 |
 | D6-3584-03 | intake-3584 dive d07 | Port the engine or its NVFP4 kernels. | decline: the engine is built on 4-bit floating-point tensor hardware that the MI210 does not have; the ideas that do transfer (context rows, fixture split, swap policy, row invariance) are kept in their own rows |
-| D6-3585-00 | intake-3585 dive d08 | Add a per-kernel-task acceptance file (pre-declared, hash-pinned before the planner runs): equivalence tier EXACT (bitwise on a named case-set hash) or NUMERIC (KLD/NMSE thresholds), permitted change (work split/traversal only vs reduction-order change), output write extents, allowed dispatched kernels/library calls, and the significance rule; the keep gate refuses if the file hash at keep differs from the hash... | P10 / AKX-TASK-ACCEPTANCE-FILE-1 |
-| D6-3585-01 | intake-3585 dive d08 | Byte-pin the timed artifact: record sha256 of the HIP code object / libggml-hip / CPU shared object in both the correctness leg and the timing leg of a keep, and refuse a keep when they differ or when the digest is missing. | P10 / AKX-ARTIFACT-BYTE-PIN-1 |
+| D6-3585-00 | intake-3585 dive d08 | Add a per-kernel-task acceptance file (pre-declared, hash-pinned before the planner runs): equivalence tier EXACT (bitwise on a named case-set hash) or NUMERIC (KLD/NMSE thresholds), permitted change (work split/traversal only vs reduction-order change), output write extents, allowed dispatched kernels/library calls, and the significance rule; the keep gate refuses if the file hash at keep differs from the hash... | M19 |
+| D6-3585-01 | intake-3585 dive d08 | Byte-pin the timed artifact: record sha256 of the HIP code object / libggml-hip / CPU shared object in both the correctness leg and the timing leg of a keep, and refuse a keep when they differ or when the digest is missing. | M19 |
 | D6-3585-02 | intake-3585 dive d08 | Record the guarded-fast-path-with-fallback pattern in the planner seeds: specialize on a runtime precondition (alignment, shape class, table validity, aliasing) and jump to the incumbent path when it fails, so the incumbent stays the semantic reference. | K2 |
 | D6-3585-03 | intake-3585 dive d08 | Do not pursue Lean/Arm64 proof tooling for HIP or AVX-512; monitor for an x86 release by Tacit or a CDNA semantics in Lean. | decline: the Lean machine model covers Arm64 integer code only, with no x86 or CDNA semantics, and floating point, vector instructions and threads are outside what it proves; equivalence is enforced here by bit-identity and KLD gates |
 | D6-3589-00 | intake-3589 dive d09 | Add a local per-tensor twin signal to GGUF-RECIPE-SEARCH: with a frozen reference (BF16 or Q8_0 per the REFTRACES manifest) and the candidate file, dump per-layer hidden-state or per-tensor layer-output error on the search-split tokens and rank candidates by it before full KLD. | P6 / GGUF-RECIPE-LAYER-PROXY-1 |
 | D6-3589-01 | intake-3589 dive d09 | Record the black-box-vs-targeted-control result as knowledge: scalar-PPL-only controls forfeited most of the gain in the paper's n=4 test. | K1 |
 | D6-3590-00 | intake-3590 dive d09 | CPU prototype of a CHALICE-style Hessian-aware re-quantizer for one Q4_K tensor (then IQ4_XS): collect full H=XX^T from the reference on calibration tokens for one layer input, start from the llama.cpp imatrix-quantized Q4_K codes, run exact-verifier coordinate/scale moves on d (fp16), dmin, sc/m (0..63) and 4-bit codes, repack to legal Q4_K bytes, verify round-trip through ggml dequantize and compare F and... | P6 / Q4K-HESSIAN-SCALE-REFIT-PROBE-1 |
 | D6-3590-01 | intake-3590 dive d09 | Track SOAR/ScaleSweep/SoScale/OSFP4 (the other FP4 scale-search papers CHALICE builds on) for a Hessian-aware scale step that is simpler than CHALICE's full sweep. | M2 |
-| D6-3591-00 | intake-3591 dive d08 | Add timing with rotated input addresses and base-pointer alignments to op-level perf mode (the screen before serving A/B): allocate a pool of input copies larger than L2/L3 (MI210 L2 8 MB; Zen 5 32 MB L3 per CCD) and cycle copies per iteration; report paired median with and without rotation. | P10 / AKX-ADDR-ROTATION-TIMING-1 |
-| D6-3591-01 | intake-3591 dive d08 | Banned-call and dispatch allowlist scan per kernel task: record dispatched kernel symbols (GPU: roctracer/rocprof kernel names; CPU: nm -u and call-target diff) during the correctness and timed legs and fail if a candidate adds library GEMM/attention routes (rocBLAS, hipBLASLt, AITER, MIOpen), host copies or synchronizations in the timed region, or reuses the incumbent kernel, unless the task's acceptance file... | P10 / AKX-DISPATCH-ALLOWLIST-SCAN-1 |
-| D6-3591-02 | intake-3591 dive d08 | Add hidden gate cases: a seeded shape/dtype/alignment generator whose seed and outputs are held by the evaluator (analogue of 20 public + 80 hidden), larger than the visible canary set, with a degeneracy check (distinct shapes, non-constant outputs, nonzero read set) before use; a keep needs the hidden set to pass. | P10 / AKX-HIDDEN-CASES-1 |
+| D6-3591-00 | intake-3591 dive d08 | Add timing with rotated input addresses and base-pointer alignments to op-level perf mode (the screen before serving A/B): allocate a pool of input copies larger than L2/L3 (MI210 L2 8 MB; Zen 5 32 MB L3 per CCD) and cycle copies per iteration; report paired median with and without rotation. | M19 |
+| D6-3591-01 | intake-3591 dive d08 | Banned-call and dispatch allowlist scan per kernel task: record dispatched kernel symbols (GPU: roctracer/rocprof kernel names; CPU: nm -u and call-target diff) during the correctness and timed legs and fail if a candidate adds library GEMM/attention routes (rocBLAS, hipBLASLt, AITER, MIOpen), host copies or synchronizations in the timed region, or reuses the incumbent kernel, unless the task's acceptance file... | M19 |
+| D6-3591-02 | intake-3591 dive d08 | Add hidden gate cases: a seeded shape/dtype/alignment generator whose seed and outputs are held by the evaluator (analogue of 20 public + 80 hidden), larger than the visible canary set, with a degeneracy check (distinct shapes, non-constant outputs, nonzero read set) before use; a keep needs the hidden set to pass. | M19 |
 | D6-3591-03 | intake-3591 dive d08 | Scoring: keep S as is (identical to the CANN difference form; descriptive_only); add a compute term to Tsol for compute-bound MFMA/AVX-512 ops (max over bytes/BW and flops/peak, as the six-unit max in T_HW) before using S on prefill GEMMs; keep the tripwire's hold-not-reject on beyond-limit results (cap and attribution review analogue). | M4 |
-| D6-3591-04 | intake-3591 dive d08 | Content-address the task/case manifest: SHA-256 of each case table and generator revision in the acceptance file so results are comparable only within a revision. | P10 / AKX-TASK-ACCEPTANCE-FILE-1 |
+| D6-3591-04 | intake-3591 dive d08 | Content-address the task/case manifest: SHA-256 of each case table and generator revision in the acceptance file so results are comparable only within a revision. | M19 |
 | D6-3592-00 | intake-3592 dive d10 | Host check then paired A/B of the hnorm fix on the Qwen4-35B-A3B MTP path: git merge-base --is-ancestor 0a069810 HEAD; if absent cherry-pick the 2-hunk diff onto the fork's qwen4exp.cpp (fork graph_mtp near qwen4exp.cpp:596 per speculative-decoding.md:L30) and run old vs new on MI210 (Q8_0, np=1) and Zen 5 48T (Q8_0, same as Chain #86), reporting acceptance per draft position (pos1/pos2/pos3) plus 0 token diffs... | P9 / QWEN4-MTP-HNORM-AB-1 |
 | D6-3592-01 | intake-3592 dive d10 | Record nextn.hnorm shape (gguf-dump) for every Qwen4/Q38FN MTP GGUF in the registry before the cherry-pick, and keep an old-binary fallback. | P9 / QWEN4-MTP-HNORM-AB-1 |
 | D6-3592-02 | intake-3592 dive d10 | Separate A/B on Q38FN (Qwen3.8-Flash-Next + MTP, qwen4exp graph) because its MTP training convention is unknown here. | P9 / QWEN4-MTP-HNORM-AB-1 |
@@ -930,7 +869,7 @@ Two refinements from the cross-reference: the learned-prior arm in M13 is suppli
 | D6-3594-00 | intake-3594 dive d11 | Adopt the test-time-compute adoption receipt: Eval-rigor rule: any test-time-compute (loop/depth/thinking) adoption claim must carry (a) paired per-item outcomes on n>=400 items with exact McNemar p<0.05 and CI lower bound >0, (b) a same-config rerun arm or d=1/identity control reported alongside (observed stock-vs-stock spread must be smaller than the claimed gain), (c) length-truncation-stratified result... | P11 / EV-TTC-ADOPTION-RECEIPT-1 |
 | D6-3596-00 | intake-3596 dive d11 | Eval-rigor rule/receipt for test-time-compute claims: Eval-rigor rule: any test-time-compute (loop/depth/thinking) adoption claim must carry (a) paired per-item outcomes on n>=400 items with exact McNemar p<0.05 and CI lower bound >0, (b) a same-config rerun arm or d=1/identity control reported alongside (observed stock-vs-stock spread must be smaller than the claimed gain), (c) length-truncation-stratified... | P11 / EV-TTC-ADOPTION-RECEIPT-1 |
 | D6-3597-00 | intake-3597 dive d11 | Port-evidence threshold for a llama.cpp loop path on qwen4exp: fund the port (est. 3-5 eng-days per LOOPED-FLASH note: virtual layers for core L12..27 with (T-1)*12 GDN + (T-1)*4 QSA state slots, HC entry blender, 4 mixers, per-pass state in spec-decode rollback) only if a paired offline re-score of a published trace set shows n>=400, exact McNemar p<0.05, gain >=2 pp on both-stopped items, AND wall-clock per... | M3 |
-| D6-3598-00 | intake-3598 dive d12 | GGUF-side reversible overlay loader for the Mubit patch: at load, read the patch (6,144 global row ids + BF16 deltas), keep them in a side table keyed by global PLE row, add delta to the dequantized gathered row in F32 at lookup time (no requantization of the 20.48B-param table), and swap in dequant+delta+requant copies of the four layer 36-39 tail tensors (1.05M params each) from a kept original. Row width 128... | P14 / MEM-QWEN4-PLE-OVERLAY-PROBE-1 |
+| D6-3598-00 | intake-3598 dive d12 | GGUF-side reversible overlay loader for the Mubit patch: at load, read the patch (6,144 global row ids + BF16 deltas), keep them in a side table keyed by global PLE row, add delta to the dequantized gathered row in F32 at lookup time (no requantization of the 20.48B-param table), and swap in dequant+delta+requant copies of the four layer 36-39 tail tensors (1.05M params each) from a kept original. Row width 128... | decline: declined by the operator on 2026-12-06. The overlay loader costs one to three days of fork work and its result could only show that general ability holds, since recall cannot be checked without the authors fact set |
 | D6-3598-01 | intake-3598 dive d12 | Ask Mubit for the 512-fact set, prompts, rephrases, baseline definition and the table-only (92%) patch; read EngramEdit (arXiv 2610.10533) as the independent method comparison. | M6 |
 | D6-3599-00 | intake-3599 dive d12 | Run our own paired harness x sampler A/B on the Qwen4 slot rather than inheriting board ranks; fold the board's 0.2-vs-1.0 hang metric (call past 600 s or 30k tokens) into the receipt. | P12 / HARNESS-QWEN4-SAMPLER-AB-1 |
 | D6-3599-01 | intake-3599 dive d12 | Watch results/index.json releases for Qwen4 re-runs and per-harness sampler disclosures. | M5 |
@@ -949,9 +888,9 @@ Two refinements from the cross-reference: the learned-prior arm in M13 is suppli
 | D6-3605-03 | intake-3605 dive w2a | Record the CDNA2 rule: fp16 denormal V widening and sub-2^-14 P are flushed by MFMA; the debias sum must use the post-flush value | K3 |
 | D6-3606-00 | intake-3606 dive w2b | Do not probe SOAR directly; use as the data-free control arm if the scale-refit probe in the SoScale entry is run (a weight-MSE refit of Q4_K d/dmin/sub-scales vs the imatrix-weighted one). | K1 |
 | D6-3607-00 | intake-3607 dive w2b | Scale-only, exact-error-verified re-fit of Q4_K sub-block scales (and d/dmin) on one tensor using the full Hessian block per 32-wide sub-block, codes re-rounded, versus the stock imatrix quantizer; then arm B adds GPTQ-style column compensation. | P6 / Q4K-HESSIAN-SCALE-REFIT-PROBE-1 |
-| D6-3608-00 | intake-3608 dive w2c | Specify hidden gate cases as seeded generator output with the seed held by the evaluator outside the planner's reachable paths; require the same coverage spec as visible cases (>=50% non-tile-aligned, prime-biased extents, uniqueness of numel/attrs/value-range, inf/NaN/zero ranges), 4x the visible count, plus a degeneracy check. | P10 / AKX-HIDDEN-CASES-1 |
+| D6-3608-00 | intake-3608 dive w2c | Specify hidden gate cases as seeded generator output with the seed held by the evaluator outside the planner's reachable paths; require the same coverage spec as visible cases (>=50% non-tile-aligned, prime-biased extents, uniqueness of numel/attrs/value-range, inf/NaN/zero ranges), 4x the visible count, plus a degeneracy check. | M19 |
 | D6-3608-01 | intake-3608 dive w2c | Add a score-above-bound review rule already matched by BOUND-AUDIT; no new work. | K2 |
-| D6-3609-00 | intake-3609 dive w2c | Write the per-task acceptance file with a pre-declared 'allowed difference' (EXACT bits vs KLD/NMSE tier, write extents, permitted reduction-order change) and a fresh-copy replay: re-apply the candidate onto a pristine anchor tree with reference files byte-checked, then run the gate. | P10 / AKX-TASK-ACCEPTANCE-FILE-1 |
+| D6-3609-00 | intake-3609 dive w2c | Write the per-task acceptance file with a pre-declared 'allowed difference' (EXACT bits vs KLD/NMSE tier, write extents, permitted reduction-order change) and a fresh-copy replay: re-apply the candidate onto a pristine anchor tree with reference files byte-checked, then run the gate. | M19 |
 | D6-3609-01 | intake-3609 dive w2c | Do not pursue Lean/proof tooling for HIP/AVX-512 numeric kernels on the strength of this paper. | decline: the proved fragment excludes floating point, vector instructions, threads and input-output, which is all of a numeric GPU or CPU kernel |
 | D6-3610-00 | intake-3610 dive w2b | Only as a second-stage idea: after GGUF-RECIPE-SEARCH has 20+ scored candidates, offline-test 3-5 hand-written or LLM-written per-tensor proxies (e.g. weight-norm x activation-entropy x depth decay, imatrix-weighted weight error) for Spearman >= 0.8 against the scorer KLD; discover nothing new until that baseline exists. | M2 |
 | D6-3611-00 | intake-3611 dive w2e | Carry the post's sampler (temp 1.0, top-p 0.95, top-k 20, min-p 0.0) and the non-thinking-sampler caveat into the Qwen4 slot eval request template, and add a bare reasoning_effort:'off' probe to confirm or refute the Jinja HTTP 500 on the lane's Qwen4-35B-A3B.jinja | P12 / HARNESS-QWEN4-SAMPLER-AB-1 |
@@ -975,11 +914,11 @@ Two refinements from the cross-reference: the learned-prior arm in M13 is suppli
 | D6-3621-00 | intake-3621 dive w3c | Scale-only, exact-error Q4_K probe on ONE tensor, CPU only: take a stock-imatrix Q4_K tensor (already quantized with the usual tensor-wide imatrix), capture X (about 4096-16384 tokens) for that layer, build the 256x256 per-super-block Hessian H_b = X_b^T X_b (damped by 0.3 x mean diagonal as ModelOpt does), then re-fit only the 8 six-bit sc and 8 six-bit m values plus fp16 d and dmin per super-block (coordinate... | P6 / Q4K-HESSIAN-SCALE-REFIT-PROBE-1 |
 | D6-3622-00 | intake-3622 dive w3d | Run the Part 2 OpenCode vs Pi readout on the Qwen4 slot with three added single-property arms: (a) reasoning_content replay on/off through our /v1; (b) OpenCode str_replace (9 fuzzy replacers) vs Pi multi-edit edits[]; (c) OpenCode with its default ~11 tools vs a 4-tool subset (read, bash, edit, write). | P12 / HARNESS-QWEN4-PROPERTY-ARMS-1 |
 | D6-3622-01 | intake-3622 dive w3d | Record Qwen4 sampler (T 1.0 top_p 0.95 top_k 20) explicitly in the OpenCode config for the slot and log harness-sent temperature per call. | P12 / HARNESS-QWEN4-SAMPLER-AB-1 |
-| D6-3623-00 | intake-3623 dive w3d | Independent ability check for a GGUF PLE-patch overlay: patched vs unpatched Q8_0, same seeds, paired McNemar: our pinned full198 suite (n=198) plus IFEval 541 prompts or a >=200 slice and a code slice (>=100), plus KLD/top-p agreement on the 10,240-token run; add the EngramEdit-style six tasks only as a comparability row with n>=500 per task (their n=100 cannot resolve a 2-point loss). | P14 / MEM-QWEN4-PLE-OVERLAY-PROBE-1 |
+| D6-3623-00 | intake-3623 dive w3d | Independent ability check for a GGUF PLE-patch overlay: patched vs unpatched Q8_0, same seeds, paired McNemar: our pinned full198 suite (n=198) plus IFEval 541 prompts or a >=200 slice and a code slice (>=100), plus KLD/top-p agreement on the 10,240-token run; add the EngramEdit-style six tasks only as a comparability row with n>=500 per task (their n=100 cannot resolve a 2-point loss). | decline: declined by the operator on 2026-12-06. The overlay loader costs one to three days of fork work and its result could only show that general ability holds, since recall cannot be checked without the authors fact set |
 | D6-3624-00 | intake-3624 dive w3d | Add the 'gfx90a fp16/bf16 MFMA flushes denormals; never encode data as fp16 denormals; P<2^-14 also flushes' rule to the kernel keep-gate checklist, citing the PyTorch note and the EXL3 proof. | P10 / AKX-FTZ-DENORMAL-RULE-1 |
 | D6-3625-00 | intake-3625 dive w4a | Amend W3A-01 (mutation-kill table): when a mutant survives the gate, run a bounded structured-value witness search before counting it as equivalent: the 21 value-policy battery (zeros, near-zero/denormal, extreme magnitude, sign patterns, sparsity, last-element and tail boundary, cancellation rows) x 3 seeds, about 100 cases; report survivors as 'unresolved' (not 'equivalent') and keep them out of the kill-rate... | P10 / AKX-MUTATION-KILL-TABLE-1 |
-| D6-3626-00 | intake-3626 dive w4a | Amend the numeric tier from a global NMSE / policy threshold to a per-element derived bound for the semantics-preserving kernels: compute in float64 the case result v and S_i = sum/terms/ (same data with /w/,/a/), accept /o-v/ <= B_i with B_i = (K_blocks+2) u32 S_i (worst-case, no zero-mean assumption; u32=2^-24) + u_out/v_i/, where u_out is the output format's unit roundoff (half-ulp store), plus a deterministic... | P10 / AKX-NUMERIC-TIER-ELEMENT-BOUND-1 |
-| D6-3626-01 | intake-3626 dive w4a | One-minute MI210 calibration run: on gfx90a, measure the signed accumulation error of fp16-input MFMA (16x16x16 f16, and the i8 variant for exactness) against float64 on same-sign positive inputs for K=256..16384, test whether the accumulator is biased toward zero (numoracle's truncation test) and fit block period b; and test flush of fp16 subnormal inputs. Decide from it whether the truncation charge... | P10 / AKX-NUMERIC-TIER-ELEMENT-BOUND-1 |
+| D6-3626-00 | intake-3626 dive w4a | Amend the numeric tier from a global NMSE / policy threshold to a per-element derived bound for the semantics-preserving kernels: compute in float64 the case result v and S_i = sum/terms/ (same data with /w/,/a/), accept /o-v/ <= B_i with B_i = (K_blocks+2) u32 S_i (worst-case, no zero-mean assumption; u32=2^-24) + u_out/v_i/, where u_out is the output format's unit roundoff (half-ulp store), plus a deterministic... | M19 |
+| D6-3626-01 | intake-3626 dive w4a | One-minute MI210 calibration run: on gfx90a, measure the signed accumulation error of fp16-input MFMA (16x16x16 f16, and the i8 variant for exactness) against float64 on same-sign positive inputs for K=256..16384, test whether the accumulator is biased toward zero (numoracle's truncation test) and fit block period b; and test flush of fp16 subnormal inputs. Decide from it whether the truncation charge... | M19 |
 | D6-3627-00 | intake-3627 dive w4a | Amend the independent ability check of the GGUF n-gram/PLE patch overlay (d12 Probe 2 / w3d item 3) to add five measurements it does not yet name: (a) full-answer decode scoring, not first-token rank, with strict EM and boundary-aware hit reported separately; (b) at least two unseen paraphrase forms per fact, scored per arm tail-only / table-only / both; (c) a same-relation unwritten-entity control set (n>=50,... | M6 |
 | D5-W1A-01 | intake-3513 | Add optional levers[].chain_timeline (schema amd-ai-lab.chain_timeline.v1: unit 'us', window decode_token/moe_block, shape string, before/after {commit, launches, span_us, kernels[{k,start_us,dur_us}]}, saved_us, n_windows, internal{trace paths + sha256}) and render it in renderLeverRows (app.js:527-555 @ d6f22d3) as a static two-lane SVG row (colspan=6) under the lever. NO prologue_us field and NO launch-gap segment (not observable on MI210). First fix the source drift: data/serving_scoreboard.json has 8 levers / 6 eras vs 28 / 12 in catalog.json, so running export_amd_ai_lab.py today would drop 20 levers. Exporter needs no code change (levers pass through; chain_timeline.internal is stripped by strip_internal). Seed row: 'Wave 5 (Ink2+35g)' cc512e8cd from /mnt/raid0/llm/tmp/c26-campaign-20261130/w5_ink2_trace_{off,on} (reproduces the row's 3,581.8 -> 3,346.2 GPU ms exactly). Done when: node --check app.js, node tests/browser.cjs and one rendered strip whose saved_us equals the trace recomputation. | P16 / AMD-AI-LAB-CHAIN-TIMELINE-1 |
 | D5-W1A-02 | intake-3513 | Preserve the raw rocprofv3 before/after kernel_trace.csv pairs behind lever rows: copy (zstd) + sha256 the scratch traces (89 under /mnt/raid0/llm/tmp/s1-q4-fuse/, plus c26-campaign w5_ink2_trace_off/on) into epyc-inference-research data/ or a retained-raw dir, keyed by commit SHA, not wave label (S1 'Wave 23' in C27-r9 and s1-q4-fuse/wave23_* are different levers). Capture the missing OFF trace for Wave 16A (GGML_HIP_Q8MF_TRIPLE_W16A=0, same binary 5eca1729e, Qwen3.6 tg128@d1024) so its row has a pair. | P16 / AMD-AI-LAB-TRACE-RECEIPTS-1 |
@@ -1804,13 +1743,11 @@ Two refinements from the cross-reference: the learned-prior arm in M13 is suppli
   },
   {
    "id": "intake-3585",
-   "integration_disposition": "integrated",
-   "handoffs_updated": [
-    "handoffs/active/autokernel-akx-program.md"
-   ],
+   "integration_disposition": "monitor",
+   "handoffs_updated": [],
    "handoffs_created": [],
    "disposition_evidence": [
-    "Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: rows D6-3585-00, D6-3585-01 map to boxes AKX-ARTIFACT-BYTE-PIN-1, AKX-TASK-ACCEPTANCE-FILE-1"
+    "Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: monitor M19 with a stated trigger; no task filed"
    ]
   },
   {
@@ -1864,13 +1801,11 @@ Two refinements from the cross-reference: the learned-prior arm in M13 is suppli
   },
   {
    "id": "intake-3591",
-   "integration_disposition": "integrated",
-   "handoffs_updated": [
-    "handoffs/active/autokernel-akx-program.md"
-   ],
+   "integration_disposition": "monitor",
+   "handoffs_updated": [],
    "handoffs_created": [],
    "disposition_evidence": [
-    "Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: rows D6-3591-00, D6-3591-01, D6-3591-02, D6-3591-04 map to boxes AKX-ADDR-ROTATION-TIMING-1, AKX-DISPATCH-ALLOWLIST-SCAN-1, AKX-HIDDEN-CASES-1, AKX-TASK-ACCEPTANCE-FILE-1"
+    "Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: monitor M19, M4 with a stated trigger; no task filed"
    ]
   },
   {
@@ -1937,13 +1872,11 @@ Two refinements from the cross-reference: the learned-prior arm in M13 is suppli
   },
   {
    "id": "intake-3598",
-   "integration_disposition": "integrated",
-   "handoffs_updated": [
-    "handoffs/active/memory-program.md"
-   ],
+   "integration_disposition": "monitor",
+   "handoffs_updated": [],
    "handoffs_created": [],
    "disposition_evidence": [
-    "Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: rows D6-3598-00 map to boxes MEM-QWEN4-PLE-OVERLAY-PROBE-1"
+    "Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: monitor M6 with a stated trigger; no task filed"
    ]
   },
   {
@@ -2042,24 +1975,20 @@ Two refinements from the cross-reference: the learned-prior arm in M13 is suppli
   },
   {
    "id": "intake-3608",
-   "integration_disposition": "integrated",
-   "handoffs_updated": [
-    "handoffs/active/autokernel-akx-program.md"
-   ],
+   "integration_disposition": "monitor",
+   "handoffs_updated": [],
    "handoffs_created": [],
    "disposition_evidence": [
-    "Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: rows D6-3608-00 map to boxes AKX-HIDDEN-CASES-1"
+    "Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: monitor M19 with a stated trigger; no task filed"
    ]
   },
   {
    "id": "intake-3609",
-   "integration_disposition": "integrated",
-   "handoffs_updated": [
-    "handoffs/active/autokernel-akx-program.md"
-   ],
+   "integration_disposition": "monitor",
+   "handoffs_updated": [],
    "handoffs_created": [],
    "disposition_evidence": [
-    "Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: rows D6-3609-00 map to boxes AKX-TASK-ACCEPTANCE-FILE-1"
+    "Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: monitor M19 with a stated trigger; no task filed"
    ]
   },
   {
@@ -2198,13 +2127,11 @@ Two refinements from the cross-reference: the learned-prior arm in M13 is suppli
   },
   {
    "id": "intake-3623",
-   "integration_disposition": "integrated",
-   "handoffs_updated": [
-    "handoffs/active/memory-program.md"
-   ],
+   "integration_disposition": "declined",
+   "handoffs_updated": [],
    "handoffs_created": [],
    "disposition_evidence": [
-    "Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: rows D6-3623-00 map to boxes MEM-QWEN4-PLE-OVERLAY-PROBE-1"
+    "Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: every ledger row declined with a technical reason"
    ]
   },
   {
@@ -2231,13 +2158,11 @@ Two refinements from the cross-reference: the learned-prior arm in M13 is suppli
   },
   {
    "id": "intake-3626",
-   "integration_disposition": "integrated",
-   "handoffs_updated": [
-    "handoffs/active/autokernel-akx-program.md"
-   ],
+   "integration_disposition": "monitor",
+   "handoffs_updated": [],
    "handoffs_created": [],
    "disposition_evidence": [
-    "Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: rows D6-3626-00, D6-3626-01 map to boxes AKX-NUMERIC-TIER-ELEMENT-BOUND-1"
+    "Stage-3 plan research/deep-dives/intake-20261206-dec6/stage3-plan.md: monitor M19 with a stated trigger; no task filed"
    ]
   },
   {
@@ -2348,7 +2273,7 @@ Two refinements from the cross-reference: the learned-prior arm in M13 is suppli
    "operational_change": "Eight boxes on the retained standalone gate library: five offline tooling boxes and three targeted device runs.",
    "benefit_direction": "Fewer false keeps; champions must keep passing with zero false rejects.",
    "owner": "handoffs/active/autokernel-akx-program.md",
-   "execution_conditions": "Implementation: offline tooling and replays over retained receipts. Probe: three boxes need a quiet MI210 or Zen 5 for paired runs, permitted as targeted A/Bs. Activation: no search loop is launched; op-ak-hold stays in force.",
+   "execution_conditions": "Implementation: one planted-mutant run over the retained gate and one rule in the handoff. Probe: the mutant run needs a quiet MI210 and Zen 5 window, permitted as a targeted run. Activation: none; no search loop is launched and op-ak-hold stays in force. Both boxes serve hand-written kernel waves as well, so they survive an AutoKernel retirement; if the AKX handoff is retired they move to kernel-champion-and-promotion.md.",
    "closure_basis": "Eight boxes retained; proof tooling is declined and scoring changes stay monitor prose."
   },
   "P11": {
@@ -2380,16 +2305,6 @@ Two refinements from the cross-reference: the learned-prior arm in M13 is suppli
    "owner": "handoffs/active/long-context-program.md",
    "execution_conditions": "Implementation: signal capture hooks and a keep-list input to the compaction call. Probe: CPU for overlap; MI210 window for the 60-item stage. Activation: none in this plan.",
    "closure_basis": "Immediate outcome retained as one inference box gated on the existing screen."
-  },
-  "P14": {
-   "project_objective": "Decide whether table-patch knowledge refresh is safe to evaluate on the Qwen4 slot.",
-   "implementation_ref": "handoffs/active/model-evaluation-queue.md:L236 @ 5d731fe; Mubit patch files (read in dive d12)",
-   "gap": "The n-gram table is host-resident and gathered at lookup, but no overlay path exists, and the patch's general-ability evidence is a 6-item suite on BF16.",
-   "operational_change": "A lookup-time overlay plus a paired general-ability check; recall is not measured because the facts are not public.",
-   "benefit_direction": "A reversible refresh mechanism if ability holds; a closed question if it does not.",
-   "owner": "handoffs/active/memory-program.md",
-   "execution_conditions": "Implementation: overlay on a lane branch cut from `champion/llama-cpp`. Probe: after Qwen4 bring-up. Activation: none; memory-lane use needs its own review.",
-   "closure_basis": "Immediate outcome retained as one inference box; the recall check waits on the authors' fact set."
   },
   "M1": {
    "project_objective": "Octave-style 3-bit KV on gfx90a and Zen 5, and a multi-slot row-invariance check.",
@@ -2489,6 +2404,16 @@ Two refinements from the cross-reference: the learned-prior arm in M13 is suppli
    "benefit_direction": "Avoids port or training work until its deciding evidence exists.",
    "owner": "handoffs/active/long-context-program.md",
    "execution_conditions": "The replay box decides whether any of this is worth doing.",
+   "closure_basis": "Closed with basis as an owned trigger; no checkbox and no index next action."
+  },
+  "M19": {
+   "project_objective": "Whether the keep gate needs protection against an automated candidate author gaming it.",
+   "implementation_ref": "handoffs/active/autokernel-akx-program.md:L55 (search loops retired 2026-12-03; standalone gate library retained) @ 5d731fe",
+   "gap": "Six proposed checks (a pre-registered acceptance file, a byte pin on the timed artifact, a dispatch allowlist scan, hidden generated cases, address-rotated timing, a per-element error bound) defend against a candidate author that optimizes for the gate. With the search loops retired and AutoKernel under discussion for retirement or a rescope, that author may not exist.",
+   "operational_change": "No task now. Trigger: the AutoKernel retirement-or-rescope decision keeps an automated or agent candidate author, or any search loop resumes; then file the six checks in the order acceptance file, byte pin, hidden cases, allowlist, address rotation, element bound (the last after the numeric classes land).",
+   "benefit_direction": "Avoids port or training work until its deciding evidence exists.",
+   "owner": "handoffs/active/autokernel-akx-program.md",
+   "execution_conditions": "Operator caution of 2026-12-06: AutoKernel may be retired further or rescoped. These six only pay off if an automated author remains; the two boxes kept as immediate and the two Dec 5 numerics boxes are useful for hand-written kernels too.",
    "closure_basis": "Closed with basis as an owned trigger; no checkbox and no index next action."
   },
   "K1": {
@@ -2846,28 +2771,18 @@ Two refinements from the cross-reference: the learned-prior arm in M13 is suppli
   },
   {
    "scan_id": "S10",
-   "source_ref": "intake-3575 dive d02; intake-3585 dive d08; intake-3591 dive d08; intake-3608 dive w2c; intake-3609 dive w2c; intake-3615 dive w3a; intake-3624 dive w3d; intake-3625 dive w4a; intake-3626 dive w4a",
+   "source_ref": "intake-3575 dive d02; intake-3615 dive w3a; intake-3624 dive w3d; intake-3625 dive w4a",
    "implementation_ref": "handoffs/active/autokernel-akx-program.md:L31,L49-L52,L148,L213-L229; handoffs/active/autokernel-loop.md:L223-L224; handoffs/active/holds.yaml (op-ak-hold, launch_only) @ 5d731fe",
-   "mechanism": "AutoKernel keep-gate hardening against reward hacking and weak oracles",
+   "mechanism": "Kernel gate checks that hold whatever happens to AutoKernel: mutation-kill table and the denormal authoring rule",
    "consumer": "handoffs/active/autokernel-akx-program.md",
    "application": "Eight boxes on the retained standalone gate library: five offline tooling boxes and three targeted device runs.",
    "disposition": "actionable",
    "ledger_ids": [
     "D6-3575-03",
-    "D6-3585-00",
-    "D6-3585-01",
-    "D6-3591-00",
-    "D6-3591-01",
-    "D6-3591-02",
-    "D6-3591-04",
-    "D6-3608-00",
-    "D6-3609-00",
     "D6-3615-00",
     "D6-3615-01",
     "D6-3624-00",
-    "D6-3625-00",
-    "D6-3626-00",
-    "D6-3626-01"
+    "D6-3625-00"
    ],
    "basis": "Source passages and the current handoff state were read; the missing behavior is in the gap field of the packet review."
   },
@@ -2919,20 +2834,6 @@ Two refinements from the cross-reference: the learned-prior arm in M13 is suppli
   },
   {
    "scan_id": "S14",
-   "source_ref": "intake-3598 dive d12; intake-3623 dive w3d",
-   "implementation_ref": "handoffs/active/model-evaluation-queue.md:L236 @ 5d731fe; Mubit patch files (read in dive d12)",
-   "mechanism": "Qwen4 n-gram table patch overlay: general-ability check",
-   "consumer": "handoffs/active/memory-program.md",
-   "application": "A lookup-time overlay plus a paired general-ability check; recall is not measured because the facts are not public.",
-   "disposition": "actionable",
-   "ledger_ids": [
-    "D6-3598-00",
-    "D6-3623-00"
-   ],
-   "basis": "Source passages and the current handoff state were read; the missing behavior is in the gap field of the packet review."
-  },
-  {
-   "scan_id": "S15",
    "source_ref": "intake-3575 dive d02; intake-3584 dive d07; intake-3605 dive w2a",
    "implementation_ref": "handoffs/active/CURRENT-CAMPAIGN.md:L31 @ 5d731fe; vLLM PR 59774 at 678cc6e",
    "mechanism": "Octave KV port to gfx90a and Zen 5; multi-slot row-invariance check",
@@ -2948,7 +2849,7 @@ Two refinements from the cross-reference: the learned-prior arm in M13 is suppli
    "basis": "The immediate useful step is the measurement pair in the kv packet; a port before those numbers would be built on random-data quality only."
   },
   {
-   "scan_id": "S16",
+   "scan_id": "S15",
    "source_ref": "intake-3576 dive d03; intake-3578 dive d03; intake-3579 dive d04; intake-3590 dive d09; intake-3610 dive w2b",
    "implementation_ref": "handoffs/active/quantization-and-low-bit.md:L264,L272,L287 @ 5d731fe",
    "mechanism": "EXL3 quantizer port, SAGE KLD re-measure, FP4 scale-search and proxy-search follow-ups",
@@ -2965,7 +2866,7 @@ Two refinements from the cross-reference: the learned-prior arm in M13 is suppli
    "basis": "The cheap deciding steps are already boxes in the recipe packet and the fixture packet; the rest has no consumer until one of those triggers fires. The quantizer port is not blocked by upstream: it is unfunded until the lane needs its own EXL3 quant."
   },
   {
-   "scan_id": "S17",
+   "scan_id": "S16",
    "source_ref": "intake-3578 dive d03; intake-3581 dive d06; intake-3583 dive d07; intake-3593 dive d10; intake-3597 dive d11; intake-3603 dive d14; intake-3604 dive d14",
    "implementation_ref": "handoffs/active/speculative-decoding.md:L254-L259,L263 @ 5d731fe",
    "mechanism": "Drafter and loop follow-ups: looped port, drafter precision, copy-draft diagnostic, Spancast, DStreamer recipe, d2t producer",
@@ -2984,7 +2885,7 @@ Two refinements from the cross-reference: the learned-prior arm in M13 is suppli
    "basis": "Each item's deciding measurement is already a box in another packet or depends on an external artifact; none is blocked only by upstream inaction."
   },
   {
-   "scan_id": "S18",
+   "scan_id": "S17",
    "source_ref": "intake-3591 dive d08; intake-3616 dive w3a",
    "implementation_ref": "handoffs/active/autokernel-akx-program.md:L31,L387-L388 @ 5d731fe",
    "mechanism": "AutoKernel scoring compute term and declared-versus-observed profile signature",
@@ -2998,7 +2899,7 @@ Two refinements from the cross-reference: the learned-prior arm in M13 is suppli
    "basis": "Search loops are retired, so no keep is produced that these fields could change; the hardening boxes cover what protects today's manual A/Bs."
   },
   {
-   "scan_id": "S19",
+   "scan_id": "S18",
    "source_ref": "intake-3599 dive d12",
    "implementation_ref": "handoffs/active/harness-program.md:L81 @ 5d731fe",
    "mechanism": "Harness board re-runs and sampler disclosures",
@@ -3011,7 +2912,7 @@ Two refinements from the cross-reference: the learned-prior arm in M13 is suppli
    "basis": "Our own A/B is the immediate step; the board is context."
   },
   {
-   "scan_id": "S20",
+   "scan_id": "S19",
    "source_ref": "intake-3598 dive d12; intake-3627 dive w4a",
    "implementation_ref": "handoffs/active/model-evaluation-queue.md:L236 @ 5d731fe",
    "mechanism": "Mubit fact set, table-only patch and recall check with same-relation controls",
@@ -3025,7 +2926,7 @@ Two refinements from the cross-reference: the learned-prior arm in M13 is suppli
    "basis": "Recall cannot be measured without the facts; the ability check is the step that can run now and is a box."
   },
   {
-   "scan_id": "S21",
+   "scan_id": "S20",
    "source_ref": "intake-3602 dive d13",
    "implementation_ref": "handoffs/active/routing-program.md:L48 @ 5d731fe",
    "mechanism": "Remaining-step-aware queue ordering",
@@ -3038,7 +2939,7 @@ Two refinements from the cross-reference: the learned-prior arm in M13 is suppli
    "basis": "At np<=8 decode latency dominates; no queue exists to reorder."
   },
   {
-   "scan_id": "S22",
+   "scan_id": "S21",
    "source_ref": "intake-3584 dive d07",
    "implementation_ref": "handoffs/active/deepseek-v41-flash-evaluation.md:L1 @ 5d731fe",
    "mechanism": "Decayed swap-round expert placement as a replay arm",
@@ -3051,7 +2952,7 @@ Two refinements from the cross-reference: the learned-prior arm in M13 is suppli
    "basis": "Adding an arm is only useful inside a replay that is already running."
   },
   {
-   "scan_id": "S23",
+   "scan_id": "S22",
    "source_ref": "intake-3580 dive d05; intake-3581 dive d06; intake-3582 dive d06",
    "implementation_ref": "handoffs/active/cpu-decode-roofline-program.md:L155,L163 @ 5d731fe",
    "mechanism": "Hugepage warm-up of the host n-gram table; llm.asm compile as reference",
@@ -3066,7 +2967,7 @@ Two refinements from the cross-reference: the learned-prior arm in M13 is suppli
    "basis": "Bring-up has to produce the profile first."
   },
   {
-   "scan_id": "S24",
+   "scan_id": "S23",
    "source_ref": "intake-3601 dive d13; intake-3612 dive w2d; intake-3614 dive w2d; intake-3617 dive w3b",
    "implementation_ref": "handoffs/active/long-context-program.md:L207-L212 @ 5d731fe",
    "mechanism": "KV scorer follow-ups: dense KV2 replay, fused GateSight extraction, Qwen4 estimator",
@@ -3081,6 +2982,28 @@ Two refinements from the cross-reference: the learned-prior arm in M13 is suppli
     "D6-3617-01"
    ],
    "basis": "The replay box decides whether any of this is worth doing."
+  },
+  {
+   "scan_id": "S24",
+   "source_ref": "intake-3585 dive d08; intake-3591 dive d08; intake-3608 dive w2c; intake-3609 dive w2c; intake-3626 dive w4a",
+   "implementation_ref": "handoffs/active/autokernel-akx-program.md:L55 (search loops retired 2026-12-03; standalone gate library retained) @ 5d731fe",
+   "mechanism": "AutoKernel gate hardening that assumes an automated candidate author (acceptance file, artifact byte pin, dispatch allowlist, hidden cases, address rotation, per-element bound)",
+   "consumer": "handoffs/active/autokernel-akx-program.md",
+   "application": "No task now. Trigger: the AutoKernel retirement-or-rescope decision keeps an automated or agent candidate author, or any search loop resumes; then file the six checks in the order acceptance file, byte pin, hidden cases, allowlist, address rotation, element bound (the last after the numeric classes land).",
+   "disposition": "context-only",
+   "ledger_ids": [
+    "D6-3585-00",
+    "D6-3585-01",
+    "D6-3591-00",
+    "D6-3591-01",
+    "D6-3591-02",
+    "D6-3591-04",
+    "D6-3608-00",
+    "D6-3609-00",
+    "D6-3626-00",
+    "D6-3626-01"
+   ],
+   "basis": "Operator caution of 2026-12-06: AutoKernel may be retired further or rescoped. These six only pay off if an automated author remains; the two boxes kept as immediate and the two Dec 5 numerics boxes are useful for hand-written kernels too."
   },
   {
    "scan_id": "S25",
@@ -3170,7 +3093,7 @@ Two refinements from the cross-reference: the learned-prior arm in M13 is suppli
   },
   {
    "scan_id": "S-DEC6-DECLINES",
-   "source_ref": "intake-3579 dive d04; intake-3583 dive d07; intake-3584 dive d07; intake-3585 dive d08; intake-3604 dive d14; intake-3609 dive w2c; intake-3611 dive w2e; intake-3613 dive w2d",
+   "source_ref": "intake-3579 dive d04; intake-3583 dive d07; intake-3584 dive d07; intake-3585 dive d08; intake-3598 dive d12; intake-3604 dive d14; intake-3609 dive w2c; intake-3611 dive w2e; intake-3613 dive w2d; intake-3623 dive w3d",
    "implementation_ref": "handoffs/active/holds.yaml; handoffs/active/CURRENT-CAMPAIGN.md @ 5d731fe",
    "mechanism": "Engine ports, proof tooling, schedulers and retraining considered and closed",
    "consumer": "none",
@@ -3181,10 +3104,12 @@ Two refinements from the cross-reference: the learned-prior arm in M13 is suppli
     "D6-3583-03",
     "D6-3584-03",
     "D6-3585-03",
+    "D6-3598-00",
     "D6-3604-01",
     "D6-3609-01",
     "D6-3611-02",
-    "D6-3613-02"
+    "D6-3613-02",
+    "D6-3623-00"
    ],
    "basis": "Each decline names a technical constraint or a measured result, never missing vendor support."
   },
@@ -3662,13 +3587,13 @@ Two refinements from the cross-reference: the learned-prior arm in M13 is suppli
    "ledger_id": "D6-3585-00",
    "source": "intake-3585 dive d08",
    "action": "Add a per-kernel-task acceptance file (pre-declared, hash-pinned before the planner runs): equivalence tier EXACT (bitwise on a named case-set hash) or NUMERIC (KLD/NMSE thresholds), permitted change (work split/traversal only vs reduction-order change), output write extents, allowed dispatched kernels/library calls, and the significance rule; the keep gate refuses if the file hash at keep differs from the hash...",
-   "terminal_mapping": "P10 / AKX-TASK-ACCEPTANCE-FILE-1"
+   "terminal_mapping": "M19"
   },
   {
    "ledger_id": "D6-3585-01",
    "source": "intake-3585 dive d08",
    "action": "Byte-pin the timed artifact: record sha256 of the HIP code object / libggml-hip / CPU shared object in both the correctness leg and the timing leg of a keep, and refuse a keep when they differ or when the digest is missing.",
-   "terminal_mapping": "P10 / AKX-ARTIFACT-BYTE-PIN-1"
+   "terminal_mapping": "M19"
   },
   {
    "ledger_id": "D6-3585-02",
@@ -3710,19 +3635,19 @@ Two refinements from the cross-reference: the learned-prior arm in M13 is suppli
    "ledger_id": "D6-3591-00",
    "source": "intake-3591 dive d08",
    "action": "Add timing with rotated input addresses and base-pointer alignments to op-level perf mode (the screen before serving A/B): allocate a pool of input copies larger than L2/L3 (MI210 L2 8 MB; Zen 5 32 MB L3 per CCD) and cycle copies per iteration; report paired median with and without rotation.",
-   "terminal_mapping": "P10 / AKX-ADDR-ROTATION-TIMING-1"
+   "terminal_mapping": "M19"
   },
   {
    "ledger_id": "D6-3591-01",
    "source": "intake-3591 dive d08",
    "action": "Banned-call and dispatch allowlist scan per kernel task: record dispatched kernel symbols (GPU: roctracer/rocprof kernel names; CPU: nm -u and call-target diff) during the correctness and timed legs and fail if a candidate adds library GEMM/attention routes (rocBLAS, hipBLASLt, AITER, MIOpen), host copies or synchronizations in the timed region, or reuses the incumbent kernel, unless the task's acceptance file...",
-   "terminal_mapping": "P10 / AKX-DISPATCH-ALLOWLIST-SCAN-1"
+   "terminal_mapping": "M19"
   },
   {
    "ledger_id": "D6-3591-02",
    "source": "intake-3591 dive d08",
    "action": "Add hidden gate cases: a seeded shape/dtype/alignment generator whose seed and outputs are held by the evaluator (analogue of 20 public + 80 hidden), larger than the visible canary set, with a degeneracy check (distinct shapes, non-constant outputs, nonzero read set) before use; a keep needs the hidden set to pass.",
-   "terminal_mapping": "P10 / AKX-HIDDEN-CASES-1"
+   "terminal_mapping": "M19"
   },
   {
    "ledger_id": "D6-3591-03",
@@ -3734,7 +3659,7 @@ Two refinements from the cross-reference: the learned-prior arm in M13 is suppli
    "ledger_id": "D6-3591-04",
    "source": "intake-3591 dive d08",
    "action": "Content-address the task/case manifest: SHA-256 of each case table and generator revision in the acceptance file so results are comparable only within a revision.",
-   "terminal_mapping": "P10 / AKX-TASK-ACCEPTANCE-FILE-1"
+   "terminal_mapping": "M19"
   },
   {
    "ledger_id": "D6-3592-00",
@@ -3794,7 +3719,7 @@ Two refinements from the cross-reference: the learned-prior arm in M13 is suppli
    "ledger_id": "D6-3598-00",
    "source": "intake-3598 dive d12",
    "action": "GGUF-side reversible overlay loader for the Mubit patch: at load, read the patch (6,144 global row ids + BF16 deltas), keep them in a side table keyed by global PLE row, add delta to the dequantized gathered row in F32 at lookup time (no requantization of the 20.48B-param table), and swap in dequant+delta+requant copies of the four layer 36-39 tail tensors (1.05M params each) from a kept original. Row width 128...",
-   "terminal_mapping": "P14 / MEM-QWEN4-PLE-OVERLAY-PROBE-1"
+   "terminal_mapping": "decline: declined by the operator on 2026-12-06. The overlay loader costs one to three days of fork work and its result could only show that general ability holds, since recall cannot be checked without the authors fact set"
   },
   {
    "ledger_id": "D6-3598-01",
@@ -3908,7 +3833,7 @@ Two refinements from the cross-reference: the learned-prior arm in M13 is suppli
    "ledger_id": "D6-3608-00",
    "source": "intake-3608 dive w2c",
    "action": "Specify hidden gate cases as seeded generator output with the seed held by the evaluator outside the planner's reachable paths; require the same coverage spec as visible cases (>=50% non-tile-aligned, prime-biased extents, uniqueness of numel/attrs/value-range, inf/NaN/zero ranges), 4x the visible count, plus a degeneracy check.",
-   "terminal_mapping": "P10 / AKX-HIDDEN-CASES-1"
+   "terminal_mapping": "M19"
   },
   {
    "ledger_id": "D6-3608-01",
@@ -3920,7 +3845,7 @@ Two refinements from the cross-reference: the learned-prior arm in M13 is suppli
    "ledger_id": "D6-3609-00",
    "source": "intake-3609 dive w2c",
    "action": "Write the per-task acceptance file with a pre-declared 'allowed difference' (EXACT bits vs KLD/NMSE tier, write extents, permitted reduction-order change) and a fresh-copy replay: re-apply the candidate onto a pristine anchor tree with reference files byte-checked, then run the gate.",
-   "terminal_mapping": "P10 / AKX-TASK-ACCEPTANCE-FILE-1"
+   "terminal_mapping": "M19"
   },
   {
    "ledger_id": "D6-3609-01",
@@ -4064,7 +3989,7 @@ Two refinements from the cross-reference: the learned-prior arm in M13 is suppli
    "ledger_id": "D6-3623-00",
    "source": "intake-3623 dive w3d",
    "action": "Independent ability check for a GGUF PLE-patch overlay: patched vs unpatched Q8_0, same seeds, paired McNemar: our pinned full198 suite (n=198) plus IFEval 541 prompts or a >=200 slice and a code slice (>=100), plus KLD/top-p agreement on the 10,240-token run; add the EngramEdit-style six tasks only as a comparability row with n>=500 per task (their n=100 cannot resolve a 2-point loss).",
-   "terminal_mapping": "P14 / MEM-QWEN4-PLE-OVERLAY-PROBE-1"
+   "terminal_mapping": "decline: declined by the operator on 2026-12-06. The overlay loader costs one to three days of fork work and its result could only show that general ability holds, since recall cannot be checked without the authors fact set"
   },
   {
    "ledger_id": "D6-3624-00",
@@ -4082,13 +4007,13 @@ Two refinements from the cross-reference: the learned-prior arm in M13 is suppli
    "ledger_id": "D6-3626-00",
    "source": "intake-3626 dive w4a",
    "action": "Amend the numeric tier from a global NMSE / policy threshold to a per-element derived bound for the semantics-preserving kernels: compute in float64 the case result v and S_i = sum/terms/ (same data with /w/,/a/), accept /o-v/ <= B_i with B_i = (K_blocks+2) u32 S_i (worst-case, no zero-mean assumption; u32=2^-24) + u_out/v_i/, where u_out is the output format's unit roundoff (half-ulp store), plus a deterministic...",
-   "terminal_mapping": "P10 / AKX-NUMERIC-TIER-ELEMENT-BOUND-1"
+   "terminal_mapping": "M19"
   },
   {
    "ledger_id": "D6-3626-01",
    "source": "intake-3626 dive w4a",
    "action": "One-minute MI210 calibration run: on gfx90a, measure the signed accumulation error of fp16-input MFMA (16x16x16 f16, and the i8 variant for exactness) against float64 on same-sign positive inputs for K=256..16384, test whether the accumulator is biased toward zero (numoracle's truncation test) and fit block period b; and test flush of fp16 subnormal inputs. Decide from it whether the truncation charge...",
-   "terminal_mapping": "P10 / AKX-NUMERIC-TIER-ELEMENT-BOUND-1"
+   "terminal_mapping": "M19"
   },
   {
    "ledger_id": "D6-3627-00",
@@ -4689,8 +4614,8 @@ Two refinements from the cross-reference: the learned-prior arm in M13 is suppli
    "verbatim": "**9. Tacit Research, kernel-checked equivalence proofs for agent-optimized machine code** (tacitresearch.com/blog/proved-faster-machine-code/; operator-requested via @nathanrs post quoting @tacit_research, 2026-12-04). An agent rewrites the hottest Arm64 functions of a compiled program and proves a fixed statement in Lean. The statement says that on any call the original handles, the rewrite returns the same results, leaves memory the same and makes the same system calls. Lean's kernel then re-checks the proof against the exact bytes. Crypto code also gets a proved constant-time check, and a loader patches the binary at start only if the build matches. Reported on AWS Graviton4, against the best of several compiler builds: unzip 1.61x (CRC loop switched to the 8-byte CRC instruction after verifying the table), ICU 1.28x, libsignal 1.13x (1.33x average). Ten s2n-bignum routines run 1.04-1.34x; on top of the vendor's own fastest versions it adds a further 1.05-1.06x on five of them. Limits: single thread, no signals, one function at a time, Arm64 Linux only; x86 planned. Not GPU; Arm64 only for now.\n(Specifically: a fixed, pre-declared acceptance statement independent of the agent; a simulation-relation proof for loop rewrites with fallback into the original code; byte-pinned loading; these map onto AutoKernel acceptance as bitwise/KLD equivalence gates rather than Lean proofs.)\nValue: AutoKernel / INF-82 AKX acceptance design (pairs with TensorLean, KB intake-3453, and the Dec 5 HIP launch bitwise-equivalence write-up).\nExtract: the performance principles themselves — data layout, tiling, wavefront mapping, LDS use, fusion, quant packing and dispatch rules. Check: whether each principle works on the MI210 (gfx90a, CDNA2, wave64, 64 KB LDS, no FP8) or the Zen 5 EPYC CPU (AVX-512, NPS4).",
    "ts": "2026-12-06T10:09:20.362896Z",
    "disposition": "planned",
-   "plan_ref": "P10",
-   "reason": "Item 9: pre-declared acceptance file and byte pin; proof tooling declined."
+   "plan_ref": "M19",
+   "reason": "Item 9: the pre-declared acceptance file and byte pin are kept as monitor triggers, deferred on the operator caution of 2026-12-06 that AutoKernel may be retired or rescoped; proof tooling declined."
   },
   {
    "seq": 11,
@@ -4761,8 +4686,8 @@ Two refinements from the cross-reference: the learned-prior arm in M13 is suppli
    "verbatim": "**17. Mubit n-gram memory edit for Qwen4** (huggingface.co/MubitLabs/Mubit-Qwen4-35B-A3B-NGram-Memory-512; operator-requested via @rS_alonewolf post, 2026-12-05, plus his self-reply). It writes 512 novel enterprise CVE/policy facts into Qwen4's n-gram (PLE) table via a 9.74 MB sparse patch (safetensors, no pickle, trust_remote_code False). Reported on 1x H200 in BF16:\n- k=512: 100.0% canonical recall, 90.5% unseen-rephrase recall, 6/6 retention, off-topic KL median 0.00475 / p95 0.0313, 0 collisions. Standard additive weight editing: 68.4% / 25.4% / 2/6.\n- Selective 50-fact unlearning: 0.25 ms with 0 drift on the 462 retained facts, vs 94,107.8 ms for the baseline.\n- Author reply: the 100% figure also partially edits shared experts in the last 4 layers; the n-gram table alone gives 92% recall, 6/6 retention and 0.31 ms deletion.\nBF16 transformers only (56.8B params incl. table, 113.65 GB).\nValue: MemRL / knowledge-refresh lane (epyc-orchestrator memory) on the Qwen4 slot. The PLE table is already a host-resident lookup in your stack, so a GGUF-side patch loader is plausible. Needs an independent check that general ability really holds (the 6/6 retention suite is small).",
    "ts": "2026-12-06T10:09:20.362896Z",
    "disposition": "planned",
-   "plan_ref": "P14",
-   "reason": "Item 17: overlay loader with the independent ability check the operator asked for; recall check in M6."
+   "plan_ref": "M6",
+   "reason": "Item 17: the overlay loader was declined by the operator on 2026-12-06; the fact-set and recall check stay as the Mubit monitor."
   },
   {
    "seq": 19,
@@ -5263,29 +5188,15 @@ Two refinements from the cross-reference: the learned-prior arm in M13 is suppli
   },
   "D6-3585-00": {
    "required_outcome": "Add a per-kernel-task acceptance file (pre-declared, hash-pinned before the planner runs): equivalence tier EXACT (bitwise on a named case-set hash) or NUMERIC (KLD/NMSE thresholds), permitted change (work split/traversal only vs reduction-order change), output write extents, allowed dispatched kernels/library calls, and the significance rule; the keep gate refuses if the file hash at keep differs from the hash...",
-   "review_status": "preserved",
-   "review_basis": "The box asks for the same measurement or change as this row and its done-when names the deciding evidence; packet P10 review gives the gap and conditions. Dive reason: Design/gate work only, allowed under op-ak-hold (launch-only). Needs a read on the host of loop/gates.py and human_only_paths.yaml to place it.",
-   "task_refs": [
-    {
-     "owner": "handoffs/active/autokernel-akx-program.md",
-     "task_id": "AKX-TASK-ACCEPTANCE-FILE-1",
-     "task_text": "- [ ] **AKX-TASK-ACCEPTANCE-FILE-1** [non-inference] Add a per-kernel-task acceptance file that is written and hash-pinned before a candidate exists and that the keep gate checks: equivalence tier (exact bytes on a named case-set hash, or numeric with stated thresholds), permitted change class, output write extents, allowed dispatched kernels and library calls, case-table digests and the significance rule; the gate refuses a keep when the file hash differs from the hash recorded at task start, and replays the candidate on a pristine anchor tree.",
-     "acceptance": "acceptance files exist for the 8 ops of the canary box, a replay of the recorded MI210 champion receipt (211 cases) through the gate with those files gives zero false rejects, and seeded candidates that edit the acceptance file, edit a reference file, or change reduction order under an exact-tier file are each refused, all in a unit test."
-    }
-   ]
+   "review_status": "closed-with-basis",
+   "review_basis": "No task now. Trigger: the AutoKernel retirement-or-rescope decision keeps an automated or agent candidate author, or any search loop resumes; then file the six checks in the order acceptance file, byte pin, hidden cases, allowlist, address rotation, element bound (the last after the numeric classes land). Operator caution of 2026-12-06: AutoKernel may be retired further or rescoped. These six only pay off if an automated author remains; the two boxes kept as immediate and the two Dec 5 numerics boxes are useful for hand-written kernels too. Dive reason: Design/gate work only, allowed under op-ak-hold (launch-only). Needs a read on the host of loop/gates.py and human_only_paths.yaml to place it.",
+   "task_refs": []
   },
   "D6-3585-01": {
    "required_outcome": "Byte-pin the timed artifact: record sha256 of the HIP code object / libggml-hip / CPU shared object in both the correctness leg and the timing leg of a keep, and refuse a keep when they differ or when the digest is missing.",
-   "review_status": "preserved",
-   "review_basis": "The box asks for the same measurement or change as this row and its done-when names the deciding evidence; packet P10 review gives the gap and conditions. Dive reason: Cheap, offline replay; no loop launch.",
-   "task_refs": [
-    {
-     "owner": "handoffs/active/autokernel-akx-program.md",
-     "task_id": "AKX-ARTIFACT-BYTE-PIN-1",
-     "task_text": "- [ ] **AKX-ARTIFACT-BYTE-PIN-1** [non-inference] Record the sha256 of the timed artifact (HIP code object or shared library, CPU shared object) in both the correctness leg and the timing leg of a keep and refuse a keep when the digests differ or one is missing; report how many recorded keeps already satisfy this.",
-     "acceptance": "a unit test refuses a keep whose two digests differ or are absent, and a replay over the 117 recorded keeps reports the count with both digests present and equal."
-    }
-   ]
+   "review_status": "closed-with-basis",
+   "review_basis": "No task now. Trigger: the AutoKernel retirement-or-rescope decision keeps an automated or agent candidate author, or any search loop resumes; then file the six checks in the order acceptance file, byte pin, hidden cases, allowlist, address rotation, element bound (the last after the numeric classes land). Operator caution of 2026-12-06: AutoKernel may be retired further or rescoped. These six only pay off if an automated author remains; the two boxes kept as immediate and the two Dec 5 numerics boxes are useful for hand-written kernels too. Dive reason: Cheap, offline replay; no loop launch.",
+   "task_refs": []
   },
   "D6-3585-02": {
    "required_outcome": "Record the guarded-fast-path-with-fallback pattern in the planner seeds: specialize on a runtime precondition (alignment, shape class, table validity, aliasing) and jump to the incumbent path when it fails, so the incumbent stays the semantic reference.",
@@ -5339,42 +5250,21 @@ Two refinements from the cross-reference: the learned-prior arm in M13 is suppli
   },
   "D6-3591-00": {
    "required_outcome": "Add timing with rotated input addresses and base-pointer alignments to op-level perf mode (the screen before serving A/B): allocate a pool of input copies larger than L2/L3 (MI210 L2 8 MB; Zen 5 32 MB L3 per CCD) and cycle copies per iteration; report paired median with and without rotation.",
-   "review_status": "preserved",
-   "review_basis": "The box asks for the same measurement or change as this row and its done-when names the deciding evidence; packet P10 review gives the gap and conditions. Dive reason: Needs a host run but is not an AK loop launch; consistent with op-ak-hold (launch-only).",
-   "task_refs": [
-    {
-     "owner": "handoffs/active/autokernel-akx-program.md",
-     "task_id": "AKX-ADDR-ROTATION-TIMING-1",
-     "task_text": "- [ ] **AKX-ADDR-ROTATION-TIMING-1** [inference] Add input-address and base-alignment rotation to op-level timing (a pool of input copies larger than the cache, cycled per iteration, and base offsets of 0, 4, 16 and 64 bytes) and measure whether fixed-buffer timing flatters any of the 8 canary-box ops on MI210 and Zen 5.",
-     "acceptance": "a JSON receipt holds, for each of the 8 ops on each device, the paired median of the champion timed against itself with fixed and with rotated buffers and the A/A noise, flags every op whose median moves by more than the A/A noise, and shows the canary cases pass at all four base offsets. Stop rule: model none (op-level) · build Super-Champion 97163a1a5 · metric median op time fixed vs rotated (descriptive) · question: does fixed-address timing bias the op-level screen · effect vs error: unknown; compare against the measured A/A noise of each op · checkpoints: MI210 ops, then Zen 5 ops · stop on answer: no op beyond A/A noise on a device closes that device with rotation left optional · futility: none"
-    }
-   ]
+   "review_status": "closed-with-basis",
+   "review_basis": "No task now. Trigger: the AutoKernel retirement-or-rescope decision keeps an automated or agent candidate author, or any search loop resumes; then file the six checks in the order acceptance file, byte pin, hidden cases, allowlist, address rotation, element bound (the last after the numeric classes land). Operator caution of 2026-12-06: AutoKernel may be retired further or rescoped. These six only pay off if an automated author remains; the two boxes kept as immediate and the two Dec 5 numerics boxes are useful for hand-written kernels too. Dive reason: Needs a host run but is not an AK loop launch; consistent with op-ak-hold (launch-only).",
+   "task_refs": []
   },
   "D6-3591-01": {
    "required_outcome": "Banned-call and dispatch allowlist scan per kernel task: record dispatched kernel symbols (GPU: roctracer/rocprof kernel names; CPU: nm -u and call-target diff) during the correctness and timed legs and fail if a candidate adds library GEMM/attention routes (rocBLAS, hipBLASLt, AITER, MIOpen), host copies or synchronizations in the timed region, or reuses the incumbent kernel, unless the task's acceptance file...",
-   "review_status": "preserved",
-   "review_basis": "The box asks for the same measurement or change as this row and its done-when names the deciding evidence; packet P10 review gives the gap and conditions. Dive reason: Design plus fixtures; no loop launch.",
-   "task_refs": [
-    {
-     "owner": "handoffs/active/autokernel-akx-program.md",
-     "task_id": "AKX-DISPATCH-ALLOWLIST-SCAN-1",
-     "task_text": "- [ ] **AKX-DISPATCH-ALLOWLIST-SCAN-1** [non-inference] Record the dispatched kernel symbols and library call targets of a candidate in the correctness and timed legs and fail a keep when it adds a vendor library route, a host copy or synchronization in the timed region, or reuse of the incumbent kernel, unless the task acceptance file allows it.",
-     "acceptance": "three seeded cheat fixtures (candidate calls a vendor BLAS route, candidate computes on the host with a copy back, candidate memoizes on the source pointer) are all flagged and current champions raise zero flags, in a test that runs without launching the search loop."
-    }
-   ]
+   "review_status": "closed-with-basis",
+   "review_basis": "No task now. Trigger: the AutoKernel retirement-or-rescope decision keeps an automated or agent candidate author, or any search loop resumes; then file the six checks in the order acceptance file, byte pin, hidden cases, allowlist, address rotation, element bound (the last after the numeric classes land). Operator caution of 2026-12-06: AutoKernel may be retired further or rescoped. These six only pay off if an automated author remains; the two boxes kept as immediate and the two Dec 5 numerics boxes are useful for hand-written kernels too. Dive reason: Design plus fixtures; no loop launch.",
+   "task_refs": []
   },
   "D6-3591-02": {
    "required_outcome": "Add hidden gate cases: a seeded shape/dtype/alignment generator whose seed and outputs are held by the evaluator (analogue of 20 public + 80 hidden), larger than the visible canary set, with a degeneracy check (distinct shapes, non-constant outputs, nonzero read set) before use; a keep needs the hidden set to pass.",
-   "review_status": "preserved",
-   "review_basis": "The box asks for the same measurement or change as this row and its done-when names the deciding evidence; packet P10 review gives the gap and conditions. Dive reason: Offline design, allowed under the hold.",
-   "task_refs": [
-    {
-     "owner": "handoffs/active/autokernel-akx-program.md",
-     "task_id": "AKX-HIDDEN-CASES-1",
-     "task_text": "- [ ] **AKX-HIDDEN-CASES-1** [non-inference] Add hidden gate cases produced by a seeded shape, dtype and alignment generator whose seed and outputs are stored outside every path a planner can read, at four times the visible case count with the same coverage rules and a degeneracy check, and require them to pass for a keep.",
-     "acceptance": "hidden sets exist for the 8 ops of the canary box, champions pass them with zero false rejects, the seeded boundary and race faults are caught on the hidden set at a rate at least equal to the visible set, the generator rejects degenerate sets (repeated shapes, constant outputs, empty read set), and a test shows the planner sandbox cannot read the seed."
-    }
-   ]
+   "review_status": "closed-with-basis",
+   "review_basis": "No task now. Trigger: the AutoKernel retirement-or-rescope decision keeps an automated or agent candidate author, or any search loop resumes; then file the six checks in the order acceptance file, byte pin, hidden cases, allowlist, address rotation, element bound (the last after the numeric classes land). Operator caution of 2026-12-06: AutoKernel may be retired further or rescoped. These six only pay off if an automated author remains; the two boxes kept as immediate and the two Dec 5 numerics boxes are useful for hand-written kernels too. Dive reason: Offline design, allowed under the hold.",
+   "task_refs": []
   },
   "D6-3591-03": {
    "required_outcome": "Scoring: keep S as is (identical to the CANN difference form; descriptive_only); add a compute term to Tsol for compute-bound MFMA/AVX-512 ops (max over bytes/BW and flops/peak, as the six-unit max in T_HW) before using S on prefill GEMMs; keep the tripwire's hold-not-reject on beyond-limit results (cap and attribution review analogue).",
@@ -5384,16 +5274,9 @@ Two refinements from the cross-reference: the learned-prior arm in M13 is suppli
   },
   "D6-3591-04": {
    "required_outcome": "Content-address the task/case manifest: SHA-256 of each case table and generator revision in the acceptance file so results are comparable only within a revision.",
-   "review_status": "preserved",
-   "review_basis": "The box asks for the same measurement or change as this row and its done-when names the deciding evidence; packet P10 review gives the gap and conditions. Dive reason: Covered by the acceptance-file task.",
-   "task_refs": [
-    {
-     "owner": "handoffs/active/autokernel-akx-program.md",
-     "task_id": "AKX-TASK-ACCEPTANCE-FILE-1",
-     "task_text": "- [ ] **AKX-TASK-ACCEPTANCE-FILE-1** [non-inference] Add a per-kernel-task acceptance file that is written and hash-pinned before a candidate exists and that the keep gate checks: equivalence tier (exact bytes on a named case-set hash, or numeric with stated thresholds), permitted change class, output write extents, allowed dispatched kernels and library calls, case-table digests and the significance rule; the gate refuses a keep when the file hash differs from the hash recorded at task start, and replays the candidate on a pristine anchor tree.",
-     "acceptance": "acceptance files exist for the 8 ops of the canary box, a replay of the recorded MI210 champion receipt (211 cases) through the gate with those files gives zero false rejects, and seeded candidates that edit the acceptance file, edit a reference file, or change reduction order under an exact-tier file are each refused, all in a unit test."
-    }
-   ]
+   "review_status": "closed-with-basis",
+   "review_basis": "No task now. Trigger: the AutoKernel retirement-or-rescope decision keeps an automated or agent candidate author, or any search loop resumes; then file the six checks in the order acceptance file, byte pin, hidden cases, allowlist, address rotation, element bound (the last after the numeric classes land). Operator caution of 2026-12-06: AutoKernel may be retired further or rescoped. These six only pay off if an automated author remains; the two boxes kept as immediate and the two Dec 5 numerics boxes are useful for hand-written kernels too. Dive reason: Covered by the acceptance-file task.",
+   "task_refs": []
   },
   "D6-3592-00": {
    "required_outcome": "Host check then paired A/B of the hnorm fix on the Qwen4-35B-A3B MTP path: git merge-base --is-ancestor 0a069810 HEAD; if absent cherry-pick the 2-hunk diff onto the fork's qwen4exp.cpp (fork graph_mtp near qwen4exp.cpp:596 per speculative-decoding.md:L30) and run old vs new on MI210 (Q8_0, np=1) and Zen 5 48T (Q8_0, same as Chain #86), reporting acceptance per draft position (pos1/pos2/pos3) plus 0 token diffs...",
@@ -5493,16 +5376,9 @@ Two refinements from the cross-reference: the learned-prior arm in M13 is suppli
   },
   "D6-3598-00": {
    "required_outcome": "GGUF-side reversible overlay loader for the Mubit patch: at load, read the patch (6,144 global row ids + BF16 deltas), keep them in a side table keyed by global PLE row, add delta to the dequantized gathered row in F32 at lookup time (no requantization of the 20.48B-param table), and swap in dequant+delta+requant copies of the four layer 36-39 tail tensors (1.05M params each) from a kept original. Row width 128...",
-   "review_status": "preserved",
-   "review_basis": "The box asks for the same measurement or change as this row and its done-when names the deciding evidence; packet P14 review gives the gap and conditions. Dive reason: Cheap CPU-only loader plus KLD/ability check on existing eval harness; recall validation is gated on the authors releasing facts. Low priority behind the Qwen4 bring-up (QWEN4-35B-MI210-CPU-BRINGUP-AND-KLD-1, model-evaluation-queue.md:233).",
-   "task_refs": [
-    {
-     "owner": "handoffs/active/memory-program.md",
-     "task_id": "MEM-QWEN4-PLE-OVERLAY-PROBE-1",
-     "task_text": "- [ ] **MEM-QWEN4-PLE-OVERLAY-PROBE-1** [inference] Build a reversible load-time overlay for a sparse patch of Qwen4's n-gram table on the GGUF path (delta added to the gathered row at lookup, originals kept), apply the public 512-fact patch to Qwen4-35B-A3B Q8_0, and run an independent general-ability check of patched against unpatched.",
-     "acceptance": "a JSON receipt confirms the GGUF row index equals the patch's global row id on 10 probed rows, gives KLD and top-token agreement of patched vs unpatched on the 10,240-token reference run for table-only, tail-only and both arms, and paired McNemar results on the pinned 198-item suite plus an instruction-following slice (n >= 200) and a code slice (n >= 100) with the same seeds, with a verdict: overlay is safe to evaluate further, or not. Stop rule: model Qwen4-35B-A3B Q8_0 · build the bring-up build plus the overlay · metric paired accuracy difference and KLD (lower is safer) · question: does the patch leave general ability intact on our quantized model · effect vs error: n=198 paired resolves a loss of about 5 points; the card reports off-topic KL median 0.00475 · checkpoints: row-index check, KLD run, then the paired suites · stop on answer: no arm loses more than 2 points and KLD median within 10x of the card · futility: any arm losing more than 2 points on the 198-item suite stops"
-    }
-   ]
+   "review_status": "closed-with-basis",
+   "review_basis": "declined by the operator on 2026-12-06. The overlay loader costs one to three days of fork work and its result could only show that general ability holds, since recall cannot be checked without the authors fact set Dive reason: Cheap CPU-only loader plus KLD/ability check on existing eval harness; recall validation is gated on the authors releasing facts. Low priority behind the Qwen4 bring-up (QWEN4-35B-MI210-CPU-BRINGUP-AND-KLD-1, model-evaluation-queue.md:233).",
+   "task_refs": []
   },
   "D6-3598-01": {
    "required_outcome": "Ask Mubit for the 512-fact set, prompts, rephrases, baseline definition and the table-only (92%) patch; read EngramEdit (arXiv 2610.10533) as the independent method comparison.",
@@ -5670,16 +5546,9 @@ Two refinements from the cross-reference: the learned-prior arm in M13 is suppli
   },
   "D6-3608-00": {
    "required_outcome": "Specify hidden gate cases as seeded generator output with the seed held by the evaluator outside the planner's reachable paths; require the same coverage spec as visible cases (>=50% non-tile-aligned, prime-biased extents, uniqueness of numel/attrs/value-range, inf/NaN/zero ranges), 4x the visible count, plus a degeneracy check.",
-   "review_status": "preserved",
-   "review_basis": "The box asks for the same measurement or change as this row and its done-when names the deciding evidence; packet P10 review gives the gap and conditions. Dive reason: Design/offline only; op-ak-hold is launch-only.",
-   "task_refs": [
-    {
-     "owner": "handoffs/active/autokernel-akx-program.md",
-     "task_id": "AKX-HIDDEN-CASES-1",
-     "task_text": "- [ ] **AKX-HIDDEN-CASES-1** [non-inference] Add hidden gate cases produced by a seeded shape, dtype and alignment generator whose seed and outputs are stored outside every path a planner can read, at four times the visible case count with the same coverage rules and a degeneracy check, and require them to pass for a keep.",
-     "acceptance": "hidden sets exist for the 8 ops of the canary box, champions pass them with zero false rejects, the seeded boundary and race faults are caught on the hidden set at a rate at least equal to the visible set, the generator rejects degenerate sets (repeated shapes, constant outputs, empty read set), and a test shows the planner sandbox cannot read the seed."
-    }
-   ]
+   "review_status": "closed-with-basis",
+   "review_basis": "No task now. Trigger: the AutoKernel retirement-or-rescope decision keeps an automated or agent candidate author, or any search loop resumes; then file the six checks in the order acceptance file, byte pin, hidden cases, allowlist, address rotation, element bound (the last after the numeric classes land). Operator caution of 2026-12-06: AutoKernel may be retired further or rescoped. These six only pay off if an automated author remains; the two boxes kept as immediate and the two Dec 5 numerics boxes are useful for hand-written kernels too. Dive reason: Design/offline only; op-ak-hold is launch-only.",
+   "task_refs": []
   },
   "D6-3608-01": {
    "required_outcome": "Add a score-above-bound review rule already matched by BOUND-AUDIT; no new work.",
@@ -5689,16 +5558,9 @@ Two refinements from the cross-reference: the learned-prior arm in M13 is suppli
   },
   "D6-3609-00": {
    "required_outcome": "Write the per-task acceptance file with a pre-declared 'allowed difference' (EXACT bits vs KLD/NMSE tier, write extents, permitted reduction-order change) and a fresh-copy replay: re-apply the candidate onto a pristine anchor tree with reference files byte-checked, then run the gate.",
-   "review_status": "preserved",
-   "review_basis": "The box asks for the same measurement or change as this row and its done-when names the deciding evidence; packet P10 review gives the gap and conditions. Dive reason: Pattern transfer only; offline gate work allowed under op-ak-hold.",
-   "task_refs": [
-    {
-     "owner": "handoffs/active/autokernel-akx-program.md",
-     "task_id": "AKX-TASK-ACCEPTANCE-FILE-1",
-     "task_text": "- [ ] **AKX-TASK-ACCEPTANCE-FILE-1** [non-inference] Add a per-kernel-task acceptance file that is written and hash-pinned before a candidate exists and that the keep gate checks: equivalence tier (exact bytes on a named case-set hash, or numeric with stated thresholds), permitted change class, output write extents, allowed dispatched kernels and library calls, case-table digests and the significance rule; the gate refuses a keep when the file hash differs from the hash recorded at task start, and replays the candidate on a pristine anchor tree.",
-     "acceptance": "acceptance files exist for the 8 ops of the canary box, a replay of the recorded MI210 champion receipt (211 cases) through the gate with those files gives zero false rejects, and seeded candidates that edit the acceptance file, edit a reference file, or change reduction order under an exact-tier file are each refused, all in a unit test."
-    }
-   ]
+   "review_status": "closed-with-basis",
+   "review_basis": "No task now. Trigger: the AutoKernel retirement-or-rescope decision keeps an automated or agent candidate author, or any search loop resumes; then file the six checks in the order acceptance file, byte pin, hidden cases, allowlist, address rotation, element bound (the last after the numeric classes land). Operator caution of 2026-12-06: AutoKernel may be retired further or rescoped. These six only pay off if an automated author remains; the two boxes kept as immediate and the two Dec 5 numerics boxes are useful for hand-written kernels too. Dive reason: Pattern transfer only; offline gate work allowed under op-ak-hold.",
+   "task_refs": []
   },
   "D6-3609-01": {
    "required_outcome": "Do not pursue Lean/proof tooling for HIP/AVX-512 numeric kernels on the strength of this paper.",
@@ -5917,16 +5779,9 @@ Two refinements from the cross-reference: the learned-prior arm in M13 is suppli
   },
   "D6-3623-00": {
    "required_outcome": "Independent ability check for a GGUF PLE-patch overlay: patched vs unpatched Q8_0, same seeds, paired McNemar: our pinned full198 suite (n=198) plus IFEval 541 prompts or a >=200 slice and a code slice (>=100), plus KLD/top-p agreement on the 10,240-token run; add the EngramEdit-style six tasks only as a comparability row with n>=500 per task (their n=100 cannot resolve a 2-point loss).",
-   "review_status": "preserved",
-   "review_basis": "The box asks for the same measurement or change as this row and its done-when names the deciding evidence; packet P14 review gives the gap and conditions. Dive reason: Gated behind QWEN4 bring-up; no new harness needed.",
-   "task_refs": [
-    {
-     "owner": "handoffs/active/memory-program.md",
-     "task_id": "MEM-QWEN4-PLE-OVERLAY-PROBE-1",
-     "task_text": "- [ ] **MEM-QWEN4-PLE-OVERLAY-PROBE-1** [inference] Build a reversible load-time overlay for a sparse patch of Qwen4's n-gram table on the GGUF path (delta added to the gathered row at lookup, originals kept), apply the public 512-fact patch to Qwen4-35B-A3B Q8_0, and run an independent general-ability check of patched against unpatched.",
-     "acceptance": "a JSON receipt confirms the GGUF row index equals the patch's global row id on 10 probed rows, gives KLD and top-token agreement of patched vs unpatched on the 10,240-token reference run for table-only, tail-only and both arms, and paired McNemar results on the pinned 198-item suite plus an instruction-following slice (n >= 200) and a code slice (n >= 100) with the same seeds, with a verdict: overlay is safe to evaluate further, or not. Stop rule: model Qwen4-35B-A3B Q8_0 · build the bring-up build plus the overlay · metric paired accuracy difference and KLD (lower is safer) · question: does the patch leave general ability intact on our quantized model · effect vs error: n=198 paired resolves a loss of about 5 points; the card reports off-topic KL median 0.00475 · checkpoints: row-index check, KLD run, then the paired suites · stop on answer: no arm loses more than 2 points and KLD median within 10x of the card · futility: any arm losing more than 2 points on the 198-item suite stops"
-    }
-   ]
+   "review_status": "closed-with-basis",
+   "review_basis": "declined by the operator on 2026-12-06. The overlay loader costs one to three days of fork work and its result could only show that general ability holds, since recall cannot be checked without the authors fact set Dive reason: Gated behind QWEN4 bring-up; no new harness needed.",
+   "task_refs": []
   },
   "D6-3624-00": {
    "required_outcome": "Add the 'gfx90a fp16/bf16 MFMA flushes denormals; never encode data as fp16 denormals; P<2^-14 also flushes' rule to the kernel keep-gate checklist, citing the PyTorch note and the EXL3 proof.",
@@ -5956,29 +5811,15 @@ Two refinements from the cross-reference: the learned-prior arm in M13 is suppli
   },
   "D6-3626-00": {
    "required_outcome": "Amend the numeric tier from a global NMSE / policy threshold to a per-element derived bound for the semantics-preserving kernels: compute in float64 the case result v and S_i = sum/terms/ (same data with /w/,/a/), accept /o-v/ <= B_i with B_i = (K_blocks+2) u32 S_i (worst-case, no zero-mean assumption; u32=2^-24) + u_out/v_i/, where u_out is the output format's unit roundoff (half-ulp store), plus a deterministic...",
-   "review_status": "preserved",
-   "review_basis": "The box asks for the same measurement or change as this row and its done-when names the deciding evidence; packet P10 review gives the gap and conditions. Dive reason: Closed-form, no new dependency, a few dozen lines on the host; replaces rather than adds a tier.",
-   "task_refs": [
-    {
-     "owner": "handoffs/active/autokernel-akx-program.md",
-     "task_id": "AKX-NUMERIC-TIER-ELEMENT-BOUND-1",
-     "task_text": "- [ ] **AKX-NUMERIC-TIER-ELEMENT-BOUND-1** [inference] Add a per-element error bound to the numeric tier for semantics-preserving kernels (allowed error proportional to the sum of absolute terms and the accumulation length, computed in float64 per output element) with a headroom ratio in the receipt, and calibrate it with a short MI210 run that measures fp16-input MFMA accumulation error and bias against float64 on same-sign inputs for lengths 256 to 16384.",
-     "acceptance": "the numeric-tier runner reports per case the worst element's error over its bound next to the existing global score, a planted one-column tail-mask fault that passes the global NMSE threshold fails the per-element bound in a test, champions pass with zero false rejects on the existing case set, and a calibration JSON from MI210 records accumulation error against length, whether the accumulator is biased toward zero, and the fitted bound constant. Stop rule: model none (op-level) · build Super-Champion 97163a1a5 · metric worst-element error over bound (must stay <= 1 for champions) · question: does a derived per-element bound catch faults the global score passes without rejecting champions · effect vs error: deterministic given the calibration constant · checkpoints: calibration run, champions replay, planted fault · stop on answer: zero false rejects and the planted fault caught · futility: if champions exceed the bound after calibration, record the measured constant and keep the global tier"
-    }
-   ]
+   "review_status": "closed-with-basis",
+   "review_basis": "No task now. Trigger: the AutoKernel retirement-or-rescope decision keeps an automated or agent candidate author, or any search loop resumes; then file the six checks in the order acceptance file, byte pin, hidden cases, allowlist, address rotation, element bound (the last after the numeric classes land). Operator caution of 2026-12-06: AutoKernel may be retired further or rescoped. These six only pay off if an automated author remains; the two boxes kept as immediate and the two Dec 5 numerics boxes are useful for hand-written kernels too. Dive reason: Closed-form, no new dependency, a few dozen lines on the host; replaces rather than adds a tier.",
+   "task_refs": []
   },
   "D6-3626-01": {
    "required_outcome": "One-minute MI210 calibration run: on gfx90a, measure the signed accumulation error of fp16-input MFMA (16x16x16 f16, and the i8 variant for exactness) against float64 on same-sign positive inputs for K=256..16384, test whether the accumulator is biased toward zero (numoracle's truncation test) and fit block period b; and test flush of fp16 subnormal inputs. Decide from it whether the truncation charge...",
-   "review_status": "preserved",
-   "review_basis": "The box asks for the same measurement or change as this row and its done-when names the deciding evidence; packet P10 review gives the gap and conditions. Dive reason: MI210 behaviour is NOT-FOUND-IN-SOURCE; the paper only reports sm_120 and sm_80 (b=16 and b=8).",
-   "task_refs": [
-    {
-     "owner": "handoffs/active/autokernel-akx-program.md",
-     "task_id": "AKX-NUMERIC-TIER-ELEMENT-BOUND-1",
-     "task_text": "- [ ] **AKX-NUMERIC-TIER-ELEMENT-BOUND-1** [inference] Add a per-element error bound to the numeric tier for semantics-preserving kernels (allowed error proportional to the sum of absolute terms and the accumulation length, computed in float64 per output element) with a headroom ratio in the receipt, and calibrate it with a short MI210 run that measures fp16-input MFMA accumulation error and bias against float64 on same-sign inputs for lengths 256 to 16384.",
-     "acceptance": "the numeric-tier runner reports per case the worst element's error over its bound next to the existing global score, a planted one-column tail-mask fault that passes the global NMSE threshold fails the per-element bound in a test, champions pass with zero false rejects on the existing case set, and a calibration JSON from MI210 records accumulation error against length, whether the accumulator is biased toward zero, and the fitted bound constant. Stop rule: model none (op-level) · build Super-Champion 97163a1a5 · metric worst-element error over bound (must stay <= 1 for champions) · question: does a derived per-element bound catch faults the global score passes without rejecting champions · effect vs error: deterministic given the calibration constant · checkpoints: calibration run, champions replay, planted fault · stop on answer: zero false rejects and the planted fault caught · futility: if champions exceed the bound after calibration, record the measured constant and keep the global tier"
-    }
-   ]
+   "review_status": "closed-with-basis",
+   "review_basis": "No task now. Trigger: the AutoKernel retirement-or-rescope decision keeps an automated or agent candidate author, or any search loop resumes; then file the six checks in the order acceptance file, byte pin, hidden cases, allowlist, address rotation, element bound (the last after the numeric classes land). Operator caution of 2026-12-06: AutoKernel may be retired further or rescoped. These six only pay off if an automated author remains; the two boxes kept as immediate and the two Dec 5 numerics boxes are useful for hand-written kernels too. Dive reason: MI210 behaviour is NOT-FOUND-IN-SOURCE; the paper only reports sm_120 and sm_80 (b=16 and b=8).",
+   "task_refs": []
   },
   "D6-3627-00": {
    "required_outcome": "Amend the independent ability check of the GGUF n-gram/PLE patch overlay (d12 Probe 2 / w3d item 3) to add five measurements it does not yet name: (a) full-answer decode scoring, not first-token rank, with strict EM and boundary-aware hit reported separately; (b) at least two unseen paraphrase forms per fact, scored per arm tail-only / table-only / both; (c) a same-relation unwritten-entity control set (n>=50,...",
@@ -6026,8 +5867,8 @@ Two refinements from the cross-reference: the learned-prior arm in M13 is suppli
     {
      "owner": "handoffs/active/kernel-champion-and-promotion.md",
      "task_id": "QWEN4-HC-CHAIN-FUSION-SIZING-1",
-     "task_text": "- [ ] **QWEN4-HC-CHAIN-FUSION-SIZING-1** [non-inference] Size the gfx90a substitute for PDL on the Qwen4 hyper-connection chain (combine+norm, down+SiLU, up+gate mix, router GEMM): microbenchmark a two-kernel dependent chain vs the fused kernel under HIP-graph replay to get the per-boundary cost in us, and in the fused or persistent kernel issue the next stage's weight loads before the barrier; ROCm 6.2 has no programmatic-launch attribute, so fusion or persistent-kernel prefetch is the only route (`intake-3513`, `intake-3567`).",
-     "acceptance": "A microbench JSON reports the per-boundary cost in us with n on the MI210, and the box closes at the first gate if that cost is below 1 us; otherwise it names the fused/prefetch prototype result against the current chain."
+     "task_text": "- [ ] **QWEN4-HC-CHAIN-FUSION-SIZING-1** [inference] Size the gfx90a substitute for PDL on the Qwen4 hyper-connection chain (combine+norm, down+SiLU, up+gate mix, router GEMM): microbenchmark a two-kernel dependent chain vs the fused kernel under HIP-graph replay to get the per-boundary cost in us, and in the fused or persistent kernel issue the next stage's weight loads before the barrier; ROCm 6.2 has no programmatic-launch attribute, so fusion or persistent-kernel prefetch is the only route (`intake-3513`, `intake-3567`).",
+     "acceptance": "A microbench JSON reports the per-boundary cost in us with n on the MI210, and the box closes at the first gate if that cost is below 1 us; otherwise it names the fused/prefetch prototype result against the current chain. Stop rule: stop-on-answer when the per-boundary cost is measured on Qwen4-35B-A3B chain shapes with an experimental HIP build; stop-on-futility below 1 us per boundary."
     }
    ]
   },
@@ -6051,8 +5892,8 @@ Two refinements from the cross-reference: the learned-prior arm in M13 is suppli
     {
      "owner": "handoffs/active/model-evaluation-queue.md",
      "task_id": "QWEN4-MTP-EHPROJ-PR33702-PORT-1",
-     "task_text": "- [ ] **QWEN4-MTP-EHPROJ-PR33702-PORT-1** [non-inference] Forward-port llama.cpp PR #33702 (merge `a105b1924`; the MTP eh_proj input becomes one 2D matmul in `src/models/qwen4exp.cpp`, model-graph code only) as one commit on a lane branch cut from `champion/llama-cpp`, entering the candidate only by a merge into `champion/llama-cpp` (which resets its gates); v11, v12-unified and the S1 hip-fuse branch all lack it (`intake-3520`).",
-     "acceptance": "The commit is on the lane branch cut from `champion/llama-cpp`, test-llama-archs for qwen4exp passes on CPU and the HIP build, greedy text with MTP on is identical before and after, and pp2048 with MTP on vs off is recorded on the MI210 and CPU 24T."
+     "task_text": "- [ ] **QWEN4-MTP-EHPROJ-PR33702-PORT-1** [inference] Forward-port llama.cpp PR #33702 (merge `a105b1924`; the MTP eh_proj input becomes one 2D matmul in `src/models/qwen4exp.cpp`, model-graph code only) as one commit on a lane branch cut from `champion/llama-cpp`, entering the candidate only by a merge into `champion/llama-cpp` (which resets its gates); v11, v12-unified and the S1 hip-fuse branch all lack it (`intake-3520`).",
+     "acceptance": "The commit is on the lane branch cut from `champion/llama-cpp`, test-llama-archs for qwen4exp passes on CPU and the HIP build, greedy text with MTP on is identical before and after, and pp2048 with MTP on vs off is recorded on the MI210 and CPU 24T. Stop rule: stop-on-answer when the four checks are recorded for the Qwen4-35B-A3B Q8_0 GGUF; stop-on-futility if greedy text differs with MTP on, in which case the port is reverted."
     }
    ]
   },
@@ -6088,8 +5929,8 @@ Two refinements from the cross-reference: the learned-prior arm in M13 is suppli
     {
      "owner": "handoffs/active/cpu-decode-roofline-program.md",
      "task_id": "CPU-FA-SPLITKV-NTH-INVARIANT-1",
-     "task_text": "- [ ] **CPU-FA-SPLITKV-NTH-INVARIANT-1** [non-inference] If the determinism probe confirms nth-dependent bytes, prototype an nth-independent CPU flash-attention split-KV on a lane branch cut from `champion/llama-cpp`, entering the candidate only by a merge into `champion/llama-cpp` (which resets its gates): a fixed chunk count (for example 192, divisible by 24/48/96) or fixed chunk length merged in chunk order, replacing `ceil(kv_active/nth)` (`ops.cpp:14105 @ 32a68f0`), gated by identical logits md5 at 24T/48T/96T and decode within -1% of the current split-KV (`intake-3517`).",
-     "acceptance": "On the lane branch, logits md5 is identical at 24T/48T/96T on a d32k case and an MTP verify case, test-fa-rowexact passes, and tg is within -1% of the current split-KV per lane (ABBA n>=3), or the box closes with the probe's all-match verdict."
+     "task_text": "- [ ] **CPU-FA-SPLITKV-NTH-INVARIANT-1** [inference] If the determinism probe confirms nth-dependent bytes, prototype an nth-independent CPU flash-attention split-KV on a lane branch cut from `champion/llama-cpp`, entering the candidate only by a merge into `champion/llama-cpp` (which resets its gates): a fixed chunk count (for example 192, divisible by 24/48/96) or fixed chunk length merged in chunk order, replacing `ceil(kv_active/nth)` (`ops.cpp:14105 @ 32a68f0`), gated by identical logits md5 at 24T/48T/96T and decode within -1% of the current split-KV (`intake-3517`).",
+     "acceptance": "On the lane branch, logits md5 is identical at 24T/48T/96T on a d32k case and an MTP verify case, test-fa-rowexact passes, and tg is within -1% of the current split-KV per lane (ABBA n>=3), or the box closes with the probe's all-match verdict. Stop rule: stop-on-answer when the cross-thread md5 identity and the speed check are both recorded on the served CPU MTP model (Qwen3.6-35B-A3B Q8_0); stop-on-futility if the fixed-chunk variant stays more than 1% slower after ABBA n>=3."
     }
    ]
   },
@@ -6791,26 +6632,6 @@ Two refinements from the cross-reference: the learned-prior arm in M13 is suppli
   },
   {
    "owner": "handoffs/active/autokernel-akx-program.md",
-   "task_text": "- [ ] **AKX-TASK-ACCEPTANCE-FILE-1** [non-inference] Add a per-kernel-task acceptance file that is written and hash-pinned before a candidate exists and that the keep gate checks: equivalence tier (exact bytes on a named case-set hash, or numeric with stated thresholds), permitted change class, output write extents, allowed dispatched kernels and library calls, case-table digests and the significance rule; the gate refuses a keep when the file hash differs from the hash recorded at task start, and replays the candidate on a pristine anchor tree."
-  },
-  {
-   "owner": "handoffs/active/autokernel-akx-program.md",
-   "task_text": "- [ ] **AKX-ARTIFACT-BYTE-PIN-1** [non-inference] Record the sha256 of the timed artifact (HIP code object or shared library, CPU shared object) in both the correctness leg and the timing leg of a keep and refuse a keep when the digests differ or one is missing; report how many recorded keeps already satisfy this."
-  },
-  {
-   "owner": "handoffs/active/autokernel-akx-program.md",
-   "task_text": "- [ ] **AKX-DISPATCH-ALLOWLIST-SCAN-1** [non-inference] Record the dispatched kernel symbols and library call targets of a candidate in the correctness and timed legs and fail a keep when it adds a vendor library route, a host copy or synchronization in the timed region, or reuse of the incumbent kernel, unless the task acceptance file allows it."
-  },
-  {
-   "owner": "handoffs/active/autokernel-akx-program.md",
-   "task_text": "- [ ] **AKX-HIDDEN-CASES-1** [non-inference] Add hidden gate cases produced by a seeded shape, dtype and alignment generator whose seed and outputs are stored outside every path a planner can read, at four times the visible case count with the same coverage rules and a degeneracy check, and require them to pass for a keep."
-  },
-  {
-   "owner": "handoffs/active/autokernel-akx-program.md",
-   "task_text": "- [ ] **AKX-ADDR-ROTATION-TIMING-1** [inference] Add input-address and base-alignment rotation to op-level timing (a pool of input copies larger than the cache, cycled per iteration, and base offsets of 0, 4, 16 and 64 bytes) and measure whether fixed-buffer timing flatters any of the 8 canary-box ops on MI210 and Zen 5."
-  },
-  {
-   "owner": "handoffs/active/autokernel-akx-program.md",
    "task_text": "- [ ] **AKX-MUTATION-KILL-TABLE-1** [inference] Plant about 20 rule-style mutants (precision, boundary, synchronization, index and tie-break) in one known-good HIP kernel and one AVX-512 kernel, run each through the full keep gate, give each survivor a bounded structured-value witness search (zeros, near-zero, extreme magnitude, sign patterns, sparsity, tail boundary and cancellation rows, about 100 cases) and report the kill rate per family with remaining survivors listed as unresolved, and add a vacuity check that fails any numeric-tier case an all-zeros or constant output would pass."
   },
   {
@@ -6832,14 +6653,6 @@ Two refinements from the cross-reference: the learned-prior arm in M13 is suppli
   {
    "owner": "handoffs/active/long-context-program.md",
    "task_text": "- [ ] **KVC-GDN-SCORER-REPLAY-1** [inference] Replay the released GateSight scorer for Qwen3.8-27B against the deployed Expected-Attention scores: first compare the two scorers' keep sets on saved prefixes without evicting, then inject keep lists into the compaction path on the 60-item harness with gate-based and flat per-head budgets and an Expected-Attention arm using mass-based per-head budgets, screening each keep set by teacher-forced KL against the full cache."
-  },
-  {
-   "owner": "handoffs/active/memory-program.md",
-   "task_text": "- [ ] **MEM-QWEN4-PLE-OVERLAY-PROBE-1** [inference] Build a reversible load-time overlay for a sparse patch of Qwen4's n-gram table on the GGUF path (delta added to the gathered row at lookup, originals kept), apply the public 512-fact patch to Qwen4-35B-A3B Q8_0, and run an independent general-ability check of patched against unpatched."
-  },
-  {
-   "owner": "handoffs/active/autokernel-akx-program.md",
-   "task_text": "- [ ] **AKX-NUMERIC-TIER-ELEMENT-BOUND-1** [inference] Add a per-element error bound to the numeric tier for semantics-preserving kernels (allowed error proportional to the sum of absolute terms and the accumulation length, computed in float64 per output element) with a headroom ratio in the receipt, and calibrate it with a short MI210 run that measures fp16-input MFMA accumulation error and bias against float64 on same-sign inputs for lengths 256 to 16384."
   },
   {
    "owner": "handoffs/active/harness-program.md",
@@ -6879,7 +6692,7 @@ Two refinements from the cross-reference: the learned-prior arm in M13 is suppli
   },
   {
    "owner": "handoffs/active/cpu-decode-roofline-program.md",
-   "task_text": "- [ ] **CPU-FA-SPLITKV-NTH-INVARIANT-1** [non-inference] If the determinism probe confirms nth-dependent bytes, prototype an nth-independent CPU flash-attention split-KV on a lane branch cut from `champion/llama-cpp`, entering the candidate only by a merge into `champion/llama-cpp` (which resets its gates): a fixed chunk count (for example 192, divisible by 24/48/96) or fixed chunk length merged in chunk order, replacing `ceil(kv_active/nth)` (`ops.cpp:14105 @ 32a68f0`), gated by identical logits md5 at 24T/48T/96T and decode within -1% of the current split-KV (`intake-3517`)."
+   "task_text": "- [ ] **CPU-FA-SPLITKV-NTH-INVARIANT-1** [inference] If the determinism probe confirms nth-dependent bytes, prototype an nth-independent CPU flash-attention split-KV on a lane branch cut from `champion/llama-cpp`, entering the candidate only by a merge into `champion/llama-cpp` (which resets its gates): a fixed chunk count (for example 192, divisible by 24/48/96) or fixed chunk length merged in chunk order, replacing `ceil(kv_active/nth)` (`ops.cpp:14105 @ 32a68f0`), gated by identical logits md5 at 24T/48T/96T and decode within -1% of the current split-KV (`intake-3517`)."
   },
   {
    "owner": "handoffs/active/autokernel-akx-program.md",
@@ -6895,11 +6708,11 @@ Two refinements from the cross-reference: the learned-prior arm in M13 is suppli
   },
   {
    "owner": "handoffs/active/kernel-champion-and-promotion.md",
-   "task_text": "- [ ] **QWEN4-HC-CHAIN-FUSION-SIZING-1** [non-inference] Size the gfx90a substitute for PDL on the Qwen4 hyper-connection chain (combine+norm, down+SiLU, up+gate mix, router GEMM): microbenchmark a two-kernel dependent chain vs the fused kernel under HIP-graph replay to get the per-boundary cost in us, and in the fused or persistent kernel issue the next stage's weight loads before the barrier; ROCm 6.2 has no programmatic-launch attribute, so fusion or persistent-kernel prefetch is the only route (`intake-3513`, `intake-3567`)."
+   "task_text": "- [ ] **QWEN4-HC-CHAIN-FUSION-SIZING-1** [inference] Size the gfx90a substitute for PDL on the Qwen4 hyper-connection chain (combine+norm, down+SiLU, up+gate mix, router GEMM): microbenchmark a two-kernel dependent chain vs the fused kernel under HIP-graph replay to get the per-boundary cost in us, and in the fused or persistent kernel issue the next stage's weight loads before the barrier; ROCm 6.2 has no programmatic-launch attribute, so fusion or persistent-kernel prefetch is the only route (`intake-3513`, `intake-3567`)."
   },
   {
    "owner": "handoffs/active/model-evaluation-queue.md",
-   "task_text": "- [ ] **QWEN4-MTP-EHPROJ-PR33702-PORT-1** [non-inference] Forward-port llama.cpp PR #33702 (merge `a105b1924`; the MTP eh_proj input becomes one 2D matmul in `src/models/qwen4exp.cpp`, model-graph code only) as one commit on a lane branch cut from `champion/llama-cpp`, entering the candidate only by a merge into `champion/llama-cpp` (which resets its gates); v11, v12-unified and the S1 hip-fuse branch all lack it (`intake-3520`)."
+   "task_text": "- [ ] **QWEN4-MTP-EHPROJ-PR33702-PORT-1** [inference] Forward-port llama.cpp PR #33702 (merge `a105b1924`; the MTP eh_proj input becomes one 2D matmul in `src/models/qwen4exp.cpp`, model-graph code only) as one commit on a lane branch cut from `champion/llama-cpp`, entering the candidate only by a merge into `champion/llama-cpp` (which resets its gates); v11, v12-unified and the S1 hip-fuse branch all lack it (`intake-3520`)."
   },
   {
    "owner": "handoffs/active/speculative-decoding.md",
