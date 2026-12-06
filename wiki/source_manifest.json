@@ -5,31 +5,29 @@
     "handoff-blocked": 1,
     "handoff-completed": 382,
     "progress": 1539,
-    "research": 634
+    "research": 681
   },
   "kind": "project-wiki-source-manifest",
   "last_compile": "2026-11-23T10:09:00Z",
   "last_touch": {
     "advanced": {
-      "added": 3,
-      "changed": 3,
+      "added": 47,
+      "changed": 0,
       "removed": 0
     },
-    "at": "2026-12-03T08:00:32Z",
+    "at": "2026-12-06T19:59:57Z",
     "scope_paths": [
-      "handoffs/active/cpu-decode-roofline-program.md",
-      "handoffs/active/quantization-and-low-bit.md",
-      "handoffs/active/speculative-decoding.md",
-      "progress/2026-12/2026-12-02.md",
-      "progress/2026-12/2026-12-03-antigravity-cpu-bw.md",
-      "progress/2026-12/2026-12-03.md"
+      "research/deep-dives/intake-20261205-dec5",
+      "research/deep-dives/intake-20261206-dec6",
+      "research/deep-dives/intake-digests/2026-12-05-ids-3513-3573.md",
+      "research/deep-dives/intake-digests/2026-12-06-ids-3574-3627.md"
     ],
     "scope_types": []
   },
   "mode": "touch:scoped",
-  "scan_time": "2026-12-03T08:00:32Z",
+  "scan_time": "2026-12-06T19:59:57Z",
   "schema_version": 1,
-  "source_set_hash": "82753cf3dd04be65a7a2b0b04588c16c2c2b0c40c1076828a8f27189b10fdc46",
+  "source_set_hash": "36e548b5ccb650ae95c142a6a96588a8ce424be2da193819399090cf8c5fbdbf",
   "sources": [
     {
       "content_hash": "759a5b77353ec899937277e53f857f60e1b9d687be3fc40a9b107cc9af003233",
@@ -205,14 +203,6 @@
       "path": "handoffs/active/reviewer-control-plane.md",
       "size": 176177,
       "title": "Reviewer Control Plane \u2014 GLM-5.2 Reviewer Capability Gates (H6, slim)",
-      "type": "handoff-active"
-    },
-    {
-      "content_hash": "7b18757daa35790f9400859a78db3f160953e80648a7799ebe4ad4df8e862185",
-      "modified": "2026-11-25T12:48:46Z",
-      "path": "handoffs/active/rocm-kernel-authoring.md",
-      "size": 572692,
-      "title": "ROCm Verify/Profile/Benchmark Backend for MI210 Kernel Authoring",
       "type": "handoff-active"
     },
     {
@@ -4480,6 +4470,366 @@
       "type": "research"
     },
     {
+      "content_hash": "1f794fa20691802e87fadffa342a307dd8a115cf6f31e6f1ce9de8043e866130",
+      "modified": "2026-12-06T19:52:48Z",
+      "path": "research/deep-dives/intake-20261205-dec5/w1a-vllm-qwen4-pdl-mtp.md",
+      "size": 21390,
+      "title": "W1-A deep dive: vLLM Qwen4-35B-A3B (PDL, MTP, N-gram host table), recipe page, @gaunernst inline post, llama.cpp PR #33702",
+      "type": "research"
+    },
+    {
+      "content_hash": "d36085eac504e89ee0841cf5a1598b60ef54502cc66f5a91f5d14d9f3f908973",
+      "modified": "2026-12-06T19:52:48Z",
+      "path": "research/deep-dives/intake-20261205-dec5/w1b-moe-expert-correction.md",
+      "size": 10297,
+      "title": "W1-B: intake-3515 MoE expert correction (USMorgan14/moe-expert-correction @ 09cda40)",
+      "type": "research"
+    },
+    {
+      "content_hash": "9afa3e8fa9852c1963d9f6186dd67042778133f3de32c700b900ea5d1635aaa9",
+      "modified": "2026-12-06T19:52:48Z",
+      "path": "research/deep-dives/intake-20261205-dec5/w1c-llmasm-qwen4-determinism.md",
+      "size": 13326,
+      "title": "W1-C \u2014 llm.asm ea7512b (Qwen4 MTP split-K on SM86) and PR #134 (one float step per Q8_0/Q4 block)",
+      "type": "research"
+    },
+    {
+      "content_hash": "235f7aa2dfe303403b750c9d46bddb48ca35184c50943b7fa41757f75c11f1bf",
+      "modified": "2026-12-06T19:52:48Z",
+      "path": "research/deep-dives/intake-20261205-dec5/w1d-qwen4-inkling-harness-adapters.md",
+      "size": 9072,
+      "title": "W1-D: Qwen4 + Inkling-2-Mini harness adapters (Stage-2 dive, 2026-12-05)",
+      "type": "research"
+    },
+    {
+      "content_hash": "6f37e3fbc6b740f974c7176dba3b67a7c62deb6ea66053634b118e3e8a9949bf",
+      "modified": "2026-12-06T19:52:48Z",
+      "path": "research/deep-dives/intake-20261205-dec5/w1e-local-adapter-pilot-evidence.md",
+      "size": 10449,
+      "title": "W1-E: small-model / local harness-adapter pilot evidence + RL rollout correctness",
+      "type": "research"
+    },
+    {
+      "content_hash": "b2f15f2ee8bf726dfaa2b09b9e627c3eb5296fa92c72c1ef8cc5a0325341a7e9",
+      "modified": "2026-12-06T19:52:48Z",
+      "path": "research/deep-dives/intake-20261205-dec5/w1f-notetaker-codejudge-carat.md",
+      "size": 19621,
+      "title": "W1-F: NoteTaker, code judges, CARAT (intake-3526/3540/3527/3528)",
+      "type": "research"
+    },
+    {
+      "content_hash": "23fbe0e857c573d2dd60fa8816b4a42062a3488a4c47764a2be1ab9951c43f61",
+      "modified": "2026-12-06T19:52:48Z",
+      "path": "research/deep-dives/intake-20261205-dec5/w1g-moe-residual-offload-literature.md",
+      "size": 12409,
+      "title": "W1-G deep dive: mixed-precision / residual expert offload (intake-3543, intake-3544, intake-3545)",
+      "type": "research"
+    },
+    {
+      "content_hash": "1b52be8de342aeaf2ef657d064abe6dc365ed2805b798ebf4da16e9f1d61c183",
+      "modified": "2026-12-06T19:52:48Z",
+      "path": "research/deep-dives/intake-20261205-dec5/w1h-ark-raven-hybrid-recast.md",
+      "size": 16761,
+      "title": "W1-H deep dive: Ark (attention routing kernels), goombalab/ark, Raven, Hybrid-Recast",
+      "type": "research"
+    },
+    {
+      "content_hash": "4b61e6d528d0046bc1a16bb0b2c4d74cd72cbb88dfb83d15aee23d90603e86ca",
+      "modified": "2026-12-06T19:52:48Z",
+      "path": "research/deep-dives/intake-20261205-dec5/w1i-tensorlean-repo-constellation-platos.md",
+      "size": 6165,
+      "title": "W1-I dive: TensorLean repo (intake-3518), Constellation (intake-3533), Plato's Key (intake-3534)",
+      "type": "research"
+    },
+    {
+      "content_hash": "5969104d7f0941455b929adb584d4ac91d2345187800de53e27cebe56d3a8b15",
+      "modified": "2026-12-06T19:52:48Z",
+      "path": "research/deep-dives/intake-20261205-dec5/w2a-pdl-figure-hip-vocabsplit.md",
+      "size": 17001,
+      "title": "W2-A deep dive: vLLM Figure 3 page (PDL), vLLM PR #66792 (exact top-k/top-p), HIP execution-control docs",
+      "type": "research"
+    },
+    {
+      "content_hash": "15a2c450c0cd66cc94d9599b76f8d2693df05a6bdc8d518a0f75ed37cadcdb5a",
+      "modified": "2026-12-06T19:52:48Z",
+      "path": "research/deep-dives/intake-20261205-dec5/w2b-vosti-racer.md",
+      "size": 11553,
+      "title": "W2-B \u2014 Vosti (intake-3550) and Racer (intake-3554)",
+      "type": "research"
+    },
+    {
+      "content_hash": "be935c86545f359bafcd2cf8564cbfd6c11ec5c620cd051a0bf4bf41ce1441eb",
+      "modified": "2026-12-06T19:52:48Z",
+      "path": "research/deep-dives/intake-20261205-dec5/w2c-asyncgrpo-rollout-allocation-notes.md",
+      "size": 8293,
+      "title": "W2-C: AsyncGRPO trainer, rollout-allocation papers, Notes to Self (Stage-2b, new entries)",
+      "type": "research"
+    },
+    {
+      "content_hash": "0e992a192be9c0da3fed6c79c77233e7fc4e0cdb83a9c0582fa611baf7c475b5",
+      "modified": "2026-12-06T19:52:48Z",
+      "path": "research/deep-dives/intake-20261205-dec5/w2d-photon-critique-hybrid-distillation.md",
+      "size": 13659,
+      "title": "W2-D deep dive: PHOTON 475x critique, Retrieval-Aware Distillation, Hybrid Associative Memories",
+      "type": "research"
+    },
+    {
+      "content_hash": "3c0dfcc93f2f8e5663246229584c6b5e9eb934761bf986804b4a419371275b53",
+      "modified": "2026-12-06T19:52:48Z",
+      "path": "research/deep-dives/intake-20261205-dec5/w3a-hip-launch-bitwise-equivalence.md",
+      "size": 19524,
+      "title": "W3-A deep dive: HIP launch surface (7.17 Launch API, ROCm 6.2.1 header), bitwise-behaviour paper, Output-Space Hypothesis",
+      "type": "research"
+    },
+    {
+      "content_hash": "3731db23b9ed51dacf2b23e38aa1a405161b2708f7e2d747d926e76bc8638092",
+      "modified": "2026-12-06T19:52:48Z",
+      "path": "research/deep-dives/intake-20261205-dec5/w3b-vosti-code-margingate-asyncrl-ga.md",
+      "size": 30612,
+      "title": "W3-B: Vosti code, MarginGate, async-RL landscape, TRL OpenEnv harness, Gather-and-Aggregate (Stage-2b, new entries)",
+      "type": "research"
+    },
+    {
+      "content_hash": "d0a38fbfce75bcd9e7c3c76cb80f21bb890b51a25c2c897df98913cd6659cd9e",
+      "modified": "2026-12-06T19:52:48Z",
+      "path": "research/deep-dives/intake-20261205-dec5/w4a-no-nccl-lora-and-delta-weight-sync.md",
+      "size": 9636,
+      "title": "W4-A: no-NCCL LoRA adapter sync (3568) and delta weight sync (3569) (Stage-2b, new entries)",
+      "type": "research"
+    },
+    {
+      "content_hash": "097fc0b3177602a052ed0d72ad4441a112acddd40dee323a6a9c6ae506ac448a",
+      "modified": "2026-12-06T19:52:48Z",
+      "path": "research/deep-dives/intake-20261205-dec5/w4b-mfma-bit-accurate-models.md",
+      "size": 14977,
+      "title": "W4-B deep dive: bit-accurate MFMA models (MMA-Sim, arXiv 2511.10909v3) and the MIOpen MI200 FTZ note",
+      "type": "research"
+    },
+    {
+      "content_hash": "6fb762bfee454c1232ca2b56f3418264b26bff0c129e80e5889daca065400fa7",
+      "modified": "2026-12-06T19:52:48Z",
+      "path": "research/deep-dives/intake-20261205-dec5/w5a-amd-matrix-core-models.md",
+      "size": 7452,
+      "title": "W5-A deep dive: independent CDNA2 matrix-core model (3572) and the MMA-Sim repo (3573)",
+      "type": "research"
+    },
+    {
+      "content_hash": "b56ce7efdb564967eb829f337bce4661828bef0c9df0a7dfd86e5f3218cdf5f7",
+      "modified": "2026-12-06T19:52:48Z",
+      "path": "research/deep-dives/intake-20261206-dec6/STAGE4-HANDBACK.md",
+      "size": 6137,
+      "title": "Hand-back to the Dec 5 intake session: combined Stage-3 plan, Stage 4 runs on the host",
+      "type": "research"
+    },
+    {
+      "content_hash": "310dcfc5681fae6354ccc596e96aaf245b7f5089e12bbe2b046283eb0be32a44",
+      "modified": "2026-12-06T19:52:48Z",
+      "path": "research/deep-dives/intake-20261206-dec6/d01-pr33448-mmvq-mmq-crossover.md",
+      "size": 7157,
+      "title": "d01-pr33448-mmvq-mmq-crossover (intake-3574, KEY pr33448)",
+      "type": "research"
+    },
+    {
+      "content_hash": "cf05d2909ec28634c25ff7cbe903ea38323dbe55389b04bc6184105f041bb2db",
+      "modified": "2026-12-06T19:52:48Z",
+      "path": "research/deep-dives/intake-20261206-dec6/d02-octave-kv.md",
+      "size": 14569,
+      "title": "d02-octave-kv: Octave KV, a native 3-bit KV cache for AMD GPUs in vLLM (intake-3575, KEY `octave`)",
+      "type": "research"
+    },
+    {
+      "content_hash": "9ee26a88171730c1e3c542f40099493aafa49b609e8c04a52901bd0fc3e0e46e",
+      "modified": "2026-12-06T19:52:48Z",
+      "path": "research/deep-dives/intake-20261206-dec6/d03-sage-exl3-quants.md",
+      "size": 7039,
+      "title": "d03-sage-exl3-quants (2026-12-06)",
+      "type": "research"
+    },
+    {
+      "content_hash": "92b710a537d0039c4c40fea1f60e4413d98c2cf4013c95a67d830522de091c93",
+      "modified": "2026-12-06T19:52:48Z",
+      "path": "research/deep-dives/intake-20261206-dec6/d04-exl3-fast-quant.md",
+      "size": 10112,
+      "title": "d04-exl3-fast-quant (2026-12-06)",
+      "type": "research"
+    },
+    {
+      "content_hash": "5c020566c95c5154a236e4a81a3011eee46de1edb19b6a835b709cf57f9e8015",
+      "modified": "2026-12-06T19:52:48Z",
+      "path": "research/deep-dives/intake-20261206-dec6/d05-llmasm-pr137-vnni-prefill.md",
+      "size": 7805,
+      "title": "d05 llm.asm PR #137: AVX-512 VNNI batched Q8_0 prefill (KEY llmasm137, intake-3580)",
+      "type": "research"
+    },
+    {
+      "content_hash": "9f6af910fd7a65cf371c9de2ced446288868628733de19b585ab5fa330928ced",
+      "modified": "2026-12-06T19:52:48Z",
+      "path": "research/deep-dives/intake-20261206-dec6/d06-perence-engine.md",
+      "size": 10584,
+      "title": "d06-perence-engine: Perence (intake-3581) and the @selzer25 thread (intake-3582)",
+      "type": "research"
+    },
+    {
+      "content_hash": "164db2dd6d97089ef9b4ae17556ae3268bf949a30b9b89c14d557fc75edcddce",
+      "modified": "2026-12-06T19:52:48Z",
+      "path": "research/deep-dives/intake-20261206-dec6/d07-tqllm-basalt-engines.md",
+      "size": 11067,
+      "title": "d07-tqllm-basalt-engines (2026-12-06)",
+      "type": "research"
+    },
+    {
+      "content_hash": "f40df36357b8fe27d3e7a1ffea025b0f4314dc9cb670ecf947bc8f0b5a63552d",
+      "modified": "2026-12-06T19:52:48Z",
+      "path": "research/deep-dives/intake-20261206-dec6/d08-tacit-cannbench2-acceptance.md",
+      "size": 17023,
+      "title": "d08-tacit-cannbench2-acceptance",
+      "type": "research"
+    },
+    {
+      "content_hash": "b96063b85a3c540b1d074416a45faaece732899e50714a7135d7eadb4f907403",
+      "modified": "2026-12-06T19:52:48Z",
+      "path": "research/deep-dives/intake-20261206-dec6/d09-quantforge-chalice.md",
+      "size": 11745,
+      "title": "d09-quantforge-chalice (operator item 13, QuantForge and CHALICE parts)",
+      "type": "research"
+    },
+    {
+      "content_hash": "dc0891699477bbc44a73de4d003f89292340baa1c483fa66c4e7e17c51664b32",
+      "modified": "2026-12-06T19:52:48Z",
+      "path": "research/deep-dives/intake-20261206-dec6/d10-llamacpp-mtp-prs.md",
+      "size": 8302,
+      "title": "d10 \u2014 llama.cpp MTP PRs #33778 (qwen4exp hnorm) and #29143 (qwen35 d2t)",
+      "type": "research"
+    },
+    {
+      "content_hash": "e7b001bf3989a879938e8e567afd27e9fa88d762a90807ff4865569775be372b",
+      "modified": "2026-12-06T19:52:48Z",
+      "path": "research/deep-dives/intake-20261206-dec6/d11-looped-qwen4-and-rebuttal.md",
+      "size": 13623,
+      "title": "d11 Looped Qwen4-35B-A3B and the rebuttal (operator item 16)",
+      "type": "research"
+    },
+    {
+      "content_hash": "7a9f047a24d20b0cdf1898a50bea6082097dad15703597ce72ce08f435d9ffcb",
+      "modified": "2026-12-06T19:52:48Z",
+      "path": "research/deep-dives/intake-20261206-dec6/d12-mubit-harness-board-sampling.md",
+      "size": 11271,
+      "title": "d12 - Mubit PLE patch, Harness Leaderboard (Qwen4), Qwen4 sampling post",
+      "type": "research"
+    },
+    {
+      "content_hash": "d090c565a682661d6a6fe879f3548fa0c6ec5f83fd733db537d4160f378af4f4",
+      "modified": "2026-12-06T19:52:48Z",
+      "path": "research/deep-dives/intake-20261206-dec6/d13-kv2-js2.md",
+      "size": 14990,
+      "title": "d13-kv2-js2: KV^2 (intake-3601) and JS^2 (intake-3602)",
+      "type": "research"
+    },
+    {
+      "content_hash": "f3950218b2ffac82be38df23c15b75bea58485816f3134b59043d6937e76b387",
+      "modified": "2026-12-06T19:52:48Z",
+      "path": "research/deep-dives/intake-20261206-dec6/d14-dstreamer-spancast-drafters.md",
+      "size": 12751,
+      "title": "d14-dstreamer-spancast-drafters (operator-brief item 22), dived 2026-12-06",
+      "type": "research"
+    },
+    {
+      "content_hash": "a4664ed25045f970623b5fdf327b3fd54d86def761c546429f408b6d5ff4b20f",
+      "modified": "2026-12-06T19:52:48Z",
+      "path": "research/deep-dives/intake-20261206-dec6/operator-brief.md",
+      "size": 31418,
+      "title": "Dec 6 2026 morning brief \u2014 operator request (verbatim)",
+      "type": "research"
+    },
+    {
+      "content_hash": "b118c12debde02ffd8984b6cea37eafac2d5f169f104ca67592ff2c6daacd8dc",
+      "modified": "2026-12-06T19:52:48Z",
+      "path": "research/deep-dives/intake-20261206-dec6/stage3-plan.md",
+      "size": 733122,
+      "title": "Dec 5 and Dec 6, 2026 Morning Briefs \u2014 Combined Stage-3 Action Plan (awaiting approval)",
+      "type": "research"
+    },
+    {
+      "content_hash": "16e530e76ce57212ea097c9ea4c6b911afa26aec81e28c4653d7e062fffef5a4",
+      "modified": "2026-12-06T19:52:48Z",
+      "path": "research/deep-dives/intake-20261206-dec6/w2a-vllm-octave-kv-pr.md",
+      "size": 19532,
+      "title": "w2a-vllm-octave-kv-pr: vLLM PR #59774 (ROCM_OCTAVE) as a gfx90a port specification (intake-3605, KEY `vllmoct`)",
+      "type": "research"
+    },
+    {
+      "content_hash": "05ec2fea607802e9dce60f4645e27674bebae2f6187e6a8aa78b715ca027616b",
+      "modified": "2026-12-06T19:52:48Z",
+      "path": "research/deep-dives/intake-20261206-dec6/w2b-soar-soscale-tap.md",
+      "size": 8043,
+      "title": "w2b-soar-soscale-tap (SOAR intake-3606, SoScale intake-3607, TAP intake-3610)",
+      "type": "research"
+    },
+    {
+      "content_hash": "560a3c58733dbeeb71a245b9cb4faaf37038a88e17c46b9174c072970cc14224",
+      "modified": "2026-12-06T19:52:48Z",
+      "path": "research/deep-dives/intake-20261206-dec6/w2c-cannbench1-avo.md",
+      "size": 17438,
+      "title": "w2c-cannbench1-avo",
+      "type": "research"
+    },
+    {
+      "content_hash": "fcb9538412a6c0bce1caa9c53074b861875d2289355a5e767a5de9cb1dbc19ea",
+      "modified": "2026-12-06T19:52:48Z",
+      "path": "research/deep-dives/intake-20261206-dec6/w2d-kv2-code-gatesight-js2-code.md",
+      "size": 16805,
+      "title": "w2d-kv2-code-gatesight-js2-code: KVsquared repo (intake-3612), GateSight (intake-3614), JS2 repo (intake-3613)",
+      "type": "research"
+    },
+    {
+      "content_hash": "c91ec7c73a7208bf38d0ea01312f20e9894eafd6221798e4e26d9ed4eb8ed486",
+      "modified": "2026-12-06T19:52:48Z",
+      "path": "research/deep-dives/intake-20261206-dec6/w2e-akita-qwen4-benchmark.md",
+      "size": 4083,
+      "title": "w2e-akita-qwen4-benchmark",
+      "type": "research"
+    },
+    {
+      "content_hash": "dca9b44f15f9671241bcbd6c5dfa1610abf0e7cc44141a09df3e3e4bb934ea78",
+      "modified": "2026-12-06T19:52:48Z",
+      "path": "research/deep-dives/intake-20261206-dec6/w3a-kernel-oracle-mutation-forgekernel.md",
+      "size": 7903,
+      "title": "Dive w3a: kernel-oracle mutation analysis and ForgeKernel (2026-12-06)",
+      "type": "research"
+    },
+    {
+      "content_hash": "3070b1087efeb22b809c0109ba45e0b5447e104a07f089ec9b1d9cfa8aacb6bf",
+      "modified": "2026-12-06T19:52:48Z",
+      "path": "research/deep-dives/intake-20261206-dec6/w3b-gatesight-code-gating-eviction.md",
+      "size": 7369,
+      "title": "w3b-gatesight-code-gating-eviction: GateSight code (gatesightrepo) and The Gating Mechanism of KV Cache Eviction (gatingkv)",
+      "type": "research"
+    },
+    {
+      "content_hash": "85f834849ba19614a17502d23b8391af0ea6c89a8f406b61238e53a2158d6e01",
+      "modified": "2026-12-06T19:52:48Z",
+      "path": "research/deep-dives/intake-20261206-dec6/w3c-hscale-scalesearch-nv-local-hessian.md",
+      "size": 9018,
+      "title": "w3c-hscale-scalesearch-nv-local-hessian (H-Scale, ScaleSearch, NVIDIA Local-Hessian)",
+      "type": "research"
+    },
+    {
+      "content_hash": "67523388d44be4b25a367dd1826ba6b9ea51a0dd07c84d3a821054ac076354d3",
+      "modified": "2026-12-06T19:52:48Z",
+      "path": "research/deep-dives/intake-20261206-dec6/w3d-harnesslens-engramedit-mi200-denormals.md",
+      "size": 6429,
+      "title": "w3d - Harness Lens, EngramEdit, PyTorch numerical-accuracy (MI200 denormals)",
+      "type": "research"
+    },
+    {
+      "content_hash": "c4d6cf842595bb3468dbca75094ff6dabac02911a085efc1c015df09d586151f",
+      "modified": "2026-12-06T19:52:48Z",
+      "path": "research/deep-dives/intake-20261206-dec6/w4a-kernelmutate-sound-oracles-addressed-memory.md",
+      "size": 12491,
+      "title": "Dive w4a: KernelMutate, numoracle (sound test oracles), addressed-memory writability (2026-12-06)",
+      "type": "research"
+    },
+    {
       "content_hash": "dd4ba49d08276b1c26a2df8cd2a1f1904a2fc7fcbed657d02b6e86ff9f455089",
       "modified": "2026-11-25T12:43:28Z",
       "path": "research/deep-dives/intake-2603-dsh-superagent-prototype.md",
@@ -6157,6 +6507,22 @@
       "path": "research/deep-dives/intake-digests/2026-11-28-ids-3033-3051.md",
       "size": 34870,
       "title": "Intake dive digest \u2014 2026-11-28, intake-3033#record .. intake-3051#record",
+      "type": "research"
+    },
+    {
+      "content_hash": "12f4b88add0ccc8f5fefd92b27eeb507fbcced668387af92c4d9e07b546570f0",
+      "modified": "2026-12-06T19:52:48Z",
+      "path": "research/deep-dives/intake-digests/2026-12-05-ids-3513-3573.md",
+      "size": 241413,
+      "title": "Intake dive digest \u2014 2026-12-05, intake-3513#record .. intake-3573#record",
+      "type": "research"
+    },
+    {
+      "content_hash": "7da93c0a5c4ef1137c3ebb59615c249c228d5b9116f7e3575087362b1988100e",
+      "modified": "2026-12-06T19:52:48Z",
+      "path": "research/deep-dives/intake-digests/2026-12-06-ids-3574-3627.md",
+      "size": 389642,
+      "title": "Intake dive digest \u2014 2026-12-06, intake-3574#record .. intake-3627#record",
       "type": "research"
     },
     {
@@ -25664,6 +26030,14 @@
       "type": "docs"
     },
     {
+      "content_hash": "7b18757daa35790f9400859a78db3f160953e80648a7799ebe4ad4df8e862185",
+      "modified": "2026-11-25T12:48:46Z",
+      "path": "handoffs/active/rocm-kernel-authoring.md",
+      "size": 572692,
+      "title": "ROCm Verify/Profile/Benchmark Backend for MI210 Kernel Authoring",
+      "type": "handoff-active"
+    },
+    {
       "content_hash": "4602a8f7b0d2420000a266063aeead92104cbaf955ba97fe7e8d0e1dde6c3f92",
       "modified": "2026-11-28T21:19:29Z",
       "path": "handoffs/active/vidya-belief-substrate-program.md",
@@ -25680,7 +26054,7 @@
       "type": "handoff-active"
     }
   ],
-  "total_new": 3206,
+  "total_new": 3253,
   "writer_evidence_policy": {
     "applies_to": "generated-wiki-article-writes",
     "minimum_confidence": "verified",
