@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 12,
       "oldest_advance": "2026-12-03",
-      "open": 204
+      "open": 203
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -3842,34 +3842,43 @@
     "speculative-decoding.md": {
       "archived_closed": 336,
       "blocked": 0,
-      "closed": 373,
-      "closed_in_file": 37,
+      "closed": 374,
+      "closed_in_file": 38,
       "frozen": 1,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 39,
+        "churn_48h": 1,
+        "churn_7d": 40,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 35,
+          "ticked": 36,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 35,
+        "closed_48h": 1,
+        "closed_7d": 36,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 4,
         "intake_7d": 20,
-        "open_followup_backed": 7,
+        "open_followup_backed": 6,
         "open_intake_backed": 9,
         "recent_churns": [
+          {
+            "date": "2026-12-06",
+            "dest": null,
+            "id": "SPEC-NP-ONOFF-CURVE-1",
+            "kind": "ticked",
+            "sha": "68c6fc130d61aa8b83df8a470ea5155680c85be1",
+            "text": "[inference] Measure speculation on versus off throughput on MI210 at np = 1, 2, 4, 6 and 8 for Q\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-04",
             "dest": null,
@@ -3931,15 +3940,6 @@
             "kind": "ticked",
             "sha": "38c916a928bb01c808ce214114bb8e848a71ec0b",
             "text": "[inference] Paired DFlash2 decode A/B, commit arm vs V5I, recipe as V5I-SERVED-27B (ABBA, 3 prom\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "199269dcb51bd329dadf61e0f599a97fc718e49b",
-            "text": "SL-2 \u2014 verifier steps/s in the serving keep gate (loop/serving.py): emit sum-over-slots Harvest \u2026",
             "window_48h": false
           }
         ],
@@ -4017,8 +4017,8 @@
           }
         ]
       },
-      "last_advanced": "2026-12-04",
-      "open": 16,
+      "last_advanced": "2026-12-06",
+      "open": 15,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
