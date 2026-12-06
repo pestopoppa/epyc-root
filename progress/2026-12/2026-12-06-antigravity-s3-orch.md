@@ -13,3 +13,7 @@ All **6** immediate non-inference boxes (all 3 `DO FIRST` + all 3 `READY NOW, NO
 
 ## Model-Gated / Owner-Needed Boxes (Remaining Open)
 - `HARNESS-ADAPTER-PILOT-PREFLIGHT-1`, `HARNESS-ADAPTER-LOCAL-PILOT-1`, `HARNESS-QWEN4-SAMPLER-AB-1`, `HARNESS-QWEN4-PROPERTY-ARMS-1`, `HARNESS-ADAPTER-QWEN4-OWN-RL-EXPLORE-1`: remain `[ ]` awaiting S1/S2 model slots (behind S1 `-b 4` KLD bisect, `QWEN4-35B-MI210-CPU-BRINGUP-AND-KLD-1`, `UFH-CLIENT-SPIKE-1`, and pilot task-suite selection).
+
+## Offline Runner Prep Landed (Boxes Remain `[ ]` Open Pending S1/S2 Live Model Runs)
+- `HARNESS-ADAPTER-PILOT-PREFLIGHT-1` runner (`epyc-inference-research@0467b8342`, `12/12` pytest, `0` ruff): `scripts/benchmark/harness_adapter_pilot_preflight.py` (`cpu-rollout`, `time-swap`, `gpu-rescore`, `score-receipt`; 23 built-in prompts, `/tokenize` exact IDs, frozen-v11 guard, lazy ROCm PyTorch/PEFT no-FP8 rescore, fail-closed `STOP_ON_FUTILITY`).
+- `HARNESS-QWEN4-SAMPLER-AB-1` runner (`epyc-inference-research@4440a85f5`, `7/7` pytest, `0` ruff): `scripts/benchmark/harness_qwen4_sampler_ab.py` (`tap-check`, `reasoning-off-probe`, `hang-screen`, `full-ab`, `score`; 6 factorial arms `T∈{1.0,0.6,0.2}×min_p∈{0.0,0.1}` + `0.3` lane ref, timeout-as-hang capture, `>10%` hang drop at 48 calls, `<3 pp` `min_p` futility rule at 100 tasks, paired bootstrap 95% CI).
