@@ -213,56 +213,42 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-05T16:22:36Z",
-  "head_sha": "c806b27405bbc63276de2476dbd754ad097643f4",
+  "generated_at": "2026-12-06T18:41:33Z",
+  "head_sha": "c62c1966cdd51730526af3c3d3b38ced720ef21e",
   "inflow_summary": {
-    "churn_48h": 322,
-    "churn_7d": 1149,
+    "churn_48h": 1,
+    "churn_7d": 1120,
     "churn_breakdown_48h": {
       "completed_archive": 0,
-      "removed_declined": 81,
-      "ticked": 198,
-      "transferred_folded": 43
+      "removed_declined": 0,
+      "ticked": 1,
+      "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 285,
       "removed_declined": 135,
-      "ticked": 686,
+      "ticked": 657,
       "transferred_folded": 43
     },
-    "closed_48h": 198,
-    "closed_7d": 971,
-    "followup_48h": 72,
-    "followup_7d": 150,
-    "intake_48h": 20,
-    "intake_7d": 143,
-    "retired_churn_48h": [
-      {
-        "completed_archive": 0,
-        "date": "2026-12-03",
-        "dest_state": "completed",
-        "exits": 4,
-        "file": "handoffs/active/rocm-kernel-authoring.md",
-        "id": "INF-03",
-        "removed_declined": 0,
-        "sha": "6fb4c5dddc152c6bbe0362f85e58d265b7f5540a",
-        "slug": "rocm-kernel-authoring",
-        "ticked": 3,
-        "transferred_folded": 1
-      }
-    ],
+    "closed_48h": 1,
+    "closed_7d": 942,
+    "followup_48h": 3,
+    "followup_7d": 131,
+    "intake_48h": 0,
+    "intake_7d": 133,
+    "retired_churn_48h": [],
     "retired_churn_7d": [
       {
         "completed_archive": 0,
         "date": "2026-12-03",
         "dest_state": "completed",
-        "exits": 45,
+        "exits": 40,
         "file": "handoffs/active/rocm-kernel-authoring.md",
         "id": "INF-03",
         "removed_declined": 2,
         "sha": "6fb4c5dddc152c6bbe0362f85e58d265b7f5540a",
         "slug": "rocm-kernel-authoring",
-        "ticked": 42,
+        "ticked": 37,
         "transferred_folded": 1
       },
       {
@@ -295,7 +281,7 @@
   },
   "nodes": [
     {
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 134,
       "blocked": 1,
       "blocked_by": [],
@@ -307,12 +293,12 @@
       "handoff": "model-evaluation-queue.md",
       "id": "EVL-02",
       "inflow": {
-        "churn_48h": 3,
+        "churn_48h": 0,
         "churn_7d": 20,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -321,12 +307,12 @@
           "ticked": 18,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
+        "closed_48h": 0,
         "closed_7d": 18,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 2,
-        "intake_7d": 8,
+        "intake_48h": 0,
+        "intake_7d": 7,
         "open_followup_backed": 20,
         "open_intake_backed": 15,
         "recent_churns": [
@@ -337,7 +323,7 @@
             "kind": "ticked",
             "sha": "2604857b9d25e8d0d52d8962b56fedbc4d0c3d2f",
             "text": "[non-inference] Sync the Qwen4-35B-A3B load path onto an experimental epyc-llama branch off `pro\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-04",
@@ -346,7 +332,7 @@
             "kind": "ticked",
             "sha": "38c916a928bb01c808ce214114bb8e848a71ec0b",
             "text": "VL vision-encoder prefill baseline \u2014 the unrun half of A3. 2026-08-12 ran the BGE encode half on\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -355,7 +341,7 @@
             "kind": "ticked",
             "sha": "72c92b9159b0670ee2c2af656321522eb638987f",
             "text": "[non-inference] Audit dualverse-ai/pocketrl (arXiv 2611.37942, intakes 3354-3355, 3379) for ROCm\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -415,7 +401,7 @@
             "title": "[inference] Bring up Qwen4-35B-A3B on the `QWEN4-35B-SYNC-ORACLE-1` build: MI210 `Q8_0` (59.4 GB\u2026",
             "ts": "2026-12-04T12:39:29+00:00",
             "via": "research-intake(dec04-2026): Qwen4-35B-A3B top priority ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-04",
@@ -428,7 +414,7 @@
             "title": "[non-inference] Sync the Qwen4-35B-A3B load path onto an experimental epyc-llama branch off `pro\u2026",
             "ts": "2026-12-04T12:39:29+00:00",
             "via": "research-intake(dec04-2026): Qwen4-35B-A3B top priority ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -486,7 +472,7 @@
       "track": "model evaluation queue"
     },
     {
-      "age_days": 4,
+      "age_days": 5,
       "archived_closed": 75,
       "blocked": 0,
       "blocked_by": [],
@@ -593,7 +579,7 @@
       "track": "canonical judge suite revamp"
     },
     {
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 139,
       "blocked": 1,
       "blocked_by": [],
@@ -605,12 +591,12 @@
       "handoff": "memory-program.md",
       "id": "EVL-10",
       "inflow": {
-        "churn_48h": 1,
+        "churn_48h": 0,
         "churn_7d": 18,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -619,11 +605,11 @@
           "ticked": 17,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
+        "closed_48h": 0,
         "closed_7d": 18,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 1,
+        "intake_48h": 0,
         "intake_7d": 5,
         "open_followup_backed": 21,
         "open_intake_backed": 6,
@@ -635,7 +621,7 @@
             "kind": "ticked",
             "sha": "43f7142e3661d5d62a762499e3191707e9defd46",
             "text": "[non-inference] Build a hybrid SQLite FTS5 + dense + reranker raw-log retrieval baseline on `str\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-01",
@@ -714,7 +700,7 @@
             "title": "[non-inference] Build a hybrid SQLite FTS5 + dense + reranker raw-log retrieval baseline on `str\u2026",
             "ts": "2026-12-04T12:39:29+00:00",
             "via": "research-intake(dec04-2026): Qwen4-35B-A3B top priority ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-01",
@@ -784,7 +770,7 @@
       "track": "episodic memory integrity"
     },
     {
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 240,
       "blocked": 0,
       "blocked_by": [],
@@ -796,12 +782,12 @@
       "handoff": "eval-tower-program.md",
       "id": "EVL-14",
       "inflow": {
-        "churn_48h": 1,
+        "churn_48h": 0,
         "churn_7d": 26,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -810,11 +796,11 @@
           "ticked": 24,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
+        "closed_48h": 0,
         "closed_7d": 25,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 1,
+        "intake_48h": 0,
         "intake_7d": 6,
         "open_followup_backed": 23,
         "open_intake_backed": 6,
@@ -826,7 +812,7 @@
             "kind": "ticked",
             "sha": "43f7142e3661d5d62a762499e3191707e9defd46",
             "text": "[non-inference] Add multi-seed (>=3) pass@1 with spread, pass@k vs base, and a coding-agent beha\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -904,7 +890,7 @@
             "title": "[non-inference] Add multi-seed (>=3) pass@1 with spread, pass@k vs base, and a coding-agent beha\u2026",
             "ts": "2026-12-04T12:39:29+00:00",
             "via": "research-intake(dec04-2026): Qwen4-35B-A3B top priority ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-02",
@@ -972,7 +958,7 @@
       "track": "eval tower verification"
     },
     {
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 1269,
       "blocked": 0,
       "blocked_by": [],
@@ -984,26 +970,26 @@
       "handoff": "autokernel-loop.md",
       "id": "INF-06",
       "inflow": {
-        "churn_48h": 41,
-        "churn_7d": 136,
+        "churn_48h": 0,
+        "churn_7d": 134,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 4,
-          "ticked": 37,
+          "removed_declined": 0,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 71,
           "removed_declined": 8,
-          "ticked": 57,
+          "ticked": 55,
           "transferred_folded": 0
         },
-        "closed_48h": 37,
-        "closed_7d": 128,
+        "closed_48h": 0,
+        "closed_7d": 126,
         "followup_48h": 0,
-        "followup_7d": 1,
+        "followup_7d": 0,
         "intake_48h": 0,
-        "intake_7d": 5,
+        "intake_7d": 3,
         "open_followup_backed": 2,
         "open_intake_backed": 2,
         "recent_churns": [
@@ -1014,7 +1000,7 @@
             "kind": "ticked",
             "sha": "965b720552763816657b7ee1d3c395a24703d8d1",
             "text": "[inference] Cut the 27B DFlash2 drafter's tiny-kernel floor (488 of 560 dispatches per round und\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -1023,7 +1009,7 @@
             "kind": "ticked",
             "sha": "199269dcb51bd329dadf61e0f599a97fc718e49b",
             "text": "AK-EVAL-QUARTERS \u2014 concurrent quarter-scoped A/B streams with a contention preflight [inference]\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -1032,7 +1018,7 @@
             "kind": "ticked",
             "sha": "199269dcb51bd329dadf61e0f599a97fc718e49b",
             "text": "[inference] Run an end-to-end campaign that stops at a validated package with zero production wr\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -1041,7 +1027,7 @@
             "kind": "ticked",
             "sha": "199269dcb51bd329dadf61e0f599a97fc718e49b",
             "text": "[inference] Run the real restart/crash/resource-preemption/tamper campaign rehearsal. Fixture an\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -1050,7 +1036,7 @@
             "kind": "ticked",
             "sha": "199269dcb51bd329dadf61e0f599a97fc718e49b",
             "text": "AK-promotion controls \u2014 same-prompt replay control + BO tuning-ceiling probe at champion promoti\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -1059,7 +1045,7 @@
             "kind": "ticked",
             "sha": "199269dcb51bd329dadf61e0f599a97fc718e49b",
             "text": "[inference] [non-inference then inference] Follow-up to AK-ASM-PORT-I8GEMM-C13 (operator 2026-11\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -1068,7 +1054,7 @@
             "kind": "ticked",
             "sha": "199269dcb51bd329dadf61e0f599a97fc718e49b",
             "text": "[non-inference] add per-stage timestamps on the keep path (clean anchor build, guard build, A/A,\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -1077,20 +1063,10 @@
             "kind": "ticked",
             "sha": "199269dcb51bd329dadf61e0f599a97fc718e49b",
             "text": "AK-HR-2.2 \u2014 compare the next DS41/Q38FN campaign's keep yield, repeat-null and abstain rates aga\u2026",
-            "window_48h": true
-          }
-        ],
-        "recent_followups": [
-          {
-            "date": "2026-11-29",
-            "id": null,
-            "intakes": [],
-            "title": "Q38FN-CPU-HOST-DEPTH-C22-CARRY \u2014 validate the history-lookup feature on the actual C22 + N10 can\u2026",
-            "ts": "2026-11-29T00:57:59+00:00",
-            "via": "docs: close C21 host-depth gate and prepare actual C22 c",
             "window_48h": false
           }
         ],
+        "recent_followups": [],
         "recent_intakes": [
           {
             "date": "2026-12-02",
@@ -1123,28 +1099,6 @@
             "title": "[non-inference] Fix four live audit gaps in `epyc-inference-research/scripts/kernel_rnd/autokern\u2026",
             "ts": "2026-11-30T00:49:01+00:00",
             "via": "research-intake: apply Stage-4 Nov 29 batch (intake-3052",
-            "window_48h": false
-          },
-          {
-            "date": "2026-11-28",
-            "id": "GDN-VEC4-ROUTE-AUDIT",
-            "intakes": [
-              "intake-3033"
-            ],
-            "title": "[non-inference] Join retained DF2 verify and decode dispatches to the C22 GDN code objects and b\u2026",
-            "ts": "2026-11-28T19:53:41+00:00",
-            "via": "File approved November 28 research intake across eight o",
-            "window_48h": false
-          },
-          {
-            "date": "2026-11-28",
-            "id": "SHORT-REDUCE-DISPATCH",
-            "intakes": [
-              "intake-3037"
-            ],
-            "title": "[non-inference] Count SOFT_MAX and SUM_ROWS ncols\u22648 in retained served GPU traces, with shape, d\u2026",
-            "ts": "2026-11-28T19:53:41+00:00",
-            "via": "File approved November 28 research intake across eight o",
             "window_48h": false
           }
         ]
@@ -1182,7 +1136,7 @@
       "track": "autokernel research loop"
     },
     {
-      "age_days": 2,
+      "age_days": 3,
       "archived_closed": 248,
       "blocked": 0,
       "blocked_by": [],
@@ -1309,7 +1263,7 @@
       "track": "numa placement and contention program"
     },
     {
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
@@ -1321,12 +1275,12 @@
       "handoff": "speculative-decoding.md",
       "id": "INF-50",
       "inflow": {
-        "churn_48h": 16,
+        "churn_48h": 0,
         "churn_7d": 39,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 1,
-          "ticked": 15,
+          "removed_declined": 0,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1335,11 +1289,11 @@
           "ticked": 35,
           "transferred_folded": 0
         },
-        "closed_48h": 15,
+        "closed_48h": 0,
         "closed_7d": 35,
         "followup_48h": 0,
         "followup_7d": 2,
-        "intake_48h": 2,
+        "intake_48h": 0,
         "intake_7d": 16,
         "open_followup_backed": 4,
         "open_intake_backed": 8,
@@ -1351,7 +1305,7 @@
             "kind": "ticked",
             "sha": "43f7142e3661d5d62a762499e3191707e9defd46",
             "text": "[non-inference] Offline-audit `RadixArk/Qwen4-35B-A3B-Dflash2` (`intake-3435`; AL `4.354` is GB3\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-04",
@@ -1360,7 +1314,7 @@
             "kind": "ticked",
             "sha": "c76dcbc134fb7b4225e11d2f09492f6112d2fd4c",
             "text": "[inference] Does our llama.cpp stack reproduce the z-lab DFlash2 card on the card's own benchmar\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-04",
@@ -1369,7 +1323,7 @@
             "kind": "ticked",
             "sha": "60ed2d4995a03fb7587f2404c453ec7e244a664c",
             "text": "[non-inference] Build an offline exact-routing-only SpecFit controller & zero-training baseline \u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-04",
@@ -1378,7 +1332,7 @@
             "kind": "removed_declined",
             "sha": "4c80dd320509d1447d371160789eb5d7c9ec3241",
             "text": "SPEC-CONF.1 \u2014 DFlash2 proxy-confidence reliability probe, then a cross-request verify-budget arm\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-04",
@@ -1387,7 +1341,7 @@
             "kind": "ticked",
             "sha": "1d445e63967e43230efb836567941c2b6f706d4b",
             "text": "SPEC-PIT.1 \u2014 PIT/KS distribution gate for temperature > 0 speculative decoding (intake-2116#reco\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-04",
@@ -1396,7 +1350,7 @@
             "kind": "ticked",
             "sha": "38c916a928bb01c808ce214114bb8e848a71ec0b",
             "text": "[inference] M5 copy-proposal half (SPEC-COPY-COV-1 fired; CoPyro training half in DF2-FT-1 defer\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-04",
@@ -1405,7 +1359,7 @@
             "kind": "ticked",
             "sha": "38c916a928bb01c808ce214114bb8e848a71ec0b",
             "text": "[inference] Paired DFlash2 decode A/B, commit arm vs V5I, recipe as V5I-SERVED-27B (ABBA, 3 prom\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -1414,7 +1368,7 @@
             "kind": "ticked",
             "sha": "199269dcb51bd329dadf61e0f599a97fc718e49b",
             "text": "SL-2 \u2014 verifier steps/s in the serving keep gate (loop/serving.py): emit sum-over-slots Harvest \u2026",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -1449,7 +1403,7 @@
             "title": "[non-inference] Offline-audit `RadixArk/Qwen4-35B-A3B-Dflash2` (`intake-3435`; AL `4.354` is GB3\u2026",
             "ts": "2026-12-04T12:39:29+00:00",
             "via": "research-intake(dec04-2026): Qwen4-35B-A3B top priority ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-04",
@@ -1462,7 +1416,7 @@
             "title": "[non-inference] Build an offline exact-routing-only SpecFit controller & zero-training baseline \u2026",
             "ts": "2026-12-04T00:30:15+00:00",
             "via": "research(ds41-verify-stage4): file approved DS41-VERIFY ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -1531,7 +1485,7 @@
       "track": "speculative decoding mtp refresh"
     },
     {
-      "age_days": 2,
+      "age_days": 3,
       "archived_closed": 138,
       "blocked": 0,
       "blocked_by": [
@@ -1545,13 +1499,13 @@
       "handoff": "long-context-program.md",
       "id": "INF-59",
       "inflow": {
-        "churn_48h": 14,
+        "churn_48h": 0,
         "churn_7d": 16,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 2,
-          "ticked": 3,
-          "transferred_folded": 9
+          "removed_declined": 0,
+          "ticked": 0,
+          "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 1,
@@ -1559,11 +1513,11 @@
           "ticked": 4,
           "transferred_folded": 9
         },
-        "closed_48h": 3,
+        "closed_48h": 0,
         "closed_7d": 5,
-        "followup_48h": 7,
+        "followup_48h": 0,
         "followup_7d": 9,
-        "intake_48h": 2,
+        "intake_48h": 0,
         "intake_7d": 3,
         "open_followup_backed": 25,
         "open_intake_backed": 5,
@@ -1575,7 +1529,7 @@
             "kind": "transferred_folded",
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "[owner: autokernel (operator handover 2026-11-10; was main-inf22, closed); re-scoped to champion\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -1584,7 +1538,7 @@
             "kind": "ticked",
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "YARN-CPU-512k-RESUME \u2014 make the CY2 continuation resumable: chunked prefill (~64K tokens) with s\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -1593,7 +1547,7 @@
             "kind": "ticked",
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "YARN native-window inertness \u2014 make YaRN inert inside the native window (dynamic/per-request YaR\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -1602,7 +1556,7 @@
             "kind": "transferred_folded",
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "[owner: autokernel (operator handover 2026-11-10; was main-inf22, closed); re-scoped to champion\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -1611,7 +1565,7 @@
             "kind": "transferred_folded",
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "[owner: autokernel (operator handover 2026-11-10; was main-inf22, closed); re-scoped to champion\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -1620,7 +1574,7 @@
             "kind": "transferred_folded",
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "[owner: autokernel (operator handover 2026-11-10; was main-inf22, closed); re-scoped to champion\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -1629,7 +1583,7 @@
             "kind": "ticked",
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "CTX-JETLONG-PROTO \u2014 (only if CTX-JETLONG-COST passes) CPU-first non-fused Jet-Long prototype on \u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -1638,7 +1592,7 @@
             "kind": "removed_declined",
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "JETLONG-SMALL-RECALL \u2014 finish the Qwen3-0.6B above-native recall arms (65k/130k). Owner: autoker\u2026",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -1649,7 +1603,7 @@
             "title": "[owner: autokernel (operator handover 2026-11-10; was main-inf22, closed); re-scoped to champion\u2026",
             "ts": "2026-12-03T22:08:32+00:00",
             "via": "handoffs(radar-triage): fold 109 + close 25 superseded b",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -1658,7 +1612,7 @@
             "title": "[owner: autokernel (operator handover 2026-11-10; was main-inf22, closed); re-scoped to champion\u2026",
             "ts": "2026-12-03T22:08:32+00:00",
             "via": "handoffs(radar-triage): fold 109 + close 25 superseded b",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -1667,7 +1621,7 @@
             "title": "[owner: autokernel (operator handover 2026-11-10; was main-inf22, closed); re-scoped to champion\u2026",
             "ts": "2026-12-03T22:08:32+00:00",
             "via": "handoffs(radar-triage): fold 109 + close 25 superseded b",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -1676,7 +1630,7 @@
             "title": "[owner: autokernel (operator handover 2026-11-10; was main-inf22, closed); re-scoped to champion\u2026",
             "ts": "2026-12-03T22:08:32+00:00",
             "via": "handoffs(radar-triage): fold 109 + close 25 superseded b",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -1685,7 +1639,7 @@
             "title": "S8 autopilot exploration [inference]: sweep keep_ratio and layer_weights per production role; pe\u2026",
             "ts": "2026-12-03T22:08:32+00:00",
             "via": "handoffs(radar-triage): fold 109 + close 25 superseded b",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_intakes": [
@@ -1698,7 +1652,7 @@
             "title": "[owner: autokernel (operator handover 2026-11-10; was main-inf22, closed); re-scoped to champion\u2026",
             "ts": "2026-12-03T22:08:32+00:00",
             "via": "handoffs(radar-triage): fold 109 + close 25 superseded b",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -1709,7 +1663,7 @@
             "title": "S8-c recency reservation (third S8 axis) [inference]: add keep_recent / recency_ratio to llama_k\u2026",
             "ts": "2026-12-03T22:08:32+00:00",
             "via": "handoffs(radar-triage): fold 109 + close 25 superseded b",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-11-29",
@@ -1747,7 +1701,7 @@
       "track": "yarn context extension research"
     },
     {
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [
@@ -1762,26 +1716,26 @@
       "handoff": "kernel-champion-and-promotion.md",
       "id": "INF-65",
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 38,
+        "churn_48h": 0,
+        "churn_7d": 23,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 1,
-          "ticked": 5,
+          "removed_declined": 0,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 33,
+          "ticked": 18,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 33,
+        "closed_48h": 0,
+        "closed_7d": 18,
         "followup_48h": 3,
-        "followup_7d": 22,
+        "followup_7d": 5,
         "intake_48h": 0,
-        "intake_7d": 2,
+        "intake_7d": 1,
         "open_followup_backed": 10,
         "open_intake_backed": 2,
         "recent_churns": [
@@ -1792,7 +1746,7 @@
             "kind": "ticked",
             "sha": "6fc56a456b085d35101623075d4ea7693cf1e602",
             "text": "CH-19 \u2014 Screen the dead iqk_moe_fused_up_gate hook as a default-off fused MoE up+gate+SwiGLU nod\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-04",
@@ -1801,7 +1755,7 @@
             "kind": "ticked",
             "sha": "6822996b6f572046aadf47f3f768adcf1af72239",
             "text": "C8-1-H17 \u2014 AK-ASM-H17 profile, then the long-context attention decode/verify efficiency fix. mod\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -1810,7 +1764,7 @@
             "kind": "ticked",
             "sha": "199269dcb51bd329dadf61e0f599a97fc718e49b",
             "text": "AKAGG-ADOPT-SNAPSHOT \u2014 the akagg session calls scripts/system/akagg_research_snapshot.py (7bbb70\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -1819,7 +1773,7 @@
             "kind": "removed_declined",
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "[inference] Complete the signed M1\u2013M5 experimental serving-shape comparisons on the bound full c\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -1828,7 +1782,7 @@
             "kind": "ticked",
             "sha": "de051c5b03a9020356f9133cb7643059e5b8b354",
             "text": "C6-HIP-FA-SHAPES \u2014 HIP FA f16 head sizes 192/320/512/576 unsupported for non-GQA-opt shapes (gqa\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -1837,7 +1791,7 @@
             "kind": "ticked",
             "sha": "de051c5b03a9020356f9133cb7643059e5b8b354",
             "text": "FUSED-DECODE-ZERO-ROW-LOGITS \u2014 fix the 0-row t_logits reuse in the fused decode path in the next\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -1917,17 +1871,6 @@
             "ts": "2026-11-30T00:49:01+00:00",
             "via": "research-intake: apply Stage-4 Nov 29 batch (intake-3052",
             "window_48h": false
-          },
-          {
-            "date": "2026-11-28",
-            "id": "QUANT-SCALE-REBASE-WITNESS",
-            "intakes": [
-              "intake-3036"
-            ],
-            "title": "[non-inference] Build a pinned rebase fixture manifest for scalar, channel, expert and channel-b\u2026",
-            "ts": "2026-11-28T19:53:41+00:00",
-            "via": "File approved November 28 research intake across eight o",
-            "window_48h": false
           }
         ]
       },
@@ -1961,7 +1904,7 @@
       "track": "autokernel aggregate candidate (champion)"
     },
     {
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 161,
       "blocked": 0,
       "blocked_by": [
@@ -1975,12 +1918,12 @@
       "handoff": "cpu-decode-roofline-program.md",
       "id": "INF-70",
       "inflow": {
-        "churn_48h": 2,
+        "churn_48h": 0,
         "churn_7d": 55,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 1,
-          "ticked": 1,
+          "removed_declined": 0,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1989,11 +1932,11 @@
           "ticked": 39,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
+        "closed_48h": 0,
         "closed_7d": 49,
         "followup_48h": 0,
         "followup_7d": 10,
-        "intake_48h": 2,
+        "intake_48h": 0,
         "intake_7d": 8,
         "open_followup_backed": 5,
         "open_intake_backed": 1,
@@ -2005,7 +1948,7 @@
             "kind": "ticked",
             "sha": "f82514e25ed30e518dd13d23f4b58174207ac1ac",
             "text": "[non-inference] Audit and harden exact CPU DS41F verification paths (`epyc-llama@32a68f07a`): (1\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -2014,7 +1957,7 @@
             "kind": "removed_declined",
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "G2-CONC \u2014 BLOCKING PROMOTION GATE. Must run on the PROMOTION CANDIDATE BINARY, not on an ancesto\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -2128,7 +2071,7 @@
             "title": "[non-inference] Microbench `paged-kv #70` x86 long-context FA recovery (`intake-3449`: software \u2026",
             "ts": "2026-12-04T12:39:29+00:00",
             "via": "research-intake(dec04-2026): Qwen4-35B-A3B top priority ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-04",
@@ -2141,7 +2084,7 @@
             "title": "[non-inference] Audit and harden exact CPU DS41F verification paths (`epyc-llama@32a68f07a`): (1\u2026",
             "ts": "2026-12-04T00:30:15+00:00",
             "via": "research(ds41-verify-stage4): file approved DS41-VERIFY ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-01",
@@ -2205,7 +2148,7 @@
       "track": "cpu decode roofline program"
     },
     {
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 112,
       "blocked": 0,
       "blocked_by": [
@@ -2219,12 +2162,12 @@
       "handoff": "deepseek-v41-flash-evaluation.md",
       "id": "INF-77",
       "inflow": {
-        "churn_48h": 91,
+        "churn_48h": 1,
         "churn_7d": 112,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 51,
-          "ticked": 40,
+          "removed_declined": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2233,11 +2176,11 @@
           "ticked": 58,
           "transferred_folded": 0
         },
-        "closed_48h": 40,
+        "closed_48h": 1,
         "closed_7d": 58,
         "followup_48h": 0,
         "followup_7d": 1,
-        "intake_48h": 4,
+        "intake_48h": 0,
         "intake_7d": 10,
         "open_followup_backed": 6,
         "open_intake_backed": 9,
@@ -2258,7 +2201,7 @@
             "kind": "ticked",
             "sha": "41b3f79c04dd2336bf43efeaa0d12848a745f23c",
             "text": "DS41-KV.1 \u2014 Compressed-plane KV type A/B on the DS41 port (intake-2116#record, intake-2122#recor\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-04",
@@ -2267,7 +2210,7 @@
             "kind": "removed_declined",
             "sha": "a30af9a6fc83aec3c6929e054e2acd24b6407a44",
             "text": "DS41-CONF.1 \u2014 DSpark confidence-head reliability probe (intake-2116#record, intake-2116#record).\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-04",
@@ -2276,7 +2219,7 @@
             "kind": "ticked",
             "sha": "60ed2d4995a03fb7587f2404c453ec7e244a664c",
             "text": "[non-inference] Build the offline DS41F verify-route census and exact-route oracle over retained\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-04",
@@ -2285,7 +2228,7 @@
             "kind": "ticked",
             "sha": "2c1cdbc8a79b471378a3d26d4ef1991d3c9e10eb",
             "text": "[non-inference] Upgrade `epyc-inference-research/scripts/benchmark/moe_cache_keep_eldr.py` and t\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-04",
@@ -2294,7 +2237,7 @@
             "kind": "ticked",
             "sha": "f82514e25ed30e518dd13d23f4b58174207ac1ac",
             "text": "[non-inference] Repair the confirmed live SpecFit depth-4 unreachability bug (`epyc-llama@32a68f\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -2303,7 +2246,7 @@
             "kind": "removed_declined",
             "sha": "b8f56e0f0d99e98f1d004f4794173092abe8ec88",
             "text": "DS41-B3 \u2014 Engram: a custom FP8-row get_rows plus dequant op for the I8-packed",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -2312,7 +2255,7 @@
             "kind": "removed_declined",
             "sha": "b8f56e0f0d99e98f1d004f4794173092abe8ec88",
             "text": "DS41-B4 \u2014 Hyper-connections (`hc_*`, 4 streams, 20 Sinkhorn iterations): reuse the",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -2338,7 +2281,7 @@
             "title": "[non-inference] Repair the confirmed live SpecFit depth-4 unreachability bug (`epyc-llama@32a68f\u2026",
             "ts": "2026-12-04T00:30:15+00:00",
             "via": "research(ds41-verify-stage4): file approved DS41-VERIFY ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-04",
@@ -2351,7 +2294,7 @@
             "title": "[non-inference] Build the offline DS41F verify-route census and exact-route oracle over retained\u2026",
             "ts": "2026-12-04T00:30:15+00:00",
             "via": "research(ds41-verify-stage4): file approved DS41-VERIFY ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-04",
@@ -2364,7 +2307,7 @@
             "title": "[non-inference] Upgrade `epyc-inference-research/scripts/benchmark/moe_cache_keep_eldr.py` and t\u2026",
             "ts": "2026-12-04T00:30:15+00:00",
             "via": "research(ds41-verify-stage4): file approved DS41-VERIFY ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-04",
@@ -2377,7 +2320,7 @@
             "title": "[inference] Run a bounded same-era (`preflight_membw.sh`, pinned chat-template dates per `intake\u2026",
             "ts": "2026-12-04T00:30:15+00:00",
             "via": "research(ds41-verify-stage4): file approved DS41-VERIFY ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -2421,7 +2364,7 @@
       "track": "deepseek v41 flash evaluation"
     },
     {
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 121,
       "blocked": 2,
       "blocked_by": [],
@@ -2433,12 +2376,12 @@
       "handoff": "speech-and-multimodal.md",
       "id": "INF-79",
       "inflow": {
-        "churn_48h": 3,
+        "churn_48h": 0,
         "churn_7d": 42,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2447,7 +2390,7 @@
           "ticked": 17,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
+        "closed_48h": 0,
         "closed_7d": 42,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -2463,7 +2406,7 @@
             "kind": "ticked",
             "sha": "1868cf3c0f0ed38836301604ad2742e298c86937",
             "text": "**Verify the fix after the OCR service's next restart.** `CLI_PATH` resolves at module import, s\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-04",
@@ -2472,7 +2415,7 @@
             "kind": "ticked",
             "sha": "4245f37e86bc79f88539bc178ec5ea71e5bf9e08",
             "text": "CS-43 \u2014 upstream the gfx90a argsort fix (thread-strided bitonic sort) to the qwentts.cpp / ggml \u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-04",
@@ -2481,7 +2424,7 @@
             "kind": "ticked",
             "sha": "c76dcbc134fb7b4225e11d2f09492f6112d2fd4c",
             "text": "CS-43.1 \u2014 gfx90a verification of the upstream ggml that carries the thread-strided argsort, on a\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-01",
@@ -2567,7 +2510,7 @@
       "track": "conversation stack (speech)"
     },
     {
-      "age_days": 2,
+      "age_days": 3,
       "archived_closed": 72,
       "blocked": 0,
       "blocked_by": [],
@@ -2579,12 +2522,12 @@
       "handoff": "quantization-and-low-bit.md",
       "id": "INF-80",
       "inflow": {
-        "churn_48h": 2,
+        "churn_48h": 0,
         "churn_7d": 37,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2593,12 +2536,12 @@
           "ticked": 36,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
+        "closed_48h": 0,
         "closed_7d": 36,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 0,
-        "intake_7d": 12,
+        "intake_7d": 11,
         "open_followup_backed": 12,
         "open_intake_backed": 6,
         "recent_churns": [
@@ -2609,7 +2552,7 @@
             "kind": "ticked",
             "sha": "199269dcb51bd329dadf61e0f599a97fc718e49b",
             "text": "EXL3-LB1c \u2014 per-type MMVQ-vs-MMQ sweep at ne11 4\u20139 on gfx90a. (filed 2026-10-04) For each of Q4_\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -2618,7 +2561,7 @@
             "kind": "ticked",
             "sha": "199269dcb51bd329dadf61e0f599a97fc718e49b",
             "text": "EXL3-LB1d \u2014 fold the confirmed route into the AutoKernel GPU champion. (filed 2026-10-04) After \u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -2780,7 +2723,7 @@
       "track": "exl3 cpu mi210 implementation"
     },
     {
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 153,
       "blocked": 0,
       "blocked_by": [
@@ -2795,13 +2738,13 @@
       "handoff": "autokernel-akx-program.md",
       "id": "INF-82",
       "inflow": {
-        "churn_48h": 37,
+        "churn_48h": 0,
         "churn_7d": 53,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 2,
-          "ticked": 26,
-          "transferred_folded": 9
+          "removed_declined": 0,
+          "ticked": 0,
+          "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
@@ -2809,12 +2752,12 @@
           "ticked": 41,
           "transferred_folded": 9
         },
-        "closed_48h": 26,
+        "closed_48h": 0,
         "closed_7d": 41,
-        "followup_48h": 9,
+        "followup_48h": 0,
         "followup_7d": 9,
-        "intake_48h": 2,
-        "intake_7d": 9,
+        "intake_48h": 0,
+        "intake_7d": 7,
         "open_followup_backed": 9,
         "open_intake_backed": 3,
         "recent_churns": [
@@ -2825,7 +2768,7 @@
             "kind": "ticked",
             "sha": "251fd31ab72d7165e670169bb0529f564ffef2c7",
             "text": "[non-inference] Port to gfx90a wave64 (`fattn.cu:L676,L1180,L1761`, `ggml-hip/CMakeLists.txt:L92\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -2834,7 +2777,7 @@
             "kind": "ticked",
             "sha": "199269dcb51bd329dadf61e0f599a97fc718e49b",
             "text": "AKX-P0d \u2014 base census for W1\u2013W6 on the current champion-of-record. [inference] \u00b7 done when: the \u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -2843,7 +2786,7 @@
             "kind": "ticked",
             "sha": "199269dcb51bd329dadf61e0f599a97fc718e49b",
             "text": "AKX-P2d \u2014 floors for every production workload [inference] at its production-optimal recipe, n \u2265\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -2852,7 +2795,7 @@
             "kind": "ticked",
             "sha": "199269dcb51bd329dadf61e0f599a97fc718e49b",
             "text": "AKX-P2e \u2014 first live refuse-mode keep [inference] in a GPU campaign. \u00b7 done when: a granted GPU \u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -2861,7 +2804,7 @@
             "kind": "ticked",
             "sha": "199269dcb51bd329dadf61e0f599a97fc718e49b",
             "text": "AKX-ALL-3: GPU measurements take the q3 CPU-region claim. [inference] Checked 2026-11-07 (AutoKe\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -2870,7 +2813,7 @@
             "kind": "ticked",
             "sha": "199269dcb51bd329dadf61e0f599a97fc718e49b",
             "text": "AKX-ALL-16 (G2): GPU serving profile as a planner input. [inference] Branch feat/ak-gpu-surface.\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -2879,7 +2822,7 @@
             "kind": "ticked",
             "sha": "199269dcb51bd329dadf61e0f599a97fc718e49b",
             "text": "AKX-ALL-22: first GPU campaign batch in a granted window. [inference] After AKX-ALL-14..18. One \u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -2888,7 +2831,7 @@
             "kind": "ticked",
             "sha": "199269dcb51bd329dadf61e0f599a97fc718e49b",
             "text": "C5-ISA-2 \u2014 GCN-Gym: LLM-edited AMDGCN for a compute-bound gfx90a kernel. [inference] Host half g\u2026",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -2899,7 +2842,7 @@
             "title": "AKX-ALL-3: GPU measurements take the q3 CPU-region claim. [inference] Checked 2026-11-07 (AutoKe\u2026",
             "ts": "2026-12-03T22:08:32+00:00",
             "via": "handoffs(radar-triage): fold 109 + close 25 superseded b",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -2908,7 +2851,7 @@
             "title": "AKX-ALL-4 (C1): long-context surface with prefill-once. [inference] Branch feat/ak-longctx-surfa\u2026",
             "ts": "2026-12-03T22:08:32+00:00",
             "via": "handoffs(radar-triage): fold 109 + close 25 superseded b",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -2917,7 +2860,7 @@
             "title": "AKX-ALL-5 (C1): DS41 restore-identity gate. [inference] state_write/read exist for the dsv4 cach\u2026",
             "ts": "2026-12-03T22:08:32+00:00",
             "via": "handoffs(radar-triage): fold 109 + close 25 superseded b",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -2926,7 +2869,7 @@
             "title": "AKX-ALL-6 (C1): noise floor at depth, per target. [inference] 24 process-unit pairs per target (\u2026",
             "ts": "2026-12-03T22:08:32+00:00",
             "via": "handoffs(radar-triage): fold 109 + close 25 superseded b",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -2935,7 +2878,7 @@
             "title": "AKX-ALL-9 (C2): cpu_fa_schedule route (bit-exact). [inference] Branch feat/ak-cpu-fa-route. \u00b7 do\u2026",
             "ts": "2026-12-03T22:08:32+00:00",
             "via": "handoffs(radar-triage): fold 109 + close 25 superseded b",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_intakes": [
@@ -2949,7 +2892,7 @@
             "title": "[non-inference] Add TensorLean-style boundary-shape canaries (`intake-3453`: tail tiles, non-mul\u2026",
             "ts": "2026-12-04T12:39:29+00:00",
             "via": "research-intake(dec04-2026): Qwen4-35B-A3B top priority ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-04",
@@ -2962,7 +2905,7 @@
             "title": "[non-inference] Port to gfx90a wave64 (`fattn.cu:L676,L1180,L1761`, `ggml-hip/CMakeLists.txt:L92\u2026",
             "ts": "2026-12-04T12:39:29+00:00",
             "via": "research-intake(dec04-2026): Qwen4-35B-A3B top priority ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -3012,7 +2955,7 @@
       "track": "autokernel akx program (keep gate + all dims)"
     },
     {
-      "age_days": 2,
+      "age_days": 3,
       "archived_closed": 24,
       "blocked": 0,
       "blocked_by": [
@@ -3026,12 +2969,12 @@
       "handoff": "v11-promotion-checklist.md",
       "id": "INF-83",
       "inflow": {
-        "churn_48h": 1,
+        "churn_48h": 0,
         "churn_7d": 15,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3040,7 +2983,7 @@
           "ticked": 8,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
+        "closed_48h": 0,
         "closed_7d": 14,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -3056,7 +2999,7 @@
             "kind": "ticked",
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "CH-18.d \u2014 v11 pull-list additions from the speech intake (2026-10-22; verified absent from champ\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -3140,7 +3083,7 @@
       "track": "v11 promotion checklist"
     },
     {
-      "age_days": 1,
+      "age_days": 2,
       "blocked": 0,
       "blocked_by": [
         "INF-65",
@@ -3153,12 +3096,12 @@
       "handoff": "amd-upstream-contribution.md",
       "id": "INF-88",
       "inflow": {
-        "churn_48h": 2,
+        "churn_48h": 0,
         "churn_7d": 2,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3167,9 +3110,9 @@
           "ticked": 2,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
+        "closed_48h": 0,
         "closed_7d": 2,
-        "followup_48h": 29,
+        "followup_48h": 0,
         "followup_7d": 29,
         "intake_48h": 0,
         "intake_7d": 0,
@@ -3183,7 +3126,7 @@
             "kind": "ticked",
             "sha": "9f0ca9578a46f19b5036e5c87f2e6cb1e9fbde26",
             "text": "AMD-UP-1 \u2014 CPU / llama.cpp: inventory separable CPU contributions from C27-r7 and earlier accept\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-04",
@@ -3192,7 +3135,7 @@
             "kind": "ticked",
             "sha": "9f0ca9578a46f19b5036e5c87f2e6cb1e9fbde26",
             "text": "AMD-UP-2 \u2014 HIP / llama.cpp / AITER: inventory accepted MI210 improvements from C27-r20 and earli\u2026",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -3203,7 +3146,7 @@
             "title": "AMD-UP-0 \u2014 coordinator: establish current source refs, check existing handoff overlap, allocate \u2026",
             "ts": "2026-12-04T14:17:44+00:00",
             "via": "handoffs(INF-88): AMD upstream contribution handoff, ind",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-04",
@@ -3212,7 +3155,7 @@
             "title": "AMD-UP-1 \u2014 CPU / llama.cpp: inventory separable CPU contributions from C27-r7 and earlier accept\u2026",
             "ts": "2026-12-04T14:17:44+00:00",
             "via": "handoffs(INF-88): AMD upstream contribution handoff, ind",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-04",
@@ -3221,7 +3164,7 @@
             "title": "AMD-UP-2 \u2014 HIP / llama.cpp / AITER: inventory accepted MI210 improvements from C27-r20 and earli\u2026",
             "ts": "2026-12-04T14:17:44+00:00",
             "via": "handoffs(INF-88): AMD upstream contribution handoff, ind",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-04",
@@ -3230,7 +3173,7 @@
             "title": "AMD-UP-3 \u2014 library / runtime / compiler scout: inspect current CK, hipBLASLt, ROCm Systems, Trit\u2026",
             "ts": "2026-12-04T14:17:44+00:00",
             "via": "handoffs(INF-88): AMD upstream contribution handoff, ind",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-04",
@@ -3239,7 +3182,7 @@
             "title": "AMD-UP-4 \u2014 measurement and license reviewer: review candidate provenance and measurement suffici\u2026",
             "ts": "2026-12-04T14:17:44+00:00",
             "via": "handoffs(INF-88): AMD upstream contribution handoff, ind",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_intakes": []
@@ -3259,7 +3202,7 @@
       "track": "amd upstream contribution and collaboration"
     },
     {
-      "age_days": 5,
+      "age_days": 6,
       "archived_closed": 149,
       "blocked": 0,
       "blocked_by": [
@@ -3343,7 +3286,7 @@
       "track": "internal kb rag"
     },
     {
-      "age_days": 2,
+      "age_days": 3,
       "archived_closed": 102,
       "blocked": 0,
       "blocked_by": [
@@ -3357,12 +3300,12 @@
       "handoff": "reviewer-control-plane.md",
       "id": "REV-02",
       "inflow": {
-        "churn_48h": 3,
+        "churn_48h": 0,
         "churn_7d": 11,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3371,7 +3314,7 @@
           "ticked": 11,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
+        "closed_48h": 0,
         "closed_7d": 11,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -3387,7 +3330,7 @@
             "kind": "ticked",
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "HG-8 \u2014 Policy A/B under P-AB-1 + P-REV-1; promotion per H-LB LB-6.",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -3396,7 +3339,7 @@
             "kind": "ticked",
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "RM-5 \u2014 Bias-robustness probe set: the 6 content-bias injections (authority, self-declared correc\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -3405,7 +3348,7 @@
             "kind": "ticked",
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "RM-11 \u2014 Separate the two competing explanations for our near-chance reviewer discrimination",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-01",
@@ -3493,7 +3436,7 @@
       "track": "glm52 reviewer capability gates"
     },
     {
-      "age_days": 2,
+      "age_days": 3,
       "archived_closed": 314,
       "blocked": 1,
       "blocked_by": [],
@@ -3506,7 +3449,7 @@
       "id": "RTG-02",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 20,
+        "churn_7d": 18,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3516,11 +3459,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 18,
+          "ticked": 16,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 18,
+        "closed_7d": 16,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 0,
@@ -3669,7 +3612,7 @@
       "track": "autopilot continuous optimization"
     },
     {
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 213,
       "blocked": 0,
       "blocked_by": [],
@@ -3681,26 +3624,26 @@
       "handoff": "context-and-token-economy.md",
       "id": "RTG-08",
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 16,
+        "churn_48h": 0,
+        "churn_7d": 15,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 16,
+          "ticked": 15,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 16,
+        "closed_48h": 0,
+        "closed_7d": 15,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 1,
-        "intake_7d": 2,
+        "intake_48h": 0,
+        "intake_7d": 1,
         "open_followup_backed": 23,
         "open_intake_backed": 11,
         "recent_churns": [
@@ -3711,7 +3654,7 @@
             "kind": "ticked",
             "sha": "43f7142e3661d5d62a762499e3191707e9defd46",
             "text": "[non-inference] Add a per-task harness cost ledger (prompt, tool-output and reasoning tokens) an\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -3789,17 +3732,6 @@
             "title": "[non-inference] Add a per-task harness cost ledger (prompt, tool-output and reasoning tokens) an\u2026",
             "ts": "2026-12-04T12:39:29+00:00",
             "via": "research-intake(dec04-2026): Qwen4-35B-A3B top priority ",
-            "window_48h": true
-          },
-          {
-            "date": "2026-11-28",
-            "id": "CTX-ARCHIVE-ROUNDTRIP",
-            "intakes": [
-              "intake-3041"
-            ],
-            "title": "[non-inference] Replay range collapse and tagged original-event retrieval against the incumbent \u2026",
-            "ts": "2026-11-28T19:53:41+00:00",
-            "via": "File approved November 28 research intake across eight o",
             "window_48h": false
           }
         ]
@@ -3825,7 +3757,7 @@
       "track": "context folding progressive"
     },
     {
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 185,
       "blocked": 1,
       "blocked_by": [],
@@ -3837,25 +3769,25 @@
       "handoff": "routing-program.md",
       "id": "RTG-09",
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 21,
+        "churn_48h": 0,
+        "churn_7d": 20,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 21,
+          "ticked": 20,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 21,
+        "closed_48h": 0,
+        "closed_7d": 20,
         "followup_48h": 0,
         "followup_7d": 1,
-        "intake_48h": 1,
+        "intake_48h": 0,
         "intake_7d": 5,
         "open_followup_backed": 37,
         "open_intake_backed": 12,
@@ -3867,7 +3799,7 @@
             "kind": "ticked",
             "sha": "43f7142e3661d5d62a762499e3191707e9defd46",
             "text": "[non-inference] Offline A/B standalone spherical `NumpyEmeans` (`intake-3441`: faiss `contrib/e_\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -3955,7 +3887,7 @@
             "title": "[non-inference] Offline A/B standalone spherical `NumpyEmeans` (`intake-3441`: faiss `contrib/e_\u2026",
             "ts": "2026-12-04T12:39:29+00:00",
             "via": "research-intake(dec04-2026): Qwen4-35B-A3B top priority ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-02",
@@ -4036,7 +3968,7 @@
       "track": "decision aware routing"
     },
     {
-      "age_days": 2,
+      "age_days": 3,
       "archived_closed": 102,
       "blocked": 0,
       "blocked_by": [
@@ -4050,13 +3982,13 @@
       "handoff": "churn-pipeline.md",
       "id": "RTG-100",
       "inflow": {
-        "churn_48h": 10,
+        "churn_48h": 0,
         "churn_7d": 30,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 5,
-          "ticked": 2,
-          "transferred_folded": 3
+          "removed_declined": 0,
+          "ticked": 0,
+          "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
@@ -4064,9 +3996,9 @@
           "ticked": 20,
           "transferred_folded": 3
         },
-        "closed_48h": 2,
+        "closed_48h": 0,
         "closed_7d": 20,
-        "followup_48h": 3,
+        "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 0,
         "intake_7d": 1,
@@ -4080,7 +4012,7 @@
             "kind": "transferred_folded",
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "Sub-quarter packing: rows sized under one CPU quarter are not packed several-per-quarter, so qua\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -4089,7 +4021,7 @@
             "kind": "removed_declined",
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "Run `churn_up.sh` with clearance so the watchdog guard and core.bare watcher start. [no-belief: \u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -4098,7 +4030,7 @@
             "kind": "ticked",
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "Remove `worktrees/c6-wire-20261109` once its untracked `.tmp-c6-tests/` is cleared; bf94b0965 is\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -4107,7 +4039,7 @@
             "kind": "transferred_folded",
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "1 half-cleaned worktree dir remains: /mnt/raid0/llm/worktrees/noninf-20260924/ (scratch dirs evl\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -4116,7 +4048,7 @@
             "kind": "transferred_folded",
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "Dirty/unlanded trees under tmp/ and autokernel/ never processed by the reclaim.",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -4125,7 +4057,7 @@
             "kind": "removed_declined",
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "REPORT.md R4: apply the 15M token ceiling only to fresh threads; on a breach of a resumed thread\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -4134,7 +4066,7 @@
             "kind": "removed_declined",
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "REPORT.md R8: auto-clear passed `paused_until` and restore width from `width_cap`; never raise `\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -4143,7 +4075,7 @@
             "kind": "removed_declined",
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "[non-inference] Taskflow Stage 1: build the redesigned dispatcher per /mnt/raid0/llm/tmp/dispatc\u2026",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -4154,7 +4086,7 @@
             "title": "Sub-quarter packing [non-inference]: rows sized under one CPU quarter are not packed several-per\u2026",
             "ts": "2026-12-03T22:08:32+00:00",
             "via": "handoffs(radar-triage): fold 109 + close 25 superseded b",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -4163,7 +4095,7 @@
             "title": "1 half-cleaned worktree dir remains [non-inference]: /mnt/raid0/llm/worktrees/noninf-20260924/ (\u2026",
             "ts": "2026-12-03T22:08:32+00:00",
             "via": "handoffs(radar-triage): fold 109 + close 25 superseded b",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -4172,7 +4104,7 @@
             "title": "Dirty/unlanded trees under tmp/ and autokernel/ never processed [non-inference] by the reclaim. \u2026",
             "ts": "2026-12-03T22:08:32+00:00",
             "via": "handoffs(radar-triage): fold 109 + close 25 superseded b",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_intakes": [
@@ -4206,7 +4138,7 @@
       "track": "churn pipeline"
     },
     {
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 317,
       "blocked": 0,
       "blocked_by": [],
@@ -4218,12 +4150,12 @@
       "handoff": "engineering-hygiene-backlog.md",
       "id": "RTG-22",
       "inflow": {
-        "churn_48h": 12,
+        "churn_48h": 0,
         "churn_7d": 66,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 2,
-          "ticked": 10,
+          "removed_declined": 0,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -4232,7 +4164,7 @@
           "ticked": 46,
           "transferred_folded": 0
         },
-        "closed_48h": 10,
+        "closed_48h": 0,
         "closed_7d": 62,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -4248,7 +4180,7 @@
             "kind": "ticked",
             "sha": "db41b641e155c4f30c5c8ced5624bd943d6123e4",
             "text": "D7: Orchestrator scripts structure (src<->scripts layering, sys.path, duplicated helpers) [A5-03\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-04",
@@ -4257,7 +4189,7 @@
             "kind": "ticked",
             "sha": "db41b641e155c4f30c5c8ced5624bd943d6123e4",
             "text": "A5-10, A5-16, A5-17, A5-19: restructure `scripts/server/orchestrator_stack.py`. Blocked: a live \u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-04",
@@ -4266,7 +4198,7 @@
             "kind": "ticked",
             "sha": "684c3b512093539eda3707c6e143b4c62ebaa049",
             "text": "the keeper is supervised by `churn/ws58-keeper-watchdog.sh`, but the watchdog itself has no supe\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-04",
@@ -4275,7 +4207,7 @@
             "kind": "ticked",
             "sha": "684c3b512093539eda3707c6e143b4c62ebaa049",
             "text": "O8: Orchestrator CI, honest gates, and the ni63 pin design (operator decision 2026-10-24) [A6-04\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-04",
@@ -4284,7 +4216,7 @@
             "kind": "ticked",
             "sha": "1868cf3c0f0ed38836301604ad2742e298c86937",
             "text": "AUTOFILE-PATH-RECONCILE \u2014 reconcile the keeper auto-file and rowflow2 file_step filing paths int\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-04",
@@ -4293,7 +4225,7 @@
             "kind": "ticked",
             "sha": "1868cf3c0f0ed38836301604ad2742e298c86937",
             "text": "TOKEN-AUDIT-6-PER-ROW-ACCOUNTING \u2014 per-row token accounting at filing (audit docs/reports/coordi\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-04",
@@ -4302,7 +4234,7 @@
             "kind": "ticked",
             "sha": "1868cf3c0f0ed38836301604ad2742e298c86937",
             "text": "LOOP-38 \u2014 tmux-based Codex liveness and nudge, replacing channel files. ws58 reached the idle \"G\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-04",
@@ -4311,7 +4243,7 @@
             "kind": "ticked",
             "sha": "1868cf3c0f0ed38836301604ad2742e298c86937",
             "text": "PIN-CLOSURE-CHECK \u2014 installer must verify every file the pinned scripts source is pinned. On 202\u2026",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -4362,7 +4294,7 @@
       "track": "non inference backlog"
     },
     {
-      "age_days": 4,
+      "age_days": 5,
       "archived_closed": 380,
       "blocked": 0,
       "blocked_by": [],
@@ -4491,7 +4423,7 @@
       "track": "session bus thin dispatcher"
     },
     {
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 121,
       "blocked": 0,
       "blocked_by": [],
@@ -4503,12 +4435,12 @@
       "handoff": "stack-lifecycle-program.md",
       "id": "RTG-36",
       "inflow": {
-        "churn_48h": 1,
+        "churn_48h": 0,
         "churn_7d": 16,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -4517,11 +4449,11 @@
           "ticked": 15,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
+        "closed_48h": 0,
         "closed_7d": 15,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 2,
+        "intake_48h": 0,
         "intake_7d": 7,
         "open_followup_backed": 21,
         "open_intake_backed": 1,
@@ -4533,7 +4465,7 @@
             "kind": "ticked",
             "sha": "43f7142e3661d5d62a762499e3191707e9defd46",
             "text": "[non-inference] Extend `scripts/utils/gguf_security_gate.py` (template analysis `L2791`, verdict\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -4612,7 +4544,7 @@
             "title": "[non-inference] Extend `scripts/utils/gguf_security_gate.py` (template analysis `L2791`, verdict\u2026",
             "ts": "2026-12-04T12:39:29+00:00",
             "via": "research-intake(dec04-2026): Qwen4-35B-A3B top priority ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-04",
@@ -4621,7 +4553,7 @@
             "title": "[non-inference] Author (do not apply) the Qwen3.6-35B-A3B-MTP-Q8_0 -> Qwen4-35B-A3B lineup swap \u2026",
             "ts": "2026-12-04T12:39:29+00:00",
             "via": "research-intake(dec04-2026): Qwen4-35B-A3B top priority ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -4696,7 +4628,7 @@
       "track": "stack change governance pipeline"
     },
     {
-      "age_days": 2,
+      "age_days": 3,
       "archived_closed": 450,
       "blocked": 5,
       "blocked_by": [
@@ -4711,13 +4643,13 @@
       "handoff": "kv-cache-program.md",
       "id": "RTG-58",
       "inflow": {
-        "churn_48h": 55,
+        "churn_48h": 0,
         "churn_7d": 80,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 11,
-          "ticked": 35,
-          "transferred_folded": 9
+          "removed_declined": 0,
+          "ticked": 0,
+          "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
@@ -4725,12 +4657,12 @@
           "ticked": 58,
           "transferred_folded": 9
         },
-        "closed_48h": 35,
+        "closed_48h": 0,
         "closed_7d": 58,
-        "followup_48h": 9,
-        "followup_7d": 30,
+        "followup_48h": 0,
+        "followup_7d": 29,
         "intake_48h": 0,
-        "intake_7d": 8,
+        "intake_7d": 7,
         "open_followup_backed": 35,
         "open_intake_backed": 11,
         "recent_churns": [
@@ -4741,7 +4673,7 @@
             "kind": "ticked",
             "sha": "199269dcb51bd329dadf61e0f599a97fc718e49b",
             "text": "[inference] Gate KPF-11..16 prefix-fork (`--slot-fork-min-tokens` ON vs `0`) on MI210 `Qwen3.8-2\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -4750,7 +4682,7 @@
             "kind": "removed_declined",
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "[non-inference] Forward-port the KPF-11..16 prefix-fork commits (`experimental/kv-prefix-fork-p1\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -4759,7 +4691,7 @@
             "kind": "transferred_folded",
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "KPF-17: tests. Model: Qwen3.5-0.8B Q8 for the partial-restore conformance, with source-bound mod\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -4768,7 +4700,7 @@
             "kind": "transferred_folded",
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "KPF-18: P1 gate (GPU window, :8083 production argv on the fork build; workspace-ec). The matched",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -4777,7 +4709,7 @@
             "kind": "ticked",
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "KPF-18-S1 \u2014 ONE 27B GPU sweep window for the whole KPF-18 GPU half (backlog audit \u00a72 S1; ~2 GPU-\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -4786,7 +4718,7 @@
             "kind": "ticked",
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "KPF-18.1 \u2014 hit-length rows added to the KPF-18 gate (KPF-18 does not close without them). Arms o\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -4795,7 +4727,7 @@
             "kind": "ticked",
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "KPF-18.2 \u2014 drafter parity, per-component attribution and anti-vacuity records for KPF-18. (1) MT\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -4804,7 +4736,7 @@
             "kind": "ticked",
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "KPF-18.3 \u2014 chunk-split cost, end-checkpoint position, request lane and warm-vs-cold logprob rows\u2026",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -4815,7 +4747,7 @@
             "title": "KPF-17: tests. [inference] Model: Qwen3.5-0.8B Q8 for the partial-restore conformance, with sour\u2026",
             "ts": "2026-12-03T22:08:32+00:00",
             "via": "handoffs(radar-triage): fold 109 + close 25 superseded b",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -4824,7 +4756,7 @@
             "title": "KPF-18: P1 gate (GPU window, :8083 production argv on the fork build; workspace-ec). [inference]\u2026",
             "ts": "2026-12-03T22:08:32+00:00",
             "via": "handoffs(radar-triage): fold 109 + close 25 superseded b",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -4833,7 +4765,7 @@
             "title": "KPF-26: P2 gate. [inference] Replay a real fan-out (an HS-19 scouting round or a delegate wave) \u2026",
             "ts": "2026-12-03T22:08:32+00:00",
             "via": "handoffs(radar-triage): fold 109 + close 25 superseded b",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -4842,7 +4774,7 @@
             "title": "KPF-30: measure the mixed-block fraction. [inference] Add a debug counter to KVU-19a's block-liv\u2026",
             "ts": "2026-12-03T22:08:32+00:00",
             "via": "handoffs(radar-triage): fold 109 + close 25 superseded b",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -4851,7 +4783,7 @@
             "title": "KPF-32: affine allocator. [inference] In find_slot (llama-kv-cache.cpp:901-1075), give each sequ\u2026",
             "ts": "2026-12-03T22:08:32+00:00",
             "via": "handoffs(radar-triage): fold 109 + close 25 superseded b",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_intakes": [
@@ -4939,7 +4871,7 @@
       "track": "kv prefix fork and paged attention"
     },
     {
-      "age_days": 2,
+      "age_days": 3,
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [
@@ -4953,26 +4885,26 @@
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 15,
-        "churn_7d": 67,
+        "churn_48h": 0,
+        "churn_7d": 64,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 1,
-          "ticked": 2,
-          "transferred_folded": 12
+          "removed_declined": 0,
+          "ticked": 0,
+          "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 12,
           "removed_declined": 9,
-          "ticked": 34,
+          "ticked": 31,
           "transferred_folded": 12
         },
-        "closed_48h": 2,
-        "closed_7d": 46,
-        "followup_48h": 12,
+        "closed_48h": 0,
+        "closed_7d": 43,
+        "followup_48h": 0,
         "followup_7d": 26,
         "intake_48h": 0,
-        "intake_7d": 24,
+        "intake_7d": 23,
         "open_followup_backed": 71,
         "open_intake_backed": 18,
         "recent_churns": [
@@ -4983,7 +4915,7 @@
             "kind": "ticked",
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "HS-19d.P0 \u2014 preflight, zero inference.",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -4992,7 +4924,7 @@
             "kind": "transferred_folded",
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "Gate: taskflow r7 (strong briefs) vs r6 (no briefs), same 8 tasks. Pipeline-mgmt sends the per-t\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -5001,7 +4933,7 @@
             "kind": "transferred_folded",
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "Plan, then build behind a default-off flag (worker_task_brief): map the brief fields onto the or\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -5010,7 +4942,7 @@
             "kind": "ticked",
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "on current traffic once request bodies are logged (HARNESS-FIXES H5) and the prefix-stable layou\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -5019,7 +4951,7 @@
             "kind": "transferred_folded",
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "CT-21 - Architect-only boundary sentence trial (DP-G ruling 2026-10-22). Architect-only boundary\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -5028,7 +4960,7 @@
             "kind": "transferred_folded",
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "REPL-EMB-2.8a - persist REPL spill-follow / context-bundle traces so 2.8 can fire (derived 2026-\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -5037,7 +4969,7 @@
             "kind": "transferred_folded",
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "REPL-EMB-2.11 - run the package gates that need no quiet host (correctness class, any window; pa\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -5046,7 +4978,7 @@
             "kind": "transferred_folded",
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "REPL-EMB-2.12 - EG2 throughput, decode interference and memory in the v11 full-stack window. G-T\u2026",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -5057,7 +4989,7 @@
             "title": "Gate: taskflow r7 (strong briefs) vs r6 (no briefs), same 8 tasks. [inference] Pipeline-mgmt sen\u2026",
             "ts": "2026-12-03T22:08:32+00:00",
             "via": "handoffs(radar-triage): fold 109 + close 25 superseded b",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -5066,7 +4998,7 @@
             "title": "Plan, then build behind a default-off flag [inference] (worker_task_brief): map the brief fields\u2026",
             "ts": "2026-12-03T22:08:32+00:00",
             "via": "handoffs(radar-triage): fold 109 + close 25 superseded b",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -5075,7 +5007,7 @@
             "title": "CT-21 - Architect-only boundary sentence trial (DP-G ruling 2026-10-22). [inference] Architect-o\u2026",
             "ts": "2026-12-03T22:08:32+00:00",
             "via": "handoffs(radar-triage): fold 109 + close 25 superseded b",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -5084,7 +5016,7 @@
             "title": "REPL-EMB-2.8a - persist REPL spill-follow / context-bundle traces so 2.8 can fire (derived 2026-\u2026",
             "ts": "2026-12-03T22:08:32+00:00",
             "via": "handoffs(radar-triage): fold 109 + close 25 superseded b",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-03",
@@ -5093,7 +5025,7 @@
             "title": "REPL-EMB-2.11 - run the package gates that need no quiet host (correctness class, any window; pa\u2026",
             "ts": "2026-12-03T22:08:32+00:00",
             "via": "handoffs(radar-triage): fold 109 + close 25 superseded b",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_intakes": [
@@ -5176,7 +5108,7 @@
       "track": "harness selection and integration"
     },
     {
-      "age_days": 4,
+      "age_days": 5,
       "archived_closed": 2,
       "blocked": 0,
       "blocked_by": [],
