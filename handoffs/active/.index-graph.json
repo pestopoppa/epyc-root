@@ -213,25 +213,25 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-06T21:26:37Z",
-  "head_sha": "0f5e6f002fdab4dbd6f17ac8513120cbcbfe23e2",
+  "generated_at": "2026-12-06T21:34:08Z",
+  "head_sha": "c48b6a71ed78b408bead71e9d650e26a7a74cf8b",
   "inflow_summary": {
-    "churn_48h": 10,
-    "churn_7d": 1129,
+    "churn_48h": 12,
+    "churn_7d": 1131,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 10,
+      "ticked": 12,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 285,
       "removed_declined": 135,
-      "ticked": 666,
+      "ticked": 668,
       "transferred_folded": 43
     },
-    "closed_48h": 10,
-    "closed_7d": 951,
+    "closed_48h": 12,
+    "closed_7d": 953,
     "followup_48h": 3,
     "followup_7d": 130,
     "intake_48h": 38,
@@ -1703,37 +1703,46 @@
         "INF-06",
         "INF-50"
       ],
-      "closed": 359,
-      "closed_in_file": 23,
-      "dispatchable": 16,
+      "closed": 360,
+      "closed_in_file": 24,
+      "dispatchable": 15,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "kernel-champion-and-promotion.md",
       "id": "INF-65",
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 23,
+        "churn_48h": 2,
+        "churn_7d": 24,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 18,
+          "ticked": 19,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 18,
+        "closed_48h": 2,
+        "closed_7d": 19,
         "followup_48h": 3,
         "followup_7d": 4,
         "intake_48h": 5,
         "intake_7d": 6,
-        "open_followup_backed": 12,
+        "open_followup_backed": 11,
         "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-06",
+            "dest": null,
+            "id": "HIP-GRAPH-SLOTMODE-KEY-DESIGN-1",
+            "kind": "ticked",
+            "sha": "c48b6a71ed78b408bead71e9d650e26a7a74cf8b",
+            "text": "[non-inference] Write the design for a HIP graph cache keyed by slot-count bucket and speculatio\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-06",
             "dest": null,
@@ -1795,15 +1804,6 @@
             "kind": "ticked",
             "sha": "de051c5b03a9020356f9133cb7643059e5b8b354",
             "text": "FUSED-DECODE-ZERO-ROW-LOGITS \u2014 fix the 0-row t_logits reuse in the fused decode path in the next\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": "C27-R7-UNIFIED-FOLD",
-            "kind": "removed_declined",
-            "sha": "4e2db0159fc8ded41935c79e6feedabb8c984363",
-            "text": "[inference] Fold S1 GPU branch (experimental/c27r6-s1-gpu-bw-20261201) and S2 CPU branch (fork/e\u2026",
             "window_48h": false
           }
         ],
@@ -1900,7 +1900,7 @@
       },
       "last_advanced": "2026-12-06",
       "next_action": "production-consolidated-v11 (32a68f07a/b10944) PROMOTED 2026-12-03; close C22-SIGNED-SERVING-MATRIX & remaining post-v11 boxes",
-      "open": 16,
+      "open": 15,
       "priority": 0.9075,
       "priority_basis": {
         "basis": "T5 inference-ready best open item (I): CH-26b - re-measure the DS41-1017 noise floor on 49550eda5 before any DS41 judgement: `gat",
@@ -4677,44 +4677,53 @@
       "track": "stack change governance pipeline"
     },
     {
-      "age_days": 3,
+      "age_days": 0,
       "archived_closed": 450,
       "blocked": 5,
       "blocked_by": [
         "EVL-14",
         "INF-65"
       ],
-      "closed": 521,
-      "closed_in_file": 71,
-      "dispatchable": 43,
+      "closed": 522,
+      "closed_in_file": 72,
+      "dispatchable": 42,
       "domain": "routing-and-optimization",
       "guarded": 0,
       "handoff": "kv-cache-program.md",
       "id": "RTG-58",
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 80,
+        "churn_48h": 1,
+        "churn_7d": 81,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 13,
-          "ticked": 58,
+          "ticked": 59,
           "transferred_folded": 9
         },
-        "closed_48h": 0,
-        "closed_7d": 58,
+        "closed_48h": 1,
+        "closed_7d": 59,
         "followup_48h": 0,
         "followup_7d": 29,
         "intake_48h": 2,
         "intake_7d": 9,
-        "open_followup_backed": 37,
+        "open_followup_backed": 36,
         "open_intake_backed": 11,
         "recent_churns": [
+          {
+            "date": "2026-12-06",
+            "dest": null,
+            "id": "KV-ATTN-SHARE-RECEIPT-1",
+            "kind": "ticked",
+            "sha": "c48b6a71ed78b408bead71e9d650e26a7a74cf8b",
+            "text": "[inference] Produce one receipt of KV bytes and attention time as a share of decode and verify o\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-03",
             "dest": null,
@@ -4776,15 +4785,6 @@
             "kind": "ticked",
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "KPF-18.2 \u2014 drafter parity, per-component attribution and anti-vacuity records for KPF-18. (1) MT\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
-            "text": "KPF-18.3 \u2014 chunk-split cost, end-checkpoint position, request lane and warm-vs-cold logprob rows\u2026",
             "window_48h": false
           }
         ],
@@ -4890,9 +4890,9 @@
           }
         ]
       },
-      "last_advanced": "2026-12-03",
+      "last_advanced": "2026-12-06",
       "next_action": "Run KPF-PRESSURE-RESTORE-27B-PEER-GATE & KPF-P1-REBASE-C23 (KPF-TOKENCAKE-OFFLOAD-1 merged & closed)",
-      "open": 48,
+      "open": 47,
       "priority": 1.0,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep kpf18-g3-r10-integration-cpu: harness fix: rc1 06:03:31Z, framing_pass=fals",
