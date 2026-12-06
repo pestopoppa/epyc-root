@@ -154,22 +154,22 @@
       "closed_in_file": 50,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 54,
+        "churn_48h": 2,
+        "churn_7d": 55,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 42,
+          "ticked": 43,
           "transferred_folded": 9
         },
-        "closed_48h": 1,
-        "closed_7d": 42,
+        "closed_48h": 2,
+        "closed_7d": 43,
         "followup_48h": 0,
         "followup_7d": 9,
         "intake_48h": 4,
@@ -177,6 +177,15 @@
         "open_followup_backed": 10,
         "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-06",
+            "dest": null,
+            "id": "AKX-MUTATION-KILL-TABLE-1",
+            "kind": "ticked",
+            "sha": "06cfc88b65435fd13ce00be0da826240ba291079",
+            "text": "[inference] Plant about 20 rule-style mutants (precision, boundary, synchronization, index and t\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-06",
             "dest": null,
@@ -238,15 +247,6 @@
             "kind": "ticked",
             "sha": "199269dcb51bd329dadf61e0f599a97fc718e49b",
             "text": "AKX-ALL-16 (G2): GPU serving profile as a planner input. [inference] Branch feat/ak-gpu-surface.\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "199269dcb51bd329dadf61e0f599a97fc718e49b",
-            "text": "AKX-ALL-22: first GPU campaign batch in a granted window. [inference] After AKX-ALL-14..18. One \u2026",
             "window_48h": false
           }
         ],
