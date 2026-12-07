@@ -126,6 +126,38 @@ class RowflowTests(unittest.TestCase):
             self.assertIn("prepare inputs before publishing: fetching/copying data is session preparation, not a compute row", str(cm.exception))
         rf.publish(fx.spec("t-pub-20261101", d, kind="compute"), fx.flags)  # explicit compute kind is fine
 
+    def test_runtime_threads_declared_threads_authoritative(self):
+        """ROWLINT-DECLARED-THREADS-IGNORED: shapefix 2026-11-22 honours spec declared_threads."""
+        fx = self.fx
+        # Case A: runtime-computed -t "$(nproc)" WITH declared_threads=96 is accepted cleanly
+        rid_ok = "t-runtime-threads-ok-20261101"
+        d_ok = fx.job(rid_ok)
+        with open(os.path.join(d_ok, "launch.sh"), "a") as f:
+            f.write('llama-server -t "$(nproc)"\n')
+        rf.publish(fx.spec(rid_ok, d_ok, shape="quiet-host", declared_threads=96), fx.flags)
+        row_ok = rf.rows(fx.flags)[rid_ok]
+        self.assertEqual(row_ok["declared_threads"], 96)
+        self.assertIn(row_ok["shape"], ("host", "quiet-host"))
+
+        # Case B: spec declared_threads=24 overrides a larger scanned -t 48 with a warning
+        rid_ov = "t-runtime-threads-override-20261101"
+        d_ov = fx.job(rid_ov)
+        with open(os.path.join(d_ov, "launch.sh"), "a") as f:
+            f.write("llama-server -t 48\n")
+        rf.publish(fx.spec(rid_ov, d_ov, shape="quarter", declared_threads=24), fx.flags)
+        row_ov = rf.rows(fx.flags)[rid_ov]
+        self.assertEqual(row_ov["declared_threads"], 24)
+        self.assertTrue(any("THREADS-SCAN-OVERRIDDEN" in w for w in row_ov.get("publish_warnings") or []))
+
+        # Case C: runtime-computed -t "$(nproc)" WITHOUT declared_threads is still refused
+        rid_bad = "t-runtime-threads-bad-20261101"
+        d_bad = fx.job(rid_bad)
+        with open(os.path.join(d_bad, "launch.sh"), "a") as f:
+            f.write('llama-server -t "$(nproc)"\n')
+        with self.assertRaises(rf.Refused) as cm:
+            rf.publish(fx.spec(rid_bad, d_bad, shape="quiet-host"), fx.flags)
+        self.assertIn("threads unknown", str(cm.exception))
+
     def test_02_dryrun_pass_then_grantable_then_stale(self):
         fx = self.fx
         rid = "t-ok-20261101"
