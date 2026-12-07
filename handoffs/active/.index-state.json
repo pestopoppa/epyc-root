@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 12,
       "oldest_advance": "2026-12-03",
-      "open": 196
+      "open": 195
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -2091,33 +2091,42 @@
     "kernel-champion-and-promotion.md": {
       "archived_closed": 336,
       "blocked": 0,
-      "closed": 364,
-      "closed_in_file": 28,
+      "closed": 365,
+      "closed_in_file": 29,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 25,
+        "churn_48h": 7,
+        "churn_7d": 26,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 22,
+          "ticked": 23,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
-        "closed_7d": 22,
+        "closed_48h": 7,
+        "closed_7d": 23,
         "followup_48h": 0,
         "followup_7d": 4,
         "intake_48h": 8,
         "intake_7d": 8,
-        "open_followup_backed": 12,
+        "open_followup_backed": 11,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": "QWEN4-UBATCH-AND-BF16-MMVF-AUDIT-1",
+            "kind": "ticked",
+            "sha": "eb0b38cd28a2a37559c3d74774075423be347908",
+            "text": "[inference] Run a frozen-prompt Qwen4-35B-A3B -ub sensitivity matrix with A/A repeat runs on MI2\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -2179,15 +2188,6 @@
             "kind": "ticked",
             "sha": "6fc56a456b085d35101623075d4ea7693cf1e602",
             "text": "CH-19 \u2014 Screen the dead iqk_moe_fused_up_gate hook as a default-off fused MoE up+gate+SwiGLU nod\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-04",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "6822996b6f572046aadf47f3f768adcf1af72239",
-            "text": "C8-1-H17 \u2014 AK-ASM-H17 profile, then the long-context attention decode/verify efficiency fix. mod\u2026",
             "window_48h": false
           }
         ],
@@ -2278,7 +2278,7 @@
         ]
       },
       "last_advanced": "2026-12-07",
-      "open": 14,
+      "open": 13,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3567,22 +3567,22 @@
       "frozen": 1,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 39,
+        "churn_48h": 6,
+        "churn_7d": 40,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 36,
+          "ticked": 37,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 36,
+        "closed_48h": 6,
+        "closed_7d": 37,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 6,
@@ -3590,6 +3590,15 @@
         "open_followup_backed": 4,
         "open_intake_backed": 8,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": "SPEC-SUFFIX-V5-PORTABLE-ARM-1",
+            "kind": "ticked",
+            "sha": "f469d0c1b205b5bc52cd6003201ff75f1de439a2",
+            "text": "[inference] Benchmark a clean-room portable SuffixDrafter-v5-style longest-suffix cursor arm (st\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -3651,15 +3660,6 @@
             "kind": "ticked",
             "sha": "c76dcbc134fb7b4225e11d2f09492f6112d2fd4c",
             "text": "[inference] Does our llama.cpp stack reproduce the z-lab DFlash2 card on the card's own benchmar\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-04",
-            "dest": null,
-            "id": "DS41-VERIFY-4-COST-CONTROLLER-SPEC-1",
-            "kind": "ticked",
-            "sha": "60ed2d4995a03fb7587f2404c453ec7e244a664c",
-            "text": "[non-inference] Build an offline exact-routing-only SpecFit controller & zero-training baseline \u2026",
             "window_48h": false
           }
         ],
