@@ -213,25 +213,25 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-07T11:24:06Z",
-  "head_sha": "4e1fd3723376dc3e0fb3a9bf230a38c29d35bcf0",
+  "generated_at": "2026-12-07T11:25:18Z",
+  "head_sha": "cfc1333cda4ceccc9b36aa7af5590dc5d84024ea",
   "inflow_summary": {
-    "churn_48h": 38,
-    "churn_7d": 819,
+    "churn_48h": 40,
+    "churn_7d": 821,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 38,
+      "ticked": 40,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 118,
-      "ticked": 658,
+      "ticked": 660,
       "transferred_folded": 43
     },
-    "closed_48h": 38,
-    "closed_7d": 658,
+    "closed_48h": 40,
+    "closed_7d": 660,
     "followup_48h": 0,
     "followup_7d": 86,
     "intake_48h": 55,
@@ -3740,22 +3740,22 @@
       "handoff": "churn-pipeline.md",
       "id": "RTG-100",
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 30,
+        "churn_48h": 2,
+        "churn_7d": 31,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 7,
-          "ticked": 20,
+          "ticked": 21,
           "transferred_folded": 3
         },
-        "closed_48h": 1,
-        "closed_7d": 20,
+        "closed_48h": 2,
+        "closed_7d": 21,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 0,
@@ -3763,6 +3763,15 @@
         "open_followup_backed": 16,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": "ROWLINT-DECLARED-THREADS-IGNORED",
+            "kind": "ticked",
+            "sha": "cfc1333cda4ceccc9b36aa7af5590dc5d84024ea",
+            "text": "[non-inference] publish_row overwrites a spec `declared_threads` with the launcher scan (`launch\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -3825,15 +3834,6 @@
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "REPORT.md R4: apply the 15M token ceiling only to fresh threads; on a breach of a resumed thread\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": "HITL-R8-USAGE-RESUME",
-            "kind": "removed_declined",
-            "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
-            "text": "REPORT.md R8: auto-clear passed `paused_until` and restore width from `width_cap`; never raise `\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -3882,7 +3882,7 @@
       "track": "churn pipeline"
     },
     {
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 317,
       "blocked": 0,
       "blocked_by": [],
@@ -3894,22 +3894,22 @@
       "handoff": "engineering-hygiene-backlog.md",
       "id": "RTG-22",
       "inflow": {
-        "churn_48h": 4,
-        "churn_7d": 53,
+        "churn_48h": 5,
+        "churn_7d": 54,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 49,
+          "ticked": 50,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
-        "closed_7d": 49,
+        "closed_48h": 5,
+        "closed_7d": 50,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 6,
@@ -3917,6 +3917,15 @@
         "open_followup_backed": 23,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": "TASK-LINT-LANE-ROOT-1",
+            "kind": "ticked",
+            "sha": "cfc1333cda4ceccc9b36aa7af5590dc5d84024ea",
+            "text": "[non-inference] Make the box lint resolve epyc-root paths against the checkout it runs in: `scri\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-06",
             "dest": null,
@@ -3979,15 +3988,6 @@
             "sha": "684c3b512093539eda3707c6e143b4c62ebaa049",
             "text": "the keeper is supervised by `churn/ws58-keeper-watchdog.sh`, but the watchdog itself has no supe\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-04",
-            "dest": null,
-            "id": "LOOP-81",
-            "kind": "ticked",
-            "sha": "684c3b512093539eda3707c6e143b4c62ebaa049",
-            "text": "O8: Orchestrator CI, honest gates, and the ni63 pin design (operator decision 2026-10-24) [A6-04\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -4047,7 +4047,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-06",
+      "last_advanced": "2026-12-07",
       "next_action": "Land agent_hygiene_lint after D9-ack (all 7/7 LOOP-63..69 orchestrator refactors merged & closed)",
       "open": 24,
       "priority": 0.8844,

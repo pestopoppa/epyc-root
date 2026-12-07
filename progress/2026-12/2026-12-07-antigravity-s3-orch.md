@@ -21,3 +21,4 @@
 - **DONE (`[x]`):** `PIPE-EVE-RAM-MARGIN` (`epyc-root@e689fc52e`: `scripts/coordination/ram_admit.sh` `MARGIN_GIB=100` + regression test, `5/5` pytest PASS, `0` ruff).
 - **DONE (`[x]`):** `TASK-LINT-LANE-ROOT-1` (`epyc-root@ed52ef4ab`: `task_lint_core.py` resolves `REPOS['']` against its checkout root + `tests/lint/test_task_lint_lane_root.py`, `11/11` pytest PASS, `0` ruff on new test).
 - **DONE (`[x]`):** `ROWLINT-DECLARED-THREADS-IGNORED` (`epyc-root@4e1fd3723`: confirmed Option 1 `shapefix 2026-11-22` keeps `spec['declared_threads']` authoritative, pinned 3-case regression test in `scripts/coordination/tests/test_rowflow.py`, `9/9` pytest PASS).
+- **PARTIAL (`[ ]`):** `KVU-5` (`epyc-orchestrator@a0df461f`: `PreemptionCoordinator` with bounded slot-save hook, verified native drain, idempotent same-`request_id` requeue, and no-starvation cap; `19/19` pytest PASS, `0` ruff; stays `[ ]` pending live runtime admission wiring).
