@@ -34,7 +34,7 @@
       "blocked": 1,
       "handoffs": 2,
       "oldest_advance": "2026-12-01",
-      "open": 92
+      "open": 91
     }
   },
   "duplicates": {},
@@ -1894,33 +1894,42 @@
     "harness-program.md": {
       "archived_closed": 280,
       "blocked": 1,
-      "closed": 338,
-      "closed_in_file": 58,
+      "closed": 339,
+      "closed_in_file": 59,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 7,
-        "churn_7d": 51,
+        "churn_48h": 8,
+        "churn_7d": 52,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 8,
-          "ticked": 31,
+          "ticked": 32,
           "transferred_folded": 12
         },
-        "closed_48h": 7,
-        "closed_7d": 31,
+        "closed_48h": 8,
+        "closed_7d": 32,
         "followup_48h": 0,
         "followup_7d": 19,
         "intake_48h": 8,
         "intake_7d": 21,
-        "open_followup_backed": 74,
+        "open_followup_backed": 73,
         "open_intake_backed": 15,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": "DATAFILTER-8B-SMOKE",
+            "kind": "ticked",
+            "sha": "b7f788555feb0c15c5faf3d357e929da294e6929",
+            "text": "[inference] Run a bounded prompt-injection defense smoke comparing `DataFilter-8B` GGUF (`intake\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -1983,15 +1992,6 @@
             "sha": "85753031ff7fd82844141fa4eedd6177c9e653ae",
             "text": "[non-inference] Audit the published harness-adapter artifacts before any adopt decision: from th\u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
-            "text": "HS-19d.P0 \u2014 preflight, zero inference.",
-            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -2095,7 +2095,7 @@
       },
       "last_advanced": "2026-12-07",
       "needs_owner": 1,
-      "open": 88,
+      "open": 87,
       "owner_index": "user-facing-harness-index.md",
       "prune": {
         "blocker": "open-tasks",

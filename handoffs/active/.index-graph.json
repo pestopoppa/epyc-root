@@ -213,25 +213,25 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-07T21:06:49Z",
-  "head_sha": "748456d3e29e0073c5b09ca8a0574c4f10a3219a",
+  "generated_at": "2026-12-07T21:08:57Z",
+  "head_sha": "b7f788555feb0c15c5faf3d357e929da294e6929",
   "inflow_summary": {
-    "churn_48h": 74,
-    "churn_7d": 830,
+    "churn_48h": 75,
+    "churn_7d": 831,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 1,
-      "ticked": 73,
+      "ticked": 74,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 119,
-      "ticked": 668,
+      "ticked": 669,
       "transferred_folded": 43
     },
-    "closed_48h": 73,
-    "closed_7d": 668,
+    "closed_48h": 74,
+    "closed_7d": 669,
     "followup_48h": 0,
     "followup_7d": 86,
     "intake_48h": 55,
@@ -4576,37 +4576,46 @@
       "blocked_by": [
         "RTG-09"
       ],
-      "closed": 338,
-      "closed_in_file": 58,
-      "dispatchable": 88,
+      "closed": 339,
+      "closed_in_file": 59,
+      "dispatchable": 87,
       "domain": "user-facing-harness",
       "guarded": 0,
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 7,
-        "churn_7d": 51,
+        "churn_48h": 8,
+        "churn_7d": 52,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 8,
-          "ticked": 31,
+          "ticked": 32,
           "transferred_folded": 12
         },
-        "closed_48h": 7,
-        "closed_7d": 31,
+        "closed_48h": 8,
+        "closed_7d": 32,
         "followup_48h": 0,
         "followup_7d": 19,
         "intake_48h": 8,
         "intake_7d": 21,
-        "open_followup_backed": 74,
+        "open_followup_backed": 73,
         "open_intake_backed": 15,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": "DATAFILTER-8B-SMOKE",
+            "kind": "ticked",
+            "sha": "b7f788555feb0c15c5faf3d357e929da294e6929",
+            "text": "[inference] Run a bounded prompt-injection defense smoke comparing `DataFilter-8B` GGUF (`intake\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -4669,15 +4678,6 @@
             "sha": "85753031ff7fd82844141fa4eedd6177c9e653ae",
             "text": "[non-inference] Audit the published harness-adapter artifacts before any adopt decision: from th\u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
-            "text": "HS-19d.P0 \u2014 preflight, zero inference.",
-            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -4781,7 +4781,7 @@
       },
       "last_advanced": "2026-12-07",
       "next_action": "CODEMODE-AB-V2 r2 -> CODEMODE-REL-FLIP -> CM-2/CM-4/CM-5 (CM-3, CODEMODE-GUARDS/EFFECT closed); CM-COMPACT Step 2; DATAFILTER-8B",
-      "open": 89,
+      "open": 88,
       "priority": 0.9364,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-usage-prov1-r4-20261025: harness fix: validation result is FAIL (g",
