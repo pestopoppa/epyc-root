@@ -213,25 +213,25 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-07T22:09:34Z",
-  "head_sha": "8795d0afc8d50ac9c8e1d4b1fdb2e72862a08778",
+  "generated_at": "2026-12-07T22:14:55Z",
+  "head_sha": "ff82761650713f2772a32ec93cf04335b6fadf5b",
   "inflow_summary": {
-    "churn_48h": 78,
-    "churn_7d": 834,
+    "churn_48h": 79,
+    "churn_7d": 835,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 1,
-      "ticked": 77,
+      "ticked": 78,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 119,
-      "ticked": 672,
+      "ticked": 673,
       "transferred_folded": 43
     },
-    "closed_48h": 77,
-    "closed_7d": 672,
+    "closed_48h": 78,
+    "closed_7d": 673,
     "followup_48h": 0,
     "followup_7d": 86,
     "intake_48h": 55,
@@ -267,22 +267,22 @@
       "handoff": "model-evaluation-queue.md",
       "id": "EVL-02",
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 24,
+        "churn_48h": 7,
+        "churn_7d": 25,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 23,
+          "ticked": 24,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
-        "closed_7d": 23,
+        "closed_48h": 7,
+        "closed_7d": 24,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -290,6 +290,15 @@
         "open_followup_backed": 20,
         "open_intake_backed": 10,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": "QWEN4-35B-MI210-CPU-BRINGUP-AND-KLD-1",
+            "kind": "ticked",
+            "sha": "ff82761650713f2772a32ec93cf04335b6fadf5b",
+            "text": "[inference] Bring up Qwen4-35B-A3B on the `QWEN4-35B-SYNC-ORACLE-1` build: MI210 `Q8_0` (59.4 GB\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -351,15 +360,6 @@
             "kind": "ticked",
             "sha": "2604857b9d25e8d0d52d8962b56fedbc4d0c3d2f",
             "text": "[non-inference] Sync the Qwen4-35B-A3B load path onto an experimental epyc-llama branch off `pro\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-04",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "38c916a928bb01c808ce214114bb8e848a71ec0b",
-            "text": "VL vision-encoder prefill baseline \u2014 the unrun half of A3. 2026-08-12 ran the BGE encode half on\u2026",
             "window_48h": false
           }
         ],
@@ -1588,9 +1588,9 @@
         "INF-06",
         "INF-50"
       ],
-      "closed": 367,
-      "closed_in_file": 31,
-      "dispatchable": 11,
+      "closed": 368,
+      "closed_in_file": 32,
+      "dispatchable": 10,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "kernel-champion-and-promotion.md",
@@ -1616,7 +1616,7 @@
         "followup_7d": 4,
         "intake_48h": 8,
         "intake_7d": 8,
-        "open_followup_backed": 9,
+        "open_followup_backed": 8,
         "open_intake_backed": 2,
         "recent_churns": [
           {
@@ -1780,7 +1780,7 @@
       },
       "last_advanced": "2026-12-07",
       "next_action": "production-consolidated-v11 (32a68f07a/b10944) PROMOTED 2026-12-03; close C22-SIGNED-SERVING-MATRIX & remaining post-v11 boxes",
-      "open": 11,
+      "open": 10,
       "priority": 0.9075,
       "priority_basis": {
         "basis": "T5 inference-ready best open item (I): CH-26b - re-measure the DS41-1017 noise floor on 49550eda5 before any DS41 judgement: `gat",

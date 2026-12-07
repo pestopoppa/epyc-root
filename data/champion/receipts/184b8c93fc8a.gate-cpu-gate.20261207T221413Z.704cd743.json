@@ -1,0 +1,12 @@
+{
+  "schema": "epyc.champion.receipt.v1",
+  "tree": "llama.cpp",
+  "commit": "184b8c93fc8a8964d5b10220b13b7fa734bb51e0",
+  "recorded_at": "2026-12-07T22:14:13Z",
+  "evidence": "/mnt/raid0/llm/tmp/unified_184b8c93f_cpu_gate_20261207.json",
+  "kind": "gate",
+  "gate": "cpu-gate",
+  "status": "pass",
+  "detail": "S2 unified 184b8c93f CPU-gate PASS: 22/22 unit suites + FLASH_ATTN_EXT 5,683/5,683 + greedy bit-exact parity + clean 22T ABBA (EIR@9a2a5a0e1)",
+  "evidence_sha256": "8bed4cde5349157e75906f515e501c56a5ba0fc855dd39717b0936e91eb9cc90"
+}

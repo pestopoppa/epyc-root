@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 12,
       "oldest_advance": "2026-12-03",
-      "open": 184
+      "open": 183
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -2109,8 +2109,8 @@
     "kernel-champion-and-promotion.md": {
       "archived_closed": 336,
       "blocked": 0,
-      "closed": 367,
-      "closed_in_file": 31,
+      "closed": 368,
+      "closed_in_file": 32,
       "guarded": 0,
       "inflow": {
         "churn_48h": 9,
@@ -2133,7 +2133,7 @@
         "followup_7d": 4,
         "intake_48h": 8,
         "intake_7d": 8,
-        "open_followup_backed": 9,
+        "open_followup_backed": 8,
         "open_intake_backed": 2,
         "recent_churns": [
           {
@@ -2296,7 +2296,7 @@
         ]
       },
       "last_advanced": "2026-12-07",
-      "open": 11,
+      "open": 10,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2909,22 +2909,22 @@
       "frozen": 1,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 24,
+        "churn_48h": 7,
+        "churn_7d": 25,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 23,
+          "ticked": 24,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
-        "closed_7d": 23,
+        "closed_48h": 7,
+        "closed_7d": 24,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -2932,6 +2932,15 @@
         "open_followup_backed": 20,
         "open_intake_backed": 10,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": "QWEN4-35B-MI210-CPU-BRINGUP-AND-KLD-1",
+            "kind": "ticked",
+            "sha": "ff82761650713f2772a32ec93cf04335b6fadf5b",
+            "text": "[inference] Bring up Qwen4-35B-A3B on the `QWEN4-35B-SYNC-ORACLE-1` build: MI210 `Q8_0` (59.4 GB\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -2993,15 +3002,6 @@
             "kind": "ticked",
             "sha": "2604857b9d25e8d0d52d8962b56fedbc4d0c3d2f",
             "text": "[non-inference] Sync the Qwen4-35B-A3B load path onto an experimental epyc-llama branch off `pro\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-04",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "38c916a928bb01c808ce214114bb8e848a71ec0b",
-            "text": "VL vision-encoder prefill baseline \u2014 the unrun half of A3. 2026-08-12 ran the BGE encode half on\u2026",
             "window_48h": false
           }
         ],

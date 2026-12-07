@@ -1,0 +1,12 @@
+{
+  "schema": "epyc.champion.receipt.v1",
+  "tree": "llama.cpp",
+  "commit": "184b8c93fc8a8964d5b10220b13b7fa734bb51e0",
+  "recorded_at": "2026-12-07T22:14:13Z",
+  "evidence": "/dev/shm/s1-unified-champion/gates/out/gpu_gate_unified_champion_184b8c93f_20261207.json",
+  "kind": "gate",
+  "gate": "gpu-gate",
+  "status": "pass",
+  "detail": "S1 unified 184b8c93f Gate 1 15/15 PASS (6/6 exact KLD, peak VRAM 49.9 GiB) + ROCm0 PFXC-SAVE-2 56/56+55/55 + 0 spills / 8,089 kernels (EIR@0d98bdc5f)",
+  "evidence_sha256": "e925a698fb0b21ae1d671ff9cd557062ea66b13c9bd15e77d35c593cd4ee5c42"
+}
