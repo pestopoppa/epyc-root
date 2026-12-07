@@ -2112,7 +2112,7 @@
         },
         "closed_48h": 5,
         "closed_7d": 21,
-        "followup_48h": 3,
+        "followup_48h": 0,
         "followup_7d": 4,
         "intake_48h": 5,
         "intake_7d": 5,
@@ -2200,7 +2200,7 @@
             "title": "[inference] Re-run the CPU gate on champion/llama-cpp at its current tip and record it with scri\u2026",
             "ts": "2026-12-05T03:54:08+00:00",
             "via": "wrap-up(claude-kernel-page): champion-branch rule ratifi",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-05",
@@ -2209,7 +2209,7 @@
             "title": "[inference] Run the no-regression gate (GPU and CPU vs production v11) on the champion/llama-cpp\u2026",
             "ts": "2026-12-05T03:54:08+00:00",
             "via": "wrap-up(claude-kernel-page): champion-branch rule ratifi",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-05",
@@ -2218,7 +2218,7 @@
             "title": "[non-inference] Make operator ratify scripts print a commit command that names only paths that d\u2026",
             "ts": "2026-12-05T03:54:08+00:00",
             "via": "wrap-up(claude-kernel-page): champion-branch rule ratifi",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-02",
