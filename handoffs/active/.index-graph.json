@@ -213,8 +213,8 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-07T11:08:47Z",
-  "head_sha": "2328a99b795f5a63b0a42aa30a545b27b1a12bb5",
+  "generated_at": "2026-12-07T11:17:17Z",
+  "head_sha": "f4c6f663e7e299d25d41593f9ce45460e5612b93",
   "inflow_summary": {
     "churn_48h": 30,
     "churn_7d": 811,
@@ -4400,9 +4400,9 @@
         "EVL-14",
         "INF-65"
       ],
-      "closed": 523,
-      "closed_in_file": 73,
-      "dispatchable": 42,
+      "closed": 524,
+      "closed_in_file": 74,
+      "dispatchable": 41,
       "domain": "routing-and-optimization",
       "guarded": 0,
       "handoff": "kv-cache-program.md",
@@ -4428,7 +4428,7 @@
         "followup_7d": 10,
         "intake_48h": 3,
         "intake_7d": 4,
-        "open_followup_backed": 36,
+        "open_followup_backed": 35,
         "open_intake_backed": 11,
         "recent_churns": [
           {
@@ -4592,7 +4592,7 @@
       },
       "last_advanced": "2026-12-07",
       "next_action": "Run KPF-PRESSURE-RESTORE-27B-PEER-GATE & KPF-P1-REBASE-C23 (KPF-TOKENCAKE-OFFLOAD-1 merged & closed)",
-      "open": 47,
+      "open": 46,
       "priority": 1.0,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep kpf18-g3-r10-integration-cpu: harness fix: rc1 06:03:31Z, framing_pass=fals",
