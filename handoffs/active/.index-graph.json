@@ -213,8 +213,8 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-07T11:20:18Z",
-  "head_sha": "fc91016485adc3f38405f1ff9b998cfbfa0817bc",
+  "generated_at": "2026-12-07T11:21:54Z",
+  "head_sha": "ed52ef4ab670e7b5e2b404f8c9c975ea4d37b7ee",
   "inflow_summary": {
     "churn_48h": 38,
     "churn_7d": 819,
@@ -758,7 +758,7 @@
             "dest": null,
             "id": "EVL-JUDGE-ELISION-AND-BEHAVIOR-GATE-1",
             "kind": "ticked",
-            "sha": "fc91016485adc3f38405f1ff9b998cfbfa0817bc",
+            "sha": "903879d0296054f182bddef52fc4dfb2ecc0976f",
             "text": "[non-inference] Audit active LLM-as-judge prompt assembly sites for truncation/elision caps (add\u2026",
             "window_48h": true
           },
@@ -939,7 +939,7 @@
             "dest": null,
             "id": "AK-OFFLINE-BACKUP-PROMOTION-CENSUS-1",
             "kind": "ticked",
-            "sha": "fc91016485adc3f38405f1ff9b998cfbfa0817bc",
+            "sha": "903879d0296054f182bddef52fc4dfb2ecc0976f",
             "text": "[non-inference] Replay retained AutoKernel chain histories offline to measure how often SKS-styl\u2026",
             "window_48h": true
           },
@@ -1203,7 +1203,7 @@
             "dest": null,
             "id": "SPEC-COREDRAFT-NP48-OFFLINE-SCREEN-1",
             "kind": "ticked",
-            "sha": "fc91016485adc3f38405f1ff9b998cfbfa0817bc",
+            "sha": "903879d0296054f182bddef52fc4dfb2ecc0976f",
             "text": "[non-inference] Implement a standalone floor-guarded fractional draft-length router (fixing D08'\u2026",
             "window_48h": true
           },
@@ -2584,7 +2584,7 @@
             "dest": null,
             "id": "AKX-INTRAKERNEL-WAVE64-PROBE-1",
             "kind": "ticked",
-            "sha": "fc91016485adc3f38405f1ff9b998cfbfa0817bc",
+            "sha": "903879d0296054f182bddef52fc4dfb2ecc0976f",
             "text": "[non-inference] Author and hipcc-compile a minimal gfx90a intra-kernel s_memtime/s_memrealtime w\u2026",
             "window_48h": true
           },
@@ -2593,7 +2593,7 @@
             "dest": null,
             "id": "AKX-WAVE64-STATIC-AND-DISPATCH-GATE-1",
             "kind": "ticked",
-            "sha": "fc91016485adc3f38405f1ff9b998cfbfa0817bc",
+            "sha": "903879d0296054f182bddef52fc4dfb2ecc0976f",
             "text": "[non-inference] Evaluate an advisory wave64/LDS static-check and emitted-artifact dispatch-witne\u2026",
             "window_48h": true
           },
@@ -3449,7 +3449,7 @@
             "dest": null,
             "id": "CTX-INSTRUCTION-STATIC-AND-ABLATION-AUDIT-1",
             "kind": "ticked",
-            "sha": "fc91016485adc3f38405f1ff9b998cfbfa0817bc",
+            "sha": "903879d0296054f182bddef52fc4dfb2ecc0976f",
             "text": "[non-inference] Perform a read-only static inventory of CLAUDE.md, AGENTS.md, and .claude/skills\u2026",
             "window_48h": true
           },
@@ -3768,7 +3768,7 @@
             "dest": null,
             "id": "PIPE-EVE-RAM-MARGIN",
             "kind": "ticked",
-            "sha": "fc91016485adc3f38405f1ff9b998cfbfa0817bc",
+            "sha": "903879d0296054f182bddef52fc4dfb2ecc0976f",
             "text": "[non-inference] Raise RAM margin from 64 to 100 GiB with `ram_gib` injection. [no-belief: toolin\u2026",
             "window_48h": true
           },
