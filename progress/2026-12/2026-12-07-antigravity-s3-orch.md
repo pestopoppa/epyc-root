@@ -70,3 +70,5 @@ Operator-approved on 2026-12-07; all 12 boxes flipped `[ ]` → `[x]` in `handof
 12. `KVU-1a` — CLOSED DEFERRED/RETIRED: opencode limit patch retired in favor of v11 /v1/models context_length. [no-belief: operator-decision]
 - **DONE (`[x]`):** `EV-26` (`epyc-orchestrator@567446d9`, default-OFF `_extract_with_paddleocr` VL backend + 22 unit tests, `83 passed`, `0` new ruff; verified on-disk `PaddleOCR-VL-1.6-GGUF`).
 - **PR OPEN (`[ ]`):** `RC-6a` (`https://github.com/pestopoppa/epyc-root/pull/12`, `pr/rc6a-measurement-prev1-20261207@1e58ae9f4`, awaiting operator merge & §2 ratification).
+- **PARTIAL (`[ ]`, code landed):** `KVU-24` (`epyc-orchestrator@90c08e04`, model-keyed capability cards + opt-in `stack_numa.py` resolver, `94 passed`, `0` ruff).
+- **PARTIAL (`[ ]`, code landed):** `KVU-11c` (`epyc-orchestrator@4a5db554`, opt-in `ORCHESTRATOR_TTS_NATIVE_THREADS=1` dropping `SHIM_NPROCS`, `14` new + `68` related PASS, `0` ruff; paired with S2's `qwentts@aca703283` HIP build).

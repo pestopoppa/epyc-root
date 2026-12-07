@@ -1550,22 +1550,22 @@
       "closed_in_file": 58,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 54,
+        "churn_48h": 8,
+        "churn_7d": 56,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 0,
-          "ticked": 6,
+          "removed_declined": 1,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 4,
-          "ticked": 50,
+          "removed_declined": 5,
+          "ticked": 51,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
-        "closed_7d": 50,
+        "closed_48h": 7,
+        "closed_7d": 51,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 6,
@@ -1573,6 +1573,24 @@
         "open_followup_backed": 21,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "b4fad5ed9cdf5df65ae413059bd0b3ec158a3bfe",
+            "text": "TOKEN-AUDIT-7-CIRCUIT-BREAKER \u2014 circuit breaker on repeat failures (audit recommendation 7, not \u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": "LOOP-71",
+            "kind": "removed_declined",
+            "sha": "b4fad5ed9cdf5df65ae413059bd0b3ec158a3bfe",
+            "text": "Delete the superseded `claude/vigilant-thompson-shpyh0` branches in epyc-root and epyc-orchestra\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -1626,24 +1644,6 @@
             "sha": "4efcee2c24bbcbffc93cf3ef8d6d74b404732c8b",
             "text": "[non-inference] Fix `write_anchor_marks` in `.claude/skills/research-intake/scripts/validate_int\u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-04",
-            "dest": null,
-            "id": "LOOP-88",
-            "kind": "ticked",
-            "sha": "db41b641e155c4f30c5c8ced5624bd943d6123e4",
-            "text": "D7: Orchestrator scripts structure (src<->scripts layering, sys.path, duplicated helpers) [A5-03\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-04",
-            "dest": null,
-            "id": "LOOP-92",
-            "kind": "ticked",
-            "sha": "db41b641e155c4f30c5c8ced5624bd943d6123e4",
-            "text": "A5-10, A5-16, A5-17, A5-19: restructure `scripts/server/orchestrator_stack.py`. Blocked: a live \u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -1722,22 +1722,22 @@
       "closed_in_file": 29,
       "guarded": 1,
       "inflow": {
-        "churn_48h": 4,
-        "churn_7d": 25,
+        "churn_48h": 5,
+        "churn_7d": 26,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 25,
+          "ticked": 26,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
-        "closed_7d": 25,
+        "closed_48h": 5,
+        "closed_7d": 26,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -1745,6 +1745,15 @@
         "open_followup_backed": 20,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": "EV-26",
+            "kind": "ticked",
+            "sha": "b4fad5ed9cdf5df65ae413059bd0b3ec158a3bfe",
+            "text": "`BUILD-paddleocr-vl-adapter` \u2014 `_extract_with_paddleocr` VL backend in `src/services/pdf_router.\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -1806,15 +1815,6 @@
             "kind": "ticked",
             "sha": "356c5f75db40cc344fc59f1f21e50f96b6cfa572",
             "text": "EV-10a \u2014 Paired skill-vs-no-skill efficacy check (adopt SkillsBench methodology). For any candid\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "356c5f75db40cc344fc59f1f21e50f96b6cfa572",
-            "text": "EV-10b \u2014 Surrogate-verifier scoring for leak-constrained tasks (adopt CoEvoSkills pattern). Wher\u2026",
             "window_48h": false
           }
         ],
@@ -1889,22 +1889,22 @@
       "closed_in_file": 55,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 4,
-        "churn_7d": 48,
+        "churn_48h": 5,
+        "churn_7d": 49,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 8,
-          "ticked": 28,
+          "ticked": 29,
           "transferred_folded": 12
         },
-        "closed_48h": 4,
-        "closed_7d": 28,
+        "closed_48h": 5,
+        "closed_7d": 29,
         "followup_48h": 0,
         "followup_7d": 19,
         "intake_48h": 8,
@@ -1912,6 +1912,15 @@
         "open_followup_backed": 74,
         "open_intake_backed": 18,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": "HARNESS-ADAPTER-MERGE-EVAL-1",
+            "kind": "ticked",
+            "sha": "b4fad5ed9cdf5df65ae413059bd0b3ec158a3bfe",
+            "text": "[inference] Offline BF16-merge harness-hub/Qwen3.8-27B-super-adapter (for :8083 thinking-medium)\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -1973,15 +1982,6 @@
             "kind": "transferred_folded",
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "Plan, then build behind a default-off flag (worker_task_brief): map the brief fields onto the or\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": "PREFIX-GROUP-REMEASURE",
-            "kind": "ticked",
-            "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
-            "text": "on current traffic once request bodies are logged (HARNESS-FIXES H5) and the prefix-stable layou\u2026",
             "window_48h": false
           }
         ],
@@ -2351,22 +2351,22 @@
       "closed_in_file": 75,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 77,
+        "churn_48h": 4,
+        "churn_7d": 78,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 13,
-          "ticked": 55,
+          "ticked": 56,
           "transferred_folded": 9
         },
-        "closed_48h": 3,
-        "closed_7d": 55,
+        "closed_48h": 4,
+        "closed_7d": 56,
         "followup_48h": 0,
         "followup_7d": 10,
         "intake_48h": 3,
@@ -2374,6 +2374,15 @@
         "open_followup_backed": 34,
         "open_intake_backed": 11,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "b4fad5ed9cdf5df65ae413059bd0b3ec158a3bfe",
+            "text": "KVU-1a \u2014 opencode limit (N-3). [non-inference] Apply patches/opencode-OPERATOR-ACK-limit.patch (\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -2435,15 +2444,6 @@
             "kind": "transferred_folded",
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "KPF-18: P1 gate (GPU window, :8083 production argv on the fork build; workspace-ec). The matched",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
-            "text": "KPF-18-S1 \u2014 ONE 27B GPU sweep window for the whole KPF-18 GPU half (backlog audit \u00a72 S1; ~2 GPU-\u2026",
             "window_48h": false
           }
         ],
@@ -2552,22 +2552,22 @@
       "closed_in_file": 8,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 15,
+        "churn_48h": 1,
+        "churn_7d": 16,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 4,
+          "ticked": 5,
           "transferred_folded": 9
         },
-        "closed_48h": 0,
-        "closed_7d": 4,
+        "closed_48h": 1,
+        "closed_7d": 5,
         "followup_48h": 0,
         "followup_7d": 7,
         "intake_48h": 2,
@@ -2575,6 +2575,15 @@
         "open_followup_backed": 27,
         "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "b4fad5ed9cdf5df65ae413059bd0b3ec158a3bfe",
+            "text": "YARN-AGG-1 \u2014 Aggregation and recall arms for the YaRN gate: Oolong, HELMET recall and RAG, LongB\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-03",
             "dest": null,
@@ -2636,15 +2645,6 @@
             "kind": "ticked",
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "CTX-JETLONG-PROTO \u2014 (only if CTX-JETLONG-COST passes) CPU-first non-fused Jet-Long prototype on \u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
-            "text": "JETLONG-SMALL-RECALL \u2014 finish the Qwen3-0.6B above-native recall arms (65k/130k). Owner: autoker\u2026",
             "window_48h": false
           }
         ],
@@ -2738,7 +2738,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-03",
+      "last_advanced": "2026-12-07",
       "open": 31,
       "owner_index": "inference-research-index.md",
       "prune": {
@@ -2757,22 +2757,22 @@
       "closed_in_file": 19,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 14,
+        "churn_48h": 1,
+        "churn_7d": 15,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 14,
+          "ticked": 15,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 14,
+        "closed_48h": 1,
+        "closed_7d": 15,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -2780,6 +2780,15 @@
         "open_followup_backed": 20,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": "MEM-DSWAP-BIAS-AUDIT-1",
+            "kind": "ticked",
+            "sha": "b4fad5ed9cdf5df65ae413059bd0b3ec158a3bfe",
+            "text": "[non-inference] Adopt MemT eval_v2.py's dswap/dzero (warn_mode_bias) memory-specificity check in\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-04",
             "dest": null,
@@ -2842,15 +2851,6 @@
             "sha": "a5d00b27841a7ed8c3a66ea0676a44d738cbad5c",
             "text": "D-h \u2014 The namespace digest is NOT a rendering job; shape capture must be ADDED first",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-01",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "a5d00b27841a7ed8c3a66ea0676a44d738cbad5c",
-            "text": "D-i \u2014 Enumerate and BOUND every kernel-to-context channel; make auto-rendering of the cell",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -2879,7 +2879,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-04",
+      "last_advanced": "2026-12-07",
       "needs_owner": 26,
       "open": 25,
       "owner_index": "routing-and-optimization-index.md",
@@ -2900,22 +2900,22 @@
       "frozen": 1,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 20,
+        "churn_48h": 6,
+        "churn_7d": 24,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 19,
+          "ticked": 23,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 19,
+        "closed_48h": 6,
+        "closed_7d": 23,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -2923,6 +2923,42 @@
         "open_followup_backed": 20,
         "open_intake_backed": 11,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "b4fad5ed9cdf5df65ae413059bd0b3ec158a3bfe",
+            "text": "AMSB-C390-1 \u2014 Same-harness A/B, Coder390 Q8_0-MTP vs base Qwen3.8-27B Q8_0, tool-free. Gated on \u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "b4fad5ed9cdf5df65ae413059bd0b3ec158a3bfe",
+            "text": "AMS-TCAP-1 \u2014 A/B a thinking-on effort mode for architect_general with ThinkingCap-Qwen3.8-Flash-\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": "INK2-INKBLOT-ART",
+            "kind": "ticked",
+            "sha": "b4fad5ed9cdf5df65ae413059bd0b3ec158a3bfe",
+            "text": "[non-inference] Build a matched IQ4_NL artifact pair from the pinned Base and Inkblot releases a\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "b4fad5ed9cdf5df65ae413059bd0b3ec158a3bfe",
+            "text": "TD-23.D1 \u2014 Prepare d1-2B as TD-23's local compact decision backend, behind parity and batch-inva\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -2957,42 +2993,6 @@
             "kind": "ticked",
             "sha": "38c916a928bb01c808ce214114bb8e848a71ec0b",
             "text": "VL vision-encoder prefill baseline \u2014 the unrun half of A3. 2026-08-12 ran the BGE encode half on\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": "UNIFIED-TUNE-POCKETRL-ROCM-SPIKE-1",
-            "kind": "ticked",
-            "sha": "72c92b9159b0670ee2c2af656321522eb638987f",
-            "text": "[non-inference] Audit dualverse-ai/pocketrl (arXiv 2611.37942, intakes 3354-3355, 3379) for ROCm\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": "UNIFIED-TUNE-POCKETRL-ROCM-SPIKE-1",
-            "kind": "removed_declined",
-            "sha": "728a480705eab4fb40dbd02d464b35071c95dd86",
-            "text": "[non-inference] Audit dualverse-ai/pocketrl (arXiv 2611.37942, intakes 3354-3355, 3379) for ROCm\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-01",
-            "dest": null,
-            "id": "INK2-PORT-1",
-            "kind": "ticked",
-            "sha": "e33d5ca1d008ff408043d38097334dac2d982573",
-            "text": "[non-inference, code] Forward-port Inkling 2 Mini (text-only) onto a fresh `llama.cpp-experiment\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-01",
-            "dest": null,
-            "id": "INK2-PORT-1a",
-            "kind": "ticked",
-            "sha": "e33d5ca1d008ff408043d38097334dac2d982573",
-            "text": "[non-inference, code] Port #32217 base `inkling2` arch plus missing infra. Model: Inkling 2 Mini\u2026",
             "window_48h": false
           }
         ],
@@ -3151,22 +3151,22 @@
       "closed_in_file": 44,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 38,
+        "churn_48h": 7,
+        "churn_7d": 39,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 37,
+          "ticked": 38,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
-        "closed_7d": 37,
+        "closed_48h": 7,
+        "closed_7d": 38,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 5,
@@ -3174,6 +3174,15 @@
         "open_followup_backed": 12,
         "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "b4fad5ed9cdf5df65ae413059bd0b3ec158a3bfe",
+            "text": "EXL3-6c5a \u2014 emit the epyc.exl3.measurement.v1 rows, then ingest (filed 2026-10-25, from the 10-2\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -3235,15 +3244,6 @@
             "kind": "ticked",
             "sha": "199269dcb51bd329dadf61e0f599a97fc718e49b",
             "text": "EXL3-LB1c \u2014 per-type MMVQ-vs-MMQ sweep at ne11 4\u20139 on gfx90a. (filed 2026-10-04) For each of Q4_\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "199269dcb51bd329dadf61e0f599a97fc718e49b",
-            "text": "EXL3-LB1d \u2014 fold the confirmed route into the AutoKernel GPU champion. (filed 2026-10-04) After \u2026",
             "window_48h": false
           }
         ],
@@ -3576,22 +3576,22 @@
       "frozen": 1,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 40,
+        "churn_48h": 7,
+        "churn_7d": 41,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 37,
+          "ticked": 38,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
-        "closed_7d": 37,
+        "closed_48h": 7,
+        "closed_7d": 38,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 6,
@@ -3599,6 +3599,15 @@
         "open_followup_backed": 4,
         "open_intake_backed": 7,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": "SPEC-STOP-EQ7-1",
+            "kind": "ticked",
+            "sha": "b4fad5ed9cdf5df65ae413059bd0b3ec158a3bfe",
+            "text": "[non-inference] Replay the CAFE-1-SERVED-T A3B MTP per-token probability captures offline throug\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -3660,15 +3669,6 @@
             "kind": "ticked",
             "sha": "43f7142e3661d5d62a762499e3191707e9defd46",
             "text": "[non-inference] Offline-audit `RadixArk/Qwen4-35B-A3B-Dflash2` (`intake-3435`; AL `4.354` is GB3\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-04",
-            "dest": null,
-            "id": "DF2-CARD-CONFORMANCE-1",
-            "kind": "ticked",
-            "sha": "c76dcbc134fb7b4225e11d2f09492f6112d2fd4c",
-            "text": "[inference] Does our llama.cpp stack reproduce the z-lab DFlash2 card on the card's own benchmar\u2026",
             "window_48h": false
           }
         ],
