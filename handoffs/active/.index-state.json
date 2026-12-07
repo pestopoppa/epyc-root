@@ -3151,22 +3151,22 @@
       "closed_in_file": 43,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 4,
-        "churn_7d": 36,
+        "churn_48h": 6,
+        "churn_7d": 38,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 35,
+          "ticked": 37,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
-        "closed_7d": 35,
+        "closed_48h": 6,
+        "closed_7d": 37,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 5,
@@ -3174,6 +3174,24 @@
         "open_followup_backed": 13,
         "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": "GGUF-RECIPE-SEARCH",
+            "kind": "ticked",
+            "sha": "7edae76452ad5c6b5d68fec3ae311cfda23f499f",
+            "text": "[inference] Run a bytes-budgeted greedy/ASHA search over per-tensor type maps restricted to iqk \u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": "GGUF-RECIPE-LAYER-PROXY-1",
+            "kind": "ticked",
+            "sha": "7edae76452ad5c6b5d68fec3ae311cfda23f499f",
+            "text": "[inference] Compute a per-layer output-error signal (candidate against the frozen reference on t\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -3226,24 +3244,6 @@
             "kind": "ticked",
             "sha": "199269dcb51bd329dadf61e0f599a97fc718e49b",
             "text": "EXL3-LB1d \u2014 fold the confirmed route into the AutoKernel GPU champion. (filed 2026-10-04) After \u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "ada904ebd5263d56756e9bd6a8e2c9fe210316d9",
-            "text": "NEW-6 (prefill headroom, post-v8 riders, one bundle): (a) func16 16-wide kernels",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "9c3ddf63a080a3c01963aee7afcb80401d216749",
-            "text": "K27 (P1, CPU) \u2014 x86 repack gaps: no Q5_0/Q6_0 repack; Q8_0 still lacks a promotable optimized x8\u2026",
             "window_48h": false
           }
         ],
