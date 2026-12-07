@@ -79,4 +79,7 @@ receipt_emit "$RID" "RESET-20261129-HUMAN-ONLY" \
 
 echo
 echo "Commit:"
-echo "  python3 scripts/git/commit_paths.py -m \"RATIFIED: $RID — containment guard resolves literal same-command variables\" --trailer \"Operator-Ratified: yes\" -- $TARGET $NEW_TEST scripts/operator/ratify_20261201_containment_static_vars.sh scripts/operator/patches/containment-static-vars-20261201.patch artifacts/operator/ratify_20261201_containment_static_vars.receipt.json"
+mapfile -t commit_paths < <(ratify_changed_paths "$TARGET" "$NEW_TEST" scripts/operator/ratify_20261201_containment_static_vars.sh scripts/operator/patches/containment-static-vars-20261201.patch artifacts/operator/ratify_20261201_containment_static_vars.receipt.json)
+printf '%s' "  python3 scripts/git/commit_paths.py -m \"RATIFIED: $RID — containment guard resolves literal same-command variables\" --trailer \"Operator-Ratified: yes\" --"
+printf ' %q' "${commit_paths[@]}"
+printf '\n'

@@ -119,5 +119,8 @@ if [[ "$MODE" == "apply" ]]; then
     --out "$ROOT/artifacts/operator/ratify_20261204_champion_tracks_and_rebase.receipt.json"
   echo
   echo "Commit (name the files on the commit itself in this shared checkout):"
-  echo "  python3 scripts/git/commit_paths.py -m \"RATIFIED: $RID — device tracks are one lineage; upstream rebase right after promotion\" --trailer \"Operator-Ratified: yes\" -- $TARGET $SELF artifacts/operator/ratify_20261204_champion_tracks_and_rebase.json artifacts/operator/ratify_20261204_champion_tracks_and_rebase.receipt.json"
+  mapfile -t commit_paths < <(ratify_changed_paths "$TARGET" "$SELF" artifacts/operator/ratify_20261204_champion_tracks_and_rebase.json artifacts/operator/ratify_20261204_champion_tracks_and_rebase.receipt.json)
+  printf '%s' "  python3 scripts/git/commit_paths.py -m \"RATIFIED: $RID — device tracks are one lineage; upstream rebase right after promotion\" --trailer \"Operator-Ratified: yes\" --"
+  printf ' %q' "${commit_paths[@]}"
+  printf '\n'
 fi

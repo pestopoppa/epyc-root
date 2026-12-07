@@ -26,6 +26,18 @@
 RECEIPT_TOOL="$ROOT/scripts/operator/ratification_receipt.py"
 RECEIPT_PRE_STATE="${RECEIPT_PRE_STATE:-}"
 
+# Print candidate paths that have staged, unstaged, or untracked changes.
+ratify_changed_paths() {
+    local p
+    for p in "$@"; do
+        if ! git -C "$ROOT" diff --quiet HEAD -- "$p" ||
+           ! git -C "$ROOT" diff --cached --quiet -- "$p" ||
+           [ -n "$(git -C "$ROOT" ls-files --others --exclude-standard -- "$p")" ]; then
+            printf '%s\n' "$p"
+        fi
+    done
+}
+
 receipt_capture() {
     if [ ! -f "$RECEIPT_TOOL" ]; then
         echo "COULD-NOT-CHECK: $RECEIPT_TOOL is missing; MEASUREMENT.md §5 requires a" >&2

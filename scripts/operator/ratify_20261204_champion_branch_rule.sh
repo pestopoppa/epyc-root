@@ -123,5 +123,8 @@ if [[ "$MODE" == "apply" ]]; then
     --out "$ROOT/artifacts/operator/ratify_20261204_champion_branch_rule.receipt.json"
   echo
   echo "Commit (name the files on the commit itself in this shared checkout):"
-  echo "  python3 scripts/git/commit_paths.py -C $ROOT -m \"RATIFIED: $RID — the champion is one named branch; gates are commit-bound receipts\" --trailer \"Operator-Ratified: yes\" -- $TARGET $SELF artifacts/operator/ratify_20261204_champion_branch_rule.json artifacts/operator/ratify_20261204_champion_branch_rule.receipt.json"
+  mapfile -t commit_paths < <(ratify_changed_paths "$TARGET" "$SELF" artifacts/operator/ratify_20261204_champion_branch_rule.json artifacts/operator/ratify_20261204_champion_branch_rule.receipt.json)
+  printf '%s' "  python3 scripts/git/commit_paths.py -C $ROOT -m \"RATIFIED: $RID — the champion is one named branch; gates are commit-bound receipts\" --trailer \"Operator-Ratified: yes\" --"
+  printf ' %q' "${commit_paths[@]}"
+  printf '\n'
 fi

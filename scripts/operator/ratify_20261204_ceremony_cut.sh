@@ -107,4 +107,7 @@ receipt_emit "$RID" "RESET-20261129-HUMAN-ONLY" \
 
 echo
 echo "Commit:"
-echo "  python3 scripts/git/commit_paths.py -m \"RATIFIED: $RID — D9 ack advisory, keeper bullet replaced by slices and chained runs\" --trailer \"Operator-Ratified: yes\" -- CLAUDE.md ${PATCHED[*]} scripts/operator/ratify_20261204_ceremony_cut.sh scripts/operator/patches/ceremony-cut-20261204.patch scripts/operator/payloads/AGENTS.ceremony-cut-20261204.md artifacts/operator/ratify_20261204_ceremony_cut.receipt.json"
+mapfile -t commit_paths < <(ratify_changed_paths CLAUDE.md "${PATCHED[@]}" scripts/operator/ratify_20261204_ceremony_cut.sh scripts/operator/patches/ceremony-cut-20261204.patch scripts/operator/payloads/AGENTS.ceremony-cut-20261204.md artifacts/operator/ratify_20261204_ceremony_cut.receipt.json)
+printf '%s' "  python3 scripts/git/commit_paths.py -m \"RATIFIED: $RID — D9 ack advisory, keeper bullet replaced by slices and chained runs\" --trailer \"Operator-Ratified: yes\" --"
+printf ' %q' "${commit_paths[@]}"
+printf '\n'
