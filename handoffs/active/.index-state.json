@@ -1163,7 +1163,7 @@
         "closed_48h": 4,
         "closed_7d": 43,
         "followup_48h": 0,
-        "followup_7d": 4,
+        "followup_7d": 3,
         "intake_48h": 4,
         "intake_7d": 9,
         "open_followup_backed": 5,
@@ -1268,15 +1268,6 @@
             "title": "[inference] Vectorize ggml_vec_dot_bf16_f32_exact with AVX-512 in-register widen, wire BF16 shad\u2026",
             "ts": "2026-12-02T07:55:43+00:00",
             "via": "wrap-up(s2-cpu-bw): sync Waves 10-11 Q38FN receipts and ",
-            "window_48h": false
-          },
-          {
-            "date": "2026-11-30",
-            "id": "C25-CPU-P0-STACK-CONFIRM",
-            "intakes": [],
-            "title": "[inference] Confirm C25 CPU P0 stack (`#12a`\u2013`#16b` `fccdd1f10` + `P4` `c79afcb77`: `STATIC_CHUN\u2026",
-            "ts": "2026-11-30T03:24:27+00:00",
-            "via": "checkpoint(c25-overnight): wrap-up #3 \u2014 CPU P0 wave (#12",
             "window_48h": false
           }
         ],
