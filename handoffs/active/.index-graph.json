@@ -213,25 +213,25 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-07T12:05:40Z",
-  "head_sha": "42e0abf8d0ef5fc38310fb8b60977f9003ff33e9",
+  "generated_at": "2026-12-07T12:12:37Z",
+  "head_sha": "cab7d3d7f31e17de509901401473e6eebe3c20e4",
   "inflow_summary": {
-    "churn_48h": 41,
-    "churn_7d": 814,
+    "churn_48h": 42,
+    "churn_7d": 815,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 41,
+      "ticked": 42,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 118,
-      "ticked": 653,
+      "ticked": 654,
       "transferred_folded": 43
     },
-    "closed_48h": 41,
-    "closed_7d": 653,
+    "closed_48h": 42,
+    "closed_7d": 654,
     "followup_48h": 0,
     "followup_7d": 86,
     "intake_48h": 55,
@@ -4627,22 +4627,22 @@
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 50,
+        "churn_48h": 3,
+        "churn_7d": 51,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 8,
-          "ticked": 30,
+          "ticked": 31,
           "transferred_folded": 12
         },
-        "closed_48h": 2,
-        "closed_7d": 30,
+        "closed_48h": 3,
+        "closed_7d": 31,
         "followup_48h": 0,
         "followup_7d": 19,
         "intake_48h": 8,
@@ -4650,6 +4650,15 @@
         "open_followup_backed": 75,
         "open_intake_backed": 19,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": "HARNESS-PHASE-SAMPLER-SEAM-1",
+            "kind": "ticked",
+            "sha": "cab7d3d7f31e17de509901401473e6eebe3c20e4",
+            "text": "[non-inference] Implement and unit-test a reasoning-state phase-aware temperature sampler seam f\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -4711,15 +4720,6 @@
             "kind": "transferred_folded",
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "CT-21 - Architect-only boundary sentence trial (DP-G ruling 2026-10-22). Architect-only boundary\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "transferred_folded",
-            "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
-            "text": "REPL-EMB-2.8a - persist REPL spill-follow / context-bundle traces so 2.8 can fire (derived 2026-\u2026",
             "window_48h": false
           }
         ],
