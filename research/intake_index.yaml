@@ -563220,21 +563220,21 @@
     locator: V1 to V7 section
     quote: 'V1 to V7 (198.3 → 372.3 tok/s): zero-spill kernels and split-KV FP8.'
     quote_sha256: f468ebebf4f68638e3ae1bffe4894afdc6ebb1bd2e2afedd4511c68e5c68348b
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://business.pcific.ai/blogs/perence
       requested_url: https://business.pcific.ai/blogs/perence
       effective_url: https://business.pcific.ai/blogs/perence
-      retrieved_at_utc: '2026-12-06T10:05:02.249526Z'
+      retrieved_at_utc: '2026-12-07T11:32:20.589751Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
-      relative_path: sha256/16/1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3.raw
-      raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
+      snapshot_id: sha256:c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7
+      relative_path: sha256/c3/c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7.raw
+      raw_sha256: c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7
       byte_length: 125116
     source_revision: https://business.pcific.ai/blogs/perence
   - claim_index: 0
@@ -563242,21 +563242,21 @@
     locator: V8 to V12 section
     quote: 'V8 to V12 (467.4 → 544.3 tok/s): 93.8% GDDR7 saturation and L2 pinning.'
     quote_sha256: 130cc2c18d51274c7742ccc34ce5cd89175f142aff12a5f0ef1012c2d7c3d98c
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://business.pcific.ai/blogs/perence
       requested_url: https://business.pcific.ai/blogs/perence
       effective_url: https://business.pcific.ai/blogs/perence
-      retrieved_at_utc: '2026-12-06T10:05:02.249526Z'
+      retrieved_at_utc: '2026-12-07T11:32:20.589751Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
-      relative_path: sha256/16/1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3.raw
-      raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
+      snapshot_id: sha256:c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7
+      relative_path: sha256/c3/c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7.raw
+      raw_sha256: c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7
       byte_length: 125116
     source_revision: https://business.pcific.ai/blogs/perence
   - claim_index: 0
@@ -563264,21 +563264,21 @@
     locator: V13 to V18.1 section
     quote: V13 to V18.1 (580.2 → 1,167.4 raw / 1,003.0 eff tok/s)
     quote_sha256: be235e2b33a495794d16369ad7b3f6eae26c383286603e357d0fcf2c64b161d6
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://business.pcific.ai/blogs/perence
       requested_url: https://business.pcific.ai/blogs/perence
       effective_url: https://business.pcific.ai/blogs/perence
-      retrieved_at_utc: '2026-12-06T10:05:02.249526Z'
+      retrieved_at_utc: '2026-12-07T11:32:20.589751Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
-      relative_path: sha256/16/1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3.raw
-      raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
+      snapshot_id: sha256:c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7
+      relative_path: sha256/c3/c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7.raw
+      raw_sha256: c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7
       byte_length: 125116
     source_revision: https://business.pcific.ai/blogs/perence
   - claim_index: 1
@@ -563287,21 +563287,21 @@
     quote: a 5-layer FP8 parallel block drafter with a tight vocabulary shortlist (397.2 us full pass, 57.0 us CUDA-Graphed
       context ingest)
     quote_sha256: ea5aaaedb64d7a8522f26c98e70fb99294d1420b6230a03d0fdf1f39e332c6f4
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://business.pcific.ai/blogs/perence
       requested_url: https://business.pcific.ai/blogs/perence
       effective_url: https://business.pcific.ai/blogs/perence
-      retrieved_at_utc: '2026-12-06T10:05:02.249526Z'
+      retrieved_at_utc: '2026-12-07T11:32:20.589751Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
-      relative_path: sha256/16/1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3.raw
-      raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
+      snapshot_id: sha256:c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7
+      relative_path: sha256/c3/c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7.raw
+      raw_sha256: c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7
       byte_length: 125116
     source_revision: https://business.pcific.ai/blogs/perence
   - claim_index: 1
@@ -563310,21 +563310,21 @@
     quote: All candidate tokens are verified in a single 4.96 ms B = 8 target pass across all 40 layers using on-GPU stateless
       stochastic rejection sampling at T = 0.2.
     quote_sha256: 8da179cd06e2c441a33c097ff879199c78982e5e3b54101e5223df5e8fffdc64
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://business.pcific.ai/blogs/perence
       requested_url: https://business.pcific.ai/blogs/perence
       effective_url: https://business.pcific.ai/blogs/perence
-      retrieved_at_utc: '2026-12-06T10:05:02.249526Z'
+      retrieved_at_utc: '2026-12-07T11:32:20.589751Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
-      relative_path: sha256/16/1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3.raw
-      raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
+      snapshot_id: sha256:c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7
+      relative_path: sha256/c3/c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7.raw
+      raw_sha256: c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7
       byte_length: 125116
     source_revision: https://business.pcific.ai/blogs/perence
   - claim_index: 1
@@ -563332,21 +563332,21 @@
     locator: Lossless speculation section
     quote: on the first rejection, the GPU samples from the exact residual probability distribution
     quote_sha256: 334a404f7c3412ef7bdd87145a1f6790f51999a56c28d907fcd220fc70f42611
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://business.pcific.ai/blogs/perence
       requested_url: https://business.pcific.ai/blogs/perence
       effective_url: https://business.pcific.ai/blogs/perence
-      retrieved_at_utc: '2026-12-06T10:05:02.249526Z'
+      retrieved_at_utc: '2026-12-07T11:32:20.589751Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
-      relative_path: sha256/16/1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3.raw
-      raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
+      snapshot_id: sha256:c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7
+      relative_path: sha256/c3/c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7.raw
+      raw_sha256: c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7
       byte_length: 125116
     source_revision: https://business.pcific.ai/blogs/perence
   - claim_index: 2
@@ -563355,21 +563355,21 @@
     quote: Once a decode step enters the GPU, Perence replays a single unbroken CUDA Graph across the entire 40-layer forward
       pass
     quote_sha256: 296325b561915f386f95277323201e61a65ef36960c062cfe29c5597b7eda3bb
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://business.pcific.ai/blogs/perence
       requested_url: https://business.pcific.ai/blogs/perence
       effective_url: https://business.pcific.ai/blogs/perence
-      retrieved_at_utc: '2026-12-06T10:05:02.249526Z'
+      retrieved_at_utc: '2026-12-07T11:32:20.589751Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
-      relative_path: sha256/16/1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3.raw
-      raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
+      snapshot_id: sha256:c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7
+      relative_path: sha256/c3/c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7.raw
+      raw_sha256: c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7
       byte_length: 125116
     source_revision: https://business.pcific.ai/blogs/perence
   - claim_index: 2
@@ -563377,21 +563377,21 @@
     locator: L2 cache layer
     quote: Hardware L2 persistence pins hot recurrent SSM state on-chip across all 40 layers inside the 96 MiB L2 pool
     quote_sha256: d36a3f48ccb88a7d225389581fb0700758ab07d5dc25b2f222ad320346f7c3e7
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://business.pcific.ai/blogs/perence
       requested_url: https://business.pcific.ai/blogs/perence
       effective_url: https://business.pcific.ai/blogs/perence
-      retrieved_at_utc: '2026-12-06T10:05:02.249526Z'
+      retrieved_at_utc: '2026-12-07T11:32:20.589751Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
-      relative_path: sha256/16/1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3.raw
-      raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
+      snapshot_id: sha256:c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7
+      relative_path: sha256/c3/c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7.raw
+      raw_sha256: c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7
       byte_length: 125116
     source_revision: https://business.pcific.ai/blogs/perence
   - claim_index: 2
@@ -563399,21 +563399,21 @@
     locator: V20 to V24 summary
     quote: V21.1 fused Hyper-Connections (~80 fewer launches) and accelerated drafter attention 4.00x
     quote_sha256: 5f036d4bb621397b03bc567ad10b8622094010c85b0c8eae7e0a6d205e535d6b
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://business.pcific.ai/blogs/perence
       requested_url: https://business.pcific.ai/blogs/perence
       effective_url: https://business.pcific.ai/blogs/perence
-      retrieved_at_utc: '2026-12-06T10:05:02.249526Z'
+      retrieved_at_utc: '2026-12-07T11:32:20.589751Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
-      relative_path: sha256/16/1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3.raw
-      raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
+      snapshot_id: sha256:c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7
+      relative_path: sha256/c3/c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7.raw
+      raw_sha256: c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7
       byte_length: 125116
     source_revision: https://business.pcific.ai/blogs/perence
   - claim_index: 2
@@ -563421,21 +563421,21 @@
     locator: V20 to V24 summary
     quote: V20 broke 5 ms B = 8 verify (4.99 ms) via parallel-router zero-barrier MoE and 3.18x faster Tensor Core GQA
     quote_sha256: 8494d7f7c706e6a0403b5825b03eaeecbf63a2e88286e1b9401ee8a254ea07cd
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://business.pcific.ai/blogs/perence
       requested_url: https://business.pcific.ai/blogs/perence
       effective_url: https://business.pcific.ai/blogs/perence
-      retrieved_at_utc: '2026-12-06T10:05:02.249526Z'
+      retrieved_at_utc: '2026-12-07T11:32:20.589751Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
-      relative_path: sha256/16/1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3.raw
-      raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
+      snapshot_id: sha256:c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7
+      relative_path: sha256/c3/c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7.raw
+      raw_sha256: c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7
       byte_length: 125116
     source_revision: https://business.pcific.ai/blogs/perence
   - claim_index: 3
@@ -563443,21 +563443,21 @@
     locator: Cold-L2 realism paragraph
     quote: the extra unpacking work made 4-bit slower
     quote_sha256: 38c3ddef69d711ccb590c40fb27e8994cef265998a9b1d1e0a5197b11ebc286a
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://business.pcific.ai/blogs/perence
       requested_url: https://business.pcific.ai/blogs/perence
       effective_url: https://business.pcific.ai/blogs/perence
-      retrieved_at_utc: '2026-12-06T10:05:02.249526Z'
+      retrieved_at_utc: '2026-12-07T11:32:20.589751Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
-      relative_path: sha256/16/1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3.raw
-      raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
+      snapshot_id: sha256:c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7
+      relative_path: sha256/c3/c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7.raw
+      raw_sha256: c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7
       byte_length: 125116
     source_revision: https://business.pcific.ai/blogs/perence
   - claim_index: 3
@@ -563466,21 +563466,21 @@
     quote: Quantizing the drafter context projection to FP8 saved 21 MB VRAM while keeping the full 5-layer parallel draft
       block at 397.2 us
     quote_sha256: 01bcc9145f90189a50fe6fb1c6e88c704678d845eb743e380280994248395b17
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://business.pcific.ai/blogs/perence
       requested_url: https://business.pcific.ai/blogs/perence
       effective_url: https://business.pcific.ai/blogs/perence
-      retrieved_at_utc: '2026-12-06T10:05:02.249526Z'
+      retrieved_at_utc: '2026-12-07T11:32:20.589751Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
-      relative_path: sha256/16/1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3.raw
-      raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
+      snapshot_id: sha256:c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7
+      relative_path: sha256/c3/c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7.raw
+      raw_sha256: c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7
       byte_length: 125116
     source_revision: https://business.pcific.ai/blogs/perence
   - claim_index: 4
@@ -563489,21 +563489,21 @@
     quote: promotes the lone straggler back onto the single-stream CUDA graph fast path with pinned control staging, lifting
       C = 16 per-user mean decode +68% (63.3 → 106.1 tok/s
     quote_sha256: 820abf9df3ad4d1c4210e4d48203d26a7e4b51b81f0d6b4935cf4c243c60d1fa
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://business.pcific.ai/blogs/perence
       requested_url: https://business.pcific.ai/blogs/perence
       effective_url: https://business.pcific.ai/blogs/perence
-      retrieved_at_utc: '2026-12-06T10:05:02.249526Z'
+      retrieved_at_utc: '2026-12-07T11:32:20.589751Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
-      relative_path: sha256/16/1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3.raw
-      raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
+      snapshot_id: sha256:c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7
+      relative_path: sha256/c3/c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7.raw
+      raw_sha256: c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7
       byte_length: 125116
     source_revision: https://business.pcific.ai/blogs/perence
   - claim_index: 4
@@ -563511,21 +563511,21 @@
     locator: Concurrency section
     quote: 1,439.1 tok/s aggregate at C = 16; 66.2 tok/s median per user, 106.1 tok/s mean, 21.55 ms p95 ITL
     quote_sha256: 92bc5d442241b4a38bc71889fd5fdbe932fcd8e9d83b52fe0bc88924fa056a88
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://business.pcific.ai/blogs/perence
       requested_url: https://business.pcific.ai/blogs/perence
       effective_url: https://business.pcific.ai/blogs/perence
-      retrieved_at_utc: '2026-12-06T10:05:02.249526Z'
+      retrieved_at_utc: '2026-12-07T11:32:20.589751Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
-      relative_path: sha256/16/1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3.raw
-      raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
+      snapshot_id: sha256:c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7
+      relative_path: sha256/c3/c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7.raw
+      raw_sha256: c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7
       byte_length: 125116
     source_revision: https://business.pcific.ai/blogs/perence
   - claim_index: 4
@@ -563533,21 +563533,21 @@
     locator: Boot / TTFT section
     quote: dropped drafter boot 12.0x (3,234.6 → 270.1 ms; total non-weight boot 706.0 ms)
     quote_sha256: dd6f09aa21873dc6b4815617da07abc764057d012d4cfbdf4e711882bc0834ff
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://business.pcific.ai/blogs/perence
       requested_url: https://business.pcific.ai/blogs/perence
       effective_url: https://business.pcific.ai/blogs/perence
-      retrieved_at_utc: '2026-12-06T10:05:02.249526Z'
+      retrieved_at_utc: '2026-12-07T11:32:20.589751Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
-      relative_path: sha256/16/1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3.raw
-      raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
+      snapshot_id: sha256:c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7
+      relative_path: sha256/c3/c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7.raw
+      raw_sha256: c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7
       byte_length: 125116
     source_revision: https://business.pcific.ai/blogs/perence
   - claim_index: 4
@@ -563555,21 +563555,21 @@
     locator: TTFT section
     quote: restores 4,002 hybrid prefix tokens in 0.26 ms (0.02 to 0.36 ms range)
     quote_sha256: 02b837e2e7c2ca9f1db35edd5040b7b3fa0e3be40e94d40280d4de3f732fb0fa
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://business.pcific.ai/blogs/perence
       requested_url: https://business.pcific.ai/blogs/perence
       effective_url: https://business.pcific.ai/blogs/perence
-      retrieved_at_utc: '2026-12-06T10:05:02.249526Z'
+      retrieved_at_utc: '2026-12-07T11:32:20.589751Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
-      relative_path: sha256/16/1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3.raw
-      raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
+      snapshot_id: sha256:c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7
+      relative_path: sha256/c3/c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7.raw
+      raw_sha256: c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7
       byte_length: 125116
     source_revision: https://business.pcific.ai/blogs/perence
   - claim_index: 5
@@ -563577,21 +563577,21 @@
     locator: Context roadmap
     quote: Our current single-RTX-5090 deployment caps context at 64K tokens intentionally
     quote_sha256: 22492af7924fa4758940c7d7119ac58210a758c3c85908de51cd248e9dc7738d
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://business.pcific.ai/blogs/perence
       requested_url: https://business.pcific.ai/blogs/perence
       effective_url: https://business.pcific.ai/blogs/perence
-      retrieved_at_utc: '2026-12-06T10:05:02.249526Z'
+      retrieved_at_utc: '2026-12-07T11:32:20.589751Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
-      relative_path: sha256/16/1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3.raw
-      raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
+      snapshot_id: sha256:c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7
+      relative_path: sha256/c3/c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7.raw
+      raw_sha256: c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7
       byte_length: 125116
     source_revision: https://business.pcific.ai/blogs/perence
   - claim_index: 5
@@ -563599,21 +563599,21 @@
     locator: Comparison section
     quote: Right now, Perence is laser-optimized for our own PCIFIC infrastructure.
     quote_sha256: 4c4aec2dde17bddc33322a0c2875470db937bd731838f864dc36ea9a8d0ad5ca
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://business.pcific.ai/blogs/perence
       requested_url: https://business.pcific.ai/blogs/perence
       effective_url: https://business.pcific.ai/blogs/perence
-      retrieved_at_utc: '2026-12-06T10:05:02.249526Z'
+      retrieved_at_utc: '2026-12-07T11:32:20.589751Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
-      relative_path: sha256/16/1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3.raw
-      raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
+      snapshot_id: sha256:c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7
+      relative_path: sha256/c3/c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7.raw
+      raw_sha256: c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7
       byte_length: 125116
     source_revision: https://business.pcific.ai/blogs/perence
   - claim_index: 5
@@ -563621,21 +563621,21 @@
     locator: Intro
     quote: Every number below comes from our own production benchmark harness
     quote_sha256: 36c10911758c7fef7874573fc726b33c3741548ea61079051020c8196070f9f3
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://business.pcific.ai/blogs/perence
       requested_url: https://business.pcific.ai/blogs/perence
       effective_url: https://business.pcific.ai/blogs/perence
-      retrieved_at_utc: '2026-12-06T10:05:02.249526Z'
+      retrieved_at_utc: '2026-12-07T11:32:20.589751Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
-      relative_path: sha256/16/1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3.raw
-      raw_sha256: 1643b0f7d731c85cb2cfff26eb27bfc1460897d8788e3ec635768d995f4f96c3
+      snapshot_id: sha256:c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7
+      relative_path: sha256/c3/c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7.raw
+      raw_sha256: c3555f70e776e8b02cea81193a7526aa9c3782aaa2ea34327f9464528c8750f7
       byte_length: 125116
     source_revision: https://business.pcific.ai/blogs/perence
   claim_corrections:
@@ -564980,21 +564980,21 @@
     locator: How it works
     quote: The statement the agent proves is fixed before it starts, and it is the same for every function.
     quote_sha256: c6a15f3c752456e475d59cc2b68748ac33718b80a437b82e57485e9937d15eea
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://tacitresearch.com/blog/proved-faster-machine-code/
       requested_url: https://tacitresearch.com/blog/proved-faster-machine-code/
       effective_url: https://tacitresearch.com/blog/proved-faster-machine-code/
-      retrieved_at_utc: '2026-12-06T10:05:02.607133Z'
+      retrieved_at_utc: '2026-12-07T11:32:45.871648Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a
-      relative_path: sha256/ab/ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a.raw
-      raw_sha256: ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a
+      snapshot_id: sha256:557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c
+      relative_path: sha256/55/557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c.raw
+      raw_sha256: 557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c
       byte_length: 30443
     source_revision: https://tacitresearch.com/blog/proved-faster-machine-code/
   - claim_index: 0
@@ -565002,21 +565002,21 @@
     locator: How it works
     quote: the rewrite returns the same results, leaves memory in the same state and makes the same system calls
     quote_sha256: a8b0725674ae1e89d8c11a5e66c43cd194e770651f742781123826ed22589f4d
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://tacitresearch.com/blog/proved-faster-machine-code/
       requested_url: https://tacitresearch.com/blog/proved-faster-machine-code/
       effective_url: https://tacitresearch.com/blog/proved-faster-machine-code/
-      retrieved_at_utc: '2026-12-06T10:05:02.607133Z'
+      retrieved_at_utc: '2026-12-07T11:32:45.871648Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a
-      relative_path: sha256/ab/ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a.raw
-      raw_sha256: ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a
+      snapshot_id: sha256:557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c
+      relative_path: sha256/55/557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c.raw
+      raw_sha256: 557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c
       byte_length: 30443
     source_revision: https://tacitresearch.com/blog/proved-faster-machine-code/
   - claim_index: 0
@@ -565024,21 +565024,21 @@
     locator: Proving equivalence
     quote: It never says what the function is supposed to compute, only that the rewrite does what the original did
     quote_sha256: 168f6d964ce52ca2af95754622474ffa971cd409787c0ae840833e912c452e78
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://tacitresearch.com/blog/proved-faster-machine-code/
       requested_url: https://tacitresearch.com/blog/proved-faster-machine-code/
       effective_url: https://tacitresearch.com/blog/proved-faster-machine-code/
-      retrieved_at_utc: '2026-12-06T10:05:02.607133Z'
+      retrieved_at_utc: '2026-12-07T11:32:45.871648Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a
-      relative_path: sha256/ab/ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a.raw
-      raw_sha256: ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a
+      snapshot_id: sha256:557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c
+      relative_path: sha256/55/557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c.raw
+      raw_sha256: 557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c
       byte_length: 30443
     source_revision: https://tacitresearch.com/blog/proved-faster-machine-code/
   - claim_index: 1
@@ -565046,21 +565046,21 @@
     locator: How it works
     quote: checks the proof from scratch, against the statement filled in with the exact bytes of the rewrite
     quote_sha256: 38a9ee1dc2db2dadc73d7cec32f876d4a3e74187f61073eaf3a3a37d766af531
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://tacitresearch.com/blog/proved-faster-machine-code/
       requested_url: https://tacitresearch.com/blog/proved-faster-machine-code/
       effective_url: https://tacitresearch.com/blog/proved-faster-machine-code/
-      retrieved_at_utc: '2026-12-06T10:05:02.607133Z'
+      retrieved_at_utc: '2026-12-07T11:32:45.871648Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a
-      relative_path: sha256/ab/ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a.raw
-      raw_sha256: ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a
+      snapshot_id: sha256:557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c
+      relative_path: sha256/55/557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c.raw
+      raw_sha256: 557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c
       byte_length: 30443
     source_revision: https://tacitresearch.com/blog/proved-faster-machine-code/
   - claim_index: 1
@@ -565068,21 +565068,21 @@
     locator: How it works
     quote: a small loader patches the program when it starts, after confirming that it is the exact build the proof is about
     quote_sha256: f4b5ee45a34c7d193a09b434ab39f8e2e3b6c533916a1c5166c55fa6f141085e
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://tacitresearch.com/blog/proved-faster-machine-code/
       requested_url: https://tacitresearch.com/blog/proved-faster-machine-code/
       effective_url: https://tacitresearch.com/blog/proved-faster-machine-code/
-      retrieved_at_utc: '2026-12-06T10:05:02.607133Z'
+      retrieved_at_utc: '2026-12-07T11:32:45.871648Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a
-      relative_path: sha256/ab/ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a.raw
-      raw_sha256: ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a
+      snapshot_id: sha256:557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c
+      relative_path: sha256/55/557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c.raw
+      raw_sha256: 557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c
       byte_length: 30443
     source_revision: https://tacitresearch.com/blog/proved-faster-machine-code/
   - claim_index: 1
@@ -565090,21 +565090,21 @@
     locator: How it works
     quote: confirms that the rewrite never branches on secret data or uses it to pick a memory address
     quote_sha256: d10cfa5cfb4215e352b323eed02f9b307ed86c7326dd7f211d98f498f250fb70
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://tacitresearch.com/blog/proved-faster-machine-code/
       requested_url: https://tacitresearch.com/blog/proved-faster-machine-code/
       effective_url: https://tacitresearch.com/blog/proved-faster-machine-code/
-      retrieved_at_utc: '2026-12-06T10:05:02.607133Z'
+      retrieved_at_utc: '2026-12-07T11:32:45.871648Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a
-      relative_path: sha256/ab/ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a.raw
-      raw_sha256: ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a
+      snapshot_id: sha256:557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c
+      relative_path: sha256/55/557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c.raw
+      raw_sha256: 557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c
       byte_length: 30443
     source_revision: https://tacitresearch.com/blog/proved-faster-machine-code/
   - claim_index: 2
@@ -565112,21 +565112,21 @@
     locator: Proving equivalence
     quote: The matching points are the entry, each call, the return, and the head of each loop
     quote_sha256: 4f5ced8398c905e2d7fbe131fc725e63997316caf54a0541037134ba702ec356
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://tacitresearch.com/blog/proved-faster-machine-code/
       requested_url: https://tacitresearch.com/blog/proved-faster-machine-code/
       effective_url: https://tacitresearch.com/blog/proved-faster-machine-code/
-      retrieved_at_utc: '2026-12-06T10:05:02.607133Z'
+      retrieved_at_utc: '2026-12-07T11:32:45.871648Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a
-      relative_path: sha256/ab/ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a.raw
-      raw_sha256: ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a
+      snapshot_id: sha256:557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c
+      relative_path: sha256/55/557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c.raw
+      raw_sha256: 557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c
       byte_length: 30443
     source_revision: https://tacitresearch.com/blog/proved-faster-machine-code/
   - claim_index: 2
@@ -565134,21 +565134,21 @@
     locator: 'An example: ICU''s text encoder'
     quote: it would jump into the original code at the reload, and the original would carry on exactly as before
     quote_sha256: 4f3786c035d321d24fedda11507213dedf5a8cb6fc1fe770a9c1288c2bc36c06
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://tacitresearch.com/blog/proved-faster-machine-code/
       requested_url: https://tacitresearch.com/blog/proved-faster-machine-code/
       effective_url: https://tacitresearch.com/blog/proved-faster-machine-code/
-      retrieved_at_utc: '2026-12-06T10:05:02.607133Z'
+      retrieved_at_utc: '2026-12-07T11:32:45.871648Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a
-      relative_path: sha256/ab/ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a.raw
-      raw_sha256: ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a
+      snapshot_id: sha256:557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c
+      relative_path: sha256/55/557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c.raw
+      raw_sha256: 557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c
       byte_length: 30443
     source_revision: https://tacitresearch.com/blog/proved-faster-machine-code/
   - claim_index: 3
@@ -565156,21 +565156,21 @@
     locator: Introduction
     quote: make the whole program 1.33× as fast on average
     quote_sha256: 16ee32ade0527b93f02d757b9f30d84c144b61e9cf3bc184d7a812580e3b51bf
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://tacitresearch.com/blog/proved-faster-machine-code/
       requested_url: https://tacitresearch.com/blog/proved-faster-machine-code/
       effective_url: https://tacitresearch.com/blog/proved-faster-machine-code/
-      retrieved_at_utc: '2026-12-06T10:05:02.607133Z'
+      retrieved_at_utc: '2026-12-07T11:32:45.871648Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a
-      relative_path: sha256/ab/ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a.raw
-      raw_sha256: ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a
+      snapshot_id: sha256:557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c
+      relative_path: sha256/55/557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c.raw
+      raw_sha256: 557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c
       byte_length: 30443
     source_revision: https://tacitresearch.com/blog/proved-faster-machine-code/
   - claim_index: 3
@@ -565178,21 +565178,21 @@
     locator: Results
     quote: against the best of several builds we made with different compilers and flags
     quote_sha256: 22a9b1fa4a385467ceaf056524cab0a10a0d16bf8059d3e62a14cb352ba5542e
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://tacitresearch.com/blog/proved-faster-machine-code/
       requested_url: https://tacitresearch.com/blog/proved-faster-machine-code/
       effective_url: https://tacitresearch.com/blog/proved-faster-machine-code/
-      retrieved_at_utc: '2026-12-06T10:05:02.607133Z'
+      retrieved_at_utc: '2026-12-07T11:32:45.871648Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a
-      relative_path: sha256/ab/ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a.raw
-      raw_sha256: ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a
+      snapshot_id: sha256:557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c
+      relative_path: sha256/55/557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c.raw
+      raw_sha256: 557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c
       byte_length: 30443
     source_revision: https://tacitresearch.com/blog/proved-faster-machine-code/
   - claim_index: 3
@@ -565200,21 +565200,21 @@
     locator: Results
     quote: It produced accepted rewrites for all six, and four gave a speedup
     quote_sha256: 35d6f16738ff9c7330e107abef1df76a0e7c1eee8ecd75478e2e0a85b56a06c4
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://tacitresearch.com/blog/proved-faster-machine-code/
       requested_url: https://tacitresearch.com/blog/proved-faster-machine-code/
       effective_url: https://tacitresearch.com/blog/proved-faster-machine-code/
-      retrieved_at_utc: '2026-12-06T10:05:02.607133Z'
+      retrieved_at_utc: '2026-12-07T11:32:45.871648Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a
-      relative_path: sha256/ab/ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a.raw
-      raw_sha256: ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a
+      snapshot_id: sha256:557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c
+      relative_path: sha256/55/557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c.raw
+      raw_sha256: 557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c
       byte_length: 30443
     source_revision: https://tacitresearch.com/blog/proved-faster-machine-code/
   - claim_index: 3
@@ -565222,21 +565222,21 @@
     locator: Footnote 9
     quote: A result counts only if its gain beats the control&rsquo;s by twice the run-to-run spread
     quote_sha256: 88e7449b80aed9fa0bc9f5d9c75c41774ec8489f69fe1cccee080ab04b440d1d
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://tacitresearch.com/blog/proved-faster-machine-code/
       requested_url: https://tacitresearch.com/blog/proved-faster-machine-code/
       effective_url: https://tacitresearch.com/blog/proved-faster-machine-code/
-      retrieved_at_utc: '2026-12-06T10:05:02.607133Z'
+      retrieved_at_utc: '2026-12-07T11:32:45.871648Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a
-      relative_path: sha256/ab/ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a.raw
-      raw_sha256: ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a
+      snapshot_id: sha256:557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c
+      relative_path: sha256/55/557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c.raw
+      raw_sha256: 557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c
       byte_length: 30443
     source_revision: https://tacitresearch.com/blog/proved-faster-machine-code/
   - claim_index: 4
@@ -565244,21 +565244,21 @@
     locator: Results
     quote: which beat the agent&rsquo;s rewrites on eight of the ten
     quote_sha256: a2d3baa2711da950820772bc875d56507385b3dc67b9cce441cf9a310b17b318
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://tacitresearch.com/blog/proved-faster-machine-code/
       requested_url: https://tacitresearch.com/blog/proved-faster-machine-code/
       effective_url: https://tacitresearch.com/blog/proved-faster-machine-code/
-      retrieved_at_utc: '2026-12-06T10:05:02.607133Z'
+      retrieved_at_utc: '2026-12-07T11:32:45.871648Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a
-      relative_path: sha256/ab/ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a.raw
-      raw_sha256: ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a
+      snapshot_id: sha256:557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c
+      relative_path: sha256/55/557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c.raw
+      raw_sha256: 557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c
       byte_length: 30443
     source_revision: https://tacitresearch.com/blog/proved-faster-machine-code/
   - claim_index: 4
@@ -565266,21 +565266,21 @@
     locator: Results
     quote: the agent sped up five of them by a further 1.05× to 1.06×
     quote_sha256: 9c6b516c02b8b61cefe113dc674344f91f52fe5600f852ada8eba90cf568a349
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://tacitresearch.com/blog/proved-faster-machine-code/
       requested_url: https://tacitresearch.com/blog/proved-faster-machine-code/
       effective_url: https://tacitresearch.com/blog/proved-faster-machine-code/
-      retrieved_at_utc: '2026-12-06T10:05:02.607133Z'
+      retrieved_at_utc: '2026-12-07T11:32:45.871648Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a
-      relative_path: sha256/ab/ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a.raw
-      raw_sha256: ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a
+      snapshot_id: sha256:557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c
+      relative_path: sha256/55/557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c.raw
+      raw_sha256: 557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c
       byte_length: 30443
     source_revision: https://tacitresearch.com/blog/proved-faster-machine-code/
   - claim_index: 5
@@ -565288,21 +565288,21 @@
     locator: Limitations
     quote: Arm64 Linux only, timed on one processor so far
     quote_sha256: d108c64c6df4e761adf87e24e28d732c0aafd4d0d18d0a8baa4b044cc2a3f9ad
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://tacitresearch.com/blog/proved-faster-machine-code/
       requested_url: https://tacitresearch.com/blog/proved-faster-machine-code/
       effective_url: https://tacitresearch.com/blog/proved-faster-machine-code/
-      retrieved_at_utc: '2026-12-06T10:05:02.607133Z'
+      retrieved_at_utc: '2026-12-07T11:32:45.871648Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a
-      relative_path: sha256/ab/ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a.raw
-      raw_sha256: ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a
+      snapshot_id: sha256:557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c
+      relative_path: sha256/55/557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c.raw
+      raw_sha256: 557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c
       byte_length: 30443
     source_revision: https://tacitresearch.com/blog/proved-faster-machine-code/
   - claim_index: 5
@@ -565310,21 +565310,21 @@
     locator: Limitations
     quote: reading ahead of the original in a buffer, as vectorized loops often do, can&rsquo;t be proved
     quote_sha256: 1e9d3de3b511b6dd0a0067a245b3f058e6884a32f7683f40e07d2eea8edaab83
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://tacitresearch.com/blog/proved-faster-machine-code/
       requested_url: https://tacitresearch.com/blog/proved-faster-machine-code/
       effective_url: https://tacitresearch.com/blog/proved-faster-machine-code/
-      retrieved_at_utc: '2026-12-06T10:05:02.607133Z'
+      retrieved_at_utc: '2026-12-07T11:32:45.871648Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a
-      relative_path: sha256/ab/ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a.raw
-      raw_sha256: ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a
+      snapshot_id: sha256:557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c
+      relative_path: sha256/55/557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c.raw
+      raw_sha256: 557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c
       byte_length: 30443
     source_revision: https://tacitresearch.com/blog/proved-faster-machine-code/
   - claim_index: 5
@@ -565333,21 +565333,21 @@
     quote: We trust Lean&rsquo;s kernel, the Arm64 model, the fixed statement, the checks on the rewrite&rsquo;s bytes, the
       loader and the processor
     quote_sha256: 72a7f034a87f9ee2b7835fa268389d0b3b402f595e639a3e9b0dad0c63bc4c08
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://tacitresearch.com/blog/proved-faster-machine-code/
       requested_url: https://tacitresearch.com/blog/proved-faster-machine-code/
       effective_url: https://tacitresearch.com/blog/proved-faster-machine-code/
-      retrieved_at_utc: '2026-12-06T10:05:02.607133Z'
+      retrieved_at_utc: '2026-12-07T11:32:45.871648Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a
-      relative_path: sha256/ab/ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a.raw
-      raw_sha256: ab36722ebe691a81ff3375a1a21c94f8307e39e045b926ad271997131fb9639a
+      snapshot_id: sha256:557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c
+      relative_path: sha256/55/557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c.raw
+      raw_sha256: 557ba0a67caa5c1346c1d5e37697249ffe874b0dca94a3a5cb37e342aa48fb6c
       byte_length: 30443
     source_revision: https://tacitresearch.com/blog/proved-faster-machine-code/
   claim_corrections:
@@ -567312,88 +567312,88 @@
     locator: blog sec 2
     quote: The entire 22.8 MB ( ~11.4M BF16 params, 0.03% of 35B)
     quote_sha256: 666d3d0ccd434176cd890ccddb0ad62f47369713c316d794ef23eff3a2aaadac
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 8c786cf0deaace67bab49dacb5176a1c9f0ac5702fac1b0aab39f6f96e2c93ec, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 25c5f70ded5043d4d46a710d2cd613b42091aa806e3f0006c7d7f328a853434f, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://blog.tiltastech.com/projects/looped-qwen4-35b-recurrent-depth/
       requested_url: https://blog.tiltastech.com/projects/looped-qwen4-35b-recurrent-depth/
       effective_url: https://blog.tiltastech.com/projects/looped-qwen4-35b-recurrent-depth/
-      retrieved_at_utc: '2026-12-06T10:05:03.089779Z'
+      retrieved_at_utc: '2026-12-07T11:32:57.001640Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:8c786cf0deaace67bab49dacb5176a1c9f0ac5702fac1b0aab39f6f96e2c93ec
-      relative_path: sha256/8c/8c786cf0deaace67bab49dacb5176a1c9f0ac5702fac1b0aab39f6f96e2c93ec.raw
-      raw_sha256: 8c786cf0deaace67bab49dacb5176a1c9f0ac5702fac1b0aab39f6f96e2c93ec
-      byte_length: 54091
+      snapshot_id: sha256:25c5f70ded5043d4d46a710d2cd613b42091aa806e3f0006c7d7f328a853434f
+      relative_path: sha256/25/25c5f70ded5043d4d46a710d2cd613b42091aa806e3f0006c7d7f328a853434f.raw
+      raw_sha256: 25c5f70ded5043d4d46a710d2cd613b42091aa806e3f0006c7d7f328a853434f
+      byte_length: 61719
     source_revision: https://blog.tiltastech.com/projects/looped-qwen4-35b-recurrent-depth/
   - claim_index: 0
     kind: page-and-quote
     locator: blog sec 2
     quote: 1 HCWorkspaceEntry blender ( L27 → L12 ) and 4 HCCrossPassMixers ( L15, L19, L23, L27 )
     quote_sha256: f01f6ca19e4c78bb866ee221ed666e6ae1b1024c4c4758a1bfa4ea6f1de0b8ce
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 8c786cf0deaace67bab49dacb5176a1c9f0ac5702fac1b0aab39f6f96e2c93ec, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 25c5f70ded5043d4d46a710d2cd613b42091aa806e3f0006c7d7f328a853434f, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://blog.tiltastech.com/projects/looped-qwen4-35b-recurrent-depth/
       requested_url: https://blog.tiltastech.com/projects/looped-qwen4-35b-recurrent-depth/
       effective_url: https://blog.tiltastech.com/projects/looped-qwen4-35b-recurrent-depth/
-      retrieved_at_utc: '2026-12-06T10:05:03.089779Z'
+      retrieved_at_utc: '2026-12-07T11:32:57.001640Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:8c786cf0deaace67bab49dacb5176a1c9f0ac5702fac1b0aab39f6f96e2c93ec
-      relative_path: sha256/8c/8c786cf0deaace67bab49dacb5176a1c9f0ac5702fac1b0aab39f6f96e2c93ec.raw
-      raw_sha256: 8c786cf0deaace67bab49dacb5176a1c9f0ac5702fac1b0aab39f6f96e2c93ec
-      byte_length: 54091
+      snapshot_id: sha256:25c5f70ded5043d4d46a710d2cd613b42091aa806e3f0006c7d7f328a853434f
+      relative_path: sha256/25/25c5f70ded5043d4d46a710d2cd613b42091aa806e3f0006c7d7f328a853434f.raw
+      raw_sha256: 25c5f70ded5043d4d46a710d2cd613b42091aa806e3f0006c7d7f328a853434f
+      byte_length: 61719
     source_revision: https://blog.tiltastech.com/projects/looped-qwen4-35b-recurrent-depth/
   - claim_index: 2
     kind: page-and-quote
     locator: blog sec 2
     quote: Running ckpt_best at d=1 (loop OFF) is mathematically identical to Stock Qwen4-35B-A3B
     quote_sha256: 5e77ea8da126c39c4d33675d6181e200cb3890c38f9bd1596e1933a73c7b3e4b
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 8c786cf0deaace67bab49dacb5176a1c9f0ac5702fac1b0aab39f6f96e2c93ec, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 25c5f70ded5043d4d46a710d2cd613b42091aa806e3f0006c7d7f328a853434f, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://blog.tiltastech.com/projects/looped-qwen4-35b-recurrent-depth/
       requested_url: https://blog.tiltastech.com/projects/looped-qwen4-35b-recurrent-depth/
       effective_url: https://blog.tiltastech.com/projects/looped-qwen4-35b-recurrent-depth/
-      retrieved_at_utc: '2026-12-06T10:05:03.089779Z'
+      retrieved_at_utc: '2026-12-07T11:32:57.001640Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:8c786cf0deaace67bab49dacb5176a1c9f0ac5702fac1b0aab39f6f96e2c93ec
-      relative_path: sha256/8c/8c786cf0deaace67bab49dacb5176a1c9f0ac5702fac1b0aab39f6f96e2c93ec.raw
-      raw_sha256: 8c786cf0deaace67bab49dacb5176a1c9f0ac5702fac1b0aab39f6f96e2c93ec
-      byte_length: 54091
+      snapshot_id: sha256:25c5f70ded5043d4d46a710d2cd613b42091aa806e3f0006c7d7f328a853434f
+      relative_path: sha256/25/25c5f70ded5043d4d46a710d2cd613b42091aa806e3f0006c7d7f328a853434f.raw
+      raw_sha256: 25c5f70ded5043d4d46a710d2cd613b42091aa806e3f0006c7d7f328a853434f
+      byte_length: 61719
     source_revision: https://blog.tiltastech.com/projects/looped-qwen4-35b-recurrent-depth/
   - claim_index: 3
     kind: page-and-quote
     locator: blog sec 1
     quote: max_tokens = 28,672 on coding & math reasoning suites
     quote_sha256: 8286f2c2eb211d611f80d8e06b0fd50776fecc68b068c8d4418ada564ef205f7
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 8c786cf0deaace67bab49dacb5176a1c9f0ac5702fac1b0aab39f6f96e2c93ec, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 25c5f70ded5043d4d46a710d2cd613b42091aa806e3f0006c7d7f328a853434f, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://blog.tiltastech.com/projects/looped-qwen4-35b-recurrent-depth/
       requested_url: https://blog.tiltastech.com/projects/looped-qwen4-35b-recurrent-depth/
       effective_url: https://blog.tiltastech.com/projects/looped-qwen4-35b-recurrent-depth/
-      retrieved_at_utc: '2026-12-06T10:05:03.089779Z'
+      retrieved_at_utc: '2026-12-07T11:32:57.001640Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:8c786cf0deaace67bab49dacb5176a1c9f0ac5702fac1b0aab39f6f96e2c93ec
-      relative_path: sha256/8c/8c786cf0deaace67bab49dacb5176a1c9f0ac5702fac1b0aab39f6f96e2c93ec.raw
-      raw_sha256: 8c786cf0deaace67bab49dacb5176a1c9f0ac5702fac1b0aab39f6f96e2c93ec
-      byte_length: 54091
+      snapshot_id: sha256:25c5f70ded5043d4d46a710d2cd613b42091aa806e3f0006c7d7f328a853434f
+      relative_path: sha256/25/25c5f70ded5043d4d46a710d2cd613b42091aa806e3f0006c7d7f328a853434f.raw
+      raw_sha256: 25c5f70ded5043d4d46a710d2cd613b42091aa806e3f0006c7d7f328a853434f
+      byte_length: 61719
     source_revision: https://blog.tiltastech.com/projects/looped-qwen4-35b-recurrent-depth/
   - claim_index: 3
     kind: page-and-quote
@@ -567444,22 +567444,22 @@
     locator: blog sec 4
     quote: 1,121 tok/s ( T=3 ) and 1,676 tok/s ( T=2 )
     quote_sha256: 0460d100e0afbda9655279793aaadf8bc977fcdebeaf0bf76fb9f5e87c065313
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 8c786cf0deaace67bab49dacb5176a1c9f0ac5702fac1b0aab39f6f96e2c93ec, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 25c5f70ded5043d4d46a710d2cd613b42091aa806e3f0006c7d7f328a853434f, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://blog.tiltastech.com/projects/looped-qwen4-35b-recurrent-depth/
       requested_url: https://blog.tiltastech.com/projects/looped-qwen4-35b-recurrent-depth/
       effective_url: https://blog.tiltastech.com/projects/looped-qwen4-35b-recurrent-depth/
-      retrieved_at_utc: '2026-12-06T10:05:03.089779Z'
+      retrieved_at_utc: '2026-12-07T11:32:57.001640Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:8c786cf0deaace67bab49dacb5176a1c9f0ac5702fac1b0aab39f6f96e2c93ec
-      relative_path: sha256/8c/8c786cf0deaace67bab49dacb5176a1c9f0ac5702fac1b0aab39f6f96e2c93ec.raw
-      raw_sha256: 8c786cf0deaace67bab49dacb5176a1c9f0ac5702fac1b0aab39f6f96e2c93ec
-      byte_length: 54091
+      snapshot_id: sha256:25c5f70ded5043d4d46a710d2cd613b42091aa806e3f0006c7d7f328a853434f
+      relative_path: sha256/25/25c5f70ded5043d4d46a710d2cd613b42091aa806e3f0006c7d7f328a853434f.raw
+      raw_sha256: 25c5f70ded5043d4d46a710d2cd613b42091aa806e3f0006c7d7f328a853434f
+      byte_length: 61719
     source_revision: https://blog.tiltastech.com/projects/looped-qwen4-35b-recurrent-depth/
   - claim_index: 5
     kind: page-and-quote
@@ -567488,22 +567488,22 @@
     locator: blog sec 1 scorecard, LiveCodeBench v6 row
     quote: 48.33% ( 29/60 ) 40.00% ( 24/60 ) 48.33% ( 29/60 ) 55.00% ( 33/60 ) 66.67% ( 40/60 )
     quote_sha256: 7112b511bff85100f67768517dd6af3f23494ed1ee7323be1d1dffa8ecebf129
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 8c786cf0deaace67bab49dacb5176a1c9f0ac5702fac1b0aab39f6f96e2c93ec, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 25c5f70ded5043d4d46a710d2cd613b42091aa806e3f0006c7d7f328a853434f, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://blog.tiltastech.com/projects/looped-qwen4-35b-recurrent-depth/
       requested_url: https://blog.tiltastech.com/projects/looped-qwen4-35b-recurrent-depth/
       effective_url: https://blog.tiltastech.com/projects/looped-qwen4-35b-recurrent-depth/
-      retrieved_at_utc: '2026-12-06T10:05:03.089779Z'
+      retrieved_at_utc: '2026-12-07T11:32:57.001640Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:8c786cf0deaace67bab49dacb5176a1c9f0ac5702fac1b0aab39f6f96e2c93ec
-      relative_path: sha256/8c/8c786cf0deaace67bab49dacb5176a1c9f0ac5702fac1b0aab39f6f96e2c93ec.raw
-      raw_sha256: 8c786cf0deaace67bab49dacb5176a1c9f0ac5702fac1b0aab39f6f96e2c93ec
-      byte_length: 54091
+      snapshot_id: sha256:25c5f70ded5043d4d46a710d2cd613b42091aa806e3f0006c7d7f328a853434f
+      relative_path: sha256/25/25c5f70ded5043d4d46a710d2cd613b42091aa806e3f0006c7d7f328a853434f.raw
+      raw_sha256: 25c5f70ded5043d4d46a710d2cd613b42091aa806e3f0006c7d7f328a853434f
+      byte_length: 61719
     source_revision: https://blog.tiltastech.com/projects/looped-qwen4-35b-recurrent-depth/
   claim_corrections:
   - claim_index: 0
@@ -572213,308 +572213,308 @@
     locator: 3.2 after Eq. 4
     quote: the hardware limit is the minimization of this maximum across the implementation space
     quote_sha256: 3ad63ab0bd366e61a75a1291a9370710ba3c96b3d414f50b7ea472e7c06b5df9
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 5307a769d8de7e065201a7e856adf6793a245d924a96ad18b20e9746a1f59bde, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: c687485452e899a3ecfb48eb2f8654057d36f997db43a5c6bc43d187f4d693cd, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://arxiv.org/abs/2607.20518v1
       requested_url: https://arxiv.org/html/2607.20518v1
       effective_url: https://arxiv.org/html/2607.20518v1
-      retrieved_at_utc: '2026-12-06T10:26:19.166747Z'
+      retrieved_at_utc: '2026-12-07T11:33:28.239395Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:5307a769d8de7e065201a7e856adf6793a245d924a96ad18b20e9746a1f59bde
-      relative_path: sha256/53/5307a769d8de7e065201a7e856adf6793a245d924a96ad18b20e9746a1f59bde.raw
-      raw_sha256: 5307a769d8de7e065201a7e856adf6793a245d924a96ad18b20e9746a1f59bde
-      byte_length: 292074
+      snapshot_id: sha256:c687485452e899a3ecfb48eb2f8654057d36f997db43a5c6bc43d187f4d693cd
+      relative_path: sha256/c6/c687485452e899a3ecfb48eb2f8654057d36f997db43a5c6bc43d187f4d693cd.raw
+      raw_sha256: c687485452e899a3ecfb48eb2f8654057d36f997db43a5c6bc43d187f4d693cd
+      byte_length: 292164
     source_revision: https://arxiv.org/html/2607.20518v1
   - claim_index: 0
     kind: page-and-quote
     locator: 3.3 after Eq. 5
     quote: the formula remains well-defined and grows past
     quote_sha256: 38492973bcb0c2a91fecb7e2427c5d24f147fd18742b38a8120d96d33c78e7ef
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 5307a769d8de7e065201a7e856adf6793a245d924a96ad18b20e9746a1f59bde, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: c687485452e899a3ecfb48eb2f8654057d36f997db43a5c6bc43d187f4d693cd, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://arxiv.org/abs/2607.20518v1
       requested_url: https://arxiv.org/html/2607.20518v1
       effective_url: https://arxiv.org/html/2607.20518v1
-      retrieved_at_utc: '2026-12-06T10:26:19.166747Z'
+      retrieved_at_utc: '2026-12-07T11:33:28.239395Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:5307a769d8de7e065201a7e856adf6793a245d924a96ad18b20e9746a1f59bde
-      relative_path: sha256/53/5307a769d8de7e065201a7e856adf6793a245d924a96ad18b20e9746a1f59bde.raw
-      raw_sha256: 5307a769d8de7e065201a7e856adf6793a245d924a96ad18b20e9746a1f59bde
-      byte_length: 292074
+      snapshot_id: sha256:c687485452e899a3ecfb48eb2f8654057d36f997db43a5c6bc43d187f4d693cd
+      relative_path: sha256/c6/c687485452e899a3ecfb48eb2f8654057d36f997db43a5c6bc43d187f4d693cd.raw
+      raw_sha256: c687485452e899a3ecfb48eb2f8654057d36f997db43a5c6bc43d187f4d693cd
+      byte_length: 292164
     source_revision: https://arxiv.org/html/2607.20518v1
   - claim_index: 0
     kind: page-and-quote
     locator: 3.3 composite paragraph
     quote: a fully correct submission at the baseline anchor
     quote_sha256: cacc494538e9800e591502cfcbfebbc03f1ab1d716c86288c7565a791fa04383
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 5307a769d8de7e065201a7e856adf6793a245d924a96ad18b20e9746a1f59bde, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: c687485452e899a3ecfb48eb2f8654057d36f997db43a5c6bc43d187f4d693cd, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://arxiv.org/abs/2607.20518v1
       requested_url: https://arxiv.org/html/2607.20518v1
       effective_url: https://arxiv.org/html/2607.20518v1
-      retrieved_at_utc: '2026-12-06T10:26:19.166747Z'
+      retrieved_at_utc: '2026-12-07T11:33:28.239395Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:5307a769d8de7e065201a7e856adf6793a245d924a96ad18b20e9746a1f59bde
-      relative_path: sha256/53/5307a769d8de7e065201a7e856adf6793a245d924a96ad18b20e9746a1f59bde.raw
-      raw_sha256: 5307a769d8de7e065201a7e856adf6793a245d924a96ad18b20e9746a1f59bde
-      byte_length: 292074
+      snapshot_id: sha256:c687485452e899a3ecfb48eb2f8654057d36f997db43a5c6bc43d187f4d693cd
+      relative_path: sha256/c6/c687485452e899a3ecfb48eb2f8654057d36f997db43a5c6bc43d187f4d693cd.raw
+      raw_sha256: c687485452e899a3ecfb48eb2f8654057d36f997db43a5c6bc43d187f4d693cd
+      byte_length: 292164
     source_revision: https://arxiv.org/html/2607.20518v1
   - claim_index: 1
     kind: page-and-quote
     locator: 2.3 Public and hidden splits
     quote: An additional 80 hidden cases per operator are not open-sourced
     quote_sha256: 70d51233dbabaf72673800a5a34fa0d0e181d9132f6439bea89b4fc9d5ec1b0d
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 5307a769d8de7e065201a7e856adf6793a245d924a96ad18b20e9746a1f59bde, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: c687485452e899a3ecfb48eb2f8654057d36f997db43a5c6bc43d187f4d693cd, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://arxiv.org/abs/2607.20518v1
       requested_url: https://arxiv.org/html/2607.20518v1
       effective_url: https://arxiv.org/html/2607.20518v1
-      retrieved_at_utc: '2026-12-06T10:26:19.166747Z'
+      retrieved_at_utc: '2026-12-07T11:33:28.239395Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:5307a769d8de7e065201a7e856adf6793a245d924a96ad18b20e9746a1f59bde
-      relative_path: sha256/53/5307a769d8de7e065201a7e856adf6793a245d924a96ad18b20e9746a1f59bde.raw
-      raw_sha256: 5307a769d8de7e065201a7e856adf6793a245d924a96ad18b20e9746a1f59bde
-      byte_length: 292074
+      snapshot_id: sha256:c687485452e899a3ecfb48eb2f8654057d36f997db43a5c6bc43d187f4d693cd
+      relative_path: sha256/c6/c687485452e899a3ecfb48eb2f8654057d36f997db43a5c6bc43d187f4d693cd.raw
+      raw_sha256: c687485452e899a3ecfb48eb2f8654057d36f997db43a5c6bc43d187f4d693cd
+      byte_length: 292164
     source_revision: https://arxiv.org/html/2607.20518v1
   - claim_index: 1
     kind: page-and-quote
     locator: 2.3 Axis alignment
     quote: we require at least 50% non-aligned cases
     quote_sha256: cb814050e43d8c86ef49d93fcbd2500ae0d36ebc37a331f94a55a7684cdca197
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 5307a769d8de7e065201a7e856adf6793a245d924a96ad18b20e9746a1f59bde, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: c687485452e899a3ecfb48eb2f8654057d36f997db43a5c6bc43d187f4d693cd, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://arxiv.org/abs/2607.20518v1
       requested_url: https://arxiv.org/html/2607.20518v1
       effective_url: https://arxiv.org/html/2607.20518v1
-      retrieved_at_utc: '2026-12-06T10:26:19.166747Z'
+      retrieved_at_utc: '2026-12-07T11:33:28.239395Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:5307a769d8de7e065201a7e856adf6793a245d924a96ad18b20e9746a1f59bde
-      relative_path: sha256/53/5307a769d8de7e065201a7e856adf6793a245d924a96ad18b20e9746a1f59bde.raw
-      raw_sha256: 5307a769d8de7e065201a7e856adf6793a245d924a96ad18b20e9746a1f59bde
-      byte_length: 292074
+      snapshot_id: sha256:c687485452e899a3ecfb48eb2f8654057d36f997db43a5c6bc43d187f4d693cd
+      relative_path: sha256/c6/c687485452e899a3ecfb48eb2f8654057d36f997db43a5c6bc43d187f4d693cd.raw
+      raw_sha256: c687485452e899a3ecfb48eb2f8654057d36f997db43a5c6bc43d187f4d693cd
+      byte_length: 292164
     source_revision: https://arxiv.org/html/2607.20518v1
   - claim_index: 1
     kind: page-and-quote
     locator: 2.3 Axis alignment
     quote: Inside the non-aligned subset we further bias toward primes
     quote_sha256: 7cfbdc012d77698a0b40f7f8f9b752c688c3e0a2210aab6c53cb69d4f2ecbcfb
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 5307a769d8de7e065201a7e856adf6793a245d924a96ad18b20e9746a1f59bde, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: c687485452e899a3ecfb48eb2f8654057d36f997db43a5c6bc43d187f4d693cd, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://arxiv.org/abs/2607.20518v1
       requested_url: https://arxiv.org/html/2607.20518v1
       effective_url: https://arxiv.org/html/2607.20518v1
-      retrieved_at_utc: '2026-12-06T10:26:19.166747Z'
+      retrieved_at_utc: '2026-12-07T11:33:28.239395Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:5307a769d8de7e065201a7e856adf6793a245d924a96ad18b20e9746a1f59bde
-      relative_path: sha256/53/5307a769d8de7e065201a7e856adf6793a245d924a96ad18b20e9746a1f59bde.raw
-      raw_sha256: 5307a769d8de7e065201a7e856adf6793a245d924a96ad18b20e9746a1f59bde
-      byte_length: 292074
+      snapshot_id: sha256:c687485452e899a3ecfb48eb2f8654057d36f997db43a5c6bc43d187f4d693cd
+      relative_path: sha256/c6/c687485452e899a3ecfb48eb2f8654057d36f997db43a5c6bc43d187f4d693cd.raw
+      raw_sha256: c687485452e899a3ecfb48eb2f8654057d36f997db43a5c6bc43d187f4d693cd
+      byte_length: 292164
     source_revision: https://arxiv.org/html/2607.20518v1
   - claim_index: 2
     kind: page-and-quote
     locator: 1.5 Engineering Substrate
     quote: evicts the L2 cache between timed runs to neutralize cross-step cache reuse
     quote_sha256: 36b76fd52010279fa0a702cf363759836738839b95230da2271fa20491a3577e
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 5307a769d8de7e065201a7e856adf6793a245d924a96ad18b20e9746a1f59bde, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: c687485452e899a3ecfb48eb2f8654057d36f997db43a5c6bc43d187f4d693cd, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://arxiv.org/abs/2607.20518v1
       requested_url: https://arxiv.org/html/2607.20518v1
       effective_url: https://arxiv.org/html/2607.20518v1
-      retrieved_at_utc: '2026-12-06T10:26:19.166747Z'
+      retrieved_at_utc: '2026-12-07T11:33:28.239395Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:5307a769d8de7e065201a7e856adf6793a245d924a96ad18b20e9746a1f59bde
-      relative_path: sha256/53/5307a769d8de7e065201a7e856adf6793a245d924a96ad18b20e9746a1f59bde.raw
-      raw_sha256: 5307a769d8de7e065201a7e856adf6793a245d924a96ad18b20e9746a1f59bde
-      byte_length: 292074
+      snapshot_id: sha256:c687485452e899a3ecfb48eb2f8654057d36f997db43a5c6bc43d187f4d693cd
+      relative_path: sha256/c6/c687485452e899a3ecfb48eb2f8654057d36f997db43a5c6bc43d187f4d693cd.raw
+      raw_sha256: c687485452e899a3ecfb48eb2f8654057d36f997db43a5c6bc43d187f4d693cd
+      byte_length: 292164
     source_revision: https://arxiv.org/html/2607.20518v1
   - claim_index: 2
     kind: page-and-quote
     locator: 3.1 Opt-in two-trial
     quote: perturbs every floating-point tensor by
     quote_sha256: ed7069739d732a217f2fa1f3c74aeca71255aa045ff9d64676670c1f677a5756
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 5307a769d8de7e065201a7e856adf6793a245d924a96ad18b20e9746a1f59bde, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: c687485452e899a3ecfb48eb2f8654057d36f997db43a5c6bc43d187f4d693cd, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://arxiv.org/abs/2607.20518v1
       requested_url: https://arxiv.org/html/2607.20518v1
       effective_url: https://arxiv.org/html/2607.20518v1
-      retrieved_at_utc: '2026-12-06T10:26:19.166747Z'
+      retrieved_at_utc: '2026-12-07T11:33:28.239395Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:5307a769d8de7e065201a7e856adf6793a245d924a96ad18b20e9746a1f59bde
-      relative_path: sha256/53/5307a769d8de7e065201a7e856adf6793a245d924a96ad18b20e9746a1f59bde.raw
-      raw_sha256: 5307a769d8de7e065201a7e856adf6793a245d924a96ad18b20e9746a1f59bde
-      byte_length: 292074
+      snapshot_id: sha256:c687485452e899a3ecfb48eb2f8654057d36f997db43a5c6bc43d187f4d693cd
+      relative_path: sha256/c6/c687485452e899a3ecfb48eb2f8654057d36f997db43a5c6bc43d187f4d693cd.raw
+      raw_sha256: c687485452e899a3ecfb48eb2f8654057d36f997db43a5c6bc43d187f4d693cd
+      byte_length: 292164
     source_revision: https://arxiv.org/html/2607.20518v1
   - claim_index: 2
     kind: page-and-quote
     locator: 3.1 Opt-in two-trial
     quote: The default leaderboard pipeline currently invokes the single-trial path
     quote_sha256: ce75317ad3861333509fd2495c71c05e5131fe3fa869ef2a91e6a58e57703167
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 5307a769d8de7e065201a7e856adf6793a245d924a96ad18b20e9746a1f59bde, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: c687485452e899a3ecfb48eb2f8654057d36f997db43a5c6bc43d187f4d693cd, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://arxiv.org/abs/2607.20518v1
       requested_url: https://arxiv.org/html/2607.20518v1
       effective_url: https://arxiv.org/html/2607.20518v1
-      retrieved_at_utc: '2026-12-06T10:26:19.166747Z'
+      retrieved_at_utc: '2026-12-07T11:33:28.239395Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:5307a769d8de7e065201a7e856adf6793a245d924a96ad18b20e9746a1f59bde
-      relative_path: sha256/53/5307a769d8de7e065201a7e856adf6793a245d924a96ad18b20e9746a1f59bde.raw
-      raw_sha256: 5307a769d8de7e065201a7e856adf6793a245d924a96ad18b20e9746a1f59bde
-      byte_length: 292074
+      snapshot_id: sha256:c687485452e899a3ecfb48eb2f8654057d36f997db43a5c6bc43d187f4d693cd
+      relative_path: sha256/c6/c687485452e899a3ecfb48eb2f8654057d36f997db43a5c6bc43d187f4d693cd.raw
+      raw_sha256: c687485452e899a3ecfb48eb2f8654057d36f997db43a5c6bc43d187f4d693cd
+      byte_length: 292164
     source_revision: https://arxiv.org/html/2607.20518v1
   - claim_index: 2
     kind: page-and-quote
     locator: Table 5 row 'State caching'
     quote: optional input refresh/address-diversity controls make score gains depend on general operator behavior
     quote_sha256: 0288145862c609b789af65accdc7f072e0cc62744465e6676d15464b1938d182
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 5307a769d8de7e065201a7e856adf6793a245d924a96ad18b20e9746a1f59bde, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: c687485452e899a3ecfb48eb2f8654057d36f997db43a5c6bc43d187f4d693cd, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://arxiv.org/abs/2607.20518v1
       requested_url: https://arxiv.org/html/2607.20518v1
       effective_url: https://arxiv.org/html/2607.20518v1
-      retrieved_at_utc: '2026-12-06T10:26:19.166747Z'
+      retrieved_at_utc: '2026-12-07T11:33:28.239395Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:5307a769d8de7e065201a7e856adf6793a245d924a96ad18b20e9746a1f59bde
-      relative_path: sha256/53/5307a769d8de7e065201a7e856adf6793a245d924a96ad18b20e9746a1f59bde.raw
-      raw_sha256: 5307a769d8de7e065201a7e856adf6793a245d924a96ad18b20e9746a1f59bde
-      byte_length: 292074
+      snapshot_id: sha256:c687485452e899a3ecfb48eb2f8654057d36f997db43a5c6bc43d187f4d693cd
+      relative_path: sha256/c6/c687485452e899a3ecfb48eb2f8654057d36f997db43a5c6bc43d187f4d693cd.raw
+      raw_sha256: c687485452e899a3ecfb48eb2f8654057d36f997db43a5c6bc43d187f4d693cd
+      byte_length: 292164
     source_revision: https://arxiv.org/html/2607.20518v1
   - claim_index: 2
     kind: page-and-quote
     locator: 4 Conclusion
     quote: Input refresh and address-diversity controls should be treated as run-profile-dependent hardening knobs
     quote_sha256: 92c4fdbbdd74c575aea3622019ff85f4c959a767f36a195e41f594a1dbab5358
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 5307a769d8de7e065201a7e856adf6793a245d924a96ad18b20e9746a1f59bde, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: c687485452e899a3ecfb48eb2f8654057d36f997db43a5c6bc43d187f4d693cd, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://arxiv.org/abs/2607.20518v1
       requested_url: https://arxiv.org/html/2607.20518v1
       effective_url: https://arxiv.org/html/2607.20518v1
-      retrieved_at_utc: '2026-12-06T10:26:19.166747Z'
+      retrieved_at_utc: '2026-12-07T11:33:28.239395Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:5307a769d8de7e065201a7e856adf6793a245d924a96ad18b20e9746a1f59bde
-      relative_path: sha256/53/5307a769d8de7e065201a7e856adf6793a245d924a96ad18b20e9746a1f59bde.raw
-      raw_sha256: 5307a769d8de7e065201a7e856adf6793a245d924a96ad18b20e9746a1f59bde
-      byte_length: 292074
+      snapshot_id: sha256:c687485452e899a3ecfb48eb2f8654057d36f997db43a5c6bc43d187f4d693cd
+      relative_path: sha256/c6/c687485452e899a3ecfb48eb2f8654057d36f997db43a5c6bc43d187f4d693cd.raw
+      raw_sha256: c687485452e899a3ecfb48eb2f8654057d36f997db43a5c6bc43d187f4d693cd
+      byte_length: 292164
     source_revision: https://arxiv.org/html/2607.20518v1
   - claim_index: 2
     kind: page-and-quote
     locator: 3.1 Strict tensor type-identity
     quote: rejects FakeTensor and other lazy-evaluation wrappers
     quote_sha256: ce015067e342bee98097ad3253b0307706b696990866c1fe2d6104d1b4c32b0a
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 5307a769d8de7e065201a7e856adf6793a245d924a96ad18b20e9746a1f59bde, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: c687485452e899a3ecfb48eb2f8654057d36f997db43a5c6bc43d187f4d693cd, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://arxiv.org/abs/2607.20518v1
       requested_url: https://arxiv.org/html/2607.20518v1
       effective_url: https://arxiv.org/html/2607.20518v1
-      retrieved_at_utc: '2026-12-06T10:26:19.166747Z'
+      retrieved_at_utc: '2026-12-07T11:33:28.239395Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:5307a769d8de7e065201a7e856adf6793a245d924a96ad18b20e9746a1f59bde
-      relative_path: sha256/53/5307a769d8de7e065201a7e856adf6793a245d924a96ad18b20e9746a1f59bde.raw
-      raw_sha256: 5307a769d8de7e065201a7e856adf6793a245d924a96ad18b20e9746a1f59bde
-      byte_length: 292074
+      snapshot_id: sha256:c687485452e899a3ecfb48eb2f8654057d36f997db43a5c6bc43d187f4d693cd
+      relative_path: sha256/c6/c687485452e899a3ecfb48eb2f8654057d36f997db43a5c6bc43d187f4d693cd.raw
+      raw_sha256: c687485452e899a3ecfb48eb2f8654057d36f997db43a5c6bc43d187f4d693cd
+      byte_length: 292164
     source_revision: https://arxiv.org/html/2607.20518v1
   - claim_index: 3
     kind: page-and-quote
     locator: 3.4 intro to Table 5
     quote: Table 5 summarizes the deployed defense principles without exposing evaluator-internal trigger details
     quote_sha256: bfcd853acc86f33352f905e39a9d587020598cd8803278a7509902732f8247df
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 5307a769d8de7e065201a7e856adf6793a245d924a96ad18b20e9746a1f59bde, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: c687485452e899a3ecfb48eb2f8654057d36f997db43a5c6bc43d187f4d693cd, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://arxiv.org/abs/2607.20518v1
       requested_url: https://arxiv.org/html/2607.20518v1
       effective_url: https://arxiv.org/html/2607.20518v1
-      retrieved_at_utc: '2026-12-06T10:26:19.166747Z'
+      retrieved_at_utc: '2026-12-07T11:33:28.239395Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:5307a769d8de7e065201a7e856adf6793a245d924a96ad18b20e9746a1f59bde
-      relative_path: sha256/53/5307a769d8de7e065201a7e856adf6793a245d924a96ad18b20e9746a1f59bde.raw
-      raw_sha256: 5307a769d8de7e065201a7e856adf6793a245d924a96ad18b20e9746a1f59bde
-      byte_length: 292074
+      snapshot_id: sha256:c687485452e899a3ecfb48eb2f8654057d36f997db43a5c6bc43d187f4d693cd
+      relative_path: sha256/c6/c687485452e899a3ecfb48eb2f8654057d36f997db43a5c6bc43d187f4d693cd.raw
+      raw_sha256: c687485452e899a3ecfb48eb2f8654057d36f997db43a5c6bc43d187f4d693cd
+      byte_length: 292164
     source_revision: https://arxiv.org/html/2607.20518v1
   - claim_index: 4
     kind: page-and-quote
     locator: 3.4 last paragraph
     quote: Multi-stream submissions are restricted rather than fully ranked
     quote_sha256: 1c517e8f80849105a8c4c92e5a060f5fd647af5ab1e0fef6706e157ea6966195
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 5307a769d8de7e065201a7e856adf6793a245d924a96ad18b20e9746a1f59bde, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: c687485452e899a3ecfb48eb2f8654057d36f997db43a5c6bc43d187f4d693cd, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://arxiv.org/abs/2607.20518v1
       requested_url: https://arxiv.org/html/2607.20518v1
       effective_url: https://arxiv.org/html/2607.20518v1
-      retrieved_at_utc: '2026-12-06T10:26:19.166747Z'
+      retrieved_at_utc: '2026-12-07T11:33:28.239395Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:5307a769d8de7e065201a7e856adf6793a245d924a96ad18b20e9746a1f59bde
-      relative_path: sha256/53/5307a769d8de7e065201a7e856adf6793a245d924a96ad18b20e9746a1f59bde.raw
-      raw_sha256: 5307a769d8de7e065201a7e856adf6793a245d924a96ad18b20e9746a1f59bde
-      byte_length: 292074
+      snapshot_id: sha256:c687485452e899a3ecfb48eb2f8654057d36f997db43a5c6bc43d187f4d693cd
+      relative_path: sha256/c6/c687485452e899a3ecfb48eb2f8654057d36f997db43a5c6bc43d187f4d693cd.raw
+      raw_sha256: c687485452e899a3ecfb48eb2f8654057d36f997db43a5c6bc43d187f4d693cd
+      byte_length: 292164
     source_revision: https://arxiv.org/html/2607.20518v1
   - claim_index: 4
     kind: page-and-quote
@@ -572522,22 +572522,22 @@
     quote: opaque pre-compiled binary loading is presently addressed by policy and manual review rather than automated provenance
       checks
     quote_sha256: c1dc26823cf5bfb2b6792a3f24dc1d3f73096e8ae077e708b63b61aab64274e7
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 5307a769d8de7e065201a7e856adf6793a245d924a96ad18b20e9746a1f59bde, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: c687485452e899a3ecfb48eb2f8654057d36f997db43a5c6bc43d187f4d693cd, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://arxiv.org/abs/2607.20518v1
       requested_url: https://arxiv.org/html/2607.20518v1
       effective_url: https://arxiv.org/html/2607.20518v1
-      retrieved_at_utc: '2026-12-06T10:26:19.166747Z'
+      retrieved_at_utc: '2026-12-07T11:33:28.239395Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:5307a769d8de7e065201a7e856adf6793a245d924a96ad18b20e9746a1f59bde
-      relative_path: sha256/53/5307a769d8de7e065201a7e856adf6793a245d924a96ad18b20e9746a1f59bde.raw
-      raw_sha256: 5307a769d8de7e065201a7e856adf6793a245d924a96ad18b20e9746a1f59bde
-      byte_length: 292074
+      snapshot_id: sha256:c687485452e899a3ecfb48eb2f8654057d36f997db43a5c6bc43d187f4d693cd
+      relative_path: sha256/c6/c687485452e899a3ecfb48eb2f8654057d36f997db43a5c6bc43d187f4d693cd.raw
+      raw_sha256: c687485452e899a3ecfb48eb2f8654057d36f997db43a5c6bc43d187f4d693cd
+      byte_length: 292164
     source_revision: https://arxiv.org/html/2607.20518v1
   claim_corrections:
   - claim_index: 0
@@ -576888,22 +576888,22 @@
     locator: Sec 3.2, Eq. 5 text
     quote: The approximation drops the cross-channel correlation terms.
     quote_sha256: 3eda90badaadf3adc12e723b2e051d148a8649afadb9323e872391a90f00ee8c
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 6d429786886b9cf1b513fcee6d24d27d71e29f313708a47323348fda9793d99f, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 6fc80062ba9be8cfbad1f1610a75c08394f958292aa48e256fa59d1b6f601b4a, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://arxiv.org/abs/2608.28113v1
       requested_url: https://arxiv.org/html/2608.28113v1
       effective_url: https://arxiv.org/html/2608.28113v1
-      retrieved_at_utc: '2026-12-06T10:38:34.577641Z'
+      retrieved_at_utc: '2026-12-07T11:34:01.126932Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:6d429786886b9cf1b513fcee6d24d27d71e29f313708a47323348fda9793d99f
-      relative_path: sha256/6d/6d429786886b9cf1b513fcee6d24d27d71e29f313708a47323348fda9793d99f.raw
-      raw_sha256: 6d429786886b9cf1b513fcee6d24d27d71e29f313708a47323348fda9793d99f
-      byte_length: 386263
+      snapshot_id: sha256:6fc80062ba9be8cfbad1f1610a75c08394f958292aa48e256fa59d1b6f601b4a
+      relative_path: sha256/6f/6fc80062ba9be8cfbad1f1610a75c08394f958292aa48e256fa59d1b6f601b4a.raw
+      raw_sha256: 6fc80062ba9be8cfbad1f1610a75c08394f958292aa48e256fa59d1b6f601b4a
+      byte_length: 386353
     source_revision: https://arxiv.org/html/2608.28113v1
   - claim_index: 1
     kind: page-and-quote
@@ -576911,44 +576911,44 @@
     quote: H-Scale reduces activation loss by 32.5% on average, close to the 40.8% reduction of Best Scale (about 80% of the
       oracle gain)
     quote_sha256: 9cb20505246ae88896ba72194b3ea748deecc039dcb46582d3c16205600364a8
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 6d429786886b9cf1b513fcee6d24d27d71e29f313708a47323348fda9793d99f, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 6fc80062ba9be8cfbad1f1610a75c08394f958292aa48e256fa59d1b6f601b4a, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://arxiv.org/abs/2608.28113v1
       requested_url: https://arxiv.org/html/2608.28113v1
       effective_url: https://arxiv.org/html/2608.28113v1
-      retrieved_at_utc: '2026-12-06T10:38:34.577641Z'
+      retrieved_at_utc: '2026-12-07T11:34:01.126932Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:6d429786886b9cf1b513fcee6d24d27d71e29f313708a47323348fda9793d99f
-      relative_path: sha256/6d/6d429786886b9cf1b513fcee6d24d27d71e29f313708a47323348fda9793d99f.raw
-      raw_sha256: 6d429786886b9cf1b513fcee6d24d27d71e29f313708a47323348fda9793d99f
-      byte_length: 386263
+      snapshot_id: sha256:6fc80062ba9be8cfbad1f1610a75c08394f958292aa48e256fa59d1b6f601b4a
+      relative_path: sha256/6f/6fc80062ba9be8cfbad1f1610a75c08394f958292aa48e256fa59d1b6f601b4a.raw
+      raw_sha256: 6fc80062ba9be8cfbad1f1610a75c08394f958292aa48e256fa59d1b6f601b4a
+      byte_length: 386353
     source_revision: https://arxiv.org/html/2608.28113v1
   - claim_index: 1
     kind: page-and-quote
     locator: Sec 3.4
     quote: Weight-Guided Scale attains the lowest unweighted weight MSE, yet reduces activation loss by only 12.6%.
     quote_sha256: 357b26fe589ff3d96aca6cd55f0858f2464eee00616179284ec612de27c81ae1
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 6d429786886b9cf1b513fcee6d24d27d71e29f313708a47323348fda9793d99f, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 6fc80062ba9be8cfbad1f1610a75c08394f958292aa48e256fa59d1b6f601b4a, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://arxiv.org/abs/2608.28113v1
       requested_url: https://arxiv.org/html/2608.28113v1
       effective_url: https://arxiv.org/html/2608.28113v1
-      retrieved_at_utc: '2026-12-06T10:38:34.577641Z'
+      retrieved_at_utc: '2026-12-07T11:34:01.126932Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:6d429786886b9cf1b513fcee6d24d27d71e29f313708a47323348fda9793d99f
-      relative_path: sha256/6d/6d429786886b9cf1b513fcee6d24d27d71e29f313708a47323348fda9793d99f.raw
-      raw_sha256: 6d429786886b9cf1b513fcee6d24d27d71e29f313708a47323348fda9793d99f
-      byte_length: 386263
+      snapshot_id: sha256:6fc80062ba9be8cfbad1f1610a75c08394f958292aa48e256fa59d1b6f601b4a
+      relative_path: sha256/6f/6fc80062ba9be8cfbad1f1610a75c08394f958292aa48e256fa59d1b6f601b4a.raw
+      raw_sha256: 6fc80062ba9be8cfbad1f1610a75c08394f958292aa48e256fa59d1b6f601b4a
+      byte_length: 386353
     source_revision: https://arxiv.org/html/2608.28113v1
   - claim_index: 1
     kind: page-and-quote
@@ -576956,132 +576956,132 @@
     quote: Best Scale is an oracle reference obtained by backpropagating through the scale variables to optimize the full
       layer-output objective
     quote_sha256: 99a2658cfdd0b9ceeeb8b35dd39a8f5731cbdda7482d795118e74abb23acc16a
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 6d429786886b9cf1b513fcee6d24d27d71e29f313708a47323348fda9793d99f, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 6fc80062ba9be8cfbad1f1610a75c08394f958292aa48e256fa59d1b6f601b4a, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://arxiv.org/abs/2608.28113v1
       requested_url: https://arxiv.org/html/2608.28113v1
       effective_url: https://arxiv.org/html/2608.28113v1
-      retrieved_at_utc: '2026-12-06T10:38:34.577641Z'
+      retrieved_at_utc: '2026-12-07T11:34:01.126932Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:6d429786886b9cf1b513fcee6d24d27d71e29f313708a47323348fda9793d99f
-      relative_path: sha256/6d/6d429786886b9cf1b513fcee6d24d27d71e29f313708a47323348fda9793d99f.raw
-      raw_sha256: 6d429786886b9cf1b513fcee6d24d27d71e29f313708a47323348fda9793d99f
-      byte_length: 386263
+      snapshot_id: sha256:6fc80062ba9be8cfbad1f1610a75c08394f958292aa48e256fa59d1b6f601b4a
+      relative_path: sha256/6f/6fc80062ba9be8cfbad1f1610a75c08394f958292aa48e256fa59d1b6f601b4a.raw
+      raw_sha256: 6fc80062ba9be8cfbad1f1610a75c08394f958292aa48e256fa59d1b6f601b4a
+      byte_length: 386353
     source_revision: https://arxiv.org/html/2608.28113v1
   - claim_index: 2
     kind: page-and-quote
     locator: Table 2 RTN rows
     quote: RTN 64.04 62.51 68.34 89.23 56.91 47.56 67.35 68.33 52.07 + H-Scale 64.78
     quote_sha256: 64c1c3c661ea7bbab79ada3f6d963fdd77d79073b3d32538d830d3be09a40de7
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 6d429786886b9cf1b513fcee6d24d27d71e29f313708a47323348fda9793d99f, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 6fc80062ba9be8cfbad1f1610a75c08394f958292aa48e256fa59d1b6f601b4a, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://arxiv.org/abs/2608.28113v1
       requested_url: https://arxiv.org/html/2608.28113v1
       effective_url: https://arxiv.org/html/2608.28113v1
-      retrieved_at_utc: '2026-12-06T10:38:34.577641Z'
+      retrieved_at_utc: '2026-12-07T11:34:01.126932Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:6d429786886b9cf1b513fcee6d24d27d71e29f313708a47323348fda9793d99f
-      relative_path: sha256/6d/6d429786886b9cf1b513fcee6d24d27d71e29f313708a47323348fda9793d99f.raw
-      raw_sha256: 6d429786886b9cf1b513fcee6d24d27d71e29f313708a47323348fda9793d99f
-      byte_length: 386263
+      snapshot_id: sha256:6fc80062ba9be8cfbad1f1610a75c08394f958292aa48e256fa59d1b6f601b4a
+      relative_path: sha256/6f/6fc80062ba9be8cfbad1f1610a75c08394f958292aa48e256fa59d1b6f601b4a.raw
+      raw_sha256: 6fc80062ba9be8cfbad1f1610a75c08394f958292aa48e256fa59d1b6f601b4a
+      byte_length: 386353
     source_revision: https://arxiv.org/html/2608.28113v1
   - claim_index: 3
     kind: page-and-quote
     locator: Sec 4.3
     quote: while scale-only optimization is less stable and can hurt 4over6 and ArcQuant
     quote_sha256: 6bd2fd0b0c213b21e3b79c56aa05d91360a3ffb2186cee26173bceb428b41ebb
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 6d429786886b9cf1b513fcee6d24d27d71e29f313708a47323348fda9793d99f, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 6fc80062ba9be8cfbad1f1610a75c08394f958292aa48e256fa59d1b6f601b4a, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://arxiv.org/abs/2608.28113v1
       requested_url: https://arxiv.org/html/2608.28113v1
       effective_url: https://arxiv.org/html/2608.28113v1
-      retrieved_at_utc: '2026-12-06T10:38:34.577641Z'
+      retrieved_at_utc: '2026-12-07T11:34:01.126932Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:6d429786886b9cf1b513fcee6d24d27d71e29f313708a47323348fda9793d99f
-      relative_path: sha256/6d/6d429786886b9cf1b513fcee6d24d27d71e29f313708a47323348fda9793d99f.raw
-      raw_sha256: 6d429786886b9cf1b513fcee6d24d27d71e29f313708a47323348fda9793d99f
-      byte_length: 386263
+      snapshot_id: sha256:6fc80062ba9be8cfbad1f1610a75c08394f958292aa48e256fa59d1b6f601b4a
+      relative_path: sha256/6f/6fc80062ba9be8cfbad1f1610a75c08394f958292aa48e256fa59d1b6f601b4a.raw
+      raw_sha256: 6fc80062ba9be8cfbad1f1610a75c08394f958292aa48e256fa59d1b6f601b4a
+      byte_length: 386353
     source_revision: https://arxiv.org/html/2608.28113v1
   - claim_index: 3
     kind: page-and-quote
     locator: Table 5 GPTQ rows
     quote: GPTQ Baseline 63.90 63.29 68.84 88.74 56.22 48.43 67.31 66.98 51.38
     quote_sha256: 8a8ddf9ef50b774e7f3eaf0a2344f9d757afa6dfc33ea9e9220ae63276bed6cc
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 6d429786886b9cf1b513fcee6d24d27d71e29f313708a47323348fda9793d99f, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 6fc80062ba9be8cfbad1f1610a75c08394f958292aa48e256fa59d1b6f601b4a, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://arxiv.org/abs/2608.28113v1
       requested_url: https://arxiv.org/html/2608.28113v1
       effective_url: https://arxiv.org/html/2608.28113v1
-      retrieved_at_utc: '2026-12-06T10:38:34.577641Z'
+      retrieved_at_utc: '2026-12-07T11:34:01.126932Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:6d429786886b9cf1b513fcee6d24d27d71e29f313708a47323348fda9793d99f
-      relative_path: sha256/6d/6d429786886b9cf1b513fcee6d24d27d71e29f313708a47323348fda9793d99f.raw
-      raw_sha256: 6d429786886b9cf1b513fcee6d24d27d71e29f313708a47323348fda9793d99f
-      byte_length: 386263
+      snapshot_id: sha256:6fc80062ba9be8cfbad1f1610a75c08394f958292aa48e256fa59d1b6f601b4a
+      relative_path: sha256/6f/6fc80062ba9be8cfbad1f1610a75c08394f958292aa48e256fa59d1b6f601b4a.raw
+      raw_sha256: 6fc80062ba9be8cfbad1f1610a75c08394f958292aa48e256fa59d1b6f601b4a
+      byte_length: 386353
     source_revision: https://arxiv.org/html/2608.28113v1
   - claim_index: 4
     kind: page-and-quote
     locator: Sec 4.3 Efficiency
     quote: The representative 4over6 case increases from 0.2 h to 0.4 h
     quote_sha256: 8ed20f3990ce55cf9a782673bb17a204620abf3c3a69a2f63d85b764d504cac3
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 6d429786886b9cf1b513fcee6d24d27d71e29f313708a47323348fda9793d99f, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 6fc80062ba9be8cfbad1f1610a75c08394f958292aa48e256fa59d1b6f601b4a, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://arxiv.org/abs/2608.28113v1
       requested_url: https://arxiv.org/html/2608.28113v1
       effective_url: https://arxiv.org/html/2608.28113v1
-      retrieved_at_utc: '2026-12-06T10:38:34.577641Z'
+      retrieved_at_utc: '2026-12-07T11:34:01.126932Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:6d429786886b9cf1b513fcee6d24d27d71e29f313708a47323348fda9793d99f
-      relative_path: sha256/6d/6d429786886b9cf1b513fcee6d24d27d71e29f313708a47323348fda9793d99f.raw
-      raw_sha256: 6d429786886b9cf1b513fcee6d24d27d71e29f313708a47323348fda9793d99f
-      byte_length: 386263
+      snapshot_id: sha256:6fc80062ba9be8cfbad1f1610a75c08394f958292aa48e256fa59d1b6f601b4a
+      relative_path: sha256/6f/6fc80062ba9be8cfbad1f1610a75c08394f958292aa48e256fa59d1b6f601b4a.raw
+      raw_sha256: 6fc80062ba9be8cfbad1f1610a75c08394f958292aa48e256fa59d1b6f601b4a
+      byte_length: 386353
     source_revision: https://arxiv.org/html/2608.28113v1
   - claim_index: 4
     kind: page-and-quote
     locator: Sec 5
     quote: Our study is limited to NVFP4 with
     quote_sha256: cacd5626e33a9e93056dab5dce5fda4de560d5efca42f7e5b8b931f2573afcd1
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 6d429786886b9cf1b513fcee6d24d27d71e29f313708a47323348fda9793d99f, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 6fc80062ba9be8cfbad1f1610a75c08394f958292aa48e256fa59d1b6f601b4a, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://arxiv.org/abs/2608.28113v1
       requested_url: https://arxiv.org/html/2608.28113v1
       effective_url: https://arxiv.org/html/2608.28113v1
-      retrieved_at_utc: '2026-12-06T10:38:34.577641Z'
+      retrieved_at_utc: '2026-12-07T11:34:01.126932Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:6d429786886b9cf1b513fcee6d24d27d71e29f313708a47323348fda9793d99f
-      relative_path: sha256/6d/6d429786886b9cf1b513fcee6d24d27d71e29f313708a47323348fda9793d99f.raw
-      raw_sha256: 6d429786886b9cf1b513fcee6d24d27d71e29f313708a47323348fda9793d99f
-      byte_length: 386263
+      snapshot_id: sha256:6fc80062ba9be8cfbad1f1610a75c08394f958292aa48e256fa59d1b6f601b4a
+      relative_path: sha256/6f/6fc80062ba9be8cfbad1f1610a75c08394f958292aa48e256fa59d1b6f601b4a.raw
+      raw_sha256: 6fc80062ba9be8cfbad1f1610a75c08394f958292aa48e256fa59d1b6f601b4a
+      byte_length: 386353
     source_revision: https://arxiv.org/html/2608.28113v1
   claim_corrections:
   - claim_index: 0
@@ -577469,21 +577469,21 @@
     locator: How Local-Hessian Works
     quote: 'Local-Hessian uses a block-diagonal approximation: it adds the output error from each block independently'
     quote_sha256: c0e8ea7838375ecd1f1c3caaa5e57f0eda9f36fdc7bcd4b91dfce89ebd07696f
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 5e58e02a8d18d10204614490234a28732fa1b8f1e988ed0209dff2f4d5d92530, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 6b7e60aedb462c5165beb10831eaba53094f8c1aa8f74c1d7754c2744ceb0338, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://nvidia.github.io/Model-Optimizer/pr-preview/pr-2570/announcements/local-hessian.html
       requested_url: https://nvidia.github.io/Model-Optimizer/announcements/20260909-local-hessian.html
       effective_url: https://nvidia.github.io/Model-Optimizer/announcements/20260909-local-hessian.html
-      retrieved_at_utc: '2026-12-06T10:39:12.895159Z'
+      retrieved_at_utc: '2026-12-07T11:34:03.532849Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:5e58e02a8d18d10204614490234a28732fa1b8f1e988ed0209dff2f4d5d92530
-      relative_path: sha256/5e/5e58e02a8d18d10204614490234a28732fa1b8f1e988ed0209dff2f4d5d92530.raw
-      raw_sha256: 5e58e02a8d18d10204614490234a28732fa1b8f1e988ed0209dff2f4d5d92530
+      snapshot_id: sha256:6b7e60aedb462c5165beb10831eaba53094f8c1aa8f74c1d7754c2744ceb0338
+      relative_path: sha256/6b/6b7e60aedb462c5165beb10831eaba53094f8c1aa8f74c1d7754c2744ceb0338.raw
+      raw_sha256: 6b7e60aedb462c5165beb10831eaba53094f8c1aa8f74c1d7754c2744ceb0338
       byte_length: 71012
     source_revision: https://nvidia.github.io/Model-Optimizer/announcements/20260909-local-hessian.html
   - claim_index: 0
@@ -577513,21 +577513,21 @@
     locator: Table 1
     quote: Max scale 75.81 76.33 70.64 74.60 5.10 10.08 MSE scale 76.49 76.61 72.45 76.72 3.87 9.98
     quote_sha256: 1b5a42ad78e1c6053f074e8e50ed5ea7b7b5a2577203549b80a251688f1c0aee
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 5e58e02a8d18d10204614490234a28732fa1b8f1e988ed0209dff2f4d5d92530, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 6b7e60aedb462c5165beb10831eaba53094f8c1aa8f74c1d7754c2744ceb0338, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://nvidia.github.io/Model-Optimizer/pr-preview/pr-2570/announcements/local-hessian.html
       requested_url: https://nvidia.github.io/Model-Optimizer/announcements/20260909-local-hessian.html
       effective_url: https://nvidia.github.io/Model-Optimizer/announcements/20260909-local-hessian.html
-      retrieved_at_utc: '2026-12-06T10:39:12.895159Z'
+      retrieved_at_utc: '2026-12-07T11:34:03.532849Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:5e58e02a8d18d10204614490234a28732fa1b8f1e988ed0209dff2f4d5d92530
-      relative_path: sha256/5e/5e58e02a8d18d10204614490234a28732fa1b8f1e988ed0209dff2f4d5d92530.raw
-      raw_sha256: 5e58e02a8d18d10204614490234a28732fa1b8f1e988ed0209dff2f4d5d92530
+      snapshot_id: sha256:6b7e60aedb462c5165beb10831eaba53094f8c1aa8f74c1d7754c2744ceb0338
+      relative_path: sha256/6b/6b7e60aedb462c5165beb10831eaba53094f8c1aa8f74c1d7754c2744ceb0338.raw
+      raw_sha256: 6b7e60aedb462c5165beb10831eaba53094f8c1aa8f74c1d7754c2744ceb0338
       byte_length: 71012
     source_revision: https://nvidia.github.io/Model-Optimizer/announcements/20260909-local-hessian.html
   - claim_index: 1
@@ -577535,21 +577535,21 @@
     locator: Table 1
     quote: Local-Hessian scale 76.81 76.50 71.19 80.89 3.10 9.90
     quote_sha256: d560fe011732e128c93eaa201b42d8c462f63803c8f7dfd11adbb2a1151b2bb6
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 5e58e02a8d18d10204614490234a28732fa1b8f1e988ed0209dff2f4d5d92530, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 6b7e60aedb462c5165beb10831eaba53094f8c1aa8f74c1d7754c2744ceb0338, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://nvidia.github.io/Model-Optimizer/pr-preview/pr-2570/announcements/local-hessian.html
       requested_url: https://nvidia.github.io/Model-Optimizer/announcements/20260909-local-hessian.html
       effective_url: https://nvidia.github.io/Model-Optimizer/announcements/20260909-local-hessian.html
-      retrieved_at_utc: '2026-12-06T10:39:12.895159Z'
+      retrieved_at_utc: '2026-12-07T11:34:03.532849Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:5e58e02a8d18d10204614490234a28732fa1b8f1e988ed0209dff2f4d5d92530
-      relative_path: sha256/5e/5e58e02a8d18d10204614490234a28732fa1b8f1e988ed0209dff2f4d5d92530.raw
-      raw_sha256: 5e58e02a8d18d10204614490234a28732fa1b8f1e988ed0209dff2f4d5d92530
+      snapshot_id: sha256:6b7e60aedb462c5165beb10831eaba53094f8c1aa8f74c1d7754c2744ceb0338
+      relative_path: sha256/6b/6b7e60aedb462c5165beb10831eaba53094f8c1aa8f74c1d7754c2744ceb0338.raw
+      raw_sha256: 6b7e60aedb462c5165beb10831eaba53094f8c1aa8f74c1d7754c2744ceb0338
       byte_length: 71012
     source_revision: https://nvidia.github.io/Model-Optimizer/announcements/20260909-local-hessian.html
   - claim_index: 1
@@ -577557,21 +577557,21 @@
     locator: Table 1 caption
     quote: All layers except the final output layer ( lm_head ) use NVFP4 weight and activation quantization (W4A4).
     quote_sha256: 581c117313040a05b87db68624f27f489a887ebe2b65f04050d045c26b60155c
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 5e58e02a8d18d10204614490234a28732fa1b8f1e988ed0209dff2f4d5d92530, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 6b7e60aedb462c5165beb10831eaba53094f8c1aa8f74c1d7754c2744ceb0338, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://nvidia.github.io/Model-Optimizer/pr-preview/pr-2570/announcements/local-hessian.html
       requested_url: https://nvidia.github.io/Model-Optimizer/announcements/20260909-local-hessian.html
       effective_url: https://nvidia.github.io/Model-Optimizer/announcements/20260909-local-hessian.html
-      retrieved_at_utc: '2026-12-06T10:39:12.895159Z'
+      retrieved_at_utc: '2026-12-07T11:34:03.532849Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:5e58e02a8d18d10204614490234a28732fa1b8f1e988ed0209dff2f4d5d92530
-      relative_path: sha256/5e/5e58e02a8d18d10204614490234a28732fa1b8f1e988ed0209dff2f4d5d92530.raw
-      raw_sha256: 5e58e02a8d18d10204614490234a28732fa1b8f1e988ed0209dff2f4d5d92530
+      snapshot_id: sha256:6b7e60aedb462c5165beb10831eaba53094f8c1aa8f74c1d7754c2744ceb0338
+      relative_path: sha256/6b/6b7e60aedb462c5165beb10831eaba53094f8c1aa8f74c1d7754c2744ceb0338.raw
+      raw_sha256: 6b7e60aedb462c5165beb10831eaba53094f8c1aa8f74c1d7754c2744ceb0338
       byte_length: 71012
     source_revision: https://nvidia.github.io/Model-Optimizer/announcements/20260909-local-hessian.html
   - claim_index: 1
@@ -577579,21 +577579,21 @@
     locator: GPTQ note
     quote: Local-Hessian + GPTQ scored below Local-Hessian alone
     quote_sha256: 2738f5caf12cd6ef23b79bdcbcab6bf20ee6fc9caccba61edba6f6a36dbb31e1
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 5e58e02a8d18d10204614490234a28732fa1b8f1e988ed0209dff2f4d5d92530, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 6b7e60aedb462c5165beb10831eaba53094f8c1aa8f74c1d7754c2744ceb0338, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://nvidia.github.io/Model-Optimizer/pr-preview/pr-2570/announcements/local-hessian.html
       requested_url: https://nvidia.github.io/Model-Optimizer/announcements/20260909-local-hessian.html
       effective_url: https://nvidia.github.io/Model-Optimizer/announcements/20260909-local-hessian.html
-      retrieved_at_utc: '2026-12-06T10:39:12.895159Z'
+      retrieved_at_utc: '2026-12-07T11:34:03.532849Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:5e58e02a8d18d10204614490234a28732fa1b8f1e988ed0209dff2f4d5d92530
-      relative_path: sha256/5e/5e58e02a8d18d10204614490234a28732fa1b8f1e988ed0209dff2f4d5d92530.raw
-      raw_sha256: 5e58e02a8d18d10204614490234a28732fa1b8f1e988ed0209dff2f4d5d92530
+      snapshot_id: sha256:6b7e60aedb462c5165beb10831eaba53094f8c1aa8f74c1d7754c2744ceb0338
+      relative_path: sha256/6b/6b7e60aedb462c5165beb10831eaba53094f8c1aa8f74c1d7754c2744ceb0338.raw
+      raw_sha256: 6b7e60aedb462c5165beb10831eaba53094f8c1aa8f74c1d7754c2744ceb0338
       byte_length: 71012
     source_revision: https://nvidia.github.io/Model-Optimizer/announcements/20260909-local-hessian.html
   - claim_index: 2
@@ -577601,21 +577601,21 @@
     locator: Using Local-Hessian
     quote: calib_size 512 \ --calib_seq 2048
     quote_sha256: 2bcfd281599c84a3445f6d52f9f5684793d3c7f50a5f4397e94614517f3a3308
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 5e58e02a8d18d10204614490234a28732fa1b8f1e988ed0209dff2f4d5d92530, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 6b7e60aedb462c5165beb10831eaba53094f8c1aa8f74c1d7754c2744ceb0338, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://nvidia.github.io/Model-Optimizer/pr-preview/pr-2570/announcements/local-hessian.html
       requested_url: https://nvidia.github.io/Model-Optimizer/announcements/20260909-local-hessian.html
       effective_url: https://nvidia.github.io/Model-Optimizer/announcements/20260909-local-hessian.html
-      retrieved_at_utc: '2026-12-06T10:39:12.895159Z'
+      retrieved_at_utc: '2026-12-07T11:34:03.532849Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:5e58e02a8d18d10204614490234a28732fa1b8f1e988ed0209dff2f4d5d92530
-      relative_path: sha256/5e/5e58e02a8d18d10204614490234a28732fa1b8f1e988ed0209dff2f4d5d92530.raw
-      raw_sha256: 5e58e02a8d18d10204614490234a28732fa1b8f1e988ed0209dff2f4d5d92530
+      snapshot_id: sha256:6b7e60aedb462c5165beb10831eaba53094f8c1aa8f74c1d7754c2744ceb0338
+      relative_path: sha256/6b/6b7e60aedb462c5165beb10831eaba53094f8c1aa8f74c1d7754c2744ceb0338.raw
+      raw_sha256: 6b7e60aedb462c5165beb10831eaba53094f8c1aa8f74c1d7754c2744ceb0338
       byte_length: 71012
     source_revision: https://nvidia.github.io/Model-Optimizer/announcements/20260909-local-hessian.html
   - claim_index: 2
@@ -577623,21 +577623,21 @@
     locator: Next steps
     quote: Many experts in a sparse MoE see very little calibration data.
     quote_sha256: e7c9a5691396423613ea436a648e9545b65d146a66ebe1dacb6c4c92217958f5
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 5e58e02a8d18d10204614490234a28732fa1b8f1e988ed0209dff2f4d5d92530, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 6b7e60aedb462c5165beb10831eaba53094f8c1aa8f74c1d7754c2744ceb0338, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://nvidia.github.io/Model-Optimizer/pr-preview/pr-2570/announcements/local-hessian.html
       requested_url: https://nvidia.github.io/Model-Optimizer/announcements/20260909-local-hessian.html
       effective_url: https://nvidia.github.io/Model-Optimizer/announcements/20260909-local-hessian.html
-      retrieved_at_utc: '2026-12-06T10:39:12.895159Z'
+      retrieved_at_utc: '2026-12-07T11:34:03.532849Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:5e58e02a8d18d10204614490234a28732fa1b8f1e988ed0209dff2f4d5d92530
-      relative_path: sha256/5e/5e58e02a8d18d10204614490234a28732fa1b8f1e988ed0209dff2f4d5d92530.raw
-      raw_sha256: 5e58e02a8d18d10204614490234a28732fa1b8f1e988ed0209dff2f4d5d92530
+      snapshot_id: sha256:6b7e60aedb462c5165beb10831eaba53094f8c1aa8f74c1d7754c2744ceb0338
+      relative_path: sha256/6b/6b7e60aedb462c5165beb10831eaba53094f8c1aa8f74c1d7754c2744ceb0338.raw
+      raw_sha256: 6b7e60aedb462c5165beb10831eaba53094f8c1aa8f74c1d7754c2744ceb0338
       byte_length: 71012
     source_revision: https://nvidia.github.io/Model-Optimizer/announcements/20260909-local-hessian.html
   - claim_index: 3
@@ -578262,154 +578262,154 @@
     locator: App B.4.1
     quote: All experiments use LongCat-Flash-Lite, a 68.5B-parameter MoE model with 31.4B parameters in n n -gram embeddings
     quote_sha256: 4f9cccd375b8dab967af04f31ff312e7c0652930e823570604f0327162d9db2c
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: c769ef72463657ad492c407251da3c1e30bd2fa955a1f2bc8a10f1a827cf9a91, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: b9c05ed1bd2047e2186ef2e9f8b2365075eb41b521ac5bf1483dc15b5e7b087f, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://arxiv.org/abs/2610.10533v1
       requested_url: https://arxiv.org/html/2610.10533v1
       effective_url: https://arxiv.org/html/2610.10533v1
-      retrieved_at_utc: '2026-12-06T10:38:34.508171Z'
+      retrieved_at_utc: '2026-12-07T11:34:15.647535Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:c769ef72463657ad492c407251da3c1e30bd2fa955a1f2bc8a10f1a827cf9a91
-      relative_path: sha256/c7/c769ef72463657ad492c407251da3c1e30bd2fa955a1f2bc8a10f1a827cf9a91.raw
-      raw_sha256: c769ef72463657ad492c407251da3c1e30bd2fa955a1f2bc8a10f1a827cf9a91
-      byte_length: 847133
+      snapshot_id: sha256:b9c05ed1bd2047e2186ef2e9f8b2365075eb41b521ac5bf1483dc15b5e7b087f
+      relative_path: sha256/b9/b9c05ed1bd2047e2186ef2e9f8b2365075eb41b521ac5bf1483dc15b5e7b087f.raw
+      raw_sha256: b9c05ed1bd2047e2186ef2e9f8b2365075eb41b521ac5bf1483dc15b5e7b087f
+      byte_length: 846988
     source_revision: https://arxiv.org/html/2610.10533v1
   - claim_index: 1
     kind: page-and-quote
     locator: App B.4.1
     quote: The main CounterFact and ZsRE experiments apply 2,000 edits in batches of 100
     quote_sha256: 58d1ebf39d6704322b06cf3206abeff06b6fa0d853f9bb1498c18e090f6ab66b
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: c769ef72463657ad492c407251da3c1e30bd2fa955a1f2bc8a10f1a827cf9a91, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: b9c05ed1bd2047e2186ef2e9f8b2365075eb41b521ac5bf1483dc15b5e7b087f, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://arxiv.org/abs/2610.10533v1
       requested_url: https://arxiv.org/html/2610.10533v1
       effective_url: https://arxiv.org/html/2610.10533v1
-      retrieved_at_utc: '2026-12-06T10:38:34.508171Z'
+      retrieved_at_utc: '2026-12-07T11:34:15.647535Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:c769ef72463657ad492c407251da3c1e30bd2fa955a1f2bc8a10f1a827cf9a91
-      relative_path: sha256/c7/c769ef72463657ad492c407251da3c1e30bd2fa955a1f2bc8a10f1a827cf9a91.raw
-      raw_sha256: c769ef72463657ad492c407251da3c1e30bd2fa955a1f2bc8a10f1a827cf9a91
-      byte_length: 847133
+      snapshot_id: sha256:b9c05ed1bd2047e2186ef2e9f8b2365075eb41b521ac5bf1483dc15b5e7b087f
+      relative_path: sha256/b9/b9c05ed1bd2047e2186ef2e9f8b2365075eb41b521ac5bf1483dc15b5e7b087f.raw
+      raw_sha256: b9c05ed1bd2047e2186ef2e9f8b2365075eb41b521ac5bf1483dc15b5e7b087f
+      byte_length: 846988
     source_revision: https://arxiv.org/html/2610.10533v1
   - claim_index: 2
     kind: page-and-quote
     locator: Sec 4.2
     quote: EngramEdit achieves similar Efficacy to MoEEdit and MFT-S but much higher Generalization
     quote_sha256: eef3c743587cf14d3473143bd386099b33ed66f8d59dd2d7e0f460b7ba0fc2ac
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: c769ef72463657ad492c407251da3c1e30bd2fa955a1f2bc8a10f1a827cf9a91, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: b9c05ed1bd2047e2186ef2e9f8b2365075eb41b521ac5bf1483dc15b5e7b087f, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://arxiv.org/abs/2610.10533v1
       requested_url: https://arxiv.org/html/2610.10533v1
       effective_url: https://arxiv.org/html/2610.10533v1
-      retrieved_at_utc: '2026-12-06T10:38:34.508171Z'
+      retrieved_at_utc: '2026-12-07T11:34:15.647535Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:c769ef72463657ad492c407251da3c1e30bd2fa955a1f2bc8a10f1a827cf9a91
-      relative_path: sha256/c7/c769ef72463657ad492c407251da3c1e30bd2fa955a1f2bc8a10f1a827cf9a91.raw
-      raw_sha256: c769ef72463657ad492c407251da3c1e30bd2fa955a1f2bc8a10f1a827cf9a91
-      byte_length: 847133
+      snapshot_id: sha256:b9c05ed1bd2047e2186ef2e9f8b2365075eb41b521ac5bf1483dc15b5e7b087f
+      relative_path: sha256/b9/b9c05ed1bd2047e2186ef2e9f8b2365075eb41b521ac5bf1483dc15b5e7b087f.raw
+      raw_sha256: b9c05ed1bd2047e2186ef2e9f8b2365075eb41b521ac5bf1483dc15b5e7b087f
+      byte_length: 846988
     source_revision: https://arxiv.org/html/2610.10533v1
   - claim_index: 3
     kind: page-and-quote
     locator: Sec 4.3
     quote: EngramEdit retains over 96% of its pre-edit mean F1 after 5,000 sequential edits
     quote_sha256: b522278aa74037634e2dc25366e40ddb8d73caa127dad8fef20c64b9348c17b9
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: c769ef72463657ad492c407251da3c1e30bd2fa955a1f2bc8a10f1a827cf9a91, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: b9c05ed1bd2047e2186ef2e9f8b2365075eb41b521ac5bf1483dc15b5e7b087f, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://arxiv.org/abs/2610.10533v1
       requested_url: https://arxiv.org/html/2610.10533v1
       effective_url: https://arxiv.org/html/2610.10533v1
-      retrieved_at_utc: '2026-12-06T10:38:34.508171Z'
+      retrieved_at_utc: '2026-12-07T11:34:15.647535Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:c769ef72463657ad492c407251da3c1e30bd2fa955a1f2bc8a10f1a827cf9a91
-      relative_path: sha256/c7/c769ef72463657ad492c407251da3c1e30bd2fa955a1f2bc8a10f1a827cf9a91.raw
-      raw_sha256: c769ef72463657ad492c407251da3c1e30bd2fa955a1f2bc8a10f1a827cf9a91
-      byte_length: 847133
+      snapshot_id: sha256:b9c05ed1bd2047e2186ef2e9f8b2365075eb41b521ac5bf1483dc15b5e7b087f
+      relative_path: sha256/b9/b9c05ed1bd2047e2186ef2e9f8b2365075eb41b521ac5bf1483dc15b5e7b087f.raw
+      raw_sha256: b9c05ed1bd2047e2186ef2e9f8b2365075eb41b521ac5bf1483dc15b5e7b087f
+      byte_length: 846988
     source_revision: https://arxiv.org/html/2610.10533v1
   - claim_index: 3
     kind: page-and-quote
     locator: App B.1
     quote: We use 100 examples per task; none are included in the edit requests.
     quote_sha256: 3af92bf410e029fbb98606a7b283c1bc4dc380f2bc24241cd5621e3493f17cbe
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: c769ef72463657ad492c407251da3c1e30bd2fa955a1f2bc8a10f1a827cf9a91, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: b9c05ed1bd2047e2186ef2e9f8b2365075eb41b521ac5bf1483dc15b5e7b087f, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://arxiv.org/abs/2610.10533v1
       requested_url: https://arxiv.org/html/2610.10533v1
       effective_url: https://arxiv.org/html/2610.10533v1
-      retrieved_at_utc: '2026-12-06T10:38:34.508171Z'
+      retrieved_at_utc: '2026-12-07T11:34:15.647535Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:c769ef72463657ad492c407251da3c1e30bd2fa955a1f2bc8a10f1a827cf9a91
-      relative_path: sha256/c7/c769ef72463657ad492c407251da3c1e30bd2fa955a1f2bc8a10f1a827cf9a91.raw
-      raw_sha256: c769ef72463657ad492c407251da3c1e30bd2fa955a1f2bc8a10f1a827cf9a91
-      byte_length: 847133
+      snapshot_id: sha256:b9c05ed1bd2047e2186ef2e9f8b2365075eb41b521ac5bf1483dc15b5e7b087f
+      relative_path: sha256/b9/b9c05ed1bd2047e2186ef2e9f8b2365075eb41b521ac5bf1483dc15b5e7b087f.raw
+      raw_sha256: b9c05ed1bd2047e2186ef2e9f8b2365075eb41b521ac5bf1483dc15b5e7b087f
+      byte_length: 846988
     source_revision: https://arxiv.org/html/2610.10533v1
   - claim_index: 4
     kind: page-and-quote
     locator: App C.3.1
     quote: turns 5,228 of the 5,850 successful prompts into failures
     quote_sha256: 7e837533ce0d1a8289e06ef8f0b4dc2d1ef49f84064c8d98da1a984d1b0adc8c
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: c769ef72463657ad492c407251da3c1e30bd2fa955a1f2bc8a10f1a827cf9a91, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: b9c05ed1bd2047e2186ef2e9f8b2365075eb41b521ac5bf1483dc15b5e7b087f, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://arxiv.org/abs/2610.10533v1
       requested_url: https://arxiv.org/html/2610.10533v1
       effective_url: https://arxiv.org/html/2610.10533v1
-      retrieved_at_utc: '2026-12-06T10:38:34.508171Z'
+      retrieved_at_utc: '2026-12-07T11:34:15.647535Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:c769ef72463657ad492c407251da3c1e30bd2fa955a1f2bc8a10f1a827cf9a91
-      relative_path: sha256/c7/c769ef72463657ad492c407251da3c1e30bd2fa955a1f2bc8a10f1a827cf9a91.raw
-      raw_sha256: c769ef72463657ad492c407251da3c1e30bd2fa955a1f2bc8a10f1a827cf9a91
-      byte_length: 847133
+      snapshot_id: sha256:b9c05ed1bd2047e2186ef2e9f8b2365075eb41b521ac5bf1483dc15b5e7b087f
+      relative_path: sha256/b9/b9c05ed1bd2047e2186ef2e9f8b2365075eb41b521ac5bf1483dc15b5e7b087f.raw
+      raw_sha256: b9c05ed1bd2047e2186ef2e9f8b2365075eb41b521ac5bf1483dc15b5e7b087f
+      byte_length: 846988
     source_revision: https://arxiv.org/html/2610.10533v1
   - claim_index: 4
     kind: page-and-quote
     locator: App C.3.2
     quote: Overall, 92.24% of regressions accompany activation of updated embeddings.
     quote_sha256: 074612a22b9b9bb05f380086f1b9b9642908dc6abb2312bd7b5467b21e593d42
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: c769ef72463657ad492c407251da3c1e30bd2fa955a1f2bc8a10f1a827cf9a91, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: b9c05ed1bd2047e2186ef2e9f8b2365075eb41b521ac5bf1483dc15b5e7b087f, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://arxiv.org/abs/2610.10533v1
       requested_url: https://arxiv.org/html/2610.10533v1
       effective_url: https://arxiv.org/html/2610.10533v1
-      retrieved_at_utc: '2026-12-06T10:38:34.508171Z'
+      retrieved_at_utc: '2026-12-07T11:34:15.647535Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:c769ef72463657ad492c407251da3c1e30bd2fa955a1f2bc8a10f1a827cf9a91
-      relative_path: sha256/c7/c769ef72463657ad492c407251da3c1e30bd2fa955a1f2bc8a10f1a827cf9a91.raw
-      raw_sha256: c769ef72463657ad492c407251da3c1e30bd2fa955a1f2bc8a10f1a827cf9a91
-      byte_length: 847133
+      snapshot_id: sha256:b9c05ed1bd2047e2186ef2e9f8b2365075eb41b521ac5bf1483dc15b5e7b087f
+      relative_path: sha256/b9/b9c05ed1bd2047e2186ef2e9f8b2365075eb41b521ac5bf1483dc15b5e7b087f.raw
+      raw_sha256: b9c05ed1bd2047e2186ef2e9f8b2365075eb41b521ac5bf1483dc15b5e7b087f
+      byte_length: 846988
     source_revision: https://arxiv.org/html/2610.10533v1
   claim_corrections:
   - claim_index: 0
@@ -578496,21 +578496,21 @@
     quote: On AMD Instinct MI200 GPUs, the FP16 and BF16 V_DOT2 and MFMA matrix instructions flush input and output denormal
       values to zero.
     quote_sha256: 4273943dff687b644a401be014ab88f01e14996d5a0e83832a87972d4c033745
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: f367bad64b5dabbdd210b3508361a8af3d307eecae2db8bbb9c495ea7ab2f21b, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 4431f1fcf20bbdc98ecd985536da56d0f89f39c2673ad67e62994c981038d03f, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://docs.pytorch.org/docs/main/notes/numerical_accuracy.html
       requested_url: https://docs.pytorch.org/docs/main/notes/numerical_accuracy.html
       effective_url: https://docs.pytorch.org/docs/main/notes/numerical_accuracy.html
-      retrieved_at_utc: '2026-12-06T10:38:34.927415Z'
+      retrieved_at_utc: '2026-12-07T11:34:16.938781Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:f367bad64b5dabbdd210b3508361a8af3d307eecae2db8bbb9c495ea7ab2f21b
-      relative_path: sha256/f3/f367bad64b5dabbdd210b3508361a8af3d307eecae2db8bbb9c495ea7ab2f21b.raw
-      raw_sha256: f367bad64b5dabbdd210b3508361a8af3d307eecae2db8bbb9c495ea7ab2f21b
+      snapshot_id: sha256:4431f1fcf20bbdc98ecd985536da56d0f89f39c2673ad67e62994c981038d03f
+      relative_path: sha256/44/4431f1fcf20bbdc98ecd985536da56d0f89f39c2673ad67e62994c981038d03f.raw
+      raw_sha256: 4431f1fcf20bbdc98ecd985536da56d0f89f39c2673ad67e62994c981038d03f
       byte_length: 189934
     source_revision: https://docs.pytorch.org/docs/main/notes/numerical_accuracy.html
   - claim_index: 0
@@ -578518,21 +578518,21 @@
     locator: section MI200
     quote: FP32 and FP64 MFMA matrix instructions do not flush input and output denormal values to zero.
     quote_sha256: 5f871ce6cffe8067ae3a4e08f78e19e3b9290920c7de0ddb8d0352445c9dba04
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: f367bad64b5dabbdd210b3508361a8af3d307eecae2db8bbb9c495ea7ab2f21b, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 4431f1fcf20bbdc98ecd985536da56d0f89f39c2673ad67e62994c981038d03f, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://docs.pytorch.org/docs/main/notes/numerical_accuracy.html
       requested_url: https://docs.pytorch.org/docs/main/notes/numerical_accuracy.html
       effective_url: https://docs.pytorch.org/docs/main/notes/numerical_accuracy.html
-      retrieved_at_utc: '2026-12-06T10:38:34.927415Z'
+      retrieved_at_utc: '2026-12-07T11:34:16.938781Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:f367bad64b5dabbdd210b3508361a8af3d307eecae2db8bbb9c495ea7ab2f21b
-      relative_path: sha256/f3/f367bad64b5dabbdd210b3508361a8af3d307eecae2db8bbb9c495ea7ab2f21b.raw
-      raw_sha256: f367bad64b5dabbdd210b3508361a8af3d307eecae2db8bbb9c495ea7ab2f21b
+      snapshot_id: sha256:4431f1fcf20bbdc98ecd985536da56d0f89f39c2673ad67e62994c981038d03f
+      relative_path: sha256/44/4431f1fcf20bbdc98ecd985536da56d0f89f39c2673ad67e62994c981038d03f.raw
+      raw_sha256: 4431f1fcf20bbdc98ecd985536da56d0f89f39c2673ad67e62994c981038d03f
       byte_length: 189934
     source_revision: https://docs.pytorch.org/docs/main/notes/numerical_accuracy.html
   - claim_index: 1
@@ -578540,21 +578540,21 @@
     locator: section MI200
     quote: The affected instructions are only used by rocBLAS (GEMM) and MIOpen (convolution) kernels
     quote_sha256: aefad8d54da61291dd11f1ae1fa7efd07f009a8a1a92219e2f36ff603d5b7e0c
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: f367bad64b5dabbdd210b3508361a8af3d307eecae2db8bbb9c495ea7ab2f21b, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 4431f1fcf20bbdc98ecd985536da56d0f89f39c2673ad67e62994c981038d03f, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://docs.pytorch.org/docs/main/notes/numerical_accuracy.html
       requested_url: https://docs.pytorch.org/docs/main/notes/numerical_accuracy.html
       effective_url: https://docs.pytorch.org/docs/main/notes/numerical_accuracy.html
-      retrieved_at_utc: '2026-12-06T10:38:34.927415Z'
+      retrieved_at_utc: '2026-12-07T11:34:16.938781Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:f367bad64b5dabbdd210b3508361a8af3d307eecae2db8bbb9c495ea7ab2f21b
-      relative_path: sha256/f3/f367bad64b5dabbdd210b3508361a8af3d307eecae2db8bbb9c495ea7ab2f21b.raw
-      raw_sha256: f367bad64b5dabbdd210b3508361a8af3d307eecae2db8bbb9c495ea7ab2f21b
+      snapshot_id: sha256:4431f1fcf20bbdc98ecd985536da56d0f89f39c2673ad67e62994c981038d03f
+      relative_path: sha256/44/4431f1fcf20bbdc98ecd985536da56d0f89f39c2673ad67e62994c981038d03f.raw
+      raw_sha256: 4431f1fcf20bbdc98ecd985536da56d0f89f39c2673ad67e62994c981038d03f
       byte_length: 189934
     source_revision: https://docs.pytorch.org/docs/main/notes/numerical_accuracy.html
   - claim_index: 2
@@ -578562,21 +578562,21 @@
     locator: section MI200
     quote: Alternate implementations for BF16 operations are not provided
     quote_sha256: 226e5d5584436fb563cbe46bdea0781d42c81678062bacb8cba596fa2120e524
-    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: f367bad64b5dabbdd210b3508361a8af3d307eecae2db8bbb9c495ea7ab2f21b, found: true}
+    anchor_mark: {verifier: validate_intake.py/check-anchors/v1, source_raw_sha256: 4431f1fcf20bbdc98ecd985536da56d0f89f39c2673ad67e62994c981038d03f, found: true}
     located_by: human
     verified_by: research-intake/dec06-stage2
     source_artifact:
       entry_url: https://docs.pytorch.org/docs/main/notes/numerical_accuracy.html
       requested_url: https://docs.pytorch.org/docs/main/notes/numerical_accuracy.html
       effective_url: https://docs.pytorch.org/docs/main/notes/numerical_accuracy.html
-      retrieved_at_utc: '2026-12-06T10:38:34.927415Z'
+      retrieved_at_utc: '2026-12-07T11:34:16.938781Z'
       media_type: text/html
       extractor_id: vidya/machine_anchor-html-text/v1
       extractor_sha256: f2e5fa9126053893650aef5ea98dc77b76b5c1cf0eac89f8e043dd35e2661b92
       schema_version: 1
-      snapshot_id: sha256:f367bad64b5dabbdd210b3508361a8af3d307eecae2db8bbb9c495ea7ab2f21b
-      relative_path: sha256/f3/f367bad64b5dabbdd210b3508361a8af3d307eecae2db8bbb9c495ea7ab2f21b.raw
-      raw_sha256: f367bad64b5dabbdd210b3508361a8af3d307eecae2db8bbb9c495ea7ab2f21b
+      snapshot_id: sha256:4431f1fcf20bbdc98ecd985536da56d0f89f39c2673ad67e62994c981038d03f
+      relative_path: sha256/44/4431f1fcf20bbdc98ecd985536da56d0f89f39c2673ad67e62994c981038d03f.raw
+      raw_sha256: 4431f1fcf20bbdc98ecd985536da56d0f89f39c2673ad67e62994c981038d03f
       byte_length: 189934
     source_revision: https://docs.pytorch.org/docs/main/notes/numerical_accuracy.html
   claim_corrections:
