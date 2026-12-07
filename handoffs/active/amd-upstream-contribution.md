@@ -285,3 +285,7 @@ Produce a small technical brief for `ai_dev_program@amd.com` (project overview, 
 **Stop condition:** the immediate program ends at submission-ready evidence, one patch/issue and one publication/validation packet, or a documented bounded external blocker. Upstream review, merge and hardware access are not under agent control and are not required to claim that preparation is complete. Further rounds should be authorized/owned through the existing handoff structure. Track outcomes from real external responses rather than assuming success.
 
 **Next:** coordinator — run source and overlap preflight, dispatch AMD-UP-1 through AMD-UP-6 under current governance, select first upstream candidate on evidence. Do not change production.
+
+### Dec 7 2026 Research Intake — Monitors & Closures (Stage 4)
+
+- **K4 (2026-12-07 Dec 7 intake closure — INF-88 upstream overlap refresh, `intake-2962`, `3628`, `3633`, `3652`, `3659`):** Upstream merged `#33707` (3-op HC-post fusion) and `#32867` (CDNA2 DPP scan; `HIP-DPP-PREFIX-SUM-GFX90A-1` produces MI210 confirmation draft) and opened `#33953` (BF16 uint4 mmvf); AMD Repo2Reproduce (`2612.07445v1`, MI355X/MI325X) noted as ROCm collaboration context (`research/deep-dives/intake-20261207-dec7/d01-llamacpp-qwen4-hip-prs.md`, `d03-sks-weaveprofiler-repo2reproduce-tensorlean.md`).

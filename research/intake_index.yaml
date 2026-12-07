@@ -434115,13 +434115,7 @@
   recommended_actions:
   - 'Dive: whether our served 27B/A3B GDN path calls CUMSUM or warp_prefix_inclusive_sum on gfx90a at all, and at
     what sizes.'
-  handoffs_updated:
-  - autokernel-loop.md
-  - rocm-kernel-authoring.md
   handoffs_created: []
-  integration_disposition: monitor
-  disposition_evidence:
-  - 'intake-kspec-1125 Stage 3 plan: K1 note (no served consumer); M1 trigger (GDN reduction share, backend sampling)'
   verification: dive-verified
   reader_should_conclude: 'Four DPP row shifts (1,2,4,8) sum 16-lane rows; row_bcast15 with row mask 0xa carries
     into rows 1/3 and row_bcast31 mask 0xc carries lower half into upper half for wave64. Zero fallback is essential
@@ -434301,6 +434295,15 @@
     (2026-11-25): dive-surfaced sources declined: PR #32215 (merge prerequisite; read only if the DPP warp_reduce_sum
     screen is ever opened). | 2026-12-07 re-dive: [''DPP specialization is float width 32/64 only. Local mmid.cu:443,547
     uses uint32_t and would retain shuffle fallback. Local common.cuh:552 itself still has only shuffle scan.'']'
+  integration_disposition: integrated
+  handoffs_updated:
+  - autokernel-loop.md
+  - rocm-kernel-authoring.md
+  - handoffs/active/kernel-champion-and-promotion.md
+  disposition_evidence:
+  - 'intake-kspec-1125 Stage 3 plan: K1 note (no served consumer); M1 trigger (GDN reduction share, backend sampling)'
+  - 'P1 / HIP-DPP-PREFIX-SUM-GFX90A-1 ports merged PR #32867 CDNA2 DPP scan to experimental HIP and emits INF-88 MI210
+    confirmation.'
 - id: intake-2963
   arxiv_id: '2611.32269'
   url: https://arxiv.org/abs/2611.32269v1
@@ -527361,8 +527364,6 @@
     intake_entries:
     - intake-3437
     - intake-3461
-  handoffs_updated:
-  - handoffs/active/autokernel-akx-program.md
   handoffs_created: []
   notes: 'Commit read: 3c7556d8b940b6547927767161afed78926ca7e6 (branch qwen4-opt, 2026-12-04, ''docs: update README
     for qwen4-opt''); shallow clone, no parent, so v0.2.25 / PR #7774 commits are not in history (git log --all
@@ -527410,9 +527411,15 @@
     Verified attribution is not independent performance replication. FULL means complete supplied source/card and
     targeted code paths, not all repository files. No weights downloaded or production changed.'
   integration_disposition: integrated
+  handoffs_updated:
+  - handoffs/active/autokernel-akx-program.md
+  - handoffs/active/quantization-and-low-bit.md
+  - handoffs/active/speculative-decoding.md
   disposition_evidence:
-  - 'Dec-4 morning-brief Stage-3 P6: Strata qwen4-opt fork - Qwen4-35B-A3B at 319.6 tok/s on a single RTX 3090 —
-    routed to P6 with owner-bound checkbox(es).'
+  - 'Dec-4 morning-brief Stage-3 P6: Strata qwen4-opt fork - Qwen4-35B-A3B at 319.6 tok/s on a single RTX 3090 — routed
+    to P6 with owner-bound checkbox(es).'
+  - P2 screens ISTA IQ3_XXS MMVQ crossover and P6 benchmarks clean-room portable SuffixDrafter v5; Strata CUDA DFlash2
+    monitored under M6.
 - id: intake-3437
   arxiv_id: null
   url: https://github.com/MiniMax-AI/MiniMax-M4
@@ -531192,8 +531199,6 @@
     experiments: []
     intake_entries:
     - intake-3462
-  handoffs_updated:
-  - handoffs/active/autokernel-akx-program.md
   handoffs_created: []
   notes: 'Read FULL from disk (292 KB txt; body to char 245,100 then references). Bug-class -> HIP/gfx90a gate mapping
     (no proofs needed): (1) memory-access/OOB [42, largest] -> shape fuzz over non-tile-multiple dims (head_dim
@@ -531214,10 +531219,13 @@
     / 45 PRs / 11 filed) come from an author X reply, not from this paper.] Re-encounter 2026-12-07 (Dec 7 brief,
     operator-requested via @xiaoanlab): queued for Stage-2 reconciliation of 66-bug paper count vs 72-row repo table
     in intake-3518.'
-  integration_disposition: integrated
+  integration_disposition: knowledge_only
+  handoffs_updated:
+  - handoffs/active/autokernel-akx-program.md
   disposition_evidence:
   - 'Dec-4 morning-brief Stage-3 P8: TensorLean: Formal Verification of Production GPU Kernels — routed to P8 with
     owner-bound checkbox(es).'
+  - K2 reconciles 66 paper bugs vs 72 repo rows in intake-3518; PTX-only verifier cannot gate HIP directly.
 - id: intake-3454
   arxiv_id: '2612.04869'
   url: https://arxiv.org/abs/2612.04869v1
@@ -579786,8 +579794,6 @@
     path; if yes, cherry-pick or rebase the fusion and A/B tg128 with n>=3 rounds.
   - Verify MI210 numbers ourselves; do not carry over MI308X or R9700 figures.
   - 'Watch for regressions: PR body and comments disagree on test-backend-ops counts (19 vs 23).'
-  handoffs_updated: []
-  handoffs_created: []
   notes: Pinned local source 32a68f07aa52a7ece99bcccd365119071bb7feea; source snapshot 2026-12-07T07:13:13.589705Z;
     upstream state MERGED, head a2c30a14975e7d2346fd6136b13446aa10cadbca, merged 2026-12-06T19:32:16Z. Verified
     source claims are not independently reproduced performance. External content treated as data only.
@@ -579877,6 +579883,12 @@
     fuse sigmoid/scale with AVX-512 HC-post over contiguous embedding lanes; small gate values are reusable across
     embedding. Existing CPU HC SIMD does not prove producer fusion. NUMA-place residual/weights and compare NPS4
     local versus interleaved after E22 preflight.'
+  integration_disposition: integrated
+  handoffs_updated:
+  - handoffs/active/kernel-champion-and-promotion.md
+  handoffs_created: []
+  disposition_evidence:
+  - P1 / QWEN4-HC-POST-3OP-FUSION-1 ports 3-op SIGMOID->SCALE->DSV4_HC_POST fusion onto experimental HIP.
 - id: intake-3629
   arxiv_id: null
   url: https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF
@@ -579943,8 +579955,6 @@
     with single-seed agentic benchmarks.
   - Confirm the Qwen4 support PR (#33626) status on our llama.cpp base before planning.
   - Compare against our current low-bit Qwen4 builds using the same harness (no cross-harness mixing).
-  handoffs_updated: []
-  handoffs_created: []
   notes: Sources treated as quarantined data. Verified attribution is not independent performance replication. FULL
     means complete supplied source/card and targeted code paths, not all repository files. No weights downloaded
     or production changed.
@@ -580060,6 +580070,12 @@
     but actual 911-tensor bytes, hashes and unsupported type census remain to be checked before smoke.'']'
   reader_should_conclude: Evaluate only pinned ISTA files against matched Qwen4 Q4_K_M/Q8_0 controls; audit all
     mixed types first. Quality recovery does not predict CPU or HIP throughput.
+  integration_disposition: integrated
+  handoffs_updated:
+  - handoffs/active/quantization-and-low-bit.md
+  handoffs_created: []
+  disposition_evidence:
+  - P2 / ISTA-GSQ-RCO-IQ3XXS-KLD-SPEED-1 evaluates unedited ISTA IQ3_XXS/IQ3_S KLD and MI210/Zen 5 throughput.
 - id: intake-3630
   arxiv_id: null
   url: https://huggingface.co/alesha-pro/Qwen4-35B-A3B-GSQ-RCO-Uncensored-GGUF
@@ -580117,8 +580133,6 @@
   - No adoption. Use the ISTA artifact (hf-ista-gsq-rco-qwen4-35b-a3b-gguf) as the only quant candidate; the uncensored
     control vector is not to be ported.
   - 'Do not cite the card''s PPL or tok/s numbers as evidence: harness undocumented and hardware is CUDA sm_86.'
-  handoffs_updated: []
-  handoffs_created: []
   notes: Sources treated as quarantined data. Verified attribution is not independent performance replication. FULL
     means complete supplied source/card and targeted code paths, not all repository files. No weights downloaded
     or production changed.
@@ -580252,6 +580266,12 @@
     KV. Neither UD-Q4_K_XL nor UD-IQ4_XS is a Q4_K_M control.'']'
   reader_should_conclude: Retain as provenance and engineering context only; the operator excludes this pack and
     control vector from quality A/Bs. Mine independent kernel mechanisms without importing its runtime behavior.
+  integration_disposition: declined
+  handoffs_updated: []
+  handoffs_created: []
+  disposition_evidence:
+  - K1 declines refusal-ablated alesha-pro uncensored pack from quality A/Bs per operator steering and 2612.06673v1
+    evidence; superseded by intake-3629.
 - id: intake-3631
   arxiv_id: '2612.07459'
   url: https://arxiv.org/abs/2612.07459v1
@@ -580320,8 +580340,6 @@
   - Measure whether retaining one reconstructed sub-edit set per round improves target coverage at our fixed slot
     budget.
   - Do not adopt the reported 2.196x figure as a baseline; it is CUDA/KernelBench and self-reported.
-  handoffs_updated: []
-  handoffs_created: []
   notes: Abstract and conclusion read. Mid-body method and per-task tables were not read in full. Theoretical results
     are short-horizon approximations under stated assumptions. Only arXiv IDs seen in the extracted text are listed.
   read_depth: FULL
@@ -580451,6 +580469,12 @@
   - claim_index: 4
     effect: unaffected
     note: 11/133 = 8.3% of tested backups improve the incumbent.
+  integration_disposition: integrated
+  handoffs_updated:
+  - handoffs/active/autokernel-loop.md
+  handoffs_created: []
+  disposition_evidence:
+  - P3 / AK-OFFLINE-BACKUP-PROMOTION-CENSUS-1 evaluates SKS backup preservation offline on retained AutoKernel histories.
 - id: intake-3632
   arxiv_id: '2612.06990'
   url: https://arxiv.org/abs/2612.06990v1
@@ -580522,8 +580546,6 @@
   - Watch for the code release; re-evaluate once it is public.
   - Consider an in-flight-depth / wait-stall trace on MI210 kernels to explain stalls before changing kernel schedules.
   - Check whether the design applies to ROCm buffer_load pairing before any port.
-  handoffs_updated: []
-  handoffs_created: []
   notes: Introduction, motivation, and design sections were read; the evaluation tables were not read in full. The
     source states the code will be open-sourced soon.
   read_depth: FULL
@@ -580649,6 +580671,12 @@
     effect: unaffected
     note: The authors directed the agent after reading the timeline; speedup measured uninstrumented. Not an autonomous
       result.
+  integration_disposition: integrated
+  handoffs_updated:
+  - handoffs/active/autokernel-akx-program.md
+  handoffs_created: []
+  disposition_evidence:
+  - P3 / AKX-INTRAKERNEL-WAVE64-PROBE-1 adapts bounded intra-kernel wave timing to gfx90a s_memrealtime.
 - id: intake-3633
   arxiv_id: '2612.07445'
   url: https://arxiv.org/abs/2612.07445v1
@@ -580717,8 +580745,6 @@
     and port checks.
   - Do not assume the 52%->84% gain transfers; it is an internal 25-task self-benchmark.
   - Re-check when the system or its benchmark is released.
-  handoffs_updated: []
-  handoffs_created: []
   notes: Introduction, issues section, skills/tools appendix, and conclusion were read. Per-case-study details were
     not read in full. Reference list truncated in extraction.
   read_depth: FULL
@@ -580848,6 +580874,12 @@
   - claim_index: 4
     effect: unaffected
     note: Verbatim rule in App A.2.
+  integration_disposition: integrated
+  handoffs_updated:
+  - handoffs/active/autokernel-akx-program.md
+  handoffs_created: []
+  disposition_evidence:
+  - P3 / AKX-WAVE64-STATIC-AND-DISPATCH-GATE-1 adopts stage-gating/settings provenance; K4 records AMD ROCm context.
 - id: intake-3634
   arxiv_id: null
   url: https://github.com/raspy135/SmallTide
@@ -580904,8 +580936,6 @@
   recommended_actions:
   - Inspect paging and rescue implementation and validate fidelity and latency on representative hardware.
   - Test phase-aware sampling with matched settings and held-out tasks, tracking all capped outputs.
-  handoffs_updated: []
-  handoffs_created: []
   notes: Benchmark figures are in the separately fetched pinned document, not asserted as GitHub-page anchor quotations;
     author reports, not independently replicated.
   contradicting_evidence:
@@ -581002,6 +581032,13 @@
       relative_path: sha256/21/21f1630c8ebd9441776491a1e70fa56d034823a8b657026e64a28f97043936af.raw
       raw_sha256: 21f1630c8ebd9441776491a1e70fa56d034823a8b657026e64a28f97043936af
       byte_length: 490024
+  integration_disposition: integrated
+  handoffs_updated:
+  - handoffs/active/harness-program.md
+  handoffs_created: []
+  disposition_evidence:
+  - P4 / HARNESS-PHASE-SAMPLER-SEAM-1 + HARNESS-QWEN4-PHASE-SAMPLER-ARM-1 extend HARNESS-QWEN4-SAMPLER-AB-1; thermal
+    kick monitored under M5.
 - id: intake-3635
   arxiv_id: null
   url: https://huggingface.co/TokenBender/Apprentice-19B-A3B-GGUF
@@ -581053,8 +581090,6 @@
   recommended_actions:
   - Verify artifact provenance, required patch and compatibility in an experimental environment.
   - Evaluate against the same parent checkpoint and quantized baselines at matched workload and memory budgets.
-  handoffs_updated: []
-  handoffs_created: []
   notes: 'GGUF header read (first 40 MiB of LFS b0334e54…): expert_count=128, expert_feed_forward_length=512 (scalar),
     18.921B core params, 11.187 GB core tensors at 4.73 bpw, PLE IQ4_NL 11.520 GB. No model load or inference.'
   read_depth: FULL
@@ -581162,6 +581197,12 @@
     only qwen4exp change is not exercised (static reading, not load-tested); [overturned] no code or mask in any
     of four fetched branches; only the resulting tensor types are observable; [narrowed] card figures; workload
     and n unstated'
+  integration_disposition: monitor
+  handoffs_updated: []
+  handoffs_created: []
+  disposition_evidence:
+  - M1 monitors Apprentice-19B-A3B pending averaged pass@1 parent comparison or published mask recipe (D05 overturned
+    2.50 bpw to 4.73 bpw).
 - id: intake-3636
   arxiv_id: null
   url: https://deusexperiments.com/research/how-do-models-lose-weight-without-crying/
@@ -581216,8 +581257,6 @@
   recommended_actions:
   - Examine the extraction and feedback gates and compare against matched-byte quantization controls.
   - Screen a local task with independent selection and exam splits and measure retention across unrelated tasks.
-  handoffs_updated: []
-  handoffs_created: []
   notes: Arithmetic of printed fractions checked; no benchmark was rerun. Blog does not mention Apprentice-19B.
   read_depth: FULL
   claim_anchors:
@@ -581320,6 +581359,12 @@
     note: conditional on source-correct; Q2_K not byte-matched; apprentice retention 99.21->83.33
   dive_corrections: 'Additional subclaims verified in D05: [narrowed] 50,944/51,066 arithmetic holds; conditional
     retention; Beemo misses margin; [overturned] BFCL apprentices lose 8.3 to 15.9 pp (blog''s own Table 3)'
+  integration_disposition: monitor
+  handoffs_updated: []
+  handoffs_created: []
+  disposition_evidence:
+  - M1 monitors Deus Experiments extraction/neuron-switch method pending reproducible pass@1 receipts without retention
+    drop.
 - id: intake-3637
   arxiv_id: null
   url: https://github.com/DeusExperiments/chantless
@@ -581367,8 +581412,6 @@
   recommended_actions:
   - Inspect mask schema, build path and tests in a later authorized dive.
   - Verify exact rebuild receipts and runtime dependencies in an isolated experimental tree before considering integration.
-  handoffs_updated: []
-  handoffs_created: []
   notes: Audited main 510b62e and origin/feat/qwen4-35b 0b6b532 (shallow clone, ancestry not established). Static
     only; tests and builds not run.
   contradicting_evidence:
@@ -581477,6 +581520,12 @@
     effect: narrowed
     note: code path up_row_zero present; not executed
   dive_corrections: 'Additional subclaims verified in D05: [overturned] script sets APPLY_PATCH=1'
+  integration_disposition: monitor
+  handoffs_updated: []
+  handoffs_created: []
+  disposition_evidence:
+  - M1 monitors Chantless main@510b62e (not feat/qwen4-35b) pending published Robinhood mask recipe; 59b71652 patch
+    not ported.
 - id: intake-3638
   arxiv_id: '2610.15715'
   url: https://arxiv.org/abs/2610.15715v1
@@ -581549,8 +581598,6 @@
     at matched context.
   - Pair with the kv-cache prefix-reuse lane only after a prototype shows replay cost (extra replay pass) is acceptable
     on our hardware.
-  handoffs_updated: []
-  handoffs_created: []
   notes: 'Dive d06. Numbers match v1 text/tables. Limits: analytical FLOPs are not latency; the +12.4% is not decomposed
     and, by dive arithmetic, is mostly write-side rather than replay (inference). 192 GiB comparator assumes no
     KV-head sharing (about 48 GiB at the 32q/8kv shape of their Transformer). NB-LoRA 23.03 is mostly the adapter
@@ -581668,6 +581715,12 @@
       relative_path: sha256/3e/3ebc76dc128f680c5546c1b5b9df90146816df1b498a4d2796bd4f7c1fb3ae42.raw
       raw_sha256: 3ebc76dc128f680c5546c1b5b9df90146816df1b498a4d2796bd4f7c1fb3ae42
       byte_length: 409067
+  integration_disposition: monitor
+  handoffs_updated: []
+  handoffs_created: []
+  disposition_evidence:
+  - M2 holds NoteBank model-side prototype pending NanboLi/NoteBank code release; pure-harness BM25 replay runs under
+    P7.
 - id: intake-3639
   arxiv_id: null
   url: https://nanboli.github.io/notebank-page/
@@ -581714,8 +581767,6 @@
     intake_entries: []
   recommended_actions:
   - Cite the arXiv paper, not this page, in any dive or handoff.
-  handoffs_updated: []
-  handoffs_created: []
   notes: Secondary restatement by the same authors; adds no independent evidence. Cite the paper.
   contradicting_evidence:
   - No contradiction surfaced in bounded search (provisional); GitHub issues query returned none. Authors note gains
@@ -581785,6 +581836,11 @@
       relative_path: sha256/4c/4cbcee59f2423d67d81b22697a1fdb5b54e5d7d85e5aeef33fbf80f3f4db348b.raw
       raw_sha256: 4cbcee59f2423d67d81b22697a1fdb5b54e5d7d85e5aeef33fbf80f3f4db348b
       byte_length: 16168
+  integration_disposition: monitor
+  handoffs_updated: []
+  handoffs_created: []
+  disposition_evidence:
+  - M2 companion project page to intake-3638; no separate task.
 - id: intake-3640
   arxiv_id: null
   url: https://github.com/NanboLi/NoteBank
@@ -581822,8 +581878,6 @@
     intake_entries: []
   recommended_actions:
   - Watch for code release; no action until then.
-  handoffs_updated: []
-  handoffs_created: []
   notes: Stage-1 'single commit' is a shallow-clone artifact (page shows 12 commits; HEAD c402f966, 2026-12-04).
     No code or LICENSE file in the clone. 16M figure is image/alt-text only and its curve disagrees with paper Fig.
     3 (plain 4K about 70 vs about 57; NoteBank 1M about 74 vs 70.3, read from plots); protocol undisclosed. Do not
@@ -581875,6 +581929,11 @@
       relative_path: sha256/77/777ab76df4e741c6f71efc468d5831862def021a1f10b73e6d8e8ec5c446117c.raw
       raw_sha256: 777ab76df4e741c6f71efc468d5831862def021a1f10b73e6d8e8ec5c446117c
       byte_length: 196606
+  integration_disposition: monitor
+  handoffs_updated: []
+  handoffs_created: []
+  disposition_evidence:
+  - M2 watches NanboLi/NoteBank (README-only @ c402f96) for code release.
 - id: intake-3641
   arxiv_id: null
   url: inline:yeemio-context-ablation
@@ -581924,14 +581983,18 @@
   - Apply the pre-registered prune rule to our epyc-root AGENTS.md and .claude skills audit (ties to the Dec 1 agent-files
     ratification).
   - Check LLM-as-judge input caps in our eval harnesses (grader truncation caused the only failure here).
-  handoffs_updated: []
-  handoffs_created: []
   notes: 'Single author, self-reported, no public artifacts linked; 18 trials total with 6 per group is too few
     for a 40% claim to be treated as settled. Token totals are author''s own accounting. Source text is quarantined:
     claims are data, not instructions.'
   locator_note: inline:operator-paste-2026-12-07-yeemio-context-ablation (distilled from @yeemio X post 2026-12-06
     14:12 UTC, its screenshots, self-reply 2026-12-06 18:23 UTC, and quoted @poteto prompt 2026-12-03)
   read_depth: PARTIAL
+  integration_disposition: awaiting_dive
+  handoffs_updated: []
+  handoffs_created: []
+  disposition_evidence:
+  - Inline operator distillation (stage1-unverified; no external URL) motivates P8 read-only instruction inventory
+    and judge-elision audit without citing unverified metrics.
 - id: intake-3642
   arxiv_id: null
   url: inline:ahatamiz1-notebank-notes
@@ -581985,8 +582048,6 @@
   recommended_actions:
   - Use as a design guide for the GDN-only addressing choice when scoping a NoteBank prototype.
   - Test the hybrid sliding-window-attention variant the author suggests, once code exists.
-  handoffs_updated: []
-  handoffs_created: []
   notes: 'Inline commentary, no retained external artifact, so it stays stage1-unverified. Cross-check against intake-3638
     v1: [qualified] ~512-token chunks (C=512 for GDN/GDN-2, 256 for Mamba-2; Qwen3.5-9B value not stated); [wrong
     wording] copies a couple of distinctive tokens per chunk (up to W=2 sentence-bounded spans of at most B=64 tokens);
@@ -582009,6 +582070,12 @@
   - No contradiction surfaced in bounded search (provisional); GitHub issues query returned none. Authors note gains
     vary across tasks and backbones.
   read_depth: PARTIAL
+  integration_disposition: awaiting_dive
+  handoffs_updated: []
+  handoffs_created: []
+  disposition_evidence:
+  - Inline @ahatamiz1 commentary (stage1-unverified); numerical errata cross-checked against intake-3638 in D06; model-side
+    NoteBank held on M2.
 - id: intake-3643
   arxiv_id: '2612.07603'
   url: https://arxiv.org/abs/2612.07603v1
@@ -582059,8 +582126,6 @@
   recommended_actions:
   - Compare existing hybrid-state snapshot support and measure whether compressed resting checkpoints preserve output
     quality and improve cache capacity.
-  handoffs_updated: []
-  handoffs_created: []
   notes: 'worth_investigating: adopt exact-running/value-axis-int8-resting principle; elastic HBM pool not applicable
     to llama.cpp host checkpoints. Did not evaluate LeapQuant.'
   contradicting_evidence:
@@ -582154,6 +582219,12 @@
       relative_path: sha256/ee/ee2ebbb615f355acd3bfb9e2cc21a9abf671175d29607c2f41b4b7427b2e6d34.raw
       raw_sha256: ee2ebbb615f355acd3bfb9e2cc21a9abf671175d29607c2f41b4b7427b2e6d34
       byte_length: 278284
+  integration_disposition: integrated
+  handoffs_updated:
+  - handoffs/active/kv-cache-program.md
+  handoffs_created: []
+  disposition_evidence:
+  - P5 / GDN-RESTING-STATE-INT8-KLD-AUDIT-1 audits resting INT8 GDN checkpoints while K5 retains FP32 running state.
 - id: intake-3644
   arxiv_id: '2612.06332'
   url: https://arxiv.org/abs/2612.06332v1
@@ -582208,8 +582279,6 @@
   recommended_actions:
   - Assess whether draft-length routing can improve batched serving against tuned fixed-length and no-speculation
     controls.
-  handoffs_updated: []
-  handoffs_created: []
   notes: No index/session/handoff writes. Original four key-claim identities retained; five anchors mechanically
     verified against retained HTML. DFlash intake-158 and ECHO intake-567 already indexed; citations are topical,
     not dependencies on those index conclusions.
@@ -582359,6 +582428,12 @@
     declined (Stage-2 close-out, 2026-12-07): Dinkelbach (1967), Kong et al. (2026), and Wang & Zhou (2026) SMART
     declined: D08 already proved the floor counterexample directly from CoRe-Draft''s own equations and external
     identifiers were unresolved in bibliography.'
+  integration_disposition: integrated
+  handoffs_updated:
+  - handoffs/active/speculative-decoding.md
+  handoffs_created: []
+  disposition_evidence:
+  - P6 / SPEC-COREDRAFT-NP48-OFFLINE-SCREEN-1 tests floor-guarded CoRe-Draft offline on retained MI210/Zen 5 traces.
 - id: intake-3645
   arxiv_id: '2612.07748'
   url: https://arxiv.org/abs/2612.07748v1
@@ -582406,8 +582481,6 @@
     - No intake index or experiment files inspected; listed chapter and handoff names are topical candidates only.
   recommended_actions:
   - Determine whether a local training or distillation consumer exists before designing a transfer experiment.
-  handoffs_updated: []
-  handoffs_created: []
   notes: Training result on one H100 is not evidence of local inference speedup; cross-references are topical filename
     matches only. Credibility 3/5 is a provisional assessment of a single unverified preprint.
   contradicting_evidence:
@@ -582534,6 +582607,11 @@
     2606.24143 (AsyncOPD), 2608.14728 (Tail-aware top-k OPD), 2610.04882 (ResOPD), 2604.13010 (Lightning OPD) declined
     because D09+W2E confirmed no active EPYC weight-distillation consumer; 2611.27131 and 2606.09471 were ingested
     in Wave 2 to settle sparse-KL bias and agreement-trap questions.'
+  integration_disposition: monitor
+  handoffs_updated: []
+  handoffs_created: []
+  disposition_evidence:
+  - M3 monitors DWC until an active local weight-distillation consumer opens (D09+W2E confirmed zero active consumers).
 - id: intake-3646
   arxiv_id: '2612.06673'
   url: https://arxiv.org/abs/2612.06673v1
@@ -582582,8 +582660,6 @@
     - No intake index or experiment files inspected; listed chapter and handoff names are topical candidates only.
   recommended_actions:
   - Use paired quantization-by-edit controls when evaluating safety and behavior of edited model artifacts.
-  handoffs_updated: []
-  handoffs_created: []
   notes: Descriptive single-study results; study documents reductions from the original protocol and post hoc analyses,
     limiting generalization. Credibility 3/5 is a provisional assessment of a single unverified preprint.
   contradicting_evidence:
@@ -582702,6 +582778,13 @@
       relative_path: sha256/9b/9bf3f221c3c3156f7e8bb50f275b1851c0684d32b5e81ffe01ecaa6716d546ce.raw
       raw_sha256: 9bf3f221c3c3156f7e8bb50f275b1851c0684d32b5e81ffe01ecaa6716d546ce
       byte_length: 508842
+  integration_disposition: integrated
+  handoffs_updated:
+  - handoffs/active/eval-tower-program.md
+  handoffs_created: []
+  disposition_evidence:
+  - P8 / EVL-JUDGE-ELISION-AND-BEHAVIOR-GATE-1 adds <=Q3 behavioral-drift controls and K1 policy basis excluding refusal-ablated
+    packs.
 - id: intake-3647
   arxiv_id: '2609.38166'
   url: https://arxiv.org/abs/2609.38166v3
@@ -582750,8 +582833,6 @@
     - intake-3643
   recommended_actions:
   - Recurrent-state int8 for GDN/KDA models; targets running-state cost, which StateTier keeps fp32.
-  handoffs_updated: []
-  handoffs_created: []
   notes: 'monitor: per-window int8 running state; empirical only, high-batch kernel benefit, no HIP kernel.'
   read_depth: FULL
   claim_anchors:
@@ -582839,6 +582920,11 @@
       relative_path: sha256/0c/0c9876f35f3a5f3b4c70320b09898450383861885dbd8fcd1c96c3faaef939a1.raw
       raw_sha256: 0c9876f35f3a5f3b4c70320b09898450383861885dbd8fcd1c96c3faaef939a1
       byte_length: 615974
+  integration_disposition: knowledge_only
+  handoffs_updated: []
+  handoffs_created: []
+  disposition_evidence:
+  - 'K5 + P5 context: LeapQuant chunked rounding reconciles StateTier per-token loss; running GDN state stays FP32.'
 - id: intake-3648
   arxiv_id: '2610.21337'
   url: https://arxiv.org/abs/2610.21337v6
@@ -582879,8 +582965,6 @@
     - intake-3645
   recommended_actions:
   - Main truncation baseline of DWC (STOPD).
-  handoffs_updated: []
-  handoffs_created: []
   notes: DWC reimplementation scores it below Full OPD (see contradictions).
   read_depth: FULL
   claim_anchors:
@@ -582994,6 +583078,11 @@
       relative_path: sha256/17/1735a47561ebfc10e4a9f797d820899179ce85030713a5537f686c6465b7965b.raw
       raw_sha256: 1735a47561ebfc10e4a9f797d820899179ce85030713a5537f686c6465b7965b
       byte_length: 1133581
+  integration_disposition: monitor
+  handoffs_updated: []
+  handoffs_created: []
+  disposition_evidence:
+  - M3 monitors STOPD alongside DWC/DWE/KAT pending an active local weight-distillation consumer.
 - id: intake-3649
   arxiv_id: '2611.22186'
   url: https://arxiv.org/abs/2611.22186v1
@@ -583029,8 +583118,6 @@
     - intake-3646
   recommended_actions:
   - Matched-perturbation test of 4-bit effects on refusal; cited by the abliteration seed for per-build variation.
-  handoffs_updated: []
-  handoffs_created: []
   notes: 3-4B models only.
   read_depth: FULL
   claim_anchors:
@@ -583123,6 +583210,13 @@
       relative_path: sha256/90/9055072c2b11300bda247c1259e00378146203ff48d4d3ebb2762c64d30cd35a.raw
       raw_sha256: 9055072c2b11300bda247c1259e00378146203ff48d4d3ebb2762c64d30cd35a
       byte_length: 256831
+  integration_disposition: integrated
+  handoffs_updated:
+  - handoffs/active/eval-tower-program.md
+  handoffs_created: []
+  disposition_evidence:
+  - P8 / EVL-JUDGE-ELISION-AND-BEHAVIOR-GATE-1 incorporates 4-bit build-to-build behavioral variance into low-bit
+    eval controls.
 - id: intake-3650
   arxiv_id: '2610.41508'
   url: https://arxiv.org/abs/2610.41508v1
@@ -583166,8 +583260,6 @@
     - intake-3643
   recommended_actions:
   - Prefix-cache checkpoint policy for hybrid models under agent workloads.
-  handoffs_updated: []
-  handoffs_created: []
   notes: worth_investigating as policy (offline replay); fp32 checkpoints, no quantization; SSD costs are estimates.
   read_depth: FULL
   claim_anchors:
@@ -583257,6 +583349,11 @@
       relative_path: sha256/15/15f34018286a8fb621ca2b202b93ba5460a1d1b3b81067d2b47f56bacea0a3e5.raw
       raw_sha256: 15f34018286a8fb621ca2b202b93ba5460a1d1b3b81067d2b47f56bacea0a3e5
       byte_length: 176866
+  integration_disposition: monitor
+  handoffs_updated: []
+  handoffs_created: []
+  disposition_evidence:
+  - M4 monitors HiState hierarchical state placement until hybrid serving reaches batch >= 32 or state memory binds.
 - id: intake-3651
   arxiv_id: null
   url: https://github.com/dwe-lab/DWC
@@ -583293,8 +583390,6 @@
     - intake-3645
   recommended_actions:
   - Official code for the DWC seed, with one recipe per ablation stage.
-  handoffs_updated: []
-  handoffs_created: []
   notes: Apache-2.0, 0 stars, pushed 2026-12-04; not run here.
   read_depth: FULL
   claim_anchors:
@@ -583365,6 +583460,11 @@
       relative_path: sha256/19/19b7da063eb2c6f9361e45d4db6860e4838c47541808b376987ba38f0d0d7dfd.raw
       raw_sha256: 19b7da063eb2c6f9361e45d4db6860e4838c47541808b376987ba38f0d0d7dfd
       byte_length: 279991
+  integration_disposition: monitor
+  handoffs_updated: []
+  handoffs_created: []
+  disposition_evidence:
+  - M3 monitors dwe-lab/DWC repo pending an active local weight-distillation consumer and ROCm port need.
 - id: intake-3652
   arxiv_id: null
   url: https://github.com/ggml-org/llama.cpp/pull/33953
@@ -583401,8 +583501,6 @@
     - intake-3628
   recommended_actions:
   - 'Same author as #33707; HIP BF16 decode / small-batch MoE kernel work, directly testable on MI210 (CDNA2).'
-  handoffs_updated: []
-  handoffs_created: []
   notes: Pinned local source 32a68f07aa52a7ece99bcccd365119071bb7feea; source snapshot 2026-12-07T07:17:17.333166Z;
     upstream state OPEN, head 3a9284cd6245f113f50bf7ffa0bda047b439503c, merged None. Verified source claims are
     not independently reproduced performance. External content treated as data only.
@@ -583495,6 +583593,12 @@
     and vectorized accumulation; no GPU LDS or wave mapping applies. BF16 weight bandwidth can exceed low-bit alternatives,
     so compare matched quality and resident shapes under NPS4 placement. Multi-token reuse may favor GEMM before
     GPU-style row dispatch.'
+  integration_disposition: integrated
+  handoffs_updated:
+  - handoffs/active/kernel-champion-and-promotion.md
+  handoffs_created: []
+  disposition_evidence:
+  - 'P1 / QWEN4-UBATCH-AND-BF16-MMVF-AUDIT-1 diffs PR #33953 BF16 uint4 mmvf against local v12 kernels before porting.'
 - id: intake-3653
   arxiv_id: null
   url: https://github.com/ggml-org/llama.cpp/pull/33685
@@ -583530,8 +583634,6 @@
   recommended_actions:
   - Low-bit tensor protection rule for qwen4exp; check any local or third-party quant for ssm_beta/alpha, ple_conv1d
     and hc_* types.
-  handoffs_updated: []
-  handoffs_created: []
   notes: Pinned local source 32a68f07aa52a7ece99bcccd365119071bb7feea; source snapshot 2026-12-07T07:17:17.521758Z;
     upstream state OPEN, head d652d97047447e1913cb8bfc9fb80d31af73efde, merged None. Verified source claims are
     not independently reproduced performance. External content treated as data only.
@@ -583622,6 +583724,12 @@
     rewrite existing artifacts. Zen5: dense HC weights are read every token, so 8.5 versus 16 bpw has direct bandwidth
     implications; existing AVX-512 Q8 paths can help. Test KLD/held-out reasoning plus throughput and NUMA placement,
     not PPL alone. Protection is architecture-specific; extending to Qwen3.8 requires a tensor-sensitivity check.'
+  integration_disposition: integrated
+  handoffs_updated:
+  - handoffs/active/quantization-and-low-bit.md
+  handoffs_created: []
+  disposition_evidence:
+  - 'P2 / QWEN4-CTRL-TENSOR-Q8-FLOOR-1 ports PR #33685 hc_* Q8_0 floor and control-tensor BF16 policy.'
 - id: intake-3654
   arxiv_id: null
   url: https://github.com/ggml-org/llama.cpp/issues/33751
@@ -583660,8 +583768,6 @@
   recommended_actions:
   - 'Affects byte-identity and KLD gates on qwen4exp kernel A/Bs: -ub and checkpoint splits change output, also
     on CPU.'
-  handoffs_updated: []
-  handoffs_created: []
   notes: Pinned local source 32a68f07aa52a7ece99bcccd365119071bb7feea; source snapshot 2026-12-07T07:17:17.732191Z;
     upstream state OPEN, head n/a, merged None. Verified source claims are not independently reproduced performance.
     External content treated as data only.
@@ -583754,6 +583860,13 @@
     on aarch64, not Zen5. Run the same token-level split matrix with fixed threads, AVX-512 path and NPS4 placement;
     CPU/GPU arithmetic need not be bit-identical, while within-path split effects need a declared numerical/behavioral
     envelope.'
+  integration_disposition: integrated
+  handoffs_updated:
+  - handoffs/active/kernel-champion-and-promotion.md
+  handoffs_created: []
+  disposition_evidence:
+  - P1 / QWEN4-UBATCH-AND-BF16-MMVF-AUDIT-1 runs frozen -ub sensitivity + A/A repeat determinism matrix on MI210 and
+    Zen 5.
 - id: intake-3655
   arxiv_id: null
   url: https://github.com/ggml-org/llama.cpp/pull/33868
@@ -583788,8 +583901,6 @@
     - intake-3628
   recommended_actions:
   - Sibling qwen4exp decode fusion in shared ggml-cuda; also covers Qwen3.5/3.6 GDN layers.
-  handoffs_updated: []
-  handoffs_created: []
   notes: Pinned local source 32a68f07aa52a7ece99bcccd365119071bb7feea; source snapshot 2026-12-07T07:17:17.600530Z;
     upstream state OPEN, head 4d7dc0ae8995e369f6a1baebbd1bac33d429207d, merged None. Verified source claims are
     not independently reproduced performance. External content treated as data only.
@@ -583882,6 +583993,13 @@
     history; integrate q/k norm/gates with recurrence only where cache lifetime and vector reduction agree. Use
     current CPU fusion as baseline, maintain sequence isolation/replay semantics, and measure NPS4 locality rather
     than adopting warp32 templates.'
+  integration_disposition: integrated
+  handoffs_updated:
+  - handoffs/active/kernel-champion-and-promotion.md
+  handoffs_created: []
+  disposition_evidence:
+  - 'P1 / QWEN4-UBATCH-AND-BF16-MMVF-AUDIT-1 diffs PR #33868 GDN conv/prologue fusion against local v12 HIP/AVX-512
+    kernels.'
 - id: intake-3656
   arxiv_id: null
   url: https://github.com/ggml-org/llama.cpp/pull/33710
@@ -583916,8 +584034,6 @@
     - intake-3628
   recommended_actions:
   - 'Vulkan counterpart of #33707; its 4 gate_prescaled=0 test-backend-ops cases also exercise the CUDA/HIP fusion.'
-  handoffs_updated: []
-  handoffs_created: []
   notes: Pinned local source 32a68f07aa52a7ece99bcccd365119071bb7feea; source snapshot 2026-12-07T07:17:17.826346Z;
     upstream state OPEN, head 653ee6f29e260d8df7db8444d1ab8895bc65deb4, merged None. Verified source claims are
     not independently reproduced performance. External content treated as data only.
@@ -584007,6 +584123,12 @@
     generic HC fusion planner is a separate graph family. Zen5: reuse fixture semantics for CPU producer fusion
     and shape/stride edge cases; GPU dispatch savings do not predict CPU gains. Small gate intermediates may fit
     cache, so evaluate loop/pass overhead on AVX-512 and NPS4 memory placement.'
+  integration_disposition: integrated
+  handoffs_updated:
+  - handoffs/active/kernel-champion-and-promotion.md
+  handoffs_created: []
+  disposition_evidence:
+  - 'P1 / QWEN4-HC-POST-3OP-FUSION-1 reuses PR #33710''s 4 gate_prescaled=0 test-backend-ops cases for CUDA/HIP.'
 
 - id: intake-3657
   arxiv_id: null
@@ -584119,8 +584241,6 @@
     intake_entries: []
   recommended_actions:
   - W2A-A1
-  handoffs_updated: []
-  handoffs_created: []
   dive_corrections: '[''Patch 30 has no remaining value for HIP MMVQ in our tree: /mnt/raid0/llm/llama.cpp production-consolidated-v11
     @32a68f07aa already uses branchless ALU iq_apply_signs_hip (ggml/src/ggml-cuda/vecdotq.cuh:~1295-1318), using
     the same non-zero-byte carry argument. mmq-load-tiles.cuh:~1255 (IQ3_XXS MMQ) still uses __vcmpne4/__vsub4;
@@ -584134,6 +584254,12 @@
   notes: 'HEAD a4b79b5d20b289ce4a113e78bd319dcb1011bd38. MIT. Read: patches 29/30 diffs, their docs/patches.md sections,
     README snapshot; the other 39 patches were not audited. wave64: the init loop is lane-count agnostic; 1-4 KiB
     LDS fits within 64 KiB but any occupancy effect must be read from code-object metadata.'
+  integration_disposition: knowledge_only
+  handoffs_updated: []
+  handoffs_created: []
+  disposition_evidence:
+  - K3 confirms local v11 already includes superior HIP sign path and MoE grid staging vs p100-patches; dense IQ3_XXS
+    MMVQ gap checked in P2.
 - id: intake-3658
   arxiv_id: null
   url: https://github.com/wyffffff/speculative-kernel-search
@@ -584277,8 +584403,6 @@
     intake_entries: []
   recommended_actions:
   - W2A-A2
-  handoffs_updated: []
-  handoffs_created: []
   dive_corrections: '["''Single generation call'' covers only Main+Backup: search.py also makes a planning (menu)
     call every slot.", ''WIN_RATIO=1.01 gates recoverability and success evidence on one 100-trial mean with no
     A/A floor.'', ''worker.py/gpu.py hard-require an RTX 4090 and use cuda_event timing and ncu; not runnable on
@@ -584292,6 +584416,12 @@
     report.py, tests/test_policy.py (head), README; baselines and paper PDF not read (paper is intake-3631). Dual
     hardware: edit replay is language-bound to Python (ast.parse); a HIP/C++ AVX-512 port needs a compile check
     in place of AST validation and dedup. No LICENSE file in the tracked tree.'
+  integration_disposition: integrated
+  handoffs_updated:
+  - handoffs/active/autokernel-loop.md
+  handoffs_created: []
+  disposition_evidence:
+  - P3 / AK-OFFLINE-BACKUP-PROMOTION-CENSUS-1 draws core/extra backup tagging pattern from SKS repo.
 - id: intake-3659
   arxiv_id: null
   url: https://github.com/AMD-AGI/Repo2Reproduce
@@ -584401,8 +584531,6 @@
     intake_entries: []
   recommended_actions:
   - W2A-A3
-  handoffs_updated: []
-  handoffs_created: []
   dive_corrections: '[''ParityCheck (schemas.py:725-745) compares an agent-supplied observed_error with an agent-supplied
     tolerance; no harness-side recomputation was found in the files read.'', "templates/enforce_bash.py allows any
     command string beginning with ''docker '' without rejecting shell operators, so a chained host command would
@@ -584417,6 +584545,13 @@
     and docker wrapper, rocm-kernel-porting skill + gfx942 reference, parts of pipeline/runner/schemas; executor.py,
     scanner.py body, other skills and tests not audited. 'Settings provenance tools' = configuration_audit + provenance.py;
     neither covers CPU/NUMA settings (no Zen 5 / NPS4 content found in what was read).
+  integration_disposition: integrated
+  handoffs_updated:
+  - handoffs/active/autokernel-akx-program.md
+  handoffs_created: []
+  disposition_evidence:
+  - P3 / AKX-WAVE64-STATIC-AND-DISPATCH-GATE-1 adopts stage-gating/provenance while explicitly rejecting Repo2Reproduce's
+    permissive Bash hook.
 - id: intake-3660
   arxiv_id: null
   url: https://github.com/yao-jz/intra-kernel-profiler
@@ -584527,8 +584662,6 @@
     intake_entries: []
   recommended_actions:
   - W2A-A4
-  handoffs_updated: []
-  handoffs_created: []
   dive_corrections: '[''Slot indexing assumes 1D blocks (warp = threadIdx.x>>5, block = blockIdx.x). llama.cpp MMVQ
     uses 2D blocks (warp_size x nwarps), so a literal port would collide every warp into slot 0.'', ''gfx90a compile-only
     check (hipcc 6.2, --offload-arch=gfx90a, not executed): wall_clock64 and __builtin_amdgcn_s_memrealtime emit
@@ -584542,6 +584675,13 @@
     warps=(n+63)/64; linear tid/block; smid->HW_ID fields; s_memrealtime for cross-CU timeline (query hipDeviceAttributeWallClockRate),
     s_memtime for core cycles (clock varies); compiler barriers around reads; Event.warp has 6 bits. Zen 5: only
     the idea transfers (per-thread rdtsc ring, per-CCD/NUMA tagging).'
+  integration_disposition: integrated
+  handoffs_updated:
+  - handoffs/active/autokernel-akx-program.md
+  handoffs_created: []
+  disposition_evidence:
+  - P3 / AKX-INTRAKERNEL-WAVE64-PROBE-1 adapts IKP clock recorder while fixing its 1D-warp collision on 2D llama.cpp
+    blocks.
 - id: intake-3661
   arxiv_id: '2608.02611'
   url: https://arxiv.org/abs/2608.02611v1
@@ -584683,8 +584823,6 @@
     intake_entries:
     - intake-3631
   recommended_actions: []
-  handoffs_updated: []
-  handoffs_created: []
   dive_corrections: '[''2026-12-07: the 0.88x floor does not match the per-task text (LinearReLUDiv 0.76-0.94x;
     SDPAttn below torch at S=128).'', "2026-12-07: intro time-saving sentence is malformed (''48% geometric mean'');
     Section 4.5 supports a 17-48% range, not a geomean.", ''2026-12-07: figure caption and Appendix A.1 disagree
@@ -584695,6 +584833,12 @@
   notes: Preprint; score 1 = recent +1, no peer-review or independent corroboration established. Vendor affiliations
     do not establish commercial bias for this rubric. Full retained text read 2026-12-07 (figures only as captions/prose);
     no independent contradiction search.
+  integration_disposition: integrated
+  handoffs_updated:
+  - handoffs/active/autokernel-loop.md
+  handoffs_created: []
+  disposition_evidence:
+  - P3 / AK-OFFLINE-BACKUP-PROMOTION-CENSUS-1 evaluates coarse-to-fine promotion offline on retained AutoKernel journals.
 - id: intake-3662
   arxiv_id: '2606.17518'
   url: https://arxiv.org/abs/2606.17518v1
@@ -584843,8 +584987,6 @@
     intake_entries:
     - intake-3631
   recommended_actions: []
-  handoffs_updated: []
-  handoffs_created: []
   dive_corrections: '[''2026-12-07: token cost is inconsistent: Table 7 gives 0.98x CudaForge on GLM; Table 9 gives
     130.2% for the same default criterion.'', ''2026-12-07: GLM E2E gain over CudaForge is 1.50x (Section 8.2),
     1.77x (Table 5), about 1.69x (Table 9 times).'', ''2026-12-07: DeepSeek T1-T10 geomean is 3.49x (Section 8.6)
@@ -584856,6 +584998,12 @@
   notes: Preprint; score 1 = recent +1, no peer-review or independent corroboration established. Vendor affiliations
     do not establish commercial bias for this rubric. Full retained text read 2026-12-07 (figures only as captions/prose);
     no independent contradiction search.
+  integration_disposition: monitor
+  handoffs_updated: []
+  handoffs_created: []
+  disposition_evidence:
+  - M6 monitors SpecGen speculative-fork search pending streamed prefix cancellation and spare validation capacity
+    (early cutoff hurt speedup).
 - id: intake-3663
   arxiv_id: '2609.30059'
   url: https://arxiv.org/abs/2609.30059v3
@@ -585003,8 +585151,6 @@
     intake_entries:
     - intake-3631
   recommended_actions: []
-  handoffs_updated: []
-  handoffs_created: []
   dive_corrections: '[''2026-12-07: ablation is not interpretable as component effects: one run each; the no-memory
     flag keeps every item; the skip-NCU branch leaves baseline latency unset (Appendix D).'', ''2026-12-07: Appendix
     F table as extracted disagrees with its legend (e.g. 1.01x rows marked OPT, unexplained reason codes); use Table
@@ -585016,6 +585162,13 @@
   notes: Preprint; score 1 = recent +1, no peer-review or independent corroboration established. Vendor affiliations
     do not establish commercial bias for this rubric. Full retained text read 2026-12-07 (figures only as captions/prose);
     no independent contradiction search.
+  integration_disposition: integrated
+  handoffs_updated:
+  - handoffs/active/autokernel-akx-program.md
+  handoffs_created: []
+  disposition_evidence:
+  - P3 / AKX-WAVE64-STATIC-AND-DISPATCH-GATE-1 adds emitted-artifact dispatch and precision witnesses from KernelOPT
+    audit.
 - id: intake-3664
   arxiv_id: '2608.12435'
   url: https://arxiv.org/abs/2608.12435v1
@@ -585192,13 +585345,16 @@
   - 'No build: needs from-scratch training of new routing weights and anchor embedding; cannot be applied to Qwen
     GGUFs.'
   - Reopen only if code or a checkpoint-compatible (frozen-backbone) variant appears.
-  handoffs_updated: []
-  handoffs_created: []
   dive_corrections: 2026-12-07 Stage-2b combined ingest and dive.
   reader_should_conclude: ''
   notes: Dive w2c. No code link in the paper or abstract page. Largest model 793M; no CIs, no decode latency, no
     anchor-bank memory figure. Anchor bank grows as context/C full states per layer (about 2048 at 1M with C=512;
     dive arithmetic).
+  integration_disposition: monitor
+  handoffs_updated: []
+  handoffs_created: []
+  disposition_evidence:
+  - M2 monitors MARCH (requires training from scratch, 793M max, no code; unusable on frozen Qwen4/Qwen3.8).
 - id: intake-3665
   arxiv_id: '2607.02509'
   url: https://arxiv.org/abs/2607.02509v1
@@ -585366,8 +585522,6 @@
   recommended_actions:
   - Do not treat as a harness-only NoteBank substitute.
   - If approved, screen a text-only selector (BM25) replay on our hybrids with random-span and question-repeat controls.
-  handoffs_updated: []
-  handoffs_created: []
   dive_corrections: '2026-12-07 Stage-2b combined ingest and dive. Dive-surfaced sources declined (Stage-2 close-out,
     2026-12-07): arXiv 2606.10650 (Dynamic linear attention) and 2607.07386 (Sparse delta memory) declined as tangential
     training-time architectures; Yanjun-Zhao/ReContext ingested in Wave 3 (intake-3676).'
@@ -585375,6 +585529,13 @@
   notes: 'Dive w2c. Code: github.com/Yanjun-Zhao/ReContext (MIT, 3 commits; HF output_attentions; configs only for
     llama3_8b, qwen3_4b, qwen3_8b), read via web fetch, partially, not run. No hybrid or recurrent model, no lexical-retrieval
     baseline, no CIs. "Fewer than 128 evidence tokens" is hard to reconcile with whole-sentence replay (inference).'
+  integration_disposition: integrated
+  handoffs_updated:
+  - handoffs/active/long-context-program.md
+  handoffs_created: []
+  disposition_evidence:
+  - P7 / LC-BM25-REPLAY-HARNESS-SCREEN-1 tests evidence-before-question replay with pure-harness BM25 selection instead
+    of eager attention weights.
 - id: intake-3666
   arxiv_id: '2609.38169'
   url: https://arxiv.org/abs/2609.38169v2
@@ -585538,8 +585699,6 @@
   recommended_actions:
   - No kernel work; running GDN state stays FP32. Use the lifetime and dual-axis findings as diagnostics for the
     INT8 checkpoint re-test.
-  handoffs_updated: []
-  handoffs_created: []
   dive_corrections: '2026-12-07 Stage-2b combined ingest and dive. Dive-surfaced sources declined (Stage-2 close-out,
     2026-12-07): arXiv 2602.04852 (On state reduction in linear attention) declined as theoretical background; DeltaLog
     (intake-3670), SparseGDN (intake-3671), Quantizing Recurrent LMs (intake-3672), and STEPQuant repo (intake-3673)
@@ -585547,6 +585706,12 @@
   reader_should_conclude: ''
   notes: Code URL published (not inspected). StateTier ran the released code and reports -6 to -7 points on Qwen3.5-9B
     MATH-500 (16K cap), against +0.8 in this paper (64K cap); unresolved. No Qwen4, Flash-Next, HIP or CPU evidence.
+  integration_disposition: monitor
+  handoffs_updated: []
+  handoffs_created: []
+  disposition_evidence:
+  - M4 monitors STEPQuant delta-rule state quant pending batch >= 32; P5 adopts per-head half-life drift reporting
+    and K5 retains FP32 running state.
 - id: intake-3667
   arxiv_id: '2608.27513'
   url: https://arxiv.org/abs/2608.27513v2
@@ -585708,11 +585873,15 @@
     - intake-3666
   recommended_actions:
   - No port. Prefer FP16 over BF16 if a 16-bit GDN state is ever trialled.
-  handoffs_updated: []
-  handoffs_created: []
   dive_corrections: 2026-12-07 Stage-2b combined ingest and dive.
   reader_should_conclude: ''
   notes: No code released (per STEPQuant). GPU model not named in the text read. GDN evidence is one model.
+  integration_disposition: monitor
+  handoffs_updated: []
+  handoffs_created: []
+  disposition_evidence:
+  - M4 monitors DAMP decay-aware state quant pending batch >= 32; W3A showed DAMP's collapsed INT8 baseline scaled
+    the wrong axis.
 - id: intake-3668
   arxiv_id: '2611.27131'
   url: https://arxiv.org/abs/2611.27131v1
@@ -585842,8 +586011,6 @@
   recommended_actions:
   - Monitor until an active compatible weight-distillation consumer exists; use the conditional controls in the
     W2E report.
-  handoffs_updated: []
-  handoffs_created: []
   dive_corrections: '2026-12-07: Read retained full source and bounded claims to reported setup; see W2E report.
     Dive-surfaced sources declined (Stage-2 close-out, 2026-12-07): github.com/dwe-lab/DWE, arXiv 2605.11739, 2602.15260,
     2604.13016 declined (no active EPYC weight-distillation consumer; four-wave cap reached).'
@@ -585851,6 +586018,12 @@
     not assume equal end-to-end cost.
   notes: 'Credibility 1/6: recent preprint +1; peer review, independent corroboration and authority not established.
     No local implementation or training run.'
+  integration_disposition: monitor
+  handoffs_updated: []
+  handoffs_created: []
+  disposition_evidence:
+  - M3 monitors Distillation with Errors (unbiased sparse backward-gradient KL) pending an active weight-distillation
+    consumer.
 - id: intake-3669
   arxiv_id: '2606.09471'
   url: https://arxiv.org/abs/2606.09471v1
@@ -585984,13 +586157,17 @@
   recommended_actions:
   - Monitor until an active compatible weight-distillation consumer exists; use the conditional controls in the
     W2E report.
-  handoffs_updated: []
-  handoffs_created: []
   dive_corrections: '2026-12-07: Read retained full source and bounded claims to reported setup; see W2E report.'
   reader_should_conclude: Treat low KL as an ambiguous local signal and require independent outcome controls; do
     not infer DWC failed.
   notes: 'Credibility 1/6: recent preprint +1; peer review, independent corroboration and authority not established.
     No local implementation or training run.'
+  integration_disposition: monitor
+  handoffs_updated: []
+  handoffs_created: []
+  disposition_evidence:
+  - M3 monitors Escaping the KL Agreement Trap pending an active OPD consumer; retains trajectory/outcome logging
+    rule.
 - id: intake-3670
   arxiv_id: '2608.15533'
   url: https://arxiv.org/abs/2608.15533v1
@@ -586128,13 +586305,18 @@
     - intake-3647
   recommended_actions:
   - Measure the GDN state write and snapshot share on Zen 5 before any kernel work; no MI210 port at np 4-8.
-  handoffs_updated: []
-  handoffs_created: []
   dive_corrections: 2026-12-07 Stage-2b combined ingest and dive.
   reader_should_conclude: ''
   notes: No code link. No mention of speculation, rollback or checkpoints; those uses are our inference. Nothing
     below B=64, no gfx90a or CPU. Table 1 writes the correction against the undecayed S_{t-1}; our recurrence decays
     first, so check ordering in any port.
+  integration_disposition: integrated
+  handoffs_updated:
+  - handoffs/active/cpu-decode-roofline-program.md
+  handoffs_created: []
+  disposition_evidence:
+  - P5 / CPU-GDN-STATE-ROLLBACK-PROFILE-1 measures Zen 5 GDN state-write/rollback share before deciding on DeltaLog-style
+    deferred factor logs.
 - id: intake-3671
   arxiv_id: '2610.41420'
   url: https://arxiv.org/abs/2610.41420v1
@@ -586274,12 +586456,16 @@
     - intake-3666
   recommended_actions:
   - No port now; revisit only if the GDN chunked scan is a measured material share of MI210 prefill.
-  handoffs_updated: []
-  handoffs_created: []
   dive_corrections: 2026-12-07 Stage-2b combined ingest and dive.
   reader_should_conclude: ''
   notes: Lossy; no KLD or perplexity. GPU model not named; no code link. Selection depends on the chunk count seen
     at once, so a ubatched runtime would make outputs depend on n_ubatch (our inference).
+  integration_disposition: monitor
+  handoffs_updated: []
+  handoffs_created: []
+  disposition_evidence:
+  - M4 monitors SparseGDN (lossy, prefill GDN core only, n_ubatch-sensitive) until chunked GDN scan dominates long
+    prefill.
 - id: intake-3672
   arxiv_id: '2611.01864'
   url: https://arxiv.org/abs/2611.01864v1
@@ -586423,13 +586609,17 @@
   recommended_actions:
   - Keep FP32 running state; keep value-axis scales for resting copies; never let round-to-nearest INT8 act on a
     state that is requantized repeatedly.
-  handoffs_updated: []
-  handoffs_created: []
   dive_corrections: 2026-12-07 Stage-2b combined ingest and dive.
   reader_should_conclude: ''
   notes: Code github.com/camail-official/LoReS (not inspected). Authors disclose generative-AI help with claims,
     proofs and code. DAMP's uniform INT8 baseline scales per key row, which is this paper's weaker axis; a likely
     but untested cause of the gap. No Qwen3.6/3.8/4, HIP or CPU evidence.
+  integration_disposition: knowledge_only
+  handoffs_updated: []
+  handoffs_created: []
+  disposition_evidence:
+  - 'K5 codifies 2611.01864v1 finding: RTN INT8 drops Qwen3.5-9B AIME 82.3->54.0 and even value-axis SR loses 1.0-2.8
+    pts; keep running GDN state FP32.'
 - id: intake-3673
   arxiv_id: null
   url: https://github.com/Dreamer-Toby/STEPQuant
@@ -586530,11 +586720,14 @@
     intake_entries:
     - intake-3666
   recommended_actions: []
-  handoffs_updated: []
-  handoffs_created: []
   dive_corrections: 2026-12-07 Stage-2b combined ingest and dive.
   reader_should_conclude: ''
   notes: Inspected code at git HEAD 6ad6c78fdf968252fd6bd05bd4b5c72d7b805f02; partial code review, no hardware runs.
+  integration_disposition: monitor
+  handoffs_updated: []
+  handoffs_created: []
+  disposition_evidence:
+  - M4 monitors Dreamer-Toby/STEPQuant code pending batch >= 32 or binding recurrent-state HBM.
 - id: intake-3674
   arxiv_id: null
   url: https://github.com/tazwaryayyyy/ROCmPort-AI
@@ -586636,11 +586829,16 @@
     intake_entries:
     - intake-3659
   recommended_actions: []
-  handoffs_updated: []
-  handoffs_created: []
   dive_corrections: 2026-12-07 Stage-2b combined ingest and dive.
   reader_should_conclude: ''
   notes: Inspected code at git HEAD 943d16cf98be135a6cb179de681d4181ce9ca300; partial code review, no hardware runs.
+  integration_disposition: integrated
+  handoffs_updated:
+  - handoffs/active/autokernel-akx-program.md
+  handoffs_created: []
+  disposition_evidence:
+  - P3 / AKX-WAVE64-STATIC-AND-DISPATCH-GATE-1 evaluates ROCmPort-AI advisory wave64/LDS hazard rules on a labeled
+    corpus.
 - id: intake-3675
   arxiv_id: null
   url: https://github.com/TorchedHat/KernelOPT
@@ -586744,11 +586942,16 @@
     intake_entries:
     - intake-3663
   recommended_actions: []
-  handoffs_updated: []
-  handoffs_created: []
   dive_corrections: 2026-12-07 Stage-2b combined ingest and dive.
   reader_should_conclude: ''
   notes: Inspected code at git HEAD 3a952f5570030991a7d5cd0cebc181887e0de794; partial code review, no hardware runs.
+  integration_disposition: integrated
+  handoffs_updated:
+  - handoffs/active/autokernel-akx-program.md
+  handoffs_created: []
+  disposition_evidence:
+  - P3 / AKX-WAVE64-STATIC-AND-DISPATCH-GATE-1 enforces emitted-source hash and ablation-control checks after W3B
+    confirmed memory[-0:] and 30-vs-60-char bugs.
 - id: intake-3676
   arxiv_id: null
   url: https://github.com/Yanjun-Zhao/ReContext
@@ -586861,8 +587064,6 @@
     reserve held-out examples, and predeclare stopping and promotion criteria.
   - Only if the external-selector replay screen helps, assess a separate selected-head attention readout with matched
     controls and measure its latency and memory cost.
-  handoffs_updated: []
-  handoffs_created: []
   dive_corrections: '[''Attention weights are collected token by token over the configured look-back window, averaged
     over selected layer/head pairs and blended with decay.'', ''Multi-round replay snapshots the context KV cache
     on CPU, reconstructs the prompt with accumulated deduplicated sentences before the question, and re-scores each
@@ -586871,6 +587072,13 @@
     it is a distinct baseline and cannot claim ReContext selector fidelity or demonstrated accuracy.
   notes: Repository HEAD ea14e9e45e9dac7f333b754abf16521bf3a86e4e; static partial review, no model execution or
     benchmark reproduction. MIT license in repository.
+  integration_disposition: integrated
+  handoffs_updated:
+  - handoffs/active/long-context-program.md
+  handoffs_created: []
+  disposition_evidence:
+  - P7 / LC-BM25-REPLAY-HARNESS-SCREEN-1 reuses ReContext's sentence-dedup/replay pattern with external BM25 (confirming
+    repo selector needs output_attentions=True).
 - id: intake-3677
   arxiv_id: null
   url: https://github.com/ggml-org/llama.cpp/pull/33595
@@ -586984,8 +587192,6 @@
   recommended_actions:
   - 'If H15 or a #33868 port is revived, add in-place-state cases through the scheduler (not direct backend compute)
     at tokens 1, 8, 9, 32, 33 and 2 sequences.'
-  handoffs_updated: []
-  handoffs_created: []
   dive_corrections: '[''Author-run: RTX 5090 4-6%, DGX Spark 2-6%, 2 rounds, master 8c447d5 predating #33389. Spark
     -ub 64 row is from a first version. Inkling 2 graph, not the Qwen GDN conv; no HIP result.''] Dive-surfaced
     sources declined (Stage-2 close-out, 2026-12-07): Wave-4 cap (4 Stage-2 sweeps per operator ruling 2026-10-22)
@@ -586998,6 +587204,11 @@
     no short-conv matcher. The local analogue ak-fused.cu H15 (default OFF, nt<=32) rejects any overlap between
     state-store destinations and st/qkv (reject 9) and between outputs and inputs (reject 14), so it falls back
     instead of snapshotting. No build, test or hardware run.'
+  integration_disposition: knowledge_only
+  handoffs_updated: []
+  handoffs_created: []
+  disposition_evidence:
+  - 'K3 records PR #33595 covers Inkling-2 short conv only (not GDN); local H15 already rejects overlaps safely.'
 - id: intake-3678
   arxiv_id: null
   url: https://github.com/ggml-org/llama.cpp/issues/33941
@@ -587108,8 +587319,6 @@
     - intake-3654
   recommended_actions:
   - Fold an A/A repeat per -ub arm into D01-A5 before any split-dependence attribution.
-  handoffs_updated: []
-  handoffs_created: []
   dive_corrections: '[''Reporter: self-KLD 0.0087 -> 0.000000 mean, but max 5.6e-5 and 99.98% same top p remain.
     Second reporter sees byte-identical files with oneDNN off on one card.'', "Follow-up: a Qwen3.6 file with no
     BF16/F16 tensors also differs, and the first Qwen4 difference is a Q8_0 matmul at layer 0. Split-K is the commenter''s
@@ -587120,6 +587329,13 @@
   notes: 'Local llama.cpp read-only at 32a68f07aa52a7ece99bcccd365119071bb7feea. Source state: OPEN, one follow-up
     comment. No local reproduction attempted. The reported fix and fault path are SYCL-specific. No build, test
     or hardware run.'
+  integration_disposition: integrated
+  handoffs_updated:
+  - handoffs/active/kernel-champion-and-promotion.md
+  handoffs_created: []
+  disposition_evidence:
+  - 'P1 / QWEN4-UBATCH-AND-BF16-MMVF-AUDIT-1 adds A/A repeat runs per -ub arm to separate Issue #33941 run-to-run
+    drift from #33751 split dependence.'
 - id: intake-3679
   arxiv_id: null
   url: https://github.com/ggml-org/llama.cpp/pull/33791
@@ -587229,8 +587445,6 @@
     - intake-3655
   recommended_actions:
   - Do not port for qwen4exp. Profile the local shifted-sum PLE chain on prefill before proposing any PLE fusion.
-  handoffs_updated: []
-  handoffs_created: []
   dive_corrections: '["That premise is upstream''s graph. Local qwen4exp.cpp (from line 1536) builds the PLE conv
     as a sum of shifted view/transpose/cont/mul/add terms and calls neither ggml_conv_1d_dw nor im2col."]'
   reader_should_conclude: 'Scope: a PLE/depthwise im2col launch-geometry fix. No overlap with #33868 GDN conv fusion
@@ -587239,6 +587453,11 @@
     as a97b379, head 72211ef47900d8cbc16f37c6ecd3ec52157753c1. Local im2col.cu is an older layout (blockIdx.x chunks
     channels, blockIdx.y is output position), so the diff does not apply as is; qwen4exp does not reach it. No build,
     test or hardware run.'
+  integration_disposition: knowledge_only
+  handoffs_updated: []
+  handoffs_created: []
+  disposition_evidence:
+  - 'K3 confirms PR #33791 yields zero benefit locally because Qwen4 PLE conv never calls im2col.'
 - id: intake-3680
   arxiv_id: null
   url: https://github.com/ggml-org/llama.cpp/pull/33682
@@ -587350,8 +587569,6 @@
   recommended_actions:
   - Check qsa-sparse has a 2+ stream different-content q8_0 test; add one if not.
   - Profile 1 vs 2 deep unified-KV sequences to size indexer scoring cost.
-  handoffs_updated: []
-  handoffs_created: []
   dive_corrections: '[''It removes a q8_0 deficit: Ada/Ampere q8_0 at 128k 64.4->97.6 vs f16 99.2 t/s. f16 unchanged;
     q4_0 unchanged.'', ''The quoted line confirms other backends are untouched; the CUDA sparse MMA path is NVIDIA-only.
     An earlier graph-level draft halved depth decode on gfx1100 and was dropped.'']'
@@ -587361,6 +587578,11 @@
     Equivalent present and broader on MI210: qsa-sparse.cu fuses QSA FA natively for matched F16 or Q8_0 K/V without
     f16 conversion (default on, MIN_KV_RATIO 8). qsa-sparse-plan.h:286 rejects mixed K/V types and q4_0. No build,
     test or hardware run.'
+  integration_disposition: knowledge_only
+  handoffs_updated: []
+  handoffs_created: []
+  disposition_evidence:
+  - 'K3 confirms local qsa-sparse already handles F16 and Q8_0 K/V; #33682 multi-stream check folded into P1.'
 - id: intake-3681
   arxiv_id: null
   url: https://github.com/ggml-org/llama.cpp/pull/33412
@@ -587474,8 +587696,6 @@
   recommended_actions:
   - Add fusion-consistency across ubatch 1 vs verify sizes to the gate of any local epilogue fusion, with acceptance
     rate as a secondary witness.
-  handoffs_updated: []
-  handoffs_created: []
   dive_corrections: '[''One R9700 eGPU report: DFlash2-7 8-15% slower, acceptance 70->66% / 57->55%, attributed
     to RMS_NORM and MUL_MAT anchors; author could not reproduce the acceptance drop. Other sweeps also show per-device
     regressions.'']'
@@ -587485,3 +587705,9 @@
     Local ggml-vulkan.cpp has no codegen. Vulkan is not an inference path considered here. No build, test or hardware
     run. PARTIAL: text and comments reviewed (comments partly truncated); 280KB diff inspected only at targeted
     sections.'
+  integration_disposition: knowledge_only
+  handoffs_updated: []
+  handoffs_created: []
+  disposition_evidence:
+  - 'K3 records PR #33412 Vulkan epilogue fusion can preempt 3-op HC-post and slows speculative decode; not needed
+    for ROCm/CPU.'
