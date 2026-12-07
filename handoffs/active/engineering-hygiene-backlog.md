@@ -106,6 +106,7 @@
       · inputs-missing: `churn/tokens_per_task.py`
 - [ ] **TOKEN-AUDIT-7-CIRCUIT-BREAKER — circuit breaker on repeat failures** (audit recommendation 7, not landed). A row that fails smoke or arming 3 times is parked and its successors are paused until an owner clears it. (wrap-up 9) [no-belief: not-a-result]
   - *(workspace-f2 2026-11-09.)* Per-row parking landed in rowflow.py (MAX_FAILS=3); the pause-successors half was removed on purpose. Tick if the operator accepts per-row parking.
+  - 2026-12-07 partial (box stays [ ] OPEN pending cross-row successor pause or operator acceptance of per-row parking; epyc-root@f31073f3b): implemented 3-failure smoke circuit breaker and owner escalation in scripts/coordination/rowflow2/rowflow2.py + tests/test_token_audit_7_circuit_breaker.py (5/5 new, 130/130 rowflow2 pytest PASS, 0 ruff). [no-belief: build/landing]
   *(workspace-f2 2026-11-09 wrap-up.)* Still open: per-row parking exists (MAX_FAILS=3) but the successor pause does not. [no-belief: not-a-result]
       · class: non-inference
 - [ ] **CORE-BARE-FLIP-ROOT-CAUSE — find what sets `core.bare=true` on the shared clones.** It flipped twice (2026-11-06 21:19Z and 23:04Z); b1a763a6a added the health alarm and the repair/prune/gc guards (befd08c2b, c3efeb6a7) but not the cause. A flip-capture watcher is armed; done when a captured flip names its writer, then fix that writer. (wrap-up 9) [no-belief: not-a-result]

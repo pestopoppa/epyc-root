@@ -730,6 +730,7 @@ Retired ROOT publication custody: `/mnt/raid0/llm/tmp/codex-ni-root-legacy-retir
     window of CORRECTED `serving_params.doomed` counts per role exists (records with a measured `prefill_source`, after
     1d03d9b4). Then one stack-change package, operator signature.
         · inputs-missing: `/mnt/raid0/llm/tmp/ufh14-b1-20261003/orch/STACKCHANGE-ITEM.md`
+    - 2026-12-07 partial (box stays [ ] OPEN pending corrected serving_params.doomed window and signed stack-change package; epyc-orchestrator@1fae1dd0): implemented Option A resolve_timeout derived prefill allowance in src/api/routes/chat_pipeline/routing_decision.py behind default-OFF derived_prefill_timeout + tests/unit/test_resolve_timeout_derived_prefill.py (230 pytest PASS, 0 ruff). [no-belief: build/landing]
   - [x] **UFH14-B1e — port the `PROVISIONAL(answer)` REPL primitive behind its own flag, default off.** (filed
     2026-10-04, workspace-ec; not ported in B1b) Design: `/mnt/raid0/llm/tmp/ufh14-b1-20261003/orch/DESIGN-NOTE.md`
     "JSON-first and last-complete": a non-terminal primitive storing `state.provisional_answers`; at max turns

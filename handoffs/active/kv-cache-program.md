@@ -870,6 +870,7 @@ orchestrator prefix-cache rows), [`agentic-serving-harness-fixes.md`](harness-pr
       the bounded ~1.42 GiB replay plateau only when a production kernel that carries `656c9a66b` serves (v11). Until
       then v10 production keeps the +8.08 GiB term, under the operating rule **no per-request `speculative.n_max: 0`
       against :8083** (KVU-16h-runner enforces it for bench runners).
+    - 2026-12-07 partial (box stays [ ] OPEN pending research master registry entry; epyc-orchestrator@7c85ff81): added optional vram_runtime_growth_gib runtime-peak term to scripts/server/stack_manifest.py + tests/unit/test_kvu16i_runtime_peak_capacity_gate.py reproducing the 59.80 GiB :8083 peak and fail-closed oversubscription rejection (9/9 pytest PASS, 0 ruff). [no-belief: build/landing]
     - [ ] **KVU-16i-v11 — at the v11 promotion, re-measure :8083's runtime term on the v11 build and lower it in the
       master.** (filed 2026-10-04, workspace-ec) Replay the row-4c traffic (with `n_max: 0` alternation) on the v11
       candidate; expect the ~1.42 GiB plateau. Done when the master carries the v11-measured term with its evidence path

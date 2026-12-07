@@ -47,3 +47,8 @@
 ## Non-Inference Exhaustion Fan-Out — Wave 2 [no-belief: build/landing]
 - **DONE (`[x]`):** `RM-3` (`epyc-orchestrator@d48dd695`, Pareto quality-vs-cost promotion rule + Wilson CIs, `4/4` pytest, `0` ruff); `CJ-24` (`epyc-root@58c73eca5`, `docs/protocols/cj24-mathsmith-formalizer-protocol.md`).
 - **PARTIAL (`[ ]`, non-inference prep complete):** `M16-FLAGSRC-APPLY` (`epyc-root@b218ae322`, 9 entries / `HC-FLG-01..13`); `CT-19-INJPOLICY-RELOAD` (`epyc-orchestrator@aa61af5d`, `6/6` pytest, `0` ruff); `UFH14-B4j` (`epyc-root@ee1dada0a`, §3.9 `PFX-SEL-1` spec); `UFH14-LB1.1` (`epyc-root@9b28a4bc1`, `llama-v11-manifest.md` fold-ledger entry).
+
+## Non-Inference Exhaustion Fan-Out — Wave 3 [no-belief: build/landing]
+- **DONE (`[x]`):** `EV-23` (`epyc-orchestrator@ace42350`, 26/26 new + 895 regression pytest, 0 ruff).
+- **PARTIAL (`[ ]`, non-inference prep landed):** `UFH14-B1d` (`epyc-orchestrator@1fae1dd0`, 230 PASS); `KVU-16i` (`epyc-orchestrator@7c85ff81`, 9/9 PASS); `YARN-AGG-1` (`epyc-root@8902435a7`); `TOKEN-AUDIT-7-CIRCUIT-BREAKER` (`epyc-root@f31073f3b`, 5/5 & 130/130 PASS).
+- **VERIFIED ALREADY ACCOUNTED FOR (`[ ]` unchanged):** `REPL-EMB-R3` (`epyc-orchestrator@HEAD` `lightweight_gat.py:25` verified 28/28 PASS; stays `[ ]` pending EG2 training); `SPEC-STOP-EQ7-1` (`epyc-inference-research@0a637d31d` INCONCLUSIVE already recorded; stays `[ ]` per two-axiom rule); `EXL3-6c5a` (10-04 raw vectors gone + missing E model digest per `23689fecc`; stays `[ ]` unrecoverable without new quota).

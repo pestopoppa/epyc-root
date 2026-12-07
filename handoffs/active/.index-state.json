@@ -16,7 +16,7 @@
       "blocked": 1,
       "handoffs": 3,
       "oldest_advance": "2026-12-07",
-      "open": 88
+      "open": 87
     },
     "reviewer-control-plane-index.md": {
       "blocked": 0,
@@ -1718,8 +1718,8 @@
     "eval-tower-program.md": {
       "archived_closed": 240,
       "blocked": 0,
-      "closed": 267,
-      "closed_in_file": 27,
+      "closed": 268,
+      "closed_in_file": 28,
       "guarded": 1,
       "inflow": {
         "churn_48h": 3,
@@ -1742,7 +1742,7 @@
         "followup_7d": 0,
         "intake_48h": 2,
         "intake_7d": 5,
-        "open_followup_backed": 22,
+        "open_followup_backed": 21,
         "open_intake_backed": 6,
         "recent_churns": [
           {
@@ -1871,7 +1871,7 @@
         ]
       },
       "last_advanced": "2026-12-07",
-      "open": 27,
+      "open": 26,
       "owner_index": "research-evaluation-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3151,22 +3151,22 @@
       "closed_in_file": 40,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 34,
+        "churn_48h": 3,
+        "churn_7d": 35,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 33,
+          "ticked": 34,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 33,
+        "closed_48h": 3,
+        "closed_7d": 34,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 5,
@@ -3174,6 +3174,15 @@
         "open_followup_backed": 15,
         "open_intake_backed": 5,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": "QUANT-SHEXP-MTP-AB-1",
+            "kind": "ticked",
+            "sha": "6c8c7ea69a157228b1fd3d6cdc7702d577dc9c39",
+            "text": "[inference] Inside GGUF-RECIPE-REFTRACES, run a bounded P-KLD-1 (vs Q8_0 reference) + QUANT-LOOP\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -3234,15 +3243,6 @@
             "id": "KVQ-LOCAL-AFFINE-AND-SCALE-GATES-1",
             "kind": "ticked",
             "sha": "31389bbb84176132b0e7acee71312735e7dc4af2",
-            "text": "[non-inference] Extend the closed KVQ-KMEAN-SIM-1 simulation and quant-loader gate suite with: (\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": "KVQ-LOCAL-AFFINE-AND-SCALE-GATES-1",
-            "kind": "removed_declined",
-            "sha": "728a480705eab4fb40dbd02d464b35071c95dd86",
             "text": "[non-inference] Extend the closed KVQ-KMEAN-SIM-1 simulation and quant-loader gate suite with: (\u2026",
             "window_48h": false
           }
