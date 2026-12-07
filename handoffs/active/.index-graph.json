@@ -213,25 +213,25 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-06T23:57:56Z",
-  "head_sha": "5ac5366d0c6ad64c8702ab5e79939af218bbd7da",
+  "generated_at": "2026-12-07T00:13:12Z",
+  "head_sha": "02ac931e6a12a382620635863631f3b1be8e19c2",
   "inflow_summary": {
-    "churn_48h": 21,
-    "churn_7d": 816,
+    "churn_48h": 23,
+    "churn_7d": 818,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 21,
+      "ticked": 23,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 119,
-      "ticked": 654,
+      "ticked": 656,
       "transferred_folded": 43
     },
-    "closed_48h": 21,
-    "closed_7d": 654,
+    "closed_48h": 23,
+    "closed_7d": 656,
     "followup_48h": 3,
     "followup_7d": 88,
     "intake_48h": 38,
@@ -255,7 +255,7 @@
   },
   "nodes": [
     {
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 134,
       "blocked": 1,
       "blocked_by": [],
@@ -444,7 +444,7 @@
       "track": "model evaluation queue"
     },
     {
-      "age_days": 5,
+      "age_days": 6,
       "archived_closed": 75,
       "blocked": 0,
       "blocked_by": [],
@@ -551,7 +551,7 @@
       "track": "canonical judge suite revamp"
     },
     {
-      "age_days": 2,
+      "age_days": 3,
       "archived_closed": 139,
       "blocked": 1,
       "blocked_by": [],
@@ -742,7 +742,7 @@
       "track": "episodic memory integrity"
     },
     {
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 240,
       "blocked": 0,
       "blocked_by": [],
@@ -926,7 +926,7 @@
       "track": "eval tower verification"
     },
     {
-      "age_days": 2,
+      "age_days": 3,
       "archived_closed": 1269,
       "blocked": 0,
       "blocked_by": [],
@@ -1104,7 +1104,7 @@
       "track": "autokernel research loop"
     },
     {
-      "age_days": 3,
+      "age_days": 4,
       "archived_closed": 248,
       "blocked": 0,
       "blocked_by": [],
@@ -1213,7 +1213,7 @@
       "track": "numa placement and contention program"
     },
     {
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
@@ -1408,7 +1408,7 @@
       "track": "speculative decoding mtp refresh"
     },
     {
-      "age_days": 3,
+      "age_days": 4,
       "archived_closed": 138,
       "blocked": 0,
       "blocked_by": [
@@ -1620,7 +1620,7 @@
       "track": "yarn context extension research"
     },
     {
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [
@@ -1852,7 +1852,7 @@
       "track": "autokernel aggregate candidate (champion)"
     },
     {
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 161,
       "blocked": 0,
       "blocked_by": [
@@ -2086,7 +2086,7 @@
       "track": "cpu decode roofline program"
     },
     {
-      "age_days": 2,
+      "age_days": 3,
       "archived_closed": 112,
       "blocked": 0,
       "blocked_by": [
@@ -2292,7 +2292,7 @@
       "track": "deepseek v41 flash evaluation"
     },
     {
-      "age_days": 2,
+      "age_days": 3,
       "archived_closed": 121,
       "blocked": 2,
       "blocked_by": [],
@@ -2424,7 +2424,7 @@
       "track": "conversation stack (speech)"
     },
     {
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 72,
       "blocked": 0,
       "blocked_by": [],
@@ -2606,7 +2606,7 @@
       "track": "exl3 cpu mi210 implementation"
     },
     {
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 153,
       "blocked": 0,
       "blocked_by": [
@@ -2621,22 +2621,22 @@
       "handoff": "autokernel-akx-program.md",
       "id": "INF-82",
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 55,
+        "churn_48h": 4,
+        "churn_7d": 57,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 43,
+          "ticked": 45,
           "transferred_folded": 9
         },
-        "closed_48h": 2,
-        "closed_7d": 43,
+        "closed_48h": 4,
+        "closed_7d": 45,
         "followup_48h": 0,
         "followup_7d": 9,
         "intake_48h": 4,
@@ -2644,6 +2644,24 @@
         "open_followup_backed": 9,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-06",
+            "dest": null,
+            "id": "AKX-FTZ-DENORMAL-RULE-1",
+            "kind": "ticked",
+            "sha": "02ac931e6a12a382620635863631f3b1be8e19c2",
+            "text": "[non-inference] Add to the keep-gate review checklist the rule that fp16 and bf16 MFMA and dot i\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-06",
+            "dest": null,
+            "id": "AK-KEEPGATE-NUMERIC-CLASS-AND-CANARIES-1",
+            "kind": "ticked",
+            "sha": "02ac931e6a12a382620635863631f3b1be8e19c2",
+            "text": "[non-inference] Extend the AK keep gate around `AK-TENSORLEAN-BOUNDARY-AND-CANARY-GATES-1` (L49)\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-06",
             "dest": null,
@@ -2696,24 +2714,6 @@
             "kind": "ticked",
             "sha": "199269dcb51bd329dadf61e0f599a97fc718e49b",
             "text": "AKX-P2e \u2014 first live refuse-mode keep [inference] in a GPU campaign. \u00b7 done when: a granted GPU \u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "199269dcb51bd329dadf61e0f599a97fc718e49b",
-            "text": "AKX-ALL-3: GPU measurements take the q3 CPU-region claim. [inference] Checked 2026-11-07 (AutoKe\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "199269dcb51bd329dadf61e0f599a97fc718e49b",
-            "text": "AKX-ALL-16 (G2): GPU serving profile as a planner input. [inference] Branch feat/ak-gpu-surface.\u2026",
             "window_48h": false
           }
         ],
@@ -2837,7 +2837,7 @@
       "track": "autokernel akx program (keep gate + all dims)"
     },
     {
-      "age_days": 3,
+      "age_days": 4,
       "archived_closed": 24,
       "blocked": 0,
       "blocked_by": [
@@ -2965,7 +2965,7 @@
       "track": "v11 promotion checklist"
     },
     {
-      "age_days": 2,
+      "age_days": 3,
       "blocked": 0,
       "blocked_by": [
         "INF-65",
@@ -3084,7 +3084,7 @@
       "track": "amd upstream contribution and collaboration"
     },
     {
-      "age_days": 6,
+      "age_days": 7,
       "archived_closed": 149,
       "blocked": 0,
       "blocked_by": [
@@ -3168,7 +3168,7 @@
       "track": "internal kb rag"
     },
     {
-      "age_days": 3,
+      "age_days": 4,
       "archived_closed": 102,
       "blocked": 0,
       "blocked_by": [
@@ -3318,7 +3318,7 @@
       "track": "glm52 reviewer capability gates"
     },
     {
-      "age_days": 3,
+      "age_days": 4,
       "archived_closed": 314,
       "blocked": 1,
       "blocked_by": [],
@@ -3494,7 +3494,7 @@
       "track": "autopilot continuous optimization"
     },
     {
-      "age_days": 2,
+      "age_days": 3,
       "archived_closed": 213,
       "blocked": 0,
       "blocked_by": [],
@@ -3639,7 +3639,7 @@
       "track": "context folding progressive"
     },
     {
-      "age_days": 2,
+      "age_days": 3,
       "archived_closed": 185,
       "blocked": 1,
       "blocked_by": [],
@@ -3828,7 +3828,7 @@
       "track": "decision aware routing"
     },
     {
-      "age_days": 3,
+      "age_days": 4,
       "archived_closed": 102,
       "blocked": 0,
       "blocked_by": [
@@ -3984,7 +3984,7 @@
       "track": "churn pipeline"
     },
     {
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 317,
       "blocked": 0,
       "blocked_by": [],
@@ -4170,7 +4170,7 @@
       "track": "non inference backlog"
     },
     {
-      "age_days": 5,
+      "age_days": 6,
       "archived_closed": 380,
       "blocked": 0,
       "blocked_by": [],
@@ -4290,7 +4290,7 @@
       "track": "session bus thin dispatcher"
     },
     {
-      "age_days": 2,
+      "age_days": 3,
       "archived_closed": 121,
       "blocked": 0,
       "blocked_by": [],
@@ -4495,7 +4495,7 @@
       "track": "stack change governance pipeline"
     },
     {
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 450,
       "blocked": 5,
       "blocked_by": [
@@ -4731,7 +4731,7 @@
       "track": "kv prefix fork and paged attention"
     },
     {
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [
@@ -4977,7 +4977,7 @@
       "track": "harness selection and integration"
     },
     {
-      "age_days": 5,
+      "age_days": 6,
       "archived_closed": 2,
       "blocked": 0,
       "blocked_by": [],
