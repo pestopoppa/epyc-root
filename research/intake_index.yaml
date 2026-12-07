@@ -288199,7 +288199,7 @@
 
     2026-10-20 SEA-Eval (arXiv:2604.08988, intake-2156) dived: no general cross-episode metric needed in HIL-2; conditional memory-feature leg only. Declined (wave-1 dive): github.com/relai-ai/Continual-Learning-Terminal-Bench (kept candidates only, rejected ones not released; decline for now, operator may override), arXiv 2604.04247 Combee, arXiv 2603.18718 MemMA, arXiv 2601.18226 Yunjue agent, arXiv 2509.04642 Maestro (no EPYC consumer).
 
-    2026-10-20 Stage-4 (harness-cluster intake): dive-surfaced and operator-flag sources recorded against this entry: HC-UNR-24: Dive-surfaced source left unread at the wave cap: arXiv 2604.04247 Combee; 2603.18718 MemMA; 2601.18226 Yunjue; 2509.04642 Maestro -> decline: no EPYC consumer; HC-FLG-06: Operator-flag source: relai-ai/Continual-Learning-Terminal-Bench repository (recommend monitor on a continual-stream pilot suite) -> M16. DP-D recommendations are the defaults; the operator has not yet answered DP-D.
+    2026-10-20 Stage-4 (harness-cluster intake): dive-surfaced and operator-flag sources recorded against this entry: HC-UNR-24: Dive-surfaced source left unread at the wave cap: arXiv 2604.04247 Combee; 2603.18718 MemMA; 2601.18226 Yunjue; 2509.04642 Maestro -> decline: no EPYC consumer; HC-FLG-06: Operator-flag source: relai-ai/Continual-Learning-Terminal-Bench repository (recommend monitor on a continual-stream pilot suite) -> M16. DP-D recommendations are the defaults; the operator has not yet answered DP-D. 2026-12-07 M16-FLAGSRC-APPLY, DP-D accepted by operator (OP-FLAGSRC 2026-11-11): HC-FLG-06 -> monitor on a continual-stream pilot suite.
 - id: intake-2144
   arxiv_id: '2605.30621'
   url: https://arxiv.org/abs/2605.30621
@@ -290216,7 +290216,7 @@
   - claim_index: 4
     effect: unaffected
     note: Quoted limitation re-read verbatim in Section 6 and App. B.2.
-  dive_corrections: '2026-10-20 Stage-4 (harness-cluster intake): dive-surfaced and operator-flag sources recorded against this entry: HC-FLG-01: Operator-flag source: Parametric continual-learning references SIEVE 2604.02339, 2601.19897, 2601.20802, sparse memory finetuning 2510.15103, SEAL 2506.10943 (recommend monitor under the weights-lane trigger) -> M16; HC-FLG-02: Operator-flag source: SWE-Bench-CL 2507.00014 and LifelongAgentBench 2505.11942 (recommend decline, reversible) -> M16. DP-D recommendations are the defaults; the operator has not yet answered DP-D.'
+  dive_corrections: '2026-10-20 Stage-4 (harness-cluster intake): dive-surfaced and operator-flag sources recorded against this entry: HC-FLG-01: Operator-flag source: Parametric continual-learning references SIEVE 2604.02339, 2601.19897, 2601.20802, sparse memory finetuning 2510.15103, SEAL 2506.10943 (recommend monitor under the weights-lane trigger) -> M16; HC-FLG-02: Operator-flag source: SWE-Bench-CL 2507.00014 and LifelongAgentBench 2505.11942 (recommend decline, reversible) -> M16. DP-D recommendations are the defaults; the operator has not yet answered DP-D. 2026-12-07 M16-FLAGSRC-APPLY, DP-D accepted by operator (OP-FLAGSRC 2026-11-11): HC-FLG-01 -> monitor under the weights-lane trigger; HC-FLG-02 -> decline, reversible.'
 - id: intake-2150
   arxiv_id: '2510.00615'
   url: https://arxiv.org/abs/2510.00615
@@ -291527,7 +291527,7 @@
   depends_on: []
   second_reader: 'Second reader (Haiku): re-find 15/15 yes; support 11 yes/3 partial/0 no; five anchors
     fixed or added afterwards (G08, G11, G16, G17; see DIVE.md).'
-  dive_corrections: '2026-10-20 Stage-4 (harness-cluster intake): dive-surfaced and operator-flag sources recorded against this entry: HC-FLG-03: Operator-flag source: METR long software tasks 2503.14499 (recommend decline, cite as background) -> M16; HC-FLG-04: Operator-flag source: Forecasting Frontier Language Model Agent Capabilities 2502.15850 (recommend decline) -> M16. DP-D recommendations are the defaults; the operator has not yet answered DP-D.'
+  dive_corrections: '2026-10-20 Stage-4 (harness-cluster intake): dive-surfaced and operator-flag sources recorded against this entry: HC-FLG-03: Operator-flag source: METR long software tasks 2503.14499 (recommend decline, cite as background) -> M16; HC-FLG-04: Operator-flag source: Forecasting Frontier Language Model Agent Capabilities 2502.15850 (recommend decline) -> M16. DP-D recommendations are the defaults; the operator has not yet answered DP-D. 2026-12-07 M16-FLAGSRC-APPLY, DP-D accepted by operator (OP-FLAGSRC 2026-11-11): HC-FLG-03 -> decline, cite as background; HC-FLG-04 -> decline.'
 - id: intake-2155
   arxiv_id: '2603.08993'
   url: https://arxiv.org/abs/2603.08993
@@ -292075,7 +292075,7 @@
   dive_corrections: |-
     2026-10-20 Stage-2b read the paper from disk (v3, with v1 diffed). No Stage-1 entry existed; the only prior knowledge was the title and a one-line citation in the 2605.30621 dive. Outcome: the paper does NOT establish a cross-episode metric that HIL-2 must adopt (see DIVE.md). For the wave-1 entries: the question 'does HIL-2 need a cross-episode metric beyond held-out transfer' is answered no for the general checklist, with one conditional leg for memory-accumulating features; this should be recorded in their dive_corrections by main.
 
-    2026-10-20 Stage-4 (harness-cluster intake): dive-surfaced and operator-flag sources recorded against this entry: HC-FLG-05: Operator-flag source: GenericAgent 2604.17091 (recommend monitor under the first re-distil trigger) -> M16. DP-D recommendations are the defaults; the operator has not yet answered DP-D.
+    2026-10-20 Stage-4 (harness-cluster intake): dive-surfaced and operator-flag sources recorded against this entry: HC-FLG-05: Operator-flag source: GenericAgent 2604.17091 (recommend monitor under the first re-distil trigger) -> M16. DP-D recommendations are the defaults; the operator has not yet answered DP-D. 2026-12-07 M16-FLAGSRC-APPLY, DP-D accepted by operator (OP-FLAGSRC 2026-11-11): HC-FLG-05 -> monitor under the first re-distil trigger.
 - id: intake-2157
   arxiv_id: '2606.00408'
   url: https://arxiv.org/abs/2606.00408
@@ -294285,7 +294285,7 @@
     score, the instance-token memory filter and the retention metric are portable and cheap; the headline
     gains rest on small splits, one run per cell and API models, and the paper concedes no compute-matched
     baseline.
-  dive_corrections: '2026-10-20 Stage-4 (harness-cluster intake): dive-surfaced and operator-flag sources recorded against this entry: HC-FLG-07: Operator-flag source: HarnessForge 2606.01779 (recommend monitor under the weights-lane trigger) -> M16; HC-FLG-08: Operator-flag source: MUSE-Autoskill 2605.27366 (recommend monitor under the skillbank-gate trigger) -> M16. DP-D recommendations are the defaults; the operator has not yet answered DP-D.'
+  dive_corrections: '2026-10-20 Stage-4 (harness-cluster intake): dive-surfaced and operator-flag sources recorded against this entry: HC-FLG-07: Operator-flag source: HarnessForge 2606.01779 (recommend monitor under the weights-lane trigger) -> M16; HC-FLG-08: Operator-flag source: MUSE-Autoskill 2605.27366 (recommend monitor under the skillbank-gate trigger) -> M16. DP-D recommendations are the defaults; the operator has not yet answered DP-D. 2026-12-07 M16-FLAGSRC-APPLY, DP-D accepted by operator (OP-FLAGSRC 2026-11-11): HC-FLG-07 -> monitor under the weights-lane trigger; HC-FLG-08 -> monitor under the skillbank-gate trigger.'
 - id: intake-2166
   arxiv_id: '2606.14249'
   url: https://arxiv.org/abs/2606.14249
@@ -295334,7 +295334,7 @@
   - claim_index: 0
     effect: unaffected
     note: Task counts, methods, generators, solver set-up re-read from section 3-4 and App. N.
-  dive_corrections: '2026-10-20 Stage-4 (harness-cluster intake): dive-surfaced and operator-flag sources recorded against this entry: HC-UNR-19: Dive-surfaced source left unread at the wave cap: arXiv 2602.08004 Agent Skills data-driven analysis; Wu and Zhang procedural-memory survey (TechRxiv) -> decline: taxonomy only, no mechanism; HC-UNR-20: Dive-surfaced source left unread at the wave cap: arXiv 2602.01869 (cited as ProcMEM) -> decline: identifier unverified (the abstract title no longer matches), so it is not persisted; HC-FLG-10: Operator-flag source: Memento-Skills 2603.18743 (recommend decline) -> M16. DP-D recommendations are the defaults; the operator has not yet answered DP-D.'
+  dive_corrections: '2026-10-20 Stage-4 (harness-cluster intake): dive-surfaced and operator-flag sources recorded against this entry: HC-UNR-19: Dive-surfaced source left unread at the wave cap: arXiv 2602.08004 Agent Skills data-driven analysis; Wu and Zhang procedural-memory survey (TechRxiv) -> decline: taxonomy only, no mechanism; HC-UNR-20: Dive-surfaced source left unread at the wave cap: arXiv 2602.01869 (cited as ProcMEM) -> decline: identifier unverified (the abstract title no longer matches), so it is not persisted; HC-FLG-10: Operator-flag source: Memento-Skills 2603.18743 (recommend decline) -> M16. DP-D recommendations are the defaults; the operator has not yet answered DP-D. 2026-12-07 M16-FLAGSRC-APPLY, DP-D accepted by operator (OP-FLAGSRC 2026-11-11): HC-FLG-10 -> decline.'
 - id: intake-2170
   arxiv_id: '2609.24974'
   url: https://arxiv.org/abs/2609.24974
@@ -295643,7 +295643,7 @@
   - claim_index: 3
     effect: unaffected
     note: Table 3 values re-read; USPTO only.
-  dive_corrections: '2026-10-20 Stage-4 (harness-cluster intake): dive-surfaced and operator-flag sources recorded against this entry: HC-FLG-09: Operator-flag source: Co-evolution cluster Co-Harness 2607.22688, HASE 2607.03935, WHALE 2609.00196 (recommend monitor under the weights-lane trigger) -> M16. DP-D recommendations are the defaults; the operator has not yet answered DP-D.'
+  dive_corrections: '2026-10-20 Stage-4 (harness-cluster intake): dive-surfaced and operator-flag sources recorded against this entry: HC-FLG-09: Operator-flag source: Co-evolution cluster Co-Harness 2607.22688, HASE 2607.03935, WHALE 2609.00196 (recommend monitor under the weights-lane trigger) -> M16. DP-D recommendations are the defaults; the operator has not yet answered DP-D. 2026-12-07 M16-FLAGSRC-APPLY, DP-D accepted by operator (OP-FLAGSRC 2026-11-11): HC-FLG-09 -> monitor under the weights-lane trigger.'
 - id: intake-2171
   arxiv_id: '2603.10044'
   url: https://arxiv.org/abs/2603.10044
@@ -297378,7 +297378,7 @@
     note: Fig. 5 numbers are read from text (figure bars not re-measured); the transfer test uses Sonnet
       4.5-evolved skills on an Opus 4.7 solver on one benchmark.
   paper_html_sha256: c7caf4b1ca9e2cebe76cea03621dd020e169eb06c173bd2c28c1be9bf629759f
-  dive_corrections: '2026-10-20 Stage-4 (harness-cluster intake): dive-surfaced and operator-flag sources recorded against this entry: HC-FLG-12: Operator-flag source: Harness Evolution as Learning 2609.36892 (recommend decline) -> M16; HC-FLG-13: Operator-flag source: EvoAgentBench 2607.05202 (recommend decline) -> M16. DP-D recommendations are the defaults; the operator has not yet answered DP-D.'
+  dive_corrections: '2026-10-20 Stage-4 (harness-cluster intake): dive-surfaced and operator-flag sources recorded against this entry: HC-FLG-12: Operator-flag source: Harness Evolution as Learning 2609.36892 (recommend decline) -> M16; HC-FLG-13: Operator-flag source: EvoAgentBench 2607.05202 (recommend decline) -> M16. DP-D recommendations are the defaults; the operator has not yet answered DP-D. 2026-12-07 M16-FLAGSRC-APPLY, DP-D accepted by operator (OP-FLAGSRC 2026-11-11): HC-FLG-12 -> decline; HC-FLG-13 -> decline.'
 - id: intake-2179
   arxiv_id: '2608.08466'
   url: https://arxiv.org/abs/2608.08466
@@ -298418,7 +298418,7 @@
   - claim_index: 2
     effect: unaffected
     note: Stated plainly in the main text and table; baselines partly transcribed.
-  dive_corrections: '2026-10-20 Stage-4 (harness-cluster intake): dive-surfaced and operator-flag sources recorded against this entry: HC-FLG-11: Operator-flag source: EvoHarness-RL 2608.05446 (earlier decline superseded: dived as intake-2184) (no decision needed) -> M16. DP-D recommendations are the defaults; the operator has not yet answered DP-D.'
+  dive_corrections: '2026-10-20 Stage-4 (harness-cluster intake): dive-surfaced and operator-flag sources recorded against this entry: HC-FLG-11: Operator-flag source: EvoHarness-RL 2608.05446 (earlier decline superseded: dived as intake-2184) (no decision needed) -> M16. DP-D recommendations are the defaults; the operator has not yet answered DP-D. 2026-12-07 M16-FLAGSRC-APPLY, DP-D accepted by operator (OP-FLAGSRC 2026-11-11): HC-FLG-11 -> no decision needed (earlier decline superseded).'
 - id: intake-2185
   arxiv_id: '2502.00757'
   url: https://arxiv.org/abs/2502.00757
