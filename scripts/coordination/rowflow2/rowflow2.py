@@ -78,6 +78,7 @@ LEGACY_SCHEMA = "epyc.row.v3"
 GPU_MODES = ("none", "shared", "exclusive")
 ENDED_REASONS = ("complete", "exit", "stopped", "superseded", "withdrawn", "dead-poller", "disk-floor", "window-end", "idle-held")
 IDLE_WARN_S = IDLE_HELD_S // 3                  # derived, not a tunable: the owner warning (300 s) precedes the end (900 s)
+SMOKE_MAX_FAILS = 3                             # fixed rule: consecutive smoke failures that park a row
 IDLE_HELD_RETRY = 1                             # fixed rule: one re-queue after an idle-held end; the second end is terminal
 # ---- Pass 4 rules (keeper-friction-review-20261105.md P4.3 #1, #2, #4; INF-22 GPU ordering 2026-11-06). Each carries a
 # switch so its test has a NEGATIVE CONTROL (the old path must fail the new assertion); the switches are facts, not tunables.
@@ -105,7 +106,7 @@ SPEC_FIELDS = {"id": str, "owner": str, "handoff_task": str, "launcher": str, "s
 SPEC_OPTIONAL = {"quiet_reason": str, "measured_ack": str, "supersedes": (str, list), "fix_ref": str,
                  "published_at": str, "schema": str, "legacy": dict, "timing": bool, "width_justification": str, "smoke_predicate": str}
 FACTS = ("NCORES", "GPU_HOST_THREADS", "GPU_SIBLING_CORES", "QUARTERS", "ROW_CORES", "SCHEMA", "LEGACY_SCHEMA", "GPU_MODES",
-         "ENDED_REASONS", "SPEC_FIELDS", "SPEC_OPTIONAL", "FACTS", "TUNABLES", "CONFIG", "IDLE_WARN_S", "IDLE_HELD_RETRY",
+         "ENDED_REASONS", "SPEC_FIELDS", "SPEC_OPTIONAL", "FACTS", "TUNABLES", "CONFIG", "IDLE_WARN_S", "IDLE_HELD_RETRY", "SMOKE_MAX_FAILS",
          "PARK_ON_REFUSAL", "REFUSAL_RCS", "REFUSAL_REASONS", "COMPLETE_BEATS_DEAD", "GPU_IDLE_BY_GPU_SIGNALS", "GPU_IDLE_PCT",
          "RANK_AT_GRANT_TIME", "SMOKE_RANK_GATE", "VRAM_SAMPLE_S", "RESIDENCY_SCHEMA", "RESIDENCY_MIN_BYTES",
          "HOLD_FILE", "HOLD_NAME_RE", "NO_RESERVE_UNKNOWN")
@@ -1490,6 +1491,37 @@ def stamp_job_sha(flags, rid):
             write_text(f, json.dumps(r) + "\n")
 
 
+def smoke_breaker(flags, rid, now, log, deadline=False):
+    """TOKEN-AUDIT-7: count consecutive non-PASS smokes of a row id (BREAKER.json; a PASS or `unpark` resets it). From the
+    SMOKE_MAX_FAILS-th on, the row is PARKED with one escalation + one alert. As for a refusal park, a changed launcher/job/spec
+    gets one fresh attempt, whose failure parks it again. Call once per smoke end, before SMOKE.json is removed."""
+    dd = os.path.join(flags, "dryrun", rid)
+    sm = load_json(os.path.join(dd, "SMOKE.json")) or {}
+    ledger = os.path.join(dd, "BREAKER.json")
+    p = os.path.join(dd, "PASS.json")
+    if not deadline and os.path.exists(p) and os.path.getmtime(p) >= float(sm.get("start", 0)) - 1:
+        if os.path.exists(ledger):
+            os.remove(ledger)
+        return
+    n = int((load_json(ledger) or {}).get("fails", 0)) + 1
+    write_text(ledger, json.dumps({"id": rid, "fails": n, "at": iso(now)}) + "\n")
+    manifest = load_json(os.path.join(flags, "ready", rid + ".json"))
+    if n < SMOKE_MAX_FAILS or not manifest:
+        return
+    why = f"{n} consecutive smoke failures"
+    fix = f"{rid}: {why}; parked - fix the smoke failure and republish, or `rowflow2.py unpark --id {rid}`"
+    write_text(os.path.join(dd, "PARKED.json"), json.dumps({
+        "id": rid, "kind": "breaker", "reason": why, "at": iso(now), "launcher_sha256": sm.get("launcher_sha256"),
+        "job_sha256": sm.get("job_sha256"), "spec_sha256": spec_sha(manifest), "attempt": n, "fix_task": fix}) + "\n")
+    write_escalation(flags, rid, why, [("fix the smoke failure and republish", False),
+                                       (f"`rowflow2.py unpark --id {rid}` (the owner may)", False),
+                                       ("drop (remove ready/<id>.json)", False)], now)
+    write_text(os.path.join(flags, "rowflow2-alerts.jsonl"),
+               json.dumps({"kind": "breaker", "row_id": rid, "owner": manifest.get("owner"), "at": iso(now),
+                           "attempt": n, "fix_task": fix}) + "\n", append=True)
+    log(f"BREAKER {rid}: {why}: parked")
+
+
 def park(flags, rid, spec, kind, e, now, log):
     """P4.3 #1: ONE FAIL-refused record + ONE alert per refusal episode; PARKED.json binds the row as published (launcher
     sha + spec sha); the refusing .ended is kept as evidence under dryrun/ and the grant is dropped, so the row is neither
@@ -1531,6 +1563,8 @@ def unpark(flags, rid, log=print):
         targets += [x for x in glob.glob(os.path.join(flags, "dryrun", rid + "*")) if os.path.isdir(x) and x != dd]
     for t in targets:
         os.makedirs(t, exist_ok=True)
+        if _ex(t, "BREAKER.json"):
+            os.remove(os.path.join(t, "BREAKER.json"))
         write_text(os.path.join(t, "UNPARK.json"), json.dumps({"id": os.path.basename(t), "at": iso(time.time())}) + "\n")
         if t != dd:
             had = had or _ex(t, "PARKED.json")
@@ -1622,6 +1656,7 @@ def tick(flags, now, meas, state, log, runner=None):
     for rid in w.smoke_finished:
         stamp_job_sha(flags, rid)
         smoke_alert(flags, rid, now)
+        smoke_breaker(flags, rid, now, log)
         os.remove(os.path.join(flags, "dryrun", rid, "SMOKE.json"))
     pend, waiting = smoke_rank_gate(w.pending, w.smoke_queue)
     if waiting:
@@ -1660,6 +1695,7 @@ def tick(flags, now, meas, state, log, runner=None):
                        "launcher_sha256": sha256(spec["launcher"]) if spec else None,
                        "job_sha256": (load_json(os.path.join(dd, "SMOKE.json")) or {}).get("job_sha256")}) + "\n")
             smoke_alert(flags, a[1], now, deadline=True)
+            smoke_breaker(flags, a[1], now, log, deadline=True)
             os.remove(os.path.join(dd, "SMOKE.json"))
             log(f"SMOKE-DEADLINE {a[1]} killed")
     file_step(flags, w, now, log)
