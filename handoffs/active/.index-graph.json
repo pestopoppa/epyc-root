@@ -213,8 +213,8 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-07T11:21:54Z",
-  "head_sha": "ed52ef4ab670e7b5e2b404f8c9c975ea4d37b7ee",
+  "generated_at": "2026-12-07T11:24:06Z",
+  "head_sha": "4e1fd3723376dc3e0fb3a9bf230a38c29d35bcf0",
   "inflow_summary": {
     "churn_48h": 38,
     "churn_7d": 819,
@@ -3732,9 +3732,9 @@
       "blocked_by": [
         "RTG-34"
       ],
-      "closed": 130,
-      "closed_in_file": 28,
-      "dispatchable": 18,
+      "closed": 131,
+      "closed_in_file": 29,
+      "dispatchable": 17,
       "domain": "routing-and-optimization",
       "guarded": 0,
       "handoff": "churn-pipeline.md",
@@ -3760,7 +3760,7 @@
         "followup_7d": 3,
         "intake_48h": 0,
         "intake_7d": 0,
-        "open_followup_backed": 17,
+        "open_followup_backed": 16,
         "open_intake_backed": 1,
         "recent_churns": [
           {
@@ -3869,7 +3869,7 @@
       },
       "last_advanced": "2026-12-07",
       "next_action": "Run TASKFLOW-STAGE1 comparison & apply AKPL-P1/P5/P6 + compute-guard/estimator after operator D9-ack",
-      "open": 18,
+      "open": 17,
       "priority": 0.0071,
       "priority_basis": {
         "campaign": 0,
@@ -3886,9 +3886,9 @@
       "archived_closed": 317,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 371,
-      "closed_in_file": 54,
-      "dispatchable": 25,
+      "closed": 372,
+      "closed_in_file": 55,
+      "dispatchable": 24,
       "domain": "routing-and-optimization",
       "guarded": 0,
       "handoff": "engineering-hygiene-backlog.md",
@@ -3914,7 +3914,7 @@
         "followup_7d": 0,
         "intake_48h": 6,
         "intake_7d": 7,
-        "open_followup_backed": 24,
+        "open_followup_backed": 23,
         "open_intake_backed": 1,
         "recent_churns": [
           {
@@ -4049,7 +4049,7 @@
       },
       "last_advanced": "2026-12-06",
       "next_action": "Land agent_hygiene_lint after D9-ack (all 7/7 LOOP-63..69 orchestrator refactors merged & closed)",
-      "open": 25,
+      "open": 24,
       "priority": 0.8844,
       "priority_basis": {
         "basis": "T5 inference-ready best open item (I): LOOP-25 \u2014 disk forecast in the depth alarm. Project free space from the ARMED and READY `e",
