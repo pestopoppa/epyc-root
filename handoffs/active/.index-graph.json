@@ -213,25 +213,25 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-07T01:56:47Z",
-  "head_sha": "6c9d11a8a3ce8ce6b2c331f3350ca50e22e0292e",
+  "generated_at": "2026-12-07T02:21:17Z",
+  "head_sha": "906f114350e27d20db87d6bc03c521bbc8c65fd1",
   "inflow_summary": {
-    "churn_48h": 25,
-    "churn_7d": 818,
+    "churn_48h": 26,
+    "churn_7d": 816,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 25,
+      "ticked": 26,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 119,
-      "ticked": 656,
+      "ticked": 654,
       "transferred_folded": 43
     },
-    "closed_48h": 25,
-    "closed_7d": 656,
+    "closed_48h": 26,
+    "closed_7d": 654,
     "followup_48h": 3,
     "followup_7d": 88,
     "intake_48h": 38,
@@ -242,13 +242,13 @@
         "completed_archive": 0,
         "date": "2026-12-03",
         "dest_state": "completed",
-        "exits": 38,
+        "exits": 37,
         "file": "handoffs/active/rocm-kernel-authoring.md",
         "id": "INF-03",
         "removed_declined": 2,
         "sha": "6fb4c5dddc152c6bbe0362f85e58d265b7f5540a",
         "slug": "rocm-kernel-authoring",
-        "ticked": 35,
+        "ticked": 34,
         "transferred_folded": 1
       }
     ]
@@ -1607,7 +1607,7 @@
       "track": "yarn context extension research"
     },
     {
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [
@@ -1622,12 +1622,12 @@
       "handoff": "kernel-champion-and-promotion.md",
       "id": "INF-65",
       "inflow": {
-        "churn_48h": 4,
+        "churn_48h": 5,
         "churn_7d": 25,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1636,7 +1636,7 @@
           "ticked": 21,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
+        "closed_48h": 5,
         "closed_7d": 21,
         "followup_48h": 3,
         "followup_7d": 4,
@@ -1645,6 +1645,15 @@
         "open_followup_backed": 10,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": "HIP-MMVQ-MMQ-GFX90A-CROSSOVER-1",
+            "kind": "ticked",
+            "sha": "906f114350e27d20db87d6bc03c521bbc8c65fd1",
+            "text": "[inference] Measure the per-type MMVQ-versus-MMQ crossover on MI210 gfx90a for Q8_0, IQ4_XS and \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-06",
             "dest": null,
@@ -1706,15 +1715,6 @@
             "kind": "ticked",
             "sha": "199269dcb51bd329dadf61e0f599a97fc718e49b",
             "text": "AKAGG-ADOPT-SNAPSHOT \u2014 the akagg session calls scripts/system/akagg_research_snapshot.py (7bbb70\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": "C22-SIGNED-SERVING-MATRIX",
-            "kind": "removed_declined",
-            "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
-            "text": "[inference] Complete the signed M1\u2013M5 experimental serving-shape comparisons on the bound full c\u2026",
             "window_48h": false
           }
         ],
@@ -1809,7 +1809,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-06",
+      "last_advanced": "2026-12-07",
       "next_action": "production-consolidated-v11 (32a68f07a/b10944) PROMOTED 2026-12-03; close C22-SIGNED-SERVING-MATRIX & remaining post-v11 boxes",
       "open": 12,
       "priority": 0.9075,
@@ -1845,9 +1845,9 @@
       "blocked_by": [
         "INF-65"
       ],
-      "closed": 209,
-      "closed_in_file": 48,
-      "dispatchable": 7,
+      "closed": 210,
+      "closed_in_file": 49,
+      "dispatchable": 6,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "cpu-decode-roofline-program.md",
@@ -1874,7 +1874,7 @@
         "intake_48h": 4,
         "intake_7d": 9,
         "open_followup_backed": 5,
-        "open_intake_backed": 2,
+        "open_intake_backed": 1,
         "recent_churns": [
           {
             "date": "2026-12-06",
@@ -2048,7 +2048,7 @@
       },
       "last_advanced": "2026-12-06",
       "next_action": "C27-r7-cpu-final (d8e3ccea4) PROMOTED in v11 (32a68f07a, 2026-12-03); remaining open boxes are RT-7/post-v11",
-      "open": 7,
+      "open": 6,
       "priority": 0.9191,
       "priority_basis": {
         "basis": "T4 inference-ready best open item (I): G2-CONC \u2014 BLOCKING PROMOTION GATE. Must run on the PROMOTION CANDIDATE BINARY, not on an a",
@@ -2609,7 +2609,7 @@
       "id": "INF-82",
       "inflow": {
         "churn_48h": 4,
-        "churn_7d": 57,
+        "churn_7d": 56,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2619,11 +2619,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 45,
+          "ticked": 44,
           "transferred_folded": 9
         },
         "closed_48h": 4,
-        "closed_7d": 45,
+        "closed_7d": 44,
         "followup_48h": 0,
         "followup_7d": 9,
         "intake_48h": 4,

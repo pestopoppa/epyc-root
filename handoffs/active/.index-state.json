@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 12,
       "oldest_advance": "2026-12-03",
-      "open": 193
+      "open": 192
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -155,7 +155,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 4,
-        "churn_7d": 57,
+        "churn_7d": 56,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -165,11 +165,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 45,
+          "ticked": 44,
           "transferred_folded": 9
         },
         "closed_48h": 4,
-        "closed_7d": 45,
+        "closed_7d": 44,
         "followup_48h": 0,
         "followup_7d": 9,
         "intake_48h": 4,
@@ -1142,8 +1142,8 @@
     "cpu-decode-roofline-program.md": {
       "archived_closed": 161,
       "blocked": 0,
-      "closed": 209,
-      "closed_in_file": 48,
+      "closed": 210,
+      "closed_in_file": 49,
       "guarded": 0,
       "inflow": {
         "churn_48h": 3,
@@ -1167,7 +1167,7 @@
         "intake_48h": 4,
         "intake_7d": 9,
         "open_followup_backed": 5,
-        "open_intake_backed": 2,
+        "open_intake_backed": 1,
         "recent_churns": [
           {
             "date": "2026-12-06",
@@ -1340,7 +1340,7 @@
         ]
       },
       "last_advanced": "2026-12-06",
-      "open": 7,
+      "open": 6,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2105,12 +2105,12 @@
       "closed_in_file": 27,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 4,
+        "churn_48h": 5,
         "churn_7d": 25,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2119,7 +2119,7 @@
           "ticked": 21,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
+        "closed_48h": 5,
         "closed_7d": 21,
         "followup_48h": 3,
         "followup_7d": 4,
@@ -2128,6 +2128,15 @@
         "open_followup_backed": 10,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": "HIP-MMVQ-MMQ-GFX90A-CROSSOVER-1",
+            "kind": "ticked",
+            "sha": "906f114350e27d20db87d6bc03c521bbc8c65fd1",
+            "text": "[inference] Measure the per-type MMVQ-versus-MMQ crossover on MI210 gfx90a for Q8_0, IQ4_XS and \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-06",
             "dest": null,
@@ -2189,15 +2198,6 @@
             "kind": "ticked",
             "sha": "199269dcb51bd329dadf61e0f599a97fc718e49b",
             "text": "AKAGG-ADOPT-SNAPSHOT \u2014 the akagg session calls scripts/system/akagg_research_snapshot.py (7bbb70\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": "C22-SIGNED-SERVING-MATRIX",
-            "kind": "removed_declined",
-            "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
-            "text": "[inference] Complete the signed M1\u2013M5 experimental serving-shape comparisons on the bound full c\u2026",
             "window_48h": false
           }
         ],
@@ -2292,7 +2292,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-06",
+      "last_advanced": "2026-12-07",
       "open": 12,
       "owner_index": "inference-research-index.md",
       "prune": {
@@ -4366,7 +4366,7 @@
   "retired_inflows": [
     {
       "churn_48h": 0,
-      "churn_7d": 38,
+      "churn_7d": 37,
       "churn_breakdown_48h": {
         "completed_archive": 0,
         "removed_declined": 0,
@@ -4376,11 +4376,11 @@
       "churn_breakdown_7d": {
         "completed_archive": 0,
         "removed_declined": 2,
-        "ticked": 35,
+        "ticked": 34,
         "transferred_folded": 1
       },
       "closed_48h": 0,
-      "closed_7d": 35,
+      "closed_7d": 34,
       "followup_48h": 0,
       "followup_7d": 2,
       "intake_48h": 0,
