@@ -384,6 +384,52 @@ prefix_cache_selection: {server: architect_critic, model_role: qwen38_27b_q8_loc
 `stack_commands.py:598`. The `frontdoor` row needs per-instance flags only if the halves are ever sized differently; today
 the derivation keeps all three at 32768, so the existing role-level scalar stays valid.
 
+### 3.9 PFX-SEL-1 field: `cache_idle_slots` on :8083 (UFH14-B4j draft)
+
+This section changes no launch flag. For :8083 it supersedes the §3.7 "must stay **on**" rule.
+
+**Field** (`orchestration/stack_topology.yaml`; the other keys of the row are as in §3.8):
+
+```yaml
+prefix_cache_selection:
+  architect_critic: {profile: agentic_long, warm_sessions: 8, shared_prefixes: 2, p90_prompt_tokens: 86988,
+                     cache_idle_slots: false}
+```
+
+| value | launcher emits | idle slot on a unified pool |
+|---|---|---|
+| `false` | `--no-cache-idle-slots` | stays resident in the pool |
+| `true` | `--cache-idle-slots` | saved to `--cache-ram` and cleared at each task launch (§1.4) |
+| absent | nothing | server default: on if `--cache-ram` > 0 |
+
+- Type is a strict bool. The compiler projects it to `runtime.flags.cache_idle_slots`; a selected server may not also
+  hand-carry that key (§3.8 one-writer rule). The lean stamp carries the value.
+- `cache_ram` stays 65536. A slot reused for another prompt is still saved to the RAM cache first (§1.2 step 4, at the
+  default `--slot-prompt-similarity` 0.1).
+
+**Pool full with idle contexts resident** (read in `server-context.cpp` at `32a68f07a`, not the `ffc1bac82` of §1):
+
+1. **Trigger.** There is no admission-time refusal or eviction here: the path runs when `llama_decode` fails (`ret != 0`).
+2. **Eviction priority.** `try_clear_idle_slots` purges the first non-processing slot with tokens in slot-array order,
+   not LRU or largest. One slot per retry. It logs `purging slot N with M tokens`.
+3. **The purge saves nothing.** No RAM-cache copy is made, so unless an older entry covers it, that conversation's next
+   turn is a cold prefill.
+4. **Active-slot protection.** Processing slots are never purged. `n_batch` is halved only when no idle slot is left.
+5. **Fail-closed end.** At `n_batch == 1` with `ret == 1`, **every processing slot** gets "Context size has been
+   exceeded." and is cleared. Protection therefore ends here.
+6. **Cache restore.** `prompt_load` does not purge idle slots (§1.7), so a restore that finds too few free cells fails and
+   that request prefills cold. Resident idle contexts make this more likely.
+
+The orchestrator already reads the field for its prefix credit (`src/backends/context_limits.py::idle_slot_residency`).
+
+**Bundling.** The field ships in ONE operator-signed stack-change package with KVU-16f's `-b 512 -ub 512`, once that A/B
+completes. No launch flag changes before the signature. Rollback is `cache_idle_slots: true` plus a :8083 relaunch.
+
+**State found while drafting (reconcile before filing).** The research `orchestration/model_registry.yaml` already
+declares `cache_idle_slots: false`, `batch: 512` and `ubatch: 512`, commented `STACKCHG-8083BATCH-20261004`,
+"operator-decided". `harness-program.md` (UFH14-B4j, 2026-10-04) still records that package as awaiting signature. The
+signature and the live :8083 argv were not verified.
+
 ---
 
 ## 4. Implementation split
