@@ -213,15 +213,15 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-07T15:43:17Z",
-  "head_sha": "9bc2f4cd1351ad98add459fb706fdb7f65fdedf8",
+  "generated_at": "2026-12-07T16:47:30Z",
+  "head_sha": "21fc9d241ead9841d8ce48aaad6898129b3da26b",
   "inflow_summary": {
-    "churn_48h": 69,
+    "churn_48h": 70,
     "churn_7d": 826,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 1,
-      "ticked": 68,
+      "ticked": 69,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
@@ -230,7 +230,7 @@
       "ticked": 664,
       "transferred_folded": 43
     },
-    "closed_48h": 68,
+    "closed_48h": 69,
     "closed_7d": 664,
     "followup_48h": 0,
     "followup_7d": 86,
@@ -1805,9 +1805,9 @@
       "blocked_by": [
         "INF-65"
       ],
-      "closed": 211,
-      "closed_in_file": 50,
-      "dispatchable": 6,
+      "closed": 212,
+      "closed_in_file": 51,
+      "dispatchable": 5,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "cpu-decode-roofline-program.md",
@@ -1834,7 +1834,7 @@
         "intake_48h": 5,
         "intake_7d": 8,
         "open_followup_backed": 5,
-        "open_intake_backed": 1,
+        "open_intake_backed": 0,
         "recent_churns": [
           {
             "date": "2026-12-07",
@@ -1997,7 +1997,7 @@
       },
       "last_advanced": "2026-12-07",
       "next_action": "C27-r7-cpu-final (d8e3ccea4) PROMOTED in v11 (32a68f07a, 2026-12-03); remaining open boxes are RT-7/post-v11",
-      "open": 6,
+      "open": 5,
       "priority": 0.9191,
       "priority_basis": {
         "basis": "T4 inference-ready best open item (I): G2-CONC \u2014 BLOCKING PROMOTION GATE. Must run on the PROMOTION CANDIDATE BINARY, not on an a",
@@ -2373,7 +2373,7 @@
       "id": "INF-80",
       "inflow": {
         "churn_48h": 7,
-        "churn_7d": 39,
+        "churn_7d": 38,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2383,11 +2383,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 38,
+          "ticked": 37,
           "transferred_folded": 0
         },
         "closed_48h": 7,
-        "closed_7d": 38,
+        "closed_7d": 37,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 5,
@@ -4575,22 +4575,22 @@
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 49,
+        "churn_48h": 6,
+        "churn_7d": 50,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 8,
-          "ticked": 29,
+          "ticked": 30,
           "transferred_folded": 12
         },
-        "closed_48h": 5,
-        "closed_7d": 29,
+        "closed_48h": 6,
+        "closed_7d": 30,
         "followup_48h": 0,
         "followup_7d": 19,
         "intake_48h": 8,
@@ -4598,6 +4598,15 @@
         "open_followup_backed": 74,
         "open_intake_backed": 17,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": "PFXC-SAVE-2",
+            "kind": "ticked",
+            "sha": "21fc9d241ead9841d8ce48aaad6898129b3da26b",
+            "text": "[non-inference] [code] Forward-port, one feature per commit on a fresh `llama.cpp-experimental` \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -4659,15 +4668,6 @@
             "kind": "transferred_folded",
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "Gate: taskflow r7 (strong briefs) vs r6 (no briefs), same 8 tasks. Pipeline-mgmt sends the per-t\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "transferred_folded",
-            "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
-            "text": "Plan, then build behind a default-off flag (worker_task_brief): map the brief fields onto the or\u2026",
             "window_48h": false
           }
         ],

@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 12,
       "oldest_advance": "2026-12-03",
-      "open": 187
+      "open": 186
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -1163,8 +1163,8 @@
     "cpu-decode-roofline-program.md": {
       "archived_closed": 161,
       "blocked": 0,
-      "closed": 211,
-      "closed_in_file": 50,
+      "closed": 212,
+      "closed_in_file": 51,
       "guarded": 0,
       "inflow": {
         "churn_48h": 5,
@@ -1188,7 +1188,7 @@
         "intake_48h": 5,
         "intake_7d": 8,
         "open_followup_backed": 5,
-        "open_intake_backed": 1,
+        "open_intake_backed": 0,
         "recent_churns": [
           {
             "date": "2026-12-07",
@@ -1350,7 +1350,7 @@
         ]
       },
       "last_advanced": "2026-12-07",
-      "open": 6,
+      "open": 5,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1889,22 +1889,22 @@
       "closed_in_file": 56,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 49,
+        "churn_48h": 6,
+        "churn_7d": 50,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 8,
-          "ticked": 29,
+          "ticked": 30,
           "transferred_folded": 12
         },
-        "closed_48h": 5,
-        "closed_7d": 29,
+        "closed_48h": 6,
+        "closed_7d": 30,
         "followup_48h": 0,
         "followup_7d": 19,
         "intake_48h": 8,
@@ -1912,6 +1912,15 @@
         "open_followup_backed": 74,
         "open_intake_backed": 17,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": "PFXC-SAVE-2",
+            "kind": "ticked",
+            "sha": "21fc9d241ead9841d8ce48aaad6898129b3da26b",
+            "text": "[non-inference] [code] Forward-port, one feature per commit on a fresh `llama.cpp-experimental` \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -1973,15 +1982,6 @@
             "kind": "transferred_folded",
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "Gate: taskflow r7 (strong briefs) vs r6 (no briefs), same 8 tasks. Pipeline-mgmt sends the per-t\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "transferred_folded",
-            "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
-            "text": "Plan, then build behind a default-off flag (worker_task_brief): map the brief fields onto the or\u2026",
             "window_48h": false
           }
         ],
@@ -3152,7 +3152,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 7,
-        "churn_7d": 39,
+        "churn_7d": 38,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3162,11 +3162,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 38,
+          "ticked": 37,
           "transferred_folded": 0
         },
         "closed_48h": 7,
-        "closed_7d": 38,
+        "closed_7d": 37,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 5,
