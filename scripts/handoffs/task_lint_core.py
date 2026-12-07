@@ -15,7 +15,7 @@ Rubric fields (see task-readiness-audit-20261102.md):
 import json, os, re, subprocess, sys, collections
 
 WS = '/workspace'
-REPOS = {'': WS, 'repos/epyc-orchestrator/': WS + '/repos/epyc-orchestrator',
+REPOS = {'': os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'repos/epyc-orchestrator/': WS + '/repos/epyc-orchestrator',
          'repos/epyc-inference-research/': WS + '/repos/epyc-inference-research'}
 RETIRED = [r'data/stt-cs8-public-20261030', r'data/openmementos', r'backups/episodic-leak-20260917',
            r'Qwen2\.5-Coder-32B[-_A-Za-z0-9.]*Q4_K_M', r'/mnt/raid0/llm/tmp/(?:wt|worktree)[^\s`]*',
