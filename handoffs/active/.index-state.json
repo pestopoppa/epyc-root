@@ -2113,22 +2113,22 @@
       "closed_in_file": 32,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 9,
-        "churn_7d": 28,
+        "churn_48h": 10,
+        "churn_7d": 29,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 9,
+          "ticked": 10,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 25,
+          "ticked": 26,
           "transferred_folded": 0
         },
-        "closed_48h": 9,
-        "closed_7d": 25,
+        "closed_48h": 10,
+        "closed_7d": 26,
         "followup_48h": 0,
         "followup_7d": 4,
         "intake_48h": 8,
@@ -2136,6 +2136,15 @@
         "open_followup_backed": 8,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": "CH-CPU-GATE-TIP",
+            "kind": "ticked",
+            "sha": "579f6e57e5d97821821ae53d21ee70bd4c214111",
+            "text": "[inference] Re-run the CPU gate on champion/llama-cpp at its current tip and record it with scri\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -2197,15 +2206,6 @@
             "kind": "ticked",
             "sha": "14542d025fc70df4964e923fb71e29e678f283f9",
             "text": "[inference] Size the gfx90a substitute for PDL on the Qwen4 hyper-connection chain (combine+norm\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-06",
-            "dest": null,
-            "id": "HIP-GRAPH-SLOTMODE-KEY-DESIGN-1",
-            "kind": "ticked",
-            "sha": "c48b6a71ed78b408bead71e9d650e26a7a74cf8b",
-            "text": "[non-inference] Write the design for a HIP graph cache keyed by slot-count bucket and speculatio\u2026",
             "window_48h": true
           }
         ],

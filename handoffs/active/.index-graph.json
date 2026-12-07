@@ -213,25 +213,25 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-07T22:14:55Z",
-  "head_sha": "ff82761650713f2772a32ec93cf04335b6fadf5b",
+  "generated_at": "2026-12-07T22:21:18Z",
+  "head_sha": "8fb19af91bacb867d8d3671b62fe2f84d08d0644",
   "inflow_summary": {
-    "churn_48h": 79,
-    "churn_7d": 835,
+    "churn_48h": 80,
+    "churn_7d": 836,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 1,
-      "ticked": 78,
+      "ticked": 79,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 119,
-      "ticked": 673,
+      "ticked": 674,
       "transferred_folded": 43
     },
-    "closed_48h": 78,
-    "closed_7d": 673,
+    "closed_48h": 79,
+    "closed_7d": 674,
     "followup_48h": 0,
     "followup_7d": 86,
     "intake_48h": 55,
@@ -1596,22 +1596,22 @@
       "handoff": "kernel-champion-and-promotion.md",
       "id": "INF-65",
       "inflow": {
-        "churn_48h": 9,
-        "churn_7d": 28,
+        "churn_48h": 10,
+        "churn_7d": 29,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 9,
+          "ticked": 10,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 25,
+          "ticked": 26,
           "transferred_folded": 0
         },
-        "closed_48h": 9,
-        "closed_7d": 25,
+        "closed_48h": 10,
+        "closed_7d": 26,
         "followup_48h": 0,
         "followup_7d": 4,
         "intake_48h": 8,
@@ -1619,6 +1619,15 @@
         "open_followup_backed": 8,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": "CH-CPU-GATE-TIP",
+            "kind": "ticked",
+            "sha": "579f6e57e5d97821821ae53d21ee70bd4c214111",
+            "text": "[inference] Re-run the CPU gate on champion/llama-cpp at its current tip and record it with scri\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -1680,15 +1689,6 @@
             "kind": "ticked",
             "sha": "14542d025fc70df4964e923fb71e29e678f283f9",
             "text": "[inference] Size the gfx90a substitute for PDL on the Qwen4 hyper-connection chain (combine+norm\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-06",
-            "dest": null,
-            "id": "HIP-GRAPH-SLOTMODE-KEY-DESIGN-1",
-            "kind": "ticked",
-            "sha": "c48b6a71ed78b408bead71e9d650e26a7a74cf8b",
-            "text": "[non-inference] Write the design for a HIP graph cache keyed by slot-count bucket and speculatio\u2026",
             "window_48h": true
           }
         ],
