@@ -213,8 +213,8 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-07T14:06:29Z",
-  "head_sha": "dc0dd7d39f575dfc7720c6e43607cd16c3ebf761",
+  "generated_at": "2026-12-07T14:11:20Z",
+  "head_sha": "3d5d5371d565e6694b96048f6b913aef7c4e7518",
   "inflow_summary": {
     "churn_48h": 45,
     "churn_7d": 802,
@@ -1155,9 +1155,9 @@
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 378,
-      "closed_in_file": 42,
-      "dispatchable": 13,
+      "closed": 379,
+      "closed_in_file": 43,
+      "dispatchable": 12,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "speculative-decoding.md",
@@ -1183,7 +1183,7 @@
         "followup_7d": 0,
         "intake_48h": 6,
         "intake_7d": 16,
-        "open_followup_backed": 5,
+        "open_followup_backed": 4,
         "open_intake_backed": 8,
         "recent_churns": [
           {
@@ -1312,7 +1312,7 @@
       },
       "last_advanced": "2026-12-07",
       "next_action": "Advance SPEC-PIT.1, CAFE-3 & CAFE-4 MI210 HIP arm (POST1129-CPU-SPECDEC-RECAL closed; update model_registry.yaml)",
-      "open": 13,
+      "open": 12,
       "priority": 0.9769,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-gnx-r2-nativeproof-20261026: harness fix: original native read-onl",
