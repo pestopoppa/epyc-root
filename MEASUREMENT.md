@@ -37,6 +37,10 @@ for the other:
   only" applies ONLY inside the autopilot objective scope — it does not demote t/s claims
   produced under a bench protocol.
 
+Reviewer decision-quality metrics (FA, FR, yield, CR, agreement) are scoped to `P-REV-1` and
+gate reviewer configurations only, never a model-quality (T0–T3) axis; reviewer latency,
+throughput and token cost stay under `P-AB-1` / `P-SPEED-OBJ`.
+
 Metric direction MUST be stated wherever ambiguous (`higher-better` / `lower-better`) —
 confirmed-direction errors have burned debugging time before (CLAUDE.md §Debugging).
 
@@ -65,6 +69,7 @@ Status: ✅ ratified, 📋 staged (operator-apply).
 | P-PAIRED | Paired A/B significance verdict (McNemar) | verdict (not delta) | 📋 staged 2026-07-23 | Q |
 | P-SMOKE-1 | Sanity check — unblocks work, gates nothing | pass/fail | ✅ | Q |
 | P-SPEED-OBJ | Autopilot throughput objective | task_rate (↑) | ✅ | §1 above |
+| P-REV-1 | Reviewer decision calibration: keep / revert / deploy / promote of a reviewer configuration | FA (↓), FR (↓), request-evidence yield (↑), CR (↑), Cohen's κ (↑) with abstention rate | 📋 staged 2026-12-07 | appendix |
 | P-GPU-1 | MI210 GPU canonical throughput | t/s (↑) | ✅ 2026-07-19 | G |
 | P-SHED-1 | Cross-device shed trade (CPU→GPU displacement) | net task_rate (↑) | ✅ | G |
 | P-DFLASH-LINEUP-1 | DFlash lineup enablement (per-lane) | acceptance + t/s ratio (↑) | ✅ 2026-07-25 | G |
@@ -130,6 +135,13 @@ Status: ✅ ratified, 📋 staged (operator-apply).
   result states the effect sizes its power excludes AND cites a positive control, asserted in both
   directions, proving the mechanism reached the system under test. Lacking either, the result is
   recorded as `untested` and is not a negative. Normative text: **BOUNDED-NULL-1** (appendix).
+- **Reviewer calibration (`P-REV-1`)**: `reviewer FA x% (k/n_bad), FR y% (k/n_good), FA/FR r,
+  yield z% (k/n_re), CR c% (k/n_multi), kappa K, abstain a% (k/n_attempted), confusion
+  TP/FP/FN/TN (n=N/arm, corpus rev-<id>@<hash8>, gold=<source>/v<ver>,
+  reviewer=<model>/<quant>/gbnf=<on|off>, grader=<model>, rubric=v<r>, mode=<shadow|live>)
+  [P-REV-1/<instrument-ver>, YYYY-MM-DD, attest <id>]`
+  ❌ `reviewer catches 95% of bugs` (no instrument, no n, no protocol, and does not say whether
+  the cause of the defect was identified)
 - Per-protocol grammar extensions (e.g. `P-PAIRED` verdict rows, `P-SHED-1` f/stress fields)
   are defined in each protocol's annex entry.
 
@@ -146,6 +158,8 @@ Status: ✅ ratified, 📋 staged (operator-apply).
 | Serving `p95_dev` floor, GPU `qwen3.8-27b-q8-gpu-dflash2-np4`, **unit = process launch** | 6.596% (n=24); n=10 bootstrap spans 4.200–7.821% | `data/ak-r2358-shim-serving-2026-09-08/` |
 | Dispersion by unit, one host one day: within-session (**arm**) / between-session (**process launch**) | sd 0.501% / 2.793% — floor ~13× coarser | `data/inf70-retest1-2026-09-08/` |
 | Between-launch `p95_dev` vs concurrency, np = 1 / 2 / 4 / 8 | 0.44% / 1.60% / 3.33% / 1.82% | `data/ak-champion-maxperf-2026-09-08/` |
+| Reviewer rate resolution, **unit = decision** (CR: candidate) | `1 / denominator` of that rate | `P-REV-1` |
+| Reviewer CR inflation caveat, **unit = candidate** | CR ≈ 81% reachable at near-random accuracy | intake-837 |
 
 **Every row here names its `unit`, or it is not a gate input** (FLOOR-UNIT-1). The six pre-2026-09-08
 rows do not yet carry one: they are retained exactly as written and MUST NOT be substituted for a
@@ -349,6 +363,8 @@ confers no authority beyond its own enumeration.
 4. **New measurements** — cite a protocol from §2. No protocol → observation, not claim.
 
 ## CHANGELOG
+
+- **2026-12-07 (v2.x)** — AMENDMENT (RC-6a, new protocol `P-REV-1`): reviewer calibration accounting (§1, §2, §3, §4, appendix), with Cohen's κ, a declared abstention estimand and its reported rate.
 
 - **2026-11-26 (v2.x)** — AMENDMENT (Annex Q, new protocol `P-MEMEVAL-1`): admits Tulving 200ch/100K and BEAM 128K
   as the M-12 memory-on vs memory-off instruments (operator decision OP-42, 2026-11-26). Fixes prompt-matched arms,
@@ -765,3 +781,48 @@ A/A calibrations rather than a paired A/B, because the available comparator vari
 same-build environment arm is inexpressible) and its median-contrast statistic is exactly what misses
 a compressed downside tail — the shape the effect under test would have had. A means-only comparator
 can return a null on a real effect, and such a null satisfies neither clause above.
+
+
+## P-REV-1 — reviewer decision calibration (instrument card; staged 2026-12-07)
+
+**Gating precondition.** Until the operator merges this block and marks `P-REV-1` ratified in §2,
+every reviewer FA / FR / yield / CR / agreement number is an **observation** and MUST NOT gate any
+keep / revert / deploy / promote decision. Earlier numbers stay observations after ratification.
+
+**Instrument** = decision corpus id + content hash; gold-label source + version (gate-worthy rows
+need at least 2 oracles or human arbitration); reviewer model + quant + grammar flag; grading model;
+rubric version; shadow/live mode; n decisions. Changing any field is a new instrument version
+(era row, `scope: reviewer_plane`); prior rates are never rescaled. An externally graded sample
+also pins `judge=<model-id>@YYYY-MM-DD`.
+
+**Verdict classes.** Accept = `approve`. Reject = `reject`, `reject_to_empty`, `request_changes`.
+Accept and reject are *terminal*. Everything else is an *abstention*: `request_evidence`,
+`escalate`, tie, parse failure or empty output.
+
+| Metric | Numerator / denominator |
+|---|---|
+| FA (↓) | accepts on gold-bad / terminal verdicts on gold-bad |
+| FR (↓) | rejects on gold-good / terminal verdicts on gold-good |
+| Request-evidence yield (↑) | gold-bad `request_evidence` rows / gold-labelled `request_evidence` rows |
+| CR (↑) | candidates whose terminal verdicts all agree / candidates with at least 2 terminal runs |
+
+Every rate carries its counts. An empty denominator is reported as not computable, with the cause,
+never omitted and never 0. FA and FR are reported separately, with the FA/FR ratio. CR is read
+beside accuracy.
+
+**Agreement and abstention.** Report Cohen's κ between reviewer verdict and gold, with the 2×2
+confusion matrix, gold prevalence and the reviewer's accept rate (κ falls under skewed marginals).
+**Declared estimand:** κ is conditional on a terminal verdict. The **abstention rate** = abstentions
+/ all gold-labelled attempted decisions MUST be reported beside κ, broken down by cause, even when
+zero. A κ without it is not a claim. Recoding abstentions or treating them as a third class is a
+different estimand and is labelled as such. Infrastructure failures (outage, timeout) are not
+attempted decisions; their rate is reported separately.
+
+**Homogeneous representation guard.** One reported rate covers one candidate representation (source
+benchmark, suite and scoring method, e.g. patch diff, exact answer or code prefix). A mixed
+selection is refused for claims; explicitly allowing the mix yields an observation only.
+
+**Promotion decisions.** Paired arms per `P-AB-1` (same decisions, prompts, grammar, stop rules and
+verifier budget), N ≥ 100 per arm, test-retest of at least 2 runs (`pass^k`), and flag-state
+attestation in the run header. A single-corpus, single-run number is an observation. Read
+transcripts before trusting a surprising FA/FR change.
