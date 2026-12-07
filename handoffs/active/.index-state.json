@@ -2972,22 +2972,22 @@
       "frozen": 1,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 20,
+        "churn_48h": 2,
+        "churn_7d": 21,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 19,
+          "ticked": 20,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 19,
+        "closed_48h": 2,
+        "closed_7d": 20,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -2995,6 +2995,15 @@
         "open_followup_backed": 20,
         "open_intake_backed": 15,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": "QWEN4-MTP-HNORM-AB-1",
+            "kind": "ticked",
+            "sha": "6ecb61470a16c05d58d972dba31bb1e85ad47e36",
+            "text": "[inference] Check whether the fork contains upstream commit 0a069810 (MTP hidden norm over the f\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-06",
             "dest": null,
@@ -3056,15 +3065,6 @@
             "kind": "ticked",
             "sha": "e33d5ca1d008ff408043d38097334dac2d982573",
             "text": "[non-inference, code] Port #32217 base `inkling2` arch plus missing infra. Model: Inkling 2 Mini\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-01",
-            "dest": null,
-            "id": "INK2-PORT-1b",
-            "kind": "ticked",
-            "sha": "e33d5ca1d008ff408043d38097334dac2d982573",
-            "text": "[non-inference, code] Port #32429 attention-mask fixes (prerequisite of #32694). Model: Inkling \u2026",
             "window_48h": false
           }
         ],
@@ -3128,7 +3128,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-06",
+      "last_advanced": "2026-12-07",
       "open": 34,
       "owner_index": "research-evaluation-index.md",
       "prune": {
@@ -4366,7 +4366,7 @@
   "retired_inflows": [
     {
       "churn_48h": 0,
-      "churn_7d": 40,
+      "churn_7d": 38,
       "churn_breakdown_48h": {
         "completed_archive": 0,
         "removed_declined": 0,
@@ -4376,13 +4376,13 @@
       "churn_breakdown_7d": {
         "completed_archive": 0,
         "removed_declined": 2,
-        "ticked": 37,
+        "ticked": 35,
         "transferred_folded": 1
       },
       "closed_48h": 0,
-      "closed_7d": 37,
+      "closed_7d": 35,
       "followup_48h": 0,
-      "followup_7d": 4,
+      "followup_7d": 2,
       "intake_48h": 0,
       "intake_7d": 12,
       "open_followup_backed": 0,
@@ -4478,24 +4478,6 @@
           "title": "[inference] Elide read-side GET_ROWS recurrent conv and SSM state copies directly inside gdn-sub\u2026",
           "ts": "2026-12-02T08:09:06+00:00",
           "via": "S1 Wave 20 wrap-up (Checkpoint #11): progress shard + ro",
-          "window_48h": false
-        },
-        {
-          "date": "2026-11-30",
-          "id": "C25-RF7-V2-SHARED-KV",
-          "intakes": [],
-          "title": "[inference] Design and implement RF7-v2 shared-KV multi-tile streaming verify FA (eliminating th\u2026",
-          "ts": "2026-11-30T01:05:01+00:00",
-          "via": "wrap-up checkpoint #1: C25 GPU wave 1 (PR #32215, RF7 PR",
-          "window_48h": false
-        },
-        {
-          "date": "2026-11-30",
-          "id": "C25-TAILFUSE3-RMSNORM-KVCONCAT",
-          "intakes": [],
-          "title": "[inference] Complete the second tail-fusion wave split from C24-TAILFUSE2-REHAB (e75eea124 lande\u2026",
-          "ts": "2026-11-30T01:05:01+00:00",
-          "via": "wrap-up checkpoint #1: C25 GPU wave 1 (PR #32215, RF7 PR",
           "window_48h": false
         }
       ],

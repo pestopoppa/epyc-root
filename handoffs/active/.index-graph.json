@@ -213,25 +213,25 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-07T00:50:41Z",
-  "head_sha": "8ff6d2787dc4a17222c577d334cb09d3c8e214f3",
+  "generated_at": "2026-12-07T01:24:09Z",
+  "head_sha": "6ecb61470a16c05d58d972dba31bb1e85ad47e36",
   "inflow_summary": {
-    "churn_48h": 24,
-    "churn_7d": 819,
+    "churn_48h": 25,
+    "churn_7d": 818,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 24,
+      "ticked": 25,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 119,
-      "ticked": 657,
+      "ticked": 656,
       "transferred_folded": 43
     },
-    "closed_48h": 24,
-    "closed_7d": 657,
+    "closed_48h": 25,
+    "closed_7d": 656,
     "followup_48h": 3,
     "followup_7d": 88,
     "intake_48h": 38,
@@ -242,20 +242,20 @@
         "completed_archive": 0,
         "date": "2026-12-03",
         "dest_state": "completed",
-        "exits": 40,
+        "exits": 38,
         "file": "handoffs/active/rocm-kernel-authoring.md",
         "id": "INF-03",
         "removed_declined": 2,
         "sha": "6fb4c5dddc152c6bbe0362f85e58d265b7f5540a",
         "slug": "rocm-kernel-authoring",
-        "ticked": 37,
+        "ticked": 35,
         "transferred_folded": 1
       }
     ]
   },
   "nodes": [
     {
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 134,
       "blocked": 1,
       "blocked_by": [],
@@ -267,22 +267,22 @@
       "handoff": "model-evaluation-queue.md",
       "id": "EVL-02",
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 20,
+        "churn_48h": 2,
+        "churn_7d": 21,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 19,
+          "ticked": 20,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 19,
+        "closed_48h": 2,
+        "closed_7d": 20,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -290,6 +290,15 @@
         "open_followup_backed": 20,
         "open_intake_backed": 15,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": "QWEN4-MTP-HNORM-AB-1",
+            "kind": "ticked",
+            "sha": "6ecb61470a16c05d58d972dba31bb1e85ad47e36",
+            "text": "[inference] Check whether the fork contains upstream commit 0a069810 (MTP hidden norm over the f\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-06",
             "dest": null,
@@ -351,15 +360,6 @@
             "kind": "ticked",
             "sha": "e33d5ca1d008ff408043d38097334dac2d982573",
             "text": "[non-inference, code] Port #32217 base `inkling2` arch plus missing infra. Model: Inkling 2 Mini\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-01",
-            "dest": null,
-            "id": "INK2-PORT-1b",
-            "kind": "ticked",
-            "sha": "e33d5ca1d008ff408043d38097334dac2d982573",
-            "text": "[non-inference, code] Port #32429 attention-mask fixes (prerequisite of #32694). Model: Inkling \u2026",
             "window_48h": false
           }
         ],
@@ -423,7 +423,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-06",
+      "last_advanced": "2026-12-07",
       "next_action": "Run untruncated 4k/8k MI210 Inkling-2-Mini IQ3_S quality, INK2-INKBLOT-ART/SLOTS & AMSB-C390-1",
       "open": 35,
       "priority": 0.8208,
