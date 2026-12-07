@@ -213,25 +213,25 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-07T10:55:55Z",
-  "head_sha": "dc0212183d02fa8fcb75f0ad02779a33c2900013",
+  "generated_at": "2026-12-07T11:04:21Z",
+  "head_sha": "4c80e503b061e3c65e4110e651667f246f253b06",
   "inflow_summary": {
-    "churn_48h": 28,
-    "churn_7d": 809,
+    "churn_48h": 30,
+    "churn_7d": 811,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 28,
+      "ticked": 30,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 118,
-      "ticked": 648,
+      "ticked": 650,
       "transferred_folded": 43
     },
-    "closed_48h": 28,
-    "closed_7d": 648,
+    "closed_48h": 30,
+    "closed_7d": 650,
     "followup_48h": 0,
     "followup_7d": 86,
     "intake_48h": 55,
@@ -1808,37 +1808,46 @@
       "blocked_by": [
         "INF-65"
       ],
-      "closed": 210,
-      "closed_in_file": 49,
-      "dispatchable": 7,
+      "closed": 211,
+      "closed_in_file": 50,
+      "dispatchable": 6,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "cpu-decode-roofline-program.md",
       "id": "INF-70",
       "inflow": {
-        "churn_48h": 4,
-        "churn_7d": 45,
+        "churn_48h": 5,
+        "churn_7d": 46,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 40,
+          "ticked": 41,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
-        "closed_7d": 40,
+        "closed_48h": 5,
+        "closed_7d": 41,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 5,
         "intake_7d": 8,
-        "open_followup_backed": 6,
+        "open_followup_backed": 5,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": "CPU-GDN-STATE-ROLLBACK-PROFILE-1",
+            "kind": "ticked",
+            "sha": "4c80e503b061e3c65e4110e651667f246f253b06",
+            "text": "[inference] Profile one served hybrid model (Qwen3.8-Flash-Next or Qwen4-35B-A3B, MTP on vs off,\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -1900,15 +1909,6 @@
             "kind": "ticked",
             "sha": "a6d08c0761b9d00aebf736866bf5f7ffa509f40b",
             "text": "RT-6 \u2014 Offline expert-placement replay on RT-1 traces, DS41 + frontdoor (intake-2116#record, int\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "a6d08c0761b9d00aebf736866bf5f7ffa509f40b",
-            "text": "RT-7 \u2014 Residency hit-rate curve h(k) and stationarity for DS41 hot experts on the MI210 (intake-\u2026",
             "window_48h": false
           }
         ],
@@ -2000,7 +2000,7 @@
       },
       "last_advanced": "2026-12-07",
       "next_action": "C27-r7-cpu-final (d8e3ccea4) PROMOTED in v11 (32a68f07a, 2026-12-03); remaining open boxes are RT-7/post-v11",
-      "open": 7,
+      "open": 6,
       "priority": 0.9191,
       "priority_basis": {
         "basis": "T4 inference-ready best open item (I): G2-CONC \u2014 BLOCKING PROMOTION GATE. Must run on the PROMOTION CANDIDATE BINARY, not on an a",
@@ -4613,7 +4613,7 @@
       "track": "kv prefix fork and paged attention"
     },
     {
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [
@@ -4627,22 +4627,22 @@
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 49,
+        "churn_48h": 2,
+        "churn_7d": 50,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 8,
-          "ticked": 29,
+          "ticked": 30,
           "transferred_folded": 12
         },
-        "closed_48h": 1,
-        "closed_7d": 29,
+        "closed_48h": 2,
+        "closed_7d": 30,
         "followup_48h": 0,
         "followup_7d": 19,
         "intake_48h": 8,
@@ -4650,6 +4650,15 @@
         "open_followup_backed": 76,
         "open_intake_backed": 19,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": "HARNESS-ADAPTER-PILOT-PREFLIGHT-1",
+            "kind": "ticked",
+            "sha": "8e2c89401aaa837bcbc0ef3561ac7472bd9cfcde",
+            "text": "[inference] Preflight the local harness-adapter pilot on our stack before any RL step: (a) a <=2\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-06",
             "dest": null,
@@ -4711,15 +4720,6 @@
             "kind": "transferred_folded",
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "REPL-EMB-2.8a - persist REPL spill-follow / context-bundle traces so 2.8 can fire (derived 2026-\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "transferred_folded",
-            "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
-            "text": "REPL-EMB-2.11 - run the package gates that need no quiet host (correctness class, any window; pa\u2026",
             "window_48h": false
           }
         ],
@@ -4822,7 +4822,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-06",
+      "last_advanced": "2026-12-07",
       "next_action": "CODEMODE-AB-V2 r2 -> CODEMODE-REL-FLIP -> CM-2/CM-4/CM-5 (CM-3, CODEMODE-GUARDS/EFFECT closed); CM-COMPACT Step 2; DATAFILTER-8B",
       "open": 95,
       "priority": 0.9364,
