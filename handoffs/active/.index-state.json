@@ -2123,7 +2123,7 @@
             "dest": null,
             "id": "QWEN4-UBATCH-AND-BF16-MMVF-AUDIT-1",
             "kind": "ticked",
-            "sha": "eb0b38cd28a2a37559c3d74774075423be347908",
+            "sha": "749e43289a2d3ecbeb20f6b864f8d82af16e94e6",
             "text": "[inference] Run a frozen-prompt Qwen4-35B-A3B -ub sensitivity matrix with A/A repeat runs on MI2\u2026",
             "window_48h": true
           },
