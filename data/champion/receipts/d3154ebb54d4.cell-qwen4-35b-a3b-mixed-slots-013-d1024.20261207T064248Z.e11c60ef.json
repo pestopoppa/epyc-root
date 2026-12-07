@@ -1,0 +1,16 @@
+{
+  "schema": "epyc.champion.receipt.v1",
+  "tree": "llama.cpp",
+  "commit": "d3154ebb54d410fb6b44ede48ab67f92a9629895",
+  "recorded_at": "2026-12-07T06:42:48Z",
+  "evidence": "epyc-inference-research@20f1e5f0f: data/gpu-mi210/champion_d3154ebb5_noreg_vs_v11_20261207.json",
+  "kind": "cell",
+  "model": "qwen4-35b-a3b",
+  "quant": "Q8_0",
+  "surface": "gpu",
+  "shape": "mixed-slots-013-d1024",
+  "metric": "aggregate decode tok/s",
+  "baseline": 73.42,
+  "baseline_label": "w2",
+  "candidate": 243.03
+}
