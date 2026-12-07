@@ -2380,22 +2380,22 @@
       "closed_in_file": 73,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 76,
+        "churn_48h": 2,
+        "churn_7d": 77,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 13,
-          "ticked": 54,
+          "ticked": 55,
           "transferred_folded": 9
         },
-        "closed_48h": 1,
-        "closed_7d": 54,
+        "closed_48h": 2,
+        "closed_7d": 55,
         "followup_48h": 0,
         "followup_7d": 10,
         "intake_48h": 2,
@@ -2403,6 +2403,15 @@
         "open_followup_backed": 35,
         "open_intake_backed": 11,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": "KV-OCTAVE-OFFLINE-QUALITY-1",
+            "kind": "ticked",
+            "sha": "d248715aca5aeae572393e68f19d709c2cd3f151",
+            "text": "[inference] Run the Octave reference quantizer (vLLM PR 59774 at 678cc6e, CPU PyTorch) offline o\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-06",
             "dest": null,
@@ -2464,15 +2473,6 @@
             "kind": "ticked",
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "KPF-18.1 \u2014 hit-length rows added to the KPF-18 gate (KPF-18 does not close without them). Arms o\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
-            "text": "KPF-18.2 \u2014 drafter parity, per-component attribution and anti-vacuity records for KPF-18. (1) MT\u2026",
             "window_48h": false
           }
         ],
@@ -2578,7 +2578,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-06",
+      "last_advanced": "2026-12-07",
       "open": 41,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
