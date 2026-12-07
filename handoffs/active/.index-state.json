@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 12,
       "oldest_advance": "2026-12-03",
-      "open": 203
+      "open": 199
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -16,7 +16,7 @@
       "blocked": 1,
       "handoffs": 3,
       "oldest_advance": "2026-12-01",
-      "open": 91
+      "open": 90
     },
     "reviewer-control-plane-index.md": {
       "blocked": 0,
@@ -28,7 +28,7 @@
       "blocked": 8,
       "handoffs": 9,
       "oldest_advance": "2026-12-01",
-      "open": 300
+      "open": 298
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -150,33 +150,51 @@
     "autokernel-akx-program.md": {
       "archived_closed": 153,
       "blocked": 0,
-      "closed": 205,
-      "closed_in_file": 52,
+      "closed": 207,
+      "closed_in_file": 54,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 4,
-        "churn_7d": 56,
+        "churn_48h": 6,
+        "churn_7d": 58,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 44,
+          "ticked": 46,
           "transferred_folded": 9
         },
-        "closed_48h": 4,
-        "closed_7d": 44,
+        "closed_48h": 6,
+        "closed_7d": 46,
         "followup_48h": 0,
         "followup_7d": 9,
         "intake_48h": 6,
         "intake_7d": 12,
-        "open_followup_backed": 11,
+        "open_followup_backed": 9,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": "AKX-INTRAKERNEL-WAVE64-PROBE-1",
+            "kind": "ticked",
+            "sha": "fc91016485adc3f38405f1ff9b998cfbfa0817bc",
+            "text": "[non-inference] Author and hipcc-compile a minimal gfx90a intra-kernel s_memtime/s_memrealtime w\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": "AKX-WAVE64-STATIC-AND-DISPATCH-GATE-1",
+            "kind": "ticked",
+            "sha": "fc91016485adc3f38405f1ff9b998cfbfa0817bc",
+            "text": "[non-inference] Evaluate an advisory wave64/LDS static-check and emitted-artifact dispatch-witne\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-06",
             "dest": null,
@@ -229,24 +247,6 @@
             "kind": "ticked",
             "sha": "199269dcb51bd329dadf61e0f599a97fc718e49b",
             "text": "AKX-P0d \u2014 base census for W1\u2013W6 on the current champion-of-record. [inference] \u00b7 done when: the \u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "199269dcb51bd329dadf61e0f599a97fc718e49b",
-            "text": "AKX-P2d \u2014 floors for every production workload [inference] at its production-optimal recipe, n \u2265\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "199269dcb51bd329dadf61e0f599a97fc718e49b",
-            "text": "AKX-P2e \u2014 first live refuse-mode keep [inference] in a GPU campaign. \u00b7 done when: a granted GPU \u2026",
             "window_48h": false
           }
         ],
@@ -349,8 +349,8 @@
           }
         ]
       },
-      "last_advanced": "2026-12-06",
-      "open": 14,
+      "last_advanced": "2026-12-07",
+      "open": 12,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -364,33 +364,42 @@
     "autokernel-loop.md": {
       "archived_closed": 1269,
       "blocked": 0,
-      "closed": 1332,
-      "closed_in_file": 63,
+      "closed": 1333,
+      "closed_in_file": 64,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 59,
+        "churn_48h": 1,
+        "churn_7d": 60,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 7,
-          "ticked": 52,
+          "ticked": 53,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 52,
+        "closed_48h": 1,
+        "closed_7d": 53,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 3,
-        "open_followup_backed": 3,
+        "open_followup_backed": 2,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": "AK-OFFLINE-BACKUP-PROMOTION-CENSUS-1",
+            "kind": "ticked",
+            "sha": "fc91016485adc3f38405f1ff9b998cfbfa0817bc",
+            "text": "[non-inference] Replay retained AutoKernel chain histories offline to measure how often SKS-styl\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-04",
             "dest": null,
@@ -453,15 +462,6 @@
             "sha": "199269dcb51bd329dadf61e0f599a97fc718e49b",
             "text": "[non-inference] add per-stage timestamps on the keep path (clean anchor build, guard build, A/A,\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "199269dcb51bd329dadf61e0f599a97fc718e49b",
-            "text": "AK-HR-2.2 \u2014 compare the next DS41/Q38FN campaign's keep yield, repeat-null and abstain rates aga\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -497,8 +497,8 @@
           }
         ]
       },
-      "last_advanced": "2026-12-04",
-      "open": 5,
+      "last_advanced": "2026-12-07",
+      "open": 4,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -763,33 +763,42 @@
     "churn-pipeline.md": {
       "archived_closed": 102,
       "blocked": 0,
-      "closed": 129,
-      "closed_in_file": 27,
+      "closed": 130,
+      "closed_in_file": 28,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 29,
+        "churn_48h": 1,
+        "churn_7d": 30,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 7,
-          "ticked": 19,
+          "ticked": 20,
           "transferred_folded": 3
         },
-        "closed_48h": 0,
-        "closed_7d": 19,
+        "closed_48h": 1,
+        "closed_7d": 20,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 0,
         "intake_7d": 0,
-        "open_followup_backed": 18,
+        "open_followup_backed": 17,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": "PIPE-EVE-RAM-MARGIN",
+            "kind": "ticked",
+            "sha": "fc91016485adc3f38405f1ff9b998cfbfa0817bc",
+            "text": "[non-inference] Raise RAM margin from 64 to 100 GiB with `ram_gib` injection. [no-belief: toolin\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-03",
             "dest": null,
@@ -852,15 +861,6 @@
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "REPORT.md R8: auto-clear passed `paused_until` and restore width from `width_cap`; never raise `\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": "TASKFLOW-STAGE1",
-            "kind": "removed_declined",
-            "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
-            "text": "[non-inference] Taskflow Stage 1: build the redesigned dispatcher per /mnt/raid0/llm/tmp/dispatc\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -894,9 +894,9 @@
         ],
         "recent_intakes": []
       },
-      "last_advanced": "2026-12-03",
+      "last_advanced": "2026-12-07",
       "needs_owner": 1,
-      "open": 19,
+      "open": 18,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -910,33 +910,42 @@
     "context-and-token-economy.md": {
       "archived_closed": 213,
       "blocked": 0,
-      "closed": 228,
-      "closed_in_file": 15,
+      "closed": 229,
+      "closed_in_file": 16,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 14,
+        "churn_48h": 1,
+        "churn_7d": 15,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 14,
+          "ticked": 15,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 14,
+        "closed_48h": 1,
+        "closed_7d": 15,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 2,
-        "open_followup_backed": 24,
+        "open_followup_backed": 23,
         "open_intake_backed": 11,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": "CTX-INSTRUCTION-STATIC-AND-ABLATION-AUDIT-1",
+            "kind": "ticked",
+            "sha": "fc91016485adc3f38405f1ff9b998cfbfa0817bc",
+            "text": "[non-inference] Perform a read-only static inventory of CLAUDE.md, AGENTS.md, and .claude/skills\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-04",
             "dest": null,
@@ -999,15 +1008,6 @@
             "sha": "e5a6595f1f5176f31e19fef8968429b810eca5e2",
             "text": "Step 3: implement fix (force </think> / suppress think scaffold at budget=0 for hybrid SSM), nee\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-01",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "e5a6595f1f5176f31e19fef8968429b810eca5e2",
-            "text": "TB-SEM-1 \u2014 Run and interpret a finite native thinking-budget semantics probe before deciding the\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -1035,9 +1035,9 @@
           }
         ]
       },
-      "last_advanced": "2026-12-04",
+      "last_advanced": "2026-12-07",
       "needs_owner": 1,
-      "open": 35,
+      "open": 34,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1709,33 +1709,42 @@
     "eval-tower-program.md": {
       "archived_closed": 240,
       "blocked": 0,
-      "closed": 265,
-      "closed_in_file": 25,
+      "closed": 266,
+      "closed_in_file": 26,
       "guarded": 1,
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 24,
+        "churn_48h": 2,
+        "churn_7d": 25,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 24,
+          "ticked": 25,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 24,
+        "closed_48h": 2,
+        "closed_7d": 25,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
         "intake_7d": 7,
-        "open_followup_backed": 24,
+        "open_followup_backed": 23,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": "EVL-JUDGE-ELISION-AND-BEHAVIOR-GATE-1",
+            "kind": "ticked",
+            "sha": "fc91016485adc3f38405f1ff9b998cfbfa0817bc",
+            "text": "[non-inference] Audit active LLM-as-judge prompt assembly sites for truncation/elision caps (add\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-06",
             "dest": null,
@@ -1798,15 +1807,6 @@
             "sha": "356c5f75db40cc344fc59f1f21e50f96b6cfa572",
             "text": "**2a-iii-followon. Bound process/thread COUNT via cgroup v2 `pids.max`** \u2014 the correct mechanism\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-02",
-            "dest": null,
-            "id": "EV-GREEDY-NOISE-RECEIPT-1",
-            "kind": "ticked",
-            "sha": "8f08a9b38bcec86533342aeeb188b759df14cf6c",
-            "text": "[non-inference] Audit ABBA and P-KLD-1 receipt generators and eval scorers across epyc-inference\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -1861,8 +1861,8 @@
           }
         ]
       },
-      "last_advanced": "2026-12-06",
-      "open": 29,
+      "last_advanced": "2026-12-07",
+      "open": 28,
       "owner_index": "research-evaluation-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2365,22 +2365,22 @@
       "closed_in_file": 74,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 77,
+        "churn_48h": 3,
+        "churn_7d": 78,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 13,
-          "ticked": 55,
+          "ticked": 56,
           "transferred_folded": 9
         },
-        "closed_48h": 2,
-        "closed_7d": 55,
+        "closed_48h": 3,
+        "closed_7d": 56,
         "followup_48h": 0,
         "followup_7d": 10,
         "intake_48h": 3,
@@ -2388,6 +2388,15 @@
         "open_followup_backed": 35,
         "open_intake_backed": 11,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": "GDN-RESTING-STATE-INT8-KLD-AUDIT-1",
+            "kind": "ticked",
+            "sha": "f288aa2e0f857bd58d03da1ae56a9e3cf557ecb0",
+            "text": "[inference] Audit our local INT8/BF16 GDN resting-state checkpoint path (keeping running GDN sta\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -2449,15 +2458,6 @@
             "kind": "ticked",
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "KPF-18-S1 \u2014 ONE 27B GPU sweep window for the whole KPF-18 GPU half (backlog audit \u00a72 S1; ~2 GPU-\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
-            "text": "KPF-18.1 \u2014 hit-length rows added to the KPF-18 gate (KPF-18 does not close without them). Arms o\u2026",
             "window_48h": false
           }
         ],
@@ -3597,34 +3597,43 @@
     "speculative-decoding.md": {
       "archived_closed": 336,
       "blocked": 0,
-      "closed": 377,
-      "closed_in_file": 41,
+      "closed": 378,
+      "closed_in_file": 42,
       "frozen": 1,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 4,
-        "churn_7d": 40,
+        "churn_48h": 5,
+        "churn_7d": 41,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 37,
+          "ticked": 38,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
-        "closed_7d": 37,
+        "closed_48h": 5,
+        "closed_7d": 38,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 6,
         "intake_7d": 16,
-        "open_followup_backed": 6,
+        "open_followup_backed": 5,
         "open_intake_backed": 8,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": "SPEC-COREDRAFT-NP48-OFFLINE-SCREEN-1",
+            "kind": "ticked",
+            "sha": "fc91016485adc3f38405f1ff9b998cfbfa0817bc",
+            "text": "[non-inference] Implement a standalone floor-guarded fractional draft-length router (fixing D08'\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -3687,15 +3696,6 @@
             "sha": "60ed2d4995a03fb7587f2404c453ec7e244a664c",
             "text": "[non-inference] Build an offline exact-routing-only SpecFit controller & zero-training baseline \u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-04",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "4c80dd320509d1447d371160789eb5d7c9ec3241",
-            "text": "SPEC-CONF.1 \u2014 DFlash2 proxy-confidence reliability probe, then a cross-request verify-budget arm\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -3750,7 +3750,7 @@
         ]
       },
       "last_advanced": "2026-12-07",
-      "open": 14,
+      "open": 13,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
