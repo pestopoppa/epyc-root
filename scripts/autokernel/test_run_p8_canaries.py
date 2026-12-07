@@ -89,6 +89,46 @@ sys.exit(1 if fault else 0)
     def test_watchdog(self):
         self.run_fixture('timeout')
 
+    def test_cpu_list_and_threads(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            binary = root / 'fake_backend'
+            binary.write_text('''#!/usr/bin/env python3
+import os, sys
+assert os.environ.get('HIP_VISIBLE_DEVICES') == '-1'
+assert os.environ.get('AUTOKERNEL_CPU_N_THREADS') == '8'
+assert os.environ.get('OMP_NUM_THREADS') == '8'
+args = sys.argv[1:]
+fault = '--canary-fault-inject' in args
+race = '--canary-race' in args
+boundary = '--canary-boundary' in args
+ops = %r
+case = 0
+for op in ops:
+    count = 13 * boundary + race
+    stress = 1
+    if op == 'FLASH_ATTN_EXT': count *= 3; stress = 3
+    if op in ('QSA_SPARSE_ATTN', 'TOPK_MOE'): count *= 2; stress = 2
+    if op == 'CONCAT': count = count * 4 + boundary; stress = 4
+    for n in range(count):
+        repeats = 3 if race and n < stress else 0
+        print('P8_CANARY op=%%s case=%%d repeats=%%d injected=%%d caught=%%d passed=%%d elapsed_us=5 shape=fixture' %%
+              (op, case, repeats, fault, fault, not fault))
+        case += 1
+sys.exit(1 if fault else 0)
+''' % (runner.OPS,))
+            binary.chmod(0o755)
+            receipt = root / 'cpu_receipt.json'
+            result = subprocess.run(
+                ['python3', str(RUNNER), '--binary', str(binary), '--backend', 'CPU',
+                 '--cpu-list', '24-31', '--threads', '8', '--receipt', str(receipt), '--repeats', '3'],
+                capture_output=True, text=True)
+            data = json.loads(receipt.read_text())
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(data['verdict'], 'PASS')
+            self.assertEqual(data['backend'], 'CPU')
+            self.assertIn('24-31', data['passes']['champion']['command'])
+
 
 if __name__ == '__main__':
     unittest.main()

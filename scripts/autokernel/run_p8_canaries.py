@@ -26,13 +26,18 @@ def expected(boundary, race):
 
 
 def run_pass(args, name, flags, counts):
-    command = ["nice", "-n", "19", "taskset", "-c", "22-23", str(args.binary),
+    command = ["nice", "-n", "19", "taskset", "-c", args.cpu_list, str(args.binary),
                "test", "-b", args.backend, "-j", "1", "--suite-seed", str(args.seed),
                "-o", ",".join(OPS), "-p", "canary=p8", *flags]
     log_path = args.receipt.parent / (args.receipt.stem + "." + name + ".log")
     start = time.monotonic()
     timed_out = False
-    env = dict(os.environ, AUTOKERNEL_CPU_N_THREADS="2", OMP_NUM_THREADS="2")
+    ld_prev = os.environ.get("LD_LIBRARY_PATH", "")
+    ld_new = f"{args.binary.parent}:{ld_prev}" if ld_prev else str(args.binary.parent)
+    env = dict(os.environ, AUTOKERNEL_CPU_N_THREADS=str(args.threads),
+               OMP_NUM_THREADS=str(args.threads), LD_LIBRARY_PATH=ld_new)
+    if args.backend.upper() == "CPU":
+        env["HIP_VISIBLE_DEVICES"] = "-1"
     with log_path.open("w") as log:
         proc = subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT,
                                 env=env, start_new_session=True)
@@ -80,6 +85,8 @@ def main():
     parser.add_argument("--repeats", type=int, default=100)
     parser.add_argument("--seed", type=int, default=8)
     parser.add_argument("--budget", type=float, default=60)
+    parser.add_argument("--cpu-list", default="22-23")
+    parser.add_argument("--threads", type=int, default=2)
     args = parser.parse_args()
     if not 2 <= args.repeats <= 10000 or not 0 < args.budget <= 60 or not 0 <= args.seed < 2**64:
         parser.error("requires repeats 2..10000, budget (0,60], seed uint64")
