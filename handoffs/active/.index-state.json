@@ -396,7 +396,7 @@
             "dest": null,
             "id": null,
             "kind": "removed_declined",
-            "sha": "71a6f463573734740842a5eb21b80b68aae89e84",
+            "sha": "97312d9097f4b082d1918ca8a34776c705b68c84",
             "text": "AK-RF-27B-TAIL-FUSE-2 \u2014 the remaining 27B verify-tail launch fusions (G2, G3, G5, G6 on top of G\u2026",
             "window_48h": true
           },
@@ -1758,7 +1758,7 @@
             "dest": null,
             "id": "EV-22",
             "kind": "removed_declined",
-            "sha": "71a6f463573734740842a5eb21b80b68aae89e84",
+            "sha": "97312d9097f4b082d1918ca8a34776c705b68c84",
             "text": "**Cluster E \u2014 scoring \u2192 tracked as EV-CONF in [eval-tower-verification.md](eval-tower-program.md\u2026",
             "window_48h": true
           },
@@ -3470,7 +3470,7 @@
             "dest": null,
             "id": "P3-3",
             "kind": "removed_declined",
-            "sha": "71a6f463573734740842a5eb21b80b68aae89e84",
+            "sha": "97312d9097f4b082d1918ca8a34776c705b68c84",
             "text": ". **Shadow/optimization calibration**: use `consult_gate_probe` on T2/T3 hard workflow slices to\u2026",
             "window_48h": true
           },
@@ -3479,7 +3479,7 @@
             "dest": null,
             "id": "P3-4",
             "kind": "removed_declined",
-            "sha": "71a6f463573734740842a5eb21b80b68aae89e84",
+            "sha": "97312d9097f4b082d1918ca8a34776c705b68c84",
             "text": ". After \u22651 week of shadow data: enable enforcement for one signal at a time. Require an explicit\u2026",
             "window_48h": true
           },
@@ -3488,7 +3488,7 @@
             "dest": null,
             "id": "P1.5.2",
             "kind": "removed_declined",
-            "sha": "71a6f463573734740842a5eb21b80b68aae89e84",
+            "sha": "97312d9097f4b082d1918ca8a34776c705b68c84",
             "text": "Collect over ~1000+ requests \u2014 FROZEN under the 2026-06-12 routing-expansion guard. Reopen only \u2026",
             "window_48h": true
           },
@@ -3611,7 +3611,7 @@
             "dest": null,
             "id": null,
             "kind": "removed_declined",
-            "sha": "71a6f463573734740842a5eb21b80b68aae89e84",
+            "sha": "97312d9097f4b082d1918ca8a34776c705b68c84",
             "text": "COPYSPEC-RECIPE \u2014 on v11 promotion, update the canonical :8070/:8083 recipes (registry + launch \u2026",
             "window_48h": true
           },
@@ -3620,7 +3620,7 @@
             "dest": null,
             "id": "DTREE-ATTN-NP",
             "kind": "removed_declined",
-            "sha": "71a6f463573734740842a5eb21b80b68aae89e84",
+            "sha": "97312d9097f4b082d1918ca8a34776c705b68c84",
             "text": "[non-inference prep + inference] Hydragen/DeFT prefix-shared attention for np>=2 slots sharing a\u2026",
             "window_48h": true
           },
@@ -3629,7 +3629,7 @@
             "dest": null,
             "id": null,
             "kind": "removed_declined",
-            "sha": "71a6f463573734740842a5eb21b80b68aae89e84",
+            "sha": "97312d9097f4b082d1918ca8a34776c705b68c84",
             "text": "DF2-FT-1 \u2014 KL re-alignment pilot of the served 27B DFlash2 drafter on its own agentic traffic, t\u2026",
             "window_48h": true
           },
@@ -3638,7 +3638,7 @@
             "dest": null,
             "id": null,
             "kind": "removed_declined",
-            "sha": "71a6f463573734740842a5eb21b80b68aae89e84",
+            "sha": "97312d9097f4b082d1918ca8a34776c705b68c84",
             "text": "DTREE-A device-side tree builder + acceptance. Our host sampling/accept already costs 9.8 % and \u2026",
             "window_48h": true
           },
@@ -3647,7 +3647,7 @@
             "dest": null,
             "id": null,
             "kind": "removed_declined",
-            "sha": "71a6f463573734740842a5eb21b80b68aae89e84",
+            "sha": "97312d9097f4b082d1918ca8a34776c705b68c84",
             "text": "DTREE-B auto width controller (replaces P1 step (3)'s simple rule). Adopt Infernix's TreeWidthCo\u2026",
             "window_48h": true
           },
