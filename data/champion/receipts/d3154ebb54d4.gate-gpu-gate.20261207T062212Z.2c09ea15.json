@@ -1,0 +1,11 @@
+{
+  "schema": "epyc.champion.receipt.v1",
+  "tree": "llama.cpp",
+  "commit": "d3154ebb54d410fb6b44ede48ab67f92a9629895",
+  "recorded_at": "2026-12-07T06:22:12Z",
+  "evidence": "epyc-inference-research@21f6ff625: data/gpu-mi210/champion_d3154ebb5_gpu_gate_pass_20261207.json",
+  "kind": "gate",
+  "gate": "gpu-gate",
+  "status": "pass",
+  "detail": "PASS 12/12 MI210 checks (ROCWMMA_FATTN=ON + CK_FMHA_HD256=ON): Q4 20k KLD=0.004808 (6.50s vs 9.28s W2, 1.43x faster, EAR 98.49%, PPL 4.7165 vs 4.7090), Q4 -b 4 KLD=-0.000001 (100% Same top p), Q3.6 -b 4 KLD=0.000000 vs v11; P8/TOPK_QSA/LIGHTNING_INDEXER/GDN/mixed-slot PASS; MI210 llama_archs qwen4exp 1.01e-13 & qwen35moe 9.29e-14 PASS; VRAM peak 49.9 GiB."
+}
