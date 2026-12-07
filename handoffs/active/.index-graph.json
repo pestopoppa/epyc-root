@@ -213,11 +213,11 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-07T09:16:02Z",
-  "head_sha": "459f766367db7bebb10f06f680001f589c4eedc4",
+  "generated_at": "2026-12-07T09:31:36Z",
+  "head_sha": "851d7d49dc8f6dab20440420b7c78e24d7e91e2f",
   "inflow_summary": {
     "churn_48h": 28,
-    "churn_7d": 818,
+    "churn_7d": 816,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
@@ -227,11 +227,11 @@
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 119,
-      "ticked": 656,
+      "ticked": 654,
       "transferred_folded": 43
     },
     "closed_48h": 28,
-    "closed_7d": 656,
+    "closed_7d": 654,
     "followup_48h": 0,
     "followup_7d": 86,
     "intake_48h": 38,
@@ -242,13 +242,13 @@
         "completed_archive": 0,
         "date": "2026-12-03",
         "dest_state": "completed",
-        "exits": 37,
+        "exits": 36,
         "file": "handoffs/active/rocm-kernel-authoring.md",
         "id": "INF-03",
         "removed_declined": 2,
         "sha": "6fb4c5dddc152c6bbe0362f85e58d265b7f5540a",
         "slug": "rocm-kernel-authoring",
-        "ticked": 34,
+        "ticked": 33,
         "transferred_folded": 1
       }
     ]
@@ -1104,7 +1104,7 @@
       "id": "INF-45",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 3,
+        "churn_7d": 2,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1114,11 +1114,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 2,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 2,
+        "closed_7d": 1,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -1142,15 +1142,6 @@
             "kind": "removed_declined",
             "sha": "728a480705eab4fb40dbd02d464b35071c95dd86",
             "text": "[non-inference] Prototype Write/Return/Reserve lazy KV commit (MAP_NORESERVE, skip zero-fill, pe\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-11-30",
-            "dest": null,
-            "id": "POST1129-PREFLIGHT-PAGECACHE-GUARD",
-            "kind": "ticked",
-            "sha": "832133718d0382c64b2694e0f9f38bdc3ef3edc6",
-            "text": "[non-inference] Add per-NUMA-node MemFree and Inactive(file) telemetry plus an opt-in POSIX_FADV\u2026",
             "window_48h": false
           }
         ],
