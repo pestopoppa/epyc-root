@@ -98,3 +98,7 @@ Operator-approved on 2026-12-07; all 12 boxes flipped `[ ]` → `[x]` in `handof
 - **Peer Coordination Outcomes:** Jointly unblocked S2's `PFXC-SAVE-2` (`[x]`, promoted onto `champion/llama-cpp@184b8c93f`), `KVU-11c` HIP build prereq, and `DATAFILTER-8B-SMOKE` (`[x]`); released MI210 to S1 with `0` KFD PIDs enabling `champion/llama-cpp` promotion `d3154ebb5 -> 184b8c93f`.
 - **Clean Exit State:** `0` background tasks, `0` `wt-s3-*` temp worktrees, `0` held GPU/CPU processes, `591 GiB` free on `/mnt/raid0`, `:8100` synced and `index_state.py --check` `0 problem(s)`.
 - **Next-Session Follow-Ups:** (1) Operator merge + §2 `✅` ratification of `RC-6a` PR #12; (2) S2 closure of `HARNESS-QWEN4-PHASE-SAMPLER-ARM-1` once its `2×24T` CPU leg completes; (3) Bundle `UFH14-B1d`, `UFH14-B4j`/`KVU-16f`, `KVU-24` live caller migration, `KVU-11c` speech v2, `EV-26` PaddleOCR-VL table path, and Qwen4 `reasoning_budget_tokens` into the single post-v11 + Qwen4 stack-change package.
+
+## RC-6a closed + post-v11 stack-change bundle filed [no-belief: build/landing]
+- `RC-6a` PR #12 merged (`8fb19af91`); box `[x]`.
+- Filed `docs/design/stack-change-post-v11-qwen4-bundle-20261207.md`. Not ready to enable: B decode, D and G are unwired; F is whole-document, not table-region; B prefill window gate and C live state are open (doc §0).

@@ -728,6 +728,7 @@ Retired ROOT publication custody: `/mnt/raid0/llm/tmp/codex-ni-root-legacy-retir
         · inputs-missing: `/mnt/raid0/llm/tmp/ufh14-b1-20261003/codex-local-provider-template.toml` `/mnt/raid0/llm/tmp/ufh14-b1-20261003/opencode.jsonc.bak-20261004`
   - [ ] **UFH14-B1d — STACKCHANGE: per-role request timeouts cannot cover a full-context prefill.** [non-inference] (filed 2026-10-04, · done when: stack-change package (config diff, rollback, verification steps) is filed and ratified or rejected by the operator [owner: S3]
     - 2026-12-07 operator decision: held/bundled for single post-v11 + Qwen4 stack-change package. [no-belief: operator-decision]
+    - 2026-12-07 bundle doc: [`stack-change-post-v11-qwen4-bundle-20261207.md`](../../docs/design/stack-change-post-v11-qwen4-bundle-20261207.md) (stays open until the live post-v11 relaunch). [no-belief: build/landing]
     workspace-ec, from the B1 review) Item: [`docs/design/ufh14-b1-timeout-stackchange-item-20261003.md`](../../docs/design/ufh14-b1-timeout-stackchange-item-20261003.md)
     (durable copy of `/mnt/raid0/llm/tmp/ufh14-b1-20261003/orch/STACKCHANGE-ITEM.md`). Recommendation: **Option A** —
     the role value becomes the decode SLA (values unchanged, registry COMMENT-only changes) and `resolve_timeout` adds
@@ -759,6 +760,7 @@ Retired ROOT publication custody: `/mnt/raid0/llm/tmp/codex-ni-root-legacy-retir
         · inputs: `repos/epyc-orchestrator/src/features.py` `repos/epyc-orchestrator/orchestration/runtime_flags.spec.yaml` `repos/epyc-orchestrator/src/graph/helpers.py` `repos/epyc-orchestrator/src/api/routes/chat_pipeline/repl_executor.py` `repos/epyc-inference-research/data/c26-campaign-20261130/UFH14-B1E-PROVISIONAL-PRIMITIVE.json` `handoffs/active/harness-program.md`
   - [ ] **UFH14-B4j — stack change: `--no-cache-idle-slots` on :8083, as a PFX-SEL-1 field.** [non-inference] (filed 2026-10-04, · done when: stack-change package (config diff, rollback, verification steps) is filed and ratified or rejected by the operator [owner: S3]
     - 2026-12-07 operator decision: held/bundled for single post-v11 + Qwen4 stack-change package. [no-belief: operator-decision]
+    - 2026-12-07 bundle doc: [`stack-change-post-v11-qwen4-bundle-20261207.md`](../../docs/design/stack-change-post-v11-qwen4-bundle-20261207.md) (stays open until the live post-v11 relaunch). [no-belief: build/landing]
     workspace-ec, from B4i) Make `cache_idle_slots: false` a `prefix_cache_selection` field for :8083 (design §3.8),
     and ship it in ONE package together with KVU-16f's `-b 512 -ub 512` once that A/B is done
     (`kv-unified-stack-rollout.md`). The package must state the pool-full behaviour with idle contexts resident:

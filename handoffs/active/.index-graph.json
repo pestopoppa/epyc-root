@@ -213,8 +213,8 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-07T22:21:18Z",
-  "head_sha": "8fb19af91bacb867d8d3671b62fe2f84d08d0644",
+  "generated_at": "2026-12-07T22:23:04Z",
+  "head_sha": "87ddacdf27ab04a50b1136f0996fa699828cd677",
   "inflow_summary": {
     "churn_48h": 80,
     "churn_7d": 836,
@@ -3086,9 +3086,9 @@
       "blocked_by": [
         "INF-77"
       ],
-      "closed": 114,
-      "closed_in_file": 12,
-      "dispatchable": 16,
+      "closed": 115,
+      "closed_in_file": 13,
+      "dispatchable": 15,
       "domain": "reviewer-control-plane",
       "guarded": 0,
       "handoff": "reviewer-control-plane.md",
@@ -3114,7 +3114,7 @@
         "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 0,
-        "open_followup_backed": 13,
+        "open_followup_backed": 12,
         "open_intake_backed": 3,
         "recent_churns": [
           {
@@ -3195,7 +3195,7 @@
       },
       "last_advanced": "2026-12-07",
       "next_action": "Run DS41 GC-1a/2a/3a gates; record HG-4 cadence & LB-6 gate, run HG-8/HG-9 Step 2-3/LB-4",
-      "open": 16,
+      "open": 15,
       "priority": 0.0636,
       "priority_basis": {
         "basis": "T7 non-inference best open item (I): GC-1a \u2014 Strict-IF / typed-emission claim-grade gate (P-REV-1): rerun on the approved claim",

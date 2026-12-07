@@ -176,7 +176,8 @@
 ## Track: reviewer-calibration-accounting
 
 ### Reviewer Control Plane — Calibration Accounting: FA/FR Ledger + Near-Miss Corpus + P-REV-1 (H4)
-  - [ ] **RC-6a — operator PR + sign-off** [non-inference] (human-amendment-only): land the drafted P-REV-1 blocks into `MEASUREMENT.md` §1/§2/§3 via PR-reviewed amendment with a one-line CHANGELOG (append-or-version). Until merged, every reviewer FA/FR/yield/CR number stays an **observation** and MUST NOT gate any keep/revert/deploy/promote decision in H5/H7. The PR also adds (absorbs two rows) a chance-corrected agreement statistic with a declared tie/abstention estimand whose rate is reported, not skipped. [owner: S3]
+  - [x] **RC-6a — operator PR + sign-off** [non-inference] (human-amendment-only): land the drafted P-REV-1 blocks into `MEASUREMENT.md` §1/§2/§3 via PR-reviewed amendment with a one-line CHANGELOG (append-or-version). Until merged, every reviewer FA/FR/yield/CR number stays an **observation** and MUST NOT gate any keep/revert/deploy/promote decision in H5/H7. The PR also adds (absorbs two rows) a chance-corrected agreement statistic with a declared tie/abstention estimand whose rate is reported, not skipped. [owner: S3] ✅ 2026-12-07 DONE (PR #12 merged as 8fb19af91; MEASUREMENT.md §2 P-REV-1 ratified ✅ 2026-12-07) [no-belief: operator-decision]
+    - Receipt: `8fb19af91` adds `P-REV-1` (Cohen's κ, abstention estimand and reported rate) to `MEASUREMENT.md` with CHANGELOG line. [no-belief: build/landing]
       · class: operator-decision
       · done when: a human-approved PR merges the specified P-REV-1 amendment and CHANGELOG including the agreement estimand and abstention rate
       · NEEDS-OWNER: brief is missing; the human-only amendment requires an owner-authored brief
