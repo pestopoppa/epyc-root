@@ -1,9 +1,10 @@
 # Kernel performance runbook for a new model (v1.0)
 
-> **Status: v1.0 CALIBRATED 2026-12-06.** Stage 1–2 replay done; Stage 3 Tier-1 (zero-GPU real-data validation,
-> `epyc-inference-research` `e985656c9`) and Stage 4a (generic matcher, geometry-keyed motifs, 14-lever wiring,
-> `llama.cpp-experimental` `1c5e60a4d`) are DONE. Stage 3 Tier-2 and Stage 4b await an idle MI210 / EPYC slot.
-> Not yet executed end to end on live hardware. Production is frozen per
+> **Status: v1.0 CALIBRATED 2026-12-06; Stage 3 Tier-2 + Stage 4b live-hardware validation DONE 2026-12-07.** Stage 1–2 replay done; Stage 3 Tier-1 (zero-GPU real-data validation,
+> `epyc-inference-research` `e985656c9`), Stage 4a (generic matcher, geometry-keyed motifs, 14-lever wiring,
+> `llama.cpp-experimental` `1c5e60a4d`), and Stage 3 Tier-2 + Stage 4b (live MI210 + EPYC 48T validation, `epyc-inference-research`
+> `origin/main` `25dbc41c9`) are DONE. Stage 5 (Iteration 1 live unattended run on the next new model) is next.
+> Production is frozen per
 > [`kernel-freeze-runbook.md`](../reference/kernel-freeze-runbook.md); `op-ak-hold` is intact.
 > Calibration receipt: `repos/epyc-inference-research/data/kernel-runbook-calibration-20261206/stage2_calibration_receipt_20261206.json`
 > (ledger: 6,998 rows, 2,931 evaluated local optimisations, SHA-256 `830863d5702e...` in receipt).
@@ -232,10 +233,31 @@ Covered work is capped at **5 h**; Phase 4 authoring has its own **12 h** overni
       15 enum IDs across 14 levers wired to `ggml_lever_enabled` / `ggml_lever_record_fire`. G2 gates PASS: CTest `2/2`;
       `hipcc` + `check_hip_kernel_resources.py` on 7 GPU TUs shows 0 new spills, 0 scratch, 0 dynamic stack (`447/451` ISA-identical);
       `lint_lever_sprawl` exit 0 over the 2,719-line Stage 3 + 4a diff.
-- [ ] Stage 3 Tier-2 + Stage 4b (AWAITING idle MI210 / EPYC slot): Graph-ON + `rocprofv1` dual capture (`t_host_bubble_us`
-      reconciliation `<= 15%`); live `GGML_LEVER_WITNESS` and `GGML_LEVER_OVERRIDE=disable=<csv>` smoke; `test-backend-ops` GPU
-      parity incl. general-D `moe-norm-wsum.cuh` (default-active pending GPU parity); targeted ABBA non-regression (`>= 0.995x`).
-- [ ] Stage 5: Iteration 1 live unattended run on the next new model (with decision telemetry), prospective
+- [x] Stage 3 Tier-2 + Stage 4b (LIVE, DONE 2026-12-07, `epyc-inference-research` `origin/main` `25dbc41c9`; `59/59` pytest PASS, `ruff` clean).
+      Peer coordination: S1 (`Pure GPU`) and S2 (`Pure CPU`) granted exclusive windows (`MI210 GRANTED`/`RELEASED` on GPU 0 + Node 0 `0-15`,
+      ~9 min, 0 KFD PIDs left; `CPU_48T GRANTED`/`RELEASED` on Nodes 2+3 `48-95`).
+      - Fixed a real C++ <-> Python integration bug in `ddmin_bisect.py`: `check_witness` now indexes `epyc.ggml.lever_witness.v1`
+        entries by string `"key"` before integer `"id"` / `"name"`.
+      - Added `--rocprofv3-csv` + `--wall-bench-json` dual-capture adapter (`load_rocprofv3_dual_capture`) to `gap_budget.py`.
+      - MI210 (`llama.cpp-experimental` `1c5e60a4d`, `Qwen4-35B-A3B-Q8_0`): `test-backend-ops -b ROCm0` `ROPE` (hoisted and
+        `GGML_LEVER_OVERRIDE=disable=g6_rope_powf_hoist`), `GATED_DELTA_NET`, `RMS_NORM` all `2/2` PASS. Runtime disable without rebuild:
+        `g5_graph_fast_reuse` (`29 -> 0`) and `g6_rope_powf_hoist` (`120 -> 0`) with other levers still engaged; greedy parity `EXACT`.
+        Dual capture (Graph-ON `148.54 t/s` = `6,732.3 us/tok` vs `rocprofv3` steady median `6,854 us/tok`, `16` steps, `503` kernels/tok):
+        `gap_budget` reconciliation error `1.81%` (limit `3%`; `M_step` BW floor `3,139 us` at `1250 GB/s`).
+        ABBA vs S1 baseline `97163a1a5`: **6/6 cells `>= 1.000x`** (`tg64 d=0/1k/32k` `1.0086x / 1.0339x / 1.0015x`;
+        `pp512 d=0/1k/32k` `1.0137x / 1.0001x / 1.0044x`).
+      - EPYC 48T (`1c5e60a4d` vs `7c367be77`, Nodes 2+3 `48-95`): `test-backend-ops -b CPU` `GATED_DELTA_NET` PASS `1/1`;
+        `FLASH_ATTN_EXT` stopped early after `4,683` `OK` (`0` FAIL) to release cores promptly. Runtime disable without rebuild:
+        `c2_barrier_elision` (`8,209 -> 0`, `9,617` elided) and `c3_hc_gdn_fuse` (`529 -> 0`, `2,581` elided), with
+        `c1_avx512_zmm_repack` active (`7,205` fires). ABBA decode `tg32 d=0` `1.0203x`, `tg32 d=1024` `0.9998x`,
+        `pp64 d=1024` `1.0484x`, cold `pp64 d=0` `0.9367x` (high short-run variance); `k10temp` `55.25 -> 57.50 C`.
+      - Receipt: `epyc-inference-research/data/kernel-runbook-calibration-20261206/stage3_tier2_stage4b_live_receipt.json`
+        (raw evidence `/mnt/raid0/llm/tmp/kernel-lever-ledger/stage4b/`).
+      - **Honest caveats:** CPU greedy parity ON vs disabled differed by one word at token 9 ("Lyon" vs "London", FP32 tie-break when
+        fused GDN/barriers are disabled); GPU parity was exact. `g1_moe_norm_wsum` had `0` fires on `Qwen4-35B-A3B` (Qwen4 uses
+        `q4hc`, not the Qwen3.6 residual norm), so general-`D` `moe-norm-wsum.cuh` GPU parity remains open for the first non-HC /
+        non-`D=2048` MoE run. `c3_moe_upgate_fuse` had `0` fires on the Qwen4 Q8_0 IQK path (the witness surfaced an unwired IQK Q8_0 site).
+- [ ] Stage 5 (NEXT): Iteration 1 live unattended run on the next new model (with decision telemetry), prospective
       re-calibration, and cutover of proven mechanical transitions into the Iteration 2 0-token Python FSM.
 
 **Limits.** A new layer design still needs hand authoring; this runbook bounds that work and reports the

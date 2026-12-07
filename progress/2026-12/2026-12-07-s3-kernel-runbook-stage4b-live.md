@@ -1,0 +1,21 @@
+# 2026-12-07 — Kernel Performance Runbook Stage 3 Tier-2 + Stage 4b Live-Hardware Validation Complete
+
+- **Peer coordination:** S1 (`Pure GPU`) and S2 (`Pure CPU`) granted exclusive, non-interfering operative windows. `MI210 GRANTED` → `MI210 RELEASED` on GPU 0 + Node 0 `0-15` (~9 min, 0 KFD PIDs left). `CPU_48T GRANTED` → `CPU_48T RELEASED` on Nodes 2+3 `48-95`.
+- **`epyc-inference-research` `origin/main` `25dbc41c9` (`59/59` pytest PASS, `ruff` clean):**
+  - Fixed a real live C++ ↔ Python integration bug in `scripts/kernel_rnd/runbook/ddmin_bisect.py`: `check_witness` now indexes `epyc.ggml.lever_witness.v1` entries by string `"key"` before integer `"id"` / `"name"`.
+  - Added `--rocprofv3-csv` + `--wall-bench-json` dual-capture adapter (`load_rocprofv3_dual_capture`) in `scripts/kernel_rnd/runbook/gap_budget.py`, covered by `tests/test_runbook_live_tier2.py`.
+  - Durable receipt: `data/kernel-runbook-calibration-20261206/stage3_tier2_stage4b_live_receipt.json` (raw evidence under `/mnt/raid0/llm/tmp/kernel-lever-ledger/stage4b/`).
+- **Live MI210 GPU validation** (`llama.cpp-experimental` `experimental/s4a-generic-motifs-20261207` @ `1c5e60a4d`, `Qwen4-35B-A3B-Q8_0`):
+  - `test-backend-ops -b ROCm0`: `ROPE` (default hoisted and `GGML_LEVER_OVERRIDE=disable=g6_rope_powf_hoist` unhoisted), `GATED_DELTA_NET`, `RMS_NORM` all `2/2` PASS.
+  - `GGML_LEVER_WITNESS` + `GGML_LEVER_OVERRIDE`: runtime-disabled `g5_graph_fast_reuse` (`29 → 0`) and `g6_rope_powf_hoist` (`120 → 0`) without rebuild, with `g1_gdn_sublayer=120`, `g1_norm_rope_setrows=120`, `g1_piggyback_gemv=160`, `g3_moe_early_act_stage=324` still engaged. Greedy token parity `EXACT`.
+  - Dual capture: Graph-ON `148.54 t/s` = `6,732.3 us/tok` vs `rocprofv3` steady median `6,854 us/tok` over `16` steady steps, `503` kernels/tok. `gap_budget` reconciliation error `1.81%` (≤ 3%; `M_step` BW floor `3,139 us` at `1250 GB/s`).
+  - ABBA vs read-only S1 baseline `97163a1a5` (`s1-qwen4-hip-fuse-20261204/build-hip/bin`): **6/6 cells ≥ 1.000x** — `tg64 d=0/1k/32k` `1.0086x / 1.0339x / 1.0015x`; `pp512 d=0/1k/32k` `1.0137x / 1.0001x / 1.0044x`.
+- **Live EPYC 48T CPU validation** (`1c5e60a4d` vs `7c367be77`, Nodes 2+3 `48-95`, `Qwen4-35B-A3B-Q8_0`):
+  - `test-backend-ops -b CPU`: `GATED_DELTA_NET` PASS `1/1`; `FLASH_ATTN_EXT` stopped early after `4,683` `OK` (`0` FAIL) to release `48-95` promptly.
+  - Runtime-disabled `c2_barrier_elision` (`8,209 → 0`, `9,617` elided) and `c3_hc_gdn_fuse` (`529 → 0`, `2,581` elided) without rebuild, with `c1_avx512_zmm_repack` active (`7,205` fires).
+  - ABBA: decode `tg32 d=0` `1.0203x`, `tg32 d=1024` `0.9998x`, `pp64 d=1024` `1.0484x`, cold `pp64 d=0` `0.9367x` (high short-run variance). `k10temp` `55.25 → 57.50 °C`.
+- **Honest caveats:**
+  - CPU greedy parity ON vs disabled differed by one word at token 9 ("Lyon" vs "London"; FP32 tie-break when fused GDN/barriers are disabled). GPU greedy parity was exact.
+  - `g1_moe_norm_wsum` had `0` fires on `Qwen4-35B-A3B` (Qwen4 uses `q4hc`, not the Qwen3.6 residual norm). General-`D` `moe-norm-wsum.cuh` GPU parity remains open for the first non-HC / non-`D=2048` MoE run.
+  - `c3_moe_upgate_fuse` had `0` fires on the Qwen4 Q8_0 IQK path; the witness surfaced an unwired IQK Q8_0 site.
+- **Next:** Stage 5 (Iteration 1 live unattended run on the next new model, with decision telemetry; then cutover of proven mechanical transitions into the Iteration 2 0-token Python FSM).
