@@ -1541,22 +1541,22 @@
       "closed_in_file": 56,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 54,
+        "churn_48h": 6,
+        "churn_7d": 55,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 50,
+          "ticked": 51,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 50,
+        "closed_48h": 6,
+        "closed_7d": 51,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 6,
@@ -1564,6 +1564,15 @@
         "open_followup_backed": 23,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": "INTAKE-DEC6-ANCHOR-REFETCH-1",
+            "kind": "ticked",
+            "sha": "79247cd1b41ab3cc414c799a9010b686984f682b",
+            "text": "[non-inference] Re-fetch the sources behind the intake-3574 to intake-3627 claim anchors into th\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -1625,15 +1634,6 @@
             "kind": "ticked",
             "sha": "db41b641e155c4f30c5c8ced5624bd943d6123e4",
             "text": "A5-10, A5-16, A5-17, A5-19: restructure `scripts/server/orchestrator_stack.py`. Blocked: a live \u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-04",
-            "dest": null,
-            "id": "LOOP-12",
-            "kind": "ticked",
-            "sha": "684c3b512093539eda3707c6e143b4c62ebaa049",
-            "text": "the keeper is supervised by `churn/ws58-keeper-watchdog.sh`, but the watchdog itself has no supe\u2026",
             "window_48h": false
           }
         ],
@@ -2366,7 +2366,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 3,
-        "churn_7d": 78,
+        "churn_7d": 77,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2376,11 +2376,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 13,
-          "ticked": 56,
+          "ticked": 55,
           "transferred_folded": 9
         },
         "closed_48h": 3,
-        "closed_7d": 56,
+        "closed_7d": 55,
         "followup_48h": 0,
         "followup_7d": 10,
         "intake_48h": 3,
@@ -2772,7 +2772,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 17,
+        "churn_7d": 15,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2782,11 +2782,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 17,
+          "ticked": 15,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 17,
+        "closed_7d": 15,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -2927,7 +2927,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 2,
-        "churn_7d": 21,
+        "churn_7d": 20,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2937,11 +2937,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 20,
+          "ticked": 19,
           "transferred_folded": 0
         },
         "closed_48h": 2,
-        "closed_7d": 20,
+        "closed_7d": 19,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -3462,7 +3462,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 20,
+        "churn_7d": 19,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3472,11 +3472,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 20,
+          "ticked": 19,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 20,
+        "closed_7d": 19,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -3603,7 +3603,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 5,
-        "churn_7d": 41,
+        "churn_7d": 39,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3613,11 +3613,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 38,
+          "ticked": 36,
           "transferred_folded": 0
         },
         "closed_48h": 5,
-        "closed_7d": 38,
+        "closed_7d": 36,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 6,
@@ -4066,7 +4066,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 3,
+        "churn_7d": 2,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -4076,11 +4076,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 3,
+        "closed_7d": 2,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -4104,15 +4104,6 @@
             "kind": "ticked",
             "sha": "3e8eccc344570d8c5832f65c90225263c0e13b12",
             "text": "TE-pre-A2 \u2014 prerequisites before any A2 run (was TE-reopen; the operator unparked the experiment\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-11-30",
-            "dest": null,
-            "id": "UFH13-COORD-METRICS-1",
-            "kind": "ticked",
-            "sha": "f94c874d2d556f098fccb8436b4b7f4daf944301",
-            "text": "[non-inference] Add `Organizing Intelligence` coordination metrics (`Delta_L_mosaic`, `eta_coord\u2026",
             "window_48h": false
           }
         ],
