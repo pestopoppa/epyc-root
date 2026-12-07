@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 12,
       "oldest_advance": "2026-12-03",
-      "open": 183
+      "open": 177
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -16,7 +16,7 @@
       "blocked": 1,
       "handoffs": 3,
       "oldest_advance": "2026-12-07",
-      "open": 80
+      "open": 79
     },
     "reviewer-control-plane-index.md": {
       "blocked": 0,
@@ -25,10 +25,10 @@
       "open": 15
     },
     "routing-and-optimization-index.md": {
-      "blocked": 8,
+      "blocked": 7,
       "handoffs": 9,
       "oldest_advance": "2026-12-01",
-      "open": 290
+      "open": 288
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -368,17 +368,17 @@
       "closed_in_file": 64,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 60,
+        "churn_48h": 2,
+        "churn_7d": 61,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 0,
+          "removed_declined": 1,
           "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 7,
+          "removed_declined": 8,
           "ticked": 53,
           "transferred_folded": 0
         },
@@ -388,9 +388,18 @@
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 3,
-        "open_followup_backed": 2,
+        "open_followup_backed": 1,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": null,
+            "kind": "removed_declined",
+            "sha": "71a6f463573734740842a5eb21b80b68aae89e84",
+            "text": "AK-RF-27B-TAIL-FUSE-2 \u2014 the remaining 27B verify-tail launch fusions (G2, G3, G5, G6 on top of G\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -453,15 +462,6 @@
             "sha": "199269dcb51bd329dadf61e0f599a97fc718e49b",
             "text": "[inference] [non-inference then inference] Follow-up to AK-ASM-PORT-I8GEMM-C13 (operator 2026-11\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": "AK-EFF-KEEP-PATH-TIMING",
-            "kind": "ticked",
-            "sha": "199269dcb51bd329dadf61e0f599a97fc718e49b",
-            "text": "[non-inference] add per-stage timestamps on the keep path (clean anchor build, guard build, A/A,\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -498,7 +498,7 @@
         ]
       },
       "last_advanced": "2026-12-07",
-      "open": 4,
+      "open": 3,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -507,7 +507,7 @@
       },
       "row_id": "INF-06",
       "state": "active",
-      "total": 1337
+      "total": 1336
     },
     "autopilot-program.md": {
       "archived_closed": 314,
@@ -1071,7 +1071,6 @@
       "blocked": 0,
       "closed": 386,
       "closed_in_file": 6,
-      "frozen": 1,
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
@@ -1157,7 +1156,7 @@
         ]
       },
       "last_advanced": "2026-12-01",
-      "needs_owner": 5,
+      "needs_owner": 3,
       "open": 12,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
@@ -1167,7 +1166,7 @@
       },
       "row_id": "RTG-34",
       "state": "active",
-      "total": 399
+      "total": 398
     },
     "cpu-decode-roofline-program.md": {
       "archived_closed": 161,
@@ -1731,17 +1730,17 @@
       "closed_in_file": 29,
       "guarded": 1,
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 26,
+        "churn_48h": 6,
+        "churn_7d": 27,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 0,
+          "removed_declined": 1,
           "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 0,
+          "removed_declined": 1,
           "ticked": 26,
           "transferred_folded": 0
         },
@@ -1751,9 +1750,18 @@
         "followup_7d": 0,
         "intake_48h": 2,
         "intake_7d": 5,
-        "open_followup_backed": 20,
+        "open_followup_backed": 19,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": "EV-22",
+            "kind": "removed_declined",
+            "sha": "71a6f463573734740842a5eb21b80b68aae89e84",
+            "text": "**Cluster E \u2014 scoring \u2192 tracked as EV-CONF in [eval-tower-verification.md](eval-tower-program.md\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -1816,15 +1824,6 @@
             "sha": "178ebd795b64c17f16a6d47c9f0851e7e3129773",
             "text": "**2a-iv. Harden isolation** \u2014 wrap `code_exec_scorer.py` in bubblewrap (`--unshare-net`, read-on\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "356c5f75db40cc344fc59f1f21e50f96b6cfa572",
-            "text": "EV-10a \u2014 Paired skill-vs-no-skill efficacy check (adopt SkillsBench methodology). For any candid\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -1880,7 +1879,7 @@
         ]
       },
       "last_advanced": "2026-12-07",
-      "open": 25,
+      "open": 24,
       "owner_index": "research-evaluation-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1889,7 +1888,7 @@
       },
       "row_id": "EVL-14",
       "state": "active",
-      "total": 295
+      "total": 294
     },
     "harness-program.md": {
       "archived_closed": 280,
@@ -3324,22 +3323,22 @@
       "closed_in_file": 13,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 12,
+        "churn_48h": 2,
+        "churn_7d": 13,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 12,
+          "ticked": 13,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 12,
+        "closed_48h": 2,
+        "closed_7d": 13,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -3347,6 +3346,15 @@
         "open_followup_backed": 12,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "301e76514dcff5844aafa22e187b39b4d567df9d",
+            "text": "RC-6a \u2014 operator PR + sign-off [non-inference] (human-amendment-only): land the drafted P-REV-1 \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -3409,15 +3417,6 @@
             "sha": "fb9e6cf8c35ab03384402b65a41c0f5fd1f9a732",
             "text": "LB-1 \u2014 Reproduce + attribute the regression: which calls dominate (plan-review prompt count vs p\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-01",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "17b8d8078bc4d1e2f14032f0927473fe9ed0aa20",
-            "text": "LB-3 \u2014 Sampling policies \u2014 \u23f3 PARTIAL 2026-07-17: complexity-gated review (TaskComplexity thresho\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -3438,23 +3437,22 @@
     },
     "routing-program.md": {
       "archived_closed": 185,
-      "blocked": 1,
+      "blocked": 0,
       "closed": 205,
       "closed_in_file": 20,
-      "frozen": 7,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 19,
+        "churn_48h": 3,
+        "churn_7d": 22,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 0,
+          "removed_declined": 3,
           "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 0,
+          "removed_declined": 3,
           "ticked": 19,
           "transferred_folded": 0
         },
@@ -3464,9 +3462,36 @@
         "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 2,
-        "open_followup_backed": 37,
+        "open_followup_backed": 34,
         "open_intake_backed": 12,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": "P3-3",
+            "kind": "removed_declined",
+            "sha": "71a6f463573734740842a5eb21b80b68aae89e84",
+            "text": ". **Shadow/optimization calibration**: use `consult_gate_probe` on T2/T3 hard workflow slices to\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": "P3-4",
+            "kind": "removed_declined",
+            "sha": "71a6f463573734740842a5eb21b80b68aae89e84",
+            "text": ". After \u22651 week of shadow data: enable enforcement for one signal at a time. Require an explicit\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": "P1.5.2",
+            "kind": "removed_declined",
+            "sha": "71a6f463573734740842a5eb21b80b68aae89e84",
+            "text": "Collect over ~1000+ requests \u2014 FROZEN under the 2026-06-12 routing-expansion guard. Reopen only \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-04",
             "dest": null,
@@ -3511,33 +3536,6 @@
             "sha": "2256d514ae2e553a16511e736b006487c3795f47",
             "text": "TD-30f \u2014 check the orchestrator's runtime unique-ratio guards for the same length bias (RECTIFY \u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-01",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "f4431176f2c52a2095642345e56d69a9b2850dcb",
-            "text": "TD-12 \u2014 One-call tool + argument arm (operation \u00d7 conditional target). Build a typed-decision ar\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-01",
-            "dest": null,
-            "id": "P4-2",
-            "kind": "ticked",
-            "sha": "a6c1d9c5db06a8968859609516faf892d606f385",
-            "text": ". Wire metrics into MemRL reward signal as a separate `consult_reward` head. Do NOT blend with d\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-01",
-            "dest": null,
-            "id": "P4-1",
-            "kind": "ticked",
-            "sha": "218f520a31cc841ee70c31db18fa298791726be2",
-            "text": ". Integration-quality metrics:",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -3566,7 +3564,7 @@
         ]
       },
       "last_advanced": "2026-12-04",
-      "open": 48,
+      "open": 46,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3575,27 +3573,27 @@
       },
       "row_id": "RTG-09",
       "state": "active",
-      "total": 261
+      "total": 251
     },
     "speculative-decoding.md": {
       "archived_closed": 336,
       "blocked": 0,
-      "closed": 380,
-      "closed_in_file": 44,
+      "closed": 381,
+      "closed_in_file": 45,
       "frozen": 1,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 7,
-        "churn_7d": 41,
+        "churn_48h": 12,
+        "churn_7d": 46,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 0,
+          "removed_declined": 5,
           "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 3,
+          "removed_declined": 8,
           "ticked": 38,
           "transferred_folded": 0
         },
@@ -3605,9 +3603,54 @@
         "followup_7d": 0,
         "intake_48h": 6,
         "intake_7d": 16,
-        "open_followup_backed": 4,
-        "open_intake_backed": 7,
+        "open_followup_backed": 1,
+        "open_intake_backed": 5,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": null,
+            "kind": "removed_declined",
+            "sha": "71a6f463573734740842a5eb21b80b68aae89e84",
+            "text": "COPYSPEC-RECIPE \u2014 on v11 promotion, update the canonical :8070/:8083 recipes (registry + launch \u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": "DTREE-ATTN-NP",
+            "kind": "removed_declined",
+            "sha": "71a6f463573734740842a5eb21b80b68aae89e84",
+            "text": "[non-inference prep + inference] Hydragen/DeFT prefix-shared attention for np>=2 slots sharing a\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": null,
+            "kind": "removed_declined",
+            "sha": "71a6f463573734740842a5eb21b80b68aae89e84",
+            "text": "DF2-FT-1 \u2014 KL re-alignment pilot of the served 27B DFlash2 drafter on its own agentic traffic, t\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": null,
+            "kind": "removed_declined",
+            "sha": "71a6f463573734740842a5eb21b80b68aae89e84",
+            "text": "DTREE-A device-side tree builder + acceptance. Our host sampling/accept already costs 9.8 % and \u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": null,
+            "kind": "removed_declined",
+            "sha": "71a6f463573734740842a5eb21b80b68aae89e84",
+            "text": "DTREE-B auto width controller (replaces P1 step (3)'s simple rule). Adopt Infernix's TreeWidthCo\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -3634,51 +3677,6 @@
             "sha": "903879d0296054f182bddef52fc4dfb2ecc0976f",
             "text": "[non-inference] Implement a standalone floor-guarded fractional draft-length router (fixing D08'\u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-07",
-            "dest": null,
-            "id": "MTP-DRAFTVOCAB-CTXROWS-AB-1",
-            "kind": "ticked",
-            "sha": "8ff6d2787dc4a17222c577d334cb09d3c8e214f3",
-            "text": "[inference] Add the prompt's most recent tokens and the anchor token to the rows scored by the 3\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-06",
-            "dest": null,
-            "id": "MTP-LMHEAD-SHARE-1",
-            "kind": "ticked",
-            "sha": "b87efdf0f42092c8e3054bc60a95ddc1d549a871",
-            "text": "[inference] Measure the lm_head share of one MTP draft step on MI210 and on Zen 5 for Qwen3.6-35\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-06",
-            "dest": null,
-            "id": "SPEC-VERIFY-CPU-SAMPLER-TIMING-1",
-            "kind": "ticked",
-            "sha": "b87efdf0f42092c8e3054bc60a95ddc1d549a871",
-            "text": "[inference] Time the served verify sampler, which runs on the CPU in llama-server v11 (`server-c\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-06",
-            "dest": null,
-            "id": "SPEC-NP-ONOFF-CURVE-1",
-            "kind": "ticked",
-            "sha": "68c6fc130d61aa8b83df8a470ea5155680c85be1",
-            "text": "[inference] Measure speculation on versus off throughput on MI210 at np = 1, 2, 4, 6 and 8 for Q\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-04",
-            "dest": null,
-            "id": "INF50-QWEN4-DFLASH2-AND-SPECFIT-CONTROLLER-1",
-            "kind": "ticked",
-            "sha": "43f7142e3661d5d62a762499e3191707e9defd46",
-            "text": "[non-inference] Offline-audit `RadixArk/Qwen4-35B-A3B-Dflash2` (`intake-3435`; AL `4.354` is GB3\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -3733,7 +3731,7 @@
         ]
       },
       "last_advanced": "2026-12-07",
-      "open": 11,
+      "open": 6,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3742,7 +3740,7 @@
       },
       "row_id": "INF-50",
       "state": "active",
-      "total": 392
+      "total": 388
     },
     "speech-and-multimodal.md": {
       "archived_closed": 121,
@@ -4420,7 +4418,7 @@
       "id": "INF-06",
       "index": "inference-research-index.md",
       "line": 15,
-      "next_action": "Apply AK-CHAIN-ABT-FUTILITY patch after D9-ack; run AK-BW-27B & AK-RF-A3B-Q8_1-FOLD",
+      "next_action": "Rebase AK-GAP-1-STOCH-ACCEPT, run AK-Q38FN-SERVED-CENSUS whole-host; operator decision on MI210-BATCH-INVARIANCE-PROBE-1",
       "track": "autokernel research loop"
     },
     "INF-45": {
@@ -4438,13 +4436,11 @@
       "id": "INF-50",
       "index": "inference-research-index.md",
       "line": 25,
-      "next_action": "Advance SPEC-PIT.1, CAFE-3 & CAFE-4 MI210 HIP arm (POST1129-CPU-SPECDEC-RECAL closed; update model_registry.yaml)",
+      "next_action": "Fix CAFE-4 tol constant, finish SPEC-ID-NOISE-2 Arm D & DF2-EXL3 serving; await operator decisions on 3 boxes",
       "track": "speculative decoding mtp refresh"
     },
     "INF-59": {
-      "deps": [
-        "RTG-58"
-      ],
+      "deps": [],
       "handoff": "long-context-program.md",
       "id": "INF-59",
       "index": "inference-research-index.md",
@@ -4453,21 +4449,16 @@
       "track": "yarn context extension research"
     },
     "INF-65": {
-      "deps": [
-        "INF-06",
-        "INF-50"
-      ],
+      "deps": [],
       "handoff": "kernel-champion-and-promotion.md",
       "id": "INF-65",
       "index": "inference-research-index.md",
       "line": 16,
-      "next_action": "production-consolidated-v11 (32a68f07a/b10944) PROMOTED 2026-12-03; close C22-SIGNED-SERVING-MATRIX & remaining post-v11 boxes",
+      "next_action": "champion/llama-cpp@184b8c93f; advance Wave 33/39 v12 candidates & Dec 7 Qwen4/HIP checks",
       "track": "autokernel aggregate candidate (champion)"
     },
     "INF-70": {
-      "deps": [
-        "INF-65"
-      ],
+      "deps": [],
       "handoff": "cpu-decode-roofline-program.md",
       "id": "INF-70",
       "index": "inference-research-index.md",
@@ -4476,9 +4467,7 @@
       "track": "cpu decode roofline program"
     },
     "INF-77": {
-      "deps": [
-        "RTG-58"
-      ],
+      "deps": [],
       "handoff": "deepseek-v41-flash-evaluation.md",
       "id": "INF-77",
       "index": "inference-research-index.md",
@@ -4506,7 +4495,6 @@
     },
     "INF-82": {
       "deps": [
-        "INF-06",
         "INF-65"
       ],
       "handoff": "autokernel-akx-program.md",
@@ -4517,9 +4505,7 @@
       "track": "autokernel akx program (keep gate + all dims)"
     },
     "INF-83": {
-      "deps": [
-        "INF-65"
-      ],
+      "deps": [],
       "handoff": "v11-promotion-checklist.md",
       "id": "INF-83",
       "index": "inference-research-index.md",
@@ -4529,7 +4515,6 @@
     },
     "INF-88": {
       "deps": [
-        "INF-65",
         "INF-70"
       ],
       "handoff": "amd-upstream-contribution.md",
@@ -4614,7 +4599,7 @@
       "id": "RTG-34",
       "index": "routing-and-optimization-index.md",
       "line": 17,
-      "next_action": "Complete FM-4 Phase C by 2026-12-03 & apply PM-SINGLE-DEPLOY-LOOP/PM-STALE-ROW-SWEEP after operator D9-ack",
+      "next_action": "S3 non-inference sweep: PM-AKAUDIT-B1-B14, PM-REAPER-RULES, PM-WORKTREE-DISK-RECLAIM-1, PM-SINGLE-DEPLOY-LOOP, PM-STALE-ROW-SWEEP",
       "track": "session bus thin dispatcher"
     },
     "RTG-36": {
@@ -4627,10 +4612,7 @@
       "track": "stack change governance pipeline"
     },
     "RTG-58": {
-      "deps": [
-        "EVL-14",
-        "INF-65"
-      ],
+      "deps": [],
       "handoff": "kv-cache-program.md",
       "id": "RTG-58",
       "index": "routing-and-optimization-index.md",
@@ -4639,9 +4621,7 @@
       "track": "kv prefix fork and paged attention"
     },
     "UFH-01": {
-      "deps": [
-        "RTG-09"
-      ],
+      "deps": [],
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "index": "user-facing-harness-index.md",

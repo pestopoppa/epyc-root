@@ -240,7 +240,7 @@
 ## Track: eval-tower-loop-robustness-audit-2026-07-20
 
 ### Eval-Tower / Inference-Batch-Loop Robustness Audit (2026-07-20)
-- [ ] **EV-22** **Cluster E — scoring → tracked as EV-CONF in [eval-tower-verification.md](eval-tower-program.md).** EV-11b closed-bin binning is implemented; **[agent]** logprob-passthrough plumbing (`completion_probabilities → confidence`) landed ✅ 2026-07-21 with source stamping; **[agent·op]** interim neutralization (hold ECE/AUC observation-only so the constant-0.0 stops inflating the rlvr tier score, with operator sign-off before merge if scoring weights are touched) remains open; **[operator]** owns the final real-confidence / gating decision.
+- *[Pointer — demoted 2026-12-07; tracked in eval-tower-verification.md]* **EV-22** **Cluster E — scoring → tracked as EV-CONF in [eval-tower-verification.md](eval-tower-program.md).** EV-11b closed-bin binning is implemented; **[agent]** logprob-passthrough plumbing (`completion_probabilities → confidence`) landed ✅ 2026-07-21 with source stamping; **[agent·op]** interim neutralization (hold ECE/AUC observation-only so the constant-0.0 stops inflating the rlvr tier score, with operator sign-off before merge if scoring weights are touched) remains open; **[operator]** owns the final real-confidence / gating decision.
 
 ## Track: fable5-window2-findings-01-optimizer-integrity
 
