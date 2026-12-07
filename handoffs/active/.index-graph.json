@@ -213,8 +213,8 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-07T13:01:56Z",
-  "head_sha": "b9a77141d9eb93c45fd476e112685b89931812d0",
+  "generated_at": "2026-12-07T13:10:26Z",
+  "head_sha": "ecc20e76ef34b17ef16ddf7c52b09f8816e53da6",
   "inflow_summary": {
     "churn_48h": 43,
     "churn_7d": 816,
@@ -1570,9 +1570,9 @@
         "INF-06",
         "INF-50"
       ],
-      "closed": 363,
-      "closed_in_file": 27,
-      "dispatchable": 15,
+      "closed": 364,
+      "closed_in_file": 28,
+      "dispatchable": 14,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "kernel-champion-and-promotion.md",
@@ -1598,7 +1598,7 @@
         "followup_7d": 4,
         "intake_48h": 8,
         "intake_7d": 8,
-        "open_followup_backed": 13,
+        "open_followup_backed": 12,
         "open_intake_backed": 2,
         "recent_churns": [
           {
@@ -1762,7 +1762,7 @@
       },
       "last_advanced": "2026-12-07",
       "next_action": "production-consolidated-v11 (32a68f07a/b10944) PROMOTED 2026-12-03; close C22-SIGNED-SERVING-MATRIX & remaining post-v11 boxes",
-      "open": 15,
+      "open": 14,
       "priority": 0.9075,
       "priority_basis": {
         "basis": "T5 inference-ready best open item (I): CH-26b - re-measure the DS41-1017 noise floor on 49550eda5 before any DS41 judgement: `gat",
