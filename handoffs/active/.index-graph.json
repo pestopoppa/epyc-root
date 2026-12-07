@@ -213,25 +213,25 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-07T13:46:42Z",
-  "head_sha": "47c4c7e09653c76af976e0b6ae04b58608f3326a",
+  "generated_at": "2026-12-07T13:52:47Z",
+  "head_sha": "e17cc5ffb92c968a9d102bdd6e853bdff8d23e77",
   "inflow_summary": {
-    "churn_48h": 44,
-    "churn_7d": 801,
+    "churn_48h": 45,
+    "churn_7d": 802,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 44,
+      "ticked": 45,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 118,
-      "ticked": 640,
+      "ticked": 641,
       "transferred_folded": 43
     },
-    "closed_48h": 44,
-    "closed_7d": 640,
+    "closed_48h": 45,
+    "closed_7d": 641,
     "followup_48h": 0,
     "followup_7d": 86,
     "intake_48h": 55,
@@ -4566,22 +4566,22 @@
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 47,
+        "churn_48h": 4,
+        "churn_7d": 48,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 8,
-          "ticked": 27,
+          "ticked": 28,
           "transferred_folded": 12
         },
-        "closed_48h": 3,
-        "closed_7d": 27,
+        "closed_48h": 4,
+        "closed_7d": 28,
         "followup_48h": 0,
         "followup_7d": 19,
         "intake_48h": 8,
@@ -4589,6 +4589,15 @@
         "open_followup_backed": 75,
         "open_intake_backed": 18,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": "HARNESS-ADAPTER-LOCAL-PILOT-1",
+            "kind": "ticked",
+            "sha": "e17cc5ffb92c968a9d102bdd6e853bdff8d23e77",
+            "text": "[inference] Run the local harness-adapter pilot as a synchronous GRPO loop (not TRL AsyncGRPO, w\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -4650,15 +4659,6 @@
             "kind": "ticked",
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "on current traffic once request bodies are logged (HARNESS-FIXES H5) and the prefix-stable layou\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "transferred_folded",
-            "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
-            "text": "CT-21 - Architect-only boundary sentence trial (DP-G ruling 2026-10-22). Architect-only boundary\u2026",
             "window_48h": false
           }
         ],
