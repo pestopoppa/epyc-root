@@ -220,7 +220,7 @@
       · class: inference
       · done when: the remaining re-scoped anchor and bounded external reference results are recorded with model identities and metrics
       · NEEDS-OWNER: owner must specify a measurement stopping criteria
-- [ ] **RM-3 — Screening-tier protocol** [non-inference]: small-n, per-pairing FA/FR/CR estimates with wide CIs; promotion rule to confirmation tier (Pareto on quality-vs-cost); driven by the H8 autopilot action, respecting no-concurrent-inference + placement-queue-not-/chat discipline. [owner: S3]
+- [x] **RM-3 — Screening-tier protocol** [non-inference]: small-n, per-pairing FA/FR/CR estimates with wide CIs; promotion rule to confirmation tier (Pareto on quality-vs-cost); driven by the H8 autopilot action, respecting no-concurrent-inference + placement-queue-not-/chat discipline. [owner: S3] ✅ 2026-12-07 DONE (`epyc-orchestrator@d48dd695`: Pareto quality-vs-cost promotion rule + Wilson 95% CIs + dominance witnesses + fail-closed HOLD in `scripts/autopilot/screening_tier_runner.py` + `tests/unit/test_screening_tier_promotion_rule.py`; `4/4` pytest PASS, `0` ruff) [no-belief: build/landing]
       · class: non-inference
       · done when: the screening results and quality-versus-cost Pareto promotion rule are recorded under the placement-queue discipline
       · NEEDS-OWNER: brief only covers the promotion-rule code and omits the transport requirement

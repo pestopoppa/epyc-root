@@ -213,25 +213,25 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-07T14:22:55Z",
-  "head_sha": "749e43289a2d3ecbeb20f6b864f8d82af16e94e6",
+  "generated_at": "2026-12-07T14:31:42Z",
+  "head_sha": "b67de3bc060950eb2637b87558a7428eb2690209",
   "inflow_summary": {
-    "churn_48h": 47,
-    "churn_7d": 804,
+    "churn_48h": 51,
+    "churn_7d": 808,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 47,
+      "ticked": 51,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 118,
-      "ticked": 643,
+      "ticked": 647,
       "transferred_folded": 43
     },
-    "closed_48h": 47,
-    "closed_7d": 643,
+    "closed_48h": 51,
+    "closed_7d": 647,
     "followup_48h": 0,
     "followup_7d": 86,
     "intake_48h": 55,
@@ -444,41 +444,50 @@
       "track": "model evaluation queue"
     },
     {
-      "age_days": 6,
+      "age_days": 0,
       "archived_closed": 75,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 80,
-      "closed_in_file": 5,
-      "dispatchable": 28,
+      "closed": 81,
+      "closed_in_file": 6,
+      "dispatchable": 27,
       "domain": "research-evaluation",
       "guarded": 0,
       "handoff": "benchmark-suites.md",
       "id": "EVL-08",
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 5,
+        "churn_48h": 1,
+        "churn_7d": 6,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 5,
+        "closed_48h": 1,
+        "closed_7d": 6,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 0,
-        "open_followup_backed": 24,
+        "open_followup_backed": 23,
         "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": "CJ-24",
+            "kind": "ticked",
+            "sha": "b67de3bc060950eb2637b87558a7428eb2690209",
+            "text": "Design test protocol using new `aime` suite (60 questions, AIME2024+2025) and `olympiadbench` su\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-01",
             "dest": null,
@@ -528,9 +537,9 @@
         "recent_followups": [],
         "recent_intakes": []
       },
-      "last_advanced": "2026-12-01",
+      "last_advanced": "2026-12-07",
       "next_action": "Coordinate CJ-13 live agreement/cost acceptance with MI210 owner; advance TU-DTAP-2-CRM-PAIR (TU-MH-1 & TU-LED-1 closed)",
-      "open": 28,
+      "open": 27,
       "priority": 0.7283,
       "priority_basis": {
         "basis": "T6 inference-ready best open item (I): CJ-2d. Wire a representative sample \u2014 reuse the existing hard-slice construction (n=53",
@@ -710,37 +719,46 @@
       "archived_closed": 240,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 266,
-      "closed_in_file": 26,
-      "dispatchable": 28,
+      "closed": 267,
+      "closed_in_file": 27,
+      "dispatchable": 27,
       "domain": "research-evaluation",
       "guarded": 1,
       "handoff": "eval-tower-program.md",
       "id": "EVL-14",
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 23,
+        "churn_48h": 3,
+        "churn_7d": 24,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 23,
+          "ticked": 24,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 23,
+        "closed_48h": 3,
+        "closed_7d": 24,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
         "intake_7d": 5,
-        "open_followup_backed": 23,
+        "open_followup_backed": 22,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": "EV-21",
+            "kind": "ticked",
+            "sha": "b67de3bc060950eb2637b87558a7428eb2690209",
+            "text": "**Patch pre-gate live-dispatch wiring (EV-12)** \u2014 wire the built `src/verification/patch_pre_gat\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -803,15 +821,6 @@
             "sha": "356c5f75db40cc344fc59f1f21e50f96b6cfa572",
             "text": "EV-16 (S3-EV-02) \u2014 judge-validity gate before AUTOPILOT_RUBRIC_JUDGE_ROLES is enabled for any ru\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": "EV-32",
-            "kind": "ticked",
-            "sha": "356c5f75db40cc344fc59f1f21e50f96b6cfa572",
-            "text": "**2a-iii-followon. Bound process/thread COUNT via cgroup v2 `pids.max`** \u2014 the correct mechanism\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -868,7 +877,7 @@
       },
       "last_advanced": "2026-12-07",
       "next_action": "Run EV-JUDGE-FPR-1 & EV-4b/EV-25 on stack-up; close AEI-AP-RERUN-ARM",
-      "open": 29,
+      "open": 28,
       "priority": 0.5376,
       "priority_basis": {
         "basis": "T6 inference-ready best open item (I): EV-4 \u2014 Complete the decision-grade HE-R+ calibration baseline through the inference-batch ",
@@ -1570,37 +1579,46 @@
         "INF-06",
         "INF-50"
       ],
-      "closed": 365,
-      "closed_in_file": 29,
-      "dispatchable": 13,
+      "closed": 366,
+      "closed_in_file": 30,
+      "dispatchable": 12,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "kernel-champion-and-promotion.md",
       "id": "INF-65",
       "inflow": {
-        "churn_48h": 7,
-        "churn_7d": 26,
+        "churn_48h": 8,
+        "churn_7d": 27,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 23,
+          "ticked": 24,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
-        "closed_7d": 23,
+        "closed_48h": 8,
+        "closed_7d": 24,
         "followup_48h": 0,
         "followup_7d": 4,
         "intake_48h": 8,
         "intake_7d": 8,
-        "open_followup_backed": 11,
+        "open_followup_backed": 10,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": "CH-RATIFY-COMMIT-HINT",
+            "kind": "ticked",
+            "sha": "b67de3bc060950eb2637b87558a7428eb2690209",
+            "text": "[non-inference] Make operator ratify scripts print a commit command that names only paths that d\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -1663,15 +1681,6 @@
             "sha": "f9925ad82bb83b66f502754b39d2fba092e4cc1b",
             "text": "[inference] Count HIP graph reuse and rebuilds per decode step in MI210 np=4 and np=8 bursts as \u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-04",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "6fc56a456b085d35101623075d4ea7693cf1e602",
-            "text": "CH-19 \u2014 Screen the dead iqk_moe_fused_up_gate hook as a default-off fused MoE up+gate+SwiGLU nod\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -1762,7 +1771,7 @@
       },
       "last_advanced": "2026-12-07",
       "next_action": "production-consolidated-v11 (32a68f07a/b10944) PROMOTED 2026-12-03; close C22-SIGNED-SERVING-MATRIX & remaining post-v11 boxes",
-      "open": 13,
+      "open": 12,
       "priority": 0.9075,
       "priority_basis": {
         "basis": "T5 inference-ready best open item (I): CH-26b - re-measure the DS41-1017 noise floor on 49550eda5 before any DS41 judgement: `gat",
@@ -3062,43 +3071,52 @@
       "track": "internal kb rag"
     },
     {
-      "age_days": 4,
+      "age_days": 0,
       "archived_closed": 102,
       "blocked": 0,
       "blocked_by": [
         "INF-77"
       ],
-      "closed": 113,
-      "closed_in_file": 11,
-      "dispatchable": 17,
+      "closed": 114,
+      "closed_in_file": 12,
+      "dispatchable": 16,
       "domain": "reviewer-control-plane",
       "guarded": 0,
       "handoff": "reviewer-control-plane.md",
       "id": "REV-02",
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 11,
+        "churn_48h": 1,
+        "churn_7d": 12,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 11,
+          "ticked": 12,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 11,
+        "closed_48h": 1,
+        "closed_7d": 12,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 0,
-        "open_followup_backed": 14,
+        "open_followup_backed": 13,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "b67de3bc060950eb2637b87558a7428eb2690209",
+            "text": "RM-3 \u2014 Screening-tier protocol [non-inference]: small-n, per-pairing FA/FR/CR estimates with wid\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-03",
             "dest": null,
@@ -3161,23 +3179,14 @@
             "sha": "17b8d8078bc4d1e2f14032f0927473fe9ed0aa20",
             "text": "LB-3 \u2014 Sampling policies \u2014 \u23f3 PARTIAL 2026-07-17: complexity-gated review (TaskComplexity thresho\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-01",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "d5a7bb9422bc789e3b2e192c2ffb07aff59802bf",
-            "text": "HG-2 \u2014 Verifier-disagreement rule: reviewer vs conclusive-gate conflict \u2192 escalate (fa/fr_candid\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
         "recent_intakes": []
       },
-      "last_advanced": "2026-12-03",
+      "last_advanced": "2026-12-07",
       "next_action": "Run DS41 GC-1a/2a/3a gates; record HG-4 cadence & LB-6 gate, run HG-8/HG-9 Step 2-3/LB-4",
-      "open": 17,
+      "open": 16,
       "priority": 0.0636,
       "priority_basis": {
         "basis": "T7 non-inference best open item (I): GC-1a \u2014 Strict-IF / typed-emission claim-grade gate (P-REV-1): rerun on the approved claim",

@@ -35,3 +35,15 @@
   - Window B3 (S2 CPU 48T only, `6.3 min`): `150`-task `trained_lora` (`group_0048/adapter.gguf`) held-out arm = **`67/150` (`44.67%`)**; `CPU_48T RELEASED` (`0` PIDs).
 - **Verdict (`NO_GO`):** **`delta = -8.00 pp`**, 95% bootstrap CI **`[-14.67, -1.33] pp`** (`both=59`, `base_only=20`, `lora_only=8`, `neither=63`; failed approved `>= +10.0 pp` & `CI_low >= +5.0 pp` go rule). Commonly-solved (`n=59`) tokens `106.4 -> 101.6` mean (`83 -> 75` med), tool calls `1.14 -> 1.14`. Qwen4 120-step projection (`HARNESS-ADAPTER-QWEN4-OWN-RL-EXPLORE-1`): `202.8 s/step` (`6.76 h / 0.28 d` at pilot episode length), gated off by pilot `NO_GO`.
 - **Window 2 Partial (`HARNESS-QWEN4-SAMPLER-AB-1`):** `reasoning-off-probe` **`HTTP 200`** (`0.21 s`, zero Jinja error), `10/10` `--auto-tap` PASS; caught Wave 33 `4290d0064` `SIGBUS` after `253.2 MiB` prompt-cache eviction (`--no-mmap --cache-ram 0` clean 30+ min) and `np=8` (`34.7 tok/s`) wall-clock confound vs clean `np=4` (`60.6 tok/s`, `30,001` tok in `483 s < 600 s`); `MI210 RELEASED` (`0` KFD PIDs) 14 min early.
+
+## Non-Inference Exhaustion Fan-Out — Wave 1
+- **DONE (`[x]`):** `CH-RATIFY-COMMIT-HINT` (`epyc-root@52e19d87b`: `ratify_changed_paths` helper wired into 5 `ratify_*.sh` commit hints; `tests/test_ratify_commit_hint.py` `2/2` pytest PASS, `0` ruff, `bash -n` PASS).
+- **DONE (`[x]`):** `EV-21` (`epyc-orchestrator@5221e215` wiring verified; `tests/unit/test_coder_escalation_pregate.py` at `epyc-orchestrator@c6aa85fc`; `28/28` pytest PASS across 3 suites, `0` ruff).
+- **PARTIAL (`[ ]`):** `LOOP-58` (`epyc-root@a8c70c483`: rowflow2 non-empty `decision_rule` guard + tests, `38/38` pytest PASS / `0` ruff; stays `[ ]` pending ROWFLOW2-CUTOVER).
+- **PARTIAL (`[ ]`):** `CM-COMPACT` Step 1 (`epyc-orchestrator@e9cef6fc`: compact C3 arm + audit + tests, `2/2` pytest PASS / `0` ruff; `116,212 -> 96,442` tokens = `-17.01%`; stays `[ ]` pending Step 2 inference booking).
+- **PARTIAL (`[ ]`):** `WP-15` (`epyc-root@3fda611e9`: `scripts/analysis/wp15_replay.py` + tests, `11/11` pytest PASS / `0` ruff; `933` dispatch / `275` serving_call / `208` joined; stays unjudgeable pending WP-15.3 live windows).
+- **PARTIAL (`[ ]`):** `MEM-DSWAP-BIAS-AUDIT-1` (`56/56` audit tests already green on HEAD; `memt.gguf` absent on host, external artifact blocker).
+
+## Non-Inference Exhaustion Fan-Out — Wave 2 [no-belief: build/landing]
+- **DONE (`[x]`):** `RM-3` (`epyc-orchestrator@d48dd695`, Pareto quality-vs-cost promotion rule + Wilson CIs, `4/4` pytest, `0` ruff); `CJ-24` (`epyc-root@58c73eca5`, `docs/protocols/cj24-mathsmith-formalizer-protocol.md`).
+- **PARTIAL (`[ ]`, non-inference prep complete):** `M16-FLAGSRC-APPLY` (`epyc-root@b218ae322`, 9 entries / `HC-FLG-01..13`); `CT-19-INJPOLICY-RELOAD` (`epyc-orchestrator@aa61af5d`, `6/6` pytest, `0` ruff); `UFH14-B4j` (`epyc-root@ee1dada0a`, §3.9 `PFX-SEL-1` spec); `UFH14-LB1.1` (`epyc-root@9b28a4bc1`, `llama-v11-manifest.md` fold-ledger entry).
