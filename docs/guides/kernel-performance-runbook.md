@@ -216,8 +216,8 @@ Covered work is capped at **5 h**; Phase 4 authoring has its own **12 h** overni
 - [x] Matrix harness 1,000,000 tok/s placeholder fails closed (`epyc-inference-research` `4a3a8996c`).
 - [ ] Apply and runtime-test the staged server and bench diffs
       (`/mnt/raid0/llm/tmp/kernel-lever-ledger/fix-1mtps/`; syntax-checked only for the server fix).
-- [ ] Stage 3: gap-budget CLI, `M_step` calculator, `lever_registry.def`, `GGML_LEVER_WITNESS`, `ddmin` bisect,
-      mandatory `target_effect` ledger writer, and `.claude/skills/kernel-optimize/SKILL.md`.
+- [x] Stage 3: gap-budget CLI, `M_step` calculator, `g0_classifier`, `ggml-lever-registry.def`, `GGML_LEVER_WITNESS`,
+      `ddmin` bisect, `phase_runner` (`StopLatch` + mandatory `target_effect`), anti-sprawl lint, and `.claude/skills/kernel-optimize/SKILL.md`.
 - [ ] Stage 4: `ggml_match_canonical_subgraph` (view-transparent matcher) + generalize top 8–10 replay-ranked
       motifs into geometry-keyed families behind `lever_registry.def`.
 - [ ] Stage 5: Iteration 1 live unattended run on the next new model (with decision telemetry), prospective

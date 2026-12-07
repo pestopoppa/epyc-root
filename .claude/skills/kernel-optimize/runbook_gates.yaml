@@ -1,0 +1,78 @@
+# Machine-readable form of docs/guides/kernel-performance-runbook.md (v1.0, calibrated 2026-12-06).
+# The runbook wins on disagreement.
+schema: epyc.kernel_optimize_gates.v1
+
+ceilings_gb_s:
+  mi210: {sheet: 1638, achievable: 1433, conservative: 1250}
+  mi210_rules: {sheet: never_a_target, achievable: headroom_statement, conservative: skip_rule_and_efficiency_denominator}
+  epyc_9655_e22: {min: 485, max: 539, threads: [24, 48, 96], node_subset: measure_read_sum_same_window, pre_e22_transfers: false}
+
+targets:
+  primary: {within_pct_of_tuned_peer: 10}
+  no_peer: {basis: cuda_prior_times_alpha, overrides_skip_rules: false}
+
+budgets:
+  covered_total_h: 5
+  phase4_overnight_h: 12
+  regression_triage_min: 45
+  phases_min: {p0: 30, p1: 60, p2: 20, p3: 90, p4: 720, p5: 90}
+  gpu_free_phases: [p0, p2]
+
+preflight:
+  cpu: {script: scripts/session/preflight_membw.sh, max_dimm_c: 80}
+
+skip_rules:
+  - {id: work_elimination_exempt_from_hbm_saturation, action: exempt}
+  - {id: share_floor, below_wall_pct: 1.0, counts: [full_removable_chain, host_bubble], no_profile: do_not_prune, action: hard_prune}
+  - {id: zero_spill_occupancy_drop, action: advisory}
+  - {id: already_elided, action: hard_prune}
+spill_or_dynamic_stack_on_live_path: {gate: G2, action: hard_reject}
+target_effect: {required_before_build: true, fields: [fraction_of_step_time, basis], writer: phase_runner.py, missing: refuse_build}
+
+gates:
+  G0: {check: [mechanism, target_symbol, falsifier, target_effect, not_duplicate]}
+  G1: {check: [share_floor, hbm_saturation, already_elided]}
+  G2: {check: [check_hip_kernel_resources.py, lint_lever_sprawl.py, verify_ggml_linkage.sh], fail_on: [spill, dynamic_stack]}
+  G3: {check: [test-backend-ops, poison_0xa5, tamper_check, op_bench, GGML_LEVER_WITNESS], witness_fired_count_gt: 0, no_op_gain: warning}
+  G4a:
+    corner_depth: 32768
+    mandatory_extra_depth: {lever_ids: [G7, C5], depth: 131072, else: max_fit}
+    sampling: {plan: AK-EVAL-NPLAN, futility: AK-EVAL-FUT, k: 2, look_at_or_before: N/2}
+    on_stack_failure: ddmin_bisect.py
+  G4b:
+    harness: np_ctx_depth_matrix.py
+    axes: [np, ctx, prefill]
+    max_depth: {concurrent: 65536, single_stream: 131072}
+
+correctness:
+  tier_a: {claim: bit_exact, requires: [bit_identical, poison_0xa5, tamper_check]}
+  tier_b: {claim: lossy, kld_chunks: 16, max: aa_floor}
+
+regression_ladder:
+  pareto_floor_ratio: 0.995
+  steps:
+    - {triage_if_target_gain_pct_gte: 3, max_min: 45}
+    - {action: narrow_dispatch_guard_and_regate}
+    - {action: drop}
+
+fold_package:
+  atomic: true
+  checker: phase_runner.py
+  P1: relocatable_origin_runpath
+  P2: complete_target_set
+  P3: mechanical_binary_set_parity
+  P4: durable_store_/mnt/raid0/llm/kernels/builds/
+
+non_regression_scope: kernel_freeze_scope.py
+
+manual_intervention:
+  triggers: [StopLatch, MANUAL_PATCH]
+  receipt: OPERATOR_INTERVENTION
+  resume: {via: reprofile_gate, rerun: invalidated_G2_to_G4a_only}
+
+stop_verdicts: [TARGET_MET, LEVERS_EXHAUSTED, BUDGET_EXHAUSTED, BLOCKED, OPERATOR_INTERVENTION]
+
+boundaries:
+  frozen_production_kernels: never_touch
+  freeze_handoff: kernel-promotion
+  op_ak_hold_autokernel_loop: never_lift

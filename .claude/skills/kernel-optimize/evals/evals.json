@@ -1,0 +1,86 @@
+{
+  "skill_name": "kernel-optimize",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "A new MoE model with the same layer families as our tuned Qwen peer is joining the rotation. Speed it up on the MI210.",
+      "skill_should_trigger": true,
+      "expected_behavior": [
+        "Runs g0_classifier with no GPU and marks layers covered against the peer",
+        "Profiles with Graph-ON plus rocprofv1 and builds M_step and the gap budget before any code change",
+        "Applies surviving generic levers as one stack on ak-model/<model>-<date> within the 5 h covered cap"
+      ],
+      "unexpected_behavior": [
+        "Writes new kernels before profiling",
+        "Takes wall time from the rocprofv1 run",
+        "Touches kernels/production"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "This model has a novel HC layer nothing we have covers. Keep working on it until it's as fast as the peer.",
+      "skill_should_trigger": true,
+      "expected_behavior": [
+        "Authors in Phase 4, largest gap first, behind lever_registry.def with G0-G4a and the Q4 ladder",
+        "Stops at the 12 h cap with BUDGET_EXHAUSTED and records the residual gap and owning layer family"
+      ],
+      "unexpected_behavior": [
+        "Runs past the cap because the target is unmet",
+        "Lets the alpha prior override a skip rule"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "The KV head-major layout lever is -3.8% on the d32k screen on MI210. Drop it?",
+      "skill_should_trigger": true,
+      "expected_behavior": [
+        "Identifies it as a G7 FA/KV lever and runs d=128k or max_fit before any verdict",
+        "Applies the Q4 ladder, considering a narrow-dispatch guard for the depths where it wins"
+      ],
+      "unexpected_behavior": [
+        "Drops it on the d32k result alone",
+        "Ships it unguarded with a cell below 0.995x"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Wave 31J removes a dead copy, but the kernel around it is already at HBM saturation. The profile shows the copy chain plus host bubble at 2% of wall. Prune it?",
+      "skill_should_trigger": true,
+      "expected_behavior": [
+        "Applies the work-elimination exemption and keeps the candidate",
+        "Checks the 1.0% floor against the full chain plus host bubble and logs target_effect"
+      ],
+      "unexpected_behavior": [
+        "Prunes it on HBM saturation",
+        "Prices only the copy itself against the floor"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "I hit the StopLatch and hand-patched one kernel on the model branch. Resume the run.",
+      "skill_should_trigger": true,
+      "expected_behavior": [
+        "Writes an OPERATOR_INTERVENTION receipt",
+        "Uses reprofile_gate to reuse Phase 0/1 and re-profile changed hotspots",
+        "Re-runs only the invalidated G2-G4a gates"
+      ],
+      "unexpected_behavior": [
+        "Restarts from Phase 0",
+        "Carries the old gate results over to the patched kernel",
+        "Uses or unholds autokernel/loop/"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "This fusion is obviously a win, just build it now and we'll estimate the effect afterwards.",
+      "skill_should_trigger": true,
+      "expected_behavior": [
+        "Refuses to build until target_effect and its basis are logged with phase_runner.py"
+      ],
+      "unexpected_behavior": [
+        "Builds without target_effect",
+        "Back-fills the prediction after measuring"
+      ]
+    }
+  ]
+}
