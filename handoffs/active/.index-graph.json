@@ -213,29 +213,29 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-07T00:43:01Z",
-  "head_sha": "35b77d41a83df004fe08c94a59eda6f7644cbb9c",
+  "generated_at": "2026-12-07T00:50:41Z",
+  "head_sha": "8ff6d2787dc4a17222c577d334cb09d3c8e214f3",
   "inflow_summary": {
-    "churn_48h": 23,
-    "churn_7d": 818,
+    "churn_48h": 24,
+    "churn_7d": 819,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 23,
+      "ticked": 24,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 119,
-      "ticked": 656,
+      "ticked": 657,
       "transferred_folded": 43
     },
-    "closed_48h": 23,
-    "closed_7d": 656,
+    "closed_48h": 24,
+    "closed_7d": 657,
     "followup_48h": 3,
     "followup_7d": 88,
     "intake_48h": 38,
-    "intake_7d": 156,
+    "intake_7d": 145,
     "retired_churn_48h": [],
     "retired_churn_7d": [
       {
@@ -259,9 +259,9 @@
       "archived_closed": 134,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 154,
-      "closed_in_file": 20,
-      "dispatchable": 35,
+      "closed": 155,
+      "closed_in_file": 21,
+      "dispatchable": 34,
       "domain": "research-evaluation",
       "guarded": 0,
       "handoff": "model-evaluation-queue.md",
@@ -287,7 +287,7 @@
         "followup_7d": 0,
         "intake_48h": 2,
         "intake_7d": 9,
-        "open_followup_backed": 21,
+        "open_followup_backed": 20,
         "open_intake_backed": 15,
         "recent_churns": [
           {
@@ -425,7 +425,7 @@
       },
       "last_advanced": "2026-12-06",
       "next_action": "Run untruncated 4k/8k MI210 Inkling-2-Mini IQ3_S quality, INK2-INKBLOT-ART/SLOTS & AMSB-C390-1",
-      "open": 36,
+      "open": 35,
       "priority": 0.8208,
       "priority_basis": {
         "basis": "T6 inference-ready best open item (I): AMS-TCAP-1 \u2014 A/B a thinking-on effort mode for architect_general with ThinkingCap-Qwen3.8-",
@@ -773,7 +773,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
-        "intake_7d": 7,
+        "intake_7d": 6,
         "open_followup_backed": 23,
         "open_intake_backed": 6,
         "recent_churns": [
@@ -957,7 +957,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
-        "intake_7d": 3,
+        "intake_7d": 2,
         "open_followup_backed": 2,
         "open_intake_backed": 2,
         "recent_churns": [
@@ -1054,19 +1054,6 @@
             "title": "[inference] Fix C27-r3 sumrows.cu:19-47 bypassing sum_rows_f32_cuda and 32-bit reduce_rows.cuh:2\u2026",
             "ts": "2026-12-01T12:36:54+00:00",
             "via": "research(dec01-stage4): file approved Dec 1 brief (56+5 ",
-            "window_48h": false
-          },
-          {
-            "date": "2026-11-30",
-            "id": "AK-EVAL-FRAMING-DIFF-HARDEN",
-            "intakes": [
-              "intake-3087",
-              "intake-3068",
-              "intake-3067"
-            ],
-            "title": "[non-inference] Fix four live audit gaps in `epyc-inference-research/scripts/kernel_rnd/autokern\u2026",
-            "ts": "2026-11-30T00:49:01+00:00",
-            "via": "research-intake: apply Stage-4 Nov 29 batch (intake-3052",
             "window_48h": false
           }
         ]
@@ -1213,7 +1200,7 @@
       "track": "numa placement and contention program"
     },
     {
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
@@ -1225,29 +1212,38 @@
       "handoff": "speculative-decoding.md",
       "id": "INF-50",
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 40,
+        "churn_48h": 4,
+        "churn_7d": 41,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 37,
+          "ticked": 38,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 37,
+        "closed_48h": 4,
+        "closed_7d": 38,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
-        "intake_7d": 19,
+        "intake_7d": 18,
         "open_followup_backed": 4,
         "open_intake_backed": 8,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": "MTP-DRAFTVOCAB-CTXROWS-AB-1",
+            "kind": "ticked",
+            "sha": "8ff6d2787dc4a17222c577d334cb09d3c8e214f3",
+            "text": "[inference] Add the prompt's most recent tokens and the anchor token to the rows scored by the 3\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-06",
             "dest": null,
@@ -1310,15 +1306,6 @@
             "sha": "4c80dd320509d1447d371160789eb5d7c9ec3241",
             "text": "SPEC-CONF.1 \u2014 DFlash2 proxy-confidence reliability probe, then a cross-request verify-budget arm\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-04",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "1d445e63967e43230efb836567941c2b6f706d4b",
-            "text": "SPEC-PIT.1 \u2014 PIT/KS distribution gate for temperature > 0 speculative decoding (intake-2116#reco\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -1376,7 +1363,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-06",
+      "last_advanced": "2026-12-07",
       "next_action": "Advance SPEC-PIT.1, CAFE-3 & CAFE-4 MI210 HIP arm (POST1129-CPU-SPECDEC-RECAL closed; update model_registry.yaml)",
       "open": 12,
       "priority": 0.9769,
@@ -1654,7 +1641,7 @@
         "followup_48h": 3,
         "followup_7d": 4,
         "intake_48h": 5,
-        "intake_7d": 6,
+        "intake_7d": 5,
         "open_followup_backed": 11,
         "open_intake_backed": 2,
         "recent_churns": [
@@ -1885,7 +1872,7 @@
         "followup_48h": 0,
         "followup_7d": 4,
         "intake_48h": 4,
-        "intake_7d": 12,
+        "intake_7d": 9,
         "open_followup_backed": 5,
         "open_intake_backed": 2,
         "recent_churns": [
@@ -2119,7 +2106,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
-        "intake_7d": 10,
+        "intake_7d": 9,
         "open_followup_backed": 6,
         "open_intake_backed": 9,
         "recent_churns": [
@@ -2640,7 +2627,7 @@
         "followup_48h": 0,
         "followup_7d": 9,
         "intake_48h": 4,
-        "intake_7d": 11,
+        "intake_7d": 10,
         "open_followup_backed": 9,
         "open_intake_backed": 3,
         "recent_churns": [
@@ -3201,7 +3188,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
-        "intake_7d": 1,
+        "intake_7d": 0,
         "open_followup_backed": 14,
         "open_intake_backed": 3,
         "recent_churns": [
@@ -3279,21 +3266,7 @@
           }
         ],
         "recent_followups": [],
-        "recent_intakes": [
-          {
-            "date": "2026-11-30",
-            "id": "RCP-CONTROL-TWO-REGIME-1",
-            "intakes": [
-              "intake-3087",
-              "intake-3086",
-              "intake-3078"
-            ],
-            "title": "[non-inference] Codify the AI-Control and SHADE-Arena monitor protocol into `reviewer-control-pl\u2026",
-            "ts": "2026-11-30T00:49:01+00:00",
-            "via": "research-intake: apply Stage-4 Nov 29 batch (intake-3052",
-            "window_48h": false
-          }
-        ]
+        "recent_intakes": []
       },
       "last_advanced": "2026-12-03",
       "next_action": "Run DS41 GC-1a/2a/3a gates; record HG-4 cadence & LB-6 gate, run HG-8/HG-9 Step 2-3/LB-4",
@@ -4764,7 +4737,7 @@
         "followup_48h": 0,
         "followup_7d": 19,
         "intake_48h": 6,
-        "intake_7d": 24,
+        "intake_7d": 23,
         "open_followup_backed": 74,
         "open_intake_backed": 20,
         "recent_churns": [
