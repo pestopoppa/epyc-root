@@ -1,0 +1,11 @@
+{
+  "schema": "epyc.champion.receipt.v1",
+  "tree": "llama.cpp",
+  "commit": "d3154ebb54d410fb6b44ede48ab67f92a9629895",
+  "recorded_at": "2026-12-07T06:10:13Z",
+  "evidence": "epyc-inference-research@ca72ac708: data/gpu-mi210/champion_d3154ebb5_gpu_gate_20261207.json",
+  "kind": "gate",
+  "gate": "gpu-gate",
+  "status": "fail",
+  "detail": "FAIL: Q4 20k (-b 2048) KLD=0.014002 vs W2 97163a1a5 (Same top p 95.74%, max 2.61); Q4 -b 4 KLD=-0.000001 (100.00% Same top p), Q3.6 -b 4 KLD=0.000000 vs v11; P8/TOPK_QSA/GDN/mixed-slot PASS; MI210 llama_archs qwen4exp 9.79e-14 & qwen35moe 9.21e-14 PASS before pre-existing Meta split assert; VRAM peak 49.9 GiB. Env-gate 20k KLD bisect queued behind Gate 3."
+}
