@@ -3155,7 +3155,7 @@
         "closed_48h": 0,
         "closed_7d": 2,
         "followup_48h": 0,
-        "followup_7d": 1,
+        "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 2,
         "open_followup_backed": 7,
@@ -3189,17 +3189,7 @@
             "window_48h": false
           }
         ],
-        "recent_followups": [
-          {
-            "date": "2026-11-30",
-            "id": "POST1129-PREFLIGHT-PAGECACHE-GUARD",
-            "intakes": [],
-            "title": "[non-inference] Add per-NUMA-node MemFree and Inactive(file) telemetry plus an opt-in POSIX_FADV\u2026",
-            "ts": "2026-11-30T04:54:12+00:00",
-            "via": "wrap-up(c25-4): CPU P1 Wave (#17-#24, WIN_10 48T/96T B-A",
-            "window_48h": false
-          }
-        ],
+        "recent_followups": [],
         "recent_intakes": [
           {
             "date": "2026-12-03",

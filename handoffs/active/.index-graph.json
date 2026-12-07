@@ -213,8 +213,8 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-07T04:06:34Z",
-  "head_sha": "b1aab4aae2aeb3afba992e0fc6044a8370a30721",
+  "generated_at": "2026-12-07T05:19:24Z",
+  "head_sha": "399d912853b5a4d938eaa5794cba6f29ce05d435",
   "inflow_summary": {
     "churn_48h": 28,
     "churn_7d": 818,
@@ -233,7 +233,7 @@
     "closed_48h": 28,
     "closed_7d": 656,
     "followup_48h": 0,
-    "followup_7d": 87,
+    "followup_7d": 86,
     "intake_48h": 38,
     "intake_7d": 145,
     "retired_churn_48h": [],
@@ -1120,7 +1120,7 @@
         "closed_48h": 0,
         "closed_7d": 2,
         "followup_48h": 0,
-        "followup_7d": 1,
+        "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 2,
         "open_followup_backed": 7,
@@ -1154,17 +1154,7 @@
             "window_48h": false
           }
         ],
-        "recent_followups": [
-          {
-            "date": "2026-11-30",
-            "id": "POST1129-PREFLIGHT-PAGECACHE-GUARD",
-            "intakes": [],
-            "title": "[non-inference] Add per-NUMA-node MemFree and Inactive(file) telemetry plus an opt-in POSIX_FADV\u2026",
-            "ts": "2026-11-30T04:54:12+00:00",
-            "via": "wrap-up(c25-4): CPU P1 Wave (#17-#24, WIN_10 48T/96T B-A",
-            "window_48h": false
-          }
-        ],
+        "recent_followups": [],
         "recent_intakes": [
           {
             "date": "2026-12-03",
