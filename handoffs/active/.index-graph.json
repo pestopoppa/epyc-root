@@ -213,8 +213,8 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-07T11:04:21Z",
-  "head_sha": "4c80e503b061e3c65e4110e651667f246f253b06",
+  "generated_at": "2026-12-07T11:05:54Z",
+  "head_sha": "5fc7e75911098931f0f26551afacd78d3d6d3691",
   "inflow_summary": {
     "churn_48h": 30,
     "churn_7d": 811,
@@ -1844,7 +1844,7 @@
             "dest": null,
             "id": "CPU-GDN-STATE-ROLLBACK-PROFILE-1",
             "kind": "ticked",
-            "sha": "4c80e503b061e3c65e4110e651667f246f253b06",
+            "sha": "5fc7e75911098931f0f26551afacd78d3d6d3691",
             "text": "[inference] Profile one served hybrid model (Qwen3.8-Flash-Next or Qwen4-35B-A3B, MTP on vs off,\u2026",
             "window_48h": true
           },
