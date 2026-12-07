@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 12,
       "oldest_advance": "2026-12-03",
-      "open": 192
+      "open": 190
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -3147,33 +3147,42 @@
     "quantization-and-low-bit.md": {
       "archived_closed": 72,
       "blocked": 0,
-      "closed": 113,
-      "closed_in_file": 41,
+      "closed": 115,
+      "closed_in_file": 43,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 35,
+        "churn_48h": 4,
+        "churn_7d": 36,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 34,
+          "ticked": 35,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 34,
+        "closed_48h": 4,
+        "closed_7d": 35,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 5,
         "intake_7d": 10,
-        "open_followup_backed": 14,
-        "open_intake_backed": 5,
+        "open_followup_backed": 13,
+        "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": "Q4K-HESSIAN-SCALE-REFIT-PROBE-1",
+            "kind": "ticked",
+            "sha": "ce91d0c9a7bd152c451171726b2499deae1ab2d2",
+            "text": "[inference] On one Q4_K tensor of a served model, compare at identical bytes the stock imatrix q\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -3236,15 +3245,6 @@
             "sha": "9c3ddf63a080a3c01963aee7afcb80401d216749",
             "text": "K27 (P1, CPU) \u2014 x86 repack gaps: no Q5_0/Q6_0 repack; Q8_0 still lacks a promotable optimized x8\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": "KVQ-LOCAL-AFFINE-AND-SCALE-GATES-1",
-            "kind": "ticked",
-            "sha": "31389bbb84176132b0e7acee71312735e7dc4af2",
-            "text": "[non-inference] Extend the closed KVQ-KMEAN-SIM-1 simulation and quant-loader gate suite with: (\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -3297,7 +3297,7 @@
         ]
       },
       "last_advanced": "2026-12-07",
-      "open": 19,
+      "open": 17,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
