@@ -213,8 +213,8 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-07T12:34:02Z",
-  "head_sha": "6d0d5d28eb0c35cda2a214e4c30d6554695e3ed4",
+  "generated_at": "2026-12-07T13:01:56Z",
+  "head_sha": "b9a77141d9eb93c45fd476e112685b89931812d0",
   "inflow_summary": {
     "churn_48h": 43,
     "churn_7d": 816,
@@ -235,7 +235,7 @@
     "followup_48h": 0,
     "followup_7d": 86,
     "intake_48h": 55,
-    "intake_7d": 144,
+    "intake_7d": 128,
     "retired_churn_48h": [],
     "retired_churn_7d": [
       {
@@ -286,7 +286,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
-        "intake_7d": 8,
+        "intake_7d": 7,
         "open_followup_backed": 20,
         "open_intake_backed": 15,
         "recent_churns": [
@@ -582,7 +582,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
-        "intake_7d": 3,
+        "intake_7d": 2,
         "open_followup_backed": 21,
         "open_intake_backed": 6,
         "recent_churns": [
@@ -682,18 +682,6 @@
             "ts": "2026-12-01T12:36:54+00:00",
             "via": "research(dec01-stage4): file approved Dec 1 brief (56+5 ",
             "window_48h": false
-          },
-          {
-            "date": "2026-11-30",
-            "id": "SKILLBANK-PROVENANCE-ROLLBACK-1",
-            "intakes": [
-              "intake-3189",
-              "intake-3119"
-            ],
-            "title": "[non-inference] Remove the `source_trajectories[:10]` 50% provenance truncation in `Distillation\u2026",
-            "ts": "2026-11-30T12:57:32+00:00",
-            "via": "research(intake): land Nov 30 X-Distilled Stage 4 (47 en",
-            "window_48h": false
           }
         ]
       },
@@ -749,7 +737,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
-        "intake_7d": 7,
+        "intake_7d": 5,
         "open_followup_backed": 23,
         "open_intake_backed": 6,
         "recent_churns": [
@@ -2058,7 +2046,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
-        "intake_7d": 9,
+        "intake_7d": 8,
         "open_followup_backed": 6,
         "open_intake_backed": 9,
         "recent_churns": [
@@ -2394,7 +2382,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 5,
-        "intake_7d": 13,
+        "intake_7d": 10,
         "open_followup_backed": 16,
         "open_intake_backed": 5,
         "recent_churns": [
@@ -3046,7 +3034,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
-        "intake_7d": 1,
+        "intake_7d": 0,
         "open_followup_backed": 1,
         "open_intake_backed": 1,
         "recent_churns": [
@@ -3061,20 +3049,7 @@
           }
         ],
         "recent_followups": [],
-        "recent_intakes": [
-          {
-            "date": "2026-11-30",
-            "id": "WIKI-LINT-NONVIDYA-STALENESS-1",
-            "intakes": [
-              "intake-3190",
-              "intake-3189"
-            ],
-            "title": "[non-inference] Upgrade `lint_wiki.py` to check `wiki/*.md` staleness against `wiki/source_manif\u2026",
-            "ts": "2026-11-30T12:57:32+00:00",
-            "via": "research(intake): land Nov 30 X-Distilled Stage 4 (47 en",
-            "window_48h": false
-          }
-        ]
+        "recent_intakes": []
       },
       "last_advanced": "2026-11-30",
       "next_action": "Run PIP02-PADDLE-STACK-ENTRY post-v11 before Autopilot relaunch (WIKI-LINT-NONVIDYA-STALENESS-1 e9ac4c98f closed); AEI-KB-BREADCRUMB-AB",
@@ -3913,7 +3888,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 6,
-        "intake_7d": 7,
+        "intake_7d": 6,
         "open_followup_backed": 23,
         "open_intake_backed": 0,
         "recent_churns": [
@@ -4219,7 +4194,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
-        "intake_7d": 7,
+        "intake_7d": 4,
         "open_followup_backed": 21,
         "open_intake_backed": 1,
         "recent_churns": [
@@ -4330,32 +4305,6 @@
             "title": "[non-inference] Advance SEC-ART-4 (stack-lifecycle-program.md:171, executed explicitly by owning\u2026",
             "ts": "2026-12-03T10:20:36+00:00",
             "via": "fix(epyc-root): restore 38 dec03-stage4 files (6f1467c39",
-            "window_48h": false
-          },
-          {
-            "date": "2026-11-30",
-            "id": "GGUF-SECURITY-GATE-1",
-            "intakes": [
-              "intake-3225",
-              "intake-3223",
-              "intake-3214"
-            ],
-            "title": "[non-inference] Build a new `gguf_security_gate.py` helper under `scripts/utils/` wrapping MIT `\u2026",
-            "ts": "2026-11-30T12:57:32+00:00",
-            "via": "research(intake): land Nov 30 X-Distilled Stage 4 (47 en",
-            "window_48h": false
-          },
-          {
-            "date": "2026-11-30",
-            "id": "GGUF-ACTIVE-DOWNLOADS-SCAN-1",
-            "intakes": [
-              "intake-3198",
-              "intake-3183",
-              "intake-3182"
-            ],
-            "title": "[non-inference] Run full local `gguf_security_gate.py` scans (EOF overlay, inter-tensor slack, z\u2026",
-            "ts": "2026-11-30T12:57:32+00:00",
-            "via": "research(intake): land Nov 30 X-Distilled Stage 4 (47 en",
             "window_48h": false
           }
         ]
@@ -4646,7 +4595,7 @@
         "followup_48h": 0,
         "followup_7d": 19,
         "intake_48h": 8,
-        "intake_7d": 24,
+        "intake_7d": 21,
         "open_followup_backed": 75,
         "open_intake_backed": 19,
         "recent_churns": [
