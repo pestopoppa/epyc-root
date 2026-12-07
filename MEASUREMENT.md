@@ -69,7 +69,7 @@ Status: ✅ ratified, 📋 staged (operator-apply).
 | P-PAIRED | Paired A/B significance verdict (McNemar) | verdict (not delta) | 📋 staged 2026-07-23 | Q |
 | P-SMOKE-1 | Sanity check — unblocks work, gates nothing | pass/fail | ✅ | Q |
 | P-SPEED-OBJ | Autopilot throughput objective | task_rate (↑) | ✅ | §1 above |
-| P-REV-1 | Reviewer decision calibration: keep / revert / deploy / promote of a reviewer configuration | FA (↓), FR (↓), request-evidence yield (↑), CR (↑), Cohen's κ (↑) with abstention rate | 📋 staged 2026-12-07 | appendix |
+| P-REV-1 | Reviewer decision calibration: keep / revert / deploy / promote of a reviewer configuration | FA (↓), FR (↓), request-evidence yield (↑), CR (↑), Cohen's κ (↑) with abstention rate | ✅ 2026-12-07 | appendix |
 | P-GPU-1 | MI210 GPU canonical throughput | t/s (↑) | ✅ 2026-07-19 | G |
 | P-SHED-1 | Cross-device shed trade (CPU→GPU displacement) | net task_rate (↑) | ✅ | G |
 | P-DFLASH-LINEUP-1 | DFlash lineup enablement (per-lane) | acceptance + t/s ratio (↑) | ✅ 2026-07-25 | G |
@@ -364,7 +364,7 @@ confers no authority beyond its own enumeration.
 
 ## CHANGELOG
 
-- **2026-12-07 (v2.x)** — AMENDMENT (RC-6a, new protocol `P-REV-1`): reviewer calibration accounting (§1, §2, §3, §4, appendix), with Cohen's κ, a declared abstention estimand and its reported rate.
+- **2026-12-07 (v2.x)** — AMENDMENT (RC-6a, new protocol `P-REV-1`, operator-ratified): reviewer calibration accounting (§1, §2, §3, §4, appendix), with Cohen's κ, a declared abstention estimand and its reported rate.
 
 - **2026-11-26 (v2.x)** — AMENDMENT (Annex Q, new protocol `P-MEMEVAL-1`): admits Tulving 200ch/100K and BEAM 128K
   as the M-12 memory-on vs memory-off instruments (operator decision OP-42, 2026-11-26). Fixes prompt-matched arms,
@@ -783,7 +783,7 @@ a compressed downside tail — the shape the effect under test would have had. A
 can return a null on a real effect, and such a null satisfies neither clause above.
 
 
-## P-REV-1 — reviewer decision calibration (instrument card; staged 2026-12-07)
+## P-REV-1 — reviewer decision calibration (instrument card; ratified 2026-12-07)
 
 **Gating precondition.** Until the operator merges this block and marks `P-REV-1` ratified in §2,
 every reviewer FA / FR / yield / CR / agreement number is an **observation** and MUST NOT gate any
