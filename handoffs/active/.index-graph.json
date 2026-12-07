@@ -213,25 +213,25 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-07T19:33:30Z",
-  "head_sha": "90db73d41d5fce94b438122e751beecc0a7d6842",
+  "generated_at": "2026-12-07T21:06:49Z",
+  "head_sha": "748456d3e29e0073c5b09ca8a0574c4f10a3219a",
   "inflow_summary": {
-    "churn_48h": 72,
-    "churn_7d": 828,
+    "churn_48h": 74,
+    "churn_7d": 830,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 1,
-      "ticked": 71,
+      "ticked": 73,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 119,
-      "ticked": 666,
+      "ticked": 668,
       "transferred_folded": 43
     },
-    "closed_48h": 71,
-    "closed_7d": 666,
+    "closed_48h": 73,
+    "closed_7d": 668,
     "followup_48h": 0,
     "followup_7d": 86,
     "intake_48h": 55,
@@ -456,22 +456,22 @@
       "handoff": "benchmark-suites.md",
       "id": "EVL-08",
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 6,
+        "churn_48h": 2,
+        "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 6,
+        "closed_48h": 2,
+        "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -479,6 +479,15 @@
         "open_followup_backed": 22,
         "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "748456d3e29e0073c5b09ca8a0574c4f10a3219a",
+            "text": "CJ-2a. Acquire corpus \u2014 a post-cutoff v5/v6 date window, not the cached 2023-05\u21922024-03 Steps (a\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -4567,37 +4576,46 @@
       "blocked_by": [
         "RTG-09"
       ],
-      "closed": 337,
-      "closed_in_file": 57,
-      "dispatchable": 89,
+      "closed": 338,
+      "closed_in_file": 58,
+      "dispatchable": 88,
       "domain": "user-facing-harness",
       "guarded": 0,
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 50,
+        "churn_48h": 7,
+        "churn_7d": 51,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 8,
-          "ticked": 30,
+          "ticked": 31,
           "transferred_folded": 12
         },
-        "closed_48h": 6,
-        "closed_7d": 30,
+        "closed_48h": 7,
+        "closed_7d": 31,
         "followup_48h": 0,
         "followup_7d": 19,
         "intake_48h": 8,
         "intake_7d": 21,
         "open_followup_backed": 74,
-        "open_intake_backed": 16,
+        "open_intake_backed": 15,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": "DATAFILTER-8B-PREP",
+            "kind": "ticked",
+            "sha": "748456d3e29e0073c5b09ca8a0574c4f10a3219a",
+            "text": "[non-inference] Prepare `DataFilter-8B` (`intake-2933#record`, `arXiv:2510.19207v2`, verdict `ad\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -4659,15 +4677,6 @@
             "kind": "ticked",
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "HS-19d.P0 \u2014 preflight, zero inference.",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "transferred_folded",
-            "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
-            "text": "Gate: taskflow r7 (strong briefs) vs r6 (no briefs), same 8 tasks. Pipeline-mgmt sends the per-t\u2026",
             "window_48h": false
           }
         ],
@@ -4772,7 +4781,7 @@
       },
       "last_advanced": "2026-12-07",
       "next_action": "CODEMODE-AB-V2 r2 -> CODEMODE-REL-FLIP -> CM-2/CM-4/CM-5 (CM-3, CODEMODE-GUARDS/EFFECT closed); CM-COMPACT Step 2; DATAFILTER-8B",
-      "open": 90,
+      "open": 89,
       "priority": 0.9364,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-usage-prov1-r4-20261025: harness fix: validation result is FAIL (g",

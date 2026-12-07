@@ -34,7 +34,7 @@
       "blocked": 1,
       "handoffs": 2,
       "oldest_advance": "2026-12-01",
-      "open": 93
+      "open": 92
     }
   },
   "duplicates": {},
@@ -675,22 +675,22 @@
       "closed_in_file": 7,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 6,
+        "churn_48h": 2,
+        "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 6,
+        "closed_48h": 2,
+        "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -698,6 +698,15 @@
         "open_followup_backed": 22,
         "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "748456d3e29e0073c5b09ca8a0574c4f10a3219a",
+            "text": "CJ-2a. Acquire corpus \u2014 a post-cutoff v5/v6 date window, not the cached 2023-05\u21922024-03 Steps (a\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -1885,33 +1894,42 @@
     "harness-program.md": {
       "archived_closed": 280,
       "blocked": 1,
-      "closed": 337,
-      "closed_in_file": 57,
+      "closed": 338,
+      "closed_in_file": 58,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 50,
+        "churn_48h": 7,
+        "churn_7d": 51,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 8,
-          "ticked": 30,
+          "ticked": 31,
           "transferred_folded": 12
         },
-        "closed_48h": 6,
-        "closed_7d": 30,
+        "closed_48h": 7,
+        "closed_7d": 31,
         "followup_48h": 0,
         "followup_7d": 19,
         "intake_48h": 8,
         "intake_7d": 21,
         "open_followup_backed": 74,
-        "open_intake_backed": 16,
+        "open_intake_backed": 15,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": "DATAFILTER-8B-PREP",
+            "kind": "ticked",
+            "sha": "748456d3e29e0073c5b09ca8a0574c4f10a3219a",
+            "text": "[non-inference] Prepare `DataFilter-8B` (`intake-2933#record`, `arXiv:2510.19207v2`, verdict `ad\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -1973,15 +1991,6 @@
             "kind": "ticked",
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "HS-19d.P0 \u2014 preflight, zero inference.",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "transferred_folded",
-            "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
-            "text": "Gate: taskflow r7 (strong briefs) vs r6 (no briefs), same 8 tasks. Pipeline-mgmt sends the per-t\u2026",
             "window_48h": false
           }
         ],
@@ -2086,7 +2095,7 @@
       },
       "last_advanced": "2026-12-07",
       "needs_owner": 1,
-      "open": 89,
+      "open": 88,
       "owner_index": "user-facing-harness-index.md",
       "prune": {
         "blocker": "open-tasks",
