@@ -20,6 +20,12 @@ class RamMarginTests(unittest.TestCase):
         self.assertEqual(rf.RAM_MARGIN_GIB, 100)
         self.assertEqual(rf.RAM_MARGIN_GIB, jf.RAM_MARGIN_GIB)
 
+    def test_ram_admit_sh_margin_matches_job_fence(self):
+        with open(os.path.join(os.path.dirname(_RF), "ram_admit.sh")) as f:
+            margins = [ln.strip() for ln in f if ln.startswith("MARGIN_GIB=")]
+        self.assertEqual(margins, ["MARGIN_GIB=100"])
+        self.assertEqual(jf.RAM_MARGIN_GIB, 100)
+
     def test_fits_refuses_inside_100_but_above_64(self):
         free = set(rf.expand({"q0", "q1", "q2", "q3"}))
         self.assertEqual(rf._fits(cand("a", 48), free, 48 + 80, False), [])     # leaves 80 GiB: was admitted at 64
