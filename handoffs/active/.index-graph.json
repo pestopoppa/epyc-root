@@ -213,25 +213,25 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-07T21:12:21Z",
-  "head_sha": "d4e27a70958686c6b3f2d224cba12196c1441882",
+  "generated_at": "2026-12-07T21:31:12Z",
+  "head_sha": "afc5b8d0a2389e806b382ea23ffe83e1d5c4bcfc",
   "inflow_summary": {
-    "churn_48h": 76,
-    "churn_7d": 832,
+    "churn_48h": 77,
+    "churn_7d": 833,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 1,
-      "ticked": 75,
+      "ticked": 76,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 119,
-      "ticked": 670,
+      "ticked": 671,
       "transferred_folded": 43
     },
-    "closed_48h": 75,
-    "closed_7d": 670,
+    "closed_48h": 76,
+    "closed_7d": 671,
     "followup_48h": 0,
     "followup_7d": 86,
     "intake_48h": 55,
@@ -1596,22 +1596,22 @@
       "handoff": "kernel-champion-and-promotion.md",
       "id": "INF-65",
       "inflow": {
-        "churn_48h": 8,
-        "churn_7d": 27,
+        "churn_48h": 9,
+        "churn_7d": 28,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 8,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 24,
+          "ticked": 25,
           "transferred_folded": 0
         },
-        "closed_48h": 8,
-        "closed_7d": 24,
+        "closed_48h": 9,
+        "closed_7d": 25,
         "followup_48h": 0,
         "followup_7d": 4,
         "intake_48h": 8,
@@ -1619,6 +1619,15 @@
         "open_followup_backed": 9,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": "QWEN4-HC-POST-3OP-FUSION-1",
+            "kind": "ticked",
+            "sha": "afc5b8d0a2389e806b382ea23ffe83e1d5c4bcfc",
+            "text": "[inference] Port upstream llama.cpp PR #33707 3-op SIGMOID->SCALE->DSV4_HC_POST (<false,true>) f\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -1680,15 +1689,6 @@
             "kind": "ticked",
             "sha": "c48b6a71ed78b408bead71e9d650e26a7a74cf8b",
             "text": "[non-inference] Write the design for a HIP graph cache keyed by slot-count bucket and speculatio\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-06",
-            "dest": null,
-            "id": "HIP-GRAPH-REUSE-TAIL-PROBE-1",
-            "kind": "ticked",
-            "sha": "f9925ad82bb83b66f502754b39d2fba092e4cc1b",
-            "text": "[inference] Count HIP graph reuse and rebuilds per decode step in MI210 np=4 and np=8 bursts as \u2026",
             "window_48h": true
           }
         ],
@@ -2373,9 +2373,9 @@
       "archived_closed": 72,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 116,
-      "closed_in_file": 44,
-      "dispatchable": 16,
+      "closed": 117,
+      "closed_in_file": 45,
+      "dispatchable": 15,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "quantization-and-low-bit.md",
@@ -2401,7 +2401,7 @@
         "followup_7d": 0,
         "intake_48h": 5,
         "intake_7d": 10,
-        "open_followup_backed": 12,
+        "open_followup_backed": 11,
         "open_intake_backed": 4,
         "recent_churns": [
           {
@@ -2528,7 +2528,7 @@
       },
       "last_advanced": "2026-12-07",
       "next_action": "Run EXL3-LB1b-C23, EXL3-4 MFMA, GGUF-RECIPE-REFTRACES & static K-mean subtraction implementation",
-      "open": 16,
+      "open": 15,
       "priority": 0.8382,
       "priority_basis": {
         "basis": "T6 inference-ready best open item (I): EXL3-6c5 \u2014 full-model window (main session, memory/CPU heavy). Load + greedy smoke, then s",
