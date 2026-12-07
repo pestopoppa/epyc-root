@@ -1,0 +1,32 @@
+# D04 — SmallTide phase-aware sampling (intake-3634)
+
+Lane 5f735f71884b8264fe1e19ae07d430ff69336808; SmallTide e6c7373304fa6d223940a33eeca68a68f6e28a34. Verdict: worth investigating as a sampling policy, not established performance on our stack. [Pinned benchmark document](https://raw.githubusercontent.com/raspy135/SmallTide/e6c7373/docs/qwen4-benchmarks.md) read in full; numbers below are author-reported, checked against that document and arithmetic, not independently reproduced from raw per-item outputs. Its source is distinct from the GitHub front-page artifact used for the four verified anchors in D04 JSON.
+
+## Benchmark audit
+
+- GPQA Diamond 174/198 = 87.88%, 196 answered, 2 cap hits, 0 loops, mean 7,239 tokens at 65,536 cap, versus official BF16 86.90% on a different harness. At 16,384, matched BF16 head: phase 159/198 vs flat 0.7 152/198; stalls 26 vs 33 (21.2% reduction), +3.54 percentage points. Marginals alone do not prove the same seven newly completed items were correct. Changing cap and head prevents attributing 174/198 to temperature alone.
+- AIME24 28/30 = 93.33%, 28 answered, 2 capped, 0 loops, 9,807 tokens, vs FP8+BF16 27/30, Looped T=3 28/30 and stock H100 FP8 26/30; SmallTide cap 32,768 vs Looped 28,672. Its 9,807 tokens exceed Looped's 8,663 by 13.2%, contrary to any blanket fewer-tokens claim. Two common capped problems and one run do not establish zero quantization degradation.
+- LCB v6 40/60 = 66.67%, 44 completed, 0 loops, 11,502 tokens; stock 29/60, Looped T=3 40/60 and T=3+CD 39/60. Reported 12,670 and 13,378 tokens imply reductions 9.2% and 14.0%. Hard slice 11/33 = 33.33%, 14 completed, 0 loops, 19,310 tokens vs Looped 10/33 and 11/33; 21,370 and 22,111 imply 9.6% and 12.7% reductions. The document claims same splits, prompts, 28,672 cap and stop-only grading, but models, precision and hardware differ. Hard and v6 may overlap: 321 is the sum of evaluations, not established unique problems. All scores count incomplete outputs as failures; completion-conditioned scores must not replace them.
+- GPQA 16K sweep, 198 per point: think temperatures 0/0.3/0.6/0.9/0.93/1.0 yield 155/153/156/157/158/152 correct, stalls 29/28/27/24/27/34 and loops 3/6/1/1/0/0 respectively. At 1.0, 34 vs 24 stalls is +41.7%, and 152/198 vs 158/198 is -3.03 points. One 0.9 loop contradicts a general loop-free claim; stall counts plus answered counts do not always total 198, so do not equate every non-answer to a stall. 0.93 is a sample peak, not a proven optimum.
+- Pooled 60→50 stalls is -16.7%; claimed one-sided exact McNemar p=0.032 cannot be verified from marginal counts: discordant paired counts, independence across runs and test protocol are needed. Report it as the authors' claim, not established significance. Answer-temperature frozen-trace experiment reports 169 trials and 23.9 vs 40.4 glitches per 10k CJK at 0.6 vs 0.9; denominators and raw traces are needed to independently verify Poisson tests. Cross-family Inkling n=30 is also single-run.
+- Headline 0/321 loops adds 198+30+60+33 evaluations, with no universal guarantee; stalls remain. Single-shot pass@1, seed 42+i for LCB, RTX PRO 6000 CUDA, native NVFP4 experts + FP8 dense/head and DFlash2; 16 GB equivalence rests on the separate paging study, not a 16 GB hardware reproduction here. Comparison to Looped is contextual: Dec 6 rebuttal's 475 cases per arm gave 368 vs 368, +22/-22 and 2.06× slower; its protocol differs, and neither it nor the SmallTide result establishes a causal phase-sampling gain. See [Dec 6 audit](../intake-20261206-dec6/d11-looped-qwen4-and-rebuttal.md).
+
+## Implementation and hardware
+
+At e6c7373 `crates/smalltide-cli/src/qwen4_server.rs:1152` defaults answer 0.6 and thinking 0.93; `:1844-1855` an explicit request temperature also sets thinking temperature unless `thinking_temperature` is separately supplied. `:3351-3386` initializes from the encoded prompt's reasoning state, samples the first token and updates on start/end token IDs; `:3534-3540` updates state on emitted tokens; `:3662-3688` chooses effective temperature for ordinary and speculative decode, and `:3737-3755` for batched decode. Speculative step samples with a single temperature per step; verify boundary crossing inside a multi-token accepted batch before assuming exact per-token switching. Thermal kick is opt-in (`:1166`); token-state correctness, no-think prompts, transitions, client overrides, batch and speculative boundaries require tests.
+
+HIP `crates/smalltide-backend-hip/build.rs:7-10,69-80` defaults to gfx1201/gfx1200 but permits an architecture override; `kernels/qwen4_ops.hip:1,51` and `core_ops.hip:142-146` expose RDNA4 and wave32 assumptions. CUDA backend is separate. gfx90a MI210 is not a supported/validated target; changing the build target alone is not a port. The policy is conceptually independent of engine and can be implemented in llama-server for MI210 and EPYC CPU, but an API client cannot assume mid-generation temperature changes exist; a sampler/state implementation and tests are prerequisite. Keep weights, inference path and hardware-specific baselines explicit.
+
+## Derived-actionables ledger
+
+| ID | Disposition | Owner / next step |
+|---|---|---|
+| D04-A1 | Proposed immediate, Stage 3 review | Extend existing `HARNESS-QWEN4-SAMPLER-AB-1`, not a duplicate: add 0.9/0.6 phase arm, matched flat 0.6 and existing 1.0; implement/test transition seam first. Freeze model/build, suite, seeds, token cap and phase trace; run paired 48-long-task screen then surviving arms and held-out tasks on MI210 and CPU separately. Capture raw output, all stop/cap/error/invalid denominators, loops, resolved rate, tokens, latency and phase transitions; predeclare paired interval, stop/futility and promotion thresholds. Existing bring-up gate remains. |
+| D04-A2 | Monitor | Test opt-in thermal kick or 0.94–0.97 only after a reproduced loop signal with working phase control; no default adoption from this source. |
+
+## Dive-surfaced sources
+
+- https://raw.githubusercontent.com/raspy135/SmallTide/e6c7373/docs/qwen4-benchmarks.md — pinned detailed benchmark evidence, fetched separately.
+- https://huggingface.co/datasets/akhilaaa3/qwen4-35b-looped-vs-stock-eval — previously reviewed Dec 6 rebuttal; different experiment.
+
+Artifact audit: clean. Four quote anchors were verified against gh_smalltide.meta.json; no anchor_mark written. Next: Stage 3 owner integrate D04-A1 into the existing sampler decision package.
