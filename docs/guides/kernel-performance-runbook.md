@@ -222,6 +222,8 @@ Covered work is capped at **5 h**; Phase 4 authoring has its own **12 h** overni
       (`/mnt/raid0/llm/tmp/kernel-lever-ledger/fix-1mtps/`; syntax-checked only for the server fix).
 - [x] Stage 3: gap-budget CLI, `M_step` calculator, `g0_classifier`, `ggml-lever-registry.def`, `GGML_LEVER_WITNESS`,
       `ddmin` bisect, `phase_runner` (`StopLatch` + mandatory `target_effect`), anti-sprawl lint, and `.claude/skills/kernel-optimize/SKILL.md`.
+      For intra-kernel stall diagnosis, use [`scripts/autokernel/wave64_s_memrealtime_probe.hpp`](../../scripts/autokernel/wave64_s_memrealtime_probe.hpp)
+      (bounded wave64 stage stamps, 2D/3D block-safe, zero LDS; compile out with `AKX_WAVE64_PROBE_ENABLE=0`).
 - [x] Stage 3 Tier-1 (ZERO GPU): pure-Python `gguf_reader.py` (~27 ms header read) + `--gguf` in `g0_classifier`/`m_step`,
       real `--s1-audit-dir` and `--q38p-receipt` (`--allow-missing-thermal` offline replay only) adapters in `gap_budget`,
       `precheck_champion_fold` fix, `GGML_LEVER_OVERRIDE`/`GGML_LEVER_WITNESS` allowlist. `48/48` pytest PASS, `ruff` clean.
