@@ -3160,22 +3160,22 @@
       "closed_in_file": 45,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 7,
-        "churn_7d": 38,
+        "churn_48h": 8,
+        "churn_7d": 39,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 37,
+          "ticked": 38,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
-        "closed_7d": 37,
+        "closed_48h": 8,
+        "closed_7d": 38,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 5,
@@ -3183,6 +3183,15 @@
         "open_followup_backed": 11,
         "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": "QWEN4-CTRL-TENSOR-Q8-FLOOR-1",
+            "kind": "ticked",
+            "sha": "ca5d7a332024f3524f01a77548ed9ca284845e00",
+            "text": "[inference] Port PR #33685 qwen4exp control-tensor policy (floor hc_* to Q8_0 and keep ssm_beta/\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -3245,15 +3254,6 @@
             "sha": "85753031ff7fd82844141fa4eedd6177c9e653ae",
             "text": "[non-inference] Read the safetensors headers of the two public SAGE-EXL3 Qwen4-35B-A3B packs (4.\u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "199269dcb51bd329dadf61e0f599a97fc718e49b",
-            "text": "EXL3-LB1c \u2014 per-type MMVQ-vs-MMQ sweep at ne11 4\u20139 on gfx90a. (filed 2026-10-04) For each of Q4_\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
