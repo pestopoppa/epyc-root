@@ -34,6 +34,16 @@ Covered work (Phases 0-3 and 5) is capped at **5 h**; Phase 4 at **12 h** overni
 
 Stage 3 CLIs live in `epyc-inference-research/scripts/kernel_rnd/runbook/` (`m_step`, `gap_budget`, `g0_classifier`, `ddmin_bisect`, `phase_runner`, `lint_lever_sprawl`); the C++ registry (`ggml/src/ggml-lever-registry.def` + `GGML_LEVER_WITNESS`) is staged on `llama.cpp-experimental` branch `experimental/s3-lever-registry-20261207`. A missing tool is `BLOCKED`; never substitute a hand-made verdict.
 
+**Stage status:** Stage 3 Tier-1 (zero-GPU real-data validation) is DONE at `epyc-inference-research` `e985656c9`. Stage 4a is DONE on `llama.cpp-experimental` branch `experimental/s4a-generic-motifs-20261207` (`1c5e60a4d`, stacked on `experimental/s3-lever-registry-20261207`). Stage 3 Tier-2 and Stage 4b await an idle MI210 / EPYC slot.
+
+**Tier-1 CLI flags:**
+- `--gguf <model.gguf>` (`g0_classifier`, `m_step`): pure-Python GGUF v2/v3 header reader, no extra dependencies.
+- `--s1-audit-dir <dir>` (`gap_budget`): real `s1-q4-fuse` GPU audit adapter.
+- `--q38p-receipt <json>` (`gap_budget`): real `Q38P-1` CPU receipt adapter.
+- `--allow-missing-thermal` (`gap_budget`): offline replay only. Never pass it on a live run.
+
+**Lever override syntax (`GGML_LEVER_OVERRIDE`):** `GGML_LEVER_OVERRIDE=disable=<csv>` turns the listed levers off at runtime; `GGML_LEVER_OVERRIDE=enable=<csv>` turns them on. Confirm each toggle with `GGML_LEVER_WITNESS`. Use `ddmin_bisect` to find the culprit; do not rebuild.
+
 GPU and CPU runs need the usual device/region grant and the fan-out core and port partitions.
 
 ## Phase 0 — Classify (30m, 0 GPU)

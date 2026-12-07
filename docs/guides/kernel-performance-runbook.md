@@ -1,7 +1,9 @@
 # Kernel performance runbook for a new model (v1.0)
 
-> **Status: v1.0 CALIBRATED 2026-12-06.** Stage 1–2 replay done; Stage 3 (CLI) and Skill-First
-> Iteration 1 are next. Not yet executed end to end. Production is frozen per
+> **Status: v1.0 CALIBRATED 2026-12-06.** Stage 1–2 replay done; Stage 3 Tier-1 (zero-GPU real-data validation,
+> `epyc-inference-research` `e985656c9`) and Stage 4a (generic matcher, geometry-keyed motifs, 14-lever wiring,
+> `llama.cpp-experimental` `1c5e60a4d`) are DONE. Stage 3 Tier-2 and Stage 4b await an idle MI210 / EPYC slot.
+> Not yet executed end to end on live hardware. Production is frozen per
 > [`kernel-freeze-runbook.md`](../reference/kernel-freeze-runbook.md); `op-ak-hold` is intact.
 > Calibration receipt: `repos/epyc-inference-research/data/kernel-runbook-calibration-20261206/stage2_calibration_receipt_20261206.json`
 > (ledger: 6,998 rows, 2,931 evaluated local optimisations, SHA-256 `830863d5702e...` in receipt).
@@ -163,9 +165,10 @@ np, context, metric and workload with every number.
 **Sampling:** pre-register pair count from stored noise and `target_effect` (`AK-EVAL-NPLAN`); futility-only
 interim look (`AK-EVAL-FUT`, k=2). Every row declares a look at or before N/2.
 
-**Bisect without rebuild:** every lever is declared in a scoped `lever_registry.def` with a runtime toggle;
-`GGML_LEVER_WITNESS` proves each toggle took effect. On a stacked failure, `ddmin` over toggles.
-(Both are Stage 3 deliverables.)
+**Bisect without rebuild:** every lever is declared in `ggml/src/ggml-lever-registry.def` with a runtime toggle;
+`GGML_LEVER_WITNESS` proves each toggle took effect. On a stacked failure, `ddmin` over toggles via
+`GGML_LEVER_OVERRIDE=disable=<csv>` (or `enable=<csv>`). The registry (14 Stage 4a lever groups wired) is on
+`experimental/s4a-generic-motifs-20261207` (`1c5e60a4d`, stacked on `experimental/s3-lever-registry-20261207` `4b87b4886`).
 
 **Regression ladder** (any cell below 0.995× baseline)
 1. If the target gain is ≥3%, triage for at most 45 minutes.
@@ -218,8 +221,20 @@ Covered work is capped at **5 h**; Phase 4 authoring has its own **12 h** overni
       (`/mnt/raid0/llm/tmp/kernel-lever-ledger/fix-1mtps/`; syntax-checked only for the server fix).
 - [x] Stage 3: gap-budget CLI, `M_step` calculator, `g0_classifier`, `ggml-lever-registry.def`, `GGML_LEVER_WITNESS`,
       `ddmin` bisect, `phase_runner` (`StopLatch` + mandatory `target_effect`), anti-sprawl lint, and `.claude/skills/kernel-optimize/SKILL.md`.
-- [ ] Stage 4: `ggml_match_canonical_subgraph` (view-transparent matcher) + generalize top 8–10 replay-ranked
-      motifs into geometry-keyed families behind `lever_registry.def`.
+- [x] Stage 3 Tier-1 (ZERO GPU): pure-Python `gguf_reader.py` (~27 ms header read) + `--gguf` in `g0_classifier`/`m_step`,
+      real `--s1-audit-dir` and `--q38p-receipt` (`--allow-missing-thermal` offline replay only) adapters in `gap_budget`,
+      `precheck_champion_fold` fix, `GGML_LEVER_OVERRIDE`/`GGML_LEVER_WITNESS` allowlist. `48/48` pytest PASS, `ruff` clean.
+      Validated on live GGUFs, real `wave31_g_t4_gpu_audit`, `Q38P-1-POST1129-48T-NODES23.json` (0.12% reconciliation), and
+      champion fold stores. Receipt: `epyc-inference-research/data/kernel-runbook-calibration-20261206/stage3_tier1_validation_receipt.json`
+      (SHA-256 `ce8a4ec68bf93196ae76ad83416f5deb02dff61f8e8d7f172dae6305c2fc312c`).
+- [x] Stage 4a (ZERO GPU): view-transparent `ggml-canonical-match` (7 canonical ops; view/reshape/permute/transpose transparent),
+      geometry-keyed `moe-norm-wsum.cuh` (`D % 128 == 0`, replaces model-named `q36-norm-w13b.cuh`) and `hc-mix-batched.cuh`;
+      15 enum IDs across 14 levers wired to `ggml_lever_enabled` / `ggml_lever_record_fire`. G2 gates PASS: CTest `2/2`;
+      `hipcc` + `check_hip_kernel_resources.py` on 7 GPU TUs shows 0 new spills, 0 scratch, 0 dynamic stack (`447/451` ISA-identical);
+      `lint_lever_sprawl` exit 0 over the 2,719-line Stage 3 + 4a diff.
+- [ ] Stage 3 Tier-2 + Stage 4b (AWAITING idle MI210 / EPYC slot): Graph-ON + `rocprofv1` dual capture (`t_host_bubble_us`
+      reconciliation `<= 15%`); live `GGML_LEVER_WITNESS` and `GGML_LEVER_OVERRIDE=disable=<csv>` smoke; `test-backend-ops` GPU
+      parity incl. general-D `moe-norm-wsum.cuh` (default-active pending GPU parity); targeted ABBA non-regression (`>= 0.995x`).
 - [ ] Stage 5: Iteration 1 live unattended run on the next new model (with decision telemetry), prospective
       re-calibration, and cutover of proven mechanical transitions into the Iteration 2 0-token Python FSM.
 
