@@ -28,7 +28,7 @@
       "blocked": 8,
       "handoffs": 9,
       "oldest_advance": "2026-12-01",
-      "open": 300
+      "open": 299
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -1146,22 +1146,22 @@
       "closed_in_file": 49,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 47,
+        "churn_48h": 4,
+        "churn_7d": 48,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 42,
+          "ticked": 43,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 42,
+        "closed_48h": 4,
+        "closed_7d": 43,
         "followup_48h": 0,
         "followup_7d": 4,
         "intake_48h": 4,
@@ -1169,6 +1169,15 @@
         "open_followup_backed": 5,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": "MOE-TOPR-CORRECTION-KLD-PROBE-1",
+            "kind": "ticked",
+            "sha": "16b9007a08b22cddd66f6ce2b4c16c6e2343cdb5",
+            "text": "[inference] Run the offline CPU-only top-r expert-correction KLD probe on Qwen3.6-35B-A3B (no MI\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-06",
             "dest": null,
@@ -1230,15 +1239,6 @@
             "kind": "ticked",
             "sha": "a6d08c0761b9d00aebf736866bf5f7ffa509f40b",
             "text": "RT-7 \u2014 Residency hit-rate curve h(k) and stationarity for DS41 hot experts on the MI210 (intake-\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "a6d08c0761b9d00aebf736866bf5f7ffa509f40b",
-            "text": "RT-10 \u2014 DS41 tap hook and DS41 trace, then RT-6/RT-7 on DS41. The Q38FN tap records ffn_moe_topk\u2026",
             "window_48h": false
           }
         ],
@@ -1339,7 +1339,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-06",
+      "last_advanced": "2026-12-07",
       "open": 6,
       "owner_index": "inference-research-index.md",
       "prune": {
@@ -2376,8 +2376,8 @@
     "kv-cache-program.md": {
       "archived_closed": 450,
       "blocked": 5,
-      "closed": 522,
-      "closed_in_file": 72,
+      "closed": 523,
+      "closed_in_file": 73,
       "guarded": 0,
       "inflow": {
         "churn_48h": 1,
@@ -2400,7 +2400,7 @@
         "followup_7d": 10,
         "intake_48h": 2,
         "intake_7d": 5,
-        "open_followup_backed": 36,
+        "open_followup_backed": 35,
         "open_intake_backed": 11,
         "recent_churns": [
           {
@@ -2579,7 +2579,7 @@
         ]
       },
       "last_advanced": "2026-12-06",
-      "open": 42,
+      "open": 41,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
