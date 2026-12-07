@@ -1360,7 +1360,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 111,
+        "churn_7d": 109,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1370,11 +1370,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 53,
-          "ticked": 58,
+          "ticked": 56,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 58,
+        "closed_7d": 56,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -1542,7 +1542,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 6,
-        "churn_7d": 55,
+        "churn_7d": 54,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1552,11 +1552,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 51,
+          "ticked": 50,
           "transferred_folded": 0
         },
         "closed_48h": 6,
-        "closed_7d": 51,
+        "closed_7d": 50,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 6,
@@ -1714,7 +1714,7 @@
       "guarded": 1,
       "inflow": {
         "churn_48h": 2,
-        "churn_7d": 25,
+        "churn_7d": 23,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1724,11 +1724,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 25,
+          "ticked": 23,
           "transferred_folded": 0
         },
         "closed_48h": 2,
-        "closed_7d": 25,
+        "closed_7d": 23,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -1881,7 +1881,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 3,
-        "churn_7d": 51,
+        "churn_7d": 47,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1891,11 +1891,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 8,
-          "ticked": 31,
+          "ticked": 27,
           "transferred_folded": 12
         },
         "closed_48h": 3,
-        "closed_7d": 31,
+        "closed_7d": 27,
         "followup_48h": 0,
         "followup_7d": 19,
         "intake_48h": 8,
@@ -2095,22 +2095,22 @@
       "closed_in_file": 28,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 24,
+        "churn_48h": 6,
+        "churn_7d": 25,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 21,
+          "ticked": 22,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 21,
+        "closed_48h": 6,
+        "closed_7d": 22,
         "followup_48h": 0,
         "followup_7d": 4,
         "intake_48h": 8,
@@ -2118,6 +2118,15 @@
         "open_followup_backed": 12,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": "HIP-DPP-PREFIX-SUM-GFX90A-1",
+            "kind": "ticked",
+            "sha": "96083a391637305bc84bc95a2aa7068149dcca1d",
+            "text": "[inference] Port merged llama.cpp PR #32867 GCN/CDNA DPP warp_prefix_inclusive_sum (row_shr 1/2/\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -2179,15 +2188,6 @@
             "kind": "ticked",
             "sha": "6822996b6f572046aadf47f3f768adcf1af72239",
             "text": "C8-1-H17 \u2014 AK-ASM-H17 profile, then the long-context attention decode/verify efficiency fix. mod\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "199269dcb51bd329dadf61e0f599a97fc718e49b",
-            "text": "AKAGG-ADOPT-SNAPSHOT \u2014 the akagg session calls scripts/system/akagg_research_snapshot.py (7bbb70\u2026",
             "window_48h": false
           }
         ],
@@ -2297,7 +2297,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 1,
+        "churn_7d": 0,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2307,28 +2307,18 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 1,
+        "closed_7d": 0,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 0,
         "open_followup_backed": 1,
         "open_intake_backed": 1,
-        "recent_churns": [
-          {
-            "date": "2026-11-30",
-            "dest": null,
-            "id": "WIKI-LINT-NONVIDYA-STALENESS-1",
-            "kind": "ticked",
-            "sha": "370c8467471a3b1dbedefbff941fb91bb063da4b",
-            "text": "[non-inference] Upgrade `lint_wiki.py` to check `wiki/*.md` staleness against `wiki/source_manif\u2026",
-            "window_48h": false
-          }
-        ],
+        "recent_churns": [],
         "recent_followups": [],
         "recent_intakes": []
       },
@@ -2759,7 +2749,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 15,
+        "churn_7d": 14,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2769,11 +2759,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 15,
+          "ticked": 14,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 15,
+        "closed_7d": 14,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -3153,7 +3143,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 2,
-        "churn_7d": 36,
+        "churn_7d": 34,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3163,11 +3153,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 35,
+          "ticked": 33,
           "transferred_folded": 0
         },
         "closed_48h": 2,
-        "closed_7d": 35,
+        "closed_7d": 33,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 5,
@@ -3862,7 +3852,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 16,
+        "churn_7d": 13,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3872,11 +3862,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 15,
+          "ticked": 12,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 15,
+        "closed_7d": 12,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
