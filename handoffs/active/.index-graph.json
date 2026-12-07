@@ -213,8 +213,8 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-07T14:31:42Z",
-  "head_sha": "b67de3bc060950eb2637b87558a7428eb2690209",
+  "generated_at": "2026-12-07T14:38:21Z",
+  "head_sha": "f31073f3ba748d11e05724f809e138302694c8a6",
   "inflow_summary": {
     "churn_48h": 51,
     "churn_7d": 808,
@@ -484,7 +484,7 @@
             "dest": null,
             "id": "CJ-24",
             "kind": "ticked",
-            "sha": "b67de3bc060950eb2637b87558a7428eb2690209",
+            "sha": "e37aafe84142beb2cd368009f4664c3fcf36085a",
             "text": "Design test protocol using new `aime` suite (60 questions, AIME2024+2025) and `olympiadbench` su\u2026",
             "window_48h": true
           },
@@ -755,7 +755,7 @@
             "dest": null,
             "id": "EV-21",
             "kind": "ticked",
-            "sha": "b67de3bc060950eb2637b87558a7428eb2690209",
+            "sha": "e37aafe84142beb2cd368009f4664c3fcf36085a",
             "text": "**Patch pre-gate live-dispatch wiring (EV-12)** \u2014 wire the built `src/verification/patch_pre_gat\u2026",
             "window_48h": true
           },
@@ -1615,7 +1615,7 @@
             "dest": null,
             "id": "CH-RATIFY-COMMIT-HINT",
             "kind": "ticked",
-            "sha": "b67de3bc060950eb2637b87558a7428eb2690209",
+            "sha": "e37aafe84142beb2cd368009f4664c3fcf36085a",
             "text": "[non-inference] Make operator ratify scripts print a commit command that names only paths that d\u2026",
             "window_48h": true
           },
@@ -3113,7 +3113,7 @@
             "dest": null,
             "id": null,
             "kind": "ticked",
-            "sha": "b67de3bc060950eb2637b87558a7428eb2690209",
+            "sha": "e37aafe84142beb2cd368009f4664c3fcf36085a",
             "text": "RM-3 \u2014 Screening-tier protocol [non-inference]: small-n, per-pairing FA/FR/CR estimates with wid\u2026",
             "window_48h": true
           },
