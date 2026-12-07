@@ -213,11 +213,11 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-07T10:29:11Z",
-  "head_sha": "7976b1e5b777bb1630fd11b3cc69ec66dd1dd778",
+  "generated_at": "2026-12-07T10:36:04Z",
+  "head_sha": "5b0cb2330e64086d4f53e224d52b0b0da854b4cd",
   "inflow_summary": {
     "churn_48h": 28,
-    "churn_7d": 816,
+    "churn_7d": 809,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
@@ -226,12 +226,12 @@
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
-      "removed_declined": 119,
-      "ticked": 654,
+      "removed_declined": 118,
+      "ticked": 648,
       "transferred_folded": 43
     },
     "closed_48h": 28,
-    "closed_7d": 654,
+    "closed_7d": 648,
     "followup_48h": 0,
     "followup_7d": 86,
     "intake_48h": 55,
@@ -242,13 +242,13 @@
         "completed_archive": 0,
         "date": "2026-12-03",
         "dest_state": "completed",
-        "exits": 36,
+        "exits": 35,
         "file": "handoffs/active/rocm-kernel-authoring.md",
         "id": "INF-03",
         "removed_declined": 2,
         "sha": "6fb4c5dddc152c6bbe0362f85e58d265b7f5540a",
         "slug": "rocm-kernel-authoring",
-        "ticked": 33,
+        "ticked": 32,
         "transferred_folded": 1
       }
     ]
@@ -1176,7 +1176,7 @@
       "id": "INF-50",
       "inflow": {
         "churn_48h": 4,
-        "churn_7d": 41,
+        "churn_7d": 40,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1186,11 +1186,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 38,
+          "ticked": 37,
           "transferred_folded": 0
         },
         "closed_48h": 4,
-        "closed_7d": 38,
+        "closed_7d": 37,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 6,
@@ -1591,7 +1591,7 @@
       "id": "INF-65",
       "inflow": {
         "churn_48h": 5,
-        "churn_7d": 25,
+        "churn_7d": 24,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1600,7 +1600,7 @@
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 4,
+          "removed_declined": 3,
           "ticked": 21,
           "transferred_folded": 0
         },
@@ -1817,7 +1817,7 @@
       "id": "INF-70",
       "inflow": {
         "churn_48h": 4,
-        "churn_7d": 48,
+        "churn_7d": 45,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1827,11 +1827,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 43,
+          "ticked": 40,
           "transferred_folded": 0
         },
         "closed_48h": 4,
-        "closed_7d": 43,
+        "closed_7d": 40,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 5,
@@ -2376,7 +2376,7 @@
       "id": "INF-80",
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 36,
+        "churn_7d": 35,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2386,11 +2386,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 35,
+          "ticked": 34,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 35,
+        "closed_7d": 34,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 5,
