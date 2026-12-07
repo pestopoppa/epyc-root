@@ -16,7 +16,7 @@
       "blocked": 1,
       "handoffs": 3,
       "oldest_advance": "2026-12-07",
-      "open": 82
+      "open": 81
     },
     "reviewer-control-plane-index.md": {
       "blocked": 0,
@@ -34,7 +34,7 @@
       "blocked": 1,
       "handoffs": 2,
       "oldest_advance": "2026-12-01",
-      "open": 94
+      "open": 93
     }
   },
   "duplicates": {},
@@ -671,8 +671,8 @@
     "benchmark-suites.md": {
       "archived_closed": 75,
       "blocked": 0,
-      "closed": 81,
-      "closed_in_file": 6,
+      "closed": 82,
+      "closed_in_file": 7,
       "guarded": 0,
       "inflow": {
         "churn_48h": 1,
@@ -695,7 +695,7 @@
         "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 0,
-        "open_followup_backed": 23,
+        "open_followup_backed": 22,
         "open_intake_backed": 4,
         "recent_churns": [
           {
@@ -757,8 +757,8 @@
         "recent_intakes": []
       },
       "last_advanced": "2026-12-07",
-      "needs_owner": 27,
-      "open": 27,
+      "needs_owner": 26,
+      "open": 26,
       "owner_index": "research-evaluation-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1885,8 +1885,8 @@
     "harness-program.md": {
       "archived_closed": 280,
       "blocked": 1,
-      "closed": 336,
-      "closed_in_file": 56,
+      "closed": 337,
+      "closed_in_file": 57,
       "guarded": 0,
       "inflow": {
         "churn_48h": 6,
@@ -1910,7 +1910,7 @@
         "intake_48h": 8,
         "intake_7d": 21,
         "open_followup_backed": 74,
-        "open_intake_backed": 17,
+        "open_intake_backed": 16,
         "recent_churns": [
           {
             "date": "2026-12-07",
@@ -2086,7 +2086,7 @@
       },
       "last_advanced": "2026-12-07",
       "needs_owner": 1,
-      "open": 90,
+      "open": 89,
       "owner_index": "user-facing-harness-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2351,22 +2351,22 @@
       "closed_in_file": 76,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 4,
-        "churn_7d": 78,
+        "churn_48h": 5,
+        "churn_7d": 79,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 13,
-          "ticked": 56,
+          "ticked": 57,
           "transferred_folded": 9
         },
-        "closed_48h": 4,
-        "closed_7d": 56,
+        "closed_48h": 5,
+        "closed_7d": 57,
         "followup_48h": 0,
         "followup_7d": 10,
         "intake_48h": 3,
@@ -2374,6 +2374,15 @@
         "open_followup_backed": 34,
         "open_intake_backed": 10,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "90db73d41d5fce94b438122e751beecc0a7d6842",
+            "text": "KVU-LB1 \u2014 CPU FP16 V-accumulator follow-through from the upstream reading: attach our reduced re\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -2435,15 +2444,6 @@
             "kind": "transferred_folded",
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "KPF-17: tests. Model: Qwen3.5-0.8B Q8 for the partial-restore conformance, with source-bound mod\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "transferred_folded",
-            "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
-            "text": "KPF-18: P1 gate (GPU window, :8083 production argv on the fork build; workspace-ec). The matched",
             "window_48h": false
           }
         ],

@@ -213,25 +213,25 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-07T18:27:28Z",
-  "head_sha": "6e0b065cba6b9f744cdcc280e039033b92b06f92",
+  "generated_at": "2026-12-07T19:33:30Z",
+  "head_sha": "90db73d41d5fce94b438122e751beecc0a7d6842",
   "inflow_summary": {
-    "churn_48h": 71,
-    "churn_7d": 827,
+    "churn_48h": 72,
+    "churn_7d": 828,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 1,
-      "ticked": 70,
+      "ticked": 71,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 119,
-      "ticked": 665,
+      "ticked": 666,
       "transferred_folded": 43
     },
-    "closed_48h": 70,
-    "closed_7d": 665,
+    "closed_48h": 71,
+    "closed_7d": 666,
     "followup_48h": 0,
     "followup_7d": 86,
     "intake_48h": 55,
@@ -448,9 +448,9 @@
       "archived_closed": 75,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 81,
-      "closed_in_file": 6,
-      "dispatchable": 27,
+      "closed": 82,
+      "closed_in_file": 7,
+      "dispatchable": 26,
       "domain": "research-evaluation",
       "guarded": 0,
       "handoff": "benchmark-suites.md",
@@ -476,7 +476,7 @@
         "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 0,
-        "open_followup_backed": 23,
+        "open_followup_backed": 22,
         "open_intake_backed": 4,
         "recent_churns": [
           {
@@ -539,7 +539,7 @@
       },
       "last_advanced": "2026-12-07",
       "next_action": "Coordinate CJ-13 live agreement/cost acceptance with MI210 owner; advance TU-DTAP-2-CRM-PAIR (TU-MH-1 & TU-LED-1 closed)",
-      "open": 27,
+      "open": 26,
       "priority": 0.7283,
       "priority_basis": {
         "basis": "T6 inference-ready best open item (I): CJ-2d. Wire a representative sample \u2014 reuse the existing hard-slice construction (n=53",
@@ -4356,22 +4356,22 @@
       "handoff": "kv-cache-program.md",
       "id": "RTG-58",
       "inflow": {
-        "churn_48h": 4,
-        "churn_7d": 78,
+        "churn_48h": 5,
+        "churn_7d": 79,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 13,
-          "ticked": 56,
+          "ticked": 57,
           "transferred_folded": 9
         },
-        "closed_48h": 4,
-        "closed_7d": 56,
+        "closed_48h": 5,
+        "closed_7d": 57,
         "followup_48h": 0,
         "followup_7d": 10,
         "intake_48h": 3,
@@ -4379,6 +4379,15 @@
         "open_followup_backed": 34,
         "open_intake_backed": 10,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "90db73d41d5fce94b438122e751beecc0a7d6842",
+            "text": "KVU-LB1 \u2014 CPU FP16 V-accumulator follow-through from the upstream reading: attach our reduced re\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -4440,15 +4449,6 @@
             "kind": "transferred_folded",
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "KPF-17: tests. Model: Qwen3.5-0.8B Q8 for the partial-restore conformance, with source-bound mod\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "transferred_folded",
-            "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
-            "text": "KPF-18: P1 gate (GPU window, :8083 production argv on the fork build; workspace-ec). The matched",
             "window_48h": false
           }
         ],
@@ -4567,9 +4567,9 @@
       "blocked_by": [
         "RTG-09"
       ],
-      "closed": 336,
-      "closed_in_file": 56,
-      "dispatchable": 90,
+      "closed": 337,
+      "closed_in_file": 57,
+      "dispatchable": 89,
       "domain": "user-facing-harness",
       "guarded": 0,
       "handoff": "harness-program.md",
@@ -4596,7 +4596,7 @@
         "intake_48h": 8,
         "intake_7d": 21,
         "open_followup_backed": 74,
-        "open_intake_backed": 17,
+        "open_intake_backed": 16,
         "recent_churns": [
           {
             "date": "2026-12-07",
@@ -4772,7 +4772,7 @@
       },
       "last_advanced": "2026-12-07",
       "next_action": "CODEMODE-AB-V2 r2 -> CODEMODE-REL-FLIP -> CM-2/CM-4/CM-5 (CM-3, CODEMODE-GUARDS/EFFECT closed); CM-COMPACT Step 2; DATAFILTER-8B",
-      "open": 91,
+      "open": 90,
       "priority": 0.9364,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-usage-prov1-r4-20261025: harness fix: validation result is FAIL (g",

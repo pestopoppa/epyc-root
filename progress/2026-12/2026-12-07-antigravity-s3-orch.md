@@ -72,3 +72,8 @@ Operator-approved on 2026-12-07; all 12 boxes flipped `[ ]` → `[x]` in `handof
 - **PR OPEN (`[ ]`):** `RC-6a` (`https://github.com/pestopoppa/epyc-root/pull/12`, `pr/rc6a-measurement-prev1-20261207@1e58ae9f4`, awaiting operator merge & §2 ratification).
 - **PARTIAL (`[ ]`, code landed):** `KVU-24` (`epyc-orchestrator@90c08e04`, model-keyed capability cards + opt-in `stack_numa.py` resolver, `94 passed`, `0` ruff).
 - **PARTIAL (`[ ]`, code landed):** `KVU-11c` (`epyc-orchestrator@4a5db554`, opt-in `ORCHESTRATOR_TTS_NATIVE_THREADS=1` dropping `SHIM_NPROCS`, `14` new + `68` related PASS, `0` ruff; paired with S2's `qwentts@aca703283` HIP build).
+
+## Sequential Download & Prep Completions + Qwen4 Remediations [no-belief: build/landing]
+- **DONE (`[x]`):** `CJ-2a` (`livecodebench/code_generation_lite` `test5.jsonl` 167 rows + `test6.jsonl` 175 rows = 692 MB in `/mnt/raid0/llm/datasets/livecodebench_v5_v6/`; materialized `questions_livecodebench_v6_v5_hard_n53.json` `53/53` PASS, `391` stdin cases).
+- **DONE (`[x]`):** `DATAFILTER-8B-PREP` (`JoyYizhu/DataFilter` -> `DataFilter-8B-Q8_0.gguf` `0e4e37eb...` & `DataFilter-8B-Q4_K_M.gguf` `9855c43d...`, both `[CLEAN]` `gguf_security_gate.py`, HF special-token round-trip PASS, 3/3 IB2 fixture D-1/D-2 dry-run PASS; unblocks `DATAFILTER-8B-SMOKE`).
+- **LANDED (`epyc-orchestrator@ad09e17c`):** Qwen4 `np4`/`np8` capability card quirks, opt-in `derive_decode_timeout_s`, and opt-in `apply_reasoning_budget_payload` (`reasoning_budget_tokens`), `78 passed`, `0` ruff.
