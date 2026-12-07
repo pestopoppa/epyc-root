@@ -213,8 +213,8 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-07T15:11:08Z",
-  "head_sha": "7edae76452ad5c6b5d68fec3ae311cfda23f499f",
+  "generated_at": "2026-12-07T15:17:24Z",
+  "head_sha": "1ac0d363664e29d0fc0b83933f04035a2a10ddc6",
   "inflow_summary": {
     "churn_48h": 56,
     "churn_7d": 813,
@@ -259,9 +259,9 @@
       "archived_closed": 134,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 155,
-      "closed_in_file": 21,
-      "dispatchable": 34,
+      "closed": 159,
+      "closed_in_file": 25,
+      "dispatchable": 30,
       "domain": "research-evaluation",
       "guarded": 0,
       "handoff": "model-evaluation-queue.md",
@@ -288,7 +288,7 @@
         "intake_48h": 2,
         "intake_7d": 7,
         "open_followup_backed": 20,
-        "open_intake_backed": 15,
+        "open_intake_backed": 11,
         "recent_churns": [
           {
             "date": "2026-12-07",
@@ -425,7 +425,7 @@
       },
       "last_advanced": "2026-12-07",
       "next_action": "Run untruncated 4k/8k MI210 Inkling-2-Mini IQ3_S quality, INK2-INKBLOT-ART/SLOTS & AMSB-C390-1",
-      "open": 35,
+      "open": 31,
       "priority": 0.8208,
       "priority_basis": {
         "basis": "T6 inference-ready best open item (I): AMS-TCAP-1 \u2014 A/B a thinking-on effort mode for architect_general with ThinkingCap-Qwen3.8-",
@@ -564,9 +564,9 @@
       "archived_closed": 139,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 157,
-      "closed_in_file": 18,
-      "dispatchable": 26,
+      "closed": 158,
+      "closed_in_file": 19,
+      "dispatchable": 25,
       "domain": "routing-and-optimization",
       "guarded": 0,
       "handoff": "memory-program.md",
@@ -592,7 +592,7 @@
         "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 2,
-        "open_followup_backed": 21,
+        "open_followup_backed": 20,
         "open_intake_backed": 6,
         "recent_churns": [
           {
@@ -696,7 +696,7 @@
       },
       "last_advanced": "2026-12-04",
       "next_action": "Run memt.gguf recall audit (MEM-DSWAP-BIAS-AUDIT-1 merged); write M-12f note & advance UTM-P1a.3/V2",
-      "open": 27,
+      "open": 26,
       "priority": 0.815,
       "priority_basis": {
         "basis": "T6 inference-ready best open item (I): VB-SKILLBANK-AB-WRITE producer call (owed, filed 2026-10-21): the M-23 A/B runner calls `s",
@@ -719,9 +719,9 @@
       "archived_closed": 240,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 268,
-      "closed_in_file": 28,
-      "dispatchable": 26,
+      "closed": 269,
+      "closed_in_file": 29,
+      "dispatchable": 25,
       "domain": "research-evaluation",
       "guarded": 1,
       "handoff": "eval-tower-program.md",
@@ -747,7 +747,7 @@
         "followup_7d": 0,
         "intake_48h": 2,
         "intake_7d": 5,
-        "open_followup_backed": 21,
+        "open_followup_backed": 20,
         "open_intake_backed": 6,
         "recent_churns": [
           {
@@ -877,7 +877,7 @@
       },
       "last_advanced": "2026-12-07",
       "next_action": "Run EV-JUDGE-FPR-1 & EV-4b/EV-25 on stack-up; close AEI-AP-RERUN-ARM",
-      "open": 27,
+      "open": 26,
       "priority": 0.5376,
       "priority_basis": {
         "basis": "T6 inference-ready best open item (I): EV-4 \u2014 Complete the decision-grade HE-R+ calibration baseline through the inference-batch ",
@@ -1164,9 +1164,9 @@
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 379,
-      "closed_in_file": 43,
-      "dispatchable": 12,
+      "closed": 380,
+      "closed_in_file": 44,
+      "dispatchable": 11,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "speculative-decoding.md",
@@ -1193,7 +1193,7 @@
         "intake_48h": 6,
         "intake_7d": 16,
         "open_followup_backed": 4,
-        "open_intake_backed": 8,
+        "open_intake_backed": 7,
         "recent_churns": [
           {
             "date": "2026-12-07",
@@ -1321,7 +1321,7 @@
       },
       "last_advanced": "2026-12-07",
       "next_action": "Advance SPEC-PIT.1, CAFE-3 & CAFE-4 MI210 HIP arm (POST1129-CPU-SPECDEC-RECAL closed; update model_registry.yaml)",
-      "open": 12,
+      "open": 11,
       "priority": 0.9769,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-gnx-r2-nativeproof-20261026: harness fix: original native read-onl",
@@ -1357,9 +1357,9 @@
       "blocked_by": [
         "RTG-58"
       ],
-      "closed": 145,
-      "closed_in_file": 7,
-      "dispatchable": 32,
+      "closed": 146,
+      "closed_in_file": 8,
+      "dispatchable": 31,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "long-context-program.md",
@@ -1386,7 +1386,7 @@
         "intake_48h": 2,
         "intake_7d": 4,
         "open_followup_backed": 27,
-        "open_intake_backed": 5,
+        "open_intake_backed": 4,
         "recent_churns": [
           {
             "date": "2026-12-03",
@@ -1553,7 +1553,7 @@
       },
       "last_advanced": "2026-12-03",
       "next_action": "Run YARN-NATIVE-WINDOW-GATE; then the REPL-EMB-A7 file + bounded-read probe (harness-program.md); \u2265256k YaRN parked until C8-1",
-      "open": 32,
+      "open": 31,
       "priority": 0.8786,
       "priority_basis": {
         "basis": "T4 inference-ready best open item (I): YARN-AGG-1 \u2014 Aggregation and recall arms for the YaRN gate: Oolong, HELMET recall and RAG,",
@@ -2364,9 +2364,9 @@
       "archived_closed": 72,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 115,
-      "closed_in_file": 43,
-      "dispatchable": 17,
+      "closed": 116,
+      "closed_in_file": 44,
+      "dispatchable": 16,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "quantization-and-low-bit.md",
@@ -2392,7 +2392,7 @@
         "followup_7d": 0,
         "intake_48h": 5,
         "intake_7d": 10,
-        "open_followup_backed": 13,
+        "open_followup_backed": 12,
         "open_intake_backed": 4,
         "recent_churns": [
           {
@@ -2519,7 +2519,7 @@
       },
       "last_advanced": "2026-12-07",
       "next_action": "Run EXL3-LB1b-C23, EXL3-4 MFMA, GGUF-RECIPE-REFTRACES & static K-mean subtraction implementation",
-      "open": 17,
+      "open": 16,
       "priority": 0.8382,
       "priority_basis": {
         "basis": "T6 inference-ready best open item (I): EXL3-6c5 \u2014 full-model window (main session, memory/CPU heavy). Load + greedy smoke, then s",
@@ -3860,9 +3860,9 @@
       "archived_closed": 317,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 373,
-      "closed_in_file": 56,
-      "dispatchable": 23,
+      "closed": 375,
+      "closed_in_file": 58,
+      "dispatchable": 21,
       "domain": "routing-and-optimization",
       "guarded": 0,
       "handoff": "engineering-hygiene-backlog.md",
@@ -3888,7 +3888,7 @@
         "followup_7d": 0,
         "intake_48h": 6,
         "intake_7d": 6,
-        "open_followup_backed": 23,
+        "open_followup_backed": 21,
         "open_intake_backed": 0,
         "recent_churns": [
           {
@@ -4023,7 +4023,7 @@
       },
       "last_advanced": "2026-12-07",
       "next_action": "Land agent_hygiene_lint after D9-ack (all 7/7 LOOP-63..69 orchestrator refactors merged & closed)",
-      "open": 23,
+      "open": 21,
       "priority": 0.8844,
       "priority_basis": {
         "basis": "T5 inference-ready best open item (I): LOOP-25 \u2014 disk forecast in the depth alarm. Project free space from the ARMED and READY `e",
@@ -4348,9 +4348,9 @@
         "EVL-14",
         "INF-65"
       ],
-      "closed": 524,
-      "closed_in_file": 74,
-      "dispatchable": 41,
+      "closed": 525,
+      "closed_in_file": 75,
+      "dispatchable": 40,
       "domain": "routing-and-optimization",
       "guarded": 0,
       "handoff": "kv-cache-program.md",
@@ -4376,7 +4376,7 @@
         "followup_7d": 10,
         "intake_48h": 3,
         "intake_7d": 4,
-        "open_followup_backed": 35,
+        "open_followup_backed": 34,
         "open_intake_backed": 11,
         "recent_churns": [
           {
@@ -4540,7 +4540,7 @@
       },
       "last_advanced": "2026-12-07",
       "next_action": "Run KPF-PRESSURE-RESTORE-27B-PEER-GATE & KPF-P1-REBASE-C23 (KPF-TOKENCAKE-OFFLOAD-1 merged & closed)",
-      "open": 46,
+      "open": 45,
       "priority": 1.0,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep kpf18-g3-r10-integration-cpu: harness fix: rc1 06:03:31Z, framing_pass=fals",
@@ -4567,9 +4567,9 @@
       "blocked_by": [
         "RTG-09"
       ],
-      "closed": 334,
-      "closed_in_file": 54,
-      "dispatchable": 92,
+      "closed": 335,
+      "closed_in_file": 55,
+      "dispatchable": 91,
       "domain": "user-facing-harness",
       "guarded": 0,
       "handoff": "harness-program.md",
@@ -4595,7 +4595,7 @@
         "followup_7d": 19,
         "intake_48h": 8,
         "intake_7d": 21,
-        "open_followup_backed": 75,
+        "open_followup_backed": 74,
         "open_intake_backed": 18,
         "recent_churns": [
           {
@@ -4772,7 +4772,7 @@
       },
       "last_advanced": "2026-12-07",
       "next_action": "CODEMODE-AB-V2 r2 -> CODEMODE-REL-FLIP -> CM-2/CM-4/CM-5 (CM-3, CODEMODE-GUARDS/EFFECT closed); CM-COMPACT Step 2; DATAFILTER-8B",
-      "open": 93,
+      "open": 92,
       "priority": 0.9364,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-usage-prov1-r4-20261025: harness fix: validation result is FAIL (g",

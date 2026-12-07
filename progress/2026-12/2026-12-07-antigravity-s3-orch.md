@@ -52,3 +52,21 @@
 - **DONE (`[x]`):** `EV-23` (`epyc-orchestrator@ace42350`, 26/26 new + 895 regression pytest, 0 ruff).
 - **PARTIAL (`[ ]`, non-inference prep landed):** `UFH14-B1d` (`epyc-orchestrator@1fae1dd0`, 230 PASS); `KVU-16i` (`epyc-orchestrator@7c85ff81`, 9/9 PASS); `YARN-AGG-1` (`epyc-root@8902435a7`); `TOKEN-AUDIT-7-CIRCUIT-BREAKER` (`epyc-root@f31073f3b`, 5/5 & 130/130 PASS).
 - **VERIFIED ALREADY ACCOUNTED FOR (`[ ]` unchanged):** `REPL-EMB-R3` (`epyc-orchestrator@HEAD` `lightweight_gat.py:25` verified 28/28 PASS; stays `[ ]` pending EG2 training); `SPEC-STOP-EQ7-1` (`epyc-inference-research@0a637d31d` INCONCLUSIVE already recorded; stays `[ ]` per two-axiom rule); `EXL3-6c5a` (10-04 raw vectors gone + missing E model digest per `23689fecc`; stays `[ ]` unrecoverable without new quota).
+
+## Operator Triage & Retirement Wave (12 Boxes Closed) [no-belief: operator-decision]
+
+Operator-approved on 2026-12-07; all 12 boxes flipped `[ ]` → `[x]` in `handoffs/active/`:
+1. `LOOP-71` — DONE: superseded remote branch `claude/vigilant-thompson-shpyh0` deleted in epyc-root and epyc-orchestrator. [no-belief: operator-decision]
+2. `TOKEN-AUDIT-7-CIRCUIT-BREAKER` — DONE: per-row 3-failure parking and owner escalation (`MAX_FAILS=3`), epyc-root@f31073f3b. [no-belief: operator-decision]
+3. `SPEC-STOP-EQ7-1` — CLOSED DROP: Eq. 7 adds no gain over fixed p_min=0.75 (9a05b4840, 0a637d31d). [no-belief: operator-decision]
+4. `EXL3-6c5a` — CLOSED RETIRED-UNRECOVERABLE: raw vectors deleted, original E digest unrecorded; 27B EXL3 parked. [no-belief: operator-decision]
+5. `MEM-DSWAP-BIAS-AUDIT-1` — DONE/CLOSED: dswap/dzero audit landed, 56/56 PASS on HEAD; memt.gguf leg retired. [no-belief: operator-decision]
+6. `AMS-TCAP-1` — CLOSED RETIRED: ThinkingCap-Qwen3.8-Flash-Next (95.5 GB) superseded by Qwen4; not downloaded. [no-belief: operator-decision]
+7. `AMSB-C390-1` — CLOSED RETIRED: Qwen3.8-27B-Coder390 (~29 GB) superseded by Qwen4; not downloaded. [no-belief: operator-decision]
+8. `INK2-INKBLOT-ART` — CLOSED PARKED/RETIRED: Inkblot-2-mini download declined. [no-belief: operator-decision]
+9. `HARNESS-ADAPTER-MERGE-EVAL-1` — CLOSED PARKED/RETIRED: local GRPO pilot NO_GO (-8.00 pp); super-adapter download declined. [no-belief: operator-decision]
+10. `YARN-AGG-1` — CLOSED PARKED/RETIRED: spec at epyc-root@8902435a7; 12 GB oolong-synth download declined. [no-belief: operator-decision]
+11. `TD-23.D1` — CLOSED PARKED/RETIRED: d1-2B download and CH-36 /v1/systemone fold declined. [no-belief: operator-decision]
+12. `KVU-1a` — CLOSED DEFERRED/RETIRED: opencode limit patch retired in favor of v11 /v1/models context_length. [no-belief: operator-decision]
+- **DONE (`[x]`):** `EV-26` (`epyc-orchestrator@567446d9`, default-OFF `_extract_with_paddleocr` VL backend + 22 unit tests, `83 passed`, `0` new ruff; verified on-disk `PaddleOCR-VL-1.6-GGUF`).
+- **PR OPEN (`[ ]`):** `RC-6a` (`https://github.com/pestopoppa/epyc-root/pull/12`, `pr/rc6a-measurement-prev1-20261207@1e58ae9f4`, awaiting operator merge & §2 ratification).

@@ -499,7 +499,8 @@ orchestrator prefix-cache rows), [`agentic-serving-harness-fixes.md`](harness-pr
 ## Track: kv-unified-stack-rollout
 
 ### Backlog
-- [ ] **KVU-1a — opencode `limit` (N-3).** [non-inference] Apply `patches/opencode-OPERATOR-ACK-limit.patch` (operator, outside · done when: opencode limit patch applied with the reload and the manual step retired once the overflow branch lands [owner: S3]
+- [x] **KVU-1a — opencode `limit` (N-3).** [non-inference] Apply `patches/opencode-OPERATOR-ACK-limit.patch` (operator, outside · done when: opencode limit patch applied with the reload and the manual step retired once the overflow branch lands [owner: S3] ✅ 2026-12-07 CLOSED DEFERRED/RETIRED (operator decision) [no-belief: operator-decision]
+  - ✅ 2026-12-07 CLOSED DEFERRED/RETIRED (operator decision). Receipt: manual opencode limit patch retired in favor of v11 /v1/models context_length. [no-belief: operator-decision]
   containment) together with the reload, then restart opencode. Retire this manual step once the overflow branch's
   `/v1/models` `context_length` (T7) is live and opencode reads it.
       · section: A — :8083 bring-up

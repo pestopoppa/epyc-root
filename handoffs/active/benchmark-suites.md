@@ -77,6 +77,7 @@
 
 ### CJ-2 — LiveCodeBench (contamination-resistant via date-windowing; all six models publish it)
 - [ ] **CJ-2a. Acquire corpus** — a **post-cutoff v5/v6 date window**, not the cached 2023-05→2024-03 Steps (absorb 2b/2c/2d): size the v6 window on disk before downloading (cached release 8.8G / 400 rows; 158G headroom); record the execution requirement (code_exec_scorer.py + code_execution dispatch exist); wire a representative sample by the existing hard-slice construction (n=53 precedent).
+  - 2026-12-07 operator download triage: KEEP (active priority; schedule download sequentially when ready). [no-belief: operator-decision]
       release. **Execute jointly with `scoring-infra-standardization.md` 2d, which already owns this
       acquisition** — do not run two downloads (see [[feedback_no_concurrent_downloads_shared_host]]).
       · NEEDS-OWNER: Create and ground the required brief sidecar; this audit lane may edit only this handoff.

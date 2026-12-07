@@ -180,6 +180,7 @@
       · class: operator-decision
       · done when: a human-approved PR merges the specified P-REV-1 amendment and CHANGELOG including the agreement estimand and abstention rate
       · NEEDS-OWNER: brief is missing; the human-only amendment requires an owner-authored brief
+  - 2026-12-07 PR opened (`https://github.com/pestopoppa/epyc-root/pull/12`, branch `pr/rc6a-measurement-prev1-20261207@1e58ae9f4`; box stays `[ ]` OPEN pending operator review, merge, and flipping §2 `P-REV-1` to ratified): stages `P-REV-1` in `MEASUREMENT.md` §1–§4 + appendix + `CHANGELOG` with Cohen's κ conditional on terminal verdict and mandatory reported abstention rate. [no-belief: build/landing]
 - [ ] **RC-8 — Baseline run** [inference]: current self-review (architect alias) in shadow on corpus v1 — the first FA/FR numbers. **Broken-grader guardrail**: read transcripts before trusting a surprising number (CORE-Bench 42→95% was grader repair, not model change). [owner: S3]
       · class: inference
       · done when: the shadow baseline FA/FR on corpus v1 and transcript review of surprising results are recorded

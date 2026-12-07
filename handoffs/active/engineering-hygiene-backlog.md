@@ -104,7 +104,8 @@
   *(workspace-f2 2026-11-09 wrap-up.)* Still open: `file_result.token_accounting` (381b409e2) is per session-day; the box asks for per-row attribution. [no-belief: tooling-repair]
       · class: non-inference
       · inputs-missing: `churn/tokens_per_task.py`
-- [ ] **TOKEN-AUDIT-7-CIRCUIT-BREAKER — circuit breaker on repeat failures** (audit recommendation 7, not landed). A row that fails smoke or arming 3 times is parked and its successors are paused until an owner clears it. (wrap-up 9) [no-belief: not-a-result]
+- [x] **TOKEN-AUDIT-7-CIRCUIT-BREAKER — circuit breaker on repeat failures** (audit recommendation 7, not landed). A row that fails smoke or arming 3 times is parked and its successors are paused until an owner clears it. (wrap-up 9) [no-belief: not-a-result] ✅ 2026-12-07 DONE (operator-approved) [no-belief: operator-decision]
+  - ✅ 2026-12-07 DONE (operator-approved). Receipt: operator accepted per-row 3-failure parking & owner escalation landed in rowflow.py (MAX_FAILS=3) and rowflow2.py (epyc-root@f31073f3b, 130/130 pytest PASS). [no-belief: operator-decision]
   - *(workspace-f2 2026-11-09.)* Per-row parking landed in rowflow.py (MAX_FAILS=3); the pause-successors half was removed on purpose. Tick if the operator accepts per-row parking.
   - 2026-12-07 partial (box stays [ ] OPEN pending cross-row successor pause or operator acceptance of per-row parking; epyc-root@f31073f3b): implemented 3-failure smoke circuit breaker and owner escalation in scripts/coordination/rowflow2/rowflow2.py + tests/test_token_audit_7_circuit_breaker.py (5/5 new, 130/130 rowflow2 pytest PASS, 0 ruff). [no-belief: build/landing]
   *(workspace-f2 2026-11-09 wrap-up.)* Still open: per-row parking exists (MAX_FAILS=3) but the successor pause does not. [no-belief: not-a-result]
@@ -223,7 +224,8 @@
 - [x] **LOOP-70** Merge `refactor/autokernel-loop-bugs` only after the AutoKernel launch hold lifts, with a deliberate re-pin (workspace-58); finish the C1-05 WIP first (regression test + loop suite) *(SUPERSEDED 2026-12-04 S3 audit: AutoKernel continuous autonomous loops retired at 199269dcb; merge/re-pin of refactor/autokernel-loop-bugs superseded)*
       · class: non-inference
       · section: Review and merge what is already pushed
-- [ ] **LOOP-71** Delete the superseded `claude/vigilant-thompson-shpyh0` branches in epyc-root and epyc-orchestrator (operator)
+- [x] **LOOP-71** Delete the superseded `claude/vigilant-thompson-shpyh0` branches in epyc-root and epyc-orchestrator (operator) ✅ 2026-12-07 DONE (operator-approved) [no-belief: operator-decision]
+  - ✅ 2026-12-07 DONE (operator-approved). Receipt: deleted superseded remote branch claude/vigilant-thompson-shpyh0 in both epyc-root and epyc-orchestrator. [no-belief: operator-decision]
       · class: non-inference
       · section: Review and merge what is already pushed
 - [x] **LOOP-72** O1 (rest): [A2-02, A2-M1, A2-M2, A2-03, A2-05, A2-11, A2-16] ✅ 2026-12-01 DONE [no-belief: refactor] (`epyc-orchestrator` `31c8255c`, 16 files): O1 100% complete (`A2-02`, `A2-M1`, `A2-M2`, `A2-03`, `A2-05`, `A2-11`, `A2-16`); `413/413` PASS.

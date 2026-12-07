@@ -20,6 +20,7 @@ Retired ROOT publication custody: `/mnt/raid0/llm/tmp/codex-ni-root-legacy-retir
 ### Rehabilitated Security & Sanitizer Queue (2026-11-29)
 
 - [ ] **DATAFILTER-8B-PREP** [non-inference] Prepare `DataFilter-8B` (`intake-2933#record`, `arXiv:2510.19207v2`, verdict `adopt_component`) as a local tool-output prompt-injection sanitizer for CT-18 arm D: convert/pin Llama-3.1-8B DataFilter weights to Q4_K_M/Q8_0 GGUF, verify special-token tokenizer round-trip, and wire the short-instruction extractor adapter in front of the orchestrator tool-output path behind a default-off shadow flag. [owner: S3]
+  - 2026-12-07 operator download triage: KEEP (active priority; schedule download sequentially when ready). [no-belief: operator-decision]
       · done when: GGUF SHA-256 is pinned, tokenizer round-trip test passes, and a dry run on 3 IB2 fixtures prints sanitized D-1 (guardrail prompt) and D-2 (DataFilter-8B) outputs with zero crashes
       · gate: none
       · stop rule: none (non-inference GGUF prep + fixture dry run)
@@ -448,7 +449,8 @@ Retired ROOT publication custody: `/mnt/raid0/llm/tmp/codex-ni-root-legacy-retir
   - 2026-12-02 status: OPEN pending `bun test` + live `/compact` check. Compaction laundering confirmed; `serialize()` patched with `escapeRoleLabels` in `packages/core` + `packages/opencode`; hostile-tool-output unit tests landed (unrun).
       · class: non-inference
       · section: Compaction provenance — intake 2026-11-06 (2610.29869)
-- [ ] **HARNESS-ADAPTER-MERGE-EVAL-1** [inference] Offline BF16-merge harness-hub/Qwen3.8-27B-super-adapter (for :8083 thinking-medium) and opencode-adapted (for :8080 thinking-off) -> Q8_0 GGUF (forbidding runtime --lora which disables LLAMA_QKV_CONCAT, ffn_up+gate+SwiGLU & Zen 5 repacking), run paired OpenCode A/B on qualified tasks (filtering always-pass/always-fail), and re-measure INF-50 DFlash2 acceptance. [owner: S2]
+- [x] **HARNESS-ADAPTER-MERGE-EVAL-1** [inference] Offline BF16-merge harness-hub/Qwen3.8-27B-super-adapter (for :8083 thinking-medium) and opencode-adapted (for :8080 thinking-off) -> Q8_0 GGUF (forbidding runtime --lora which disables LLAMA_QKV_CONCAT, ffn_up+gate+SwiGLU & Zen 5 repacking), run paired OpenCode A/B on qualified tasks (filtering always-pass/always-fail), and re-measure INF-50 DFlash2 acceptance. [owner: S2] ✅ 2026-12-07 CLOSED PARKED/RETIRED (operator download triage) [no-belief: operator-decision]
+  - ✅ 2026-12-07 CLOSED PARKED/RETIRED (operator download triage). Receipt: targets Qwen3.8-27B and local GRPO harness-adapter pilot returned NO_GO (-8.00 pp); super-adapter download declined. [no-belief: operator-decision]
       · done when: Paired A/B JSON records pass@1, tool calls, tokens, thinking-leakage rate, and DFlash2 mean accepted tokens vs base Qwen3.8-27B-Q8_0 on frozen held-out OpenCode tasks (complete denominator) with stop-on-futility if pass@1 gain <+5 pp or DFlash2 acceptance drops >15%.
       · gate: none        · inputs: `research/deep-dives/dec01-2026-morning-brief/sweep1c-harness-adapters-bridgekv-memt.md` `research/deep-dives/dec01-2026-morning-brief/sweep2c-harness-artifacts-thinking-leak-memt-pt.md`
   - 2026-12-01 (Checkpoint #45 partial — box stays `[ ]` OPEN; `epyc-inference-research` `550ec24f6`, `repos/epyc-inference-research/data/c26-campaign-20261130/HARNESS-ADAPTER-MERGE-EVAL-1-PREP.json`): Prep complete (`PREP_COMPLETE_ZERO_GPU`): landed `scripts/benchmark/harness_adapter_merge_eval.py` + `tests/test_harness_adapter_merge_eval.py` (`5/5` pytest PASS, `ruff` clean, `--dry-run` rc=0) enforcing zero runtime `--lora`, qualified-task filtering, and stop-on-futility gates; verified `235.98 GiB` free headroom vs `164.0 GiB` sequential peak on `/mnt/raid0/llm/models` (BF16 base + LoRA HF assets & `peft`/`transformers` stack remain to fetch for live merge/A/B).
@@ -721,6 +723,7 @@ Retired ROOT publication custody: `/mnt/raid0/llm/tmp/codex-ni-root-legacy-retir
       opt-in Codex profile template in [`docs/reference/agent-config/codex-local-provider-f1.md`](../../docs/reference/agent-config/codex-local-provider-f1.md), with model-free CLI/resolver checks. Codex's supported timeout is SSE-idle only (no separate pre-header timeout); both local `/props` endpoints were unavailable and no first non-actor local Codex call was verified. This is profile preparation, not application or task completion; keep this box open. Next: install/select the opt-in profile and verify the first local Codex call against the live derived values.
         · inputs-missing: `/mnt/raid0/llm/tmp/ufh14-b1-20261003/codex-local-provider-template.toml` `/mnt/raid0/llm/tmp/ufh14-b1-20261003/opencode.jsonc.bak-20261004`
   - [ ] **UFH14-B1d — STACKCHANGE: per-role request timeouts cannot cover a full-context prefill.** [non-inference] (filed 2026-10-04, · done when: stack-change package (config diff, rollback, verification steps) is filed and ratified or rejected by the operator [owner: S3]
+    - 2026-12-07 operator decision: held/bundled for single post-v11 + Qwen4 stack-change package. [no-belief: operator-decision]
     workspace-ec, from the B1 review) Item: [`docs/design/ufh14-b1-timeout-stackchange-item-20261003.md`](../../docs/design/ufh14-b1-timeout-stackchange-item-20261003.md)
     (durable copy of `/mnt/raid0/llm/tmp/ufh14-b1-20261003/orch/STACKCHANGE-ITEM.md`). Recommendation: **Option A** —
     the role value becomes the decode SLA (values unchanged, registry COMMENT-only changes) and `resolve_timeout` adds
@@ -751,6 +754,7 @@ Retired ROOT publication custody: `/mnt/raid0/llm/tmp/codex-ni-root-legacy-retir
         · class: inference
         · inputs: `repos/epyc-orchestrator/src/features.py` `repos/epyc-orchestrator/orchestration/runtime_flags.spec.yaml` `repos/epyc-orchestrator/src/graph/helpers.py` `repos/epyc-orchestrator/src/api/routes/chat_pipeline/repl_executor.py` `repos/epyc-inference-research/data/c26-campaign-20261130/UFH14-B1E-PROVISIONAL-PRIMITIVE.json` `handoffs/active/harness-program.md`
   - [ ] **UFH14-B4j — stack change: `--no-cache-idle-slots` on :8083, as a PFX-SEL-1 field.** [non-inference] (filed 2026-10-04, · done when: stack-change package (config diff, rollback, verification steps) is filed and ratified or rejected by the operator [owner: S3]
+    - 2026-12-07 operator decision: held/bundled for single post-v11 + Qwen4 stack-change package. [no-belief: operator-decision]
     workspace-ec, from B4i) Make `cache_idle_slots: false` a `prefix_cache_selection` field for :8083 (design §3.8),
     and ship it in ONE package together with KVU-16f's `-b 512 -ub 512` once that A/B is done
     (`kv-unified-stack-rollout.md`). The package must state the pool-full behaviour with idle contexts resident:
