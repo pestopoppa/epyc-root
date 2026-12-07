@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 12,
       "oldest_advance": "2026-12-03",
-      "open": 186
+      "open": 185
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -1898,22 +1898,22 @@
       "closed_in_file": 59,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 8,
-        "churn_7d": 52,
+        "churn_48h": 9,
+        "churn_7d": 53,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 8,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 8,
-          "ticked": 32,
+          "ticked": 33,
           "transferred_folded": 12
         },
-        "closed_48h": 8,
-        "closed_7d": 32,
+        "closed_48h": 9,
+        "closed_7d": 33,
         "followup_48h": 0,
         "followup_7d": 19,
         "intake_48h": 8,
@@ -1921,6 +1921,15 @@
         "open_followup_backed": 73,
         "open_intake_backed": 15,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": "HARNESS-QWEN4-SAMPLER-AB-1",
+            "kind": "ticked",
+            "sha": "d4e27a70958686c6b3f2d224cba12196c1441882",
+            "text": "[inference] Run a paired sampler A/B on the Qwen4 slot through our own harness: temperature 1.0,\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -1982,15 +1991,6 @@
             "kind": "ticked",
             "sha": "8e2c89401aaa837bcbc0ef3561ac7472bd9cfcde",
             "text": "[inference] Preflight the local harness-adapter pilot on our stack before any RL step: (a) a <=2\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-06",
-            "dest": null,
-            "id": "HARNESS-ADAPTER-ADOPT-ARTIFACT-AUDIT-1",
-            "kind": "ticked",
-            "sha": "85753031ff7fd82844141fa4eedd6177c9e653ae",
-            "text": "[non-inference] Audit the published harness-adapter artifacts before any adopt decision: from th\u2026",
             "window_48h": true
           }
         ],
@@ -2109,8 +2109,8 @@
     "kernel-champion-and-promotion.md": {
       "archived_closed": 336,
       "blocked": 0,
-      "closed": 366,
-      "closed_in_file": 30,
+      "closed": 367,
+      "closed_in_file": 31,
       "guarded": 0,
       "inflow": {
         "churn_48h": 8,
@@ -2133,7 +2133,7 @@
         "followup_7d": 4,
         "intake_48h": 8,
         "intake_7d": 8,
-        "open_followup_backed": 10,
+        "open_followup_backed": 9,
         "open_intake_backed": 2,
         "recent_churns": [
           {
@@ -2296,7 +2296,7 @@
         ]
       },
       "last_advanced": "2026-12-07",
-      "open": 12,
+      "open": 11,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
