@@ -213,8 +213,8 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-07T11:58:28Z",
-  "head_sha": "557f4d518a327c9f3daa3db2d23645678e2128a8",
+  "generated_at": "2026-12-07T12:05:40Z",
+  "head_sha": "42e0abf8d0ef5fc38310fb8b60977f9003ff33e9",
   "inflow_summary": {
     "churn_48h": 41,
     "churn_7d": 814,
@@ -4619,9 +4619,9 @@
       "blocked_by": [
         "RTG-09"
       ],
-      "closed": 332,
-      "closed_in_file": 52,
-      "dispatchable": 94,
+      "closed": 333,
+      "closed_in_file": 53,
+      "dispatchable": 93,
       "domain": "user-facing-harness",
       "guarded": 0,
       "handoff": "harness-program.md",
@@ -4647,7 +4647,7 @@
         "followup_7d": 19,
         "intake_48h": 8,
         "intake_7d": 24,
-        "open_followup_backed": 76,
+        "open_followup_backed": 75,
         "open_intake_backed": 19,
         "recent_churns": [
           {
@@ -4824,7 +4824,7 @@
       },
       "last_advanced": "2026-12-07",
       "next_action": "CODEMODE-AB-V2 r2 -> CODEMODE-REL-FLIP -> CM-2/CM-4/CM-5 (CM-3, CODEMODE-GUARDS/EFFECT closed); CM-COMPACT Step 2; DATAFILTER-8B",
-      "open": 95,
+      "open": 94,
       "priority": 0.9364,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-usage-prov1-r4-20261025: harness fix: validation result is FAIL (g",
