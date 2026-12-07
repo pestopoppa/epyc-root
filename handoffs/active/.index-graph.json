@@ -213,8 +213,8 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-07T22:07:23Z",
-  "head_sha": "b0b55359058578d13d5335822bcf256f9fdc0be1",
+  "generated_at": "2026-12-07T22:09:34Z",
+  "head_sha": "8795d0afc8d50ac9c8e1d4b1fdb2e72862a08778",
   "inflow_summary": {
     "churn_48h": 78,
     "churn_7d": 834,
@@ -259,9 +259,9 @@
       "archived_closed": 134,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 159,
-      "closed_in_file": 25,
-      "dispatchable": 30,
+      "closed": 160,
+      "closed_in_file": 26,
+      "dispatchable": 29,
       "domain": "research-evaluation",
       "guarded": 0,
       "handoff": "model-evaluation-queue.md",
@@ -288,7 +288,7 @@
         "intake_48h": 2,
         "intake_7d": 7,
         "open_followup_backed": 20,
-        "open_intake_backed": 11,
+        "open_intake_backed": 10,
         "recent_churns": [
           {
             "date": "2026-12-07",
@@ -425,7 +425,7 @@
       },
       "last_advanced": "2026-12-07",
       "next_action": "Run untruncated 4k/8k MI210 Inkling-2-Mini IQ3_S quality, INK2-INKBLOT-ART/SLOTS & AMSB-C390-1",
-      "open": 31,
+      "open": 30,
       "priority": 0.8208,
       "priority_basis": {
         "basis": "T6 inference-ready best open item (I): AMS-TCAP-1 \u2014 A/B a thinking-on effort mode for architect_general with ThinkingCap-Qwen3.8-",

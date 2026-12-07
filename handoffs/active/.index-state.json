@@ -16,7 +16,7 @@
       "blocked": 1,
       "handoffs": 3,
       "oldest_advance": "2026-12-07",
-      "open": 81
+      "open": 80
     },
     "reviewer-control-plane-index.md": {
       "blocked": 0,
@@ -2904,8 +2904,8 @@
     "model-evaluation-queue.md": {
       "archived_closed": 134,
       "blocked": 1,
-      "closed": 159,
-      "closed_in_file": 25,
+      "closed": 160,
+      "closed_in_file": 26,
       "frozen": 1,
       "guarded": 0,
       "inflow": {
@@ -2930,7 +2930,7 @@
         "intake_48h": 2,
         "intake_7d": 7,
         "open_followup_backed": 20,
-        "open_intake_backed": 11,
+        "open_intake_backed": 10,
         "recent_churns": [
           {
             "date": "2026-12-07",
@@ -3066,7 +3066,7 @@
         ]
       },
       "last_advanced": "2026-12-07",
-      "open": 30,
+      "open": 29,
       "owner_index": "research-evaluation-index.md",
       "prune": {
         "blocker": "open-tasks",
