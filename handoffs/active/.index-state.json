@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 12,
       "oldest_advance": "2026-12-03",
-      "open": 193
+      "open": 192
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -1722,22 +1722,22 @@
       "closed_in_file": 28,
       "guarded": 1,
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 24,
+        "churn_48h": 4,
+        "churn_7d": 25,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 24,
+          "ticked": 25,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 24,
+        "closed_48h": 4,
+        "closed_7d": 25,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -1745,6 +1745,15 @@
         "open_followup_backed": 21,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": "EV-23",
+            "kind": "ticked",
+            "sha": "fa6fa1e547288d37b777f480bd4412b5535b1c3e",
+            "text": "`BUILD-semantics-serving-integration` \u2014 wire CP1/CP2/CP3 (reducer/authority/escalation \u2014 already\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -1806,15 +1815,6 @@
             "kind": "ticked",
             "sha": "356c5f75db40cc344fc59f1f21e50f96b6cfa572",
             "text": "EV-10b \u2014 Surrogate-verifier scoring for leak-constrained tasks (adopt CoEvoSkills pattern). Wher\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "356c5f75db40cc344fc59f1f21e50f96b6cfa572",
-            "text": "EV-16 (S3-EV-02) \u2014 judge-validity gate before AUTOPILOT_RUBRIC_JUDGE_ROLES is enabled for any ru\u2026",
             "window_48h": false
           }
         ],
@@ -3147,8 +3147,8 @@
     "quantization-and-low-bit.md": {
       "archived_closed": 72,
       "blocked": 0,
-      "closed": 112,
-      "closed_in_file": 40,
+      "closed": 113,
+      "closed_in_file": 41,
       "guarded": 0,
       "inflow": {
         "churn_48h": 3,
@@ -3171,7 +3171,7 @@
         "followup_7d": 0,
         "intake_48h": 5,
         "intake_7d": 10,
-        "open_followup_backed": 15,
+        "open_followup_backed": 14,
         "open_intake_backed": 5,
         "recent_churns": [
           {
@@ -3297,7 +3297,7 @@
         ]
       },
       "last_advanced": "2026-12-07",
-      "open": 20,
+      "open": 19,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",

@@ -213,25 +213,25 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-07T14:45:46Z",
-  "head_sha": "6c8c7ea69a157228b1fd3d6cdc7702d577dc9c39",
+  "generated_at": "2026-12-07T14:47:36Z",
+  "head_sha": "fa6fa1e547288d37b777f480bd4412b5535b1c3e",
   "inflow_summary": {
-    "churn_48h": 52,
-    "churn_7d": 809,
+    "churn_48h": 53,
+    "churn_7d": 810,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 52,
+      "ticked": 53,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 118,
-      "ticked": 648,
+      "ticked": 649,
       "transferred_folded": 43
     },
-    "closed_48h": 52,
-    "closed_7d": 648,
+    "closed_48h": 53,
+    "closed_7d": 649,
     "followup_48h": 0,
     "followup_7d": 86,
     "intake_48h": 55,
@@ -727,22 +727,22 @@
       "handoff": "eval-tower-program.md",
       "id": "EVL-14",
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 24,
+        "churn_48h": 4,
+        "churn_7d": 25,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 24,
+          "ticked": 25,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 24,
+        "closed_48h": 4,
+        "closed_7d": 25,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -750,6 +750,15 @@
         "open_followup_backed": 21,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": "EV-23",
+            "kind": "ticked",
+            "sha": "fa6fa1e547288d37b777f480bd4412b5535b1c3e",
+            "text": "`BUILD-semantics-serving-integration` \u2014 wire CP1/CP2/CP3 (reducer/authority/escalation \u2014 already\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -811,15 +820,6 @@
             "kind": "ticked",
             "sha": "356c5f75db40cc344fc59f1f21e50f96b6cfa572",
             "text": "EV-10b \u2014 Surrogate-verifier scoring for leak-constrained tasks (adopt CoEvoSkills pattern). Wher\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "356c5f75db40cc344fc59f1f21e50f96b6cfa572",
-            "text": "EV-16 (S3-EV-02) \u2014 judge-validity gate before AUTOPILOT_RUBRIC_JUDGE_ROLES is enabled for any ru\u2026",
             "window_48h": false
           }
         ],
@@ -2364,9 +2364,9 @@
       "archived_closed": 72,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 112,
-      "closed_in_file": 40,
-      "dispatchable": 20,
+      "closed": 113,
+      "closed_in_file": 41,
+      "dispatchable": 19,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "quantization-and-low-bit.md",
@@ -2392,7 +2392,7 @@
         "followup_7d": 0,
         "intake_48h": 5,
         "intake_7d": 10,
-        "open_followup_backed": 15,
+        "open_followup_backed": 14,
         "open_intake_backed": 5,
         "recent_churns": [
           {
@@ -2519,7 +2519,7 @@
       },
       "last_advanced": "2026-12-07",
       "next_action": "Run EXL3-LB1b-C23, EXL3-4 MFMA, GGUF-RECIPE-REFTRACES & static K-mean subtraction implementation",
-      "open": 20,
+      "open": 19,
       "priority": 0.8382,
       "priority_basis": {
         "basis": "T6 inference-ready best open item (I): EXL3-6c5 \u2014 full-model window (main session, memory/CPU heavy). Load + greedy smoke, then s",
