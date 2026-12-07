@@ -28,7 +28,7 @@
       "blocked": 8,
       "handoffs": 9,
       "oldest_advance": "2026-12-01",
-      "open": 296
+      "open": 295
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -1537,8 +1537,8 @@
     "engineering-hygiene-backlog.md": {
       "archived_closed": 317,
       "blocked": 0,
-      "closed": 372,
-      "closed_in_file": 55,
+      "closed": 373,
+      "closed_in_file": 56,
       "guarded": 0,
       "inflow": {
         "churn_48h": 5,
@@ -1562,7 +1562,7 @@
         "intake_48h": 6,
         "intake_7d": 7,
         "open_followup_backed": 23,
-        "open_intake_backed": 1,
+        "open_intake_backed": 0,
         "recent_churns": [
           {
             "date": "2026-12-07",
@@ -1695,7 +1695,7 @@
         ]
       },
       "last_advanced": "2026-12-07",
-      "open": 24,
+      "open": 23,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
