@@ -213,25 +213,25 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-07T12:24:59Z",
-  "head_sha": "a028cbb4d4faa5e53c18be098c61d8e74a1c58c1",
+  "generated_at": "2026-12-07T12:34:02Z",
+  "head_sha": "6d0d5d28eb0c35cda2a214e4c30d6554695e3ed4",
   "inflow_summary": {
-    "churn_48h": 42,
-    "churn_7d": 815,
+    "churn_48h": 43,
+    "churn_7d": 816,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 42,
+      "ticked": 43,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 118,
-      "ticked": 654,
+      "ticked": 655,
       "transferred_folded": 43
     },
-    "closed_48h": 42,
-    "closed_7d": 654,
+    "closed_48h": 43,
+    "closed_7d": 655,
     "followup_48h": 0,
     "followup_7d": 86,
     "intake_48h": 55,
@@ -2363,7 +2363,7 @@
       "track": "conversation stack (speech)"
     },
     {
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 72,
       "blocked": 0,
       "blocked_by": [],
@@ -2375,22 +2375,22 @@
       "handoff": "quantization-and-low-bit.md",
       "id": "INF-80",
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 35,
+        "churn_48h": 2,
+        "churn_7d": 36,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 34,
+          "ticked": 35,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 34,
+        "closed_48h": 2,
+        "closed_7d": 35,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 5,
@@ -2398,6 +2398,15 @@
         "open_followup_backed": 16,
         "open_intake_backed": 5,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": "GGUF-RECIPE-REFTRACES",
+            "kind": "ticked",
+            "sha": "6d0d5d28eb0c35cda2a214e4c30d6554695e3ed4",
+            "text": "[inference] Generate and freeze held-out reference traces from the original served model (search\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-06",
             "dest": null,
@@ -2460,15 +2469,6 @@
             "sha": "728a480705eab4fb40dbd02d464b35071c95dd86",
             "text": "[non-inference] Extend the closed KVQ-KMEAN-SIM-1 simulation and quant-loader gate suite with: (\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": "T2-POST1129-TRELLIS",
-            "kind": "ticked",
-            "sha": "bc703ac4e7f3add837bccff03cc397254c8bd2d0",
-            "text": "[inference] Re-evaluate `IQ4_KT` trellis quantization vs `Q4_K_M` and `IQ4_NL` in `/mnt/raid0/ll\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -2520,7 +2520,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-06",
+      "last_advanced": "2026-12-07",
       "next_action": "Run EXL3-LB1b-C23, EXL3-4 MFMA, GGUF-RECIPE-REFTRACES & static K-mean subtraction implementation",
       "open": 21,
       "priority": 0.8382,
