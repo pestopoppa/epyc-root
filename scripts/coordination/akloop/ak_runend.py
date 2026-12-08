@@ -319,15 +319,16 @@ def census_inbox(rid: str, *, kernel_rnd: str | None = None, state: str = CENSUS
 
 def handle(rid: str, flags: str = FLAGS, *, dry_run: bool = False, runend_run=subprocess.run,
            lineage=lineage_generate, notify_mod=None, census=census_update, inbox=None, state: str | None = None,
-           gates=None) -> dict:
+           gates=None, auto_file_gated: bool = False) -> dict:
     man = manifest(flags, rid)
     rep: dict = {"row": rid}
     hs = harness_strike_check(flags, rid, man, dry_run=dry_run, notify_mod=notify_mod)
     if hs:
         rep["harness_strike"] = hs
-    if rid.startswith("akc-") and hs:
+    eligible_auto_file = rid.startswith("akc-") or (auto_file_gated and rid.startswith(("ak-", "akx-")))
+    if eligible_auto_file and hs:
         rep["filed"] = f"held: harness strike ({hs}) - not filed as a result"
-    elif rid.startswith("akc-"):
+    elif eligible_auto_file:
         argv = [sys.executable, RUNEND, rid, "--gate-eval", "--file"]
         if dry_run:
             rep["filed"] = "dry-run: " + " ".join(argv[1:])
@@ -437,8 +438,11 @@ def main(argv=None) -> int:
     ap.add_argument("--flags", default=FLAGS)
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--auto-file-gated", action="store_true",
+                    default=os.environ.get("AK_AUTO_FILE_GATED") == "1",
+                    help="AKPL-P1: also attempt 0-LLM runend --gate-eval --file on policy-decided ak-*/akx-* rows")
     a = ap.parse_args(argv)
-    rep = handle(a.row, a.flags, dry_run=a.dry_run)
+    rep = handle(a.row, a.flags, dry_run=a.dry_run, auto_file_gated=a.auto_file_gated)
     print(json.dumps(rep, indent=1) if a.json else line(rep))
     return 0
 

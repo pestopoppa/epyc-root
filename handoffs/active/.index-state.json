@@ -28,7 +28,7 @@
       "blocked": 6,
       "handoffs": 9,
       "oldest_advance": "2026-12-03",
-      "open": 274
+      "open": 272
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -772,33 +772,42 @@
     "churn-pipeline.md": {
       "archived_closed": 102,
       "blocked": 0,
-      "closed": 133,
-      "closed_in_file": 31,
+      "closed": 135,
+      "closed_in_file": 33,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 21,
+        "churn_48h": 4,
+        "churn_7d": 22,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 7,
-          "ticked": 11,
+          "ticked": 12,
           "transferred_folded": 3
         },
-        "closed_48h": 2,
-        "closed_7d": 11,
+        "closed_48h": 3,
+        "closed_7d": 12,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 0,
         "intake_7d": 0,
-        "open_followup_backed": 14,
+        "open_followup_backed": 12,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": "HITL-R9-BOUNDARY-PROMPT",
+            "kind": "ticked",
+            "sha": "a69781323ebc52c3f4866b7a6fe67866b6d560ca",
+            "text": "[non-inference] REPORT.md R9: add the standing \"file results, update handoffs, wrap-up, review u\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -861,15 +870,6 @@
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "1 half-cleaned worktree dir remains: /mnt/raid0/llm/worktrees/noninf-20260924/ (scratch dirs evl\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "transferred_folded",
-            "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
-            "text": "Dirty/unlanded trees under tmp/ and autokernel/ never processed by the reclaim.",
-            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -905,7 +905,7 @@
       },
       "last_advanced": "2026-12-08",
       "needs_owner": 1,
-      "open": 15,
+      "open": 13,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3461,7 +3461,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 4,
-        "churn_7d": 16,
+        "churn_7d": 15,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
@@ -3471,11 +3471,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 13,
+          "ticked": 12,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 13,
+        "closed_7d": 12,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -3777,7 +3777,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 11,
+        "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3787,11 +3787,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 11,
+          "ticked": 10,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 11,
+        "closed_7d": 10,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -3895,7 +3895,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 2,
-        "churn_7d": 10,
+        "churn_7d": 9,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3905,11 +3905,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 9,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "closed_48h": 2,
-        "closed_7d": 9,
+        "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -4226,7 +4226,7 @@
   "retired_inflows": [
     {
       "churn_48h": 0,
-      "churn_7d": 24,
+      "churn_7d": 23,
       "churn_breakdown_48h": {
         "completed_archive": 0,
         "removed_declined": 0,
@@ -4236,11 +4236,11 @@
       "churn_breakdown_7d": {
         "completed_archive": 0,
         "removed_declined": 2,
-        "ticked": 21,
+        "ticked": 20,
         "transferred_folded": 1
       },
       "closed_48h": 0,
-      "closed_7d": 21,
+      "closed_7d": 20,
       "followup_48h": 0,
       "followup_7d": 2,
       "intake_48h": 0,

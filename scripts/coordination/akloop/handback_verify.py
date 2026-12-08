@@ -36,7 +36,7 @@ CLAIM_PATTERNS = [
     ("published", re.compile(rf"\bpublished\s+(?P<id>{ID})", re.I)),
     ("smoke_pass", re.compile(rf"\bsmoke\s+pass(?:ed)?\s+(?:for\s+)?(?P<id>{ID})", re.I)),
     ("filed", re.compile(rf"\bfiled\s+(?P<id>{ID})", re.I)),
-    ("ticked", re.compile(rf"\bticked\s+(?P<tid>[A-Za-z0-9][\w\-:.]+)\s+in\s+(?P<file>\S+)", re.I)),
+    ("ticked", re.compile(r"\bticked\s+(?P<tid>[A-Za-z0-9][\w\-:.]+)\s+in\s+(?P<file>\S+)", re.I)),
     ("built", re.compile(r"\bbuilt\s+(?P<lib>\S+)\s+with\s+(?P<symbol>[\w.\-]+)", re.I)),
     ("branch_contains", re.compile(rf"\bbranch\s+(?P<branch>[\w./\-]+)\s+contains\s+(?P<sha>{SHA})", re.I)),
     ("tests", re.compile(r"\btests?\s+(?:passed|pass)\b[:\s]*(?:log\s+(?P<log>\S+))?(?:\s*cmd\s+(?P<cmd>.+))?", re.I)),
@@ -77,8 +77,9 @@ def load_claims(path):
 
 
 class Ctx:
-    def __init__(self, repo=DEFAULT_REPO, flags=LIVE_FLAGS, rerun=False, fetch=False, remote_ref="origin/main"):
+    def __init__(self, repo=DEFAULT_REPO, flags=LIVE_FLAGS, rerun=False, fetch=False, remote_ref="origin/main", require_belief_tag=False):
         self.repo, self.flags, self.rerun, self.fetch, self.remote_ref = repo, flags, rerun, fetch, remote_ref
+        self.require_belief_tag = require_belief_tag  # Post-2026-11-29 Vidya quarantine: default False
         self._fetched = False
 
     def git(self, *a):
@@ -107,7 +108,7 @@ def check_pushed(c, x):
     rc, out, err = x.git("branch", "-r", "--contains", c["sha"])
     if rc != 0:
         return _res(False, f"sha {c['sha']} unknown to repo: {err.strip()[:120]}")
-    if x.remote_ref not in [l.strip() for l in out.splitlines()]:
+    if x.remote_ref not in [ln.strip() for ln in out.splitlines()]:
         return _res(False, f"{c['sha']} is not on {x.remote_ref}", f"git branch -r --contains {c['sha']}")
     if c.get("branch"):
         rc, out, _ = x.git("cherry", x.remote_ref, c["branch"])
@@ -149,7 +150,7 @@ def check_smoke_pass(c, x):
     lo = os.path.join(d, "launcher.out")
     try:
         with open(lo, errors="replace") as f:
-            lines = [l for l in f if re.match(r"==== dry run (PASS|FAIL)", l)]
+            lines = [ln for ln in f if re.match(r"==== dry run (PASS|FAIL)", ln)]
     except OSError:
         return _res(False, f"cannot read {lo}")
     if not lines or not lines[-1].startswith("==== dry run PASS"):
@@ -197,9 +198,9 @@ def check_ticked(c, x):
     for n, line in enumerate(out.splitlines(), 1):
         if c["id"] in line:
             if re.search(r"\[x\]", line, re.I):
-                if re.search(r"\[(?:no-)?belief:", line):
-                    return _res(True, f"{c['file']}:{n} is [x] with a belief tag", f"git show {x.remote_ref}:{c['file']}")
-                return _res(False, f"{c['file']}:{n} is [x] but has no belief tag")
+                if x.require_belief_tag and not re.search(r"\[(?:no-)?belief:", line):
+                    return _res(False, f"{c['file']}:{n} is [x] but has no legacy belief tag")
+                return _res(True, f"{c['file']}:{n} is [x]", f"git show {x.remote_ref}:{c['file']}")
             return _res(False, f"{c['file']}:{n} mentions {c['id']} but is not [x]")
     return _res(False, f"{c['id']} not found in {x.remote_ref}:{c['file']}")
 

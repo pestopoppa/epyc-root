@@ -10,6 +10,7 @@
 #                                 rowflow.py alerts --ack <key>, else it escalates to pipeline-mgmt after 15 min
 # --gate-eval: on ENDED, also draft <rowdir>/verdict.json with the deterministic gate evaluator
 #   (runend.py <id> --gate-eval, AKPL-P1) and append `gate=<verdict>` to the event line.
+# --auto-file: --gate-eval plus filing of policy-decided verdicts; ak-*/akx-* file via ak_runend.py --auto-file-gated.
 # AK chain / fold rows (akc-*, c<N>-fold-*, c<N>-composite-*), always: akloop/ak_runend.py files the gate_eval verdict
 #   (runend --gate-eval --file, zero LLM turns), classifies the RESULT (P5) routing harness failures to the pipeline,
 #   and regenerates the P4 lineage after a composite; its one line is appended as `ak=[...]` (AKPL-P3).
@@ -19,12 +20,12 @@
 #   watch_rows.sh --owner autokernel --ack 'ENDED <id>'
 set -euo pipefail
 FLAGS=/mnt/raid0/llm/tmp/compute-flags
-OWNER="" INTERVAL=60 QMAX=600 IDLE_PCT=5 IDLE_N=3 ONCE=0 ACK="" SINCE="" GATE_EVAL=0
+OWNER="" INTERVAL=60 QMAX=600 IDLE_PCT=5 IDLE_N=3 ONCE=0 ACK="" SINCE="" GATE_EVAL=0 AUTO_FILE=0
 while [ $# -gt 0 ]; do
   case "$1" in
     --owner) OWNER=$2; shift 2;; --interval) INTERVAL=$2; shift 2;; --queued-max) QMAX=$2; shift 2;;
     --idle-pct) IDLE_PCT=$2; shift 2;; --idle-n) IDLE_N=$2; shift 2;; --once) ONCE=1; shift;;
-    --ack) ACK=$2; shift 2;; --gate-eval) GATE_EVAL=1; shift;; --flags) FLAGS=$2; shift 2;; --since) SINCE=$2; shift 2;;
+    --ack) ACK=$2; shift 2;; --gate-eval) GATE_EVAL=1; shift;; --auto-file) GATE_EVAL=1; AUTO_FILE=1; shift;; --flags) FLAGS=$2; shift 2;; --since) SINCE=$2; shift 2;;
     *) echo "unknown arg $1" >&2; exit 2;;
   esac
 done
@@ -128,16 +129,23 @@ scan() {
           ak=$(python3 "$AKLOOP/ak_runend.py" "$id" --flags "$FLAGS" 2>&1 | tail -n 1 | cut -c1-240 || true)
           reason="$reason ak=[$ak]";;
         ak-*|akx-*)
-          # plain AK rows: the same zero-LLM hook (failclass, census, inbox) AND the gate-eval draft the `*)` arm gave them
-          ak=$(python3 "$AKLOOP/ak_runend.py" "$id" --flags "$FLAGS" 2>&1 | tail -n 1 | cut -c1-240 || true)
+          # plain AK rows: the same zero-LLM hook (failclass, census, inbox) AND the gate-eval draft the `*)` arm gave them.
+          # --auto-file files ONLY inside ak_runend (--auto-file-gated), so its harness-strike hold is never bypassed.
+          akargs=()
+          [ "$AUTO_FILE" = 1 ] && akargs=(--auto-file-gated)
+          ak=$(python3 "$AKLOOP/ak_runend.py" "$id" --flags "$FLAGS" ${akargs[@]+"${akargs[@]}"} 2>&1 | tail -n 1 | cut -c1-240 || true)
           reason="$reason ak=[$ak]"
-          if [ "$GATE_EVAL" = 1 ]; then
+          if [ "$GATE_EVAL" = 1 ] && [ "$AUTO_FILE" = 0 ]; then
             gv=$(python3 "$(dirname "$0")/runend.py" "$id" --gate-eval 2>&1 | tail -n 1 | cut -c1-160 || true)
             reason="$reason gate=[$gv]"
           fi;;
         *)
           if [ "$GATE_EVAL" = 1 ]; then
-            gv=$(python3 "$(dirname "$0")/runend.py" "$id" --gate-eval 2>&1 | tail -n 1 | cut -c1-160 || true)
+            if [ "$AUTO_FILE" = 1 ]; then
+              gv=$(python3 "$(dirname "$0")/runend.py" "$id" --gate-eval --file --owner "$OWNER" 2>&1 | tail -n 1 | cut -c1-160 || true)
+            else
+              gv=$(python3 "$(dirname "$0")/runend.py" "$id" --gate-eval 2>&1 | tail -n 1 | cut -c1-160 || true)
+            fi
             reason="$reason gate=[$gv]"
           fi;;
       esac

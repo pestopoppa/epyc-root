@@ -172,11 +172,27 @@ def successor(row: str, flags: str = FLAGS) -> str | None:
         return None
 
 
+def _manifest_path(row: str, flags: str | None = None) -> str | None:
+    flags = FLAGS if flags is None else flags   # call-time read, not bound at def time
+    for sub in ("ready", os.path.join("ready", ".withdrawn")):
+        p = os.path.join(flags, sub, f"{row}.json")
+        if os.path.isfile(p):
+            return p
+    return None
+
+
 def gate_eval_draft(row: str, kernel_rnd: str = RESEARCH_KERNEL_RND) -> dict:
-    """verdict.json draft from autokernel.loop.gate_eval (pure, deterministic). Raises on evaluator failure."""
+    """verdict.json draft from akpl_p1_gate_evaluator (or loop.gate_eval fallback), 0 LLM turns."""
     res = os.path.join(row_dir(row), "out", "RESULT.json")
     ep = os.path.join(FLAGS, "grants", f"{row}.ended")
-    cmd = [sys.executable, "-m", "autokernel.loop.gate_eval", res, "--row", row]
+    p1_mod = os.path.join(kernel_rnd, "autokernel", "history_replay", "akpl_p1_gate_evaluator.py")
+    mp = _manifest_path(row)
+    if os.path.isfile(p1_mod):
+        cmd = [sys.executable, "-m", "autokernel.history_replay.akpl_p1_gate_evaluator", "--result", res, "--row", row]
+        if mp:
+            cmd += ["--manifest", mp]
+    else:
+        cmd = [sys.executable, "-m", "autokernel.loop.gate_eval", res, "--row", row]
     if os.path.exists(ep) and not complete_result(row):   # complete RESULT: rc is not evidence of "no result"
         cmd += ["--ended", ep]
     succ = successor(row)
@@ -186,7 +202,7 @@ def gate_eval_draft(row: str, kernel_rnd: str = RESEARCH_KERNEL_RND) -> dict:
     g = json.loads(out)
     return {"verdict": g["filed_verdict"], "rationale": f"gate_eval {g['gate_id']} ({g['verdict']}): {g['rationale']}",
             "native_verdict": g.get("native_verdict") or "", "answer": g["verdict"], "gate_eval": g,
-            "drafted_by": "gate_eval", "policy_decided": bool(g.get("policy_decided")),
+            "drafted_by": "gate_eval", "policy_decided": bool(g.get("policy_decided")), "llm_turns": 0,
             "superseded_by": g.get("successor"), "filed_by": "runend --gate-eval (policy-decided, 0 LLM turns)"}
 
 
