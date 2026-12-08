@@ -158,27 +158,27 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-08T01:49:35Z",
-  "head_sha": "1274a1b366c0e3d1a4b113d68b9f9b30331aeed8",
+  "generated_at": "2026-12-08T01:56:31Z",
+  "head_sha": "63c2e94f1116f0cf1d8eec776278a1ce8b6672ac",
   "inflow_summary": {
-    "churn_48h": 96,
-    "churn_7d": 836,
+    "churn_48h": 99,
+    "churn_7d": 839,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 11,
-      "ticked": 85,
+      "ticked": 88,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 129,
-      "ticked": 664,
+      "ticked": 667,
       "transferred_folded": 43
     },
-    "closed_48h": 85,
-    "closed_7d": 664,
-    "followup_48h": 0,
-    "followup_7d": 86,
+    "closed_48h": 88,
+    "closed_7d": 667,
+    "followup_48h": 1,
+    "followup_7d": 87,
     "intake_48h": 55,
     "intake_7d": 128,
     "retired_churn_48h": [],
@@ -854,9 +854,9 @@
       "archived_closed": 1269,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 1333,
-      "closed_in_file": 64,
-      "dispatchable": 3,
+      "closed": 1334,
+      "closed_in_file": 65,
+      "dispatchable": 2,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "autokernel-loop.md",
@@ -883,7 +883,7 @@
         "intake_48h": 1,
         "intake_7d": 3,
         "open_followup_backed": 1,
-        "open_intake_backed": 2,
+        "open_intake_backed": 1,
         "recent_churns": [
           {
             "date": "2026-12-07",
@@ -992,8 +992,8 @@
         ]
       },
       "last_advanced": "2026-12-07",
-      "next_action": "Rebase AK-GAP-1-STOCH-ACCEPT, run AK-Q38FN-SERVED-CENSUS whole-host; operator decision on MI210-BATCH-INVARIANCE-PROBE-1",
-      "open": 3,
+      "next_action": "Rebase AK-GAP-1-STOCH-ACCEPT onto champion & run AK-Q38FN-SERVED-CENSUS whole-host",
+      "open": 2,
       "priority": 0.896,
       "priority_basis": {
         "basis": "T5 inference-ready best open item (I): AK-HR-2.2 \u2014 compare the next DS41/Q38FN campaign's keep yield, repeat-null and abstain rat",
@@ -1126,29 +1126,38 @@
       "handoff": "speculative-decoding.md",
       "id": "INF-50",
       "inflow": {
-        "churn_48h": 13,
-        "churn_7d": 46,
+        "churn_48h": 14,
+        "churn_7d": 47,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 8,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 8,
-          "ticked": 38,
+          "ticked": 39,
           "transferred_folded": 0
         },
-        "closed_48h": 8,
-        "closed_7d": 38,
-        "followup_48h": 0,
-        "followup_7d": 0,
+        "closed_48h": 9,
+        "closed_7d": 39,
+        "followup_48h": 1,
+        "followup_7d": 1,
         "intake_48h": 6,
         "intake_7d": 16,
         "open_followup_backed": 1,
         "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": "DTREE-GDN-BATCH",
+            "kind": "ticked",
+            "sha": "703421c6ff7af72fa1a899bf277059f38edfd4b2",
+            "text": "[inference] Build the batched tree GATED_DELTA_NET (one state read/write per layer over all tree\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -1211,18 +1220,19 @@
             "sha": "b4fad5ed9cdf5df65ae413059bd0b3ec158a3bfe",
             "text": "[non-inference] Replay the CAFE-1-SERVED-T A3B MTP per-token probability captures offline throug\u2026",
             "window_48h": true
-          },
+          }
+        ],
+        "recent_followups": [
           {
-            "date": "2026-12-07",
-            "dest": null,
-            "id": "SPEC-SUFFIX-V5-PORTABLE-ARM-1",
-            "kind": "ticked",
-            "sha": "f469d0c1b205b5bc52cd6003201ff75f1de439a2",
-            "text": "[inference] Benchmark a clean-room portable SuffixDrafter-v5-style longest-suffix cursor arm (st\u2026",
+            "date": "2026-12-08",
+            "id": "SPEC-GRAM-DSPARK",
+            "intakes": [],
+            "title": "[inference] SPEC-GRAM.1 part (2), draft-dspark arm: same JSON-schema request class, driver and P\u2026",
+            "ts": "2026-12-08T01:51:01+00:00",
+            "via": "handoffs: apply 2026-12-08 operator rulings (DTREE-GDN-B",
             "window_48h": true
           }
         ],
-        "recent_followups": [],
         "recent_intakes": [
           {
             "date": "2026-12-07",
@@ -3983,41 +3993,59 @@
       "track": "non inference backlog"
     },
     {
-      "age_days": 7,
+      "age_days": 0,
       "archived_closed": 380,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 388,
-      "closed_in_file": 8,
-      "dispatchable": 10,
+      "closed": 389,
+      "closed_in_file": 9,
+      "dispatchable": 9,
       "domain": "routing-and-optimization",
       "guarded": 0,
       "handoff": "coordination-and-churn-pipeline.md",
       "id": "RTG-34",
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 4,
+        "churn_48h": 2,
+        "churn_7d": 6,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 3,
+          "ticked": 5,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 3,
+        "closed_48h": 2,
+        "closed_7d": 5,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 1,
-        "open_followup_backed": 8,
+        "open_followup_backed": 7,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": "PM-SHARED-CLONE-SYNC",
+            "kind": "ticked",
+            "sha": "703421c6ff7af72fa1a899bf277059f38edfd4b2",
+            "text": "[operator-decision] Operator approves syncing the /workspace shared clone (230 behind origin/mai\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": "PM-SCRATCH-PINS-DRIFT",
+            "kind": "ticked",
+            "sha": "703421c6ff7af72fa1a899bf277059f38edfd4b2",
+            "text": "[operator-decision] Operator decides whether to remove the destructive_scratch_pins.json sha dri\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-01",
             "dest": null,
@@ -4068,9 +4096,9 @@
           }
         ]
       },
-      "last_advanced": "2026-12-01",
+      "last_advanced": "2026-12-08",
       "next_action": "S3 non-inference sweep: PM-AKAUDIT-B1-B14, PM-REAPER-RULES, PM-WORKTREE-DISK-RECLAIM-1, PM-SINGLE-DEPLOY-LOOP, PM-STALE-ROW-SWEEP",
-      "open": 10,
+      "open": 9,
       "priority": 0.711,
       "priority_basis": {
         "basis": "T6 inference-ready best open item (I): R9 \u2014 replay-eligibility screen at queue admission (M1/M3). *Enforcement DONE",

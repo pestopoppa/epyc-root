@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 12,
       "oldest_advance": "2026-12-03",
-      "open": 173
+      "open": 172
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -27,8 +27,8 @@
     "routing-and-optimization-index.md": {
       "blocked": 7,
       "handoffs": 9,
-      "oldest_advance": "2026-12-01",
-      "open": 285
+      "oldest_advance": "2026-12-03",
+      "open": 284
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -364,8 +364,8 @@
     "autokernel-loop.md": {
       "archived_closed": 1269,
       "blocked": 0,
-      "closed": 1333,
-      "closed_in_file": 64,
+      "closed": 1334,
+      "closed_in_file": 65,
       "guarded": 0,
       "inflow": {
         "churn_48h": 2,
@@ -389,7 +389,7 @@
         "intake_48h": 1,
         "intake_7d": 3,
         "open_followup_backed": 1,
-        "open_intake_backed": 2,
+        "open_intake_backed": 1,
         "recent_churns": [
           {
             "date": "2026-12-07",
@@ -498,7 +498,7 @@
         ]
       },
       "last_advanced": "2026-12-07",
-      "open": 3,
+      "open": 2,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1069,33 +1069,51 @@
     "coordination-and-churn-pipeline.md": {
       "archived_closed": 380,
       "blocked": 0,
-      "closed": 388,
-      "closed_in_file": 8,
+      "closed": 389,
+      "closed_in_file": 9,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 4,
+        "churn_48h": 2,
+        "churn_7d": 6,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 3,
+          "ticked": 5,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 3,
+        "closed_48h": 2,
+        "closed_7d": 5,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 1,
-        "open_followup_backed": 8,
+        "open_followup_backed": 7,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": "PM-SHARED-CLONE-SYNC",
+            "kind": "ticked",
+            "sha": "703421c6ff7af72fa1a899bf277059f38edfd4b2",
+            "text": "[operator-decision] Operator approves syncing the /workspace shared clone (230 behind origin/mai\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": "PM-SCRATCH-PINS-DRIFT",
+            "kind": "ticked",
+            "sha": "703421c6ff7af72fa1a899bf277059f38edfd4b2",
+            "text": "[operator-decision] Operator decides whether to remove the destructive_scratch_pins.json sha dri\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-01",
             "dest": null,
@@ -1146,9 +1164,9 @@
           }
         ]
       },
-      "last_advanced": "2026-12-01",
-      "needs_owner": 3,
-      "open": 10,
+      "last_advanced": "2026-12-08",
+      "needs_owner": 2,
+      "open": 9,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3573,29 +3591,38 @@
       "closed_in_file": 47,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 13,
-        "churn_7d": 46,
+        "churn_48h": 14,
+        "churn_7d": 47,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 8,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 8,
-          "ticked": 38,
+          "ticked": 39,
           "transferred_folded": 0
         },
-        "closed_48h": 8,
-        "closed_7d": 38,
-        "followup_48h": 0,
-        "followup_7d": 0,
+        "closed_48h": 9,
+        "closed_7d": 39,
+        "followup_48h": 1,
+        "followup_7d": 1,
         "intake_48h": 6,
         "intake_7d": 16,
         "open_followup_backed": 1,
         "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": "DTREE-GDN-BATCH",
+            "kind": "ticked",
+            "sha": "703421c6ff7af72fa1a899bf277059f38edfd4b2",
+            "text": "[inference] Build the batched tree GATED_DELTA_NET (one state read/write per layer over all tree\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -3658,18 +3685,19 @@
             "sha": "b4fad5ed9cdf5df65ae413059bd0b3ec158a3bfe",
             "text": "[non-inference] Replay the CAFE-1-SERVED-T A3B MTP per-token probability captures offline throug\u2026",
             "window_48h": true
-          },
+          }
+        ],
+        "recent_followups": [
           {
-            "date": "2026-12-07",
-            "dest": null,
-            "id": "SPEC-SUFFIX-V5-PORTABLE-ARM-1",
-            "kind": "ticked",
-            "sha": "f469d0c1b205b5bc52cd6003201ff75f1de439a2",
-            "text": "[inference] Benchmark a clean-room portable SuffixDrafter-v5-style longest-suffix cursor arm (st\u2026",
+            "date": "2026-12-08",
+            "id": "SPEC-GRAM-DSPARK",
+            "intakes": [],
+            "title": "[inference] SPEC-GRAM.1 part (2), draft-dspark arm: same JSON-schema request class, driver and P\u2026",
+            "ts": "2026-12-08T01:51:01+00:00",
+            "via": "handoffs: apply 2026-12-08 operator rulings (DTREE-GDN-B",
             "window_48h": true
           }
         ],
-        "recent_followups": [],
         "recent_intakes": [
           {
             "date": "2026-12-07",
@@ -4408,7 +4436,7 @@
       "id": "INF-06",
       "index": "inference-research-index.md",
       "line": 15,
-      "next_action": "Rebase AK-GAP-1-STOCH-ACCEPT, run AK-Q38FN-SERVED-CENSUS whole-host; operator decision on MI210-BATCH-INVARIANCE-PROBE-1",
+      "next_action": "Rebase AK-GAP-1-STOCH-ACCEPT onto champion & run AK-Q38FN-SERVED-CENSUS whole-host",
       "track": "autokernel research loop"
     },
     "INF-45": {

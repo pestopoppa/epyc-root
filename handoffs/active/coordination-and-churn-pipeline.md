@@ -122,7 +122,7 @@
 ## Track: fleet-fanout-measurement
 
 ### Fleet Fan-Out Measurement — per-subagent timing collector + failure grading
-- [ ] **FM-4 — Success/failure oracle.** Blocking prerequisite for FM-2 Stage 2 and for any accuracy-side
+- [x] **FM-4 — Success/failure oracle.** ✅ 2026-12-08 CLOSED NO-GO (operator ruling: pre-registered 2026-12-03 `< 10` records NO-GO stop rule tripped, required belief carrier quarantined under `vidya-belief-quarantine`, and zero active handoffs reference `FM-4`/`FM-2`) [no-belief: operator-ruling-nogo]. Blocking prerequisite for FM-2 Stage 2 and for any accuracy-side
   A/B. Derive a machine-readable per-session verdict (task exit status, gate result, git outcome) —
   neither corpus carries one today.
       · class: inference
