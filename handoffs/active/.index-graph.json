@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-08T15:30:31Z",
-  "head_sha": "0b3f87312f389bd00a1b6c7730ec1c10ba66a089",
+  "generated_at": "2026-12-08T15:35:08Z",
+  "head_sha": "20edede39fc8ce5f82b2eb3c36939bc14426a0e4",
   "inflow_summary": {
-    "churn_48h": 165,
-    "churn_7d": 678,
+    "churn_48h": 168,
+    "churn_7d": 681,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 16,
-      "ticked": 143,
+      "ticked": 146,
       "transferred_folded": 6
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 121,
-      "ticked": 508,
+      "ticked": 511,
       "transferred_folded": 49
     },
-    "closed_48h": 143,
-    "closed_7d": 508,
+    "closed_48h": 146,
+    "closed_7d": 511,
     "followup_48h": 2,
     "followup_7d": 83,
     "intake_48h": 79,
@@ -1149,22 +1149,22 @@
       "handoff": "speculative-decoding.md",
       "id": "INF-50",
       "inflow": {
-        "churn_48h": 24,
-        "churn_7d": 49,
+        "churn_48h": 25,
+        "churn_7d": 50,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 14,
+          "ticked": 15,
           "transferred_folded": 5
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 8,
-          "ticked": 36,
+          "ticked": 37,
           "transferred_folded": 5
         },
-        "closed_48h": 14,
-        "closed_7d": 36,
+        "closed_48h": 15,
+        "closed_7d": 37,
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 16,
@@ -1172,6 +1172,15 @@
         "open_followup_backed": 2,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "20edede39fc8ce5f82b2eb3c36939bc14426a0e4",
+            "text": "CAFE-4 \u2014 rollback harness with an MTP verify-batch mode (REBUILD R3). Port examples/rs-rollback \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -1233,15 +1242,6 @@
             "kind": "transferred_folded",
             "sha": "ee910bb143aee0d813a2a7994e17d0d273e71b8d",
             "text": "[non-inference] Colab Ultra 20x Immediate Queue #3: Fit a trained top-16 candidate-lattice re-se\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": "QWEN4-FLASHHEAD-OFFLINE-SCREEN-1",
-            "kind": "ticked",
-            "sha": "5970c4adcd9ad658179ce1cbd770559668f10a06",
-            "text": "[non-inference] Run an offline draft-head cluster-containment screen on saved Qwen4 draft hidden\u2026",
             "window_48h": true
           }
         ],
@@ -1597,22 +1597,22 @@
       "handoff": "kernel-champion-and-promotion.md",
       "id": "INF-65",
       "inflow": {
-        "churn_48h": 14,
-        "churn_7d": 28,
+        "churn_48h": 15,
+        "churn_7d": 29,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 14,
+          "ticked": 15,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 25,
+          "ticked": 26,
           "transferred_folded": 0
         },
-        "closed_48h": 14,
-        "closed_7d": 25,
+        "closed_48h": 15,
+        "closed_7d": 26,
         "followup_48h": 0,
         "followup_7d": 4,
         "intake_48h": 11,
@@ -1620,6 +1620,15 @@
         "open_followup_backed": 6,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": "KLD-LONG-HORIZON-2K-DRIFT-GATE-1",
+            "kind": "ticked",
+            "sha": "20edede39fc8ce5f82b2eb3c36939bc14426a0e4",
+            "text": "[inference] Measure paired short (24-128 tok) vs long-horizon (2,048+ tok) mean/max KLD on MI210\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -1681,15 +1690,6 @@
             "kind": "ticked",
             "sha": "e37aafe84142beb2cd368009f4664c3fcf36085a",
             "text": "[non-inference] Make operator ratify scripts print a commit command that names only paths that d\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-07",
-            "dest": null,
-            "id": "QWEN4-UBATCH-AND-BF16-MMVF-AUDIT-1",
-            "kind": "ticked",
-            "sha": "749e43289a2d3ecbeb20f6b864f8d82af16e94e6",
-            "text": "[inference] Run a frozen-prompt Qwen4-35B-A3B -ub sensitivity matrix with A/A repeat runs on MI2\u2026",
             "window_48h": true
           }
         ],
@@ -4543,22 +4543,22 @@
       "handoff": "kv-cache-program.md",
       "id": "RTG-58",
       "inflow": {
-        "churn_48h": 11,
-        "churn_7d": 73,
+        "churn_48h": 12,
+        "churn_7d": 74,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 11,
+          "ticked": 12,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 11,
-          "ticked": 53,
+          "ticked": 54,
           "transferred_folded": 9
         },
-        "closed_48h": 11,
-        "closed_7d": 53,
+        "closed_48h": 12,
+        "closed_7d": 54,
         "followup_48h": 0,
         "followup_7d": 9,
         "intake_48h": 3,
@@ -4566,6 +4566,15 @@
         "open_followup_backed": 28,
         "open_intake_backed": 9,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "20edede39fc8ce5f82b2eb3c36939bc14426a0e4",
+            "text": "KPF-RS-1 \u2014 Recurrent-state hash conformance after checkpoint restore and fork (intake-2574#recor\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -4627,15 +4636,6 @@
             "kind": "ticked",
             "sha": "90db73d41d5fce94b438122e751beecc0a7d6842",
             "text": "KVU-LB1 \u2014 CPU FP16 V-accumulator follow-through from the upstream reading: attach our reduced re\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-07",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "b4fad5ed9cdf5df65ae413059bd0b3ec158a3bfe",
-            "text": "KVU-1a \u2014 opencode limit (N-3). [non-inference] Apply patches/opencode-OPERATOR-ACK-limit.patch (\u2026",
             "window_48h": true
           }
         ],
