@@ -155,7 +155,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 9,
-        "churn_7d": 55,
+        "churn_7d": 54,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -165,11 +165,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 43,
+          "ticked": 42,
           "transferred_folded": 9
         },
         "closed_48h": 9,
-        "closed_7d": 43,
+        "closed_7d": 42,
         "followup_48h": 0,
         "followup_7d": 9,
         "intake_48h": 6,
@@ -1395,7 +1395,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 104,
+        "churn_7d": 100,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1404,12 +1404,12 @@
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 53,
-          "ticked": 51,
+          "removed_declined": 52,
+          "ticked": 48,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 51,
+        "closed_7d": 48,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -3179,7 +3179,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 12,
-        "churn_7d": 24,
+        "churn_7d": 23,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3189,11 +3189,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 23,
+          "ticked": 22,
           "transferred_folded": 0
         },
         "closed_48h": 12,
-        "closed_7d": 23,
+        "closed_7d": 22,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 6,
@@ -3777,7 +3777,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 2,
-        "churn_7d": 8,
+        "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3787,11 +3787,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 8,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "closed_48h": 2,
-        "closed_7d": 8,
+        "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -3860,15 +3860,6 @@
             "kind": "ticked",
             "sha": "ef82794315937928ce7e278c26f5bf165579ea32",
             "text": "CS-45.2 \u2014 interruption-script spec for CS-4 set 5 and one metric table mapping FD-Bench and Full\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-01",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "7f910def6c67eb13d63e82656eb2948819c35c16",
-            "text": "CS-43.3 \u2014 GGML_BACKEND / ABI launcher audit for an upstream-based qwentts candidate (zero comput\u2026",
             "window_48h": false
           }
         ],
@@ -4221,7 +4212,7 @@
   "retired_inflows": [
     {
       "churn_48h": 0,
-      "churn_7d": 17,
+      "churn_7d": 16,
       "churn_breakdown_48h": {
         "completed_archive": 0,
         "removed_declined": 0,
@@ -4231,11 +4222,11 @@
       "churn_breakdown_7d": {
         "completed_archive": 0,
         "removed_declined": 1,
-        "ticked": 15,
+        "ticked": 14,
         "transferred_folded": 1
       },
       "closed_48h": 0,
-      "closed_7d": 15,
+      "closed_7d": 14,
       "followup_48h": 0,
       "followup_7d": 2,
       "intake_48h": 0,
