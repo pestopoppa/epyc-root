@@ -158,8 +158,8 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-08T00:11:30Z",
-  "head_sha": "f51add3225122e50f82f39a51d60e70d095c37e7",
+  "generated_at": "2026-12-08T00:14:15Z",
+  "head_sha": "69812e9386f34986d076cbe5bf932d0889b31acf",
   "inflow_summary": {
     "churn_48h": 93,
     "churn_7d": 846,
@@ -2309,9 +2309,9 @@
       "archived_closed": 72,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 117,
-      "closed_in_file": 45,
-      "dispatchable": 15,
+      "closed": 118,
+      "closed_in_file": 46,
+      "dispatchable": 14,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "quantization-and-low-bit.md",
@@ -2337,7 +2337,7 @@
         "followup_7d": 0,
         "intake_48h": 5,
         "intake_7d": 10,
-        "open_followup_backed": 11,
+        "open_followup_backed": 10,
         "open_intake_backed": 4,
         "recent_churns": [
           {
@@ -2464,7 +2464,7 @@
       },
       "last_advanced": "2026-12-07",
       "next_action": "Run EXL3-LB1b-C23, EXL3-4 MFMA, GGUF-RECIPE-REFTRACES & static K-mean subtraction implementation",
-      "open": 15,
+      "open": 14,
       "priority": 0.8382,
       "priority_basis": {
         "basis": "T6 inference-ready best open item (I): EXL3-6c5 \u2014 full-model window (main session, memory/CPU heavy). Load + greedy smoke, then s",
