@@ -188,15 +188,15 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-08T21:29:18Z",
-  "head_sha": "96c9af6b116566d841b15e9bc0c869ac6d678295",
+  "generated_at": "2026-12-08T21:35:14Z",
+  "head_sha": "bce5f59dfcf26f1a4d80efd55e7c848828ae8f46",
   "inflow_summary": {
-    "churn_48h": 183,
+    "churn_48h": 182,
     "churn_7d": 645,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 21,
-      "ticked": 156,
+      "ticked": 155,
       "transferred_folded": 6
     },
     "churn_breakdown_7d": {
@@ -205,7 +205,7 @@
       "ticked": 475,
       "transferred_folded": 49
     },
-    "closed_48h": 156,
+    "closed_48h": 155,
     "closed_7d": 475,
     "followup_48h": 2,
     "followup_7d": 83,
@@ -1549,12 +1549,12 @@
       "handoff": "kernel-champion-and-promotion.md",
       "id": "INF-65",
       "inflow": {
-        "churn_48h": 14,
+        "churn_48h": 13,
         "churn_7d": 23,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 14,
+          "ticked": 13,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1563,7 +1563,7 @@
           "ticked": 21,
           "transferred_folded": 0
         },
-        "closed_48h": 14,
+        "closed_48h": 13,
         "closed_7d": 21,
         "followup_48h": 0,
         "followup_7d": 4,
@@ -3989,7 +3989,7 @@
       "id": "RTG-22",
       "inflow": {
         "churn_48h": 8,
-        "churn_7d": 39,
+        "churn_7d": 38,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
@@ -3999,11 +3999,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 34,
+          "ticked": 33,
           "transferred_folded": 0
         },
         "closed_48h": 5,
-        "closed_7d": 34,
+        "closed_7d": 33,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -4482,7 +4482,7 @@
       "id": "RTG-58",
       "inflow": {
         "churn_48h": 17,
-        "churn_7d": 75,
+        "churn_7d": 76,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -4492,11 +4492,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 11,
-          "ticked": 55,
+          "ticked": 56,
           "transferred_folded": 9
         },
         "closed_48h": 17,
-        "closed_7d": 55,
+        "closed_7d": 56,
         "followup_48h": 0,
         "followup_7d": 9,
         "intake_48h": 1,
@@ -4504,6 +4504,15 @@
         "open_followup_backed": 22,
         "open_intake_backed": 9,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "bce5f59dfcf26f1a4d80efd55e7c848828ae8f46",
+            "text": "HYBRID-PREFIX-REUSE \u2014 make multi-turn prefix caching actually hit on hybrid (GDN/recurrent) prod\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -4565,15 +4574,6 @@
             "kind": "ticked",
             "sha": "0c9f7bd67faf23063b1fd37fd5d608cb33a2c7cd",
             "text": "KPF-30: measure the mixed-block fraction. [inference] Add a debug counter to KVU-19a's block-liv\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "0c9f7bd67faf23063b1fd37fd5d608cb33a2c7cd",
-            "text": "KPF-32: affine allocator. [inference] In find_slot (llama-kv-cache.cpp:901-1075), give each sequ\u2026",
             "window_48h": true
           }
         ],
