@@ -188,8 +188,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-08T22:22:46Z",
-  "head_sha": "14ba96633b744db2a0442ac91c86a4a812af7e4d",
+  "generated_at": "2026-12-08T22:32:43Z",
+  "head_sha": "c4241c76daac7feb10f4738ca461eb2e18251d98",
   "inflow_summary": {
     "churn_48h": 178,
     "churn_7d": 633,
@@ -207,8 +207,8 @@
     },
     "closed_48h": 151,
     "closed_7d": 463,
-    "followup_48h": 2,
-    "followup_7d": 83,
+    "followup_48h": 3,
+    "followup_7d": 84,
     "intake_48h": 41,
     "intake_7d": 139,
     "retired_churn_48h": [],
@@ -2320,15 +2320,15 @@
       "archived_closed": 72,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 123,
-      "closed_in_file": 51,
-      "dispatchable": 10,
+      "closed": 124,
+      "closed_in_file": 52,
+      "dispatchable": 9,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 3,
-        "inference_gated": 5,
+        "inference_gated": 4,
         "operator_gated": 2
       },
       "guarded": 0,
@@ -2355,7 +2355,7 @@
         "followup_7d": 0,
         "intake_48h": 3,
         "intake_7d": 10,
-        "open_followup_backed": 7,
+        "open_followup_backed": 6,
         "open_intake_backed": 3,
         "recent_churns": [
           {
@@ -2482,7 +2482,7 @@
       },
       "last_advanced": "2026-12-08",
       "next_action": "Run EXL3-LB1b-C23, EXL3-4 MFMA, GGUF-RECIPE-REFTRACES & static K-mean subtraction implementation",
-      "open": 10,
+      "open": 9,
       "priority": 0.7857,
       "priority_basis": {
         "basis": "T6 inference-ready best open item (I): EXL3-6c5 \u2014 full-model window (main session, memory/CPU heavy). Load + greedy smoke, then s",
@@ -2917,8 +2917,8 @@
         },
         "closed_48h": 1,
         "closed_7d": 3,
-        "followup_48h": 0,
-        "followup_7d": 29,
+        "followup_48h": 1,
+        "followup_7d": 30,
         "intake_48h": 0,
         "intake_7d": 0,
         "open_followup_backed": 27,
@@ -2954,6 +2954,15 @@
         ],
         "recent_followups": [
           {
+            "date": "2026-12-08",
+            "id": "AMD-UP-CPU-BASE-1",
+            "intakes": [],
+            "title": "[inference] Run paired `P-UPSTREAM-CPU-1` unmodified-upstream CPU baseline (`origin/master@0a590\u2026",
+            "ts": "2026-12-08T22:23:17+00:00",
+            "via": "docs(strategy): file Fable 5.2 sparring review, 195-flag",
+            "window_48h": true
+          },
+          {
             "date": "2026-12-04",
             "id": null,
             "intakes": [],
@@ -2985,15 +2994,6 @@
             "id": null,
             "intakes": [],
             "title": "AMD-UP-3 \u2014 library / runtime / compiler scout: inspect current CK, hipBLASLt, ROCm Systems, Trit\u2026",
-            "ts": "2026-12-04T14:17:44+00:00",
-            "via": "handoffs(INF-88): AMD upstream contribution handoff, ind",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-04",
-            "id": null,
-            "intakes": [],
-            "title": "AMD-UP-4 \u2014 measurement and license reviewer: review candidate provenance and measurement suffici\u2026",
             "ts": "2026-12-04T14:17:44+00:00",
             "via": "handoffs(INF-88): AMD upstream contribution handoff, ind",
             "window_48h": false
