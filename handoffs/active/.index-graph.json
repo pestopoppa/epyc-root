@@ -188,11 +188,11 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-08T20:39:39Z",
-  "head_sha": "aaa27860008992bc639d08cdb9034c790cfd88df",
+  "generated_at": "2026-12-08T20:49:09Z",
+  "head_sha": "ea49645499bfd3725fb010c353014eda21b2b9f2",
   "inflow_summary": {
     "churn_48h": 181,
-    "churn_7d": 648,
+    "churn_7d": 644,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 20,
@@ -202,11 +202,11 @@
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 120,
-      "ticked": 479,
+      "ticked": 475,
       "transferred_folded": 49
     },
     "closed_48h": 155,
-    "closed_7d": 479,
+    "closed_7d": 475,
     "followup_48h": 2,
     "followup_7d": 83,
     "intake_48h": 41,
@@ -1339,7 +1339,7 @@
       "id": "INF-59",
       "inflow": {
         "churn_48h": 9,
-        "churn_7d": 24,
+        "churn_7d": 23,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1349,11 +1349,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 12,
+          "ticked": 11,
           "transferred_folded": 10
         },
         "closed_48h": 8,
-        "closed_7d": 12,
+        "closed_7d": 11,
         "followup_48h": 0,
         "followup_7d": 7,
         "intake_48h": 5,
@@ -4009,7 +4009,7 @@
       "id": "RTG-22",
       "inflow": {
         "churn_48h": 8,
-        "churn_7d": 43,
+        "churn_7d": 40,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
@@ -4019,11 +4019,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 38,
+          "ticked": 35,
           "transferred_folded": 0
         },
         "closed_48h": 5,
-        "closed_7d": 38,
+        "closed_7d": 35,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
