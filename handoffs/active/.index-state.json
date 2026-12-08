@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-03",
-      "open": 173
+      "open": 172
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -155,7 +155,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 9,
-        "churn_7d": 52,
+        "churn_7d": 50,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -165,11 +165,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 40,
+          "ticked": 38,
           "transferred_folded": 9
         },
         "closed_48h": 9,
-        "closed_7d": 40,
+        "closed_7d": 38,
         "followup_48h": 0,
         "followup_7d": 9,
         "intake_48h": 6,
@@ -1394,22 +1394,22 @@
       "closed_in_file": 113,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 96,
+        "churn_48h": 2,
+        "churn_7d": 97,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 52,
-          "ticked": 44,
+          "ticked": 45,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 44,
+        "closed_48h": 2,
+        "closed_7d": 45,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -1417,6 +1417,15 @@
         "open_followup_backed": 5,
         "open_intake_backed": 9,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": "C24-CPUSHARE-IDLE-GAP-AND-SYNC-PROBE-1",
+            "kind": "ticked",
+            "sha": "198937c110d8531132697d74e5de3d520693a319",
+            "text": "[inference] Add a CPU idle-gap control and host-device sync-overhead timing break-out to C24-MOE\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -1478,15 +1487,6 @@
             "kind": "ticked",
             "sha": "f82514e25ed30e518dd13d23f4b58174207ac1ac",
             "text": "[non-inference] Repair the confirmed live SpecFit depth-4 unreachability bug (`epyc-llama@32a68f\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": "DS41-W-10",
-            "kind": "removed_declined",
-            "sha": "b8f56e0f0d99e98f1d004f4794173092abe8ec88",
-            "text": "DS41-B3 \u2014 Engram: a custom FP8-row get_rows plus dequant op for the I8-packed",
             "window_48h": false
           }
         ],
@@ -1575,7 +1575,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 8,
-        "churn_7d": 52,
+        "churn_7d": 51,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
@@ -1585,11 +1585,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 47,
+          "ticked": 46,
           "transferred_folded": 0
         },
         "closed_48h": 7,
-        "closed_7d": 47,
+        "closed_7d": 46,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 6,
@@ -2130,33 +2130,42 @@
     "kernel-champion-and-promotion.md": {
       "archived_closed": 336,
       "blocked": 0,
-      "closed": 371,
-      "closed_in_file": 35,
+      "closed": 372,
+      "closed_in_file": 36,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 12,
-        "churn_7d": 26,
+        "churn_48h": 13,
+        "churn_7d": 27,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 12,
+          "ticked": 13,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 23,
+          "ticked": 24,
           "transferred_folded": 0
         },
-        "closed_48h": 12,
-        "closed_7d": 23,
+        "closed_48h": 13,
+        "closed_7d": 24,
         "followup_48h": 0,
         "followup_7d": 4,
         "intake_48h": 11,
         "intake_7d": 11,
-        "open_followup_backed": 8,
+        "open_followup_backed": 7,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": "QWEN4-LMHEAD-CS-AND-PLE-PROBE-1",
+            "kind": "ticked",
+            "sha": "198937c110d8531132697d74e5de3d520693a319",
+            "text": "[inference] Run a bounded MI210 + Zen 5 feasibility screen of (a) exact Cauchy-Schwarz row-norm \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -2218,15 +2227,6 @@
             "kind": "ticked",
             "sha": "96083a391637305bc84bc95a2aa7068149dcca1d",
             "text": "[inference] Port merged llama.cpp PR #32867 GCN/CDNA DPP warp_prefix_inclusive_sum (row_shr 1/2/\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-07",
-            "dest": null,
-            "id": "HIP-MMVQ-MMQ-GFX90A-CROSSOVER-1",
-            "kind": "ticked",
-            "sha": "906f114350e27d20db87d6bc03c521bbc8c65fd1",
-            "text": "[inference] Measure the per-type MMVQ-versus-MMQ crossover on MI210 gfx90a for Q8_0, IQ4_XS and \u2026",
             "window_48h": true
           }
         ],
@@ -2317,7 +2317,7 @@
         ]
       },
       "last_advanced": "2026-12-08",
-      "open": 10,
+      "open": 9,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2788,7 +2788,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 10,
+        "churn_7d": 9,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2798,11 +2798,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 10,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 10,
+        "closed_7d": 9,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -3594,7 +3594,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 23,
-        "churn_7d": 49,
+        "churn_7d": 48,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 5,
@@ -3604,11 +3604,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 8,
-          "ticked": 36,
+          "ticked": 35,
           "transferred_folded": 5
         },
         "closed_48h": 13,
-        "closed_7d": 36,
+        "closed_7d": 35,
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 16,
