@@ -2372,22 +2372,22 @@
       "closed_in_file": 86,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 14,
-        "churn_7d": 72,
+        "churn_48h": 15,
+        "churn_7d": 73,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 14,
+          "ticked": 15,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 11,
-          "ticked": 52,
+          "ticked": 53,
           "transferred_folded": 9
         },
-        "closed_48h": 14,
-        "closed_7d": 52,
+        "closed_48h": 15,
+        "closed_7d": 53,
         "followup_48h": 0,
         "followup_7d": 9,
         "intake_48h": 1,
@@ -2395,6 +2395,15 @@
         "open_followup_backed": 25,
         "open_intake_backed": 9,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "f980f9f0e00ce03b5fb16cac1652adab2f444420",
+            "text": "KPF-41: port. [inference] Model: none for source, build and model-free fixture prerequisites; ta\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -2456,15 +2465,6 @@
             "kind": "ticked",
             "sha": "28f8e473e554143c91de80580d988e225fa19e11",
             "text": "KPF-13.1 \u2014 drafter restore vs re-prefill A/B at the fork point. [inference] On the P1 build with\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "190d78306016bd5962c0f912be662b6822755a1b",
-            "text": "KPF-17: tests. [inference] Model: Qwen3.5-0.8B Q8 for the partial-restore conformance, with sour\u2026",
             "window_48h": true
           }
         ],

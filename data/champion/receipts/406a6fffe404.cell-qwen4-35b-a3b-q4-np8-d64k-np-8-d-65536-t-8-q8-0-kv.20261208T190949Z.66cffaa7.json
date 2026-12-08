@@ -1,0 +1,16 @@
+{
+  "schema": "epyc.champion.receipt.v1",
+  "tree": "llama.cpp",
+  "commit": "406a6fffe40403571a3e5508acc3a066bfa7504f",
+  "recorded_at": "2026-12-08T19:09:49Z",
+  "evidence": "epyc-inference-research@2d7e65e2d:data/wave38-20261208/wave38_champion_headline_abba_406a6fffe_vs_0a183dfc.json",
+  "kind": "cell",
+  "model": "Qwen4-35B-A3B",
+  "quant": "Q8_0",
+  "surface": "gpu",
+  "shape": "q4_np8_d64k np=8 d=65536 t=8 q8_0-KV",
+  "metric": "aggregate decode tok/s",
+  "baseline": 356.02,
+  "baseline_label": "champion-0a183dfce",
+  "candidate": 346.86
+}

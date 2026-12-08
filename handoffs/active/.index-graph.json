@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-08T19:03:13Z",
-  "head_sha": "4b36974889a750b6e66d442895ade1d34729523d",
+  "generated_at": "2026-12-08T19:10:19Z",
+  "head_sha": "f980f9f0e00ce03b5fb16cac1652adab2f444420",
   "inflow_summary": {
-    "churn_48h": 181,
-    "churn_7d": 655,
+    "churn_48h": 182,
+    "churn_7d": 656,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 20,
-      "ticked": 155,
+      "ticked": 156,
       "transferred_folded": 6
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 121,
-      "ticked": 485,
+      "ticked": 486,
       "transferred_folded": 49
     },
-    "closed_48h": 155,
-    "closed_7d": 485,
+    "closed_48h": 156,
+    "closed_7d": 486,
     "followup_48h": 2,
     "followup_7d": 83,
     "intake_48h": 43,
@@ -4525,22 +4525,22 @@
       "handoff": "kv-cache-program.md",
       "id": "RTG-58",
       "inflow": {
-        "churn_48h": 14,
-        "churn_7d": 72,
+        "churn_48h": 15,
+        "churn_7d": 73,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 14,
+          "ticked": 15,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 11,
-          "ticked": 52,
+          "ticked": 53,
           "transferred_folded": 9
         },
-        "closed_48h": 14,
-        "closed_7d": 52,
+        "closed_48h": 15,
+        "closed_7d": 53,
         "followup_48h": 0,
         "followup_7d": 9,
         "intake_48h": 1,
@@ -4548,6 +4548,15 @@
         "open_followup_backed": 25,
         "open_intake_backed": 9,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "f980f9f0e00ce03b5fb16cac1652adab2f444420",
+            "text": "KPF-41: port. [inference] Model: none for source, build and model-free fixture prerequisites; ta\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -4609,15 +4618,6 @@
             "kind": "ticked",
             "sha": "28f8e473e554143c91de80580d988e225fa19e11",
             "text": "KPF-13.1 \u2014 drafter restore vs re-prefill A/B at the fork point. [inference] On the P1 build with\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "190d78306016bd5962c0f912be662b6822755a1b",
-            "text": "KPF-17: tests. [inference] Model: Qwen3.5-0.8B Q8 for the partial-restore conformance, with sour\u2026",
             "window_48h": true
           }
         ],

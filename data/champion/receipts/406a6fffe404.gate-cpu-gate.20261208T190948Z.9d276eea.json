@@ -1,0 +1,11 @@
+{
+  "schema": "epyc.champion.receipt.v1",
+  "tree": "llama.cpp",
+  "commit": "406a6fffe40403571a3e5508acc3a066bfa7504f",
+  "recorded_at": "2026-12-08T19:09:48Z",
+  "evidence": "epyc-inference-research@16debe7ea:data/wave38-20261208/W38-406A6FFFE-CPU-GATE-PASS.json",
+  "kind": "gate",
+  "gate": "cpu-gate",
+  "status": "pass",
+  "detail": "S2 Zen 5 CPU Gate 1 PASS co-sign: 4/4 CPU-only linkage (0 HIP/ROCm symbols), 15/15 unit suite (test-k31-ea-server-reclaim 145,958 checks, test-kshift-probe, test-cafe3-controller, test-kpf-rs1-state-hash), P8 PASS, 8,765/8,765 CPU TBO PASS, 4/4 greedy bit-exact parity vs 0a183dfce"
+}

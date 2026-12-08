@@ -1,0 +1,11 @@
+{
+  "schema": "epyc.champion.receipt.v1",
+  "tree": "llama.cpp",
+  "commit": "406a6fffe40403571a3e5508acc3a066bfa7504f",
+  "recorded_at": "2026-12-08T19:09:48Z",
+  "evidence": "epyc-inference-research@ee6f468d9:data/wave38-20261208/noreg_vs_v11_wave38_406a6fffe.json",
+  "kind": "gate",
+  "gate": "no-regression",
+  "status": "pass",
+  "detail": "MI210 Gate 2 12/12 PASS vs frozen v11/W2 (0.992x..3.542x; q4_mixed 3.542x, q4_np8_d32k 1.389x, q4_pp2048 1.361x, q4_np8_d1k 1.326x) + MI210 12-Cell Headline ABBA vs 0a183dfce EIR@2d7e65e2d (12/12 OK, 4/4 d1k + d32k/d64k bit-exact, 0 regressions) + S2 6/6 CPU ABBA 0 regressions EIR@16debe7ea"
+}
