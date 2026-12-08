@@ -24,7 +24,7 @@
 | INF-45 | numa placement and contention program | [numa-placement-and-contention.md](numa-placement-and-contention.md) | Run POST1129-NUMA-TOPOLOGY Q38FN/A3B 96T sweep; update placement rules in contention_matrix.yaml | — |
 | INF-50 | speculative decoding mtp refresh | [speculative-decoding.md](speculative-decoding.md) | S2: run approved 27B target-precision control (then delete BF16) & SPEC-GRAM-DSPARK; S1/S2: fix CAFE-4 tol & DF2-EXL3 serving | — |
 | INF-59 | yarn context extension research | [long-context-program.md](long-context-program.md) | Run YARN-NATIVE-WINDOW-GATE; then the REPL-EMB-A7 file + bounded-read probe (harness-program.md); ≥256k YaRN parked until C8-1 | — |
-| INF-89 | colab ultra 20x training program | [colab-training-program.md](colab-training-program.md) | Run Month-1 Immediate Queue: PHOTON-KV (post-INF59-LUX), DF2-BLOCK16 (1h sweep), SELECTOR-FIT (4-12h) | INF-50, INF-59 |
+| INF-89 | colab ultra 20x training program | [colab-training-program.md](colab-training-program.md) | Target Qwen4-35B-A3B for BLOCK16 (1h) & SELECTOR-FIT; PHOTON-KV 1-2h smoke only until Qwen4-27B | INF-50, INF-59 |
 
 ## Rows (generated)
 

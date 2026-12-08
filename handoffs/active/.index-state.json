@@ -2577,22 +2577,22 @@
       "closed_in_file": 13,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 21,
+        "churn_48h": 7,
+        "churn_7d": 22,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 1
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 9,
+          "ticked": 10,
           "transferred_folded": 10
         },
-        "closed_48h": 5,
-        "closed_7d": 9,
+        "closed_48h": 6,
+        "closed_7d": 10,
         "followup_48h": 0,
         "followup_7d": 7,
         "intake_48h": 6,
@@ -2600,6 +2600,15 @@
         "open_followup_backed": 26,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "b398c5acf20f097cfdb85807f8b47b600a27ee5f",
+            "text": "S8-c recency reservation (third S8 axis) [inference]: add keep_recent / recency_ratio to llama_k\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -2661,15 +2670,6 @@
             "kind": "transferred_folded",
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "[owner: autokernel (operator handover 2026-11-10; was main-inf22, closed); re-scoped to champion\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
-            "text": "YARN-CPU-512k-RESUME \u2014 make the CY2 continuation resumable: chunked prefill (~64K tokens) with s\u2026",
             "window_48h": false
           }
         ],
@@ -4501,7 +4501,7 @@
       "id": "INF-89",
       "index": "inference-research-index.md",
       "line": 27,
-      "next_action": "Run Month-1 Immediate Queue: PHOTON-KV (post-INF59-LUX), DF2-BLOCK16 (1h sweep), SELECTOR-FIT (4-12h)",
+      "next_action": "Target Qwen4-35B-A3B for BLOCK16 (1h) & SELECTOR-FIT; PHOTON-KV 1-2h smoke only until Qwen4-27B",
       "track": "colab ultra 20x training program"
     },
     "PIP-04": {
