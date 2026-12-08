@@ -1307,6 +1307,21 @@ _INFERENCE_WAIT = re.compile(
 _NO_INFERENCE = re.compile(r"\bnon-inference\b|\bzero[- ](?:compute|inference)\b|\bdoable now\b|"
                            r"\bdesign work\b|\bcode-only\b", re.I)
 
+# Narrow runtime acceptance phrases, including checkpoint tails on otherwise offline work.
+_RUNTIME_ACCEPTANCE = re.compile(
+    r"\bpending\b[^;]{0,100}?\b(?:inference (?:a/b|eval)|live (?:paired|delegation)|"
+    r"prospective[^;]{0,60}?traffic)\b|"
+    r"\bstays open until live stack captures accrue\b|\brequires live local inference\b|"
+    r"\ba/b on the eval tower\b|\bafter real traffic accumulates\b|"
+    r"\bat the next api reload\b|\benable capture at reload and validate real-session traces\b|"
+    r"\bper-role launch receipts\b|\bawaits the first autopilot trials after hold\b|"
+    r"\bcannot be verified with the stack down\b|\bwhen factual_risk\.py is assessed for shadow.?enforce\b|"
+    r"\bopen: the receipt\b[^;]{0,100}?\binference-gated\b|"
+    r"\baudit: sv\. related to v11 native scoring[^.]*\. inference\.", re.I)
+_HOLD_RELEASE = re.compile(
+    r"\boperator explicitly lifts hold\b|\b(?:re-proved|re-check[^.;]{0,40}) at hold-lift\b|"
+    r"\boperator edit needed\b", re.I)
+
 
 def box_text(lines: list[str], i: int) -> str:
     """`own_block` of the checkbox at 0-based `i`, continued over blank lines into its indented notes."""
@@ -1322,6 +1337,19 @@ def box_text(lines: list[str], i: int) -> str:
             text += "\n" + line
         j += 1
     return text
+
+
+def hold_release_context(lines: list[str], i: int) -> bool:
+    """Recognize the hold-lift condition inherited from a parent checklist label."""
+    indent = len(lines[i]) - len(lines[i].lstrip())
+    for line in reversed(lines[:i]):
+        if not line.strip() or len(line) - len(line.lstrip()) >= indent:
+            continue
+        if _l1.CHECKBOX.match(line):
+            return False
+        if re.search(r"restart-preconditions checklist.*each must be re-proved at hold-lift", line, re.I):
+            return True
+    return False
 
 
 def gate_bucket(text: str, rec: dict | None = None, refused: str | None = None) -> str:
@@ -1342,9 +1370,10 @@ def gate_bucket(text: str, rec: dict | None = None, refused: str | None = None) 
         return "dep_blocked"
     if (refused == "operator" or cls == "operator-decision" or _l1.OPER.search(text)
             or _OPERATOR_MARK.search(text) or _OPERATOR_WAIT.search(flat)
-            or _STACK_PACKAGE.search(flat)):
+            or _STACK_PACKAGE.search(flat) or _HOLD_RELEASE.search(flat)):
         return "operator_gated"
-    if cls == "inference" or _CLASS_INFERENCE.search(text) or _BUILT_WAITING.search(flat):
+    if (cls == "inference" or _CLASS_INFERENCE.search(text) or _BUILT_WAITING.search(flat)
+            or _RUNTIME_ACCEPTANCE.search(flat)):
         return "inference_gated"
     if _LIVE_WORK.search(flat) or (_PARTIAL.search(flat) and _PARTIAL_REMAINDER.search(flat)):
         return "inference_gated"
@@ -1388,7 +1417,10 @@ def derive_gate_breakdown(nodes: list[dict], state: dict, records: dict, paths: 
                     gb["dep_blocked"] += 1
                     continue
                 text = box_text(lines, lineno - 1) if _l1.CHECKBOX.match(lines[lineno - 1]) else body
-                gb[gate_bucket(text, records.get((n["handoff"], lineno)), refused.get(str(lineno)))] += 1
+                bucket = gate_bucket(text, records.get((n["handoff"], lineno)), refused.get(str(lineno)))
+                if bucket == "actionable" and hold_release_context(lines, lineno - 1):
+                    bucket = "operator_gated"
+                gb[bucket] += 1
         gb["dep_blocked"] += max(0, n.get("open", 0) - sum(gb.values()))
         n["gate_breakdown"] = gb
         n["actionable_open"] = gb["actionable"]

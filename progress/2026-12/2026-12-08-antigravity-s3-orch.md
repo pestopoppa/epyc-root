@@ -138,3 +138,8 @@
 - **Code landed (`UFH-01` `UFH14-A4a`):** `epyc-inference-research@33355be38` (`scripts/harness/ds41_c95/proxy3.py` + `tests/test_ds41_c95_proxy3_a4a.py`, `63/63` PASS, `0` ruff; box stays `[ ]` OPEN pending live paired cache-reuse run).
 - **Report landed (`INF-88` `AMD-UP-0`, partial):** `docs/reports/amd-upstream/contribution-ledger.md` (pinned refs, unified candidate register, overlap matrix, stale README/hardware audit).
 - **Closed `[x]` (`INF-88` `AMD-UP-6`):** `docs/reports/amd-upstream/hybrid-speculation-plan.md` (demonstrated receipts vs unmeasured hypotheses vs retired paths + bounded H1/H2/H3 plan). Session total: **81 boxes closed `[x]`**.
+
+### Wave 22 — `AMD-UP-3` Scout + `AMD-UP-5` Local Drafts + `:8100` Radar Precision Pass #4 (17:52Z)
+- **Report landed (`INF-88` `AMD-UP-3`, partial):** `docs/reports/amd-upstream/library-runtime-scout.md` (all 6 candidates route NO for library/runtime ports -> stay in `llama.cpp`; flagged container ROCm `6.2.0-66` vs `6.2.4` discrepancy; listed exact pre-PR GitHub duplicate searches).
+- **Draft package landed (`INF-88` `AMD-UP-5`, partial):** `docs/reports/amd-upstream/publication-and-mi350p-brief.md` (`LOCAL DRAFT ONLY`, zero barred name, `[PENDING LINK]` placeholders for Steps 1–2, bottom-up TBD-from-pilot MI350P evaluation request).
+- **`:8100` Radar Precision Pass #4 (`scripts/handoffs/index_state.py` + `scripts/handoffs/tests/test_index_state.py`):** tightened `gate_bucket()` & added `hold_release_context()` so already-landed code halves waiting solely on live inference/reload/hold-lift classify accurately (`29/29` new + `test_index_state_gate_breakdown.py` PASS, `0` ruff).

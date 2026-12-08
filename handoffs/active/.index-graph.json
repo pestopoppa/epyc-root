@@ -188,20 +188,20 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-08T17:43:12Z",
-  "head_sha": "aa899363349a44d1563c020bc0fc5d81ffe36822",
+  "generated_at": "2026-12-08T17:54:40Z",
+  "head_sha": "95eec240d4377ca05088021a0d46f986425ff1ab",
   "inflow_summary": {
-    "churn_48h": 181,
-    "churn_7d": 670,
+    "churn_48h": 182,
+    "churn_7d": 671,
     "churn_breakdown_48h": {
       "completed_archive": 0,
-      "removed_declined": 19,
+      "removed_declined": 20,
       "ticked": 156,
       "transferred_folded": 6
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
-      "removed_declined": 121,
+      "removed_declined": 122,
       "ticked": 500,
       "transferred_folded": 49
     },
@@ -1158,17 +1158,17 @@
       "handoff": "speculative-decoding.md",
       "id": "INF-50",
       "inflow": {
-        "churn_48h": 25,
-        "churn_7d": 50,
+        "churn_48h": 26,
+        "churn_7d": 51,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 5,
+          "removed_declined": 6,
           "ticked": 15,
           "transferred_folded": 5
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 8,
+          "removed_declined": 9,
           "ticked": 37,
           "transferred_folded": 5
         },
@@ -1181,6 +1181,15 @@
         "open_followup_backed": 1,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": "OP-ABLITERATION-GLP-K1-EXCEPTION-1",
+            "kind": "removed_declined",
+            "sha": "95eec240d4377ca05088021a0d46f986425ff1ab",
+            "text": "[operator-decision] Operator decides whether to keep Dec 7 K1 exclusion (declining runtime GLP p\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -1242,15 +1251,6 @@
             "kind": "transferred_folded",
             "sha": "ee910bb143aee0d813a2a7994e17d0d273e71b8d",
             "text": "[non-inference] Colab Ultra 20x Rank #2/#3: Run DF2-BLOCK16 drafter first sweep on Colab Ultra 2\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-08",
-            "dest": "handoffs/active/colab-training-program.md",
-            "id": "COLAB-SELECTOR-FIT-1",
-            "kind": "transferred_folded",
-            "sha": "ee910bb143aee0d813a2a7994e17d0d273e71b8d",
-            "text": "[non-inference] Colab Ultra 20x Immediate Queue #3: Fit a trained top-16 candidate-lattice re-se\u2026",
             "window_48h": true
           }
         ],
@@ -2950,7 +2950,7 @@
       "track": "v11 promotion checklist"
     },
     {
-      "actionable_open": 16,
+      "actionable_open": 15,
       "age_days": 0,
       "blocked": 0,
       "blocked_by": [
@@ -2961,9 +2961,9 @@
       "domain": "inference-research",
       "effective_readiness": "blocked",
       "gate_breakdown": {
-        "actionable": 16,
+        "actionable": 15,
         "dep_blocked": 2,
-        "inference_gated": 2,
+        "inference_gated": 3,
         "operator_gated": 6
       },
       "guarded": 0,
@@ -3352,7 +3352,7 @@
       "track": "glm52 reviewer capability gates"
     },
     {
-      "actionable_open": 22,
+      "actionable_open": 12,
       "age_days": 0,
       "archived_closed": 314,
       "blocked": 1,
@@ -3363,10 +3363,10 @@
       "domain": "routing-and-optimization",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 22,
+        "actionable": 12,
         "dep_blocked": 10,
         "inference_gated": 13,
-        "operator_gated": 24
+        "operator_gated": 34
       },
       "guarded": 0,
       "handoff": "autopilot-program.md",
@@ -3689,7 +3689,7 @@
       "track": "context folding progressive"
     },
     {
-      "actionable_open": 4,
+      "actionable_open": 1,
       "age_days": 0,
       "archived_closed": 185,
       "blocked": 0,
@@ -3700,9 +3700,9 @@
       "domain": "routing-and-optimization",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 4,
+        "actionable": 1,
         "dep_blocked": 9,
-        "inference_gated": 18,
+        "inference_gated": 21,
         "operator_gated": 14
       },
       "guarded": 0,
@@ -4541,7 +4541,7 @@
       "track": "stack change governance pipeline"
     },
     {
-      "actionable_open": 2,
+      "actionable_open": 1,
       "age_days": 0,
       "archived_closed": 450,
       "blocked": 2,
@@ -4552,9 +4552,9 @@
       "domain": "routing-and-optimization",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 2,
+        "actionable": 1,
         "dep_blocked": 7,
-        "inference_gated": 18,
+        "inference_gated": 19,
         "operator_gated": 8
       },
       "guarded": 0,
@@ -4757,7 +4757,7 @@
       "track": "kv prefix fork and paged attention"
     },
     {
-      "actionable_open": 13,
+      "actionable_open": 8,
       "age_days": 0,
       "archived_closed": 280,
       "blocked": 1,
@@ -4768,9 +4768,9 @@
       "domain": "user-facing-harness",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 13,
+        "actionable": 8,
         "dep_blocked": 8,
-        "inference_gated": 47,
+        "inference_gated": 52,
         "operator_gated": 14
       },
       "guarded": 0,

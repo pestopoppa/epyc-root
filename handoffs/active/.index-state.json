@@ -3602,17 +3602,17 @@
       "closed_in_file": 55,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 25,
-        "churn_7d": 50,
+        "churn_48h": 26,
+        "churn_7d": 51,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 5,
+          "removed_declined": 6,
           "ticked": 15,
           "transferred_folded": 5
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 8,
+          "removed_declined": 9,
           "ticked": 37,
           "transferred_folded": 5
         },
@@ -3625,6 +3625,15 @@
         "open_followup_backed": 1,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": "OP-ABLITERATION-GLP-K1-EXCEPTION-1",
+            "kind": "removed_declined",
+            "sha": "95eec240d4377ca05088021a0d46f986425ff1ab",
+            "text": "[operator-decision] Operator decides whether to keep Dec 7 K1 exclusion (declining runtime GLP p\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -3686,15 +3695,6 @@
             "kind": "transferred_folded",
             "sha": "ee910bb143aee0d813a2a7994e17d0d273e71b8d",
             "text": "[non-inference] Colab Ultra 20x Rank #2/#3: Run DF2-BLOCK16 drafter first sweep on Colab Ultra 2\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-08",
-            "dest": "handoffs/active/colab-training-program.md",
-            "id": "COLAB-SELECTOR-FIT-1",
-            "kind": "transferred_folded",
-            "sha": "ee910bb143aee0d813a2a7994e17d0d273e71b8d",
-            "text": "[non-inference] Colab Ultra 20x Immediate Queue #3: Fit a trained top-16 candidate-lattice re-se\u2026",
             "window_48h": true
           }
         ],
