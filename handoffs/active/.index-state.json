@@ -3159,22 +3159,22 @@
       "closed_in_file": 46,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 8,
-        "churn_7d": 39,
+        "churn_48h": 9,
+        "churn_7d": 40,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 8,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 38,
+          "ticked": 39,
           "transferred_folded": 0
         },
-        "closed_48h": 8,
-        "closed_7d": 38,
+        "closed_48h": 9,
+        "closed_7d": 39,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 5,
@@ -3182,6 +3182,15 @@
         "open_followup_backed": 10,
         "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": "ISTA-GSQ-RCO-IQ3XXS-KLD-SPEED-1",
+            "kind": "ticked",
+            "sha": "16ce42775f90e54c9026dec75fd03e90ccb7360b",
+            "text": "[inference] Inspect and benchmark ONLY unedited ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF IQ3_XXS a\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -3244,15 +3253,6 @@
             "sha": "6d0d5d28eb0c35cda2a214e4c30d6554695e3ed4",
             "text": "[inference] Generate and freeze held-out reference traces from the original served model (search\u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-06",
-            "dest": null,
-            "id": "EXL3-SAGE-KHIST-FIXTURE-1",
-            "kind": "ticked",
-            "sha": "85753031ff7fd82844141fa4eedd6177c9e653ae",
-            "text": "[non-inference] Read the safetensors headers of the two public SAGE-EXL3 Qwen4-35B-A3B packs (4.\u2026",
-            "window_48h": true
           }
         ],
         "recent_followups": [],
@@ -3304,7 +3304,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-07",
+      "last_advanced": "2026-12-08",
       "open": 14,
       "owner_index": "inference-research-index.md",
       "prune": {
