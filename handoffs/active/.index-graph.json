@@ -188,8 +188,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-08T13:36:53Z",
-  "head_sha": "fc7691d92d106a984241b32c120c2a4a4c936ae7",
+  "generated_at": "2026-12-08T13:44:30Z",
+  "head_sha": "63547abaff37370808f736df70603b8a6859f08e",
   "inflow_summary": {
     "churn_48h": 161,
     "churn_7d": 696,
@@ -1600,15 +1600,15 @@
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 370,
-      "closed_in_file": 34,
-      "dispatchable": 11,
+      "closed": 371,
+      "closed_in_file": 35,
+      "dispatchable": 10,
       "domain": "inference-research",
       "effective_readiness": "actionable",
       "gate_breakdown": {
         "actionable": 1,
         "dep_blocked": 2,
-        "inference_gated": 3,
+        "inference_gated": 2,
         "operator_gated": 5
       },
       "guarded": 0,
@@ -1635,7 +1635,7 @@
         "followup_7d": 4,
         "intake_48h": 11,
         "intake_7d": 11,
-        "open_followup_backed": 9,
+        "open_followup_backed": 8,
         "open_intake_backed": 2,
         "recent_churns": [
           {
@@ -1643,7 +1643,7 @@
             "dest": null,
             "id": "QWEN4-HC-OVERLAP-AND-ALLOC-GUARD-1",
             "kind": "ticked",
-            "sha": "fc7691d92d106a984241b32c120c2a4a4c936ae7",
+            "sha": "63547abaff37370808f736df70603b8a6859f08e",
             "text": "[non-inference] Add adversarial regression tests covering (a) ggml-alloc HC row-write overlap ac\u2026",
             "window_48h": true
           },
@@ -1799,7 +1799,7 @@
       },
       "last_advanced": "2026-12-08",
       "next_action": "champion/llama-cpp@184b8c93f; advance Wave 33/39 v12 candidates & Dec 7 Qwen4/HIP checks",
-      "open": 11,
+      "open": 10,
       "priority": 0.9075,
       "priority_basis": {
         "basis": "T5 inference-ready best open item (I): CH-26b - re-measure the DS41-1017 noise floor on 49550eda5 before any DS41 judgement: `gat",
@@ -2061,15 +2061,15 @@
       "archived_closed": 112,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 224,
-      "closed_in_file": 112,
-      "dispatchable": 15,
+      "closed": 225,
+      "closed_in_file": 113,
+      "dispatchable": 14,
       "domain": "inference-research",
       "effective_readiness": "actionable",
       "gate_breakdown": {
         "actionable": 2,
         "dep_blocked": 3,
-        "inference_gated": 10,
+        "inference_gated": 9,
         "operator_gated": 0
       },
       "guarded": 0,
@@ -2096,7 +2096,7 @@
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 8,
-        "open_followup_backed": 6,
+        "open_followup_backed": 5,
         "open_intake_backed": 9,
         "recent_churns": [
           {
@@ -2239,7 +2239,7 @@
       },
       "last_advanced": "2026-12-08",
       "next_action": "Finish C24-MOE-CACHE-CPUSHARE-SMOKE paired verdict (POST1129-DS41-RECHECK & MOE-CACHE-KEEP-ELDR-1 CLOSED)",
-      "open": 15,
+      "open": 14,
       "priority": 0.6069,
       "priority_basis": {
         "basis": "T6 inference-ready best open item (I): DS41-W5d \u2014 1017 baseline + MUL_MAT_ID premise microbench (operator choice \"1017-only + mic",

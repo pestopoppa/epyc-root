@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-03",
-      "open": 175
+      "open": 173
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -1390,8 +1390,8 @@
     "deepseek-v41-flash-evaluation.md": {
       "archived_closed": 112,
       "blocked": 0,
-      "closed": 224,
-      "closed_in_file": 112,
+      "closed": 225,
+      "closed_in_file": 113,
       "guarded": 0,
       "inflow": {
         "churn_48h": 1,
@@ -1414,7 +1414,7 @@
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 8,
-        "open_followup_backed": 6,
+        "open_followup_backed": 5,
         "open_intake_backed": 9,
         "recent_churns": [
           {
@@ -1556,7 +1556,7 @@
         ]
       },
       "last_advanced": "2026-12-08",
-      "open": 15,
+      "open": 14,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2130,8 +2130,8 @@
     "kernel-champion-and-promotion.md": {
       "archived_closed": 336,
       "blocked": 0,
-      "closed": 370,
-      "closed_in_file": 34,
+      "closed": 371,
+      "closed_in_file": 35,
       "guarded": 0,
       "inflow": {
         "churn_48h": 12,
@@ -2154,7 +2154,7 @@
         "followup_7d": 4,
         "intake_48h": 11,
         "intake_7d": 11,
-        "open_followup_backed": 9,
+        "open_followup_backed": 8,
         "open_intake_backed": 2,
         "recent_churns": [
           {
@@ -2162,7 +2162,7 @@
             "dest": null,
             "id": "QWEN4-HC-OVERLAP-AND-ALLOC-GUARD-1",
             "kind": "ticked",
-            "sha": "fc7691d92d106a984241b32c120c2a4a4c936ae7",
+            "sha": "63547abaff37370808f736df70603b8a6859f08e",
             "text": "[non-inference] Add adversarial regression tests covering (a) ggml-alloc HC row-write overlap ac\u2026",
             "window_48h": true
           },
@@ -2317,7 +2317,7 @@
         ]
       },
       "last_advanced": "2026-12-08",
-      "open": 11,
+      "open": 10,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
