@@ -188,15 +188,15 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-08T22:42:19Z",
-  "head_sha": "0456a481e607b38e739ae698317843e0b0e2a5e1",
+  "generated_at": "2026-12-08T22:44:33Z",
+  "head_sha": "c2255ba41eb2652a21f3ec2ffb5eff8031342287",
   "inflow_summary": {
-    "churn_48h": 178,
+    "churn_48h": 177,
     "churn_7d": 633,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 21,
-      "ticked": 151,
+      "ticked": 150,
       "transferred_folded": 6
     },
     "churn_breakdown_7d": {
@@ -205,7 +205,7 @@
       "ticked": 463,
       "transferred_folded": 49
     },
-    "closed_48h": 151,
+    "closed_48h": 150,
     "closed_7d": 463,
     "followup_48h": 3,
     "followup_7d": 84,
@@ -250,12 +250,12 @@
       "handoff": "model-evaluation-queue.md",
       "id": "EVL-02",
       "inflow": {
-        "churn_48h": 7,
+        "churn_48h": 6,
         "churn_7d": 11,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -264,7 +264,7 @@
           "ticked": 10,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
+        "closed_48h": 6,
         "closed_7d": 10,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -334,7 +334,7 @@
             "kind": "ticked",
             "sha": "d3896b9cdd976440e0af302e7eef9bf4a3c2bd45",
             "text": "[inference] Forward-port llama.cpp PR #33702 (merge `a105b1924`; the MTP eh_proj input becomes o\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-04",
