@@ -875,3 +875,7 @@ Retired ROOT publication custody: `/mnt/raid0/llm/tmp/codex-ni-root-legacy-retir
 ### Dec 7 2026 Research Intake — Monitors & Closures (Stage 4)
 
 - **M5 (2026-12-07 Dec 7 intake monitor — SmallTide thermal kick & `T_think` `0.94-0.97`, `intake-3634`):** Reopen only if `HARNESS-QWEN4-PHASE-SAMPLER-ARM-1` reproduces a persistent loop rate `> 2%` with verified phase switching (`research/deep-dives/intake-20261207-dec7/d04-smalltide-phase-sampling.md`).
+
+### Dec 8, 2026 Morning Brief — Closures (`intake-3634,3732`, zero checkboxes)
+- **K4 (Own-harness RL blocked):** Qwen4 own-harness RL (~6.76 h for 120 steps) remains **BLOCKED** by `HARNESS-ADAPTER-LOCAL-PILOT-1 NO_GO` (`-8.00 pp`), and local MI210/EPYC training stays deferred until kernel parity (Colab deferral lifted only for eligible off-host jobs under P4/P9).
+- **K5 (`SmallTide` phase-temperature declined, `intake-3732` / `intake-3634`):** No new evidence over closed DROP receipts (`HARNESS-QWEN4-PHASE-SAMPLER-ARM-1`).

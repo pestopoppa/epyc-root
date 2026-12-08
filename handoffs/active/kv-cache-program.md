@@ -1016,3 +1016,6 @@ orchestrator prefix-cache rows), [`agentic-serving-harness-fixes.md`](harness-pr
 *Operator-approved 2026-12-06 via [`research/deep-dives/intake-20261206-dec6/stage3-plan.md`](../../research/deep-dives/intake-20261206-dec6/stage3-plan.md) (combined Dec 5 + Dec 6 intake, intake-3513..3627) — durable prose only: no checkbox and no index next action. Reopen an item only when its trigger fires, as a new box through the normal path.*
 
 - **M1 (`monitor`):** Octave KV port to gfx90a and Zen 5; multi-slot row-invariance check. *Trigger / Conditions:* The offline quality check passes at fewer bytes and the share receipt shows attention at or above 15% of step time at d128k, or a served context no longer fits in 64 GB; the row-invariance check is triggered by any multi-slot output mismatch report. *Why no task now:* The immediate useful step is the measurement pair in the kv packet; a port before those numbers would be built on random-data quality only.
+
+### Dec 8, 2026 Morning Brief — Monitors (`intake-3694`, zero checkboxes)
+- **M3 (MFlashKV stream-ordered submit/finish monitor, `intake-3694`):** Reopen only when `RTG-58` KVU measurements show host-DRAM KV transfer stalling MI210 decode.

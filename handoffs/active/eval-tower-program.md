@@ -245,6 +245,11 @@
 
 ## Track: fable5-window2-findings-01-optimizer-integrity
 
+### Backlog
+- [ ] **EVL14-SKILL-AB-SIMPLE-REWRITE-CONTROL-1** [non-inference] Require paired no-skill, original-skill, and simple-rewrite baselines plus held-out item checks and token-cost accounting in any skill-bank optimization benchmark (per SkillsBench 2612.08318v1).
+      · done when: Skill-bank benchmark harness contract/validator enforces paired no-skill, original, and simple-rewrite arms with held-out split and token-cost logging; unit test passes.
+      · gate: none        · inputs: `research/deep-dives/intake-20261208-dec8/d12-governance-eval-rigor-harness.md`
+
 ### Window-2 findings 01 — Self-optimizer integrity: the guarantee, not the mechanism (§4A)
 - [ ] **R2-current — accrue a current-era, trusted per-question ledger sufficient for a reproducible ≥40-item core selection.** Do not promote the July-3 candidate or use its item set as a substitute. A later selection must retain the current state-era fence, report trusted/untrusted/era-excluded row counts, and bind the selected core to an operator-owned era decision before activation.
 - **R4 α-budget** — CLOSED 2026-07-04 in orchestrator `62b24aa8`. Readiness reports show `fingerprints_tested`, `alpha_spent`, `expected_false_confirms`, and `new_fingerprint_confirmations_allowed`; the live journal replay shows the channel is live (`52 × 0.05 = 2.6` expected false confirms). Budget-exhausted state now blocks *new-fingerprint* confirmations, not already-started candidate continuation or promotions, which remain E≥100 + fresh-eval guarded.
@@ -351,6 +356,9 @@
 - (3) Include same-build A/A and Q8_0 null controls in every <=Q3 behavioral-drift run.
 - (4) Exclude refusal-ablated / abliterated packs from production serving.
 - (5) Wire `judge_elision_guard` into the 25 cataloged silent-cut sites, tracking each as a discrete follow-up.
+- [ ] **EVL14-JUDGE-ORDER-SWAP-AUDIT-1** [non-inference] Add randomized answer-order A/B swap and tie-retention checks to pairwise LLM/audio judge harnesses under EVL-14 scoring infrastructure (grounded in Qwen-Audio-Jev 15/32 vs 32/32 order-flip evidence).
+      · done when: Pairwise judge harness supports randomized order swap with tie retention and position-consistency reporting; unit test verifies order-flip detection.
+      · gate: none        · inputs: `research/deep-dives/intake-20261208-dec8/d05-mflashkv-tstt-qwenaudiojev.md`
 
 ### Scoring Infrastructure Standardization + Tool-Use Eval Harness
 - [ ] **1c-fix (PRODUCTION-TOUCHING, GATED — scoped by the audit).** (a) Vendor the canonical `answer_scoring`

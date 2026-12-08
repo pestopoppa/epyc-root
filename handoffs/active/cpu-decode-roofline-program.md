@@ -564,3 +564,6 @@ Ratios (all **recipe-to-recipe, not knob-controlled**; `bin-r1 10303 vs ef81196d
 
 - **M9 (`monitor`):** Hugepage warm-up of the host n-gram table; llm.asm compile as reference. *Trigger / Conditions:* Qwen4 CPU bring-up showing table gather or page faults above 2% of step time; or the byte-exactness test finding a divergence (then compile llm.asm as the reference). *Why no task now:* Bring-up has to produce the profile first.
 - **M12 (`monitor`):** MoE hybrid MI210+EPYC expert-correction follow-ons. *Trigger / Conditions:* Reopen only if MOE-TOPR-CORRECTION-KLD-PROBE-1 reaches its stop-on-answer (r=3 KLD <= 0.4x r=0). *Why no task now:* Qwen3.6/Qwen4-35B-A3B already fit the MI210 at Q8_0 and DS41F has no resident low-bit base that fits; the GPU hand-off work is only worth building if the CPU-only KLD probe shows the correction recovers quality.
+
+### Dec 8, 2026 Morning Brief — Monitors (`intake-3741`, zero checkboxes)
+- **M2 (Zen 5 16-row interleaved `Q2_0` layout monitor, `intake-3741`):** Ceiling +3.5% decode / +10.5% prefill; reopen only after `C-L3-Q38FN` or Qwen4 2-bit quality gate clears.

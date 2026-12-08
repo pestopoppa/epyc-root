@@ -374,6 +374,9 @@
   normalisation whose magnitude we have not measured.
       · section: 2026-08-10 — Vendor MM plugin suite: repoint at our own endpoint (research-intake Stage-3)
   - 2026-12-01 (Checkpoint #67 CLOSED — `epyc-orchestrator` `3d150eea`): dynamic-resolution normalisation (`encode_image_for_vl` + `vision_token_estimate`) landed with `tests/unit/test_vl_describe_resize.py` (`57/57` PASS).
+- [ ] **STT-TSTT-PARAKEET-ZEN5-PARITY-1** [non-inference] Evaluate tstt (--quant q8 --fold-ln) with Parakeet-110M on Zen 5 CPU against local parakeet.cpp (verifying both TDT duration-0 loop guards and normalized WER on clean/noisy/long clips) and MI210 whisper.cpp RTF/VRAM offload before considering AVX-512 VNNI kernels or Qwen-Audio-Jev-Tiny VAD.
+      · done when: Zen 5 CPU parity JSON compares tstt vs parakeet.cpp vs MI210 whisper.cpp on WER, RTF, duration-0 edge cases, and RAM/VRAM footprint with GO/DROP recommendation.
+      · gate: none        · inputs: `research/deep-dives/intake-20261208-dec8/d05-mflashkv-tstt-qwenaudiojev.md` `research/deep-dives/intake-20261208-dec8/w2a-prs-and-gufo.md` `research/deep-dives/intake-20261208-dec8/w3a-dflash-gist-and-parakeet.md`
 
 ### Dec 5 and Dec 6, 2026 Morning Briefs — Dormant Monitors & Knowledge-Only Closures
 

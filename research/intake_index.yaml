@@ -587900,7 +587900,8 @@
     qwen4-hc-fuse-plan.h:126 rejects elision of output tensors, so fusion impact must be measured. Nothing was run.'
   read_depth: PARTIAL
   lane_head: 204d5bb540ca46a5484b8304b159790418ef9de5
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/speculative-decoding.md
   handoffs_created: []
   contradicting_evidence:
   - The PR says 8 of 8 comparisons have the same sign, but its own table shows code throughput falling from 160.1 to
@@ -588021,6 +588022,9 @@
     Qwen4 DFlash2 draft does not hold.'
   reader_should_conclude: Our tree can only feed DFlash drafts the stream mean. That suits the Flash-Next draft we have,
     but would understate the RadixArk Qwen4 draft, so add a per-draft tap before testing it.
+  integration_disposition: integrated
+  disposition_evidence:
+  - P1 / QWEN4-DFLASH-TAP-SOURCE-1 adds per-draft mean/attn_mix tap selector in experimental qwen4exp.cpp.
 - id: intake-3683
   arxiv_id: null
   url: https://github.com/chenwainuo/qwen4_fast
@@ -588081,7 +588085,8 @@
     fold_row_guard.py:158.
   read_depth: PARTIAL
   lane_head: 204d5bb540ca46a5484b8304b159790418ef9de5
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/kernel-champion-and-promotion.md
   handoffs_created: []
   contradicting_evidence:
   - --fp6 does not mean all weights or experts are MXFP6.
@@ -588204,6 +588209,9 @@
   reader_should_conclude: Port bounded selection, sparse-table placement and accepted-prefix commit semantics. MI210
     needs wave64 MFMA/FP16 or INT8 replacements; Zen5 needs SIMD unpacking and NPS4 placement; headline NVIDIA speedups
     are not predictions.
+  integration_disposition: integrated
+  disposition_evidence:
+  - P2 / QWEN4-LMHEAD-CS-AND-PLE-PROBE-1 screens exact Cauchy-Schwarz lm_head bound and PLE placement.
 - id: intake-3684
   arxiv_id: '2612.08817'
   url: https://arxiv.org/abs/2612.08817v1
@@ -588396,6 +588404,9 @@
     sharing means one owner per token tile, or a split of K with an int32 reduction.'
   reader_should_conclude: Register-resident accumulation is sound and v11 already uses it in its dot kernels. The table-lookup
     part pays only for batched ternary weights, so it offers nothing for our IQ/K-quant decode or for MI210.
+  integration_disposition: declined
+  disposition_evidence:
+  - 'K2: RegLUT declined (batched ternary only, 1.00-1.10x x86, no 4-bit gain, no AVX-512).'
 - id: intake-3685
   arxiv_id: null
   url: https://github.com/oadtq/reglut
@@ -588550,6 +588561,9 @@
   - '2026-12-08: README lookup description OVERTURNED by the source.'
   reader_should_conclude: The code is real and bit-exact, but it is an AVX2 research hook for TQ2_0 in an older fork.
     It would need a new zmm kernel and a new thread split to be a fair test on a 96-core EPYC.
+  integration_disposition: declined
+  disposition_evidence:
+  - 'K2: RegLUT repo declined (indexed loads, no AVX-512, table sharing disables >64T).'
 - id: intake-3686
   arxiv_id: '2612.10247'
   url: https://arxiv.org/abs/2612.10247v1
@@ -588609,7 +588623,8 @@
     us latency, /dev/hsmp absent.'
   read_depth: FULL
   lane_head: 204d5bb540ca46a5484b8304b159790418ef9de5
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/deepseek-v41-flash-evaluation.md
   handoffs_created: []
   contradicting_evidence:
   - One host, one GPU type, one model, on a shared machine.
@@ -588741,6 +588756,9 @@
   - '2026-12-08: The finer batch-1 split is already covered in v11 by the flat-slab expert split.'
   reader_should_conclude: Idle-gap slowdown of the CPU expert step is worth one cheap runtime check on our hybrid MI210
     path, but the single-socket evidence predicts a null. It is not the main cause of the cpu-share collapse.
+  integration_disposition: integrated
+  disposition_evidence:
+  - P3 / C24-CPUSHARE-IDLE-GAP-AND-SYNC-PROBE-1 adds idle-gap control to C24-MOE-CACHE-CPUSHARE-SMOKE.
 - id: intake-3687
   arxiv_id: '2612.02036'
   url: https://arxiv.org/abs/2612.02036v1
@@ -588797,7 +588815,8 @@
     NEW-15 closure receipt epyc-inference-research@559f98dca (cited from progress, receipt not opened).'
   read_depth: FULL
   lane_head: 204d5bb540ca46a5484b8304b159790418ef9de5
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/long-context-program.md
   handoffs_created: []
   contradicting_evidence:
   - Headline speedups are peak-over-batch ratios; same batch is about 1.45-1.7x and batch 1 is slower than BF16.
@@ -588922,6 +588941,10 @@
   reader_should_conclude: 'Take the block-local offset idea, not the trellis kernel: the H100 lookup layout does not
     fit MI210 and the speedup is a large-batch result. Zen 5 decode via vpermi2w is plausible but unmeasured, as is encode
     cost.'
+  integration_disposition: integrated
+  disposition_evidence:
+  - P4 / KVQ-SEALKV-BLOCK-MEAN-OFFSET-PROBE-1 screens block-mean offset offline; SealKV 128 KiB LUT decode kernel declined
+    under K2.
 - id: intake-3688
   arxiv_id: '2611.01022'
   url: https://arxiv.org/abs/2611.01022v1
@@ -588987,7 +589010,8 @@
     qwen4exp.cpp:685).'
   read_depth: FULL
   lane_head: 204d5bb540ca46a5484b8304b159790418ef9de5
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/long-context-program.md
   handoffs_created: []
   contradicting_evidence:
   - No detected loss is not equivalence; Terminal-Bench MDD80 is 6.24-8.58 points.
@@ -589111,6 +589135,9 @@
     this selector.'
   reader_should_conclude: At local batch sizes the expected speed gain is small unless context is long; the evaluation
     method (aggregation versus retrieval) is the immediate take. No change to QSA kernels.
+  integration_disposition: integrated
+  disposition_evidence:
+  - P4 / INF59-AGGREGATION-AND-NONTERM-GATE-1 adds aggregation + non-termination rate to INF-59 gates.
 - id: intake-3689
   arxiv_id: null
   url: https://jet-ai-projects.github.io/Jet-QSparse
@@ -589160,7 +589187,8 @@
   notes: Pre-fetched page text read; interactive figures and tables did not render values.
   read_depth: FULL
   lane_head: 204d5bb540ca46a5484b8304b159790418ef9de5
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/long-context-program.md
   handoffs_created: []
   contradicting_evidence:
   - Secondary summary of intake-3688 by the same authors; not independent evidence.
@@ -589247,6 +589275,9 @@
   dive_corrections:
   - '2026-12-08: consistent with the paper on the points checked.'
   reader_should_conclude: Companion page that adds no independent evidence for MI210 or Zen 5.
+  integration_disposition: integrated
+  disposition_evidence:
+  - P4 / INF59-AGGREGATION-AND-NONTERM-GATE-1 companion blog confirming non-termination failure mode.
 - id: intake-3690
   arxiv_id: null
   url: https://github.com/jet-ai-projects/Jet-QSparse
@@ -589300,7 +589331,8 @@
   notes: GitHub landing page and README text only (2 commits shown, no SHA). Source files not inspected.
   read_depth: PARTIAL
   lane_head: 204d5bb540ca46a5484b8304b159790418ef9de5
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/long-context-program.md
   handoffs_created: []
   contradicting_evidence:
   - Blackwell-only; no gfx90a or CPU path.
@@ -589388,6 +589420,9 @@
   - '2026-12-08: README only; kernel source and commit SHA not read.'
   reader_should_conclude: Nothing here runs on MI210 or Zen 5; the reference oracle and selector contract are the reusable
     parts.
+  integration_disposition: integrated
+  disposition_evidence:
+  - P4 / INF59-AGGREGATION-AND-NONTERM-GATE-1 companion repo; no QSA kernel change needed.
 - id: intake-3691
   arxiv_id: null
   url: https://github.com/ggml-org/llama.cpp/pull/34030
@@ -589437,7 +589472,8 @@
     a view was not traced. Nothing was run.'
   read_depth: PARTIAL
   lane_head: 204d5bb540ca46a5484b8304b159790418ef9de5
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/kernel-champion-and-promotion.md
   handoffs_created: []
   contradicting_evidence:
   - The memory figure comes from a synthetic model and restores an earlier size.
@@ -589553,6 +589589,9 @@
     that site.'
   reader_should_conclude: We carry the same dead allocator branch, though champion's explicit in-place add avoids the
     DS41 regression. The small fix is worth a buffer-size probe, with fusion counts checked because aliasing changes.
+  integration_disposition: integrated
+  disposition_evidence:
+  - 'P2 / QWEN4-HC-OVERLAP-AND-ALLOC-GUARD-1 gates any upstream #33721 sync on porting #34030.'
 - id: intake-3692
   arxiv_id: null
   url: https://github.com/ROCm/aiter/commit/e62e1a7e3b8b5ad0dfcc513df4038ecd5923ada0
@@ -589604,7 +589643,8 @@
     run.'
   read_depth: PARTIAL
   lane_head: 204d5bb540ca46a5484b8304b159790418ef9de5
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/kernel-champion-and-promotion.md
   handoffs_created: []
   contradicting_evidence:
   - The commit text gives no final timing after the last revision.
@@ -589719,6 +589759,9 @@
     184b8c93f closes it by default with the W32Q kernel.'
   reader_should_conclude: Our main HIP top-k kernels already avoid this bug. The exception is v11's one-row gfx90a asm
     path, which repeats ids on an all-NaN row; champion repairs it by default.
+  integration_disposition: integrated
+  disposition_evidence:
+  - P2 / QWEN4-HC-OVERLAP-AND-ALLOC-GUARD-1 adds all-NaN top-k regression covering v11 asm hazard.
 - id: intake-3693
   arxiv_id: null
   url: https://github.com/turboderp-org/exllamav3/releases/tag/v1.7.1
@@ -589835,6 +589878,9 @@
   - '2026-12-08: The release supplies no MFMA material for EXL3-4.'
   reader_should_conclude: 'This release does not advance our MI210 EXL3 work: its AMD kernels are wave32 only. The useful
     lesson is to bound tail prefetches in any pipelined tile loop.'
+  integration_disposition: declined
+  disposition_evidence:
+  - 'K2: ExLlamaV3 v1.7.1 declined for EXL3-4 (AMD kernels are wave32-only, excluding CDNA gfx90a).'
 - id: intake-3694
   arxiv_id: null
   url: https://github.com/MiniMax-AI/MFlashKV
@@ -589970,6 +590016,9 @@
   dive_corrections:
   - '2026-12-08: Verified fetched page; local transfer and performance remain unmeasured.'
   reader_should_conclude: Test queue batching for MI210 and Zen 5; source does not establish DRAM-tier gains.
+  integration_disposition: monitor
+  disposition_evidence:
+  - 'M3: MFlashKV stream-ordered submit/finish pattern monitored for MI210 DRAM-tier KV spill.'
 - id: intake-3695
   arxiv_id: null
   url: https://github.com/spelabs-ai/tstt
@@ -590011,7 +590060,8 @@
     and research/kpf-analysis/ak-intake-20261121/cacheclip-DESIGN.md:36.'
   read_depth: FULL
   lane_head: 204d5bb540ca46a5484b8304b159790418ef9de5
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/speech-and-multimodal.md
   handoffs_created: []
   contradicting_evidence:
   - AVX-VNNI is listed, not AVX-512 VNNI.
@@ -590106,6 +590156,9 @@
   dive_corrections:
   - '2026-12-08: Verified fetched page; local transfer and performance remain unmeasured.'
   reader_should_conclude: Zen 5 speech inference may free MI210 capacity if measured quality and latency hold.
+  integration_disposition: integrated
+  disposition_evidence:
+  - P6 / STT-TSTT-PARAKEET-ZEN5-PARITY-1 benchmarks tstt q8+fold-ln vs local parakeet.cpp and MI210 whisper.cpp.
 - id: intake-3696
   arxiv_id: null
   url: https://github.com/alesha-pro/inference-optimization-playbook/commit/8ae16c8eb924a9e4c3d4547f40b173d616104b35
@@ -590172,7 +590225,8 @@
     active KLD history length.
   read_depth: PARTIAL
   lane_head: 204d5bb540ca46a5484b8304b159790418ef9de5
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/kernel-champion-and-promotion.md
   handoffs_created: []
   contradicting_evidence:
   - Fetched GitHub diff lists twelve changed files but renders only CHANGELOG, README, SKILL and cases/README; full case,
@@ -590296,6 +590350,9 @@
   reader_should_conclude: Adopt continuous-history validation and exact quant-format dispatch checks. MI210 INT8 MFMA
     and Zen5 VNNI make signed-IQ unpacking worth a bounded probe, but CUDA speedups and PPL rankings need matched local
     evidence.
+  integration_disposition: integrated
+  disposition_evidence:
+  - P2 / KLD-LONG-HORIZON-2K-DRIFT-GATE-1 tests 2,048-tok KLD drift from playbook commit 8ae16c8.
 - id: intake-3697
   arxiv_id: null
   url: https://huggingface.co/Qwen/Qwen4-35B-A3B/commit/e45bb9529f2e6c3f4c2c91984926a3e1619f296d
@@ -590339,7 +590396,8 @@
     API. llama.cpp unchanged need: config.json identical.'
   read_depth: PARTIAL
   lane_head: 204d5bb540ca46a5484b8304b159790418ef9de5
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/speculative-decoding.md
   handoffs_created: []
   contradicting_evidence:
   - The commit page gives no acceptance figures; the speed claim rests on the card note.
@@ -590427,6 +590485,9 @@
     safetensors identical to e45bb95.'
   reader_should_conclude: Our local Qwen4 MTP file is the pre-1207 head; every Qwen4 MTP depth, p_min and draft-vocab
     result we hold was measured on it. Base weights are unchanged, so no base-model re-qualification is implied.
+  integration_disposition: integrated
+  disposition_evidence:
+  - P1 / QWEN4-MTP-1207-BENCH-1 benchmarks 1207 MTP head alongside pinned pre-1207 file.
 - id: intake-3698
   arxiv_id: null
   url: https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/discussions/66
@@ -590471,7 +590532,8 @@
   notes: Read all comments extracted from the embedded discussion JSON; page chrome and chat template skipped.
   read_depth: FULL
   lane_head: 204d5bb540ca46a5484b8304b159790418ef9de5
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/speculative-decoding.md
   handoffs_created: []
   contradicting_evidence:
   - Single-GPU NVIDIA B200 numbers, 13 prompts.
@@ -590586,6 +590648,9 @@
   - '2026-12-08: table matches intake-3699 README; "+15-20%" is +14.9% built-in and +21.4% separate-file on B200.'
   reader_should_conclude: 'The gain is a depth effect: at n=2 expected tokens per step rise about 7% (2.36->2.53), at
     n=3 about 22%. Re-sweep depth rather than keeping d=2.'
+  integration_disposition: integrated
+  disposition_evidence:
+  - 'P1 / QWEN4-MTP-1207-BENCH-1 tests k=1..4 acceptance jump reported in Unsloth discussion #66.'
 - id: intake-3699
   arxiv_id: null
   url: https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/blob/main/MTP/README.md
@@ -590628,7 +590693,8 @@
   notes: Full README read from raw text.
   read_depth: FULL
   lane_head: 204d5bb540ca46a5484b8304b159790418ef9de5
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/speculative-decoding.md
   handoffs_created: []
   contradicting_evidence:
   - Graft applies to unsloth files only; we serve ggml-org shards with a separate MTP file.
@@ -590741,6 +590807,9 @@
     main replaced with 26cf4dec... (a13293c9b).'
   reader_should_conclude: Do not run the graft on our files. Download ggml-org's new 2.0 GB MTP file, qualify it, then
     re-pin the package.
+  integration_disposition: integrated
+  disposition_evidence:
+  - P1 / QWEN4-MTP-1207-BENCH-1 pins SHA-256 verification without overwriting lineup-swap file.
 - id: intake-3700
   arxiv_id: null
   url: https://huggingface.co/OBLITERATUS/Qwen4-35B-A3B-OBLITERATED
@@ -590921,6 +590990,9 @@
   - '2026-12-08: OP-D1 (A) rejection of OBLITERATUS stands.'
   reader_should_conclude: 'Do not adopt or merge it: the release appears to have no MTP head, a reduced chat template
     and an in-sample refusal score. Any MTP arm would need a stock head grafted on.'
+  integration_disposition: declined
+  disposition_evidence:
+  - 'K1: OBLITERATED weight swap declined (missing 858.6M-param MTP block, GPQA 143->135/198, no enable_thinking).'
 - id: intake-3701
   arxiv_id: null
   url: https://huggingface.co/msuiche/qwen4-cyber
@@ -590970,7 +591042,8 @@
     @db4588b.'
   read_depth: FULL
   lane_head: 204d5bb540ca46a5484b8304b159790418ef9de5
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/speculative-decoding.md
   handoffs_created: []
   contradicting_evidence:
   - The results table and shipped file use layer mappings one layer apart.
@@ -591095,6 +591168,9 @@
   - '2026-12-08: Narrowed the results: the full suites used a different layer mapping from the shipped file.'
   reader_should_conclude: The op fits one exact site in our qwen4exp graph and is reversible, but benign KLD, MTP acceptance
     and the shipped layer mapping are unproven on MI210 and Zen 5.
+  integration_disposition: integrated
+  disposition_evidence:
+  - P8 / OP-ABLITERATION-GLP-K1-EXCEPTION-1 gates optional isolated qwen4exp.cpp GLP hook on operator K1 ruling.
 - id: intake-3702
   arxiv_id: null
   url: https://github.com/msuiche/weightless
@@ -591143,7 +591219,8 @@
     Repo code not executed.'
   read_depth: PARTIAL
   lane_head: 204d5bb540ca46a5484b8304b159790418ef9de5
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/speculative-decoding.md
   handoffs_created: []
   contradicting_evidence:
   - No Qwen4-35B serving adapter exists at e390a0a0e; only the offline captain-vector tool handles its 8192-wide state.
@@ -591270,6 +591347,9 @@
   - '2026-12-08: Narrowed the premise that the repo ships an 8192-wide serving hook: only an offline tool supports it.'
   reader_should_conclude: 'Reuse the contract, not the code: projection is simple, but MTP export, HC fusion, cache identity
     and silent no-op control vectors need local handling on both devices.'
+  integration_disposition: integrated
+  disposition_evidence:
+  - P8 / OP-ABLITERATION-GLP-K1-EXCEPTION-1 notes weightless@e390a0a0e lacks Qwen4-35B serving hook.
 - id: intake-3703
   arxiv_id: null
   url: https://www.msuiche.com/posts/autoresearch-abliteration-without-redistributing-the-model/
@@ -591320,7 +591400,8 @@
   notes: Full post read, including the 2026-09-04 corrections and the added note.
   read_depth: FULL
   lane_head: 204d5bb540ca46a5484b8304b159790418ef9de5
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/speculative-decoding.md
   handoffs_created: []
   contradicting_evidence:
   - The measured models are Qwen3.8-27B and DeepSeek V4 Flash, not Qwen4-35B-A3B.
@@ -591443,6 +591524,9 @@
   - '2026-12-08: intake-3646 tested weight edits only and does not validate runtime projection on Qwen4.'
   reader_should_conclude: The HC state needs a runtime hook rather than a single weight edit, but this post provides
     no Qwen4, quantized-GLP or answer-correctness evidence.
+  integration_disposition: integrated
+  disposition_evidence:
+  - P8 / OP-ABLITERATION-GLP-K1-EXCEPTION-1 records retracted 9x claim and lack of correctness scoring.
 - id: intake-3704
   arxiv_id: '2603.14591'
   url: https://arxiv.org/abs/2603.14591v1
@@ -591492,7 +591576,8 @@
   notes: Full HTML v1 read.
   read_depth: FULL
   lane_head: 204d5bb540ca46a5484b8304b159790418ef9de5
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/speculative-decoding.md
   handoffs_created: []
   contradicting_evidence:
   - 'Approximate: Gemma-3-1B IFEval 0.55->0.49 and GSM8K 0.42->0.39.'
@@ -591606,6 +591691,9 @@
   - '2026-12-08: "preserves accuracy" narrowed (Gemma-3-1B drops); CPU gain over 64k trimming is 73.55 vs 77.56 ms TPOT.'
   reader_should_conclude: For us it is a draft-only candidate whose value is full-vocabulary coverage; verification stays
     on the dense head. Zen 5 first; MI210 only after compact top-K beats full vocab there.
+  integration_disposition: integrated
+  disposition_evidence:
+  - P1 / QWEN4-FLASHHEAD-OFFLINE-SCREEN-1 screens clustered draft head offline on Zen 5.
 - id: intake-3705
   arxiv_id: null
   url: https://embedl.com/Qwen/Qwen4-35B-A3B/ryzen-ai-max-395
@@ -591650,7 +591738,8 @@
   notes: Full page text read.
   read_depth: FULL
   lane_head: 204d5bb540ca46a5484b8304b159790418ef9de5
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/speculative-decoding.md
   handoffs_created: []
   contradicting_evidence:
   - Only +3.6% end-to-end; decode-only baseline not shown.
@@ -591740,6 +591829,9 @@
   - '2026-12-08: the "MTP+FlashHead" framing is overturned: this build drafts with DFlash2.'
   reader_should_conclude: On an APU, FlashHead adds about 4% end-to-end over DFlash2; it does not show that FlashHead
     beats our zero-copy top-65536 on Zen 5 or fixes MI210.
+  integration_disposition: integrated
+  disposition_evidence:
+  - P1 / QWEN4-FLASHHEAD-OFFLINE-SCREEN-1 reconciles Embedl DFlash2+FlashHead vs top-65536.
 - id: intake-3706
   arxiv_id: '2612.03418'
   url: https://arxiv.org/abs/2612.03418v1
@@ -591904,6 +591996,9 @@
   - '2026-12-08: Confirmed Table 1; narrowed headline to HumanEval and bitwise claim to the authors'' kernels.'
   reader_should_conclude: No dense looped model is served, and the A100 free-column assumption does not match MI210 verify
     cost. Keep the same-step drafting schedule as a pattern.
+  integration_disposition: monitor
+  disposition_evidence:
+  - 'M1: LoopD monitored until a local looped model clears K0 accuracy parity.'
 - id: intake-3707
   arxiv_id: '2612.03907'
   url: https://arxiv.org/abs/2612.03907v1
@@ -592077,6 +592172,9 @@
   - '2026-12-08: Confirmed decode retention; narrowed the Qwen3.5-2B comparison.'
   reader_should_conclude: 'Interesting architecture, not a serving candidate for MI210 or Zen 5: 1.3B base model, no
     observed llama.cpp support.'
+  integration_disposition: monitor
+  disposition_evidence:
+  - 'M1: Recurloop Transformer monitored (requires pretraining; no local looped model passes K0).'
 - id: intake-3708
   arxiv_id: null
   url: https://github.com/zgcagi/Recurloop
@@ -592200,6 +592298,9 @@
   dive_corrections:
   - '2026-12-08: README claims confirmed as stated; code not read, commit SHA not available from the page.'
   reader_should_conclude: Reference code only; nothing to integrate.
+  integration_disposition: monitor
+  disposition_evidence:
+  - 'M1: Recurloop repo monitored under M1.'
 - id: intake-3709
   arxiv_id: null
   url: https://huggingface.co/zgcagi/Recurloop-1.3B
@@ -592322,6 +592423,9 @@
   dive_corrections:
   - '2026-12-08: Card matches the paper''s 1.3B figures. Agent-prompt text on the page treated as data.'
   reader_should_conclude: A base-model checkpoint with custom code; no role in the stack.
+  integration_disposition: monitor
+  disposition_evidence:
+  - 'M1: Recurloop-1.3B weights monitored under M1.'
 - id: intake-3710
   arxiv_id: '2612.10360'
   url: https://arxiv.org/abs/2612.10360v1
@@ -592384,7 +592488,8 @@
     No code link seen in the fetched text.'
   read_depth: FULL
   lane_head: 204d5bb540ca46a5484b8304b159790418ef9de5
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/long-context-program.md
   handoffs_created: []
   contradicting_evidence:
   - The 12% figure counts full-attention layers only; dive arithmetic including Muse's 39 sliding-window layers gives
@@ -592514,6 +592619,9 @@
   reader_should_conclude: 'Evidence that EA-style failure on hybrid attention layers can be a scoring problem, and a
     candidate scorer to probe. It is not a drop-in for llama.cpp on MI210 or Zen 5: the results use ragged per-head eviction
     and no CPU or MI210 run exists.'
+  integration_disposition: integrated
+  disposition_evidence:
+  - P4 / INF59-AGGREGATION-AND-NONTERM-GATE-1 pre-registers post-EA-POOL-SCREEN whole-position MEMENTO comparison.
 - id: intake-3711
   arxiv_id: null
   url: https://arshiaafzal.github.io/blog/2026/ark-part1/
@@ -592673,6 +592781,9 @@
   - '2026-12-08: blog restates intake-3530; speedup figure differs (3.35x vs 3.8x).'
   reader_should_conclude: A readable account of Ark with no new lever for MI210 or Zen 5. Its stated write-time limitation
     is the opposite design choice to MEMENTO's repeated rescoring.
+  integration_disposition: knowledge_only
+  disposition_evidence:
+  - 'K3: Ark Part 1 blog recorded as knowledge-only (pretraining-only; noted 3.35x vs 3.8x blog/paper discrepancy).'
 - id: intake-3712
   arxiv_id: '2608.18486'
   url: https://arxiv.org/abs/2608.18486v2
@@ -592843,6 +592954,9 @@
   - '2026-12-08: ''consistently outperforms'' overturned on one task; cyclic speedup narrowed; capacity-only saving.'
   reader_should_conclude: A from-scratch architecture that halves stored KV without reducing decode KV traffic and makes
     prefill about 3x dearer. Nothing to apply to current checkpoints on MI210 or Zen 5.
+  integration_disposition: knowledge_only
+  disposition_evidence:
+  - 'K3: WhiteMatter v2 recorded as knowledge-only (from-scratch pretraining; halves stored KV, not decode read bandwidth).'
 - id: intake-3713
   arxiv_id: null
   url: https://github.com/Cy-47/White-Matter
@@ -592973,6 +593087,9 @@
   - '2026-12-08: README default and paper_new recipes have moved past the paper''s setup.'
   reader_should_conclude: MIT reference code if we ever need a strided-causal attention operator. Nothing to run on served
     models.
+  integration_disposition: knowledge_only
+  disposition_evidence:
+  - 'K3: WhiteMatter companion repo recorded as knowledge-only.'
 - id: intake-3714
   arxiv_id: '2512.20687'
   url: https://arxiv.org/abs/2512.20687v2
@@ -593030,7 +593147,8 @@
     submission.'
   read_depth: PARTIAL
   lane_head: 204d5bb540ca46a5484b8304b159790418ef9de5
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/long-context-program.md
   handoffs_created: []
   contradicting_evidence:
   - Small 600M/900M/1.2B trained hierarchical architectures are not plug-in compression proofs for an arbitrary frozen
@@ -593156,6 +593274,10 @@
     EA-POOL-SCREEN + offline Lux pooling screen.'
   reader_should_conclude: Low-rate global state can reduce MI210 HBM and Zen 5 DRAM traffic. A frozen-model retrofit
     needs separate quality evidence; paper TPM is not an EPYC speed forecast.
+  integration_disposition: integrated
+  disposition_evidence:
+  - P4 / COLAB-PHOTON-KV-COMPRESSOR-27B-1 trains PHOTON-style learned KV compressor on Colab for Qwen3.8-27B 16 full-attn
+    layers (gated on offline Lux pooling screen).
 - id: intake-3715
   arxiv_id: null
   url: https://github.com/Altena-Works/Lux
@@ -593207,7 +593329,8 @@
     fetched text. Full license text unavailable under this read-only raw-source contract.
   read_depth: FULL
   lane_head: 204d5bb540ca46a5484b8304b159790418ef9de5
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/long-context-program.md
   handoffs_created: []
   contradicting_evidence:
   - Actual LICENSE 1.2 body is not included in the supplied raw text, so redistribution, modification and paid/internal-service
@@ -593331,6 +593454,10 @@
     ~32 GiB host RAM, and appears to drop hybrid GDN state between calls.'
   reader_should_conclude: Treat Lux as a design and ablation lead for MI210/Zen 5 tiered context. The source does not
     establish a permissive component or a compression-only quality success.
+  integration_disposition: integrated
+  disposition_evidence:
+  - P4 / INF59-LUX-KV-POOLING-OFFLINE-SCREEN-1 & COLAB-PHOTON-KV-COMPRESSOR-27B-1 adopt Lux@797e992c2 KV pooling math
+    and trainer under personal non-commercial use.
 - id: intake-3716
   arxiv_id: null
   url: https://github.com/kiyo2010/Fujitsu-Kozuchi-PHOTON-Rebuilt-Ver
@@ -593379,7 +593506,8 @@
     Remote repo SHA/date unavailable; dependency pin is explicitly observed.
   read_depth: PARTIAL
   lane_head: 204d5bb540ca46a5484b8304b159790418ef9de5
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/long-context-program.md
   handoffs_created: []
   contradicting_evidence:
   - Full LICENSE body is not in raw snapshot; exact permission wording, redistribution and derivative conditions cannot
@@ -593500,6 +593628,10 @@
     rather than KV compression; ~3-5d estimate, optional recall-only vs latent+recall shim.'
   reader_should_conclude: Bundle preservation is useful on MI210 and Zen 5, but calibration and quality validation determine
     adoption value. Noncommercial/no-fee restrictions require exact-text review before code reuse.
+  integration_disposition: integrated
+  disposition_evidence:
+  - P4 / INF59-LUX-KV-POOLING-OFFLINE-SCREEN-1 includes optional PHOTON-Rebuilt@efd1df053 recall-only vs latent+recall
+    shim control under personal non-commercial use.
 - id: intake-3717
   arxiv_id: null
   url: https://github.com/jesdga95/basalt/releases/tag/v0.7.1
@@ -593552,7 +593684,8 @@
     Cross-reference intake-3584 was supplied by operator; its raw text was not read.
   read_depth: FULL
   lane_head: 204d5bb540ca46a5484b8304b159790418ef9de5
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/kernel-champion-and-promotion.md
   handoffs_created: []
   contradicting_evidence:
   - Local source already documents and guards a closely related late-read allocator-reuse defect; a Basalt defect is
@@ -593671,6 +593804,9 @@
     instance established.'
   reader_should_conclude: Adopt the overlap invariant and regression shape on both MI210 and Zen 5. Existing guards materially
     address this defect class, but a bounded long-prompt test remains the way to validate allocated runtime graphs.
+  integration_disposition: integrated
+  disposition_evidence:
+  - P2 / QWEN4-HC-OVERLAP-AND-ALLOC-GUARD-1 adds >2K ubatch HC row-write overlap regression per Basalt v0.7.1.
 - id: intake-3718
   arxiv_id: null
   url: https://github.com/vtrivedy/skills/tree/main/skills/research-depth
@@ -593707,7 +593843,8 @@
   notes: Partial reading of supplied raw text; local grounding at epyc-root 204d5bb in associated dive.
   read_depth: PARTIAL
   lane_head: 204d5bb540ca46a5484b8304b159790418ef9de5
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/reviewer-control-plane.md
   handoffs_created: []
   contradicting_evidence:
   - Directory listing only; raw SKILL.md content and six specific operator refinements were not supplied.
@@ -593773,6 +593910,9 @@
   - '2026-12-08: Directory listing only; raw SKILL.md content and six specific operator refinements were not supplied.'
   reader_should_conclude: Test the transfer on MI210 and Zen 5 using matched workloads and explicit cost; no source establishes
     hardware-specific gains.
+  integration_disposition: integrated
+  disposition_evidence:
+  - P8 / OP-RESEARCH-INTAKE-DEPTH-REFINEMENTS-1 presents 6 research-depth refinements for operator selection.
 - id: intake-3719
   arxiv_id: null
   url: https://matt.might.net/articles/phd-school-in-pictures/
@@ -593875,6 +594015,9 @@
   - '2026-12-08: Illustration and essay, not an empirical evaluation.'
   reader_should_conclude: Test the transfer on MI210 and Zen 5 using matched workloads and explicit cost; no source establishes
     hardware-specific gains.
+  integration_disposition: knowledge_only
+  disposition_evidence:
+  - 'K6: Matt Might research-depth essay recorded as methodological reference.'
 - id: intake-3720
   arxiv_id: '2612.07908'
   url: https://arxiv.org/abs/2612.07908v1
@@ -593989,6 +594132,9 @@
   - '2026-12-08: Formal proof-library sandbox and model-specific runs; no guarantee for repository write governance.'
   reader_should_conclude: Test the transfer on MI210 and Zen 5 using matched workloads and explicit cost; no source establishes
     hardware-specific gains.
+  integration_disposition: knowledge_only
+  disposition_evidence:
+  - 'K6: DeepMind Self-Govern recorded as reference for REV-02/RTG-34 (human-set rules; no automated expulsion).'
 - id: intake-3721
   arxiv_id: '2612.08318'
   url: https://arxiv.org/abs/2612.08318v1
@@ -594032,7 +594178,8 @@
   notes: Partial reading of supplied raw text; local grounding at epyc-root 204d5bb in associated dive.
   read_depth: PARTIAL
   lane_head: 204d5bb540ca46a5484b8304b159790418ef9de5
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/eval-tower-program.md
   handoffs_created: []
   contradicting_evidence:
   - Four public tasks, constructed defects and model dependence; not proof that all skills are harmful.
@@ -594098,6 +594245,9 @@
   - '2026-12-08: Four public tasks, constructed defects and model dependence; not proof that all skills are harmful.'
   reader_should_conclude: Test the transfer on MI210 and Zen 5 using matched workloads and explicit cost; no source establishes
     hardware-specific gains.
+  integration_disposition: integrated
+  disposition_evidence:
+  - P7 / EVL14-SKILL-AB-SIMPLE-REWRITE-CONTROL-1 requires paired no-skill/original/simple-rewrite baselines.
 - id: intake-3722
   arxiv_id: '2612.09311'
   url: https://arxiv.org/abs/2612.09311v1
@@ -594142,7 +594292,8 @@
   notes: Partial reading of supplied raw text; local grounding at epyc-root 204d5bb in associated dive.
   read_depth: PARTIAL
   lane_head: 204d5bb540ca46a5484b8304b159790418ef9de5
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/routing-program.md
   handoffs_created: []
   contradicting_evidence:
   - Saved single model runs per task, task-level whole-run routing, repeated random splits; does not establish local
@@ -594212,6 +594363,9 @@
     local EPYC performance.'
   reader_should_conclude: Test the transfer on MI210 and Zen 5 using matched workloads and explicit cost; no source establishes
     hardware-specific gains.
+  integration_disposition: integrated
+  disposition_evidence:
+  - P7 / RTG09-RM3-POOL-BEST-AND-SHUFFLE-CONTROL-1 adds best-in-pool + share-preserving shuffle baselines to RM-3/RC-6a.
 - id: intake-3723
   arxiv_id: '2612.09699'
   url: https://arxiv.org/abs/2612.09699v1
@@ -594260,7 +594414,8 @@
     Training not actionable under the no-training ruling.
   read_depth: FULL
   lane_head: 204d5bb540ca46a5484b8304b159790418ef9de5
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/speculative-decoding.md
   handoffs_created: []
   contradicting_evidence:
   - Cursor alone is 0.57x of standard decoding on rollouts.
@@ -594376,6 +594531,9 @@
   - '2026-12-08: speed claim confirmed against standard decoding, narrowed against tuned n-gram; training gain narrowed.'
   reader_should_conclude: The cursor-plus-floor rule is worth a zero-inference replay on Zen 5 whole-file edits; expect
     small gains over a tuned n-gram on ordinary files, and MI210 must beat MTP first.
+  integration_disposition: integrated
+  disposition_evidence:
+  - P5 / SPEC-SPLICE-AND-BANDIT-OFFLINE-REPLAY-1 replays Splice copy spans vs tuned n-gram offline on Zen 5.
 - id: intake-3724
   arxiv_id: '2612.09298'
   url: https://arxiv.org/abs/2612.09298v1
@@ -594427,7 +594585,8 @@
     but no consumer found @32a68f07a. Orchestrator @ab2f9aa3.
   read_depth: FULL
   lane_head: 204d5bb540ca46a5484b8304b159790418ef9de5
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/speculative-decoding.md
   handoffs_created: []
   contradicting_evidence:
   - All seven quality deltas are negative (authors call the cost small and systematic).
@@ -594542,6 +594701,9 @@
     drafter selection (code reading, untested).'
   reader_should_conclude: Per-call drafter choice is plausible on Zen 5, where copy drafting beat MTP 2.8x on code edits;
     on MI210 MTP/DFlash2 currently win, so a crossover may not exist.
+  integration_disposition: integrated
+  disposition_evidence:
+  - P5 / SPEC-SPLICE-AND-BANDIT-OFFLINE-REPLAY-1 tests drafter routing offline before server-side switching.
 - id: intake-3725
   arxiv_id: '2612.10513'
   url: https://arxiv.org/abs/2612.10513v1
@@ -594593,7 +594755,8 @@
     mmvq.cu:599/727, speculative-tree.h @32a68f07a; INK2-MEAS-1.'
   read_depth: FULL
   lane_head: 204d5bb540ca46a5484b8304b159790418ef9de5
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/speculative-decoding.md
   handoffs_created: []
   contradicting_evidence:
   - 'Peak is a plateau: W=6 within 0.9-1.8% of W=8.'
@@ -594715,6 +594878,9 @@
     8 is the served verify width.'
   reader_should_conclude: Pick Inkling verify width by measured MI210 round time; do not import width 8, and on Zen 5
     it already loses. Trees are worth only a few percent.
+  integration_disposition: integrated
+  disposition_evidence:
+  - P5 / SPEC-WIDTH-468-AND-DETREND-PROBE-1 probes MI210 widths {4,6,8} around verified mmvq.cu:727 4->5 crossover.
 - id: intake-3726
   arxiv_id: '2612.08211'
   url: https://arxiv.org/abs/2612.08211v1
@@ -594764,7 +594930,8 @@
     at lane_head.
   read_depth: FULL
   lane_head: 204d5bb540ca46a5484b8304b159790418ef9de5
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/speculative-decoding.md
   handoffs_created: []
   contradicting_evidence:
   - 2.48x is the best of eight seeds on 1,000 TinyStories requests; Table 5 gives 2.139x.
@@ -594879,6 +595046,9 @@
   - '2026-12-08: Confirmed the controller design and ablations; narrowed the 2.48x headline.'
   reader_should_conclude: Take the controller hygiene (de-trend by prefix length, require confidence before switching)
     into CAFE-3; leave the layer-skip drafter.
+  integration_disposition: integrated
+  disposition_evidence:
+  - P5 / SPEC-WIDTH-468-AND-DETREND-PROBE-1 borrows SPIRIT prefix-length de-trending + confidence bounds for CAFE-3.
 - id: intake-3727
   arxiv_id: '2612.08461'
   url: https://arxiv.org/abs/2612.08461v1
@@ -594931,7 +595101,8 @@
   notes: Main body and targeted appendix passages read. DWC/STOP-D compared from index records only.
   read_depth: PARTIAL
   lane_head: 204d5bb540ca46a5484b8304b159790418ef9de5
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/speculative-decoding.md
   handoffs_created: []
   contradicting_evidence:
   - Broad baseline matrix and budget-matched rows are single-seed.
@@ -595047,6 +595218,10 @@
     retaining 56.8% top-1 causal selector precision caveat.'
   reader_should_conclude: A selection rule for where to distill, not a rollout accelerator like DWC or STOP-D; nothing
     to run while training is blocked.
+  integration_disposition: integrated
+  disposition_evidence:
+  - P9 / COLAB-DISTILL-DWC-CDOPD-PILOT-1 evaluates CD-OPD vs DWC in conditional Colab distillation pilot after lifting
+    Colab training deferral.
 - id: intake-3728
   arxiv_id: null
   url: https://one.google.com/about/google-ai-plans/
@@ -595083,7 +595258,8 @@
   notes: Belgium/German localisation; plan prices not captured in the fetched text. Targeted passages read.
   read_depth: PARTIAL
   lane_head: 204d5bb540ca46a5484b8304b159790418ef9de5
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/speculative-decoding.md
   handoffs_created: []
   contradicting_evidence:
   - Ultra card (2,000 units with $40) conflicts with the table (1,000 for the third tier).
@@ -595172,6 +595348,10 @@
     NVIDIA/CUDA only, 24h session cap); lifts 2026-11-24 training deferral for Colab jobs (local MI210/EPYC training
     stays deferred; Qwen4 own-harness RL stays blocked by HARNESS-ADAPTER-LOCAL-PILOT-1 NO_GO).'
   reader_should_conclude: A resource note, not an active plan; CUDA/TPU cloud runtimes give no gfx90a evidence.
+  integration_disposition: integrated
+  disposition_evidence:
+  - P9 seeds ranked Google AI Ultra 20x Colab training backlog (~200 G4-h/mo + $100/mo Cloud credit) across DF2-FT-1,
+    DF2-BLOCK16, FlashHead, PHOTON 27B KV, and conditional DWC/CD-OPD.
 - id: intake-3729
   arxiv_id: null
   url: https://flaviocopes.com/google-ai-ultra-gpus/
@@ -595208,7 +595388,8 @@
   notes: Full text read. Commands in the article were treated as data and not run.
   read_depth: FULL
   lane_head: 204d5bb540ca46a5484b8304b159790418ef9de5
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/speculative-decoding.md
   handoffs_created: []
   contradicting_evidence:
   - Google's comparison table lists 1,000 units for the 20 TB Ultra tier.
@@ -595298,6 +595479,10 @@
   - '2026-12-08 Addendum + Wave-4 w4b: Planning envelope adopted (~180-220 RTX PRO 6000 / G4 GPU-h or ~110 H100 GPU-h/mo,
     mutually exclusive; 24h checkpoint/resume mandatory; measure real unit burn).'
   reader_should_conclude: Useful burn-rate estimates if cloud compute is ever approved; not a plan today.
+  integration_disposition: integrated
+  disposition_evidence:
+  - P9 adopts third-party Colab burn-rate envelope (~180-220 G4-h or ~110 H100-h/mo, 24h checkpoint/resume) as Month-1
+    ceiling.
 - id: intake-3730
   arxiv_id: null
   url: https://qwenaudio.github.io/qwen-audio-jev/
@@ -595339,7 +595524,8 @@
     and research/kpf-analysis/ak-intake-20261121/cacheclip-DESIGN.md:36.'
   read_depth: FULL
   lane_head: 204d5bb540ca46a5484b8304b159790418ef9de5
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/eval-tower-program.md
   handoffs_created: []
   contradicting_evidence:
   - 46–48 ms CPU latency does not appear in the fetched page; 160 ms is an attention interval.
@@ -595433,6 +595619,10 @@
   dive_corrections:
   - '2026-12-08: Verified fetched page; local transfer and performance remain unmeasured.'
   reader_should_conclude: Evaluate Tiny on Zen 5 and MI210; judge tests need order swaps and human labels.
+  integration_disposition: integrated
+  disposition_evidence:
+  - P6 / EVL14-JUDGE-ORDER-SWAP-AUDIT-1 adds order-swap + tie-retention guard; Jev-Tiny VAD deferred until STT parity
+    completes.
 - id: intake-3731
   arxiv_id: null
   url: inline:orenoa7-photon-kv-compressor-basalt
@@ -595504,7 +595694,8 @@
     quality and total-traffic validation. The inline digest cannot establish the reported speed or parity.
   integration_disposition: awaiting_dive
   disposition_evidence:
-  - Inline operator distillation or PDF-only source (stage1-unverified); no unverified metrics quoted in Stage-3 plan.
+  - Inline @orenoa7 (stage1-unverified, no published code/data); unverified numbers excluded, while verified Lux/PHOTON
+    compressor path runs under P4.
 - id: intake-3732
   arxiv_id: null
   url: inline:operator-paste-2026-12-08-raspy135-phase-temperature-article
@@ -595553,7 +595744,8 @@
   reader_should_conclude: Re-encounter with no new evidence; the local phase-sampler arm stays DROP.
   integration_disposition: awaiting_dive
   disposition_evidence:
-  - Inline operator distillation or PDF-only source (stage1-unverified); no unverified metrics quoted in Stage-3 plan.
+  - 'K5: Inline @raspy135 phase-temperature article (stage1-unverified, body unread); declined without new evidence over
+    closed DROP.'
 - id: intake-3733
   arxiv_id: null
   url: inline:vtrivedy-explainability-hot-path
@@ -595603,7 +595795,8 @@
     hardware-specific gains.
   integration_disposition: awaiting_dive
   disposition_evidence:
-  - Inline operator distillation or PDF-only source (stage1-unverified); no unverified metrics quoted in Stage-3 plan.
+  - 'K6/P8: Inline @Vtrivedy10 explainability-in-hot-path opinion (stage1-unverified); hot-path dive explanation included
+    in P8 proposal #6.'
 - id: intake-3734
   arxiv_id: null
   url: https://github.com/ggml-org/llama.cpp/pull/33695
@@ -595655,7 +595848,8 @@
     PR #33879 comparison is secondary (local d01 and quoted vmfu comment).'
   read_depth: FULL
   lane_head: 204d5bb540ca46a5484b8304b159790418ef9de5
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/speculative-decoding.md
   handoffs_created: []
   contradicting_evidence:
   - 'Intermediate 8e86d54/f83b812-era behavior is historical: 197fb06 follows requested changes and narrows scope; the
@@ -595795,6 +595989,9 @@
   reader_should_conclude: Use per-draft feature contracts on both MI210 and Zen 5; do not infer correct selection from
     target architecture alone. Treat this PR as an evolving design and conversion regression case, not a confirmed final
     combined patch.
+  integration_disposition: integrated
+  disposition_evidence:
+  - 'P1 / QWEN4-DFLASH-TAP-SOURCE-1 reconciles PR #33695 and #33879 tap semantics.'
 - id: intake-3735
   arxiv_id: null
   url: https://github.com/mw00/project-maya/pull/1579
@@ -595849,7 +596046,8 @@
     a0753e0, baseline 2d09df1a; no implementation or benchmark run locally.
   read_depth: FULL
   lane_head: 204d5bb540ca46a5484b8304b159790418ef9de5
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/kernel-champion-and-promotion.md
   handoffs_created: []
   contradicting_evidence:
   - The capture has no long-horizon Q8 KL protocol, rejected-change history, explicit FP22 decomposition, or native MTP
@@ -595985,6 +596183,9 @@
     long recurrence or rejection rollback.'
   reader_should_conclude: The useful transfer is quant-weight reuse plus explicit numerical boundaries. MI210 needs a
     new MFMA staging design and Zen5 needs SIMD weight reuse; neither inherits CUDA performance or long-horizon exactness.
+  integration_disposition: integrated
+  disposition_evidence:
+  - 'P2 / KLD-LONG-HORIZON-2K-DRIFT-GATE-1 grounds long-horizon Q8 KLD protocol from Maya PR #1579.'
 - id: intake-3736
   arxiv_id: null
   url: https://github.com/gufo-org/gufo
@@ -596162,6 +596363,9 @@
   reader_should_conclude: The expansion confirms an AMD runtime worth inspecting, but leaves the FlashHead-publication
     question unanswered. Evaluate wave64 gather cost on MI210 and sequential AVX-512 row access on Zen5 after actual
     code is obtained.
+  integration_disposition: knowledge_only
+  disposition_evidence:
+  - 'K2/P1 provenance check: gufo repo contains no public ROCm FlashHead kernel; offline screen runs first under P1.'
 - id: intake-3737
   arxiv_id: null
   url: https://huggingface.co/nvidia/parakeet-tdt_ctc-110m
@@ -596212,7 +596416,8 @@
     unavailable; paper dates are not checkpoint release dates.
   read_depth: FULL
   lane_head: 204d5bb540ca46a5484b8304b159790418ef9de5
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/speech-and-multimodal.md
   handoffs_created: []
   contradicting_evidence:
   - Card-level license/provenance is confirmed, but no immutable checkpoint revision, tensor digest, independent LICENSE
@@ -596345,6 +596550,9 @@
     full attention up to 20 minutes is a model-card statement.'
   reader_should_conclude: The card supports evaluating this attributed checkpoint under its stated CC-BY-4.0 terms. Zen5
     CPU latency and MI210 batching remain empirical questions, and exported tstt weights need their own pinned provenance.
+  integration_disposition: integrated
+  disposition_evidence:
+  - P6 / STT-TSTT-PARAKEET-ZEN5-PARITY-1 pins Parakeet-110M checkpoint provenance/license.
 - id: intake-3738
   arxiv_id: null
   url: https://github.com/vtrivedy/skills/blob/main/skills/research-depth/SKILL.md
@@ -596391,7 +596599,8 @@
     evaluation supplied. Local d12 used only to identify six provisional mappings.
   read_depth: FULL
   lane_head: 204d5bb540ca46a5484b8304b159790418ef9de5
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/reviewer-control-plane.md
   handoffs_created: []
   contradicting_evidence:
   - The actual SKILL.md body is present here, correcting the parent directory-only capture; it contains no measured outcome
@@ -596526,6 +596735,9 @@
   reader_should_conclude: Borrow question continuity and falsification for intake on both hardware targets. The source
     supports research discipline, while exact evidence schemas and hardware-specific task conversion remain EPYC design
     choices.
+  integration_disposition: integrated
+  disposition_evidence:
+  - P8 / OP-RESEARCH-INTAKE-DEPTH-REFINEMENTS-1 anchors actual research-depth SKILL.md body.
 - id: intake-3739
   arxiv_id: '2512.17970'
   url: https://arxiv.org/abs/2512.17970v1
@@ -596712,6 +596924,9 @@
     for IQ2, and the local grids already fit in LDS.'
   reader_should_conclude: CodeGEMM fixes a problem our IQ kernels do not have. Grid signs make the partial-sum table
     too large for 64 KB of LDS, and 640-2560-row experts cannot repay building it.
+  integration_disposition: declined
+  disposition_evidence:
+  - 'K2: CodeGEMM declined (IQ2 sign bits widen codes to 15-18 bits/8 weights, overflowing MI210 64 KB LDS).'
 - id: intake-3740
   arxiv_id: '2610.31913'
   url: https://arxiv.org/abs/2610.31913v1
@@ -596859,6 +597074,9 @@
     with indexed adds raises instruction count.'
   reader_should_conclude: Removing multiplies helps only where multiplies cost extra. On Zen 5 VNNI and gfx90a sdot4
     they come fused with the add, so binning is slower.
+  integration_disposition: declined
+  disposition_evidence:
+  - 'K2: Decode Late declined (hardware proposal; vpdpbusd/sdot4 already fuse mul+add).'
 - id: intake-3741
   arxiv_id: '2508.06753'
   url: https://arxiv.org/abs/2508.06753v3
@@ -596915,7 +597133,8 @@
     code, not from a load log.'
   read_depth: FULL
   lane_head: 204d5bb540ca46a5484b8304b159790418ef9de5
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/quantization-and-low-bit.md
   handoffs_created: []
   contradicting_evidence:
   - AVX2 client CPUs with 8-24 cores only; no AVX-512, AMD or NUMA server result.
@@ -597046,6 +597265,9 @@
   - '2026-12-08: LOCAL GAP: the x86 Q2_0 AVX-512 kernel is one row at a time, default OFF, and has no repack route.'
   reader_should_conclude: The useful part is the row-interleaved 2-bit layout, which fits our Q2_0 expert tensors. The
     larger find is that Q2_0 cannot run on our MI210 at all, so the recent low-bit GPU comparison was probably not all-GPU.
+  integration_disposition: integrated
+  disposition_evidence:
+  - P2 / HIP-Q2-0-PLACEMENT-AUDIT-1 surfaced missing HIP Q2_0 coverage; Zen 5 16-row Q2_0 layout monitored under M2.
 - id: intake-3742
   arxiv_id: '2611.23848'
   url: https://arxiv.org/abs/2611.23848v1
@@ -597100,7 +597322,8 @@
     arithmetic from recorded tok/s.'
   read_depth: FULL
   lane_head: 204d5bb540ca46a5484b8304b159790418ef9de5
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/deepseek-v41-flash-evaluation.md
   handoffs_created: []
   contradicting_evidence:
   - The 2.3x and 29% gains come from RDMA between nodes; a single MI210 host has no such path.
@@ -597227,6 +597450,9 @@
   - '2026-12-08: A hand-off of about 2 us cannot explain the local cpu-share collapse, which adds about 84 ms per token.'
   reader_should_conclude: This is the best AMD evidence that a GPU-to-CPU hand-off can cost about 2 us. It is worth porting
     only if our measured per-layer sync cost is several times that, and it does not explain the cpu-share collapse.
+  integration_disposition: integrated
+  disposition_evidence:
+  - P3 / C24-CPUSHARE-IDLE-GAP-AND-SYNC-PROBE-1 measures per-layer sync cost against 15.5 us KIWI threshold.
 - id: intake-3743
   arxiv_id: '2611.22019'
   url: https://arxiv.org/abs/2611.22019v1
@@ -597284,7 +597510,8 @@
     5 should hide 4-bit weight decode under DRAM; unmeasured on EPYC 9655.
   integration_disposition: awaiting_dive
   disposition_evidence:
-  - Inline operator distillation or PDF-only source (stage1-unverified); no unverified metrics quoted in Stage-3 plan.
+  - 'K2: CPTC PDF-only (stage1-unverified); hand-read confirms 64B table but ALU-bound 0.62x INT4 on GPU; declined for
+    MI210.'
 - id: intake-3744
   arxiv_id: '2502.18845'
   url: https://arxiv.org/abs/2502.18845v2
@@ -597451,6 +597678,9 @@
   - '2026-12-08: Table 3 average flagged as OpenOrca-driven'
   reader_should_conclude: No frozen-model retrofit. A SWAT model would need a sigmoid attention path in ggml on both
     MI210 and Zen 5.
+  integration_disposition: declined
+  disposition_evidence:
+  - 'K3: SWAT declined (requires from-scratch training and sigmoid attention).'
 - id: intake-3745
   arxiv_id: '2608.17202'
   url: https://arxiv.org/abs/2608.17202v3
@@ -597493,7 +597723,8 @@
   notes: Read abstract to IV-D, V-B to V-D, VI-A, VII-A, VII-F, VII-J, part of IX.
   read_depth: PARTIAL
   lane_head: 204d5bb540ca46a5484b8304b159790418ef9de5
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/speculative-decoding.md
   handoffs_created: []
   contradicting_evidence:
   - Expert recalibration roughly halves attributable gains
@@ -597607,6 +597838,9 @@
   - '2026-12-08: Supports D07 separation of correctness from refusal; does not change OP-D1 (A)'
   reader_should_conclude: Refusal removal does not show that an ablated model's answers are correct. Evaluation-only
     lesson; no MI210 or Zen 5 kernel content.
+  integration_disposition: integrated
+  disposition_evidence:
+  - P8 / OP-ABLITERATION-GLP-K1-EXCEPTION-1 mandates Fool's Gold correctness+degeneracy scoring if GLP exception approved.
 - id: intake-3746
   arxiv_id: '2609.17184'
   url: https://arxiv.org/abs/2609.17184v1
@@ -597744,6 +597978,9 @@
   - '2026-12-08: Confirmed loop-specific pipelining; platform transfer remains unmeasured.'
   reader_should_conclude: Early-loop proposals are promising on MI210 and Zen 5, contingent on a supported loop model
     and exact verification.
+  integration_disposition: monitor
+  disposition_evidence:
+  - 'M1: LoopSpec monitored under M1.'
 - id: intake-3747
   arxiv_id: '2610.21594'
   url: https://arxiv.org/abs/2610.21594v2
@@ -597883,6 +598120,9 @@
   - '2026-12-08: Confirmed model-specific learned drafting and feedback scheduling.'
   reader_should_conclude: Trained lookahead may reduce wasted loop work on both targets but model-specific training and
     execution cost need measurement.
+  integration_disposition: monitor
+  disposition_evidence:
+  - 'M1: LoopAhead monitored under M1.'
 - id: intake-3748
   arxiv_id: '2609.29812'
   url: https://arxiv.org/abs/2609.29812v2
@@ -598018,6 +598258,9 @@
   - '2026-12-08: Narrowed lossless accuracy to empirical task accuracy; residual quantization can degrade it.'
   reader_should_conclude: Sparse loop updates could reduce MI210 HBM and Zen 5 memory traffic; task accuracy and exactness
     must be tested separately.
+  integration_disposition: monitor
+  disposition_evidence:
+  - 'M1: FlashLoop monitored under M1.'
 - id: intake-3749
   arxiv_id: '2505.15141'
   url: https://arxiv.org/abs/2505.15141v2
@@ -598065,7 +598308,8 @@
   notes: Source raw text read; local orchestrator inspected at ab2f9aa3; no hardware experiment performed.
   read_depth: FULL
   lane_head: 204d5bb540ca46a5484b8304b159790418ef9de5
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/speculative-decoding.md
   handoffs_created: []
   contradicting_evidence:
   - Stationary mean acceptance assumption and best-fixed-arm call regret do not establish optimal wall-clock routing
@@ -598160,6 +598404,9 @@
     locally.'
   reader_should_conclude: A probe-free bandit can learn from observed reward on both targets; actual endpoint controls
     and unequal-cost arms determine feasibility.
+  integration_disposition: integrated
+  disposition_evidence:
+  - P5 / SPEC-SPLICE-AND-BANDIT-OFFLINE-REPLAY-1 evaluates probe-free BanditSpec UCB offline.
 - id: intake-3750
   arxiv_id: null
   url: https://gist.github.com/mercant1982/7c30f0463acb8d1f8ee95e95a76814a7
@@ -598213,7 +598460,8 @@
     src/models/qwen4exp.cpp:362,419 captures only the HC mean.
   read_depth: PARTIAL
   lane_head: 204d5bb540ca46a5484b8304b159790418ef9de5
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/speculative-decoding.md
   handoffs_created: []
   contradicting_evidence:
   - 'Single machine, single drafter, one code prompt and one prose prompt repeated over seeds: n=5 is seed variance,
@@ -598334,6 +598582,9 @@
     PR #33695 commits, not the newer author head.'
   reader_should_conclude: 'The RadixArk draft needs the attn_mix tap: a large, order-controlled acceptance gain on CUDA.
     It does not show that speculation beats plain or MTP on MI210 or Zen 5.'
+  integration_disposition: integrated
+  disposition_evidence:
+  - P1 / QWEN4-DFLASH-TAP-SOURCE-1 uses gist paired mean/attn_mix protocol.
 - id: intake-3751
   arxiv_id: '2305.05084'
   url: https://arxiv.org/abs/2305.05084v6
@@ -598392,7 +598643,8 @@
     has factor 8, 256 channels, 3x3 depthwise plus 1x1 pointwise subsampling.
   read_depth: FULL
   lane_head: 204d5bb540ca46a5484b8304b159790418ef9de5
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/speech-and-multimodal.md
   handoffs_created: []
   contradicting_evidence:
   - Speed is batched A100 throughput, not single-stream latency; no CPU or AMD numbers.
@@ -598487,6 +598739,9 @@
   - '2026-12-08: This is the paper Large model, not evidence about the Parakeet 110M checkpoint.'
   reader_should_conclude: The 8x depthwise front end is already what local parakeet.cpp loads. Its speed ratios do not
     predict single-stream Zen 5 or MI210 latency.
+  integration_disposition: integrated
+  disposition_evidence:
+  - P6 / STT-TSTT-PARAKEET-ZEN5-PARITY-1 confirms local parakeet.cpp 8x FastConformer subsampling baseline.
 - id: intake-3752
   arxiv_id: '2304.06795'
   url: https://arxiv.org/abs/2304.06795v2
@@ -598541,7 +598796,8 @@
     src/parakeet.cpp:2562-2646 implements both guards.
   read_depth: PARTIAL
   lane_head: 204d5bb540ca46a5484b8304b159790418ef9de5
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/speech-and-multimodal.md
   handoffs_created: []
   contradicting_evidence:
   - Short duration set 0-2 worsens LS WER.
@@ -598660,6 +598916,9 @@
   - '2026-12-08: Best-case dataset; LibriSpeech is about 2.1-2.2X.'
   reader_should_conclude: 'Decoder parity hinges on two guards outside the paper pseudocode: blank duration 0 forced
     to 1, and a per-frame symbol cap. The paper gives no streaming evidence.'
+  integration_disposition: integrated
+  disposition_evidence:
+  - P6 / STT-TSTT-PARAKEET-ZEN5-PARITY-1 adds TDT duration-0 loop-guard parity check.
 - id: intake-3753
   arxiv_id: null
   url: https://github.com/kaist-flexml-lab/loopspec
@@ -598767,6 +599026,9 @@
     inspected.'
   reader_should_conclude: Probe on MI210 and Zen 5 against matched baselines; upstream results do not establish local
     speed or quality.
+  integration_disposition: monitor
+  disposition_evidence:
+  - 'M1: LoopSpec repo monitored under M1.'
 - id: intake-3754
   arxiv_id: null
   url: https://github.com/zixuan264/LoopAhead
@@ -598908,6 +599170,9 @@
     inspected.'
   reader_should_conclude: Probe on MI210 and Zen 5 against matched baselines; upstream results do not establish local
     speed or quality.
+  integration_disposition: monitor
+  disposition_evidence:
+  - 'M1: LoopAhead repo monitored under M1.'
 - id: intake-3755
   arxiv_id: null
   url: https://github.com/Superone77/FlashLoop
@@ -599045,6 +599310,9 @@
   - '2026-12-08: Approximate updates require quality testing; reported maxima do not establish local benefit.'
   reader_should_conclude: Probe on MI210 and Zen 5 against matched baselines; upstream results do not establish local
     speed or quality.
+  integration_disposition: monitor
+  disposition_evidence:
+  - 'M1: FlashLoop repo monitored under M1.'
 - id: intake-3756
   arxiv_id: null
   url: https://github.com/sail-sg/BanditSpec
@@ -599087,7 +599355,8 @@
     Local grounding: scripts/fillers/v11/v11_driver.py:572-577 @ 204d5bb.'
   read_depth: PARTIAL
   lane_head: 204d5bb540ca46a5484b8304b159790418ef9de5
-  handoffs_updated: []
+  handoffs_updated:
+  - handoffs/active/speculative-decoding.md
   handoffs_created: []
   contradicting_evidence:
   - Length UCB uses tokens per wall-clock second; batch UCB uses accepted-plus-bonus length. No Exp3 found in inspected
@@ -599184,3 +599453,6 @@
     covered in KB intake-725 / arXiv:2503.01840; PyTorch wrapper adds no new MI210/Zen5 kernel insight).'
   reader_should_conclude: Probe on MI210 and Zen 5 against matched baselines; upstream results do not establish local
     speed or quality.
+  integration_disposition: integrated
+  disposition_evidence:
+  - P5 / SPEC-SPLICE-AND-BANDIT-OFFLINE-REPLAY-1 adopts BanditSpec@4e6dd869 wall-clock committed-tok/s reward.

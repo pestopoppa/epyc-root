@@ -85,6 +85,11 @@
       · done when: pytest tests/test_moe_cache_keep_eldr.py passes with new RankServe scorer/miss-path/temp-exec tests, and offline replay JSON on held-out INF-72-RT1 Q38FN & DS41 MCT1 traces compares ClassLRU vs KEEP-warm vs RankServe savings-per-byte projected TPOT & PCIe bytes at equal HBM budget (0.0000 KLD, complete denominator) with GO (>=+5% projected TPOT) or stop-on-futility verdict before any C++ port.
       · gate: none        · inputs: `research/deep-dives/dec02-2026-morning-brief/sweep1b-rankserve-deepinfer-looped-speculativeloop.md`
 
+- [ ] **C24-CPUSHARE-IDLE-GAP-AND-SYNC-PROBE-1** [inference] Add a CPU idle-gap control and host-device sync-overhead timing break-out to C24-MOE-CACHE-CPUSHARE-SMOKE to test whether GPU-phase idle gaps or sync cost (>15.5 us/layer threshold per KIWI) contribute to the cpu-share slowdown on single-socket EPYC + MI210.
+      · done when: Timing receipt JSON reports idle-gap slowdown ratio and per-layer sync microseconds; closes uncore/sync hypothesis if slowdown <1.05x and sync <15.5 us/layer.
+      · gate: none        · inputs: `research/deep-dives/intake-20261208-dec8/d03-reglut-cpu-expert-offload.md` `research/deep-dives/intake-20261208-dec8/w2b-lowbit-and-offload.md`
+      · stop rule: Stop-on-answer after 3 paired idle-gap vs continuous-CPU runs; close immediately as ruled-out if ratio <1.05x.
+
 ## Tasks
 
 ### B — Port (experimental only; production stays frozen)

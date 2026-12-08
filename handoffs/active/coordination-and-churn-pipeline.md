@@ -136,3 +136,6 @@
       · stop rule: Assess whether prospective task outcomes support an accuracy A/B; 30 per arm is the planned sample, not an error estimate; checkpoint 2026-12-03; stop on completion and operator confirmation; fewer than 10 records by that date is NO-GO for accuracy A/B.
       · Audit 2026-12-07: 2026-12-03 NO-GO checkpoint has passed and required belief carrier is quarantined (`holds.yaml: vidya-belief-quarantine`); operator decision needed to close as NO-GO or re-scope without the quarantined carrier.
       · NEEDS-OWNER: Required brief sidecar is absent; owning session must create it outside this handoff-only lane.
+
+### Dec 8, 2026 Morning Brief — Knowledge Closures (`intake-3719,3720,3349,2652,2563,1113`, zero checkboxes)
+- **K6 (Governance & harness reference):** DeepMind Self-Govern (`intake-3720`) recorded as human-adjudicated jury reference (no automated expulsion on shared repos); Octopus-SI-OS (`intake-2563`) durable goal/permission/run/trigger records and deny-by-default tool sandbox noted as borrow-only patterns; Freehand (`intake-3349`, lower-tier caveat), HarnessMM (`intake-2652`), Anthropic (`intake-1113`), and Matt Might (`intake-3719`) recorded.
