@@ -361,7 +361,7 @@
       · gate: none        · inputs: `research/deep-dives/intake-20261208-dec8/d05-mflashkv-tstt-qwenaudiojev.md`
 
 ### Scoring Infrastructure Standardization + Tool-Use Eval Harness
-- [ ] **1c-fix (PRODUCTION-TOUCHING, GATED — scoped by the audit).** (a) Vendor the canonical `answer_scoring`
+- [x] **1c-fix (PRODUCTION-TOUCHING, GATED — scoped by the audit).** (a) Vendor the canonical `answer_scoring`
       contract into the orchestrator + a **shared golden-corpus drift test** (data-only coupling, consistent with
       orchestrator→research being a DATA dependency).
       **(a) DONE ✅ 2026-08-12** (`auditor` B15, orchestrator `39ff247b`, accepted after re-running the drift
@@ -400,6 +400,7 @@
       now marked `deprecated` in the schema, the description no longer falsely claims REPL `CALL()` exposure,
       and `/chat` logs a warning when a caller sets them. Removal becomes safe once the log shows no callers.
       6 new tests.
+  - ✅ 2026-12-08 CLOSED (S3 Wave 21 freshness verification): All four subparts `(a)` (`39ff247b`), `(b)` (`9a7181f2`), `(c)` (`f13b8682`), and `(d)` (`9a7181f2`) verified present and green on `epyc-orchestrator@origin/main` (`tests/unit/test_answer_scoring_drift.py` `18/18` PASS + `tests/unit/test_review_output_condensation.py` & `tests/unit/test_api_models_requests.py` `40/40` PASS = `58/58` PASS). [no-belief: offline-audit]
 - [x] **EV-32** **2a-iii-followon. Bound process/thread COUNT via cgroup v2 `pids.max`** — the correct mechanism (counts ✅ 2026-12-03 [no-belief: build/landing]
       only the scorer's own subtree, unaffected by co-tenants). Verified available on this host: `pids`
       controller present, child cgroup creatable; needs `+pids` in `cgroup.subtree_control`. Pair it with

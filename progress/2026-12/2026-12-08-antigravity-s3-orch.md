@@ -128,3 +128,7 @@
 - **Closed `[x]` (`RTG-22` `engineering-hygiene-backlog.md`):** `LOOP-7`, `GRANT-UNFILED-SUCCESSORS`, `LOOP-52` (retired as superseded by the Dec 3 campaign reset / keeper hold and Dec 7 `613 GB` cleanup `fe7f2c935`), and `NIB2-94` (operator explicitly declined HF token rotation, accepting `mode 600` on `/mnt/raid0/llm/hf-cache/{token,stored_tokens}` + `0` committed repo CLI argv leaks).
 - **Closed `[x]` (`EVL-10` `memory-program.md`):** `KT-5` (`MEMORY.md` split already complete at `40` lines + `INDEX-{benchmarking,constraints,workflow}.md`; external `kb-search` indexer config noted as out-of-repo).
 - **Session total:** **79 boxes closed `[x]`**; hub indexes regenerated (`index_state.py --check` exit `0`) and `:8100` live view refreshed.
+
+### Wave 21 (Part 1) — `1c-fix` Closed `[x]` (`EVL-14`) + `REPL-EMB-4.2` Landed (`UFH-01`) (17:38Z)
+- **Closed `[x]` (`EVL-14` `eval-tower-program.md`):** `1c-fix` — verified all 4 subparts `(a)`–`(d)` (`39ff247b`, `9a7181f2`, `f13b8682`) live & green on `epyc-orchestrator@origin/main` (`58/58` PASS across `test_answer_scoring_drift.py`, `test_review_output_condensation.py`, `test_api_models_requests.py`). Session total: **80 boxes closed `[x]`**.
+- **Code landed (`UFH-01` `REPL-EMB-4.1` / `4.2`):** `epyc-orchestrator@364da56e` (`src/repl_document.py` + `tests/unit/test_repl_document_hybrid_search.py`, `29/29` PASS, `0` ruff; default-OFF preserved; box stays `[ ]` OPEN pending E3b inference eval).

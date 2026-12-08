@@ -188,8 +188,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-08T17:34:11Z",
-  "head_sha": "f05c59e803c528f41aacf07b66f1d744dea87b3b",
+  "generated_at": "2026-12-08T17:39:26Z",
+  "head_sha": "c85a52d23495dd4d94f27e7a33755000b14af175",
   "inflow_summary": {
     "churn_48h": 179,
     "churn_7d": 668,
@@ -678,18 +678,18 @@
       "track": "episodic memory integrity"
     },
     {
-      "actionable_open": 8,
+      "actionable_open": 7,
       "age_days": 0,
       "archived_closed": 240,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 272,
-      "closed_in_file": 32,
-      "dispatchable": 23,
+      "closed": 273,
+      "closed_in_file": 33,
+      "dispatchable": 22,
       "domain": "research-evaluation",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 8,
+        "actionable": 7,
         "dep_blocked": 7,
         "inference_gated": 4,
         "operator_gated": 5
@@ -718,7 +718,7 @@
         "followup_7d": 0,
         "intake_48h": 4,
         "intake_7d": 6,
-        "open_followup_backed": 18,
+        "open_followup_backed": 17,
         "open_intake_backed": 6,
         "recent_churns": [
           {
@@ -848,7 +848,7 @@
       },
       "last_advanced": "2026-12-08",
       "next_action": "Run EV-JUDGE-FPR-1 & EV-4b/EV-25 on stack-up; close AEI-AP-RERUN-ARM",
-      "open": 24,
+      "open": 23,
       "priority": 0.5376,
       "priority_basis": {
         "basis": "T6 inference-ready best open item (I): EV-4 \u2014 Complete the decision-grade HE-R+ calibration baseline through the inference-batch ",
@@ -4748,7 +4748,7 @@
       "track": "kv prefix fork and paged attention"
     },
     {
-      "actionable_open": 16,
+      "actionable_open": 15,
       "age_days": 0,
       "archived_closed": 280,
       "blocked": 1,
@@ -4759,9 +4759,9 @@
       "domain": "user-facing-harness",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 16,
+        "actionable": 15,
         "dep_blocked": 8,
-        "inference_gated": 44,
+        "inference_gated": 45,
         "operator_gated": 14
       },
       "guarded": 0,
