@@ -158,8 +158,8 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-08T05:06:29Z",
-  "head_sha": "746eede50d67a39633ad34aa2fe2307e3ba05c58",
+  "generated_at": "2026-12-08T05:13:22Z",
+  "head_sha": "8bb6f6c0e9c38491203977fc6108c964d6d7ea2b",
   "inflow_summary": {
     "churn_48h": 119,
     "churn_7d": 800,
@@ -2187,9 +2187,9 @@
       "archived_closed": 121,
       "blocked": 2,
       "blocked_by": [],
-      "closed": 138,
-      "closed_in_file": 17,
-      "dispatchable": 43,
+      "closed": 139,
+      "closed_in_file": 18,
+      "dispatchable": 42,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "speech-and-multimodal.md",
@@ -2215,7 +2215,7 @@
         "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 0,
-        "open_followup_backed": 29,
+        "open_followup_backed": 28,
         "open_intake_backed": 16,
         "recent_churns": [
           {
@@ -2296,7 +2296,7 @@
       },
       "last_advanced": "2026-12-04",
       "next_action": "Run live STT5 FLEURS/MUSAN/AA arms (offline WER scorer qualified), STT3 whisper acceptance & STT7 predictions",
-      "open": 45,
+      "open": 44,
       "priority": 0.948,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-parakeet-observed-canary-20261027: harness fix",
