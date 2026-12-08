@@ -107,3 +107,7 @@
 ### Wave 17 (Part 1) — `INF-89` No-Throwaway Qwen4 Enforcement + `:8100` Radar Partial/Kernel Truth Fix (16:08Z)
 - **`INF-89` (`epyc-inference-research@f7f624269`, `55/55` PASS with torch in `dsenv`, `validate_colab_package.py` PASS, `0` ruff):** enforced operator no-throwaway Qwen4 target rule (`COLAB-DF2-BLOCK16-SWEEP-1` #1 and `COLAB-SELECTOR-FIT-1` #2 on `Qwen4-35B-A3B`, fail-closed against retiring 27B unless `--allow-legacy-27b`; `COLAB-PHOTON-KV-COMPRESSOR-27B-1` defaults to `--mode smoke` `<= 2.0 G4-h` with `--mode full` held for `Qwen4-27B`). Updated `INF-89` ledger table.
 - **`:8100` Radar truth fix (`scripts/handoffs/index_state.py`, `29/29` PASS, `0` ruff on test):** classified already-built partials waiting on live reload/receipts, explicit `only after`/`gated on` sequencing gates, `next stack-change package` items, and `gfx90a`/`HIP`/`llama.cpp-experimental` kernel builds accurately (`INF-80` `4->0` actionable, `RTG-58` `12->3`, `RTG-09` `12->4`, `RTG-08` `5->3`, global `174->132`).
+
+### Wave 17 (Part 2) — `KVU-16h-runner` Closed `[x]` (`RTG-58`) (16:10Z)
+- **Repo push:** `epyc-inference-research@1a7efd0b4` (`54/54` PASS, `kvu16h_no_draft_guard.py --check` `0` violations across all 5 runners, `0` ruff on new files).
+- **Deliverables:** `scripts/benchmark/kvu16h_no_draft_guard.py`, `tests/test_kvu16h_no_draft_isolation.py`, and drafted-server `speculative.n_max=0` refusal wired into `kpf18_gate.py`, `run_benchmark.py`, and `spec_rng_1_2.py`.
