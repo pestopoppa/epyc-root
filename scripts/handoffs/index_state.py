@@ -1257,6 +1257,48 @@ _HARDWARE_MARK = re.compile(r"(?i:\[(?:mi210|gpu|cpu[- ]bench)\b[^\]]*\]|\bsoak(
                             r"(?:\bMI210\b|\bGPU\b|CPU[- ]bench|llama-server|quiet host|whole[- ]host))")
 
 
+# The patterns below run on the block with whitespace collapsed, so a hard-wrapped phrase still matches.
+_BOX_REF = r"(?-i:\b[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*-\d+[a-z]?\b)"
+_WAIT_DEP = re.compile(
+    rf"stays (?:\[ \] )?open (?:solely )?(?:pending|until)\b[^.;]{{0,80}}?(?:\bsoak|\bhold\b|\banother box\b|{_BOX_REF})|"
+    rf"\bsoak[- ]window\b|\bpending[- ](?:after|post)[- ](?:the )?(?:next )?(?:API |stack )?reload|"
+    rf"\bwaiting on (?:another box|{_BOX_REF})", re.I)
+_OPERATOR_WAIT = re.compile(
+    r"\boperator (?:decision|approval|signature)\b|\bneeds an operator\b|\bhuman-only\b|\bratify script\b|"
+    r"\brun/pause decision\b|\boperator\b[^.;]{0,60}?\brelaunch window\b|\brelaunch window\b[^.;]{0,60}?\boperator\b|"
+    r"\bamendment bundle signed\b|(?<!merged )\bupstream PRs?\b(?!\s*#)|\bhardware proposal\b|\bMI350P\b|"
+    r"\bpublication outline\b", re.I)
+_CLASS_INFERENCE = re.compile(r"(?:·|^\s*[-*])\s*\**class\**:\s*\**inference\b", re.I | re.M)
+_LIVE = r"(?<![\w-])(?:live|inference|reload|relaunch|traffic|shadow|stack|run|served embedder|fresh baseline)(?![\w-])"
+_WAITS = r"\b(?:pending|needs?|awaits?|awaiting|waits?|waiting|remains?|stays (?:\[ \] )?open|box stays)\b"
+# An already-built partial: what is left is the live measurement. Overrides the "non-inference" self-description.
+_BUILT_WAITING = re.compile(
+    rf"\bcheckpoint #\d+\b(?=.{{0,200}}?\bpartial\b).{{0,300}}?{_WAITS}[^;]{{0,120}}?{_LIVE}|"
+    rf"\bbuild done\b.{{0,200}}?(?<![\w-])(?:live|smoke|inference)(?![\w-])", re.I)
+_INFERENCE_WAIT = re.compile(
+    r"\bneeds an? (?:inference|gpu) window\b|\blive stack\b|\bstack is down\b|\brelaunch window\b|"
+    r"\b48 ?h bootstrap\b|\bwall-hrs?\b|\bmeasure\b[^.;]{0,60}?\brate\b|\bre-baseline\b|"
+    r"\bcalibrate the judge\b|\brun the\b[^.;]{0,60}?\bprobe\b", re.I)
+_NO_INFERENCE = re.compile(r"\bnon-inference\b|\bzero[- ](?:compute|inference)\b|\bdoable now\b|"
+                           r"\bdesign work\b|\bcode-only\b", re.I)
+
+
+def box_text(lines: list[str], i: int) -> str:
+    """`own_block` of the checkbox at 0-based `i`, continued over blank lines into its indented notes."""
+    text, nums = _l1.own_block(lines, i)
+    indent = len(lines[i]) - len(lines[i].lstrip())
+    j = nums[-1] + 1
+    while j < len(lines):
+        line = lines[j]
+        if line.strip():
+            if (len(line) - len(line.lstrip()) <= indent or line.lstrip().startswith("#")
+                    or _l1.CHECKBOX.match(line)):
+                break
+            text += "\n" + line
+        j += 1
+    return text
+
+
 def gate_bucket(text: str, rec: dict | None = None, refused: str | None = None) -> str:
     """The ONE primary bucket of an open box: dep_blocked -> operator_gated -> inference_gated -> actionable.
 
@@ -1264,17 +1306,21 @@ def gate_bucket(text: str, rec: dict | None = None, refused: str | None = None) 
     "actionable" means no known blocker; it is NOT the dispatcher predicate (`box_index.skip_reason`), which
     also refuses boxes for form (lint, outside `### Backlog`, needs-owner)."""
     rec = rec or {}
+    flat = " ".join(text.replace("`", "").split())
     cls = rec.get("class")
     if cls is None:
         tag = re.search(r"\[(non-inference|inference|operator-decision|blocked-external)\]", text)
         cls = tag.group(1) if tag else ("inference" if _l1.INFER.search(text) else "non-inference")
     if (rec.get("gate_open") or rec.get("gate_unknown") or rec.get("holds") or rec.get("inputs_missing")
-            or refused == "dep" or cls == "blocked-external" or _HELD_MARK.search(text)):
+            or refused == "dep" or cls == "blocked-external" or _HELD_MARK.search(text)
+            or _WAIT_DEP.search(flat)):
         return "dep_blocked"
     if (refused == "operator" or cls == "operator-decision" or _l1.OPER.search(text)
-            or _OPERATOR_MARK.search(text)):
+            or _OPERATOR_MARK.search(text) or _OPERATOR_WAIT.search(flat)):
         return "operator_gated"
-    if cls == "inference" or ("[non-inference]" not in text and _HARDWARE_MARK.search(text)):
+    if cls == "inference" or _CLASS_INFERENCE.search(text) or _BUILT_WAITING.search(flat):
+        return "inference_gated"
+    if not _NO_INFERENCE.search(flat) and (_HARDWARE_MARK.search(text) or _INFERENCE_WAIT.search(flat)):
         return "inference_gated"
     return "actionable"
 
@@ -1313,7 +1359,7 @@ def derive_gate_breakdown(nodes: list[dict], state: dict, records: dict, paths: 
                 if n.get("state") == "blocked" or (names and (sec["name"] if sec else UNTRACKED) in names):
                     gb["dep_blocked"] += 1
                     continue
-                text = _l1.own_block(lines, lineno - 1)[0] if _l1.CHECKBOX.match(lines[lineno - 1]) else body
+                text = box_text(lines, lineno - 1) if _l1.CHECKBOX.match(lines[lineno - 1]) else body
                 gb[gate_bucket(text, records.get((n["handoff"], lineno)), refused.get(str(lineno)))] += 1
         gb["dep_blocked"] += max(0, n.get("open", 0) - sum(gb.values()))
         n["gate_breakdown"] = gb

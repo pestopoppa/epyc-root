@@ -1,6 +1,7 @@
 """Radar honesty: per-node open-box gate buckets, effective_readiness, and cross-handoff `box_gate` edges."""
 import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -66,6 +67,41 @@ class Buckets(unittest.TestCase):
         self.assertEqual(er(0, 0, 0, 5), "blocked")
         self.assertEqual(er(3, 0, 0, 0, blocked_by=["X"]), "blocked")
         self.assertEqual(er(0, 0, 0, 0), "clear")
+
+
+class Precision(unittest.TestCase):
+    def check(self, want, *texts):
+        for text in texts:
+            with self.subTest(text=text):
+                self.assertEqual(I.gate_bucket(text, _rec()), want)
+
+    def test_built_or_inference_class_boxes_are_inference_gated(self):
+        self.check("inference_gated",
+                   "- [ ] score it\n  · class: inference",
+                   "- [ ] [non-inference] x\n  BUILD DONE, box stays OPEN (live 5-episode slice pending)",
+                   "- [ ] x\n  Checkpoint #49 partial — box stays [ ] OPEN pending live :8074 inference run")
+
+    def test_operator_and_dependency_waits(self):
+        self.check("operator_gated", "- [ ] x\n  needs the operator\n  decision", "- [ ] run the ratify script")
+        self.check("dep_blocked", "- [ ] x\n  stays `[ ]` OPEN pending `EV-11a`", "- [ ] x; soak-window not elapsed")
+
+    def test_unbuilt_non_inference_work_stays_actionable(self):
+        self.check("actionable", "- [ ] [non-inference] add the flag for the live stack. Blocker: none",
+                   "- [ ] zero-inference screen of wall-hr logs", "- [ ] port merged upstream PR #32366",
+                   "- [ ] x\n  Checkpoint #1 partial — box stays `[ ]` OPEN until merged; `epyc-inference-research` abc")
+
+    def test_notes_after_a_blank_line_are_read_and_the_next_box_is_not(self):
+        lines = ["- [ ] a", "", "  · class: inference", "- [ ] b ratify script"]
+        self.assertEqual(I.box_text(lines, 0), "- [ ] a\n  · class: inference")
+
+    def test_breakdown_sums_to_open(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "A.md"
+            path.write_text("- [ ] a\n\n  · class: inference\n- [ ] b\n", encoding="utf-8")
+            node = {"id": "A", "handoff": "A.md", "open": 2}
+            I.derive_gate_breakdown([node], {"handoffs": {}}, {}, {"A.md": path})
+        self.assertEqual(node["gate_breakdown"], dict(zip(I.GATE_BUCKETS, (1, 1, 0, 0))))
+        self.assertEqual(sum(node["gate_breakdown"].values()), node["open"])
 
 
 class LiveTree(unittest.TestCase):
