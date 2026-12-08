@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-08T20:20:25Z",
-  "head_sha": "23b916f2541579f6e7709def98986981c8645812",
+  "generated_at": "2026-12-08T20:29:04Z",
+  "head_sha": "d245acb2838fdfa51d1b72c46b01257ba4634d57",
   "inflow_summary": {
-    "churn_48h": 178,
-    "churn_7d": 650,
+    "churn_48h": 179,
+    "churn_7d": 649,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 20,
-      "ticked": 152,
+      "ticked": 153,
       "transferred_folded": 6
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 121,
-      "ticked": 480,
+      "ticked": 479,
       "transferred_folded": 49
     },
-    "closed_48h": 152,
-    "closed_7d": 480,
+    "closed_48h": 153,
+    "closed_7d": 479,
     "followup_48h": 2,
     "followup_7d": 83,
     "intake_48h": 41,
@@ -2226,15 +2226,15 @@
       "archived_closed": 121,
       "blocked": 2,
       "blocked_by": [],
-      "closed": 140,
-      "closed_in_file": 19,
-      "dispatchable": 42,
+      "closed": 141,
+      "closed_in_file": 20,
+      "dispatchable": 41,
       "domain": "inference-research",
       "effective_readiness": "actionable",
       "gate_breakdown": {
         "actionable": 22,
         "dep_blocked": 3,
-        "inference_gated": 17,
+        "inference_gated": 16,
         "operator_gated": 2
       },
       "guarded": 0,
@@ -2242,7 +2242,7 @@
       "id": "INF-79",
       "inflow": {
         "churn_48h": 2,
-        "churn_7d": 7,
+        "churn_7d": 6,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2252,17 +2252,17 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "closed_48h": 2,
-        "closed_7d": 7,
+        "closed_7d": 6,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 1,
         "open_followup_backed": 28,
-        "open_intake_backed": 16,
+        "open_intake_backed": 15,
         "recent_churns": [
           {
             "date": "2026-12-08",
@@ -2317,15 +2317,6 @@
             "sha": "f4431176f2c52a2095642345e56d69a9b2850dcb",
             "text": "MM-5 \u2014 Dynamic-resolution normalisation for our own VL path (independent of the above).",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-01",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "ef82794315937928ce7e278c26f5bf165579ea32",
-            "text": "CS-45.2 \u2014 interruption-script spec for CS-4 set 5 and one metric table mapping FD-Bench and Full\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -2343,7 +2334,7 @@
       },
       "last_advanced": "2026-12-08",
       "next_action": "Run live STT5 FLEURS/MUSAN/AA arms (offline WER scorer qualified), STT3 whisper acceptance & STT7 predictions",
-      "open": 44,
+      "open": 43,
       "priority": 0.948,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-parakeet-observed-canary-20261027: harness fix",
@@ -2382,22 +2373,22 @@
       "handoff": "quantization-and-low-bit.md",
       "id": "INF-80",
       "inflow": {
-        "churn_48h": 12,
-        "churn_7d": 22,
+        "churn_48h": 13,
+        "churn_7d": 23,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 12,
+          "ticked": 13,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 21,
+          "ticked": 22,
           "transferred_folded": 0
         },
-        "closed_48h": 12,
-        "closed_7d": 21,
+        "closed_48h": 13,
+        "closed_7d": 22,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 3,
@@ -2405,6 +2396,15 @@
         "open_followup_backed": 7,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": "GSQ-RCO-SLQ-27B-SMOKE",
+            "kind": "ticked",
+            "sha": "d245acb2838fdfa51d1b72c46b01257ba4634d57",
+            "text": "[inference] Run a bounded 20-min PPL/KLD and `llama-bench` + MTP acceptance smoke of pre-built n\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -2466,15 +2466,6 @@
             "kind": "ticked",
             "sha": "b4fad5ed9cdf5df65ae413059bd0b3ec158a3bfe",
             "text": "EXL3-6c5a \u2014 emit the epyc.exl3.measurement.v1 rows, then ingest (filed 2026-10-25, from the 10-2\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-07",
-            "dest": null,
-            "id": "GGUF-RECIPE-SEARCH",
-            "kind": "ticked",
-            "sha": "7edae76452ad5c6b5d68fec3ae311cfda23f499f",
-            "text": "[inference] Run a bytes-budgeted greedy/ASHA search over per-tensor type maps restricted to iqk \u2026",
             "window_48h": true
           }
         ],
@@ -3847,7 +3838,7 @@
       "id": "RTG-100",
       "inflow": {
         "churn_48h": 10,
-        "churn_7d": 23,
+        "churn_7d": 22,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
@@ -3857,11 +3848,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 7,
-          "ticked": 13,
+          "ticked": 12,
           "transferred_folded": 3
         },
         "closed_48h": 8,
-        "closed_7d": 13,
+        "closed_7d": 12,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 0,

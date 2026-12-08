@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-03",
-      "open": 160
+      "open": 159
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -735,7 +735,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 10,
-        "churn_7d": 23,
+        "churn_7d": 22,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
@@ -745,11 +745,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 7,
-          "ticked": 13,
+          "ticked": 12,
           "transferred_folded": 3
         },
         "closed_48h": 8,
-        "closed_7d": 13,
+        "closed_7d": 12,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 0,
@@ -3132,22 +3132,22 @@
       "closed_in_file": 51,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 12,
-        "churn_7d": 22,
+        "churn_48h": 13,
+        "churn_7d": 23,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 12,
+          "ticked": 13,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 21,
+          "ticked": 22,
           "transferred_folded": 0
         },
-        "closed_48h": 12,
-        "closed_7d": 21,
+        "closed_48h": 13,
+        "closed_7d": 22,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 3,
@@ -3155,6 +3155,15 @@
         "open_followup_backed": 7,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": "GSQ-RCO-SLQ-27B-SMOKE",
+            "kind": "ticked",
+            "sha": "d245acb2838fdfa51d1b72c46b01257ba4634d57",
+            "text": "[inference] Run a bounded 20-min PPL/KLD and `llama-bench` + MTP acceptance smoke of pre-built n\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -3216,15 +3225,6 @@
             "kind": "ticked",
             "sha": "b4fad5ed9cdf5df65ae413059bd0b3ec158a3bfe",
             "text": "EXL3-6c5a \u2014 emit the epyc.exl3.measurement.v1 rows, then ingest (filed 2026-10-25, from the 10-2\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-07",
-            "dest": null,
-            "id": "GGUF-RECIPE-SEARCH",
-            "kind": "ticked",
-            "sha": "7edae76452ad5c6b5d68fec3ae311cfda23f499f",
-            "text": "[inference] Run a bytes-budgeted greedy/ASHA search over per-tensor type maps restricted to iqk \u2026",
             "window_48h": true
           }
         ],
@@ -3735,12 +3735,12 @@
     "speech-and-multimodal.md": {
       "archived_closed": 121,
       "blocked": 2,
-      "closed": 140,
-      "closed_in_file": 19,
+      "closed": 141,
+      "closed_in_file": 20,
       "guarded": 0,
       "inflow": {
         "churn_48h": 2,
-        "churn_7d": 7,
+        "churn_7d": 6,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3750,17 +3750,17 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "closed_48h": 2,
-        "closed_7d": 7,
+        "closed_7d": 6,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 1,
         "open_followup_backed": 28,
-        "open_intake_backed": 16,
+        "open_intake_backed": 15,
         "recent_churns": [
           {
             "date": "2026-12-08",
@@ -3815,15 +3815,6 @@
             "sha": "f4431176f2c52a2095642345e56d69a9b2850dcb",
             "text": "MM-5 \u2014 Dynamic-resolution normalisation for our own VL path (independent of the above).",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-01",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "ef82794315937928ce7e278c26f5bf165579ea32",
-            "text": "CS-45.2 \u2014 interruption-script spec for CS-4 set 5 and one metric table mapping FD-Bench and Full\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -3840,7 +3831,7 @@
         ]
       },
       "last_advanced": "2026-12-08",
-      "open": 42,
+      "open": 41,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
