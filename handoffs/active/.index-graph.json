@@ -180,25 +180,25 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-08T11:16:35Z",
-  "head_sha": "50d82530cb94b94125cf492c06e5a09aa0f0e214",
+  "generated_at": "2026-12-08T11:21:03Z",
+  "head_sha": "ecd344ed51e6ac68fa9c1f9c31eed825e908e613",
   "inflow_summary": {
-    "churn_48h": 156,
-    "churn_7d": 746,
+    "churn_48h": 157,
+    "churn_7d": 747,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 16,
-      "ticked": 134,
+      "ticked": 135,
       "transferred_folded": 6
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 125,
-      "ticked": 572,
+      "ticked": 573,
       "transferred_folded": 49
     },
-    "closed_48h": 134,
-    "closed_7d": 572,
+    "closed_48h": 135,
+    "closed_7d": 573,
     "followup_48h": 2,
     "followup_7d": 83,
     "intake_48h": 79,
@@ -1140,9 +1140,9 @@
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 387,
-      "closed_in_file": 51,
-      "dispatchable": 8,
+      "closed": 388,
+      "closed_in_file": 52,
+      "dispatchable": 7,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "speculative-decoding.md",
@@ -1168,7 +1168,7 @@
         "followup_7d": 2,
         "intake_48h": 16,
         "intake_7d": 26,
-        "open_followup_backed": 4,
+        "open_followup_backed": 3,
         "open_intake_backed": 4,
         "recent_churns": [
           {
@@ -1314,7 +1314,7 @@
       },
       "last_advanced": "2026-12-08",
       "next_action": "S2: run approved 27B target-precision control (then delete BF16) & SPEC-GRAM-DSPARK; S1/S2: fix CAFE-4 tol & DF2-EXL3 serving",
-      "open": 8,
+      "open": 7,
       "priority": 0.9769,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-gnx-r2-nativeproof-20261026: harness fix: original native read-onl",
@@ -4222,22 +4222,22 @@
       "handoff": "stack-lifecycle-program.md",
       "id": "RTG-36",
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 8,
+        "churn_48h": 3,
+        "churn_7d": 9,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 7,
+        "closed_48h": 3,
+        "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -4245,6 +4245,15 @@
         "open_followup_backed": 18,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "ecd344ed51e6ac68fa9c1f9c31eed825e908e613",
+            "text": "SSU-F4 \u2014 make the stack-change surfaces derive instead of restate.",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -4306,15 +4315,6 @@
             "kind": "ticked",
             "sha": "a5d00b27841a7ed8c3a66ea0676a44d738cbad5c",
             "text": "SCG-TEST-ORDER \u2014 fix the order-dependent test_safety_gate_baseline_eligibility failure. [too-big\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-01",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "a5d00b27841a7ed8c3a66ea0676a44d738cbad5c",
-            "text": "SSU-F10 \u2014 every GPU role on this host is un-auditable for VRAM between reloads, by",
             "window_48h": false
           }
         ],

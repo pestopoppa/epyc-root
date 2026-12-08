@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-03",
-      "open": 178
+      "open": 177
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -3634,8 +3634,8 @@
     "speculative-decoding.md": {
       "archived_closed": 336,
       "blocked": 0,
-      "closed": 387,
-      "closed_in_file": 51,
+      "closed": 388,
+      "closed_in_file": 52,
       "guarded": 0,
       "inflow": {
         "churn_48h": 22,
@@ -3658,7 +3658,7 @@
         "followup_7d": 2,
         "intake_48h": 16,
         "intake_7d": 26,
-        "open_followup_backed": 4,
+        "open_followup_backed": 3,
         "open_intake_backed": 4,
         "recent_churns": [
           {
@@ -3803,7 +3803,7 @@
         ]
       },
       "last_advanced": "2026-12-08",
-      "open": 8,
+      "open": 7,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3940,22 +3940,22 @@
       "closed_in_file": 18,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 8,
+        "churn_48h": 3,
+        "churn_7d": 9,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 7,
+        "closed_48h": 3,
+        "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -3963,6 +3963,15 @@
         "open_followup_backed": 18,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "ecd344ed51e6ac68fa9c1f9c31eed825e908e613",
+            "text": "SSU-F4 \u2014 make the stack-change surfaces derive instead of restate.",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -4024,15 +4033,6 @@
             "kind": "ticked",
             "sha": "a5d00b27841a7ed8c3a66ea0676a44d738cbad5c",
             "text": "SCG-TEST-ORDER \u2014 fix the order-dependent test_safety_gate_baseline_eligibility failure. [too-big\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-01",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "a5d00b27841a7ed8c3a66ea0676a44d738cbad5c",
-            "text": "SSU-F10 \u2014 every GPU role on this host is un-auditable for VRAM between reloads, by",
             "window_48h": false
           }
         ],
