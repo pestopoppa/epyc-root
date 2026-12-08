@@ -158,25 +158,25 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-08T10:31:35Z",
-  "head_sha": "3c0fa0c40f089530e96d92a44c305699a4dcadf9",
+  "generated_at": "2026-12-08T10:33:06Z",
+  "head_sha": "d4f9635cdf4afc756aa64dfecc45526701d9d47a",
   "inflow_summary": {
-    "churn_48h": 137,
-    "churn_7d": 745,
+    "churn_48h": 141,
+    "churn_7d": 749,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 16,
-      "ticked": 121,
+      "ticked": 125,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 126,
-      "ticked": 576,
+      "ticked": 580,
       "transferred_folded": 43
     },
-    "closed_48h": 121,
-    "closed_7d": 576,
+    "closed_48h": 125,
+    "closed_7d": 580,
     "followup_48h": 1,
     "followup_7d": 82,
     "intake_48h": 79,
@@ -681,22 +681,22 @@
       "handoff": "eval-tower-program.md",
       "id": "EVL-14",
       "inflow": {
-        "churn_48h": 7,
-        "churn_7d": 18,
+        "churn_48h": 9,
+        "churn_7d": 20,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 6,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 17,
+          "ticked": 19,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
-        "closed_7d": 17,
+        "closed_48h": 8,
+        "closed_7d": 19,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
@@ -704,6 +704,24 @@
         "open_followup_backed": 18,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": "EVL14-SKILL-AB-SIMPLE-REWRITE-CONTROL-1",
+            "kind": "ticked",
+            "sha": "d4f9635cdf4afc756aa64dfecc45526701d9d47a",
+            "text": "[non-inference] Require paired no-skill, original-skill, and simple-rewrite baselines plus held-\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": "EVL14-JUDGE-ORDER-SWAP-AUDIT-1",
+            "kind": "ticked",
+            "sha": "d4f9635cdf4afc756aa64dfecc45526701d9d47a",
+            "text": "[non-inference] Add randomized answer-order A/B swap and tie-retention checks to pairwise LLM/au\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -757,24 +775,6 @@
             "sha": "903879d0296054f182bddef52fc4dfb2ecc0976f",
             "text": "[non-inference] Audit active LLM-as-judge prompt assembly sites for truncation/elision caps (add\u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-06",
-            "dest": null,
-            "id": "EV-TTC-ADOPTION-RECEIPT-1",
-            "kind": "ticked",
-            "sha": "85753031ff7fd82844141fa4eedd6177c9e653ae",
-            "text": "[non-inference] Add a test-time-compute adoption rule and receipt fields to the eval tower: any \u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-04",
-            "dest": null,
-            "id": "EV-RLVR-MULTISEED-AND-BEHAVIOR-TAXONOMY-1",
-            "kind": "ticked",
-            "sha": "43f7142e3661d5d62a762499e3191707e9defd46",
-            "text": "[non-inference] Add multi-seed (>=3) pass@1 with spread, pass@k vs base, and a coding-agent beha\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -1126,22 +1126,22 @@
       "handoff": "speculative-decoding.md",
       "id": "INF-50",
       "inflow": {
-        "churn_48h": 15,
-        "churn_7d": 45,
+        "churn_48h": 16,
+        "churn_7d": 46,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 10,
+          "ticked": 11,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 8,
-          "ticked": 37,
+          "ticked": 38,
           "transferred_folded": 0
         },
-        "closed_48h": 10,
-        "closed_7d": 37,
+        "closed_48h": 11,
+        "closed_7d": 38,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 16,
@@ -1149,6 +1149,15 @@
         "open_followup_backed": 8,
         "open_intake_backed": 5,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": "SPEC-SPLICE-AND-BANDIT-OFFLINE-REPLAY-1",
+            "kind": "ticked",
+            "sha": "d4f9635cdf4afc756aa64dfecc45526701d9d47a",
+            "text": "[non-inference] Replay retained frontdoor coding and research traces offline on Zen 5 comparing \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -1210,15 +1219,6 @@
             "kind": "removed_declined",
             "sha": "97312d9097f4b082d1918ca8a34776c705b68c84",
             "text": "DTREE-A device-side tree builder + acceptance. Our host sampling/accept already costs 9.8 % and \u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-07",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "97312d9097f4b082d1918ca8a34776c705b68c84",
-            "text": "DTREE-B auto width controller (replaces P1 step (3)'s simple rule). Adopt Infernix's TreeWidthCo\u2026",
             "window_48h": true
           }
         ],
@@ -3512,22 +3512,22 @@
       "handoff": "routing-program.md",
       "id": "RTG-09",
       "inflow": {
-        "churn_48h": 4,
-        "churn_7d": 15,
+        "churn_48h": 5,
+        "churn_7d": 16,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 12,
+          "ticked": 13,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 12,
+        "closed_48h": 2,
+        "closed_7d": 13,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -3535,6 +3535,15 @@
         "open_followup_backed": 33,
         "open_intake_backed": 12,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": "RTG09-RM3-POOL-BEST-AND-SHUFFLE-CONTROL-1",
+            "kind": "ticked",
+            "sha": "d4f9635cdf4afc756aa64dfecc45526701d9d47a",
+            "text": "[non-inference] Add RouteMatrix's training-selected best-single-model and share-preserving shuff\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -3596,15 +3605,6 @@
             "kind": "ticked",
             "sha": "1763b4b67f41f7d5e3a46821f2b0a14b0e4907fe",
             "text": "[non-inference] Run a profile-only cProfile scan (under nice -n 19 taskset -c 84-87; zero Rust c\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-01",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "2256d514ae2e553a16511e736b006487c3795f47",
-            "text": "TD-18 \u2014 Calibration receipt upgrade (zero inference). Extend the typed_decisions calibration rec\u2026",
             "window_48h": false
           }
         ],
