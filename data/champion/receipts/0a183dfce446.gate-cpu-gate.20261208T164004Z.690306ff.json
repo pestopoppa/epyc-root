@@ -1,0 +1,11 @@
+{
+  "schema": "epyc.champion.receipt.v1",
+  "tree": "llama.cpp",
+  "commit": "0a183dfce446f96c53f890ab5e6000a987d9c3f8",
+  "recorded_at": "2026-12-08T16:40:04Z",
+  "evidence": "epyc-inference-research@066f36e72:data/wave37-20261208/W37-0A183DFCE-CPU-GATE-PASS.json",
+  "kind": "gate",
+  "gate": "cpu-gate",
+  "status": "pass",
+  "detail": "S2 Wave 37 CPU Gate 1 PASS (zero env overrides): 4/4 CPU-only linkage, 12/12 CPU unit tests, P8 canaries PASS, 8,236/8,236 CPU test-backend-ops PASS, 4/4 bit-exact greedy parity vs db4588bf2"
+}

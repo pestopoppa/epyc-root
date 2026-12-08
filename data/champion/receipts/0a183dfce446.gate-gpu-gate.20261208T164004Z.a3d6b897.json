@@ -1,0 +1,11 @@
+{
+  "schema": "epyc.champion.receipt.v1",
+  "tree": "llama.cpp",
+  "commit": "0a183dfce446f96c53f890ab5e6000a987d9c3f8",
+  "recorded_at": "2026-12-08T16:40:04Z",
+  "evidence": "epyc-inference-research@fed98acb3:data/wave37-20261208/gpu_gate_w37_0a183dfce.json",
+  "kind": "gate",
+  "gate": "gpu-gate",
+  "status": "pass",
+  "detail": "Wave 37 Unified MI210 Gate 1 15/15 PASS (zero env overrides): 6/6 KLDs PASS (0.000000 vs db4588bf2, 0.004808 20k vs W2), P8 canaries PASS, 8,114/8,114 spill gate 0 VGPR changes; peak VRAM 49.9 GiB"
+}
