@@ -177,3 +177,16 @@
 ### Wave 28 — `T5.1` Ratified & Closed `[x]` (`+1 [x]`) + `backlog-priority.json` Regenerated (21:13Z)
 - **Closed `[x]` (`RTG-02` `T5.1`):** Operator approved `epyc.scaffold_deploy_gate.v1`; updated `src/autopilot_core/scaffold_nothink_composite.py` + tests at `epyc-orchestrator@135927be` (`45/45` PASS, `0` ruff) and ratified `docs/design/t51-scaffold-deploy-gate-protocol-20261208.md`. Session total: **84 boxes closed `[x]`**.
 - **Hub hygiene (`handoffs/active/backlog-priority.json`):** Regenerated via `scripts/handoffs/backlog_priority.py` (clears 37-day stale warning, removes 150 archived rows, covers `INF-82/83/88/89` & `RTG-100`).
+
+---
+
+## Final Session Closeout — `antigravity-s3-orch` (2026-12-08 21:27Z)
+
+- **Grand total:** **84 boxes closed `[x]`** across Waves 0–28, plus full `:8100` Topology & Inflow Radar overhaul (Passes #1–#5), Month-1 Colab training packages (`INF-89` No-Throwaway Qwen4 rule), `UFH-01` full 88-box audit & offline code completion (`0` actionable), `RTG-58` (`0` actionable), `EVL-10` (`0` actionable), `AMD-UP` upstream ledger/scout/hybrid-plan/drafts & 3-repo README reconciliations, `EV-35` LCB v5/v6 pickle-free oracle validation, and `backlog-priority.json` regeneration (`0` stale-priority advisories).
+- **Latest pushed SHAs at closeout:**
+  - `epyc-orchestrator`: `135927be` (`T5.1` `epyc.scaffold_deploy_gate.v1` ratification)
+  - `epyc-inference-research`: `792a504e4` (`EV-35` LCB v5/v6 oracle validator; repo `origin/main` at `e1954abdc`)
+  - `epyc-root`: this commit (following `4b24c71fd` / `9ab1df6d2`)
+- **Preserved intentional uncommitted fork diff (do NOT discard):** `/mnt/raid0/llm/harness/opencode` (`base 350c726aa`, 6 files) holds the operator-authorized `UFH-21` structured JSON compaction serializer + `data:` URI redaction + updated tests (`70/70` offline Node PASS, `20/20` hostile classes closed), ready for host `bun test`, live `/compact`, and upstream advisory decision (`docs/reports/ufh21-compaction-laundering-20261208.md`).
+- **Cleanliness verified:** `0` leftover `wt-s3-*` worktrees, `0` leftover `tmp/s3-*` branches, `0` held push locks across all 3 repos, `0` GPU usage, `0` live daemons/keepers started, `index_state.py --check` exit `0`.
+- **Unblocked offline S3 work remaining:** **Exhausted across all 29 active handoffs** (remaining open boxes require live stack bringup/inference, MI210/ROCm ≥ 6.3 hardware builds, held keeper loops, or operator/external approvals).
