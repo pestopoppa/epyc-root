@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-08T21:14:26Z",
-  "head_sha": "e06512b2970b499645db32eb267ad7ca68e6a499",
+  "generated_at": "2026-12-08T21:17:08Z",
+  "head_sha": "4b24c71fdea6a6b0db13743a60fda08d78e11cb7",
   "inflow_summary": {
-    "churn_48h": 182,
-    "churn_7d": 645,
+    "churn_48h": 183,
+    "churn_7d": 646,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 21,
-      "ticked": 155,
+      "ticked": 156,
       "transferred_folded": 6
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 121,
-      "ticked": 475,
+      "ticked": 476,
       "transferred_folded": 49
     },
-    "closed_48h": 155,
-    "closed_7d": 475,
+    "closed_48h": 156,
+    "closed_7d": 476,
     "followup_48h": 2,
     "followup_7d": 83,
     "intake_48h": 41,
@@ -3322,22 +3322,22 @@
       "handoff": "autopilot-program.md",
       "id": "RTG-02",
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 16,
+        "churn_48h": 6,
+        "churn_7d": 17,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 4,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 14,
+          "ticked": 15,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
-        "closed_7d": 14,
+        "closed_48h": 5,
+        "closed_7d": 15,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 0,
@@ -3345,6 +3345,15 @@
         "open_followup_backed": 57,
         "open_intake_backed": 10,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "4b24c71fdea6a6b0db13743a60fda08d78e11cb7",
+            "text": "T5.1 \u2014 Codified measurement protocol for the deploy gate (see \u00a78). Accept: protocol-id assigned;\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -3406,15 +3415,6 @@
             "kind": "ticked",
             "sha": "49c91829820d4098e05cd07ca688bbdc3b61fcfe",
             "text": "AP-48 \u2014 Add backlog-aware adaptive full/split admission after the E13 burst baseline. Treat",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "49c91829820d4098e05cd07ca688bbdc3b61fcfe",
-            "text": "P17.BT-5c \u2014 Log pair CONTENT, not just ids. Persist winner/loser candidate IDs and both",
             "window_48h": false
           }
         ],
