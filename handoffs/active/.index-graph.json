@@ -188,8 +188,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-08T16:40:32Z",
-  "head_sha": "d1ed544673c9ba99aa45d31e90a8637548e4a73c",
+  "generated_at": "2026-12-08T16:47:00Z",
+  "head_sha": "b8e842ca89327360ed524a801a9a02c4993dbff2",
   "inflow_summary": {
     "churn_48h": 171,
     "churn_7d": 672,
@@ -4735,8 +4735,8 @@
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 345,
-      "closed_in_file": 65,
+      "closed": 346,
+      "closed_in_file": 66,
       "dispatchable": 81,
       "domain": "user-facing-harness",
       "effective_readiness": "actionable",

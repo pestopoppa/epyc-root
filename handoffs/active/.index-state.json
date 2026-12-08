@@ -1912,8 +1912,8 @@
     "harness-program.md": {
       "archived_closed": 280,
       "blocked": 1,
-      "closed": 345,
-      "closed_in_file": 65,
+      "closed": 346,
+      "closed_in_file": 66,
       "guarded": 0,
       "inflow": {
         "churn_48h": 15,
@@ -2121,11 +2121,11 @@
         "evidence": null
       },
       "refused": {
-        "417": "dep"
+        "418": "dep"
       },
       "row_id": "UFH-01",
       "state": "active",
-      "total": 427
+      "total": 428
     },
     "kernel-champion-and-promotion.md": {
       "archived_closed": 336,

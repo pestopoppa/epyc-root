@@ -111,3 +111,7 @@
 ### Wave 17 (Part 2) — `KVU-16h-runner` Closed `[x]` (`RTG-58`) (16:10Z)
 - **Repo push:** `epyc-inference-research@1a7efd0b4` (`54/54` PASS, `kvu16h_no_draft_guard.py --check` `0` violations across all 5 runners, `0` ruff on new files).
 - **Deliverables:** `scripts/benchmark/kvu16h_no_draft_guard.py`, `tests/test_kvu16h_no_draft_isolation.py`, and drafted-server `speculative.n_max=0` refusal wired into `kpf18_gate.py`, `run_benchmark.py`, and `spec_rng_1_2.py`.
+
+### Wave 18 — `TEST-ORDER-FLAKE-OPENAI-TOOLMODE` Closed `[x]` (`UFH-01`) (16:46Z)
+- **Repo push:** `epyc-orchestrator@43bc5905` (`251/251` PASS both two-file orders, `503/503` PASS both ten-file `-k` orders, `0` ruff).
+- **Root cause & fix:** `tests/unit/test_openai_client_tool_mode.py:64` shared the global `app` singleton's `RateLimitMiddleware._buckets['testclient']`; switched fixture to `TestClient(create_app())` per test and added `test_client_isolated_from_exhausted_global_rate_limit`.
