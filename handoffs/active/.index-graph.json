@@ -180,25 +180,25 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-08T11:09:59Z",
-  "head_sha": "eb259908a2d88d1282810df97f0fbebac82c66dd",
+  "generated_at": "2026-12-08T11:13:47Z",
+  "head_sha": "7d7dbd352d25d9eafee55e0e83426733ead6201f",
   "inflow_summary": {
-    "churn_48h": 152,
-    "churn_7d": 742,
+    "churn_48h": 155,
+    "churn_7d": 745,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 16,
-      "ticked": 130,
+      "ticked": 133,
       "transferred_folded": 6
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 125,
-      "ticked": 568,
+      "ticked": 571,
       "transferred_folded": 49
     },
-    "closed_48h": 130,
-    "closed_7d": 568,
+    "closed_48h": 133,
+    "closed_7d": 571,
     "followup_48h": 2,
     "followup_7d": 83,
     "intake_48h": 79,
@@ -3228,7 +3228,7 @@
       "track": "glm52 reviewer capability gates"
     },
     {
-      "age_days": 5,
+      "age_days": 0,
       "archived_closed": 314,
       "blocked": 1,
       "blocked_by": [],
@@ -3240,22 +3240,22 @@
       "handoff": "autopilot-program.md",
       "id": "RTG-02",
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 15,
+        "churn_48h": 3,
+        "churn_7d": 18,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 14,
+          "ticked": 17,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 14,
+        "closed_48h": 3,
+        "closed_7d": 17,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 0,
@@ -3263,6 +3263,33 @@
         "open_followup_backed": 60,
         "open_intake_backed": 10,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": "W-35",
+            "kind": "ticked",
+            "sha": "7d7dbd352d25d9eafee55e0e83426733ead6201f",
+            "text": "W1 runtime-facts consumption follow-up: remaining runtime-facts-backed reader consolidation stay\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "7d7dbd352d25d9eafee55e0e83426733ead6201f",
+            "text": "T3.1 \u2014 Add the scaffold-eligibility signal to episodic memory. Introduce a sub_decision/action_t\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "7d7dbd352d25d9eafee55e0e83426733ead6201f",
+            "text": "T4.1 \u2014 Offline replay to learn the gating policy from existing traces. Use the read-only journal\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-03",
             "dest": null,
@@ -3307,33 +3334,6 @@
             "sha": "49c91829820d4098e05cd07ca688bbdc3b61fcfe",
             "text": "MHS-8 \u2014 tighten the apply gate to \"only screened effects apply\", since only MutationEffect.UNSAF\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "408b0b5dc7a8ad8758280a6be0e950752cb7fe95",
-            "text": "BSV-2 \u2014 Differential testing on accept. Before promoting a mutation, run new vs old on the same \u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "408b0b5dc7a8ad8758280a6be0e950752cb7fe95",
-            "text": "BEP-5 \u2014 Sandbox-before-disk + granular accept/reject (general). Generalize Meta-Harness Tier-2's\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": "AP-HERMETIC-EVAL-AND-VERIFIER-BLINDNESS-1",
-            "kind": "ticked",
-            "sha": "31389bbb84176132b0e7acee71312735e7dc4af2",
-            "text": "[non-inference] Harden AutoPilot and src/harness_loop/ against transmissible reward hacking (arX\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -3371,7 +3371,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-03",
+      "last_advanced": "2026-12-08",
       "next_action": "Carry the model-keyed preservation decision into the v11 qualification package.",
       "open": 70,
       "priority": 0.6763,
