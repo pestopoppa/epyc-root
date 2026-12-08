@@ -28,7 +28,7 @@
       "blocked": 7,
       "handoffs": 9,
       "oldest_advance": "2026-12-01",
-      "open": 288
+      "open": 287
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -154,22 +154,22 @@
       "closed_in_file": 55,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 58,
+        "churn_48h": 7,
+        "churn_7d": 59,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 46,
+          "ticked": 47,
           "transferred_folded": 9
         },
-        "closed_48h": 6,
-        "closed_7d": 46,
+        "closed_48h": 7,
+        "closed_7d": 47,
         "followup_48h": 0,
         "followup_7d": 9,
         "intake_48h": 6,
@@ -177,6 +177,15 @@
         "open_followup_backed": 9,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": "AK-TENSORLEAN-BOUNDARY-AND-CANARY-GATES-1",
+            "kind": "ticked",
+            "sha": "91fff194741e2f3d87ce0be7d657373525efdcde",
+            "text": "[non-inference] Add TensorLean-style boundary-shape canaries (`intake-3453`: tail tiles, non-mul\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -238,15 +247,6 @@
             "kind": "ticked",
             "sha": "251fd31ab72d7165e670169bb0529f564ffef2c7",
             "text": "[non-inference] Port to gfx90a wave64 (`fattn.cu:L676,L1180,L1761`, `ggml-hip/CMakeLists.txt:L92\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "199269dcb51bd329dadf61e0f599a97fc718e49b",
-            "text": "AKX-P0d \u2014 base census for W1\u2013W6 on the current champion-of-record. [inference] \u00b7 done when: the \u2026",
             "window_48h": false
           }
         ],
@@ -1176,7 +1176,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 6,
-        "churn_7d": 47,
+        "churn_7d": 46,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1186,11 +1186,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 42,
+          "ticked": 41,
           "transferred_folded": 0
         },
         "closed_48h": 6,
-        "closed_7d": 42,
+        "closed_7d": 41,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 5,
@@ -1377,7 +1377,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 109,
+        "churn_7d": 108,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1387,11 +1387,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 53,
-          "ticked": 56,
+          "ticked": 55,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 56,
+        "closed_7d": 55,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -2355,8 +2355,8 @@
     "kv-cache-program.md": {
       "archived_closed": 450,
       "blocked": 5,
-      "closed": 526,
-      "closed_in_file": 76,
+      "closed": 527,
+      "closed_in_file": 77,
       "guarded": 0,
       "inflow": {
         "churn_48h": 5,
@@ -2379,7 +2379,7 @@
         "followup_7d": 10,
         "intake_48h": 3,
         "intake_7d": 4,
-        "open_followup_backed": 34,
+        "open_followup_backed": 33,
         "open_intake_backed": 10,
         "recent_churns": [
           {
@@ -2542,7 +2542,7 @@
         ]
       },
       "last_advanced": "2026-12-07",
-      "open": 39,
+      "open": 38,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -4199,7 +4199,7 @@
   "retired_inflows": [
     {
       "churn_48h": 0,
-      "churn_7d": 35,
+      "churn_7d": 34,
       "churn_breakdown_48h": {
         "completed_archive": 0,
         "removed_declined": 0,
@@ -4209,11 +4209,11 @@
       "churn_breakdown_7d": {
         "completed_archive": 0,
         "removed_declined": 2,
-        "ticked": 32,
+        "ticked": 31,
         "transferred_folded": 1
       },
       "closed_48h": 0,
-      "closed_7d": 32,
+      "closed_7d": 31,
       "followup_48h": 0,
       "followup_7d": 2,
       "intake_48h": 0,

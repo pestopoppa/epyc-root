@@ -158,25 +158,25 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-07T23:23:21Z",
-  "head_sha": "7436e2bb20fa5c127a97ccc68dbe80266bc40156",
+  "generated_at": "2026-12-07T23:59:51Z",
+  "head_sha": "91fff194741e2f3d87ce0be7d657373525efdcde",
   "inflow_summary": {
-    "churn_48h": 91,
-    "churn_7d": 847,
+    "churn_48h": 92,
+    "churn_7d": 845,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 11,
-      "ticked": 80,
+      "ticked": 81,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 129,
-      "ticked": 675,
+      "ticked": 673,
       "transferred_folded": 43
     },
-    "closed_48h": 80,
-    "closed_7d": 675,
+    "closed_48h": 81,
+    "closed_7d": 673,
     "followup_48h": 0,
     "followup_7d": 86,
     "intake_48h": 55,
@@ -187,13 +187,13 @@
         "completed_archive": 0,
         "date": "2026-12-03",
         "dest_state": "completed",
-        "exits": 35,
+        "exits": 34,
         "file": "handoffs/active/rocm-kernel-authoring.md",
         "id": "INF-03",
         "removed_declined": 2,
         "sha": "6fb4c5dddc152c6bbe0362f85e58d265b7f5540a",
         "slug": "rocm-kernel-authoring",
-        "ticked": 32,
+        "ticked": 31,
         "transferred_folded": 1
       }
     ]
@@ -1761,7 +1761,7 @@
       "id": "INF-70",
       "inflow": {
         "churn_48h": 6,
-        "churn_7d": 47,
+        "churn_7d": 46,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1771,11 +1771,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 42,
+          "ticked": 41,
           "transferred_folded": 0
         },
         "closed_48h": 6,
-        "closed_7d": 42,
+        "closed_7d": 41,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 5,
@@ -1982,7 +1982,7 @@
       "id": "INF-77",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 109,
+        "churn_7d": 108,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1992,11 +1992,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 53,
-          "ticked": 56,
+          "ticked": 55,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 56,
+        "closed_7d": 55,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -2497,22 +2497,22 @@
       "handoff": "autokernel-akx-program.md",
       "id": "INF-82",
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 58,
+        "churn_48h": 7,
+        "churn_7d": 59,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 46,
+          "ticked": 47,
           "transferred_folded": 9
         },
-        "closed_48h": 6,
-        "closed_7d": 46,
+        "closed_48h": 7,
+        "closed_7d": 47,
         "followup_48h": 0,
         "followup_7d": 9,
         "intake_48h": 6,
@@ -2520,6 +2520,15 @@
         "open_followup_backed": 9,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-07",
+            "dest": null,
+            "id": "AK-TENSORLEAN-BOUNDARY-AND-CANARY-GATES-1",
+            "kind": "ticked",
+            "sha": "91fff194741e2f3d87ce0be7d657373525efdcde",
+            "text": "[non-inference] Add TensorLean-style boundary-shape canaries (`intake-3453`: tail tiles, non-mul\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -2581,15 +2590,6 @@
             "kind": "ticked",
             "sha": "251fd31ab72d7165e670169bb0529f564ffef2c7",
             "text": "[non-inference] Port to gfx90a wave64 (`fattn.cu:L676,L1180,L1761`, `ggml-hip/CMakeLists.txt:L92\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "199269dcb51bd329dadf61e0f599a97fc718e49b",
-            "text": "AKX-P0d \u2014 base census for W1\u2013W6 on the current champion-of-record. [inference] \u00b7 done when: the \u2026",
             "window_48h": false
           }
         ],
@@ -4286,9 +4286,9 @@
       "archived_closed": 450,
       "blocked": 5,
       "blocked_by": [],
-      "closed": 526,
-      "closed_in_file": 76,
-      "dispatchable": 39,
+      "closed": 527,
+      "closed_in_file": 77,
+      "dispatchable": 38,
       "domain": "routing-and-optimization",
       "guarded": 0,
       "handoff": "kv-cache-program.md",
@@ -4314,7 +4314,7 @@
         "followup_7d": 10,
         "intake_48h": 3,
         "intake_7d": 4,
-        "open_followup_backed": 34,
+        "open_followup_backed": 33,
         "open_intake_backed": 10,
         "recent_churns": [
           {
@@ -4478,7 +4478,7 @@
       },
       "last_advanced": "2026-12-07",
       "next_action": "Run KPF-PRESSURE-RESTORE-27B-PEER-GATE & KPF-P1-REBASE-C23 (KPF-TOKENCAKE-OFFLOAD-1 merged & closed)",
-      "open": 44,
+      "open": 43,
       "priority": 1.0,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep kpf18-g3-r10-integration-cpu: harness fix: rc1 06:03:31Z, framing_pass=fals",
