@@ -158,25 +158,25 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-08T10:48:40Z",
-  "head_sha": "0c9f7bd67faf23063b1fd37fd5d608cb33a2c7cd",
+  "generated_at": "2026-12-08T10:52:14Z",
+  "head_sha": "5970c4adcd9ad658179ce1cbd770559668f10a06",
   "inflow_summary": {
-    "churn_48h": 143,
-    "churn_7d": 742,
+    "churn_48h": 144,
+    "churn_7d": 743,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 16,
-      "ticked": 127,
+      "ticked": 128,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 125,
-      "ticked": 574,
+      "ticked": 575,
       "transferred_folded": 43
     },
-    "closed_48h": 127,
-    "closed_7d": 574,
+    "closed_48h": 128,
+    "closed_7d": 575,
     "followup_48h": 1,
     "followup_7d": 82,
     "intake_48h": 79,
@@ -1126,22 +1126,22 @@
       "handoff": "speculative-decoding.md",
       "id": "INF-50",
       "inflow": {
-        "churn_48h": 16,
-        "churn_7d": 44,
+        "churn_48h": 17,
+        "churn_7d": 45,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 11,
+          "ticked": 12,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 8,
-          "ticked": 36,
+          "ticked": 37,
           "transferred_folded": 0
         },
-        "closed_48h": 11,
-        "closed_7d": 36,
+        "closed_48h": 12,
+        "closed_7d": 37,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 16,
@@ -1149,6 +1149,15 @@
         "open_followup_backed": 7,
         "open_intake_backed": 5,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": "QWEN4-FLASHHEAD-OFFLINE-SCREEN-1",
+            "kind": "ticked",
+            "sha": "5970c4adcd9ad658179ce1cbd770559668f10a06",
+            "text": "[non-inference] Run an offline draft-head cluster-containment screen on saved Qwen4 draft hidden\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -1210,15 +1219,6 @@
             "kind": "removed_declined",
             "sha": "97312d9097f4b082d1918ca8a34776c705b68c84",
             "text": "DF2-FT-1 \u2014 KL re-alignment pilot of the served 27B DFlash2 drafter on its own agentic traffic, t\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-07",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "97312d9097f4b082d1918ca8a34776c705b68c84",
-            "text": "DTREE-A device-side tree builder + acceptance. Our host sampling/accept already costs 9.8 % and \u2026",
             "window_48h": true
           }
         ],
