@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-08T16:11:05Z",
-  "head_sha": "cde258a5e0c2a622391795a62dd172ceca95323a",
+  "generated_at": "2026-12-08T16:12:48Z",
+  "head_sha": "d436b630efbce5a859258c14a9f08f547f36da00",
   "inflow_summary": {
-    "churn_48h": 169,
-    "churn_7d": 675,
+    "churn_48h": 170,
+    "churn_7d": 676,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 16,
-      "ticked": 147,
+      "ticked": 148,
       "transferred_folded": 6
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 118,
-      "ticked": 508,
+      "ticked": 509,
       "transferred_folded": 49
     },
-    "closed_48h": 147,
-    "closed_7d": 508,
+    "closed_48h": 148,
+    "closed_7d": 509,
     "followup_48h": 2,
     "followup_7d": 83,
     "intake_48h": 79,
@@ -4534,22 +4534,22 @@
       "handoff": "kv-cache-program.md",
       "id": "RTG-58",
       "inflow": {
-        "churn_48h": 12,
-        "churn_7d": 74,
+        "churn_48h": 13,
+        "churn_7d": 75,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 12,
+          "ticked": 13,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 11,
-          "ticked": 54,
+          "ticked": 55,
           "transferred_folded": 9
         },
-        "closed_48h": 12,
-        "closed_7d": 54,
+        "closed_48h": 13,
+        "closed_7d": 55,
         "followup_48h": 0,
         "followup_7d": 9,
         "intake_48h": 3,
@@ -4557,6 +4557,15 @@
         "open_followup_backed": 27,
         "open_intake_backed": 9,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "d436b630efbce5a859258c14a9f08f547f36da00",
+            "text": "KVU-16h-runner \u2014 bench runners give n_max: 0 (no-draft) arms their own server launch. [non-infer\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -4618,15 +4627,6 @@
             "kind": "ticked",
             "sha": "f51add3225122e50f82f39a51d60e70d095c37e7",
             "text": "KPF-33: P3 gate. [inference] \u00b7 done when: correctness checks pass and the P3 perf gate files KEE\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-07",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "90db73d41d5fce94b438122e751beecc0a7d6842",
-            "text": "KVU-LB1 \u2014 CPU FP16 V-accumulator follow-through from the upstream reading: attach our reduced re\u2026",
             "window_48h": true
           }
         ],
