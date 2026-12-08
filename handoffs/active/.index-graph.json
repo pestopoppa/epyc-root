@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-08T13:34:56Z",
-  "head_sha": "97bd4a9c5c12a4e0880e4b450a7d37df22839d0b",
+  "generated_at": "2026-12-08T13:36:53Z",
+  "head_sha": "fc7691d92d106a984241b32c120c2a4a4c936ae7",
   "inflow_summary": {
-    "churn_48h": 160,
-    "churn_7d": 695,
+    "churn_48h": 161,
+    "churn_7d": 696,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 16,
-      "ticked": 138,
+      "ticked": 139,
       "transferred_folded": 6
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 122,
-      "ticked": 524,
+      "ticked": 525,
       "transferred_folded": 49
     },
-    "closed_48h": 138,
-    "closed_7d": 524,
+    "closed_48h": 139,
+    "closed_7d": 525,
     "followup_48h": 2,
     "followup_7d": 83,
     "intake_48h": 79,
@@ -1595,18 +1595,18 @@
       "track": "yarn context extension research"
     },
     {
-      "actionable_open": 2,
+      "actionable_open": 1,
       "age_days": 0,
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 369,
-      "closed_in_file": 33,
-      "dispatchable": 12,
+      "closed": 370,
+      "closed_in_file": 34,
+      "dispatchable": 11,
       "domain": "inference-research",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 2,
+        "actionable": 1,
         "dep_blocked": 2,
         "inference_gated": 3,
         "operator_gated": 5
@@ -1615,29 +1615,38 @@
       "handoff": "kernel-champion-and-promotion.md",
       "id": "INF-65",
       "inflow": {
-        "churn_48h": 11,
-        "churn_7d": 25,
+        "churn_48h": 12,
+        "churn_7d": 26,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 11,
+          "ticked": 12,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 22,
+          "ticked": 23,
           "transferred_folded": 0
         },
-        "closed_48h": 11,
-        "closed_7d": 22,
+        "closed_48h": 12,
+        "closed_7d": 23,
         "followup_48h": 0,
         "followup_7d": 4,
         "intake_48h": 11,
         "intake_7d": 11,
-        "open_followup_backed": 10,
+        "open_followup_backed": 9,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": "QWEN4-HC-OVERLAP-AND-ALLOC-GUARD-1",
+            "kind": "ticked",
+            "sha": "fc7691d92d106a984241b32c120c2a4a4c936ae7",
+            "text": "[non-inference] Add adversarial regression tests covering (a) ggml-alloc HC row-write overlap ac\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -1699,15 +1708,6 @@
             "kind": "ticked",
             "sha": "906f114350e27d20db87d6bc03c521bbc8c65fd1",
             "text": "[inference] Measure the per-type MMVQ-versus-MMQ crossover on MI210 gfx90a for Q8_0, IQ4_XS and \u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-06",
-            "dest": null,
-            "id": "FA-VERIFY-P-TAIL-FTZ-PROBE-1",
-            "kind": "ticked",
-            "sha": "28dcb69e7ee1dbb1b1661b87e6e0d32a6b95afc0",
-            "text": "[inference] Probe the suspected softmax-tail flush bias in the default v11 HIP verify attention \u2026",
             "window_48h": true
           }
         ],
@@ -1799,7 +1799,7 @@
       },
       "last_advanced": "2026-12-08",
       "next_action": "champion/llama-cpp@184b8c93f; advance Wave 33/39 v12 candidates & Dec 7 Qwen4/HIP checks",
-      "open": 12,
+      "open": 11,
       "priority": 0.9075,
       "priority_basis": {
         "basis": "T5 inference-ready best open item (I): CH-26b - re-measure the DS41-1017 noise floor on 49550eda5 before any DS41 judgement: `gat",

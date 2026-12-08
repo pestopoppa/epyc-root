@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-03",
-      "open": 176
+      "open": 175
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -2130,33 +2130,42 @@
     "kernel-champion-and-promotion.md": {
       "archived_closed": 336,
       "blocked": 0,
-      "closed": 369,
-      "closed_in_file": 33,
+      "closed": 370,
+      "closed_in_file": 34,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 11,
-        "churn_7d": 25,
+        "churn_48h": 12,
+        "churn_7d": 26,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 11,
+          "ticked": 12,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 22,
+          "ticked": 23,
           "transferred_folded": 0
         },
-        "closed_48h": 11,
-        "closed_7d": 22,
+        "closed_48h": 12,
+        "closed_7d": 23,
         "followup_48h": 0,
         "followup_7d": 4,
         "intake_48h": 11,
         "intake_7d": 11,
-        "open_followup_backed": 10,
+        "open_followup_backed": 9,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": "QWEN4-HC-OVERLAP-AND-ALLOC-GUARD-1",
+            "kind": "ticked",
+            "sha": "fc7691d92d106a984241b32c120c2a4a4c936ae7",
+            "text": "[non-inference] Add adversarial regression tests covering (a) ggml-alloc HC row-write overlap ac\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -2218,15 +2227,6 @@
             "kind": "ticked",
             "sha": "906f114350e27d20db87d6bc03c521bbc8c65fd1",
             "text": "[inference] Measure the per-type MMVQ-versus-MMQ crossover on MI210 gfx90a for Q8_0, IQ4_XS and \u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-06",
-            "dest": null,
-            "id": "FA-VERIFY-P-TAIL-FTZ-PROBE-1",
-            "kind": "ticked",
-            "sha": "28dcb69e7ee1dbb1b1661b87e6e0d32a6b95afc0",
-            "text": "[inference] Probe the suspected softmax-tail flush bias in the default v11 HIP verify attention \u2026",
             "window_48h": true
           }
         ],
@@ -2317,7 +2317,7 @@
         ]
       },
       "last_advanced": "2026-12-08",
-      "open": 12,
+      "open": 11,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
