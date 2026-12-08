@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-08T11:58:31Z",
-  "head_sha": "24b721f084210992a3575b8f01c4ce280f56276b",
+  "generated_at": "2026-12-08T11:59:46Z",
+  "head_sha": "3dfb89edc69b4710445bc4e7695de2a8f8efdcad",
   "inflow_summary": {
-    "churn_48h": 159,
-    "churn_7d": 736,
+    "churn_48h": 160,
+    "churn_7d": 737,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 16,
-      "ticked": 137,
+      "ticked": 138,
       "transferred_folded": 6
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 124,
-      "ticked": 563,
+      "ticked": 564,
       "transferred_folded": 49
     },
-    "closed_48h": 137,
-    "closed_7d": 563,
+    "closed_48h": 138,
+    "closed_7d": 564,
     "followup_48h": 2,
     "followup_7d": 83,
     "intake_48h": 79,
@@ -2331,22 +2331,22 @@
       "handoff": "speech-and-multimodal.md",
       "id": "INF-79",
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 7,
+        "churn_48h": 2,
+        "churn_7d": 8,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 7,
+        "closed_48h": 2,
+        "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -2354,6 +2354,15 @@
         "open_followup_backed": 28,
         "open_intake_backed": 16,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": "STT-TSTT-PARAKEET-ZEN5-PARITY-1",
+            "kind": "ticked",
+            "sha": "3dfb89edc69b4710445bc4e7695de2a8f8efdcad",
+            "text": "[non-inference] Evaluate tstt (--quant q8 --fold-ln) with Parakeet-110M on Zen 5 CPU against loc\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
