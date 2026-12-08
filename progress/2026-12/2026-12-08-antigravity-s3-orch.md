@@ -164,3 +164,12 @@
 - **`T5.1` (`RTG-02`):** Drafted `docs/design/t51-scaffold-deploy-gate-protocol-20261208.md` (`STATUS: DRAFT PENDING OPERATOR APPROVAL`, `epyc.scaffold_deploy_gate.v1`) and queued `scaffold_composite` `cost_metrics.role` bug fix for Wave 26A.
 - **`AMD-UP-0` & `UFH14-B4b/c/d`:** Removed barred `"AMD AI Lab website"` name & reconciled v11 `32a68f07a` in root `README.md`; created durable `docs/runbooks/ufh14-b4bcd-prefix-cache-ab.md`.
 - **`:8100` Radar Precision Pass #5 (`scripts/handoffs/index_state.py`):** Tightened `UFH-01` frozen/rollup/stack-start classification (`UFH-01` `6->0` actionable, `57/57` PASS, `0` ruff).
+
+### Waves 26–27 — `KPF-27` & `W6` Closed `[x]` (`+2 [x]`), `T2.1` Role Bug Fix, `W-31`, `EV-35`, `TD-1d.3` (21:06Z)
+- **Closed `[x]` (`RTG-58` `KPF-27`):** Verified Branch A (`2833e3a2`+`99348f54`) & Branch B (`f9b1553b`) live on `epyc-orchestrator@origin/main`, pushed `epyc-orchestrator@127322a0` (`224/224` PASS, `0` ruff). `RTG-58` now `0` actionable!
+- **Closed `[x]` (`RTG-02` `W6`):** Full strategy-provenance consumer audit found `0` unquarantined live bypasses; pushed static AST + runtime guard `epyc-orchestrator@61fda9a0` (`78/78` PASS, `0` ruff). Session total: **83 boxes closed `[x]`**.
+- **Bug fix (`RTG-02` `T2.1`/`T5.1`, `epyc-orchestrator@fee25b88`):** Fixed `scaffold_composite.py` omitting `role` in `cost_metrics` + added wall-clock `reasoner_elapsed_ms` GPU fallback (`59/59` PASS, `0` ruff).
+- **Hygiene (`epyc-orchestrator@e78c69b9`):** Synced 5 missing flags into `runtime_flags.spec.yaml` (`test_codemode_guards.py` GREEN, `35/35` PASS), updated `stable_head_system_message` desc, and reconciled `epyc-orchestrator/README.md` MI210 hardware.
+- **Tooling (`RTG-02` `W-31`, `epyc-orchestrator@a175646e`):** Landed `scripts/server/uvicorn_env_parity.py` + `tests/unit/test_w31_uvicorn_env_parity.py` (`15/15` PASS, `0` ruff).
+- **Eval prep (`EVL-14` `EV-35`, `epyc-inference-research@2c5d14b2f` + `792a504e4`):** Audited cached LCB v5 (`74` hard) & v6 (`80` hard), built pickle-free `ev35_lcb_v5v6_oracle.py` (`100%` decode across `6,103` cases, `0%` FP rate, `14/14` combined PASS, `0` ruff), and reconciled `epyc-inference-research/README.md` v11/537.6 GB/s claims.
+- **Design (`RTG-09` `TD-1d.3`):** Landed `docs/design/td1d3-checkpoint-safe-isolated-branches-20261208.md` (design-only first step).

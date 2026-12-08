@@ -340,6 +340,7 @@
     reused that id. Code comments and the 2026-09-24 progress logs that say "TD-1d.2" mean the re-bench row.)*
   - [ ] **TD-1d.3 — Build and compare checkpoint-safe isolated question branches over one shared state prefix.**
       - 2026-11-09 audit: SV, PROPOSED not approved. The design-only first step (checkpoint-safe branch design note, no inference) is doable now; the comparison needs an inference window.
+      - 2026-12-08 (S3 Wave 27D design-only first step landed; box stays `[ ]` OPEN pending approval & inference window): filed [`docs/design/td1d3-checkpoint-safe-isolated-branches-20261208.md`](../../docs/design/td1d3-checkpoint-safe-isolated-branches-20261208.md) (`PROPOSED`, not implementation/activation approval; flagged `run_typed_decisions_native_parallel` sibling-catalogue prefix leak and specified exact isolated head/tail & KPF-11–16 fail-closed contract). [no-belief: offline-audit]
     **PROPOSED outcome refinement, 2026-10-04 retrospective; not implementation or activation approval.**
     Restrict the comparison to independent same-state questions. Reuse TD-31's prefix-stable layout,
     TD-29.M0a's actual cache/prefill counts and KPF-11–16's checkpoint-safe sequence sharing; do not

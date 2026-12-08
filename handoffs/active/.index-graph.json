@@ -188,8 +188,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-08T20:59:41Z",
-  "head_sha": "efd493b5d7b94a45e22169c10f56d753f3e9b64f",
+  "generated_at": "2026-12-08T21:07:35Z",
+  "head_sha": "b5750a04f82dbc2ced33eb8b6ed2bac7246c3165",
   "inflow_summary": {
     "churn_48h": 181,
     "churn_7d": 643,
@@ -3316,18 +3316,18 @@
       "track": "glm52 reviewer capability gates"
     },
     {
-      "actionable_open": 11,
+      "actionable_open": 10,
       "age_days": 0,
       "archived_closed": 314,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 337,
-      "closed_in_file": 23,
-      "dispatchable": 68,
+      "closed": 338,
+      "closed_in_file": 24,
+      "dispatchable": 67,
       "domain": "routing-and-optimization",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 11,
+        "actionable": 10,
         "dep_blocked": 10,
         "inference_gated": 13,
         "operator_gated": 35
@@ -3356,7 +3356,7 @@
         "followup_7d": 1,
         "intake_48h": 0,
         "intake_7d": 3,
-        "open_followup_backed": 59,
+        "open_followup_backed": 58,
         "open_intake_backed": 10,
         "recent_churns": [
           {
@@ -3469,7 +3469,7 @@
       },
       "last_advanced": "2026-12-08",
       "next_action": "Carry the model-keyed preservation decision into the v11 qualification package.",
-      "open": 69,
+      "open": 68,
       "priority": 0.6763,
       "priority_basis": {
         "basis": "T6 inference-ready best open item (I): AP-29b \u2014 Compare correctness-first LEXICOGRAPHIC selection against the scalarized cost-awa",
@@ -4496,18 +4496,18 @@
       "track": "stack change governance pipeline"
     },
     {
-      "actionable_open": 1,
+      "actionable_open": 0,
       "age_days": 0,
       "archived_closed": 450,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 537,
-      "closed_in_file": 87,
-      "dispatchable": 32,
+      "closed": 538,
+      "closed_in_file": 88,
+      "dispatchable": 31,
       "domain": "routing-and-optimization",
-      "effective_readiness": "actionable",
+      "effective_readiness": "inference_only",
       "gate_breakdown": {
-        "actionable": 1,
+        "actionable": 0,
         "dep_blocked": 7,
         "inference_gated": 19,
         "operator_gated": 6
@@ -4536,7 +4536,7 @@
         "followup_7d": 9,
         "intake_48h": 1,
         "intake_7d": 3,
-        "open_followup_backed": 24,
+        "open_followup_backed": 23,
         "open_intake_backed": 9,
         "recent_churns": [
           {
@@ -4691,7 +4691,7 @@
       },
       "last_advanced": "2026-12-08",
       "next_action": "Run KPF-PRESSURE-RESTORE-27B-PEER-GATE & KPF-P1-REBASE-C23 (KPF-TOKENCAKE-OFFLOAD-1 merged & closed)",
-      "open": 33,
+      "open": 32,
       "priority": 1.0,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep kpf18-g3-r10-integration-cpu: harness fix: rc1 06:03:31Z, framing_pass=fals",

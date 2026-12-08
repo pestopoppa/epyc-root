@@ -28,7 +28,7 @@
       "blocked": 3,
       "handoffs": 9,
       "oldest_advance": "2026-12-07",
-      "open": 252
+      "open": 250
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -512,8 +512,8 @@
     "autopilot-program.md": {
       "archived_closed": 314,
       "blocked": 1,
-      "closed": 337,
-      "closed_in_file": 23,
+      "closed": 338,
+      "closed_in_file": 24,
       "guarded": 0,
       "inflow": {
         "churn_48h": 4,
@@ -536,7 +536,7 @@
         "followup_7d": 1,
         "intake_48h": 0,
         "intake_7d": 3,
-        "open_followup_backed": 59,
+        "open_followup_backed": 58,
         "open_intake_backed": 10,
         "recent_churns": [
           {
@@ -648,7 +648,7 @@
         ]
       },
       "last_advanced": "2026-12-08",
-      "open": 68,
+      "open": 67,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2359,8 +2359,8 @@
     "kv-cache-program.md": {
       "archived_closed": 450,
       "blocked": 1,
-      "closed": 537,
-      "closed_in_file": 87,
+      "closed": 538,
+      "closed_in_file": 88,
       "guarded": 0,
       "inflow": {
         "churn_48h": 16,
@@ -2383,7 +2383,7 @@
         "followup_7d": 9,
         "intake_48h": 1,
         "intake_7d": 3,
-        "open_followup_backed": 24,
+        "open_followup_backed": 23,
         "open_intake_backed": 9,
         "recent_churns": [
           {
@@ -2537,7 +2537,7 @@
         ]
       },
       "last_advanced": "2026-12-08",
-      "open": 32,
+      "open": 31,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2545,7 +2545,7 @@
         "evidence": null
       },
       "refused": {
-        "495": "operator"
+        "496": "operator"
       },
       "row_id": "RTG-58",
       "state": "active",
