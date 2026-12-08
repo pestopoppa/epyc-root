@@ -28,7 +28,7 @@
 |---|---|---|---|---:|---|---|
 | **Immediate #1** | `COLAB-PHOTON-KV-COMPRESSOR-27B-1` | `INF-59` (`INF59-LUX-KV-POOLING-OFFLINE-SCREEN-1`) | Gated on live S2 screen | 12–24 h | Pending S2 GO | — |
 | **Immediate #2** | `COLAB-DF2-BLOCK16-SWEEP-1` | `INF-50` (`speculative-decoding.md`) | Ready (1h sweep) | ~1 h (16–32 h full) | Ready (`EIR@a730ea494`) | — |
-| **Immediate #3** | `COLAB-SELECTOR-FIT-1` | `INF-50` (`DF2-LAT` GO `H=+0.274`) | Packaging in S3 | 4–12 h | Queued in S3 | — |
+| **Immediate #3** | `COLAB-SELECTOR-FIT-1` | `INF-50` (`DF2-LAT` GO `H=+0.274`) | Ready (4–12h Colab) | 4–12 h | Ready (`EIR@0d2e16eb5`) | — |
 | **HOLD (traces)** | `COLAB-DF2-FT1-REALIGN-PILOT-1` | `INF-50` (Qwen4-35B-A3B drafter) | Hold: post-lineup-swap fresh traces | 8–16 h | Ready (`EIR@a730ea494`) | — |
 | **HOLD (stack)** | `COLAB-DISTILL-DWC-CDOPD-PILOT-1` | `INF-50` / `RTG-09` (1.7B–4B specialist) | Hold: post-stack + autopilot | 12–24 h | Deferred | — |
 | **PARKED** | `COLAB-FLASHHEAD-QWEN4-CLUSTER-FIT-1` | `INF-50` (`EIR@756478c66` marginal) | Parked (`+1.05 pp` vs SVD, `-0.8 pp` multi) | 2–6 h | Shelved (`EIR@4a68da0db`) | — |
@@ -54,6 +54,7 @@ Immediate Month-1 off-host Colab Ultra 20x jobs with **zero dependency on finali
       · done when: Offline replay matches live accepted counts exactly before fitting; Colab-trained selector.safetensors archived with SHA-256 and local MI210 + Zen 5 paired receipt verifies held-out acceptance >= +0.02, decode >= 1.05x, prefill >= 0.98x, and verifier KLD within A/A band.
       · gate: none        · inputs: `research/deep-dives/intake-20261208-dec8/w4b-colab-training-reeval.md` `handoffs/active/speculative-decoding.md`
       · 2026-12-08 (operator Month-1 Colab sequencing): **IMMEDIATE Queue #3** (4-12 G4-h; backed by `DF2-LAT` GO `H=+0.274` / `LB95=+0.217`; zero dependency on finalized stack or live traces).
+      · 2026-12-08 (S3 W13 packaging prep — box stays `[ ]` OPEN pending off-host Colab Ultra 20x execution + local MI210/Zen 5 validation; `epyc-inference-research@0d2e16eb5`): landed `scripts/colab_prep/{colab_selector_fit.{py,ipynb},manifests/colab_selector_fit.manifest.json}` + updated `{README.md,make_notebooks.py,validate_colab_package.py}` + `tests/test_colab_prep_packages.py` (`32/32` PASS with torch in `dsenv`, `29` pass + `3` skipped on system `python3`, `validate_colab_package.py` PASS, `0` ruff; wires `DF2Drafter` top-16 `candidate_selector` CE loss parity test, RadixArk Qwen4 vs 27B top-16 lattice pre-flight gate, fail-closed exact `0`-mismatch offline server-parity replay gate, 24h Drive checkpoint/resume, and local MI210+Zen 5 acceptance `>= +0.02`, decode `>= 1.05x`, prefill `>= 0.98x`, KLD `<= 0.005` + A/A band contract; updated `scripts/colab_prep/README.md` with finalized Month-1 Colab Ultra 20x queue #1/#2/#3 and HOLD/PARKED items). [no-belief: build/landing]
 
 ---
 

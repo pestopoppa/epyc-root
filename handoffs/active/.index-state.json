@@ -28,7 +28,7 @@
       "blocked": 4,
       "handoffs": 9,
       "oldest_advance": "2026-12-03",
-      "open": 266
+      "open": 263
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -512,8 +512,8 @@
     "autopilot-program.md": {
       "archived_closed": 314,
       "blocked": 1,
-      "closed": 333,
-      "closed_in_file": 19,
+      "closed": 336,
+      "closed_in_file": 22,
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
@@ -536,7 +536,7 @@
         "followup_7d": 1,
         "intake_48h": 0,
         "intake_7d": 3,
-        "open_followup_backed": 63,
+        "open_followup_backed": 60,
         "open_intake_backed": 10,
         "recent_churns": [
           {
@@ -648,7 +648,7 @@
         ]
       },
       "last_advanced": "2026-12-03",
-      "open": 72,
+      "open": 69,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2619,22 +2619,22 @@
       "closed_in_file": 12,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 4,
-        "churn_7d": 19,
+        "churn_48h": 6,
+        "churn_7d": 21,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 5,
           "transferred_folded": 1
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 7,
+          "ticked": 9,
           "transferred_folded": 10
         },
-        "closed_48h": 3,
-        "closed_7d": 7,
+        "closed_48h": 5,
+        "closed_7d": 9,
         "followup_48h": 0,
         "followup_7d": 7,
         "intake_48h": 6,
@@ -2642,6 +2642,24 @@
         "open_followup_backed": 26,
         "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": "KVQ-SEALKV-BLOCK-MEAN-OFFSET-PROBE-1",
+            "kind": "ticked",
+            "sha": "eb259908a2d88d1282810df97f0fbebac82c66dd",
+            "text": "[non-inference] Run an offline per-channel across-token block-mean offset subtraction probe on s\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": "INF59-LUX-KV-POOLING-OFFLINE-SCREEN-1",
+            "kind": "ticked",
+            "sha": "eb259908a2d88d1282810df97f0fbebac82c66dd",
+            "text": "[non-inference] Adapt Lux@797e992c2 (usable personal non-commercial code) KV pooling math on cap\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": "handoffs/active/colab-training-program.md",
@@ -2694,24 +2712,6 @@
             "kind": "ticked",
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "YARN-CPU-512k-RESUME \u2014 make the CY2 continuation resumable: chunked prefill (~64K tokens) with s\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
-            "text": "YARN native-window inertness \u2014 make YaRN inert inside the native window (dynamic/per-request YaR\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "transferred_folded",
-            "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
-            "text": "[owner: autokernel (operator handover 2026-11-10; was main-inf22, closed); re-scoped to champion\u2026",
             "window_48h": false
           }
         ],
