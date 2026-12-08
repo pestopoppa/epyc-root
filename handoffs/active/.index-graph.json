@@ -158,8 +158,8 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-08T10:52:14Z",
-  "head_sha": "5970c4adcd9ad658179ce1cbd770559668f10a06",
+  "generated_at": "2026-12-08T10:55:27Z",
+  "head_sha": "e8dcd70b5c0d33bc31c9f015e5b046c405ab2bce",
   "inflow_summary": {
     "churn_48h": 144,
     "churn_7d": 743,
@@ -1120,7 +1120,7 @@
       "blocked_by": [],
       "closed": 387,
       "closed_in_file": 51,
-      "dispatchable": 12,
+      "dispatchable": 13,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "speculative-decoding.md",
@@ -1146,7 +1146,7 @@
         "followup_7d": 1,
         "intake_48h": 16,
         "intake_7d": 26,
-        "open_followup_backed": 7,
+        "open_followup_backed": 8,
         "open_intake_backed": 5,
         "recent_churns": [
           {
@@ -1283,7 +1283,7 @@
       },
       "last_advanced": "2026-12-08",
       "next_action": "S2: run approved 27B target-precision control (then delete BF16) & SPEC-GRAM-DSPARK; S1/S2: fix CAFE-4 tol & DF2-EXL3 serving",
-      "open": 12,
+      "open": 13,
       "priority": 0.9769,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-gnx-r2-nativeproof-20261026: harness fix: original native read-onl",
