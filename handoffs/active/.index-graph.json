@@ -158,8 +158,8 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-08T00:43:26Z",
-  "head_sha": "16ce42775f90e54c9026dec75fd03e90ccb7360b",
+  "generated_at": "2026-12-08T01:02:24Z",
+  "head_sha": "5ad9a655ef156e82a18da9c7e6a3490471afeae4",
   "inflow_summary": {
     "churn_48h": 94,
     "churn_7d": 847,
@@ -1118,9 +1118,9 @@
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 381,
-      "closed_in_file": 45,
-      "dispatchable": 6,
+      "closed": 382,
+      "closed_in_file": 46,
+      "dispatchable": 5,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "speculative-decoding.md",
@@ -1147,7 +1147,7 @@
         "intake_48h": 6,
         "intake_7d": 16,
         "open_followup_backed": 1,
-        "open_intake_backed": 5,
+        "open_intake_backed": 4,
         "recent_churns": [
           {
             "date": "2026-12-07",
@@ -1275,7 +1275,7 @@
       },
       "last_advanced": "2026-12-07",
       "next_action": "Fix CAFE-4 tol constant, finish SPEC-ID-NOISE-2 Arm D & DF2-EXL3 serving; await operator decisions on 3 boxes",
-      "open": 6,
+      "open": 5,
       "priority": 0.9769,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-gnx-r2-nativeproof-20261026: harness fix: original native read-onl",
