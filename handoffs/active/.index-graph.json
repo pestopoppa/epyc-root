@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-08T22:34:34Z",
-  "head_sha": "bdbdf2f8952ce7ca55dcba3cc80409d51615a177",
+  "generated_at": "2026-12-08T22:37:16Z",
+  "head_sha": "8dec3b4f575e7da13c4c8aaadf5feeb7361abfb2",
   "inflow_summary": {
-    "churn_48h": 179,
-    "churn_7d": 634,
+    "churn_48h": 178,
+    "churn_7d": 633,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 21,
-      "ticked": 152,
+      "ticked": 151,
       "transferred_folded": 6
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 121,
-      "ticked": 464,
+      "ticked": 463,
       "transferred_folded": 49
     },
-    "closed_48h": 152,
-    "closed_7d": 464,
+    "closed_48h": 151,
+    "closed_7d": 463,
     "followup_48h": 3,
     "followup_7d": 84,
     "intake_48h": 41,
@@ -1549,12 +1549,12 @@
       "handoff": "kernel-champion-and-promotion.md",
       "id": "INF-65",
       "inflow": {
-        "churn_48h": 12,
+        "churn_48h": 11,
         "churn_7d": 23,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 12,
+          "ticked": 11,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1563,7 +1563,7 @@
           "ticked": 21,
           "transferred_folded": 0
         },
-        "closed_48h": 12,
+        "closed_48h": 11,
         "closed_7d": 21,
         "followup_48h": 0,
         "followup_7d": 4,
@@ -3980,7 +3980,7 @@
       "id": "RTG-22",
       "inflow": {
         "churn_48h": 8,
-        "churn_7d": 31,
+        "churn_7d": 30,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
@@ -3990,11 +3990,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 26,
+          "ticked": 25,
           "transferred_folded": 0
         },
         "closed_48h": 5,
-        "closed_7d": 26,
+        "closed_7d": 25,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
