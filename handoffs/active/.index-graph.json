@@ -188,20 +188,20 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-08T17:04:21Z",
-  "head_sha": "a95c12bb607457bba943b9e41a103be49d858b46",
+  "generated_at": "2026-12-08T17:05:22Z",
+  "head_sha": "2d2ae04bab02caaef695d95279d21b70215d2ee1",
   "inflow_summary": {
-    "churn_48h": 172,
-    "churn_7d": 666,
+    "churn_48h": 173,
+    "churn_7d": 667,
     "churn_breakdown_48h": {
       "completed_archive": 0,
-      "removed_declined": 16,
+      "removed_declined": 17,
       "ticked": 150,
       "transferred_folded": 6
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
-      "removed_declined": 118,
+      "removed_declined": 119,
       "ticked": 499,
       "transferred_folded": 49
     },
@@ -3199,38 +3199,38 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 102,
       "blocked": 0,
       "blocked_by": [
         "INF-77"
       ],
-      "closed": 115,
-      "closed_in_file": 13,
-      "dispatchable": 16,
+      "closed": 116,
+      "closed_in_file": 14,
+      "dispatchable": 15,
       "domain": "reviewer-control-plane",
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 1,
         "inference_gated": 11,
-        "operator_gated": 4
+        "operator_gated": 3
       },
       "guarded": 0,
       "handoff": "reviewer-control-plane.md",
       "id": "REV-02",
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 5,
+        "churn_48h": 3,
+        "churn_7d": 6,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 0,
+          "removed_declined": 1,
           "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 0,
+          "removed_declined": 1,
           "ticked": 5,
           "transferred_folded": 0
         },
@@ -3240,9 +3240,18 @@
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 1,
-        "open_followup_backed": 13,
+        "open_followup_backed": 12,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": "OP-RESEARCH-INTAKE-DEPTH-REFINEMENTS-1",
+            "kind": "removed_declined",
+            "sha": "2d2ae04bab02caaef695d95279d21b70215d2ee1",
+            "text": "[operator-decision] Operator selects which of the 4 balanced research-depth refinements to adopt\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -3302,9 +3311,9 @@
           }
         ]
       },
-      "last_advanced": "2026-12-07",
+      "last_advanced": "2026-12-08",
       "next_action": "Run DS41 GC-1a/2a/3a gates; record HG-4 cadence & LB-6 gate, run HG-8/HG-9 Step 2-3/LB-4",
-      "open": 16,
+      "open": 15,
       "priority": 0.0636,
       "priority_basis": {
         "basis": "T7 non-inference best open item (I): GC-1a \u2014 Strict-IF / typed-emission claim-grade gate (P-REV-1): rerun on the approved claim",
