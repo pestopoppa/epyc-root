@@ -1073,22 +1073,22 @@
       "closed_in_file": 13,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 7,
+        "churn_48h": 7,
+        "churn_7d": 11,
         "churn_breakdown_48h": {
-          "completed_archive": 0,
-          "removed_declined": 0,
-          "ticked": 3,
-          "transferred_folded": 0
-        },
-        "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
           "ticked": 6,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 6,
+        "churn_breakdown_7d": {
+          "completed_archive": 0,
+          "removed_declined": 2,
+          "ticked": 9,
+          "transferred_folded": 0
+        },
+        "closed_48h": 6,
+        "closed_7d": 9,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -1096,6 +1096,42 @@
         "open_followup_backed": 3,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": "PM-AKAUDIT-B1-B14",
+            "kind": "removed_declined",
+            "sha": "47af199357aacd8430bcfb8b02937f15c32b083b",
+            "text": "[non-inference] Land the pipeline-mgmt half of the 2026-11-23 AutoKernel row-failure audit (B1-B\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": "PM-REAPER-RULES",
+            "kind": "ticked",
+            "sha": "47af199357aacd8430bcfb8b02937f15c32b083b",
+            "text": "[non-inference] Fix the disk-reaper rules found by the 2026-11-23 tmp stale sweep (reaper pins o\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": "PM-SINGLE-DEPLOY-LOOP",
+            "kind": "ticked",
+            "sha": "47af199357aacd8430bcfb8b02937f15c32b083b",
+            "text": "[non-inference] One owned deploy loop with unique per-loop logs; verify DEPLOYED.json after each\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": "PM-STALE-ROW-SWEEP",
+            "kind": "ticked",
+            "sha": "47af199357aacd8430bcfb8b02937f15c32b083b",
+            "text": "[non-inference] Churn check flags rows stopped or smoke-queued for more than 6 h to their owners",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -1130,33 +1166,6 @@
             "kind": "removed_declined",
             "sha": "d23ae7d8703722650e8f7aa4050728595c23b3b2",
             "text": "[non-inference] Land Codex cx8 SPEC-PIT.1 temperature-gate integration (research local branch cx\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-01",
-            "dest": null,
-            "id": "PM-R8-KEEP-TRIMS-FOLLOWUP",
-            "kind": "ticked",
-            "sha": "d23ae7d8703722650e8f7aa4050728595c23b3b2",
-            "text": "[non-inference] R8 keep review trims: F3 fold defer_keep_failed into defer_reclaim, F4 reduce su\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-01",
-            "dest": null,
-            "id": "WRAPUP-LEASE-FSGUARD",
-            "kind": "ticked",
-            "sha": "79d9bf6ad3c954c389930afb6f239ac805f8f735",
-            "text": "[non-inference] Make the wrap-up skill lease bootstrap pass the INC-20260823 filesystem-containm\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-01",
-            "dest": null,
-            "id": "PM-TRASH-SWEEP-ROBUST",
-            "kind": "ticked",
-            "sha": "79d9bf6ad3c954c389930afb6f239ac805f8f735",
-            "text": "[non-inference] trash-sweep.sh skips and logs unremovable entries and chmods within trash instea\u2026",
             "window_48h": false
           }
         ],
