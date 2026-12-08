@@ -20,6 +20,6 @@ tier: terra
 grounded:
   at: '2026-12-08'
   blobs:
-    epyc-root:handoffs/active/colab-training-program.md: aac95ce9fa5040c199ed8dd93180c3b1623aeeff
+    epyc-root:handoffs/active/colab-training-program.md: 4738bf381d70c0dec30b2ed484a36f82fe6acc60
     epyc-root:research/deep-dives/intake-20261208-dec8/w4b-colab-training-reeval.md: 183d4cec447627c1a2c771dce3c668d3e4715e96
 ---
