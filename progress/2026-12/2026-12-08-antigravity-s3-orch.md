@@ -42,3 +42,21 @@
 - **`KEEPER-RESIDENT-TENANT-ACCOUNTING`** (`churn-pipeline.md:68`): **DONE `[x]`** on explicit operator `D9-ack` — implemented `resident_after` tenant persistence in `<flags>/resident_tenants.json` (zero auto-eviction), GPU VRAM admission budget subtraction, and `measured_with_resident` tagging across grant/direct metadata, `.ended`, and result records in `scripts/coordination/rowflow/{rowflow.py,run_direct.py}` + `scripts/coordination/tests/test_rowflow_resident_tenant.py`.
 - **`HITL-R6-IDLE-NUDGE`** (`churn-pipeline.md:64`): **DONE `[x]`** on explicit operator `D9-ack` — implemented 30-min `IDLE-WHY 'no runnable row'` duration tracking + rate-limited (`once/bin/2h`) owner-only `IDLE-NUDGE` bus notification in `scripts/coordination/rowflow/rowflow.py` + `scripts/coordination/tests/test_rowflow_idle_why_all_rows.py`.
 - Verification: **`1,381/1,381`** full `test_rowflow*.py` suite PASS, `ruff` clean on both test files, frozen `filler_run15.sh` engine & `SMOKE_MEASURE_ENFORCE=False` untouched, zero live keeper deployments. All **7/7** D9-ack `churn-pipeline.md` boxes closed `[x]`. [no-belief: tooling-repair]
+
+## Final Session Close-Out (`antigravity-s3-orch`, 2026-12-08T10:10Z)
+
+### Session Totals (2026-12-07..2026-12-08)
+- **Boxes closed `[x]`:** **62 total** (40 on 2026-12-07 across Dec 6/7 queues, Waves 0–4, downloads `CJ-2a` + `DATAFILTER-8B-PREP`, operator triage & `RC-6a` PR #12 merge; **22 on 2026-12-08** across Wave 5 `RTG-34` [5], Wave 6 `EVL-14`/`RTG-09` [2], Wave 7 full-hub exhaustion [7], Wave 8 `Finish W4 swap-CI` [1], and Wave 9 `D9-ack` `churn-pipeline.md` batch [7]).
+- **Code/spec partials landed (correctly held `[ ]` at inference / live-reload / human-ratification gates):** `RI-24` (`epyc-orchestrator@6bf21569`), `RI-20` (`epyc-orchestrator@895145f0`), `TD-30e` operator ratification script (`epyc-root@419fc1077`), plus Dec 7 code landings (`KVU-5`, `CM-COMPACT` Step-1, `CT-19-INJPOLICY-RELOAD`, `UFH14-B1d`, `KVU-16i`, `KVU-24`, `KVU-11c`, Qwen4 remediations `ad09e17c`, DataFilter double-BOS `88abcee9`, post-v11+Qwen4 stack-change bundle doc `301e76514`, MI210 leg of `HARNESS-QWEN4-PHASE-SAMPLER-ARM-1`).
+- **Final Repo Tips (2026-12-08T10:10Z):**
+  - `epyc-root`: `683af1c37` (plus this wrap-up commit)
+  - `epyc-orchestrator`: `8e532d47` (latest S3 commits: `8eb5f9bd` E1 split, `6bf21569` RI-24, `895145f0` RI-20, `cf29a1a2` E1 manifest sync, `8e532d47` W4 swap-CI audit fix)
+  - `epyc-inference-research`: `983642973` (S3 Window 3 Qwen4 sampler & phase-sampler receipts at `f431f4287`)
+
+### Clean Handoff & Next Operator Switches
+1. **Zero unblocked S3 `[non-inference]` work remains** in the active hub (all 638 remaining open boxes are gated on live inference/GPU/CPU benches, live stack relaunch/soak, operator/human ratification, or cross-lane kernel/speech repos).
+2. **Highest-leverage operator actions to unlock the next wave:**
+   - Review the 5 pre-apply blockers in `artifacts/operator/stack-change-qwen4-35b-lineup-swap-20261208/PACKAGE.md` §1 (P2 template `<think>`/`enable_thinking` & tool-def gap, research master-registry update, v12 champion kernel promotion, Qwen4 quality battery) before applying `QWEN4-35B-LINEUP-SWAP-PACKAGE-1`.
+   - Run `python3 scripts/operator/ratify_td30e_coherence_eras_20261208.py` interactively (TTY + token) if ready to close `TD-30e`.
+   - Review pre-deploy notes for `AKPL-P1` (`family_strikes.harness_strike` currently no-op / fail-open), `KEEPER-RESIDENT-TENANT-ACCOUNTING` (exclusive `gpu-quiet` foreign VRAM threshold), and `KEEPER-FAST-COMPLETE-FLAG` (final-attempt elapsed only) before any future keeper deploy.
+3. **Host Cleanliness Attestation:** `0` leftover `wt-s3-*` worktrees, `0` lingering S3 processes or `s3-*` branches, `0` held push locks, `0` GPU touches (`MI210` clean), frozen `filler_run15.sh` & `SMOKE_MEASURE_ENFORCE=False` untouched, `:8100` hub view refreshed & `index_state.py --check` `0 problem(s)`. [no-belief: session-wrapup]
