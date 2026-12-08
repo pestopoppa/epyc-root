@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-08T19:49:09Z",
-  "head_sha": "09a0394baa3333f5e95711b000a3b244af4e8a93",
+  "generated_at": "2026-12-08T19:53:23Z",
+  "head_sha": "842d35f67c21947d7b84a306fde258aee249ea72",
   "inflow_summary": {
-    "churn_48h": 183,
-    "churn_7d": 652,
+    "churn_48h": 184,
+    "churn_7d": 648,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 20,
-      "ticked": 157,
+      "ticked": 158,
       "transferred_folded": 6
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 121,
-      "ticked": 482,
+      "ticked": 478,
       "transferred_folded": 49
     },
-    "closed_48h": 157,
-    "closed_7d": 482,
+    "closed_48h": 158,
+    "closed_7d": 478,
     "followup_48h": 2,
     "followup_7d": 83,
     "intake_48h": 43,
@@ -663,7 +663,7 @@
       "id": "EVL-14",
       "inflow": {
         "churn_48h": 10,
-        "churn_7d": 18,
+        "churn_7d": 17,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
@@ -673,11 +673,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 17,
+          "ticked": 16,
           "transferred_folded": 0
         },
         "closed_48h": 9,
-        "closed_7d": 17,
+        "closed_7d": 16,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 3,
@@ -1122,22 +1122,22 @@
       "handoff": "speculative-decoding.md",
       "id": "INF-50",
       "inflow": {
-        "churn_48h": 26,
-        "churn_7d": 50,
+        "churn_48h": 27,
+        "churn_7d": 51,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 6,
-          "ticked": 15,
+          "ticked": 16,
           "transferred_folded": 5
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 9,
-          "ticked": 36,
+          "ticked": 37,
           "transferred_folded": 5
         },
-        "closed_48h": 15,
-        "closed_7d": 36,
+        "closed_48h": 16,
+        "closed_7d": 37,
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 12,
@@ -1145,6 +1145,15 @@
         "open_followup_backed": 1,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "842d35f67c21947d7b84a306fde258aee249ea72",
+            "text": "Missing control for the target-precision hypothesis. PROPOSED design correction, 2026-10-04 retr\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -1206,15 +1215,6 @@
             "kind": "transferred_folded",
             "sha": "ee910bb143aee0d813a2a7994e17d0d273e71b8d",
             "text": "[non-inference] Colab Ultra 20x Rank #1: Execute DF2-FT-1 (27B DFlash2 KL re-alignment pilot on \u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-08",
-            "dest": "handoffs/active/colab-training-program.md",
-            "id": "COLAB-DF2-BLOCK16-SWEEP-1",
-            "kind": "transferred_folded",
-            "sha": "ee910bb143aee0d813a2a7994e17d0d273e71b8d",
-            "text": "[non-inference] Colab Ultra 20x Rank #2/#3: Run DF2-BLOCK16 drafter first sweep on Colab Ultra 2\u2026",
             "window_48h": true
           }
         ],
@@ -2383,7 +2383,7 @@
       "id": "INF-80",
       "inflow": {
         "churn_48h": 13,
-        "churn_7d": 23,
+        "churn_7d": 22,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2393,11 +2393,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 22,
+          "ticked": 21,
           "transferred_folded": 0
         },
         "closed_48h": 13,
-        "closed_7d": 22,
+        "closed_7d": 21,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 3,
@@ -3512,7 +3512,7 @@
       "id": "RTG-08",
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 9,
+        "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3522,11 +3522,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 9,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 9,
+        "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -3595,15 +3595,6 @@
             "kind": "ticked",
             "sha": "49c91829820d4098e05cd07ca688bbdc3b61fcfe",
             "text": "TB-6-ROUTER \u2014 Wire the np\u00d7budget surface into the router (GATE MET, see 2026-11-09 note; formerl\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-01",
-            "dest": null,
-            "id": "TOC-CMP-12",
-            "kind": "ticked",
-            "sha": "e5a6595f1f5176f31e19fef8968429b810eca5e2",
-            "text": "Step 3: implement fix (force </think> / suppress think scaffold at budget=0 for hybrid SSM), nee\u2026",
             "window_48h": false
           }
         ],
@@ -4742,7 +4733,7 @@
       "id": "UFH-01",
       "inflow": {
         "churn_48h": 15,
-        "churn_7d": 45,
+        "churn_7d": 44,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
@@ -4752,11 +4743,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 6,
-          "ticked": 27,
+          "ticked": 26,
           "transferred_folded": 12
         },
         "closed_48h": 14,
-        "closed_7d": 27,
+        "closed_7d": 26,
         "followup_48h": 0,
         "followup_7d": 16,
         "intake_48h": 2,
