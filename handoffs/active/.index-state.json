@@ -735,7 +735,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 10,
-        "churn_7d": 22,
+        "churn_7d": 20,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
@@ -745,11 +745,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 7,
-          "ticked": 12,
+          "ticked": 10,
           "transferred_folded": 3
         },
         "closed_48h": 8,
-        "closed_7d": 12,
+        "closed_7d": 10,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 0,
@@ -1557,7 +1557,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 8,
-        "churn_7d": 38,
+        "churn_7d": 31,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
@@ -1567,11 +1567,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 33,
+          "ticked": 26,
           "transferred_folded": 0
         },
         "closed_48h": 5,
-        "closed_7d": 33,
+        "closed_7d": 26,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -2116,12 +2116,12 @@
       "closed_in_file": 37,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 13,
+        "churn_48h": 12,
         "churn_7d": 23,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 13,
+          "ticked": 12,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2130,7 +2130,7 @@
           "ticked": 21,
           "transferred_folded": 0
         },
-        "closed_48h": 13,
+        "closed_48h": 12,
         "closed_7d": 21,
         "followup_48h": 0,
         "followup_7d": 4,
@@ -2364,7 +2364,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 17,
-        "churn_7d": 76,
+        "churn_7d": 74,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2374,11 +2374,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 11,
-          "ticked": 56,
+          "ticked": 54,
           "transferred_folded": 9
         },
         "closed_48h": 17,
-        "closed_7d": 56,
+        "closed_7d": 54,
         "followup_48h": 0,
         "followup_7d": 9,
         "intake_48h": 1,
@@ -3408,7 +3408,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 5,
-        "churn_7d": 11,
+        "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
@@ -3418,11 +3418,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 8,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "closed_48h": 2,
-        "closed_7d": 8,
+        "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -3556,22 +3556,22 @@
       "closed_in_file": 58,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 28,
-        "churn_7d": 52,
+        "churn_48h": 26,
+        "churn_7d": 53,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 6,
-          "ticked": 17,
+          "ticked": 15,
           "transferred_folded": 5
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 9,
-          "ticked": 38,
+          "ticked": 39,
           "transferred_folded": 5
         },
-        "closed_48h": 17,
-        "closed_7d": 38,
+        "closed_48h": 15,
+        "closed_7d": 39,
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 12,
@@ -3579,6 +3579,15 @@
         "open_followup_backed": 0,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "310f693b4bd1b873040b784d4b8ab74629039f3a",
+            "text": "CAFE-3 \u2014 re-probing adaptive draft width, Phase B (REBUILD R1). Online controller for chain draf\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -3640,15 +3649,6 @@
             "kind": "transferred_folded",
             "sha": "ee910bb143aee0d813a2a7994e17d0d273e71b8d",
             "text": "[non-inference] Colab Ultra 20x Rank #2: Fit FlashHead-style cluster centroids for the Qwen4-35B\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-08",
-            "dest": "handoffs/active/colab-training-program.md",
-            "id": "COLAB-DISTILL-DWC-CDOPD-PILOT-1",
-            "kind": "transferred_folded",
-            "sha": "ee910bb143aee0d813a2a7994e17d0d273e71b8d",
-            "text": "[non-inference] Colab Ultra 20x Conditional Rank #4/#7: Run a budget-matched Colab distillation \u2026",
             "window_48h": true
           }
         ],
@@ -3740,7 +3740,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 3,
-        "churn_7d": 7,
+        "churn_7d": 6,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3750,11 +3750,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "closed_48h": 3,
-        "closed_7d": 7,
+        "closed_7d": 6,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -3814,15 +3814,6 @@
             "kind": "ticked",
             "sha": "c76dcbc134fb7b4225e11d2f09492f6112d2fd4c",
             "text": "CS-43.1 \u2014 gfx90a verification of the upstream ggml that carries the thread-strided argsort, on a\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-01",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "f4431176f2c52a2095642345e56d69a9b2850dcb",
-            "text": "MM-5 \u2014 Dynamic-resolution normalisation for our own VL path (independent of the above).",
             "window_48h": false
           }
         ],
