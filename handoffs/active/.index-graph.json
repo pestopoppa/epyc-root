@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-08T17:30:57Z",
-  "head_sha": "7c923e478237b99cef0f789940ddf41ec61cf847",
+  "generated_at": "2026-12-08T17:34:11Z",
+  "head_sha": "f05c59e803c528f41aacf07b66f1d744dea87b3b",
   "inflow_summary": {
-    "churn_48h": 174,
-    "churn_7d": 663,
+    "churn_48h": 179,
+    "churn_7d": 668,
     "churn_breakdown_48h": {
       "completed_archive": 0,
-      "removed_declined": 17,
-      "ticked": 151,
+      "removed_declined": 19,
+      "ticked": 154,
       "transferred_folded": 6
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
-      "removed_declined": 119,
-      "ticked": 495,
+      "removed_declined": 121,
+      "ticked": 498,
       "transferred_folded": 49
     },
-    "closed_48h": 151,
-    "closed_7d": 495,
+    "closed_48h": 154,
+    "closed_7d": 498,
     "followup_48h": 2,
     "followup_7d": 83,
     "intake_48h": 79,
@@ -534,7 +534,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 139,
       "blocked": 1,
       "blocked_by": [],
@@ -553,22 +553,22 @@
       "handoff": "memory-program.md",
       "id": "EVL-10",
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 6,
+        "churn_48h": 2,
+        "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 6,
+        "closed_48h": 2,
+        "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -576,6 +576,15 @@
         "open_followup_backed": 19,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": "KT-5",
+            "kind": "ticked",
+            "sha": "f05c59e803c528f41aacf07b66f1d744dea87b3b",
+            "text": "[S] Split the Claude memory `MEMORY.md` index into category index files under the load limit, an\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -648,7 +657,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-07",
+      "last_advanced": "2026-12-08",
       "next_action": "Run memt.gguf recall audit (MEM-DSWAP-BIAS-AUDIT-1 merged); write M-12f note & advance UTM-P1a.3/V2",
       "open": 25,
       "priority": 0.815,
@@ -4016,7 +4025,7 @@
     },
     {
       "actionable_open": 2,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 317,
       "blocked": 0,
       "blocked_by": [],
@@ -4035,22 +4044,22 @@
       "handoff": "engineering-hygiene-backlog.md",
       "id": "RTG-22",
       "inflow": {
-        "churn_48h": 8,
-        "churn_7d": 47,
+        "churn_48h": 12,
+        "churn_7d": 51,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 1,
-          "ticked": 7,
+          "removed_declined": 3,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 4,
-          "ticked": 43,
+          "removed_declined": 6,
+          "ticked": 45,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
-        "closed_7d": 43,
+        "closed_48h": 9,
+        "closed_7d": 45,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 6,
@@ -4058,6 +4067,42 @@
         "open_followup_backed": 17,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": "NIB2-94",
+            "kind": "removed_declined",
+            "sha": "f05c59e803c528f41aacf07b66f1d744dea87b3b",
+            "text": "(MEDIUM): **HF token hygiene after the 2026-10-20 argv exposure.** `chmod 600 /mnt/raid0/llm/cac\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": "LOOP-7",
+            "kind": "ticked",
+            "sha": "f05c59e803c528f41aacf07b66f1d744dea87b3b",
+            "text": "get owner confirmations for the 58 UNCLEAR KEEP dirs (8.1 GiB) in `/mnt/raid0/llm/tmp/disk-audit\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": "LOOP-52",
+            "kind": "ticked",
+            "sha": "f05c59e803c528f41aacf07b66f1d744dea87b3b",
+            "text": "`epyc.ready.v2` is gone; every session publishes through `publish_row.py` (`epyc.row.v3`). Done \u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": null,
+            "kind": "removed_declined",
+            "sha": "f05c59e803c528f41aacf07b66f1d744dea87b3b",
+            "text": "GRANT-UNFILED-SUCCESSORS \u2014 12 disk-refused rows need owner successors and 4 need cancel confirma\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -4092,42 +4137,6 @@
             "kind": "ticked",
             "sha": "cfc1333cda4ceccc9b36aa7af5590dc5d84024ea",
             "text": "[non-inference] Make the box lint resolve epyc-root paths against the checkout it runs in: `scri\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-06",
-            "dest": null,
-            "id": "AMD-AI-LAB-EXPORTER-LEVER-DRIFT-1",
-            "kind": "ticked",
-            "sha": "85753031ff7fd82844141fa4eedd6177c9e653ae",
-            "text": "[non-inference] Fix the AMD AI Lab exporter drift before adding any lever field: `data/serving_s\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-06",
-            "dest": null,
-            "id": "AMD-AI-LAB-TRACE-RECEIPTS-1",
-            "kind": "ticked",
-            "sha": "85753031ff7fd82844141fa4eedd6177c9e653ae",
-            "text": "[non-inference] Preserve the per-dispatch rocprofv3 traces behind launch-count lever rows before\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-06",
-            "dest": null,
-            "id": "AMD-AI-LAB-CHAIN-TIMELINE-1",
-            "kind": "ticked",
-            "sha": "85753031ff7fd82844141fa4eedd6177c9e653ae",
-            "text": "[non-inference] Add an optional `levers[].chain_timeline` (schema `amd-ai-lab.chain_timeline.v1`\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-06",
-            "dest": null,
-            "id": "INTAKE-ANCHOR-MARK-ORPHAN-FIX-1",
-            "kind": "ticked",
-            "sha": "4efcee2c24bbcbffc93cf3ef8d6d74b404732c8b",
-            "text": "[non-inference] Fix `write_anchor_marks` in `.claude/skills/research-intake/scripts/validate_int\u2026",
             "window_48h": true
           }
         ],
@@ -4188,7 +4197,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-07",
+      "last_advanced": "2026-12-08",
       "next_action": "Land agent_hygiene_lint after D9-ack (all 7/7 LOOP-63..69 orchestrator refactors merged & closed)",
       "open": 17,
       "priority": 0.8844,

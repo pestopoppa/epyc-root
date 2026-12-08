@@ -1574,22 +1574,22 @@
       "closed_in_file": 62,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 8,
-        "churn_7d": 47,
+        "churn_48h": 12,
+        "churn_7d": 51,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 1,
-          "ticked": 7,
+          "removed_declined": 3,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 4,
-          "ticked": 43,
+          "removed_declined": 6,
+          "ticked": 45,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
-        "closed_7d": 43,
+        "closed_48h": 9,
+        "closed_7d": 45,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 6,
@@ -1597,6 +1597,42 @@
         "open_followup_backed": 17,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": "NIB2-94",
+            "kind": "removed_declined",
+            "sha": "f05c59e803c528f41aacf07b66f1d744dea87b3b",
+            "text": "(MEDIUM): **HF token hygiene after the 2026-10-20 argv exposure.** `chmod 600 /mnt/raid0/llm/cac\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": "LOOP-7",
+            "kind": "ticked",
+            "sha": "f05c59e803c528f41aacf07b66f1d744dea87b3b",
+            "text": "get owner confirmations for the 58 UNCLEAR KEEP dirs (8.1 GiB) in `/mnt/raid0/llm/tmp/disk-audit\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": "LOOP-52",
+            "kind": "ticked",
+            "sha": "f05c59e803c528f41aacf07b66f1d744dea87b3b",
+            "text": "`epyc.ready.v2` is gone; every session publishes through `publish_row.py` (`epyc.row.v3`). Done \u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": null,
+            "kind": "removed_declined",
+            "sha": "f05c59e803c528f41aacf07b66f1d744dea87b3b",
+            "text": "GRANT-UNFILED-SUCCESSORS \u2014 12 disk-refused rows need owner successors and 4 need cancel confirma\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -1631,42 +1667,6 @@
             "kind": "ticked",
             "sha": "cfc1333cda4ceccc9b36aa7af5590dc5d84024ea",
             "text": "[non-inference] Make the box lint resolve epyc-root paths against the checkout it runs in: `scri\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-06",
-            "dest": null,
-            "id": "AMD-AI-LAB-EXPORTER-LEVER-DRIFT-1",
-            "kind": "ticked",
-            "sha": "85753031ff7fd82844141fa4eedd6177c9e653ae",
-            "text": "[non-inference] Fix the AMD AI Lab exporter drift before adding any lever field: `data/serving_s\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-06",
-            "dest": null,
-            "id": "AMD-AI-LAB-TRACE-RECEIPTS-1",
-            "kind": "ticked",
-            "sha": "85753031ff7fd82844141fa4eedd6177c9e653ae",
-            "text": "[non-inference] Preserve the per-dispatch rocprofv3 traces behind launch-count lever rows before\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-06",
-            "dest": null,
-            "id": "AMD-AI-LAB-CHAIN-TIMELINE-1",
-            "kind": "ticked",
-            "sha": "85753031ff7fd82844141fa4eedd6177c9e653ae",
-            "text": "[non-inference] Add an optional `levers[].chain_timeline` (schema `amd-ai-lab.chain_timeline.v1`\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-06",
-            "dest": null,
-            "id": "INTAKE-ANCHOR-MARK-ORPHAN-FIX-1",
-            "kind": "ticked",
-            "sha": "4efcee2c24bbcbffc93cf3ef8d6d74b404732c8b",
-            "text": "[non-inference] Fix `write_anchor_marks` in `.claude/skills/research-intake/scripts/validate_int\u2026",
             "window_48h": true
           }
         ],
@@ -1727,7 +1727,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-07",
+      "last_advanced": "2026-12-08",
       "open": 17,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
@@ -2787,22 +2787,22 @@
       "closed_in_file": 20,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 6,
+        "churn_48h": 2,
+        "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 6,
+        "closed_48h": 2,
+        "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -2810,6 +2810,15 @@
         "open_followup_backed": 19,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": "KT-5",
+            "kind": "ticked",
+            "sha": "f05c59e803c528f41aacf07b66f1d744dea87b3b",
+            "text": "[S] Split the Claude memory `MEMORY.md` index into category index files under the load limit, an\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -2882,7 +2891,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-07",
+      "last_advanced": "2026-12-08",
       "needs_owner": 25,
       "open": 24,
       "owner_index": "routing-and-optimization-index.md",
