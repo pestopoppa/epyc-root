@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-08T16:19:10Z",
-  "head_sha": "c65622ce77b26170d40775efd128d84e22a5b0a5",
+  "generated_at": "2026-12-08T16:20:49Z",
+  "head_sha": "cdea8fdfeebf957eaf30a12b41520947a0d4ca28",
   "inflow_summary": {
-    "churn_48h": 170,
-    "churn_7d": 676,
+    "churn_48h": 171,
+    "churn_7d": 677,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 16,
-      "ticked": 148,
+      "ticked": 149,
       "transferred_folded": 6
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 118,
-      "ticked": 509,
+      "ticked": 510,
       "transferred_folded": 49
     },
-    "closed_48h": 148,
-    "closed_7d": 509,
+    "closed_48h": 149,
+    "closed_7d": 510,
     "followup_48h": 2,
     "followup_7d": 83,
     "intake_48h": 79,
@@ -2409,22 +2409,22 @@
       "handoff": "quantization-and-low-bit.md",
       "id": "INF-80",
       "inflow": {
-        "churn_48h": 12,
-        "churn_7d": 22,
+        "churn_48h": 13,
+        "churn_7d": 23,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 12,
+          "ticked": 13,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 21,
+          "ticked": 22,
           "transferred_folded": 0
         },
-        "closed_48h": 12,
-        "closed_7d": 21,
+        "closed_48h": 13,
+        "closed_7d": 22,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 6,
@@ -2432,6 +2432,15 @@
         "open_followup_backed": 7,
         "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": "EXL3-LB1b-C23",
+            "kind": "ticked",
+            "sha": "cdea8fdfeebf957eaf30a12b41520947a0d4ca28",
+            "text": "[inference] Measure `EXL3-LB1b` (`387c4d9e1`, ALREADY IN `C23` `5b1b1b733` routing `ne11=5..8` t\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -2493,15 +2502,6 @@
             "kind": "ticked",
             "sha": "7edae76452ad5c6b5d68fec3ae311cfda23f499f",
             "text": "[inference] Run a bytes-budgeted greedy/ASHA search over per-tensor type maps restricted to iqk \u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-07",
-            "dest": null,
-            "id": "GGUF-RECIPE-LAYER-PROXY-1",
-            "kind": "ticked",
-            "sha": "7edae76452ad5c6b5d68fec3ae311cfda23f499f",
-            "text": "[inference] Compute a per-layer output-error signal (candidate against the frozen reference on t\u2026",
             "window_48h": true
           }
         ],
