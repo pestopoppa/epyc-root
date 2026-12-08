@@ -158,25 +158,25 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-08T09:40:47Z",
-  "head_sha": "a27051d120d74662d6248a0da29f183796864449",
+  "generated_at": "2026-12-08T09:44:17Z",
+  "head_sha": "dac981c25d6990523ab65a1d6f52abbc542f0c7d",
   "inflow_summary": {
-    "churn_48h": 130,
-    "churn_7d": 747,
+    "churn_48h": 132,
+    "churn_7d": 749,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 16,
-      "ticked": 114,
+      "ticked": 116,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 126,
-      "ticked": 578,
+      "ticked": 580,
       "transferred_folded": 43
     },
-    "closed_48h": 114,
-    "closed_7d": 578,
+    "closed_48h": 116,
+    "closed_7d": 580,
     "followup_48h": 1,
     "followup_7d": 83,
     "intake_48h": 55,
@@ -3656,22 +3656,22 @@
       "handoff": "churn-pipeline.md",
       "id": "RTG-100",
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 24,
+        "churn_48h": 8,
+        "churn_7d": 26,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 4,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 8,
-          "ticked": 13,
+          "ticked": 15,
           "transferred_folded": 3
         },
-        "closed_48h": 4,
-        "closed_7d": 13,
+        "closed_48h": 6,
+        "closed_7d": 15,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 0,
@@ -3679,6 +3679,24 @@
         "open_followup_backed": 10,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": "KEEPER-DRAIN-HOLDS-GPU",
+            "kind": "ticked",
+            "sha": "dac981c25d6990523ab65a1d6f52abbc542f0c7d",
+            "text": "[non-inference] A multi-quarter row needing gpu-quiet+q2+q3 (inf75 W3) put the keeper into DRAIN\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": "KEEPER-FAST-COMPLETE-FLAG",
+            "kind": "ticked",
+            "sha": "dac981c25d6990523ab65a1d6f52abbc542f0c7d",
+            "text": "[non-inference] Flag `.complete rc=0` rows that end implausibly fast against their estimate (c12\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -3732,24 +3750,6 @@
             "sha": "903879d0296054f182bddef52fc4dfb2ecc0976f",
             "text": "[non-inference] Raise RAM margin from 64 to 100 GiB with `ram_gib` injection. [no-belief: toolin\u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "transferred_folded",
-            "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
-            "text": "Sub-quarter packing: rows sized under one CPU quarter are not packed several-per-quarter, so qua\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": "PIPE-EVE-CHURN-UP-RUN",
-            "kind": "removed_declined",
-            "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
-            "text": "Run `churn_up.sh` with clearance so the watchdog guard and core.bare watcher start. [no-belief: \u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -4312,10 +4312,10 @@
     {
       "age_days": 0,
       "archived_closed": 450,
-      "blocked": 4,
+      "blocked": 3,
       "blocked_by": [],
-      "closed": 528,
-      "closed_in_file": 78,
+      "closed": 529,
+      "closed_in_file": 79,
       "dispatchable": 38,
       "domain": "routing-and-optimization",
       "guarded": 0,
@@ -4342,7 +4342,7 @@
         "followup_7d": 9,
         "intake_48h": 3,
         "intake_7d": 4,
-        "open_followup_backed": 32,
+        "open_followup_backed": 31,
         "open_intake_backed": 10,
         "recent_churns": [
           {
@@ -4506,7 +4506,7 @@
       },
       "last_advanced": "2026-12-08",
       "next_action": "Run KPF-PRESSURE-RESTORE-27B-PEER-GATE & KPF-P1-REBASE-C23 (KPF-TOKENCAKE-OFFLOAD-1 merged & closed)",
-      "open": 42,
+      "open": 41,
       "priority": 1.0,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep kpf18-g3-r10-integration-cpu: harness fix: rc1 06:03:31Z, framing_pass=fals",
