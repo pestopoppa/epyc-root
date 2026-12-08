@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-03",
-      "open": 157
+      "open": 158
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -64,7 +64,7 @@
         "followup_7d": 29,
         "intake_48h": 0,
         "intake_7d": 0,
-        "open_followup_backed": 26,
+        "open_followup_backed": 27,
         "open_intake_backed": 0,
         "recent_churns": [
           {
@@ -145,7 +145,7 @@
         "recent_intakes": []
       },
       "last_advanced": "2026-12-08",
-      "open": 26,
+      "open": 27,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -154,7 +154,7 @@
       },
       "row_id": "INF-88",
       "state": "active",
-      "total": 29
+      "total": 30
     },
     "autokernel-akx-program.md": {
       "archived_closed": 153,
@@ -163,12 +163,12 @@
       "closed_in_file": 57,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 9,
+        "churn_48h": 8,
         "churn_7d": 50,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 9,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -177,7 +177,7 @@
           "ticked": 38,
           "transferred_folded": 9
         },
-        "closed_48h": 9,
+        "closed_48h": 8,
         "closed_7d": 38,
         "followup_48h": 0,
         "followup_7d": 9,
