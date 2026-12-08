@@ -188,15 +188,15 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-08T19:58:20Z",
-  "head_sha": "4c5773c6dba1372a79757aa1fb80581fa437e548",
+  "generated_at": "2026-12-08T20:01:56Z",
+  "head_sha": "9f76d1f989e6e1e875f2434e84ce4ad1347e2262",
   "inflow_summary": {
-    "churn_48h": 184,
+    "churn_48h": 178,
     "churn_7d": 648,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 20,
-      "ticked": 158,
+      "ticked": 152,
       "transferred_folded": 6
     },
     "churn_breakdown_7d": {
@@ -205,7 +205,7 @@
       "ticked": 478,
       "transferred_folded": 49
     },
-    "closed_48h": 158,
+    "closed_48h": 152,
     "closed_7d": 478,
     "followup_48h": 2,
     "followup_7d": 83,
@@ -662,12 +662,12 @@
       "handoff": "eval-tower-program.md",
       "id": "EVL-14",
       "inflow": {
-        "churn_48h": 10,
+        "churn_48h": 9,
         "churn_7d": 17,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 9,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -676,7 +676,7 @@
           "ticked": 16,
           "transferred_folded": 0
         },
-        "closed_48h": 9,
+        "closed_48h": 8,
         "closed_7d": 16,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -2382,12 +2382,12 @@
       "handoff": "quantization-and-low-bit.md",
       "id": "INF-80",
       "inflow": {
-        "churn_48h": 13,
+        "churn_48h": 12,
         "churn_7d": 22,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 13,
+          "ticked": 12,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2396,7 +2396,7 @@
           "ticked": 21,
           "transferred_folded": 0
         },
-        "closed_48h": 13,
+        "closed_48h": 12,
         "closed_7d": 21,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -4008,12 +4008,12 @@
       "handoff": "engineering-hygiene-backlog.md",
       "id": "RTG-22",
       "inflow": {
-        "churn_48h": 11,
+        "churn_48h": 8,
         "churn_7d": 44,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 8,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -4022,7 +4022,7 @@
           "ticked": 39,
           "transferred_folded": 0
         },
-        "closed_48h": 8,
+        "closed_48h": 5,
         "closed_7d": 39,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -4732,12 +4732,12 @@
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 15,
+        "churn_48h": 14,
         "churn_7d": 44,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 14,
+          "ticked": 13,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -4746,7 +4746,7 @@
           "ticked": 26,
           "transferred_folded": 12
         },
-        "closed_48h": 14,
+        "closed_48h": 13,
         "closed_7d": 26,
         "followup_48h": 0,
         "followup_7d": 16,
