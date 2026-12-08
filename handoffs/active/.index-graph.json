@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-08T17:40:39Z",
-  "head_sha": "d8da83a97b3a5186014b0ff45815ffb36ea45f0d",
+  "generated_at": "2026-12-08T17:43:12Z",
+  "head_sha": "aa899363349a44d1563c020bc0fc5d81ffe36822",
   "inflow_summary": {
-    "churn_48h": 180,
-    "churn_7d": 669,
+    "churn_48h": 181,
+    "churn_7d": 670,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 19,
-      "ticked": 155,
+      "ticked": 156,
       "transferred_folded": 6
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 121,
-      "ticked": 499,
+      "ticked": 500,
       "transferred_folded": 49
     },
-    "closed_48h": 155,
-    "closed_7d": 499,
+    "closed_48h": 156,
+    "closed_7d": 500,
     "followup_48h": 2,
     "followup_7d": 83,
     "intake_48h": 79,
@@ -1143,16 +1143,16 @@
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 390,
-      "closed_in_file": 54,
-      "dispatchable": 5,
+      "closed": 391,
+      "closed_in_file": 55,
+      "dispatchable": 4,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 1,
         "inference_gated": 2,
-        "operator_gated": 2
+        "operator_gated": 1
       },
       "guarded": 0,
       "handoff": "speculative-decoding.md",
@@ -1178,7 +1178,7 @@
         "followup_7d": 2,
         "intake_48h": 16,
         "intake_7d": 25,
-        "open_followup_backed": 2,
+        "open_followup_backed": 1,
         "open_intake_backed": 3,
         "recent_churns": [
           {
@@ -1324,7 +1324,7 @@
       },
       "last_advanced": "2026-12-08",
       "next_action": "S2: run approved 27B target-precision control (then delete BF16) & SPEC-GRAM-DSPARK; S1/S2: fix CAFE-4 tol & DF2-EXL3 serving",
-      "open": 5,
+      "open": 4,
       "priority": 0.9769,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-gnx-r2-nativeproof-20261026: harness fix: original native read-onl",
@@ -2951,7 +2951,7 @@
     },
     {
       "actionable_open": 16,
-      "age_days": 4,
+      "age_days": 0,
       "blocked": 0,
       "blocked_by": [
         "INF-70"
@@ -2970,22 +2970,22 @@
       "handoff": "amd-upstream-contribution.md",
       "id": "INF-88",
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 2,
+        "churn_48h": 1,
+        "churn_7d": 3,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 2,
+        "closed_48h": 1,
+        "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 29,
         "intake_48h": 0,
@@ -2993,6 +2993,15 @@
         "open_followup_backed": 26,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "4ee7af2a0d8383b0421692a21bfe1b39beb71c1e",
+            "text": "AMD-UP-6 \u2014 hybrid/speculation liaison: reconcile existing hybrid inference and speculative-decod\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-04",
             "dest": null,
@@ -3061,7 +3070,7 @@
         ],
         "recent_intakes": []
       },
-      "last_advanced": "2026-12-04",
+      "last_advanced": "2026-12-08",
       "next_action": "Run AMD-UP-0 source and overlap preflight, then first-wave scouts AMD-UP-1, AMD-UP-2, AMD-UP-4",
       "open": 26,
       "priority": 0.0057,

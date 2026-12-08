@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-03",
-      "open": 165
+      "open": 164
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -44,22 +44,22 @@
       "closed": 3,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 2,
+        "churn_48h": 1,
+        "churn_7d": 3,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 2,
+        "closed_48h": 1,
+        "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 29,
         "intake_48h": 0,
@@ -67,6 +67,15 @@
         "open_followup_backed": 26,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "4ee7af2a0d8383b0421692a21bfe1b39beb71c1e",
+            "text": "AMD-UP-6 \u2014 hybrid/speculation liaison: reconcile existing hybrid inference and speculative-decod\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-04",
             "dest": null,
@@ -135,7 +144,7 @@
         ],
         "recent_intakes": []
       },
-      "last_advanced": "2026-12-04",
+      "last_advanced": "2026-12-08",
       "open": 26,
       "owner_index": "inference-research-index.md",
       "prune": {
@@ -3589,8 +3598,8 @@
     "speculative-decoding.md": {
       "archived_closed": 336,
       "blocked": 0,
-      "closed": 390,
-      "closed_in_file": 54,
+      "closed": 391,
+      "closed_in_file": 55,
       "guarded": 0,
       "inflow": {
         "churn_48h": 25,
@@ -3613,7 +3622,7 @@
         "followup_7d": 2,
         "intake_48h": 16,
         "intake_7d": 25,
-        "open_followup_backed": 2,
+        "open_followup_backed": 1,
         "open_intake_backed": 3,
         "recent_churns": [
           {
@@ -3758,7 +3767,7 @@
         ]
       },
       "last_advanced": "2026-12-08",
-      "open": 5,
+      "open": 4,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
