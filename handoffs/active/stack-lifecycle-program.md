@@ -304,7 +304,7 @@ completed governance history through 2026-06-19 is compacted under
 ## Track: standardized-stack-update-pipeline-finalization
 
 ### Standardized Stack Update Pipeline Finalization
-- [ ] Finish W4 swap-CI so representative stack changes prove generated
+- [x] Finish W4 swap-CI so representative stack changes prove generated ✅ 2026-12-08 DONE (`epyc-orchestrator@942bd4be` + `0767d8c6` + `8e532d47`: fixed `stack_lifecycle_audit.py` to detect parametrized swap fixtures post-`67fd3ad6` with regression negative controls; verified `8/8` `test_stack_lifecycle_audit.py` PASS incl. `test_w4_swap_ci_all_7_role_classes_witnesses` across all 7 live role classes `frontdoor`, `architect`, `critic`, `worker`, `vision`, `speech`, `long_context_ingest` + `14` PASS / `1` skipped in `test_stack_change_pipeline_{simulated_fixtures,real_promotion_gate}.py`, `0` ruff). [no-belief: build/landing]
   descriptors, stack priors, q_scorer priors, operator summary, promotion-gate
   execution, and selected consumer witnesses move together. The simulated
   frontdoor swap fixture now also exercises promotion-gate execution in the

@@ -28,7 +28,7 @@
       "blocked": 7,
       "handoffs": 9,
       "oldest_advance": "2026-12-03",
-      "open": 276
+      "open": 275
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -1203,7 +1203,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 6,
-        "churn_7d": 46,
+        "churn_7d": 43,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1213,11 +1213,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 41,
+          "ticked": 38,
           "transferred_folded": 0
         },
         "closed_48h": 6,
-        "closed_7d": 41,
+        "closed_7d": 38,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 5,
@@ -1758,7 +1758,7 @@
       "guarded": 1,
       "inflow": {
         "churn_48h": 7,
-        "churn_7d": 27,
+        "churn_7d": 25,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
@@ -1768,11 +1768,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 26,
+          "ticked": 24,
           "transferred_folded": 0
         },
         "closed_48h": 6,
-        "closed_7d": 26,
+        "closed_7d": 24,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -2936,7 +2936,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 7,
-        "churn_7d": 25,
+        "churn_7d": 23,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2946,11 +2946,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 24,
+          "ticked": 22,
           "transferred_folded": 0
         },
         "closed_48h": 7,
-        "closed_7d": 24,
+        "closed_7d": 22,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -3187,7 +3187,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 9,
-        "churn_7d": 35,
+        "churn_7d": 33,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3197,11 +3197,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 34,
+          "ticked": 32,
           "transferred_folded": 0
         },
         "closed_48h": 9,
-        "closed_7d": 34,
+        "closed_7d": 32,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 5,
@@ -3899,33 +3899,42 @@
     "stack-lifecycle-program.md": {
       "archived_closed": 121,
       "blocked": 0,
-      "closed": 137,
-      "closed_in_file": 16,
+      "closed": 138,
+      "closed_in_file": 17,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 13,
+        "churn_48h": 1,
+        "churn_7d": 14,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 12,
+          "ticked": 13,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 12,
+        "closed_48h": 1,
+        "closed_7d": 13,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 4,
-        "open_followup_backed": 20,
+        "open_followup_backed": 19,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": "QWEN4-35B-LINEUP-SWAP-PACKAGE-1",
+            "kind": "ticked",
+            "sha": "ac741135a194159fe2d8d35b89c880582b6dd736",
+            "text": "[non-inference] Author (do not apply) the Qwen3.6-35B-A3B-MTP-Q8_0 -> Qwen4-35B-A3B lineup swap \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-04",
             "dest": null,
@@ -3988,15 +3997,6 @@
             "sha": "fb9e6cf8c35ab03384402b65a41c0f5fd1f9a732",
             "text": "SEC-ART-2 \u2014 Launch-time GGUF fingerprint check. Hash each lineup GGUF in full at registration; a\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-01",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "8e68be2b0e7065d8ffebbc871652008311a31949",
-            "text": "DRAFT-SEL-2b \u2014 the drafter residuals STACKCHG-HYGIENE left (PACKAGE \u00a78 A-5). (filed 2026-10-04,",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -4037,8 +4037,8 @@
           }
         ]
       },
-      "last_advanced": "2026-12-04",
-      "open": 21,
+      "last_advanced": "2026-12-08",
+      "open": 20,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
