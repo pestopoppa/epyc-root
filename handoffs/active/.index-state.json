@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-03",
-      "open": 161
+      "open": 160
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -1175,12 +1175,12 @@
       "closed_in_file": 52,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 6,
+        "churn_48h": 5,
         "churn_7d": 26,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 5,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1189,7 +1189,7 @@
           "ticked": 21,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
+        "closed_48h": 4,
         "closed_7d": 21,
         "followup_48h": 0,
         "followup_7d": 3,
@@ -1250,7 +1250,7 @@
             "kind": "ticked",
             "sha": "ca2b2c1ad33caa85884710268644ab750be646cd",
             "text": "[inference] Build and run a full-logit hash determinism probe on an experimental CPU build (neve\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-06",
@@ -2363,22 +2363,22 @@
       "closed_in_file": 87,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 15,
-        "churn_7d": 73,
+        "churn_48h": 16,
+        "churn_7d": 74,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 15,
+          "ticked": 16,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 11,
-          "ticked": 53,
+          "ticked": 54,
           "transferred_folded": 9
         },
-        "closed_48h": 15,
-        "closed_7d": 53,
+        "closed_48h": 16,
+        "closed_7d": 54,
         "followup_48h": 0,
         "followup_7d": 9,
         "intake_48h": 1,
@@ -2386,6 +2386,15 @@
         "open_followup_backed": 24,
         "open_intake_backed": 9,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "23b916f2541579f6e7709def98986981c8645812",
+            "text": "KPF-62 \u2014 Chunk-KV phase 1: attention-only core (store, range export and inject, RoPE shift, sele\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -2447,15 +2456,6 @@
             "kind": "ticked",
             "sha": "81dec683a9cc6bc12f1ef6a7a711208e04bd1542",
             "text": "KPF-19.1 \u2014 explicit drafter restore before any rebase that takes #30514. [inference] Today ckpt.\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "28f8e473e554143c91de80580d988e225fa19e11",
-            "text": "KPF-13.1 \u2014 drafter restore vs re-prefill A/B at the fork point. [inference] On the P1 build with\u2026",
             "window_48h": true
           }
         ],
@@ -3128,8 +3128,8 @@
     "quantization-and-low-bit.md": {
       "archived_closed": 72,
       "blocked": 0,
-      "closed": 122,
-      "closed_in_file": 50,
+      "closed": 123,
+      "closed_in_file": 51,
       "guarded": 0,
       "inflow": {
         "churn_48h": 12,
@@ -3153,7 +3153,7 @@
         "intake_48h": 3,
         "intake_7d": 10,
         "open_followup_backed": 7,
-        "open_intake_backed": 4,
+        "open_intake_backed": 3,
         "recent_churns": [
           {
             "date": "2026-12-08",
@@ -3278,7 +3278,7 @@
         ]
       },
       "last_advanced": "2026-12-08",
-      "open": 11,
+      "open": 10,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
