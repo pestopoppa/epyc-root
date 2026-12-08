@@ -188,8 +188,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-08T17:27:49Z",
-  "head_sha": "209d21abf97e376bb9745ad5c15cae2470f6a193",
+  "generated_at": "2026-12-08T17:30:57Z",
+  "head_sha": "7c923e478237b99cef0f789940ddf41ec61cf847",
   "inflow_summary": {
     "churn_48h": 174,
     "churn_7d": 663,
@@ -538,15 +538,15 @@
       "archived_closed": 139,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 158,
-      "closed_in_file": 19,
-      "dispatchable": 25,
+      "closed": 159,
+      "closed_in_file": 20,
+      "dispatchable": 24,
       "domain": "routing-and-optimization",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 2,
-        "inference_gated": 16,
+        "inference_gated": 15,
         "operator_gated": 8
       },
       "guarded": 0,
@@ -573,7 +573,7 @@
         "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 1,
-        "open_followup_backed": 20,
+        "open_followup_backed": 19,
         "open_intake_backed": 6,
         "recent_churns": [
           {
@@ -650,7 +650,7 @@
       },
       "last_advanced": "2026-12-07",
       "next_action": "Run memt.gguf recall audit (MEM-DSWAP-BIAS-AUDIT-1 merged); write M-12f note & advance UTM-P1a.3/V2",
-      "open": 26,
+      "open": 25,
       "priority": 0.815,
       "priority_basis": {
         "basis": "T6 inference-ready best open item (I): VB-SKILLBANK-AB-WRITE producer call (owed, filed 2026-10-21): the M-23 A/B runner calls `s",
@@ -4020,16 +4020,16 @@
       "archived_closed": 317,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 375,
-      "closed_in_file": 58,
-      "dispatchable": 21,
+      "closed": 379,
+      "closed_in_file": 62,
+      "dispatchable": 17,
       "domain": "routing-and-optimization",
       "effective_readiness": "actionable",
       "gate_breakdown": {
         "actionable": 2,
         "dep_blocked": 2,
-        "inference_gated": 9,
-        "operator_gated": 8
+        "inference_gated": 8,
+        "operator_gated": 5
       },
       "guarded": 0,
       "handoff": "engineering-hygiene-backlog.md",
@@ -4055,7 +4055,7 @@
         "followup_7d": 0,
         "intake_48h": 6,
         "intake_7d": 6,
-        "open_followup_backed": 21,
+        "open_followup_backed": 17,
         "open_intake_backed": 0,
         "recent_churns": [
           {
@@ -4190,7 +4190,7 @@
       },
       "last_advanced": "2026-12-07",
       "next_action": "Land agent_hygiene_lint after D9-ack (all 7/7 LOOP-63..69 orchestrator refactors merged & closed)",
-      "open": 21,
+      "open": 17,
       "priority": 0.8844,
       "priority_basis": {
         "basis": "T5 inference-ready best open item (I): LOOP-25 \u2014 disk forecast in the depth alarm. Project free space from the ARMED and READY `e",

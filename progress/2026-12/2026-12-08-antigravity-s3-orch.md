@@ -123,3 +123,8 @@
 ### Wave 19 (Part 2) — `M-12b` BEAM 5-Ability Discriminating-Core Scorer & Offline Rescore (`EVL-10`) (17:03Z)
 - **Repo push:** `epyc-inference-research@e9709e077` (`48` passed, `5` skipped [pyarrow], `0` ruff; box stays `[ ]` OPEN pending fresh prompt-matched run receipts).
 - **Key finding (`M12B-BEAM-FIVE-ABILITY-RESCORE.json`):** Excluding abstention & non-core abilities flips the 2026-09-18 400-question BEAM ranking: `full` `0.6207` > `trace` `0.6029` (`-0.018`) > `rag` `0.5965` (`-0.024`), all 95% CIs span `0`, McNemar p=`0.16`/`0.054`.
+
+### Wave 20 — Operator-Approved Stale/Superseded Closures (`RTG-22` & `EVL-10`, `+5 [x]`) (17:28Z)
+- **Closed `[x]` (`RTG-22` `engineering-hygiene-backlog.md`):** `LOOP-7`, `GRANT-UNFILED-SUCCESSORS`, `LOOP-52` (retired as superseded by the Dec 3 campaign reset / keeper hold and Dec 7 `613 GB` cleanup `fe7f2c935`), and `NIB2-94` (operator explicitly declined HF token rotation, accepting `mode 600` on `/mnt/raid0/llm/hf-cache/{token,stored_tokens}` + `0` committed repo CLI argv leaks).
+- **Closed `[x]` (`EVL-10` `memory-program.md`):** `KT-5` (`MEMORY.md` split already complete at `40` lines + `INDEX-{benchmarking,constraints,workflow}.md`; external `kb-search` indexer config noted as out-of-repo).
+- **Session total:** **79 boxes closed `[x]`**; hub indexes regenerated (`index_state.py --check` exit `0`) and `:8100` live view refreshed.
