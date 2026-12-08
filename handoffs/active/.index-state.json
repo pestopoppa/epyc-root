@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-03",
-      "open": 169
+      "open": 168
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -1075,7 +1075,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 8,
-        "churn_7d": 10,
+        "churn_7d": 8,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
@@ -1084,12 +1084,12 @@
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 2,
-          "ticked": 8,
+          "removed_declined": 1,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "closed_48h": 7,
-        "closed_7d": 8,
+        "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -1575,7 +1575,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 8,
-        "churn_7d": 50,
+        "churn_7d": 48,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
@@ -1584,12 +1584,12 @@
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 5,
-          "ticked": 45,
+          "removed_declined": 4,
+          "ticked": 44,
           "transferred_folded": 0
         },
         "closed_48h": 7,
-        "closed_7d": 45,
+        "closed_7d": 44,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 6,
@@ -2135,7 +2135,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 15,
-        "churn_7d": 29,
+        "churn_7d": 27,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2144,12 +2144,12 @@
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 3,
-          "ticked": 26,
+          "removed_declined": 2,
+          "ticked": 25,
           "transferred_folded": 0
         },
         "closed_48h": 15,
-        "closed_7d": 26,
+        "closed_7d": 25,
         "followup_48h": 0,
         "followup_7d": 4,
         "intake_48h": 11,
@@ -2573,8 +2573,8 @@
     "long-context-program.md": {
       "archived_closed": 138,
       "blocked": 0,
-      "closed": 150,
-      "closed_in_file": 12,
+      "closed": 151,
+      "closed_in_file": 13,
       "guarded": 0,
       "inflow": {
         "churn_48h": 6,
@@ -2598,7 +2598,7 @@
         "intake_48h": 6,
         "intake_7d": 8,
         "open_followup_backed": 26,
-        "open_intake_backed": 4,
+        "open_intake_backed": 3,
         "recent_churns": [
           {
             "date": "2026-12-08",
@@ -2769,7 +2769,7 @@
         ]
       },
       "last_advanced": "2026-12-08",
-      "open": 30,
+      "open": 29,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3882,7 +3882,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 3,
-        "churn_7d": 7,
+        "churn_7d": 6,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3892,11 +3892,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 6,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "closed_48h": 3,
-        "closed_7d": 6,
+        "closed_7d": 5,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -3956,15 +3956,6 @@
             "kind": "removed_declined",
             "sha": "728a480705eab4fb40dbd02d464b35071c95dd86",
             "text": "[non-inference] Advance SEC-ART-4 (stack-lifecycle-program.md:171, executed explicitly by owning\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-01",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "6e9d43edc41286642b64726af0ade66d920df45d",
-            "text": "DRAFT-SEL-2 \u2014 audit the roles that still carry legacy drafter fields (filed 2026-10-03, from the",
             "window_48h": false
           }
         ],

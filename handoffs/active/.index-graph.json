@@ -188,11 +188,11 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-08T15:35:08Z",
-  "head_sha": "20edede39fc8ce5f82b2eb3c36939bc14426a0e4",
+  "generated_at": "2026-12-08T16:01:52Z",
+  "head_sha": "03d8cf2bab70158e48e22305dea2cf8b161fe03b",
   "inflow_summary": {
     "churn_48h": 168,
-    "churn_7d": 681,
+    "churn_7d": 674,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 16,
@@ -201,12 +201,12 @@
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
-      "removed_declined": 121,
-      "ticked": 511,
+      "removed_declined": 118,
+      "ticked": 507,
       "transferred_folded": 49
     },
     "closed_48h": 146,
-    "closed_7d": 511,
+    "closed_7d": 507,
     "followup_48h": 2,
     "followup_7d": 83,
     "intake_48h": 79,
@@ -1350,16 +1350,16 @@
       "archived_closed": 138,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 150,
-      "closed_in_file": 12,
-      "dispatchable": 30,
+      "closed": 151,
+      "closed_in_file": 13,
+      "dispatchable": 29,
       "domain": "inference-research",
       "effective_readiness": "actionable",
       "gate_breakdown": {
         "actionable": 1,
         "dep_blocked": 13,
         "inference_gated": 8,
-        "operator_gated": 8
+        "operator_gated": 7
       },
       "guarded": 0,
       "handoff": "long-context-program.md",
@@ -1386,7 +1386,7 @@
         "intake_48h": 6,
         "intake_7d": 8,
         "open_followup_backed": 26,
-        "open_intake_backed": 4,
+        "open_intake_backed": 3,
         "recent_churns": [
           {
             "date": "2026-12-08",
@@ -1558,7 +1558,7 @@
       },
       "last_advanced": "2026-12-08",
       "next_action": "Run YARN-NATIVE-WINDOW-GATE; then the REPL-EMB-A7 file + bounded-read probe (harness-program.md); \u2265256k YaRN parked until C8-1",
-      "open": 30,
+      "open": 29,
       "priority": 0.8786,
       "priority_basis": {
         "basis": "T4 inference-ready best open item (I): YARN-AGG-1 \u2014 Aggregation and recall arms for the YaRN gate: Oolong, HELMET recall and RAG,",
@@ -1598,7 +1598,7 @@
       "id": "INF-65",
       "inflow": {
         "churn_48h": 15,
-        "churn_7d": 29,
+        "churn_7d": 27,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1607,12 +1607,12 @@
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 3,
-          "ticked": 26,
+          "removed_declined": 2,
+          "ticked": 25,
           "transferred_folded": 0
         },
         "closed_48h": 15,
-        "closed_7d": 26,
+        "closed_7d": 25,
         "followup_48h": 0,
         "followup_7d": 4,
         "intake_48h": 11,
@@ -4027,7 +4027,7 @@
       "id": "RTG-22",
       "inflow": {
         "churn_48h": 8,
-        "churn_7d": 50,
+        "churn_7d": 48,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
@@ -4036,12 +4036,12 @@
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 5,
-          "ticked": 45,
+          "removed_declined": 4,
+          "ticked": 44,
           "transferred_folded": 0
         },
         "closed_48h": 7,
-        "closed_7d": 45,
+        "closed_7d": 44,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 6,
@@ -4221,7 +4221,7 @@
       "id": "RTG-34",
       "inflow": {
         "churn_48h": 8,
-        "churn_7d": 10,
+        "churn_7d": 8,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
@@ -4230,12 +4230,12 @@
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 2,
-          "ticked": 8,
+          "removed_declined": 1,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "closed_48h": 7,
-        "closed_7d": 8,
+        "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -4366,7 +4366,7 @@
       "id": "RTG-36",
       "inflow": {
         "churn_48h": 3,
-        "churn_7d": 7,
+        "churn_7d": 6,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -4376,11 +4376,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 6,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "closed_48h": 3,
-        "closed_7d": 6,
+        "closed_7d": 5,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -4440,15 +4440,6 @@
             "kind": "removed_declined",
             "sha": "728a480705eab4fb40dbd02d464b35071c95dd86",
             "text": "[non-inference] Advance SEC-ART-4 (stack-lifecycle-program.md:171, executed explicitly by owning\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-01",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "6e9d43edc41286642b64726af0ade66d920df45d",
-            "text": "DRAFT-SEL-2 \u2014 audit the roles that still carry legacy drafter fields (filed 2026-10-03, from the",
             "window_48h": false
           }
         ],
