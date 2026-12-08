@@ -188,15 +188,15 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-08T18:47:53Z",
-  "head_sha": "abfdec124d11f21f49d0e26d1383b7587630e500",
+  "generated_at": "2026-12-08T18:49:30Z",
+  "head_sha": "f95957e480162f24e4b8d5da9ce3663f7e7e6b19",
   "inflow_summary": {
-    "churn_48h": 182,
+    "churn_48h": 181,
     "churn_7d": 660,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 20,
-      "ticked": 156,
+      "ticked": 155,
       "transferred_folded": 6
     },
     "churn_breakdown_7d": {
@@ -205,11 +205,11 @@
       "ticked": 490,
       "transferred_folded": 49
     },
-    "closed_48h": 156,
+    "closed_48h": 155,
     "closed_7d": 490,
     "followup_48h": 2,
     "followup_7d": 83,
-    "intake_48h": 79,
+    "intake_48h": 43,
     "intake_7d": 139,
     "retired_churn_48h": [],
     "retired_churn_7d": [
@@ -268,7 +268,7 @@
         "closed_7d": 10,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 2,
+        "intake_48h": 0,
         "intake_7d": 7,
         "open_followup_backed": 20,
         "open_intake_backed": 10,
@@ -355,7 +355,7 @@
             "title": "[inference] Check whether the fork contains upstream commit 0a069810 (MTP hidden norm over the f\u2026",
             "ts": "2026-12-06T18:47:49+00:00",
             "via": "research-intake 2026-12-05/06: Stage 4 filing of the app",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-06",
@@ -366,7 +366,7 @@
             "title": "[inference] Forward-port llama.cpp PR #33702 (merge `a105b1924`; the MTP eh_proj input becomes o\u2026",
             "ts": "2026-12-06T18:47:49+00:00",
             "via": "research-intake 2026-12-05/06: Stage 4 filing of the app",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-04",
@@ -716,7 +716,7 @@
         "closed_7d": 17,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 4,
+        "intake_48h": 3,
         "intake_7d": 6,
         "open_followup_backed": 17,
         "open_intake_backed": 6,
@@ -830,7 +830,7 @@
             "title": "[non-inference] Add a test-time-compute adoption rule and receipt fields to the eval tower: any \u2026",
             "ts": "2026-12-06T18:47:49+00:00",
             "via": "research-intake 2026-12-05/06: Stage 4 filing of the app",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-04",
@@ -1176,7 +1176,7 @@
         "closed_7d": 36,
         "followup_48h": 2,
         "followup_7d": 2,
-        "intake_48h": 16,
+        "intake_48h": 12,
         "intake_7d": 25,
         "open_followup_backed": 1,
         "open_intake_backed": 3,
@@ -1392,7 +1392,7 @@
         "closed_7d": 11,
         "followup_48h": 0,
         "followup_7d": 7,
-        "intake_48h": 6,
+        "intake_48h": 5,
         "intake_7d": 8,
         "open_followup_backed": 25,
         "open_intake_backed": 3,
@@ -1624,7 +1624,7 @@
         "closed_7d": 22,
         "followup_48h": 0,
         "followup_7d": 4,
-        "intake_48h": 11,
+        "intake_48h": 6,
         "intake_7d": 11,
         "open_followup_backed": 6,
         "open_intake_backed": 2,
@@ -1856,7 +1856,7 @@
         "closed_7d": 22,
         "followup_48h": 0,
         "followup_7d": 3,
-        "intake_48h": 5,
+        "intake_48h": 1,
         "intake_7d": 7,
         "open_followup_backed": 4,
         "open_intake_backed": 0,
@@ -1980,7 +1980,7 @@
             "title": "[non-inference] Add a test that byte-compares the fork's Q8_0 mul_mat output per row and token a\u2026",
             "ts": "2026-12-06T18:47:49+00:00",
             "via": "research-intake 2026-12-05/06: Stage 4 filing of the app",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-06",
@@ -1993,7 +1993,7 @@
             "title": "[inference] Build and run a full-logit hash determinism probe on an experimental CPU build (neve\u2026",
             "ts": "2026-12-06T18:47:49+00:00",
             "via": "research-intake 2026-12-05/06: Stage 4 filing of the app",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-06",
@@ -2004,7 +2004,7 @@
             "title": "[inference] If the determinism probe confirms nth-dependent bytes, prototype an nth-independent \u2026",
             "ts": "2026-12-06T18:47:49+00:00",
             "via": "research-intake 2026-12-05/06: Stage 4 filing of the app",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-06",
@@ -2016,7 +2016,7 @@
             "title": "[inference] Run the offline CPU-only top-r expert-correction KLD probe on Qwen3.6-35B-A3B (no MI\u2026",
             "ts": "2026-12-06T18:47:49+00:00",
             "via": "research-intake 2026-12-05/06: Stage 4 filing of the app",
-            "window_48h": true
+            "window_48h": false
           }
         ]
       },
@@ -2436,7 +2436,7 @@
         "closed_7d": 22,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 6,
+        "intake_48h": 3,
         "intake_7d": 10,
         "open_followup_backed": 7,
         "open_intake_backed": 4,
@@ -2550,7 +2550,7 @@
             "title": "[non-inference] Read the safetensors headers of the two public SAGE-EXL3 Qwen4-35B-A3B packs (4.\u2026",
             "ts": "2026-12-06T18:47:49+00:00",
             "via": "research-intake 2026-12-05/06: Stage 4 filing of the app",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-06",
@@ -2559,7 +2559,7 @@
             "title": "[inference] Compute a per-layer output-error signal (candidate against the frozen reference on t\u2026",
             "ts": "2026-12-06T18:47:49+00:00",
             "via": "research-intake 2026-12-05/06: Stage 4 filing of the app",
-            "window_48h": true
+            "window_48h": false
           }
         ]
       },
@@ -2624,7 +2624,7 @@
         "closed_7d": 38,
         "followup_48h": 0,
         "followup_7d": 9,
-        "intake_48h": 6,
+        "intake_48h": 2,
         "intake_7d": 11,
         "open_followup_backed": 8,
         "open_intake_backed": 1,
@@ -2775,7 +2775,7 @@
             "title": "[inference] Plant about 20 rule-style mutants (precision, boundary, synchronization, index and t\u2026",
             "ts": "2026-12-06T18:47:49+00:00",
             "via": "research-intake 2026-12-05/06: Stage 4 filing of the app",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-06",
@@ -2784,7 +2784,7 @@
             "title": "[non-inference] Add to the keep-gate review checklist the rule that fp16 and bf16 MFMA and dot i\u2026",
             "ts": "2026-12-06T18:47:49+00:00",
             "via": "research-intake 2026-12-05/06: Stage 4 filing of the app",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-06",
@@ -2797,7 +2797,7 @@
             "title": "[non-inference] Extend the AK keep gate around `AK-TENSORLEAN-BOUNDARY-AND-CANARY-GATES-1` (L49)\u2026",
             "ts": "2026-12-06T18:47:49+00:00",
             "via": "research-intake 2026-12-05/06: Stage 4 filing of the app",
-            "window_48h": true
+            "window_48h": false
           }
         ]
       },
@@ -4053,12 +4053,12 @@
       "handoff": "engineering-hygiene-backlog.md",
       "id": "RTG-22",
       "inflow": {
-        "churn_48h": 12,
+        "churn_48h": 11,
         "churn_7d": 44,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 9,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -4067,11 +4067,11 @@
           "ticked": 39,
           "transferred_folded": 0
         },
-        "closed_48h": 9,
+        "closed_48h": 8,
         "closed_7d": 39,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 6,
+        "intake_48h": 2,
         "intake_7d": 6,
         "open_followup_backed": 17,
         "open_intake_backed": 0,
@@ -4179,7 +4179,7 @@
             "title": "[non-inference] Fix the AMD AI Lab exporter drift before adding any lever field: `data/serving_s\u2026",
             "ts": "2026-12-06T18:47:49+00:00",
             "via": "research-intake 2026-12-05/06: Stage 4 filing of the app",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-06",
@@ -4190,7 +4190,7 @@
             "title": "[non-inference] Preserve the per-dispatch rocprofv3 traces behind launch-count lever rows before\u2026",
             "ts": "2026-12-06T18:47:49+00:00",
             "via": "research-intake 2026-12-05/06: Stage 4 filing of the app",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-06",
@@ -4202,7 +4202,7 @@
             "title": "[non-inference] Add an optional `levers[].chain_timeline` (schema `amd-ai-lab.chain_timeline.v1`\u2026",
             "ts": "2026-12-06T18:47:49+00:00",
             "via": "research-intake 2026-12-05/06: Stage 4 filing of the app",
-            "window_48h": true
+            "window_48h": false
           }
         ]
       },
@@ -4579,7 +4579,7 @@
         "closed_7d": 52,
         "followup_48h": 0,
         "followup_7d": 9,
-        "intake_48h": 3,
+        "intake_48h": 1,
         "intake_7d": 3,
         "open_followup_backed": 26,
         "open_intake_backed": 9,
@@ -4721,7 +4721,7 @@
             "title": "[inference] Produce one receipt of KV bytes and attention time as a share of decode and verify o\u2026",
             "ts": "2026-12-06T18:47:49+00:00",
             "via": "research-intake 2026-12-05/06: Stage 4 filing of the app",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-06",
@@ -4730,7 +4730,7 @@
             "title": "[inference] Run the Octave reference quantizer (vLLM PR 59774 at 678cc6e, CPU PyTorch) offline o\u2026",
             "ts": "2026-12-06T18:47:49+00:00",
             "via": "research-intake 2026-12-05/06: Stage 4 filing of the app",
-            "window_48h": true
+            "window_48h": false
           }
         ]
       },
@@ -4795,7 +4795,7 @@
         "closed_7d": 27,
         "followup_48h": 0,
         "followup_7d": 16,
-        "intake_48h": 8,
+        "intake_48h": 2,
         "intake_7d": 18,
         "open_followup_backed": 67,
         "open_intake_backed": 15,
@@ -4946,7 +4946,7 @@
             "title": "[inference] Run a paired sampler A/B on the Qwen4 slot through our own harness: temperature 1.0,\u2026",
             "ts": "2026-12-06T18:47:49+00:00",
             "via": "research-intake 2026-12-05/06: Stage 4 filing of the app",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-06",
@@ -4955,7 +4955,7 @@
             "title": "[inference] Add three single-property arms to the OpenCode-versus-Pi readout on the Qwen4 slot: \u2026",
             "ts": "2026-12-06T18:47:49+00:00",
             "via": "research-intake 2026-12-05/06: Stage 4 filing of the app",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-06",
@@ -4968,7 +4968,7 @@
             "title": "[non-inference] Audit the published harness-adapter artifacts before any adopt decision: from th\u2026",
             "ts": "2026-12-06T18:47:49+00:00",
             "via": "research-intake 2026-12-05/06: Stage 4 filing of the app",
-            "window_48h": true
+            "window_48h": false
           }
         ]
       },
