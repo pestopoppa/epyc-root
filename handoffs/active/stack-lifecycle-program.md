@@ -229,12 +229,13 @@ completed governance history through 2026-06-19 is compacted under
       · gate: QWEN4-35B-MI210-CPU-BRINGUP-AND-KLD-1, SEC-ART-4-QWEN4-TOKEN-PARSER-GATE-1        · inputs: `handoffs/active/stack-lifecycle-program.md`
 
 ### Model Stack Single-Source Update Pipeline
-- [ ] **SSU-F4 — make the stack-change surfaces derive instead of restate.**
+- [x] **SSU-F4 — make the stack-change surfaces derive instead of restate.**
   The audit's structural finding (`artifacts/operator/session-friction-audit-20260922.md` §2):
   `port_map`, `role_launch_meta`, `numa_config`, the procedure enums and
   `roles.*` each independently restate `shared_with`, and nothing recomputes.
   The `stack-change` skill now enforces the discipline by hand; the durable fix
   is to derive them. **Blocker: none — design work, sizeable.**
+  - 2026-12-08 (S3 W14 CLOSED — `epyc-orchestrator@2e8bf758`): landed `src/registry/surface_derivation.py`, `scripts/registry/sync_launch_manifest_aliases.py`, and wired `scripts/registry/{stack_change_pipeline.py,sync_procedure_role_enums.py}`, `scripts/validate/check_shared_with_derivations.py`, and `src/registry/{registry_compiler.py,registry_validator.py,stack_priors_compiler.py}` so `port_map`, `role_launch_meta`, omitted alias `roles.<alias>.model`, and procedure role enums derive from `server_mode.*.shared_with` with fail-closed drift guards, and alias-declared `numa_config` is rejected early at lean/compile time. Verified `check_shared_with_derivations.py` OK, `tests/unit/test_ssu_f4_surface_derivation.py` + `test_stack_lifecycle_audit.py` + `test_stack_change_pipeline_simulated_fixtures.py` (`41/41` PASS; `156` related tests PASS), `0` ruff, production manifest byte-identical and lean registry/stack_priors semantically unchanged. [no-belief: build/landing]
 - [x] **SSU-F10 — every GPU role on this host is un-auditable for VRAM between reloads, by
   default.** The per-buffer breakdown (`load_tensors:`, `llama_kv_cache:`,
   `llama_memory_recurrent:`, `sched_reserve:`) is suppressed at the launcher's default log

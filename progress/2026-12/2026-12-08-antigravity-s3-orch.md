@@ -85,3 +85,7 @@
 ### Wave 15 (Part 1) — `COLAB-PHOTON-KV-COMPRESSOR-27B-1` Queue #1 Packaging (`INF-89`) (11:13Z)
 - **Repo push:** `epyc-inference-research@3247cbd22` (`51/51` PASS with torch in `dsenv`, `validate_colab_package.py` PASS across all 5 packages, `0` ruff; box stays `[ ]` OPEN for off-host Colab execution + local validation).
 - **Grounded in S2 `EIR@4a4133418` GO:** pins receipt SHA-256, 16 full-attention layers (`3,7,...,63`), RoPE-free default chunk pooling, zero-init rank-22 residual adapter, 24h Drive checkpoint/resume + 20-step interrupt-at-10 smoke, `qwen-kv-compressor.safetensors` + SHA-256 export, and strict budget-matched MI210+Zen 5 local gate (`KLD <= 0.02 nats`, retrieval `<= 2 pp`, decode `>= 1.05x`). All 3 Month-1 Immediate Queue Colab jobs (#1 PHOTON, #2 BLOCK16, #3 SELECTOR-FIT) are now packaged in `scripts/colab_prep/`!
+
+### Wave 14 (Part 2) — `SSU-F4` Stack-Change Surface Derivation Closed `[x]` (11:16Z)
+- **Repo push:** `epyc-orchestrator@2e8bf758` (`41/41` required PASS + `156` related PASS, `check_shared_with_derivations.py` OK, `0` ruff, production manifest byte-identical).
+- **Deliverables:** `src/registry/surface_derivation.py`, `scripts/registry/sync_launch_manifest_aliases.py`, `tests/unit/test_ssu_f4_surface_derivation.py` (`20` tests), plus wiring across `stack_change_pipeline.py`, `sync_procedure_role_enums.py`, `check_shared_with_derivations.py`, `registry_compiler.py`, `registry_validator.py`, `stack_priors_compiler.py`.

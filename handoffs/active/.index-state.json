@@ -28,7 +28,7 @@
       "blocked": 4,
       "handoffs": 9,
       "oldest_advance": "2026-12-07",
-      "open": 263
+      "open": 262
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -3223,22 +3223,22 @@
       "closed_in_file": 49,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 11,
-        "churn_7d": 26,
+        "churn_48h": 12,
+        "churn_7d": 27,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 11,
+          "ticked": 12,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 25,
+          "ticked": 26,
           "transferred_folded": 0
         },
-        "closed_48h": 11,
-        "closed_7d": 25,
+        "closed_48h": 12,
+        "closed_7d": 26,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 6,
@@ -3246,6 +3246,15 @@
         "open_followup_backed": 8,
         "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": "HIP-Q2-0-PLACEMENT-AUDIT-1",
+            "kind": "ticked",
+            "sha": "50d82530cb94b94125cf492c06e5a09aa0f0e214",
+            "text": "[inference] Inspect MI210 load logs on champion (184b8c9 / 4db1a4c) for GSQ-IQ3_XXS to confirm w\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -3307,15 +3316,6 @@
             "kind": "ticked",
             "sha": "7edae76452ad5c6b5d68fec3ae311cfda23f499f",
             "text": "[inference] Compute a per-layer output-error signal (candidate against the frozen reference on t\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-07",
-            "dest": null,
-            "id": "Q4K-HESSIAN-SCALE-REFIT-PROBE-1",
-            "kind": "ticked",
-            "sha": "ce91d0c9a7bd152c451171726b2499deae1ab2d2",
-            "text": "[inference] On one Q4_K tensor of a served model, compare at identical bytes the stock imatrix q\u2026",
             "window_48h": true
           }
         ],
@@ -3936,8 +3936,8 @@
     "stack-lifecycle-program.md": {
       "archived_closed": 121,
       "blocked": 0,
-      "closed": 138,
-      "closed_in_file": 17,
+      "closed": 139,
+      "closed_in_file": 18,
       "guarded": 0,
       "inflow": {
         "churn_48h": 2,
@@ -3960,7 +3960,7 @@
         "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 4,
-        "open_followup_backed": 19,
+        "open_followup_backed": 18,
         "open_intake_backed": 1,
         "recent_churns": [
           {
@@ -4075,7 +4075,7 @@
         ]
       },
       "last_advanced": "2026-12-08",
-      "open": 20,
+      "open": 19,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",

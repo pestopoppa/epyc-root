@@ -180,25 +180,25 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-08T11:15:30Z",
-  "head_sha": "361b5782398225654906fdda7827b93b6d70cd61",
+  "generated_at": "2026-12-08T11:16:35Z",
+  "head_sha": "50d82530cb94b94125cf492c06e5a09aa0f0e214",
   "inflow_summary": {
-    "churn_48h": 155,
-    "churn_7d": 745,
+    "churn_48h": 156,
+    "churn_7d": 746,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 16,
-      "ticked": 133,
+      "ticked": 134,
       "transferred_folded": 6
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 125,
-      "ticked": 571,
+      "ticked": 572,
       "transferred_folded": 49
     },
-    "closed_48h": 133,
-    "closed_7d": 571,
+    "closed_48h": 134,
+    "closed_7d": 572,
     "followup_48h": 2,
     "followup_7d": 83,
     "intake_48h": 79,
@@ -2360,22 +2360,22 @@
       "handoff": "quantization-and-low-bit.md",
       "id": "INF-80",
       "inflow": {
-        "churn_48h": 11,
-        "churn_7d": 26,
+        "churn_48h": 12,
+        "churn_7d": 27,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 11,
+          "ticked": 12,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 25,
+          "ticked": 26,
           "transferred_folded": 0
         },
-        "closed_48h": 11,
-        "closed_7d": 25,
+        "closed_48h": 12,
+        "closed_7d": 26,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 6,
@@ -2383,6 +2383,15 @@
         "open_followup_backed": 8,
         "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": "HIP-Q2-0-PLACEMENT-AUDIT-1",
+            "kind": "ticked",
+            "sha": "50d82530cb94b94125cf492c06e5a09aa0f0e214",
+            "text": "[inference] Inspect MI210 load logs on champion (184b8c9 / 4db1a4c) for GSQ-IQ3_XXS to confirm w\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -2444,15 +2453,6 @@
             "kind": "ticked",
             "sha": "7edae76452ad5c6b5d68fec3ae311cfda23f499f",
             "text": "[inference] Compute a per-layer output-error signal (candidate against the frozen reference on t\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-07",
-            "dest": null,
-            "id": "Q4K-HESSIAN-SCALE-REFIT-PROBE-1",
-            "kind": "ticked",
-            "sha": "ce91d0c9a7bd152c451171726b2499deae1ab2d2",
-            "text": "[inference] On one Q4_K tensor of a served model, compare at identical bytes the stock imatrix q\u2026",
             "window_48h": true
           }
         ],
@@ -4214,9 +4214,9 @@
       "archived_closed": 121,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 138,
-      "closed_in_file": 17,
-      "dispatchable": 20,
+      "closed": 139,
+      "closed_in_file": 18,
+      "dispatchable": 19,
       "domain": "routing-and-optimization",
       "guarded": 0,
       "handoff": "stack-lifecycle-program.md",
@@ -4242,7 +4242,7 @@
         "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 4,
-        "open_followup_backed": 19,
+        "open_followup_backed": 18,
         "open_intake_backed": 1,
         "recent_churns": [
           {
@@ -4358,7 +4358,7 @@
       },
       "last_advanced": "2026-12-08",
       "next_action": "Recompile stack_priors (OP-72) & reload for SCG-PRIORS-WARM-b; finish DRAFT-SEL-2; run SSU-F16 & SEC-ART-POST-f/d",
-      "open": 20,
+      "open": 19,
       "priority": 0.1387,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): SCG-PRIORS-WARM \u2014 `stack_priors` must not classify WARM-tier roles as `live_stack`. (filed",
