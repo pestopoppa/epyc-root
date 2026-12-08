@@ -1,0 +1,3943 @@
+diff --git a/orchestration/autopilot_speed_ceilings.yaml b/orchestration/autopilot_speed_ceilings.yaml
+index 7172a357782a4ea5a9386bc59660deab050651b3..f43c0b81c54d37edebd344b7600684d67d521780 100644
+--- a/orchestration/autopilot_speed_ceilings.yaml
++++ b/orchestration/autopilot_speed_ceilings.yaml
+@@ -57,22 +57,13 @@ models:
+     c27r5_slots: 4
+     c27r5_ceiling_tps: 281.116
+     c27r5_status: verified
+-  qwen4-35b-a3b-q8_0:
+-    display_name: Qwen4-35B-A3B-Q8_0
+-    roofline_tps: 32.81
+-    roofline_source: 'P3 48T nodes 2+3 --interleave=2,3 --no-mmap, tg t/s; np=1, 26-token prompt, 192 predicted, single run; build 8e6fd5ea3'
++  qwen3.6-35b-a3b-mtp-q8_0:
++    roofline_tps: 40.22
++    roofline_source: stack_priors.yaml roles.frontdoor.priors.throughput_tps = registry
++      optimized_tps (server_mode throughput, 2026-05-04; draft-mtp recipe)
+     slots: 4
+-    slots_source: model_registry.yaml server_mode.frontdoor.slots
+-    ceiling_tps: 144.364
+-    peak_single_slot_tps: 130.245
+-    peak_pp_tps: 2486.084
+-    ref_prompt_tokens: 1024
+-    tpot_floor_ms: 6.979853
+-    ttft_floor_ms: 374.447964
+-    era: E22-cpu-membw-ddr5-5600-20261129
+-    source_artifact: repos/epyc-inference-research/data/cpu_v12_unified/2026-12-07_qwen4_cpu_bringup_and_kld_1.json@dcb0ecf32;
+-      repos/epyc-inference-research/data/qwen4-hip-fuse-20261204/w78v2_part2_receipt.json@c2888539f;
+-      repos/epyc-inference-research/data/qwen4-hip-fuse-20261204/p3_q4_6ede_d32k.json@2534db732
++    slots_source: stack_priors.yaml roles.frontdoor.serving.slots
++    ceiling_tps: 176.968
+     roles:
+     - frontdoor
+     - worker
+@@ -81,6 +72,20 @@ models:
+     - worker_math
+     - worker_summarize
+     - toolrunner
++    peak_single_slot_tps: 150.37
++    peak_pp_tps: 2552.8
++    ref_prompt_tokens: 1024
++    tpot_floor_ms: 6.045693
++    ttft_floor_ms: 364.661975
++    manifest_commit: 857d70ad1
++    llama_version: 10855
++    era: E22-cpu-membw-ddr5-5600-20261129
++    source_artifact: repos/epyc-inference-research/data/c26-campaign-20261130/POST1129-CPU-SPECDEC-RECAL-48T-NODES23.json;
++      repos/epyc-inference-research/data/c26-campaign-20261130/C24-A3B-MMID-COMPACT-LIVE-MI210.json
++    c27r5_roofline_tps: 52.226438
++    c27r5_slots: 4
++    c27r5_ceiling_tps: 229.796327
++    c27r5_status: verified
+   qwen3.8-flash-next-ud-iq4_xs:
+     roofline_tps: 52.7
+     roofline_source: stack_priors.yaml roles.architect_general.priors.throughput_tps
+@@ -152,22 +157,27 @@ c27r5_models:
+     - architect_critic
+     - coder_escalation
+     - ingest_long_context
+-  qwen4-35b-a3b-q8_0:
+-    display_name: Qwen4-35B-A3B-Q8_0
+-    roofline_tps: 32.81
+-    roofline_source: 'P3 48T nodes 2+3 --interleave=2,3 --no-mmap, tg t/s; np=1, 26-token prompt, 192 predicted, single run; build 8e6fd5ea3'
++  qwen3.6-35b-a3b-mtp-q8_0:
++    display_name: Qwen3.6-35B-A3B-MTP-Q8_0
++    server_mode: coder_moe_35b_a3b
++    roofline_tps: 52.226438
++    roofline_source: POST1129-CPU-SPECDEC-RECAL-48T-NODES23.json mtp_D3_p00 (E22 48T
++      CPU)
+     slots: 4
+-    slots_source: model_registry.yaml server_mode.frontdoor.slots
+-    ceiling_tps: 144.364
+-    peak_single_slot_tps: 130.245
+-    peak_pp_tps: 2486.084
++    slots_source: C27-r5.serving-config.json servers[coder_moe_35b_a3b].recommended_topology
++      (4x24T quarters)
++    ceiling_tps: 229.796327
++    peak_single_slot_tps: 150.37
++    peak_pp_tps: 2552.8
+     ref_prompt_tokens: 1024
+-    tpot_floor_ms: 6.979853
+-    ttft_floor_ms: 374.447964
++    tpot_floor_ms: 6.045693
++    ttft_floor_ms: 364.661975
++    manifest_commit: 857d70ad1
++    llama_version: 10855
+     era: E22-cpu-membw-ddr5-5600-20261129
+-    source_artifact: repos/epyc-inference-research/data/cpu_v12_unified/2026-12-07_qwen4_cpu_bringup_and_kld_1.json@dcb0ecf32;
+-      repos/epyc-inference-research/data/qwen4-hip-fuse-20261204/w78v2_part2_receipt.json@c2888539f;
+-      repos/epyc-inference-research/data/qwen4-hip-fuse-20261204/p3_q4_6ede_d32k.json@2534db732
++    source_artifact: repos/epyc-inference-research/data/c26-campaign-20261130/POST1129-CPU-SPECDEC-RECAL-48T-NODES23.json;
++      repos/epyc-inference-research/data/c26-campaign-20261130/C24-A3B-MMID-COMPACT-LIVE-MI210.json
++    c27r5_status: verified
+     roles:
+     - frontdoor
+     - worker
+@@ -176,6 +186,8 @@ c27r5_models:
+     - worker_math
+     - worker_summarize
+     - toolrunner
++    mi210_mtp_d1k_tps: 150.37
++    cpu_e22_48t_mtp_d5_med_tps: 51.299943
+   qwen3.8-flash-next-ud-iq4_xs:
+     display_name: Qwen3.8-Flash-Next-UD-IQ4_XS
+     server_mode: architect_general_hybrid
+diff --git a/orchestration/derived/stack_priors.yaml b/orchestration/derived/stack_priors.yaml
+index 1633d9592177a778ec18b2c40554c823c7109873..7a6b3e5aa8768f3a81c8bce2fc2556ac4cb8b472 100644
+--- a/orchestration/derived/stack_priors.yaml
++++ b/orchestration/derived/stack_priors.yaml
+@@ -48,47 +48,47 @@ contract:
+   - quality_overall
+   - memory_cost
+   fallback_policy: Consumers may use local fallback values only as explicit degraded mode when this generated contract is missing or invalid.
+-compiled_at: '2026-12-08T00:00:00Z'
+-status: compiled_with_gaps
++compiled_at: '2026-12-03T09:48:08Z'
++status: compiled
+ coverage_scope: descriptor_role_bindings
+ precedence_spec: docs/reference/stack-truth-precedence.md
+ source_artifacts:
+   registry:
+     path: orchestration/model_registry.yaml
+-    sha256: d401cadf818de67d191d8369529b182772d642d6e977c62363de4601bf4f4ac4
+-    repo_commit: cf29a1a2
++    sha256: 56d68ebbc4f63e9e6156c6dc3ea83aeb1f804733d0bdd5de787bc537b1dfbb5e
++    repo_commit: e8030105
+   descriptors:
+     path: orchestration/model_descriptors.yaml
+-    sha256: c934a47abe092352b74a04503c8170258a9654d4a65c75ff6c7a623186054a5a
+-    repo_commit: cf29a1a2
++    sha256: 87717584b204bbca823f425ecbc62fcd5b19320429a345b0aca1d5341b8236cc
++    repo_commit: e8030105
+   stack_manifest:
+     path: scripts/server/stack_manifest.py
+-    sha256: 7cfee02e4495d54e267fb396037f3abc05e82e8aa10ed8d809d96f5b1f381cb1
+-    repo_commit: cf29a1a2
++    sha256: f7f47cbc4bea3594ce1d258a0eac37e6eb633037a526fe8eb061586197ee4ca5
++    repo_commit: e8030105
+   stack_numa:
+     path: scripts/server/stack_numa.py
+-    sha256: da965fc02cbf604b4ae183caeec0411cbd9b59116b1c87a985fa36250eb8af8c
+-    repo_commit: cf29a1a2
++    sha256: a8f988585eae89d4a5352bc22bef52448da9b54f3d6d156e92103436340581e0
++    repo_commit: e8030105
+   launch_manifest:
+     path: orchestration/launch_manifest.yaml
+-    sha256: ea2a84224022e7002bedac683fbc439c318e88acde49d02a892a7a0cfda1855d
+-    repo_commit: cf29a1a2
++    sha256: 8ebd0f7e92b5d27b252211bf7e7c912775711db9f0ee8701c908ba96712b4583
++    repo_commit: e8030105
+   stack_topology:
+     path: orchestration/stack_topology.yaml
+-    sha256: ad3d666dfb7c8c44dfa2ee1e18825bb347031e620ef484fc52ad63d5666ed914
+-    repo_commit: cf29a1a2
++    sha256: b97a23da2686c736605ce0f1c2cf40e791f5ceefb0f47b509806a7d1a76b93fb
++    repo_commit: e8030105
+   orchestrator_stack:
+     path: scripts/server/orchestrator_stack.py
+-    sha256: b3808c27db20414669d54a61fa525cd3f8537943385b0da86425f2d7c4fdc81c
+-    repo_commit: cf29a1a2
++    sha256: 582866822d9708268bc732ad2a5f070100ce5c3ba719e80fe013ddf42b3d8842
++    repo_commit: e8030105
+   stack_paths:
+     path: scripts/server/stack_paths.py
+     sha256: e83936fbc2d32347e6de7f416379aeb3c48021adda12016d9475e4c932b73133
+-    repo_commit: cf29a1a2
++    repo_commit: e8030105
+   stack_runtime:
+     path: scripts/server/stack_runtime.py
+     sha256: 984d27262e1f1d5a5332d0b4a3e6fb96fb8095fc890ddaa93da07bff52eb1c99
+-    repo_commit: cf29a1a2
++    repo_commit: e8030105
+ roles:
+   architect_critic:
+     role: architect_critic
+@@ -127,10 +127,10 @@ roles:
+           draft_model_path: /mnt/raid0/llm/models/Qwen3.8-27B-DFlash2-Q8_0.gguf
+         runtime:
+           binary_family: llama.cpp
+-          binary_path: /mnt/raid0/llm/kernels/builds/gpu-20261203-32a68f07a-v11/bin/llama-server
+-          binary_dir: /mnt/raid0/llm/kernels/builds/gpu-20261203-32a68f07a-v11/bin
++          binary_path: /mnt/raid0/llm/kernels/builds/gpu-20260921-ffc1bac82/bin/llama-server
++          binary_dir: /mnt/raid0/llm/kernels/builds/gpu-20260921-ffc1bac82/bin
+           ld_library_path:
+-          - /mnt/raid0/llm/kernels/builds/gpu-20261203-32a68f07a-v11/bin
++          - /mnt/raid0/llm/kernels/builds/gpu-20260921-ffc1bac82/bin
+           - /opt/rocm/lib
+           env_policy: canonical
+           kmp_blocktime: null
+@@ -359,8 +359,8 @@ roles:
+           draft_model_path: /mnt/raid0/llm/models/unsloth/Qwen3.8-Flash-Next-GGUF/MTP/mtp-Qwen3.8-Flash-Next-shared-Q8_0.gguf
+         runtime:
+           binary_family: llama.cpp
+-          binary_path: /mnt/raid0/llm/kernels/builds/cpu-20261203-32a68f07a-v11/bin/llama-server
+-          binary_dir: /mnt/raid0/llm/kernels/builds/cpu-20261203-32a68f07a-v11/bin
++          binary_path: /mnt/raid0/llm/kernels/builds/cpu-20260921-ffc1bac82/bin/llama-server
++          binary_dir: /mnt/raid0/llm/kernels/builds/cpu-20260921-ffc1bac82/bin
+           ld_library_path: []
+           env_policy: canonical
+           kmp_blocktime: null
+@@ -545,10 +545,10 @@ roles:
+           draft_model_path: /mnt/raid0/llm/models/Qwen3.8-27B-DFlash2-Q8_0.gguf
+         runtime:
+           binary_family: llama.cpp
+-          binary_path: /mnt/raid0/llm/kernels/builds/gpu-20261203-32a68f07a-v11/bin/llama-server
+-          binary_dir: /mnt/raid0/llm/kernels/builds/gpu-20261203-32a68f07a-v11/bin
++          binary_path: /mnt/raid0/llm/kernels/builds/gpu-20260921-ffc1bac82/bin/llama-server
++          binary_dir: /mnt/raid0/llm/kernels/builds/gpu-20260921-ffc1bac82/bin
+           ld_library_path:
+-          - /mnt/raid0/llm/kernels/builds/gpu-20261203-32a68f07a-v11/bin
++          - /mnt/raid0/llm/kernels/builds/gpu-20260921-ffc1bac82/bin
+           - /opt/rocm/lib
+           env_policy: canonical
+           kmp_blocktime: null
+@@ -743,9 +743,9 @@ roles:
+   frontdoor:
+     role: frontdoor
+     deployment_status: live_stack
+-    status: compiled_with_gaps
+-    model_id: qwen4-35b-a3b-q8_0
+-    display_name: Qwen4-35B-A3B-Q8_0
++    status: compiled
++    model_id: qwen3.6-35b-a3b-mtp-q8_0
++    display_name: Qwen3.6-35B-A3B-MTP-Q8_0
+     serving:
+       endpoint: http://localhost:8070
+       server_role: frontdoor
+@@ -790,12 +790,12 @@ roles:
+         modes:
+         - default
+         requirements:
+-          model_path: /mnt/raid0/llm/models/ggml-org/Qwen4-35B-A3B-GGUF/Qwen4-35B-A3B-Q8_0-00001-of-00003.gguf
+-          draft_model_path: /mnt/raid0/llm/models/ggml-org/Qwen4-35B-A3B-GGUF/mtp-Qwen4-35B-A3B-Q8_0.gguf
++          model_path: /mnt/raid0/llm/models/Qwen3.6-35B-A3B-MTP-Q8_0.gguf
++          draft_model_path: /mnt/raid0/llm/models/Qwen3.6-35B-A3B-MTP-Q8_0.gguf
+         runtime:
+           binary_family: llama.cpp
+-          binary_path: /mnt/raid0/llm/kernels/builds/cpu-20261203-32a68f07a-v11/bin/llama-server
+-          binary_dir: /mnt/raid0/llm/kernels/builds/cpu-20261203-32a68f07a-v11/bin
++          binary_path: /mnt/raid0/llm/kernels/builds/cpu-20260921-ffc1bac82/bin/llama-server
++          binary_dir: /mnt/raid0/llm/kernels/builds/cpu-20260921-ffc1bac82/bin
+           ld_library_path: []
+           env_policy: canonical
+           kmp_blocktime: null
+@@ -807,8 +807,8 @@ roles:
+               8080: 1
+               8180: 1
+             ubatch: 2048
+-            kv_type_k: f16
+-            kv_type_v: f16
++            kv_type_k: q8_0
++            kv_type_v: q8_0
+             kv_hadamard: false
+             kv_unified: null
+             draft_kv_type_k: null
+@@ -825,16 +825,16 @@ roles:
+             image_min_tokens: null
+             cache_ram: 32768
+             ctx_checkpoints: 32
+-            chat_template_file: /mnt/raid0/llm/models/chat-templates/sha256/1b41296dc7fc7dc38450cbc57af8cdc44198233884f61a6e96edeb8f6af982fb.jinja
+-            served_template_sha256: 1b41296dc7fc7dc38450cbc57af8cdc44198233884f61a6e96edeb8f6af982fb
++            chat_template_file: /mnt/raid0/llm/models/chat-templates/sha256/1443ea9ab4bb0a2663b1002a5d4baad970e9f0b2f42ca4ec12b4683838284551.jinja
++            served_template_sha256: 1443ea9ab4bb0a2663b1002a5d4baad970e9f0b2f42ca4ec12b4683838284551
+             reasoning: 'off'
+             override_kv: []
+             spec:
+               enabled: true
+               type: draft-mtp
+               disabled_by: null
+-              draft_model_path: /mnt/raid0/llm/models/ggml-org/Qwen4-35B-A3B-GGUF/mtp-Qwen4-35B-A3B-Q8_0.gguf
+-              draft_max: 3
++              draft_model_path: /mnt/raid0/llm/models/Qwen3.6-35B-A3B-MTP-Q8_0.gguf
++              draft_max: 4
+               draft_min: null
+               draft_p_min: 0.75
+               draft_p_split: null
+@@ -848,39 +848,60 @@ roles:
+       contention_class: heavy
+       tap_safe_non_stream: false
+       high_cost: false
+-      model_mem_gb: 49.0
++      model_mem_gb: 37.0
+       source: stack_priors.compile
+       thresholds:
+         tap_safe_non_stream_min_mem_gb: 64.0
+         high_cost_min_mem_gb: 60.0
+     priors:
+-      throughput_tps: 32.81
+-      quality_overall: null
++      throughput_tps: 74.28
++      quality_overall: 0.8387
+       quality_by_axis:
+-        public: {}
++        local:
++          math: 0.825
++          mmlu_pro: 0.375
++          gpqa_diamond: 0.55
++          cruxeval: 0.325
++          agentic: 0.8667
++          general: 1.0
++          coder: 0.9667
++          thinking: 0.9333
++          long_context: 1.0
++        public:
++          mmlu_pro: 0.852
++          gpqa_diamond: 0.86
++          aime26: 0.927
++          livecodebench_v6: 0.804
++          swe_bench_verified: 0.734
++          terminal_bench_2: 0.515
++          mmmu: 0.817
++          mmmu_pro: 0.753
++          tool_compliance_local: 0.778
+         public_conditions:
+-          provenance: measured_local
+-          reported_precision: null
+-          reported_mode: null
++          provenance: vendor_reported
++          reported_precision: bf16
++          reported_mode: thinking
+           served_precision: Q8_0
+-          source_url: null
++          source_url: https://huggingface.co/Qwen/Qwen3.6-35B-A3B
+           retrieved: &id001 2026-08-02
+         comparable_across_all_models:
+         - mmlu_pro
+         - gpqa_diamond
+         - livecodebench_v6
+       quality_for_role:
+-        value: null
+-        axis: null
+-        benchmark: null
+-        rankable: false
+-        basis: no rankable role axis and no universal aggregate
++        value: 0.852
++        axis: reasoning
++        benchmark: mmlu_pro
++        rankable: true
++        comparable_value: 0.8387
++        skipped_axes: []
++        basis: role-relevant axis reasoning via mmlu_pro
+       quality_advisories: []
+       memory_cost: 1.0
+     acceleration:
+       spec_type: draft-mtp
+       draft_compat:
+-      - mtp-qwen4-35b-a3b-q8_0
++      - qwen3.6-35b-a3b-mtp-q8_0
+       enable_thinking: false
+       thinking_control:
+         mode: toggle_off
+@@ -888,22 +909,23 @@ roles:
+       kv:
+         k: null
+         v: null
+-      draft_max: 3
++      draft_max: 4
+       draft_p_min: 0.75
+-      k: 3
++      k: 4
+       lookup: false
+       corpus_retrieval: false
+     model:
+-      family: qwen4
+-      arch: qwen4exp
++      family: qwen3.6
++      arch: qwen35moe
+       params_b: 35.0
+       active_b: 3.0
+       quant: Q8_0
+-      mem_gb: 49.0
++      mem_gb: 37.0
+       ctx_max: 262144
+       ctx_model_max: null
+       modalities:
+       - text
++      attention_layers: 28
+     evidence:
+       precedence:
+         serving: server_mode/stack_manifest outrank roles metadata
+@@ -914,60 +936,32 @@ roles:
+       - worker
+       alias_overrides: []
+       quality:
+-      - date: null
+-        protocol: registry performance block
+-        value:
+-          baseline_tps: null
+-          optimized_tps: 32.81
+-          optimized_tps_attest: '[P3 48T nodes 2+3 --interleave=2,3 --no-mmap, tg t/s; np=1, 26-token prompt, 192 predicted, single run; build 8e6fd5ea3; repos/epyc-inference-research/data/cpu_v12_unified/2026-12-07_qwen4_cpu_bringup_and_kld_1.json@dcb0ecf32]'
+-          quality_pct: null
+-      - date: null
+-        protocol: registry performance block
+-        value:
+-          baseline_tps: null
+-          optimized_tps: 32.81
+-          optimized_tps_attest: '[P3 48T nodes 2+3 --interleave=2,3 --no-mmap, tg t/s; np=1, 26-token prompt, 192 predicted, single run; build 8e6fd5ea3; repos/epyc-inference-research/data/cpu_v12_unified/2026-12-07_qwen4_cpu_bringup_and_kld_1.json@dcb0ecf32]'
+-          quality_pct: null
+-      - date: null
+-        protocol: registry performance block
+-        value:
+-          baseline_tps: null
+-          optimized_tps: 32.81
+-          optimized_tps_attest: '[P3 48T nodes 2+3 --interleave=2,3 --no-mmap, tg t/s; np=1, 26-token prompt, 192 predicted, single run; build 8e6fd5ea3; repos/epyc-inference-research/data/cpu_v12_unified/2026-12-07_qwen4_cpu_bringup_and_kld_1.json@dcb0ecf32]'
+-          quality_pct: null
+-      - date: null
+-        protocol: registry performance block
+-        value:
+-          baseline_tps: null
+-          optimized_tps: 32.81
+-          optimized_tps_attest: '[P3 48T nodes 2+3 --interleave=2,3 --no-mmap, tg t/s; np=1, 26-token prompt, 192 predicted, single run; build 8e6fd5ea3; repos/epyc-inference-research/data/cpu_v12_unified/2026-12-07_qwen4_cpu_bringup_and_kld_1.json@dcb0ecf32]'
+-          quality_pct: null
+-      - date: 'null
+-
+-          Long-document summarization (>=5000 tokens, or >=3500 multi-doc) is handled
+-
+-          by three_stage_summarization which routes Stage 1 to ingest_long_context
+-
+-          (Qwen3-Next-80B-A3B Q4, SSM-hybrid linear attention) and Stage 2 back to
+-
+-          frontdoor (this same model). worker_summarize handles the short-context
+-
+-          single-pass summarization cases that don''''t trigger the three-stage pipeline.
+-
+-          '''
+-        protocol: registry performance block
+-        value:
+-          baseline_tps: null
+-          optimized_tps: 32.81
+-          optimized_tps_attest: '[P3 48T nodes 2+3 --interleave=2,3 --no-mmap, tg t/s; np=1, 26-token prompt, 192 predicted, single run; build 8e6fd5ea3; repos/epyc-inference-research/data/cpu_v12_unified/2026-12-07_qwen4_cpu_bringup_and_kld_1.json@dcb0ecf32]'
+-          quality_pct: null
++      - date: '2026-05-04'
++        protocol: registry benchmark_score
++        value: 170/183 (92.9%)
++      - date: '2026-05-04'
++        protocol: registry benchmark_score
++        value: 170/183 (92.9%)
++      - date: '2026-05-04'
++        protocol: registry benchmark_score
++        value: 170/183 (92.9%)
++      - date: '2026-05-04'
++        protocol: registry benchmark_score
++        value: 170/183 (92.9%)
++      - date: '2026-05-04'
++        protocol: registry benchmark_score
++        value: 170/183 (92.9%)
++      - date: '2026-05-04'
++        protocol: registry benchmark_score
++        value: 170/183 (92.9%)
++      - date: '2026-05-04'
++        protocol: registry benchmark_score
++        value: 170/183 (92.9%)
+       speed:
+-      - date: null
++      - date: '2026-05-04'
+         protocol: server_mode throughput
+-        value_tps: 32.81
+-    known_gaps:
+-    - Missing quality evidence entirely (no suite_vector, no public benchmarks)
+-    - Missing quality suite_vector evidence
++        value_tps: 74.28
++    known_gaps: []
+   ingest_long_context:
+     role: ingest_long_context
+     deployment_status: live_stack
+@@ -1005,10 +999,10 @@ roles:
+           draft_model_path: /mnt/raid0/llm/models/Qwen3.8-27B-DFlash2-Q8_0.gguf
+         runtime:
+           binary_family: llama.cpp
+-          binary_path: /mnt/raid0/llm/kernels/builds/gpu-20261203-32a68f07a-v11/bin/llama-server
+-          binary_dir: /mnt/raid0/llm/kernels/builds/gpu-20261203-32a68f07a-v11/bin
++          binary_path: /mnt/raid0/llm/kernels/builds/gpu-20260921-ffc1bac82/bin/llama-server
++          binary_dir: /mnt/raid0/llm/kernels/builds/gpu-20260921-ffc1bac82/bin
+           ld_library_path:
+-          - /mnt/raid0/llm/kernels/builds/gpu-20261203-32a68f07a-v11/bin
++          - /mnt/raid0/llm/kernels/builds/gpu-20260921-ffc1bac82/bin
+           - /opt/rocm/lib
+           env_policy: canonical
+           kmp_blocktime: null
+@@ -1200,6 +1194,153 @@ roles:
+         protocol: server_mode throughput
+         value_tps: 113.78
+     known_gaps: []
++  qwen36_35b_a3b_mtp_q8_local:
++    role: qwen36_35b_a3b_mtp_q8_local
++    deployment_status: benchmark_or_candidate
++    status: compiled
++    model_id: qwen3.6-35b-a3b-mtp-q8_0
++    display_name: Qwen3.6-35B-A3B-MTP-Q8_0
++    serving:
++      endpoint: http://localhost:8070
++      server_role: frontdoor
++      binding: server_mode.model_role
++      ports:
++      - 8070
++      - 8080
++      - 8180
++      slots: 4
++      tier: hot
++      default_launch: false
++      effective_context_tokens: null
++      binary: llama.cpp
++      binary_dir: null
++      numa_policy: 2x48t_half_instances
++      shared_mmap: true
++      launch:
++        entries: []
++        primary_roles: []
++        modes: []
++        requirements: {}
++        runtime: {}
++    policy:
++      lock_class: exclusive
++      contention_class: heavy
++      tap_safe_non_stream: false
++      high_cost: false
++      model_mem_gb: 37.0
++      source: stack_priors.compile
++      thresholds:
++        tap_safe_non_stream_min_mem_gb: 64.0
++        high_cost_min_mem_gb: 60.0
++    priors:
++      throughput_tps: 74.28
++      quality_overall: 0.8387
++      quality_by_axis:
++        local:
++          math: 0.825
++          mmlu_pro: 0.375
++          gpqa_diamond: 0.55
++          cruxeval: 0.325
++          agentic: 0.8667
++          general: 1.0
++          coder: 0.9667
++          thinking: 0.9333
++          long_context: 1.0
++        public:
++          mmlu_pro: 0.852
++          gpqa_diamond: 0.86
++          aime26: 0.927
++          livecodebench_v6: 0.804
++          swe_bench_verified: 0.734
++          terminal_bench_2: 0.515
++          mmmu: 0.817
++          mmmu_pro: 0.753
++          tool_compliance_local: 0.778
++        public_conditions:
++          provenance: vendor_reported
++          reported_precision: bf16
++          reported_mode: thinking
++          served_precision: Q8_0
++          source_url: https://huggingface.co/Qwen/Qwen3.6-35B-A3B
++          retrieved: *id001
++        comparable_across_all_models:
++        - mmlu_pro
++        - gpqa_diamond
++        - livecodebench_v6
++      quality_for_role:
++        value: 0.852
++        axis: reasoning
++        benchmark: mmlu_pro
++        rankable: true
++        comparable_value: 0.8387
++        skipped_axes: []
++        basis: role-relevant axis reasoning via mmlu_pro
++      quality_advisories: []
++      memory_cost: 1.0
++    acceleration:
++      spec_type: draft-mtp
++      draft_compat:
++      - qwen3.6-35b-a3b-mtp-q8_0
++      enable_thinking: false
++      thinking_control:
++        mode: toggle_off
++        source: model.disable_thinking
++      kv:
++        k: null
++        v: null
++      draft_max: 4
++      draft_p_min: 0.75
++      k: 4
++      lookup: false
++      corpus_retrieval: false
++    model:
++      family: qwen3.6
++      arch: qwen35moe
++      params_b: 35.0
++      active_b: 3.0
++      quant: Q8_0
++      mem_gb: 37.0
++      ctx_max: 262144
++      ctx_model_max: null
++      modalities:
++      - text
++      attention_layers: 28
++    evidence:
++      precedence:
++        serving: server_mode/stack_manifest outrank roles metadata
++        memory_cost: server_mode.tier
++        spec: docs/reference/stack-truth-precedence.md
++      descriptor_server_roles:
++      - frontdoor
++      - worker
++      alias_overrides: []
++      quality:
++      - date: '2026-05-04'
++        protocol: registry benchmark_score
++        value: 170/183 (92.9%)
++      - date: '2026-05-04'
++        protocol: registry benchmark_score
++        value: 170/183 (92.9%)
++      - date: '2026-05-04'
++        protocol: registry benchmark_score
++        value: 170/183 (92.9%)
++      - date: '2026-05-04'
++        protocol: registry benchmark_score
++        value: 170/183 (92.9%)
++      - date: '2026-05-04'
++        protocol: registry benchmark_score
++        value: 170/183 (92.9%)
++      - date: '2026-05-04'
++        protocol: registry benchmark_score
++        value: 170/183 (92.9%)
++      - date: '2026-05-04'
++        protocol: registry benchmark_score
++        value: 170/183 (92.9%)
++      speed:
++      - date: '2026-05-04'
++        protocol: server_mode throughput
++        value_tps: 74.28
++    known_gaps: []
+   qwen38_27b_q8_local:
+     role: qwen38_27b_q8_local
+     deployment_status: benchmark_or_candidate
+@@ -1498,165 +1639,12 @@ roles:
+         protocol: server_mode throughput
+         value_tps: 62.06
+     known_gaps: []
+-  qwen4_35b_a3b_q8_local:
+-    role: qwen4_35b_a3b_q8_local
+-    deployment_status: benchmark_or_candidate
+-    status: compiled_with_gaps
+-    model_id: qwen4-35b-a3b-q8_0
+-    display_name: Qwen4-35B-A3B-Q8_0
+-    serving:
+-      endpoint: http://localhost:8070
+-      server_role: frontdoor
+-      binding: server_mode.model_role
+-      ports:
+-      - 8070
+-      - 8080
+-      - 8180
+-      slots: 4
+-      tier: hot
+-      default_launch: false
+-      effective_context_tokens: null
+-      binary: llama.cpp
+-      binary_dir: null
+-      numa_policy: 2x48t_half_instances
+-      shared_mmap: true
+-      launch:
+-        entries: []
+-        primary_roles: []
+-        modes: []
+-        requirements: {}
+-        runtime: {}
+-    policy:
+-      lock_class: exclusive
+-      contention_class: heavy
+-      tap_safe_non_stream: false
+-      high_cost: false
+-      model_mem_gb: 49.0
+-      source: stack_priors.compile
+-      thresholds:
+-        tap_safe_non_stream_min_mem_gb: 64.0
+-        high_cost_min_mem_gb: 60.0
+-    priors:
+-      throughput_tps: 32.81
+-      quality_overall: null
+-      quality_by_axis:
+-        public: {}
+-        public_conditions:
+-          provenance: measured_local
+-          reported_precision: null
+-          reported_mode: null
+-          served_precision: Q8_0
+-          source_url: null
+-          retrieved: *id001
+-        comparable_across_all_models:
+-        - mmlu_pro
+-        - gpqa_diamond
+-        - livecodebench_v6
+-      quality_for_role:
+-        value: null
+-        axis: null
+-        benchmark: null
+-        rankable: false
+-        basis: no rankable role axis and no universal aggregate
+-      quality_advisories: []
+-      memory_cost: 1.0
+-    acceleration:
+-      spec_type: draft-mtp
+-      draft_compat:
+-      - mtp-qwen4-35b-a3b-q8_0
+-      enable_thinking: false
+-      thinking_control:
+-        mode: toggle_off
+-        source: model.disable_thinking
+-      kv:
+-        k: null
+-        v: null
+-      draft_max: 3
+-      draft_p_min: 0.75
+-      k: 3
+-      lookup: false
+-      corpus_retrieval: false
+-    model:
+-      family: qwen4
+-      arch: qwen4exp
+-      params_b: 35.0
+-      active_b: 3.0
+-      quant: Q8_0
+-      mem_gb: 49.0
+-      ctx_max: 262144
+-      ctx_model_max: null
+-      modalities:
+-      - text
+-    evidence:
+-      precedence:
+-        serving: server_mode/stack_manifest outrank roles metadata
+-        memory_cost: server_mode.tier
+-        spec: docs/reference/stack-truth-precedence.md
+-      descriptor_server_roles:
+-      - frontdoor
+-      - worker
+-      alias_overrides: []
+-      quality:
+-      - date: null
+-        protocol: registry performance block
+-        value:
+-          baseline_tps: null
+-          optimized_tps: 32.81
+-          optimized_tps_attest: '[P3 48T nodes 2+3 --interleave=2,3 --no-mmap, tg t/s; np=1, 26-token prompt, 192 predicted, single run; build 8e6fd5ea3; repos/epyc-inference-research/data/cpu_v12_unified/2026-12-07_qwen4_cpu_bringup_and_kld_1.json@dcb0ecf32]'
+-          quality_pct: null
+-      - date: null
+-        protocol: registry performance block
+-        value:
+-          baseline_tps: null
+-          optimized_tps: 32.81
+-          optimized_tps_attest: '[P3 48T nodes 2+3 --interleave=2,3 --no-mmap, tg t/s; np=1, 26-token prompt, 192 predicted, single run; build 8e6fd5ea3; repos/epyc-inference-research/data/cpu_v12_unified/2026-12-07_qwen4_cpu_bringup_and_kld_1.json@dcb0ecf32]'
+-          quality_pct: null
+-      - date: null
+-        protocol: registry performance block
+-        value:
+-          baseline_tps: null
+-          optimized_tps: 32.81
+-          optimized_tps_attest: '[P3 48T nodes 2+3 --interleave=2,3 --no-mmap, tg t/s; np=1, 26-token prompt, 192 predicted, single run; build 8e6fd5ea3; repos/epyc-inference-research/data/cpu_v12_unified/2026-12-07_qwen4_cpu_bringup_and_kld_1.json@dcb0ecf32]'
+-          quality_pct: null
+-      - date: null
+-        protocol: registry performance block
+-        value:
+-          baseline_tps: null
+-          optimized_tps: 32.81
+-          optimized_tps_attest: '[P3 48T nodes 2+3 --interleave=2,3 --no-mmap, tg t/s; np=1, 26-token prompt, 192 predicted, single run; build 8e6fd5ea3; repos/epyc-inference-research/data/cpu_v12_unified/2026-12-07_qwen4_cpu_bringup_and_kld_1.json@dcb0ecf32]'
+-          quality_pct: null
+-      - date: 'null
+-
+-          Long-document summarization (>=5000 tokens, or >=3500 multi-doc) is handled
+-
+-          by three_stage_summarization which routes Stage 1 to ingest_long_context
+-
+-          (Qwen3-Next-80B-A3B Q4, SSM-hybrid linear attention) and Stage 2 back to
+-
+-          frontdoor (this same model). worker_summarize handles the short-context
+-
+-          single-pass summarization cases that don''''t trigger the three-stage pipeline.
+-
+-          '''
+-        protocol: registry performance block
+-        value:
+-          baseline_tps: null
+-          optimized_tps: 32.81
+-          optimized_tps_attest: '[P3 48T nodes 2+3 --interleave=2,3 --no-mmap, tg t/s; np=1, 26-token prompt, 192 predicted, single run; build 8e6fd5ea3; repos/epyc-inference-research/data/cpu_v12_unified/2026-12-07_qwen4_cpu_bringup_and_kld_1.json@dcb0ecf32]'
+-          quality_pct: null
+-      speed:
+-      - date: null
+-        protocol: server_mode throughput
+-        value_tps: 32.81
+-    known_gaps:
+-    - Missing quality evidence entirely (no suite_vector, no public benchmarks)
+-    - Missing quality suite_vector evidence
+   toolrunner:
+     role: toolrunner
+     deployment_status: live_stack
+-    status: compiled_with_gaps
+-    model_id: qwen4-35b-a3b-q8_0
+-    display_name: Qwen4-35B-A3B-Q8_0
++    status: compiled
++    model_id: qwen3.6-35b-a3b-mtp-q8_0
++    display_name: Qwen3.6-35B-A3B-MTP-Q8_0
+     serving:
+       endpoint: http://localhost:8070
+       server_role: frontdoor
+@@ -1687,12 +1675,12 @@ roles:
+         modes:
+         - default
+         requirements:
+-          model_path: /mnt/raid0/llm/models/ggml-org/Qwen4-35B-A3B-GGUF/Qwen4-35B-A3B-Q8_0-00001-of-00003.gguf
+-          draft_model_path: /mnt/raid0/llm/models/ggml-org/Qwen4-35B-A3B-GGUF/mtp-Qwen4-35B-A3B-Q8_0.gguf
++          model_path: /mnt/raid0/llm/models/Qwen3.6-35B-A3B-MTP-Q8_0.gguf
++          draft_model_path: /mnt/raid0/llm/models/Qwen3.6-35B-A3B-MTP-Q8_0.gguf
+         runtime:
+           binary_family: llama.cpp
+-          binary_path: /mnt/raid0/llm/kernels/builds/cpu-20261203-32a68f07a-v11/bin/llama-server
+-          binary_dir: /mnt/raid0/llm/kernels/builds/cpu-20261203-32a68f07a-v11/bin
++          binary_path: /mnt/raid0/llm/kernels/builds/cpu-20260921-ffc1bac82/bin/llama-server
++          binary_dir: /mnt/raid0/llm/kernels/builds/cpu-20260921-ffc1bac82/bin
+           ld_library_path: []
+           env_policy: canonical
+           kmp_blocktime: null
+@@ -1704,8 +1692,8 @@ roles:
+               8080: 1
+               8180: 1
+             ubatch: 2048
+-            kv_type_k: f16
+-            kv_type_v: f16
++            kv_type_k: q8_0
++            kv_type_v: q8_0
+             kv_hadamard: false
+             kv_unified: null
+             draft_kv_type_k: null
+@@ -1722,8 +1710,8 @@ roles:
+             image_min_tokens: null
+             cache_ram: 32768
+             ctx_checkpoints: 32
+-            chat_template_file: /mnt/raid0/llm/models/chat-templates/sha256/1b41296dc7fc7dc38450cbc57af8cdc44198233884f61a6e96edeb8f6af982fb.jinja
+-            served_template_sha256: 1b41296dc7fc7dc38450cbc57af8cdc44198233884f61a6e96edeb8f6af982fb
++            chat_template_file: /mnt/raid0/llm/models/chat-templates/sha256/1443ea9ab4bb0a2663b1002a5d4baad970e9f0b2f42ca4ec12b4683838284551.jinja
++            served_template_sha256: 1443ea9ab4bb0a2663b1002a5d4baad970e9f0b2f42ca4ec12b4683838284551
+             reasoning: 'off'
+             override_kv: []
+             spec:
+@@ -1745,39 +1733,60 @@ roles:
+       contention_class: heavy
+       tap_safe_non_stream: false
+       high_cost: false
+-      model_mem_gb: 49.0
++      model_mem_gb: 37.0
+       source: stack_priors.compile
+       thresholds:
+         tap_safe_non_stream_min_mem_gb: 64.0
+         high_cost_min_mem_gb: 60.0
+     priors:
+-      throughput_tps: 32.81
+-      quality_overall: null
++      throughput_tps: 74.28
++      quality_overall: 0.8387
+       quality_by_axis:
+-        public: {}
++        local:
++          math: 0.825
++          mmlu_pro: 0.375
++          gpqa_diamond: 0.55
++          cruxeval: 0.325
++          agentic: 0.8667
++          general: 1.0
++          coder: 0.9667
++          thinking: 0.9333
++          long_context: 1.0
++        public:
++          mmlu_pro: 0.852
++          gpqa_diamond: 0.86
++          aime26: 0.927
++          livecodebench_v6: 0.804
++          swe_bench_verified: 0.734
++          terminal_bench_2: 0.515
++          mmmu: 0.817
++          mmmu_pro: 0.753
++          tool_compliance_local: 0.778
+         public_conditions:
+-          provenance: measured_local
+-          reported_precision: null
+-          reported_mode: null
++          provenance: vendor_reported
++          reported_precision: bf16
++          reported_mode: thinking
+           served_precision: Q8_0
+-          source_url: null
++          source_url: https://huggingface.co/Qwen/Qwen3.6-35B-A3B
+           retrieved: *id001
+         comparable_across_all_models:
+         - mmlu_pro
+         - gpqa_diamond
+         - livecodebench_v6
+       quality_for_role:
+-        value: null
+-        axis: null
+-        benchmark: null
+-        rankable: false
+-        basis: no rankable role axis and no universal aggregate
++        value: 0.778
++        axis: tool_use
++        benchmark: tool_compliance_local
++        rankable: true
++        comparable_value: 0.8387
++        skipped_axes: []
++        basis: role-relevant axis tool_use via tool_compliance_local
+       quality_advisories: []
+       memory_cost: 1.0
+     acceleration:
+       spec_type: draft-mtp
+       draft_compat:
+-      - mtp-qwen4-35b-a3b-q8_0
++      - qwen3.6-35b-a3b-mtp-q8_0
+       enable_thinking: false
+       thinking_control:
+         mode: toggle_off
+@@ -1785,22 +1794,23 @@ roles:
+       kv:
+         k: null
+         v: null
+-      draft_max: 3
++      draft_max: 4
+       draft_p_min: 0.75
+-      k: 3
++      k: 4
+       lookup: false
+       corpus_retrieval: false
+     model:
+-      family: qwen4
+-      arch: qwen4exp
++      family: qwen3.6
++      arch: qwen35moe
+       params_b: 35.0
+       active_b: 3.0
+       quant: Q8_0
+-      mem_gb: 49.0
++      mem_gb: 37.0
+       ctx_max: 262144
+       ctx_model_max: null
+       modalities:
+       - text
++      attention_layers: 28
+     evidence:
+       precedence:
+         serving: server_mode/stack_manifest outrank roles metadata
+@@ -1811,60 +1821,32 @@ roles:
+       - worker
+       alias_overrides: []
+       quality:
+-      - date: null
+-        protocol: registry performance block
+-        value:
+-          baseline_tps: null
+-          optimized_tps: 32.81
+-          optimized_tps_attest: '[P3 48T nodes 2+3 --interleave=2,3 --no-mmap, tg t/s; np=1, 26-token prompt, 192 predicted, single run; build 8e6fd5ea3; repos/epyc-inference-research/data/cpu_v12_unified/2026-12-07_qwen4_cpu_bringup_and_kld_1.json@dcb0ecf32]'
+-          quality_pct: null
+-      - date: null
+-        protocol: registry performance block
+-        value:
+-          baseline_tps: null
+-          optimized_tps: 32.81
+-          optimized_tps_attest: '[P3 48T nodes 2+3 --interleave=2,3 --no-mmap, tg t/s; np=1, 26-token prompt, 192 predicted, single run; build 8e6fd5ea3; repos/epyc-inference-research/data/cpu_v12_unified/2026-12-07_qwen4_cpu_bringup_and_kld_1.json@dcb0ecf32]'
+-          quality_pct: null
+-      - date: null
+-        protocol: registry performance block
+-        value:
+-          baseline_tps: null
+-          optimized_tps: 32.81
+-          optimized_tps_attest: '[P3 48T nodes 2+3 --interleave=2,3 --no-mmap, tg t/s; np=1, 26-token prompt, 192 predicted, single run; build 8e6fd5ea3; repos/epyc-inference-research/data/cpu_v12_unified/2026-12-07_qwen4_cpu_bringup_and_kld_1.json@dcb0ecf32]'
+-          quality_pct: null
+-      - date: null
+-        protocol: registry performance block
+-        value:
+-          baseline_tps: null
+-          optimized_tps: 32.81
+-          optimized_tps_attest: '[P3 48T nodes 2+3 --interleave=2,3 --no-mmap, tg t/s; np=1, 26-token prompt, 192 predicted, single run; build 8e6fd5ea3; repos/epyc-inference-research/data/cpu_v12_unified/2026-12-07_qwen4_cpu_bringup_and_kld_1.json@dcb0ecf32]'
+-          quality_pct: null
+-      - date: 'null
+-
+-          Long-document summarization (>=5000 tokens, or >=3500 multi-doc) is handled
+-
+-          by three_stage_summarization which routes Stage 1 to ingest_long_context
+-
+-          (Qwen3-Next-80B-A3B Q4, SSM-hybrid linear attention) and Stage 2 back to
+-
+-          frontdoor (this same model). worker_summarize handles the short-context
+-
+-          single-pass summarization cases that don''''t trigger the three-stage pipeline.
+-
+-          '''
+-        protocol: registry performance block
+-        value:
+-          baseline_tps: null
+-          optimized_tps: 32.81
+-          optimized_tps_attest: '[P3 48T nodes 2+3 --interleave=2,3 --no-mmap, tg t/s; np=1, 26-token prompt, 192 predicted, single run; build 8e6fd5ea3; repos/epyc-inference-research/data/cpu_v12_unified/2026-12-07_qwen4_cpu_bringup_and_kld_1.json@dcb0ecf32]'
+-          quality_pct: null
++      - date: '2026-05-04'
++        protocol: registry benchmark_score
++        value: 170/183 (92.9%)
++      - date: '2026-05-04'
++        protocol: registry benchmark_score
++        value: 170/183 (92.9%)
++      - date: '2026-05-04'
++        protocol: registry benchmark_score
++        value: 170/183 (92.9%)
++      - date: '2026-05-04'
++        protocol: registry benchmark_score
++        value: 170/183 (92.9%)
++      - date: '2026-05-04'
++        protocol: registry benchmark_score
++        value: 170/183 (92.9%)
++      - date: '2026-05-04'
++        protocol: registry benchmark_score
++        value: 170/183 (92.9%)
++      - date: '2026-05-04'
++        protocol: registry benchmark_score
++        value: 170/183 (92.9%)
+       speed:
+-      - date: null
++      - date: '2026-05-04'
+         protocol: server_mode throughput
+-        value_tps: 32.81
+-    known_gaps:
+-    - Missing quality evidence entirely (no suite_vector, no public benchmarks)
+-    - Missing quality suite_vector evidence
++        value_tps: 74.28
++    known_gaps: []
+   vision_escalation:
+     role: vision_escalation
+     deployment_status: live_stack
+@@ -1903,8 +1885,8 @@ roles:
+           model_path: /mnt/raid0/llm/models/lmstudio-community/Qwen3-VL-30B-A3B-Instruct-GGUF/Qwen3-VL-30B-A3B-Instruct-Q4_K_M.gguf
+         runtime:
+           binary_family: llama.cpp
+-          binary_path: /mnt/raid0/llm/kernels/builds/cpu-20261203-32a68f07a-v11/bin/llama-server
+-          binary_dir: /mnt/raid0/llm/kernels/builds/cpu-20261203-32a68f07a-v11/bin
++          binary_path: /mnt/raid0/llm/kernels/builds/cpu-20260921-ffc1bac82/bin/llama-server
++          binary_dir: /mnt/raid0/llm/kernels/builds/cpu-20260921-ffc1bac82/bin
+           ld_library_path: []
+           env_policy: canonical
+           kmp_blocktime: null
+@@ -2070,9 +2052,9 @@ roles:
+   worker:
+     role: worker
+     deployment_status: live_stack
+-    status: compiled_with_gaps
+-    model_id: qwen4-35b-a3b-q8_0
+-    display_name: Qwen4-35B-A3B-Q8_0
++    status: compiled
++    model_id: qwen3.6-35b-a3b-mtp-q8_0
++    display_name: Qwen3.6-35B-A3B-MTP-Q8_0
+     serving:
+       endpoint: http://localhost:8070
+       server_role: frontdoor
+@@ -2103,12 +2085,12 @@ roles:
+         modes:
+         - default
+         requirements:
+-          model_path: /mnt/raid0/llm/models/ggml-org/Qwen4-35B-A3B-GGUF/Qwen4-35B-A3B-Q8_0-00001-of-00003.gguf
+-          draft_model_path: /mnt/raid0/llm/models/ggml-org/Qwen4-35B-A3B-GGUF/mtp-Qwen4-35B-A3B-Q8_0.gguf
++          model_path: /mnt/raid0/llm/models/Qwen3.6-35B-A3B-MTP-Q8_0.gguf
++          draft_model_path: /mnt/raid0/llm/models/Qwen3.6-35B-A3B-MTP-Q8_0.gguf
+         runtime:
+           binary_family: llama.cpp
+-          binary_path: /mnt/raid0/llm/kernels/builds/cpu-20261203-32a68f07a-v11/bin/llama-server
+-          binary_dir: /mnt/raid0/llm/kernels/builds/cpu-20261203-32a68f07a-v11/bin
++          binary_path: /mnt/raid0/llm/kernels/builds/cpu-20260921-ffc1bac82/bin/llama-server
++          binary_dir: /mnt/raid0/llm/kernels/builds/cpu-20260921-ffc1bac82/bin
+           ld_library_path: []
+           env_policy: canonical
+           kmp_blocktime: null
+@@ -2120,8 +2102,8 @@ roles:
+               8080: 1
+               8180: 1
+             ubatch: 2048
+-            kv_type_k: f16
+-            kv_type_v: f16
++            kv_type_k: q8_0
++            kv_type_v: q8_0
+             kv_hadamard: false
+             kv_unified: null
+             draft_kv_type_k: null
+@@ -2138,8 +2120,8 @@ roles:
+             image_min_tokens: null
+             cache_ram: 32768
+             ctx_checkpoints: 32
+-            chat_template_file: /mnt/raid0/llm/models/chat-templates/sha256/1b41296dc7fc7dc38450cbc57af8cdc44198233884f61a6e96edeb8f6af982fb.jinja
+-            served_template_sha256: 1b41296dc7fc7dc38450cbc57af8cdc44198233884f61a6e96edeb8f6af982fb
++            chat_template_file: /mnt/raid0/llm/models/chat-templates/sha256/1443ea9ab4bb0a2663b1002a5d4baad970e9f0b2f42ca4ec12b4683838284551.jinja
++            served_template_sha256: 1443ea9ab4bb0a2663b1002a5d4baad970e9f0b2f42ca4ec12b4683838284551
+             reasoning: 'off'
+             override_kv: []
+             spec:
+@@ -2161,39 +2143,60 @@ roles:
+       contention_class: heavy
+       tap_safe_non_stream: false
+       high_cost: false
+-      model_mem_gb: 49.0
++      model_mem_gb: 37.0
+       source: stack_priors.compile
+       thresholds:
+         tap_safe_non_stream_min_mem_gb: 64.0
+         high_cost_min_mem_gb: 60.0
+     priors:
+-      throughput_tps: 32.81
+-      quality_overall: null
++      throughput_tps: 74.28
++      quality_overall: 0.8387
+       quality_by_axis:
+-        public: {}
++        local:
++          math: 0.825
++          mmlu_pro: 0.375
++          gpqa_diamond: 0.55
++          cruxeval: 0.325
++          agentic: 0.8667
++          general: 1.0
++          coder: 0.9667
++          thinking: 0.9333
++          long_context: 1.0
++        public:
++          mmlu_pro: 0.852
++          gpqa_diamond: 0.86
++          aime26: 0.927
++          livecodebench_v6: 0.804
++          swe_bench_verified: 0.734
++          terminal_bench_2: 0.515
++          mmmu: 0.817
++          mmmu_pro: 0.753
++          tool_compliance_local: 0.778
+         public_conditions:
+-          provenance: measured_local
+-          reported_precision: null
+-          reported_mode: null
++          provenance: vendor_reported
++          reported_precision: bf16
++          reported_mode: thinking
+           served_precision: Q8_0
+-          source_url: null
++          source_url: https://huggingface.co/Qwen/Qwen3.6-35B-A3B
+           retrieved: *id001
+         comparable_across_all_models:
+         - mmlu_pro
+         - gpqa_diamond
+         - livecodebench_v6
+       quality_for_role:
+-        value: null
+-        axis: null
+-        benchmark: null
+-        rankable: false
+-        basis: no rankable role axis and no universal aggregate
++        value: 0.852
++        axis: reasoning
++        benchmark: mmlu_pro
++        rankable: true
++        comparable_value: 0.8387
++        skipped_axes: []
++        basis: role-relevant axis reasoning via mmlu_pro
+       quality_advisories: []
+       memory_cost: 1.0
+     acceleration:
+       spec_type: draft-mtp
+       draft_compat:
+-      - mtp-qwen4-35b-a3b-q8_0
++      - qwen3.6-35b-a3b-mtp-q8_0
+       enable_thinking: false
+       thinking_control:
+         mode: toggle_off
+@@ -2201,22 +2204,23 @@ roles:
+       kv:
+         k: null
+         v: null
+-      draft_max: 3
++      draft_max: 4
+       draft_p_min: 0.75
+-      k: 3
++      k: 4
+       lookup: false
+       corpus_retrieval: false
+     model:
+-      family: qwen4
+-      arch: qwen4exp
++      family: qwen3.6
++      arch: qwen35moe
+       params_b: 35.0
+       active_b: 3.0
+       quant: Q8_0
+-      mem_gb: 49.0
++      mem_gb: 37.0
+       ctx_max: 262144
+       ctx_model_max: null
+       modalities:
+       - text
++      attention_layers: 28
+     evidence:
+       precedence:
+         serving: server_mode/stack_manifest outrank roles metadata
+@@ -2227,66 +2231,38 @@ roles:
+       - worker
+       alias_overrides: []
+       quality:
+-      - date: null
+-        protocol: registry performance block
+-        value:
+-          baseline_tps: null
+-          optimized_tps: 32.81
+-          optimized_tps_attest: '[P3 48T nodes 2+3 --interleave=2,3 --no-mmap, tg t/s; np=1, 26-token prompt, 192 predicted, single run; build 8e6fd5ea3; repos/epyc-inference-research/data/cpu_v12_unified/2026-12-07_qwen4_cpu_bringup_and_kld_1.json@dcb0ecf32]'
+-          quality_pct: null
+-      - date: null
+-        protocol: registry performance block
+-        value:
+-          baseline_tps: null
+-          optimized_tps: 32.81
+-          optimized_tps_attest: '[P3 48T nodes 2+3 --interleave=2,3 --no-mmap, tg t/s; np=1, 26-token prompt, 192 predicted, single run; build 8e6fd5ea3; repos/epyc-inference-research/data/cpu_v12_unified/2026-12-07_qwen4_cpu_bringup_and_kld_1.json@dcb0ecf32]'
+-          quality_pct: null
+-      - date: null
+-        protocol: registry performance block
+-        value:
+-          baseline_tps: null
+-          optimized_tps: 32.81
+-          optimized_tps_attest: '[P3 48T nodes 2+3 --interleave=2,3 --no-mmap, tg t/s; np=1, 26-token prompt, 192 predicted, single run; build 8e6fd5ea3; repos/epyc-inference-research/data/cpu_v12_unified/2026-12-07_qwen4_cpu_bringup_and_kld_1.json@dcb0ecf32]'
+-          quality_pct: null
+-      - date: null
+-        protocol: registry performance block
+-        value:
+-          baseline_tps: null
+-          optimized_tps: 32.81
+-          optimized_tps_attest: '[P3 48T nodes 2+3 --interleave=2,3 --no-mmap, tg t/s; np=1, 26-token prompt, 192 predicted, single run; build 8e6fd5ea3; repos/epyc-inference-research/data/cpu_v12_unified/2026-12-07_qwen4_cpu_bringup_and_kld_1.json@dcb0ecf32]'
+-          quality_pct: null
+-      - date: 'null
+-
+-          Long-document summarization (>=5000 tokens, or >=3500 multi-doc) is handled
+-
+-          by three_stage_summarization which routes Stage 1 to ingest_long_context
+-
+-          (Qwen3-Next-80B-A3B Q4, SSM-hybrid linear attention) and Stage 2 back to
+-
+-          frontdoor (this same model). worker_summarize handles the short-context
+-
+-          single-pass summarization cases that don''''t trigger the three-stage pipeline.
+-
+-          '''
+-        protocol: registry performance block
+-        value:
+-          baseline_tps: null
+-          optimized_tps: 32.81
+-          optimized_tps_attest: '[P3 48T nodes 2+3 --interleave=2,3 --no-mmap, tg t/s; np=1, 26-token prompt, 192 predicted, single run; build 8e6fd5ea3; repos/epyc-inference-research/data/cpu_v12_unified/2026-12-07_qwen4_cpu_bringup_and_kld_1.json@dcb0ecf32]'
+-          quality_pct: null
++      - date: '2026-05-04'
++        protocol: registry benchmark_score
++        value: 170/183 (92.9%)
++      - date: '2026-05-04'
++        protocol: registry benchmark_score
++        value: 170/183 (92.9%)
++      - date: '2026-05-04'
++        protocol: registry benchmark_score
++        value: 170/183 (92.9%)
++      - date: '2026-05-04'
++        protocol: registry benchmark_score
++        value: 170/183 (92.9%)
++      - date: '2026-05-04'
++        protocol: registry benchmark_score
++        value: 170/183 (92.9%)
++      - date: '2026-05-04'
++        protocol: registry benchmark_score
++        value: 170/183 (92.9%)
++      - date: '2026-05-04'
++        protocol: registry benchmark_score
++        value: 170/183 (92.9%)
+       speed:
+-      - date: null
++      - date: '2026-05-04'
+         protocol: server_mode throughput
+-        value_tps: 32.81
+-    known_gaps:
+-    - Missing quality evidence entirely (no suite_vector, no public benchmarks)
+-    - Missing quality suite_vector evidence
++        value_tps: 74.28
++    known_gaps: []
+   worker_explore:
+     role: worker_explore
+     deployment_status: live_stack
+-    status: compiled_with_gaps
+-    model_id: qwen4-35b-a3b-q8_0
+-    display_name: Qwen4-35B-A3B-Q8_0
++    status: compiled
++    model_id: qwen3.6-35b-a3b-mtp-q8_0
++    display_name: Qwen3.6-35B-A3B-MTP-Q8_0
+     serving:
+       endpoint: http://localhost:8070
+       server_role: frontdoor
+@@ -2317,12 +2293,12 @@ roles:
+         modes:
+         - default
+         requirements:
+-          model_path: /mnt/raid0/llm/models/ggml-org/Qwen4-35B-A3B-GGUF/Qwen4-35B-A3B-Q8_0-00001-of-00003.gguf
+-          draft_model_path: /mnt/raid0/llm/models/ggml-org/Qwen4-35B-A3B-GGUF/mtp-Qwen4-35B-A3B-Q8_0.gguf
++          model_path: /mnt/raid0/llm/models/Qwen3.6-35B-A3B-MTP-Q8_0.gguf
++          draft_model_path: /mnt/raid0/llm/models/Qwen3.6-35B-A3B-MTP-Q8_0.gguf
+         runtime:
+           binary_family: llama.cpp
+-          binary_path: /mnt/raid0/llm/kernels/builds/cpu-20261203-32a68f07a-v11/bin/llama-server
+-          binary_dir: /mnt/raid0/llm/kernels/builds/cpu-20261203-32a68f07a-v11/bin
++          binary_path: /mnt/raid0/llm/kernels/builds/cpu-20260921-ffc1bac82/bin/llama-server
++          binary_dir: /mnt/raid0/llm/kernels/builds/cpu-20260921-ffc1bac82/bin
+           ld_library_path: []
+           env_policy: canonical
+           kmp_blocktime: null
+@@ -2334,8 +2310,8 @@ roles:
+               8080: 1
+               8180: 1
+             ubatch: 2048
+-            kv_type_k: f16
+-            kv_type_v: f16
++            kv_type_k: q8_0
++            kv_type_v: q8_0
+             kv_hadamard: false
+             kv_unified: null
+             draft_kv_type_k: null
+@@ -2352,8 +2328,8 @@ roles:
+             image_min_tokens: null
+             cache_ram: 32768
+             ctx_checkpoints: 32
+-            chat_template_file: /mnt/raid0/llm/models/chat-templates/sha256/1b41296dc7fc7dc38450cbc57af8cdc44198233884f61a6e96edeb8f6af982fb.jinja
+-            served_template_sha256: 1b41296dc7fc7dc38450cbc57af8cdc44198233884f61a6e96edeb8f6af982fb
++            chat_template_file: /mnt/raid0/llm/models/chat-templates/sha256/1443ea9ab4bb0a2663b1002a5d4baad970e9f0b2f42ca4ec12b4683838284551.jinja
++            served_template_sha256: 1443ea9ab4bb0a2663b1002a5d4baad970e9f0b2f42ca4ec12b4683838284551
+             reasoning: 'off'
+             override_kv: []
+             spec:
+@@ -2375,39 +2351,60 @@ roles:
+       contention_class: heavy
+       tap_safe_non_stream: false
+       high_cost: false
+-      model_mem_gb: 49.0
++      model_mem_gb: 37.0
+       source: stack_priors.compile
+       thresholds:
+         tap_safe_non_stream_min_mem_gb: 64.0
+         high_cost_min_mem_gb: 60.0
+     priors:
+-      throughput_tps: 32.81
+-      quality_overall: null
++      throughput_tps: 74.28
++      quality_overall: 0.8387
+       quality_by_axis:
+-        public: {}
++        local:
++          math: 0.825
++          mmlu_pro: 0.375
++          gpqa_diamond: 0.55
++          cruxeval: 0.325
++          agentic: 0.8667
++          general: 1.0
++          coder: 0.9667
++          thinking: 0.9333
++          long_context: 1.0
++        public:
++          mmlu_pro: 0.852
++          gpqa_diamond: 0.86
++          aime26: 0.927
++          livecodebench_v6: 0.804
++          swe_bench_verified: 0.734
++          terminal_bench_2: 0.515
++          mmmu: 0.817
++          mmmu_pro: 0.753
++          tool_compliance_local: 0.778
+         public_conditions:
+-          provenance: measured_local
+-          reported_precision: null
+-          reported_mode: null
++          provenance: vendor_reported
++          reported_precision: bf16
++          reported_mode: thinking
+           served_precision: Q8_0
+-          source_url: null
++          source_url: https://huggingface.co/Qwen/Qwen3.6-35B-A3B
+           retrieved: *id001
+         comparable_across_all_models:
+         - mmlu_pro
+         - gpqa_diamond
+         - livecodebench_v6
+       quality_for_role:
+-        value: null
+-        axis: null
+-        benchmark: null
+-        rankable: false
+-        basis: no rankable role axis and no universal aggregate
++        value: 0.852
++        axis: reasoning
++        benchmark: mmlu_pro
++        rankable: true
++        comparable_value: 0.8387
++        skipped_axes: []
++        basis: role-relevant axis reasoning via mmlu_pro
+       quality_advisories: []
+       memory_cost: 1.0
+     acceleration:
+       spec_type: draft-mtp
+       draft_compat:
+-      - mtp-qwen4-35b-a3b-q8_0
++      - qwen3.6-35b-a3b-mtp-q8_0
+       enable_thinking: false
+       thinking_control:
+         mode: toggle_off
+@@ -2415,22 +2412,23 @@ roles:
+       kv:
+         k: null
+         v: null
+-      draft_max: 3
++      draft_max: 4
+       draft_p_min: 0.75
+-      k: 3
++      k: 4
+       lookup: false
+       corpus_retrieval: false
+     model:
+-      family: qwen4
+-      arch: qwen4exp
++      family: qwen3.6
++      arch: qwen35moe
+       params_b: 35.0
+       active_b: 3.0
+       quant: Q8_0
+-      mem_gb: 49.0
++      mem_gb: 37.0
+       ctx_max: 262144
+       ctx_model_max: null
+       modalities:
+       - text
++      attention_layers: 28
+     evidence:
+       precedence:
+         serving: server_mode/stack_manifest outrank roles metadata
+@@ -2441,66 +2439,38 @@ roles:
+       - worker
+       alias_overrides: []
+       quality:
+-      - date: null
+-        protocol: registry performance block
+-        value:
+-          baseline_tps: null
+-          optimized_tps: 32.81
+-          optimized_tps_attest: '[P3 48T nodes 2+3 --interleave=2,3 --no-mmap, tg t/s; np=1, 26-token prompt, 192 predicted, single run; build 8e6fd5ea3; repos/epyc-inference-research/data/cpu_v12_unified/2026-12-07_qwen4_cpu_bringup_and_kld_1.json@dcb0ecf32]'
+-          quality_pct: null
+-      - date: null
+-        protocol: registry performance block
+-        value:
+-          baseline_tps: null
+-          optimized_tps: 32.81
+-          optimized_tps_attest: '[P3 48T nodes 2+3 --interleave=2,3 --no-mmap, tg t/s; np=1, 26-token prompt, 192 predicted, single run; build 8e6fd5ea3; repos/epyc-inference-research/data/cpu_v12_unified/2026-12-07_qwen4_cpu_bringup_and_kld_1.json@dcb0ecf32]'
+-          quality_pct: null
+-      - date: null
+-        protocol: registry performance block
+-        value:
+-          baseline_tps: null
+-          optimized_tps: 32.81
+-          optimized_tps_attest: '[P3 48T nodes 2+3 --interleave=2,3 --no-mmap, tg t/s; np=1, 26-token prompt, 192 predicted, single run; build 8e6fd5ea3; repos/epyc-inference-research/data/cpu_v12_unified/2026-12-07_qwen4_cpu_bringup_and_kld_1.json@dcb0ecf32]'
+-          quality_pct: null
+-      - date: null
+-        protocol: registry performance block
+-        value:
+-          baseline_tps: null
+-          optimized_tps: 32.81
+-          optimized_tps_attest: '[P3 48T nodes 2+3 --interleave=2,3 --no-mmap, tg t/s; np=1, 26-token prompt, 192 predicted, single run; build 8e6fd5ea3; repos/epyc-inference-research/data/cpu_v12_unified/2026-12-07_qwen4_cpu_bringup_and_kld_1.json@dcb0ecf32]'
+-          quality_pct: null
+-      - date: 'null
+-
+-          Long-document summarization (>=5000 tokens, or >=3500 multi-doc) is handled
+-
+-          by three_stage_summarization which routes Stage 1 to ingest_long_context
+-
+-          (Qwen3-Next-80B-A3B Q4, SSM-hybrid linear attention) and Stage 2 back to
+-
+-          frontdoor (this same model). worker_summarize handles the short-context
+-
+-          single-pass summarization cases that don''''t trigger the three-stage pipeline.
+-
+-          '''
+-        protocol: registry performance block
+-        value:
+-          baseline_tps: null
+-          optimized_tps: 32.81
+-          optimized_tps_attest: '[P3 48T nodes 2+3 --interleave=2,3 --no-mmap, tg t/s; np=1, 26-token prompt, 192 predicted, single run; build 8e6fd5ea3; repos/epyc-inference-research/data/cpu_v12_unified/2026-12-07_qwen4_cpu_bringup_and_kld_1.json@dcb0ecf32]'
+-          quality_pct: null
++      - date: '2026-05-04'
++        protocol: registry benchmark_score
++        value: 170/183 (92.9%)
++      - date: '2026-05-04'
++        protocol: registry benchmark_score
++        value: 170/183 (92.9%)
++      - date: '2026-05-04'
++        protocol: registry benchmark_score
++        value: 170/183 (92.9%)
++      - date: '2026-05-04'
++        protocol: registry benchmark_score
++        value: 170/183 (92.9%)
++      - date: '2026-05-04'
++        protocol: registry benchmark_score
++        value: 170/183 (92.9%)
++      - date: '2026-05-04'
++        protocol: registry benchmark_score
++        value: 170/183 (92.9%)
++      - date: '2026-05-04'
++        protocol: registry benchmark_score
++        value: 170/183 (92.9%)
+       speed:
+-      - date: null
++      - date: '2026-05-04'
+         protocol: server_mode throughput
+-        value_tps: 32.81
+-    known_gaps:
+-    - Missing quality evidence entirely (no suite_vector, no public benchmarks)
+-    - Missing quality suite_vector evidence
++        value_tps: 74.28
++    known_gaps: []
+   worker_general:
+     role: worker_general
+     deployment_status: live_stack
+-    status: compiled_with_gaps
+-    model_id: qwen4-35b-a3b-q8_0
+-    display_name: Qwen4-35B-A3B-Q8_0
++    status: compiled
++    model_id: qwen3.6-35b-a3b-mtp-q8_0
++    display_name: Qwen3.6-35B-A3B-MTP-Q8_0
+     serving:
+       endpoint: http://localhost:8070
+       server_role: frontdoor
+@@ -2531,12 +2501,12 @@ roles:
+         modes:
+         - default
+         requirements:
+-          model_path: /mnt/raid0/llm/models/ggml-org/Qwen4-35B-A3B-GGUF/Qwen4-35B-A3B-Q8_0-00001-of-00003.gguf
+-          draft_model_path: /mnt/raid0/llm/models/ggml-org/Qwen4-35B-A3B-GGUF/mtp-Qwen4-35B-A3B-Q8_0.gguf
++          model_path: /mnt/raid0/llm/models/Qwen3.6-35B-A3B-MTP-Q8_0.gguf
++          draft_model_path: /mnt/raid0/llm/models/Qwen3.6-35B-A3B-MTP-Q8_0.gguf
+         runtime:
+           binary_family: llama.cpp
+-          binary_path: /mnt/raid0/llm/kernels/builds/cpu-20261203-32a68f07a-v11/bin/llama-server
+-          binary_dir: /mnt/raid0/llm/kernels/builds/cpu-20261203-32a68f07a-v11/bin
++          binary_path: /mnt/raid0/llm/kernels/builds/cpu-20260921-ffc1bac82/bin/llama-server
++          binary_dir: /mnt/raid0/llm/kernels/builds/cpu-20260921-ffc1bac82/bin
+           ld_library_path: []
+           env_policy: canonical
+           kmp_blocktime: null
+@@ -2548,8 +2518,8 @@ roles:
+               8080: 1
+               8180: 1
+             ubatch: 2048
+-            kv_type_k: f16
+-            kv_type_v: f16
++            kv_type_k: q8_0
++            kv_type_v: q8_0
+             kv_hadamard: false
+             kv_unified: null
+             draft_kv_type_k: null
+@@ -2566,8 +2536,8 @@ roles:
+             image_min_tokens: null
+             cache_ram: 32768
+             ctx_checkpoints: 32
+-            chat_template_file: /mnt/raid0/llm/models/chat-templates/sha256/1b41296dc7fc7dc38450cbc57af8cdc44198233884f61a6e96edeb8f6af982fb.jinja
+-            served_template_sha256: 1b41296dc7fc7dc38450cbc57af8cdc44198233884f61a6e96edeb8f6af982fb
++            chat_template_file: /mnt/raid0/llm/models/chat-templates/sha256/1443ea9ab4bb0a2663b1002a5d4baad970e9f0b2f42ca4ec12b4683838284551.jinja
++            served_template_sha256: 1443ea9ab4bb0a2663b1002a5d4baad970e9f0b2f42ca4ec12b4683838284551
+             reasoning: 'off'
+             override_kv: []
+             spec:
+@@ -2589,39 +2559,60 @@ roles:
+       contention_class: heavy
+       tap_safe_non_stream: false
+       high_cost: false
+-      model_mem_gb: 49.0
++      model_mem_gb: 37.0
+       source: stack_priors.compile
+       thresholds:
+         tap_safe_non_stream_min_mem_gb: 64.0
+         high_cost_min_mem_gb: 60.0
+     priors:
+-      throughput_tps: 32.81
+-      quality_overall: null
++      throughput_tps: 74.28
++      quality_overall: 0.8387
+       quality_by_axis:
+-        public: {}
++        local:
++          math: 0.825
++          mmlu_pro: 0.375
++          gpqa_diamond: 0.55
++          cruxeval: 0.325
++          agentic: 0.8667
++          general: 1.0
++          coder: 0.9667
++          thinking: 0.9333
++          long_context: 1.0
++        public:
++          mmlu_pro: 0.852
++          gpqa_diamond: 0.86
++          aime26: 0.927
++          livecodebench_v6: 0.804
++          swe_bench_verified: 0.734
++          terminal_bench_2: 0.515
++          mmmu: 0.817
++          mmmu_pro: 0.753
++          tool_compliance_local: 0.778
+         public_conditions:
+-          provenance: measured_local
+-          reported_precision: null
+-          reported_mode: null
++          provenance: vendor_reported
++          reported_precision: bf16
++          reported_mode: thinking
+           served_precision: Q8_0
+-          source_url: null
++          source_url: https://huggingface.co/Qwen/Qwen3.6-35B-A3B
+           retrieved: *id001
+         comparable_across_all_models:
+         - mmlu_pro
+         - gpqa_diamond
+         - livecodebench_v6
+       quality_for_role:
+-        value: null
+-        axis: null
+-        benchmark: null
+-        rankable: false
+-        basis: no rankable role axis and no universal aggregate
++        value: 0.778
++        axis: tool_use
++        benchmark: tool_compliance_local
++        rankable: true
++        comparable_value: 0.8387
++        skipped_axes: []
++        basis: role-relevant axis tool_use via tool_compliance_local
+       quality_advisories: []
+       memory_cost: 1.0
+     acceleration:
+       spec_type: draft-mtp
+       draft_compat:
+-      - mtp-qwen4-35b-a3b-q8_0
++      - qwen3.6-35b-a3b-mtp-q8_0
+       enable_thinking: false
+       thinking_control:
+         mode: toggle_off
+@@ -2629,22 +2620,23 @@ roles:
+       kv:
+         k: null
+         v: null
+-      draft_max: 3
++      draft_max: 4
+       draft_p_min: 0.75
+-      k: 3
++      k: 4
+       lookup: false
+       corpus_retrieval: false
+     model:
+-      family: qwen4
+-      arch: qwen4exp
++      family: qwen3.6
++      arch: qwen35moe
+       params_b: 35.0
+       active_b: 3.0
+       quant: Q8_0
+-      mem_gb: 49.0
++      mem_gb: 37.0
+       ctx_max: 262144
+       ctx_model_max: null
+       modalities:
+       - text
++      attention_layers: 28
+     evidence:
+       precedence:
+         serving: server_mode/stack_manifest outrank roles metadata
+@@ -2655,66 +2647,38 @@ roles:
+       - worker
+       alias_overrides: []
+       quality:
+-      - date: null
+-        protocol: registry performance block
+-        value:
+-          baseline_tps: null
+-          optimized_tps: 32.81
+-          optimized_tps_attest: '[P3 48T nodes 2+3 --interleave=2,3 --no-mmap, tg t/s; np=1, 26-token prompt, 192 predicted, single run; build 8e6fd5ea3; repos/epyc-inference-research/data/cpu_v12_unified/2026-12-07_qwen4_cpu_bringup_and_kld_1.json@dcb0ecf32]'
+-          quality_pct: null
+-      - date: null
+-        protocol: registry performance block
+-        value:
+-          baseline_tps: null
+-          optimized_tps: 32.81
+-          optimized_tps_attest: '[P3 48T nodes 2+3 --interleave=2,3 --no-mmap, tg t/s; np=1, 26-token prompt, 192 predicted, single run; build 8e6fd5ea3; repos/epyc-inference-research/data/cpu_v12_unified/2026-12-07_qwen4_cpu_bringup_and_kld_1.json@dcb0ecf32]'
+-          quality_pct: null
+-      - date: null
+-        protocol: registry performance block
+-        value:
+-          baseline_tps: null
+-          optimized_tps: 32.81
+-          optimized_tps_attest: '[P3 48T nodes 2+3 --interleave=2,3 --no-mmap, tg t/s; np=1, 26-token prompt, 192 predicted, single run; build 8e6fd5ea3; repos/epyc-inference-research/data/cpu_v12_unified/2026-12-07_qwen4_cpu_bringup_and_kld_1.json@dcb0ecf32]'
+-          quality_pct: null
+-      - date: null
+-        protocol: registry performance block
+-        value:
+-          baseline_tps: null
+-          optimized_tps: 32.81
+-          optimized_tps_attest: '[P3 48T nodes 2+3 --interleave=2,3 --no-mmap, tg t/s; np=1, 26-token prompt, 192 predicted, single run; build 8e6fd5ea3; repos/epyc-inference-research/data/cpu_v12_unified/2026-12-07_qwen4_cpu_bringup_and_kld_1.json@dcb0ecf32]'
+-          quality_pct: null
+-      - date: 'null
+-
+-          Long-document summarization (>=5000 tokens, or >=3500 multi-doc) is handled
+-
+-          by three_stage_summarization which routes Stage 1 to ingest_long_context
+-
+-          (Qwen3-Next-80B-A3B Q4, SSM-hybrid linear attention) and Stage 2 back to
+-
+-          frontdoor (this same model). worker_summarize handles the short-context
+-
+-          single-pass summarization cases that don''''t trigger the three-stage pipeline.
+-
+-          '''
+-        protocol: registry performance block
+-        value:
+-          baseline_tps: null
+-          optimized_tps: 32.81
+-          optimized_tps_attest: '[P3 48T nodes 2+3 --interleave=2,3 --no-mmap, tg t/s; np=1, 26-token prompt, 192 predicted, single run; build 8e6fd5ea3; repos/epyc-inference-research/data/cpu_v12_unified/2026-12-07_qwen4_cpu_bringup_and_kld_1.json@dcb0ecf32]'
+-          quality_pct: null
++      - date: '2026-05-04'
++        protocol: registry benchmark_score
++        value: 170/183 (92.9%)
++      - date: '2026-05-04'
++        protocol: registry benchmark_score
++        value: 170/183 (92.9%)
++      - date: '2026-05-04'
++        protocol: registry benchmark_score
++        value: 170/183 (92.9%)
++      - date: '2026-05-04'
++        protocol: registry benchmark_score
++        value: 170/183 (92.9%)
++      - date: '2026-05-04'
++        protocol: registry benchmark_score
++        value: 170/183 (92.9%)
++      - date: '2026-05-04'
++        protocol: registry benchmark_score
++        value: 170/183 (92.9%)
++      - date: '2026-05-04'
++        protocol: registry benchmark_score
++        value: 170/183 (92.9%)
+       speed:
+-      - date: null
++      - date: '2026-05-04'
+         protocol: server_mode throughput
+-        value_tps: 32.81
+-    known_gaps:
+-    - Missing quality evidence entirely (no suite_vector, no public benchmarks)
+-    - Missing quality suite_vector evidence
++        value_tps: 74.28
++    known_gaps: []
+   worker_math:
+     role: worker_math
+     deployment_status: live_stack
+-    status: compiled_with_gaps
+-    model_id: qwen4-35b-a3b-q8_0
+-    display_name: Qwen4-35B-A3B-Q8_0
++    status: compiled
++    model_id: qwen3.6-35b-a3b-mtp-q8_0
++    display_name: Qwen3.6-35B-A3B-MTP-Q8_0
+     serving:
+       endpoint: http://localhost:8070
+       server_role: frontdoor
+@@ -2745,12 +2709,12 @@ roles:
+         modes:
+         - default
+         requirements:
+-          model_path: /mnt/raid0/llm/models/ggml-org/Qwen4-35B-A3B-GGUF/Qwen4-35B-A3B-Q8_0-00001-of-00003.gguf
+-          draft_model_path: /mnt/raid0/llm/models/ggml-org/Qwen4-35B-A3B-GGUF/mtp-Qwen4-35B-A3B-Q8_0.gguf
++          model_path: /mnt/raid0/llm/models/Qwen3.6-35B-A3B-MTP-Q8_0.gguf
++          draft_model_path: /mnt/raid0/llm/models/Qwen3.6-35B-A3B-MTP-Q8_0.gguf
+         runtime:
+           binary_family: llama.cpp
+-          binary_path: /mnt/raid0/llm/kernels/builds/cpu-20261203-32a68f07a-v11/bin/llama-server
+-          binary_dir: /mnt/raid0/llm/kernels/builds/cpu-20261203-32a68f07a-v11/bin
++          binary_path: /mnt/raid0/llm/kernels/builds/cpu-20260921-ffc1bac82/bin/llama-server
++          binary_dir: /mnt/raid0/llm/kernels/builds/cpu-20260921-ffc1bac82/bin
+           ld_library_path: []
+           env_policy: canonical
+           kmp_blocktime: null
+@@ -2762,8 +2726,8 @@ roles:
+               8080: 1
+               8180: 1
+             ubatch: 2048
+-            kv_type_k: f16
+-            kv_type_v: f16
++            kv_type_k: q8_0
++            kv_type_v: q8_0
+             kv_hadamard: false
+             kv_unified: null
+             draft_kv_type_k: null
+@@ -2780,8 +2744,8 @@ roles:
+             image_min_tokens: null
+             cache_ram: 32768
+             ctx_checkpoints: 32
+-            chat_template_file: /mnt/raid0/llm/models/chat-templates/sha256/1b41296dc7fc7dc38450cbc57af8cdc44198233884f61a6e96edeb8f6af982fb.jinja
+-            served_template_sha256: 1b41296dc7fc7dc38450cbc57af8cdc44198233884f61a6e96edeb8f6af982fb
++            chat_template_file: /mnt/raid0/llm/models/chat-templates/sha256/1443ea9ab4bb0a2663b1002a5d4baad970e9f0b2f42ca4ec12b4683838284551.jinja
++            served_template_sha256: 1443ea9ab4bb0a2663b1002a5d4baad970e9f0b2f42ca4ec12b4683838284551
+             reasoning: 'off'
+             override_kv: []
+             spec:
+@@ -2803,39 +2767,60 @@ roles:
+       contention_class: heavy
+       tap_safe_non_stream: false
+       high_cost: false
+-      model_mem_gb: 49.0
++      model_mem_gb: 37.0
+       source: stack_priors.compile
+       thresholds:
+         tap_safe_non_stream_min_mem_gb: 64.0
+         high_cost_min_mem_gb: 60.0
+     priors:
+-      throughput_tps: 32.81
+-      quality_overall: null
++      throughput_tps: 74.28
++      quality_overall: 0.8387
+       quality_by_axis:
+-        public: {}
++        local:
++          math: 0.825
++          mmlu_pro: 0.375
++          gpqa_diamond: 0.55
++          cruxeval: 0.325
++          agentic: 0.8667
++          general: 1.0
++          coder: 0.9667
++          thinking: 0.9333
++          long_context: 1.0
++        public:
++          mmlu_pro: 0.852
++          gpqa_diamond: 0.86
++          aime26: 0.927
++          livecodebench_v6: 0.804
++          swe_bench_verified: 0.734
++          terminal_bench_2: 0.515
++          mmmu: 0.817
++          mmmu_pro: 0.753
++          tool_compliance_local: 0.778
+         public_conditions:
+-          provenance: measured_local
+-          reported_precision: null
+-          reported_mode: null
++          provenance: vendor_reported
++          reported_precision: bf16
++          reported_mode: thinking
+           served_precision: Q8_0
+-          source_url: null
++          source_url: https://huggingface.co/Qwen/Qwen3.6-35B-A3B
+           retrieved: *id001
+         comparable_across_all_models:
+         - mmlu_pro
+         - gpqa_diamond
+         - livecodebench_v6
+       quality_for_role:
+-        value: null
+-        axis: null
+-        benchmark: null
+-        rankable: false
+-        basis: no rankable role axis and no universal aggregate
++        value: 0.927
++        axis: math
++        benchmark: aime26
++        rankable: true
++        comparable_value: 0.8387
++        skipped_axes: []
++        basis: role-relevant axis math via aime26
+       quality_advisories: []
+       memory_cost: 1.0
+     acceleration:
+       spec_type: draft-mtp
+       draft_compat:
+-      - mtp-qwen4-35b-a3b-q8_0
++      - qwen3.6-35b-a3b-mtp-q8_0
+       enable_thinking: false
+       thinking_control:
+         mode: toggle_off
+@@ -2843,22 +2828,23 @@ roles:
+       kv:
+         k: null
+         v: null
+-      draft_max: 3
++      draft_max: 4
+       draft_p_min: 0.75
+-      k: 3
++      k: 4
+       lookup: false
+       corpus_retrieval: false
+     model:
+-      family: qwen4
+-      arch: qwen4exp
++      family: qwen3.6
++      arch: qwen35moe
+       params_b: 35.0
+       active_b: 3.0
+       quant: Q8_0
+-      mem_gb: 49.0
++      mem_gb: 37.0
+       ctx_max: 262144
+       ctx_model_max: null
+       modalities:
+       - text
++      attention_layers: 28
+     evidence:
+       precedence:
+         serving: server_mode/stack_manifest outrank roles metadata
+@@ -2869,66 +2855,38 @@ roles:
+       - worker
+       alias_overrides: []
+       quality:
+-      - date: null
+-        protocol: registry performance block
+-        value:
+-          baseline_tps: null
+-          optimized_tps: 32.81
+-          optimized_tps_attest: '[P3 48T nodes 2+3 --interleave=2,3 --no-mmap, tg t/s; np=1, 26-token prompt, 192 predicted, single run; build 8e6fd5ea3; repos/epyc-inference-research/data/cpu_v12_unified/2026-12-07_qwen4_cpu_bringup_and_kld_1.json@dcb0ecf32]'
+-          quality_pct: null
+-      - date: null
+-        protocol: registry performance block
+-        value:
+-          baseline_tps: null
+-          optimized_tps: 32.81
+-          optimized_tps_attest: '[P3 48T nodes 2+3 --interleave=2,3 --no-mmap, tg t/s; np=1, 26-token prompt, 192 predicted, single run; build 8e6fd5ea3; repos/epyc-inference-research/data/cpu_v12_unified/2026-12-07_qwen4_cpu_bringup_and_kld_1.json@dcb0ecf32]'
+-          quality_pct: null
+-      - date: null
+-        protocol: registry performance block
+-        value:
+-          baseline_tps: null
+-          optimized_tps: 32.81
+-          optimized_tps_attest: '[P3 48T nodes 2+3 --interleave=2,3 --no-mmap, tg t/s; np=1, 26-token prompt, 192 predicted, single run; build 8e6fd5ea3; repos/epyc-inference-research/data/cpu_v12_unified/2026-12-07_qwen4_cpu_bringup_and_kld_1.json@dcb0ecf32]'
+-          quality_pct: null
+-      - date: null
+-        protocol: registry performance block
+-        value:
+-          baseline_tps: null
+-          optimized_tps: 32.81
+-          optimized_tps_attest: '[P3 48T nodes 2+3 --interleave=2,3 --no-mmap, tg t/s; np=1, 26-token prompt, 192 predicted, single run; build 8e6fd5ea3; repos/epyc-inference-research/data/cpu_v12_unified/2026-12-07_qwen4_cpu_bringup_and_kld_1.json@dcb0ecf32]'
+-          quality_pct: null
+-      - date: 'null
+-
+-          Long-document summarization (>=5000 tokens, or >=3500 multi-doc) is handled
+-
+-          by three_stage_summarization which routes Stage 1 to ingest_long_context
+-
+-          (Qwen3-Next-80B-A3B Q4, SSM-hybrid linear attention) and Stage 2 back to
+-
+-          frontdoor (this same model). worker_summarize handles the short-context
+-
+-          single-pass summarization cases that don''''t trigger the three-stage pipeline.
+-
+-          '''
+-        protocol: registry performance block
+-        value:
+-          baseline_tps: null
+-          optimized_tps: 32.81
+-          optimized_tps_attest: '[P3 48T nodes 2+3 --interleave=2,3 --no-mmap, tg t/s; np=1, 26-token prompt, 192 predicted, single run; build 8e6fd5ea3; repos/epyc-inference-research/data/cpu_v12_unified/2026-12-07_qwen4_cpu_bringup_and_kld_1.json@dcb0ecf32]'
+-          quality_pct: null
++      - date: '2026-05-04'
++        protocol: registry benchmark_score
++        value: 170/183 (92.9%)
++      - date: '2026-05-04'
++        protocol: registry benchmark_score
++        value: 170/183 (92.9%)
++      - date: '2026-05-04'
++        protocol: registry benchmark_score
++        value: 170/183 (92.9%)
++      - date: '2026-05-04'
++        protocol: registry benchmark_score
++        value: 170/183 (92.9%)
++      - date: '2026-05-04'
++        protocol: registry benchmark_score
++        value: 170/183 (92.9%)
++      - date: '2026-05-04'
++        protocol: registry benchmark_score
++        value: 170/183 (92.9%)
++      - date: '2026-05-04'
++        protocol: registry benchmark_score
++        value: 170/183 (92.9%)
+       speed:
+-      - date: null
++      - date: '2026-05-04'
+         protocol: server_mode throughput
+-        value_tps: 32.81
+-    known_gaps:
+-    - Missing quality evidence entirely (no suite_vector, no public benchmarks)
+-    - Missing quality suite_vector evidence
++        value_tps: 74.28
++    known_gaps: []
+   worker_summarize:
+     role: worker_summarize
+     deployment_status: live_stack
+-    status: compiled_with_gaps
+-    model_id: qwen4-35b-a3b-q8_0
+-    display_name: Qwen4-35B-A3B-Q8_0
++    status: compiled
++    model_id: qwen3.6-35b-a3b-mtp-q8_0
++    display_name: Qwen3.6-35B-A3B-MTP-Q8_0
+     serving:
+       endpoint: http://localhost:8070
+       server_role: frontdoor
+@@ -2959,12 +2917,12 @@ roles:
+         modes:
+         - default
+         requirements:
+-          model_path: /mnt/raid0/llm/models/ggml-org/Qwen4-35B-A3B-GGUF/Qwen4-35B-A3B-Q8_0-00001-of-00003.gguf
+-          draft_model_path: /mnt/raid0/llm/models/ggml-org/Qwen4-35B-A3B-GGUF/mtp-Qwen4-35B-A3B-Q8_0.gguf
++          model_path: /mnt/raid0/llm/models/Qwen3.6-35B-A3B-MTP-Q8_0.gguf
++          draft_model_path: /mnt/raid0/llm/models/Qwen3.6-35B-A3B-MTP-Q8_0.gguf
+         runtime:
+           binary_family: llama.cpp
+-          binary_path: /mnt/raid0/llm/kernels/builds/cpu-20261203-32a68f07a-v11/bin/llama-server
+-          binary_dir: /mnt/raid0/llm/kernels/builds/cpu-20261203-32a68f07a-v11/bin
++          binary_path: /mnt/raid0/llm/kernels/builds/cpu-20260921-ffc1bac82/bin/llama-server
++          binary_dir: /mnt/raid0/llm/kernels/builds/cpu-20260921-ffc1bac82/bin
+           ld_library_path: []
+           env_policy: canonical
+           kmp_blocktime: null
+@@ -2976,8 +2934,8 @@ roles:
+               8080: 1
+               8180: 1
+             ubatch: 2048
+-            kv_type_k: f16
+-            kv_type_v: f16
++            kv_type_k: q8_0
++            kv_type_v: q8_0
+             kv_hadamard: false
+             kv_unified: null
+             draft_kv_type_k: null
+@@ -2994,8 +2952,8 @@ roles:
+             image_min_tokens: null
+             cache_ram: 32768
+             ctx_checkpoints: 32
+-            chat_template_file: /mnt/raid0/llm/models/chat-templates/sha256/1b41296dc7fc7dc38450cbc57af8cdc44198233884f61a6e96edeb8f6af982fb.jinja
+-            served_template_sha256: 1b41296dc7fc7dc38450cbc57af8cdc44198233884f61a6e96edeb8f6af982fb
++            chat_template_file: /mnt/raid0/llm/models/chat-templates/sha256/1443ea9ab4bb0a2663b1002a5d4baad970e9f0b2f42ca4ec12b4683838284551.jinja
++            served_template_sha256: 1443ea9ab4bb0a2663b1002a5d4baad970e9f0b2f42ca4ec12b4683838284551
+             reasoning: 'off'
+             override_kv: []
+             spec:
+@@ -3017,39 +2975,60 @@ roles:
+       contention_class: heavy
+       tap_safe_non_stream: false
+       high_cost: false
+-      model_mem_gb: 49.0
++      model_mem_gb: 37.0
+       source: stack_priors.compile
+       thresholds:
+         tap_safe_non_stream_min_mem_gb: 64.0
+         high_cost_min_mem_gb: 60.0
+     priors:
+-      throughput_tps: 32.81
+-      quality_overall: null
++      throughput_tps: 74.28
++      quality_overall: 0.8387
+       quality_by_axis:
+-        public: {}
++        local:
++          math: 0.825
++          mmlu_pro: 0.375
++          gpqa_diamond: 0.55
++          cruxeval: 0.325
++          agentic: 0.8667
++          general: 1.0
++          coder: 0.9667
++          thinking: 0.9333
++          long_context: 1.0
++        public:
++          mmlu_pro: 0.852
++          gpqa_diamond: 0.86
++          aime26: 0.927
++          livecodebench_v6: 0.804
++          swe_bench_verified: 0.734
++          terminal_bench_2: 0.515
++          mmmu: 0.817
++          mmmu_pro: 0.753
++          tool_compliance_local: 0.778
+         public_conditions:
+-          provenance: measured_local
+-          reported_precision: null
+-          reported_mode: null
++          provenance: vendor_reported
++          reported_precision: bf16
++          reported_mode: thinking
+           served_precision: Q8_0
+-          source_url: null
++          source_url: https://huggingface.co/Qwen/Qwen3.6-35B-A3B
+           retrieved: *id001
+         comparable_across_all_models:
+         - mmlu_pro
+         - gpqa_diamond
+         - livecodebench_v6
+       quality_for_role:
+-        value: null
+-        axis: null
+-        benchmark: null
+-        rankable: false
+-        basis: no rankable role axis and no universal aggregate
++        value: 0.852
++        axis: reasoning
++        benchmark: mmlu_pro
++        rankable: true
++        comparable_value: 0.8387
++        skipped_axes: []
++        basis: role-relevant axis reasoning via mmlu_pro
+       quality_advisories: []
+       memory_cost: 1.0
+     acceleration:
+       spec_type: draft-mtp
+       draft_compat:
+-      - mtp-qwen4-35b-a3b-q8_0
++      - qwen3.6-35b-a3b-mtp-q8_0
+       enable_thinking: false
+       thinking_control:
+         mode: toggle_off
+@@ -3057,22 +3036,23 @@ roles:
+       kv:
+         k: null
+         v: null
+-      draft_max: 3
++      draft_max: 4
+       draft_p_min: 0.75
+-      k: 3
++      k: 4
+       lookup: false
+       corpus_retrieval: false
+     model:
+-      family: qwen4
+-      arch: qwen4exp
++      family: qwen3.6
++      arch: qwen35moe
+       params_b: 35.0
+       active_b: 3.0
+       quant: Q8_0
+-      mem_gb: 49.0
++      mem_gb: 37.0
+       ctx_max: 262144
+       ctx_model_max: null
+       modalities:
+       - text
++      attention_layers: 28
+     evidence:
+       precedence:
+         serving: server_mode/stack_manifest outrank roles metadata
+@@ -3083,60 +3063,32 @@ roles:
+       - worker
+       alias_overrides: []
+       quality:
+-      - date: null
+-        protocol: registry performance block
+-        value:
+-          baseline_tps: null
+-          optimized_tps: 32.81
+-          optimized_tps_attest: '[P3 48T nodes 2+3 --interleave=2,3 --no-mmap, tg t/s; np=1, 26-token prompt, 192 predicted, single run; build 8e6fd5ea3; repos/epyc-inference-research/data/cpu_v12_unified/2026-12-07_qwen4_cpu_bringup_and_kld_1.json@dcb0ecf32]'
+-          quality_pct: null
+-      - date: null
+-        protocol: registry performance block
+-        value:
+-          baseline_tps: null
+-          optimized_tps: 32.81
+-          optimized_tps_attest: '[P3 48T nodes 2+3 --interleave=2,3 --no-mmap, tg t/s; np=1, 26-token prompt, 192 predicted, single run; build 8e6fd5ea3; repos/epyc-inference-research/data/cpu_v12_unified/2026-12-07_qwen4_cpu_bringup_and_kld_1.json@dcb0ecf32]'
+-          quality_pct: null
+-      - date: null
+-        protocol: registry performance block
+-        value:
+-          baseline_tps: null
+-          optimized_tps: 32.81
+-          optimized_tps_attest: '[P3 48T nodes 2+3 --interleave=2,3 --no-mmap, tg t/s; np=1, 26-token prompt, 192 predicted, single run; build 8e6fd5ea3; repos/epyc-inference-research/data/cpu_v12_unified/2026-12-07_qwen4_cpu_bringup_and_kld_1.json@dcb0ecf32]'
+-          quality_pct: null
+-      - date: null
+-        protocol: registry performance block
+-        value:
+-          baseline_tps: null
+-          optimized_tps: 32.81
+-          optimized_tps_attest: '[P3 48T nodes 2+3 --interleave=2,3 --no-mmap, tg t/s; np=1, 26-token prompt, 192 predicted, single run; build 8e6fd5ea3; repos/epyc-inference-research/data/cpu_v12_unified/2026-12-07_qwen4_cpu_bringup_and_kld_1.json@dcb0ecf32]'
+-          quality_pct: null
+-      - date: 'null
+-
+-          Long-document summarization (>=5000 tokens, or >=3500 multi-doc) is handled
+-
+-          by three_stage_summarization which routes Stage 1 to ingest_long_context
+-
+-          (Qwen3-Next-80B-A3B Q4, SSM-hybrid linear attention) and Stage 2 back to
+-
+-          frontdoor (this same model). worker_summarize handles the short-context
+-
+-          single-pass summarization cases that don''''t trigger the three-stage pipeline.
+-
+-          '''
+-        protocol: registry performance block
+-        value:
+-          baseline_tps: null
+-          optimized_tps: 32.81
+-          optimized_tps_attest: '[P3 48T nodes 2+3 --interleave=2,3 --no-mmap, tg t/s; np=1, 26-token prompt, 192 predicted, single run; build 8e6fd5ea3; repos/epyc-inference-research/data/cpu_v12_unified/2026-12-07_qwen4_cpu_bringup_and_kld_1.json@dcb0ecf32]'
+-          quality_pct: null
++      - date: '2026-05-04'
++        protocol: registry benchmark_score
++        value: 170/183 (92.9%)
++      - date: '2026-05-04'
++        protocol: registry benchmark_score
++        value: 170/183 (92.9%)
++      - date: '2026-05-04'
++        protocol: registry benchmark_score
++        value: 170/183 (92.9%)
++      - date: '2026-05-04'
++        protocol: registry benchmark_score
++        value: 170/183 (92.9%)
++      - date: '2026-05-04'
++        protocol: registry benchmark_score
++        value: 170/183 (92.9%)
++      - date: '2026-05-04'
++        protocol: registry benchmark_score
++        value: 170/183 (92.9%)
++      - date: '2026-05-04'
++        protocol: registry benchmark_score
++        value: 170/183 (92.9%)
+       speed:
+-      - date: null
++      - date: '2026-05-04'
+         protocol: server_mode throughput
+-        value_tps: 32.81
+-    known_gaps:
+-    - Missing quality evidence entirely (no suite_vector, no public benchmarks)
+-    - Missing quality suite_vector evidence
++        value_tps: 74.28
++    known_gaps: []
+   worker_vision:
+     role: worker_vision
+     deployment_status: live_stack
+@@ -3175,8 +3127,8 @@ roles:
+           model_path: /mnt/raid0/llm/models/lmstudio-community/Qwen3-VL-30B-A3B-Instruct-GGUF/Qwen3-VL-30B-A3B-Instruct-Q4_K_M.gguf
+         runtime:
+           binary_family: llama.cpp
+-          binary_path: /mnt/raid0/llm/kernels/builds/cpu-20261203-32a68f07a-v11/bin/llama-server
+-          binary_dir: /mnt/raid0/llm/kernels/builds/cpu-20261203-32a68f07a-v11/bin
++          binary_path: /mnt/raid0/llm/kernels/builds/cpu-20260921-ffc1bac82/bin/llama-server
++          binary_dir: /mnt/raid0/llm/kernels/builds/cpu-20260921-ffc1bac82/bin
+           ld_library_path: []
+           env_policy: canonical
+           kmp_blocktime: null
+@@ -3339,28 +3291,4 @@ roles:
+         protocol: server_mode throughput
+         value_tps: 95.16
+     known_gaps: []
+-known_global_gaps:
+-  frontdoor:
+-  - Missing quality evidence entirely (no suite_vector, no public benchmarks)
+-  - Missing quality suite_vector evidence
+-  qwen4_35b_a3b_q8_local:
+-  - Missing quality evidence entirely (no suite_vector, no public benchmarks)
+-  - Missing quality suite_vector evidence
+-  toolrunner:
+-  - Missing quality evidence entirely (no suite_vector, no public benchmarks)
+-  - Missing quality suite_vector evidence
+-  worker:
+-  - Missing quality evidence entirely (no suite_vector, no public benchmarks)
+-  - Missing quality suite_vector evidence
+-  worker_explore:
+-  - Missing quality evidence entirely (no suite_vector, no public benchmarks)
+-  - Missing quality suite_vector evidence
+-  worker_general:
+-  - Missing quality evidence entirely (no suite_vector, no public benchmarks)
+-  - Missing quality suite_vector evidence
+-  worker_math:
+-  - Missing quality evidence entirely (no suite_vector, no public benchmarks)
+-  - Missing quality suite_vector evidence
+-  worker_summarize:
+-  - Missing quality evidence entirely (no suite_vector, no public benchmarks)
+-  - Missing quality suite_vector evidence
++known_global_gaps: {}
+diff --git a/orchestration/gpu_shadow_lane_np_ceiling.yaml b/orchestration/gpu_shadow_lane_np_ceiling.yaml
+index 2affb8b15d9f5eeb0b3e7ec4ee5b4a9f28182cca..e04d8f0a8bdc939b6f219ba4a7bf9b2b81bc66cb 100644
+--- a/orchestration/gpu_shadow_lane_np_ceiling.yaml
++++ b/orchestration/gpu_shadow_lane_np_ceiling.yaml
+@@ -250,24 +250,37 @@ tenants:
+     # Qwen3.6-27B-MTP-Q8_0.gguf exists on disk but no grid was ever run on it,
+     # so there is nothing to transfer from. Planning stock mtp_on refuses.
+ 
+-  # ── Control arm: Qwen4 bridge. P3 measured cells only, MTP off. ──
+-  # repos/epyc-inference-research/data/qwen4-hip-fuse-20261204/p3_q4_w78v2_matrix.json@c2888539f (build 975387c92)
+-  # repos/epyc-inference-research/data/qwen4-hip-fuse-20261204/p3_q4_6ede_d32k.json@2534db732 (build 6ede0b1fc)
+-  qwen4_35b_a3b_q8_bridge:
+-    evidence_arm: P3_qwen4_35b_a3b_mi210
++  # ── Control arm: A4 bridge. Measured cells only; sequential windows only. ──
++  # Qwen3.6-35B-A3B Q8 (the frontdoor/coder_escalation MoE) on MI210 — the
++  # sequential control arm for the P3-1 bake-off. No KV arithmetic derived
++  # (different MoE geometry, not needed yet). Phase-2 co-residency row
++  # deliberately ABSENT: 35.2 GiB model + the D2 resident set cannot co-fit in
++  # 64 GiB, so there is no budget at which a co-resident ceiling would be valid.
++  qwen36_35b_a3b_q8_bridge:
++    evidence_arm: A4_35b_a3b_v8_bridge
+     evidence_basis: measured
+-    model_path: /mnt/raid0/llm/models/ggml-org/Qwen4-35B-A3B-GGUF/Qwen4-35B-A3B-Q8_0-00001-of-00003.gguf
+-    model_bytes: 49003965856
+-    model_sha256: b03df4acf9c15005f646f0fe5800e08f6612d8e91542037c5efec740752afe97
+-    model_vram_gib: 35.962
+-    kv_bytes_per_token_f16: null  # only an upper bound is known; ceilings rest on measured cells
++    model_path: /mnt/raid0/llm/models/Qwen3.6-35B-A3B-MTP-Q8_0.gguf
++    model_bytes: 37801097504
++    model_sha256: c1283d8b80c3e38b2735ddbc9766d3b3126f44d6c484be419d4e101d09a76131
++    model_vram_gib: 35.2
++    kv_bytes_per_token_f16: null  # not derived; ceilings rest on measured cells only
+     per_seq_overhead_gib: null
+     compute_reserve_gib: 2.0
+-    np_throughput_saturation: 8
++    np_throughput_saturation: 16  # np32 regresses at L2048 (231.6 vs 269.8 t/s)
++    draft_n_max: 2  # 2026-11-18 operator: D=2 per rka-verify-tile-a3b-gpu-e2e-20261118 (+17% at 32k); NOTE the ceiling/throughput cells below were MEASURED at D=4 (A4 bridge grid)
+     measured_aggregate_decode_tok_s:
+-      "1024": {"1": 113.96, "4": 156.94, "8": 186.087}
+-      "32768": {"1": 67.677, "4": 40.802, "8": 46.237}
+-    budgets:
+-      - name: solo_resident
+-        dynamic_budget_gib: 28.0
+-        ceilings: {"1024": 8, "32768": 1}
++      "2048": {"1": 97.6, "2": 123.1, "4": 173.2, "8": 226.0, "16": 269.8, "32": 231.6}
++      "8192": {"1": 98.1, "2": 119.1, "4": 158.4, "8": 183.7, "16": 191.6}
++    # NO mtp_off rows. The bridge grid ran MTP ON at n_max=4 (this is an MTP
++    # GGUF and the driver was invoked with depth 4). The incumbent A4 also runs
++    # MTP on CPU, so mtp_on is the duty-relevant mode anyway; an MTP-off bridge
++    # number simply does not exist and must not be invented by fallback.
++    budgets: []
++    mode_overrides:
++      mtp_on:
++        evidence_arm: A4_35b_a3b_v8_bridge
++        evidence_basis: measured
++        budgets:
++          - name: solo_resident
++            dynamic_budget_gib: 28.8  # 64 - 35.2 model
++            ceilings: {"2048": 16, "8192": 16, "16384": null, "32768": null}  # deeper cells unmeasured in the bridge grid
+diff --git a/orchestration/gpu_shadow_lane_tenancy.yaml b/orchestration/gpu_shadow_lane_tenancy.yaml
+index 0207c27e16ca31bd14f7f2a54e156497e2ecdfc0..0ed209530f73dd01ffa7ebabd6bb6bc3f60aeb86 100644
+--- a/orchestration/gpu_shadow_lane_tenancy.yaml
++++ b/orchestration/gpu_shadow_lane_tenancy.yaml
+@@ -189,22 +189,29 @@ tenants:
+         duty: coder
+         admission_class: escalations
+ 
+-  # Sequential control arm; bench windows only, never co-resident.
+-  qwen4_35b_a3b_q8_bridge:
++  # Sequential control arm for the P3-1 bake-off. 35.2 GiB model + the D2
++  # resident set cannot co-fit in 64 GiB — bench windows only, never co-resident.
++  qwen36_35b_a3b_q8_bridge:
+     status: control_arm
+     description: >-
+-      Qwen4-35B-A3B-Q8_0 on MI210 — control arm for the frontdoor lineup. P3 measured MTP-off
+-      concurrency only.
+-    np_policy_tenant: qwen4_35b_a3b_q8_bridge
++      Qwen3.6-35B-A3B MTP Q8_0 on MI210 — the A4 control arm. Same GGUF the CPU
++      frontdoor/coder_escalation serves; here it measures what the incumbent
++      would do on the GPU.
++    np_policy_tenant: qwen36_35b_a3b_q8_bridge
+     model:
+-      path: /mnt/raid0/llm/models/ggml-org/Qwen4-35B-A3B-GGUF/Qwen4-35B-A3B-Q8_0-00001-of-00003.gguf
+-      bytes: 49003965856
+-      sha256: b03df4acf9c15005f646f0fe5800e08f6612d8e91542037c5efec740752afe97
+-      sha256_status: attested_by_instrument
++      path: /mnt/raid0/llm/models/Qwen3.6-35B-A3B-MTP-Q8_0.gguf
++      bytes: 37801097504
++      sha256: c1283d8b80c3e38b2735ddbc9766d3b3126f44d6c484be419d4e101d09a76131
++      sha256_status: attested_by_instrument  # run_model_block.sh:95
+     mode:
+-      mtp: false
++      # The bridge grid ran MTP ON at depth 4 (queue_after_thinkingcap.sh:87 ->
++      # `--spec-type draft-mtp --spec-draft-n-max 4`). Declaring mtp:false here
++      # would plan a shape no cell measured — and the np_ceiling table has no
++      # mtp_off rows for this tenant, so it would refuse anyway.
++      mtp: true
++      draft_n_max: 2  # 2026-11-18 operator: D=2 per rka-verify-tile-a3b-gpu-e2e-20261118 (+17% at 32k)
+       reasoning: false
+-    co_residency: forbidden
++    co_residency: forbidden  # 35.2 GiB + D2 resident set > 64 GiB
+     role_bindings:
+       - role: coder_escalation_shadow
+         shadow: true
+diff --git a/orchestration/launch_manifest.yaml b/orchestration/launch_manifest.yaml
+index d58d19743f5143f1ca4ee7a6e9d608c7bb021a5f..45cce1035c109886955e9284a35516b6b8359430 100644
+--- a/orchestration/launch_manifest.yaml
++++ b/orchestration/launch_manifest.yaml
+@@ -70,7 +70,7 @@ port_map:
+   # label is now architect_critic (was architect_general).
+   coder_escalation: 8083   # Alias -> architect_critic shared Qwen3.8-27B GPU server (host was architect_general until 2026-09-27; Qwen3.6-27B until 2026-08-20)
+   worker_summarize: 8070   # Alias -> frontdoor shared Qwen3.6 server (its ONLY alias now)
+-  worker_general: 8070     # Alias -> frontdoor shared Qwen4-35B-A3B server (gemma4 retired 2026-09-22; halves 8080/8180)
++  worker_general: 8070     # Alias -> frontdoor shared Qwen3.6-35B-A3B server (gemma4 retired 2026-09-22; halves 8080/8180)
+   worker_explore: 8070     # Alias -> frontdoor (legacy name; pre-2026-03-19)
+   worker_math: 8070        # Alias -> frontdoor, shares the 35B-A3B server
+   toolrunner: 8070         # Alias -> frontdoor, shares the 35B-A3B server
+@@ -338,12 +338,12 @@ models:
+     # launcher still uses default LLAMA_SERVER and will fail on gemma4 arch).
+     # 2026-06-26 v6 cutover: ORIG base GGUF — old gemma-4-26B-A4B-it-Q4_K_M.gguf garbles on v6.
+       # 2026-09-23: the gemma4 path this named was DELETED with the model.
+-      # worker_explore is now an ALIAS on frontdoor's Qwen4-35B-A3B process
++      # worker_explore is now an ALIAS on frontdoor's Qwen3.6-35B-A3B-MTP process
+       # (server_mode.frontdoor.shared_with), so this pool entry selects nothing at
+       # launch today -- but it named an ABSENT file, which is exactly the shape that
+       # makes a launcher surface lie. Repointed at the artifact the lane actually
+       # resolves to, so the entry stays valid if the pool path is reactivated.
+-    explore: /mnt/raid0/llm/models/ggml-org/Qwen4-35B-A3B-GGUF/Qwen4-35B-A3B-Q8_0-00001-of-00003.gguf
++    explore: /mnt/raid0/llm/models/Qwen3.6-35B-A3B-MTP-Q8_0.gguf
+     fast: "{model_base}/QuantFactory/Qwen2.5-Coder-1.5B-GGUF/Qwen2.5-Coder-1.5B.Q4_K_M.gguf"
+ 
+   # Draft model for MTP speculative decoding on explore worker.
+@@ -351,9 +351,9 @@ models:
+   # safetensors (no community GGUF existed). 4-layer drafter, 58% acceptance at draft_max=2.
+   # 2026-06-26 v6 cutover: v6 MTP head — old -assistant-Q8_0.gguf is the ik gemma4_mtp format, incompatible with v6.
+   # 2026-09-23: the gemma4 v6 MTP head was DELETED with the model. The explore lane
+-  # now resolves to frontdoor's Qwen4-35B-A3B artifact, whose MTP drafter is the
+-  # separate mtp-Qwen4-35B-A3B-Q8_0.gguf, selected through the registry
+-  # drafters block, so this pool entry still names no draft model.
++  # now resolves to frontdoor's Qwen3.6-35B-A3B-MTP artifact, whose MTP head is FUSED
++  # into the same GGUF (mtp_capable: true) rather than living in a separate drafter
++  # file, so there is no external draft model to name here any more.
+   explore_draft_model: null
+ 
+   # Dev-mode tiny model (orchestrator_stack --dev)
+diff --git a/orchestration/model_descriptors.yaml b/orchestration/model_descriptors.yaml
+index 08c2c97bf51ce0fa4bcd0cfb971a8563ab3ced33..dc52924c94946b3e605607614395e25536d2850a 100644
+--- a/orchestration/model_descriptors.yaml
++++ b/orchestration/model_descriptors.yaml
+@@ -1,12 +1,12 @@
+ descriptor_version: 3
+-compiled_at: '2026-12-08T00:00:00Z'
+-status: compiled_with_gaps
++compiled_at: '2026-12-03T09:48:06Z'
++status: compiled
+ coverage_scope: active_roles_from_stack_manifest
+ source_registries:
+   lean:
+     path: orchestration/model_registry.yaml
+-    repo_commit: cf29a1a2
+-    sha256: d401cadf818de67d191d8369529b182772d642d6e977c62363de4601bf4f4ac4
++    repo_commit: e8030105
++    sha256: 56d68ebbc4f63e9e6156c6dc3ea83aeb1f804733d0bdd5de787bc537b1dfbb5e
+   research:
+     path: origin/main:orchestration/model_registry.yaml
+     repo_commit: d7ecadb26
+@@ -176,6 +176,179 @@ models:
+     requirements:
+       mmproj_path: /mnt/raid0/llm/models/lmstudio-community/Qwen3-VL-30B-A3B-Instruct-GGUF/mmproj-Qwen3-VL-30B-A3B-Instruct-F16.gguf
+   known_gaps: []
++- model_id: qwen3.6-35b-a3b-mtp-q8_0
++  display_name: Qwen3.6-35B-A3B-MTP-Q8_0
++  family: qwen3.6
++  arch: qwen35moe
++  params_b: 35.0
++  active_b: 3.0
++  quant: Q8_0
++  mem_gb: 37.0
++  ctx_max: 262144
++  ctx_model_max: null
++  modalities:
++  - text
++  role_bindings:
++    roles:
++    - frontdoor
++    - qwen36_35b_a3b_mtp_q8_local
++    - toolrunner
++    - worker
++    - worker_explore
++    - worker_general
++    - worker_math
++    - worker_summarize
++    server_roles:
++    - frontdoor
++    - worker
++    runtime_aliases:
++    - frontdoor
++    shared_mmap: true
++  quality:
++    suite_vector:
++      math: 0.825
++      mmlu_pro: 0.375
++      gpqa_diamond: 0.55
++      cruxeval: 0.325
++      overall: 0.8387
++      agentic: 0.8667
++      general: 1.0
++      coder: 0.9667
++      thinking: 0.9333
++      long_context: 1.0
++    overall_basis: 'public benchmarks: mean(mmlu_pro, gpqa_diamond, livecodebench_v6) — vendor_reported, bf16, mode=thinking'
++    source: orchestration/model_registry.yaml
++    eval_protocol: MEASUREMENT.md#canonical-quality
++    measured:
++    - date: '2026-05-04'
++      protocol: registry benchmark_score
++      value: 170/183 (92.9%)
++    - date: '2026-05-04'
++      protocol: registry benchmark_score
++      value: 170/183 (92.9%)
++    - date: '2026-05-04'
++      protocol: registry benchmark_score
++      value: 170/183 (92.9%)
++    - date: '2026-05-04'
++      protocol: registry benchmark_score
++      value: 170/183 (92.9%)
++    - date: '2026-05-04'
++      protocol: registry benchmark_score
++      value: 170/183 (92.9%)
++    - date: '2026-05-04'
++      protocol: registry benchmark_score
++      value: 170/183 (92.9%)
++    - date: '2026-05-04'
++      protocol: registry benchmark_score
++      value: 170/183 (92.9%)
++    public:
++      benchmarks:
++        mmlu_pro: 0.852
++        gpqa_diamond: 0.86
++        aime26: 0.927
++        livecodebench_v6: 0.804
++        swe_bench_verified: 0.734
++        terminal_bench_2: 0.515
++        mmmu: 0.817
++        mmmu_pro: 0.753
++        tool_compliance_local: 0.778
++      benchmark_provenance:
++        mmlu_pro: vendor_reported
++        gpqa_diamond: vendor_reported
++        aime26: vendor_reported
++        livecodebench_v6: vendor_reported
++        swe_bench_verified: vendor_reported
++        terminal_bench_2: vendor_reported
++        mmmu: vendor_reported
++        mmmu_pro: vendor_reported
++        tool_compliance_local: measured_local
++      provenance: vendor_reported
++      reported_precision: bf16
++      served_precision: Q8_0
++      reported_mode: thinking
++      source_url: https://huggingface.co/Qwen/Qwen3.6-35B-A3B
++      absent_from_card:
++      - ifeval
++      - bfcl_v3
++      - bfcl_v4
++      - ruler_1m
++      - longbench_v2
++      retrieved: *id001
++      axes:
++        mmlu_pro: reasoning
++        gpqa_diamond: science
++        aime26: math
++        aime25: math
++        hmmt25: math
++        livecodebench_v6: coding
++        aider_polyglot: coding
++        codeforces_elo: coding
++        swe_bench_verified: agentic_coding
++        terminal_bench_2: agentic_terminal
++        tool_compliance_local: tool_use
++        bfcl_v3: tool_use
++        bfcl_v4: tool_use
++        ifeval: instruction_following
++        mmmu: vision_language
++        mmmu_pro: vision_language
++        mathvision: vision_language
++        ruler_1m: long_context
++        longbench_v2: long_context
++        aa_lcr: long_context
++        mrcr_v2_128k: long_context
++      universal_keys:
++      - mmlu_pro
++      - gpqa_diamond
++      - livecodebench_v6
++    for_role:
++      value: 0.852
++      axis: reasoning
++      benchmark: mmlu_pro
++      rankable: true
++      comparable_value: 0.8387
++      skipped_axes: []
++      basis: role-relevant axis reasoning via mmlu_pro
++  speed:
++    solo_96t_tps: null
++    quarter_48t_tps: null
++    prefill_tps: null
++    optimized_tps: 40.22
++    source: orchestration/model_registry.yaml
++    measured:
++    - date: '2026-05-04'
++      protocol: server_mode throughput
++      value_tps: 74.28
++  acceleration:
++    spec_type: draft-mtp
++    draft_compat:
++    - qwen3.6-35b-a3b-mtp-q8_0
++    enable_thinking: false
++    thinking_control:
++      mode: toggle_off
++      source: model.disable_thinking
++    kv:
++      k: null
++      v: null
++    draft_max: 4
++    draft_p_min: 0.75
++    k: 4
++    lookup: false
++    corpus_retrieval: false
++  serving:
++    binary: llama.cpp
++    binary_dir: null
++    numa_policy: 2x48t_half_instances
++    mlock: true
++    ports:
++    - 8070
++    - 8080
++    - 8180
++    server_role: frontdoor
++    requirements: {}
++  known_gaps: []
++  architecture:
++    attention_layers: 28
++    source: registry.model
+ - model_id: qwen3.8-27b-q8_0
+   display_name: Qwen3.8-27B-Q8_0
+   family: qwen3.8
+@@ -431,165 +604,3 @@ models:
+     n_layers: 48
+     attention_layers: 12
+     source: registry.model
+-- model_id: qwen4-35b-a3b-q8_0
+-  display_name: Qwen4-35B-A3B-Q8_0
+-  family: qwen4
+-  arch: qwen4exp
+-  params_b: 35.0
+-  active_b: 3.0
+-  quant: Q8_0
+-  mem_gb: 49.0
+-  ctx_max: 262144
+-  ctx_model_max: null
+-  modalities:
+-  - text
+-  role_bindings:
+-    roles:
+-    - frontdoor
+-    - qwen4_35b_a3b_q8_local
+-    - toolrunner
+-    - worker
+-    - worker_explore
+-    - worker_general
+-    - worker_math
+-    - worker_summarize
+-    server_roles:
+-    - frontdoor
+-    - worker
+-    runtime_aliases:
+-    - frontdoor
+-    shared_mmap: true
+-  quality:
+-    suite_vector: {}
+-    overall_basis: null
+-    source: orchestration/model_registry.yaml
+-    eval_protocol: MEASUREMENT.md#canonical-quality
+-    measured:
+-    - date: null
+-      protocol: registry performance block
+-      value:
+-        baseline_tps: null
+-        optimized_tps: 32.81
+-        optimized_tps_attest: '[P3 48T nodes 2+3 --interleave=2,3 --no-mmap, tg t/s; np=1, 26-token prompt, 192 predicted, single run; build 8e6fd5ea3; repos/epyc-inference-research/data/cpu_v12_unified/2026-12-07_qwen4_cpu_bringup_and_kld_1.json@dcb0ecf32]'
+-        quality_pct: null
+-    - date: null
+-      protocol: registry performance block
+-      value:
+-        baseline_tps: null
+-        optimized_tps: 32.81
+-        optimized_tps_attest: '[P3 48T nodes 2+3 --interleave=2,3 --no-mmap, tg t/s; np=1, 26-token prompt, 192 predicted, single run; build 8e6fd5ea3; repos/epyc-inference-research/data/cpu_v12_unified/2026-12-07_qwen4_cpu_bringup_and_kld_1.json@dcb0ecf32]'
+-        quality_pct: null
+-    - date: null
+-      protocol: registry performance block
+-      value:
+-        baseline_tps: null
+-        optimized_tps: 32.81
+-        optimized_tps_attest: '[P3 48T nodes 2+3 --interleave=2,3 --no-mmap, tg t/s; np=1, 26-token prompt, 192 predicted, single run; build 8e6fd5ea3; repos/epyc-inference-research/data/cpu_v12_unified/2026-12-07_qwen4_cpu_bringup_and_kld_1.json@dcb0ecf32]'
+-        quality_pct: null
+-    - date: null
+-      protocol: registry performance block
+-      value:
+-        baseline_tps: null
+-        optimized_tps: 32.81
+-        optimized_tps_attest: '[P3 48T nodes 2+3 --interleave=2,3 --no-mmap, tg t/s; np=1, 26-token prompt, 192 predicted, single run; build 8e6fd5ea3; repos/epyc-inference-research/data/cpu_v12_unified/2026-12-07_qwen4_cpu_bringup_and_kld_1.json@dcb0ecf32]'
+-        quality_pct: null
+-    - date: 'null
+-
+-        Long-document summarization (>=5000 tokens, or >=3500 multi-doc) is handled
+-
+-        by three_stage_summarization which routes Stage 1 to ingest_long_context
+-
+-        (Qwen3-Next-80B-A3B Q4, SSM-hybrid linear attention) and Stage 2 back to
+-
+-        frontdoor (this same model). worker_summarize handles the short-context
+-
+-        single-pass summarization cases that don''''t trigger the three-stage pipeline.
+-
+-        '''
+-      protocol: registry performance block
+-      value:
+-        baseline_tps: null
+-        optimized_tps: 32.81
+-        optimized_tps_attest: '[P3 48T nodes 2+3 --interleave=2,3 --no-mmap, tg t/s; np=1, 26-token prompt, 192 predicted, single run; build 8e6fd5ea3; repos/epyc-inference-research/data/cpu_v12_unified/2026-12-07_qwen4_cpu_bringup_and_kld_1.json@dcb0ecf32]'
+-        quality_pct: null
+-    public:
+-      benchmarks: {}
+-      benchmark_provenance: {}
+-      provenance: measured_local
+-      reported_precision: null
+-      served_precision: Q8_0
+-      reported_mode: null
+-      source_url: null
+-      absent_from_card: []
+-      retrieved: *id001
+-      axes:
+-        mmlu_pro: reasoning
+-        gpqa_diamond: science
+-        aime26: math
+-        aime25: math
+-        hmmt25: math
+-        livecodebench_v6: coding
+-        aider_polyglot: coding
+-        codeforces_elo: coding
+-        swe_bench_verified: agentic_coding
+-        terminal_bench_2: agentic_terminal
+-        tool_compliance_local: tool_use
+-        bfcl_v3: tool_use
+-        bfcl_v4: tool_use
+-        ifeval: instruction_following
+-        mmmu: vision_language
+-        mmmu_pro: vision_language
+-        mathvision: vision_language
+-        ruler_1m: long_context
+-        longbench_v2: long_context
+-        aa_lcr: long_context
+-        mrcr_v2_128k: long_context
+-      universal_keys:
+-      - mmlu_pro
+-      - gpqa_diamond
+-      - livecodebench_v6
+-    for_role:
+-      value: null
+-      axis: null
+-      benchmark: null
+-      rankable: false
+-      basis: no rankable role axis and no universal aggregate
+-  speed:
+-    solo_96t_tps: null
+-    quarter_48t_tps: null
+-    prefill_tps: null
+-    optimized_tps: 32.81
+-    source: orchestration/model_registry.yaml
+-    measured:
+-    - date: null
+-      protocol: server_mode throughput
+-      value_tps: 32.81
+-  acceleration:
+-    spec_type: draft-mtp
+-    draft_compat:
+-    - mtp-qwen4-35b-a3b-q8_0
+-    enable_thinking: false
+-    thinking_control:
+-      mode: toggle_off
+-      source: model.disable_thinking
+-    kv:
+-      k: null
+-      v: null
+-    draft_max: 3
+-    draft_p_min: 0.75
+-    k: 3
+-    lookup: false
+-    corpus_retrieval: false
+-  serving:
+-    binary: llama.cpp
+-    binary_dir: null
+-    numa_policy: 2x48t_half_instances
+-    mlock: true
+-    ports:
+-    - 8070
+-    - 8080
+-    - 8180
+-    server_role: frontdoor
+-    requirements: {}
+-  known_gaps:
+-  - Missing quality suite_vector evidence
+diff --git a/orchestration/model_registry.yaml b/orchestration/model_registry.yaml
+index 429082582d14f87980dd563e0807826506921336..4da4a7185abac2c925cf092351d035189d9b6dc0 100644
+--- a/orchestration/model_registry.yaml
++++ b/orchestration/model_registry.yaml
+@@ -521,7 +521,7 @@ deprecated_models:
+   path_was: /mnt/raid0/llm/models/Qwen_Qwen3.6-35B-A3B-Q8_0.gguf
+   size_gb: 37
+   reason: 'DELETED 2026-11-04 by operator order to free disk. The plain non-MTP Qwen3.6-35B-A3B Q8_0 (different weights from the MTP artifact; ~37 GB, re-downloadable from HF Qwen/Qwen3.6-35B-A3B / bartowski
+-    Qwen_Qwen3.6-35B-A3B-GGUF). Row qwen36_q8_0 (catalogue family row, never the launched artifact since 2026-09-22) repointed to the MTP file that frontdoor actually launches (Qwen3.6-35B-A3B (MTP Q8)).
++    Qwen_Qwen3.6-35B-A3B-GGUF). Row qwen36_q8_0 (catalogue family row, never the launched artifact since 2026-09-22) repointed to the MTP file that frontdoor actually launches (Qwen3.6-35B-A3B-MTP-Q8_0.gguf).
+     No serving-stack change: launch argv, topology and recipes untouched.'
+   deleted: 2026-11-04
+ - model: cerebras_Qwen3-Coder-REAP-25B-A3B-Q4_K_M
+@@ -553,7 +553,7 @@ deprecated_models:
+   path_was: /mnt/raid0/llm/models/gemma-4-26B-A4B-it-{ORIG-Q8_0,ORIG-Q4_K_M,Q4_K_M,Q4_K_M-current,assistant-Q8_0,assistant-v6-Q8_0}.gguf
+   size_gb: 70
+   reason: 'RETIRED 2026-09-22 in the operator-directed lineup change and DELETED 2026-09-23 on explicit operator confirmation. worker_general / worker_math / worker_explore / toolrunner all moved onto frontdoor''s
+-    Qwen3.6-35B-A3B (MTP Q8) process via server_mode.frontdoor.shared_with, so ports :8072/:8082/:8182 were vacated. The seven *_local catalogue rows were marked deprecated FIRST and the registry validated
++    Qwen3.6-35B-A3B-MTP-Q8_0 process via server_mode.frontdoor.shared_with, so ports :8072/:8082/:8182 were vacated. The seven *_local catalogue rows were marked deprecated FIRST and the registry validated
+     at 0 errors before a byte was removed. NOT retained as a rollback anchor: the operator''s call was that a re-download is acceptable if the 35B ever disappoints on worker traffic. NOTE the 35B swap has
+     NO measured quality on the worker battery -- recorded null in the lineup package -- so this deletion trades an untested fallback for disk.'
+   deleted: 2026-09-23
+@@ -1851,7 +1851,7 @@ champion_kernel_profiles:
+       - taskset
+       - -c
+       - 0-15
+-      note: 'Verified C27-R5 MI210 100%-VRAM placement for Qwen3.6-35B-A3B (MTP Q8) (p_min=0.00 fixed D=3: 295.52 sum t/s np=4, 312.31 sum t/s np=16).'
++      note: 'Verified C27-R5 MI210 100%-VRAM placement for Qwen3.6-35B-A3B-MTP-Q8_0 (p_min=0.00 fixed D=3: 295.52 sum t/s np=4, 312.31 sum t/s np=16).'
+     hybrid_node0_16t_plus_mi210:
+       cmd_prefix:
+       - numactl
+@@ -2016,7 +2016,7 @@ champion_kernel_profiles:
+             d18k_kv_prev_fast_tps: 32.94
+             d18k_kv_prev_fast_gain_pct: 2.62
+         frontdoor:
+-          model: Qwen3.6-35B-A3B (MTP Q8)
++          model: Qwen3.6-35B-A3B-MTP-Q8_0
+           device: CPU
+           recommended_topology: quarter_24t
+           recommended_instances: 4
+@@ -2238,7 +2238,7 @@ champion_kernel_profiles:
+             kld_2chunk_ear_pct: 94.992
+             greedy_bit_identical_48t_d1k_d26k_and_96t_d26k: true
+         frontdoor:
+-          model: Qwen3.6-35B-A3B (MTP Q8)
++          model: Qwen3.6-35B-A3B-MTP-Q8_0
+           device: CPU
+           recommended_topology: quarter_24t
+           recommended_instances: 4
+@@ -2669,7 +2669,7 @@ champion_kernel_profiles:
+             vram_mib: 0
+             receipt: data/c26-campaign-20261130/knowline4b_euler_sweep_summary.json
+         frontdoor:
+-          model: Qwen3.6-35B-A3B (MTP Q8)
++          model: Qwen3.6-35B-A3B-MTP-Q8_0
+           device: CPU
+           recommended_topology: quarter_24t
+           recommended_instances: 4
+@@ -2861,7 +2861,8 @@ champion_kernel_profiles:
+           alias_of: architect_critic
+         frontdoor_mi210_vram:
+           canonical_config_id: c27r5-35b-a3b-mi210-vram
+-          model: Qwen3.6-35B-A3B (MTP Q8)
++          model: Qwen3.6-35B-A3B-MTP-Q8_0
++          model_path: /mnt/raid0/llm/models/Qwen3.6-35B-A3B-MTP-Q8_0.gguf
+           device: ROCm0
+           surface: MI210_100PCT_VRAM
+           gpu_only: false
+@@ -3019,7 +3020,8 @@ champion_kernel_profiles:
+           alias_of: inkling2_mini
+         coder_moe_35b_a3b:
+           canonical_config_id: c27r5-35b-a3b-cpu-24t-optimal
+-          model: Qwen3.6-35B-A3B (MTP Q8)
++          model: Qwen3.6-35B-A3B-MTP-Q8_0
++          model_path: /mnt/raid0/llm/models/Qwen3.6-35B-A3B-MTP-Q8_0.gguf
+           device: CPU
+           surface: CPU_24T_LOCAL_QUARTER
+           gpu_only: false
+@@ -3086,7 +3088,8 @@ champion_kernel_profiles:
+             wave5_receipt: data/c26-campaign-20261130/WAVE5-CPU35G-QUANTS-ABBA-24T-NODE1.json
+         frontdoor:
+           canonical_config_id: c27r5-35b-a3b-cpu-24t-optimal
+-          model: Qwen3.6-35B-A3B (MTP Q8)
++          model: Qwen3.6-35B-A3B-MTP-Q8_0
++          model_path: /mnt/raid0/llm/models/Qwen3.6-35B-A3B-MTP-Q8_0.gguf
+           device: CPU
+           recommended_topology: quarter_24t
+           recommended_instances: 4
+@@ -3529,7 +3532,8 @@ champion_kernel_profiles:
+           alias_of: architect_critic
+         frontdoor_mi210_vram:
+           canonical_config_id: c27r5-35b-a3b-mi210-vram
+-          model: Qwen3.6-35B-A3B (MTP Q8)
++          model: Qwen3.6-35B-A3B-MTP-Q8_0
++          model_path: /mnt/raid0/llm/models/Qwen3.6-35B-A3B-MTP-Q8_0.gguf
+           device: ROCm0
+           surface: MI210_100PCT_VRAM
+           gpu_only: false
+@@ -3687,7 +3691,8 @@ champion_kernel_profiles:
+           alias_of: inkling2_mini
+         coder_moe_35b_a3b:
+           canonical_config_id: c27r5-35b-a3b-cpu-24t-optimal
+-          model: Qwen3.6-35B-A3B (MTP Q8)
++          model: Qwen3.6-35B-A3B-MTP-Q8_0
++          model_path: /mnt/raid0/llm/models/Qwen3.6-35B-A3B-MTP-Q8_0.gguf
+           device: CPU
+           surface: CPU_24T_LOCAL_QUARTER
+           gpu_only: false
+@@ -3754,7 +3759,8 @@ champion_kernel_profiles:
+             wave5_receipt: data/c26-campaign-20261130/WAVE5-CPU35G-QUANTS-ABBA-24T-NODE1.json
+         frontdoor:
+           canonical_config_id: c27r5-35b-a3b-cpu-24t-optimal
+-          model: Qwen3.6-35B-A3B (MTP Q8)
++          model: Qwen3.6-35B-A3B-MTP-Q8_0
++          model_path: /mnt/raid0/llm/models/Qwen3.6-35B-A3B-MTP-Q8_0.gguf
+           device: CPU
+           recommended_topology: quarter_24t
+           recommended_instances: 4
+@@ -4183,7 +4189,8 @@ champion_kernel_profiles:
+           alias_of: architect_critic
+         frontdoor_mi210_vram:
+           canonical_config_id: c27r5-35b-a3b-mi210-vram
+-          model: Qwen3.6-35B-A3B (MTP Q8)
++          model: Qwen3.6-35B-A3B-MTP-Q8_0
++          model_path: /mnt/raid0/llm/models/Qwen3.6-35B-A3B-MTP-Q8_0.gguf
+           device: ROCm0
+           surface: MI210_100PCT_VRAM
+           gpu_only: false
+@@ -4341,7 +4348,8 @@ champion_kernel_profiles:
+           alias_of: inkling2_mini
+         coder_moe_35b_a3b:
+           canonical_config_id: c27r5-35b-a3b-cpu-24t-optimal
+-          model: Qwen3.6-35B-A3B (MTP Q8)
++          model: Qwen3.6-35B-A3B-MTP-Q8_0
++          model_path: /mnt/raid0/llm/models/Qwen3.6-35B-A3B-MTP-Q8_0.gguf
+           device: CPU
+           surface: CPU_24T_LOCAL_QUARTER
+           gpu_only: false
+@@ -4408,7 +4416,8 @@ champion_kernel_profiles:
+             wave5_receipt: data/c26-campaign-20261130/WAVE5-CPU35G-QUANTS-ABBA-24T-NODE1.json
+         frontdoor:
+           canonical_config_id: c27r5-35b-a3b-cpu-24t-optimal
+-          model: Qwen3.6-35B-A3B (MTP Q8)
++          model: Qwen3.6-35B-A3B-MTP-Q8_0
++          model_path: /mnt/raid0/llm/models/Qwen3.6-35B-A3B-MTP-Q8_0.gguf
+           device: CPU
+           recommended_topology: quarter_24t
+           recommended_instances: 4
+@@ -4838,7 +4847,8 @@ champion_kernel_profiles:
+           alias_of: architect_critic
+         frontdoor_mi210_vram:
+           canonical_config_id: c27r5-35b-a3b-mi210-vram
+-          model: Qwen3.6-35B-A3B (MTP Q8)
++          model: Qwen3.6-35B-A3B-MTP-Q8_0
++          model_path: /mnt/raid0/llm/models/Qwen3.6-35B-A3B-MTP-Q8_0.gguf
+           device: ROCm0
+           surface: MI210_100PCT_VRAM
+           gpu_only: false
+@@ -4996,7 +5006,8 @@ champion_kernel_profiles:
+           alias_of: inkling2_mini
+         coder_moe_35b_a3b:
+           canonical_config_id: c27r5-35b-a3b-cpu-24t-optimal
+-          model: Qwen3.6-35B-A3B (MTP Q8)
++          model: Qwen3.6-35B-A3B-MTP-Q8_0
++          model_path: /mnt/raid0/llm/models/Qwen3.6-35B-A3B-MTP-Q8_0.gguf
+           device: CPU
+           surface: CPU_24T_LOCAL_QUARTER
+           gpu_only: false
+@@ -5063,7 +5074,8 @@ champion_kernel_profiles:
+             wave5_receipt: data/c26-campaign-20261130/WAVE5-CPU35G-QUANTS-ABBA-24T-NODE1.json
+         frontdoor:
+           canonical_config_id: c27r5-35b-a3b-cpu-24t-optimal
+-          model: Qwen3.6-35B-A3B (MTP Q8)
++          model: Qwen3.6-35B-A3B-MTP-Q8_0
++          model_path: /mnt/raid0/llm/models/Qwen3.6-35B-A3B-MTP-Q8_0.gguf
+           device: CPU
+           recommended_topology: quarter_24t
+           recommended_instances: 4
+@@ -5494,7 +5506,8 @@ champion_kernel_profiles:
+           alias_of: architect_critic
+         frontdoor_mi210_vram:
+           canonical_config_id: c27r5-35b-a3b-mi210-vram
+-          model: Qwen3.6-35B-A3B (MTP Q8)
++          model: Qwen3.6-35B-A3B-MTP-Q8_0
++          model_path: /mnt/raid0/llm/models/Qwen3.6-35B-A3B-MTP-Q8_0.gguf
+           device: ROCm0
+           surface: MI210_100PCT_VRAM
+           gpu_only: false
+@@ -5652,7 +5665,8 @@ champion_kernel_profiles:
+           alias_of: inkling2_mini
+         coder_moe_35b_a3b:
+           canonical_config_id: c27r5-35b-a3b-cpu-24t-optimal
+-          model: Qwen3.6-35B-A3B (MTP Q8)
++          model: Qwen3.6-35B-A3B-MTP-Q8_0
++          model_path: /mnt/raid0/llm/models/Qwen3.6-35B-A3B-MTP-Q8_0.gguf
+           device: CPU
+           surface: CPU_24T_LOCAL_QUARTER
+           gpu_only: false
+@@ -5719,7 +5733,8 @@ champion_kernel_profiles:
+             wave5_receipt: data/c26-campaign-20261130/WAVE5-CPU35G-QUANTS-ABBA-24T-NODE1.json
+         frontdoor:
+           canonical_config_id: c27r5-35b-a3b-cpu-24t-optimal
+-          model: Qwen3.6-35B-A3B (MTP Q8)
++          model: Qwen3.6-35B-A3B-MTP-Q8_0
++          model_path: /mnt/raid0/llm/models/Qwen3.6-35B-A3B-MTP-Q8_0.gguf
+           device: CPU
+           recommended_topology: quarter_24t
+           recommended_instances: 4
+@@ -6151,7 +6166,8 @@ champion_kernel_profiles:
+           alias_of: architect_critic
+         frontdoor_mi210_vram:
+           canonical_config_id: c27r5-35b-a3b-mi210-vram
+-          model: Qwen3.6-35B-A3B (MTP Q8)
++          model: Qwen3.6-35B-A3B-MTP-Q8_0
++          model_path: /mnt/raid0/llm/models/Qwen3.6-35B-A3B-MTP-Q8_0.gguf
+           device: ROCm0
+           surface: MI210_100PCT_VRAM
+           gpu_only: false
+@@ -6309,7 +6325,8 @@ champion_kernel_profiles:
+           alias_of: inkling2_mini
+         coder_moe_35b_a3b:
+           canonical_config_id: c27r5-35b-a3b-cpu-24t-optimal
+-          model: Qwen3.6-35B-A3B (MTP Q8)
++          model: Qwen3.6-35B-A3B-MTP-Q8_0
++          model_path: /mnt/raid0/llm/models/Qwen3.6-35B-A3B-MTP-Q8_0.gguf
+           device: CPU
+           surface: CPU_24T_LOCAL_QUARTER
+           gpu_only: false
+@@ -6376,7 +6393,8 @@ champion_kernel_profiles:
+             wave5_receipt: data/c26-campaign-20261130/WAVE5-CPU35G-QUANTS-ABBA-24T-NODE1.json
+         frontdoor:
+           canonical_config_id: c27r5-35b-a3b-cpu-24t-optimal
+-          model: Qwen3.6-35B-A3B (MTP Q8)
++          model: Qwen3.6-35B-A3B-MTP-Q8_0
++          model_path: /mnt/raid0/llm/models/Qwen3.6-35B-A3B-MTP-Q8_0.gguf
+           device: CPU
+           recommended_topology: quarter_24t
+           recommended_instances: 4
+@@ -6784,7 +6802,8 @@ champion_kernel_profiles:
+           alias_of: architect_critic
+         frontdoor_mi210_vram:
+           canonical_config_id: c27r5-35b-a3b-mi210-vram
+-          model: Qwen3.6-35B-A3B (MTP Q8)
++          model: Qwen3.6-35B-A3B-MTP-Q8_0
++          model_path: /mnt/raid0/llm/models/Qwen3.6-35B-A3B-MTP-Q8_0.gguf
+           device: ROCm0
+           surface: MI210_100PCT_VRAM
+           gpu_only: false
+@@ -6942,7 +6961,8 @@ champion_kernel_profiles:
+           alias_of: inkling2_mini
+         coder_moe_35b_a3b:
+           canonical_config_id: c27r5-35b-a3b-cpu-24t-optimal
+-          model: Qwen3.6-35B-A3B (MTP Q8)
++          model: Qwen3.6-35B-A3B-MTP-Q8_0
++          model_path: /mnt/raid0/llm/models/Qwen3.6-35B-A3B-MTP-Q8_0.gguf
+           device: CPU
+           surface: CPU_24T_LOCAL_QUARTER
+           gpu_only: false
+@@ -7009,7 +7029,8 @@ champion_kernel_profiles:
+             wave5_receipt: data/c26-campaign-20261130/WAVE5-CPU35G-QUANTS-ABBA-24T-NODE1.json
+         frontdoor:
+           canonical_config_id: c27r5-35b-a3b-cpu-24t-optimal
+-          model: Qwen3.6-35B-A3B (MTP Q8)
++          model: Qwen3.6-35B-A3B-MTP-Q8_0
++          model_path: /mnt/raid0/llm/models/Qwen3.6-35B-A3B-MTP-Q8_0.gguf
+           device: CPU
+           recommended_topology: quarter_24t
+           recommended_instances: 4
+@@ -7373,7 +7394,7 @@ champion_kernel_profiles:
+             GGML_FA_SPLIT_KV: '0'
+             GGML_NOHUGEPAGE_PROCESS: '1'
+         frontdoor:
+-          model: Qwen3.6-35B-A3B (MTP Q8)
++          model: Qwen3.6-35B-A3B-MTP-Q8_0
+           device: cpu
+           surface: CPU_NUMA_HALF_OR_FULL
+           env:
+@@ -7402,25 +7423,32 @@ server_mode:
+         full: 4
+         half: 1
+       kv_quant:
+-        k: f16
+-        v: f16
+-      kv_kib_per_token_f16: 29.55
+-      kv_bytes_per_token: 30263
+-      kv_bytes_per_token_by_dtype: 
+-        f16: 30263
++        k: q8_0
++        v: q8_0
++      kv_kib_per_token_f16: 20.0
++      kv_bytes_per_token: 10880
++      kv_bytes_per_token_by_dtype:
++        f16: 20480
++        q8_0: 10880
++        q4_0: 5760
+     chat_template_kwargs:
+       preserve_thinking: true
+       enable_thinking: false
+-    chat_template_file: /mnt/raid0/llm/models/chat-templates/sha256/1b41296dc7fc7dc38450cbc57af8cdc44198233884f61a6e96edeb8f6af982fb.jinja
++    chat_template_file: /mnt/raid0/llm/models/chat-templates/sha256/1443ea9ab4bb0a2663b1002a5d4baad970e9f0b2f42ca4ec12b4683838284551.jinja
+     chat_template:
+-      provenance: sec_art_4_qwen4_sanitized
+-      served_template_bytes: 852
+-      served_template_sha256_12: 1b41296dc7fc
+-      served_template_sha256: 1b41296dc7fc7dc38450cbc57af8cdc44198233884f61a6e96edeb8f6af982fb
+-      upstream_ref: Qwen/Qwen4-35B-A3B
+-      template_diff_reviewed: PENDING operator review (not signed by this package)
+-      base: scripts/utils/qwen4_token_parser_gate.py::SANITIZED_QWEN4_TEMPLATE
+-    model_role: qwen4_35b_a3b_q8_local
++      provenance: epyc_built_terse_v1
++      served_template_bytes: 25808
++      served_template_sha256_12: 1443ea9ab4bb
++      served_template_sha256: 1443ea9ab4bb0a2663b1002a5d4baad970e9f0b2f42ca4ec12b4683838284551
++      upstream_template_sha256: e84f32a23fdda27689f868aa4a1a5621f41133e51a48d7f3efcbea2839574259
++      template_diff: data/template_reviews/frontdoor.diff
++      upstream_ref: Qwen/Qwen3.6-35B-A3B
++      upstream_revision: 995ad96eacd98c81ed38be0c5b274b04031597b0
++      template_diff_reviewed: SIGNED reviewed_by="Daniele" reviewed_on=2026-10-24 diff=data/template_reviews/frontdoor.diff diff_sha256=98b0d55c261f388bf11b919be59e0ce2eb7971f89117d716414fa136388715df upstream_sha256_12=e84f32a23fdd
++        served_sha256_12=1443ea9ab4bb review_digest_sha256=50c357749c54064da46aa8f9a0e49f9fd0d63f4cb08924469d8a6767b29e2516 gate=RATIFY-SEC-ART-POST-B-20261023
++      base: froggeric v22.3 minus inline-tag scan plus Sharp terseness
++      evidence: 'CT-1b A/B artifacts: /workspace/artifacts/chat-templates/epyc-qwen3x-v1/ab-cpu-20260821/ct1b-terse/. E-7: frontdoor''s calibration stamps are voided by the template axis and must re-measure.'
++    model_role: qwen36_35b_a3b_mtp_q8_local
+     shared_with:
+     - worker_summarize
+     - worker_general
+@@ -7428,12 +7456,13 @@ server_mode:
+     - worker_math
+     - toolrunner
+     - worker
+-    description: 'Root LM: Qwen4-35B-A3B-Q8_0. Alias roles share this :8070 process. Role quality NOT measured on this model.'
+-    benchmark_date: null
+-    benchmark_score: null
+-    model: Qwen4-35B-A3B-Q8_0-00001-of-00003.gguf
+-    model_path: /mnt/raid0/llm/models/ggml-org/Qwen4-35B-A3B-GGUF/Qwen4-35B-A3B-Q8_0-00001-of-00003.gguf
+-    memory_gb: 49
++    description: 'Root LM — Qwen3.6-35B-A3B MTP Q8 (quality 93%, May-4 Claude-as-Judge 170/183; v6 NEXTN self-draft). 2026-09-22: UNCHANGED MODEL, WIDENED TENANCY — this :8070 process now also serves worker_general,
++      worker_explore, worker_math and toolrunner, inherited from the retired gemma4-26B-A4B. The 170/183 stamp is frontdoor''s own and does NOT transfer to the worker battery; see roles.worker_general.performance.'
++    benchmark_date: 2026-05-04
++    benchmark_score: 170/183 (92.9%)
++    model: Qwen3.6-35B-A3B-MTP-Q8_0.gguf
++    model_path: /mnt/raid0/llm/models/Qwen3.6-35B-A3B-MTP-Q8_0.gguf
++    memory_gb: 37
+     tier: hot
+     numa_instances: 2
+     numa_ports:
+@@ -7444,24 +7473,24 @@ server_mode:
+       lookup: false
+       corpus_retrieval: false
+       spec_type: draft-mtp
+-      draft_model: /mnt/raid0/llm/models/ggml-org/Qwen4-35B-A3B-GGUF/mtp-Qwen4-35B-A3B-Q8_0.gguf
+-      draft_max: 3
++      draft_model: Qwen3.6-35B-A3B-MTP-Q8_0.gguf
++      draft_max: 4
+       draft_p_min: 0.75
+-      k: 3
++      k: 4
+       drafter_selection: &id001
+         server: frontdoor
+-        model_role: qwen4_35b_a3b_q8_local
++        model_role: qwen36_35b_a3b_mtp_q8_local
+         drafter: mtp
+         source: stack_topology.drafter_selection
+     recipe:
+-      recipe_id: frontdoor-qwen4-35b-a3b-cpu
++      recipe_id: frontdoor-35b-a3b-v11-cpu
+       surface: cpu-decode
+       env:
+         GGML_NOHUGEPAGE_PROCESS: '1'
+-      measured_on_kernel: '8e6fd5ea3 (P3 experimental build, NOT a promoted champion)'
+-    throughput: 32.81
++      measured_on_kernel: 32a68f07a / build 10944 (production-consolidated-v11)
++    throughput: 74.28
+     previous_model: Qwen3.5-35B-A3B-UD-Q4_K_M.gguf
+-    draft_model: /mnt/raid0/llm/models/ggml-org/Qwen4-35B-A3B-GGUF/mtp-Qwen4-35B-A3B-Q8_0.gguf
++    draft_model: Qwen3.6-35B-A3B-MTP-Q8_0.gguf
+   coder_escalation:
+     no_mmap: true
+     url: http://localhost:8083
+@@ -7503,19 +7532,20 @@ server_mode:
+         recipe: artifacts/serving-recipes/qwen3.8-27b-q8-gpu-dflash2-np4-served.json
+         inherited_by: coder_escalation
+     throughput: 47.79
+-    previous_model: Qwen3.6-35B-A3B (MTP Q8)
++    previous_model: Qwen3.6-35B-A3B-MTP-Q8_0.gguf
+   worker:
+     url: http://localhost:8070
+     port: 8070
+     slots: 4
+     kv_quant:
+-      k: f16
+-      v: f16
++      k: q8_0
++      v: q8_0
+     alias_of: frontdoor
+-    model_role: qwen4_35b_a3b_q8_local
+-    description: 'Alias on the frontdoor :8070 Qwen4-35B-A3B-Q8_0 process; not a distinct server.'
+-    model: Qwen4-35B-A3B-Q8_0-00001-of-00003.gguf
+-    model_path: /mnt/raid0/llm/models/ggml-org/Qwen4-35B-A3B-GGUF/Qwen4-35B-A3B-Q8_0-00001-of-00003.gguf
++    model_role: qwen36_35b_a3b_mtp_q8_local
++    description: 'Try-cheap-first worker — ALIAS on frontdoor''s :8070 Qwen3.6-35B-A3B MTP Q8 process. 2026-09-22: gemma4-26B-A4B Q4_K_M RETIRED; worker_general and its worker_explore / worker_math / toolrunner
++      aliases moved onto the 35B that was already serving frontdoor and worker_summarize. Not a distinct model and not a distinct server.'
++    model: Qwen3.6-35B-A3B-MTP-Q8_0.gguf
++    model_path: /mnt/raid0/llm/models/Qwen3.6-35B-A3B-MTP-Q8_0.gguf
+     chat_template_kwargs:
+       enable_thinking: false
+     memory_gb: 0
+@@ -7527,17 +7557,17 @@ server_mode:
+       lookup: false
+       corpus_retrieval: false
+       spec_type: draft-mtp
+-      draft_model: /mnt/raid0/llm/models/ggml-org/Qwen4-35B-A3B-GGUF/mtp-Qwen4-35B-A3B-Q8_0.gguf
+-      draft_max: 3
++      draft_model: Qwen3.6-35B-A3B-MTP-Q8_0.gguf
++      draft_max: 4
+       draft_p_min: 0.75
+-      k: 3
++      k: 4
+       drafter_selection:
+         server: frontdoor
+-        model_role: qwen4_35b_a3b_q8_local
++        model_role: qwen36_35b_a3b_mtp_q8_local
+         drafter: mtp
+         source: stack_topology.drafter_selection
+         inherited_by: worker
+-    throughput: 32.81
++    throughput: 40.22
+   worker_vision:
+     url: http://localhost:8086
+     port: 8086
+@@ -7807,22 +7837,23 @@ server_mode:
+ roles:
+   frontdoor:
+     tier: A
+-    description: 'Qwen4-35B-A3B-Q8_0 on the frontdoor :8070 process (alias roles share it). Quality battery NOT measured on this model; throughput is P3 QWEN4-35B-MI210-CPU-BRINGUP-AND-KLD-1.'
++    description: 'Root LM — Qwen3.6-35B-A3B Q8 (E-7 2026-08-22 at terse template 1443ea9ab4bb: math 82.5%, mmlu_pro 37.5%, gpqa_diamond 55.0%, cruxeval 32.5%; May-4 judge 93% VOIDED by the template swap)'
+     agent_file_compression_operating_point: aggressive
+     backend:
+       type: local
+     model:
+-      name: Qwen4-35B-A3B-Q8_0
+-      path: /mnt/raid0/llm/models/ggml-org/Qwen4-35B-A3B-GGUF/Qwen4-35B-A3B-Q8_0-00001-of-00003.gguf
++      name: Qwen3.6-35B-A3B-MTP-Q8_0
++      path: /mnt/raid0/llm/models/Qwen3.6-35B-A3B-MTP-Q8_0.gguf
+       uploader_class: allowlisted_requantizer
+-      hf_repo: ggml-org/Qwen4-35B-A3B-GGUF
+-      hf_revision: 06c1bf24df22f0045948928730f4ac8169a81f30
+-      sha256: b03df4acf9c15005f646f0fe5800e08f6612d8e91542037c5efec740752afe97
++      hf_repo: unsloth/Qwen3.6-35B-A3B-MTP-GGUF
++      hf_revision: 5bc3e238d916f48a861bac2f8a1990a0e9b7e98d
++      sha256: c1283d8b80c3e38b2735ddbc9766d3b3126f44d6c484be419d4e101d09a76131
+       quant: Q8_0
+-      size_gb: 49
+-      architecture: qwen4exp
++      size_gb: 37
++      architecture: qwen35moe
+       ctx_max: 262144
+-      previous_model: Qwen3.6-35B-A3B (MTP Q8)
++      attention_layers: 28
++      previous_model: Qwen3.5-35B-A3B-UD-Q4_K_M (swapped 2026-05-04; +11pp, +80% t/s under canonical)
+       use_chat_api: true
+       disable_thinking: true
+       reasoning: auto
+@@ -7836,16 +7867,21 @@ roles:
+       lookup: false
+       corpus_retrieval: false
+       spec_type: draft-mtp
+-      draft_model: /mnt/raid0/llm/models/ggml-org/Qwen4-35B-A3B-GGUF/mtp-Qwen4-35B-A3B-Q8_0.gguf
+-      draft_max: 3
++      draft_model: Qwen3.6-35B-A3B-MTP-Q8_0.gguf
++      draft_max: 4
+       draft_p_min: 0.75
+-      k: 3
++      k: 4
+       drafter_selection: *id001
+     performance:
+       baseline_tps: null
+-      optimized_tps: 32.81
+-      optimized_tps_attest: '[P3 48T nodes 2+3 --interleave=2,3 --no-mmap, tg t/s; np=1, 26-token prompt, 192 predicted, single run; build 8e6fd5ea3; repos/epyc-inference-research/data/cpu_v12_unified/2026-12-07_qwen4_cpu_bringup_and_kld_1.json@dcb0ecf32]'
++      optimized_tps: 40.22
++      optimized_tps_attest: '[P-BENCH-PLACEMENT-1, n=3, 2026-07-30, attest data/numa_placement/20260730-P-BENCH-PLACEMENT-1/prodopt_results.txt]'
+       quality_pct: null
++      benchmark_date: null
++      math_suite: 33/40 (82.5%)
++      mmlu_pro_suite: 15/40 (37.5%)
++      gpqa_diamond_suite: 22/40 (55.0%)
++      cruxeval_suite: 13/40 (32.5%)
+     memory:
+       residency: hot
+       pinned: true
+@@ -7888,7 +7924,7 @@ roles:
+       attention_layers: 64
+       n_embd: 5120
+       ctx_max: 262144
+-      previous_model: 'Qwen3.6-35B-A3B (MTP Q8) (2026-07-31: role moved off frontdoor''s shared :8070 35B process onto architect_general''s :8083 GPU 27B). Prior: Qwen3-Coder-30B-A3B-Instruct-Q4_K_M (swapped
++      previous_model: 'Qwen3.6-35B-A3B-MTP-Q8_0 (2026-07-31: role moved off frontdoor''s shared :8070 35B process onto architect_general''s :8083 GPU 27B). Prior: Qwen3-Coder-30B-A3B-Instruct-Q4_K_M (swapped
+         2026-05-06).'
+       use_chat_api: true
+       disable_thinking: false
+@@ -8248,23 +8284,24 @@ roles:
+       '
+   worker_general:
+     tier: C
+-    description: 'Qwen4-35B-A3B-Q8_0 on the frontdoor :8070 process (alias roles share it). Quality battery NOT measured on this model; throughput is P3 QWEN4-35B-MI210-CPU-BRINGUP-AND-KLD-1.'
++    description: 'General worker — since the 2026-09-22 lineup change an ALIAS on frontdoor''s :8070 process (Qwen3.6-35B-A3B-MTP-Q8_0, halves :8080/:8180; binding server_mode.frontdoor.shared_with). gemma4-26B-A4B
++      Q4_K_M (MTP, 2026-05-08 .. 2026-09-22) is RETIRED; lineage before it: Meta-Llama-3-8B / Qwen3-Coder-30B-A3B. Mirrors the live orchestrator worker_general target for benchmark correctness.'
+     model:
+-      name: Qwen4-35B-A3B-Q8_0
+-      path: /mnt/raid0/llm/models/ggml-org/Qwen4-35B-A3B-GGUF/Qwen4-35B-A3B-Q8_0-00001-of-00003.gguf
++      name: Qwen3.6-35B-A3B-MTP-Q8_0
++      path: /mnt/raid0/llm/models/Qwen3.6-35B-A3B-MTP-Q8_0.gguf
+       uploader_class: allowlisted_requantizer
+-      hf_repo: ggml-org/Qwen4-35B-A3B-GGUF
+-      hf_revision: 06c1bf24df22f0045948928730f4ac8169a81f30
+-      sha256: b03df4acf9c15005f646f0fe5800e08f6612d8e91542037c5efec740752afe97
++      hf_repo: unsloth/Qwen3.6-35B-A3B-MTP-GGUF
++      hf_revision: 5bc3e238d916f48a861bac2f8a1990a0e9b7e98d
++      sha256: c1283d8b80c3e38b2735ddbc9766d3b3126f44d6c484be419d4e101d09a76131
+       quant: Q8_0
+-      size_gb: 49
+-      architecture: qwen4exp
++      size_gb: 35.2
++      architecture: qwen35moe
+       mtp_capable: true
+       use_chat_api: true
+       disable_thinking: true
+       reasoning: auto
+       max_tokens_multiplier: 4
+-      previous_model: Qwen3.6-35B-A3B (MTP Q8)
++      previous_model: gemma-4-26B-A4B-it-ORIG-Q4_K_M
+       env_vars:
+         OMP_PROC_BIND: spread
+         OMP_PLACES: cores
+@@ -8284,13 +8321,13 @@ roles:
+       type: none
+       inherits_spec_from: frontdoor
+       spec_type: draft-mtp
+-      draft_model: /mnt/raid0/llm/models/ggml-org/Qwen4-35B-A3B-GGUF/mtp-Qwen4-35B-A3B-Q8_0.gguf
+-      draft_max: 3
++      draft_model: Qwen3.6-35B-A3B-MTP-Q8_0.gguf
++      draft_max: 4
+       draft_p_min: 0.75
+-      k: 3
++      k: 4
+       drafter_selection:
+         server: frontdoor
+-        model_role: qwen4_35b_a3b_q8_local
++        model_role: qwen36_35b_a3b_mtp_q8_local
+         drafter: mtp
+         source: stack_topology.drafter_selection
+         inherited_by: worker_general
+@@ -8301,9 +8338,17 @@ roles:
+         common_speculative CAN compose ngram-* with draft-mtp, but only at launch time and only if a future operator decision re-enables it for a measured role — spec type is launch-fixed, see speculative_decoding_policy.runtime_switchability.'
+     performance:
+       baseline_tps: null
+-      optimized_tps: 32.81
+-      optimized_tps_attest: '[P3 48T nodes 2+3 --interleave=2,3 --no-mmap, tg t/s; np=1, 26-token prompt, 192 predicted, single run; build 8e6fd5ea3; repos/epyc-inference-research/data/cpu_v12_unified/2026-12-07_qwen4_cpu_bringup_and_kld_1.json@dcb0ecf32]'
++      optimized_tps: 40.22
++      optimized_tps_attest: '[P-BENCH-PLACEMENT-1, n=3, 2026-07-30, attest data/numa_placement/20260730-P-BENCH-PLACEMENT-1/prodopt_results.txt]'
+       quality_pct: null
++      tool_compliance_pct: null
++      draft_depth_sweep_observation: '2026-07-17 T5 production-shaped CPU worker sweep at data/t5_gemma_worker_draft_depth_20260717T213641Z/summary.json confirms draft_max=2: depth2 87.76 t/s with 492/666
++        accepted; depth3 76.38 t/s with 492/812 accepted; depth4 84.40 t/s with 494/734 accepted.'
++      mi210_ngram_mtp_repetition_observation: '2026-07-19 current-v7 MI210 strict repetitive JSON/tool-shaped fixture: no-spec passed at 74.15 t/s, draft-mtp passed at 113.45 t/s with 465/474 drafts accepted,
++        and ngram-mod,draft-mtp passed at 183.50 t/s with 625/1454 accepted. Artifact: /mnt/raid0/llm/epyc-inference-research/data/k11_gemma4_determinism/k11_gemma4_mi210_modes_20260719T004400Z/summary.json.'
++      mi210_ngram_mtp_prompt_diverse_observation: '2026-07-19 prompt-diverse MI210 follow-up: ngram-mod,draft-mtp reproduced the large repetitive-output speedup (330.57 t/s vs draft-mtp 143.58 and no-spec
++        85.77) but did not improve non-repetitive coding explanation speed and failed the required-heading contract under the 640-token cap; short edit was only marginally faster than draft-mtp and all
++        modes failed the exact patch contract. Treat ngram-mod,draft-mtp as a task-specific token-reuse lane, not the broad worker default. Artifact: /mnt/raid0/llm/epyc-inference-research/data/k11_gemma4_determinism/k11_gemma4_mi210_prompt_diverse_20260719T004626Z/compact_summary.json.'
+     memory:
+       residency: hot
+       pinned: true
+@@ -8325,23 +8370,23 @@ roles:
+       repeat_penalty: 1.0
+   worker_math:
+     tier: C
+-    description: 'Qwen4-35B-A3B-Q8_0 on the frontdoor :8070 process (alias roles share it). Quality battery NOT measured on this model; throughput is P3 QWEN4-35B-MI210-CPU-BRINGUP-AND-KLD-1.'
++    description: Edge cases, invariants, property-test generation
+     model:
+-      name: Qwen4-35B-A3B-Q8_0
+-      path: /mnt/raid0/llm/models/ggml-org/Qwen4-35B-A3B-GGUF/Qwen4-35B-A3B-Q8_0-00001-of-00003.gguf
++      name: Qwen3.6-35B-A3B-MTP-Q8_0
++      path: /mnt/raid0/llm/models/Qwen3.6-35B-A3B-MTP-Q8_0.gguf
+       uploader_class: allowlisted_requantizer
+-      hf_repo: ggml-org/Qwen4-35B-A3B-GGUF
+-      hf_revision: 06c1bf24df22f0045948928730f4ac8169a81f30
+-      sha256: b03df4acf9c15005f646f0fe5800e08f6612d8e91542037c5efec740752afe97
++      hf_repo: unsloth/Qwen3.6-35B-A3B-MTP-GGUF
++      hf_revision: 5bc3e238d916f48a861bac2f8a1990a0e9b7e98d
++      sha256: c1283d8b80c3e38b2735ddbc9766d3b3126f44d6c484be419d4e101d09a76131
+       quant: Q8_0
+-      size_gb: 49
+-      architecture: qwen4exp
++      size_gb: 35.2
++      architecture: qwen35moe
+       mtp_capable: true
+       use_chat_api: true
+       disable_thinking: true
+       reasoning: auto
+       max_tokens_multiplier: 4
+-      previous_model: Qwen3.6-35B-A3B (MTP Q8)
++      previous_model: gemma-4-26B-A4B-it-ORIG-Q4_K_M
+       env_vars:
+         OMP_PROC_BIND: spread
+         OMP_PLACES: cores
+@@ -8359,21 +8404,20 @@ roles:
+       type: none
+       inherits_spec_from: frontdoor
+       spec_type: draft-mtp
+-      draft_model: /mnt/raid0/llm/models/ggml-org/Qwen4-35B-A3B-GGUF/mtp-Qwen4-35B-A3B-Q8_0.gguf
+-      draft_max: 3
++      draft_model: Qwen3.6-35B-A3B-MTP-Q8_0.gguf
++      draft_max: 4
+       draft_p_min: 0.75
+-      k: 3
++      k: 4
+       drafter_selection:
+         server: frontdoor
+-        model_role: qwen4_35b_a3b_q8_local
++        model_role: qwen36_35b_a3b_mtp_q8_local
+         drafter: mtp
+         source: stack_topology.drafter_selection
+         inherited_by: worker_math
+     performance:
+-      baseline_tps: null
+-      optimized_tps: 32.81
+-      optimized_tps_attest: '[P3 48T nodes 2+3 --interleave=2,3 --no-mmap, tg t/s; np=1, 26-token prompt, 192 predicted, single run; build 8e6fd5ea3; repos/epyc-inference-research/data/cpu_v12_unified/2026-12-07_qwen4_cpu_bringup_and_kld_1.json@dcb0ecf32]'
+-      quality_pct: null
++      baseline_tps: 12.44
++      optimized_tps: 48.5
++      speedup: 3.9x
+     memory:
+       residency: hot
+       pinned: true
+@@ -8568,19 +8612,21 @@ roles:
+       \ a bounded single-fixture blind spot on a model\n  that is +11.2 pp better overall. NOT grounds to roll back; IS grounds to carry a\n  chart-reading block into the next VL eval set.\n"
+   worker_summarize:
+     tier: C
+-    description: 'Qwen4-35B-A3B-Q8_0 on the frontdoor :8070 process (alias roles share it). Quality battery NOT measured on this model; throughput is P3 QWEN4-35B-MI210-CPU-BRINGUP-AND-KLD-1.'
++    description: Short-context document summarization (sub-5000 tokens; longer inputs trigger three_stage_summarization). Qwen3.6-35B-A3B Q8 — same model as frontdoor, shared GGUF mmap.
+     model:
+-      name: Qwen4-35B-A3B-Q8_0
+-      path: /mnt/raid0/llm/models/ggml-org/Qwen4-35B-A3B-GGUF/Qwen4-35B-A3B-Q8_0-00001-of-00003.gguf
++      name: Qwen3.6-35B-A3B-MTP-Q8_0
++      path: /mnt/raid0/llm/models/Qwen3.6-35B-A3B-MTP-Q8_0.gguf
+       uploader_class: allowlisted_requantizer
+-      hf_repo: ggml-org/Qwen4-35B-A3B-GGUF
+-      hf_revision: 06c1bf24df22f0045948928730f4ac8169a81f30
+-      sha256: b03df4acf9c15005f646f0fe5800e08f6612d8e91542037c5efec740752afe97
++      hf_repo: unsloth/Qwen3.6-35B-A3B-MTP-GGUF
++      hf_revision: 5bc3e238d916f48a861bac2f8a1990a0e9b7e98d
++      sha256: c1283d8b80c3e38b2735ddbc9766d3b3126f44d6c484be419d4e101d09a76131
+       quant: Q8_0
+-      size_gb: 49
+-      architecture: qwen4exp
++      size_gb: 37
++      architecture: qwen35moe
+       ctx_max: 262144
+-      previous_model: Qwen3.6-35B-A3B (MTP Q8)
++      attention_layers: 28
++      previous_model: 'Qwen2.5-Coder-32B-Instruct-Q4_K_M (swapped 2026-05-06; +16pp canonical quality, shared mmap with frontdoor). 2026-07-31 (Directive 3): coder_escalation left the :8070 process; worker_summarize
++        is now frontdoor''s ONLY alias.'
+       use_chat_api: true
+       disable_thinking: true
+       reasoning: auto
+@@ -8594,25 +8640,31 @@ roles:
+       lookup: false
+       inherits_spec_from: frontdoor
+       spec_type: draft-mtp
+-      draft_model: /mnt/raid0/llm/models/ggml-org/Qwen4-35B-A3B-GGUF/mtp-Qwen4-35B-A3B-Q8_0.gguf
+-      draft_max: 3
++      draft_model: Qwen3.6-35B-A3B-MTP-Q8_0.gguf
++      draft_max: 4
+       draft_p_min: 0.75
+-      k: 3
++      k: 4
+       drafter_selection:
+         server: frontdoor
+-        model_role: qwen4_35b_a3b_q8_local
++        model_role: qwen36_35b_a3b_mtp_q8_local
+         drafter: mtp
+         source: stack_topology.drafter_selection
+         inherited_by: worker_summarize
+     performance:
+       baseline_tps: null
+-      optimized_tps: 32.81
+-      optimized_tps_attest: '[P3 48T nodes 2+3 --interleave=2,3 --no-mmap, tg t/s; np=1, 26-token prompt, 192 predicted, single run; build 8e6fd5ea3; repos/epyc-inference-research/data/cpu_v12_unified/2026-12-07_qwen4_cpu_bringup_and_kld_1.json@dcb0ecf32]'
+-      quality_pct: null
++      optimized_tps: 40.22
++      optimized_tps_attest: '[P-BENCH-PLACEMENT-1, n=3, 2026-07-30, attest data/numa_placement/20260730-P-BENCH-PLACEMENT-1/prodopt_results.txt]'
++      quality_pct: 93
++      general_suite: 30/30 (100%)
++      coder_suite: 29/30 (97%)
++      thinking_suite: 28/30 (93%)
++      long_context: 27/27 (100%) — beats prior worker_summarize on every dimension
++      speedup: shares_frontdoor_gguf
+     memory:
+       residency: hot
+       pinned: true
+-    benchmark_date: null
++    benchmark_date: 2026-05-04
++    notes: 'Replaces Qwen2.5-Coder-32B-Instruct Q4_K_M (was 77% canonical, 3.1 t/s baseline).
+ 
+       Long-document summarization (>=5000 tokens, or >=3500 multi-doc) is handled
+ 
+@@ -8640,23 +8692,23 @@ roles:
+       '
+   toolrunner:
+     tier: C
+-    description: 'Qwen4-35B-A3B-Q8_0 on the frontdoor :8070 process (alias roles share it). Quality battery NOT measured on this model; throughput is P3 QWEN4-35B-MI210-CPU-BRINGUP-AND-KLD-1.'
++    description: Summarize tool outputs, triage logs, propose next commands
+     model:
+-      name: Qwen4-35B-A3B-Q8_0
+-      path: /mnt/raid0/llm/models/ggml-org/Qwen4-35B-A3B-GGUF/Qwen4-35B-A3B-Q8_0-00001-of-00003.gguf
++      name: Qwen3.6-35B-A3B-MTP-Q8_0
++      path: /mnt/raid0/llm/models/Qwen3.6-35B-A3B-MTP-Q8_0.gguf
+       uploader_class: allowlisted_requantizer
+-      hf_repo: ggml-org/Qwen4-35B-A3B-GGUF
+-      hf_revision: 06c1bf24df22f0045948928730f4ac8169a81f30
+-      sha256: b03df4acf9c15005f646f0fe5800e08f6612d8e91542037c5efec740752afe97
++      hf_repo: unsloth/Qwen3.6-35B-A3B-MTP-GGUF
++      hf_revision: 5bc3e238d916f48a861bac2f8a1990a0e9b7e98d
++      sha256: c1283d8b80c3e38b2735ddbc9766d3b3126f44d6c484be419d4e101d09a76131
+       quant: Q8_0
+-      size_gb: 49
+-      architecture: qwen4exp
++      size_gb: 35.2
++      architecture: qwen35moe
+       mtp_capable: true
+       use_chat_api: true
+       disable_thinking: true
+       reasoning: auto
+       max_tokens_multiplier: 4
+-      previous_model: Qwen3.6-35B-A3B (MTP Q8)
++      previous_model: gemma-4-26B-A4B-it-ORIG-Q4_K_M
+       env_vars:
+         OMP_PROC_BIND: spread
+         OMP_PLACES: cores
+@@ -8674,21 +8726,20 @@ roles:
+       inherits_spec_from: frontdoor
+       lookup: false
+       spec_type: draft-mtp
+-      draft_model: /mnt/raid0/llm/models/ggml-org/Qwen4-35B-A3B-GGUF/mtp-Qwen4-35B-A3B-Q8_0.gguf
+-      draft_max: 3
++      draft_model: Qwen3.6-35B-A3B-MTP-Q8_0.gguf
++      draft_max: 4
+       draft_p_min: 0.75
+-      k: 3
++      k: 4
+       drafter_selection:
+         server: frontdoor
+-        model_role: qwen4_35b_a3b_q8_local
++        model_role: qwen36_35b_a3b_mtp_q8_local
+         drafter: mtp
+         source: stack_topology.drafter_selection
+         inherited_by: toolrunner
+     performance:
+-      baseline_tps: null
+-      optimized_tps: 32.81
+-      optimized_tps_attest: '[P3 48T nodes 2+3 --interleave=2,3 --no-mmap, tg t/s; np=1, 26-token prompt, 192 predicted, single run; build 8e6fd5ea3; repos/epyc-inference-research/data/cpu_v12_unified/2026-12-07_qwen4_cpu_bringup_and_kld_1.json@dcb0ecf32]'
+-      quality_pct: null
++      baseline_tps: 43.4
++      optimized_tps: 43.4
++      agentic_suite: 26/30 (87%)
+     memory:
+       residency: hot
+       pinned: true
+@@ -8945,45 +8996,71 @@ roles:
+         ''high'' is silently coerced to ''xhigh'' (template :60-61) where stock raises; the xhigh default injects a 209-char instruction (:59, :66); and the assistant branch (:113-120) reads only message.reasoning_content,
+         never inline <think>, so inline-think history yields a duplicated blank <think></think>. All three sit inside the enable_thinking gate (:58) and are unreachable while chat_template_kwargs.enable_thinking
+         is false. Reachability audit: epyc-root handoffs/active/qwen38-27b-replace-qwen36.md -> Research Intake 2026-08-21 (Q38-T1/T3).'
+-  qwen4_35b_a3b_q8_local:
++  qwen36_35b_a3b_mtp_q8_local:
+     tier: C
+-    description: 'Qwen4-35B-A3B-Q8_0 (ggml-org, 3 shards, separate MTP drafter; PLE table is IQ4_NL). Deployed by the frontdoor lane once the lineup swap is applied.'
++    description: 'Qwen3.6-35B-A3B MTP Q8_0 exact local artifact. This is the file frontdoor (and its worker_summarize alias) actually launches — note server_mode.frontdoor.model_role points at `qwen36_q8_0`,
++      whose path was the NON-MTP Qwen_Qwen3.6-35B-A3B-Q8_0.gguf (deleted 2026-11-04; qwen36_q8_0 now points at this same MTP file). THIS row is the deployed artifact; qwen36_q8_0 is the family row. 2026-07-31
++      (Directive 3): coder_escalation REMOVED — it moved to Qwen3.6-27B-MTP-Q8_0 (qwen36_27b_mtp_q8_local) on :8083.
++
++      '
+     model:
+-      name: Qwen4-35B-A3B-Q8_0
+-      path: /mnt/raid0/llm/models/ggml-org/Qwen4-35B-A3B-GGUF/Qwen4-35B-A3B-Q8_0-00001-of-00003.gguf
++      name: Qwen3.6-35B-A3B-MTP-Q8_0
++      path: /mnt/raid0/llm/models/Qwen3.6-35B-A3B-MTP-Q8_0.gguf
+       uploader_class: allowlisted_requantizer
+-      hf_repo: ggml-org/Qwen4-35B-A3B-GGUF
+-      hf_revision: 06c1bf24df22f0045948928730f4ac8169a81f30
+-      sha256: b03df4acf9c15005f646f0fe5800e08f6612d8e91542037c5efec740752afe97
+-      shard_sha256:
+-        Qwen4-35B-A3B-Q8_0-00001-of-00003.gguf: b03df4acf9c15005f646f0fe5800e08f6612d8e91542037c5efec740752afe97
+-        Qwen4-35B-A3B-Q8_0-00002-of-00003.gguf: 3c4409015f3c39342f41797094ba5d0789c4001c8cf5ad0162292f9737146ff7
+-        Qwen4-35B-A3B-Q8_0-00003-of-00003.gguf: 1711040e2f336c3772a028c25efd184327278ee07461ae4f2e913da883f15a8d
++      hf_repo: unsloth/Qwen3.6-35B-A3B-MTP-GGUF
++      hf_revision: 5bc3e238d916f48a861bac2f8a1990a0e9b7e98d
++      sha256: c1283d8b80c3e38b2735ddbc9766d3b3126f44d6c484be419d4e101d09a76131
+       quant: Q8_0
+-      size_gb: 49
+-      architecture: qwen4exp
++      size_gb: 35.2
++      architecture: qwen35moe
+       mtp_capable: true
+       use_chat_api: true
+       disable_thinking: true
+     artifact_status:
+       download: present
+-      observed_date: 2026-12-08
+-      file_bytes: 49003965856
++      observed_date: 2026-07-20
++      file_bytes: 37801097504
++      provenance: local_artifact_no_hf_sidecar_found
+     candidate_roles:
+     - frontdoor
+     - worker_summarize
+     acceleration:
+       type: speculative_decoding
+-      spec_type: draft-mtp
++      spec_type: native_mtp_candidate
++      optimal_gpu_serving:
++        date: 2026-07-20
++        kernel: production-consolidated-v7
++        binary: /mnt/raid0/llm/llama.cpp/build-hip/bin/llama-server
++        device: MI210 (ROCm0)
++        spec_type: draft-mtp
++        spec_draft_n_max: 4
++        flags: -np 1 -c 32768 -t 8 -tb 8 -b 2048 -ub 2048 -ctk f16 -ctv f16 --device ROCm0 -ngl all -fa on --reasoning off --spec-type draft-mtp --spec-draft-n-max 4
++        decode_t_s: 104.0
++        grade: observation
++        kv_quant:
++          k: f16
++          v: f16
++        kv_layers: 10
++        kv_bytes_per_token: 20480
++        kv_bytes_per_token_by_dtype:
++          f16: 20480
++          q8_0: 10880
++          q4_0: 5760
++        kv_source: gguf_header
++      gpu_spec_depth_sweep_observation: '2026-07-20 MI210 draft-depth sweep on production-consolidated-v7 (`10098 6ad45fa3f`, build-hip) at production sampling (temp 0.6, top_p 0.95, top_k 20, seed 42),
++        512-token generations, best of n=2, f16 KV, `-c 32768 -b/-ub 2048`, `-ngl all -fa on`: no-spec `84.8 t/s`; `draft-mtp` n-max 2 `94.5`, **n-max 4 `104.0`** (`1.23x`). Fastest decode of the three
++        architect-bench GPU arms, as expected for 3B active params. Observation-grade (pre-`P-GPU-1`); evidence: `artifacts/architect-bench-gpu-20260720/sweep_a4/results.jsonl`.
++
++        '
+     constraints:
+       forbid:
+       - production_stack_registration_without_mtp_quality_gate
+-      reason: No role quality battery has been run on this model.
++      reason: GPU-side numbers are observation-grade until P-GPU-1 ratification; role admission needs the role quality gates.
+     drafters:
+       mtp:
+         spec_type: draft-mtp
+-        draft_model: /mnt/raid0/llm/models/ggml-org/Qwen4-35B-A3B-GGUF/mtp-Qwen4-35B-A3B-Q8_0.gguf
+-        draft_max: 3
++        draft_model: Qwen3.6-35B-A3B-MTP-Q8_0.gguf
++        draft_max: 4
+         draft_p_min: 0.75
+     memory:
+       residency: cold
+diff --git a/orchestration/public_benchmarks.yaml b/orchestration/public_benchmarks.yaml
+index 48d6a928896c2d3dc56d5bc2d6a88396c75e7cec..c6ed8d47f9530da5113d4545bf45a15b00c9a91e 100644
+--- a/orchestration/public_benchmarks.yaml
++++ b/orchestration/public_benchmarks.yaml
+@@ -181,15 +181,33 @@ models:
+         ratio_to_reported: 0.745
+         note: ratified local run; Q8_0, enable_thinking=false, 40-question subset
+ 
+-  qwen4-35b-a3b-q8_0:
+-    display_name: Qwen4-35B-A3B
++  qwen3.6-35b-a3b-mtp-q8_0:
++    display_name: Qwen3.6-35B-A3B
+     roles: [frontdoor, worker_summarize]
+     served_precision: Q8_0
+-    provenance: measured_local
+-    # No vendor or role-quality scores are claimed. The only P3 quality evidence is
+-    # PPL 7.5375 / A/A KLD 0 (10,240 tok), which is not a benchmark axis:
+-    # repos/epyc-inference-research/data/qwen4-bringup-20261204/p3_qwen4_q8_ppl_aa.json@1309287b5
+-    benchmarks: {}
++    provenance: vendor_reported
++    reported_precision: bf16
++    reported_mode: thinking
++    source_url: https://huggingface.co/Qwen/Qwen3.6-35B-A3B
++    benchmarks:
++      mmlu_pro: 0.852
++      gpqa_diamond: 0.860
++      aime26: 0.927
++      livecodebench_v6: 0.804
++      swe_bench_verified: 0.734
++      terminal_bench_2: 0.515
++      mmmu: 0.817
++      mmmu_pro: 0.753
++    # Measured on THIS stack 2026-08-02, not a vendor claim: the canonical
++    # tool_compliance suite (9 questions, 0-3 rubric) scored by
++    # architect_critic across all six models under one judge, one budget.
++    # Weaker instrument than an execution-verified benchmark like BFCL --
++    # it is 9 LLM-judged questions -- but it is the only tool_use evidence
++    # that covers the whole fleet, and it DISCRIMINATES: 70.4-85.2%, a
++    # 14.8pp spread, versus the 74%-ceiling saturation of the other suites.
++    local_benchmarks:
++      tool_compliance_local: 0.778
++    absent_from_card: [ifeval, bfcl_v3, bfcl_v4, ruler_1m, longbench_v2]
+ 
+   qwen3.6-35b-a3b-q8_0:
+     display_name: Qwen3.6-35B-A3B (no MTP draft head)
+@@ -199,7 +217,7 @@ models:
+     reported_precision: bf16
+     reported_mode: thinking
+     source_url: https://huggingface.co/Qwen/Qwen3.6-35B-A3B
+-    # Same upstream weights as the retired MTP-head Qwen3.6 entry. MTP is a serving-side
++    # Same upstream weights as qwen3.6-35b-a3b-mtp-q8_0. MTP is a serving-side
+     # speculative draft head: it changes decode throughput, not what the model
+     # knows, so the published quality figures apply to both. Listed separately
+     # because the registry carries them as distinct model ids.
+diff --git a/orchestration/routing_classifier_manifest.yaml b/orchestration/routing_classifier_manifest.yaml
+index 439c95afed73997c4cf38c5398af217f8e1364e1..2601139befdf72dbcef4c26b5f8bfba6f97682af 100644
+--- a/orchestration/routing_classifier_manifest.yaml
++++ b/orchestration/routing_classifier_manifest.yaml
+@@ -21,8 +21,7 @@ embedder:
+ 
+ label_map:
+   0: qwen3-vl-30b-a3b-q4_k_m
+-  # Label 1 renamed in the Qwen4 swap; weights were NOT retrained on Qwen4 outcomes.
+-  1: qwen4-35b-a3b-q8_0
++  1: qwen3.6-35b-a3b-mtp-q8_0
+   2: qwen3.8-27b-q8_0
+   3: qwen3.8-flash-next-ud-iq4_xs
+ 
+diff --git a/orchestration/stack_topology.yaml b/orchestration/stack_topology.yaml
+index b39d9980866ff04467ec8c9fbd35dcb08b4bd1fc..63af39877c4fd00c98ae56b83a6e72d1ca38a3e1 100644
+--- a/orchestration/stack_topology.yaml
++++ b/orchestration/stack_topology.yaml
+@@ -77,8 +77,8 @@ drafter_selection:
+   # Qwen3.8-Flash-Next UD-IQ4_XS on :8074 (CPU). Shared-Q8_0 MTP sidecar head
+   # (roles.qwen38_flash_next_ud_iq4xs_local.drafters.mtp).
+   architect_general: mtp
+-  # Qwen4-35B-A3B-Q8_0 on :8070/:8080/:8180 (CPU). Separate-file MTP drafter
+-  # (roles.qwen4_35b_a3b_q8_local.drafters.mtp). Never list `worker` here
++  # Qwen3.6-35B-A3B-MTP-Q8_0 on :8070/:8080/:8180 (CPU). Self-drafting MTP
++  # (roles.qwen36_35b_a3b_mtp_q8_local.drafters.mtp). Never list `worker` here
+   # because `worker` is an alias on `frontdoor`.
+   frontdoor: mtp
+ 
+@@ -138,7 +138,7 @@ drafter_selection:
+ # current instances satisfy both.
+ # -----------------------------------------------------------------------------
+ numa_config:
+-  # LIVE (verified 2026-09-26): Qwen4-35B-A3B-Q8_0 (49 GB), 1 full (:8070)
++  # LIVE (verified 2026-09-26): Qwen3.6-35B-A3B-MTP-Q8_0 (35.2 GB), 1 full (:8070)
+   # + 2 halves (:8080, :8180), --mlock --no-mmap. The four lines that stood here
+   # described the 2026-03 Qwen3.5-35B-A3B Q4_K_M (19 GB) five-instance pre-warm;
+   # both the model and the quarters are retired. Historical figures (2026-03-24,
+diff --git a/src/routing/gpu_concurrency_admission.py b/src/routing/gpu_concurrency_admission.py
+index a9951829e442f11e48fada95b880889eafdf8ac8..5ee6ffc820a7d49006de2b4d9004c2bdf6bcafac 100644
+--- a/src/routing/gpu_concurrency_admission.py
++++ b/src/routing/gpu_concurrency_admission.py
+@@ -8,8 +8,8 @@ Implements the non-inference GPU admission & concurrency-policy layer specified
+    - ``architect_critic`` (``Qwen3.8-27B-Q8_0``, ``:8083``, dense)
+    - ``inkling2_mini`` (``Inkling-2-Mini-GSQ-RCO-IQ3_S``, MoE, ``forbidden_nps=(2,)``)
+    - ``q38fn_hybrid`` (``Qwen3.8-Flash-Next-UD-IQ4_XS``, ``:8074``, MoE, ``forbidden_nps=(2,)``)
+-   - ``frontdoor_mi210_vram`` (``Qwen4-35B-A3B-Q8_0``, MI210 100% VRAM, MoE,
+-     ``forbidden_nps=(2,)``, ``draft_p_min=0.0``; P3 Qwen4 bring-up receipts, MTP off)
++   - ``frontdoor_mi210_vram`` (``Qwen3.6-35B-A3B-MTP-Q8_0``, MI210 100% VRAM, MoE,
++     ``forbidden_nps=(2,)``, ``draft_p_min=0.0``; C27-r6 Wave 8 bare receipts)
+ 2. Pure lookup ``lookup_np_policy(model_id, reasoning_budget_tokens)`` returning
+    ``(optimal_np, expected_agg_tps, expected_per_req_tps, np_ceiling)``.
+ 3. Thread-safe ``GpuConcurrencyAdmissionController`` tracking active slot KV load
+@@ -325,64 +325,87 @@ def _build_default_catalog() -> dict[str, GpuServingSurface]:
+         ),
+     )
+ 
+-    # 4. frontdoor_mi210_vram: Qwen4-35B-A3B-Q8_0 on MI210 (MoE, np=2 unmeasured -> forbidden)
+-    # QWEN4-35B-MI210-CPU-BRINGUP-AND-KLD-1, MTP off, f16 KV, sum_slot tg t/s:
+-    #   d1k  (build 975387c92): np1 113.96, np4 156.94, np8 186.087
+-    #   d32k (build 6ede0b1fc): np1 67.677, np4 40.802, np8 46.237
+-    # d32k np>1 is slower in aggregate than np1, so np_ceiling=1 above 1024.
+-    # kv_bytes_per_token is an upper bound from the d32k HBM delta; vram/bw budgets are policy values.
++    # 4. frontdoor_mi210_vram: Qwen3.6-35B-A3B-MTP-Q8_0 on MI210 100% VRAM (MoE, forbidden np=2)
++    # KV geometry (qwen35moe GGUF): 40 layers, full_attention_interval=4 -> 10 full-attn layers *
++    # 2(K+V) * 2 kv_heads * 256 dim * (34/32) B = 10,880 B/tok (q8_0 KV; f16 = 20,480 B/tok).
++    # Config c27r5-35b-a3b-mi210-vram (C27-R5-CANONICAL-SERVING-CONFIGS.json): fa=on, q8_0/q8_0 KV,
++    # spec_type=draft-mtp, draft_max=3, draft_p_min=0.0 (p_min>0 -> variable-length drafts -> -53% HIP-graph
++    # cliff), n_ctx_by_np {1: 4096, 4: 6144, 8: 12288, 16: 24576} -> 1536 tok/slot for np>=4.
++    # Wave 8 bare receipts (commit 66962c18f), sum_slot_tps (agg_tps in source tag):
++    #   np1 153.561769 (WAVE8-BARE-DEFAULTS-AND-KVQ-KMEAN-MI210), np4 306.750106 (same),
++    #   np8 273.575763 / agg 167.486982, np16 334.768163 / agg 194.46494 (WAVE8-BARE-EXTENDED-PEAKS-MI210),
++    #   d32k 151.585489, d64k 121.313331 (WAVE8-BARE-35B-A3B-LONGCTX-MI210, np=1).
++    # np8 < np4 sum (non-monotone); lookup still picks the max-agg non-forbidden point (np16 at <=1536).
++    # Long-ctx measured at np=1 only -> np_ceiling=1 above 4096 tok. vram_cap/bw budgets are conservative
++    # policy values (not measured knees): 64k tok * 10,880 B = 0.66 GiB; 1.0 GiB BW budget ~ 98.7k tok.
+     frontdoor_mi210_vram = GpuServingSurface(
+-        model_id="Qwen4-35B-A3B-Q8_0",
++        model_id="Qwen3.6-35B-A3B-MTP-Q8_0",
+         role="frontdoor_mi210_vram",
+         port=0,
+         is_moe=True,
+-        kv_bytes_per_token=30263,
++        kv_bytes_per_token=10880,
+         vram_cap_gib=24.0,
+         bw_collapse_budget_gib=1.0,
+-        np_ceiling_by_budget={1024: 8, 32768: 1},
++        np_ceiling_by_budget={1536: 16, 4096: 1, 32768: 1, 65536: 1},
+         surface_points=(
+             SurfacePoint(
+-                1024,
++                1536,
+                 1,
+-                113.96,
+-                113.96,
+-                35.962,
+-                "QWEN4-35B-MI210-CPU-BRINGUP-AND-KLD-1:p3_q4_w78v2_matrix.json",
++                153.561769,
++                153.561769,
++                36.788006,
++                "WAVE8-BARE-DEFAULTS-AND-KVQ-KMEAN-MI210:35B_A3B_MTP_bare_np1",
+             ),
+             SurfacePoint(
+-                1024,
++                1536,
+                 4,
+-                156.94,
+-                39.235,
+-                36.308,
+-                "QWEN4-35B-MI210-CPU-BRINGUP-AND-KLD-1:p3_q4_w78v2_matrix.json",
++                306.750106,
++                76.6875265,
++                37.644615,
++                "WAVE8-BARE-DEFAULTS-AND-KVQ-KMEAN-MI210:35B_A3B_MTP_bare_np4",
+             ),
+             SurfacePoint(
+-                1024,
++                1536,
+                 8,
+-                186.087,
+-                23.260875,
+-                36.769,
+-                "QWEN4-35B-MI210-CPU-BRINGUP-AND-KLD-1:p3_q4_w78v2_matrix.json",
++                273.575763,
++                34.19697,
++                38.73571,
++                "WAVE8-BARE-EXTENDED-PEAKS-MI210:a3b_mtp_bare.np8(agg=167.486982)",
+             ),
+             SurfacePoint(
+-                32768,
++                1536,
++                16,
++                334.768163,
++                20.92301,
++                41.01289,
++                "WAVE8-BARE-EXTENDED-PEAKS-MI210:a3b_mtp_bare.np16(agg=194.46494)",
++            ),
++            SurfacePoint(
++                4096,
+                 1,
+-                67.677,
+-                67.677,
+-                37.824,
+-                "QWEN4-35B-MI210-CPU-BRINGUP-AND-KLD-1:p3_q4_6ede_d32k.json",
++                153.561769,
++                153.561769,
++                36.788006,
++                "WAVE8-BARE-DEFAULTS-AND-KVQ-KMEAN-MI210:35B_A3B_MTP_bare_np1",
++            ),
++            SurfacePoint(
++                32768, 1, 151.585489, 151.585489, source="WAVE8-BARE-35B-A3B-LONGCTX-MI210:d32k"
++            ),
++            SurfacePoint(
++                65536, 1, 121.313331, 121.313331, source="WAVE8-BARE-35B-A3B-LONGCTX-MI210:d64k"
+             ),
+         ),
+         forbidden_nps=(2,),
+         cpu_fallback_role="frontdoor",
+         aliases=(
+             "frontdoor_mi210_vram",
+-            "qwen4-35b-a3b-q8_0",
+-            "qwen4_35b_a3b_q8_local",
++            "c27r5-35b-a3b-mi210-vram",
++            "coder_moe_35b_a3b_mi210",
++            "qwen3.6-35b-a3b-mtp-q8_0",
++            "qwen36_35b_a3b_mtp_q8_local",
+         ),
+         draft_p_min=0.0,
+-        kv_dtype="f16",
++        kv_dtype="q8_0",
+     )
+ 
+     return {
+diff --git a/src/routing/lrc1_routing_policy.py b/src/routing/lrc1_routing_policy.py
+index 199d5334c66497f30347f884f92605d8ba209fba..c87352a47e6e59139d55d3217b75c21037c56c27 100644
+--- a/src/routing/lrc1_routing_policy.py
++++ b/src/routing/lrc1_routing_policy.py
+@@ -97,7 +97,7 @@ _SMOKE_PROMPT_MARKERS: frozenset[str] = frozenset(
+ CANONICAL_PHYSICAL_MODEL_IDS: frozenset[str] = frozenset(
+     {
+         "qwen3-vl-30b-a3b-q4_k_m",
+-        "qwen4-35b-a3b-q8_0",
++        "qwen3.6-35b-a3b-mtp-q8_0",
+         "qwen3.8-27b-q8_0",
+         "qwen3.8-flash-next-ud-iq4_xs",
+     }
+@@ -105,11 +105,11 @@ CANONICAL_PHYSICAL_MODEL_IDS: frozenset[str] = frozenset(
+ DEFAULT_ROLE_TO_MODEL_MAP: dict[str, str] = {
+     "worker_vision": "qwen3-vl-30b-a3b-q4_k_m",
+     "vision_escalation": "qwen3-vl-30b-a3b-q4_k_m",
+-    "frontdoor": "qwen4-35b-a3b-q8_0",
+-    "worker": "qwen4-35b-a3b-q8_0",
+-    "worker_general": "qwen4-35b-a3b-q8_0",
+-    "worker_explore": "qwen4-35b-a3b-q8_0",
+-    "toolrunner": "qwen4-35b-a3b-q8_0",
++    "frontdoor": "qwen3.6-35b-a3b-mtp-q8_0",
++    "worker": "qwen3.6-35b-a3b-mtp-q8_0",
++    "worker_general": "qwen3.6-35b-a3b-mtp-q8_0",
++    "worker_explore": "qwen3.6-35b-a3b-mtp-q8_0",
++    "toolrunner": "qwen3.6-35b-a3b-mtp-q8_0",
+     "coder_escalation": "qwen3.8-27b-q8_0",
+     "architect_critic": "qwen3.8-27b-q8_0",
+     "ingest_long_context": "qwen3.8-27b-q8_0",
+@@ -1602,7 +1602,7 @@ def run_self_test(*, seed: int = 42) -> dict[str, Any]:
+     rng = np.random.default_rng(seed)
+     roles = (
+         ("worker_vision", "qwen3-vl-30b-a3b-q4_k_m", "vision"),
+-        ("frontdoor", "qwen4-35b-a3b-q8_0", "chat"),
++        ("frontdoor", "qwen3.6-35b-a3b-mtp-q8_0", "chat"),
+         ("coder_escalation", "qwen3.8-27b-q8_0", "coding"),
+         ("architect_general", "qwen3.8-flash-next-ud-iq4_xs", "architecture"),
+     )
+diff --git a/src/routing/role_model_composition.py b/src/routing/role_model_composition.py
+index b6486e74dac08c120e28e63d2ff9249f5e450a2a..e678e451c9774be6775197d5ef290807d21978df 100644
+--- a/src/routing/role_model_composition.py
++++ b/src/routing/role_model_composition.py
+@@ -44,7 +44,7 @@ _TEMPLATE_BY_ROLE: dict[str, str] = {
+ # physical model IDs from orchestration/model_descriptors.yaml, never role
+ # aliases (multiple aliases share one physical model).
+ DEFAULT_PHYSICAL_MODEL_ROLE_AFFINITY: dict[str, dict[str, float]] = {
+-    "qwen4-35b-a3b-q8_0": {"worker": 0.5, "thinker": -0.25, "verifier": 0.0},
++    "qwen3.6-35b-a3b-mtp-q8_0": {"worker": 0.5, "thinker": -0.25, "verifier": 0.0},
+     "qwen3.8-27b-q8_0": {"verifier": 0.5, "thinker": 0.35, "worker": 0.1},
+     "qwen3.8-flash-next-ud-iq4_xs": {"thinker": 0.65, "verifier": 0.35, "worker": -0.25},
+     "qwen3-vl-30b-a3b-q4_k_m": {"worker": 0.35, "verifier": 0.1, "thinker": -0.25},
+diff --git a/stack_templates/default.yaml b/stack_templates/default.yaml
+index 02d67b7935a8de385f6de9aef620f554f0004b79..20d1f7053c747a4c2eb545c269b8dd95ff421c41 100644
+--- a/stack_templates/default.yaml
++++ b/stack_templates/default.yaml
+@@ -88,10 +88,10 @@ roles:
+   # `stale_role_fact_table`. Restate them from the compiled artifact; do not
+   # hand-maintain them.
+   frontdoor:
+-    model: Qwen4-35B-A3B-Q8_0
++    model: Qwen3.6-35B-A3B-MTP-Q8_0   # 2026-08-01: was Qwen3.6-35B-A3B-Q8_0 (the NON-MTP GGUF, a different file)
+     quant: Q8_0
+     tier: HOT
+-    ram_gb: 49
++    ram_gb: 37
+     full:        # port / numa / threads DERIVED from numa_config (P1-4); only overrides here
+       slot_save_path: /tmp/kv_frontdoor_full
+     # quarters (:8080 HALF_A, :8180 HALF_B): fully derived, nothing to override
+@@ -110,7 +110,7 @@ roles:
+ 
+   worker_general:
+     # 2026-09-22 lineup change: gemma-4-26B-A4B-it retired. This role no longer launches
+-    # a server of its own -- it joined frontdoor's Qwen4-35B-A3B-Q8_0 process via
++    # a server of its own -- it joined frontdoor's Qwen3.6-35B-A3B-MTP-Q8_0 process via
+     # server_mode.frontdoor.shared_with, so :8072/:8082/:8182 are vacated and its context
+     # and slots come from frontdoor. Same shape worker_summarize has had.
+     tier: ALIAS

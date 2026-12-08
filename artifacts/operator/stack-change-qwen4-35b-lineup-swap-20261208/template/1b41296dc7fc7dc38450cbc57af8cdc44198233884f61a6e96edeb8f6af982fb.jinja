@@ -1,0 +1,15 @@
+{#- Qwen4 compat chat template (control ids 248044..248319) -#}
+{%- macro qwen4_sanitize(text) -%}{{ text|string|replace('&', '&amp;')|replace('<', '&lt;')|replace('>', '&gt;') }}{%- endmacro -%}{%- for message in messages -%}<|im_start|>{{ message.role }}
+{%- if message.role == 'assistant' and message.reasoning_content -%}<think>
+{{ qwen4_sanitize(message.reasoning_content) }}
+</think>
+{%- endif -%}{{ qwen4_sanitize(message.content) }}{%- if message.tool_calls -%}{%- for tc in message.tool_calls -%}<tool_call>
+<function={{ qwen4_sanitize(tc.function.name) }}>
+{%- for k, v in tc.function.arguments|items -%}<parameter={{ qwen4_sanitize(k) }}>
+{{ qwen4_sanitize(v) }}
+</parameter>
+{%- endfor -%}</function>
+</tool_call>{%- endfor -%}{%- endif -%}<|im_end|>
+{%- endfor -%}{%- if add_generation_prompt -%}<|im_start|>assistant
+<think>
+{%- endif -%}

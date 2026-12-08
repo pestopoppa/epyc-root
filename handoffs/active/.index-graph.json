@@ -158,25 +158,25 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-08T02:32:23Z",
-  "head_sha": "3d320d27d9666cc3d1be62b4f09339dcf7adbb38",
+  "generated_at": "2026-12-08T02:37:23Z",
+  "head_sha": "d8664c60c3355f517d81ef2a2c4179a53753926d",
   "inflow_summary": {
-    "churn_48h": 109,
-    "churn_7d": 838,
+    "churn_48h": 114,
+    "churn_7d": 843,
     "churn_breakdown_48h": {
       "completed_archive": 0,
-      "removed_declined": 13,
-      "ticked": 96,
+      "removed_declined": 14,
+      "ticked": 100,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
-      "removed_declined": 131,
-      "ticked": 664,
+      "removed_declined": 132,
+      "ticked": 668,
       "transferred_folded": 43
     },
-    "closed_48h": 96,
-    "closed_7d": 664,
+    "closed_48h": 100,
+    "closed_7d": 668,
     "followup_48h": 1,
     "followup_7d": 87,
     "intake_48h": 55,
@@ -4144,9 +4144,9 @@
       "archived_closed": 121,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 136,
-      "closed_in_file": 15,
-      "dispatchable": 22,
+      "closed": 137,
+      "closed_in_file": 16,
+      "dispatchable": 21,
       "domain": "routing-and-optimization",
       "guarded": 0,
       "handoff": "stack-lifecycle-program.md",
@@ -4172,7 +4172,7 @@
         "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 4,
-        "open_followup_backed": 21,
+        "open_followup_backed": 20,
         "open_intake_backed": 1,
         "recent_churns": [
           {
@@ -4288,7 +4288,7 @@
       },
       "last_advanced": "2026-12-04",
       "next_action": "Recompile stack_priors (OP-72) & reload for SCG-PRIORS-WARM-b; finish DRAFT-SEL-2; run SSU-F16 & SEC-ART-POST-f/d",
-      "open": 22,
+      "open": 21,
       "priority": 0.1387,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): SCG-PRIORS-WARM \u2014 `stack_priors` must not classify WARM-tier roles as `live_stack`. (filed",
@@ -4536,7 +4536,7 @@
       "track": "kv prefix fork and paged attention"
     },
     {
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
@@ -4548,22 +4548,22 @@
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 9,
-        "churn_7d": 53,
+        "churn_48h": 14,
+        "churn_7d": 58,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 0,
-          "ticked": 9,
+          "removed_declined": 1,
+          "ticked": 13,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 8,
-          "ticked": 33,
+          "removed_declined": 9,
+          "ticked": 37,
           "transferred_folded": 12
         },
-        "closed_48h": 9,
-        "closed_7d": 33,
+        "closed_48h": 13,
+        "closed_7d": 37,
         "followup_48h": 0,
         "followup_7d": 19,
         "intake_48h": 8,
@@ -4571,6 +4571,51 @@
         "open_followup_backed": 68,
         "open_intake_backed": 15,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "d8664c60c3355f517d81ef2a2c4179a53753926d",
+            "text": "HIL-9-ABSEQ-FOLLOWUP \u2014 mark HIL-9 item 11 resolved as no-amendment in the HIL-2 pre-first-suite-\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "d8664c60c3355f517d81ef2a2c4179a53753926d",
+            "text": "HIL-20-DPL-HOLD \u2014 record DP-L as decided HOLD; the three candidates stay report-column conventio\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "d8664c60c3355f517d81ef2a2c4179a53753926d",
+            "text": "M15-DPE-HOLD \u2014 record DP-E as decided HOLD and keep the monitor trigger only. [non-inference] Dr\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "d8664c60c3355f517d81ef2a2c4179a53753926d",
+            "text": "M16-FLAGSRC-APPLY \u2014 apply the DP-D row dispositions to the bearing entries' dive_corrections. [n\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": null,
+            "kind": "removed_declined",
+            "sha": "d8664c60c3355f517d81ef2a2c4179a53753926d",
+            "text": "M26-POSTCAP-APPLY \u2014 apply the DP-J table row dispositions to the bearing entries (monitor or dec\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -4596,51 +4641,6 @@
             "kind": "ticked",
             "sha": "748456d3e29e0073c5b09ca8a0574c4f10a3219a",
             "text": "[non-inference] Prepare `DataFilter-8B` (`intake-2933#record`, `arXiv:2510.19207v2`, verdict `ad\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-07",
-            "dest": null,
-            "id": "PFXC-SAVE-2",
-            "kind": "ticked",
-            "sha": "21fc9d241ead9841d8ce48aaad6898129b3da26b",
-            "text": "[non-inference] [code] Forward-port, one feature per commit on a fresh `llama.cpp-experimental` \u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-07",
-            "dest": null,
-            "id": "HARNESS-ADAPTER-MERGE-EVAL-1",
-            "kind": "ticked",
-            "sha": "b4fad5ed9cdf5df65ae413059bd0b3ec158a3bfe",
-            "text": "[inference] Offline BF16-merge harness-hub/Qwen3.8-27B-super-adapter (for :8083 thinking-medium)\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-07",
-            "dest": null,
-            "id": "HARNESS-ADAPTER-LOCAL-PILOT-1",
-            "kind": "ticked",
-            "sha": "e17cc5ffb92c968a9d102bdd6e853bdff8d23e77",
-            "text": "[inference] Run the local harness-adapter pilot as a synchronous GRPO loop (not TRL AsyncGRPO, w\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-07",
-            "dest": null,
-            "id": "HARNESS-PHASE-SAMPLER-SEAM-1",
-            "kind": "ticked",
-            "sha": "cab7d3d7f31e17de509901401473e6eebe3c20e4",
-            "text": "[non-inference] Implement and unit-test a reasoning-state phase-aware temperature sampler seam f\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-07",
-            "dest": null,
-            "id": "HARNESS-ADAPTER-PILOT-PREFLIGHT-1",
-            "kind": "ticked",
-            "sha": "8e2c89401aaa837bcbc0ef3561ac7472bd9cfcde",
-            "text": "[inference] Preflight the local harness-adapter pilot on our stack before any RL step: (a) a <=2\u2026",
             "window_48h": true
           }
         ],
@@ -4743,7 +4743,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-07",
+      "last_advanced": "2026-12-08",
       "next_action": "CODEMODE-AB-V2 r2 -> CODEMODE-REL-FLIP -> CM-2/CM-4/CM-5 (CM-3, CODEMODE-GUARDS/EFFECT closed); CM-COMPACT Step 2; DATAFILTER-8B",
       "open": 83,
       "priority": 0.9364,
