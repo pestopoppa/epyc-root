@@ -188,8 +188,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-08T17:08:39Z",
-  "head_sha": "7c9064cea8a2c2845f6b6e77c8ed5483fb940ced",
+  "generated_at": "2026-12-08T17:11:51Z",
+  "head_sha": "40e2c5837fd1ce0037d8b303bfb2da9f7666bab4",
   "inflow_summary": {
     "churn_48h": 173,
     "churn_7d": 667,
@@ -1345,18 +1345,18 @@
       "track": "speculative decoding mtp refresh"
     },
     {
-      "actionable_open": 1,
+      "actionable_open": 0,
       "age_days": 0,
       "archived_closed": 138,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 151,
-      "closed_in_file": 13,
-      "dispatchable": 29,
+      "closed": 152,
+      "closed_in_file": 14,
+      "dispatchable": 28,
       "domain": "inference-research",
-      "effective_readiness": "actionable",
+      "effective_readiness": "inference_only",
       "gate_breakdown": {
-        "actionable": 1,
+        "actionable": 0,
         "dep_blocked": 14,
         "inference_gated": 8,
         "operator_gated": 6
@@ -1385,7 +1385,7 @@
         "followup_7d": 7,
         "intake_48h": 6,
         "intake_7d": 8,
-        "open_followup_backed": 26,
+        "open_followup_backed": 25,
         "open_intake_backed": 3,
         "recent_churns": [
           {
@@ -1558,7 +1558,7 @@
       },
       "last_advanced": "2026-12-08",
       "next_action": "Run YARN-NATIVE-WINDOW-GATE; then the REPL-EMB-A7 file + bounded-read probe (harness-program.md); \u2265256k YaRN parked until C8-1",
-      "open": 29,
+      "open": 28,
       "priority": 0.8786,
       "priority_basis": {
         "basis": "T4 inference-ready best open item (I): YARN-AGG-1 \u2014 Aggregation and recall arms for the YaRN gate: Oolong, HELMET recall and RAG,",
