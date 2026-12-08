@@ -158,11 +158,11 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-08T02:08:27Z",
-  "head_sha": "e585728c57477c931db0797afb3191d5004c8d5d",
+  "generated_at": "2026-12-08T02:16:24Z",
+  "head_sha": "419fc1077e9bd66a628090a26cd06fb7e0fd9828",
   "inflow_summary": {
     "churn_48h": 105,
-    "churn_7d": 845,
+    "churn_7d": 834,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 12,
@@ -172,11 +172,11 @@
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 130,
-      "ticked": 672,
+      "ticked": 661,
       "transferred_folded": 43
     },
     "closed_48h": 93,
-    "closed_7d": 672,
+    "closed_7d": 661,
     "followup_48h": 1,
     "followup_7d": 87,
     "intake_48h": 55,
@@ -187,13 +187,13 @@
         "completed_archive": 0,
         "date": "2026-12-03",
         "dest_state": "completed",
-        "exits": 30,
+        "exits": 28,
         "file": "handoffs/active/rocm-kernel-authoring.md",
         "id": "INF-03",
         "removed_declined": 2,
         "sha": "6fb4c5dddc152c6bbe0362f85e58d265b7f5540a",
         "slug": "rocm-kernel-authoring",
-        "ticked": 27,
+        "ticked": 25,
         "transferred_folded": 1
       }
     ]
@@ -527,7 +527,7 @@
       "id": "EVL-10",
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 15,
+        "churn_7d": 14,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -537,11 +537,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 15,
+          "ticked": 14,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 15,
+        "closed_7d": 14,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -673,16 +673,16 @@
       "archived_closed": 240,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 269,
-      "closed_in_file": 29,
-      "dispatchable": 24,
+      "closed": 270,
+      "closed_in_file": 30,
+      "dispatchable": 23,
       "domain": "research-evaluation",
       "guarded": 1,
       "handoff": "eval-tower-program.md",
       "id": "EVL-14",
       "inflow": {
         "churn_48h": 6,
-        "churn_7d": 27,
+        "churn_7d": 26,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
@@ -692,16 +692,16 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 26,
+          "ticked": 25,
           "transferred_folded": 0
         },
         "closed_48h": 5,
-        "closed_7d": 26,
+        "closed_7d": 25,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
         "intake_7d": 5,
-        "open_followup_backed": 19,
+        "open_followup_backed": 18,
         "open_intake_backed": 6,
         "recent_churns": [
           {
@@ -831,7 +831,7 @@
       },
       "last_advanced": "2026-12-07",
       "next_action": "Run EV-JUDGE-FPR-1 & EV-4b/EV-25 on stack-up; close AEI-AP-RERUN-ARM",
-      "open": 25,
+      "open": 24,
       "priority": 0.5376,
       "priority_basis": {
         "basis": "T6 inference-ready best open item (I): EV-4 \u2014 Complete the decision-grade HE-R+ calibration baseline through the inference-batch ",
@@ -1127,7 +1127,7 @@
       "id": "INF-50",
       "inflow": {
         "churn_48h": 14,
-        "churn_7d": 47,
+        "churn_7d": 46,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 5,
@@ -1137,11 +1137,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 8,
-          "ticked": 39,
+          "ticked": 38,
           "transferred_folded": 0
         },
         "closed_48h": 9,
-        "closed_7d": 39,
+        "closed_7d": 38,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 6,
@@ -2328,7 +2328,7 @@
       "id": "INF-80",
       "inflow": {
         "churn_48h": 9,
-        "churn_7d": 39,
+        "churn_7d": 35,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2338,11 +2338,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 38,
+          "ticked": 34,
           "transferred_folded": 0
         },
         "closed_48h": 9,
-        "closed_7d": 38,
+        "closed_7d": 34,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 5,
@@ -3037,7 +3037,7 @@
       "id": "REV-02",
       "inflow": {
         "churn_48h": 2,
-        "churn_7d": 13,
+        "churn_7d": 12,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3047,11 +3047,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 13,
+          "ticked": 12,
           "transferred_folded": 0
         },
         "closed_48h": 2,
-        "closed_7d": 13,
+        "closed_7d": 12,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -3492,16 +3492,16 @@
       "archived_closed": 185,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 205,
-      "closed_in_file": 20,
-      "dispatchable": 46,
+      "closed": 206,
+      "closed_in_file": 21,
+      "dispatchable": 45,
       "domain": "routing-and-optimization",
       "guarded": 0,
       "handoff": "routing-program.md",
       "id": "RTG-09",
       "inflow": {
         "churn_48h": 3,
-        "churn_7d": 22,
+        "churn_7d": 21,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
@@ -3511,16 +3511,16 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 19,
+          "ticked": 18,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 19,
+        "closed_7d": 18,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 2,
-        "open_followup_backed": 34,
+        "open_followup_backed": 33,
         "open_intake_backed": 12,
         "recent_churns": [
           {
@@ -3623,7 +3623,7 @@
       },
       "last_advanced": "2026-12-04",
       "next_action": "Run URE-1 shadow/URE-3 ablation; finish RTG-RETRAIN-1 (post-EG2); hold RI-10 / activate TD29 post-relaunch",
-      "open": 46,
+      "open": 45,
       "priority": 0.1445,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): URE-2a \u2014 Non-authoritative live cascade shadow. After CJ-16 \u2014 now a LOCAL judge cascade (o",
@@ -3997,9 +3997,9 @@
       "archived_closed": 380,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 393,
-      "closed_in_file": 13,
-      "dispatchable": 5,
+      "closed": 394,
+      "closed_in_file": 14,
+      "dispatchable": 4,
       "domain": "routing-and-optimization",
       "guarded": 0,
       "handoff": "coordination-and-churn-pipeline.md",
@@ -4025,7 +4025,7 @@
         "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 1,
-        "open_followup_backed": 3,
+        "open_followup_backed": 2,
         "open_intake_backed": 2,
         "recent_churns": [
           {
@@ -4116,7 +4116,7 @@
       },
       "last_advanced": "2026-12-08",
       "next_action": "S3 non-inference sweep: PM-AKAUDIT-B1-B14, PM-REAPER-RULES, PM-WORKTREE-DISK-RECLAIM-1, PM-SINGLE-DEPLOY-LOOP, PM-STALE-ROW-SWEEP",
-      "open": 5,
+      "open": 4,
       "priority": 0.711,
       "priority_basis": {
         "basis": "T6 inference-ready best open item (I): R9 \u2014 replay-eligibility screen at queue admission (M1/M3). *Enforcement DONE",
