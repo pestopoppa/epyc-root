@@ -34,7 +34,7 @@
       "blocked": 1,
       "handoffs": 2,
       "oldest_advance": "2026-12-01",
-      "open": 91
+      "open": 86
     }
   },
   "duplicates": {},
@@ -785,17 +785,17 @@
       "closed_in_file": 30,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 31,
+        "churn_48h": 3,
+        "churn_7d": 32,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 0,
+          "removed_declined": 1,
           "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 7,
+          "removed_declined": 8,
           "ticked": 21,
           "transferred_folded": 3
         },
@@ -808,6 +808,15 @@
         "open_followup_backed": 15,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": null,
+            "kind": "removed_declined",
+            "sha": "3d320d27d9666cc3d1be62b4f09339dcf7adbb38",
+            "text": "Dirty/unlanded trees under tmp/ and autokernel/ never processed [non-inference] by the reclaim. \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -870,15 +879,6 @@
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "Dirty/unlanded trees under tmp/ and autokernel/ never processed by the reclaim.",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": "HITL-R4-FRESH-CEILING",
-            "kind": "removed_declined",
-            "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
-            "text": "REPORT.md R4: apply the 15M token ceiling only to fresh threads; on a breach of a resumed thread\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -912,7 +912,7 @@
         ],
         "recent_intakes": []
       },
-      "last_advanced": "2026-12-07",
+      "last_advanced": "2026-12-08",
       "needs_owner": 1,
       "open": 16,
       "owner_index": "routing-and-optimization-index.md",
@@ -1920,8 +1920,8 @@
     "harness-program.md": {
       "archived_closed": 280,
       "blocked": 1,
-      "closed": 339,
-      "closed_in_file": 59,
+      "closed": 344,
+      "closed_in_file": 64,
       "guarded": 0,
       "inflow": {
         "churn_48h": 9,
@@ -1944,7 +1944,7 @@
         "followup_7d": 19,
         "intake_48h": 8,
         "intake_7d": 21,
-        "open_followup_backed": 73,
+        "open_followup_backed": 68,
         "open_intake_backed": 15,
         "recent_churns": [
           {
@@ -2121,7 +2121,7 @@
       },
       "last_advanced": "2026-12-07",
       "needs_owner": 1,
-      "open": 87,
+      "open": 82,
       "owner_index": "user-facing-harness-index.md",
       "prune": {
         "blocker": "open-tasks",

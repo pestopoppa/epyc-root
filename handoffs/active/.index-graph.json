@@ -158,20 +158,20 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-08T02:29:42Z",
-  "head_sha": "80eb20e498a5c8c95423dadf5519d4982f9936a3",
+  "generated_at": "2026-12-08T02:32:23Z",
+  "head_sha": "3d320d27d9666cc3d1be62b4f09339dcf7adbb38",
   "inflow_summary": {
-    "churn_48h": 108,
-    "churn_7d": 837,
+    "churn_48h": 109,
+    "churn_7d": 838,
     "churn_breakdown_48h": {
       "completed_archive": 0,
-      "removed_declined": 12,
+      "removed_declined": 13,
       "ticked": 96,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
-      "removed_declined": 130,
+      "removed_declined": 131,
       "ticked": 664,
       "transferred_folded": 43
     },
@@ -3651,7 +3651,7 @@
       "track": "decision aware routing"
     },
     {
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 102,
       "blocked": 0,
       "blocked_by": [
@@ -3665,17 +3665,17 @@
       "handoff": "churn-pipeline.md",
       "id": "RTG-100",
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 31,
+        "churn_48h": 3,
+        "churn_7d": 32,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 0,
+          "removed_declined": 1,
           "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 7,
+          "removed_declined": 8,
           "ticked": 21,
           "transferred_folded": 3
         },
@@ -3688,6 +3688,15 @@
         "open_followup_backed": 15,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": null,
+            "kind": "removed_declined",
+            "sha": "3d320d27d9666cc3d1be62b4f09339dcf7adbb38",
+            "text": "Dirty/unlanded trees under tmp/ and autokernel/ never processed [non-inference] by the reclaim. \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -3750,15 +3759,6 @@
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "Dirty/unlanded trees under tmp/ and autokernel/ never processed by the reclaim.",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": "HITL-R4-FRESH-CEILING",
-            "kind": "removed_declined",
-            "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
-            "text": "REPORT.md R4: apply the 15M token ceiling only to fresh threads; on a breach of a resumed thread\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -3792,7 +3792,7 @@
         ],
         "recent_intakes": []
       },
-      "last_advanced": "2026-12-07",
+      "last_advanced": "2026-12-08",
       "next_action": "Run TASKFLOW-STAGE1 comparison & apply AKPL-P1/P5/P6 + compute-guard/estimator after operator D9-ack",
       "open": 16,
       "priority": 0.0047,
@@ -4540,9 +4540,9 @@
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 339,
-      "closed_in_file": 59,
-      "dispatchable": 87,
+      "closed": 344,
+      "closed_in_file": 64,
+      "dispatchable": 82,
       "domain": "user-facing-harness",
       "guarded": 0,
       "handoff": "harness-program.md",
@@ -4568,7 +4568,7 @@
         "followup_7d": 19,
         "intake_48h": 8,
         "intake_7d": 21,
-        "open_followup_backed": 73,
+        "open_followup_backed": 68,
         "open_intake_backed": 15,
         "recent_churns": [
           {
@@ -4745,7 +4745,7 @@
       },
       "last_advanced": "2026-12-07",
       "next_action": "CODEMODE-AB-V2 r2 -> CODEMODE-REL-FLIP -> CM-2/CM-4/CM-5 (CM-3, CODEMODE-GUARDS/EFFECT closed); CM-COMPACT Step 2; DATAFILTER-8B",
-      "open": 88,
+      "open": 83,
       "priority": 0.9364,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-usage-prov1-r4-20261025: harness fix: validation result is FAIL (g",

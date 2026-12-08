@@ -41011,6 +41011,7 @@
   
     '
 - id: intake-726
+  dive_corrections: '2026-12-08 M26-POSTCAP-APPLY, DP-J accepted by operator (OP-POSTCAP 2026-11-11): DPF-SRC-157 -> monitor. Filed row: Surfaced source hub.harborframework.com/datasets/terminal-bench/terminal-bench/4 (Terminal-Bench 4.0 dataset page, URL taken from the leaderboard payload): monitor. Reason: tas [monitor]: hub.harborframework.com/datasets/terminal-bench/terminal-bench/4 (Terminal-Bench 4.0 dataset page, URL taken from the leaderboard payload): monitor. Reason: task text could carry the benchmark canary; read only if a task-level EPY'
   arxiv_id: null
   url: https://github.com/harbor-framework/terminal-bench
   source_type: repo
@@ -229397,7 +229398,7 @@
     it everywhere. (5) Stage-1 caveats confirmed: no ablations, per-bucket n 14-16, no repo (still ''will be released shortly''),
     cost uninstrumented. Added: the answer-extraction call is GPT-5 and unvalidated by a human; the parent sometimes skips
     spawning at long contexts. (6) RELEVANCE lowered high -> medium; the Stage-1 dive question is NOT-FOUND-IN-SOURCE. No
-    claim was blanket-overturned; one derived sentence was.'
+    claim was blanket-overturned; one derived sentence was. 2026-12-08 M26-POSTCAP-APPLY, DP-J accepted by operator (OP-POSTCAP 2026-11-11): DPF-SRC-018 -> decline. Filed row: Surfaced source AGENTHIVE (anonymous ARR submission, openreview BYiwNYYixO) [decline]: Anonymous submission under review with no stable identifier; revisit when deanonymized (stated by the paper itself).'
   claim_corrections:
   - claim_index: 0
     effect: unaffected
@@ -308128,7 +308129,7 @@
     cite the QC F1 numbers as evidence the debugger works: the QC rows are self-reported, merged-label, tuned on the evaluated
     model, and lose to the baseline on SWE-Bench with gemini-3-pro. Never cite 68/500 as a miss rate.'
   dive_corrections: '2026-10-21 STAGE-2b (DP-F wave 1, group g1): source read FULL from disk (post_en.md, sha256 e4261f823da4c930ef42b9c1197dcb6daff900bd55572366bb727a29518755e2).
-    Claim verdicts: claim 0 unaffected; claim 1 unaffected; claim 2 unaffected; claim 3 narrowed; claim 4 narrowed.'
+    Claim verdicts: claim 0 unaffected; claim 1 unaffected; claim 2 unaffected; claim 3 narrowed; claim 4 narrowed. 2026-12-08 M26-POSTCAP-APPLY, DP-J accepted by operator (OP-POSTCAP 2026-11-11): DPF-SRC-021 -> monitor. Filed row: Surfaced source AgentRewardBench arXiv:2504.08942; AgentDiagnose (EMNLP demos 2025); Lunette (fulcrumresearch.ai) [flag for operator (no pre-filter)]: Evaluator-reliability and trace-audit tooling; mechanism possibly portable to the judge protocol (HIL-2 item 17) but no concrete claim read; operator to select. Not declined.'
   claim_corrections:
   - claim_index: 0
     effect: unaffected
@@ -308565,7 +308566,7 @@
     version-dependent. Never claim the stagger helps llama.cpp slots: untested.'
   dive_corrections: '2026-10-21 STAGE-2b (DP-F wave 1, group g1): source read FULL from disk (p.txt, sha256 3860b0907a7c0e1ecd6cea9466b0ad133c638ca6390d4ff129b4cd360f318f29).
     Claim verdicts: claim 0 unaffected; claim 1 unaffected; claim 2 unaffected; claim 3 narrowed; claim 4 unaffected; claim
-    5 unaffected.'
+    5 unaffected. 2026-12-08 M26-POSTCAP-APPLY, DP-J accepted by operator (OP-POSTCAP 2026-11-11): DPF-SRC-023 -> monitor. Filed row: Surfaced source Claude Code docs: Run agents in parallel (compare subagents, agent view, agent teams and workflows) [flag for operator]: Linked from the page; comparison of delegation primitives; likely overlaps this page; operator to confirm before ingest.'
   claim_corrections:
   - claim_index: 0
     effect: unaffected
@@ -308793,7 +308794,7 @@
     effect size or as a benefit of the harness: they are single runs with a human judge and no scorer. Never transfer ''context
     anxiety'' to a local model without a measurement.'
   dive_corrections: '2026-10-21 STAGE-2b (DP-F wave 1, group g1): source read FULL from disk (p.txt, sha256 7a6eb550c540235bc984971750dee7ce928daadcbf68019acc0484d93ba85edd).
-    Claim verdicts: claim 0 narrowed; claim 1 narrowed; claim 2 narrowed; claim 3 unaffected; claim 4 narrowed; claim 5 unaffected.'
+    Claim verdicts: claim 0 narrowed; claim 1 narrowed; claim 2 narrowed; claim 3 unaffected; claim 4 narrowed; claim 5 unaffected. 2026-12-08 M26-POSTCAP-APPLY, DP-J accepted by operator (OP-POSTCAP 2026-11-11): DPF-SRC-025 -> monitor. Filed row: Surfaced source Anthropic: Effective context engineering for AI agents (anthropic.com/engineering/effective-context-engineering-for-ai-agents) [flag for operator]: Cited in the same cluster; likely already inside the intake-846 consolidated entry (not verified here); operator to confirm dedup before any ingest.'
   claim_corrections:
   - claim_index: 0
     effect: narrowed
@@ -309043,7 +309044,7 @@
     (the paper''s own Table 9), not the 12 it used. OVERTURNED (as a claim EPYC may cite): ''over 90 percent of skills are
     causally heterogeneous'' is not evidence of heterogeneity, because the paper''s own power table gives a null false-positive
     rate of about 100 percent for the range rule; cite only the outcome-level evidence (reverse masking -4.7 pp, 7/13 split
-    divergences) and only as the authors'' interpretation.'
+    divergences) and only as the authors'' interpretation. 2026-12-08 M26-POSTCAP-APPLY, DP-J accepted by operator (OP-POSTCAP 2026-11-11): DPF-SRC-026 -> decline. Filed row: Surfaced source ''GraSP'' (typed-DAG skill compilation) cited by ASSAY Section 4 as ref [16] [decline]: id unverified; not persisted; note the name collision with GRASP 2605.29668. Resolve the identifier before any dive.'
   claim_corrections:
   - claim_index: 0
     effect: narrowed
@@ -309652,7 +309653,7 @@
   - 6 ledger row(s) mapped in the Stage-3 amendment DP-F of 2026-10-21.
   dive_corrections: '2026-10-21 Stage-2b (dpfw1-g6): arXiv:2405.17503v3 (29 Oct 2024; v1 26 May 2024; v3 is current). Title
     on abs page matches: "Code Repair with LLMs gives an Exploration-Exploitation Tradeoff". HTML sha256 56fbe2810622d8ab23b369090d064a02a059037a51acc87ab013500e560dff8c.
-    Math in the HTML-to-text pass was stripped; Eq. 7-10 recovered from the LaTeXML alttext of the same file.'
+    Math in the HTML-to-text pass was stripped; Eq. 7-10 recovered from the LaTeXML alttext of the same file. 2026-12-08 M26-POSTCAP-APPLY, DP-J accepted by operator (OP-POSTCAP 2026-11-11): DPF-SRC-032 -> monitor. Filed row: Surfaced source arXiv:2405.15383 "Generating Code World Models with Large Language Models Guided by Monte Carlo Tree Search" (GIF-MCTS) [monitor]: Alternative refinement-tree policy; referenced only inside intake-931. Id resolved. Dive if the T1 replay needs a second policy comparator.'
   claim_corrections:
   - claim_index: 0
     effect: unaffected
@@ -310038,7 +310039,7 @@
   - 9 ledger row(s) mapped in the Stage-3 amendment DP-F of 2026-10-21.
   dive_corrections: '2026-10-21 Stage-2b (dpfw1-g6): arXiv:2607.05155v1 (submitted 6 Jul 2026; only version). Abs title matches
     "EdgeBench: Unveiling Scaling Laws of Learning from Real-World Environments". HTML sha256 037e38aae985564b009d5988acd84a00b628d8b615ed05f0baf3db11e8aa83cc
-    (same file the 1361 dive recorded). Equation and figure values are stripped in the text pass.'
+    (same file the 1361 dive recorded). Equation and figure values are stripped in the text pass. 2026-12-08 M26-POSTCAP-APPLY, DP-J accepted by operator (OP-POSTCAP 2026-11-11): DPF-SRC-034 -> monitor. Filed row: Surfaced source FrontierSWE (frontierswe.com blog, 2026) [monitor]: Blog; the index already holds results quoted from FrontierSWE tasks inside another entry (near line 259260). No arXiv id; credibility <= 2 as a vendor blog.'
   claim_corrections:
   - claim_index: 0
     effect: unaffected
@@ -310920,7 +310921,7 @@
     never cite the v1 SkillResolve zero-exposure result - it was produced with ground-truth family edges and the author withdrew
     it.
   dive_corrections: '2026-10-21 (dpfw1-g4): Stage-1 note "2606.10388 (unverified)" RESOLVED to the paper above. The Stage-1
-    framing as a skill-retrieval method is OVERTURNED: the method (SkillResolve) exists only in v1 and was removed in v4.'
+    framing as a skill-retrieval method is OVERTURNED: the method (SkillResolve) exists only in v1 and was removed in v4. 2026-12-08 M26-POSTCAP-APPLY, DP-J accepted by operator (OP-POSTCAP 2026-11-11): DPF-SRC-038 -> decline. Filed row: Surfaced source https://github.com/jdding/SameCapRisk (benchmark bundle, HTTP 200) [decline now, revisit if RF-01 fires]: would settle whether CleanHit can be recomputed on SkillBank-like pools | DPF-SRC-039 -> decline. Filed row: Surfaced source R3-Skill (Wang et al. 2026) and SkillSight (Xiao et al. 2026), cited in v4 [decline: id unverified]: id unverified (no id in the extracted text); not persisted'
   claim_anchors:
   - claim_index: 0
     kind: heading-and-hash
@@ -311101,7 +311102,7 @@
     gain (tuning-set, unreported variance) or the sandwich as an optimal reasoning schedule (its own authors saw no large
     differences across splits). Never cite 'Top 5' without checking the leaderboard.
   dive_corrections: '2026-10-21 STAGE-2b (DP-F wave 1, group g1): source read FULL from disk (p.txt, sha256 3d862377e528d651571dd1574128ef04cd2b7f82ed612c3b7a76d674316a694e).
-    Claim verdicts: claim 0 narrowed; claim 1 narrowed; claim 2 narrowed; claim 3 narrowed; claim 4 unaffected; claim 5 unaffected.'
+    Claim verdicts: claim 0 narrowed; claim 1 narrowed; claim 2 narrowed; claim 3 narrowed; claim 4 unaffected; claim 5 unaffected. 2026-12-08 M26-POSTCAP-APPLY, DP-J accepted by operator (OP-POSTCAP 2026-11-11): DPF-SRC-040 -> monitor. Filed row: Surfaced source LangChain: Search agent traces by behavior with AI Search in LangSmith (langchain.com/blog/agent-traces-ai-search-langsmith), linked from the page''s related content [flag for operator]: Vendor tooling post about behavior search over traces; may bear on trace-pattern search design; no claim read; operator to select.'
   claim_corrections:
   - claim_index: 0
     effect: narrowed
@@ -311555,7 +311556,7 @@
     ranking stability (Spearman 0.96), Discussion on privilege assignment. (2) Stage-1 style "~40% accuracy" kept but qualified
     (see contradicting_evidence). (3) The "~80% ceiling attainable" statement is flagged as an unsupported inference. (4)
     The link between ManyIH and the in-repo ANTI-OVERRIDE concept (intake-1313 dive ledger) is corrected: ANTI-OVERRIDE is
-    the PromptForge REPLACE/CONSTRAIN mutation prior (MHS-4), not instruction-hierarchy conflict.'
+    the PromptForge REPLACE/CONSTRAIN mutation prior (MHS-4), not instruction-hierarchy conflict. 2026-12-08 M26-POSTCAP-APPLY, DP-J accepted by operator (OP-POSTCAP 2026-11-11): DPF-SRC-042 -> decline. Filed row: Surfaced source 2502.08745 IHEval; 2404.13208 The Instruction Hierarchy (Wallace); 2511.14342 ConInstruct; 2410.09102 Instructional Segment Embedding; 2511.04694 Reasoning Up the Instruction Ladder [decline (flag for operator override)]: Titles verified; predecessor or training-method papers reachable through 2607.25987 and 2603.10521; none has a current EPYC consumer. Not dismissed as not-applicable: revisit if the M4 fine-tune lane opens.'
   claim_corrections:
   - claim_index: 0
     effect: unaffected
@@ -312111,7 +312112,7 @@
     ''+/-0.07 across remote models'' holds on the macro only (FinanceBench gap 0.109). (5) Statistical limits added: n=64/400/500,
     single runs, no intervals; macro parity with remote-only is inside about +/-1.9 pts SE. (6) Scope added: cost is GPT-4o
     list price with local compute free and latency unmeasured; Table 6 shows remote decode rising about 4x. (7) RELEVANCE
-    medium; nothing overturned wholesale.'
+    medium; nothing overturned wholesale. 2026-12-08 M26-POSTCAP-APPLY, DP-J accepted by operator (OP-POSTCAP 2026-11-11): DPF-SRC-046 -> decline. Filed row: Surfaced source 2403.02419 Are More LLM Calls All You Need? Towards Scaling Laws of Compound Inference Systems [decline-pending-operator]: Scaling of call count in compound systems; marginal beyond Large Language Monkeys; | DPF-SRC-047 -> decline. Filed row: Surfaced source 2408.14906 Writing in the Margins: Better Inference Pattern for Long Context Retrieval [decline-pending-operator]: Already listed as a referenced id inside an existing entry; single-model segmented prefill, little for the consultant/worker split; | DPF-SRC-048 -> decline. Filed row: Surfaced source 2410.12189 DocETL: Agentic Query Rewriting and Evaluation for Complex Document Processing [decline-pending-operator]: Cloud-operator pipeline optimiser; no EPYC consumer identified; | DPF-SRC-049 -> decline. Filed row: Surfaced source 2410.17127 PAPILLON: Privacy Preservation from Internet-based and Local Language Model Ensembles [decline-pending-operator]: Privacy-leak mediation; EPYC has no external API in the loop; | DPF-SRC-050 -> decline. Filed row: Surfaced source 2411.02829 CE-CoLLM id as printed in the reference list (title not fetched) [decline-pending-operator]: Layer-partitioning edge-cloud split, not a two-model dialogue; id unverified (title not fetched).'
   claim_corrections:
   - claim_index: 0
     effect: narrowed
@@ -313006,6 +313007,7 @@
     and cost at 128K+ on CPU/MI210 are not established by the paper, which evaluates API models plus Qwen3-4B, Gemma-4-31B,
     Olmo, Llama.
 - id: intake-2247
+  dive_corrections: '2026-12-08 M26-POSTCAP-APPLY, DP-J accepted by operator (OP-POSTCAP 2026-11-11): DPF-SRC-060 -> decline. Filed row: Surfaced source Anthropic Opus 5 system card AI R&D evals; OpenAI GPT-5.6 Sol system card nanoGPT Track 1 [decline (flagged for operator override)]: vendor system cards with no mechanism access beyond what the post summarizes; flagged rather than dismissed silently.'
   arxiv_id: null
   url: https://www.primeintellect.ai/blog/measuring-autonomous-research
   source_type: blog
@@ -313684,7 +313686,7 @@
     prose skills. Reuse only its pattern files as regex seeds and its activation-gate idea. Skill Lift here is an unpaired
     mean difference with fixed bands, weaker than the paired McNemar readout planned in M-23.'
   dive_corrections: '2026-10-21 (dpfw1-g4): intake-117 dive-surfaced claim "could supply lint classes for M-24 without writing
-    our own" OVERTURNED (see key_claims[1]).'
+    our own" OVERTURNED (see key_claims[1]). 2026-12-08 M26-POSTCAP-APPLY, DP-J accepted by operator (OP-POSTCAP 2026-11-11): DPF-SRC-062 -> decline. Filed row: Surfaced source github.com/NVIDIA/SkillSpector v2.12.0 (Tier 1 security scanner) [decline now; revisit at SE-04 trigger]: would settle what the external security scan covers; B3 only has six regexes'
   claim_anchors:
   - claim_index: 0
     kind: line-range
@@ -314533,7 +314535,7 @@
   dive_corrections: '2026-10-21 (dpfw2-w2h): narrows the wave-1 characterization (dive-dpfw1-composio-pi-vs-omp DIVE.md, surfaced-source
     bullet) that this review reaches ''the same OMP does more work than necessary conclusion'' and corroborates OMP token
     appetite. The post makes a subjective ''too verbose / tries too hard'' remark and one self-declared non-proof anecdote;
-    it has no token measurements.'
+    it has no token measurements. 2026-12-08 M26-POSTCAP-APPLY, DP-J accepted by operator (OP-POSTCAP 2026-11-11): DPF-SRC-126 -> monitor. Filed row: Surfaced source Akita, ''LLM Benchmarks Part 3: DeepSeek, Kimi, MiMo'' https://akitaonrails.com/en/2026/04/24/llm-benchmarks-parte-3-deepseek-kimi-mimo/ (same provenance): monito [monitor]: Akita, ''LLM Benchmarks Part 3: DeepSeek, Kimi, MiMo'' https://akitaonrails.com/en/2026/04/24/llm-benchmarks-parte-3-deepseek-kimi-mimo/ (same provenance): monitor. Reason: basis of his Tier ranking of local models; read only if AK5'
   depends_on: []
   claim_anchors:
   - claim_index: 0
@@ -314950,7 +314952,7 @@
     is inside intake-1457 ("Efficiency Matters in Autonomous Research"), dive_corrections line 170042 of the index: "Third-round
     surfaces (recommend decline, operator-pending): AutoLab 2606.05080 + repo, Toledo 2507.02554, AREK repo itself". Intake-1457
     uses 12 of AutoLab''s 15 system-optimisation tasks as its testbed. Also named by the EdgeBench dive (wave-1 g6c) as closest
-    prior work.'
+    prior work. 2026-12-08 M26-POSTCAP-APPLY, DP-J accepted by operator (OP-POSTCAP 2026-11-11): DPF-SRC-128 -> monitor. Filed row: Surfaced source arXiv:2602.06855 "AIRS-Bench: a Suite of Tasks for Frontier AI Research Science Agents": id from the AutoLab reference list and resolved via the abs page (title [monitor]: arXiv:2602.06855 "AIRS-Bench: a Suite of Tasks for Frontier AI Research Science Agents": id from the AutoLab reference list and resolved via the abs page (title matches); absent from the index. **monitor**: ML-research tasks, not | DPF-SRC-129 -> monitor. Filed row: Surfaced source github.com/autolabhq/autolab (Apache-2.0, 170 stars, HEAD 4127da3d): **monitor**; clone only at the L4 trigger. [monitor]: github.com/autolabhq/autolab (Apache-2.0, 170 stars, HEAD 4127da3d): **monitor**; clone only at the L4 trigger.'
   claim_corrections:
   - claim_index: 2
     effect: narrowed
@@ -315347,7 +315349,7 @@
   dive_corrections: '2026-10-21 STAGE-2b DIVE (arXiv:2406.02818v1, only version, full HTML text from disk, sha256 1d09d68b...).
     Mechanism CONFIRMED. NARROWED: decode-cost claim (r held constant), sequential-beats-parallel (authors-built baselines),
     headline 10% vs 13-22 point deltas. Added: duplicated NarrativeQA 25.26 cell across models; scorer-limited Claude Vanilla
-    baseline possible; third-party reversal in LLMxMapReduce. Relevance medium; nothing overturned wholesale.'
+    baseline possible; third-party reversal in LLMxMapReduce. Relevance medium; nothing overturned wholesale. 2026-12-08 M26-POSTCAP-APPLY, DP-J accepted by operator (OP-POSTCAP 2026-11-11): DPF-SRC-064 -> decline. Filed row: Surfaced source Walking Down the Memory Maze: Beyond Context Limit through Interactive Reading (title verified; cited in the CoA paper as the tree-structure single-hop baseline [9]) [decline-pending-operator]: Tree-navigation reader; the CoA paper itself says it is single-hop only; overlaps PRISM/LRLM readers already queued; per the never-dismiss rule.'
   claim_corrections:
   - claim_index: 0
     effect: unaffected
@@ -316571,6 +316573,7 @@
   source_revision: arxiv html v2, sha256 5124b251323074bf7f33500f115489d6969d405e8840fa77f4c1b07c09023666 (v1 8b2551c7d2a7db98)
   verdict_justification: adopt_patterns (chunk-size sparse search; task-noise screen)
 - id: intake-2265
+  dive_corrections: '2026-12-08 M26-POSTCAP-APPLY, DP-J accepted by operator (OP-POSTCAP 2026-11-11): DPF-SRC-135 -> monitor. Filed row: Surfaced source https://www.primeintellect.ai/blog/comparing-frontier-models-nanogpt-speedrun (the README''s ''full write-up''): HTTP 404 on 2026-10-21. Recommendation: unresolvab [monitor]: https://www.primeintellect.ai/blog/comparing-frontier-models-nanogpt-speedrun (the README''s ''full write-up''): HTTP 404 on 2026-10-21. Recommendation: unresolvable-in-wave (provisional); do not persist; re-try once at apply time. T'
   arxiv_id: null
   url: https://github.com/PrimeIntellect-ai/frontier-automated-speedrun
   source_type: repo
@@ -317364,6 +317367,7 @@
     arm with no length cap from a fixed dataset, but the judge is an LLM and the validated range is only to 64K, below our
     native 262K.
 - id: intake-2269
+  dive_corrections: '2026-12-08 M26-POSTCAP-APPLY, DP-J accepted by operator (OP-POSTCAP 2026-11-11): DPF-SRC-141 -> decline. Filed row: Surfaced source arXiv:2410.09102 Instructional Segment Embedding; 2404.13208 The Instruction Hierarchy; 2502.08745 IHEval; 2511.14342 ConInstruct (already listed in the manyih dive) [decline (flag for operator override)]: Dedup against manyih ledger; no new consumer from this paper. | DPF-SRC-142 -> monitor. Filed row: Surfaced source Geng et al. 2026 (System-over-User-only benchmark, no id in text) and Zhang et al. 2025 (public-dataset IH benchmark, no id in text) [unlocated-in-wave (provisional)]: Author-year only; not persisted. | DPF-SRC-168 -> monitor. Filed row: Surfaced source AgentDojo (Debenedetti et al. 2024), executable tool-output injection suite [ids not given in the paper text; the w3e second reader was refused by a content-policy classifier, so the source was never read] | DPF-SRC-169 -> monitor. Filed row: Surfaced source Agent Security Bench (Zhang et al. 2024), executable tool-output injection suite [same: unresolved id and unread]'
   arxiv_id: '2607.25987'
   url: https://arxiv.org/abs/2607.25987
   source_type: paper
@@ -317578,6 +317582,7 @@
   verdict_justification: worth_investigating. One cheap static check and one fixture-authoring task are actionable now; the
     measurement waits for the M8 trigger. Re-locate the release at the next wave.
 - id: intake-2270
+  dive_corrections: '2026-12-08 M26-POSTCAP-APPLY, DP-J accepted by operator (OP-POSTCAP 2026-11-11): DPF-SRC-145 -> monitor. Filed row: Surfaced source Zheng et al. 2025 IFEval-based IH training (no id given in the paper) [unlocated-in-wave (provisional)]: Paper gives author-year only; not persisted. Locate at Stage 1 if M4 opens.'
   arxiv_id: '2603.10521'
   url: https://arxiv.org/abs/2603.10521
   source_type: paper
@@ -318189,7 +318194,7 @@
     the latency claim or the calibration benefit; neither is measured in a way that transfers.
   dive_corrections: '2026-10-21 STAGE-2b DIVE (arXiv:2410.09342v1, only version, full HTML text from disk, sha256 fbf153c6...).
     Mechanism CONFIRMED; averages recompute. NARROWED: calibration benefit (no calibration measure, cumulative ablation),
-    baseline reimplementations, latency (figure-only). Relevance medium; nothing overturned.'
+    baseline reimplementations, latency (figure-only). Relevance medium; nothing overturned. 2026-12-08 M26-POSTCAP-APPLY, DP-J accepted by operator (OP-POSTCAP 2026-11-11): DPF-SRC-065 -> decline. Filed row: Surfaced source XL3M: A Training-free Framework for LLM Length Extension Based on Segment-wise Inference (title verified 2026-10-21; not in the index) [decline-pending-operator]: Segment selection by LLM then chronological concatenation; overlaps retrieval comparators already required (M7); | DPF-SRC-066 -> monitor. Filed row: Surfaced source Follow-up named in search results as using an entropy-driven convolutional test-time scaling mechanism; no canonical arXiv id or URL captured from the results [unlocatable-in-wave (provisional)]: Would settle whether the structured protocol survives into the successor; no id persisted. Locate first, then dive.'
   claim_corrections:
   - claim_index: 0
     effect: unaffected
@@ -318758,6 +318763,7 @@
     partly corroborated by independent prefix-stability findings (intake-117, 1333, 1803). Capped at 2 per vendor rule.
   verdict_justification: knowledge
 - id: intake-2277
+  dive_corrections: '2026-12-08 M26-POSTCAP-APPLY, DP-J accepted by operator (OP-POSTCAP 2026-11-11): DPF-SRC-147 -> monitor. Filed row: Surfaced source Earlier METR note ''NanoGPT speedrun contribution depth and provenance'' (cited as ''earlier note'', no URL captured in the page text): unlocatable-in-wave (provisi [unlocatable-in-wave]: Earlier METR note ''NanoGPT speedrun contribution depth and provenance'' (cited as ''earlier note'', no URL captured in the page text): unlocatable-in-wave (provisional); no URL persisted. Recommendation: monitor; locate from metr.org'
   arxiv_id: null
   url: https://metr.org/blog/2026-07-21-expenditure-horizon/
   source_type: blog
@@ -319171,6 +319177,7 @@
     sha256 b1e4c4cd2831dc26f6453907a938281ac0aa9f2179b435be417ae51b04e909bf). Figures, tables and equations are not in the
     extracted text.'
 - id: intake-2279
+  dive_corrections: '2026-12-08 M26-POSTCAP-APPLY, DP-J accepted by operator (OP-POSTCAP 2026-11-11): DPF-SRC-152 -> monitor. Filed row: Surfaced source Meaning-typed programming (Dantanarayana et al. 2025), AskIt (Okuda and Amarasinghe 2024), ANPL (Huang et al. 2023), Marvin [unlocated-in-wave (provisional)]: Author-year only in the paper text; related-work systems with partial shared state; no ids persisted. Low priority.'
   arxiv_id: '2512.14805'
   url: https://arxiv.org/abs/2512.14805
   source_type: paper
@@ -319398,6 +319405,7 @@
   verdict_justification: worth_investigating as a design comparator only; no adoption of the system. Nothing here changes
     the D-h / D-i task text, but it can be cited as a second published design point.
 - id: intake-2280
+  dive_corrections: '2026-12-08 M26-POSTCAP-APPLY, DP-J accepted by operator (OP-POSTCAP 2026-11-11): DPF-SRC-153 -> monitor. Filed row: Surfaced source NVIDIA OpenShell (listed unverified in the ooagents dive) [unlocated-in-wave (provisional)]: No URL found in the repo files read; do not persist a guessed URL.'
   arxiv_id: null
   url: https://github.com/NVIDIA-NeMo/labs-OO-Agents
   source_type: repo
@@ -319875,7 +319883,7 @@
     cache holds), not for its quality claims on retrieval tasks.
   dive_corrections: '2026-10-21 STAGE-2b DIVE (arXiv:2412.18914v3, HTML, full text from disk, sha256 c20f2f9ee02e61d07996d905939ec5175065f501735893d4a6243c83718a1786).
     Abs-page title matches ''PRISM: Efficient Long-Range Reasoning With Short-Context LLMs''; id resolved. Headlines narrowed
-    (see claim_corrections).'
+    (see claim_corrections). 2026-12-08 M26-POSTCAP-APPLY, DP-J accepted by operator (OP-POSTCAP 2026-11-11): DPF-SRC-067 -> decline. Filed row: Surfaced source 2406.12331 [decline-pending-operator]: 2406.12331'
   claim_corrections:
   - claim_index: 0
     effect: narrowed
@@ -320464,7 +320472,7 @@
   - 5 ledger row(s) mapped in the Stage-3 amendment DP-F of 2026-10-21.
   dive_corrections: '2026-10-21 Stage-2b (dpfw2-w2d): id resolved via arXiv abs page (title matches, submitted 16 Jun 2023,
     v5 current). Dedup against research/intake_index.yaml on origin/main (id, URL, title; unbounded) and in-flight wave entries:
-    no own row; cited only as a contradicting-evidence line inside the wave-1 Tang entry.'
+    no own row; cited only as a contradicting-evidence line inside the wave-1 Tang entry. 2026-12-08 M26-POSTCAP-APPLY, DP-J accepted by operator (OP-POSTCAP 2026-11-11): DPF-SRC-154 -> monitor. Filed row: Surfaced source github.com/theoxo/self-repair (data and code): **monitor**; only needed if a replay wants the repair-tree bootstrap method; not cloned. [monitor]: github.com/theoxo/self-repair (data and code): **monitor**; only needed if a replay wants the repair-tree bootstrap method; not cloned.'
   claim_anchors:
   - claim_index: 0
     kind: page-and-quote
@@ -320552,6 +320560,7 @@
     success breakdown by difficulty, prompts, task lists) not read; figure values are images and were not read. Venue not
     verified from a primary page. Code and data at github.com/theoxo/self-repair were NOT cloned.'
 - id: intake-2286
+  dive_corrections: '2026-12-08 M26-POSTCAP-APPLY, DP-J accepted by operator (OP-POSTCAP 2026-11-11): DPF-SRC-155 -> monitor. Filed row: Surfaced source Schmotz et al. 2025 (skills as injection vector, no id in paper) [unlocated-in-wave (provisional)]: Author-year only; not persisted. | DPF-SRC-156 -> decline. Filed row: Surfaced source Context7 skill-injection incident (X post, cited in sec 1) [decline]: Social-media citation with no durable URL captured; not persisted.'
   arxiv_id: '2602.20156'
   url: https://arxiv.org/abs/2602.20156
   source_type: paper
@@ -321049,7 +321058,7 @@
     CI [-6.8,+24.6] which contains both zero and the SkillsBench mean (+16.2), so it is not evidence of a negative or zero
     sign, only of an unresolved one. OVERTURNED as a citable claim: ''skills actively degrade performance in the timing setting''
     (abstract); the paper''s own numbers give None 0/3, Comprehensive 1/3, Curated 2/3, i.e. Comprehensive beats None and
-    loses only to Curated, at n=3.'
+    loses only to Curated, at n=3. 2026-12-08 M26-POSTCAP-APPLY, DP-J accepted by operator (OP-POSTCAP 2026-11-11): DPF-SRC-068 -> decline. Filed row: Surfaced source ''Towards a Systems Foundation for Agentic Skills'' (search-result title for id 2608.29596) [decline]: id unverified: the abs page for 2608.29596 resolves to a different title (''A Systematic Survey of Agentic Skills: Architecture, Lifecycle, and Security''); not persisted; a survey that paraphrases 2605.20023 adds no measurement.'
   claim_corrections:
   - claim_index: 0
     effect: unaffected
@@ -321902,7 +321911,7 @@
   - 1 ledger row(s) closed as declines with grounded reasons.
   - 4 ledger row(s) mapped in the Stage-3 amendment DP-F of 2026-10-21.
   dive_corrections: '2026-10-21 Stage-2b (dpfw2-w2d): id resolved via arXiv abs page (title matches, submitted 19 Feb 2024,
-    v3 current). Dedup: no own row in origin/main index or in-flight wave entries; referenced only inside intake-931.'
+    v3 current). Dedup: no own row in origin/main index or in-flight wave entries; referenced only inside intake-931. 2026-12-08 M26-POSTCAP-APPLY, DP-J accepted by operator (OP-POSTCAP 2026-11-11): DPF-SRC-159 -> monitor. Filed row: Surfaced source arXiv:2405.15383 GIF-MCTS: already in the index (1 hit) and monitored in wave-1 g6a; no action. [monitor]: arXiv:2405.15383 GIF-MCTS: already in the index (1 hit) and monitored in wave-1 g6a; no action.'
   claim_anchors:
   - claim_index: 1
     kind: page-and-quote
@@ -322234,6 +322243,7 @@
     not support the claim it was attached to. | Unanchored claim 3 withdrawn at Stage 4 (no supporting quote; not citable):
     Stand-alone detectors and prompt-level defences are at best partial layers.'
 - id: intake-2295
+  dive_corrections: '2026-12-08 M26-POSTCAP-APPLY, DP-J accepted by operator (OP-POSTCAP 2026-11-11): DPF-SRC-160 -> decline. Filed row: Surfaced source TurboRAG, KVLink (named in both papers) [decline for now]: same family; ids not resolved here, no recalled ids persisted.'
   arxiv_id: '2409.15355'
   url: https://arxiv.org/abs/2409.15355
   source_type: paper
@@ -322562,6 +322572,7 @@
     Figures 2-11 are images. v2 (25 Jul 2024) read; v1 exists. Title matches. Dedup: not in index or in-flight entries. Note
     code-only tasks with unit tests; Code Llama and Llama-3 only (no MoE, no quantised models).'
 - id: intake-2297
+  dive_corrections: '2026-12-08 M26-POSTCAP-APPLY, DP-J accepted by operator (OP-POSTCAP 2026-11-11): DPF-SRC-161 -> decline. Filed row: Surfaced source APE (CacheClip ref [15]), Cache-Craft [23] [decline for now]: ids not resolved in text read'
   arxiv_id: '2510.10129'
   url: https://arxiv.org/abs/2510.10129
   source_type: paper
@@ -322720,6 +322731,7 @@
     "CONFIRMED", "CONFIRMED"]'
   source_revision: arXiv:2510.10129v2 (21 May 2026), HTML sha256 b695ea4d18b9db100e271545fd6c337d9ed4e199eaee0100fa031b4af656dd76
 - id: intake-2298
+  dive_corrections: '2026-12-08 M26-POSTCAP-APPLY, DP-J accepted by operator (OP-POSTCAP 2026-11-11): DPF-SRC-075 -> monitor. Filed row: Surfaced source RootSE / TrajAudit (Wang et al., 2026a) [unlocatable-in-wave (provisional)]: cited by LongRCA as the 102-trajectory natural step benchmark; no arXiv id was captured, so no URL or id is recorded. Locate first in a later pass.'
   arxiv_id: '2608.22808'
   url: https://arxiv.org/abs/2608.22808
   source_type: paper
@@ -323410,7 +323422,7 @@
     benefit consists of (execution-layer fixes); the paper''s own dense-feedback terminal setting shows only +2.8 pp over
     raw with an interval spanning zero, which fits H1 rather than refuting it. OVERTURNED as a citable claim: "skills outperform
     raw execution" (CI includes zero); and "skills are cheaper" cannot be quoted next to the 61x/4.5x multipliers without
-    saying that this paper counts total run tokens, not injected context.'
+    saying that this paper counts total run tokens, not injected context. 2026-12-08 M26-POSTCAP-APPLY, DP-J accepted by operator (OP-POSTCAP 2026-11-11): DPF-SRC-076 -> decline. Filed row: Surfaced source Terminal-Bench-Pro (benchmark named in the paper; no id captured) [decline-with-reason]: no id resolved here, not persisted; a benchmark with no EPYC consumer.'
   claim_anchors:
   - claim_index: 0
     kind: line-range
@@ -323679,6 +323691,7 @@
     [Stage-4 normalisation 2026-10-21] Unanchored claim 3 withdrawn at Stage 4 (no supporting quote; not citable): Plan-then-execute
     and code-then-execute do not stop injection altering tool-call arguments.'
 - id: intake-2303
+  dive_corrections: '2026-12-08 M26-POSTCAP-APPLY, DP-J accepted by operator (OP-POSTCAP 2026-11-11): DPF-SRC-163 -> monitor. Filed row: Surfaced source huggingface.co/datasets/nebius/SWE-agent-trajectories [monitor]: Named in the blog as one narrow single-framework precedent; no new mechanism over the Exgentic corpus.'
   arxiv_id: null
   url: https://huggingface.co/datasets/Exgentic/agent-llm-traces
   source_type: repo
@@ -323964,6 +323977,7 @@
   referenced_arxiv_ids:
   - '2602.22953'
 - id: intake-2304
+  dive_corrections: '2026-12-08 M26-POSTCAP-APPLY, DP-J accepted by operator (OP-POSTCAP 2026-11-11): DPF-SRC-164 -> monitor. Filed row: Surfaced source Frontier-Eng task and evaluator code (lab.einsia.ai/frontier-eng, from the paper metadata) [unlocatable-in-wave (provisional)]: The paper metadata names a homepage only; no canonical code URL was seen in captured text, so none is persisted. Needed for F5. | DPF-SRC-165 -> monitor. Filed row: Surfaced source OpenEvolve, ABMCTS, ShinkaEvolve (the three search frameworks compared) [monitor]: OpenEvolve is already in the index (66 hits); ABMCTS and ShinkaEvolve not checked individually; no new mechanism over AK for this wave.'
   arxiv_id: '2604.12290'
   url: https://arxiv.org/abs/2604.12290
   source_type: paper
@@ -324550,6 +324564,7 @@
     Markov-chain argument gives existence of a sufficient sub-context, not that a 4K model can find it; the claim that estimation
     error is smaller from short contexts is asserted from the GPT-4 pilot, not shown in text.'
 - id: intake-2307
+  dive_corrections: '2026-12-08 M26-POSTCAP-APPLY, DP-J accepted by operator (OP-POSTCAP 2026-11-11): DPF-SRC-166 -> monitor. Filed row: Surfaced source github.com/gsd-build/get-shit-done (GSD orchestration pattern named in the post) [monitor]: Another re-prompt/phase-loop scaffold of the Ralph family; no mechanism beyond N4. Absent from the index. | DPF-SRC-167 -> monitor. Filed row: Surfaced source github.com/psi-oss/get-physics-done (domain-specific GSD variant) [monitor]: Already present in the index (3 hits on psi-oss/get-physics-done); no new mechanism over N4.'
   arxiv_id: null
   url: https://www.anthropic.com/research/long-running-claude
   source_type: blog
@@ -325438,7 +325453,7 @@
     that this paper reports an outcome gate over single skills is correct only for the rollback step; the designer edits up
     to 3 skills per round, so a round accepts or rejects a bundle, not one skill. OVERTURNED as a citable claim: "MemSkill
     beats MemoryOS/A-MEM by 3 to 5 L-J points" is not evidence of a stable ranking, because there are no seeds, the LoCoMo
-    test is about two conversations and the method''s own span-size sweep spans 5.7 points.'
+    test is about two conversations and the method''s own span-size sweep spans 5.7 points. 2026-12-08 M26-POSTCAP-APPLY, DP-J accepted by operator (OP-POSTCAP 2026-11-11): DPF-SRC-078 -> decline. Filed row: Surfaced source LightMem (Fang et al. 2025, cited as the cost baseline; no id resolved) [decline-with-reason]: id unverified, not persisted; a memory-compression baseline with no EPYC consumer beyond Table 3 numbers already recorded. | DPF-SRC-079 -> monitor. Filed row: Surfaced source arXiv 2602.02369 Live-Evo: Online Evolution of Agentic Memory from Continuous Feedback (title resolved) [monitor]: cited as related work by 2604.04323; not in index or in-flight; memory evolution from outcome feedback bears on M-12/UTM-R1 but nothing is gated on it. Flag for operator review.'
   claim_anchors:
   - claim_index: 0
     kind: line-range
@@ -325921,7 +325936,7 @@
     the failure mode: "false lesson propagation" does not appear in this paper, so it belongs to 2605.20023''s own analysis;
     the wave-2 S5 row and the dive-surfaced rationale should not cite STRIATUM-CTF as its origin. OVERTURNED as a citable
     claim: "MCP tool abstraction significantly reduces hallucination" (abstract) is not tested by the ablation, which has
-    no arm without the protocol layer; and "token-efficient scaling law" rests on 77.8 vs 86.7 percent at n=45 with p=0.71.'
+    no arm without the protocol layer; and "token-efficient scaling law" rests on 77.8 vs 86.7 percent at n=45 with p=0.71. 2026-12-08 M26-POSTCAP-APPLY, DP-J accepted by operator (OP-POSTCAP 2026-11-11): DPF-SRC-080 -> decline. Filed row: Surfaced source arXiv 2605.11504 CTFusion: A CTF-based Benchmark for LLM Agent Evaluation (search-result title only) [decline-with-reason]: title seen only in a search result and not opened or id-resolved at the abs page; no EPYC consumer; not persisted.'
   claim_anchors:
   - claim_index: 0
     kind: line-range
@@ -326803,7 +326818,7 @@
     file; the orchestrator''s skill_retriever injects entries by cosine with no load decision, so the loading-rate numbers
     map only to the adoption axis (title echoed or applied), not to a selection stage. OVERTURNED as a citable claim: "pass
     rates approach no-skill baselines" is a statement about Claude only; the other two models sit below baseline by amounts
-    the design cannot resolve.'
+    the design cannot resolve. 2026-12-08 M26-POSTCAP-APPLY, DP-J accepted by operator (OP-POSTCAP 2026-11-11): DPF-SRC-081 -> monitor. Filed row: Surfaced source arXiv 2603.18743 Memento-Skills: Let Agents Design Agents (title resolved) [monitor]: skills as persistent evolving memory; not in index (2 passing mentions only); no gating task, flag for operator review.'
   claim_anchors:
   - claim_index: 0
     kind: line-range
@@ -326924,6 +326939,7 @@
     at wave cap, M5) and as a wave-2 SkillsVote dive-surfaced source; no index entry. Venue: the paper carries a COLM LLM-usage
     disclosure; acceptance not verified.'
 - id: intake-2319
+  dive_corrections: '2026-12-08 M26-POSTCAP-APPLY, DP-J accepted by operator (OP-POSTCAP 2026-11-11): DPF-SRC-083 -> monitor. Filed row: Surfaced source github.com/uservan/100-LongBench (link stated in the paper; not cloned) [post-cap: operator decision (monitor)]: Would cut the LB3 build cost if the trigger fires; unverified.'
   arxiv_id: '2505.19293'
   url: https://arxiv.org/abs/2505.19293
   source_type: paper
@@ -327036,6 +327052,7 @@
     [Stage-4 normalisation 2026-10-21] read_depth not recorded by the dive; PARTIAL assumed (conservative) | Stage-4 second-reader
     pass: 4 anchor(s) re-pointed or removed because the quote did not support the claim it was attached to.'
 - id: intake-2320
+  dive_corrections: '2026-12-08 M26-POSTCAP-APPLY, DP-J accepted by operator (OP-POSTCAP 2026-11-11): DPF-SRC-085 -> monitor. Filed row: Surfaced source AgentDebugX repository https://github.com/AgentDebugX/AgentDebugX (URL stated in the paper) [post-cap: operator decision (monitor; clone-and-read is the ]: Not cloned in this wave; read depth is paper-only. | DPF-SRC-086 -> monitor. Filed row: Surfaced source AgentRx (2602.02475), MAST (Cemri et al.), AgentDebug (Zhu et al. 2025) [post-cap: operator decision (monitor)]: AgentRx is already listed in wave-3 dives; the others have no id captured here (unlocatable-in-wave, provisional).'
   arxiv_id: '2607.18754'
   url: https://arxiv.org/abs/2607.18754
   source_type: paper
@@ -327124,6 +327141,7 @@
     184 Who&When logs with qwen3.5-9b.'
   source_revision: arXiv v1 (21 Jul 2026), HTML sha256 68707a7fe94f76613ecd56de99ef17010f46f7bf3165b62be04ee55d4655c859
 - id: intake-2321
+  dive_corrections: '2026-12-08 M26-POSTCAP-APPLY, DP-J accepted by operator (OP-POSTCAP 2026-11-11): DPF-SRC-087 -> monitor. Filed row: Surfaced source DoVer: Intervention-Driven Auto Debugging for LLM Multi-Agent Systems, arXiv:2512.06749 [monitor (post-cap: operator decision)]: id resolved by the arXiv API 2026-10-21; absent from the index and in-flight entries. Intervention-validated debugging that REFLECT builds on; read it if the replay tier (F1) is approved. | DPF-SRC-088 -> monitor. Filed row: Surfaced source Structure Enables Effective Self-Localization of Errors in LLMs, arXiv:2602.02416 (ICS) [monitor (post-cap: operator decision)]: id resolved; absent. Backtrack-and-resample baseline in REFLECT; relevant only to the replay tier. | DPF-SRC-089 -> monitor. Filed row: Surfaced source TrajAD: Trajectory Anomaly Detection for Trustworthy LLM Agents, arXiv:2602.06443 [monitor (post-cap: operator decision)]: id resolved; absent. A supervised step detector trained on perturbed trajectories; relevant to the AgenTracer-style training row (A6) once a labelled EPYC set exists. | DPF-SRC-090 -> monitor. Filed row: Surfaced source EDGE: Error Dependency Graph-Guided Multi-Error Attribution in Multi-Agent LLM Systems, arXiv:2609.01360 [monitor (post-cap: operator decision)]: id resolved; absent. Distinguishes observed from intervention-validated edges; relevant to the G3 dependency-logging design. | DPF-SRC-091 -> monitor. Filed row: Surfaced source FALAT: Tracing Failures in LLM Agent Trajectories via Dependency-Guided Search, arXiv:2606.00765 [monitor (post-cap: operator decision)]: id resolved; absent. Typed step-dependency search; relevant to G3. | DPF-SRC-092 -> monitor. Filed row: Surfaced source Adaptive Influence Graphs for Failure Attribution in Multi-Agent Systems, arXiv:2608.24361 (AIG) [monitor (post-cap: operator decision)]: id resolved; absent. Richer trace representation improves attribution per GRADE''s related work; relevant to G3. | DPF-SRC-093 -> monitor. Filed row: Surfaced source From Flat Logs to Causal Graphs: Hierarchical Failure Attribution for LLM-based Multi-Agent Systems, arXiv:2602.23701 (CHIEF) [monitor (post-cap: operator decision)]: id resolved; absent. Hierarchical causal graph on Who&When; relevant to G3. | DPF-SRC-094 -> monitor. Filed row: Surfaced source CodeTraceBench (Li et al., 2026a); RUPA (Ma et al., 2026); AEGIS; AgentErrorBench [unlocatable-in-wave (provisional) (post-cap: operator decisi]: named in GRADE or Who&When Pro reference lists but no arXiv id was captured here, so no id or URL is recorded; locate first. CodeTraceBench (access-bearing coding traces with step annotations) is the one GRADE names as a candidate'
   arxiv_id: '2602.02475'
   url: https://arxiv.org/abs/2602.02475
   source_type: paper
@@ -327298,6 +327316,7 @@
     80.2 to 81.7 on Flash, 32.6 to 34.1 on Magentic; cost USD 0.05 per trajectory judge-only vs 0.18 one-shot AgentRx, 81%
     of the extra cost being constraint generation.'
 - id: intake-2322
+  dive_corrections: '2026-12-08 M26-POSTCAP-APPLY, DP-J accepted by operator (OP-POSTCAP 2026-11-11): DPF-SRC-095 -> monitor. Filed row: Surfaced source akitaonrails/llm-coding-benchmark model-forensics/ and lua-forensics/ (relay fingerprinting, tokenizer/stylometry similarity of models; not read) [post-cap: operator decision (monitor)]: Possibly a model-similarity instrument related to the CAPA line (C1); unread, so no claim. | DPF-SRC-096 -> monitor. Filed row: Surfaced source akitaonrails/llm-coding-benchmark results/ per-run ndjson logs (the raw metered planner and cache counters) [post-cap: operator decision (monitor)]: Would let the $4.04 vs $7.00 gap be reconciled exactly; not opened in this wave.'
   arxiv_id: null
   url: https://github.com/akitaonrails/llm-coding-benchmark
   source_type: repo
@@ -327437,6 +327456,7 @@
     on parent_request_id (DCP-14 join) is already specified; the extra work is a cached-prompt-token column so a dropped counter
     is distinguishable from zero (~2 h).'
 - id: intake-2323
+  dive_corrections: '2026-12-08 M26-POSTCAP-APPLY, DP-J accepted by operator (OP-POSTCAP 2026-11-11): DPF-SRC-097 -> monitor. Filed row: Surfaced source model-similarity.github.io / lm-similarity (reference CAPA implementation, URL as printed in the paper header) [post-cap: operator decision (monitor)]: Locator printed in the paper but not fetched or verified in this wave; a ~40-line own implementation (C1) removes any dependency. | DPF-SRC-098 -> monitor. Filed row: Surfaced source Geirhos et al. 2020 error consistency (cited as the base metric) [post-cap: operator decision (monitor)]: Older metric; C1 already reports plain error consistency beside CAPA, so no separate intake needed.'
   arxiv_id: '2502.04313'
   url: https://arxiv.org/abs/2502.04313
   source_type: paper
@@ -327589,6 +327609,7 @@
     training gain is inversely related to supervisor/student similarity (r=-0.85 raw, -0.35 partial); the paper itself states
     causality is not established.'
 - id: intake-2324
+  dive_corrections: '2026-12-08 M26-POSTCAP-APPLY, DP-J accepted by operator (OP-POSTCAP 2026-11-11): DPF-SRC-099 -> monitor. Filed row: Surfaced source Zhang et al. 2025 ''Understanding Individual Agent Importance via Counterfactual Reasoning'' (AAAI 2025, Chen et al.) [post-cap: operator decision (monitor)]: Cited for agent importance; no arXiv id captured, so unlocatable-in-wave (provisional).'
   arxiv_id: '2509.08682'
   url: https://arxiv.org/abs/2509.08682
   source_type: paper
@@ -327678,6 +327699,7 @@
   source_revision: arXiv v1 (10 Sep 2025), HTML sha256 3966a51315fa08d7ab26362956f0aa755fdbaf27fcebe0ebbc4039f037e10c79
   verdict_justification: monitor
 - id: intake-2325
+  dive_corrections: '2026-12-08 M26-POSTCAP-APPLY, DP-J accepted by operator (OP-POSTCAP 2026-11-11): DPF-SRC-100 -> monitor. Filed row: Surfaced source smsharma/clax docs/highl_residual_2026-10-12.md and diags/ (diagnosis write-ups and diagnostic scripts) [post-cap: operator decision (monitor)]: Per-bug diagnosis write-ups of the oracle-bisection procedure; no new mechanism over C4. Not read; do not run the scripts. | DPF-SRC-101 -> monitor. Filed row: Surfaced source ADR documents under clax docs/ (ADR 0003 fit_cl caveat is cited in the changelog) [post-cap: operator decision (monitor)]: Possible source for how decisions with known defects are recorded (strict xfail for a known defect); not read.'
   arxiv_id: null
   url: https://github.com/smsharma/clax
   source_type: repo
@@ -327785,6 +327807,7 @@
     and 261 by a second author (Apr-Oct 2026), 261 with a Claude Co-Authored-By trailer. | derived_actionables_ref: /mnt/raid0/llm/tmp/dive-dpfw4-clax/DIVE.md'
   source_revision: git 99b62fe1dc96af9167fd03cdc6b27a399782fd07 (2026-10-20), 393 commits, first commit 2026-02-07
 - id: intake-2326
+  dive_corrections: '2026-12-08 M26-POSTCAP-APPLY, DP-J accepted by operator (OP-POSTCAP 2026-11-11): DPF-SRC-102 -> monitor. Filed row: Surfaced source arXiv:2603.20218 [post-cap: operator decision (monitor)]: arXiv:2603.20218 | DPF-SRC-103 -> monitor. Filed row: Surfaced source arXiv:2605.15913 [post-cap: operator decision (monitor)]: arXiv:2605.15913'
   arxiv_id: '2609.09768'
   url: https://arxiv.org/abs/2609.09768
   source_type: paper
@@ -327967,6 +327990,7 @@
     "CONFIRMED", "CONFIRMED"]'
   source_revision: arXiv:2609.09768v1 (9 Sep 2026), HTML sha256 c9beabe8d6491c5d657bb46488fc426c0e657a27cc55f6125253b5d7fdb01966
 - id: intake-2327
+  dive_corrections: '2026-12-08 M26-POSTCAP-APPLY, DP-J accepted by operator (OP-POSTCAP 2026-11-11): DPF-SRC-104 -> monitor. Filed row: Surfaced source Ghosal et al. "Does thinking more always help?" (id as printed in the paper reference list, not resolved against its abs page: id unverified) [post-cap: operator decision (monitor)]: Adjacent evidence on wait-token scaling degrading accuracy; not read. | DPF-SRC-105 -> monitor. Filed row: Surfaced source Jiang et al. 2025 reasoning-graph scaffold and Minegishi et al. 2025 (names from related work; ids not resolved) [post-cap: operator decision (monitor)]: Alternative graph extractors; relevant only if E3 triggers and the single-prompt extractor validates poorly.'
   arxiv_id: '2509.19284'
   url: https://arxiv.org/abs/2509.19284
   source_type: paper
@@ -328129,6 +328153,7 @@
     (3) Branch-pruning continuation on llama-server: needs a prefix-edit continuation path (raw /completion with the edited
     thinking prefix, cache_prompt) ~1 day.'
 - id: intake-2328
+  dive_corrections: '2026-12-08 M26-POSTCAP-APPLY, DP-J accepted by operator (OP-POSTCAP 2026-11-11): DPF-SRC-106 -> monitor. Filed row: Surfaced source arXiv:2601.15812 ErrorMap and ErrorAtlas: Charting the Failure Landscape of Large Language Models (abs-page title resolved this pass; id from the Exgentic v2 reference list) [post-cap: operator decision (monitor)]: Source of the failure-category method adapted in E4; absent from the index (URL and id swept). Operator decides whether to ingest. | DPF-SRC-107 -> monitor. Filed row: Surfaced source Exgentic open-source harness and leaderboard (www.exgentic.ai; code and traces released per abstract) [post-cap: operator decision (monitor)]: Duplicates the wave-3 Exgentic dataset entries in part; not fetched. | DPF-SRC-108 -> monitor. Filed row: Surfaced source arXiv Bandel et al. 2026 "Position: agentic systems should be general" (reference [5] in the paper; id not resolved) [post-cap: operator decision (monitor)]: Position paper by the same group; id unverified so none persisted.'
   arxiv_id: '2602.22953'
   url: https://arxiv.org/abs/2602.22953
   source_type: paper
@@ -328393,6 +328418,7 @@
     [Stage-4 normalisation 2026-10-21] Stage-4 second-reader pass: 5 anchor(s) re-pointed or removed because the quote did
     not support the claim it was attached to.'
 - id: intake-2330
+  dive_corrections: '2026-12-08 M26-POSTCAP-APPLY, DP-J accepted by operator (OP-POSTCAP 2026-11-11): DPF-SRC-109 -> monitor. Filed row: Surfaced source guidellm (benchmark tool used as a comparison in inference-perf e2e/utils/guidellm.py; repo not located or read) [post-cap: operator decision (monitor)]: The project''s own parity partner; a second load-generator design to compare if I5 is built. | DPF-SRC-110 -> monitor. Filed row: Surfaced source llm-d-benchmark BR0.2 report schema (llmd-benchmark-report package, docs/br_v0_2.md) [post-cap: operator decision (monitor)]: A standard report schema; only useful if we want report interchange; not read beyond the doc title. | DPF-SRC-111 -> monitor. Filed row: Surfaced source Azure public LLM inference traces (AzurePublicDataset, trace_replay format) [post-cap: operator decision (monitor)]: Timing/size trace for open-loop replay; not fetched.'
   arxiv_id: null
   url: https://github.com/kubernetes-sigs/inference-perf
   source_type: repo
@@ -328554,6 +328580,7 @@
     (4) Client isolation: run the generator under region-lock on cores disjoint from the server''s; wiring ~2 h. Or adopt
     the PATTERNS only and write a 300-line asyncio client; ~2 days.'
 - id: intake-2331
+  dive_corrections: '2026-12-08 M26-POSTCAP-APPLY, DP-J accepted by operator (OP-POSTCAP 2026-11-11): DPF-SRC-112 -> monitor. Filed row: Surfaced source kernelbench.com/hard (live leaderboard named in the card) [post-cap: operator decision (monitor)]: Outcome labels for these runs live here; needed only if B2 shows the traces are useful and an outcome-labelled use is wanted. Not read. | DPF-SRC-113 -> monitor. Filed row: Surfaced source KernelBench (the benchmark family the Hard set derives from) [post-cap: operator decision (monitor)]: Not read. If the B1 port is wanted, the original KernelBench problems are a larger source of PyTorch-level specs; porting cost is the same build cost as B1 per problem set.'
   arxiv_id: null
   url: https://huggingface.co/datasets/Infatoshi/kernelbench-hard-traces
   source_type: repo
@@ -328638,6 +328665,7 @@
     on RTX PRO 6000 Blackwell, H100 PCIe, B200, roofline-graded. | derived_actionables_ref: /mnt/raid0/llm/tmp/dive-dpfw4-kbh-traces/DIVE.md'
   source_revision: HF dataset sha c2c764c8b5a5fdad493592a2fde1055684e0f064 (lastModified 2026-10-18T06:30:15Z)
 - id: intake-2332
+  dive_corrections: '2026-12-08 M26-POSTCAP-APPLY, DP-J accepted by operator (OP-POSTCAP 2026-11-11): DPF-SRC-114 -> monitor. Filed row: Surfaced source MP-Bench dataset / code release [post-cap: operator decision (monitor)]: No URL captured from the text read; unlocatable-in-wave (provisional), no URL persisted. If located, using its 289 logs as a judge-protocol check costs an adapter of about 2 days. | DPF-SRC-115 -> monitor. Filed row: Surfaced source Aegis (Kong et al., 2025) and AgentDiagnose (Ou et al., 2025) [post-cap: operator decision (monitor)]: Cited as benchmarks/tools; no arXiv id captured, so unlocatable-in-wave (provisional).'
   arxiv_id: '2603.25001'
   url: https://arxiv.org/abs/2603.25001
   source_type: paper
@@ -328727,6 +328755,7 @@
     pessimism (near-random step accuracy) comes from the single-label assumption.'
   source_revision: arXiv v1 (26 Mar 2026), HTML sha256 71bc06f376bf67496454858ea6210830134f2e6d608669f569a3d561f0b76bbf
 - id: intake-2333
+  dive_corrections: '2026-12-08 M26-POSTCAP-APPLY, DP-J accepted by operator (OP-POSTCAP 2026-11-11): DPF-SRC-116 -> monitor. Filed row: Surfaced source HF dataset DavydenkoGr/AFTER (link in the paper; not fetched) [post-cap: operator decision (monitor)]: Test bed for PM8; build cost stated there. Not read in this wave. | DPF-SRC-117 -> monitor. Filed row: Surfaced source arXiv 2604.04804 SkillX: Automatically Constructing Skill Knowledge Bases for Agents (title resolved from abs page) [post-cap: operator decision (monitor)]: Skill-bank construction method cited by this paper; not in the index or any in-flight entry; same family as M-11a.'
   arxiv_id: '2606.23127'
   url: https://arxiv.org/abs/2606.23127
   source_type: paper
@@ -328846,6 +328875,7 @@
     [Stage-4 normalisation 2026-10-21] read_depth not recorded by the dive; PARTIAL assumed (conservative) | Stage-4 second-reader
     pass: 3 anchor(s) re-pointed or removed because the quote did not support the claim it was attached to.'
 - id: intake-2334
+  dive_corrections: '2026-12-08 M26-POSTCAP-APPLY, DP-J accepted by operator (OP-POSTCAP 2026-11-11): DPF-SRC-119 -> monitor. Filed row: Surfaced source The arXiv paper linked from the page ("Read the full paper on arXiv"); not located [post-cap: operator decision (monitor)]: Page carries 6 arXiv hrefs with no title attached; unlocatable-in-wave (provisional), no URL persisted. Operator may resolve by title search. | DPF-SRC-120 -> monitor. Filed row: Surfaced source anthropic.com/research "Claude-shaped science" (2026-10-01, listed as related) [post-cap: operator decision (monitor)]: Related article listed on the page; unread, no mechanism known.'
   arxiv_id: null
   url: https://www.anthropic.com/research/designing-efficient-quantum-circuits
   source_type: blog
@@ -329067,6 +329097,7 @@
     all-at-once 55.5, 15.7, 30.3, 33.3. Proxy (no oracle): 62.2, 33.3, 31.0, 66.1, using a plan-anchored verifier with AUROC
     0.68 WTQ, 0.84 GAIA, 0.56 BBM, 0.97 SWE-bench at 2 to 3 LLM calls per trace.'
 - id: intake-2336
+  dive_corrections: '2026-12-08 M26-POSTCAP-APPLY, DP-J accepted by operator (OP-POSTCAP 2026-11-11): DPF-SRC-121 -> monitor. Filed row: Surfaced source SBFL formula family (Ochiai, Tarantula, Jaccard, DStar2, Kulczynski2) [post-cap: operator decision (monitor)]: Classical formulas, no new source needed; Kulczynski2 is the base used here. | DPF-SRC-122 -> monitor. Filed row: Surfaced source Famas tool release (paper says publicly downloadable) [post-cap: operator decision (monitor)]: No URL captured in the paper text read, so unlocatable-in-wave (provisional); no URL persisted. Build cost if wanted: reimplementing from the paper is about a week.'
   arxiv_id: '2509.13782'
   url: https://arxiv.org/abs/2509.13782
   source_type: paper
@@ -329150,6 +329181,7 @@
     Read in full from disk except figures and references. Abs title matches the arXiv API title.'
   source_revision: arXiv v1 (17 Sep 2025), HTML sha256 146efdde95ec52d88bfeac7f8b14294ac0f4f4380ca7cb63630326226f41047c
 - id: intake-2337
+  dive_corrections: '2026-12-08 M26-POSTCAP-APPLY, DP-J accepted by operator (OP-POSTCAP 2026-11-11): DPF-SRC-123 -> monitor. Filed row: Surfaced source github.com/GeniusHTX/SWE-Skills-Bench (repo named in the abstract; not cloned) [post-cap: operator decision (monitor)]: Per-skill results are already in the paper table; SW7 gives the build cost if the trigger fires. Not a decline: the only obstacle is porting the Claude Code scaffold.'
   arxiv_id: '2603.15401'
   url: https://arxiv.org/abs/2603.15401
   source_type: paper
@@ -329285,6 +329317,7 @@
     [Stage-4 normalisation 2026-10-21] read_depth not recorded by the dive; PARTIAL assumed (conservative) | Stage-4 second-reader
     pass: 1 anchor(s) re-pointed or removed because the quote did not support the claim it was attached to.'
 - id: intake-2338
+  dive_corrections: '2026-12-08 M26-POSTCAP-APPLY, DP-J accepted by operator (OP-POSTCAP 2026-11-11): DPF-SRC-124 -> monitor. Filed row: Surfaced source github.com/yayayacc/TIDE (repo named in the paper; not cloned) [post-cap: operator decision (monitor)]: Algorithm 1 is in the paper appendix (TD2 build estimate already assumes a rewrite); the repo would only save about 0.5 day.'
   arxiv_id: '2602.02196'
   url: https://arxiv.org/abs/2602.02196
   source_type: paper
