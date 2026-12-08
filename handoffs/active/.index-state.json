@@ -173,7 +173,7 @@
         "followup_48h": 0,
         "followup_7d": 9,
         "intake_48h": 6,
-        "intake_7d": 12,
+        "intake_7d": 11,
         "open_followup_backed": 8,
         "open_intake_backed": 1,
         "recent_churns": [
@@ -387,7 +387,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
-        "intake_7d": 3,
+        "intake_7d": 2,
         "open_followup_backed": 1,
         "open_intake_backed": 1,
         "recent_churns": [
@@ -484,15 +484,6 @@
             "title": "[inference] Run a bounded A/A determinism and throughput-tax probe of VLLM_BATCH_INVARIANT=1 on \u2026",
             "ts": "2026-12-02T11:23:56+00:00",
             "via": "research(dec02-stage4): file approved Dec 2 brief (50+4 ",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-01",
-            "id": "SHORTROW-HIP-WAVE64-1",
-            "intakes": [],
-            "title": "[inference] Fix C27-r3 sumrows.cu:19-47 bypassing sum_rows_f32_cuda and 32-bit reduce_rows.cuh:2\u2026",
-            "ts": "2026-12-01T12:36:54+00:00",
-            "via": "research(dec01-stage4): file approved Dec 1 brief (56+5 ",
             "window_48h": false
           }
         ]
@@ -1102,7 +1093,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
-        "intake_7d": 1,
+        "intake_7d": 0,
         "open_followup_backed": 2,
         "open_intake_backed": 2,
         "recent_churns": [
@@ -1180,17 +1171,7 @@
           }
         ],
         "recent_followups": [],
-        "recent_intakes": [
-          {
-            "date": "2026-12-01",
-            "id": "PM-WORKTREE-DISK-RECLAIM-1",
-            "intakes": [],
-            "title": "[non-inference] Run a dry-run-first audit and safe cleanup (git worktree remove without --force,\u2026",
-            "ts": "2026-12-01T12:36:54+00:00",
-            "via": "research(dec01-stage4): file approved Dec 1 brief (56+5 ",
-            "window_48h": false
-          }
-        ]
+        "recent_intakes": []
       },
       "last_advanced": "2026-12-08",
       "needs_owner": 2,
@@ -1231,7 +1212,7 @@
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 5,
-        "intake_7d": 8,
+        "intake_7d": 7,
         "open_followup_backed": 4,
         "open_intake_backed": 0,
         "recent_churns": [
@@ -1432,7 +1413,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
-        "intake_7d": 9,
+        "intake_7d": 8,
         "open_followup_backed": 6,
         "open_intake_backed": 9,
         "recent_churns": [
@@ -1784,7 +1765,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
-        "intake_7d": 7,
+        "intake_7d": 6,
         "open_followup_backed": 18,
         "open_intake_backed": 6,
         "recent_churns": [
@@ -1954,7 +1935,7 @@
         "followup_48h": 0,
         "followup_7d": 16,
         "intake_48h": 8,
-        "intake_7d": 20,
+        "intake_7d": 18,
         "open_followup_backed": 67,
         "open_intake_backed": 15,
         "recent_churns": [
@@ -2419,7 +2400,7 @@
         "followup_48h": 0,
         "followup_7d": 9,
         "intake_48h": 3,
-        "intake_7d": 4,
+        "intake_7d": 3,
         "open_followup_backed": 28,
         "open_intake_backed": 10,
         "recent_churns": [
@@ -2570,15 +2551,6 @@
             "ts": "2026-12-06T18:47:49+00:00",
             "via": "research-intake 2026-12-05/06: Stage 4 filing of the app",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-01",
-            "id": "KPF-TOKENCAKE-OFFLOAD-1",
-            "intakes": [],
-            "title": "[non-inference] Replay TokenCake's GDN-hybrid-safe intra-agent tool-stall DDR5 offload (first_fi\u2026",
-            "ts": "2026-12-01T12:36:54+00:00",
-            "via": "research(dec01-stage4): file approved Dec 1 brief (56+5 ",
-            "window_48h": false
           }
         ]
       },
@@ -2834,7 +2806,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
-        "intake_7d": 2,
+        "intake_7d": 1,
         "open_followup_backed": 20,
         "open_intake_backed": 6,
         "recent_churns": [
@@ -2924,15 +2896,6 @@
             "title": "[non-inference] Build a hybrid SQLite FTS5 + dense + reranker raw-log retrieval baseline on `str\u2026",
             "ts": "2026-12-04T12:39:29+00:00",
             "via": "research-intake(dec04-2026): Qwen4-35B-A3B top priority ",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-01",
-            "id": "MEM-DSWAP-BIAS-AUDIT-1",
-            "intakes": [],
-            "title": "[non-inference] Adopt MemT eval_v2.py's dswap/dzero (warn_mode_bias) memory-specificity check in\u2026",
-            "ts": "2026-12-01T12:36:54+00:00",
-            "via": "research(dec01-stage4): file approved Dec 1 brief (56+5 ",
             "window_48h": false
           }
         ]
@@ -3234,7 +3197,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 6,
-        "intake_7d": 11,
+        "intake_7d": 10,
         "open_followup_backed": 8,
         "open_intake_backed": 4,
         "recent_churns": [
@@ -3649,7 +3612,7 @@
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 16,
-        "intake_7d": 26,
+        "intake_7d": 25,
         "open_followup_backed": 3,
         "open_intake_backed": 4,
         "recent_churns": [
@@ -4276,7 +4239,7 @@
       "followup_48h": 0,
       "followup_7d": 2,
       "intake_48h": 0,
-      "intake_7d": 8,
+      "intake_7d": 5,
       "open_followup_backed": 0,
       "open_intake_backed": 0,
       "recent_churns": [
@@ -4411,15 +4374,6 @@
           "title": "[inference] Run a bounded paired ABBA microbenchmark on MI210 gfx90a (C27-r9 273ee24c3 ggml/src/\u2026",
           "ts": "2026-12-02T11:23:56+00:00",
           "via": "research(dec02-stage4): file approved Dec 2 brief (50+4 ",
-          "window_48h": false
-        },
-        {
-          "date": "2026-12-01",
-          "id": "FA-MMA-DEQ-D512-1",
-          "intakes": [],
-          "title": "[inference] Port zero-extra-LDS register-to-LDS Q8_0/Q4_0 KV dequant (#31234 4-thread ds_write_b\u2026",
-          "ts": "2026-12-01T12:36:54+00:00",
-          "via": "research(dec01-stage4): file approved Dec 1 brief (56+5 ",
           "window_48h": false
         }
       ],

@@ -188,8 +188,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-08T12:30:14Z",
-  "head_sha": "aee8819c2bd006251f867b063ef5859ee9a6adc3",
+  "generated_at": "2026-12-08T12:39:59Z",
+  "head_sha": "c120aa8eef7b6537e5027e6b53da5566cd158979",
   "inflow_summary": {
     "churn_48h": 160,
     "churn_7d": 709,
@@ -210,7 +210,7 @@
     "followup_48h": 2,
     "followup_7d": 83,
     "intake_48h": 79,
-    "intake_7d": 151,
+    "intake_7d": 139,
     "retired_churn_48h": [],
     "retired_churn_7d": [
       {
@@ -572,7 +572,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
-        "intake_7d": 2,
+        "intake_7d": 1,
         "open_followup_backed": 20,
         "open_intake_backed": 6,
         "recent_churns": [
@@ -663,15 +663,6 @@
             "ts": "2026-12-04T12:39:29+00:00",
             "via": "research-intake(dec04-2026): Qwen4-35B-A3B top priority ",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-01",
-            "id": "MEM-DSWAP-BIAS-AUDIT-1",
-            "intakes": [],
-            "title": "[non-inference] Adopt MemT eval_v2.py's dswap/dzero (warn_mode_bias) memory-specificity check in\u2026",
-            "ts": "2026-12-01T12:36:54+00:00",
-            "via": "research(dec01-stage4): file approved Dec 1 brief (56+5 ",
-            "window_48h": false
           }
         ]
       },
@@ -735,7 +726,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
-        "intake_7d": 7,
+        "intake_7d": 6,
         "open_followup_backed": 18,
         "open_intake_backed": 6,
         "recent_churns": [
@@ -924,7 +915,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
-        "intake_7d": 3,
+        "intake_7d": 2,
         "open_followup_backed": 1,
         "open_intake_backed": 1,
         "recent_churns": [
@@ -1021,15 +1012,6 @@
             "title": "[inference] Run a bounded A/A determinism and throughput-tax probe of VLLM_BATCH_INVARIANT=1 on \u2026",
             "ts": "2026-12-02T11:23:56+00:00",
             "via": "research(dec02-stage4): file approved Dec 2 brief (50+4 ",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-01",
-            "id": "SHORTROW-HIP-WAVE64-1",
-            "intakes": [],
-            "title": "[inference] Fix C27-r3 sumrows.cu:19-47 bypassing sum_rows_f32_cuda and 32-bit reduce_rows.cuh:2\u2026",
-            "ts": "2026-12-01T12:36:54+00:00",
-            "via": "research(dec01-stage4): file approved Dec 1 brief (56+5 ",
             "window_48h": false
           }
         ]
@@ -1204,7 +1186,7 @@
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 16,
-        "intake_7d": 26,
+        "intake_7d": 25,
         "open_followup_backed": 3,
         "open_intake_backed": 4,
         "recent_churns": [
@@ -1884,7 +1866,7 @@
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 5,
-        "intake_7d": 8,
+        "intake_7d": 7,
         "open_followup_backed": 4,
         "open_intake_backed": 0,
         "recent_churns": [
@@ -2113,7 +2095,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
-        "intake_7d": 9,
+        "intake_7d": 8,
         "open_followup_backed": 6,
         "open_intake_backed": 9,
         "recent_churns": [
@@ -2473,7 +2455,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 6,
-        "intake_7d": 11,
+        "intake_7d": 10,
         "open_followup_backed": 8,
         "open_intake_backed": 4,
         "recent_churns": [
@@ -2661,7 +2643,7 @@
         "followup_48h": 0,
         "followup_7d": 9,
         "intake_48h": 6,
-        "intake_7d": 12,
+        "intake_7d": 11,
         "open_followup_backed": 8,
         "open_intake_backed": 1,
         "recent_churns": [
@@ -4284,7 +4266,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
-        "intake_7d": 1,
+        "intake_7d": 0,
         "open_followup_backed": 2,
         "open_intake_backed": 2,
         "recent_churns": [
@@ -4362,17 +4344,7 @@
           }
         ],
         "recent_followups": [],
-        "recent_intakes": [
-          {
-            "date": "2026-12-01",
-            "id": "PM-WORKTREE-DISK-RECLAIM-1",
-            "intakes": [],
-            "title": "[non-inference] Run a dry-run-first audit and safe cleanup (git worktree remove without --force,\u2026",
-            "ts": "2026-12-01T12:36:54+00:00",
-            "via": "research(dec01-stage4): file approved Dec 1 brief (56+5 ",
-            "window_48h": false
-          }
-        ]
+        "recent_intakes": []
       },
       "last_advanced": "2026-12-08",
       "next_action": "S3 non-inference sweep: PM-AKAUDIT-B1-B14, PM-REAPER-RULES, PM-WORKTREE-DISK-RECLAIM-1, PM-SINGLE-DEPLOY-LOOP, PM-STALE-ROW-SWEEP",
@@ -4626,7 +4598,7 @@
         "followup_48h": 0,
         "followup_7d": 9,
         "intake_48h": 3,
-        "intake_7d": 4,
+        "intake_7d": 3,
         "open_followup_backed": 28,
         "open_intake_backed": 10,
         "recent_churns": [
@@ -4777,15 +4749,6 @@
             "ts": "2026-12-06T18:47:49+00:00",
             "via": "research-intake 2026-12-05/06: Stage 4 filing of the app",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-01",
-            "id": "KPF-TOKENCAKE-OFFLOAD-1",
-            "intakes": [],
-            "title": "[non-inference] Replay TokenCake's GDN-hybrid-safe intra-agent tool-stall DDR5 offload (first_fi\u2026",
-            "ts": "2026-12-01T12:36:54+00:00",
-            "via": "research(dec01-stage4): file approved Dec 1 brief (56+5 ",
-            "window_48h": false
           }
         ]
       },
@@ -4851,7 +4814,7 @@
         "followup_48h": 0,
         "followup_7d": 16,
         "intake_48h": 8,
-        "intake_7d": 20,
+        "intake_7d": 18,
         "open_followup_backed": 67,
         "open_intake_backed": 15,
         "recent_churns": [
