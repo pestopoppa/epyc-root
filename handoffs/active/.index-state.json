@@ -1584,7 +1584,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 12,
-        "churn_7d": 51,
+        "churn_7d": 44,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
@@ -1593,12 +1593,12 @@
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 6,
-          "ticked": 45,
+          "removed_declined": 5,
+          "ticked": 39,
           "transferred_folded": 0
         },
         "closed_48h": 9,
-        "closed_7d": 45,
+        "closed_7d": 39,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 6,
@@ -2144,7 +2144,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 15,
-        "churn_7d": 26,
+        "churn_7d": 24,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2154,11 +2154,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 24,
+          "ticked": 22,
           "transferred_folded": 0
         },
         "closed_48h": 15,
-        "closed_7d": 24,
+        "closed_7d": 22,
         "followup_48h": 0,
         "followup_7d": 4,
         "intake_48h": 11,
@@ -2391,7 +2391,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 14,
-        "churn_7d": 73,
+        "churn_7d": 72,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2401,11 +2401,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 11,
-          "ticked": 53,
+          "ticked": 52,
           "transferred_folded": 9
         },
         "closed_48h": 14,
-        "closed_7d": 53,
+        "closed_7d": 52,
         "followup_48h": 0,
         "followup_7d": 9,
         "intake_48h": 3,
@@ -3603,7 +3603,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 26,
-        "churn_7d": 51,
+        "churn_7d": 50,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 6,
@@ -3613,11 +3613,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 9,
-          "ticked": 37,
+          "ticked": 36,
           "transferred_folded": 5
         },
         "closed_48h": 15,
-        "closed_7d": 37,
+        "closed_7d": 36,
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 16,
