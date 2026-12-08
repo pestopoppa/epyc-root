@@ -593151,6 +593151,9 @@
   dive_corrections:
   - '2026-12-08: Confirmed chunker/converter mechanism; narrowed the headline to TPM on trained small models and separated
     teacher-forced quality from RecGen.'
+  - '2026-12-08 Addendum + Wave-4 w4a (opus): personal non-commercial use lifts license restriction; target Qwen3.8-27B
+    16 full-attn layers only (post-prefill cache rewrite via 379bf8695 per-cell bias; est. 12-32 Colab G4-h) gated on
+    EA-POOL-SCREEN + offline Lux pooling screen.'
   reader_should_conclude: Low-rate global state can reduce MI210 HBM and Zen 5 DRAM traffic. A frozen-model retrofit
     needs separate quality evidence; paper TPM is not an EPYC speed forecast.
 - id: intake-3715
@@ -593168,7 +593171,7 @@
   relevance: high
   discovered_via: input
   expanded_from: null
-  verdict: worth_investigating
+  verdict: adopt_component
   ingested_date: '2026-12-08'
   verification: dive-verified
   credibility_score: 3
@@ -593323,6 +593326,9 @@
     full license remains absent from fetched evidence.'
   - '2026-12-08: Confirmed that raw restoration is essential, and NVIDIA README results do not validate MI210 or Zen
     5 performance.'
+  - '2026-12-08 Addendum + Wave-4 w4a (opus, Lux@797e992c2): personal non-commercial use allows full code reuse; adopt
+    KV pooling math + trainer. Code audit found 1M run re-inserts 512 retrieved tokens (no retrieval-only control), adds
+    ~32 GiB host RAM, and appears to drop hybrid GDN state between calls.'
   reader_should_conclude: Treat Lux as a design and ablation lead for MI210/Zen 5 tiered context. The source does not
     establish a permissive component or a compression-only quality success.
 - id: intake-3716
@@ -593337,10 +593343,10 @@
   - context_management
   - tool_implementation
   novelty: medium
-  relevance: high
+  relevance: medium
   discovered_via: input
   expanded_from: null
-  verdict: worth_investigating
+  verdict: adopt_patterns
   ingested_date: '2026-12-08'
   verification: dive-verified
   credibility_score: 3
@@ -593489,6 +593495,9 @@
   dive_corrections:
   - '2026-12-08: Confirmed byte-preserving bundling and calibration; narrowed licensing to README statements, not an
     audit of the absent LICENSE body.'
+  - '2026-12-08 Addendum + Wave-4 w4a (opus, PHOTON-Rebuilt@efd1df053): personal non-commercial use allows full code
+    reuse; standalone program linking stock llama.cpp@527b671 (no llama.cpp diff), pools token embeddings + text copy-back
+    rather than KV compression; ~3-5d estimate, optional recall-only vs latent+recall shim.'
   reader_should_conclude: Bundle preservation is useful on MI210 and Zen 5, but calibration and quality validation determine
     adoption value. Noncommercial/no-fee restrictions require exact-text review before code reuse.
 - id: intake-3717
@@ -594888,7 +594897,7 @@
   categories:
   - training_distillation
   novelty: medium
-  relevance: low
+  relevance: medium
   discovered_via: input
   expanded_from: null
   verdict: worth_investigating
@@ -595033,6 +595042,9 @@
     note: Selector is only moderately accurate.
   dive_corrections:
   - '2026-12-08: numbers confirmed as reported; robustness narrowed to the three-seed core comparison.'
+  - '2026-12-08 Addendum + Wave-4 w4b (gpt-6.1-sol): 2026-11-24 training deferral lifted for Colab Ultra 20x jobs; CD-OPD
+    reclassified as conditional Colab distillation pilot (rank #7, est. 16-32 G4-h) downstream of DF2-FT-1/FlashHead/DF2-BLOCK16/DWC,
+    retaining 56.8% top-1 causal selector precision caveat.'
   reader_should_conclude: A selection rule for where to distill, not a rollout accelerator like DWC or STOP-D; nothing
     to run while training is blocked.
 - id: intake-3728
@@ -595045,10 +595057,10 @@
   categories:
   - tool_implementation
   novelty: low
-  relevance: low
+  relevance: high
   discovered_via: input
   expanded_from: null
-  verdict: not_applicable
+  verdict: adopt_component
   ingested_date: '2026-12-08'
   verification: dive-verified
   credibility_score: 4
@@ -595156,6 +595168,9 @@
     note: Conflicts with the table; confirm at checkout.
   dive_corrections:
   - '2026-12-08: tier-unit conflict found. Resource note only, not a plan.'
+  - '2026-12-08 Addendum + Wave-4 w4b: Operator confirmed Google AI Ultra 20x (2,000 Colab units/mo + $100/mo Cloud credit;
+    NVIDIA/CUDA only, 24h session cap); lifts 2026-11-24 training deferral for Colab jobs (local MI210/EPYC training
+    stays deferred; Qwen4 own-harness RL stays blocked by HARNESS-ADAPTER-LOCAL-PILOT-1 NO_GO).'
   reader_should_conclude: A resource note, not an active plan; CUDA/TPU cloud runtimes give no gfx90a evidence.
 - id: intake-3729
   arxiv_id: null
@@ -595167,10 +595182,10 @@
   categories:
   - tool_implementation
   novelty: low
-  relevance: low
+  relevance: high
   discovered_via: input
   expanded_from: null
-  verdict: not_applicable
+  verdict: adopt_patterns
   ingested_date: '2026-12-08'
   verification: dive-verified
   credibility_score: 2
@@ -595280,6 +595295,8 @@
     note: Approximate, single author.
   dive_corrections:
   - '2026-12-08: ''10 days uninterrupted'' does not hold (24 h cap). Resource note only.'
+  - '2026-12-08 Addendum + Wave-4 w4b: Planning envelope adopted (~180-220 RTX PRO 6000 / G4 GPU-h or ~110 H100 GPU-h/mo,
+    mutually exclusive; 24h checkpoint/resume mandatory; measure real unit burn).'
   reader_should_conclude: Useful burn-rate estimates if cloud compute is ever approved; not a plan today.
 - id: intake-3730
   arxiv_id: null
@@ -595428,7 +595445,7 @@
   - training_distillation
   - context_management
   novelty: medium
-  relevance: high
+  relevance: medium
   discovered_via: input
   expanded_from: null
   verdict: worth_investigating
@@ -595481,6 +595498,8 @@
   dive_corrections:
   - '2026-12-08: Retained stage1-unverified/PARTIAL, empty claim anchors and exact raw locator note; did not upgrade
     screenshot-derived claims.'
+  - '2026-12-08 Addendum + Wave-4 w4a/w4b: stays stage1-unverified (no published code/data; numbers not quoted as proof),
+    mapped to Colab-trained frozen Qwen3.8-27B learned KV compressor pilot gated on offline Lux pooling screen.'
   reader_should_conclude: The learned sidecar is a promising MI210/Zen 5 KV-bandwidth probe, conditional on independent
     quality and total-traffic validation. The inline digest cannot establish the reported speed or parity.
   integration_disposition: awaiting_dive

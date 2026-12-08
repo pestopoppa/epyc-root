@@ -1,7 +1,7 @@
 {
   "session_id": "dec08-2026-morning-brief",
   "started_at": "2026-12-08T08:36:13Z",
-  "last_checkpoint": "2026-12-08T09:17:00Z",
+  "last_checkpoint": "2026-12-08T09:44:00Z",
   "phase": "stage3",
   "stage": "stage3",
   "lane_head": "204d5bb540ca46a5484b8304b159790418ef9de5",
@@ -145,7 +145,7 @@
       "verbatim": "Value: INF-59 long-context; audit our HC fusions for the same write-overlap class; licences bar code reuse.",
       "disposition": "planned",
       "plan_ref": "P2",
-      "reason": "Read-only audit found existing overlap guards in local HC paths; planned adversarial >2K ubatch overlap regression under P2 and closed Lux/PHOTON Rebuilt under K3."
+      "reason": "Superseded in part by Addendum seq 11 (non-commercial licenses permit personal reuse -> P4); Basalt v0.7.1 HC overlap regression retained under P2."
     },
     {
       "seq": 7,
@@ -154,7 +154,7 @@
       "verbatim": "Value: refine epyc-root /research-intake — (i) three framing questions at the head of each Stage 2 dive brief; (ii) allow a second, deeper dive on the top-ranked intake before Literature Expansion on others; (iii) rename the dive-surfaced list to 'parked tangents', not auto-expanded; (iv) cap preliminary actionables at 3 per dive; (v) a 'drop half the directions' check on the Stage 3 plan; (vi) hot-path explanation in dive reports. Treat as proposals for the operator.",
       "disposition": "planned",
       "plan_ref": "P8",
-      "reason": "Grounded against actual research-depth/SKILL.md (intake-3738) and staged as explicit operator-decision box OP-RESEARCH-INTAKE-DEPTH-REFINEMENTS-1 under P8."
+      "reason": "Superseded by Addendum seq 12: replaced with the 4 balanced refinements preserving full Literature Expansion breadth under P8; non-expanded 'parked tangents' withdrawn."
     },
     {
       "seq": 8,
@@ -163,7 +163,7 @@
       "verbatim": "Value: deferred training (DF2-FT-1 21-30 MI210-h estimate, DF2-BLOCK16, a FlashHead-style cluster fit); blocked by the 2026-11-24 'no training until kernel parity' ruling and HARNESS-ADAPTER-LOCAL-PILOT-1 NO_GO; record as a resource note, not a plan.",
       "disposition": "context-only",
       "plan_ref": null,
-      "reason": "Recorded intake-3728/3729 strictly as a deferred resource note under K4 with zero active training tasks."
+      "reason": "Superseded by Addendum seq 10: 2026-11-24 training deferral LIFTED for Colab Ultra 20x jobs -> P9 & P4; local MI210/EPYC training stays deferred and Qwen4 own-harness RL stays blocked under K4."
     },
     {
       "seq": 9,
@@ -173,16 +173,44 @@
       "disposition": "declined",
       "plan_ref": null,
       "reason": "SmallTide follow-up (intake-3732 + intake-3634 re-encounter) declined under K5; article body unreadable and local phase-sampler arms closed DROP."
+    },
+    {
+      "seq": 10,
+      "stage": 3,
+      "ts": "2026-12-08T09:30:16Z",
+      "verbatim": "1. TRAINING DEFERRAL LIFTED FOR COLAB (operator decision, 2026-12-08): Google AI Ultra 20x (~180-220 RTX PRO 6000 / G4 GPU-hours or ~110 H100 GPU-hours + $100/month Google Cloud credit); 2026-11-24 ruling lifted for Colab jobs; seed ranked Colab training backlog (DF2-FT-1, DF2-BLOCK16, FlashHead cluster fit, PHOTON learned KV compressor); Qwen4 own-harness RL stays blocked by HARNESS-ADAPTER-LOCAL-PILOT-1 NO_GO (-8.00 pp).",
+      "disposition": "planned",
+      "plan_ref": "P9",
+      "reason": "Re-evaluated all 17 training/distillation/drafter items in Wave-4 w4b-colab-training-reeval.md; seeded P9 (4 Colab tasks + P4 PHOTON 27B KV compressor) against ~200 G4-h/mo pool while keeping own-harness RL blocked under K4 and local MI210/EPYC training deferred."
+    },
+    {
+      "seq": 11,
+      "stage": 3,
+      "ts": "2026-12-08T09:30:16Z",
+      "verbatim": "2. PHOTON FAMILY CORRECTION: This project is 100% personal, non-commercial use. The non-commercial licences on Lux/PHOTON-R and PHOTON Rebuilt do NOT restrict this use. Treat both as fully usable, forkable and portable code. Evaluate PHOTON Rebuilt GGUF-to-.photon, Lux CPU-first baseline, and Colab-trained learned KV compressor.",
+      "disposition": "planned",
+      "plan_ref": "P4",
+      "reason": "Cloned & audited Lux@797e992c2 and PHOTON-Rebuilt@efd1df053 in Wave-4 w4a (opus); upgraded intake-3715 -> adopt_component and intake-3716 -> adopt_patterns; removed all license-based closures from K3 and added INF59-LUX-KV-POOLING-OFFLINE-SCREEN-1 + COLAB-PHOTON-KV-COMPRESSOR-27B-1 to P4."
+    },
+    {
+      "seq": 12,
+      "stage": 3,
+      "ts": "2026-12-08T09:30:16Z",
+      "verbatim": "3. RESEARCH-DEPTH SKILL: BALANCED REFINEMENT ONLY: Do NOT reduce Literature Expansion, auto-expansion of dive-surfaced sources, or the number of Stage 2 sweeps. Acceptable refinements: (i) 3 framing questions, (ii) additional deeper pass on top 1-2 ranked intakes after normal sweeps, (iii) auto-expanded dive-surfaced sources ranked & labelled 'tangent', (iv) 'half the directions' check on Stage-3 actionables only. Withdrawn: non-expanded 'parked tangents'.",
+      "disposition": "planned",
+      "plan_ref": "P8",
+      "reason": "Replaced OP-RESEARCH-INTAKE-DEPTH-REFINEMENTS-1 with the exact 4 balanced refinements preserving full breadth/4-wave auto-expansion, explicitly recording 'parked tangents' and breadth-reducing variants as withdrawn."
     }
   ],
   "actionable_ledger": [],
   "state": {
-    "wave_count": 3,
+    "wave_count": 4,
     "new_entries": 75,
     "dive_verified": 70,
     "dive_overturned": 1,
     "stage1_unverified": 4,
     "raw_anchor_marks": 248,
-    "plan_file": "research/deep-dives/intake-20261208-dec8/stage3-plan.md"
+    "plan_file": "research/deep-dives/intake-20261208-dec8/stage3-plan.md",
+    "addendum_applied": true
   }
 }

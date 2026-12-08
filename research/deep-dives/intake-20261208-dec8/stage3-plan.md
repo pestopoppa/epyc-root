@@ -1,31 +1,41 @@
-# Research Intake Stage-3 Plan — Dec 8, 2026 Morning Brief (`intake-3682..intake-3756`)
+# Research Intake Stage-3 Plan (Addendum-Amended) — Dec 8, 2026 Morning Brief (`intake-3682..intake-3756`)
 
-- **Session ID:** `dec08-2026-morning-brief` | **Date:** `2026-12-08` | **Lane HEAD:** `204d5bb540ca46a5484b8304b159790418ef9de5`
-- **Corpus processed:** `58` submitted sources (`52` new `intake-3682..intake-3733` + `6` KB re-encounters: `intake-3530`, `intake-3349`, `intake-2652`, `intake-2563`, `intake-3634`, `intake-1113`) + `16` Wave-2 expansions (`intake-3734..intake-3749`) + `7` Wave-3 expansions (`intake-3750..intake-3756`) = **`75` new entries** (`70` `dive-verified`, `1` `dive-overturned`, `4` `stage1-unverified` [3 inline + 1 PDF-only `intake-3743`]).
-- **Raw-anchor verification:** `248/248` new claim anchors verified and stamped (`validate_intake.sh --check-anchors --write-marks` exit `0`, `0` missing/unavailable).
-- **Subagent count by model (Stages 1–2):** `4 × opus` (`D01`, `D03`, `D07`, `w2b`), `7 × sonnet` (`D04`, `D06`, `D08`, `D09`, `D11`, `w2c`, `w3a`), `3 × gpt-6.1-sol` (`D02`, `D10`, `w2a`), `4 × gpt-6.1-terra` (`D05`, `D12`, `w2d`, `w3b`), `1 × haiku` (per-claim second-reader entailment audit) = **19 workers total**.
-- **Stage-3 guardrail:** ZERO unverified metrics from `stage1-unverified` entries (`intake-3731`, `intake-3732`, `intake-3733`, `intake-3743`) are quoted as justification below. ZERO handoffs have been edited (`git status handoffs/` clean).
+- **Session ID:** `dec08-2026-morning-brief` | **Date:** `2026-12-08` | **Lane HEAD:** `204d5bb540ca46a5484b8304b159790418ef9de5` | **Amended:** `2026-12-08 Addendum (#1 Colab training lifted, #2 PHOTON/Lux non-commercial code reuse, #3 balanced research-depth refinements)`
+- **Corpus processed (4 Stage-2 sweeps):** `58` submitted sources (`52` new `intake-3682..intake-3733` + `6` KB re-encounters: `intake-3530`, `intake-3349`, `intake-2652`, `intake-2563`, `intake-3634`, `intake-1113`) + `16` Wave-2 expansions (`intake-3734..intake-3749`) + `7` Wave-3 expansions (`intake-3750..intake-3756`) + Wave-4 Addendum code/Colab re-audits (`w4a`, `w4b`) = **`75` new entries** (`70` `dive-verified`, `1` `dive-overturned`, `4` `stage1-unverified` [3 inline + 1 PDF-only `intake-3743`]).
+- **Raw-anchor verification:** `248/248` new claim anchors verified and stamped (`validate_intake.sh --check-anchors` exit `0`).
+- **Subagent count by model (Stages 1–2, Waves 1–4):** `5 × opus` (`D01`, `D03`, `D07`, `w2b`, `w4a`), `7 × sonnet` (`D04`, `D06`, `D08`, `D09`, `D11`, `w2c`, `w3a`), `4 × gpt-6.1-sol` (`D02`, `D10`, `w2a`, `w4b`), `4 × gpt-6.1-terra` (`D05`, `D12`, `w2d`, `w3b`), `1 × haiku` (second-reader entailment audit) = **21 workers total**.
+- **Stage-3 guardrail:** ZERO unverified metrics from `stage1-unverified` entries (`intake-3731`, `intake-3732`, `intake-3733`, `intake-3743`) are relied upon as proof. ZERO handoffs have been edited (`git status handoffs/` clean).
 
-## Executive Summary & Action Architecture (8 Packets, 18 Boxes, 3 Monitors, 6 Closures)
+## Executive Summary & Action Architecture (9 Packets, 24 Boxes, 4 Monitors, 6 Closures)
 
 | Packet | Owner Handoff | Boxes | Core Decision / Deliverable |
 |---|---|---|---|
 | P1 | `speculative-decoding.md` (`INF-50`) | `QWEN4-MTP-1207-BENCH-1`, `QWEN4-DFLASH-TAP-SOURCE-1`, `QWEN4-FLASHHEAD-OFFLINE-SCREEN-1` | Benchmark `1207` MTP Q8_0 (`26cf4dec…`) alongside pinned pre-1207 `665a2bdf…`; add `mean`/`attn_mix` tap selector in `qwen4exp.cpp`; offline FlashHead containment screen. |
 | P2 | `quantization-and-low-bit.md` (`INF-80`) + `kernel-champion-and-promotion.md` (`INF-65`) | `HIP-Q2-0-PLACEMENT-AUDIT-1`, `QWEN4-HC-OVERLAP-AND-ALLOC-GUARD-1`, `KLD-LONG-HORIZON-2K-DRIFT-GATE-1`, `QWEN4-LMHEAD-CS-AND-PLE-PROBE-1` | Confirm whether missing HIP `Q2_0` pushed 6.59 GiB of `GSQ-IQ3_XXS` to CPU (confounding Dec 7 MI210 run); add >2K HC-overlap + all-NaN + `#34030` guards; test 2,048-tok KLD drift; screen Cauchy-Schwarz `lm_head` + PLE placement. |
 | P3 | `deepseek-v41-flash-evaluation.md` (`INF-77`) | `C24-CPUSHARE-IDLE-GAP-AND-SYNC-PROBE-1` | Cheap idle-gap + sync-us control on `C24-MOE-CACHE-CPUSHARE-SMOKE` (close uncore/sync hypothesis if `<1.05x` and `<15.5 us/layer`). |
-| P4 | `long-context-program.md` (`INF-59`) | `KVQ-SEALKV-BLOCK-MEAN-OFFSET-PROBE-1`, `INF59-AGGREGATION-AND-NONTERM-GATE-1` | Offline SealKV across-token block-mean offset probe (no LUT kernel); add Jet-QSparse aggregation + non-termination metrics & post-`EA-POOL-SCREEN` MEMENTO pre-registration. |
+| P4 | `long-context-program.md` (`INF-59`) | `KVQ-SEALKV-BLOCK-MEAN-OFFSET-PROBE-1`, `INF59-AGGREGATION-AND-NONTERM-GATE-1`, `INF59-LUX-KV-POOLING-OFFLINE-SCREEN-1`, `COLAB-PHOTON-KV-COMPRESSOR-27B-1` | SealKV block-mean offset probe; Jet-QSparse aggregation + non-termination gate; **Addendum #2:** Lux@797e992c2 offline KV pooling + PHOTON-Rebuilt recall-only control gating Colab-trained Qwen3.8-27B 16-layer KV compressor (est. 12-32 G4-h). |
 | P5 | `speculative-decoding.md` (`INF-50`) | `SPEC-WIDTH-468-AND-DETREND-PROBE-1`, `SPEC-SPLICE-AND-BANDIT-OFFLINE-REPLAY-1` | MI210 width `{4,6,8}` plateau probe around verified `mmvq.cu:727` `4->5` crossover + SPIRIT de-trending for `CAFE-3`; offline Zen 5 replay for Splice + BanditSpec UCB. |
 | P6 | `speech-and-multimodal.md` (`INF-79`) + `eval-tower-program.md` (`EVL-14`) | `STT-TSTT-PARAKEET-ZEN5-PARITY-1`, `EVL14-JUDGE-ORDER-SWAP-AUDIT-1` | Zen 5 `tstt`/Parakeet-110M parity vs local `parakeet.cpp` (with TDT duration-0 guards) & MI210 `whisper.cpp`; add randomized order-swap + tie retention to pairwise EVL-14 judges. |
 | P7 | `routing-program.md` (`RTG-09`) + `eval-tower-program.md` (`EVL-14`) | `RTG09-RM3-POOL-BEST-AND-SHUFFLE-CONTROL-1`, `EVL14-SKILL-AB-SIMPLE-REWRITE-CONTROL-1` | Offline RouteMatrix best-in-pool + shuffle baselines for RM-3/RC-6a; SkillsBench paired no-skill/original/simple-rewrite baseline contract. |
-| P8 | `speculative-decoding.md` (`INF-50`) + `reviewer-control-plane.md` (`REV-02`) | `OP-ABLITERATION-GLP-K1-EXCEPTION-1`, `OP-RESEARCH-INTAKE-DEPTH-REFINEMENTS-1` | Operator rulings on (1) Dec 7 `K1` exception for isolated tool-free GLP hook (`OBLITERATED` swap already declined under K1) and (2) 6 `research-depth` `/research-intake` refinements. |
+| P8 | `speculative-decoding.md` (`INF-50`) + `reviewer-control-plane.md` (`REV-02`) | `OP-ABLITERATION-GLP-K1-EXCEPTION-1`, `OP-RESEARCH-INTAKE-DEPTH-REFINEMENTS-1` | Operator rulings on (1) Dec 7 `K1` exception for isolated tool-free GLP hook (`OBLITERATED` swap already declined under K1) and (2) **Addendum #3:** 4 balanced `research-depth` refinements (preserving full Literature Expansion breadth; 'parked tangents' withdrawn). |
+| P9 | `speculative-decoding.md` (`INF-50`) | `COLAB-DF2-FT1-REALIGN-PILOT-1`, `COLAB-DF2-BLOCK16-SWEEP-1`, `COLAB-FLASHHEAD-QWEN4-CLUSTER-FIT-1`, `COLAB-DISTILL-DWC-CDOPD-PILOT-1` | **Addendum #1:** Ranked Google AI Ultra 20x Colab training backlog (~200 G4-h/mo + $100/mo Cloud credit; 24h checkpoint/resume; NVIDIA/CUDA only; returns GGUF/safetensors for local MI210/Zen 5 KLD/acceptance/tok-s gates). Own-harness RL stays blocked under K4. |
+
+## Ranked Colab Ultra 20x Training Backlog (~200 G4 GPU-h / ~110 H100 GPU-h Monthly Pool + $100/mo Cloud Credit)
+
+| Rank | Item / Box | Colab Fit | Est. G4 GPU-h (Estimate) | Returning Local Artifact | Local MI210 / Zen 5 Validation Gate |
+|---|---|---|---|---|---|
+| 1 | `COLAB-DF2-FT1-REALIGN-PILOT-1` (`DF2-FT-1`) | YES | 8–16 h pilot / 21–30 h full + regen | `df2-ft1-*-Q8_0.gguf` | KLD <= 0.005, `:8083` temp-1 acceptance lift vs `0.29–0.39`, paired ABBA tok/s |
+| 2 | `COLAB-FLASHHEAD-QWEN4-CLUSTER-FIT-1` | YES (after P1 offline screen) | 2–6 h | `qwen4-mtp-clusters.safetensors` | Zen 5 + MI210 draft acceptance & tok/s vs top-65536 / 248k (verify head exact) |
+| 3 | `COLAB-DF2-BLOCK16-SWEEP-1` (`DF2-BLOCK16`) | CONDITIONAL | ~1 h first sweep / 16–32 h full | `df2-block16-Q8_0.gguf` | Local MI210/Zen 5 `dflash.block_size=16` acceptance, KLD, paired ABBA tok/s |
+| 4 | `COLAB-PHOTON-KV-COMPRESSOR-27B-1` (P4) | CONDITIONAL (after Lux offline screen) | 12–32 h | `qwen-kv-compressor.safetensors` | Local `Qwen3.8-27B` post-prefill cache rewrite (`379bf8695` bias): KLD, LongBench/RULER, 32K/256K decode tok/s |
+| 5 | `COLAB-DISTILL-DWC-CDOPD-PILOT-1` (`DWC` vs `CD-OPD`) | CONDITIONAL | 8–16 h (`DWC`) / 16–32 h (`CD-OPD`) | `student-{dwc,cdopd}-Q8_0.gguf` | Local Zen 5/MI210 KLD, acceptance, held-out benchmark delta (noting CD-OPD 56.8% selector) |
+| 6 | `Splice Training` SFT/LoRA (`M4`) | CONDITIONAL (gated on P5 replay) | 4–12 h | `editor-splice-merged-Q8_0.gguf` | Deferred to `M4` until P5 offline replay beats tuned n-gram |
+| 7 | `LoopD` / `LoopAhead` drafters (`M1`) | CONDITIONAL (gated on K0 looped model) | 8–24 h | `loop{d,ahead}.safetensors` | Deferred to `M1` until a looped backbone clears local K0 accuracy parity |
+| — | `Qwen4 own-harness RL` (`K4`) | **BLOCKED** | (~6.76 h for 120 steps) | None | **BLOCKED** by `HARNESS-ADAPTER-LOCAL-PILOT-1 NO_GO` (`-8.00 pp`) |
 
 ## Per-Claim Second-Reader Entailment Audit (`haiku`, 248 Anchors)
 - **Summary:** `total_anchors=248`, `yes=181`, `partial=64`, `no=3`.
-- **Disagreements surfaced to operator (none auto-overturned; disputed numbers excluded from plan claims):**
-  1. `intake-3703` ci1 (`NO`): anchor covers vLLM site rather than 34.0% vs 3.8% retraction — retraction noted in prose only, not cited as metric.
-  2. `intake-3722` ci1 (`NO`): anchor matched claim 2's shuffle control (misindexed `claim_index`) — RouteMatrix shuffle control itself is verified.
-  3. `intake-3741` ci3 (`NO`): Bonsai 1.8–3.9x figure absent from quote — excluded from plan; only the local `Q2_0` HIP code-read finding and Zen 5 layout math are used.
-  4. Notable `PARTIAL`s (`intake-3744` ci1 scale, `intake-3726` ci0 rounding `21.35% vs 21.2%`, `intake-3734` ci2 key name `dflash_config.feature_source`, `intake-3714` ci2 `sufficient` vs `requires`, `intake-3710` ci3 24 GiB vs KV budget): none relied upon as exact decision thresholds in P1–P8.
+- **Disagreements surfaced to operator (none auto-overturned; disputed figures excluded from plan):** `intake-3703 ci1` (NO), `intake-3722 ci1` (NO, misindexed shuffle anchor), `intake-3741 ci3` (NO, Bonsai 1.8–3.9x absent from quote), plus 5 noted `PARTIAL`s (`3744 ci1`, `3726 ci0`, `3734 ci2`, `3714 ci2`, `3710 ci3`).
 
 ## Proposed Handoff Boxes & Compiled Brief Specs (Stage 4 applies via `handoff_box.py add --brief`)
 
@@ -174,25 +184,74 @@
 
 ### `OP-RESEARCH-INTAKE-DEPTH-REFINEMENTS-1` (`P8` -> `handoffs/active/reviewer-control-plane.md` :: `reviewer-escalation-and-human-gate-policy`)
 ```markdown
-- [ ] **OP-RESEARCH-INTAKE-DEPTH-REFINEMENTS-1** [operator-decision] Operator selects which of the 6 research-depth / hot-path refinements (3 framing questions per dive, optional 2nd deep pass on top intake before expanding others, rename dive-surfaced list to 'parked tangents', cap preliminary actionables at 3/dive, 'drop half the directions' Stage-3 check, hot-path explanation in dive reports) to adopt into .claude/skills/research-intake/SKILL.md.
-      · done when: Operator selection recorded for all 6 proposals and approved edits applied to .claude/skills/research-intake/SKILL.md (or declined).
+- [ ] **OP-RESEARCH-INTAKE-DEPTH-REFINEMENTS-1** [operator-decision] Operator selects which of the 4 balanced research-depth refinements to adopt into .claude/skills/research-intake/SKILL.md while preserving full Literature Expansion breadth and 4-wave auto-expansion: (i) open every Stage-2 dive brief with 3 framing questions (one idea / its edge / single result that would move it); (ii) run an ADDITIONAL deeper pass on the top 1-2 ranked intakes after normal sweeps (never replacing breadth); (iii) continue auto-expanding dive-surfaced sources but rank and label tangents as 'tangent' so they feed the KB without steering the plan; (iv) apply 'would it say more with half the directions?' only to Stage-3 actionables, never to ingestion/expansion. (Withdrawn: non-expanded 'parked tangents' and any depth-first variant replacing breadth.)
+      · done when: Operator selection recorded for all 4 balanced refinements and approved edits applied to .claude/skills/research-intake/SKILL.md (or declined).
       · gate: none        · inputs: `research/deep-dives/intake-20261208-dec8/d12-governance-eval-rigor-harness.md research/deep-dives/intake-20261208-dec8/w2a-prs-and-gufo.md`
 ```
-- **Brief `--where`:** `epyc-root:.claude/skills/research-intake/SKILL.md` | **Brief `--acceptance`:** `Operator ruling recorded for all 6 proposals.`
+- **Brief `--where`:** `epyc-root:.claude/skills/research-intake/SKILL.md` | **Brief `--acceptance`:** `Operator ruling recorded for all 4 balanced refinements.`
 
-## Closures & Monitors (`K1`–`K6`, `M1`–`M3`, Zero Active Checkboxes)
+### `INF59-LUX-KV-POOLING-OFFLINE-SCREEN-1` (`P4` -> `handoffs/active/long-context-program.md` :: `attention-matching-kv-compaction`)
+```markdown
+- [ ] **INF59-LUX-KV-POOLING-OFFLINE-SCREEN-1** [non-inference] Adapt Lux@797e992c2 (usable personal non-commercial code) KV pooling math on captured Qwen3.8-27B 16 full-attention layer KV activations (CPU-first offline baseline, gated on reading EA-POOL-SCREEN), plus optional PHOTON-Rebuilt@efd1df053 recall-only vs latent+recall shim comparison to separate retrieval copy-back from KV pooling.
+      · done when: Offline Zen 5 screen JSON reports Qwen3.8-27B full-attn KV pooling vs window+landmarks quality/KLD and recall-only control with GO/DROP gate for Colab compressor training.
+      · gate: none        · inputs: `research/deep-dives/intake-20261208-dec8/w4a-photon-lux-rebuilt-code.md`
+```
+- **Brief `--where`:** `epyc-inference-research:scripts/benchmark/` | **Brief `--acceptance`:** `Offline Lux KV pooling + recall-only control JSON receipt filed with GO/DROP verdict.`
+
+### `COLAB-PHOTON-KV-COMPRESSOR-27B-1` (`P4` -> `handoffs/active/long-context-program.md` :: `attention-matching-kv-compaction`)
+```markdown
+- [ ] **COLAB-PHOTON-KV-COMPRESSOR-27B-1** [non-inference] Train a PHOTON-style learned KV compressor (using Lux@797e992c2 trainer math, ~10:1 chunk ratio + local window + landmarks) on Google AI Ultra 20x Colab against frozen Qwen3.8-27B 16 full-attention layers only (estimate: 12-32 G4 GPU-h, 24h checkpoint/resume), returning compact compressor weights (qwen-kv-compressor.safetensors) for local MI210/Zen 5 KLD, LongBench/RULER, and decode tok/s validation via post-prefill cache rewrite (forward-porting per-cell bias from 379bf8695).
+      · done when: Colab-trained qwen-kv-compressor.safetensors archived with SHA-256 and local MI210 + Zen 5 validation receipt reports KLD, LongBench/RULER parity vs full KV, and 32K/256K decode tok/s.
+      · gate: INF59-LUX-KV-POOLING-OFFLINE-SCREEN-1        · inputs: `research/deep-dives/intake-20261208-dec8/w4a-photon-lux-rebuilt-code.md research/deep-dives/intake-20261208-dec8/w4b-colab-training-reeval.md`
+```
+- **Brief `--where`:** `epyc-llama:src/llama-memory-hybrid.cpp, epyc-inference-research:scripts/benchmark/` | **Brief `--acceptance`:** `Compressor weights SHA-256 + local MI210/Zen 5 KLD, LongBench/RULER, and decode tok/s receipt filed.`
+
+### `COLAB-DF2-FT1-REALIGN-PILOT-1` (`P9` -> `handoffs/active/speculative-decoding.md` :: `dflash2-block-drafter-experimental-build`)
+```markdown
+- [ ] **COLAB-DF2-FT1-REALIGN-PILOT-1** [non-inference] Colab Ultra 20x Rank #1: Execute DF2-FT-1 (27B DFlash2 KL re-alignment pilot on served agentic traffic, target frozen; estimate: 8-16 G4 GPU-h pilot / 21-30 GPU-h full + regen, 24h checkpoint/resume), returning df2-ft1-*-Q8_0.gguf drafter weights for local MI210 + Zen 5 validation (KLD <= 0.005, :8083 temp-1 agentic acceptance lift over 0.29-0.39 baseline, paired ABBA decode tok/s).
+      · done when: Colab-trained df2-ft1-*-Q8_0.gguf archived with SHA-256 and local MI210 + Zen 5 ABBA receipt confirms acceptance lift and decode tok/s delta with zero KLD regression.
+      · gate: none        · inputs: `research/deep-dives/intake-20261208-dec8/w4b-colab-training-reeval.md`
+```
+- **Brief `--where`:** `epyc-root:handoffs/active/speculative-decoding.md, epyc-inference-research:scripts/benchmark/` | **Brief `--acceptance`:** `df2-ft1 GGUF SHA-256 + local MI210/Zen 5 acceptance/tok-s ABBA receipt filed.`
+
+### `COLAB-DF2-BLOCK16-SWEEP-1` (`P9` -> `handoffs/active/speculative-decoding.md` :: `dflash2-block-drafter-experimental-build`)
+```markdown
+- [ ] **COLAB-DF2-BLOCK16-SWEEP-1** [non-inference] Colab Ultra 20x Rank #2/#3: Run DF2-BLOCK16 drafter first sweep on Colab Ultra 20x (estimate: ~1 G4 GPU-h initial sweep; 16-32 G4 GPU-h full block-16 run if sweep clears, 24h checkpoint/resume), returning df2-block16-Q8_0.gguf (with explicit dflash.block_size=16) for local MI210 + Zen 5 acceptance, KLD, and paired tok/s validation.
+      · done when: Initial ~1 GPU-h Colab sweep receipt filed with GO/DROP; if GO, df2-block16-Q8_0.gguf SHA-256 + local MI210/Zen 5 paired acceptance and tok/s receipt filed.
+      · gate: none        · inputs: `research/deep-dives/intake-20261208-dec8/w4b-colab-training-reeval.md`
+```
+- **Brief `--where`:** `epyc-root:handoffs/active/speculative-decoding.md, epyc-inference-research:scripts/benchmark/` | **Brief `--acceptance`:** `Colab sweep JSON + (if GO) local MI210/Zen 5 block-16 GGUF validation receipt filed.`
+
+### `COLAB-FLASHHEAD-QWEN4-CLUSTER-FIT-1` (`P9` -> `handoffs/active/speculative-decoding.md` :: `speculative-decoding-mtp-refresh`)
+```markdown
+- [ ] **COLAB-FLASHHEAD-QWEN4-CLUSTER-FIT-1** [non-inference] Colab Ultra 20x Rank #2: Fit FlashHead-style cluster centroids for the Qwen4-35B-A3B MTP / DFlash2 draft head on Colab Ultra 20x (estimate: 2-6 G4 GPU-h, single session), returning qwen4-mtp-clusters.safetensors for local Zen 5 + MI210 draft acceptance and prefill/decode tok/s validation (verify head kept exact).
+      · done when: Cluster centroid artifact archived with SHA-256 and local Zen 5 + MI210 paired receipt compares FlashHead clusters vs top-65536 and full 248k draft vocab on acceptance and tok/s.
+      · gate: QWEN4-FLASHHEAD-OFFLINE-SCREEN-1        · inputs: `research/deep-dives/intake-20261208-dec8/d06-qwen4-mtp1207-flashhead.md research/deep-dives/intake-20261208-dec8/w4b-colab-training-reeval.md`
+```
+- **Brief `--where`:** `epyc-inference-research:scripts/benchmark/` | **Brief `--acceptance`:** `Cluster centroid SHA-256 + local Zen 5/MI210 acceptance and tok/s receipt filed.`
+
+### `COLAB-DISTILL-DWC-CDOPD-PILOT-1` (`P9` -> `handoffs/active/speculative-decoding.md` :: `speculative-decoding-mtp-refresh`)
+```markdown
+- [ ] **COLAB-DISTILL-DWC-CDOPD-PILOT-1** [non-inference] Colab Ultra 20x Conditional Rank #4/#7: Run a budget-matched Colab distillation pilot comparing DWC restricted-KL (intake-3645, estimate: 8-16 G4 GPU-h) vs CD-OPD causal step selection (intake-3727, estimate: 16-32 G4 GPU-h, noting 56.8% top-1 causal selector precision) on a small drafter/student, returning Q8_0 GGUF artifacts for local Zen 5 + MI210 KLD and acceptance/eval validation after Ranks #1-#3.
+      · done when: Paired DWC vs CD-OPD student Q8_0 GGUF artifacts archived with SHA-256 and local Zen 5 + MI210 KLD, acceptance, and benchmark receipt filed.
+      · gate: COLAB-DF2-FT1-REALIGN-PILOT-1        · inputs: `research/deep-dives/intake-20261208-dec8/d11-splice-recycling-cdopd-colab.md research/deep-dives/intake-20261208-dec8/w4b-colab-training-reeval.md`
+```
+- **Brief `--where`:** `epyc-inference-research:scripts/benchmark/` | **Brief `--acceptance`:** `DWC vs CD-OPD GGUF SHA-256s + local Zen 5/MI210 validation receipt filed.`
+
+## Closures & Monitors (`K1`–`K6`, `M1`–`M4`, Zero Active Checkboxes)
 
 | ID | Owner | Summary | Closure / Trigger |
 |---|---|---|---|
 | K1 | `handoffs/active/speculative-decoding.md` | Reject defective abliterated weight swap that drops MTP and degrades reasoning quality. | Directly disqualified on verified parameter deficit (no MTP) and equal-budget GPQA drop. — Durable decline record only. |
 | K2 | `handoffs/active/quantization-and-low-bit.md` | Avoid porting low-bit/LUT/wave32-only kernels that fail MI210 or Zen 5 roofline economics. | Hardware arithmetic and code verification rule out all five kernel ports on MI210/Zen 5. — Durable decline record only. |
-| K3 | `handoffs/active/long-context-program.md` | Record pretraining-only and non-commercial KV architectures as reference without violating licenses or launching pretraining. | Pretraining requirement and non-commercial licenses preclude immediate operational port. — Durable knowledge record only. |
-| K4 | `handoffs/active/harness-program.md` | Record Google AI Colab compute tiers and CD-OPD as deferred training reference under the active no-training ruling. | Blocked by active no-training ruling and low CD-OPD selector precision. — Durable resource note only. |
+| K3 | `handoffs/active/long-context-program.md` | Record from-scratch pretraining-only KV architectures (Ark, WhiteMatter, SWAT) as knowledge-only reference. | From-scratch pretraining scale exceeds single-GPU monthly Colab pool. — Durable knowledge record only. |
+| K4 | `handoffs/active/harness-program.md` | Keep Qwen4 own-harness RL blocked under HARNESS-ADAPTER-LOCAL-PILOT-1 NO_GO (-8.00 pp) and keep local MI210/EPYC training deferred until kernel parity. | Explicitly preserved NO_GO gate per 2026-12-08 Addendum #1. — Reopen own-harness RL only if new controlled evidence reverses the -8.00 pp NO_GO. |
 | K5 | `handoffs/active/harness-program.md` | Decline re-opening phase-split temperature sampling without new primary evidence. | Zero new evidence over closed DROP receipts. — Durable decline record only. |
 | K6 | `handoffs/active/coordination-and-churn-pipeline.md` | Preserve verified re-encounter notes and architectural design references (Octopus-SI-OS, Self-Govern, Freehand, HarnessMM, Anthropic, Matt Might). | No distinct immediate engineering gap beyond P7/P8. — Durable knowledge record only. |
 | M1 | `handoffs/active/speculative-decoding.md` | Monitor looped-LM self-speculation (LoopD, Recurloop, LoopSpec, LoopAhead, FlashLoop) pending a locally viable looped backbone. | Unfired backbone-quality trigger. — Reopen only when a looped model passes K0 accuracy parity on local GPQA/OlympiadBench gates. |
 | M2 | `handoffs/active/cpu-decode-roofline-program.md` | Monitor 16-row interleaved Q2_0 microkernel layout on Zen 5 pending 2-bit quality gate clearance. | Unfired quality-gate trigger. — Reopen only after C-L3-Q38FN or Qwen4 2-bit quality gate passes. |
 | M3 | `handoffs/active/kv-cache-program.md` | Monitor MFlashKV's two-stage stream-ordered submit/finish transfer pattern for DRAM-tier KV spill behind MI210. | Unfired DRAM-tier bottleneck trigger. — Reopen only when RTG-58 KVU measurements show host-DRAM KV transfer stalling MI210 decode. |
+| M4 | `handoffs/active/long-context-program.md` | Monitor PHOTON-style learned KV compression for Qwen4-35B-A3B and Splice Training SFT/LoRA (est. 4-12 G4-h) pending upstream triggers. | Unfired bottleneck / replay triggers per Wave-4 w4a/w4b. — Reopen Qwen4 compressor when KV capacity or indexer scan limits Qwen4; reopen Splice SFT if P5 offline replay shows material lift over tuned n-gram. |
 
 ## Complete recommendation mapping
 | Ledger row | Source or review | Retained recommendation | Terminal plan mapping |
@@ -214,16 +273,23 @@
 | D8-15 | research/deep-dives/intake-20261208-dec8/d12-governance-eval-rigor-harness.md | Add RouteMatrix's training-selected best-single-model and share-preserving shuffle baselines to offline RM-3 Pareto promotion and RC-6a routing replay tests (zero live stack changes). | P7 / RTG09-RM3-POOL-BEST-AND-SHUFFLE-CONTROL-1 |
 | D8-16 | research/deep-dives/intake-20261208-dec8/d12-governance-eval-rigor-harness.md | Require paired no-skill, original-skill, and simple-rewrite baselines plus held-out item checks and token-cost accounting in any skill-bank optimization benchmark (per SkillsBench 2612.08318v1). | P7 / EVL14-SKILL-AB-SIMPLE-REWRITE-CONTROL-1 |
 | D8-17 | research/deep-dives/intake-20261208-dec8/d07-abliteration-glp-weightless.md | Operator decides whether to keep Dec 7 K1 exclusion (declining runtime GLP projection with zero compute) or grant a bounded exception for an isolated, tool-free qwen4exp.cpp post-HC GLP projection prototype (alpha=0 bit-exact 0.000000 KLD, alpha=1 benign KLD + MTP k=2/3 delta + Fool's Gold correctness/degeneracy suite; OBLITERATED weight swap already declined). | P8 / OP-ABLITERATION-GLP-K1-EXCEPTION-1 |
-| D8-18 | research/deep-dives/intake-20261208-dec8/d12-governance-eval-rigor-harness.md | Operator selects which of the 6 research-depth / hot-path refinements (3 framing questions per dive, optional 2nd deep pass on top intake before expanding others, rename dive-surfaced list to 'parked tangents', cap preliminary actionables at 3/dive, 'drop half the directions' Stage-3 check, hot-path explanation in dive reports) to adopt into .claude/skills/research-intake/SKILL.md. | P8 / OP-RESEARCH-INTAKE-DEPTH-REFINEMENTS-1 |
-| D8-19 | intake-3700 | Decline OBLITERATED weight swap (missing 858.6M-param MTP block, GPQA 143->135/198, no enable_thinking). | declined: K1 |
-| D8-20 | intake-3684,3685,3687,3693,3739,3740,3743 | Decline RegLUT, CodeGEMM, Decode Late, SealKV/CPTC decode kernels, and ExLlamaV3 v1.7.1 wave32-only ports on MI210/Zen 5. | declined: K2 |
-| D8-21 | intake-3711..3716,3731,3744 | Close Ark, WhiteMatter, PHOTON/Lux/Rebuilt, and SWAT as knowledge-only (pretraining-only or non-commercial license). | knowledge_only: K3 |
-| D8-22 | intake-3727..3729 | Record CD-OPD and Google AI Colab compute tiers as deferred resource note under active no-training ruling. | knowledge_only: K4 |
-| D8-23 | intake-3732,3634 | Decline SmallTide phase-temperature re-encounter (no new evidence over closed DROP receipts). | declined: K5 |
-| D8-24 | intake-3719,3720,3349,2652,2563,1113 | Record Self-Govern jury caution, Octopus-SI-OS borrow-only patterns, and requested re-encounters as knowledge-only. | knowledge_only: K6 |
-| D8-25 | intake-3706..3709,3746..3748,3753..3755 | Monitor looped-LM self-speculation until a looped checkpoint passes local K0 accuracy parity. | monitor: M1 |
-| D8-26 | intake-3741 | Monitor Zen 5 16-row interleaved Q2_0 layout until 2-bit quality gate clears. | monitor: M2 |
-| D8-27 | intake-3694 | Monitor MFlashKV stream-ordered submit/finish batching until MI210 DRAM-tier KV spill becomes a measured bottleneck. | monitor: M3 |
+| D8-18 | research/deep-dives/intake-20261208-dec8/d12-governance-eval-rigor-harness.md | Operator selects which of the 4 balanced research-depth refinements to adopt into .claude/skills/research-intake/SKILL.md while preserving full Literature Expansion breadth and 4-wave auto-expansion: (i) open every Stage-2 dive brief with 3 framing questions (one idea / its edge / single result that would move it); (ii) run an ADDITIONAL deeper pass on the top 1-2 ranked intakes after normal sweeps (never replacing breadth); (iii) continue auto-expanding dive-surfaced sources but rank and label tangents as 'tangent' so they feed the KB without steering the plan; (iv) apply 'would it say more with half the directions?' only to Stage-3 actionables, never to ingestion/expansion. (Withdrawn: non-expanded 'parked tangents' and any depth-first variant replacing breadth.) | P8 / OP-RESEARCH-INTAKE-DEPTH-REFINEMENTS-1 |
+| D8-19 | research/deep-dives/intake-20261208-dec8/w4a-photon-lux-rebuilt-code.md | Adapt Lux@797e992c2 (usable personal non-commercial code) KV pooling math on captured Qwen3.8-27B 16 full-attention layer KV activations (CPU-first offline baseline, gated on reading EA-POOL-SCREEN), plus optional PHOTON-Rebuilt@efd1df053 recall-only vs latent+recall shim comparison to separate retrieval copy-back from KV pooling. | P4 / INF59-LUX-KV-POOLING-OFFLINE-SCREEN-1 |
+| D8-20 | research/deep-dives/intake-20261208-dec8/w4a-photon-lux-rebuilt-code.md | Train a PHOTON-style learned KV compressor (using Lux@797e992c2 trainer math, ~10:1 chunk ratio + local window + landmarks) on Google AI Ultra 20x Colab against frozen Qwen3.8-27B 16 full-attention layers only (estimate: 12-32 G4 GPU-h, 24h checkpoint/resume), returning compact compressor weights (qwen-kv-compressor.safetensors) for local MI210/Zen 5 KLD, LongBench/RULER, and decode tok/s validation via post-prefill cache rewrite (forward-porting per-cell bias from 379bf8695). | P4 / COLAB-PHOTON-KV-COMPRESSOR-27B-1 |
+| D8-21 | research/deep-dives/intake-20261208-dec8/w4b-colab-training-reeval.md | Colab Ultra 20x Rank #1: Execute DF2-FT-1 (27B DFlash2 KL re-alignment pilot on served agentic traffic, target frozen; estimate: 8-16 G4 GPU-h pilot / 21-30 GPU-h full + regen, 24h checkpoint/resume), returning df2-ft1-*-Q8_0.gguf drafter weights for local MI210 + Zen 5 validation (KLD <= 0.005, :8083 temp-1 agentic acceptance lift over 0.29-0.39 baseline, paired ABBA decode tok/s). | P9 / COLAB-DF2-FT1-REALIGN-PILOT-1 |
+| D8-22 | research/deep-dives/intake-20261208-dec8/w4b-colab-training-reeval.md | Colab Ultra 20x Rank #2/#3: Run DF2-BLOCK16 drafter first sweep on Colab Ultra 20x (estimate: ~1 G4 GPU-h initial sweep; 16-32 G4 GPU-h full block-16 run if sweep clears, 24h checkpoint/resume), returning df2-block16-Q8_0.gguf (with explicit dflash.block_size=16) for local MI210 + Zen 5 acceptance, KLD, and paired tok/s validation. | P9 / COLAB-DF2-BLOCK16-SWEEP-1 |
+| D8-23 | research/deep-dives/intake-20261208-dec8/d06-qwen4-mtp1207-flashhead.md | Colab Ultra 20x Rank #2: Fit FlashHead-style cluster centroids for the Qwen4-35B-A3B MTP / DFlash2 draft head on Colab Ultra 20x (estimate: 2-6 G4 GPU-h, single session), returning qwen4-mtp-clusters.safetensors for local Zen 5 + MI210 draft acceptance and prefill/decode tok/s validation (verify head kept exact). | P9 / COLAB-FLASHHEAD-QWEN4-CLUSTER-FIT-1 |
+| D8-24 | research/deep-dives/intake-20261208-dec8/d11-splice-recycling-cdopd-colab.md | Colab Ultra 20x Conditional Rank #4/#7: Run a budget-matched Colab distillation pilot comparing DWC restricted-KL (intake-3645, estimate: 8-16 G4 GPU-h) vs CD-OPD causal step selection (intake-3727, estimate: 16-32 G4 GPU-h, noting 56.8% top-1 causal selector precision) on a small drafter/student, returning Q8_0 GGUF artifacts for local Zen 5 + MI210 KLD and acceptance/eval validation after Ranks #1-#3. | P9 / COLAB-DISTILL-DWC-CDOPD-PILOT-1 |
+| D8-25 | intake-3700 | Decline OBLITERATED weight swap (missing 858.6M-param MTP block, GPQA 143->135/198, no enable_thinking). | declined: K1 |
+| D8-26 | intake-3684,3685,3687,3693,3739,3740,3743 | Decline RegLUT, CodeGEMM, Decode Late, SealKV/CPTC decode kernels, and ExLlamaV3 v1.7.1 wave32-only ports on MI210/Zen 5. | declined: K2 |
+| D8-27 | intake-3711..3713,3744 | Close Ark, WhiteMatter, and SWAT as knowledge-only (from-scratch pretraining only; PHOTON/Lux/PHOTON-Rebuilt promoted to P4). | knowledge_only: K3 |
+| D8-28 | handoffs/active/harness-program.md | Keep Qwen4 own-harness RL blocked by HARNESS-ADAPTER-LOCAL-PILOT-1 NO_GO (-8.00 pp) and keep local MI210/EPYC training deferred until kernel parity. | declined: K4 |
+| D8-29 | intake-3732,3634 | Decline SmallTide phase-temperature re-encounter (no new evidence over closed DROP receipts). | declined: K5 |
+| D8-30 | intake-3719,3720,3349,2652,2563,1113 | Record Self-Govern jury caution, Octopus-SI-OS borrow-only patterns, and requested re-encounters as knowledge-only. | knowledge_only: K6 |
+| D8-31 | intake-3706..3709,3746..3748,3753..3755 | Monitor looped-LM self-speculation (and conditional Colab LoopD/LoopAhead drafters) until a looped checkpoint passes local K0 accuracy parity. | monitor: M1 |
+| D8-32 | intake-3741 | Monitor Zen 5 16-row interleaved Q2_0 layout until 2-bit quality gate clears. | monitor: M2 |
+| D8-33 | intake-3694 | Monitor MFlashKV stream-ordered submit/finish batching until MI210 DRAM-tier KV spill becomes a measured bottleneck. | monitor: M3 |
+| D8-34 | intake-3714,3715,3723,3731 | Monitor Qwen4-35B-A3B KV compressor (sparse attn already caps KV reads) and Colab Splice SFT (gated on P5 offline replay). | monitor: M4 |
 
 ## Stage-3 filing payload
 ```json
@@ -560,29 +626,35 @@
     },
     {
       "id": "intake-3714",
-      "integration_disposition": "knowledge_only",
-      "handoffs_updated": [],
+      "integration_disposition": "integrated",
+      "handoffs_updated": [
+        "handoffs/active/long-context-program.md"
+      ],
       "handoffs_created": [],
       "disposition_evidence": [
-        "K3: PHOTON paper recorded as knowledge-only (pretraining-only hierarchical autoregressive modeling)."
+        "P4 / COLAB-PHOTON-KV-COMPRESSOR-27B-1 trains PHOTON-style learned KV compressor on Colab for Qwen3.8-27B 16 full-attn layers (gated on offline Lux pooling screen)."
       ]
     },
     {
       "id": "intake-3715",
-      "integration_disposition": "knowledge_only",
-      "handoffs_updated": [],
+      "integration_disposition": "integrated",
+      "handoffs_updated": [
+        "handoffs/active/long-context-program.md"
+      ],
       "handoffs_created": [],
       "disposition_evidence": [
-        "K3: Lux/PHOTON-R recorded as knowledge-only (Noncommercial No-Fee License 1.2 bars reuse)."
+        "P4 / INF59-LUX-KV-POOLING-OFFLINE-SCREEN-1 & COLAB-PHOTON-KV-COMPRESSOR-27B-1 adopt Lux@797e992c2 KV pooling math and trainer under personal non-commercial use."
       ]
     },
     {
       "id": "intake-3716",
-      "integration_disposition": "knowledge_only",
-      "handoffs_updated": [],
+      "integration_disposition": "integrated",
+      "handoffs_updated": [
+        "handoffs/active/long-context-program.md"
+      ],
       "handoffs_created": [],
       "disposition_evidence": [
-        "K3: PHOTON Rebuilt recorded as knowledge-only (non-commercial license bars reuse)."
+        "P4 / INF59-LUX-KV-POOLING-OFFLINE-SCREEN-1 includes optional PHOTON-Rebuilt@efd1df053 recall-only vs latent+recall shim control under personal non-commercial use."
       ]
     },
     {
@@ -693,29 +765,35 @@
     },
     {
       "id": "intake-3727",
-      "integration_disposition": "declined",
-      "handoffs_updated": [],
+      "integration_disposition": "integrated",
+      "handoffs_updated": [
+        "handoffs/active/speculative-decoding.md"
+      ],
       "handoffs_created": [],
       "disposition_evidence": [
-        "K4: CD-OPD declined under active no-training ruling; selector is 56.8% top-1 accurate."
+        "P9 / COLAB-DISTILL-DWC-CDOPD-PILOT-1 evaluates CD-OPD vs DWC in conditional Colab distillation pilot after lifting Colab training deferral."
       ]
     },
     {
       "id": "intake-3728",
-      "integration_disposition": "knowledge_only",
-      "handoffs_updated": [],
+      "integration_disposition": "integrated",
+      "handoffs_updated": [
+        "handoffs/active/speculative-decoding.md"
+      ],
       "handoffs_created": [],
       "disposition_evidence": [
-        "K4: Google AI plan table recorded strictly as deferred training resource note (no active plan)."
+        "P9 seeds ranked Google AI Ultra 20x Colab training backlog (~200 G4-h/mo + $100/mo Cloud credit) across DF2-FT-1, DF2-BLOCK16, FlashHead, PHOTON 27B KV, and conditional DWC/CD-OPD."
       ]
     },
     {
       "id": "intake-3729",
-      "integration_disposition": "knowledge_only",
-      "handoffs_updated": [],
+      "integration_disposition": "integrated",
+      "handoffs_updated": [
+        "handoffs/active/speculative-decoding.md"
+      ],
       "handoffs_created": [],
       "disposition_evidence": [
-        "K4: Independent Colab burn-rate write-up recorded strictly as deferred training resource note."
+        "P9 adopts third-party Colab burn-rate envelope (~180-220 G4-h or ~110 H100-h/mo, 24h checkpoint/resume) as Month-1 ceiling."
       ]
     },
     {
@@ -735,7 +813,7 @@
       "handoffs_updated": [],
       "handoffs_created": [],
       "disposition_evidence": [
-        "K3: Inline @orenoa7 KV compressor (stage1-unverified, no published code/data); knowledge-only reference."
+        "Inline @orenoa7 (stage1-unverified, no published code/data); unverified numbers excluded, while verified Lux/PHOTON compressor path runs under P4."
       ]
     },
     {
@@ -1020,14 +1098,14 @@
       "closure_basis": "Single cheap deciding probe retained under P3."
     },
     "P4": {
-      "project_objective": "Upgrade INF-59 long-context quality gates with aggregation/non-termination failure checks and screen SealKV's cheap across-token block-mean offset subtraction offline.",
-      "implementation_ref": "handoffs/active/long-context-program.md (INF-59); NEW-15 closed with q4_1 > q4_0 without testing across-token offset subtraction.",
-      "gap": "Current long-context gates lack Jet-QSparse's aggregation and non-termination checks; NEW-15 did not test SealKV's shared per-channel block-mean offset; MEMENTO's per-layer-head eviction differs from llama.cpp whole-position eviction.",
-      "operational_change": "Run offline block-mean offset quantization error screen on saved KV activations, add aggregation + non-termination metrics to INF-59 gates, and pre-register post-EA-POOL-SCREEN MEMENTO whole-position test.",
-      "benefit_direction": "Catches sparse/eviction non-termination regressions and tests a zero-LUT KV accuracy lever before any kernel work.",
+      "project_objective": "Upgrade INF-59 long-context quality gates, screen SealKV block-mean offset offline, and execute the non-commercial Lux/PHOTON-Rebuilt + Colab learned KV compressor pipeline on Qwen3.8-27B.",
+      "implementation_ref": "Lux@797e992c2, PHOTON-Rebuilt@efd1df053 (fully usable personal non-commercial code); local llama.cpp 379bf8695 per-cell bias; handoffs/active/long-context-program.md (INF-59).",
+      "gap": "Current long-context gates lack Jet-QSparse aggregation/non-termination checks; Lux's KV pooling math has not been tested offline on captured Qwen3.8-27B full-attn KV; Colab training deferral is now lifted for frozen-Qwen compressor training.",
+      "operational_change": "Run offline block-mean offset & Lux KV pooling + recall-only screens on Zen 5, add aggregation/non-termination gates, and gate Colab Qwen3.8-27B 16-layer KV compressor training (est. 12-32 G4-h) on the offline pooling screen.",
+      "benefit_direction": "Tests zero-LUT KV accuracy levers, separates Lux retrieval copy-back from true KV compression, and unlocks derived up to 1.41x 256K decode gain on 27B f16 KV without wasting Colab hours if offline pooling fails.",
       "owner": "handoffs/active/long-context-program.md",
-      "execution_conditions": "Zero-GPU offline screens and gate spec updates; no live stack mutation.",
-      "closure_basis": "Immediate offline probe and gate hardening retained under P4; SealKV/CPTC decode kernels declined under K2."
+      "execution_conditions": "Zero-GPU offline screens first; Colab CUDA training (24h checkpoint/resume) gated on offline screen; local MI210 + Zen 5 validation via post-prefill cache rewrite.",
+      "closure_basis": "Amended per 2026-12-08 Addendum (#1 + #2) and Wave-4 w4a code audit; all license-based closures removed."
     },
     "P5": {
       "project_objective": "Calibrate MI210 speculative verify width around the verified 4->5 MMVQ/MMQ crossover, harden CAFE-3 with SPIRIT de-trending, and replay Splice/BanditSpec offline on Zen 5.",
@@ -1060,14 +1138,14 @@
       "closure_basis": "Immediate offline evaluation-rigor upgrades retained under P7."
     },
     "P8": {
-      "project_objective": "Obtain explicit operator rulings on (1) Dec 7 K1 exception for an isolated tool-free GLP projection prototype and (2) adopting the 6 research-depth refinements into /research-intake.",
+      "project_objective": "Obtain explicit operator rulings on (1) Dec 7 K1 exception for an isolated tool-free GLP projection prototype and (2) the 4 balanced research-depth refinements to /research-intake.",
       "implementation_ref": "src/models/qwen4exp.cpp:412 (v11) / :517 (Wave 36); .claude/skills/research-intake/SKILL.md; handoffs/active/speculative-decoding.md & reviewer-control-plane.md.",
-      "gap": "Dec 7 K1 excludes refusal-ablated packs, so any GLP prototype/refusal suite requires an explicit operator exception; modifying SKILL.md requires operator approval of the 6 proposals.",
+      "gap": "Dec 7 K1 excludes refusal-ablated packs; SKILL.md edits require operator selection across the 4 balanced refinements (preserving full Literature Expansion breadth and 4-wave auto-expansion).",
       "operational_change": "File two explicit [operator-decision] boxes; take zero implementation action on GLP or SKILL.md until operator rules.",
-      "benefit_direction": "Preserves strict safety/provenance boundaries and operator governance over skill behavior.",
+      "benefit_direction": "Preserves safety/provenance boundaries and keeps /research-intake breadth + depth balanced.",
       "owner": "handoffs/active/speculative-decoding.md",
       "execution_conditions": "Operator decision only; zero compute or skill mutation prior to approval.",
-      "closure_basis": "Explicit operator decision gates retained under P8; OBLITERATED weight swap declined under K1."
+      "closure_basis": "Amended per 2026-12-08 Addendum (#3); non-expanded 'parked tangents' and breadth-reducing variants explicitly withdrawn."
     },
     "K1": {
       "project_objective": "Reject defective abliterated weight swap that drops MTP and degrades reasoning quality.",
@@ -1090,24 +1168,24 @@
       "closure_basis": "Hardware arithmetic and code verification rule out all five kernel ports on MI210/Zen 5."
     },
     "K3": {
-      "project_objective": "Record pretraining-only and non-commercial KV architectures as reference without violating licenses or launching pretraining.",
-      "implementation_ref": "intake-3711/3530 (Ark), 3712/3713 (WhiteMatter), 3714/3715/3716/3731 (PHOTON/Lux/Rebuilt/inline), 3744 (SWAT); handoffs/active/long-context-program.md.",
-      "gap": "Ark, WhiteMatter, PHOTON, and SWAT require from-scratch pretraining; Lux and PHOTON Rebuilt carry non-commercial licenses barring code reuse; inline @orenoa7 is unverified.",
-      "operational_change": "Knowledge-only closure (Basalt v0.7.1 HC overlap guard extracted separately under P2).",
-      "benefit_direction": "Preserves architectural reference without license violations or out-of-scope pretraining.",
+      "project_objective": "Record from-scratch pretraining-only KV architectures (Ark, WhiteMatter, SWAT) as knowledge-only reference.",
+      "implementation_ref": "intake-3711/3530 (Ark), 3712/3713 (WhiteMatter), 3744 (SWAT); handoffs/active/long-context-program.md.",
+      "gap": "Ark, WhiteMatter, and SWAT require full from-scratch model pretraining (>100B tokens, outside single-GPU Colab monthly envelope). (PHOTON/Lux/PHOTON Rebuilt moved out of K3 into actionable P4 per 2026-12-08 Addendum #2.)",
+      "operational_change": "Knowledge-only closure for pretraining-only architectures only; zero license-based declines remain.",
+      "benefit_direction": "Preserves architectural reference while focusing Colab budget on frozen-backbone adapters and drafters.",
       "owner": "handoffs/active/long-context-program.md",
       "execution_conditions": "Durable knowledge record only.",
-      "closure_basis": "Pretraining requirement and non-commercial licenses preclude immediate operational port."
+      "closure_basis": "From-scratch pretraining scale exceeds single-GPU monthly Colab pool."
     },
     "K4": {
-      "project_objective": "Record Google AI Colab compute tiers and CD-OPD as deferred training reference under the active no-training ruling.",
-      "implementation_ref": "intake-3727 (CD-OPD), 3728/3729 (Google AI plans / Colab burn rates); 2026-11-24 no-training-until-kernel-parity ruling & HARNESS-ADAPTER-LOCAL-PILOT-1 NO_GO.",
-      "gap": "Training is blocked by active ruling; CD-OPD's selector is only 56.8% top-1 accurate; Google's plan page conflicts with itself on Ultra unit tiers (1,000 vs 2,000).",
-      "operational_change": "Knowledge-only resource note; zero active training task.",
-      "benefit_direction": "Keeps external NVIDIA GPU pricing documented for future training unblocking without violating active holds.",
+      "project_objective": "Keep Qwen4 own-harness RL blocked under HARNESS-ADAPTER-LOCAL-PILOT-1 NO_GO (-8.00 pp) and keep local MI210/EPYC training deferred until kernel parity.",
+      "implementation_ref": "handoffs/active/harness-program.md (HARNESS-ADAPTER-LOCAL-PILOT-1 NO_GO -8.00 pp); 2026-12-08 Addendum #1; w4b-colab-training-reeval.md.",
+      "gap": "While Colab training deferral is lifted (now P9), Qwen4 own-harness RL (~6.76 h for 120 steps) remains explicitly blocked by measured -8.00 pp NO_GO regression, and local MI210/EPYC training remains deferred until kernel parity.",
+      "operational_change": "Keep own-harness RL declined/blocked until new evidence reverses HARNESS-ADAPTER-LOCAL-PILOT-1 NO_GO; route eligible off-host jobs to P9.",
+      "benefit_direction": "Prevents spending Colab units on a falsified RL objective while preserving local silicon for kernel parity.",
       "owner": "handoffs/active/harness-program.md",
-      "execution_conditions": "Durable resource note only.",
-      "closure_basis": "Blocked by active no-training ruling and low CD-OPD selector precision."
+      "execution_conditions": "Reopen own-harness RL only if new controlled evidence reverses the -8.00 pp NO_GO.",
+      "closure_basis": "Explicitly preserved NO_GO gate per 2026-12-08 Addendum #1."
     },
     "K5": {
       "project_objective": "Decline re-opening phase-split temperature sampling without new primary evidence.",
@@ -1158,6 +1236,26 @@
       "owner": "handoffs/active/kv-cache-program.md",
       "execution_conditions": "Reopen only when RTG-58 KVU measurements show host-DRAM KV transfer stalling MI210 decode.",
       "closure_basis": "Unfired DRAM-tier bottleneck trigger."
+    },
+    "P9": {
+      "project_objective": "Seed and execute a ranked Colab Ultra 20x training backlog (~180-220 G4 GPU-h or ~110 H100 GPU-h/month + $100/mo Cloud credit) returning compact GGUF/safetensors artifacts for local MI210/EPYC validation.",
+      "implementation_ref": "intake-3728/3729 (Google AI Ultra 20x); handoffs/active/speculative-decoding.md (DF2-FT-1, DF2-BLOCK16); w4b-colab-training-reeval.md.",
+      "gap": "2026-11-24 training deferral is lifted for Colab jobs (local MI210/EPYC training stays deferred until kernel parity), unlocking high-ROI drafter re-alignment, block-16 sweep, FlashHead cluster fit, and conditional distillation.",
+      "operational_change": "Run ranked single-GPU Colab jobs with 24h checkpoint/resume: #1 DF2-FT-1 (est. 8-16/21-30 G4-h), #2 FlashHead clusters (est. 2-6 G4-h), #3 DF2-BLOCK16 sweep (est. ~1/16-32 G4-h), #4 PHOTON 27B KV compressor (under P4, est. 12-32 G4-h), #5 conditional DWC vs CD-OPD pilot (est. 8-32 G4-h).",
+      "benefit_direction": "Directly improves served 27B DFlash2 agentic acceptance (0.29-0.39 baseline), Qwen4 draft vocab throughput, and 27B long-context KV footprint using off-host Colab compute without consuming local MI210/EPYC silicon.",
+      "owner": "handoffs/active/speculative-decoding.md",
+      "execution_conditions": "NVIDIA/CUDA Colab single-GPU only; 24h checkpoint/resume; stop failed arms early; every returning artifact must pass local MI210/Zen 5 KLD, acceptance, and paired tok/s gates.",
+      "closure_basis": "Added per 2026-12-08 Addendum (#1) and Wave-4 w4b audit; Qwen4 own-harness RL stays blocked under K4."
+    },
+    "M4": {
+      "project_objective": "Monitor PHOTON-style learned KV compression for Qwen4-35B-A3B and Splice Training SFT/LoRA (est. 4-12 G4-h) pending upstream triggers.",
+      "implementation_ref": "intake-3714/3715/3731 (Qwen4 sparse attn already caps KV reads); intake-3723 (Splice SFT gated on P5 offline replay); handoffs/active/long-context-program.md.",
+      "gap": "Qwen4-35B-A3B already uses GDN + sparse attention so KV read bandwidth is not the decode bottleneck; Splice Training SFT should not spend Colab hours unless P5 offline replay beats tuned n-gram.",
+      "operational_change": "Durable monitor prose; zero active checkbox.",
+      "benefit_direction": "Focuses Month-1 Colab pool on Qwen3.8-27B KV compression (P4) and high-ROI drafters (P9).",
+      "owner": "handoffs/active/long-context-program.md",
+      "execution_conditions": "Reopen Qwen4 compressor when KV capacity or indexer scan limits Qwen4; reopen Splice SFT if P5 offline replay shows material lift over tuned n-gram.",
+      "closure_basis": "Unfired bottleneck / replay triggers per Wave-4 w4a/w4b."
     }
   },
   "opportunity_scan": [
@@ -1172,7 +1270,7 @@
       "ledger_ids": [
         "D8-01"
       ],
-      "basis": "Grounded in Stage-2 verified dive findings and local repo state; mapped to P1."
+      "basis": "Grounded in Stage-2 Waves 1-4 verified findings + 2026-12-08 Addendum; mapped to P1."
     },
     {
       "scan_id": "S02",
@@ -1185,7 +1283,7 @@
       "ledger_ids": [
         "D8-02"
       ],
-      "basis": "Grounded in Stage-2 verified dive findings and local repo state; mapped to P1."
+      "basis": "Grounded in Stage-2 Waves 1-4 verified findings + 2026-12-08 Addendum; mapped to P1."
     },
     {
       "scan_id": "S03",
@@ -1198,7 +1296,7 @@
       "ledger_ids": [
         "D8-03"
       ],
-      "basis": "Grounded in Stage-2 verified dive findings and local repo state; mapped to P1."
+      "basis": "Grounded in Stage-2 Waves 1-4 verified findings + 2026-12-08 Addendum; mapped to P1."
     },
     {
       "scan_id": "S04",
@@ -1211,7 +1309,7 @@
       "ledger_ids": [
         "D8-04"
       ],
-      "basis": "Grounded in Stage-2 verified dive findings and local repo state; mapped to P2."
+      "basis": "Grounded in Stage-2 Waves 1-4 verified findings + 2026-12-08 Addendum; mapped to P2."
     },
     {
       "scan_id": "S05",
@@ -1224,7 +1322,7 @@
       "ledger_ids": [
         "D8-05"
       ],
-      "basis": "Grounded in Stage-2 verified dive findings and local repo state; mapped to P2."
+      "basis": "Grounded in Stage-2 Waves 1-4 verified findings + 2026-12-08 Addendum; mapped to P2."
     },
     {
       "scan_id": "S06",
@@ -1237,7 +1335,7 @@
       "ledger_ids": [
         "D8-06"
       ],
-      "basis": "Grounded in Stage-2 verified dive findings and local repo state; mapped to P2."
+      "basis": "Grounded in Stage-2 Waves 1-4 verified findings + 2026-12-08 Addendum; mapped to P2."
     },
     {
       "scan_id": "S07",
@@ -1250,7 +1348,7 @@
       "ledger_ids": [
         "D8-07"
       ],
-      "basis": "Grounded in Stage-2 verified dive findings and local repo state; mapped to P2."
+      "basis": "Grounded in Stage-2 Waves 1-4 verified findings + 2026-12-08 Addendum; mapped to P2."
     },
     {
       "scan_id": "S08",
@@ -1263,7 +1361,7 @@
       "ledger_ids": [
         "D8-08"
       ],
-      "basis": "Grounded in Stage-2 verified dive findings and local repo state; mapped to P3."
+      "basis": "Grounded in Stage-2 Waves 1-4 verified findings + 2026-12-08 Addendum; mapped to P3."
     },
     {
       "scan_id": "S09",
@@ -1276,7 +1374,7 @@
       "ledger_ids": [
         "D8-09"
       ],
-      "basis": "Grounded in Stage-2 verified dive findings and local repo state; mapped to P4."
+      "basis": "Grounded in Stage-2 Waves 1-4 verified findings + 2026-12-08 Addendum; mapped to P4."
     },
     {
       "scan_id": "S10",
@@ -1289,7 +1387,7 @@
       "ledger_ids": [
         "D8-10"
       ],
-      "basis": "Grounded in Stage-2 verified dive findings and local repo state; mapped to P4."
+      "basis": "Grounded in Stage-2 Waves 1-4 verified findings + 2026-12-08 Addendum; mapped to P4."
     },
     {
       "scan_id": "S11",
@@ -1302,7 +1400,7 @@
       "ledger_ids": [
         "D8-11"
       ],
-      "basis": "Grounded in Stage-2 verified dive findings and local repo state; mapped to P5."
+      "basis": "Grounded in Stage-2 Waves 1-4 verified findings + 2026-12-08 Addendum; mapped to P5."
     },
     {
       "scan_id": "S12",
@@ -1315,7 +1413,7 @@
       "ledger_ids": [
         "D8-12"
       ],
-      "basis": "Grounded in Stage-2 verified dive findings and local repo state; mapped to P5."
+      "basis": "Grounded in Stage-2 Waves 1-4 verified findings + 2026-12-08 Addendum; mapped to P5."
     },
     {
       "scan_id": "S13",
@@ -1328,7 +1426,7 @@
       "ledger_ids": [
         "D8-13"
       ],
-      "basis": "Grounded in Stage-2 verified dive findings and local repo state; mapped to P6."
+      "basis": "Grounded in Stage-2 Waves 1-4 verified findings + 2026-12-08 Addendum; mapped to P6."
     },
     {
       "scan_id": "S14",
@@ -1341,7 +1439,7 @@
       "ledger_ids": [
         "D8-14"
       ],
-      "basis": "Grounded in Stage-2 verified dive findings and local repo state; mapped to P6."
+      "basis": "Grounded in Stage-2 Waves 1-4 verified findings + 2026-12-08 Addendum; mapped to P6."
     },
     {
       "scan_id": "S15",
@@ -1354,7 +1452,7 @@
       "ledger_ids": [
         "D8-15"
       ],
-      "basis": "Grounded in Stage-2 verified dive findings and local repo state; mapped to P7."
+      "basis": "Grounded in Stage-2 Waves 1-4 verified findings + 2026-12-08 Addendum; mapped to P7."
     },
     {
       "scan_id": "S16",
@@ -1367,7 +1465,7 @@
       "ledger_ids": [
         "D8-16"
       ],
-      "basis": "Grounded in Stage-2 verified dive findings and local repo state; mapped to P7."
+      "basis": "Grounded in Stage-2 Waves 1-4 verified findings + 2026-12-08 Addendum; mapped to P7."
     },
     {
       "scan_id": "S17",
@@ -1380,7 +1478,7 @@
       "ledger_ids": [
         "D8-17"
       ],
-      "basis": "Grounded in Stage-2 verified dive findings and local repo state; mapped to P8."
+      "basis": "Grounded in Stage-2 Waves 1-4 verified findings + 2026-12-08 Addendum; mapped to P8."
     },
     {
       "scan_id": "S18",
@@ -1388,15 +1486,93 @@
       "implementation_ref": "epyc-root:.claude/skills/research-intake/SKILL.md",
       "mechanism": "OP-RESEARCH-INTAKE-DEPTH-REFINEMENTS-1",
       "consumer": "handoffs/active/reviewer-control-plane.md",
-      "application": "Operator selects which of the 6 research-depth / hot-path refinements (3 framing questions per dive, optional 2nd deep pass on top intake before expanding other",
+      "application": "Operator selects which of the 4 balanced research-depth refinements to adopt into .claude/skills/research-intake/SKILL.md while preserving full Literature Expan",
       "disposition": "actionable",
       "ledger_ids": [
         "D8-18"
       ],
-      "basis": "Grounded in Stage-2 verified dive findings and local repo state; mapped to P8."
+      "basis": "Grounded in Stage-2 Waves 1-4 verified findings + 2026-12-08 Addendum; mapped to P8."
     },
     {
       "scan_id": "S19",
+      "source_ref": "research/deep-dives/intake-20261208-dec8/w4a-photon-lux-rebuilt-code.md",
+      "implementation_ref": "epyc-inference-research:scripts/benchmark/",
+      "mechanism": "INF59-LUX-KV-POOLING-OFFLINE-SCREEN-1",
+      "consumer": "handoffs/active/long-context-program.md",
+      "application": "Adapt Lux@797e992c2 (usable personal non-commercial code) KV pooling math on captured Qwen3.8-27B 16 full-attention layer KV activations (CPU-first offline base",
+      "disposition": "actionable",
+      "ledger_ids": [
+        "D8-19"
+      ],
+      "basis": "Grounded in Stage-2 Waves 1-4 verified findings + 2026-12-08 Addendum; mapped to P4."
+    },
+    {
+      "scan_id": "S20",
+      "source_ref": "research/deep-dives/intake-20261208-dec8/w4a-photon-lux-rebuilt-code.md research/deep-dives/intake-20261208-dec8/w4b-colab-training-reeval.md",
+      "implementation_ref": "epyc-llama:src/llama-memory-hybrid.cpp, epyc-inference-research:scripts/benchmark/",
+      "mechanism": "COLAB-PHOTON-KV-COMPRESSOR-27B-1",
+      "consumer": "handoffs/active/long-context-program.md",
+      "application": "Train a PHOTON-style learned KV compressor (using Lux@797e992c2 trainer math, ~10:1 chunk ratio + local window + landmarks) on Google AI Ultra 20x Colab against",
+      "disposition": "actionable",
+      "ledger_ids": [
+        "D8-20"
+      ],
+      "basis": "Grounded in Stage-2 Waves 1-4 verified findings + 2026-12-08 Addendum; mapped to P4."
+    },
+    {
+      "scan_id": "S21",
+      "source_ref": "research/deep-dives/intake-20261208-dec8/w4b-colab-training-reeval.md",
+      "implementation_ref": "epyc-root:handoffs/active/speculative-decoding.md, epyc-inference-research:scripts/benchmark/",
+      "mechanism": "COLAB-DF2-FT1-REALIGN-PILOT-1",
+      "consumer": "handoffs/active/speculative-decoding.md",
+      "application": "Colab Ultra 20x Rank #1: Execute DF2-FT-1 (27B DFlash2 KL re-alignment pilot on served agentic traffic, target frozen; estimate: 8-16 G4 GPU-h pilot / 21-30 GPU",
+      "disposition": "actionable",
+      "ledger_ids": [
+        "D8-21"
+      ],
+      "basis": "Grounded in Stage-2 Waves 1-4 verified findings + 2026-12-08 Addendum; mapped to P9."
+    },
+    {
+      "scan_id": "S22",
+      "source_ref": "research/deep-dives/intake-20261208-dec8/w4b-colab-training-reeval.md",
+      "implementation_ref": "epyc-root:handoffs/active/speculative-decoding.md, epyc-inference-research:scripts/benchmark/",
+      "mechanism": "COLAB-DF2-BLOCK16-SWEEP-1",
+      "consumer": "handoffs/active/speculative-decoding.md",
+      "application": "Colab Ultra 20x Rank #2/#3: Run DF2-BLOCK16 drafter first sweep on Colab Ultra 20x (estimate: ~1 G4 GPU-h initial sweep; 16-32 G4 GPU-h full block-16 run if swe",
+      "disposition": "actionable",
+      "ledger_ids": [
+        "D8-22"
+      ],
+      "basis": "Grounded in Stage-2 Waves 1-4 verified findings + 2026-12-08 Addendum; mapped to P9."
+    },
+    {
+      "scan_id": "S23",
+      "source_ref": "research/deep-dives/intake-20261208-dec8/d06-qwen4-mtp1207-flashhead.md research/deep-dives/intake-20261208-dec8/w4b-colab-training-reeval.md",
+      "implementation_ref": "epyc-inference-research:scripts/benchmark/",
+      "mechanism": "COLAB-FLASHHEAD-QWEN4-CLUSTER-FIT-1",
+      "consumer": "handoffs/active/speculative-decoding.md",
+      "application": "Colab Ultra 20x Rank #2: Fit FlashHead-style cluster centroids for the Qwen4-35B-A3B MTP / DFlash2 draft head on Colab Ultra 20x (estimate: 2-6 G4 GPU-h, single",
+      "disposition": "actionable",
+      "ledger_ids": [
+        "D8-23"
+      ],
+      "basis": "Grounded in Stage-2 Waves 1-4 verified findings + 2026-12-08 Addendum; mapped to P9."
+    },
+    {
+      "scan_id": "S24",
+      "source_ref": "research/deep-dives/intake-20261208-dec8/d11-splice-recycling-cdopd-colab.md research/deep-dives/intake-20261208-dec8/w4b-colab-training-reeval.md",
+      "implementation_ref": "epyc-inference-research:scripts/benchmark/",
+      "mechanism": "COLAB-DISTILL-DWC-CDOPD-PILOT-1",
+      "consumer": "handoffs/active/speculative-decoding.md",
+      "application": "Colab Ultra 20x Conditional Rank #4/#7: Run a budget-matched Colab distillation pilot comparing DWC restricted-KL (intake-3645, estimate: 8-16 G4 GPU-h) vs CD-O",
+      "disposition": "actionable",
+      "ledger_ids": [
+        "D8-24"
+      ],
+      "basis": "Grounded in Stage-2 Waves 1-4 verified findings + 2026-12-08 Addendum; mapped to P9."
+    },
+    {
+      "scan_id": "S25",
       "source_ref": "intake-3700",
       "implementation_ref": "handoffs/active/speculative-decoding.md",
       "mechanism": "K1",
@@ -1404,12 +1580,12 @@
       "application": "Decline OBLITERATED weight swap (missing 858.6M-param MTP block, GPQA 143->135/198, no enable_thinking).",
       "disposition": "declined",
       "ledger_ids": [
-        "D8-19"
+        "D8-25"
       ],
       "basis": "Directly disqualified on verified parameter deficit (no MTP) and equal-budget GPQA drop."
     },
     {
-      "scan_id": "S20",
+      "scan_id": "S26",
       "source_ref": "intake-3684,3685,3687,3693,3739,3740,3743",
       "implementation_ref": "handoffs/active/quantization-and-low-bit.md",
       "mechanism": "K2",
@@ -1417,38 +1593,38 @@
       "application": "Decline RegLUT, CodeGEMM, Decode Late, SealKV/CPTC decode kernels, and ExLlamaV3 v1.7.1 wave32-only ports on MI210/Zen 5.",
       "disposition": "declined",
       "ledger_ids": [
-        "D8-20"
+        "D8-26"
       ],
       "basis": "Hardware arithmetic and code verification rule out all five kernel ports on MI210/Zen 5."
     },
     {
-      "scan_id": "S21",
-      "source_ref": "intake-3711..3716,3731,3744",
+      "scan_id": "S27",
+      "source_ref": "intake-3711..3713,3744",
       "implementation_ref": "handoffs/active/long-context-program.md",
       "mechanism": "K3",
       "consumer": "handoffs/active/long-context-program.md",
-      "application": "Close Ark, WhiteMatter, PHOTON/Lux/Rebuilt, and SWAT as knowledge-only (pretraining-only or non-commercial license).",
+      "application": "Close Ark, WhiteMatter, and SWAT as knowledge-only (from-scratch pretraining only; PHOTON/Lux/PHOTON-Rebuilt promoted to P4).",
       "disposition": "context-only",
       "ledger_ids": [
-        "D8-21"
+        "D8-27"
       ],
-      "basis": "Pretraining requirement and non-commercial licenses preclude immediate operational port."
+      "basis": "From-scratch pretraining scale exceeds single-GPU monthly Colab pool."
     },
     {
-      "scan_id": "S22",
-      "source_ref": "intake-3727..3729",
+      "scan_id": "S28",
+      "source_ref": "handoffs/active/harness-program.md",
       "implementation_ref": "handoffs/active/harness-program.md",
       "mechanism": "K4",
       "consumer": "handoffs/active/harness-program.md",
-      "application": "Record CD-OPD and Google AI Colab compute tiers as deferred resource note under active no-training ruling.",
-      "disposition": "context-only",
+      "application": "Keep Qwen4 own-harness RL blocked by HARNESS-ADAPTER-LOCAL-PILOT-1 NO_GO (-8.00 pp) and keep local MI210/EPYC training deferred until kernel parity.",
+      "disposition": "declined",
       "ledger_ids": [
-        "D8-22"
+        "D8-28"
       ],
-      "basis": "Blocked by active no-training ruling and low CD-OPD selector precision."
+      "basis": "Explicitly preserved NO_GO gate per 2026-12-08 Addendum #1."
     },
     {
-      "scan_id": "S23",
+      "scan_id": "S29",
       "source_ref": "intake-3732,3634",
       "implementation_ref": "handoffs/active/harness-program.md",
       "mechanism": "K5",
@@ -1456,12 +1632,12 @@
       "application": "Decline SmallTide phase-temperature re-encounter (no new evidence over closed DROP receipts).",
       "disposition": "declined",
       "ledger_ids": [
-        "D8-23"
+        "D8-29"
       ],
       "basis": "Zero new evidence over closed DROP receipts."
     },
     {
-      "scan_id": "S24",
+      "scan_id": "S30",
       "source_ref": "intake-3719,3720,3349,2652,2563,1113",
       "implementation_ref": "handoffs/active/coordination-and-churn-pipeline.md",
       "mechanism": "K6",
@@ -1469,25 +1645,25 @@
       "application": "Record Self-Govern jury caution, Octopus-SI-OS borrow-only patterns, and requested re-encounters as knowledge-only.",
       "disposition": "context-only",
       "ledger_ids": [
-        "D8-24"
+        "D8-30"
       ],
       "basis": "No distinct immediate engineering gap beyond P7/P8."
     },
     {
-      "scan_id": "S25",
+      "scan_id": "S31",
       "source_ref": "intake-3706..3709,3746..3748,3753..3755",
       "implementation_ref": "handoffs/active/speculative-decoding.md",
       "mechanism": "M1",
       "consumer": "handoffs/active/speculative-decoding.md",
-      "application": "Monitor looped-LM self-speculation until a looped checkpoint passes local K0 accuracy parity.",
+      "application": "Monitor looped-LM self-speculation (and conditional Colab LoopD/LoopAhead drafters) until a looped checkpoint passes local K0 accuracy parity.",
       "disposition": "context-only",
       "ledger_ids": [
-        "D8-25"
+        "D8-31"
       ],
       "basis": "Unfired backbone-quality trigger."
     },
     {
-      "scan_id": "S26",
+      "scan_id": "S32",
       "source_ref": "intake-3741",
       "implementation_ref": "handoffs/active/cpu-decode-roofline-program.md",
       "mechanism": "M2",
@@ -1495,12 +1671,12 @@
       "application": "Monitor Zen 5 16-row interleaved Q2_0 layout until 2-bit quality gate clears.",
       "disposition": "context-only",
       "ledger_ids": [
-        "D8-26"
+        "D8-32"
       ],
       "basis": "Unfired quality-gate trigger."
     },
     {
-      "scan_id": "S27",
+      "scan_id": "S33",
       "source_ref": "intake-3694",
       "implementation_ref": "handoffs/active/kv-cache-program.md",
       "mechanism": "M3",
@@ -1508,9 +1684,22 @@
       "application": "Monitor MFlashKV stream-ordered submit/finish batching until MI210 DRAM-tier KV spill becomes a measured bottleneck.",
       "disposition": "context-only",
       "ledger_ids": [
-        "D8-27"
+        "D8-33"
       ],
       "basis": "Unfired DRAM-tier bottleneck trigger."
+    },
+    {
+      "scan_id": "S34",
+      "source_ref": "intake-3714,3715,3723,3731",
+      "implementation_ref": "handoffs/active/long-context-program.md",
+      "mechanism": "M4",
+      "consumer": "handoffs/active/long-context-program.md",
+      "application": "Monitor Qwen4-35B-A3B KV compressor (sparse attn already caps KV reads) and Colab Splice SFT (gated on P5 offline replay).",
+      "disposition": "context-only",
+      "ledger_ids": [
+        "D8-34"
+      ],
+      "basis": "Unfired bottleneck / replay triggers per Wave-4 w4a/w4b."
     }
   ],
   "actionable_additions": [
@@ -1619,62 +1808,104 @@
     {
       "ledger_id": "D8-18",
       "source": "research/deep-dives/intake-20261208-dec8/d12-governance-eval-rigor-harness.md",
-      "action": "Operator selects which of the 6 research-depth / hot-path refinements (3 framing questions per dive, optional 2nd deep pass on top intake before expanding others, rename dive-surfaced list to 'parked tangents', cap preliminary actionables at 3/dive, 'drop half the directions' Stage-3 check, hot-path explanation in dive reports) to adopt into .claude/skills/research-intake/SKILL.md.",
+      "action": "Operator selects which of the 4 balanced research-depth refinements to adopt into .claude/skills/research-intake/SKILL.md while preserving full Literature Expansion breadth and 4-wave auto-expansion: (i) open every Stage-2 dive brief with 3 framing questions (one idea / its edge / single result that would move it); (ii) run an ADDITIONAL deeper pass on the top 1-2 ranked intakes after normal sweeps (never replacing breadth); (iii) continue auto-expanding dive-surfaced sources but rank and label tangents as 'tangent' so they feed the KB without steering the plan; (iv) apply 'would it say more with half the directions?' only to Stage-3 actionables, never to ingestion/expansion. (Withdrawn: non-expanded 'parked tangents' and any depth-first variant replacing breadth.)",
       "terminal_mapping": "P8 / OP-RESEARCH-INTAKE-DEPTH-REFINEMENTS-1"
     },
     {
       "ledger_id": "D8-19",
+      "source": "research/deep-dives/intake-20261208-dec8/w4a-photon-lux-rebuilt-code.md",
+      "action": "Adapt Lux@797e992c2 (usable personal non-commercial code) KV pooling math on captured Qwen3.8-27B 16 full-attention layer KV activations (CPU-first offline baseline, gated on reading EA-POOL-SCREEN), plus optional PHOTON-Rebuilt@efd1df053 recall-only vs latent+recall shim comparison to separate retrieval copy-back from KV pooling.",
+      "terminal_mapping": "P4 / INF59-LUX-KV-POOLING-OFFLINE-SCREEN-1"
+    },
+    {
+      "ledger_id": "D8-20",
+      "source": "research/deep-dives/intake-20261208-dec8/w4a-photon-lux-rebuilt-code.md",
+      "action": "Train a PHOTON-style learned KV compressor (using Lux@797e992c2 trainer math, ~10:1 chunk ratio + local window + landmarks) on Google AI Ultra 20x Colab against frozen Qwen3.8-27B 16 full-attention layers only (estimate: 12-32 G4 GPU-h, 24h checkpoint/resume), returning compact compressor weights (qwen-kv-compressor.safetensors) for local MI210/Zen 5 KLD, LongBench/RULER, and decode tok/s validation via post-prefill cache rewrite (forward-porting per-cell bias from 379bf8695).",
+      "terminal_mapping": "P4 / COLAB-PHOTON-KV-COMPRESSOR-27B-1"
+    },
+    {
+      "ledger_id": "D8-21",
+      "source": "research/deep-dives/intake-20261208-dec8/w4b-colab-training-reeval.md",
+      "action": "Colab Ultra 20x Rank #1: Execute DF2-FT-1 (27B DFlash2 KL re-alignment pilot on served agentic traffic, target frozen; estimate: 8-16 G4 GPU-h pilot / 21-30 GPU-h full + regen, 24h checkpoint/resume), returning df2-ft1-*-Q8_0.gguf drafter weights for local MI210 + Zen 5 validation (KLD <= 0.005, :8083 temp-1 agentic acceptance lift over 0.29-0.39 baseline, paired ABBA decode tok/s).",
+      "terminal_mapping": "P9 / COLAB-DF2-FT1-REALIGN-PILOT-1"
+    },
+    {
+      "ledger_id": "D8-22",
+      "source": "research/deep-dives/intake-20261208-dec8/w4b-colab-training-reeval.md",
+      "action": "Colab Ultra 20x Rank #2/#3: Run DF2-BLOCK16 drafter first sweep on Colab Ultra 20x (estimate: ~1 G4 GPU-h initial sweep; 16-32 G4 GPU-h full block-16 run if sweep clears, 24h checkpoint/resume), returning df2-block16-Q8_0.gguf (with explicit dflash.block_size=16) for local MI210 + Zen 5 acceptance, KLD, and paired tok/s validation.",
+      "terminal_mapping": "P9 / COLAB-DF2-BLOCK16-SWEEP-1"
+    },
+    {
+      "ledger_id": "D8-23",
+      "source": "research/deep-dives/intake-20261208-dec8/d06-qwen4-mtp1207-flashhead.md",
+      "action": "Colab Ultra 20x Rank #2: Fit FlashHead-style cluster centroids for the Qwen4-35B-A3B MTP / DFlash2 draft head on Colab Ultra 20x (estimate: 2-6 G4 GPU-h, single session), returning qwen4-mtp-clusters.safetensors for local Zen 5 + MI210 draft acceptance and prefill/decode tok/s validation (verify head kept exact).",
+      "terminal_mapping": "P9 / COLAB-FLASHHEAD-QWEN4-CLUSTER-FIT-1"
+    },
+    {
+      "ledger_id": "D8-24",
+      "source": "research/deep-dives/intake-20261208-dec8/d11-splice-recycling-cdopd-colab.md",
+      "action": "Colab Ultra 20x Conditional Rank #4/#7: Run a budget-matched Colab distillation pilot comparing DWC restricted-KL (intake-3645, estimate: 8-16 G4 GPU-h) vs CD-OPD causal step selection (intake-3727, estimate: 16-32 G4 GPU-h, noting 56.8% top-1 causal selector precision) on a small drafter/student, returning Q8_0 GGUF artifacts for local Zen 5 + MI210 KLD and acceptance/eval validation after Ranks #1-#3.",
+      "terminal_mapping": "P9 / COLAB-DISTILL-DWC-CDOPD-PILOT-1"
+    },
+    {
+      "ledger_id": "D8-25",
       "source": "intake-3700",
       "action": "Decline OBLITERATED weight swap (missing 858.6M-param MTP block, GPQA 143->135/198, no enable_thinking).",
       "terminal_mapping": "declined: K1"
     },
     {
-      "ledger_id": "D8-20",
+      "ledger_id": "D8-26",
       "source": "intake-3684,3685,3687,3693,3739,3740,3743",
       "action": "Decline RegLUT, CodeGEMM, Decode Late, SealKV/CPTC decode kernels, and ExLlamaV3 v1.7.1 wave32-only ports on MI210/Zen 5.",
       "terminal_mapping": "declined: K2"
     },
     {
-      "ledger_id": "D8-21",
-      "source": "intake-3711..3716,3731,3744",
-      "action": "Close Ark, WhiteMatter, PHOTON/Lux/Rebuilt, and SWAT as knowledge-only (pretraining-only or non-commercial license).",
+      "ledger_id": "D8-27",
+      "source": "intake-3711..3713,3744",
+      "action": "Close Ark, WhiteMatter, and SWAT as knowledge-only (from-scratch pretraining only; PHOTON/Lux/PHOTON-Rebuilt promoted to P4).",
       "terminal_mapping": "knowledge_only: K3"
     },
     {
-      "ledger_id": "D8-22",
-      "source": "intake-3727..3729",
-      "action": "Record CD-OPD and Google AI Colab compute tiers as deferred resource note under active no-training ruling.",
-      "terminal_mapping": "knowledge_only: K4"
+      "ledger_id": "D8-28",
+      "source": "handoffs/active/harness-program.md",
+      "action": "Keep Qwen4 own-harness RL blocked by HARNESS-ADAPTER-LOCAL-PILOT-1 NO_GO (-8.00 pp) and keep local MI210/EPYC training deferred until kernel parity.",
+      "terminal_mapping": "declined: K4"
     },
     {
-      "ledger_id": "D8-23",
+      "ledger_id": "D8-29",
       "source": "intake-3732,3634",
       "action": "Decline SmallTide phase-temperature re-encounter (no new evidence over closed DROP receipts).",
       "terminal_mapping": "declined: K5"
     },
     {
-      "ledger_id": "D8-24",
+      "ledger_id": "D8-30",
       "source": "intake-3719,3720,3349,2652,2563,1113",
       "action": "Record Self-Govern jury caution, Octopus-SI-OS borrow-only patterns, and requested re-encounters as knowledge-only.",
       "terminal_mapping": "knowledge_only: K6"
     },
     {
-      "ledger_id": "D8-25",
+      "ledger_id": "D8-31",
       "source": "intake-3706..3709,3746..3748,3753..3755",
-      "action": "Monitor looped-LM self-speculation until a looped checkpoint passes local K0 accuracy parity.",
+      "action": "Monitor looped-LM self-speculation (and conditional Colab LoopD/LoopAhead drafters) until a looped checkpoint passes local K0 accuracy parity.",
       "terminal_mapping": "monitor: M1"
     },
     {
-      "ledger_id": "D8-26",
+      "ledger_id": "D8-32",
       "source": "intake-3741",
       "action": "Monitor Zen 5 16-row interleaved Q2_0 layout until 2-bit quality gate clears.",
       "terminal_mapping": "monitor: M2"
     },
     {
-      "ledger_id": "D8-27",
+      "ledger_id": "D8-33",
       "source": "intake-3694",
       "action": "Monitor MFlashKV stream-ordered submit/finish batching until MI210 DRAM-tier KV spill becomes a measured bottleneck.",
       "terminal_mapping": "monitor: M3"
+    },
+    {
+      "ledger_id": "D8-34",
+      "source": "intake-3714,3715,3723,3731",
+      "action": "Monitor Qwen4-35B-A3B KV compressor (sparse attn already caps KV reads) and Colab Splice SFT (gated on P5 offline replay).",
+      "terminal_mapping": "monitor: M4"
     }
   ],
   "steering_reconciliation": [
@@ -1730,7 +1961,7 @@
       "verbatim": "Value: INF-59 long-context; audit our HC fusions for the same write-overlap class; licences bar code reuse.",
       "disposition": "planned",
       "plan_ref": "P2",
-      "reason": "Read-only audit found existing overlap guards in local HC paths; planned adversarial >2K ubatch overlap regression under P2 and closed Lux/PHOTON Rebuilt under K3."
+      "reason": "Superseded in part by Addendum seq 11 (non-commercial licenses permit personal reuse -> P4); Basalt v0.7.1 HC overlap regression retained under P2."
     },
     {
       "seq": 7,
@@ -1739,7 +1970,7 @@
       "verbatim": "Value: refine epyc-root /research-intake — (i) three framing questions at the head of each Stage 2 dive brief; (ii) allow a second, deeper dive on the top-ranked intake before Literature Expansion on others; (iii) rename the dive-surfaced list to 'parked tangents', not auto-expanded; (iv) cap preliminary actionables at 3 per dive; (v) a 'drop half the directions' check on the Stage 3 plan; (vi) hot-path explanation in dive reports. Treat as proposals for the operator.",
       "disposition": "planned",
       "plan_ref": "P8",
-      "reason": "Grounded against actual research-depth/SKILL.md (intake-3738) and staged as explicit operator-decision box OP-RESEARCH-INTAKE-DEPTH-REFINEMENTS-1 under P8."
+      "reason": "Superseded by Addendum seq 12: replaced with the 4 balanced refinements preserving full Literature Expansion breadth under P8; non-expanded 'parked tangents' withdrawn."
     },
     {
       "seq": 8,
@@ -1748,7 +1979,7 @@
       "verbatim": "Value: deferred training (DF2-FT-1 21-30 MI210-h estimate, DF2-BLOCK16, a FlashHead-style cluster fit); blocked by the 2026-11-24 'no training until kernel parity' ruling and HARNESS-ADAPTER-LOCAL-PILOT-1 NO_GO; record as a resource note, not a plan.",
       "disposition": "context-only",
       "plan_ref": null,
-      "reason": "Recorded intake-3728/3729 strictly as a deferred resource note under K4 with zero active training tasks."
+      "reason": "Superseded by Addendum seq 10: 2026-11-24 training deferral LIFTED for Colab Ultra 20x jobs -> P9 & P4; local MI210/EPYC training stays deferred and Qwen4 own-harness RL stays blocked under K4."
     },
     {
       "seq": 9,
@@ -1758,6 +1989,33 @@
       "disposition": "declined",
       "plan_ref": null,
       "reason": "SmallTide follow-up (intake-3732 + intake-3634 re-encounter) declined under K5; article body unreadable and local phase-sampler arms closed DROP."
+    },
+    {
+      "seq": 10,
+      "stage": 3,
+      "ts": "2026-12-08T09:30:16Z",
+      "verbatim": "1. TRAINING DEFERRAL LIFTED FOR COLAB (operator decision, 2026-12-08): Google AI Ultra 20x (~180-220 RTX PRO 6000 / G4 GPU-hours or ~110 H100 GPU-hours + $100/month Google Cloud credit); 2026-11-24 ruling lifted for Colab jobs; seed ranked Colab training backlog (DF2-FT-1, DF2-BLOCK16, FlashHead cluster fit, PHOTON learned KV compressor); Qwen4 own-harness RL stays blocked by HARNESS-ADAPTER-LOCAL-PILOT-1 NO_GO (-8.00 pp).",
+      "disposition": "planned",
+      "plan_ref": "P9",
+      "reason": "Re-evaluated all 17 training/distillation/drafter items in Wave-4 w4b-colab-training-reeval.md; seeded P9 (4 Colab tasks + P4 PHOTON 27B KV compressor) against ~200 G4-h/mo pool while keeping own-harness RL blocked under K4 and local MI210/EPYC training deferred."
+    },
+    {
+      "seq": 11,
+      "stage": 3,
+      "ts": "2026-12-08T09:30:16Z",
+      "verbatim": "2. PHOTON FAMILY CORRECTION: This project is 100% personal, non-commercial use. The non-commercial licences on Lux/PHOTON-R and PHOTON Rebuilt do NOT restrict this use. Treat both as fully usable, forkable and portable code. Evaluate PHOTON Rebuilt GGUF-to-.photon, Lux CPU-first baseline, and Colab-trained learned KV compressor.",
+      "disposition": "planned",
+      "plan_ref": "P4",
+      "reason": "Cloned & audited Lux@797e992c2 and PHOTON-Rebuilt@efd1df053 in Wave-4 w4a (opus); upgraded intake-3715 -> adopt_component and intake-3716 -> adopt_patterns; removed all license-based closures from K3 and added INF59-LUX-KV-POOLING-OFFLINE-SCREEN-1 + COLAB-PHOTON-KV-COMPRESSOR-27B-1 to P4."
+    },
+    {
+      "seq": 12,
+      "stage": 3,
+      "ts": "2026-12-08T09:30:16Z",
+      "verbatim": "3. RESEARCH-DEPTH SKILL: BALANCED REFINEMENT ONLY: Do NOT reduce Literature Expansion, auto-expansion of dive-surfaced sources, or the number of Stage 2 sweeps. Acceptable refinements: (i) 3 framing questions, (ii) additional deeper pass on top 1-2 ranked intakes after normal sweeps, (iii) auto-expanded dive-surfaced sources ranked & labelled 'tangent', (iv) 'half the directions' check on Stage-3 actionables only. Withdrawn: non-expanded 'parked tangents'.",
+      "disposition": "planned",
+      "plan_ref": "P8",
+      "reason": "Replaced OP-RESEARCH-INTAKE-DEPTH-REFINEMENTS-1 with the exact 4 balanced refinements preserving full breadth/4-wave auto-expansion, explicitly recording 'parked tangents' and breadth-reducing variants as withdrawn."
     }
   ],
   "outcome_reviews": {
@@ -1983,70 +2241,154 @@
       ]
     },
     "D8-18": {
-      "required_outcome": "Operator selection recorded for all 6 proposals and approved edits applied to .claude/skills/research-intake/SKILL.md (or declined).",
+      "required_outcome": "Operator selection recorded for all 4 balanced refinements and approved edits applied to .claude/skills/research-intake/SKILL.md (or declined).",
       "review_status": "preserved",
       "review_basis": "Mapped to P8 / OP-RESEARCH-INTAKE-DEPTH-REFINEMENTS-1; exact proposed task package covers this outcome on verified active owner handoffs/active/reviewer-control-plane.md.",
       "task_refs": [
         {
           "owner": "handoffs/active/reviewer-control-plane.md",
           "task_id": "OP-RESEARCH-INTAKE-DEPTH-REFINEMENTS-1",
-          "task_text": "- [ ] **OP-RESEARCH-INTAKE-DEPTH-REFINEMENTS-1** [operator-decision] Operator selects which of the 6 research-depth / hot-path refinements (3 framing questions per dive, optional 2nd deep pass on top intake before expanding others, rename dive-surfaced list to 'parked tangents', cap preliminary actionables at 3/dive, 'drop half the directions' Stage-3 check, hot-path explanation in dive reports) to adopt into .claude/skills/research-intake/SKILL.md.",
-          "acceptance": "Operator ruling recorded for all 6 proposals."
+          "task_text": "- [ ] **OP-RESEARCH-INTAKE-DEPTH-REFINEMENTS-1** [operator-decision] Operator selects which of the 4 balanced research-depth refinements to adopt into .claude/skills/research-intake/SKILL.md while preserving full Literature Expansion breadth and 4-wave auto-expansion: (i) open every Stage-2 dive brief with 3 framing questions (one idea / its edge / single result that would move it); (ii) run an ADDITIONAL deeper pass on the top 1-2 ranked intakes after normal sweeps (never replacing breadth); (iii) continue auto-expanding dive-surfaced sources but rank and label tangents as 'tangent' so they feed the KB without steering the plan; (iv) apply 'would it say more with half the directions?' only to Stage-3 actionables, never to ingestion/expansion. (Withdrawn: non-expanded 'parked tangents' and any depth-first variant replacing breadth.)",
+          "acceptance": "Operator ruling recorded for all 4 balanced refinements."
         }
       ]
     },
     "D8-19": {
+      "required_outcome": "Offline Zen 5 screen JSON reports Qwen3.8-27B full-attn KV pooling vs window+landmarks quality/KLD and recall-only control with GO/DROP gate for Colab compressor training.",
+      "review_status": "preserved",
+      "review_basis": "Mapped to P4 / INF59-LUX-KV-POOLING-OFFLINE-SCREEN-1; exact proposed task package covers this outcome on verified active owner handoffs/active/long-context-program.md.",
+      "task_refs": [
+        {
+          "owner": "handoffs/active/long-context-program.md",
+          "task_id": "INF59-LUX-KV-POOLING-OFFLINE-SCREEN-1",
+          "task_text": "- [ ] **INF59-LUX-KV-POOLING-OFFLINE-SCREEN-1** [non-inference] Adapt Lux@797e992c2 (usable personal non-commercial code) KV pooling math on captured Qwen3.8-27B 16 full-attention layer KV activations (CPU-first offline baseline, gated on reading EA-POOL-SCREEN), plus optional PHOTON-Rebuilt@efd1df053 recall-only vs latent+recall shim comparison to separate retrieval copy-back from KV pooling.",
+          "acceptance": "Offline Lux KV pooling + recall-only control JSON receipt filed with GO/DROP verdict."
+        }
+      ]
+    },
+    "D8-20": {
+      "required_outcome": "Colab-trained qwen-kv-compressor.safetensors archived with SHA-256 and local MI210 + Zen 5 validation receipt reports KLD, LongBench/RULER parity vs full KV, and 32K/256K decode tok/s.",
+      "review_status": "preserved",
+      "review_basis": "Mapped to P4 / COLAB-PHOTON-KV-COMPRESSOR-27B-1; exact proposed task package covers this outcome on verified active owner handoffs/active/long-context-program.md.",
+      "task_refs": [
+        {
+          "owner": "handoffs/active/long-context-program.md",
+          "task_id": "COLAB-PHOTON-KV-COMPRESSOR-27B-1",
+          "task_text": "- [ ] **COLAB-PHOTON-KV-COMPRESSOR-27B-1** [non-inference] Train a PHOTON-style learned KV compressor (using Lux@797e992c2 trainer math, ~10:1 chunk ratio + local window + landmarks) on Google AI Ultra 20x Colab against frozen Qwen3.8-27B 16 full-attention layers only (estimate: 12-32 G4 GPU-h, 24h checkpoint/resume), returning compact compressor weights (qwen-kv-compressor.safetensors) for local MI210/Zen 5 KLD, LongBench/RULER, and decode tok/s validation via post-prefill cache rewrite (forward-porting per-cell bias from 379bf8695).",
+          "acceptance": "Compressor weights SHA-256 + local MI210/Zen 5 KLD, LongBench/RULER, and decode tok/s receipt filed."
+        }
+      ]
+    },
+    "D8-21": {
+      "required_outcome": "Colab-trained df2-ft1-*-Q8_0.gguf archived with SHA-256 and local MI210 + Zen 5 ABBA receipt confirms acceptance lift and decode tok/s delta with zero KLD regression.",
+      "review_status": "preserved",
+      "review_basis": "Mapped to P9 / COLAB-DF2-FT1-REALIGN-PILOT-1; exact proposed task package covers this outcome on verified active owner handoffs/active/speculative-decoding.md.",
+      "task_refs": [
+        {
+          "owner": "handoffs/active/speculative-decoding.md",
+          "task_id": "COLAB-DF2-FT1-REALIGN-PILOT-1",
+          "task_text": "- [ ] **COLAB-DF2-FT1-REALIGN-PILOT-1** [non-inference] Colab Ultra 20x Rank #1: Execute DF2-FT-1 (27B DFlash2 KL re-alignment pilot on served agentic traffic, target frozen; estimate: 8-16 G4 GPU-h pilot / 21-30 GPU-h full + regen, 24h checkpoint/resume), returning df2-ft1-*-Q8_0.gguf drafter weights for local MI210 + Zen 5 validation (KLD <= 0.005, :8083 temp-1 agentic acceptance lift over 0.29-0.39 baseline, paired ABBA decode tok/s).",
+          "acceptance": "df2-ft1 GGUF SHA-256 + local MI210/Zen 5 acceptance/tok-s ABBA receipt filed."
+        }
+      ]
+    },
+    "D8-22": {
+      "required_outcome": "Initial ~1 GPU-h Colab sweep receipt filed with GO/DROP; if GO, df2-block16-Q8_0.gguf SHA-256 + local MI210/Zen 5 paired acceptance and tok/s receipt filed.",
+      "review_status": "preserved",
+      "review_basis": "Mapped to P9 / COLAB-DF2-BLOCK16-SWEEP-1; exact proposed task package covers this outcome on verified active owner handoffs/active/speculative-decoding.md.",
+      "task_refs": [
+        {
+          "owner": "handoffs/active/speculative-decoding.md",
+          "task_id": "COLAB-DF2-BLOCK16-SWEEP-1",
+          "task_text": "- [ ] **COLAB-DF2-BLOCK16-SWEEP-1** [non-inference] Colab Ultra 20x Rank #2/#3: Run DF2-BLOCK16 drafter first sweep on Colab Ultra 20x (estimate: ~1 G4 GPU-h initial sweep; 16-32 G4 GPU-h full block-16 run if sweep clears, 24h checkpoint/resume), returning df2-block16-Q8_0.gguf (with explicit dflash.block_size=16) for local MI210 + Zen 5 acceptance, KLD, and paired tok/s validation.",
+          "acceptance": "Colab sweep JSON + (if GO) local MI210/Zen 5 block-16 GGUF validation receipt filed."
+        }
+      ]
+    },
+    "D8-23": {
+      "required_outcome": "Cluster centroid artifact archived with SHA-256 and local Zen 5 + MI210 paired receipt compares FlashHead clusters vs top-65536 and full 248k draft vocab on acceptance and tok/s.",
+      "review_status": "preserved",
+      "review_basis": "Mapped to P9 / COLAB-FLASHHEAD-QWEN4-CLUSTER-FIT-1; exact proposed task package covers this outcome on verified active owner handoffs/active/speculative-decoding.md.",
+      "task_refs": [
+        {
+          "owner": "handoffs/active/speculative-decoding.md",
+          "task_id": "COLAB-FLASHHEAD-QWEN4-CLUSTER-FIT-1",
+          "task_text": "- [ ] **COLAB-FLASHHEAD-QWEN4-CLUSTER-FIT-1** [non-inference] Colab Ultra 20x Rank #2: Fit FlashHead-style cluster centroids for the Qwen4-35B-A3B MTP / DFlash2 draft head on Colab Ultra 20x (estimate: 2-6 G4 GPU-h, single session), returning qwen4-mtp-clusters.safetensors for local Zen 5 + MI210 draft acceptance and prefill/decode tok/s validation (verify head kept exact).",
+          "acceptance": "Cluster centroid SHA-256 + local Zen 5/MI210 acceptance and tok/s receipt filed."
+        }
+      ]
+    },
+    "D8-24": {
+      "required_outcome": "Paired DWC vs CD-OPD student Q8_0 GGUF artifacts archived with SHA-256 and local Zen 5 + MI210 KLD, acceptance, and benchmark receipt filed.",
+      "review_status": "preserved",
+      "review_basis": "Mapped to P9 / COLAB-DISTILL-DWC-CDOPD-PILOT-1; exact proposed task package covers this outcome on verified active owner handoffs/active/speculative-decoding.md.",
+      "task_refs": [
+        {
+          "owner": "handoffs/active/speculative-decoding.md",
+          "task_id": "COLAB-DISTILL-DWC-CDOPD-PILOT-1",
+          "task_text": "- [ ] **COLAB-DISTILL-DWC-CDOPD-PILOT-1** [non-inference] Colab Ultra 20x Conditional Rank #4/#7: Run a budget-matched Colab distillation pilot comparing DWC restricted-KL (intake-3645, estimate: 8-16 G4 GPU-h) vs CD-OPD causal step selection (intake-3727, estimate: 16-32 G4 GPU-h, noting 56.8% top-1 causal selector precision) on a small drafter/student, returning Q8_0 GGUF artifacts for local Zen 5 + MI210 KLD and acceptance/eval validation after Ranks #1-#3.",
+          "acceptance": "DWC vs CD-OPD GGUF SHA-256s + local Zen 5/MI210 validation receipt filed."
+        }
+      ]
+    },
+    "D8-25": {
       "required_outcome": "Decline OBLITERATED weight swap (missing 858.6M-param MTP block, GPQA 143->135/198, no enable_thinking).",
       "review_status": "closed-with-basis",
       "review_basis": "Directly disqualified on verified parameter deficit (no MTP) and equal-budget GPQA drop.",
       "task_refs": []
     },
-    "D8-20": {
+    "D8-26": {
       "required_outcome": "Decline RegLUT, CodeGEMM, Decode Late, SealKV/CPTC decode kernels, and ExLlamaV3 v1.7.1 wave32-only ports on MI210/Zen 5.",
       "review_status": "closed-with-basis",
       "review_basis": "Hardware arithmetic and code verification rule out all five kernel ports on MI210/Zen 5.",
       "task_refs": []
     },
-    "D8-21": {
-      "required_outcome": "Close Ark, WhiteMatter, PHOTON/Lux/Rebuilt, and SWAT as knowledge-only (pretraining-only or non-commercial license).",
+    "D8-27": {
+      "required_outcome": "Close Ark, WhiteMatter, and SWAT as knowledge-only (from-scratch pretraining only; PHOTON/Lux/PHOTON-Rebuilt promoted to P4).",
       "review_status": "closed-with-basis",
-      "review_basis": "Pretraining requirement and non-commercial licenses preclude immediate operational port.",
+      "review_basis": "From-scratch pretraining scale exceeds single-GPU monthly Colab pool.",
       "task_refs": []
     },
-    "D8-22": {
-      "required_outcome": "Record CD-OPD and Google AI Colab compute tiers as deferred resource note under active no-training ruling.",
+    "D8-28": {
+      "required_outcome": "Keep Qwen4 own-harness RL blocked by HARNESS-ADAPTER-LOCAL-PILOT-1 NO_GO (-8.00 pp) and keep local MI210/EPYC training deferred until kernel parity.",
       "review_status": "closed-with-basis",
-      "review_basis": "Blocked by active no-training ruling and low CD-OPD selector precision.",
+      "review_basis": "Explicitly preserved NO_GO gate per 2026-12-08 Addendum #1.",
       "task_refs": []
     },
-    "D8-23": {
+    "D8-29": {
       "required_outcome": "Decline SmallTide phase-temperature re-encounter (no new evidence over closed DROP receipts).",
       "review_status": "closed-with-basis",
       "review_basis": "Zero new evidence over closed DROP receipts.",
       "task_refs": []
     },
-    "D8-24": {
+    "D8-30": {
       "required_outcome": "Record Self-Govern jury caution, Octopus-SI-OS borrow-only patterns, and requested re-encounters as knowledge-only.",
       "review_status": "closed-with-basis",
       "review_basis": "No distinct immediate engineering gap beyond P7/P8.",
       "task_refs": []
     },
-    "D8-25": {
-      "required_outcome": "Monitor looped-LM self-speculation until a looped checkpoint passes local K0 accuracy parity.",
+    "D8-31": {
+      "required_outcome": "Monitor looped-LM self-speculation (and conditional Colab LoopD/LoopAhead drafters) until a looped checkpoint passes local K0 accuracy parity.",
       "review_status": "closed-with-basis",
       "review_basis": "Unfired backbone-quality trigger.",
       "task_refs": []
     },
-    "D8-26": {
+    "D8-32": {
       "required_outcome": "Monitor Zen 5 16-row interleaved Q2_0 layout until 2-bit quality gate clears.",
       "review_status": "closed-with-basis",
       "review_basis": "Unfired quality-gate trigger.",
       "task_refs": []
     },
-    "D8-27": {
+    "D8-33": {
       "required_outcome": "Monitor MFlashKV stream-ordered submit/finish batching until MI210 DRAM-tier KV spill becomes a measured bottleneck.",
       "review_status": "closed-with-basis",
       "review_basis": "Unfired DRAM-tier bottleneck trigger.",
+      "task_refs": []
+    },
+    "D8-34": {
+      "required_outcome": "Monitor Qwen4-35B-A3B KV compressor (sparse attn already caps KV reads) and Colab Splice SFT (gated on P5 offline replay).",
+      "review_status": "closed-with-basis",
+      "review_basis": "Unfired bottleneck / replay triggers per Wave-4 w4a/w4b.",
       "task_refs": []
     }
   },
@@ -2121,7 +2463,31 @@
     },
     {
       "owner": "handoffs/active/reviewer-control-plane.md",
-      "task_text": "- [ ] **OP-RESEARCH-INTAKE-DEPTH-REFINEMENTS-1** [operator-decision] Operator selects which of the 6 research-depth / hot-path refinements (3 framing questions per dive, optional 2nd deep pass on top intake before expanding others, rename dive-surfaced list to 'parked tangents', cap preliminary actionables at 3/dive, 'drop half the directions' Stage-3 check, hot-path explanation in dive reports) to adopt into .claude/skills/research-intake/SKILL.md."
+      "task_text": "- [ ] **OP-RESEARCH-INTAKE-DEPTH-REFINEMENTS-1** [operator-decision] Operator selects which of the 4 balanced research-depth refinements to adopt into .claude/skills/research-intake/SKILL.md while preserving full Literature Expansion breadth and 4-wave auto-expansion: (i) open every Stage-2 dive brief with 3 framing questions (one idea / its edge / single result that would move it); (ii) run an ADDITIONAL deeper pass on the top 1-2 ranked intakes after normal sweeps (never replacing breadth); (iii) continue auto-expanding dive-surfaced sources but rank and label tangents as 'tangent' so they feed the KB without steering the plan; (iv) apply 'would it say more with half the directions?' only to Stage-3 actionables, never to ingestion/expansion. (Withdrawn: non-expanded 'parked tangents' and any depth-first variant replacing breadth.)"
+    },
+    {
+      "owner": "handoffs/active/long-context-program.md",
+      "task_text": "- [ ] **INF59-LUX-KV-POOLING-OFFLINE-SCREEN-1** [non-inference] Adapt Lux@797e992c2 (usable personal non-commercial code) KV pooling math on captured Qwen3.8-27B 16 full-attention layer KV activations (CPU-first offline baseline, gated on reading EA-POOL-SCREEN), plus optional PHOTON-Rebuilt@efd1df053 recall-only vs latent+recall shim comparison to separate retrieval copy-back from KV pooling."
+    },
+    {
+      "owner": "handoffs/active/long-context-program.md",
+      "task_text": "- [ ] **COLAB-PHOTON-KV-COMPRESSOR-27B-1** [non-inference] Train a PHOTON-style learned KV compressor (using Lux@797e992c2 trainer math, ~10:1 chunk ratio + local window + landmarks) on Google AI Ultra 20x Colab against frozen Qwen3.8-27B 16 full-attention layers only (estimate: 12-32 G4 GPU-h, 24h checkpoint/resume), returning compact compressor weights (qwen-kv-compressor.safetensors) for local MI210/Zen 5 KLD, LongBench/RULER, and decode tok/s validation via post-prefill cache rewrite (forward-porting per-cell bias from 379bf8695)."
+    },
+    {
+      "owner": "handoffs/active/speculative-decoding.md",
+      "task_text": "- [ ] **COLAB-DF2-FT1-REALIGN-PILOT-1** [non-inference] Colab Ultra 20x Rank #1: Execute DF2-FT-1 (27B DFlash2 KL re-alignment pilot on served agentic traffic, target frozen; estimate: 8-16 G4 GPU-h pilot / 21-30 GPU-h full + regen, 24h checkpoint/resume), returning df2-ft1-*-Q8_0.gguf drafter weights for local MI210 + Zen 5 validation (KLD <= 0.005, :8083 temp-1 agentic acceptance lift over 0.29-0.39 baseline, paired ABBA decode tok/s)."
+    },
+    {
+      "owner": "handoffs/active/speculative-decoding.md",
+      "task_text": "- [ ] **COLAB-DF2-BLOCK16-SWEEP-1** [non-inference] Colab Ultra 20x Rank #2/#3: Run DF2-BLOCK16 drafter first sweep on Colab Ultra 20x (estimate: ~1 G4 GPU-h initial sweep; 16-32 G4 GPU-h full block-16 run if sweep clears, 24h checkpoint/resume), returning df2-block16-Q8_0.gguf (with explicit dflash.block_size=16) for local MI210 + Zen 5 acceptance, KLD, and paired tok/s validation."
+    },
+    {
+      "owner": "handoffs/active/speculative-decoding.md",
+      "task_text": "- [ ] **COLAB-FLASHHEAD-QWEN4-CLUSTER-FIT-1** [non-inference] Colab Ultra 20x Rank #2: Fit FlashHead-style cluster centroids for the Qwen4-35B-A3B MTP / DFlash2 draft head on Colab Ultra 20x (estimate: 2-6 G4 GPU-h, single session), returning qwen4-mtp-clusters.safetensors for local Zen 5 + MI210 draft acceptance and prefill/decode tok/s validation (verify head kept exact)."
+    },
+    {
+      "owner": "handoffs/active/speculative-decoding.md",
+      "task_text": "- [ ] **COLAB-DISTILL-DWC-CDOPD-PILOT-1** [non-inference] Colab Ultra 20x Conditional Rank #4/#7: Run a budget-matched Colab distillation pilot comparing DWC restricted-KL (intake-3645, estimate: 8-16 G4 GPU-h) vs CD-OPD causal step selection (intake-3727, estimate: 16-32 G4 GPU-h, noting 56.8% top-1 causal selector precision) on a small drafter/student, returning Q8_0 GGUF artifacts for local Zen 5 + MI210 KLD and acceptance/eval validation after Ranks #1-#3."
     }
   ]
 }

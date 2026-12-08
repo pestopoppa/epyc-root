@@ -1,10 +1,10 @@
 # Research Intake Deep Dives — Dec 8, 2026 Morning Brief (`intake-3682..intake-3756`)
 
-- **Lane HEAD:** `204d5bb540ca46a5484b8304b159790418ef9de5` | **Entries:** `75` new (`52` Wave 1 + `16` Wave 2 + `7` Wave 3) + `6` KB re-encounters | **Raw-anchor marks:** `248/248` verified.
-- **Stage-3 Plan:** [`stage3-plan.md`](stage3-plan.md)
+- **Lane HEAD:** `204d5bb540ca46a5484b8304b159790418ef9de5` | **Entries:** `75` new (`52` Wave 1 + `16` Wave 2 + `7` Wave 3; Wave 4 Addendum code & Colab audits `w4a`/`w4b`) + `6` KB re-encounters | **Raw-anchor marks:** `248/248` verified.
+- **Stage-3 Plan (Addendum-Amended):** [`stage3-plan.md`](stage3-plan.md)
 - **Operator Brief:** [`operator-brief.md`](operator-brief.md)
 
-## Dive Reports (18 files across 3 waves)
+## Dive Reports (20 files across 4 waves)
 
 - [`d01-llamacpp-aiter-exl3.md`](d01-llamacpp-aiter-exl3.md)
 - [`d02-qwen4fast-playbook.md`](d02-qwen4fast-playbook.md)
@@ -24,3 +24,5 @@
 - [`w2d-loop-and-drafter-routing.md`](w2d-loop-and-drafter-routing.md)
 - [`w3a-dflash-gist-and-parakeet.md`](w3a-dflash-gist-and-parakeet.md)
 - [`w3b-loop-and-banditspec-repos.md`](w3b-loop-and-banditspec-repos.md)
+- [`w4a-photon-lux-rebuilt-code.md`](w4a-photon-lux-rebuilt-code.md)
+- [`w4b-colab-training-reeval.md`](w4b-colab-training-reeval.md)
