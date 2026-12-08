@@ -1,0 +1,26 @@
+# Research Intake Deep Dives — Dec 8, 2026 Morning Brief (`intake-3682..intake-3756`)
+
+- **Lane HEAD:** `204d5bb540ca46a5484b8304b159790418ef9de5` | **Entries:** `75` new (`52` Wave 1 + `16` Wave 2 + `7` Wave 3) + `6` KB re-encounters | **Raw-anchor marks:** `248/248` verified.
+- **Stage-3 Plan:** [`stage3-plan.md`](stage3-plan.md)
+- **Operator Brief:** [`operator-brief.md`](operator-brief.md)
+
+## Dive Reports (18 files across 3 waves)
+
+- [`d01-llamacpp-aiter-exl3.md`](d01-llamacpp-aiter-exl3.md)
+- [`d02-qwen4fast-playbook.md`](d02-qwen4fast-playbook.md)
+- [`d03-reglut-cpu-expert-offload.md`](d03-reglut-cpu-expert-offload.md)
+- [`d04-sealkv-jetqsparse.md`](d04-sealkv-jetqsparse.md)
+- [`d05-mflashkv-tstt-qwenaudiojev.md`](d05-mflashkv-tstt-qwenaudiojev.md)
+- [`d06-qwen4-mtp1207-flashhead.md`](d06-qwen4-mtp1207-flashhead.md)
+- [`d07-abliteration-glp-weightless.md`](d07-abliteration-glp-weightless.md)
+- [`d08-looped-lm-speculation.md`](d08-looped-lm-speculation.md)
+- [`d09-memento-ark-whitematter.md`](d09-memento-ark-whitematter.md)
+- [`d10-photon-basalt-hc-overlap.md`](d10-photon-basalt-hc-overlap.md)
+- [`d11-splice-recycling-cdopd-colab.md`](d11-splice-recycling-cdopd-colab.md)
+- [`d12-governance-eval-rigor-harness.md`](d12-governance-eval-rigor-harness.md)
+- [`w2a-prs-and-gufo.md`](w2a-prs-and-gufo.md)
+- [`w2b-lowbit-and-offload.md`](w2b-lowbit-and-offload.md)
+- [`w2c-kv-and-abliteration.md`](w2c-kv-and-abliteration.md)
+- [`w2d-loop-and-drafter-routing.md`](w2d-loop-and-drafter-routing.md)
+- [`w3a-dflash-gist-and-parakeet.md`](w3a-dflash-gist-and-parakeet.md)
+- [`w3b-loop-and-banditspec-repos.md`](w3b-loop-and-banditspec-repos.md)
