@@ -158,25 +158,25 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-07T23:59:51Z",
-  "head_sha": "91fff194741e2f3d87ce0be7d657373525efdcde",
+  "generated_at": "2026-12-08T00:11:30Z",
+  "head_sha": "f51add3225122e50f82f39a51d60e70d095c37e7",
   "inflow_summary": {
-    "churn_48h": 92,
-    "churn_7d": 845,
+    "churn_48h": 93,
+    "churn_7d": 846,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 11,
-      "ticked": 81,
+      "ticked": 82,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 129,
-      "ticked": 673,
+      "ticked": 674,
       "transferred_folded": 43
     },
-    "closed_48h": 81,
-    "closed_7d": 673,
+    "closed_48h": 82,
+    "closed_7d": 674,
     "followup_48h": 0,
     "followup_7d": 86,
     "intake_48h": 55,
@@ -200,7 +200,7 @@
   },
   "nodes": [
     {
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 134,
       "blocked": 1,
       "blocked_by": [],
@@ -389,7 +389,7 @@
       "track": "model evaluation queue"
     },
     {
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 75,
       "blocked": 0,
       "blocked_by": [],
@@ -514,7 +514,7 @@
       "track": "canonical judge suite revamp"
     },
     {
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 139,
       "blocked": 1,
       "blocked_by": [],
@@ -669,7 +669,7 @@
       "track": "episodic memory integrity"
     },
     {
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 240,
       "blocked": 0,
       "blocked_by": [],
@@ -850,7 +850,7 @@
       "track": "eval tower verification"
     },
     {
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 1269,
       "blocked": 0,
       "blocked_by": [],
@@ -1024,7 +1024,7 @@
       "track": "autokernel research loop"
     },
     {
-      "age_days": 4,
+      "age_days": 5,
       "archived_closed": 248,
       "blocked": 0,
       "blocked_by": [],
@@ -1114,7 +1114,7 @@
       "track": "numa placement and contention program"
     },
     {
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
@@ -1305,7 +1305,7 @@
       "track": "speculative decoding mtp refresh"
     },
     {
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 138,
       "blocked": 0,
       "blocked_by": [],
@@ -1524,7 +1524,7 @@
       "track": "yarn context extension research"
     },
     {
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
@@ -1748,7 +1748,7 @@
       "track": "autokernel aggregate candidate (champion)"
     },
     {
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 161,
       "blocked": 0,
       "blocked_by": [],
@@ -1969,7 +1969,7 @@
       "track": "cpu decode roofline program"
     },
     {
-      "age_days": 3,
+      "age_days": 4,
       "archived_closed": 112,
       "blocked": 0,
       "blocked_by": [],
@@ -2173,7 +2173,7 @@
       "track": "deepseek v41 flash evaluation"
     },
     {
-      "age_days": 3,
+      "age_days": 4,
       "archived_closed": 121,
       "blocked": 2,
       "blocked_by": [],
@@ -2305,7 +2305,7 @@
       "track": "conversation stack (speech)"
     },
     {
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 72,
       "blocked": 0,
       "blocked_by": [],
@@ -2483,7 +2483,7 @@
       "track": "exl3 cpu mi210 implementation"
     },
     {
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 153,
       "blocked": 0,
       "blocked_by": [
@@ -2707,7 +2707,7 @@
       "track": "autokernel akx program (keep gate + all dims)"
     },
     {
-      "age_days": 4,
+      "age_days": 5,
       "archived_closed": 24,
       "blocked": 0,
       "blocked_by": [],
@@ -2833,7 +2833,7 @@
       "track": "v11 promotion checklist"
     },
     {
-      "age_days": 3,
+      "age_days": 4,
       "blocked": 0,
       "blocked_by": [
         "INF-70"
@@ -2951,7 +2951,7 @@
       "track": "amd upstream contribution and collaboration"
     },
     {
-      "age_days": 7,
+      "age_days": 8,
       "archived_closed": 149,
       "blocked": 0,
       "blocked_by": [
@@ -3012,7 +3012,7 @@
       "track": "internal kb rag"
     },
     {
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 102,
       "blocked": 0,
       "blocked_by": [
@@ -3148,7 +3148,7 @@
       "track": "glm52 reviewer capability gates"
     },
     {
-      "age_days": 4,
+      "age_days": 5,
       "archived_closed": 314,
       "blocked": 1,
       "blocked_by": [],
@@ -3324,7 +3324,7 @@
       "track": "autopilot continuous optimization"
     },
     {
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 213,
       "blocked": 0,
       "blocked_by": [],
@@ -3478,7 +3478,7 @@
       "track": "context folding progressive"
     },
     {
-      "age_days": 3,
+      "age_days": 4,
       "archived_closed": 185,
       "blocked": 0,
       "blocked_by": [],
@@ -3641,7 +3641,7 @@
       "track": "decision aware routing"
     },
     {
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 102,
       "blocked": 0,
       "blocked_by": [
@@ -3797,7 +3797,7 @@
       "track": "churn pipeline"
     },
     {
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 317,
       "blocked": 0,
       "blocked_by": [],
@@ -3983,7 +3983,7 @@
       "track": "non inference backlog"
     },
     {
-      "age_days": 6,
+      "age_days": 7,
       "archived_closed": 380,
       "blocked": 0,
       "blocked_by": [],
@@ -4103,7 +4103,7 @@
       "track": "session bus thin dispatcher"
     },
     {
-      "age_days": 3,
+      "age_days": 4,
       "archived_closed": 121,
       "blocked": 0,
       "blocked_by": [],
@@ -4294,22 +4294,22 @@
       "handoff": "kv-cache-program.md",
       "id": "RTG-58",
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 79,
+        "churn_48h": 6,
+        "churn_7d": 80,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 13,
-          "ticked": 57,
+          "ticked": 58,
           "transferred_folded": 9
         },
-        "closed_48h": 5,
-        "closed_7d": 57,
+        "closed_48h": 6,
+        "closed_7d": 58,
         "followup_48h": 0,
         "followup_7d": 10,
         "intake_48h": 3,
@@ -4317,6 +4317,15 @@
         "open_followup_backed": 33,
         "open_intake_backed": 10,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "f51add3225122e50f82f39a51d60e70d095c37e7",
+            "text": "KPF-33: P3 gate. [inference] \u00b7 done when: correctness checks pass and the P3 perf gate files KEE\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -4378,15 +4387,6 @@
             "kind": "removed_declined",
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "[non-inference] Forward-port the KPF-11..16 prefix-fork commits (`experimental/kv-prefix-fork-p1\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "transferred_folded",
-            "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
-            "text": "KPF-17: tests. Model: Qwen3.5-0.8B Q8 for the partial-restore conformance, with source-bound mod\u2026",
             "window_48h": false
           }
         ],
@@ -4476,7 +4476,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-07",
+      "last_advanced": "2026-12-08",
       "next_action": "Run KPF-PRESSURE-RESTORE-27B-PEER-GATE & KPF-P1-REBASE-C23 (KPF-TOKENCAKE-OFFLOAD-1 merged & closed)",
       "open": 43,
       "priority": 1.0,
@@ -4499,7 +4499,7 @@
       "track": "kv prefix fork and paged attention"
     },
     {
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
@@ -4735,7 +4735,7 @@
       "track": "harness selection and integration"
     },
     {
-      "age_days": 6,
+      "age_days": 7,
       "archived_closed": 2,
       "blocked": 0,
       "blocked_by": [],
