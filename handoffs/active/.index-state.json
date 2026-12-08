@@ -25,7 +25,7 @@
       "open": 15
     },
     "routing-and-optimization-index.md": {
-      "blocked": 7,
+      "blocked": 6,
       "handoffs": 9,
       "oldest_advance": "2026-12-03",
       "open": 275
@@ -2130,22 +2130,22 @@
       "closed_in_file": 33,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 10,
-        "churn_7d": 24,
+        "churn_48h": 11,
+        "churn_7d": 25,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 10,
+          "ticked": 11,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 21,
+          "ticked": 22,
           "transferred_folded": 0
         },
-        "closed_48h": 10,
-        "closed_7d": 21,
+        "closed_48h": 11,
+        "closed_7d": 22,
         "followup_48h": 0,
         "followup_7d": 4,
         "intake_48h": 8,
@@ -2153,6 +2153,15 @@
         "open_followup_backed": 7,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": "CH-NOREG-GATE-TIP",
+            "kind": "ticked",
+            "sha": "90ac6cddfeff478b170d42e05f2147d576c1731e",
+            "text": "[inference] Run the no-regression gate (GPU and CPU vs production v11) on the champion/llama-cpp\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -2214,15 +2223,6 @@
             "kind": "ticked",
             "sha": "28dcb69e7ee1dbb1b1661b87e6e0d32a6b95afc0",
             "text": "[inference] Probe the suspected softmax-tail flush bias in the default v11 HIP verify attention \u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-06",
-            "dest": null,
-            "id": "QWEN4-HC-CHAIN-FUSION-SIZING-1",
-            "kind": "ticked",
-            "sha": "14542d025fc70df4964e923fb71e29e678f283f9",
-            "text": "[inference] Size the gfx90a substitute for PDL on the Qwen4 hyper-connection chain (combine+norm\u2026",
             "window_48h": true
           }
         ],
@@ -2312,7 +2312,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-07",
+      "last_advanced": "2026-12-08",
       "open": 9,
       "owner_index": "inference-research-index.md",
       "prune": {
@@ -2372,9 +2372,9 @@
     },
     "kv-cache-program.md": {
       "archived_closed": 450,
-      "blocked": 5,
-      "closed": 527,
-      "closed_in_file": 77,
+      "blocked": 4,
+      "closed": 528,
+      "closed_in_file": 78,
       "guarded": 0,
       "inflow": {
         "churn_48h": 6,
@@ -2397,7 +2397,7 @@
         "followup_7d": 9,
         "intake_48h": 3,
         "intake_7d": 4,
-        "open_followup_backed": 33,
+        "open_followup_backed": 32,
         "open_intake_backed": 10,
         "recent_churns": [
           {
