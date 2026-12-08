@@ -25,7 +25,7 @@
       "open": 15
     },
     "routing-and-optimization-index.md": {
-      "blocked": 4,
+      "blocked": 3,
       "handoffs": 9,
       "oldest_advance": "2026-12-07",
       "open": 253
@@ -2367,9 +2367,9 @@
     },
     "kv-cache-program.md": {
       "archived_closed": 450,
-      "blocked": 2,
-      "closed": 535,
-      "closed_in_file": 85,
+      "blocked": 1,
+      "closed": 536,
+      "closed_in_file": 86,
       "guarded": 0,
       "inflow": {
         "churn_48h": 14,
@@ -2392,7 +2392,7 @@
         "followup_7d": 9,
         "intake_48h": 1,
         "intake_7d": 3,
-        "open_followup_backed": 26,
+        "open_followup_backed": 25,
         "open_intake_backed": 9,
         "recent_churns": [
           {
@@ -2554,8 +2554,7 @@
         "evidence": null
       },
       "refused": {
-        "251": "operator",
-        "493": "operator"
+        "494": "operator"
       },
       "row_id": "RTG-58",
       "state": "active",
