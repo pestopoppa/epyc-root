@@ -188,8 +188,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-08T19:14:35Z",
-  "head_sha": "e1a68e161e98f434b2506ddaf84ef261187df885",
+  "generated_at": "2026-12-08T19:18:03Z",
+  "head_sha": "7ec9ac26e9219255485ff9dbb8c54d719f5e5e79",
   "inflow_summary": {
     "churn_48h": 183,
     "churn_7d": 657,
@@ -4721,7 +4721,7 @@
       "track": "kv prefix fork and paged attention"
     },
     {
-      "actionable_open": 8,
+      "actionable_open": 6,
       "age_days": 0,
       "archived_closed": 280,
       "blocked": 1,
@@ -4732,10 +4732,10 @@
       "domain": "user-facing-harness",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 8,
-        "dep_blocked": 8,
-        "inference_gated": 52,
-        "operator_gated": 14
+        "actionable": 6,
+        "dep_blocked": 9,
+        "inference_gated": 51,
+        "operator_gated": 16
       },
       "guarded": 0,
       "handoff": "harness-program.md",
