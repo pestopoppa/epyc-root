@@ -158,27 +158,27 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-08T09:44:17Z",
-  "head_sha": "dac981c25d6990523ab65a1d6f52abbc542f0c7d",
+  "generated_at": "2026-12-08T09:57:57Z",
+  "head_sha": "c002924b1ecbb0e89d93181c250111250936e088",
   "inflow_summary": {
-    "churn_48h": 132,
-    "churn_7d": 749,
+    "churn_48h": 133,
+    "churn_7d": 745,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 16,
-      "ticked": 116,
+      "ticked": 117,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 126,
-      "ticked": 580,
+      "ticked": 576,
       "transferred_folded": 43
     },
-    "closed_48h": 116,
-    "closed_7d": 580,
+    "closed_48h": 117,
+    "closed_7d": 576,
     "followup_48h": 1,
-    "followup_7d": 83,
+    "followup_7d": 82,
     "intake_48h": 55,
     "intake_7d": 127,
     "retired_churn_48h": [],
@@ -187,13 +187,13 @@
         "completed_archive": 0,
         "date": "2026-12-03",
         "dest_state": "completed",
-        "exits": 23,
+        "exits": 22,
         "file": "handoffs/active/rocm-kernel-authoring.md",
         "id": "INF-03",
         "removed_declined": 2,
         "sha": "6fb4c5dddc152c6bbe0362f85e58d265b7f5540a",
         "slug": "rocm-kernel-authoring",
-        "ticked": 20,
+        "ticked": 19,
         "transferred_folded": 1
       }
     ]
@@ -682,7 +682,7 @@
       "id": "EVL-14",
       "inflow": {
         "churn_48h": 7,
-        "churn_7d": 20,
+        "churn_7d": 19,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
@@ -692,11 +692,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 19,
+          "ticked": 18,
           "transferred_folded": 0
         },
         "closed_48h": 6,
-        "closed_7d": 19,
+        "closed_7d": 18,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -1127,7 +1127,7 @@
       "id": "INF-50",
       "inflow": {
         "churn_48h": 15,
-        "churn_7d": 46,
+        "churn_7d": 45,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 5,
@@ -1137,11 +1137,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 8,
-          "ticked": 38,
+          "ticked": 37,
           "transferred_folded": 0
         },
         "closed_48h": 10,
-        "closed_7d": 38,
+        "closed_7d": 37,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 6,
@@ -2196,7 +2196,7 @@
       "id": "INF-79",
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 10,
+        "churn_7d": 9,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2206,11 +2206,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 10,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 10,
+        "closed_7d": 9,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -3648,9 +3648,9 @@
       "blocked_by": [
         "RTG-34"
       ],
-      "closed": 137,
-      "closed_in_file": 35,
-      "dispatchable": 11,
+      "closed": 139,
+      "closed_in_file": 37,
+      "dispatchable": 9,
       "domain": "routing-and-optimization",
       "guarded": 0,
       "handoff": "churn-pipeline.md",
@@ -3676,7 +3676,7 @@
         "followup_7d": 3,
         "intake_48h": 0,
         "intake_7d": 0,
-        "open_followup_backed": 10,
+        "open_followup_backed": 8,
         "open_intake_backed": 1,
         "recent_churns": [
           {
@@ -3785,7 +3785,7 @@
       },
       "last_advanced": "2026-12-08",
       "next_action": "Run TASKFLOW-STAGE1 comparison & apply AKPL-P1/P5/P6 + compute-guard/estimator after operator D9-ack",
-      "open": 11,
+      "open": 9,
       "priority": 0.0047,
       "priority_basis": {
         "campaign": 0,
@@ -4322,22 +4322,22 @@
       "handoff": "kv-cache-program.md",
       "id": "RTG-58",
       "inflow": {
-        "churn_48h": 7,
-        "churn_7d": 74,
+        "churn_48h": 8,
+        "churn_7d": 75,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 12,
-          "ticked": 53,
+          "ticked": 54,
           "transferred_folded": 9
         },
-        "closed_48h": 7,
-        "closed_7d": 53,
+        "closed_48h": 8,
+        "closed_7d": 54,
         "followup_48h": 0,
         "followup_7d": 9,
         "intake_48h": 3,
@@ -4345,6 +4345,15 @@
         "open_followup_backed": 31,
         "open_intake_backed": 10,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "28f8e473e554143c91de80580d988e225fa19e11",
+            "text": "KPF-13.1 \u2014 drafter restore vs re-prefill A/B at the fork point. [inference] On the P1 build with\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -4407,15 +4416,6 @@
             "sha": "c48b6a71ed78b408bead71e9d650e26a7a74cf8b",
             "text": "[inference] Produce one receipt of KV bytes and attention time as a share of decode and verify o\u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": "KPF-P1-AA-JITTER-GATE",
-            "kind": "ticked",
-            "sha": "199269dcb51bd329dadf61e0f599a97fc718e49b",
-            "text": "[inference] Gate KPF-11..16 prefix-fork (`--slot-fork-min-tokens` ON vs `0`) on MI210 `Qwen3.8-2\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -4540,7 +4540,7 @@
       "id": "UFH-01",
       "inflow": {
         "churn_48h": 15,
-        "churn_7d": 55,
+        "churn_7d": 54,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
@@ -4550,13 +4550,13 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 6,
-          "ticked": 37,
+          "ticked": 36,
           "transferred_folded": 12
         },
         "closed_48h": 14,
-        "closed_7d": 37,
+        "closed_7d": 36,
         "followup_48h": 0,
-        "followup_7d": 17,
+        "followup_7d": 16,
         "intake_48h": 8,
         "intake_7d": 20,
         "open_followup_backed": 67,

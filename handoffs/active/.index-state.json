@@ -28,7 +28,7 @@
       "blocked": 5,
       "handoffs": 9,
       "oldest_advance": "2026-12-03",
-      "open": 270
+      "open": 268
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -772,8 +772,8 @@
     "churn-pipeline.md": {
       "archived_closed": 102,
       "blocked": 0,
-      "closed": 137,
-      "closed_in_file": 35,
+      "closed": 139,
+      "closed_in_file": 37,
       "guarded": 0,
       "inflow": {
         "churn_48h": 8,
@@ -796,7 +796,7 @@
         "followup_7d": 3,
         "intake_48h": 0,
         "intake_7d": 0,
-        "open_followup_backed": 10,
+        "open_followup_backed": 8,
         "open_intake_backed": 1,
         "recent_churns": [
           {
@@ -905,7 +905,7 @@
       },
       "last_advanced": "2026-12-08",
       "needs_owner": 1,
-      "open": 11,
+      "open": 9,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1749,7 +1749,7 @@
       "guarded": 1,
       "inflow": {
         "churn_48h": 7,
-        "churn_7d": 20,
+        "churn_7d": 19,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
@@ -1759,11 +1759,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 19,
+          "ticked": 18,
           "transferred_folded": 0
         },
         "closed_48h": 6,
-        "closed_7d": 19,
+        "closed_7d": 18,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -1916,7 +1916,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 15,
-        "churn_7d": 55,
+        "churn_7d": 54,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
@@ -1926,13 +1926,13 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 6,
-          "ticked": 37,
+          "ticked": 36,
           "transferred_folded": 12
         },
         "closed_48h": 14,
-        "closed_7d": 37,
+        "closed_7d": 36,
         "followup_48h": 0,
-        "followup_7d": 17,
+        "followup_7d": 16,
         "intake_48h": 8,
         "intake_7d": 20,
         "open_followup_backed": 67,
@@ -2377,22 +2377,22 @@
       "closed_in_file": 79,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 7,
-        "churn_7d": 74,
+        "churn_48h": 8,
+        "churn_7d": 75,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 12,
-          "ticked": 53,
+          "ticked": 54,
           "transferred_folded": 9
         },
-        "closed_48h": 7,
-        "closed_7d": 53,
+        "closed_48h": 8,
+        "closed_7d": 54,
         "followup_48h": 0,
         "followup_7d": 9,
         "intake_48h": 3,
@@ -2400,6 +2400,15 @@
         "open_followup_backed": 31,
         "open_intake_backed": 10,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "28f8e473e554143c91de80580d988e225fa19e11",
+            "text": "KPF-13.1 \u2014 drafter restore vs re-prefill A/B at the fork point. [inference] On the P1 build with\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -2462,15 +2471,6 @@
             "sha": "c48b6a71ed78b408bead71e9d650e26a7a74cf8b",
             "text": "[inference] Produce one receipt of KV bytes and attention time as a share of decode and verify o\u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": "KPF-P1-AA-JITTER-GATE",
-            "kind": "ticked",
-            "sha": "199269dcb51bd329dadf61e0f599a97fc718e49b",
-            "text": "[inference] Gate KPF-11..16 prefix-fork (`--slot-fork-min-tokens` ON vs `0`) on MI210 `Qwen3.8-2\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -3601,7 +3601,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 15,
-        "churn_7d": 46,
+        "churn_7d": 45,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 5,
@@ -3611,11 +3611,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 8,
-          "ticked": 38,
+          "ticked": 37,
           "transferred_folded": 0
         },
         "closed_48h": 10,
-        "closed_7d": 38,
+        "closed_7d": 37,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 6,
@@ -3777,7 +3777,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 10,
+        "churn_7d": 9,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3787,11 +3787,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 10,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 10,
+        "closed_7d": 9,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -4226,7 +4226,7 @@
   "retired_inflows": [
     {
       "churn_48h": 0,
-      "churn_7d": 23,
+      "churn_7d": 22,
       "churn_breakdown_48h": {
         "completed_archive": 0,
         "removed_declined": 0,
@@ -4236,11 +4236,11 @@
       "churn_breakdown_7d": {
         "completed_archive": 0,
         "removed_declined": 2,
-        "ticked": 20,
+        "ticked": 19,
         "transferred_folded": 1
       },
       "closed_48h": 0,
-      "closed_7d": 20,
+      "closed_7d": 19,
       "followup_48h": 0,
       "followup_7d": 2,
       "intake_48h": 0,

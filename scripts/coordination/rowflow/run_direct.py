@@ -185,6 +185,10 @@ def supervise(spec_path):
             f.write(f"rc={rc} time={rf.now_iso()} reason=direct-run\njob_id={rid}\nowner={spec['env'].get('FILLER_OWNER', '')}\n"
                     f"step=job-run\nestimated_wall_s={spec['env'].get('FILLER_EST_WALL_S', '')}\nstarted={spec.get('started_at', '')}\nregions={spec['regions']}\n")
         os.replace(ended + ".tmp", ended)
+    try:
+        rf.resident_finalize(flags, rid)
+    except Exception as e:  # noqa: BLE001 - the keeper tick retries from resident_pending/
+        print(f"RESIDENT-FINALIZE {rid} failed: {type(e).__name__}: {e}")
     rf.atomic_json(spec_path, dict(rec, result=f"rc={rc}", ended=rf.now_iso()))
     return rc
 
@@ -222,6 +226,11 @@ def launch(flags, rid, d, a, sleep=time.sleep, measure=None, spawn=None):
         return refuse(*e.args)
     if os.path.exists(rec["stop_file"]):
         return refuse(f"STOP file present ({rec['stop_file']})", f"rm {rec['stop_file']}")
+    gpu = rec["env"]["FILLER_NEEDGPU"] == "1" or rec["gpu_quiet"] != "none"
+    if gpu:
+        over = rf.resident_budget_refusal(flags, rid, d)
+        if over:
+            return refuse(over, "stop the resident tenant and rf.clear_resident() it, or lower the row's vram_gib")
     os.makedirs(rec["state"], exist_ok=True)
     for stale in (rec["started_marker"],):
         try:
@@ -229,6 +238,10 @@ def launch(flags, rid, d, a, sleep=time.sleep, measure=None, spawn=None):
         except OSError:
             pass
     rec.update(flags=flags, started_at=rf.now_iso(), pid=None, session_id=os.environ.get("CLAUDE_SESSION_ID") or None)
+    tag = rf.resident_mark(flags, rid, d, gpu)
+    if tag:
+        rec[rf.RESIDENT_TAG] = tag
+        rec["env"]["FILLER_MEASURED_WITH_RESIDENT"] = ",".join(x["name"] for x in tag)
     rf.atomic_json(direct_path(flags, rid), rec)
     spawn = spawn or (lambda spec: subprocess.Popen([sys.executable, "-I", os.path.abspath(__file__), "_supervise", spec],
                                                     start_new_session=True, stdin=subprocess.DEVNULL,

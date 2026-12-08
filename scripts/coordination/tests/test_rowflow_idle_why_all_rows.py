@@ -3,10 +3,12 @@
 placement (plan()'s assignments and pending) is unchanged by the diagnostics."""
 import os
 import sys
+import tempfile
 import unittest
+from unittest import mock
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "rowflow"))
-import rowflow as rf  # noqa: E402
+import rowflow as rf
 
 NOW = 1_800_000_000.0
 H = 3600.0
@@ -31,8 +33,8 @@ def scenario():
             cand("g-port", [{rf.GPU}], rank=41, shape="gpu", ports=[8099]),
             cand("g-ram", [{rf.GPU}], rank=42, shape="gpu", gib=10 ** 6),
             dict(cand("g-late", [{rf.GPU}], rank=44, shape="gpu", est=10 * H), min_window_s=5 * H)]
-    kw = dict(now=NOW, grant_ends=[end], held_ports=[8099], region_ends={t: end for t in busy},
-              region_holders={"q0": "x0", "q1": "afc-mild", "q2": "x2", "q3": "x3"})
+    kw = {"now": NOW, "grant_ends": [end], "held_ports": [8099], "region_ends": {t: end for t in busy},
+          "region_holders": {"q0": "x0", "q1": "afc-mild", "q2": "x2", "q3": "x3"}}
     return free, rows, kw, end
 
 
@@ -61,6 +63,70 @@ class IdleWhyAllRows(unittest.TestCase):
     def test_smoke_waits_appended_in_line(self):
         line = rf.idle_why_line("grant a blocked", ["b x", "c WAIT-FOR-SMOKE: queued GPU smoke rank 3 runs first"])
         self.assertIn("; also c WAIT-FOR-SMOKE", line)
+
+
+class IdleNudge(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.f = tmp.name
+        self.sent = []
+        self.rows = {"bad": {"owner": "alice"}, "ok": {"owner": "bob"}, "elsewhere": {"owner": "carol"}}
+        self.st = {"bad": {"state": "failed"}, "ok": {"state": "done"}, "elsewhere": {"state": "parked"}}
+        def opts(d, **kw):
+            return {"options": [frozenset({"q1" if d["owner"] == "carol" else "q0"})]}
+        p = mock.patch.object(rf, "contract_of", side_effect=opts)
+        p.start()
+        self.addCleanup(p.stop)
+
+    def tick(self, t, bins=("q0",), result="sent:x"):
+        def send(flags, owner, summary, detail):
+            self.sent.append((owner, summary))
+            return result
+        return rf.idle_nudge(self.f, set(bins), self.rows, self.st, lambda m: None, now=NOW + t, send=send)
+
+    def test_after_30_min_owner_only_then_rate_limited(self):
+        self.tick(0)
+        self.tick(1799)
+        self.assertEqual(self.sent, [])
+        self.assertEqual(self.tick(1800), [("q0", "alice")])
+        self.assertEqual([o for o, _ in self.sent], ["alice"])
+        for part in ("IDLE-NUDGE q0", "bad (failed)", "Fix or withdraw"):
+            self.assertIn(part, self.sent[0][1])
+        self.tick(1800 + 7199)
+        self.assertEqual(len(self.sent), 1)
+        self.tick(1800 + 7200)
+        self.assertEqual(len(self.sent), 2)
+
+    def test_busy_resets_timer_but_not_rate_limit(self):
+        self.tick(0)
+        self.tick(1000, bins=())
+        self.tick(1900)
+        self.assertEqual(self.sent, [])
+        self.tick(3700)
+        self.tick(3800, bins=())
+        self.tick(3900)
+        self.tick(5700)
+        self.assertEqual(len(self.sent), 1)
+
+    def test_no_blocked_rows_no_nudge(self):
+        self.st["bad"] = {"state": "grantable"}
+        self.tick(0)
+        self.tick(9000)
+        self.assertEqual(self.sent, [])
+
+    def test_failed_send_is_retried(self):
+        self.tick(0)
+        self.assertEqual(self.tick(1800, result="failed: x"), [])
+        self.assertEqual(self.tick(1860), [("q0", "alice")])
+
+    def test_unknown_owner_is_never_rerouted(self):
+        with mock.patch.object(rf.notify, "is_live", return_value=True), \
+                mock.patch.object(rf.notify, "_roster", return_value={"inference": "active"}), \
+                mock.patch.object(rf.notify, "_bus_send") as bus:
+            res = rf._idle_nudge_send(self.f, "alice", "IDLE-NUDGE", {"bin": "q0", "rows": ["bad"]})
+        self.assertTrue(res.startswith("failed:"), res)
+        bus.assert_not_called()
 
 
 class PlanUnchanged(unittest.TestCase):

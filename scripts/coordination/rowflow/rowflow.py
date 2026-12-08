@@ -1025,6 +1025,8 @@ def publish(spec, flags=FLAGS, source=None, allow_legacy_engine=False, dry_run=F
     # ONE BOOKING DURATION (pipeline audit 2026-11-10 #3): optional max_window_s bounds the grant (a row that must fit a
     # window shorter than its estimate); resumable says a window end is a normal end (filed "partial, resumes").
     arq = autorequeue_max_check(spec.get("autorequeue_max"))
+    residents_after = parse_resident_after(spec.get("resident_after"))
+    _declared_vram(spec, "spec")
     res = spec.get("resumable", False)
     need(isinstance(res, bool), f"resumable {res!r} must be true or false (true: the job checkpoints and a window end is "
                                 "a normal end, filed as partial; false: the job must finish inside one window)")
@@ -1083,6 +1085,11 @@ def publish(spec, flags=FLAGS, source=None, allow_legacy_engine=False, dry_run=F
     elif isinstance(spec.get("snapshot"), dict):  # a republish from ready/<id>.json (publish_row.py --repair) keeps its snapshot record
         row["snapshot"] = spec["snapshot"]
     # who published it: INFORMATION ONLY (alerts route to the `inference` mailbox); a republish keeps the original
+    if residents_after:
+        row["resident_after"] = residents_after
+    for k in ("vram_gib", "vram_bytes"):
+        if spec.get(k) is not None:
+            row[k] = spec[k]
     row["publisher"] = spec["publisher"] if isinstance(spec.get("publisher"), dict) else notify.publisher_info()
     for k in ("lineage", "lineage_reset", "supersedes", "notes", "row", "dryrun_native_result", "publish_warnings",
               "kernel_store", "kernel_store_sha256", "estimate_basis", "max_window_s", "smoke_predicate", "unit_key", "scratch_inputs", "fix_ref", "baseline_ref", "shape_override", "width_justification", "whole_host_need", "gpu_fence_override", "timing", "gpu_use", "verdict_by", "shape_widen", "autorequeue_max", "futility", "keep_rule", "generator", "kind"):
@@ -1456,7 +1463,7 @@ def spec_from_legacy(manifest, flags=FLAGS, rewrite_engine=True):
     for k in ("shape", "first_progress_s", "smoke_predicate", "unit_key", "dryrun_native_result", "result_format",
               "ports", "busy_fraction", "budget_gib", "total_units", "scratch_inputs", "notes", "coexist_quiet_host",
               "fix_ref", "baseline_ref", "shape_override", "width_justification", "gpu_fence_override", "timing", "gpu_use", "verdict_by",
-              "resumable", "max_window_s", "whole_host_need", "quiet_guard_regions", "autorequeue_max",
+              "resumable", "max_window_s", "whole_host_need", "quiet_guard_regions", "autorequeue_max", "resident_after", "vram_gib", "vram_bytes",
               "requires_quiet_host", "bandwidth_heavy", "quiet_sensitive", "exclusive_cpu"):
         if m.get(k) is not None:
             spec[k] = m[k]
@@ -3461,7 +3468,7 @@ def plan(free, cands, ram_gib, gpu_grant_open=False, now=None, grant_ends=(), qu
             idle[r] = idle_why_line(hw[0], hw[1:])
             continue
         if not want:
-            idle[r] = "no runnable row needs it (every grantable/dry-runnable row is placed, running, failed or parked)"
+            idle[r] = NO_RUNNABLE_WHY
             continue
         c = want[0]; why = []
         if drain is not None and r in need_r:   # D9 2026-11-18: only a region the drain reserves is "draining"
@@ -3488,6 +3495,7 @@ def plan(free, cands, ram_gib, gpu_grant_open=False, now=None, grant_ends=(), qu
     return out, idle, pending
 
 
+NO_RUNNABLE_WHY = "no runnable row needs it (every grantable/dry-runnable row is placed, running, failed or parked)"
 IDLE_WHY_MAX_ROWS = 8   # rows named per region per IDLE-WHY line; the rest collapse to "+N more"
 
 
@@ -3871,6 +3879,235 @@ def vram_used_bytes():
         return max(int(v.get("VRAM Total Used Memory (B)", 0)) for v in j.values() if isinstance(v, dict))
     except Exception:
         return None
+
+
+# ---------------------------------------------------------------- KEEPER-RESIDENT-TENANT-ACCOUNTING (D9-ack 2026-12-08)
+# A row may declare `resident_after` (tenants it leaves on the MI210). <flags>/resident_tenants.json records them; GPU
+# admission subtracts their declared VRAM from the device; GPU rows granted meanwhile are labelled measured_with_resident.
+# The keeper NEVER evicts a resident: only resident_clear() (an explicit call) removes one. The grant LINE is unchanged
+# (sealed jobs parse it strictly): the tag lives in GRANTED.json / DIRECT.json, resident_pending/, .ended and the result.
+VRAM_TOTAL_DEFAULT_B = 64 << 30   # MI210; used when rocm-smi cannot be read
+RESIDENT_TAG = "measured_with_resident"
+
+
+def _declared_vram(x, where):
+    """Declared bytes from vram_bytes or vram_gib (None when neither); Refused on a negative or non-numeric value."""
+    for key, mul in (("vram_bytes", 1), ("vram_gib", 1 << 30)):
+        v = x.get(key)
+        if v is not None:
+            need(not isinstance(v, bool) and isinstance(v, (int, float)) and 0 <= v * mul < 1 << 50,
+                 f"{where}.{key} must be a non-negative number")
+            return int(v * mul)
+    return None
+
+
+def parse_resident_after(v):
+    """resident_after (name | {name, vram_gib|vram_bytes} | list of those) -> [{name, vram_bytes}]; Refused when malformed."""
+    if v in (None, "", []):
+        return []
+    out = {}
+    for x in v if isinstance(v, list) else [v]:
+        x = {"name": x} if isinstance(x, str) else x
+        need(isinstance(x, dict) and isinstance(x.get("name"), str) and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", x["name"]),
+             f"resident_after entry {x!r} needs a name ([A-Za-z0-9_.-])")
+        out[x["name"]] = {"name": x["name"], "vram_bytes": _declared_vram(x, "resident_after") or 0}
+    return list(out.values())
+
+
+def resident_table_path(flags):
+    return os.path.join(flags, "resident_tenants.json")
+
+
+def read_residents(flags):
+    """{name: {name, vram_bytes, row, at}}. A missing table is empty; an unreadable one is Refused, never 'no residents'."""
+    p = resident_table_path(flags)
+    if not os.path.exists(p):
+        return {}
+    t = (load_json(p) or {}).get("tenants")
+    need(isinstance(t, dict) and all(isinstance(x, dict) and isinstance(x.get("vram_bytes"), int) for x in t.values()),
+         f"resident table {p} is unreadable; repair it")
+    return t
+
+
+def _resident_lock(flags):
+    fd = os.open(os.path.join(flags, ".resident.lock"), os.O_CREAT | os.O_RDWR, 0o644)
+    fcntl.flock(fd, fcntl.LOCK_EX)
+    return fd
+
+
+def register_residents(flags, tenants, row=None):
+    fd = _resident_lock(flags)
+    try:
+        t = read_residents(flags)
+        for x in parse_resident_after(tenants):
+            t[x["name"]] = dict(x, row=row, at=now_iso())
+        atomic_json(resident_table_path(flags), {"tenants": t})
+        return t
+    finally:
+        os.close(fd)
+
+
+def clear_resident(flags, name):
+    """Forget one tenant (its owner stopped it). Touches the table only, never a process. True when it was listed."""
+    fd = _resident_lock(flags)
+    try:
+        t = read_residents(flags)
+        found = t.pop(name, None) is not None
+        if found:
+            atomic_json(resident_table_path(flags), {"tenants": t})
+        return found
+    finally:
+        os.close(fd)
+
+
+def other_residents(flags, d):
+    """Residents the row would share the device with: all but those it (re)declares itself."""
+    own = {x["name"] for x in parse_resident_after((d or {}).get("resident_after"))}
+    return [x for n, x in sorted(read_residents(flags).items()) if n not in own]
+
+
+def vram_total_bytes():
+    try:
+        j = json.loads(subprocess.run([ROCM_SMI, "--showmeminfo", "vram", "--json"], capture_output=True, text=True, timeout=10).stdout)
+        return max(int(v["VRAM Total Memory (B)"]) for v in j.values() if isinstance(v, dict)) or VRAM_TOTAL_DEFAULT_B
+    except Exception:
+        return VRAM_TOTAL_DEFAULT_B
+
+
+def row_vram_bytes(flags, rid, d):
+    """The row's VRAM need: declared vram_bytes/vram_gib, else its smoke's measured peak; at least what it leaves
+    resident. 0 = unknown (or gpu_use quiet-only)."""
+    d = d or {}
+    left = sum(x["vram_bytes"] for x in parse_resident_after(d.get("resident_after")))
+    if d.get("gpu_use") == "quiet-only":
+        return left
+    v = _declared_vram(d, "row")
+    if v is None:
+        v = (load_json(pass_path(flags, rid)) or {}).get("vram_used_max_bytes")
+    return max(int(v) if isinstance(v, (int, float)) else 0, left)
+
+
+def resident_budget_refusal(flags, rid, d, total=None):
+    """None when the GPU row fits in total VRAM minus the declared residents (or none exist), else the refusal line."""
+    try:
+        others = other_residents(flags, d)
+        if not others:
+            return None
+        want = row_vram_bytes(flags, rid, d)
+    except Refused as e:
+        return f"VRAM-BUDGET {rid}: {e}"
+    total = vram_total_bytes() if total is None else total
+    left = total - sum(x["vram_bytes"] for x in others)
+    if want <= left:
+        return None
+    return (f"VRAM-BUDGET {rid}: needs {want / 2**30:.1f} GiB > {left / 2**30:.1f} GiB left of {total / 2**30:.1f} GiB "
+            f"(resident: {','.join(x['name'] for x in others)}); held, residents are never evicted")
+
+
+def _result_file(d):
+    rp = str((d or {}).get("result_path") or "")
+    return rp if not rp or os.path.isabs(rp) else os.path.join(str(d.get("workdir") or ""), rp)
+
+
+def resident_pending_path(flags, rid):
+    return os.path.join(flags, "resident_pending", rid + ".json")
+
+
+def resident_mark(flags, rid, d, gpu):
+    """At grant time, BEFORE the job can write: record what resident_finalize must do. Returns the tag ([] = none)."""
+    tag = [{"name": x["name"], "vram_bytes": x["vram_bytes"]} for x in other_residents(flags, d)] if gpu else []
+    after = parse_resident_after((d or {}).get("resident_after"))
+    mp = resident_pending_path(flags, rid)
+    if not tag and not after:
+        if os.path.exists(mp):
+            os.remove(mp)
+        return []
+    rp = _result_file(d)
+    base = {"size": os.path.getsize(rp), "sha256": sha256(rp)} if tag and os.path.isfile(rp) else None
+    os.makedirs(os.path.dirname(mp), exist_ok=True)
+    atomic_json(mp, {"id": rid, RESIDENT_TAG: tag, "resident_after": after, "result_path": rp, "baseline": base})
+    return tag
+
+
+def _stamp_result(rp, tag, base):
+    """Copy the tag into what THIS run wrote: a .json object, or the new .jsonl object lines; any other format gets a
+    <result>.measured_with_resident.json sidecar. The mtime is kept (complete_suspect reads it)."""
+    if not rp or not os.path.isfile(rp):
+        return
+    st = os.stat(rp)
+    with open(rp, "rb") as f:
+        raw = f.read()
+    keep = 0
+    if base and hashlib.sha256(raw[:base["size"]]).hexdigest() == base["sha256"]:
+        keep = base["size"]
+        if keep == len(raw):
+            return   # nothing written by this run
+    out = None
+    try:
+        if rp.endswith(".json"):
+            obj = json.loads(raw)
+            if isinstance(obj, dict):
+                out = (json.dumps(dict(obj, **{RESIDENT_TAG: tag}), indent=1) + "\n").encode()
+        elif rp.endswith(".jsonl"):
+            lines = []
+            for line in raw[keep:].splitlines(keepends=True):
+                try:
+                    obj = json.loads(line)
+                except ValueError:
+                    obj = None
+                if isinstance(obj, dict):
+                    line = (json.dumps(dict(obj, **{RESIDENT_TAG: tag})) + "\n").encode()
+                lines.append(line)
+            out = raw[:keep] + b"".join(lines)
+    except ValueError:
+        pass
+    if out is None:
+        atomic_json(rp + "." + RESIDENT_TAG + ".json", {RESIDENT_TAG: tag})
+        return
+    with open(rp + ".tmp", "wb") as f:
+        f.write(out)
+    os.chmod(rp + ".tmp", st.st_mode & 0o7777)
+    os.replace(rp + ".tmp", rp)
+    os.utime(rp, ns=(st.st_atime_ns, st.st_mtime_ns))
+
+
+def resident_finalize(flags, rid, log=print):
+    """Once the run has ended: label .ended and the result; register resident_after on success (rc=0 / .complete)."""
+    fd = os.open(os.path.join(flags, ".resident-finalize.lock"), os.O_CREAT | os.O_RDWR, 0o644)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX)
+        mp = resident_pending_path(flags, rid)
+        m = load_json(mp)
+        G = os.path.join(flags, "grants")
+        ended, complete = os.path.join(G, rid + ".ended"), os.path.join(G, rid + ".complete")
+        if not m or not (os.path.exists(ended) or (os.path.exists(complete) and not os.path.exists(os.path.join(G, rid + ".grant")))):
+            return False
+        tag = m.get(RESIDENT_TAG) or []
+        if tag:
+            if os.path.exists(ended) and f"\n{RESIDENT_TAG}=" not in _ended_text(flags, rid):
+                with open(ended, "a") as f:
+                    f.write(f"{RESIDENT_TAG}=" + ",".join(f"{x['name']}:{x['vram_bytes']}" for x in tag) + "\n")
+            _stamp_result(m.get("result_path"), tag, m.get("baseline"))
+        if m.get("resident_after"):
+            names = ",".join(x["name"] for x in m["resident_after"])
+            if os.path.exists(complete) or re.search(r"(^|\s)rc=0(\s|$)", head1(ended) or ""):
+                register_residents(flags, m["resident_after"], row=rid)
+                log(f"RESIDENT-REGISTER {rid}: {names}")
+            else:
+                log(f"RESIDENT-NOT-REGISTERED {rid}: run did not succeed; check whether {names} is still on the device")
+        os.remove(mp)
+        return True
+    finally:
+        os.close(fd)
+
+
+def resident_finalize_all(flags, log=print):
+    for p in sorted(glob.glob(os.path.join(flags, "resident_pending", "*.json"))):
+        rid = os.path.basename(p)[:-5]
+        try:
+            resident_finalize(flags, rid, log)
+        except Exception as e:  # noqa: BLE001 - one row's result never stops the others
+            log(f"RESIDENT-FINALIZE {rid} failed: {type(e).__name__}: {e}")
 
 
 RESIDENCY_FLOOR_B = 64 << 20
@@ -7839,6 +8076,82 @@ def idle_held_notify(flags, idle, grants, log, now=None, emit=None, wanted=None)
 FALLBACK_OWNER = notify.FALLBACK_ASSIGNEE
 
 
+# ---------------------------------------------------------------- HITL-R6 IDLE-NUDGE (D9-ack 2026-12-08)
+# A bin that has said NO_RUNNABLE_WHY for IDLE_NUDGE_AFTER_S while published rows for it sit blocked on their owner gets
+# one bus message per owner, at most once per bin per IDLE_NUDGE_REPEAT_S. Owners only: never the fallback mailbox.
+IDLE_NUDGE_AFTER_S = 1800
+IDLE_NUDGE_REPEAT_S = 7200
+IDLE_NUDGE_BLOCKED_STATES = ("failed", "parked", "stale")   # need an owner action; an owner's STOP is deliberate
+
+
+def idle_nudge_state_path(flags):
+    return os.path.join(state_dir(flags), "idle_nudge.json")
+
+
+def stale_blocked_rows(flags, region, allrows, statuses, superseded=()):
+    """{owner: [(row id, state)]} of blocked, unsuperseded backlog rows that could use `region`."""
+    out = {}
+    for rid, d in sorted(allrows.items()):
+        state = (statuses.get(rid) or {}).get("state")
+        if state not in IDLE_NUDGE_BLOCKED_STATES or rid in superseded or not d.get("owner"):
+            continue
+        try:
+            if not any(region in o for o in contract_of(d, flags=flags)["options"]):
+                continue
+        except (KeyError, ValueError, TypeError, OSError, StopIteration, Refused):
+            continue
+        out.setdefault(str(d["owner"]), []).append((rid, state))
+    return out
+
+
+def _idle_nudge_send(flags, owner, summary, detail):
+    """One bus message to `owner`; returns notify's status string. An owner that is not an active roster id is a failure,
+    NOT a reroute (notify._bus_send would hand it to the `inference` mailbox, which does not own the row)."""
+    if notify.is_live(flags):
+        roster = notify._roster(notify._bus_root())
+        to = owner if owner in roster else notify.OWNER_ALIASES.get(owner, owner)
+        if roster.get(to) in (None, "", "retired") or to == notify.WRITER:
+            return f"failed: owner {owner!r} is not an active roster id"
+    ts = notify._now()
+    rec = {"schema": notify.SCHEMA, "key": notify.event_key("idle-nudge", detail["bin"], f"{owner}:{ts}"), "ts": ts,
+           "kind": "idle-nudge", "severity": "warning", "row_id": detail["rows"][0], "row_owner": owner,
+           "summary": summary, "detail": detail}
+    return notify._bus_send(rec, owner, True, flags)
+
+
+def idle_nudge(flags, idle_bins, allrows, statuses, log, now=None, send=None, superseded=()):
+    """idle_bins = the regions whose IDLE-WHY is NO_RUNNABLE_WHY this tick. Returns [(bin, owner)] nudged."""
+    now = time.time() if now is None else now
+    send = send or _idle_nudge_send
+    sp = idle_nudge_state_path(flags)
+    st = load_json(sp) or {}
+    sent = []
+    for r in REGIONS:
+        e = st.get(r) or {}
+        if r not in idle_bins:   # busy or runnable again: the idle clock restarts, the 2 h rate limit stays
+            e.pop("idle_since", None)
+        else:
+            e.setdefault("idle_since", now)
+            held = now - float(e["idle_since"])
+            if held >= IDLE_NUDGE_AFTER_S and now - float(e.get("nudged_at") or 0) >= IDLE_NUDGE_REPEAT_S:
+                for owner, blocked in stale_blocked_rows(flags, r, allrows, statuses, superseded).items():
+                    ids = [rid for rid, _ in blocked]
+                    names = ", ".join(f"{rid} ({state})" for rid, state in blocked[:5]) + (f", +{len(blocked) - 5}" if len(blocked) > 5 else "")
+                    summary = (f"IDLE-NUDGE {r}: no runnable row for {int(held // 60)} min. Fix or withdraw your blocked row(s) "
+                               f"now: {names}; start with `rowflow.py status {ids[0]}`")
+                    try:
+                        res = send(flags, owner, summary, {"bin": r, "rows": ids, "idle_s": int(held)})
+                    except Exception as ex:  # noqa: BLE001 - a nudge never stops allocation
+                        res = f"failed: {type(ex).__name__}: {ex}"
+                    log(f"{summary} -> {owner}: {res}")
+                    if str(res).startswith(("sent:", "skipped:")):
+                        e["nudged_at"] = now
+                        sent.append((r, owner))
+        st[r] = e
+    atomic_json(sp, st)
+    return sent
+
+
 # ---------------------------------------------------------------- allocate: ONE snapshot, dry runs + grants together
 def host_snapshot(flags, grants=None, rl=None):
     """(busy, free, holders) token sets of ONE snapshot: region-lock holds, open grants' holds and live smokes (a smoke
@@ -10743,6 +11056,7 @@ def allocate(flags, keeper_log=None, log=print, dry=False):
         log(f"HOLD present ({','.join(holds)}); nothing allocated"); return []
     seen = set()
     if not dry:
+        resident_finalize_all(flags, log)   # label/register ended runs before a requeue archives their .ended
         try:   # advisory flag; before autorequeue, which may remove a stale .complete
             log_fast_completes(flags, log)
         except Exception as e:  # noqa: BLE001 - never stops allocation
@@ -10804,6 +11118,7 @@ def allocate(flags, keeper_log=None, log=print, dry=False):
     rule_fail = rule_failures(flags, allrows, rule_statuses)
     modes = rule_modes(flags)
     gpu_queued = False   # D9 2026-11-18 GPU-Q3-GUARD: a GPU-lane row queued (grantable, armed or awaiting its smoke)
+    resident_waits, resident_lines = [], {}
     for rid, d in allrows.items():
         sd = rule_statuses[rid]
         if (d.get("lane") == "gpu" or d.get("shape") in GPU_TIMING_SHAPES + ("half-gpu",)) and sd.get("state") in GPU_QUEUED_STATES and not sd.get("precond_parked"):
@@ -10820,6 +11135,12 @@ def allocate(flags, keeper_log=None, log=print, dry=False):
         # 2026-11-03 session review item 2: UNDERUSED alerts, never blocks (it de-granted r3 for its engine's spin).
         k = contract_of(d, flags=flags)
         since = (load_json(pass_path(flags, rid)) or {}).get("passed_at")
+        if any(GPU in o for o in k["options"]):
+            over = resident_budget_refusal(flags, rid, d)
+            if over:
+                resident_lines[rid] = over
+                resident_waits.append(({"id": rid, "options": k["options"]}, over))
+                continue
         resumed_window = resumable_window_s(flags, rid, d)
         raw_window = resumed_window if resumed_window is not None else int(d["window_s"])
         window, _ = cap_non_resumable_window(raw_window, bool(d.get("resumable")))
@@ -10832,6 +11153,7 @@ def allocate(flags, keeper_log=None, log=print, dry=False):
                       "busy_fraction": d.get("busy_fraction"), "lock": k["lock"],
                       "claim": k["claim"], "threads": k["threads"], "explicit": bool(k["explicit_cpus"]), "cpu_only": bool(k.get("cpu_only"))})
     log_transition(flags, "superseded-block", sup_blocked, log, persist=not dry)
+    log_transition(flags, "vram-budget", resident_lines, log, persist=not dry)
     if admit_hold:
         cands = []   # operator 2026-11-07: nothing new is granted; the reason was logged once on its transition
     elif not dry:
@@ -10930,7 +11252,7 @@ def allocate(flags, keeper_log=None, log=print, dry=False):
             log(f"SMOKE-SLOT check failed: {type(e).__name__}: {e}")
     log_transition(flags, "smoke-slot", slot, log, persist=not dry)
     gap_rows = {}      # B4: {row id: gap end epoch} rows admitted by SHORT-ROW-SLOT (grant end capped at the gap end)
-    smoke_waits = host_gpu_waits   # [(row, reason)]: ready rows taken out of the planner by WAIT-FOR-SMOKE; still named in IDLE-WHY
+    smoke_waits = host_gpu_waits + resident_waits   # [(row, reason)]: ready rows taken out of the planner by WAIT-FOR-SMOKE; still named in IDLE-WHY
     qr = queued_gpu_min_rank(flags)   # operator 2026-11-06: a queued smoke competes by its OWN rank against ready rows
     wait_lines = {}
     if qr is not None:
@@ -11474,6 +11796,7 @@ def allocate(flags, keeper_log=None, log=print, dry=False):
                 # HEAL-DBL 2026-11-24: the tick's grant snapshot predates arming (seconds); a build claim written meanwhile
                 # (build-autokernel-20261124T100323Z-cc70ff on q0) was double-booked. Re-check on-disk grants and write
                 # under the same grants/.claim.lock claim_build holds, so a claim and a row grant can never both land.
+                tag = resident_mark(flags, rid, d, GPU in expand(set(opt)))
                 gl, clash = write_row_grant_locked(flags, rid, regions, opt, win,
                                                    (c.get("explicit_cpus") or lock_cpus(opt)) if c.get("lock") and c.get("claim") else "",
                                                    end_cap=end_cap)
@@ -11492,7 +11815,8 @@ def allocate(flags, keeper_log=None, log=print, dry=False):
                 unmeasured_w = estimate_unmeasured_warning(d)
                 if unmeasured_w:
                     log(f"ESTIMATE-UNMEASURED {rid}: {unmeasured_w}")
-                atomic_json(granted_path(flags, rid), {"id": rid, "at": now_iso(), "regions": regions, "pid": pid})  # resets the arm-fail count
+                atomic_json(granted_path(flags, rid), {"id": rid, "at": now_iso(), "regions": regions, "pid": pid,   # resets the arm-fail count
+                                                      **({RESIDENT_TAG: tag} if tag else {})})
                 log(f"GRANT {rid} {gl} ({line[:160]})")
                 out.append(("grant", rid, regions))
                 plan_free -= expand(set(opt)); ram -= float(c.get("gib") or 0)
@@ -11520,6 +11844,7 @@ def allocate(flags, keeper_log=None, log=print, dry=False):
         gpu_host_foreign(flags, cands, free, grants, {x[1] for x in out if x and x[0] == "grant"}, log, dry=dry)
     except Exception as e:  # noqa: BLE001 - never stops allocation
         log(f"GPU-HOST-FOREIGN scan failed: {type(e).__name__}: {e}")
+    no_runnable = set()
     for r, why in idle.items():
         if r == GPU and held_back:
             continue   # already reported above with the actual reason; the planner never saw these rows
@@ -11534,6 +11859,8 @@ def allocate(flags, keeper_log=None, log=print, dry=False):
         elif lane_held_ids and why.startswith("no runnable row needs it"):   # the window, not the absence of rows, holds it
             why = build_window_idle_note(flags, lane_held_ids) or why
         log(f"IDLE-WHY {r}: {why}")
+        if why == NO_RUNNABLE_WHY:
+            no_runnable.add(r)
     for r, why in idle_partial_quarters(flags, free, busy, grants, holders).items():   # idle CPU quarters too
         log(f"IDLE-WHY {r}: {why}")
     left = plan_free - expand(set().union(*[o for _, o in assigned])) if assigned else plan_free
@@ -11552,6 +11879,10 @@ def allocate(flags, keeper_log=None, log=print, dry=False):
             seen.add(f"idle-violation:{c['id']}"); log(f"IDLE-VIOLATION {c['id']} fits {','.join(compress(free))} but was not placed")
             iv.append(c)
     if not dry:
+        try:   # HITL-R6: an admission hold is not "no runnable row"
+            idle_nudge(flags, set() if admit_hold else no_runnable, allrows, rule_statuses, log, superseded=sup_index)
+        except Exception as e:  # noqa: BLE001 - a nudge never stops allocation
+            log(f"IDLE-NUDGE failed: {type(e).__name__}: {e}")
         try:   # B14: six in a row feeds placement
             idle_violation_rows(flags, iv, allrows, log)
         except Exception as e:  # noqa: BLE001 - never stops allocation
