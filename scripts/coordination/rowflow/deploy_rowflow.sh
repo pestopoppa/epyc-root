@@ -188,9 +188,11 @@ else
 fi
 
 TS=$(date -u +%Y%m%dT%H%M%SZ)
+RAND_HEX=$(od -An -N3 -tx1 /dev/urandom 2>/dev/null | tr -d ' \n' || printf '%04x' "$RANDOM")
+RUN_ID=${DEPLOY_RUN_ID:-${TS}-$$-${RAND_HEX}}
 mkdir -p "$SCRATCH"
 STAGE=$(mktemp -d "$SCRATCH/deploy-$TS-XXXX")
-echo "deploy_rowflow: ref=$REF sha=$SHA stage=$STAGE"
+echo "deploy_rowflow: ref=$REF sha=$SHA run_id=$RUN_ID stage=$STAGE"
 rmdir "$STAGE"
 git -C "$REPO" worktree add --detach -q "$STAGE" "$SHA"
 cleanup_stage() {
@@ -250,10 +252,10 @@ for t in "$STAGE"/scripts/coordination/tests/test_rowflow*.py "$STAGE"/scripts/c
   [ -f "$t" ] && UNIT+=("$t")
 done
 echo "deploy_rowflow: unit tests (${#UNIT[@]} files)"
-if ! (cd "$STAGE" && "${GATE_PREFIX[@]}" python3 -m pytest -q -p no:cacheprovider "${UNIT[@]}" > "$SCRATCH/deploy-$TS-unit.log" 2>&1); then
-  tail -30 "$SCRATCH/deploy-$TS-unit.log"; echo "REFUSED: unit tests failed ($SCRATCH/deploy-$TS-unit.log); nothing installed" >&2; exit 1
+if ! (cd "$STAGE" && "${GATE_PREFIX[@]}" python3 -m pytest -q -p no:cacheprovider "${UNIT[@]}" > "$SCRATCH/deploy-$RUN_ID-unit.log" 2>&1); then
+  tail -30 "$SCRATCH/deploy-$RUN_ID-unit.log"; echo "REFUSED: unit tests failed ($SCRATCH/deploy-$RUN_ID-unit.log); nothing installed" >&2; exit 1
 fi
-tail -1 "$SCRATCH/deploy-$TS-unit.log"
+tail -1 "$SCRATCH/deploy-$RUN_ID-unit.log"
 # NIB2-108 scan gate: a deployed script the repo hook would refuse (delete primitive + literal scratch root) can never be run by an agent
 for pub in "${ENTRIES[@]}"; do
   src=${SRC_OF[$pub]}; case "$src" in *.sh) interp=bash ;; *.py) interp=python3 ;; *) continue ;; esac
@@ -264,11 +266,56 @@ for pub in "${ENTRIES[@]}"; do
 done
 REPLAY_DIR="$STAGE/scripts/coordination/tests/replay"
 echo "deploy_rowflow: replay gate (harness $REPLAY_DIR)"
-if ! ROWFLOW_CANDIDATE="$CAND" REPLAY_SCRATCH="$STAGE/.replay-scratch" "${GATE_PREFIX[@]}" python3 -m pytest -q -p no:cacheprovider "$REPLAY_DIR/test_replay_gate.py" > "$SCRATCH/deploy-$TS-replay.log" 2>&1; then
-  sed -n "/^\(FAILED\|E  \)/p" "$SCRATCH/deploy-$TS-replay.log" | sed -n 1,30p; echo "REFUSED: replay gate failed ($SCRATCH/deploy-$TS-replay.log); nothing installed" >&2; exit 1
+if ! ROWFLOW_CANDIDATE="$CAND" REPLAY_SCRATCH="$STAGE/.replay-scratch" "${GATE_PREFIX[@]}" python3 -m pytest -q -p no:cacheprovider "$REPLAY_DIR/test_replay_gate.py" > "$SCRATCH/deploy-$RUN_ID-replay.log" 2>&1; then
+  sed -n "/^\(FAILED\|E  \)/p" "$SCRATCH/deploy-$RUN_ID-replay.log" | sed -n 1,30p; echo "REFUSED: replay gate failed ($SCRATCH/deploy-$RUN_ID-replay.log); nothing installed" >&2; exit 1
 fi
-tail -1 "$SCRATCH/deploy-$TS-replay.log"
+tail -1 "$SCRATCH/deploy-$RUN_ID-replay.log"
 if [ "$CHECK_ONLY" = 1 ]; then echo "deploy_rowflow: --check-only: gates PASS, nothing installed"; exit 0; fi
+
+write_deployed_json() {
+  mkdir -p "$BIN"
+  ROWFLOW_EMERGENCY="$EMERGENCY" ROWFLOW_FROZEN_TOUCHED="${FROZEN_TOUCHED[*]:-}" ROWFLOW_FROZEN_AT="$FROZEN_AT" \
+  ROWFLOW_RUN_ID="$RUN_ID" ROWFLOW_INSTALLED="${ENTRIES[*]:-}" python3 - "$BIN/DEPLOYED.json" "$REF" "$SHA" "$TS" "$FLAGS" "$@" <<'PY'
+import hashlib, json, os, sys
+out, ref, sha, ts, flags, *changed = sys.argv[1:]
+try:
+    prev = json.load(open(out))
+except (OSError, ValueError):
+    prev = {}
+elog = list(prev.get("emergency_log") or [])
+reason, touched = os.environ.get("ROWFLOW_EMERGENCY", ""), os.environ.get("ROWFLOW_FROZEN_TOUCHED", "").split()
+emergency = {"reason": reason, "files": touched, "at": ts, "sha": sha} if (reason and touched) else None
+if emergency:
+    elog.append(emergency)
+files = {f: hashlib.sha256(open(os.path.join(flags, f), "rb").read()).hexdigest()
+         for f in os.environ.get("ROWFLOW_INSTALLED", "").split() if os.path.isfile(os.path.join(flags, f))}
+json.dump({"ref": ref, "sha": sha, "at": ts, "run_id": os.environ.get("ROWFLOW_RUN_ID"), "changed": changed, "files": files, "gate": "unit+replay PASS",
+           "manifest": "scripts/coordination/INSTALL.manifest",
+           "frozen": {"files": ["filler_run15.sh"], "at": os.environ.get("ROWFLOW_FROZEN_AT"),
+                      "exit": "rowflow2 passes its shadow week (docs/design/rowflow2-20261105.md)",
+                      "unfrozen": {"files": ["rowflow.py", "publish_row.py"], "at": "2026-11-10", "by": "operator: Lift freeze on 2, keep engine"}},
+           "emergency": emergency, "emergency_log": elog},
+          open(out + ".part", "w"), indent=1, sort_keys=True)
+os.replace(out + ".part", out)
+PY
+}
+
+verify_deployed_sha() {
+  python3 - "$BIN/DEPLOYED.json" "$SHA" <<'PY'
+import json, sys
+path, target = sys.argv[1], sys.argv[2]
+try:
+    with open(path) as f:
+        rec = json.load(f)
+except (OSError, ValueError) as exc:
+    print(f"POST-DEPLOY FAIL: cannot read {path}: {exc}", file=sys.stderr)
+    sys.exit(1)
+actual = rec.get("sha") if isinstance(rec, dict) else None
+if not isinstance(actual, str) or actual != target:
+    print(f"POST-DEPLOY FAIL: {path} sha={actual!r} != target={target!r}", file=sys.stderr)
+    sys.exit(1)
+PY
+}
 
 # ---- 3. guard
 CHANGED=()
@@ -278,7 +325,16 @@ for f in "${ENTRIES[@]}"; do
     CHANGED+=("$f"); [ "${f#bin/rowflow/}" != "$f" ] && GUARD_NAMES+=("${f#bin/rowflow/}")
   fi
 done
-[ ${#CHANGED[@]} -gt 0 ] || { echo "deploy_rowflow: $FLAGS already equals $MANIFEST_REL @ $SHA"; exit 0; }
+if [ ${#CHANGED[@]} -eq 0 ]; then
+  if verify_deployed_sha 2>/dev/null; then
+    echo "deploy_rowflow: $FLAGS already equals $MANIFEST_REL @ $SHA (DEPLOYED.json verified)"
+    exit 0
+  fi
+  write_deployed_json
+  verify_deployed_sha || { echo "POST-DEPLOY FAIL: DEPLOYED.json sha mismatch for $SHA" >&2; exit 3; }
+  echo "deploy_rowflow: $FLAGS already equals $MANIFEST_REL @ $SHA; DEPLOYED.json updated and verified ($SHA)"
+  exit 0
+fi
 # no-hold deploys (operator 2026-11-07): rows armed by a snapshot-aware keeper run their own engine copy
 # (<flags>/dryrun/<id>/engine/), so only LEGACY open grants - pollers that still read bin/rowflow/ - can block a change to
 # a file a running poller re-reads (rowflow.ENGINE_REREAD). The candidate's own deploy_guard decides.
@@ -293,6 +349,11 @@ fi
 
 # ---- 4. install
 T0=$(date -u +%s)
+DEPLOYED_BAK=""
+if [ -f "$BIN/DEPLOYED.json" ]; then
+  DEPLOYED_BAK="$SCRATCH/DEPLOYED.json.bak-$RUN_ID"
+  cp -p "$BIN/DEPLOYED.json" "$DEPLOYED_BAK"
+fi
 for f in "${CHANGED[@]}"; do
   src="$STAGE/${SRC_OF[$f]}"; dst="$FLAGS/$f"
   mkdir -p "$(dirname "$dst")"
@@ -303,30 +364,7 @@ for f in "${CHANGED[@]}"; do
   [ "$(sha256sum < "$src")" = "$(sha256sum < "$dst")" ] || { echo "INSTALL VERIFY FAILED: $f" >&2; exit 2; }
   echo "  installed $f (backup $(basename "$f").bak-$TS-deploy)"
 done
-ROWFLOW_EMERGENCY="$EMERGENCY" ROWFLOW_FROZEN_TOUCHED="${FROZEN_TOUCHED[*]:-}" ROWFLOW_FROZEN_AT="$FROZEN_AT" \
-ROWFLOW_INSTALLED="${ENTRIES[*]}" python3 - "$BIN/DEPLOYED.json" "$REF" "$SHA" "$TS" "$FLAGS" "${CHANGED[@]}" <<'PY'
-import hashlib, json, os, sys
-out, ref, sha, ts, flags, *changed = sys.argv[1:]
-try:
-    prev = json.load(open(out))
-except (OSError, ValueError):
-    prev = {}
-elog = list(prev.get("emergency_log") or [])
-reason, touched = os.environ.get("ROWFLOW_EMERGENCY", ""), os.environ.get("ROWFLOW_FROZEN_TOUCHED", "").split()
-emergency = {"reason": reason, "files": touched, "at": ts, "sha": sha} if (reason and touched) else None
-if emergency:
-    elog.append(emergency)
-files = {f: hashlib.sha256(open(os.path.join(flags, f), "rb").read()).hexdigest()
-         for f in os.environ.get("ROWFLOW_INSTALLED", "").split() if os.path.isfile(os.path.join(flags, f))}
-json.dump({"ref": ref, "sha": sha, "at": ts, "changed": changed, "files": files, "gate": "unit+replay PASS",
-           "manifest": "scripts/coordination/INSTALL.manifest",
-           "frozen": {"files": ["filler_run15.sh"], "at": os.environ.get("ROWFLOW_FROZEN_AT"),
-                      "exit": "rowflow2 passes its shadow week (docs/design/rowflow2-20261105.md)",
-                      "unfrozen": {"files": ["rowflow.py", "publish_row.py"], "at": "2026-11-10", "by": "operator: Lift freeze on 2, keep engine"}},
-           "emergency": emergency, "emergency_log": elog},
-          open(out + ".part", "w"), indent=1, sort_keys=True)
-os.replace(out + ".part", out)
-PY
+write_deployed_json "${CHANGED[@]}"
 
 # ---- 6. verify
 rollback() {
@@ -334,8 +372,15 @@ rollback() {
   for f in "${CHANGED[@]}"; do
     if [ -f "$FLAGS/$f.bak-$TS-deploy" ]; then cp -p "$FLAGS/$f.bak-$TS-deploy" "$FLAGS/$f.part" && mv -f "$FLAGS/$f.part" "$FLAGS/$f"; fi
   done
+  if [ -n "$DEPLOYED_BAK" ] && [ -f "$DEPLOYED_BAK" ]; then
+    cp -p "$DEPLOYED_BAK" "$BIN/DEPLOYED.json.part" && mv -f "$BIN/DEPLOYED.json.part" "$BIN/DEPLOYED.json"
+  fi
   echo "deploy_rowflow: ROLLED BACK to the $TS backups" >&2
 }
+if ! verify_deployed_sha; then
+  rollback
+  exit 3
+fi
 echo "deploy_rowflow: waiting up to ${VERIFY_S}s for a keeper SNAPSHOT after the install"
 DEADLINE=$((T0 + VERIFY_S))
 while :; do
@@ -364,7 +409,14 @@ PY
 )
   SNAP=${NEW% *}; BAD=${NEW#* }
   if [ "$BAD" -gt 0 ]; then echo "POST-DEPLOY FAIL: $BAD traceback line(s) in $LOG" >&2; rollback; exit 3; fi
-  if [ "$SNAP" -gt 0 ]; then echo "deploy_rowflow: OK - $SNAP SNAPSHOT line(s) since install, no traceback; $SHA live"; exit 0; fi
+  if [ "$SNAP" -gt 0 ]; then
+    if ! verify_deployed_sha; then
+      rollback
+      exit 3
+    fi
+    echo "deploy_rowflow: OK - $SNAP SNAPSHOT line(s) since install, no traceback; $SHA live"
+    exit 0
+  fi
   if [ "$(date -u +%s)" -ge "$DEADLINE" ]; then echo "POST-DEPLOY FAIL: no keeper SNAPSHOT within ${VERIFY_S}s" >&2; rollback; exit 3; fi
   sleep 10
 done
