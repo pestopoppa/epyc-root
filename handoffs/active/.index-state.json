@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-03",
-      "open": 172
+      "open": 171
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -2134,22 +2134,22 @@
       "closed_in_file": 36,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 13,
-        "churn_7d": 27,
+        "churn_48h": 14,
+        "churn_7d": 28,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 13,
+          "ticked": 14,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 24,
+          "ticked": 25,
           "transferred_folded": 0
         },
-        "closed_48h": 13,
-        "closed_7d": 24,
+        "closed_48h": 14,
+        "closed_7d": 25,
         "followup_48h": 0,
         "followup_7d": 4,
         "intake_48h": 11,
@@ -2157,6 +2157,15 @@
         "open_followup_backed": 7,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "dee4f11311373168b7e9d6cc6be7f73ab37f223e",
+            "text": "C8-HEADROOM-PROFILER-DISTINCT-BYTES \u2014 make the CPU profiler count distinct expert bytes, not log\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -2218,15 +2227,6 @@
             "kind": "ticked",
             "sha": "749e43289a2d3ecbeb20f6b864f8d82af16e94e6",
             "text": "[inference] Run a frozen-prompt Qwen4-35B-A3B -ub sensitivity matrix with A/A repeat runs on MI2\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-07",
-            "dest": null,
-            "id": "HIP-DPP-PREFIX-SUM-GFX90A-1",
-            "kind": "ticked",
-            "sha": "96083a391637305bc84bc95a2aa7068149dcca1d",
-            "text": "[inference] Port merged llama.cpp PR #32867 GCN/CDNA DPP warp_prefix_inclusive_sum (row_shr 1/2/\u2026",
             "window_48h": true
           }
         ],
@@ -3589,8 +3589,8 @@
     "speculative-decoding.md": {
       "archived_closed": 336,
       "blocked": 0,
-      "closed": 388,
-      "closed_in_file": 52,
+      "closed": 389,
+      "closed_in_file": 53,
       "guarded": 0,
       "inflow": {
         "churn_48h": 23,
@@ -3613,7 +3613,7 @@
         "followup_7d": 2,
         "intake_48h": 16,
         "intake_7d": 25,
-        "open_followup_backed": 3,
+        "open_followup_backed": 2,
         "open_intake_backed": 4,
         "recent_churns": [
           {
@@ -3758,7 +3758,7 @@
         ]
       },
       "last_advanced": "2026-12-08",
-      "open": 7,
+      "open": 6,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",

@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-08T13:47:46Z",
-  "head_sha": "198937c110d8531132697d74e5de3d520693a319",
+  "generated_at": "2026-12-08T13:52:16Z",
+  "head_sha": "dee4f11311373168b7e9d6cc6be7f73ab37f223e",
   "inflow_summary": {
-    "churn_48h": 163,
-    "churn_7d": 693,
+    "churn_48h": 164,
+    "churn_7d": 694,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 16,
-      "ticked": 141,
+      "ticked": 142,
       "transferred_folded": 6
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 122,
-      "ticked": 522,
+      "ticked": 523,
       "transferred_folded": 49
     },
-    "closed_48h": 141,
-    "closed_7d": 522,
+    "closed_48h": 142,
+    "closed_7d": 523,
     "followup_48h": 2,
     "followup_7d": 83,
     "intake_48h": 79,
@@ -1152,15 +1152,15 @@
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 388,
-      "closed_in_file": 52,
-      "dispatchable": 7,
+      "closed": 389,
+      "closed_in_file": 53,
+      "dispatchable": 6,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 0,
-        "inference_gated": 4,
+        "inference_gated": 3,
         "operator_gated": 3
       },
       "guarded": 0,
@@ -1187,7 +1187,7 @@
         "followup_7d": 2,
         "intake_48h": 16,
         "intake_7d": 25,
-        "open_followup_backed": 3,
+        "open_followup_backed": 2,
         "open_intake_backed": 4,
         "recent_churns": [
           {
@@ -1333,7 +1333,7 @@
       },
       "last_advanced": "2026-12-08",
       "next_action": "S2: run approved 27B target-precision control (then delete BF16) & SPEC-GRAM-DSPARK; S1/S2: fix CAFE-4 tol & DF2-EXL3 serving",
-      "open": 7,
+      "open": 6,
       "priority": 0.9769,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-gnx-r2-nativeproof-20261026: harness fix: original native read-onl",
@@ -1615,22 +1615,22 @@
       "handoff": "kernel-champion-and-promotion.md",
       "id": "INF-65",
       "inflow": {
-        "churn_48h": 13,
-        "churn_7d": 27,
+        "churn_48h": 14,
+        "churn_7d": 28,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 13,
+          "ticked": 14,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 24,
+          "ticked": 25,
           "transferred_folded": 0
         },
-        "closed_48h": 13,
-        "closed_7d": 24,
+        "closed_48h": 14,
+        "closed_7d": 25,
         "followup_48h": 0,
         "followup_7d": 4,
         "intake_48h": 11,
@@ -1638,6 +1638,15 @@
         "open_followup_backed": 7,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "dee4f11311373168b7e9d6cc6be7f73ab37f223e",
+            "text": "C8-HEADROOM-PROFILER-DISTINCT-BYTES \u2014 make the CPU profiler count distinct expert bytes, not log\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -1699,15 +1708,6 @@
             "kind": "ticked",
             "sha": "749e43289a2d3ecbeb20f6b864f8d82af16e94e6",
             "text": "[inference] Run a frozen-prompt Qwen4-35B-A3B -ub sensitivity matrix with A/A repeat runs on MI2\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-07",
-            "dest": null,
-            "id": "HIP-DPP-PREFIX-SUM-GFX90A-1",
-            "kind": "ticked",
-            "sha": "96083a391637305bc84bc95a2aa7068149dcca1d",
-            "text": "[inference] Port merged llama.cpp PR #32867 GCN/CDNA DPP warp_prefix_inclusive_sum (row_shr 1/2/\u2026",
             "window_48h": true
           }
         ],
