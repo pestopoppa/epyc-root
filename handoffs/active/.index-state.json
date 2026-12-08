@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-03",
-      "open": 163
+      "open": 162
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -3561,8 +3561,8 @@
     "speculative-decoding.md": {
       "archived_closed": 336,
       "blocked": 0,
-      "closed": 391,
-      "closed_in_file": 55,
+      "closed": 392,
+      "closed_in_file": 56,
       "guarded": 0,
       "inflow": {
         "churn_48h": 26,
@@ -3586,7 +3586,7 @@
         "intake_48h": 12,
         "intake_7d": 25,
         "open_followup_backed": 1,
-        "open_intake_backed": 3,
+        "open_intake_backed": 2,
         "recent_churns": [
           {
             "date": "2026-12-08",
@@ -3730,7 +3730,7 @@
         ]
       },
       "last_advanced": "2026-12-08",
-      "open": 4,
+      "open": 3,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
