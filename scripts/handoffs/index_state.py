@@ -1322,6 +1322,19 @@ _HOLD_RELEASE = re.compile(
     r"\boperator explicitly lifts hold\b|\b(?:re-proved|re-check[^.;]{0,40}) at hold-lift\b|"
     r"\boperator edit needed\b", re.I)
 
+# Specific residual-work statements override a box's non-inference label.
+_RESIDUAL_DEP = re.compile(
+    r"\b(?:P\d+\s*[–-]\s*P\d+) are FROZEN\b[^;]*;[^;]*\bdone\b[^;]*"
+    r"\broll-up: children carry the work\b|"
+    r"\bbox\s+[\w-]+\s*\(dep\)|"
+    r"\bnot ticked until\s+[\w-]+\s+lands\b.{0,80}\bsub-tasks below are the remainder\b", re.I)
+_RESIDUAL_LIVE = re.compile(
+    r"\bcapture\s+two\s+[\w.]+\s+frontdoor windows\b[^;]*\bafter the next stack start\b|"
+    r"\boffline replay builder DONE\b.{0,500}\bunjudgeable pending\b.{0,80}\blive windows\b|"
+    r"\bphase [a-z] verdict:\s*which fixes measurably change\b[^.;]*\bon the\s+\d+B\b|"
+    r"\bmove the demonstrated client fixes\b.{0,200}\bexperiment drivers\b.{0,200}"
+    r"\bshared, model-independent harness settings\b", re.I)
+
 
 def box_text(lines: list[str], i: int) -> str:
     """`own_block` of the checkbox at 0-based `i`, continued over blank lines into its indented notes."""
@@ -1366,14 +1379,14 @@ def gate_bucket(text: str, rec: dict | None = None, refused: str | None = None) 
         cls = tag.group(1) if tag else ("inference" if _l1.INFER.search(text) else "non-inference")
     if (rec.get("gate_open") or rec.get("gate_unknown") or rec.get("holds") or rec.get("inputs_missing")
             or refused == "dep" or cls == "blocked-external" or _HELD_MARK.search(text)
-            or _WAIT_DEP.search(flat) or _SEQUENCED.search(flat)):
+            or _WAIT_DEP.search(flat) or _SEQUENCED.search(flat) or _RESIDUAL_DEP.search(flat)):
         return "dep_blocked"
     if (refused == "operator" or cls == "operator-decision" or _l1.OPER.search(text)
             or _OPERATOR_MARK.search(text) or _OPERATOR_WAIT.search(flat)
             or _STACK_PACKAGE.search(flat) or _HOLD_RELEASE.search(flat)):
         return "operator_gated"
     if (cls == "inference" or _CLASS_INFERENCE.search(text) or _BUILT_WAITING.search(flat)
-            or _RUNTIME_ACCEPTANCE.search(flat)):
+            or _RUNTIME_ACCEPTANCE.search(flat) or _RESIDUAL_LIVE.search(flat)):
         return "inference_gated"
     if _LIVE_WORK.search(flat) or (_PARTIAL.search(flat) and _PARTIAL_REMAINDER.search(flat)):
         return "inference_gated"

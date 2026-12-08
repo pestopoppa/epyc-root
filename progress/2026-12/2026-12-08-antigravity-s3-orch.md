@@ -157,3 +157,10 @@
 - **`UFH-21` (`A1`):** Replaced regex escaping in `/mnt/raid0/llm/harness/opencode` (`packages/{core,opencode}/src/session/compaction.ts` + tests) with structured, angle-bracket-escaped JSON turn arrays; offline Node harness passes **`68/68` (`20/20` hostile payload classes in both implementations, closing all 10 bypasses including `</conversation>` breakout)**; updated `docs/reports/ufh21-compaction-laundering-20261208.md` with SHA-256 digests.
 - **`CM-COMPACT` (`A3`):** Reconciled `-55.36%` (`37d06ddd` `codemode_prompt_compact` production flag) vs `-17.01%` (`e9cef6fc` `compact` arm) on the same `116,212`-token 66-task baseline in `docs/reports/cm-compact-step1-reconciliation-20261208.md`, and pushed `epyc-orchestrator@99eb7436` fixing `arms.py` baseline env-leak (`44/44` PASS, `0` ruff).
 - **`UFH14-B-7` (`A2`) & `UFH14-LB1.1` (`A4`):** Recorded operator deferrals in `handoffs/active/harness-program.md` (eval-tower ablation post-bringup and post-v11 CPU champion rebuild respectively).
+
+### Wave 25 — `C3_compact`, `UFH-21` Wrapper/Redaction Fix, `T5.1` Draft, `README`/Runbook & Radar Pass #5 (20:58Z)
+- **`CM-COMPACT` Step-2 prep (`epyc-orchestrator@80c71085`):** Added `C3_compact` arm + `CM_COMPACT` paired scorer contrast (`9/9` compact tests PASS, `0` ruff).
+- **`UFH-21` follow-up (`/mnt/raid0/llm/harness/opencode`):** Updated 2 stale core wrapper tests + redacted `data:` attachment URIs in both `core` & `opencode` `compaction.ts` (`70/70` offline Node PASS, `20/20` hostile classes).
+- **`T5.1` (`RTG-02`):** Drafted `docs/design/t51-scaffold-deploy-gate-protocol-20261208.md` (`STATUS: DRAFT PENDING OPERATOR APPROVAL`, `epyc.scaffold_deploy_gate.v1`) and queued `scaffold_composite` `cost_metrics.role` bug fix for Wave 26A.
+- **`AMD-UP-0` & `UFH14-B4b/c/d`:** Removed barred `"AMD AI Lab website"` name & reconciled v11 `32a68f07a` in root `README.md`; created durable `docs/runbooks/ufh14-b4bcd-prefix-cache-ab.md`.
+- **`:8100` Radar Precision Pass #5 (`scripts/handoffs/index_state.py`):** Tightened `UFH-01` frozen/rollup/stack-start classification (`UFH-01` `6->0` actionable, `57/57` PASS, `0` ruff).

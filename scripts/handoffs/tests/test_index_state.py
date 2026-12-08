@@ -67,6 +67,40 @@ def test_explicit_dependency_still_takes_precedence():
     assert index_state.gate_bucket("- [ ] pending inference A/B", {"gate_open": True}) == "dep_blocked"
 
 
+@pytest.mark.parametrize(
+    ("needle", "expected"),
+    [
+        ("**HS-19d — stage 2", "dep_blocked"),
+        ("**PREFIX-GROUP-DISPATCH (", "dep_blocked"),
+        ("**WP-15.3 —", "inference_gated"),
+        ("**WP-15 —", "inference_gated"),
+        ("**UFH14-A5.**", "inference_gated"),
+        ("**UFH14-B1.**", "inference_gated"),
+        ("**UFH14-B4.**", "dep_blocked"),
+    ],
+)
+def test_harness_residual_work(needle, expected):
+    path = Path(__file__).resolve().parents[3] / "handoffs/active/harness-program.md"
+    lines = path.read_text().splitlines()
+    line = next(i for i, text in enumerate(lines) if needle in text and "- [ ]" in text)
+    assert index_state.gate_bucket(index_state.box_text(lines, line)) == expected
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Build a replay builder; capture live windows later",
+        "Capture two frontdoor windows from a fixture after the parser starts",
+        "Phase A verdict: review offline fixes on the 27B parser",
+        "Move client fixes from experiment drivers into shared settings and add tests",
+        "Kernel side: implement the missing adapter; dependency tests follow",
+        "P1–P6 are FROZEN; P0 is open. roll-up: children carry the work",
+    ],
+)
+def test_residual_patterns_do_not_hide_offline_work(text):
+    assert index_state.gate_bucket(f"- [ ] [non-inference] {text}") == "actionable"
+
+
 def test_hold_release_context_is_scoped_to_nested_checklist():
     lines = [
         "- [ ] Parent",

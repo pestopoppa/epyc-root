@@ -32,10 +32,10 @@ The codebase is split across four sibling repos; this one is governance-only.
 | epyc-root (this) | `/mnt/raid0/llm/epyc-root` | Governance, knowledge base, handoffs, agents, hooks |
 | [epyc-orchestrator](https://github.com/pestopoppa/epyc-orchestrator) | `/mnt/raid0/llm/epyc-orchestrator` | Production orchestration: multi-model llama-server fleet, AutoPilot, routing, REPL, MemRL |
 | [epyc-inference-research](https://github.com/pestopoppa/epyc-inference-research) | `/mnt/raid0/llm/epyc-inference-research` | Benchmarks, 79K-question eval pool across 38 suites, model registry |
-| [epyc-web](https://github.com/pestopoppa/epyc-web) | `/mnt/raid0/llm/epyc-web` | AMD AI Lab website and GitHub Pages publication |
-| [llama.cpp](https://github.com/pestopoppa/llama.cpp) (fork) | `/mnt/raid0/llm/llama.cpp` | Custom llama.cpp fork — production branch `production-consolidated-v10`, **frozen** at `ffc1bac82` (served from the kernel store `kernels/production/{cpu,gpu}`) |
+| [epyc-web](https://github.com/pestopoppa/epyc-web) | `/mnt/raid0/llm/epyc-web` | PestoPoppa Inference Lab website (GitHub Pages) |
+| [llama.cpp](https://github.com/pestopoppa/llama.cpp) (fork) | `/mnt/raid0/llm/llama.cpp` | Custom llama.cpp fork — production branch `production-consolidated-v11`, **frozen** at `32a68f07a` (served from the kernel store `kernels/production/{cpu,gpu}`) |
 
-Production runs **one** kernel. `production-consolidated-v10` is frozen and is never patched in place — new kernel work happens on `llama.cpp-experimental` branches and is promoted as a new version. `scripts/session/verify_llama_cpp.sh` enforces the current production branch, commit, version, and binary digests.
+Production runs **one** kernel. `production-consolidated-v11` is frozen and is never patched in place — new kernel work happens on `llama.cpp-experimental` branches and is promoted as a new version. `scripts/session/verify_llama_cpp.sh` enforces the current production branch, commit, version, and binary digests.
 
 `scripts/clone-repos.sh` sets up `/workspace/repos/<name>` symlinks pointing to the canonical paths above.
 
@@ -43,10 +43,11 @@ Production runs **one** kernel. `production-consolidated-v10` is frozen and is n
 
 ## Recent Results
 
-The two most recent months. The running record is [`progress/`](progress/); what is currently live is the [master handoff index](handoffs/active/master-handoff-index.md).
+Selected milestones, newest first. The running record is [`progress/`](progress/); what is currently live is the [master handoff index](handoffs/active/master-handoff-index.md).
 
 | Date | Win | Where to read |
 |---|---|---|
+| 2026-12-03 | **`production-consolidated-v11` promoted** at `32a68f07a` (build `10944`); CPU and GPU kernel-store links both point to v11 builds | [ratification package](artifacts/operator/v11-ratification-package-20261203-32a68f07a.json) |
 | 2026-09-22 | **`production-consolidated-v10` frozen** at `ffc1bac82` (version `10303`) — the first production kernel served from the kernel store rather than the tree's own build dirs; v9 is the rollback anchor | [final freeze attestation](artifacts/operator/ratify_v10_final_freeze_20260922.json) |
 | 2026-08-11 | **`production-consolidated-v9` frozen** at `0db32c06e` (version `10125`) after complete v8 comparison, production-named GPU certification, and exact Q8 DSpark cap-0/cap-3 parity. The Qwen3.6-27B Q8 DFlash lane remains disabled: 2.458× speed but 35.954% acceptance, below its 60% lineup floor | [final freeze attestation](artifacts/operator/ratify_v9_final_freeze_20260811.json) |
 | 2026-07-26 | **`production-consolidated-v8` frozen** at `67a433bf4` (`llama-server` version `10107`) — a *capability* release (Laguna arch, iqk IQ2/IQ3, DFlash thread-safety), not a performance one. Paired quality gate: worker and architect each ran 200 MMLU-Pro + 195 GPQA on v7 and v8 with zero errors; both exact ties | [progress/2026-07/2026-07-26.md](progress/2026-07/2026-07-26.md) |
@@ -179,7 +180,7 @@ Audit trail in `logs/agent_audit.log`; query via `scripts/utils/agent_log_analyz
 
 ## Hardware
 
-Single AMD EPYC 9655 "Turin", 96 cores / 192 threads (Zen 5), 12-channel DDR5-5600 ECC (1.13 TB, ~460 GB/s aggregate bandwidth), 4 NUMA nodes (NPS4), 2× 2 TB NVMe in RAID0.
+Single AMD EPYC 9655 "Turin", 96 cores / 192 threads (Zen 5), 12-channel DDR5-5600 ECC (1.13 TB, ~460 GB/s nominal aggregate bandwidth, not a measured ceiling), 4 NUMA nodes (NPS4), 2× 2 TB NVMe in RAID0.
 
 Since **2026-07-02** the box also carries one **AMD Instinct MI210** (gfx90a / CDNA2, 64 GB HBM2e) on ROCm 6.2, used via HIP — no Vulkan ICD supports the compute-only MI200 family. Inference remains CPU-first; the MI210 is a second serving lane and the GPU-kernel research substrate. (The DGX Spark once floated as the GPU complement was never acquired.)
 

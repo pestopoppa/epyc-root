@@ -188,11 +188,11 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-08T20:49:09Z",
-  "head_sha": "ea49645499bfd3725fb010c353014eda21b2b9f2",
+  "generated_at": "2026-12-08T20:59:41Z",
+  "head_sha": "efd493b5d7b94a45e22169c10f56d753f3e9b64f",
   "inflow_summary": {
     "churn_48h": 181,
-    "churn_7d": 644,
+    "churn_7d": 643,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 20,
@@ -202,11 +202,11 @@
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 120,
-      "ticked": 475,
+      "ticked": 474,
       "transferred_folded": 49
     },
     "closed_48h": 155,
-    "closed_7d": 475,
+    "closed_7d": 474,
     "followup_48h": 2,
     "followup_7d": 83,
     "intake_48h": 41,
@@ -3316,7 +3316,7 @@
       "track": "glm52 reviewer capability gates"
     },
     {
-      "actionable_open": 12,
+      "actionable_open": 11,
       "age_days": 0,
       "archived_closed": 314,
       "blocked": 1,
@@ -3327,10 +3327,10 @@
       "domain": "routing-and-optimization",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 12,
+        "actionable": 11,
         "dep_blocked": 10,
         "inference_gated": 13,
-        "operator_gated": 34
+        "operator_gated": 35
       },
       "guarded": 0,
       "handoff": "autopilot-program.md",
@@ -4009,7 +4009,7 @@
       "id": "RTG-22",
       "inflow": {
         "churn_48h": 8,
-        "churn_7d": 40,
+        "churn_7d": 39,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
@@ -4019,11 +4019,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 35,
+          "ticked": 34,
           "transferred_folded": 0
         },
         "closed_48h": 5,
-        "closed_7d": 35,
+        "closed_7d": 34,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -4712,7 +4712,7 @@
       "track": "kv prefix fork and paged attention"
     },
     {
-      "actionable_open": 6,
+      "actionable_open": 0,
       "age_days": 0,
       "archived_closed": 280,
       "blocked": 1,
@@ -4721,11 +4721,11 @@
       "closed_in_file": 66,
       "dispatchable": 81,
       "domain": "user-facing-harness",
-      "effective_readiness": "actionable",
+      "effective_readiness": "inference_only",
       "gate_breakdown": {
-        "actionable": 6,
-        "dep_blocked": 9,
-        "inference_gated": 51,
+        "actionable": 0,
+        "dep_blocked": 11,
+        "inference_gated": 55,
         "operator_gated": 16
       },
       "guarded": 0,

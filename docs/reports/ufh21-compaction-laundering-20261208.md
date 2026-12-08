@@ -186,3 +186,8 @@ Following operator authorization, `/mnt/raid0/llm/harness/opencode` (base `350c7
   - `packages/core/test/session-compaction-serialize.test.ts`: `1fdd9e72f28f8e7819b8ef7b1fdaa9daea7bc2ab418828da045c26a334fe7522`
   - `packages/opencode/test/session/compaction.test.ts`: `15781e90bdbf9ec9efaf6e880a09692d0fe7718f657dc0902010076bdcfc9c4b`
 - **Remaining gates to close `UFH-21`:** install/run host `bun test` & `bun typecheck` (updating 2 legacy core wrapper tests outside the 4 touched files), run live `/compact` verification, and operator decision on committing/filing upstream advisory.
+
+### Wave 25B/25B-2 follow-up (2026-12-08): legacy wrapper tests + `data:` URI redaction
+- Updated stale plain-text assertions in `packages/core/test/session-runner.test.ts` and `packages/core/test/session-compaction.test.ts`.
+- Redacted `data:` attachment URIs (`[redacted data URI]`) in both `packages/core/src/session/compaction.ts` (`d522ea80847c316d03483e454fdba29d599be2d77d0df004600d0faa3fbc9283`) and `packages/opencode/src/session/compaction.ts` (`70f3f2b72273c07e690aa9b636c89050dfcd2b5cbadf902fd4bb852dbc3cb597`); tests `8ee7cd22739f1d6ea4c67fa1f8df46959596e2784618f2ac324064515822cfc9` (`core`) and `07e20bc3e46cbe594662ed3c65010d736ff4a84f0a60192b0f717f4e42bf8865` (`opencode`).
+- Offline Node verification (`node /mnt/raid0/llm/tmp/ufh21-verify.mjs`): **`70 PASS, 0 FAIL`** (`20/20` hostile classes, base64 payloads never embedded).
