@@ -28,7 +28,7 @@
       "blocked": 7,
       "handoffs": 9,
       "oldest_advance": "2026-12-03",
-      "open": 278
+      "open": 277
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -781,8 +781,8 @@
     "churn-pipeline.md": {
       "archived_closed": 102,
       "blocked": 0,
-      "closed": 131,
-      "closed_in_file": 29,
+      "closed": 132,
+      "closed_in_file": 30,
       "guarded": 0,
       "inflow": {
         "churn_48h": 2,
@@ -805,7 +805,7 @@
         "followup_7d": 3,
         "intake_48h": 0,
         "intake_7d": 0,
-        "open_followup_backed": 16,
+        "open_followup_backed": 15,
         "open_intake_backed": 1,
         "recent_churns": [
           {
@@ -914,7 +914,7 @@
       },
       "last_advanced": "2026-12-07",
       "needs_owner": 1,
-      "open": 17,
+      "open": 16,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",

@@ -158,8 +158,8 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-08T02:25:20Z",
-  "head_sha": "3a09f36c630fb06475a4719cb4d4c80b976c4431",
+  "generated_at": "2026-12-08T02:29:42Z",
+  "head_sha": "80eb20e498a5c8c95423dadf5519d4982f9936a3",
   "inflow_summary": {
     "churn_48h": 108,
     "churn_7d": 837,
@@ -3657,9 +3657,9 @@
       "blocked_by": [
         "RTG-34"
       ],
-      "closed": 131,
-      "closed_in_file": 29,
-      "dispatchable": 17,
+      "closed": 132,
+      "closed_in_file": 30,
+      "dispatchable": 16,
       "domain": "routing-and-optimization",
       "guarded": 0,
       "handoff": "churn-pipeline.md",
@@ -3685,7 +3685,7 @@
         "followup_7d": 3,
         "intake_48h": 0,
         "intake_7d": 0,
-        "open_followup_backed": 16,
+        "open_followup_backed": 15,
         "open_intake_backed": 1,
         "recent_churns": [
           {
@@ -3794,7 +3794,7 @@
       },
       "last_advanced": "2026-12-07",
       "next_action": "Run TASKFLOW-STAGE1 comparison & apply AKPL-P1/P5/P6 + compute-guard/estimator after operator D9-ack",
-      "open": 17,
+      "open": 16,
       "priority": 0.0047,
       "priority_basis": {
         "campaign": 0,
