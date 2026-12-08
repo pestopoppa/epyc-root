@@ -158,8 +158,8 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-08T04:58:29Z",
-  "head_sha": "4ab8245ce287035e60155f49b06688edb25ea078",
+  "generated_at": "2026-12-08T05:02:21Z",
+  "head_sha": "33e703558818292327a3d0be56dbaaed867814da",
   "inflow_summary": {
     "churn_48h": 118,
     "churn_7d": 804,
@@ -2499,9 +2499,9 @@
       "blocked_by": [
         "INF-65"
       ],
-      "closed": 208,
-      "closed_in_file": 55,
-      "dispatchable": 11,
+      "closed": 209,
+      "closed_in_file": 56,
+      "dispatchable": 10,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "autokernel-akx-program.md",
@@ -2528,7 +2528,7 @@
         "intake_48h": 6,
         "intake_7d": 12,
         "open_followup_backed": 9,
-        "open_intake_backed": 2,
+        "open_intake_backed": 1,
         "recent_churns": [
           {
             "date": "2026-12-07",
@@ -2704,7 +2704,7 @@
       },
       "last_advanced": "2026-12-07",
       "next_action": "Run AKX-P2d W3 CPU floor, AKX-P3a confirmation rows (post-hold) & AKX-ALL-3..34",
-      "open": 11,
+      "open": 10,
       "priority": 0.0047,
       "priority_basis": {
         "campaign": 0,
