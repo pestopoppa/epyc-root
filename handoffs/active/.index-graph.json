@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-08T22:32:43Z",
-  "head_sha": "c4241c76daac7feb10f4738ca461eb2e18251d98",
+  "generated_at": "2026-12-08T22:34:34Z",
+  "head_sha": "bdbdf2f8952ce7ca55dcba3cc80409d51615a177",
   "inflow_summary": {
-    "churn_48h": 178,
-    "churn_7d": 633,
+    "churn_48h": 179,
+    "churn_7d": 634,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 21,
-      "ticked": 151,
+      "ticked": 152,
       "transferred_folded": 6
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 121,
-      "ticked": 463,
+      "ticked": 464,
       "transferred_folded": 49
     },
-    "closed_48h": 151,
-    "closed_7d": 463,
+    "closed_48h": 152,
+    "closed_7d": 464,
     "followup_48h": 3,
     "followup_7d": 84,
     "intake_48h": 41,
@@ -2335,22 +2335,22 @@
       "handoff": "quantization-and-low-bit.md",
       "id": "INF-80",
       "inflow": {
-        "churn_48h": 13,
-        "churn_7d": 23,
+        "churn_48h": 14,
+        "churn_7d": 24,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 13,
+          "ticked": 14,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 22,
+          "ticked": 23,
           "transferred_folded": 0
         },
-        "closed_48h": 13,
-        "closed_7d": 22,
+        "closed_48h": 14,
+        "closed_7d": 23,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 3,
@@ -2358,6 +2358,15 @@
         "open_followup_backed": 6,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "bdbdf2f8952ce7ca55dcba3cc80409d51615a177",
+            "text": "C-L3-Q38FN \u2014 make Q38FN low-bit decode faster than the served UD-IQ4_XS at comparable quality (o\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -2419,15 +2428,6 @@
             "kind": "ticked",
             "sha": "ca5d7a332024f3524f01a77548ed9ca284845e00",
             "text": "[inference] Port PR #33685 qwen4exp control-tensor policy (floor hc_* to Q8_0 and keep ssm_beta/\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-07",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "b4fad5ed9cdf5df65ae413059bd0b3ec158a3bfe",
-            "text": "EXL3-6c5a \u2014 emit the epyc.exl3.measurement.v1 rows, then ingest (filed 2026-10-25, from the 10-2\u2026",
             "window_48h": true
           }
         ],
