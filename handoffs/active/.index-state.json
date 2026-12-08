@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-03",
-      "open": 177
+      "open": 176
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -3836,8 +3836,8 @@
     "speech-and-multimodal.md": {
       "archived_closed": 121,
       "blocked": 2,
-      "closed": 139,
-      "closed_in_file": 18,
+      "closed": 140,
+      "closed_in_file": 19,
       "guarded": 0,
       "inflow": {
         "churn_48h": 1,
@@ -3860,7 +3860,7 @@
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 1,
-        "open_followup_backed": 29,
+        "open_followup_backed": 28,
         "open_intake_backed": 16,
         "recent_churns": [
           {
@@ -3941,7 +3941,7 @@
         ]
       },
       "last_advanced": "2026-12-08",
-      "open": 43,
+      "open": 42,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
