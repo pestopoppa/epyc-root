@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 12,
       "oldest_advance": "2026-12-03",
-      "open": 169
+      "open": 168
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -369,7 +369,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 3,
-        "churn_7d": 50,
+        "churn_7d": 48,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
@@ -379,11 +379,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 6,
-          "ticked": 44,
+          "ticked": 42,
           "transferred_folded": 0
         },
         "closed_48h": 2,
-        "closed_7d": 44,
+        "closed_7d": 42,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -777,7 +777,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 3,
-        "churn_7d": 29,
+        "churn_7d": 25,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
@@ -787,11 +787,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 8,
-          "ticked": 18,
+          "ticked": 14,
           "transferred_folded": 3
         },
         "closed_48h": 2,
-        "closed_7d": 18,
+        "closed_7d": 14,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 0,
@@ -924,7 +924,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 12,
+        "churn_7d": 11,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -934,11 +934,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 12,
+          "ticked": 11,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 12,
+        "closed_7d": 11,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -1577,7 +1577,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 8,
-        "churn_7d": 56,
+        "churn_7d": 55,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
@@ -1587,11 +1587,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 51,
+          "ticked": 50,
           "transferred_folded": 0
         },
         "closed_48h": 7,
-        "closed_7d": 51,
+        "closed_7d": 50,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 6,
@@ -1916,7 +1916,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 15,
-        "churn_7d": 56,
+        "churn_7d": 55,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
@@ -1926,11 +1926,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 6,
-          "ticked": 38,
+          "ticked": 37,
           "transferred_folded": 12
         },
         "closed_48h": 14,
-        "closed_7d": 38,
+        "closed_7d": 37,
         "followup_48h": 0,
         "followup_7d": 17,
         "intake_48h": 8,
@@ -2927,7 +2927,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 7,
-        "churn_7d": 23,
+        "churn_7d": 22,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2937,11 +2937,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 22,
+          "ticked": 21,
           "transferred_folded": 0
         },
         "closed_48h": 7,
-        "closed_7d": 22,
+        "closed_7d": 21,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -3178,7 +3178,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 10,
-        "churn_7d": 30,
+        "churn_7d": 29,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3188,11 +3188,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 29,
+          "ticked": 28,
           "transferred_folded": 0
         },
         "closed_48h": 10,
-        "closed_7d": 29,
+        "closed_7d": 28,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 5,
@@ -3596,8 +3596,8 @@
     "speculative-decoding.md": {
       "archived_closed": 336,
       "blocked": 0,
-      "closed": 383,
-      "closed_in_file": 47,
+      "closed": 385,
+      "closed_in_file": 49,
       "guarded": 0,
       "inflow": {
         "churn_48h": 14,
@@ -3620,7 +3620,7 @@
         "followup_7d": 1,
         "intake_48h": 6,
         "intake_7d": 16,
-        "open_followup_backed": 1,
+        "open_followup_backed": 0,
         "open_intake_backed": 4,
         "recent_churns": [
           {
@@ -3758,7 +3758,7 @@
         ]
       },
       "last_advanced": "2026-12-08",
-      "open": 5,
+      "open": 4,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3767,7 +3767,7 @@
       },
       "row_id": "INF-50",
       "state": "active",
-      "total": 388
+      "total": 389
     },
     "speech-and-multimodal.md": {
       "archived_closed": 121,
