@@ -155,7 +155,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 7,
-        "churn_7d": 59,
+        "churn_7d": 58,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -165,11 +165,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 47,
+          "ticked": 46,
           "transferred_folded": 9
         },
         "closed_48h": 7,
-        "closed_7d": 47,
+        "closed_7d": 46,
         "followup_48h": 0,
         "followup_7d": 9,
         "intake_48h": 6,
@@ -2113,7 +2113,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 10,
-        "churn_7d": 29,
+        "churn_7d": 28,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2123,11 +2123,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 26,
+          "ticked": 25,
           "transferred_folded": 0
         },
         "closed_48h": 10,
-        "closed_7d": 26,
+        "closed_7d": 25,
         "followup_48h": 0,
         "followup_7d": 4,
         "intake_48h": 8,
@@ -2560,22 +2560,22 @@
       "closed_in_file": 9,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 16,
+        "churn_48h": 2,
+        "churn_7d": 17,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 9
         },
-        "closed_48h": 1,
-        "closed_7d": 5,
+        "closed_48h": 2,
+        "closed_7d": 6,
         "followup_48h": 0,
         "followup_7d": 7,
         "intake_48h": 2,
@@ -2583,6 +2583,15 @@
         "open_followup_backed": 26,
         "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": "LC-BM25-REPLAY-HARNESS-SCREEN-1",
+            "kind": "ticked",
+            "sha": "d2a3798ac248d2710fe44e160a29a8634b3691e5",
+            "text": "[inference] Screen a pure-harness BM25 chunk-selection plus evidence-before-question replay base\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -2644,15 +2653,6 @@
             "kind": "transferred_folded",
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "[owner: autokernel (operator handover 2026-11-10; was main-inf22, closed); re-scoped to champion\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
-            "text": "CTX-JETLONG-PROTO \u2014 (only if CTX-JETLONG-COST passes) CPU-first non-fused Jet-Long prototype on \u2026",
             "window_48h": false
           }
         ],
@@ -2746,7 +2746,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-07",
+      "last_advanced": "2026-12-08",
       "open": 30,
       "owner_index": "inference-research-index.md",
       "prune": {
@@ -3160,7 +3160,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 9,
-        "churn_7d": 40,
+        "churn_7d": 39,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3170,11 +3170,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 39,
+          "ticked": 38,
           "transferred_folded": 0
         },
         "closed_48h": 9,
-        "closed_7d": 39,
+        "closed_7d": 38,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 5,
@@ -3584,7 +3584,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 13,
-        "churn_7d": 47,
+        "churn_7d": 46,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 5,
@@ -3594,11 +3594,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 8,
-          "ticked": 39,
+          "ticked": 38,
           "transferred_folded": 0
         },
         "closed_48h": 8,
-        "closed_7d": 39,
+        "closed_7d": 38,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 6,
@@ -4199,7 +4199,7 @@
   "retired_inflows": [
     {
       "churn_48h": 0,
-      "churn_7d": 34,
+      "churn_7d": 30,
       "churn_breakdown_48h": {
         "completed_archive": 0,
         "removed_declined": 0,
@@ -4209,11 +4209,11 @@
       "churn_breakdown_7d": {
         "completed_archive": 0,
         "removed_declined": 2,
-        "ticked": 31,
+        "ticked": 27,
         "transferred_folded": 1
       },
       "closed_48h": 0,
-      "closed_7d": 31,
+      "closed_7d": 27,
       "followup_48h": 0,
       "followup_7d": 2,
       "intake_48h": 0,
