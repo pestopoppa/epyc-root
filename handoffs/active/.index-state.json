@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 12,
       "oldest_advance": "2026-12-03",
-      "open": 174
+      "open": 173
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -2556,8 +2556,8 @@
     "long-context-program.md": {
       "archived_closed": 138,
       "blocked": 0,
-      "closed": 146,
-      "closed_in_file": 8,
+      "closed": 147,
+      "closed_in_file": 9,
       "guarded": 0,
       "inflow": {
         "churn_48h": 1,
@@ -2580,7 +2580,7 @@
         "followup_7d": 7,
         "intake_48h": 2,
         "intake_7d": 4,
-        "open_followup_backed": 27,
+        "open_followup_backed": 26,
         "open_intake_backed": 4,
         "recent_churns": [
           {
@@ -2747,7 +2747,7 @@
         ]
       },
       "last_advanced": "2026-12-07",
-      "open": 31,
+      "open": 30,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3583,22 +3583,22 @@
       "frozen": 1,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 12,
-        "churn_7d": 46,
+        "churn_48h": 13,
+        "churn_7d": 47,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 8,
-          "ticked": 38,
+          "ticked": 39,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
-        "closed_7d": 38,
+        "closed_48h": 8,
+        "closed_7d": 39,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 6,
@@ -3606,6 +3606,15 @@
         "open_followup_backed": 1,
         "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": "SPEC-ID-NOISE-2",
+            "kind": "ticked",
+            "sha": "c4c5319681c820c144ed69a9e49b6bcf3451224e",
+            "text": "[inference] Localise the 27B DFlash2 launch-to-launch drift on the MI210 and null-test the amend\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -3668,15 +3677,6 @@
             "sha": "f469d0c1b205b5bc52cd6003201ff75f1de439a2",
             "text": "[inference] Benchmark a clean-room portable SuffixDrafter-v5-style longest-suffix cursor arm (st\u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-07",
-            "dest": null,
-            "id": "SPEC-COREDRAFT-NP48-OFFLINE-SCREEN-1",
-            "kind": "ticked",
-            "sha": "903879d0296054f182bddef52fc4dfb2ecc0976f",
-            "text": "[non-inference] Implement a standalone floor-guarded fractional draft-length router (fixing D08'\u2026",
-            "window_48h": true
           }
         ],
         "recent_followups": [],
@@ -3730,7 +3730,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-07",
+      "last_advanced": "2026-12-08",
       "open": 5,
       "owner_index": "inference-research-index.md",
       "prune": {

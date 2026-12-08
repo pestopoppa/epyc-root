@@ -158,25 +158,25 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-08T01:02:24Z",
-  "head_sha": "5ad9a655ef156e82a18da9c7e6a3490471afeae4",
+  "generated_at": "2026-12-08T01:16:34Z",
+  "head_sha": "c4c5319681c820c144ed69a9e49b6bcf3451224e",
   "inflow_summary": {
-    "churn_48h": 94,
-    "churn_7d": 847,
+    "churn_48h": 95,
+    "churn_7d": 848,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 11,
-      "ticked": 83,
+      "ticked": 84,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 129,
-      "ticked": 675,
+      "ticked": 676,
       "transferred_folded": 43
     },
-    "closed_48h": 83,
-    "closed_7d": 675,
+    "closed_48h": 84,
+    "closed_7d": 676,
     "followup_48h": 0,
     "followup_7d": 86,
     "intake_48h": 55,
@@ -1114,7 +1114,7 @@
       "track": "numa placement and contention program"
     },
     {
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
@@ -1126,22 +1126,22 @@
       "handoff": "speculative-decoding.md",
       "id": "INF-50",
       "inflow": {
-        "churn_48h": 12,
-        "churn_7d": 46,
+        "churn_48h": 13,
+        "churn_7d": 47,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 8,
-          "ticked": 38,
+          "ticked": 39,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
-        "closed_7d": 38,
+        "closed_48h": 8,
+        "closed_7d": 39,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 6,
@@ -1149,6 +1149,15 @@
         "open_followup_backed": 1,
         "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": "SPEC-ID-NOISE-2",
+            "kind": "ticked",
+            "sha": "c4c5319681c820c144ed69a9e49b6bcf3451224e",
+            "text": "[inference] Localise the 27B DFlash2 launch-to-launch drift on the MI210 and null-test the amend\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -1211,15 +1220,6 @@
             "sha": "f469d0c1b205b5bc52cd6003201ff75f1de439a2",
             "text": "[inference] Benchmark a clean-room portable SuffixDrafter-v5-style longest-suffix cursor arm (st\u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-07",
-            "dest": null,
-            "id": "SPEC-COREDRAFT-NP48-OFFLINE-SCREEN-1",
-            "kind": "ticked",
-            "sha": "903879d0296054f182bddef52fc4dfb2ecc0976f",
-            "text": "[non-inference] Implement a standalone floor-guarded fractional draft-length router (fixing D08'\u2026",
-            "window_48h": true
           }
         ],
         "recent_followups": [],
@@ -1273,7 +1273,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-07",
+      "last_advanced": "2026-12-08",
       "next_action": "Fix CAFE-4 tol constant, finish SPEC-ID-NOISE-2 Arm D & DF2-EXL3 serving; await operator decisions on 3 boxes",
       "open": 5,
       "priority": 0.9769,
@@ -1309,9 +1309,9 @@
       "archived_closed": 138,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 146,
-      "closed_in_file": 8,
-      "dispatchable": 31,
+      "closed": 147,
+      "closed_in_file": 9,
+      "dispatchable": 30,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "long-context-program.md",
@@ -1337,7 +1337,7 @@
         "followup_7d": 7,
         "intake_48h": 2,
         "intake_7d": 4,
-        "open_followup_backed": 27,
+        "open_followup_backed": 26,
         "open_intake_backed": 4,
         "recent_churns": [
           {
@@ -1505,7 +1505,7 @@
       },
       "last_advanced": "2026-12-07",
       "next_action": "Run YARN-NATIVE-WINDOW-GATE; then the REPL-EMB-A7 file + bounded-read probe (harness-program.md); \u2265256k YaRN parked until C8-1",
-      "open": 31,
+      "open": 30,
       "priority": 0.8786,
       "priority_basis": {
         "basis": "T4 inference-ready best open item (I): YARN-AGG-1 \u2014 Aggregation and recall arms for the YaRN gate: Oolong, HELMET recall and RAG,",
