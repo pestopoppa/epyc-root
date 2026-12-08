@@ -640,6 +640,7 @@
 - [ ] **DS41-W-53** DS41-T4 — **MTP exact rollback/replay**: forced rejection at every draft position; all
   accepted, none accepted, repeated cycles; rollback continuation vs replay of the accepted
   prefix; full vs chunked prefill; state save/restore; both KV-shared and index-shared layers.
+  - 2026-12-08 (INF-77 defect filed from `AKX-ALL-5` `[x]`; `epyc-inference-research@2c76f601f`, `data/w36-q4k-fix-20261208/AKX-ALL-5-DS41-RESTORE-IDENTITY.json`, `db4588bf2` 48T `depth=32768`): `state_write`/`state_read` restore-identity gate **FAILED** (`FAIL_DS41_B14_RESTORE_DIVERGED`): `pristine_vs_fresh` is `32/32` bit-exact (proving `state_write` leaves live caches intact), but `restored` diverges from both at token 3 (`2038` vs `3586`, `slot_file_bytes=126,636,620`). Static audit (`src/llama-kv-cache-dsv4.cpp:1682-1810`, `src/llama-kv-cache-iswa.cpp:317-323`) confirmed all CSA/HCA/LID/compressor/Engram tensors serialize in matching order; two remaining suspects for follow-up fix: (1) SWA cell-order repack on `state_read` shifting FP reduction order, or (2) unrestored rollback planes (`rs_idx=0` at `:1810`) if restored request trims 1 prefill token (`:1546`). DS41 long surface stays on fresh prefill until resolved. [belief: cc]
 - [x] **DS41-W-54** DS41-T5 — **Full-model trajectory gates**: plain vs MTP exact parity over the ✅ 2026-12-03 FOLDED into DS41-W-53 (MTP/trajectory parity umbrella)
   multi-prompt set (GLM precedent was 31 pairs), with real draft rejection witnessed. Measure
   depths 1/2/3 separately; depth parity does not generalize.

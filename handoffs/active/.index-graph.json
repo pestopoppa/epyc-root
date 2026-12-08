@@ -158,20 +158,20 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-08T09:14:28Z",
-  "head_sha": "c5cdfeb60b766276537035401fc88ebf19271a10",
+  "generated_at": "2026-12-08T09:16:18Z",
+  "head_sha": "3104cddbb5dd9ce0799b902b3bc29331fe2771bf",
   "inflow_summary": {
-    "churn_48h": 122,
-    "churn_7d": 748,
+    "churn_48h": 123,
+    "churn_7d": 749,
     "churn_breakdown_48h": {
       "completed_archive": 0,
-      "removed_declined": 14,
+      "removed_declined": 15,
       "ticked": 108,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
-      "removed_declined": 124,
+      "removed_declined": 125,
       "ticked": 581,
       "transferred_folded": 43
     },
@@ -1758,7 +1758,7 @@
       "track": "autokernel aggregate candidate (champion)"
     },
     {
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 161,
       "blocked": 0,
       "blocked_by": [],
@@ -1770,17 +1770,17 @@
       "handoff": "cpu-decode-roofline-program.md",
       "id": "INF-70",
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 39,
+        "churn_48h": 7,
+        "churn_7d": 40,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 0,
+          "removed_declined": 1,
           "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 5,
+          "removed_declined": 6,
           "ticked": 34,
           "transferred_folded": 0
         },
@@ -1793,6 +1793,15 @@
         "open_followup_backed": 4,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": null,
+            "kind": "removed_declined",
+            "sha": "3104cddbb5dd9ce0799b902b3bc29331fe2771bf",
+            "text": "D6 \u2014 the 796 small dense gemvs run at 40% of read bandwidth while the one big gemv runs at 94%.",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -1854,15 +1863,6 @@
             "kind": "ticked",
             "sha": "f82514e25ed30e518dd13d23f4b58174207ac1ac",
             "text": "[non-inference] Audit and harden exact CPU DS41F verification paths (`epyc-llama@32a68f07a`): (1\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
-            "text": "G2-CONC \u2014 BLOCKING PROMOTION GATE. Must run on the PROMOTION CANDIDATE BINARY, not on an ancesto\u2026",
             "window_48h": false
           }
         ],
@@ -1952,7 +1952,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-07",
+      "last_advanced": "2026-12-08",
       "next_action": "C27-r7-cpu-final (d8e3ccea4) PROMOTED in v11 (32a68f07a, 2026-12-03); remaining open boxes are RT-7/post-v11",
       "open": 4,
       "priority": 0.9191,
@@ -2499,9 +2499,9 @@
       "blocked_by": [
         "INF-65"
       ],
-      "closed": 209,
-      "closed_in_file": 56,
-      "dispatchable": 10,
+      "closed": 210,
+      "closed_in_file": 57,
+      "dispatchable": 9,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "autokernel-akx-program.md",
@@ -2527,7 +2527,7 @@
         "followup_7d": 9,
         "intake_48h": 6,
         "intake_7d": 12,
-        "open_followup_backed": 9,
+        "open_followup_backed": 8,
         "open_intake_backed": 1,
         "recent_churns": [
           {
@@ -2704,7 +2704,7 @@
       },
       "last_advanced": "2026-12-08",
       "next_action": "Run AKX-P2d W3 CPU floor, AKX-P3a confirmation rows (post-hold) & AKX-ALL-3..34",
-      "open": 10,
+      "open": 9,
       "priority": 0.0047,
       "priority_basis": {
         "campaign": 0,
