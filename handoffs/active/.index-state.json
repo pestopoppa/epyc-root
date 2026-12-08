@@ -28,7 +28,7 @@
       "blocked": 3,
       "handoffs": 9,
       "oldest_advance": "2026-12-07",
-      "open": 250
+      "open": 249
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -512,21 +512,21 @@
     "autopilot-program.md": {
       "archived_closed": 314,
       "blocked": 1,
-      "closed": 338,
-      "closed_in_file": 24,
+      "closed": 339,
+      "closed_in_file": 25,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 4,
-        "churn_7d": 15,
+        "churn_48h": 5,
+        "churn_7d": 16,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 0,
+          "removed_declined": 1,
           "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 1,
+          "removed_declined": 2,
           "ticked": 14,
           "transferred_folded": 0
         },
@@ -536,9 +536,18 @@
         "followup_7d": 1,
         "intake_48h": 0,
         "intake_7d": 3,
-        "open_followup_backed": 58,
+        "open_followup_backed": 57,
         "open_intake_backed": 10,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": null,
+            "kind": "removed_declined",
+            "sha": "e06512b2970b499645db32eb267ad7ca68e6a499",
+            "text": "W6 \u2014 rotating audit block (impl 2.2, 1 day): +10 fresh stratified pool questions/trial, trial-id\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -601,15 +610,6 @@
             "sha": "49c91829820d4098e05cd07ca688bbdc3b61fcfe",
             "text": "P17.BT-5c \u2014 Log pair CONTENT, not just ids. Persist winner/loser candidate IDs and both",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "49c91829820d4098e05cd07ca688bbdc3b61fcfe",
-            "text": "AP-70 (S3-AP-08) \u2014 rotation-boundary generalisation drop, observe-only. At every",
-            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -648,7 +648,7 @@
         ]
       },
       "last_advanced": "2026-12-08",
-      "open": 67,
+      "open": 66,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2116,12 +2116,12 @@
       "closed_in_file": 37,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 15,
+        "churn_48h": 14,
         "churn_7d": 23,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 15,
+          "ticked": 14,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2130,7 +2130,7 @@
           "ticked": 21,
           "transferred_folded": 0
         },
-        "closed_48h": 15,
+        "closed_48h": 14,
         "closed_7d": 21,
         "followup_48h": 0,
         "followup_7d": 4,
@@ -2363,22 +2363,22 @@
       "closed_in_file": 88,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 16,
-        "churn_7d": 74,
+        "churn_48h": 17,
+        "churn_7d": 75,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 16,
+          "ticked": 17,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 11,
-          "ticked": 54,
+          "ticked": 55,
           "transferred_folded": 9
         },
-        "closed_48h": 16,
-        "closed_7d": 54,
+        "closed_48h": 17,
+        "closed_7d": 55,
         "followup_48h": 0,
         "followup_7d": 9,
         "intake_48h": 1,
@@ -2386,6 +2386,15 @@
         "open_followup_backed": 23,
         "open_intake_backed": 9,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "e06512b2970b499645db32eb267ad7ca68e6a499",
+            "text": "KPF-27: revived prefix index (radix tree) \u2014 orchestrator side, behind ORCHESTRATOR_PREFIX_INDEX",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -2447,15 +2456,6 @@
             "kind": "ticked",
             "sha": "0c9f7bd67faf23063b1fd37fd5d608cb33a2c7cd",
             "text": "KPF-32: affine allocator. [inference] In find_slot (llama-kv-cache.cpp:901-1075), give each sequ\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "81dec683a9cc6bc12f1ef6a7a711208e04bd1542",
-            "text": "KPF-19.1 \u2014 explicit drafter restore before any rebase that takes #30514. [inference] Today ckpt.\u2026",
             "window_48h": true
           }
         ],

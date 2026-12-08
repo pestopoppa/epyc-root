@@ -173,3 +173,7 @@
 - **Tooling (`RTG-02` `W-31`, `epyc-orchestrator@a175646e`):** Landed `scripts/server/uvicorn_env_parity.py` + `tests/unit/test_w31_uvicorn_env_parity.py` (`15/15` PASS, `0` ruff).
 - **Eval prep (`EVL-14` `EV-35`, `epyc-inference-research@2c5d14b2f` + `792a504e4`):** Audited cached LCB v5 (`74` hard) & v6 (`80` hard), built pickle-free `ev35_lcb_v5v6_oracle.py` (`100%` decode across `6,103` cases, `0%` FP rate, `14/14` combined PASS, `0` ruff), and reconciled `epyc-inference-research/README.md` v11/537.6 GB/s claims.
 - **Design (`RTG-09` `TD-1d.3`):** Landed `docs/design/td1d3-checkpoint-safe-isolated-branches-20261208.md` (design-only first step).
+
+### Wave 28 — `T5.1` Ratified & Closed `[x]` (`+1 [x]`) + `backlog-priority.json` Regenerated (21:13Z)
+- **Closed `[x]` (`RTG-02` `T5.1`):** Operator approved `epyc.scaffold_deploy_gate.v1`; updated `src/autopilot_core/scaffold_nothink_composite.py` + tests at `epyc-orchestrator@135927be` (`45/45` PASS, `0` ruff) and ratified `docs/design/t51-scaffold-deploy-gate-protocol-20261208.md`. Session total: **84 boxes closed `[x]`**.
+- **Hub hygiene (`handoffs/active/backlog-priority.json`):** Regenerated via `scripts/handoffs/backlog_priority.py` (clears 37-day stale warning, removes 150 archived rows, covers `INF-82/83/88/89` & `RTG-100`).

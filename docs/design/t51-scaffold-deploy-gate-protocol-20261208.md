@@ -1,6 +1,6 @@
 # T5.1 scaffold-then-nothink deploy-gate measurement protocol
 
-> **STATUS: DRAFT PENDING OPERATOR APPROVAL (T5.1)**
+> **STATUS: OPERATOR-APPROVED 2026-12-08 (T5.1)** — ratified via S3 Wave 28 (`epyc-orchestrator@135927be` adopts `epyc.scaffold_deploy_gate.v1` and approved thresholds; G3/G4 resolved at `fee25b88`).
 > Nothing here authorizes inference, a registry edit, a flag flip or an era change.
 
 - `protocol_id: epyc.scaffold_deploy_gate.v1`
