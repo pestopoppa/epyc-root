@@ -28,9 +28,9 @@
 
 | Queue | Box ID | Target Model & Gate | Status | Est. G4-h | Packaging (`scripts/colab_prep/`) | Drive Checkpoint / Returned Artifact SHA-256 |
 |---|---|---|---|---:|---|---|
-| **Immediate #1** | `COLAB-DF2-BLOCK16-SWEEP-1` | **`Qwen4-35B-A3B` DFlash2** (`INF-50`, post-`QWEN4-DFLASH-TAP-SOURCE-1`) | Ready (1h Phase-1 sweep) | ~1 h (16–32 h full) | Ready (`EIR@a730ea494`, retarget Qwen4) | — |
-| **Immediate #2** | `COLAB-SELECTOR-FIT-1` | **`Qwen4-35B-A3B` DFlash2** (`INF-50`, verify RadixArk top-16 lattice) | Ready (4–12h Colab) | 4–12 h | Ready (`EIR@0d2e16eb5`) | — |
-| **Smoke 1–2h / HOLD Full** | `COLAB-PHOTON-KV-COMPRESSOR-27B-1` | **Full -> wait `Qwen4-27B`** (`INF-59` GO `EIR@4a4133418`); **1–2h smoke OK on 27B** | Smoke approved (1–2h); full held for `Qwen4-27B` | 1–2 h smoke (12–24 h full post-`Qwen4-27B`) | Ready (`EIR@3247cbd22`) | — |
+| **Immediate #1** | `COLAB-DF2-BLOCK16-SWEEP-1` | **`Qwen4-35B-A3B` DFlash2** (`INF-50`, post-`QWEN4-DFLASH-TAP-SOURCE-1`) | Ready (1h Phase-1 sweep) | ~1 h (16–32 h full) | Ready (`EIR@f7f624269`, Qwen4 enforced) | — |
+| **Immediate #2** | `COLAB-SELECTOR-FIT-1` | **`Qwen4-35B-A3B` DFlash2** (`INF-50`, verify RadixArk top-16 lattice) | Ready (4–12h Colab) | 4–12 h | Ready (`EIR@f7f624269`, Qwen4 enforced) | — |
+| **Smoke 1–2h / HOLD Full** | `COLAB-PHOTON-KV-COMPRESSOR-27B-1` | **Full -> wait `Qwen4-27B`** (`INF-59` GO `EIR@4a4133418`); **1–2h smoke OK on 27B** | Smoke approved (1–2h); full held for `Qwen4-27B` | 1–2 h smoke (12–24 h full post-`Qwen4-27B`) | Ready (`EIR@f7f624269`, 1-2h smoke default) | — |
 | **HOLD (traces)** | `COLAB-DF2-FT1-REALIGN-PILOT-1` | **`Qwen4-35B-A3B` drafter** (`INF-50`) | Hold: post-lineup-swap fresh traces | 8–16 h | Ready (`EIR@a730ea494`) | — |
 | **HOLD (stack)** | `COLAB-DISTILL-DWC-CDOPD-PILOT-1` | **`1.7B–4B` specialist** (`INF-50` / `RTG-09`) | Hold: post-stack + autopilot | 12–24 h | Deferred | — |
 | **PARKED** | `COLAB-FLASHHEAD-QWEN4-CLUSTER-FIT-1` | `Qwen4-35B-A3B` MTP (`INF-50` `EIR@756478c66`) | Parked (`+1.05 pp` vs SVD, `-0.8 pp` multi) | 2–6 h | Shelved (`EIR@4a68da0db`) | — |

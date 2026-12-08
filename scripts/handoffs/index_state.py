@@ -1268,6 +1268,25 @@ _OPERATOR_WAIT = re.compile(
     r"\brun/pause decision\b|\boperator\b[^.;]{0,60}?\brelaunch window\b|\brelaunch window\b[^.;]{0,60}?\boperator\b|"
     r"\bamendment bundle signed\b|(?<!merged )\bupstream PRs?\b(?!\s*#)|\bhardware proposal\b|\bMI350P\b|"
     r"\bpublication outline\b", re.I)
+# Explicit sequencing / stack-change / live-work conditions: these hold even on a "non-inference" box.
+_SEQUENCED = re.compile(
+    rf"\bonly after\b[^.;]{{0,80}}?\b(?:pass(?:es)?|(?:are|is) fixed)\b|(?<!not )(?<!no longer )\bgated on\b|"
+    rf"\bopens only if\b|\bafter {_BOX_REF} (?:correctness|parity|pass(?:es)?)\b|\bpost-v(?:11\b|7-promotion\b)|"
+    rf"\bafter the re-embed\b", re.I)
+_STACK_PACKAGE = re.compile(
+    r"\bin the next stack-change package\b|\bbundle with the next signed stack change\b|"
+    r"\bthrough the stack-change pipeline\b|\bgoverned package\b|\bdecide enabling the flag\b|"
+    r"\bchoose per-role values\b", re.I)
+_PARTIAL = re.compile(r"\bpartial\b|\bpartly present\b|\bplumbing already exists\b|\bwired into\b", re.I)
+# "stays open until merged" is a landing wait, not a runtime one.
+_PARTIAL_REMAINDER = re.compile(
+    r"\bstays (?:\[ \](?! open until merged)|open\b(?! until merged))|\bpending (?:live|gpu|research)\b|"
+    r"\bapi is reloaded\b|\bfresh sidecar receipt\b|\blive runtime\b|\bmeasured\b[^.;]{0,60}?\bvalues\b|"
+    r"\bremaining: choose\b|\breceipt-measured\b|\blive no-harm\b", re.I)
+_LIVE_WORK = re.compile(
+    r"\borganic\b[^.;]{0,40}?\btraffic accrue|\bcompare live /chat\b|\blive no-harm\b|"
+    r"\bmatched 30-request comparison\b|\brun identical tasks through\b|\bgfx90a mfma\b|"
+    r"\bhip registered shared arena\b|\bllama\.cpp-experimental\b|\bre-emit verifier rows\b", re.I)
 _CLASS_INFERENCE = re.compile(r"(?:·|^\s*[-*])\s*\**class\**:\s*\**inference\b", re.I | re.M)
 _LIVE = r"(?<![\w-])(?:live|inference|reload|relaunch|traffic|shadow|stack|run|served embedder|fresh baseline)(?![\w-])"
 _WAITS = r"\b(?:pending|needs?|awaits?|awaiting|waits?|waiting|remains?|stays (?:\[ \] )?open|box stays)\b"
@@ -1313,12 +1332,15 @@ def gate_bucket(text: str, rec: dict | None = None, refused: str | None = None) 
         cls = tag.group(1) if tag else ("inference" if _l1.INFER.search(text) else "non-inference")
     if (rec.get("gate_open") or rec.get("gate_unknown") or rec.get("holds") or rec.get("inputs_missing")
             or refused == "dep" or cls == "blocked-external" or _HELD_MARK.search(text)
-            or _WAIT_DEP.search(flat)):
+            or _WAIT_DEP.search(flat) or _SEQUENCED.search(flat)):
         return "dep_blocked"
     if (refused == "operator" or cls == "operator-decision" or _l1.OPER.search(text)
-            or _OPERATOR_MARK.search(text) or _OPERATOR_WAIT.search(flat)):
+            or _OPERATOR_MARK.search(text) or _OPERATOR_WAIT.search(flat)
+            or _STACK_PACKAGE.search(flat)):
         return "operator_gated"
     if cls == "inference" or _CLASS_INFERENCE.search(text) or _BUILT_WAITING.search(flat):
+        return "inference_gated"
+    if _LIVE_WORK.search(flat) or (_PARTIAL.search(flat) and _PARTIAL_REMAINDER.search(flat)):
         return "inference_gated"
     if not _NO_INFERENCE.search(flat) and (_HARDWARE_MARK.search(text) or _INFERENCE_WAIT.search(flat)):
         return "inference_gated"

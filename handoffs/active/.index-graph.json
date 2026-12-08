@@ -188,8 +188,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-08T16:03:24Z",
-  "head_sha": "de51c99b36b6eecfd77852faf12aedfd25f1e718",
+  "generated_at": "2026-12-08T16:09:29Z",
+  "head_sha": "1867c9614fd03c150deab0b5ba903682eed05169",
   "inflow_summary": {
     "churn_48h": 169,
     "churn_7d": 675,
@@ -230,7 +230,7 @@
   },
   "nodes": [
     {
-      "actionable_open": 8,
+      "actionable_open": 7,
       "age_days": 1,
       "archived_closed": 134,
       "blocked": 1,
@@ -241,9 +241,9 @@
       "domain": "research-evaluation",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 8,
-        "dep_blocked": 2,
-        "inference_gated": 17,
+        "actionable": 7,
+        "dep_blocked": 4,
+        "inference_gated": 16,
         "operator_gated": 3
       },
       "guarded": 0,
@@ -439,8 +439,8 @@
       "effective_readiness": "actionable",
       "gate_breakdown": {
         "actionable": 2,
-        "dep_blocked": 2,
-        "inference_gated": 18,
+        "dep_blocked": 3,
+        "inference_gated": 17,
         "operator_gated": 4
       },
       "guarded": 0,
@@ -533,7 +533,7 @@
       "track": "canonical judge suite revamp"
     },
     {
-      "actionable_open": 8,
+      "actionable_open": 6,
       "age_days": 1,
       "archived_closed": 139,
       "blocked": 1,
@@ -544,9 +544,9 @@
       "domain": "routing-and-optimization",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 8,
-        "dep_blocked": 1,
-        "inference_gated": 10,
+        "actionable": 6,
+        "dep_blocked": 2,
+        "inference_gated": 11,
         "operator_gated": 7
       },
       "guarded": 0,
@@ -681,8 +681,8 @@
       "effective_readiness": "actionable",
       "gate_breakdown": {
         "actionable": 8,
-        "dep_blocked": 5,
-        "inference_gated": 6,
+        "dep_blocked": 7,
+        "inference_gated": 4,
         "operator_gated": 5
       },
       "guarded": 1,
@@ -1141,9 +1141,9 @@
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
-        "dep_blocked": 0,
+        "dep_blocked": 1,
         "inference_gated": 2,
-        "operator_gated": 3
+        "operator_gated": 2
       },
       "guarded": 0,
       "handoff": "speculative-decoding.md",
@@ -1357,9 +1357,9 @@
       "effective_readiness": "actionable",
       "gate_breakdown": {
         "actionable": 1,
-        "dep_blocked": 13,
+        "dep_blocked": 14,
         "inference_gated": 8,
-        "operator_gated": 7
+        "operator_gated": 6
       },
       "guarded": 0,
       "handoff": "long-context-program.md",
@@ -1577,7 +1577,7 @@
       "track": "yarn context extension research"
     },
     {
-      "actionable_open": 1,
+      "actionable_open": 0,
       "age_days": 0,
       "archived_closed": 336,
       "blocked": 0,
@@ -1586,12 +1586,12 @@
       "closed_in_file": 37,
       "dispatchable": 8,
       "domain": "inference-research",
-      "effective_readiness": "actionable",
+      "effective_readiness": "inference_only",
       "gate_breakdown": {
-        "actionable": 1,
-        "dep_blocked": 2,
-        "inference_gated": 0,
-        "operator_gated": 5
+        "actionable": 0,
+        "dep_blocked": 3,
+        "inference_gated": 1,
+        "operator_gated": 4
       },
       "guarded": 0,
       "handoff": "kernel-champion-and-promotion.md",
@@ -2050,8 +2050,8 @@
       "effective_readiness": "actionable",
       "gate_breakdown": {
         "actionable": 2,
-        "dep_blocked": 3,
-        "inference_gated": 9,
+        "dep_blocked": 4,
+        "inference_gated": 8,
         "operator_gated": 0
       },
       "guarded": 0,
@@ -2248,7 +2248,7 @@
       "track": "deepseek v41 flash evaluation"
     },
     {
-      "actionable_open": 24,
+      "actionable_open": 22,
       "age_days": 0,
       "archived_closed": 121,
       "blocked": 2,
@@ -2259,9 +2259,9 @@
       "domain": "inference-research",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 24,
+        "actionable": 22,
         "dep_blocked": 3,
-        "inference_gated": 15,
+        "inference_gated": 17,
         "operator_gated": 2
       },
       "guarded": 0,
@@ -2389,7 +2389,7 @@
       "track": "conversation stack (speech)"
     },
     {
-      "actionable_open": 4,
+      "actionable_open": 0,
       "age_days": 0,
       "archived_closed": 72,
       "blocked": 0,
@@ -2398,11 +2398,11 @@
       "closed_in_file": 49,
       "dispatchable": 12,
       "domain": "inference-research",
-      "effective_readiness": "actionable",
+      "effective_readiness": "inference_only",
       "gate_breakdown": {
-        "actionable": 4,
-        "dep_blocked": 1,
-        "inference_gated": 5,
+        "actionable": 0,
+        "dep_blocked": 3,
+        "inference_gated": 7,
         "operator_gated": 2
       },
       "guarded": 0,
@@ -3325,7 +3325,7 @@
       "track": "glm52 reviewer capability gates"
     },
     {
-      "actionable_open": 29,
+      "actionable_open": 22,
       "age_days": 0,
       "archived_closed": 314,
       "blocked": 1,
@@ -3336,9 +3336,9 @@
       "domain": "routing-and-optimization",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 29,
-        "dep_blocked": 8,
-        "inference_gated": 8,
+        "actionable": 22,
+        "dep_blocked": 10,
+        "inference_gated": 13,
         "operator_gated": 24
       },
       "guarded": 0,
@@ -3500,7 +3500,7 @@
       "track": "autopilot continuous optimization"
     },
     {
-      "actionable_open": 5,
+      "actionable_open": 3,
       "age_days": 1,
       "archived_closed": 213,
       "blocked": 0,
@@ -3511,10 +3511,10 @@
       "domain": "routing-and-optimization",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 5,
-        "dep_blocked": 10,
-        "inference_gated": 18,
-        "operator_gated": 1
+        "actionable": 3,
+        "dep_blocked": 12,
+        "inference_gated": 17,
+        "operator_gated": 2
       },
       "guarded": 0,
       "handoff": "context-and-token-economy.md",
@@ -3662,7 +3662,7 @@
       "track": "context folding progressive"
     },
     {
-      "actionable_open": 12,
+      "actionable_open": 4,
       "age_days": 0,
       "archived_closed": 185,
       "blocked": 0,
@@ -3673,10 +3673,10 @@
       "domain": "routing-and-optimization",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 12,
-        "dep_blocked": 6,
-        "inference_gated": 11,
-        "operator_gated": 16
+        "actionable": 4,
+        "dep_blocked": 9,
+        "inference_gated": 18,
+        "operator_gated": 14
       },
       "guarded": 0,
       "handoff": "routing-program.md",
@@ -3856,9 +3856,9 @@
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 4,
-        "dep_blocked": 0,
+        "dep_blocked": 1,
         "inference_gated": 0,
-        "operator_gated": 5
+        "operator_gated": 4
       },
       "guarded": 0,
       "handoff": "churn-pipeline.md",
@@ -4006,7 +4006,7 @@
       "track": "churn pipeline"
     },
     {
-      "actionable_open": 9,
+      "actionable_open": 7,
       "age_days": 1,
       "archived_closed": 317,
       "blocked": 0,
@@ -4017,9 +4017,9 @@
       "domain": "routing-and-optimization",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 9,
-        "dep_blocked": 1,
-        "inference_gated": 7,
+        "actionable": 7,
+        "dep_blocked": 2,
+        "inference_gated": 8,
         "operator_gated": 4
       },
       "guarded": 0,
@@ -4514,7 +4514,7 @@
       "track": "stack change governance pipeline"
     },
     {
-      "actionable_open": 12,
+      "actionable_open": 3,
       "age_days": 0,
       "archived_closed": 450,
       "blocked": 2,
@@ -4525,10 +4525,10 @@
       "domain": "routing-and-optimization",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 12,
-        "dep_blocked": 3,
-        "inference_gated": 15,
-        "operator_gated": 7
+        "actionable": 3,
+        "dep_blocked": 8,
+        "inference_gated": 18,
+        "operator_gated": 8
       },
       "guarded": 0,
       "handoff": "kv-cache-program.md",
@@ -4730,7 +4730,7 @@
       "track": "kv prefix fork and paged attention"
     },
     {
-      "actionable_open": 20,
+      "actionable_open": 16,
       "age_days": 0,
       "archived_closed": 280,
       "blocked": 1,
@@ -4741,10 +4741,10 @@
       "domain": "user-facing-harness",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 20,
-        "dep_blocked": 6,
-        "inference_gated": 41,
-        "operator_gated": 15
+        "actionable": 16,
+        "dep_blocked": 8,
+        "inference_gated": 44,
+        "operator_gated": 14
       },
       "guarded": 0,
       "handoff": "harness-program.md",

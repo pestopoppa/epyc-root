@@ -90,6 +90,22 @@ class Precision(unittest.TestCase):
                    "- [ ] zero-inference screen of wall-hr logs", "- [ ] port merged upstream PR #32366",
                    "- [ ] x\n  Checkpoint #1 partial — box stays `[ ]` OPEN until merged; `epyc-inference-research` abc")
 
+    def test_explicit_gates_beat_the_non_inference_label(self):
+        self.check("dep_blocked",
+                   "- [ ] **EXL3-4** Build the gfx90a MFMA path after EXL3-3 correctness. · class: non-inference",
+                   "- [ ] **TOC-CMP-10** substrate replacement - gated on delegation-positive re-test")
+        self.check("inference_gated",
+                   "- [ ] **KVU-5** [non-inference] preemption\n  2026-12-07 (PARTIAL — primitives landed; stays `[ ]`\n"
+                   "  pending live runtime wiring)",
+                   "- [ ] build the gfx90a MFMA harness · class: non-inference")
+        self.check("operator_gated",
+                   "- [ ] **HSF-2** [non-inference] Add `--metrics` to argv in the next stack-change package.")
+
+    def test_unbuilt_bench_runner_check_stays_actionable(self):
+        self.check("actionable",
+                   "- [ ] **KVU-16h-runner** [non-inference] bench runners give `n_max: 0` arms their own server\n"
+                   "  launch, with a check that refuses it. Parent stays open: remaining cross-runner inventory.")
+
     def test_notes_after_a_blank_line_are_read_and_the_next_box_is_not(self):
         lines = ["- [ ] a", "", "  · class: inference", "- [ ] b ratify script"]
         self.assertEqual(I.box_text(lines, 0), "- [ ] a\n  · class: inference")
