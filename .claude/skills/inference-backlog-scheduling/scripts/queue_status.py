@@ -341,6 +341,11 @@ def classify(flags, owner=None, now=None):
     except Exception as e:  # noqa: BLE001 - a read-only page never fails on an advisory block
         out["NEEDS-REPUBLISH"].append({"id": "(family_strikes unavailable)", "reason": f"{type(e).__name__}: {e}"})
     out["UNFILED-ENDED"] = unfiled
+    try:
+        out["FAST-COMPLETE"] = [x for x in rf.fast_completes(flags, now.timestamp())
+                                if not owner or owner.lower() in str((_load(rf.ready_path(flags, x["id"])) or {}).get("owner", "")).lower()]
+    except Exception:  # noqa: BLE001 - a read-only page never fails on an advisory block
+        out["FAST-COMPLETE"] = []
     out["keeper"] = keeper
     return out
 
@@ -473,7 +478,7 @@ def main(argv=None) -> int:
                    "BLOCKED": r["BLOCKED"], "SUPERSEDED": r["SUPERSEDED"]}
         json.dump({"as_of": now.strftime("%Y-%m-%dT%H:%MZ"), "util": util, "buckets": buckets,
                    "idle": r["keeper"]["idle_why"], "snapshot": r["keeper"]["snapshot"],
-                   "unfiled_ended": r["UNFILED-ENDED"],
+                   "unfiled_ended": r["UNFILED-ENDED"], "fast_complete": r["FAST-COMPLETE"],
                    "keeper_stale": keeper_stale(a.flags),
                    "campaign_status": campaign_status(a.flags), "reservation": reservation_view(a.flags)}, sys.stdout, indent=1)
         print()
@@ -532,6 +537,10 @@ def main(argv=None) -> int:
             print(f"    DECISION PACKAGE: {len(c['decision_package'].get('items', []))} item(s) -- see the file")
     for b in cs["bad"]:
         print(f"  BAD {b['file']}: {b['reason']}")
+    if r["FAST-COMPLETE"]:
+        print(f"\nFAST-COMPLETE ({len(r['FAST-COMPLETE'])})  (rc=0 far below estimate; advisory, last 7 days)")
+        for x in r["FAST-COMPLETE"]:
+            print(f"  {x['id']:<44} elapsed {x['elapsed_s']}s vs estimate {x['estimate_s']}s")
     print(f"\nUNFILED-ENDED: {r['UNFILED-ENDED']}")
     return 0
 

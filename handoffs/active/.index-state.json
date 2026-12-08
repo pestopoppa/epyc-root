@@ -28,7 +28,7 @@
       "blocked": 6,
       "handoffs": 9,
       "oldest_advance": "2026-12-03",
-      "open": 272
+      "open": 270
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -772,33 +772,51 @@
     "churn-pipeline.md": {
       "archived_closed": 102,
       "blocked": 0,
-      "closed": 135,
-      "closed_in_file": 33,
+      "closed": 137,
+      "closed_in_file": 35,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 4,
-        "churn_7d": 22,
+        "churn_48h": 6,
+        "churn_7d": 24,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 1,
-          "ticked": 3,
+          "removed_declined": 2,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 7,
-          "ticked": 12,
+          "removed_declined": 8,
+          "ticked": 13,
           "transferred_folded": 3
         },
-        "closed_48h": 3,
-        "closed_7d": 12,
+        "closed_48h": 4,
+        "closed_7d": 13,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 0,
         "intake_7d": 0,
-        "open_followup_backed": 12,
+        "open_followup_backed": 10,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": "AKPL-P1",
+            "kind": "ticked",
+            "sha": "a27051d120d74662d6248a0da29f183796864449",
+            "text": "[non-inference] AK parallel loop P1: gate evaluator + verdict filer. Pure function RESULT.json +\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": "AKPL-P5",
+            "kind": "removed_declined",
+            "sha": "a27051d120d74662d6248a0da29f183796864449",
+            "text": "[non-inference] AK parallel loop P5: hand-back verifier + failure classifier. Mechanical handbac\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -852,24 +870,6 @@
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "Run `churn_up.sh` with clearance so the watchdog guard and core.bare watcher start. [no-belief: \u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": "PIPE-EVE-C6-WIRE-WT",
-            "kind": "ticked",
-            "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
-            "text": "Remove `worktrees/c6-wire-20261109` once its untracked `.tmp-c6-tests/` is cleared; bf94b0965 is\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "transferred_folded",
-            "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
-            "text": "1 half-cleaned worktree dir remains: /mnt/raid0/llm/worktrees/noninf-20260924/ (scratch dirs evl\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -905,7 +905,7 @@
       },
       "last_advanced": "2026-12-08",
       "needs_owner": 1,
-      "open": 13,
+      "open": 11,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",

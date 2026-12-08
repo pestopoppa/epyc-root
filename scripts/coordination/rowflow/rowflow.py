@@ -5749,6 +5749,66 @@ def complete_suspect(flags, rid, text=None):
     return f"ended {el}s after grant start with a PASS result but no first-progress marker (no artifact written by the run)"
 
 
+# KEEPER-FAST-COMPLETE-FLAG (D9-ack 2026-12-08; c12 r1 completed in 5 s against a 7 h estimate): ADVISORY ONLY. Unlike
+# complete_suspect it never holds filing, requeues or changes row state: it logs and shows in queue_status.
+FAST_COMPLETE_FRAC = 0.05
+FAST_COMPLETE_WINDOW_S = 7 * 86400   # only receipts this recent are scanned (no backlog flood at first deploy)
+
+
+def fast_complete(flags, rid):
+    """{id, elapsed_s, estimate_s} when grants/<id>.complete exists, .ended says rc=0 and elapsed (time= - started=, this
+    attempt) < FAST_COMPLETE_FRAC of the manifest's estimate_s; else None (also when either number is missing)."""
+    if not os.path.exists(os.path.join(flags, "grants", rid + ".complete")):
+        return None
+    text = _ended_text(flags, rid)
+    head = text.splitlines()[0] if text else ""
+    if not re.search(r"(^|\s)rc=0(\s|$)", head):
+        return None
+    t_end = _iso_epoch((re.search(r"time=(\S+)", head) or [None, ""])[1])
+    m = re.search(r"(?m)^started=(\S+)", text)
+    t0 = _iso_epoch(m.group(1)) if m else None
+    try:
+        est = float((load_json(ready_path(flags, rid)) or {}).get("estimate_s") or 0)
+    except (TypeError, ValueError, AttributeError):
+        return None
+    if t0 is None or t_end is None or t_end < t0 or not est > 0 or t_end - t0 >= FAST_COMPLETE_FRAC * est:
+        return None
+    return {"id": rid, "elapsed_s": int(t_end - t0), "estimate_s": int(est), "ended": head}
+
+
+def fast_completes(flags, now=None):
+    """Every FAST-COMPLETE row whose .complete receipt is younger than FAST_COMPLETE_WINDOW_S. Read-only."""
+    now = time.time() if now is None else now
+    out = []
+    for p in sorted(glob.glob(os.path.join(flags, "grants", "*.complete"))):
+        rid = os.path.basename(p)[:-len(".complete")]
+        try:
+            if rid.startswith(".") or now - os.path.getmtime(p) > FAST_COMPLETE_WINDOW_S:
+                continue
+        except OSError:
+            continue
+        x = fast_complete(flags, rid)
+        if x:
+            out.append(x)
+    return out
+
+
+def fast_complete_line(x):
+    return (f"FAST-COMPLETE {x['id']}: rc=0 after {x['elapsed_s']}s, < {FAST_COMPLETE_FRAC:.0%} of estimate_s "
+            f"{x['estimate_s']}; verify the result (row state unchanged)")
+
+
+def log_fast_completes(flags, log=print, now=None):
+    """Keeper tick: one log line per flagged end; the marker fast-complete/<id>.json only dedupes the line."""
+    for x in fast_completes(flags, now):
+        mp = os.path.join(flags, "fast-complete", x["id"] + ".json")
+        if (load_json(mp) or {}).get("ended") == x["ended"]:
+            continue
+        log(fast_complete_line(x))
+        os.makedirs(os.path.dirname(mp), exist_ok=True)
+        atomic_json(mp, x)
+
+
 OWNER_STOP_REQUEUE = False   # B8 auto-requeue of an owner STOP; off since 2026-11-23 23:56Z (a STOP is a pause; see autorequeue_pending)
 STOP_FINAL_MARKERS = ("STOP-FINAL", "WITHDRAW")   # AK audit B8: the owner's "do not requeue" markers beside the STOP file
 
@@ -10683,6 +10743,10 @@ def allocate(flags, keeper_log=None, log=print, dry=False):
         log(f"HOLD present ({','.join(holds)}); nothing allocated"); return []
     seen = set()
     if not dry:
+        try:   # advisory flag; before autorequeue, which may remove a stale .complete
+            log_fast_completes(flags, log)
+        except Exception as e:  # noqa: BLE001 - never stops allocation
+            log(f"FAST-COMPLETE scan failed: {type(e).__name__}: {e}")
         try:   # D9: before filing/status passes - a row cut by our own drain cap is requeued under the same id
             capcut_requeue(flags, log)
         except Exception as e:  # noqa: BLE001 - never stops allocation
