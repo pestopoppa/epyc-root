@@ -4472,7 +4472,7 @@
       "id": "INF-50",
       "index": "inference-research-index.md",
       "line": 25,
-      "next_action": "Run SPEC-GRAM-DSPARK (hold lifted), fix CAFE-4 tol constant, finish DF2-EXL3 serving; operator decision on target-precision control",
+      "next_action": "S2: run approved 27B target-precision control (then delete BF16) & SPEC-GRAM-DSPARK; S1/S2: fix CAFE-4 tol & DF2-EXL3 serving",
       "track": "speculative decoding mtp refresh"
     },
     "INF-59": {
