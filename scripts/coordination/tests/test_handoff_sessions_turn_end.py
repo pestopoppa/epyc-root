@@ -26,17 +26,21 @@ class TurnEndPrompts(unittest.TestCase):
         return {"brief": hs.brief_text("demo", E, self.flags), "continue": hs.continue_prompt("demo", E, self.flags),
                 "end": hs.end_prompt("demo", E, self.flags, "row-1", endf), "idle": hs.idle_prompt("demo", E, self.flags)}
 
-    def test_every_prompt_carries_the_three_turn_end_points_and_light_persist(self):
+    def test_every_prompt_carries_result_first_and_light_persist(self):
         for name, p in self.prompts().items():
-            self.assertIn("(a) a row is published", p, name)
-            self.assertIn("(c) the handoff is done", p, name)
-            self.assertIn("do it now", p, name)
+            self.assertIn(hs.TURN_END_LINE, p, name)
             self.assertIn("Never run index_state.py", p, name)
 
     def test_no_wording_invites_stopping(self):
         for name, p in self.prompts().items():
             for bad in STOP_INVITES:
                 self.assertNotIn(bad, p, f"{name}: {bad}")
+
+    def test_boundary_reminder_only_on_run_end(self):
+        prompts = self.prompts()
+        self.assertIn(hs.BOUNDARY_LINE, prompts["end"])
+        for name in ("continue", "idle"):
+            self.assertNotIn(hs.BOUNDARY_LINE, prompts[name], name)
 
 
 class CentralIndexWriter(unittest.TestCase):

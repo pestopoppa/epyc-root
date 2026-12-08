@@ -221,6 +221,8 @@ TURN_END_LINE = ("Result-first turn: at the START name ONE result-bearing task -
                  "impossible (say why in one line). If no result-bearing task is possible right now, say why and stop: that "
                  "is a legitimate turn end, not a failure. Do not manufacture tickable work: preparation, custody, wiring or "
                  "bookkeeping ticks are not progress. Open at most 2 new `- [ ]` boxes per turn (wrapup.py refuses more).")
+BOUNDARY_LINE = ("At the boundary: file results, update handoffs, wrap up, and review unticked tasks. "
+                 "Index rows: PREPARE only; the owning session applies them.")
 #: D9 fix 2: the session reads compiled state, not the programme.
 READ_LINE = ("Read `handoff-sessions/<slug>/STATE.md` in the flags dir FIRST (compiled per spawn, <=3 kB: Status/HOLD, the "
              "open boxes for this turn, your last results, the event). Get one box's full text with `python3 "
@@ -566,6 +568,7 @@ def end_prompt(slug, e, flags, rid, endfile, delta="", filing=None):
    priority_rank). Continue per {flags}/briefs/HANDOFF-{slug}.md.
 5. Wrap up: ONE JSON -> `python3 -I {WRAPUP} --json <file> --lane {lane_dir(slug)}` (CAF-2); its
    `WRAPPED <sha>` is your LAST line.
+{BOUNDARY_LINE}
 {REPORT_LINE}""")
 
 
