@@ -188,11 +188,11 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-08T16:22:30Z",
-  "head_sha": "edef9fadda66a393799dc65c8f2553ce6d1df5a2",
+  "generated_at": "2026-12-08T16:32:58Z",
+  "head_sha": "5714b1d7c67d49193072216660161f2131481ecc",
   "inflow_summary": {
     "churn_48h": 171,
-    "churn_7d": 677,
+    "churn_7d": 672,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 16,
@@ -202,11 +202,11 @@
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 118,
-      "ticked": 510,
+      "ticked": 505,
       "transferred_folded": 49
     },
     "closed_48h": 149,
-    "closed_7d": 510,
+    "closed_7d": 505,
     "followup_48h": 2,
     "followup_7d": 83,
     "intake_48h": 79,
@@ -3346,7 +3346,7 @@
       "id": "RTG-02",
       "inflow": {
         "churn_48h": 4,
-        "churn_7d": 19,
+        "churn_7d": 18,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3356,11 +3356,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 18,
+          "ticked": 17,
           "transferred_folded": 0
         },
         "closed_48h": 4,
-        "closed_7d": 18,
+        "closed_7d": 17,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 0,
@@ -4027,7 +4027,7 @@
       "id": "RTG-22",
       "inflow": {
         "churn_48h": 8,
-        "churn_7d": 48,
+        "churn_7d": 47,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
@@ -4037,11 +4037,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 4,
-          "ticked": 44,
+          "ticked": 43,
           "transferred_folded": 0
         },
         "closed_48h": 7,
-        "closed_7d": 44,
+        "closed_7d": 43,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 6,
@@ -4751,7 +4751,7 @@
       "id": "UFH-01",
       "inflow": {
         "churn_48h": 15,
-        "churn_7d": 51,
+        "churn_7d": 48,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
@@ -4761,11 +4761,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 6,
-          "ticked": 33,
+          "ticked": 30,
           "transferred_folded": 12
         },
         "closed_48h": 14,
-        "closed_7d": 33,
+        "closed_7d": 30,
         "followup_48h": 0,
         "followup_7d": 16,
         "intake_48h": 8,
