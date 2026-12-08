@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-08T20:37:04Z",
-  "head_sha": "08b5e4af414b65a7caa8f6099a986f49d1807b37",
+  "generated_at": "2026-12-08T20:39:39Z",
+  "head_sha": "aaa27860008992bc639d08cdb9034c790cfd88df",
   "inflow_summary": {
-    "churn_48h": 180,
-    "churn_7d": 650,
+    "churn_48h": 181,
+    "churn_7d": 648,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 20,
-      "ticked": 154,
+      "ticked": 155,
       "transferred_folded": 6
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
-      "removed_declined": 121,
-      "ticked": 480,
+      "removed_declined": 120,
+      "ticked": 479,
       "transferred_folded": 49
     },
-    "closed_48h": 154,
-    "closed_7d": 480,
+    "closed_48h": 155,
+    "closed_7d": 479,
     "followup_48h": 2,
     "followup_7d": 83,
     "intake_48h": 41,
@@ -852,7 +852,7 @@
       "id": "INF-06",
       "inflow": {
         "churn_48h": 3,
-        "churn_7d": 46,
+        "churn_7d": 45,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
@@ -861,7 +861,7 @@
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 6,
+          "removed_declined": 5,
           "ticked": 40,
           "transferred_folded": 0
         },
@@ -1122,22 +1122,22 @@
       "handoff": "speculative-decoding.md",
       "id": "INF-50",
       "inflow": {
-        "churn_48h": 27,
-        "churn_7d": 51,
+        "churn_48h": 28,
+        "churn_7d": 52,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 6,
-          "ticked": 16,
+          "ticked": 17,
           "transferred_folded": 5
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 9,
-          "ticked": 37,
+          "ticked": 38,
           "transferred_folded": 5
         },
-        "closed_48h": 16,
-        "closed_7d": 37,
+        "closed_48h": 17,
+        "closed_7d": 38,
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 12,
@@ -1145,6 +1145,15 @@
         "open_followup_backed": 0,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": "QWEN4-MTP-1207-BENCH-1",
+            "kind": "ticked",
+            "sha": "aaa27860008992bc639d08cdb9034c790cfd88df",
+            "text": "[inference] Download ggml-org Qwen4-35B-A3B 1207 MTP Q8_0 (26cf4dec...) alongside the pinned pre\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -1206,15 +1215,6 @@
             "kind": "transferred_folded",
             "sha": "ee910bb143aee0d813a2a7994e17d0d273e71b8d",
             "text": "[non-inference] Colab Ultra 20x Conditional Rank #4/#7: Run a budget-matched Colab distillation \u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-08",
-            "dest": "handoffs/active/colab-training-program.md",
-            "id": "COLAB-DF2-FT1-REALIGN-PILOT-1",
-            "kind": "transferred_folded",
-            "sha": "ee910bb143aee0d813a2a7994e17d0d273e71b8d",
-            "text": "[non-inference] Colab Ultra 20x Rank #1: Execute DF2-FT-1 (27B DFlash2 KL re-alignment pilot on \u2026",
             "window_48h": true
           }
         ],
@@ -3665,7 +3665,7 @@
       "id": "RTG-09",
       "inflow": {
         "churn_48h": 5,
-        "churn_7d": 12,
+        "churn_7d": 11,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
@@ -3675,11 +3675,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 9,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "closed_48h": 2,
-        "closed_7d": 9,
+        "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -4009,7 +4009,7 @@
       "id": "RTG-22",
       "inflow": {
         "churn_48h": 8,
-        "churn_7d": 44,
+        "churn_7d": 43,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
@@ -4019,11 +4019,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 39,
+          "ticked": 38,
           "transferred_folded": 0
         },
         "closed_48h": 5,
-        "closed_7d": 39,
+        "closed_7d": 38,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
