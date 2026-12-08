@@ -46,12 +46,12 @@
       · gate: none
       · owner: pipeline-mgmt
       · NEEDS-OWNER: 2026-11-25 codex lane cxd-pm-smoke-enforce-reenable-20261125T1428: lane status BLOCKED: coordination/session-bus/outbox/autokernel.jsonl: no confirmation that every queued AK row writes smoke_measure.json; live queued-row state is forbidden
-- [ ] **PM-SHARED-CLONE-SYNC** [operator-decision] Operator approves syncing the /workspace shared clone (230 behind origin/main), whose stale rowflow/queue_status lost requires_quiet_host and reported false IDLE-HELD
+- [x] **PM-SHARED-CLONE-SYNC** [operator-decision] Operator approves syncing the /workspace shared clone (230 behind origin/main), whose stale rowflow/queue_status lost requires_quiet_host and reported false IDLE-HELD ✅ 2026-12-08 DONE (operator approved; synced `/workspace` to `origin/main` with pre-sync dirty diff backup at `/mnt/raid0/llm/tmp/workspace-sync-backup-20261208/` and local `.devc`/`.devcontainer` host edits preserved; `git -C /workspace rev-list --count HEAD..origin/main` == `0`).
       · Audit 2026-12-07: `/workspace` is now `448+` commits behind `origin/main` (dirty tree); awaiting operator decision on exact sync procedure.
       · done when: git -C /workspace rev-list --count HEAD..origin/main prints 0
       · gate: none
       · owner: pipeline-mgmt
-- [ ] **PM-SCRATCH-PINS-DRIFT** [operator-decision] Operator decides whether to remove the destructive_scratch_pins.json sha drift (operator record)
+- [x] **PM-SCRATCH-PINS-DRIFT** [operator-decision] Operator decides whether to remove the destructive_scratch_pins.json sha drift (operator record) ✅ 2026-12-08 DONE (operator ruling: retire and prune all 7 dead missing tmp pin entries from `scripts/hooks/destructive_scratch_pins.json` -> `{}`; 0 drift, `test_destructive_scratch_hook.sh` + `test_destructive_scratch_no_override.py` PASS).
       · done when: verdict text: operator decision recorded and the pins sha check reports no drift
       · Audit 2026-12-07: all 7 tmp paths in `scripts/hooks/destructive_scratch_pins.json` (latest pin commit `bf0442d58`) are now missing on disk rather than hash-drifted; operator decides whether to retire/prune those 7 missing pin entries.
       · gate: none

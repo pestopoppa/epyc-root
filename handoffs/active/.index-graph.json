@@ -158,11 +158,11 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-08T01:23:05Z",
-  "head_sha": "d2a3798ac248d2710fe44e160a29a8634b3691e5",
+  "generated_at": "2026-12-08T01:49:35Z",
+  "head_sha": "1274a1b366c0e3d1a4b113d68b9f9b30331aeed8",
   "inflow_summary": {
     "churn_48h": 96,
-    "churn_7d": 841,
+    "churn_7d": 836,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 11,
@@ -172,11 +172,11 @@
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 129,
-      "ticked": 669,
+      "ticked": 664,
       "transferred_folded": 43
     },
     "closed_48h": 85,
-    "closed_7d": 669,
+    "closed_7d": 664,
     "followup_48h": 0,
     "followup_7d": 86,
     "intake_48h": 55,
@@ -863,7 +863,7 @@
       "id": "INF-06",
       "inflow": {
         "churn_48h": 2,
-        "churn_7d": 61,
+        "churn_7d": 58,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
@@ -873,11 +873,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 8,
-          "ticked": 53,
+          "ticked": 50,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 53,
+        "closed_7d": 50,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -1118,8 +1118,8 @@
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 382,
-      "closed_in_file": 46,
+      "closed": 383,
+      "closed_in_file": 47,
       "dispatchable": 5,
       "domain": "inference-research",
       "guarded": 0,
@@ -1274,7 +1274,7 @@
         ]
       },
       "last_advanced": "2026-12-08",
-      "next_action": "Fix CAFE-4 tol constant, finish SPEC-ID-NOISE-2 Arm D & DF2-EXL3 serving; await operator decisions on 3 boxes",
+      "next_action": "Run SPEC-GRAM-DSPARK (hold lifted), fix CAFE-4 tol constant, finish DF2-EXL3 serving; operator decision on target-precision control",
       "open": 5,
       "priority": 0.9769,
       "priority_basis": {
@@ -3337,7 +3337,7 @@
       "id": "RTG-08",
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 15,
+        "churn_7d": 14,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3347,11 +3347,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 15,
+          "ticked": 14,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 15,
+        "closed_7d": 14,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -3987,16 +3987,16 @@
       "archived_closed": 380,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 386,
-      "closed_in_file": 6,
-      "dispatchable": 12,
+      "closed": 388,
+      "closed_in_file": 8,
+      "dispatchable": 10,
       "domain": "routing-and-optimization",
       "guarded": 0,
       "handoff": "coordination-and-churn-pipeline.md",
       "id": "RTG-34",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 5,
+        "churn_7d": 4,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -4006,16 +4006,16 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 4,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 4,
+        "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 1,
-        "open_followup_backed": 10,
+        "open_followup_backed": 8,
         "open_intake_backed": 2,
         "recent_churns": [
           {
@@ -4053,15 +4053,6 @@
             "sha": "79d9bf6ad3c954c389930afb6f239ac805f8f735",
             "text": "[non-inference] trash-sweep.sh skips and logs unremovable entries and chmods within trash instea\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-01",
-            "dest": null,
-            "id": "PM-ROOT-OWNED-SOURCE",
-            "kind": "ticked",
-            "sha": "f6090ee8c15fa5ef9d825b156effea5fc1d8a3eb",
-            "text": "[non-inference] Find what creates root-owned files under /mnt/raid0/llm and fix or document the \u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -4079,7 +4070,7 @@
       },
       "last_advanced": "2026-12-01",
       "next_action": "S3 non-inference sweep: PM-AKAUDIT-B1-B14, PM-REAPER-RULES, PM-WORKTREE-DISK-RECLAIM-1, PM-SINGLE-DEPLOY-LOOP, PM-STALE-ROW-SWEEP",
-      "open": 12,
+      "open": 10,
       "priority": 0.711,
       "priority_basis": {
         "basis": "T6 inference-ready best open item (I): R9 \u2014 replay-eligibility screen at queue admission (M1/M3). *Enforcement DONE",

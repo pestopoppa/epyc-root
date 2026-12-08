@@ -28,7 +28,7 @@
       "blocked": 7,
       "handoffs": 9,
       "oldest_advance": "2026-12-01",
-      "open": 287
+      "open": 285
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -369,7 +369,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 2,
-        "churn_7d": 61,
+        "churn_7d": 58,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
@@ -379,11 +379,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 8,
-          "ticked": 53,
+          "ticked": 50,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 53,
+        "closed_7d": 50,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -933,7 +933,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 15,
+        "churn_7d": 14,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -943,11 +943,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 15,
+          "ticked": 14,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 15,
+        "closed_7d": 14,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -1069,12 +1069,12 @@
     "coordination-and-churn-pipeline.md": {
       "archived_closed": 380,
       "blocked": 0,
-      "closed": 386,
-      "closed_in_file": 6,
+      "closed": 388,
+      "closed_in_file": 8,
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 5,
+        "churn_7d": 4,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1084,16 +1084,16 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 4,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 4,
+        "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 1,
-        "open_followup_backed": 10,
+        "open_followup_backed": 8,
         "open_intake_backed": 2,
         "recent_churns": [
           {
@@ -1131,15 +1131,6 @@
             "sha": "79d9bf6ad3c954c389930afb6f239ac805f8f735",
             "text": "[non-inference] trash-sweep.sh skips and logs unremovable entries and chmods within trash instea\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-01",
-            "dest": null,
-            "id": "PM-ROOT-OWNED-SOURCE",
-            "kind": "ticked",
-            "sha": "f6090ee8c15fa5ef9d825b156effea5fc1d8a3eb",
-            "text": "[non-inference] Find what creates root-owned files under /mnt/raid0/llm and fix or document the \u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -1157,7 +1148,7 @@
       },
       "last_advanced": "2026-12-01",
       "needs_owner": 3,
-      "open": 12,
+      "open": 10,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3578,9 +3569,8 @@
     "speculative-decoding.md": {
       "archived_closed": 336,
       "blocked": 0,
-      "closed": 382,
-      "closed_in_file": 46,
-      "frozen": 1,
+      "closed": 383,
+      "closed_in_file": 47,
       "guarded": 0,
       "inflow": {
         "churn_48h": 13,
@@ -4436,7 +4426,7 @@
       "id": "INF-50",
       "index": "inference-research-index.md",
       "line": 25,
-      "next_action": "Fix CAFE-4 tol constant, finish SPEC-ID-NOISE-2 Arm D & DF2-EXL3 serving; await operator decisions on 3 boxes",
+      "next_action": "Run SPEC-GRAM-DSPARK (hold lifted), fix CAFE-4 tol constant, finish DF2-EXL3 serving; operator decision on target-precision control",
       "track": "speculative decoding mtp refresh"
     },
     "INF-59": {
