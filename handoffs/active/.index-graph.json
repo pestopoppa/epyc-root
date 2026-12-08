@@ -188,15 +188,15 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-08T20:06:03Z",
-  "head_sha": "4986506ab56329491601726634c2f43943325f00",
+  "generated_at": "2026-12-08T20:09:20Z",
+  "head_sha": "09a6928af31a4e35841abf78246edb317b7d62b0",
   "inflow_summary": {
-    "churn_48h": 178,
+    "churn_48h": 177,
     "churn_7d": 648,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 20,
-      "ticked": 152,
+      "ticked": 151,
       "transferred_folded": 6
     },
     "churn_breakdown_7d": {
@@ -205,7 +205,7 @@
       "ticked": 478,
       "transferred_folded": 49
     },
-    "closed_48h": 152,
+    "closed_48h": 151,
     "closed_7d": 478,
     "followup_48h": 2,
     "followup_7d": 83,
@@ -1802,12 +1802,12 @@
       "handoff": "cpu-decode-roofline-program.md",
       "id": "INF-70",
       "inflow": {
-        "churn_48h": 7,
+        "churn_48h": 6,
         "churn_7d": 26,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 6,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1816,7 +1816,7 @@
           "ticked": 21,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
+        "closed_48h": 5,
         "closed_7d": 21,
         "followup_48h": 0,
         "followup_7d": 3,
@@ -1886,7 +1886,7 @@
             "kind": "ticked",
             "sha": "036eb47e7667e8d7b5f882b7f2891e9076205b14",
             "text": "[non-inference] Add a test that byte-compares the fork's Q8_0 mul_mat output per row and token a\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-04",
@@ -2016,14 +2016,14 @@
       "archived_closed": 112,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 225,
-      "closed_in_file": 113,
-      "dispatchable": 14,
+      "closed": 226,
+      "closed_in_file": 114,
+      "dispatchable": 13,
       "domain": "inference-research",
       "effective_readiness": "actionable",
       "gate_breakdown": {
         "actionable": 2,
-        "dep_blocked": 4,
+        "dep_blocked": 3,
         "inference_gated": 8,
         "operator_gated": 0
       },
@@ -2052,7 +2052,7 @@
         "intake_48h": 1,
         "intake_7d": 8,
         "open_followup_backed": 5,
-        "open_intake_backed": 9,
+        "open_intake_backed": 8,
         "recent_churns": [
           {
             "date": "2026-12-08",
@@ -2194,7 +2194,7 @@
       },
       "last_advanced": "2026-12-08",
       "next_action": "Finish C24-MOE-CACHE-CPUSHARE-SMOKE paired verdict (POST1129-DS41-RECHECK & MOE-CACHE-KEEP-ELDR-1 CLOSED)",
-      "open": 14,
+      "open": 13,
       "priority": 0.6069,
       "priority_basis": {
         "basis": "T6 inference-ready best open item (I): DS41-W5d \u2014 1017 baseline + MUL_MAT_ID premise microbench (operator choice \"1017-only + mic",

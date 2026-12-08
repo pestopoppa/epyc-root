@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-03",
-      "open": 162
+      "open": 161
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -1175,12 +1175,12 @@
       "closed_in_file": 52,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 7,
+        "churn_48h": 6,
         "churn_7d": 26,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 6,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1189,7 +1189,7 @@
           "ticked": 21,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
+        "closed_48h": 5,
         "closed_7d": 21,
         "followup_48h": 0,
         "followup_7d": 3,
@@ -1259,7 +1259,7 @@
             "kind": "ticked",
             "sha": "036eb47e7667e8d7b5f882b7f2891e9076205b14",
             "text": "[non-inference] Add a test that byte-compares the fork's Q8_0 mul_mat output per row and token a\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-04",
@@ -1372,8 +1372,8 @@
     "deepseek-v41-flash-evaluation.md": {
       "archived_closed": 112,
       "blocked": 0,
-      "closed": 225,
-      "closed_in_file": 113,
+      "closed": 226,
+      "closed_in_file": 114,
       "guarded": 0,
       "inflow": {
         "churn_48h": 2,
@@ -1397,7 +1397,7 @@
         "intake_48h": 1,
         "intake_7d": 8,
         "open_followup_backed": 5,
-        "open_intake_backed": 9,
+        "open_intake_backed": 8,
         "recent_churns": [
           {
             "date": "2026-12-08",
@@ -1538,7 +1538,7 @@
         ]
       },
       "last_advanced": "2026-12-08",
-      "open": 14,
+      "open": 13,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
