@@ -28,7 +28,7 @@
       "blocked": 3,
       "handoffs": 9,
       "oldest_advance": "2026-12-07",
-      "open": 253
+      "open": 252
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -1376,22 +1376,22 @@
       "closed_in_file": 114,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 97,
+        "churn_48h": 3,
+        "churn_7d": 98,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 52,
-          "ticked": 45,
+          "ticked": 46,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 45,
+        "closed_48h": 3,
+        "closed_7d": 46,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -1399,6 +1399,15 @@
         "open_followup_backed": 5,
         "open_intake_backed": 8,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "b82965169122146184d9dad8f956c864842d8cc5",
+            "text": "DS41-W6.1 \u2014 DSpark alpha and block-2/3 speedup at the card sampling (temperature 1.0, top_p 1.0)\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -1460,15 +1469,6 @@
             "kind": "ticked",
             "sha": "2c1cdbc8a79b471378a3d26d4ef1991d3c9e10eb",
             "text": "[non-inference] Upgrade `epyc-inference-research/scripts/benchmark/moe_cache_keep_eldr.py` and t\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-04",
-            "dest": null,
-            "id": "DS41-VERIFY-0-SPECFIT-AUDIT-1",
-            "kind": "ticked",
-            "sha": "f82514e25ed30e518dd13d23f4b58174207ac1ac",
-            "text": "[non-inference] Repair the confirmed live SpecFit depth-4 unreachability bug (`epyc-llama@32a68f\u2026",
             "window_48h": false
           }
         ],
@@ -2359,8 +2359,8 @@
     "kv-cache-program.md": {
       "archived_closed": 450,
       "blocked": 1,
-      "closed": 536,
-      "closed_in_file": 86,
+      "closed": 537,
+      "closed_in_file": 87,
       "guarded": 0,
       "inflow": {
         "churn_48h": 15,
@@ -2383,7 +2383,7 @@
         "followup_7d": 9,
         "intake_48h": 1,
         "intake_7d": 3,
-        "open_followup_backed": 25,
+        "open_followup_backed": 24,
         "open_intake_backed": 9,
         "recent_churns": [
           {
@@ -2537,7 +2537,7 @@
         ]
       },
       "last_advanced": "2026-12-08",
-      "open": 33,
+      "open": 32,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2545,7 +2545,7 @@
         "evidence": null
       },
       "refused": {
-        "494": "operator"
+        "495": "operator"
       },
       "row_id": "RTG-58",
       "state": "active",
