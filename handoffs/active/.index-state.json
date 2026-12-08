@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-03",
-      "open": 157
+      "open": 156
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -41,7 +41,7 @@
   "handoffs": {
     "amd-upstream-contribution.md": {
       "blocked": 0,
-      "closed": 3,
+      "closed": 4,
       "guarded": 0,
       "inflow": {
         "churn_48h": 1,
@@ -64,7 +64,7 @@
         "followup_7d": 30,
         "intake_48h": 0,
         "intake_7d": 0,
-        "open_followup_backed": 27,
+        "open_followup_backed": 26,
         "open_intake_backed": 0,
         "recent_churns": [
           {
@@ -145,7 +145,7 @@
         "recent_intakes": []
       },
       "last_advanced": "2026-12-08",
-      "open": 27,
+      "open": 26,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -163,12 +163,12 @@
       "closed_in_file": 57,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 8,
+        "churn_48h": 7,
         "churn_7d": 50,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 8,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -177,7 +177,7 @@
           "ticked": 38,
           "transferred_folded": 9
         },
-        "closed_48h": 8,
+        "closed_48h": 7,
         "closed_7d": 38,
         "followup_48h": 0,
         "followup_7d": 9,
@@ -256,7 +256,7 @@
             "kind": "ticked",
             "sha": "06cfc88b65435fd13ce00be0da826240ba291079",
             "text": "[inference] Plant about 20 rule-style mutants (precision, boundary, synchronization, index and t\u2026",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -1557,7 +1557,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 8,
-        "churn_7d": 30,
+        "churn_7d": 29,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
@@ -1567,11 +1567,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 25,
+          "ticked": 24,
           "transferred_folded": 0
         },
         "closed_48h": 5,
-        "closed_7d": 25,
+        "closed_7d": 24,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -3408,7 +3408,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 5,
-        "churn_7d": 10,
+        "churn_7d": 8,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
@@ -3418,11 +3418,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 7,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "closed_48h": 2,
-        "closed_7d": 7,
+        "closed_7d": 5,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,

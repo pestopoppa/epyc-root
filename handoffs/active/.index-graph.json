@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-08T22:44:33Z",
-  "head_sha": "c2255ba41eb2652a21f3ec2ffb5eff8031342287",
+  "generated_at": "2026-12-08T23:42:45Z",
+  "head_sha": "9e36e2c0ee1ada23e8a536d26cb3da6851e9389c",
   "inflow_summary": {
-    "churn_48h": 177,
-    "churn_7d": 633,
+    "churn_48h": 176,
+    "churn_7d": 630,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 21,
-      "ticked": 150,
+      "ticked": 149,
       "transferred_folded": 6
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 121,
-      "ticked": 463,
+      "ticked": 460,
       "transferred_folded": 49
     },
-    "closed_48h": 150,
-    "closed_7d": 463,
+    "closed_48h": 149,
+    "closed_7d": 460,
     "followup_48h": 3,
     "followup_7d": 84,
     "intake_48h": 41,
@@ -2523,12 +2523,12 @@
       "handoff": "autokernel-akx-program.md",
       "id": "INF-82",
       "inflow": {
-        "churn_48h": 8,
+        "churn_48h": 7,
         "churn_7d": 50,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 8,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2537,7 +2537,7 @@
           "ticked": 38,
           "transferred_folded": 9
         },
-        "closed_48h": 8,
+        "closed_48h": 7,
         "closed_7d": 38,
         "followup_48h": 0,
         "followup_7d": 9,
@@ -2616,7 +2616,7 @@
             "kind": "ticked",
             "sha": "06cfc88b65435fd13ce00be0da826240ba291079",
             "text": "[inference] Plant about 20 rule-style mutants (precision, boundary, synchronization, index and t\u2026",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -2887,14 +2887,14 @@
       "blocked_by": [
         "INF-70"
       ],
-      "closed": 3,
-      "dispatchable": 27,
+      "closed": 4,
+      "dispatchable": 26,
       "domain": "inference-research",
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 15,
         "dep_blocked": 2,
-        "inference_gated": 4,
+        "inference_gated": 3,
         "operator_gated": 6
       },
       "guarded": 0,
@@ -2921,7 +2921,7 @@
         "followup_7d": 30,
         "intake_48h": 0,
         "intake_7d": 0,
-        "open_followup_backed": 27,
+        "open_followup_backed": 26,
         "open_intake_backed": 0,
         "recent_churns": [
           {
@@ -3003,7 +3003,7 @@
       },
       "last_advanced": "2026-12-08",
       "next_action": "Run AMD-UP-0 source and overlap preflight, then first-wave scouts AMD-UP-1, AMD-UP-2, AMD-UP-4",
-      "open": 27,
+      "open": 26,
       "priority": 0.6786,
       "priority_basis": {
         "basis": "T2 non-inference best open item (N): A4 \u2014 native validation. Include standalone tests in `op_tests/`, using existing correctnes",
@@ -3639,7 +3639,7 @@
       "id": "RTG-09",
       "inflow": {
         "churn_48h": 5,
-        "churn_7d": 10,
+        "churn_7d": 8,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
@@ -3649,11 +3649,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 7,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "closed_48h": 2,
-        "closed_7d": 7,
+        "closed_7d": 5,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -3980,7 +3980,7 @@
       "id": "RTG-22",
       "inflow": {
         "churn_48h": 8,
-        "churn_7d": 30,
+        "churn_7d": 29,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
@@ -3990,11 +3990,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 25,
+          "ticked": 24,
           "transferred_folded": 0
         },
         "closed_48h": 5,
-        "closed_7d": 25,
+        "closed_7d": 24,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
