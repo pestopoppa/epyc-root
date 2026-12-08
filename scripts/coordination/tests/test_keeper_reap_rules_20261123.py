@@ -6,10 +6,12 @@ import glob
 import json
 import os
 import re
+import subprocess
 import time
 import types
 import unittest
 
+import pytest
 import test_keeper_reap_inputs_ws58 as inp
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -274,6 +276,164 @@ class GroupPass(_Base):
         self.assertIn("stale-r9", open(self.flags + "closed-stale/pipeline-mgmt.owner.log").read())
         self.assertTrue(os.path.exists(m))                     # the row itself is untouched
         self.assertEqual(handed, [])                           # released only 48 h later
+
+
+# ---- PM-REAPER-RULES: offline four-class simulation of the REAL keeper pass (replaces the absent reapsim.py) ----
+# Prepended to the keeper heredoc: any write, rename, delete or mkdir outside the sandbox is recorded and refused.
+AUDIT = """
+import os as _o, sys as _s
+def _hook(ev, a, box=%r, log=%r):
+    if ev == 'open':
+        paths = [a[0]] if (a[2] or 0) & (_o.O_WRONLY | _o.O_RDWR | _o.O_CREAT) else []
+    elif ev in ('os.rename', 'os.link', 'os.symlink'):
+        paths = list(a[:2])
+    elif ev in ('os.remove', 'os.rmdir', 'os.mkdir', 'os.utime', 'os.chmod', 'os.truncate', 'shutil.rmtree'):
+        paths = [a[0]]
+    else:
+        return
+    for p in paths:
+        if isinstance(p, int): continue
+        q = _o.path.abspath(_o.fsdecode(p))
+        if q != '/dev/null' and not q.startswith(box + '/'):
+            with open(log, 'a') as f: f.write(ev + ' ' + q + chr(10))
+            raise PermissionError('outside sandbox: ' + q)
+_s.addaudithook(_hook)
+"""
+
+
+class Sim:
+    """A synthetic tmp tree plus flag plane. guarded_rm is a recorder, so the pass deletes nothing."""
+    AGE_D = 8
+
+    def __init__(self, box):
+        self.box = os.path.realpath(str(box))
+        self.tmp = self.box + "/a/b/"
+        self.flags = self.box + "/flags/"
+        self.hdir = self.box + "/handoffs"
+        self.calls = self.box + "/rm.calls"
+        self.violations = self.box + "/violations"
+        self.now = time.time()
+        for d in (self.tmp, self.hdir, self.flags + "grants", self.flags + "ready", self.flags + "filing-done", self.flags + "state"):
+            os.makedirs(d)
+        self.write(self.flags + "FILLERS.md", "# none\n")
+        self.write(self.hdir + "/x.md", "nothing is cited\n")
+        self.write(self.box + "/rm.sh", f'printf "%s\\n" "$@" >> "{self.calls}"\n')
+
+    def write(self, path, body="x", age_d=None):
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w") as f:
+            f.write(body)
+        if age_d is not None:
+            os.utime(path, (self.now - age_d * DAY,) * 2)
+
+    def age(self, root):
+        for dp, _, fn in os.walk(root, topdown=False):
+            for p in [os.path.join(dp, f) for f in fn] + [dp]:
+                os.utime(p, (self.now - self.AGE_D * DAY,) * 2)
+
+    def job(self, name, *markers):
+        root = self.tmp + name
+        self.write(root + "/payload.bin")
+        for m in markers:
+            self.write(root + "/" + m)
+        self.age(root)
+        return root
+
+    def row(self, rid, root, ended=False, filed=False):
+        """A declared manifest; the job started 9 d ago, so files aged AGE_D are job output."""
+        self.write(self.flags + f"ready/{rid}.json", json.dumps(
+            {"id": rid, "scratch_root": root, "keep": [], "result_path": root + "/RESULT.json"}), age_d=9)
+        if ended:
+            self.write(self.flags + f"grants/{rid}.ended", f"rc=0\nstarted={inp.iso(self.now - 9 * DAY)}\n", self.AGE_D)
+        if filed:
+            self.write(self.flags + f"filing-done/{rid}.FILED", "filed\n", self.AGE_D)
+
+    def run(self):
+        """-> (log, set of paths handed to guarded_rm, relative to the synthetic tmp root)."""
+        src = inp.heredoc()
+        subs = [(r"^F = '[^']+'; G = F \+ 'grants/'; R = F \+ 'ready/'; TMP = '[^']+'$",
+                 f"F = {self.flags!r}; G = F + 'grants/'; R = F + 'ready/'; TMP = {self.tmp!r}"),
+                (r"^VAULT = '[^']+'; TRASH = '[^']+'$",
+                 f"VAULT = {self.box + '/vault/'!r}; TRASH = {self.box + '/trash-absent'!r}"),
+                (r"^    HDIR = .*$", f"    HDIR = {self.hdir!r}"),
+                (r"'/[^'\s]*/guarded_rm\.sh'", repr(self.box + "/rm.sh"))]
+        for pat, rep in subs:
+            src, n = re.subn(pat, lambda _m, r=rep: r, src, flags=re.MULTILINE)
+            assert n == 1, pat
+        # A clean env: no inherited REAP_* override. No sysdir => no live lease store, every KEEP marker blocks.
+        env = {"PATH": os.environ["PATH"], "HOME": self.box, "TMPDIR": self.box, "REAP_MODE": "live", "REAP_LEGACY": "0",
+               "REAP_DAYS": "1", "REAP_MAX_GIB": "50", "REAP_MAX_DIRS": "200", "REAP_IDLE": "1", "REAP_IDLE_DAYS": "1",
+               "REAP_STATE": self.flags + "state/", "REAP_REPORT": "0", "SCRATCH_LEASE_SYSDIR": self.box + "/no-sysdir"}
+        r = subprocess.run(["python3", "-I", "-B", "-"], input=AUDIT % (self.box, self.violations) + src,
+                           capture_output=True, text=True, env=env, cwd=self.box, timeout=300, check=False)
+        assert r.returncode == 0, r.stderr
+        assert not os.path.exists(self.violations), self.violations
+        handed = []
+        if os.path.exists(self.calls):
+            with open(self.calls) as f:
+                handed = f.read().splitlines()
+        assert all(p.startswith(self.tmp) for p in handed), handed
+        return r.stdout, {p[len(self.tmp):] for p in handed}
+
+
+@pytest.fixture
+def sim(tmp_path):
+    return Sim(tmp_path)
+
+
+def test_sim_live_but_idle_7d_is_retained(sim):
+    for name in ("live-grant", "live-row", "live-box", "live-filler", "live-pid"):
+        sim.job(name)
+    for name, suffix in (("live-grant", ".grant"), ("live-row", None)):
+        # a row elsewhere (no dir of its own) that references the root
+        rid = "ref-" + name
+        sim.write(sim.flags + f"ready/{rid}.json", json.dumps({"id": rid, "note": sim.tmp + name}))
+        if suffix:
+            sim.write(sim.flags + "grants/" + rid + suffix, f"root={sim.tmp + name}\n")
+    sim.write(sim.hdir + "/x.md", f"- [ ] rerun in {sim.tmp}live-box\n")
+    row = ["", "fill-1"] + [""] * 6 + ["RUNNING"] + [""] * 10 + [sim.tmp + "live-filler", ""]
+    sim.write(sim.flags + "FILLERS.md", "|".join(row) + "\n")
+    proc = subprocess.Popen(["sleep", "600"], cwd=sim.tmp + "live-pid")
+    try:
+        out, handed = sim.run()
+    finally:
+        proc.kill()
+        proc.wait()
+    assert handed == set(), out
+    for name, why in (("live-grant", "open-grant:ref-live-grant"), ("live-row", "ready-manifest:ref-live-row"),
+                      ("live-box", "handoff-live:x.md"), ("live-filler", "FILLERS-live:fill-1"),
+                      ("live-pid", "process-uses-root")):
+        assert re.search(rf"REAP-BLOCKED {name}\[idle\]: [^\n]*{re.escape(why)}", out), out
+
+
+@pytest.mark.parametrize("marker", [".epyc-keep", ".epyc-load-bearing", "KEEP", "LOAD-BEARING", "sibling"])
+def test_sim_keep_marked_is_retained_orphaned_or_filed(sim, marker):
+    inside = () if marker == "sibling" else (marker,)
+    sim.job("kept-orphan", *inside)
+    sim.row("kept-r1", sim.job("kept-filed", *inside), ended=True, filed=True)
+    if marker == "sibling":
+        for name in ("kept-orphan", "kept-filed"):
+            sim.write(sim.tmp + name + ".epyc-keep")
+    out, handed = sim.run()
+    assert handed == set(), out
+    assert "REAP-KEEP kept-orphan[idle]" in out
+    assert re.search(rf"REAP-BLOCKED kept-filed\[declared\]: [^\n]*{re.escape(marker)}", out), out
+
+
+def test_sim_only_filed_and_stale_orphan_are_eligible(sim):
+    """All four classes in one pass: eligibility of two never leaks to the retained ones."""
+    filed = sim.job("filed")
+    sim.write(filed + "/RESULT.json", "{}")
+    sim.age(filed)
+    sim.row("filed-r1", filed, ended=True, filed=True)
+    sim.job("orphan")
+    sim.job("marked", "KEEP")
+    sim.row("idle-r1", sim.job("unfiled"), ended=True)          # terminal but never filed
+    sim.row("queued-r1", sim.job("queued"))                     # live row, not even ended
+    out, handed = sim.run()
+    assert handed == {"filed/payload.bin", "orphan/payload.bin"}, out
+    assert "REAP-WAIT unfiled[declared]" in out and "REAP-WAIT queued[declared]" in out
+    assert os.path.exists(filed + "/payload.bin")               # recorder only: the pass itself removed nothing
 
 
 class Static(unittest.TestCase):
