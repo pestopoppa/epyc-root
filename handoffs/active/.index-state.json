@@ -1240,7 +1240,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 7,
-        "churn_7d": 36,
+        "churn_7d": 34,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
@@ -1249,12 +1249,12 @@
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 6,
-          "ticked": 30,
+          "removed_declined": 5,
+          "ticked": 29,
           "transferred_folded": 0
         },
         "closed_48h": 6,
-        "closed_7d": 30,
+        "closed_7d": 29,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 5,
@@ -1441,7 +1441,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 106,
+        "churn_7d": 104,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1451,11 +1451,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 53,
-          "ticked": 53,
+          "ticked": 51,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 53,
+        "closed_7d": 51,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -2619,7 +2619,7 @@
       },
       "refused": {
         "249": "operator",
-        "488": "operator"
+        "489": "operator"
       },
       "row_id": "RTG-58",
       "state": "active",
@@ -3658,7 +3658,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 23,
-        "churn_7d": 51,
+        "churn_7d": 50,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 5,
@@ -3668,11 +3668,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 8,
-          "ticked": 38,
+          "ticked": 37,
           "transferred_folded": 5
         },
         "closed_48h": 13,
-        "closed_7d": 38,
+        "closed_7d": 37,
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 16,
@@ -4126,7 +4126,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 2,
+        "churn_7d": 0,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -4136,37 +4136,18 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 2,
+        "closed_7d": 0,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 0,
         "open_followup_backed": 4,
         "open_intake_backed": 0,
-        "recent_churns": [
-          {
-            "date": "2026-12-01",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "3e8eccc344570d8c5832f65c90225263c0e13b12",
-            "text": "TE-3 \u2014 build and freeze the manifest (zero inference).",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-01",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "3e8eccc344570d8c5832f65c90225263c0e13b12",
-            "text": "TE-pre-A2 \u2014 prerequisites before any A2 run (was TE-reopen; the operator unparked the experiment\u2026",
-            "window_48h": false
-          }
-        ],
+        "recent_churns": [],
         "recent_followups": [],
         "recent_intakes": []
       },
@@ -4304,7 +4285,7 @@
   "retired_inflows": [
     {
       "churn_48h": 0,
-      "churn_7d": 18,
+      "churn_7d": 17,
       "churn_breakdown_48h": {
         "completed_archive": 0,
         "removed_declined": 0,
@@ -4314,11 +4295,11 @@
       "churn_breakdown_7d": {
         "completed_archive": 0,
         "removed_declined": 1,
-        "ticked": 16,
+        "ticked": 15,
         "transferred_folded": 1
       },
       "closed_48h": 0,
-      "closed_7d": 16,
+      "closed_7d": 15,
       "followup_48h": 0,
       "followup_7d": 2,
       "intake_48h": 0,
