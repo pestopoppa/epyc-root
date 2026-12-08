@@ -28,7 +28,7 @@
       "blocked": 4,
       "handoffs": 9,
       "oldest_advance": "2026-12-03",
-      "open": 268
+      "open": 266
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -1575,7 +1575,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 8,
-        "churn_7d": 54,
+        "churn_7d": 53,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
@@ -1585,11 +1585,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 49,
+          "ticked": 48,
           "transferred_folded": 0
         },
         "closed_48h": 7,
-        "closed_7d": 49,
+        "closed_7d": 48,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 6,
@@ -1747,7 +1747,7 @@
       "guarded": 1,
       "inflow": {
         "churn_48h": 9,
-        "churn_7d": 20,
+        "churn_7d": 18,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
@@ -1757,11 +1757,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 19,
+          "ticked": 17,
           "transferred_folded": 0
         },
         "closed_48h": 8,
-        "closed_7d": 19,
+        "closed_7d": 17,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
@@ -2371,12 +2371,12 @@
     "kv-cache-program.md": {
       "archived_closed": 450,
       "blocked": 2,
-      "closed": 530,
-      "closed_in_file": 80,
+      "closed": 532,
+      "closed_in_file": 82,
       "guarded": 0,
       "inflow": {
         "churn_48h": 9,
-        "churn_7d": 75,
+        "churn_7d": 74,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2386,16 +2386,16 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 12,
-          "ticked": 54,
+          "ticked": 53,
           "transferred_folded": 9
         },
         "closed_48h": 9,
-        "closed_7d": 54,
+        "closed_7d": 53,
         "followup_48h": 0,
         "followup_7d": 9,
         "intake_48h": 3,
         "intake_7d": 4,
-        "open_followup_backed": 30,
+        "open_followup_backed": 28,
         "open_intake_backed": 10,
         "recent_churns": [
           {
@@ -2558,7 +2558,7 @@
         ]
       },
       "last_advanced": "2026-12-08",
-      "open": 38,
+      "open": 36,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3623,7 +3623,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 16,
-        "churn_7d": 46,
+        "churn_7d": 44,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 5,
@@ -3633,11 +3633,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 8,
-          "ticked": 38,
+          "ticked": 36,
           "transferred_folded": 0
         },
         "closed_48h": 11,
-        "closed_7d": 38,
+        "closed_7d": 36,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 16,
@@ -3797,7 +3797,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 8,
+        "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3807,11 +3807,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 8,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 8,
+        "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -3880,15 +3880,6 @@
             "kind": "ticked",
             "sha": "7f910def6c67eb13d63e82656eb2948819c35c16",
             "text": "CS-43.3 \u2014 GGML_BACKEND / ABI launcher audit for an upstream-based qwentts candidate (zero comput\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-01",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "630b243979e64bcd5370d023b9d57bf5af6f84a4",
-            "text": "CS-22 \u2014 add VAD and turn detection.",
             "window_48h": false
           }
         ],
@@ -4256,7 +4247,7 @@
   "retired_inflows": [
     {
       "churn_48h": 0,
-      "churn_7d": 22,
+      "churn_7d": 20,
       "churn_breakdown_48h": {
         "completed_archive": 0,
         "removed_declined": 0,
@@ -4265,12 +4256,12 @@
       },
       "churn_breakdown_7d": {
         "completed_archive": 0,
-        "removed_declined": 2,
-        "ticked": 19,
+        "removed_declined": 1,
+        "ticked": 18,
         "transferred_folded": 1
       },
       "closed_48h": 0,
-      "closed_7d": 19,
+      "closed_7d": 18,
       "followup_48h": 0,
       "followup_7d": 2,
       "intake_48h": 0,
