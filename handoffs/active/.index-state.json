@@ -2563,8 +2563,8 @@
         "evidence": null
       },
       "refused": {
-        "249": "operator",
-        "491": "operator"
+        "251": "operator",
+        "493": "operator"
       },
       "row_id": "RTG-58",
       "state": "active",
@@ -3352,7 +3352,7 @@
             "dest": null,
             "id": "OP-RESEARCH-INTAKE-DEPTH-REFINEMENTS-1",
             "kind": "removed_declined",
-            "sha": "2d2ae04bab02caaef695d95279d21b70215d2ee1",
+            "sha": "7c9064cea8a2c2845f6b6e77c8ed5483fb940ced",
             "text": "[operator-decision] Operator selects which of the 4 balanced research-depth refinements to adopt\u2026",
             "window_48h": true
           },

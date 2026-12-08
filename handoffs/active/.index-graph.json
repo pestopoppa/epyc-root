@@ -188,8 +188,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-08T17:05:22Z",
-  "head_sha": "2d2ae04bab02caaef695d95279d21b70215d2ee1",
+  "generated_at": "2026-12-08T17:08:39Z",
+  "head_sha": "7c9064cea8a2c2845f6b6e77c8ed5483fb940ced",
   "inflow_summary": {
     "churn_48h": 173,
     "churn_7d": 667,
@@ -3248,7 +3248,7 @@
             "dest": null,
             "id": "OP-RESEARCH-INTAKE-DEPTH-REFINEMENTS-1",
             "kind": "removed_declined",
-            "sha": "2d2ae04bab02caaef695d95279d21b70215d2ee1",
+            "sha": "7c9064cea8a2c2845f6b6e77c8ed5483fb940ced",
             "text": "[operator-decision] Operator selects which of the 4 balanced research-depth refinements to adopt\u2026",
             "window_48h": true
           },
