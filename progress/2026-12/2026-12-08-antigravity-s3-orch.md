@@ -132,3 +132,9 @@
 ### Wave 21 (Part 1) — `1c-fix` Closed `[x]` (`EVL-14`) + `REPL-EMB-4.2` Landed (`UFH-01`) (17:38Z)
 - **Closed `[x]` (`EVL-14` `eval-tower-program.md`):** `1c-fix` — verified all 4 subparts `(a)`–`(d)` (`39ff247b`, `9a7181f2`, `f13b8682`) live & green on `epyc-orchestrator@origin/main` (`58/58` PASS across `test_answer_scoring_drift.py`, `test_review_output_condensation.py`, `test_api_models_requests.py`). Session total: **80 boxes closed `[x]`**.
 - **Code landed (`UFH-01` `REPL-EMB-4.1` / `4.2`):** `epyc-orchestrator@364da56e` (`src/repl_document.py` + `tests/unit/test_repl_document_hybrid_search.py`, `29/29` PASS, `0` ruff; default-OFF preserved; box stays `[ ]` OPEN pending E3b inference eval).
+
+### Wave 21 (Part 2) — `REPL-EMB-3.1`, `UFH14-A4a`, `AMD-UP-0`, `AMD-UP-6` (`+1 [x]`) (17:40Z)
+- **Code landed (`UFH-01` `REPL-EMB-3.1` / `TOC-SP-3` merge):** `epyc-orchestrator@b0ddbd15` (`src/repl_environment/spill_extract.py` + `tests/unit/test_spill_extract.py`, `31/31` PASS, `0` ruff; box stays `[ ]` OPEN pending inference A/B).
+- **Code landed (`UFH-01` `UFH14-A4a`):** `epyc-inference-research@33355be38` (`scripts/harness/ds41_c95/proxy3.py` + `tests/test_ds41_c95_proxy3_a4a.py`, `63/63` PASS, `0` ruff; box stays `[ ]` OPEN pending live paired cache-reuse run).
+- **Report landed (`INF-88` `AMD-UP-0`, partial):** `docs/reports/amd-upstream/contribution-ledger.md` (pinned refs, unified candidate register, overlap matrix, stale README/hardware audit).
+- **Closed `[x]` (`INF-88` `AMD-UP-6`):** `docs/reports/amd-upstream/hybrid-speculation-plan.md` (demonstrated receipts vs unmeasured hypotheses vs retired paths + bounded H1/H2/H3 plan). Session total: **81 boxes closed `[x]`**.

@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-08T17:39:26Z",
-  "head_sha": "c85a52d23495dd4d94f27e7a33755000b14af175",
+  "generated_at": "2026-12-08T17:40:39Z",
+  "head_sha": "d8da83a97b3a5186014b0ff45815ffb36ea45f0d",
   "inflow_summary": {
-    "churn_48h": 179,
-    "churn_7d": 668,
+    "churn_48h": 180,
+    "churn_7d": 669,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 19,
-      "ticked": 154,
+      "ticked": 155,
       "transferred_folded": 6
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 121,
-      "ticked": 498,
+      "ticked": 499,
       "transferred_folded": 49
     },
-    "closed_48h": 154,
-    "closed_7d": 498,
+    "closed_48h": 155,
+    "closed_7d": 499,
     "followup_48h": 2,
     "followup_7d": 83,
     "intake_48h": 79,
@@ -698,22 +698,22 @@
       "handoff": "eval-tower-program.md",
       "id": "EVL-14",
       "inflow": {
-        "churn_48h": 9,
-        "churn_7d": 17,
+        "churn_48h": 10,
+        "churn_7d": 18,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 8,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 16,
+          "ticked": 17,
           "transferred_folded": 0
         },
-        "closed_48h": 8,
-        "closed_7d": 16,
+        "closed_48h": 9,
+        "closed_7d": 17,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
@@ -721,6 +721,15 @@
         "open_followup_backed": 17,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "d8da83a97b3a5186014b0ff45815ffb36ea45f0d",
+            "text": "1c-fix (PRODUCTION-TOUCHING, GATED \u2014 scoped by the audit). (a) Vendor the canonical answer_scori\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -782,15 +791,6 @@
             "kind": "ticked",
             "sha": "e37aafe84142beb2cd368009f4664c3fcf36085a",
             "text": "**Patch pre-gate live-dispatch wiring (EV-12)** \u2014 wire the built `src/verification/patch_pre_gat\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-07",
-            "dest": null,
-            "id": "EVL-JUDGE-ELISION-AND-BEHAVIOR-GATE-1",
-            "kind": "ticked",
-            "sha": "903879d0296054f182bddef52fc4dfb2ecc0976f",
-            "text": "[non-inference] Audit active LLM-as-judge prompt assembly sites for truncation/elision caps (add\u2026",
             "window_48h": true
           }
         ],
@@ -2950,20 +2950,20 @@
       "track": "v11 promotion checklist"
     },
     {
-      "actionable_open": 17,
+      "actionable_open": 16,
       "age_days": 4,
       "blocked": 0,
       "blocked_by": [
         "INF-70"
       ],
-      "closed": 2,
-      "dispatchable": 27,
+      "closed": 3,
+      "dispatchable": 26,
       "domain": "inference-research",
       "effective_readiness": "blocked",
       "gate_breakdown": {
-        "actionable": 17,
-        "dep_blocked": 1,
-        "inference_gated": 3,
+        "actionable": 16,
+        "dep_blocked": 2,
+        "inference_gated": 2,
         "operator_gated": 6
       },
       "guarded": 0,
@@ -2990,7 +2990,7 @@
         "followup_7d": 29,
         "intake_48h": 0,
         "intake_7d": 0,
-        "open_followup_backed": 27,
+        "open_followup_backed": 26,
         "open_intake_backed": 0,
         "recent_churns": [
           {
@@ -3063,7 +3063,7 @@
       },
       "last_advanced": "2026-12-04",
       "next_action": "Run AMD-UP-0 source and overlap preflight, then first-wave scouts AMD-UP-1, AMD-UP-2, AMD-UP-4",
-      "open": 27,
+      "open": 26,
       "priority": 0.0057,
       "priority_basis": {
         "campaign": 0,
@@ -4748,7 +4748,7 @@
       "track": "kv prefix fork and paged attention"
     },
     {
-      "actionable_open": 15,
+      "actionable_open": 13,
       "age_days": 0,
       "archived_closed": 280,
       "blocked": 1,
@@ -4759,9 +4759,9 @@
       "domain": "user-facing-harness",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 15,
+        "actionable": 13,
         "dep_blocked": 8,
-        "inference_gated": 45,
+        "inference_gated": 47,
         "operator_gated": 14
       },
       "guarded": 0,

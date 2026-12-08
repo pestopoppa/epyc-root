@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-03",
-      "open": 166
+      "open": 165
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -41,7 +41,7 @@
   "handoffs": {
     "amd-upstream-contribution.md": {
       "blocked": 0,
-      "closed": 2,
+      "closed": 3,
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
@@ -64,7 +64,7 @@
         "followup_7d": 29,
         "intake_48h": 0,
         "intake_7d": 0,
-        "open_followup_backed": 27,
+        "open_followup_backed": 26,
         "open_intake_backed": 0,
         "recent_churns": [
           {
@@ -136,7 +136,7 @@
         "recent_intakes": []
       },
       "last_advanced": "2026-12-04",
-      "open": 27,
+      "open": 26,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1746,22 +1746,22 @@
       "closed_in_file": 33,
       "guarded": 1,
       "inflow": {
-        "churn_48h": 9,
-        "churn_7d": 17,
+        "churn_48h": 10,
+        "churn_7d": 18,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 8,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 16,
+          "ticked": 17,
           "transferred_folded": 0
         },
-        "closed_48h": 8,
-        "closed_7d": 16,
+        "closed_48h": 9,
+        "closed_7d": 17,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
@@ -1769,6 +1769,15 @@
         "open_followup_backed": 17,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "d8da83a97b3a5186014b0ff45815ffb36ea45f0d",
+            "text": "1c-fix (PRODUCTION-TOUCHING, GATED \u2014 scoped by the audit). (a) Vendor the canonical answer_scori\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -1830,15 +1839,6 @@
             "kind": "ticked",
             "sha": "e37aafe84142beb2cd368009f4664c3fcf36085a",
             "text": "**Patch pre-gate live-dispatch wiring (EV-12)** \u2014 wire the built `src/verification/patch_pre_gat\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-07",
-            "dest": null,
-            "id": "EVL-JUDGE-ELISION-AND-BEHAVIOR-GATE-1",
-            "kind": "ticked",
-            "sha": "903879d0296054f182bddef52fc4dfb2ecc0976f",
-            "text": "[non-inference] Audit active LLM-as-judge prompt assembly sites for truncation/elision caps (add\u2026",
             "window_48h": true
           }
         ],
