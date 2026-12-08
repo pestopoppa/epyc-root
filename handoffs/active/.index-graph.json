@@ -188,11 +188,11 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-08T23:42:45Z",
-  "head_sha": "9e36e2c0ee1ada23e8a536d26cb3da6851e9389c",
+  "generated_at": "2026-12-08T23:57:18Z",
+  "head_sha": "87b58c803995a679a779a01f6313a4ad54629876",
   "inflow_summary": {
     "churn_48h": 176,
-    "churn_7d": 630,
+    "churn_7d": 629,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 21,
@@ -202,11 +202,11 @@
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 121,
-      "ticked": 460,
+      "ticked": 459,
       "transferred_folded": 49
     },
     "closed_48h": 149,
-    "closed_7d": 460,
+    "closed_7d": 459,
     "followup_48h": 3,
     "followup_7d": 84,
     "intake_48h": 41,
@@ -235,15 +235,15 @@
       "archived_closed": 134,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 160,
-      "closed_in_file": 26,
-      "dispatchable": 29,
+      "closed": 161,
+      "closed_in_file": 27,
+      "dispatchable": 28,
       "domain": "research-evaluation",
       "effective_readiness": "actionable",
       "gate_breakdown": {
         "actionable": 7,
         "dep_blocked": 4,
-        "inference_gated": 16,
+        "inference_gated": 15,
         "operator_gated": 3
       },
       "guarded": 0,
@@ -270,7 +270,7 @@
         "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 7,
-        "open_followup_backed": 20,
+        "open_followup_backed": 19,
         "open_intake_backed": 10,
         "recent_churns": [
           {
@@ -408,7 +408,7 @@
       },
       "last_advanced": "2026-12-07",
       "next_action": "Run untruncated 4k/8k MI210 Inkling-2-Mini IQ3_S quality, INK2-INKBLOT-ART/SLOTS & AMSB-C390-1",
-      "open": 30,
+      "open": 29,
       "priority": 0.3571,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): INK2-MEAS-2 [inference] CPU quarter (q0-q2): AtomicChat Inkling-2-Mini AD-IQ4_XS and AD-IQ",
@@ -534,7 +534,7 @@
       "id": "EVL-10",
       "inflow": {
         "churn_48h": 2,
-        "churn_7d": 5,
+        "churn_7d": 3,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -544,11 +544,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "closed_48h": 2,
-        "closed_7d": 5,
+        "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -581,24 +581,6 @@
             "kind": "ticked",
             "sha": "43f7142e3661d5d62a762499e3191707e9defd46",
             "text": "[non-inference] Build a hybrid SQLite FTS5 + dense + reranker raw-log retrieval baseline on `str\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-01",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "057b14bea8cfe23fd538320942ee971827c2d7d4",
-            "text": "UTM-LB2.2 \u2014 Ingest projector events into the unified trace store (src/trace/, new EventSource fo\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-01",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "057b14bea8cfe23fd538320942ee971827c2d7d4",
-            "text": "UTM-B1-MCP-SESSION \u2014 per-session MCP launch binding. No launcher sets ORCHESTRATOR_MCP_SESSION_I\u2026",
             "window_48h": false
           }
         ],
@@ -1774,12 +1756,12 @@
       "handoff": "cpu-decode-roofline-program.md",
       "id": "INF-70",
       "inflow": {
-        "churn_48h": 5,
+        "churn_48h": 4,
         "churn_7d": 26,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 4,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1788,7 +1770,7 @@
           "ticked": 21,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
+        "closed_48h": 3,
         "closed_7d": 21,
         "followup_48h": 0,
         "followup_7d": 3,
@@ -1840,7 +1822,7 @@
             "kind": "ticked",
             "sha": "5ac5366d0c6ad64c8702ab5e79939af218bbd7da",
             "text": "[inference] If the determinism probe confirms nth-dependent bytes, prototype an nth-independent \u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-06",
@@ -2901,22 +2883,22 @@
       "handoff": "amd-upstream-contribution.md",
       "id": "INF-88",
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 3,
+        "churn_48h": 2,
+        "churn_7d": 4,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 3,
+        "closed_48h": 2,
+        "closed_7d": 4,
         "followup_48h": 1,
         "followup_7d": 30,
         "intake_48h": 0,
@@ -2924,6 +2906,15 @@
         "open_followup_backed": 26,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": "AMD-UP-CPU-BASE-1",
+            "kind": "ticked",
+            "sha": "87b58c803995a679a779a01f6313a4ad54629876",
+            "text": "[inference] Run paired `P-UPSTREAM-CPU-1` unmodified-upstream CPU baseline (`origin/master@0a590\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
