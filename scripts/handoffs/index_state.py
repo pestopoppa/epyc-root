@@ -459,6 +459,7 @@ def scan_handoff(path: Path) -> dict:
         return per[key]
 
     open_n = closed_n = guarded_n = blocked_n = frozen_n = 0
+    refused: dict[str, str] = {}                 # line -> "operator" | "dep": why classify() refused it
     lines = path.read_text(encoding="utf-8", errors="replace").split("\n")
     for lineno, state, body, head in brc._boxes(path):
         std = _box_std_state(lines, lineno)
@@ -488,6 +489,8 @@ def scan_handoff(path: Path) -> dict:
         else:
             blocked_n += 1
             kind = "blocked"
+        if code != 0:
+            refused[str(lineno)] = "operator" if any("DECLARES ITS OWNER" in r for r in reasons) else "dep"
         if b is not None:
             b[kind] += 1
     out = {"open": open_n, "closed": closed_n,
@@ -495,6 +498,8 @@ def scan_handoff(path: Path) -> dict:
            "total": open_n + closed_n + guarded_n + blocked_n + frozen_n}
     if frozen_n:
         out["frozen"] = frozen_n
+    if refused:
+        out["refused"] = refused
     if sections:
         for sec in sections:                     # declared tracks appear even when empty
             if sec["name"] not in per:
@@ -1241,6 +1246,111 @@ def derive_readiness(nodes: list[dict], edges: list[dict],
     return counts
 
 
+GATE_BUCKETS = ("actionable", "inference_gated", "operator_gated", "dep_blocked")
+# Explicit markers only: bracket tags, shouted words, or a leading word. Plain prose ("blocked GEMM") never counts.
+_HELD_MARK = re.compile(r"(?i:\[(?:blocked|deferred|parked|hold|on[- ]hold)\b[^\]]*\])|"
+                        r"\b(?:BLOCKED|DEFERRED|PARKED|ON HOLD|HELD)\b")
+_OPERATOR_MARK = re.compile(r"(?i:\[(?:operator|hitl|hil)\b[^\]]*\]|\bcolab\b|\boff-host\b|"
+                            r"stack[- ]change (?:approval|gate|sign-?off))|\b(?:HITL|HIL|D9)\b")
+_HARDWARE_MARK = re.compile(r"(?i:\[(?:mi210|gpu|cpu[- ]bench)\b[^\]]*\]|\bsoak(?:ing)?\b|"
+                            r"\b(?:needs|requires|gated on|waits? (?:on|for)|blocked on)\b[^.;\n]{0,40}?"
+                            r"(?:\bMI210\b|\bGPU\b|CPU[- ]bench|llama-server|quiet host|whole[- ]host))")
+
+
+def gate_bucket(text: str, rec: dict | None = None, refused: str | None = None) -> str:
+    """The ONE primary bucket of an open box: dep_blocked -> operator_gated -> inference_gated -> actionable.
+
+    `text` is the box's own block, `rec` its `.box-index.json` record, `refused` why `classify()` refused it.
+    "actionable" means no known blocker; it is NOT the dispatcher predicate (`box_index.skip_reason`), which
+    also refuses boxes for form (lint, outside `### Backlog`, needs-owner)."""
+    rec = rec or {}
+    cls = rec.get("class")
+    if cls is None:
+        tag = re.search(r"\[(non-inference|inference|operator-decision|blocked-external)\]", text)
+        cls = tag.group(1) if tag else ("inference" if _l1.INFER.search(text) else "non-inference")
+    if (rec.get("gate_open") or rec.get("gate_unknown") or rec.get("holds") or rec.get("inputs_missing")
+            or refused == "dep" or cls == "blocked-external" or _HELD_MARK.search(text)):
+        return "dep_blocked"
+    if (refused == "operator" or cls == "operator-decision" or _l1.OPER.search(text)
+            or _OPERATOR_MARK.search(text)):
+        return "operator_gated"
+    if cls == "inference" or ("[non-inference]" not in text and _HARDWARE_MARK.search(text)):
+        return "inference_gated"
+    return "actionable"
+
+
+def effective_readiness(node: dict) -> str:
+    """Honest handoff-level verdict from `gate_breakdown` plus the handoff-level blockers."""
+    gb = node["gate_breakdown"]
+    if node.get("open", 0) == 0:
+        return "clear"
+    if node.get("blocked_by") or node.get("state") == "blocked" or gb["dep_blocked"] == node["open"]:
+        return "blocked"
+    if gb["actionable"]:
+        return "actionable"
+    return "inference_only" if gb["inference_gated"] else "operator_gated"
+
+
+def derive_gate_breakdown(nodes: list[dict], state: dict, records: dict, paths: dict) -> None:
+    """Stamp `gate_breakdown`, `actionable_open`, `effective_readiness` on every node (after derive_readiness).
+
+    Walks exactly the boxes `scan_handoff` counts into `open`, so the buckets sum to `node["open"]`. A box the
+    state counts but the file no longer yields lands in dep_blocked: unknown is never claimed actionable."""
+    for n in nodes:
+        gb = dict.fromkeys(GATE_BUCKETS, 0)
+        path = paths.get(n["handoff"]) if n.get("handoff") else None
+        if path is not None:
+            lines = path.read_text(encoding="utf-8", errors="replace").split("\n")
+            refused = state["handoffs"].get(n["handoff"], {}).get("refused", {})
+            blocked_tracks = [t for t in n.get("tracks") or () if t.get("readiness") == "blocked"]
+            sections = scan_tracks(path) if blocked_tracks else []
+            names = {t["name"] for t in blocked_tracks}
+            for lineno, mark, body, _head in brc._boxes(path):
+                std = _box_std_state(lines, lineno)
+                if mark == "x" or std in ("rollup", "frozen") or _ROLLUP.search(body):
+                    continue
+                sec = next((t for t in sections if t["line"] < lineno <= t["end"]), None)
+                if n.get("state") == "blocked" or (names and (sec["name"] if sec else UNTRACKED) in names):
+                    gb["dep_blocked"] += 1
+                    continue
+                text = _l1.own_block(lines, lineno - 1)[0] if _l1.CHECKBOX.match(lines[lineno - 1]) else body
+                gb[gate_bucket(text, records.get((n["handoff"], lineno)), refused.get(str(lineno)))] += 1
+        gb["dep_blocked"] += max(0, n.get("open", 0) - sum(gb.values()))
+        n["gate_breakdown"] = gb
+        n["actionable_open"] = gb["actionable"]
+        n["effective_readiness"] = effective_readiness(n)
+
+
+def box_gate_edges(nodes: list[dict], records: dict, dep_edges: list[dict]) -> list[dict]:
+    """Cross-handoff edges from UNRESOLVED box-level `gate:` refs (box id, row id or `ROW#track`).
+
+    Same direction as `dep`: `from` waits on `to`. A pair that already has a `dep` edge is not repeated, and a
+    resolved gate draws nothing. These never feed `readiness`: only some boxes of `from` are gated."""
+    by_handoff = {n["handoff"]: n["id"] for n in nodes if n.get("handoff")}
+    ids = {n["id"]: n for n in nodes}
+    box_home: dict[str, set[str]] = defaultdict(set)
+    for (name, _line), r in records.items():
+        if r.get("id") and r.get("state") != "done" and name in by_handoff:
+            box_home[r["id"]].add(by_handoff[name])
+    have = {(e["from"], e["to"]) for e in dep_edges if e["kind"] == "dep"}
+    found: set[tuple[str, str]] = set()
+    for (name, _line), r in records.items():
+        src = by_handoff.get(name)
+        if not src or r.get("state") in ("done", "frozen", "rollup") or not r.get("gate_open"):
+            continue
+        for ref in r.get("gate") or ():
+            row, sep, track = ref.partition("#")
+            if row in ids:
+                scope = ids[row]
+                if sep:
+                    scope = next((t for t in scope.get("tracks") or () if t["name"].lower() == track.lower()), {})
+                targets = {row} if scope.get("open", 0) > 0 else set()
+            else:
+                targets = box_home.get(ref, set())
+            found.update((src, dst) for dst in targets if dst != src and (src, dst) not in have)
+    return [{"from": a, "to": b, "kind": "box_gate"} for a, b in sorted(found)]
+
+
 def _campaign_tiers(nodes: list[dict], text: str) -> dict[str, int]:
     """Campaign membership per row id: 2 = named in the NEWEST block of
     CURRENT-CAMPAIGN.md, 1 = named in an older block, 0 = not named. A row is "named" when
@@ -1498,6 +1608,9 @@ def build_graph(state: dict) -> dict:
         edges.append({"from": src, "to": dst, "kind": "ref", "weight": weight})
 
     readiness = derive_readiness(nodes, edges, state.get("gate_tasks"))
+    records = {(Path(r["file"]).name, r["line"]): r for r in box_index_doc(state)["boxes"].values()}
+    derive_gate_breakdown(nodes, state, records, paths)
+    edges.extend(box_gate_edges(nodes, records, edges))
     try:
         campaign_text = (ACTIVE / "CURRENT-CAMPAIGN.md").read_text(encoding="utf-8", errors="replace")
     except OSError:
@@ -1516,6 +1629,14 @@ def build_graph(state: dict) -> dict:
         "edge_kinds": {
             "dep": "hand-authored Deps column — semantic: blocked on",
             "ref": "derived: this handoff's markdown links to that one — no dependency claim",
+            "box_gate": "derived: an open box in `from` has an unresolved `gate:` ref into `to` — partial block",
+        },
+        "effective_readiness_values": {
+            "actionable": "at least one open box with no known blocker, and no handoff-level blocker",
+            "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
+            "operator_gated": "no actionable or inference box; waits on the operator / off-host",
+            "blocked": "handoff-level blocker, or every open box is gated / held",
+            "clear": "no open box",
         },
         "readiness_values": {
             "ready": "open work and no `dep` target that still has open work — dispatchable now",

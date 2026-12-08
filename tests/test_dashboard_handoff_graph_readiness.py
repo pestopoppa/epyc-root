@@ -307,7 +307,6 @@ class TopologyAndInflowRadarContract(unittest.TestCase):
         for needle in (
             'id="topo-radar-pane"',
             'id="topo-dag-svg"',
-            'id="topo-indep-grid"',
             'id="topo-inspector"',
             "function renderTopoRadar(",
             "Research Intake Funnel",
@@ -315,6 +314,19 @@ class TopologyAndInflowRadarContract(unittest.TestCase):
             "Top Research-Intake Targets",
             "Top Task Follow-Up Sinks",
         ):
+            self.assertIn(needle, html)
+
+    def test_every_track_folds_into_the_radar_svg_with_honest_status(self):
+        html = _PAGE.read_text(encoding="utf-8")
+        for gone in ("topo-indep", "Independent Parallel Tracks", "topo-tile", 'rBadgeTxt = "ready"'):
+            self.assertNotIn(gone, html)
+        body = html[html.index("function renderTopoRadar("):html.index("function renderTopoInspector(")]
+        for needle in ("soloNodes", "g.nodes.forEach(n=>{\n    const p = pos[n.id]", "topoStatus(n)",
+                       "topoGateLine(n)", 'e.kind==="box_gate"', 'spot === "act"'):
+            self.assertIn(needle, body)
+        self.assertNotIn("dagNodes.forEach(n=>{\n    const p = pos", body)
+        for needle in ('data-tspot="act"', "n.effective_readiness", "n.gate_breakdown.dep_blocked",
+                       "unblocked", "inf-only", "op-gated", "blocked/hold"):
             self.assertIn(needle, html)
 
 

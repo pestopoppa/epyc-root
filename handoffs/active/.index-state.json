@@ -655,6 +655,9 @@
         "candidate": false,
         "evidence": null
       },
+      "refused": {
+        "411": "operator"
+      },
       "row_id": "RTG-02",
       "state": "active",
       "total": 406
@@ -777,7 +780,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 10,
-        "churn_7d": 28,
+        "churn_7d": 24,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
@@ -787,11 +790,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 8,
-          "ticked": 17,
+          "ticked": 13,
           "transferred_folded": 3
         },
         "closed_48h": 8,
-        "closed_7d": 17,
+        "closed_7d": 13,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 0,
@@ -1237,7 +1240,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 7,
-        "churn_7d": 40,
+        "churn_7d": 39,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
@@ -1247,11 +1250,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 6,
-          "ticked": 34,
+          "ticked": 33,
           "transferred_folded": 0
         },
         "closed_48h": 6,
-        "closed_7d": 34,
+        "closed_7d": 33,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 5,
@@ -1618,7 +1621,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 8,
-        "churn_7d": 53,
+        "churn_7d": 52,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
@@ -1628,11 +1631,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 48,
+          "ticked": 47,
           "transferred_folded": 0
         },
         "closed_48h": 7,
-        "closed_7d": 48,
+        "closed_7d": 47,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 6,
@@ -1945,6 +1948,9 @@
         "candidate": false,
         "evidence": null
       },
+      "refused": {
+        "260": "dep"
+      },
       "row_id": "EVL-14",
       "state": "active",
       "total": 296
@@ -2159,6 +2165,9 @@
         "blocker": "open-tasks",
         "candidate": false,
         "evidence": null
+      },
+      "refused": {
+        "417": "dep"
       },
       "row_id": "UFH-01",
       "state": "active",
@@ -2608,6 +2617,10 @@
         "candidate": false,
         "evidence": null
       },
+      "refused": {
+        "249": "operator",
+        "488": "operator"
+      },
       "row_id": "RTG-58",
       "state": "active",
       "total": 570
@@ -2960,6 +2973,9 @@
         "candidate": false,
         "evidence": null
       },
+      "refused": {
+        "335": "dep"
+      },
       "row_id": "EVL-10",
       "state": "active",
       "total": 184
@@ -3135,6 +3151,9 @@
         "blocker": "open-tasks",
         "candidate": false,
         "evidence": null
+      },
+      "refused": {
+        "344": "operator"
       },
       "row_id": "EVL-02",
       "state": "active",
@@ -3638,22 +3657,22 @@
       "closed_in_file": 52,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 22,
-        "churn_7d": 50,
+        "churn_48h": 23,
+        "churn_7d": 51,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 12,
+          "ticked": 13,
           "transferred_folded": 5
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 8,
-          "ticked": 37,
+          "ticked": 38,
           "transferred_folded": 5
         },
-        "closed_48h": 12,
-        "closed_7d": 37,
+        "closed_48h": 13,
+        "closed_7d": 38,
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 16,
@@ -3661,6 +3680,15 @@
         "open_followup_backed": 3,
         "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": "SPEC-WIDTH-468-AND-DETREND-PROBE-1",
+            "kind": "ticked",
+            "sha": "5a33b2545b3373ce4bbfabe70918dc132312aa1f",
+            "text": "[inference] Run a bounded MI210 verify-width {4, 6, 8} plateau probe anchored on the verified mm\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": "handoffs/active/colab-training-program.md",
@@ -3722,15 +3750,6 @@
             "kind": "ticked",
             "sha": "d4f9635cdf4afc756aa64dfecc45526701d9d47a",
             "text": "[non-inference] Replay retained frontdoor coding and research traces offline on Zen 5 comparing \u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": "SPEC-GRAM-DSPARK",
-            "kind": "ticked",
-            "sha": "df81c7f4d00e0bb83a31fe61e8a8630552fa5710",
-            "text": "[inference] SPEC-GRAM.1 part (2), draft-dspark arm: same JSON-schema request class, driver and P\u2026",
             "window_48h": true
           }
         ],
@@ -3928,6 +3947,10 @@
         "blocker": "open-tasks",
         "candidate": false,
         "evidence": null
+      },
+      "refused": {
+        "176": "dep",
+        "38": "dep"
       },
       "row_id": "INF-79",
       "state": "active",
