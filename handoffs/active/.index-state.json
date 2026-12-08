@@ -3776,22 +3776,22 @@
       "closed_in_file": 18,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 16,
+        "churn_48h": 1,
+        "churn_7d": 17,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 16,
+          "ticked": 17,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 16,
+        "closed_48h": 1,
+        "closed_7d": 17,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -3799,6 +3799,15 @@
         "open_followup_backed": 28,
         "open_intake_backed": 16,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "2064bfff2e80e55e12da83758add6e0f42a29106",
+            "text": "S-18 \u2014 measure Qwen3-VL-30B on CPU the first time it is started (STACKCHG-DFLASH2 PACKAGE \u00a77.4 M\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-04",
             "dest": null,
@@ -3861,21 +3870,12 @@
             "sha": "630b243979e64bcd5370d023b9d57bf5af6f84a4",
             "text": "CS-22 \u2014 add VAD and turn detection.",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-01",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "285bb7ff686036ddcdf0105de9acdf7cce3ab7ae",
-            "text": "CS-24 \u2014 implement the D5 routing policy in the controller and measure it. Options:",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
         "recent_intakes": []
       },
-      "last_advanced": "2026-12-04",
+      "last_advanced": "2026-12-08",
       "open": 42,
       "owner_index": "inference-research-index.md",
       "prune": {

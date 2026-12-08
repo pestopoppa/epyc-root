@@ -158,25 +158,25 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-08T05:13:22Z",
-  "head_sha": "8bb6f6c0e9c38491203977fc6108c964d6d7ea2b",
+  "generated_at": "2026-12-08T05:15:27Z",
+  "head_sha": "2064bfff2e80e55e12da83758add6e0f42a29106",
   "inflow_summary": {
-    "churn_48h": 119,
-    "churn_7d": 800,
+    "churn_48h": 120,
+    "churn_7d": 801,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 14,
-      "ticked": 105,
+      "ticked": 106,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 125,
-      "ticked": 632,
+      "ticked": 633,
       "transferred_folded": 43
     },
-    "closed_48h": 105,
-    "closed_7d": 632,
+    "closed_48h": 106,
+    "closed_7d": 633,
     "followup_48h": 1,
     "followup_7d": 83,
     "intake_48h": 55,
@@ -2183,7 +2183,7 @@
       "track": "deepseek v41 flash evaluation"
     },
     {
-      "age_days": 4,
+      "age_days": 0,
       "archived_closed": 121,
       "blocked": 2,
       "blocked_by": [],
@@ -2195,22 +2195,22 @@
       "handoff": "speech-and-multimodal.md",
       "id": "INF-79",
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 16,
+        "churn_48h": 1,
+        "churn_7d": 17,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 16,
+          "ticked": 17,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 16,
+        "closed_48h": 1,
+        "closed_7d": 17,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -2218,6 +2218,15 @@
         "open_followup_backed": 28,
         "open_intake_backed": 16,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "2064bfff2e80e55e12da83758add6e0f42a29106",
+            "text": "S-18 \u2014 measure Qwen3-VL-30B on CPU the first time it is started (STACKCHG-DFLASH2 PACKAGE \u00a77.4 M\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-04",
             "dest": null,
@@ -2280,21 +2289,12 @@
             "sha": "630b243979e64bcd5370d023b9d57bf5af6f84a4",
             "text": "CS-22 \u2014 add VAD and turn detection.",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-01",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "285bb7ff686036ddcdf0105de9acdf7cce3ab7ae",
-            "text": "CS-24 \u2014 implement the D5 routing policy in the controller and measure it. Options:",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
         "recent_intakes": []
       },
-      "last_advanced": "2026-12-04",
+      "last_advanced": "2026-12-08",
       "next_action": "Run live STT5 FLEURS/MUSAN/AA arms (offline WER scorer qualified), STT3 whisper acceptance & STT7 predictions",
       "open": 44,
       "priority": 0.948,
