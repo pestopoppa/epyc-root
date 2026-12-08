@@ -188,8 +188,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-08T19:53:23Z",
-  "head_sha": "842d35f67c21947d7b84a306fde258aee249ea72",
+  "generated_at": "2026-12-08T19:58:20Z",
+  "head_sha": "4c5773c6dba1372a79757aa1fb80581fa437e548",
   "inflow_summary": {
     "churn_48h": 184,
     "churn_7d": 648,
@@ -209,7 +209,7 @@
     "closed_7d": 478,
     "followup_48h": 2,
     "followup_7d": 83,
-    "intake_48h": 43,
+    "intake_48h": 41,
     "intake_7d": 139,
     "retired_churn_48h": [],
     "retired_churn_7d": [
@@ -4026,7 +4026,7 @@
         "closed_7d": 39,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 2,
+        "intake_48h": 0,
         "intake_7d": 6,
         "open_followup_backed": 17,
         "open_intake_backed": 0,
@@ -4113,7 +4113,7 @@
             "title": "[non-inference] Make the box lint resolve epyc-root paths against the checkout it runs in: `scri\u2026",
             "ts": "2026-12-06T19:54:16+00:00",
             "via": "wrap-up 2026-12-06 (intake Dec 5+6): GPU traces secured ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-06",
@@ -4125,7 +4125,7 @@
             "title": "[non-inference] Re-fetch the sources behind the intake-3574 to intake-3627 claim anchors into th\u2026",
             "ts": "2026-12-06T19:54:16+00:00",
             "via": "wrap-up 2026-12-06 (intake Dec 5+6): GPU traces secured ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-06",

@@ -1574,7 +1574,7 @@
         "closed_7d": 39,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 2,
+        "intake_48h": 0,
         "intake_7d": 6,
         "open_followup_backed": 17,
         "open_intake_backed": 0,
@@ -1661,7 +1661,7 @@
             "title": "[non-inference] Make the box lint resolve epyc-root paths against the checkout it runs in: `scri\u2026",
             "ts": "2026-12-06T19:54:16+00:00",
             "via": "wrap-up 2026-12-06 (intake Dec 5+6): GPU traces secured ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-06",
@@ -1673,7 +1673,7 @@
             "title": "[non-inference] Re-fetch the sources behind the intake-3574 to intake-3627 claim anchors into th\u2026",
             "ts": "2026-12-06T19:54:16+00:00",
             "via": "wrap-up 2026-12-06 (intake Dec 5+6): GPU traces secured ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-06",
