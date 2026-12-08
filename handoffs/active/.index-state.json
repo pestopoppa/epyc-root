@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 12,
       "oldest_advance": "2026-12-03",
-      "open": 183
+      "open": 182
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -1497,7 +1497,7 @@
             "id": "C24-CPUSHARE-IDLE-GAP-AND-SYNC-PROBE-1",
             "intakes": [],
             "title": "[inference] Add a CPU idle-gap control and host-device sync-overhead timing break-out to C24-MOE\u2026",
-            "ts": "2026-12-08T10:20:45+00:00",
+            "ts": "2026-12-08T10:21:46+00:00",
             "via": "research-intake(dec8-2026): Stage 4 filing \u2014 24 boxes/br",
             "window_48h": true
           },
@@ -1849,7 +1849,7 @@
             "id": "EVL14-SKILL-AB-SIMPLE-REWRITE-CONTROL-1",
             "intakes": [],
             "title": "[non-inference] Require paired no-skill, original-skill, and simple-rewrite baselines plus held-\u2026",
-            "ts": "2026-12-08T10:20:45+00:00",
+            "ts": "2026-12-08T10:21:46+00:00",
             "via": "research-intake(dec8-2026): Stage 4 filing \u2014 24 boxes/br",
             "window_48h": true
           },
@@ -1858,7 +1858,7 @@
             "id": "EVL14-JUDGE-ORDER-SWAP-AUDIT-1",
             "intakes": [],
             "title": "[non-inference] Add randomized answer-order A/B swap and tie-retention checks to pairwise LLM/au\u2026",
-            "ts": "2026-12-08T10:20:45+00:00",
+            "ts": "2026-12-08T10:21:46+00:00",
             "via": "research-intake(dec8-2026): Stage 4 filing \u2014 24 boxes/br",
             "window_48h": true
           },
@@ -2268,7 +2268,7 @@
             "id": "QWEN4-LMHEAD-CS-AND-PLE-PROBE-1",
             "intakes": [],
             "title": "[inference] Run a bounded MI210 + Zen 5 feasibility screen of (a) exact Cauchy-Schwarz row-norm \u2026",
-            "ts": "2026-12-08T10:20:45+00:00",
+            "ts": "2026-12-08T10:21:46+00:00",
             "via": "research-intake(dec8-2026): Stage 4 filing \u2014 24 boxes/br",
             "window_48h": true
           },
@@ -2277,7 +2277,7 @@
             "id": "QWEN4-HC-OVERLAP-AND-ALLOC-GUARD-1",
             "intakes": [],
             "title": "[non-inference] Add adversarial regression tests covering (a) ggml-alloc HC row-write overlap ac\u2026",
-            "ts": "2026-12-08T10:20:45+00:00",
+            "ts": "2026-12-08T10:21:46+00:00",
             "via": "research-intake(dec8-2026): Stage 4 filing \u2014 24 boxes/br",
             "window_48h": true
           },
@@ -2286,7 +2286,7 @@
             "id": "KLD-LONG-HORIZON-2K-DRIFT-GATE-1",
             "intakes": [],
             "title": "[inference] Measure paired short (24-128 tok) vs long-horizon (2,048+ tok) mean/max KLD on MI210\u2026",
-            "ts": "2026-12-08T10:20:45+00:00",
+            "ts": "2026-12-08T10:21:46+00:00",
             "via": "research-intake(dec8-2026): Stage 4 filing \u2014 24 boxes/br",
             "window_48h": true
           },
@@ -2572,8 +2572,8 @@
     "long-context-program.md": {
       "archived_closed": 138,
       "blocked": 0,
-      "closed": 147,
-      "closed_in_file": 9,
+      "closed": 148,
+      "closed_in_file": 10,
       "guarded": 0,
       "inflow": {
         "churn_48h": 2,
@@ -2596,7 +2596,7 @@
         "followup_7d": 7,
         "intake_48h": 6,
         "intake_7d": 8,
-        "open_followup_backed": 30,
+        "open_followup_backed": 29,
         "open_intake_backed": 4,
         "recent_churns": [
           {
@@ -2725,7 +2725,7 @@
             "id": "KVQ-SEALKV-BLOCK-MEAN-OFFSET-PROBE-1",
             "intakes": [],
             "title": "[non-inference] Run an offline per-channel across-token block-mean offset subtraction probe on s\u2026",
-            "ts": "2026-12-08T10:20:45+00:00",
+            "ts": "2026-12-08T10:21:46+00:00",
             "via": "research-intake(dec8-2026): Stage 4 filing \u2014 24 boxes/br",
             "window_48h": true
           },
@@ -2734,7 +2734,7 @@
             "id": "INF59-LUX-KV-POOLING-OFFLINE-SCREEN-1",
             "intakes": [],
             "title": "[non-inference] Adapt Lux@797e992c2 (usable personal non-commercial code) KV pooling math on cap\u2026",
-            "ts": "2026-12-08T10:20:45+00:00",
+            "ts": "2026-12-08T10:21:46+00:00",
             "via": "research-intake(dec8-2026): Stage 4 filing \u2014 24 boxes/br",
             "window_48h": true
           },
@@ -2743,7 +2743,7 @@
             "id": "COLAB-PHOTON-KV-COMPRESSOR-27B-1",
             "intakes": [],
             "title": "[non-inference] Train a PHOTON-style learned KV compressor (using Lux@797e992c2 trainer math, ~1\u2026",
-            "ts": "2026-12-08T10:20:45+00:00",
+            "ts": "2026-12-08T10:21:46+00:00",
             "via": "research-intake(dec8-2026): Stage 4 filing \u2014 24 boxes/br",
             "window_48h": true
           },
@@ -2752,7 +2752,7 @@
             "id": "INF59-AGGREGATION-AND-NONTERM-GATE-1",
             "intakes": [],
             "title": "[non-inference] Add a multi-fact aggregation task and unfinished-episode (non-termination) rate \u2026",
-            "ts": "2026-12-08T10:20:45+00:00",
+            "ts": "2026-12-08T10:21:46+00:00",
             "via": "research-intake(dec8-2026): Stage 4 filing \u2014 24 boxes/br",
             "window_48h": true
           },
@@ -2768,7 +2768,7 @@
         ]
       },
       "last_advanced": "2026-12-08",
-      "open": 34,
+      "open": 33,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3283,7 +3283,7 @@
             "id": "HIP-Q2-0-PLACEMENT-AUDIT-1",
             "intakes": [],
             "title": "[inference] Inspect MI210 load logs on champion (184b8c9 / 4db1a4c) for GSQ-IQ3_XXS to confirm w\u2026",
-            "ts": "2026-12-08T10:20:45+00:00",
+            "ts": "2026-12-08T10:21:46+00:00",
             "via": "research-intake(dec8-2026): Stage 4 filing \u2014 24 boxes/br",
             "window_48h": true
           },
@@ -3447,7 +3447,7 @@
             "id": "OP-RESEARCH-INTAKE-DEPTH-REFINEMENTS-1",
             "intakes": [],
             "title": "[operator-decision] Operator selects which of the 4 balanced research-depth refinements to adopt\u2026",
-            "ts": "2026-12-08T10:20:45+00:00",
+            "ts": "2026-12-08T10:21:46+00:00",
             "via": "research-intake(dec8-2026): Stage 4 filing \u2014 24 boxes/br",
             "window_48h": true
           }
@@ -3576,7 +3576,7 @@
             "id": "RTG09-RM3-POOL-BEST-AND-SHUFFLE-CONTROL-1",
             "intakes": [],
             "title": "[non-inference] Add RouteMatrix's training-selected best-single-model and share-preserving shuff\u2026",
-            "ts": "2026-12-08T10:20:45+00:00",
+            "ts": "2026-12-08T10:21:46+00:00",
             "via": "research-intake(dec8-2026): Stage 4 filing \u2014 24 boxes/br",
             "window_48h": true
           },
@@ -3735,7 +3735,7 @@
             "id": "QWEN4-MTP-1207-BENCH-1",
             "intakes": [],
             "title": "[inference] Download ggml-org Qwen4-35B-A3B 1207 MTP Q8_0 (26cf4dec...) alongside the pinned pre\u2026",
-            "ts": "2026-12-08T10:20:45+00:00",
+            "ts": "2026-12-08T10:21:46+00:00",
             "via": "research-intake(dec8-2026): Stage 4 filing \u2014 24 boxes/br",
             "window_48h": true
           },
@@ -3744,7 +3744,7 @@
             "id": "QWEN4-FLASHHEAD-OFFLINE-SCREEN-1",
             "intakes": [],
             "title": "[non-inference] Run an offline draft-head cluster-containment screen on saved Qwen4 draft hidden\u2026",
-            "ts": "2026-12-08T10:20:45+00:00",
+            "ts": "2026-12-08T10:21:46+00:00",
             "via": "research-intake(dec8-2026): Stage 4 filing \u2014 24 boxes/br",
             "window_48h": true
           },
@@ -3753,7 +3753,7 @@
             "id": "SPEC-WIDTH-468-AND-DETREND-PROBE-1",
             "intakes": [],
             "title": "[inference] Run a bounded MI210 verify-width {4, 6, 8} plateau probe anchored on the verified mm\u2026",
-            "ts": "2026-12-08T10:20:45+00:00",
+            "ts": "2026-12-08T10:21:46+00:00",
             "via": "research-intake(dec8-2026): Stage 4 filing \u2014 24 boxes/br",
             "window_48h": true
           },
@@ -3762,7 +3762,7 @@
             "id": "SPEC-SPLICE-AND-BANDIT-OFFLINE-REPLAY-1",
             "intakes": [],
             "title": "[non-inference] Replay retained frontdoor coding and research traces offline on Zen 5 comparing \u2026",
-            "ts": "2026-12-08T10:20:45+00:00",
+            "ts": "2026-12-08T10:21:46+00:00",
             "via": "research-intake(dec8-2026): Stage 4 filing \u2014 24 boxes/br",
             "window_48h": true
           },
@@ -3771,7 +3771,7 @@
             "id": "OP-ABLITERATION-GLP-K1-EXCEPTION-1",
             "intakes": [],
             "title": "[operator-decision] Operator decides whether to keep Dec 7 K1 exclusion (declining runtime GLP p\u2026",
-            "ts": "2026-12-08T10:20:45+00:00",
+            "ts": "2026-12-08T10:21:46+00:00",
             "via": "research-intake(dec8-2026): Stage 4 filing \u2014 24 boxes/br",
             "window_48h": true
           }
@@ -3899,7 +3899,7 @@
             "id": "STT-TSTT-PARAKEET-ZEN5-PARITY-1",
             "intakes": [],
             "title": "[non-inference] Evaluate tstt (--quant q8 --fold-ln) with Parakeet-110M on Zen 5 CPU against loc\u2026",
-            "ts": "2026-12-08T10:20:45+00:00",
+            "ts": "2026-12-08T10:21:46+00:00",
             "via": "research-intake(dec8-2026): Stage 4 filing \u2014 24 boxes/br",
             "window_48h": true
           }

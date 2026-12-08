@@ -247,7 +247,7 @@ framing (CPU RAM, TurboQuant) is wrong for a GPU-served model.
 ## Track: triattention-kv-selection
 
 ### Backlog
-- [ ] **INF59-AGGREGATION-AND-NONTERM-GATE-1** [non-inference] Add a multi-fact aggregation task and unfinished-episode (non-termination) rate metric to the INF-59 / QSA long-context quality gate (per Jet-QSparse failure mode), and pre-register a post-EA-POOL-SCREEN whole-position MEMENTO scorer comparison.
+- [x] **INF59-AGGREGATION-AND-NONTERM-GATE-1** [non-inference] ✅ 2026-12-08 DONE (`epyc-inference-research@e0c6a7167`: `docs/design/inf59_aggregation_nonterm_and_memento_gate_20261208.md`, `scripts/benchmark/inf59_aggregation_nonterm_gate.py` [60-item multi-fact aggregation fixture, explicit unfinished-episode/non-termination rate gate, MEMENTO whole-position post-`EA-POOL-SCREEN` pre-registration validator], `tests/test_inf59_aggregation_nonterm_gate.py`; `14/14` pytest PASS, `0` ruff). [no-belief: build/landing] Add a multi-fact aggregation task and unfinished-episode (non-termination) rate metric to the INF-59 / QSA long-context quality gate (per Jet-QSparse failure mode), and pre-register a post-EA-POOL-SCREEN whole-position MEMENTO scorer comparison.
       · done when: Long-context gate spec includes aggregation accuracy + non-termination rate thresholds and unit-tested scorer hook; post-EA-POOL-SCREEN MEMENTO whole-position comparison pre-registered.
       · gate: none        · inputs: `research/deep-dives/intake-20261208-dec8/d04-sealkv-jetqsparse.md` `research/deep-dives/intake-20261208-dec8/d09-memento-ark-whitematter.md`
 
