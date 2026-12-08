@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-03",
-      "open": 159
+      "open": 158
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -3552,8 +3552,8 @@
     "speculative-decoding.md": {
       "archived_closed": 336,
       "blocked": 0,
-      "closed": 392,
-      "closed_in_file": 56,
+      "closed": 393,
+      "closed_in_file": 57,
       "guarded": 0,
       "inflow": {
         "churn_48h": 27,
@@ -3576,7 +3576,7 @@
         "followup_7d": 2,
         "intake_48h": 12,
         "intake_7d": 25,
-        "open_followup_backed": 1,
+        "open_followup_backed": 0,
         "open_intake_backed": 2,
         "recent_churns": [
           {
@@ -3721,7 +3721,7 @@
         ]
       },
       "last_advanced": "2026-12-08",
-      "open": 3,
+      "open": 2,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3739,22 +3739,22 @@
       "closed_in_file": 20,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 6,
+        "churn_48h": 3,
+        "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 6,
+        "closed_48h": 3,
+        "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -3762,6 +3762,15 @@
         "open_followup_backed": 28,
         "open_intake_backed": 15,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "08b5e4af414b65a7caa8f6099a986f49d1807b37",
+            "text": "CS-43.2 \u2014 CPU-backend A/B of upstream's single-owner compute worker (qwentts.cpp a69194f) agains\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,

@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-08T20:29:04Z",
-  "head_sha": "d245acb2838fdfa51d1b72c46b01257ba4634d57",
+  "generated_at": "2026-12-08T20:37:04Z",
+  "head_sha": "08b5e4af414b65a7caa8f6099a986f49d1807b37",
   "inflow_summary": {
-    "churn_48h": 179,
-    "churn_7d": 649,
+    "churn_48h": 180,
+    "churn_7d": 650,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 20,
-      "ticked": 153,
+      "ticked": 154,
       "transferred_folded": 6
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 121,
-      "ticked": 479,
+      "ticked": 480,
       "transferred_folded": 49
     },
-    "closed_48h": 153,
-    "closed_7d": 479,
+    "closed_48h": 154,
+    "closed_7d": 480,
     "followup_48h": 2,
     "followup_7d": 83,
     "intake_48h": 41,
@@ -1107,15 +1107,15 @@
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 392,
-      "closed_in_file": 56,
-      "dispatchable": 3,
+      "closed": 393,
+      "closed_in_file": 57,
+      "dispatchable": 2,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 1,
-        "inference_gated": 2,
+        "inference_gated": 1,
         "operator_gated": 0
       },
       "guarded": 0,
@@ -1142,7 +1142,7 @@
         "followup_7d": 2,
         "intake_48h": 12,
         "intake_7d": 25,
-        "open_followup_backed": 1,
+        "open_followup_backed": 0,
         "open_intake_backed": 2,
         "recent_churns": [
           {
@@ -1288,7 +1288,7 @@
       },
       "last_advanced": "2026-12-08",
       "next_action": "S2: run approved 27B target-precision control (then delete BF16) & SPEC-GRAM-DSPARK; S1/S2: fix CAFE-4 tol & DF2-EXL3 serving",
-      "open": 3,
+      "open": 2,
       "priority": 0.9769,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-gnx-r2-nativeproof-20261026: harness fix: original native read-onl",
@@ -2241,22 +2241,22 @@
       "handoff": "speech-and-multimodal.md",
       "id": "INF-79",
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 6,
+        "churn_48h": 3,
+        "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 6,
+        "closed_48h": 3,
+        "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -2264,6 +2264,15 @@
         "open_followup_backed": 28,
         "open_intake_backed": 15,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "08b5e4af414b65a7caa8f6099a986f49d1807b37",
+            "text": "CS-43.2 \u2014 CPU-backend A/B of upstream's single-owner compute worker (qwentts.cpp a69194f) agains\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
