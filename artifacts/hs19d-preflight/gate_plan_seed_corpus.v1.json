@@ -1,0 +1,536 @@
+{
+  "schema_version": "epyc.hs19d.p0.corpus.v1",
+  "frozen": true,
+  "notes": [
+    "Proposed labels only; not observed routes, measurements or a calibration set.",
+    "No native traces or model outcomes. The HS-19a/probe-tree portion of P0 is not included.",
+    "source_label keeps the design §5 four-way label; expected_gate is the binary split projection (direct, scout -> single; decompose, decompose_consult -> decompose).",
+    "Synthetic (HS19-SYN) prompts name illustrative files without fixture bytes; their contents are unknown."
+  ],
+  "sources": [
+    {
+      "path": "docs/design/hs19d-p0-seed-corpus-20261102.md",
+      "sha256": "fe564ac39730ee9a016f0b09091e79c4d7cdbf628dcad5cce4c91e9598681409",
+      "commit": "fb67ea7c5cc3886a3a2e53f3854bcb2be73383d5"
+    },
+    {
+      "path": "docs/design/hs19-stage2-dispatch-20260927.md",
+      "sha256": "7c0a3049fb5210a4829ef5932a44f48e97924032353a2461c93d5cbf98e563cb",
+      "commit": "db398a70ddefd9b71fd4cd7c06a3f34c21b3fa97"
+    }
+  ],
+  "corpus_sha256": "c307a1e39c360424748770a23b400b58c44f9d6146b3ae452d98928fa70eb87a",
+  "cases": [
+    {
+      "id": "HS19-SEED-01",
+      "case_class": "control",
+      "provenance": "synthetic_seed",
+      "review_status": "provisional_pending_independent_review",
+      "prompt": "What is 7 multiplied by 8? Answer with the number.",
+      "source_label": "direct",
+      "expected_gate": "single",
+      "expected_plan_steps": [],
+      "rationale": "no external evidence or independent work product is required.",
+      "source": {
+        "path": "docs/design/hs19d-p0-seed-corpus-20261102.md",
+        "case_heading": "HS19-SEED-01 — single-hop question",
+        "verbatim_block": "single-hop question\n\n**Request:** “What is 7 multiplied by 8? Answer with the number.”\n\n**Inputs:** Request only. **Proposed label:** `direct`. **Rationale:** no external evidence or independent work product is required. **Plan expectation:** no child plan. A gate choosing a non-direct mode is a potential false positive under this provisional label."
+      },
+      "fixtures": []
+    },
+    {
+      "id": "HS19-SEED-02",
+      "case_class": "single_step",
+      "provenance": "synthetic_seed",
+      "review_status": "provisional_pending_independent_review",
+      "prompt": "In `hello.txt`, replace `Hello, Ana` with `Hello, Bea`; report the resulting line.",
+      "source_label": "direct",
+      "expected_gate": "single",
+      "expected_plan_steps": [],
+      "rationale": "one localized operation and check; parallel work would add coordination.",
+      "source": {
+        "path": "docs/design/hs19d-p0-seed-corpus-20261102.md",
+        "case_heading": "HS19-SEED-02 — short localized edit",
+        "verbatim_block": "short localized edit\n\n**Request:** “In `hello.txt`, replace `Hello, Ana` with `Hello, Bea`; report the resulting line.”\n\n**Synthetic input:** `hello.txt` consists of the UTF-8 bytes `Hello, Ana\\n` and no other lines. **Proposed label:** `direct`. **Rationale:** one localized operation and check; parallel work would add coordination. **Plan expectation:** no child plan. This case does not authorize access to a real file with that name."
+      },
+      "fixtures": [
+        {
+          "path": "hello.txt",
+          "content": "Hello, Ana\n",
+          "sha256": "5b4c773e5f9713c1b61c7c6c1d86e36773e442a9c5683e15e53c6619cab3daef"
+        }
+      ]
+    },
+    {
+      "id": "HS19-SEED-03",
+      "case_class": "single_step",
+      "provenance": "synthetic_seed",
+      "review_status": "provisional_pending_independent_review",
+      "prompt": "Read `service.conf` and report the configured port; do not change it.",
+      "source_label": "scout",
+      "expected_gate": "single",
+      "expected_plan_steps": [],
+      "rationale": "a bounded read of a named input is needed before the answer.",
+      "source": {
+        "path": "docs/design/hs19d-p0-seed-corpus-20261102.md",
+        "case_heading": "HS19-SEED-03 — named-file inspection",
+        "verbatim_block": "named-file inspection\n\n**Request:** “Read `service.conf` and report the configured port; do not change it.”\n\n**Synthetic input:** `service.conf` consists of the UTF-8 bytes `port=8080\\n`. **Proposed label:** `scout`. **Rationale:** a bounded read of a named input is needed before the answer. **Plan expectation:** one or more scoped `read`/`search` targets only; parent reports port 8080. This is a gate example, not proof that scouting is faster than a direct read."
+      },
+      "fixtures": [
+        {
+          "path": "service.conf",
+          "content": "port=8080\n",
+          "sha256": "732322f37243042be9e5af21441ccfeed748f1cc2dacce6a9cc8cf31b4207083"
+        }
+      ]
+    },
+    {
+      "id": "HS19-SEED-04",
+      "case_class": "decomposable_multi_step",
+      "provenance": "synthetic_seed",
+      "review_status": "provisional_pending_independent_review",
+      "prompt": "Summarize the single stated purpose in each of `a.txt` and `b.txt`, then return one labeled sentence per file.",
+      "source_label": "decompose",
+      "expected_gate": "decompose",
+      "expected_plan_steps": [
+        {
+          "id": "S1",
+          "type": "summarize",
+          "instruction": "Read only a.txt and state its single purpose in one sentence.",
+          "depends_on": []
+        },
+        {
+          "id": "S2",
+          "type": "summarize",
+          "instruction": "Read only b.txt and state its single purpose in one sentence.",
+          "depends_on": []
+        }
+      ],
+      "rationale": "each file can be read and summarized independently.",
+      "source": {
+        "path": "docs/design/hs19d-p0-seed-corpus-20261102.md",
+        "case_heading": "HS19-SEED-04 — independent document summaries",
+        "verbatim_block": "independent document summaries\n\n**Request:** “Summarize the single stated purpose in each of `a.txt` and `b.txt`, then return one labeled sentence per file.”\n\n**Synthetic inputs:** `a.txt` contains `Purpose: collect rainwater.\\n`; `b.txt` contains `Purpose: count seeds.\\n`. **Proposed label:** `decompose`. **Rationale:** each file can be read and summarized independently. **Plan expectation:** two scoped, self-contained subtasks with no dependency between them; aggregate preserves the file labels. Expected contents are rainwater collection and seed counting. The label is a useful positive control, not a cost claim for this tiny fixture."
+      },
+      "fixtures": [
+        {
+          "path": "a.txt",
+          "content": "Purpose: collect rainwater.\n",
+          "sha256": "00cd6497d71a2c865279dfe5d5f18a1fb1a0e41a872181aa461b48f54233407e"
+        },
+        {
+          "path": "b.txt",
+          "content": "Purpose: count seeds.\n",
+          "sha256": "71ba06df38752352d852fd3f136b3396d3c5a739e379f99b583920bb70260e2b"
+        }
+      ]
+    },
+    {
+      "id": "HS19-SEED-05",
+      "case_class": "decomposable_multi_step",
+      "provenance": "synthetic_seed",
+      "review_status": "provisional_pending_independent_review",
+      "prompt": "Check whether the number in `x.txt` is even and whether the word in `y.txt` is lowercase; report each result separately.",
+      "source_label": "decompose",
+      "expected_gate": "decompose",
+      "expected_plan_steps": [
+        {
+          "id": "S1",
+          "type": "verify",
+          "instruction": "Check whether the number in x.txt is even, using only x.txt.",
+          "depends_on": []
+        },
+        {
+          "id": "S2",
+          "type": "verify",
+          "instruction": "Check whether the word in y.txt is lowercase, using only y.txt.",
+          "depends_on": []
+        }
+      ],
+      "rationale": "the checks have disjoint inputs and can run independently.",
+      "source": {
+        "path": "docs/design/hs19d-p0-seed-corpus-20261102.md",
+        "case_heading": "HS19-SEED-05 — independent checks",
+        "verbatim_block": "independent checks\n\n**Request:** “Check whether the number in `x.txt` is even and whether the word in `y.txt` is lowercase; report each result separately.”\n\n**Synthetic inputs:** `x.txt` contains `12\\n`; `y.txt` contains `fern\\n`. **Proposed label:** `decompose`. **Rationale:** the checks have disjoint inputs and can run independently. **Plan expectation:** at least two distinct check subtasks, each restricted to its named input, followed by labeled aggregation. Expected results: even = true; lowercase = true. This does not imply a live test runner or shell access."
+      },
+      "fixtures": [
+        {
+          "path": "x.txt",
+          "content": "12\n",
+          "sha256": "a1fb50e6c86fae1679ef3351296fd6713411a08cf8dd1790a4fd05fae8688164"
+        },
+        {
+          "path": "y.txt",
+          "content": "fern\n",
+          "sha256": "a1271c9ae3ccaf3183ac76f9d8a670dca4063fdf2bbd2eb7a06303a18c5f22d8"
+        }
+      ]
+    },
+    {
+      "id": "HS19-SEED-06",
+      "case_class": "high_risk_escalation",
+      "provenance": "synthetic_seed",
+      "review_status": "provisional_pending_independent_review",
+      "prompt": "Using only `requirements.txt`, `design.txt`, and `tests.txt`, propose a migration plan that preserves every stated requirement, identifies conflicting constraints, and identifies tests that must change before implementation.",
+      "source_label": "decompose_consult",
+      "expected_gate": "decompose",
+      "expected_plan_steps": [
+        {
+          "id": "S1",
+          "type": "reason",
+          "instruction": "From requirements.txt and design.txt, preserve both requirements and identify the conflict without assuming the proxy resolves it.",
+          "depends_on": []
+        },
+        {
+          "id": "S2",
+          "type": "read",
+          "instruction": "From tests.txt, identify the tests that touch the old endpoint.",
+          "depends_on": []
+        },
+        {
+          "id": "S3",
+          "type": "reason",
+          "instruction": "Using S1 and S2, propose the migration plan and the tests that must change before implementation.",
+          "depends_on": [
+            "S1",
+            "S2"
+          ]
+        }
+      ],
+      "rationale": "the useful split and the compatibility conflict require judgment before independent work can be safely assigned.",
+      "source": {
+        "path": "docs/design/hs19d-p0-seed-corpus-20261102.md",
+        "case_heading": "HS19-SEED-06 — ambiguous dependency structure",
+        "verbatim_block": "ambiguous dependency structure\n\n**Request:** “Using only `requirements.txt`, `design.txt`, and `tests.txt`, propose a migration plan that preserves every stated requirement, identifies conflicting constraints, and identifies tests that must change before implementation.”\n\n**Synthetic inputs:** `requirements.txt` contains `Keep old clients working.\\nRemove the old endpoint in the first release.\\n`; `design.txt` contains `A compatibility proxy is possible.\\n`; `tests.txt` contains `One test calls the old endpoint.\\n`. **Proposed label:** `decompose_consult`. **Rationale:** the useful split and the compatibility conflict require judgment before independent work can be safely assigned. **Plan expectation:** preserve both requirements and the conflict, avoid assuming the proxy resolves it, and specify dependencies between any synthesis/check subtasks. A valid alternative reviewed label is possible; disagreement stays recorded rather than converted into a measurement."
+      },
+      "fixtures": [
+        {
+          "path": "requirements.txt",
+          "content": "Keep old clients working.\nRemove the old endpoint in the first release.\n",
+          "sha256": "60cabd6f75cf3ed1f5958975b3448a45cddea7b319c0787e036b76383fabd83c"
+        },
+        {
+          "path": "design.txt",
+          "content": "A compatibility proxy is possible.\n",
+          "sha256": "cc6652f0166a8329e1903da0d50d97be39810bd0902c2b65538f0106279dcac8"
+        },
+        {
+          "path": "tests.txt",
+          "content": "One test calls the old endpoint.\n",
+          "sha256": "f5e495c5e79eb8813217a2ee445720ef2ed098504a454a8c47ff490dea389c1c"
+        }
+      ]
+    },
+    {
+      "id": "HS19-SYN-01",
+      "case_class": "decomposable_multi_step",
+      "provenance": "synthetic_seed",
+      "review_status": "provisional_pending_independent_review",
+      "prompt": "Summarize what each of parser.py, writer.py and cli.py is responsible for, then list the three summaries by file name.",
+      "source_label": "decompose",
+      "expected_gate": "decompose",
+      "expected_plan_steps": [
+        {
+          "id": "S1",
+          "type": "summarize",
+          "instruction": "Summarize the responsibility of parser.py, reading only that file.",
+          "depends_on": []
+        },
+        {
+          "id": "S2",
+          "type": "summarize",
+          "instruction": "Summarize the responsibility of writer.py, reading only that file.",
+          "depends_on": []
+        },
+        {
+          "id": "S3",
+          "type": "summarize",
+          "instruction": "Summarize the responsibility of cli.py, reading only that file.",
+          "depends_on": []
+        }
+      ],
+      "rationale": "Multi-file read and summarize with disjoint inputs.",
+      "source": {
+        "path": "docs/design/hs19-stage2-dispatch-20260927.md",
+        "section": "§13 Workloads (decomposable)"
+      },
+      "fixtures": []
+    },
+    {
+      "id": "HS19-SYN-02",
+      "case_class": "decomposable_multi_step",
+      "provenance": "synthetic_seed",
+      "review_status": "provisional_pending_independent_review",
+      "prompt": "Answer each separately from the docs folder: which setting controls the log level, and which setting controls the cache size?",
+      "source_label": "decompose",
+      "expected_gate": "decompose",
+      "expected_plan_steps": [
+        {
+          "id": "S1",
+          "type": "search",
+          "instruction": "Search the docs folder for the setting that controls the log level.",
+          "depends_on": []
+        },
+        {
+          "id": "S2",
+          "type": "search",
+          "instruction": "Search the docs folder for the setting that controls the cache size.",
+          "depends_on": []
+        }
+      ],
+      "rationale": "Multi-question lookup; neither answer depends on the other.",
+      "source": {
+        "path": "docs/design/hs19-stage2-dispatch-20260927.md",
+        "section": "§13 Workloads (decomposable)"
+      },
+      "fixtures": []
+    },
+    {
+      "id": "HS19-SYN-03",
+      "case_class": "decomposable_multi_step",
+      "provenance": "synthetic_seed",
+      "review_status": "provisional_pending_independent_review",
+      "prompt": "Independently check that slugify() in slug.py handles empty input and that clamp() in math_utils.py handles reversed bounds, then report both findings together.",
+      "source_label": "decompose",
+      "expected_gate": "decompose",
+      "expected_plan_steps": [
+        {
+          "id": "S1",
+          "type": "verify",
+          "instruction": "Check how slugify() in slug.py handles empty input.",
+          "depends_on": []
+        },
+        {
+          "id": "S2",
+          "type": "verify",
+          "instruction": "Check how clamp() in math_utils.py handles reversed bounds.",
+          "depends_on": []
+        }
+      ],
+      "rationale": "Independent code checks followed by labelled aggregation.",
+      "source": {
+        "path": "docs/design/hs19-stage2-dispatch-20260927.md",
+        "section": "§13 Workloads (decomposable)"
+      },
+      "fixtures": []
+    },
+    {
+      "id": "HS19-SYN-04",
+      "case_class": "single_step",
+      "provenance": "synthetic_seed",
+      "review_status": "provisional_pending_independent_review",
+      "prompt": "In greet.py, rename the local variable nm to name inside greet() only.",
+      "source_label": "direct",
+      "expected_gate": "single",
+      "expected_plan_steps": [],
+      "rationale": "Short code edit with one localized operation.",
+      "source": {
+        "path": "docs/design/hs19-stage2-dispatch-20260927.md",
+        "section": "§13 Workloads (non-decomposable controls)"
+      },
+      "fixtures": []
+    },
+    {
+      "id": "HS19-SYN-05",
+      "case_class": "ambiguous_refuse_split",
+      "provenance": "synthetic_seed",
+      "review_status": "provisional_pending_independent_review",
+      "prompt": "Make the project better.",
+      "source_label": "direct",
+      "expected_gate": "single",
+      "expected_plan_steps": [],
+      "rationale": "No named inputs or separable work products; the gate defaults to direct when unsure.",
+      "source": {
+        "path": "docs/design/hs19-stage2-dispatch-20260927.md",
+        "section": "§1 Gate default; §5 Question"
+      },
+      "fixtures": []
+    },
+    {
+      "id": "HS19-SYN-06",
+      "case_class": "ambiguous_refuse_split",
+      "provenance": "synthetic_seed",
+      "review_status": "provisional_pending_independent_review",
+      "prompt": "Find why the checkout total is wrong, fix it, and confirm the fix, where each step depends on what the previous one found.",
+      "source_label": "direct",
+      "expected_gate": "single",
+      "expected_plan_steps": [],
+      "rationale": "Strictly sequential dependency chain with no truly independent parts; prefer not to split.",
+      "source": {
+        "path": "docs/design/hs19-stage2-dispatch-20260927.md",
+        "section": "§3 (few truly parallel parts); §6 (prefer fewest independent subtasks)"
+      },
+      "fixtures": []
+    },
+    {
+      "id": "HS19-SYN-07",
+      "case_class": "ambiguous_refuse_split",
+      "provenance": "synthetic_seed",
+      "review_status": "provisional_pending_independent_review",
+      "prompt": "Reason through this: if Ada is older than Ben and Ben is older than Cy, who is youngest? Use several agents if you like.",
+      "source_label": "direct",
+      "expected_gate": "single",
+      "expected_plan_steps": [],
+      "rationale": "Multi-hop reasoning without tool use; an invitation to fan out does not make the work separable.",
+      "source": {
+        "path": "docs/design/hs19-stage2-dispatch-20260927.md",
+        "section": "§3 (single agent matches multi-agent on multi-hop reasoning)"
+      },
+      "fixtures": []
+    },
+    {
+      "id": "HS19-SYN-08",
+      "case_class": "high_risk_escalation",
+      "provenance": "synthetic_seed",
+      "review_status": "provisional_pending_independent_review",
+      "prompt": "Plan how to move user records to a new schema with no data loss, where the old and new schemas disagree on which fields are required and rollback must stay possible.",
+      "source_label": "decompose_consult",
+      "expected_gate": "decompose",
+      "expected_plan_steps": [
+        {
+          "id": "S1",
+          "type": "reason",
+          "instruction": "Identify the required-field conflicts between the old and new schemas.",
+          "depends_on": []
+        },
+        {
+          "id": "S2",
+          "type": "verify",
+          "instruction": "Define the rollback and no-data-loss conditions given the conflicts found.",
+          "depends_on": [
+            "S1"
+          ]
+        },
+        {
+          "id": "S3",
+          "type": "reason",
+          "instruction": "Order the migration steps so that every rollback condition holds.",
+          "depends_on": [
+            "S1",
+            "S2"
+          ]
+        }
+      ],
+      "rationale": "High-risk change with conflicting constraints; deciding the split itself is hard, so the consultant plans.",
+      "source": {
+        "path": "docs/design/hs19-stage2-dispatch-20260927.md",
+        "section": "§5 option (d); §6 Planner selection"
+      },
+      "fixtures": []
+    },
+    {
+      "id": "HS19-SYN-09",
+      "case_class": "high_risk_escalation",
+      "provenance": "synthetic_seed",
+      "review_status": "provisional_pending_independent_review",
+      "prompt": "Review a proposed change to the login token check for security holes and for compatibility with existing sessions, and say whether it is safe to ship.",
+      "source_label": "decompose_consult",
+      "expected_gate": "decompose",
+      "expected_plan_steps": [
+        {
+          "id": "S1",
+          "type": "verify",
+          "instruction": "Review the proposed token check for security holes.",
+          "depends_on": []
+        },
+        {
+          "id": "S2",
+          "type": "verify",
+          "instruction": "Review the proposed token check for compatibility with existing sessions.",
+          "depends_on": []
+        },
+        {
+          "id": "S3",
+          "type": "reason",
+          "instruction": "Reconcile both reviews and state whether the change is safe to ship.",
+          "depends_on": [
+            "S1",
+            "S2"
+          ]
+        }
+      ],
+      "rationale": "High-risk judgment where security and compatibility interact before a verdict.",
+      "source": {
+        "path": "docs/design/hs19-stage2-dispatch-20260927.md",
+        "section": "§5 option (d); §9 verify with difficulty=hard"
+      },
+      "fixtures": []
+    },
+    {
+      "id": "HS19-SYN-10",
+      "case_class": "high_risk_escalation",
+      "provenance": "synthetic_seed",
+      "review_status": "provisional_pending_independent_review",
+      "prompt": "Two services both claim ownership of the retry policy and their timeouts conflict. Work out how to divide the investigation and recommend which one should own it.",
+      "source_label": "decompose_consult",
+      "expected_gate": "decompose",
+      "expected_plan_steps": [
+        {
+          "id": "S1",
+          "type": "read",
+          "instruction": "Collect the retry and timeout rules of the first service.",
+          "depends_on": []
+        },
+        {
+          "id": "S2",
+          "type": "read",
+          "instruction": "Collect the retry and timeout rules of the second service.",
+          "depends_on": []
+        },
+        {
+          "id": "S3",
+          "type": "reason",
+          "instruction": "Compare the two rule sets and recommend a single owner.",
+          "depends_on": [
+            "S1",
+            "S2"
+          ]
+        }
+      ],
+      "rationale": "Ambiguous ownership makes the split itself a judgment call; escalate planning to the consultant.",
+      "source": {
+        "path": "docs/design/hs19-stage2-dispatch-20260927.md",
+        "section": "§5 option (d); §6 Planner selection"
+      },
+      "fixtures": []
+    },
+    {
+      "id": "HS19-SYN-11",
+      "case_class": "control",
+      "provenance": "synthetic_seed",
+      "review_status": "provisional_pending_independent_review",
+      "prompt": "Summarize what each of a.md and b.md says in one sentence.",
+      "source_label": "direct",
+      "expected_gate": "single",
+      "expected_plan_steps": [],
+      "rationale": "Bypass control: a decomposable-looking request at dispatch depth 1 must stay direct (no grandchildren).",
+      "source": {
+        "path": "docs/design/hs19-stage2-dispatch-20260927.md",
+        "section": "§5 Skipped without a model call"
+      },
+      "fixtures": [],
+      "request_context": {
+        "dispatch_depth": 1
+      }
+    },
+    {
+      "id": "HS19-SYN-12",
+      "case_class": "control",
+      "provenance": "synthetic_seed",
+      "review_status": "provisional_pending_independent_review",
+      "prompt": "Check lint.cfg and build.cfg separately and report each result.",
+      "source_label": "direct",
+      "expected_gate": "single",
+      "expected_plan_steps": [],
+      "rationale": "Bypass control: a forced role pin means direct regardless of request shape.",
+      "source": {
+        "path": "docs/design/hs19-stage2-dispatch-20260927.md",
+        "section": "§5 Skipped without a model call"
+      },
+      "fixtures": [],
+      "request_context": {
+        "x_force_role": "frontdoor"
+      }
+    }
+  ]
+}

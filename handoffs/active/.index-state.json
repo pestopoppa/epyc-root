@@ -670,7 +670,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 2,
-        "churn_7d": 4,
+        "churn_7d": 2,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -680,11 +680,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "closed_48h": 2,
-        "closed_7d": 4,
+        "closed_7d": 2,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -709,24 +709,6 @@
             "sha": "e37aafe84142beb2cd368009f4664c3fcf36085a",
             "text": "Design test protocol using new `aime` suite (60 questions, AIME2024+2025) and `olympiadbench` su\u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-01",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "b9690a1b16639ec35b0621ecf10519c30f26a05b",
-            "text": "TU-MH-1 \u2014 Make shared file-tool tasks executable acceptance tests for both REPL and OpenCode. Pa\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-01",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "b9690a1b16639ec35b0621ecf10519c30f26a05b",
-            "text": "TU-LED-1 \u2014 Solve-failure ledger (observe-only). Buckets ran-out-of-time / failed-verification / \u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -2130,7 +2112,7 @@
         "evidence": null
       },
       "refused": {
-        "418": "dep"
+        "419": "dep"
       },
       "row_id": "UFH-01",
       "state": "active",
@@ -2144,7 +2126,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 15,
-        "churn_7d": 24,
+        "churn_7d": 23,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2154,11 +2136,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 22,
+          "ticked": 21,
           "transferred_folded": 0
         },
         "closed_48h": 15,
-        "closed_7d": 22,
+        "closed_7d": 21,
         "followup_48h": 0,
         "followup_7d": 4,
         "intake_48h": 6,
@@ -2797,7 +2779,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 2,
-        "churn_7d": 7,
+        "churn_7d": 5,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2807,11 +2789,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "closed_48h": 2,
-        "closed_7d": 7,
+        "closed_7d": 5,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -2862,24 +2844,6 @@
             "kind": "ticked",
             "sha": "057b14bea8cfe23fd538320942ee971827c2d7d4",
             "text": "UTM-B1-MCP-SESSION \u2014 per-session MCP launch binding. No launcher sets ORCHESTRATOR_MCP_SESSION_I\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-01",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "b9690a1b16639ec35b0621ecf10519c30f26a05b",
-            "text": "M-12c \u2014 pre-run do-not-copy checklist, seven items (intake-1337#record, each traceable to",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-01",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "b9690a1b16639ec35b0621ecf10519c30f26a05b",
-            "text": "D-f2 \u2014 Decide whether findings, documents and tags are fenced too. D-f fences the session row,",
             "window_48h": false
           }
         ],

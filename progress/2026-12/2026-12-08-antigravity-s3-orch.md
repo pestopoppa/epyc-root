@@ -143,3 +143,11 @@
 - **Report landed (`INF-88` `AMD-UP-3`, partial):** `docs/reports/amd-upstream/library-runtime-scout.md` (all 6 candidates route NO for library/runtime ports -> stay in `llama.cpp`; flagged container ROCm `6.2.0-66` vs `6.2.4` discrepancy; listed exact pre-PR GitHub duplicate searches).
 - **Draft package landed (`INF-88` `AMD-UP-5`, partial):** `docs/reports/amd-upstream/publication-and-mi350p-brief.md` (`LOCAL DRAFT ONLY`, zero barred name, `[PENDING LINK]` placeholders for Steps 1–2, bottom-up TBD-from-pilot MI350P evaluation request).
 - **`:8100` Radar Precision Pass #4 (`scripts/handoffs/index_state.py` + `scripts/handoffs/tests/test_index_state.py`):** tightened `gate_bucket()` & added `hold_release_context()` so already-landed code halves waiting solely on live inference/reload/hold-lift classify accurately (`29/29` new + `test_index_state_gate_breakdown.py` PASS, `0` ruff).
+
+### Wave 23 — `UFH-01` Full Freshness Audit & 5-Worker Offline Fan-Out (18:59Z)
+- **Full `UFH-01` freshness audit:** Audited all `88` open boxes in `handoffs/active/harness-program.md` against live disk and `origin/main` across all repos.
+- **`UFH14-B4c` (`epyc-orchestrator@3fe45bcc`):** Landed runtime `ORCHESTRATOR_PATHS_STACK_PRIORS_PATH` override in `src/api/routes/health.py` + isolation tests (`44/44` PASS, `0` ruff).
+- **`UFH14-B4b` (`epyc-orchestrator@3504b8a6`):** Landed default-OFF `stable_head_system_message` flag + `## Rules` split seam in `builder.py` / `prompt_layout.py` (`204/204` PASS, `0` ruff, `0` new drift; Wave 23F wiring `llama_server.py` call sites in flight).
+- **`UFH14-B4d` (`epyc-orchestrator@307695e7`):** Landed default-OFF `per_query_material_at_tail` flag + `apply_cot_prefix(..., at_tail=...)` across `helpers.py` & `stream_adapter.py` (`38/38` PASS, `0` ruff, `0` new drift).
+- **`HS-19d.P0` (epyc-root):** Landed machine-readable `artifacts/hs19d-preflight/gate_plan_seed_corpus.v1.json` (`18` balanced cases, SHA-256 verified) + `scripts/harness/validate_hs19d_p0_corpus.py` + `tests/test_hs19d_p0_corpus.py` (`13/13` PASS, `0` ruff).
+- **`UFH-21` (epyc-root):** Landed offline security audit `docs/reports/ufh21-compaction-laundering-20261208.md` uncovering `10` bypasses (including `</conversation>` breakout & Unicode whitespace) in the uncommitted `/mnt/raid0/llm/harness/opencode` patch + local upstream advisory draft.
