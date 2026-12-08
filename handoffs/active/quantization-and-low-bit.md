@@ -358,7 +358,8 @@
       strongest reason yet to revisit KV-quant defaults. A flat result closes the question and
       retires the concern permanently.
       · section: Research Intake Update — 2026-08-22 (Stage-2b, KIVI arXiv:2402.02750)
-- [ ] **NEW-15** **(G, cheap) A/B the asymmetric quantizer against our rotation.** `-ctk q4_0` (symmetric) vs
+  - ✅ 2026-12-08 DONE (Session S2 `antigravity-cpu-v12`, **asymmetric `q4_1` IS live post-rotation (`-15%..-22%` KLD, `3.6–6.6σ`) at `-4%..-5%` decode / `-9%..-22%` prefill / `+11%` KV bytes**; `epyc-inference-research@559f98dca`, `data/new15-q40-vs-q41-20261208/NEW15-Q40-VS-Q41-RECEIPT.json`, `4db1a4c14`, `Qwen3-4B-Instruct-2507-Q8_0` pure GQA `head_dim=128`, 22T Node 1): Hadamard rotation verified ON/OFF cuts 64-chunk `wiki.test.raw` KLD vs `f16` (`PPL=10.193`) by `-47%..-55%` (`q4_0` `0.04955 -> 0.02628`, `q4_1` `0.04931 -> 0.02234`). Even with rotation ON, asymmetric `q4_1` beats symmetric `q4_0` outside noise: K-only `rot=(1,0)` `KLD 0.026280±0.000772 -> 0.022337±0.000774` (`-15.0%`, `3.6σ`, `ΔPPL +0.2335 -> +0.1755`); K+V `rot=(1,1)` `KLD 0.028574±0.000778 -> 0.022350±0.000530` (`-21.8%`, `6.6σ`, `ΔPPL +0.1948 -> +0.1716`) because finite 32-elem blocks retain sample skew (`|min| != |max|`). Speed pricing (`-r 3` ABBA): `d=0` `tg64` `23.06 -> 23.30` (`+1.0%`), `d=4096` `tg64` `15.91 -> 15.62` (`-1.8%`, K+V `16.89 -> 15.93` `-5.7%`) / `pp512` `-13.8%` (`-9.4%` K+V), `d=16384` `tg64` `8.85 -> 8.41` (`-5.0%`, K+V `9.36 -> 8.98` `-4.1%`) / `pp512` `-21.7%` (`-19.2%` K+V). [belief: cc]
+- [x] **NEW-15** **(G, cheap) A/B the asymmetric quantizer against our rotation.** `-ctk q4_0` (symmetric) vs
       `-ctk q4_1` (asymmetric), rotation ON, same group size, one pure-attention model, plus
       `llama-bench` decode t/s to price the extra scale word.
       **Gate:** a quality delta outside noise means the Hadamard rotation has NOT fully normalised the

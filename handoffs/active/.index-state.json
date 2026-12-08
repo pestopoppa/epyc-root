@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 12,
       "oldest_advance": "2026-12-03",
-      "open": 172
+      "open": 171
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -155,7 +155,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 7,
-        "churn_7d": 58,
+        "churn_7d": 56,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -165,11 +165,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 46,
+          "ticked": 44,
           "transferred_folded": 9
         },
         "closed_48h": 7,
-        "closed_7d": 46,
+        "closed_7d": 44,
         "followup_48h": 0,
         "followup_7d": 9,
         "intake_48h": 6,
@@ -369,7 +369,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 3,
-        "churn_7d": 59,
+        "churn_7d": 57,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
@@ -379,11 +379,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 8,
-          "ticked": 51,
+          "ticked": 49,
           "transferred_folded": 0
         },
         "closed_48h": 2,
-        "closed_7d": 51,
+        "closed_7d": 49,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -1203,7 +1203,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 6,
-        "churn_7d": 43,
+        "churn_7d": 41,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1213,11 +1213,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 38,
+          "ticked": 36,
           "transferred_folded": 0
         },
         "closed_48h": 6,
-        "closed_7d": 38,
+        "closed_7d": 36,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 5,
@@ -1924,22 +1924,22 @@
       "closed_in_file": 65,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 14,
-        "churn_7d": 58,
+        "churn_48h": 15,
+        "churn_7d": 59,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 13,
+          "ticked": 14,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 9,
-          "ticked": 37,
+          "ticked": 38,
           "transferred_folded": 12
         },
-        "closed_48h": 13,
-        "closed_7d": 37,
+        "closed_48h": 14,
+        "closed_7d": 38,
         "followup_48h": 0,
         "followup_7d": 19,
         "intake_48h": 8,
@@ -1947,6 +1947,15 @@
         "open_followup_backed": 67,
         "open_intake_backed": 15,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": "HARNESS-QWEN4-PHASE-SAMPLER-ARM-1",
+            "kind": "ticked",
+            "sha": "691cdfe3c92cc4f296716aa66d6088b7526a9f41",
+            "text": "[inference] Extend HARNESS-QWEN4-SAMPLER-AB-1 with a paired phase-aware arm (T_think=0.90 or 0.9\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -2008,15 +2017,6 @@
             "kind": "ticked",
             "sha": "b7f788555feb0c15c5faf3d357e929da294e6929",
             "text": "[inference] Run a bounded prompt-injection defense smoke comparing `DataFilter-8B` GGUF (`intake\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-07",
-            "dest": null,
-            "id": "DATAFILTER-8B-PREP",
-            "kind": "ticked",
-            "sha": "748456d3e29e0073c5b09ca8a0574c4f10a3219a",
-            "text": "[non-inference] Prepare `DataFilter-8B` (`intake-2933#record`, `arXiv:2510.19207v2`, verdict `ad\u2026",
             "window_48h": true
           }
         ],
@@ -2387,7 +2387,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 6,
-        "churn_7d": 80,
+        "churn_7d": 78,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2397,11 +2397,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 13,
-          "ticked": 58,
+          "ticked": 56,
           "transferred_folded": 9
         },
         "closed_48h": 6,
-        "closed_7d": 58,
+        "closed_7d": 56,
         "followup_48h": 0,
         "followup_7d": 10,
         "intake_48h": 3,
@@ -3182,12 +3182,12 @@
     "quantization-and-low-bit.md": {
       "archived_closed": 72,
       "blocked": 0,
-      "closed": 118,
-      "closed_in_file": 46,
+      "closed": 119,
+      "closed_in_file": 47,
       "guarded": 0,
       "inflow": {
         "churn_48h": 9,
-        "churn_7d": 33,
+        "churn_7d": 31,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3197,16 +3197,16 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 32,
+          "ticked": 30,
           "transferred_folded": 0
         },
         "closed_48h": 9,
-        "closed_7d": 32,
+        "closed_7d": 30,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 5,
         "intake_7d": 10,
-        "open_followup_backed": 10,
+        "open_followup_backed": 9,
         "open_intake_backed": 4,
         "recent_churns": [
           {
@@ -3332,7 +3332,7 @@
         ]
       },
       "last_advanced": "2026-12-08",
-      "open": 14,
+      "open": 13,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
