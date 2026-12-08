@@ -369,7 +369,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 3,
-        "churn_7d": 57,
+        "churn_7d": 52,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
@@ -378,12 +378,12 @@
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 8,
-          "ticked": 49,
+          "removed_declined": 7,
+          "ticked": 45,
           "transferred_folded": 0
         },
         "closed_48h": 2,
-        "closed_7d": 49,
+        "closed_7d": 45,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -517,7 +517,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 16,
+        "churn_7d": 15,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -526,14 +526,14 @@
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 2,
+          "removed_declined": 1,
           "ticked": 14,
           "transferred_folded": 0
         },
         "closed_48h": 0,
         "closed_7d": 14,
         "followup_48h": 0,
-        "followup_7d": 2,
+        "followup_7d": 1,
         "intake_48h": 0,
         "intake_7d": 3,
         "open_followup_backed": 63,
@@ -620,15 +620,6 @@
             "title": "[non-inference] Implement the completed `MHS-13` design addendum in `epyc-orchestrator/scripts/a\u2026",
             "ts": "2026-12-02T13:23:05+00:00",
             "via": "docs(harness): file approved unified harnessing roadmap ",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-01",
-            "id": null,
-            "intakes": [],
-            "title": "DCP-6-AP \u2014 deploy attestation + inference gate: launch-code provenance is satisfied (server_laun\u2026",
-            "ts": "2026-12-01T04:45:05+00:00",
-            "via": "wrap-up #21: close 6 boxes (1287->1281) + C27-r2 lossles",
             "window_48h": false
           }
         ],
@@ -786,7 +777,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 3,
-        "churn_7d": 32,
+        "churn_7d": 29,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
@@ -796,11 +787,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 8,
-          "ticked": 21,
+          "ticked": 18,
           "transferred_folded": 3
         },
         "closed_48h": 2,
-        "closed_7d": 21,
+        "closed_7d": 18,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 0,
@@ -933,7 +924,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 14,
+        "churn_7d": 13,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -943,11 +934,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 14,
+          "ticked": 13,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 14,
+        "closed_7d": 13,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -1203,7 +1194,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 6,
-        "churn_7d": 41,
+        "churn_7d": 40,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1213,11 +1204,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 36,
+          "ticked": 35,
           "transferred_folded": 0
         },
         "closed_48h": 6,
-        "closed_7d": 36,
+        "closed_7d": 35,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 5,
@@ -1925,7 +1916,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 15,
-        "churn_7d": 59,
+        "churn_7d": 56,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
@@ -1934,16 +1925,16 @@
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 9,
+          "removed_declined": 6,
           "ticked": 38,
           "transferred_folded": 12
         },
         "closed_48h": 14,
         "closed_7d": 38,
         "followup_48h": 0,
-        "followup_7d": 19,
+        "followup_7d": 17,
         "intake_48h": 8,
-        "intake_7d": 21,
+        "intake_7d": 20,
         "open_followup_backed": 67,
         "open_intake_backed": 15,
         "recent_churns": [
@@ -2140,7 +2131,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 10,
-        "churn_7d": 28,
+        "churn_7d": 27,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2150,11 +2141,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 25,
+          "ticked": 24,
           "transferred_folded": 0
         },
         "closed_48h": 10,
-        "closed_7d": 25,
+        "closed_7d": 24,
         "followup_48h": 0,
         "followup_7d": 4,
         "intake_48h": 8,
@@ -2387,7 +2378,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 6,
-        "churn_7d": 78,
+        "churn_7d": 76,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2396,14 +2387,14 @@
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 13,
-          "ticked": 56,
+          "removed_declined": 12,
+          "ticked": 55,
           "transferred_folded": 9
         },
         "closed_48h": 6,
-        "closed_7d": 56,
+        "closed_7d": 55,
         "followup_48h": 0,
-        "followup_7d": 10,
+        "followup_7d": 9,
         "intake_48h": 3,
         "intake_7d": 4,
         "open_followup_backed": 33,
@@ -2793,7 +2784,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 14,
+        "churn_7d": 12,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2803,11 +2794,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 14,
+          "ticked": 12,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 14,
+        "closed_7d": 12,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -3186,22 +3177,22 @@
       "closed_in_file": 47,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 9,
-        "churn_7d": 31,
+        "churn_48h": 10,
+        "churn_7d": 30,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 9,
+          "ticked": 10,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 30,
+          "ticked": 29,
           "transferred_folded": 0
         },
-        "closed_48h": 9,
-        "closed_7d": 30,
+        "closed_48h": 10,
+        "closed_7d": 29,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 5,
@@ -3209,6 +3200,15 @@
         "open_followup_backed": 9,
         "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": "NEW-15",
+            "kind": "ticked",
+            "sha": "4ab8245ce287035e60155f49b06688edb25ea078",
+            "text": "**(G, cheap) A/B the asymmetric quantizer against our rotation.** `-ctk q4_0` (symmetric) vs",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -3270,15 +3270,6 @@
             "kind": "ticked",
             "sha": "6c8c7ea69a157228b1fd3d6cdc7702d577dc9c39",
             "text": "[inference] Inside GGUF-RECIPE-REFTRACES, run a bounded P-KLD-1 (vs Q8_0 reference) + QUANT-LOOP\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-07",
-            "dest": null,
-            "id": "GGUF-RECIPE-REFTRACES",
-            "kind": "ticked",
-            "sha": "6d0d5d28eb0c35cda2a214e4c30d6554695e3ed4",
-            "text": "[inference] Generate and freeze held-out reference traces from the original served model (search\u2026",
             "window_48h": true
           }
         ],
@@ -3470,7 +3461,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 4,
-        "churn_7d": 22,
+        "churn_7d": 19,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
@@ -3480,11 +3471,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 19,
+          "ticked": 16,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 19,
+        "closed_7d": 16,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
