@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-08T13:52:16Z",
-  "head_sha": "dee4f11311373168b7e9d6cc6be7f73ab37f223e",
+  "generated_at": "2026-12-08T14:06:31Z",
+  "head_sha": "567c6a35a3ae9415d6ce76c8b0bf4c02255e8917",
   "inflow_summary": {
-    "churn_48h": 164,
-    "churn_7d": 694,
+    "churn_48h": 165,
+    "churn_7d": 693,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 16,
-      "ticked": 142,
+      "ticked": 143,
       "transferred_folded": 6
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 122,
-      "ticked": 523,
+      "ticked": 522,
       "transferred_folded": 49
     },
-    "closed_48h": 142,
-    "closed_7d": 523,
+    "closed_48h": 143,
+    "closed_7d": 522,
     "followup_48h": 2,
     "followup_7d": 83,
     "intake_48h": 79,
@@ -1167,22 +1167,22 @@
       "handoff": "speculative-decoding.md",
       "id": "INF-50",
       "inflow": {
-        "churn_48h": 23,
-        "churn_7d": 48,
+        "churn_48h": 24,
+        "churn_7d": 49,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 13,
+          "ticked": 14,
           "transferred_folded": 5
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 8,
-          "ticked": 35,
+          "ticked": 36,
           "transferred_folded": 5
         },
-        "closed_48h": 13,
-        "closed_7d": 35,
+        "closed_48h": 14,
+        "closed_7d": 36,
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 16,
@@ -1190,6 +1190,15 @@
         "open_followup_backed": 2,
         "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": "QWEN4-DFLASH-TAP-SOURCE-1",
+            "kind": "ticked",
+            "sha": "567c6a35a3ae9415d6ce76c8b0bf4c02255e8917",
+            "text": "[inference] Add a per-draft DFlash2 layer-input tap selector (mean vs attn_mix via GGUF metadata\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -1251,15 +1260,6 @@
             "kind": "ticked",
             "sha": "5970c4adcd9ad658179ce1cbd770559668f10a06",
             "text": "[non-inference] Run an offline draft-head cluster-containment screen on saved Qwen4 draft hidden\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": "SPEC-SPLICE-AND-BANDIT-OFFLINE-REPLAY-1",
-            "kind": "ticked",
-            "sha": "d4f9635cdf4afc756aa64dfecc45526701d9d47a",
-            "text": "[non-inference] Replay retained frontdoor coding and research traces offline on Zen 5 comparing \u2026",
             "window_48h": true
           }
         ],
@@ -1848,7 +1848,7 @@
       "id": "INF-70",
       "inflow": {
         "churn_48h": 7,
-        "churn_7d": 33,
+        "churn_7d": 32,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
@@ -1858,11 +1858,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 28,
+          "ticked": 27,
           "transferred_folded": 0
         },
         "closed_48h": 6,
-        "closed_7d": 28,
+        "closed_7d": 27,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 5,
@@ -2428,7 +2428,7 @@
       "id": "INF-80",
       "inflow": {
         "churn_48h": 12,
-        "churn_7d": 23,
+        "churn_7d": 22,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2438,11 +2438,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 22,
+          "ticked": 21,
           "transferred_folded": 0
         },
         "closed_48h": 12,
-        "closed_7d": 22,
+        "closed_7d": 21,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 6,
