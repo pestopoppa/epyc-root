@@ -34,7 +34,7 @@
       "blocked": 1,
       "handoffs": 2,
       "oldest_advance": "2026-12-01",
-      "open": 86
+      "open": 85
     }
   },
   "duplicates": {},
@@ -1920,8 +1920,8 @@
     "harness-program.md": {
       "archived_closed": 280,
       "blocked": 1,
-      "closed": 344,
-      "closed_in_file": 64,
+      "closed": 345,
+      "closed_in_file": 65,
       "guarded": 0,
       "inflow": {
         "churn_48h": 14,
@@ -1944,7 +1944,7 @@
         "followup_7d": 19,
         "intake_48h": 8,
         "intake_7d": 21,
-        "open_followup_backed": 68,
+        "open_followup_backed": 67,
         "open_intake_backed": 15,
         "recent_churns": [
           {
@@ -2121,7 +2121,7 @@
       },
       "last_advanced": "2026-12-08",
       "needs_owner": 1,
-      "open": 82,
+      "open": 81,
       "owner_index": "user-facing-harness-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3903,22 +3903,22 @@
       "closed_in_file": 17,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 14,
+        "churn_48h": 2,
+        "churn_7d": 15,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 13,
+          "ticked": 14,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 13,
+        "closed_48h": 2,
+        "closed_7d": 14,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -3926,6 +3926,15 @@
         "open_followup_backed": 19,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "13b6cd7d5b4cf6b5ffe6b043b6ebf78a9349b36d",
+            "text": "Finish W4 swap-CI so representative stack changes prove generated",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -3987,15 +3996,6 @@
             "kind": "ticked",
             "sha": "a5d00b27841a7ed8c3a66ea0676a44d738cbad5c",
             "text": "SSU-F10 \u2014 every GPU role on this host is un-auditable for VRAM between reloads, by",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-01",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "fb9e6cf8c35ab03384402b65a41c0f5fd1f9a732",
-            "text": "SEC-ART-2 \u2014 Launch-time GGUF fingerprint check. Hash each lineup GGUF in full at registration; a\u2026",
             "window_48h": false
           }
         ],
