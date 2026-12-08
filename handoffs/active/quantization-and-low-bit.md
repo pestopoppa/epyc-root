@@ -342,7 +342,7 @@
   operator-approved long-context measurement window; compare it with Full KV and the existing
   Expected-Attention compactor at equal cache budgets before considering promotion.
       · section: Action Items
-- [ ] **G3 (G) — close the instrument gap: run a multi-step generation eval against quantized KV.**
+- [x] **G3 (G) — close the instrument gap: run a multi-step generation eval against quantized KV.**
       **This is the real finding of the KIVI dive, and it is a gap in OUR evidence, not in our code.**
       KIVI reports **no perplexity anywhere** and explicitly rejects single-decode-step metrics as
       unsuitable for studying compressed KV. Its data show why: on Llama-2-7B the same 2-bit damage
@@ -358,6 +358,7 @@
       strongest reason yet to revisit KV-quant defaults. A flat result closes the question and
       retires the concern permanently.
       · section: Research Intake Update — 2026-08-22 (Stage-2b, KIVI arXiv:2402.02750)
+  - ✅ 2026-12-08 DONE (Session S2 `antigravity-cpu-v12`, **FLAT across all 6 paired comparisons (`McNemar p >= 0.688`), KIVI reasoning-collapse concern retired**; `epyc-inference-research@3e9e4235e`, `data/g3-gsm8k-kv-20261208/G3-GSM8K-QUANTIZED-KV-RECEIPT.json`, `4db1a4c14`, 128 pinned GSM8K test questions `cohort_sha256:9aa21817c034fba7`, persisted per-question JSONLs, `T=0.6 top_p=0.95 top_k=20 seed=42+idx`, Hadamard rotation verified `rot=(1,1)` on all quantized arms): **Pure-attention `Qwen3-4B-Instruct-2507-Q8_0`:** `f16/f16` `119/128 (92.97%)` vs `q8_0/q8_0` `120/128 (93.75%, Δ=+0.78 pp, p=1.0)`, `q4_0/q4_0` `121/128 (94.53%, Δ=+1.56 pp, p=0.6875)`, `q4_1/q4_1` `117/128 (91.41%, Δ=-1.56 pp, p=0.7266)`; **GDN-hybrid `Qwen3.6-35B-A3B-MTP-Q8_0` (`enable_thinking=false`):** `f16/f16` `120/128 (93.75%)` vs `q8_0/q8_0` `121/128 (94.53%, Δ=+0.78 pp, p=1.0)`, `q4_0/q4_0` `121/128 (94.53%, Δ=+0.78 pp, p=1.0)`, `q4_1/q4_1` `121/128 (94.53%, Δ=+0.78 pp, p=1.0)`. [belief: cc]
   - ✅ 2026-12-08 DONE (Session S2 `antigravity-cpu-v12`, **asymmetric `q4_1` IS live post-rotation (`-15%..-22%` KLD, `3.6–6.6σ`) at `-4%..-5%` decode / `-9%..-22%` prefill / `+11%` KV bytes**; `epyc-inference-research@559f98dca`, `data/new15-q40-vs-q41-20261208/NEW15-Q40-VS-Q41-RECEIPT.json`, `4db1a4c14`, `Qwen3-4B-Instruct-2507-Q8_0` pure GQA `head_dim=128`, 22T Node 1): Hadamard rotation verified ON/OFF cuts 64-chunk `wiki.test.raw` KLD vs `f16` (`PPL=10.193`) by `-47%..-55%` (`q4_0` `0.04955 -> 0.02628`, `q4_1` `0.04931 -> 0.02234`). Even with rotation ON, asymmetric `q4_1` beats symmetric `q4_0` outside noise: K-only `rot=(1,0)` `KLD 0.026280±0.000772 -> 0.022337±0.000774` (`-15.0%`, `3.6σ`, `ΔPPL +0.2335 -> +0.1755`); K+V `rot=(1,1)` `KLD 0.028574±0.000778 -> 0.022350±0.000530` (`-21.8%`, `6.6σ`, `ΔPPL +0.1948 -> +0.1716`) because finite 32-elem blocks retain sample skew (`|min| != |max|`). Speed pricing (`-r 3` ABBA): `d=0` `tg64` `23.06 -> 23.30` (`+1.0%`), `d=4096` `tg64` `15.91 -> 15.62` (`-1.8%`, K+V `16.89 -> 15.93` `-5.7%`) / `pp512` `-13.8%` (`-9.4%` K+V), `d=16384` `tg64` `8.85 -> 8.41` (`-5.0%`, K+V `9.36 -> 8.98` `-4.1%`) / `pp512` `-21.7%` (`-19.2%` K+V). [belief: cc]
 - [x] **NEW-15** **(G, cheap) A/B the asymmetric quantizer against our rotation.** `-ctk q4_0` (symmetric) vs
       `-ctk q4_1` (asymmetric), rotation ON, same group size, one pure-attention model, plus
