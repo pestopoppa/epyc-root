@@ -1267,7 +1267,9 @@ _OPERATOR_WAIT = re.compile(
     r"\boperator (?:decision|approval|signature)\b|\bneeds an operator\b|\bhuman-only\b|\bratify script\b|"
     r"\brun/pause decision\b|\boperator\b[^.;]{0,60}?\brelaunch window\b|\brelaunch window\b[^.;]{0,60}?\boperator\b|"
     r"\bamendment bundle signed\b|(?<!merged )\bupstream PRs?\b(?!\s*#)|\bhardware proposal\b|\bMI350P\b|"
-    r"\bpublication outline\b", re.I)
+    r"\bpublication outline\b|\boperator click\b|\bconfigure github pages\b|\bgodaddy domain\b|"
+    r"\bhost-side delegation\b|\boperator/host change\b|\bowner confirmations\b|"
+    r"\bowner successors\b|\bcancel confirmation\b", re.I)
 # Explicit sequencing / stack-change / live-work conditions: these hold even on a "non-inference" box.
 _SEQUENCED = re.compile(
     rf"\bonly after\b[^.;]{{0,80}}?\b(?:pass(?:es)?|(?:are|is) fixed)\b|(?<!not )(?<!no longer )\bgated on\b|"
@@ -1286,7 +1288,11 @@ _PARTIAL_REMAINDER = re.compile(
 _LIVE_WORK = re.compile(
     r"\borganic\b[^.;]{0,40}?\btraffic accrue|\bcompare live /chat\b|\blive no-harm\b|"
     r"\bmatched 30-request comparison\b|\brun identical tasks through\b|\bgfx90a mfma\b|"
-    r"\bhip registered shared arena\b|\bllama\.cpp-experimental\b|\bre-emit verifier rows\b", re.I)
+    r"\bhip registered shared arena\b|\bllama\.cpp-experimental\b|\bre-emit verifier rows\b|"
+    r"\bonce the API is back up\b|\bunder the live \d+-worker API\b|"
+    r"\bmemory evaluation matrix\b|\brepeated end-to-end seeds\b|"
+    r"\bstore_not_found\b|\bonce a profile store exists\b|"
+    r"\bqueue_status\.py\b[^.;]{0,100}\brunnable READY rows\b", re.I)
 _CLASS_INFERENCE = re.compile(r"(?:·|^\s*[-*])\s*\**class\**:\s*\**inference\b", re.I | re.M)
 _LIVE = r"(?<![\w-])(?:live|inference|reload|relaunch|traffic|shadow|stack|run|served embedder|fresh baseline)(?![\w-])"
 _WAITS = r"\b(?:pending|needs?|awaits?|awaiting|waits?|waiting|remains?|stays (?:\[ \] )?open|box stays)\b"

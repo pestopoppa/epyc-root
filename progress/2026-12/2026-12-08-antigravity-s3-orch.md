@@ -115,3 +115,7 @@
 ### Wave 18 — `TEST-ORDER-FLAKE-OPENAI-TOOLMODE` Closed `[x]` (`UFH-01`) (16:46Z)
 - **Repo push:** `epyc-orchestrator@43bc5905` (`251/251` PASS both two-file orders, `503/503` PASS both ten-file `-k` orders, `0` ruff).
 - **Root cause & fix:** `tests/unit/test_openai_client_tool_mode.py:64` shared the global `app` singleton's `RateLimitMiddleware._buckets['testclient']`; switched fixture to `TestClient(create_app())` per test and added `test_client_isolated_from_exhausted_global_rate_limit`.
+
+### Wave 19 (Part 1) — `RTG-22` & `EVL-10` Freshness Audit + `:8100` Radar Cleanup (17:01Z)
+- **Freshness audit:** Audited all 13 radar-`actionable` boxes across `RTG-22` (`7`) and `EVL-10` (`6`) against live disk/host state. Pruned `5` dead/prunable worktree metadata entries (`LOOP-41`; `0` clean+merged >=7d non-locked remain across our 3 repos); confirmed `KT-5` `MEMORY.md` split is already landed (`40` lines + 3 `INDEX-*.md` files); confirmed `D-RI-CONTAIN-T3` `cgroup.subtree_control` is still empty (`""`); confirmed `LOOP-7`, `GRANT-UNFILED-SUCCESSORS`, `LOOP-52`, and `NIB2-94` inputs/files are absent/stale; verified `check_core_bare.sh` rc=0.
+- **`:8100` Radar fix (`scripts/handoffs/index_state.py`, `31/31` PASS, `0` ruff on test):** classified `LOOP-93`, `WEB-2`, `D-RI-CONTAIN-T3`, `LOOP-7`, `GRANT-UNFILED-SUCCESSORS`, `D-f1`, `UTM-V6`, `UTM-V7`, and `LOOP-52` accurately (`RTG-22` `7->2`, `EVL-10` `6->2`, global `131->122` actionable).

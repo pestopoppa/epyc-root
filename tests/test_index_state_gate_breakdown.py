@@ -104,7 +104,24 @@ class Precision(unittest.TestCase):
     def test_unbuilt_bench_runner_check_stays_actionable(self):
         self.check("actionable",
                    "- [ ] **KVU-16h-runner** [non-inference] bench runners give `n_max: 0` arms their own server\n"
-                   "  launch, with a check that refuses it. Parent stays open: remaining cross-runner inventory.")
+                   "  launch, with a check that refuses it. Parent stays open: remaining cross-runner inventory.",
+                   "- [ ] [non-inference] code-only build of the profile store client")
+
+    def test_operator_waits_from_freshness_audit(self):
+        self.check("operator_gated",
+                   "- [ ] **LOOP-93** Re-enable the workflow (operator click)",
+                   "- [ ] **WEB-2** configure GitHub Pages and connect the GoDaddy domain",
+                   "- [ ] **D-RI-CONTAIN-T3** needs a host-side delegation (operator/host change)",
+                   "- [ ] **LOOP-7** get owner confirmations",
+                   "- [ ] **GRANT-UNFILED-SUCCESSORS** need owner successors and need cancel confirmation")
+
+    def test_live_waits_from_freshness_audit(self):
+        self.check("inference_gated",
+                   "- [ ] **D-f1** Verify the lease under the live 6-worker API once the API is back up",
+                   "- [ ] **UTM-V6** Run a complete memory evaluation matrix with repeated end-to-end seeds",
+                   "- [ ] **UTM-V7** Checklist filed; deterministic checks and unit tests; store_not_found "
+                   "once a profile store exists",
+                   "- [ ] **LOOP-52** Done when queue_status.py shows at least 2 runnable READY rows")
 
     def test_notes_after_a_blank_line_are_read_and_the_next_box_is_not(self):
         lines = ["- [ ] a", "", "  · class: inference", "- [ ] b ratify script"]

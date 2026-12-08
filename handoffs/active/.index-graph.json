@@ -188,8 +188,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-08T16:56:13Z",
-  "head_sha": "073705a80167541d8ab109d6509c9df92a17f7df",
+  "generated_at": "2026-12-08T17:02:11Z",
+  "head_sha": "344c075c979474ca1d34dd142e66996c420fc256",
   "inflow_summary": {
     "churn_48h": 172,
     "churn_7d": 666,
@@ -533,7 +533,7 @@
       "track": "canonical judge suite revamp"
     },
     {
-      "actionable_open": 6,
+      "actionable_open": 1,
       "age_days": 1,
       "archived_closed": 139,
       "blocked": 1,
@@ -544,10 +544,10 @@
       "domain": "routing-and-optimization",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 6,
+        "actionable": 1,
         "dep_blocked": 2,
-        "inference_gated": 11,
-        "operator_gated": 7
+        "inference_gated": 15,
+        "operator_gated": 8
       },
       "guarded": 0,
       "handoff": "memory-program.md",
@@ -4006,7 +4006,7 @@
       "track": "churn pipeline"
     },
     {
-      "actionable_open": 7,
+      "actionable_open": 2,
       "age_days": 1,
       "archived_closed": 317,
       "blocked": 0,
@@ -4017,10 +4017,10 @@
       "domain": "routing-and-optimization",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 7,
+        "actionable": 2,
         "dep_blocked": 2,
-        "inference_gated": 8,
-        "operator_gated": 4
+        "inference_gated": 9,
+        "operator_gated": 8
       },
       "guarded": 0,
       "handoff": "engineering-hygiene-backlog.md",
