@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-08T16:52:14Z",
-  "head_sha": "cd95f8082feedbdd41e82c23abca421a166e54c3",
+  "generated_at": "2026-12-08T16:54:56Z",
+  "head_sha": "fcd5c9da67ee1175a86c8854f272f10419e85b63",
   "inflow_summary": {
-    "churn_48h": 171,
-    "churn_7d": 672,
+    "churn_48h": 172,
+    "churn_7d": 666,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 16,
-      "ticked": 149,
+      "ticked": 150,
       "transferred_folded": 6
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 118,
-      "ticked": 505,
+      "ticked": 499,
       "transferred_folded": 49
     },
-    "closed_48h": 149,
-    "closed_7d": 505,
+    "closed_48h": 150,
+    "closed_7d": 499,
     "followup_48h": 2,
     "followup_7d": 83,
     "intake_48h": 79,
@@ -1598,7 +1598,7 @@
       "id": "INF-65",
       "inflow": {
         "churn_48h": 15,
-        "churn_7d": 27,
+        "churn_7d": 26,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1608,11 +1608,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 25,
+          "ticked": 24,
           "transferred_folded": 0
         },
         "closed_48h": 15,
-        "closed_7d": 25,
+        "closed_7d": 24,
         "followup_48h": 0,
         "followup_7d": 4,
         "intake_48h": 11,
@@ -1830,7 +1830,7 @@
       "id": "INF-70",
       "inflow": {
         "churn_48h": 7,
-        "churn_7d": 30,
+        "churn_7d": 28,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
@@ -1840,11 +1840,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 25,
+          "ticked": 23,
           "transferred_folded": 0
         },
         "closed_48h": 6,
-        "closed_7d": 25,
+        "closed_7d": 23,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 5,
@@ -3683,7 +3683,7 @@
       "id": "RTG-09",
       "inflow": {
         "churn_48h": 5,
-        "churn_7d": 14,
+        "churn_7d": 12,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
@@ -3693,11 +3693,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 11,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "closed_48h": 2,
-        "closed_7d": 11,
+        "closed_7d": 9,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -4534,22 +4534,22 @@
       "handoff": "kv-cache-program.md",
       "id": "RTG-58",
       "inflow": {
-        "churn_48h": 13,
-        "churn_7d": 75,
+        "churn_48h": 14,
+        "churn_7d": 76,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 13,
+          "ticked": 14,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 11,
-          "ticked": 55,
+          "ticked": 56,
           "transferred_folded": 9
         },
-        "closed_48h": 13,
-        "closed_7d": 55,
+        "closed_48h": 14,
+        "closed_7d": 56,
         "followup_48h": 0,
         "followup_7d": 9,
         "intake_48h": 3,
@@ -4557,6 +4557,15 @@
         "open_followup_backed": 26,
         "open_intake_backed": 9,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "fcd5c9da67ee1175a86c8854f272f10419e85b63",
+            "text": "KPF-61 \u2014 Chunk-KV phase 1a: reorder planner, exact and hybrid-safe (in progress since 2026-10-21\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -4618,15 +4627,6 @@
             "kind": "ticked",
             "sha": "190d78306016bd5962c0f912be662b6822755a1b",
             "text": "KPF-17: tests. [inference] Model: Qwen3.5-0.8B Q8 for the partial-restore conformance, with sour\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "f51add3225122e50f82f39a51d60e70d095c37e7",
-            "text": "KPF-33: P3 gate. [inference] \u00b7 done when: correctness checks pass and the P3 perf gate files KEE\u2026",
             "window_48h": true
           }
         ],
@@ -4751,7 +4751,7 @@
       "id": "UFH-01",
       "inflow": {
         "churn_48h": 15,
-        "churn_7d": 48,
+        "churn_7d": 46,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
@@ -4761,11 +4761,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 6,
-          "ticked": 30,
+          "ticked": 28,
           "transferred_folded": 12
         },
         "closed_48h": 14,
-        "closed_7d": 30,
+        "closed_7d": 28,
         "followup_48h": 0,
         "followup_7d": 16,
         "intake_48h": 8,
