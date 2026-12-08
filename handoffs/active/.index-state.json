@@ -28,7 +28,7 @@
       "blocked": 3,
       "handoffs": 9,
       "oldest_advance": "2026-12-07",
-      "open": 249
+      "open": 248
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -2359,8 +2359,8 @@
     "kv-cache-program.md": {
       "archived_closed": 450,
       "blocked": 1,
-      "closed": 538,
-      "closed_in_file": 88,
+      "closed": 539,
+      "closed_in_file": 89,
       "guarded": 0,
       "inflow": {
         "churn_48h": 17,
@@ -2383,7 +2383,7 @@
         "followup_7d": 9,
         "intake_48h": 1,
         "intake_7d": 3,
-        "open_followup_backed": 23,
+        "open_followup_backed": 22,
         "open_intake_backed": 9,
         "recent_churns": [
           {
@@ -2537,7 +2537,7 @@
         ]
       },
       "last_advanced": "2026-12-08",
-      "open": 31,
+      "open": 30,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -4157,7 +4157,7 @@
   "retired_inflows": [
     {
       "churn_48h": 0,
-      "churn_7d": 16,
+      "churn_7d": 15,
       "churn_breakdown_48h": {
         "completed_archive": 0,
         "removed_declined": 0,
@@ -4167,11 +4167,11 @@
       "churn_breakdown_7d": {
         "completed_archive": 0,
         "removed_declined": 1,
-        "ticked": 14,
+        "ticked": 13,
         "transferred_folded": 1
       },
       "closed_48h": 0,
-      "closed_7d": 14,
+      "closed_7d": 13,
       "followup_48h": 0,
       "followup_7d": 2,
       "intake_48h": 0,
