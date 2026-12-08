@@ -777,7 +777,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 3,
-        "churn_7d": 25,
+        "churn_7d": 22,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
@@ -786,12 +786,12 @@
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 8,
-          "ticked": 14,
+          "removed_declined": 7,
+          "ticked": 12,
           "transferred_folded": 3
         },
         "closed_48h": 2,
-        "closed_7d": 14,
+        "closed_7d": 12,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 0,
@@ -1065,7 +1065,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 8,
-        "churn_7d": 12,
+        "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
@@ -1075,11 +1075,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 10,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "closed_48h": 7,
-        "closed_7d": 10,
+        "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -1194,7 +1194,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 6,
-        "churn_7d": 40,
+        "churn_7d": 39,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1204,11 +1204,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 35,
+          "ticked": 34,
           "transferred_folded": 0
         },
         "closed_48h": 6,
-        "closed_7d": 35,
+        "closed_7d": 34,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 5,
@@ -1749,7 +1749,7 @@
       "guarded": 1,
       "inflow": {
         "churn_48h": 7,
-        "churn_7d": 25,
+        "churn_7d": 22,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
@@ -1759,11 +1759,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 24,
+          "ticked": 21,
           "transferred_folded": 0
         },
         "closed_48h": 6,
-        "closed_7d": 24,
+        "closed_7d": 21,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -3178,7 +3178,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 10,
-        "churn_7d": 29,
+        "churn_7d": 25,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3188,11 +3188,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 28,
+          "ticked": 24,
           "transferred_folded": 0
         },
         "closed_48h": 10,
-        "closed_7d": 28,
+        "closed_7d": 24,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 5,
@@ -3342,7 +3342,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 2,
-        "churn_7d": 12,
+        "churn_7d": 11,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3352,11 +3352,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 12,
+          "ticked": 11,
           "transferred_folded": 0
         },
         "closed_48h": 2,
-        "closed_7d": 12,
+        "closed_7d": 11,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -3461,7 +3461,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 4,
-        "churn_7d": 19,
+        "churn_7d": 17,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
@@ -3471,11 +3471,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 16,
+          "ticked": 14,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 16,
+        "closed_7d": 14,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -3600,22 +3600,22 @@
       "closed_in_file": 49,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 14,
-        "churn_7d": 45,
+        "churn_48h": 15,
+        "churn_7d": 46,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 9,
+          "ticked": 10,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 8,
-          "ticked": 37,
+          "ticked": 38,
           "transferred_folded": 0
         },
-        "closed_48h": 9,
-        "closed_7d": 37,
+        "closed_48h": 10,
+        "closed_7d": 38,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 6,
@@ -3623,6 +3623,15 @@
         "open_followup_backed": 0,
         "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": "SPEC-GRAM-DSPARK",
+            "kind": "ticked",
+            "sha": "df81c7f4d00e0bb83a31fe61e8a8630552fa5710",
+            "text": "[inference] SPEC-GRAM.1 part (2), draft-dspark arm: same JSON-schema request class, driver and P\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -3684,15 +3693,6 @@
             "kind": "removed_declined",
             "sha": "97312d9097f4b082d1918ca8a34776c705b68c84",
             "text": "DTREE-B auto width controller (replaces P1 step (3)'s simple rule). Adopt Infernix's TreeWidthCo\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-07",
-            "dest": null,
-            "id": "SPEC-STOP-EQ7-1",
-            "kind": "ticked",
-            "sha": "b4fad5ed9cdf5df65ae413059bd0b3ec158a3bfe",
-            "text": "[non-inference] Replay the CAFE-1-SERVED-T A3B MTP per-token probability captures offline throug\u2026",
             "window_48h": true
           }
         ],
@@ -3777,7 +3777,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 17,
+        "churn_7d": 15,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3787,11 +3787,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 17,
+          "ticked": 15,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 17,
+        "closed_7d": 15,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -3895,7 +3895,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 2,
-        "churn_7d": 15,
+        "churn_7d": 12,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3905,11 +3905,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 14,
+          "ticked": 11,
           "transferred_folded": 0
         },
         "closed_48h": 2,
-        "closed_7d": 14,
+        "closed_7d": 11,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -4226,7 +4226,7 @@
   "retired_inflows": [
     {
       "churn_48h": 0,
-      "churn_7d": 28,
+      "churn_7d": 27,
       "churn_breakdown_48h": {
         "completed_archive": 0,
         "removed_declined": 0,
@@ -4236,11 +4236,11 @@
       "churn_breakdown_7d": {
         "completed_archive": 0,
         "removed_declined": 2,
-        "ticked": 25,
+        "ticked": 24,
         "transferred_folded": 1
       },
       "closed_48h": 0,
-      "closed_7d": 25,
+      "closed_7d": 24,
       "followup_48h": 0,
       "followup_7d": 2,
       "intake_48h": 0,

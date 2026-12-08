@@ -269,6 +269,7 @@
       · done when: python3 scripts/kernel/champion.py verify exits 0
       · gate: none
       · owner: S1
+  - 2026-12-08 (S1, Wrap-Up #195) Wave 36 candidate `db4588bf2` (`W36B` + `W36C2` default-ON atop S2 `f2e7e9371`; `W36C` excluded): MI210 Gate 1 `gpu-gate` **`15/15` PASS** `EIR@465873d7d` (all 6 KLDs PASS, `residency` `49.9 GiB`); Stage 22 headline ABBA and Stage 23 Gate 2 in flight. Champion stays `4db1a4c14`; this box stays `[ ]` until Gate 2 and S2 `cpu-gate` on `db4588bf2` land.
 - [x] **CH-RATIFY-COMMIT-HINT** [non-inference] Make operator ratify scripts print a commit command that names only paths that differ from HEAD ✅ 2026-12-07 DONE (`epyc-root@52e19d87b`: added `ratify_changed_paths` helper in `scripts/operator/lib/ratify_receipt.sh` dropping unchanged HEAD paths, wired into all 5 `scripts/operator/ratify_*.sh` commit hints, plus `tests/test_ratify_commit_hint.py` (`2/2` pytest PASS, `0` ruff, `bash -n` PASS)) [no-belief: build/landing]
       · done when: a ratify script whose own file is already committed prints a commit_paths.py command that commit_paths.py accepts
       · gate: none
