@@ -158,25 +158,25 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-08T01:56:31Z",
-  "head_sha": "63c2e94f1116f0cf1d8eec776278a1ce8b6672ac",
+  "generated_at": "2026-12-08T02:00:47Z",
+  "head_sha": "0406bbd1ca7c33a148a71ce96d179d82885b1ea7",
   "inflow_summary": {
-    "churn_48h": 99,
-    "churn_7d": 839,
+    "churn_48h": 101,
+    "churn_7d": 841,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 11,
-      "ticked": 88,
+      "ticked": 90,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 129,
-      "ticked": 667,
+      "ticked": 669,
       "transferred_folded": 43
     },
-    "closed_48h": 88,
-    "closed_7d": 667,
+    "closed_48h": 90,
+    "closed_7d": 669,
     "followup_48h": 1,
     "followup_7d": 87,
     "intake_48h": 55,
@@ -850,7 +850,7 @@
       "track": "eval tower verification"
     },
     {
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 1269,
       "blocked": 0,
       "blocked_by": [],
@@ -862,22 +862,22 @@
       "handoff": "autokernel-loop.md",
       "id": "INF-06",
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 58,
+        "churn_48h": 3,
+        "churn_7d": 59,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 8,
-          "ticked": 50,
+          "ticked": 51,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 50,
+        "closed_48h": 2,
+        "closed_7d": 51,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -885,6 +885,15 @@
         "open_followup_backed": 1,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": "MI210-BATCH-INVARIANCE-PROBE-1",
+            "kind": "ticked",
+            "sha": "0406bbd1ca7c33a148a71ce96d179d82885b1ea7",
+            "text": "[inference] Run a bounded A/A determinism and throughput-tax probe of VLLM_BATCH_INVARIANT=1 on \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -947,15 +956,6 @@
             "sha": "199269dcb51bd329dadf61e0f599a97fc718e49b",
             "text": "AK-promotion controls \u2014 same-prompt replay control + BO tuning-ceiling probe at champion promoti\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": "AK-ASM-I8GEMM-PERCHANNEL",
-            "kind": "ticked",
-            "sha": "199269dcb51bd329dadf61e0f599a97fc718e49b",
-            "text": "[inference] [non-inference then inference] Follow-up to AK-ASM-PORT-I8GEMM-C13 (operator 2026-11\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -991,7 +991,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-07",
+      "last_advanced": "2026-12-08",
       "next_action": "Rebase AK-GAP-1-STOCH-ACCEPT onto champion & run AK-Q38FN-SERVED-CENSUS whole-host",
       "open": 2,
       "priority": 0.896,
@@ -3997,37 +3997,46 @@
       "archived_closed": 380,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 389,
-      "closed_in_file": 9,
-      "dispatchable": 9,
+      "closed": 393,
+      "closed_in_file": 13,
+      "dispatchable": 5,
       "domain": "routing-and-optimization",
       "guarded": 0,
       "handoff": "coordination-and-churn-pipeline.md",
       "id": "RTG-34",
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 6,
+        "churn_48h": 3,
+        "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 5,
+        "closed_48h": 3,
+        "closed_7d": 6,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 1,
-        "open_followup_backed": 7,
+        "open_followup_backed": 3,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "0406bbd1ca7c33a148a71ce96d179d82885b1ea7",
+            "text": "FM-4 \u2014 Success/failure oracle. Blocking prerequisite for FM-2 Stage 2 and for any accuracy-side",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -4098,7 +4107,7 @@
       },
       "last_advanced": "2026-12-08",
       "next_action": "S3 non-inference sweep: PM-AKAUDIT-B1-B14, PM-REAPER-RULES, PM-WORKTREE-DISK-RECLAIM-1, PM-SINGLE-DEPLOY-LOOP, PM-STALE-ROW-SWEEP",
-      "open": 9,
+      "open": 5,
       "priority": 0.711,
       "priority_basis": {
         "basis": "T6 inference-ready best open item (I): R9 \u2014 replay-eligibility screen at queue admission (M1/M3). *Enforcement DONE",

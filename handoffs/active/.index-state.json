@@ -28,7 +28,7 @@
       "blocked": 7,
       "handoffs": 9,
       "oldest_advance": "2026-12-03",
-      "open": 284
+      "open": 280
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -368,22 +368,22 @@
       "closed_in_file": 65,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 58,
+        "churn_48h": 3,
+        "churn_7d": 59,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 8,
-          "ticked": 50,
+          "ticked": 51,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 50,
+        "closed_48h": 2,
+        "closed_7d": 51,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -391,6 +391,15 @@
         "open_followup_backed": 1,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": "MI210-BATCH-INVARIANCE-PROBE-1",
+            "kind": "ticked",
+            "sha": "0406bbd1ca7c33a148a71ce96d179d82885b1ea7",
+            "text": "[inference] Run a bounded A/A determinism and throughput-tax probe of VLLM_BATCH_INVARIANT=1 on \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -453,15 +462,6 @@
             "sha": "199269dcb51bd329dadf61e0f599a97fc718e49b",
             "text": "AK-promotion controls \u2014 same-prompt replay control + BO tuning-ceiling probe at champion promoti\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": "AK-ASM-I8GEMM-PERCHANNEL",
-            "kind": "ticked",
-            "sha": "199269dcb51bd329dadf61e0f599a97fc718e49b",
-            "text": "[inference] [non-inference then inference] Follow-up to AK-ASM-PORT-I8GEMM-C13 (operator 2026-11\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -497,7 +497,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-07",
+      "last_advanced": "2026-12-08",
       "open": 2,
       "owner_index": "inference-research-index.md",
       "prune": {
@@ -1069,33 +1069,42 @@
     "coordination-and-churn-pipeline.md": {
       "archived_closed": 380,
       "blocked": 0,
-      "closed": 389,
-      "closed_in_file": 9,
+      "closed": 393,
+      "closed_in_file": 13,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 6,
+        "churn_48h": 3,
+        "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 5,
+        "closed_48h": 3,
+        "closed_7d": 6,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 1,
-        "open_followup_backed": 7,
+        "open_followup_backed": 3,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "0406bbd1ca7c33a148a71ce96d179d82885b1ea7",
+            "text": "FM-4 \u2014 Success/failure oracle. Blocking prerequisite for FM-2 Stage 2 and for any accuracy-side",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -1166,7 +1175,7 @@
       },
       "last_advanced": "2026-12-08",
       "needs_owner": 2,
-      "open": 9,
+      "open": 5,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
