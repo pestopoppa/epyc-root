@@ -158,25 +158,25 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-08T09:16:18Z",
-  "head_sha": "3104cddbb5dd9ce0799b902b3bc29331fe2771bf",
+  "generated_at": "2026-12-08T09:24:28Z",
+  "head_sha": "0c0f96b543f4ce509b2c26cb57637ad4d3c76ce8",
   "inflow_summary": {
-    "churn_48h": 123,
-    "churn_7d": 749,
+    "churn_48h": 124,
+    "churn_7d": 745,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 15,
-      "ticked": 108,
+      "ticked": 109,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 125,
-      "ticked": 581,
+      "ticked": 577,
       "transferred_folded": 43
     },
-    "closed_48h": 108,
-    "closed_7d": 581,
+    "closed_48h": 109,
+    "closed_7d": 577,
     "followup_48h": 1,
     "followup_7d": 83,
     "intake_48h": 55,
@@ -1547,7 +1547,7 @@
       "id": "INF-65",
       "inflow": {
         "churn_48h": 10,
-        "churn_7d": 25,
+        "churn_7d": 24,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1557,11 +1557,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 22,
+          "ticked": 21,
           "transferred_folded": 0
         },
         "closed_48h": 10,
-        "closed_7d": 22,
+        "closed_7d": 21,
         "followup_48h": 0,
         "followup_7d": 4,
         "intake_48h": 8,
@@ -1983,9 +1983,9 @@
       "archived_closed": 112,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 223,
-      "closed_in_file": 111,
-      "dispatchable": 15,
+      "closed": 224,
+      "closed_in_file": 112,
+      "dispatchable": 14,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "deepseek-v41-flash-evaluation.md",
@@ -2011,7 +2011,7 @@
         "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 8,
-        "open_followup_backed": 6,
+        "open_followup_backed": 5,
         "open_intake_backed": 9,
         "recent_churns": [
           {
@@ -2156,7 +2156,7 @@
       },
       "last_advanced": "2026-12-04",
       "next_action": "Finish C24-MOE-CACHE-CPUSHARE-SMOKE paired verdict (POST1129-DS41-RECHECK & MOE-CACHE-KEEP-ELDR-1 CLOSED)",
-      "open": 15,
+      "open": 14,
       "priority": 0.6069,
       "priority_basis": {
         "basis": "T6 inference-ready best open item (I): DS41-W5d \u2014 1017 baseline + MUL_MAT_ID premise microbench (operator choice \"1017-only + mic",
@@ -2196,7 +2196,7 @@
       "id": "INF-79",
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 12,
+        "churn_7d": 11,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2206,11 +2206,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 12,
+          "ticked": 11,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 12,
+        "closed_7d": 11,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -2507,22 +2507,22 @@
       "handoff": "autokernel-akx-program.md",
       "id": "INF-82",
       "inflow": {
-        "churn_48h": 8,
-        "churn_7d": 55,
+        "churn_48h": 9,
+        "churn_7d": 56,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 8,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 43,
+          "ticked": 44,
           "transferred_folded": 9
         },
-        "closed_48h": 8,
-        "closed_7d": 43,
+        "closed_48h": 9,
+        "closed_7d": 44,
         "followup_48h": 0,
         "followup_7d": 9,
         "intake_48h": 6,
@@ -2530,6 +2530,15 @@
         "open_followup_backed": 8,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "49c75029e9f615e1310ea6c1e2b07f643ad90510",
+            "text": "AKX-ALL-5 (C1): DS41 restore-identity gate. [inference] state_write/read exist for the dsv4 cach\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -2591,15 +2600,6 @@
             "kind": "ticked",
             "sha": "06cfc88b65435fd13ce00be0da826240ba291079",
             "text": "[inference] Plant about 20 rule-style mutants (precision, boundary, synchronization, index and t\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-06",
-            "dest": null,
-            "id": "MMASIM-CDNA2-MI210-EQUIV-1",
-            "kind": "ticked",
-            "sha": "be4a86e9d2ee1c174db8373ecc861ed06f00b260",
-            "text": "[inference] Read, then run, MMA-Sim's CDNA2 equivalence test on the MI210 in an isolated venv (R\u2026",
             "window_48h": true
           }
         ],
@@ -3037,7 +3037,7 @@
       "id": "REV-02",
       "inflow": {
         "churn_48h": 2,
-        "churn_7d": 9,
+        "churn_7d": 8,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3047,11 +3047,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 9,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "closed_48h": 2,
-        "closed_7d": 9,
+        "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -4144,7 +4144,7 @@
       "id": "RTG-36",
       "inflow": {
         "churn_48h": 2,
-        "churn_7d": 11,
+        "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -4154,11 +4154,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 10,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "closed_48h": 2,
-        "closed_7d": 10,
+        "closed_7d": 9,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -4323,7 +4323,7 @@
       "id": "RTG-58",
       "inflow": {
         "churn_48h": 6,
-        "churn_7d": 74,
+        "churn_7d": 73,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -4333,11 +4333,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 12,
-          "ticked": 53,
+          "ticked": 52,
           "transferred_folded": 9
         },
         "closed_48h": 6,
-        "closed_7d": 53,
+        "closed_7d": 52,
         "followup_48h": 0,
         "followup_7d": 9,
         "intake_48h": 3,
