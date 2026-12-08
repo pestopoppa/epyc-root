@@ -1,0 +1,11 @@
+{
+  "schema": "epyc.champion.receipt.v1",
+  "tree": "llama.cpp",
+  "commit": "db4588bf24d1e577cea6d6070e01465dcf8e1ec8",
+  "recorded_at": "2026-12-08T09:26:11Z",
+  "evidence": "epyc-inference-research@4560b9f2b:data/w36-q4k-fix-20261208/W36-DB4588BF2-CPU-GATE-PASS.json",
+  "kind": "gate",
+  "gate": "cpu-gate",
+  "status": "pass",
+  "detail": "S2 CPU-Gate 100% PASS on db4588bf2 (0 CPU edits beyond f2e7e9371): 3/3 linkage, 5/5 standalone tests, P8 CPU canaries PASS, MUL_MAT 1699/1699 + MUL_MAT_ID 854/854 + FLASH_ATTN_EXT 5683/5683 PASS, bit-exact greedy Qwen4 vs 4db1a4c14."
+}

@@ -158,25 +158,25 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-08T09:24:28Z",
-  "head_sha": "0c0f96b543f4ce509b2c26cb57637ad4d3c76ce8",
+  "generated_at": "2026-12-08T09:29:13Z",
+  "head_sha": "d43b0232678a062fe8e8d292c5e1b0f6243eb2ce",
   "inflow_summary": {
-    "churn_48h": 124,
-    "churn_7d": 745,
+    "churn_48h": 125,
+    "churn_7d": 746,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 15,
-      "ticked": 109,
+      "ticked": 110,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 125,
-      "ticked": 577,
+      "ticked": 578,
       "transferred_folded": 43
     },
-    "closed_48h": 109,
-    "closed_7d": 577,
+    "closed_48h": 110,
+    "closed_7d": 578,
     "followup_48h": 1,
     "followup_7d": 83,
     "intake_48h": 55,
@@ -1538,9 +1538,9 @@
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 368,
-      "closed_in_file": 32,
-      "dispatchable": 10,
+      "closed": 369,
+      "closed_in_file": 33,
+      "dispatchable": 9,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "kernel-champion-and-promotion.md",
@@ -1566,7 +1566,7 @@
         "followup_7d": 4,
         "intake_48h": 8,
         "intake_7d": 8,
-        "open_followup_backed": 8,
+        "open_followup_backed": 7,
         "open_intake_backed": 2,
         "recent_churns": [
           {
@@ -1730,7 +1730,7 @@
       },
       "last_advanced": "2026-12-07",
       "next_action": "champion/llama-cpp@184b8c93f; advance Wave 33/39 v12 candidates & Dec 7 Qwen4/HIP checks",
-      "open": 10,
+      "open": 9,
       "priority": 0.9075,
       "priority_basis": {
         "basis": "T5 inference-ready best open item (I): CH-26b - re-measure the DS41-1017 noise floor on 49550eda5 before any DS41 judgement: `gat",
@@ -1979,7 +1979,7 @@
       "track": "cpu decode roofline program"
     },
     {
-      "age_days": 4,
+      "age_days": 0,
       "archived_closed": 112,
       "blocked": 0,
       "blocked_by": [],
@@ -1991,22 +1991,22 @@
       "handoff": "deepseek-v41-flash-evaluation.md",
       "id": "INF-77",
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 108,
+        "churn_48h": 1,
+        "churn_7d": 109,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 53,
-          "ticked": 55,
+          "ticked": 56,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 55,
+        "closed_48h": 1,
+        "closed_7d": 56,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -2014,6 +2014,15 @@
         "open_followup_backed": 5,
         "open_intake_backed": 9,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": "DS41-W-53",
+            "kind": "ticked",
+            "sha": "d43b0232678a062fe8e8d292c5e1b0f6243eb2ce",
+            "text": "DS41-T4 \u2014 **MTP exact rollback/replay**: forced rejection at every draft position; all",
+            "window_48h": true
+          },
           {
             "date": "2026-12-04",
             "dest": null,
@@ -2075,15 +2084,6 @@
             "kind": "removed_declined",
             "sha": "b8f56e0f0d99e98f1d004f4794173092abe8ec88",
             "text": "DS41-B3 \u2014 Engram: a custom FP8-row get_rows plus dequant op for the I8-packed",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": "DS41-W-11",
-            "kind": "removed_declined",
-            "sha": "b8f56e0f0d99e98f1d004f4794173092abe8ec88",
-            "text": "DS41-B4 \u2014 Hyper-connections (`hc_*`, 4 streams, 20 Sinkhorn iterations): reuse the",
             "window_48h": false
           }
         ],
@@ -2154,7 +2154,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-04",
+      "last_advanced": "2026-12-08",
       "next_action": "Finish C24-MOE-CACHE-CPUSHARE-SMOKE paired verdict (POST1129-DS41-RECHECK & MOE-CACHE-KEEP-ELDR-1 CLOSED)",
       "open": 14,
       "priority": 0.6069,

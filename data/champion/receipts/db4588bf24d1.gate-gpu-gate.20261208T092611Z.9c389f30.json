@@ -1,0 +1,11 @@
+{
+  "schema": "epyc.champion.receipt.v1",
+  "tree": "llama.cpp",
+  "commit": "db4588bf24d1e577cea6d6070e01465dcf8e1ec8",
+  "recorded_at": "2026-12-08T09:26:11Z",
+  "evidence": "epyc-inference-research@465873d7d:data/kernel-dev/wave36-champion/gpu_gate_w36_db4588bf2.json",
+  "kind": "gate",
+  "gate": "gpu-gate",
+  "status": "pass",
+  "detail": "S1 MI210 Wave 36 Gate 1 15/15 PASS (default-ON W36B+W36C2, 0 env overrides): kld_q4_20k_vs_4db1=0.000000, kld_q27_b4_vs_4db1=0.000001, kld_q27_20k_vs_4db1=0.000000, official v11/W2 KLDs PASS, P8 canaries PASS, 49.9 GiB VRAM, 0 new/worsened fatbin spills."
+}

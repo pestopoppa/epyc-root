@@ -1,0 +1,11 @@
+{
+  "schema": "epyc.champion.receipt.v1",
+  "tree": "llama.cpp",
+  "commit": "db4588bf24d1e577cea6d6070e01465dcf8e1ec8",
+  "recorded_at": "2026-12-08T09:26:11Z",
+  "evidence": "epyc-inference-research@ade38cc14:data/kernel-dev/wave36-champion/noreg_vs_v11_wave36_db4588bf2.json",
+  "kind": "gate",
+  "gate": "no-regression",
+  "status": "pass",
+  "detail": "Joint S1 MI210 12/12 PASS vs v11/W2 (0.988x..3.517x, EIR@ade38cc14) + S2 CPU 16/16 strictly faster vs v11 across 24T & 48T (+20.36% 48T VL-30B-A3B tg64, EIR@10f824965; 0 CPU edits f2e7e9371..db4588bf2)."
+}
