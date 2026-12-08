@@ -246,7 +246,7 @@
 ## Track: fable5-window2-findings-01-optimizer-integrity
 
 ### Backlog
-- [ ] **EVL14-SKILL-AB-SIMPLE-REWRITE-CONTROL-1** [non-inference] Require paired no-skill, original-skill, and simple-rewrite baselines plus held-out item checks and token-cost accounting in any skill-bank optimization benchmark (per SkillsBench 2612.08318v1).
+- [x] **EVL14-SKILL-AB-SIMPLE-REWRITE-CONTROL-1** [non-inference] ✅ 2026-12-08 DONE (`epyc-orchestrator@2b822a7d`: mandatory 4-arm paired validator `no_skill`/`original_skill`/`simple_rewrite`/`optimizer` + zero-overlap held-out split enforcement + per-arm token-cost accounting + `NO_GAIN_OVER_REWRITE` verdict gate in `scripts/autopilot/skill_efficacy_paired_ab.py`; `tests/test_skill_efficacy_paired_ab.py` + `tests/unit/test_evl14_skill_ab_simple_rewrite_control.py` `42/42` PASS, `0` ruff). [no-belief: build/landing] Require paired no-skill, original-skill, and simple-rewrite baselines plus held-out item checks and token-cost accounting in any skill-bank optimization benchmark (per SkillsBench 2612.08318v1).
       · done when: Skill-bank benchmark harness contract/validator enforces paired no-skill, original, and simple-rewrite arms with held-out split and token-cost logging; unit test passes.
       · gate: none        · inputs: `research/deep-dives/intake-20261208-dec8/d12-governance-eval-rigor-harness.md`
 
@@ -356,7 +356,7 @@
 - (3) Include same-build A/A and Q8_0 null controls in every <=Q3 behavioral-drift run.
 - (4) Exclude refusal-ablated / abliterated packs from production serving.
 - (5) Wire `judge_elision_guard` into the 25 cataloged silent-cut sites, tracking each as a discrete follow-up.
-- [ ] **EVL14-JUDGE-ORDER-SWAP-AUDIT-1** [non-inference] Add randomized answer-order A/B swap and tie-retention checks to pairwise LLM/audio judge harnesses under EVL-14 scoring infrastructure (grounded in Qwen-Audio-Jev 15/32 vs 32/32 order-flip evidence).
+- [x] **EVL14-JUDGE-ORDER-SWAP-AUDIT-1** [non-inference] ✅ 2026-12-08 DONE (`epyc-orchestrator@aa124c5e`: seeded randomized option-order A/B swap wrapper `run_order_swap_audit` + `audit_order_swaps` with explicit tie retention & position-consistency/flip-rate gate in `scripts/eval/judge_validity_gate.py`; `tests/unit/test_evl14_judge_order_swap_audit.py` + `test_ev16_judge_validity_gate.py` `72/72` PASS, `0` ruff). [no-belief: build/landing] Add randomized answer-order A/B swap and tie-retention checks to pairwise LLM/audio judge harnesses under EVL-14 scoring infrastructure (grounded in Qwen-Audio-Jev 15/32 vs 32/32 order-flip evidence).
       · done when: Pairwise judge harness supports randomized order swap with tie retention and position-consistency reporting; unit test verifies order-flip detection.
       · gate: none        · inputs: `research/deep-dives/intake-20261208-dec8/d05-mflashkv-tstt-qwenaudiojev.md`
 

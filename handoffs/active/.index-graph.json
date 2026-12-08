@@ -158,25 +158,25 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-08T10:29:25Z",
-  "head_sha": "8b3805f09282f3db171bc663f879f9b294e0dd7f",
+  "generated_at": "2026-12-08T10:31:35Z",
+  "head_sha": "3c0fa0c40f089530e96d92a44c305699a4dcadf9",
   "inflow_summary": {
-    "churn_48h": 136,
-    "churn_7d": 744,
+    "churn_48h": 137,
+    "churn_7d": 745,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 16,
-      "ticked": 120,
+      "ticked": 121,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 126,
-      "ticked": 575,
+      "ticked": 576,
       "transferred_folded": 43
     },
-    "closed_48h": 120,
-    "closed_7d": 575,
+    "closed_48h": 121,
+    "closed_7d": 576,
     "followup_48h": 1,
     "followup_7d": 82,
     "intake_48h": 79,
@@ -673,9 +673,9 @@
       "archived_closed": 240,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 270,
-      "closed_in_file": 30,
-      "dispatchable": 25,
+      "closed": 272,
+      "closed_in_file": 32,
+      "dispatchable": 23,
       "domain": "research-evaluation",
       "guarded": 1,
       "handoff": "eval-tower-program.md",
@@ -701,7 +701,7 @@
         "followup_7d": 0,
         "intake_48h": 4,
         "intake_7d": 7,
-        "open_followup_backed": 20,
+        "open_followup_backed": 18,
         "open_intake_backed": 6,
         "recent_churns": [
           {
@@ -831,7 +831,7 @@
       },
       "last_advanced": "2026-12-08",
       "next_action": "Run EV-JUDGE-FPR-1 & EV-4b/EV-25 on stack-up; close AEI-AP-RERUN-ARM",
-      "open": 26,
+      "open": 24,
       "priority": 0.5376,
       "priority_basis": {
         "basis": "T6 inference-ready best open item (I): EV-4 \u2014 Complete the decision-grade HE-R+ calibration baseline through the inference-batch ",
@@ -1118,9 +1118,9 @@
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 385,
-      "closed_in_file": 49,
-      "dispatchable": 14,
+      "closed": 386,
+      "closed_in_file": 50,
+      "dispatchable": 13,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "speculative-decoding.md",
@@ -1146,7 +1146,7 @@
         "followup_7d": 1,
         "intake_48h": 16,
         "intake_7d": 26,
-        "open_followup_backed": 9,
+        "open_followup_backed": 8,
         "open_intake_backed": 5,
         "recent_churns": [
           {
@@ -1283,7 +1283,7 @@
       },
       "last_advanced": "2026-12-08",
       "next_action": "S2: run approved 27B target-precision control (then delete BF16) & SPEC-GRAM-DSPARK; S1/S2: fix CAFE-4 tol & DF2-EXL3 serving",
-      "open": 14,
+      "open": 13,
       "priority": 0.9769,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-gnx-r2-nativeproof-20261026: harness fix: original native read-onl",
@@ -1325,22 +1325,22 @@
       "handoff": "long-context-program.md",
       "id": "INF-59",
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 17,
+        "churn_48h": 3,
+        "churn_7d": 18,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 9
         },
-        "closed_48h": 2,
-        "closed_7d": 6,
+        "closed_48h": 3,
+        "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 7,
         "intake_48h": 6,
@@ -1348,6 +1348,15 @@
         "open_followup_backed": 29,
         "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": "INF59-AGGREGATION-AND-NONTERM-GATE-1",
+            "kind": "ticked",
+            "sha": "3c0fa0c40f089530e96d92a44c305699a4dcadf9",
+            "text": "[non-inference] Add a multi-fact aggregation task and unfinished-episode (non-termination) rate \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -1391,15 +1400,6 @@
             "kind": "ticked",
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "YARN native-window inertness \u2014 make YaRN inert inside the native window (dynamic/per-request YaR\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "transferred_folded",
-            "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
-            "text": "[owner: autokernel (operator handover 2026-11-10; was main-inf22, closed); re-scoped to champion\u2026",
             "window_48h": false
           },
           {
@@ -3504,9 +3504,9 @@
       "archived_closed": 185,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 206,
-      "closed_in_file": 21,
-      "dispatchable": 46,
+      "closed": 207,
+      "closed_in_file": 22,
+      "dispatchable": 45,
       "domain": "routing-and-optimization",
       "guarded": 0,
       "handoff": "routing-program.md",
@@ -3532,7 +3532,7 @@
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 3,
-        "open_followup_backed": 34,
+        "open_followup_backed": 33,
         "open_intake_backed": 12,
         "recent_churns": [
           {
@@ -3644,7 +3644,7 @@
       },
       "last_advanced": "2026-12-08",
       "next_action": "Run URE-1 shadow/URE-3 ablation; finish RTG-RETRAIN-1 (post-EG2); hold RI-10 / activate TD29 post-relaunch",
-      "open": 46,
+      "open": 45,
       "priority": 0.1445,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): URE-2a \u2014 Non-authoritative live cascade shadow. After CJ-16 \u2014 now a LOCAL judge cascade (o",

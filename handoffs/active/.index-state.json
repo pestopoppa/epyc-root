@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 12,
       "oldest_advance": "2026-12-03",
-      "open": 182
+      "open": 181
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -16,7 +16,7 @@
       "blocked": 1,
       "handoffs": 3,
       "oldest_advance": "2026-12-07",
-      "open": 80
+      "open": 78
     },
     "reviewer-control-plane-index.md": {
       "blocked": 0,
@@ -28,7 +28,7 @@
       "blocked": 4,
       "handoffs": 9,
       "oldest_advance": "2026-12-03",
-      "open": 269
+      "open": 268
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -1742,8 +1742,8 @@
     "eval-tower-program.md": {
       "archived_closed": 240,
       "blocked": 0,
-      "closed": 270,
-      "closed_in_file": 30,
+      "closed": 272,
+      "closed_in_file": 32,
       "guarded": 1,
       "inflow": {
         "churn_48h": 7,
@@ -1766,7 +1766,7 @@
         "followup_7d": 0,
         "intake_48h": 4,
         "intake_7d": 7,
-        "open_followup_backed": 20,
+        "open_followup_backed": 18,
         "open_intake_backed": 6,
         "recent_churns": [
           {
@@ -1895,7 +1895,7 @@
         ]
       },
       "last_advanced": "2026-12-08",
-      "open": 25,
+      "open": 23,
       "owner_index": "research-evaluation-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2576,22 +2576,22 @@
       "closed_in_file": 10,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 17,
+        "churn_48h": 3,
+        "churn_7d": 18,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 9
         },
-        "closed_48h": 2,
-        "closed_7d": 6,
+        "closed_48h": 3,
+        "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 7,
         "intake_48h": 6,
@@ -2599,6 +2599,15 @@
         "open_followup_backed": 29,
         "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": "INF59-AGGREGATION-AND-NONTERM-GATE-1",
+            "kind": "ticked",
+            "sha": "3c0fa0c40f089530e96d92a44c305699a4dcadf9",
+            "text": "[non-inference] Add a multi-fact aggregation task and unfinished-episode (non-termination) rate \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -2642,15 +2651,6 @@
             "kind": "ticked",
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "YARN native-window inertness \u2014 make YaRN inert inside the native window (dynamic/per-request YaR\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "transferred_folded",
-            "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
-            "text": "[owner: autokernel (operator handover 2026-11-10; was main-inf22, closed); re-scoped to champion\u2026",
             "window_48h": false
           },
           {
@@ -3469,8 +3469,8 @@
     "routing-program.md": {
       "archived_closed": 185,
       "blocked": 0,
-      "closed": 206,
-      "closed_in_file": 21,
+      "closed": 207,
+      "closed_in_file": 22,
       "guarded": 0,
       "inflow": {
         "churn_48h": 4,
@@ -3493,7 +3493,7 @@
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 3,
-        "open_followup_backed": 34,
+        "open_followup_backed": 33,
         "open_intake_backed": 12,
         "recent_churns": [
           {
@@ -3604,7 +3604,7 @@
         ]
       },
       "last_advanced": "2026-12-08",
-      "open": 46,
+      "open": 45,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3618,8 +3618,8 @@
     "speculative-decoding.md": {
       "archived_closed": 336,
       "blocked": 0,
-      "closed": 385,
-      "closed_in_file": 49,
+      "closed": 386,
+      "closed_in_file": 50,
       "guarded": 0,
       "inflow": {
         "churn_48h": 15,
@@ -3642,7 +3642,7 @@
         "followup_7d": 1,
         "intake_48h": 16,
         "intake_7d": 26,
-        "open_followup_backed": 9,
+        "open_followup_backed": 8,
         "open_intake_backed": 5,
         "recent_churns": [
           {
@@ -3778,7 +3778,7 @@
         ]
       },
       "last_advanced": "2026-12-08",
-      "open": 14,
+      "open": 13,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
