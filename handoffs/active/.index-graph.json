@@ -188,8 +188,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-08T17:03:17Z",
-  "head_sha": "4a34ce251265b31026f08ecd5042824bf62173ae",
+  "generated_at": "2026-12-08T17:04:21Z",
+  "head_sha": "a95c12bb607457bba943b9e41a103be49d858b46",
   "inflow_summary": {
     "churn_48h": 172,
     "churn_7d": 666,
@@ -533,7 +533,7 @@
       "track": "canonical judge suite revamp"
     },
     {
-      "actionable_open": 1,
+      "actionable_open": 0,
       "age_days": 1,
       "archived_closed": 139,
       "blocked": 1,
@@ -542,11 +542,11 @@
       "closed_in_file": 19,
       "dispatchable": 25,
       "domain": "routing-and-optimization",
-      "effective_readiness": "actionable",
+      "effective_readiness": "inference_only",
       "gate_breakdown": {
-        "actionable": 1,
+        "actionable": 0,
         "dep_blocked": 2,
-        "inference_gated": 15,
+        "inference_gated": 16,
         "operator_gated": 8
       },
       "guarded": 0,

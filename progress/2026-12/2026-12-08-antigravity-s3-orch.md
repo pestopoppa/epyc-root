@@ -119,3 +119,7 @@
 ### Wave 19 (Part 1) — `RTG-22` & `EVL-10` Freshness Audit + `:8100` Radar Cleanup (17:01Z)
 - **Freshness audit:** Audited all 13 radar-`actionable` boxes across `RTG-22` (`7`) and `EVL-10` (`6`) against live disk/host state. Pruned `5` dead/prunable worktree metadata entries (`LOOP-41`; `0` clean+merged >=7d non-locked remain across our 3 repos); confirmed `KT-5` `MEMORY.md` split is already landed (`40` lines + 3 `INDEX-*.md` files); confirmed `D-RI-CONTAIN-T3` `cgroup.subtree_control` is still empty (`""`); confirmed `LOOP-7`, `GRANT-UNFILED-SUCCESSORS`, `LOOP-52`, and `NIB2-94` inputs/files are absent/stale; verified `check_core_bare.sh` rc=0.
 - **`:8100` Radar fix (`scripts/handoffs/index_state.py`, `31/31` PASS, `0` ruff on test):** classified `LOOP-93`, `WEB-2`, `D-RI-CONTAIN-T3`, `LOOP-7`, `GRANT-UNFILED-SUCCESSORS`, `D-f1`, `UTM-V6`, `UTM-V7`, and `LOOP-52` accurately (`RTG-22` `7->2`, `EVL-10` `6->2`, global `131->122` actionable).
+
+### Wave 19 (Part 2) — `M-12b` BEAM 5-Ability Discriminating-Core Scorer & Offline Rescore (`EVL-10`) (17:03Z)
+- **Repo push:** `epyc-inference-research@e9709e077` (`48` passed, `5` skipped [pyarrow], `0` ruff; box stays `[ ]` OPEN pending fresh prompt-matched run receipts).
+- **Key finding (`M12B-BEAM-FIVE-ABILITY-RESCORE.json`):** Excluding abstention & non-core abilities flips the 2026-09-18 400-question BEAM ranking: `full` `0.6207` > `trace` `0.6029` (`-0.018`) > `rag` `0.5965` (`-0.024`), all 95% CIs span `0`, McNemar p=`0.16`/`0.054`.
