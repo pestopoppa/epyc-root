@@ -158,25 +158,25 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-08T05:02:21Z",
-  "head_sha": "33e703558818292327a3d0be56dbaaed867814da",
+  "generated_at": "2026-12-08T05:06:29Z",
+  "head_sha": "746eede50d67a39633ad34aa2fe2307e3ba05c58",
   "inflow_summary": {
-    "churn_48h": 118,
-    "churn_7d": 804,
+    "churn_48h": 119,
+    "churn_7d": 800,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 14,
-      "ticked": 104,
+      "ticked": 105,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
-      "removed_declined": 126,
-      "ticked": 635,
+      "removed_declined": 125,
+      "ticked": 632,
       "transferred_folded": 43
     },
-    "closed_48h": 104,
-    "closed_7d": 635,
+    "closed_48h": 105,
+    "closed_7d": 632,
     "followup_48h": 1,
     "followup_7d": 83,
     "intake_48h": 55,
@@ -863,7 +863,7 @@
       "id": "INF-06",
       "inflow": {
         "churn_48h": 3,
-        "churn_7d": 52,
+        "churn_7d": 50,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
@@ -872,12 +872,12 @@
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 7,
-          "ticked": 45,
+          "removed_declined": 6,
+          "ticked": 44,
           "transferred_folded": 0
         },
         "closed_48h": 2,
-        "closed_7d": 45,
+        "closed_7d": 44,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -1127,7 +1127,7 @@
       "id": "INF-50",
       "inflow": {
         "churn_48h": 14,
-        "churn_7d": 46,
+        "churn_7d": 45,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 5,
@@ -1137,11 +1137,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 8,
-          "ticked": 38,
+          "ticked": 37,
           "transferred_folded": 0
         },
         "closed_48h": 9,
-        "closed_7d": 38,
+        "closed_7d": 37,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 6,
@@ -2493,7 +2493,7 @@
       "track": "exl3 cpu mi210 implementation"
     },
     {
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 153,
       "blocked": 0,
       "blocked_by": [
@@ -2507,22 +2507,22 @@
       "handoff": "autokernel-akx-program.md",
       "id": "INF-82",
       "inflow": {
-        "churn_48h": 7,
-        "churn_7d": 56,
+        "churn_48h": 8,
+        "churn_7d": 57,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 44,
+          "ticked": 45,
           "transferred_folded": 9
         },
-        "closed_48h": 7,
-        "closed_7d": 44,
+        "closed_48h": 8,
+        "closed_7d": 45,
         "followup_48h": 0,
         "followup_7d": 9,
         "intake_48h": 6,
@@ -2530,6 +2530,15 @@
         "open_followup_backed": 9,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "746eede50d67a39633ad34aa2fe2307e3ba05c58",
+            "text": "AKX-ALL-31.QDEC \u2014 Exhaustive code-space decode check per served quant type (intake-2555#record).\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -2592,15 +2601,6 @@
             "sha": "be4a86e9d2ee1c174db8373ecc861ed06f00b260",
             "text": "[inference] Read, then run, MMA-Sim's CDNA2 equivalence test on the MI210 in an isolated venv (R\u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-04",
-            "dest": null,
-            "id": "MI210-FA4-SPLITKV-AND-SPARSE-SOFTMAX-1",
-            "kind": "ticked",
-            "sha": "251fd31ab72d7165e670169bb0529f564ffef2c7",
-            "text": "[non-inference] Port to gfx90a wave64 (`fattn.cu:L676,L1180,L1761`, `ggml-hip/CMakeLists.txt:L92\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -2702,7 +2702,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-07",
+      "last_advanced": "2026-12-08",
       "next_action": "Run AKX-P2d W3 CPU floor, AKX-P3a confirmation rows (post-hold) & AKX-ALL-3..34",
       "open": 10,
       "priority": 0.0047,
@@ -3338,7 +3338,7 @@
       "id": "RTG-08",
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 13,
+        "churn_7d": 12,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3348,11 +3348,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 13,
+          "ticked": 12,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 13,
+        "closed_7d": 12,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -4323,7 +4323,7 @@
       "id": "RTG-58",
       "inflow": {
         "churn_48h": 6,
-        "churn_7d": 76,
+        "churn_7d": 75,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -4333,11 +4333,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 12,
-          "ticked": 55,
+          "ticked": 54,
           "transferred_folded": 9
         },
         "closed_48h": 6,
-        "closed_7d": 55,
+        "closed_7d": 54,
         "followup_48h": 0,
         "followup_7d": 9,
         "intake_48h": 3,

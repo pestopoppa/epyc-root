@@ -1,0 +1,11 @@
+{
+  "schema": "epyc.champion.receipt.v1",
+  "tree": "llama.cpp",
+  "commit": "4db1a4c14061a1962cdb81a2175f491baedfa2ba",
+  "recorded_at": "2026-12-08T05:05:24Z",
+  "evidence": "/mnt/raid0/llm/epyc-inference-research/data/gpu-mi210/gpu_gate_w35_4db1a4c14.json",
+  "kind": "gate",
+  "gate": "gpu-gate",
+  "status": "pass",
+  "detail": "S1 MI210 Wave 35A-D default-ON Gate 1 15/15 PASS (6/6 0-KLD, peak 49.9 GiB, 0 spills across 8096 kernels; EIR@d6a83a234; Headline ABBA 21/21 OK up to +40.1% EIR@47edd1bdb; Gate 2 12/12 PASS 0.996x..3.384x vs v11/W2 EIR@6b2bba9cd)"
+}

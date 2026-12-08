@@ -154,22 +154,22 @@
       "closed_in_file": 56,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 7,
-        "churn_7d": 56,
+        "churn_48h": 8,
+        "churn_7d": 57,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 44,
+          "ticked": 45,
           "transferred_folded": 9
         },
-        "closed_48h": 7,
-        "closed_7d": 44,
+        "closed_48h": 8,
+        "closed_7d": 45,
         "followup_48h": 0,
         "followup_7d": 9,
         "intake_48h": 6,
@@ -177,6 +177,15 @@
         "open_followup_backed": 9,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "746eede50d67a39633ad34aa2fe2307e3ba05c58",
+            "text": "AKX-ALL-31.QDEC \u2014 Exhaustive code-space decode check per served quant type (intake-2555#record).\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -239,15 +248,6 @@
             "sha": "be4a86e9d2ee1c174db8373ecc861ed06f00b260",
             "text": "[inference] Read, then run, MMA-Sim's CDNA2 equivalence test on the MI210 in an isolated venv (R\u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-04",
-            "dest": null,
-            "id": "MI210-FA4-SPLITKV-AND-SPARSE-SOFTMAX-1",
-            "kind": "ticked",
-            "sha": "251fd31ab72d7165e670169bb0529f564ffef2c7",
-            "text": "[non-inference] Port to gfx90a wave64 (`fattn.cu:L676,L1180,L1761`, `ggml-hip/CMakeLists.txt:L92\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -349,7 +349,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-07",
+      "last_advanced": "2026-12-08",
       "open": 10,
       "owner_index": "inference-research-index.md",
       "prune": {
@@ -369,7 +369,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 3,
-        "churn_7d": 52,
+        "churn_7d": 50,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
@@ -378,12 +378,12 @@
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 7,
-          "ticked": 45,
+          "removed_declined": 6,
+          "ticked": 44,
           "transferred_folded": 0
         },
         "closed_48h": 2,
-        "closed_7d": 45,
+        "closed_7d": 44,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -924,7 +924,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 13,
+        "churn_7d": 12,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -934,11 +934,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 13,
+          "ticked": 12,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 13,
+        "closed_7d": 12,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -2378,7 +2378,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 6,
-        "churn_7d": 76,
+        "churn_7d": 75,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2388,11 +2388,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 12,
-          "ticked": 55,
+          "ticked": 54,
           "transferred_folded": 9
         },
         "closed_48h": 6,
-        "closed_7d": 55,
+        "closed_7d": 54,
         "followup_48h": 0,
         "followup_7d": 9,
         "intake_48h": 3,
@@ -3601,7 +3601,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 14,
-        "churn_7d": 46,
+        "churn_7d": 45,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 5,
@@ -3611,11 +3611,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 8,
-          "ticked": 38,
+          "ticked": 37,
           "transferred_folded": 0
         },
         "closed_48h": 9,
-        "closed_7d": 38,
+        "closed_7d": 37,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 6,

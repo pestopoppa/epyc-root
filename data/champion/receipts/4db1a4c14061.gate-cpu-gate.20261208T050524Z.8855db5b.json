@@ -1,0 +1,11 @@
+{
+  "schema": "epyc.champion.receipt.v1",
+  "tree": "llama.cpp",
+  "commit": "4db1a4c14061a1962cdb81a2175f491baedfa2ba",
+  "recorded_at": "2026-12-08T05:05:24Z",
+  "evidence": "/mnt/raid0/llm/epyc-inference-research/data/c26-campaign-20261130/S2-W35-4DB1A4C14-CPU-GATE-AND-V11-NOREG.json",
+  "kind": "gate",
+  "gate": "cpu-gate",
+  "status": "pass",
+  "detail": "S2 CPU-Gate 100% PASS on 4db1a4c14 (3/3 linkage, 10/10 unit tests incl. fixed test-gdn-sublayer-plan, P8 CPU canaries 211/211+8/8, FLASH_ATTN_EXT 5683/5683, 100% greedy Qwen4 bit-exact parity vs 184b8c93f; EIR@b0fbf440a)"
+}
