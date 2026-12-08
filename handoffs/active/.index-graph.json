@@ -23,6 +23,16 @@
       "to": "INF-70"
     },
     {
+      "from": "INF-89",
+      "kind": "dep",
+      "to": "INF-50"
+    },
+    {
+      "from": "INF-89",
+      "kind": "dep",
+      "to": "INF-59"
+    },
+    {
       "from": "PIP-04",
       "kind": "dep",
       "to": "INF-83"
@@ -65,6 +75,18 @@
       "from": "INF-50",
       "kind": "ref",
       "to": "INF-65",
+      "weight": 2
+    },
+    {
+      "from": "INF-50",
+      "kind": "ref",
+      "to": "INF-89",
+      "weight": 2
+    },
+    {
+      "from": "INF-59",
+      "kind": "ref",
+      "to": "INF-89",
       "weight": 2
     },
     {
@@ -158,11 +180,11 @@
       "weight": 3
     }
   ],
-  "generated_at": "2026-12-08T10:55:27Z",
-  "head_sha": "e8dcd70b5c0d33bc31c9f015e5b046c405ab2bce",
+  "generated_at": "2026-12-08T11:04:18Z",
+  "head_sha": "bf6723b97c228ec6cfea848ae08b195d09dc7304",
   "inflow_summary": {
     "churn_48h": 144,
-    "churn_7d": 743,
+    "churn_7d": 734,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 16,
@@ -172,13 +194,13 @@
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 125,
-      "ticked": 575,
+      "ticked": 566,
       "transferred_folded": 43
     },
     "closed_48h": 128,
-    "closed_7d": 575,
-    "followup_48h": 1,
-    "followup_7d": 82,
+    "closed_7d": 566,
+    "followup_48h": 2,
+    "followup_7d": 83,
     "intake_48h": 79,
     "intake_7d": 151,
     "retired_churn_48h": [],
@@ -187,13 +209,13 @@
         "completed_archive": 0,
         "date": "2026-12-03",
         "dest_state": "completed",
-        "exits": 20,
+        "exits": 18,
         "file": "handoffs/active/rocm-kernel-authoring.md",
         "id": "INF-03",
         "removed_declined": 1,
         "sha": "6fb4c5dddc152c6bbe0362f85e58d265b7f5540a",
         "slug": "rocm-kernel-authoring",
-        "ticked": 18,
+        "ticked": 16,
         "transferred_folded": 1
       }
     ]
@@ -527,7 +549,7 @@
       "id": "EVL-10",
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 12,
+        "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -537,11 +559,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 12,
+          "ticked": 10,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 12,
+        "closed_7d": 10,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -1120,7 +1142,7 @@
       "blocked_by": [],
       "closed": 387,
       "closed_in_file": 51,
-      "dispatchable": 13,
+      "dispatchable": 8,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "speculative-decoding.md",
@@ -1142,12 +1164,12 @@
         },
         "closed_48h": 12,
         "closed_7d": 37,
-        "followup_48h": 1,
-        "followup_7d": 1,
+        "followup_48h": 2,
+        "followup_7d": 2,
         "intake_48h": 16,
         "intake_7d": 26,
-        "open_followup_backed": 8,
-        "open_intake_backed": 5,
+        "open_followup_backed": 4,
+        "open_intake_backed": 4,
         "recent_churns": [
           {
             "date": "2026-12-08",
@@ -1225,6 +1247,15 @@
         "recent_followups": [
           {
             "date": "2026-12-08",
+            "id": "COLAB-SELECTOR-FIT-1",
+            "intakes": [],
+            "title": "[non-inference] Colab Ultra 20x Immediate Queue #3: Fit a trained top-16 candidate-lattice re-se\u2026",
+            "ts": "2026-12-08T10:56:05+00:00",
+            "via": "handoffs(colab): file COLAB-SELECTOR-FIT-1 and record Mo",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-08",
             "id": "SPEC-GRAM-DSPARK",
             "intakes": [],
             "title": "[inference] SPEC-GRAM.1 part (2), draft-dspark arm: same JSON-schema request class, driver and P\u2026",
@@ -1283,7 +1314,7 @@
       },
       "last_advanced": "2026-12-08",
       "next_action": "S2: run approved 27B target-precision control (then delete BF16) & SPEC-GRAM-DSPARK; S1/S2: fix CAFE-4 tol & DF2-EXL3 serving",
-      "open": 13,
+      "open": 8,
       "priority": 0.9769,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-gnx-r2-nativeproof-20261026: harness fix: original native read-onl",
@@ -1293,7 +1324,7 @@
         "source": "file",
         "tier": 0,
         "tier_name": "T0 inference-prep",
-        "unblocks": 0,
+        "unblocks": 1,
         "unblocks_rows": [
           "INF-62",
           "INF-65",
@@ -1319,7 +1350,7 @@
       "blocked_by": [],
       "closed": 148,
       "closed_in_file": 10,
-      "dispatchable": 33,
+      "dispatchable": 32,
       "domain": "inference-research",
       "guarded": 0,
       "handoff": "long-context-program.md",
@@ -1345,7 +1376,7 @@
         "followup_7d": 7,
         "intake_48h": 6,
         "intake_7d": 8,
-        "open_followup_backed": 29,
+        "open_followup_backed": 28,
         "open_intake_backed": 4,
         "recent_churns": [
           {
@@ -1518,7 +1549,7 @@
       },
       "last_advanced": "2026-12-08",
       "next_action": "Run YARN-NATIVE-WINDOW-GATE; then the REPL-EMB-A7 file + bounded-read probe (harness-program.md); \u2265256k YaRN parked until C8-1",
-      "open": 33,
+      "open": 32,
       "priority": 0.8786,
       "priority_basis": {
         "basis": "T4 inference-ready best open item (I): YARN-AGG-1 \u2014 Aggregation and recall arms for the YaRN gate: Oolong, HELMET recall and RAG,",
@@ -1528,7 +1559,7 @@
         "source": "file",
         "tier": 4,
         "tier_name": "T4 inference live",
-        "unblocks": 0,
+        "unblocks": 1,
         "unblocks_rows": []
       },
       "priority_rank": 9,
@@ -2707,7 +2738,7 @@
       "last_advanced": "2026-12-08",
       "next_action": "Run AKX-P2d W3 CPU floor, AKX-P3a confirmation rows (post-hold) & AKX-ALL-3..34",
       "open": 9,
-      "priority": 0.0047,
+      "priority": 0.0057,
       "priority_basis": {
         "campaign": 0,
         "source": "heuristic",
@@ -2833,7 +2864,7 @@
       "last_advanced": "2026-12-03",
       "next_action": "production-consolidated-v11 (32a68f07a/b10944) PROMOTED & LIVE 2026-12-03; run V11-POST-PADDLE, V11-MI210-PREFILL-RUNBOOK & v12 CH-18",
       "open": 3,
-      "priority": 0.0565,
+      "priority": 0.0545,
       "priority_basis": {
         "campaign": 0,
         "source": "heuristic",
@@ -2951,7 +2982,7 @@
       "last_advanced": "2026-12-04",
       "next_action": "Run AMD-UP-0 source and overlap preflight, then first-wave scouts AMD-UP-1, AMD-UP-2, AMD-UP-4",
       "open": 27,
-      "priority": 0.0047,
+      "priority": 0.0057,
       "priority_basis": {
         "campaign": 0,
         "source": "heuristic",
@@ -2961,6 +2992,60 @@
       "readiness": "blocked",
       "state": "active",
       "track": "amd upstream contribution and collaboration"
+    },
+    {
+      "age_days": null,
+      "blocked": 0,
+      "blocked_by": [
+        "INF-50",
+        "INF-59"
+      ],
+      "closed": 0,
+      "dispatchable": 6,
+      "domain": "inference-research",
+      "guarded": 0,
+      "handoff": "colab-training-program.md",
+      "id": "INF-89",
+      "inflow": {
+        "churn_48h": 0,
+        "churn_7d": 0,
+        "churn_breakdown_48h": {
+          "completed_archive": 0,
+          "removed_declined": 0,
+          "ticked": 0,
+          "transferred_folded": 0
+        },
+        "churn_breakdown_7d": {
+          "completed_archive": 0,
+          "removed_declined": 0,
+          "ticked": 0,
+          "transferred_folded": 0
+        },
+        "closed_48h": 0,
+        "closed_7d": 0,
+        "followup_48h": 0,
+        "followup_7d": 0,
+        "intake_48h": 0,
+        "intake_7d": 0,
+        "open_followup_backed": 5,
+        "open_intake_backed": 1,
+        "recent_churns": [],
+        "recent_followups": [],
+        "recent_intakes": []
+      },
+      "last_advanced": null,
+      "next_action": "Run Month-1 Immediate Queue: PHOTON-KV (post-INF59-LUX), DF2-BLOCK16 (1h sweep), SELECTOR-FIT (4-12h)",
+      "open": 6,
+      "priority": 0.0057,
+      "priority_basis": {
+        "campaign": 0,
+        "source": "heuristic",
+        "unblocks": 0
+      },
+      "priority_rank": 26,
+      "readiness": "blocked",
+      "state": "active",
+      "track": "colab ultra 20x training program"
     },
     {
       "age_days": 8,
@@ -3039,7 +3124,7 @@
       "id": "REV-02",
       "inflow": {
         "churn_48h": 2,
-        "churn_7d": 8,
+        "churn_7d": 5,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3049,11 +3134,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 8,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "closed_48h": 2,
-        "closed_7d": 8,
+        "closed_7d": 5,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -3104,33 +3189,6 @@
             "kind": "ticked",
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "RM-11 \u2014 Separate the two competing explanations for our near-chance reviewer discrimination",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-01",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "fb9e6cf8c35ab03384402b65a41c0f5fd1f9a732",
-            "text": "HG-1 \u2014 Threshold policy from H4/H5 reliability-by-confidence-bucket curves (per-domain).",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-01",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "fb9e6cf8c35ab03384402b65a41c0f5fd1f9a732",
-            "text": "HG-5 \u2014 Server-side surfacing: /v1 response fields + x_ override to force/suppress escalation (ha\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-01",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "fb9e6cf8c35ab03384402b65a41c0f5fd1f9a732",
-            "text": "LB-1 \u2014 Reproduce + attribute the regression: which calls dominate (plan-review prompt count vs p\u2026",
             "window_48h": false
           }
         ],
@@ -3350,7 +3408,7 @@
       "id": "RTG-08",
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 11,
+        "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3360,11 +3418,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 11,
+          "ticked": 10,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 11,
+        "closed_7d": 10,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -3807,7 +3865,7 @@
       "last_advanced": "2026-12-08",
       "next_action": "Run TASKFLOW-STAGE1 comparison & apply AKPL-P1/P5/P6 + compute-guard/estimator after operator D9-ack",
       "open": 9,
-      "priority": 0.0047,
+      "priority": 0.0057,
       "priority_basis": {
         "campaign": 0,
         "source": "heuristic",
@@ -4165,7 +4223,7 @@
       "id": "RTG-36",
       "inflow": {
         "churn_48h": 2,
-        "churn_7d": 9,
+        "churn_7d": 8,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -4175,11 +4233,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 8,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "closed_48h": 2,
-        "closed_7d": 8,
+        "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -5023,13 +5081,14 @@
       "INF-82",
       "INF-83",
       "INF-88",
+      "INF-89",
       "RTG-100"
     ],
     "order": "per node, priority_basis.source says which won. file/override: the operator's ordering method (tier + rank in backlog-priority.json). heuristic: has open work > CURRENT-CAMPAIGN.md membership (2 newest block, 1 older) > rows transitively gated via dep edges > ready before blocked; heuristic rows sit below file rows",
     "priority": "0.0 lowest .. 1.0 highest, mid-rank percentile; priority_rank 1 = highest",
     "sources": {
       "file": 24,
-      "heuristic": 4,
+      "heuristic": 5,
       "override": 0
     },
     "tiers": {
@@ -5044,7 +5103,7 @@
     }
   },
   "readiness_counts": {
-    "blocked": 5,
+    "blocked": 6,
     "no_open": 0,
     "ready": 23
   },

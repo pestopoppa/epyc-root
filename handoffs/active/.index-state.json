@@ -2,7 +2,7 @@
   "domains": {
     "inference-research-index.md": {
       "blocked": 2,
-      "handoffs": 12,
+      "handoffs": 13,
       "oldest_advance": "2026-12-03",
       "open": 181
     },
@@ -916,6 +916,49 @@
       "state": "active",
       "total": 148
     },
+    "colab-training-program.md": {
+      "blocked": 0,
+      "closed": 0,
+      "guarded": 0,
+      "inflow": {
+        "churn_48h": 0,
+        "churn_7d": 0,
+        "churn_breakdown_48h": {
+          "completed_archive": 0,
+          "removed_declined": 0,
+          "ticked": 0,
+          "transferred_folded": 0
+        },
+        "churn_breakdown_7d": {
+          "completed_archive": 0,
+          "removed_declined": 0,
+          "ticked": 0,
+          "transferred_folded": 0
+        },
+        "closed_48h": 0,
+        "closed_7d": 0,
+        "followup_48h": 0,
+        "followup_7d": 0,
+        "intake_48h": 0,
+        "intake_7d": 0,
+        "open_followup_backed": 5,
+        "open_intake_backed": 1,
+        "recent_churns": [],
+        "recent_followups": [],
+        "recent_intakes": []
+      },
+      "last_advanced": null,
+      "open": 6,
+      "owner_index": "inference-research-index.md",
+      "prune": {
+        "blocker": "open-tasks",
+        "candidate": false,
+        "evidence": null
+      },
+      "row_id": "INF-89",
+      "state": "active",
+      "total": 6
+    },
     "context-and-token-economy.md": {
       "archived_closed": 213,
       "blocked": 0,
@@ -924,7 +967,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 11,
+        "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -934,11 +977,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 11,
+          "ticked": 10,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 11,
+        "closed_7d": 10,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -2596,7 +2639,7 @@
         "followup_7d": 7,
         "intake_48h": 6,
         "intake_7d": 8,
-        "open_followup_backed": 29,
+        "open_followup_backed": 28,
         "open_intake_backed": 4,
         "recent_churns": [
           {
@@ -2768,7 +2811,7 @@
         ]
       },
       "last_advanced": "2026-12-08",
-      "open": 33,
+      "open": 32,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2777,7 +2820,7 @@
       },
       "row_id": "INF-59",
       "state": "active",
-      "total": 181
+      "total": 180
     },
     "memory-program.md": {
       "archived_closed": 139,
@@ -2787,7 +2830,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 12,
+        "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2797,11 +2840,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 12,
+          "ticked": 10,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 12,
+        "closed_7d": 10,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -3345,7 +3388,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 2,
-        "churn_7d": 8,
+        "churn_7d": 5,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3355,11 +3398,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 8,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "closed_48h": 2,
-        "closed_7d": 8,
+        "closed_7d": 5,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -3410,33 +3453,6 @@
             "kind": "ticked",
             "sha": "524fcc35c69536d8768fce9d0d28496e20fbda1b",
             "text": "RM-11 \u2014 Separate the two competing explanations for our near-chance reviewer discrimination",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-01",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "fb9e6cf8c35ab03384402b65a41c0f5fd1f9a732",
-            "text": "HG-1 \u2014 Threshold policy from H4/H5 reliability-by-confidence-bucket curves (per-domain).",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-01",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "fb9e6cf8c35ab03384402b65a41c0f5fd1f9a732",
-            "text": "HG-5 \u2014 Server-side surfacing: /v1 response fields + x_ override to force/suppress escalation (ha\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-01",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "fb9e6cf8c35ab03384402b65a41c0f5fd1f9a732",
-            "text": "LB-1 \u2014 Reproduce + attribute the regression: which calls dominate (plan-review prompt count vs p\u2026",
             "window_48h": false
           }
         ],
@@ -3638,12 +3654,12 @@
         },
         "closed_48h": 12,
         "closed_7d": 37,
-        "followup_48h": 1,
-        "followup_7d": 1,
+        "followup_48h": 2,
+        "followup_7d": 2,
         "intake_48h": 16,
         "intake_7d": 26,
-        "open_followup_backed": 8,
-        "open_intake_backed": 5,
+        "open_followup_backed": 4,
+        "open_intake_backed": 4,
         "recent_churns": [
           {
             "date": "2026-12-08",
@@ -3721,6 +3737,15 @@
         "recent_followups": [
           {
             "date": "2026-12-08",
+            "id": "COLAB-SELECTOR-FIT-1",
+            "intakes": [],
+            "title": "[non-inference] Colab Ultra 20x Immediate Queue #3: Fit a trained top-16 candidate-lattice re-se\u2026",
+            "ts": "2026-12-08T10:56:05+00:00",
+            "via": "handoffs(colab): file COLAB-SELECTOR-FIT-1 and record Mo",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-08",
             "id": "SPEC-GRAM-DSPARK",
             "intakes": [],
             "title": "[inference] SPEC-GRAM.1 part (2), draft-dspark arm: same JSON-schema request class, driver and P\u2026",
@@ -3778,7 +3803,7 @@
         ]
       },
       "last_advanced": "2026-12-08",
-      "open": 13,
+      "open": 8,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3787,7 +3812,7 @@
       },
       "row_id": "INF-50",
       "state": "active",
-      "total": 400
+      "total": 395
     },
     "speech-and-multimodal.md": {
       "archived_closed": 121,
@@ -3916,7 +3941,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 2,
-        "churn_7d": 9,
+        "churn_7d": 8,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3926,11 +3951,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 8,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "closed_48h": 2,
-        "closed_7d": 8,
+        "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -4247,7 +4272,7 @@
   "retired_inflows": [
     {
       "churn_48h": 0,
-      "churn_7d": 20,
+      "churn_7d": 18,
       "churn_breakdown_48h": {
         "completed_archive": 0,
         "removed_declined": 0,
@@ -4257,11 +4282,11 @@
       "churn_breakdown_7d": {
         "completed_archive": 0,
         "removed_declined": 1,
-        "ticked": 18,
+        "ticked": 16,
         "transferred_folded": 1
       },
       "closed_48h": 0,
-      "closed_7d": 18,
+      "closed_7d": 16,
       "followup_48h": 0,
       "followup_7d": 2,
       "intake_48h": 0,
@@ -4571,6 +4596,18 @@
       "line": 19,
       "next_action": "Run AMD-UP-0 source and overlap preflight, then first-wave scouts AMD-UP-1, AMD-UP-2, AMD-UP-4",
       "track": "amd upstream contribution and collaboration"
+    },
+    "INF-89": {
+      "deps": [
+        "INF-50",
+        "INF-59"
+      ],
+      "handoff": "colab-training-program.md",
+      "id": "INF-89",
+      "index": "inference-research-index.md",
+      "line": 27,
+      "next_action": "Run Month-1 Immediate Queue: PHOTON-KV (post-INF59-LUX), DF2-BLOCK16 (1h sweep), SELECTOR-FIT (4-12h)",
+      "track": "colab ultra 20x training program"
     },
     "PIP-04": {
       "deps": [

@@ -6,7 +6,7 @@ author: intake
 written: '2026-12-08'
 accepted: owner
 where:
-- epyc-root:handoffs/active/speculative-decoding.md
+- epyc-root:handoffs/active/colab-training-program.md
 - epyc-root:research/deep-dives/intake-20261208-dec8/w4b-colab-training-reeval.md
 approach: 'Queue this head-to-head distillation trial behind the top three notebook priorities; execute equal-compute runs
   contrasting restricted divergence against causal-step filtering with periodic checkpoint saves, then evaluate quantized
@@ -20,6 +20,6 @@ tier: terra
 grounded:
   at: '2026-12-08'
   blobs:
-    epyc-root:handoffs/active/speculative-decoding.md: 72a1dd531a52978107e0613ff20c9672a21260fa
+    epyc-root:handoffs/active/colab-training-program.md: 72a1dd531a52978107e0613ff20c9672a21260fa
     epyc-root:research/deep-dives/intake-20261208-dec8/w4b-colab-training-reeval.md: 183d4cec447627c1a2c771dce3c668d3e4715e96
 ---
