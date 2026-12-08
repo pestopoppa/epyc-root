@@ -95,3 +95,7 @@
 - **Backend (`scripts/handoffs/index_state.py`):** Added cross-handoff unresolved `box_gate` edge extraction, additive per-node `gate_breakdown` (`actionable` + `inference_gated` + `operator_gated` + `dep_blocked` == `open`), `actionable_open`, and `effective_readiness` (`actionable` / `inference_only` / `operator_gated` / `blocked` / `clear`) while preserving backward-compatible `readiness`.
 - **Live totals:** `29` tracks, `{'actionable': 213, 'inference_gated': 213, 'operator_gated': 126, 'dep_blocked': 77}`, `effective_readiness={'actionable': 19, 'blocked': 8, 'inference_only': 2}`.
 - **Verification:** `22/22` PASS (`tests/test_dashboard_handoff_graph_readiness.py` + `tests/test_index_state_gate_breakdown.py`), stub-DOM & JS syntax clean, `ruff` clean on new test file, `index_state.py --check` `0 problem(s)`, regenerated live `.index-graph.json` + `.index-state.json`, and refreshed `:8100`.
+
+### Wave 15 (Part 2) — `T2.1` (+ Folded `T2.2`) Blended-Cost Reward & GPU-Residency `cost_tier` Closed `[x]` (11:28Z)
+- **Repo push:** `epyc-orchestrator@3036af60` (`94/94` PASS across 5 test files, `0` ruff).
+- **Deliverables:** `orchestration/repl_memory/q_reward.py` (blended `gpu_generation_ms` term), `scripts/autopilot/eval_tower.py` (capped composite GPU-residency `cost_tier`), `src/api/routes/chat_pipeline/scaffold_composite.py` (composite timing metadata), `tests/unit/test_t21_blended_cost_reward.py` (`11` new tests).

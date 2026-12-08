@@ -188,8 +188,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-08T11:22:53Z",
-  "head_sha": "ce28d638bd890deb2737b2ec25fb3ca70d4f3715",
+  "generated_at": "2026-12-08T11:29:58Z",
+  "head_sha": "ecf74fa4d2827ca2bb2dd13c14e5196ce03ac661",
   "inflow_summary": {
     "churn_48h": 158,
     "churn_7d": 742,
@@ -3388,18 +3388,18 @@
       "track": "glm52 reviewer capability gates"
     },
     {
-      "actionable_open": 35,
+      "actionable_open": 34,
       "age_days": 0,
       "archived_closed": 314,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 336,
-      "closed_in_file": 22,
-      "dispatchable": 69,
+      "closed": 337,
+      "closed_in_file": 23,
+      "dispatchable": 68,
       "domain": "routing-and-optimization",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 35,
+        "actionable": 34,
         "dep_blocked": 3,
         "inference_gated": 6,
         "operator_gated": 26
@@ -3428,7 +3428,7 @@
         "followup_7d": 1,
         "intake_48h": 0,
         "intake_7d": 3,
-        "open_followup_backed": 60,
+        "open_followup_backed": 59,
         "open_intake_backed": 10,
         "recent_churns": [
           {
@@ -3541,7 +3541,7 @@
       },
       "last_advanced": "2026-12-08",
       "next_action": "Carry the model-keyed preservation decision into the v11 qualification package.",
-      "open": 70,
+      "open": 69,
       "priority": 0.6763,
       "priority_basis": {
         "basis": "T6 inference-ready best open item (I): AP-29b \u2014 Compare correctness-first LEXICOGRAPHIC selection against the scalarized cost-awa",
