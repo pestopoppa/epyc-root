@@ -28,7 +28,7 @@
       "blocked": 3,
       "handoffs": 9,
       "oldest_advance": "2026-12-07",
-      "open": 247
+      "open": 246
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -1201,7 +1201,7 @@
         "closed_48h": 2,
         "closed_7d": 21,
         "followup_48h": 0,
-        "followup_7d": 3,
+        "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 7,
         "open_followup_backed": 4,
@@ -1280,35 +1280,7 @@
             "window_48h": false
           }
         ],
-        "recent_followups": [
-          {
-            "date": "2026-12-02",
-            "id": "S2-W12-REPACK-FLATSLAB",
-            "intakes": [],
-            "title": "[inference] Add D1 barrier-free flat-slab and multi-col partition to repack.cpp forward_mul_mat_\u2026",
-            "ts": "2026-12-02T07:55:43+00:00",
-            "via": "wrap-up(s2-cpu-bw): sync Waves 10-11 Q38FN receipts and ",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-02",
-            "id": "S2-W12-Q8-DENSE-UPGATE",
-            "intakes": [],
-            "title": "[inference] Replace 16-row (768-stream) mul_mat_q8_0_q8_2H_zmm_up_gate_16row with 1/2-row K-pair\u2026",
-            "ts": "2026-12-02T07:55:43+00:00",
-            "via": "wrap-up(s2-cpu-bw): sync Waves 10-11 Q38FN receipts and ",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-02",
-            "id": "S2-W12-IDXK-BF16-PROMOTE",
-            "intakes": [],
-            "title": "[inference] Vectorize ggml_vec_dot_bf16_f32_exact with AVX-512 in-register widen, wire BF16 shad\u2026",
-            "ts": "2026-12-02T07:55:43+00:00",
-            "via": "wrap-up(s2-cpu-bw): sync Waves 10-11 Q38FN receipts and ",
-            "window_48h": false
-          }
-        ],
+        "recent_followups": [],
         "recent_intakes": [
           {
             "date": "2026-12-07",
@@ -2112,7 +2084,7 @@
         "evidence": null
       },
       "refused": {
-        "421": "dep"
+        "422": "dep"
       },
       "row_id": "UFH-01",
       "state": "active",
@@ -2368,8 +2340,8 @@
     "kv-cache-program.md": {
       "archived_closed": 450,
       "blocked": 1,
-      "closed": 540,
-      "closed_in_file": 90,
+      "closed": 541,
+      "closed_in_file": 91,
       "guarded": 0,
       "inflow": {
         "churn_48h": 17,
@@ -2392,7 +2364,7 @@
         "followup_7d": 9,
         "intake_48h": 1,
         "intake_7d": 3,
-        "open_followup_backed": 22,
+        "open_followup_backed": 21,
         "open_intake_backed": 8,
         "recent_churns": [
           {
@@ -2546,7 +2518,7 @@
         ]
       },
       "last_advanced": "2026-12-09",
-      "open": 29,
+      "open": 28,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3730,22 +3702,22 @@
       "closed_in_file": 24,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 8,
+        "churn_48h": 6,
+        "churn_7d": 9,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 4,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
-        "closed_7d": 7,
+        "closed_48h": 5,
+        "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -3753,6 +3725,15 @@
         "open_followup_backed": 26,
         "open_intake_backed": 14,
         "recent_churns": [
+          {
+            "date": "2026-12-09",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "2c3f8dc90beea955bbf4c25b05732238a377c390",
+            "text": "CS-8.G1B-CUSTODY-20261101 \u2014 bind and qualify the predeclared Whisper screen. The [intermediate r\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-09",
             "dest": null,
@@ -3814,15 +3795,6 @@
             "kind": "ticked",
             "sha": "4245f37e86bc79f88539bc178ec5ea71e5bf9e08",
             "text": "CS-43 \u2014 upstream the gfx90a argsort fix (thread-strided bitonic sort) to the qwentts.cpp / ggml \u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-04",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "c76dcbc134fb7b4225e11d2f09492f6112d2fd4c",
-            "text": "CS-43.1 \u2014 gfx90a verification of the upstream ggml that carries the thread-strided argsort, on a\u2026",
             "window_48h": false
           }
         ],
