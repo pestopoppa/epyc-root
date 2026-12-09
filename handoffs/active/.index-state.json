@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-03",
-      "open": 152
+      "open": 151
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -1879,22 +1879,22 @@
       "closed_in_file": 68,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 15,
-        "churn_7d": 45,
+        "churn_48h": 16,
+        "churn_7d": 46,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 14,
+          "ticked": 15,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 6,
-          "ticked": 27,
+          "ticked": 28,
           "transferred_folded": 12
         },
-        "closed_48h": 14,
-        "closed_7d": 27,
+        "closed_48h": 15,
+        "closed_7d": 28,
         "followup_48h": 0,
         "followup_7d": 16,
         "intake_48h": 2,
@@ -1902,6 +1902,15 @@
         "open_followup_backed": 65,
         "open_intake_backed": 15,
         "recent_churns": [
+          {
+            "date": "2026-12-09",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "7a323fce60e73bc9e11d121db150a066b4acd0b6",
+            "text": "HS-TD-2 \u2014 Per-turn self-check (noul). [inference] Ask whether the turn satisfied the task before\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-09",
             "dest": null,
@@ -1963,15 +1972,6 @@
             "kind": "removed_declined",
             "sha": "d8664c60c3355f517d81ef2a2c4179a53753926d",
             "text": "M26-POSTCAP-APPLY \u2014 apply the DP-J table row dispositions to the bearing entries (monitor or dec\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-07",
-            "dest": null,
-            "id": "HARNESS-QWEN4-SAMPLER-AB-1",
-            "kind": "ticked",
-            "sha": "d4e27a70958686c6b3f2d224cba12196c1441882",
-            "text": "[inference] Run a paired sampler A/B on the Qwen4 slot through our own harness: temperature 1.0,\u2026",
             "window_48h": true
           }
         ],
@@ -2114,7 +2114,7 @@
         "closed_48h": 10,
         "closed_7d": 21,
         "followup_48h": 0,
-        "followup_7d": 4,
+        "followup_7d": 3,
         "intake_48h": 6,
         "intake_7d": 11,
         "open_followup_backed": 6,
@@ -2219,15 +2219,6 @@
             "title": "[non-inference] Make operator ratify scripts print a commit command that names only paths that d\u2026",
             "ts": "2026-12-05T03:54:08+00:00",
             "via": "wrap-up(claude-kernel-page): champion-branch rule ratifi",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-02",
-            "id": "C27-R7-UNIFIED-FOLD",
-            "intakes": [],
-            "title": "[inference] Fold S1 GPU branch (experimental/c27r6-s1-gpu-bw-20261201) and S2 CPU branch (fork/e\u2026",
-            "ts": "2026-12-02T08:36:46+00:00",
-            "via": "champion(s2-cpu-bw): seal C27-r7-cpu Wave 11 store (0805",
             "window_48h": false
           }
         ],
@@ -3698,8 +3689,8 @@
     "speech-and-multimodal.md": {
       "archived_closed": 121,
       "blocked": 2,
-      "closed": 145,
-      "closed_in_file": 24,
+      "closed": 146,
+      "closed_in_file": 25,
       "guarded": 0,
       "inflow": {
         "churn_48h": 6,
@@ -3723,7 +3714,7 @@
         "intake_48h": 1,
         "intake_7d": 1,
         "open_followup_backed": 26,
-        "open_intake_backed": 14,
+        "open_intake_backed": 13,
         "recent_churns": [
           {
             "date": "2026-12-09",
@@ -3812,7 +3803,7 @@
         ]
       },
       "last_advanced": "2026-12-09",
-      "open": 38,
+      "open": 37,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",

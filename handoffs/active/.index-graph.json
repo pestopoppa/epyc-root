@@ -188,27 +188,27 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-09T08:27:25Z",
-  "head_sha": "2ee1d500025e2bb396040308ce625767dfdd36c8",
+  "generated_at": "2026-12-09T08:38:42Z",
+  "head_sha": "7a323fce60e73bc9e11d121db150a066b4acd0b6",
   "inflow_summary": {
-    "churn_48h": 177,
-    "churn_7d": 637,
+    "churn_48h": 178,
+    "churn_7d": 638,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 22,
-      "ticked": 149,
+      "ticked": 150,
       "transferred_folded": 6
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 122,
-      "ticked": 466,
+      "ticked": 467,
       "transferred_folded": 49
     },
-    "closed_48h": 149,
-    "closed_7d": 466,
+    "closed_48h": 150,
+    "closed_7d": 467,
     "followup_48h": 3,
-    "followup_7d": 81,
+    "followup_7d": 80,
     "intake_48h": 41,
     "intake_7d": 139,
     "retired_churn_48h": [],
@@ -1548,7 +1548,7 @@
         "closed_48h": 10,
         "closed_7d": 21,
         "followup_48h": 0,
-        "followup_7d": 4,
+        "followup_7d": 3,
         "intake_48h": 6,
         "intake_7d": 11,
         "open_followup_backed": 6,
@@ -1653,15 +1653,6 @@
             "title": "[non-inference] Make operator ratify scripts print a commit command that names only paths that d\u2026",
             "ts": "2026-12-05T03:54:08+00:00",
             "via": "wrap-up(claude-kernel-page): champion-branch rule ratifi",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-02",
-            "id": "C27-R7-UNIFIED-FOLD",
-            "intakes": [],
-            "title": "[inference] Fold S1 GPU branch (experimental/c27r6-s1-gpu-bw-20261201) and S2 CPU branch (fork/e\u2026",
-            "ts": "2026-12-02T08:36:46+00:00",
-            "via": "champion(s2-cpu-bw): seal C27-r7-cpu Wave 11 store (0805",
             "window_48h": false
           }
         ],
@@ -2137,18 +2128,18 @@
       "track": "deepseek v41 flash evaluation"
     },
     {
-      "actionable_open": 21,
+      "actionable_open": 20,
       "age_days": 0,
       "archived_closed": 121,
       "blocked": 2,
       "blocked_by": [],
-      "closed": 145,
-      "closed_in_file": 24,
-      "dispatchable": 38,
+      "closed": 146,
+      "closed_in_file": 25,
+      "dispatchable": 37,
       "domain": "inference-research",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 21,
+        "actionable": 20,
         "dep_blocked": 3,
         "inference_gated": 14,
         "operator_gated": 2
@@ -2178,7 +2169,7 @@
         "intake_48h": 1,
         "intake_7d": 1,
         "open_followup_backed": 26,
-        "open_intake_backed": 14,
+        "open_intake_backed": 13,
         "recent_churns": [
           {
             "date": "2026-12-09",
@@ -2268,7 +2259,7 @@
       },
       "last_advanced": "2026-12-09",
       "next_action": "Run live STT5 FLEURS/MUSAN/AA arms (offline WER scorer qualified), STT3 whisper acceptance & STT7 predictions",
-      "open": 40,
+      "open": 39,
       "priority": 0.8571,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-parakeet-observed-canary-20261027: harness fix",
@@ -4667,22 +4658,22 @@
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 15,
-        "churn_7d": 45,
+        "churn_48h": 16,
+        "churn_7d": 46,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 14,
+          "ticked": 15,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 6,
-          "ticked": 27,
+          "ticked": 28,
           "transferred_folded": 12
         },
-        "closed_48h": 14,
-        "closed_7d": 27,
+        "closed_48h": 15,
+        "closed_7d": 28,
         "followup_48h": 0,
         "followup_7d": 16,
         "intake_48h": 2,
@@ -4690,6 +4681,15 @@
         "open_followup_backed": 65,
         "open_intake_backed": 15,
         "recent_churns": [
+          {
+            "date": "2026-12-09",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "7a323fce60e73bc9e11d121db150a066b4acd0b6",
+            "text": "HS-TD-2 \u2014 Per-turn self-check (noul). [inference] Ask whether the turn satisfied the task before\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-09",
             "dest": null,
@@ -4751,15 +4751,6 @@
             "kind": "removed_declined",
             "sha": "d8664c60c3355f517d81ef2a2c4179a53753926d",
             "text": "M26-POSTCAP-APPLY \u2014 apply the DP-J table row dispositions to the bearing entries (monitor or dec\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-07",
-            "dest": null,
-            "id": "HARNESS-QWEN4-SAMPLER-AB-1",
-            "kind": "ticked",
-            "sha": "d4e27a70958686c6b3f2d224cba12196c1441882",
-            "text": "[inference] Run a paired sampler A/B on the Qwen4 slot through our own harness: temperature 1.0,\u2026",
             "window_48h": true
           }
         ],
