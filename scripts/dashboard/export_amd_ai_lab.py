@@ -50,13 +50,37 @@ def strip_internal(obj: Any) -> Any:
     return obj
 
 
+def _has_curated_v11_scoreboard(existing_catalog: dict[str, Any]) -> bool:
+    """True when existing_catalog already carries curated v11 cards (short headline_value + matrices)."""
+    sb = existing_catalog.get("scoreboard")
+    return (
+        isinstance(sb, list)
+        and len(sb) > 0
+        and all(isinstance(row, dict) and bool(row.get("headline_value")) for row in sb)
+    )
+
+
 def build_public_catalog(scoreboard: dict[str, Any], existing_catalog: dict[str, Any]) -> dict[str, Any]:
-    """Merge sanitized public scoreboard into epyc-web's catalog.json shape."""
+    """Merge sanitized public scoreboard into epyc-web's catalog.json shape.
+
+    When ``existing_catalog`` already carries the curated production v11 showcase
+    scoreboard (short ``headline_value`` / ``headline_unit`` / complete ``ctx_np_matrix``
+    cards from ``epyc-web``), preserve all curated showcase fields and refresh only
+    the sanitized ``levers`` and ``lever_history_eras`` from ``scoreboard`` so
+    snapshot exports never clobber production v11 cards or matrices with stale
+    ``candidate_display`` rows.
+    """
     pub = strip_internal(copy.deepcopy(scoreboard))
     # Remove internal source_records paths that only resolve inside the private checkout
     pub.pop("source_records", None)
     for lever in pub.get("levers", []):
         lever.pop("handoff", None)
+
+    if _has_curated_v11_scoreboard(existing_catalog):
+        out = copy.deepcopy(existing_catalog)
+        out["levers"] = pub["levers"]
+        out["lever_history_eras"] = pub.get("lever_history_eras", [])
+        return out
 
     champ = pub.get("tracks", {}).get("champion", {})
     staged = champ.get("staged_c27_r4_commits") or []

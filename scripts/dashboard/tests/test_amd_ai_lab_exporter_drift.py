@@ -58,3 +58,24 @@ def test_helper_fails_on_era_drift():
     bad["lever_history_eras"].pop()
     with pytest.raises(AssertionError):
         assert_no_exporter_drift(SCOREBOARD, bad)
+
+
+def test_curated_v11_scoreboard_and_matrices_preserved():
+    sb = CATALOG["scoreboard"]
+    assert len(sb) == 15, f"expected 15 curated v11 cards, got {len(sb)}"
+    ids = {row["id"] for row in sb}
+    assert "cpu-inkling2-mini" in ids
+    for row in sb:
+        hv = row.get("headline_value")
+        assert isinstance(hv, str) and 1 <= len(hv) <= 20, f"missing/overflow headline_value on {row['id']}: {hv!r}"
+        assert "candidate_display" not in row, f"stale pre-v11 candidate_display leaked onto {row['id']}"
+    # Spot-check complete 12/12 v11 matrices did not get wiped by exporter
+    by_id = {row["id"]: row for row in sb}
+    for card_id in ("gpu-qwen36-35b-a3b", "gpu-qwen38-27b", "cpu-deepseek-v41-flash", "cpu-inkling2-mini"):
+        rows = by_id[card_id]["ctx_np_matrix"]["rows"]
+        filled = sum(
+            1 for r in rows for c in r.get("cells", [])
+            if isinstance(c, dict) and c.get("value") not in (None, "", "—")
+        )
+        assert filled == 12, f"{card_id} matrix regressed to {filled}/12 cells"
+
