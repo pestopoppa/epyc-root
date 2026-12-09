@@ -1385,22 +1385,22 @@
       "closed_in_file": 115,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 98,
+        "churn_48h": 4,
+        "churn_7d": 99,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 52,
-          "ticked": 46,
+          "ticked": 47,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 46,
+        "closed_48h": 4,
+        "closed_7d": 47,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -1408,6 +1408,15 @@
         "open_followup_backed": 5,
         "open_intake_backed": 7,
         "recent_churns": [
+          {
+            "date": "2026-12-09",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "1fec03922b1a701f08833d49cca0d77a56b23cff",
+            "text": "DS41-C7.2 \u2014 Break out GGML_OP_TOP_K and the indexer from the DS41-C8 node profile (intake-2120#r\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -1469,15 +1478,6 @@
             "kind": "ticked",
             "sha": "60ed2d4995a03fb7587f2404c453ec7e244a664c",
             "text": "[non-inference] Build the offline DS41F verify-route census and exact-route oracle over retained\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-04",
-            "dest": null,
-            "id": "DS41-VERIFY-3-HYBRID-STATIC-PARITY-1",
-            "kind": "ticked",
-            "sha": "2c1cdbc8a79b471378a3d26d4ef1991d3c9e10eb",
-            "text": "[non-inference] Upgrade `epyc-inference-research/scripts/benchmark/moe_cache_keep_eldr.py` and t\u2026",
             "window_48h": false
           }
         ],
@@ -1546,7 +1546,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-08",
+      "last_advanced": "2026-12-09",
       "open": 12,
       "owner_index": "inference-research-index.md",
       "prune": {
@@ -2372,12 +2372,12 @@
       "closed_in_file": 90,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 18,
+        "churn_48h": 17,
         "churn_7d": 75,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 18,
+          "ticked": 17,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2386,7 +2386,7 @@
           "ticked": 55,
           "transferred_folded": 9
         },
-        "closed_48h": 18,
+        "closed_48h": 17,
         "closed_7d": 55,
         "followup_48h": 0,
         "followup_7d": 9,

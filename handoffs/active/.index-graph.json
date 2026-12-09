@@ -188,11 +188,11 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-09T02:33:18Z",
-  "head_sha": "835722b5c863c44346c7c6c01aed502d6da4ce7d",
+  "generated_at": "2026-12-09T04:17:09Z",
+  "head_sha": "1fec03922b1a701f08833d49cca0d77a56b23cff",
   "inflow_summary": {
     "churn_48h": 173,
-    "churn_7d": 632,
+    "churn_7d": 633,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 21,
@@ -202,11 +202,11 @@
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 121,
-      "ticked": 462,
+      "ticked": 463,
       "transferred_folded": 49
     },
     "closed_48h": 146,
-    "closed_7d": 462,
+    "closed_7d": 463,
     "followup_48h": 3,
     "followup_7d": 84,
     "intake_48h": 41,
@@ -1962,7 +1962,7 @@
     },
     {
       "actionable_open": 2,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 112,
       "blocked": 0,
       "blocked_by": [],
@@ -1981,22 +1981,22 @@
       "handoff": "deepseek-v41-flash-evaluation.md",
       "id": "INF-77",
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 98,
+        "churn_48h": 4,
+        "churn_7d": 99,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 52,
-          "ticked": 46,
+          "ticked": 47,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 46,
+        "closed_48h": 4,
+        "closed_7d": 47,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -2004,6 +2004,15 @@
         "open_followup_backed": 5,
         "open_intake_backed": 7,
         "recent_churns": [
+          {
+            "date": "2026-12-09",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "1fec03922b1a701f08833d49cca0d77a56b23cff",
+            "text": "DS41-C7.2 \u2014 Break out GGML_OP_TOP_K and the indexer from the DS41-C8 node profile (intake-2120#r\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -2065,15 +2074,6 @@
             "kind": "ticked",
             "sha": "60ed2d4995a03fb7587f2404c453ec7e244a664c",
             "text": "[non-inference] Build the offline DS41F verify-route census and exact-route oracle over retained\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-04",
-            "dest": null,
-            "id": "DS41-VERIFY-3-HYBRID-STATIC-PARITY-1",
-            "kind": "ticked",
-            "sha": "2c1cdbc8a79b471378a3d26d4ef1991d3c9e10eb",
-            "text": "[non-inference] Upgrade `epyc-inference-research/scripts/benchmark/moe_cache_keep_eldr.py` and t\u2026",
             "window_48h": false
           }
         ],
@@ -2142,7 +2142,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-08",
+      "last_advanced": "2026-12-09",
       "next_action": "Finish C24-MOE-CACHE-CPUSHARE-SMOKE paired verdict (POST1129-DS41-RECHECK & MOE-CACHE-KEEP-ELDR-1 CLOSED)",
       "open": 12,
       "priority": 0.75,
@@ -4472,12 +4472,12 @@
       "handoff": "kv-cache-program.md",
       "id": "RTG-58",
       "inflow": {
-        "churn_48h": 18,
+        "churn_48h": 17,
         "churn_7d": 75,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 18,
+          "ticked": 17,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -4486,7 +4486,7 @@
           "ticked": 55,
           "transferred_folded": 9
         },
-        "closed_48h": 18,
+        "closed_48h": 17,
         "closed_7d": 55,
         "followup_48h": 0,
         "followup_7d": 9,
