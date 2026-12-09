@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-09T10:43:55Z",
-  "head_sha": "0a209f3d81f9c610235a0243cd304c13aec0f527",
+  "generated_at": "2026-12-09T10:46:53Z",
+  "head_sha": "d9f2836a3b5a2567d977e873579a44c96f9c5930",
   "inflow_summary": {
-    "churn_48h": 184,
-    "churn_7d": 643,
+    "churn_48h": 185,
+    "churn_7d": 644,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 22,
-      "ticked": 156,
+      "ticked": 157,
       "transferred_folded": 6
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 122,
-      "ticked": 472,
+      "ticked": 473,
       "transferred_folded": 49
     },
-    "closed_48h": 156,
-    "closed_7d": 472,
+    "closed_48h": 157,
+    "closed_7d": 473,
     "followup_48h": 3,
     "followup_7d": 80,
     "intake_48h": 36,
@@ -3429,18 +3429,18 @@
       "track": "autopilot continuous optimization"
     },
     {
-      "actionable_open": 4,
+      "actionable_open": 3,
       "age_days": 2,
       "archived_closed": 213,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 229,
-      "closed_in_file": 16,
-      "dispatchable": 35,
+      "closed": 230,
+      "closed_in_file": 17,
+      "dispatchable": 34,
       "domain": "routing-and-optimization",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 4,
+        "actionable": 3,
         "dep_blocked": 12,
         "inference_gated": 17,
         "operator_gated": 2
@@ -3469,7 +3469,7 @@
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 3,
-        "open_followup_backed": 24,
+        "open_followup_backed": 23,
         "open_intake_backed": 11,
         "recent_churns": [
           {
@@ -3572,7 +3572,7 @@
       },
       "last_advanced": "2026-12-07",
       "next_action": "Operator answers Enable decision (A-D); run CF-AB-A7-PROBE & capture TOC-SUPERSEDE-REPL-LOG live",
-      "open": 35,
+      "open": 34,
       "priority": 0.0,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): DCP-6 \u2014 Eval. Measure on a delegation-heavy workload: prefill tokens, end-to-end latency, ",
@@ -4677,22 +4677,22 @@
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 16,
-        "churn_7d": 46,
+        "churn_48h": 17,
+        "churn_7d": 47,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 15,
+          "ticked": 16,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 6,
-          "ticked": 28,
+          "ticked": 29,
           "transferred_folded": 12
         },
-        "closed_48h": 15,
-        "closed_7d": 28,
+        "closed_48h": 16,
+        "closed_7d": 29,
         "followup_48h": 0,
         "followup_7d": 16,
         "intake_48h": 1,
@@ -4700,6 +4700,15 @@
         "open_followup_backed": 65,
         "open_intake_backed": 15,
         "recent_churns": [
+          {
+            "date": "2026-12-09",
+            "dest": null,
+            "id": "HARNESS-LOWBIT-TRACE-CENSUS-1",
+            "kind": "ticked",
+            "sha": "d9f2836a3b5a2567d977e873579a44c96f9c5930",
+            "text": "[non-inference] Run a zero-decode offline census over archived Qwen4-35B-A3B (Q4_K_M vs Q8_0) an\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-09",
             "dest": null,
@@ -4761,15 +4770,6 @@
             "kind": "ticked",
             "sha": "d8664c60c3355f517d81ef2a2c4179a53753926d",
             "text": "M16-FLAGSRC-APPLY \u2014 apply the DP-D row dispositions to the bearing entries' dive_corrections. [n\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "d8664c60c3355f517d81ef2a2c4179a53753926d",
-            "text": "M26-POSTCAP-APPLY \u2014 apply the DP-J table row dispositions to the bearing entries (monitor or dec\u2026",
             "window_48h": true
           }
         ],

@@ -28,7 +28,7 @@
       "blocked": 3,
       "handoffs": 9,
       "oldest_advance": "2026-12-07",
-      "open": 248
+      "open": 247
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -929,8 +929,8 @@
     "context-and-token-economy.md": {
       "archived_closed": 213,
       "blocked": 0,
-      "closed": 229,
-      "closed_in_file": 16,
+      "closed": 230,
+      "closed_in_file": 17,
       "guarded": 0,
       "inflow": {
         "churn_48h": 1,
@@ -953,7 +953,7 @@
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 3,
-        "open_followup_backed": 24,
+        "open_followup_backed": 23,
         "open_intake_backed": 11,
         "recent_churns": [
           {
@@ -1056,7 +1056,7 @@
       },
       "last_advanced": "2026-12-07",
       "needs_owner": 1,
-      "open": 35,
+      "open": 34,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1880,22 +1880,22 @@
       "closed_in_file": 69,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 16,
-        "churn_7d": 46,
+        "churn_48h": 17,
+        "churn_7d": 47,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 15,
+          "ticked": 16,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 6,
-          "ticked": 28,
+          "ticked": 29,
           "transferred_folded": 12
         },
-        "closed_48h": 15,
-        "closed_7d": 28,
+        "closed_48h": 16,
+        "closed_7d": 29,
         "followup_48h": 0,
         "followup_7d": 16,
         "intake_48h": 1,
@@ -1903,6 +1903,15 @@
         "open_followup_backed": 65,
         "open_intake_backed": 15,
         "recent_churns": [
+          {
+            "date": "2026-12-09",
+            "dest": null,
+            "id": "HARNESS-LOWBIT-TRACE-CENSUS-1",
+            "kind": "ticked",
+            "sha": "d9f2836a3b5a2567d977e873579a44c96f9c5930",
+            "text": "[non-inference] Run a zero-decode offline census over archived Qwen4-35B-A3B (Q4_K_M vs Q8_0) an\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-09",
             "dest": null,
@@ -1964,15 +1973,6 @@
             "kind": "ticked",
             "sha": "d8664c60c3355f517d81ef2a2c4179a53753926d",
             "text": "M16-FLAGSRC-APPLY \u2014 apply the DP-D row dispositions to the bearing entries' dive_corrections. [n\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "d8664c60c3355f517d81ef2a2c4179a53753926d",
-            "text": "M26-POSTCAP-APPLY \u2014 apply the DP-J table row dispositions to the bearing entries (monitor or dec\u2026",
             "window_48h": true
           }
         ],
