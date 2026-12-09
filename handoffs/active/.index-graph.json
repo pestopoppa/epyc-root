@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-09T11:35:02Z",
-  "head_sha": "a23cf4acd3d98630cff101785c350739c6212283",
+  "generated_at": "2026-12-09T12:02:05Z",
+  "head_sha": "0b4d561dab50ab19bb725417760ba3ae4951010e",
   "inflow_summary": {
-    "churn_48h": 176,
-    "churn_7d": 640,
+    "churn_48h": 175,
+    "churn_7d": 635,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 22,
-      "ticked": 148,
+      "ticked": 147,
       "transferred_folded": 6
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 122,
-      "ticked": 469,
+      "ticked": 464,
       "transferred_folded": 49
     },
-    "closed_48h": 148,
-    "closed_7d": 469,
+    "closed_48h": 147,
+    "closed_7d": 464,
     "followup_48h": 3,
     "followup_7d": 80,
     "intake_48h": 36,
@@ -2826,7 +2826,7 @@
     },
     {
       "actionable_open": 15,
-      "age_days": 1,
+      "age_days": 0,
       "blocked": 0,
       "blocked_by": [
         "INF-70"
@@ -2954,7 +2954,7 @@
         ],
         "recent_intakes": []
       },
-      "last_advanced": "2026-12-08",
+      "last_advanced": "2026-12-09",
       "next_action": "Run AMD-UP-0 source and overlap preflight, then first-wave scouts AMD-UP-1, AMD-UP-2, AMD-UP-4",
       "open": 26,
       "priority": 0.6786,
@@ -3267,7 +3267,7 @@
       "id": "RTG-02",
       "inflow": {
         "churn_48h": 6,
-        "churn_7d": 17,
+        "churn_7d": 16,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
@@ -3277,11 +3277,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 15,
+          "ticked": 14,
           "transferred_folded": 0
         },
         "closed_48h": 5,
-        "closed_7d": 15,
+        "closed_7d": 14,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 0,
@@ -3601,7 +3601,7 @@
       "id": "RTG-09",
       "inflow": {
         "churn_48h": 5,
-        "churn_7d": 8,
+        "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
@@ -3611,11 +3611,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 5,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "closed_48h": 2,
-        "closed_7d": 5,
+        "closed_7d": 4,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -3684,15 +3684,6 @@
             "kind": "ticked",
             "sha": "356c5f75db40cc344fc59f1f21e50f96b6cfa572",
             "text": "EPD-3 \u2014 the embedding index mixes >=3 text conventions, so the vector leaks the writer path.",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-02",
-            "dest": null,
-            "id": "ORCH-HOTPATH-PROFILE-GATE-1",
-            "kind": "ticked",
-            "sha": "1763b4b67f41f7d5e3a46821f2b0a14b0e4907fe",
-            "text": "[non-inference] Run a profile-only cProfile scan (under nice -n 19 taskset -c 84-87; zero Rust c\u2026",
             "window_48h": false
           }
         ],
@@ -3932,22 +3923,22 @@
       "handoff": "engineering-hygiene-backlog.md",
       "id": "RTG-22",
       "inflow": {
-        "churn_48h": 7,
-        "churn_7d": 25,
+        "churn_48h": 6,
+        "churn_7d": 24,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 4,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 20,
+          "ticked": 19,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
-        "closed_7d": 20,
+        "closed_48h": 3,
+        "closed_7d": 19,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -4016,7 +4007,7 @@
             "kind": "ticked",
             "sha": "79247cd1b41ab3cc414c799a9010b686984f682b",
             "text": "[non-inference] Re-fetch the sources behind the intake-3574 to intake-3627 claim anchors into th\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-07",
@@ -4405,18 +4396,18 @@
       "track": "stack change governance pipeline"
     },
     {
-      "actionable_open": 1,
+      "actionable_open": 0,
       "age_days": 0,
       "archived_closed": 450,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 542,
-      "closed_in_file": 92,
-      "dispatchable": 29,
+      "closed": 543,
+      "closed_in_file": 93,
+      "dispatchable": 28,
       "domain": "routing-and-optimization",
-      "effective_readiness": "actionable",
+      "effective_readiness": "inference_only",
       "gate_breakdown": {
-        "actionable": 1,
+        "actionable": 0,
         "dep_blocked": 7,
         "inference_gated": 17,
         "operator_gated": 5
@@ -4445,7 +4436,7 @@
         "followup_7d": 9,
         "intake_48h": 2,
         "intake_7d": 5,
-        "open_followup_backed": 22,
+        "open_followup_backed": 21,
         "open_intake_backed": 8,
         "recent_churns": [
           {
@@ -4618,7 +4609,7 @@
       },
       "last_advanced": "2026-12-09",
       "next_action": "Run KPF-PRESSURE-RESTORE-27B-PEER-GATE & KPF-P1-REBASE-C23 (KPF-TOKENCAKE-OFFLOAD-1 merged & closed)",
-      "open": 30,
+      "open": 29,
       "priority": 0.9643,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep HSF-5P-NEXT-PROFILE-2: missing launcher: stopped 23:29:54Z rc1 by the ws58 ",
@@ -4658,7 +4649,7 @@
       "id": "UFH-01",
       "inflow": {
         "churn_48h": 16,
-        "churn_7d": 47,
+        "churn_7d": 45,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
@@ -4668,11 +4659,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 6,
-          "ticked": 29,
+          "ticked": 27,
           "transferred_folded": 12
         },
         "closed_48h": 15,
-        "closed_7d": 29,
+        "closed_7d": 27,
         "followup_48h": 0,
         "followup_7d": 16,
         "intake_48h": 1,
