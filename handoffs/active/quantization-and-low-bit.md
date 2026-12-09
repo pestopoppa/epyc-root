@@ -335,6 +335,10 @@
       · done when: MI210 tensor-placement audit JSON records exact device assignment for all 38 Q2_0 tensors in GSQ-IQ3_XXS and states whether Dec 7 MI210 throughput is confounded by CPU fallback.
       · gate: none        · inputs: `research/deep-dives/intake-20261208-dec8/w2b-lowbit-and-offload.md`
       · stop rule: Stop-on-answer immediately upon reading device-placement log for one MI210 load of GSQ-IQ3_XXS (no multi-rep bench needed).
+- [ ] **HIP-IQ-EXACT-AND-SIGNED-Q8-GUARD-1** [non-inference] Port PR #34170's MUL_MAT_IQ_EXACT regression test (adapted to our test-backend-ops API) to permanently guard Wave-38 exact-float IQ2_XXS/XS/S + IQ3_XXS MMVQ (9f1f83d38), and audit PR #33585 signed-Q8 int8_t portability across fattn-common.cuh, q2_k, and HIP CMake flags.
+      · done when: MUL_MAT_IQ_EXACT unit test passes on CPU and MI210 experimental branch (failing if fractional sub-block scales are dropped), and signed-Q8 portability audit + CI -fsigned-char check are committed.
+      · gate: none        · inputs: `research/deep-dives/intake-20261209-dec9/d03-aiter-lds-swizzle-and-hip-prs.md`
+      · tier: terra
 
 ### iqk IQ-quant Enablement — shipped in v8, residual research active
   - [x] **C-L3-Q38FN — make Q38FN low-bit decode faster than the served UD-IQ4_XS at comparable quality (operator 2026-10-23).** Evidence: NEW-13 PASS (UD prefill → GSQ IQ3_XXS decode recovers 28% of the KLD gap, R 0.28 [0.25,0.32]), but GSQ IQ3_XXS teacher-forced decode is ~28% SLOWER (15.8-15.9 vs 21.9-22.6 tok/s on 0-95). Step 1 (no compute): profile why. Is IQ3_XXS on an iqk fast path for these shapes? NEW-10 recorded 12 decode-only iqk fallback tensors; Q2_0 ffn_down_exps also matter. Step 2: an experimental kernel branch (AutoKernel low-bit lane) targeting IQ3_XXS/Q2_0 decode on CPU. Step 3: re-run NEW-13 arm B speed + a quality gate vs UD at production prompt length. Weights: /mnt/raid0/llm/models/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF/IQ3_XXS/ (kept).
@@ -442,3 +446,5 @@
 
 ### Dec 8, 2026 Morning Brief — Closures (`intake-3682..intake-3756`, zero checkboxes)
 - **K2 (Low-bit / wave32-only kernel ports declined, `intake-3684,3685,3687,3693,3739,3740,3743`):** RegLUT (batched ternary only, `1.00-1.10x` x86, no AVX-512), CodeGEMM (IQ2 sign bits overflow 64 KB LDS), Decode Late (hardware proposal), SealKV/CPTC decode kernels (128 KiB LUT / ALU-bound `0.62x` INT4), and ExLlamaV3 v1.7.1 (wave32-only, excludes CDNA) declined.
+### Dec 9, 2026 Morning Brief — Closures (`intake-3757..intake-3814`, zero checkboxes)
+- **K3 (RECAP W4A4KV4 activation-quantized calibration closure, `intake-3789`):** Knowledge-only — targets W4A4KV4 activation-quantized calibration (non-GGUF) with point-estimate Table 1 gains and non-significant ablations; no immediate GGUF calibration task (`research/deep-dives/intake-20261209-dec9/d05-think-budget-and-lowbit-reasoning.md`).

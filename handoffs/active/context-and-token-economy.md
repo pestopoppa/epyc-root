@@ -340,6 +340,10 @@ All facts below are verified from `repos/epyc-inference-research/orchestration/m
 - [x] **HARNESS-COST-LEDGER-AND-TOOLCAP-AB-1** ✅ 2026-12-04 DONE (`epyc-orchestrator@3b9688db`: `src/runtime/harness_cost_ledger.py`, `tests/unit/test_harness_cost_ledger_toolcap.py`; `13/13` pytest PASS, `0` ruff; default-off 2,000-token head+tail capper, per-task token ledger, Wilson 95% CI + N/2 futility A/B evaluator.) [non-inference] Add a per-task harness cost ledger (prompt, tool-output and reasoning tokens) and A/B a 2,000-token tool-output cap on a fixed coding task set (HarnessTax `intake-3458`: 14-26% cost cut with zero detectable success drop; Prompt-Induced Waste `intake-3491`), classifying truncation-caused failures.
       · done when: Paired capped vs uncapped runs report success with CI, token cost by category and truncation-caused failures, with an adopt/close verdict and an N/2 futility look.
       · gate: none        · inputs: `handoffs/active/context-and-token-economy.md`
+- [ ] **CM-BOOKMARK-RECOVERABLE-POINTER-1** [non-inference] Prototype and replay Context Bookmarking typed recoverable pointers + single load-call recovery against incumbent CM-COMPACT and REPL spill/peek on frozen long-horizon trajectories, explicitly logging prompt-cache prefix-hit delta, exact recovery accuracy, missing/stale pointer rates, and total tokens/wall time.
+      · done when: Offline trajectory replay JSON receipt compares incumbent CM-COMPACT/REPL spill vs typed recoverable bookmarks on accuracy, recovery fidelity, prefix-cache hit delta, and token/wall cost with GO/DROP verdict.
+      · gate: none        · inputs: `research/deep-dives/intake-20261209-dec9/d07-context-bookmarking-flashmem-qcfuse.md`
+      · tier: terra
 
 ### CF-AB-1 Frame — A7 Lossless-Log Arm Declaration (Amended 2026-12-01, CF-AB-A7-SURFACE)
 

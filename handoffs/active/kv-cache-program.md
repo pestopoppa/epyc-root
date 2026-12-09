@@ -465,6 +465,14 @@ orchestrator prefix-cache rows), [`agentic-serving-harness-fixes.md`](harness-pr
       · gate: none        · inputs: `research/deep-dives/dec01-2026-morning-brief/sweep1d-rebasekv-trace-h3-zeroapp-coworktree.md` `research/deep-dives/dec01-2026-morning-brief/sweep2d-rebasekv-code-relaycaching-kvcomm-codegraff.md` `research/deep-dives/dec01-2026-morning-brief/sweep3c-relaycaching-tokencake-kvcomm.md`
   - 2026-12-01 (Checkpoint #46 partial — `P10`, box stays `[ ]` OPEN until merged to `epyc-orchestrator` `main`; `epyc-inference-research` `811d95994`, `repos/epyc-inference-research/data/c26-campaign-20261130/{KPF-TOKENCAKE-OFFLOAD-1.json,orch_dec01_p10_p14.patch}` [SHA-256 `4a9d1efe1c91...` & `93a9ee95eb46...`], `kpf_tokencake_offload_replay.py`): `4/4` pytest PASS (`-59.24%` PCIe bytes, `-55.92%` p95 latency, `s=0.25` cliff mitigated, `4/4` `A3B-PRESERVATION` bypass). Isolated `epyc-orchestrator` branch `feat/dec01-p10-p14` (`b0e3d149`, `143 passed`) is ready to merge into `epyc-orchestrator` `main` once `SCG-TEST-ORDER` finishes.
   - 2026-12-01 (Checkpoint #49 CLOSED — `epyc-orchestrator` `main` `a8a94109`, `epyc-inference-research` `811d95994`, `repos/epyc-inference-research/data/c26-campaign-20261130/KPF-TOKENCAKE-OFFLOAD-1.json` [SHA-256 `4a9d1efe1c91...`]): Merged & pushed `P10` (`kpf_exact_agents_bypass` + Prop 3 logit-margin telemetry) onto `epyc-orchestrator` `main` (`a8a94109`, `143` pytest PASS) after `SCG-TEST-ORDER` verification; all `done when:` criteria satisfied.
+- [ ] **KPF-CKPT-THINNING-25592-RESTORE-1** [non-inference] On an experimental branch off fdfabc802 (preserving frozen v12), adapt PR #28302/#34101 min-step context-checkpoint thinning (preserving pinned junctions, KPF-15, PFXC, and KPF-64 snapslot) and PR #25592 exact-position hybrid checkpoint restore (rejecting #24797 state trimming), verified by deterministic unit tests and a controlled Linux mmap/--no-mmap + --cache-ram refault/RSS replay.
+      · done when: Deterministic restore/thinning unit tests pass (identical, extended, edited, pinned, snapslot, and spec-rollback cases with 0 logit drift vs fresh prefill) and controlled Linux RSS/refault replay receipt is filed.
+      · gate: none        · inputs: `research/deep-dives/intake-20261209-dec9/d04-spec-sass-and-cpu-fa-ckpt-prs.md` `research/deep-dives/intake-20261209-dec9/w2b-llamacpp-prs-and-issues.md` `research/deep-dives/intake-20261209-dec9/w3a-checkpoint-restore-and-mmap.md`
+      · tier: terra
+- [ ] **KPF62-COMPRESSED-ANCHOR-SELECTOR-1** [non-inference] Run an offline attention-only (non-GDN) selector comparison inside KPF-62 benchmarking QCFuse compressed-anchor and ProphetKV query-driven chunk selectors against our existing check-layer/head-window selector on frozen chunk manifests (no rotate-only splice on GDN hybrid layers without separate recurrent-state drift validation).
+      · done when: Offline attention-only comparison receipt reports selection overhead, recomputed-token fraction, G0 identity, and G3 quality delta vs incumbent KPF-62 selector with GO/DROP verdict.
+      · gate: none        · inputs: `research/deep-dives/intake-20261209-dec9/d07-context-bookmarking-flashmem-qcfuse.md` `research/deep-dives/intake-20261209-dec9/w2d-kv-recomp-and-memory-bench.md`
+      · tier: terra
 
 ## Track: heterogeneous-slot-fabric-residency
 
@@ -1036,3 +1044,5 @@ orchestrator prefix-cache rows), [`agentic-serving-harness-fixes.md`](harness-pr
 
 ### Dec 8, 2026 Morning Brief — Monitors (`intake-3694`, zero checkboxes)
 - **M3 (MFlashKV stream-ordered submit/finish monitor, `intake-3694`):** Reopen only when `RTG-58` KVU measurements show host-DRAM KV transfer stalling MI210 decode.
+### Dec 9, 2026 Morning Brief — Monitors & Closures (`intake-3757..intake-3814`, zero checkboxes)
+- **M4 (FlashMEM repository monitor, `intake-3771`):** Watch `https://github.com/kvcache-ai/FlashMEM` (HTTP 404 as of 2026-12-09); re-evaluate code and baseline accounting only if public repo releases with pinned configs (non-prefix KV reuse also remains gated on GDN recurrent-state continuity) (`research/deep-dives/intake-20261209-dec9/d07-context-bookmarking-flashmem-qcfuse.md`).

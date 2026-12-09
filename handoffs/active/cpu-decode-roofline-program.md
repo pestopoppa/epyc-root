@@ -511,6 +511,16 @@ Ratios (all **recipe-to-recipe, not knob-controlled**; `bin-r1 10303 vs ef81196d
       · model: none (synthetic weights at real shapes) · build: experimental standalone harness from fresh C14 plus the PR's two kernels; content proof via strings for the 8x8 symbols · harness: standalone MUL_MAT microbench, 6 interleaved rounds, 1 thread then 24 threads
       · metric(dir): ns per tile lower, Gops higher · rule: verdict only if the effect exceeds 2x the same-window A/A band · region: CPU quarter q0-q2 (never threads 88-95) · est: ~25 min (5 shapes x 5 N x 6 rounds x ~5 s) + 25%
       · stop rule: question = does a persistent-layout AVX-512 8x8 Q8_0 GEMM beat per-call-repack iqk R8 on Zen 5? expected 0 to +10% vs a 2-3% A/A band; checkpoints after rounds 3 and 6; stop-on-answer at >= 10% beyond 2x A/A on 3 of 5 shapes or all within the band after round 6; stop-on-futility if slower on 4 of the first 5 shapes after round 3
+- [ ] **CPU-GDN-OPT229-KLD-AND-PREFILL-PROBE-1** [inference] Post-v12 only (after fdfabc802 v12 promotion): benchmark existing OPT-229 (GGML_CPU_GDN_CHUNK_OPT=1, ops.cpp:23388) on Zen 5 48T Q38FN and Qwen4-35B-A3B at 1K/4K/16K prefill with KLD parity and per-op GDN time share, escalating to KDA-style value-split + <=244 KiB L2 prep window only if GDN >= 10% of prefill.
+      · done when: Post-v12 Zen 5 48T ABBA prefill tok/s, GDN time-share breakdown, and KLD parity receipt for OPT-229 filed with KEEP/DROP verdict and explicit GO/NO-GO on KDA value-split extension.
+      · gate: none        · inputs: `research/deep-dives/intake-20261209-dec9/d02-kda-amx-and-flashkda.md`
+      · tier: sol
+      · stop rule: Stop-on-answer after 3 ABBA pairs at 1K/4K/16K prefill with KLD check; stop-on-futility for further KDA CPU prefill work if GDN time share < 10% of prefill or OPT-229 fails KLD <= 0.005.
+- [ ] **CPU-FA-QUANT-ASYM-PREFILL-33664-1** [inference] Post-v12 only (after fdfabc802 v12 promotion): adapt upstream PR #33664 tiled CPU flash-attention prefill for quantized and asymmetric KV (q8_0, q4_0, q8_0/q4_0; preserving QSA sparse masks and comparing against #26948/#31399) on an experimental branch, and validate with FLASH_ATTN_EXT TBO, KLD, and Zen 5 48T pp512@d4096 ABBA.
+      · done when: Experimental branch passes FLASH_ATTN_EXT TBO (incl. q8_0/q4_0 asymmetric + QSA masks), KLD parity, and Zen 5 48T ABBA prefill receipt with KEEP/DROP verdict.
+      · gate: none        · inputs: `research/deep-dives/intake-20261209-dec9/d04-spec-sass-and-cpu-fa-ckpt-prs.md` `research/deep-dives/intake-20261209-dec9/w2b-llamacpp-prs-and-issues.md`
+      · tier: terra
+      · stop rule: Stop-on-answer after 3 ABBA pairs at pp512@d4096 across q8_0, q4_0, and q8_0/q4_0 KV if speedup >= 1.15x with 0 TBO/KLD regressions; stop-on-futility if gain < 1.05x or decode regresses > 1%.
 
 ## Track: moe-routing-tap-and-locality-measurement
 
