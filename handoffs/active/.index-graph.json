@@ -188,8 +188,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-09T04:17:09Z",
-  "head_sha": "1fec03922b1a701f08833d49cca0d77a56b23cff",
+  "generated_at": "2026-12-09T04:47:51Z",
+  "head_sha": "4f363f7666c74b05bbfd26fc06ccbcd762c6b010",
   "inflow_summary": {
     "churn_48h": 173,
     "churn_7d": 633,
@@ -2170,15 +2170,15 @@
       "archived_closed": 121,
       "blocked": 2,
       "blocked_by": [],
-      "closed": 142,
-      "closed_in_file": 21,
-      "dispatchable": 40,
+      "closed": 143,
+      "closed_in_file": 22,
+      "dispatchable": 39,
       "domain": "inference-research",
       "effective_readiness": "actionable",
       "gate_breakdown": {
         "actionable": 22,
         "dep_blocked": 3,
-        "inference_gated": 15,
+        "inference_gated": 14,
         "operator_gated": 2
       },
       "guarded": 0,
@@ -2206,7 +2206,7 @@
         "intake_48h": 1,
         "intake_7d": 1,
         "open_followup_backed": 27,
-        "open_intake_backed": 15,
+        "open_intake_backed": 14,
         "recent_churns": [
           {
             "date": "2026-12-09",
@@ -2287,7 +2287,7 @@
       },
       "last_advanced": "2026-12-09",
       "next_action": "Run live STT5 FLEURS/MUSAN/AA arms (offline WER scorer qualified), STT3 whisper acceptance & STT7 predictions",
-      "open": 42,
+      "open": 41,
       "priority": 0.8571,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-parakeet-observed-canary-20261027: harness fix",
