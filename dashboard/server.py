@@ -2763,12 +2763,12 @@ HTML_ROUTES = {
     "/benchmarks": BENCHMARKS_HTML,
     "/loop-spec": LOOP_SPEC_HTML,
     "/knowledge": KNOWLEDGE_HTML,
-    "/amd-ai-lab": AMD_AI_LAB_HTML,
 }
 
 
 REDIRECT_ROUTES = {
     "/kernel": "/loop",
+    "/amd-ai-lab": "https://epyc.pestopoppa.com/",
 }
 
 

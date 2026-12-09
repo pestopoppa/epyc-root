@@ -150,7 +150,7 @@ class ServingScoreboardTests(unittest.TestCase):
         self.assertIn("/api/benchmark_artifacts", html)
         self.assertIn('id="epyc-nav"', html)
         self.assertIn('src="/nav.js"', html)
-        self.assertIn('href="/amd-ai-lab/"', html)
+        self.assertIn('href="https://epyc.pestopoppa.com/"', html)
         self.assertIn('/api/bw_census', html)
 
 

@@ -3649,7 +3649,7 @@ bwcLoad();setInterval(bwcLoad,60000);
       <h2>${esc(c.title || c.label || "Candidate")} <em>@ ${esc(head)}</em></h2>
       <p>The next production kernel, as one tree: the tip of the branch <code>${esc(c.branch)}</code>${g.head_subject ? `, last advanced by “${esc(g.head_subject)}”` : ""}. Whatever is merged into that branch is the candidate; nothing else is. It versions past the frozen production kernel <strong>${esc(p.label || "")}</strong> (<code>${esc((p.commit || "").slice(0, 9))}</code>, <code>b${esc(p.binary_id || "?")}</code>), which stays untouched until the operator promotes.</p>
       <div class="cand-pills">
-        <a class="cand-pill prod" href="${esc(p.page || "/amd-ai-lab/")}">Production: ${esc(p.label || "")} (${esc((p.commit || "").slice(0, 9))} · b${esc(p.binary_id || "?")}) — verified speeds →</a>
+        <a class="cand-pill prod" href="${esc(p.page || "https://epyc.pestopoppa.com/")}" target="_blank" rel="noopener noreferrer">Production: ${esc(p.label || "")} (${esc((p.commit || "").slice(0, 9))} · b${esc(p.binary_id || "?")}) — verified speeds →</a>
         <span class="cand-pill candp">read live from git${g.head_date ? " · tip dated " + esc(g.head_date) : ""} · scanned ${esc((cand.sampled_at || "").slice(11, 16))} UTC</span>
       </div>
       <div class="cand-tiles">
@@ -3703,7 +3703,7 @@ bwcLoad();setInterval(bwcLoad,60000);
     const el = $("cand-baseline"), count = $("cand-baseline-count");
     if (!el) return;
     const rows = catalog && Array.isArray(catalog.scoreboard) ? catalog.scoreboard.filter(r => r.category === "llm" || !r.category) : null;
-    if (!rows) { el.innerHTML = `<div class="muted">The production catalog (/amd-ai-lab/data/catalog.json) could not be read; open the <a href="/amd-ai-lab/">production page</a>.</div>`; if (count) count.textContent = ""; return; }
+    if (!rows) { el.innerHTML = `<div class="muted">The production catalog (/amd-ai-lab/data/catalog.json) could not be read; open the <a href="https://epyc.pestopoppa.com/" target="_blank" rel="noopener noreferrer">public site</a>.</div>`; if (count) count.textContent = ""; return; }
     if (count) count.textContent = `${rows.length} verified production cells · catalog as of ${catalog.as_of || "?"}`;
     el.innerHTML = `<table><thead><tr><th>Model</th><th>Surface</th><th>Workload</th><th>Prefill</th><th>np=1 decode</th><th>np=4 decode (sum)</th></tr></thead><tbody>` +
       rows.map(r => `<tr><td><strong>${esc(r.model)}</strong><div class="cand-sub">${esc(r.quant || "")}</div></td>

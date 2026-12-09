@@ -261,10 +261,14 @@ class TestTheRegistryCarriesOneKernelRnDRow(unittest.TestCase):
         rows = _rows()
         # The actual HTTP handler normalizes a trailing slash before dispatch.
         hub_paths = {r["path"].rstrip("/") or "/"
-                     for r in rows.values() if r["port"] == 8100}
+                     for r in rows.values() if r["port"] == 8100 and not r.get("external_url")}
+        ext_paths = {r["path"].rstrip("/") or "/"
+                     for r in rows.values() if r["port"] == 8100 and r.get("external_url")}
         self.assertEqual(hub_paths, set(S.HTML_ROUTES),
                          "a registry row with no page is a nav link to a 404; a "
                          "page with no row is a surface nobody learns exists")
+        self.assertLessEqual(ext_paths, set(S.REDIRECT_ROUTES),
+                             "an external registry row must redirect its legacy hub path")
 
     def test_the_nav_asset_offers_the_merged_page_and_not_the_retired_one(self):
         """Asserted against the asset's DATA, not its text.
@@ -339,8 +343,10 @@ global.location = { port: '8100', protocol: 'http:', hostname: 'h',
         self.assertFalse([h for h in links.values() if h.endswith("/kernel")],
                          f"the nav still offers the retired route: {links}")
         self.assertEqual(chips.get("Kernel R&D"), "candidate")
-        self.assertEqual(chips.get("AMD AI Lab"), "public",
+        self.assertEqual(chips.get("Public Site ↗"), "public",
                          "an unrelated row's chip was lost")
+        self.assertEqual(links.get("Public Site ↗"), "https://epyc.pestopoppa.com/",
+                         "Public Site nav entry must link directly to external site")
         self.assertNotIn("Handoffs", chips,
                          "a chipless row grew a chip — the fallback is too broad")
 

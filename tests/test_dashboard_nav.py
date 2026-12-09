@@ -155,14 +155,26 @@ class PageRegistryBidirectionalTest(unittest.TestCase):
                     "no nav can link to it")
 
     def test_every_hub_registry_entry_is_a_served_page(self):
+        served = {_canon(r) for r in server.HTML_ROUTES}
+        redirects = {_canon(r) for r in server.REDIRECT_ROUTES}
         for entry in _entries():
             if entry["port"] != self.HUB_PORT:
                 continue
             with self.subTest(entry=entry["id"]):
-                self.assertIn(
-                    _canon(entry["path"]), {_canon(r) for r in server.HTML_ROUTES},
-                    f"registry row {entry['id']!r} points at {entry['path']}, "
-                    "which this hub does not serve — a nav link to a 404")
+                if entry.get("external_url"):
+                    self.assertTrue(
+                        str(entry["external_url"]).startswith(("https://", "http://")),
+                        f"external registry row {entry['id']!r} has invalid external_url",
+                    )
+                    self.assertIn(
+                        _canon(entry["path"]), redirects,
+                        f"external registry row {entry['id']!r} must redirect {entry['path']} -> external_url",
+                    )
+                else:
+                    self.assertIn(
+                        _canon(entry["path"]), served,
+                        f"registry row {entry['id']!r} points at {entry['path']}, "
+                        "which this hub does not serve — a nav link to a 404")
 
     def test_the_retired_orchestrator_page_has_no_registry_row(self):
         """Parity cutover: the :8000/dashboard page is retired (the orchestrator
@@ -269,13 +281,11 @@ class SharedNavAdoptionTest(unittest.TestCase):
                                      "dashboard/registry.json")
 
     def test_snapshot_exemption_is_exactly_the_declared_snapshots(self):
-        """Guards the exemption above against widening: only a registry row that
-        declares ``freshness.kind == static-snapshot`` may skip nav adoption, and
-        the exempt set is non-empty (/amd-ai-lab) and a subset of served pages."""
-        exempt = _standalone_snapshot_routes()
-        self.assertIn("/amd-ai-lab", exempt)
-        self.assertLessEqual(exempt, {_canon(r) for r in server.HTML_ROUTES})
-        for route in {_canon(r) for r in server.HTML_ROUTES} - exempt:
+        """Every served hub HTML page mounts the shared nav; /amd-ai-lab redirects
+        externally to the public site instead of serving a local HTML copy."""
+        self.assertNotIn("/amd-ai-lab", {_canon(r) for r in server.HTML_ROUTES})
+        self.assertEqual(server.REDIRECT_ROUTES.get("/amd-ai-lab"), "https://epyc.pestopoppa.com/")
+        for route in {_canon(r) for r in server.HTML_ROUTES}:
             self.assertIn(route, {_canon(r) for r in _nav_adopting_paths()})
 
     def test_the_nav_script_is_a_real_file(self):

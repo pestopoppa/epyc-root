@@ -197,10 +197,18 @@ window.epycEnhanceTables = function (root) {
   function makeLink(e, port, here) {
     var a = document.createElement("a");
     a.className = "epyc-nav-link";
-    a.href = location.protocol + "//" + location.hostname + ":" + e.port + e.path;
-    a.textContent = String(e.title == null ? e.id : e.title);
+    var isExt = (typeof e.external_url === "string" && /^https?:\/\//.test(e.external_url));
+    if (isExt) {
+      a.href = e.external_url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = String(e.title == null ? e.id : e.title) + " ↗";
+    } else {
+      a.href = location.protocol + "//" + location.hostname + ":" + e.port + e.path;
+      a.textContent = String(e.title == null ? e.id : e.title);
+    }
     if (e.blurb) a.title = String(e.blurb);
-    var isActive = (String(e.port) === port && normPath(e.path) === here);
+    var isActive = !isExt && (String(e.port) === port && normPath(e.path) === here);
     if (isActive) {
       a.className = "epyc-nav-link active";
       a.setAttribute("aria-current", "page");
@@ -262,12 +270,19 @@ window.epycEnhanceTables = function (root) {
         if (q && hay.indexOf(q) === -1) continue;
         var a = document.createElement("a");
         a.className = "epyc-cmd-row";
-        a.href = location.protocol + "//" + location.hostname + ":" + e.port + e.path;
+        var isExt = (typeof e.external_url === "string" && /^https?:\/\//.test(e.external_url));
+        if (isExt) {
+          a.href = e.external_url;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+        } else {
+          a.href = location.protocol + "//" + location.hostname + ":" + e.port + e.path;
+        }
         a.innerHTML =
-          '<div><div class="epyc-cmd-title">' + String(e.title || e.id) +
+          '<div><div class="epyc-cmd-title">' + String(e.title || e.id) + (isExt ? ' ↗' : '') +
           (e.chip ? ' <span class="epyc-nav-chip">' + String(e.chip) + '</span>' : '') +
           '</div><div class="epyc-cmd-blurb">' + String(e.blurb || "") + '</div></div>' +
-          '<span class="epyc-kbd">' + String(e.path) + '</span>';
+          '<span class="epyc-kbd">' + String(isExt ? e.external_url.replace(/^https?:\/\//, "").replace(/\/$/, "") : e.path) + '</span>';
         cmdList.appendChild(a);
       }
       if (!cmdList.children.length) {

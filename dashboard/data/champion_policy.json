@@ -4,7 +4,7 @@
   "champion_ref": "champion/llama-cpp",
   "repo": "/mnt/raid0/llm/llama.cpp-experimental",
   "production_tree": "/mnt/raid0/llm/llama.cpp",
-  "production_page": "/amd-ai-lab/",
+  "production_page": "https://epyc.pestopoppa.com/",
   "repo_url": "https://github.com/pestopoppa/llama.cpp",
   "advance_command": "scripts/kernel/champion.py adopt <branch>",
   "rule": "The champion candidate is the tip of champion_ref, nothing else. A branch advances the candidate only by being merged into (or adopted as) that ref; receipts are bound to a commit, so every advance resets the gates. This file is policy: it does not change when the candidate advances.",
