@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-09T08:15:14Z",
-  "head_sha": "c241f4b123df451ec3ebec8a70b4b1bcfb36a1f1",
+  "generated_at": "2026-12-09T08:27:25Z",
+  "head_sha": "2ee1d500025e2bb396040308ce625767dfdd36c8",
   "inflow_summary": {
-    "churn_48h": 176,
-    "churn_7d": 636,
+    "churn_48h": 177,
+    "churn_7d": 637,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 22,
-      "ticked": 148,
+      "ticked": 149,
       "transferred_folded": 6
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 122,
-      "ticked": 465,
+      "ticked": 466,
       "transferred_folded": 49
     },
-    "closed_48h": 148,
-    "closed_7d": 465,
+    "closed_48h": 149,
+    "closed_7d": 466,
     "followup_48h": 3,
     "followup_7d": 81,
     "intake_48h": 41,
@@ -4648,48 +4648,57 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 347,
-      "closed_in_file": 67,
-      "dispatchable": 80,
+      "closed": 348,
+      "closed_in_file": 68,
+      "dispatchable": 79,
       "domain": "user-facing-harness",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 12,
-        "inference_gated": 53,
+        "inference_gated": 52,
         "operator_gated": 16
       },
       "guarded": 0,
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 14,
-        "churn_7d": 44,
+        "churn_48h": 15,
+        "churn_7d": 45,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 13,
+          "ticked": 14,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 6,
-          "ticked": 26,
+          "ticked": 27,
           "transferred_folded": 12
         },
-        "closed_48h": 13,
-        "closed_7d": 26,
+        "closed_48h": 14,
+        "closed_7d": 27,
         "followup_48h": 0,
         "followup_7d": 16,
         "intake_48h": 2,
         "intake_7d": 18,
-        "open_followup_backed": 66,
+        "open_followup_backed": 65,
         "open_intake_backed": 15,
         "recent_churns": [
+          {
+            "date": "2026-12-09",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "2ee1d500025e2bb396040308ce625767dfdd36c8",
+            "text": "REPL-EMB-R5 - re-calibrate every similarity threshold tuned on BGE cosines. [inference] First me\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -4751,15 +4760,6 @@
             "kind": "ticked",
             "sha": "d4e27a70958686c6b3f2d224cba12196c1441882",
             "text": "[inference] Run a paired sampler A/B on the Qwen4 slot through our own harness: temperature 1.0,\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-07",
-            "dest": null,
-            "id": "DATAFILTER-8B-SMOKE",
-            "kind": "ticked",
-            "sha": "b7f788555feb0c15c5faf3d357e929da294e6929",
-            "text": "[inference] Run a bounded prompt-injection defense smoke comparing `DataFilter-8B` GGUF (`intake\u2026",
             "window_48h": true
           }
         ],
@@ -4862,9 +4862,9 @@
           }
         ]
       },
-      "last_advanced": "2026-12-08",
+      "last_advanced": "2026-12-09",
       "next_action": "CODEMODE-AB-V2 r2 -> CODEMODE-REL-FLIP -> CM-2/CM-4/CM-5 (CM-3, CODEMODE-GUARDS/EFFECT closed); CM-COMPACT Step 2; DATAFILTER-8B",
-      "open": 81,
+      "open": 80,
       "priority": 0.8214,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep UFH12-REQUESTB-FULL-PRIVATE-APPLY-1: harness fix (ws58)",
