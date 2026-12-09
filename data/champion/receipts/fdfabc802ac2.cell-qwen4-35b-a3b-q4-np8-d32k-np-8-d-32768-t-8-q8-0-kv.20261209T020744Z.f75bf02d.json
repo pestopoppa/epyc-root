@@ -1,0 +1,17 @@
+{
+  "schema": "epyc.champion.receipt.v1",
+  "tree": "llama.cpp",
+  "commit": "fdfabc802ac26c13b1b1bd9dfd6de53508b80972",
+  "recorded_at": "2026-12-09T02:07:44Z",
+  "evidence": "/dev/shm/s1-wave40-q4k-moe/gates/out/noreg_vs_v11_wave40_final_fdfabc802.json",
+  "kind": "cell",
+  "model": "Qwen4-35B-A3B",
+  "quant": "Q8_0",
+  "surface": "gpu",
+  "shape": "q4_np8_d32k np=8 d=32768 t=8 q8_0-KV",
+  "metric": "aggregate decode tok/s",
+  "baseline": 273.253,
+  "baseline_label": "W2-97163a1a5",
+  "candidate": 435.164,
+  "evidence_sha256": "0c4262a6f3d25cf16551e0fe5f2d19aa181334d2590bc26b5eb732bd598dc351"
+}

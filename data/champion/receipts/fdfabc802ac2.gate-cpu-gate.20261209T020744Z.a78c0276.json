@@ -1,0 +1,12 @@
+{
+  "schema": "epyc.champion.receipt.v1",
+  "tree": "llama.cpp",
+  "commit": "fdfabc802ac26c13b1b1bd9dfd6de53508b80972",
+  "recorded_at": "2026-12-09T02:07:44Z",
+  "evidence": "/dev/shm/s1-wave40-q4k-moe/gates/out/W40-FINAL-FDFABC802-CPU-GATE-PASS.json",
+  "kind": "gate",
+  "gate": "cpu-gate",
+  "status": "pass",
+  "detail": null,
+  "evidence_sha256": "9aafa51072ffa16fd2c55f353ad5f66577a63e621821c428102a7a5be84d2d5d"
+}

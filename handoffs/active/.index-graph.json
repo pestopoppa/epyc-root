@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-09T02:05:52Z",
-  "head_sha": "4df8d0ac0a02dcf5b1f0cf6ce75297befb9c3c13",
+  "generated_at": "2026-12-09T02:09:34Z",
+  "head_sha": "8c61521106c7317ce5fbe97594be9679b68d2d79",
   "inflow_summary": {
-    "churn_48h": 173,
-    "churn_7d": 631,
+    "churn_48h": 174,
+    "churn_7d": 632,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 21,
-      "ticked": 146,
+      "ticked": 147,
       "transferred_folded": 6
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 121,
-      "ticked": 461,
+      "ticked": 462,
       "transferred_folded": 49
     },
-    "closed_48h": 146,
-    "closed_7d": 461,
+    "closed_48h": 147,
+    "closed_7d": 462,
     "followup_48h": 3,
     "followup_7d": 84,
     "intake_48h": 41,
@@ -2166,7 +2166,7 @@
     },
     {
       "actionable_open": 22,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 121,
       "blocked": 2,
       "blocked_by": [],
@@ -2185,22 +2185,22 @@
       "handoff": "speech-and-multimodal.md",
       "id": "INF-79",
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 6,
+        "churn_48h": 4,
+        "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 6,
+        "closed_48h": 4,
+        "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -2208,6 +2208,15 @@
         "open_followup_backed": 27,
         "open_intake_backed": 15,
         "recent_churns": [
+          {
+            "date": "2026-12-09",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "8c61521106c7317ce5fbe97594be9679b68d2d79",
+            "text": "CS-26.F2 \u2014 architect decode cost of CPU-resident STT (the inverse of CS-26.F1; operator 2026-10-\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -2276,7 +2285,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-08",
+      "last_advanced": "2026-12-09",
       "next_action": "Run live STT5 FLEURS/MUSAN/AA arms (offline WER scorer qualified), STT3 whisper acceptance & STT7 predictions",
       "open": 42,
       "priority": 0.8571,

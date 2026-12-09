@@ -3730,22 +3730,22 @@
       "closed_in_file": 21,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 6,
+        "churn_48h": 4,
+        "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 6,
+        "closed_48h": 4,
+        "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -3753,6 +3753,15 @@
         "open_followup_backed": 27,
         "open_intake_backed": 15,
         "recent_churns": [
+          {
+            "date": "2026-12-09",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "8c61521106c7317ce5fbe97594be9679b68d2d79",
+            "text": "CS-26.F2 \u2014 architect decode cost of CPU-resident STT (the inverse of CS-26.F1; operator 2026-10-\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -3821,7 +3830,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-08",
+      "last_advanced": "2026-12-09",
       "open": 40,
       "owner_index": "inference-research-index.md",
       "prune": {

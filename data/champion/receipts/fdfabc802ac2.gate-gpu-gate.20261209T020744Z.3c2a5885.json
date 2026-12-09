@@ -1,0 +1,12 @@
+{
+  "schema": "epyc.champion.receipt.v1",
+  "tree": "llama.cpp",
+  "commit": "fdfabc802ac26c13b1b1bd9dfd6de53508b80972",
+  "recorded_at": "2026-12-09T02:07:44Z",
+  "evidence": "/dev/shm/s1-wave40-q4k-moe/gates/out/gpu_gate_w40_final_fdfabc802.json",
+  "kind": "gate",
+  "gate": "gpu-gate",
+  "status": "pass",
+  "detail": null,
+  "evidence_sha256": "0fc6d7d43252bb9b21a8db820aeb64c7943f67369a08d24a750f82ac07364d4e"
+}
