@@ -188,15 +188,15 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-09T00:31:01Z",
-  "head_sha": "8fd64e45090aca38b141c1d33c12aa0d52ad09b4",
+  "generated_at": "2026-12-09T01:03:06Z",
+  "head_sha": "39f2725fc49541dde4e71dae616279569772bb7b",
   "inflow_summary": {
-    "churn_48h": 175,
+    "churn_48h": 173,
     "churn_7d": 630,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 21,
-      "ticked": 148,
+      "ticked": 146,
       "transferred_folded": 6
     },
     "churn_breakdown_7d": {
@@ -205,7 +205,7 @@
       "ticked": 460,
       "transferred_folded": 49
     },
-    "closed_48h": 148,
+    "closed_48h": 146,
     "closed_7d": 460,
     "followup_48h": 3,
     "followup_7d": 84,
@@ -250,12 +250,12 @@
       "handoff": "model-evaluation-queue.md",
       "id": "EVL-02",
       "inflow": {
-        "churn_48h": 7,
+        "churn_48h": 6,
         "churn_7d": 12,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -264,7 +264,7 @@
           "ticked": 11,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
+        "closed_48h": 6,
         "closed_7d": 11,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -334,7 +334,7 @@
             "kind": "ticked",
             "sha": "6ecb61470a16c05d58d972dba31bb1e85ad47e36",
             "text": "[inference] Check whether the fork contains upstream commit 0a069810 (MTP hidden norm over the f\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-06",
@@ -1090,12 +1090,12 @@
       "handoff": "speculative-decoding.md",
       "id": "INF-50",
       "inflow": {
-        "churn_48h": 26,
+        "churn_48h": 25,
         "churn_7d": 53,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 6,
-          "ticked": 15,
+          "ticked": 14,
           "transferred_folded": 5
         },
         "churn_breakdown_7d": {
@@ -1104,7 +1104,7 @@
           "ticked": 39,
           "transferred_folded": 5
         },
-        "closed_48h": 15,
+        "closed_48h": 14,
         "closed_7d": 39,
         "followup_48h": 2,
         "followup_7d": 2,
