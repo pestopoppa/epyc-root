@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-03",
-      "open": 155
+      "open": 154
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -27,7 +27,7 @@
     "routing-and-optimization-index.md": {
       "blocked": 3,
       "handoffs": 9,
-      "oldest_advance": "2026-12-07",
+      "oldest_advance": "2026-12-08",
       "open": 247
     },
     "user-facing-harness-index.md": {
@@ -933,22 +933,22 @@
       "closed_in_file": 17,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 7,
+        "churn_48h": 2,
+        "churn_7d": 8,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 7,
+        "closed_48h": 2,
+        "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -956,6 +956,15 @@
         "open_followup_backed": 23,
         "open_intake_backed": 11,
         "recent_churns": [
+          {
+            "date": "2026-12-09",
+            "dest": null,
+            "id": "CM-BOOKMARK-RECOVERABLE-POINTER-1",
+            "kind": "ticked",
+            "sha": "8ce444d7efd46e3f7805cd57447f907f1f37fcc0",
+            "text": "[non-inference] Prototype and replay Context Bookmarking typed recoverable pointers + single loa\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -1054,7 +1063,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-07",
+      "last_advanced": "2026-12-09",
       "needs_owner": 1,
       "open": 34,
       "owner_index": "routing-and-optimization-index.md",
@@ -2541,8 +2550,8 @@
     "long-context-program.md": {
       "archived_closed": 138,
       "blocked": 0,
-      "closed": 153,
-      "closed_in_file": 15,
+      "closed": 154,
+      "closed_in_file": 16,
       "guarded": 0,
       "inflow": {
         "churn_48h": 9,
@@ -2565,7 +2574,7 @@
         "followup_7d": 7,
         "intake_48h": 6,
         "intake_7d": 10,
-        "open_followup_backed": 26,
+        "open_followup_backed": 25,
         "open_intake_backed": 3,
         "recent_churns": [
           {
@@ -2737,7 +2746,7 @@
         ]
       },
       "last_advanced": "2026-12-08",
-      "open": 29,
+      "open": 28,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",

@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-09T10:46:53Z",
-  "head_sha": "d9f2836a3b5a2567d977e873579a44c96f9c5930",
+  "generated_at": "2026-12-09T10:49:34Z",
+  "head_sha": "8ce444d7efd46e3f7805cd57447f907f1f37fcc0",
   "inflow_summary": {
-    "churn_48h": 185,
-    "churn_7d": 644,
+    "churn_48h": 186,
+    "churn_7d": 645,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 22,
-      "ticked": 157,
+      "ticked": 158,
       "transferred_folded": 6
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 122,
-      "ticked": 473,
+      "ticked": 474,
       "transferred_folded": 49
     },
-    "closed_48h": 157,
-    "closed_7d": 473,
+    "closed_48h": 158,
+    "closed_7d": 474,
     "followup_48h": 3,
     "followup_7d": 80,
     "intake_48h": 36,
@@ -1279,16 +1279,16 @@
       "archived_closed": 138,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 153,
-      "closed_in_file": 15,
-      "dispatchable": 29,
+      "closed": 154,
+      "closed_in_file": 16,
+      "dispatchable": 28,
       "domain": "inference-research",
       "effective_readiness": "actionable",
       "gate_breakdown": {
         "actionable": 1,
         "dep_blocked": 14,
         "inference_gated": 8,
-        "operator_gated": 6
+        "operator_gated": 5
       },
       "guarded": 0,
       "handoff": "long-context-program.md",
@@ -1314,7 +1314,7 @@
         "followup_7d": 7,
         "intake_48h": 6,
         "intake_7d": 10,
-        "open_followup_backed": 26,
+        "open_followup_backed": 25,
         "open_intake_backed": 3,
         "recent_churns": [
           {
@@ -1487,7 +1487,7 @@
       },
       "last_advanced": "2026-12-08",
       "next_action": "Run YARN-NATIVE-WINDOW-GATE; then the REPL-EMB-A7 file + bounded-read probe (harness-program.md); \u2265256k YaRN parked until C8-1",
-      "open": 29,
+      "open": 28,
       "priority": 0.4643,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): YARN-E2 \u2014 (conditional on E1 passing) a stack-change package for an on-demand long-context",
@@ -3430,7 +3430,7 @@
     },
     {
       "actionable_open": 3,
-      "age_days": 2,
+      "age_days": 0,
       "archived_closed": 213,
       "blocked": 0,
       "blocked_by": [],
@@ -3449,22 +3449,22 @@
       "handoff": "context-and-token-economy.md",
       "id": "RTG-08",
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 7,
+        "churn_48h": 2,
+        "churn_7d": 8,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 7,
+        "closed_48h": 2,
+        "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -3472,6 +3472,15 @@
         "open_followup_backed": 23,
         "open_intake_backed": 11,
         "recent_churns": [
+          {
+            "date": "2026-12-09",
+            "dest": null,
+            "id": "CM-BOOKMARK-RECOVERABLE-POINTER-1",
+            "kind": "ticked",
+            "sha": "8ce444d7efd46e3f7805cd57447f907f1f37fcc0",
+            "text": "[non-inference] Prototype and replay Context Bookmarking typed recoverable pointers + single loa\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -3570,7 +3579,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-07",
+      "last_advanced": "2026-12-09",
       "next_action": "Operator answers Enable decision (A-D); run CF-AB-A7-PROBE & capture TOC-SUPERSEDE-REPL-LOG live",
       "open": 34,
       "priority": 0.0,
