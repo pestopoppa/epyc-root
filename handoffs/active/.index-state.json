@@ -34,7 +34,7 @@
       "blocked": 1,
       "handoffs": 2,
       "oldest_advance": "2026-12-01",
-      "open": 85
+      "open": 84
     }
   },
   "duplicates": {},
@@ -1875,8 +1875,8 @@
     "harness-program.md": {
       "archived_closed": 280,
       "blocked": 1,
-      "closed": 346,
-      "closed_in_file": 66,
+      "closed": 347,
+      "closed_in_file": 67,
       "guarded": 0,
       "inflow": {
         "churn_48h": 14,
@@ -1899,7 +1899,7 @@
         "followup_7d": 16,
         "intake_48h": 2,
         "intake_7d": 18,
-        "open_followup_backed": 67,
+        "open_followup_backed": 66,
         "open_intake_backed": 15,
         "recent_churns": [
           {
@@ -2076,7 +2076,7 @@
       },
       "last_advanced": "2026-12-08",
       "needs_owner": 1,
-      "open": 81,
+      "open": 80,
       "owner_index": "user-facing-harness-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2344,22 +2344,22 @@
       "closed_in_file": 91,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 17,
-        "churn_7d": 75,
+        "churn_48h": 18,
+        "churn_7d": 76,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 17,
+          "ticked": 18,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 11,
-          "ticked": 55,
+          "ticked": 56,
           "transferred_folded": 9
         },
-        "closed_48h": 17,
-        "closed_7d": 55,
+        "closed_48h": 18,
+        "closed_7d": 56,
         "followup_48h": 0,
         "followup_7d": 9,
         "intake_48h": 1,
@@ -2367,6 +2367,15 @@
         "open_followup_backed": 21,
         "open_intake_backed": 8,
         "recent_churns": [
+          {
+            "date": "2026-12-09",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "c241f4b123df451ec3ebec8a70b4b1bcfb36a1f1",
+            "text": "KVU-12 \u2014 np \u00d7 ctx on CPU (TB-6 successor, Flash-Next) only if needed. [inference] The operator s\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-09",
             "dest": null,
@@ -2428,15 +2437,6 @@
             "kind": "ticked",
             "sha": "d436b630efbce5a859258c14a9f08f547f36da00",
             "text": "KVU-16h-runner \u2014 bench runners give n_max: 0 (no-draft) arms their own server launch. [non-infer\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "20edede39fc8ce5f82b2eb3c36939bc14426a0e4",
-            "text": "KPF-RS-1 \u2014 Recurrent-state hash conformance after checkpoint restore and fork (intake-2574#recor\u2026",
             "window_48h": true
           }
         ],
@@ -4145,7 +4145,7 @@
       "closed_48h": 0,
       "closed_7d": 13,
       "followup_48h": 0,
-      "followup_7d": 2,
+      "followup_7d": 1,
       "intake_48h": 0,
       "intake_7d": 5,
       "open_followup_backed": 0,
@@ -4232,15 +4232,6 @@
           "title": "[inference] Zero unused size-1 dimension strides (`for (int i = 1; i < 4; ++i) { if (cne[i]==1) \u2026",
           "ts": "2026-12-03T15:35:06+00:00",
           "via": "handoffs(rocm): add BINBCAST-SIZE1-STRIDE-1 backlog item",
-          "window_48h": false
-        },
-        {
-          "date": "2026-12-02",
-          "id": "S1-GDN-READ-GETROWS-ELIDE",
-          "intakes": [],
-          "title": "[inference] Elide read-side GET_ROWS recurrent conv and SSM state copies directly inside gdn-sub\u2026",
-          "ts": "2026-12-02T08:09:06+00:00",
-          "via": "S1 Wave 20 wrap-up (Checkpoint #11): progress shard + ro",
           "window_48h": false
         }
       ],
