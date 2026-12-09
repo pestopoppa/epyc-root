@@ -16,7 +16,7 @@
       "blocked": 1,
       "handoffs": 3,
       "oldest_advance": "2026-12-07",
-      "open": 78
+      "open": 76
     },
     "reviewer-control-plane-index.md": {
       "blocked": 0,
@@ -28,7 +28,7 @@
       "blocked": 3,
       "handoffs": 9,
       "oldest_advance": "2026-12-07",
-      "open": 249
+      "open": 248
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -1709,8 +1709,8 @@
     "eval-tower-program.md": {
       "archived_closed": 240,
       "blocked": 0,
-      "closed": 273,
-      "closed_in_file": 33,
+      "closed": 275,
+      "closed_in_file": 35,
       "guarded": 1,
       "inflow": {
         "churn_48h": 9,
@@ -1733,7 +1733,7 @@
         "followup_7d": 0,
         "intake_48h": 4,
         "intake_7d": 8,
-        "open_followup_backed": 19,
+        "open_followup_backed": 17,
         "open_intake_backed": 6,
         "recent_churns": [
           {
@@ -1859,7 +1859,7 @@
         ]
       },
       "last_advanced": "2026-12-08",
-      "open": 24,
+      "open": 22,
       "owner_index": "research-evaluation-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2328,8 +2328,8 @@
     "kv-cache-program.md": {
       "archived_closed": 450,
       "blocked": 1,
-      "closed": 541,
-      "closed_in_file": 91,
+      "closed": 542,
+      "closed_in_file": 92,
       "guarded": 0,
       "inflow": {
         "churn_48h": 18,
@@ -2352,7 +2352,7 @@
         "followup_7d": 9,
         "intake_48h": 2,
         "intake_7d": 5,
-        "open_followup_backed": 23,
+        "open_followup_backed": 22,
         "open_intake_backed": 8,
         "recent_churns": [
           {
@@ -2524,7 +2524,7 @@
         ]
       },
       "last_advanced": "2026-12-09",
-      "open": 30,
+      "open": 29,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",

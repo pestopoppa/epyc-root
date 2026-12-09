@@ -188,8 +188,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-09T10:23:22Z",
-  "head_sha": "a57746bb711a7674c957e651724f5768b9e9a7f1",
+  "generated_at": "2026-12-09T10:42:24Z",
+  "head_sha": "3557259c593fd79e351b9e9be6a223dd5ab59837",
   "inflow_summary": {
     "churn_48h": 181,
     "churn_7d": 640,
@@ -622,18 +622,18 @@
       "track": "episodic memory integrity"
     },
     {
-      "actionable_open": 9,
+      "actionable_open": 7,
       "age_days": 1,
       "archived_closed": 240,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 273,
-      "closed_in_file": 33,
-      "dispatchable": 24,
+      "closed": 275,
+      "closed_in_file": 35,
+      "dispatchable": 22,
       "domain": "research-evaluation",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 9,
+        "actionable": 7,
         "dep_blocked": 7,
         "inference_gated": 4,
         "operator_gated": 5
@@ -662,7 +662,7 @@
         "followup_7d": 0,
         "intake_48h": 4,
         "intake_7d": 8,
-        "open_followup_backed": 19,
+        "open_followup_backed": 17,
         "open_intake_backed": 6,
         "recent_churns": [
           {
@@ -789,7 +789,7 @@
       },
       "last_advanced": "2026-12-08",
       "next_action": "Run EV-JUDGE-FPR-1 & EV-4b/EV-25 on stack-up; close AEI-AP-RERUN-ARM",
-      "open": 25,
+      "open": 23,
       "priority": 0.2143,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): EV-9 frontier-tier candidate \u2014 FrontierCS (arXiv 2512.15699). EV-9 records production suit",
@@ -4425,18 +4425,18 @@
       "track": "stack change governance pipeline"
     },
     {
-      "actionable_open": 2,
+      "actionable_open": 1,
       "age_days": 0,
       "archived_closed": 450,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 541,
-      "closed_in_file": 91,
-      "dispatchable": 30,
+      "closed": 542,
+      "closed_in_file": 92,
+      "dispatchable": 29,
       "domain": "routing-and-optimization",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 2,
+        "actionable": 1,
         "dep_blocked": 7,
         "inference_gated": 17,
         "operator_gated": 5
@@ -4465,7 +4465,7 @@
         "followup_7d": 9,
         "intake_48h": 2,
         "intake_7d": 5,
-        "open_followup_backed": 23,
+        "open_followup_backed": 22,
         "open_intake_backed": 8,
         "recent_churns": [
           {
@@ -4638,7 +4638,7 @@
       },
       "last_advanced": "2026-12-09",
       "next_action": "Run KPF-PRESSURE-RESTORE-27B-PEER-GATE & KPF-P1-REBASE-C23 (KPF-TOKENCAKE-OFFLOAD-1 merged & closed)",
-      "open": 31,
+      "open": 30,
       "priority": 0.9643,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep HSF-5P-NEXT-PROFILE-2: missing launcher: stopped 23:29:54Z rc1 by the ws58 ",
