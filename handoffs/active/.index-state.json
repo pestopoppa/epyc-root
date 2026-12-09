@@ -41,7 +41,7 @@
   "handoffs": {
     "amd-upstream-contribution.md": {
       "blocked": 0,
-      "closed": 4,
+      "closed": 5,
       "guarded": 0,
       "inflow": {
         "churn_48h": 2,
@@ -163,7 +163,7 @@
       },
       "row_id": "INF-88",
       "state": "active",
-      "total": 30
+      "total": 31
     },
     "autokernel-akx-program.md": {
       "archived_closed": 153,
@@ -1531,7 +1531,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 7,
-        "churn_7d": 27,
+        "churn_7d": 25,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
@@ -1541,11 +1541,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 22,
+          "ticked": 20,
           "transferred_folded": 0
         },
         "closed_48h": 4,
-        "closed_7d": 22,
+        "closed_7d": 20,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -2534,22 +2534,22 @@
       "closed_in_file": 17,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 10,
-        "churn_7d": 24,
+        "churn_48h": 11,
+        "churn_7d": 25,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 9,
+          "ticked": 10,
           "transferred_folded": 1
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 12,
+          "ticked": 13,
           "transferred_folded": 10
         },
-        "closed_48h": 9,
-        "closed_7d": 12,
+        "closed_48h": 10,
+        "closed_7d": 13,
         "followup_48h": 0,
         "followup_7d": 7,
         "intake_48h": 6,
@@ -2557,6 +2557,15 @@
         "open_followup_backed": 24,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-09",
+            "dest": null,
+            "id": "LOD-OFFLINE-FRONTIER-AND-PAGEMEAN-1",
+            "kind": "ticked",
+            "sha": "a23cf4acd3d98630cff101785c350739c6212283",
+            "text": "[non-inference] Run a zero-champion-contact Zen 5 offline KV frontier and semantic page-mean INT\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-09",
             "dest": null,
@@ -2618,15 +2627,6 @@
             "kind": "transferred_folded",
             "sha": "ee910bb143aee0d813a2a7994e17d0d273e71b8d",
             "text": "[non-inference] Train a PHOTON-style learned KV compressor (using Lux@797e992c2 trainer math, ~1\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": "INF59-AGGREGATION-AND-NONTERM-GATE-1",
-            "kind": "ticked",
-            "sha": "3c0fa0c40f089530e96d92a44c305699a4dcadf9",
-            "text": "[non-inference] Add a multi-fact aggregation task and unfinished-episode (non-termination) rate \u2026",
             "window_48h": true
           }
         ],
