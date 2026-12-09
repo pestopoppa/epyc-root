@@ -188,20 +188,20 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-09T04:47:51Z",
-  "head_sha": "4f363f7666c74b05bbfd26fc06ccbcd762c6b010",
+  "generated_at": "2026-12-09T06:17:24Z",
+  "head_sha": "10b5b37cb446b70e43e13c770a6826c83a5bdd19",
   "inflow_summary": {
-    "churn_48h": 173,
-    "churn_7d": 633,
+    "churn_48h": 174,
+    "churn_7d": 634,
     "churn_breakdown_48h": {
       "completed_archive": 0,
-      "removed_declined": 21,
+      "removed_declined": 22,
       "ticked": 146,
       "transferred_folded": 6
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
-      "removed_declined": 121,
+      "removed_declined": 122,
       "ticked": 463,
       "transferred_folded": 49
     },
@@ -2165,18 +2165,18 @@
       "track": "deepseek v41 flash evaluation"
     },
     {
-      "actionable_open": 22,
+      "actionable_open": 21,
       "age_days": 0,
       "archived_closed": 121,
       "blocked": 2,
       "blocked_by": [],
-      "closed": 143,
-      "closed_in_file": 22,
-      "dispatchable": 39,
+      "closed": 145,
+      "closed_in_file": 24,
+      "dispatchable": 38,
       "domain": "inference-research",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 22,
+        "actionable": 21,
         "dep_blocked": 3,
         "inference_gated": 14,
         "operator_gated": 2
@@ -2185,17 +2185,17 @@
       "handoff": "speech-and-multimodal.md",
       "id": "INF-79",
       "inflow": {
-        "churn_48h": 4,
-        "churn_7d": 7,
+        "churn_48h": 5,
+        "churn_7d": 8,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 0,
+          "removed_declined": 1,
           "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 0,
+          "removed_declined": 1,
           "ticked": 7,
           "transferred_folded": 0
         },
@@ -2205,9 +2205,18 @@
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 1,
-        "open_followup_backed": 27,
+        "open_followup_backed": 26,
         "open_intake_backed": 14,
         "recent_churns": [
+          {
+            "date": "2026-12-09",
+            "dest": null,
+            "id": null,
+            "kind": "removed_declined",
+            "sha": "10b5b37cb446b70e43e13c770a6826c83a5bdd19",
+            "text": "CS-26.F1 \u2014 CPU degraded-mode STT contention screen (not the declined CS-11 partition test: no pr\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-09",
             "dest": null,
@@ -2287,7 +2296,7 @@
       },
       "last_advanced": "2026-12-09",
       "next_action": "Run live STT5 FLEURS/MUSAN/AA arms (offline WER scorer qualified), STT3 whisper acceptance & STT7 predictions",
-      "open": 41,
+      "open": 40,
       "priority": 0.8571,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-parakeet-observed-canary-20261027: harness fix",
