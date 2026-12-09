@@ -34,7 +34,7 @@
       "blocked": 1,
       "handoffs": 2,
       "oldest_advance": "2026-12-01",
-      "open": 84
+      "open": 83
     }
   },
   "duplicates": {},
@@ -1713,22 +1713,22 @@
       "closed_in_file": 35,
       "guarded": 1,
       "inflow": {
-        "churn_48h": 9,
-        "churn_7d": 17,
+        "churn_48h": 11,
+        "churn_7d": 19,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 8,
+          "ticked": 10,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 16,
+          "ticked": 18,
           "transferred_folded": 0
         },
-        "closed_48h": 8,
-        "closed_7d": 16,
+        "closed_48h": 10,
+        "closed_7d": 18,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
@@ -1736,6 +1736,24 @@
         "open_followup_backed": 17,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-09",
+            "dest": null,
+            "id": "EVL14-SKILL-REGRESSION-GATE-1",
+            "kind": "ticked",
+            "sha": "0a209f3d81f9c610235a0243cd304c13aec0f527",
+            "text": "[non-inference] Extend scripts/autopilot/skill_efficacy_paired_ab.py with EvoSkillQA's partition\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-09",
+            "dest": null,
+            "id": "EVL14-MEMDELTA-CONTROLLED-MATRIX-1",
+            "kind": "ticked",
+            "sha": "0a209f3d81f9c610235a0243cd304c13aec0f527",
+            "text": "[non-inference] Codify the MemDelta + LongMemEval controlled memory-evaluation baseline matrix v\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -1789,24 +1807,6 @@
             "sha": "b4fad5ed9cdf5df65ae413059bd0b3ec158a3bfe",
             "text": "`BUILD-paddleocr-vl-adapter` \u2014 `_extract_with_paddleocr` VL backend in `src/services/pdf_router.\u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-07",
-            "dest": null,
-            "id": "EV-23",
-            "kind": "ticked",
-            "sha": "fa6fa1e547288d37b777f480bd4412b5535b1c3e",
-            "text": "`BUILD-semantics-serving-integration` \u2014 wire CP1/CP2/CP3 (reducer/authority/escalation \u2014 already\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-07",
-            "dest": null,
-            "id": "EV-21",
-            "kind": "ticked",
-            "sha": "e37aafe84142beb2cd368009f4664c3fcf36085a",
-            "text": "**Patch pre-gate live-dispatch wiring (EV-12)** \u2014 wire the built `src/verification/patch_pre_gat\u2026",
-            "window_48h": true
           }
         ],
         "recent_followups": [],
@@ -1858,7 +1858,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-08",
+      "last_advanced": "2026-12-09",
       "open": 22,
       "owner_index": "research-evaluation-index.md",
       "prune": {
@@ -1876,8 +1876,8 @@
     "harness-program.md": {
       "archived_closed": 280,
       "blocked": 1,
-      "closed": 348,
-      "closed_in_file": 68,
+      "closed": 349,
+      "closed_in_file": 69,
       "guarded": 0,
       "inflow": {
         "churn_48h": 16,
@@ -1900,7 +1900,7 @@
         "followup_7d": 16,
         "intake_48h": 1,
         "intake_7d": 19,
-        "open_followup_backed": 66,
+        "open_followup_backed": 65,
         "open_intake_backed": 15,
         "recent_churns": [
           {
@@ -2073,7 +2073,7 @@
       },
       "last_advanced": "2026-12-09",
       "needs_owner": 1,
-      "open": 80,
+      "open": 79,
       "owner_index": "user-facing-harness-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2332,22 +2332,22 @@
       "closed_in_file": 92,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 18,
-        "churn_7d": 76,
+        "churn_48h": 19,
+        "churn_7d": 77,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 18,
+          "ticked": 19,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 11,
-          "ticked": 56,
+          "ticked": 57,
           "transferred_folded": 9
         },
-        "closed_48h": 18,
-        "closed_7d": 56,
+        "closed_48h": 19,
+        "closed_7d": 57,
         "followup_48h": 0,
         "followup_7d": 9,
         "intake_48h": 2,
@@ -2355,6 +2355,15 @@
         "open_followup_backed": 22,
         "open_intake_backed": 8,
         "recent_churns": [
+          {
+            "date": "2026-12-09",
+            "dest": null,
+            "id": "KPF62-COMPRESSED-ANCHOR-SELECTOR-1",
+            "kind": "ticked",
+            "sha": "0a209f3d81f9c610235a0243cd304c13aec0f527",
+            "text": "[non-inference] Run an offline attention-only (non-GDN) selector comparison inside KPF-62 benchm\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-09",
             "dest": null,
@@ -2416,15 +2425,6 @@
             "kind": "ticked",
             "sha": "fcd5c9da67ee1175a86c8854f272f10419e85b63",
             "text": "KPF-61 \u2014 Chunk-KV phase 1a: reorder planner, exact and hybrid-safe (in progress since 2026-10-21\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "d436b630efbce5a859258c14a9f08f547f36da00",
-            "text": "KVU-16h-runner \u2014 bench runners give n_max: 0 (no-draft) arms their own server launch. [non-infer\u2026",
             "window_48h": true
           }
         ],

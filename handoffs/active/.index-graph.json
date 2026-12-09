@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-09T10:42:24Z",
-  "head_sha": "3557259c593fd79e351b9e9be6a223dd5ab59837",
+  "generated_at": "2026-12-09T10:43:55Z",
+  "head_sha": "0a209f3d81f9c610235a0243cd304c13aec0f527",
   "inflow_summary": {
-    "churn_48h": 181,
-    "churn_7d": 640,
+    "churn_48h": 184,
+    "churn_7d": 643,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 22,
-      "ticked": 153,
+      "ticked": 156,
       "transferred_folded": 6
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 122,
-      "ticked": 469,
+      "ticked": 472,
       "transferred_folded": 49
     },
-    "closed_48h": 153,
-    "closed_7d": 469,
+    "closed_48h": 156,
+    "closed_7d": 472,
     "followup_48h": 3,
     "followup_7d": 80,
     "intake_48h": 36,
@@ -623,7 +623,7 @@
     },
     {
       "actionable_open": 7,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 240,
       "blocked": 0,
       "blocked_by": [],
@@ -642,22 +642,22 @@
       "handoff": "eval-tower-program.md",
       "id": "EVL-14",
       "inflow": {
-        "churn_48h": 9,
-        "churn_7d": 17,
+        "churn_48h": 11,
+        "churn_7d": 19,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 8,
+          "ticked": 10,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 16,
+          "ticked": 18,
           "transferred_folded": 0
         },
-        "closed_48h": 8,
-        "closed_7d": 16,
+        "closed_48h": 10,
+        "closed_7d": 18,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
@@ -665,6 +665,24 @@
         "open_followup_backed": 17,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-09",
+            "dest": null,
+            "id": "EVL14-SKILL-REGRESSION-GATE-1",
+            "kind": "ticked",
+            "sha": "0a209f3d81f9c610235a0243cd304c13aec0f527",
+            "text": "[non-inference] Extend scripts/autopilot/skill_efficacy_paired_ab.py with EvoSkillQA's partition\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-09",
+            "dest": null,
+            "id": "EVL14-MEMDELTA-CONTROLLED-MATRIX-1",
+            "kind": "ticked",
+            "sha": "0a209f3d81f9c610235a0243cd304c13aec0f527",
+            "text": "[non-inference] Codify the MemDelta + LongMemEval controlled memory-evaluation baseline matrix v\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -718,24 +736,6 @@
             "sha": "b4fad5ed9cdf5df65ae413059bd0b3ec158a3bfe",
             "text": "`BUILD-paddleocr-vl-adapter` \u2014 `_extract_with_paddleocr` VL backend in `src/services/pdf_router.\u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-07",
-            "dest": null,
-            "id": "EV-23",
-            "kind": "ticked",
-            "sha": "fa6fa1e547288d37b777f480bd4412b5535b1c3e",
-            "text": "`BUILD-semantics-serving-integration` \u2014 wire CP1/CP2/CP3 (reducer/authority/escalation \u2014 already\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-07",
-            "dest": null,
-            "id": "EV-21",
-            "kind": "ticked",
-            "sha": "e37aafe84142beb2cd368009f4664c3fcf36085a",
-            "text": "**Patch pre-gate live-dispatch wiring (EV-12)** \u2014 wire the built `src/verification/patch_pre_gat\u2026",
-            "window_48h": true
           }
         ],
         "recent_followups": [],
@@ -787,7 +787,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-08",
+      "last_advanced": "2026-12-09",
       "next_action": "Run EV-JUDGE-FPR-1 & EV-4b/EV-25 on stack-up; close AEI-AP-RERUN-ARM",
       "open": 23,
       "priority": 0.2143,
@@ -4445,22 +4445,22 @@
       "handoff": "kv-cache-program.md",
       "id": "RTG-58",
       "inflow": {
-        "churn_48h": 18,
-        "churn_7d": 76,
+        "churn_48h": 19,
+        "churn_7d": 77,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 18,
+          "ticked": 19,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 11,
-          "ticked": 56,
+          "ticked": 57,
           "transferred_folded": 9
         },
-        "closed_48h": 18,
-        "closed_7d": 56,
+        "closed_48h": 19,
+        "closed_7d": 57,
         "followup_48h": 0,
         "followup_7d": 9,
         "intake_48h": 2,
@@ -4468,6 +4468,15 @@
         "open_followup_backed": 22,
         "open_intake_backed": 8,
         "recent_churns": [
+          {
+            "date": "2026-12-09",
+            "dest": null,
+            "id": "KPF62-COMPRESSED-ANCHOR-SELECTOR-1",
+            "kind": "ticked",
+            "sha": "0a209f3d81f9c610235a0243cd304c13aec0f527",
+            "text": "[non-inference] Run an offline attention-only (non-GDN) selector comparison inside KPF-62 benchm\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-09",
             "dest": null,
@@ -4529,15 +4538,6 @@
             "kind": "ticked",
             "sha": "fcd5c9da67ee1175a86c8854f272f10419e85b63",
             "text": "KPF-61 \u2014 Chunk-KV phase 1a: reorder planner, exact and hybrid-safe (in progress since 2026-10-21\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "d436b630efbce5a859258c14a9f08f547f36da00",
-            "text": "KVU-16h-runner \u2014 bench runners give n_max: 0 (no-draft) arms their own server launch. [non-infer\u2026",
             "window_48h": true
           }
         ],
@@ -4657,18 +4657,18 @@
       "track": "kv prefix fork and paged attention"
     },
     {
-      "actionable_open": 1,
+      "actionable_open": 0,
       "age_days": 0,
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 348,
-      "closed_in_file": 68,
-      "dispatchable": 80,
+      "closed": 349,
+      "closed_in_file": 69,
+      "dispatchable": 79,
       "domain": "user-facing-harness",
-      "effective_readiness": "actionable",
+      "effective_readiness": "inference_only",
       "gate_breakdown": {
-        "actionable": 1,
+        "actionable": 0,
         "dep_blocked": 12,
         "inference_gated": 52,
         "operator_gated": 16
@@ -4697,7 +4697,7 @@
         "followup_7d": 16,
         "intake_48h": 1,
         "intake_7d": 19,
-        "open_followup_backed": 66,
+        "open_followup_backed": 65,
         "open_intake_backed": 15,
         "recent_churns": [
           {
@@ -4870,7 +4870,7 @@
       },
       "last_advanced": "2026-12-09",
       "next_action": "CODEMODE-AB-V2 r2 -> CODEMODE-REL-FLIP -> CM-2/CM-4/CM-5 (CM-3, CODEMODE-GUARDS/EFFECT closed); CM-COMPACT Step 2; DATAFILTER-8B",
-      "open": 81,
+      "open": 80,
       "priority": 0.8214,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep UFH12-REQUESTB-FULL-PRIVATE-APPLY-1: harness fix (ws58)",
