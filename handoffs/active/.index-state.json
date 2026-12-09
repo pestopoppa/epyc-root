@@ -3693,22 +3693,22 @@
       "closed_in_file": 25,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 9,
+        "churn_48h": 7,
+        "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 8,
+          "ticked": 9,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 8,
+        "closed_48h": 6,
+        "closed_7d": 9,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -3716,6 +3716,15 @@
         "open_followup_backed": 26,
         "open_intake_backed": 13,
         "recent_churns": [
+          {
+            "date": "2026-12-09",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "88a8d96e2bfcee3796ed6a4d0a62b6eb9be6c262",
+            "text": "CS-26.LID1 \u2014 language-ID router comparison for per-language routing (report only), pre-declared \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-09",
             "dest": null,
@@ -3777,15 +3786,6 @@
             "kind": "ticked",
             "sha": "1868cf3c0f0ed38836301604ad2742e298c86937",
             "text": "**Verify the fix after the OCR service's next restart.** `CLI_PATH` resolves at module import, s\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-04",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "4245f37e86bc79f88539bc178ec5ea71e5bf9e08",
-            "text": "CS-43 \u2014 upstream the gfx90a argsort fix (thread-strided bitonic sort) to the qwentts.cpp / ggml \u2026",
             "window_48h": false
           }
         ],
@@ -4120,7 +4120,7 @@
   "retired_inflows": [
     {
       "churn_48h": 0,
-      "churn_7d": 15,
+      "churn_7d": 14,
       "churn_breakdown_48h": {
         "completed_archive": 0,
         "removed_declined": 0,
@@ -4130,11 +4130,11 @@
       "churn_breakdown_7d": {
         "completed_archive": 0,
         "removed_declined": 1,
-        "ticked": 13,
+        "ticked": 12,
         "transferred_folded": 1
       },
       "closed_48h": 0,
-      "closed_7d": 13,
+      "closed_7d": 12,
       "followup_48h": 0,
       "followup_7d": 1,
       "intake_48h": 0,

@@ -188,15 +188,15 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-09T08:38:42Z",
-  "head_sha": "7a323fce60e73bc9e11d121db150a066b4acd0b6",
+  "generated_at": "2026-12-09T09:18:53Z",
+  "head_sha": "88a8d96e2bfcee3796ed6a4d0a62b6eb9be6c262",
   "inflow_summary": {
-    "churn_48h": 178,
+    "churn_48h": 179,
     "churn_7d": 638,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 22,
-      "ticked": 150,
+      "ticked": 151,
       "transferred_folded": 6
     },
     "churn_breakdown_7d": {
@@ -205,7 +205,7 @@
       "ticked": 467,
       "transferred_folded": 49
     },
-    "closed_48h": 150,
+    "closed_48h": 151,
     "closed_7d": 467,
     "followup_48h": 3,
     "followup_7d": 80,
@@ -217,13 +217,13 @@
         "completed_archive": 0,
         "date": "2026-12-03",
         "dest_state": "completed",
-        "exits": 15,
+        "exits": 14,
         "file": "handoffs/active/rocm-kernel-authoring.md",
         "id": "INF-03",
         "removed_declined": 1,
         "sha": "6fb4c5dddc152c6bbe0362f85e58d265b7f5540a",
         "slug": "rocm-kernel-authoring",
-        "ticked": 13,
+        "ticked": 12,
         "transferred_folded": 1
       }
     ]
@@ -2148,22 +2148,22 @@
       "handoff": "speech-and-multimodal.md",
       "id": "INF-79",
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 9,
+        "churn_48h": 7,
+        "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 8,
+          "ticked": 9,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 8,
+        "closed_48h": 6,
+        "closed_7d": 9,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -2171,6 +2171,15 @@
         "open_followup_backed": 26,
         "open_intake_backed": 13,
         "recent_churns": [
+          {
+            "date": "2026-12-09",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "88a8d96e2bfcee3796ed6a4d0a62b6eb9be6c262",
+            "text": "CS-26.LID1 \u2014 language-ID router comparison for per-language routing (report only), pre-declared \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-09",
             "dest": null,
@@ -2232,15 +2241,6 @@
             "kind": "ticked",
             "sha": "1868cf3c0f0ed38836301604ad2742e298c86937",
             "text": "**Verify the fix after the OCR service's next restart.** `CLI_PATH` resolves at module import, s\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-04",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "4245f37e86bc79f88539bc178ec5ea71e5bf9e08",
-            "text": "CS-43 \u2014 upstream the gfx90a argsort fix (thread-strided bitonic sort) to the qwentts.cpp / ggml \u2026",
             "window_48h": false
           }
         ],
