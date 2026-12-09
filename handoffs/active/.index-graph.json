@@ -188,29 +188,29 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-09T10:49:34Z",
-  "head_sha": "8ce444d7efd46e3f7805cd57447f907f1f37fcc0",
+  "generated_at": "2026-12-09T11:25:03Z",
+  "head_sha": "f12d9da6bde977d976d129f5a11241cf673c3f0f",
   "inflow_summary": {
-    "churn_48h": 186,
-    "churn_7d": 645,
+    "churn_48h": 175,
+    "churn_7d": 641,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 22,
-      "ticked": 158,
+      "ticked": 147,
       "transferred_folded": 6
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 122,
-      "ticked": 474,
+      "ticked": 470,
       "transferred_folded": 49
     },
-    "closed_48h": 158,
-    "closed_7d": 474,
+    "closed_48h": 147,
+    "closed_7d": 470,
     "followup_48h": 3,
     "followup_7d": 80,
     "intake_48h": 36,
-    "intake_7d": 151,
+    "intake_7d": 137,
     "retired_churn_48h": [],
     "retired_churn_7d": [
       {
@@ -269,7 +269,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
-        "intake_7d": 7,
+        "intake_7d": 6,
         "open_followup_backed": 19,
         "open_intake_backed": 10,
         "recent_churns": [
@@ -642,12 +642,12 @@
       "handoff": "eval-tower-program.md",
       "id": "EVL-14",
       "inflow": {
-        "churn_48h": 11,
+        "churn_48h": 10,
         "churn_7d": 19,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 10,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -656,12 +656,12 @@
           "ticked": 18,
           "transferred_folded": 0
         },
-        "closed_48h": 10,
+        "closed_48h": 9,
         "closed_7d": 18,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
-        "intake_7d": 8,
+        "intake_7d": 7,
         "open_followup_backed": 17,
         "open_intake_backed": 6,
         "recent_churns": [
@@ -828,12 +828,12 @@
       "handoff": "autokernel-loop.md",
       "id": "INF-06",
       "inflow": {
-        "churn_48h": 3,
+        "churn_48h": 2,
         "churn_7d": 45,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 2,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -842,12 +842,12 @@
           "ticked": 40,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
+        "closed_48h": 1,
         "closed_7d": 40,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
-        "intake_7d": 2,
+        "intake_7d": 1,
         "open_followup_backed": 1,
         "open_intake_backed": 1,
         "recent_churns": [
@@ -876,7 +876,7 @@
             "kind": "ticked",
             "sha": "903879d0296054f182bddef52fc4dfb2ecc0976f",
             "text": "[non-inference] Replay retained AutoKernel chain histories offline to measure how often SKS-styl\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-04",
@@ -933,17 +933,6 @@
             "title": "[non-inference] Replay retained AutoKernel chain histories offline to measure how often SKS-styl\u2026",
             "ts": "2026-12-07T10:01:30+00:00",
             "via": "research-intake 2026-12-07 (Dec 7 brief): Stage 4 filing",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-02",
-            "id": "MI210-BATCH-INVARIANCE-PROBE-1",
-            "intakes": [
-              "intake-3325"
-            ],
-            "title": "[inference] Run a bounded A/A determinism and throughput-tax probe of VLLM_BATCH_INVARIANT=1 on \u2026",
-            "ts": "2026-12-02T11:23:56+00:00",
-            "via": "research(dec02-stage4): file approved Dec 2 brief (50+4 ",
             "window_48h": false
           }
         ]
@@ -1087,12 +1076,12 @@
       "handoff": "speculative-decoding.md",
       "id": "INF-50",
       "inflow": {
-        "churn_48h": 25,
+        "churn_48h": 24,
         "churn_7d": 53,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 6,
-          "ticked": 14,
+          "ticked": 13,
           "transferred_folded": 5
         },
         "churn_breakdown_7d": {
@@ -1101,12 +1090,12 @@
           "ticked": 39,
           "transferred_folded": 5
         },
-        "closed_48h": 14,
+        "closed_48h": 13,
         "closed_7d": 39,
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 10,
-        "intake_7d": 25,
+        "intake_7d": 22,
         "open_followup_backed": 0,
         "open_intake_backed": 1,
         "recent_churns": [
@@ -1274,18 +1263,18 @@
       "track": "speculative decoding mtp refresh"
     },
     {
-      "actionable_open": 1,
-      "age_days": 1,
+      "actionable_open": 0,
+      "age_days": 0,
       "archived_closed": 138,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 154,
-      "closed_in_file": 16,
-      "dispatchable": 28,
+      "closed": 155,
+      "closed_in_file": 17,
+      "dispatchable": 27,
       "domain": "inference-research",
-      "effective_readiness": "actionable",
+      "effective_readiness": "inference_only",
       "gate_breakdown": {
-        "actionable": 1,
+        "actionable": 0,
         "dep_blocked": 14,
         "inference_gated": 8,
         "operator_gated": 5
@@ -1294,29 +1283,38 @@
       "handoff": "long-context-program.md",
       "id": "INF-59",
       "inflow": {
-        "churn_48h": 9,
-        "churn_7d": 23,
+        "churn_48h": 10,
+        "churn_7d": 24,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 8,
+          "ticked": 9,
           "transferred_folded": 1
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 11,
+          "ticked": 12,
           "transferred_folded": 10
         },
-        "closed_48h": 8,
-        "closed_7d": 11,
+        "closed_48h": 9,
+        "closed_7d": 12,
         "followup_48h": 0,
         "followup_7d": 7,
         "intake_48h": 6,
         "intake_7d": 10,
-        "open_followup_backed": 25,
+        "open_followup_backed": 24,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-09",
+            "dest": null,
+            "id": "INF59-CALKV-CONST-CONTROL-AND-KEYKLD-1",
+            "kind": "ticked",
+            "sha": "4f402f87ef6f0bedd96bce247fc62504261751c6",
+            "text": "[non-inference] Add a key-token KLD subset (CalKV long-context-dependent tokens) and a 4-rung co\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -1378,15 +1376,6 @@
             "kind": "ticked",
             "sha": "3c0fa0c40f089530e96d92a44c305699a4dcadf9",
             "text": "[non-inference] Add a multi-fact aggregation task and unfinished-episode (non-termination) rate \u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": "LC-BM25-REPLAY-HARNESS-SCREEN-1",
-            "kind": "ticked",
-            "sha": "d2a3798ac248d2710fe44e160a29a8634b3691e5",
-            "text": "[inference] Screen a pure-harness BM25 chunk-selection plus evidence-before-question replay base\u2026",
             "window_48h": true
           }
         ],
@@ -1485,9 +1474,9 @@
           }
         ]
       },
-      "last_advanced": "2026-12-08",
+      "last_advanced": "2026-12-09",
       "next_action": "Run YARN-NATIVE-WINDOW-GATE; then the REPL-EMB-A7 file + bounded-read probe (harness-program.md); \u2265256k YaRN parked until C8-1",
-      "open": 28,
+      "open": 27,
       "priority": 0.4643,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): YARN-E2 \u2014 (conditional on E1 passing) a stack-change package for an on-demand long-context",
@@ -1744,22 +1733,22 @@
       "handoff": "cpu-decode-roofline-program.md",
       "id": "INF-70",
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 26,
+        "churn_48h": 2,
+        "churn_7d": 23,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 2,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 21,
+          "ticked": 18,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 21,
+        "closed_48h": 1,
+        "closed_7d": 18,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -1792,7 +1781,7 @@
             "kind": "ticked",
             "sha": "5fc7e75911098931f0f26551afacd78d3d6d3691",
             "text": "[inference] Profile one served hybrid model (Qwen3.8-Flash-Next or Qwen4-35B-A3B, MTP on vs off,\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-07",
@@ -1955,7 +1944,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
-        "intake_7d": 8,
+        "intake_7d": 7,
         "open_followup_backed": 5,
         "open_intake_backed": 7,
         "recent_churns": [
@@ -2309,7 +2298,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
-        "intake_7d": 11,
+        "intake_7d": 9,
         "open_followup_backed": 7,
         "open_intake_backed": 3,
         "recent_churns": [
@@ -2478,12 +2467,12 @@
       "handoff": "autokernel-akx-program.md",
       "id": "INF-82",
       "inflow": {
-        "churn_48h": 5,
+        "churn_48h": 3,
         "churn_7d": 50,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2492,12 +2481,12 @@
           "ticked": 38,
           "transferred_folded": 9
         },
-        "closed_48h": 5,
+        "closed_48h": 3,
         "closed_7d": 38,
         "followup_48h": 0,
         "followup_7d": 9,
         "intake_48h": 0,
-        "intake_7d": 11,
+        "intake_7d": 10,
         "open_followup_backed": 8,
         "open_intake_backed": 1,
         "recent_churns": [
@@ -2535,7 +2524,7 @@
             "kind": "ticked",
             "sha": "903879d0296054f182bddef52fc4dfb2ecc0976f",
             "text": "[non-inference] Author and hipcc-compile a minimal gfx90a intra-kernel s_memtime/s_memrealtime w\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-07",
@@ -2544,7 +2533,7 @@
             "kind": "ticked",
             "sha": "903879d0296054f182bddef52fc4dfb2ecc0976f",
             "text": "[non-inference] Evaluate an advisory wave64/LDS static-check and emitted-artifact dispatch-witne\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-06",
@@ -3296,7 +3285,7 @@
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 0,
-        "intake_7d": 3,
+        "intake_7d": 2,
         "open_followup_backed": 57,
         "open_intake_backed": 10,
         "recent_churns": [
@@ -3396,15 +3385,6 @@
             "ts": "2026-12-03T10:20:36+00:00",
             "via": "fix(epyc-root): restore 38 dec03-stage4 files (6f1467c39",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-02",
-            "id": "AP-LEARNABILITY-EFFICIENCY-GATE-1",
-            "intakes": [],
-            "title": "[non-inference] Implement per-trained-model learnability screening (requiring mixed pass/fail ov\u2026",
-            "ts": "2026-12-02T11:23:56+00:00",
-            "via": "research(dec02-stage4): file approved Dec 2 brief (50+4 ",
-            "window_48h": false
           }
         ]
       },
@@ -3449,12 +3429,12 @@
       "handoff": "context-and-token-economy.md",
       "id": "RTG-08",
       "inflow": {
-        "churn_48h": 2,
+        "churn_48h": 1,
         "churn_7d": 8,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3463,7 +3443,7 @@
           "ticked": 8,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
+        "closed_48h": 1,
         "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -3488,7 +3468,7 @@
             "kind": "ticked",
             "sha": "903879d0296054f182bddef52fc4dfb2ecc0976f",
             "text": "[non-inference] Perform a read-only static inventory of CLAUDE.md, AGENTS.md, and .claude/skills\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-04",
@@ -3639,7 +3619,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
-        "intake_7d": 3,
+        "intake_7d": 2,
         "open_followup_backed": 33,
         "open_intake_backed": 12,
         "recent_churns": [
@@ -3738,15 +3718,6 @@
             "ts": "2026-12-04T12:39:29+00:00",
             "via": "research-intake(dec04-2026): Qwen4-35B-A3B top priority ",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-02",
-            "id": "ORCH-HOTPATH-PROFILE-GATE-1",
-            "intakes": [],
-            "title": "[non-inference] Run a profile-only cProfile scan (under nice -n 19 taskset -c 84-87; zero Rust c\u2026",
-            "ts": "2026-12-02T11:23:56+00:00",
-            "via": "research(dec02-stage4): file approved Dec 2 brief (50+4 ",
-            "window_48h": false
           }
         ]
       },
@@ -3793,12 +3764,12 @@
       "handoff": "churn-pipeline.md",
       "id": "RTG-100",
       "inflow": {
-        "churn_48h": 10,
+        "churn_48h": 8,
         "churn_7d": 20,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 8,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3807,7 +3778,7 @@
           "ticked": 10,
           "transferred_folded": 3
         },
-        "closed_48h": 8,
+        "closed_48h": 6,
         "closed_7d": 10,
         "followup_48h": 0,
         "followup_7d": 3,
@@ -3961,22 +3932,22 @@
       "handoff": "engineering-hygiene-backlog.md",
       "id": "RTG-22",
       "inflow": {
-        "churn_48h": 8,
-        "churn_7d": 29,
+        "churn_48h": 7,
+        "churn_7d": 27,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 5,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 24,
+          "ticked": 22,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 24,
+        "closed_48h": 4,
+        "closed_7d": 22,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -4054,7 +4025,7 @@
             "kind": "ticked",
             "sha": "cfc1333cda4ceccc9b36aa7af5590dc5d84024ea",
             "text": "[non-inference] Make the box lint resolve epyc-root paths against the checkout it runs in: `scri\u2026",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -4454,12 +4425,12 @@
       "handoff": "kv-cache-program.md",
       "id": "RTG-58",
       "inflow": {
-        "churn_48h": 19,
+        "churn_48h": 18,
         "churn_7d": 77,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 19,
+          "ticked": 18,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -4468,7 +4439,7 @@
           "ticked": 57,
           "transferred_folded": 9
         },
-        "closed_48h": 19,
+        "closed_48h": 18,
         "closed_7d": 57,
         "followup_48h": 0,
         "followup_7d": 9,
@@ -4686,12 +4657,12 @@
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 17,
+        "churn_48h": 16,
         "churn_7d": 47,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 16,
+          "ticked": 15,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -4700,12 +4671,12 @@
           "ticked": 29,
           "transferred_folded": 12
         },
-        "closed_48h": 16,
+        "closed_48h": 15,
         "closed_7d": 29,
         "followup_48h": 0,
         "followup_7d": 16,
         "intake_48h": 1,
-        "intake_7d": 19,
+        "intake_7d": 17,
         "open_followup_backed": 65,
         "open_intake_backed": 15,
         "recent_churns": [
