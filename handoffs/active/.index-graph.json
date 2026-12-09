@@ -188,15 +188,15 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-09T02:09:34Z",
-  "head_sha": "8c61521106c7317ce5fbe97594be9679b68d2d79",
+  "generated_at": "2026-12-09T02:33:18Z",
+  "head_sha": "835722b5c863c44346c7c6c01aed502d6da4ce7d",
   "inflow_summary": {
-    "churn_48h": 174,
+    "churn_48h": 173,
     "churn_7d": 632,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 21,
-      "ticked": 147,
+      "ticked": 146,
       "transferred_folded": 6
     },
     "churn_breakdown_7d": {
@@ -205,7 +205,7 @@
       "ticked": 462,
       "transferred_folded": 49
     },
-    "closed_48h": 147,
+    "closed_48h": 146,
     "closed_7d": 462,
     "followup_48h": 3,
     "followup_7d": 84,
@@ -1756,12 +1756,12 @@
       "handoff": "cpu-decode-roofline-program.md",
       "id": "INF-70",
       "inflow": {
-        "churn_48h": 4,
+        "churn_48h": 3,
         "churn_7d": 26,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 3,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1770,7 +1770,7 @@
           "ticked": 21,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
+        "closed_48h": 2,
         "closed_7d": 21,
         "followup_48h": 0,
         "followup_7d": 3,
@@ -1813,7 +1813,7 @@
             "kind": "ticked",
             "sha": "16b9007a08b22cddd66f6ce2b4c16c6e2343cdb5",
             "text": "[inference] Run the offline CPU-only top-r expert-correction KLD probe on Qwen3.6-35B-A3B (no MI\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-06",
@@ -1966,14 +1966,14 @@
       "archived_closed": 112,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 226,
-      "closed_in_file": 114,
-      "dispatchable": 13,
+      "closed": 227,
+      "closed_in_file": 115,
+      "dispatchable": 12,
       "domain": "inference-research",
       "effective_readiness": "actionable",
       "gate_breakdown": {
         "actionable": 2,
-        "dep_blocked": 3,
+        "dep_blocked": 2,
         "inference_gated": 8,
         "operator_gated": 0
       },
@@ -2002,7 +2002,7 @@
         "intake_48h": 1,
         "intake_7d": 8,
         "open_followup_backed": 5,
-        "open_intake_backed": 8,
+        "open_intake_backed": 7,
         "recent_churns": [
           {
             "date": "2026-12-08",
@@ -2144,7 +2144,7 @@
       },
       "last_advanced": "2026-12-08",
       "next_action": "Finish C24-MOE-CACHE-CPUSHARE-SMOKE paired verdict (POST1129-DS41-RECHECK & MOE-CACHE-KEEP-ELDR-1 CLOSED)",
-      "open": 13,
+      "open": 12,
       "priority": 0.75,
       "priority_basis": {
         "basis": "T2 non-inference best open item (N): DS41-W8b \u2014 in-place / mmap-friendly MXFP4 CPU repack (non-AK engineering). The repack copi",
