@@ -172,12 +172,12 @@
       "closed_in_file": 57,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 7,
+        "churn_48h": 5,
         "churn_7d": 50,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -186,7 +186,7 @@
           "ticked": 38,
           "transferred_folded": 9
         },
-        "closed_48h": 7,
+        "closed_48h": 5,
         "closed_7d": 38,
         "followup_48h": 0,
         "followup_7d": 9,
@@ -247,7 +247,7 @@
             "kind": "ticked",
             "sha": "02ac931e6a12a382620635863631f3b1be8e19c2",
             "text": "[non-inference] Add to the keep-gate review checklist the rule that fp16 and bf16 MFMA and dot i\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-06",
@@ -256,7 +256,7 @@
             "kind": "ticked",
             "sha": "02ac931e6a12a382620635863631f3b1be8e19c2",
             "text": "[non-inference] Extend the AK keep gate around `AK-TENSORLEAN-BOUNDARY-AND-CANARY-GATES-1` (L49)\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-06",
@@ -2869,22 +2869,22 @@
       "frozen": 1,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 11,
+        "churn_48h": 7,
+        "churn_7d": 12,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 10,
+          "ticked": 11,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
-        "closed_7d": 10,
+        "closed_48h": 7,
+        "closed_7d": 11,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -2892,6 +2892,15 @@
         "open_followup_backed": 19,
         "open_intake_backed": 10,
         "recent_churns": [
+          {
+            "date": "2026-12-08",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "21e2a36d2c739314931ff1c841e133396c72125f",
+            "text": "WG-LFMI-2 \u2014 CPU + GPU decode, interleaved, both quants. Report pp/tg with stddev, peak",
+            "window_48h": true
+          },
           {
             "date": "2026-12-07",
             "dest": null,
@@ -2953,15 +2962,6 @@
             "kind": "ticked",
             "sha": "d3896b9cdd976440e0af302e7eef9bf4a3c2bd45",
             "text": "[inference] Forward-port llama.cpp PR #33702 (merge `a105b1924`; the MTP eh_proj input becomes o\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-04",
-            "dest": null,
-            "id": "QWEN4-35B-SYNC-ORACLE-1",
-            "kind": "ticked",
-            "sha": "2604857b9d25e8d0d52d8962b56fedbc4d0c3d2f",
-            "text": "[non-inference] Sync the Qwen4-35B-A3B load path onto an experimental epyc-llama branch off `pro\u2026",
             "window_48h": false
           }
         ],
@@ -3025,7 +3025,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-07",
+      "last_advanced": "2026-12-08",
       "open": 28,
       "owner_index": "research-evaluation-index.md",
       "prune": {
