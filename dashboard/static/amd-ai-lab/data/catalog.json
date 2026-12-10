@@ -1,7 +1,7 @@
 {
   "schema": "amd-ai-lab.catalog.v2",
   "as_of": "2026-12-10",
-  "generated_at": "2026-12-10T19:09:08+00:00",
+  "generated_at": "2026-12-10T19:32:36+00:00",
   "kernel_policy": "Unified production-consolidated-v12 release (fdfabc802, b11498, built with -DLLAMA_LLGUIDANCE=ON), dated 2026-12-10. Wave 1 publishes committed v12 matrices; v11 baseline cards explicitly mark v12 re-measurement in progress. Per-model Pure-GPU matrices use one MI210 with 64 GiB HBM2e.",
   "era": {
     "id": "E22-ddr5-5600-post-20261129",
@@ -211,9 +211,9 @@
       "unit": "tok/s",
       "gain_display": "v12 verified · single MI210",
       "prefill_display": "1,490 t/s (d32k)",
-      "memory_display": "56.64 GiB loaded",
-      "public_summary": "Qwen4-35B-A3B: 179.96 t/s np=1 and 299.07 sum t/s np=4 at d32k. np=1 MTP · np=2/4/8 pure · Q8/Q8 KV. Single MI210, 64 GiB HBM2e.",
-      "notes": "production-consolidated-v12 (fdfabc802, b11498). np=1 MTP · np=2/4/8 pure · Q8/Q8 KV. Single-MI210 64 GiB HBM2e envelope. EIR origin/main: data/gpu-showcase-matrix/gpu_qwen4_mtp_np1_1M_v12.json; data/gpu-showcase-matrix/gpu_qwen4_pure_np248_128k_q8q8_v12.json. Receipt model filename says Q4_K_M; Q8_0 weight alias is unconfirmed. Deep concurrent cells pending.",
+      "memory_display": "51.00–59.71 GiB VRAM",
+      "public_summary": "Qwen4-35B-A3B: 179.96 t/s np=1 and 299.07 sum t/s np=4 at d32k. np=1 MTP · np=2/4/8 pure · Q8/Q8 KV. Single MI210, 64 GiB HBM2e. 25/28 cells measured; 3 verified 64 GiB OOM.",
+      "notes": "production-consolidated-v12 (fdfabc802, b11498). np=1 MTP · np=2/4/8 pure · Q8/Q8 KV. Single-MI210 64 GiB HBM2e envelope. Wave 2 complete: 25 measured + 3 verified 64 GiB OOM (np=4 d1M, np=8 d512k/d1M), EIR@2fcad067f: data/gpu-showcase-matrix/gpu_qwen4_35b_a3b_v12_full_28cell.json. np=8 d256k, np=4 d512k and np=2 d1M use LLAMA_PLE_PINNED=1. np=2 d1M overlap is 88 tokens.",
       "ctx_np_matrix": {
         "row_axis": "Concurrency (np)",
         "col_axis": "Active Context Depth",
@@ -292,19 +292,19 @@
                 "sub": "pure · d128k · sum t/s"
               },
               {
-                "value": "Pending",
-                "num": null,
-                "sub": "pure · d256k"
+                "value": "158.62 t/s",
+                "num": 158.62,
+                "sub": "pure · d256k · sum t/s"
               },
               {
-                "value": "Pending",
-                "num": null,
-                "sub": "pure · d512k"
+                "value": "143.03 t/s",
+                "num": 143.03,
+                "sub": "pure · d512k · sum t/s"
               },
               {
-                "value": "Pending",
-                "num": null,
-                "sub": "pure · d1M"
+                "value": "125.19 t/s",
+                "num": 125.19,
+                "sub": "pure + PLE pinned · d1M · sum t/s · 88-tok overlap"
               }
             ]
           },
@@ -332,19 +332,19 @@
                 "sub": "pure · d128k · sum t/s"
               },
               {
-                "value": "Pending",
-                "num": null,
-                "sub": "pure · d256k"
+                "value": "254.68 t/s",
+                "num": 254.68,
+                "sub": "pure · d256k · sum t/s"
               },
               {
-                "value": "Pending",
-                "num": null,
-                "sub": "pure · d512k"
+                "value": "220.25 t/s",
+                "num": 220.25,
+                "sub": "pure + PLE pinned · d512k · sum t/s"
               },
               {
-                "value": "Pending",
+                "value": "64 GiB OOM",
                 "num": null,
-                "sub": "pure · d1M"
+                "sub": "verified OOM · d1M"
               }
             ]
           },
@@ -372,19 +372,19 @@
                 "sub": "pure · d128k · sum t/s"
               },
               {
-                "value": "Pending",
-                "num": null,
-                "sub": "pure · d256k"
+                "value": "375.77 t/s",
+                "num": 375.77,
+                "sub": "pure + PLE pinned · d256k · sum t/s"
               },
               {
-                "value": "Pending",
+                "value": "64 GiB OOM",
                 "num": null,
-                "sub": "pure · d512k"
+                "sub": "verified OOM · d512k"
               },
               {
-                "value": "Pending",
+                "value": "64 GiB OOM",
                 "num": null,
-                "sub": "pure · d1M"
+                "sub": "verified OOM · d1M"
               }
             ]
           }

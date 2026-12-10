@@ -87,9 +87,15 @@ def test_wave1_shapes_and_pending_cells():
     q4 = by_id["gpu-qwen4-35b-a3b"]["ctx_np_matrix"]
     assert q4["columns"] == ["Short", "d32k", "d64k", "d128k", "d256k", "d512k", "d1M"]
     assert len(q4["rows"]) == 4
-    assert sum(c["num"] is not None for r in q4["rows"] for c in r["cells"]) == 19
-    for row in q4["rows"][1:]:
-        assert all(c["num"] is None and c["value"] == "Pending" for c in row["cells"][4:])
+    assert sum(c["num"] is not None for r in q4["rows"] for c in r["cells"]) == 25
+    oom_cells = [
+        (r["row"], q4["columns"][idx])
+        for r in q4["rows"]
+        for idx, c in enumerate(r["cells"])
+        if c["num"] is None and c["value"] == "64 GiB OOM"
+    ]
+    assert len(oom_cells) == 3
+    assert all("Pending" not in c["value"] for r in q4["rows"] for c in r["cells"])
     vl = by_id["gpu-qwen3-vl-30b"]["ctx_np_matrix"]
     assert len(vl["columns"]) == 5
     assert sum(c["num"] is not None for r in vl["rows"] for c in r["cells"]) == 15
