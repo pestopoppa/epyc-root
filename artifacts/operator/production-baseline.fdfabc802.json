@@ -1,0 +1,74 @@
+{
+  "schema": "epyc.production_baseline.v1",
+  "generated_utc": "2026-12-10T15:16:00Z",
+  "production": {
+    "label": "production-consolidated-v12",
+    "commit": "fdfabc802ac26c13b1b1bd9dfd6de53508b80972",
+    "short_sha": "fdfabc802",
+    "llama_version": 11498,
+    "llguidance": true
+  },
+  "stores": {
+    "cpu": "/mnt/raid0/llm/kernels/builds/cpu-20261210-fdfabc802-v12/bin",
+    "gpu": "/mnt/raid0/llm/kernels/builds/gpu-20261210-fdfabc802-v12/bin",
+    "cpu_llama_server_sha256": "9e9aed15921e250445ace300ff17ccd3ffc2a2aef61d26704e78f7ad6e1ff4ab",
+    "gpu_llama_server_sha256": "0db7a441e2ed57bb900536c46ff034496533e964477bdcb61b0cc3234924343a"
+  },
+  "era": "E22-cpu-membw-ddr5-5600-20261129",
+  "host_preflight_96t_read_gbs": 538.3,
+  "hardware_topology": {
+    "gpus": 2,
+    "gpu0": "0000:23:00.0 (MI210 64GiB, NUMA 2)",
+    "gpu1": "0000:43:00.0 (MI210 64GiB, NUMA 1)"
+  },
+  "receipts": {
+    "ratification_package": "artifacts/operator/v12-ratification-package-20261210-fdfabc802.json",
+    "gpu_store_verify": "repos/epyc-inference-research/data/c26-campaign-20261130/V12-GPU-STORE-VERIFY-20261210.json (EIR@b1c056d05)",
+    "gpu_gate_stage74b": "EIR@cf3482661",
+    "gpu_headline_15cell_stage75": "EIR@24883e8d1",
+    "gpu_no_regression_stage76": "EIR@d5f22a8e6",
+    "gpu_upstream_baseline": "EIR@651d3eb9d",
+    "cpu_gate_s2": "EIR@0e6a159a8",
+    "cpu_upstream_baseline": "EIR@8a760c730",
+    "s1_gpu_serving_config": "docs/reference/kernel-manifests/serving-configs/v12-gpu.serving-config.json",
+    "s2_cpu_serving_config": "docs/reference/kernel-manifests/serving-configs/v12-cpu.serving-config.json"
+  },
+  "baselines": {
+    "qwen4_35b_a3b_q4km_mi210_zero_env": {
+      "served_np8_d1k_agg_tps": 562.1,
+      "served_np8_d32k_agg_tps": 469.7,
+      "served_np8_d64k_agg_tps": 447.8,
+      "vs_upstream_rocm641_np4_speedup": 3.196,
+      "vs_upstream_rocm641_np8_speedup": 2.519
+    },
+    "qwen4_35b_a3b_q8_mi210_zero_env": {
+      "served_np8_d1k_agg_tps": 551.8,
+      "served_np8_d32k_agg_tps": 442.6,
+      "served_np8_d64k_agg_tps": 421.3,
+      "served_np4_d32k_mtp2_agg_tps": 305.5,
+      "vs_v11_mixed_slots_speedup": 3.683,
+      "vs_upstream_rocm641_pp512_speedup": 3.748,
+      "vs_upstream_rocm641_d32k_speedup": 2.61
+    },
+    "qwen36_35b_a3b_q8_mi210_zero_env": {
+      "vs_v11_pp2048_speedup": 1.346,
+      "vs_upstream_rocm641_d32k_speedup": 2.623,
+      "vs_upstream_rocm641_np4_speedup": 2.052
+    },
+    "qwen38_27b_q8_dflash2_mi210": {
+      "vs_v11_np4_dflash2_speedup": 1.073,
+      "vs_v11_np1_dflash2_speedup": 0.997,
+      "vs_upstream_rocm641_pp512_speedup": 1.429
+    },
+    "cpu_zen5_zero_env": {
+      "vs_upstream_prefill_range_x": [
+        2.74,
+        3.43
+      ],
+      "vs_upstream_decode_range_x": [
+        1.28,
+        1.53
+      ]
+    }
+  }
+}

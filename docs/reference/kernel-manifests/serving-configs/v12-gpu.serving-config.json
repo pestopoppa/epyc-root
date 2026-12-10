@@ -1,0 +1,122 @@
+{
+  "schema": "epyc.champion.serving_config.v1",
+  "champion": "production-consolidated-v12-gpu",
+  "generated_utc": "2026-12-10T15:16:00Z",
+  "branch": "production-consolidated-v12",
+  "remote_branch": "fork/production-consolidated-v12",
+  "source_sha": "fdfabc802ac26c13b1b1bd9dfd6de53508b80972",
+  "short_sha": "fdfabc802",
+  "llama_version": 11498,
+  "build_number": 11498,
+  "wave": "Wave 40 Final Unified Super-Champion (v12)",
+  "parent_champion": "production-consolidated-v11 (32a68f07a, b10944) -> C27-r20-GPU (48b191b4c, b10902)",
+  "era": "E22-cpu-membw-ddr5-5600-20261129",
+  "hardware_topology": {
+    "gpus": "2x AMD Instinct MI210 (gfx90a, 64 GiB HBM2e each, 1,638.4 GB/s theoretical)",
+    "gpu0": {
+      "rocm_smi_idx": 0,
+      "pci": "0000:23:00.0",
+      "numa_node": 2
+    },
+    "gpu1": {
+      "rocm_smi_idx": 1,
+      "pci": "0000:43:00.0",
+      "numa_node": 1
+    },
+    "rocm_host": "/opt/rocm-6.2.0 (ROCm 6.2.0, host Clang 18.0.0)"
+  },
+  "scope": "Unified Wave 40 Final Super-Champion GPU production store build (gfx90a) with offline pinned llguidance v1.0.1-d795912, relocatable [$ORIGIN:/opt/rocm/lib] RUNPATHs, zero-env Wave 40 Q4_K MoE + HC MFMA + Q4_MF defaults, and dual-MI210 live verification.",
+  "stores": {
+    "gpu": "/mnt/raid0/llm/kernels/builds/gpu-20261210-fdfabc802-v12/bin",
+    "gpu_root": "/mnt/raid0/llm/kernels/builds/gpu-20261210-fdfabc802-v12",
+    "gpu_previous_anchor": "/mnt/raid0/llm/kernels/archive/gpu-20261210-32a68f07a",
+    "gpu_previous_anchor_target": "/mnt/raid0/llm/kernels/builds/gpu-20261203-32a68f07a-v11",
+    "gpu_sha256sums_count": 269,
+    "gpu_sha256sums_sha256": "56ff936fd4e3daa34f52eb116850ff0874d84fd25b62554a7531233894074717",
+    "gpu_sha256sums": {
+      "llama-server": "0db7a441e2ed57bb900536c46ff034496533e964477bdcb61b0cc3234924343a",
+      "llama-cli": "5055c5faed257b04de0775f6d64dd652b31b6ab22482ca50e6a40df47a0e9aa7",
+      "llama-bench": "1b9feb4ea0ada8a7bc8e493b79a74ff6833526eb99909ff630f7cef94873ba4d",
+      "llama-perplexity": "2480121fda299cac124c552be6551c46e9f1c4d1641063b3a6ee327a775ce149",
+      "llama-quantize": "1522bf36a9378196ef1a276b6f2b306235858d42d233ee6a4b280b5d9711318f",
+      "libllama-server-impl.so": "337dfe5925a92b504ffccc68969d9c5eb4817c0471150f33e19188aa18781638",
+      "libllama-common.so": "8040c16aaa412dbe7378f81c7695eb73ba6289f11315ba61e6bb2eb862b0322f",
+      "libllama.so": "f1301613828f818676bbbc35ab623a3e1d0118d4877028000443762ed3c752cc",
+      "libggml-hip.so": "32ead8ddc8b860b5f102c8471a9f8af0d24973bb27c3fdfac1214c151b54a16d",
+      "libggml-cpu.so": "49d6164f02fe1f3a81ece7ba400cd1c9afc09bb25e99fd33a994edd4fab85128",
+      "libggml.so": "88a6fbac87e1f5ce7b0881643354d4419c564fd12a8a0bbb7f84a2da346d5095",
+      "libggml-base.so": "60d19adf1a8a6071fa5757c565b3448a4b7cd93327620e023b1a8bd0a2fac3e3"
+    }
+  },
+  "build_recipe": {
+    "host_compiler": "GNU 15.2.0 (x86_64-linux-gnu)",
+    "hip_compiler": "/opt/rocm/lib/llvm/bin/clang++ (Clang 18.0.0, gfx90a)",
+    "cmake_flags": [
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DCMAKE_HIP_COMPILER=/opt/rocm/lib/llvm/bin/clang++",
+      "-DGGML_HIP=ON",
+      "-DAMDGPU_TARGETS=gfx90a",
+      "-DGGML_HIP_GRAPHS=ON",
+      "-DGGML_HIP_NO_VMM=ON",
+      "-DGGML_HIP_MMQ_MFMA=ON",
+      "-DGGML_HIP_ROCWMMA_FATTN=ON",
+      "-DGGML_HIP_CK_FMHA_HD256=ON",
+      "-DGGML_HIP_CK_FMHA_DIR=/mnt/raid0/llm/kernels/src/ck-rocm-6.2.4",
+      "-DGGML_HIP_FA_ASM_GFX90A=ON",
+      "-DGGML_HIP_I8GEMM_ASM_GFX90A=ON",
+      "-DGGML_HIP_TOPK_ASM_GFX90A=ON",
+      "-DGGML_HIP_RCCL=OFF",
+      "-DGGML_CPU=ON",
+      "-DGGML_NATIVE=ON",
+      "-DGGML_CPU_REPACK=ON",
+      "-DGGML_BLAS=OFF",
+      "-DLLAMA_LLGUIDANCE=ON",
+      "-DLLAMA_LLGUIDANCE_SOURCE_DIR=/mnt/raid0/llm/kernels/inputs/llguidance-v1.0.1-d795912/src",
+      "-DLLAMA_BUILD_APP=ON",
+      "-DLLAMA_BUILD_COMMON=ON",
+      "-DLLAMA_BUILD_EXAMPLES=ON",
+      "-DLLAMA_BUILD_TOOLS=ON",
+      "-DLLAMA_BUILD_TESTS=ON",
+      "-DLLAMA_BUILD_SERVER=ON",
+      "-DLLAMA_BUILD_MTMD=ON",
+      "-DLLAMA_BUILD_UI=ON",
+      "-DLLAMA_OPENSSL=ON",
+      "-DCMAKE_BUILD_WITH_INSTALL_RPATH=ON",
+      "-DCMAKE_INSTALL_RPATH=$ORIGIN:/opt/rocm/lib",
+      "-DCMAKE_BUILD_RPATH=$ORIGIN:/opt/rocm/lib"
+    ],
+    "llguidance_input": "/mnt/raid0/llm/kernels/inputs/llguidance-v1.0.1-d795912/INPUTS.json",
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+    "excluded_stale_non_serving_targets": [
+      "llama-speculative-simple",
+      "test-dflash-dev-inject",
+      "test-fold-guard-h12"
+    ],
+    "excluded_rationale": "Positional brace-init mismatch in stale non-serving test/example files after SPEC-CONF.1 (1137d174a); kept fdfabc802 unpatched to preserve exact certified champion SHA & 15 champion.py receipts. Identical exclusion on both CPU and GPU v12 stores; 0 callers in epyc-orchestrator."
+  },
+  "default_on_gpu_knobs_zero_env": [
+    "All v11 / Wave 20-35B default-ON GPU knobs preserved (see C27-r20-gpu.serving-config.json)",
+    "Wave 37 QSA & KV fusion defaults: LLAMA_QSA_BLK_CELLS_TAIL=1, LLAMA_KV_FAST_MASK_IMROPE=1, LLAMA_QSA_INCR_INPUT=1, GGML_HIP_QSA_W32X_MIN_ROWS=4, GGML_HIP_QSA_FUSE_W37D=7 (10/10 QSA fused, host gap -86.5%)",
+    "Wave 38 low-bit & drafter defaults: Native HIP GGML_TYPE_Q2_0 (1.62x ISTA-IQ3_XXS), exact-float IQ2_XXS/XS/S + IQ3_XXS MMVQ (0.0 abs-err), iswa.cpp:160 all-SWA drafter fork fix",
+    "Wave 39-40 Qwen4 & Q4_K defaults: GGML_HIP_Q4_MF=1 (natural Q4_K/Q5_K/IQ4_XS MFMA), GGML_HIP_Q4_HC_W39=2 (CDNA2 FP32 MFMA HC v2b, 0 hazards), GGML_HIP_SHEXP_FUSE_W39=1 (T==1 default), GGML_HIP_Q4_MOE_W40=3 (2304B single flight natural Q4_K MoE, 0 spills, 8 waves/SIMD, slot-9 folded Q8_0 shexp)",
+    "Offline llguidance v1.0.1-d795912 structured-output sampler (LLAMA_LLGUIDANCE=ON), verified on BOTH MI210s (HIP_VISIBLE_DEVICES=0 + DFlash2 and HIP_VISIBLE_DEVICES=1)"
+  ],
+  "opt_in_gpu_knobs": {
+    "LLAMA_KV_HEAD_MAJOR": "1 (recommended for 27B/dense long-context d>=32k; +61.7% at d128k)",
+    "GGML_HIP_I8PC": "1 (recommended for 27B Q8_0 decode; 132.3 t/s DFlash2)",
+    "LLAMA_PLE_PINNED": "1 (ROCm_MappedHost zero-copy PLE for Qwen4; -10.73 GiB VRAM, 0.000000 20k KLD)",
+    "GGML_HIP_GV_Q4V": "1 (opt-in asymmetric -ctk q8_0 -ctv q4_0 KV; -23.5% KV VRAM)"
+  },
+  "verification": {
+    "receipt": "repos/epyc-inference-research/data/c26-campaign-20261130/V12-GPU-STORE-VERIFY-20261210.json (EIR@b1c056d05)",
+    "runpath_audit": "269/269 ELFs RUNPATH=[$ORIGIN:/opt/rocm/lib] (BAD_RUNPATH=0)",
+    "standalone_linkage": "10/10 PASS after deleting temp build dir (LD_LIBRARY_PATH unset)",
+    "ch24": "PASS (0 /tmp/qwen4exp-builds strings)",
+    "test_grammar_llguidance": "PASS (rc=0, ggml-vocab-gpt-2.gguf)",
+    "live_llguidance_gpu0": "PASS (/completion %llguidance {} + /v1/chat/completions json_schema on Qwen3.8-27B-Q8_0 + Qwen3.8-27B-DFlash2-Q8_0, 7/7 store libs, 0 foreign)",
+    "live_llguidance_gpu1": "PASS (/completion %llguidance {} + /v1/chat/completions json_schema on Qwen3.8-27B-Q8_0, 7/7 store libs, 0 foreign)",
+    "hip_resources": "8,208 kernels scanned, 5/5 q4w40 kernels 0 vgpr_spill / 0 sgpr_spill / 0 scratch / 8 waves/SIMD",
+    "unit_tests": "5/5 PASS (test-moe-w40-cpu 189,504 vals, test-k31-ea-server-reclaim 145,958/145,958, test-server-reorder, test-repack-parallel 120/120, test-c27r6-champion-defaults 178/178)"
+  },
+  "v13_known_catch": "Qwen3.8-27B-Q8_0 d64k/d128k T=1 upstream fattn catch (0.904x/0.837x vs upstream ROCm 6.4.1 in P-UPSTREAM-GPU-1 EIR@651d3eb9d) explicitly deferred to v13 per 2026-12-10 operator promotion dispatch."
+}

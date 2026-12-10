@@ -1,0 +1,151 @@
+{
+  "schema": "epyc.kernel_promotion_ratification_package.v2",
+  "status": "READY_FOR_HOST_SYMLINK_FLIP",
+  "operator_authorization": "2026-12-10 strategic dispatch (e1122313-ff6f-41d5-9346-8f92c608aa58): direct promotion of frozen Wave 40 Final Unified Super-Champion fdfabc802 to production-consolidated-v12, keeping v11 32a68f07a as rollback anchor and leaving 27B d>=64k T=1 fattn catch for v13.",
+  "target_version": "production-consolidated-v12",
+  "generated_utc": "2026-12-10T15:16:00Z",
+  "incumbent": {
+    "version": "production-consolidated-v11",
+    "commit": "32a68f07aa52a7ece99bcccd365119071bb7feea",
+    "build_number": 10944,
+    "rollback_anchors": {
+      "cpu": "/mnt/raid0/llm/kernels/archive/cpu-20261210-32a68f07a",
+      "gpu": "/mnt/raid0/llm/kernels/archive/gpu-20261210-32a68f07a",
+      "standalone_linkage_proven": true
+    }
+  },
+  "candidate": {
+    "branch": "fork/production-consolidated-v12",
+    "commit": "fdfabc802ac26c13b1b1bd9dfd6de53508b80972",
+    "short_sha": "fdfabc802",
+    "build_number": 11498,
+    "version_line": "version: 11498 (fdfabc802)",
+    "champion_py_verified": true,
+    "prior_champion_archive": "archive/champion-406a6fffe-20261209",
+    "hardware_era": "E22-cpu-membw-ddr5-5600-20261129 + 2x MI210 (GPU0 0000:23:00.0 NUMA 2; GPU1 0000:43:00.0 NUMA 1; host ROCm 6.2.0)",
+    "llguidance_v12": {
+      "enabled": true,
+      "pinned_source": "/mnt/raid0/llm/kernels/inputs/llguidance-v1.0.1-d795912/src",
+      "rustc": "rustc 1.99.1 (standalone offline)",
+      "unit_test_cpu": "PASS",
+      "unit_test_gpu": "PASS",
+      "live_server_cpu": {
+        "completion": {
+          "status": "ok",
+          "version": 12
+        },
+        "chat_json_schema": {
+          "kernel": "v12",
+          "verified": true
+        }
+      },
+      "live_server_gpu0_27b_dflash2": {
+        "completion": {
+          "status": "ok",
+          "version": 12
+        },
+        "chat_json_schema": {
+          "kernel": "v12",
+          "verified": true
+        }
+      },
+      "live_server_gpu1_27b": {
+        "completion": {
+          "status": "ok",
+          "version": 12
+        },
+        "chat_json_schema": {
+          "kernel": "v12",
+          "verified": true
+        }
+      }
+    },
+    "stores": {
+      "cpu": {
+        "path": "/mnt/raid0/llm/kernels/builds/cpu-20261210-fdfabc802-v12/bin",
+        "sha256sums_count": 267,
+        "sha256sums_sha256": "923acd2f74a5242ad20aaa94ea85fadcac2e19972ed1b19897dd2e4314acbf7c",
+        "llama_server_sha256": "9e9aed15921e250445ace300ff17ccd3ffc2a2aef61d26704e78f7ad6e1ff4ab",
+        "runpath": "$ORIGIN"
+      },
+      "gpu": {
+        "path": "/mnt/raid0/llm/kernels/builds/gpu-20261210-fdfabc802-v12/bin",
+        "sha256sums_count": 269,
+        "sha256sums_sha256": "56ff936fd4e3daa34f52eb116850ff0874d84fd25b62554a7531233894074717",
+        "llama_server_sha256": "0db7a441e2ed57bb900536c46ff034496533e964477bdcb61b0cc3234924343a",
+        "runpath": "$ORIGIN:/opt/rocm/lib"
+      }
+    }
+  },
+  "serving_configs": {
+    "gpu": {
+      "path": "docs/reference/kernel-manifests/serving-configs/v12-gpu.serving-config.json",
+      "sha256": "525c4ded9713261303b6f880b8548343a9400b84726f9d7bccb7699c3b109853"
+    },
+    "cpu": {
+      "path": "docs/reference/kernel-manifests/serving-configs/v12-cpu.serving-config.json",
+      "sha256": "486878099e4d917d92c59836ab5fbd2cf11abec6c2f6bf1063e1497138d81273"
+    }
+  },
+  "gates": {
+    "rollback_rehearsal": {
+      "status": "pass",
+      "cpu_anchor": "/mnt/raid0/llm/kernels/archive/cpu-20261210-32a68f07a",
+      "gpu_anchor": "/mnt/raid0/llm/kernels/archive/gpu-20261210-32a68f07a"
+    },
+    "relocatable_runtime_and_binary_parity": {
+      "status": "pass_with_documented_stale_test_exclusion",
+      "cpu": "267/267 ELFs RUNPATH=[$ORIGIN] (0 BAD), 0 HIP links, 6/6 standalone linkage PASS after deleting temp build dir, +48 new targets",
+      "gpu": "269/269 ELFs RUNPATH=[$ORIGIN:/opt/rocm/lib] (0 BAD), 10/10 standalone linkage PASS after deleting temp build dir, +48 new targets",
+      "excluded_stale_non_serving_targets": [
+        "llama-speculative-simple",
+        "test-dflash-dev-inject",
+        "test-fold-guard-h12"
+      ],
+      "exclusion_note": "Identical 3 non-serving targets fail positional brace-init after SPEC-CONF.1 (1137d174a); 0 orchestrator/serving callers; unpatched fdfabc802 preserved so all 15 champion.py receipts remain bound."
+    },
+    "official_champion_gates_fdfabc802": {
+      "status": "pass",
+      "champion_py_verify": true,
+      "gpu_gate_stage74b": "PASS 15/15, 6/6 KLD PASS (EIR@cf3482661)",
+      "cpu_gate_s2": "PASS 26/26 targets, 5/5 linkage 0 HIP, 21/21 unit incl. test-moe-w40-cpu, 8,765/8,765 TBO, 4/4 bit-exact, 6/6 ABBA 0 reg (EIR@0e6a159a8)",
+      "no_regression_vs_v11_stage76": "PASS 12/12 (q4_mixed 3.683x, q4_np8_d32k 1.593x, q4_np8_d1k 1.460x, q4_pp2048 1.358x, q36_pp2048 1.346x, q27_np4_dflash2 1.073x, q27_np1_dflash2 0.997x; EIR@d5f22a8e6)",
+      "headline_15cell_abba_vs_w38_stage75": "Qwen4-Q4_K_M (-15 GiB VRAM, bit-exact) d1k 562.1 (+55.4%), d32k 469.7 (+48.4%), d64k 447.8 (+48.0%) beating Q8_0 at all 3 depths; Qwen4-Q8_0 d1k 551.8 (+15.7%), d32k 442.6 (+9.8%), d64k 421.3 (+12.8%) (EIR@24883e8d1)",
+      "upstream_baselines": {
+        "P-UPSTREAM-CPU-1": "PASS 2.74x-3.43x prefill & 1.28x-1.53x decode vs upstream (EIR@8a760c730)",
+        "P-UPSTREAM-GPU-1": "PASS 22/22, 7/7 served bit-exact (Qwen4-Q4 np=4 3.196x / np=8 2.519x; Qwen4-Q8 pp512 3.748x / d32k 2.610x / np=4 2.851x; Qwen3.6 d32k 2.623x; 27B pp512 1.429x; d64k/d128k T=1 fattn catch logged for v13; EIR@651d3eb9d)"
+      }
+    },
+    "dual_mi210_and_cpu_llguidance": {
+      "status": "pass",
+      "gpu_receipt": "repos/epyc-inference-research/data/c26-campaign-20261130/V12-GPU-STORE-VERIFY-20261210.json (EIR@b1c056d05)",
+      "gpu0": "PASS (Qwen3.8-27B-Q8_0 + DFlash2, 0 foreign libs)",
+      "gpu1": "PASS (Qwen3.8-27B-Q8_0, 0 foreign libs)",
+      "cpu": "PASS (Qwen3.6-35B-A3B-MTP-Q8_0 Node 1 18T)"
+    },
+    "hip_kernel_resources": {
+      "status": "pass",
+      "total_kernels": 8208,
+      "q4w40_kernels": "5/5 0 vgpr_spill, 0 sgpr_spill, 0 scratch, 8 waves/SIMD",
+      "dynamic_stack": 0
+    },
+    "no_fold_and_s13": {
+      "status": "pass",
+      "no_fold_absent": [
+        "tree-draft-v6",
+        "sync17-fix2",
+        "retest1-fix1",
+        "2516c9807"
+      ],
+      "verify_qwentts_pin_isolation": "PASS",
+      "ch24": "PASS (0 /tmp/qwen4exp-builds)"
+    }
+  },
+  "host_cutover_command_required_for_chattr_i": "sudo chattr -i /mnt/raid0/llm/kernels/production && ln -sfn /mnt/raid0/llm/kernels/builds/cpu-20261210-fdfabc802-v12/bin /mnt/raid0/llm/kernels/production/cpu && ln -sfn /mnt/raid0/llm/kernels/builds/gpu-20261210-fdfabc802-v12/bin /mnt/raid0/llm/kernels/production/gpu && sudo chattr +i /mnt/raid0/llm/kernels/production && git -C /mnt/raid0/llm/llama.cpp checkout production-consolidated-v12",
+  "rewind_4_steps": [
+    "1. store:   sudo chattr -i /mnt/raid0/llm/kernels/production && ln -sfn /mnt/raid0/llm/kernels/builds/cpu-20261203-32a68f07a-v11/bin /mnt/raid0/llm/kernels/production/cpu && ln -sfn /mnt/raid0/llm/kernels/builds/gpu-20261203-32a68f07a-v11/bin /mnt/raid0/llm/kernels/production/gpu && sudo chattr +i /mnt/raid0/llm/kernels/production",
+    "2. tree:    git -C /mnt/raid0/llm/llama.cpp checkout production-consolidated-v11",
+    "3. derived: cd /mnt/raid0/llm/epyc-orchestrator && uv run python scripts/registry/stack_change_pipeline.py update --numa-mode both && uv run python scripts/registry/stack_change_pipeline.py check --run-promotion-gate",
+    "4. prove:   bash /mnt/raid0/llm/epyc-root/.claude/skills/kernel-promotion/scripts/verify_serving.sh"
+  ]
+}
