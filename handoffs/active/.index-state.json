@@ -1997,12 +1997,12 @@
       "closed_in_file": 37,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
+        "churn_48h": 0,
         "churn_7d": 21,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2011,7 +2011,7 @@
           "ticked": 20,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
+        "closed_48h": 0,
         "closed_7d": 20,
         "followup_48h": 0,
         "followup_7d": 3,
@@ -2027,7 +2027,7 @@
             "kind": "ticked",
             "sha": "20edede39fc8ce5f82b2eb3c36939bc14426a0e4",
             "text": "[inference] Measure paired short (24-128 tok) vs long-horizon (2,048+ tok) mean/max KLD on MI210\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-08",
@@ -2235,12 +2235,12 @@
       "closed_in_file": 93,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 11,
+        "churn_48h": 8,
         "churn_7d": 77,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 11,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2249,7 +2249,7 @@
           "ticked": 57,
           "transferred_folded": 9
         },
-        "closed_48h": 11,
+        "closed_48h": 8,
         "closed_7d": 57,
         "followup_48h": 0,
         "followup_7d": 9,
@@ -2448,12 +2448,12 @@
       "closed_in_file": 17,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 5,
+        "churn_48h": 3,
         "churn_7d": 25,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2462,7 +2462,7 @@
           "ticked": 13,
           "transferred_folded": 10
         },
-        "closed_48h": 5,
+        "closed_48h": 3,
         "closed_7d": 13,
         "followup_48h": 0,
         "followup_7d": 7,
@@ -2505,7 +2505,7 @@
             "kind": "ticked",
             "sha": "28bc7c45a21b810e197177fa4ecbb874cb05ddc1",
             "text": "K31 (P3, audits) \u2014 Expected-Attention server wiring + DSA prompt-path audit [non-inference]: (a)\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-08",
@@ -2514,7 +2514,7 @@
             "kind": "ticked",
             "sha": "b398c5acf20f097cfdb85807f8b47b600a27ee5f",
             "text": "S8-c recency reservation (third S8 axis) [inference]: add keep_recent / recency_ratio to llama_k\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-08",
@@ -2962,12 +2962,12 @@
       "closed_in_file": 52,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 3,
+        "churn_48h": 2,
         "churn_7d": 17,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2976,7 +2976,7 @@
           "ticked": 17,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
+        "closed_48h": 2,
         "closed_7d": 17,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -3010,7 +3010,7 @@
             "kind": "ticked",
             "sha": "cdea8fdfeebf957eaf30a12b41520947a0d4ca28",
             "text": "[inference] Measure `EXL3-LB1b` (`387c4d9e1`, ALREADY IN `C23` `5b1b1b733` routing `ne11=5..8` t\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-08",
@@ -3126,11 +3126,11 @@
       "closed_in_file": 14,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
+        "churn_48h": 0,
         "churn_7d": 6,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 1,
+          "removed_declined": 0,
           "ticked": 0,
           "transferred_folded": 0
         },
@@ -3156,7 +3156,7 @@
             "kind": "removed_declined",
             "sha": "7c9064cea8a2c2845f6b6e77c8ed5483fb940ced",
             "text": "[operator-decision] Operator selects which of the 4 balanced research-depth refinements to adopt\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-07",
@@ -3359,12 +3359,12 @@
       "closed_in_file": 58,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 5,
+        "churn_48h": 4,
         "churn_7d": 45,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 4,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3373,7 +3373,7 @@
           "ticked": 33,
           "transferred_folded": 5
         },
-        "closed_48h": 4,
+        "closed_48h": 3,
         "closed_7d": 33,
         "followup_48h": 0,
         "followup_7d": 2,
@@ -3425,7 +3425,7 @@
             "kind": "ticked",
             "sha": "20edede39fc8ce5f82b2eb3c36939bc14426a0e4",
             "text": "CAFE-4 \u2014 rollback harness with an MTP verify-batch mode (REBUILD R3). Port examples/rs-rollback \u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-08",
@@ -3892,7 +3892,7 @@
       "closed_48h": 0,
       "closed_7d": 3,
       "followup_48h": 0,
-      "followup_7d": 1,
+      "followup_7d": 0,
       "intake_48h": 0,
       "intake_7d": 0,
       "open_followup_backed": 0,
@@ -3935,17 +3935,7 @@
           "window_48h": false
         }
       ],
-      "recent_followups": [
-        {
-          "date": "2026-12-03",
-          "id": "BINBCAST-SIZE1-STRIDE-1",
-          "intakes": [],
-          "title": "[inference] Zero unused size-1 dimension strides (`for (int i = 1; i < 4; ++i) { if (cne[i]==1) \u2026",
-          "ts": "2026-12-03T15:35:06+00:00",
-          "via": "handoffs(rocm): add BINBCAST-SIZE1-STRIDE-1 backlog item",
-          "window_48h": false
-        }
-      ],
+      "recent_followups": [],
       "recent_intakes": [],
       "retired": {
         "date": "2026-12-03",
