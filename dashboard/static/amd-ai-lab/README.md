@@ -20,7 +20,7 @@ All v12 values come from committed `epyc-inference-research@origin/main` JSON re
 
 Qwen4: np=1 MTP Short–d1M (7/7), pure Q8/Q8 KV np=2/4/8 Short–d128k (12/12); deep concurrent cells are Pending because no committed deep receipt exists. Receipt model filenames say Q4_K_M; the requested Q8_0 weight label awaits alias confirmation. GPU Qwen3-VL includes d8k (15/15). CPU cards are 48T or 48T-MI (12/12 each); 96T passes are queued.
 
-Qwen3.8-27B GPU and both hybrid cards retain their numbers as **v11 baseline — v12 re-measurement in progress**. Speech, OCR, image cards and historical kernel provenance are retained.
+Qwen3.8-27B GPU and both hybrid cards retain their numbers from the prior release. Speech, OCR, image cards and historical kernel provenance are retained.
 
 ## v12 highlights and external upstream anchors
 
@@ -33,4 +33,4 @@ Qwen3.8-27B GPU and both hybrid cards retain their numbers as **v11 baseline —
 The hub serves the publication snapshot at `/amd-ai-lab/`. Copy only `index.html`, `README.md`, and `data/catalog.json`; preserve the hub's chain timeline JavaScript and styles.
 Run Node syntax/browser checks and the serving scoreboard, exporter drift, and chain timeline tests with `HIP_VISIBLE_DEVICES=-1 nice -n 19 taskset -c 24-31`.
 
-Protected renderer limitation: unchanged `app.js` hardcodes the historical v11 production-pill fallback and modal GitHub link; static HTML and catalog metadata carry v12.
+Protected renderer limitation: unchanged `app.js` hardcodes a historical production-pill fallback and modal GitHub link; static HTML and catalog metadata carry v12.

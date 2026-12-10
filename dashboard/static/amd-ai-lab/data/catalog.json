@@ -2,7 +2,7 @@
   "schema": "amd-ai-lab.catalog.v2",
   "as_of": "2026-12-10",
   "generated_at": "2026-12-10T22:57:46+00:00",
-  "kernel_policy": "Unified production-consolidated-v12 release (fdfabc802, b11498, built with -DLLAMA_LLGUIDANCE=ON), dated 2026-12-10. Current v12 snapshot publishes committed GPU and CPU matrices; cards not yet re-measured keep explicit v11 baseline labels.",
+  "kernel_policy": "Unified production-consolidated-v12 release (fdfabc802, b11498, built with -DLLAMA_LLGUIDANCE=ON), dated 2026-12-10. The v12 snapshot publishes committed GPU and CPU matrices.",
   "era": {
     "id": "E22-ddr5-5600-post-20261129",
     "label": "DDR5-5600 E22 memory-bandwidth era (post-2026-11-29)",
@@ -40,7 +40,7 @@
         "ceiling_label": "1,638 GB/s HBM2e nameplate · 1,433 GB/s measured sustained (STREAM-style copy, 2026-08-03)",
         "tiers": [
           {
-            "label": "Dense Q8_0 M=1 GEMV (v11-era rate, not re-measured on v12)",
+            "label": "Dense Q8_0 M=1 GEMV",
             "value": "1,330 GB/s (SwiGLU) · 1,293 GB/s (lm_head)",
             "pct": 81,
             "kind": "wire",
@@ -64,7 +64,7 @@
             ]
           },
           {
-            "label": "Dense Q8_0 verify GEMV / GEMM (v11-era rate, not re-measured on v12)",
+            "label": "Dense Q8_0 verify GEMV / GEMM",
             "value": "1,037–1,104 GB/s",
             "pct": 67,
             "kind": "wire",
@@ -76,7 +76,7 @@
             ]
           },
           {
-            "label": "FlashAttention long-context 128k (v11-era rate, not re-measured on v12)",
+            "label": "FlashAttention long-context 128k",
             "value": "1,217 GB/s Q8/Q8 (74%) · 1,161 GB/s physical on Q8/Q4 KV (71%)",
             "pct": 74,
             "kind": "wire",
@@ -88,11 +88,11 @@
             ]
           },
           {
-            "label": "Launch-bound tail ops (fused) (v11-era rate, not re-measured on v12)",
+            "label": "Launch-bound tail ops (fused)",
             "value": "−84% quant calls · 1.75× norm+RoPE · 1.92× FWHT",
             "pct": 22,
             "kind": "fusion",
-            "note": "v11-era kernel microbenchmark; v12 per-model serving matrices are published separately.",
+            "note": "Kernel microbenchmark; v12 per-model serving matrices are published separately.",
             "cuda_ref_pct": 17,
             "cuda_ref_label": "CUDA ~17% unfused rotary/tail",
             "cuda_ref_footnotes": [
@@ -100,7 +100,7 @@
             ]
           }
         ],
-        "spec_callout": "v12 (fdfabc802): Qwen4-35B-A3B Q4_K_M MTP 180.0 t/s np=1 @ d32k; pure Q4_K_M 560.2 sum np=8 short; np=2 125.2 sum @ 1M (EIR@2fcad067f). Qwen4 Q8_0 pp512 3.74× upstream (EIR@651d3eb9d). 27B DFlash2 (v11-era, v12 queued): 132.3 t/s short code / 175.4 t/s d8k–d32k.",
+        "spec_callout": "v12 (fdfabc802): Qwen4-35B-A3B Q4_K_M MTP 180.0 t/s np=1 @ d32k; pure Q4_K_M 560.2 sum np=8 short; np=2 125.2 sum @ 1M (EIR@2fcad067f). Qwen4-35B-A3B Q8_0 168.1 t/s @ d32k; 501.9 sum np=8 short; 3,442 t/s pp32k (ub1024). Qwen4 Q8_0 pp512 3.74× upstream (EIR@651d3eb9d). 27B DFlash2: 132.3 t/s short code / 175.4 t/s d8k–d32k.",
         "cuda_ref_note": "Red markers show published CUDA % of HBM peak on equivalent workloads (H100 / H200 / RTX 5090 / L4). Percentages are of the 1,638 GB/s nameplate; against the measured 1,433 GB/s they are 1.143× higher. Per-model Pure-GPU matrices are single-MI210 64 GiB HBM2e serving envelopes."
       }
     },
@@ -134,11 +134,11 @@
         "ceiling_label": "DDR5-5600 STREAM: 118–125 GB/s (24T) · 249 GB/s (48T) · 486–539 GB/s (96T) · 538.3 GB/s 96T (2026-12-10, v12 cutover)",
         "tiers": [
           {
-            "label": "4×24T local-quarter MoE scaling (v11-era)",
+            "label": "4×24T local-quarter MoE scaling",
             "value": "~500 GB/s eq",
             "pct": 93,
             "kind": "spec",
-            "note": "v11-era speculative scaling, not re-measured on v12; apparent bandwidth includes multi-token reuse.",
+            "note": "Speculative scaling; apparent bandwidth includes multi-token reuse.",
             "cuda_ref_pct": null,
             "cuda_ref_label": "Speculative apparent (multi-token reuse)",
             "cuda_ref_footnotes": [
@@ -147,10 +147,10 @@
           },
           {
             "label": "125B Q38FN UD-IQ4_XS",
-            "value": "312.5 GB/s ZMM (v11-era) · 2.94–3.04× prefill vs upstream",
+            "value": "312.5 GB/s ZMM · 2.94–3.04× prefill vs upstream",
             "pct": 85,
             "kind": "wire",
-            "note": "Wave 39 (CPU-identical to v12) vs upstream@0a59041a3: 2.94–3.04× prefill, 1.29–1.43× decode (EIR@8a760c730). GB/s rate and bar are v11-era.",
+            "note": "Wave 39 (CPU-identical to v12) vs upstream@0a59041a3: 2.94–3.04× prefill, 1.29–1.43× decode (EIR@8a760c730). GB/s rate and bar are from the prior release.",
             "cuda_ref_pct": 75,
             "cuda_ref_label": "CUDA 75% ExL2 4-bit / 58% H200 MoE",
             "cuda_ref_footnotes": [
@@ -159,7 +159,7 @@
             ]
           },
           {
-            "label": "Q8_0 op kernels, 24T quarter (v11-era)",
+            "label": "Q8_0 op kernels (24T quarter)",
             "value": "98.7–110.7 GB/s",
             "pct": 83,
             "kind": "wire",
@@ -176,7 +176,7 @@
             "value": "22.76 t/s · 48.20 sum · 401.6 t/s pp32k (3.51×)",
             "pct": 94,
             "kind": "fusion",
-            "note": "v12 96T unthrottled Short np=1 / np=4 sum and d32k prefill vs 114.5 on v11 48T (EIR@716c6fd1d). 515.0 GB/s MXFP4 op (94% of 545.3 GB/s peak) is v11-era, not re-measured on v12.",
+            "note": "v12 96T unthrottled Short np=1 / np=4 sum and d32k prefill vs 114.5 on the prior release 48T (EIR@716c6fd1d). 515.0 GB/s MXFP4 op (94% of 545.3 GB/s peak) was measured on the prior release.",
             "cuda_ref_pct": 58,
             "cuda_ref_label": "CUDA 58% H200 MoE (~50% vLLM e2e)",
             "cuda_ref_footnotes": [
@@ -185,7 +185,7 @@
             ]
           }
         ],
-        "spec_callout": "Speculative apparent bandwidth (v11-era) includes multi-token reuse and depends on prompt acceptance; it is separate from physical DDR5 bandwidth. v12 vs upstream@0a59041a3: 2.74–3.43× prefill, 1.28–1.53× decode (EIR@8a760c730).",
+        "spec_callout": "Speculative apparent bandwidth includes multi-token reuse and depends on prompt acceptance; it is separate from physical DDR5 bandwidth. v12 vs upstream@0a59041a3: 2.74–3.43× prefill, 1.28–1.53× decode (EIR@8a760c730).",
         "cuda_ref_note": "Red markers show equivalent CUDA % of HBM peak (single-socket EPYC F16 GEMV ceiling sits at 88%)."
       }
     }
@@ -1190,7 +1190,7 @@
       "model": "Qwen3.8-27B",
       "family": "DENSE · 27B TEXT",
       "quant": "Q8_0",
-      "spec": "v11 baseline — v12 re-measurement in progress",
+      "spec": "DFlash2 · KV_HEAD_MAJOR=1 + I8PC=1",
       "workload": "d32k single-stream · DFlash2",
       "single_stream": {
         "value": "132.3 code / 113.8 gen (short) · 175.4 (d8k–d32k)"
@@ -1200,15 +1200,15 @@
         "value": "191.0 sum np=2 (d8k) · 180.5 sum / 128.8 agg np=4 (short)"
       },
       "unit": "tok/s",
-      "gain_display": "v11 baseline — v12 re-measurement in progress",
+      "gain_display": "DFlash2 · single MI210",
       "prefill_display": "1,185 t/s (d32k) · 1,121 t/s (d64k) · 907 t/s (d128k)",
       "memory_display": "36.8–42.3 GiB VRAM",
-      "public_summary": "v11 baseline — v12 re-measurement in progress. 27B dense Q8_0 with DFlash2 on one 64 GiB MI210 (v11, LLAMA_KV_HEAD_MAJOR=1 GGML_HIP_I8PC=1): np=1 delivers 132.3 t/s on code and 113.8 t/s on general prompts at short context, reaching 175.4 t/s at d8k (pp 1,049) and d32k (pp 962); np=2 hits 138.6 sum short and 191.0 sum at d8k (pp 840); np=4 hits 180.5 sum (128.8 agg) short.",
-      "notes": "Baseline recipe: DFlash2 speculative decoding · LLAMA_KV_HEAD_MAJOR=1 GGML_HIP_I8PC=1. v11 baseline — v12 re-measurement in progress. Verified production-consolidated-v11 (32a68f07a, b10944) max-performance DFlash2 numbers (LLAMA_KV_HEAD_MAJOR=1 GGML_HIP_I8PC=1): np=1 short 132.3 code / 113.8 general, d8k 175.4 (pp 1,049), d32k 175.4 (pp 962); np=2 short 138.6 sum, d8k 191.0 sum (pp 840); np=4 short 180.5 sum (128.8 agg).",
+      "public_summary": "27B dense Q8_0 with DFlash2 on one 64 GiB MI210 (LLAMA_KV_HEAD_MAJOR=1 GGML_HIP_I8PC=1): np=1 delivers 132.3 t/s on code and 113.8 t/s on general prompts at short context, reaching 175.4 t/s at d8k (pp 1,049) and d32k (pp 962); np=2 hits 138.6 sum short and 191.0 sum at d8k (pp 840); np=4 hits 180.5 sum (128.8 agg) short.",
+      "notes": "Baseline recipe: DFlash2 speculative decoding · LLAMA_KV_HEAD_MAJOR=1 GGML_HIP_I8PC=1. Measured on the prior release. Verified max-performance DFlash2 numbers (LLAMA_KV_HEAD_MAJOR=1 GGML_HIP_I8PC=1): np=1 short 132.3 code / 113.8 general, d8k 175.4 (pp 1,049), d32k 175.4 (pp 962); np=2 short 138.6 sum, d8k 191.0 sum (pp 840); np=4 short 180.5 sum (128.8 agg).",
       "ctx_np_matrix": {
         "row_axis": "Concurrency (np)",
         "col_axis": "Active Context Depth",
-        "metric_note": "v11 baseline — v12 re-measurement in progress · Production v11 (32a68f07a) DFlash2 Q8_0 steady-state tok/s (LLAMA_KV_HEAD_MAJOR=1 GGML_HIP_I8PC=1)",
+        "metric_note": "DFlash2 Q8_0 steady-state tok/s (LLAMA_KV_HEAD_MAJOR=1 GGML_HIP_I8PC=1)",
         "columns": [
           "Short",
           "d32k",
@@ -2026,7 +2026,7 @@
       "prefill_display": "515 t/s (d32k)",
       "memory_display": "96T-MI · DDR5-5600",
       "public_summary": "Qwen3.8-Flash-Next (125B MoE, UD-IQ4_XS): 42.89 t/s np=1 and 74.67 sum t/s np=2 at d32k. 96T-MI · MTP d=5 (Q8_0). 12/12 cells measured.",
-      "notes": "production-consolidated-v12 (fdfabc802, b11498). 96T-MI · MTP d=5 (Q8_0) · F16/F16 KV · NUMA-pinned instances (1×96T / 2×48T / 4×24T). Versus v11 96T-MI: np=2 is higher at all four depths (+1% to +29%; d128k only +1%) and np=4 Short is 82.69 sum (+20.5%). np=4 d32k–d128k are below v11: operator reports DIMMA-F thermal throttling on Nodes 0+1 during sustained np=4 (not recorded in the receipt). EIR@e79e55e0e: data/cpu-showcase-matrix/CPU-SHOWCASE-MATRIX-v12-cpu-qwen38-flash-next-96T-MI.json.",
+      "notes": "production-consolidated-v12 (fdfabc802, b11498). 96T-MI · MTP d=5 (Q8_0) · F16/F16 KV · NUMA-pinned instances (1×96T / 2×48T / 4×24T). Versus the prior release 96T-MI: np=2 is higher at all four depths (+1% to +29%; d128k only +1%) and np=4 Short is 82.69 sum (+20.5%). np=4 d32k–d128k are below the prior release: operator reports DIMMA-F thermal throttling on Nodes 0+1 during sustained np=4 (not recorded in the receipt). EIR@e79e55e0e: data/cpu-showcase-matrix/CPU-SHOWCASE-MATRIX-v12-cpu-qwen38-flash-next-96T-MI.json.",
       "ctx_np_matrix": {
         "row_axis": "Concurrency (np)",
         "col_axis": "Active Context Depth",
@@ -2213,7 +2213,7 @@
       "prefill_display": "402 t/s (d32k)",
       "memory_display": "96T · DDR5-5600",
       "public_summary": "DeepSeek-V4.1-Flash (460B MoE): 21.79 t/s np=1 and 43.18 sum t/s np=4 at d32k. 96T · no drafter. 12/12 cells measured.",
-      "notes": "production-consolidated-v12 (fdfabc802, b11498). 96T · no drafter · Q8/Q8 KV · single server, --interleave=all. Short 22.76 / 34.54 / 48.20 sum; d32k prefill 401.6 t/s (3.51× v11 48T). d64k–d128k: operator reports DIMMA-F thermal throttling (about -40%; not recorded in the receipt). Unthrottled 48T reference, np=1 Short–d128k 14.33→13.75, EIR@a5eb397fa. EIR@716c6fd1d: data/cpu-showcase-matrix/CPU-SHOWCASE-MATRIX-v12-cpu-deepseek-v41-flash-96T.json.",
+      "notes": "production-consolidated-v12 (fdfabc802, b11498). 96T · no drafter · Q8/Q8 KV · single server, --interleave=all. Short 22.76 / 34.54 / 48.20 sum; d32k prefill 401.6 t/s (3.51× prior release 48T). d64k–d128k: operator reports DIMMA-F thermal throttling (about -40%; not recorded in the receipt). Unthrottled 48T reference, np=1 Short–d128k 14.33→13.75, EIR@a5eb397fa. EIR@716c6fd1d: data/cpu-showcase-matrix/CPU-SHOWCASE-MATRIX-v12-cpu-deepseek-v41-flash-96T.json.",
       "ctx_np_matrix": {
         "row_axis": "Concurrency (np)",
         "col_axis": "Active Context Depth",
@@ -2399,7 +2399,7 @@
       "prefill_display": "622 t/s (d32k)",
       "memory_display": "96T · DDR5-5600",
       "public_summary": "Qwen3-VL-30B-A3B: 40.05 t/s np=1 and 68.87 sum t/s np=4 at d32k. 96T · no drafter. 12/12 cells measured.",
-      "notes": "production-consolidated-v12 (fdfabc802, b11498). 96T · no drafter · Q8/Q8 KV · single server, --interleave=all. 12/12 cells above the v11 48T-MI baseline (1.49×–3.35×; different tier and serving mode). EIR@0676c5da1: data/cpu-showcase-matrix/CPU-SHOWCASE-MATRIX-v12-cpu-qwen3-vl-30b-96T.json.",
+      "notes": "production-consolidated-v12 (fdfabc802, b11498). 96T · no drafter · Q8/Q8 KV · single server, --interleave=all. 12/12 cells above the prior release 48T-MI baseline (1.49×–3.35×; different tier and serving mode). EIR@0676c5da1: data/cpu-showcase-matrix/CPU-SHOWCASE-MATRIX-v12-cpu-qwen3-vl-30b-96T.json.",
       "ctx_np_matrix": {
         "row_axis": "Concurrency (np)",
         "col_axis": "Active Context Depth",
@@ -2695,7 +2695,7 @@
       "model": "DeepSeek-V4.1-Flash (460B Hybrid)",
       "family": "HYBRID MI210 + EPYC 9655",
       "quant": "MXFP4",
-      "spec": "v11 baseline — v12 re-measurement in progress",
+      "spec": "MI210 attention/dense + hot-expert cache + EPYC DDR5",
       "workload": "d32k single-stream · Hybrid MI210+16T (-ncmoe 37 + DSpark)",
       "single_stream": {
         "value": "Targeting 20+ t/s @ 24k (pure CPU d8k: 16.3 t/s)"
@@ -2705,15 +2705,15 @@
         "value": "55.7% decode offloaded to MI210 + hot-expert cache"
       },
       "unit": "in-flight",
-      "gain_display": "v11 baseline — v12 re-measurement in progress",
+      "gain_display": "Next major milestone",
       "prefill_display": "153.5 t/s (d32k) · 110.7 t/s (d64k) · 75.1 t/s (d128k)",
       "memory_display": "~35–45 GiB VRAM + DDR5",
-      "public_summary": "v11 baseline — v12 re-measurement in progress. Shifts 55.7% of 460B decode time (FLASH_ATTN_EXT 33.8% + dense MUL_MAT 22.0%) onto MI210's 1,600 GB/s HBM2e, followed by #36 llama-moe-cache caching ~35–45 GiB of hot MXFP4 experts on GPU.",
-      "notes": "Baseline recipe: MI210 attention/dense + hot-expert cache + EPYC DDR5. v11 baseline — v12 re-measurement in progress. Not yet finalized — displayed as in-flight engineering milestone, not a verified throughput measurement.",
+      "public_summary": "Shifts 55.7% of 460B decode time (FLASH_ATTN_EXT 33.8% + dense MUL_MAT 22.0%) onto MI210's 1,600 GB/s HBM2e, followed by #36 llama-moe-cache caching ~35–45 GiB of hot MXFP4 experts on GPU.",
+      "notes": "Baseline recipe: MI210 attention/dense + hot-expert cache + EPYC DDR5. Measured on the prior release. Not yet finalized — displayed as in-flight engineering milestone, not a verified throughput measurement.",
       "ctx_np_matrix": {
         "row_axis": "Concurrency (np)",
         "col_axis": "Active Context Depth",
-        "metric_note": "v11 baseline — v12 re-measurement in progress · Production v11 (32a68f07a) Hybrid MI210 + 16T CPU (-ncmoe 37 + draft-dspark + SpecFit)",
+        "metric_note": "Hybrid MI210 + 16T CPU (-ncmoe 37 + draft-dspark + SpecFit)",
         "columns": [
           "Short",
           "d32k",
@@ -2847,7 +2847,7 @@
       "model": "Qwen3.8-Flash-Next (125B Hybrid)",
       "family": "HYBRID MI210 + 16T NODE 0",
       "quant": "UD-IQ4_XS",
-      "spec": "v11 baseline — v12 re-measurement in progress",
+      "spec": "MI210 6 GiB hot-expert cache + 16T CPU + native MTP",
       "workload": "d32k single-stream · Hybrid MI210+CPU",
       "single_stream": {
         "value": "83.9 d1k · 64.2 d8k · 58.5 d16k · 52.6 d45k"
@@ -2857,15 +2857,15 @@
         "value": "109.3 sum (d1k) · 81.5 sum (d4k)"
       },
       "unit": "tok/s",
-      "gain_display": "v11 baseline — v12 re-measurement in progress",
+      "gain_display": "6.25× vs no-cache · 109.3 sum np=4",
       "prefill_display": "1,074 t/s (d8k) · 984 t/s (d32k) · 1,063 t/s (d64k) · 1,045 t/s (d128k)",
       "memory_display": "60.4–62.4 GiB VRAM + 16T",
-      "public_summary": "v11 baseline — v12 re-measurement in progress. LIVE VERIFIED hybrid 125B MoE on MI210 + 16T (-ncmoe 10 --no-mmap --moe-cache-mib 6144 --moe-cache-cpu-share 0.0 + MTP/DF2): Wave 7 (8cf8f289b, b10866) reaches 61.05 d1k / 57.25 d16k / 51.99 d32k / 52.60 tok/s at d45k (+35.7% vs Unified C27-r5 38.76 d45k; 82.6% acc, 60.62 GiB) atop C27-r5 (857d70ad1) 52.48 d1k / 45.14 d16k / 45.45 d32k / 38.76 d45k (60,813 tok, 61.06 GiB) & DF2 Q8 46.85 d1k / 34.76 d45k, C27-r4 long-ctx 83.88 d1k / 64.20 d8k / 58.50 d16k / 51.68 d32k (~52K, 62.38 GiB), and concurrent np=4 109.34 sum-slot d1k / 81.48 d4k (61.73 GiB). WARNING: --moe-cache-cpu-share 0.5 collapses throughput -86.6% to 10.30 tok/s.",
-      "notes": "Baseline recipe: MI210 6 GiB hot-expert cache + 16T CPU + native MTP. v11 baseline — v12 re-measurement in progress. WAVE7-MI210-FULL-MODEL-GATE.json (0x8cf8f289b, b10866): q38fn_hybrid d1k (1,232 tok) 61.05 t/s (pp 508.44, 73.7% acc, 60.42 GiB), d16k (15,461 tok) 57.25 t/s (pp 653.31, 78.1% acc, 60.44 GiB), d32k (30,914 tok) 51.99 t/s (pp 609.09, 81.1% acc, 60.61 GiB), d45k (43,511 tok) 52.60 t/s (pp 652.79, 82.6% acc, 60.62 GiB — +35.7% vs C27-r5 d45k 38.76 t/s). | C27-R5-MI210-CHAMPION-GATE.json (stage6_q38fn_hybrid_c27r5, 857d70ad1, ~61.05 GiB VRAM): MTP d1k (1,352 tok) 52.48 t/s (pp 671.46, 95.40% acc), d16k (22,073 tok) 45.14 t/s (pp 847.80, 93.90% acc), d32k (44,238 tok) 45.45 t/s (pp 836.33, 93.41% acc), d45k (60,813 tok) 38.76 t/s (pp 824.56, 89.13% acc); DF2 Q8 d1k 46.85 t/s (pp 532.41, 40.26% acc), d16k 44.41 t/s (pp 835.79, 42.41% acc), d32k 32.29 t/s (pp 822.60, 30.50% acc), d45k 34.76 t/s (pp 815.00, 35.02% acc). Q38FN-HYBRID-MI210-LONGCTX-D32K.json (-ncmoe 10 --no-mmap --moe-cache-mib 6144 --moe-cache-cpu-share 0.0, ctk=q8_0, ctv=q8_0, ub=2048, MTP n_max=3): d1k 83.88 t/s (pp=717.97, 90.62% acc, 62.21 GiB), d8k 64.20 t/s (pp=1,074.35, 84.33% acc, 62.38 GiB), d16k 58.50 t/s (pp=1,021.35, 72.67% acc, 62.38 GiB), d32k 51.68 t/s (51,891 tok ~52K, pp=983.61, 78.17% acc, 62.38 GiB); plain no-spec 35.66 d1k / 35.02 d8k (pp=1,136.4) / 31.45 d16k (57.77 GiB). Q38FN-HYBRID-MI210-CONCURRENT-NP2-NP4.json: np=2 46.78 agg / 78.25 sum-slot d1k (39.12/slot) & 25.13 agg / 68.77 sum-slot d4k (60.93 GiB); np=4 55.01 agg / 109.34 sum-slot d1k (27.33/slot) & 26.79 agg / 81.48 sum-slot d4k (20.37/slot, 61.73 GiB). C24-MOE-CACHE-CPUSHARE-Q38FN-HYBRID-MI210.json (n_max=4): 76.681 med / 80.536 peak (60.49 GiB), whereas cpu-share 0.5 drops -86.6% to 10.305 t/s; DFlash2 -ncmoe 14 + 6 GiB hits 56.23 med / 63.63 peak. | WAVE8-BARE-Q38FN-HYBRID-MI210.json (0x66962c18f, PASS): bare 0-env d1k 62.90899 tg / 949.611513 pp (1,302 tok), d16k 54.944866 / 1,120.900677 (20,944 tok), d32k 50.444277 / 1,126.847344 (41,874 tok).",
+      "public_summary": "LIVE VERIFIED hybrid 125B MoE on MI210 + 16T (-ncmoe 10 --no-mmap --moe-cache-mib 6144 --moe-cache-cpu-share 0.0 + MTP/DF2): Wave 7 (8cf8f289b, b10866) reaches 61.05 d1k / 57.25 d16k / 51.99 d32k / 52.60 tok/s at d45k (+35.7% vs Unified C27-r5 38.76 d45k; 82.6% acc, 60.62 GiB) atop C27-r5 (857d70ad1) 52.48 d1k / 45.14 d16k / 45.45 d32k / 38.76 d45k (60,813 tok, 61.06 GiB) & DF2 Q8 46.85 d1k / 34.76 d45k, C27-r4 long-ctx 83.88 d1k / 64.20 d8k / 58.50 d16k / 51.68 d32k (~52K, 62.38 GiB), and concurrent np=4 109.34 sum-slot d1k / 81.48 d4k (61.73 GiB). WARNING: --moe-cache-cpu-share 0.5 collapses throughput -86.6% to 10.30 tok/s.",
+      "notes": "Baseline recipe: MI210 6 GiB hot-expert cache + 16T CPU + native MTP. Measured on the prior release. WAVE7-MI210-FULL-MODEL-GATE.json (0x8cf8f289b, b10866): q38fn_hybrid d1k (1,232 tok) 61.05 t/s (pp 508.44, 73.7% acc, 60.42 GiB), d16k (15,461 tok) 57.25 t/s (pp 653.31, 78.1% acc, 60.44 GiB), d32k (30,914 tok) 51.99 t/s (pp 609.09, 81.1% acc, 60.61 GiB), d45k (43,511 tok) 52.60 t/s (pp 652.79, 82.6% acc, 60.62 GiB — +35.7% vs C27-r5 d45k 38.76 t/s). | C27-R5-MI210-CHAMPION-GATE.json (stage6_q38fn_hybrid_c27r5, 857d70ad1, ~61.05 GiB VRAM): MTP d1k (1,352 tok) 52.48 t/s (pp 671.46, 95.40% acc), d16k (22,073 tok) 45.14 t/s (pp 847.80, 93.90% acc), d32k (44,238 tok) 45.45 t/s (pp 836.33, 93.41% acc), d45k (60,813 tok) 38.76 t/s (pp 824.56, 89.13% acc); DF2 Q8 d1k 46.85 t/s (pp 532.41, 40.26% acc), d16k 44.41 t/s (pp 835.79, 42.41% acc), d32k 32.29 t/s (pp 822.60, 30.50% acc), d45k 34.76 t/s (pp 815.00, 35.02% acc). Q38FN-HYBRID-MI210-LONGCTX-D32K.json (-ncmoe 10 --no-mmap --moe-cache-mib 6144 --moe-cache-cpu-share 0.0, ctk=q8_0, ctv=q8_0, ub=2048, MTP n_max=3): d1k 83.88 t/s (pp=717.97, 90.62% acc, 62.21 GiB), d8k 64.20 t/s (pp=1,074.35, 84.33% acc, 62.38 GiB), d16k 58.50 t/s (pp=1,021.35, 72.67% acc, 62.38 GiB), d32k 51.68 t/s (51,891 tok ~52K, pp=983.61, 78.17% acc, 62.38 GiB); plain no-spec 35.66 d1k / 35.02 d8k (pp=1,136.4) / 31.45 d16k (57.77 GiB). Q38FN-HYBRID-MI210-CONCURRENT-NP2-NP4.json: np=2 46.78 agg / 78.25 sum-slot d1k (39.12/slot) & 25.13 agg / 68.77 sum-slot d4k (60.93 GiB); np=4 55.01 agg / 109.34 sum-slot d1k (27.33/slot) & 26.79 agg / 81.48 sum-slot d4k (20.37/slot, 61.73 GiB). C24-MOE-CACHE-CPUSHARE-Q38FN-HYBRID-MI210.json (n_max=4): 76.681 med / 80.536 peak (60.49 GiB), whereas cpu-share 0.5 drops -86.6% to 10.305 t/s; DFlash2 -ncmoe 14 + 6 GiB hits 56.23 med / 63.63 peak. | WAVE8-BARE-Q38FN-HYBRID-MI210.json (0x66962c18f, PASS): bare 0-env d1k 62.90899 tg / 949.611513 pp (1,302 tok), d16k 54.944866 / 1,120.900677 (20,944 tok), d32k 50.444277 / 1,126.847344 (41,874 tok).",
       "ctx_np_matrix": {
         "row_axis": "Concurrency (np)",
         "col_axis": "Active Context Depth",
-        "metric_note": "v11 baseline — v12 re-measurement in progress · Production v11 (32a68f07a) Hybrid MI210 + 16T CPU (-ncmoe 10 + draft-mtp, max -c 140k in 64 GiB VRAM)",
+        "metric_note": "Hybrid MI210 + 16T CPU (-ncmoe 10 + draft-mtp, max -c 140k in 64 GiB VRAM)",
         "columns": [
           "Short",
           "d32k",

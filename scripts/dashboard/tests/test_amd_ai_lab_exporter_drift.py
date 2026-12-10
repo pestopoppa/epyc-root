@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import copy
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -115,3 +116,15 @@ def test_qwen4_quant_variants_default_q8_and_lossless_export():
         out = build_public_catalog(SCOREBOARD, existing)
         exported = {r["id"]: r for r in out["scoreboard"]}["gpu-qwen4-35b-a3b"]
         assert exported == row
+
+
+def test_no_v11_refs_on_active_surfaces():
+    pattern = re.compile(r"v11|32a68f07a|b10944", re.IGNORECASE)
+    surfaces = [(CATALOG, "scoreboard"), (SCOREBOARD, "rows")]
+    for doc, cards_key in surfaces:
+        for key in ("kernel_policy", "hardware_envelope", cards_key):
+            if key == "kernel_policy" and doc is SCOREBOARD:
+                continue  # kernel_policy lives only in the published catalog
+            assert doc[key], f"missing active surface {key}"
+            hits = pattern.findall(json.dumps(doc[key], ensure_ascii=False))
+            assert not hits, f"stale refs in {key}: {hits}"
