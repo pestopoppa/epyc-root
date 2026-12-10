@@ -15,3 +15,4 @@ Wave 1 publication snapshot for `/amd-ai-lab/`, sourced from the uncommitted `ep
 - No commit or push performed; source publication changes remain reviewable in both working trees.
 
 Protected renderer limitation: unchanged `app.js` hardcodes the historical v11 production-pill fallback and modal GitHub link; static HTML and catalog metadata carry v12.
+- Wave 4: v12 CPU 96T matrices for Qwen3-VL, Qwen3.8-Flash-Next and DeepSeek-V4.1-Flash, plus new `cpu-qwen4-35b-a3b` card (96T + 48T); supersedes "CPU 96T passes queued" (13 cards).

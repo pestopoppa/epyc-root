@@ -28,7 +28,7 @@ class ServingScoreboardTests(unittest.TestCase):
         payload = server.serving_scoreboard_payload()
         self.assertEqual(payload.get("schema"), "epyc.serving_scoreboard.v1")
         rows = payload.get("rows") or []
-        self.assertEqual(len(rows), 12, "expected 12 unified (model, surface) cards")
+        self.assertEqual(len(rows), 13, "expected 13 unified (model, surface) cards")
         ids = {r["id"] for r in rows}
         self.assertIn("gpu-qwen38-27b", ids)
         self.assertIn("gpu-qwen4-35b-a3b", ids)

@@ -62,7 +62,7 @@ def test_helper_fails_on_era_drift():
 
 def test_curated_v12_scoreboard_and_matrices_preserved():
     sb = CATALOG["scoreboard"]
-    assert len(sb) == 12, f"expected 12 curated Wave 1 cards, got {len(sb)}"
+    assert len(sb) == 13, f"expected 13 curated Wave 4 cards, got {len(sb)}"
     ids = {row["id"] for row in sb}
     assert "gpu-qwen4-35b-a3b" in ids
     assert ids.isdisjoint({"gpu-inkling2-mini", "cpu-inkling2-mini", "gpu-qwen36-35b-a3b", "cpu-qwen36-35b-a3b"})
