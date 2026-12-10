@@ -188,11 +188,11 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-10T22:55:55Z",
-  "head_sha": "45e1bb5c5627734b4f0854fc2cf28cd5aa7cd0ca",
+  "generated_at": "2026-12-10T23:46:40Z",
+  "head_sha": "fedc74c5a3a1cb0036cefb28ee0323078001e49b",
   "inflow_summary": {
     "churn_48h": 31,
-    "churn_7d": 294,
+    "churn_7d": 271,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 1,
@@ -202,11 +202,11 @@
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 26,
-      "ticked": 261,
+      "ticked": 238,
       "transferred_folded": 7
     },
     "closed_48h": 30,
-    "closed_7d": 261,
+    "closed_7d": 238,
     "followup_48h": 1,
     "followup_7d": 36,
     "intake_48h": 25,
@@ -836,7 +836,7 @@
       "id": "INF-06",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 13,
+        "churn_7d": 4,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -846,11 +846,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 12,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 12,
+        "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -892,42 +892,6 @@
             "kind": "ticked",
             "sha": "965b720552763816657b7ee1d3c395a24703d8d1",
             "text": "[inference] Cut the 27B DFlash2 drafter's tiny-kernel floor (488 of 560 dispatches per round und\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "199269dcb51bd329dadf61e0f599a97fc718e49b",
-            "text": "AK-EVAL-QUARTERS \u2014 concurrent quarter-scoped A/B streams with a contention preflight [inference]\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": "AKU-13",
-            "kind": "ticked",
-            "sha": "199269dcb51bd329dadf61e0f599a97fc718e49b",
-            "text": "[inference] Run an end-to-end campaign that stops at a validated package with zero production wr\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": "AKU-14",
-            "kind": "ticked",
-            "sha": "199269dcb51bd329dadf61e0f599a97fc718e49b",
-            "text": "[inference] Run the real restart/crash/resource-preemption/tamper campaign rehearsal. Fixture an\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "199269dcb51bd329dadf61e0f599a97fc718e49b",
-            "text": "AK-promotion controls \u2014 same-prompt replay control + BO tuning-ceiling probe at champion promoti\u2026",
             "window_48h": false
           }
         ],
@@ -1053,7 +1017,7 @@
       "id": "INF-50",
       "inflow": {
         "churn_48h": 3,
-        "churn_7d": 43,
+        "churn_7d": 39,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1063,11 +1027,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 7,
-          "ticked": 31,
+          "ticked": 27,
           "transferred_folded": 5
         },
         "closed_48h": 3,
-        "closed_7d": 31,
+        "closed_7d": 27,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 3,
@@ -1240,7 +1204,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 138,
       "blocked": 0,
       "blocked_by": [],
@@ -1259,22 +1223,22 @@
       "handoff": "long-context-program.md",
       "id": "INF-59",
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 11,
+        "churn_48h": 3,
+        "churn_7d": 12,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 10,
+          "ticked": 11,
           "transferred_folded": 1
         },
-        "closed_48h": 2,
-        "closed_7d": 10,
+        "closed_48h": 3,
+        "closed_7d": 11,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 3,
@@ -1282,6 +1246,15 @@
         "open_followup_backed": 24,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-10",
+            "dest": null,
+            "id": "INF59-AUTHORITY-TIER-AND-SOCKET-SCREEN-1",
+            "kind": "ticked",
+            "sha": "b77eeefd238c44cc6aa3da0e8cfeb92bdf78820f",
+            "text": "[non-inference] Port AuthorityKV's Apache-2.0 training-free protected/eligible/demoted tier-then\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-09",
             "dest": null,
@@ -1344,15 +1317,6 @@
             "sha": "eb259908a2d88d1282810df97f0fbebac82c66dd",
             "text": "[non-inference] Adapt Lux@797e992c2 (usable personal non-commercial code) KV pooling math on cap\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": "handoffs/active/colab-training-program.md",
-            "id": "COLAB-PHOTON-KV-COMPRESSOR-27B-1",
-            "kind": "transferred_folded",
-            "sha": "ee910bb143aee0d813a2a7994e17d0d273e71b8d",
-            "text": "[non-inference] Train a PHOTON-style learned KV compressor (using Lux@797e992c2 trainer math, ~1\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -1404,7 +1368,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-09",
+      "last_advanced": "2026-12-10",
       "next_action": "Run YARN-NATIVE-WINDOW-GATE; then the REPL-EMB-A7 file + bounded-read probe (harness-program.md); \u2265256k YaRN parked until C8-1",
       "open": 27,
       "priority": 0.4643,
@@ -1448,7 +1412,7 @@
       "id": "INF-65",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 18,
+        "churn_7d": 17,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1458,11 +1422,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 18,
+          "ticked": 17,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 18,
+        "closed_7d": 17,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 3,
@@ -2210,7 +2174,7 @@
       "id": "INF-80",
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 18,
+        "churn_7d": 16,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2220,11 +2184,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 18,
+          "ticked": 16,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 18,
+        "closed_7d": 16,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -2398,7 +2362,7 @@
       "id": "INF-82",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 17,
+        "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2408,11 +2372,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 17,
+          "ticked": 10,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 17,
+        "closed_7d": 10,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -2656,12 +2620,12 @@
       "handoff": "amd-upstream-contribution.md",
       "id": "INF-88",
       "inflow": {
-        "churn_48h": 1,
+        "churn_48h": 0,
         "churn_7d": 4,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2670,7 +2634,7 @@
           "ticked": 4,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
+        "closed_48h": 0,
         "closed_7d": 4,
         "followup_48h": 0,
         "followup_7d": 30,
@@ -2686,7 +2650,7 @@
             "kind": "ticked",
             "sha": "87b58c803995a679a779a01f6313a4ad54629876",
             "text": "[inference] Run paired `P-UPSTREAM-CPU-1` unmodified-upstream CPU baseline (`origin/master@0a590\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-08",
@@ -4066,7 +4030,7 @@
       "id": "RTG-58",
       "inflow": {
         "churn_48h": 6,
-        "churn_7d": 25,
+        "churn_7d": 24,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -4076,11 +4040,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 25,
+          "ticked": 24,
           "transferred_folded": 0
         },
         "closed_48h": 6,
-        "closed_7d": 25,
+        "closed_7d": 24,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 4,
