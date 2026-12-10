@@ -188,11 +188,11 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-10T19:57:51Z",
-  "head_sha": "a583e232149fa722b40e350b91da6a6533351e5c",
+  "generated_at": "2026-12-10T20:10:29Z",
+  "head_sha": "e255f9ed3418691b71d7c961de5921d3be22ed16",
   "inflow_summary": {
     "churn_48h": 38,
-    "churn_7d": 541,
+    "churn_7d": 542,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 2,
@@ -202,13 +202,13 @@
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 103,
-      "ticked": 389,
+      "ticked": 390,
       "transferred_folded": 49
     },
     "closed_48h": 36,
-    "closed_7d": 389,
-    "followup_48h": 1,
-    "followup_7d": 75,
+    "closed_7d": 390,
+    "followup_48h": 2,
+    "followup_7d": 76,
     "intake_48h": 25,
     "intake_7d": 124,
     "retired_churn_48h": [],
@@ -1052,22 +1052,22 @@
       "handoff": "speculative-decoding.md",
       "id": "INF-50",
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 45,
+        "churn_48h": 4,
+        "churn_7d": 46,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 7,
-          "ticked": 33,
+          "ticked": 34,
           "transferred_folded": 5
         },
-        "closed_48h": 3,
-        "closed_7d": 33,
+        "closed_48h": 4,
+        "closed_7d": 34,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 3,
@@ -1075,6 +1075,15 @@
         "open_followup_backed": 1,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-10",
+            "dest": null,
+            "id": "INF50-HIDRAFT-AND-WIN256-PROBE-1",
+            "kind": "ticked",
+            "sha": "8648732aa01e6982aab91cb698a8eb91f2e97f2c",
+            "text": "[non-inference] Run a zero-champion-contact offline long-context acceptance-ceiling probe on exi\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-10",
             "dest": null,
@@ -1136,15 +1145,6 @@
             "kind": "ticked",
             "sha": "567c6a35a3ae9415d6ce76c8b0bf4c02255e8917",
             "text": "[inference] Add a per-draft DFlash2 layer-input tap selector (mean vs attn_mix via GGUF metadata\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": "SPEC-WIDTH-468-AND-DETREND-PROBE-1",
-            "kind": "ticked",
-            "sha": "5a33b2545b3373ce4bbfabe70918dc132312aa1f",
-            "text": "[inference] Run a bounded MI210 verify-width {4, 6, 8} plateau probe anchored on the verified mm\u2026",
             "window_48h": false
           }
         ],
@@ -1901,12 +1901,12 @@
       "handoff": "deepseek-v41-flash-evaluation.md",
       "id": "INF-77",
       "inflow": {
-        "churn_48h": 2,
+        "churn_48h": 1,
         "churn_7d": 95,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1915,7 +1915,7 @@
           "ticked": 44,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
+        "closed_48h": 1,
         "closed_7d": 44,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -1940,7 +1940,7 @@
             "kind": "ticked",
             "sha": "b82965169122146184d9dad8f956c864842d8cc5",
             "text": "DS41-W6.1 \u2014 DSpark alpha and block-2/3 speedup at the card sampling (temperature 1.0, top_p 1.0)\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-08",
@@ -4209,13 +4209,13 @@
       "blocked_by": [],
       "closed": 543,
       "closed_in_file": 93,
-      "dispatchable": 30,
+      "dispatchable": 31,
       "domain": "routing-and-optimization",
       "effective_readiness": "actionable",
       "gate_breakdown": {
         "actionable": 2,
         "dep_blocked": 7,
-        "inference_gated": 17,
+        "inference_gated": 18,
         "operator_gated": 5
       },
       "guarded": 0,
@@ -4238,11 +4238,11 @@
         },
         "closed_48h": 7,
         "closed_7d": 57,
-        "followup_48h": 0,
-        "followup_7d": 9,
+        "followup_48h": 1,
+        "followup_7d": 10,
         "intake_48h": 4,
         "intake_7d": 7,
-        "open_followup_backed": 23,
+        "open_followup_backed": 24,
         "open_intake_backed": 8,
         "recent_churns": [
           {
@@ -4320,6 +4320,15 @@
         ],
         "recent_followups": [
           {
+            "date": "2026-12-10",
+            "id": "MI210-QSA-Q4V-KV-1",
+            "intakes": [],
+            "title": "[inference] (post-v12 / v13 kernel toolkit) Support asymmetric `q8_0` K + `q4_0` V inside the fu\u2026",
+            "ts": "2026-12-10T20:10:01+00:00",
+            "via": "handoffs(kv-cache): file MI210-QSA-Q4V-KV-1 (q8_0 K / q4",
+            "window_48h": true
+          },
+          {
             "date": "2026-12-03",
             "id": null,
             "intakes": [],
@@ -4351,15 +4360,6 @@
             "id": null,
             "intakes": [],
             "title": "KPF-30: measure the mixed-block fraction. [inference] Add a debug counter to KVU-19a's block-liv\u2026",
-            "ts": "2026-12-03T22:08:32+00:00",
-            "via": "handoffs(radar-triage): fold 109 + close 25 superseded b",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-03",
-            "id": null,
-            "intakes": [],
-            "title": "KPF-32: affine allocator. [inference] In find_slot (llama-kv-cache.cpp:901-1075), give each sequ\u2026",
             "ts": "2026-12-03T22:08:32+00:00",
             "via": "handoffs(radar-triage): fold 109 + close 25 superseded b",
             "window_48h": false
@@ -4415,7 +4415,7 @@
       },
       "last_advanced": "2026-12-09",
       "next_action": "Run KPF-PRESSURE-RESTORE-27B-PEER-GATE & KPF-P1-REBASE-C23 (KPF-TOKENCAKE-OFFLOAD-1 merged & closed)",
-      "open": 31,
+      "open": 32,
       "priority": 0.9643,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep HSF-5P-NEXT-PROFILE-2: missing launcher: stopped 23:29:54Z rc1 by the ws58 ",
