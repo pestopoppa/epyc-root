@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-10T19:45:33Z",
-  "head_sha": "9480e8c4ffc4f0d54e7236288e3266bb616e4127",
+  "generated_at": "2026-12-10T19:53:12Z",
+  "head_sha": "3631a46b761107e4b06fd1e3f7dc55494cbafc48",
   "inflow_summary": {
-    "churn_48h": 35,
-    "churn_7d": 537,
+    "churn_48h": 37,
+    "churn_7d": 540,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 2,
-      "ticked": 33,
+      "ticked": 35,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 103,
-      "ticked": 385,
+      "ticked": 388,
       "transferred_folded": 49
     },
-    "closed_48h": 33,
-    "closed_7d": 385,
+    "closed_48h": 35,
+    "closed_7d": 388,
     "followup_48h": 1,
     "followup_7d": 75,
     "intake_48h": 25,
@@ -503,7 +503,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 2,
+      "age_days": 0,
       "archived_closed": 139,
       "blocked": 1,
       "blocked_by": [],
@@ -522,22 +522,22 @@
       "handoff": "memory-program.md",
       "id": "EVL-10",
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 3,
+        "churn_48h": 1,
+        "churn_7d": 4,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 3,
+        "closed_48h": 1,
+        "closed_7d": 4,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -545,6 +545,15 @@
         "open_followup_backed": 19,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-10",
+            "dest": null,
+            "id": "REPL-EMB-LIMIT-RRF-CONTROL-1",
+            "kind": "ticked",
+            "sha": "3631a46b761107e4b06fd1e3f7dc55494cbafc48",
+            "text": "[non-inference] Add a LIMIT-small (46 documents, all pairs) plus synonym-variant control cell to\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -599,7 +608,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-08",
+      "last_advanced": "2026-12-10",
       "next_action": "Run memt.gguf recall audit (MEM-DSWAP-BIAS-AUDIT-1 merged); write M-12f note & advance UTM-P1a.3/V2",
       "open": 25,
       "priority": 0.3214,
@@ -1024,7 +1033,7 @@
     },
     {
       "actionable_open": 1,
-      "age_days": 2,
+      "age_days": 0,
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
@@ -1044,7 +1053,7 @@
       "id": "INF-50",
       "inflow": {
         "churn_48h": 3,
-        "churn_7d": 44,
+        "churn_7d": 45,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1054,11 +1063,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 7,
-          "ticked": 32,
+          "ticked": 33,
           "transferred_folded": 5
         },
         "closed_48h": 3,
-        "closed_7d": 32,
+        "closed_7d": 33,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 3,
@@ -1066,6 +1075,15 @@
         "open_followup_backed": 2,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-10",
+            "dest": null,
+            "id": "INF50-PLASM-2BIT-HEAD-SCREEN-1",
+            "kind": "ticked",
+            "sha": "3631a46b761107e4b06fd1e3f7dc55494cbafc48",
+            "text": "[non-inference] Run an offline-only draft-head recall screen on captured Qwen4 draft hidden stat\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -1091,7 +1109,7 @@
             "kind": "ticked",
             "sha": "842d35f67c21947d7b84a306fde258aee249ea72",
             "text": "Missing control for the target-precision hypothesis. PROPOSED design correction, 2026-10-04 retr\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-08",
@@ -1127,15 +1145,6 @@
             "kind": "ticked",
             "sha": "5a33b2545b3373ce4bbfabe70918dc132312aa1f",
             "text": "[inference] Run a bounded MI210 verify-width {4, 6, 8} plateau probe anchored on the verified mm\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": "handoffs/active/colab-training-program.md",
-            "id": "COLAB-FLASHHEAD-QWEN4-CLUSTER-FIT-1",
-            "kind": "transferred_folded",
-            "sha": "ee910bb143aee0d813a2a7994e17d0d273e71b8d",
-            "text": "[non-inference] Colab Ultra 20x Rank #2: Fit FlashHead-style cluster centroids for the Qwen4-35B\u2026",
             "window_48h": false
           }
         ],
@@ -1207,7 +1216,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-08",
+      "last_advanced": "2026-12-10",
       "next_action": "S2: run approved 27B target-precision control (then delete BF16) & SPEC-GRAM-DSPARK; S1/S2: fix CAFE-4 tol & DF2-EXL3 serving",
       "open": 3,
       "priority": 0.9286,
@@ -2226,18 +2235,18 @@
       "track": "conversation stack (speech)"
     },
     {
-      "actionable_open": 2,
+      "actionable_open": 1,
       "age_days": 2,
       "archived_closed": 72,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 124,
-      "closed_in_file": 52,
-      "dispatchable": 11,
+      "closed": 125,
+      "closed_in_file": 53,
+      "dispatchable": 10,
       "domain": "inference-research",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 2,
+        "actionable": 1,
         "dep_blocked": 3,
         "inference_gated": 4,
         "operator_gated": 2
@@ -2266,7 +2275,7 @@
         "followup_7d": 0,
         "intake_48h": 2,
         "intake_7d": 8,
-        "open_followup_backed": 8,
+        "open_followup_backed": 7,
         "open_intake_backed": 3,
         "recent_churns": [
           {
@@ -2393,7 +2402,7 @@
       },
       "last_advanced": "2026-12-08",
       "next_action": "Run EXL3-LB1b-C23, EXL3-4 MFMA, GGUF-RECIPE-REFTRACES & static K-mean subtraction implementation",
-      "open": 11,
+      "open": 10,
       "priority": 0.7857,
       "priority_basis": {
         "basis": "T6 inference-ready best open item (I): EXL3-6c5 \u2014 full-model window (main session, memory/CPU heavy). Load + greedy smoke, then s",
@@ -3273,7 +3282,7 @@
     },
     {
       "actionable_open": 3,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 213,
       "blocked": 0,
       "blocked_by": [],
@@ -3292,22 +3301,22 @@
       "handoff": "context-and-token-economy.md",
       "id": "RTG-08",
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 3,
+        "churn_48h": 2,
+        "churn_7d": 4,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 3,
+        "closed_48h": 2,
+        "closed_7d": 4,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -3315,6 +3324,15 @@
         "open_followup_backed": 23,
         "open_intake_backed": 11,
         "recent_churns": [
+          {
+            "date": "2026-12-10",
+            "dest": null,
+            "id": "CM-PREFIX-FREEZE-AND-AUTHORITY-AUDIT-1",
+            "kind": "ticked",
+            "sha": "3631a46b761107e4b06fd1e3f7dc55494cbafc48",
+            "text": "[non-inference] Run a one-off non-inference audit of epyc-orchestrator request assembly enforcin\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-09",
             "dest": null,
@@ -3386,7 +3404,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-09",
+      "last_advanced": "2026-12-10",
       "next_action": "Operator answers Enable decision (A-D); run CF-AB-A7-PROBE & capture TOC-SUPERSEDE-REPL-LOG live",
       "open": 34,
       "priority": 0.0,
