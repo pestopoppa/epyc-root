@@ -18,8 +18,8 @@
   "host_preflight_96t_read_gbs": 538.3,
   "hardware_topology": {
     "gpus": 2,
-    "gpu0": "0000:23:00.0 (MI210 64GiB, NUMA 2)",
-    "gpu1": "0000:43:00.0 (MI210 64GiB, NUMA 1)"
+    "hip_rocm0": "0000:43:00.0 (MI210 64GiB, NUMA 1; HIP/ROCR idx 0, rocm-smi GPU[1])",
+    "hip_rocm1": "0000:23:00.0 (MI210 64GiB, NUMA 2; HIP/ROCR idx 1, rocm-smi GPU[0])"
   },
   "receipts": {
     "ratification_package": "artifacts/operator/v12-ratification-package-20261210-fdfabc802.json",

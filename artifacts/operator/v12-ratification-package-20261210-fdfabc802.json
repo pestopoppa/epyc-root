@@ -1,6 +1,6 @@
 {
   "schema": "epyc.kernel_promotion_ratification_package.v2",
-  "status": "READY_FOR_HOST_SYMLINK_FLIP",
+  "status": "RATIFIED_AND_LIVE_20261210",
   "operator_authorization": "2026-12-10 strategic dispatch (e1122313-ff6f-41d5-9346-8f92c608aa58): direct promotion of frozen Wave 40 Final Unified Super-Champion fdfabc802 to production-consolidated-v12, keeping v11 32a68f07a as rollback anchor and leaving 27B d>=64k T=1 fattn catch for v13.",
   "target_version": "production-consolidated-v12",
   "generated_utc": "2026-12-10T15:16:00Z",
@@ -22,7 +22,7 @@
     "version_line": "version: 11498 (fdfabc802)",
     "champion_py_verified": true,
     "prior_champion_archive": "archive/champion-406a6fffe-20261209",
-    "hardware_era": "E22-cpu-membw-ddr5-5600-20261129 + 2x MI210 (GPU0 0000:23:00.0 NUMA 2; GPU1 0000:43:00.0 NUMA 1; host ROCm 6.2.0)",
+    "hardware_era": "E22-cpu-membw-ddr5-5600-20261129 + 2x MI210 (HIP/ROCm0=0000:43:00.0 NUMA 1 [rocm-smi GPU1]; HIP/ROCm1=0000:23:00.0 NUMA 2 [rocm-smi GPU0]; host ROCm 6.2.0)",
     "llguidance_v12": {
       "enabled": true,
       "pinned_source": "/mnt/raid0/llm/kernels/inputs/llguidance-v1.0.1-d795912/src",
@@ -80,7 +80,7 @@
   "serving_configs": {
     "gpu": {
       "path": "docs/reference/kernel-manifests/serving-configs/v12-gpu.serving-config.json",
-      "sha256": "525c4ded9713261303b6f880b8548343a9400b84726f9d7bccb7699c3b109853"
+      "sha256": "9824fbeb6f95d7d7330d7008290d9b499f32d6292cde38e8eb3612cbde64f30a"
     },
     "cpu": {
       "path": "docs/reference/kernel-manifests/serving-configs/v12-cpu.serving-config.json",
@@ -147,5 +147,6 @@
     "2. tree:    git -C /mnt/raid0/llm/llama.cpp checkout production-consolidated-v11",
     "3. derived: cd /mnt/raid0/llm/epyc-orchestrator && uv run python scripts/registry/stack_change_pipeline.py update --numa-mode both && uv run python scripts/registry/stack_change_pipeline.py check --run-promotion-gate",
     "4. prove:   bash /mnt/raid0/llm/epyc-root/.claude/skills/kernel-promotion/scripts/verify_serving.sh"
-  ]
+  ],
+  "cutover_utc": "2026-12-10T15:21:03Z"
 }

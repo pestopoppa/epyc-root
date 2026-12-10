@@ -65,10 +65,10 @@ tokens per turn; 38% of their shell commands were scheduling by hand
 
 **Production kernels are FROZEN.** Production runs ONE kernel set and none of it may be modified,
 rebased, built in, or committed to unless the operator EXPLICITLY authorizes it:
-- `llama.cpp` @ `production-consolidated-v11` (`32a68f07aa52a7ece99bcccd365119071bb7feea`,
-  `llama-server --version` = `10944`, `-DLLAMA_LLGUIDANCE=ON`), served from the KERNEL STORE
+- `llama.cpp` @ `production-consolidated-v12` (`fdfabc802ac26c13b1b1bd9dfd6de53508b80972`,
+  `llama-server --version` = `11498`, `-DLLAMA_LLGUIDANCE=ON`), served from the KERNEL STORE
   `kernels/production/{cpu,gpu}` — not from the tree's own `build/` dirs. Anything hardcoding
-  `llama.cpp/build/bin` reads a kernel that serves nothing. Rollback anchor v10 (`ffc1bac82`) is under `kernels/archive/`.
+  `llama.cpp/build/bin` reads a kernel that serves nothing. Rollback anchor v11 (`32a68f07a`) is under `kernels/archive/`.
 - `whisper.cpp` and `qwentts.cpp` @ `production-speech-v1`. The three trees use three ggml generations:
   every launcher sets its own `LD_LIBRARY_PATH` and proves it with
   `epyc-inference-research/scripts/utils/verify_ggml_linkage.sh`.

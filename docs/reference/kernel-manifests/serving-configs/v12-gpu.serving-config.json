@@ -13,16 +13,21 @@
   "era": "E22-cpu-membw-ddr5-5600-20261129",
   "hardware_topology": {
     "gpus": "2x AMD Instinct MI210 (gfx90a, 64 GiB HBM2e each, 1,638.4 GB/s theoretical)",
-    "gpu0": {
-      "rocm_smi_idx": 0,
-      "pci": "0000:23:00.0",
-      "numa_node": 2
-    },
-    "gpu1": {
-      "rocm_smi_idx": 1,
+    "hip_rocm0": {
+      "HIP_VISIBLE_DEVICES": 0,
+      "ROCR_VISIBLE_DEVICES": 0,
       "pci": "0000:43:00.0",
-      "numa_node": 1
+      "numa_node": 1,
+      "rocm_smi_idx": 1
     },
+    "hip_rocm1": {
+      "HIP_VISIBLE_DEVICES": 1,
+      "ROCR_VISIBLE_DEVICES": 1,
+      "pci": "0000:23:00.0",
+      "numa_node": 2,
+      "rocm_smi_idx": 0
+    },
+    "ordering_note": "Verified via hipDeviceGetPCIBusId (libamdhip64.so): HIP/ROCR/KFD/DRM enumerate 0000:43:00.0 (NUMA 1) as ROCm0 and 0000:23:00.0 (NUMA 2) as ROCm1; rocm-smi sorts ascending by PCI bus and therefore lists them inverted.",
     "rocm_host": "/opt/rocm-6.2.0 (ROCm 6.2.0, host Clang 18.0.0)"
   },
   "scope": "Unified Wave 40 Final Super-Champion GPU production store build (gfx90a) with offline pinned llguidance v1.0.1-d795912, relocatable [$ORIGIN:/opt/rocm/lib] RUNPATHs, zero-env Wave 40 Q4_K MoE + HC MFMA + Q4_MF defaults, and dual-MI210 live verification.",
