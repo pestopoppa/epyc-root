@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-03",
-      "open": 157
+      "open": 156
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -28,7 +28,7 @@
       "blocked": 3,
       "handoffs": 9,
       "oldest_advance": "2026-12-08",
-      "open": 249
+      "open": 247
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -2249,16 +2249,16 @@
     "kv-cache-program.md": {
       "archived_closed": 450,
       "blocked": 1,
-      "closed": 543,
-      "closed_in_file": 93,
+      "closed": 545,
+      "closed_in_file": 95,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 7,
+        "churn_48h": 6,
         "churn_7d": 77,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2267,13 +2267,13 @@
           "ticked": 57,
           "transferred_folded": 9
         },
-        "closed_48h": 7,
+        "closed_48h": 6,
         "closed_7d": 57,
         "followup_48h": 1,
         "followup_7d": 10,
         "intake_48h": 4,
         "intake_7d": 7,
-        "open_followup_backed": 24,
+        "open_followup_backed": 22,
         "open_intake_backed": 8,
         "recent_churns": [
           {
@@ -2337,7 +2337,7 @@
             "kind": "ticked",
             "sha": "23b916f2541579f6e7709def98986981c8645812",
             "text": "KPF-62 \u2014 Chunk-KV phase 1: attention-only core (store, range export and inject, RoPE shift, sele\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-08",
@@ -2355,7 +2355,7 @@
             "id": "MI210-QSA-Q4V-KV-1",
             "intakes": [],
             "title": "[inference] (post-v12 / v13 kernel toolkit) Support asymmetric `q8_0` K + `q4_0` V inside the fu\u2026",
-            "ts": "2026-12-10T20:10:01+00:00",
+            "ts": "2026-12-10T20:11:07+00:00",
             "via": "handoffs(kv-cache): file MI210-QSA-Q4V-KV-1 (q8_0 K / q4",
             "window_48h": true
           },
@@ -2445,7 +2445,7 @@
         ]
       },
       "last_advanced": "2026-12-09",
-      "open": 31,
+      "open": 29,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3391,8 +3391,8 @@
     "speculative-decoding.md": {
       "archived_closed": 336,
       "blocked": 0,
-      "closed": 396,
-      "closed_in_file": 60,
+      "closed": 397,
+      "closed_in_file": 61,
       "guarded": 0,
       "inflow": {
         "churn_48h": 4,
@@ -3415,7 +3415,7 @@
         "followup_7d": 2,
         "intake_48h": 3,
         "intake_7d": 21,
-        "open_followup_backed": 1,
+        "open_followup_backed": 0,
         "open_intake_backed": 1,
         "recent_churns": [
           {
@@ -3560,7 +3560,7 @@
         ]
       },
       "last_advanced": "2026-12-10",
-      "open": 2,
+      "open": 1,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",

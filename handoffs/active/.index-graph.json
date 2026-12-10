@@ -188,15 +188,15 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-10T20:10:29Z",
-  "head_sha": "e255f9ed3418691b71d7c961de5921d3be22ed16",
+  "generated_at": "2026-12-10T20:14:39Z",
+  "head_sha": "f66daf965ce330bb14b98a7bb9d75273becefbc3",
   "inflow_summary": {
-    "churn_48h": 38,
+    "churn_48h": 37,
     "churn_7d": 542,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 2,
-      "ticked": 36,
+      "ticked": 35,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
@@ -205,7 +205,7 @@
       "ticked": 390,
       "transferred_folded": 49
     },
-    "closed_48h": 36,
+    "closed_48h": 35,
     "closed_7d": 390,
     "followup_48h": 2,
     "followup_7d": 76,
@@ -1037,16 +1037,16 @@
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 396,
-      "closed_in_file": 60,
-      "dispatchable": 2,
+      "closed": 397,
+      "closed_in_file": 61,
+      "dispatchable": 1,
       "domain": "inference-research",
-      "effective_readiness": "operator_gated",
+      "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 1,
         "inference_gated": 0,
-        "operator_gated": 1
+        "operator_gated": 0
       },
       "guarded": 0,
       "handoff": "speculative-decoding.md",
@@ -1072,7 +1072,7 @@
         "followup_7d": 2,
         "intake_48h": 3,
         "intake_7d": 21,
-        "open_followup_backed": 1,
+        "open_followup_backed": 0,
         "open_intake_backed": 1,
         "recent_churns": [
           {
@@ -1218,7 +1218,7 @@
       },
       "last_advanced": "2026-12-10",
       "next_action": "S2: run approved 27B target-precision control (then delete BF16) & SPEC-GRAM-DSPARK; S1/S2: fix CAFE-4 tol & DF2-EXL3 serving",
-      "open": 2,
+      "open": 1,
       "priority": 0.9286,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-df2-byte-capture-ready-20261027: harness fix",
@@ -4202,18 +4202,18 @@
       "track": "stack change governance pipeline"
     },
     {
-      "actionable_open": 2,
+      "actionable_open": 0,
       "age_days": 1,
       "archived_closed": 450,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 543,
-      "closed_in_file": 93,
-      "dispatchable": 31,
+      "closed": 545,
+      "closed_in_file": 95,
+      "dispatchable": 29,
       "domain": "routing-and-optimization",
-      "effective_readiness": "actionable",
+      "effective_readiness": "inference_only",
       "gate_breakdown": {
-        "actionable": 2,
+        "actionable": 0,
         "dep_blocked": 7,
         "inference_gated": 18,
         "operator_gated": 5
@@ -4222,12 +4222,12 @@
       "handoff": "kv-cache-program.md",
       "id": "RTG-58",
       "inflow": {
-        "churn_48h": 7,
+        "churn_48h": 6,
         "churn_7d": 77,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -4236,13 +4236,13 @@
           "ticked": 57,
           "transferred_folded": 9
         },
-        "closed_48h": 7,
+        "closed_48h": 6,
         "closed_7d": 57,
         "followup_48h": 1,
         "followup_7d": 10,
         "intake_48h": 4,
         "intake_7d": 7,
-        "open_followup_backed": 24,
+        "open_followup_backed": 22,
         "open_intake_backed": 8,
         "recent_churns": [
           {
@@ -4306,7 +4306,7 @@
             "kind": "ticked",
             "sha": "23b916f2541579f6e7709def98986981c8645812",
             "text": "KPF-62 \u2014 Chunk-KV phase 1: attention-only core (store, range export and inject, RoPE shift, sele\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-08",
@@ -4324,7 +4324,7 @@
             "id": "MI210-QSA-Q4V-KV-1",
             "intakes": [],
             "title": "[inference] (post-v12 / v13 kernel toolkit) Support asymmetric `q8_0` K + `q4_0` V inside the fu\u2026",
-            "ts": "2026-12-10T20:10:01+00:00",
+            "ts": "2026-12-10T20:11:07+00:00",
             "via": "handoffs(kv-cache): file MI210-QSA-Q4V-KV-1 (q8_0 K / q4",
             "window_48h": true
           },
@@ -4415,7 +4415,7 @@
       },
       "last_advanced": "2026-12-09",
       "next_action": "Run KPF-PRESSURE-RESTORE-27B-PEER-GATE & KPF-P1-REBASE-C23 (KPF-TOKENCAKE-OFFLOAD-1 merged & closed)",
-      "open": 32,
+      "open": 30,
       "priority": 0.9643,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep HSF-5P-NEXT-PROFILE-2: missing launcher: stopped 23:29:54Z rc1 by the ws58 ",
