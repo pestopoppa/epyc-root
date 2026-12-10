@@ -188,11 +188,11 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-10T17:56:55Z",
-  "head_sha": "51b107bf1a99ca3845c5fc3b736327d3916edb20",
+  "generated_at": "2026-12-10T18:41:11Z",
+  "head_sha": "ee3e7a4a3353cd19cf96087981f8d0d70fe6d09f",
   "inflow_summary": {
     "churn_48h": 35,
-    "churn_7d": 539,
+    "churn_7d": 535,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 2,
@@ -202,11 +202,11 @@
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 103,
-      "ticked": 387,
+      "ticked": 383,
       "transferred_folded": 49
     },
     "closed_48h": 33,
-    "closed_7d": 387,
+    "closed_7d": 383,
     "followup_48h": 1,
     "followup_7d": 75,
     "intake_48h": 12,
@@ -217,13 +217,13 @@
         "completed_archive": 0,
         "date": "2026-12-03",
         "dest_state": "completed",
-        "exits": 4,
+        "exits": 2,
         "file": "handoffs/active/rocm-kernel-authoring.md",
         "id": "INF-03",
         "removed_declined": 0,
         "sha": "6fb4c5dddc152c6bbe0362f85e58d265b7f5540a",
         "slug": "rocm-kernel-authoring",
-        "ticked": 3,
+        "ticked": 1,
         "transferred_folded": 1
       }
     ]
@@ -251,7 +251,7 @@
       "id": "EVL-02",
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 11,
+        "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -261,11 +261,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 11,
+          "ticked": 10,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 11,
+        "closed_7d": 10,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -1035,7 +1035,7 @@
       "id": "INF-50",
       "inflow": {
         "churn_48h": 3,
-        "churn_7d": 45,
+        "churn_7d": 44,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1045,11 +1045,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 7,
-          "ticked": 33,
+          "ticked": 32,
           "transferred_folded": 5
         },
         "closed_48h": 3,
-        "closed_7d": 33,
+        "closed_7d": 32,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 0,
