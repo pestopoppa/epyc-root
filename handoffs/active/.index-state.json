@@ -44,12 +44,12 @@
       "closed": 5,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 2,
+        "churn_48h": 1,
         "churn_7d": 4,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -58,7 +58,7 @@
           "ticked": 4,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
+        "closed_48h": 1,
         "closed_7d": 4,
         "followup_48h": 1,
         "followup_7d": 30,
@@ -83,7 +83,7 @@
             "kind": "ticked",
             "sha": "4ee7af2a0d8383b0421692a21bfe1b39beb71c1e",
             "text": "AMD-UP-6 \u2014 hybrid/speculation liaison: reconcile existing hybrid inference and speculative-decod\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-04",
@@ -1444,12 +1444,12 @@
       "closed_in_file": 62,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 4,
+        "churn_48h": 0,
         "churn_7d": 24,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 2,
-          "ticked": 2,
+          "removed_declined": 0,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1458,7 +1458,7 @@
           "ticked": 19,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
+        "closed_48h": 0,
         "closed_7d": 19,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -1474,7 +1474,7 @@
             "kind": "removed_declined",
             "sha": "f05c59e803c528f41aacf07b66f1d744dea87b3b",
             "text": "(MEDIUM): **HF token hygiene after the 2026-10-20 argv exposure.** `chmod 600 /mnt/raid0/llm/cac\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-08",
@@ -1483,7 +1483,7 @@
             "kind": "ticked",
             "sha": "f05c59e803c528f41aacf07b66f1d744dea87b3b",
             "text": "get owner confirmations for the 58 UNCLEAR KEEP dirs (8.1 GiB) in `/mnt/raid0/llm/tmp/disk-audit\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-08",
@@ -1492,7 +1492,7 @@
             "kind": "ticked",
             "sha": "f05c59e803c528f41aacf07b66f1d744dea87b3b",
             "text": "`epyc.ready.v2` is gone; every session publishes through `publish_row.py` (`epyc.row.v3`). Done \u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-08",
@@ -1501,7 +1501,7 @@
             "kind": "removed_declined",
             "sha": "f05c59e803c528f41aacf07b66f1d744dea87b3b",
             "text": "GRANT-UNFILED-SUCCESSORS \u2014 12 disk-refused rows need owner successors and 4 need cancel confirma\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-07",
@@ -1616,12 +1616,12 @@
       "closed_in_file": 35,
       "guarded": 1,
       "inflow": {
-        "churn_48h": 3,
+        "churn_48h": 2,
         "churn_7d": 13,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1630,7 +1630,7 @@
           "ticked": 12,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
+        "closed_48h": 2,
         "closed_7d": 12,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -1664,7 +1664,7 @@
             "kind": "ticked",
             "sha": "d8da83a97b3a5186014b0ff45815ffb36ea45f0d",
             "text": "1c-fix (PRODUCTION-TOUCHING, GATED \u2014 scoped by the audit). (a) Vendor the canonical answer_scori\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-08",
@@ -2658,12 +2658,12 @@
       "closed_in_file": 20,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
+        "churn_48h": 0,
         "churn_7d": 3,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2672,7 +2672,7 @@
           "ticked": 3,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
+        "closed_48h": 0,
         "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -2688,7 +2688,7 @@
             "kind": "ticked",
             "sha": "f05c59e803c528f41aacf07b66f1d744dea87b3b",
             "text": "[S] Split the Claude memory `MEMORY.md` index into category index files under the load limit, an\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-07",
@@ -3359,11 +3359,11 @@
       "closed_in_file": 58,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 4,
+        "churn_48h": 3,
         "churn_7d": 45,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 1,
+          "removed_declined": 0,
           "ticked": 3,
           "transferred_folded": 0
         },
@@ -3416,7 +3416,7 @@
             "kind": "removed_declined",
             "sha": "95eec240d4377ca05088021a0d46f986425ff1ab",
             "text": "[operator-decision] Operator decides whether to keep Dec 7 K1 exclusion (declining runtime GLP p\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-08",
