@@ -84,19 +84,34 @@ def test_curated_v12_scoreboard_and_matrices_preserved():
 
 def test_wave1_shapes_and_pending_cells():
     by_id = {row["id"]: row for row in CATALOG["scoreboard"]}
-    q4 = by_id["gpu-qwen4-35b-a3b"]["ctx_np_matrix"]
-    assert q4["columns"] == ["Short", "d32k", "d64k", "d128k", "d256k", "d512k", "d1M"]
-    assert len(q4["rows"]) == 4
-    assert sum(c["num"] is not None for r in q4["rows"] for c in r["cells"]) == 25
-    oom_cells = [
-        (r["row"], q4["columns"][idx])
-        for r in q4["rows"]
-        for idx, c in enumerate(r["cells"])
-        if c["num"] is None and c["value"] == "64 GiB OOM"
-    ]
-    assert len(oom_cells) == 3
-    assert all("Pending" not in c["value"] for r in q4["rows"] for c in r["cells"])
     vl = by_id["gpu-qwen3-vl-30b"]["ctx_np_matrix"]
     assert len(vl["columns"]) == 5
     assert sum(c["num"] is not None for r in vl["rows"] for c in r["cells"]) == 15
     assert "era-v12" in [e["id"] for e in CATALOG["lever_history_eras"]]
+
+
+def _assert_matrix(matrix, measured, oom):
+    assert matrix["columns"] == ["Short", "d32k", "d64k", "d128k", "d256k", "d512k", "d1M"]
+    assert len(matrix["rows"]) == 4
+    cells = [c for r in matrix["rows"] for c in r["cells"]]
+    assert len(cells) == 28
+    assert sum(c["num"] is not None for c in cells) == measured
+    assert sum(c["num"] is None and c["value"] == "64 GiB OOM" for c in cells) == oom
+    assert all("Pending" not in c["value"] for c in cells)
+    assert len(matrix["prefill_by_col"]) == 7
+
+
+def test_qwen4_quant_variants_default_q8_and_lossless_export():
+    row = {r["id"]: r for r in CATALOG["scoreboard"]}["gpu-qwen4-35b-a3b"]
+    assert row["quant"] == "Q8_0"
+    _assert_matrix(row["ctx_np_matrix"], 22, 6)
+    q8, q4 = row["quant_variants"]
+    assert [q8["id"], q4["id"]] == ["q8_0", "q4_k_m"]
+    _assert_matrix(q8["ctx_np_matrix"], 22, 6)
+    _assert_matrix(q4["ctx_np_matrix"], 25, 3)
+    assert all(row[k] == q8[k] for k in q8 if k not in ("id", "label"))
+    # Both the curated and the from-scratch export paths must keep the variants intact.
+    for existing in (CATALOG, {}):
+        out = build_public_catalog(SCOREBOARD, existing)
+        exported = {r["id"]: r for r in out["scoreboard"]}["gpu-qwen4-35b-a3b"]
+        assert exported == row

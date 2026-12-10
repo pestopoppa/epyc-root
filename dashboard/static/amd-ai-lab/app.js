@@ -37,6 +37,39 @@ let query = "";
 let tab = "matrix";
 let mode = "unified";
 let metric = "aggregate";
+let quantVariant = null; // per-popup selection; null = quant_variants[0]
+
+const QUANT_VARIANT_FIELDS = [
+  "quant", "spec", "single_stream", "concurrent", "prefill_display", "memory_display",
+  "public_summary", "notes", "headline_value", "headline_unit", "prompt_breakdown",
+  "depth_points", "preview_np1", "preview_np4", "preview_pp", "ctx_np_matrix",
+];
+
+function applyQuantVariant(row, variantId) {
+  const list = row && Array.isArray(row.quant_variants) ? row.quant_variants : [];
+  const active = list.find((v) => v.id === variantId) || list[0];
+  if (!active) return { view: row, activeId: null };
+  const view = Object.assign({}, row);
+  QUANT_VARIANT_FIELDS.forEach((key) => {
+    if (active[key] !== undefined) view[key] = active[key];
+  });
+  return { view, activeId: active.id };
+}
+
+function renderQuantToggle(row, activeId) {
+  if (!activeId) return "";
+  return (
+    '<div class="segments" aria-label="Quantization">' +
+    row.quant_variants
+      .map(
+        (v) =>
+          '<button data-control="quant" data-value="' + esc(v.id) + '" class="' +
+          (v.id === activeId ? "active" : "") + '">' + esc(v.label) + "</button>",
+      )
+      .join("") +
+    "</div>"
+  );
+}
 
 const recordById = (id) => records.find((r) => r.id === id);
 
@@ -724,7 +757,7 @@ function shortTileSub(colLabel, np) {
   return "";
 }
 
-function renderCtxNpMatrix(row) {
+function renderCtxNpMatrix(row, quantHtml = "") {
   const m = row.ctx_np_matrix;
   if (!m || !Array.isArray(m.rows) || !m.rows.length) {
     return "";
@@ -862,6 +895,7 @@ function renderCtxNpMatrix(row) {
       " × " +
       esc(m.col_axis || "Context") +
       "</strong></div>" +
+      quantHtml +
       toggleHtml +
     "</div>" +
     '<div class="table-scroll"><table class="heatmap"><caption>' +
@@ -1001,21 +1035,23 @@ function openModelPopup(modelId) {
   selected = rows.find((r) => r.id === modelId);
   if (!selected) return;
   tab = "matrix";
+  quantVariant = null;
   renderDetail();
   dialog.showModal();
 }
 
 function renderDetail() {
   if (!selected) return;
+  const { view, activeId } = applyQuantVariant(selected, quantVariant);
   const panelHtml =
-    renderCtxNpMatrix(selected) +
-    renderBandwidthStrip(selected) +
+    renderCtxNpMatrix(view, renderQuantToggle(selected, activeId)) +
+    renderBandwidthStrip(view) +
     facts([
       ["Compute surface", selected.surface === "gpu" ? "AMD Instinct MI210 (64 GiB HBM2e)" : selected.surface === "cpu" ? "AMD EPYC 9655 (96C/192T DDR5-5600)" : "Hybrid MI210 + EPYC 9655"],
-      ["Weight quantization", selected.quant],
-      ["Acceleration / Recipe", selected.spec],
-      ["Prefill throughput", selected.prefill_display || "—"],
-      ["Memory footprint", selected.memory_display || "—"],
+      ["Weight quantization", view.quant],
+      ["Acceleration / Recipe", view.spec],
+      ["Prefill throughput", view.prefill_display || "—"],
+      ["Memory footprint", view.memory_display || "—"],
       ["Verification status", selected.status === "in_flight" ? "In-flight engineering milestone" : selected.status === "pre_e22" ? "Pre-E22 baseline" : "Verified post-2026-11-29 E22"],
     ]);
 
@@ -1026,16 +1062,16 @@ function renderDetail() {
       esc(selected.model) +
       "</h2>" +
       '<div class="detail-quant">WEIGHT QUANTIZATION<strong>' +
-      esc(selected.quant) +
+      esc(view.quant) +
       "</strong> · " +
-      esc(selected.spec) +
+      esc(view.spec) +
       ' · <a class="inline-link" href="' +
       esc(KERNEL_REPO_URL) +
       '" target="_blank" rel="noopener noreferrer">v12 on GitHub ↗</a>' +
       "</div>" +
-      (selected.public_summary
+      (view.public_summary
         ? '<details class="detail-accordion compact"><summary>Detailed model summary</summary><p>' +
-          esc(selected.public_summary) +
+          esc(view.public_summary) +
           "</p></details>"
         : "") +
     "</div>" +
@@ -1103,6 +1139,7 @@ document.addEventListener("click", (event) => {
 
   const ctrlBtn = event.target.closest("[data-control]");
   if (ctrlBtn) {
+    if (ctrlBtn.dataset.control === "quant") quantVariant = ctrlBtn.dataset.value;
     if (ctrlBtn.dataset.control === "mode") mode = ctrlBtn.dataset.value;
     if (ctrlBtn.dataset.control === "metric") metric = ctrlBtn.dataset.value;
     renderDetail();
