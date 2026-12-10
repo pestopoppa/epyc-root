@@ -7,7 +7,7 @@
     <title>PestoPoppa Inference Lab · Independent EPYC 9655 + Instinct MI210 Status &amp; Benchmarks</title>
     <meta
       name="description"
-      content="Outward-facing status and verified serving speeds for AMD EPYC 9655 + Instinct MI210 on the production-consolidated-v11 (32a68f07a, b10944) kernel release."
+      content="Outward-facing status and verified serving speeds for AMD EPYC 9655 + Instinct MI210 on the production-consolidated-v12 (fdfabc802, b11498) kernel release."
     />
     <link rel="stylesheet" href="styles.css" />
   </head>
@@ -31,23 +31,23 @@
           <a href="#cuda-refs">CUDA Refs</a>
           <a href="#breakthroughs">Kernels</a>
           <a
-            href="https://github.com/pestopoppa/llama.cpp/tree/production-consolidated-v11"
+            href="https://github.com/pestopoppa/llama.cpp/tree/production-consolidated-v12"
             target="_blank"
             rel="noopener noreferrer"
-            >v11 on GitHub ↗</a
+            >v12 on GitHub ↗</a
           >
         </nav>
       </header>
       <main id="top">
         <section class="hero">
           <div class="eyebrow">
-            <span class="dot"></span> EPYC 9655 + INSTINCT MI210 · PRODUCTION-CONSOLIDATED-V11
+            <span class="dot"></span> EPYC 9655 + INSTINCT MI210 · PRODUCTION-CONSOLIDATED-V12
           </div>
           <h1>More EPYC AI.<br /><em>From your AMD hardware.</em></h1>
           <p>
-            Verified local inference on one AMD EPYC 9655 (DDR5-5600 <code>E22</code>) and one
-            64 GiB Instinct MI210 running our unified <strong>production-consolidated-v11</strong>
-            release (<code>32a68f07a</code>, <code>b10944</code>). Every benchmark uses
+            Verified local inference on one AMD EPYC 9655 (96C/192T NPS4 DDR5-5600 <code>E22</code>) and two
+            64 GiB HBM2e Instinct MI210 GPUs (PCIe Gen4 x16, NUMA 1 + NUMA 2) running our unified <strong>production-consolidated-v12</strong>
+            release (<code>fdfabc802</code>, <code>b11498</code>, 2026-12-10, -DLLAMA_LLGUIDANCE=ON). Every benchmark uses
             reproducible paired prompts and separates physical wire ceilings, realized streaming
             GB/s, and speculative apparent GB/s (<a href="#cuda-refs">CUDA reference footnotes</a>)
             — and we help teams bring these Zen 5 CPU and ROCm/HIP recipes to their own stacks.
@@ -61,10 +61,10 @@
             <div class="track-pills" data-track-pills>
               <a
                 class="track-pill prod"
-                href="https://github.com/pestopoppa/llama.cpp/tree/production-consolidated-v11"
+                href="https://github.com/pestopoppa/llama.cpp/tree/production-consolidated-v12"
                 target="_blank"
                 rel="noopener noreferrer"
-                >Production: v11 (32a68f07a · b10944) ↗</a
+                >Production: v12 (fdfabc802 · b11498) ↗</a
               >
             </div>
           </div>
@@ -178,7 +178,7 @@
         <section id="breakthroughs" class="breakthroughs">
           <div class="section-title">
             <div>
-              <span class="eyebrow">HOW WE GOT HERE · PRODUCTION-CONSOLIDATED-V11 ← v1 KERNEL TIMELINE</span>
+              <span class="eyebrow">HOW WE GOT HERE · PRODUCTION-CONSOLIDATED-V12 ← v1 KERNEL TIMELINE</span>
               <h2>Verified kernel breakthroughs behind the gains.</h2>
             </div>
             <span class="muted" data-levers-status>Latest breakthroughs · expand to step back through v1</span>
@@ -218,7 +218,7 @@
           >Independent benchmarks on AMD EPYC 9655 + Instinct MI210 hardware · Not affiliated with or endorsed by AMD · AMD, EPYC and Instinct are trademarks of Advanced Micro Devices, Inc. · Model weights downloaded separately.</span
         >
         <div class="footer-links">
-          <a href="https://github.com/pestopoppa/llama.cpp/tree/production-consolidated-v11" target="_blank" rel="noopener noreferrer">v11 on GitHub ↗</a>
+          <a href="https://github.com/pestopoppa/llama.cpp/tree/production-consolidated-v12" target="_blank" rel="noopener noreferrer">v12 on GitHub ↗</a>
           <a href="#cuda-refs">CUDA Ref Sources</a>
           <a href="data/catalog.json">Evidence JSON ↗</a>
           <a href="mailto:daniele@0xside.quest">Contact</a>

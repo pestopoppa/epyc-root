@@ -31,8 +31,8 @@ def assert_no_exporter_drift(scoreboard, exported):
 
 
 def test_counts_and_identity():
-    assert len(SCOREBOARD["levers"]) == len(CATALOG["levers"]) == 36
-    assert len(SCOREBOARD["lever_history_eras"]) == len(CATALOG["lever_history_eras"]) == 13
+    assert len(SCOREBOARD["levers"]) == len(CATALOG["levers"]) == 39
+    assert len(SCOREBOARD["lever_history_eras"]) == len(CATALOG["lever_history_eras"]) == 14
     assert_no_exporter_drift(SCOREBOARD, CATALOG)
 
 
@@ -60,18 +60,19 @@ def test_helper_fails_on_era_drift():
         assert_no_exporter_drift(SCOREBOARD, bad)
 
 
-def test_curated_v11_scoreboard_and_matrices_preserved():
+def test_curated_v12_scoreboard_and_matrices_preserved():
     sb = CATALOG["scoreboard"]
-    assert len(sb) == 15, f"expected 15 curated v11 cards, got {len(sb)}"
+    assert len(sb) == 12, f"expected 12 curated Wave 1 cards, got {len(sb)}"
     ids = {row["id"] for row in sb}
-    assert "cpu-inkling2-mini" in ids
+    assert "gpu-qwen4-35b-a3b" in ids
+    assert ids.isdisjoint({"gpu-inkling2-mini", "cpu-inkling2-mini", "gpu-qwen36-35b-a3b", "cpu-qwen36-35b-a3b"})
     for row in sb:
         hv = row.get("headline_value")
         assert isinstance(hv, str) and 1 <= len(hv) <= 20, f"missing/overflow headline_value on {row['id']}: {hv!r}"
         assert "candidate_display" not in row, f"stale pre-v11 candidate_display leaked onto {row['id']}"
-    # Spot-check complete 12/12 v11 matrices did not get wiped by exporter
+    # Spot-check complete 12/12 matrices did not get wiped by exporter
     by_id = {row["id"]: row for row in sb}
-    for card_id in ("gpu-qwen36-35b-a3b", "gpu-qwen38-27b", "cpu-deepseek-v41-flash", "cpu-inkling2-mini"):
+    for card_id in ("gpu-qwen38-27b", "cpu-qwen3-vl-30b", "cpu-deepseek-v41-flash", "cpu-qwen38-flash-next"):
         rows = by_id[card_id]["ctx_np_matrix"]["rows"]
         filled = sum(
             1 for r in rows for c in r.get("cells", [])
@@ -79,3 +80,17 @@ def test_curated_v11_scoreboard_and_matrices_preserved():
         )
         assert filled == 12, f"{card_id} matrix regressed to {filled}/12 cells"
 
+
+
+def test_wave1_shapes_and_pending_cells():
+    by_id = {row["id"]: row for row in CATALOG["scoreboard"]}
+    q4 = by_id["gpu-qwen4-35b-a3b"]["ctx_np_matrix"]
+    assert q4["columns"] == ["Short", "d32k", "d64k", "d128k", "d256k", "d512k", "d1M"]
+    assert len(q4["rows"]) == 4
+    assert sum(c["num"] is not None for r in q4["rows"] for c in r["cells"]) == 19
+    for row in q4["rows"][1:]:
+        assert all(c["num"] is None and c["value"] == "Pending" for c in row["cells"][4:])
+    vl = by_id["gpu-qwen3-vl-30b"]["ctx_np_matrix"]
+    assert len(vl["columns"]) == 5
+    assert sum(c["num"] is not None for r in vl["rows"] for c in r["cells"]) == 15
+    assert "era-v12" in [e["id"] for e in CATALOG["lever_history_eras"]]

@@ -68,11 +68,11 @@ def test_internal_present_in_scoreboard_and_stripped_in_catalog():
 
 def test_round_trip_preserves_timeline_and_counts():
     pub = exp.strip_internal(SB)
-    assert len(pub["levers"]) == 36 and len(pub["lever_history_eras"]) == 13
+    assert len(pub["levers"]) == 39 and len(pub["lever_history_eras"]) == 14
     want = {k: v for k, v in _lever(SB)["chain_timeline"].items() if k != "internal"}
     assert _lever(pub)["chain_timeline"] == want
     assert _lever(CAT)["chain_timeline"] == want
-    assert len(CAT["levers"]) == 36 and len(CAT["lever_history_eras"]) == 13
+    assert len(CAT["levers"]) == 39 and len(CAT["lever_history_eras"]) == 14
 
 
 def test_no_gap_or_prologue_anywhere():

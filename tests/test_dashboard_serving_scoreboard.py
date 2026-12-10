@@ -28,10 +28,10 @@ class ServingScoreboardTests(unittest.TestCase):
         payload = server.serving_scoreboard_payload()
         self.assertEqual(payload.get("schema"), "epyc.serving_scoreboard.v1")
         rows = payload.get("rows") or []
-        self.assertEqual(len(rows), 14, "expected 14 unified (model, surface) cards")
+        self.assertEqual(len(rows), 12, "expected 12 unified (model, surface) cards")
         ids = {r["id"] for r in rows}
         self.assertIn("gpu-qwen38-27b", ids)
-        self.assertIn("gpu-inkling2-mini", ids)
+        self.assertIn("gpu-qwen4-35b-a3b", ids)
         self.assertNotIn("gpu-qwen38-27b-np4", ids, "single & concurrent should live on one card")
 
         hw = payload.get("hardware_envelope") or {}
@@ -66,9 +66,9 @@ class ServingScoreboardTests(unittest.TestCase):
                 self.assertIn("128k", joined, f"missing 128k column on {r['id']}")
 
         eras = payload.get("lever_history_eras") or []
-        self.assertEqual(len(eras), 6, "expected 6 chapters from C27 back to pre-v10 (v1-v9)")
+        self.assertEqual(len(eras), 14, "expected v12 and preserved historical chapters")
         era_ids = [e.get("id") for e in eras]
-        self.assertEqual(era_ids, ["era-c27", "era-c26", "era-c25", "era-c1-c24", "era-v10", "era-pre-v10"])
+        self.assertEqual(era_ids, ['era-v12', 'era-c27', 'era-c27-r9-gpu-split-store', 'era-c27-r8-gpu-split-store', 'era-c27-r7-split-stores', 'era-c27-r6-s1-s2-waves', 'era-c27-wave7-9b', 'era-c27-r6-wave5-6', 'era-c27-r5', 'era-c26', 'era-c25', 'era-c1-c24', 'era-v10', 'era-pre-v10'])
         total_hist = sum(len(e.get("items") or []) for e in eras)
         self.assertGreaterEqual(total_hist, 42)
 

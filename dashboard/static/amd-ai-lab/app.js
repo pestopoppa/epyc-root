@@ -11,7 +11,7 @@ const dialog = document.querySelector("dialog");
 const detail = document.querySelector("[data-detail]");
 
 const DEFAULT_HEADLINE_LEVERS = 6;
-const KERNEL_REPO_URL = "https://github.com/pestopoppa/llama.cpp/tree/production-consolidated-v11";
+const KERNEL_REPO_URL = "https://github.com/pestopoppa/llama.cpp/tree/production-consolidated-v12";
 
 const esc = (value) =>
   String(value == null ? "" : value).replace(
@@ -48,21 +48,16 @@ const pickProdValue = (item, fallback) => {
 
 const productionTrackInfo = () => {
   const prod = (catalog && catalog.tracks && catalog.tracks.production) || {};
-  const isV11 =
-    (prod.id && String(prod.id).includes("v11")) ||
-    (prod.tag && String(prod.tag).includes("v11"));
-  const rawLabel =
-    isV11 && prod.short_label
-      ? String(prod.short_label).replace(/^Production\s+/i, "")
-      : "v11";
-  const commit = isV11 && prod.commit ? prod.commit : "32a68f07a";
-  const rawBuild = isV11 && prod.binary_id ? String(prod.binary_id) : "b10944";
+  const rawLabel = prod.short_label
+    ? String(prod.short_label).replace(/^Production\s+/i, "")
+    : "v12";
+  const commit = prod.commit ? String(prod.commit) : "fdfabc802";
+  const rawBuild = prod.binary_id ? String(prod.binary_id) : "b11498";
   const build = rawBuild.startsWith("b") ? rawBuild : "b" + rawBuild;
-  const tag = isV11 && prod.tag ? prod.tag : "production-consolidated-v11";
-  const releaseUrl =
-    isV11 && prod.release_url
-      ? prod.release_url
-      : KERNEL_REPO_URL + "/releases/tag/production-consolidated-v11";
+  const tag = prod.tag ? String(prod.tag) : "production-consolidated-v12";
+  const releaseUrl = prod.release_url
+    ? String(prod.release_url)
+    : "https://github.com/pestopoppa/llama.cpp/releases/tag/" + tag;
   return { rawLabel, commit, build, tag, releaseUrl, repoUrl: prod.repo_url || KERNEL_REPO_URL };
 };
 
@@ -680,7 +675,7 @@ function renderLevers() {
         historyStage === 0
           ? "Latest highlights shown — expand for full campaign history or browse source commits on GitHub."
           : hasMore
-            ? "Step back progressively from production-consolidated-v11 through C27 → C25 → v10 → v1."
+            ? "Step back progressively from production-consolidated-v12 through v11 → C27 → C25 → v10 → v1."
             : "Full kernel improvement timeline displayed back to v1.",
       ) +
       "</span>" +
@@ -1036,7 +1031,7 @@ function renderDetail() {
       esc(selected.spec) +
       ' · <a class="inline-link" href="' +
       esc(KERNEL_REPO_URL) +
-      '" target="_blank" rel="noopener noreferrer">v11 on GitHub ↗</a>' +
+      '" target="_blank" rel="noopener noreferrer">v12 on GitHub ↗</a>' +
       "</div>" +
       (selected.public_summary
         ? '<details class="detail-accordion compact"><summary>Detailed model summary</summary><p>' +
