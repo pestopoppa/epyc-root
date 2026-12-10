@@ -1081,7 +1081,7 @@
       "model": "Qwen3.8-Flash-Next (125B MoE)",
       "family": "125B MOE / 6B ACTIVE · EPYC 9655",
       "quant": "UD-IQ4_XS",
-      "spec": "48T-MI · no drafter",
+      "spec": "48T-MI · MTP d=5 (Q8_0)",
       "workload": "d32k single-stream · 48T-MI",
       "single_stream": {
         "value": "Short 39.15 · d32k 33.59 · d64k 35.74 · d128k 31.20"
@@ -1094,12 +1094,12 @@
       "gain_display": "v12 verified · 48T-MI",
       "prefill_display": "446 t/s (d32k)",
       "memory_display": "48T-MI · DDR5-5600",
-      "public_summary": "Qwen3.8-Flash-Next (125B MoE): 33.59 t/s np=1 and 35.95 sum t/s np=4 at d32k. 48T-MI · no drafter. 96T pass queued.",
-      "notes": "production-consolidated-v12 (fdfabc802, b11498). 48T-MI · no drafter. 96T pass queued. EIR origin/main: data/cpu-showcase-matrix/CPU-SHOWCASE-MATRIX-v12-cpu-qwen38-flash-next-48T-MI.json.",
+      "public_summary": "Qwen3.8-Flash-Next (125B MoE): 33.59 t/s np=1 and 35.95 sum t/s np=4 at d32k. 48T-MI · MTP d=5 (Q8_0). 96T pass queued.",
+      "notes": "production-consolidated-v12 (fdfabc802, b11498). 48T-MI · MTP d=5 (Q8_0). 96T pass queued. EIR origin/main: data/cpu-showcase-matrix/CPU-SHOWCASE-MATRIX-v12-cpu-qwen38-flash-next-48T-MI.json.",
       "ctx_np_matrix": {
         "row_axis": "Concurrency (np)",
         "col_axis": "Active Context Depth",
-        "metric_note": "Production v12 · 48T-MI · no drafter · np=1 decode / concurrent steady sum tok/s",
+        "metric_note": "Production v12 · 48T-MI · MTP d=5 (Q8_0) · np=1 decode / concurrent steady sum tok/s",
         "columns": [
           "Short",
           "d32k",
@@ -1226,32 +1226,32 @@
         "realized_bw": "Not measured",
         "roofline_pct": "Not measured",
         "apparent_bw": "Decode rates; no bandwidth estimate",
-        "takeaway": "48T-MI · no drafter. 96T pass queued."
+        "takeaway": "48T-MI · MTP d=5 (Q8_0). 96T pass queued."
       },
       "headline_value": "33.59 t/s",
       "headline_unit": "np=1 (d32k) · 48T-MI",
       "prompt_breakdown": [
         {
           "regime": "Short",
-          "setting": "48T-MI · no drafter",
+          "setting": "48T-MI · MTP d=5 (Q8_0)",
           "speed": "39.15 t/s",
           "notes": "v12 committed receipt · np=1"
         },
         {
           "regime": "d32k",
-          "setting": "48T-MI · no drafter",
+          "setting": "48T-MI · MTP d=5 (Q8_0)",
           "speed": "33.59 t/s",
           "notes": "v12 committed receipt · np=1"
         },
         {
           "regime": "d64k",
-          "setting": "48T-MI · no drafter",
+          "setting": "48T-MI · MTP d=5 (Q8_0)",
           "speed": "35.74 t/s",
           "notes": "v12 committed receipt · np=1"
         },
         {
           "regime": "d128k",
-          "setting": "48T-MI · no drafter",
+          "setting": "48T-MI · MTP d=5 (Q8_0)",
           "speed": "31.20 t/s",
           "notes": "v12 committed receipt · np=1"
         }
