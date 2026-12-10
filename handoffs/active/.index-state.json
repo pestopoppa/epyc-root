@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-03",
-      "open": 160
+      "open": 159
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -28,7 +28,7 @@
       "blocked": 3,
       "handoffs": 9,
       "oldest_advance": "2026-12-08",
-      "open": 250
+      "open": 248
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -868,8 +868,8 @@
     "context-and-token-economy.md": {
       "archived_closed": 213,
       "blocked": 0,
-      "closed": 230,
-      "closed_in_file": 17,
+      "closed": 231,
+      "closed_in_file": 18,
       "guarded": 0,
       "inflow": {
         "churn_48h": 1,
@@ -892,7 +892,7 @@
         "followup_7d": 0,
         "intake_48h": 2,
         "intake_7d": 4,
-        "open_followup_backed": 24,
+        "open_followup_backed": 23,
         "open_intake_backed": 11,
         "recent_churns": [
           {
@@ -968,7 +968,7 @@
       },
       "last_advanced": "2026-12-09",
       "needs_owner": 1,
-      "open": 35,
+      "open": 34,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1625,22 +1625,22 @@
       "closed_in_file": 36,
       "guarded": 1,
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 13,
+        "churn_48h": 3,
+        "churn_7d": 14,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 12,
+          "ticked": 13,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 12,
+        "closed_48h": 3,
+        "closed_7d": 13,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 3,
@@ -1648,6 +1648,15 @@
         "open_followup_backed": 17,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-10",
+            "dest": null,
+            "id": "EVL14-TARGET-GUARD-AND-INFRARSI-GATE-1",
+            "kind": "ticked",
+            "sha": "9480e8c4ffc4f0d54e7236288e3266bb616e4127",
+            "text": "[non-inference] HIGH-PRIORITY BUGFIX: repair the verified EVL-14 EvoSkillQA admission defect in \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-09",
             "dest": null,
@@ -1710,15 +1719,6 @@
             "sha": "97312d9097f4b082d1918ca8a34776c705b68c84",
             "text": "**Cluster E \u2014 scoring \u2192 tracked as EV-CONF in [eval-tower-verification.md](eval-tower-program.md\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-07",
-            "dest": null,
-            "id": "EV-26",
-            "kind": "ticked",
-            "sha": "b4fad5ed9cdf5df65ae413059bd0b3ec158a3bfe",
-            "text": "`BUILD-paddleocr-vl-adapter` \u2014 `_extract_with_paddleocr` VL backend in `src/services/pdf_router.\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -1770,7 +1770,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-09",
+      "last_advanced": "2026-12-10",
       "open": 22,
       "owner_index": "research-evaluation-index.md",
       "prune": {
@@ -1792,22 +1792,22 @@
       "closed_in_file": 70,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 33,
+        "churn_48h": 4,
+        "churn_7d": 34,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 19,
+          "ticked": 20,
           "transferred_folded": 12
         },
-        "closed_48h": 3,
-        "closed_7d": 19,
+        "closed_48h": 4,
+        "closed_7d": 20,
         "followup_48h": 0,
         "followup_7d": 12,
         "intake_48h": 2,
@@ -1815,6 +1815,15 @@
         "open_followup_backed": 65,
         "open_intake_backed": 15,
         "recent_churns": [
+          {
+            "date": "2026-12-10",
+            "dest": null,
+            "id": "HARNESS-BROKER-STDOUT-FD-HANG-1",
+            "kind": "ticked",
+            "sha": "9480e8c4ffc4f0d54e7236288e3266bb616e4127",
+            "text": "[non-inference] Run a deterministic unit probe on broker_v6.py:1197 (communicate()) with a shell\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-09",
             "dest": null,
@@ -1876,15 +1885,6 @@
             "kind": "ticked",
             "sha": "d8664c60c3355f517d81ef2a2c4179a53753926d",
             "text": "M15-DPE-HOLD \u2014 record DP-E as decided HOLD and keep the monitor trigger only. [non-inference] Dr\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "d8664c60c3355f517d81ef2a2c4179a53753926d",
-            "text": "M16-FLAGSRC-APPLY \u2014 apply the DP-D row dispositions to the bearing entries' dive_corrections. [n\u2026",
             "window_48h": false
           }
         ],
@@ -1983,7 +1983,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-09",
+      "last_advanced": "2026-12-10",
       "needs_owner": 1,
       "open": 79,
       "owner_index": "user-facing-harness-index.md",
@@ -2663,8 +2663,8 @@
     "memory-program.md": {
       "archived_closed": 139,
       "blocked": 1,
-      "closed": 159,
-      "closed_in_file": 20,
+      "closed": 160,
+      "closed_in_file": 21,
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
@@ -2687,7 +2687,7 @@
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 2,
-        "open_followup_backed": 20,
+        "open_followup_backed": 19,
         "open_intake_backed": 6,
         "recent_churns": [
           {
@@ -2746,7 +2746,7 @@
       },
       "last_advanced": "2026-12-08",
       "needs_owner": 25,
-      "open": 25,
+      "open": 24,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3373,8 +3373,8 @@
     "speculative-decoding.md": {
       "archived_closed": 336,
       "blocked": 0,
-      "closed": 394,
-      "closed_in_file": 58,
+      "closed": 395,
+      "closed_in_file": 59,
       "guarded": 0,
       "inflow": {
         "churn_48h": 3,
@@ -3397,7 +3397,7 @@
         "followup_7d": 2,
         "intake_48h": 3,
         "intake_7d": 21,
-        "open_followup_backed": 3,
+        "open_followup_backed": 2,
         "open_intake_backed": 1,
         "recent_churns": [
           {
@@ -3542,7 +3542,7 @@
         ]
       },
       "last_advanced": "2026-12-08",
-      "open": 4,
+      "open": 3,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",

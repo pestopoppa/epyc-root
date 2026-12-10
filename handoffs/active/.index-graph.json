@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-10T19:41:40Z",
-  "head_sha": "b73bdef9434f4c5cc7a7f08763c7624a3542e257",
+  "generated_at": "2026-12-10T19:45:33Z",
+  "head_sha": "9480e8c4ffc4f0d54e7236288e3266bb616e4127",
   "inflow_summary": {
-    "churn_48h": 33,
-    "churn_7d": 535,
+    "churn_48h": 35,
+    "churn_7d": 537,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 2,
-      "ticked": 31,
+      "ticked": 33,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 103,
-      "ticked": 383,
+      "ticked": 385,
       "transferred_folded": 49
     },
-    "closed_48h": 31,
-    "closed_7d": 383,
+    "closed_48h": 33,
+    "closed_7d": 385,
     "followup_48h": 1,
     "followup_7d": 75,
     "intake_48h": 25,
@@ -502,18 +502,18 @@
       "track": "canonical judge suite revamp"
     },
     {
-      "actionable_open": 1,
+      "actionable_open": 0,
       "age_days": 2,
       "archived_closed": 139,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 159,
-      "closed_in_file": 20,
-      "dispatchable": 25,
+      "closed": 160,
+      "closed_in_file": 21,
+      "dispatchable": 24,
       "domain": "routing-and-optimization",
-      "effective_readiness": "actionable",
+      "effective_readiness": "inference_only",
       "gate_breakdown": {
-        "actionable": 1,
+        "actionable": 0,
         "dep_blocked": 2,
         "inference_gated": 15,
         "operator_gated": 8
@@ -542,7 +542,7 @@
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 2,
-        "open_followup_backed": 20,
+        "open_followup_backed": 19,
         "open_intake_backed": 6,
         "recent_churns": [
           {
@@ -601,7 +601,7 @@
       },
       "last_advanced": "2026-12-08",
       "next_action": "Run memt.gguf recall audit (MEM-DSWAP-BIAS-AUDIT-1 merged); write M-12f note & advance UTM-P1a.3/V2",
-      "open": 26,
+      "open": 25,
       "priority": 0.3214,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): EVL10-REEMBED-POINTER \u2014 the next full re-embed is the EG2 swap, with EPD-3 folded in (poin",
@@ -621,7 +621,7 @@
     },
     {
       "actionable_open": 7,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 240,
       "blocked": 0,
       "blocked_by": [],
@@ -640,22 +640,22 @@
       "handoff": "eval-tower-program.md",
       "id": "EVL-14",
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 13,
+        "churn_48h": 3,
+        "churn_7d": 14,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 12,
+          "ticked": 13,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 12,
+        "closed_48h": 3,
+        "closed_7d": 13,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 3,
@@ -663,6 +663,15 @@
         "open_followup_backed": 17,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-10",
+            "dest": null,
+            "id": "EVL14-TARGET-GUARD-AND-INFRARSI-GATE-1",
+            "kind": "ticked",
+            "sha": "9480e8c4ffc4f0d54e7236288e3266bb616e4127",
+            "text": "[non-inference] HIGH-PRIORITY BUGFIX: repair the verified EVL-14 EvoSkillQA admission defect in \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-09",
             "dest": null,
@@ -725,15 +734,6 @@
             "sha": "97312d9097f4b082d1918ca8a34776c705b68c84",
             "text": "**Cluster E \u2014 scoring \u2192 tracked as EV-CONF in [eval-tower-verification.md](eval-tower-program.md\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-07",
-            "dest": null,
-            "id": "EV-26",
-            "kind": "ticked",
-            "sha": "b4fad5ed9cdf5df65ae413059bd0b3ec158a3bfe",
-            "text": "`BUILD-paddleocr-vl-adapter` \u2014 `_extract_with_paddleocr` VL backend in `src/services/pdf_router.\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -785,7 +785,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-09",
+      "last_advanced": "2026-12-10",
       "next_action": "Run EV-JUDGE-FPR-1 & EV-4b/EV-25 on stack-up; close AEI-AP-RERUN-ARM",
       "open": 23,
       "priority": 0.2143,
@@ -1023,18 +1023,18 @@
       "track": "numa placement and contention program"
     },
     {
-      "actionable_open": 2,
+      "actionable_open": 1,
       "age_days": 2,
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 394,
-      "closed_in_file": 58,
-      "dispatchable": 4,
+      "closed": 395,
+      "closed_in_file": 59,
+      "dispatchable": 3,
       "domain": "inference-research",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 2,
+        "actionable": 1,
         "dep_blocked": 1,
         "inference_gated": 0,
         "operator_gated": 1
@@ -1063,7 +1063,7 @@
         "followup_7d": 2,
         "intake_48h": 3,
         "intake_7d": 21,
-        "open_followup_backed": 3,
+        "open_followup_backed": 2,
         "open_intake_backed": 1,
         "recent_churns": [
           {
@@ -1209,7 +1209,7 @@
       },
       "last_advanced": "2026-12-08",
       "next_action": "S2: run approved 27B target-precision control (then delete BF16) & SPEC-GRAM-DSPARK; S1/S2: fix CAFE-4 tol & DF2-EXL3 serving",
-      "open": 4,
+      "open": 3,
       "priority": 0.9286,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-df2-byte-capture-ready-20261027: harness fix",
@@ -3272,18 +3272,18 @@
       "track": "autopilot continuous optimization"
     },
     {
-      "actionable_open": 4,
+      "actionable_open": 3,
       "age_days": 1,
       "archived_closed": 213,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 230,
-      "closed_in_file": 17,
-      "dispatchable": 35,
+      "closed": 231,
+      "closed_in_file": 18,
+      "dispatchable": 34,
       "domain": "routing-and-optimization",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 4,
+        "actionable": 3,
         "dep_blocked": 12,
         "inference_gated": 17,
         "operator_gated": 2
@@ -3312,7 +3312,7 @@
         "followup_7d": 0,
         "intake_48h": 2,
         "intake_7d": 4,
-        "open_followup_backed": 24,
+        "open_followup_backed": 23,
         "open_intake_backed": 11,
         "recent_churns": [
           {
@@ -3388,7 +3388,7 @@
       },
       "last_advanced": "2026-12-09",
       "next_action": "Operator answers Enable decision (A-D); run CF-AB-A7-PROBE & capture TOC-SUPERSEDE-REPL-LOG live",
-      "open": 35,
+      "open": 34,
       "priority": 0.0,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): DCP-6 \u2014 Eval. Measure on a delegation-heavy workload: prefill tokens, end-to-end latency, ",
@@ -4417,7 +4417,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
@@ -4436,22 +4436,22 @@
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 33,
+        "churn_48h": 4,
+        "churn_7d": 34,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 19,
+          "ticked": 20,
           "transferred_folded": 12
         },
-        "closed_48h": 3,
-        "closed_7d": 19,
+        "closed_48h": 4,
+        "closed_7d": 20,
         "followup_48h": 0,
         "followup_7d": 12,
         "intake_48h": 2,
@@ -4459,6 +4459,15 @@
         "open_followup_backed": 65,
         "open_intake_backed": 15,
         "recent_churns": [
+          {
+            "date": "2026-12-10",
+            "dest": null,
+            "id": "HARNESS-BROKER-STDOUT-FD-HANG-1",
+            "kind": "ticked",
+            "sha": "9480e8c4ffc4f0d54e7236288e3266bb616e4127",
+            "text": "[non-inference] Run a deterministic unit probe on broker_v6.py:1197 (communicate()) with a shell\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-09",
             "dest": null,
@@ -4520,15 +4529,6 @@
             "kind": "ticked",
             "sha": "d8664c60c3355f517d81ef2a2c4179a53753926d",
             "text": "M15-DPE-HOLD \u2014 record DP-E as decided HOLD and keep the monitor trigger only. [non-inference] Dr\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "d8664c60c3355f517d81ef2a2c4179a53753926d",
-            "text": "M16-FLAGSRC-APPLY \u2014 apply the DP-D row dispositions to the bearing entries' dive_corrections. [n\u2026",
             "window_48h": false
           }
         ],
@@ -4627,7 +4627,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-09",
+      "last_advanced": "2026-12-10",
       "next_action": "CODEMODE-AB-V2 r2 -> CODEMODE-REL-FLIP -> CM-2/CM-4/CM-5 (CM-3, CODEMODE-GUARDS/EFFECT closed); CM-COMPACT Step 2; DATAFILTER-8B",
       "open": 80,
       "priority": 0.8214,
