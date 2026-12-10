@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-03",
-      "open": 158
+      "open": 157
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -2998,22 +2998,22 @@
       "closed_in_file": 53,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 17,
+        "churn_48h": 3,
+        "churn_7d": 18,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 17,
+          "ticked": 18,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 17,
+        "closed_48h": 3,
+        "closed_7d": 18,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -3021,6 +3021,15 @@
         "open_followup_backed": 7,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-10",
+            "dest": null,
+            "id": "IQ-PAIR1-TRELLIS-AND-ENTROPY-AUDIT-1",
+            "kind": "ticked",
+            "sha": "a583e232149fa722b40e350b91da6a6533351e5c",
+            "text": "[non-inference] Run (a) an offline entropy-slack audit of our deployed Q8_0, Q4_K_M, and IQ4_XS \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -3083,15 +3092,6 @@
             "sha": "16ce42775f90e54c9026dec75fd03e90ccb7360b",
             "text": "[inference] Inspect and benchmark ONLY unedited ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF IQ3_XXS a\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-07",
-            "dest": null,
-            "id": "QWEN4-CTRL-TENSOR-Q8-FLOOR-1",
-            "kind": "ticked",
-            "sha": "ca5d7a332024f3524f01a77548ed9ca284845e00",
-            "text": "[inference] Port PR #33685 qwen4exp control-tensor policy (floor hc_* to Q8_0 and keep ssm_beta/\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -3143,7 +3143,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-08",
+      "last_advanced": "2026-12-10",
       "open": 10,
       "owner_index": "inference-research-index.md",
       "prune": {
@@ -3391,8 +3391,8 @@
     "speculative-decoding.md": {
       "archived_closed": 336,
       "blocked": 0,
-      "closed": 395,
-      "closed_in_file": 59,
+      "closed": 396,
+      "closed_in_file": 60,
       "guarded": 0,
       "inflow": {
         "churn_48h": 3,
@@ -3415,7 +3415,7 @@
         "followup_7d": 2,
         "intake_48h": 3,
         "intake_7d": 21,
-        "open_followup_backed": 2,
+        "open_followup_backed": 1,
         "open_intake_backed": 1,
         "recent_churns": [
           {
@@ -3560,7 +3560,7 @@
         ]
       },
       "last_advanced": "2026-12-10",
-      "open": 3,
+      "open": 2,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
