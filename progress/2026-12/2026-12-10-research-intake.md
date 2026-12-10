@@ -13,3 +13,5 @@
   - `P7` (`eval-tower-program.md`, urgent bugfix): `EVL14-TARGET-GUARD-AND-INFRARSI-GATE-1` (fixes verified target-score-drop admission defect in `epyc-orchestrator@b79e4975` + InfraRSI noise-calibrated gate).
   - `P8` (`memory-program.md`, `harness-program.md`): `REPL-EMB-LIMIT-RRF-CONTROL-1`, `HARNESS-BROKER-STDOUT-FD-HANG-1`.
 - **Colab (`INF-89`):** Zero new Colab training jobs added (`M1`); Qwen4 own-harness RL remains BLOCKED (`-8.00 pp`).
+- **[x] ** (): Fixed verified  target-drop  & missing/NaN admission defect fail-closed; added InfraRSI confirmation re-run, A/A noise-floor tau calibration, , , and distinct rejection classes ( targeted pytest + ruff PASS).
+- **[x] ** (): Reproduced 5s inherited-stdout-FD hang in ; fixed with leader-exit polling, cgroup/pgroup cleanup, and 100 ms bounded final drain ( targeted pytest + ruff PASS).
