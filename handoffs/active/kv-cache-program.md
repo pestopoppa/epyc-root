@@ -473,6 +473,12 @@ orchestrator prefix-cache rows), [`agentic-serving-harness-fixes.md`](harness-pr
       · done when: Offline attention-only comparison receipt reports selection overhead, recomputed-token fraction, G0 identity, and G3 quality delta vs incumbent KPF-62 selector with GO/DROP verdict.
       · gate: none        · inputs: `research/deep-dives/intake-20261209-dec9/d07-context-bookmarking-flashmem-qcfuse.md` `research/deep-dives/intake-20261209-dec9/w2d-kv-recomp-and-memory-bench.md`
       · tier: terra
+- [ ] **KPF-INDEXER-ROLLBACK-AND-BYTE-BUDGET-1** [non-inference] Before post-v12 cherry-pick of KPF-CKPT-THINNING-25592-RESTORE-1 (6d5698f0d), audit and add regression fixtures for (a) draft-path common_context_seq_rm abort parity and failed in-memory partial-state load fallback (fdfabc802 server-context.cpp:6196-6305), (b) Qwen4 >8K rolling-indexer raw-tail round-trip ownership (confirming no silent abort or drift across ring wrap), (c) optional byte-budget accounting including spare/in-flight buffers while strictly preserving pinned KPF/PFXC anchors, and (d) model-free full-system/tools prefix eligibility (>512 tokens, 2048-token boundaries).
+      · done when: Deterministic hybrid/indexer rollback, failed-load fallback, >8K ring-wrap, byte-budget pin-preservation, and >512-token prefix-eligibility fixtures pass on the experimental branch without reopening general checkpoint thinning.
+      · gate: none        · inputs: `research/deep-dives/intake-20261210-dec10/d02-nefon-basalt-llamampere.md` `research/deep-dives/intake-20261210-dec10/w2b-nefon-and-llamampere-resume.md` `research/deep-dives/intake-20261210-dec10/w3b-dspark-mono-infrarsi-ckpt-abort.md`
+- [ ] **KPF-STAGED-DISK-CONVERSATION-1** [non-inference] Prototype bounded staged disk conversation save/restore reusing existing EPYC full-state/host-mirror serialization and explicit session ownership (Basalt v0.7.2 cooperative staging pattern), gating any adoption on unrelated-slot decode progress during slow writes, corrupt-file/ENOSPC/canceled-write rollback preserving the prior snapshot, and exact target/draft/recurrent round-trip parity.
+      · done when: Experimental staged disk persistence prototype passes exact round-trip, unrelated-slot progress under slow write, wrong-identity, corrupt-file, ENOSPC, and cancel-rollback fixtures, with p95/p99 ITL and temp-RSS receipt filed.
+      · gate: none        · inputs: `research/deep-dives/intake-20261210-dec10/d02-nefon-basalt-llamampere.md`
 
 ## Track: heterogeneous-slot-fabric-residency
 

@@ -346,6 +346,14 @@
       · gate: none        · inputs: `research/deep-dives/intake-20261209-dec9/d03-aiter-lds-swizzle-and-hip-prs.md`
       · tier: sol
       · stop rule: Stop-on-answer immediately after rocprofv3 LDS-stall audit if measured W39 HC bank-conflict cost <= 0.15 ms/step (DROP without kernel edit); otherwise stop after 3 ABBA pairs if step saving < 0.15 ms/step or any KLD/spill regression.
+- [ ] **MI210-DPP-WARP-REDUCE-MAX-1** [inference] Post-v12 only (after fdfabc802 v12 promotion): ISA-inspect gfx90a quantize_q8_1, topk-moe, and fattn-vec for ds_bpermute emitted by warp_reduce_max (ggml/src/ggml-cuda/common.cuh:543 @fdfabc802), and port AITER-style guarded width-32/64 DPP warp_reduce_max on an experimental branch with bit-exact max parity and ABBA decode timing.
+      · done when: Post-v12 gfx90a ISA disassembly receipt filed; if ds_bpermute >= 1% of step, experimental DPP warp_reduce_max branch passes bit-exact max TBO/KLD parity, 0-spill/0-hazard checks, and 3-pair ABBA receipt with KEEP/DROP verdict.
+      · gate: none        · inputs: `research/deep-dives/intake-20261210-dec10/d01-lxe-and-plasm-kernels.md` `research/deep-dives/intake-20261210-dec10/w2a-rocm-dpp-and-moe-prs.md`
+      · stop rule: Stop-on-answer after ISA inspection if ds_bpermute share < 1% (DROP without kernel edit); otherwise stop after 3 ABBA pairs on Qwen4-35B-A3B and Q38FN if decode gain < 0.3% or any parity/spill regression.
+- [ ] **MI210-WVSPLITK-WHOLE-ROW-GEMV-1** [inference] Post-v12 only (after fdfabc802 v12 promotion): run a bounded MI210 Q8_0 bs=1 GEMV microbench testing whole-row wave ownership (YT in {4,8} rows over K, 4x 16B NT loads in flight) against eight_warp_q8_cdna2 across N in {2048,5120,248320}, and forward-port PR #33618 negative expert-ID skip conformance across local HIP MMVQ, ADD_ID, MMVF, and MMQ kernels on an experimental branch.
+      · done when: Post-v12 isolated MI210 Q8_0 GEMV ABBA HBM-bandwidth receipt filed with KEEP/DROP verdict, and deterministic negative expert-ID skip unit tests pass on CPU and ROCm0.
+      · gate: none        · inputs: `research/deep-dives/intake-20261210-dec10/d01-lxe-and-plasm-kernels.md` `research/deep-dives/intake-20261210-dec10/w2a-rocm-dpp-and-moe-prs.md`
+      · stop rule: Stop-on-answer on GEMV after 3 ABBA microbench pairs at N in {2048,5120,248320} if HBM bandwidth gain < 3% over eight_warp_q8_cdna2; negative-ID skip conformance runs independently as a deterministic correctness pass.
 
 ### +20% kernel goal — current campaign continuation
 - [ ] **CPU96-MASTER-WALL-COST** [non-inference] Bound the lighter master-thread observer cost before any further Q38FN CPU attribution model run.

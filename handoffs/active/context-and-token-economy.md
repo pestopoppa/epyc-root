@@ -344,6 +344,9 @@ All facts below are verified from `repos/epyc-inference-research/orchestration/m
       · done when: Offline trajectory replay JSON receipt compares incumbent CM-COMPACT/REPL spill vs typed recoverable bookmarks on accuracy, recovery fidelity, prefix-cache hit delta, and token/wall cost with GO/DROP verdict.
       · gate: none        · inputs: `research/deep-dives/intake-20261209-dec9/d07-context-bookmarking-flashmem-qcfuse.md`
       · tier: terra
+- [ ] **CM-PREFIX-FREEZE-AND-AUTHORITY-AUDIT-1** [non-inference] Run a one-off non-inference audit of epyc-orchestrator request assembly enforcing MiniMax Code's Prefix/Window Freeze invariant (no volatile fields in stable prefix, admitted history and declared tool catalogs never rewritten between compactions, extra requests and tool-call errors counted alongside prompt tokens; zero CC-BY 3.0 mcode-stack files imported), and extend pinned-governance compaction evaluation with authentic orchestrator role/provenance untrusted-tool conflict spans.
+      · done when: Request-assembly prefix-stability audit receipt and deterministic unit tests pass (verifying zero mid-window prefix/tool mutation and authentic untrusted-tool provenance preservation under compaction).
+      · gate: none        · inputs: `research/deep-dives/intake-20261210-dec10/d07-authoritykv-and-anchorkv.md` `research/deep-dives/intake-20261210-dec10/d08-minimax-code-and-anydev-auto.md` `research/deep-dives/intake-20261210-dec10/w2d-kvtc-authoritykv-infrarsi-mcodestack.md`
 
 ### CF-AB-1 Frame — A7 Lossless-Log Arm Declaration (Amended 2026-12-01, CF-AB-A7-SURFACE)
 
