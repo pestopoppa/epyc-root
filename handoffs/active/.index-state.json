@@ -28,7 +28,7 @@
       "blocked": 3,
       "handoffs": 9,
       "oldest_advance": "2026-12-08",
-      "open": 243
+      "open": 242
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -1946,8 +1946,8 @@
     "kv-cache-program.md": {
       "archived_closed": 450,
       "blocked": 1,
-      "closed": 552,
-      "closed_in_file": 102,
+      "closed": 553,
+      "closed_in_file": 103,
       "guarded": 0,
       "inflow": {
         "churn_48h": 9,
@@ -1970,7 +1970,7 @@
         "followup_7d": 2,
         "intake_48h": 4,
         "intake_7d": 9,
-        "open_followup_backed": 19,
+        "open_followup_backed": 18,
         "open_intake_backed": 7,
         "recent_churns": [
           {
@@ -2115,7 +2115,7 @@
         ]
       },
       "last_advanced": "2026-12-11",
-      "open": 25,
+      "open": 24,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2123,7 +2123,7 @@
         "evidence": null
       },
       "refused": {
-        "540": "operator"
+        "549": "operator"
       },
       "row_id": "RTG-58",
       "state": "active",
@@ -2388,22 +2388,22 @@
       "frozen": 1,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 8,
+        "churn_48h": 1,
+        "churn_7d": 9,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 8,
+          "ticked": 9,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 8,
+        "closed_48h": 1,
+        "closed_7d": 9,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -2411,6 +2411,15 @@
         "open_followup_backed": 19,
         "open_intake_backed": 10,
         "recent_churns": [
+          {
+            "date": "2026-12-11",
+            "dest": null,
+            "id": "MEQ-GDN-SSMDT-BIAS-PROBE-1",
+            "kind": "ticked",
+            "sha": "8ba237160fd9db2f1dca93addd3c0a95955948d2",
+            "text": "[inference] Run a two-stage zero-training GDN time-step-bias probe testing intake-3880's overtur\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -2473,15 +2482,6 @@
             "sha": "6ecb61470a16c05d58d972dba31bb1e85ad47e36",
             "text": "[inference] Check whether the fork contains upstream commit 0a069810 (MTP hidden norm over the f\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-06",
-            "dest": null,
-            "id": "QWEN4-MTP-EHPROJ-PR33702-PORT-1",
-            "kind": "ticked",
-            "sha": "d3896b9cdd976440e0af302e7eef9bf4a3c2bd45",
-            "text": "[inference] Forward-port llama.cpp PR #33702 (merge `a105b1924`; the MTP eh_proj input becomes o\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -2519,7 +2519,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-08",
+      "last_advanced": "2026-12-11",
       "open": 28,
       "owner_index": "research-evaluation-index.md",
       "prune": {
