@@ -502,6 +502,59 @@ Every production kernel promotion (`production-consolidated-vN`) requires rebuil
    - Run `node --check /mnt/raid0/llm/epyc-web/app.js`, sync `{index.html, app.js, data/catalog.json}` to `epyc-root/dashboard/static/amd-ai-lab/`, commit & push both `epyc-web` and `epyc-root` via `commit_paths.py` + `serialized_push.py`, run `bash scripts/dashboard/refresh_hub_view.sh`, and live-verify both `http://localhost:8100/` (Kernel Dashboard) and `http://localhost:8100/amd-ai-lab/` via HTTP assertions.
    - Finish with a thorough wrap-up: run `verify_llama_cpp.sh`, `verify_kernel_store.sh`, `verify_speech_kernels.sh`, and `python3 scripts/handoffs/index_state.py --check | tail -n 5`, and confirm `0` unpushed commits (`git cherry origin/main HEAD` empty) across `llama.cpp`, `epyc-inference-research`, `epyc-orchestrator`, `epyc-web`, and `epyc-root`.
 
+### Mandatory receipt-driven website release gate
+
+A kernel promotion `v<N>` or site refresh is incomplete until the release verifier
+exits **0** against the staged website and dashboard snapshot. This applies to
+remaining v12 cards and every v13+ promotion; store verification alone is insufficient.
+
+1. Update `data/web_release_manifest.yaml`: release identity, forbidden outgoing
+   tokens, exact active roster, expected columns, immutable EIR receipt paths/SHAs,
+   and raw command-receipt bindings for merged GPU matrices. Each card uses
+   `selection_policy: max_measured_throughput`; choose measured performance, never
+   a fixed CPU thread tier. Keep quant variants separate and declare the default.
+   Declare carry-forward reasons for speech, legacy or in-flight cards without new
+   receipts; never relabel them as newly measured. Explain thermal/corpus exceptions
+   in `allow_regression_reason`, and explicitly enumerate paused unmeasured cells.
+2. Save the previously published catalog as the regression baseline. Compile to a
+   **staged JSON file** (use repeatable `--card ID` for incremental refreshes):
+
+   ```bash
+   HIP_VISIBLE_DEVICES=-1 nice -n 19 taskset -c 72-79 python3 scripts/dashboard/compile_web_catalog.py \
+     --manifest data/web_release_manifest.yaml --eir-repo "$EIR_REPO" \
+     --catalog "$BASELINE_CATALOG" --out "$STAGED_CATALOG"
+   ```
+
+   `--check` validates an existing catalog; `--dry-run` compiles without writing.
+   The compiler updates receipt-backed matrices, serving facts, summaries and
+   release identity, preserving `levers`, `lever_history_eras` and historical records.
+   It writes only the requested JSON output. Keep `styles.css` and HTML layout
+   untouched. Review release links/prose in staged `index.html` and `README.md`.
+3. Install the same staged catalog bytes into `$WEB_DIR/data/catalog.json` and
+   `$ROOT_WT/dashboard/static/amd-ai-lab/data/catalog.json`. Preserve the protected
+   static files; refresh the scoreboard's lever history through the normal exporter.
+   Before publishing or declaring completion, run:
+
+   ```bash
+   HIP_VISIBLE_DEVICES=-1 nice -n 19 taskset -c 72-79 python3 scripts/dashboard/verify_web_release.py \
+     --manifest data/web_release_manifest.yaml --web-dir "$WEB_DIR" \
+     --root-dir "$ROOT_WT" --eir-repo "$EIR_REPO" \
+     --baseline-catalog "$BASELINE_CATALOG"
+   ```
+
+   Require **exit 0**: no forbidden release tokens or duplicate parentheses, exact
+   roster and no retired cards, receipt-exact numeric cells (including quant variants
+   and prefill), argv-derived drafter truth, byte-identical catalogs, lossless exporter
+   round-trip, bounded headlines, both JavaScript syntax checks, and no unexplained
+   overlapping-cell throughput loss greater than 5%. A slower 48T replacement of a
+   faster 96T measurement fails on performance; a faster 48T replacement is valid.
+   The baseline is mandatory for promotion/refresh completion even though the CLI
+   allows omitting it for read-only inspection of an already published release.
+4. Run `scripts/dashboard/tests/` and `tests/test_dashboard_serving_scoreboard.py`;
+   record verifier output, baseline identity, and test results with the promotion.
+   Publish only after all checks pass. No receipt or missing command facts means no
+   new verified throughput claim; repair the evidence rather than bypassing a gate.
+
 ## What this does not cover
 
 Changing *which* backend a role uses is a topology change, not a kernel freeze. That
