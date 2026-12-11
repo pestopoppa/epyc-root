@@ -28,7 +28,7 @@
       "blocked": 3,
       "handoffs": 9,
       "oldest_advance": "2026-12-08",
-      "open": 241
+      "open": 240
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -1946,33 +1946,42 @@
     "kv-cache-program.md": {
       "archived_closed": 450,
       "blocked": 1,
-      "closed": 554,
-      "closed_in_file": 104,
+      "closed": 555,
+      "closed_in_file": 105,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 10,
-        "churn_7d": 32,
+        "churn_48h": 11,
+        "churn_7d": 33,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 10,
+          "ticked": 11,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 32,
+          "ticked": 33,
           "transferred_folded": 0
         },
-        "closed_48h": 10,
-        "closed_7d": 32,
+        "closed_48h": 11,
+        "closed_7d": 33,
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 4,
         "intake_7d": 9,
-        "open_followup_backed": 17,
+        "open_followup_backed": 16,
         "open_intake_backed": 7,
         "recent_churns": [
+          {
+            "date": "2026-12-11",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "917e3cc18f0b5d9dc85a1ab79a7a723254a051a4",
+            "text": "KVU-16g \u2014 decode-aware prefill budget on llama-server (Sarathi-style), experimental tree. [infer\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-11",
             "dest": null,
@@ -2034,15 +2043,6 @@
             "kind": "ticked",
             "sha": "2d863548fb5ada93009547d5f0fd02407ae0d8e4",
             "text": "[inference] (post-v12 / v13 kernel toolkit) Support asymmetric `q8_0` K + `q4_0` V inside the fu\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-11",
-            "dest": null,
-            "id": "GPU-27B-SKINNY-SPLITK-DETERMINISM-1",
-            "kind": "ticked",
-            "sha": "9910b74dafc4cd484b9d13d7f5503a41f723a78d",
-            "text": "[inference] Make the 27B MI210 skinny Q8 split-K flush (mmq-q8-skinny.cu f32 unsafeAtomicAdd) ru\u2026",
             "window_48h": true
           }
         ],
@@ -2115,7 +2115,7 @@
         ]
       },
       "last_advanced": "2026-12-11",
-      "open": 23,
+      "open": 22,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",

@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-11T21:23:23Z",
-  "head_sha": "f1e0e8893103fbad84e31cb20ad48e8fd8fde89f",
+  "generated_at": "2026-12-11T22:07:16Z",
+  "head_sha": "917e3cc18f0b5d9dc85a1ab79a7a723254a051a4",
   "inflow_summary": {
-    "churn_48h": 40,
-    "churn_7d": 257,
+    "churn_48h": 41,
+    "churn_7d": 258,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 40,
+      "ticked": 41,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 22,
-      "ticked": 229,
+      "ticked": 230,
       "transferred_folded": 6
     },
-    "closed_48h": 40,
-    "closed_7d": 229,
+    "closed_48h": 41,
+    "closed_7d": 230,
     "followup_48h": 2,
     "followup_7d": 8,
     "intake_48h": 23,
@@ -3783,44 +3783,53 @@
       "archived_closed": 450,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 554,
-      "closed_in_file": 104,
-      "dispatchable": 23,
+      "closed": 555,
+      "closed_in_file": 105,
+      "dispatchable": 22,
       "domain": "routing-and-optimization",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 6,
-        "inference_gated": 13,
+        "inference_gated": 12,
         "operator_gated": 5
       },
       "guarded": 0,
       "handoff": "kv-cache-program.md",
       "id": "RTG-58",
       "inflow": {
-        "churn_48h": 10,
-        "churn_7d": 32,
+        "churn_48h": 11,
+        "churn_7d": 33,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 10,
+          "ticked": 11,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 32,
+          "ticked": 33,
           "transferred_folded": 0
         },
-        "closed_48h": 10,
-        "closed_7d": 32,
+        "closed_48h": 11,
+        "closed_7d": 33,
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 4,
         "intake_7d": 9,
-        "open_followup_backed": 17,
+        "open_followup_backed": 16,
         "open_intake_backed": 7,
         "recent_churns": [
+          {
+            "date": "2026-12-11",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "917e3cc18f0b5d9dc85a1ab79a7a723254a051a4",
+            "text": "KVU-16g \u2014 decode-aware prefill budget on llama-server (Sarathi-style), experimental tree. [infer\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-11",
             "dest": null,
@@ -3882,15 +3891,6 @@
             "kind": "ticked",
             "sha": "2d863548fb5ada93009547d5f0fd02407ae0d8e4",
             "text": "[inference] (post-v12 / v13 kernel toolkit) Support asymmetric `q8_0` K + `q4_0` V inside the fu\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-11",
-            "dest": null,
-            "id": "GPU-27B-SKINNY-SPLITK-DETERMINISM-1",
-            "kind": "ticked",
-            "sha": "9910b74dafc4cd484b9d13d7f5503a41f723a78d",
-            "text": "[inference] Make the 27B MI210 skinny Q8 split-K flush (mmq-q8-skinny.cu f32 unsafeAtomicAdd) ru\u2026",
             "window_48h": true
           }
         ],
@@ -3964,7 +3964,7 @@
       },
       "last_advanced": "2026-12-11",
       "next_action": "Run KPF-PRESSURE-RESTORE-27B-PEER-GATE & KPF-P1-REBASE-C23 (KPF-TOKENCAKE-OFFLOAD-1 merged & closed)",
-      "open": 24,
+      "open": 23,
       "priority": 0.9643,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep HSF-5P-NEXT-PROFILE-2: missing launcher: stopped 23:29:54Z rc1 by the ws58 ",
