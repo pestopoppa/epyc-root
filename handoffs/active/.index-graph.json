@@ -188,29 +188,29 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-11T10:37:04Z",
-  "head_sha": "cc51140a7a0028cb97204beb54371bd61cec8393",
+  "generated_at": "2026-12-11T14:38:09Z",
+  "head_sha": "ab0a6723cb3b3344fb5ae3bde108e387e541abbf",
   "inflow_summary": {
-    "churn_48h": 34,
-    "churn_7d": 275,
+    "churn_48h": 26,
+    "churn_7d": 262,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 34,
+      "ticked": 26,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
-      "removed_declined": 25,
-      "ticked": 244,
+      "removed_declined": 24,
+      "ticked": 232,
       "transferred_folded": 6
     },
-    "closed_48h": 34,
-    "closed_7d": 244,
+    "closed_48h": 26,
+    "closed_7d": 232,
     "followup_48h": 1,
-    "followup_7d": 36,
+    "followup_7d": 7,
     "intake_48h": 13,
-    "intake_7d": 116,
+    "intake_7d": 104,
     "retired_churn_48h": [],
     "retired_churn_7d": []
   },
@@ -255,7 +255,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
-        "intake_7d": 4,
+        "intake_7d": 2,
         "open_followup_backed": 19,
         "open_intake_backed": 10,
         "recent_churns": [
@@ -352,31 +352,6 @@
             "title": "[inference] Forward-port llama.cpp PR #33702 (merge `a105b1924`; the MTP eh_proj input becomes o\u2026",
             "ts": "2026-12-06T18:47:49+00:00",
             "via": "research-intake 2026-12-05/06: Stage 4 filing of the app",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-04",
-            "id": "QWEN4-35B-MI210-CPU-BRINGUP-AND-KLD-1",
-            "intakes": [
-              "intake-3434",
-              "intake-3432"
-            ],
-            "title": "[inference] Bring up Qwen4-35B-A3B on the `QWEN4-35B-SYNC-ORACLE-1` build: MI210 `Q8_0` (59.4 GB\u2026",
-            "ts": "2026-12-04T12:39:29+00:00",
-            "via": "research-intake(dec04-2026): Qwen4-35B-A3B top priority ",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-04",
-            "id": "QWEN4-35B-SYNC-ORACLE-1",
-            "intakes": [
-              "intake-3504",
-              "intake-3503",
-              "intake-3492"
-            ],
-            "title": "[non-inference] Sync the Qwen4-35B-A3B load path onto an experimental epyc-llama branch off `pro\u2026",
-            "ts": "2026-12-04T12:39:29+00:00",
-            "via": "research-intake(dec04-2026): Qwen4-35B-A3B top priority ",
             "window_48h": false
           }
         ]
@@ -509,7 +484,7 @@
       "id": "EVL-10",
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 4,
+        "churn_7d": 3,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -519,15 +494,15 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 4,
+        "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
-        "intake_7d": 2,
+        "intake_7d": 1,
         "open_followup_backed": 19,
         "open_intake_backed": 6,
         "recent_churns": [
@@ -557,15 +532,6 @@
             "sha": "b4fad5ed9cdf5df65ae413059bd0b3ec158a3bfe",
             "text": "[non-inference] Adopt MemT eval_v2.py's dswap/dzero (warn_mode_bias) memory-specificity check in\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-04",
-            "dest": null,
-            "id": "MEMRL-RAW-LOG-HYBRID-FTS5-AND-MEME-EVAL-1",
-            "kind": "ticked",
-            "sha": "43f7142e3661d5d62a762499e3191707e9defd46",
-            "text": "[non-inference] Build a hybrid SQLite FTS5 + dense + reranker raw-log retrieval baseline on `str\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -578,19 +544,6 @@
             "ts": "2026-12-10T19:08:53+00:00",
             "via": "research(intake): Dec 10 morning brief Stages 1-4 (intak",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-04",
-            "id": "MEMRL-RAW-LOG-HYBRID-FTS5-AND-MEME-EVAL-1",
-            "intakes": [
-              "intake-3510",
-              "intake-3501",
-              "intake-3500"
-            ],
-            "title": "[non-inference] Build a hybrid SQLite FTS5 + dense + reranker raw-log retrieval baseline on `str\u2026",
-            "ts": "2026-12-04T12:39:29+00:00",
-            "via": "research-intake(dec04-2026): Qwen4-35B-A3B top priority ",
-            "window_48h": false
           }
         ]
       },
@@ -635,26 +588,26 @@
       "handoff": "eval-tower-program.md",
       "id": "EVL-14",
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 14,
+        "churn_48h": 1,
+        "churn_7d": 13,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 13,
+          "ticked": 12,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 13,
+        "closed_48h": 1,
+        "closed_7d": 12,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
-        "intake_7d": 8,
+        "intake_7d": 7,
         "open_followup_backed": 17,
         "open_intake_backed": 6,
         "recent_churns": [
@@ -674,7 +627,7 @@
             "kind": "ticked",
             "sha": "0a209f3d81f9c610235a0243cd304c13aec0f527",
             "text": "[non-inference] Extend scripts/autopilot/skill_efficacy_paired_ab.py with EvoSkillQA's partition\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-09",
@@ -683,7 +636,7 @@
             "kind": "ticked",
             "sha": "0a209f3d81f9c610235a0243cd304c13aec0f527",
             "text": "[non-inference] Codify the MemDelta + LongMemEval controlled memory-evaluation baseline matrix v\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-08",
@@ -822,7 +775,7 @@
       "id": "INF-06",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 4,
+        "churn_7d": 3,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -832,11 +785,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 3,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 3,
+        "closed_7d": 2,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -869,15 +822,6 @@
             "kind": "ticked",
             "sha": "903879d0296054f182bddef52fc4dfb2ecc0976f",
             "text": "[non-inference] Replay retained AutoKernel chain histories offline to measure how often SKS-styl\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-04",
-            "dest": null,
-            "id": "DFLASH2-DRAFT-FLOOR-FUSE",
-            "kind": "ticked",
-            "sha": "965b720552763816657b7ee1d3c395a24703d8d1",
-            "text": "[inference] Cut the 27B DFlash2 drafter's tiny-kernel floor (488 of 560 dispatches per round und\u2026",
             "window_48h": false
           }
         ],
@@ -1003,7 +947,7 @@
       "id": "INF-50",
       "inflow": {
         "churn_48h": 3,
-        "churn_7d": 34,
+        "churn_7d": 32,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1013,15 +957,15 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 6,
-          "ticked": 23,
+          "ticked": 21,
           "transferred_folded": 5
         },
         "closed_48h": 3,
-        "closed_7d": 23,
+        "closed_7d": 21,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 3,
-        "intake_7d": 20,
+        "intake_7d": 19,
         "open_followup_backed": 0,
         "open_intake_backed": 1,
         "recent_churns": [
@@ -1194,27 +1138,27 @@
       "archived_closed": 138,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 157,
-      "closed_in_file": 19,
-      "dispatchable": 26,
+      "closed": 158,
+      "closed_in_file": 20,
+      "dispatchable": 25,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 13,
-        "inference_gated": 8,
+        "inference_gated": 7,
         "operator_gated": 5
       },
       "guarded": 0,
       "handoff": "long-context-program.md",
       "id": "INF-59",
       "inflow": {
-        "churn_48h": 4,
+        "churn_48h": 2,
         "churn_7d": 13,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1223,13 +1167,13 @@
           "ticked": 12,
           "transferred_folded": 1
         },
-        "closed_48h": 4,
+        "closed_48h": 2,
         "closed_7d": 12,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 9,
-        "open_followup_backed": 23,
+        "open_followup_backed": 22,
         "open_intake_backed": 3,
         "recent_churns": [
           {
@@ -1257,7 +1201,7 @@
             "kind": "ticked",
             "sha": "a23cf4acd3d98630cff101785c350739c6212283",
             "text": "[non-inference] Run a zero-champion-contact Zen 5 offline KV frontier and semantic page-mean INT\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-09",
@@ -1266,7 +1210,7 @@
             "kind": "ticked",
             "sha": "4f402f87ef6f0bedd96bce247fc62504261751c6",
             "text": "[non-inference] Add a key-token KLD subset (CalKV long-context-dependent tokens) and a 4-rung co\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-08",
@@ -1356,7 +1300,7 @@
       },
       "last_advanced": "2026-12-11",
       "next_action": "Run YARN-NATIVE-WINDOW-GATE; then the REPL-EMB-A7 file + bounded-read probe (harness-program.md); \u2265256k YaRN parked until C8-1",
-      "open": 26,
+      "open": 25,
       "priority": 0.4643,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): YARN-E2 \u2014 (conditional on E1 passing) a stack-change package for an on-demand long-context",
@@ -1398,7 +1342,7 @@
       "id": "INF-65",
       "inflow": {
         "churn_48h": 3,
-        "churn_7d": 20,
+        "churn_7d": 18,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1408,11 +1352,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 20,
+          "ticked": 18,
           "transferred_folded": 0
         },
         "closed_48h": 3,
-        "closed_7d": 20,
+        "closed_7d": 18,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 2,
@@ -1632,7 +1576,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
-        "intake_7d": 8,
+        "intake_7d": 7,
         "open_followup_backed": 4,
         "open_intake_backed": 0,
         "recent_churns": [
@@ -1806,7 +1750,7 @@
       "id": "INF-77",
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 8,
+        "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1815,7 +1759,7 @@
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 1,
+          "removed_declined": 0,
           "ticked": 7,
           "transferred_folded": 0
         },
@@ -1890,15 +1834,6 @@
             "sha": "41b3f79c04dd2336bf43efeaa0d12848a745f23c",
             "text": "DS41-KV.1 \u2014 Compressed-plane KV type A/B on the DS41 port (intake-2116#record, intake-2122#recor\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-04",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "a30af9a6fc83aec3c6929e054e2acd24b6407a44",
-            "text": "DS41-CONF.1 \u2014 DSpark confidence-head reliability probe (intake-2116#record, intake-2116#record).\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -1958,7 +1893,7 @@
       "id": "INF-79",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 12,
+        "churn_7d": 11,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1968,11 +1903,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 11,
+          "ticked": 10,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 11,
+        "closed_7d": 10,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -2314,7 +2249,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
-        "intake_7d": 8,
+        "intake_7d": 6,
         "open_followup_backed": 8,
         "open_intake_backed": 1,
         "recent_churns": [
@@ -2571,7 +2506,7 @@
         "closed_48h": 0,
         "closed_7d": 4,
         "followup_48h": 0,
-        "followup_7d": 30,
+        "followup_7d": 1,
         "intake_48h": 0,
         "intake_7d": 0,
         "open_followup_backed": 26,
@@ -2622,42 +2557,6 @@
             "title": "[inference] Run paired `P-UPSTREAM-CPU-1` unmodified-upstream CPU baseline (`origin/master@0a590\u2026",
             "ts": "2026-12-08T22:23:17+00:00",
             "via": "docs(strategy): file Fable 5.2 sparring review, 195-flag",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-04",
-            "id": null,
-            "intakes": [],
-            "title": "AMD-UP-0 \u2014 coordinator: establish current source refs, check existing handoff overlap, allocate \u2026",
-            "ts": "2026-12-04T14:17:44+00:00",
-            "via": "handoffs(INF-88): AMD upstream contribution handoff, ind",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-04",
-            "id": null,
-            "intakes": [],
-            "title": "AMD-UP-1 \u2014 CPU / llama.cpp: inventory separable CPU contributions from C27-r7 and earlier accept\u2026",
-            "ts": "2026-12-04T14:17:44+00:00",
-            "via": "handoffs(INF-88): AMD upstream contribution handoff, ind",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-04",
-            "id": null,
-            "intakes": [],
-            "title": "AMD-UP-2 \u2014 HIP / llama.cpp / AITER: inventory accepted MI210 improvements from C27-r20 and earli\u2026",
-            "ts": "2026-12-04T14:17:44+00:00",
-            "via": "handoffs(INF-88): AMD upstream contribution handoff, ind",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-04",
-            "id": null,
-            "intakes": [],
-            "title": "AMD-UP-3 \u2014 library / runtime / compiler scout: inspect current CK, hipBLASLt, ROCm Systems, Trit\u2026",
-            "ts": "2026-12-04T14:17:44+00:00",
-            "via": "handoffs(INF-88): AMD upstream contribution handoff, ind",
             "window_48h": false
           }
         ],
@@ -3070,26 +2969,26 @@
       "handoff": "context-and-token-economy.md",
       "id": "RTG-08",
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 4,
+        "churn_48h": 1,
+        "churn_7d": 3,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 3,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 4,
+        "closed_48h": 1,
+        "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
-        "intake_7d": 4,
+        "intake_7d": 3,
         "open_followup_backed": 23,
         "open_intake_backed": 11,
         "recent_churns": [
@@ -3109,7 +3008,7 @@
             "kind": "ticked",
             "sha": "8ce444d7efd46e3f7805cd57447f907f1f37fcc0",
             "text": "[non-inference] Prototype and replay Context Bookmarking typed recoverable pointers + single loa\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-07",
@@ -3118,15 +3017,6 @@
             "kind": "ticked",
             "sha": "903879d0296054f182bddef52fc4dfb2ecc0976f",
             "text": "[non-inference] Perform a read-only static inventory of CLAUDE.md, AGENTS.md, and .claude/skills\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-04",
-            "dest": null,
-            "id": "HARNESS-COST-LEDGER-AND-TOOLCAP-AB-1",
-            "kind": "ticked",
-            "sha": "43f7142e3661d5d62a762499e3191707e9defd46",
-            "text": "[non-inference] Add a per-task harness cost ledger (prompt, tool-output and reasoning tokens) an\u2026",
             "window_48h": false
           }
         ],
@@ -3157,18 +3047,6 @@
             "title": "[non-inference] Perform a read-only static inventory of CLAUDE.md, AGENTS.md, and .claude/skills\u2026",
             "ts": "2026-12-07T10:01:30+00:00",
             "via": "research-intake 2026-12-07 (Dec 7 brief): Stage 4 filing",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-04",
-            "id": "HARNESS-COST-LEDGER-AND-TOOLCAP-AB-1",
-            "intakes": [
-              "intake-3491",
-              "intake-3458"
-            ],
-            "title": "[non-inference] Add a per-task harness cost ledger (prompt, tool-output and reasoning tokens) an\u2026",
-            "ts": "2026-12-04T12:39:29+00:00",
-            "via": "research-intake(dec04-2026): Qwen4-35B-A3B top priority ",
             "window_48h": false
           }
         ]
@@ -3215,7 +3093,7 @@
       "id": "RTG-09",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 6,
+        "churn_7d": 5,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3225,15 +3103,15 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 3,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 3,
+        "closed_7d": 2,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
-        "intake_7d": 2,
+        "intake_7d": 1,
         "open_followup_backed": 33,
         "open_intake_backed": 12,
         "recent_churns": [
@@ -3281,15 +3159,6 @@
             "sha": "97312d9097f4b082d1918ca8a34776c705b68c84",
             "text": "Collect over ~1000+ requests \u2014 FROZEN under the 2026-06-12 routing-expansion guard. Reopen only \u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-04",
-            "dest": null,
-            "id": "ROUTING-EMEANS-SPHERICAL-AB-1",
-            "kind": "ticked",
-            "sha": "43f7142e3661d5d62a762499e3191707e9defd46",
-            "text": "[non-inference] Offline A/B standalone spherical `NumpyEmeans` (`intake-3441`: faiss `contrib/e_\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -3301,18 +3170,6 @@
             "title": "[non-inference] Add RouteMatrix's training-selected best-single-model and share-preserving shuff\u2026",
             "ts": "2026-12-08T10:21:46+00:00",
             "via": "research-intake(dec8-2026): Stage 4 filing \u2014 24 boxes/br",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-04",
-            "id": "ROUTING-EMEANS-SPHERICAL-AB-1",
-            "intakes": [
-              "intake-3441",
-              "intake-3271"
-            ],
-            "title": "[non-inference] Offline A/B standalone spherical `NumpyEmeans` (`intake-3441`: faiss `contrib/e_\u2026",
-            "ts": "2026-12-04T12:39:29+00:00",
-            "via": "research-intake(dec04-2026): Qwen4-35B-A3B top priority ",
             "window_48h": false
           }
         ]
@@ -3501,7 +3358,7 @@
       "id": "RTG-22",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 24,
+        "churn_7d": 23,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3511,11 +3368,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 5,
-          "ticked": 19,
+          "ticked": 18,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 19,
+        "closed_7d": 18,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -3837,7 +3694,7 @@
       "id": "RTG-36",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 4,
+        "churn_7d": 3,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3847,15 +3704,15 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 4,
+        "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
-        "intake_7d": 2,
+        "intake_7d": 0,
         "open_followup_backed": 18,
         "open_intake_backed": 1,
         "recent_churns": [
@@ -3885,42 +3742,10 @@
             "sha": "ac741135a194159fe2d8d35b89c880582b6dd736",
             "text": "[non-inference] Author (do not apply) the Qwen3.6-35B-A3B-MTP-Q8_0 -> Qwen4-35B-A3B lineup swap \u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-04",
-            "dest": null,
-            "id": "SEC-ART-4-QWEN4-TOKEN-PARSER-GATE-1",
-            "kind": "ticked",
-            "sha": "43f7142e3661d5d62a762499e3191707e9defd46",
-            "text": "[non-inference] Extend `scripts/utils/gguf_security_gate.py` (template analysis `L2791`, verdict\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
-        "recent_intakes": [
-          {
-            "date": "2026-12-04",
-            "id": "SEC-ART-4-QWEN4-TOKEN-PARSER-GATE-1",
-            "intakes": [
-              "intake-3505",
-              "intake-3493",
-              "intake-3472"
-            ],
-            "title": "[non-inference] Extend `scripts/utils/gguf_security_gate.py` (template analysis `L2791`, verdict\u2026",
-            "ts": "2026-12-04T12:39:29+00:00",
-            "via": "research-intake(dec04-2026): Qwen4-35B-A3B top priority ",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-04",
-            "id": "QWEN4-35B-LINEUP-SWAP-PACKAGE-1",
-            "intakes": [],
-            "title": "[non-inference] Author (do not apply) the Qwen3.6-35B-A3B-MTP-Q8_0 -> Qwen4-35B-A3B lineup swap \u2026",
-            "ts": "2026-12-04T12:39:29+00:00",
-            "via": "research-intake(dec04-2026): Qwen4-35B-A3B top priority ",
-            "window_48h": false
-          }
-        ]
+        "recent_intakes": []
       },
       "last_advanced": "2026-12-08",
       "next_action": "Recompile stack_priors (OP-72) & reload for SCG-PRIORS-WARM-b; finish DRAFT-SEL-2; run SSU-F16 & SEC-ART-POST-f/d",
@@ -3963,12 +3788,12 @@
       "handoff": "kv-cache-program.md",
       "id": "RTG-58",
       "inflow": {
-        "churn_48h": 7,
+        "churn_48h": 5,
         "churn_7d": 27,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3977,7 +3802,7 @@
           "ticked": 27,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
+        "closed_48h": 5,
         "closed_7d": 27,
         "followup_48h": 1,
         "followup_7d": 1,
@@ -4038,7 +3863,7 @@
             "kind": "ticked",
             "sha": "9f5226793343bf88289ce2c57e634e63951f8d06",
             "text": "[non-inference] On an experimental branch off fdfabc802 (preserving frozen v12), adapt PR #28302\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-09",
@@ -4047,7 +3872,7 @@
             "kind": "ticked",
             "sha": "0a209f3d81f9c610235a0243cd304c13aec0f527",
             "text": "[non-inference] Run an offline attention-only (non-GDN) selector comparison inside KPF-62 benchm\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-09",
@@ -4159,12 +3984,12 @@
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 6,
+        "churn_48h": 5,
         "churn_7d": 23,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -4173,7 +3998,7 @@
           "ticked": 22,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
+        "closed_48h": 5,
         "closed_7d": 22,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -4234,7 +4059,7 @@
             "kind": "ticked",
             "sha": "d9f2836a3b5a2567d977e873579a44c96f9c5930",
             "text": "[non-inference] Run a zero-decode offline census over archived Qwen4-35B-A3B (Q4_K_M vs Q8_0) an\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-09",
