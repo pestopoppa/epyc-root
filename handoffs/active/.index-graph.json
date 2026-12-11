@@ -188,28 +188,28 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-11T07:40:30Z",
-  "head_sha": "58f40c6eedaa5824324dc2cf4d1fac0f4d5f15b4",
+  "generated_at": "2026-12-11T10:19:08Z",
+  "head_sha": "c887004f4e4e6382a29effad82190f434dd7ee1f",
   "inflow_summary": {
-    "churn_48h": 38,
-    "churn_7d": 278,
+    "churn_48h": 33,
+    "churn_7d": 274,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 38,
+      "ticked": 33,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
-      "removed_declined": 26,
-      "ticked": 246,
+      "removed_declined": 25,
+      "ticked": 243,
       "transferred_folded": 6
     },
-    "closed_48h": 38,
-    "closed_7d": 246,
+    "closed_48h": 33,
+    "closed_7d": 243,
     "followup_48h": 1,
     "followup_7d": 36,
-    "intake_48h": 25,
+    "intake_48h": 13,
     "intake_7d": 116,
     "retired_churn_48h": [],
     "retired_churn_7d": []
@@ -653,7 +653,7 @@
         "closed_7d": 13,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 3,
+        "intake_48h": 1,
         "intake_7d": 8,
         "open_followup_backed": 17,
         "open_intake_backed": 6,
@@ -749,7 +749,7 @@
             "title": "[non-inference] Extend scripts/autopilot/skill_efficacy_paired_ab.py with EvoSkillQA's partition\u2026",
             "ts": "2026-12-09T10:13:27+00:00",
             "via": "handoffs(intake): Dec 9 morning brief Stage 4 filing (12",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-09",
@@ -758,7 +758,7 @@
             "title": "[non-inference] Codify the MemDelta + LongMemEval controlled memory-evaluation baseline matrix v\u2026",
             "ts": "2026-12-09T10:13:27+00:00",
             "via": "handoffs(intake): Dec 9 morning brief Stage 4 filing (12",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-08",
@@ -1003,7 +1003,7 @@
       "id": "INF-50",
       "inflow": {
         "churn_48h": 3,
-        "churn_7d": 37,
+        "churn_7d": 34,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1012,12 +1012,12 @@
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 7,
-          "ticked": 25,
+          "removed_declined": 6,
+          "ticked": 23,
           "transferred_folded": 5
         },
         "closed_48h": 3,
-        "closed_7d": 25,
+        "closed_7d": 23,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 3,
@@ -1194,14 +1194,14 @@
       "archived_closed": 138,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 156,
-      "closed_in_file": 18,
-      "dispatchable": 27,
+      "closed": 157,
+      "closed_in_file": 19,
+      "dispatchable": 26,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
-        "dep_blocked": 14,
+        "dep_blocked": 13,
         "inference_gated": 8,
         "operator_gated": 5
       },
@@ -1227,9 +1227,9 @@
         "closed_7d": 11,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 3,
+        "intake_48h": 1,
         "intake_7d": 9,
-        "open_followup_backed": 24,
+        "open_followup_backed": 23,
         "open_intake_backed": 3,
         "recent_churns": [
           {
@@ -1323,7 +1323,7 @@
             "title": "[non-inference] Run a zero-champion-contact Zen 5 offline KV frontier and semantic page-mean INT\u2026",
             "ts": "2026-12-09T10:13:27+00:00",
             "via": "handoffs(intake): Dec 9 morning brief Stage 4 filing (12",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-09",
@@ -1332,7 +1332,7 @@
             "title": "[non-inference] Add a key-token KLD subset (CalKV long-context-dependent tokens) and a 4-rung co\u2026",
             "ts": "2026-12-09T10:13:27+00:00",
             "via": "handoffs(intake): Dec 9 morning brief Stage 4 filing (12",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-08",
@@ -1356,7 +1356,7 @@
       },
       "last_advanced": "2026-12-10",
       "next_action": "Run YARN-NATIVE-WINDOW-GATE; then the REPL-EMB-A7 file + bounded-read probe (harness-program.md); \u2265256k YaRN parked until C8-1",
-      "open": 27,
+      "open": 26,
       "priority": 0.4643,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): YARN-E2 \u2014 (conditional on E1 passing) a stack-change package for an on-demand long-context",
@@ -1415,7 +1415,7 @@
         "closed_7d": 20,
         "followup_48h": 0,
         "followup_7d": 3,
-        "intake_48h": 3,
+        "intake_48h": 2,
         "intake_7d": 14,
         "open_followup_backed": 6,
         "open_intake_backed": 2,
@@ -1548,7 +1548,7 @@
             "title": "[inference] Post-v12 only (after fdfabc802 v12 promotion): profile qwen4-hc-mfma-w39.cuh on MI21\u2026",
             "ts": "2026-12-09T10:13:27+00:00",
             "via": "handoffs(intake): Dec 9 morning brief Stage 4 filing (12",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-08",
@@ -1613,29 +1613,38 @@
       "handoff": "cpu-decode-roofline-program.md",
       "id": "INF-70",
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 8,
+        "churn_48h": 2,
+        "churn_7d": 9,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 7,
+        "closed_48h": 2,
+        "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 2,
+        "intake_48h": 0,
         "intake_7d": 8,
         "open_followup_backed": 4,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-11",
+            "dest": null,
+            "id": "CPU-FA-QUANT-ASYM-PREFILL-33664-1",
+            "kind": "ticked",
+            "sha": "c887004f4e4e6382a29effad82190f434dd7ee1f",
+            "text": "[inference] Post-v12 only (after fdfabc802 v12 promotion): adapt upstream PR #33664 tiled CPU fl\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-11",
             "dest": null,
@@ -1698,15 +1707,6 @@
             "sha": "ca2b2c1ad33caa85884710268644ab750be646cd",
             "text": "[inference] Build and run a full-logit hash determinism probe on an experimental CPU build (neve\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-06",
-            "dest": null,
-            "id": "CPU-Q8-BATCH-THREAD-BYTE-EXACT-1",
-            "kind": "ticked",
-            "sha": "036eb47e7667e8d7b5f882b7f2891e9076205b14",
-            "text": "[non-inference] Add a test that byte-compares the fork's Q8_0 mul_mat output per row and token a\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -1718,7 +1718,7 @@
             "title": "[inference] Post-v12 only (after fdfabc802 v12 promotion): benchmark existing OPT-229 (GGML_CPU_\u2026",
             "ts": "2026-12-09T10:13:27+00:00",
             "via": "handoffs(intake): Dec 9 morning brief Stage 4 filing (12",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-09",
@@ -1727,7 +1727,7 @@
             "title": "[inference] Post-v12 only (after fdfabc802 v12 promotion): adapt upstream PR #33664 tiled CPU fl\u2026",
             "ts": "2026-12-09T10:13:27+00:00",
             "via": "handoffs(intake): Dec 9 morning brief Stage 4 filing (12",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-07",
@@ -1806,7 +1806,7 @@
       "id": "INF-77",
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 10,
+        "churn_7d": 8,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1816,11 +1816,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 9,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 9,
+        "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -1957,12 +1957,12 @@
       "handoff": "speech-and-multimodal.md",
       "id": "INF-79",
       "inflow": {
-        "churn_48h": 3,
+        "churn_48h": 0,
         "churn_7d": 12,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1971,7 +1971,7 @@
           "ticked": 11,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
+        "closed_48h": 0,
         "closed_7d": 11,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -1987,7 +1987,7 @@
             "kind": "ticked",
             "sha": "d12a13d269704d598d847d7156a2340458da2c03",
             "text": "CS-8.STT2 \u2014 build the candidate STT runners CPU-first in experimental directories (never inside \u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-09",
@@ -1996,7 +1996,7 @@
             "kind": "ticked",
             "sha": "d12a13d269704d598d847d7156a2340458da2c03",
             "text": "CS-8.STT3 \u2014 whisper parity gate for the multi-family runners before any of their whisper numbers\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-09",
@@ -2005,7 +2005,7 @@
             "kind": "ticked",
             "sha": "88a8d96e2bfcee3796ed6a4d0a62b6eb9be6c262",
             "text": "CS-26.LID1 \u2014 language-ID router comparison for per-language routing (report only), pre-declared \u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-09",
@@ -2125,7 +2125,7 @@
         "closed_7d": 17,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 2,
+        "intake_48h": 1,
         "intake_7d": 8,
         "open_followup_backed": 6,
         "open_intake_backed": 3,
@@ -2221,7 +2221,7 @@
             "title": "[non-inference] Port PR #34170's MUL_MAT_IQ_EXACT regression test (adapted to our test-backend-o\u2026",
             "ts": "2026-12-09T10:13:27+00:00",
             "via": "handoffs(intake): Dec 9 morning brief Stage 4 filing (12",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-08",
@@ -3088,7 +3088,7 @@
         "closed_7d": 4,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 2,
+        "intake_48h": 1,
         "intake_7d": 4,
         "open_followup_backed": 23,
         "open_intake_backed": 11,
@@ -3148,7 +3148,7 @@
             "title": "[non-inference] Prototype and replay Context Bookmarking typed recoverable pointers + single loa\u2026",
             "ts": "2026-12-09T10:13:27+00:00",
             "via": "handoffs(intake): Dec 9 morning brief Stage 4 filing (12",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-07",
@@ -3963,12 +3963,12 @@
       "handoff": "kv-cache-program.md",
       "id": "RTG-58",
       "inflow": {
-        "churn_48h": 8,
+        "churn_48h": 7,
         "churn_7d": 27,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 8,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3977,11 +3977,11 @@
           "ticked": 27,
           "transferred_folded": 0
         },
-        "closed_48h": 8,
+        "closed_48h": 7,
         "closed_7d": 27,
         "followup_48h": 1,
         "followup_7d": 1,
-        "intake_48h": 4,
+        "intake_48h": 2,
         "intake_7d": 7,
         "open_followup_backed": 20,
         "open_intake_backed": 7,
@@ -4056,7 +4056,7 @@
             "kind": "ticked",
             "sha": "c241f4b123df451ec3ebec8a70b4b1bcfb36a1f1",
             "text": "KVU-12 \u2014 np \u00d7 ctx on CPU (TB-6 successor, Flash-Next) only if needed. [inference] The operator s\u2026",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -4096,7 +4096,7 @@
             "title": "[non-inference] On an experimental branch off fdfabc802 (preserving frozen v12), adapt PR #28302\u2026",
             "ts": "2026-12-09T10:13:27+00:00",
             "via": "handoffs(intake): Dec 9 morning brief Stage 4 filing (12",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-09",
@@ -4105,7 +4105,7 @@
             "title": "[non-inference] Run an offline attention-only (non-GDN) selector comparison inside KPF-62 benchm\u2026",
             "ts": "2026-12-09T10:13:27+00:00",
             "via": "handoffs(intake): Dec 9 morning brief Stage 4 filing (12",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-07",
@@ -4159,12 +4159,12 @@
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 8,
+        "churn_48h": 6,
         "churn_7d": 23,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 8,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -4173,11 +4173,11 @@
           "ticked": 22,
           "transferred_folded": 0
         },
-        "closed_48h": 8,
+        "closed_48h": 6,
         "closed_7d": 22,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 2,
+        "intake_48h": 1,
         "intake_7d": 10,
         "open_followup_backed": 62,
         "open_intake_backed": 14,
@@ -4243,7 +4243,7 @@
             "kind": "ticked",
             "sha": "7a323fce60e73bc9e11d121db150a066b4acd0b6",
             "text": "HS-TD-2 \u2014 Per-turn self-check (noul). [inference] Ask whether the turn satisfied the task before\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-09",
@@ -4252,7 +4252,7 @@
             "kind": "ticked",
             "sha": "2ee1d500025e2bb396040308ce625767dfdd36c8",
             "text": "REPL-EMB-R5 - re-calibrate every similarity threshold tuned on BGE cosines. [inference] First me\u2026",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -4273,7 +4273,7 @@
             "title": "[non-inference] Run a zero-decode offline census over archived Qwen4-35B-A3B (Q4_K_M vs Q8_0) an\u2026",
             "ts": "2026-12-09T10:13:27+00:00",
             "via": "handoffs(intake): Dec 9 morning brief Stage 4 filing (12",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-07",
