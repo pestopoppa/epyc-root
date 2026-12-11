@@ -1950,22 +1950,22 @@
       "closed_in_file": 105,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 11,
-        "churn_7d": 33,
+        "churn_48h": 12,
+        "churn_7d": 34,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 11,
+          "ticked": 12,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 33,
+          "ticked": 34,
           "transferred_folded": 0
         },
-        "closed_48h": 11,
-        "closed_7d": 33,
+        "closed_48h": 12,
+        "closed_7d": 34,
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 4,
@@ -1973,6 +1973,15 @@
         "open_followup_backed": 16,
         "open_intake_backed": 7,
         "recent_churns": [
+          {
+            "date": "2026-12-11",
+            "dest": null,
+            "id": "KPF-PRESSURE-RESTORE-27B-PEER-GATE",
+            "kind": "ticked",
+            "sha": "b1f6c94f140d3f7b1e4aa2bf0de82bbb65e4f8b0",
+            "text": "[inference] Compare isolated C22 idle-cache recovery with the incumbent on the 27B MI210 unified\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-11",
             "dest": null,
@@ -2034,15 +2043,6 @@
             "kind": "ticked",
             "sha": "35952ad970d59e6e0c866346bb5b913bbe11e908",
             "text": "V11-FA-8 \u2014 GPU sibling of the CPU-FA-VKQ probe: does the MMA kernel's half-staged VKQ partial ov\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-11",
-            "dest": null,
-            "id": "MI210-QSA-Q4V-KV-1",
-            "kind": "ticked",
-            "sha": "2d863548fb5ada93009547d5f0fd02407ae0d8e4",
-            "text": "[inference] (post-v12 / v13 kernel toolkit) Support asymmetric `q8_0` K + `q4_0` V inside the fu\u2026",
             "window_48h": true
           }
         ],

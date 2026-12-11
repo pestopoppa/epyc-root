@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-11T22:07:16Z",
-  "head_sha": "917e3cc18f0b5d9dc85a1ab79a7a723254a051a4",
+  "generated_at": "2026-12-11T22:29:39Z",
+  "head_sha": "b1f6c94f140d3f7b1e4aa2bf0de82bbb65e4f8b0",
   "inflow_summary": {
-    "churn_48h": 41,
-    "churn_7d": 258,
+    "churn_48h": 42,
+    "churn_7d": 259,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 41,
+      "ticked": 42,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 22,
-      "ticked": 230,
+      "ticked": 231,
       "transferred_folded": 6
     },
-    "closed_48h": 41,
-    "closed_7d": 230,
+    "closed_48h": 42,
+    "closed_7d": 231,
     "followup_48h": 2,
     "followup_7d": 8,
     "intake_48h": 23,
@@ -3798,22 +3798,22 @@
       "handoff": "kv-cache-program.md",
       "id": "RTG-58",
       "inflow": {
-        "churn_48h": 11,
-        "churn_7d": 33,
+        "churn_48h": 12,
+        "churn_7d": 34,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 11,
+          "ticked": 12,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 33,
+          "ticked": 34,
           "transferred_folded": 0
         },
-        "closed_48h": 11,
-        "closed_7d": 33,
+        "closed_48h": 12,
+        "closed_7d": 34,
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 4,
@@ -3821,6 +3821,15 @@
         "open_followup_backed": 16,
         "open_intake_backed": 7,
         "recent_churns": [
+          {
+            "date": "2026-12-11",
+            "dest": null,
+            "id": "KPF-PRESSURE-RESTORE-27B-PEER-GATE",
+            "kind": "ticked",
+            "sha": "b1f6c94f140d3f7b1e4aa2bf0de82bbb65e4f8b0",
+            "text": "[inference] Compare isolated C22 idle-cache recovery with the incumbent on the 27B MI210 unified\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-11",
             "dest": null,
@@ -3882,15 +3891,6 @@
             "kind": "ticked",
             "sha": "35952ad970d59e6e0c866346bb5b913bbe11e908",
             "text": "V11-FA-8 \u2014 GPU sibling of the CPU-FA-VKQ probe: does the MMA kernel's half-staged VKQ partial ov\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-11",
-            "dest": null,
-            "id": "MI210-QSA-Q4V-KV-1",
-            "kind": "ticked",
-            "sha": "2d863548fb5ada93009547d5f0fd02407ae0d8e4",
-            "text": "[inference] (post-v12 / v13 kernel toolkit) Support asymmetric `q8_0` K + `q4_0` V inside the fu\u2026",
             "window_48h": true
           }
         ],
