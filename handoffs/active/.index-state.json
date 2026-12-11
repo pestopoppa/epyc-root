@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-03",
-      "open": 153
+      "open": 152
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -1005,7 +1005,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 8,
+        "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1015,11 +1015,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 7,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 7,
+        "closed_7d": 6,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -1088,15 +1088,6 @@
             "kind": "ticked",
             "sha": "036eb47e7667e8d7b5f882b7f2891e9076205b14",
             "text": "[non-inference] Add a test that byte-compares the fork's Q8_0 mul_mat output per row and token a\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-04",
-            "dest": null,
-            "id": "DS41-VERIFY-2-CPU-MXFP4-NUMA-1",
-            "kind": "ticked",
-            "sha": "f82514e25ed30e518dd13d23f4b58174207ac1ac",
-            "text": "[non-inference] Audit and harden exact CPU DS41F verification paths (`epyc-llama@32a68f07a`): (1\u2026",
             "window_48h": false
           }
         ],
@@ -1173,7 +1164,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 10,
+        "churn_7d": 9,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1183,11 +1174,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 9,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 9,
+        "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -1803,8 +1794,8 @@
     "kernel-champion-and-promotion.md": {
       "archived_closed": 336,
       "blocked": 0,
-      "closed": 375,
-      "closed_in_file": 39,
+      "closed": 376,
+      "closed_in_file": 40,
       "guarded": 0,
       "inflow": {
         "churn_48h": 2,
@@ -1827,7 +1818,7 @@
         "followup_7d": 3,
         "intake_48h": 3,
         "intake_7d": 14,
-        "open_followup_backed": 7,
+        "open_followup_backed": 6,
         "open_intake_backed": 2,
         "recent_churns": [
           {
@@ -1981,7 +1972,7 @@
         ]
       },
       "last_advanced": "2026-12-11",
-      "open": 9,
+      "open": 8,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2045,12 +2036,12 @@
       "closed_in_file": 96,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 7,
+        "churn_48h": 6,
         "churn_7d": 25,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2059,7 +2050,7 @@
           "ticked": 25,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
+        "closed_48h": 6,
         "closed_7d": 25,
         "followup_48h": 1,
         "followup_7d": 1,
@@ -2129,7 +2120,7 @@
             "kind": "ticked",
             "sha": "74cf17539d3b390c41115b79f237d19b3df53afc",
             "text": "KPF-28 \u2014 DS41 (dsv4 memory) checkpoint and fork characterisation (intake-2116#record, intake-213\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-08",
@@ -3261,12 +3252,12 @@
       "closed_in_file": 27,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 6,
+        "churn_48h": 5,
         "churn_7d": 12,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 5,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3275,7 +3266,7 @@
           "ticked": 11,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
+        "closed_48h": 4,
         "closed_7d": 11,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -3336,7 +3327,7 @@
             "kind": "ticked",
             "sha": "8c61521106c7317ce5fbe97594be9679b68d2d79",
             "text": "CS-26.F2 \u2014 architect decode cost of CPU-resident STT (the inverse of CS-26.F1; operator 2026-10-\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-08",
