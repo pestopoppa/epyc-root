@@ -1959,22 +1959,22 @@
       "closed_in_file": 100,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 28,
+        "churn_48h": 7,
+        "churn_7d": 29,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 28,
+          "ticked": 29,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
-        "closed_7d": 28,
+        "closed_48h": 7,
+        "closed_7d": 29,
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 4,
@@ -1982,6 +1982,15 @@
         "open_followup_backed": 21,
         "open_intake_backed": 7,
         "recent_churns": [
+          {
+            "date": "2026-12-11",
+            "dest": null,
+            "id": "CPU-QSA-ELIDE-ASYM-1",
+            "kind": "ticked",
+            "sha": "131ec262db841c8eb8dc593ad47ec2bbc64b2b01",
+            "text": "[non-inference] On an experimental CPU branch off fdfabc802, relax ggml_cpu_qsa_mask_elide_setup\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-11",
             "dest": null,
@@ -2043,15 +2052,6 @@
             "kind": "ticked",
             "sha": "9f5226793343bf88289ce2c57e634e63951f8d06",
             "text": "[non-inference] On an experimental branch off fdfabc802 (preserving frozen v12), adapt PR #28302\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-09",
-            "dest": null,
-            "id": "KPF62-COMPRESSED-ANCHOR-SELECTOR-1",
-            "kind": "ticked",
-            "sha": "0a209f3d81f9c610235a0243cd304c13aec0f527",
-            "text": "[non-inference] Run an offline attention-only (non-GDN) selector comparison inside KPF-62 benchm\u2026",
             "window_48h": false
           }
         ],
