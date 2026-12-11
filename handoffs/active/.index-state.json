@@ -1959,22 +1959,22 @@
       "closed_in_file": 101,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 7,
-        "churn_7d": 29,
+        "churn_48h": 8,
+        "churn_7d": 30,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 29,
+          "ticked": 30,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
-        "closed_7d": 29,
+        "closed_48h": 8,
+        "closed_7d": 30,
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 4,
@@ -1982,6 +1982,15 @@
         "open_followup_backed": 20,
         "open_intake_backed": 7,
         "recent_churns": [
+          {
+            "date": "2026-12-11",
+            "dest": null,
+            "id": "KPF-42-CDNA2-MFMA-PREFILL-1",
+            "kind": "ticked",
+            "sha": "a623a5b3f65104469381d9bc971b3773c5c2451d",
+            "text": "[inference] Build a compile-time CDNA2 (`gfx90a`) MFMA / CK-tile `kv_rows` prefill arm on an exp\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-11",
             "dest": null,
@@ -2044,15 +2053,6 @@
             "sha": "e1460bcef3c0e5a3ea9592c5ec7aaa804f796d29",
             "text": "[non-inference] Prototype bounded staged disk conversation save/restore reusing existing EPYC fu\u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-09",
-            "dest": null,
-            "id": "KPF-CKPT-THINNING-25592-RESTORE-1",
-            "kind": "ticked",
-            "sha": "9f5226793343bf88289ce2c57e634e63951f8d06",
-            "text": "[non-inference] On an experimental branch off fdfabc802 (preserving frozen v12), adapt PR #28302\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [
