@@ -188,15 +188,15 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-11T16:19:38Z",
-  "head_sha": "eee53684858e10e77b8ab139dbc3d7b086361aea",
+  "generated_at": "2026-12-11T16:45:57Z",
+  "head_sha": "858cf8b9cd7adcc3f67a328083ef6909908e9516",
   "inflow_summary": {
-    "churn_48h": 33,
+    "churn_48h": 34,
     "churn_7d": 252,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 33,
+      "ticked": 34,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
@@ -205,10 +205,10 @@
       "ticked": 224,
       "transferred_folded": 6
     },
-    "closed_48h": 33,
+    "closed_48h": 34,
     "closed_7d": 224,
-    "followup_48h": 1,
-    "followup_7d": 7,
+    "followup_48h": 2,
+    "followup_7d": 8,
     "intake_48h": 23,
     "intake_7d": 114,
     "retired_churn_48h": [],
@@ -237,7 +237,7 @@
       "id": "EVL-02",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 9,
+        "churn_7d": 8,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -247,11 +247,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 9,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 9,
+        "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -3787,18 +3787,18 @@
       "track": "stack change governance pipeline"
     },
     {
-      "actionable_open": 1,
+      "actionable_open": 0,
       "age_days": 0,
       "archived_closed": 450,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 549,
-      "closed_in_file": 99,
-      "dispatchable": 28,
+      "closed": 550,
+      "closed_in_file": 100,
+      "dispatchable": 27,
       "domain": "routing-and-optimization",
-      "effective_readiness": "actionable",
+      "effective_readiness": "inference_only",
       "gate_breakdown": {
-        "actionable": 1,
+        "actionable": 0,
         "dep_blocked": 7,
         "inference_gated": 16,
         "operator_gated": 5
@@ -3807,29 +3807,38 @@
       "handoff": "kv-cache-program.md",
       "id": "RTG-58",
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 27,
+        "churn_48h": 6,
+        "churn_7d": 28,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 27,
+          "ticked": 28,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 27,
-        "followup_48h": 1,
-        "followup_7d": 1,
+        "closed_48h": 6,
+        "closed_7d": 28,
+        "followup_48h": 2,
+        "followup_7d": 2,
         "intake_48h": 4,
         "intake_7d": 9,
-        "open_followup_backed": 22,
+        "open_followup_backed": 21,
         "open_intake_backed": 7,
         "recent_churns": [
+          {
+            "date": "2026-12-11",
+            "dest": null,
+            "id": "KPF-42-PREFILL-DENSE-SHARE-1",
+            "kind": "ticked",
+            "sha": "858cf8b9cd7adcc3f67a328083ef6909908e9516",
+            "text": "[inference] Under KPF-42 on MI210 v12 (Qwen3.8-27B Q8_0, q8_0 KV, unified, np=4, 4x16k and 4x80k\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-11",
             "dest": null,
@@ -3892,18 +3901,18 @@
             "sha": "0a209f3d81f9c610235a0243cd304c13aec0f527",
             "text": "[non-inference] Run an offline attention-only (non-GDN) selector comparison inside KPF-62 benchm\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-09",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "c241f4b123df451ec3ebec8a70b4b1bcfb36a1f1",
-            "text": "KVU-12 \u2014 np \u00d7 ctx on CPU (TB-6 successor, Flash-Next) only if needed. [inference] The operator s\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [
+          {
+            "date": "2026-12-11",
+            "id": "KPF-42-CDNA2-MFMA-PREFILL-1",
+            "intakes": [],
+            "title": "[inference] Build a compile-time CDNA2 (`gfx90a`) MFMA / CK-tile `kv_rows` prefill arm on an exp\u2026",
+            "ts": "2026-12-11T16:19:56+00:00",
+            "via": "chore(s1-gpu): Wrap-Up #277 \u2014 close KPF-42-PREFILL-DENSE",
+            "window_48h": true
+          },
           {
             "date": "2026-12-10",
             "id": "MI210-QSA-Q4V-KV-1",
@@ -3964,7 +3973,7 @@
       },
       "last_advanced": "2026-12-11",
       "next_action": "Run KPF-PRESSURE-RESTORE-27B-PEER-GATE & KPF-P1-REBASE-C23 (KPF-TOKENCAKE-OFFLOAD-1 merged & closed)",
-      "open": 29,
+      "open": 28,
       "priority": 0.9643,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep HSF-5P-NEXT-PROFILE-2: missing launcher: stopped 23:29:54Z rc1 by the ws58 ",
