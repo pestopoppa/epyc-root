@@ -32,3 +32,8 @@
 ### Phase 2 Task 5b: `HARNESS-QWEN4-PROPERTY-ARMS-1` Property 2/3 (`edit_format`, 3 seeds × 10 tasks × 2 arms)
 - Receipt: `epyc-inference-research@91f1cb16f` (`data/s3-phase2-20261211/HARNESS-QWEN4-PROP2-edit_format.json`).
 - Results: `single_edit` (`n=26` clean: `92.31%` resolved, `100%` tool validity `1040/1040`, `99.22%` cache, `46.65s/task`) vs `multi_edit` (`n=23` clean: `100.0%` resolved, `100%` tool validity `358/358`, `96.98%` cache, `18.55s/task`); paired `n=20` **`resolved_delta_pp = +5.0 pp`** -> **`CLOSED (<=20pp)`** (`multi_edit` is `2.51x` faster with `2.91x` fewer tool calls; `ROCm0` HBM `58->63°C`).
+
+### Phase 2 Task 5c: `HARNESS-QWEN4-PROPERTY-ARMS-1` COMPLETE & `[x]` CLOSED (`tool_set` + combined 180-run readout)
+- Receipt: `epyc-inference-research@6c4dc27f8` (`data/s3-phase2-20261211/HARNESS-QWEN4-PROPERTY-ARMS-1.{json,md}` + `PROP3-tool_set.json`).
+- `tool_set` (`n_pairs=20`): `default_tools` (`100%` resolved, `100%` validity `774/774`, `100%` SKILL, `33.76s`) vs `minimal4` (`100%` resolved, `100%` validity `1437/1437`, `68%` SKILL, `48.98s`) -> `0.0 pp` delta (`CLOSED <=20pp`; `ROCm0` HBM `63->53°C`).
+- **Combined 3-property verdict:** `reasoning_replay` (`0.0 pp`), `edit_format` (`+5.0 pp`), `tool_set` (`0.0 pp`) — **ALL CLOSED (`<= 20 pp`)**, no `>=30`-task extension required. Flipped `[x]` on `HARNESS-QWEN4-PROPERTY-ARMS-1`.
