@@ -41,3 +41,7 @@
 ### Phase 2 Task 6: `PREFIX-CACHE-LAYOUT-AB` COMPLETE & `[x]` CLOSED
 - Receipt: `epyc-inference-research@8832a3826` (`data/s3-phase2-20261211/PREFIX-CACHE-LAYOUT-AB.{json,md}`).
 - Results (`n=30` paired 4-turn tasks / `120` turns per arm, `0` errors, `ROCm0` HBM `71->78->74->72°C` via 5s auto-cool gate): baseline `27.23%` (`7.42s/task`) vs treatment `27.24%` (`7.87s/task`), paired delta `+0.0047 pp` (`95% CI [-0.0004, +0.0111] pp`) -> **`INCONCLUSIVE / KEEP OFF`**.
+
+### Phase 2 Task 7: `STREAM-DEGEN-GUARD-AB` COMPLETE & `[x]` CLOSED
+- Receipt: `epyc-inference-research@e52d8133c` (`data/s3-phase2-20261211/STREAM-DEGEN-GUARD-AB.{json,md}`).
+- Results (`n=300` streamed reqs/arm = `600` total, `ROCm0` HBM `57->80->75->73°C` via 5s auto-cool gate): stress tokens `56,248 -> 2,989` (`-94.7%`, `53,259` saved; `52 -> 0` `length`-capped loops), overall wall `3.79s -> 3.22s` (`-15.2%`), **`0` false aborts** across `150` normal requests -> **`GO — KEEP DEFAULT-ON`**.
