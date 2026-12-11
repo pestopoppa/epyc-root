@@ -28,7 +28,7 @@
       "blocked": 3,
       "handoffs": 9,
       "oldest_advance": "2026-12-08",
-      "open": 247
+      "open": 246
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -2041,8 +2041,8 @@
     "kv-cache-program.md": {
       "archived_closed": 450,
       "blocked": 1,
-      "closed": 545,
-      "closed_in_file": 95,
+      "closed": 546,
+      "closed_in_file": 96,
       "guarded": 0,
       "inflow": {
         "churn_48h": 6,
@@ -2065,7 +2065,7 @@
         "followup_7d": 1,
         "intake_48h": 4,
         "intake_7d": 7,
-        "open_followup_backed": 22,
+        "open_followup_backed": 21,
         "open_intake_backed": 8,
         "recent_churns": [
           {
@@ -2201,7 +2201,7 @@
         ]
       },
       "last_advanced": "2026-12-10",
-      "open": 29,
+      "open": 28,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
