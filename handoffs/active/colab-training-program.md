@@ -44,6 +44,7 @@ Immediate Month-1 off-host Colab Ultra 20x jobs with **zero dependency on finali
 ### Backlog
 
 - [ ] **COLAB-PHOTON-KV-COMPRESSOR-27B-1** [non-inference] Train a PHOTON-style learned KV compressor (using Lux@797e992c2 trainer math, ~10:1 chunk ratio + local window + landmarks) on Google AI Ultra 20x Colab against frozen Qwen3.8-27B 16 full-attention layers only (estimate: 12-32 G4 GPU-h, 24h checkpoint/resume), returning compact compressor weights (qwen-kv-compressor.safetensors) for local MI210/Zen 5 KLD, LongBench/RULER, and decode tok/s validation via post-prefill cache rewrite (forward-porting per-cell bias from 379bf8695).
+      · 2026-12-11 operator ruling: DEFER even the 1-2 G4-h Colab smoke until Qwen4-27B release — local C++/capture/safetensors pipeline already E2E proven at EIR@5d61facb9 and trained weights are 0% transferable across base models
       · done when: Colab-trained qwen-kv-compressor.safetensors archived with SHA-256 and local MI210 + Zen 5 validation receipt reports KLD, LongBench/RULER parity vs full KV, and 32K/256K decode tok/s.
       · gate: INF59-LUX-KV-POOLING-OFFLINE-SCREEN-1        · inputs: `research/deep-dives/intake-20261208-dec8/w4a-photon-lux-rebuilt-code.md` `research/deep-dives/intake-20261208-dec8/w4b-colab-training-reeval.md`
       · 2026-12-08 (operator Month-1 Colab sequencing): **IMMEDIATE Queue #1** once S2's running `INF59-LUX-KV-POOLING-OFFLINE-SCREEN-1` clears GO (trains on frozen full-attn KV captures; zero dependency on finalized stack or live traces).
