@@ -24,3 +24,7 @@
 ### Phase 2 Task 4: `UFH-CLIENT-SPIKE-1` Part 2 (OpenCode on `Qwen4-35B-A3B-Q8_0`+MTP)
 - Receipt: `epyc-inference-research@0815da114` (`data/s3-phase2-20261211/UFH-CLIENT-SPIKE-1.{json,md}`).
 - Results: `10/10` (`100%`) resolved (`9/9` clean, `1` `parser_kv` resolved before `client_rc=1`), `100%` tool-call validity (`138/138` clean, `0` schema mismatches / arg leaks), `100%` `SKILL.md` loaded/adopted, **`96.84%` prefix-cache hit rate**, `15.63s/task` mean wall, `ROCm0` HBM `43->65°C` (`pi_status: not_installed`).
+
+### Phase 2 Task 5a: `HARNESS-QWEN4-PROPERTY-ARMS-1` Property 1/3 (`reasoning_replay`, 3 seeds × 10 tasks × 2 arms)
+- Receipt: `epyc-inference-research@a24786be8` (`data/s3-phase2-20261211/HARNESS-QWEN4-PROP1-reasoning_replay.json`).
+- Results: `replay_on` (`n=25` clean: `96.0%` resolved, `100%` tool validity `344/344`, `96.26%` cache, `22.84s/task`) vs `replay_off` (`n=23` clean: `95.65%` resolved, `100%` tool validity `783/783`, `99.15%` cache, `37.27s/task`); paired `n=20` **`resolved_delta_pp = 0.0 pp`** -> **`CLOSED (<=20pp)`** (`replay_on` is `1.63x` faster with `2.28x` fewer tool calls; `ROCm0` HBM `56->58°C`).
