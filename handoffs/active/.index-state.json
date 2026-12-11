@@ -28,7 +28,7 @@
       "blocked": 3,
       "handoffs": 9,
       "oldest_advance": "2026-12-08",
-      "open": 242
+      "open": 241
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -1946,33 +1946,42 @@
     "kv-cache-program.md": {
       "archived_closed": 450,
       "blocked": 1,
-      "closed": 553,
-      "closed_in_file": 103,
+      "closed": 554,
+      "closed_in_file": 104,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 9,
-        "churn_7d": 31,
+        "churn_48h": 10,
+        "churn_7d": 32,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 9,
+          "ticked": 10,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 31,
+          "ticked": 32,
           "transferred_folded": 0
         },
-        "closed_48h": 9,
-        "closed_7d": 31,
+        "closed_48h": 10,
+        "closed_7d": 32,
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 4,
         "intake_7d": 9,
-        "open_followup_backed": 18,
+        "open_followup_backed": 17,
         "open_intake_backed": 7,
         "recent_churns": [
+          {
+            "date": "2026-12-11",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "f1e0e8893103fbad84e31cb20ad48e8fd8fde89f",
+            "text": "KPF-18: P1 gate (GPU window, :8083 production argv on the fork build; workspace-ec). [inference]\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-11",
             "dest": null,
@@ -2034,15 +2043,6 @@
             "kind": "ticked",
             "sha": "9910b74dafc4cd484b9d13d7f5503a41f723a78d",
             "text": "[inference] Make the 27B MI210 skinny Q8 split-K flush (mmq-q8-skinny.cu f32 unsafeAtomicAdd) ru\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-10",
-            "dest": null,
-            "id": "KPF-INDEXER-ROLLBACK-AND-BYTE-BUDGET-1",
-            "kind": "ticked",
-            "sha": "e1460bcef3c0e5a3ea9592c5ec7aaa804f796d29",
-            "text": "[non-inference] Before post-v12 cherry-pick of KPF-CKPT-THINNING-25592-RESTORE-1 (6d5698f0d), au\u2026",
             "window_48h": true
           }
         ],
@@ -2115,7 +2115,7 @@
         ]
       },
       "last_advanced": "2026-12-11",
-      "open": 24,
+      "open": 23,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
