@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-03",
-      "open": 150
+      "open": 149
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -647,7 +647,7 @@
     },
     "colab-training-program.md": {
       "blocked": 0,
-      "closed": 0,
+      "closed": 1,
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
@@ -670,7 +670,7 @@
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 1,
-        "open_followup_backed": 6,
+        "open_followup_backed": 5,
         "open_intake_backed": 1,
         "recent_churns": [],
         "recent_followups": [],
@@ -687,7 +687,7 @@
         ]
       },
       "last_advanced": "2026-12-11",
-      "open": 7,
+      "open": 6,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1552,22 +1552,22 @@
       "closed_in_file": 75,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 23,
+        "churn_48h": 6,
+        "churn_7d": 24,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 22,
+          "ticked": 23,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 22,
+        "closed_48h": 6,
+        "closed_7d": 23,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -1575,6 +1575,15 @@
         "open_followup_backed": 62,
         "open_intake_backed": 14,
         "recent_churns": [
+          {
+            "date": "2026-12-11",
+            "dest": null,
+            "id": "UFH14-TOOLS-AA-POWER-GATE-1",
+            "kind": "ticked",
+            "sha": "46d4bde72ecae617e047887714acc5f0acf60f13",
+            "text": "[non-inference] Extend epyc-inference-research scripts/benchmark/ufh14_tools1_ab_driver.py (pre-\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-11",
             "dest": null,
@@ -1636,15 +1645,6 @@
             "kind": "ticked",
             "sha": "7a323fce60e73bc9e11d121db150a066b4acd0b6",
             "text": "HS-TD-2 \u2014 Per-turn self-check (noul). [inference] Ask whether the turn satisfied the task before\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-09",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "2ee1d500025e2bb396040308ce625767dfdd36c8",
-            "text": "REPL-EMB-R5 - re-calibrate every similarity threshold tuned on BGE cosines. [inference] First me\u2026",
             "window_48h": false
           }
         ],
