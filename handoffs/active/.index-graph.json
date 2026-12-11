@@ -188,8 +188,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-11T07:38:05Z",
-  "head_sha": "4ce577244c3e0f817c61fab7183f577f8cd06ef3",
+  "generated_at": "2026-12-11T07:40:30Z",
+  "head_sha": "58f40c6eedaa5824324dc2cf4d1fac0f4d5f15b4",
   "inflow_summary": {
     "churn_48h": 38,
     "churn_7d": 278,
@@ -1598,15 +1598,15 @@
       "archived_closed": 161,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 214,
-      "closed_in_file": 53,
-      "dispatchable": 5,
+      "closed": 215,
+      "closed_in_file": 54,
+      "dispatchable": 4,
       "domain": "inference-research",
       "effective_readiness": "actionable",
       "gate_breakdown": {
         "actionable": 1,
         "dep_blocked": 0,
-        "inference_gated": 2,
+        "inference_gated": 1,
         "operator_gated": 2
       },
       "guarded": 0,
@@ -1633,7 +1633,7 @@
         "followup_7d": 0,
         "intake_48h": 2,
         "intake_7d": 8,
-        "open_followup_backed": 5,
+        "open_followup_backed": 4,
         "open_intake_backed": 0,
         "recent_churns": [
           {
@@ -1764,7 +1764,7 @@
       },
       "last_advanced": "2026-12-11",
       "next_action": "C27-r7-cpu-final (d8e3ccea4) PROMOTED in v11 (32a68f07a, 2026-12-03); remaining open boxes are RT-7/post-v11",
-      "open": 5,
+      "open": 4,
       "priority": 0.5357,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): PROD-3 \u2014 promote a CHAMPION artifact and retire the anchor (this is what remains of OP-37)",
