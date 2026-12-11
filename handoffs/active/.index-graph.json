@@ -188,8 +188,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-11T02:50:19Z",
-  "head_sha": "35952ad970d59e6e0c866346bb5b913bbe11e908",
+  "generated_at": "2026-12-11T02:59:35Z",
+  "head_sha": "940017b48cd555e8166ae8bc60bb0feadae91ba7",
   "inflow_summary": {
     "churn_48h": 36,
     "churn_7d": 274,
@@ -2697,9 +2697,9 @@
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 0,
-        "dep_blocked": 3,
+        "dep_blocked": 4,
         "inference_gated": 0,
-        "operator_gated": 3
+        "operator_gated": 2
       },
       "guarded": 0,
       "handoff": "colab-training-program.md",
