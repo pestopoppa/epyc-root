@@ -53,3 +53,7 @@
 ### Phase 2 Task 9: `UFH14-B1h` (`provisional_answer` paired A/B) COMPLETE & `[x]` CLOSED
 - Receipt: `epyc-inference-research@60a2a3957` (`data/s3-phase2-20261211/UFH14-B1h.{json,md}`).
 - Results (`n=14` paired REPL tasks, `max_turns=3`, `ROCm0` HBM `63->75->70°C`): `provisional_rescued=0`, `terminal_final_rate 100.0% -> 78.6%` (`-21.4 pp`), `schema_valid_accuracy 62.5% -> 12.5%` (`-50.0 pp`), mean latency `3.26s -> 4.67s` (`+43.6%`) -> **`DO NOT ENABLE (keep default-OFF)`**.
+
+### Phase 2 Task 10: `UFH14-B-8` (`ORCHESTRATOR_PREFIX_STABLE_ORDER` live REPL A/B) COMPLETE & `[x]` CLOSED
+- Receipt: `epyc-inference-research@c362a21dc` (`data/s3-phase2-20261211/UFH14-B-8.{json,md}`).
+- Results (`n=8` paired `frontdoor:repl` tasks, `ROCm0` HBM `69->72->65°C`): baseline `85.7%` acc / `2.89s` vs `PREFIX_STABLE_ORDER=1` `50.0%` acc (`-35.7 pp`) / `3.49s` (`+21.0%`), `s4_omega_ab.py --live` preflight `rc=2` (Vidya table missing) -> **`KEEP_DEFAULT_OFF`**.
