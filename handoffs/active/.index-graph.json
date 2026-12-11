@@ -188,11 +188,11 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-11T19:05:44Z",
-  "head_sha": "015d8713ff5e757aea5e6add2d951409b8fcbe1b",
+  "generated_at": "2026-12-11T20:56:12Z",
+  "head_sha": "c33d3aae9324bf236779fbe1b87b8e6a2ae5ace4",
   "inflow_summary": {
     "churn_48h": 38,
-    "churn_7d": 256,
+    "churn_7d": 255,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
@@ -202,11 +202,11 @@
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 22,
-      "ticked": 228,
+      "ticked": 227,
       "transferred_folded": 6
     },
     "closed_48h": 38,
-    "closed_7d": 228,
+    "closed_7d": 227,
     "followup_48h": 2,
     "followup_7d": 8,
     "intake_48h": 23,
@@ -221,16 +221,16 @@
       "archived_closed": 134,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 161,
-      "closed_in_file": 27,
-      "dispatchable": 29,
+      "closed": 162,
+      "closed_in_file": 28,
+      "dispatchable": 28,
       "domain": "research-evaluation",
       "effective_readiness": "actionable",
       "gate_breakdown": {
         "actionable": 7,
         "dep_blocked": 4,
         "inference_gated": 15,
-        "operator_gated": 4
+        "operator_gated": 3
       },
       "guarded": 0,
       "handoff": "model-evaluation-queue.md",
@@ -257,7 +257,7 @@
         "intake_48h": 1,
         "intake_7d": 3,
         "open_followup_backed": 19,
-        "open_intake_backed": 11,
+        "open_intake_backed": 10,
         "recent_churns": [
           {
             "date": "2026-12-08",
@@ -369,7 +369,7 @@
       },
       "last_advanced": "2026-12-08",
       "next_action": "Run untruncated 4k/8k MI210 Inkling-2-Mini IQ3_S quality, INK2-INKBLOT-ART/SLOTS & AMSB-C390-1",
-      "open": 30,
+      "open": 29,
       "priority": 0.3571,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): INK2-MEAS-2 [inference] CPU quarter (q0-q2): AtomicChat Inkling-2-Mini AD-IQ4_XS and AD-IQ",
@@ -1761,7 +1761,7 @@
       "id": "INF-77",
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 6,
+        "churn_7d": 5,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1771,11 +1771,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 6,
+        "closed_7d": 5,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -1826,15 +1826,6 @@
             "kind": "ticked",
             "sha": "d43b0232678a062fe8e8d292c5e1b0f6243eb2ce",
             "text": "DS41-T4 \u2014 **MTP exact rollback/replay**: forced rejection at every draft position; all",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-04",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "e5ca59de260a8b750ce01df11962126cf1176204",
-            "text": "DS41-B3.1 \u2014 Make the Engram gate exact at dot == +0.0 (intake-2124#record). Replace ggml_sgn(dot\u2026",
             "window_48h": false
           }
         ],

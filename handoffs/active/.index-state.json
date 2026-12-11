@@ -16,7 +16,7 @@
       "blocked": 1,
       "handoffs": 3,
       "oldest_advance": "2026-12-07",
-      "open": 77
+      "open": 76
     },
     "reviewer-control-plane-index.md": {
       "blocked": 0,
@@ -1105,7 +1105,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 6,
+        "churn_7d": 5,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1115,11 +1115,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 6,
+        "closed_7d": 5,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -1170,15 +1170,6 @@
             "kind": "ticked",
             "sha": "d43b0232678a062fe8e8d292c5e1b0f6243eb2ce",
             "text": "DS41-T4 \u2014 **MTP exact rollback/replay**: forced rejection at every draft position; all",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-04",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "e5ca59de260a8b750ce01df11962126cf1176204",
-            "text": "DS41-B3.1 \u2014 Make the Engram gate exact at dot == +0.0 (intake-2124#record). Replace ggml_sgn(dot\u2026",
             "window_48h": false
           }
         ],
@@ -2392,8 +2383,8 @@
     "model-evaluation-queue.md": {
       "archived_closed": 134,
       "blocked": 1,
-      "closed": 161,
-      "closed_in_file": 27,
+      "closed": 162,
+      "closed_in_file": 28,
       "frozen": 1,
       "guarded": 0,
       "inflow": {
@@ -2418,7 +2409,7 @@
         "intake_48h": 1,
         "intake_7d": 3,
         "open_followup_backed": 19,
-        "open_intake_backed": 11,
+        "open_intake_backed": 10,
         "recent_churns": [
           {
             "date": "2026-12-08",
@@ -2529,7 +2520,7 @@
         ]
       },
       "last_advanced": "2026-12-08",
-      "open": 29,
+      "open": 28,
       "owner_index": "research-evaluation-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2537,7 +2528,7 @@
         "evidence": null
       },
       "refused": {
-        "350": "operator"
+        "351": "operator"
       },
       "row_id": "EVL-02",
       "state": "active",
