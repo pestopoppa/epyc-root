@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-11T00:56:24Z",
-  "head_sha": "57a3327937d0ec39e62583f5b4a03fc987e6ebd0",
+  "generated_at": "2026-12-11T00:57:53Z",
+  "head_sha": "2e1177d553202c9af0ddb6935fe2825470b85ba5",
   "inflow_summary": {
-    "churn_48h": 30,
-    "churn_7d": 267,
+    "churn_48h": 31,
+    "churn_7d": 268,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 1,
-      "ticked": 29,
+      "ticked": 30,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 26,
-      "ticked": 235,
+      "ticked": 236,
       "transferred_folded": 6
     },
-    "closed_48h": 29,
-    "closed_7d": 235,
+    "closed_48h": 30,
+    "closed_7d": 236,
     "followup_48h": 1,
     "followup_7d": 36,
     "intake_48h": 25,
@@ -1378,7 +1378,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 3,
+      "age_days": 0,
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
@@ -1397,22 +1397,22 @@
       "handoff": "kernel-champion-and-promotion.md",
       "id": "INF-65",
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 17,
+        "churn_48h": 1,
+        "churn_7d": 18,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 17,
+          "ticked": 18,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 17,
+        "closed_48h": 1,
+        "closed_7d": 18,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 3,
@@ -1420,6 +1420,15 @@
         "open_followup_backed": 8,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-11",
+            "dest": null,
+            "id": "HC-W39-LDS-STALL-AUDIT-AND-SWIZZLE-1",
+            "kind": "ticked",
+            "sha": "2e1177d553202c9af0ddb6935fe2825470b85ba5",
+            "text": "[inference] Post-v12 only (after fdfabc802 v12 promotion): profile qwen4-hc-mfma-w39.cuh on MI21\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -1481,15 +1490,6 @@
             "kind": "ticked",
             "sha": "afc5b8d0a2389e806b382ea23ffe83e1d5c4bcfc",
             "text": "[inference] Port upstream llama.cpp PR #33707 3-op SIGMOID->SCALE->DSV4_HC_POST (<false,true>) f\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-07",
-            "dest": null,
-            "id": "CH-RATIFY-COMMIT-HINT",
-            "kind": "ticked",
-            "sha": "e37aafe84142beb2cd368009f4664c3fcf36085a",
-            "text": "[non-inference] Make operator ratify scripts print a commit command that names only paths that d\u2026",
             "window_48h": false
           }
         ],
@@ -1570,7 +1570,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-08",
+      "last_advanced": "2026-12-11",
       "next_action": "champion/llama-cpp@184b8c93f; advance Wave 33/39 v12 candidates & Dec 7 Qwen4/HIP checks",
       "open": 10,
       "priority": 1.0,
