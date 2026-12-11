@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-11T02:27:49Z",
-  "head_sha": "2c9005fe2e8a8c5ddc6e08574d6b31a4949293e2",
+  "generated_at": "2026-12-11T02:29:15Z",
+  "head_sha": "ef06109d620a0388bd9043f36be08ef8f4207e91",
   "inflow_summary": {
-    "churn_48h": 33,
-    "churn_7d": 270,
+    "churn_48h": 34,
+    "churn_7d": 271,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 1,
-      "ticked": 32,
+      "ticked": 33,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 26,
-      "ticked": 238,
+      "ticked": 239,
       "transferred_folded": 6
     },
-    "closed_48h": 32,
-    "closed_7d": 238,
+    "closed_48h": 33,
+    "closed_7d": 239,
     "followup_48h": 1,
     "followup_7d": 36,
     "intake_48h": 25,
@@ -1594,7 +1594,7 @@
     },
     {
       "actionable_open": 1,
-      "age_days": 3,
+      "age_days": 0,
       "archived_closed": 161,
       "blocked": 0,
       "blocked_by": [],
@@ -1613,22 +1613,22 @@
       "handoff": "cpu-decode-roofline-program.md",
       "id": "INF-70",
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 7,
+        "churn_48h": 1,
+        "churn_7d": 8,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 6,
+        "closed_48h": 1,
+        "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -1636,6 +1636,15 @@
         "open_followup_backed": 5,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-11",
+            "dest": null,
+            "id": "CPU-GDN-OPT229-KLD-AND-PREFILL-PROBE-1",
+            "kind": "ticked",
+            "sha": "ef06109d620a0388bd9043f36be08ef8f4207e91",
+            "text": "[inference] Post-v12 only (after fdfabc802 v12 promotion): benchmark existing OPT-229 (GGML_CPU_\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -1753,7 +1762,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-08",
+      "last_advanced": "2026-12-11",
       "next_action": "C27-r7-cpu-final (d8e3ccea4) PROMOTED in v11 (32a68f07a, 2026-12-03); remaining open boxes are RT-7/post-v11",
       "open": 5,
       "priority": 0.5357,
@@ -1781,15 +1790,15 @@
       "archived_closed": 112,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 227,
-      "closed_in_file": 115,
-      "dispatchable": 12,
+      "closed": 228,
+      "closed_in_file": 116,
+      "dispatchable": 11,
       "domain": "inference-research",
       "effective_readiness": "actionable",
       "gate_breakdown": {
         "actionable": 2,
         "dep_blocked": 2,
-        "inference_gated": 8,
+        "inference_gated": 7,
         "operator_gated": 0
       },
       "guarded": 0,
@@ -1817,7 +1826,7 @@
         "intake_48h": 0,
         "intake_7d": 1,
         "open_followup_backed": 5,
-        "open_intake_backed": 7,
+        "open_intake_backed": 6,
         "recent_churns": [
           {
             "date": "2026-12-09",
@@ -1907,7 +1916,7 @@
       },
       "last_advanced": "2026-12-09",
       "next_action": "Finish C24-MOE-CACHE-CPUSHARE-SMOKE paired verdict (POST1129-DS41-RECHECK & MOE-CACHE-KEEP-ELDR-1 CLOSED)",
-      "open": 12,
+      "open": 11,
       "priority": 0.75,
       "priority_basis": {
         "basis": "T2 non-inference best open item (N): DS41-W8b \u2014 in-place / mmap-friendly MXFP4 CPU repack (non-AK engineering). The repack copi",
