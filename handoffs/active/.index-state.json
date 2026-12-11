@@ -2045,22 +2045,22 @@
       "closed_in_file": 98,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 7,
-        "churn_7d": 26,
+        "churn_48h": 8,
+        "churn_7d": 27,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 26,
+          "ticked": 27,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
-        "closed_7d": 26,
+        "closed_48h": 8,
+        "closed_7d": 27,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 4,
@@ -2068,6 +2068,15 @@
         "open_followup_backed": 20,
         "open_intake_backed": 7,
         "recent_churns": [
+          {
+            "date": "2026-12-11",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "35952ad970d59e6e0c866346bb5b913bbe11e908",
+            "text": "V11-FA-8 \u2014 GPU sibling of the CPU-FA-VKQ probe: does the MMA kernel's half-staged VKQ partial ov\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-11",
             "dest": null,
@@ -2130,15 +2139,6 @@
             "sha": "c241f4b123df451ec3ebec8a70b4b1bcfb36a1f1",
             "text": "KVU-12 \u2014 np \u00d7 ctx on CPU (TB-6 successor, Flash-Next) only if needed. [inference] The operator s\u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-09",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "74cf17539d3b390c41115b79f237d19b3df53afc",
-            "text": "KPF-28 \u2014 DS41 (dsv4 memory) checkpoint and fork characterisation (intake-2116#record, intake-213\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [
