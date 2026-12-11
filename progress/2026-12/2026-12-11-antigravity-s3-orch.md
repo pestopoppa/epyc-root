@@ -37,3 +37,7 @@
 - Receipt: `epyc-inference-research@6c4dc27f8` (`data/s3-phase2-20261211/HARNESS-QWEN4-PROPERTY-ARMS-1.{json,md}` + `PROP3-tool_set.json`).
 - `tool_set` (`n_pairs=20`): `default_tools` (`100%` resolved, `100%` validity `774/774`, `100%` SKILL, `33.76s`) vs `minimal4` (`100%` resolved, `100%` validity `1437/1437`, `68%` SKILL, `48.98s`) -> `0.0 pp` delta (`CLOSED <=20pp`; `ROCm0` HBM `63->53°C`).
 - **Combined 3-property verdict:** `reasoning_replay` (`0.0 pp`), `edit_format` (`+5.0 pp`), `tool_set` (`0.0 pp`) — **ALL CLOSED (`<= 20 pp`)**, no `>=30`-task extension required. Flipped `[x]` on `HARNESS-QWEN4-PROPERTY-ARMS-1`.
+
+### Phase 2 Task 6: `PREFIX-CACHE-LAYOUT-AB` COMPLETE & `[x]` CLOSED
+- Receipt: `epyc-inference-research@8832a3826` (`data/s3-phase2-20261211/PREFIX-CACHE-LAYOUT-AB.{json,md}`).
+- Results (`n=30` paired 4-turn tasks / `120` turns per arm, `0` errors, `ROCm0` HBM `71->78->74->72°C` via 5s auto-cool gate): baseline `27.23%` (`7.42s/task`) vs treatment `27.24%` (`7.87s/task`), paired delta `+0.0047 pp` (`95% CI [-0.0004, +0.0111] pp`) -> **`INCONCLUSIVE / KEEP OFF`**.

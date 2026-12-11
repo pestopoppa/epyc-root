@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-11T03:53:04Z",
-  "head_sha": "100674b7c64021d5f359c3a31b72f5d78dd59838",
+  "generated_at": "2026-12-11T04:07:38Z",
+  "head_sha": "46a79d4331ab06d4b5c8f35734bd639e7d66b6f3",
   "inflow_summary": {
-    "churn_48h": 36,
-    "churn_7d": 274,
+    "churn_48h": 37,
+    "churn_7d": 275,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 1,
-      "ticked": 35,
+      "ticked": 36,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 26,
-      "ticked": 242,
+      "ticked": 243,
       "transferred_folded": 6
     },
-    "closed_48h": 35,
-    "closed_7d": 242,
+    "closed_48h": 36,
+    "closed_7d": 243,
     "followup_48h": 1,
     "followup_7d": 36,
     "intake_48h": 25,
@@ -4140,7 +4140,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
@@ -4159,22 +4159,22 @@
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 4,
-        "churn_7d": 19,
+        "churn_48h": 5,
+        "churn_7d": 20,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 18,
+          "ticked": 19,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
-        "closed_7d": 18,
+        "closed_48h": 5,
+        "closed_7d": 19,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -4182,6 +4182,15 @@
         "open_followup_backed": 64,
         "open_intake_backed": 15,
         "recent_churns": [
+          {
+            "date": "2026-12-11",
+            "dest": null,
+            "id": "HARNESS-QWEN4-PROPERTY-ARMS-1",
+            "kind": "ticked",
+            "sha": "46a79d4331ab06d4b5c8f35734bd639e7d66b6f3",
+            "text": "[inference] Add three single-property arms to the OpenCode-versus-Pi readout on the Qwen4 slot: \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-10",
             "dest": null,
@@ -4244,15 +4253,6 @@
             "sha": "d8664c60c3355f517d81ef2a2c4179a53753926d",
             "text": "HIL-20-DPL-HOLD \u2014 record DP-L as decided HOLD; the three candidates stay report-column conventio\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "d8664c60c3355f517d81ef2a2c4179a53753926d",
-            "text": "M15-DPE-HOLD \u2014 record DP-E as decided HOLD and keep the monitor trigger only. [non-inference] Dr\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -4304,7 +4304,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-10",
+      "last_advanced": "2026-12-11",
       "next_action": "CODEMODE-AB-V2 r2 -> CODEMODE-REL-FLIP -> CM-2/CM-4/CM-5 (CM-3, CODEMODE-GUARDS/EFFECT closed); CM-COMPACT Step 2; DATAFILTER-8B",
       "open": 79,
       "priority": 0.8214,

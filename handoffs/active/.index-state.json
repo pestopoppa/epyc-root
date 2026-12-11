@@ -1639,22 +1639,22 @@
       "closed_in_file": 71,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 4,
-        "churn_7d": 19,
+        "churn_48h": 5,
+        "churn_7d": 20,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 18,
+          "ticked": 19,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
-        "closed_7d": 18,
+        "closed_48h": 5,
+        "closed_7d": 19,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -1662,6 +1662,15 @@
         "open_followup_backed": 64,
         "open_intake_backed": 15,
         "recent_churns": [
+          {
+            "date": "2026-12-11",
+            "dest": null,
+            "id": "HARNESS-QWEN4-PROPERTY-ARMS-1",
+            "kind": "ticked",
+            "sha": "46a79d4331ab06d4b5c8f35734bd639e7d66b6f3",
+            "text": "[inference] Add three single-property arms to the OpenCode-versus-Pi readout on the Qwen4 slot: \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-10",
             "dest": null,
@@ -1724,15 +1733,6 @@
             "sha": "d8664c60c3355f517d81ef2a2c4179a53753926d",
             "text": "HIL-20-DPL-HOLD \u2014 record DP-L as decided HOLD; the three candidates stay report-column conventio\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "d8664c60c3355f517d81ef2a2c4179a53753926d",
-            "text": "M15-DPE-HOLD \u2014 record DP-E as decided HOLD and keep the monitor trigger only. [non-inference] Dr\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -1784,7 +1784,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-10",
+      "last_advanced": "2026-12-11",
       "needs_owner": 1,
       "open": 78,
       "owner_index": "user-facing-harness-index.md",
