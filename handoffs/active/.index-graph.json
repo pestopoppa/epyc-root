@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-11T10:19:08Z",
-  "head_sha": "c887004f4e4e6382a29effad82190f434dd7ee1f",
+  "generated_at": "2026-12-11T10:37:04Z",
+  "head_sha": "cc51140a7a0028cb97204beb54371bd61cec8393",
   "inflow_summary": {
-    "churn_48h": 33,
-    "churn_7d": 274,
+    "churn_48h": 34,
+    "churn_7d": 275,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 33,
+      "ticked": 34,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 25,
-      "ticked": 243,
+      "ticked": 244,
       "transferred_folded": 6
     },
-    "closed_48h": 33,
-    "closed_7d": 243,
+    "closed_48h": 34,
+    "closed_7d": 244,
     "followup_48h": 1,
     "followup_7d": 36,
     "intake_48h": 13,
@@ -1190,7 +1190,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 138,
       "blocked": 0,
       "blocked_by": [],
@@ -1209,22 +1209,22 @@
       "handoff": "long-context-program.md",
       "id": "INF-59",
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 12,
+        "churn_48h": 4,
+        "churn_7d": 13,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 11,
+          "ticked": 12,
           "transferred_folded": 1
         },
-        "closed_48h": 3,
-        "closed_7d": 11,
+        "closed_48h": 4,
+        "closed_7d": 12,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -1232,6 +1232,15 @@
         "open_followup_backed": 23,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-11",
+            "dest": null,
+            "id": "LSA-QUALITY-32K-REHAB",
+            "kind": "ticked",
+            "sha": "cc51140a7a0028cb97204beb54371bd61cec8393",
+            "text": "[inference] Measure paired dense vs LSA sparse-attention task quality on `Qwen3.8-27B Q8_0` acro\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-10",
             "dest": null,
@@ -1294,15 +1303,6 @@
             "sha": "eb259908a2d88d1282810df97f0fbebac82c66dd",
             "text": "[non-inference] Run an offline per-channel across-token block-mean offset subtraction probe on s\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": "INF59-LUX-KV-POOLING-OFFLINE-SCREEN-1",
-            "kind": "ticked",
-            "sha": "eb259908a2d88d1282810df97f0fbebac82c66dd",
-            "text": "[non-inference] Adapt Lux@797e992c2 (usable personal non-commercial code) KV pooling math on cap\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -1354,7 +1354,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-10",
+      "last_advanced": "2026-12-11",
       "next_action": "Run YARN-NATIVE-WINDOW-GATE; then the REPL-EMB-A7 file + bounded-read probe (harness-program.md); \u2265256k YaRN parked until C8-1",
       "open": 26,
       "priority": 0.4643,
