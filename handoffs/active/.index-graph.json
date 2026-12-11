@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-11T04:51:13Z",
-  "head_sha": "7ae0b1fcec42c3aa954a6493a546d688b7889b55",
+  "generated_at": "2026-12-11T06:11:03Z",
+  "head_sha": "ebcab0952c5db346c7589bf7496eb40024832ba3",
   "inflow_summary": {
-    "churn_48h": 36,
-    "churn_7d": 275,
+    "churn_48h": 37,
+    "churn_7d": 276,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 36,
+      "ticked": 37,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 26,
-      "ticked": 243,
+      "ticked": 244,
       "transferred_folded": 6
     },
-    "closed_48h": 36,
-    "closed_7d": 243,
+    "closed_48h": 37,
+    "closed_7d": 244,
     "followup_48h": 1,
     "followup_7d": 36,
     "intake_48h": 25,
@@ -4159,22 +4159,22 @@
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 20,
+        "churn_48h": 6,
+        "churn_7d": 21,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 19,
+          "ticked": 20,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 19,
+        "closed_48h": 6,
+        "closed_7d": 20,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -4182,6 +4182,15 @@
         "open_followup_backed": 64,
         "open_intake_backed": 14,
         "recent_churns": [
+          {
+            "date": "2026-12-11",
+            "dest": null,
+            "id": "UFH14-B-8",
+            "kind": "ticked",
+            "sha": "ebcab0952c5db346c7589bf7496eb40024832ba3",
+            "text": "[non-inference] **Run the repaired RTE-Prefix live A/B and semantic gate** under a granted infer\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-11",
             "dest": null,
@@ -4243,15 +4252,6 @@
             "kind": "ticked",
             "sha": "d8664c60c3355f517d81ef2a2c4179a53753926d",
             "text": "HIL-9-ABSEQ-FOLLOWUP \u2014 mark HIL-9 item 11 resolved as no-amendment in the HIL-2 pre-first-suite-\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "d8664c60c3355f517d81ef2a2c4179a53753926d",
-            "text": "HIL-20-DPL-HOLD \u2014 record DP-L as decided HOLD; the three candidates stay report-column conventio\u2026",
             "window_48h": false
           }
         ],
