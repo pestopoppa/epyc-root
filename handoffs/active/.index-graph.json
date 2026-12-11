@@ -188,11 +188,11 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-11T16:00:20Z",
-  "head_sha": "7685465b38cf442022a1924bdb1d8d04786ebf01",
+  "generated_at": "2026-12-11T16:07:52Z",
+  "head_sha": "3ba5379c6789c5ccf8b1c883d0c4ddfe4038ed34",
   "inflow_summary": {
     "churn_48h": 32,
-    "churn_7d": 252,
+    "churn_7d": 251,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
@@ -202,11 +202,11 @@
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 22,
-      "ticked": 224,
+      "ticked": 223,
       "transferred_folded": 6
     },
     "closed_48h": 32,
-    "closed_7d": 224,
+    "closed_7d": 223,
     "followup_48h": 1,
     "followup_7d": 7,
     "intake_48h": 23,
@@ -1144,18 +1144,18 @@
       "track": "speculative decoding mtp refresh"
     },
     {
-      "actionable_open": 1,
+      "actionable_open": 0,
       "age_days": 0,
       "archived_closed": 138,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 158,
-      "closed_in_file": 20,
-      "dispatchable": 26,
+      "closed": 159,
+      "closed_in_file": 21,
+      "dispatchable": 25,
       "domain": "inference-research",
-      "effective_readiness": "actionable",
+      "effective_readiness": "inference_only",
       "gate_breakdown": {
-        "actionable": 1,
+        "actionable": 0,
         "dep_blocked": 13,
         "inference_gated": 7,
         "operator_gated": 5
@@ -1184,7 +1184,7 @@
         "followup_7d": 0,
         "intake_48h": 2,
         "intake_7d": 10,
-        "open_followup_backed": 23,
+        "open_followup_backed": 22,
         "open_intake_backed": 3,
         "recent_churns": [
           {
@@ -1311,7 +1311,7 @@
       },
       "last_advanced": "2026-12-11",
       "next_action": "Run YARN-NATIVE-WINDOW-GATE; then the REPL-EMB-A7 file + bounded-read probe (harness-program.md); \u2265256k YaRN parked until C8-1",
-      "open": 26,
+      "open": 25,
       "priority": 0.4643,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): YARN-E2 \u2014 (conditional on E1 passing) a stack-change package for an on-demand long-context",
@@ -1761,7 +1761,7 @@
       "id": "INF-77",
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 7,
+        "churn_7d": 6,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1771,11 +1771,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 7,
+        "closed_7d": 6,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -1835,15 +1835,6 @@
             "kind": "ticked",
             "sha": "e5ca59de260a8b750ce01df11962126cf1176204",
             "text": "DS41-B3.1 \u2014 Make the Engram gate exact at dot == +0.0 (intake-2124#record). Replace ggml_sgn(dot\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-04",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "41b3f79c04dd2336bf43efeaa0d12848a745f23c",
-            "text": "DS41-KV.1 \u2014 Compressed-plane KV type A/B on the DS41 port (intake-2116#record, intake-2122#recor\u2026",
             "window_48h": false
           }
         ],

@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-03",
-      "open": 148
+      "open": 147
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -1105,7 +1105,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 7,
+        "churn_7d": 6,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1115,11 +1115,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 7,
+        "closed_7d": 6,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -1179,15 +1179,6 @@
             "kind": "ticked",
             "sha": "e5ca59de260a8b750ce01df11962126cf1176204",
             "text": "DS41-B3.1 \u2014 Make the Engram gate exact at dot == +0.0 (intake-2124#record). Replace ggml_sgn(dot\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-04",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "41b3f79c04dd2336bf43efeaa0d12848a745f23c",
-            "text": "DS41-KV.1 \u2014 Compressed-plane KV type A/B on the DS41 port (intake-2116#record, intake-2122#recor\u2026",
             "window_48h": false
           }
         ],
@@ -2141,8 +2132,8 @@
     "long-context-program.md": {
       "archived_closed": 138,
       "blocked": 0,
-      "closed": 158,
-      "closed_in_file": 20,
+      "closed": 159,
+      "closed_in_file": 21,
       "guarded": 0,
       "inflow": {
         "churn_48h": 3,
@@ -2165,7 +2156,7 @@
         "followup_7d": 0,
         "intake_48h": 2,
         "intake_7d": 10,
-        "open_followup_backed": 23,
+        "open_followup_backed": 22,
         "open_intake_backed": 3,
         "recent_churns": [
           {
@@ -2291,7 +2282,7 @@
         ]
       },
       "last_advanced": "2026-12-11",
-      "open": 26,
+      "open": 25,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
