@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-11T16:07:52Z",
-  "head_sha": "3ba5379c6789c5ccf8b1c883d0c4ddfe4038ed34",
+  "generated_at": "2026-12-11T16:19:38Z",
+  "head_sha": "eee53684858e10e77b8ab139dbc3d7b086361aea",
   "inflow_summary": {
-    "churn_48h": 32,
-    "churn_7d": 251,
+    "churn_48h": 33,
+    "churn_7d": 252,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 32,
+      "ticked": 33,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 22,
-      "ticked": 223,
+      "ticked": 224,
       "transferred_folded": 6
     },
-    "closed_48h": 32,
-    "closed_7d": 223,
+    "closed_48h": 33,
+    "closed_7d": 224,
     "followup_48h": 1,
     "followup_7d": 7,
     "intake_48h": 23,
@@ -1164,22 +1164,22 @@
       "handoff": "long-context-program.md",
       "id": "INF-59",
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 14,
+        "churn_48h": 4,
+        "churn_7d": 15,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 13,
+          "ticked": 14,
           "transferred_folded": 1
         },
-        "closed_48h": 3,
-        "closed_7d": 13,
+        "closed_48h": 4,
+        "closed_7d": 14,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -1187,6 +1187,15 @@
         "open_followup_backed": 22,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-11",
+            "dest": null,
+            "id": "INF59-SYNC-SPLIT-AND-BELLOWS-SCREEN-1",
+            "kind": "ticked",
+            "sha": "eee53684858e10e77b8ab139dbc3d7b086361aea",
+            "text": "[non-inference] Run two zero-training offline screens on existing saved Qwen3.8-27B/Qwen4 Q/K/V \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-11",
             "dest": null,
@@ -1248,15 +1257,6 @@
             "kind": "ticked",
             "sha": "28bc7c45a21b810e197177fa4ecbb874cb05ddc1",
             "text": "K31 (P3, audits) \u2014 Expected-Attention server wiring + DSA prompt-path audit [non-inference]: (a)\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "b398c5acf20f097cfdb85807f8b47b600a27ee5f",
-            "text": "S8-c recency reservation (third S8 axis) [inference]: add keep_recent / recency_ratio to llama_k\u2026",
             "window_48h": false
           }
         ],
@@ -3792,8 +3792,8 @@
       "archived_closed": 450,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 548,
-      "closed_in_file": 98,
+      "closed": 549,
+      "closed_in_file": 99,
       "dispatchable": 28,
       "domain": "routing-and-optimization",
       "effective_readiness": "actionable",

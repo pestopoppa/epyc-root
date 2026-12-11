@@ -1955,8 +1955,8 @@
     "kv-cache-program.md": {
       "archived_closed": 450,
       "blocked": 1,
-      "closed": 548,
-      "closed_in_file": 98,
+      "closed": 549,
+      "closed_in_file": 99,
       "guarded": 0,
       "inflow": {
         "churn_48h": 5,
@@ -2123,11 +2123,11 @@
         "evidence": null
       },
       "refused": {
-        "528": "operator"
+        "532": "operator"
       },
       "row_id": "RTG-58",
       "state": "active",
-      "total": 577
+      "total": 578
     },
     "long-context-program.md": {
       "archived_closed": 138,
@@ -2136,22 +2136,22 @@
       "closed_in_file": 21,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 14,
+        "churn_48h": 4,
+        "churn_7d": 15,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 13,
+          "ticked": 14,
           "transferred_folded": 1
         },
-        "closed_48h": 3,
-        "closed_7d": 13,
+        "closed_48h": 4,
+        "closed_7d": 14,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -2159,6 +2159,15 @@
         "open_followup_backed": 22,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-11",
+            "dest": null,
+            "id": "INF59-SYNC-SPLIT-AND-BELLOWS-SCREEN-1",
+            "kind": "ticked",
+            "sha": "eee53684858e10e77b8ab139dbc3d7b086361aea",
+            "text": "[non-inference] Run two zero-training offline screens on existing saved Qwen3.8-27B/Qwen4 Q/K/V \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-11",
             "dest": null,
@@ -2220,15 +2229,6 @@
             "kind": "ticked",
             "sha": "28bc7c45a21b810e197177fa4ecbb874cb05ddc1",
             "text": "K31 (P3, audits) \u2014 Expected-Attention server wiring + DSA prompt-path audit [non-inference]: (a)\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "b398c5acf20f097cfdb85807f8b47b600a27ee5f",
-            "text": "S8-c recency reservation (third S8 axis) [inference]: add keep_recent / recency_ratio to llama_k\u2026",
             "window_48h": false
           }
         ],
