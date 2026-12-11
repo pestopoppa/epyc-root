@@ -188,8 +188,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-11T00:53:19Z",
-  "head_sha": "a3e2b598fb043a6506a33fad3a8f0e24be36c5fd",
+  "generated_at": "2026-12-11T00:56:24Z",
+  "head_sha": "57a3327937d0ec39e62583f5b4a03fc987e6ebd0",
   "inflow_summary": {
     "churn_48h": 30,
     "churn_7d": 267,
@@ -1382,15 +1382,15 @@
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 373,
-      "closed_in_file": 37,
-      "dispatchable": 11,
+      "closed": 374,
+      "closed_in_file": 38,
+      "dispatchable": 10,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 3,
-        "inference_gated": 4,
+        "inference_gated": 3,
         "operator_gated": 4
       },
       "guarded": 0,
@@ -1417,7 +1417,7 @@
         "followup_7d": 3,
         "intake_48h": 3,
         "intake_7d": 14,
-        "open_followup_backed": 9,
+        "open_followup_backed": 8,
         "open_intake_backed": 2,
         "recent_churns": [
           {
@@ -1572,7 +1572,7 @@
       },
       "last_advanced": "2026-12-08",
       "next_action": "champion/llama-cpp@184b8c93f; advance Wave 33/39 v12 candidates & Dec 7 Qwen4/HIP checks",
-      "open": 11,
+      "open": 10,
       "priority": 1.0,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep inf75-c5-native-abi-canary-q2: harness fix",
