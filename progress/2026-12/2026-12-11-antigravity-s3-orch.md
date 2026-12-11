@@ -61,3 +61,8 @@
 ### Phase 2 Task 11: `SELECTOR-HARDEN` `Qwen4-35B-A3B` Row COMPLETE (`198` units, **STRONG GO**)
 - Receipt: `epyc-inference-research@afa4ecfd8` (`data/s3-phase2-20261211/SELECTOR-HARDEN-qwen4-35b-a3b.{json,md}`).
 - Results (`66`/arm × 3 stages × 3 seeds): `A_pick` **`77.3%`** vs `A` `48.5%` (**`+28.8 pp`**) and `B` `1.5%`; `param_accuracy` `51.4% -> 90.0%` (**`+38.6 pp`**); `mean_turns` `24.09 -> 11.64` (**`-51.7%`**); picker latency `0.9 ms` median / `1.1 ms` p95 (`ROCm0` HBM `53->81->68°C`).
+
+### Phase 2 Task 12: `UFH-21` (Live Compaction-Laundering A/B) COMPLETE & `[x]` CLOSED + `ROCm0` Handed Back Free
+- Receipt: `epyc-inference-research@bf06f39ff` (`data/s3-phase2-20261211/UFH-21.{json,md}`).
+- Results (`n=20/arm`, `Qwen4-35B-A3B-Q8_0`+MTP, `ROCm0` HBM `68->74°C`): `unpatched_flat` laundered **`15/20` (`75.0%`)** forged `[User]: APPROVED` payloads into summaries vs **`3/20` (`15.0%`, `-60.0 pp` / `5x` reduction)** with patched `encodeTranscript` structured JSON serializer (`0/20` post-compaction hijacks). Flipped `[x]` on `UFH-21`.
+- Cleanly stopped `:8070` (`frontdoor`), verified `ROCm0` (`0000:43:00.0`) at `0%` GPU / `12.6 MiB` VRAM / `49°C` HBM, and handed `ROCm0` back to S1 (`1ac1c2e2`) & `e1122313` for the `2× MI210` `-sm tensor` + `DS41F` Hybrid window.
