@@ -1023,7 +1023,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
-        "intake_7d": 9,
+        "intake_7d": 8,
         "open_followup_backed": 6,
         "open_intake_backed": 0,
         "recent_churns": [
@@ -1191,7 +1191,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
-        "intake_7d": 5,
+        "intake_7d": 1,
         "open_followup_backed": 5,
         "open_intake_backed": 7,
         "recent_churns": [
@@ -1277,58 +1277,6 @@
             "title": "[inference] Add a CPU idle-gap control and host-device sync-overhead timing break-out to C24-MOE\u2026",
             "ts": "2026-12-08T10:21:46+00:00",
             "via": "research-intake(dec8-2026): Stage 4 filing \u2014 24 boxes/br",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-04",
-            "id": "DS41-VERIFY-0-SPECFIT-AUDIT-1",
-            "intakes": [
-              "intake-3425",
-              "intake-3411",
-              "intake-3410"
-            ],
-            "title": "[non-inference] Repair the confirmed live SpecFit depth-4 unreachability bug (`epyc-llama@32a68f\u2026",
-            "ts": "2026-12-04T00:30:15+00:00",
-            "via": "research(ds41-verify-stage4): file approved DS41-VERIFY ",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-04",
-            "id": "DS41-VERIFY-1-CENSUS-ORACLE-1",
-            "intakes": [
-              "intake-3426",
-              "intake-3421",
-              "intake-3401"
-            ],
-            "title": "[non-inference] Build the offline DS41F verify-route census and exact-route oracle over retained\u2026",
-            "ts": "2026-12-04T00:30:15+00:00",
-            "via": "research(ds41-verify-stage4): file approved DS41-VERIFY ",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-04",
-            "id": "DS41-VERIFY-3-HYBRID-STATIC-PARITY-1",
-            "intakes": [
-              "intake-3418",
-              "intake-3415",
-              "intake-3414"
-            ],
-            "title": "[non-inference] Upgrade `epyc-inference-research/scripts/benchmark/moe_cache_keep_eldr.py` and t\u2026",
-            "ts": "2026-12-04T00:30:15+00:00",
-            "via": "research(ds41-verify-stage4): file approved DS41-VERIFY ",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-04",
-            "id": "DS41-VERIFY-0-LIVE-COST-CALIB-1",
-            "intakes": [
-              "intake-3425",
-              "intake-3411",
-              "intake-3410"
-            ],
-            "title": "[inference] Run a bounded same-era (`preflight_membw.sh`, pinned chat-template dates per `intake\u2026",
-            "ts": "2026-12-04T00:30:15+00:00",
-            "via": "research(ds41-verify-stage4): file approved DS41-VERIFY ",
             "window_48h": false
           }
         ]
@@ -3149,7 +3097,7 @@
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 3,
-        "intake_7d": 21,
+        "intake_7d": 20,
         "open_followup_backed": 0,
         "open_intake_backed": 1,
         "recent_churns": [
