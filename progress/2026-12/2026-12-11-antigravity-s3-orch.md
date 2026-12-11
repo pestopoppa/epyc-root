@@ -45,3 +45,7 @@
 ### Phase 2 Task 7: `STREAM-DEGEN-GUARD-AB` COMPLETE & `[x]` CLOSED
 - Receipt: `epyc-inference-research@e52d8133c` (`data/s3-phase2-20261211/STREAM-DEGEN-GUARD-AB.{json,md}`).
 - Results (`n=300` streamed reqs/arm = `600` total, `ROCm0` HBM `57->80->75->73°C` via 5s auto-cool gate): stress tokens `56,248 -> 2,989` (`-94.7%`, `53,259` saved; `52 -> 0` `length`-capped loops), overall wall `3.79s -> 3.22s` (`-15.2%`), **`0` false aborts** across `150` normal requests -> **`GO — KEEP DEFAULT-ON`**.
+
+### Phase 2 Task 8: `TOOLCALL-PARSE-CLIENT-AB` COMPLETE & `[x]` CLOSED
+- Receipt: `epyc-inference-research@b9e25e607` (`data/s3-phase2-20261211/TOOLCALL-PARSE-CLIENT-AB.{json,md}`).
+- Results (`n=120` client tool calls/arm = `240` total, `ROCm0` HBM `72->69->63°C`): `120/120` (`100.0%`) valid & schema-matched in both arms, `0` invalid JSON, `0` arg leaks, `0` false retries -> **`SAFE / ZERO REGRESSION`**.
