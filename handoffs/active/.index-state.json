@@ -118,22 +118,22 @@
       "closed_in_file": 58,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 9,
+        "churn_48h": 1,
+        "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 9,
+          "ticked": 10,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 9,
+        "closed_48h": 1,
+        "closed_7d": 10,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -141,6 +141,15 @@
         "open_followup_backed": 8,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-11",
+            "dest": null,
+            "id": "AKX-PRECISION-CONTRACT-AND-COVERAGE-AUDIT-1",
+            "kind": "ticked",
+            "sha": "56fdd8e2f23c5056fb8cc2c376fc1ef45ffeba57",
+            "text": "[non-inference] Run an offline contract audit of retained AKX receipts and extend CPU/HIP canary\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -203,15 +212,6 @@
             "sha": "02ac931e6a12a382620635863631f3b1be8e19c2",
             "text": "[non-inference] Extend the AK keep gate around `AK-TENSORLEAN-BOUNDARY-AND-CANARY-GATES-1` (L49)\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-06",
-            "dest": null,
-            "id": "AKX-MUTATION-KILL-TABLE-1",
-            "kind": "ticked",
-            "sha": "06cfc88b65435fd13ce00be0da826240ba291079",
-            "text": "[inference] Plant about 20 rule-style mutants (precision, boundary, synchronization, index and t\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -263,7 +263,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-08",
+      "last_advanced": "2026-12-11",
       "open": 9,
       "owner_index": "inference-research-index.md",
       "prune": {
@@ -1395,22 +1395,22 @@
       "closed_in_file": 37,
       "guarded": 1,
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 13,
+        "churn_48h": 2,
+        "churn_7d": 14,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 12,
+          "ticked": 13,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 12,
+        "closed_48h": 2,
+        "closed_7d": 13,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -1418,6 +1418,15 @@
         "open_followup_backed": 17,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-11",
+            "dest": null,
+            "id": "EVL14-NOISE-FLOOR-RATCHET-AND-FIRED-DELTAS-1",
+            "kind": "ticked",
+            "sha": "56fdd8e2f23c5056fb8cc2c376fc1ef45ffeba57",
+            "text": "[non-inference] Harden scripts/autopilot/skill_efficacy_paired_ab.py (@963f0f3c) to close its li\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-10",
             "dest": null,
@@ -1480,15 +1489,6 @@
             "sha": "103ac236c7727fee680c2842cec0cc309fb6f848",
             "text": "E1 [loop\u00b7coord, after its queue] ARCH-1 \u2014 split the god-module (PARTIAL 2026-07-21 verified: tra\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-07",
-            "dest": null,
-            "id": "EV-22",
-            "kind": "removed_declined",
-            "sha": "97312d9097f4b082d1918ca8a34776c705b68c84",
-            "text": "**Cluster E \u2014 scoring \u2192 tracked as EV-CONF in [eval-tower-verification.md](eval-tower-program.md\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -1540,7 +1540,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-10",
+      "last_advanced": "2026-12-11",
       "open": 22,
       "owner_index": "research-evaluation-index.md",
       "prune": {
@@ -2537,7 +2537,7 @@
         "evidence": null
       },
       "refused": {
-        "349": "operator"
+        "350": "operator"
       },
       "row_id": "EVL-02",
       "state": "active",
@@ -3259,22 +3259,22 @@
       "closed_in_file": 19,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 3,
+        "churn_48h": 1,
+        "churn_7d": 4,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 3,
+        "closed_48h": 1,
+        "closed_7d": 4,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -3282,6 +3282,15 @@
         "open_followup_backed": 18,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-11",
+            "dest": null,
+            "id": "SEC-GGUF-CTIME-AND-LEXOTOMY-DIFF-1",
+            "kind": "ticked",
+            "sha": "56fdd8e2f23c5056fb8cc2c376fc1ef45ffeba57",
+            "text": "[non-inference] Harden GGUF supply-chain integrity against 2-byte in-place Q6_K control-boundary\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -3323,7 +3332,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-08",
+      "last_advanced": "2026-12-11",
       "open": 19,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {

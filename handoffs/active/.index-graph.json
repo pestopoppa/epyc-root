@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-11T15:56:57Z",
-  "head_sha": "6e043353121b383abe6d61240926ac3076b8e684",
+  "generated_at": "2026-12-11T15:58:46Z",
+  "head_sha": "56fdd8e2f23c5056fb8cc2c376fc1ef45ffeba57",
   "inflow_summary": {
-    "churn_48h": 29,
-    "churn_7d": 249,
+    "churn_48h": 32,
+    "churn_7d": 252,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 29,
+      "ticked": 32,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 22,
-      "ticked": 221,
+      "ticked": 224,
       "transferred_folded": 6
     },
-    "closed_48h": 29,
-    "closed_7d": 221,
+    "closed_48h": 32,
+    "closed_7d": 224,
     "followup_48h": 1,
     "followup_7d": 7,
     "intake_48h": 23,
@@ -580,7 +580,7 @@
     },
     {
       "actionable_open": 7,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 240,
       "blocked": 0,
       "blocked_by": [],
@@ -599,22 +599,22 @@
       "handoff": "eval-tower-program.md",
       "id": "EVL-14",
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 13,
+        "churn_48h": 2,
+        "churn_7d": 14,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 12,
+          "ticked": 13,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 12,
+        "closed_48h": 2,
+        "closed_7d": 13,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -622,6 +622,15 @@
         "open_followup_backed": 17,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-11",
+            "dest": null,
+            "id": "EVL14-NOISE-FLOOR-RATCHET-AND-FIRED-DELTAS-1",
+            "kind": "ticked",
+            "sha": "56fdd8e2f23c5056fb8cc2c376fc1ef45ffeba57",
+            "text": "[non-inference] Harden scripts/autopilot/skill_efficacy_paired_ab.py (@963f0f3c) to close its li\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-10",
             "dest": null,
@@ -684,15 +693,6 @@
             "sha": "103ac236c7727fee680c2842cec0cc309fb6f848",
             "text": "E1 [loop\u00b7coord, after its queue] ARCH-1 \u2014 split the god-module (PARTIAL 2026-07-21 verified: tra\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-07",
-            "dest": null,
-            "id": "EV-22",
-            "kind": "removed_declined",
-            "sha": "97312d9097f4b082d1918ca8a34776c705b68c84",
-            "text": "**Cluster E \u2014 scoring \u2192 tracked as EV-CONF in [eval-tower-verification.md](eval-tower-program.md\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -744,7 +744,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-10",
+      "last_advanced": "2026-12-11",
       "next_action": "Run EV-JUDGE-FPR-1 & EV-4b/EV-25 on stack-up; close AEI-AP-RERUN-ARM",
       "open": 23,
       "priority": 0.2143,
@@ -2220,7 +2220,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 3,
+      "age_days": 0,
       "archived_closed": 153,
       "blocked": 0,
       "blocked_by": [
@@ -2241,22 +2241,22 @@
       "handoff": "autokernel-akx-program.md",
       "id": "INF-82",
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 9,
+        "churn_48h": 1,
+        "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 9,
+          "ticked": 10,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 9,
+        "closed_48h": 1,
+        "closed_7d": 10,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -2264,6 +2264,15 @@
         "open_followup_backed": 8,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-11",
+            "dest": null,
+            "id": "AKX-PRECISION-CONTRACT-AND-COVERAGE-AUDIT-1",
+            "kind": "ticked",
+            "sha": "56fdd8e2f23c5056fb8cc2c376fc1ef45ffeba57",
+            "text": "[non-inference] Run an offline contract audit of retained AKX receipts and extend CPU/HIP canary\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -2326,15 +2335,6 @@
             "sha": "02ac931e6a12a382620635863631f3b1be8e19c2",
             "text": "[non-inference] Extend the AK keep gate around `AK-TENSORLEAN-BOUNDARY-AND-CANARY-GATES-1` (L49)\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-06",
-            "dest": null,
-            "id": "AKX-MUTATION-KILL-TABLE-1",
-            "kind": "ticked",
-            "sha": "06cfc88b65435fd13ce00be0da826240ba291079",
-            "text": "[inference] Plant about 20 rule-style mutants (precision, boundary, synchronization, index and t\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -2386,7 +2386,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-08",
+      "last_advanced": "2026-12-11",
       "next_action": "Run AKX-P2d W3 CPU floor, AKX-P3a confirmation rows (post-hold) & AKX-ALL-3..34",
       "open": 9,
       "priority": 0.1786,
@@ -3683,7 +3683,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 3,
+      "age_days": 0,
       "archived_closed": 121,
       "blocked": 0,
       "blocked_by": [],
@@ -3702,22 +3702,22 @@
       "handoff": "stack-lifecycle-program.md",
       "id": "RTG-36",
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 3,
+        "churn_48h": 1,
+        "churn_7d": 4,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 3,
+        "closed_48h": 1,
+        "closed_7d": 4,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -3725,6 +3725,15 @@
         "open_followup_backed": 18,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-11",
+            "dest": null,
+            "id": "SEC-GGUF-CTIME-AND-LEXOTOMY-DIFF-1",
+            "kind": "ticked",
+            "sha": "56fdd8e2f23c5056fb8cc2c376fc1ef45ffeba57",
+            "text": "[non-inference] Harden GGUF supply-chain integrity against 2-byte in-place Q6_K control-boundary\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -3766,7 +3775,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-08",
+      "last_advanced": "2026-12-11",
       "next_action": "Recompile stack_priors (OP-72) & reload for SCG-PRIORS-WARM-b; finish DRAFT-SEL-2; run SSU-F16 & SEC-ART-POST-f/d",
       "open": 19,
       "priority": 0.7143,
