@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-11T02:41:38Z",
-  "head_sha": "6ab06a063d9a90f92f572c9fab7b98826a50db5e",
+  "generated_at": "2026-12-11T02:48:29Z",
+  "head_sha": "2d863548fb5ada93009547d5f0fd02407ae0d8e4",
   "inflow_summary": {
-    "churn_48h": 34,
-    "churn_7d": 272,
+    "churn_48h": 35,
+    "churn_7d": 273,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 1,
-      "ticked": 33,
+      "ticked": 34,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 26,
-      "ticked": 240,
+      "ticked": 241,
       "transferred_folded": 6
     },
-    "closed_48h": 33,
-    "closed_7d": 240,
+    "closed_48h": 34,
+    "closed_7d": 241,
     "followup_48h": 1,
     "followup_7d": 36,
     "intake_48h": 25,
@@ -3948,44 +3948,53 @@
       "archived_closed": 450,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 547,
-      "closed_in_file": 97,
-      "dispatchable": 27,
+      "closed": 548,
+      "closed_in_file": 98,
+      "dispatchable": 26,
       "domain": "routing-and-optimization",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 6,
-        "inference_gated": 17,
+        "inference_gated": 16,
         "operator_gated": 5
       },
       "guarded": 0,
       "handoff": "kv-cache-program.md",
       "id": "RTG-58",
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 25,
+        "churn_48h": 7,
+        "churn_7d": 26,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 25,
+          "ticked": 26,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
-        "closed_7d": 25,
+        "closed_48h": 7,
+        "closed_7d": 26,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 4,
         "intake_7d": 7,
         "open_followup_backed": 20,
-        "open_intake_backed": 8,
+        "open_intake_backed": 7,
         "recent_churns": [
+          {
+            "date": "2026-12-11",
+            "dest": null,
+            "id": "MI210-QSA-Q4V-KV-1",
+            "kind": "ticked",
+            "sha": "2d863548fb5ada93009547d5f0fd02407ae0d8e4",
+            "text": "[inference] (post-v12 / v13 kernel toolkit) Support asymmetric `q8_0` K + `q4_0` V inside the fu\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-11",
             "dest": null,
@@ -4047,15 +4056,6 @@
             "kind": "ticked",
             "sha": "74cf17539d3b390c41115b79f237d19b3df53afc",
             "text": "KPF-28 \u2014 DS41 (dsv4 memory) checkpoint and fork characterisation (intake-2116#record, intake-213\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "bce5f59dfcf26f1a4d80efd55e7c848828ae8f46",
-            "text": "HYBRID-PREFIX-REUSE \u2014 make multi-turn prefix caching actually hit on hybrid (GDN/recurrent) prod\u2026",
             "window_48h": false
           }
         ],
@@ -4120,7 +4120,7 @@
       },
       "last_advanced": "2026-12-11",
       "next_action": "Run KPF-PRESSURE-RESTORE-27B-PEER-GATE & KPF-P1-REBASE-C23 (KPF-TOKENCAKE-OFFLOAD-1 merged & closed)",
-      "open": 28,
+      "open": 27,
       "priority": 0.9643,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep HSF-5P-NEXT-PROFILE-2: missing launcher: stopped 23:29:54Z rc1 by the ws58 ",

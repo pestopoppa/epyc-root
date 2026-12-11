@@ -28,7 +28,7 @@
       "blocked": 3,
       "handoffs": 9,
       "oldest_advance": "2026-12-08",
-      "open": 245
+      "open": 244
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -2041,33 +2041,42 @@
     "kv-cache-program.md": {
       "archived_closed": 450,
       "blocked": 1,
-      "closed": 547,
-      "closed_in_file": 97,
+      "closed": 548,
+      "closed_in_file": 98,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 25,
+        "churn_48h": 7,
+        "churn_7d": 26,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 25,
+          "ticked": 26,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
-        "closed_7d": 25,
+        "closed_48h": 7,
+        "closed_7d": 26,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 4,
         "intake_7d": 7,
         "open_followup_backed": 20,
-        "open_intake_backed": 8,
+        "open_intake_backed": 7,
         "recent_churns": [
+          {
+            "date": "2026-12-11",
+            "dest": null,
+            "id": "MI210-QSA-Q4V-KV-1",
+            "kind": "ticked",
+            "sha": "2d863548fb5ada93009547d5f0fd02407ae0d8e4",
+            "text": "[inference] (post-v12 / v13 kernel toolkit) Support asymmetric `q8_0` K + `q4_0` V inside the fu\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-11",
             "dest": null,
@@ -2129,15 +2138,6 @@
             "kind": "ticked",
             "sha": "74cf17539d3b390c41115b79f237d19b3df53afc",
             "text": "KPF-28 \u2014 DS41 (dsv4 memory) checkpoint and fork characterisation (intake-2116#record, intake-213\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "bce5f59dfcf26f1a4d80efd55e7c848828ae8f46",
-            "text": "HYBRID-PREFIX-REUSE \u2014 make multi-turn prefix caching actually hit on hybrid (GDN/recurrent) prod\u2026",
             "window_48h": false
           }
         ],
@@ -2201,7 +2201,7 @@
         ]
       },
       "last_advanced": "2026-12-11",
-      "open": 27,
+      "open": 26,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
