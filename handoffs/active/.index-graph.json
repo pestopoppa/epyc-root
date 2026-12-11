@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-11T18:59:10Z",
-  "head_sha": "e3677d5731f24eaa43779a493ec7b0378c227270",
+  "generated_at": "2026-12-11T19:05:44Z",
+  "head_sha": "015d8713ff5e757aea5e6add2d951409b8fcbe1b",
   "inflow_summary": {
-    "churn_48h": 37,
-    "churn_7d": 255,
+    "churn_48h": 38,
+    "churn_7d": 256,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 37,
+      "ticked": 38,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 22,
-      "ticked": 227,
+      "ticked": 228,
       "transferred_folded": 6
     },
-    "closed_48h": 37,
-    "closed_7d": 227,
+    "closed_48h": 38,
+    "closed_7d": 228,
     "followup_48h": 2,
     "followup_7d": 8,
     "intake_48h": 23,
@@ -3807,22 +3807,22 @@
       "handoff": "kv-cache-program.md",
       "id": "RTG-58",
       "inflow": {
-        "churn_48h": 8,
-        "churn_7d": 30,
+        "churn_48h": 9,
+        "churn_7d": 31,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 8,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 30,
+          "ticked": 31,
           "transferred_folded": 0
         },
-        "closed_48h": 8,
-        "closed_7d": 30,
+        "closed_48h": 9,
+        "closed_7d": 31,
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 4,
@@ -3830,6 +3830,15 @@
         "open_followup_backed": 19,
         "open_intake_backed": 7,
         "recent_churns": [
+          {
+            "date": "2026-12-11",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "015d8713ff5e757aea5e6add2d951409b8fcbe1b",
+            "text": "KPF-50: rocprof profile first (GPU window). [inference] On the P1 build, at 4 \u00d7 80k with a 60k f\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-11",
             "dest": null,
@@ -3891,15 +3900,6 @@
             "kind": "ticked",
             "sha": "e1460bcef3c0e5a3ea9592c5ec7aaa804f796d29",
             "text": "[non-inference] Before post-v12 cherry-pick of KPF-CKPT-THINNING-25592-RESTORE-1 (6d5698f0d), au\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-10",
-            "dest": null,
-            "id": "KPF-STAGED-DISK-CONVERSATION-1",
-            "kind": "ticked",
-            "sha": "e1460bcef3c0e5a3ea9592c5ec7aaa804f796d29",
-            "text": "[non-inference] Prototype bounded staged disk conversation save/restore reusing existing EPYC fu\u2026",
             "window_48h": true
           }
         ],
