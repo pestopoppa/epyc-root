@@ -2045,22 +2045,22 @@
       "closed_in_file": 96,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 24,
+        "churn_48h": 7,
+        "churn_7d": 25,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 24,
+          "ticked": 25,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
-        "closed_7d": 24,
+        "closed_48h": 7,
+        "closed_7d": 25,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 4,
@@ -2068,6 +2068,15 @@
         "open_followup_backed": 21,
         "open_intake_backed": 8,
         "recent_churns": [
+          {
+            "date": "2026-12-11",
+            "dest": null,
+            "id": "GPU-27B-SKINNY-SPLITK-DETERMINISM-1",
+            "kind": "ticked",
+            "sha": "9910b74dafc4cd484b9d13d7f5503a41f723a78d",
+            "text": "[inference] Make the 27B MI210 skinny Q8 split-K flush (mmq-q8-skinny.cu f32 unsafeAtomicAdd) ru\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-10",
             "dest": null,
@@ -2130,15 +2139,6 @@
             "sha": "bce5f59dfcf26f1a4d80efd55e7c848828ae8f46",
             "text": "HYBRID-PREFIX-REUSE \u2014 make multi-turn prefix caching actually hit on hybrid (GDN/recurrent) prod\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "e06512b2970b499645db32eb267ad7ca68e6a499",
-            "text": "KPF-27: revived prefix index (radix tree) \u2014 orchestrator side, behind ORCHESTRATOR_PREFIX_INDEX",
-            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -2200,7 +2200,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-10",
+      "last_advanced": "2026-12-11",
       "open": 28,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
