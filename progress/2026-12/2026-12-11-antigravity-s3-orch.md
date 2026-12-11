@@ -57,3 +57,7 @@
 ### Phase 2 Task 10: `UFH14-B-8` (`ORCHESTRATOR_PREFIX_STABLE_ORDER` live REPL A/B) COMPLETE & `[x]` CLOSED
 - Receipt: `epyc-inference-research@c362a21dc` (`data/s3-phase2-20261211/UFH14-B-8.{json,md}`).
 - Results (`n=8` paired `frontdoor:repl` tasks, `ROCm0` HBM `69->72->65°C`): baseline `85.7%` acc / `2.89s` vs `PREFIX_STABLE_ORDER=1` `50.0%` acc (`-35.7 pp`) / `3.49s` (`+21.0%`), `s4_omega_ab.py --live` preflight `rc=2` (Vidya table missing) -> **`KEEP_DEFAULT_OFF`**.
+
+### Phase 2 Task 11: `SELECTOR-HARDEN` `Qwen4-35B-A3B` Row COMPLETE (`198` units, **STRONG GO**)
+- Receipt: `epyc-inference-research@afa4ecfd8` (`data/s3-phase2-20261211/SELECTOR-HARDEN-qwen4-35b-a3b.{json,md}`).
+- Results (`66`/arm × 3 stages × 3 seeds): `A_pick` **`77.3%`** vs `A` `48.5%` (**`+28.8 pp`**) and `B` `1.5%`; `param_accuracy` `51.4% -> 90.0%` (**`+38.6 pp`**); `mean_turns` `24.09 -> 11.64` (**`-51.7%`**); picker latency `0.9 ms` median / `1.1 ms` p95 (`ROCm0` HBM `53->81->68°C`).
