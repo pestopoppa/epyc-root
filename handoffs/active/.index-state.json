@@ -28,7 +28,7 @@
       "blocked": 3,
       "handoffs": 9,
       "oldest_advance": "2026-12-08",
-      "open": 244
+      "open": 243
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -1955,8 +1955,8 @@
     "kv-cache-program.md": {
       "archived_closed": 450,
       "blocked": 1,
-      "closed": 551,
-      "closed_in_file": 101,
+      "closed": 552,
+      "closed_in_file": 102,
       "guarded": 0,
       "inflow": {
         "churn_48h": 8,
@@ -1979,7 +1979,7 @@
         "followup_7d": 2,
         "intake_48h": 4,
         "intake_7d": 9,
-        "open_followup_backed": 20,
+        "open_followup_backed": 19,
         "open_intake_backed": 7,
         "recent_churns": [
           {
@@ -2124,7 +2124,7 @@
         ]
       },
       "last_advanced": "2026-12-11",
-      "open": 26,
+      "open": 25,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2132,7 +2132,7 @@
         "evidence": null
       },
       "refused": {
-        "538": "operator"
+        "539": "operator"
       },
       "row_id": "RTG-58",
       "state": "active",
