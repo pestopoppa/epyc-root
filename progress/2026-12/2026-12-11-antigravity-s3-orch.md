@@ -20,3 +20,7 @@
 - **`CT-19-INJPOLICY-RELOAD` (`[x]` CLOSED):** live post-reload check confirmed `DOCUMENT_BODY_INJECTION_POLICY_DEFAULT == 'warn'`, `production_injection_scanning == True`, flagged fixture warning emitted (`epyc-inference-research@96ba01290`).
 - **`RTE-LOG-1` (live check PASS):** `prompt_layout_live_check.py --json` passed (`verdict=pass`, `n_problems=0`, `blocks[]` + `prompt_tokens=2768` + `cached_tokens=719` + `sources={benchmark:2}`, `unlabelled_source=0`; `epyc-inference-research@96ba01290`).
 - **`ORCH-SPECIAL-TOKEN-DEFANG-1` (live Qwen4 confirmation PASS):** `/tokenize` verified single-token special IDs on `Qwen4-35B-A3B`, `SpecialTokenDefanger` emitted `0` control IDs (`pass=true`), live `:8000` chat safely handled injection payload (`epyc-inference-research@96ba01290`).
+
+### Phase 2 Task 4: `UFH-CLIENT-SPIKE-1` Part 2 (OpenCode on `Qwen4-35B-A3B-Q8_0`+MTP)
+- Receipt: `epyc-inference-research@0815da114` (`data/s3-phase2-20261211/UFH-CLIENT-SPIKE-1.{json,md}`).
+- Results: `10/10` (`100%`) resolved (`9/9` clean, `1` `parser_kv` resolved before `client_rc=1`), `100%` tool-call validity (`138/138` clean, `0` schema mismatches / arg leaks), `100%` `SKILL.md` loaded/adopted, **`96.84%` prefix-cache hit rate**, `15.63s/task` mean wall, `ROCm0` HBM `43->65°C` (`pi_status: not_installed`).

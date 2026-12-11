@@ -1794,7 +1794,7 @@
         "evidence": null
       },
       "refused": {
-        "429": "dep"
+        "430": "dep"
       },
       "row_id": "UFH-01",
       "state": "active",
@@ -1807,22 +1807,22 @@
       "closed_in_file": 39,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 18,
+        "churn_48h": 2,
+        "churn_7d": 19,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 18,
+          "ticked": 19,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 18,
+        "closed_48h": 2,
+        "closed_7d": 19,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 3,
@@ -1830,6 +1830,15 @@
         "open_followup_backed": 7,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-11",
+            "dest": null,
+            "id": "MI210-DPP-WARP-REDUCE-MAX-1",
+            "kind": "ticked",
+            "sha": "65fa8d43baa0b710a4dcd781ebcbaca2b6d660e6",
+            "text": "[inference] Post-v12 only (after fdfabc802 v12 promotion): ISA-inspect gfx90a quantize_q8_1, top\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-11",
             "dest": null,
@@ -1891,15 +1900,6 @@
             "kind": "ticked",
             "sha": "579f6e57e5d97821821ae53d21ee70bd4c214111",
             "text": "[inference] Re-run the CPU gate on champion/llama-cpp at its current tip and record it with scri\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-07",
-            "dest": null,
-            "id": "QWEN4-HC-POST-3OP-FUSION-1",
-            "kind": "ticked",
-            "sha": "afc5b8d0a2389e806b382ea23ffe83e1d5c4bcfc",
-            "text": "[inference] Port upstream llama.cpp PR #33707 3-op SIGMOID->SCALE->DSV4_HC_POST (<false,true>) f\u2026",
             "window_48h": false
           }
         ],
