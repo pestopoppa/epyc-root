@@ -2548,22 +2548,22 @@
       "frozen": 1,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 10,
+        "churn_48h": 0,
+        "churn_7d": 9,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 10,
+          "ticked": 9,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 10,
+        "closed_48h": 0,
+        "closed_7d": 9,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -2578,7 +2578,7 @@
             "kind": "ticked",
             "sha": "21e2a36d2c739314931ff1c841e133396c72125f",
             "text": "WG-LFMI-2 \u2014 CPU + GPU decode, interleaved, both quants. Report pp/tg with stddev, peak",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-07",
@@ -3131,7 +3131,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 3,
-        "churn_7d": 39,
+        "churn_7d": 37,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3141,11 +3141,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 7,
-          "ticked": 27,
+          "ticked": 25,
           "transferred_folded": 5
         },
         "closed_48h": 3,
-        "closed_7d": 27,
+        "closed_7d": 25,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 3,
@@ -3634,53 +3634,7 @@
       "total": 36
     }
   },
-  "retired_inflows": [
-    {
-      "churn_48h": 0,
-      "churn_7d": 1,
-      "churn_breakdown_48h": {
-        "completed_archive": 0,
-        "removed_declined": 0,
-        "ticked": 0,
-        "transferred_folded": 0
-      },
-      "churn_breakdown_7d": {
-        "completed_archive": 0,
-        "removed_declined": 0,
-        "ticked": 0,
-        "transferred_folded": 1
-      },
-      "closed_48h": 0,
-      "closed_7d": 0,
-      "followup_48h": 0,
-      "followup_7d": 0,
-      "intake_48h": 0,
-      "intake_7d": 0,
-      "open_followup_backed": 0,
-      "open_intake_backed": 0,
-      "recent_churns": [
-        {
-          "date": "2026-12-03",
-          "dest": "handoffs/completed/rocm-kernel-authoring.md",
-          "id": "INF48-C6-CONTROLLER-PROOF",
-          "kind": "transferred_folded",
-          "sha": "6fb4c5dddc152c6bbe0362f85e58d265b7f5540a",
-          "text": "[inference] ONE discovery-controller iteration with C6 admission on the MI210 (model: none; op-l\u2026",
-          "window_48h": false
-        }
-      ],
-      "recent_followups": [],
-      "recent_intakes": [],
-      "retired": {
-        "date": "2026-12-03",
-        "dest_state": "completed",
-        "file": "handoffs/active/rocm-kernel-authoring.md",
-        "id": "INF-03",
-        "sha": "6fb4c5dddc152c6bbe0362f85e58d265b7f5540a",
-        "slug": "rocm-kernel-authoring"
-      }
-    }
-  ],
+  "retired_inflows": [],
   "row_id_collisions": {},
   "rows": {
     "EVL-02": {

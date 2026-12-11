@@ -1,0 +1,16 @@
+# 2026-12-11 — S3 Orchestrator / Harnessing (`antigravity-s3-orch`)
+
+## Overnight Ex-AutoPilot GPU Harness & Orchestrator Sprint
+
+### Phase 1: Bucket A2 Deterministic Guards Rollout + Phase 2 Staging (Cool Node 3 `72-79`, ZERO GPU)
+- **`epyc-orchestrator@f6f386f9`** (`test(bucket-a2): fix stale peek arity test & add live host guard verification`, `82 passed`, `ruff` clean):
+  - Fixed stale 4-arg `peek(1, 2, 3, 4)` arity test in `tests/unit/test_repl_tool_arg_validation.py` (`peek` gained 4th positional `length` in `2de09d6c`, unblocking the earlier Bucket A1 hold on `repl_tool_arg_validation`).
+  - Added live container verification in `tests/unit/test_bucket_a2_host_guards.py`: `repl_child_lane` applies seccomp, `NoNewPrivs`, RLIMITs (`2 GiB` `RLIMIT_AS`), and Landlock unskipped; `control_token_neutraliser` defaults cleanly to `warn` mode; `tool_process_cpu_pin` verified live (`os.sched_setaffinity`).
+- **`epyc-orchestrator@1c41b309`** (`feat(security): wire Bucket A2 RuntimeHooks into live tool & REPL dispatch`, `136 passed`, `ruff` clean):
+  - Wired `RuntimeHooks` (`tool_output_envelope`, `tool_output_attest_canary`, `tool_preexec_gate`) into live `ToolRegistry`, `TOOL`/`CALL`, and direct REPL builtin dispatch with strict request-local isolation, structured-return preservation, and 100% default-OFF no-op invariant (`tests/unit/test_runtime_hooks_live_wiring.py`).
+- **`epyc-orchestrator@e16a5720`** (`features(v12-rollout): enable 9/10 Bucket A2 guards & unblock repl_tool_arg_validation`, `271 passed`, `ruff` clean):
+  - Fixed `src/flag_env.py` `AUTOPILOT_*` production wave env lookup (`specs[0].env_var` instead of `key[len("ORCHESTRATOR_"):]`).
+  - Enabled **23/23 Bucket A1 + 9/10 Bucket A2 = 32/33** verified deterministic guards in `src/feature_waves.py` & `orchestration/runtime_flags.spec.yaml` (`runtime_flags_drift.py --strict` hermetic `0` drift; Bucket B `13` & Bucket C `149` untouched default-OFF).
+  - **Explicit hold (`1/10`):** `autopilot_speed_physical_bound` held OFF because `test_ap72_speed_ceiling_table::test_table_matches_stack_priors_measured_values_and_slots` flags stale `47.79 t/s` ceiling vs `113.78 t/s` v12 `stack_priors` for `qwen3.8-27b-q8_0`.
+- **Phase 2 live GPU harness staging (`/mnt/raid0/llm/tmp/s3-phase2-prep/`):**
+  - Built `PHASE2_RUNBOOK.json`, `wait_rocm0_hbm_cool.sh` (direct sysfs `0000:43:00.0` `hwmon6/temp3_input` `<= 75°C` MI210 HBM thermal gate), `reload_api_8000.sh` (strictly pinned to cool Node 3 `72-79`), 10 self-verifying frozen coding tasks, and all Phase 2 live A/B probe runners (`RTE-LOG-1`, `ORCH-SPECIAL-TOKEN-DEFANG-1`, `TOOLCALL-PARSE-CLIENT-AB`, `STREAM-DEGEN-GUARD-AB`, `PREFIX-CACHE-LAYOUT-AB`, `UFH-CLIENT-SPIKE-1` Part 2 + `HARNESS-QWEN4-PROPERTY-ARMS-1`, `UFH14-B1h`). Ready to launch Phase 2 on `:8070` (`ROCm0`) the instant S1 releases `ROCm0`.
