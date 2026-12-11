@@ -65,6 +65,9 @@ Immediate Month-1 off-host Colab Ultra 20x jobs with **zero dependency on finali
       · 2026-12-08 (operator target ruling): **Immediate Queue #2 — explicitly target already-released `Qwen4-35B-A3B` DFlash2** (verify RadixArk top-16 lattice geometry first); do NOT sink full training hours into retiring `Qwen3.8-27B`.
 
 ---
+- [ ] **COLAB-PHOTON-DISTILL-OBJECTIVE-PREP-1** [non-inference] Prepare an opt-in frozen-model logit-distillation loss arm (PiedPiperKV healing objective) inside the existing COLAB-PHOTON-KV-COMPRESSOR-27B-1 1-2 G4-h smoke package (zero extra Colab jobs or GPU-hours added; preserves 24h checkpoint/resume, C0/C3 + full-KV controls, actual-byte accounting incl. maps/scales/scratch, multi-doc/generated-answer/nontermination denominators, and 20-step OOM/time stop rule); keep full training held for Qwen4-27B and full FSQ training monitor-only.
+      · done when: Updated Colab prep script + unit smoke tests pass offline validating logit-distillation loss arm, checkpoint/resume, actual-byte accounting, and 20-step ceiling within the existing 1-2 G4-h smoke envelope.
+      · gate: COLAB-PHOTON-KV-COMPRESSOR-27B-1        · inputs: `research/deep-dives/intake-20261211-dec11/d02-async-attn-and-piedpiperkv.md` `research/deep-dives/intake-20261211-dec11/w2b-bellowskv-fsq-hgca.md`
 
 ## Track: colab-deferred-and-parked
 

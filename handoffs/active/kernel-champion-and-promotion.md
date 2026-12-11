@@ -354,6 +354,9 @@
       · done when: Post-v12 isolated MI210 Q8_0 GEMV ABBA HBM-bandwidth receipt filed with KEEP/DROP verdict, and deterministic negative expert-ID skip unit tests pass on CPU and ROCm0.
       · gate: none        · inputs: `research/deep-dives/intake-20261210-dec10/d01-lxe-and-plasm-kernels.md` `research/deep-dives/intake-20261210-dec10/w2a-rocm-dpp-and-moe-prs.md`
       · stop rule: Stop-on-answer on GEMV after 3 ABBA microbench pairs at N in {2048,5120,248320} if HBM bandwidth gain < 3% over eight_warp_q8_cdna2; negative-ID skip conformance runs independently as a deterministic correctness pass.
+- [ ] **QSA-TOPK-ORDER-REPEAT-1** [inference] On MI210 (v12 fdfabc802 and s1-v13-unified), run 5 identical greedy requests (200 tokens, n_probs=1) on Qwen4-35B-A3B Q8_0 (np=1) at 32k and 130k prompts (fused QSA path logged) to test whether cross-workgroup atomicAdd race ordering in ggml/src/ggml-cuda/top-k.cu:549,573 breaks greedy repeatability; if any diff occurs, sort decode top-k rows by cell and ABBA-gate at <=1% decode cost, and dump 32k/130k top_k indices to measure adjacent-token union ratio (/2051) gating two-token W32X at <=1.6.
+      · done when: JSON receipt under epyc-inference-research/data/ reports 5/5 greedy match or sorted-row ABBA verdict (<=1% decode cost, 0 KLD drift) plus 32k/130k median adjacent-token top_k union ratio (/2051) with GO/DROP for two-token W32X.
+      · gate: none        · inputs: `research/deep-dives/intake-20261211-dec11/d01-weave-and-llamacpp-qsa-fattn.md`
 
 ### +20% kernel goal — current campaign continuation
 - [ ] **CPU96-MASTER-WALL-COST** [non-inference] Bound the lighter master-thread observer cost before any further Q38FN CPU attribution model run.

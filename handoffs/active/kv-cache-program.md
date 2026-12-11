@@ -490,6 +490,12 @@ orchestrator prefix-cache rows), [`agentic-serving-harness-fixes.md`](harness-pr
       · stop rule: model Qwen4-35B-A3B Q4_K_M (Q8_0 for G4 capacity) · build v13 branch from `fdfabc802` · metric KLD vs f16 KV (lower), decode tok/s (higher), VRAM GiB · question: does fused `q4_0` V buy KV capacity at acceptable quality without losing decode speed · effect vs error: KV saving is exact arithmetic; KLD judged against the A/A floor; speed against repeat spread · checkpoints: G2 first (runs on the masked dense path today, before any kernel work), then G1, G3, G4 · stop on answer: G2 drop ends the task with no kernel work · futility: stop if the ported kernel is >3% slower than fused `q8_0`/`q8_0` after one occupancy pass
       · region: MI210 GPU (build and test-source work is CPU-only) · rule: keep only if G1-G4 all pass
       · gate: none        · inputs: `handoffs/active/kv-cache-program.md` `research/deep-dives/intake-20261206-dec6/d02-octave-kv.md`
+- [ ] **CPU-QSA-ELIDE-ASYM-1** [non-inference] On an experimental CPU branch off fdfabc802, relax ggml_cpu_qsa_mask_elide_setup (ggml/src/ggml-cpu/ggml-cpu.c:4531) to permit v->type != k->type wherever sparse CPU flash attention (ggml/src/ggml-cpu/ops.cpp:17718-17720) already accepts asymmetric KV (e.g. q8_0 K / q4_0 V), and add a bit-exact q8_0/q4_0 elision unit test avoiding unread O(n_kv) mask materialization per layer.
+      · done when: Experimental CPU branch compiles cleanly and unit test confirms bit-exact output parity for q8_0/q4_0 QSA mask elision with zero mask materialization overhead.
+      · gate: none        · inputs: `research/deep-dives/intake-20261211-dec11/d01-weave-and-llamacpp-qsa-fattn.md`
+- [ ] **KPF-42-PREFILL-DENSE-SHARE-1** [inference] Under KPF-42 on MI210 v12 (Qwen3.8-27B Q8_0, q8_0 KV, unified, np=4, 4x16k and 4x80k with 1-3 parked neighbours), capture one GGML_CUDA_FA_ROWS_TRACE=1 pass and one rocprofv3 pass reporting the prefill kernel-time share of FLASH_ATTN_EXT nodes forced dense by the r7 parity rule; close if <3%, else file a compile-time CDNA2 MFMA kv_rows prefill arm.
+      · done when: JSON trace + rocprofv3 receipt reports exact dense-fallback prefill kernel-time share on 4x16k and 4x80k (1-3 parked neighbours) and records CLOSE (<3%) or MFMA-PREFILL-ARM (>=3%).
+      · gate: KPF-42        · inputs: `research/deep-dives/intake-20261211-dec11/w2a-llamacpp-hip-kvrows-ple.md`
 
 ## Track: heterogeneous-slot-fabric-residency
 
