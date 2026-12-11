@@ -28,7 +28,7 @@
       "blocked": 3,
       "handoffs": 9,
       "oldest_advance": "2026-12-08",
-      "open": 245
+      "open": 244
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -1721,22 +1721,22 @@
       "closed_in_file": 41,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 18,
+        "churn_48h": 4,
+        "churn_7d": 19,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 18,
+          "ticked": 19,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 18,
+        "closed_48h": 4,
+        "closed_7d": 19,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 3,
@@ -1744,6 +1744,15 @@
         "open_followup_backed": 6,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-11",
+            "dest": null,
+            "id": "QSA-TOPK-ORDER-REPEAT-1",
+            "kind": "ticked",
+            "sha": "acd470ac1fb593c3a17a48fdb8735a332f3ae765",
+            "text": "[inference] On MI210 (v12 fdfabc802 and s1-v13-unified), run 5 identical greedy requests (200 to\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-11",
             "dest": null,
@@ -1805,15 +1814,6 @@
             "kind": "ticked",
             "sha": "63547abaff37370808f736df70603b8a6859f08e",
             "text": "[non-inference] Add adversarial regression tests covering (a) ggml-alloc HC row-write overlap ac\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": "CH-NOREG-GATE-TIP",
-            "kind": "ticked",
-            "sha": "90ac6cddfeff478b170d42e05f2147d576c1731e",
-            "text": "[inference] Run the no-regression gate (GPU and CPU vs production v11) on the champion/llama-cpp\u2026",
             "window_48h": false
           }
         ],
@@ -1955,8 +1955,8 @@
     "kv-cache-program.md": {
       "archived_closed": 450,
       "blocked": 1,
-      "closed": 550,
-      "closed_in_file": 100,
+      "closed": 551,
+      "closed_in_file": 101,
       "guarded": 0,
       "inflow": {
         "churn_48h": 7,
@@ -1979,7 +1979,7 @@
         "followup_7d": 2,
         "intake_48h": 4,
         "intake_7d": 9,
-        "open_followup_backed": 21,
+        "open_followup_backed": 20,
         "open_intake_backed": 7,
         "recent_churns": [
           {
@@ -2124,7 +2124,7 @@
         ]
       },
       "last_advanced": "2026-12-11",
-      "open": 27,
+      "open": 26,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2132,7 +2132,7 @@
         "evidence": null
       },
       "refused": {
-        "532": "operator"
+        "537": "operator"
       },
       "row_id": "RTG-58",
       "state": "active",

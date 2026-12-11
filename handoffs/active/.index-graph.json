@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-11T17:40:06Z",
-  "head_sha": "da1a79805265d3608def171b5c8e7af9de1ca55d",
+  "generated_at": "2026-12-11T17:46:16Z",
+  "head_sha": "acd470ac1fb593c3a17a48fdb8735a332f3ae765",
   "inflow_summary": {
-    "churn_48h": 35,
-    "churn_7d": 253,
+    "churn_48h": 36,
+    "churn_7d": 254,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 35,
+      "ticked": 36,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 22,
-      "ticked": 225,
+      "ticked": 226,
       "transferred_folded": 6
     },
-    "closed_48h": 35,
-    "closed_7d": 225,
+    "closed_48h": 36,
+    "closed_7d": 226,
     "followup_48h": 2,
     "followup_7d": 8,
     "intake_48h": 23,
@@ -1352,22 +1352,22 @@
       "handoff": "kernel-champion-and-promotion.md",
       "id": "INF-65",
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 18,
+        "churn_48h": 4,
+        "churn_7d": 19,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 18,
+          "ticked": 19,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 18,
+        "closed_48h": 4,
+        "closed_7d": 19,
         "followup_48h": 0,
         "followup_7d": 3,
         "intake_48h": 3,
@@ -1375,6 +1375,15 @@
         "open_followup_backed": 6,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-11",
+            "dest": null,
+            "id": "QSA-TOPK-ORDER-REPEAT-1",
+            "kind": "ticked",
+            "sha": "acd470ac1fb593c3a17a48fdb8735a332f3ae765",
+            "text": "[inference] On MI210 (v12 fdfabc802 and s1-v13-unified), run 5 identical greedy requests (200 to\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-11",
             "dest": null,
@@ -1436,15 +1445,6 @@
             "kind": "ticked",
             "sha": "63547abaff37370808f736df70603b8a6859f08e",
             "text": "[non-inference] Add adversarial regression tests covering (a) ggml-alloc HC row-write overlap ac\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": "CH-NOREG-GATE-TIP",
-            "kind": "ticked",
-            "sha": "90ac6cddfeff478b170d42e05f2147d576c1731e",
-            "text": "[inference] Run the no-regression gate (GPU and CPU vs production v11) on the champion/llama-cpp\u2026",
             "window_48h": false
           }
         ],
@@ -3792,14 +3792,14 @@
       "archived_closed": 450,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 550,
-      "closed_in_file": 100,
-      "dispatchable": 27,
+      "closed": 551,
+      "closed_in_file": 101,
+      "dispatchable": 26,
       "domain": "routing-and-optimization",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
-        "dep_blocked": 7,
+        "dep_blocked": 6,
         "inference_gated": 16,
         "operator_gated": 5
       },
@@ -3827,7 +3827,7 @@
         "followup_7d": 2,
         "intake_48h": 4,
         "intake_7d": 9,
-        "open_followup_backed": 21,
+        "open_followup_backed": 20,
         "open_intake_backed": 7,
         "recent_churns": [
           {
@@ -3973,7 +3973,7 @@
       },
       "last_advanced": "2026-12-11",
       "next_action": "Run KPF-PRESSURE-RESTORE-27B-PEER-GATE & KPF-P1-REBASE-C23 (KPF-TOKENCAKE-OFFLOAD-1 merged & closed)",
-      "open": 28,
+      "open": 27,
       "priority": 0.9643,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep HSF-5P-NEXT-PROFILE-2: missing launcher: stopped 23:29:54Z rc1 by the ws58 ",
