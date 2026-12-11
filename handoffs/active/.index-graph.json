@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-11T15:55:41Z",
-  "head_sha": "46d4bde72ecae617e047887714acc5f0acf60f13",
+  "generated_at": "2026-12-11T15:56:57Z",
+  "head_sha": "6e043353121b383abe6d61240926ac3076b8e684",
   "inflow_summary": {
-    "churn_48h": 28,
-    "churn_7d": 250,
+    "churn_48h": 29,
+    "churn_7d": 249,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 28,
+      "ticked": 29,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 22,
-      "ticked": 222,
+      "ticked": 221,
       "transferred_folded": 6
     },
-    "closed_48h": 28,
-    "closed_7d": 222,
+    "closed_48h": 29,
+    "closed_7d": 221,
     "followup_48h": 1,
     "followup_7d": 7,
     "intake_48h": 23,
@@ -579,18 +579,18 @@
       "track": "episodic memory integrity"
     },
     {
-      "actionable_open": 8,
+      "actionable_open": 7,
       "age_days": 1,
       "archived_closed": 240,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 276,
-      "closed_in_file": 36,
-      "dispatchable": 23,
+      "closed": 277,
+      "closed_in_file": 37,
+      "dispatchable": 22,
       "domain": "research-evaluation",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 8,
+        "actionable": 7,
         "dep_blocked": 7,
         "inference_gated": 4,
         "operator_gated": 5
@@ -619,7 +619,7 @@
         "followup_7d": 0,
         "intake_48h": 2,
         "intake_7d": 8,
-        "open_followup_backed": 18,
+        "open_followup_backed": 17,
         "open_intake_backed": 6,
         "recent_churns": [
           {
@@ -746,7 +746,7 @@
       },
       "last_advanced": "2026-12-10",
       "next_action": "Run EV-JUDGE-FPR-1 & EV-4b/EV-25 on stack-up; close AEI-AP-RERUN-ARM",
-      "open": 24,
+      "open": 23,
       "priority": 0.2143,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): EV-9 frontier-tier candidate \u2014 FrontierCS (arXiv 2512.15699). EV-9 records production suit",
@@ -2219,20 +2219,20 @@
       "track": "exl3 cpu mi210 implementation"
     },
     {
-      "actionable_open": 1,
+      "actionable_open": 0,
       "age_days": 3,
       "archived_closed": 153,
       "blocked": 0,
       "blocked_by": [
         "INF-65"
       ],
-      "closed": 210,
-      "closed_in_file": 57,
-      "dispatchable": 10,
+      "closed": 211,
+      "closed_in_file": 58,
+      "dispatchable": 9,
       "domain": "inference-research",
       "effective_readiness": "blocked",
       "gate_breakdown": {
-        "actionable": 1,
+        "actionable": 0,
         "dep_blocked": 1,
         "inference_gated": 6,
         "operator_gated": 2
@@ -2261,7 +2261,7 @@
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 7,
-        "open_followup_backed": 9,
+        "open_followup_backed": 8,
         "open_intake_backed": 1,
         "recent_churns": [
           {
@@ -2388,7 +2388,7 @@
       },
       "last_advanced": "2026-12-08",
       "next_action": "Run AKX-P2d W3 CPU floor, AKX-P3a confirmation rows (post-hold) & AKX-ALL-3..34",
-      "open": 10,
+      "open": 9,
       "priority": 0.1786,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): AKX-P1d \u2014 negative and positive controls. [inference] 2026-11-07 (AutoKernel): fixture hal",
@@ -2593,29 +2593,39 @@
       "handoff": "colab-training-program.md",
       "id": "INF-89",
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 0,
+        "churn_48h": 1,
+        "churn_7d": 1,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 0,
+        "closed_48h": 1,
+        "closed_7d": 1,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 1,
         "open_followup_backed": 5,
         "open_intake_backed": 1,
-        "recent_churns": [],
+        "recent_churns": [
+          {
+            "date": "2026-12-11",
+            "dest": null,
+            "id": "COLAB-PHOTON-DISTILL-OBJECTIVE-PREP-1",
+            "kind": "ticked",
+            "sha": "6e043353121b383abe6d61240926ac3076b8e684",
+            "text": "[non-inference] Prepare an opt-in frozen-model logit-distillation loss arm (PiedPiperKV healing \u2026",
+            "window_48h": true
+          }
+        ],
         "recent_followups": [],
         "recent_intakes": [
           {
@@ -3357,7 +3367,7 @@
       "id": "RTG-22",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 14,
+        "churn_7d": 12,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3367,11 +3377,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 11,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 11,
+        "closed_7d": 9,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -3677,14 +3687,14 @@
       "archived_closed": 121,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 139,
-      "closed_in_file": 18,
-      "dispatchable": 20,
+      "closed": 140,
+      "closed_in_file": 19,
+      "dispatchable": 19,
       "domain": "routing-and-optimization",
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 0,
-        "dep_blocked": 20,
+        "dep_blocked": 19,
         "inference_gated": 0,
         "operator_gated": 0
       },
@@ -3712,7 +3722,7 @@
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 1,
-        "open_followup_backed": 19,
+        "open_followup_backed": 18,
         "open_intake_backed": 1,
         "recent_churns": [
           {
@@ -3758,7 +3768,7 @@
       },
       "last_advanced": "2026-12-08",
       "next_action": "Recompile stack_priors (OP-72) & reload for SCG-PRIORS-WARM-b; finish DRAFT-SEL-2; run SSU-F16 & SEC-ART-POST-f/d",
-      "open": 20,
+      "open": 19,
       "priority": 0.7143,
       "priority_basis": {
         "basis": "T2 non-inference best open item (N): SEC-ART-POST-f \u2014 Recompile the orchestrator lean registry + stack_priors from the master r",

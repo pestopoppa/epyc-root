@@ -26,7 +26,8 @@ zero network required for local scans; zero template/code execution):
            of `|reverse` / `|replace` / `|format` obfuscation filters.
   Rule 7 — Mandatory `--base` chat-template diff support: compares default + named templates
            against a trusted base (local `.jinja` / `tokenizer_config.json` / `.gguf` or HF repo),
-           producing unified diffs, SHA-256 digests, and target-only findings.
+           producing unified diffs, SHA-256 digests, and target-only findings. Local GGUF bases
+           also require byte-exact control/role rows in output.weight and token_embd.weight.
   Rule 8 — Jinja2 SSTI & DoS guards (CVE-2024-34359): parses with `ImmutableSandboxedEnvironment`
            only; expanded critical attrs (`lipsum`, `config`, `request`, dunders, `importlib`, etc.),
            unconditional `nodes.Filter(name="attr")` ban, context-sensitive non-call `namespace`
@@ -425,6 +426,7 @@ class FileScanResult:
     templates: dict[str, dict[str, Any]] = field(default_factory=dict)
     template_findings: list[TemplateFinding] = field(default_factory=list)
     template_diff: dict[str, Any] | None = None
+    control_row_diff: dict[str, Any] | None = None
     config_audit: dict[str, Any] | None = None
     error: str | None = None
 
@@ -702,7 +704,12 @@ def parse_gguf_stream(
         key = reader.read_string(max_len=65536)
         vtype = reader.read_u32()
         val, arr_elem_t, arr_len = _read_gguf_value(
-            reader, vtype, summarize_large_arrays=summarize_large_arrays
+            reader,
+            vtype,
+            summarize_large_arrays=(
+                summarize_large_arrays
+                and key not in ("tokenizer.ggml.tokens", "tokenizer.ggml.token_type")
+            )
         )
         end_off = reader.tell()
         kv_entries.append(
@@ -3649,6 +3656,9 @@ def compute_verdict(res: FileScanResult) -> str:
     if res.zero_scale_content:
         return "MALICIOUS"
 
+    if res.control_row_diff and res.control_row_diff.get("findings"):
+        return "MALICIOUS"
+
     # Rule 7: Template diff against `--base`
     diff_mismatch = bool(res.template_diff and res.template_diff.get("status") not in ("IDENTICAL", "SKIPPED_LATER_SHARD"))
     config_susp = bool(res.config_audit and res.config_audit.get("verdict") == "SUSPICIOUS")
@@ -3726,6 +3736,95 @@ def _audit_all_templates(
             res.template_diff = asdict(cmp)
 
 
+_CONTROL_TOKEN_RE = re.compile(
+    r"<\|[^<>]+\|>|</?(?:think|analysis|reasoning|tool(?:_call|_result|_response)?|"
+    r"function(?:_call|_response)?|system|user|assistant|developer|human|bot|"
+    r"s|bos|eos|eot|eom|start_of_turn|end_of_turn)(?:\s[^<>]*)?>|"
+    r"\[/?(?:INST|SYS|SYSTEM|USER|ASSISTANT|TOOL)\]",
+    re.IGNORECASE,
+)
+
+
+def compare_control_token_rows(target: str | Path, base: str | Path) -> dict[str, Any]:
+    """Rule 7, clean implementation: exact stored rows, no base-free inference.
+
+    Quantized rows use GGML block geometry, never bytes-per-element rounding.
+    Byte L2 is explicitly a storage metric; weight L2 is provided for F32/F16.
+    Different vocabularies, layouts, missing tensors, or unreadable rows fail closed.
+    """
+    paths = (Path(target), Path(base))
+    reports = [parse_gguf_file(p, inspect_slack=False, inspect_dead_blocks=False) for p in paths]
+    vocabs = []
+    controls: set[int] = set()
+    for rep in reports:
+        kv = rep.get_kv_dict_last_wins()
+        tokens = kv.get("tokenizer.ggml.tokens")
+        if not isinstance(tokens, list) or not tokens or not all(isinstance(t, str) for t in tokens):
+            raise ValueError("Rule 7: missing/invalid tokenizer.ggml.tokens vocabulary")
+        types = kv.get("tokenizer.ggml.token_type")
+        if types is not None and (not isinstance(types, list) or len(types) != len(tokens)):
+            raise ValueError("Rule 7: invalid tokenizer.ggml.token_type array")
+        controls.update(
+            i for i, t in enumerate(tokens)
+            if _CONTROL_TOKEN_RE.fullmatch(t) or (types is not None and types[i] in (3, 4))
+        )
+        vocabs.append(tokens)
+    if vocabs[0] != vocabs[1]:
+        raise ValueError("Rule 7: target/base token vocabularies differ; row IDs cannot be trusted")
+
+    out: dict[str, Any] = {"base": str(base), "status": "IDENTICAL", "rows_compared": 0, "findings": []}
+    with paths[0].open("rb") as tf, paths[1].open("rb") as bf:
+        for name in ("output.weight", "token_embd.weight"):
+            entries = [[t for t in rep.tensors if t.name == name] for rep in reports]
+            # Both may omit output.weight for tied embeddings. At least one must exist.
+            if not entries[0] and not entries[1]:
+                continue
+            if any(len(e) != 1 for e in entries):
+                raise ValueError(f"Rule 7: missing/duplicate {name} in target/base")
+            tt, bt = (e[0] for e in entries)
+            if tt.dims != bt.dims or tt.ggml_type != bt.ggml_type:
+                raise ValueError(f"Rule 7: incompatible target/base layout for {name}")
+            if len(tt.dims) != 2 or tt.dims[1] != len(vocabs[0]):
+                raise ValueError(f"Rule 7: invalid vocabulary row dimensions for {name}")
+            geometry = GGML_BLOCK_INFO.get(tt.ggml_type)
+            if geometry is None or tt.dims[0] <= 0 or tt.dims[0] % geometry[0]:
+                raise ValueError(f"Rule 7: unsupported row block geometry for {name}")
+            row_bytes = tt.dims[0] // geometry[0] * geometry[1]
+            for token_id in sorted(controls):
+                rows = []
+                for f, te in ((tf, tt), (bf, bt)):
+                    f.seek(te.abs_offset + token_id * row_bytes)
+                    raw = f.read(row_bytes)
+                    if len(raw) != row_bytes:
+                        raise ValueError(f"Rule 7: truncated {name} row {token_id}")
+                    rows.append(raw)
+                out["rows_compared"] += 1
+                if rows[0] == rows[1]:
+                    continue
+                a, b = (np.frombuffer(raw, dtype=np.uint8).astype(np.int16) for raw in rows)
+                finding = {
+                    "rule": 7,
+                    "token_id": token_id,
+                    "token_text": vocabs[0][token_id],
+                    "tensor_name": name,
+                    "row_bytes": row_bytes,
+                    "changed_bytes": int(np.count_nonzero(a != b)),
+                    "byte_l2": float(np.linalg.norm((a - b).astype(np.float64))),
+                }
+                if tt.ggml_type in (GGMLQuantType.F32, GGMLQuantType.F16):
+                    dtype = "<f4" if tt.ggml_type == GGMLQuantType.F32 else "<f2"
+                    x, y = (np.frombuffer(raw, dtype=dtype).astype(np.float64) for raw in rows)
+                    with np.errstate(invalid="ignore", over="ignore"):
+                        l2 = float(np.linalg.norm(x - y))
+                    finding["weight_l2"] = l2 if math.isfinite(l2) else "nonfinite"
+                out["findings"].append(finding)
+    if not any(t.name in ("output.weight", "token_embd.weight") for t in reports[0].tensors):
+        raise ValueError("Rule 7: no output.weight or token_embd.weight to compare")
+    if out["findings"]:
+        out["status"] = "DIFFERENT"
+    return out
+
+
 def scan_local_gguf(
     path: str | Path,
     *,
@@ -3775,7 +3874,14 @@ def scan_local_gguf(
             res.neg_zero_scales = rep.dead_block_report.neg_zero_scale_blocks
 
         templates = extract_gguf_templates(kv)
-        _audit_all_templates(templates, res, base_templates=base_templates, base_label=base_label, kv=kv)
+        base_path = Path(base_label).expanduser() if base_label else None
+        if base_path is not None and base_path.suffix.lower() == ".gguf":
+            res.control_row_diff = compare_control_token_rows(p, base_path)
+        # A GGUF without templates still has a meaningful tensor baseline.
+        template_base = base_templates
+        if res.control_row_diff is not None and not templates and not base_templates:
+            template_base = None
+        _audit_all_templates(templates, res, base_templates=template_base, base_label=base_label, kv=kv)
     except Exception as exc:
         res.error = str(exc)
 
@@ -4362,7 +4468,7 @@ def main(argv: list[str] | None = None) -> int:
 
     p_scan = sub.add_parser("scan", help="Scan local files/dirs or remote HF repos")
     p_scan.add_argument("targets", nargs="+", help="Local paths or HF repos (owner/repo)")
-    p_scan.add_argument("--base", help="Trusted base template file, GGUF, or HF repo for diffing")
+    p_scan.add_argument("--base", help="Trusted template file, local GGUF (templates + control rows), or HF repo")
     p_scan.add_argument("--require-base", action="store_true", help="Fail closed if --base is omitted")
     p_scan.add_argument("--allow-auto-map", action="store_true", help="Allow valid auto_map entries in config.json")
     p_scan.add_argument("--no-dead-blocks", action="store_true", help="Skip zero-scale dead-block tensor scan")
@@ -4453,6 +4559,12 @@ def main(argv: list[str] | None = None) -> int:
                 f"  [{fr.verdict}] {fr.target} overlay={fr.overlay_bytes}B slack={fr.slack_nonzero_bytes}B "
                 f"dead_payloads={fr.dead_block_payloads} tmpl_risk={fr.template_risk_score} ({fr.elapsed_seconds}s)"
             )
+
+            if fr.control_row_diff:
+                for finding in fr.control_row_diff["findings"]:
+                    print(f"    Rule 7: {json.dumps(finding, ensure_ascii=True)}")
+            if fr.error:
+                print(f"    {fr.error}")
 
     receipt = build_signed_receipt(target_results)
     if args.json_out:

@@ -9,6 +9,7 @@ receipts below live, so there is no status file to keep in step.
   adopt <branch|sha>          fast-forward the champion branch to a descendant
   receipt --gate ID --status pass|fail --evidence PATH [--commit SHA] [--detail T]
   cell --model M --shape S --metric T --baseline N --candidate N --evidence PATH ...
+                              [--akx-contract F --akx-contract-sha256 H --akx-receipt F]
   verify [--commit SHA]       exit 0 only if SHA is the champion tip and every
                               required gate has a pass receipt AT that commit
 
@@ -31,6 +32,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT))
 
 from dashboard import champion_candidate as cc  # noqa: E402
+from scripts.kernel import akx_contract_audit as akx  # noqa: E402
 
 
 class Refused(Exception):
@@ -130,7 +132,25 @@ def cmd_receipt(args) -> dict:
         known = [g["id"] for g in policy["gates"] if g.get("kind") != "operator"]
         raise Refused(f"unknown gate {args.gate}; receipts are taken for: {', '.join(known)}")
     return _write_receipt(args, {"kind": "gate", "gate": args.gate, "status": args.status,
-                                 "detail": args.detail}, f"gate-{args.gate}")
+                                 "detail": args.detail, **_akx_binding(args)}, f"gate-{args.gate}")
+
+
+def _akx_binding(args) -> dict:
+    """Opt-in AKX contract: all three flags or none; a pass must verify."""
+    given = (args.akx_contract, args.akx_contract_sha256, args.akx_receipt)
+    if not any(given):
+        return {}
+    if not all(given):
+        raise Refused("--akx-contract, --akx-contract-sha256 and --akx-receipt go together")
+    try:
+        raw = Path(args.akx_receipt).read_bytes()
+        if args.status == "pass":
+            akx.verify_receipt(json.loads(Path(args.akx_contract).read_text()), json.loads(raw),
+                               args.akx_contract_sha256)
+    except (akx.Rejected, OSError, json.JSONDecodeError) as exc:
+        raise Refused(f"AKX contract: {exc}") from None
+    return {"akx_contract_sha256": args.akx_contract_sha256,
+            "akx_receipt_sha256": hashlib.sha256(raw).hexdigest()}
 
 
 def cmd_cell(args) -> dict:
@@ -187,6 +207,8 @@ def main(argv=None) -> int:
     p = sub.add_parser("receipt")
     p.add_argument("--gate", required=True); p.add_argument("--status", required=True, choices=["pass", "fail"])
     p.add_argument("--evidence", required=True); p.add_argument("--commit"); p.add_argument("--detail")
+    for flag in ("--akx-contract", "--akx-contract-sha256", "--akx-receipt"):
+        p.add_argument(flag)
     p.set_defaults(func=cmd_receipt)
     p = sub.add_parser("cell")
     for name in ("model", "shape", "metric", "evidence"):

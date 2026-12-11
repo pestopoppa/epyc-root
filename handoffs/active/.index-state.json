@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-03",
-      "open": 149
+      "open": 148
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -16,7 +16,7 @@
       "blocked": 1,
       "handoffs": 3,
       "oldest_advance": "2026-12-07",
-      "open": 78
+      "open": 77
     },
     "reviewer-control-plane-index.md": {
       "blocked": 0,
@@ -28,7 +28,7 @@
       "blocked": 3,
       "handoffs": 9,
       "oldest_advance": "2026-12-08",
-      "open": 247
+      "open": 246
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -114,8 +114,8 @@
     "autokernel-akx-program.md": {
       "archived_closed": 153,
       "blocked": 0,
-      "closed": 210,
-      "closed_in_file": 57,
+      "closed": 211,
+      "closed_in_file": 58,
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
@@ -138,7 +138,7 @@
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 7,
-        "open_followup_backed": 9,
+        "open_followup_backed": 8,
         "open_intake_backed": 1,
         "recent_churns": [
           {
@@ -264,7 +264,7 @@
         ]
       },
       "last_advanced": "2026-12-08",
-      "open": 10,
+      "open": 9,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -650,29 +650,39 @@
       "closed": 1,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 0,
+        "churn_48h": 1,
+        "churn_7d": 1,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 0,
+        "closed_48h": 1,
+        "closed_7d": 1,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 1,
         "open_followup_backed": 5,
         "open_intake_backed": 1,
-        "recent_churns": [],
+        "recent_churns": [
+          {
+            "date": "2026-12-11",
+            "dest": null,
+            "id": "COLAB-PHOTON-DISTILL-OBJECTIVE-PREP-1",
+            "kind": "ticked",
+            "sha": "6e043353121b383abe6d61240926ac3076b8e684",
+            "text": "[non-inference] Prepare an opt-in frozen-model logit-distillation loss arm (PiedPiperKV healing \u2026",
+            "window_48h": true
+          }
+        ],
         "recent_followups": [],
         "recent_intakes": [
           {
@@ -1214,7 +1224,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 14,
+        "churn_7d": 12,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1224,11 +1234,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 11,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 11,
+        "closed_7d": 9,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -1381,8 +1391,8 @@
     "eval-tower-program.md": {
       "archived_closed": 240,
       "blocked": 0,
-      "closed": 276,
-      "closed_in_file": 36,
+      "closed": 277,
+      "closed_in_file": 37,
       "guarded": 1,
       "inflow": {
         "churn_48h": 1,
@@ -1405,7 +1415,7 @@
         "followup_7d": 0,
         "intake_48h": 2,
         "intake_7d": 8,
-        "open_followup_backed": 18,
+        "open_followup_backed": 17,
         "open_intake_backed": 6,
         "recent_churns": [
           {
@@ -1531,7 +1541,7 @@
         ]
       },
       "last_advanced": "2026-12-10",
-      "open": 23,
+      "open": 22,
       "owner_index": "research-evaluation-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3245,8 +3255,8 @@
     "stack-lifecycle-program.md": {
       "archived_closed": 121,
       "blocked": 0,
-      "closed": 139,
-      "closed_in_file": 18,
+      "closed": 140,
+      "closed_in_file": 19,
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
@@ -3269,7 +3279,7 @@
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 1,
-        "open_followup_backed": 19,
+        "open_followup_backed": 18,
         "open_intake_backed": 1,
         "recent_churns": [
           {
@@ -3314,7 +3324,7 @@
         ]
       },
       "last_advanced": "2026-12-08",
-      "open": 20,
+      "open": 19,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
