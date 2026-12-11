@@ -3261,11 +3261,11 @@
       "closed_in_file": 27,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 5,
+        "churn_48h": 4,
         "churn_7d": 12,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 1,
+          "removed_declined": 0,
           "ticked": 4,
           "transferred_folded": 0
         },
@@ -3327,7 +3327,7 @@
             "kind": "removed_declined",
             "sha": "10b5b37cb446b70e43e13c770a6826c83a5bdd19",
             "text": "CS-26.F1 \u2014 CPU degraded-mode STT contention screen (not the declined CS-11 partition test: no pr\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-09",

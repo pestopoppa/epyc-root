@@ -49,3 +49,7 @@
 ### Phase 2 Task 8: `TOOLCALL-PARSE-CLIENT-AB` COMPLETE & `[x]` CLOSED
 - Receipt: `epyc-inference-research@b9e25e607` (`data/s3-phase2-20261211/TOOLCALL-PARSE-CLIENT-AB.{json,md}`).
 - Results (`n=120` client tool calls/arm = `240` total, `ROCm0` HBM `72->69->63°C`): `120/120` (`100.0%`) valid & schema-matched in both arms, `0` invalid JSON, `0` arg leaks, `0` false retries -> **`SAFE / ZERO REGRESSION`**.
+
+### Phase 2 Task 9: `UFH14-B1h` (`provisional_answer` paired A/B) COMPLETE & `[x]` CLOSED
+- Receipt: `epyc-inference-research@60a2a3957` (`data/s3-phase2-20261211/UFH14-B1h.{json,md}`).
+- Results (`n=14` paired REPL tasks, `max_turns=3`, `ROCm0` HBM `63->75->70°C`): `provisional_rescued=0`, `terminal_final_rate 100.0% -> 78.6%` (`-21.4 pp`), `schema_valid_accuracy 62.5% -> 12.5%` (`-50.0 pp`), mean latency `3.26s -> 4.67s` (`+43.6%`) -> **`DO NOT ENABLE (keep default-OFF)`**.

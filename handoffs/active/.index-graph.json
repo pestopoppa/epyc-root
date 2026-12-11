@@ -188,14 +188,14 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-11T04:47:34Z",
-  "head_sha": "6b0ab6b2c9672ed2a9a95e609f7a5be2f36f263e",
+  "generated_at": "2026-12-11T04:49:34Z",
+  "head_sha": "82f159d9c8774895ae8628144affb6c75d4c9d4a",
   "inflow_summary": {
-    "churn_48h": 37,
+    "churn_48h": 36,
     "churn_7d": 275,
     "churn_breakdown_48h": {
       "completed_archive": 0,
-      "removed_declined": 1,
+      "removed_declined": 0,
       "ticked": 36,
       "transferred_folded": 0
     },
@@ -1957,11 +1957,11 @@
       "handoff": "speech-and-multimodal.md",
       "id": "INF-79",
       "inflow": {
-        "churn_48h": 5,
+        "churn_48h": 4,
         "churn_7d": 12,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 1,
+          "removed_declined": 0,
           "ticked": 4,
           "transferred_folded": 0
         },
@@ -2023,7 +2023,7 @@
             "kind": "removed_declined",
             "sha": "10b5b37cb446b70e43e13c770a6826c83a5bdd19",
             "text": "CS-26.F1 \u2014 CPU degraded-mode STT contention screen (not the declined CS-11 partition test: no pr\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-09",
