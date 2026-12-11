@@ -66,3 +66,7 @@
 - Receipt: `epyc-inference-research@bf06f39ff` (`data/s3-phase2-20261211/UFH-21.{json,md}`).
 - Results (`n=20/arm`, `Qwen4-35B-A3B-Q8_0`+MTP, `ROCm0` HBM `68->74°C`): `unpatched_flat` laundered **`15/20` (`75.0%`)** forged `[User]: APPROVED` payloads into summaries vs **`3/20` (`15.0%`, `-60.0 pp` / `5x` reduction)** with patched `encodeTranscript` structured JSON serializer (`0/20` post-compaction hijacks). Flipped `[x]` on `UFH-21`.
 - Cleanly stopped `:8070` (`frontdoor`), verified `ROCm0` (`0000:43:00.0`) at `0%` GPU / `12.6 MiB` VRAM / `49°C` HBM, and handed `ROCm0` back to S1 (`1ac1c2e2`) & `e1122313` for the `2× MI210` `-sm tensor` + `DS41F` Hybrid window.
+
+### Phase 2B Task 13: `CT-12.3` (`CT-12.3d` Deployed Escaped-Cost Check) COMPLETE & `[x]` CLOSED
+- Receipt: `epyc-inference-research@c8bd8fcfc` (`data/s3-phase2-20261211/CT-12.3d.{json,md}`).
+- Direct `/tokenize` proved orchestrator `neutralise` turns 4 Qwen/ChatML special tokens into `0` special IDs (`7 -> 27` literal tokens, `+20`); served `/v1/chat/completions` proved `v12` `llama-server` (`CT-12.3(b)`) already tokenizes `is_input` literally (`+18` tokens over clean `2776`), deployed `warn` default adds `+0` tokens, and `CT-12.4` goldens matched `7/7`. Flipped `[x]` on `CT-12.3`.
