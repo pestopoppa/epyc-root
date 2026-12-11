@@ -1172,22 +1172,22 @@
       "closed_in_file": 116,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 9,
+        "churn_48h": 2,
+        "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 8,
+          "ticked": 9,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 8,
+        "closed_48h": 2,
+        "closed_7d": 9,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -1195,6 +1195,15 @@
         "open_followup_backed": 5,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-11",
+            "dest": null,
+            "id": "C24-MOE-CACHE-CPUSHARE-SMOKE",
+            "kind": "ticked",
+            "sha": "0176c0c3040d67befe6685bfca74430cff6494d3",
+            "text": "[inference] Port the 8-PR HIP-clean upstream `llama-moe-cache` stack (`#29887..#33133`, `#30966`\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-09",
             "dest": null,
@@ -1257,15 +1266,6 @@
             "sha": "a30af9a6fc83aec3c6929e054e2acd24b6407a44",
             "text": "DS41-CONF.1 \u2014 DSpark confidence-head reliability probe (intake-2116#record, intake-2116#record).\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-04",
-            "dest": null,
-            "id": "DS41-VERIFY-1-CENSUS-ORACLE-1",
-            "kind": "ticked",
-            "sha": "60ed2d4995a03fb7587f2404c453ec7e244a664c",
-            "text": "[non-inference] Build the offline DS41F verify-route census and exact-route oracle over retained\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -1281,7 +1281,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-09",
+      "last_advanced": "2026-12-11",
       "open": 11,
       "owner_index": "inference-research-index.md",
       "prune": {

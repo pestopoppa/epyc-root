@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-11T02:29:15Z",
-  "head_sha": "ef06109d620a0388bd9043f36be08ef8f4207e91",
+  "generated_at": "2026-12-11T02:33:44Z",
+  "head_sha": "0176c0c3040d67befe6685bfca74430cff6494d3",
   "inflow_summary": {
-    "churn_48h": 34,
-    "churn_7d": 271,
+    "churn_48h": 35,
+    "churn_7d": 272,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 1,
-      "ticked": 33,
+      "ticked": 34,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 26,
-      "ticked": 239,
+      "ticked": 240,
       "transferred_folded": 6
     },
-    "closed_48h": 33,
-    "closed_7d": 239,
+    "closed_48h": 34,
+    "closed_7d": 240,
     "followup_48h": 1,
     "followup_7d": 36,
     "intake_48h": 25,
@@ -1786,7 +1786,7 @@
     },
     {
       "actionable_open": 2,
-      "age_days": 2,
+      "age_days": 0,
       "archived_closed": 112,
       "blocked": 0,
       "blocked_by": [],
@@ -1805,22 +1805,22 @@
       "handoff": "deepseek-v41-flash-evaluation.md",
       "id": "INF-77",
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 9,
+        "churn_48h": 2,
+        "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 8,
+          "ticked": 9,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 8,
+        "closed_48h": 2,
+        "closed_7d": 9,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -1828,6 +1828,15 @@
         "open_followup_backed": 5,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-11",
+            "dest": null,
+            "id": "C24-MOE-CACHE-CPUSHARE-SMOKE",
+            "kind": "ticked",
+            "sha": "0176c0c3040d67befe6685bfca74430cff6494d3",
+            "text": "[inference] Port the 8-PR HIP-clean upstream `llama-moe-cache` stack (`#29887..#33133`, `#30966`\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-09",
             "dest": null,
@@ -1890,15 +1899,6 @@
             "sha": "a30af9a6fc83aec3c6929e054e2acd24b6407a44",
             "text": "DS41-CONF.1 \u2014 DSpark confidence-head reliability probe (intake-2116#record, intake-2116#record).\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-04",
-            "dest": null,
-            "id": "DS41-VERIFY-1-CENSUS-ORACLE-1",
-            "kind": "ticked",
-            "sha": "60ed2d4995a03fb7587f2404c453ec7e244a664c",
-            "text": "[non-inference] Build the offline DS41F verify-route census and exact-route oracle over retained\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -1914,7 +1914,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-09",
+      "last_advanced": "2026-12-11",
       "next_action": "Finish C24-MOE-CACHE-CPUSHARE-SMOKE paired verdict (POST1129-DS41-RECHECK & MOE-CACHE-KEEP-ELDR-1 CLOSED)",
       "open": 11,
       "priority": 0.75,
