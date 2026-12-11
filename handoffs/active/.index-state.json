@@ -1639,22 +1639,22 @@
       "closed_in_file": 74,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 7,
-        "churn_7d": 22,
+        "churn_48h": 8,
+        "churn_7d": 23,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 21,
+          "ticked": 22,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
-        "closed_7d": 21,
+        "closed_48h": 8,
+        "closed_7d": 22,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -1662,6 +1662,15 @@
         "open_followup_backed": 62,
         "open_intake_backed": 14,
         "recent_churns": [
+          {
+            "date": "2026-12-11",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "4ce577244c3e0f817c61fab7183f577f8cd06ef3",
+            "text": "CT-12.3 \u2014 PRIORITY: harden the injection surface, both layers [inference] (decision: layered, no\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-11",
             "dest": null,
@@ -1724,15 +1733,6 @@
             "sha": "2ee1d500025e2bb396040308ce625767dfdd36c8",
             "text": "REPL-EMB-R5 - re-calibrate every similarity threshold tuned on BGE cosines. [inference] First me\u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": "HARNESS-QWEN4-PHASE-SAMPLER-ARM-1",
-            "kind": "ticked",
-            "sha": "691cdfe3c92cc4f296716aa66d6088b7526a9f41",
-            "text": "[inference] Extend HARNESS-QWEN4-SAMPLER-AB-1 with a paired phase-aware arm (T_think=0.90 or 0.9\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -1794,7 +1794,7 @@
         "evidence": null
       },
       "refused": {
-        "431": "dep"
+        "432": "dep"
       },
       "row_id": "UFH-01",
       "state": "active",

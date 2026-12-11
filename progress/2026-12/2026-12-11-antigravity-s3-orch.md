@@ -70,3 +70,8 @@
 ### Phase 2B Task 13: `CT-12.3` (`CT-12.3d` Deployed Escaped-Cost Check) COMPLETE & `[x]` CLOSED
 - Receipt: `epyc-inference-research@c8bd8fcfc` (`data/s3-phase2-20261211/CT-12.3d.{json,md}`).
 - Direct `/tokenize` proved orchestrator `neutralise` turns 4 Qwen/ChatML special tokens into `0` special IDs (`7 -> 27` literal tokens, `+20`); served `/v1/chat/completions` proved `v12` `llama-server` (`CT-12.3(b)`) already tokenizes `is_input` literally (`+18` tokens over clean `2776`), deployed `warn` default adds `+0` tokens, and `CT-12.4` goldens matched `7/7`. Flipped `[x]` on `CT-12.3`.
+
+### Phase 2B Task 14: `SELECTOR-HARDEN` Full `396`-Unit `v2` 6-Arm Matrix (`B1/B2/C3` Added) COMPLETE + `ROCm0` Freed
+- Receipt: `epyc-inference-research@17f54e084` (`data/s3-phase2-20261211/SELECTOR-HARDEN-qwen4-35b-a3b-v2-full.{json,md}`).
+- Complete 6-arm ladder (`66`/arm, `ROCm0` HBM `37->62°C`, `:8090` `bge-large-en-v1.5` 2T CPU on `78-79`): `A` `48.5%` (`32.98s`) | `B` `1.5%` (`6.19s`) | `A_pick` `77.3%` (`35.75s`) | `B1` `78.8%` (`9.86s`) | `B2` `89.4%` (`3.65s`) | **`C3` `100.0%` (`66/66`, `1.00` turn, `1.07s` = `30.8x` speedup & `+51.5 pp` over `A`, `100.0%` param_acc)**.
+- Cleanly stopped `:8070` (`ROCm0`) and `:8090` (`bge`), verified `ROCm0` at `0%` GPU / `12.5 MiB` VRAM / `54°C` HBM, and notified `e1122313` + S1 (`1ac1c2e2`).
