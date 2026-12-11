@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-03",
-      "open": 151
+      "open": 150
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -1000,8 +1000,8 @@
     "cpu-decode-roofline-program.md": {
       "archived_closed": 161,
       "blocked": 0,
-      "closed": 213,
-      "closed_in_file": 52,
+      "closed": 214,
+      "closed_in_file": 53,
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
@@ -1024,7 +1024,7 @@
         "followup_7d": 0,
         "intake_48h": 2,
         "intake_7d": 8,
-        "open_followup_backed": 6,
+        "open_followup_backed": 5,
         "open_intake_backed": 0,
         "recent_churns": [
           {
@@ -1145,7 +1145,7 @@
         ]
       },
       "last_advanced": "2026-12-08",
-      "open": 6,
+      "open": 5,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2699,22 +2699,22 @@
       "closed_in_file": 54,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 16,
+        "churn_48h": 2,
+        "churn_7d": 17,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 16,
+          "ticked": 17,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 16,
+        "closed_48h": 2,
+        "closed_7d": 17,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -2722,6 +2722,15 @@
         "open_followup_backed": 6,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-11",
+            "dest": null,
+            "id": "HIP-IQ-EXACT-AND-SIGNED-Q8-GUARD-1",
+            "kind": "ticked",
+            "sha": "2c9005fe2e8a8c5ddc6e08574d6b31a4949293e2",
+            "text": "[non-inference] Port PR #34170's MUL_MAT_IQ_EXACT regression test (adapted to our test-backend-o\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-10",
             "dest": null,
@@ -2784,15 +2793,6 @@
             "sha": "4ab8245ce287035e60155f49b06688edb25ea078",
             "text": "**(G, cheap) A/B the asymmetric quantizer against our rotation.** `-ctk q4_0` (symmetric) vs",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": "ISTA-GSQ-RCO-IQ3XXS-KLD-SPEED-1",
-            "kind": "ticked",
-            "sha": "16ce42775f90e54c9026dec75fd03e90ccb7360b",
-            "text": "[inference] Inspect and benchmark ONLY unedited ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF IQ3_XXS a\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -2844,7 +2844,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-10",
+      "last_advanced": "2026-12-11",
       "open": 9,
       "owner_index": "inference-research-index.md",
       "prune": {

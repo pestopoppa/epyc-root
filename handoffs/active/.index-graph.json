@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-11T02:12:35Z",
-  "head_sha": "2cce9b9add1c7d7c72dbf850d73cba6e0d965b04",
+  "generated_at": "2026-12-11T02:27:49Z",
+  "head_sha": "2c9005fe2e8a8c5ddc6e08574d6b31a4949293e2",
   "inflow_summary": {
-    "churn_48h": 32,
-    "churn_7d": 269,
+    "churn_48h": 33,
+    "churn_7d": 270,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 1,
-      "ticked": 31,
+      "ticked": 32,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 26,
-      "ticked": 237,
+      "ticked": 238,
       "transferred_folded": 6
     },
-    "closed_48h": 31,
-    "closed_7d": 237,
+    "closed_48h": 32,
+    "closed_7d": 238,
     "followup_48h": 1,
     "followup_7d": 36,
     "intake_48h": 25,
@@ -1598,15 +1598,15 @@
       "archived_closed": 161,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 213,
-      "closed_in_file": 52,
-      "dispatchable": 6,
+      "closed": 214,
+      "closed_in_file": 53,
+      "dispatchable": 5,
       "domain": "inference-research",
       "effective_readiness": "actionable",
       "gate_breakdown": {
         "actionable": 1,
         "dep_blocked": 0,
-        "inference_gated": 3,
+        "inference_gated": 2,
         "operator_gated": 2
       },
       "guarded": 0,
@@ -1633,7 +1633,7 @@
         "followup_7d": 0,
         "intake_48h": 2,
         "intake_7d": 8,
-        "open_followup_backed": 6,
+        "open_followup_backed": 5,
         "open_intake_backed": 0,
         "recent_churns": [
           {
@@ -1755,7 +1755,7 @@
       },
       "last_advanced": "2026-12-08",
       "next_action": "C27-r7-cpu-final (d8e3ccea4) PROMOTED in v11 (32a68f07a, 2026-12-03); remaining open boxes are RT-7/post-v11",
-      "open": 6,
+      "open": 5,
       "priority": 0.5357,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): PROD-3 \u2014 promote a CHAMPION artifact and retire the anchor (this is what remains of OP-37)",
@@ -2079,7 +2079,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 72,
       "blocked": 0,
       "blocked_by": [],
@@ -2098,22 +2098,22 @@
       "handoff": "quantization-and-low-bit.md",
       "id": "INF-80",
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 16,
+        "churn_48h": 2,
+        "churn_7d": 17,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 16,
+          "ticked": 17,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 16,
+        "closed_48h": 2,
+        "closed_7d": 17,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -2121,6 +2121,15 @@
         "open_followup_backed": 6,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-11",
+            "dest": null,
+            "id": "HIP-IQ-EXACT-AND-SIGNED-Q8-GUARD-1",
+            "kind": "ticked",
+            "sha": "2c9005fe2e8a8c5ddc6e08574d6b31a4949293e2",
+            "text": "[non-inference] Port PR #34170's MUL_MAT_IQ_EXACT regression test (adapted to our test-backend-o\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-10",
             "dest": null,
@@ -2183,15 +2192,6 @@
             "sha": "4ab8245ce287035e60155f49b06688edb25ea078",
             "text": "**(G, cheap) A/B the asymmetric quantizer against our rotation.** `-ctk q4_0` (symmetric) vs",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": "ISTA-GSQ-RCO-IQ3XXS-KLD-SPEED-1",
-            "kind": "ticked",
-            "sha": "16ce42775f90e54c9026dec75fd03e90ccb7360b",
-            "text": "[inference] Inspect and benchmark ONLY unedited ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF IQ3_XXS a\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -2243,7 +2243,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-10",
+      "last_advanced": "2026-12-11",
       "next_action": "Run EXL3-LB1b-C23, EXL3-4 MFMA, GGUF-RECIPE-REFTRACES & static K-mean subtraction implementation",
       "open": 9,
       "priority": 0.7857,
