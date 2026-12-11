@@ -1639,22 +1639,22 @@
       "closed_in_file": 73,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 21,
+        "churn_48h": 7,
+        "churn_7d": 22,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 20,
+          "ticked": 21,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
-        "closed_7d": 20,
+        "closed_48h": 7,
+        "closed_7d": 21,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -1662,6 +1662,15 @@
         "open_followup_backed": 63,
         "open_intake_backed": 14,
         "recent_churns": [
+          {
+            "date": "2026-12-11",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "16045cdb035be1b9a8ba17a0c9ecb6df992e5d80",
+            "text": "UFH-21 \u2014 Prove or disprove compaction laundering in the shipped OpenCode shell, then close it: p\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-11",
             "dest": null,
@@ -1723,15 +1732,6 @@
             "kind": "ticked",
             "sha": "691cdfe3c92cc4f296716aa66d6088b7526a9f41",
             "text": "[inference] Extend HARNESS-QWEN4-SAMPLER-AB-1 with a paired phase-aware arm (T_think=0.90 or 0.9\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "d8664c60c3355f517d81ef2a2c4179a53753926d",
-            "text": "HIL-9-ABSEQ-FOLLOWUP \u2014 mark HIL-9 item 11 resolved as no-amendment in the HIL-2 pre-first-suite-\u2026",
             "window_48h": false
           }
         ],
@@ -3261,12 +3261,12 @@
       "closed_in_file": 27,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 4,
+        "churn_48h": 3,
         "churn_7d": 12,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3275,7 +3275,7 @@
           "ticked": 11,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
+        "closed_48h": 3,
         "closed_7d": 11,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -3318,7 +3318,7 @@
             "kind": "ticked",
             "sha": "2c3f8dc90beea955bbf4c25b05732238a377c390",
             "text": "CS-8.G1B-CUSTODY-20261101 \u2014 bind and qualify the predeclared Whisper screen. The [intermediate r\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-09",
