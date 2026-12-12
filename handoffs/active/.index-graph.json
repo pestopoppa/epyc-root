@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-12T18:44:26Z",
-  "head_sha": "d687a6286173892527113906fec9129411d031a5",
+  "generated_at": "2026-12-12T19:07:50Z",
+  "head_sha": "144a68e05e19f745958e54b4456b5f0691414550",
   "inflow_summary": {
-    "churn_48h": 59,
-    "churn_7d": 276,
+    "churn_48h": 60,
+    "churn_7d": 277,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 59,
+      "ticked": 60,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 22,
-      "ticked": 248,
+      "ticked": 249,
       "transferred_folded": 6
     },
-    "closed_48h": 59,
-    "closed_7d": 248,
+    "closed_48h": 60,
+    "closed_7d": 249,
     "followup_48h": 2,
     "followup_7d": 5,
     "intake_48h": 37,
@@ -1168,22 +1168,22 @@
       "handoff": "long-context-program.md",
       "id": "INF-59",
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 16,
+        "churn_48h": 6,
+        "churn_7d": 17,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 15,
+          "ticked": 16,
           "transferred_folded": 1
         },
-        "closed_48h": 5,
-        "closed_7d": 15,
+        "closed_48h": 6,
+        "closed_7d": 16,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 3,
@@ -1191,6 +1191,15 @@
         "open_followup_backed": 21,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-12",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "144a68e05e19f745958e54b4456b5f0691414550",
+            "text": "[owner: autokernel (operator handover 2026-11-10; was main-inf22, closed); re-scoped to champion\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-12",
             "dest": null,
@@ -1252,15 +1261,6 @@
             "kind": "ticked",
             "sha": "4f402f87ef6f0bedd96bce247fc62504261751c6",
             "text": "[non-inference] Add a key-token KLD subset (CalKV long-context-dependent tokens) and a 4-rung co\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "e1a68e161e98f434b2506ddaf84ef261187df885",
-            "text": "KSHIFT-FIX-MODEL-TEST \u2014 model-level K-shift test, then carry the H1-H3 fixes to the champion, th\u2026",
             "window_48h": false
           }
         ],
