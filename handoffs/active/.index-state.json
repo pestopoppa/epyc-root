@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-03",
-      "open": 150
+      "open": 149
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -1768,8 +1768,8 @@
     "kernel-champion-and-promotion.md": {
       "archived_closed": 336,
       "blocked": 0,
-      "closed": 378,
-      "closed_in_file": 42,
+      "closed": 379,
+      "closed_in_file": 43,
       "guarded": 0,
       "inflow": {
         "churn_48h": 5,
@@ -1793,7 +1793,7 @@
         "intake_48h": 5,
         "intake_7d": 17,
         "open_followup_backed": 6,
-        "open_intake_backed": 3,
+        "open_intake_backed": 2,
         "recent_churns": [
           {
             "date": "2026-12-12",
@@ -1921,7 +1921,7 @@
         ]
       },
       "last_advanced": "2026-12-12",
-      "open": 9,
+      "open": 8,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2978,22 +2978,22 @@
       "closed_in_file": 62,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 32,
+        "churn_48h": 4,
+        "churn_7d": 33,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 6,
-          "ticked": 21,
+          "ticked": 22,
           "transferred_folded": 5
         },
-        "closed_48h": 3,
-        "closed_7d": 21,
+        "closed_48h": 4,
+        "closed_7d": 22,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 5,
@@ -3001,6 +3001,15 @@
         "open_followup_backed": 0,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-12",
+            "dest": null,
+            "id": "DRAFTER-MIXED-QUANT-SENSITIVITY-AB-1",
+            "kind": "ticked",
+            "sha": "0e6fcc4f4149c663351a2d7861dc1a2fd1f87e1f",
+            "text": "[non-inference] Run a zero-training mixed-precision drafter quantization A/B via existing llama-\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-10",
             "dest": null,
@@ -3062,15 +3071,6 @@
             "kind": "removed_declined",
             "sha": "95eec240d4377ca05088021a0d46f986425ff1ab",
             "text": "[operator-decision] Operator decides whether to keep Dec 7 K1 exclusion (declining runtime GLP p\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "20edede39fc8ce5f82b2eb3c36939bc14426a0e4",
-            "text": "CAFE-4 \u2014 rollback harness with an MTP verify-batch mode (REBUILD R3). Port examples/rs-rollback \u2026",
             "window_48h": false
           }
         ],
@@ -3146,7 +3146,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-10",
+      "last_advanced": "2026-12-12",
       "open": 2,
       "owner_index": "inference-research-index.md",
       "prune": {

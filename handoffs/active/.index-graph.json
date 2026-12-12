@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-12T12:00:11Z",
-  "head_sha": "969d2b622d6447fbd5c6a6ad6ac49dab2cfb86b5",
+  "generated_at": "2026-12-12T12:07:25Z",
+  "head_sha": "29396eee0133807c7f1ea59191d0d238b188fb96",
   "inflow_summary": {
-    "churn_48h": 51,
-    "churn_7d": 268,
+    "churn_48h": 52,
+    "churn_7d": 269,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 51,
+      "ticked": 52,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 22,
-      "ticked": 240,
+      "ticked": 241,
       "transferred_folded": 6
     },
-    "closed_48h": 51,
-    "closed_7d": 240,
+    "closed_48h": 52,
+    "closed_7d": 241,
     "followup_48h": 2,
     "followup_7d": 5,
     "intake_48h": 37,
@@ -938,7 +938,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 2,
+      "age_days": 0,
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
@@ -957,22 +957,22 @@
       "handoff": "speculative-decoding.md",
       "id": "INF-50",
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 32,
+        "churn_48h": 4,
+        "churn_7d": 33,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 6,
-          "ticked": 21,
+          "ticked": 22,
           "transferred_folded": 5
         },
-        "closed_48h": 3,
-        "closed_7d": 21,
+        "closed_48h": 4,
+        "closed_7d": 22,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 5,
@@ -980,6 +980,15 @@
         "open_followup_backed": 0,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-12",
+            "dest": null,
+            "id": "DRAFTER-MIXED-QUANT-SENSITIVITY-AB-1",
+            "kind": "ticked",
+            "sha": "0e6fcc4f4149c663351a2d7861dc1a2fd1f87e1f",
+            "text": "[non-inference] Run a zero-training mixed-precision drafter quantization A/B via existing llama-\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-10",
             "dest": null,
@@ -1041,15 +1050,6 @@
             "kind": "removed_declined",
             "sha": "95eec240d4377ca05088021a0d46f986425ff1ab",
             "text": "[operator-decision] Operator decides whether to keep Dec 7 K1 exclusion (declining runtime GLP p\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "20edede39fc8ce5f82b2eb3c36939bc14426a0e4",
-            "text": "CAFE-4 \u2014 rollback harness with an MTP verify-batch mode (REBUILD R3). Port examples/rs-rollback \u2026",
             "window_48h": false
           }
         ],
@@ -1125,7 +1125,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-10",
+      "last_advanced": "2026-12-12",
       "next_action": "S2: run approved 27B target-precision control (then delete BF16) & SPEC-GRAM-DSPARK; S1/S2: fix CAFE-4 tol & DF2-EXL3 serving",
       "open": 2,
       "priority": 0.9286,
@@ -1343,15 +1343,15 @@
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 378,
-      "closed_in_file": 42,
-      "dispatchable": 9,
+      "closed": 379,
+      "closed_in_file": 43,
+      "dispatchable": 8,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 3,
-        "inference_gated": 2,
+        "inference_gated": 1,
         "operator_gated": 4
       },
       "guarded": 0,
@@ -1379,7 +1379,7 @@
         "intake_48h": 5,
         "intake_7d": 17,
         "open_followup_backed": 6,
-        "open_intake_backed": 3,
+        "open_intake_backed": 2,
         "recent_churns": [
           {
             "date": "2026-12-12",
@@ -1508,7 +1508,7 @@
       },
       "last_advanced": "2026-12-12",
       "next_action": "champion/llama-cpp@184b8c93f; advance Wave 33/39 v12 candidates & Dec 7 Qwen4/HIP checks",
-      "open": 9,
+      "open": 8,
       "priority": 1.0,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep inf75-c5-native-abi-canary-q2: harness fix",
