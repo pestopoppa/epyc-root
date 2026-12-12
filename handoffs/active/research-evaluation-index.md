@@ -33,3 +33,7 @@ Edges to other domains go in the `Deps` column as bare IDs (e.g. `RTG-12`). Do *
 ## Reporting
 
 After changing any row: run `python3 scripts/handoffs/index_state.py` to refresh generated state, then `--check` before committing.
+
+### Dec 12, 2026 Morning Brief — Declines (`intake-3946, 3947, 3950..3958`, Stage 4, zero checkboxes)
+- **K4 (`StepJEPA` & `TransLatent`):** Declined as knowledge-only (`<=1B` unreleased code where CoT beats GSM8k +15.3; second-model forward pass interpretability).
+- **K5 (`Code as Pixels` & `MPEG-Diffusion`):** Declined (`relevance: none`, image/video diffusion; `code_as_pixels` AST `exec()` sandbox flagged unsafe).

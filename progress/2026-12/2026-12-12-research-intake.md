@@ -1,0 +1,9 @@
+# Research Intake Progress — 2026-12-12 (Dec 12 Morning Brief)
+
+- **Session:** `dec12-2026-morning-brief` | **Corpus:** `55` submitted (`53` external + `2` inline) + `16` Stage-2b expansions across **3 waves** -> **`69` new KB entries (`intake-3908..3976`)** (`66` `dive-verified`, `3` `stage1-unverified`: `3944` PDF-only, `3959`/`3960` inline) + **`2` dated re-encounters** (`intake-563` v3 re-dived, `intake-3877`).
+- **Verification:** `250/250` new anchors verified & stamped (`0` `quote_not_found`); independent `haiku` per-claim second-reader audit `185 yes / 64 partial / 1 no` (`intake-3936[1]` excluded from Stage-3 proof); `validate_intake.sh --plan-file ... --session-file .research-session.json` **exit 0** (Stage 3 & Stage 4).
+- **Deep Dives:** `19` reports in `research/deep-dives/intake-20261212-dec12/` (`stage3-plan.md`, `README.md`, `d01`–`d13`, `w2a`–`w2d`, `w3a`–`w3b`).
+- **Filed Boxes (`14` boxes + `14` compiled briefs across `P1`–`P11`):**
+  - **S1 (`[inference]`, post-v12-freeze / `s1-v13-candidate`):** `HIP-MULTIGPU-RECEIVER-PROMPT-1`, `HIP-AR-SDMA-AND-LAYOUT-PROXY-1`, `DSPARK-ANCHOR-STRIDED-VIEW-1`, `QSA-1M-CEILING-AND-CLOCK-REPLAY-1` (Stage 1 MI210 after S2 Stage 0).
+  - **S2 (`[non-inference]`, CPU/offline):** `DRAFTER-MIXED-QUANT-SENSITIVITY-AB-1`, `DS41F-PREFETCH-BYPASS-REPLAY-1`, `ROTLUT-GFX90A-ZEN5-MATH-SCREEN-1`, `VOICE-NEUDECIDE-EN-FASTCMD-SCREEN-1`, Stage 0 of `QSA-1M-CEILING-AND-CLOCK-REPLAY-1`, and `LAMQ-QWEN4-EXPERT-ALLOC-AUDIT-1`.
+  - **S3 (`[non-inference]`, orchestrator/root/Colab-prep):** `AKX-PRIMITIVE-CATALOG-CONTRACTS-1`, `UFH-TAIL-SPILL-AND-FAILCLOSED-GATE-1`, `CDOPD-OPSD-GATES-AND-ES-ARM-1`, `SPEECH-GPU1-PLACEMENT-SLO-CHECK-1`, and `COLAB-TSUKI-QWEN4-REPLICATION-SMOKE-1` (Colab-prep packaging + operator-exempted `~2–3 G4-h` throwaway-VM smoke testing pure `Q4_K_M` vs mixed `Q4_K_M + 80-dense-Q8_0` merge survival).

@@ -90,6 +90,9 @@
       · done when: Timing receipt JSON reports idle-gap slowdown ratio and per-layer sync microseconds; closes uncore/sync hypothesis if slowdown <1.05x and sync <15.5 us/layer.
       · gate: none        · inputs: `research/deep-dives/intake-20261208-dec8/d03-reglut-cpu-expert-offload.md` `research/deep-dives/intake-20261208-dec8/w2b-lowbit-and-offload.md`
       · stop rule: Stop-on-answer after 3 paired idle-gap vs continuous-CPU runs; close immediately as ruled-out if ratio <1.05x.
+- [ ] **DS41F-PREFETCH-BYPASS-REPLAY-1** [non-inference] Extend DS41-VERIFY-1 offline cache replay on recorded DS41F 468B routing traces (intake-3915, 3917, 3918, 3968) to reconcile UMA-MoE vs Capacity-Law Serving (intake-3968 proved lag-2 equals LRU at cap=2k and its simulator lacked a bypass arm and excluded prefetch bytes): compare LRU, bypass/staging prefetch, admit-on-second-touch, and a causal next-layer predictor counting ALL demand+prefetch bytes, plus offline NUMA1/2 PCIe Gen4 mapped-vs-staged vs Zen 5 AVX-512 hot/overflow branch crossover model; stop as DROP unless a policy cuts total transferred bytes >=5% vs LRU.
+      · done when: Offline DS41F trace replay script + unit test + demand+prefetch byte-accounting comparison table (LRU vs bypass vs second-touch vs predictor + CPU overflow crossover) filed with KEEP/DROP verdict (>=5% byte reduction gate).
+      · gate: none        · inputs: `research/deep-dives/intake-20261212-dec12/d03-uma-moe-capacity-alcor.md` `research/deep-dives/intake-20261212-dec12/w2c-caplaw-issue34388-flashqla.md`
 
 ## Tasks
 

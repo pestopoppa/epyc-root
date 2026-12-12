@@ -1093,3 +1093,6 @@ orchestrator prefix-cache rows), [`agentic-serving-harness-fixes.md`](harness-pr
 - **M3 (MFlashKV stream-ordered submit/finish monitor, `intake-3694`):** Reopen only when `RTG-58` KVU measurements show host-DRAM KV transfer stalling MI210 decode.
 ### Dec 9, 2026 Morning Brief — Monitors & Closures (`intake-3757..intake-3814`, zero checkboxes)
 - **M4 (FlashMEM repository monitor, `intake-3771`):** Watch `https://github.com/kvcache-ai/FlashMEM` (HTTP 404 as of 2026-12-09); re-evaluate code and baseline accounting only if public repo releases with pinned configs (non-prefix KV reuse also remains gated on GDN recurrent-state continuity) (`research/deep-dives/intake-20261209-dec9/d07-context-bookmarking-flashmem-qcfuse.md`).
+
+### Dec 12, 2026 Morning Brief — Monitors (`intake-3930, 3970`, Stage 4, zero checkboxes)
+- **M2 (`Flash-GDN2` & `FlashQLA`):** Monitor-only (`Qwen4` serves GDN1, not GDN2; local `gdn_ch_scan` already yields ~256 blocks across 104 MI210 CUs; `FlashQLA` reintroduces `1/gamma` avoided by `C8-6`). Reopen only if a GDN2 checkpoint arrives or profiling shows GDN scan `>15%` of TTFT.
