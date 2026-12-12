@@ -1985,22 +1985,22 @@
       "closed_in_file": 107,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 13,
-        "churn_7d": 35,
+        "churn_48h": 14,
+        "churn_7d": 36,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 13,
+          "ticked": 14,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 35,
+          "ticked": 36,
           "transferred_folded": 0
         },
-        "closed_48h": 13,
-        "closed_7d": 35,
+        "closed_48h": 14,
+        "closed_7d": 36,
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 4,
@@ -2008,6 +2008,15 @@
         "open_followup_backed": 14,
         "open_intake_backed": 7,
         "recent_churns": [
+          {
+            "date": "2026-12-12",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "80a43c30ab860d2905d3540a5b7573b29b1cdabe",
+            "text": "HSF-5.P-NEXT \u2014 decide the host KV mirror's fate: investigate the +4.17% decode cost (which copy/\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-12",
             "dest": null,
@@ -2069,15 +2078,6 @@
             "kind": "ticked",
             "sha": "131ec262db841c8eb8dc593ad47ec2bbc64b2b01",
             "text": "[non-inference] On an experimental CPU branch off fdfabc802, relax ggml_cpu_qsa_mask_elide_setup\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-11",
-            "dest": null,
-            "id": "KPF-42-PREFILL-DENSE-SHARE-1",
-            "kind": "ticked",
-            "sha": "858cf8b9cd7adcc3f67a328083ef6909908e9516",
-            "text": "[inference] Under KPF-42 on MI210 v12 (Qwen3.8-27B Q8_0, q8_0 KV, unified, np=4, 4x16k and 4x80k\u2026",
             "window_48h": true
           }
         ],
