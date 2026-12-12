@@ -34,7 +34,7 @@
       "blocked": 1,
       "handoffs": 2,
       "oldest_advance": "2026-12-01",
-      "open": 79
+      "open": 78
     }
   },
   "duplicates": {},
@@ -1597,8 +1597,8 @@
     "harness-program.md": {
       "archived_closed": 280,
       "blocked": 1,
-      "closed": 356,
-      "closed_in_file": 76,
+      "closed": 357,
+      "closed_in_file": 77,
       "guarded": 0,
       "inflow": {
         "churn_48h": 7,
@@ -1621,7 +1621,7 @@
         "followup_7d": 0,
         "intake_48h": 3,
         "intake_7d": 12,
-        "open_followup_backed": 62,
+        "open_followup_backed": 61,
         "open_intake_backed": 14,
         "recent_churns": [
           {
@@ -1751,7 +1751,7 @@
       },
       "last_advanced": "2026-12-12",
       "needs_owner": 1,
-      "open": 75,
+      "open": 74,
       "owner_index": "user-facing-harness-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1759,7 +1759,7 @@
         "evidence": null
       },
       "refused": {
-        "432": "dep"
+        "433": "dep"
       },
       "row_id": "UFH-01",
       "state": "active",
