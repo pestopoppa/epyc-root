@@ -62,25 +62,38 @@ def parse_server_command(command, *, multi_instance=False, total_threads=None):
     kind = opts.get('--spec-type', '')
     has_drafter = bool(draft or kind.startswith('draft-'))
     if kind == 'draft-mtp':
-        if not draft or '--spec-draft-n-max' not in opts:
+        depth = opts.get('--spec-draft-n-max', opts.get('--draft-max'))
+        if depth is None:
             raise ValueError('MTP command missing draft model or draft depth')
-        label = f"MTP d={opts['--spec-draft-n-max']}"
+        label = f"MTP d={depth}"
     elif kind == 'draft-dflash':
         label = 'DFlash2'
     else:
         label = 'drafter' if has_drafter else 'no drafter'
     model = opts.get('-m', opts.get('--model', ''))
-    quant = next((q for q in ('UD-IQ4_XS', 'Q4_K_M', 'Q8_0', 'MXFP4') if q in model.upper()), None)
+    exl3 = re.search(r'EXL3[-_]?(\d+(?:\.\d+)?)BPW', model, re.IGNORECASE)
+    quant = f'EXL3-{exl3.group(1)}bpw' if exl3 else next(
+        (q for q in ('UD-IQ4_XS', 'UD-Q4_K_M', 'Q4_K_M', 'Q8_0', 'MXFP4') if q in model.upper()), None)
     threads = int(opts.get('-t', opts.get('--threads', 0))) or None
     total = total_threads or threads
-    topology = f'{total}T' + ('-MI' if multi_instance else '') if total else 'single-MI210'
+    ngl = opts.get('-ngl', opts.get('--n-gpu-layers'))
+    device = opts.get('--device', '')
+    gpu = device.startswith('ROCm') or (ngl is not None and ngl != '0')
+    if gpu:
+        n_dev = len([d for d in device.split(',') if d.startswith('ROCm')])
+        multi = n_dev > 1 or opts.get('-sm', opts.get('--split-mode')) in ('layer', 'tensor', 'row')
+        topology = '2\u00d7 MI210' if multi else 'single-MI210'
+    else:
+        topology = f'{total}T' + ('-MI' if multi_instance else '') if total else 'single-MI210'
     return dict(has_drafter=has_drafter, drafter_label=label, quant=quant,
                 kv_quant=f"{opts.get('-ctk', 'f16')}/{opts.get('-ctv', 'f16')}",
                 threads=threads, topology=topology)
 
 
-def receipt_facts(doc, np):
-    command = doc.get('server_cmd', doc.get('cmd'))
+def receipt_facts(doc, np, cell=None):
+    if isinstance(cell, dict) and (cell.get('command') or cell.get('command_argv')):
+        return parse_server_command(cell.get('command') or cell['command_argv'])
+    command = doc.get('server_cmd', doc.get('cmd', doc.get('command', doc.get('command_argv'))))
     mi = isinstance(command, dict)
     if mi:
         commands = command.get(str(np))
@@ -164,7 +177,7 @@ def receipt_bindings(declaration, repo, manifest):
                                 or source['build'] != manifest['build']
                                 or abs(source['cells'][key]['value'] - cell['value']) > .05):
                             raise ValueError(f'raw/merged receipt mismatch: {key}')
-                    facts = receipt_facts(source, np)
+                    facts = receipt_facts(source, np, cell=source['cells'].get(key, cell))
                 target = (ref.get('variant', 'default'), row_name, col)
                 if target in bindings:
                     before = bindings[target][0].get('value')

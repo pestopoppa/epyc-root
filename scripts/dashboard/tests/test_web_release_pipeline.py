@@ -276,3 +276,34 @@ def test_cli_check_and_dry_run_do_not_write(manifest, sites):
         subprocess.run([*base, mode], check=True, capture_output=True,
                        env={**os.environ, 'HIP_VISIBLE_DEVICES': '-1'})
     assert {p: p.read_bytes() for p in watched} == before
+
+
+def test_v13_quant_and_gpu_topology():
+    from compile_web_catalog import parse_server_command as psc
+    assert psc(['-m', '/m/Qwen3.8-Flash-Next-EXL3-3.05bpw.gguf'])['quant'] == 'EXL3-3.05bpw'
+    assert psc(['-m', '/m/x-UD-Q4_K_M.gguf'])['quant'] == 'UD-Q4_K_M'
+    assert psc(['-m', '/m/x-Q4_K_M.gguf'])['quant'] == 'Q4_K_M'
+    one = psc(['-m', 'a.gguf', '--device', 'ROCm0', '-ngl', '99', '-t', '8'])
+    assert one['topology'] == 'single-MI210'
+    two = psc(['-m', 'a.gguf', '--device', 'ROCm0,ROCm1', '-ngl', '99', '-t', '8'])
+    assert two['topology'] == '2× MI210'
+    assert psc(['-m', 'a.gguf', '-t', '8'])['topology'] == '8T'
+
+
+def test_v13_per_cell_command_receipt():
+    import subprocess
+
+    from compile_web_catalog import receipt_facts
+    for repo in ('/mnt/raid0/llm/epyc-inference-research',):
+        try:
+            raw = subprocess.check_output(
+                ['git', '-C', repo, 'show', '5c308be96:data/gpu-showcase-matrix/gpu_qwen3_vl_30b_v13.json'],
+                stderr=subprocess.DEVNULL, text=True)
+        except (subprocess.CalledProcessError, FileNotFoundError):
+            pytest.skip('EIR@5c308be96 unavailable')
+        doc = json.loads(raw)
+        passed = [(k, c) for k, c in doc['cells'].items() if c.get('status') == 'PASS']
+        assert len(passed) == 15
+        for k, c in passed:
+            f = receipt_facts(doc, c['np'], cell=c)
+            assert f['topology'] == 'single-MI210' and f['quant'] == 'Q4_K_M', k
