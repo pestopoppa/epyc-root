@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-12T11:11:32Z",
-  "head_sha": "de4a454a5d6c0a6ab4eb9372ceac39d0087c05cd",
+  "generated_at": "2026-12-12T11:13:05Z",
+  "head_sha": "9e371fd68aede21402280b70da923634a2a0bd3a",
   "inflow_summary": {
-    "churn_48h": 43,
-    "churn_7d": 260,
+    "churn_48h": 45,
+    "churn_7d": 262,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 43,
+      "ticked": 45,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 22,
-      "ticked": 232,
+      "ticked": 234,
       "transferred_folded": 6
     },
-    "closed_48h": 43,
-    "closed_7d": 232,
+    "closed_48h": 45,
+    "closed_7d": 234,
     "followup_48h": 2,
     "followup_7d": 5,
     "intake_48h": 37,
@@ -1859,7 +1859,7 @@
     },
     {
       "actionable_open": 20,
-      "age_days": 3,
+      "age_days": 0,
       "archived_closed": 121,
       "blocked": 2,
       "blocked_by": [],
@@ -1878,22 +1878,22 @@
       "handoff": "speech-and-multimodal.md",
       "id": "INF-79",
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 9,
+        "churn_48h": 1,
+        "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 8,
+          "ticked": 9,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 8,
+        "closed_48h": 1,
+        "closed_7d": 9,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -1901,6 +1901,15 @@
         "open_followup_backed": 26,
         "open_intake_backed": 12,
         "recent_churns": [
+          {
+            "date": "2026-12-12",
+            "dest": null,
+            "id": "SPEECH-GPU1-PLACEMENT-SLO-CHECK-1",
+            "kind": "ticked",
+            "sha": "9e371fd68aede21402280b70da923634a2a0bd3a",
+            "text": "[non-inference] Before evaluating any Edro-style cooperative HIP memory-throttle or ROCm CU-mask\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-09",
             "dest": null,
@@ -1963,15 +1972,6 @@
             "sha": "08b5e4af414b65a7caa8f6099a986f49d1807b37",
             "text": "CS-43.2 \u2014 CPU-backend A/B of upstream's single-owner compute worker (qwentts.cpp a69194f) agains\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": "STT-TSTT-PARAKEET-ZEN5-PARITY-1",
-            "kind": "ticked",
-            "sha": "3dfb89edc69b4710445bc4e7695de2a8f8efdcad",
-            "text": "[non-inference] Evaluate tstt (--quant q8 --fold-ln) with Parakeet-110M on Zen 5 CPU against loc\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -2009,7 +2009,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-09",
+      "last_advanced": "2026-12-12",
       "next_action": "Run live STT5 FLEURS/MUSAN/AA arms (offline WER scorer qualified), STT3 whisper acceptance & STT7 predictions",
       "open": 38,
       "priority": 0.8571,
@@ -2223,7 +2223,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 153,
       "blocked": 0,
       "blocked_by": [
@@ -2244,22 +2244,22 @@
       "handoff": "autokernel-akx-program.md",
       "id": "INF-82",
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 10,
+        "churn_48h": 2,
+        "churn_7d": 11,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 10,
+          "ticked": 11,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 10,
+        "closed_48h": 2,
+        "closed_7d": 11,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -2267,6 +2267,15 @@
         "open_followup_backed": 8,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-12",
+            "dest": null,
+            "id": "AKX-PRIMITIVE-CATALOG-CONTRACTS-1",
+            "kind": "ticked",
+            "sha": "9e371fd68aede21402280b70da923634a2a0bd3a",
+            "text": "[non-inference] Inventory existing tested gfx90a (exl3.cu, fattn-gqa-verify.cu, wave64_s_memreal\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-11",
             "dest": null,
@@ -2329,15 +2338,6 @@
             "sha": "02ac931e6a12a382620635863631f3b1be8e19c2",
             "text": "[non-inference] Add to the keep-gate review checklist the rule that fp16 and bf16 MFMA and dot i\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-06",
-            "dest": null,
-            "id": "AK-KEEPGATE-NUMERIC-CLASS-AND-CANARIES-1",
-            "kind": "ticked",
-            "sha": "02ac931e6a12a382620635863631f3b1be8e19c2",
-            "text": "[non-inference] Extend the AK keep gate around `AK-TENSORLEAN-BOUNDARY-AND-CANARY-GATES-1` (L49)\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -2392,7 +2392,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-11",
+      "last_advanced": "2026-12-12",
       "next_action": "Run AKX-P2d W3 CPU floor, AKX-P3a confirmation rows (post-hold) & AKX-ALL-3..34",
       "open": 9,
       "priority": 0.1786,
@@ -4040,18 +4040,18 @@
       "track": "kv prefix fork and paged attention"
     },
     {
-      "actionable_open": 1,
+      "actionable_open": 0,
       "age_days": 1,
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 355,
-      "closed_in_file": 75,
-      "dispatchable": 76,
+      "closed": 356,
+      "closed_in_file": 76,
+      "dispatchable": 75,
       "domain": "user-facing-harness",
-      "effective_readiness": "actionable",
+      "effective_readiness": "inference_only",
       "gate_breakdown": {
-        "actionable": 1,
+        "actionable": 0,
         "dep_blocked": 10,
         "inference_gated": 50,
         "operator_gated": 16
@@ -4081,7 +4081,7 @@
         "intake_48h": 3,
         "intake_7d": 12,
         "open_followup_backed": 62,
-        "open_intake_backed": 15,
+        "open_intake_backed": 14,
         "recent_churns": [
           {
             "date": "2026-12-11",
@@ -4210,7 +4210,7 @@
       },
       "last_advanced": "2026-12-11",
       "next_action": "CODEMODE-AB-V2 r2 -> CODEMODE-REL-FLIP -> CM-2/CM-4/CM-5 (CM-3, CODEMODE-GUARDS/EFFECT closed); CM-COMPACT Step 2; DATAFILTER-8B",
-      "open": 77,
+      "open": 76,
       "priority": 0.8214,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep UFH12-REQUESTB-FULL-PRIVATE-APPLY-1: harness fix (ws58)",

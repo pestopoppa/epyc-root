@@ -34,7 +34,7 @@
       "blocked": 1,
       "handoffs": 2,
       "oldest_advance": "2026-12-01",
-      "open": 80
+      "open": 79
     }
   },
   "duplicates": {},
@@ -118,22 +118,22 @@
       "closed_in_file": 59,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 10,
+        "churn_48h": 2,
+        "churn_7d": 11,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 10,
+          "ticked": 11,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 10,
+        "closed_48h": 2,
+        "closed_7d": 11,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -141,6 +141,15 @@
         "open_followup_backed": 8,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-12",
+            "dest": null,
+            "id": "AKX-PRIMITIVE-CATALOG-CONTRACTS-1",
+            "kind": "ticked",
+            "sha": "9e371fd68aede21402280b70da923634a2a0bd3a",
+            "text": "[non-inference] Inventory existing tested gfx90a (exl3.cu, fattn-gqa-verify.cu, wave64_s_memreal\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-11",
             "dest": null,
@@ -203,15 +212,6 @@
             "sha": "02ac931e6a12a382620635863631f3b1be8e19c2",
             "text": "[non-inference] Add to the keep-gate review checklist the rule that fp16 and bf16 MFMA and dot i\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-06",
-            "dest": null,
-            "id": "AK-KEEPGATE-NUMERIC-CLASS-AND-CANARIES-1",
-            "kind": "ticked",
-            "sha": "02ac931e6a12a382620635863631f3b1be8e19c2",
-            "text": "[non-inference] Extend the AK keep gate around `AK-TENSORLEAN-BOUNDARY-AND-CANARY-GATES-1` (L49)\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -266,7 +266,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-11",
+      "last_advanced": "2026-12-12",
       "open": 9,
       "owner_index": "inference-research-index.md",
       "prune": {
@@ -1588,8 +1588,8 @@
     "harness-program.md": {
       "archived_closed": 280,
       "blocked": 1,
-      "closed": 355,
-      "closed_in_file": 75,
+      "closed": 356,
+      "closed_in_file": 76,
       "guarded": 0,
       "inflow": {
         "churn_48h": 6,
@@ -1613,7 +1613,7 @@
         "intake_48h": 3,
         "intake_7d": 12,
         "open_followup_backed": 62,
-        "open_intake_backed": 15,
+        "open_intake_backed": 14,
         "recent_churns": [
           {
             "date": "2026-12-11",
@@ -1742,7 +1742,7 @@
       },
       "last_advanced": "2026-12-11",
       "needs_owner": 1,
-      "open": 76,
+      "open": 75,
       "owner_index": "user-facing-harness-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3159,22 +3159,22 @@
       "closed_in_file": 28,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 9,
+        "churn_48h": 1,
+        "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 8,
+          "ticked": 9,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 8,
+        "closed_48h": 1,
+        "closed_7d": 9,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -3182,6 +3182,15 @@
         "open_followup_backed": 26,
         "open_intake_backed": 12,
         "recent_churns": [
+          {
+            "date": "2026-12-12",
+            "dest": null,
+            "id": "SPEECH-GPU1-PLACEMENT-SLO-CHECK-1",
+            "kind": "ticked",
+            "sha": "9e371fd68aede21402280b70da923634a2a0bd3a",
+            "text": "[non-inference] Before evaluating any Edro-style cooperative HIP memory-throttle or ROCm CU-mask\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-09",
             "dest": null,
@@ -3244,15 +3253,6 @@
             "sha": "08b5e4af414b65a7caa8f6099a986f49d1807b37",
             "text": "CS-43.2 \u2014 CPU-backend A/B of upstream's single-owner compute worker (qwentts.cpp a69194f) agains\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": "STT-TSTT-PARAKEET-ZEN5-PARITY-1",
-            "kind": "ticked",
-            "sha": "3dfb89edc69b4710445bc4e7695de2a8f8efdcad",
-            "text": "[non-inference] Evaluate tstt (--quant q8 --fold-ln) with Parakeet-110M on Zen 5 CPU against loc\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -3290,7 +3290,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-09",
+      "last_advanced": "2026-12-12",
       "open": 36,
       "owner_index": "inference-research-index.md",
       "prune": {
