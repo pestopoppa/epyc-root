@@ -188,8 +188,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-12T11:09:34Z",
-  "head_sha": "a846b726966b036bc121e172ba24d65dc9ea636c",
+  "generated_at": "2026-12-12T11:11:32Z",
+  "head_sha": "de4a454a5d6c0a6ab4eb9372ceac39d0087c05cd",
   "inflow_summary": {
     "churn_48h": 43,
     "churn_7d": 260,
@@ -1858,18 +1858,18 @@
       "track": "deepseek v41 flash evaluation"
     },
     {
-      "actionable_open": 21,
+      "actionable_open": 20,
       "age_days": 3,
       "archived_closed": 121,
       "blocked": 2,
       "blocked_by": [],
-      "closed": 148,
-      "closed_in_file": 27,
-      "dispatchable": 37,
+      "closed": 149,
+      "closed_in_file": 28,
+      "dispatchable": 36,
       "domain": "inference-research",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 21,
+        "actionable": 20,
         "dep_blocked": 3,
         "inference_gated": 13,
         "operator_gated": 2
@@ -1899,7 +1899,7 @@
         "intake_48h": 2,
         "intake_7d": 3,
         "open_followup_backed": 26,
-        "open_intake_backed": 13,
+        "open_intake_backed": 12,
         "recent_churns": [
           {
             "date": "2026-12-09",
@@ -2011,7 +2011,7 @@
       },
       "last_advanced": "2026-12-09",
       "next_action": "Run live STT5 FLEURS/MUSAN/AA arms (offline WER scorer qualified), STT3 whisper acceptance & STT7 predictions",
-      "open": 39,
+      "open": 38,
       "priority": 0.8571,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-parakeet-observed-canary-20261027: harness fix",
@@ -2222,20 +2222,20 @@
       "track": "exl3 cpu mi210 implementation"
     },
     {
-      "actionable_open": 1,
+      "actionable_open": 0,
       "age_days": 1,
       "archived_closed": 153,
       "blocked": 0,
       "blocked_by": [
         "INF-65"
       ],
-      "closed": 211,
-      "closed_in_file": 58,
-      "dispatchable": 10,
+      "closed": 212,
+      "closed_in_file": 59,
+      "dispatchable": 9,
       "domain": "inference-research",
       "effective_readiness": "blocked",
       "gate_breakdown": {
-        "actionable": 1,
+        "actionable": 0,
         "dep_blocked": 1,
         "inference_gated": 6,
         "operator_gated": 2
@@ -2265,7 +2265,7 @@
         "intake_48h": 2,
         "intake_7d": 8,
         "open_followup_backed": 8,
-        "open_intake_backed": 2,
+        "open_intake_backed": 1,
         "recent_churns": [
           {
             "date": "2026-12-11",
@@ -2394,7 +2394,7 @@
       },
       "last_advanced": "2026-12-11",
       "next_action": "Run AKX-P2d W3 CPU floor, AKX-P3a confirmation rows (post-hold) & AKX-ALL-3..34",
-      "open": 10,
+      "open": 9,
       "priority": 0.1786,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): AKX-P1d \u2014 negative and positive controls. [inference] 2026-11-07 (AutoKernel): fixture hal",

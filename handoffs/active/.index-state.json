@@ -4,7 +4,7 @@
       "blocked": 3,
       "handoffs": 13,
       "oldest_advance": "2026-12-03",
-      "open": 157
+      "open": 155
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -114,8 +114,8 @@
     "autokernel-akx-program.md": {
       "archived_closed": 153,
       "blocked": 0,
-      "closed": 211,
-      "closed_in_file": 58,
+      "closed": 212,
+      "closed_in_file": 59,
       "guarded": 0,
       "inflow": {
         "churn_48h": 1,
@@ -139,7 +139,7 @@
         "intake_48h": 2,
         "intake_7d": 8,
         "open_followup_backed": 8,
-        "open_intake_backed": 2,
+        "open_intake_backed": 1,
         "recent_churns": [
           {
             "date": "2026-12-11",
@@ -267,7 +267,7 @@
         ]
       },
       "last_advanced": "2026-12-11",
-      "open": 10,
+      "open": 9,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3155,8 +3155,8 @@
     "speech-and-multimodal.md": {
       "archived_closed": 121,
       "blocked": 2,
-      "closed": 148,
-      "closed_in_file": 27,
+      "closed": 149,
+      "closed_in_file": 28,
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
@@ -3180,7 +3180,7 @@
         "intake_48h": 2,
         "intake_7d": 3,
         "open_followup_backed": 26,
-        "open_intake_backed": 13,
+        "open_intake_backed": 12,
         "recent_churns": [
           {
             "date": "2026-12-09",
@@ -3291,7 +3291,7 @@
         ]
       },
       "last_advanced": "2026-12-09",
-      "open": 37,
+      "open": 36,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",

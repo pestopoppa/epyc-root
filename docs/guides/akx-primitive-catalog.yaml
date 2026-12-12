@@ -1,0 +1,187 @@
+# AKX primitive catalogue (AKX-PRIMITIVE-CATALOG-CONTRACTS-1).
+# Schema: Kernel Contracts 8-part record (intake-3971, arXiv 2604.22032) + our silicon/provenance extensions.
+# Validate: scripts/autokernel/primitive_contracts.py validate docs/guides/akx-primitive-catalog.yaml
+# Offline-only inventory. Nothing here authorises a GPU run or an AutoKernel loop (op-ak-hold intact).
+schema_version: 1
+catalog_id: akx-primitive-catalog
+generated: "2026-12-12"
+sources: [intake-3936, intake-3971, intake-3976]   # intake-3936[1] (no-audited anchor) deliberately NOT cited
+primitives:
+  # ------------------------------------------------------------------ gfx90a
+  - primitive_id: gfx90a.exl3.mfma_tiled
+    silicon: gfx90a
+    provenance:
+      repo: /mnt/raid0/llm/llama.cpp
+      path: ggml/src/ggml-cuda/exl3.cu
+      commit: eb407b30a
+      symbols: [mfma_tiled, prepare_activations, finish_routes]
+      verified_by: [tests/test-exl3-hip-parity.cpp, tests/test_exl3_convert.py]
+    inputs: "packed EXL3 trellis weights (uint32), suh/svh half scales, f32 activations, route table"
+    legal_shapes: "WIN=16 tile; padded_inputs/outputs multiples of 16; wave64 block of 64 threads; grid (outputs/16, rows/16)"
+    isa: [v_mfma_f32_16x16x16f16, ds_swizzle/ds_bpermute via __shfl_xor, v_mul_u32_u24]
+    ftz_rounding: "f16 operands via __float2half_rn (RNE); activations scaled by power-of-two to avoid MFMA FP16 subnormal flush and overflow; f32 accumulate"
+    sync_contract: "no LDS; cross-lane reduction via __shfl_xor(16/32) inside one wave; no __syncthreads; kernel-boundary ordering only (stream order)"
+    contract:
+      id: C-PRC-01
+      scope: "EXL3 MoE matmul tile on gfx90a (MI210) only; #if defined(__gfx90a__)"
+      pre: "gfx90a device, WIN=16 tile, activations pre-scaled by prepare_activations, route table grouped"
+      post: "output equals f32 CPU EXL3 reference within tolerance for every routed (token, expert) pair"
+      tolerance: {kind: relative, value: 0.02, epsilon_basis: "f16 MFMA operand rounding (2^-11 per operand) accumulated over K; budget set by precision class, not measured error"}
+      oracle: {kind: alternate_stack, ref: "CPU F32 EXL3 path via ggml_cpu_exl3_set_gemv_max_rows(0)"}
+      measurement_protocol: "tests/test-exl3-hip-parity.cpp: HIP vs forced-CPU-F32 on random routed inputs; run on MI210 by operator only"
+      violation_signature: "relative error > tolerance on any element, or NaN/Inf from f16 overflow when pow2 scaling is removed"
+  - primitive_id: gfx90a.exl3.gemv
+    silicon: gfx90a
+    provenance:
+      repo: /mnt/raid0/llm/llama.cpp
+      path: ggml/src/ggml-cuda/exl3.cu
+      commit: eb407b30a
+      symbols: [gemv, init_routes, group_routes]
+      verified_by: [tests/test-exl3.cpp, tests/test-exl3-hip-parity.cpp]
+    inputs: "same packed weights; small row counts (decode) routed per expert"
+    legal_shapes: "rows <= gemv max rows (decode regime); wave64 blocks"
+    isa: [v_fma_f32, v_cvt_f32_f16, ds_swizzle]
+    ftz_rounding: "f32 accumulation, RNE half conversions; no FTZ assumption (denormals preserved by default hip mode)"
+    sync_contract: "stream-ordered after init_routes/group_routes; atomics-free ordered reductions inside a wave"
+    contract:
+      id: C-ORD-01
+      scope: "EXL3 decode GEMV on gfx90a"
+      pre: "route table built by init_routes+group_routes on the same stream"
+      post: "deterministic result: identical bits across repeated launches with identical inputs"
+      tolerance: {kind: bit_exact, value: 0, epsilon_basis: "fixed reduction order; run-to-run determinism is exact"}
+      oracle: {kind: alternate_stack, ref: "repeat launch of the same kernel + CPU F32 reference at relative 0.02"}
+      measurement_protocol: "run each case twice, compare bytes; compare to CPU reference (operator-run on MI210)"
+      violation_signature: "any byte difference between two identical launches"
+  - primitive_id: gfx90a.fattn.gqa_verify
+    silicon: gfx90a
+    provenance:
+      repo: /mnt/raid0/llm/llama.cpp
+      path: ggml/src/ggml-cuda/fattn-gqa-verify.cu
+      commit: 48b191b4c
+      symbols: [gv_fattn_kernel, gv_fattn_minmax_kernel, gv_merge_kernel, gv_merge_fwht64_kernel]
+      verified_by: [tests/test-backend-ops.cpp, tests/test-p1-fa-vec-kvrows-dispatch.cpp]
+    inputs: "Q f32/f16 [D=256, n_q, n_head, n_seq], K/V f16 or q8_0 (asymmetric K=Q8_0/V=Q4_0 variants), mask f16"
+    legal_shapes: "head_dim 256; rows R = gqa * n_q with 16-row tile per wave; 32-key chunks; one workgroup per (KV split, KV head, sequence)"
+    isa: [v_mfma_f32_16x16x16f16, ds_swizzle_b32, v_mov_b32_dpp, ds_read/ds_write (LDS), s_barrier]
+    ftz_rounding: "S and online softmax in f32; P rounded to f16 (RNE) into LDS; -inf mask chunks skipped wholesale"
+    sync_contract: "__syncthreads after each LDS fill of K/Vt/P (s_waitcnt lgkmcnt(0)+vmcnt as emitted by compiler before s_barrier); __syncthreads_or for chunk-skip liveness; merge kernel stream-ordered after partial kernel"
+    contract:
+      id: C-CMP-01
+      scope: "multi-token verify attention (MTP/spec-dec) on gfx90a, head_dim 256"
+      pre: "gfx90a; KV split partials pool allocated; mask rows consistent with causal tail"
+      post: "merged output matches softmax(QK^T)V reference with LSE-correct split merge"
+      tolerance: {kind: elementwise, value: 0.01, epsilon_basis: "f16 P and MFMA operands; abs+rel 1e-2 on f16 pipeline per precision class"}
+      oracle: {kind: higher_precision, ref: "f32 flash-attn reference via test-backend-ops FLASH_ATTN_EXT CPU backend"}
+      measurement_protocol: "test-backend-ops -o FLASH_ATTN_EXT on MI210 vs CPU; operator-run"
+      violation_signature: "elementwise error > tolerance, or output differs when split count changes (LSE merge defect)"
+  - primitive_id: gfx90a.wave64.s_memrealtime_probe
+    silicon: gfx90a
+    provenance:
+      repo: /mnt/raid0/llm/tmp/wt-s3-dec12-akx
+      path: scripts/autokernel/wave64_s_memrealtime_probe.hpp
+      commit: f4c6f663e
+      symbols: [akx_wave64::clock_now, akx_wave64::write_stamp, akx_wave64::stamp]
+      verified_by: [tests/test_akx_intrakernel_wave64_probe.py]
+    inputs: "caller-owned Record[total_slots] (24 B each), per-wave uint32 cursor, stage_id"
+    legal_shapes: "any block size; waves = ceil(threads/64); max_records_per_wave segments; saturating, never wraps"
+    isa: [s_memrealtime, s_waitcnt lgkmcnt(0) (compiler-inserted after scalar memory time read)]
+    ftz_rounding: "not applicable (integer timestamps); 64-bit index math widened before multiply"
+    sync_contract: "wave-uniform call sites only; lane 0 writes the record; no barriers, no LDS, no scratch; s_memrealtime read completes via lgkmcnt wait before use"
+    contract:
+      id: C-EXC-01
+      scope: "intra-kernel stage timing on gfx90a wave64; host build compiles to zero-returning stub"
+      pre: "call at wave-uniform boundaries; cursor starts at 0 in every lane"
+      post: "record written only when slot < max_records_per_wave and index in range; t_end >= t_start monotone per wave"
+      tolerance: {kind: bit_exact, value: 0, epsilon_basis: "integer record layout and bounds logic are exact"}
+      oracle: {kind: algebraic_property, ref: "static_assert sizeof(Record)==24; saturating cursor; overflow-safe index"}
+      measurement_protocol: "pytest tests/test_akx_intrakernel_wave64_probe.py (hipcc compile + host tests, no GPU launch required)"
+      violation_signature: "record index out of range / cursor wrap / s_memrealtime present when AKX_WAVE64_PROBE_ENABLE=0"
+  # ------------------------------------------------------------------ Zen 5 AVX-512
+  - primitive_id: zen5.avx512.vec_dot_q4_0_q8_0
+    silicon: zen5-avx512
+    provenance:
+      repo: /mnt/raid0/llm/llama.cpp
+      path: ggml/src/ggml-cpu/arch/x86/quants.c
+      commit: 3acafef49
+      symbols: [ggml_vec_dot_q4_0_q8_0]
+      verified_by: [tests/test-quantize-fns.cpp, tests/test-backend-ops.cpp]
+    inputs: "block_q4_0 x, block_q8_0 y, n multiple of 32, nrc=1"
+    legal_shapes: "n % QK8_0(32) == 0; nrc in {1}; any alignment (unaligned loads)"
+    isa: [vpdpbusd (AVX512-VNNI), vpmaddubsw, vpmaddwd, vcvtdq2ps, vfmadd231ps]
+    ftz_rounding: "f32 FMA accumulate, MXCSR default RNE, denormals preserved (no DAZ/FTZ set by ggml)"
+    sync_contract: "single thread, no sync; caller partitions rows across threads"
+    contract:
+      id: C-PRC-02
+      scope: "Q4_0 x Q8_0 dot product on Zen 5 AVX-512 (VNNI path under __AVX512VNNI__)"
+      pre: "n % 32 == 0; blocks valid; compiled with -mavx512f/bw/vl/vnni for Zen 5"
+      post: "result equals generic scalar ggml_vec_dot_q4_0_q8_0_generic within tolerance"
+      tolerance: {kind: relative, value: 1.0e-5, epsilon_basis: "f32 accumulation reorder across 32-lane blocks; int dot is exact, only f32 scale/sum order differs"}
+      oracle: {kind: alternate_stack, ref: "ggml_vec_dot_q4_0_q8_0_generic scalar C"}
+      measurement_protocol: "test-quantize-fns / test-backend-ops MUL_MAT CPU vs generic on host cores (pinned taskset)"
+      violation_signature: "relative error > 1e-5 vs generic, or non-multiple-of-32 n accepted"
+  - primitive_id: zen5.avx512.quantize_row_q8_0
+    silicon: zen5-avx512
+    provenance:
+      repo: /mnt/raid0/llm/llama.cpp
+      path: ggml/src/ggml-cpu/arch/x86/quants.c
+      commit: 3acafef49
+      symbols: [quantize_row_q8_0, quantize_row_q8_1, quantize_row_q8_K]
+      verified_by: [tests/test-quantize-fns.cpp]
+    inputs: "f32 row x[k], output block_q8_0[k/32]"
+    legal_shapes: "k % 32 == 0"
+    isa: [vandps(abs), vmaxps, vcvtps2dq (RNE), vpackssdw, vpackuswb/vpacksswb, vpermd]
+    ftz_rounding: "scale d = amax/127 in f32 then stored f16 (RNE); rounding via vcvtps2dq under MXCSR RNE (matches roundf except exact .5 ties)"
+    sync_contract: "none (single thread)"
+    contract:
+      id: C-ORD-02
+      scope: "f32 -> Q8_0 activation quantisation on Zen 5"
+      pre: "k % 32 == 0, finite inputs"
+      post: "quantised block equals generic reference except possible tie rounding; |q| <= 127"
+      tolerance: {kind: ulp, value: 1, epsilon_basis: "quantised integers may differ by 1 on exact .5 ties (RNE vs roundf)"}
+      oracle: {kind: alternate_stack, ref: "quantize_row_q8_0_ref scalar C"}
+      measurement_protocol: "test-quantize-fns round-trip RMSE and per-int diff <= 1 against ref"
+      violation_signature: "int8 diff > 1 vs reference, or |q| > 127"
+  - primitive_id: zen5.avx512.gemv_q4_K_8x8_q8_K
+    silicon: zen5-avx512
+    provenance:
+      repo: /mnt/raid0/llm/llama.cpp
+      path: ggml/src/ggml-cpu/arch/x86/repack.cpp
+      commit: 3acafef49
+      symbols: [ggml_gemv_q4_K_8x8_q8_K, ggml_gemm_q4_K_8x8_q8_K]
+      verified_by: [tests/test-backend-ops.cpp]
+    inputs: "repacked block_q4_Kx8 weights (8 interleaved rows), block_q8_K activations, nr rows, nc cols"
+    legal_shapes: "n % 256 == 0 (QK_K); nc % 8 == 0 (8 interleaved columns); nr==1 for gemv"
+    isa: [vpdpbusd, vpmaddubsw, vpshufb, vcvtdq2ps, vfmadd231ps]
+    ftz_rounding: "f32 accumulate RNE; mins applied in f32; denormals preserved"
+    sync_contract: "none inside kernel; repack is a one-time load-time transform ordered before first use"
+    contract:
+      id: C-PRC-03
+      scope: "Q4_K 8x8 interleaved GEMV/GEMM on Zen 5 AVX-512 VNNI"
+      pre: "weights repacked by ggml repack path; n % 256 == 0; nc % 8 == 0"
+      post: "output equals non-repacked q4_K x q8_K reference within tolerance"
+      tolerance: {kind: relative, value: 2.0e-5, epsilon_basis: "f32 reduction order differs between interleaved and row-major layouts"}
+      oracle: {kind: alternate_stack, ref: "ggml_gemv_q4_K_8x8_q8_K_generic / un-repacked ggml_vec_dot_q4_K_q8_K"}
+      measurement_protocol: "test-backend-ops MUL_MAT with repack on vs off, CPU, pinned cores"
+      violation_signature: "relative error > 2e-5 vs un-repacked path or nc%8 shapes silently accepted"
+  - primitive_id: zen5.avx512.gemv_q8_0_4x8_avx512vnni
+    silicon: zen5-avx512
+    provenance:
+      repo: /mnt/raid0/llm/llama.cpp
+      path: ggml/src/ggml-cpu/arch/x86/repack.cpp
+      commit: 3acafef49
+      symbols: [ggml_gemv_q8_0_4x8_q8_0_avx512vnni]
+      verified_by: [tests/test-backend-ops.cpp]
+    inputs: "repacked block_q8_0x4 weights, block_q8_0 activations"
+    legal_shapes: "n % 32 == 0; nc % 4 == 0; nr == 1"
+    isa: [vpdpbusd (sign-corrected via abs/sign trick), vcvtdq2ps, vfmadd231ps]
+    ftz_rounding: "f32 accumulate RNE; denormals preserved"
+    sync_contract: "none; exported symbol requires __AVX512VNNI__ build, runtime dispatch must check CPUID"
+    contract:
+      id: C-PRC-04
+      scope: "Q8_0 4x8 repacked GEMV on Zen 5 (cpu-lane q8 narrow gemv)"
+      pre: "AVX512-VNNI present; nc % 4 == 0; n % 32 == 0"
+      post: "equals generic q8_0 repacked reference within tolerance"
+      tolerance: {kind: relative, value: 1.0e-5, epsilon_basis: "int8 dot exact; f32 scale accumulation order only"}
+      oracle: {kind: alternate_stack, ref: "ggml_gemv_q8_0_4x8_q8_0_generic"}
+      measurement_protocol: "test-backend-ops MUL_MAT Q8_0 CPU repack vs generic, pinned cores"
+      violation_signature: "relative error > 1e-5, or SIGILL on a non-VNNI host (missing CPUID gate)"

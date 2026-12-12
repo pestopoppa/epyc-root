@@ -360,3 +360,6 @@ completed governance history through 2026-06-19 is compacted under
   writer is separately hardened: `stack_priors.py:1041` `_realized_compile_numa_mode` **refuses to
   compile** when nothing is listening rather than defaulting to `full`.
   So: out of scope for §5, resolved by decision, and the reader stays.
+
+### Speech Physical-Device Isolation Policy (`SPEECH-GPU1-PLACEMENT-SLO-CHECK-1`, 2026-12-12)
+- **Rule:** `whisper.cpp` (`:9000`) and `qwentts.cpp` (`:9002`) MUST NEVER share `ROCm0` with `:8070` `frontdoor` (`Qwen4-35B-A3B`). Permitted placements: `ROCm1` (`HIP_VISIBLE_DEVICES=1`, `exclusive_on_demand` dynamic slot per `orch@15f627f1:orchestration/stack_topology.yaml`) or CPU-only (`HIP_VISIBLE_DEVICES=-1`; note legacy CPU fallback `0-23`/`24-39` sits on thermally constrained Node 0/1 and remains an open `DIMMA-F` discrepancy — prefer `ROCm1` GPU mode). Edro cooperative HIP memory throttling (`intake-3931`) is **closed as unnecessary** unless a single-GPU co-location SLO breach is reproduced. Receipt: `docs/reports/speech-gpu1-placement-slo-check-2026-12-12.md`.
