@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-12T11:08:17Z",
-  "head_sha": "8aafe14c8457a3df168b749726047cf887706186",
+  "generated_at": "2026-12-12T11:09:34Z",
+  "head_sha": "a846b726966b036bc121e172ba24d65dc9ea636c",
   "inflow_summary": {
-    "churn_48h": 42,
-    "churn_7d": 259,
+    "churn_48h": 43,
+    "churn_7d": 260,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 42,
+      "ticked": 43,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 22,
-      "ticked": 231,
+      "ticked": 232,
       "transferred_folded": 6
     },
-    "closed_48h": 42,
-    "closed_7d": 231,
+    "closed_48h": 43,
+    "closed_7d": 232,
     "followup_48h": 2,
     "followup_7d": 5,
     "intake_48h": 37,
@@ -2579,7 +2579,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "blocked": 0,
       "blocked_by": [
         "INF-50",
@@ -2599,22 +2599,22 @@
       "handoff": "colab-training-program.md",
       "id": "INF-89",
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 1,
+        "churn_48h": 2,
+        "churn_7d": 2,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 1,
+        "closed_48h": 2,
+        "closed_7d": 2,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 3,
@@ -2622,6 +2622,15 @@
         "open_followup_backed": 5,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-12",
+            "dest": null,
+            "id": "CDOPD-OPSD-GATES-AND-ES-ARM-1",
+            "kind": "ticked",
+            "sha": "a846b726966b036bc121e172ba24d65dc9ea636c",
+            "text": "[non-inference] Update held COLAB-DISTILL-DWC-CDOPD-PILOT-1 specification (stays HOLD until serv\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-11",
             "dest": null,
@@ -2669,7 +2678,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-11",
+      "last_advanced": "2026-12-12",
       "next_action": "Target Qwen4-35B-A3B for BLOCK16 (1h) & SELECTOR-FIT; PHOTON-KV 1-2h smoke only until Qwen4-27B",
       "open": 7,
       "priority": 0.1071,
