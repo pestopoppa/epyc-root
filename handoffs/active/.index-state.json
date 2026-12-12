@@ -28,7 +28,7 @@
       "blocked": 3,
       "handoffs": 9,
       "oldest_advance": "2026-12-08",
-      "open": 240
+      "open": 239
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -1772,22 +1772,22 @@
       "closed_in_file": 43,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 20,
+        "churn_48h": 6,
+        "churn_7d": 21,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 20,
+          "ticked": 21,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 20,
+        "closed_48h": 6,
+        "closed_7d": 21,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 5,
@@ -1795,6 +1795,15 @@
         "open_followup_backed": 6,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-12",
+            "dest": null,
+            "id": "HIP-AR-SDMA-AND-LAYOUT-PROXY-1",
+            "kind": "ticked",
+            "sha": "7730f8ef41c8a9204e236ddbe293532a5d7320aa",
+            "text": "[inference] Run a two-part 2x MI210 multi-GPU measurement gate on s1-v13-candidate (3443d45ce): \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-12",
             "dest": null,
@@ -1856,15 +1865,6 @@
             "kind": "ticked",
             "sha": "dee4f11311373168b7e9d6cc6be7f73ab37f223e",
             "text": "C8-HEADROOM-PROFILER-DISTINCT-BYTES \u2014 make the CPU profiler count distinct expert bytes, not log\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": "QWEN4-LMHEAD-CS-AND-PLE-PROBE-1",
-            "kind": "ticked",
-            "sha": "198937c110d8531132697d74e5de3d520693a319",
-            "text": "[inference] Run a bounded MI210 + Zen 5 feasibility screen of (a) exact Cauchy-Schwarz row-norm \u2026",
             "window_48h": false
           }
         ],
@@ -1981,8 +1981,8 @@
     "kv-cache-program.md": {
       "archived_closed": 450,
       "blocked": 1,
-      "closed": 555,
-      "closed_in_file": 105,
+      "closed": 556,
+      "closed_in_file": 106,
       "guarded": 0,
       "inflow": {
         "churn_48h": 12,
@@ -2005,7 +2005,7 @@
         "followup_7d": 2,
         "intake_48h": 4,
         "intake_7d": 9,
-        "open_followup_backed": 16,
+        "open_followup_backed": 15,
         "open_intake_backed": 7,
         "recent_churns": [
           {
@@ -2150,7 +2150,7 @@
         ]
       },
       "last_advanced": "2026-12-11",
-      "open": 22,
+      "open": 21,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2158,7 +2158,7 @@
         "evidence": null
       },
       "refused": {
-        "549": "operator"
+        "550": "operator"
       },
       "row_id": "RTG-58",
       "state": "active",

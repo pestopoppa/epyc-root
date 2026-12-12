@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-12T12:07:25Z",
-  "head_sha": "29396eee0133807c7f1ea59191d0d238b188fb96",
+  "generated_at": "2026-12-12T12:24:16Z",
+  "head_sha": "7730f8ef41c8a9204e236ddbe293532a5d7320aa",
   "inflow_summary": {
-    "churn_48h": 52,
-    "churn_7d": 269,
+    "churn_48h": 53,
+    "churn_7d": 270,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 52,
+      "ticked": 53,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 22,
-      "ticked": 241,
+      "ticked": 242,
       "transferred_folded": 6
     },
-    "closed_48h": 52,
-    "closed_7d": 241,
+    "closed_48h": 53,
+    "closed_7d": 242,
     "followup_48h": 2,
     "followup_7d": 5,
     "intake_48h": 37,
@@ -1358,22 +1358,22 @@
       "handoff": "kernel-champion-and-promotion.md",
       "id": "INF-65",
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 20,
+        "churn_48h": 6,
+        "churn_7d": 21,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 20,
+          "ticked": 21,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 20,
+        "closed_48h": 6,
+        "closed_7d": 21,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 5,
@@ -1381,6 +1381,15 @@
         "open_followup_backed": 6,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-12",
+            "dest": null,
+            "id": "HIP-AR-SDMA-AND-LAYOUT-PROXY-1",
+            "kind": "ticked",
+            "sha": "7730f8ef41c8a9204e236ddbe293532a5d7320aa",
+            "text": "[inference] Run a two-part 2x MI210 multi-GPU measurement gate on s1-v13-candidate (3443d45ce): \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-12",
             "dest": null,
@@ -1442,15 +1451,6 @@
             "kind": "ticked",
             "sha": "dee4f11311373168b7e9d6cc6be7f73ab37f223e",
             "text": "C8-HEADROOM-PROFILER-DISTINCT-BYTES \u2014 make the CPU profiler count distinct expert bytes, not log\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": "QWEN4-LMHEAD-CS-AND-PLE-PROBE-1",
-            "kind": "ticked",
-            "sha": "198937c110d8531132697d74e5de3d520693a319",
-            "text": "[inference] Run a bounded MI210 + Zen 5 feasibility screen of (a) exact Cauchy-Schwarz row-norm \u2026",
             "window_48h": false
           }
         ],
@@ -3849,14 +3849,14 @@
       "archived_closed": 450,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 555,
-      "closed_in_file": 105,
-      "dispatchable": 22,
+      "closed": 556,
+      "closed_in_file": 106,
+      "dispatchable": 21,
       "domain": "routing-and-optimization",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
-        "dep_blocked": 6,
+        "dep_blocked": 5,
         "inference_gated": 12,
         "operator_gated": 5
       },
@@ -3884,7 +3884,7 @@
         "followup_7d": 2,
         "intake_48h": 4,
         "intake_7d": 9,
-        "open_followup_backed": 16,
+        "open_followup_backed": 15,
         "open_intake_backed": 7,
         "recent_churns": [
           {
@@ -4030,7 +4030,7 @@
       },
       "last_advanced": "2026-12-11",
       "next_action": "Run KPF-PRESSURE-RESTORE-27B-PEER-GATE & KPF-P1-REBASE-C23 (KPF-TOKENCAKE-OFFLOAD-1 merged & closed)",
-      "open": 23,
+      "open": 22,
       "priority": 0.9643,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep HSF-5P-NEXT-PROFILE-2: missing launcher: stopped 23:29:54Z rc1 by the ws58 ",
