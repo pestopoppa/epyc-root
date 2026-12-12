@@ -4,7 +4,7 @@
       "blocked": 3,
       "handoffs": 13,
       "oldest_advance": "2026-12-03",
-      "open": 155
+      "open": 153
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -1136,8 +1136,8 @@
     "deepseek-v41-flash-evaluation.md": {
       "archived_closed": 112,
       "blocked": 0,
-      "closed": 228,
-      "closed_in_file": 116,
+      "closed": 229,
+      "closed_in_file": 117,
       "guarded": 0,
       "inflow": {
         "churn_48h": 1,
@@ -1161,7 +1161,7 @@
         "intake_48h": 1,
         "intake_7d": 2,
         "open_followup_backed": 5,
-        "open_intake_backed": 7,
+        "open_intake_backed": 6,
         "recent_churns": [
           {
             "date": "2026-12-11",
@@ -1235,7 +1235,7 @@
         ]
       },
       "last_advanced": "2026-12-11",
-      "open": 12,
+      "open": 11,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2613,8 +2613,8 @@
     "quantization-and-low-bit.md": {
       "archived_closed": 72,
       "blocked": 0,
-      "closed": 126,
-      "closed_in_file": 54,
+      "closed": 127,
+      "closed_in_file": 55,
       "guarded": 0,
       "inflow": {
         "churn_48h": 2,
@@ -2638,7 +2638,7 @@
         "intake_48h": 3,
         "intake_7d": 10,
         "open_followup_backed": 6,
-        "open_intake_backed": 5,
+        "open_intake_backed": 4,
         "recent_churns": [
           {
             "date": "2026-12-11",
@@ -2769,7 +2769,7 @@
         ]
       },
       "last_advanced": "2026-12-11",
-      "open": 11,
+      "open": 10,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",

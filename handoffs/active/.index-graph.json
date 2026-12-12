@@ -188,8 +188,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-12T11:14:48Z",
-  "head_sha": "9343203c1db62d9f53f9ae287588e93279ec60bd",
+  "generated_at": "2026-12-12T11:15:59Z",
+  "head_sha": "4ca031cd2a703d728bb52a412b32b6255174a382",
   "inflow_summary": {
     "churn_48h": 46,
     "churn_7d": 263,
@@ -1721,18 +1721,18 @@
       "track": "cpu decode roofline program"
     },
     {
-      "actionable_open": 3,
+      "actionable_open": 2,
       "age_days": 1,
       "archived_closed": 112,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 228,
-      "closed_in_file": 116,
-      "dispatchable": 12,
+      "closed": 229,
+      "closed_in_file": 117,
+      "dispatchable": 11,
       "domain": "inference-research",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 3,
+        "actionable": 2,
         "dep_blocked": 2,
         "inference_gated": 7,
         "operator_gated": 0
@@ -1762,7 +1762,7 @@
         "intake_48h": 1,
         "intake_7d": 2,
         "open_followup_backed": 5,
-        "open_intake_backed": 7,
+        "open_intake_backed": 6,
         "recent_churns": [
           {
             "date": "2026-12-11",
@@ -1837,7 +1837,7 @@
       },
       "last_advanced": "2026-12-11",
       "next_action": "Finish C24-MOE-CACHE-CPUSHARE-SMOKE paired verdict (POST1129-DS41-RECHECK & MOE-CACHE-KEEP-ELDR-1 CLOSED)",
-      "open": 12,
+      "open": 11,
       "priority": 0.75,
       "priority_basis": {
         "basis": "T2 non-inference best open item (N): DS41-W8b \u2014 in-place / mmap-friendly MXFP4 CPU repack (non-AK engineering). The repack copi",
@@ -1858,7 +1858,7 @@
       "track": "deepseek v41 flash evaluation"
     },
     {
-      "actionable_open": 20,
+      "actionable_open": 19,
       "age_days": 0,
       "archived_closed": 121,
       "blocked": 2,
@@ -1869,10 +1869,10 @@
       "domain": "inference-research",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 20,
+        "actionable": 19,
         "dep_blocked": 3,
         "inference_gated": 13,
-        "operator_gated": 2
+        "operator_gated": 3
       },
       "guarded": 0,
       "handoff": "speech-and-multimodal.md",
@@ -2030,18 +2030,18 @@
       "track": "conversation stack (speech)"
     },
     {
-      "actionable_open": 2,
+      "actionable_open": 1,
       "age_days": 1,
       "archived_closed": 72,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 126,
-      "closed_in_file": 54,
-      "dispatchable": 11,
+      "closed": 127,
+      "closed_in_file": 55,
+      "dispatchable": 10,
       "domain": "inference-research",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 2,
+        "actionable": 1,
         "dep_blocked": 3,
         "inference_gated": 4,
         "operator_gated": 2
@@ -2071,7 +2071,7 @@
         "intake_48h": 3,
         "intake_7d": 10,
         "open_followup_backed": 6,
-        "open_intake_backed": 5,
+        "open_intake_backed": 4,
         "recent_churns": [
           {
             "date": "2026-12-11",
@@ -2203,7 +2203,7 @@
       },
       "last_advanced": "2026-12-11",
       "next_action": "Run EXL3-LB1b-C23, EXL3-4 MFMA, GGUF-RECIPE-REFTRACES & static K-mean subtraction implementation",
-      "open": 11,
+      "open": 10,
       "priority": 0.7857,
       "priority_basis": {
         "basis": "T6 inference-ready best open item (I): EXL3-6c5 \u2014 full-model window (main session, memory/CPU heavy). Load + greedy smoke, then s",
