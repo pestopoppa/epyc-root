@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-12T11:13:05Z",
-  "head_sha": "9e371fd68aede21402280b70da923634a2a0bd3a",
+  "generated_at": "2026-12-12T11:14:48Z",
+  "head_sha": "9343203c1db62d9f53f9ae287588e93279ec60bd",
   "inflow_summary": {
-    "churn_48h": 45,
-    "churn_7d": 262,
+    "churn_48h": 46,
+    "churn_7d": 263,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 45,
+      "ticked": 46,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 22,
-      "ticked": 234,
+      "ticked": 235,
       "transferred_folded": 6
     },
-    "closed_48h": 45,
-    "closed_7d": 234,
+    "closed_48h": 46,
+    "closed_7d": 235,
     "followup_48h": 2,
     "followup_7d": 5,
     "intake_48h": 37,
@@ -4041,7 +4041,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
@@ -4060,22 +4060,22 @@
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 24,
+        "churn_48h": 7,
+        "churn_7d": 25,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 23,
+          "ticked": 24,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
-        "closed_7d": 23,
+        "closed_48h": 7,
+        "closed_7d": 24,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 3,
@@ -4083,6 +4083,15 @@
         "open_followup_backed": 62,
         "open_intake_backed": 14,
         "recent_churns": [
+          {
+            "date": "2026-12-12",
+            "dest": null,
+            "id": "UFH-TAIL-SPILL-AND-FAILCLOSED-GATE-1",
+            "kind": "ticked",
+            "sha": "9343203c1db62d9f53f9ae287588e93279ec60bd",
+            "text": "[non-inference] Harden epyc-orchestrator tool execution grounded in Loop v0.7.1 source inspectio\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-11",
             "dest": null,
@@ -4145,15 +4154,6 @@
             "sha": "d9f2836a3b5a2567d977e873579a44c96f9c5930",
             "text": "[non-inference] Run a zero-decode offline census over archived Qwen4-35B-A3B (Q4_K_M vs Q8_0) an\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-09",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "7a323fce60e73bc9e11d121db150a066b4acd0b6",
-            "text": "HS-TD-2 \u2014 Per-turn self-check (noul). [inference] Ask whether the turn satisfied the task before\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -4208,7 +4208,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-11",
+      "last_advanced": "2026-12-12",
       "next_action": "CODEMODE-AB-V2 r2 -> CODEMODE-REL-FLIP -> CM-2/CM-4/CM-5 (CM-3, CODEMODE-GUARDS/EFFECT closed); CM-COMPACT Step 2; DATAFILTER-8B",
       "open": 76,
       "priority": 0.8214,
