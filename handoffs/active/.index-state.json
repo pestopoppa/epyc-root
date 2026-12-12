@@ -2623,22 +2623,22 @@
       "closed_in_file": 58,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 20,
+        "churn_48h": 6,
+        "churn_7d": 21,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 20,
+          "ticked": 21,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 20,
+        "closed_48h": 6,
+        "closed_7d": 21,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 3,
@@ -2646,6 +2646,15 @@
         "open_followup_backed": 4,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-12",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "388c413ab8fd806e2101210738fb86beff345d4a",
+            "text": "EXL3-X0c \u2014 re-run the X0 production-shape comparison (Q8_0 vs UD-Q4_K_M) on the seed #1 build, i\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-12",
             "dest": null,
@@ -2707,15 +2716,6 @@
             "kind": "ticked",
             "sha": "d245acb2838fdfa51d1b72c46b01257ba4634d57",
             "text": "[inference] Run a bounded 20-min PPL/KLD and `llama-bench` + MTP acceptance smoke of pre-built n\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": "EXL3-LB1b-C23",
-            "kind": "ticked",
-            "sha": "cdea8fdfeebf957eaf30a12b41520947a0d4ca28",
-            "text": "[inference] Measure `EXL3-LB1b` (`387c4d9e1`, ALREADY IN `C23` `5b1b1b733` routing `ne11=5..8` t\u2026",
             "window_48h": false
           }
         ],
