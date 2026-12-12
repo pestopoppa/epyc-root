@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-03",
-      "open": 151
+      "open": 150
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -1772,22 +1772,22 @@
       "closed_in_file": 42,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 4,
-        "churn_7d": 19,
+        "churn_48h": 5,
+        "churn_7d": 20,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 19,
+          "ticked": 20,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
-        "closed_7d": 19,
+        "closed_48h": 5,
+        "closed_7d": 20,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 5,
@@ -1795,6 +1795,15 @@
         "open_followup_backed": 6,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-12",
+            "dest": null,
+            "id": "HIP-MULTIGPU-RECEIVER-PROMPT-1",
+            "kind": "ticked",
+            "sha": "969d2b622d6447fbd5c6a6ad6ac49dab2cfb86b5",
+            "text": "[inference] Profile 2x MI210 -sm layer prompt micro-batch launch-queue starvation (rocprofv3) an\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-11",
             "dest": null,
@@ -1857,15 +1866,6 @@
             "sha": "198937c110d8531132697d74e5de3d520693a319",
             "text": "[inference] Run a bounded MI210 + Zen 5 feasibility screen of (a) exact Cauchy-Schwarz row-norm \u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": "QWEN4-HC-OVERLAP-AND-ALLOC-GUARD-1",
-            "kind": "ticked",
-            "sha": "63547abaff37370808f736df70603b8a6859f08e",
-            "text": "[non-inference] Add adversarial regression tests covering (a) ggml-alloc HC row-write overlap ac\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -1920,7 +1920,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-11",
+      "last_advanced": "2026-12-12",
       "open": 9,
       "owner_index": "inference-research-index.md",
       "prune": {
@@ -2974,8 +2974,8 @@
     "speculative-decoding.md": {
       "archived_closed": 336,
       "blocked": 0,
-      "closed": 397,
-      "closed_in_file": 61,
+      "closed": 398,
+      "closed_in_file": 62,
       "guarded": 0,
       "inflow": {
         "churn_48h": 3,
@@ -2999,7 +2999,7 @@
         "intake_48h": 5,
         "intake_7d": 21,
         "open_followup_backed": 0,
-        "open_intake_backed": 3,
+        "open_intake_backed": 2,
         "recent_churns": [
           {
             "date": "2026-12-10",
@@ -3147,7 +3147,7 @@
         ]
       },
       "last_advanced": "2026-12-10",
-      "open": 3,
+      "open": 2,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",

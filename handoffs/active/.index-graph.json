@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-12T11:48:48Z",
-  "head_sha": "04cea4ad47a20c56ebb25d114d65a3f907dd75f0",
+  "generated_at": "2026-12-12T12:00:11Z",
+  "head_sha": "969d2b622d6447fbd5c6a6ad6ac49dab2cfb86b5",
   "inflow_summary": {
-    "churn_48h": 50,
-    "churn_7d": 267,
+    "churn_48h": 51,
+    "churn_7d": 268,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 50,
+      "ticked": 51,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 22,
-      "ticked": 239,
+      "ticked": 240,
       "transferred_folded": 6
     },
-    "closed_48h": 50,
-    "closed_7d": 239,
+    "closed_48h": 51,
+    "closed_7d": 240,
     "followup_48h": 2,
     "followup_7d": 5,
     "intake_48h": 37,
@@ -937,18 +937,18 @@
       "track": "numa placement and contention program"
     },
     {
-      "actionable_open": 1,
+      "actionable_open": 0,
       "age_days": 2,
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 397,
-      "closed_in_file": 61,
-      "dispatchable": 3,
+      "closed": 398,
+      "closed_in_file": 62,
+      "dispatchable": 2,
       "domain": "inference-research",
-      "effective_readiness": "actionable",
+      "effective_readiness": "inference_only",
       "gate_breakdown": {
-        "actionable": 1,
+        "actionable": 0,
         "dep_blocked": 1,
         "inference_gated": 1,
         "operator_gated": 0
@@ -978,7 +978,7 @@
         "intake_48h": 5,
         "intake_7d": 21,
         "open_followup_backed": 0,
-        "open_intake_backed": 3,
+        "open_intake_backed": 2,
         "recent_churns": [
           {
             "date": "2026-12-10",
@@ -1127,7 +1127,7 @@
       },
       "last_advanced": "2026-12-10",
       "next_action": "S2: run approved 27B target-precision control (then delete BF16) & SPEC-GRAM-DSPARK; S1/S2: fix CAFE-4 tol & DF2-EXL3 serving",
-      "open": 3,
+      "open": 2,
       "priority": 0.9286,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-df2-byte-capture-ready-20261027: harness fix",
@@ -1339,7 +1339,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
@@ -1358,22 +1358,22 @@
       "handoff": "kernel-champion-and-promotion.md",
       "id": "INF-65",
       "inflow": {
-        "churn_48h": 4,
-        "churn_7d": 19,
+        "churn_48h": 5,
+        "churn_7d": 20,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 19,
+          "ticked": 20,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
-        "closed_7d": 19,
+        "closed_48h": 5,
+        "closed_7d": 20,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 5,
@@ -1381,6 +1381,15 @@
         "open_followup_backed": 6,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-12",
+            "dest": null,
+            "id": "HIP-MULTIGPU-RECEIVER-PROMPT-1",
+            "kind": "ticked",
+            "sha": "969d2b622d6447fbd5c6a6ad6ac49dab2cfb86b5",
+            "text": "[inference] Profile 2x MI210 -sm layer prompt micro-batch launch-queue starvation (rocprofv3) an\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-11",
             "dest": null,
@@ -1443,15 +1452,6 @@
             "sha": "198937c110d8531132697d74e5de3d520693a319",
             "text": "[inference] Run a bounded MI210 + Zen 5 feasibility screen of (a) exact Cauchy-Schwarz row-norm \u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": "QWEN4-HC-OVERLAP-AND-ALLOC-GUARD-1",
-            "kind": "ticked",
-            "sha": "63547abaff37370808f736df70603b8a6859f08e",
-            "text": "[non-inference] Add adversarial regression tests covering (a) ggml-alloc HC row-write overlap ac\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -1506,7 +1506,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-11",
+      "last_advanced": "2026-12-12",
       "next_action": "champion/llama-cpp@184b8c93f; advance Wave 33/39 v12 candidates & Dec 7 Qwen4/HIP checks",
       "open": 9,
       "priority": 1.0,
