@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-12T12:24:16Z",
-  "head_sha": "7730f8ef41c8a9204e236ddbe293532a5d7320aa",
+  "generated_at": "2026-12-12T12:35:46Z",
+  "head_sha": "d1764eaf6f365d5f6373820250a0ae7358b5cc14",
   "inflow_summary": {
-    "churn_48h": 53,
-    "churn_7d": 270,
+    "churn_48h": 54,
+    "churn_7d": 271,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 53,
+      "ticked": 54,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 22,
-      "ticked": 242,
+      "ticked": 243,
       "transferred_folded": 6
     },
-    "closed_48h": 53,
-    "closed_7d": 242,
+    "closed_48h": 54,
+    "closed_7d": 243,
     "followup_48h": 2,
     "followup_7d": 5,
     "intake_48h": 37,
@@ -2044,14 +2044,14 @@
       "archived_closed": 72,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 128,
-      "closed_in_file": 56,
-      "dispatchable": 9,
+      "closed": 129,
+      "closed_in_file": 57,
+      "dispatchable": 8,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
-        "dep_blocked": 3,
+        "dep_blocked": 2,
         "inference_gated": 4,
         "operator_gated": 2
       },
@@ -2079,7 +2079,7 @@
         "followup_7d": 0,
         "intake_48h": 3,
         "intake_7d": 10,
-        "open_followup_backed": 6,
+        "open_followup_backed": 5,
         "open_intake_backed": 3,
         "recent_churns": [
           {
@@ -2212,7 +2212,7 @@
       },
       "last_advanced": "2026-12-12",
       "next_action": "Run EXL3-LB1b-C23, EXL3-4 MFMA, GGUF-RECIPE-REFTRACES & static K-mean subtraction implementation",
-      "open": 9,
+      "open": 8,
       "priority": 0.7857,
       "priority_basis": {
         "basis": "T6 inference-ready best open item (I): EXL3-6c5 \u2014 full-model window (main session, memory/CPU heavy). Load + greedy smoke, then s",
@@ -3845,7 +3845,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 450,
       "blocked": 1,
       "blocked_by": [],
@@ -3864,22 +3864,22 @@
       "handoff": "kv-cache-program.md",
       "id": "RTG-58",
       "inflow": {
-        "churn_48h": 12,
-        "churn_7d": 34,
+        "churn_48h": 13,
+        "churn_7d": 35,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 12,
+          "ticked": 13,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 34,
+          "ticked": 35,
           "transferred_folded": 0
         },
-        "closed_48h": 12,
-        "closed_7d": 34,
+        "closed_48h": 13,
+        "closed_7d": 35,
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 4,
@@ -3887,6 +3887,15 @@
         "open_followup_backed": 15,
         "open_intake_backed": 7,
         "recent_churns": [
+          {
+            "date": "2026-12-12",
+            "dest": null,
+            "id": "KPF-64-SNAPSLOT-COPY",
+            "kind": "ticked",
+            "sha": "d1764eaf6f365d5f6373820250a0ae7358b5cc14",
+            "text": "[inference] Implement the snapshot-slot checkpoint on an experimental branch from C17: when n_rs\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-11",
             "dest": null,
@@ -3948,15 +3957,6 @@
             "kind": "ticked",
             "sha": "858cf8b9cd7adcc3f67a328083ef6909908e9516",
             "text": "[inference] Under KPF-42 on MI210 v12 (Qwen3.8-27B Q8_0, q8_0 KV, unified, np=4, 4x16k and 4x80k\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-11",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "35952ad970d59e6e0c866346bb5b913bbe11e908",
-            "text": "V11-FA-8 \u2014 GPU sibling of the CPU-FA-VKQ probe: does the MMA kernel's half-staged VKQ partial ov\u2026",
             "window_48h": true
           }
         ],
@@ -4028,7 +4028,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-11",
+      "last_advanced": "2026-12-12",
       "next_action": "Run KPF-PRESSURE-RESTORE-27B-PEER-GATE & KPF-P1-REBASE-C23 (KPF-TOKENCAKE-OFFLOAD-1 merged & closed)",
       "open": 22,
       "priority": 0.9643,
