@@ -1,7 +1,7 @@
 {
   "domains": {
     "inference-research-index.md": {
-      "blocked": 3,
+      "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-03",
       "open": 152
@@ -2166,9 +2166,9 @@
     },
     "long-context-program.md": {
       "archived_closed": 138,
-      "blocked": 1,
-      "closed": 159,
-      "closed_in_file": 21,
+      "blocked": 0,
+      "closed": 160,
+      "closed_in_file": 22,
       "guarded": 0,
       "inflow": {
         "churn_48h": 4,
@@ -2192,7 +2192,7 @@
         "intake_48h": 3,
         "intake_7d": 11,
         "open_followup_backed": 22,
-        "open_intake_backed": 4,
+        "open_intake_backed": 3,
         "recent_churns": [
           {
             "date": "2026-12-11",
@@ -2325,9 +2325,6 @@
         "blocker": "open-tasks",
         "candidate": false,
         "evidence": null
-      },
-      "refused": {
-        "269": "dep"
       },
       "row_id": "INF-59",
       "state": "active",
