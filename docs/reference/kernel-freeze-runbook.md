@@ -382,6 +382,8 @@ See step 0 below. A promotion with no anchor is not a promotion, it is a one-way
    `matches_expected`; the first legitimate promotion turns that field false for every
    repointed backend. Move the table with the freeze.
 
+   **Current pin (2026-12-12 v13 cutover):** `production-consolidated-v13@940a961bf` (`version: 11517 (940a961bf)`); CPU server sha256 `81e2c2d7…ff9be7`, HIP server sha256 `38947ce0…2ee63d`, via `kernels/builds/{cpu,gpu}-20261212-940a961bf-v13/bin`.
+
    8f. **`verify_llama_cpp.sh` attests the frozen SOURCE tree, which a store promotion does not
     touch — so after a promotion it passes on the OLD kernel while the store serves the new one.**
     Do NOT edit its constants against a tree still checked out at the old branch, and **do not
