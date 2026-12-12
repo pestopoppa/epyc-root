@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-12T11:17:43Z",
-  "head_sha": "575fc587eeae6fa3fbd60ad05c8b0858bbcc0b11",
+  "generated_at": "2026-12-12T11:30:53Z",
+  "head_sha": "03d1a37cc0d66906d8e104817a63d7b700a02d8b",
   "inflow_summary": {
-    "churn_48h": 48,
-    "churn_7d": 265,
+    "churn_48h": 49,
+    "churn_7d": 266,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 48,
+      "ticked": 49,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 22,
-      "ticked": 237,
+      "ticked": 238,
       "transferred_folded": 6
     },
-    "closed_48h": 48,
-    "closed_7d": 237,
+    "closed_48h": 49,
+    "closed_7d": 238,
     "followup_48h": 2,
     "followup_7d": 5,
     "intake_48h": 37,
@@ -2059,22 +2059,22 @@
       "handoff": "quantization-and-low-bit.md",
       "id": "INF-80",
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 18,
+        "churn_48h": 4,
+        "churn_7d": 19,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 18,
+          "ticked": 19,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 18,
+        "closed_48h": 4,
+        "closed_7d": 19,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 3,
@@ -2082,6 +2082,15 @@
         "open_followup_backed": 6,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-12",
+            "dest": null,
+            "id": "LAMQ-QWEN4-EXPERT-ALLOC-AUDIT-1",
+            "kind": "ticked",
+            "sha": "03d1a37cc0d66906d8e104817a63d7b700a02d8b",
+            "text": "[non-inference] Audit LookAtMyQuant v4 8-octile live-routing RCO allocation (intake-3919, 3920, \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-12",
             "dest": null,
@@ -2143,15 +2152,6 @@
             "kind": "ticked",
             "sha": "50d82530cb94b94125cf492c06e5a09aa0f0e214",
             "text": "[inference] Inspect MI210 load logs on champion (184b8c9 / 4db1a4c) for GSQ-IQ3_XXS to confirm w\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "204d5bb540ca46a5484b8304b159790418ef9de5",
-            "text": "G3 (G) \u2014 close the instrument gap: run a multi-step generation eval against quantized KV.",
             "window_48h": false
           }
         ],
