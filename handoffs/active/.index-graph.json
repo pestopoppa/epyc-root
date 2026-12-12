@@ -188,15 +188,15 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-12T22:44:58Z",
-  "head_sha": "5bb7ede4fc3b50bf2b7f54bbf0be1b9900818f68",
+  "generated_at": "2026-12-12T22:59:08Z",
+  "head_sha": "c2f60a0e272f3418050cf0a2ae7c0c6d976647ff",
   "inflow_summary": {
-    "churn_48h": 52,
+    "churn_48h": 51,
     "churn_7d": 279,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 52,
+      "ticked": 51,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
@@ -205,7 +205,7 @@
       "ticked": 251,
       "transferred_folded": 6
     },
-    "closed_48h": 52,
+    "closed_48h": 51,
     "closed_7d": 251,
     "followup_48h": 1,
     "followup_7d": 5,
@@ -1168,12 +1168,12 @@
       "handoff": "long-context-program.md",
       "id": "INF-59",
       "inflow": {
-        "churn_48h": 6,
+        "churn_48h": 5,
         "churn_7d": 17,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1182,7 +1182,7 @@
           "ticked": 16,
           "transferred_folded": 1
         },
-        "closed_48h": 6,
+        "closed_48h": 5,
         "closed_7d": 16,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -1243,7 +1243,7 @@
             "kind": "ticked",
             "sha": "b77eeefd238c44cc6aa3da0e8cfeb92bdf78820f",
             "text": "[non-inference] Port AuthorityKV's Apache-2.0 training-free protected/eligible/demoted tier-then\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-09",
