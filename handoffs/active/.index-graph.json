@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-12T22:23:19Z",
-  "head_sha": "0bafd11ad5730a83aa08e3d23db4c5146bc11f36",
+  "generated_at": "2026-12-12T22:44:58Z",
+  "head_sha": "5bb7ede4fc3b50bf2b7f54bbf0be1b9900818f68",
   "inflow_summary": {
-    "churn_48h": 51,
-    "churn_7d": 278,
+    "churn_48h": 52,
+    "churn_7d": 279,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 51,
+      "ticked": 52,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 22,
-      "ticked": 250,
+      "ticked": 251,
       "transferred_folded": 6
     },
-    "closed_48h": 51,
-    "closed_7d": 250,
+    "closed_48h": 52,
+    "closed_7d": 251,
     "followup_48h": 1,
     "followup_7d": 5,
     "intake_48h": 24,
@@ -1887,22 +1887,22 @@
       "handoff": "speech-and-multimodal.md",
       "id": "INF-79",
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 10,
+        "churn_48h": 2,
+        "churn_7d": 11,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 9,
+          "ticked": 10,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 9,
+        "closed_48h": 2,
+        "closed_7d": 10,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -1910,6 +1910,15 @@
         "open_followup_backed": 26,
         "open_intake_backed": 11,
         "recent_churns": [
+          {
+            "date": "2026-12-12",
+            "dest": null,
+            "id": "VOICE-NEUDECIDE-EN-FASTCMD-SCREEN-1",
+            "kind": "ticked",
+            "sha": "5bb7ede4fc3b50bf2b7f54bbf0be1b9900818f68",
+            "text": "[non-inference] Screen NeuDecide (intake-3945; 55M / 43 MB Apache-2.0 streaming ONNX CPU speech-\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-12",
             "dest": null,
@@ -1971,15 +1980,6 @@
             "kind": "ticked",
             "sha": "8c61521106c7317ce5fbe97594be9679b68d2d79",
             "text": "CS-26.F2 \u2014 architect decode cost of CPU-resident STT (the inverse of CS-26.F1; operator 2026-10-\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "08b5e4af414b65a7caa8f6099a986f49d1807b37",
-            "text": "CS-43.2 \u2014 CPU-backend A/B of upstream's single-owner compute worker (qwentts.cpp a69194f) agains\u2026",
             "window_48h": false
           }
         ],
