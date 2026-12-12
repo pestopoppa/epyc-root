@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-12T15:18:34Z",
-  "head_sha": "08df3f130a92c21a75d7f8c3319b2a9787b73df0",
+  "generated_at": "2026-12-12T15:20:19Z",
+  "head_sha": "4e389a4df6aed08188eae96983bc3d1c5e772fde",
   "inflow_summary": {
-    "churn_48h": 56,
-    "churn_7d": 273,
+    "churn_48h": 57,
+    "churn_7d": 274,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 56,
+      "ticked": 57,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 22,
-      "ticked": 245,
+      "ticked": 246,
       "transferred_folded": 6
     },
-    "closed_48h": 56,
-    "closed_7d": 245,
+    "closed_48h": 57,
+    "closed_7d": 246,
     "followup_48h": 2,
     "followup_7d": 5,
     "intake_48h": 37,
@@ -2896,8 +2896,8 @@
       "effective_readiness": "actionable",
       "gate_breakdown": {
         "actionable": 10,
-        "dep_blocked": 10,
-        "inference_gated": 13,
+        "dep_blocked": 11,
+        "inference_gated": 12,
         "operator_gated": 34
       },
       "guarded": 0,
@@ -3731,7 +3731,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 121,
       "blocked": 0,
       "blocked_by": [],
@@ -3750,22 +3750,22 @@
       "handoff": "stack-lifecycle-program.md",
       "id": "RTG-36",
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 4,
+        "churn_48h": 2,
+        "churn_7d": 5,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 5,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 4,
+        "closed_48h": 2,
+        "closed_7d": 5,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -3773,6 +3773,15 @@
         "open_followup_backed": 17,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-12",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "4e389a4df6aed08188eae96983bc3d1c5e772fde",
+            "text": "SCG-PRIORS-WARM \u2014 stack_priors must not classify WARM-tier roles as live_stack. (filed 2026-10-0\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-11",
             "dest": null,
@@ -3823,7 +3832,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-11",
+      "last_advanced": "2026-12-12",
       "next_action": "Recompile stack_priors (OP-72) & reload for SCG-PRIORS-WARM-b; finish DRAFT-SEL-2; run SSU-F16 & SEC-ART-POST-f/d",
       "open": 18,
       "priority": 0.7143,
