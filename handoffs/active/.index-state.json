@@ -4,7 +4,7 @@
       "blocked": 3,
       "handoffs": 13,
       "oldest_advance": "2026-12-03",
-      "open": 153
+      "open": 152
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -1140,22 +1140,22 @@
       "closed_in_file": 117,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 5,
+        "churn_48h": 2,
+        "churn_7d": 6,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 5,
+        "closed_48h": 2,
+        "closed_7d": 6,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -1163,6 +1163,15 @@
         "open_followup_backed": 5,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-12",
+            "dest": null,
+            "id": "DS41F-PREFETCH-BYPASS-REPLAY-1",
+            "kind": "ticked",
+            "sha": "575fc587eeae6fa3fbd60ad05c8b0858bbcc0b11",
+            "text": "[non-inference] Extend DS41-VERIFY-1 offline cache replay on recorded DS41F 468B routing traces \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-11",
             "dest": null,
@@ -1234,7 +1243,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-11",
+      "last_advanced": "2026-12-12",
       "open": 11,
       "owner_index": "inference-research-index.md",
       "prune": {
@@ -2613,33 +2622,42 @@
     "quantization-and-low-bit.md": {
       "archived_closed": 72,
       "blocked": 0,
-      "closed": 127,
-      "closed_in_file": 55,
+      "closed": 128,
+      "closed_in_file": 56,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 17,
+        "churn_48h": 3,
+        "churn_7d": 18,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 17,
+          "ticked": 18,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 17,
+        "closed_48h": 3,
+        "closed_7d": 18,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 3,
         "intake_7d": 10,
         "open_followup_backed": 6,
-        "open_intake_backed": 4,
+        "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-12",
+            "dest": null,
+            "id": "ROTLUT-GFX90A-ZEN5-MATH-SCREEN-1",
+            "kind": "ticked",
+            "sha": "575fc587eeae6fa3fbd60ad05c8b0858bbcc0b11",
+            "text": "[non-inference] Run an offline CPU-first feasibility screen of rot-lut4+6 (intake-3910, 3911, 39\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-11",
             "dest": null,
@@ -2702,15 +2720,6 @@
             "sha": "204d5bb540ca46a5484b8304b159790418ef9de5",
             "text": "G3 (G) \u2014 close the instrument gap: run a multi-step generation eval against quantized KV.",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": "NEW-15",
-            "kind": "ticked",
-            "sha": "4ab8245ce287035e60155f49b06688edb25ea078",
-            "text": "**(G, cheap) A/B the asymmetric quantizer against our rotation.** `-ctk q4_0` (symmetric) vs",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -2768,8 +2777,8 @@
           }
         ]
       },
-      "last_advanced": "2026-12-11",
-      "open": 10,
+      "last_advanced": "2026-12-12",
+      "open": 9,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
