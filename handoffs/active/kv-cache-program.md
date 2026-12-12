@@ -570,6 +570,7 @@ orchestrator prefix-cache rows), [`agentic-serving-harness-fixes.md`](harness-pr
   `/v1/models` `context_length` (T7) is live and opencode reads it.
       · section: A — :8083 bring-up
 - [ ] **KVU-5 — preemption on the orchestrator side** [non-inference] (audit #6 / T4a). When the pool is short, cancel the youngest · done when: orchestrator cancels/requeues youngest or lowest-priority request idempotently under pool shortage, tests green [owner: S3]
+  - 2026-12-12 (S3 zero-stack admission hook LANDED at `epyc-orchestrator@c6cdf62e`, `40 passed` / `55` full slice, `ruff` clean, hermetic flag drift `0` — stays `[ ]` pending caller-side cancellation/drain callbacks & retry consumption at inference call sites): registered default-OFF `kv_pool_preemption` flag (`src/features.py`, `orchestration/runtime_flags.spec.yaml`) and wired `PreemptionCoordinator` owner-injected pool-shortage admission hook into `src/scheduling/kv_pool_admission.py` + `src/scheduling/kv_preemption.py` with victim-specific save fallback, verified drain, idempotent same-`request_id` requeue, and no-starvation cap (`tests/unit/test_kvu5_preemption_admission_wiring.py`). [no-belief: build/landing]
   or lowest-priority in-flight request, optionally after `POST /slots/{id}?action=save`, and requeue it idempotently
   with the same request id.
   - Needs a cancellable in-flight registry per URL and a request priority field, and it must preserve the FCFS
