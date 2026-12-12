@@ -193,11 +193,22 @@ framing (CPU RAM, TurboQuant) is wrong for a GPU-served model.
 - [ ] **KSHIFT-UPSTREAM-FILING — operator files the upstream bug-report drafts H1, H2, H3 and attn-factor.** [non-inference] Owner: autokernel (operator handover 2026-11-10; was main-inf22, closed; earlier workspace-ec); re-scoped to champion C10 `7f1bd044b` (2026-11-10; was C9 `d210f85c2`, C7r `62cb6a6af`) (drafts), operator (filing). (filed 2026-10-06) Drafts `artifacts/ec-wrapup-20261006/ISSUE_H1.md`, `ISSUE_H2.md`, `ISSUE_H3.md`, `ISSUE_ATTNFACTOR.md`. Done when the four issues are filed upstream and links recorded here. · done when: the four upstream issues are filed and their links recorded after approval
   - *(2026-11-18, OPERATOR DECISION via decision tool)* an agent files the four drafts (H1, H2, H3, attn-factor) via gh AFTER the operator reads the final text from KSHIFT-FIX-MODEL-TEST; nothing is filed before that OK. [no-belief: operator decision]
   - *(2026-11-07, main-inf22, operator decision B: adopted as the C8 fold ledger owner; not ticked)* Owner: **main-inf22**. Triage: blocked-on KSHIFT-FIX-MODEL-TEST (drafts final), then the operator files upstream. [no-belief: ownership/triage note]
-- [ ] **[owner: autokernel (operator handover 2026-11-10; was main-inf22, closed); re-scoped to champion C10 `7f1bd044b` (2026-11-10; was C9 `d210f85c2`, C7r `62cb6a6af`)]** [inference] **YARN-FN-0 — (after YARN-FN-FIX) validate Flash-Next's NATIVE 262K before any YaRN arm on it.** Flash-Next has · done when: Flash-Next native 262K validation results are recorded before YaRN testing
+- [x] **[owner: autokernel (operator handover 2026-11-10; was main-inf22, closed); re-scoped to champion C10 `7f1bd044b` (2026-11-10; was C9 `d210f85c2`, C7r `62cb6a6af`)]** [inference] **YARN-FN-0 — (after YARN-FN-FIX) validate Flash-Next's NATIVE 262K before any YaRN arm on it.** Flash-Next has · done when: Flash-Next native 262K validation results are recorded before YaRN testing
   never served beyond 8,192 tokens, and its deepest benchmark is d4096. Its native long context is the more valuable
   experiment for that model, regardless of YaRN. It needs all four CPU regions, so it runs in an AutoKernel CPU
   window. Done when needle correctness and decode rate at 64K/128K/240K are recorded with the neutral haystack runner.
   - *(2026-11-07, main-inf22, operator decision B: adopted as the C8 fold ledger owner; not ticked)* Owner: **main-inf22**. Triage: needs measurement. Blocked-on YARN-FN-FIX and a whole-host CPU grant (native 262K on Flash-Next). [no-belief: ownership/triage note]
+  - *(2026-12-12, Wrap-Up #324, CLOSED `EIR@4a6cd03fb`; data `data/2026-12-12/YARN-FN-0-Q38FN-EXL3-262K-MI210.json`)* Certified `s1-v13-candidate-20261211@996847587` `llama-server` on `1× MI210` (`HIP_VISIBLE_DEVICES=1`), `Qwen3.8-Flash-Next-EXL3-3.05bpw`, `-c 262144 -np 1 -ngl 99 -fa on -ctk q8_0 -ctv q4_0`; WikiText-2 haystack, `/tokenize`-calibrated lengths, distinct 6-digit passkey per cell, `temp=0`, `n_predict=64`, `cache_prompt=false`; 0 HIP-graph warnings, `all_finite=1`.
+    - **9/9 exact passkey retrieval (native 262K context):**
+
+    | Length | Tokens | Depths 10/50/90% | Prefill t/s | Decode t/s | Wall |
+    |---|---|---|---|---|---|
+    | 64K | 65,468 / 65,291 / 65,444 | 3/3 exact | 1,291.3 / 1,291.4 / 1,291.9 | 44.4 / 45.1 / 46.2 | 50.8–50.9 s |
+    | 128K | 130,991 / 130,871 / 130,829 | 3/3 exact | 1,161.7 / 1,161.9 / 1,162.5 | 45.6 / 38.0 / 45.7 | 112.8–113.0 s |
+    | 240K | 245,750 / 245,816 / 245,599 | 3/3 exact | 1,005.5 / 1,026.0 / 1,029.1 | 44.1 / 44.4 / 44.6 | 238.9–244.7 s |
+
+    - **4-slot unified-KV smoke** (`-c 262144 -np 4`, `4 × ~32.6K` ≈ `130.6K` filled): **4/4 exact** (`700000`, `712345`, `724690`, `737035`; 97.6 s batch wall). Short answers overlapped prefill/decode, so steady-state `np=4` `tg` needs a longer `n_predict` run (not measured here).
+    - **Caveats:** (1) Run on `1× MI210` via `EXL3-3.05bpw` (the only quant that fits native 262K on one MI210 in this setup; `UD-IQ4_XS` OOMs at `>=131K`), not the originally scoped whole-host CPU window. (2) JSON `vram_peak_np1_MiB` (`37,255`) and `vram_idle_loaded_MiB` (`12.6`) read the wrong/idle sysfs card, not the `47.4 GiB+` ROCm0 EXL3 footprint; load, NIAH, timing, and finite telemetry are sound.
 - **[declined: ws58 2026-11-03 content-review: wiki bookkeeping owned by the compile sweep after E1]** **YARN-WIKI — recompile `wiki/context-extension.md` after E1.** That page carries stale facts: a "384GB RAM
   budget", "Hadamard q4_0 deployed", Qwen3.5/Qwen3-Next targets and TurboQuant. It lands in the operator-invoked
   `/wrap-up` wiki sweep, not as an ad-hoc edit. Done when the page reflects E1's result and this rewrite.
