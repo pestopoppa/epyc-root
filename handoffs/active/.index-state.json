@@ -1601,22 +1601,22 @@
       "closed_in_file": 77,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 7,
-        "churn_7d": 25,
+        "churn_48h": 8,
+        "churn_7d": 26,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 24,
+          "ticked": 25,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
-        "closed_7d": 24,
+        "closed_48h": 8,
+        "closed_7d": 25,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 3,
@@ -1624,6 +1624,15 @@
         "open_followup_backed": 61,
         "open_intake_backed": 14,
         "recent_churns": [
+          {
+            "date": "2026-12-12",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "5217a514f3ed77e6617e249ae576f28197b68ce6",
+            "text": "PREFIX-GROUP-DISPATCH (owner autopilot-backlog-session, filed 2026-11-20; operator idea via auto\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-12",
             "dest": null,
@@ -1686,15 +1695,6 @@
             "sha": "9480e8c4ffc4f0d54e7236288e3266bb616e4127",
             "text": "[non-inference] Run a deterministic unit probe on broker_v6.py:1197 (communicate()) with a shell\u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-09",
-            "dest": null,
-            "id": "HARNESS-LOWBIT-TRACE-CENSUS-1",
-            "kind": "ticked",
-            "sha": "d9f2836a3b5a2567d977e873579a44c96f9c5930",
-            "text": "[non-inference] Run a zero-decode offline census over archived Qwen4-35B-A3B (Q4_K_M vs Q8_0) an\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
