@@ -188,15 +188,15 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-12T19:07:50Z",
-  "head_sha": "144a68e05e19f745958e54b4456b5f0691414550",
+  "generated_at": "2026-12-12T21:12:23Z",
+  "head_sha": "1d2fe356260658e7699745c3c90ac8d011bf63b7",
   "inflow_summary": {
-    "churn_48h": 60,
+    "churn_48h": 50,
     "churn_7d": 277,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 60,
+      "ticked": 50,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
@@ -205,11 +205,11 @@
       "ticked": 249,
       "transferred_folded": 6
     },
-    "closed_48h": 60,
+    "closed_48h": 50,
     "closed_7d": 249,
-    "followup_48h": 2,
+    "followup_48h": 1,
     "followup_7d": 5,
-    "intake_48h": 37,
+    "intake_48h": 24,
     "intake_7d": 128,
     "retired_churn_48h": [],
     "retired_churn_7d": []
@@ -494,12 +494,12 @@
       "handoff": "memory-program.md",
       "id": "EVL-10",
       "inflow": {
-        "churn_48h": 1,
+        "churn_48h": 0,
         "churn_7d": 3,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -508,11 +508,11 @@
           "ticked": 3,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
+        "closed_48h": 0,
         "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 1,
+        "intake_48h": 0,
         "intake_7d": 1,
         "open_followup_backed": 19,
         "open_intake_backed": 6,
@@ -524,7 +524,7 @@
             "kind": "ticked",
             "sha": "3631a46b761107e4b06fd1e3f7dc55494cbafc48",
             "text": "[non-inference] Add a LIMIT-small (46 documents, all pairs) plus synonym-variant control cell to\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-08",
@@ -554,7 +554,7 @@
             "title": "[non-inference] Add a LIMIT-small (46 documents, all pairs) plus synonym-variant control cell to\u2026",
             "ts": "2026-12-10T19:08:53+00:00",
             "via": "research(intake): Dec 10 morning brief Stages 1-4 (intak",
-            "window_48h": true
+            "window_48h": false
           }
         ]
       },
@@ -599,12 +599,12 @@
       "handoff": "eval-tower-program.md",
       "id": "EVL-14",
       "inflow": {
-        "churn_48h": 2,
+        "churn_48h": 1,
         "churn_7d": 14,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -613,11 +613,11 @@
           "ticked": 13,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
+        "closed_48h": 1,
         "closed_7d": 13,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 2,
+        "intake_48h": 1,
         "intake_7d": 8,
         "open_followup_backed": 17,
         "open_intake_backed": 6,
@@ -638,7 +638,7 @@
             "kind": "ticked",
             "sha": "9480e8c4ffc4f0d54e7236288e3266bb616e4127",
             "text": "[non-inference] HIGH-PRIORITY BUGFIX: repair the verified EVL-14 EvoSkillQA admission defect in \u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-09",
@@ -713,7 +713,7 @@
             "title": "[non-inference] HIGH-PRIORITY BUGFIX: repair the verified EVL-14 EvoSkillQA admission defect in \u2026",
             "ts": "2026-12-10T19:08:53+00:00",
             "via": "research(intake): Dec 10 morning brief Stages 1-4 (intak",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-09",
@@ -957,12 +957,12 @@
       "handoff": "speculative-decoding.md",
       "id": "INF-50",
       "inflow": {
-        "churn_48h": 4,
+        "churn_48h": 1,
         "churn_7d": 33,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -971,11 +971,11 @@
           "ticked": 22,
           "transferred_folded": 5
         },
-        "closed_48h": 4,
+        "closed_48h": 1,
         "closed_7d": 22,
         "followup_48h": 0,
         "followup_7d": 2,
-        "intake_48h": 5,
+        "intake_48h": 2,
         "intake_7d": 21,
         "open_followup_backed": 0,
         "open_intake_backed": 2,
@@ -996,7 +996,7 @@
             "kind": "ticked",
             "sha": "e1460bcef3c0e5a3ea9592c5ec7aaa804f796d29",
             "text": "[non-inference] Run a zero-Colab-spend offline DMTP premise replay comparing native MTP vs stock\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-10",
@@ -1005,7 +1005,7 @@
             "kind": "ticked",
             "sha": "8648732aa01e6982aab91cb698a8eb91f2e97f2c",
             "text": "[non-inference] Run a zero-champion-contact offline long-context acceptance-ceiling probe on exi\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-10",
@@ -1014,7 +1014,7 @@
             "kind": "ticked",
             "sha": "3631a46b761107e4b06fd1e3f7dc55494cbafc48",
             "text": "[non-inference] Run an offline-only draft-head recall screen on captured Qwen4 draft hidden stat\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-08",
@@ -1103,7 +1103,7 @@
             "title": "[non-inference] Run a zero-champion-contact offline long-context acceptance-ceiling probe on exi\u2026",
             "ts": "2026-12-10T19:08:53+00:00",
             "via": "research(intake): Dec 10 morning brief Stages 1-4 (intak",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-10",
@@ -1112,7 +1112,7 @@
             "title": "[non-inference] Run a zero-Colab-spend offline DMTP premise replay comparing native MTP vs stock\u2026",
             "ts": "2026-12-10T19:08:53+00:00",
             "via": "research(intake): Dec 10 morning brief Stages 1-4 (intak",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-10",
@@ -1121,7 +1121,7 @@
             "title": "[non-inference] Run an offline-only draft-head recall screen on captured Qwen4 draft hidden stat\u2026",
             "ts": "2026-12-10T19:08:53+00:00",
             "via": "research(intake): Dec 10 morning brief Stages 1-4 (intak",
-            "window_48h": true
+            "window_48h": false
           }
         ]
       },
@@ -1186,7 +1186,7 @@
         "closed_7d": 16,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 3,
+        "intake_48h": 2,
         "intake_7d": 11,
         "open_followup_backed": 21,
         "open_intake_backed": 3,
@@ -1293,7 +1293,7 @@
             "title": "[non-inference] Port AuthorityKV's Apache-2.0 training-free protected/eligible/demoted tier-then\u2026",
             "ts": "2026-12-10T19:08:53+00:00",
             "via": "research(intake): Dec 10 morning brief Stages 1-4 (intak",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-09",
@@ -1376,7 +1376,7 @@
         "closed_7d": 21,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 5,
+        "intake_48h": 3,
         "intake_7d": 17,
         "open_followup_backed": 6,
         "open_intake_backed": 2,
@@ -1493,7 +1493,7 @@
             "title": "[inference] Post-v12 only (after fdfabc802 v12 promotion): ISA-inspect gfx90a quantize_q8_1, top\u2026",
             "ts": "2026-12-10T19:08:53+00:00",
             "via": "research(intake): Dec 10 morning brief Stages 1-4 (intak",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-10",
@@ -1502,7 +1502,7 @@
             "title": "[inference] Post-v12 only (after fdfabc802 v12 promotion): run a bounded MI210 Q8_0 bs=1 GEMV mi\u2026",
             "ts": "2026-12-10T19:08:53+00:00",
             "via": "research(intake): Dec 10 morning brief Stages 1-4 (intak",
-            "window_48h": true
+            "window_48h": false
           }
         ]
       },
@@ -2059,12 +2059,12 @@
       "handoff": "quantization-and-low-bit.md",
       "id": "INF-80",
       "inflow": {
-        "churn_48h": 6,
+        "churn_48h": 5,
         "churn_7d": 21,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2073,11 +2073,11 @@
           "ticked": 21,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
+        "closed_48h": 5,
         "closed_7d": 21,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 3,
+        "intake_48h": 2,
         "intake_7d": 10,
         "open_followup_backed": 4,
         "open_intake_backed": 3,
@@ -2134,7 +2134,7 @@
             "kind": "ticked",
             "sha": "a583e232149fa722b40e350b91da6a6533351e5c",
             "text": "[non-inference] Run (a) an offline entropy-slack audit of our deployed Q8_0, Q4_K_M, and IQ4_XS \u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-08",
@@ -2188,7 +2188,7 @@
             "title": "[non-inference] Run (a) an offline entropy-slack audit of our deployed Q8_0, Q4_K_M, and IQ4_XS \u2026",
             "ts": "2026-12-10T19:08:53+00:00",
             "via": "research(intake): Dec 10 morning brief Stages 1-4 (intak",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-09",
@@ -3026,12 +3026,12 @@
       "handoff": "context-and-token-economy.md",
       "id": "RTG-08",
       "inflow": {
-        "churn_48h": 1,
+        "churn_48h": 0,
         "churn_7d": 3,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3040,11 +3040,11 @@
           "ticked": 3,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
+        "closed_48h": 0,
         "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 1,
+        "intake_48h": 0,
         "intake_7d": 3,
         "open_followup_backed": 23,
         "open_intake_backed": 11,
@@ -3056,7 +3056,7 @@
             "kind": "ticked",
             "sha": "3631a46b761107e4b06fd1e3f7dc55494cbafc48",
             "text": "[non-inference] Run a one-off non-inference audit of epyc-orchestrator request assembly enforcin\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-09",
@@ -3086,7 +3086,7 @@
             "title": "[non-inference] Run a one-off non-inference audit of epyc-orchestrator request assembly enforcin\u2026",
             "ts": "2026-12-10T19:08:53+00:00",
             "via": "research(intake): Dec 10 morning brief Stages 1-4 (intak",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-09",
@@ -3873,12 +3873,12 @@
       "handoff": "kv-cache-program.md",
       "id": "RTG-58",
       "inflow": {
-        "churn_48h": 14,
+        "churn_48h": 12,
         "churn_7d": 36,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 14,
+          "ticked": 12,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3887,11 +3887,11 @@
           "ticked": 36,
           "transferred_folded": 0
         },
-        "closed_48h": 14,
+        "closed_48h": 12,
         "closed_7d": 36,
-        "followup_48h": 2,
+        "followup_48h": 1,
         "followup_7d": 2,
-        "intake_48h": 4,
+        "intake_48h": 2,
         "intake_7d": 9,
         "open_followup_backed": 14,
         "open_intake_backed": 7,
@@ -3986,7 +3986,7 @@
             "title": "[inference] (post-v12 / v13 kernel toolkit) Support asymmetric `q8_0` K + `q4_0` V inside the fu\u2026",
             "ts": "2026-12-10T20:11:07+00:00",
             "via": "handoffs(kv-cache): file MI210-QSA-Q4V-KV-1 (q8_0 K / q4",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_intakes": [
@@ -4015,7 +4015,7 @@
             "title": "[non-inference] Before post-v12 cherry-pick of KPF-CKPT-THINNING-25592-RESTORE-1 (6d5698f0d), au\u2026",
             "ts": "2026-12-10T19:08:53+00:00",
             "via": "research(intake): Dec 10 morning brief Stages 1-4 (intak",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-10",
@@ -4024,7 +4024,7 @@
             "title": "[non-inference] Prototype bounded staged disk conversation save/restore reusing existing EPYC fu\u2026",
             "ts": "2026-12-10T19:08:53+00:00",
             "via": "research(intake): Dec 10 morning brief Stages 1-4 (intak",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-09",
@@ -4078,12 +4078,12 @@
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 8,
+        "churn_48h": 7,
         "churn_7d": 26,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 8,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -4092,11 +4092,11 @@
           "ticked": 25,
           "transferred_folded": 0
         },
-        "closed_48h": 8,
+        "closed_48h": 7,
         "closed_7d": 25,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 3,
+        "intake_48h": 2,
         "intake_7d": 12,
         "open_followup_backed": 61,
         "open_intake_backed": 14,
@@ -4171,7 +4171,7 @@
             "kind": "ticked",
             "sha": "9480e8c4ffc4f0d54e7236288e3266bb616e4127",
             "text": "[non-inference] Run a deterministic unit probe on broker_v6.py:1197 (communicate()) with a shell\u2026",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -4204,7 +4204,7 @@
             "title": "[non-inference] Run a deterministic unit probe on broker_v6.py:1197 (communicate()) with a shell\u2026",
             "ts": "2026-12-10T19:08:53+00:00",
             "via": "research(intake): Dec 10 morning brief Stages 1-4 (intak",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-09",
