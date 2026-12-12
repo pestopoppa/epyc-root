@@ -51,6 +51,9 @@ jobs:
           python -m pip install --upgrade pip
           pip install pytest pyyaml numpy httpx "jsonschema>=4.20"
 
+      - name: CI workflow hygiene
+        run: python -m pytest -q -rs tests/test_ci_workflow_hygiene.py
+
       - name: Handoff index integrity
         run: python3 scripts/handoffs/index_state.py --check
 

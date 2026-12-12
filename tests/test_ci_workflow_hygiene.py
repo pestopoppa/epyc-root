@@ -1,5 +1,6 @@
 """LOOP-60 / RESUME-5: CI workflow hygiene + baseline failure-identity checks (offline)."""
 import re
+import shlex
 from pathlib import Path
 
 import pytest
@@ -42,6 +43,8 @@ def test_pytest_jobs_install_pytest(wf):
 
 
 def test_autokernel_guard_test_paths_exist():
+    if not RESEARCH.is_dir():
+        pytest.skip("research checkout absent; cross-repo guard paths require it")
     text = (RESEARCH / ".github/workflows/autokernel-guards.yml").read_text()
     paths = set(re.findall(r"scripts/[\w/]+\.py", text))
     assert paths
@@ -49,7 +52,7 @@ def test_autokernel_guard_test_paths_exist():
 
 
 def test_baseline_failing_ids_are_unique_per_test_id():
-    ids = [l.strip() for l in BASELINE.read_text().splitlines() if l.strip()]
+    ids = [line.strip() for line in BASELINE.read_text().splitlines() if line.strip()]
     assert len(ids) == len(set(ids)), "duplicate failure identities"
     assert [i for i in ids if not ID_RE.match(i)] == []
 
@@ -90,7 +93,7 @@ def test_baseline_reconciliation_receipt_matches_baseline_identities():
     import json
 
     rec = json.loads(RECEIPT.read_text())
-    ids = {l.strip() for l in BASELINE.read_text().splitlines() if l.strip()}
+    ids = {line.strip() for line in BASELINE.read_text().splitlines() if line.strip()}
     got = [i for b in _BUCKETS for i in rec[b]]
     assert len(got) == len(set(got)), "id in multiple buckets"
     assert set(got) <= ids and len(ids) == rec["baseline_count"]
@@ -106,3 +109,28 @@ def test_pruned_ids_files_really_absent_in_orchestrator():
         pytest.skip("orchestrator checkout absent")
     rec = json.loads(RECEIPT.read_text())
     assert [i for i in rec["pruned_file_deleted"] if (ORCH / i.split("::")[0]).is_file()] == []
+
+
+def test_root_ci_command_paths_exist():
+    """A renamed test or script must fail here before the hosted command runs."""
+    workflow = yaml.safe_load((ROOT / ".github/workflows/tests.yml").read_text())
+    paths = set()
+    for job in workflow["jobs"].values():
+        for step in job.get("steps", []):
+            paths.update(re.findall(r"(?:tests|scripts)/[\w/.-]+\.py", step.get("run", "")))
+    assert paths, "root CI has no explicit test/script paths"
+    assert [path for path in sorted(paths) if not (ROOT / path).is_file()] == []
+
+
+def test_root_ci_preserves_vidya_quarantine():
+    workflow = yaml.safe_load((ROOT / ".github/workflows/tests.yml").read_text())
+    vidya_jobs = []
+    for name, job in workflow["jobs"].items():
+        commands = [shlex.split(line) for step in job.get("steps", [])
+                    for line in step.get("run", "").splitlines()]
+        if any("pytest" in command and any(
+                arg == "tests/vidya" or arg.startswith("tests/vidya/")
+                for arg in command) for command in commands):
+            vidya_jobs.append(name)
+            assert job.get("if") == "github.event_name == 'workflow_dispatch'"
+    assert vidya_jobs, "quarantined suite must retain its explicit manual job"

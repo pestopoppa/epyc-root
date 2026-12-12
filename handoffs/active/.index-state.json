@@ -2623,22 +2623,22 @@
       "closed_in_file": 59,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 21,
+        "churn_48h": 6,
+        "churn_7d": 22,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 21,
+          "ticked": 22,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 21,
+        "closed_48h": 6,
+        "closed_7d": 22,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -2646,6 +2646,15 @@
         "open_followup_backed": 3,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-12",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "7b04635d00480e33780753c8bcb1c83b3b9fbce7",
+            "text": "EXL3-X0b \u2014 settle the 27B's GGUF quant in the post-MI210-#2 topology. (filed 2026-10-03) Trigger\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-12",
             "dest": null,
@@ -2707,15 +2716,6 @@
             "kind": "ticked",
             "sha": "bdbdf2f8952ce7ca55dcba3cc80409d51615a177",
             "text": "C-L3-Q38FN \u2014 make Q38FN low-bit decode faster than the served UD-IQ4_XS at comparable quality (o\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": "GSQ-RCO-SLQ-27B-SMOKE",
-            "kind": "ticked",
-            "sha": "d245acb2838fdfa51d1b72c46b01257ba4634d57",
-            "text": "[inference] Run a bounded 20-min PPL/KLD and `llama-bench` + MTP acceptance smoke of pre-built n\u2026",
             "window_48h": false
           }
         ],
