@@ -2619,8 +2619,8 @@
     "quantization-and-low-bit.md": {
       "archived_closed": 72,
       "blocked": 0,
-      "closed": 131,
-      "closed_in_file": 59,
+      "closed": 133,
+      "closed_in_file": 61,
       "guarded": 0,
       "inflow": {
         "churn_48h": 6,
@@ -2784,7 +2784,7 @@
       },
       "row_id": "INF-80",
       "state": "active",
-      "total": 137
+      "total": 139
     },
     "reviewer-control-plane.md": {
       "archived_closed": 102,
