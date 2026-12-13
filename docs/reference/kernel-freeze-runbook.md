@@ -80,7 +80,7 @@ meant to move; a binary carrying an absolute RUNPATH into its own build director
 loading *that* directory's ggml forever, wherever you copy it to.
 
 ```bash
-cmake -B <build> -DCMAKE_BUILD_RPATH_USE_ORIGIN=ON ...      # configure-time, not fixable later
+cmake -B <build> -DCMAKE_BUILD_RPATH_USE_ORIGIN=ON -DGGML_IQK_FLASH_ATTENTION=ON ...      # configure-time, not fixable later
 readelf -d <build>/bin/llama-server | awk -F'[][]' '/RUNPATH/{print $2}' | tr ':' '
 ' \
     | grep -vxE '\$ORIGIN|/opt/rocm/lib' | grep -q . \
@@ -144,6 +144,15 @@ See step 0 below. A promotion with no anchor is not a promotion, it is a one-way
    line in the freeze artifact — that string is what a future rollback is checked against.
    Note that the speech anchors (`stt`, `tts`) are **not** self-contained: they carry an
    absolute RUNPATH and are rollback anchors only, not drop-in relocations.
+
+### Mandatory CPU CMake flag: `-DGGML_IQK_FLASH_ATTENTION=ON`
+
+Every CPU build MUST pass `-DGGML_IQK_FLASH_ATTENTION=ON`. It defaults OFF
+(`ggml/CMakeLists.txt:138`); omitting it drops all 28 `iqk_flash_attn*` symbols plus
+`iqk_fused_delta_net`, causing a ~4.5x dense-FA regression at np>=2. Guard:
+`check_cpu_iqk_symbols` in `scripts/session/verify_llama_cpp.sh` runs `nm -D --defined-only`
+over `libggml-cpu*.so` + `llama-server` and fails closed if `iqk_flash_attn_noalibi` or
+`iqk_fused_delta_net` is not defined.
 
 ## Procedure
 

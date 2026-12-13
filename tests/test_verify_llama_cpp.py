@@ -1,9 +1,9 @@
 from __future__ import annotations
 
 import hashlib
+import os
 import subprocess
 from pathlib import Path
-
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts/session/verify_llama_cpp.sh"
@@ -65,3 +65,52 @@ def test_server_identity_checks_hash_and_version(tmp_path: Path) -> None:
     assert run_function(
         f"check_server_identity {server} {digest} 'version: 43 (abcdef123)' fixture"
     ).returncode == 1
+
+
+def iqk_env(tmp_path: Path, symbols: list[str], libs: bool = True) -> tuple[Path, str]:
+    """Synthetic bin dir + nm shim: prints `<addr> T <sym>` per symbol."""
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    if libs:
+        (bin_dir / "libggml-cpu.so").write_text("x", encoding="ascii")
+    shim_dir = tmp_path / "shim"
+    shim_dir.mkdir()
+    lines = "".join(f"0000000000251b00 T {s}\n" for s in symbols)
+    nm = shim_dir / "nm"
+    nm.write_text(f"#!/bin/bash\nprintf '%s' '{lines}'\n", encoding="ascii")
+    nm.chmod(0o755)
+    return bin_dir, f"{shim_dir}:{os.environ['PATH']}"
+
+
+def run_iqk(tmp_path: Path, symbols: list[str], libs: bool = True) -> subprocess.CompletedProcess[str]:
+    bin_dir, path = iqk_env(tmp_path, symbols, libs)
+    return subprocess.run(
+        ["bash", "-c", f"source {SCRIPT!s}; check_cpu_iqk_symbols {bin_dir} fixture"],
+        check=False,
+        capture_output=True,
+        text=True,
+        env={**os.environ, "PATH": path},
+    )
+
+
+def test_iqk_symbols_pass(tmp_path: Path) -> None:
+    r = run_iqk(tmp_path, ["iqk_flash_attn_noalibi", "iqk_fused_delta_net"])
+    assert r.returncode == 0, r.stdout + r.stderr
+
+
+def test_iqk_missing_flash_attn_fails(tmp_path: Path) -> None:
+    r = run_iqk(tmp_path, ["iqk_fused_delta_net"])
+    assert r.returncode == 1
+    assert "iqk_flash_attn_noalibi" in r.stdout
+    assert "-DGGML_IQK_FLASH_ATTENTION=ON" in r.stdout
+
+
+def test_iqk_missing_delta_net_fails(tmp_path: Path) -> None:
+    r = run_iqk(tmp_path, ["iqk_flash_attn_noalibi", "iqk_flash_attn_noalibi_extra"])
+    assert r.returncode == 1
+    assert "iqk_fused_delta_net" in r.stdout
+
+
+def test_iqk_no_binaries_fails(tmp_path: Path) -> None:
+    r = run_iqk(tmp_path, ["iqk_flash_attn_noalibi", "iqk_fused_delta_net"], libs=False)
+    assert r.returncode == 1

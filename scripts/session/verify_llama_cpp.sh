@@ -11,6 +11,7 @@ source "$SCRIPT_DIR/../lib/env.sh"
 
 # Configuration (derived from env.sh)
 LLAMA_CPP_DIR="${LLM_ROOT}/llama.cpp"
+# NOTE: v13.1@b50185a54 pin flips right after the operator chattr cutover.
 EXPECTED_BRANCH="production-consolidated-v13"  # 2026-12-12 v13 cutover (940a961bf), 2x MI210.
 EXPECTED_COMMIT="940a961bf10a1f0663a0695acfb196e32b18ae61"
 EXPECTED_VERSION_LINE="version: 11517 (940a961bf)"
@@ -119,7 +120,7 @@ check_server_identity() {
     echo -e "${RED}✗ $label --version failed${NC}"
     return 1
   fi
-  version_line=$(printf '%s\n' "$version_output" | grep -m1 '^version:' || printf '%s' "${version_output%%$'\n'*}")
+  version_line=$(printf '%s\n' "$version_output" | awk '/^version:/ { print; exit }' | grep . || printf '%s' "${version_output%%$'\n'*}")
   if [[ "$version_line" != "$expected_version_line" ]]; then
     echo -e "${RED}✗ $label version: expected '$expected_version_line', got '$version_line'${NC}"
     return 1
@@ -230,6 +231,41 @@ check_binary_exists() {
   return $rc
 }
 
+# Fail-closed CPU IQK symbol guard. -DGGML_IQK_FLASH_ATTENTION defaults OFF in
+# ggml/CMakeLists.txt; omitting it silently drops every iqk_flash_attn* and
+# iqk_fused_delta_net symbol (~4.5x dense-FA regression at np>=2).
+check_cpu_iqk_symbols() {
+  local bin_dir="${1:-$STORE_CPU_BIN}" label="${2:-Production CPU server}"
+  local resolved f syms sym
+  local -a files=() missing=()
+  if ! resolved=$(cd "$bin_dir" 2>/dev/null && pwd -P); then
+    echo -e "${RED}✗ $label: bin dir unresolvable: $bin_dir${NC}"
+    return 1
+  fi
+  for f in "$resolved"/libggml-cpu*.so "$resolved"/llama-server; do
+    [[ -f "$f" ]] && files+=("$f")
+  done
+  if [[ ${#files[@]} -eq 0 ]]; then
+    echo -e "${RED}✗ $label: no libggml-cpu*.so or llama-server in $resolved (IQK symbols unverifiable)${NC}"
+    return 1
+  fi
+  if ! syms=$(nm -D --defined-only "${files[@]}" 2>/dev/null); then
+    echo -e "${RED}✗ $label: nm -D failed on ${files[*]}${NC}"
+    return 1
+  fi
+  for sym in iqk_flash_attn_noalibi iqk_fused_delta_net; do
+    if ! printf '%s\n' "$syms" | awk -v s="$sym" '$NF == s { f = 1 } END { exit !f }'; then
+      missing+=("$sym")
+    fi
+  done
+  if [[ ${#missing[@]} -gt 0 ]]; then
+    echo -e "${RED}✗ $label: missing IQK symbol(s): ${missing[*]}${NC}"
+    echo -e "${YELLOW}  Rebuild CPU store with -DGGML_IQK_FLASH_ATTENTION=ON (default OFF in ggml/CMakeLists.txt)${NC}"
+    return 1
+  fi
+  echo -e "${GREEN}✓ $label: iqk_flash_attn_noalibi + iqk_fused_delta_net defined${NC}"
+}
+
 main() {
   echo "=== llama.cpp Branch Verification ==="
   echo ""
@@ -272,6 +308,9 @@ main() {
     errors=$((errors + 1))
   fi
   if ! check_linkage "Production HIP server" "$STORE_GPU_BIN/llama-server"; then
+    errors=$((errors + 1))
+  fi
+  if ! check_cpu_iqk_symbols "$STORE_CPU_BIN" "Production CPU server"; then
     errors=$((errors + 1))
   fi
 
