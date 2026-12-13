@@ -188,15 +188,15 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-13T06:18:15Z",
-  "head_sha": "2d93ec792d34f2e37fc09ff2d661469e2e9c9fe0",
+  "generated_at": "2026-12-13T09:09:00Z",
+  "head_sha": "98a01e4f6ffcc2340f1c380b6c13aaad40dd2c39",
   "inflow_summary": {
-    "churn_48h": 39,
+    "churn_48h": 37,
     "churn_7d": 279,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 39,
+      "ticked": 37,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
@@ -205,7 +205,7 @@
       "ticked": 251,
       "transferred_folded": 6
     },
-    "closed_48h": 39,
+    "closed_48h": 37,
     "closed_7d": 251,
     "followup_48h": 1,
     "followup_7d": 5,
@@ -1549,12 +1549,12 @@
       "handoff": "cpu-decode-roofline-program.md",
       "id": "INF-70",
       "inflow": {
-        "churn_48h": 1,
+        "churn_48h": 0,
         "churn_7d": 9,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1563,7 +1563,7 @@
           "ticked": 8,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
+        "closed_48h": 0,
         "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -1579,7 +1579,7 @@
             "kind": "ticked",
             "sha": "c887004f4e4e6382a29effad82190f434dd7ee1f",
             "text": "[inference] Post-v12 only (after fdfabc802 v12 promotion): adapt upstream PR #33664 tiled CPU fl\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-11",
@@ -4078,12 +4078,12 @@
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 4,
+        "churn_48h": 3,
         "churn_7d": 26,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -4092,7 +4092,7 @@
           "ticked": 25,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
+        "closed_48h": 3,
         "closed_7d": 25,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -4135,7 +4135,7 @@
             "kind": "ticked",
             "sha": "4ce577244c3e0f817c61fab7183f577f8cd06ef3",
             "text": "CT-12.3 \u2014 PRIORITY: harden the injection surface, both layers [inference] (decision: layered, no\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-11",

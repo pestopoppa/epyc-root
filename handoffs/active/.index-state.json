@@ -972,12 +972,12 @@
       "closed_in_file": 54,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
+        "churn_48h": 0,
         "churn_7d": 9,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -986,7 +986,7 @@
           "ticked": 8,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
+        "closed_48h": 0,
         "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -1002,7 +1002,7 @@
             "kind": "ticked",
             "sha": "c887004f4e4e6382a29effad82190f434dd7ee1f",
             "text": "[inference] Post-v12 only (after fdfabc802 v12 promotion): adapt upstream PR #33664 tiled CPU fl\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-11",
@@ -1601,12 +1601,12 @@
       "closed_in_file": 77,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 4,
+        "churn_48h": 3,
         "churn_7d": 26,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1615,7 +1615,7 @@
           "ticked": 25,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
+        "closed_48h": 3,
         "closed_7d": 25,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -1658,7 +1658,7 @@
             "kind": "ticked",
             "sha": "4ce577244c3e0f817c61fab7183f577f8cd06ef3",
             "text": "CT-12.3 \u2014 PRIORITY: harden the injection surface, both layers [inference] (decision: layered, no\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-11",
