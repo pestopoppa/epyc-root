@@ -19,7 +19,7 @@ All v13.1 values come from committed `epyc-inference-research` JSON receipts nam
 | Qwen3.8-27B | gpu · EXL3-4.00bpw · single MI210 · DFlash2 | 981 t/s | 70.40 t/s | 116.43 t/s |
 | Qwen3-VL-30B-A3B | gpu · Q4_K_M · single MI210 · no drafter | 725 t/s | 39.94 t/s | 40.97 t/s |
 | Qwen4-35B-A3B | cpu · Q8_0 · 48T-MI · MTP d=4 | 700 t/s | 27.64 t/s | 27.76 t/s |
-| Qwen4-35B-A3B | cpu · Q4_K_M · 48T-MI · MTP d=4 | 705 t/s | 43.17 t/s | 41.00 t/s |
+| Qwen4-35B-A3B | cpu · Q4_K_M · 48T-MI · MTP d=4 | 715 t/s | 41.98 t/s | 53.84 t/s |
 | Qwen3.8-Flash-Next (125B MoE) | cpu · UD-IQ4_XS · 48T-MI · MTP d=5 | 415 t/s | 44.46 t/s | 34.70 t/s |
 | DeepSeek-V4.1-Flash (460B MoE) | cpu · MXFP4 · 48T · no drafter | 274 t/s | 13.96 t/s | 30.21 t/s |
 | Qwen3-VL-30B-A3B | cpu · Q4_K_M · 48T · no drafter | 514 t/s | 31.59 t/s | 38.64 t/s |

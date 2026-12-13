@@ -2246,7 +2246,7 @@
       "prefill_display": "699.7 t/s (d32k)",
       "memory_display": "48T-MI (Nodes 2+3) · DDR5-5600",
       "public_summary": "27.64 t/s at d32k. MTP d=4.",
-      "notes": "production-consolidated-v13.1 (b50185a54, b11518). Committed EIR receipts: 4f5a5ce075ab24057689d2fbfaae8ca552466820:data/cpu-showcase-matrix/CPU-SHOWCASE-MATRIX-v13-cpu-qwen4-35b-a3b-q8_0-48T-MI.json, 4f5a5ce075ab24057689d2fbfaae8ca552466820:data/cpu-showcase-matrix/CPU-SHOWCASE-MATRIX-v13-cpu-qwen4-35b-a3b-q8_0-48T-MI.json, 57c0aa45edb18c537ea43a9fb04fd80209a7867d:data/cpu-showcase-matrix/CPU-SHOWCASE-MATRIX-v13-cpu-qwen4-35b-a3b-q4_k_m-48T-MI.json. Caveat: production-consolidated-v13 (940a961bf, b11517). Cool 48T Nodes 2+3 multi-instance envelope (1x48T / 2x24T / 4x12T); the 96T full-socket tier is excluded because of the DIMMA-F thermal envelope. np=2/np=4 d256k–d1M were not collected. Versus the prior release 48T run, np=1 prefill at d1M is +57.4%..+60.8% (153.0 Q8_0 / 156.3 Q4_K_M vs 97.21 t/s).",
+      "notes": "production-consolidated-v13.1 (b50185a54, b11518). Committed EIR receipts: 4f5a5ce075ab24057689d2fbfaae8ca552466820:data/cpu-showcase-matrix/CPU-SHOWCASE-MATRIX-v13-cpu-qwen4-35b-a3b-q8_0-48T-MI.json, 4f5a5ce075ab24057689d2fbfaae8ca552466820:data/cpu-showcase-matrix/CPU-SHOWCASE-MATRIX-v13-cpu-qwen4-35b-a3b-q8_0-48T-MI.json, 21e0b47ecb034f7de07c6c5c897dd07c7c555676:data/cpu-showcase-matrix/CPU-SHOWCASE-MATRIX-v13-cpu-qwen4-35b-a3b-q4_k_m-48T-MI.json. Caveat: production-consolidated-v13 (940a961bf, b11517). Cool 48T Nodes 2+3 multi-instance envelope (1x48T / 2x24T / 4x12T); the 96T full-socket tier is excluded because of the DIMMA-F thermal envelope. np=2/np=4 d256k–d1M were not collected. Versus the prior release 48T run, np=1 prefill at d1M is +57.4%..+60.8% (153.0 Q8_0 / 156.3 Q4_K_M vs 97.21 t/s).",
       "ctx_np_matrix": {
         "row_axis": "Concurrency (np · tier)",
         "col_axis": "Active Context Depth",
@@ -2465,7 +2465,7 @@
           "prefill_display": "699.7 t/s (d32k)",
           "memory_display": "48T-MI (Nodes 2+3) · DDR5-5600",
           "public_summary": "27.64 t/s at d32k. MTP d=4.",
-          "notes": "production-consolidated-v13.1 (b50185a54, b11518). Committed EIR receipts: 4f5a5ce075ab24057689d2fbfaae8ca552466820:data/cpu-showcase-matrix/CPU-SHOWCASE-MATRIX-v13-cpu-qwen4-35b-a3b-q8_0-48T-MI.json, 4f5a5ce075ab24057689d2fbfaae8ca552466820:data/cpu-showcase-matrix/CPU-SHOWCASE-MATRIX-v13-cpu-qwen4-35b-a3b-q8_0-48T-MI.json, 57c0aa45edb18c537ea43a9fb04fd80209a7867d:data/cpu-showcase-matrix/CPU-SHOWCASE-MATRIX-v13-cpu-qwen4-35b-a3b-q4_k_m-48T-MI.json. Caveat: production-consolidated-v13 (940a961bf, b11517). Cool 48T Nodes 2+3 multi-instance envelope (1x48T / 2x24T / 4x12T); the 96T full-socket tier is excluded because of the DIMMA-F thermal envelope. np=2/np=4 d256k–d1M were not collected. Versus the prior release 48T run, np=1 prefill at d1M is +57.4%..+60.8% (153.0 Q8_0 / 156.3 Q4_K_M vs 97.21 t/s).",
+          "notes": "production-consolidated-v13.1 (b50185a54, b11518). Committed EIR receipts: 4f5a5ce075ab24057689d2fbfaae8ca552466820:data/cpu-showcase-matrix/CPU-SHOWCASE-MATRIX-v13-cpu-qwen4-35b-a3b-q8_0-48T-MI.json, 4f5a5ce075ab24057689d2fbfaae8ca552466820:data/cpu-showcase-matrix/CPU-SHOWCASE-MATRIX-v13-cpu-qwen4-35b-a3b-q8_0-48T-MI.json, 21e0b47ecb034f7de07c6c5c897dd07c7c555676:data/cpu-showcase-matrix/CPU-SHOWCASE-MATRIX-v13-cpu-qwen4-35b-a3b-q4_k_m-48T-MI.json. Caveat: production-consolidated-v13 (940a961bf, b11517). Cool 48T Nodes 2+3 multi-instance envelope (1x48T / 2x24T / 4x12T); the 96T full-socket tier is excluded because of the DIMMA-F thermal envelope. np=2/np=4 d256k–d1M were not collected. Versus the prior release 48T run, np=1 prefill at d1M is +57.4%..+60.8% (153.0 Q8_0 / 156.3 Q4_K_M vs 97.21 t/s).",
           "ctx_np_matrix": {
             "row_axis": "Concurrency (np · tier)",
             "col_axis": "Active Context Depth",
@@ -2700,18 +2700,18 @@
           "spec": "MTP d=4",
           "workload": "d32k single-stream · 48T-MI MTP",
           "single_stream": {
-            "value": "Short 37.97 · d32k 43.17 · d64k 33.83 · d128k 28.55 · d256k 25.19 · d512k 19.20 · d1M 18.26"
+            "value": "Short 43.82 · d32k 41.98 · d64k 31.07 · d128k 31.78 · d256k 24.01 · d512k 22.68 · d1M 16.21"
           },
           "concurrent": {
             "label": "Measured serving rates",
-            "value": "np=2 (2x24T · cool 2-node) 46.34 sum · np=4 (4x12T · cool 2-node) 41.00 sum"
+            "value": "np=2 (2x24T · cool 2-node) 47.40 sum · np=4 (4x12T · cool 2-node) 53.84 sum"
           },
           "unit": "tok/s",
           "gain_display": "v13.1 receipt verified",
-          "prefill_display": "704.8 t/s (d32k)",
+          "prefill_display": "715.0 t/s (d32k)",
           "memory_display": "48T-MI (Nodes 2+3) · DDR5-5600",
-          "public_summary": "43.17 t/s at d32k. MTP d=4.",
-          "notes": "production-consolidated-v13.1 (b50185a54, b11518). Committed EIR receipts: 4f5a5ce075ab24057689d2fbfaae8ca552466820:data/cpu-showcase-matrix/CPU-SHOWCASE-MATRIX-v13-cpu-qwen4-35b-a3b-q8_0-48T-MI.json, 4f5a5ce075ab24057689d2fbfaae8ca552466820:data/cpu-showcase-matrix/CPU-SHOWCASE-MATRIX-v13-cpu-qwen4-35b-a3b-q8_0-48T-MI.json, 57c0aa45edb18c537ea43a9fb04fd80209a7867d:data/cpu-showcase-matrix/CPU-SHOWCASE-MATRIX-v13-cpu-qwen4-35b-a3b-q4_k_m-48T-MI.json. Caveat: production-consolidated-v13 (940a961bf, b11517). Cool 48T Nodes 2+3 multi-instance envelope (1x48T / 2x24T / 4x12T); the 96T full-socket tier is excluded because of the DIMMA-F thermal envelope. np=2/np=4 d256k–d1M were not collected. Versus the prior release 48T run, np=1 prefill at d1M is +57.4%..+60.8% (153.0 Q8_0 / 156.3 Q4_K_M vs 97.21 t/s).",
+          "public_summary": "41.98 t/s at d32k. MTP d=4.",
+          "notes": "production-consolidated-v13.1 (b50185a54, b11518). Committed EIR receipts: 4f5a5ce075ab24057689d2fbfaae8ca552466820:data/cpu-showcase-matrix/CPU-SHOWCASE-MATRIX-v13-cpu-qwen4-35b-a3b-q8_0-48T-MI.json, 4f5a5ce075ab24057689d2fbfaae8ca552466820:data/cpu-showcase-matrix/CPU-SHOWCASE-MATRIX-v13-cpu-qwen4-35b-a3b-q8_0-48T-MI.json, 21e0b47ecb034f7de07c6c5c897dd07c7c555676:data/cpu-showcase-matrix/CPU-SHOWCASE-MATRIX-v13-cpu-qwen4-35b-a3b-q4_k_m-48T-MI.json. Caveat: production-consolidated-v13 (940a961bf, b11517). Cool 48T Nodes 2+3 multi-instance envelope (1x48T / 2x24T / 4x12T); the 96T full-socket tier is excluded because of the DIMMA-F thermal envelope. np=2/np=4 d256k–d1M were not collected. Versus the prior release 48T run, np=1 prefill at d1M is +57.4%..+60.8% (153.0 Q8_0 / 156.3 Q4_K_M vs 97.21 t/s).",
           "ctx_np_matrix": {
             "row_axis": "Concurrency (np · tier)",
             "col_axis": "Active Context Depth",
@@ -2730,38 +2730,38 @@
                 "row": "np=1 (1x48T · cool 2-node)",
                 "cells": [
                   {
-                    "num": 37.97,
-                    "value": "37.97 t/s",
+                    "num": 43.82,
+                    "value": "43.82 t/s",
                     "sub": "48T-MI · MTP d=4 · Short"
                   },
                   {
-                    "num": 43.17,
-                    "value": "43.17 t/s",
+                    "num": 41.98,
+                    "value": "41.98 t/s",
                     "sub": "48T-MI · MTP d=4 · d32k"
                   },
                   {
-                    "num": 33.83,
-                    "value": "33.83 t/s",
+                    "num": 31.07,
+                    "value": "31.07 t/s",
                     "sub": "48T-MI · MTP d=4 · d64k"
                   },
                   {
-                    "num": 28.55,
-                    "value": "28.55 t/s",
+                    "num": 31.78,
+                    "value": "31.78 t/s",
                     "sub": "48T-MI · MTP d=4 · d128k"
                   },
                   {
-                    "num": 25.19,
-                    "value": "25.19 t/s",
+                    "num": 24.01,
+                    "value": "24.01 t/s",
                     "sub": "48T-MI · MTP d=4 · d256k"
                   },
                   {
-                    "num": 19.2,
-                    "value": "19.20 t/s",
+                    "num": 22.68,
+                    "value": "22.68 t/s",
                     "sub": "48T-MI · MTP d=4 · d512k"
                   },
                   {
-                    "num": 18.26,
-                    "value": "18.26 t/s",
+                    "num": 16.21,
+                    "value": "16.21 t/s",
                     "sub": "48T-MI · MTP d=4 · d1M"
                   }
                 ]
@@ -2770,23 +2770,23 @@
                 "row": "np=2 (2x24T · cool 2-node)",
                 "cells": [
                   {
-                    "num": 64.96,
-                    "value": "64.96 t/s",
+                    "num": 66.37,
+                    "value": "66.37 t/s",
                     "sub": "48T-MI · MTP d=4 · Short"
                   },
                   {
-                    "num": 46.34,
-                    "value": "46.34 t/s",
+                    "num": 47.4,
+                    "value": "47.40 t/s",
                     "sub": "48T-MI · MTP d=4 · d32k"
                   },
                   {
-                    "num": 48.08,
-                    "value": "48.08 t/s",
+                    "num": 49.73,
+                    "value": "49.73 t/s",
                     "sub": "48T-MI · MTP d=4 · d64k"
                   },
                   {
-                    "num": 30.56,
-                    "value": "30.56 t/s",
+                    "num": 41.29,
+                    "value": "41.29 t/s",
                     "sub": "48T-MI · MTP d=4 · d128k"
                   },
                   {
@@ -2807,23 +2807,23 @@
                 "row": "np=4 (4x12T · cool 2-node)",
                 "cells": [
                   {
-                    "num": 48.62,
-                    "value": "48.62 t/s",
+                    "num": 63.18,
+                    "value": "63.18 t/s",
                     "sub": "48T-MI · MTP d=4 · Short"
                   },
                   {
-                    "num": 41.0,
-                    "value": "41.00 t/s",
+                    "num": 53.84,
+                    "value": "53.84 t/s",
                     "sub": "48T-MI · MTP d=4 · d32k"
                   },
                   {
-                    "num": 37.41,
-                    "value": "37.41 t/s",
+                    "num": 58.19,
+                    "value": "58.19 t/s",
                     "sub": "48T-MI · MTP d=4 · d64k"
                   },
                   {
-                    "num": 35.58,
-                    "value": "35.58 t/s",
+                    "num": 54.43,
+                    "value": "54.43 t/s",
                     "sub": "48T-MI · MTP d=4 · d128k"
                   },
                   {
@@ -2843,31 +2843,31 @@
             ],
             "prefill_by_col": [
               {
-                "num": 781.05,
+                "num": 828.95,
                 "sub": "Short receipt prefill"
               },
               {
-                "num": 704.82,
+                "num": 715.01,
                 "sub": "d32k receipt prefill"
               },
               {
-                "num": 563.47,
+                "num": 572.24,
                 "sub": "d64k receipt prefill"
               },
               {
-                "num": 471.78,
+                "num": 487.54,
                 "sub": "d128k receipt prefill"
               },
               {
-                "num": 355.2,
+                "num": 375.36,
                 "sub": "d256k receipt prefill"
               },
               {
-                "num": 240.88,
+                "num": 260.39,
                 "sub": "d512k receipt prefill"
               },
               {
-                "num": 156.3,
+                "num": 159.23,
                 "sub": "d1M receipt prefill"
               }
             ]
@@ -2875,34 +2875,34 @@
           "depth_points": [
             {
               "label": "np=1 (1x48T · cool 2-node) Short",
-              "value": "37.97 t/s"
+              "value": "43.82 t/s"
             },
             {
               "label": "np=1 (1x48T · cool 2-node) d32k",
-              "value": "43.17 t/s"
+              "value": "41.98 t/s"
             },
             {
               "label": "np=1 (1x48T · cool 2-node) d64k",
-              "value": "33.83 t/s"
+              "value": "31.07 t/s"
             },
             {
               "label": "np=1 (1x48T · cool 2-node) d128k",
-              "value": "28.55 t/s"
+              "value": "31.78 t/s"
             },
             {
               "label": "np=1 (1x48T · cool 2-node) d256k",
-              "value": "25.19 t/s"
+              "value": "24.01 t/s"
             },
             {
               "label": "np=1 (1x48T · cool 2-node) d512k",
-              "value": "19.20 t/s"
+              "value": "22.68 t/s"
             },
             {
               "label": "np=1 (1x48T · cool 2-node) d1M",
-              "value": "18.26 t/s"
+              "value": "16.21 t/s"
             }
           ],
-          "headline_value": "43.17 t/s",
+          "headline_value": "41.98 t/s",
           "headline_unit": "np=1 (1x48T · cool 2-node) · d32k",
           "preview_np1": "43.17 t/s",
           "preview_np4": "41.00 t/s",

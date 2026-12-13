@@ -179,7 +179,7 @@ cards:
       np=4 (4x12T · cool 2-node): 4
     variant: q8_0
   - path: data/cpu-showcase-matrix/CPU-SHOWCASE-MATRIX-v13-cpu-qwen4-35b-a3b-q4_k_m-48T-MI.json
-    sha: 57c0aa45edb18c537ea43a9fb04fd80209a7867d
+    sha: 21e0b47ecb034f7de07c6c5c897dd07c7c555676
     rows:
       np=1 (1x48T · cool 2-node): 1
       np=2 (2x24T · cool 2-node): 2
