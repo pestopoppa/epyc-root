@@ -307,3 +307,44 @@ def test_v13_per_cell_command_receipt():
         for k, c in passed:
             f = receipt_facts(doc, c['np'], cell=c)
             assert f['topology'] == 'single-MI210' and f['quant'] == 'Q4_K_M', k
+
+
+def test_allowed_releases_supports_v13_and_v13p1_fail_closed(monkeypatch):
+    import compile_web_catalog as compiler
+
+    manifest = {
+        "release_id": "v13.1",
+        "branch": "production-consolidated-v13.1",
+        "commit": "b50185a54",
+        "build": "b11518",
+        "allowed_releases": [{"commit": "940a961bf", "build": "b11517"}],
+    }
+    declaration = {
+        "id": "gpu-example",
+        "selection_policy": "max_measured_throughput",
+        "columns": ["Short"],
+        "receipts": [{"sha": "a" * 40, "path": "r.json", "rows": {"np=1": 1}}],
+    }
+
+    for commit, build, ok in (
+        ("b50185a545b9a21511a828424ae4be5f69121d56", "b11518", True),
+        ("940a961bf10a1f0663a0695acfb196e32b18ae61", "b11517", True),
+        ("fdfabc802ac26c13b1b1bd9dfd6de53508b80972", "b11498", False),
+        ("940a961bf10a1f0663a0695acfb196e32b18ae61", "b11518", False),
+    ):
+        monkeypatch.setattr(
+            compiler,
+            "read_receipt",
+            lambda _r, _s, _p, c=commit, b=build: {
+                "commit": c,
+                "build": b,
+                "command": "llama-server -m m-Q8_0.gguf -ngl 99 --device ROCm0",
+                "cells": {"np1@Short": {"value": 100.0}},
+            },
+        )
+        if ok:
+            bound = compiler.receipt_bindings(declaration, EIR, manifest)
+            assert bound["default", "np=1", "Short"][0]["value"] == 100.0
+        else:
+            with pytest.raises(ValueError, match="receipt release mismatch"):
+                compiler.receipt_bindings(declaration, EIR, manifest)

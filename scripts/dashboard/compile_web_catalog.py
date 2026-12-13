@@ -154,12 +154,20 @@ def check_no_unexplained_regression(old_card, new_card, allow_reason=None):
             raise ValueError(f"unexplained regression {new_card.get('id', '')} {k}: {before} -> {c.get('num')}")
 
 
+def _receipt_matches_release(doc, manifest):
+    allowed = [(manifest['commit'], manifest['build'])]
+    for entry in manifest.get('allowed_releases', ()):
+        allowed.append((entry['commit'], entry['build']))
+    commit, build = str(doc['commit']), doc['build']
+    return any(commit.startswith(c) and build == b for c, b in allowed)
+
+
 def receipt_bindings(declaration, repo, manifest):
     """Map variant + displayed row + column to committed cell and command facts."""
     bindings = {}
     for ref in declaration['receipts']:
         doc = read_receipt(str(repo), ref['sha'], ref['path'])
-        if not str(doc['commit']).startswith(manifest['commit']) or doc['build'] != manifest['build']:
+        if not _receipt_matches_release(doc, manifest):
             raise ValueError(f"receipt release mismatch: {ref['path']}")
         for row_name, np in ref['rows'].items():
             for col in declaration['columns']:
@@ -173,8 +181,7 @@ def receipt_bindings(declaration, repo, manifest):
                     if key in ref.get('command_receipts', {}):
                         raw = ref['command_receipts'][key]
                         source = read_receipt(str(repo), raw['sha'], raw['path'])
-                        if (not str(source['commit']).startswith(manifest['commit'])
-                                or source['build'] != manifest['build']
+                        if (not _receipt_matches_release(source, manifest)
                                 or abs(source['cells'][key]['value'] - cell['value']) > .05):
                             raise ValueError(f'raw/merged receipt mismatch: {key}')
                     facts = receipt_facts(source, np, cell=source['cells'].get(key, cell))
