@@ -1772,12 +1772,12 @@
       "closed_in_file": 43,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 6,
+        "churn_48h": 4,
         "churn_7d": 21,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1786,7 +1786,7 @@
           "ticked": 21,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
+        "closed_48h": 4,
         "closed_7d": 21,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -1838,7 +1838,7 @@
             "kind": "ticked",
             "sha": "65fa8d43baa0b710a4dcd781ebcbaca2b6d660e6",
             "text": "[inference] Post-v12 only (after fdfabc802 v12 promotion): ISA-inspect gfx90a quantize_q8_1, top\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-11",
@@ -1847,7 +1847,7 @@
             "kind": "ticked",
             "sha": "2e1177d553202c9af0ddb6935fe2825470b85ba5",
             "text": "[inference] Post-v12 only (after fdfabc802 v12 promotion): profile qwen4-hc-mfma-w39.cuh on MI21\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-08",
@@ -2171,12 +2171,12 @@
       "closed_in_file": 23,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 6,
+        "churn_48h": 5,
         "churn_7d": 17,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2185,7 +2185,7 @@
           "ticked": 16,
           "transferred_folded": 1
         },
-        "closed_48h": 6,
+        "closed_48h": 5,
         "closed_7d": 16,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -2246,7 +2246,7 @@
             "kind": "ticked",
             "sha": "b77eeefd238c44cc6aa3da0e8cfeb92bdf78820f",
             "text": "[non-inference] Port AuthorityKV's Apache-2.0 training-free protected/eligible/demoted tier-then\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-09",
@@ -3165,22 +3165,22 @@
       "closed_in_file": 29,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 10,
+        "churn_48h": 2,
+        "churn_7d": 11,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 9,
+          "ticked": 10,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 9,
+        "closed_48h": 2,
+        "closed_7d": 10,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -3188,6 +3188,15 @@
         "open_followup_backed": 26,
         "open_intake_backed": 11,
         "recent_churns": [
+          {
+            "date": "2026-12-12",
+            "dest": null,
+            "id": "VOICE-NEUDECIDE-EN-FASTCMD-SCREEN-1",
+            "kind": "ticked",
+            "sha": "5bb7ede4fc3b50bf2b7f54bbf0be1b9900818f68",
+            "text": "[non-inference] Screen NeuDecide (intake-3945; 55M / 43 MB Apache-2.0 streaming ONNX CPU speech-\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-12",
             "dest": null,
@@ -3249,15 +3258,6 @@
             "kind": "ticked",
             "sha": "8c61521106c7317ce5fbe97594be9679b68d2d79",
             "text": "CS-26.F2 \u2014 architect decode cost of CPU-resident STT (the inverse of CS-26.F1; operator 2026-10-\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "08b5e4af414b65a7caa8f6099a986f49d1807b37",
-            "text": "CS-43.2 \u2014 CPU-backend A/B of upstream's single-owner compute worker (qwentts.cpp a69194f) agains\u2026",
             "window_48h": false
           }
         ],

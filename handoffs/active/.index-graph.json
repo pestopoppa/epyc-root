@@ -188,15 +188,15 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-12T23:59:21Z",
-  "head_sha": "0658af19a69daab8dd3df234b2e9cf5829117b84",
+  "generated_at": "2026-12-13T01:33:23Z",
+  "head_sha": "df92e1464fb2fe45675856bac5229bd5ffc34797",
   "inflow_summary": {
-    "churn_48h": 51,
+    "churn_48h": 49,
     "churn_7d": 279,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 51,
+      "ticked": 49,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
@@ -205,7 +205,7 @@
       "ticked": 251,
       "transferred_folded": 6
     },
-    "closed_48h": 51,
+    "closed_48h": 49,
     "closed_7d": 251,
     "followup_48h": 1,
     "followup_7d": 5,
@@ -217,7 +217,7 @@
   "nodes": [
     {
       "actionable_open": 7,
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 134,
       "blocked": 1,
       "blocked_by": [],
@@ -389,7 +389,7 @@
     },
     {
       "actionable_open": 2,
-      "age_days": 5,
+      "age_days": 6,
       "archived_closed": 75,
       "blocked": 0,
       "blocked_by": [],
@@ -475,7 +475,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 2,
+      "age_days": 3,
       "archived_closed": 139,
       "blocked": 1,
       "blocked_by": [],
@@ -580,7 +580,7 @@
     },
     {
       "actionable_open": 7,
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 240,
       "blocked": 0,
       "blocked_by": [],
@@ -766,7 +766,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 4,
+      "age_days": 5,
       "archived_closed": 1269,
       "blocked": 0,
       "blocked_by": [],
@@ -871,7 +871,7 @@
     },
     {
       "actionable_open": 4,
-      "age_days": 9,
+      "age_days": 10,
       "archived_closed": 248,
       "blocked": 0,
       "blocked_by": [],
@@ -938,7 +938,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
@@ -1149,7 +1149,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 138,
       "blocked": 0,
       "blocked_by": [],
@@ -1339,7 +1339,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
@@ -1358,12 +1358,12 @@
       "handoff": "kernel-champion-and-promotion.md",
       "id": "INF-65",
       "inflow": {
-        "churn_48h": 6,
+        "churn_48h": 4,
         "churn_7d": 21,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1372,7 +1372,7 @@
           "ticked": 21,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
+        "closed_48h": 4,
         "closed_7d": 21,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -1424,7 +1424,7 @@
             "kind": "ticked",
             "sha": "65fa8d43baa0b710a4dcd781ebcbaca2b6d660e6",
             "text": "[inference] Post-v12 only (after fdfabc802 v12 promotion): ISA-inspect gfx90a quantize_q8_1, top\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-11",
@@ -1433,7 +1433,7 @@
             "kind": "ticked",
             "sha": "2e1177d553202c9af0ddb6935fe2825470b85ba5",
             "text": "[inference] Post-v12 only (after fdfabc802 v12 promotion): profile qwen4-hc-mfma-w39.cuh on MI21\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-08",
@@ -1530,7 +1530,7 @@
     },
     {
       "actionable_open": 1,
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 161,
       "blocked": 0,
       "blocked_by": [],
@@ -1722,7 +1722,7 @@
     },
     {
       "actionable_open": 2,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 112,
       "blocked": 0,
       "blocked_by": [],
@@ -1868,7 +1868,7 @@
     },
     {
       "actionable_open": 19,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 121,
       "blocked": 2,
       "blocked_by": [],
@@ -2040,7 +2040,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 72,
       "blocked": 0,
       "blocked_by": [],
@@ -2232,7 +2232,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 153,
       "blocked": 0,
       "blocked_by": [
@@ -2423,7 +2423,7 @@
     },
     {
       "actionable_open": 1,
-      "age_days": 9,
+      "age_days": 10,
       "archived_closed": 24,
       "blocked": 0,
       "blocked_by": [],
@@ -2492,7 +2492,7 @@
     },
     {
       "actionable_open": 15,
-      "age_days": 3,
+      "age_days": 4,
       "blocked": 0,
       "blocked_by": [
         "INF-70"
@@ -2588,7 +2588,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "blocked": 0,
       "blocked_by": [
         "INF-50",
@@ -2709,7 +2709,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 12,
+      "age_days": 13,
       "archived_closed": 149,
       "blocked": 0,
       "blocked_by": [
@@ -2778,7 +2778,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 4,
+      "age_days": 5,
       "archived_closed": 102,
       "blocked": 0,
       "blocked_by": [
@@ -2885,7 +2885,7 @@
     },
     {
       "actionable_open": 10,
-      "age_days": 4,
+      "age_days": 5,
       "archived_closed": 314,
       "blocked": 1,
       "blocked_by": [],
@@ -3007,7 +3007,7 @@
     },
     {
       "actionable_open": 3,
-      "age_days": 2,
+      "age_days": 3,
       "archived_closed": 213,
       "blocked": 0,
       "blocked_by": [],
@@ -3130,7 +3130,7 @@
     },
     {
       "actionable_open": 1,
-      "age_days": 4,
+      "age_days": 5,
       "archived_closed": 185,
       "blocked": 0,
       "blocked_by": [],
@@ -3253,7 +3253,7 @@
     },
     {
       "actionable_open": 4,
-      "age_days": 4,
+      "age_days": 5,
       "archived_closed": 102,
       "blocked": 0,
       "blocked_by": [
@@ -3395,7 +3395,7 @@
     },
     {
       "actionable_open": 2,
-      "age_days": 4,
+      "age_days": 5,
       "archived_closed": 317,
       "blocked": 0,
       "blocked_by": [],
@@ -3589,7 +3589,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 4,
+      "age_days": 5,
       "archived_closed": 380,
       "blocked": 0,
       "blocked_by": [],
@@ -3731,7 +3731,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 121,
       "blocked": 0,
       "blocked_by": [],
@@ -3854,7 +3854,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 450,
       "blocked": 1,
       "blocked_by": [],
@@ -4059,7 +4059,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
@@ -4248,7 +4248,7 @@
     },
     {
       "actionable_open": 2,
-      "age_days": 11,
+      "age_days": 12,
       "archived_closed": 2,
       "blocked": 0,
       "blocked_by": [],
