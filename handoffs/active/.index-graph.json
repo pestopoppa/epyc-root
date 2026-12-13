@@ -188,15 +188,15 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-13T03:48:15Z",
-  "head_sha": "55e62e2c9f82fd958b2b4a0b3ddbad2e240ee309",
+  "generated_at": "2026-12-13T04:27:48Z",
+  "head_sha": "ef44334891fa050a15f6a7efff3665108bfd0a4d",
   "inflow_summary": {
-    "churn_48h": 42,
+    "churn_48h": 41,
     "churn_7d": 279,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 42,
+      "ticked": 41,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
@@ -205,7 +205,7 @@
       "ticked": 251,
       "transferred_folded": 6
     },
-    "closed_48h": 42,
+    "closed_48h": 41,
     "closed_7d": 251,
     "followup_48h": 1,
     "followup_7d": 5,
@@ -4078,12 +4078,12 @@
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 7,
+        "churn_48h": 6,
         "churn_7d": 26,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -4092,7 +4092,7 @@
           "ticked": 25,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
+        "closed_48h": 6,
         "closed_7d": 25,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -4162,7 +4162,7 @@
             "kind": "ticked",
             "sha": "46a79d4331ab06d4b5c8f35734bd639e7d66b6f3",
             "text": "[inference] Add three single-property arms to the OpenCode-versus-Pi readout on the Qwen4 slot: \u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-10",
