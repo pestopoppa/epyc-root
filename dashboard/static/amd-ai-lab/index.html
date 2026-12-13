@@ -47,7 +47,7 @@
           <p>
             Verified local inference on one AMD EPYC 9655 (96C/192T NPS4 DDR5-5600 <code>E22</code>) and two
             64 GiB HBM2e Instinct MI210 GPUs (PCIe Gen4 x16, NUMA 1 + NUMA 2) running our unified <strong>production-consolidated-v13.1</strong>
-            release (<code>b50185a54</code>, <code>b11518</code>, 2026-12-13). Every benchmark uses
+            release (<code>b50185a54</code>, <code>b11518</code>, <code>-DLLAMA_LLGUIDANCE=ON</code>, 2026-12-13). Every benchmark uses
             reproducible paired prompts and separates physical wire ceilings, realized streaming
             GB/s, and speculative apparent GB/s (<a href="#cuda-refs">CUDA reference footnotes</a>)
             — and we help teams bring these Zen 5 CPU and ROCm/HIP recipes to their own stacks.

@@ -3167,18 +3167,18 @@
       "spec": "no drafter",
       "workload": "d32k single-stream · 48T",
       "single_stream": {
-        "value": "Short 14.11 · d32k 13.84 · d64k 13.75 · d128k 13.48"
+        "value": "Short 14.25 · d32k 13.96 · d64k 14.01 · d128k 13.80"
       },
       "concurrent": {
         "label": "Measured serving rates",
-        "value": "np=2 (2 slots) 20.45 sum · np=4 (4 slots) 30.72 sum"
+        "value": "np=2 (2 slots) 20.08 sum · np=4 (4 slots) 30.21 sum"
       },
       "unit": "tok/s",
       "gain_display": "v13.1 receipt verified",
-      "prefill_display": "240.3 t/s (d32k)",
+      "prefill_display": "273.6 t/s (d32k)",
       "memory_display": "48T (Nodes 2+3) · DDR5-5600",
-      "public_summary": "13.84 t/s at d32k. no drafter.",
-      "notes": "production-consolidated-v13.1 (b50185a54, b11518). Committed EIR receipts: eb33c436b6c2c4feeb04c021b340f7ce86fa04f2:data/cpu-showcase-matrix/CPU-SHOWCASE-MATRIX-v13-cpu-deepseek-v41-flash-48T.json. Caveat: production-consolidated-v13 (940a961bf, b11517). Cool 48T Nodes 2+3 unthrottled envelope (single server, np=1/2/4) replaces the prior 96T full-socket run; cells below the prior 96T values reflect the halved thread budget.",
+      "public_summary": "13.96 t/s at d32k. no drafter.",
+      "notes": "production-consolidated-v13.1 (b50185a54, b11518). Committed EIR receipts: a0ab5ef44556c5d14634b42030656081245e3458:data/cpu-showcase-matrix/CPU-SHOWCASE-MATRIX-v13-cpu-deepseek-v41-flash-48T.json. Caveat: production-consolidated-v13 (940a961bf, b11517). Cool 48T Nodes 2+3 unthrottled envelope (single server, np=1/2/4) replaces the prior 96T full-socket run; cells below the prior 96T values reflect the halved thread budget.",
       "ctx_np_matrix": {
         "row_axis": "Concurrency (np)",
         "col_axis": "Active Context Depth",
@@ -3194,23 +3194,23 @@
             "row": "np=1 (single)",
             "cells": [
               {
-                "value": "14.11 t/s",
-                "num": 14.11,
+                "value": "14.25 t/s",
+                "num": 14.25,
                 "sub": "48T · no drafter · Short"
               },
               {
-                "value": "13.84 t/s",
-                "num": 13.84,
+                "value": "13.96 t/s",
+                "num": 13.96,
                 "sub": "48T · no drafter · d32k"
               },
               {
-                "value": "13.75 t/s",
-                "num": 13.75,
+                "value": "14.01 t/s",
+                "num": 14.01,
                 "sub": "48T · no drafter · d64k"
               },
               {
-                "value": "13.48 t/s",
-                "num": 13.48,
+                "value": "13.80 t/s",
+                "num": 13.8,
                 "sub": "48T · no drafter · d128k"
               }
             ]
@@ -3219,23 +3219,23 @@
             "row": "np=2 (2 slots)",
             "cells": [
               {
-                "value": "20.58 t/s",
-                "num": 20.58,
+                "value": "20.82 t/s",
+                "num": 20.82,
                 "sub": "48T · no drafter · Short"
               },
               {
-                "value": "20.45 t/s",
-                "num": 20.45,
+                "value": "20.08 t/s",
+                "num": 20.08,
                 "sub": "48T · no drafter · d32k"
               },
               {
-                "value": "19.65 t/s",
-                "num": 19.65,
+                "value": "20.02 t/s",
+                "num": 20.02,
                 "sub": "48T · no drafter · d64k"
               },
               {
-                "value": "19.11 t/s",
-                "num": 19.11,
+                "value": "19.93 t/s",
+                "num": 19.93,
                 "sub": "48T · no drafter · d128k"
               }
             ]
@@ -3244,23 +3244,23 @@
             "row": "np=4 (4 slots)",
             "cells": [
               {
-                "value": "28.50 t/s",
-                "num": 28.5,
+                "value": "28.69 t/s",
+                "num": 28.69,
                 "sub": "48T · no drafter · Short"
               },
               {
-                "value": "30.72 t/s",
-                "num": 30.72,
+                "value": "30.21 t/s",
+                "num": 30.21,
                 "sub": "48T · no drafter · d32k"
               },
               {
-                "value": "28.13 t/s",
-                "num": 28.13,
+                "value": "28.79 t/s",
+                "num": 28.79,
                 "sub": "48T · no drafter · d64k"
               },
               {
-                "value": "28.11 t/s",
-                "num": 28.11,
+                "value": "26.55 t/s",
+                "num": 26.55,
                 "sub": "48T · no drafter · d128k"
               }
             ]
@@ -3268,19 +3268,19 @@
         ],
         "prefill_by_col": [
           {
-            "num": 229.15,
+            "num": 265.8,
             "sub": "Short receipt prefill"
           },
           {
-            "num": 240.29,
+            "num": 273.64,
             "sub": "d32k receipt prefill"
           },
           {
-            "num": 205.05,
+            "num": 238.78,
             "sub": "d64k receipt prefill"
           },
           {
-            "num": 178.85,
+            "num": 202.29,
             "sub": "d128k receipt prefill"
           }
         ]
@@ -3288,22 +3288,22 @@
       "depth_points": [
         {
           "label": "np=1 (single) Short",
-          "value": "14.11 t/s"
+          "value": "14.25 t/s"
         },
         {
           "label": "np=1 (single) d32k",
-          "value": "13.84 t/s"
+          "value": "13.96 t/s"
         },
         {
           "label": "np=1 (single) d64k",
-          "value": "13.75 t/s"
+          "value": "14.01 t/s"
         },
         {
           "label": "np=1 (single) d128k",
-          "value": "13.48 t/s"
+          "value": "13.80 t/s"
         }
       ],
-      "headline_value": "13.84 t/s",
+      "headline_value": "13.96 t/s",
       "headline_unit": "np=1 (single) · d32k",
       "preview_np1": "13.84 t/s",
       "preview_np4": "30.72 t/s",

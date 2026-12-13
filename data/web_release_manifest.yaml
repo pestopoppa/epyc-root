@@ -256,7 +256,7 @@ cards:
   - d128k
   receipts:
   - path: data/cpu-showcase-matrix/CPU-SHOWCASE-MATRIX-v13-cpu-deepseek-v41-flash-48T.json
-    sha: eb33c436b6c2c4feeb04c021b340f7ce86fa04f2
+    sha: a0ab5ef44556c5d14634b42030656081245e3458
     rows:
       np=1 (single): 1
       np=2 (2 slots): 2

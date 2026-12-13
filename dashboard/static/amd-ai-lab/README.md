@@ -3,7 +3,7 @@
 Outward-facing serving-speed showcase for **AMD EPYC 9655** (96C/192T, NPS4, DDR5-5600 E22) + **2x AMD Instinct MI210** (64 GiB HBM2e each; PCIe Gen4 x16, NUMA 1 + NUMA 2).
 Per-model Pure-GPU matrices use a **single MI210, 64 GiB HBM2e** serving envelope.
 
-Production: **[production-consolidated-v13.1](https://github.com/pestopoppa/llama.cpp/tree/production-consolidated)**, `b50185a54` (`b50185a545b9a21511a828424ae4be5f69121d56`), `b11518`, **2026-12-13**.
+Production: **[production-consolidated-v13.1](https://github.com/pestopoppa/llama.cpp/tree/production-consolidated)**, `b50185a54` (`b50185a545b9a21511a828424ae4be5f69121d56`), `b11518`, `-DLLAMA_LLGUIDANCE=ON`, **2026-12-13**.
 Static HTML, CSS, and JavaScript with zero build step or external font dependency.
 
 ## v13.1 verified d32k serving speeds
@@ -21,7 +21,7 @@ All v13.1 values come from committed `epyc-inference-research` JSON receipts nam
 | Qwen4-35B-A3B | cpu · Q8_0 · 48T-MI · MTP d=4 | 700 t/s | 27.64 t/s | 27.76 t/s |
 | Qwen4-35B-A3B | cpu · Q4_K_M · 48T-MI · MTP d=4 | 705 t/s | 43.17 t/s | 41.00 t/s |
 | Qwen3.8-Flash-Next (125B MoE) | cpu · UD-IQ4_XS · 48T-MI · MTP d=5 | 393 t/s | 32.07 t/s | 25.58 t/s |
-| DeepSeek-V4.1-Flash (460B MoE) | cpu · MXFP4 · 48T · no drafter | 240 t/s | 13.84 t/s | 30.72 t/s |
+| DeepSeek-V4.1-Flash (460B MoE) | cpu · MXFP4 · 48T · no drafter | 274 t/s | 13.96 t/s | 30.21 t/s |
 | Qwen3-VL-30B-A3B | cpu · Q4_K_M · 48T · no drafter | 514 t/s | 31.59 t/s | 38.64 t/s |
 | DeepSeek-V4.1-Flash (460B MoE) | hybrid · MXFP4 · 2× MI210 + 24T · no drafter | 123 t/s | 21.51 t/s | 40.69 t/s |
 | Qwen3.8-Flash-Next (125B MoE) | hybrid · UD-IQ4_XS · 2× MI210 + 16T · MTP d=5 | 1,136 t/s | 75.76 t/s | 143.18 t/s |

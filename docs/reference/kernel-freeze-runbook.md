@@ -401,7 +401,7 @@ exported; the mangled `...llguidance...` Rust symbols are checked instead).
    `matches_expected`; the first legitimate promotion turns that field false for every
    repointed backend. Move the table with the freeze.
 
-   **Current pin (2026-12-12 v13 cutover):** `production-consolidated-v13@940a961bf` (`version: 11517 (940a961bf)`); CPU server sha256 `81e2c2d7…ff9be7`, HIP server sha256 `38947ce0…2ee63d`, via `kernels/builds/{cpu,gpu}-20261212-940a961bf-v13/bin`.
+   **Current pin (2026-12-13 v13.1 cutover):** `production-consolidated-v13.1@b50185a54` (`version: 11518 (b50185a54)`, `-DGGML_IQK_FLASH_ATTENTION=ON -DLLAMA_LLGUIDANCE=ON`); CPU server sha256 `69aedb21…08c0a7`, HIP server sha256 `64546a40…287b0e`, via `kernels/builds/{cpu,gpu}-20261213-b50185a54-v13.1/bin`. Prior kernel: v13 `940a961bf`.
 
    8f. **`verify_llama_cpp.sh` attests the frozen SOURCE tree, which a store promotion does not
     touch — so after a promotion it passes on the OLD kernel while the store serves the new one.**
