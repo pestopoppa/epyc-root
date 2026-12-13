@@ -266,6 +266,48 @@ check_cpu_iqk_symbols() {
   echo -e "${GREEN}✓ $label: iqk_flash_attn_noalibi + iqk_fused_delta_net defined${NC}"
 }
 
+# Fail-closed llguidance guard. ORCHESTRATOR_GRAMMAR_LLGUIDANCE=1 (V11-122) needs
+# -DLLAMA_LLGUIDANCE=ON; without it the stub build prints "no llguidance support".
+# llg_new_matcher is NOT an exported symbol in the v12 libllama-common.so; the
+# linked llguidance Rust crate exports mangled `..._10llguidance...` T symbols.
+# Only the active libllama-common.so is inspected (not stale *.so.0.0.* files).
+check_llguidance_support() {
+  local bin_dir="${1:-$STORE_CPU_BIN}" label="${2:-Production CPU server}"
+  local resolved f syms
+  local -a files=()
+  local remedy="  Rebuild with -DLLAMA_LLGUIDANCE=ON (required by ORCHESTRATOR_GRAMMAR_LLGUIDANCE=1 / V11-122)"
+  if ! resolved=$(cd "$bin_dir" 2>/dev/null && pwd -P); then
+    echo -e "${RED}✗ $label: bin dir unresolvable: $bin_dir${NC}"
+    return 1
+  fi
+  for f in "$resolved/libllama-common.so" "$resolved/llama-server"; do
+    [[ -f "$f" ]] && files+=("$f")
+  done
+  if [[ ${#files[@]} -eq 0 ]]; then
+    echo -e "${RED}✗ $label: no libllama-common.so or llama-server in $resolved (llguidance unverifiable)${NC}"
+    echo -e "${YELLOW}${remedy}${NC}"
+    return 1
+  fi
+  for f in "${files[@]}"; do
+    if grep -aFq "no llguidance support" "$f"; then
+      echo -e "${RED}✗ $label: built without llguidance support ($f)${NC}"
+      echo -e "${YELLOW}${remedy}${NC}"
+      return 1
+    fi
+  done
+  if ! syms=$(nm -D --defined-only "${files[@]}" 2>/dev/null); then
+    echo -e "${RED}✗ $label: nm -D failed on ${files[*]}${NC}"
+    echo -e "${YELLOW}${remedy}${NC}"
+    return 1
+  fi
+  if ! printf '%s\n' "$syms" | awk '$2 ~ /^[TtWwi]$/ && $NF ~ /llguidance/ { f = 1 } END { exit !f }'; then
+    echo -e "${RED}✗ $label: no defined llguidance runtime symbol${NC}"
+    echo -e "${YELLOW}${remedy}${NC}"
+    return 1
+  fi
+  echo -e "${GREEN}✓ $label: llguidance support enabled${NC}"
+}
+
 main() {
   echo "=== llama.cpp Branch Verification ==="
   echo ""
@@ -311,6 +353,12 @@ main() {
     errors=$((errors + 1))
   fi
   if ! check_cpu_iqk_symbols "$STORE_CPU_BIN" "Production CPU server"; then
+    errors=$((errors + 1))
+  fi
+  if ! check_llguidance_support "$STORE_CPU_BIN" "Production CPU server"; then
+    errors=$((errors + 1))
+  fi
+  if ! check_llguidance_support "$STORE_GPU_BIN" "Production HIP server"; then
     errors=$((errors + 1))
   fi
 

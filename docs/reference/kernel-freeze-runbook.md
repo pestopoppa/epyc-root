@@ -80,7 +80,7 @@ meant to move; a binary carrying an absolute RUNPATH into its own build director
 loading *that* directory's ggml forever, wherever you copy it to.
 
 ```bash
-cmake -B <build> -DCMAKE_BUILD_RPATH_USE_ORIGIN=ON -DGGML_IQK_FLASH_ATTENTION=ON ...      # configure-time, not fixable later
+cmake -B <build> -DCMAKE_BUILD_RPATH_USE_ORIGIN=ON -DGGML_IQK_FLASH_ATTENTION=ON -DLLAMA_LLGUIDANCE=ON ...      # configure-time, not fixable later
 readelf -d <build>/bin/llama-server | awk -F'[][]' '/RUNPATH/{print $2}' | tr ':' '
 ' \
     | grep -vxE '\$ORIGIN|/opt/rocm/lib' | grep -q . \
@@ -153,6 +153,16 @@ Every CPU build MUST pass `-DGGML_IQK_FLASH_ATTENTION=ON`. It defaults OFF
 `check_cpu_iqk_symbols` in `scripts/session/verify_llama_cpp.sh` runs `nm -D --defined-only`
 over `libggml-cpu*.so` + `llama-server` and fails closed if `iqk_flash_attn_noalibi` or
 `iqk_fused_delta_net` is not defined.
+
+### Mandatory CMake flag (CPU and GPU builds): `-DLLAMA_LLGUIDANCE=ON`
+
+Every CPU **and** GPU build MUST pass `-DLLAMA_LLGUIDANCE=ON` alongside
+`-DGGML_IQK_FLASH_ATTENTION=ON`; `ORCHESTRATOR_GRAMMAR_LLGUIDANCE=1` (V11-122) requires it.
+Without it the build prints "no llguidance support". Guard: `check_llguidance_support` in
+`scripts/session/verify_llama_cpp.sh` (run for both the CPU and HIP store bins) fails closed
+if the active `libllama-common.so` / `llama-server` contains that string, or if `nm -D
+--defined-only` shows no defined llguidance runtime symbol (`llg_new_matcher` is not
+exported; the mangled `...llguidance...` Rust symbols are checked instead).
 
 ## Procedure
 

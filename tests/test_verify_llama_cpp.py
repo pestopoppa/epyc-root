@@ -114,3 +114,44 @@ def test_iqk_missing_delta_net_fails(tmp_path: Path) -> None:
 def test_iqk_no_binaries_fails(tmp_path: Path) -> None:
     r = run_iqk(tmp_path, ["iqk_flash_attn_noalibi", "iqk_fused_delta_net"], libs=False)
     assert r.returncode == 1
+
+
+LLG_SYM = "_RINvMs0_NtCs74S87camR4g_7toktrie7toktree7TokTrie14add_bias_inner10llguidance"
+
+
+def run_llg(
+    tmp_path: Path, *, blob: str = "ok", symbols: list[str] | None = None, libs: bool = True
+) -> subprocess.CompletedProcess[str]:
+    bin_dir, path = iqk_env(tmp_path, ["llama_sampler_init_llg"] if symbols is None else symbols, libs=False)
+    if libs:
+        (bin_dir / "libllama-common.so").write_text(blob, encoding="ascii")
+    return subprocess.run(
+        ["bash", "-c", f"source {SCRIPT!s}; check_llguidance_support {bin_dir} fixture"],
+        check=False,
+        capture_output=True,
+        text=True,
+        env={**os.environ, "PATH": path},
+    )
+
+
+def test_llguidance_pass(tmp_path: Path) -> None:
+    r = run_llg(tmp_path, symbols=[LLG_SYM])
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert "llguidance support enabled" in r.stdout
+
+
+def test_llguidance_stub_string_fails(tmp_path: Path) -> None:
+    r = run_llg(tmp_path, blob="xx no llguidance support xx", symbols=[LLG_SYM])
+    assert r.returncode == 1
+    assert "-DLLAMA_LLGUIDANCE=ON" in r.stdout
+
+
+def test_llguidance_symbol_absent_fails(tmp_path: Path) -> None:
+    r = run_llg(tmp_path, symbols=["llama_sampler_init_llg"])
+    assert r.returncode == 1
+    assert "-DLLAMA_LLGUIDANCE=ON" in r.stdout
+
+
+def test_llguidance_no_binaries_fails(tmp_path: Path) -> None:
+    r = run_llg(tmp_path, symbols=[LLG_SYM], libs=False)
+    assert r.returncode == 1
