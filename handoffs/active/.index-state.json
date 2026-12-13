@@ -972,12 +972,12 @@
       "closed_in_file": 54,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 2,
+        "churn_48h": 1,
         "churn_7d": 9,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -986,7 +986,7 @@
           "ticked": 8,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
+        "closed_48h": 1,
         "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -1011,7 +1011,7 @@
             "kind": "ticked",
             "sha": "ef06109d620a0388bd9043f36be08ef8f4207e91",
             "text": "[inference] Post-v12 only (after fdfabc802 v12 promotion): benchmark existing OPT-229 (GGML_CPU_\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-08",
@@ -1140,12 +1140,12 @@
       "closed_in_file": 117,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 2,
+        "churn_48h": 1,
         "churn_7d": 6,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1154,7 +1154,7 @@
           "ticked": 6,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
+        "closed_48h": 1,
         "closed_7d": 6,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -1179,7 +1179,7 @@
             "kind": "ticked",
             "sha": "0176c0c3040d67befe6685bfca74430cff6494d3",
             "text": "[inference] Port the 8-PR HIP-clean upstream `llama-moe-cache` stack (`#29887..#33133`, `#30966`\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-09",
@@ -1772,12 +1772,12 @@
       "closed_in_file": 43,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 4,
+        "churn_48h": 3,
         "churn_7d": 21,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1786,7 +1786,7 @@
           "ticked": 21,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
+        "closed_48h": 3,
         "closed_7d": 21,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -1829,7 +1829,7 @@
             "kind": "ticked",
             "sha": "2cce9b9add1c7d7c72dbf850d73cba6e0d965b04",
             "text": "[inference] Post-v12 only (after fdfabc802 v12 promotion): run a bounded MI210 Q8_0 bs=1 GEMV mi\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-11",
@@ -1985,12 +1985,12 @@
       "closed_in_file": 107,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 12,
+        "churn_48h": 9,
         "churn_7d": 36,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 12,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1999,7 +1999,7 @@
           "ticked": 36,
           "transferred_folded": 0
         },
-        "closed_48h": 12,
+        "closed_48h": 9,
         "closed_7d": 36,
         "followup_48h": 1,
         "followup_7d": 2,
@@ -2623,12 +2623,12 @@
       "closed_in_file": 61,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 6,
+        "churn_48h": 5,
         "churn_7d": 22,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2637,7 +2637,7 @@
           "ticked": 22,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
+        "closed_48h": 5,
         "closed_7d": 22,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -2698,7 +2698,7 @@
             "kind": "ticked",
             "sha": "2c9005fe2e8a8c5ddc6e08574d6b31a4949293e2",
             "text": "[non-inference] Port PR #34170's MUL_MAT_IQ_EXACT regression test (adapted to our test-backend-o\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-10",
