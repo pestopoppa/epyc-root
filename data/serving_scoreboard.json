@@ -2987,18 +2987,18 @@
       "spec": "MTP d=5",
       "workload": "d32k single-stream · 48T-MI",
       "single_stream": {
-        "value": "Short 27.62 · d32k 32.07 · d64k 23.00 · d128k 20.43"
+        "value": "Short 32.55 · d32k 44.46 · d64k 34.06 · d128k 26.77"
       },
       "concurrent": {
         "label": "Measured serving rates",
-        "value": "np=2 (2x24T · cool 2-node) 30.47 sum · np=4 (4x12T · cool 2-node) 25.58 sum"
+        "value": "np=2 (2x24T · cool 2-node) 33.66 sum · np=4 (4x12T · cool 2-node) 34.70 sum"
       },
       "unit": "tok/s",
       "gain_display": "v13.1 receipt verified",
-      "prefill_display": "393.3 t/s (d32k)",
+      "prefill_display": "414.6 t/s (d32k)",
       "memory_display": "48T-MI (Nodes 2+3) · DDR5-5600",
-      "public_summary": "32.07 t/s at d32k. MTP d=5.",
-      "notes": "production-consolidated-v13.1 (b50185a54, b11518). Committed EIR receipts: 5879a1b058a1d8ce67941e66f95ca9c42dc15f8d:data/cpu-showcase-matrix/CPU-SHOWCASE-MATRIX-v13-cpu-qwen38-flash-next-48T-MI.json. Caveat: production-consolidated-v13 (940a961bf, b11517). Cool 48T Nodes 2+3 multi-instance envelope (1x48T / 2x24T / 4x12T) replaces the prior 96T full-socket run, which the operator reported as DIMMA-F thermally throttled; cells below the prior 96T values reflect the halved thread budget.",
+      "public_summary": "44.46 t/s at d32k. MTP d=5.",
+      "notes": "production-consolidated-v13.1 (b50185a54, b11518). Committed EIR receipts: feaa2357dc9df5bf440baa9ba04ed2effe0a0984:data/cpu-showcase-matrix/CPU-SHOWCASE-MATRIX-v13-cpu-qwen38-flash-next-48T-MI.json. Caveat: production-consolidated-v13 (940a961bf, b11517). Cool 48T Nodes 2+3 multi-instance envelope (1x48T / 2x24T / 4x12T) replaces the prior 96T full-socket run, which the operator reported as DIMMA-F thermally throttled; cells below the prior 96T values reflect the halved thread budget.",
       "ctx_np_matrix": {
         "row_axis": "Concurrency (np)",
         "col_axis": "Active Context Depth",
@@ -3014,23 +3014,23 @@
             "row": "np=1 (1x48T · cool 2-node)",
             "cells": [
               {
-                "num": 27.62,
-                "value": "27.62 t/s",
+                "num": 32.55,
+                "value": "32.55 t/s",
                 "sub": "48T-MI · MTP d=5 · Short"
               },
               {
-                "num": 32.07,
-                "value": "32.07 t/s",
+                "num": 44.46,
+                "value": "44.46 t/s",
                 "sub": "48T-MI · MTP d=5 · d32k"
               },
               {
-                "num": 23.0,
-                "value": "23.00 t/s",
+                "num": 34.06,
+                "value": "34.06 t/s",
                 "sub": "48T-MI · MTP d=5 · d64k"
               },
               {
-                "num": 20.43,
-                "value": "20.43 t/s",
+                "num": 26.77,
+                "value": "26.77 t/s",
                 "sub": "48T-MI · MTP d=5 · d128k"
               }
             ]
@@ -3039,23 +3039,23 @@
             "row": "np=2 (2x24T · cool 2-node)",
             "cells": [
               {
-                "num": 39.02,
-                "value": "39.02 t/s",
+                "num": 35.67,
+                "value": "35.67 t/s",
                 "sub": "48T-MI · MTP d=5 · Short"
               },
               {
-                "num": 30.47,
-                "value": "30.47 t/s",
+                "num": 33.66,
+                "value": "33.66 t/s",
                 "sub": "48T-MI · MTP d=5 · d32k"
               },
               {
-                "num": 33.21,
-                "value": "33.21 t/s",
+                "num": 35.49,
+                "value": "35.49 t/s",
                 "sub": "48T-MI · MTP d=5 · d64k"
               },
               {
-                "num": 26.59,
-                "value": "26.59 t/s",
+                "num": 32.53,
+                "value": "32.53 t/s",
                 "sub": "48T-MI · MTP d=5 · d128k"
               }
             ]
@@ -3064,23 +3064,23 @@
             "row": "np=4 (4x12T · cool 2-node)",
             "cells": [
               {
-                "num": 30.13,
-                "value": "30.13 t/s",
+                "num": 40.88,
+                "value": "40.88 t/s",
                 "sub": "48T-MI · MTP d=5 · Short"
               },
               {
-                "num": 25.58,
-                "value": "25.58 t/s",
+                "num": 34.7,
+                "value": "34.70 t/s",
                 "sub": "48T-MI · MTP d=5 · d32k"
               },
               {
-                "num": 28.3,
-                "value": "28.30 t/s",
+                "num": 41.42,
+                "value": "41.42 t/s",
                 "sub": "48T-MI · MTP d=5 · d64k"
               },
               {
-                "num": 24.5,
-                "value": "24.50 t/s",
+                "num": 38.32,
+                "value": "38.32 t/s",
                 "sub": "48T-MI · MTP d=5 · d128k"
               }
             ]
@@ -3088,19 +3088,19 @@
         ],
         "prefill_by_col": [
           {
-            "num": 431.35,
+            "num": 457.73,
             "sub": "Short receipt prefill"
           },
           {
-            "num": 393.27,
+            "num": 414.59,
             "sub": "d32k receipt prefill"
           },
           {
-            "num": 339.09,
+            "num": 348.84,
             "sub": "d64k receipt prefill"
           },
           {
-            "num": 303.12,
+            "num": 310.7,
             "sub": "d128k receipt prefill"
           }
         ]
@@ -3108,23 +3108,23 @@
       "depth_points": [
         {
           "label": "np=1 (1x48T · cool 2-node) Short",
-          "value": "27.62 t/s"
+          "value": "32.55 t/s"
         },
         {
           "label": "np=1 (1x48T · cool 2-node) d32k",
-          "value": "32.07 t/s"
+          "value": "44.46 t/s"
         },
         {
           "label": "np=1 (1x48T · cool 2-node) d64k",
-          "value": "23.00 t/s"
+          "value": "34.06 t/s"
         },
         {
           "label": "np=1 (1x48T · cool 2-node) d128k",
-          "value": "20.43 t/s"
+          "value": "26.77 t/s"
         }
       ],
       "legacy_catalog_id": "v10-flash-next-mmlu-pro",
-      "headline_value": "32.07 t/s",
+      "headline_value": "44.46 t/s",
       "headline_unit": "np=1 (1x48T · cool 2-node) · d32k",
       "preview_np1": "32.07 t/s",
       "preview_np4": "25.58 t/s",

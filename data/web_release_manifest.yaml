@@ -239,7 +239,7 @@ cards:
   - d128k
   receipts:
   - path: data/cpu-showcase-matrix/CPU-SHOWCASE-MATRIX-v13-cpu-qwen38-flash-next-48T-MI.json
-    sha: 5879a1b058a1d8ce67941e66f95ca9c42dc15f8d
+    sha: feaa2357dc9df5bf440baa9ba04ed2effe0a0984
     rows:
       np=1 (1x48T · cool 2-node): 1
       np=2 (2x24T · cool 2-node): 2
