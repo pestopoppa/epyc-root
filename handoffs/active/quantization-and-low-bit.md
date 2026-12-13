@@ -495,3 +495,5 @@
 ### Dec 12, 2026 Morning Brief — Monitors & Declines (`intake-3923..3926, 3929, 3967`, Stage 4, zero checkboxes)
 - **M4 (`llama.cpp #34392` & `GPTQModel #7977/#7966`):** Monitor-only (no hot BF16 short-K tensors in our `Q4_K_M`/`Q8_0`/`IQ4_XS`/`MXFP4` serving stack; no local GPTQ Torch consumer; `#7977` contains an all-False unused-triangle unit-test defect).
 - **K2 (`NanoQuant` declined, `intake-3923, 3924`):** Binary-weight/float-activation does not reduce to AVX-512 popcount (`d04`), sub-1-bit lags IQ3/IQ4, and repo carries unsafe `weights_only=False` fallback.
+### Dec 13, 2026 Morning Brief — Closures (`intake-3987`, `3996`, Stage 4, zero checkboxes)
+- **K1 (`ExLlamaV3 v1.7.3` `intake-3987`):** Clarified that `v1.7.3`'s "n-gram embeddings" are an EXL3 trellis-coded embedding table (`ngram_codec/embedding.py`), not an n-gram cache; retain as reference for `INF-80` EXL3 embedding-table handling. Sysmem PCIe QSA/DSA offload declined (`~60x` slower than MI210 `1.95M` HBM-resident QSA).

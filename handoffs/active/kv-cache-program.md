@@ -518,6 +518,9 @@ orchestrator prefix-cache rows), [`agentic-serving-harness-fixes.md`](harness-pr
     - **Live `4×80k` prefill recovery:** `slot 0` (`0` parked) `868.98 → 847.58 t/s`, **`slot 1` (`1` parked) `542.22 → 804.00 t/s` (`+48.3%` / `1.483×`)**, **`slot 2` (`2` parked) `540.04 → 806.82 t/s` (`+49.4%` / `1.494×`)**, **`slot 3` (`3` parked) `529.98 → 801.33 t/s` (`+51.2%` / `1.512×`)** — total `4×80k` wave time `537.5s → 392.1s` (**saved `145.4s`, `+37.1%` faster wave / `+49.6%` on parked slots**); `4×16k` `slot 1` `1051.8 → 1146.0 t/s` (`+9.0%`).
     - **`rocprofv3` (`4×80k` `CK=1`):** dense fallback (`flash_attn_ext_f16` + `convert_live_q8_0` + `mask_to_KV_live`) dropped from **`52.92%` → `0.000%`**, `ck_tile::FmhaFwdKernel` = `23.06%` (`10,000` calls), row gather + Q8_0 convert overhead only `0.56% + 0.72% = 1.28%`. Ready to fold into unified `v13` candidate.
       · gate: KPF-42        · inputs: `data/s1-dec11-intake-20261211/kpf42_prefill_dense_share_20261211.json`
+- [ ] **KPF-FIRSTUSER-CKPT-REPLAY-1** [inference] Replay an np=8 shared-system-prompt two-wave workload on v13.1 server-context.cpp counting cache_n prefix misses (PR #34490 test shape); if misses reproduce, port first-user checkpoint exemption and pre-batch n_tokens_start near_prompt_end check around our KPF-15/kv_reorder junction and verify 5/5 prefix hits with zero regression.
+      · done when: np=8 two-wave replay receipt reports baseline cache_n misses; if >0, patched v13.1 passes 5/5 wave-2 shared-prefix hits + KPF unit tests without regression.
+      · gate: none        · inputs: `research/deep-dives/intake-20261213-dec13/d03-llamacpp-runtime-and-exllamav3.md`
 
 ## Track: heterogeneous-slot-fabric-residency
 
@@ -861,6 +864,9 @@ orchestrator prefix-cache rows), [`agentic-serving-harness-fixes.md`](harness-pr
       · done when: JSON receipt reconciles exact GDN state byte accounting, verifies speculative-rollback exclusion, and reports A/A + value-axis INT8 vs FP32 full-vocab KLD (<= 0.005 gate) and 8k post-restore per-head drift with GO/DROP verdict.
       · gate: none        · inputs: `research/deep-dives/intake-20261207-dec7/d07-statetier-leapquant-histate.md` `research/deep-dives/intake-20261207-dec7/w2d-stepquant-damp.md` `research/deep-dives/intake-20261207-dec7/w3a-deltalog-sparsegdn-quant-recurrent.md`
       · evidence: ✅ 2026-12-07 DONE — Verdict: **DROP resting INT8 GDN checkpoint compression** (FAIL ≤0.005 KLD gate); running and resting GDN state stay FP32 (K5). EIR `98bd52e7d` (`data/cpu_v12_unified/2026-12-07_gdn_resting_state_int8_kld_audit_1.json`). A/A control max KLD `0.0e+00` (100% bit-exact). Single resting INT8 restore full-vocab KLD: max `0.145055`, mean `0.0124233` (reverse max `0.141525`, mean `0.0127006`), max |dlogit| `4.56`, top-1 `100%`; KLD still `0.0757` at pos 5119. Checkpoint bytes raw `80602356` vs INT8 `33924156` (`2.376x`). Decay half-lives span `0.007` to `3.62M` tokens (median `20.8`). K5 rollback-slot guard (`28221f0e8`) retained as defense-in-depth. BF16 resting-state follow-up (EIR `c1781af90`, `2026-12-07_gdn_resting_state_bf16_kld_audit_1.json`): **ALSO FAIL/DROP** (`80.6->49.2 MB` 1.64x; A/A max KLD `0.0`; BF16 max KLD **`0.1590`** at pos 64 [31.8x over 0.005 gate], mean `0.01203`, max |dlogit| `2.84`, still `0.0380` at pos 5119 -> 7-bit mantissa insufficient; both running & resting GDN state stay FP32).
+- [ ] **QSA-BOUNDED-REPOOL-1** [inference] Port PR #34480 bounded indexer re-pool after sequence remove/copy/restore onto v13.1 QSA (preserving idxk cache, stream isolation, and ordering), audit non-QSA row-list FA scratch reservation bytes with quantized/asymmetric KV, and add boundary unit/parity tests for 1/all/empty selected rows, chunk tails, and forced edit/re-pool equivalence.
+      · done when: Bounded re-pool patch and 1/all/empty + chunk-tail + forced edit/re-pool tests pass on CPU and MI210 with idxk cache parity and non-QSA scratch reservation audit filed.
+      · gate: none        · inputs: `research/deep-dives/intake-20261213-dec13/d02-llamacpp-kernel-prs.md`
 
 ### Unified KV (`--kv-unified`) stack rollout and shared-pool serving
   - [ ] **M-3b — resolve depth 4 vs 8 at production context.** [non-inference] Let organic depth-4 traffic accrue to ~175 · done when: ~175 depth-4 requests accrued and the depth 4 vs 8 decision is recorded [owner: S3]
@@ -1100,3 +1106,5 @@ orchestrator prefix-cache rows), [`agentic-serving-harness-fixes.md`](harness-pr
 
 ### Dec 12, 2026 Morning Brief — Monitors (`intake-3930, 3970`, Stage 4, zero checkboxes)
 - **M2 (`Flash-GDN2` & `FlashQLA`):** Monitor-only (`Qwen4` serves GDN1, not GDN2; local `gdn_ch_scan` already yields ~256 blocks across 104 MI210 CUs; `FlashQLA` reintroduces `1/gamma` avoided by `C8-6`). Reopen only if a GDN2 checkpoint arrives or profiling shows GDN scan `>15%` of TTFT.
+### Dec 13, 2026 Morning Brief — Monitors (`intake-3986`, Stage 4, zero checkboxes)
+- **M4 (`llama.cpp#34490` eviction follow-up):** Track reviewer's follow-up ensuring `make-room` eviction preserves the oldest system-prompt checkpoint under small `--ctx-checkpoints` once `KPF-FIRSTUSER-CKPT-REPLAY-1` settles wave-2 prefix hits.

@@ -218,6 +218,9 @@ coherent, 0 degenerate; skills a clean post-purge slate. Remaining items are fol
 - [x] **REPL-EMB-LIMIT-RRF-CONTROL-1** [non-inference] Add a LIMIT-small (46 documents, all pairs) plus synonym-variant control cell to the REPL-EMB evaluation suite comparing BM25, EG2@256, EG2@768, RRF(BM25+EG2, RRF_K=60), and +reranker, verifying that RRF does not demote BM25-only hits relative to BM25 alone and slicing recall by lexical-overlap vs paraphrase. ✅ 2026-12-10 PASS (epyc-orchestrator@8739e2cc; 46-doc LIMIT-small+synonym cell; RRF_K=60 demotes 424/2070 BM25 hits at 256d, 137/2070 at 768d; CPU GTE-ModernColBERT lowered recall@2 0.926->0.821; 7 pytest + ruff PASS) [no-belief: offline-eval-control]
       · done when: LIMIT-small + synonym control cell runs cleanly in REPL-EMB eval emitting recall@k sliced by lexical-overlap vs paraphrase across BM25, EG2@256, EG2@768, RRF, and +reranker with RRF demotion assertion checked.
       · gate: none        · inputs: `research/deep-dives/intake-20261210-dec10/d10-limit-fastsh-monitor-familiar-ideogram.md`
+- [ ] **MEM-BM25F-FIELD-WEIGHT-SCREEN-1** [non-inference] Add an offline BM25F field-weighting arm (weighting aliases/title/answers above body) to the existing REPL raw-log FTS5+dense+RRF retrieval eval on frozen held-out queries (GO >=+2% MRR/Recall@5 with zero latency regression, else DROP; no MCP/dream component adoption).
+      · done when: Offline held-out REPL retrieval eval receipt compares incumbent FTS5+dense+RRF vs BM25F field-weighted arm with pytest + ruff clean and GO/DROP verdict.
+      · gate: none        · inputs: `research/deep-dives/intake-20261213-dec13/d07-drex-max-and-memory-bridge.md`
 
 ### REPL Session Memory — Maturity Deltas
   - [ ] **D-c1** D-c1 — **Measure from real workloads, not a synthetic arm.** Instrument resumed sessions to

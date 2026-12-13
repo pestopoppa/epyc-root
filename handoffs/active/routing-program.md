@@ -674,3 +674,6 @@
 *Operator-approved 2026-12-06 via [`research/deep-dives/intake-20261206-dec6/stage3-plan.md`](../../research/deep-dives/intake-20261206-dec6/stage3-plan.md) (combined Dec 5 + Dec 6 intake, intake-3513..3627) — durable prose only: no checkbox and no index next action. Reopen an item only when its trigger fires, as a new box through the normal path.*
 
 - **M7 (`monitor`):** Remaining-step-aware queue ordering. *Trigger / Conditions:* Orchestrator traffic showing sustained queueing beyond the slot count. *Why no task now:* At np<=8 decode latency dominates; no queue exists to reorder.
+### Dec 13, 2026 Morning Brief — Monitors & Closures (`intake-3999..4001`, Stage 4, zero checkboxes)
+- **M2 (`Drex Max v2` `intake-4000` folded into `Bison-1` `intake-3174` monitor):** Verified DeepInfra card confirms 27B hybrid Qwen3.8-27B backbone (`48` GDN + `16` non-causal full-attn + `255`-way readout head), USD 0.06/1M, API-only FP4 (unrunnable on MI210 CDNA2); `nace.ai` blog (`intake-3999`) hit HTTP 429 Vercel Security Checkpoint and stays `stage1-unverified`; promoter Heatmap claims (`intake-4001`) declined. Reopen only if open non-FP4 weights land or the native `/v1/systemone` readout-head gate fires.
+- **K1 (Calibration metric):** Retain Brier/ECE calibration as the comparator metric for the MemRL escalation gate without adopting Drex as a router.

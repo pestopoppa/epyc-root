@@ -298,6 +298,12 @@
       · done when: Paired feasibility JSON reports exact greedy agreement (0 diffs), lm_head latency delta, and PLE placement PCIe/DRAM latency on MI210 + Zen 5 with GO/DROP verdict.
       · gate: none        · inputs: `research/deep-dives/intake-20261208-dec8/d02-qwen4fast-playbook.md`
       · stop rule: Stop-on-answer after smoke timing + greedy-identity check across 3 placements; stop-on-futility if Cauchy-Schwarz pruning yields <2% step saving or any greedy mismatch.
+- [ ] **MOE-TOKEN-ALPHA-MI210-FUSION-SCREEN-1** [inference] Verify HIP topk-moe fusion still fires on MI210 gfx90a at r==k_train (zero regression OFF) and with LLAMA_MOE_TOKEN_ALPHA_KTRAIN ON, and run a bounded B=1/B=4 tg128 and KLD screen across k in {4,6,8,12,16} on Qwen4-35B-A3B-Q4_K_M.
+      · done when: MI210 rocprofv3 fusion check confirms zero topk-moe fusion regression when OFF and paired ABBA receipt logs tg128 and KLD across k in {4,6,8,12,16} with GO/DROP verdict.
+      · gate: none        · inputs: `research/deep-dives/intake-20261213-dec13/d01-watch-your-norms-token-alpha.md`
+- [ ] **HIP-TABLE16-IQ4XS-CONVERT-1** [inference] Port upstream PR #34534 packed table16 lookups to v13.1 ggml/src/ggml-cuda/convert.cu (IQ4_NL/IQ4_XS/MXFP4) and getrows.cu (IQ4_NL, preserving unaligned-safe loads and BF16 fallback), verify test-backend-ops bit-exactness, rocprofv3 VGPR/load counts, and paired MI210 ABBA pp512/get_rows (GO >=2% with 0 spills, else DROP).
+      · done when: Patch passes test-backend-ops bit-exactness on gfx90a with 0 spills and paired MI210 ABBA receipt records VGPR/load delta and pp512/get_rows speedup with GO/DROP verdict.
+      · gate: none        · inputs: `research/deep-dives/intake-20261213-dec13/d02-llamacpp-kernel-prs.md`
 
 ## Track: cpu-fused-decoder-blocks
 

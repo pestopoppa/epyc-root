@@ -373,6 +373,9 @@
       · done when: Controlled memory-eval matrix validator and unit tests pass (rejecting unmatched embedders, omitted verbatim-RAG arms, missing failure denominators, or pooled cross-judge scores) with 0 ruff errors.
       · gate: none        · inputs: `research/deep-dives/intake-20261209-dec9/d07-context-bookmarking-flashmem-qcfuse.md` `research/deep-dives/intake-20261209-dec9/w2d-kv-recomp-and-memory-bench.md`
       · tier: terra
+- [ ] **EVL-SKILL-TRIGGER-AND-REGRESSION-1** [non-inference] Build a skill-trigger eval harness for .claude/skills (starting with research-intake: frozen CSV of explicit/implicit/contextual/negative prompts scored from captured session traces reporting FP/FN rates after verifying headless trace skill visibility) plus a deterministic failure-trace-to-regression-case promotion helper appending failed REPL/skill trace SHAs and checks to a frozen regression CSV.
+      · done when: Headless trace visibility verified, skill-trigger CSV + scorer passes targeted pytest reporting FP/FN on synthetic/captured traces, and failure-trace regression promotion CLI + tests pass ruff clean.
+      · gate: none        · inputs: `research/deep-dives/intake-20261213-dec13/d08-openai-eval-guides.md`
 
 ### Scoring Infrastructure Standardization + Tool-Use Eval Harness
 - [x] **1c-fix (PRODUCTION-TOUCHING, GATED — scoped by the audit).** (a) Vendor the canonical `answer_scoring`
@@ -467,3 +470,5 @@
 ### Dec 9, 2026 Morning Brief — Closures (`intake-3757..intake-3814`, zero checkboxes)
 - **K5 (Compositional Skill Routing closure, `intake-3793`):** Declined — off-target decomposition pilot evaluated only with mock executors (`34.2%` category recall) and no live tool-execution benchmark (`research/deep-dives/intake-20261209-dec9/d08-rlvr-evoskill-trsi.md`).
 - **K6 (Hy-MT3, Theta, iKey, & WSL survey/list closure, `intake-3776..3784`):** Knowledge-only / declined for EPYC server stack — `Hy-MT3-1.8B-GGUF` (`intake-3778`) noted only as an optional phone-side translation candidate for `graphene-root` (zero server task); Theta (`3779..3780`), iKey (`3781..3782`), and WSL survey (`3783`) retained as knowledge-only references (`Awesome-WSL` `3784` bibliography `not_applicable`) (`research/deep-dives/intake-20261209-dec9/d09-hymt3-theta-ikey-wsl.md`).
+### Dec 13, 2026 Morning Brief — Monitors & Closures (`intake-4003..4005`, Stage 4, zero checkboxes)
+- **M4 (OpenAI eval guides follow-ons):** Hold deterministic skill process/efficiency checks (`D08-A2`) and judge length/verbosity-bias paired audit (`D08-A4`) behind `EVL-SKILL-TRIGGER-AND-REGRESSION-1` completing; generic EDD/judge-calibration (`D08-A5`, already covered) and Codex-specific harness (`D08-A6`) declined.
