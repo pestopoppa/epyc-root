@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-13T14:53:44Z",
-  "head_sha": "8b09dfc357b724bf4a0f875fb29f3646e7534e6d",
+  "generated_at": "2026-12-13T15:04:25Z",
+  "head_sha": "71943540763edcc494db8a484e1d7bcbdf850e79",
   "inflow_summary": {
-    "churn_48h": 43,
-    "churn_7d": 287,
+    "churn_48h": 44,
+    "churn_7d": 288,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 43,
+      "ticked": 44,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 22,
-      "ticked": 259,
+      "ticked": 260,
       "transferred_folded": 6
     },
-    "closed_48h": 43,
-    "closed_7d": 259,
+    "closed_48h": 44,
+    "closed_7d": 260,
     "followup_48h": 1,
     "followup_7d": 5,
     "intake_48h": 38,
@@ -1196,8 +1196,8 @@
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
-        "dep_blocked": 13,
-        "inference_gated": 8,
+        "dep_blocked": 14,
+        "inference_gated": 7,
         "operator_gated": 4
       },
       "guarded": 0,
@@ -1375,7 +1375,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
@@ -1394,22 +1394,22 @@
       "handoff": "kernel-champion-and-promotion.md",
       "id": "INF-65",
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 21,
+        "churn_48h": 4,
+        "churn_7d": 22,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 21,
+          "ticked": 22,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 21,
+        "closed_48h": 4,
+        "closed_7d": 22,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 5,
@@ -1417,6 +1417,15 @@
         "open_followup_backed": 7,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-13",
+            "dest": null,
+            "id": "HIP-TABLE16-IQ4XS-CONVERT-1",
+            "kind": "ticked",
+            "sha": "71943540763edcc494db8a484e1d7bcbdf850e79",
+            "text": "[inference] Port upstream PR #34534 packed table16 lookups to v13.1 ggml/src/ggml-cuda/convert.c\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-12",
             "dest": null,
@@ -1479,15 +1488,6 @@
             "sha": "20edede39fc8ce5f82b2eb3c36939bc14426a0e4",
             "text": "[inference] Measure paired short (24-128 tok) vs long-horizon (2,048+ tok) mean/max KLD on MI210\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "dee4f11311373168b7e9d6cc6be7f73ab37f223e",
-            "text": "C8-HEADROOM-PROFILER-DISTINCT-BYTES \u2014 make the CPU profiler count distinct expert bytes, not log\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -1542,7 +1542,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-12",
+      "last_advanced": "2026-12-13",
       "next_action": "champion/llama-cpp@184b8c93f; advance Wave 33/39 v12 candidates & Dec 7 Qwen4/HIP checks",
       "open": 9,
       "priority": 1.0,

@@ -1786,22 +1786,22 @@
       "closed_in_file": 44,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 21,
+        "churn_48h": 4,
+        "churn_7d": 22,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 21,
+          "ticked": 22,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 21,
+        "closed_48h": 4,
+        "closed_7d": 22,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 5,
@@ -1809,6 +1809,15 @@
         "open_followup_backed": 7,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-13",
+            "dest": null,
+            "id": "HIP-TABLE16-IQ4XS-CONVERT-1",
+            "kind": "ticked",
+            "sha": "71943540763edcc494db8a484e1d7bcbdf850e79",
+            "text": "[inference] Port upstream PR #34534 packed table16 lookups to v13.1 ggml/src/ggml-cuda/convert.c\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-12",
             "dest": null,
@@ -1871,15 +1880,6 @@
             "sha": "20edede39fc8ce5f82b2eb3c36939bc14426a0e4",
             "text": "[inference] Measure paired short (24-128 tok) vs long-horizon (2,048+ tok) mean/max KLD on MI210\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "dee4f11311373168b7e9d6cc6be7f73ab37f223e",
-            "text": "C8-HEADROOM-PROFILER-DISTINCT-BYTES \u2014 make the CPU profiler count distinct expert bytes, not log\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -1934,7 +1934,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-12",
+      "last_advanced": "2026-12-13",
       "open": 9,
       "owner_index": "inference-research-index.md",
       "prune": {
