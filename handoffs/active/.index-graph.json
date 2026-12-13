@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-13T21:34:26Z",
-  "head_sha": "5af47af559186f3471fa8d66480a0db66f5a84cc",
+  "generated_at": "2026-12-13T22:34:44Z",
+  "head_sha": "1574e67b6a33ba41f3fedf6a8124d1ab5cbd5f54",
   "inflow_summary": {
-    "churn_48h": 37,
-    "churn_7d": 283,
+    "churn_48h": 36,
+    "churn_7d": 278,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 37,
+      "ticked": 36,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 22,
-      "ticked": 255,
+      "ticked": 250,
       "transferred_folded": 6
     },
-    "closed_48h": 37,
-    "closed_7d": 255,
+    "closed_48h": 36,
+    "closed_7d": 250,
     "followup_48h": 0,
     "followup_7d": 5,
     "intake_48h": 28,
@@ -974,7 +974,7 @@
       "id": "INF-50",
       "inflow": {
         "churn_48h": 2,
-        "churn_7d": 34,
+        "churn_7d": 31,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -984,11 +984,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 6,
-          "ticked": 23,
+          "ticked": 20,
           "transferred_folded": 5
         },
         "closed_48h": 2,
-        "closed_7d": 23,
+        "closed_7d": 20,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 3,
@@ -1375,7 +1375,7 @@
       "id": "INF-65",
       "inflow": {
         "churn_48h": 3,
-        "churn_7d": 20,
+        "churn_7d": 19,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1385,11 +1385,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 20,
+          "ticked": 19,
           "transferred_folded": 0
         },
         "closed_48h": 3,
-        "closed_7d": 20,
+        "closed_7d": 19,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
@@ -2257,7 +2257,7 @@
       "id": "INF-82",
       "inflow": {
         "churn_48h": 2,
-        "churn_7d": 12,
+        "churn_7d": 11,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2267,11 +2267,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 12,
+          "ticked": 11,
           "transferred_folded": 0
         },
         "closed_48h": 2,
-        "closed_7d": 12,
+        "closed_7d": 11,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -3849,12 +3849,12 @@
       "handoff": "kv-cache-program.md",
       "id": "RTG-58",
       "inflow": {
-        "churn_48h": 5,
+        "churn_48h": 4,
         "churn_7d": 37,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3863,7 +3863,7 @@
           "ticked": 37,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
+        "closed_48h": 4,
         "closed_7d": 37,
         "followup_48h": 0,
         "followup_7d": 2,
@@ -3915,7 +3915,7 @@
             "kind": "ticked",
             "sha": "b1f6c94f140d3f7b1e4aa2bf0de82bbb65e4f8b0",
             "text": "[inference] Compare isolated C22 idle-cache recovery with the incumbent on the 27B MI210 unified\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-11",
