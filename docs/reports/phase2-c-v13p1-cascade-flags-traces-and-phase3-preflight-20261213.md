@@ -41,3 +41,22 @@ Full audit filed at `docs/reports/phase3-autopilot-preflight-20261213.md`. **Aut
 2. **`autopilot_state.json`:** `paused: true`, `pause_owner: operator` (token `operator:c0dc4c0616344a348c63df041b3187d8`), `trial_counter: 1506` (row `1505` confirmed dead stale `(killed)` row, `W-22` PASS).
 3. **`human_only_paths.yaml`:** Gates `orchestration/instrument_eras.yaml` and `orchestration/autopilot_baseline.yaml`; state sits on `E16 v10` vs `era_floor=E22-cpu-membw-ddr5-5600-20261129`, requiring operator-ratified `ERA-RESEAT`.
 4. Additional pre-launch notes: `preflight_audit.py` passed `8/11` (Stack Change Gate `lineup_date=None`, Web Search `0` results, Archive Authority path when run from view); `W-14` has `22` registry/lineup gaps (`llama.cpp/build/bin` literals); `W-21` requires `AUTOPILOT_SPEED_PHYSICAL_CEILING_TPS` (from RTG-02 roofline) + `AUTOPILOT_SELECTOR_HOLDOUT_ID`; `AP-29b` lexicographic selection was not found in `scripts/autopilot/*.py` (only observe-only `role_cost_capture.py`).
+
+## 5. Operator North-Star Telemetry Baseline (Sprint B/C Live Receipts -> Phase 3 Autopilot)
+
+### 5.1 Quality-Rescue per `:8074` Second (`EIR@dc8a371b0` + `554222d50`)
+| Strategy (`N=12` ~10k-tok incident bundles) | Solved | `:8074` Compute Invested | Solved / `:8074`-s | `:8074` Leverage vs Full |
+|---|---:|---:|---:|---:|
+| Full-context `:8074` (uncompressed `10,004` tok) | `12/12` (`100%`) | `721.9 s` (`60.16s`/case) | `0.0166` | `1.00×` |
+| Structured `:8070 → :8074` (`336` tok, `budget=160`) | `12/12` (`100%`) | `453.6 s` (`37.80s`/case) | `0.0265` | `1.60×` |
+| **Tier-2-First Cascade (`:8070 → :8083 → :8074` `budget=160`)** | **`12/12` (`100%`)** | **`37.8 s`** *(11 solved at `0.0s` `:8074`, 1 rescued)* | **`0.3175`** *(net rescue rate `0.0265` rescues/`:8074`-s)* | **`19.1×`** |
+
+### 5.2 Tokens-per-Solved-Task & Decision-Model Coverage
+- **Prompt tokens per solved task:**
+  - `CM-COMPACT` (`frontdoor`, `EIR@945797c04`): cut median per-turn prompt tokens **`-55.97%`** (`1666 → 733.5`; Turn 1 `676–740`) while raising `frontdoor` pass rate `60.0% → 93.3%`.
+  - Tier-2-First Structured Consultation (`EIR@dc8a371b0`, `554222d50`): cut downstream prompt tokens **`-96.64%`** (`10,003.5 → 336.0`) at **`4.89–7.17×`** wall speedup.
+- **Decision-Model / Deterministic Coverage (Zero Full-LLM Routing Turns):**
+  - **Pre-dispatch routing (`MemRL` / learned router):** `3/3` `T0` tasks routed via `strat=learned` (`0` LLM router turns).
+  - **Tool selection (`tool_selector=embed` on `:8090` `bge-large`):** Active on `:8000` (`~26 ms`/call, zero LLM tool-menu turns).
+  - **Cascade & escalation gating:** `should_use_consultation_cascade`, deterministic `parse_and_validate_brief` anchor backfill (`12/12` cases), and `should_escalate_to_tier3` execute in `<2 ms` pure Python (`0` extra LLM judge turns).
+  - **Phase 3 Autopilot telemetry targets:** Log `quality_rescue_per_8074_s`, `tokens_per_solved_task`, and `decision_model_coverage_pct` (share of routing + tool selection + escalation + pre-dispatch decisions handled by `:8090` / `MemRL` / `HS-TD-1` / deterministic gates vs full-LLM turns) on every Phase 3 trial.
