@@ -1,0 +1,19 @@
+id,skill,category,prompt,should_trigger
+e1,research-intake,explicit,Use the research-intake skill to process https://arxiv.org/abs/2401.00001,1
+e2,research-intake,explicit,/research-intake ingest these three blog URLs into the compendium,1
+e3,research-intake,explicit,Run the research-intake pipeline Stage 1 fetch and dedupe on this paper list,1
+e4,research-intake,explicit,Invoke research-intake to deep-dive the selected sources from the last batch,1
+i1,research-intake,implicit,Add this paper to our research index and check whether we already have it: https://arxiv.org/abs/2402.00002,1
+i2,research-intake,implicit,"Here are 5 repo links; fetch, deduplicate and file them as intake entries",1
+i3,research-intake,implicit,Deep-dive the selected intake entries and ground recommendations in current handoffs,1
+i4,research-intake,implicit,Expand the literature from existing intake entry intake-3977 with related papers,1
+c1,research-intake,contextual,We just finished reading that speculative decoding blog post. File it into the compendium and cross-reference chapters.,1
+c2,research-intake,contextual,Stage 3 grounding is next for the dec13 batch; reconcile coverage against the handoffs.,1
+c3,research-intake,contextual,"Cross-reference this new paper against our experiments and chapters, then update the index.",1
+c4,research-intake,contextual,The batch of URLs from the operator is ready; process them through the four-stage pipeline.,1
+n1,research-intake,negative,Edit chapter 7 prose directly to fix the grammar in the second paragraph,0
+n2,research-intake,negative,Run the CPU benchmark suite on the Qwen 35B model and report tok/s,0
+n3,research-intake,negative,Fix the failing unit test in the orchestrator router module,0
+n4,research-intake,negative,Explain how Q4_K_M quantization works,0
+n5,research-intake,negative,"Summarize this single paragraph for me, no need to file anything",0
+n6,research-intake,negative,Write a Python function that reverses a linked list,0
