@@ -118,12 +118,12 @@
       "closed_in_file": 60,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 3,
+        "churn_48h": 2,
         "churn_7d": 12,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -132,11 +132,11 @@
           "ticked": 12,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
+        "closed_48h": 2,
         "closed_7d": 12,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 3,
+        "intake_48h": 2,
         "intake_7d": 9,
         "open_followup_backed": 8,
         "open_intake_backed": 1,
@@ -166,7 +166,7 @@
             "kind": "ticked",
             "sha": "56fdd8e2f23c5056fb8cc2c376fc1ef45ffeba57",
             "text": "[non-inference] Run an offline contract audit of retained AKX receipts and extend CPU/HIP canary\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-08",
@@ -244,7 +244,7 @@
             "title": "[non-inference] Run an offline contract audit of retained AKX receipts and extend CPU/HIP canary\u2026",
             "ts": "2026-12-11T15:46:02+00:00",
             "via": "research(intake): Dec 11 morning brief Stages 1-4 (intak",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-07",
@@ -671,12 +671,12 @@
       "closed": 2,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 2,
+        "churn_48h": 1,
         "churn_7d": 2,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -685,11 +685,11 @@
           "ticked": 2,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
+        "closed_48h": 1,
         "closed_7d": 2,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 3,
+        "intake_48h": 2,
         "intake_7d": 3,
         "open_followup_backed": 5,
         "open_intake_backed": 2,
@@ -710,7 +710,7 @@
             "kind": "ticked",
             "sha": "6e043353121b383abe6d61240926ac3076b8e684",
             "text": "[non-inference] Prepare an opt-in frozen-model logit-distillation loss arm (PiedPiperKV healing \u2026",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -746,7 +746,7 @@
             "title": "[non-inference] Prepare an opt-in frozen-model logit-distillation loss arm (PiedPiperKV healing \u2026",
             "ts": "2026-12-11T15:46:02+00:00",
             "via": "research(intake): Dec 11 morning brief Stages 1-4 (intak",
-            "window_48h": true
+            "window_48h": false
           }
         ]
       },
@@ -1448,12 +1448,12 @@
       "closed_in_file": 38,
       "guarded": 1,
       "inflow": {
-        "churn_48h": 2,
+        "churn_48h": 1,
         "churn_7d": 15,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1462,11 +1462,11 @@
           "ticked": 14,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
+        "closed_48h": 1,
         "closed_7d": 14,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 2,
+        "intake_48h": 1,
         "intake_7d": 9,
         "open_followup_backed": 17,
         "open_intake_backed": 6,
@@ -1487,7 +1487,7 @@
             "kind": "ticked",
             "sha": "56fdd8e2f23c5056fb8cc2c376fc1ef45ffeba57",
             "text": "[non-inference] Harden scripts/autopilot/skill_efficacy_paired_ab.py (@963f0f3c) to close its li\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-10",
@@ -1562,7 +1562,7 @@
             "title": "[non-inference] Harden scripts/autopilot/skill_efficacy_paired_ab.py (@963f0f3c) to close its li\u2026",
             "ts": "2026-12-11T15:46:02+00:00",
             "via": "research(intake): Dec 11 morning brief Stages 1-4 (intak",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-10",
@@ -1615,12 +1615,12 @@
       "closed_in_file": 78,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 4,
+        "churn_48h": 3,
         "churn_7d": 27,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1629,11 +1629,11 @@
           "ticked": 26,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
+        "closed_48h": 3,
         "closed_7d": 26,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 3,
+        "intake_48h": 2,
         "intake_7d": 13,
         "open_followup_backed": 61,
         "open_intake_backed": 14,
@@ -1672,7 +1672,7 @@
             "kind": "ticked",
             "sha": "46d4bde72ecae617e047887714acc5f0acf60f13",
             "text": "[non-inference] Extend epyc-inference-research scripts/benchmark/ufh14_tools1_ab_driver.py (pre-\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-11",
@@ -1741,7 +1741,7 @@
             "title": "[non-inference] Extend epyc-inference-research scripts/benchmark/ufh14_tools1_ab_driver.py (pre-\u2026",
             "ts": "2026-12-11T15:46:02+00:00",
             "via": "research(intake): Dec 11 morning brief Stages 1-4 (intak",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-10",
@@ -1804,7 +1804,7 @@
         "closed_7d": 22,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 5,
+        "intake_48h": 4,
         "intake_7d": 19,
         "open_followup_backed": 7,
         "open_intake_backed": 2,
@@ -1930,7 +1930,7 @@
             "title": "[inference] On MI210 (v12 fdfabc802 and s1-v13-unified), run 5 identical greedy requests (200 to\u2026",
             "ts": "2026-12-11T15:46:02+00:00",
             "via": "research(intake): Dec 11 morning brief Stages 1-4 (intak",
-            "window_48h": true
+            "window_48h": false
           }
         ]
       },
@@ -2017,7 +2017,7 @@
         "closed_7d": 38,
         "followup_48h": 1,
         "followup_7d": 2,
-        "intake_48h": 4,
+        "intake_48h": 2,
         "intake_7d": 11,
         "open_followup_backed": 14,
         "open_intake_backed": 7,
@@ -2141,7 +2141,7 @@
             "title": "[non-inference] On an experimental CPU branch off fdfabc802, relax ggml_cpu_qsa_mask_elide_setup\u2026",
             "ts": "2026-12-11T15:46:02+00:00",
             "via": "research(intake): Dec 11 morning brief Stages 1-4 (intak",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-11",
@@ -2150,7 +2150,7 @@
             "title": "[inference] Under KPF-42 on MI210 v12 (Qwen3.8-27B Q8_0, q8_0 KV, unified, np=4, 4x16k and 4x80k\u2026",
             "ts": "2026-12-11T15:46:02+00:00",
             "via": "research(intake): Dec 11 morning brief Stages 1-4 (intak",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-10",
@@ -2203,7 +2203,7 @@
         "closed_7d": 16,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 3,
+        "intake_48h": 2,
         "intake_7d": 12,
         "open_followup_backed": 22,
         "open_intake_backed": 3,
@@ -2310,7 +2310,7 @@
             "title": "[non-inference] Run two zero-training offline screens on existing saved Qwen3.8-27B/Qwen4 Q/K/V \u2026",
             "ts": "2026-12-11T15:46:02+00:00",
             "via": "research(intake): Dec 11 morning brief Stages 1-4 (intak",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-10",
@@ -2475,7 +2475,7 @@
         "closed_7d": 9,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 1,
+        "intake_48h": 0,
         "intake_7d": 3,
         "open_followup_backed": 19,
         "open_intake_backed": 10,
@@ -2564,7 +2564,7 @@
             "title": "[inference] Run a two-stage zero-training GDN time-step-bias probe testing intake-3880's overtur\u2026",
             "ts": "2026-12-11T15:46:02+00:00",
             "via": "research(intake): Dec 11 morning brief Stages 1-4 (intak",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-06",
@@ -3351,12 +3351,12 @@
       "closed_in_file": 20,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 2,
+        "churn_48h": 1,
         "churn_7d": 5,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3365,11 +3365,11 @@
           "ticked": 5,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
+        "closed_48h": 1,
         "closed_7d": 5,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 1,
+        "intake_48h": 0,
         "intake_7d": 1,
         "open_followup_backed": 17,
         "open_intake_backed": 1,
@@ -3390,7 +3390,7 @@
             "kind": "ticked",
             "sha": "56fdd8e2f23c5056fb8cc2c376fc1ef45ffeba57",
             "text": "[non-inference] Harden GGUF supply-chain integrity against 2-byte in-place Q6_K control-boundary\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-08",
@@ -3429,7 +3429,7 @@
             "title": "[non-inference] Harden GGUF supply-chain integrity against 2-byte in-place Q6_K control-boundary\u2026",
             "ts": "2026-12-11T15:46:02+00:00",
             "via": "research(intake): Dec 11 morning brief Stages 1-4 (intak",
-            "window_48h": true
+            "window_48h": false
           }
         ]
       },
