@@ -427,6 +427,14 @@ from that tag, but it must never be used to select the serving binary.
 
 The release checklist is:
 
+0. **Mandatory — remote push and cross-repo sync (before any release step):**
+   - Push the frozen branch to the remote fork so GitHub links never 404:
+     `git -C /mnt/raid0/llm/llama.cpp push fork production-consolidated-vN`
+   - Sync top-level production-kernel references across all repos:
+     `epyc-root/{README.md,CLAUDE.md,handoffs/active/CURRENT-CAMPAIGN.md}`,
+     `epyc-inference-research/{README.md,CLAUDE.md}`, and
+     `epyc-orchestrator/{README.md,CLAUDE.md}`. Preserve historical era/changelog records verbatim.
+
 1. Prove the tag, store provenance, and live production versions agree:
 
    ```bash
