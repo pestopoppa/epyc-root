@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-03",
-      "open": 150
+      "open": 149
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -1782,8 +1782,8 @@
     "kernel-champion-and-promotion.md": {
       "archived_closed": 336,
       "blocked": 0,
-      "closed": 379,
-      "closed_in_file": 43,
+      "closed": 380,
+      "closed_in_file": 44,
       "guarded": 0,
       "inflow": {
         "churn_48h": 3,
@@ -1806,7 +1806,7 @@
         "followup_7d": 0,
         "intake_48h": 5,
         "intake_7d": 19,
-        "open_followup_backed": 8,
+        "open_followup_backed": 7,
         "open_intake_backed": 2,
         "recent_churns": [
           {
@@ -1935,7 +1935,7 @@
         ]
       },
       "last_advanced": "2026-12-12",
-      "open": 10,
+      "open": 9,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1999,22 +1999,22 @@
       "closed_in_file": 109,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 10,
-        "churn_7d": 37,
+        "churn_48h": 11,
+        "churn_7d": 38,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 10,
+          "ticked": 11,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 37,
+          "ticked": 38,
           "transferred_folded": 0
         },
-        "closed_48h": 10,
-        "closed_7d": 37,
+        "closed_48h": 11,
+        "closed_7d": 38,
         "followup_48h": 1,
         "followup_7d": 2,
         "intake_48h": 4,
@@ -2022,6 +2022,15 @@
         "open_followup_backed": 14,
         "open_intake_backed": 7,
         "recent_churns": [
+          {
+            "date": "2026-12-13",
+            "dest": null,
+            "id": "KPF-FIRSTUSER-CKPT-REPLAY-1",
+            "kind": "ticked",
+            "sha": "8b09dfc357b724bf4a0f875fb29f3646e7534e6d",
+            "text": "[inference] Replay an np=8 shared-system-prompt two-wave workload on v13.1 server-context.cpp co\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-13",
             "dest": null,
@@ -2083,15 +2092,6 @@
             "kind": "ticked",
             "sha": "015d8713ff5e757aea5e6add2d951409b8fcbe1b",
             "text": "KPF-50: rocprof profile first (GPU window). [inference] On the P1 build, at 4 \u00d7 80k with a 60k f\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-11",
-            "dest": null,
-            "id": "KPF-42-CDNA2-MFMA-PREFILL-1",
-            "kind": "ticked",
-            "sha": "a623a5b3f65104469381d9bc971b3773c5c2451d",
-            "text": "[inference] Build a compile-time CDNA2 (`gfx90a`) MFMA / CK-tile `kv_rows` prefill arm on an exp\u2026",
             "window_48h": true
           }
         ],

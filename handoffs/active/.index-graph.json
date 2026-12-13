@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-13T14:51:23Z",
-  "head_sha": "1b033404dba39710ddc97925a485113720f4af8d",
+  "generated_at": "2026-12-13T14:53:44Z",
+  "head_sha": "8b09dfc357b724bf4a0f875fb29f3646e7534e6d",
   "inflow_summary": {
-    "churn_48h": 42,
-    "churn_7d": 286,
+    "churn_48h": 43,
+    "churn_7d": 287,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 42,
+      "ticked": 43,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 22,
-      "ticked": 258,
+      "ticked": 259,
       "transferred_folded": 6
     },
-    "closed_48h": 42,
-    "closed_7d": 258,
+    "closed_48h": 43,
+    "closed_7d": 259,
     "followup_48h": 1,
     "followup_7d": 5,
     "intake_48h": 38,
@@ -1379,15 +1379,15 @@
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 379,
-      "closed_in_file": 43,
-      "dispatchable": 10,
+      "closed": 380,
+      "closed_in_file": 44,
+      "dispatchable": 9,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 3,
-        "inference_gated": 3,
+        "inference_gated": 2,
         "operator_gated": 4
       },
       "guarded": 0,
@@ -1414,7 +1414,7 @@
         "followup_7d": 0,
         "intake_48h": 5,
         "intake_7d": 19,
-        "open_followup_backed": 8,
+        "open_followup_backed": 7,
         "open_intake_backed": 2,
         "recent_churns": [
           {
@@ -1544,7 +1544,7 @@
       },
       "last_advanced": "2026-12-12",
       "next_action": "champion/llama-cpp@184b8c93f; advance Wave 33/39 v12 candidates & Dec 7 Qwen4/HIP checks",
-      "open": 10,
+      "open": 9,
       "priority": 1.0,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep inf75-c5-native-abi-canary-q2: harness fix",
@@ -3905,22 +3905,22 @@
       "handoff": "kv-cache-program.md",
       "id": "RTG-58",
       "inflow": {
-        "churn_48h": 10,
-        "churn_7d": 37,
+        "churn_48h": 11,
+        "churn_7d": 38,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 10,
+          "ticked": 11,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 37,
+          "ticked": 38,
           "transferred_folded": 0
         },
-        "closed_48h": 10,
-        "closed_7d": 37,
+        "closed_48h": 11,
+        "closed_7d": 38,
         "followup_48h": 1,
         "followup_7d": 2,
         "intake_48h": 4,
@@ -3928,6 +3928,15 @@
         "open_followup_backed": 14,
         "open_intake_backed": 7,
         "recent_churns": [
+          {
+            "date": "2026-12-13",
+            "dest": null,
+            "id": "KPF-FIRSTUSER-CKPT-REPLAY-1",
+            "kind": "ticked",
+            "sha": "8b09dfc357b724bf4a0f875fb29f3646e7534e6d",
+            "text": "[inference] Replay an np=8 shared-system-prompt two-wave workload on v13.1 server-context.cpp co\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-13",
             "dest": null,
@@ -3989,15 +3998,6 @@
             "kind": "ticked",
             "sha": "015d8713ff5e757aea5e6add2d951409b8fcbe1b",
             "text": "KPF-50: rocprof profile first (GPU window). [inference] On the P1 build, at 4 \u00d7 80k with a 60k f\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-11",
-            "dest": null,
-            "id": "KPF-42-CDNA2-MFMA-PREFILL-1",
-            "kind": "ticked",
-            "sha": "a623a5b3f65104469381d9bc971b3773c5c2451d",
-            "text": "[inference] Build a compile-time CDNA2 (`gfx90a`) MFMA / CK-tile `kv_rows` prefill arm on an exp\u2026",
             "window_48h": true
           }
         ],
