@@ -3,7 +3,7 @@
 Outward-facing serving-speed showcase for **AMD EPYC 9655** (96C/192T, NPS4, DDR5-5600 E22) + **2x AMD Instinct MI210** (64 GiB HBM2e each; PCIe Gen4 x16, NUMA 1 + NUMA 2).
 Per-model Pure-GPU matrices use a **single MI210, 64 GiB HBM2e** serving envelope.
 
-Production: **[production-consolidated-v13.1](https://github.com/pestopoppa/llama.cpp/tree/production-consolidated-v13.1)**, `b50185a54` (`b50185a545b9a21511a828424ae4be5f69121d56`), `b11518`, **2026-12-13**.
+Production: **[production-consolidated-v13.1](https://github.com/pestopoppa/llama.cpp/tree/production-consolidated)**, `b50185a54` (`b50185a545b9a21511a828424ae4be5f69121d56`), `b11518`, **2026-12-13**.
 Static HTML, CSS, and JavaScript with zero build step or external font dependency.
 
 ## v13.1 verified d32k serving speeds

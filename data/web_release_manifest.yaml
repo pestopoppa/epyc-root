@@ -2,6 +2,7 @@ release_id: v13.1
 branch: production-consolidated-v13.1
 commit: b50185a54
 build: b11518
+release_url: https://github.com/pestopoppa/llama.cpp/tree/production-consolidated
 allowed_releases:
 - commit: 940a961bf
   build: b11517

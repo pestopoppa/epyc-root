@@ -430,6 +430,7 @@ The release checklist is:
 0. **Mandatory — remote push and cross-repo sync (before any release step):**
    - Push the frozen branch to the remote fork so GitHub links never 404:
      `git -C /mnt/raid0/llm/llama.cpp push fork production-consolidated-vN`
+   - Update the rolling `production-consolidated` showcase branch (base `production-consolidated-vN` + docs-only fork README banner commit, default branch on `github.com/pestopoppa/llama.cpp`, target of all `epyc-web` kernel links) and push: `git -C /mnt/raid0/llm/llama.cpp push fork production-consolidated`
    - Sync top-level production-kernel references across all repos:
      `epyc-root/{README.md,CLAUDE.md,handoffs/active/CURRENT-CAMPAIGN.md}`,
      `epyc-inference-research/{README.md,CLAUDE.md}`, and

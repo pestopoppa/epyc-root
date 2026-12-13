@@ -23,7 +23,7 @@
         "whisper_cpp": "b30737922",
         "qwentts_cpp": "2c1b5182e"
       },
-      "release_url": "https://github.com/pestopoppa/llama.cpp/tree/production-consolidated-v13.1",
+      "release_url": "https://github.com/pestopoppa/llama.cpp/tree/production-consolidated",
       "repo_url": "https://github.com/pestopoppa/llama.cpp"
     }
   },

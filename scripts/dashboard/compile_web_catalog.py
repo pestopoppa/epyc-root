@@ -353,7 +353,7 @@ def compile_catalog(manifest, repo, catalog, card_ids=None):
     track.update(id=manifest['release_id'], label=f"Production {manifest['release_id']}",
                  short_label=manifest['release_id'], commit=manifest['commit'], tag=manifest['branch'],
                  binary_id=manifest['build'].removeprefix('b'),
-                 release_url=f"https://github.com/pestopoppa/llama.cpp/tree/{manifest['branch']}")
+                 release_url=manifest.get('release_url', f"https://github.com/pestopoppa/llama.cpp/tree/{manifest['branch']}"))
     return result
 
 
