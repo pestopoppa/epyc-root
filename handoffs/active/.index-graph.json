@@ -188,11 +188,11 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-13T19:22:08Z",
-  "head_sha": "903e17695a508be5499f97e9f22f1d533af1f212",
+  "generated_at": "2026-12-13T20:36:32Z",
+  "head_sha": "db22bb80a69f70afc7494ae5c56972ea3c587337",
   "inflow_summary": {
     "churn_48h": 40,
-    "churn_7d": 294,
+    "churn_7d": 286,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
@@ -202,15 +202,15 @@
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 22,
-      "ticked": 266,
+      "ticked": 258,
       "transferred_folded": 6
     },
     "closed_48h": 40,
-    "closed_7d": 266,
+    "closed_7d": 258,
     "followup_48h": 0,
     "followup_7d": 5,
     "intake_48h": 28,
-    "intake_7d": 106,
+    "intake_7d": 104,
     "retired_churn_48h": [],
     "retired_churn_7d": []
   },
@@ -598,7 +598,7 @@
       "id": "EVL-14",
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 15,
+        "churn_7d": 14,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -608,11 +608,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 14,
+          "ticked": 13,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 14,
+        "closed_7d": 13,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -1566,7 +1566,7 @@
       "id": "INF-70",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 9,
+        "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1576,11 +1576,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 8,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 8,
+        "closed_7d": 6,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 3,
@@ -1649,15 +1649,6 @@
             "kind": "ticked",
             "sha": "5ac5366d0c6ad64c8702ab5e79939af218bbd7da",
             "text": "[inference] If the determinism probe confirms nth-dependent bytes, prototype an nth-independent \u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-06",
-            "dest": null,
-            "id": "CPU-LOGIT-HASH-DETERMINISM-PROBE-1",
-            "kind": "ticked",
-            "sha": "ca2b2c1ad33caa85884710268644ab750be646cd",
-            "text": "[inference] Build and run a full-logit hash determinism probe on an experimental CPU build (neve\u2026",
             "window_48h": false
           }
         ],
@@ -2072,7 +2063,7 @@
       "id": "INF-80",
       "inflow": {
         "churn_48h": 5,
-        "churn_7d": 22,
+        "churn_7d": 21,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2082,11 +2073,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 22,
+          "ticked": 21,
           "transferred_folded": 0
         },
         "closed_48h": 5,
-        "closed_7d": 22,
+        "closed_7d": 21,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -3427,7 +3418,7 @@
       "id": "RTG-22",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 11,
+        "churn_7d": 8,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3437,15 +3428,15 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 8,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 8,
+        "closed_7d": 5,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
-        "intake_7d": 2,
+        "intake_7d": 0,
         "open_followup_backed": 17,
         "open_intake_backed": 0,
         "recent_churns": [
@@ -3523,29 +3514,7 @@
           }
         ],
         "recent_followups": [],
-        "recent_intakes": [
-          {
-            "date": "2026-12-06",
-            "id": "TASK-LINT-LANE-ROOT-1",
-            "intakes": [],
-            "title": "[non-inference] Make the box lint resolve epyc-root paths against the checkout it runs in: `scri\u2026",
-            "ts": "2026-12-06T19:54:16+00:00",
-            "via": "wrap-up 2026-12-06 (intake Dec 5+6): GPU traces secured ",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-06",
-            "id": "INTAKE-DEC6-ANCHOR-REFETCH-1",
-            "intakes": [
-              "intake-3627",
-              "intake-3574"
-            ],
-            "title": "[non-inference] Re-fetch the sources behind the intake-3574 to intake-3627 claim anchors into th\u2026",
-            "ts": "2026-12-06T19:54:16+00:00",
-            "via": "wrap-up 2026-12-06 (intake Dec 5+6): GPU traces secured ",
-            "window_48h": false
-          }
-        ]
+        "recent_intakes": []
       },
       "last_advanced": "2026-12-08",
       "next_action": "Land agent_hygiene_lint after D9-ack (all 7/7 LOOP-63..69 orchestrator refactors merged & closed)",
@@ -4086,7 +4055,7 @@
       "id": "UFH-01",
       "inflow": {
         "churn_48h": 6,
-        "churn_7d": 30,
+        "churn_7d": 29,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -4096,11 +4065,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 29,
+          "ticked": 28,
           "transferred_folded": 0
         },
         "closed_48h": 6,
-        "closed_7d": 29,
+        "closed_7d": 28,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
