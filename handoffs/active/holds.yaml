@@ -1,7 +1,6 @@
 # Operator holds -- single exclusion source (schema: scripts/coordination/holds.py).
-# Cleaned 2026-11-29 per approved reset audit: consolidated legacy pre-fold names,
-# added launch_only: true on kv-cache/autopilot to stop accidental full-handoff freezes,
-# quarantined Vidya & autonomous dispatchers, and removed speculative v12..v14 placeholders.
+# Cleaned 2026-11-29 per approved reset audit; 2026-12-13 operator lifted
+# autopilot-loop-hold and rowprefix-v11- following v13.1 production cutover.
 holds:
 - id: op-ak-hold
   scope: loop-launch
@@ -32,7 +31,7 @@ holds:
   - kernel-champion-and-promotion.md
   since: '2026-10-24'
   by: operator (reconfirmed 2026-11-09, 2026-11-26, 2026-11-29 reset)
-  reason: 'Autonomous AutoKernel search daemon (autokernel/loop/) stays permanently held; run targeted kernel A/Bs directly via paired scripts.'
+  reason: Autonomous AutoKernel search daemon (autokernel/loop/) stays permanently held; run targeted kernel A/Bs directly via paired scripts.
 - id: op-token-dispatcher-restart
   scope: loop-launch
   launch_only: true
@@ -42,7 +41,7 @@ holds:
   - workerpool
   since: '2026-11-06'
   by: operator (2026-11-06, confirmed 2026-11-29 reset)
-  reason: 'Unbudgeted autonomous Codex/Claude dispatchers stay permanently stopped; keep only region-lock + slim rowflow for compute mutual exclusion.'
+  reason: Unbudgeted autonomous Codex/Claude dispatchers stay permanently stopped; keep only region-lock + slim rowflow for compute mutual exclusion.
 - id: vidya-belief-quarantine
   scope: loop-launch
   launch_only: true
@@ -51,21 +50,7 @@ holds:
   - vidya-belief-substrate-program
   since: '2026-11-29'
   by: operator (2026-11-29 approved forensic audit reset)
-  reason: 'Vidya belief kernel quarantined (0.33% measurement-tuple yield vs 194K LOC / 69% no-belief tax). Do not spawn VB-*-WIRE tasks or enforce belief tags.'
-- id: autopilot-loop-hold
-  scope: loop-launch
-  launch_only: true
-  sessions:
-  - autopilot
-  - handoff-autopilot
-  - h-autopilot
-  - batched-edit-parallel-apply
-  - scaffold-autopilot-cost-lever-deployment
-  handoffs:
-  - autopilot-program.md
-  since: '2026-08-09'
-  by: operator (2026-11-19; launch_only fixed 2026-11-29)
-  reason: 'AutoPilot loop stays held until v11 promotes, post-reboot baselines are anchored, and operator authorizes relaunch.'
+  reason: Vidya belief kernel quarantined (0.33% measurement-tuple yield vs 194K LOC / 69% no-belief tax). Do not spawn VB-*-WIRE tasks or enforce belief tags.
 - id: heterogeneous-slot-fabric-residency
   scope: loop-launch
   launch_only: true
@@ -77,7 +62,7 @@ holds:
   - kv-cache-program.md
   since: '2026-11-19'
   by: operator (2026-11-19; launch_only fixed 2026-11-29 so kv-cache boxes are not blanket-frozen)
-  reason: 'Prep loop on GPU-blocked KPF-18 boxes (73 NOOP/123 turns) held; individual kv-cache boxes remain actionable.'
+  reason: Prep loop on GPU-blocked KPF-18 boxes (73 NOOP/123 turns) held; individual kv-cache boxes remain actionable.
 - id: dispatch-stack-lifecycle-program
   scope: loop-launch
   launch_only: true
@@ -87,11 +72,4 @@ holds:
   - stack-lifecycle-program.md
   since: '2026-11-19'
   by: operator (2026-11-19; normalized 2026-11-29)
-  reason: 'Stack bring-up changes executed explicitly by owning session, never autonomous dispatcher.'
-- id: rowprefix-v11-
-  scope: all-rows
-  row_prefixes:
-  - v11-
-  since: '2026-11-18'
-  by: operator (release via operator-ratify/rowprefix-v11-.json upon v11 promotion sign-off)
-  reason: 'Production kernel promotion gate; lifts upon signed v11 promotion package.'
+  reason: Stack bring-up changes executed explicitly by owning session, never autonomous dispatcher.
