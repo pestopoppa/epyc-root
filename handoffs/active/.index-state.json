@@ -1724,7 +1724,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 3,
-        "churn_7d": 19,
+        "churn_7d": 18,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1734,11 +1734,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 19,
+          "ticked": 18,
           "transferred_folded": 0
         },
         "closed_48h": 3,
-        "closed_7d": 19,
+        "closed_7d": 18,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
@@ -2395,7 +2395,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 9,
+        "churn_7d": 8,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2405,11 +2405,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 9,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 9,
+        "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
