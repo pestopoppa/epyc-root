@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-03",
-      "open": 151
+      "open": 150
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -1999,22 +1999,22 @@
       "closed_in_file": 108,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 9,
-        "churn_7d": 36,
+        "churn_48h": 10,
+        "churn_7d": 37,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 9,
+          "ticked": 10,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 36,
+          "ticked": 37,
           "transferred_folded": 0
         },
-        "closed_48h": 9,
-        "closed_7d": 36,
+        "closed_48h": 10,
+        "closed_7d": 37,
         "followup_48h": 1,
         "followup_7d": 2,
         "intake_48h": 4,
@@ -2022,6 +2022,15 @@
         "open_followup_backed": 15,
         "open_intake_backed": 7,
         "recent_churns": [
+          {
+            "date": "2026-12-13",
+            "dest": null,
+            "id": "QSA-BOUNDED-REPOOL-1",
+            "kind": "ticked",
+            "sha": "e12630c26f9339f2cd7e71c27f885e1d4d30f8aa",
+            "text": "[inference] Port PR #34480 bounded indexer re-pool after sequence remove/copy/restore onto v13.1\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-12",
             "dest": null,
@@ -2083,15 +2092,6 @@
             "kind": "ticked",
             "sha": "a623a5b3f65104469381d9bc971b3773c5c2451d",
             "text": "[inference] Build a compile-time CDNA2 (`gfx90a`) MFMA / CK-tile `kv_rows` prefill arm on an exp\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-11",
-            "dest": null,
-            "id": "CPU-QSA-ELIDE-ASYM-1",
-            "kind": "ticked",
-            "sha": "131ec262db841c8eb8dc593ad47ec2bbc64b2b01",
-            "text": "[non-inference] On an experimental CPU branch off fdfabc802, relax ggml_cpu_qsa_mask_elide_setup\u2026",
             "window_48h": true
           }
         ],
@@ -2163,7 +2163,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-12",
+      "last_advanced": "2026-12-13",
       "open": 21,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
@@ -3006,8 +3006,8 @@
     "speculative-decoding.md": {
       "archived_closed": 336,
       "blocked": 0,
-      "closed": 398,
-      "closed_in_file": 62,
+      "closed": 399,
+      "closed_in_file": 63,
       "guarded": 0,
       "inflow": {
         "churn_48h": 1,
@@ -3030,7 +3030,7 @@
         "followup_7d": 2,
         "intake_48h": 3,
         "intake_7d": 22,
-        "open_followup_backed": 1,
+        "open_followup_backed": 0,
         "open_intake_backed": 2,
         "recent_churns": [
           {
@@ -3179,7 +3179,7 @@
         ]
       },
       "last_advanced": "2026-12-12",
-      "open": 3,
+      "open": 2,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",

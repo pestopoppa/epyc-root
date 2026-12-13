@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-13T14:45:54Z",
-  "head_sha": "cbc5e224c75e763a1b5e9cb3c7cbb2a648a7af60",
+  "generated_at": "2026-12-13T14:48:24Z",
+  "head_sha": "e12630c26f9339f2cd7e71c27f885e1d4d30f8aa",
   "inflow_summary": {
-    "churn_48h": 40,
-    "churn_7d": 284,
+    "churn_48h": 41,
+    "churn_7d": 285,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 40,
+      "ticked": 41,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 22,
-      "ticked": 256,
+      "ticked": 257,
       "transferred_folded": 6
     },
-    "closed_48h": 40,
-    "closed_7d": 256,
+    "closed_48h": 41,
+    "closed_7d": 257,
     "followup_48h": 1,
     "followup_7d": 5,
     "intake_48h": 38,
@@ -978,15 +978,15 @@
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 398,
-      "closed_in_file": 62,
-      "dispatchable": 3,
+      "closed": 399,
+      "closed_in_file": 63,
+      "dispatchable": 2,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 1,
-        "inference_gated": 2,
+        "inference_gated": 1,
         "operator_gated": 0
       },
       "guarded": 0,
@@ -1013,7 +1013,7 @@
         "followup_7d": 2,
         "intake_48h": 3,
         "intake_7d": 22,
-        "open_followup_backed": 1,
+        "open_followup_backed": 0,
         "open_intake_backed": 2,
         "recent_churns": [
           {
@@ -1163,7 +1163,7 @@
       },
       "last_advanced": "2026-12-12",
       "next_action": "S2: run approved 27B target-precision control (then delete BF16) & SPEC-GRAM-DSPARK; S1/S2: fix CAFE-4 tol & DF2-EXL3 serving",
-      "open": 3,
+      "open": 2,
       "priority": 0.9286,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-df2-byte-capture-ready-20261027: harness fix",
@@ -3886,7 +3886,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 450,
       "blocked": 1,
       "blocked_by": [],
@@ -3905,22 +3905,22 @@
       "handoff": "kv-cache-program.md",
       "id": "RTG-58",
       "inflow": {
-        "churn_48h": 9,
-        "churn_7d": 36,
+        "churn_48h": 10,
+        "churn_7d": 37,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 9,
+          "ticked": 10,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 36,
+          "ticked": 37,
           "transferred_folded": 0
         },
-        "closed_48h": 9,
-        "closed_7d": 36,
+        "closed_48h": 10,
+        "closed_7d": 37,
         "followup_48h": 1,
         "followup_7d": 2,
         "intake_48h": 4,
@@ -3928,6 +3928,15 @@
         "open_followup_backed": 15,
         "open_intake_backed": 7,
         "recent_churns": [
+          {
+            "date": "2026-12-13",
+            "dest": null,
+            "id": "QSA-BOUNDED-REPOOL-1",
+            "kind": "ticked",
+            "sha": "e12630c26f9339f2cd7e71c27f885e1d4d30f8aa",
+            "text": "[inference] Port PR #34480 bounded indexer re-pool after sequence remove/copy/restore onto v13.1\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-12",
             "dest": null,
@@ -3989,15 +3998,6 @@
             "kind": "ticked",
             "sha": "a623a5b3f65104469381d9bc971b3773c5c2451d",
             "text": "[inference] Build a compile-time CDNA2 (`gfx90a`) MFMA / CK-tile `kv_rows` prefill arm on an exp\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-11",
-            "dest": null,
-            "id": "CPU-QSA-ELIDE-ASYM-1",
-            "kind": "ticked",
-            "sha": "131ec262db841c8eb8dc593ad47ec2bbc64b2b01",
-            "text": "[non-inference] On an experimental CPU branch off fdfabc802, relax ggml_cpu_qsa_mask_elide_setup\u2026",
             "window_48h": true
           }
         ],
@@ -4069,7 +4069,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-12",
+      "last_advanced": "2026-12-13",
       "next_action": "Run KPF-PRESSURE-RESTORE-27B-PEER-GATE & KPF-P1-REBASE-C23 (KPF-TOKENCAKE-OFFLOAD-1 merged & closed)",
       "open": 22,
       "priority": 0.9643,
