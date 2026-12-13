@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-13T14:48:24Z",
-  "head_sha": "e12630c26f9339f2cd7e71c27f885e1d4d30f8aa",
+  "generated_at": "2026-12-13T14:51:23Z",
+  "head_sha": "1b033404dba39710ddc97925a485113720f4af8d",
   "inflow_summary": {
-    "churn_48h": 41,
-    "churn_7d": 285,
+    "churn_48h": 42,
+    "churn_7d": 286,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 41,
+      "ticked": 42,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 22,
-      "ticked": 257,
+      "ticked": 258,
       "transferred_folded": 6
     },
-    "closed_48h": 41,
-    "closed_7d": 257,
+    "closed_48h": 42,
+    "closed_7d": 258,
     "followup_48h": 1,
     "followup_7d": 5,
     "intake_48h": 38,
@@ -974,7 +974,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
@@ -993,22 +993,22 @@
       "handoff": "speculative-decoding.md",
       "id": "INF-50",
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 33,
+        "churn_48h": 2,
+        "churn_7d": 34,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 6,
-          "ticked": 22,
+          "ticked": 23,
           "transferred_folded": 5
         },
-        "closed_48h": 1,
-        "closed_7d": 22,
+        "closed_48h": 2,
+        "closed_7d": 23,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 3,
@@ -1016,6 +1016,15 @@
         "open_followup_backed": 0,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-13",
+            "dest": null,
+            "id": "DF2-CONFIDENCE-TRUNC-SCREEN-1",
+            "kind": "ticked",
+            "sha": "1b033404dba39710ddc97925a485113720f4af8d",
+            "text": "[inference] Screen ExLlamaV3 v1.7.3 DraftConfidenceCalibrator-style early draft truncation using\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-12",
             "dest": null,
@@ -1077,15 +1086,6 @@
             "kind": "ticked",
             "sha": "842d35f67c21947d7b84a306fde258aee249ea72",
             "text": "Missing control for the target-precision hypothesis. PROPOSED design correction, 2026-10-04 retr\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": "OP-ABLITERATION-GLP-K1-EXCEPTION-1",
-            "kind": "removed_declined",
-            "sha": "95eec240d4377ca05088021a0d46f986425ff1ab",
-            "text": "[operator-decision] Operator decides whether to keep Dec 7 K1 exclusion (declining runtime GLP p\u2026",
             "window_48h": false
           }
         ],
@@ -1161,7 +1161,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-12",
+      "last_advanced": "2026-12-13",
       "next_action": "S2: run approved 27B target-precision control (then delete BF16) & SPEC-GRAM-DSPARK; S1/S2: fix CAFE-4 tol & DF2-EXL3 serving",
       "open": 2,
       "priority": 0.9286,
@@ -3890,15 +3890,15 @@
       "archived_closed": 450,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 558,
-      "closed_in_file": 108,
-      "dispatchable": 21,
+      "closed": 559,
+      "closed_in_file": 109,
+      "dispatchable": 20,
       "domain": "routing-and-optimization",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 4,
-        "inference_gated": 13,
+        "inference_gated": 12,
         "operator_gated": 5
       },
       "guarded": 0,
@@ -3925,7 +3925,7 @@
         "followup_7d": 2,
         "intake_48h": 4,
         "intake_7d": 11,
-        "open_followup_backed": 15,
+        "open_followup_backed": 14,
         "open_intake_backed": 7,
         "recent_churns": [
           {
@@ -4071,7 +4071,7 @@
       },
       "last_advanced": "2026-12-13",
       "next_action": "Run KPF-PRESSURE-RESTORE-27B-PEER-GATE & KPF-P1-REBASE-C23 (KPF-TOKENCAKE-OFFLOAD-1 merged & closed)",
-      "open": 22,
+      "open": 21,
       "priority": 0.9643,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep HSF-5P-NEXT-PROFILE-2: missing launcher: stopped 23:29:54Z rc1 by the ws58 ",

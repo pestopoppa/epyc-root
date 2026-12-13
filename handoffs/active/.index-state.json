@@ -28,7 +28,7 @@
       "blocked": 3,
       "handoffs": 9,
       "oldest_advance": "2026-12-08",
-      "open": 238
+      "open": 237
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -1995,8 +1995,8 @@
     "kv-cache-program.md": {
       "archived_closed": 450,
       "blocked": 1,
-      "closed": 558,
-      "closed_in_file": 108,
+      "closed": 559,
+      "closed_in_file": 109,
       "guarded": 0,
       "inflow": {
         "churn_48h": 10,
@@ -2019,7 +2019,7 @@
         "followup_7d": 2,
         "intake_48h": 4,
         "intake_7d": 11,
-        "open_followup_backed": 15,
+        "open_followup_backed": 14,
         "open_intake_backed": 7,
         "recent_churns": [
           {
@@ -2164,7 +2164,7 @@
         ]
       },
       "last_advanced": "2026-12-13",
-      "open": 21,
+      "open": 20,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -3010,22 +3010,22 @@
       "closed_in_file": 63,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 33,
+        "churn_48h": 2,
+        "churn_7d": 34,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 6,
-          "ticked": 22,
+          "ticked": 23,
           "transferred_folded": 5
         },
-        "closed_48h": 1,
-        "closed_7d": 22,
+        "closed_48h": 2,
+        "closed_7d": 23,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 3,
@@ -3033,6 +3033,15 @@
         "open_followup_backed": 0,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-13",
+            "dest": null,
+            "id": "DF2-CONFIDENCE-TRUNC-SCREEN-1",
+            "kind": "ticked",
+            "sha": "1b033404dba39710ddc97925a485113720f4af8d",
+            "text": "[inference] Screen ExLlamaV3 v1.7.3 DraftConfidenceCalibrator-style early draft truncation using\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-12",
             "dest": null,
@@ -3094,15 +3103,6 @@
             "kind": "ticked",
             "sha": "842d35f67c21947d7b84a306fde258aee249ea72",
             "text": "Missing control for the target-precision hypothesis. PROPOSED design correction, 2026-10-04 retr\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": "OP-ABLITERATION-GLP-K1-EXCEPTION-1",
-            "kind": "removed_declined",
-            "sha": "95eec240d4377ca05088021a0d46f986425ff1ab",
-            "text": "[operator-decision] Operator decides whether to keep Dec 7 K1 exclusion (declining runtime GLP p\u2026",
             "window_48h": false
           }
         ],
@@ -3178,7 +3178,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-12",
+      "last_advanced": "2026-12-13",
       "open": 2,
       "owner_index": "inference-research-index.md",
       "prune": {
