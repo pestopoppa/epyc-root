@@ -165,14 +165,14 @@ cards:
   - d1M
   receipts:
   - path: data/cpu-showcase-matrix/CPU-SHOWCASE-MATRIX-v13-cpu-qwen4-35b-a3b-q8_0-48T-MI.json
-    sha: 4f5a5ce075ab24057689d2fbfaae8ca552466820
+    sha: 870f4889cf00c1120361a5e5a143eae8f23dbdfa
     rows:
       np=1 (1x48T · cool 2-node): 1
       np=2 (2x24T · cool 2-node): 2
       np=4 (4x12T · cool 2-node): 4
     variant: default
   - path: data/cpu-showcase-matrix/CPU-SHOWCASE-MATRIX-v13-cpu-qwen4-35b-a3b-q8_0-48T-MI.json
-    sha: 4f5a5ce075ab24057689d2fbfaae8ca552466820
+    sha: 870f4889cf00c1120361a5e5a143eae8f23dbdfa
     rows:
       np=1 (1x48T · cool 2-node): 1
       np=2 (2x24T · cool 2-node): 2
