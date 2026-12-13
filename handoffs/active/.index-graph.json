@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-13T20:36:32Z",
-  "head_sha": "db22bb80a69f70afc7494ae5c56972ea3c587337",
+  "generated_at": "2026-12-13T21:34:26Z",
+  "head_sha": "5af47af559186f3471fa8d66480a0db66f5a84cc",
   "inflow_summary": {
-    "churn_48h": 40,
-    "churn_7d": 286,
+    "churn_48h": 37,
+    "churn_7d": 283,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 40,
+      "ticked": 37,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 22,
-      "ticked": 258,
+      "ticked": 255,
       "transferred_folded": 6
     },
-    "closed_48h": 40,
-    "closed_7d": 258,
+    "closed_48h": 37,
+    "closed_7d": 255,
     "followup_48h": 0,
     "followup_7d": 5,
     "intake_48h": 28,
@@ -236,12 +236,12 @@
       "handoff": "model-evaluation-queue.md",
       "id": "EVL-02",
       "inflow": {
-        "churn_48h": 1,
+        "churn_48h": 0,
         "churn_7d": 9,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -250,7 +250,7 @@
           "ticked": 9,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
+        "closed_48h": 0,
         "closed_7d": 9,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -266,7 +266,7 @@
             "kind": "ticked",
             "sha": "8ba237160fd9db2f1dca93addd3c0a95955948d2",
             "text": "[inference] Run a two-stage zero-training GDN time-step-bias probe testing intake-3880's overtur\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-08",
@@ -1375,7 +1375,7 @@
       "id": "INF-65",
       "inflow": {
         "churn_48h": 3,
-        "churn_7d": 22,
+        "churn_7d": 20,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1385,11 +1385,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 22,
+          "ticked": 20,
           "transferred_folded": 0
         },
         "closed_48h": 3,
-        "closed_7d": 22,
+        "closed_7d": 20,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
@@ -3849,22 +3849,22 @@
       "handoff": "kv-cache-program.md",
       "id": "RTG-58",
       "inflow": {
-        "churn_48h": 7,
-        "churn_7d": 38,
+        "churn_48h": 5,
+        "churn_7d": 37,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 38,
+          "ticked": 37,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
-        "closed_7d": 38,
+        "closed_48h": 5,
+        "closed_7d": 37,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 2,
@@ -3924,7 +3924,7 @@
             "kind": "ticked",
             "sha": "917e3cc18f0b5d9dc85a1ab79a7a723254a051a4",
             "text": "KVU-16g \u2014 decode-aware prefill budget on llama-server (Sarathi-style), experimental tree. [infer\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-11",
@@ -3933,7 +3933,7 @@
             "kind": "ticked",
             "sha": "f1e0e8893103fbad84e31cb20ad48e8fd8fde89f",
             "text": "KPF-18: P1 gate (GPU window, :8083 production argv on the fork build; workspace-ec). [inference]\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-11",
