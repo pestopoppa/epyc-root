@@ -34,7 +34,7 @@
       "blocked": 1,
       "handoffs": 2,
       "oldest_advance": "2026-12-01",
-      "open": 78
+      "open": 76
     }
   },
   "duplicates": {},
@@ -1611,8 +1611,8 @@
     "harness-program.md": {
       "archived_closed": 280,
       "blocked": 1,
-      "closed": 358,
-      "closed_in_file": 78,
+      "closed": 360,
+      "closed_in_file": 80,
       "guarded": 0,
       "inflow": {
         "churn_48h": 3,
@@ -1635,7 +1635,7 @@
         "followup_7d": 0,
         "intake_48h": 2,
         "intake_7d": 13,
-        "open_followup_backed": 61,
+        "open_followup_backed": 59,
         "open_intake_backed": 14,
         "recent_churns": [
           {
@@ -1765,7 +1765,7 @@
       },
       "last_advanced": "2026-12-13",
       "needs_owner": 1,
-      "open": 74,
+      "open": 72,
       "owner_index": "user-facing-harness-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1773,7 +1773,7 @@
         "evidence": null
       },
       "refused": {
-        "433": "dep"
+        "435": "dep"
       },
       "row_id": "UFH-01",
       "state": "active",
@@ -1999,12 +1999,12 @@
       "closed_in_file": 109,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 11,
+        "churn_48h": 9,
         "churn_7d": 38,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 11,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2013,9 +2013,9 @@
           "ticked": 38,
           "transferred_folded": 0
         },
-        "closed_48h": 11,
+        "closed_48h": 9,
         "closed_7d": 38,
-        "followup_48h": 1,
+        "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 2,
         "intake_7d": 11,
@@ -2103,7 +2103,7 @@
             "title": "[inference] Build a compile-time CDNA2 (`gfx90a`) MFMA / CK-tile `kv_rows` prefill arm on an exp\u2026",
             "ts": "2026-12-11T16:19:56+00:00",
             "via": "chore(s1-gpu): Wrap-Up #277 \u2014 close KPF-42-PREFILL-DENSE",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-10",
@@ -3351,22 +3351,22 @@
       "closed_in_file": 24,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 7,
+        "churn_48h": 5,
+        "churn_7d": 9,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 9,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 7,
+        "closed_48h": 5,
+        "closed_7d": 9,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -3374,6 +3374,24 @@
         "open_followup_backed": 13,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-13",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "7223a9c0d41b92339e4d4df5233ba68c96a9f530",
+            "text": "SEC-EXEC-POST-d \u2014 Live proofs after the operator's API reload (orchestrator_stack.py reload orch\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-13",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "7223a9c0d41b92339e4d4df5233ba68c96a9f530",
+            "text": "SEC-EXEC-POST-e2 \u2014 Step 2: web_fetch_guard ON. Same one-line override, apply at the operator's n\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-13",
             "dest": null,
@@ -3426,15 +3444,6 @@
             "kind": "ticked",
             "sha": "13b6cd7d5b4cf6b5ffe6b043b6ebf78a9349b36d",
             "text": "Finish W4 swap-CI so representative stack changes prove generated",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": "QWEN4-35B-LINEUP-SWAP-PACKAGE-1",
-            "kind": "ticked",
-            "sha": "ac741135a194159fe2d8d35b89c880582b6dd736",
-            "text": "[non-inference] Author (do not apply) the Qwen3.6-35B-A3B-MTP-Q8_0 -> Qwen4-35B-A3B lineup swap \u2026",
             "window_48h": false
           }
         ],
