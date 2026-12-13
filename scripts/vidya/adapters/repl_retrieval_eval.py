@@ -217,3 +217,118 @@ def project(native: Any) -> ClaimTuple:
 @register(SPEED_SOURCE_KIND)
 def project_speed(native: Any) -> ClaimTuple:
     return _project(native, SPEED_SOURCE_KIND)
+
+
+# ---------------------------------------------------------------------------
+# MEM-BM25F-FIELD-WEIGHT-SCREEN-1: offline BM25F field-weighting arm (additive; the readers above
+# are untouched). Pure-stdlib so it runs CPU-only with no model. ``bm25f_rank`` is the candidate
+# arm; ``flat_bm25_rank`` is the single-field incumbent-style control over the same documents.
+# ---------------------------------------------------------------------------
+import math
+import re
+import sqlite3
+import time
+
+BM25F_FIELDS = ("title", "aliases", "answers", "body")
+BM25F_WEIGHTS = {"title": 3.0, "aliases": 3.0, "answers": 2.0, "body": 1.0}
+BM25F_K1 = 1.2
+BM25F_B = 0.75
+_TOKEN = re.compile(r"[A-Za-z0-9_]+")
+
+
+def _tokens(text: Any) -> list[str]:
+    return _TOKEN.findall(str(text or "").lower())
+
+
+def bm25f_rank(
+    docs: dict[str, dict[str, str]],
+    query: str,
+    weights: dict[str, float] | None = None,
+    k1: float = BM25F_K1,
+    b: float = BM25F_B,
+) -> list[str]:
+    """Rank doc ids by BM25F (Robertson/Zaragoza): weighted pseudo-tf, per-field length norm."""
+    w = weights or BM25F_WEIGHTS
+    toks = {d: {f: _tokens(doc.get(f)) for f in BM25F_FIELDS} for d, doc in docs.items()}
+    n = len(docs)
+    avg = {f: (sum(len(t[f]) for t in toks.values()) / n or 1.0) if n else 1.0 for f in BM25F_FIELDS}
+    df: dict[str, int] = {}
+    for t in toks.values():
+        for term in {x for f in BM25F_FIELDS for x in t[f]}:
+            df[term] = df.get(term, 0) + 1
+    scores: dict[str, float] = {}
+    for d, t in toks.items():
+        score = 0.0
+        for term in set(_tokens(query)):
+            if term not in df:
+                continue
+            tf = 0.0
+            for f in BM25F_FIELDS:
+                c = t[f].count(term)
+                if c:
+                    tf += w.get(f, 1.0) * c / (1 - b + b * len(t[f]) / avg[f])
+            idf = math.log(1 + (n - df[term] + 0.5) / (df[term] + 0.5))
+            score += idf * tf / (k1 + tf)
+        scores[d] = score
+    return [d for d, _ in sorted(scores.items(), key=lambda kv: (-kv[1], kv[0]))]
+
+
+def flat_bm25_rank(docs: dict[str, dict[str, str]], query: str) -> list[str]:
+    """Control: every field flattened into one body (equal weights, i.e. no field weighting)."""
+    flat = {d: {"body": " ".join(str(doc.get(f) or "") for f in BM25F_FIELDS)} for d, doc in docs.items()}
+    return bm25f_rank(flat, query, {"body": 1.0})
+
+
+def fts5_bm25f_rank(
+    docs: dict[str, dict[str, str]], query: str, weights: dict[str, float] | None = None
+) -> list[str]:
+    """SQLite FTS5 multi-column ``bm25(tbl, w_title, w_aliases, w_answers, w_body)`` variant."""
+    w = weights or BM25F_WEIGHTS
+    terms = sorted(set(_tokens(query)))
+    if not terms:
+        return sorted(docs)
+    con = sqlite3.connect(":memory:")
+    try:
+        con.execute("CREATE VIRTUAL TABLE t USING fts5(doc_id UNINDEXED, title, aliases, answers, body)")
+        con.executemany(
+            "INSERT INTO t VALUES (?,?,?,?,?)",
+            [(d, *(str(doc.get(f) or "") for f in BM25F_FIELDS)) for d, doc in sorted(docs.items())],
+        )
+        match = " OR ".join(f'"{x}"' for x in terms)
+        args = [w[f] for f in BM25F_FIELDS]
+        rows = con.execute(
+            "SELECT doc_id FROM t WHERE t MATCH ? ORDER BY bm25(t, 0.0, ?, ?, ?, ?), doc_id", (match, *args)
+        ).fetchall()
+    finally:
+        con.close()
+    hit = [r[0] for r in rows]
+    return hit + [d for d in sorted(docs) if d not in set(hit)]
+
+
+def rrf_fuse(rankings: list[list[str]], k: int = 60) -> list[str]:
+    """Reciprocal-rank fusion (e.g. BM25F + a dense ranking, when dense output is supplied)."""
+    s: dict[str, float] = {}
+    for r in rankings:
+        for i, d in enumerate(r, 1):
+            s[d] = s.get(d, 0.0) + 1.0 / (k + i)
+    return [d for d, _ in sorted(s.items(), key=lambda kv: (-kv[1], kv[0]))]
+
+
+def screen_metrics(ranker, docs, queries: list[tuple[str, str]]) -> dict[str, float]:
+    """MRR, Recall@5, Recall@10 and per-query latency p50/p95 (ms) over ``(query, gold_id)``."""
+    rr, r5, r10, lat = [], 0, 0, []
+    for q, gold in queries:
+        t0 = time.perf_counter()
+        ranked = ranker(docs, q)
+        lat.append((time.perf_counter() - t0) * 1000.0)
+        pos = ranked.index(gold) + 1 if gold in ranked else 0
+        rr.append(1.0 / pos if pos else 0.0)
+        r5 += 1 if 0 < pos <= 5 else 0
+        r10 += 1 if 0 < pos <= 10 else 0
+    n = len(queries) or 1
+    lat.sort()
+    def pick(p: float) -> float:
+        return lat[min(len(lat) - 1, int(p * len(lat)))] if lat else 0.0
+
+    return {"n": len(queries), "mrr": sum(rr) / n, "recall@5": r5 / n, "recall@10": r10 / n,
+            "p50_ms": pick(0.5), "p95_ms": pick(0.95)}
