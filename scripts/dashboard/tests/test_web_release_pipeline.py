@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import copy
 import json
+import os
 import shutil
 import sys
 from pathlib import Path
@@ -23,8 +24,9 @@ from compile_web_catalog import (  # noqa: E402
 )
 from verify_web_release import validate_catalog, verify_release  # noqa: E402
 
-EIR = Path('/mnt/raid0/llm/epyc-inference-research')
-WEB = Path('/mnt/raid0/llm/epyc-web')
+EIR = Path(os.environ.get('EPYC_EIR_REPO', '/mnt/raid0/llm/epyc-inference-research'))
+# Point at a staging worktree (e.g. EPYC_WEB_DIR=/mnt/raid0/llm/tmp/wt-...-web-site) before publication.
+WEB = Path(os.environ.get('EPYC_WEB_DIR', '/mnt/raid0/llm/epyc-web'))
 
 
 @pytest.fixture
@@ -63,23 +65,31 @@ def test_baseline_self_passes(manifest, catalog):
     validate_catalog(catalog, manifest, EIR, copy.deepcopy(catalog))
 
 
+def test_manifest_forbids_v12_and_v11_tokens(manifest):
+    assert manifest['forbidden_prior_tokens'] == ['v12', 'fdfabc802', 'b11498', 'v11', '32a68f07a', 'b10944']
+    assert (manifest['release_id'], manifest['commit'], manifest['build']) == ('v13.1', 'b50185a54', 'b11518')
+    assert len(manifest['cards']) == 14
+
+
+@pytest.mark.parametrize('token', ['v11', 'v12', 'fdfabc802', 'b11498'])
 @pytest.mark.parametrize('surface', ['kernel_policy', 'hardware_envelope', 'scoreboard'])
-def test_stale_token_fails(manifest, catalog, surface):
+def test_stale_token_fails(manifest, catalog, surface, token):
     if surface == 'kernel_policy':
-        catalog[surface] += ' v11'
+        catalog[surface] += f' {token}'
     elif surface == 'scoreboard':
-        catalog[surface][0]['notes'] += ' v11'
+        catalog[surface][0]['notes'] += f' {token}'
     else:
-        catalog[surface]['stale'] = 'v11'
+        catalog[surface]['stale'] = token
     with pytest.raises(ValueError, match='G1 forbidden'):
         validate_catalog(catalog, manifest, EIR)
 
 
+@pytest.mark.parametrize('token', ['v11', 'v12'])
 @pytest.mark.parametrize('filename', ['index.html', 'README.md'])
-def test_stale_site_file_fails(manifest, sites, filename):
+def test_stale_site_file_fails(manifest, sites, filename, token):
     root, web = sites
     with (web / filename).open('a') as f:
-        f.write('v11')
+        f.write(token)
     with pytest.raises(ValueError, match='G1 forbidden'):
         verify_release(manifest, web, root, EIR)
 
@@ -91,7 +101,7 @@ def test_no_drafter_on_mtp_receipt_fails(manifest, catalog):
     receipt = read_receipt(str(EIR), ref['sha'], ref['path'])
     assert '-md' in receipt['server_cmd']['1'][0]
     assert receipt_facts(receipt, 1)['drafter_label'] == 'MTP d=5'
-    target['spec'] = '96T-MI · no drafter'
+    target['spec'] = '48T-MI · no drafter'
     with pytest.raises(ValueError, match='drafter presence'):
         validate_catalog(catalog, manifest, EIR)
 
@@ -102,9 +112,11 @@ def test_mtp_on_plain_receipt_fails(manifest, catalog):
         validate_catalog(catalog, manifest, EIR)
 
 
-@pytest.mark.parametrize('variant', [None, 'q4_k_m'])
-def test_fabricated_cell_fails(manifest, catalog, variant):
-    target = catalog['scoreboard'][0]
+@pytest.mark.parametrize('identity,variant', [
+    ('gpu-qwen4-35b-a3b', None), ('gpu-qwen4-35b-a3b', 'q4_k_m'),
+    ('gpu-qwen38-27b', 'exl3_4p00bpw'), ('cpu-qwen4-35b-a3b', 'q4_k_m'), ('gpu-qwen38-flash-next', None)])
+def test_fabricated_cell_fails(manifest, catalog, identity, variant):
+    target = card(catalog, identity)
     if variant:
         target = next(v for v in target['quant_variants'] if v['id'] == variant)
     target['ctx_np_matrix']['rows'][0]['cells'][0]['num'] += 1
@@ -156,7 +168,9 @@ def test_48t_downgrade_requires_reason(catalog):
 
 def test_gate_baseline_silent_regression_fails(manifest, catalog):
     baseline = copy.deepcopy(catalog)
-    target = card(baseline, 'cpu-qwen3-vl-30b')
+    # Pick a receipt card that declares no allow_regression_reason in the v13.1 manifest.
+    assert not next(c for c in manifest['cards'] if c['id'] == 'hybrid-deepseek-v41-flash').get('allow_regression_reason')
+    target = card(baseline, 'hybrid-deepseek-v41-flash')
     target['ctx_np_matrix']['rows'][0]['cells'][0]['num'] *= 1.2
     with pytest.raises(ValueError, match='unexplained regression'):
         validate_catalog(catalog, manifest, EIR, baseline)
@@ -268,7 +282,7 @@ def test_cli_check_and_dry_run_do_not_write(manifest, sites):
     watched = [web / name for name in ('styles.css', 'index.html', 'data/catalog.json')]
     watched += [root / 'dashboard/static/amd-ai-lab/data/catalog.json']
     before = {p: p.read_bytes() for p in watched}
-    base = ['nice', '-n', '19', 'taskset', '-c', '72-79', sys.executable,
+    base = ['nice', '-n', '19', 'taskset', '-c', '16-23', sys.executable,
             str(ROOT / 'scripts/dashboard/compile_web_catalog.py'),
             '--manifest', str(ROOT / 'data/web_release_manifest.yaml'),
             '--eir-repo', str(EIR), '--catalog', str(web / 'data/catalog.json')]
@@ -348,3 +362,36 @@ def test_allowed_releases_supports_v13_and_v13p1_fail_closed(monkeypatch):
         else:
             with pytest.raises(ValueError, match="receipt release mismatch"):
                 compiler.receipt_bindings(declaration, EIR, manifest)
+
+
+def test_undeclared_unmeasured_cell_fails_closed(manifest, catalog):
+    declaration = next(c for c in manifest['cards'] if c['id'] == 'cpu-qwen4-35b-a3b')
+    assert len(declaration['unmeasured_cells']) == 18  # 2 rows x 3 cols x {default, q8_0, q4_k_m}
+    validate_catalog(catalog, manifest, EIR)
+    declaration['unmeasured_cells'].pop('q4_k_m|np=4 (4x12T · cool 2-node)|d1M')
+    with pytest.raises(ValueError, match='missing receipt cell'):
+        validate_catalog(catalog, manifest, EIR)
+
+
+def test_quant_mislabel_fails(manifest, catalog):
+    target = next(v for v in card(catalog, 'gpu-qwen38-27b')['quant_variants'] if v['id'] == 'exl3_4p00bpw')
+    target['quant'] = 'Q8_0'
+    with pytest.raises(ValueError, match='weight quant mismatch'):
+        validate_catalog(catalog, manifest, EIR)
+
+
+def test_v13p1_receipts_pin_full_shas_and_allowed_releases(manifest):
+    for declaration in manifest['cards']:
+        for ref in declaration['receipts']:
+            assert len(ref['sha']) == 40, (declaration['id'], ref['sha'])
+            doc = read_receipt(str(EIR), ref['sha'], ref['path'])
+            assert (str(doc['commit'])[:9], doc['build']) in {('b50185a54', 'b11518'), ('940a961bf', 'b11517')}
+
+
+def test_unexplained_v13p1_regression_fails_against_baseline(manifest, catalog):
+    baseline = copy.deepcopy(catalog)
+    card(baseline, 'gpu-qwen3-vl-30b')['ctx_np_matrix']['rows'][0]['cells'][0]['num'] *= 1.2
+    validate_catalog(catalog, manifest, EIR, baseline)  # declared reason covers it
+    next(c for c in manifest['cards'] if c['id'] == 'gpu-qwen3-vl-30b').pop('allow_regression_reason')
+    with pytest.raises(ValueError, match='unexplained regression'):
+        validate_catalog(catalog, manifest, EIR, baseline)
