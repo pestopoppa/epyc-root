@@ -1601,12 +1601,12 @@
       "closed_in_file": 77,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 6,
+        "churn_48h": 5,
         "churn_7d": 26,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1615,7 +1615,7 @@
           "ticked": 25,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
+        "closed_48h": 5,
         "closed_7d": 25,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -1676,7 +1676,7 @@
             "kind": "ticked",
             "sha": "ebcab0952c5db346c7589bf7496eb40024832ba3",
             "text": "[non-inference] **Run the repaired RTE-Prefix live A/B and semantic gate** under a granted infer\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-11",
