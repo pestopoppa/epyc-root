@@ -188,11 +188,11 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-13T14:30:14Z",
-  "head_sha": "febbdfe1b03b27adb15b9189217711ea835a3973",
+  "generated_at": "2026-12-13T14:45:54Z",
+  "head_sha": "cbc5e224c75e763a1b5e9cb3c7cbb2a648a7af60",
   "inflow_summary": {
     "churn_48h": 40,
-    "churn_7d": 283,
+    "churn_7d": 284,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
@@ -202,11 +202,11 @@
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 22,
-      "ticked": 255,
+      "ticked": 256,
       "transferred_folded": 6
     },
     "closed_48h": 40,
-    "closed_7d": 255,
+    "closed_7d": 256,
     "followup_48h": 1,
     "followup_7d": 5,
     "intake_48h": 38,
@@ -475,7 +475,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 3,
+      "age_days": 0,
       "archived_closed": 139,
       "blocked": 1,
       "blocked_by": [],
@@ -494,22 +494,22 @@
       "handoff": "memory-program.md",
       "id": "EVL-10",
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 3,
+        "churn_48h": 1,
+        "churn_7d": 4,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 3,
+        "closed_48h": 1,
+        "closed_7d": 4,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -517,6 +517,15 @@
         "open_followup_backed": 19,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-13",
+            "dest": null,
+            "id": "MEM-BM25F-FIELD-WEIGHT-SCREEN-1",
+            "kind": "ticked",
+            "sha": "cbc5e224c75e763a1b5e9cb3c7cbb2a648a7af60",
+            "text": "[non-inference] Add an offline BM25F field-weighting arm (weighting aliases/title/answers above \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-10",
             "dest": null,
@@ -567,7 +576,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-10",
+      "last_advanced": "2026-12-13",
       "next_action": "Run memt.gguf recall audit (MEM-DSWAP-BIAS-AUDIT-1 merged); write M-12f note & advance UTM-P1a.3/V2",
       "open": 25,
       "priority": 0.3214,
@@ -1195,12 +1204,12 @@
       "handoff": "long-context-program.md",
       "id": "INF-59",
       "inflow": {
-        "churn_48h": 4,
+        "churn_48h": 3,
         "churn_7d": 17,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1209,7 +1218,7 @@
           "ticked": 16,
           "transferred_folded": 1
         },
-        "closed_48h": 4,
+        "closed_48h": 3,
         "closed_7d": 16,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -1252,7 +1261,7 @@
             "kind": "ticked",
             "sha": "2a8d8b16c30768a8797bc6dd5ad5e2009495f75d",
             "text": "[inference] Rehabilitate `LSA-CPU-SPARSE-E2E` (`3dd113132`, previously +9.17% f16 KV and +34.61%\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-11",
@@ -3881,15 +3890,15 @@
       "archived_closed": 450,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 557,
-      "closed_in_file": 107,
-      "dispatchable": 22,
+      "closed": 558,
+      "closed_in_file": 108,
+      "dispatchable": 21,
       "domain": "routing-and-optimization",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 4,
-        "inference_gated": 14,
+        "inference_gated": 13,
         "operator_gated": 5
       },
       "guarded": 0,
@@ -3916,7 +3925,7 @@
         "followup_7d": 2,
         "intake_48h": 4,
         "intake_7d": 11,
-        "open_followup_backed": 16,
+        "open_followup_backed": 15,
         "open_intake_backed": 7,
         "recent_churns": [
           {
@@ -4062,7 +4071,7 @@
       },
       "last_advanced": "2026-12-12",
       "next_action": "Run KPF-PRESSURE-RESTORE-27B-PEER-GATE & KPF-P1-REBASE-C23 (KPF-TOKENCAKE-OFFLOAD-1 merged & closed)",
-      "open": 23,
+      "open": 22,
       "priority": 0.9643,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep HSF-5P-NEXT-PROFILE-2: missing launcher: stopped 23:29:54Z rc1 by the ws58 ",
