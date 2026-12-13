@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-13T16:08:16Z",
-  "head_sha": "162ba0482588ce4425069d12282f219dd2b4b1ce",
+  "generated_at": "2026-12-13T16:15:45Z",
+  "head_sha": "b50052ac3c5612bcac483b1b8139bac0f28bd1d6",
   "inflow_summary": {
-    "churn_48h": 39,
-    "churn_7d": 288,
+    "churn_48h": 40,
+    "churn_7d": 290,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 39,
+      "ticked": 40,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 22,
-      "ticked": 260,
+      "ticked": 262,
       "transferred_folded": 6
     },
-    "closed_48h": 39,
-    "closed_7d": 260,
+    "closed_48h": 40,
+    "closed_7d": 262,
     "followup_48h": 1,
     "followup_7d": 5,
     "intake_48h": 28,
@@ -1204,12 +1204,12 @@
       "handoff": "long-context-program.md",
       "id": "INF-59",
       "inflow": {
-        "churn_48h": 3,
+        "churn_48h": 2,
         "churn_7d": 17,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1218,7 +1218,7 @@
           "ticked": 16,
           "transferred_folded": 1
         },
-        "closed_48h": 3,
+        "closed_48h": 2,
         "closed_7d": 16,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -1252,7 +1252,7 @@
             "kind": "ticked",
             "sha": "eee53684858e10e77b8ab139dbc3d7b086361aea",
             "text": "[non-inference] Run two zero-training offline screens on existing saved Qwen3.8-27B/Qwen4 Q/K/V \u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-11",
@@ -3763,18 +3763,18 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 121,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 143,
-      "closed_in_file": 22,
-      "dispatchable": 16,
+      "closed": 145,
+      "closed_in_file": 24,
+      "dispatchable": 14,
       "domain": "routing-and-optimization",
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 0,
-        "dep_blocked": 16,
+        "dep_blocked": 14,
         "inference_gated": 0,
         "operator_gated": 0
       },
@@ -3782,29 +3782,47 @@
       "handoff": "stack-lifecycle-program.md",
       "id": "RTG-36",
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 5,
+        "churn_48h": 3,
+        "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 7,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 5,
+        "closed_48h": 3,
+        "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 1,
-        "open_followup_backed": 15,
+        "open_followup_backed": 13,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-13",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "b50052ac3c5612bcac483b1b8139bac0f28bd1d6",
+            "text": "SCG-PRIORS-WARM-b \u2014 switch the default-start readers to live_stack_default_launch_role_records()\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-13",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "b50052ac3c5612bcac483b1b8139bac0f28bd1d6",
+            "text": "SCG-SPEECH-OMP-PASSIVE \u2014 give the speech servers a passive OMP wait policy. (filed 2026-10-03,",
+            "window_48h": true
+          },
           {
             "date": "2026-12-12",
             "dest": null,
@@ -3864,9 +3882,9 @@
           }
         ]
       },
-      "last_advanced": "2026-12-12",
+      "last_advanced": "2026-12-13",
       "next_action": "Recompile stack_priors (OP-72) & reload for SCG-PRIORS-WARM-b; finish DRAFT-SEL-2; run SSU-F16 & SEC-ART-POST-f/d",
-      "open": 16,
+      "open": 14,
       "priority": 0.7143,
       "priority_basis": {
         "basis": "T2 non-inference best open item (N): SEC-ART-POST-f \u2014 Recompile the orchestrator lean registry + stack_priors from the master r",

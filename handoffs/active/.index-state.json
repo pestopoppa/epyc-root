@@ -28,7 +28,7 @@
       "blocked": 3,
       "handoffs": 9,
       "oldest_advance": "2026-12-08",
-      "open": 235
+      "open": 233
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -2185,12 +2185,12 @@
       "closed_in_file": 23,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 3,
+        "churn_48h": 2,
         "churn_7d": 17,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2199,7 +2199,7 @@
           "ticked": 16,
           "transferred_folded": 1
         },
-        "closed_48h": 3,
+        "closed_48h": 2,
         "closed_7d": 16,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -2233,7 +2233,7 @@
             "kind": "ticked",
             "sha": "eee53684858e10e77b8ab139dbc3d7b086361aea",
             "text": "[non-inference] Run two zero-training offline screens on existing saved Qwen3.8-27B/Qwen4 Q/K/V \u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-11",
@@ -3347,33 +3347,51 @@
     "stack-lifecycle-program.md": {
       "archived_closed": 121,
       "blocked": 0,
-      "closed": 143,
-      "closed_in_file": 22,
+      "closed": 145,
+      "closed_in_file": 24,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 5,
+        "churn_48h": 3,
+        "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 7,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 5,
+        "closed_48h": 3,
+        "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 1,
-        "open_followup_backed": 15,
+        "open_followup_backed": 13,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-13",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "b50052ac3c5612bcac483b1b8139bac0f28bd1d6",
+            "text": "SCG-PRIORS-WARM-b \u2014 switch the default-start readers to live_stack_default_launch_role_records()\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-13",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "b50052ac3c5612bcac483b1b8139bac0f28bd1d6",
+            "text": "SCG-SPEECH-OMP-PASSIVE \u2014 give the speech servers a passive OMP wait policy. (filed 2026-10-03,",
+            "window_48h": true
+          },
           {
             "date": "2026-12-12",
             "dest": null,
@@ -3433,8 +3451,8 @@
           }
         ]
       },
-      "last_advanced": "2026-12-12",
-      "open": 16,
+      "last_advanced": "2026-12-13",
+      "open": 14,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
