@@ -188,11 +188,11 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-14T10:44:59Z",
-  "head_sha": "9556f8739dfd7c63fd6ceff4d03574f6ebf01ada",
+  "generated_at": "2026-12-14T11:00:59Z",
+  "head_sha": "7cc68428dc032e27f27f4d28036b90e7c956d531",
   "inflow_summary": {
     "churn_48h": 43,
-    "churn_7d": 274,
+    "churn_7d": 273,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
@@ -202,11 +202,11 @@
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 22,
-      "ticked": 246,
+      "ticked": 245,
       "transferred_folded": 6
     },
     "closed_48h": 43,
-    "closed_7d": 246,
+    "closed_7d": 245,
     "followup_48h": 0,
     "followup_7d": 5,
     "intake_48h": 42,
@@ -4067,7 +4067,7 @@
       "id": "UFH-01",
       "inflow": {
         "churn_48h": 6,
-        "churn_7d": 29,
+        "churn_7d": 28,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -4077,11 +4077,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 28,
+          "ticked": 27,
           "transferred_folded": 0
         },
         "closed_48h": 6,
-        "closed_7d": 28,
+        "closed_7d": 27,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
