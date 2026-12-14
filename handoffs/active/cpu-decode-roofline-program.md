@@ -556,6 +556,9 @@ Ratios (all **recipe-to-recipe, not knob-controlled**; `bin-r1 10303 vs ef81196d
 - [ ] **MOE-TOKEN-ALPHA-CPU-SCREEN-1** [inference] Implement env-gated LLAMA_MOE_TOKEN_ALPHA_KTRAIN token-level routing mass rescale (alpha = sum(top-r)/sum(top-k_train), shared expert untouched, guarded OFF for Gemma4/l1+RMSNorm/norm_w=false/DeepSeek-sigmoid) in both build_moe_ffn and qwen4exp-fused.cpp plus wire existing hparams.n_expert_used_il(il) into qwen3moe/qwen35moe/qwen3next, and run a 6-control Zen 5 CPU screen at r in {4,6} (uniform and hand-set non-uniform array) on Qwen4-35B-A3B and Qwen3.8-Flash-Next measuring KLD vs A/A floor, Tool-JSON accuracy, and paired ABBA tg.
       · done when: Env-gated patch passes unit parity (alpha=1 at r=k_train), and Zen 5 CPU ABBA receipt logs KLD, Tool-JSON, and tg for r in {4,6} uniform + non-uniform vs stock k=8 with GO (>=1.10x tg at KLD<=0.005 & Tool-JSON drop<=2 pp) or DROP verdict.
       · gate: none        · inputs: `research/deep-dives/intake-20261213-dec13/d01-watch-your-norms-token-alpha.md` `research/deep-dives/intake-20261213-dec13/w1b-lexi-layerwise-moe-budget.md`
+- [ ] **MOE-CASE-ALPHA-1** [inference] Add an equal-budget k in {4, 6} CASE contribution-aware expert ranking arm (combining router weight and activation/down-proj norm estimate, preserving shared expert) alongside gate-only top-k with and without LLAMA_MOE_TOKEN_ALPHA_KTRAIN on Zen 5 CPU Qwen4-35B-A3B and Qwen3.8-Flash-Next, measuring estimator bytes, KLD, Tool-JSON accuracy, and paired ABBA tg (GO >=+2 pp Tool-JSON or <=0.5x KLD vs gate-only at <=2% tg cost, else DROP).
+      · done when: Zen 5 CPU screen logs paired gate-only vs CASE ranking (with/without token-alpha) at k in {4, 6} including estimator overhead bytes, KLD, Tool-JSON, and ABBA tg with GO/DROP verdict.
+      · gate: none        · inputs: `research/deep-dives/intake-20261214-dec14/d06.md`
 
 ### Dec 1, 2026 Morning Brief — Dormant Monitors & Knowledge-Only Closures
 

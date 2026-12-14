@@ -103,6 +103,9 @@
   measured regression before adopting it.
 - **[declined: ws58 2026-11-03 content-review: merged into the fit task as its acceptance]** Report fit residuals per role. A form that smooths away the turnover is worse
   than a table, because it is confidently wrong in the region the router cares about.
+- [ ] **TPOOL-NSEQ-GUARD-1** [inference] Backport upstream PR #34649's 6-line needs_batch_threads() decode-threadpool selector to v13.1 src/llama-context.cpp:2301 (replacing latent ubatch.n_tokens > 1 bug) and add a unit/launch guard verifying pure multi-sequence decode routes to threadpool (-t) whenever -t != -tb.
+      · done when: 6-line needs_batch_threads() patch compiles cleanly on v13.1, passes multi-sequence decode threadpool unit test with -t != -tb, and shows zero regression on -t == -tb launches.
+      · gate: none        · inputs: `research/deep-dives/intake-20261214-dec14/d01.md`
 
 ### SESSION APPEND 2026-07-31 (20:00–21:00Z) — W3 LANDED AND LIVE; W1 BLOCKED ON A BINARY PATH
 - [ ] **Propagate the `dual-half-negative` supersession to the LIVE strategy store.** [too-big: live strategy-store seeding requires the embedder service owner] The YAML is the

@@ -78,6 +78,9 @@
 - [x] **AKX-MOAT-WAVE64-GUARD-1** *(DONE 2026-12-13 — all 5 MOAT wave64 checks + `--wave64` gate in `scripts/autokernel/reciprocal_source_preflight.py`, 50 passed, ruff clean; Seismic AVX-512 vs Zen 5 note at `docs/reports/akx-moat-wave64-and-seismic-zen5-20261213.md`)* [no-belief: build/landing] [non-inference] Add MOAT wave64 fault-pattern checks (uint32 ballot truncation, over-wide __shfl width clamp, warpSize-sized shared arrays, __HIP_PLATFORM_AMD__ ordering before hip_runtime.h, and -ffp-contract=fast vs bit-exact gates) into AutoKernel static preflight checks plus unit tests, and run a bounded static inspection of magnitudedev/magnitude@61035d0bb25b Seismic AVX-512 lowering against our Zen 5 cost model.
       · done when: All 5 MOAT wave64 static rules pass targeted unit tests with synthetic positive/negative fixtures, ruff clean, and Seismic AVX-512 analytic-model comparison note filed.
       · gate: none        · inputs: `research/deep-dives/intake-20261213-dec13/d04-rocm-rewind-ultraquant-moat.md` `research/deep-dives/intake-20261213-dec13/d05-magnitude-and-gcpu.md`
+- [ ] **AKX-FPA-GFX90A-1** [non-inference] Build an offline deterministic gfx90a (CDNA2: 104 CU, wave64, 64 KiB LDS, 1.6 TB/s HBM2e, MFMA rates) Formal Performance Analyzer calibrated on existing AKX-ALL-35 and C6 rocprofv3 kernel traces, validating held-out Spearman rank correlation before any AutoKernel loop integration (GO held-out rho >= 0.85, else DROP; retired AutoKernel loop hold stays active).
+      · done when: Offline gfx90a analytic predictor passes unit tests, logs held-out Spearman rank correlation on existing AKX-ALL-35/C6 traces, and files GO (rho >= 0.85) or DROP without touching GPU or retired-loop hold.
+      · gate: none        · inputs: `research/deep-dives/intake-20261214-dec14/d06.md`
 
 ### Keep-gate review checklist
 
