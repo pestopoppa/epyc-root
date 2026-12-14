@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-14T10:32:01Z",
-  "head_sha": "637d234fce1f21450a9d13bf3be14dc6e2d7f987",
+  "generated_at": "2026-12-14T10:38:33Z",
+  "head_sha": "d91421d1e308ba97036869464e37e855d4d68f78",
   "inflow_summary": {
-    "churn_48h": 36,
-    "churn_7d": 267,
+    "churn_48h": 42,
+    "churn_7d": 273,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 36,
+      "ticked": 42,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 22,
-      "ticked": 239,
+      "ticked": 245,
       "transferred_folded": 6
     },
-    "closed_48h": 36,
-    "closed_7d": 239,
+    "closed_48h": 42,
+    "closed_7d": 245,
     "followup_48h": 0,
     "followup_7d": 5,
     "intake_48h": 42,
@@ -569,7 +569,7 @@
     },
     {
       "actionable_open": 7,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 240,
       "blocked": 0,
       "blocked_by": [],
@@ -588,22 +588,22 @@
       "handoff": "eval-tower-program.md",
       "id": "EVL-14",
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 14,
+        "churn_48h": 3,
+        "churn_7d": 16,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 13,
+          "ticked": 15,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 13,
+        "closed_48h": 3,
+        "closed_7d": 15,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 3,
@@ -611,6 +611,24 @@
         "open_followup_backed": 17,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-14",
+            "dest": null,
+            "id": "EV14-WIRE-INVALIDATE-1",
+            "kind": "ticked",
+            "sha": "d91421d1e308ba97036869464e37e855d4d68f78",
+            "text": "[non-inference] Wire the already-built EV-14b 3-state resolution-band gate (PASS/INCONCLUSIVE_BA\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-14",
+            "dest": null,
+            "id": "EV-ADAPT-TEST-GAP-1",
+            "kind": "ticked",
+            "sha": "d91421d1e308ba97036869464e37e855d4d68f78",
+            "text": "[non-inference] Extend EVL14's zero-overlap held-out split audit from SkillBank skills to E23 Au\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-13",
             "dest": null,
@@ -664,24 +682,6 @@
             "sha": "d8da83a97b3a5186014b0ff45815ffb36ea45f0d",
             "text": "1c-fix (PRODUCTION-TOUCHING, GATED \u2014 scoped by the audit). (a) Vendor the canonical answer_scori\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": "EVL14-SKILL-AB-SIMPLE-REWRITE-CONTROL-1",
-            "kind": "ticked",
-            "sha": "d4f9635cdf4afc756aa64dfecc45526701d9d47a",
-            "text": "[non-inference] Require paired no-skill, original-skill, and simple-rewrite baselines plus held-\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": "EVL14-JUDGE-ORDER-SWAP-AUDIT-1",
-            "kind": "ticked",
-            "sha": "d4f9635cdf4afc756aa64dfecc45526701d9d47a",
-            "text": "[non-inference] Add randomized answer-order A/B swap and tie-retention checks to pairwise LLM/au\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -733,7 +733,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-13",
+      "last_advanced": "2026-12-14",
       "next_action": "Run EV-JUDGE-FPR-1 & EV-4b/EV-25 on stack-up; close AEI-AP-RERUN-ARM",
       "open": 23,
       "priority": 0.2143,
@@ -873,15 +873,15 @@
       "archived_closed": 248,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 251,
-      "closed_in_file": 3,
-      "dispatchable": 8,
+      "closed": 252,
+      "closed_in_file": 4,
+      "dispatchable": 7,
       "domain": "inference-research",
       "effective_readiness": "actionable",
       "gate_breakdown": {
         "actionable": 4,
         "dep_blocked": 0,
-        "inference_gated": 3,
+        "inference_gated": 2,
         "operator_gated": 1
       },
       "guarded": 0,
@@ -908,7 +908,7 @@
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 1,
-        "open_followup_backed": 8,
+        "open_followup_backed": 7,
         "open_intake_backed": 0,
         "recent_churns": [],
         "recent_followups": [],
@@ -926,7 +926,7 @@
       },
       "last_advanced": "2026-12-03",
       "next_action": "Run POST1129-NUMA-TOPOLOGY Q38FN/A3B 96T sweep; update placement rules in contention_matrix.yaml",
-      "open": 8,
+      "open": 7,
       "priority": 0.6071,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): P2-2. Establish production anchors for the three roles that have none.",
@@ -2209,7 +2209,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 153,
       "blocked": 0,
       "blocked_by": [
@@ -2230,22 +2230,22 @@
       "handoff": "autokernel-akx-program.md",
       "id": "INF-82",
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 8,
+        "churn_48h": 3,
+        "churn_7d": 9,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 8,
+          "ticked": 9,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 8,
+        "closed_48h": 3,
+        "closed_7d": 9,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 3,
@@ -2253,6 +2253,15 @@
         "open_followup_backed": 8,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-14",
+            "dest": null,
+            "id": "AKX-FPA-GFX90A-1",
+            "kind": "ticked",
+            "sha": "d91421d1e308ba97036869464e37e855d4d68f78",
+            "text": "[non-inference] Build an offline deterministic gfx90a (CDNA2: 104 CU, wave64, 64 KiB LDS, 1.6 TB\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-13",
             "dest": null,
@@ -2315,15 +2324,6 @@
             "sha": "903879d0296054f182bddef52fc4dfb2ecc0976f",
             "text": "[non-inference] Author and hipcc-compile a minimal gfx90a intra-kernel s_memtime/s_memrealtime w\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-07",
-            "dest": null,
-            "id": "AKX-WAVE64-STATIC-AND-DISPATCH-GATE-1",
-            "kind": "ticked",
-            "sha": "903879d0296054f182bddef52fc4dfb2ecc0976f",
-            "text": "[non-inference] Evaluate an advisory wave64/LDS static-check and emitted-artifact dispatch-witne\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -2369,7 +2369,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-13",
+      "last_advanced": "2026-12-14",
       "next_action": "Run AKX-P2d W3 CPU floor, AKX-P3a confirmation rows (post-hold) & AKX-ALL-3..34",
       "open": 9,
       "priority": 0.1786,
@@ -2853,7 +2853,7 @@
     },
     {
       "actionable_open": 10,
-      "age_days": 6,
+      "age_days": 0,
       "archived_closed": 314,
       "blocked": 1,
       "blocked_by": [],
@@ -2872,22 +2872,22 @@
       "handoff": "autopilot-program.md",
       "id": "RTG-02",
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 6,
+        "churn_48h": 2,
+        "churn_7d": 8,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 5,
+          "ticked": 7,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 5,
+        "closed_48h": 2,
+        "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -2895,6 +2895,24 @@
         "open_followup_backed": 57,
         "open_intake_backed": 10,
         "recent_churns": [
+          {
+            "date": "2026-12-14",
+            "dest": null,
+            "id": "AP-PREDECLARE-EFFECT-1",
+            "kind": "ticked",
+            "sha": "d91421d1e308ba97036869464e37e855d4d68f78",
+            "text": "[non-inference] Add a required pre-run expected_signal and expected_delta schema field to AutoPi\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-14",
+            "dest": null,
+            "id": "AP-PROPOSER-GENWISE-EVAL-1",
+            "kind": "ticked",
+            "sha": "d91421d1e308ba97036869464e37e855d4d68f78",
+            "text": "[non-inference] Build an offline replay-only generation-wise proposer/controller evaluation scri\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -2972,7 +2990,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-08",
+      "last_advanced": "2026-12-14",
       "next_action": "Carry the model-keyed preservation decision into the v11 qualification package.",
       "open": 67,
       "priority": 0.2857,
@@ -3814,7 +3832,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 450,
       "blocked": 1,
       "blocked_by": [],
@@ -3833,22 +3851,22 @@
       "handoff": "kv-cache-program.md",
       "id": "RTG-58",
       "inflow": {
-        "churn_48h": 4,
-        "churn_7d": 36,
+        "churn_48h": 5,
+        "churn_7d": 37,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 36,
+          "ticked": 37,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
-        "closed_7d": 36,
+        "closed_48h": 5,
+        "closed_7d": 37,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 4,
@@ -3856,6 +3874,15 @@
         "open_followup_backed": 15,
         "open_intake_backed": 7,
         "recent_churns": [
+          {
+            "date": "2026-12-14",
+            "dest": null,
+            "id": "KPF-CKPT-GEOMETRIC-RETENTION-1",
+            "kind": "ticked",
+            "sha": "d91421d1e308ba97036869464e37e855d4d68f78",
+            "text": "[non-inference] Run an offline replay screen on saved multi-turn agentic prompt traces comparing\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-13",
             "dest": null,
@@ -3917,15 +3944,6 @@
             "kind": "ticked",
             "sha": "f1e0e8893103fbad84e31cb20ad48e8fd8fde89f",
             "text": "KPF-18: P1 gate (GPU window, :8083 production argv on the fork build; workspace-ec). [inference]\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-11",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "015d8713ff5e757aea5e6add2d951409b8fcbe1b",
-            "text": "KPF-50: rocprof profile first (GPU window). [inference] On the P1 build, at 4 \u00d7 80k with a 60k f\u2026",
             "window_48h": false
           }
         ],
@@ -3997,7 +4015,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-13",
+      "last_advanced": "2026-12-14",
       "next_action": "Run KPF-PRESSURE-RESTORE-27B-PEER-GATE & KPF-P1-REBASE-C23 (KPF-TOKENCAKE-OFFLOAD-1 merged & closed)",
       "open": 22,
       "priority": 0.9643,
