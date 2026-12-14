@@ -991,7 +991,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 6,
+        "churn_7d": 5,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1001,11 +1001,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 5,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 5,
+        "closed_7d": 4,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 3,
@@ -1056,15 +1056,6 @@
             "kind": "ticked",
             "sha": "5fc7e75911098931f0f26551afacd78d3d6d3691",
             "text": "[inference] Profile one served hybrid model (Qwen3.8-Flash-Next or Qwen4-35B-A3B, MTP on vs off,\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-07",
-            "dest": null,
-            "id": "MOE-TOPR-CORRECTION-KLD-PROBE-1",
-            "kind": "ticked",
-            "sha": "16b9007a08b22cddd66f6ce2b4c16c6e2343cdb5",
-            "text": "[inference] Run the offline CPU-only top-r expert-correction KLD probe on Qwen3.6-35B-A3B (no MI\u2026",
             "window_48h": false
           }
         ],
@@ -1715,7 +1706,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 3,
-        "churn_7d": 18,
+        "churn_7d": 17,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1725,11 +1716,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 18,
+          "ticked": 17,
           "transferred_folded": 0
         },
         "closed_48h": 3,
-        "closed_7d": 18,
+        "closed_7d": 17,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
@@ -1928,7 +1919,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 4,
-        "churn_7d": 37,
+        "churn_7d": 36,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1938,11 +1929,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 37,
+          "ticked": 36,
           "transferred_folded": 0
         },
         "closed_48h": 4,
-        "closed_7d": 37,
+        "closed_7d": 36,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 2,
@@ -2386,7 +2377,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 8,
+        "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2396,11 +2387,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 8,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 8,
+        "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -2469,15 +2460,6 @@
             "kind": "ticked",
             "sha": "b4fad5ed9cdf5df65ae413059bd0b3ec158a3bfe",
             "text": "TD-23.D1 \u2014 Prepare d1-2B as TD-23's local compact decision backend, behind parity and batch-inva\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-07",
-            "dest": null,
-            "id": "QWEN4-MTP-HNORM-AB-1",
-            "kind": "ticked",
-            "sha": "6ecb61470a16c05d58d972dba31bb1e85ad47e36",
-            "text": "[inference] Check whether the fork contains upstream commit 0a069810 (MTP hidden norm over the f\u2026",
             "window_48h": false
           }
         ],
@@ -2919,7 +2901,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 2,
-        "churn_7d": 31,
+        "churn_7d": 30,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2929,11 +2911,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 6,
-          "ticked": 20,
+          "ticked": 19,
           "transferred_folded": 5
         },
         "closed_48h": 2,
-        "closed_7d": 20,
+        "closed_7d": 19,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 3,
