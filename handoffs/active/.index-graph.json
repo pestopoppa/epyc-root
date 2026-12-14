@@ -188,8 +188,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-14T10:22:45Z",
-  "head_sha": "bfc4f5dea2357d649ecf47f6214ed7c539d25f3b",
+  "generated_at": "2026-12-14T10:32:01Z",
+  "head_sha": "637d234fce1f21450a9d13bf3be14dc6e2d7f987",
   "inflow_summary": {
     "churn_48h": 36,
     "churn_7d": 267,
@@ -568,18 +568,18 @@
       "track": "episodic memory integrity"
     },
     {
-      "actionable_open": 9,
+      "actionable_open": 7,
       "age_days": 1,
       "archived_closed": 240,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 278,
-      "closed_in_file": 38,
-      "dispatchable": 24,
+      "closed": 280,
+      "closed_in_file": 40,
+      "dispatchable": 22,
       "domain": "research-evaluation",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 9,
+        "actionable": 7,
         "dep_blocked": 7,
         "inference_gated": 4,
         "operator_gated": 5
@@ -608,7 +608,7 @@
         "followup_7d": 0,
         "intake_48h": 3,
         "intake_7d": 9,
-        "open_followup_backed": 19,
+        "open_followup_backed": 17,
         "open_intake_backed": 6,
         "recent_churns": [
           {
@@ -691,7 +691,7 @@
             "id": "EV14-WIRE-INVALIDATE-1",
             "intakes": [],
             "title": "[non-inference] Wire the already-built EV-14b 3-state resolution-band gate (PASS/INCONCLUSIVE_BA\u2026",
-            "ts": "2026-12-14T10:22:22+00:00",
+            "ts": "2026-12-14T10:23:13+00:00",
             "via": "research-intake: Dec 14 brief (intake-4008..4041, 14 box",
             "window_48h": true
           },
@@ -700,7 +700,7 @@
             "id": "EV-ADAPT-TEST-GAP-1",
             "intakes": [],
             "title": "[non-inference] Extend EVL14's zero-overlap held-out split audit from SkillBank skills to E23 Au\u2026",
-            "ts": "2026-12-14T10:22:22+00:00",
+            "ts": "2026-12-14T10:23:13+00:00",
             "via": "research-intake: Dec 14 brief (intake-4008..4041, 14 box",
             "window_48h": true
           },
@@ -735,7 +735,7 @@
       },
       "last_advanced": "2026-12-13",
       "next_action": "Run EV-JUDGE-FPR-1 & EV-4b/EV-25 on stack-up; close AEI-AP-RERUN-ARM",
-      "open": 25,
+      "open": 23,
       "priority": 0.2143,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): EV-9 frontier-tier candidate \u2014 FrontierCS (arXiv 2512.15699). EV-9 records production suit",
@@ -918,7 +918,7 @@
             "id": "TPOOL-NSEQ-GUARD-1",
             "intakes": [],
             "title": "[inference] Backport upstream PR #34649's 6-line needs_batch_threads() decode-threadpool selecto\u2026",
-            "ts": "2026-12-14T10:22:22+00:00",
+            "ts": "2026-12-14T10:23:13+00:00",
             "via": "research-intake: Dec 14 brief (intake-4008..4041, 14 box",
             "window_48h": true
           }
@@ -1087,7 +1087,7 @@
             "id": "Q38FN-MTP-DEPTH-SAMPLED-RECHECK-1",
             "intakes": [],
             "title": "[inference] Run a bounded Zen 5 48T/96T paired ABBA MTP depth sweep d in {1, 2, 3, 5} on Qwen3.8\u2026",
-            "ts": "2026-12-14T10:22:22+00:00",
+            "ts": "2026-12-14T10:23:13+00:00",
             "via": "research-intake: Dec 14 brief (intake-4008..4041, 14 box",
             "window_48h": true
           },
@@ -1279,7 +1279,7 @@
             "id": "QSA-GVR-TOPK-1",
             "intakes": [],
             "title": "[inference] Dump QSA indexer scores alongside indices on Qwen4-35B-A3B at 32K/256K/704K (extendi\u2026",
-            "ts": "2026-12-14T10:22:22+00:00",
+            "ts": "2026-12-14T10:23:13+00:00",
             "via": "research-intake: Dec 14 brief (intake-4008..4041, 14 box",
             "window_48h": true
           },
@@ -1288,7 +1288,7 @@
             "id": "QSA-LIGER-GROUPING-RECALL-SCREEN-1",
             "intakes": [],
             "title": "[non-inference] Run an offline CPU screen (pinned taskset -c 20-23, zero champion contact) on ca\u2026",
-            "ts": "2026-12-14T10:22:22+00:00",
+            "ts": "2026-12-14T10:23:13+00:00",
             "via": "research-intake: Dec 14 brief (intake-4008..4041, 14 box",
             "window_48h": true
           },
@@ -1297,7 +1297,7 @@
             "id": "BIRCH-FARFIELD-OFFLINE-ARM-1",
             "intakes": [],
             "title": "[non-inference] Add BIRCH-drop, BIRCH-p0 monopole, and BIRCH-hp damped log(cosh)/tanh quadrupole\u2026",
-            "ts": "2026-12-14T10:22:22+00:00",
+            "ts": "2026-12-14T10:23:13+00:00",
             "via": "research-intake: Dec 14 brief (intake-4008..4041, 14 box",
             "window_48h": true
           },
@@ -1633,7 +1633,7 @@
             "id": "MOE-CASE-ALPHA-1",
             "intakes": [],
             "title": "[inference] Add an equal-budget k in {4, 6} CASE contribution-aware expert ranking arm (combinin\u2026",
-            "ts": "2026-12-14T10:22:22+00:00",
+            "ts": "2026-12-14T10:23:13+00:00",
             "via": "research-intake: Dec 14 brief (intake-4008..4041, 14 box",
             "window_48h": true
           },
@@ -2208,20 +2208,20 @@
       "track": "exl3 cpu mi210 implementation"
     },
     {
-      "actionable_open": 1,
+      "actionable_open": 0,
       "age_days": 1,
       "archived_closed": 153,
       "blocked": 0,
       "blocked_by": [
         "INF-65"
       ],
-      "closed": 213,
-      "closed_in_file": 60,
-      "dispatchable": 10,
+      "closed": 214,
+      "closed_in_file": 61,
+      "dispatchable": 9,
       "domain": "inference-research",
       "effective_readiness": "blocked",
       "gate_breakdown": {
-        "actionable": 1,
+        "actionable": 0,
         "dep_blocked": 1,
         "inference_gated": 6,
         "operator_gated": 2
@@ -2250,7 +2250,7 @@
         "followup_7d": 0,
         "intake_48h": 3,
         "intake_7d": 4,
-        "open_followup_backed": 9,
+        "open_followup_backed": 8,
         "open_intake_backed": 1,
         "recent_churns": [
           {
@@ -2333,7 +2333,7 @@
             "id": "AKX-FPA-GFX90A-1",
             "intakes": [],
             "title": "[non-inference] Build an offline deterministic gfx90a (CDNA2: 104 CU, wave64, 64 KiB LDS, 1.6 TB\u2026",
-            "ts": "2026-12-14T10:22:22+00:00",
+            "ts": "2026-12-14T10:23:13+00:00",
             "via": "research-intake: Dec 14 brief (intake-4008..4041, 14 box",
             "window_48h": true
           },
@@ -2371,7 +2371,7 @@
       },
       "last_advanced": "2026-12-13",
       "next_action": "Run AKX-P2d W3 CPU floor, AKX-P3a confirmation rows (post-hold) & AKX-ALL-3..34",
-      "open": 10,
+      "open": 9,
       "priority": 0.1786,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): AKX-P1d \u2014 negative and positive controls. [inference] 2026-11-07 (AutoKernel): fixture hal",
@@ -2852,18 +2852,18 @@
       "track": "glm52 reviewer capability gates"
     },
     {
-      "actionable_open": 12,
+      "actionable_open": 10,
       "age_days": 6,
       "archived_closed": 314,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 339,
-      "closed_in_file": 25,
-      "dispatchable": 68,
+      "closed": 341,
+      "closed_in_file": 27,
+      "dispatchable": 66,
       "domain": "routing-and-optimization",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 12,
+        "actionable": 10,
         "dep_blocked": 11,
         "inference_gated": 12,
         "operator_gated": 34
@@ -2892,7 +2892,7 @@
         "followup_7d": 0,
         "intake_48h": 2,
         "intake_7d": 2,
-        "open_followup_backed": 59,
+        "open_followup_backed": 57,
         "open_intake_backed": 10,
         "recent_churns": [
           {
@@ -2957,7 +2957,7 @@
             "id": "AP-PREDECLARE-EFFECT-1",
             "intakes": [],
             "title": "[non-inference] Add a required pre-run expected_signal and expected_delta schema field to AutoPi\u2026",
-            "ts": "2026-12-14T10:22:22+00:00",
+            "ts": "2026-12-14T10:23:13+00:00",
             "via": "research-intake: Dec 14 brief (intake-4008..4041, 14 box",
             "window_48h": true
           },
@@ -2966,7 +2966,7 @@
             "id": "AP-PROPOSER-GENWISE-EVAL-1",
             "intakes": [],
             "title": "[non-inference] Build an offline replay-only generation-wise proposer/controller evaluation scri\u2026",
-            "ts": "2026-12-14T10:22:22+00:00",
+            "ts": "2026-12-14T10:23:13+00:00",
             "via": "research-intake: Dec 14 brief (intake-4008..4041, 14 box",
             "window_48h": true
           }
@@ -2974,7 +2974,7 @@
       },
       "last_advanced": "2026-12-08",
       "next_action": "Carry the model-keyed preservation decision into the v11 qualification package.",
-      "open": 69,
+      "open": 67,
       "priority": 0.2857,
       "priority_basis": {
         "basis": "T7 non-inference best open item (I): AP-29b \u2014 Compare correctness-first LEXICOGRAPHIC selection against the scalarized cost-awa",
@@ -3203,7 +3203,7 @@
             "id": "ROUTE-MOER-SHADOW-1",
             "intakes": [],
             "title": "[inference] Prototype a read-only experimental callback capturing aggregated Qwen4-35B-A3B inter\u2026",
-            "ts": "2026-12-14T10:22:22+00:00",
+            "ts": "2026-12-14T10:23:13+00:00",
             "via": "research-intake: Dec 14 brief (intake-4008..4041, 14 box",
             "window_48h": true
           },
@@ -3813,18 +3813,18 @@
       "track": "stack change governance pipeline"
     },
     {
-      "actionable_open": 1,
+      "actionable_open": 0,
       "age_days": 1,
       "archived_closed": 450,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 559,
-      "closed_in_file": 109,
-      "dispatchable": 22,
+      "closed": 560,
+      "closed_in_file": 110,
+      "dispatchable": 21,
       "domain": "routing-and-optimization",
-      "effective_readiness": "actionable",
+      "effective_readiness": "inference_only",
       "gate_breakdown": {
-        "actionable": 1,
+        "actionable": 0,
         "dep_blocked": 4,
         "inference_gated": 12,
         "operator_gated": 6
@@ -3853,7 +3853,7 @@
         "followup_7d": 2,
         "intake_48h": 4,
         "intake_7d": 10,
-        "open_followup_backed": 16,
+        "open_followup_backed": 15,
         "open_intake_backed": 7,
         "recent_churns": [
           {
@@ -3955,7 +3955,7 @@
             "id": "KPF-CKPT-GEOMETRIC-RETENTION-1",
             "intakes": [],
             "title": "[non-inference] Run an offline replay screen on saved multi-turn agentic prompt traces comparing\u2026",
-            "ts": "2026-12-14T10:22:22+00:00",
+            "ts": "2026-12-14T10:23:13+00:00",
             "via": "research-intake: Dec 14 brief (intake-4008..4041, 14 box",
             "window_48h": true
           },
@@ -3964,7 +3964,7 @@
             "id": "AQUAKV-HYBRID-PREDICT-PROBE-1",
             "intakes": [],
             "title": "[non-inference] Using existing offline photon-capture K/V tensors for Qwen4-35B-A3B's 10 global-\u2026",
-            "ts": "2026-12-14T10:22:22+00:00",
+            "ts": "2026-12-14T10:23:13+00:00",
             "via": "research-intake: Dec 14 brief (intake-4008..4041, 14 box",
             "window_48h": true
           },
@@ -3999,7 +3999,7 @@
       },
       "last_advanced": "2026-12-13",
       "next_action": "Run KPF-PRESSURE-RESTORE-27B-PEER-GATE & KPF-P1-REBASE-C23 (KPF-TOKENCAKE-OFFLOAD-1 merged & closed)",
-      "open": 23,
+      "open": 22,
       "priority": 0.9643,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep HSF-5P-NEXT-PROFILE-2: missing launcher: stopped 23:29:54Z rc1 by the ws58 ",
