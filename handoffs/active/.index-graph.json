@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-14T12:48:50Z",
-  "head_sha": "0c8fcfcf1b8698587dc0d675a2a4497c25ca0b78",
+  "generated_at": "2026-12-14T13:33:56Z",
+  "head_sha": "b319b3e1856754ffcf54a09702091c7335fefc45",
   "inflow_summary": {
-    "churn_48h": 30,
-    "churn_7d": 259,
+    "churn_48h": 29,
+    "churn_7d": 258,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 30,
+      "ticked": 29,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 22,
-      "ticked": 231,
+      "ticked": 230,
       "transferred_folded": 6
     },
-    "closed_48h": 30,
-    "closed_7d": 231,
+    "closed_48h": 29,
+    "closed_7d": 230,
     "followup_48h": 1,
     "followup_7d": 6,
     "intake_48h": 28,
@@ -1368,7 +1368,7 @@
       "id": "INF-65",
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 17,
+        "churn_7d": 16,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1378,11 +1378,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 17,
+          "ticked": 16,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 17,
+        "closed_7d": 16,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 2,
@@ -3817,12 +3817,12 @@
       "handoff": "kv-cache-program.md",
       "id": "RTG-58",
       "inflow": {
-        "churn_48h": 4,
+        "churn_48h": 3,
         "churn_7d": 36,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3831,7 +3831,7 @@
           "ticked": 36,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
+        "closed_48h": 3,
         "closed_7d": 36,
         "followup_48h": 0,
         "followup_7d": 2,
@@ -3874,7 +3874,7 @@
             "kind": "ticked",
             "sha": "80a43c30ab860d2905d3540a5b7573b29b1cdabe",
             "text": "HSF-5.P-NEXT \u2014 decide the host KV mirror's fate: investigate the +4.17% decode cost (which copy/\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-12",

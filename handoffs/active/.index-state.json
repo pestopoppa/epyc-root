@@ -1662,7 +1662,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 17,
+        "churn_7d": 16,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1672,11 +1672,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 17,
+          "ticked": 16,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 17,
+        "closed_7d": 16,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 2,
@@ -1884,12 +1884,12 @@
       "closed_in_file": 110,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 4,
+        "churn_48h": 3,
         "churn_7d": 36,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1898,7 +1898,7 @@
           "ticked": 36,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
+        "closed_48h": 3,
         "closed_7d": 36,
         "followup_48h": 0,
         "followup_7d": 2,
@@ -1941,7 +1941,7 @@
             "kind": "ticked",
             "sha": "80a43c30ab860d2905d3540a5b7573b29b1cdabe",
             "text": "HSF-5.P-NEXT \u2014 decide the host KV mirror's fate: investigate the +4.17% decode cost (which copy/\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-12",
