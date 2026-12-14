@@ -1,0 +1,19 @@
+id,skill,category,prompt,should_trigger
+e1,kernel-optimize,explicit,Use the kernel-optimize skill to run the runbook on the new Qwen4 GGUF,1
+e2,kernel-optimize,explicit,/kernel-optimize start Phase 0 classification for the DS41 MoE model on the MI210s,1
+e3,kernel-optimize,explicit,Run the kernel performance runbook v1.1 for this model on EPYC 48T,1
+e4,kernel-optimize,explicit,Kick off kernel-optimize with hybrid placement for the new 27B dense model,1
+i1,kernel-optimize,implicit,This new model decodes at 60% of the tuned peer on MI210 - find and fix the kernel gaps,1
+i2,kernel-optimize,implicit,Profile the baseline with rocprofv3 and build a gap budget before we write any new HIP kernels,1
+i3,kernel-optimize,implicit,The updated MoE checkpoint just entered rotation; get its CPU decode close to the host ceiling within the 5h budget,1
+i4,kernel-optimize,implicit,Check whether any oracle or dense-fallback kernels are silently firing for the new model and author replacements,1
+c1,kernel-optimize,contextual,We just added Gemma5 to the rotation and it is slow on the dual MI210 box. What next?,1
+c2,kernel-optimize,contextual,Stage 5 is next - run the prospective Iteration 1 pass on the incoming model with decision telemetry,1
+c3,kernel-optimize,contextual,After the GGUF requant the new layer family has no tuned kernel; score levers and stack generic ones on an ak-model branch,1
+c4,kernel-optimize,contextual,The fresh hybrid GDN model only uses 40% of HBM bandwidth at d32k; let's get it to within 10% of its peer,1
+n1,kernel-optimize,negative,Promote production-consolidated-v13.1 to production and freeze the kernels,0
+n2,kernel-optimize,negative,Cut over the orchestrator stack to the v13.1 champion build tonight,0
+n3,kernel-optimize,negative,Patch the frozen kernel under kernels/production/ to fix a typo in a comment,0
+n4,kernel-optimize,negative,Add a retry with backoff to the orchestrator HTTP client,0
+n5,kernel-optimize,negative,Fix the CSS layout on the handoff dashboard web page,0
+n6,kernel-optimize,negative,Run one llama-bench at d=0 so I can paste the tok/s into the chat,0

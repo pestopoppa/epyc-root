@@ -1,11 +1,40 @@
-# Machine-readable form of docs/guides/kernel-performance-runbook.md (v1.0, calibrated 2026-12-06).
+# Machine-readable form of docs/guides/kernel-performance-runbook.md (v1.1, updated 2026-12-14; v1.0 calibrated 2026-12-06).
 # The runbook wins on disagreement.
 schema: epyc.kernel_optimize_gates.v1
+schema_version: 1.1
 
 ceilings_gb_s:
+  mi210_scope: single_device
   mi210: {sheet: 1638, achievable: 1433, conservative: 1250}
   mi210_rules: {sheet: never_a_target, achievable: headroom_statement, conservative: skip_rule_and_efficiency_denominator}
+  mi210_large_gemv_measured: 1251.7
+  mi210_small_gemv_floor: {"2048x2048": 271, "2048x5120": 502, "5120x5120": 781}
   epyc_9655_e22: {min: 485, max: 539, threads: [24, 48, 96], node_subset: measure_read_sum_same_window, pre_e22_transfers: false}
+
+compute_ceilings_tf:
+  mi210_fp16_mfma: {practical: 80, best_folded_exl3: 82.42, hipblas_fp16: 78.78}
+launch_cost_us: 3.4
+
+topology:
+  mi210:
+    - {hip: 0, bdf: "0000:43:00.0", numa: 1, rocm_smi: 1}
+    - {hip: 1, bdf: "0000:23:00.0", numa: 2, rocm_smi: 0}
+  cpu_cool_48t: {nodes: [2, 3], cpus: "48-95", numactl: "--interleave=2,3 --physcpubind=48-95"}
+  never_compare: [node1_crown_interleave_1_2_3, cpu_cool_48t]
+
+thermal:
+  gpu_hbm_start_max_c: 72.0
+  gpu_hbm_void_c: 90.0
+  gpu_log_per_cell: [hbm_c, junc_c, pwr_w, sclk_mhz]
+  cpu_dimm_fail_closed_c: 80.0
+  cpu_dimm_host_policy_c: 85.0
+
+capture:
+  gpu: {wall: graph_on, attribution: rocprofv3, reconcile_max_pct: 15}
+  cpu: {attribution: pathrow, reconcile_max_pct: 3}
+  multi_device: critical_path_never_sum_overlap
+  fallback_kernel_share_flag_pct: 1.0
+  fallback_patterns: [oracle, generic, dense-fallback]
 
 targets:
   primary: {within_pct_of_tuned_peer: 10}
@@ -20,20 +49,40 @@ budgets:
 
 preflight:
   cpu: {script: scripts/session/preflight_membw.sh, max_dimm_c: 80}
+  branch_capability:
+    branch: experimental/s4a-v13p1-lever-registry-20261214
+    champion: production-consolidated-v13.1@b50185a54
+    require: [ggml/src/ggml-lever-registry.def, ggml/src/ggml-canonical-match.cpp, GGML_LEVER_WITNESS]
+    missing: BLOCKED
 
 skip_rules:
   - {id: work_elimination_exempt_from_hbm_saturation, action: exempt}
   - {id: share_floor, below_wall_pct: 1.0, counts: [full_removable_chain, host_bubble], no_profile: do_not_prune, action: hard_prune}
   - {id: zero_spill_occupancy_drop, action: advisory}
   - {id: already_elided, action: hard_prune}
+  - {id: zero_target_path_engagement_or_already_hoisted, action: hard_prune}
+  - {id: static_shape_graph_reuse, action: hard_reject_if_reuse_drops_without_work_saved}
+  - {id: microbench_only_gain, action: zero_promotion_weight, receipt_fields: [path_engaged, vram_delta_gib, build_flags]}
+  - {id: default_arm_control, action: required}
+  - {id: acceptance_change_not_kernel_speedup, action: require_matched_acceptance_corpus_finish_reason}
+  - {id: commit_stamped_receipts, action: required}
+  - {id: feature_overhead_contract, action: separate_from_default_on_floor, never_revert_correctness_repair: true}
+mfma_hazard_gate: hard
+wave64_preflight_gate: advisory_on_cuda_port
+static_shape_graph_reuse_gate: hard
+new_lever_families_advisory: [G8, G9, G10, G11, G12, G13, H4]
 spill_or_dynamic_stack_on_live_path: {gate: G2, action: hard_reject}
 target_effect: {required_before_build: true, fields: [fraction_of_step_time, basis], writer: phase_runner.py, missing: refuse_build}
 
 gates:
-  G0: {check: [mechanism, target_symbol, falsifier, target_effect, not_duplicate]}
-  G1: {check: [share_floor, hbm_saturation, already_elided]}
-  G2: {check: [check_hip_kernel_resources.py, lint_lever_sprawl.py, verify_ggml_linkage.sh], fail_on: [spill, dynamic_stack]}
-  G3: {check: [test-backend-ops, poison_0xa5, tamper_check, op_bench, GGML_LEVER_WITNESS], witness_fired_count_gt: 0, no_op_gain: warning}
+  G0: {check: [mechanism, target_symbol, falsifier, target_effect, not_duplicate, branch_capability_preflight, topology_ordinal_attestation, executed_path_hypothesis, numeric_bar]}
+  G1: {check: [share_floor, hbm_saturation, already_elided, fallback_inventory_rocprofv3, cpu_n_kv_vs_l3_residency]}
+  G2: {check: [check_hip_kernel_resources.py, lint_lever_sprawl.py, verify_ggml_linkage.sh, hazard.py, header_fanout_every_includer_tu, "reciprocal_source_preflight.py --wave64", vgpr_graph_node_reserve], fail_on: [spill, dynamic_stack, mfma_sdwa_hazard]}
+  G3:
+    check: [test-backend-ops, poison_0xa5, tamper_check, op_bench, GGML_LEVER_WITNESS, boundary_sweep, ub8_kld, untargeted_model_zero_kld_canary, hipblas_atomics_not_allowed, greedy_sha_mtp_acceptance_drift, asym_kv_pair_grid, fp32_gdn_state_k5, fp64_rope_oracle]
+    boundary_sweep_m: [bm-1, bm, bm+1, 2*bm-1]
+    witness_fired_count_gt: 0
+    no_op_gain: warning
   G4a:
     corner_depth: 32768
     mandatory_extra_depth: {lever_ids: [G7, C5], depth: 131072, else: max_fit}
@@ -42,7 +91,13 @@ gates:
   G4b:
     harness: np_ctx_depth_matrix.py
     axes: [np, ctx, prefill]
-    max_depth: {concurrent: 65536, single_stream: 131072}
+    max_depth: {concurrent: 65536, single_stream: 131072}  # v1.0 floor; v1.1 extends by capability
+    capability_matrix:
+      routine: [d128k, d256k_native, 4x64k, 4x80k, 4x128k]
+      ultra_long_qsa_np1: [256k, 512k, 1M, 2M_filled_decode]
+      ub_envelopes_separate: [256, 2048]
+      distinct_from_fail: [oom, clean_refusal, unsupported]
+    extra: [kv_unified_np2_needle_isolation, k_sel_lt_n_comp, kpf_p15_repool_lifecycle]
 
 correctness:
   tier_a: {claim: bit_exact, requires: [bit_identical, poison_0xa5, tamper_check]}
@@ -62,6 +117,11 @@ fold_package:
   P2: complete_target_set
   P3: mechanical_binary_set_parity
   P4: durable_store_/mnt/raid0/llm/kernels/builds/
+  attestation:
+    fail_closed: true
+    manifest_json: non_empty_versioned
+    require: [explicit_target_list, explicit_omission_list, hash_every_executable_and_dso, runpath_origin_opt_rocm_lib_every_elf, zero_worktree_ldd_refs, recompute_sha256sums_and_smoke_after_relink, abba_vs_frozen_predecessor, llguidance_on_recorded]
+    public_distribution: downstream_of_operator_cutover
 
 non_regression_scope: kernel_freeze_scope.py
 

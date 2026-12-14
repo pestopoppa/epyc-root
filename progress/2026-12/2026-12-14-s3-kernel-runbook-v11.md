@@ -1,0 +1,25 @@
+# 2026-12-14 — Kernel Performance Runbook v1.1 (Waves 1–3) Wrap-Up
+
+- **Wave 1 — `epyc-root` (this tree, uncommitted at time of writing):**
+  - Runbook v1.1 (`docs/guides/kernel-performance-runbook.md`), skill (`.claude/skills/kernel-optimize/SKILL.md`, `skill-card.md`), gates YAML (`runbook_gates.yaml`).
+  - Trigger eval: 18-case `data/eval/skill_trigger_kernel_optimize.csv`; `scripts/eval/skill_trigger_eval.py --strict-traces` is fail-closed.
+  - `tests/skills/test_skill_trigger_and_regression.py`: `8/8` pytest PASS.
+- **Wave 2 — `epyc-inference-research` `origin/main` `ccc60c5ba` (`110 passed, 1 skipped`, `ruff` clean):**
+  - Hardened Stage 3 CLIs: `check-capabilities`, fail-closed `attest-fold`.
+  - HBM thermal limits: `<= 72 C` ok, `>= 90 C` void.
+  - Fallback kernel detector, graph-reuse collapse gate, critical-path multi-device reconciliation, MI210 compute/GEMV ceilings.
+  - `--whole-tree --baseline-json` sprawl linter; calibration baseline `data/kernel-runbook-calibration-20261206/v13p1_env_baseline.json`.
+- **Wave 3 — `llama.cpp-experimental` local branch `experimental/s4a-v13p1-lever-registry-20261214` `f5fc9294f` off `production-consolidated-v13.1@b50185a54`:**
+  - 32-lever registry, canonical matcher forward-port, 9-file v13.1 host dispatch wiring.
+- **Verified static gates (zero GPU / zero CPU load):**
+  - CTest `2/2` PASS.
+  - `hipcc` G2: `57` kernels, `0` spills, `0` scratch, `0` dynamic stack.
+  - AKX `check_moat_wave64`: `delta=+0`.
+  - `check-capabilities`: `READY`.
+  - `lint_lever_sprawl --whole-tree` and `--diff`: exit `0`.
+- **Honest caveats:**
+  - Wave 3 has no live GPU/CPU `GGML_LEVER_OVERRIDE` smoke on `f5fc9294f` yet; the static gates above are the only evidence.
+  - `G8` is witness-only on `ggml_cuda_mul_mat`; it does not gate `mul_mat_id` EXL3.
+  - `C5_FA_QUANT_TILED` witness fires once at init; `C5_QSA_ELIDE_ASYM` fires before the rest of the elision chain.
+  - Frozen production stores remain untouched.
+- **Next:** live smoke of `f5fc9294f` under `GGML_LEVER_OVERRIDE` (operator-scheduled GPU/CPU window), then Stage 5 Iteration 1.

@@ -1677,8 +1677,8 @@
         },
         "closed_48h": 1,
         "closed_7d": 17,
-        "followup_48h": 0,
-        "followup_7d": 0,
+        "followup_48h": 1,
+        "followup_7d": 1,
         "intake_48h": 2,
         "intake_7d": 11,
         "open_followup_backed": 8,
@@ -1757,7 +1757,17 @@
             "window_48h": false
           }
         ],
-        "recent_followups": [],
+        "recent_followups": [
+          {
+            "date": "2026-12-14",
+            "id": "V14-LEVER-REGISTRY-AND-SPRAWL-GATE-1",
+            "intakes": [],
+            "title": "[non-inference] Opening hygiene pass for the `v14` kernel sprint (operator-approved 2026-12-14; \u2026",
+            "ts": "2026-12-14T12:36:07+00:00",
+            "via": "docs(v14): track V14-LEVER-REGISTRY-AND-SPRAWL-GATE-1 an",
+            "window_48h": true
+          }
+        ],
         "recent_intakes": [
           {
             "date": "2026-12-13",
@@ -2521,12 +2531,12 @@
       "closed_in_file": 61,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 3,
+        "churn_48h": 2,
         "churn_7d": 20,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2535,7 +2545,7 @@
           "ticked": 20,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
+        "closed_48h": 2,
         "closed_7d": 20,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -2569,7 +2579,7 @@
             "kind": "ticked",
             "sha": "782fef9af9432118aaae5e7d994fb93ccde3d0a0",
             "text": "EXL3-4 \u2014 Build the native gfx90a MFMA prefill path after EXL3-3 correctness. Create a standalone\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-12",

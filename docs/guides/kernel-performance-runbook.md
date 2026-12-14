@@ -1,6 +1,18 @@
-# Kernel performance runbook for a new model (v1.0)
+# Kernel performance runbook for a new model (v1.1)
 
-> **Status: v1.0 CALIBRATED 2026-12-06; Stage 3 Tier-2 + Stage 4b live-hardware validation DONE 2026-12-07.** Stage 1–2 replay done; Stage 3 Tier-1 (zero-GPU real-data validation,
+> **Status: v1.1 UPDATED 2026-12-14** — distils the Dec 7–14 sprints (blueprint: 4 read-only cross-family audits;
+> no benchmarks run for this revision). Host is now **dual MI210** (§2.1). Standing champion:
+> `production-consolidated-v13.1@b50185a54`. The Dec 7 Stage 4a branch (`1c5e60a4d`) was never folded into v13.1
+> (merge base `7c367be77`); Stage 4a is being forward-ported onto `experimental/s4a-v13p1-lever-registry-20261214`.
+> Until that branch passes the G0 branch capability preflight (§4), registry/witness/ddmin steps are `BLOCKED` on
+> any v13.1-derived branch. Stage 5 (prospective Iteration 1 run) is still next. New v1.1 lever families and rules
+> are `ADVISORY_ONLY` Iteration-1 priors unless marked hard. Landed: Wave 1 `epyc-root` runbook/skill/gates
+> (this tree); Wave 2 `epyc-inference-research` `origin/main` @ `ccc60c5ba` (v1.1 hardened Stage 3 CLIs: `check-capabilities`,
+> fail-closed `attest-fold`, `110 passed, 1 skipped`, `ruff` clean); Wave 3 `llama.cpp-experimental` local branch
+> `experimental/s4a-v13p1-lever-registry-20261214` @ `f5fc9294f` off `production-consolidated-v13.1@b50185a54`
+> (static gates only; no live GPU/CPU smoke yet). Historical v1.0 status follows unchanged.
+>
+> **v1.0 status: CALIBRATED 2026-12-06; Stage 3 Tier-2 + Stage 4b live-hardware validation DONE 2026-12-07.** Stage 1–2 replay done; Stage 3 Tier-1 (zero-GPU real-data validation,
 > `epyc-inference-research` `e985656c9`), Stage 4a (generic matcher, geometry-keyed motifs, 14-lever wiring,
 > `llama.cpp-experimental` `1c5e60a4d`), and Stage 3 Tier-2 + Stage 4b (live MI210 + EPYC 48T validation, `epyc-inference-research`
 > `origin/main` `25dbc41c9`) are DONE. Stage 5 (Iteration 1 live unattended run on the next new model) is next.
@@ -27,13 +39,28 @@ measured effect, wall time, model tier used.
 
 ## 2. Roofline, active bytes and gap budget
 
-### 2.1 Three ceilings
+### 2.1 Ceilings (single-MI210 unless stated)
 
-| Ceiling | MI210 | Use |
+| Ceiling | Single MI210 | Use |
 |---|---|---|
 | `B_sheet` | 1638 GB/s | datasheet; never a target |
 | `B_sust` achievable | 1433 GB/s | recorded achievable; headroom statement |
-| `B_sust` conservative | 1250 GB/s | skip-rule and efficiency denominator |
+| `B_sust` conservative | 1250 GB/s | skip-rule and efficiency denominator (per device) |
+| large-GEMV measured | 1,251.7 GB/s | 87% of 1433 (EIR `ab77a28f2`) |
+| small-GEMV latency floor | 271 / 502 / 781 GB/s | at `2048²` / `2048×5120` / `5120²`; small shapes are latency-bound |
+| launch cost | ~3.4 µs/launch | `hipLaunchKernel` (`3109a64f7`) |
+| FP16-MFMA compute | ~80 TF practical | best 82.42 TF folded EXL3 vs 78.78 TF hipBLAS FP16 (`17408×5120, M=512`, `2c6492071`) |
+
+Large-`M` prefill levers skip against the **compute** ceiling, not HBM bandwidth.
+
+**Dual-MI210 topology.** Attest ordinals before every run; `rocm-smi` order differs from HIP order:
+
+| HIP ordinal | PCI BDF | NUMA | `rocm-smi` |
+|---|---|---|---|
+| `HIP 0` | `0000:43:00.0` | 1 | `GPU[1]` |
+| `HIP 1` | `0000:23:00.0` | 2 | `GPU[0]` |
+
+Record split mode (`DP2` / `layer` / `tensor` / hybrid) with every multi-GPU number.
 
 State which denominator is used: against 1433, every efficiency is 13% lower. Reference point: dense
 Qwen3.8-27B Q8_0 reaches 93% of 1250 (1159 GB/s, 41.87 tok/s, single request, tg32).
@@ -42,6 +69,10 @@ CPU: use the E22 (DDR5-5600, post-2026-11-29) ceilings, 485–539 GB/s across 24
 nodes, measure `read-sum` in the same window (nodes 2+3, 48T: 277.6 GB/s observed). Pre-E22 CPU numbers
 and keep rates do not transfer.
 
+**Cool-48T placement.** Run 48T CPU benchmarks on Nodes 2+3 (`numactl --interleave=2,3 --physcpubind=48-95`;
+DIMMs 9–22 °C cooler than Nodes 0/1, `41d98b57a`); keep light services on `0-47`; log per-cell DIMM temps.
+Never compare the legacy Node-1 crown (`--interleave=1,2,3`) with cool-48T numbers.
+
 ### 2.2 Active bytes
 
 `M_step(T, C)` = bytes actually read in one decode step with `T` concurrent sequences at context depth `C`:
@@ -49,14 +80,26 @@ touched weights (shared across `T`; for MoE, the union of selected experts) plus
 depth `C` (zero for layers that do not scan KV), plus state. Achieved GB/s = `M_step × steps/s`.
 Report the byte basis with every efficiency; weights-only accounting understates deep-context traffic.
 
+Multi-device and hybrid runs replace the scalar with resource vectors: `M_HBM[g]` (sharded + mirrored weights,
+selected KV, indexer/state), `M_host[n]`, and directed transfers `M_H2D[g]`, `M_D2H[g]`, `M_peer[g,h]`. Count
+MCT2 (`--moe-cache-mib`) banks at their padded size (`ggml_backend_buft_get_alloc_size`, `dac4cbfa2`).
+
+- **Real-text MoE calibration (`C8`, `ab76250ef`):** real text touches 33.1–33.9 GB of distinct expert bytes vs
+  20.97 GB for synthetic `llama-bench` prompts. Calibrate MoE `M_step` on real text only.
+- **Speculative decode:** state bytes per *emitted* token (accepted + bonus), not per verify step.
+
 ### 2.3 Non-overlapping gap budget
 
 Each microsecond of a step is assigned to exactly one bucket: kernel at bandwidth, kernel below bandwidth,
 launch overhead, host bubble (GPU idle), copies, synchronisation.
 
-- **GPU:** two captures. A Graph-ON run gives true wall time; a `rocprofv1` run gives per-kernel
-  attribution. Do not take wall time from the instrumented run.
+- **GPU:** two captures. A Graph-ON run gives true wall time; a `rocprofv3` run gives per-kernel
+  attribution (`gap_budget --rocprofv3-csv --wall-bench-json`). Do not take wall time from the instrumented
+  run. Reconciliation `<= 15%` gate (single board observed 1.8%).
+- **Multi-device:** reconcile the **critical-path** wall across GPU0 + GPU1 + CPU; never sum overlapping busy times.
 - **CPU:** `pathrow` attribution must reconcile to measured step time within 3%.
+- **Intra-kernel stalls:** the zero-LDS `s_memrealtime` probe (`f4c6f663e`) is compile-only so far; keep
+  `AKX_WAVE64_PROBE_ENABLE=0` in release and timing builds.
 
 ### 2.4 Two-tier target
 
@@ -111,6 +154,22 @@ no commit), and large CPU medians are op-level ratios. Do not read any of these 
 | H2 | host/device transfer, zero copy | none | 100% (6), 34% |
 | H3 | slots, ubatch, KV unification, rollback | 100% (3) | 100% (10, CPU rows), 700% |
 
+### 3.3a New families (v1.1, `ADVISORY_ONLY` Iteration-1 priors; no keep rates yet)
+
+| ID | Lever | Dec 7–14 evidence and constraints |
+|---|---|---|
+| G8 | activation-domain transform folding (Hadamard / trellis / EXL3) | folded wave64 GEMV 742.7 GB/s (`f8ff08389`); fused MFMA 82.42 TF (`2c6492071`); fused MoE 1.20–1.33× np=1, 4.26× np=16 (`cab0f9b60`) |
+| G9 | dispatch-ladder and silent-fallback elimination | highest-ROI family: EXL3 `K=5` oracle 16.2×; `gv7_rows` 2.02× (`48822efca`); `KPF-42` dense fallback 52.9% → 0.0% (`ad776c3e0`); `Q4_MF_MAX`; QSA unified Q4 V guard (`707286a54`) |
+| G10 | precision path and table selection on `gfx90a` | native fp64 RoPE (`fae61af3b`, 4.13e-7 vs 0.458 fp32 err at 1M/2M); TABLE16 IQ4_XS convert +8.55% `GET_ROWS` (`05ff1c1d9`) |
+| G11 | MoE single-flight / decode-once / T-banded scheduling | Q4_K wave-40 single-flight (`fdfabc802`, 557 vs 544 t/s at −15 GiB VRAM); grouped variant opt-in (`80ef3b946`) |
+| G12 | streaming int8 MFMA for k-quants (`Q4_MF`) | +21..44% pp4..24 (`406a6fffe`); must shape-gate `M >= 3` (−22.2% at `M=1`) |
+| G13 | host-mapped / zero-copy weight residency | `LLAMA_PLE_PINNED=1` −10.73 GiB VRAM, bit-exact (`079088017`) |
+| H4 | dual-MI210 (DP2 / layer / `-sm tensor` / sharded MoE) | DP2 first for throughput (+25–30%, `b703a9541`); HIP internal AllReduce over RCCL-SHM (`9300776de`); `-sm tensor` wins prefill (2.47×, `3160d1240`), layer split wins DS41F stability; never judge MoE cache by hit rate alone |
+
+**C5/C3 refinements:** `CPU-QSA-ELIDE-ASYM-1` (`92cc6bbc2`, 3,888/3,888); `#33664` tiled quant-KV FA (`59f58fe0a`)
+must be compared against the default IQK arm, not `iqk0`; `kshift` H2/H3 Hadamard fix (`f810599a6`); `K31A`
+compact positions (`1b25fd07c`, hybrid HTTP 400 guard).
+
 ### 3.4 Skip / prune rules
 
 1. **HBM saturation:** a kernel already near `B_sust` is not worth speeding up. **Exempt:** levers that
@@ -130,6 +189,22 @@ recall on all 23 spot-checked winners is 23/23 (5/5 of those ≥5%), retaining 5
 catches (`6B`, `22B`, `31B`) to advisory. Because the rules were adjusted against those five failures,
 true prospective calibration begins in Iteration 1.
 
+**v1.1 rules (hard unless noted):**
+5. **Zero target-path engagement / already hoisted pre-op:** hard prune (`VERIFY-QUERY-ROT-HOIST-AUDIT-1`, `df75d8685`).
+6. **Static-shape graph reuse:** a lever that makes per-step batch/verify `M` dynamic must report HIP-graph reuse
+   count; reject if reuse drops without compensating work saved (`DF2-CONFIDENCE-TRUNC`, 433 → 180, −25..31%).
+7. **Microbench gains carry zero promotion weight:** every G0/G4 receipt records `path_engaged`, `vram_delta_gib`
+   and `build_flags`.
+8. **Default-arm control:** never report a speedup only against a disabled arm (`#33664`: 1.4–3.0× vs `iqk0`,
+   1.009×/0.984× vs default IQK).
+9. **Acceptance change ≠ kernel speedup:** speculative/MTP comparisons need matched acceptance, prompt corpus and
+   `finish_reason` distribution, plus a negative-workload arm.
+10. **Commit-stamped receipts:** never overwrite a receipt filename across commits; keep performance, quality,
+    instrument validity and artifact identity as separate verdicts.
+11. **Feature overhead contracts:** availability/safety features (e.g. `HSF` `<= 3%`, `QSA_TOPK_SORT` opt-in)
+    carry explicit overhead contracts distinct from the 0.995× default-ON floor. Never revert a correctness repair
+    (e.g. `369c6be91`) to restore a corrupt faster baseline.
+
 **Mandatory:** log `target_effect` (predicted fraction of step time, with its basis) **before** the build.
 A candidate without it does not build.
 
@@ -137,12 +212,37 @@ A candidate without it does not build.
 
 | Gate | Check | Fails on |
 |---|---|---|
-| G0 | formation: mechanism, target symbol, falsifier, `target_effect`; not a duplicate | missing field, already measured |
-| G1 | profile admission: skip rules 1–2, already-elided | hard rules above |
-| G2 | compile and static: spills, dynamic stack, occupancy | spill or dynamic stack |
-| G3 | isolated op bench and op correctness | wrong output; no op gain is a warning |
-| G4a | fast end-to-end corner screen at d=32k | no gain at the target corner |
-| G4b | full matrix and correctness | regression ladder below |
+| G0 | formation: mechanism, target symbol, falsifier, `target_effect`, executed-path hypothesis, pre-declared numeric bar; not a duplicate; branch capability preflight; topology/ordinal attestation | missing field, already measured, branch lacks registry |
+| G1 | profile admission: skip rules 1–2 and 5, already-elided, fallback inventory, CPU `n_kv` vs L3 residency | hard rules above |
+| G2 | compile and static: spills, dynamic stack, occupancy, MFMA hazard, header fan-out, Wave64 preflight, VGPR/graph reserve | spill, dynamic stack, MFMA hazard |
+| G3 | isolated op bench and op correctness, boundary sweep, small-batch KLD | wrong output; no op gain is a warning |
+| G4a | fast end-to-end corner screen at d=32k, thermal-gated | no gain at the target corner |
+| G4b | capability-based matrix and correctness | regression ladder below |
+
+**G0 branch capability preflight.** Before Phase 3, confirm `ggml/src/ggml-lever-registry.def`,
+`ggml/src/ggml-canonical-match.cpp` and `GGML_LEVER_WITNESS` exist (and fire) on the champion-derived branch.
+Attest topology: HIP ordinal, PCI BDF, NUMA node, split mode (§2.1).
+
+**G1 fallback inventory (Phase 1, before any authoring).** `rocprofv3 --kernel-trace --stats` on the real
+serving path; flag any kernel matching `oracle` / `generic` / `dense-fallback` above 1% share and verify the
+executed attention/collective/quant route (never trust requested flags). CPU: check `n_kv` against L3 capacity;
+`FA_ROW_PREFETCH` flipped sign between L3-resident d32k and DRAM-resident d64k.
+
+**G2 static additions.**
+- **CDNA2 MFMA hazard gate** (hard): `hazard.py` on every MFMA TU; no inline asm mixing SDWA with MFMA (`48ed21a46`).
+- **Header-edit fan-out:** editing a shared `.cuh`/`.h` runs `check_hip_kernel_resources` on every includer TU (`a7c6140b4`).
+- **AKX Wave64 lexical preflight** for CUDA ports: `scripts/autokernel/reciprocal_source_preflight.py --wave64` (`1b5eccc48`).
+- **VGPR and graph-node/scratch reserve** for data-reuse and repool levers (`W32X-2tok` 250/256 VGPR → 1.61× slower; `561d81dd8`).
+
+**G3 additions.** Tile/guard boundary sweep `M ∈ {bm-1, bm, bm+1, 2*bm-1}` with NaN/`0xa5`-poisoned outputs;
+`-ub 8` small-batch KLD with cross-batch A/A floor; zero-KLD canary on an untargeted model for any dispatch-ladder
+edit; `HIPBLAS_ATOMICS_NOT_ALLOWED` nondeterminism triage before blaming a kernel; greedy-SHA and MTP-acceptance
+drift check; asymmetric K/V pair grid (`q8_0/q4_0`) plus FP32 GDN state invariant (`K5`); long-position FP64 RoPE
+oracle.
+
+**G4a/G4b thermal gates.** MI210: wait until HBM `<= 72 °C` before each cell, log `(hbm_c, junc_c, pwr_w, sclk_mhz)`
+per cell, void any cell reaching `>= 90 °C` or showing clock/power droop (94 °C caused −30..45% fake regressions).
+CPU: DIMMs `80 °C` is the fail-closed benchmark gate (stricter than the host `< 85 °C` safety policy).
 
 (Gate IDs G0–G4 are distinct from MI210 lever IDs G1–G7.)
 
@@ -155,8 +255,13 @@ A/B pairs, d32k predicted the d64k sign 81–86% of the time (rho 0.77–0.87) b
 (rho 0.37, n=6; 75% over all 12 rows). All four above-noise sign flips were FA/KV changes. Example: KV
 head-major read −3.8% at d32k and +61.7% at d128k.
 
-**G4b matrix:** full np × ctx × prefill, concurrent up to 64k and single-stream up to 128k. State threads,
-np, context, metric and workload with every number.
+**G4b matrix (capability-based, progressive, not Cartesian):** np × ctx × prefill; routine d128k, native
+d256k, concurrent `4×64k`/`4×80k`/`4×128k` where VRAM fits. Ultra-long QSA: `np=1` native NIAH at
+256k/512k/1M plus 2M filled decode, with `-ub 256` and `-ub 2048` as separate VRAM/throughput envelopes. Keep OOM,
+clean refusal and unsupported distinct from FAIL. Also: `--kv-unified -np>=2` per-seq needle isolation (incl.
+eviction/reuse and `R==n_kv` fork holes); tensor/sharded-MoE runs must cross `k_sel < n_comp`; KV/checkpoint
+levers run the KPF/P15/repool lifecycle (`fresh → repeat → reuse → save → erase → restore`, P15 pressure TTFT +
+peer p95 ITL, bounded repool graph-node reserve). State threads, np, context, metric and workload with every number.
 
 **Correctness, two tiers**
 - **Tier A (bit-exact claim):** bit-identical output, plus `0xa5` buffer poisoning and a tamper check that
@@ -168,8 +273,9 @@ interim look (`AK-EVAL-FUT`, k=2). Every row declares a look at or before N/2.
 
 **Bisect without rebuild:** every lever is declared in `ggml/src/ggml-lever-registry.def` with a runtime toggle;
 `GGML_LEVER_WITNESS` proves each toggle took effect. On a stacked failure, `ddmin` over toggles via
-`GGML_LEVER_OVERRIDE=disable=<csv>` (or `enable=<csv>`). The registry (14 Stage 4a lever groups wired) is on
-`experimental/s4a-generic-motifs-20261207` (`1c5e60a4d`, stacked on `experimental/s3-lever-registry-20261207` `4b87b4886`).
+`GGML_LEVER_OVERRIDE=disable=<csv>` (or `enable=<csv>`). The registry (14 Stage 4a lever groups wired) was built on
+`experimental/s4a-generic-motifs-20261207` (`1c5e60a4d`, stacked on `experimental/s3-lever-registry-20261207` `4b87b4886`)
+and is being forward-ported onto `experimental/s4a-v13p1-lever-registry-20261214` (off `b50185a54`).
 
 **Regression ladder** (any cell below 0.995× baseline)
 1. If the target gain is ≥3%, triage for at most 45 minutes.
@@ -197,6 +303,11 @@ Covered work is capped at **5 h**; Phase 4 authoring has its own **12 h** overni
 - A win lands as one atomic **Champion Fold Package (P1–P4)** — P1 relocatable `$ORIGIN` RUNPATH, P2 complete
   target set, P3 mechanical binary-set parity, P4 durable `/mnt/raid0/llm/kernels/builds/` store (see
   [`kernel-freeze-runbook.md`](../reference/kernel-freeze-runbook.md)). A partial package is not folded.
+- **Fail-closed fold attestation (v1.1):** non-empty versioned `manifest.json` with explicit per-substrate target
+  list and explicit omission list; hash every executable and DSO; inspect `RUNPATH` (`$ORIGIN:/opt/rocm/lib`) and
+  zero worktree `ldd` refs on **every ELF**; recompute `SHA256SUMS` and re-run smoke after any relink; minimal
+  CPU/GPU ABBA vs the frozen predecessor with `LLGUIDANCE=ON` recorded. Public distribution Step 0 stays strictly
+  downstream of operator cutover.
 - Promotion to production remains the operator's decision.
 
 ### 5.2 Stop verdicts

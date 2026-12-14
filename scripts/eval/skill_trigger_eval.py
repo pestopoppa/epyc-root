@@ -4,6 +4,7 @@
 Trace layout: <traces_dir>/<case_id>.jsonl (one per CSV row). Invoked skills are read from
 assistant ``message.content[]`` blocks: ``{"type":"tool_use","name":"Skill","input":{"skill":NAME}}``;
 fallback: a ``Read`` tool_use whose ``input.file_path`` ends in ``<NAME>/SKILL.md``.
+``--strict-traces`` exits 2 when any expected trace is missing or contains malformed JSON lines.
 """
 from __future__ import annotations
 
@@ -56,6 +57,18 @@ def load_cases(path: Path) -> list[dict]:
     return rows
 
 
+def malformed_lines(lines) -> int:
+    n = 0
+    for line in lines:
+        if not line.strip():
+            continue
+        try:
+            json.loads(line)
+        except ValueError:
+            n += 1
+    return n
+
+
 def _rates(tp, fp, tn, fn):
     d = lambda a, b: round(a / b, 4) if b else None
     return {"tp": tp, "fp": fp, "tn": tn, "fn": fn, "precision": d(tp, tp + fp),
@@ -83,16 +96,31 @@ def main(argv=None) -> int:
     ap.add_argument("--cases", required=True)
     ap.add_argument("--traces", required=True, help="dir of <case_id>.jsonl")
     ap.add_argument("--format", choices=("json", "table"), default="json")
+    ap.add_argument("--strict-traces", action="store_true",
+                    help="fail closed (exit 2) on any missing or malformed expected trace")
     a = ap.parse_args(argv)
     cases = load_cases(Path(a.cases))
-    traces = {p.stem: invoked_skills(p.read_text().splitlines()) for p in Path(a.traces).glob("*.jsonl")}
+    traces, malformed = {}, []
+    for p in Path(a.traces).glob("*.jsonl"):
+        lines = p.read_text().splitlines()
+        traces[p.stem] = invoked_skills(lines)
+        if malformed_lines(lines):
+            malformed.append(p.stem)
     res = score(cases, traces)
+    expected = {r["id"] for r in cases}
+    res["malformed_traces"] = sorted(m for m in malformed if m in expected)
+    res["missing_count"] = len(res["missing_traces"])
+    res["malformed_count"] = len(res["malformed_traces"])
     if a.format == "json":
         print(json.dumps(res, indent=2))
     else:
         print("category    tp fp tn fn precision recall fp_rate fn_rate")
         for k, v in {**res["by_category"], "overall": res["overall"]}.items():
             print(f"{k:<11} {v['tp']:>2} {v['fp']:>2} {v['tn']:>2} {v['fn']:>2} {v['precision']} {v['recall']} {v['fp_rate']} {v['fn_rate']}")
+    if a.strict_traces and (res["missing_count"] or res["malformed_count"]):
+        print(f"STRICT_TRACES_FAIL missing={res['missing_count']} malformed={res['malformed_count']}",
+              file=sys.stderr)
+        return 2
     return 0
 
 

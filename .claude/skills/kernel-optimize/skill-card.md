@@ -31,6 +31,12 @@ levers with logged predictions, gates them cheapest first, and ends on one named
 ## Bundled resources
 `runbook_gates.yaml`. Stage 3 CLIs live outside the skill and must exist before a run.
 
+## Status (v1.1, 2026-12-14)
+Synced to runbook v1.1: dual MI210, champion `production-consolidated-v13.1@b50185a54`, Stage 4a forward-port on
+`experimental/s4a-v13p1-lever-registry-20261214`, Stage 5 next. New gates: branch capability preflight, `rocprofv3`
+fallback inventory (`G9`), MI210 HBM `<= 72 C` / void `>= 90 C`, CPU DIMM `80 C`, MFMA hazard, Wave64 preflight,
+boundary sweep, fail-closed fold attestation. Trigger eval: `data/eval/skill_trigger_kernel_optimize.csv`.
+
 ## Safety and limits
 - Never touches frozen production kernels.
 - Budget caps: 5 h covered work, 12 h Phase 4, 45 min regression triage.

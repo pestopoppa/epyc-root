@@ -75,3 +75,49 @@ def test_promotion_deterministic_idempotent(tmp_path):
     got = list(csv.DictReader(out.open()))
     assert len(got) == 1 and got[0]["observed"] == "none" and got[0]["expected"] == "trigger"
     assert list(got[0]) == pft.COLUMNS
+
+
+KO_CSV = ROOT / "data" / "eval" / "skill_trigger_kernel_optimize.csv"
+
+
+def test_kernel_optimize_csv_schema_and_balance():
+    with KO_CSV.open(newline="") as f:
+        assert next(csv.reader(f)) == ste.COLUMNS
+    rows = ste.load_cases(KO_CSV)
+    assert len(rows) == 18
+    assert {r["skill"] for r in rows} == {"kernel-optimize"}
+    for c in ste.CATEGORIES:
+        assert sum(r["category"] == c for r in rows) >= 4
+    assert all(r["should_trigger"] == (r["category"] != "negative") for r in rows)
+    assert len({r["id"] for r in rows}) == len(rows)
+
+
+def _write_traces(d, rows, skip=(), bad=()):
+    for r in rows:
+        if r["id"] in skip:
+            continue
+        body = _tu("Skill", {"skill": "kernel-optimize"}) if r["should_trigger"] else _tu("Bash", {})
+        if r["id"] in bad:
+            body += "\n{not json"
+        (d / f"{r['id']}.jsonl").write_text(body + "\n")
+
+
+def test_strict_traces_pass_and_default_lenient(tmp_path, capsys):
+    rows = ste.load_cases(KO_CSV)
+    _write_traces(tmp_path, rows, skip={"e1"})
+    argv = ["--cases", str(KO_CSV), "--traces", str(tmp_path)]
+    assert ste.main(argv) == 0
+    assert json.loads(capsys.readouterr().out)["missing_count"] == 1
+    (tmp_path / "e1.jsonl").write_text(_tu("Skill", {"skill": "kernel-optimize"}) + "\n")
+    assert ste.main([*argv, "--strict-traces"]) == 0
+
+
+def test_strict_traces_fails_closed(tmp_path, capsys):
+    rows = ste.load_cases(KO_CSV)
+    _write_traces(tmp_path, rows, skip={"e1", "n1"}, bad={"i2"})
+    assert ste.main(["--cases", str(KO_CSV), "--traces", str(tmp_path), "--strict-traces"]) == 2
+    cap = capsys.readouterr()
+    res = json.loads(cap.out)
+    assert res["missing_traces"] == ["e1", "n1"] and res["missing_count"] == 2
+    assert res["malformed_traces"] == ["i2"] and res["malformed_count"] == 1
+    assert "missing=2 malformed=1" in cap.err
