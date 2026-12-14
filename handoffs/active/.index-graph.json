@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-14T13:33:56Z",
-  "head_sha": "b319b3e1856754ffcf54a09702091c7335fefc45",
+  "generated_at": "2026-12-14T17:04:02Z",
+  "head_sha": "235e37b2e46e88873cb0e774fc62c0da319c03ef",
   "inflow_summary": {
-    "churn_48h": 29,
-    "churn_7d": 258,
+    "churn_48h": 26,
+    "churn_7d": 231,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 29,
+      "ticked": 26,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
-      "removed_declined": 22,
-      "ticked": 230,
+      "removed_declined": 21,
+      "ticked": 204,
       "transferred_folded": 6
     },
-    "closed_48h": 29,
-    "closed_7d": 230,
+    "closed_48h": 26,
+    "closed_7d": 204,
     "followup_48h": 1,
     "followup_7d": 6,
     "intake_48h": 28,
@@ -237,7 +237,7 @@
       "id": "EVL-02",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 7,
+        "churn_7d": 3,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -247,11 +247,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 7,
+        "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -284,42 +284,6 @@
             "kind": "ticked",
             "sha": "ff82761650713f2772a32ec93cf04335b6fadf5b",
             "text": "[inference] Bring up Qwen4-35B-A3B on the `QWEN4-35B-SYNC-ORACLE-1` build: MI210 `Q8_0` (59.4 GB\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-07",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "b4fad5ed9cdf5df65ae413059bd0b3ec158a3bfe",
-            "text": "AMSB-C390-1 \u2014 Same-harness A/B, Coder390 Q8_0-MTP vs base Qwen3.8-27B Q8_0, tool-free. Gated on \u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-07",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "b4fad5ed9cdf5df65ae413059bd0b3ec158a3bfe",
-            "text": "AMS-TCAP-1 \u2014 A/B a thinking-on effort mode for architect_general with ThinkingCap-Qwen3.8-Flash-\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-07",
-            "dest": null,
-            "id": "INK2-INKBLOT-ART",
-            "kind": "ticked",
-            "sha": "b4fad5ed9cdf5df65ae413059bd0b3ec158a3bfe",
-            "text": "[non-inference] Build a matched IQ4_NL artifact pair from the pinned Base and Inkblot releases a\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-07",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "b4fad5ed9cdf5df65ae413059bd0b3ec158a3bfe",
-            "text": "TD-23.D1 \u2014 Prepare d1-2B as TD-23's local compact decision backend, behind parity and batch-inva\u2026",
             "window_48h": false
           }
         ],
@@ -380,7 +344,7 @@
       "id": "EVL-08",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 2,
+        "churn_7d": 1,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -390,11 +354,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 2,
+        "closed_7d": 1,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -409,15 +373,6 @@
             "kind": "ticked",
             "sha": "748456d3e29e0073c5b09ca8a0574c4f10a3219a",
             "text": "CJ-2a. Acquire corpus \u2014 a post-cutoff v5/v6 date window, not the cached 2023-05\u21922024-03 Steps (a\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-07",
-            "dest": null,
-            "id": "CJ-24",
-            "kind": "ticked",
-            "sha": "e37aafe84142beb2cd368009f4664c3fcf36085a",
-            "text": "Design test protocol using new `aime` suite (60 questions, AIME2024+2025) and `olympiadbench` su\u2026",
             "window_48h": false
           }
         ],
@@ -466,7 +421,7 @@
       "id": "EVL-10",
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 4,
+        "churn_7d": 3,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -476,11 +431,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 4,
+        "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -513,15 +468,6 @@
             "kind": "ticked",
             "sha": "f05c59e803c528f41aacf07b66f1d744dea87b3b",
             "text": "[S] Split the Claude memory `MEMORY.md` index into category index files under the load limit, an\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-07",
-            "dest": null,
-            "id": "MEM-DSWAP-BIAS-AUDIT-1",
-            "kind": "ticked",
-            "sha": "b4fad5ed9cdf5df65ae413059bd0b3ec158a3bfe",
-            "text": "[non-inference] Adopt MemT eval_v2.py's dswap/dzero (warn_mode_bias) memory-specificity check in\u2026",
             "window_48h": false
           }
         ],
@@ -589,7 +535,7 @@
       "id": "EVL-14",
       "inflow": {
         "churn_48h": 3,
-        "churn_7d": 15,
+        "churn_7d": 12,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -599,11 +545,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 14,
+          "ticked": 11,
           "transferred_folded": 0
         },
         "closed_48h": 3,
-        "closed_7d": 14,
+        "closed_7d": 11,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 3,
@@ -967,7 +913,7 @@
       "id": "INF-50",
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 29,
+        "churn_7d": 27,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -977,11 +923,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 6,
-          "ticked": 18,
+          "ticked": 16,
           "transferred_folded": 5
         },
         "closed_48h": 1,
-        "closed_7d": 18,
+        "closed_7d": 16,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 2,
@@ -1178,7 +1124,7 @@
       "id": "INF-59",
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 17,
+        "churn_7d": 16,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1188,11 +1134,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 16,
+          "ticked": 15,
           "transferred_folded": 1
         },
         "closed_48h": 1,
-        "closed_7d": 16,
+        "closed_7d": 15,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
@@ -1368,7 +1314,7 @@
       "id": "INF-65",
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 16,
+        "churn_7d": 14,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1378,11 +1324,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 16,
+          "ticked": 14,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 16,
+        "closed_7d": 14,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 2,
@@ -1569,7 +1515,7 @@
       "id": "INF-70",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 4,
+        "churn_7d": 3,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1579,11 +1525,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 3,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 3,
+        "closed_7d": 2,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
@@ -1616,15 +1562,6 @@
             "kind": "removed_declined",
             "sha": "3104cddbb5dd9ce0799b902b3bc29331fe2771bf",
             "text": "D6 \u2014 the 796 small dense gemvs run at 40% of read bandwidth while the one big gemv runs at 94%.",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-07",
-            "dest": null,
-            "id": "CPU-FA-PREFETCH-AND-HEADMAJOR-KV-1",
-            "kind": "ticked",
-            "sha": "6e0b065cba6b9f744cdcc280e039033b92b06f92",
-            "text": "[non-inference] Microbench `paged-kv #70` x86 long-context FA recovery (`intake-3449`: software \u2026",
             "window_48h": false
           }
         ],
@@ -2038,22 +1975,22 @@
       "handoff": "quantization-and-low-bit.md",
       "id": "INF-80",
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 20,
+        "churn_48h": 1,
+        "churn_7d": 15,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 20,
+          "ticked": 15,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 20,
+        "closed_48h": 1,
+        "closed_7d": 15,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -2077,7 +2014,7 @@
             "kind": "ticked",
             "sha": "388c413ab8fd806e2101210738fb86beff345d4a",
             "text": "EXL3-X0c \u2014 re-run the X0 production-shape comparison (Q8_0 vs UD-Q4_K_M) on the seed #1 build, i\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-12",
@@ -2761,7 +2698,7 @@
       "id": "REV-02",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 3,
+        "churn_7d": 2,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2771,11 +2708,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 2,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 2,
+        "closed_7d": 1,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -2799,15 +2736,6 @@
             "kind": "ticked",
             "sha": "301e76514dcff5844aafa22e187b39b4d567df9d",
             "text": "RC-6a \u2014 operator PR + sign-off [non-inference] (human-amendment-only): land the drafted P-REV-1 \u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-07",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "e37aafe84142beb2cd368009f4664c3fcf36085a",
-            "text": "RM-3 \u2014 Screening-tier protocol [non-inference]: small-n, per-pairing FA/FR/CR estimates with wid\u2026",
             "window_48h": false
           }
         ],
@@ -3404,7 +3332,7 @@
       "id": "RTG-22",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 6,
+        "churn_7d": 4,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3413,12 +3341,12 @@
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 3,
-          "ticked": 3,
+          "removed_declined": 2,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 3,
+        "closed_7d": 2,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -3460,24 +3388,6 @@
             "kind": "removed_declined",
             "sha": "f05c59e803c528f41aacf07b66f1d744dea87b3b",
             "text": "GRANT-UNFILED-SUCCESSORS \u2014 12 disk-refused rows need owner successors and 4 need cancel confirma\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-07",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "b4fad5ed9cdf5df65ae413059bd0b3ec158a3bfe",
-            "text": "TOKEN-AUDIT-7-CIRCUIT-BREAKER \u2014 circuit breaker on repeat failures (audit recommendation 7, not \u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-07",
-            "dest": null,
-            "id": "LOOP-71",
-            "kind": "removed_declined",
-            "sha": "b4fad5ed9cdf5df65ae413059bd0b3ec158a3bfe",
-            "text": "Delete the superseded `claude/vigilant-thompson-shpyh0` branches in epyc-root and epyc-orchestra\u2026",
             "window_48h": false
           }
         ],
@@ -3667,12 +3577,12 @@
       "handoff": "stack-lifecycle-program.md",
       "id": "RTG-36",
       "inflow": {
-        "churn_48h": 5,
+        "churn_48h": 4,
         "churn_7d": 9,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3681,7 +3591,7 @@
           "ticked": 9,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
+        "closed_48h": 4,
         "closed_7d": 9,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -3733,7 +3643,7 @@
             "kind": "ticked",
             "sha": "4e389a4df6aed08188eae96983bc3d1c5e772fde",
             "text": "SCG-PRIORS-WARM \u2014 stack_priors must not classify WARM-tier roles as live_stack. (filed 2026-10-0\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-11",
@@ -3818,7 +3728,7 @@
       "id": "RTG-58",
       "inflow": {
         "churn_48h": 3,
-        "churn_7d": 36,
+        "churn_7d": 35,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3828,11 +3738,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 36,
+          "ticked": 35,
           "transferred_folded": 0
         },
         "closed_48h": 3,
-        "closed_7d": 36,
+        "closed_7d": 35,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 4,
@@ -4022,22 +3932,22 @@
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 27,
+        "churn_48h": 4,
+        "churn_7d": 24,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 26,
+          "ticked": 23,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 26,
+        "closed_48h": 4,
+        "closed_7d": 23,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -4088,7 +3998,7 @@
             "kind": "ticked",
             "sha": "5217a514f3ed77e6617e249ae576f28197b68ce6",
             "text": "PREFIX-GROUP-DISPATCH (owner autopilot-backlog-session, filed 2026-11-20; operator idea via auto\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-12",
