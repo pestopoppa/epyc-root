@@ -164,6 +164,22 @@ if the active `libllama-common.so` / `llama-server` contains that string, or if 
 --defined-only` shows no defined llguidance runtime symbol (`llg_new_matcher` is not
 exported; the mangled `...llguidance...` Rust symbols are checked instead).
 
+### Mandatory `v14+` Hygiene Gate: Lever Registry & `lint_lever_sprawl.py`
+
+Starting with `v14` (operator directive 2026-12-14; `v13.1@b50185a54` shipped before the Dec 7
+`experimental/s3-lever-registry-20261207` `4b87b4886` / `experimental/s4a-generic-motifs-20261207`
+`1c5e60a4d` branches were folded, accumulating `+220` raw `getenv()` env vars `272 -> 492` since
+`7c367be77`), every candidate freeze MUST pass:
+
+1. **Registry & canonical matcher present and green:** `ggml/src/ggml-lever-registry.def` and
+   `ggml/src/ggml-canonical-match.cpp` exist on the candidate branch, and CTest targets
+   `test-lever-registry` and `test-canonical-matcher` PASS.
+2. **Zero raw `getenv()` lever sprawl:** `lint_lever_sprawl.py` exits `0` (`0` violations) over
+   the freeze diff — new kernel toggles must be registered in `ggml-lever-registry.def`, and
+   graduated/dropped experimental `getenv()` flags must be pruned before sealing.
+3. **Tracked prerequisite:** `V14-LEVER-REGISTRY-AND-SPRAWL-GATE-1` in
+   `handoffs/active/kernel-champion-and-promotion.md`.
+
 ## Procedure
 
 1. **Build the candidate in its own experimental tree.** Never in the frozen

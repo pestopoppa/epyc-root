@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-03",
-      "open": 154
+      "open": 155
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -1681,7 +1681,7 @@
         "followup_7d": 0,
         "intake_48h": 2,
         "intake_7d": 11,
-        "open_followup_backed": 7,
+        "open_followup_backed": 8,
         "open_intake_backed": 2,
         "recent_churns": [
           {
@@ -1810,7 +1810,7 @@
         ]
       },
       "last_advanced": "2026-12-13",
-      "open": 9,
+      "open": 10,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1819,7 +1819,7 @@
       },
       "row_id": "INF-65",
       "state": "active",
-      "total": 389
+      "total": 390
     },
     "knowledge-pipelines.md": {
       "archived_closed": 149,

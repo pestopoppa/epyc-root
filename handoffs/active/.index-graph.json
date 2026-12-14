@@ -188,8 +188,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-14T12:32:08Z",
-  "head_sha": "5b3694709e0d478b9788f5c81550ecf80340f4b1",
+  "generated_at": "2026-12-14T12:35:40Z",
+  "head_sha": "3c1b87a30f5ab674503b8bac323289108f88657d",
   "inflow_summary": {
     "churn_48h": 31,
     "churn_7d": 259,
@@ -1354,12 +1354,12 @@
       "blocked_by": [],
       "closed": 380,
       "closed_in_file": 44,
-      "dispatchable": 9,
+      "dispatchable": 10,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
-        "dep_blocked": 3,
+        "dep_blocked": 4,
         "inference_gated": 2,
         "operator_gated": 4
       },
@@ -1387,7 +1387,7 @@
         "followup_7d": 0,
         "intake_48h": 2,
         "intake_7d": 11,
-        "open_followup_backed": 7,
+        "open_followup_backed": 8,
         "open_intake_backed": 2,
         "recent_churns": [
           {
@@ -1517,7 +1517,7 @@
       },
       "last_advanced": "2026-12-13",
       "next_action": "champion/llama-cpp@184b8c93f; advance Wave 33/39 v12 candidates & Dec 7 Qwen4/HIP checks",
-      "open": 9,
+      "open": 10,
       "priority": 1.0,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep inf75-c5-native-abi-canary-q2: harness fix",
