@@ -188,28 +188,28 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-14T11:00:59Z",
-  "head_sha": "7cc68428dc032e27f27f4d28036b90e7c956d531",
+  "generated_at": "2026-12-14T12:32:08Z",
+  "head_sha": "5b3694709e0d478b9788f5c81550ecf80340f4b1",
   "inflow_summary": {
-    "churn_48h": 43,
-    "churn_7d": 273,
+    "churn_48h": 31,
+    "churn_7d": 259,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 43,
+      "ticked": 31,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 22,
-      "ticked": 245,
+      "ticked": 231,
       "transferred_folded": 6
     },
-    "closed_48h": 43,
-    "closed_7d": 245,
+    "closed_48h": 31,
+    "closed_7d": 231,
     "followup_48h": 0,
     "followup_7d": 5,
-    "intake_48h": 42,
+    "intake_48h": 28,
     "intake_7d": 101,
     "retired_churn_48h": [],
     "retired_churn_7d": []
@@ -589,7 +589,7 @@
       "id": "EVL-14",
       "inflow": {
         "churn_48h": 3,
-        "churn_7d": 16,
+        "churn_7d": 15,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -599,11 +599,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 15,
+          "ticked": 14,
           "transferred_folded": 0
         },
         "closed_48h": 3,
-        "closed_7d": 15,
+        "closed_7d": 14,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 3,
@@ -775,7 +775,7 @@
       "id": "INF-06",
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 4,
+        "churn_7d": 3,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -785,11 +785,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 3,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 3,
+        "closed_7d": 2,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -822,15 +822,6 @@
             "kind": "removed_declined",
             "sha": "97312d9097f4b082d1918ca8a34776c705b68c84",
             "text": "AK-RF-27B-TAIL-FUSE-2 \u2014 the remaining 27B verify-tail launch fusions (G2, G3, G5, G6 on top of G\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-07",
-            "dest": null,
-            "id": "AK-OFFLINE-BACKUP-PROMOTION-CENSUS-1",
-            "kind": "ticked",
-            "sha": "903879d0296054f182bddef52fc4dfb2ecc0976f",
-            "text": "[non-inference] Replay retained AutoKernel chain histories offline to measure how often SKS-styl\u2026",
             "window_48h": false
           }
         ],
@@ -975,25 +966,25 @@
       "handoff": "speculative-decoding.md",
       "id": "INF-50",
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 30,
+        "churn_48h": 1,
+        "churn_7d": 29,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 6,
-          "ticked": 19,
+          "ticked": 18,
           "transferred_folded": 5
         },
-        "closed_48h": 2,
-        "closed_7d": 19,
+        "closed_48h": 1,
+        "closed_7d": 18,
         "followup_48h": 0,
         "followup_7d": 2,
-        "intake_48h": 4,
+        "intake_48h": 2,
         "intake_7d": 17,
         "open_followup_backed": 1,
         "open_intake_backed": 2,
@@ -1014,7 +1005,7 @@
             "kind": "ticked",
             "sha": "0e6fcc4f4149c663351a2d7861dc1a2fd1f87e1f",
             "text": "[non-inference] Run a zero-training mixed-precision drafter quantization A/B via existing llama-\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-10",
@@ -1119,7 +1110,7 @@
             "title": "[inference] Port upstream llama.cpp PR #34357 (intake-3927) onto s1-v13-candidate (3443d45ce) to\u2026",
             "ts": "2026-12-12T11:01:08+00:00",
             "via": "research(intake): Dec 12 morning brief Stage 4 (intake-3",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-12",
@@ -1130,7 +1121,7 @@
             "title": "[non-inference] Run a zero-training mixed-precision drafter quantization A/B via existing llama-\u2026",
             "ts": "2026-12-12T11:01:08+00:00",
             "via": "research(intake): Dec 12 morning brief Stage 4 (intake-3",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-10",
@@ -1186,12 +1177,12 @@
       "handoff": "long-context-program.md",
       "id": "INF-59",
       "inflow": {
-        "churn_48h": 2,
+        "churn_48h": 1,
         "churn_7d": 17,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1200,11 +1191,11 @@
           "ticked": 16,
           "transferred_folded": 1
         },
-        "closed_48h": 2,
+        "closed_48h": 1,
         "closed_7d": 16,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 5,
+        "intake_48h": 4,
         "intake_7d": 13,
         "open_followup_backed": 25,
         "open_intake_backed": 3,
@@ -1225,7 +1216,7 @@
             "kind": "ticked",
             "sha": "04cea4ad47a20c56ebb25d114d65a3f907dd75f0",
             "text": "[inference] Two-stage INF-59 long-context KV residency gate on post-v13 production quant Qwen4-3\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-11",
@@ -1329,7 +1320,7 @@
             "title": "[inference] Two-stage INF-59 long-context KV residency gate on post-v13 production quant Qwen4-3\u2026",
             "ts": "2026-12-12T11:01:08+00:00",
             "via": "research(intake): Dec 12 morning brief Stage 4 (intake-3",
-            "window_48h": true
+            "window_48h": false
           }
         ]
       },
@@ -1376,12 +1367,12 @@
       "handoff": "kernel-champion-and-promotion.md",
       "id": "INF-65",
       "inflow": {
-        "churn_48h": 3,
+        "churn_48h": 1,
         "churn_7d": 17,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1390,11 +1381,11 @@
           "ticked": 17,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
+        "closed_48h": 1,
         "closed_7d": 17,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 4,
+        "intake_48h": 2,
         "intake_7d": 11,
         "open_followup_backed": 7,
         "open_intake_backed": 2,
@@ -1415,7 +1406,7 @@
             "kind": "ticked",
             "sha": "7730f8ef41c8a9204e236ddbe293532a5d7320aa",
             "text": "[inference] Run a two-part 2x MI210 multi-GPU measurement gate on s1-v13-candidate (3443d45ce): \u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-12",
@@ -1424,7 +1415,7 @@
             "kind": "ticked",
             "sha": "969d2b622d6447fbd5c6a6ad6ac49dab2cfb86b5",
             "text": "[inference] Profile 2x MI210 -sm layer prompt micro-batch launch-queue starvation (rocprofv3) an\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-11",
@@ -1499,7 +1490,7 @@
             "title": "[inference] Profile 2x MI210 -sm layer prompt micro-batch launch-queue starvation (rocprofv3) an\u2026",
             "ts": "2026-12-12T11:01:08+00:00",
             "via": "research(intake): Dec 12 morning brief Stage 4 (intake-3",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-12",
@@ -1511,7 +1502,7 @@
             "title": "[inference] Run a two-part 2x MI210 multi-GPU measurement gate on s1-v13-candidate (3443d45ce): \u2026",
             "ts": "2026-12-12T11:01:08+00:00",
             "via": "research(intake): Dec 12 morning brief Stage 4 (intake-3",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-11",
@@ -1568,7 +1559,7 @@
       "id": "INF-70",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 5,
+        "churn_7d": 4,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1578,11 +1569,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 4,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 4,
+        "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
@@ -1624,15 +1615,6 @@
             "kind": "ticked",
             "sha": "6e0b065cba6b9f744cdcc280e039033b92b06f92",
             "text": "[non-inference] Microbench `paged-kv #70` x86 long-context FA recovery (`intake-3449`: software \u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-07",
-            "dest": null,
-            "id": "CPU-GDN-STATE-ROLLBACK-PROFILE-1",
-            "kind": "ticked",
-            "sha": "5fc7e75911098931f0f26551afacd78d3d6d3691",
-            "text": "[inference] Profile one served hybrid model (Qwen3.8-Flash-Next or Qwen4-35B-A3B, MTP on vs off,\u2026",
             "window_48h": false
           }
         ],
@@ -1728,12 +1710,12 @@
       "handoff": "deepseek-v41-flash-evaluation.md",
       "id": "INF-77",
       "inflow": {
-        "churn_48h": 1,
+        "churn_48h": 0,
         "churn_7d": 6,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1742,11 +1724,11 @@
           "ticked": 6,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
+        "closed_48h": 0,
         "closed_7d": 6,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 1,
+        "intake_48h": 0,
         "intake_7d": 2,
         "open_followup_backed": 5,
         "open_intake_backed": 6,
@@ -1758,7 +1740,7 @@
             "kind": "ticked",
             "sha": "575fc587eeae6fa3fbd60ad05c8b0858bbcc0b11",
             "text": "[non-inference] Extend DS41-VERIFY-1 offline cache replay on recorded DS41F 468B routing traces \u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-11",
@@ -1818,7 +1800,7 @@
             "title": "[non-inference] Extend DS41-VERIFY-1 offline cache replay on recorded DS41F 468B routing traces \u2026",
             "ts": "2026-12-12T11:01:08+00:00",
             "via": "research(intake): Dec 12 morning brief Stage 4 (intake-3",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-08",
@@ -1874,12 +1856,12 @@
       "handoff": "speech-and-multimodal.md",
       "id": "INF-79",
       "inflow": {
-        "churn_48h": 2,
+        "churn_48h": 1,
         "churn_7d": 11,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1888,11 +1870,11 @@
           "ticked": 10,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
+        "closed_48h": 1,
         "closed_7d": 10,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 2,
+        "intake_48h": 0,
         "intake_7d": 3,
         "open_followup_backed": 26,
         "open_intake_backed": 11,
@@ -1913,7 +1895,7 @@
             "kind": "ticked",
             "sha": "9e371fd68aede21402280b70da923634a2a0bd3a",
             "text": "[non-inference] Before evaluating any Edro-style cooperative HIP memory-throttle or ROCm CU-mask\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-09",
@@ -1981,7 +1963,7 @@
             "title": "[non-inference] Before evaluating any Edro-style cooperative HIP memory-throttle or ROCm CU-mask\u2026",
             "ts": "2026-12-12T11:01:08+00:00",
             "via": "research(intake): Dec 12 morning brief Stage 4 (intake-3",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-12",
@@ -1992,7 +1974,7 @@
             "title": "[non-inference] Screen NeuDecide (intake-3945; 55M / 43 MB Apache-2.0 streaming ONNX CPU speech-\u2026",
             "ts": "2026-12-12T11:01:08+00:00",
             "via": "research(intake): Dec 12 morning brief Stage 4 (intake-3",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-08",
@@ -2046,25 +2028,25 @@
       "handoff": "quantization-and-low-bit.md",
       "id": "INF-80",
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 21,
+        "churn_48h": 3,
+        "churn_7d": 20,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 21,
+          "ticked": 20,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 21,
+        "closed_48h": 3,
+        "closed_7d": 20,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 2,
+        "intake_48h": 0,
         "intake_7d": 5,
         "open_followup_backed": 3,
         "open_intake_backed": 3,
@@ -2103,7 +2085,7 @@
             "kind": "ticked",
             "sha": "03d1a37cc0d66906d8e104817a63d7b700a02d8b",
             "text": "[non-inference] Audit LookAtMyQuant v4 8-octile live-routing RCO allocation (intake-3919, 3920, \u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-12",
@@ -2112,7 +2094,7 @@
             "kind": "ticked",
             "sha": "575fc587eeae6fa3fbd60ad05c8b0858bbcc0b11",
             "text": "[non-inference] Run an offline CPU-first feasibility screen of rot-lut4+6 (intake-3910, 3911, 39\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-11",
@@ -2154,7 +2136,7 @@
             "title": "[non-inference] Audit LookAtMyQuant v4 8-octile live-routing RCO allocation (intake-3919, 3920, \u2026",
             "ts": "2026-12-12T11:01:08+00:00",
             "via": "research(intake): Dec 12 morning brief Stage 4 (intake-3",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-12",
@@ -2166,7 +2148,7 @@
             "title": "[non-inference] Run an offline CPU-first feasibility screen of rot-lut4+6 (intake-3910, 3911, 39\u2026",
             "ts": "2026-12-12T11:01:08+00:00",
             "via": "research(intake): Dec 12 morning brief Stage 4 (intake-3",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-10",
@@ -2240,25 +2222,25 @@
       "handoff": "autokernel-akx-program.md",
       "id": "INF-82",
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 9,
+        "churn_48h": 2,
+        "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 9,
+          "ticked": 7,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 9,
+        "closed_48h": 2,
+        "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 3,
+        "intake_48h": 2,
         "intake_7d": 4,
         "open_followup_backed": 8,
         "open_intake_backed": 1,
@@ -2288,7 +2270,7 @@
             "kind": "ticked",
             "sha": "9e371fd68aede21402280b70da923634a2a0bd3a",
             "text": "[non-inference] Inventory existing tested gfx90a (exl3.cu, fattn-gqa-verify.cu, wave64_s_memreal\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-11",
@@ -2325,15 +2307,6 @@
             "sha": "91fff194741e2f3d87ce0be7d657373525efdcde",
             "text": "[non-inference] Add TensorLean-style boundary-shape canaries (`intake-3453`: tail tiles, non-mul\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-07",
-            "dest": null,
-            "id": "AKX-INTRAKERNEL-WAVE64-PROBE-1",
-            "kind": "ticked",
-            "sha": "903879d0296054f182bddef52fc4dfb2ecc0976f",
-            "text": "[non-inference] Author and hipcc-compile a minimal gfx90a intra-kernel s_memtime/s_memrealtime w\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -2366,7 +2339,7 @@
             "title": "[non-inference] Inventory existing tested gfx90a (exl3.cu, fattn-gqa-verify.cu, wave64_s_memreal\u2026",
             "ts": "2026-12-12T11:01:08+00:00",
             "via": "research(intake): Dec 12 morning brief Stage 4 (intake-3",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-11",
@@ -2586,12 +2559,12 @@
       "handoff": "colab-training-program.md",
       "id": "INF-89",
       "inflow": {
-        "churn_48h": 1,
+        "churn_48h": 0,
         "churn_7d": 2,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2600,11 +2573,11 @@
           "ticked": 2,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
+        "closed_48h": 0,
         "closed_7d": 2,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 2,
+        "intake_48h": 0,
         "intake_7d": 3,
         "open_followup_backed": 5,
         "open_intake_backed": 2,
@@ -2616,7 +2589,7 @@
             "kind": "ticked",
             "sha": "a846b726966b036bc121e172ba24d65dc9ea636c",
             "text": "[non-inference] Update held COLAB-DISTILL-DWC-CDOPD-PILOT-1 specification (stays HOLD until serv\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-11",
@@ -2640,7 +2613,7 @@
             "title": "[non-inference] Operator-approved exemption of Tsuki's closed-form Woodbury null-space ridge opt\u2026",
             "ts": "2026-12-12T11:01:08+00:00",
             "via": "research(intake): Dec 12 morning brief Stage 4 (intake-3",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-12",
@@ -2652,7 +2625,7 @@
             "title": "[non-inference] Update held COLAB-DISTILL-DWC-CDOPD-PILOT-1 specification (stays HOLD until serv\u2026",
             "ts": "2026-12-12T11:01:08+00:00",
             "via": "research(intake): Dec 12 morning brief Stage 4 (intake-3",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-11",
@@ -3042,7 +3015,7 @@
       "id": "RTG-08",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 3,
+        "churn_7d": 2,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3052,11 +3025,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 3,
+        "closed_7d": 2,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -3080,15 +3053,6 @@
             "kind": "ticked",
             "sha": "8ce444d7efd46e3f7805cd57447f907f1f37fcc0",
             "text": "[non-inference] Prototype and replay Context Bookmarking typed recoverable pointers + single loa\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-07",
-            "dest": null,
-            "id": "CTX-INSTRUCTION-STATIC-AND-ABLATION-AUDIT-1",
-            "kind": "ticked",
-            "sha": "903879d0296054f182bddef52fc4dfb2ecc0976f",
-            "text": "[non-inference] Perform a read-only static inventory of CLAUDE.md, AGENTS.md, and .claude/skills\u2026",
             "window_48h": false
           }
         ],
@@ -3290,7 +3254,7 @@
       "id": "RTG-100",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 10,
+        "churn_7d": 8,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3300,11 +3264,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 8,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 8,
+        "closed_7d": 6,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -3430,7 +3394,7 @@
       "id": "RTG-22",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 8,
+        "churn_7d": 6,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3440,11 +3404,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 5,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 5,
+        "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -3504,24 +3468,6 @@
             "kind": "removed_declined",
             "sha": "b4fad5ed9cdf5df65ae413059bd0b3ec158a3bfe",
             "text": "Delete the superseded `claude/vigilant-thompson-shpyh0` branches in epyc-root and epyc-orchestra\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-07",
-            "dest": null,
-            "id": "INTAKE-DEC6-ANCHOR-REFETCH-1",
-            "kind": "ticked",
-            "sha": "79247cd1b41ab3cc414c799a9010b686984f682b",
-            "text": "[non-inference] Re-fetch the sources behind the intake-3574 to intake-3627 claim anchors into th\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-07",
-            "dest": null,
-            "id": "TASK-LINT-LANE-ROOT-1",
-            "kind": "ticked",
-            "sha": "cfc1333cda4ceccc9b36aa7af5590dc5d84024ea",
-            "text": "[non-inference] Make the box lint resolve epyc-root paths against the checkout it runs in: `scri\u2026",
             "window_48h": false
           }
         ],
@@ -3861,22 +3807,22 @@
       "handoff": "kv-cache-program.md",
       "id": "RTG-58",
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 37,
+        "churn_48h": 4,
+        "churn_7d": 36,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 37,
+          "ticked": 36,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 37,
+        "closed_48h": 4,
+        "closed_7d": 36,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 4,
@@ -3927,7 +3873,7 @@
             "kind": "ticked",
             "sha": "d1764eaf6f365d5f6373820250a0ae7358b5cc14",
             "text": "[inference] Implement the snapshot-slot checkpoint on an experimental branch from C17: when n_rs\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-11",
@@ -4066,25 +4012,25 @@
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 28,
+        "churn_48h": 5,
+        "churn_7d": 27,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 27,
+          "ticked": 26,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
-        "closed_7d": 27,
+        "closed_48h": 5,
+        "closed_7d": 26,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 2,
+        "intake_48h": 1,
         "intake_7d": 5,
         "open_followup_backed": 59,
         "open_intake_backed": 13,
@@ -4141,7 +4087,7 @@
             "kind": "ticked",
             "sha": "9343203c1db62d9f53f9ae287588e93279ec60bd",
             "text": "[non-inference] Harden epyc-orchestrator tool execution grounded in Loop v0.7.1 source inspectio\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-11",
@@ -4183,7 +4129,7 @@
             "title": "[non-inference] Harden epyc-orchestrator tool execution grounded in Loop v0.7.1 source inspectio\u2026",
             "ts": "2026-12-12T11:01:08+00:00",
             "via": "research(intake): Dec 12 morning brief Stage 4 (intake-3",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-11",
