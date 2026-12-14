@@ -119,7 +119,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 2,
-        "churn_7d": 10,
+        "churn_7d": 8,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -129,11 +129,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 10,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "closed_48h": 2,
-        "closed_7d": 10,
+        "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -991,7 +991,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 7,
+        "churn_7d": 6,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1001,11 +1001,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 6,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 6,
+        "closed_7d": 5,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 3,
@@ -1065,15 +1065,6 @@
             "kind": "ticked",
             "sha": "16b9007a08b22cddd66f6ce2b4c16c6e2343cdb5",
             "text": "[inference] Run the offline CPU-only top-r expert-correction KLD probe on Qwen3.6-35B-A3B (no MI\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-06",
-            "dest": null,
-            "id": "CPU-FA-SPLITKV-NTH-INVARIANT-1",
-            "kind": "ticked",
-            "sha": "5ac5366d0c6ad64c8702ab5e79939af218bbd7da",
-            "text": "[inference] If the determinism probe confirms nth-dependent bytes, prototype an nth-independent \u2026",
             "window_48h": false
           }
         ],
