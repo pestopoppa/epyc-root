@@ -137,7 +137,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
-        "intake_7d": 5,
+        "intake_7d": 3,
         "open_followup_backed": 8,
         "open_intake_backed": 1,
         "recent_churns": [
@@ -245,24 +245,6 @@
             "ts": "2026-12-11T15:46:02+00:00",
             "via": "research(intake): Dec 11 morning brief Stages 1-4 (intak",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-07",
-            "id": "AKX-INTRAKERNEL-WAVE64-PROBE-1",
-            "intakes": [],
-            "title": "[non-inference] Author and hipcc-compile a minimal gfx90a intra-kernel s_memtime/s_memrealtime w\u2026",
-            "ts": "2026-12-07T10:01:30+00:00",
-            "via": "research-intake 2026-12-07 (Dec 7 brief): Stage 4 filing",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-07",
-            "id": "AKX-WAVE64-STATIC-AND-DISPATCH-GATE-1",
-            "intakes": [],
-            "title": "[non-inference] Evaluate an advisory wave64/LDS static-check and emitted-artifact dispatch-witne\u2026",
-            "ts": "2026-12-07T10:01:30+00:00",
-            "via": "research-intake 2026-12-07 (Dec 7 brief): Stage 4 filing",
-            "window_48h": false
           }
         ]
       },
@@ -304,7 +286,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
-        "intake_7d": 2,
+        "intake_7d": 1,
         "open_followup_backed": 1,
         "open_intake_backed": 1,
         "recent_churns": [
@@ -355,15 +337,6 @@
             "ts": "2026-12-13T14:21:31+00:00",
             "via": "research-intake(dec13): Stage 4 \u2014 31 entries (intake-397",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-07",
-            "id": "AK-OFFLINE-BACKUP-PROMOTION-CENSUS-1",
-            "intakes": [],
-            "title": "[non-inference] Replay retained AutoKernel chain histories offline to measure how often SKS-styl\u2026",
-            "ts": "2026-12-07T10:01:30+00:00",
-            "via": "research-intake 2026-12-07 (Dec 7 brief): Stage 4 filing",
-            "window_48h": false
           }
         ]
       },
@@ -788,7 +761,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
-        "intake_7d": 3,
+        "intake_7d": 2,
         "open_followup_backed": 23,
         "open_intake_backed": 11,
         "recent_churns": [
@@ -838,15 +811,6 @@
             "title": "[non-inference] Prototype and replay Context Bookmarking typed recoverable pointers + single loa\u2026",
             "ts": "2026-12-09T10:13:27+00:00",
             "via": "handoffs(intake): Dec 9 morning brief Stage 4 filing (12",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-07",
-            "id": "CTX-INSTRUCTION-STATIC-AND-ABLATION-AUDIT-1",
-            "intakes": [],
-            "title": "[non-inference] Perform a read-only static inventory of CLAUDE.md, AGENTS.md, and .claude/skills\u2026",
-            "ts": "2026-12-07T10:01:30+00:00",
-            "via": "research-intake 2026-12-07 (Dec 7 brief): Stage 4 filing",
             "window_48h": false
           }
         ]
@@ -1009,7 +973,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 3,
-        "intake_7d": 6,
+        "intake_7d": 5,
         "open_followup_backed": 7,
         "open_intake_backed": 0,
         "recent_churns": [
@@ -1386,7 +1350,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
-        "intake_7d": 8,
+        "intake_7d": 7,
         "open_followup_backed": 17,
         "open_intake_backed": 6,
         "recent_churns": [
@@ -1553,7 +1517,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
-        "intake_7d": 7,
+        "intake_7d": 5,
         "open_followup_backed": 59,
         "open_intake_backed": 13,
         "recent_churns": [
@@ -1724,7 +1688,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
-        "intake_7d": 14,
+        "intake_7d": 11,
         "open_followup_backed": 7,
         "open_intake_backed": 2,
         "recent_churns": [
@@ -1937,7 +1901,7 @@
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 2,
-        "intake_7d": 9,
+        "intake_7d": 8,
         "open_followup_backed": 14,
         "open_intake_backed": 7,
         "recent_churns": [
@@ -2123,7 +2087,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
-        "intake_7d": 11,
+        "intake_7d": 10,
         "open_followup_backed": 22,
         "open_intake_backed": 3,
         "recent_churns": [
@@ -2564,7 +2528,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
-        "intake_7d": 7,
+        "intake_7d": 5,
         "open_followup_backed": 3,
         "open_intake_backed": 3,
         "recent_churns": [
@@ -2919,7 +2883,7 @@
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 3,
-        "intake_7d": 18,
+        "intake_7d": 16,
         "open_followup_backed": 0,
         "open_intake_backed": 2,
         "recent_churns": [
