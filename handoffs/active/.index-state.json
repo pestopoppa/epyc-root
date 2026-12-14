@@ -2510,29 +2510,39 @@
       "closed_in_file": 4,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 0,
+        "churn_48h": 1,
+        "churn_7d": 1,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 0,
+        "closed_48h": 1,
+        "closed_7d": 1,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 1,
         "open_followup_backed": 7,
         "open_intake_backed": 0,
-        "recent_churns": [],
+        "recent_churns": [
+          {
+            "date": "2026-12-14",
+            "dest": null,
+            "id": "TPOOL-NSEQ-GUARD-1",
+            "kind": "ticked",
+            "sha": "9556f8739dfd7c63fd6ceff4d03574f6ebf01ada",
+            "text": "[inference] Backport upstream PR #34649's 6-line needs_batch_threads() decode-threadpool selecto\u2026",
+            "window_48h": true
+          }
+        ],
         "recent_followups": [],
         "recent_intakes": [
           {
@@ -2546,7 +2556,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-03",
+      "last_advanced": "2026-12-14",
       "open": 7,
       "owner_index": "inference-research-index.md",
       "prune": {

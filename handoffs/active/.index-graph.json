@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-14T10:38:33Z",
-  "head_sha": "d91421d1e308ba97036869464e37e855d4d68f78",
+  "generated_at": "2026-12-14T10:44:59Z",
+  "head_sha": "9556f8739dfd7c63fd6ceff4d03574f6ebf01ada",
   "inflow_summary": {
-    "churn_48h": 42,
-    "churn_7d": 273,
+    "churn_48h": 43,
+    "churn_7d": 274,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 42,
+      "ticked": 43,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 22,
-      "ticked": 245,
+      "ticked": 246,
       "transferred_folded": 6
     },
-    "closed_48h": 42,
-    "closed_7d": 245,
+    "closed_48h": 43,
+    "closed_7d": 246,
     "followup_48h": 0,
     "followup_7d": 5,
     "intake_48h": 42,
@@ -869,7 +869,7 @@
     },
     {
       "actionable_open": 4,
-      "age_days": 11,
+      "age_days": 0,
       "archived_closed": 248,
       "blocked": 0,
       "blocked_by": [],
@@ -888,29 +888,39 @@
       "handoff": "numa-placement-and-contention.md",
       "id": "INF-45",
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 0,
+        "churn_48h": 1,
+        "churn_7d": 1,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 0,
+        "closed_48h": 1,
+        "closed_7d": 1,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 1,
         "open_followup_backed": 7,
         "open_intake_backed": 0,
-        "recent_churns": [],
+        "recent_churns": [
+          {
+            "date": "2026-12-14",
+            "dest": null,
+            "id": "TPOOL-NSEQ-GUARD-1",
+            "kind": "ticked",
+            "sha": "9556f8739dfd7c63fd6ceff4d03574f6ebf01ada",
+            "text": "[inference] Backport upstream PR #34649's 6-line needs_batch_threads() decode-threadpool selecto\u2026",
+            "window_48h": true
+          }
+        ],
         "recent_followups": [],
         "recent_intakes": [
           {
@@ -924,7 +934,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-03",
+      "last_advanced": "2026-12-14",
       "next_action": "Run POST1129-NUMA-TOPOLOGY Q38FN/A3B 96T sweep; update placement rules in contention_matrix.yaml",
       "open": 7,
       "priority": 0.6071,
