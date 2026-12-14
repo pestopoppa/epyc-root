@@ -35,3 +35,13 @@
   - Idempotent `seed-graded (1516–1576)`: `4,669` graded rows (`+892`, `99.28%` resolved), `1,380` unique bimodal pairs (`+89` new; `578` q>=0.7, `754` q<=0.3); store `68,841` rows, `desync=0`, `5/5 semantic PASS (mean=1.0000 median=1.0000)`; checkpoint `20261214_170204` (`production_best`).
   - Deduped `benchmark-venn`: `grouped_cv_ece=0.0435 < 0.05`, `ece_upper_bound=0.0744` (`0.0762 -> 0.0744`), `awr_vs_knn=+0.4717` (`+47.2 pp` above KNN), `auroc=0.7350`, `n_items=795` (`raw_rows=1,853`, `dedup_rows=1,380`), `gate_pass=false`.
 - **Wave 9 launch:** Views + RT synced to Wave L (`5e326019`), `:8000` reloaded (`pid=4168807`), Wave 9 (`1577–1586`, `--max-trials 10`) running (`pid=4169489`). Flagged Wave M candidate to S0 (do not trip provider circuit breaker on deterministic action guard rejections).
+
+### E23 Wave 9 (`1577–1583`, Wave L `5e326019`) Complete + Pre-Wave-10 Hold for `:8074` 1214 Swap (22:22 UTC)
+- **Trials 1577–1583 (`epyc-inference-research@9c9a98ced`):**
+  - 7 trials executed (`1577–1583`): peak T1579 (`q=1.592, rel=0.98, 71.4 t/s, 406.94 qph, 1,619 tok/solved, dm_cov=93.8%`), T1577–1578 `q=1.500, dm_cov=93.8%`; T1581–1583 3 consecutive regressions triggered clean rollback to `20261214_170204` (`paused=True`).
+  - `proposer_genwise_eval` (Gen 10, `fp:caeec6f3`, `ref=1.500`): `mean=1.4606 (-0.0394, within_noise_of_reference=true, regressed=false, consecutive_regressions=0, stop_triggered=false)`.
+- **Synced to `3bf22008` (Wave M `a7e8d0df` + Wave N `f56c6d3c` anti-memorization + Phase 1 local SkillBank):**
+  - Views + RT synced to `3bf22008`; `:8000` reloaded (`pid=427296`) with Wave N anti-memorization active.
+  - Episodic store `68,847` rows, `desync=0`, `5/5 semantic PASS (mean=1.0000 median=1.0000)`; no T1/T2/T3-overlapping seeding applied.
+  - Bounded 180s local-only SkillBank pilot distill (`:8070`, isolated `/mnt/raid0/llm/tmp/skillbank_harvest/pilot_db`) hit 180s cap (`exit 124`) and was skipped cleanly per directive.
+- **HOLD STATUS:** AutoPilot cleanly stopped & held before Wave 10 (`trial_counter=1584`, `paused=True`) awaiting S0 `:8074 architect_general` swap from `DeepSeek-V4.1-Flash-1017` to `DeepSeek-V4.1-Flash-1214` (AD-MXFP4 + Uncensored LoRA).

@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-14T17:04:02Z",
-  "head_sha": "235e37b2e46e88873cb0e774fc62c0da319c03ef",
+  "generated_at": "2026-12-14T22:23:02Z",
+  "head_sha": "e0367470ce3d3cf17f27b655f01d7db4a06a54c3",
   "inflow_summary": {
-    "churn_48h": 26,
-    "churn_7d": 231,
+    "churn_48h": 24,
+    "churn_7d": 222,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 26,
+      "ticked": 24,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 21,
-      "ticked": 204,
+      "ticked": 195,
       "transferred_folded": 6
     },
-    "closed_48h": 26,
-    "closed_7d": 204,
+    "closed_48h": 24,
+    "closed_7d": 195,
     "followup_48h": 1,
     "followup_7d": 6,
     "intake_48h": 28,
@@ -237,7 +237,7 @@
       "id": "EVL-02",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 3,
+        "churn_7d": 2,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -247,11 +247,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 3,
+        "closed_7d": 2,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -275,15 +275,6 @@
             "kind": "ticked",
             "sha": "21e2a36d2c739314931ff1c841e133396c72125f",
             "text": "WG-LFMI-2 \u2014 CPU + GPU decode, interleaved, both quants. Report pp/tg with stddev, peak",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-07",
-            "dest": null,
-            "id": "QWEN4-35B-MI210-CPU-BRINGUP-AND-KLD-1",
-            "kind": "ticked",
-            "sha": "ff82761650713f2772a32ec93cf04335b6fadf5b",
-            "text": "[inference] Bring up Qwen4-35B-A3B on the `QWEN4-35B-SYNC-ORACLE-1` build: MI210 `Q8_0` (59.4 GB\u2026",
             "window_48h": false
           }
         ],
@@ -344,7 +335,7 @@
       "id": "EVL-08",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 1,
+        "churn_7d": 0,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -354,28 +345,18 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 1,
+        "closed_7d": 0,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 0,
         "open_followup_backed": 22,
         "open_intake_backed": 4,
-        "recent_churns": [
-          {
-            "date": "2026-12-07",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "748456d3e29e0073c5b09ca8a0574c4f10a3219a",
-            "text": "CJ-2a. Acquire corpus \u2014 a post-cutoff v5/v6 date window, not the cached 2023-05\u21922024-03 Steps (a\u2026",
-            "window_48h": false
-          }
-        ],
+        "recent_churns": [],
         "recent_followups": [],
         "recent_intakes": []
       },
@@ -1123,12 +1104,12 @@
       "handoff": "long-context-program.md",
       "id": "INF-59",
       "inflow": {
-        "churn_48h": 1,
+        "churn_48h": 0,
         "churn_7d": 16,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1137,7 +1118,7 @@
           "ticked": 15,
           "transferred_folded": 1
         },
-        "closed_48h": 1,
+        "closed_48h": 0,
         "closed_7d": 15,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -1153,7 +1134,7 @@
             "kind": "ticked",
             "sha": "144a68e05e19f745958e54b4456b5f0691414550",
             "text": "[owner: autokernel (operator handover 2026-11-10; was main-inf22, closed); re-scoped to champion\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-12",
@@ -1314,7 +1295,7 @@
       "id": "INF-65",
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 14,
+        "churn_7d": 12,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1324,11 +1305,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 14,
+          "ticked": 12,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 14,
+        "closed_7d": 12,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 2,
@@ -1975,22 +1956,22 @@
       "handoff": "quantization-and-low-bit.md",
       "id": "INF-80",
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 15,
+        "churn_48h": 0,
+        "churn_7d": 14,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 15,
+          "ticked": 14,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 15,
+        "closed_48h": 0,
+        "closed_7d": 14,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -2005,7 +1986,7 @@
             "kind": "ticked",
             "sha": "7b04635d00480e33780753c8bcb1c83b3b9fbce7",
             "text": "EXL3-X0b \u2014 settle the 27B's GGUF quant in the post-MI210-#2 topology. (filed 2026-10-03) Trigger\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-12",
@@ -3728,7 +3709,7 @@
       "id": "RTG-58",
       "inflow": {
         "churn_48h": 3,
-        "churn_7d": 35,
+        "churn_7d": 34,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3738,11 +3719,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 35,
+          "ticked": 34,
           "transferred_folded": 0
         },
         "closed_48h": 3,
-        "closed_7d": 35,
+        "closed_7d": 34,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 4,
@@ -3933,7 +3914,7 @@
       "id": "UFH-01",
       "inflow": {
         "churn_48h": 4,
-        "churn_7d": 24,
+        "churn_7d": 21,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3943,11 +3924,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 23,
+          "ticked": 20,
           "transferred_folded": 0
         },
         "closed_48h": 4,
-        "closed_7d": 23,
+        "closed_7d": 20,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
