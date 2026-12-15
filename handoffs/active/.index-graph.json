@@ -188,11 +188,11 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-15T11:12:28Z",
-  "head_sha": "958572fb309411e8492818123cab97de61d10ba6",
+  "generated_at": "2026-12-15T11:48:20Z",
+  "head_sha": "a9e2bd93406f01a61dac8fdcdaf461b5573116c4",
   "inflow_summary": {
     "churn_48h": 48,
-    "churn_7d": 172,
+    "churn_7d": 168,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 2,
@@ -202,11 +202,11 @@
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 8,
-      "ticked": 164,
+      "ticked": 160,
       "transferred_folded": 0
     },
     "closed_48h": 46,
-    "closed_7d": 164,
+    "closed_7d": 160,
     "followup_48h": 4,
     "followup_7d": 7,
     "intake_48h": 42,
@@ -886,7 +886,7 @@
       "id": "INF-50",
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 12,
+        "churn_7d": 11,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -896,11 +896,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 11,
+          "ticked": 10,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 11,
+        "closed_7d": 10,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 7,
@@ -1917,7 +1917,7 @@
       "id": "INF-80",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 11,
+        "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1927,11 +1927,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 11,
+          "ticked": 10,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 11,
+        "closed_7d": 10,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -2725,7 +2725,7 @@
       "id": "RTG-02",
       "inflow": {
         "churn_48h": 16,
-        "churn_7d": 19,
+        "churn_7d": 18,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
@@ -2735,11 +2735,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 16,
+          "ticked": 15,
           "transferred_folded": 0
         },
         "closed_48h": 14,
-        "closed_7d": 16,
+        "closed_7d": 15,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 3,
@@ -3355,7 +3355,7 @@
       "id": "RTG-36",
       "inflow": {
         "churn_48h": 4,
-        "churn_7d": 7,
+        "churn_7d": 6,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3365,11 +3365,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "closed_48h": 4,
-        "closed_7d": 7,
+        "closed_7d": 6,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -3429,15 +3429,6 @@
             "kind": "ticked",
             "sha": "56fdd8e2f23c5056fb8cc2c376fc1ef45ffeba57",
             "text": "[non-inference] Harden GGUF supply-chain integrity against 2-byte in-place Q6_K control-boundary\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "ecd344ed51e6ac68fa9c1f9c31eed825e908e613",
-            "text": "SSU-F4 \u2014 make the stack-change surfaces derive instead of restate.",
             "window_48h": false
           }
         ],
