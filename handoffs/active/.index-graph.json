@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-15T00:13:00Z",
-  "head_sha": "ad6d8eb066606b4a8cd9ec7aa59b104ec14f4016",
+  "generated_at": "2026-12-15T00:24:40Z",
+  "head_sha": "de6c69438c4452c3801dc731c36d85c045173296",
   "inflow_summary": {
-    "churn_48h": 23,
-    "churn_7d": 209,
+    "churn_48h": 35,
+    "churn_7d": 220,
     "churn_breakdown_48h": {
       "completed_archive": 0,
-      "removed_declined": 0,
-      "ticked": 23,
+      "removed_declined": 1,
+      "ticked": 34,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
-      "removed_declined": 11,
-      "ticked": 192,
+      "removed_declined": 12,
+      "ticked": 202,
       "transferred_folded": 6
     },
-    "closed_48h": 23,
-    "closed_7d": 192,
+    "closed_48h": 34,
+    "closed_7d": 202,
     "followup_48h": 1,
     "followup_7d": 6,
     "intake_48h": 28,
@@ -1948,7 +1948,7 @@
       "id": "INF-80",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 14,
+        "churn_7d": 13,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1958,11 +1958,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 14,
+          "ticked": 13,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 14,
+        "closed_7d": 13,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -2728,119 +2728,119 @@
     },
     {
       "actionable_open": 10,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 314,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 341,
-      "closed_in_file": 27,
-      "dispatchable": 66,
+      "closed": 351,
+      "closed_in_file": 37,
+      "dispatchable": 56,
       "domain": "routing-and-optimization",
       "effective_readiness": "actionable",
       "gate_breakdown": {
         "actionable": 10,
         "dep_blocked": 11,
-        "inference_gated": 12,
-        "operator_gated": 34
+        "inference_gated": 11,
+        "operator_gated": 25
       },
       "guarded": 0,
       "handoff": "autopilot-program.md",
       "id": "RTG-02",
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 8,
+        "churn_48h": 12,
+        "churn_7d": 18,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 0,
-          "ticked": 2,
+          "removed_declined": 1,
+          "ticked": 11,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 1,
-          "ticked": 7,
+          "removed_declined": 2,
+          "ticked": 16,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 7,
+        "closed_48h": 11,
+        "closed_7d": 16,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
         "intake_7d": 2,
-        "open_followup_backed": 57,
+        "open_followup_backed": 47,
         "open_intake_backed": 10,
         "recent_churns": [
           {
-            "date": "2026-12-14",
+            "date": "2026-12-15",
             "dest": null,
-            "id": "AP-PREDECLARE-EFFECT-1",
+            "id": "W-11",
             "kind": "ticked",
-            "sha": "d91421d1e308ba97036869464e37e855d4d68f78",
-            "text": "[non-inference] Add a required pre-run expected_signal and expected_delta schema field to AutoPi\u2026",
+            "sha": "de6c69438c4452c3801dc731c36d85c045173296",
+            "text": "Operator explicitly lifts HOLD (P0.1) AFTER the next production kernel promotion + stack reorg.",
             "window_48h": true
           },
           {
-            "date": "2026-12-14",
+            "date": "2026-12-15",
             "dest": null,
-            "id": "AP-PROPOSER-GENWISE-EVAL-1",
+            "id": "W-15",
             "kind": "ticked",
-            "sha": "d91421d1e308ba97036869464e37e855d4d68f78",
-            "text": "[non-inference] Build an offline replay-only generation-wise proposer/controller evaluation scri\u2026",
+            "sha": "de6c69438c4452c3801dc731c36d85c045173296",
+            "text": "Journal readers shard-aware. 2026-11-09 verified: `preflight_audit.py` (`_jsonl_paths`/`_load_js\u2026",
             "window_48h": true
           },
           {
-            "date": "2026-12-08",
+            "date": "2026-12-15",
             "dest": null,
-            "id": null,
+            "id": "W-16",
             "kind": "ticked",
-            "sha": "4b24c71fdea6a6b0db13743a60fda08d78e11cb7",
-            "text": "T5.1 \u2014 Codified measurement protocol for the deploy gate (see \u00a78). Accept: protocol-id assigned;\u2026",
-            "window_48h": false
+            "sha": "de6c69438c4452c3801dc731c36d85c045173296",
+            "text": "SEQ gate decided (SEQ_VERDICT, SEQ_P0_2_BRIDGE) and AP-55 shadow->enforce plan; AP55 stays shado\u2026",
+            "window_48h": true
           },
           {
-            "date": "2026-12-08",
+            "date": "2026-12-15",
+            "dest": null,
+            "id": "W-17",
+            "kind": "ticked",
+            "sha": "de6c69438c4452c3801dc731c36d85c045173296",
+            "text": "Planner roster policy re-decided (`start_authority_daemon.py:109-113` pins a temporary two-Codex\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-15",
+            "dest": null,
+            "id": "W-18",
+            "kind": "ticked",
+            "sha": "de6c69438c4452c3801dc731c36d85c045173296",
+            "text": "Start only via `start_authority_daemon.py` (env-gated); no bare `autopilot.py start`; no other l\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-15",
+            "dest": null,
+            "id": "W-20",
+            "kind": "ticked",
+            "sha": "de6c69438c4452c3801dc731c36d85c045173296",
+            "text": "Orchestrator API reload ownership per CLAUDE.md; orchestrator at current main, loop-safety C1-C3\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-15",
+            "dest": null,
+            "id": "W-22",
+            "kind": "ticked",
+            "sha": "de6c69438c4452c3801dc731c36d85c045173296",
+            "text": "Stale journal tail row 1505 \"(killed)\" / trial counter state (`autopilot_state.json`) checked be\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-15",
             "dest": null,
             "id": null,
             "kind": "removed_declined",
-            "sha": "e06512b2970b499645db32eb267ad7ca68e6a499",
-            "text": "W6 \u2014 rotating audit block (impl 2.2, 1 day): +10 fresh stratified pool questions/trial, trial-id\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "a9d78fcb0178d1a487fef78f4a87584f0c518ac7",
-            "text": "T2.1 \u2014 Decide + implement the blended-cost representation. Resolve the \u00a73.1/\u00a73.2 split: (i) ensu\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": "W-35",
-            "kind": "ticked",
-            "sha": "7d7dbd352d25d9eafee55e0e83426733ead6201f",
-            "text": "W1 runtime-facts consumption follow-up: remaining runtime-facts-backed reader consolidation stay\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "7d7dbd352d25d9eafee55e0e83426733ead6201f",
-            "text": "T3.1 \u2014 Add the scaffold-eligibility signal to episodic memory. Introduce a sub_decision/action_t\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "7d7dbd352d25d9eafee55e0e83426733ead6201f",
-            "text": "T4.1 \u2014 Offline replay to learn the gating policy from existing traces. Use the read-only journal\u2026",
-            "window_48h": false
+            "sha": "de6c69438c4452c3801dc731c36d85c045173296",
+            "text": "Behaviour change to ratify or reverse: operator applies can no longer be run from a",
+            "window_48h": true
           }
         ],
         "recent_followups": [],
@@ -2865,9 +2865,9 @@
           }
         ]
       },
-      "last_advanced": "2026-12-14",
+      "last_advanced": "2026-12-15",
       "next_action": "Carry the model-keyed preservation decision into the v11 qualification package.",
-      "open": 67,
+      "open": 57,
       "priority": 0.2857,
       "priority_basis": {
         "basis": "T7 non-inference best open item (I): AP-29b \u2014 Compare correctness-first LEXICOGRAPHIC selection against the scalarized cost-awa",
@@ -2992,48 +2992,57 @@
     },
     {
       "actionable_open": 1,
-      "age_days": 7,
+      "age_days": 0,
       "archived_closed": 185,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 207,
-      "closed_in_file": 22,
-      "dispatchable": 46,
+      "closed": 208,
+      "closed_in_file": 23,
+      "dispatchable": 45,
       "domain": "routing-and-optimization",
       "effective_readiness": "actionable",
       "gate_breakdown": {
         "actionable": 1,
         "dep_blocked": 9,
         "inference_gated": 22,
-        "operator_gated": 14
+        "operator_gated": 13
       },
       "guarded": 0,
       "handoff": "routing-program.md",
       "id": "RTG-09",
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 2,
+        "churn_48h": 1,
+        "churn_7d": 3,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 2,
+        "closed_48h": 1,
+        "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 2,
         "open_followup_backed": 34,
-        "open_intake_backed": 12,
+        "open_intake_backed": 11,
         "recent_churns": [
+          {
+            "date": "2026-12-15",
+            "dest": null,
+            "id": "TD-35",
+            "kind": "ticked",
+            "sha": "de6c69438c4452c3801dc731c36d85c045173296",
+            "text": "**OPERATOR DECISION (frozen gate \u2014 human-amendment-only, not an agent edit):** does fable5-02's \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -3075,9 +3084,9 @@
           }
         ]
       },
-      "last_advanced": "2026-12-08",
+      "last_advanced": "2026-12-15",
       "next_action": "Run URE-1 shadow/URE-3 ablation; finish RTG-RETRAIN-1 (post-EG2); hold RI-10 / activate TD29 post-relaunch",
-      "open": 46,
+      "open": 45,
       "priority": 0.5714,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): URE-2a \u2014 Non-authoritative live cascade shadow. After CJ-16 \u2014 now a LOCAL judge cascade (o",
@@ -3840,48 +3849,57 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 2,
+      "age_days": 0,
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 361,
-      "closed_in_file": 81,
-      "dispatchable": 71,
+      "closed": 362,
+      "closed_in_file": 82,
+      "dispatchable": 70,
       "domain": "user-facing-harness",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 9,
-        "inference_gated": 49,
+        "inference_gated": 48,
         "operator_gated": 14
       },
       "guarded": 0,
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 4,
-        "churn_7d": 21,
+        "churn_48h": 5,
+        "churn_7d": 22,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 20,
+          "ticked": 21,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
-        "closed_7d": 20,
+        "closed_48h": 5,
+        "closed_7d": 21,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 5,
-        "open_followup_backed": 59,
+        "open_followup_backed": 58,
         "open_intake_backed": 13,
         "recent_churns": [
+          {
+            "date": "2026-12-15",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "de6c69438c4452c3801dc731c36d85c045173296",
+            "text": "REPL-EMB-R3 - lightweight_gat input_dim 1024 to 256 and first training. [non-inference] No GAT w\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-13",
             "dest": null,
@@ -3944,15 +3962,6 @@
             "sha": "46d4bde72ecae617e047887714acc5f0acf60f13",
             "text": "[non-inference] Extend epyc-inference-research scripts/benchmark/ufh14_tools1_ab_driver.py (pre-\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-11",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "4ce577244c3e0f817c61fab7183f577f8cd06ef3",
-            "text": "CT-12.3 \u2014 PRIORITY: harden the injection surface, both layers [inference] (decision: layered, no\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -4007,9 +4016,9 @@
           }
         ]
       },
-      "last_advanced": "2026-12-13",
+      "last_advanced": "2026-12-15",
       "next_action": "CODEMODE-AB-V2 r2 -> CODEMODE-REL-FLIP -> CM-2/CM-4/CM-5 (CM-3, CODEMODE-GUARDS/EFFECT closed); CM-COMPACT Step 2; DATAFILTER-8B",
-      "open": 72,
+      "open": 71,
       "priority": 0.8214,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep UFH12-REQUESTB-FULL-PRIVATE-APPLY-1: harness fix (ws58)",
