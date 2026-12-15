@@ -34,7 +34,7 @@
       "blocked": 1,
       "handoffs": 2,
       "oldest_advance": "2026-12-01",
-      "open": 74
+      "open": 73
     }
   },
   "duplicates": {},
@@ -687,17 +687,17 @@
       "closed_in_file": 19,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 2,
+        "churn_48h": 1,
+        "churn_7d": 3,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 0,
+          "removed_declined": 1,
           "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 0,
+          "removed_declined": 1,
           "ticked": 2,
           "transferred_folded": 0
         },
@@ -710,6 +710,15 @@
         "open_followup_backed": 22,
         "open_intake_backed": 11,
         "recent_churns": [
+          {
+            "date": "2026-12-15",
+            "dest": null,
+            "id": "TOC-SUPERSEDE-REPL-LOG",
+            "kind": "removed_declined",
+            "sha": "cdee65c595d00f5ebb799c9052c4f491306aa9d6",
+            "text": "[non-inference] Make the orchestrator REPL loop record per-turn tool calls and tool-output text \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-10",
             "dest": null,
@@ -751,7 +760,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-10",
+      "last_advanced": "2026-12-15",
       "open": 33,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
@@ -1293,8 +1302,8 @@
     "harness-program.md": {
       "archived_closed": 280,
       "blocked": 1,
-      "closed": 362,
-      "closed_in_file": 82,
+      "closed": 363,
+      "closed_in_file": 83,
       "guarded": 0,
       "inflow": {
         "churn_48h": 5,
@@ -1317,7 +1326,7 @@
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 5,
-        "open_followup_backed": 58,
+        "open_followup_backed": 57,
         "open_intake_backed": 13,
         "recent_churns": [
           {
@@ -1447,7 +1456,7 @@
       },
       "last_advanced": "2026-12-15",
       "needs_owner": 1,
-      "open": 70,
+      "open": 69,
       "owner_index": "user-facing-harness-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1455,7 +1464,7 @@
         "evidence": null
       },
       "refused": {
-        "437": "dep"
+        "438": "dep"
       },
       "row_id": "UFH-01",
       "state": "active",
@@ -1469,7 +1478,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 11,
+        "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1479,11 +1488,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 11,
+          "ticked": 10,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 11,
+        "closed_7d": 10,
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 2,

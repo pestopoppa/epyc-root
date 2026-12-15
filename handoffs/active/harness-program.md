@@ -365,12 +365,13 @@ Retired ROOT publication custody: `/mnt/raid0/llm/tmp/codex-ni-root-legacy-retir
       embedded-template era? Reference: CT-1b completed-only hints (57.9 vs 42.9,
       selection-biased subsets; paired flips 3:4 ≈ parity).
       · section: Tasks
-- [ ] **CT-11 — re-decide the pilot adoption after real traffic accumulates** [non-inference] · done when: the decision/disposition is recorded in this box and the design doc with date, decider and source link [owner: S3]
+- [x] **CT-11 — re-decide the pilot adoption after real traffic accumulates** [non-inference] · done when: the decision/disposition is recorded in this box and the design doc with date, decider and source link [owner: S3]
       (filed 2026-08-23 from CT-9). CT-9 = HOLD all three roles + no fleet-wide
       extension, but the decision window carried calibration traffic only.
       Re-run the CT-9 decision when frontdoor/architect_general/coder_escalation
       have served real user or autopilot traffic (named trigger: the first
       non-calibration traffic signal in the inference tap).
+  - ✅ 2026-12-15 **CT-11 re-decision (S3, `docs/design/ct11-pilot-redecision-20261215.md`):** **DROP / RETIRE fleet-wide `epyc-qwen3x-v1` (`1443ea9ab4bb...jinja`) CT-9 pilot** (no template change). Trigger met via E23 Waves 1–17 (`T1530–T1618`, `844` live REPL trajectories / `1,158` turns: `frontdoor=859` [`96.3%` ok/final], `coder_escalation=261` [`93.5%`], `architect_general=31` [`83.9%`]; `epyc-inference-research@3a2c321f0`). Live `v13.1`/`v13.1.1` servers prove all three slots superseded the Aug 2026 Qwen3.6/Qwen3.8 pilot: `:8070` (`Qwen4-35B-A3B`) and `:8083` (`Qwen3.8-Flash-Next + DFlash2`) run native embedded `--jinja` with zero `--chat-template-file` override, and `:8074` (`DS41F-1214`) runs DeepSeek-specific `deepseek-v41-flash-epyc-v1.jinja` (`T1614 q=1.800`, `T1618 q=1.776`, 0 template errors). [no-belief: disposition-record]
       · section: Tasks
 - [ ] **CT-12 — Special-token injection through llama-server, probe then fix path (intake-2118#record).** [inference] At dd3d9721c chat templating flattens rendered parts to one string (common/chat.cpp:925-927) and the prompt is tokenized with parse_special = true (tools/server/server-context.cpp:4882), so user/tool/RAG text spelling a control token may become that token. (1) Probe each lineup family on an experimental server with /tokenize and a chat request whose user text is the literal control-token spelling (compare usage prompt_tokens and the token ids); (2) if open, choose between a champion-branch patch that tokenizes is_input parts with parse_special = false and an orchestrator-side neutraliser; (3) no-regression A/B on template goldens before any fold. · done when: paired readout (arms, n, workload shape, metric deltas with CIs, GO/DROP verdict) is filed and linked from this box [owner: S2]
   - 2026-11-02 operator decision: Switch to `warn` (decisions-batch2-4-20261102.json)
