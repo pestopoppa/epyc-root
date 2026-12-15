@@ -6,13 +6,20 @@ live btop/htop-style CPU, RAM, MI210 GPU, and top-process stats even when the
 """
 from __future__ import annotations
 
+import copy
 import glob
 import os
+import threading
 import time
+from collections import deque
 from typing import Any
 
 _PREV_CPU: tuple[float, int, int] | None = None
 _PREV_CORES: dict[int, tuple[int, int]] = {}
+_LOCK = threading.Lock()
+_HISTORY: deque[dict[str, Any]] = deque(maxlen=60)
+_SAMPLER: threading.Thread | None = None
+_CADENCE = 2.5
 
 
 def _read_text(path: str) -> str | None:
@@ -200,8 +207,9 @@ def _top_processes(limit: int = 10) -> list[dict[str, Any]]:
     return procs[:limit]
 
 
-def read_host_telemetry() -> dict[str, Any]:
-    return {
+def _sample_locked() -> None:
+    """Capture one sample; caller holds _LOCK."""
+    snapshot = {
         "schema": "epyc.dashboard.host_telemetry.v1",
         "sampled_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "cpu": _cpu_usage(),
@@ -209,3 +217,61 @@ def read_host_telemetry() -> dict[str, Any]:
         "gpus": _gpu_usage(),
         "top_processes": _top_processes(10),
     }
+
+    _HISTORY.append(snapshot)
+
+
+def _history_locked() -> dict[str, Any]:
+    samples = list(_HISTORY)
+    cards = {g["card"] for sample in samples for g in sample["gpus"]}
+    gpu_history = {}
+    for card in sorted(cards):
+        readings = [next((g for g in s["gpus"] if g["card"] == card), {}) for s in samples]
+        gpu_history[card] = {
+            "busy_pct": [g.get("busy_pct") for g in readings],
+            "vram_used_pct": [g.get("vram_used_pct") for g in readings],
+        }
+    return {
+        "max_points": 60,
+        "cadence_s": _CADENCE,
+        "timestamps": [s["sampled_at"] for s in samples],
+        "cpu_pct": [
+            s["cpu"].get("util_pct")
+            if s["cpu"].get("util_pct") is not None
+            else (
+                round(min(100.0, 100.0 * s["cpu"]["load1"] / s["cpu"]["logical_cpus"]), 1)
+                if s["cpu"].get("load1") is not None and s["cpu"].get("logical_cpus")
+                else 0.0
+            )
+            for s in samples
+        ],
+        "mem_used_pct": [s["memory"].get("used_pct") for s in samples],
+        "gpus": gpu_history,
+    }
+
+
+def _sampler_loop() -> None:
+    while True:
+        time.sleep(_CADENCE)
+        with _LOCK:
+            _sample_locked()
+
+
+def start_background_sampler() -> None:
+    """Start the single sampler and capture its initial snapshot."""
+    global _SAMPLER
+    with _LOCK:
+        if _SAMPLER is not None and _SAMPLER.is_alive():
+            return
+        if not _HISTORY:
+            _sample_locked()
+        _SAMPLER = threading.Thread(target=_sampler_loop, name="host-telemetry", daemon=True)
+        _SAMPLER.start()
+
+
+def read_host_telemetry() -> dict[str, Any]:
+    start_background_sampler()
+    with _LOCK:
+        snapshot = copy.deepcopy(_HISTORY[-1])
+        snapshot["history"] = _history_locked()
+        return snapshot
