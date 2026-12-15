@@ -1468,12 +1468,12 @@
       "closed_in_file": 44,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
+        "churn_48h": 0,
         "churn_7d": 8,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1482,7 +1482,7 @@
           "ticked": 8,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
+        "closed_48h": 0,
         "closed_7d": 8,
         "followup_48h": 2,
         "followup_7d": 2,
@@ -1498,7 +1498,7 @@
             "kind": "ticked",
             "sha": "71943540763edcc494db8a484e1d7bcbdf850e79",
             "text": "[inference] Port upstream PR #34534 packed table16 lookups to v13.1 ggml/src/ggml-cuda/convert.c\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-12",
@@ -1700,12 +1700,12 @@
       "closed_in_file": 114,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 7,
+        "churn_48h": 5,
         "churn_7d": 32,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1714,7 +1714,7 @@
           "ticked": 32,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
+        "closed_48h": 5,
         "closed_7d": 32,
         "followup_48h": 0,
         "followup_7d": 2,
@@ -1775,7 +1775,7 @@
             "kind": "ticked",
             "sha": "8b09dfc357b724bf4a0f875fb29f3646e7534e6d",
             "text": "[inference] Replay an np=8 shared-system-prompt two-wave workload on v13.1 server-context.cpp co\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-13",
@@ -1784,7 +1784,7 @@
             "kind": "ticked",
             "sha": "e12630c26f9339f2cd7e71c27f885e1d4d30f8aa",
             "text": "[inference] Port PR #34480 bounded indexer re-pool after sequence remove/copy/restore onto v13.1\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-12",
@@ -2610,12 +2610,12 @@
       "closed_in_file": 63,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
+        "churn_48h": 0,
         "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2624,7 +2624,7 @@
           "ticked": 9,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
+        "closed_48h": 0,
         "closed_7d": 9,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -2640,7 +2640,7 @@
             "kind": "ticked",
             "sha": "1b033404dba39710ddc97925a485113720f4af8d",
             "text": "[inference] Screen ExLlamaV3 v1.7.3 DraftConfidenceCalibrator-style early draft truncation using\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-12",
