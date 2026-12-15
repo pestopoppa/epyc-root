@@ -61,3 +61,18 @@
   - **AG-1 (`4` previously-HTTP-500 `T4` tasks):** Recovered **`2/4` -> HTTP 200 OK** (`t4_e04b6ab4c2d17e5f30ef` `10.55s` Turn 1 `skills=6`; `t4_00c887f0cf53a6ee25a1` `53.47s` live repeated-nudge escalation `frontdoor -> coder_escalation` with `5` tool calls & `skills=6`); remaining `2/4` progressed deep into multi-file code/C++ inspection (`11` turns / full `server_context_struct` JSON) before `coder_escalation` terminal nudges.
   - **AG-2 (`2` previously-240s-timeout USACO Platinum coding delegations):** `usaco_platinum_1332_platinum_pareidolia` recovered from `240.1s` timeout -> **`143.72s` HTTP 200** with `:8083` `coder_escalation` executing in **`8.05s`** (`392` tok, down from `100s+`!); remaining latency (`117s`) was `:8074` Loop-1 synthesis (`1333` timed out at `240.1s` in synthesis).
 - Ready for operator handoff to unpause E23 AutoPilot certification on `d98bd0b6`.
+
+## Wave AH / AH.2 / AH.3 (`epyc-orchestrator@a939ebf2` -> `af092d9e` -> `46426079`, 2026-12-15 ~15:46Z) — Coding Delegation Fast-Return & Loop-1 Synthesis Fix
+- **Wave AH (`a939ebf2`, `276 passed`, `ruff` clean):**
+  - Added `_repair_stop_stripped_fence()` in `src/api/routes/chat_delegation.py` so clean `"\n```\n"` stop-sequence stripping on `:8083` no longer triggers `_specialist_output_incomplete()` (odd fence count), restoring `report_rescued` fast-return while keeping genuine `length`/`SyntaxError` truncations flagged incomplete.
+  - Added `separate_system=True` support to `build_architect_synthesis_prompt()` (`src/prompt_builders/review.py` + `chat_delegation.py`) for `DS41F_ROLES`.
+- **Wave AH.2 (`af092d9e`, `282 passed`, `ruff` clean):**
+  - Live A/B on `:8083` (`usaco_platinum_1332`) proved `enable_thinking=False` forced a `16,347`-char unbudgeted prose dump into content (`73.8s`, `4,096` tok `finish_reason=length`), whereas `reasoning_budget_tokens=768` + code-only prompt completed in **`27.2s`, `finish_reason=stop`, `0` prose** with a complete Python segment tree.
+  - Defaulted `coder_escalation` coding delegations to bounded `reasoning_budget_tokens=min(768, cap // 4)` (opt-out `=0`, wider `1536` opt-in `=1`), added `is_coding=True` code-only directive in `_build_compact_specialist_prompt()`, and capped DS41F Loop-1 synthesis to `max_turns=1` & `1024`-tok floor.
+- **Wave AH.3 (`46426079`, `315 passed`, `ruff` clean):**
+  - Fixed multi-line `D|` code-answer truncation in `chat_delegation_decision.py` (`_extract_toon_decision` / `_parse_architect_decision`) and `chat_delegation.py` (`_run_architect_decision`) so `D|Here is the verified solution:\n```python...``` ` preserves the entire code block instead of chopping at `\n`.
+  - Wired clean `separate_system=True` `system_prompt` for `:8083` `coder_escalation` coding delegations in `_build_compact_specialist_prompt()` + `_run_specialist_loop()` (dropping conflicting `coder_escalation.md` REPL boilerplate), and restored fast Loop-0 (`8-18s`) in `architect_investigate.md`.
+- **Live Verification on `:8000` (`PID 2774136`, `46426079`, 10/10 ports HTTP 200):**
+  - `usaco_platinum_1332_platinum_pareidolia`: **`240.1s` timeout -> `49.42s` HTTP 200** (`4.9x` faster, `loops=1, phases_count=2, break_reason="specialist_report"`, **0 Loop-1 synthesis hops**, `:8083` `30.2s` / `1,937` tok clean fenced Python!).
+  - `usaco_platinum_1333_platinum_good_bitstrings`: **`240.1s` timeout -> `152.5s` HTTP 200** (`0/2` timeouts!).
+- Ready for operator approval to unpause E23 AutoPilot certification on `46426079`.

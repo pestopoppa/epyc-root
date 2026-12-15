@@ -1469,7 +1469,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 8,
+        "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1479,11 +1479,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 8,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 8,
+        "closed_7d": 7,
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 0,
@@ -1552,15 +1552,6 @@
             "kind": "ticked",
             "sha": "2e1177d553202c9af0ddb6935fe2825470b85ba5",
             "text": "[inference] Post-v12 only (after fdfabc802 v12 promotion): profile qwen4-hc-mfma-w39.cuh on MI21\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": "KLD-LONG-HORIZON-2K-DRIFT-GATE-1",
-            "kind": "ticked",
-            "sha": "20edede39fc8ce5f82b2eb3c36939bc14426a0e4",
-            "text": "[inference] Measure paired short (24-128 tok) vs long-horizon (2,048+ tok) mean/max KLD on MI210\u2026",
             "window_48h": false
           }
         ],
@@ -1701,7 +1692,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 5,
-        "churn_7d": 32,
+        "churn_7d": 31,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1711,11 +1702,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 32,
+          "ticked": 31,
           "transferred_folded": 0
         },
         "closed_48h": 5,
-        "closed_7d": 32,
+        "closed_7d": 31,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 3,
@@ -2611,7 +2602,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 10,
+        "churn_7d": 9,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2621,11 +2612,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 9,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 9,
+        "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 6,
