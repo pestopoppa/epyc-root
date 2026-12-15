@@ -188,11 +188,11 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-15T11:50:25Z",
-  "head_sha": "ccf2de7ed0827d85ad0a463e3337cced9c4cf956",
+  "generated_at": "2026-12-15T12:07:11Z",
+  "head_sha": "97a7e539018dd8b44741c2de52822dbf731f2456",
   "inflow_summary": {
     "churn_48h": 48,
-    "churn_7d": 168,
+    "churn_7d": 167,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 2,
@@ -202,11 +202,11 @@
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 8,
-      "ticked": 160,
+      "ticked": 159,
       "transferred_folded": 0
     },
     "closed_48h": 46,
-    "closed_7d": 160,
+    "closed_7d": 159,
     "followup_48h": 4,
     "followup_7d": 7,
     "intake_48h": 42,
@@ -1754,7 +1754,7 @@
       "id": "INF-79",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 10,
+        "churn_7d": 9,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1764,11 +1764,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 9,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 9,
+        "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
