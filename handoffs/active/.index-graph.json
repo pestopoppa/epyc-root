@@ -193,25 +193,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-15T16:22:10Z",
-  "head_sha": "9c3ee5a1852bfb82156a17214ed5965e7491e7ea",
+  "generated_at": "2026-12-15T16:23:50Z",
+  "head_sha": "8a7773929ecdb3c1450aac543b3cefad5eb8ffb8",
   "inflow_summary": {
-    "churn_48h": 41,
-    "churn_7d": 162,
+    "churn_48h": 42,
+    "churn_7d": 163,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 3,
-      "ticked": 38,
+      "ticked": 39,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 9,
-      "ticked": 153,
+      "ticked": 154,
       "transferred_folded": 0
     },
-    "closed_48h": 38,
-    "closed_7d": 153,
+    "closed_48h": 39,
+    "closed_7d": 154,
     "followup_48h": 4,
     "followup_7d": 7,
     "intake_48h": 49,
@@ -1893,7 +1893,7 @@
     },
     {
       "actionable_open": 1,
-      "age_days": 3,
+      "age_days": 0,
       "archived_closed": 72,
       "blocked": 0,
       "blocked_by": [],
@@ -1912,22 +1912,22 @@
       "handoff": "quantization-and-low-bit.md",
       "id": "INF-80",
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 9,
+        "churn_48h": 1,
+        "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 9,
+          "ticked": 10,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 9,
+        "closed_48h": 1,
+        "closed_7d": 10,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 5,
@@ -1935,6 +1935,15 @@
         "open_followup_backed": 7,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-15",
+            "dest": null,
+            "id": "QUANT-LLVQ-SPHERICAL-GPTQ-1",
+            "kind": "ticked",
+            "sha": "8a7773929ecdb3c1450aac543b3cefad5eb8ffb8",
+            "text": "[non-inference] Isolate LLVQ's Spherical GPTQ norm-reset error feedback in an offline 2-BPW abla\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-12",
             "dest": null,
@@ -1997,15 +2006,6 @@
             "sha": "a583e232149fa722b40e350b91da6a6533351e5c",
             "text": "[non-inference] Run (a) an offline entropy-slack audit of our deployed Q8_0, Q4_K_M, and IQ4_XS \u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "bdbdf2f8952ce7ca55dcba3cc80409d51615a177",
-            "text": "C-L3-Q38FN \u2014 make Q38FN low-bit decode faster than the served UD-IQ4_XS at comparable quality (o\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -2057,7 +2057,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-12",
+      "last_advanced": "2026-12-15",
       "next_action": "Run EXL3-LB1b-C23, EXL3-4 MFMA, GGUF-RECIPE-REFTRACES & static K-mean subtraction implementation",
       "open": 10,
       "priority": 0.7857,
@@ -3716,18 +3716,18 @@
       "track": "kv prefix fork and paged attention"
     },
     {
-      "actionable_open": 1,
+      "actionable_open": 0,
       "age_days": 0,
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 364,
-      "closed_in_file": 84,
-      "dispatchable": 69,
+      "closed": 365,
+      "closed_in_file": 85,
+      "dispatchable": 68,
       "domain": "user-facing-harness",
-      "effective_readiness": "actionable",
+      "effective_readiness": "inference_only",
       "gate_breakdown": {
-        "actionable": 1,
+        "actionable": 0,
         "dep_blocked": 9,
         "inference_gated": 46,
         "operator_gated": 14
@@ -3756,7 +3756,7 @@
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 6,
-        "open_followup_backed": 58,
+        "open_followup_backed": 57,
         "open_intake_backed": 12,
         "recent_churns": [
           {
@@ -3886,7 +3886,7 @@
       },
       "last_advanced": "2026-12-15",
       "next_action": "CODEMODE-AB-V2 r2 -> CODEMODE-REL-FLIP -> CM-2/CM-4/CM-5 (CM-3, CODEMODE-GUARDS/EFFECT closed); CM-COMPACT Step 2; DATAFILTER-8B",
-      "open": 70,
+      "open": 69,
       "priority": 0.8214,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep UFH12-REQUESTB-FULL-PRIVATE-APPLY-1: harness fix (ws58)",

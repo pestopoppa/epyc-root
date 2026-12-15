@@ -34,7 +34,7 @@
       "blocked": 1,
       "handoffs": 2,
       "oldest_advance": "2026-12-01",
-      "open": 73
+      "open": 72
     }
   },
   "duplicates": {},
@@ -1304,8 +1304,8 @@
     "harness-program.md": {
       "archived_closed": 280,
       "blocked": 1,
-      "closed": 364,
-      "closed_in_file": 84,
+      "closed": 365,
+      "closed_in_file": 85,
       "guarded": 0,
       "inflow": {
         "churn_48h": 6,
@@ -1328,7 +1328,7 @@
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 6,
-        "open_followup_backed": 58,
+        "open_followup_backed": 57,
         "open_intake_backed": 12,
         "recent_churns": [
           {
@@ -1458,7 +1458,7 @@
       },
       "last_advanced": "2026-12-15",
       "needs_owner": 1,
-      "open": 69,
+      "open": 68,
       "owner_index": "user-facing-harness-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2300,22 +2300,22 @@
       "closed_in_file": 62,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 9,
+        "churn_48h": 1,
+        "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 9,
+          "ticked": 10,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 9,
+        "closed_48h": 1,
+        "closed_7d": 10,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 5,
@@ -2323,6 +2323,15 @@
         "open_followup_backed": 7,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-15",
+            "dest": null,
+            "id": "QUANT-LLVQ-SPHERICAL-GPTQ-1",
+            "kind": "ticked",
+            "sha": "8a7773929ecdb3c1450aac543b3cefad5eb8ffb8",
+            "text": "[non-inference] Isolate LLVQ's Spherical GPTQ norm-reset error feedback in an offline 2-BPW abla\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-12",
             "dest": null,
@@ -2385,15 +2394,6 @@
             "sha": "a583e232149fa722b40e350b91da6a6533351e5c",
             "text": "[non-inference] Run (a) an offline entropy-slack audit of our deployed Q8_0, Q4_K_M, and IQ4_XS \u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "bdbdf2f8952ce7ca55dcba3cc80409d51615a177",
-            "text": "C-L3-Q38FN \u2014 make Q38FN low-bit decode faster than the served UD-IQ4_XS at comparable quality (o\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -2445,7 +2445,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-12",
+      "last_advanced": "2026-12-15",
       "open": 10,
       "owner_index": "inference-research-index.md",
       "prune": {

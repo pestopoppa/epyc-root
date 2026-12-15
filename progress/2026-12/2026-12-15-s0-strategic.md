@@ -76,3 +76,7 @@
   - `usaco_platinum_1332_platinum_pareidolia`: **`240.1s` timeout -> `49.42s` HTTP 200** (`4.9x` faster, `loops=1, phases_count=2, break_reason="specialist_report"`, **0 Loop-1 synthesis hops**, `:8083` `30.2s` / `1,937` tok clean fenced Python!).
   - `usaco_platinum_1333_platinum_good_bitstrings`: **`240.1s` timeout -> `152.5s` HTTP 200** (`0/2` timeouts!).
 - Ready for operator approval to unpause E23 AutoPilot certification on `46426079`.
+
+## NeurIPS 2026 Box 2/5 Closed: `HARNESS-INTERWHEN-VERIFY-MONITOR-1` (`epyc-orchestrator@dc80c6e5`, `EIR@c23bd7ce8`)
+- Added default-OFF `src/api/routes/chat_pipeline/verify_monitor.py` + 2-line `@monitor_stream` hook in `stream_adapter.py` + `scripts/benchmark/eval_interwhen_verify_monitor.py` (`24/24` pytest passed, ruff clean).
+- Receipt `data/neurips26/harness_interwhen_verify_monitor_20261215.json`: 20-repeat AA-repeat replay identical, `0.0%` FP, p50/p95 monitor overhead `0.017/0.021 ms`, scripted pass@1 `37.5% -> 100%` (default-OFF parity proven; zero `:8000` reload during Wave 18).
