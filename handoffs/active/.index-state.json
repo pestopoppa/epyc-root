@@ -28,7 +28,7 @@
       "blocked": 3,
       "handoffs": 9,
       "oldest_advance": "2026-12-08",
-      "open": 222
+      "open": 221
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -342,7 +342,7 @@
             "dest": null,
             "id": null,
             "kind": "removed_declined",
-            "sha": "4901a1bb93b59c2791f0ac961d78bd2a27c60eff",
+            "sha": "d51f6975498eaef8cb115c73d4c57d75b425d2b3",
             "text": "Operator decision on the 419 update-path rows. The progress log records old_q for each, so",
             "window_48h": true
           },
@@ -351,7 +351,7 @@
             "dest": null,
             "id": null,
             "kind": "ticked",
-            "sha": "4901a1bb93b59c2791f0ac961d78bd2a27c60eff",
+            "sha": "d51f6975498eaef8cb115c73d4c57d75b425d2b3",
             "text": "P0.1 operator run/pause decision on autopilot candidate species",
             "window_48h": true
           },
@@ -2545,8 +2545,8 @@
     "routing-program.md": {
       "archived_closed": 185,
       "blocked": 0,
-      "closed": 208,
-      "closed_in_file": 23,
+      "closed": 209,
+      "closed_in_file": 24,
       "guarded": 0,
       "inflow": {
         "churn_48h": 1,
@@ -2569,7 +2569,7 @@
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 2,
-        "open_followup_backed": 34,
+        "open_followup_backed": 33,
         "open_intake_backed": 11,
         "recent_churns": [
           {
@@ -2614,7 +2614,7 @@
         ]
       },
       "last_advanced": "2026-12-15",
-      "open": 45,
+      "open": 44,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2811,7 +2811,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 11,
+        "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2821,11 +2821,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 10,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 10,
+        "closed_7d": 9,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,

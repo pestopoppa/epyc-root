@@ -188,11 +188,11 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-15T05:09:09Z",
-  "head_sha": "4901a1bb93b59c2791f0ac961d78bd2a27c60eff",
+  "generated_at": "2026-12-15T05:15:47Z",
+  "head_sha": "d51f6975498eaef8cb115c73d4c57d75b425d2b3",
   "inflow_summary": {
     "churn_48h": 37,
-    "churn_7d": 197,
+    "churn_7d": 196,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 2,
@@ -202,11 +202,11 @@
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 10,
-      "ticked": 181,
+      "ticked": 180,
       "transferred_folded": 6
     },
     "closed_48h": 35,
-    "closed_7d": 181,
+    "closed_7d": 180,
     "followup_48h": 1,
     "followup_7d": 5,
     "intake_48h": 28,
@@ -1758,7 +1758,7 @@
       "id": "INF-79",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 11,
+        "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1768,11 +1768,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 10,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 10,
+        "closed_7d": 9,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -2748,7 +2748,7 @@
             "dest": null,
             "id": null,
             "kind": "removed_declined",
-            "sha": "4901a1bb93b59c2791f0ac961d78bd2a27c60eff",
+            "sha": "d51f6975498eaef8cb115c73d4c57d75b425d2b3",
             "text": "Operator decision on the 419 update-path rows. The progress log records old_q for each, so",
             "window_48h": true
           },
@@ -2757,7 +2757,7 @@
             "dest": null,
             "id": null,
             "kind": "ticked",
-            "sha": "4901a1bb93b59c2791f0ac961d78bd2a27c60eff",
+            "sha": "d51f6975498eaef8cb115c73d4c57d75b425d2b3",
             "text": "P0.1 operator run/pause decision on autopilot candidate species",
             "window_48h": true
           },
@@ -2969,16 +2969,16 @@
       "archived_closed": 185,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 208,
-      "closed_in_file": 23,
-      "dispatchable": 45,
+      "closed": 209,
+      "closed_in_file": 24,
+      "dispatchable": 44,
       "domain": "routing-and-optimization",
       "effective_readiness": "actionable",
       "gate_breakdown": {
         "actionable": 1,
         "dep_blocked": 9,
         "inference_gated": 22,
-        "operator_gated": 13
+        "operator_gated": 12
       },
       "guarded": 0,
       "handoff": "routing-program.md",
@@ -3004,7 +3004,7 @@
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 2,
-        "open_followup_backed": 34,
+        "open_followup_backed": 33,
         "open_intake_backed": 11,
         "recent_churns": [
           {
@@ -3050,7 +3050,7 @@
       },
       "last_advanced": "2026-12-15",
       "next_action": "Run URE-1 shadow/URE-3 ablation; finish RTG-RETRAIN-1 (post-EG2); hold RI-10 / activate TD29 post-relaunch",
-      "open": 45,
+      "open": 44,
       "priority": 0.5714,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): URE-2a \u2014 Non-authoritative live cascade shadow. After CJ-16 \u2014 now a LOCAL judge cascade (o",
