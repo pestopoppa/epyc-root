@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-15T16:35:13Z",
-  "head_sha": "a9b98568e44a3e1572ad52680c5bfa613ced4ccd",
+  "generated_at": "2026-12-15T16:54:45Z",
+  "head_sha": "89ac90a504fa69b37ce85f81a22a9f9b7c8eb422",
   "inflow_summary": {
-    "churn_48h": 52,
-    "churn_7d": 173,
+    "churn_48h": 50,
+    "churn_7d": 172,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 3,
-      "ticked": 49,
+      "ticked": 47,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 9,
-      "ticked": 164,
+      "ticked": 163,
       "transferred_folded": 0
     },
-    "closed_48h": 49,
-    "closed_7d": 164,
+    "closed_48h": 47,
+    "closed_7d": 163,
     "followup_48h": 4,
     "followup_7d": 7,
     "intake_48h": 49,
@@ -3563,7 +3563,7 @@
       "id": "RTG-58",
       "inflow": {
         "churn_48h": 5,
-        "churn_7d": 30,
+        "churn_7d": 29,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3573,11 +3573,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 30,
+          "ticked": 29,
           "transferred_folded": 0
         },
         "closed_48h": 5,
-        "closed_7d": 30,
+        "closed_7d": 29,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 3,
@@ -3767,12 +3767,12 @@
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 7,
+        "churn_48h": 5,
         "churn_7d": 19,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3781,7 +3781,7 @@
           "ticked": 19,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
+        "closed_48h": 5,
         "closed_7d": 19,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -3842,7 +3842,7 @@
             "kind": "ticked",
             "sha": "a2ce2338a21aea07382aacc9c41092bd622d0f02",
             "text": "PREFIX-GROUP-POLICY \u2014 default-off flag dispatch_prefix_grouping [inference] in the fan-out/deleg\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-13",
@@ -3851,7 +3851,7 @@
             "kind": "ticked",
             "sha": "a2ce2338a21aea07382aacc9c41092bd622d0f02",
             "text": "HIL-LB1a \u2014 Check whether the live free-form streaming repetition guard cuts unconstrained JSON-s\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-13",

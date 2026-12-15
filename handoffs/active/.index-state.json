@@ -1317,12 +1317,12 @@
       "closed_in_file": 85,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 7,
+        "churn_48h": 5,
         "churn_7d": 19,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1331,7 +1331,7 @@
           "ticked": 19,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
+        "closed_48h": 5,
         "closed_7d": 19,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -1392,7 +1392,7 @@
             "kind": "ticked",
             "sha": "a2ce2338a21aea07382aacc9c41092bd622d0f02",
             "text": "PREFIX-GROUP-POLICY \u2014 default-off flag dispatch_prefix_grouping [inference] in the fan-out/deleg\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-13",
@@ -1401,7 +1401,7 @@
             "kind": "ticked",
             "sha": "a2ce2338a21aea07382aacc9c41092bd622d0f02",
             "text": "HIL-LB1a \u2014 Check whether the live free-form streaming repetition guard cuts unconstrained JSON-s\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-13",
@@ -1712,7 +1712,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 5,
-        "churn_7d": 30,
+        "churn_7d": 29,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1722,11 +1722,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 30,
+          "ticked": 29,
           "transferred_folded": 0
         },
         "closed_48h": 5,
-        "closed_7d": 30,
+        "closed_7d": 29,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 3,
