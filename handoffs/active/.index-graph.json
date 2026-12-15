@@ -188,11 +188,11 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-15T09:32:21Z",
-  "head_sha": "ab6546a3bb1f789493e05928617b26924b51c2d5",
+  "generated_at": "2026-12-15T09:41:49Z",
+  "head_sha": "ede860b0ef09ccc989826a174b134e65bc407f3e",
   "inflow_summary": {
     "churn_48h": 48,
-    "churn_7d": 200,
+    "churn_7d": 195,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 2,
@@ -201,12 +201,12 @@
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
-      "removed_declined": 9,
-      "ticked": 185,
+      "removed_declined": 8,
+      "ticked": 181,
       "transferred_folded": 6
     },
     "closed_48h": 46,
-    "closed_7d": 185,
+    "closed_7d": 181,
     "followup_48h": 1,
     "followup_7d": 5,
     "intake_48h": 42,
@@ -3151,7 +3151,7 @@
       "id": "RTG-100",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 7,
+        "churn_7d": 2,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3160,12 +3160,12 @@
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 1,
-          "ticked": 6,
+          "removed_declined": 0,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 6,
+        "closed_7d": 2,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -3189,51 +3189,6 @@
             "kind": "ticked",
             "sha": "683af1c3741e421b90fe20bde949810a094806f2",
             "text": "[non-inference] bb's embedder_gpu bring-up goes as a gpu-quiet row with a `resident_after` decla\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": "KEEPER-DRAIN-HOLDS-GPU",
-            "kind": "ticked",
-            "sha": "dac981c25d6990523ab65a1d6f52abbc542f0c7d",
-            "text": "[non-inference] A multi-quarter row needing gpu-quiet+q2+q3 (inf75 W3) put the keeper into DRAIN\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": "KEEPER-FAST-COMPLETE-FLAG",
-            "kind": "ticked",
-            "sha": "dac981c25d6990523ab65a1d6f52abbc542f0c7d",
-            "text": "[non-inference] Flag `.complete rc=0` rows that end implausibly fast against their estimate (c12\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": "AKPL-P1",
-            "kind": "ticked",
-            "sha": "a27051d120d74662d6248a0da29f183796864449",
-            "text": "[non-inference] AK parallel loop P1: gate evaluator + verdict filer. Pure function RESULT.json +\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": "AKPL-P5",
-            "kind": "removed_declined",
-            "sha": "a27051d120d74662d6248a0da29f183796864449",
-            "text": "[non-inference] AK parallel loop P5: hand-back verifier + failure classifier. Mechanical handbac\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": "HITL-R9-BOUNDARY-PROMPT",
-            "kind": "ticked",
-            "sha": "a69781323ebc52c3f4866b7a6fe67866b6d560ca",
-            "text": "[non-inference] REPORT.md R9: add the standing \"file results, update handoffs, wrap-up, review u\u2026",
             "window_48h": false
           }
         ],
