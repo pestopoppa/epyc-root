@@ -881,7 +881,7 @@ orchestrator prefix-cache rows), [`agentic-serving-harness-fixes.md`](harness-pr
       · gate: none        · inputs: `research/deep-dives/intake-20261214-dec14/d04.md`
 
 ### Unified KV (`--kv-unified`) stack rollout and shared-pool serving
-  - [ ] **M-3b — resolve depth 4 vs 8 at production context.** [non-inference] Let organic depth-4 traffic accrue to ~175 · done when: ~175 depth-4 requests accrued and the depth 4 vs 8 decision is recorded [owner: S3]
+  - [x] **M-3b — resolve depth 4 vs 8 at production context.** [non-inference] Let organic depth-4 traffic accrue to ~175 · done when: ~175 depth-4 requests accrued and the depth 4 vs 8 decision is recorded [owner: S3]
     requests (resolves an effect of ~8%), re-run the M-3 log read, and if the difference is inside 8% run a
     same-window A/B (depth 8 vs 4 alternating on :8083) for the ~2.5% effect. If depth 4 loses by more than the
     §6 rollback threshold, revert `draft_max` to 8 through a stack-change reload.
@@ -889,6 +889,7 @@ orchestrator prefix-cache rows), [`agentic-serving-harness-fixes.md`](harness-pr
     it serves DFlash2 (`--spec-type draft-dflash --spec-draft-n-max 8`, clamped to 7; PID 3793153), so MTP depth 4
     vs 8 has no production arm left. The DFlash2 depth question (n-max 7 vs 8) is KVU-16; the production-shape
     speed/correctness check is `qwen38-27b-replace-qwen36.md` Q38-T7. Boxes left for their owner to close.
+    - ✅ 2026-12-15 CLOSED SUPERSEDED (`owner: S3`): Confirmed live `:8083` (`PID 1577347`, `Qwen3.8-Flash-Next-EXL3-3.05bpw + DFlash2`, `--spec-type draft-dflash --spec-draft-n-max 7`) runs DFlash2, not MTP; no MTP depth 4 vs 8 production arm exists since `RATIFY-STACKCHG-DFLASH2-20261003`. [no-belief: superseded-retirement]
   - [ ] **KVU-15b — measure cache-credit misses on the serving records.** [non-inference] (filed 2026-10-03, workspace-ec; owner's · done when: cache-credit miss rate on unified-KV serving records is measured and filed
     decision was keep the credit and measure) On unified-KV servers the credit assumes the matched prefix survives in
     `--cache-ram`; a miss costs one extra concurrent long prefill. After KVU-15a is live, count calls admitted with

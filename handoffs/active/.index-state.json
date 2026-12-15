@@ -28,7 +28,7 @@
       "blocked": 2,
       "handoffs": 9,
       "oldest_advance": "2026-12-08",
-      "open": 221
+      "open": 220
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -1696,33 +1696,42 @@
     "kv-cache-program.md": {
       "archived_closed": 450,
       "blocked": 0,
-      "closed": 563,
-      "closed_in_file": 113,
+      "closed": 564,
+      "closed_in_file": 114,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 30,
+        "churn_48h": 6,
+        "churn_7d": 31,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 30,
+          "ticked": 31,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 30,
+        "closed_48h": 6,
+        "closed_7d": 31,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 5,
         "intake_7d": 11,
-        "open_followup_backed": 15,
+        "open_followup_backed": 14,
         "open_intake_backed": 5,
         "recent_churns": [
+          {
+            "date": "2026-12-15",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "8955d541055511f1660f052bc59285e8fae75640",
+            "text": "HSF-3 \u2014 Measure the per-session inter-call gap distribution from existing logs (zero inference).\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-15",
             "dest": null,
@@ -1784,15 +1793,6 @@
             "kind": "ticked",
             "sha": "d1764eaf6f365d5f6373820250a0ae7358b5cc14",
             "text": "[inference] Implement the snapshot-slot checkpoint on an experimental branch from C17: when n_rs\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-11",
-            "dest": null,
-            "id": "KPF-PRESSURE-RESTORE-27B-PEER-GATE",
-            "kind": "ticked",
-            "sha": "b1f6c94f140d3f7b1e4aa2bf0de82bbb65e4f8b0",
-            "text": "[inference] Compare isolated C22 idle-cache recovery with the incumbent on the 27B MI210 unified\u2026",
             "window_48h": false
           }
         ],
@@ -1865,7 +1865,7 @@
         ]
       },
       "last_advanced": "2026-12-15",
-      "open": 20,
+      "open": 19,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
