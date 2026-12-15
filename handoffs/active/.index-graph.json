@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-15T08:43:42Z",
-  "head_sha": "ea7916f341c31e269fee83b1bacdc2e441ffabcf",
+  "generated_at": "2026-12-15T09:01:19Z",
+  "head_sha": "f1c21f41257c1f5f8a96c835142b3b792b9550dd",
   "inflow_summary": {
-    "churn_48h": 44,
-    "churn_7d": 201,
+    "churn_48h": 48,
+    "churn_7d": 205,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 2,
-      "ticked": 42,
+      "ticked": 46,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 10,
-      "ticked": 185,
+      "ticked": 189,
       "transferred_folded": 6
     },
-    "closed_48h": 42,
-    "closed_7d": 185,
+    "closed_48h": 46,
+    "closed_7d": 189,
     "followup_48h": 1,
     "followup_7d": 5,
     "intake_48h": 42,
@@ -496,7 +496,7 @@
     },
     {
       "actionable_open": 7,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 240,
       "blocked": 0,
       "blocked_by": [],
@@ -515,22 +515,22 @@
       "handoff": "eval-tower-program.md",
       "id": "EVL-14",
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 10,
+        "churn_48h": 5,
+        "churn_7d": 12,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 10,
+          "ticked": 12,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 10,
+        "closed_48h": 5,
+        "closed_7d": 12,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 5,
@@ -538,6 +538,24 @@
         "open_followup_backed": 17,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-15",
+            "dest": null,
+            "id": "EVL14-JUDGE-REPEAT-AND-KSHIFT-1",
+            "kind": "ticked",
+            "sha": "f1c21f41257c1f5f8a96c835142b3b792b9550dd",
+            "text": "[non-inference] Upgrade scripts/eval/judge_validity_gate.py with mandatory identical-repeat (AA)\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-15",
+            "dest": null,
+            "id": "CJ-16-CORRELATED-ERROR-AND-AUROC-GATE-1",
+            "kind": "ticked",
+            "sha": "f1c21f41257c1f5f8a96c835142b3b792b9550dd",
+            "text": "[non-inference] Extend judge_redundancy.py (CJ-16/URE-2a) and ev16_rubric_judge_validity.py (EV-\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-14",
             "dest": null,
@@ -591,24 +609,6 @@
             "sha": "0a209f3d81f9c610235a0243cd304c13aec0f527",
             "text": "[non-inference] Extend scripts/autopilot/skill_efficacy_paired_ab.py with EvoSkillQA's partition\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-09",
-            "dest": null,
-            "id": "EVL14-MEMDELTA-CONTROLLED-MATRIX-1",
-            "kind": "ticked",
-            "sha": "0a209f3d81f9c610235a0243cd304c13aec0f527",
-            "text": "[non-inference] Codify the MemDelta + LongMemEval controlled memory-evaluation baseline matrix v\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "d8da83a97b3a5186014b0ff45815ffb36ea45f0d",
-            "text": "1c-fix (PRODUCTION-TOUCHING, GATED \u2014 scoped by the audit). (a) Vendor the canonical answer_scori\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -660,7 +660,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-14",
+      "last_advanced": "2026-12-15",
       "next_action": "Run EV-JUDGE-FPR-1 & EV-4b/EV-25 on stack-up; close AEI-AP-RERUN-ARM",
       "open": 23,
       "priority": 0.2143,
@@ -1464,22 +1464,22 @@
       "handoff": "cpu-decode-roofline-program.md",
       "id": "INF-70",
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 4,
+        "churn_48h": 2,
+        "churn_7d": 5,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 3,
+        "closed_48h": 2,
+        "closed_7d": 4,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 5,
@@ -1487,6 +1487,15 @@
         "open_followup_backed": 7,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-15",
+            "dest": null,
+            "id": "MTP-MOE-PLACEMENT-AUDIT-1",
+            "kind": "ticked",
+            "sha": "f1c21f41257c1f5f8a96c835142b3b792b9550dd",
+            "text": "[inference] Audit effective MoE expert (-ncmoe) and MTP drafter device placement across epyc-orc\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-15",
             "dest": null,
@@ -2770,22 +2779,22 @@
       "handoff": "autopilot-program.md",
       "id": "RTG-02",
       "inflow": {
-        "churn_48h": 15,
-        "churn_7d": 21,
+        "churn_48h": 16,
+        "churn_7d": 22,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 13,
+          "ticked": 14,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 18,
+          "ticked": 19,
           "transferred_folded": 0
         },
-        "closed_48h": 13,
-        "closed_7d": 18,
+        "closed_48h": 14,
+        "closed_7d": 19,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 3,
@@ -2793,6 +2802,15 @@
         "open_followup_backed": 44,
         "open_intake_backed": 10,
         "recent_churns": [
+          {
+            "date": "2026-12-15",
+            "dest": null,
+            "id": "AP-FORENSICS-V2-SCORED-SPLIT-1",
+            "kind": "ticked",
+            "sha": "f1c21f41257c1f5f8a96c835142b3b792b9550dd",
+            "text": "[non-inference] Upgrade E23 scripts/autopilot/failure_forensics.py with 5 zero-LLM traj-analyser\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-15",
             "dest": null,
@@ -2854,15 +2872,6 @@
             "kind": "ticked",
             "sha": "2bc75175baeadfb21e55bc7387e0d646481312f9",
             "text": "Planner roster policy re-decided (`start_authority_daemon.py:109-113` pins a temporary two-Codex\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-15",
-            "dest": null,
-            "id": "W-18",
-            "kind": "ticked",
-            "sha": "2bc75175baeadfb21e55bc7387e0d646481312f9",
-            "text": "Start only via `start_authority_daemon.py` (env-gated); no bare `autopilot.py start`; no other l\u2026",
             "window_48h": true
           }
         ],
