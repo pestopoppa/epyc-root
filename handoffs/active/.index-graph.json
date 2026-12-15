@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-15T13:43:06Z",
-  "head_sha": "cdee65c595d00f5ebb799c9052c4f491306aa9d6",
+  "generated_at": "2026-12-15T13:48:39Z",
+  "head_sha": "2960b610fa7c71226819e83e1a4ebeddcffc072a",
   "inflow_summary": {
-    "churn_48h": 49,
-    "churn_7d": 167,
+    "churn_48h": 50,
+    "churn_7d": 166,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 3,
-      "ticked": 46,
+      "ticked": 47,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 9,
-      "ticked": 158,
+      "ticked": 157,
       "transferred_folded": 0
     },
-    "closed_48h": 46,
-    "closed_7d": 158,
+    "closed_48h": 47,
+    "closed_7d": 157,
     "followup_48h": 4,
     "followup_7d": 7,
     "intake_48h": 42,
@@ -1264,7 +1264,7 @@
       "id": "INF-65",
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 10,
+        "churn_7d": 9,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1274,11 +1274,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 10,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 10,
+        "closed_7d": 9,
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 2,
@@ -1626,7 +1626,7 @@
       "id": "INF-77",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 5,
+        "churn_7d": 4,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1636,11 +1636,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 5,
+        "closed_7d": 4,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -1682,15 +1682,6 @@
             "kind": "ticked",
             "sha": "b82965169122146184d9dad8f956c864842d8cc5",
             "text": "DS41-W6.1 \u2014 DSpark alpha and block-2/3 speedup at the card sampling (temperature 1.0, top_p 1.0)\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": "C24-CPUSHARE-IDLE-GAP-AND-SYNC-PROBE-1",
-            "kind": "ticked",
-            "sha": "198937c110d8531132697d74e5de3d520693a319",
-            "text": "[inference] Add a CPU idle-gap control and host-device sync-overhead timing break-out to C24-MOE\u2026",
             "window_48h": false
           }
         ],
@@ -3700,22 +3691,22 @@
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 16,
+        "churn_48h": 6,
+        "churn_7d": 17,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 16,
+          "ticked": 17,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 16,
+        "closed_48h": 6,
+        "closed_7d": 17,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -3723,6 +3714,15 @@
         "open_followup_backed": 57,
         "open_intake_backed": 13,
         "recent_churns": [
+          {
+            "date": "2026-12-15",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "2960b610fa7c71226819e83e1a4ebeddcffc072a",
+            "text": "CT-11 \u2014 re-decide the pilot adoption after real traffic accumulates [non-inference] \u00b7 done when:\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-15",
             "dest": null,
@@ -3784,15 +3784,6 @@
             "kind": "ticked",
             "sha": "9343203c1db62d9f53f9ae287588e93279ec60bd",
             "text": "[non-inference] Harden epyc-orchestrator tool execution grounded in Loop v0.7.1 source inspectio\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-11",
-            "dest": null,
-            "id": "UFH14-TOOLS-AA-POWER-GATE-1",
-            "kind": "ticked",
-            "sha": "46d4bde72ecae617e047887714acc5f0acf60f13",
-            "text": "[non-inference] Extend epyc-inference-research scripts/benchmark/ufh14_tools1_ab_driver.py (pre-\u2026",
             "window_48h": false
           }
         ],
