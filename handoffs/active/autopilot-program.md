@@ -50,6 +50,9 @@
 - [x] **AP-PROPOSER-GENWISE-EVAL-1** [non-inference] Build an offline replay-only generation-wise proposer/controller evaluation script for E23 AutoPilot scoring every saved proposer era against one fixed reference configuration on a sealed split, emitting the full per-generation series (not first-vs-last) against an A/A noise floor plus a consecutive-regression stop rule. (epyc-orchestrator@d86825fd + d89e0d73 infra_fingerprint era fallback; 5-wave E23 replay Gen 0: 1.417 -> Gen 3: 1.788 (+0.288) -> Gen 4: 1.785 (+0.285), consecutive_regressions=0, stop_triggered=false; EIR p6_offline_verify_receipt_20261214.json)
       · done when: Replay script emits per-generation E23 proposer series vs fixed reference + A/A noise band and enforces a stop-rule trigger on consecutive regressions, with targeted pytest + ruff clean.
       · gate: none        · inputs: `research/deep-dives/intake-20261214-dec14/d07.md`
+- [ ] **AP-FORENSICS-V2-SCORED-SPLIT-1** [non-inference] Upgrade E23 scripts/autopilot/failure_forensics.py with 5 zero-LLM traj-analyser patterns: scored pass/(pass+fail) vs infra_rate split, split-outcome paired question_id flip view, tok_cached/error-turn/loop/reasoning-ratio counters, atif_safe_scanner review-candidate flags, and an optional local DuckDB+grep CLI.
+      · done when: failure_forensics.py emits scored-vs-infra split, paired question_id flips, token/loop/reasoning counters, atif_safe_scanner flags, and optional DuckDB query helper with targeted pytest + ruff clean on persisted E23 logs.
+      · gate: none        · inputs: `research/deep-dives/intake-20261215-dec15/d06.md`
 
 ## 2026-11-09 audit refresh
 - [ ] **AP-HOLD-RELEASE-REVIEW** (added 2026-11-09): Immediately before the operator lifts the Autopilot hold, re-review every box that waits on the hold. Re-read each box's premise against the then-current kernel, lineup, era and code before any run is armed; tick, rewrite or close as needed. Boxes to re-review:

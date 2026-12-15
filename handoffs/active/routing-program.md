@@ -330,6 +330,9 @@
 - [ ] **ROUTE-MOER-SHADOW-1** [inference] Prototype a read-only experimental callback capturing aggregated Qwen4-35B-A3B internal MoE router logits (accounting for exact extraction/transfer/prefill overhead) and run an offline shadow replay on frozen held-out prompts evaluating MoER features as additional evidence inside our existing typed_decisions/SkillBank/hybrid router vs incumbent baselines (reporting abstention/invalid denominator, latency, and held-out quality; zero live routing mutation).
       · done when: Read-only callback extraction cost measured and offline shadow replay compares incumbent hybrid/typed_decisions/SkillBank vs +MoER features across frozen held-out prompts with GO (>=+2 pp held-out routing accuracy at <=2 ms overhead) or DROP.
       · gate: none        · inputs: `research/deep-dives/intake-20261214-dec14/d06.md`
+- [ ] **TD-ORDER-AUDIT-AND-REV-BENCH-1** [inference] Measure K-shift cyclic, identical-repeat (AA), K>=10 + multi-step compounding, and Prism-1 Luce/IIA irrelevant- and injected-option steering flip rates on :8197 (elephant-1) and :8198 (KnowLine-4B-Gen5.5) across frozen TD-16/TD-17 suites (all live callers currently run at debias=1), and benchmark delip/Rev-gen1-mini + qwen-rlcd conv/recurrent-zero negative controls on CPU (0 MiB VRAM).
+      · done when: Frozen TD-16/TD-17 CPU audit receipt quantifies cyclic flip, AA nondeterminism, K>=10/multi-step decay, and IIA irrelevant/injected steering rates for :8197/:8198 and compares Rev-gen1-mini with concrete debiasing/model recommendation.
+      · gate: none        · inputs: `research/deep-dives/intake-20261215-dec15/d06.md` `research/deep-dives/intake-20261215-dec15/w1a.md` `research/deep-dives/intake-20261215-dec15/w1b.md`
 
 ### Typed Decision Plane — one-pass typed decisions over the local stack
     - [ ] **TD-1d.0 — OWNER/OPERATOR: re-settle the acceptance.** Either re-run the 09-17 arms with a repeated

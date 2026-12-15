@@ -382,6 +382,12 @@
 - [x] **EV-ADAPT-TEST-GAP-1** [non-inference] Extend EVL14's zero-overlap held-out split audit from SkillBank skills to E23 AutoPilot config champions by computing and logging the adaptation-split vs sealed-test-split delta for every accepted champion and flagging non-transferring overfit wins. (epyc-orchestrator@d86825fd, compute_adaptation_test_gap + audit_champion_transfer; EIR p6_offline_verify_receipt_20261214.json)
       · done when: Audit helper computes adaptation-vs-sealed-test delta for E23 accepted champions, flags negative-transfer champions, and passes targeted pytest + ruff clean.
       · gate: none        · inputs: `research/deep-dives/intake-20261214-dec14/d07.md`
+- [ ] **EVL14-JUDGE-REPEAT-AND-KSHIFT-1** [non-inference] Upgrade scripts/eval/judge_validity_gate.py with mandatory identical-repeat (AA) nondeterminism controls, K>=3 cyclic-shift auditing, and explicit per-arm output-cap, truncation, retry, and both-stopped accounting (closing the Rev cyclic-bias gap and the 76.7%->90.0% Adaptive-Harmonic token-cap confound in EV-TTC-ADOPTION-RECEIPT-1).
+      · done when: judge_validity_gate.py enforces AA repeat controls, K>=3 cyclic-shift checks, and per-arm cap/truncation/both-stopped reporting with targeted pytest + ruff clean.
+      · gate: none        · inputs: `research/deep-dives/intake-20261215-dec15/d06.md` `research/deep-dives/intake-20261215-dec15/d07.md`
+- [ ] **CJ-16-CORRELATED-ERROR-AND-AUROC-GATE-1** [non-inference] Extend judge_redundancy.py (CJ-16/URE-2a) and ev16_rubric_judge_validity.py (EV-16) to report Eq. K1 kept-pair cascade delta, confident-error repeat rate vs baseline (guarding against the 86.5-96.0% correlated judge error rate in 2609.29769), per-criterion confidence AUROC deferral gate (blocking deferral when criterion AUROC < 0.65), and judge-judge vs judge-label QWK.
+      · done when: Cascade/redundancy evaluators emit Eq. K1 kept-pair delta, confident-error repeat rate, per-criterion AUROC deferral gate, and judge-judge vs judge-label QWK with targeted pytest + ruff clean.
+      · gate: none        · inputs: `research/deep-dives/intake-20261215-dec15/w1b.md`
 
 ### Scoring Infrastructure Standardization + Tool-Use Eval Harness
 - [x] **1c-fix (PRODUCTION-TOUCHING, GATED — scoped by the audit).** (a) Vendor the canonical `answer_scoring`

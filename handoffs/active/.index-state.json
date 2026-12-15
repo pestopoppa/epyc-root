@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-03",
-      "open": 154
+      "open": 163
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -16,7 +16,7 @@
       "blocked": 1,
       "handoffs": 3,
       "oldest_advance": "2026-12-07",
-      "open": 76
+      "open": 78
     },
     "reviewer-control-plane-index.md": {
       "blocked": 0,
@@ -28,7 +28,7 @@
       "blocked": 3,
       "handoffs": 9,
       "oldest_advance": "2026-12-08",
-      "open": 220
+      "open": 223
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -136,9 +136,9 @@
         "closed_7d": 5,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 2,
-        "intake_7d": 4,
-        "open_followup_backed": 8,
+        "intake_48h": 4,
+        "intake_7d": 6,
+        "open_followup_backed": 10,
         "open_intake_backed": 1,
         "recent_churns": [
           {
@@ -190,6 +190,24 @@
         "recent_followups": [],
         "recent_intakes": [
           {
+            "date": "2026-12-15",
+            "id": "RUNBOOK-CANARY-AND-ABBA-AUDIT-1",
+            "intakes": [],
+            "title": "[non-inference] Audit Kernel Performance Runbook v1.1 and AutoKernel preflight against cuda-xray\u2026",
+            "ts": "2026-12-15T08:29:48+00:00",
+            "via": "research-intake: Dec 15 brief (intake-4042..4085, 14 box",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-15",
+            "id": "MEGAVERIFY-HIP-CONTRACTS-1",
+            "intakes": [],
+            "title": "[non-inference] Build an offline vector-clock HIP synchronization contract test module covering \u2026",
+            "ts": "2026-12-15T08:29:48+00:00",
+            "via": "research-intake: Dec 15 brief (intake-4042..4085, 14 box",
+            "window_48h": true
+          },
+          {
             "date": "2026-12-14",
             "id": "AKX-FPA-GFX90A-1",
             "intakes": [],
@@ -218,20 +236,11 @@
             "ts": "2026-12-12T11:01:08+00:00",
             "via": "research(intake): Dec 12 morning brief Stage 4 (intake-3",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-11",
-            "id": "AKX-PRECISION-CONTRACT-AND-COVERAGE-AUDIT-1",
-            "intakes": [],
-            "title": "[non-inference] Run an offline contract audit of retained AKX receipts and extend CPU/HIP canary\u2026",
-            "ts": "2026-12-11T15:46:02+00:00",
-            "via": "research(intake): Dec 11 morning brief Stages 1-4 (intak",
-            "window_48h": false
           }
         ]
       },
       "last_advanced": "2026-12-14",
-      "open": 9,
+      "open": 11,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -240,7 +249,7 @@
       },
       "row_id": "INF-82",
       "state": "active",
-      "total": 223
+      "total": 225
     },
     "autokernel-loop.md": {
       "archived_closed": 1269,
@@ -332,9 +341,9 @@
         "closed_7d": 18,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 2,
-        "intake_7d": 2,
-        "open_followup_backed": 44,
+        "intake_48h": 3,
+        "intake_7d": 3,
+        "open_followup_backed": 45,
         "open_intake_backed": 10,
         "recent_churns": [
           {
@@ -413,6 +422,15 @@
         "recent_followups": [],
         "recent_intakes": [
           {
+            "date": "2026-12-15",
+            "id": "AP-FORENSICS-V2-SCORED-SPLIT-1",
+            "intakes": [],
+            "title": "[non-inference] Upgrade E23 scripts/autopilot/failure_forensics.py with 5 zero-LLM traj-analyser\u2026",
+            "ts": "2026-12-15T08:29:48+00:00",
+            "via": "research-intake: Dec 15 brief (intake-4042..4085, 14 box",
+            "window_48h": true
+          },
+          {
             "date": "2026-12-14",
             "id": "AP-PREDECLARE-EFFECT-1",
             "intakes": [],
@@ -433,7 +451,7 @@
         ]
       },
       "last_advanced": "2026-12-15",
-      "open": 53,
+      "open": 54,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -441,11 +459,11 @@
         "evidence": null
       },
       "refused": {
-        "419": "operator"
+        "422": "operator"
       },
       "row_id": "RTG-02",
       "state": "active",
-      "total": 408
+      "total": 409
     },
     "benchmark-suites.md": {
       "archived_closed": 75,
@@ -626,9 +644,9 @@
         "closed_7d": 2,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 0,
-        "intake_7d": 3,
-        "open_followup_backed": 5,
+        "intake_48h": 1,
+        "intake_7d": 4,
+        "open_followup_backed": 6,
         "open_intake_backed": 2,
         "recent_churns": [
           {
@@ -652,6 +670,15 @@
         ],
         "recent_followups": [],
         "recent_intakes": [
+          {
+            "date": "2026-12-15",
+            "id": "COLAB-SELECTOR-LITETREE-HYGIENE-1",
+            "intakes": [],
+            "title": "[non-inference] Fold NVIDIA Model-Optimizer PR #3714's training hygiene (SWA from epoch 2, split\u2026",
+            "ts": "2026-12-15T08:29:48+00:00",
+            "via": "research-intake: Dec 15 brief (intake-4042..4085, 14 box",
+            "window_48h": true
+          },
           {
             "date": "2026-12-12",
             "id": "COLAB-TSUKI-QWEN4-REPLICATION-SMOKE-1",
@@ -688,7 +715,7 @@
         ]
       },
       "last_advanced": "2026-12-12",
-      "open": 7,
+      "open": 8,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -697,7 +724,7 @@
       },
       "row_id": "INF-89",
       "state": "active",
-      "total": 9
+      "total": 10
     },
     "context-and-token-economy.md": {
       "archived_closed": 213,
@@ -854,9 +881,9 @@
         "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 4,
-        "intake_7d": 6,
-        "open_followup_backed": 7,
+        "intake_48h": 5,
+        "intake_7d": 7,
+        "open_followup_backed": 8,
         "open_intake_backed": 0,
         "recent_churns": [
           {
@@ -899,6 +926,15 @@
         "recent_followups": [],
         "recent_intakes": [
           {
+            "date": "2026-12-15",
+            "id": "MTP-MOE-PLACEMENT-AUDIT-1",
+            "intakes": [],
+            "title": "[inference] Audit effective MoE expert (-ncmoe) and MTP drafter device placement across epyc-orc\u2026",
+            "ts": "2026-12-15T08:29:48+00:00",
+            "via": "research-intake: Dec 15 brief (intake-4042..4085, 14 box",
+            "window_48h": true
+          },
+          {
             "date": "2026-12-14",
             "id": "MOE-CASE-ALPHA-1",
             "intakes": [],
@@ -933,20 +969,11 @@
             "ts": "2026-12-13T14:21:31+00:00",
             "via": "research-intake(dec13): Stage 4 \u2014 31 entries (intake-397",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-09",
-            "id": "CPU-GDN-OPT229-KLD-AND-PREFILL-PROBE-1",
-            "intakes": [],
-            "title": "[inference] Post-v12 only (after fdfabc802 v12 promotion): benchmark existing OPT-229 (GGML_CPU_\u2026",
-            "ts": "2026-12-09T10:13:27+00:00",
-            "via": "handoffs(intake): Dec 9 morning brief Stage 4 filing (12",
-            "window_48h": false
           }
         ]
       },
       "last_advanced": "2026-12-15",
-      "open": 7,
+      "open": 8,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -955,7 +982,7 @@
       },
       "row_id": "INF-70",
       "state": "active",
-      "total": 223
+      "total": 224
     },
     "deepseek-v41-flash-evaluation.md": {
       "archived_closed": 112,
@@ -1186,9 +1213,9 @@
         "closed_7d": 10,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 3,
-        "intake_7d": 9,
-        "open_followup_backed": 17,
+        "intake_48h": 5,
+        "intake_7d": 11,
+        "open_followup_backed": 19,
         "open_intake_backed": 6,
         "recent_churns": [
           {
@@ -1267,6 +1294,24 @@
         "recent_followups": [],
         "recent_intakes": [
           {
+            "date": "2026-12-15",
+            "id": "EVL14-JUDGE-REPEAT-AND-KSHIFT-1",
+            "intakes": [],
+            "title": "[non-inference] Upgrade scripts/eval/judge_validity_gate.py with mandatory identical-repeat (AA)\u2026",
+            "ts": "2026-12-15T08:29:48+00:00",
+            "via": "research-intake: Dec 15 brief (intake-4042..4085, 14 box",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-15",
+            "id": "CJ-16-CORRELATED-ERROR-AND-AUROC-GATE-1",
+            "intakes": [],
+            "title": "[non-inference] Extend judge_redundancy.py (CJ-16/URE-2a) and ev16_rubric_judge_validity.py (EV-\u2026",
+            "ts": "2026-12-15T08:29:48+00:00",
+            "via": "research-intake: Dec 15 brief (intake-4042..4085, 14 box",
+            "window_48h": true
+          },
+          {
             "date": "2026-12-14",
             "id": "EV14-WIRE-INVALIDATE-1",
             "intakes": [],
@@ -1292,29 +1337,11 @@
             "ts": "2026-12-13T14:21:31+00:00",
             "via": "research-intake(dec13): Stage 4 \u2014 31 entries (intake-397",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-11",
-            "id": "EVL14-NOISE-FLOOR-RATCHET-AND-FIRED-DELTAS-1",
-            "intakes": [],
-            "title": "[non-inference] Harden scripts/autopilot/skill_efficacy_paired_ab.py (@963f0f3c) to close its li\u2026",
-            "ts": "2026-12-11T15:46:02+00:00",
-            "via": "research(intake): Dec 11 morning brief Stages 1-4 (intak",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-10",
-            "id": "EVL14-TARGET-GUARD-AND-INFRARSI-GATE-1",
-            "intakes": [],
-            "title": "[non-inference] HIGH-PRIORITY BUGFIX: repair the verified EVL-14 EvoSkillQA admission defect in \u2026",
-            "ts": "2026-12-10T19:08:53+00:00",
-            "via": "research(intake): Dec 10 morning brief Stages 1-4 (intak",
-            "window_48h": false
           }
         ]
       },
       "last_advanced": "2026-12-14",
-      "open": 22,
+      "open": 24,
       "owner_index": "research-evaluation-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1326,7 +1353,7 @@
       },
       "row_id": "EVL-14",
       "state": "active",
-      "total": 303
+      "total": 305
     },
     "harness-program.md": {
       "archived_closed": 280,
@@ -1747,9 +1774,9 @@
         "closed_7d": 33,
         "followup_48h": 0,
         "followup_7d": 2,
-        "intake_48h": 4,
-        "intake_7d": 10,
-        "open_followup_backed": 15,
+        "intake_48h": 5,
+        "intake_7d": 11,
+        "open_followup_backed": 16,
         "open_intake_backed": 7,
         "recent_churns": [
           {
@@ -1847,6 +1874,15 @@
         ],
         "recent_intakes": [
           {
+            "date": "2026-12-15",
+            "id": "KPF-LIFECYCLE-EVICT-REPLAY-1",
+            "intakes": [],
+            "title": "[non-inference] Run an offline replay on saved multi-turn, CM-COMPACT, and sub-agent prompt trac\u2026",
+            "ts": "2026-12-15T08:29:48+00:00",
+            "via": "research-intake: Dec 15 brief (intake-4042..4085, 14 box",
+            "window_48h": true
+          },
+          {
             "date": "2026-12-14",
             "id": "KPF-CKPT-GEOMETRIC-RETENTION-1",
             "intakes": [],
@@ -1881,20 +1917,11 @@
             "ts": "2026-12-13T14:21:31+00:00",
             "via": "research-intake(dec13): Stage 4 \u2014 31 entries (intake-397",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-11",
-            "id": "CPU-QSA-ELIDE-ASYM-1",
-            "intakes": [],
-            "title": "[non-inference] On an experimental CPU branch off fdfabc802, relax ggml_cpu_qsa_mask_elide_setup\u2026",
-            "ts": "2026-12-11T15:46:02+00:00",
-            "via": "research(intake): Dec 11 morning brief Stages 1-4 (intak",
-            "window_48h": false
           }
         ]
       },
       "last_advanced": "2026-12-14",
-      "open": 21,
+      "open": 22,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1902,11 +1929,11 @@
         "evidence": null
       },
       "refused": {
-        "556": "operator"
+        "559": "operator"
       },
       "row_id": "RTG-58",
       "state": "active",
-      "total": 582
+      "total": 583
     },
     "long-context-program.md": {
       "archived_closed": 138,
@@ -2323,7 +2350,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 12,
+        "churn_7d": 11,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2333,11 +2360,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 12,
+          "ticked": 11,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 12,
+        "closed_7d": 11,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -2576,9 +2603,9 @@
         "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 1,
-        "intake_7d": 2,
-        "open_followup_backed": 33,
+        "intake_48h": 2,
+        "intake_7d": 3,
+        "open_followup_backed": 34,
         "open_intake_backed": 11,
         "recent_churns": [
           {
@@ -2612,6 +2639,15 @@
         "recent_followups": [],
         "recent_intakes": [
           {
+            "date": "2026-12-15",
+            "id": "TD-ORDER-AUDIT-AND-REV-BENCH-1",
+            "intakes": [],
+            "title": "[inference] Measure K-shift cyclic, identical-repeat (AA), K>=10 + multi-step compounding, and P\u2026",
+            "ts": "2026-12-15T08:29:48+00:00",
+            "via": "research-intake: Dec 15 brief (intake-4042..4085, 14 box",
+            "window_48h": true
+          },
+          {
             "date": "2026-12-14",
             "id": "ROUTE-MOER-SHADOW-1",
             "intakes": [],
@@ -2632,7 +2668,7 @@
         ]
       },
       "last_advanced": "2026-12-15",
-      "open": 44,
+      "open": 45,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2641,7 +2677,7 @@
       },
       "row_id": "RTG-09",
       "state": "active",
-      "total": 253
+      "total": 254
     },
     "speculative-decoding.md": {
       "archived_closed": 336,
@@ -2668,9 +2704,9 @@
         "closed_7d": 13,
         "followup_48h": 0,
         "followup_7d": 1,
-        "intake_48h": 2,
-        "intake_7d": 17,
-        "open_followup_backed": 1,
+        "intake_48h": 7,
+        "intake_7d": 22,
+        "open_followup_backed": 6,
         "open_intake_backed": 2,
         "recent_churns": [
           {
@@ -2759,58 +2795,54 @@
         ],
         "recent_intakes": [
           {
-            "date": "2026-12-14",
-            "id": "Q38FN-MTP-DEPTH-SAMPLED-RECHECK-1",
+            "date": "2026-12-15",
+            "id": "SOLOSPEC-LOCAL-PROTO-27B-1",
             "intakes": [],
-            "title": "[inference] Run a bounded Zen 5 48T/96T paired ABBA MTP depth sweep d in {1, 2, 3, 5} on Qwen3.8\u2026",
-            "ts": "2026-12-14T10:23:13+00:00",
-            "via": "research-intake: Dec 14 brief (intake-4008..4041, 14 box",
+            "title": "[inference] Convert already-released nvidia/Qwen3.8-27B-SoloSpec (r=128 LoRA + LiteTree head) to\u2026",
+            "ts": "2026-12-15T08:29:48+00:00",
+            "via": "research-intake: Dec 15 brief (intake-4042..4085, 14 box",
             "window_48h": true
           },
           {
-            "date": "2026-12-13",
-            "id": "DF2-CONFIDENCE-TRUNC-SCREEN-1",
+            "date": "2026-12-15",
+            "id": "GDN-REPLAY-NP48-AUDIT-1",
             "intakes": [],
-            "title": "[inference] Screen ExLlamaV3 v1.7.3 DraftConfidenceCalibrator-style early draft truncation using\u2026",
-            "ts": "2026-12-13T14:21:31+00:00",
-            "via": "research-intake(dec13): Stage 4 \u2014 31 entries (intake-397",
+            "title": "[inference] Audit our fork's existing opt-in architecture-gated GDN input-replay rollback at np=\u2026",
+            "ts": "2026-12-15T08:29:48+00:00",
+            "via": "research-intake: Dec 15 brief (intake-4042..4085, 14 box",
             "window_48h": true
           },
           {
-            "date": "2026-12-12",
-            "id": "DSPARK-ANCHOR-STRIDED-VIEW-1",
-            "intakes": [
-              "intake-3927"
-            ],
-            "title": "[inference] Port upstream llama.cpp PR #34357 (intake-3927) onto s1-v13-candidate (3443d45ce) to\u2026",
-            "ts": "2026-12-12T11:01:08+00:00",
-            "via": "research(intake): Dec 12 morning brief Stage 4 (intake-3",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-12",
-            "id": "DRAFTER-MIXED-QUANT-SENSITIVITY-AB-1",
-            "intakes": [
-              "intake-3972"
-            ],
-            "title": "[non-inference] Run a zero-training mixed-precision drafter quantization A/B via existing llama-\u2026",
-            "ts": "2026-12-12T11:01:08+00:00",
-            "via": "research(intake): Dec 12 morning brief Stage 4 (intake-3",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-10",
-            "id": "INF50-HIDRAFT-AND-WIN256-PROBE-1",
+            "date": "2026-12-15",
+            "id": "DF2-GRAPH-DIRECT-CAPTURE-1",
             "intakes": [],
-            "title": "[non-inference] Run a zero-champion-contact offline long-context acceptance-ceiling probe on exi\u2026",
-            "ts": "2026-12-10T19:08:53+00:00",
-            "via": "research(intake): Dec 10 morning brief Stages 1-4 (intak",
-            "window_48h": false
+            "title": "[inference] Port upstream PR #34702's replay-threshold direct graph capture (skip eager run when\u2026",
+            "ts": "2026-12-15T08:29:48+00:00",
+            "via": "research-intake: Dec 15 brief (intake-4042..4085, 14 box",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-15",
+            "id": "DF2-SKIP-ANCHOR-LMHEAD-1",
+            "intakes": [],
+            "title": "[inference] Cherry-pick PR #34734 skipping the unused anchor token lm_head projection in v13.1 D\u2026",
+            "ts": "2026-12-15T08:29:48+00:00",
+            "via": "research-intake: Dec 15 brief (intake-4042..4085, 14 box",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-15",
+            "id": "DTREE-UNIFIED-GRAPH-AND-TOPK-D2H-1",
+            "intakes": [],
+            "title": "[inference] Unify full-width chain and tree target-graph reuse in v13.1 AK-DTREE-2 (src/llama-gr\u2026",
+            "ts": "2026-12-15T08:29:48+00:00",
+            "via": "research-intake: Dec 15 brief (intake-4042..4085, 14 box",
+            "window_48h": true
           }
         ]
       },
       "last_advanced": "2026-12-13",
-      "open": 3,
+      "open": 8,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2819,7 +2851,7 @@
       },
       "row_id": "INF-50",
       "state": "active",
-      "total": 402
+      "total": 407
     },
     "speech-and-multimodal.md": {
       "archived_closed": 121,

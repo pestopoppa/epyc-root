@@ -560,6 +560,9 @@ Ratios (all **recipe-to-recipe, not knob-controlled**; `bin-r1 10303 vs ef81196d
 - [ ] **MOE-CASE-ALPHA-1** [inference] Add an equal-budget k in {4, 6} CASE contribution-aware expert ranking arm (combining router weight and activation/down-proj norm estimate, preserving shared expert) alongside gate-only top-k with and without LLAMA_MOE_TOKEN_ALPHA_KTRAIN on Zen 5 CPU Qwen4-35B-A3B and Qwen3.8-Flash-Next, measuring estimator bytes, KLD, Tool-JSON accuracy, and paired ABBA tg (GO >=+2 pp Tool-JSON or <=0.5x KLD vs gate-only at <=2% tg cost, else DROP).
       · done when: Zen 5 CPU screen logs paired gate-only vs CASE ranking (with/without token-alpha) at k in {4, 6} including estimator overhead bytes, KLD, Tool-JSON, and ABBA tg with GO/DROP verdict.
       · gate: none        · inputs: `research/deep-dives/intake-20261214-dec14/d06.md`
+- [ ] **MTP-MOE-PLACEMENT-AUDIT-1** [inference] Audit effective MoE expert (-ncmoe) and MTP drafter device placement across epyc-orchestrator launch manifests and runtime allocations (PR #34774 hazard), add a launch guard warning when an MTP drafter lands on CPU under --n-cpu-moe offload, and run a paired equal-VRAM CPU-vs-VRAM drafter benchmark if any hybrid lane is exposed.
+      · done when: Launch-manifest placement audit + unit-tested guard land cleanly, and if any hybrid lane exposes CPU-placed MTP under -ncmoe, paired equal-VRAM benchmark receipt is filed.
+      · gate: none        · inputs: `research/deep-dives/intake-20261215-dec15/d04.md`
 
 ### Dec 1, 2026 Morning Brief — Dormant Monitors & Knowledge-Only Closures
 
