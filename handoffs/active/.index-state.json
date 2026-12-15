@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-03",
-      "open": 160
+      "open": 159
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -16,7 +16,7 @@
       "blocked": 1,
       "handoffs": 3,
       "oldest_advance": "2026-12-07",
-      "open": 78
+      "open": 76
     },
     "reviewer-control-plane-index.md": {
       "blocked": 0,
@@ -28,7 +28,7 @@
       "blocked": 3,
       "handoffs": 9,
       "oldest_advance": "2026-12-08",
-      "open": 222
+      "open": 221
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -118,22 +118,22 @@
       "closed_in_file": 63,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 6,
+        "churn_48h": 4,
+        "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 6,
+        "closed_48h": 4,
+        "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
@@ -141,6 +141,15 @@
         "open_followup_backed": 8,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-15",
+            "dest": null,
+            "id": "MEGAVERIFY-HIP-CONTRACTS-1",
+            "kind": "ticked",
+            "sha": "ea7916f341c31e269fee83b1bacdc2e441ffabcf",
+            "text": "[non-inference] Build an offline vector-clock HIP synchronization contract test module covering \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-15",
             "dest": null,
@@ -328,8 +337,8 @@
     "autopilot-program.md": {
       "archived_closed": 314,
       "blocked": 1,
-      "closed": 354,
-      "closed_in_file": 40,
+      "closed": 355,
+      "closed_in_file": 41,
       "guarded": 0,
       "inflow": {
         "churn_48h": 15,
@@ -352,7 +361,7 @@
         "followup_7d": 0,
         "intake_48h": 3,
         "intake_7d": 3,
-        "open_followup_backed": 45,
+        "open_followup_backed": 44,
         "open_intake_backed": 10,
         "recent_churns": [
           {
@@ -460,7 +469,7 @@
         ]
       },
       "last_advanced": "2026-12-15",
-      "open": 54,
+      "open": 53,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -468,7 +477,7 @@
         "evidence": null
       },
       "refused": {
-        "422": "operator"
+        "423": "operator"
       },
       "row_id": "RTG-02",
       "state": "active",
@@ -877,8 +886,8 @@
     "cpu-decode-roofline-program.md": {
       "archived_closed": 161,
       "blocked": 0,
-      "closed": 216,
-      "closed_in_file": 55,
+      "closed": 217,
+      "closed_in_file": 56,
       "guarded": 0,
       "inflow": {
         "churn_48h": 1,
@@ -901,7 +910,7 @@
         "followup_7d": 0,
         "intake_48h": 5,
         "intake_7d": 7,
-        "open_followup_backed": 8,
+        "open_followup_backed": 7,
         "open_intake_backed": 0,
         "recent_churns": [
           {
@@ -991,7 +1000,7 @@
         ]
       },
       "last_advanced": "2026-12-15",
-      "open": 8,
+      "open": 7,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1209,8 +1218,8 @@
     "eval-tower-program.md": {
       "archived_closed": 240,
       "blocked": 0,
-      "closed": 280,
-      "closed_in_file": 40,
+      "closed": 282,
+      "closed_in_file": 42,
       "guarded": 1,
       "inflow": {
         "churn_48h": 3,
@@ -1233,7 +1242,7 @@
         "followup_7d": 0,
         "intake_48h": 5,
         "intake_7d": 11,
-        "open_followup_backed": 19,
+        "open_followup_backed": 17,
         "open_intake_backed": 6,
         "recent_churns": [
           {
@@ -1359,7 +1368,7 @@
         ]
       },
       "last_advanced": "2026-12-14",
-      "open": 24,
+      "open": 22,
       "owner_index": "research-evaluation-index.md",
       "prune": {
         "blocker": "open-tasks",

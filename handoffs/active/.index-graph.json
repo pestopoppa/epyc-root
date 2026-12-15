@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-15T08:42:29Z",
-  "head_sha": "a7cd2bc6dcee3c454624c46882898422c3ab3085",
+  "generated_at": "2026-12-15T08:43:42Z",
+  "head_sha": "ea7916f341c31e269fee83b1bacdc2e441ffabcf",
   "inflow_summary": {
-    "churn_48h": 43,
-    "churn_7d": 200,
+    "churn_48h": 44,
+    "churn_7d": 201,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 2,
-      "ticked": 41,
+      "ticked": 42,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 10,
-      "ticked": 184,
+      "ticked": 185,
       "transferred_folded": 6
     },
-    "closed_48h": 41,
-    "closed_7d": 184,
+    "closed_48h": 42,
+    "closed_7d": 185,
     "followup_48h": 1,
     "followup_7d": 5,
     "intake_48h": 42,
@@ -495,18 +495,18 @@
       "track": "episodic memory integrity"
     },
     {
-      "actionable_open": 9,
+      "actionable_open": 7,
       "age_days": 1,
       "archived_closed": 240,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 280,
-      "closed_in_file": 40,
-      "dispatchable": 24,
+      "closed": 282,
+      "closed_in_file": 42,
+      "dispatchable": 22,
       "domain": "research-evaluation",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 9,
+        "actionable": 7,
         "dep_blocked": 7,
         "inference_gated": 4,
         "operator_gated": 5
@@ -535,7 +535,7 @@
         "followup_7d": 0,
         "intake_48h": 5,
         "intake_7d": 11,
-        "open_followup_backed": 19,
+        "open_followup_backed": 17,
         "open_intake_backed": 6,
         "recent_churns": [
           {
@@ -662,7 +662,7 @@
       },
       "last_advanced": "2026-12-14",
       "next_action": "Run EV-JUDGE-FPR-1 & EV-4b/EV-25 on stack-up; close AEI-AP-RERUN-ARM",
-      "open": 25,
+      "open": 23,
       "priority": 0.2143,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): EV-9 frontier-tier candidate \u2014 FrontierCS (arXiv 2512.15699). EV-9 records production suit",
@@ -1449,15 +1449,15 @@
       "archived_closed": 161,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 216,
-      "closed_in_file": 55,
-      "dispatchable": 8,
+      "closed": 217,
+      "closed_in_file": 56,
+      "dispatchable": 7,
       "domain": "inference-research",
       "effective_readiness": "actionable",
       "gate_breakdown": {
         "actionable": 1,
         "dep_blocked": 0,
-        "inference_gated": 6,
+        "inference_gated": 5,
         "operator_gated": 1
       },
       "guarded": 0,
@@ -1484,7 +1484,7 @@
         "followup_7d": 0,
         "intake_48h": 5,
         "intake_7d": 7,
-        "open_followup_backed": 8,
+        "open_followup_backed": 7,
         "open_intake_backed": 0,
         "recent_churns": [
           {
@@ -1575,7 +1575,7 @@
       },
       "last_advanced": "2026-12-15",
       "next_action": "C27-r7-cpu-final (d8e3ccea4) PROMOTED in v11 (32a68f07a, 2026-12-03); remaining open boxes are RT-7/post-v11",
-      "open": 8,
+      "open": 7,
       "priority": 0.5357,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): PROD-3 \u2014 promote a CHAMPION artifact and retire the anchor (this is what remains of OP-37)",
@@ -2128,22 +2128,22 @@
       "handoff": "autokernel-akx-program.md",
       "id": "INF-82",
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 6,
+        "churn_48h": 4,
+        "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 6,
+        "closed_48h": 4,
+        "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
@@ -2151,6 +2151,15 @@
         "open_followup_backed": 8,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-15",
+            "dest": null,
+            "id": "MEGAVERIFY-HIP-CONTRACTS-1",
+            "kind": "ticked",
+            "sha": "ea7916f341c31e269fee83b1bacdc2e441ffabcf",
+            "text": "[non-inference] Build an offline vector-clock HIP synchronization contract test module covering \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-15",
             "dest": null,
@@ -2741,18 +2750,18 @@
       "track": "glm52 reviewer capability gates"
     },
     {
-      "actionable_open": 11,
+      "actionable_open": 10,
       "age_days": 0,
       "archived_closed": 314,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 354,
-      "closed_in_file": 40,
-      "dispatchable": 54,
+      "closed": 355,
+      "closed_in_file": 41,
+      "dispatchable": 53,
       "domain": "routing-and-optimization",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 11,
+        "actionable": 10,
         "dep_blocked": 10,
         "inference_gated": 11,
         "operator_gated": 23
@@ -2781,7 +2790,7 @@
         "followup_7d": 0,
         "intake_48h": 3,
         "intake_7d": 3,
-        "open_followup_backed": 45,
+        "open_followup_backed": 44,
         "open_intake_backed": 10,
         "recent_churns": [
           {
@@ -2890,7 +2899,7 @@
       },
       "last_advanced": "2026-12-15",
       "next_action": "Carry the model-keyed preservation decision into the v11 qualification package.",
-      "open": 55,
+      "open": 54,
       "priority": 0.2857,
       "priority_basis": {
         "basis": "T7 non-inference best open item (I): AP-29b \u2014 Compare correctness-first LEXICOGRAPHIC selection against the scalarized cost-awa",
