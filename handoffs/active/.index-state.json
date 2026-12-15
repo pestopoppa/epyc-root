@@ -21,7 +21,7 @@
     "reviewer-control-plane-index.md": {
       "blocked": 0,
       "handoffs": 1,
-      "oldest_advance": "2026-12-08",
+      "oldest_advance": "2026-12-15",
       "open": 15
     },
     "routing-and-optimization-index.md": {
@@ -2473,22 +2473,22 @@
       "closed_in_file": 15,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 1,
+        "churn_48h": 1,
+        "churn_7d": 2,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 0,
+        "closed_48h": 1,
+        "closed_7d": 1,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -2496,6 +2496,15 @@
         "open_followup_backed": 12,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-15",
+            "dest": null,
+            "id": "RCP-CONFORMAL-ERROR-SPAN-1",
+            "kind": "ticked",
+            "sha": "cf1e3be878334987386c11e12058c2e9b663ab8b",
+            "text": "[non-inference] Offline calibrate and evaluate the MIT-licensed conformal-agent-error-attributio\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-08",
             "dest": null,
@@ -2519,7 +2528,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-08",
+      "last_advanced": "2026-12-15",
       "needs_owner": 15,
       "open": 15,
       "owner_index": "reviewer-control-plane-index.md",
@@ -2539,22 +2548,22 @@
       "closed_in_file": 26,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 3,
+        "churn_48h": 4,
+        "churn_7d": 4,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 3,
+        "closed_48h": 4,
+        "closed_7d": 4,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 4,
@@ -2562,6 +2571,15 @@
         "open_followup_backed": 35,
         "open_intake_backed": 11,
         "recent_churns": [
+          {
+            "date": "2026-12-15",
+            "dest": null,
+            "id": "ROUTE-PANDORA-VOI-REPLAY-1",
+            "kind": "ticked",
+            "sha": "cf1e3be878334987386c11e12058c2e9b663ab8b",
+            "text": "[non-inference] Offline-replay Pandora's Router as a Value-of-Information (VoI) gate over our li\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-15",
             "dest": null,
