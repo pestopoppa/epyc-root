@@ -188,11 +188,11 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-15T09:58:10Z",
-  "head_sha": "9954fe307b285ffeab0fb6a73834c42f88d933ab",
+  "generated_at": "2026-12-15T11:05:02Z",
+  "head_sha": "bccbabf8081cd7e0d2872224977304bade212ad3",
   "inflow_summary": {
     "churn_48h": 48,
-    "churn_7d": 194,
+    "churn_7d": 183,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 2,
@@ -202,15 +202,15 @@
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 8,
-      "ticked": 180,
+      "ticked": 169,
       "transferred_folded": 6
     },
     "closed_48h": 46,
-    "closed_7d": 180,
+    "closed_7d": 169,
     "followup_48h": 4,
-    "followup_7d": 8,
+    "followup_7d": 7,
     "intake_48h": 42,
-    "intake_7d": 115,
+    "intake_7d": 91,
     "retired_churn_48h": [],
     "retired_churn_7d": []
   },
@@ -526,7 +526,7 @@
       "id": "EVL-14",
       "inflow": {
         "churn_48h": 5,
-        "churn_7d": 12,
+        "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -536,15 +536,15 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 12,
+          "ticked": 10,
           "transferred_folded": 0
         },
         "closed_48h": 5,
-        "closed_7d": 12,
+        "closed_7d": 10,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 5,
-        "intake_7d": 11,
+        "intake_7d": 9,
         "open_followup_backed": 17,
         "open_intake_backed": 6,
         "recent_churns": [
@@ -886,7 +886,7 @@
       "id": "INF-50",
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 19,
+        "churn_7d": 17,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -896,15 +896,15 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 13,
+          "ticked": 11,
           "transferred_folded": 5
         },
         "closed_48h": 1,
-        "closed_7d": 13,
+        "closed_7d": 11,
         "followup_48h": 0,
-        "followup_7d": 1,
+        "followup_7d": 0,
         "intake_48h": 7,
-        "intake_7d": 22,
+        "intake_7d": 12,
         "open_followup_backed": 6,
         "open_intake_backed": 2,
         "recent_churns": [
@@ -981,17 +981,7 @@
             "window_48h": false
           }
         ],
-        "recent_followups": [
-          {
-            "date": "2026-12-08",
-            "id": "COLAB-SELECTOR-FIT-1",
-            "intakes": [],
-            "title": "[non-inference] Colab Ultra 20x Immediate Queue #3: Fit a trained top-16 candidate-lattice re-se\u2026",
-            "ts": "2026-12-08T10:56:05+00:00",
-            "via": "handoffs(colab): file COLAB-SELECTOR-FIT-1 and record Mo",
-            "window_48h": false
-          }
-        ],
+        "recent_followups": [],
         "recent_intakes": [
           {
             "date": "2026-12-15",
@@ -1084,7 +1074,7 @@
       "id": "INF-59",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 15,
+        "churn_7d": 14,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1094,15 +1084,15 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 14,
+          "ticked": 13,
           "transferred_folded": 1
         },
         "closed_48h": 0,
-        "closed_7d": 14,
+        "closed_7d": 13,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
-        "intake_7d": 13,
+        "intake_7d": 9,
         "open_followup_backed": 25,
         "open_intake_backed": 3,
         "recent_churns": [
@@ -1292,7 +1282,7 @@
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 2,
-        "intake_7d": 11,
+        "intake_7d": 8,
         "open_followup_backed": 9,
         "open_intake_backed": 2,
         "recent_churns": [
@@ -1654,7 +1644,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
-        "intake_7d": 2,
+        "intake_7d": 1,
         "open_followup_backed": 5,
         "open_intake_backed": 6,
         "recent_churns": [
@@ -1716,15 +1706,6 @@
             "title": "[non-inference] Extend DS41-VERIFY-1 offline cache replay on recorded DS41F 468B routing traces \u2026",
             "ts": "2026-12-12T11:01:08+00:00",
             "via": "research(intake): Dec 12 morning brief Stage 4 (intake-3",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "id": "C24-CPUSHARE-IDLE-GAP-AND-SYNC-PROBE-1",
-            "intakes": [],
-            "title": "[inference] Add a CPU idle-gap control and host-device sync-overhead timing break-out to C24-MOE\u2026",
-            "ts": "2026-12-08T10:21:46+00:00",
-            "via": "research-intake(dec8-2026): Stage 4 filing \u2014 24 boxes/br",
             "window_48h": false
           }
         ]
@@ -1791,7 +1772,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
-        "intake_7d": 3,
+        "intake_7d": 2,
         "open_followup_backed": 26,
         "open_intake_backed": 11,
         "recent_churns": [
@@ -1891,15 +1872,6 @@
             "ts": "2026-12-12T11:01:08+00:00",
             "via": "research(intake): Dec 12 morning brief Stage 4 (intake-3",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "id": "STT-TSTT-PARAKEET-ZEN5-PARITY-1",
-            "intakes": [],
-            "title": "[non-inference] Evaluate tstt (--quant q8 --fold-ln) with Parakeet-110M on Zen 5 CPU against loc\u2026",
-            "ts": "2026-12-08T10:21:46+00:00",
-            "via": "research-intake(dec8-2026): Stage 4 filing \u2014 24 boxes/br",
-            "window_48h": false
           }
         ]
       },
@@ -1963,7 +1935,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
-        "intake_7d": 5,
+        "intake_7d": 4,
         "open_followup_backed": 3,
         "open_intake_backed": 3,
         "recent_churns": [
@@ -2082,15 +2054,6 @@
             "title": "[non-inference] Port PR #34170's MUL_MAT_IQ_EXACT regression test (adapted to our test-backend-o\u2026",
             "ts": "2026-12-09T10:13:27+00:00",
             "via": "handoffs(intake): Dec 9 morning brief Stage 4 filing (12",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "id": "HIP-Q2-0-PLACEMENT-AUDIT-1",
-            "intakes": [],
-            "title": "[inference] Inspect MI210 load logs on champion (184b8c9 / 4db1a4c) for GSQ-IQ3_XXS to confirm w\u2026",
-            "ts": "2026-12-08T10:21:46+00:00",
-            "via": "research-intake(dec8-2026): Stage 4 filing \u2014 24 boxes/br",
             "window_48h": false
           }
         ]
@@ -2703,7 +2666,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
-        "intake_7d": 1,
+        "intake_7d": 0,
         "open_followup_backed": 12,
         "open_intake_backed": 3,
         "recent_churns": [
@@ -2718,17 +2681,7 @@
           }
         ],
         "recent_followups": [],
-        "recent_intakes": [
-          {
-            "date": "2026-12-08",
-            "id": "OP-RESEARCH-INTAKE-DEPTH-REFINEMENTS-1",
-            "intakes": [],
-            "title": "[operator-decision] Operator selects which of the 4 balanced research-depth refinements to adopt\u2026",
-            "ts": "2026-12-08T10:21:46+00:00",
-            "via": "research-intake(dec8-2026): Stage 4 filing \u2014 24 boxes/br",
-            "window_48h": false
-          }
-        ]
+        "recent_intakes": []
       },
       "last_advanced": "2026-12-08",
       "next_action": "Run DS41 GC-1a/2a/3a gates; record HG-4 cadence & LB-6 gate, run HG-8/HG-9 Step 2-3/LB-4",
@@ -3045,7 +2998,7 @@
       "id": "RTG-09",
       "inflow": {
         "churn_48h": 2,
-        "churn_7d": 3,
+        "churn_7d": 2,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3055,15 +3008,15 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "closed_48h": 2,
-        "closed_7d": 3,
+        "closed_7d": 2,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 2,
-        "intake_7d": 3,
+        "intake_7d": 2,
         "open_followup_backed": 35,
         "open_intake_backed": 11,
         "recent_churns": [
@@ -3084,15 +3037,6 @@
             "sha": "2bc75175baeadfb21e55bc7387e0d646481312f9",
             "text": "**OPERATOR DECISION (frozen gate \u2014 human-amendment-only, not an agent edit):** does fable5-02's \u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": "RTG09-RM3-POOL-BEST-AND-SHUFFLE-CONTROL-1",
-            "kind": "ticked",
-            "sha": "d4f9635cdf4afc756aa64dfecc45526701d9d47a",
-            "text": "[non-inference] Add RouteMatrix's training-selected best-single-model and share-preserving shuff\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -3124,15 +3068,6 @@
             "ts": "2026-12-14T10:23:13+00:00",
             "via": "research-intake: Dec 14 brief (intake-4008..4041, 14 box",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-08",
-            "id": "RTG09-RM3-POOL-BEST-AND-SHUFFLE-CONTROL-1",
-            "intakes": [],
-            "title": "[non-inference] Add RouteMatrix's training-selected best-single-model and share-preserving shuff\u2026",
-            "ts": "2026-12-08T10:21:46+00:00",
-            "via": "research-intake(dec8-2026): Stage 4 filing \u2014 24 boxes/br",
-            "window_48h": false
           }
         ]
       },
@@ -3180,7 +3115,7 @@
       "id": "RTG-100",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 2,
+        "churn_7d": 0,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3190,37 +3125,18 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 2,
+        "closed_7d": 0,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 0,
         "open_followup_backed": 8,
         "open_intake_backed": 1,
-        "recent_churns": [
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": "HITL-R6-IDLE-NUDGE",
-            "kind": "ticked",
-            "sha": "683af1c3741e421b90fe20bde949810a094806f2",
-            "text": "[non-inference] REPORT.md R6: IDLE-WHY \"no runnable row\" >= 30 min on a bin with stale-blocked B\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": "KEEPER-RESIDENT-TENANT-ACCOUNTING",
-            "kind": "ticked",
-            "sha": "683af1c3741e421b90fe20bde949810a094806f2",
-            "text": "[non-inference] bb's embedder_gpu bring-up goes as a gpu-quiet row with a `resident_after` decla\u2026",
-            "window_48h": false
-          }
-        ],
+        "recent_churns": [],
         "recent_followups": [],
         "recent_intakes": []
       },
@@ -3580,7 +3496,7 @@
       "id": "RTG-58",
       "inflow": {
         "churn_48h": 4,
-        "churn_7d": 32,
+        "churn_7d": 29,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3590,11 +3506,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 32,
+          "ticked": 29,
           "transferred_folded": 0
         },
         "closed_48h": 4,
-        "closed_7d": 32,
+        "closed_7d": 29,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 5,
