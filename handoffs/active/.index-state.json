@@ -1766,7 +1766,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 4,
-        "churn_7d": 34,
+        "churn_7d": 33,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1776,11 +1776,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 34,
+          "ticked": 33,
           "transferred_folded": 0
         },
         "closed_48h": 4,
-        "closed_7d": 34,
+        "closed_7d": 33,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 5,
