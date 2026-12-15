@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-15T08:38:13Z",
-  "head_sha": "ecc13a104424d899b39befa3434480996e85161c",
+  "generated_at": "2026-12-15T08:41:04Z",
+  "head_sha": "a2b837dfd5233361d4226d079140c48012c6420d",
   "inflow_summary": {
-    "churn_48h": 40,
-    "churn_7d": 197,
+    "churn_48h": 42,
+    "churn_7d": 199,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 2,
-      "ticked": 38,
+      "ticked": 40,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 10,
-      "ticked": 181,
+      "ticked": 183,
       "transferred_folded": 6
     },
-    "closed_48h": 38,
-    "closed_7d": 181,
+    "closed_48h": 40,
+    "closed_7d": 183,
     "followup_48h": 1,
     "followup_7d": 5,
     "intake_48h": 42,
@@ -2107,7 +2107,7 @@
     },
     {
       "actionable_open": 1,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 153,
       "blocked": 0,
       "blocked_by": [
@@ -2128,22 +2128,22 @@
       "handoff": "autokernel-akx-program.md",
       "id": "INF-82",
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 5,
+        "churn_48h": 3,
+        "churn_7d": 6,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 5,
+        "closed_48h": 3,
+        "closed_7d": 6,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
@@ -2151,6 +2151,15 @@
         "open_followup_backed": 9,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-15",
+            "dest": null,
+            "id": "RUNBOOK-CANARY-AND-ABBA-AUDIT-1",
+            "kind": "ticked",
+            "sha": "a2b837dfd5233361d4226d079140c48012c6420d",
+            "text": "[non-inference] Audit Kernel Performance Runbook v1.1 and AutoKernel preflight against cuda-xray\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-14",
             "dest": null,
@@ -2249,7 +2258,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-14",
+      "last_advanced": "2026-12-15",
       "next_action": "Run AKX-P2d W3 CPU floor, AKX-P3a confirmation rows (post-hold) & AKX-ALL-3..34",
       "open": 10,
       "priority": 0.1786,
@@ -2436,7 +2445,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 3,
+      "age_days": 0,
       "blocked": 0,
       "blocked_by": [
         "INF-50",
@@ -2456,22 +2465,22 @@
       "handoff": "colab-training-program.md",
       "id": "INF-89",
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 2,
+        "churn_48h": 1,
+        "churn_7d": 3,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 2,
+        "closed_48h": 1,
+        "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -2479,6 +2488,15 @@
         "open_followup_backed": 5,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-15",
+            "dest": null,
+            "id": "COLAB-SELECTOR-LITETREE-HYGIENE-1",
+            "kind": "ticked",
+            "sha": "a2b837dfd5233361d4226d079140c48012c6420d",
+            "text": "[non-inference] Fold NVIDIA Model-Optimizer PR #3714's training hygiene (SWA from epoch 2, split\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-12",
             "dest": null,
@@ -2544,7 +2562,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-12",
+      "last_advanced": "2026-12-15",
       "next_action": "Target Qwen4-35B-A3B for BLOCK16 (1h) & SELECTOR-FIT; PHOTON-KV 1-2h smoke only until Qwen4-27B",
       "open": 7,
       "priority": 0.1071,
@@ -3566,18 +3584,18 @@
       "track": "stack change governance pipeline"
     },
     {
-      "actionable_open": 1,
+      "actionable_open": 0,
       "age_days": 1,
       "archived_closed": 450,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 560,
-      "closed_in_file": 110,
-      "dispatchable": 22,
+      "closed": 561,
+      "closed_in_file": 111,
+      "dispatchable": 21,
       "domain": "routing-and-optimization",
-      "effective_readiness": "actionable",
+      "effective_readiness": "inference_only",
       "gate_breakdown": {
-        "actionable": 1,
+        "actionable": 0,
         "dep_blocked": 4,
         "inference_gated": 12,
         "operator_gated": 6
@@ -3606,7 +3624,7 @@
         "followup_7d": 2,
         "intake_48h": 5,
         "intake_7d": 11,
-        "open_followup_backed": 16,
+        "open_followup_backed": 15,
         "open_intake_backed": 7,
         "recent_churns": [
           {
@@ -3752,7 +3770,7 @@
       },
       "last_advanced": "2026-12-14",
       "next_action": "Run KPF-PRESSURE-RESTORE-27B-PEER-GATE & KPF-P1-REBASE-C23 (KPF-TOKENCAKE-OFFLOAD-1 merged & closed)",
-      "open": 23,
+      "open": 22,
       "priority": 0.9643,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep HSF-5P-NEXT-PROFILE-2: missing launcher: stopped 23:29:54Z rc1 by the ws58 ",

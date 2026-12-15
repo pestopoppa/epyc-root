@@ -1,0 +1,385 @@
+{
+  "trace_provenance": {
+    "journal": "/mnt/raid0/llm/epyc-orchestrator/orchestration/autopilot_journal_1.jsonl",
+    "row": {
+      "trial_id": 1001,
+      "instruction_token_count": 10748,
+      "eval_concurrency": 3,
+      "line_sha256": "1a4af2fe3c6dca364914e4eedfeb8d79b720761ccf8c39059f962b3a2dc7e6a4"
+    },
+    "limitations": "Journal supplies instruction length and evaluation concurrency, not prompt tokens, lifecycle events, or workload frequencies; all three sequences and their equal weighting are synthetic."
+  },
+  "model": {
+    "slots": 4,
+    "shared_token_capacity": 52992,
+    "capacity_note": "Synthetic shared KV budget, no queueing or server throughput model.",
+    "ttft_note": "TTFT reduction is a prefill-token proportional proxy, not measured latency; fixed overhead and batching excluded.",
+    "server_semantics": "Whole-slot erase clears prefix and can cancel active requests; partial suffix rm is capability-dependent and modeled as ideal. Both modes guard active and branch-owned slots."
+  },
+  "workloads": {
+    "whole": {
+      "multi_turn": {
+        "baseline_lru": {
+          "re_prefill_tokens": 13748,
+          "requests": 5,
+          "slot_hits": 4,
+          "slot_hit_rate": 0.8,
+          "active_slot_cancellations": 0,
+          "guarded_erase_attempts": 0,
+          "erased_tokens": 0,
+          "re_prefill_reduction_pct": 0.0,
+          "ttft_reduction_pct_proxy": 0.0
+        },
+        "core_app_rewrite_evict": {
+          "re_prefill_tokens": 13748,
+          "requests": 5,
+          "slot_hits": 4,
+          "slot_hit_rate": 0.8,
+          "active_slot_cancellations": 0,
+          "guarded_erase_attempts": 0,
+          "erased_tokens": 0,
+          "re_prefill_reduction_pct": 0.0,
+          "ttft_reduction_pct_proxy": 0.0
+        },
+        "evolving_infra_subagent_reclaim": {
+          "re_prefill_tokens": 13748,
+          "requests": 5,
+          "slot_hits": 4,
+          "slot_hit_rate": 0.8,
+          "active_slot_cancellations": 0,
+          "guarded_erase_attempts": 0,
+          "erased_tokens": 0,
+          "re_prefill_reduction_pct": 0.0,
+          "ttft_reduction_pct_proxy": 0.0
+        },
+        "combined_lifecycle_evict": {
+          "re_prefill_tokens": 13748,
+          "requests": 5,
+          "slot_hits": 4,
+          "slot_hit_rate": 0.8,
+          "active_slot_cancellations": 0,
+          "guarded_erase_attempts": 0,
+          "erased_tokens": 0,
+          "re_prefill_reduction_pct": 0.0,
+          "ttft_reduction_pct_proxy": 0.0
+        }
+      },
+      "cm_compact_rewrite": {
+        "baseline_lru": {
+          "re_prefill_tokens": 34496,
+          "requests": 3,
+          "slot_hits": 1,
+          "slot_hit_rate": 0.3333333333333333,
+          "active_slot_cancellations": 0,
+          "guarded_erase_attempts": 0,
+          "erased_tokens": 0,
+          "re_prefill_reduction_pct": 0.0,
+          "ttft_reduction_pct_proxy": 0.0
+        },
+        "core_app_rewrite_evict": {
+          "re_prefill_tokens": 45244,
+          "requests": 3,
+          "slot_hits": 0,
+          "slot_hit_rate": 0.0,
+          "active_slot_cancellations": 0,
+          "guarded_erase_attempts": 0,
+          "erased_tokens": 16748,
+          "re_prefill_reduction_pct": -31.157235621521338,
+          "ttft_reduction_pct_proxy": -31.157235621521338
+        },
+        "evolving_infra_subagent_reclaim": {
+          "re_prefill_tokens": 34496,
+          "requests": 3,
+          "slot_hits": 1,
+          "slot_hit_rate": 0.3333333333333333,
+          "active_slot_cancellations": 0,
+          "guarded_erase_attempts": 0,
+          "erased_tokens": 0,
+          "re_prefill_reduction_pct": 0.0,
+          "ttft_reduction_pct_proxy": 0.0
+        },
+        "combined_lifecycle_evict": {
+          "re_prefill_tokens": 45244,
+          "requests": 3,
+          "slot_hits": 0,
+          "slot_hit_rate": 0.0,
+          "active_slot_cancellations": 0,
+          "guarded_erase_attempts": 0,
+          "erased_tokens": 16748,
+          "re_prefill_reduction_pct": -31.157235621521338,
+          "ttft_reduction_pct_proxy": -31.157235621521338
+        }
+      },
+      "parallel_subagents": {
+        "baseline_lru": {
+          "re_prefill_tokens": 51492,
+          "requests": 5,
+          "slot_hits": 1,
+          "slot_hit_rate": 0.2,
+          "active_slot_cancellations": 0,
+          "guarded_erase_attempts": 0,
+          "erased_tokens": 0,
+          "re_prefill_reduction_pct": 0.0,
+          "ttft_reduction_pct_proxy": 0.0
+        },
+        "core_app_rewrite_evict": {
+          "re_prefill_tokens": 51492,
+          "requests": 5,
+          "slot_hits": 1,
+          "slot_hit_rate": 0.2,
+          "active_slot_cancellations": 0,
+          "guarded_erase_attempts": 0,
+          "erased_tokens": 0,
+          "re_prefill_reduction_pct": 0.0,
+          "ttft_reduction_pct_proxy": 0.0
+        },
+        "evolving_infra_subagent_reclaim": {
+          "re_prefill_tokens": 51492,
+          "requests": 5,
+          "slot_hits": 1,
+          "slot_hit_rate": 0.2,
+          "active_slot_cancellations": 0,
+          "guarded_erase_attempts": 0,
+          "erased_tokens": 38244,
+          "re_prefill_reduction_pct": 0.0,
+          "ttft_reduction_pct_proxy": 0.0
+        },
+        "combined_lifecycle_evict": {
+          "re_prefill_tokens": 51492,
+          "requests": 5,
+          "slot_hits": 1,
+          "slot_hit_rate": 0.2,
+          "active_slot_cancellations": 0,
+          "guarded_erase_attempts": 0,
+          "erased_tokens": 38244,
+          "re_prefill_reduction_pct": 0.0,
+          "ttft_reduction_pct_proxy": 0.0
+        }
+      }
+    },
+    "partial": {
+      "multi_turn": {
+        "baseline_lru": {
+          "re_prefill_tokens": 13748,
+          "requests": 5,
+          "slot_hits": 4,
+          "slot_hit_rate": 0.8,
+          "active_slot_cancellations": 0,
+          "guarded_erase_attempts": 0,
+          "erased_tokens": 0,
+          "re_prefill_reduction_pct": 0.0,
+          "ttft_reduction_pct_proxy": 0.0
+        },
+        "core_app_rewrite_evict": {
+          "re_prefill_tokens": 13748,
+          "requests": 5,
+          "slot_hits": 4,
+          "slot_hit_rate": 0.8,
+          "active_slot_cancellations": 0,
+          "guarded_erase_attempts": 0,
+          "erased_tokens": 0,
+          "re_prefill_reduction_pct": 0.0,
+          "ttft_reduction_pct_proxy": 0.0
+        },
+        "evolving_infra_subagent_reclaim": {
+          "re_prefill_tokens": 13748,
+          "requests": 5,
+          "slot_hits": 4,
+          "slot_hit_rate": 0.8,
+          "active_slot_cancellations": 0,
+          "guarded_erase_attempts": 0,
+          "erased_tokens": 0,
+          "re_prefill_reduction_pct": 0.0,
+          "ttft_reduction_pct_proxy": 0.0
+        },
+        "combined_lifecycle_evict": {
+          "re_prefill_tokens": 13748,
+          "requests": 5,
+          "slot_hits": 4,
+          "slot_hit_rate": 0.8,
+          "active_slot_cancellations": 0,
+          "guarded_erase_attempts": 0,
+          "erased_tokens": 0,
+          "re_prefill_reduction_pct": 0.0,
+          "ttft_reduction_pct_proxy": 0.0
+        }
+      },
+      "cm_compact_rewrite": {
+        "baseline_lru": {
+          "re_prefill_tokens": 34496,
+          "requests": 3,
+          "slot_hits": 1,
+          "slot_hit_rate": 0.3333333333333333,
+          "active_slot_cancellations": 0,
+          "guarded_erase_attempts": 0,
+          "erased_tokens": 0,
+          "re_prefill_reduction_pct": 0.0,
+          "ttft_reduction_pct_proxy": 0.0
+        },
+        "core_app_rewrite_evict": {
+          "re_prefill_tokens": 34496,
+          "requests": 3,
+          "slot_hits": 1,
+          "slot_hit_rate": 0.3333333333333333,
+          "active_slot_cancellations": 0,
+          "guarded_erase_attempts": 0,
+          "erased_tokens": 6000,
+          "re_prefill_reduction_pct": 0.0,
+          "ttft_reduction_pct_proxy": 0.0
+        },
+        "evolving_infra_subagent_reclaim": {
+          "re_prefill_tokens": 34496,
+          "requests": 3,
+          "slot_hits": 1,
+          "slot_hit_rate": 0.3333333333333333,
+          "active_slot_cancellations": 0,
+          "guarded_erase_attempts": 0,
+          "erased_tokens": 0,
+          "re_prefill_reduction_pct": 0.0,
+          "ttft_reduction_pct_proxy": 0.0
+        },
+        "combined_lifecycle_evict": {
+          "re_prefill_tokens": 34496,
+          "requests": 3,
+          "slot_hits": 1,
+          "slot_hit_rate": 0.3333333333333333,
+          "active_slot_cancellations": 0,
+          "guarded_erase_attempts": 0,
+          "erased_tokens": 6000,
+          "re_prefill_reduction_pct": 0.0,
+          "ttft_reduction_pct_proxy": 0.0
+        }
+      },
+      "parallel_subagents": {
+        "baseline_lru": {
+          "re_prefill_tokens": 51492,
+          "requests": 5,
+          "slot_hits": 1,
+          "slot_hit_rate": 0.2,
+          "active_slot_cancellations": 0,
+          "guarded_erase_attempts": 0,
+          "erased_tokens": 0,
+          "re_prefill_reduction_pct": 0.0,
+          "ttft_reduction_pct_proxy": 0.0
+        },
+        "core_app_rewrite_evict": {
+          "re_prefill_tokens": 51492,
+          "requests": 5,
+          "slot_hits": 1,
+          "slot_hit_rate": 0.2,
+          "active_slot_cancellations": 0,
+          "guarded_erase_attempts": 0,
+          "erased_tokens": 0,
+          "re_prefill_reduction_pct": 0.0,
+          "ttft_reduction_pct_proxy": 0.0
+        },
+        "evolving_infra_subagent_reclaim": {
+          "re_prefill_tokens": 51492,
+          "requests": 5,
+          "slot_hits": 1,
+          "slot_hit_rate": 0.2,
+          "active_slot_cancellations": 0,
+          "guarded_erase_attempts": 0,
+          "erased_tokens": 38244,
+          "re_prefill_reduction_pct": 0.0,
+          "ttft_reduction_pct_proxy": 0.0
+        },
+        "combined_lifecycle_evict": {
+          "re_prefill_tokens": 51492,
+          "requests": 5,
+          "slot_hits": 1,
+          "slot_hit_rate": 0.2,
+          "active_slot_cancellations": 0,
+          "guarded_erase_attempts": 0,
+          "erased_tokens": 38244,
+          "re_prefill_reduction_pct": 0.0,
+          "ttft_reduction_pct_proxy": 0.0
+        }
+      }
+    }
+  },
+  "totals": {
+    "whole": {
+      "baseline_lru": {
+        "re_prefill_tokens": 99736,
+        "slot_hits": 6,
+        "requests": 13,
+        "active_slot_cancellations": 0,
+        "slot_hit_rate": 0.46153846153846156,
+        "re_prefill_reduction_pct": 0.0,
+        "ttft_reduction_pct_proxy": 0.0
+      },
+      "core_app_rewrite_evict": {
+        "re_prefill_tokens": 110484,
+        "slot_hits": 5,
+        "requests": 13,
+        "active_slot_cancellations": 0,
+        "slot_hit_rate": 0.38461538461538464,
+        "re_prefill_reduction_pct": -10.776449827544718,
+        "ttft_reduction_pct_proxy": -10.776449827544718
+      },
+      "evolving_infra_subagent_reclaim": {
+        "re_prefill_tokens": 99736,
+        "slot_hits": 6,
+        "requests": 13,
+        "active_slot_cancellations": 0,
+        "slot_hit_rate": 0.46153846153846156,
+        "re_prefill_reduction_pct": 0.0,
+        "ttft_reduction_pct_proxy": 0.0
+      },
+      "combined_lifecycle_evict": {
+        "re_prefill_tokens": 110484,
+        "slot_hits": 5,
+        "requests": 13,
+        "active_slot_cancellations": 0,
+        "slot_hit_rate": 0.38461538461538464,
+        "re_prefill_reduction_pct": -10.776449827544718,
+        "ttft_reduction_pct_proxy": -10.776449827544718
+      }
+    },
+    "partial": {
+      "baseline_lru": {
+        "re_prefill_tokens": 99736,
+        "slot_hits": 6,
+        "requests": 13,
+        "active_slot_cancellations": 0,
+        "slot_hit_rate": 0.46153846153846156,
+        "re_prefill_reduction_pct": 0.0,
+        "ttft_reduction_pct_proxy": 0.0
+      },
+      "core_app_rewrite_evict": {
+        "re_prefill_tokens": 99736,
+        "slot_hits": 6,
+        "requests": 13,
+        "active_slot_cancellations": 0,
+        "slot_hit_rate": 0.46153846153846156,
+        "re_prefill_reduction_pct": 0.0,
+        "ttft_reduction_pct_proxy": 0.0
+      },
+      "evolving_infra_subagent_reclaim": {
+        "re_prefill_tokens": 99736,
+        "slot_hits": 6,
+        "requests": 13,
+        "active_slot_cancellations": 0,
+        "slot_hit_rate": 0.46153846153846156,
+        "re_prefill_reduction_pct": 0.0,
+        "ttft_reduction_pct_proxy": 0.0
+      },
+      "combined_lifecycle_evict": {
+        "re_prefill_tokens": 99736,
+        "slot_hits": 6,
+        "requests": 13,
+        "active_slot_cancellations": 0,
+        "slot_hit_rate": 0.46153846153846156,
+        "re_prefill_reduction_pct": 0.0,
+        "ttft_reduction_pct_proxy": 0.0
+      }
+    }
+  },
+  "whole_slot_erase_sensitivity": {
+    "combined_whole_re_prefill_tokens": 110484,
+    "combined_partial_re_prefill_tokens": 99736
+  },
+  "verdict": "DROP",
+  "justification": "Combined whole-slot scenario saves -10.78% of prefill with 0 cancellations; threshold is 15%. Synthetic replay is a screen, not production evidence."
+}

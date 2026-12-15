@@ -28,7 +28,7 @@
       "blocked": 3,
       "handoffs": 9,
       "oldest_advance": "2026-12-08",
-      "open": 223
+      "open": 222
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -118,22 +118,22 @@
       "closed_in_file": 62,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 5,
+        "churn_48h": 3,
+        "churn_7d": 6,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 5,
+        "closed_48h": 3,
+        "closed_7d": 6,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
@@ -141,6 +141,15 @@
         "open_followup_backed": 9,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-15",
+            "dest": null,
+            "id": "RUNBOOK-CANARY-AND-ABBA-AUDIT-1",
+            "kind": "ticked",
+            "sha": "a2b837dfd5233361d4226d079140c48012c6420d",
+            "text": "[non-inference] Audit Kernel Performance Runbook v1.1 and AutoKernel preflight against cuda-xray\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-14",
             "dest": null,
@@ -239,7 +248,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-14",
+      "last_advanced": "2026-12-15",
       "open": 10,
       "owner_index": "inference-research-index.md",
       "prune": {
@@ -626,22 +635,22 @@
       "closed": 3,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 2,
+        "churn_48h": 1,
+        "churn_7d": 3,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 2,
+        "closed_48h": 1,
+        "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -649,6 +658,15 @@
         "open_followup_backed": 5,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-15",
+            "dest": null,
+            "id": "COLAB-SELECTOR-LITETREE-HYGIENE-1",
+            "kind": "ticked",
+            "sha": "a2b837dfd5233361d4226d079140c48012c6420d",
+            "text": "[non-inference] Fold NVIDIA Model-Optimizer PR #3714's training hygiene (SWA from epoch 2, split\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-12",
             "dest": null,
@@ -714,7 +732,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-12",
+      "last_advanced": "2026-12-15",
       "open": 7,
       "owner_index": "inference-research-index.md",
       "prune": {
@@ -1752,8 +1770,8 @@
     "kv-cache-program.md": {
       "archived_closed": 450,
       "blocked": 1,
-      "closed": 560,
-      "closed_in_file": 110,
+      "closed": 561,
+      "closed_in_file": 111,
       "guarded": 0,
       "inflow": {
         "churn_48h": 3,
@@ -1776,7 +1794,7 @@
         "followup_7d": 2,
         "intake_48h": 5,
         "intake_7d": 11,
-        "open_followup_backed": 16,
+        "open_followup_backed": 15,
         "open_intake_backed": 7,
         "recent_churns": [
           {
@@ -1921,7 +1939,7 @@
         ]
       },
       "last_advanced": "2026-12-14",
-      "open": 22,
+      "open": 21,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1929,7 +1947,7 @@
         "evidence": null
       },
       "refused": {
-        "559": "operator"
+        "560": "operator"
       },
       "row_id": "RTG-58",
       "state": "active",
