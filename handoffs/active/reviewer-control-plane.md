@@ -180,6 +180,11 @@
 
 ## Track: reviewer-calibration-accounting
 
+### Backlog
+- [ ] **RCP-CONFORMAL-ERROR-SPAN-1** [non-inference] Offline calibrate and evaluate the MIT-licensed conformal-agent-error-attribution contiguous failure-span method (pinned commit, independent calibration/test splits) on existing scored trajectory JSONL traces against incumbent attribution scores and top-1 localization (keeping inference and automatic rollback disabled).
+      · done when: Pinned-revision offline conformal span evaluator passes targeted pytest + ruff clean on scored trajectory JSONL splits and reports empirical coverage at target alpha=0.1, median span length, and top-1 comparison with GO/DROP verdict.
+      · gate: none        · inputs: `research/deep-dives/intake-20261215-neurips26/d06.md`
+
 ### Reviewer Control Plane — Calibration Accounting: FA/FR Ledger + Near-Miss Corpus + P-REV-1 (H4)
   - [x] **RC-6a — operator PR + sign-off** [non-inference] (human-amendment-only): land the drafted P-REV-1 blocks into `MEASUREMENT.md` §1/§2/§3 via PR-reviewed amendment with a one-line CHANGELOG (append-or-version). Until merged, every reviewer FA/FR/yield/CR number stays an **observation** and MUST NOT gate any keep/revert/deploy/promote decision in H5/H7. The PR also adds (absorbs two rows) a chance-corrected agreement statistic with a declared tie/abstention estimand whose rate is reported, not skipped. [owner: S3] ✅ 2026-12-07 DONE (PR #12 merged as 8fb19af91; MEASUREMENT.md §2 P-REV-1 ratified ✅ 2026-12-07) [no-belief: operator-decision]
     - Receipt: `8fb19af91` adds `P-REV-1` (Cohen's κ, abstention estimand and reported rate) to `MEASUREMENT.md` with CHANGELOG line. [no-belief: build/landing]
@@ -269,3 +274,6 @@
     self-verification rates come from a keyword scan, so treat that mechanism as a hypothesis, not an
     established cause; and their cross-family recommendation holds only for **unoptimised** solver
     distributions (intake-875 shows it fails under optimisation pressure).
+
+### Research Intake Update — 2026-12-15 (NeurIPS 2026 Tier-A: `intake-4113`, zero checkboxes)
+- **M4 (`intake-4113` `interwhen` policy-to-verifier autoformalization monitor):** Pilot generating code/Z3 verifiers from tool-use policy text and scoring soundness/completeness against labeled `tool_call_audit` violations ONLY after deterministic `HARNESS-INTERWHEN-VERIFY-MONITOR-1` receipts land (`research/deep-dives/intake-20261215-neurips26/d08.md`).

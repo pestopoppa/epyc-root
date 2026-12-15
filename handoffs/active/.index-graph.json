@@ -179,6 +179,11 @@
       "kind": "ref",
       "to": "RTG-02",
       "weight": 3
+    },
+    {
+      "from": "INF-65",
+      "kind": "box_gate",
+      "to": "EVL-14"
     }
   ],
   "effective_readiness_values": {
@@ -188,25 +193,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-15T15:47:04Z",
-  "head_sha": "b80a44dab89cd646e21b630f291aee11cb1fcc19",
+  "generated_at": "2026-12-15T16:14:53Z",
+  "head_sha": "78ecdfe15c0835a9a23d518f45e843c540f6f693",
   "inflow_summary": {
-    "churn_48h": 45,
-    "churn_7d": 165,
+    "churn_48h": 43,
+    "churn_7d": 163,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 3,
-      "ticked": 42,
+      "ticked": 40,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 9,
-      "ticked": 156,
+      "ticked": 154,
       "transferred_folded": 0
     },
-    "closed_48h": 42,
-    "closed_7d": 156,
+    "closed_48h": 40,
+    "closed_7d": 154,
     "followup_48h": 4,
     "followup_7d": 7,
     "intake_48h": 28,
@@ -505,21 +510,21 @@
       "track": "episodic memory integrity"
     },
     {
-      "actionable_open": 7,
+      "actionable_open": 11,
       "age_days": 0,
       "archived_closed": 240,
       "blocked": 0,
       "blocked_by": [],
       "closed": 282,
       "closed_in_file": 42,
-      "dispatchable": 22,
+      "dispatchable": 27,
       "domain": "research-evaluation",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 7,
+        "actionable": 11,
         "dep_blocked": 7,
         "inference_gated": 4,
-        "operator_gated": 5
+        "operator_gated": 6
       },
       "guarded": 1,
       "handoff": "eval-tower-program.md",
@@ -545,8 +550,8 @@
         "followup_7d": 0,
         "intake_48h": 4,
         "intake_7d": 9,
-        "open_followup_backed": 17,
-        "open_intake_backed": 6,
+        "open_followup_backed": 21,
+        "open_intake_backed": 7,
         "recent_churns": [
           {
             "date": "2026-12-15",
@@ -672,7 +677,7 @@
       },
       "last_advanced": "2026-12-15",
       "next_action": "Run EV-JUDGE-FPR-1 & EV-4b/EV-25 on stack-up; close AEI-AP-RERUN-ARM",
-      "open": 23,
+      "open": 28,
       "priority": 0.2143,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): EV-9 frontier-tier candidate \u2014 FrontierCS (arXiv 2512.15699). EV-9 records production suit",
@@ -872,13 +877,13 @@
       "blocked_by": [],
       "closed": 399,
       "closed_in_file": 63,
-      "dispatchable": 8,
+      "dispatchable": 10,
       "domain": "inference-research",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 1,
-        "inference_gated": 6,
+        "inference_gated": 8,
         "operator_gated": 1
       },
       "guarded": 0,
@@ -905,7 +910,7 @@
         "followup_7d": 0,
         "intake_48h": 6,
         "intake_7d": 12,
-        "open_followup_backed": 6,
+        "open_followup_backed": 8,
         "open_intake_backed": 2,
         "recent_churns": [
           {
@@ -1032,7 +1037,7 @@
       },
       "last_advanced": "2026-12-13",
       "next_action": "S2: run approved 27B target-precision control (then delete BF16) & SPEC-GRAM-DSPARK; S1/S2: fix CAFE-4 tol & DF2-EXL3 serving",
-      "open": 8,
+      "open": 10,
       "priority": 0.9286,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-df2-byte-capture-ready-20261027: harness fix",
@@ -1053,19 +1058,19 @@
       "track": "speculative decoding mtp refresh"
     },
     {
-      "actionable_open": 2,
+      "actionable_open": 3,
       "age_days": 3,
       "archived_closed": 138,
       "blocked": 0,
       "blocked_by": [],
       "closed": 161,
       "closed_in_file": 23,
-      "dispatchable": 28,
+      "dispatchable": 30,
       "domain": "inference-research",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 2,
-        "dep_blocked": 13,
+        "actionable": 3,
+        "dep_blocked": 14,
         "inference_gated": 9,
         "operator_gated": 4
       },
@@ -1074,7 +1079,7 @@
       "id": "INF-59",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 11,
+        "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1084,16 +1089,16 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 11,
+          "ticked": 10,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 11,
+        "closed_7d": 10,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 3,
         "intake_7d": 9,
-        "open_followup_backed": 25,
+        "open_followup_backed": 27,
         "open_intake_backed": 3,
         "recent_churns": [
           {
@@ -1222,7 +1227,7 @@
       },
       "last_advanced": "2026-12-12",
       "next_action": "Run YARN-NATIVE-WINDOW-GATE; then the REPL-EMB-A7 file + bounded-read probe (harness-program.md); \u2265256k YaRN parked until C8-1",
-      "open": 28,
+      "open": 30,
       "priority": 0.4643,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): YARN-E2 \u2014 (conditional on E1 passing) a stack-change package for an on-demand long-context",
@@ -1250,12 +1255,12 @@
       "blocked_by": [],
       "closed": 380,
       "closed_in_file": 44,
-      "dispatchable": 11,
+      "dispatchable": 12,
       "domain": "inference-research",
       "effective_readiness": "actionable",
       "gate_breakdown": {
         "actionable": 1,
-        "dep_blocked": 4,
+        "dep_blocked": 5,
         "inference_gated": 2,
         "operator_gated": 4
       },
@@ -1283,7 +1288,7 @@
         "followup_7d": 2,
         "intake_48h": 0,
         "intake_7d": 8,
-        "open_followup_backed": 9,
+        "open_followup_backed": 10,
         "open_intake_backed": 2,
         "recent_churns": [
           {
@@ -1423,7 +1428,7 @@
       },
       "last_advanced": "2026-12-13",
       "next_action": "champion/llama-cpp@184b8c93f; advance Wave 33/39 v12 candidates & Dec 7 Qwen4/HIP checks",
-      "open": 11,
+      "open": 12,
       "priority": 1.0,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep inf75-c5-native-abi-canary-q2: harness fix",
@@ -1722,13 +1727,13 @@
       "blocked_by": [],
       "closed": 150,
       "closed_in_file": 29,
-      "dispatchable": 35,
+      "dispatchable": 36,
       "domain": "inference-research",
       "effective_readiness": "actionable",
       "gate_breakdown": {
         "actionable": 19,
         "dep_blocked": 3,
-        "inference_gated": 13,
+        "inference_gated": 14,
         "operator_gated": 2
       },
       "guarded": 0,
@@ -1755,7 +1760,7 @@
         "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 2,
-        "open_followup_backed": 26,
+        "open_followup_backed": 27,
         "open_intake_backed": 11,
         "recent_churns": [
           {
@@ -1859,7 +1864,7 @@
       },
       "last_advanced": "2026-12-12",
       "next_action": "Run live STT5 FLEURS/MUSAN/AA arms (offline WER scorer qualified), STT3 whisper acceptance & STT7 predictions",
-      "open": 37,
+      "open": 38,
       "priority": 0.8571,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-parakeet-observed-canary-20261027: harness fix",
@@ -1878,21 +1883,21 @@
       "track": "conversation stack (speech)"
     },
     {
-      "actionable_open": 0,
+      "actionable_open": 1,
       "age_days": 3,
       "archived_closed": 72,
       "blocked": 0,
       "blocked_by": [],
       "closed": 133,
       "closed_in_file": 61,
-      "dispatchable": 6,
+      "dispatchable": 11,
       "domain": "inference-research",
-      "effective_readiness": "inference_only",
+      "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 0,
-        "dep_blocked": 2,
-        "inference_gated": 3,
-        "operator_gated": 1
+        "actionable": 1,
+        "dep_blocked": 4,
+        "inference_gated": 4,
+        "operator_gated": 2
       },
       "guarded": 0,
       "handoff": "quantization-and-low-bit.md",
@@ -1918,7 +1923,7 @@
         "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 4,
-        "open_followup_backed": 3,
+        "open_followup_backed": 8,
         "open_intake_backed": 3,
         "recent_churns": [
           {
@@ -2042,7 +2047,7 @@
       },
       "last_advanced": "2026-12-12",
       "next_action": "Run EXL3-LB1b-C23, EXL3-4 MFMA, GGUF-RECIPE-REFTRACES & static K-mean subtraction implementation",
-      "open": 6,
+      "open": 11,
       "priority": 0.7857,
       "priority_basis": {
         "basis": "T6 inference-ready best open item (I): EXL3-6c5 \u2014 full-model window (main session, memory/CPU heavy). Load + greedy smoke, then s",
@@ -2607,7 +2612,7 @@
       "track": "internal kb rag"
     },
     {
-      "actionable_open": 0,
+      "actionable_open": 1,
       "age_days": 7,
       "archived_closed": 102,
       "blocked": 0,
@@ -2616,11 +2621,11 @@
       ],
       "closed": 116,
       "closed_in_file": 14,
-      "dispatchable": 15,
+      "dispatchable": 16,
       "domain": "reviewer-control-plane",
       "effective_readiness": "blocked",
       "gate_breakdown": {
-        "actionable": 0,
+        "actionable": 1,
         "dep_blocked": 1,
         "inference_gated": 11,
         "operator_gated": 3
@@ -2649,7 +2654,7 @@
         "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 0,
-        "open_followup_backed": 12,
+        "open_followup_backed": 13,
         "open_intake_backed": 3,
         "recent_churns": [
           {
@@ -2667,7 +2672,7 @@
       },
       "last_advanced": "2026-12-08",
       "next_action": "Run DS41 GC-1a/2a/3a gates; record HG-4 cadence & LB-6 gate, run HG-8/HG-9 Step 2-3/LB-4",
-      "open": 15,
+      "open": 16,
       "priority": 0.0714,
       "priority_basis": {
         "basis": "T7 non-inference best open item (O): HG-4 \u2014 Escalation-precision human-audit protocol [non-inference]: sampling rate + operator",
@@ -2854,18 +2859,18 @@
       "track": "autopilot continuous optimization"
     },
     {
-      "actionable_open": 3,
+      "actionable_open": 4,
       "age_days": 0,
       "archived_closed": 213,
       "blocked": 0,
       "blocked_by": [],
       "closed": 232,
       "closed_in_file": 19,
-      "dispatchable": 33,
+      "dispatchable": 34,
       "domain": "routing-and-optimization",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 3,
+        "actionable": 4,
         "dep_blocked": 11,
         "inference_gated": 17,
         "operator_gated": 2
@@ -2894,7 +2899,7 @@
         "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 2,
-        "open_followup_backed": 22,
+        "open_followup_backed": 23,
         "open_intake_backed": 11,
         "recent_churns": [
           {
@@ -2949,7 +2954,7 @@
       },
       "last_advanced": "2026-12-15",
       "next_action": "Operator answers Enable decision (A-D); run CF-AB-A7-PROBE & capture TOC-SUPERSEDE-REPL-LOG live",
-      "open": 33,
+      "open": 34,
       "priority": 0.0,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): DCP-6 \u2014 Eval. Measure on a delegation-heavy workload: prefill tokens, end-to-end latency, ",
@@ -2968,18 +2973,18 @@
       "track": "context folding progressive"
     },
     {
-      "actionable_open": 2,
+      "actionable_open": 4,
       "age_days": 0,
       "archived_closed": 185,
       "blocked": 0,
       "blocked_by": [],
       "closed": 209,
       "closed_in_file": 24,
-      "dispatchable": 46,
+      "dispatchable": 48,
       "domain": "routing-and-optimization",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 2,
+        "actionable": 4,
         "dep_blocked": 9,
         "inference_gated": 23,
         "operator_gated": 12
@@ -3008,7 +3013,7 @@
         "followup_7d": 1,
         "intake_48h": 2,
         "intake_7d": 2,
-        "open_followup_backed": 35,
+        "open_followup_backed": 37,
         "open_intake_backed": 11,
         "recent_churns": [
           {
@@ -3064,7 +3069,7 @@
       },
       "last_advanced": "2026-12-15",
       "next_action": "Run URE-1 shadow/URE-3 ablation; finish RTG-RETRAIN-1 (post-EG2); hold RI-10 / activate TD29 post-relaunch",
-      "open": 46,
+      "open": 48,
       "priority": 0.5714,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): URE-2a \u2014 Non-authoritative live cascade shadow. After CJ-16 \u2014 now a LOCAL judge cascade (o",
@@ -3345,12 +3350,12 @@
       "handoff": "stack-lifecycle-program.md",
       "id": "RTG-36",
       "inflow": {
-        "churn_48h": 4,
+        "churn_48h": 2,
         "churn_7d": 6,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3359,7 +3364,7 @@
           "ticked": 6,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
+        "closed_48h": 2,
         "closed_7d": 6,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -3393,7 +3398,7 @@
             "kind": "ticked",
             "sha": "b50052ac3c5612bcac483b1b8139bac0f28bd1d6",
             "text": "SCG-PRIORS-WARM-b \u2014 switch the default-start readers to live_stack_default_launch_role_records()\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-13",
@@ -3402,7 +3407,7 @@
             "kind": "ticked",
             "sha": "b50052ac3c5612bcac483b1b8139bac0f28bd1d6",
             "text": "SCG-SPEECH-OMP-PASSIVE \u2014 give the speech servers a passive OMP wait policy. (filed 2026-10-03,",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-12",
@@ -3478,7 +3483,7 @@
       "id": "RTG-58",
       "inflow": {
         "churn_48h": 5,
-        "churn_7d": 31,
+        "churn_7d": 30,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3488,11 +3493,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 31,
+          "ticked": 30,
           "transferred_folded": 0
         },
         "closed_48h": 5,
-        "closed_7d": 31,
+        "closed_7d": 30,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 3,
@@ -3662,18 +3667,18 @@
       "track": "kv prefix fork and paged attention"
     },
     {
-      "actionable_open": 0,
+      "actionable_open": 1,
       "age_days": 0,
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
       "closed": 364,
       "closed_in_file": 84,
-      "dispatchable": 68,
+      "dispatchable": 69,
       "domain": "user-facing-harness",
-      "effective_readiness": "inference_only",
+      "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 0,
+        "actionable": 1,
         "dep_blocked": 9,
         "inference_gated": 46,
         "operator_gated": 14
@@ -3702,7 +3707,7 @@
         "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 5,
-        "open_followup_backed": 57,
+        "open_followup_backed": 58,
         "open_intake_backed": 12,
         "recent_churns": [
           {
@@ -3832,7 +3837,7 @@
       },
       "last_advanced": "2026-12-15",
       "next_action": "CODEMODE-AB-V2 r2 -> CODEMODE-REL-FLIP -> CM-2/CM-4/CM-5 (CM-3, CODEMODE-GUARDS/EFFECT closed); CM-COMPACT Step 2; DATAFILTER-8B",
-      "open": 69,
+      "open": 70,
       "priority": 0.8214,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep UFH12-REQUESTB-FULL-PRIVATE-APPLY-1: harness fix (ws58)",

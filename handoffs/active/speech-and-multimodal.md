@@ -407,6 +407,9 @@
       · done when: CPU ONNX benchmark script + pinned-SHA receipt measuring EPYC latency, noise/conversational false-trigger rate, tool accuracy, and argument exact-match vs whisper.cpp cascade with GO/DROP verdict.
       · gate: none        · inputs: `research/deep-dives/intake-20261212-dec12/d11-loop-harness-and-neudecide.md`
   - 2026-12-12 (S2 fail-closed block receipt filed — box stays `[ ]` OPEN pending operator HF gating acceptance + `HF_TOKEN`; `epyc-inference-research@89b667e99`, `data/p2-cpu-probes/VOICE-NEUDECIDE-EN-FASTCMD-SCREEN-1.json`): `neuphonic/neudecide@fb0157e06da1` (Apache-2.0) is `gated=auto` (`affiliation`/`role` required); unauthenticated resolve returns HTTP 401 on all 3 ONNX files + `config.json` + `tokenizer.json` (`HF_TOKEN` absent on host; expected HF API SHA-256 digests recorded in receipt). Local TTS (`piper`/`espeak-ng`/`espeak`/`flite`) is also absent for positive command synthesis.
+- [ ] **VLM-TWINPRUNE-EVAL-AND-QVID-1** [inference] Land TwinPrune's paired full-sequence VLM KV-eviction evaluation protocol (no-eviction and all-visual-KV-drop controls, raw outputs, separate prefill/decode timing and KV bytes) and prototype isolated QViD query-vision low-rank pruning comparing equal token budgets against uncompressed and density merge on OCR (LightOnOCR-2-1B) and free-form VLM (Qwen3-VL-30B) tasks with overhead and position checks.
+      · done when: Paired full-sequence VLM KV-eviction eval harness passes targeted pytest + ruff clean and isolated QViD vs density-merge vs uncompressed benchmark logs OCR/free-form accuracy, TTFT/decode timing, and KV bytes with GO/DROP verdict.
+      · gate: none        · inputs: `research/deep-dives/intake-20261215-neurips26/d10.md`
 
 ### Dec 5 and Dec 6, 2026 Morning Briefs — Dormant Monitors & Knowledge-Only Closures
 

@@ -314,6 +314,9 @@
 - [ ] **DS41F-V13P1P1-FOLD-V14-1** [non-inference] Fold local dual-schema llama.cpp branch v13.1.1-ds41f1214@a9333421a (upstream a1029209 canonical deepseek41 GGUF + Engram per_layer_token_embd/engram_gate with legacy 1017 fallback, sealed at /mnt/raid0/llm/kernels/production/cpu) onto the consolidated v14 candidate branch and push to fork.
       · done when: v14 consolidated branch includes a9333421a dual-schema support, builds cleanly with LLAMA_LLGUIDANCE=ON, and passes DS41F-1214 load+decode smoke.
       · gate: none
+- [ ] **GDN-MXR-PREFILL-INV-1** [inference] Profile live v13.1 GDN prefill triangular-inversion dispatch on MI210, then compare forward substitution against MXR block-recursive inversion (base blocks 8/16, 0/1 iterative refinement at C=16/64, preserving current precision), advancing only if GDN-INV-REGRESSION-CORPUS-1 numerical gates pass and dispatch-weighted fused layer savings exceed >=3%.
+      · done when: rocprofv3 profile quantifies v13.1 GDN prefill inversion share on MI210 and paired MXR vs forward-substitution benchmark passes GDN-INV-REGRESSION-CORPUS-1 gates, filing GO (>=3% fused layer speedup) or DROP.
+      · gate: GDN-INV-REGRESSION-CORPUS-1        · inputs: `research/deep-dives/intake-20261215-neurips26/d01.md`
 
 ## Track: cpu-fused-decoder-blocks
 
