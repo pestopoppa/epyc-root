@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-03",
-      "open": 161
+      "open": 160
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -114,8 +114,8 @@
     "autokernel-akx-program.md": {
       "archived_closed": 153,
       "blocked": 0,
-      "closed": 215,
-      "closed_in_file": 62,
+      "closed": 216,
+      "closed_in_file": 63,
       "guarded": 0,
       "inflow": {
         "churn_48h": 3,
@@ -138,7 +138,7 @@
         "followup_7d": 0,
         "intake_48h": 4,
         "intake_7d": 6,
-        "open_followup_backed": 9,
+        "open_followup_backed": 8,
         "open_intake_backed": 1,
         "recent_churns": [
           {
@@ -249,7 +249,7 @@
         ]
       },
       "last_advanced": "2026-12-15",
-      "open": 10,
+      "open": 9,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1774,22 +1774,22 @@
       "closed_in_file": 111,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 33,
+        "churn_48h": 4,
+        "churn_7d": 34,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 33,
+          "ticked": 34,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 33,
+        "closed_48h": 4,
+        "closed_7d": 34,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 5,
@@ -1797,6 +1797,15 @@
         "open_followup_backed": 15,
         "open_intake_backed": 7,
         "recent_churns": [
+          {
+            "date": "2026-12-15",
+            "dest": null,
+            "id": "KPF-LIFECYCLE-EVICT-REPLAY-1",
+            "kind": "ticked",
+            "sha": "a7cd2bc6dcee3c454624c46882898422c3ab3085",
+            "text": "[non-inference] Run an offline replay on saved multi-turn, CM-COMPACT, and sub-agent prompt trac\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-14",
             "dest": null,
@@ -1858,15 +1867,6 @@
             "kind": "ticked",
             "sha": "917e3cc18f0b5d9dc85a1ab79a7a723254a051a4",
             "text": "KVU-16g \u2014 decode-aware prefill budget on llama-server (Sarathi-style), experimental tree. [infer\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-11",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "f1e0e8893103fbad84e31cb20ad48e8fd8fde89f",
-            "text": "KPF-18: P1 gate (GPU window, :8083 production argv on the fork build; workspace-ec). [inference]\u2026",
             "window_48h": false
           }
         ],
@@ -1938,7 +1938,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-14",
+      "last_advanced": "2026-12-15",
       "open": 21,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
