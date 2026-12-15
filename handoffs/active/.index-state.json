@@ -314,22 +314,22 @@
       "closed_in_file": 40,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 14,
-        "churn_7d": 20,
+        "churn_48h": 15,
+        "churn_7d": 21,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 12,
+          "ticked": 13,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 17,
+          "ticked": 18,
           "transferred_folded": 0
         },
-        "closed_48h": 12,
-        "closed_7d": 17,
+        "closed_48h": 13,
+        "closed_7d": 18,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -337,6 +337,15 @@
         "open_followup_backed": 44,
         "open_intake_backed": 10,
         "recent_churns": [
+          {
+            "date": "2026-12-15",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "26301ad00cdd8201367846d6dd4f7893eadc6771",
+            "text": "AP-29b \u2014 Compare correctness-first LEXICOGRAPHIC selection against the scalarized cost-aware rew\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-15",
             "dest": null,
@@ -398,15 +407,6 @@
             "kind": "ticked",
             "sha": "2bc75175baeadfb21e55bc7387e0d646481312f9",
             "text": "Start only via `start_authority_daemon.py` (env-gated); no bare `autopilot.py start`; no other l\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-15",
-            "dest": null,
-            "id": "W-20",
-            "kind": "ticked",
-            "sha": "2bc75175baeadfb21e55bc7387e0d646481312f9",
-            "text": "Orchestrator API reload ownership per CLAUDE.md; orchestrator at current main, loop-safety C1-C3\u2026",
             "window_48h": true
           }
         ],

@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-15T06:07:23Z",
-  "head_sha": "39b09142eac82292d7886849d5ce44310fd51097",
+  "generated_at": "2026-12-15T06:28:05Z",
+  "head_sha": "26301ad00cdd8201367846d6dd4f7893eadc6771",
   "inflow_summary": {
-    "churn_48h": 39,
-    "churn_7d": 197,
+    "churn_48h": 40,
+    "churn_7d": 198,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 2,
-      "ticked": 37,
+      "ticked": 38,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 10,
-      "ticked": 181,
+      "ticked": 182,
       "transferred_folded": 6
     },
-    "closed_48h": 37,
-    "closed_7d": 181,
+    "closed_48h": 38,
+    "closed_7d": 182,
     "followup_48h": 1,
     "followup_7d": 5,
     "intake_48h": 28,
@@ -2729,22 +2729,22 @@
       "handoff": "autopilot-program.md",
       "id": "RTG-02",
       "inflow": {
-        "churn_48h": 14,
-        "churn_7d": 20,
+        "churn_48h": 15,
+        "churn_7d": 21,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 12,
+          "ticked": 13,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 3,
-          "ticked": 17,
+          "ticked": 18,
           "transferred_folded": 0
         },
-        "closed_48h": 12,
-        "closed_7d": 17,
+        "closed_48h": 13,
+        "closed_7d": 18,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -2752,6 +2752,15 @@
         "open_followup_backed": 44,
         "open_intake_backed": 10,
         "recent_churns": [
+          {
+            "date": "2026-12-15",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "26301ad00cdd8201367846d6dd4f7893eadc6771",
+            "text": "AP-29b \u2014 Compare correctness-first LEXICOGRAPHIC selection against the scalarized cost-aware rew\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-15",
             "dest": null,
@@ -2813,15 +2822,6 @@
             "kind": "ticked",
             "sha": "2bc75175baeadfb21e55bc7387e0d646481312f9",
             "text": "Start only via `start_authority_daemon.py` (env-gated); no bare `autopilot.py start`; no other l\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-15",
-            "dest": null,
-            "id": "W-20",
-            "kind": "ticked",
-            "sha": "2bc75175baeadfb21e55bc7387e0d646481312f9",
-            "text": "Orchestrator API reload ownership per CLAUDE.md; orchestrator at current main, loop-safety C1-C3\u2026",
             "window_48h": true
           }
         ],
