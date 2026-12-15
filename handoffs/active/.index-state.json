@@ -1513,8 +1513,8 @@
         },
         "closed_48h": 1,
         "closed_7d": 11,
-        "followup_48h": 1,
-        "followup_7d": 1,
+        "followup_48h": 2,
+        "followup_7d": 2,
         "intake_48h": 2,
         "intake_7d": 11,
         "open_followup_backed": 9,
@@ -1594,6 +1594,15 @@
           }
         ],
         "recent_followups": [
+          {
+            "date": "2026-12-15",
+            "id": "DS41F-V13P1P1-FOLD-V14-1",
+            "intakes": [],
+            "title": "[non-inference] Fold local dual-schema llama.cpp branch v13.1.1-ds41f1214@a9333421a (upstream a1\u2026",
+            "ts": "2026-12-15T09:46:12+00:00",
+            "via": "docs(wrapup): final session close-out \u2014 v13.1.1 sealed, ",
+            "window_48h": true
+          },
           {
             "date": "2026-12-14",
             "id": "V14-LEVER-REGISTRY-AND-SPRAWL-GATE-1",
@@ -1721,7 +1730,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 4,
-        "churn_7d": 33,
+        "churn_7d": 32,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1731,11 +1740,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 33,
+          "ticked": 32,
           "transferred_folded": 0
         },
         "closed_48h": 4,
-        "closed_7d": 33,
+        "closed_7d": 32,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 5,
@@ -2088,8 +2097,8 @@
         },
         "closed_48h": 1,
         "closed_7d": 3,
-        "followup_48h": 0,
-        "followup_7d": 0,
+        "followup_48h": 1,
+        "followup_7d": 1,
         "intake_48h": 1,
         "intake_7d": 2,
         "open_followup_backed": 20,
@@ -2123,7 +2132,17 @@
             "window_48h": false
           }
         ],
-        "recent_followups": [],
+        "recent_followups": [
+          {
+            "date": "2026-12-15",
+            "id": "MEMRL-VENN-TOPUP-1",
+            "intakes": [],
+            "title": "[inference] Collect ~150-200 additional strictly-disjoint unseen non-VL non-504 rows onto /mnt/r\u2026",
+            "ts": "2026-12-15T09:46:12+00:00",
+            "via": "docs(wrapup): final session close-out \u2014 v13.1.1 sealed, ",
+            "window_48h": true
+          }
+        ],
         "recent_intakes": [
           {
             "date": "2026-12-13",
@@ -2565,8 +2584,8 @@
         },
         "closed_48h": 2,
         "closed_7d": 3,
-        "followup_48h": 0,
-        "followup_7d": 0,
+        "followup_48h": 1,
+        "followup_7d": 1,
         "intake_48h": 2,
         "intake_7d": 3,
         "open_followup_backed": 35,
@@ -2600,7 +2619,17 @@
             "window_48h": false
           }
         ],
-        "recent_followups": [],
+        "recent_followups": [
+          {
+            "date": "2026-12-15",
+            "id": "TD-SERVER-PRETEMP-GRAMMAR-PROBS-1",
+            "intakes": [],
+            "title": "[non-inference] Add a pre-temperature grammar-masked logit copy + T=1 softmax snapshot in llama.\u2026",
+            "ts": "2026-12-15T09:46:12+00:00",
+            "via": "docs(wrapup): final session close-out \u2014 v13.1.1 sealed, ",
+            "window_48h": true
+          }
+        ],
         "recent_intakes": [
           {
             "date": "2026-12-15",
