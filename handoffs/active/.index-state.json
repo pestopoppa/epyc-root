@@ -28,7 +28,7 @@
       "blocked": 3,
       "handoffs": 9,
       "oldest_advance": "2026-12-08",
-      "open": 222
+      "open": 221
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -1469,7 +1469,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 9,
+        "churn_7d": 8,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1479,11 +1479,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 9,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 9,
+        "closed_7d": 8,
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 2,
@@ -1696,8 +1696,8 @@
     "kv-cache-program.md": {
       "archived_closed": 450,
       "blocked": 1,
-      "closed": 561,
-      "closed_in_file": 111,
+      "closed": 562,
+      "closed_in_file": 112,
       "guarded": 0,
       "inflow": {
         "churn_48h": 4,
@@ -1721,7 +1721,7 @@
         "intake_48h": 5,
         "intake_7d": 11,
         "open_followup_backed": 15,
-        "open_intake_backed": 7,
+        "open_intake_backed": 6,
         "recent_churns": [
           {
             "date": "2026-12-15",
@@ -1865,7 +1865,7 @@
         ]
       },
       "last_advanced": "2026-12-15",
-      "open": 21,
+      "open": 20,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
