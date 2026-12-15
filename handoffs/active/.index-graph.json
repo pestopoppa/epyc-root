@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-15T16:25:50Z",
-  "head_sha": "1ad52cbbd414e4089b9d578cd0e06693e5df75ea",
+  "generated_at": "2026-12-15T16:26:57Z",
+  "head_sha": "c1340d6d4e1eb891cfb61a5c246c318185ef5bec",
   "inflow_summary": {
-    "churn_48h": 45,
-    "churn_7d": 166,
+    "churn_48h": 50,
+    "churn_7d": 171,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 3,
-      "ticked": 42,
+      "ticked": 47,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 9,
-      "ticked": 157,
+      "ticked": 162,
       "transferred_folded": 0
     },
-    "closed_48h": 42,
-    "closed_7d": 157,
+    "closed_48h": 47,
+    "closed_7d": 162,
     "followup_48h": 4,
     "followup_7d": 7,
     "intake_48h": 49,
@@ -525,22 +525,22 @@
       "handoff": "eval-tower-program.md",
       "id": "EVL-14",
       "inflow": {
-        "churn_48h": 4,
-        "churn_7d": 10,
+        "churn_48h": 9,
+        "churn_7d": 15,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 10,
+          "ticked": 15,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
-        "closed_7d": 10,
+        "closed_48h": 9,
+        "closed_7d": 15,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 9,
@@ -548,6 +548,51 @@
         "open_followup_backed": 17,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-15",
+            "dest": null,
+            "id": "GDN-INV-REGRESSION-CORPUS-1",
+            "kind": "ticked",
+            "sha": "c1340d6d4e1eb891cfb61a5c246c318185ef5bec",
+            "text": "[non-inference] Build an offline GDN triangular-inversion and recurrent-state numerical regressi\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-15",
+            "dest": null,
+            "id": "EV-BREGMAN-REF-CALIB-SCREEN-1",
+            "kind": "ticked",
+            "sha": "c1340d6d4e1eb891cfb61a5c246c318185ef5bec",
+            "text": "[non-inference] Port only the sparse CPU Bregman projection and quantized-exact-or-identity depl\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-15",
+            "dest": null,
+            "id": "EV-CELEUS-FINITE-POOL-SHADOW-1",
+            "kind": "ticked",
+            "sha": "c1340d6d4e1eb891cfb61a5c246c318185ef5bec",
+            "text": "[non-inference] Implement an isolated binary finite-pool CELEUS shadow evaluator (repairing zyec\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-15",
+            "dest": null,
+            "id": "EV-JUDGE-YOUDEN-PPI-GATE-1",
+            "kind": "ticked",
+            "sha": "c1340d6d4e1eb891cfb61a5c246c318185ef5bec",
+            "text": "[non-inference] Add a Youden-J gate diagnostic (reporting K=1 and J alongside reported pass rate\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-15",
+            "dest": null,
+            "id": "EV-RLVR-ONESIDED-QPOS-AUDIT-1",
+            "kind": "ticked",
+            "sha": "c1340d6d4e1eb891cfb61a5c246c318185ef5bec",
+            "text": "[non-inference] Adopt one-sided-verifiability framing in AP-27 rlvr_tiers (treating verifier-neg\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-15",
             "dest": null,
@@ -574,51 +619,6 @@
             "sha": "d91421d1e308ba97036869464e37e855d4d68f78",
             "text": "[non-inference] Wire the already-built EV-14b 3-state resolution-band gate (PASS/INCONCLUSIVE_BA\u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-14",
-            "dest": null,
-            "id": "EV-ADAPT-TEST-GAP-1",
-            "kind": "ticked",
-            "sha": "d91421d1e308ba97036869464e37e855d4d68f78",
-            "text": "[non-inference] Extend EVL14's zero-overlap held-out split audit from SkillBank skills to E23 Au\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-13",
-            "dest": null,
-            "id": "EVL-SKILL-TRIGGER-AND-REGRESSION-1",
-            "kind": "ticked",
-            "sha": "e42e328259eec48aca5d0819198647ab16024f26",
-            "text": "[non-inference] Build a skill-trigger eval harness for .claude/skills (starting with research-in\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-11",
-            "dest": null,
-            "id": "EVL14-NOISE-FLOOR-RATCHET-AND-FIRED-DELTAS-1",
-            "kind": "ticked",
-            "sha": "56fdd8e2f23c5056fb8cc2c376fc1ef45ffeba57",
-            "text": "[non-inference] Harden scripts/autopilot/skill_efficacy_paired_ab.py (@963f0f3c) to close its li\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-10",
-            "dest": null,
-            "id": "EVL14-TARGET-GUARD-AND-INFRARSI-GATE-1",
-            "kind": "ticked",
-            "sha": "9480e8c4ffc4f0d54e7236288e3266bb616e4127",
-            "text": "[non-inference] HIGH-PRIORITY BUGFIX: repair the verified EVL-14 EvoSkillQA admission defect in \u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-09",
-            "dest": null,
-            "id": "EVL14-SKILL-REGRESSION-GATE-1",
-            "kind": "ticked",
-            "sha": "0a209f3d81f9c610235a0243cd304c13aec0f527",
-            "text": "[non-inference] Extend scripts/autopilot/skill_efficacy_paired_ab.py with EvoSkillQA's partition\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -2619,20 +2619,20 @@
       "track": "internal kb rag"
     },
     {
-      "actionable_open": 1,
+      "actionable_open": 0,
       "age_days": 7,
       "archived_closed": 102,
       "blocked": 0,
       "blocked_by": [
         "INF-77"
       ],
-      "closed": 116,
-      "closed_in_file": 14,
-      "dispatchable": 16,
+      "closed": 117,
+      "closed_in_file": 15,
+      "dispatchable": 15,
       "domain": "reviewer-control-plane",
       "effective_readiness": "blocked",
       "gate_breakdown": {
-        "actionable": 1,
+        "actionable": 0,
         "dep_blocked": 1,
         "inference_gated": 11,
         "operator_gated": 3
@@ -2661,7 +2661,7 @@
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 1,
-        "open_followup_backed": 13,
+        "open_followup_backed": 12,
         "open_intake_backed": 3,
         "recent_churns": [
           {
@@ -2689,7 +2689,7 @@
       },
       "last_advanced": "2026-12-08",
       "next_action": "Run DS41 GC-1a/2a/3a gates; record HG-4 cadence & LB-6 gate, run HG-8/HG-9 Step 2-3/LB-4",
-      "open": 16,
+      "open": 15,
       "priority": 0.0714,
       "priority_basis": {
         "basis": "T7 non-inference best open item (O): HG-4 \u2014 Escalation-precision human-audit protocol [non-inference]: sampling rate + operator",
@@ -3008,18 +3008,18 @@
       "track": "context folding progressive"
     },
     {
-      "actionable_open": 3,
+      "actionable_open": 2,
       "age_days": 0,
       "archived_closed": 185,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 210,
-      "closed_in_file": 25,
-      "dispatchable": 47,
+      "closed": 211,
+      "closed_in_file": 26,
+      "dispatchable": 46,
       "domain": "routing-and-optimization",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 3,
+        "actionable": 2,
         "dep_blocked": 9,
         "inference_gated": 23,
         "operator_gated": 12
@@ -3048,7 +3048,7 @@
         "followup_7d": 1,
         "intake_48h": 4,
         "intake_7d": 4,
-        "open_followup_backed": 36,
+        "open_followup_backed": 35,
         "open_intake_backed": 11,
         "recent_churns": [
           {
@@ -3131,7 +3131,7 @@
       },
       "last_advanced": "2026-12-15",
       "next_action": "Run URE-1 shadow/URE-3 ablation; finish RTG-RETRAIN-1 (post-EG2); hold RI-10 / activate TD29 post-relaunch",
-      "open": 47,
+      "open": 46,
       "priority": 0.5714,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): URE-2a \u2014 Non-authoritative live cascade shadow. After CJ-16 \u2014 now a LOCAL judge cascade (o",
