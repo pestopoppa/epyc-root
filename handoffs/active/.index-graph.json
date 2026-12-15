@@ -188,15 +188,15 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-15T05:30:10Z",
-  "head_sha": "a088945290c00dfc8ade287edad2ab6cfaa703fb",
+  "generated_at": "2026-12-15T05:59:35Z",
+  "head_sha": "8a765efe219bbe51dc0da1a7b504a2a6d8ad986f",
   "inflow_summary": {
-    "churn_48h": 38,
+    "churn_48h": 39,
     "churn_7d": 197,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 2,
-      "ticked": 36,
+      "ticked": 37,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
@@ -205,7 +205,7 @@
       "ticked": 181,
       "transferred_folded": 6
     },
-    "closed_48h": 36,
+    "closed_48h": 37,
     "closed_7d": 181,
     "followup_48h": 1,
     "followup_7d": 5,
@@ -876,7 +876,7 @@
       "id": "INF-50",
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 20,
+        "churn_7d": 19,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -886,11 +886,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 14,
+          "ticked": 13,
           "transferred_folded": 5
         },
         "closed_48h": 1,
-        "closed_7d": 14,
+        "closed_7d": 13,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 2,
@@ -1449,7 +1449,7 @@
     },
     {
       "actionable_open": 1,
-      "age_days": 4,
+      "age_days": 0,
       "archived_closed": 161,
       "blocked": 0,
       "blocked_by": [],
@@ -1468,22 +1468,22 @@
       "handoff": "cpu-decode-roofline-program.md",
       "id": "INF-70",
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 3,
+        "churn_48h": 1,
+        "churn_7d": 4,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 2,
+        "closed_48h": 1,
+        "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
@@ -1491,6 +1491,15 @@
         "open_followup_backed": 7,
         "open_intake_backed": 0,
         "recent_churns": [
+          {
+            "date": "2026-12-15",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "8a765efe219bbe51dc0da1a7b504a2a6d8ad986f",
+            "text": "\u2605 CLOSE-3 \u2014 ps -p IS NOT A DEATH TEST; CLAUDE.md CURRENTLY SAYS IT IS. Root CLAUDE.md",
+            "window_48h": true
+          },
           {
             "date": "2026-12-11",
             "dest": null,
@@ -1568,7 +1577,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-11",
+      "last_advanced": "2026-12-15",
       "next_action": "C27-r7-cpu-final (d8e3ccea4) PROMOTED in v11 (32a68f07a, 2026-12-03); remaining open boxes are RT-7/post-v11",
       "open": 7,
       "priority": 0.5357,
