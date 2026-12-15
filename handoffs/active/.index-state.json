@@ -118,12 +118,12 @@
       "closed_in_file": 63,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 4,
+        "churn_48h": 3,
         "churn_7d": 6,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -132,11 +132,11 @@
           "ticked": 6,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
+        "closed_48h": 3,
         "closed_7d": 6,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 4,
+        "intake_48h": 3,
         "intake_7d": 6,
         "open_followup_backed": 8,
         "open_intake_backed": 1,
@@ -175,7 +175,7 @@
             "kind": "ticked",
             "sha": "1b5eccc483140476a5bf676eb9f12a92719e851e",
             "text": "[non-inference] Add MOAT wave64 fault-pattern checks (uint32 ballot truncation, over-wide __shfl\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-12",
@@ -232,7 +232,7 @@
             "title": "[non-inference] Add MOAT wave64 fault-pattern checks (uint32 ballot truncation, over-wide __shfl\u2026",
             "ts": "2026-12-13T14:21:31+00:00",
             "via": "research-intake(dec13): Stage 4 \u2014 31 entries (intake-397",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-12",
@@ -267,12 +267,12 @@
       "closed_in_file": 66,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
+        "churn_48h": 0,
         "churn_7d": 1,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -281,11 +281,11 @@
           "ticked": 1,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
+        "closed_48h": 0,
         "closed_7d": 1,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 1,
+        "intake_48h": 0,
         "intake_7d": 1,
         "open_followup_backed": 1,
         "open_intake_backed": 1,
@@ -297,7 +297,7 @@
             "kind": "ticked",
             "sha": "df75d8685c50162391f28bb19fc80faa76fd86b3",
             "text": "[non-inference] Audit v13.1 split-KV flash-attention verify kernels (ggml/src/ggml-cuda/fattn-ti\u2026",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -309,7 +309,7 @@
             "title": "[non-inference] Audit v13.1 split-KV flash-attention verify kernels (ggml/src/ggml-cuda/fattn-ti\u2026",
             "ts": "2026-12-13T14:21:31+00:00",
             "via": "research-intake(dec13): Stage 4 \u2014 31 entries (intake-397",
-            "window_48h": true
+            "window_48h": false
           }
         ]
       },
@@ -843,7 +843,7 @@
         "closed_7d": 4,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 5,
+        "intake_48h": 2,
         "intake_7d": 7,
         "open_followup_backed": 7,
         "open_intake_backed": 0,
@@ -912,7 +912,7 @@
             "title": "[inference] Audit served orchestrator/server sampler chains for top_p/min_p without top_k at V=2\u2026",
             "ts": "2026-12-13T14:21:31+00:00",
             "via": "research-intake(dec13): Stage 4 \u2014 31 entries (intake-397",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-13",
@@ -921,7 +921,7 @@
             "title": "[inference] Inspect Linux GCC/Clang disassembly of v13.1 ggml/src/ggml-cpu/arch/x86/quants.c AVX\u2026",
             "ts": "2026-12-13T14:21:31+00:00",
             "via": "research-intake(dec13): Stage 4 \u2014 31 entries (intake-397",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-13",
@@ -930,7 +930,7 @@
             "title": "[inference] Implement env-gated LLAMA_MOE_TOKEN_ALPHA_KTRAIN token-level routing mass rescale (a\u2026",
             "ts": "2026-12-13T14:21:31+00:00",
             "via": "research-intake(dec13): Stage 4 \u2014 31 entries (intake-397",
-            "window_48h": true
+            "window_48h": false
           }
         ]
       },
@@ -1130,12 +1130,12 @@
       "closed_in_file": 42,
       "guarded": 1,
       "inflow": {
-        "churn_48h": 5,
+        "churn_48h": 4,
         "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1144,11 +1144,11 @@
           "ticked": 10,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
+        "closed_48h": 4,
         "closed_7d": 10,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 5,
+        "intake_48h": 4,
         "intake_7d": 9,
         "open_followup_backed": 17,
         "open_intake_backed": 6,
@@ -1196,7 +1196,7 @@
             "kind": "ticked",
             "sha": "e42e328259eec48aca5d0819198647ab16024f26",
             "text": "[non-inference] Build a skill-trigger eval harness for .claude/skills (starting with research-in\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-11",
@@ -1271,7 +1271,7 @@
             "title": "[non-inference] Build a skill-trigger eval harness for .claude/skills (starting with research-in\u2026",
             "ts": "2026-12-13T14:21:31+00:00",
             "via": "research-intake(dec13): Stage 4 \u2014 31 entries (intake-397",
-            "window_48h": true
+            "window_48h": false
           }
         ]
       },
@@ -1297,12 +1297,12 @@
       "closed_in_file": 84,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 7,
+        "churn_48h": 6,
         "churn_7d": 18,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1311,11 +1311,11 @@
           "ticked": 18,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
+        "closed_48h": 6,
         "closed_7d": 18,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 1,
+        "intake_48h": 0,
         "intake_7d": 5,
         "open_followup_backed": 57,
         "open_intake_backed": 12,
@@ -1381,7 +1381,7 @@
             "kind": "ticked",
             "sha": "febbdfe1b03b27adb15b9189217711ea835a3973",
             "text": "[non-inference] Prototype disposable Linux userns + overlayfs candidate forks (with memfd transi\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-12",
@@ -1402,7 +1402,7 @@
             "title": "[non-inference] Prototype disposable Linux userns + overlayfs candidate forks (with memfd transi\u2026",
             "ts": "2026-12-13T14:21:31+00:00",
             "via": "research-intake(dec13): Stage 4 \u2014 31 entries (intake-397",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-12",
@@ -1486,7 +1486,7 @@
         "closed_7d": 8,
         "followup_48h": 2,
         "followup_7d": 2,
-        "intake_48h": 2,
+        "intake_48h": 0,
         "intake_7d": 8,
         "open_followup_backed": 9,
         "open_intake_backed": 2,
@@ -1592,7 +1592,7 @@
             "title": "[inference] Verify HIP topk-moe fusion still fires on MI210 gfx90a at r==k_train (zero regressio\u2026",
             "ts": "2026-12-13T14:21:31+00:00",
             "via": "research-intake(dec13): Stage 4 \u2014 31 entries (intake-397",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-13",
@@ -1601,7 +1601,7 @@
             "title": "[inference] Port upstream PR #34534 packed table16 lookups to v13.1 ggml/src/ggml-cuda/convert.c\u2026",
             "ts": "2026-12-13T14:21:31+00:00",
             "via": "research-intake(dec13): Stage 4 \u2014 31 entries (intake-397",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-12",
@@ -1700,29 +1700,38 @@
       "closed_in_file": 114,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 31,
+        "churn_48h": 7,
+        "churn_7d": 32,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 31,
+          "ticked": 32,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
-        "closed_7d": 31,
+        "closed_48h": 7,
+        "closed_7d": 32,
         "followup_48h": 0,
         "followup_7d": 2,
-        "intake_48h": 5,
+        "intake_48h": 3,
         "intake_7d": 11,
         "open_followup_backed": 14,
         "open_intake_backed": 5,
         "recent_churns": [
+          {
+            "date": "2026-12-15",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "e7d941b1e55c5ad9d044b6183c1056683b6af109",
+            "text": "M-3b \u2014 resolve depth 4 vs 8 at production context. [non-inference] Let organic depth-4 traffic a\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-15",
             "dest": null,
@@ -1785,15 +1794,6 @@
             "sha": "80a43c30ab860d2905d3540a5b7573b29b1cdabe",
             "text": "HSF-5.P-NEXT \u2014 decide the host KV mirror's fate: investigate the +4.17% decode cost (which copy/\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-12",
-            "dest": null,
-            "id": "KPF-64-SNAPSLOT-COPY",
-            "kind": "ticked",
-            "sha": "d1764eaf6f365d5f6373820250a0ae7358b5cc14",
-            "text": "[inference] Implement the snapshot-slot checkpoint on an experimental branch from C17: when n_rs\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -1851,7 +1851,7 @@
             "title": "[inference] Replay an np=8 shared-system-prompt two-wave workload on v13.1 server-context.cpp co\u2026",
             "ts": "2026-12-13T14:21:31+00:00",
             "via": "research-intake(dec13): Stage 4 \u2014 31 entries (intake-397",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-13",
@@ -1860,7 +1860,7 @@
             "title": "[inference] Port PR #34480 bounded indexer re-pool after sequence remove/copy/restore onto v13.1\u2026",
             "ts": "2026-12-13T14:21:31+00:00",
             "via": "research-intake(dec13): Stage 4 \u2014 31 entries (intake-397",
-            "window_48h": true
+            "window_48h": false
           }
         ]
       },
@@ -1901,7 +1901,7 @@
         "closed_7d": 11,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 4,
+        "intake_48h": 3,
         "intake_7d": 9,
         "open_followup_backed": 25,
         "open_intake_backed": 3,
@@ -2015,7 +2015,7 @@
             "title": "[inference] Build an independent FP64 RoPE phase/rotation oracle at d1M and d2M, port PR #34498 \u2026",
             "ts": "2026-12-13T14:21:31+00:00",
             "via": "research-intake(dec13): Stage 4 \u2014 31 entries (intake-397",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-12",
@@ -2049,12 +2049,12 @@
       "closed_in_file": 22,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
+        "churn_48h": 0,
         "churn_7d": 3,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2063,11 +2063,11 @@
           "ticked": 3,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
+        "closed_48h": 0,
         "closed_7d": 3,
         "followup_48h": 1,
         "followup_7d": 1,
-        "intake_48h": 1,
+        "intake_48h": 0,
         "intake_7d": 2,
         "open_followup_backed": 20,
         "open_intake_backed": 6,
@@ -2079,7 +2079,7 @@
             "kind": "ticked",
             "sha": "cbc5e224c75e763a1b5e9cb3c7cbb2a648a7af60",
             "text": "[non-inference] Add an offline BM25F field-weighting arm (weighting aliases/title/answers above \u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-10",
@@ -2119,7 +2119,7 @@
             "title": "[non-inference] Add an offline BM25F field-weighting arm (weighting aliases/title/answers above \u2026",
             "ts": "2026-12-13T14:21:31+00:00",
             "via": "research-intake(dec13): Stage 4 \u2014 31 entries (intake-397",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-10",
@@ -2628,7 +2628,7 @@
         "closed_7d": 9,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 7,
+        "intake_48h": 6,
         "intake_7d": 12,
         "open_followup_backed": 6,
         "open_intake_backed": 2,
