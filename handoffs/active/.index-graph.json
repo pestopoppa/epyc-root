@@ -188,11 +188,11 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-15T09:01:19Z",
-  "head_sha": "f1c21f41257c1f5f8a96c835142b3b792b9550dd",
+  "generated_at": "2026-12-15T09:30:44Z",
+  "head_sha": "b992f25f662221f682c51a33fad397f8c2e90e12",
   "inflow_summary": {
     "churn_48h": 48,
-    "churn_7d": 205,
+    "churn_7d": 201,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 2,
@@ -201,12 +201,12 @@
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
-      "removed_declined": 10,
-      "ticked": 189,
+      "removed_declined": 9,
+      "ticked": 186,
       "transferred_folded": 6
     },
     "closed_48h": 46,
-    "closed_7d": 189,
+    "closed_7d": 186,
     "followup_48h": 1,
     "followup_7d": 5,
     "intake_48h": 42,
@@ -1264,7 +1264,7 @@
       "id": "INF-65",
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 12,
+        "churn_7d": 11,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1274,11 +1274,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 12,
+          "ticked": 11,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 12,
+        "closed_7d": 11,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 2,
@@ -1465,7 +1465,7 @@
       "id": "INF-70",
       "inflow": {
         "churn_48h": 2,
-        "churn_7d": 5,
+        "churn_7d": 4,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1474,7 +1474,7 @@
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 1,
+          "removed_declined": 0,
           "ticked": 4,
           "transferred_folded": 0
         },
@@ -1521,15 +1521,6 @@
             "kind": "ticked",
             "sha": "ef06109d620a0388bd9043f36be08ef8f4207e91",
             "text": "[inference] Post-v12 only (after fdfabc802 v12 promotion): benchmark existing OPT-229 (GGML_CPU_\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "3104cddbb5dd9ce0799b902b3bc29331fe2771bf",
-            "text": "D6 \u2014 the 796 small dense gemvs run at 40% of read bandwidth while the one big gemv runs at 94%.",
             "window_48h": false
           }
         ],
@@ -1626,7 +1617,7 @@
       "id": "INF-77",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 6,
+        "churn_7d": 5,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1636,11 +1627,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 6,
+        "closed_7d": 5,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -1691,15 +1682,6 @@
             "kind": "ticked",
             "sha": "198937c110d8531132697d74e5de3d520693a319",
             "text": "[inference] Add a CPU idle-gap control and host-device sync-overhead timing break-out to C24-MOE\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": "DS41-W-53",
-            "kind": "ticked",
-            "sha": "d43b0232678a062fe8e8d292c5e1b0f6243eb2ce",
-            "text": "DS41-T4 \u2014 **MTP exact rollback/replay**: forced rejection at every draft position; all",
             "window_48h": false
           }
         ],
@@ -2138,7 +2120,7 @@
       "id": "INF-82",
       "inflow": {
         "churn_48h": 4,
-        "churn_7d": 7,
+        "churn_7d": 6,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2148,11 +2130,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "closed_48h": 4,
-        "closed_7d": 7,
+        "closed_7d": 6,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
@@ -2212,15 +2194,6 @@
             "kind": "ticked",
             "sha": "56fdd8e2f23c5056fb8cc2c376fc1ef45ffeba57",
             "text": "[non-inference] Run an offline contract audit of retained AKX receipts and extend CPU/HIP canary\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "49c75029e9f615e1310ea6c1e2b07f643ad90510",
-            "text": "AKX-ALL-5 (C1): DS41 restore-identity gate. [inference] state_write/read exist for the dsv4 cach\u2026",
             "window_48h": false
           }
         ],
