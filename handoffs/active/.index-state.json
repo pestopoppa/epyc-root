@@ -16,7 +16,7 @@
       "blocked": 1,
       "handoffs": 3,
       "oldest_advance": "2026-12-07",
-      "open": 81
+      "open": 76
     },
     "reviewer-control-plane-index.md": {
       "blocked": 0,
@@ -687,22 +687,22 @@
       "closed_in_file": 20,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 3,
+        "churn_48h": 2,
+        "churn_7d": 4,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 2,
+        "closed_48h": 1,
+        "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -710,6 +710,15 @@
         "open_followup_backed": 22,
         "open_intake_backed": 11,
         "recent_churns": [
+          {
+            "date": "2026-12-15",
+            "dest": null,
+            "id": "CTX-CORVUS-FILE-REGISTRY-1",
+            "kind": "ticked",
+            "sha": "1ad52cbbd414e4089b9d578cd0e06693e5df75ea",
+            "text": "[non-inference] Prototype an opt-in CORVUS synchronized live-file registry for the coding harnes\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-15",
             "dest": null,
@@ -1135,8 +1144,8 @@
     "eval-tower-program.md": {
       "archived_closed": 240,
       "blocked": 0,
-      "closed": 282,
-      "closed_in_file": 42,
+      "closed": 287,
+      "closed_in_file": 47,
       "guarded": 1,
       "inflow": {
         "churn_48h": 4,
@@ -1159,8 +1168,8 @@
         "followup_7d": 0,
         "intake_48h": 9,
         "intake_7d": 14,
-        "open_followup_backed": 21,
-        "open_intake_backed": 7,
+        "open_followup_backed": 17,
+        "open_intake_backed": 6,
         "recent_churns": [
           {
             "date": "2026-12-15",
@@ -1287,7 +1296,7 @@
         ]
       },
       "last_advanced": "2026-12-15",
-      "open": 27,
+      "open": 22,
       "owner_index": "research-evaluation-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2530,22 +2539,22 @@
       "closed_in_file": 25,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 2,
+        "churn_48h": 3,
+        "churn_7d": 3,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 2,
+        "closed_48h": 3,
+        "closed_7d": 3,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 4,
@@ -2553,6 +2562,15 @@
         "open_followup_backed": 36,
         "open_intake_backed": 11,
         "recent_churns": [
+          {
+            "date": "2026-12-15",
+            "dest": null,
+            "id": "HARNESS-KSTABLE-EARLY-STOP-1",
+            "kind": "ticked",
+            "sha": "1ad52cbbd414e4089b9d578cd0e06693e5df75ea",
+            "text": "[non-inference] Implement an offline K-Stable answer early-stop rule (halting once the same extr\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-15",
             "dest": null,

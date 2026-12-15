@@ -179,11 +179,6 @@
       "kind": "ref",
       "to": "RTG-02",
       "weight": 3
-    },
-    {
-      "from": "INF-65",
-      "kind": "box_gate",
-      "to": "EVL-14"
     }
   ],
   "effective_readiness_values": {
@@ -193,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-15T16:24:56Z",
-  "head_sha": "bd2ffd9be235a466a1168bcde8ddf573321d179e",
+  "generated_at": "2026-12-15T16:25:50Z",
+  "head_sha": "1ad52cbbd414e4089b9d578cd0e06693e5df75ea",
   "inflow_summary": {
-    "churn_48h": 43,
-    "churn_7d": 164,
+    "churn_48h": 45,
+    "churn_7d": 166,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 3,
-      "ticked": 40,
+      "ticked": 42,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 9,
-      "ticked": 155,
+      "ticked": 157,
       "transferred_folded": 0
     },
-    "closed_48h": 40,
-    "closed_7d": 155,
+    "closed_48h": 42,
+    "closed_7d": 157,
     "followup_48h": 4,
     "followup_7d": 7,
     "intake_48h": 49,
@@ -510,21 +505,21 @@
       "track": "episodic memory integrity"
     },
     {
-      "actionable_open": 11,
+      "actionable_open": 7,
       "age_days": 0,
       "archived_closed": 240,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 282,
-      "closed_in_file": 42,
-      "dispatchable": 27,
+      "closed": 287,
+      "closed_in_file": 47,
+      "dispatchable": 22,
       "domain": "research-evaluation",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 11,
+        "actionable": 7,
         "dep_blocked": 7,
         "inference_gated": 4,
-        "operator_gated": 6
+        "operator_gated": 5
       },
       "guarded": 1,
       "handoff": "eval-tower-program.md",
@@ -550,8 +545,8 @@
         "followup_7d": 0,
         "intake_48h": 9,
         "intake_7d": 14,
-        "open_followup_backed": 21,
-        "open_intake_backed": 7,
+        "open_followup_backed": 17,
+        "open_intake_backed": 6,
         "recent_churns": [
           {
             "date": "2026-12-15",
@@ -679,7 +674,7 @@
       },
       "last_advanced": "2026-12-15",
       "next_action": "Run EV-JUDGE-FPR-1 & EV-4b/EV-25 on stack-up; close AEI-AP-RERUN-ARM",
-      "open": 28,
+      "open": 23,
       "priority": 0.2143,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): EV-9 frontier-tier candidate \u2014 FrontierCS (arXiv 2512.15699). EV-9 records production suit",
@@ -1260,8 +1255,8 @@
       "effective_readiness": "actionable",
       "gate_breakdown": {
         "actionable": 1,
-        "dep_blocked": 5,
-        "inference_gated": 2,
+        "dep_blocked": 4,
+        "inference_gated": 3,
         "operator_gated": 4
       },
       "guarded": 0,
@@ -2901,22 +2896,22 @@
       "handoff": "context-and-token-economy.md",
       "id": "RTG-08",
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 3,
+        "churn_48h": 2,
+        "churn_7d": 4,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 2,
+        "closed_48h": 1,
+        "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -2924,6 +2919,15 @@
         "open_followup_backed": 22,
         "open_intake_backed": 11,
         "recent_churns": [
+          {
+            "date": "2026-12-15",
+            "dest": null,
+            "id": "CTX-CORVUS-FILE-REGISTRY-1",
+            "kind": "ticked",
+            "sha": "1ad52cbbd414e4089b9d578cd0e06693e5df75ea",
+            "text": "[non-inference] Prototype an opt-in CORVUS synchronized live-file registry for the coding harnes\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-15",
             "dest": null,
@@ -3024,22 +3028,22 @@
       "handoff": "routing-program.md",
       "id": "RTG-09",
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 2,
+        "churn_48h": 3,
+        "churn_7d": 3,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 2,
+        "closed_48h": 3,
+        "closed_7d": 3,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 4,
@@ -3047,6 +3051,15 @@
         "open_followup_backed": 36,
         "open_intake_backed": 11,
         "recent_churns": [
+          {
+            "date": "2026-12-15",
+            "dest": null,
+            "id": "HARNESS-KSTABLE-EARLY-STOP-1",
+            "kind": "ticked",
+            "sha": "1ad52cbbd414e4089b9d578cd0e06693e5df75ea",
+            "text": "[non-inference] Implement an offline K-Stable answer early-stop rule (halting once the same extr\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-15",
             "dest": null,
