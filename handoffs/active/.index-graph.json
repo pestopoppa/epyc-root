@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-15T05:15:47Z",
-  "head_sha": "d51f6975498eaef8cb115c73d4c57d75b425d2b3",
+  "generated_at": "2026-12-15T05:30:10Z",
+  "head_sha": "a088945290c00dfc8ade287edad2ab6cfaa703fb",
   "inflow_summary": {
-    "churn_48h": 37,
-    "churn_7d": 196,
+    "churn_48h": 38,
+    "churn_7d": 197,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 2,
-      "ticked": 35,
+      "ticked": 36,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 10,
-      "ticked": 180,
+      "ticked": 181,
       "transferred_folded": 6
     },
-    "closed_48h": 35,
-    "closed_7d": 180,
+    "closed_48h": 36,
+    "closed_7d": 181,
     "followup_48h": 1,
     "followup_7d": 5,
     "intake_48h": 28,
@@ -1453,16 +1453,16 @@
       "archived_closed": 161,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 215,
-      "closed_in_file": 54,
-      "dispatchable": 8,
+      "closed": 216,
+      "closed_in_file": 55,
+      "dispatchable": 7,
       "domain": "inference-research",
       "effective_readiness": "actionable",
       "gate_breakdown": {
         "actionable": 1,
         "dep_blocked": 0,
         "inference_gated": 5,
-        "operator_gated": 2
+        "operator_gated": 1
       },
       "guarded": 0,
       "handoff": "cpu-decode-roofline-program.md",
@@ -1488,7 +1488,7 @@
         "followup_7d": 0,
         "intake_48h": 4,
         "intake_7d": 6,
-        "open_followup_backed": 8,
+        "open_followup_backed": 7,
         "open_intake_backed": 0,
         "recent_churns": [
           {
@@ -1570,7 +1570,7 @@
       },
       "last_advanced": "2026-12-11",
       "next_action": "C27-r7-cpu-final (d8e3ccea4) PROMOTED in v11 (32a68f07a, 2026-12-03); remaining open boxes are RT-7/post-v11",
-      "open": 8,
+      "open": 7,
       "priority": 0.5357,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): PROD-3 \u2014 promote a CHAMPION artifact and retire the anchor (this is what remains of OP-37)",
@@ -2984,22 +2984,22 @@
       "handoff": "routing-program.md",
       "id": "RTG-09",
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 2,
+        "churn_48h": 2,
+        "churn_7d": 3,
         "churn_breakdown_48h": {
-          "completed_archive": 0,
-          "removed_declined": 0,
-          "ticked": 1,
-          "transferred_folded": 0
-        },
-        "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
           "ticked": 2,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 2,
+        "churn_breakdown_7d": {
+          "completed_archive": 0,
+          "removed_declined": 0,
+          "ticked": 3,
+          "transferred_folded": 0
+        },
+        "closed_48h": 2,
+        "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -3007,6 +3007,15 @@
         "open_followup_backed": 33,
         "open_intake_backed": 11,
         "recent_churns": [
+          {
+            "date": "2026-12-15",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "6c20a6878d6de227be2e668d6f9077a92cf42cdc",
+            "text": "TD-30e \u2014 ONE ratification package for the coherence instrument eras (operator signs; agents prep\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-15",
             "dest": null,

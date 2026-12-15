@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-03",
-      "open": 155
+      "open": 154
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -832,8 +832,8 @@
     "cpu-decode-roofline-program.md": {
       "archived_closed": 161,
       "blocked": 0,
-      "closed": 215,
-      "closed_in_file": 54,
+      "closed": 216,
+      "closed_in_file": 55,
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
@@ -856,7 +856,7 @@
         "followup_7d": 0,
         "intake_48h": 4,
         "intake_7d": 6,
-        "open_followup_backed": 8,
+        "open_followup_backed": 7,
         "open_intake_backed": 0,
         "recent_churns": [
           {
@@ -937,7 +937,7 @@
         ]
       },
       "last_advanced": "2026-12-11",
-      "open": 8,
+      "open": 7,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2549,22 +2549,22 @@
       "closed_in_file": 24,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 2,
+        "churn_48h": 2,
+        "churn_7d": 3,
         "churn_breakdown_48h": {
-          "completed_archive": 0,
-          "removed_declined": 0,
-          "ticked": 1,
-          "transferred_folded": 0
-        },
-        "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
           "ticked": 2,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 2,
+        "churn_breakdown_7d": {
+          "completed_archive": 0,
+          "removed_declined": 0,
+          "ticked": 3,
+          "transferred_folded": 0
+        },
+        "closed_48h": 2,
+        "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -2572,6 +2572,15 @@
         "open_followup_backed": 33,
         "open_intake_backed": 11,
         "recent_churns": [
+          {
+            "date": "2026-12-15",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "6c20a6878d6de227be2e668d6f9077a92cf42cdc",
+            "text": "TD-30e \u2014 ONE ratification package for the coherence instrument eras (operator signs; agents prep\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-15",
             "dest": null,

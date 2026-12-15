@@ -276,7 +276,7 @@ Ratios (all **recipe-to-recipe, not knob-controlled**; `bin-r1 10303 vs ef81196d
       · class: non-inference
       · section: CLOSE-1..CLOSE-11 — derived actionables filed at the 2026-09-08 CLOSE-OUT wrap-up
   - 2026-12-01 (Checkpoint #41 CLOSED — `epyc-inference-research` `35c4cbf6e`, `repos/epyc-inference-research/data/c26-campaign-20261130/CLOSE2-CLOSE3-WRAP6.json`): Landed all 3 structural guards in `scripts/utils/vacuous_instrument_guards.py`, wired `scripts/utils/foreign_load.py` (`CPU-occupancy-only` scope) and `scripts/kernel_rnd/fold_gate/fold_gate.py` (`INVALID` on 0 inspected libs), and added `tests/test_close2_vacuous_instrument_guards.py` (`16/16` unit/mutation tests, `56/56` combined suite PASS, `0` ruff).
-- [ ] **★ CLOSE-3 — `ps -p` IS NOT A DEATH TEST; `CLAUDE.md` CURRENTLY SAYS IT IS.** Root `CLAUDE.md`
+- [x] **★ CLOSE-3 —** ✓ 2026-12-15 RATIFIED (`epyc-root@a08894529`, CLAUDE.md:88 `/proc/<pid>`) [no-belief: operator-decision] — `ps -p` IS NOT A DEATH TEST; `CLAUDE.md` CURRENTLY SAYS IT IS.** Root `CLAUDE.md`
       → *Process Management* instructs "after killing a process, **verify it is dead (`ps -p <pid>`)**".
       Measured 2026-09-08: `ps -p` reported **four live processes dead**. **`/proc/<pid>` existence is
       authoritative.** This is a governance-file correction, not a campaign note — route it, do not
