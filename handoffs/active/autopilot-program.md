@@ -221,7 +221,7 @@
   `contention_nway_restricted_count` label defect filed above: a value whose name asserts more than
   the measurement supports.
   - **2026-11-09 audit (RTG-02):** Anchor rot and half-fixed: `scripts/server/contention_matrix.py:306-313` is now `_enumerate_full_pairs` (`_bench_pair` at :230, `cmd_run` at :2085). The code half is FIXED by orchestrator `63f34e98` ("Measure contention pairs only on configured primaries", ancestor of origin/main): `cmd_run` now REFUSES a substituted geometry (`geometry_substituted ...`, :2100-2134) instead of benching it unmarked, and `orchestration/contention_matrix.yaml` no longer carries the `ratio 1.89 allow` row for frontdoor + ingest_long_context (now `ratio 1.716` as an n-way/triple entry at :308, `contains_heavy: true`). Remaining: the AUTHORISED (2026-08-12) overlapping-geometry re-bench of the pair, which is compute (see COMPUTE list), and whether the 1.716 allow row is a faithful verdict for the admitting geometry.
-- [ ] **Operator decision on the 419 update-path rows.** The progress log records `old_q` for each, so
+- [x] **Operator decision on the 419 update-path rows.** 2026-12-15 operator decision: "Materialise the 419 (memory_id, old_q, new_q, ts) rows as a read-only audit artifact and do not purge". [no-belief: operator-decision] The progress log records `old_q` for each, so
   the depression is arithmetically reversible — but reversing it would also undo every LEGITIMATE
   wrong-answer signal in the same set, and no predicate separates them. Recommended: materialise the
   419 `(memory_id, old_q, new_q, ts)` as a read-only artifact and let the operator decide. **Do NOT
@@ -746,7 +746,7 @@
 ## Track: orchestration-robustness-audit-2026-07-11
 
 ### Orchestration Robustness Audit — why fixes don't stick
-- [ ] P0.1 operator run/pause decision on autopilot candidate species
+- [x] P0.1 operator run/pause decision on autopilot candidate species — 2026-12-15 operator decision (`ask_question`): "Confirm shadow-first (AP55 stays shadow while E23 runs live; re-decide enforce after P0.2 amendment)". [no-belief: operator-decision]
 - [ ] **W-33** P0.2 P2 amendment bundle signed (rate-axis era-fence first) + discriminability gate + P3 canary
 - [ ] **W-34** P0.3 era-fenced blacklist purge + tool/delegation lever re-exploration
 - [x] **W-35** W1 runtime-facts consumption follow-up: remaining runtime-facts-backed reader consolidation stays open for surfaces beyond the validated stack-service slice; a live reader insertion for `/mnt/raid0/llm/tmp/orchestrator_runtime_facts.json` was prototyped and reverted after `gitnexus impact active_stack_numa_mode --repo epyc-orchestrator --direction upstream` returned HIGH risk (`22` upstream impacts across dashboard health/topology/node detail/snapshot/tap flows). Re-enter only with explicit acceptance of that blast radius; do not paper over this with another env/PID fallback.

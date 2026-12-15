@@ -281,6 +281,7 @@ Ratios (all **recipe-to-recipe, not knob-controlled**; `bin-r1 10303 vs ef81196d
       Measured 2026-09-08: `ps -p` reported **four live processes dead**. **`/proc/<pid>` existence is
       authoritative.** This is a governance-file correction, not a campaign note — route it, do not
       leave it here. Pairs with CLOSE-2.
+      - 2026-12-15: Operator approved ratifying `proposed/close3_claude_md_proc_pid.patch` as written (human-only apply pending operator shell run). Stays `[ ]` until the operator executes ratify on `CLAUDE.md`.
       · section: CLOSE-1..CLOSE-11 — derived actionables filed at the 2026-09-08 CLOSE-OUT wrap-up
   - 2026-12-01 (Checkpoint #41 partial — `epyc-root` `7f1e1c9cb`, `repos/epyc-inference-research/data/c26-campaign-20261130/CLOSE2-CLOSE3-WRAP6.json`): Prepared AUD-15-ready proposal patch [`proposed/close3_claude_md_proc_pid.patch`](../../proposed/close3_claude_md_proc_pid.patch) (`CLAUDE.md` is `human_only_paths.yaml` protected); box stays `[ ]` OPEN pending operator ratification.
 - [x] **CLOSE-6 — SYNC-16 WAS NOT REACHED BY RETEST-1.** Its partial-selection top-k is a real

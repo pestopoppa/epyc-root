@@ -188,24 +188,24 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-15T04:43:10Z",
-  "head_sha": "f3176f1764fefe126e119c97c1293848600825fc",
+  "generated_at": "2026-12-15T05:09:09Z",
+  "head_sha": "4901a1bb93b59c2791f0ac961d78bd2a27c60eff",
   "inflow_summary": {
-    "churn_48h": 35,
-    "churn_7d": 196,
+    "churn_48h": 37,
+    "churn_7d": 197,
     "churn_breakdown_48h": {
       "completed_archive": 0,
-      "removed_declined": 1,
-      "ticked": 34,
+      "removed_declined": 2,
+      "ticked": 35,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
-      "removed_declined": 9,
+      "removed_declined": 10,
       "ticked": 181,
       "transferred_folded": 6
     },
-    "closed_48h": 34,
+    "closed_48h": 35,
     "closed_7d": 181,
     "followup_48h": 1,
     "followup_7d": 5,
@@ -2124,7 +2124,7 @@
       "id": "INF-82",
       "inflow": {
         "churn_48h": 2,
-        "churn_7d": 6,
+        "churn_7d": 5,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2134,11 +2134,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "closed_48h": 2,
-        "closed_7d": 6,
+        "closed_7d": 5,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -2189,15 +2189,6 @@
             "kind": "ticked",
             "sha": "49c75029e9f615e1310ea6c1e2b07f643ad90510",
             "text": "AKX-ALL-5 (C1): DS41 restore-identity gate. [inference] state_write/read exist for the dsv4 cach\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "746eede50d67a39633ad34aa2fe2307e3ba05c58",
-            "text": "AKX-ALL-31.QDEC \u2014 Exhaustive code-space decode check per served quant type (intake-2555#record).\u2026",
             "window_48h": false
           }
         ],
@@ -2714,44 +2705,62 @@
       "archived_closed": 314,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 351,
-      "closed_in_file": 37,
-      "dispatchable": 56,
+      "closed": 353,
+      "closed_in_file": 39,
+      "dispatchable": 54,
       "domain": "routing-and-optimization",
       "effective_readiness": "actionable",
       "gate_breakdown": {
         "actionable": 10,
         "dep_blocked": 11,
         "inference_gated": 11,
-        "operator_gated": 25
+        "operator_gated": 23
       },
       "guarded": 0,
       "handoff": "autopilot-program.md",
       "id": "RTG-02",
       "inflow": {
-        "churn_48h": 12,
-        "churn_7d": 18,
+        "churn_48h": 14,
+        "churn_7d": 20,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 1,
-          "ticked": 11,
+          "removed_declined": 2,
+          "ticked": 12,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 2,
-          "ticked": 16,
+          "removed_declined": 3,
+          "ticked": 17,
           "transferred_folded": 0
         },
-        "closed_48h": 11,
-        "closed_7d": 16,
+        "closed_48h": 12,
+        "closed_7d": 17,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
         "intake_7d": 2,
-        "open_followup_backed": 47,
+        "open_followup_backed": 45,
         "open_intake_backed": 10,
         "recent_churns": [
+          {
+            "date": "2026-12-15",
+            "dest": null,
+            "id": null,
+            "kind": "removed_declined",
+            "sha": "4901a1bb93b59c2791f0ac961d78bd2a27c60eff",
+            "text": "Operator decision on the 419 update-path rows. The progress log records old_q for each, so",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-15",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "4901a1bb93b59c2791f0ac961d78bd2a27c60eff",
+            "text": "P0.1 operator run/pause decision on autopilot candidate species",
+            "window_48h": true
+          },
           {
             "date": "2026-12-15",
             "dest": null,
@@ -2805,24 +2814,6 @@
             "sha": "2bc75175baeadfb21e55bc7387e0d646481312f9",
             "text": "Orchestrator API reload ownership per CLAUDE.md; orchestrator at current main, loop-safety C1-C3\u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-15",
-            "dest": null,
-            "id": "W-22",
-            "kind": "ticked",
-            "sha": "2bc75175baeadfb21e55bc7387e0d646481312f9",
-            "text": "Stale journal tail row 1505 \"(killed)\" / trial counter state (`autopilot_state.json`) checked be\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-15",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "2bc75175baeadfb21e55bc7387e0d646481312f9",
-            "text": "Behaviour change to ratify or reverse: operator applies can no longer be run from a",
-            "window_48h": true
           }
         ],
         "recent_followups": [],
@@ -2849,7 +2840,7 @@
       },
       "last_advanced": "2026-12-15",
       "next_action": "Carry the model-keyed preservation decision into the v11 qualification package.",
-      "open": 57,
+      "open": 55,
       "priority": 0.2857,
       "priority_basis": {
         "basis": "T7 non-inference best open item (I): AP-29b \u2014 Compare correctness-first LEXICOGRAPHIC selection against the scalarized cost-awa",
