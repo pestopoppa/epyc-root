@@ -85,7 +85,7 @@ Promotion itself is the operator's call.
 
 **Processes.**
 - Kill only PIDs you captured yourself. **NEVER `pkill`/`pgrep` on a name pattern** — this is a shared host.
-- After killing, verify it is dead (`ps -p <pid>`); escalate SIGTERM → SIGKILL; report success only then.
+- After killing, verify it is dead (`test ! -d /proc/<pid>` — authoritative; `ps -p` has documented false negatives); escalate SIGTERM → SIGKILL; report success only then.
 - Before calling a fix deployed, check the running process is not stale (`ps -o lstart` vs file mtimes).
 - **A path or directory name does not identify the binary in it.** Before reasoning from a build artifact,
   prove its contents: bind it to a source commit or build manifest, or find a fix-specific symbol
