@@ -80,3 +80,7 @@
 ## NeurIPS 2026 Box 2/5 Closed: `HARNESS-INTERWHEN-VERIFY-MONITOR-1` (`epyc-orchestrator@dc80c6e5`, `EIR@c23bd7ce8`)
 - Added default-OFF `src/api/routes/chat_pipeline/verify_monitor.py` + 2-line `@monitor_stream` hook in `stream_adapter.py` + `scripts/benchmark/eval_interwhen_verify_monitor.py` (`24/24` pytest passed, ruff clean).
 - Receipt `data/neurips26/harness_interwhen_verify_monitor_20261215.json`: 20-repeat AA-repeat replay identical, `0.0%` FP, p50/p95 monitor overhead `0.017/0.021 ms`, scripted pass@1 `37.5% -> 100%` (default-OFF parity proven; zero `:8000` reload during Wave 18).
+
+## NeurIPS 2026 Boxes Closed: `HARNESS-KSTABLE-EARLY-STOP-1` (`f7918ffa`) & `CTX-CORVUS-FILE-REGISTRY-1` (`f73a13ba`)
+- **`HARNESS-KSTABLE-EARLY-STOP-1`** (`epyc-orchestrator@f7918ffa`, `EIR@38636a361`, `4/4` pytest + ruff): Real persisted logs (`n=31`) yield **`CONDITIONAL`** (`k=3` saves `21.4%` est tokens at `-6.45 pp` accuracy -> live flag held OFF); structured frozen corpus (`n=10`) `k=4` saves `11.7%` at `0.0 pp` (`GO`).
+- **`CTX-CORVUS-FILE-REGISTRY-1`** (`epyc-orchestrator@f73a13ba`, `EIR@12f32aeff`, `212/212` pytest + ruff): Opt-in default-OFF `CorvusFileRegistry` hooked into `src/prompt_builders/builder.py` (suffix-pinned with `_stable_prefix=True`); 3-arm paired replay yields **`GO`** (`-87.98%` input tokens, `0` stale-read/edit defects, `0` boundary violations / `20/20` refusals, `80.09%` KV prefix hit vs `79.20%` folding).
