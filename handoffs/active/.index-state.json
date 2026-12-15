@@ -28,7 +28,7 @@
       "blocked": 3,
       "handoffs": 9,
       "oldest_advance": "2026-12-08",
-      "open": 221
+      "open": 220
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -310,8 +310,8 @@
     "autopilot-program.md": {
       "archived_closed": 314,
       "blocked": 1,
-      "closed": 353,
-      "closed_in_file": 39,
+      "closed": 354,
+      "closed_in_file": 40,
       "guarded": 0,
       "inflow": {
         "churn_48h": 14,
@@ -334,7 +334,7 @@
         "followup_7d": 0,
         "intake_48h": 2,
         "intake_7d": 2,
-        "open_followup_backed": 45,
+        "open_followup_backed": 44,
         "open_intake_backed": 10,
         "recent_churns": [
           {
@@ -433,7 +433,7 @@
         ]
       },
       "last_advanced": "2026-12-15",
-      "open": 54,
+      "open": 53,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -441,7 +441,7 @@
         "evidence": null
       },
       "refused": {
-        "418": "operator"
+        "419": "operator"
       },
       "row_id": "RTG-02",
       "state": "active",

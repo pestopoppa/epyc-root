@@ -188,8 +188,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-15T06:06:17Z",
-  "head_sha": "a276b49f2e3246341829ed5f1baf7600ad658e2a",
+  "generated_at": "2026-12-15T06:07:23Z",
+  "head_sha": "39b09142eac82292d7886849d5ce44310fd51097",
   "inflow_summary": {
     "churn_48h": 39,
     "churn_7d": 197,
@@ -2714,14 +2714,14 @@
       "archived_closed": 314,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 353,
-      "closed_in_file": 39,
-      "dispatchable": 54,
+      "closed": 354,
+      "closed_in_file": 40,
+      "dispatchable": 53,
       "domain": "routing-and-optimization",
       "effective_readiness": "actionable",
       "gate_breakdown": {
         "actionable": 10,
-        "dep_blocked": 11,
+        "dep_blocked": 10,
         "inference_gated": 11,
         "operator_gated": 23
       },
@@ -2749,7 +2749,7 @@
         "followup_7d": 0,
         "intake_48h": 2,
         "intake_7d": 2,
-        "open_followup_backed": 45,
+        "open_followup_backed": 44,
         "open_intake_backed": 10,
         "recent_churns": [
           {
@@ -2849,7 +2849,7 @@
       },
       "last_advanced": "2026-12-15",
       "next_action": "Carry the model-keyed preservation decision into the v11 qualification package.",
-      "open": 55,
+      "open": 54,
       "priority": 0.2857,
       "priority_basis": {
         "basis": "T7 non-inference best open item (I): AP-29b \u2014 Compare correctness-first LEXICOGRAPHIC selection against the scalarized cost-awa",
