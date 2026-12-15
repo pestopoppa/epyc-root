@@ -1,14 +1,14 @@
 """Original terminal producer reports age without impersonating lost live work."""
 import json
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 
 from dashboard import campaign_status, loop_status
 from tests.test_dashboard_runtime_js import _page_js, _run
-from tests.test_dashboard_serial_loop import producer as producer
-from tests.test_dashboard_serial_loop import sources as sources
+from tests.test_dashboard_serial_loop import producer as producer  # noqa: PLC0414  (pytest fixture re-export)
+from tests.test_dashboard_serial_loop import sources as sources  # noqa: PLC0414  (pytest fixture re-export)
 
 
 @pytest.mark.parametrize("state", ["complete", "failed"])
@@ -56,7 +56,7 @@ def test_running_and_invalid_clock_keep_original_heartbeat_rules(tmp_path, age, 
     root.mkdir()
     now = time.time()
     body = {"schema": loop_status.STATUS_SCHEMA, "state": state,
-            "generated_at": datetime.fromtimestamp(now - age, timezone.utc).isoformat(),
+            "generated_at": datetime.fromtimestamp(now - age, UTC).isoformat(),
             "stale_after_s": 180, "step": "[lane0] measuring A/B on the device"}
     (root / "loop-status.json").write_text(json.dumps(body))
     wire, _ = loop_status.snapshot(root, now=now)
@@ -90,4 +90,5 @@ def test_completed_child_does_not_make_running_router_terminal(sources, tmp_path
     assert rendered["text_by_id"]["freshtxt"].startswith("fresh")
     assert rendered["text_by_id"]["hdr-state"] == "running"
     assert rendered["text_by_id"]["hdr-step"] == "Run complete — final report"
-    assert "RUNNING" in rendered["by_id"]["serial"]
+    assert "Legacy serial loop feed retired" in rendered["by_id"]["serial"]
+    assert "RUNNING" not in rendered["by_id"]["serial"]

@@ -63,9 +63,10 @@ function chooseGpu(d){render(d);document.getElementById("serial-retained-target"
         view = _run(page, wire, tmp_path, [name])
         assert view["threw"] == []
         assert "1 / 1" in view["by_id"]["ident"]
-        assert "synthetic-" + target in view["by_id"]["recent"]
+        assert "Legacy serial loop feed retired" in view["by_id"]["recent"]
+        assert "synthetic-" + target not in view["by_id"]["recent"]
         assert "Retained target result" in view["text_by_id"]["hdr-step"]
-        assert "not current activity" in view["by_id"]["serial"]
+        assert "Legacy serial loop feed retired" in view["by_id"]["serial"]
         assert view["by_id"]["trajectory"] and view["by_id"]["know"]
         assert view["text_by_id"]["hdr-state"] == "complete"
 
@@ -83,7 +84,8 @@ function chooseGpu(d){render(d);document.getElementById("serial-retained-target"
     assert absent["summary"]["iterations_completed"] == 1
     assert absent["detail"] is None and "absent" in absent["error"]
     view = _run(page, absent_wire, tmp_path, ["chooseCpu"])
-    assert view["threw"] == [] and "Retained detail unavailable" in view["by_id"]["serial"]
+    assert view["threw"] == [] and "Legacy serial loop feed retired" in view["by_id"]["serial"]
+    assert "Retained detail unavailable" not in view["by_id"]["serial"]
     assert "1 / 1" not in view["by_id"]["ident"]
     assert view["by_id"]["trajectory"] and view["by_id"]["know"]
     cpu_status.write_text(original)

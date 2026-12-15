@@ -76,9 +76,11 @@ def _rewrite(path, change):
     change(body)
     path.write_text(json.dumps(body))
 
+RETIRED = "Legacy serial loop feed retired"  # dashboard/static/loop.html renderLoopRetirement
+
 
 def test_original_writer_reader_page_keeps_canonical_history(sources, tmp_path):
-    canonical, router, child, _active, _routing = sources
+    canonical, router, _child, _active, _routing = sources
     baseline = loop_status.snapshot(canonical)[0]
     wire = loop_status.snapshot()[0]
     assert wire["serial"]["child"]["joined"]
@@ -91,13 +93,15 @@ def test_original_writer_reader_page_keeps_canonical_history(sources, tmp_path):
     rendered = _run(_page_js(), wire, tmp_path, ["render"])
     assert rendered["threw"] == []
     assert "1 / 3" in rendered["by_id"]["ident"]
-    assert "Routing cursor 0" in rendered["by_id"]["serial"]
-    assert str(child) in rendered["by_id"]["serial"]
+    # Sandbox-sourced status: the serial feed is retired, never drawn as current.
+    assert RETIRED in rendered["by_id"]["serial"]
+    assert "Routing cursor 0" not in rendered["by_id"]["serial"]
     assert str(canonical) in rendered["by_id"]["ident"]
     assert rendered["by_id"]["trajectory"] and rendered["by_id"]["know"]
     assert str(router) == wire["store_root"]
     wire["serial"]["routing"]["stop_requested"] = True
     stopping = _run(_page_js(), wire, tmp_path, ["renderSerial"])
+    # renderSerial itself is not retired; only render()'s page-level feed is.
     assert "STOP REQUESTED" in stopping["by_id"]["serial"]
 
 
@@ -169,7 +173,8 @@ def test_older_or_foreign_child_is_not_current(sources, tmp_path, changed):
     assert wire["serial"]["child"]["loop"] is None
     rendered = _run(_page_js(), wire, tmp_path, ["render"])
     assert rendered["threw"] == []
-    assert "No joined current-child details" in rendered["by_id"]["serial"]
+    assert RETIRED in rendered["by_id"]["serial"]
+    assert "No joined current-child details" not in rendered["by_id"]["serial"]
     assert "1 / 3" not in rendered["by_id"]["ident"]
 
 

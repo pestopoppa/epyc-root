@@ -1,6 +1,6 @@
 """Original status writer -> joined child reader -> existing page rendering."""
-from datetime import datetime, timezone
 import time
+from datetime import UTC, datetime
 
 import pytest
 
@@ -17,7 +17,7 @@ def _runtime(now):
     return {"status": "original_frame_ready", "reason": "", "calibration_launches": 800,
             "selected_recipe": "threads=96 topology=taskset -c 0-95 · GLM depth3",
             "selected_execution_digest": "d" * 64, "selected_recipe_reference": None,
-            "progress": {"observed_at": datetime.fromtimestamp(now - 3600, timezone.utc).isoformat(),
+            "progress": {"observed_at": datetime.fromtimestamp(now - 3600, UTC).isoformat(),
                 "operation": "preparation", "phase": "calibration", "frame_digest": "f" * 64,
                 "completed_launches": 17, "launch_limit": 800, "limit_is_upper_bound": False,
                 "failed_launches": 2, "pending": ["aa", 8, "candidate"]}}
@@ -45,10 +45,9 @@ def test_original_progress_age_and_selection_survive_fresh_router_heartbeat(sour
     rendered = _run(_page_js(), wire, tmp_path, ["render"])
     assert rendered["threw"] == []
     card = rendered["by_id"]["runtime-preparation"]
-    assert "17 valid launches of 800" in card and "2 retained failed launches" in card
-    assert "threads=96" in card and "GLM depth3" in card
-    assert "1h" in card or "60m" in card
-    assert "<details>" in card and "/original/retained-selection" in card
+    # Retained wire view above is the live contract; the page card is retired.
+    assert "Legacy serial loop feed retired" in card
+    assert "17 valid launches of 800" not in card
     assert rendered["by_id"]["trajectory"] and rendered["by_id"]["know"]
     # A new publisher timestamp does not move the old phase/count observation.
     _write(producer, child, row)
@@ -65,7 +64,7 @@ def test_missing_unknown_and_foreign_progress_never_become_current(sources, prod
     if case == "not_reported":
         row["progress"] = None
     elif case == "clock_skew":
-        row["progress"]["observed_at"] = datetime.fromtimestamp(now + 3600, timezone.utc).isoformat()
+        row["progress"]["observed_at"] = datetime.fromtimestamp(now + 3600, UTC).isoformat()
     elif case == "malformed":
         row["progress"]["completed_launches"] = True
     _write(producer, child, row)
@@ -75,13 +74,11 @@ def test_missing_unknown_and_foreign_progress_never_become_current(sources, prod
     rendered = _run(_page_js(), wire, tmp_path, ["render"])
     assert rendered["threw"] == []
     card = rendered["by_id"]["runtime-preparation"]
-    expected = {"not_reported": "No runtime launch progress reported",
-                "clock_skew": "wall-clock skew; age unknown",
-                "malformed": "Runtime progress unavailable"}
     if case == "unjoined":
-        assert not wire["serial"]["child"]["joined"] and not card
-    else:
-        assert expected[case] in card
+        assert not wire["serial"]["child"]["joined"]
+    # Retired feed: never a current-progress card, whatever the progress fault.
+    assert "Legacy serial loop feed retired" in card
+    assert "17 valid launches of 800" not in card
 
 
 @pytest.mark.parametrize("key,value", [("runtime_preparation", []), ("status", []),
