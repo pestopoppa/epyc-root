@@ -705,8 +705,8 @@
         "closed_7d": 2,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 0,
-        "intake_7d": 2,
+        "intake_48h": 1,
+        "intake_7d": 3,
         "open_followup_backed": 23,
         "open_intake_backed": 11,
         "recent_churns": [
@@ -740,6 +740,15 @@
         ],
         "recent_followups": [],
         "recent_intakes": [
+          {
+            "date": "2026-12-15",
+            "id": "CTX-CORVUS-FILE-REGISTRY-1",
+            "intakes": [],
+            "title": "[non-inference] Prototype an opt-in CORVUS synchronized live-file registry for the coding harnes\u2026",
+            "ts": "2026-12-15T16:14:55+00:00",
+            "via": "research-intake: NeurIPS 2026 Tier-S + Tier-A batch (int",
+            "window_48h": true
+          },
           {
             "date": "2026-12-10",
             "id": "CM-PREFIX-FREEZE-AND-AUTHORITY-AUDIT-1",
@@ -1148,8 +1157,8 @@
         "closed_7d": 10,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 4,
-        "intake_7d": 9,
+        "intake_48h": 9,
+        "intake_7d": 14,
         "open_followup_backed": 21,
         "open_intake_backed": 7,
         "recent_churns": [
@@ -1230,48 +1239,50 @@
         "recent_intakes": [
           {
             "date": "2026-12-15",
-            "id": "EVL14-JUDGE-REPEAT-AND-KSHIFT-1",
+            "id": "GDN-INV-REGRESSION-CORPUS-1",
             "intakes": [],
-            "title": "[non-inference] Upgrade scripts/eval/judge_validity_gate.py with mandatory identical-repeat (AA)\u2026",
-            "ts": "2026-12-15T08:30:11+00:00",
-            "via": "research-intake: Dec 15 brief (intake-4042..4085, 14 box",
+            "title": "[non-inference] Build an offline GDN triangular-inversion and recurrent-state numerical regressi\u2026",
+            "ts": "2026-12-15T16:14:55+00:00",
+            "via": "research-intake: NeurIPS 2026 Tier-S + Tier-A batch (int",
             "window_48h": true
           },
           {
             "date": "2026-12-15",
-            "id": "CJ-16-CORRELATED-ERROR-AND-AUROC-GATE-1",
+            "id": "EV-BREGMAN-REF-CALIB-SCREEN-1",
             "intakes": [],
-            "title": "[non-inference] Extend judge_redundancy.py (CJ-16/URE-2a) and ev16_rubric_judge_validity.py (EV-\u2026",
-            "ts": "2026-12-15T08:30:11+00:00",
-            "via": "research-intake: Dec 15 brief (intake-4042..4085, 14 box",
+            "title": "[non-inference] Port only the sparse CPU Bregman projection and quantized-exact-or-identity depl\u2026",
+            "ts": "2026-12-15T16:14:55+00:00",
+            "via": "research-intake: NeurIPS 2026 Tier-S + Tier-A batch (int",
             "window_48h": true
           },
           {
-            "date": "2026-12-14",
-            "id": "EV14-WIRE-INVALIDATE-1",
+            "date": "2026-12-15",
+            "id": "EV-CELEUS-FINITE-POOL-SHADOW-1",
             "intakes": [],
-            "title": "[non-inference] Wire the already-built EV-14b 3-state resolution-band gate (PASS/INCONCLUSIVE_BA\u2026",
-            "ts": "2026-12-14T10:23:13+00:00",
-            "via": "research-intake: Dec 14 brief (intake-4008..4041, 14 box",
+            "title": "[non-inference] Implement an isolated binary finite-pool CELEUS shadow evaluator (repairing zyec\u2026",
+            "ts": "2026-12-15T16:14:55+00:00",
+            "via": "research-intake: NeurIPS 2026 Tier-S + Tier-A batch (int",
             "window_48h": true
           },
           {
-            "date": "2026-12-14",
-            "id": "EV-ADAPT-TEST-GAP-1",
+            "date": "2026-12-15",
+            "id": "EV-JUDGE-YOUDEN-PPI-GATE-1",
             "intakes": [],
-            "title": "[non-inference] Extend EVL14's zero-overlap held-out split audit from SkillBank skills to E23 Au\u2026",
-            "ts": "2026-12-14T10:23:13+00:00",
-            "via": "research-intake: Dec 14 brief (intake-4008..4041, 14 box",
+            "title": "[non-inference] Add a Youden-J gate diagnostic (reporting K=1 and J alongside reported pass rate\u2026",
+            "ts": "2026-12-15T16:14:55+00:00",
+            "via": "research-intake: NeurIPS 2026 Tier-S + Tier-A batch (int",
             "window_48h": true
           },
           {
-            "date": "2026-12-13",
-            "id": "EVL-SKILL-TRIGGER-AND-REGRESSION-1",
-            "intakes": [],
-            "title": "[non-inference] Build a skill-trigger eval harness for .claude/skills (starting with research-in\u2026",
-            "ts": "2026-12-13T14:21:31+00:00",
-            "via": "research-intake(dec13): Stage 4 \u2014 31 entries (intake-397",
-            "window_48h": false
+            "date": "2026-12-15",
+            "id": "EV-RLVR-ONESIDED-QPOS-AUDIT-1",
+            "intakes": [
+              "intake-4118"
+            ],
+            "title": "[non-inference] Adopt one-sided-verifiability framing in AP-27 rlvr_tiers (treating verifier-neg\u2026",
+            "ts": "2026-12-15T16:14:55+00:00",
+            "via": "research-intake: NeurIPS 2026 Tier-S + Tier-A batch (int",
+            "window_48h": true
           }
         ]
       },
@@ -1315,8 +1326,8 @@
         "closed_7d": 18,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 0,
-        "intake_7d": 5,
+        "intake_48h": 1,
+        "intake_7d": 6,
         "open_followup_backed": 58,
         "open_intake_backed": 12,
         "recent_churns": [
@@ -1396,6 +1407,15 @@
         "recent_followups": [],
         "recent_intakes": [
           {
+            "date": "2026-12-15",
+            "id": "HARNESS-INTERWHEN-VERIFY-MONITOR-1",
+            "intakes": [],
+            "title": "[non-inference] Port microsoft/interwhen's VerifyMonitor pattern (step_extractor / verify / fix)\u2026",
+            "ts": "2026-12-15T16:14:55+00:00",
+            "via": "research-intake: NeurIPS 2026 Tier-S + Tier-A batch (int",
+            "window_48h": true
+          },
+          {
             "date": "2026-12-13",
             "id": "HARNESS-COW-SANDBOX-FORK-1",
             "intakes": [],
@@ -1432,15 +1452,6 @@
             "title": "[non-inference] Run a deterministic unit probe on broker_v6.py:1197 (communicate()) with a shell\u2026",
             "ts": "2026-12-10T19:08:53+00:00",
             "via": "research(intake): Dec 10 morning brief Stages 1-4 (intak",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-09",
-            "id": "HARNESS-LOWBIT-TRACE-CENSUS-1",
-            "intakes": [],
-            "title": "[non-inference] Run a zero-decode offline census over archived Qwen4-35B-A3B (Q4_K_M vs Q8_0) an\u2026",
-            "ts": "2026-12-09T10:13:27+00:00",
-            "via": "handoffs(intake): Dec 9 morning brief Stage 4 filing (12",
             "window_48h": false
           }
         ]
@@ -1486,8 +1497,8 @@
         "closed_7d": 7,
         "followup_48h": 2,
         "followup_7d": 2,
-        "intake_48h": 0,
-        "intake_7d": 8,
+        "intake_48h": 1,
+        "intake_7d": 9,
         "open_followup_backed": 10,
         "open_intake_backed": 2,
         "recent_churns": [
@@ -1577,6 +1588,15 @@
         ],
         "recent_intakes": [
           {
+            "date": "2026-12-15",
+            "id": "GDN-MXR-PREFILL-INV-1",
+            "intakes": [],
+            "title": "[inference] Profile live v13.1 GDN prefill triangular-inversion dispatch on MI210, then compare \u2026",
+            "ts": "2026-12-15T16:14:55+00:00",
+            "via": "research-intake: NeurIPS 2026 Tier-S + Tier-A batch (int",
+            "window_48h": true
+          },
+          {
             "date": "2026-12-13",
             "id": "MOE-TOKEN-ALPHA-MI210-FUSION-SCREEN-1",
             "intakes": [],
@@ -1613,15 +1633,6 @@
             "title": "[inference] Run a two-part 2x MI210 multi-GPU measurement gate on s1-v13-candidate (3443d45ce): \u2026",
             "ts": "2026-12-12T11:01:08+00:00",
             "via": "research(intake): Dec 12 morning brief Stage 4 (intake-3",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-11",
-            "id": "QSA-TOPK-ORDER-REPEAT-1",
-            "intakes": [],
-            "title": "[inference] On MI210 (v12 fdfabc802 and s1-v13-unified), run 5 identical greedy requests (200 to\u2026",
-            "ts": "2026-12-11T15:46:02+00:00",
-            "via": "research(intake): Dec 11 morning brief Stages 1-4 (intak",
             "window_48h": false
           }
         ]
@@ -1892,8 +1903,8 @@
         "closed_7d": 10,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 3,
-        "intake_7d": 9,
+        "intake_48h": 5,
+        "intake_7d": 11,
         "open_followup_backed": 27,
         "open_intake_backed": 3,
         "recent_churns": [
@@ -1973,6 +1984,24 @@
         "recent_followups": [],
         "recent_intakes": [
           {
+            "date": "2026-12-15",
+            "id": "LSA-COVERAGE-PROXY-SCREEN-1",
+            "intakes": [],
+            "title": "[non-inference] Run an offline CPU screen on captured LSA-CPU (Qwen3.8-27B, 32K/64K) and QSA ind\u2026",
+            "ts": "2026-12-15T16:14:55+00:00",
+            "via": "research-intake: NeurIPS 2026 Tier-S + Tier-A batch (int",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-15",
+            "id": "LSA-CPU-COVERAGE-GATE-1",
+            "intakes": [],
+            "title": "[inference] If LSA-COVERAGE-PROXY-SCREEN-1 clears GO, add a default-OFF per-head coverage gate t\u2026",
+            "ts": "2026-12-15T16:14:55+00:00",
+            "via": "research-intake: NeurIPS 2026 Tier-S + Tier-A batch (int",
+            "window_48h": true
+          },
+          {
             "date": "2026-12-14",
             "id": "QSA-GVR-TOPK-1",
             "intakes": [],
@@ -1998,26 +2027,6 @@
             "ts": "2026-12-14T10:23:13+00:00",
             "via": "research-intake: Dec 14 brief (intake-4008..4041, 14 box",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-13",
-            "id": "ROPE-1M-PHASE-PRECISION-1",
-            "intakes": [],
-            "title": "[inference] Build an independent FP64 RoPE phase/rotation oracle at d1M and d2M, port PR #34498 \u2026",
-            "ts": "2026-12-13T14:21:31+00:00",
-            "via": "research-intake(dec13): Stage 4 \u2014 31 entries (intake-397",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-12",
-            "id": "QSA-1M-CEILING-AND-CLOCK-REPLAY-1",
-            "intakes": [
-              "intake-3908"
-            ],
-            "title": "[inference] Two-stage INF-59 long-context KV residency gate on post-v13 production quant Qwen4-3\u2026",
-            "ts": "2026-12-12T11:01:08+00:00",
-            "via": "research(intake): Dec 12 morning brief Stage 4 (intake-3",
-            "window_48h": false
           }
         ]
       },
@@ -2292,7 +2301,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 10,
+        "churn_7d": 9,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2302,15 +2311,15 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 10,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 10,
+        "closed_7d": 9,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 0,
-        "intake_7d": 4,
+        "intake_48h": 5,
+        "intake_7d": 9,
         "open_followup_backed": 8,
         "open_intake_backed": 3,
         "recent_churns": [
@@ -2390,46 +2399,49 @@
         "recent_followups": [],
         "recent_intakes": [
           {
-            "date": "2026-12-12",
-            "id": "LAMQ-QWEN4-EXPERT-ALLOC-AUDIT-1",
-            "intakes": [
-              "intake-3965",
-              "intake-3919"
-            ],
-            "title": "[non-inference] Audit LookAtMyQuant v4 8-octile live-routing RCO allocation (intake-3919, 3920, \u2026",
-            "ts": "2026-12-12T11:01:08+00:00",
-            "via": "research(intake): Dec 12 morning brief Stage 4 (intake-3",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-12",
-            "id": "ROTLUT-GFX90A-ZEN5-MATH-SCREEN-1",
-            "intakes": [
-              "intake-3966",
-              "intake-3910"
-            ],
-            "title": "[non-inference] Run an offline CPU-first feasibility screen of rot-lut4+6 (intake-3910, 3911, 39\u2026",
-            "ts": "2026-12-12T11:01:08+00:00",
-            "via": "research(intake): Dec 12 morning brief Stage 4 (intake-3",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-10",
-            "id": "IQ-PAIR1-TRELLIS-AND-ENTROPY-AUDIT-1",
+            "date": "2026-12-15",
+            "id": "QUANT-ALPHAQ-HTSR-PRIOR-1",
             "intakes": [],
-            "title": "[non-inference] Run (a) an offline entropy-slack audit of our deployed Q8_0, Q4_K_M, and IQ4_XS \u2026",
-            "ts": "2026-12-10T19:08:53+00:00",
-            "via": "research(intake): Dec 10 morning brief Stages 1-4 (intak",
-            "window_48h": false
+            "title": "[non-inference] Compute offline HT-SR PL_Alpha_Hill (FARMS 256x256 SVD on EPYC CPU) over Qwen3.6\u2026",
+            "ts": "2026-12-15T16:14:55+00:00",
+            "via": "research-intake: NeurIPS 2026 Tier-S + Tier-A batch (int",
+            "window_48h": true
           },
           {
-            "date": "2026-12-09",
-            "id": "HIP-IQ-EXACT-AND-SIGNED-Q8-GUARD-1",
+            "date": "2026-12-15",
+            "id": "QUANT-ALPHAQ-MOE-MAP-1",
             "intakes": [],
-            "title": "[non-inference] Port PR #34170's MUL_MAT_IQ_EXACT regression test (adapted to our test-backend-o\u2026",
-            "ts": "2026-12-09T10:13:27+00:00",
-            "via": "handoffs(intake): Dec 9 morning brief Stage 4 filing (12",
-            "window_48h": false
+            "title": "[inference] Emit a calibration-free llama-quantize --tensor-type override map (IQ2_XXS..IQ4_XS p\u2026",
+            "ts": "2026-12-15T16:14:55+00:00",
+            "via": "research-intake: NeurIPS 2026 Tier-S + Tier-A batch (int",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-15",
+            "id": "QUANT-LLVQ-SPHERICAL-GPTQ-1",
+            "intakes": [],
+            "title": "[non-inference] Isolate LLVQ's Spherical GPTQ norm-reset error feedback in an offline 2-BPW abla\u2026",
+            "ts": "2026-12-15T16:14:55+00:00",
+            "via": "research-intake: NeurIPS 2026 Tier-S + Tier-A batch (int",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-15",
+            "id": "QUANT-LLVQ-CODEC-AND-GEMV-1",
+            "intakes": [],
+            "title": "[inference] Specify a standalone 24-dim Leech Lattice VQ (LLVQ) CPU reference codec and effectiv\u2026",
+            "ts": "2026-12-15T16:14:55+00:00",
+            "via": "research-intake: NeurIPS 2026 Tier-S + Tier-A batch (int",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-15",
+            "id": "MOE-DUME-UPCYCLE-AND-UNLEARN-1",
+            "intakes": [],
+            "title": "[inference] Run a bounded DUME closed-form ridge MoE upcycling screen on compatible Llama3-3B do\u2026",
+            "ts": "2026-12-15T16:14:55+00:00",
+            "via": "research-intake: NeurIPS 2026 Tier-S + Tier-A batch (int",
+            "window_48h": true
           }
         ]
       },
@@ -2470,8 +2482,8 @@
         "closed_7d": 0,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 0,
-        "intake_7d": 0,
+        "intake_48h": 1,
+        "intake_7d": 1,
         "open_followup_backed": 13,
         "open_intake_backed": 3,
         "recent_churns": [
@@ -2486,7 +2498,17 @@
           }
         ],
         "recent_followups": [],
-        "recent_intakes": []
+        "recent_intakes": [
+          {
+            "date": "2026-12-15",
+            "id": "RCP-CONFORMAL-ERROR-SPAN-1",
+            "intakes": [],
+            "title": "[non-inference] Offline calibrate and evaluate the MIT-licensed conformal-agent-error-attributio\u2026",
+            "ts": "2026-12-15T16:14:55+00:00",
+            "via": "research-intake: NeurIPS 2026 Tier-S + Tier-A batch (int",
+            "window_48h": true
+          }
+        ]
       },
       "last_advanced": "2026-12-08",
       "needs_owner": 15,
@@ -2526,8 +2548,8 @@
         "closed_7d": 2,
         "followup_48h": 1,
         "followup_7d": 1,
-        "intake_48h": 2,
-        "intake_7d": 2,
+        "intake_48h": 4,
+        "intake_7d": 4,
         "open_followup_backed": 37,
         "open_intake_backed": 11,
         "recent_churns": [
@@ -2562,6 +2584,24 @@
           }
         ],
         "recent_intakes": [
+          {
+            "date": "2026-12-15",
+            "id": "HARNESS-KSTABLE-EARLY-STOP-1",
+            "intakes": [],
+            "title": "[non-inference] Implement an offline K-Stable answer early-stop rule (halting once the same extr\u2026",
+            "ts": "2026-12-15T16:14:55+00:00",
+            "via": "research-intake: NeurIPS 2026 Tier-S + Tier-A batch (int",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-15",
+            "id": "ROUTE-PANDORA-VOI-REPLAY-1",
+            "intakes": [],
+            "title": "[non-inference] Offline-replay Pandora's Router as a Value-of-Information (VoI) gate over our li\u2026",
+            "ts": "2026-12-15T16:14:55+00:00",
+            "via": "research-intake: NeurIPS 2026 Tier-S + Tier-A batch (int",
+            "window_48h": true
+          },
           {
             "date": "2026-12-15",
             "id": "TD-ORDER-AUDIT-AND-REV-BENCH-1",
@@ -2619,8 +2659,8 @@
         "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 6,
-        "intake_7d": 12,
+        "intake_48h": 8,
+        "intake_7d": 14,
         "open_followup_backed": 8,
         "open_intake_backed": 2,
         "recent_churns": [
@@ -2701,6 +2741,24 @@
         "recent_intakes": [
           {
             "date": "2026-12-15",
+            "id": "GDN-KVBUFFER-VERIFY-AND-FOLD-1",
+            "intakes": [],
+            "title": "[inference] Prototype KVBuffer accepted-prefix GDN factor-buffer verification (alpha/key/delta b\u2026",
+            "ts": "2026-12-15T16:14:55+00:00",
+            "via": "research-intake: NeurIPS 2026 Tier-S + Tier-A batch (int",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-15",
+            "id": "SPEC-INSTEP-HETERO-FFN-1",
+            "intakes": [],
+            "title": "[inference] Audit pinned amd/AMD-PACE STeP code and license, build an isolated EPYC+MI210 FFN-pr\u2026",
+            "ts": "2026-12-15T16:14:55+00:00",
+            "via": "research-intake: NeurIPS 2026 Tier-S + Tier-A batch (int",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-15",
             "id": "SOLOSPEC-LOCAL-PROTO-27B-1",
             "intakes": [],
             "title": "[inference] Convert already-released nvidia/Qwen3.8-27B-SoloSpec (r=128 LoRA + LiteTree head) to\u2026",
@@ -2722,24 +2780,6 @@
             "id": "DF2-GRAPH-DIRECT-CAPTURE-1",
             "intakes": [],
             "title": "[inference] Port upstream PR #34702's replay-threshold direct graph capture (skip eager run when\u2026",
-            "ts": "2026-12-15T08:30:11+00:00",
-            "via": "research-intake: Dec 15 brief (intake-4042..4085, 14 box",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-15",
-            "id": "DF2-SKIP-ANCHOR-LMHEAD-1",
-            "intakes": [],
-            "title": "[inference] Cherry-pick PR #34734 skipping the unused anchor token lm_head projection in v13.1 D\u2026",
-            "ts": "2026-12-15T08:30:11+00:00",
-            "via": "research-intake: Dec 15 brief (intake-4042..4085, 14 box",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-15",
-            "id": "DTREE-UNIFIED-GRAPH-AND-TOPK-D2H-1",
-            "intakes": [],
-            "title": "[inference] Unify full-width chain and tree target-graph reuse in v13.1 AK-DTREE-2 (src/llama-gr\u2026",
             "ts": "2026-12-15T08:30:11+00:00",
             "via": "research-intake: Dec 15 brief (intake-4042..4085, 14 box",
             "window_48h": true
@@ -2783,8 +2823,8 @@
         "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 0,
-        "intake_7d": 2,
+        "intake_48h": 1,
+        "intake_7d": 3,
         "open_followup_backed": 27,
         "open_intake_backed": 11,
         "recent_churns": [
@@ -2864,6 +2904,15 @@
         "recent_followups": [],
         "recent_intakes": [
           {
+            "date": "2026-12-15",
+            "id": "VLM-TWINPRUNE-EVAL-AND-QVID-1",
+            "intakes": [],
+            "title": "[inference] Land TwinPrune's paired full-sequence VLM KV-eviction evaluation protocol (no-evicti\u2026",
+            "ts": "2026-12-15T16:14:55+00:00",
+            "via": "research-intake: NeurIPS 2026 Tier-S + Tier-A batch (int",
+            "window_48h": true
+          },
+          {
             "date": "2026-12-12",
             "id": "SPEECH-GPU1-PLACEMENT-SLO-CHECK-1",
             "intakes": [
@@ -2910,12 +2959,12 @@
       "closed_in_file": 24,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 2,
+        "churn_48h": 0,
         "churn_7d": 6,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2924,7 +2973,7 @@
           "ticked": 6,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
+        "closed_48h": 0,
         "closed_7d": 6,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -2940,7 +2989,7 @@
             "kind": "ticked",
             "sha": "7223a9c0d41b92339e4d4df5233ba68c96a9f530",
             "text": "SEC-EXEC-POST-d \u2014 Live proofs after the operator's API reload (orchestrator_stack.py reload orch\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-13",
@@ -2949,7 +2998,7 @@
             "kind": "ticked",
             "sha": "7223a9c0d41b92339e4d4df5233ba68c96a9f530",
             "text": "SEC-EXEC-POST-e2 \u2014 Step 2: web_fetch_guard ON. Same one-line override, apply at the operator's n\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-13",

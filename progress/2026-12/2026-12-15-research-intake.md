@@ -38,3 +38,11 @@
   - **P8 (Tier A — One-Sided RLVR Calibration):** `EV-RLVR-ONESIDED-QPOS-AUDIT-1` (`eval-tower-program.md`).
   - **P9 (Tier A — Multimodal Pruning):** `VLM-TWINPRUNE-EVAL-AND-QVID-1` (`speech-and-multimodal.md`).
 - **Monitors (`M1`–`M5`, zero checkboxes):** `KVBuffer` KV-only mixed scheduling, `UniPrefill`, `CompactAttention` (`M1`); `Grid Games` offline `QUANT-ROT-1` probe (`M2`); Venn Bregman transfer, non-binary `CELEUS`, `FAQ`, `LACE`, `CITE` (`M3`); `interwhen` policy autoformalization & `LYNX` (`M4`); `NOPO` RL comparator & `RELEX` SVD diagnostic (`M5`, `0` G4-h). Deep dives: `research/deep-dives/intake-20261215-neurips26/`.
+
+## Final Session Wrap-Up — NeurIPS 2026 Tier-S + Tier-A (2026-12-15T16:20Z)
+- **Landed Commit:** `epyc-root@67ff1b5b0` (`39` entries `intake-4086..4124`, `21` boxes + compiled briefs, `230/230` anchors verified, SC76 `0` contradictions, `0` Colab G4-h; `:8100` refreshed).
+- **Live Dispatch Coordination (Zero Wave-18 Interference):**
+  - `S0` (`e1122313`, cores `20-31`): `5` immediate orchestrator/routing/harness/context/reviewer `[non-inference]` boxes (`ROUTE-PANDORA-VOI-REPLAY-1`, `HARNESS-KSTABLE-EARLY-STOP-1`, `HARNESS-INTERWHEN-VERIFY-MONITOR-1`, `CTX-CORVUS-FILE-REGISTRY-1`, `RCP-CONFORMAL-ERROR-SPAN-1`).
+  - `S3` (`b705f07d`, cores `16-19`): `5` Eval-Tower `[non-inference]` boxes (`EV-CELEUS-FINITE-POOL-SHADOW-1`, `EV-BREGMAN-REF-CALIB-SCREEN-1`, `EV-JUDGE-YOUDEN-PPI-GATE-1`, `EV-RLVR-ONESIDED-QPOS-AUDIT-1`, `GDN-INV-REGRESSION-CORPUS-1`) + `3` offline CPU-screen `[non-inference]` boxes unblocking v14 S1/S2 (`LSA-COVERAGE-PROXY-SCREEN-1`, `QUANT-ALPHAQ-HTSR-PRIOR-1`, `QUANT-LLVQ-SPHERICAL-GPTQ-1`).
+  - `S1` (`1ac1c2e2`) & `S2` (`3b463a5a`, ACK'd, `0%` CPU during Wave 18): `8 [inference]` boxes queued cleanly for post-Wave-18 / v14 sprint.
+- **Hygiene:** Purged `/mnt/raid0/llm/tmp/neurips2026` staging cache and all isolated intake/wrap-up worktrees.
