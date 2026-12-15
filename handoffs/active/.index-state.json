@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-03",
-      "open": 163
+      "open": 161
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -114,8 +114,8 @@
     "autokernel-akx-program.md": {
       "archived_closed": 153,
       "blocked": 0,
-      "closed": 214,
-      "closed_in_file": 61,
+      "closed": 215,
+      "closed_in_file": 62,
       "guarded": 0,
       "inflow": {
         "churn_48h": 2,
@@ -138,7 +138,7 @@
         "followup_7d": 0,
         "intake_48h": 4,
         "intake_7d": 6,
-        "open_followup_backed": 10,
+        "open_followup_backed": 9,
         "open_intake_backed": 1,
         "recent_churns": [
           {
@@ -194,7 +194,7 @@
             "id": "RUNBOOK-CANARY-AND-ABBA-AUDIT-1",
             "intakes": [],
             "title": "[non-inference] Audit Kernel Performance Runbook v1.1 and AutoKernel preflight against cuda-xray\u2026",
-            "ts": "2026-12-15T08:29:48+00:00",
+            "ts": "2026-12-15T08:30:11+00:00",
             "via": "research-intake: Dec 15 brief (intake-4042..4085, 14 box",
             "window_48h": true
           },
@@ -203,7 +203,7 @@
             "id": "MEGAVERIFY-HIP-CONTRACTS-1",
             "intakes": [],
             "title": "[non-inference] Build an offline vector-clock HIP synchronization contract test module covering \u2026",
-            "ts": "2026-12-15T08:29:48+00:00",
+            "ts": "2026-12-15T08:30:11+00:00",
             "via": "research-intake: Dec 15 brief (intake-4042..4085, 14 box",
             "window_48h": true
           },
@@ -240,7 +240,7 @@
         ]
       },
       "last_advanced": "2026-12-14",
-      "open": 11,
+      "open": 10,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -426,7 +426,7 @@
             "id": "AP-FORENSICS-V2-SCORED-SPLIT-1",
             "intakes": [],
             "title": "[non-inference] Upgrade E23 scripts/autopilot/failure_forensics.py with 5 zero-LLM traj-analyser\u2026",
-            "ts": "2026-12-15T08:29:48+00:00",
+            "ts": "2026-12-15T08:30:11+00:00",
             "via": "research-intake: Dec 15 brief (intake-4042..4085, 14 box",
             "window_48h": true
           },
@@ -623,7 +623,7 @@
     },
     "colab-training-program.md": {
       "blocked": 0,
-      "closed": 2,
+      "closed": 3,
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
@@ -646,7 +646,7 @@
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 4,
-        "open_followup_backed": 6,
+        "open_followup_backed": 5,
         "open_intake_backed": 2,
         "recent_churns": [
           {
@@ -675,7 +675,7 @@
             "id": "COLAB-SELECTOR-LITETREE-HYGIENE-1",
             "intakes": [],
             "title": "[non-inference] Fold NVIDIA Model-Optimizer PR #3714's training hygiene (SWA from epoch 2, split\u2026",
-            "ts": "2026-12-15T08:29:48+00:00",
+            "ts": "2026-12-15T08:30:11+00:00",
             "via": "research-intake: Dec 15 brief (intake-4042..4085, 14 box",
             "window_48h": true
           },
@@ -715,7 +715,7 @@
         ]
       },
       "last_advanced": "2026-12-12",
-      "open": 8,
+      "open": 7,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -930,7 +930,7 @@
             "id": "MTP-MOE-PLACEMENT-AUDIT-1",
             "intakes": [],
             "title": "[inference] Audit effective MoE expert (-ncmoe) and MTP drafter device placement across epyc-orc\u2026",
-            "ts": "2026-12-15T08:29:48+00:00",
+            "ts": "2026-12-15T08:30:11+00:00",
             "via": "research-intake: Dec 15 brief (intake-4042..4085, 14 box",
             "window_48h": true
           },
@@ -1298,7 +1298,7 @@
             "id": "EVL14-JUDGE-REPEAT-AND-KSHIFT-1",
             "intakes": [],
             "title": "[non-inference] Upgrade scripts/eval/judge_validity_gate.py with mandatory identical-repeat (AA)\u2026",
-            "ts": "2026-12-15T08:29:48+00:00",
+            "ts": "2026-12-15T08:30:11+00:00",
             "via": "research-intake: Dec 15 brief (intake-4042..4085, 14 box",
             "window_48h": true
           },
@@ -1307,7 +1307,7 @@
             "id": "CJ-16-CORRELATED-ERROR-AND-AUROC-GATE-1",
             "intakes": [],
             "title": "[non-inference] Extend judge_redundancy.py (CJ-16/URE-2a) and ev16_rubric_judge_validity.py (EV-\u2026",
-            "ts": "2026-12-15T08:29:48+00:00",
+            "ts": "2026-12-15T08:30:11+00:00",
             "via": "research-intake: Dec 15 brief (intake-4042..4085, 14 box",
             "window_48h": true
           },
@@ -1878,7 +1878,7 @@
             "id": "KPF-LIFECYCLE-EVICT-REPLAY-1",
             "intakes": [],
             "title": "[non-inference] Run an offline replay on saved multi-turn, CM-COMPACT, and sub-agent prompt trac\u2026",
-            "ts": "2026-12-15T08:29:48+00:00",
+            "ts": "2026-12-15T08:30:11+00:00",
             "via": "research-intake: Dec 15 brief (intake-4042..4085, 14 box",
             "window_48h": true
           },
@@ -2643,7 +2643,7 @@
             "id": "TD-ORDER-AUDIT-AND-REV-BENCH-1",
             "intakes": [],
             "title": "[inference] Measure K-shift cyclic, identical-repeat (AA), K>=10 + multi-step compounding, and P\u2026",
-            "ts": "2026-12-15T08:29:48+00:00",
+            "ts": "2026-12-15T08:30:11+00:00",
             "via": "research-intake: Dec 15 brief (intake-4042..4085, 14 box",
             "window_48h": true
           },
@@ -2799,7 +2799,7 @@
             "id": "SOLOSPEC-LOCAL-PROTO-27B-1",
             "intakes": [],
             "title": "[inference] Convert already-released nvidia/Qwen3.8-27B-SoloSpec (r=128 LoRA + LiteTree head) to\u2026",
-            "ts": "2026-12-15T08:29:48+00:00",
+            "ts": "2026-12-15T08:30:11+00:00",
             "via": "research-intake: Dec 15 brief (intake-4042..4085, 14 box",
             "window_48h": true
           },
@@ -2808,7 +2808,7 @@
             "id": "GDN-REPLAY-NP48-AUDIT-1",
             "intakes": [],
             "title": "[inference] Audit our fork's existing opt-in architecture-gated GDN input-replay rollback at np=\u2026",
-            "ts": "2026-12-15T08:29:48+00:00",
+            "ts": "2026-12-15T08:30:11+00:00",
             "via": "research-intake: Dec 15 brief (intake-4042..4085, 14 box",
             "window_48h": true
           },
@@ -2817,7 +2817,7 @@
             "id": "DF2-GRAPH-DIRECT-CAPTURE-1",
             "intakes": [],
             "title": "[inference] Port upstream PR #34702's replay-threshold direct graph capture (skip eager run when\u2026",
-            "ts": "2026-12-15T08:29:48+00:00",
+            "ts": "2026-12-15T08:30:11+00:00",
             "via": "research-intake: Dec 15 brief (intake-4042..4085, 14 box",
             "window_48h": true
           },
@@ -2826,7 +2826,7 @@
             "id": "DF2-SKIP-ANCHOR-LMHEAD-1",
             "intakes": [],
             "title": "[inference] Cherry-pick PR #34734 skipping the unused anchor token lm_head projection in v13.1 D\u2026",
-            "ts": "2026-12-15T08:29:48+00:00",
+            "ts": "2026-12-15T08:30:11+00:00",
             "via": "research-intake: Dec 15 brief (intake-4042..4085, 14 box",
             "window_48h": true
           },
@@ -2835,7 +2835,7 @@
             "id": "DTREE-UNIFIED-GRAPH-AND-TOPK-D2H-1",
             "intakes": [],
             "title": "[inference] Unify full-width chain and tree target-graph reuse in v13.1 AK-DTREE-2 (src/llama-gr\u2026",
-            "ts": "2026-12-15T08:29:48+00:00",
+            "ts": "2026-12-15T08:30:11+00:00",
             "via": "research-intake: Dec 15 brief (intake-4042..4085, 14 box",
             "window_48h": true
           }

@@ -1,0 +1,30 @@
+{
+  "trace_kind": "deterministic synthetic; not live or trained model evidence",
+  "added_colab_g4_hours": 0,
+  "heldout_rounds": 12,
+  "split_groups": {
+    "train": 170,
+    "val": 18,
+    "test": 12
+  },
+  "primary": {
+    "name": "dflash.cpp top-16 rank-256 chain selector proxy",
+    "tau_B": 7.5
+  },
+  "candidate": {
+    "name": "LiteTree 2-gram Gumbel-hedge tree-scoring proxy",
+    "tau_B": 7.5,
+    "delta_tau_B": 0.0,
+    "scoring_latency_ms": 0.03910875
+  },
+  "replay": {
+    "match_rate": 1.0,
+    "passed": true
+  },
+  "buffer": {
+    "bytes_used": 11414,
+    "bytes_per_step_ceiling": 65000
+  },
+  "synthetic_threshold_outcome": "HOLD",
+  "cpp_treehead_port_outcome": "HOLD: synthetic proxies and Python latency cannot authorize a C++ port"
+}
