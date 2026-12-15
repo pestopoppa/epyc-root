@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-15T13:50:25Z",
-  "head_sha": "3134415eefd7af6b47db03a80b6fecc42f712bed",
+  "generated_at": "2026-12-15T13:52:51Z",
+  "head_sha": "041d3bd467e9566e839edb396a33f6f25a1f5b38",
   "inflow_summary": {
-    "churn_48h": 50,
-    "churn_7d": 165,
+    "churn_48h": 51,
+    "churn_7d": 166,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 3,
-      "ticked": 47,
+      "ticked": 48,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 9,
-      "ticked": 156,
+      "ticked": 157,
       "transferred_folded": 0
     },
-    "closed_48h": 47,
-    "closed_7d": 156,
+    "closed_48h": 48,
+    "closed_7d": 157,
     "followup_48h": 4,
     "followup_7d": 7,
     "intake_48h": 42,
@@ -3486,22 +3486,22 @@
       "handoff": "kv-cache-program.md",
       "id": "RTG-58",
       "inflow": {
-        "churn_48h": 4,
-        "churn_7d": 29,
+        "churn_48h": 5,
+        "churn_7d": 30,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 29,
+          "ticked": 30,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
-        "closed_7d": 29,
+        "closed_48h": 5,
+        "closed_7d": 30,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 5,
@@ -3509,6 +3509,15 @@
         "open_followup_backed": 15,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-15",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "041d3bd467e9566e839edb396a33f6f25a1f5b38",
+            "text": "HSF-4 \u2014 Reload-vs-re-prefill crossover per lineup model (intake-2119#record, intake-2214#record,\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-15",
             "dest": null,
@@ -3570,15 +3579,6 @@
             "kind": "ticked",
             "sha": "b1f6c94f140d3f7b1e4aa2bf0de82bbb65e4f8b0",
             "text": "[inference] Compare isolated C22 idle-cache recovery with the incumbent on the 27B MI210 unified\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-11",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "917e3cc18f0b5d9dc85a1ab79a7a723254a051a4",
-            "text": "KVU-16g \u2014 decode-aware prefill budget on llama-server (Sarathi-style), experimental tree. [infer\u2026",
             "window_48h": false
           }
         ],
@@ -3676,15 +3676,15 @@
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 363,
-      "closed_in_file": 83,
-      "dispatchable": 69,
+      "closed": 364,
+      "closed_in_file": 84,
+      "dispatchable": 68,
       "domain": "user-facing-harness",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 9,
-        "inference_gated": 47,
+        "inference_gated": 46,
         "operator_gated": 14
       },
       "guarded": 0,
@@ -3712,7 +3712,7 @@
         "intake_48h": 1,
         "intake_7d": 5,
         "open_followup_backed": 57,
-        "open_intake_backed": 13,
+        "open_intake_backed": 12,
         "recent_churns": [
           {
             "date": "2026-12-15",
@@ -3841,7 +3841,7 @@
       },
       "last_advanced": "2026-12-15",
       "next_action": "CODEMODE-AB-V2 r2 -> CODEMODE-REL-FLIP -> CM-2/CM-4/CM-5 (CM-3, CODEMODE-GUARDS/EFFECT closed); CM-COMPACT Step 2; DATAFILTER-8B",
-      "open": 70,
+      "open": 69,
       "priority": 0.8214,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep UFH12-REQUESTB-FULL-PRIVATE-APPLY-1: harness fix (ws58)",

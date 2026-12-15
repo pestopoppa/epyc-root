@@ -34,7 +34,7 @@
       "blocked": 1,
       "handoffs": 2,
       "oldest_advance": "2026-12-01",
-      "open": 73
+      "open": 72
     }
   },
   "duplicates": {},
@@ -1293,8 +1293,8 @@
     "harness-program.md": {
       "archived_closed": 280,
       "blocked": 1,
-      "closed": 363,
-      "closed_in_file": 83,
+      "closed": 364,
+      "closed_in_file": 84,
       "guarded": 0,
       "inflow": {
         "churn_48h": 6,
@@ -1318,7 +1318,7 @@
         "intake_48h": 1,
         "intake_7d": 5,
         "open_followup_backed": 57,
-        "open_intake_backed": 13,
+        "open_intake_backed": 12,
         "recent_churns": [
           {
             "date": "2026-12-15",
@@ -1447,7 +1447,7 @@
       },
       "last_advanced": "2026-12-15",
       "needs_owner": 1,
-      "open": 69,
+      "open": 68,
       "owner_index": "user-facing-harness-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1455,7 +1455,7 @@
         "evidence": null
       },
       "refused": {
-        "438": "dep"
+        "439": "dep"
       },
       "row_id": "UFH-01",
       "state": "active",
@@ -1700,22 +1700,22 @@
       "closed_in_file": 112,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 4,
-        "churn_7d": 29,
+        "churn_48h": 5,
+        "churn_7d": 30,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 29,
+          "ticked": 30,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
-        "closed_7d": 29,
+        "closed_48h": 5,
+        "closed_7d": 30,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 5,
@@ -1723,6 +1723,15 @@
         "open_followup_backed": 15,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-15",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "041d3bd467e9566e839edb396a33f6f25a1f5b38",
+            "text": "HSF-4 \u2014 Reload-vs-re-prefill crossover per lineup model (intake-2119#record, intake-2214#record,\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-15",
             "dest": null,
@@ -1784,15 +1793,6 @@
             "kind": "ticked",
             "sha": "b1f6c94f140d3f7b1e4aa2bf0de82bbb65e4f8b0",
             "text": "[inference] Compare isolated C22 idle-cache recovery with the incumbent on the 27B MI210 unified\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-11",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "917e3cc18f0b5d9dc85a1ab79a7a723254a051a4",
-            "text": "KVU-16g \u2014 decode-aware prefill budget on llama-server (Sarathi-style), experimental tree. [infer\u2026",
             "window_48h": false
           }
         ],
