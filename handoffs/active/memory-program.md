@@ -204,6 +204,9 @@ coherent, 0 degenerate; skills a clean post-purge slate. Remaining items are fol
       · gate: none        · inputs: `research/deep-dives/dec01-2026-morning-brief/sweep1c-harness-adapters-bridgekv-memt.md` `research/deep-dives/dec01-2026-morning-brief/sweep2c-harness-artifacts-thinking-leak-memt-pt.md`
   - 2026-12-01 (Checkpoint #46 partial — `P14`, box stays `[ ]` OPEN; `epyc-inference-research` `811d95994`, `repos/epyc-inference-research/data/c26-campaign-20261130/MEM-DSWAP-BIAS-AUDIT-1.json` [SHA-256 `d728a68ce8e7...`]): MemRL `dswap`/`dzero` (`warn_mode_bias`) mode-bias telemetry landed on isolated `epyc-orchestrator` branch `feat/dec01-p10-p14` (`b0e3d149`); MemT 27B NF4 GGUF (`memt.gguf`) is not cached on disk, so box stays `[ ]` OPEN pending `memt.gguf` recall audit & merge to `epyc-orchestrator` `main`.
   - 2026-12-01 (Checkpoint #49 partial — box stays `[ ]` OPEN solely pending `memt.gguf` fetch + bounded HIP/CPU empty/swapped/live recall audit; `epyc-orchestrator` `main` `a8a94109`, `epyc-inference-research` `811d95994`, `repos/epyc-inference-research/data/c26-campaign-20261130/MEM-DSWAP-BIAS-AUDIT-1.json` [SHA-256 `d728a68ce8e7...`]): Merged `memrl_dswap_bias_audit` (`warn_mode_bias` hook) onto `epyc-orchestrator` `main` (`a8a94109`, `143` pytest PASS).
+- [ ] **MEMRL-VENN-TOPUP-1** [inference] Collect ~150-200 additional strictly-disjoint unseen non-VL non-504 rows onto /mnt/raid0/llm/tmp/venn_calibration_disjoint_20261215/calibration.jsonl (currently 839 rows, n_items=539, grouped_cv_ece=0.0094, awr_vs_knn=+62.8 pp, ece_ub=0.0558) in a post-Wave-16 pit-stop window to tighten ece_upper_bound <= 0.05 and promote venn_bilinear_head.npz into sessions/.
+      · done when: Calibration manifest reports gate_pass=True with ece_upper_bound<=0.05 and venn_bilinear_head.npz promoted.
+      · gate: none
 
 ## Track: repl-session-memory-maturity
 

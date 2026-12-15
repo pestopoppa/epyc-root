@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-03",
-      "open": 159
+      "open": 160
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -28,7 +28,7 @@
       "blocked": 3,
       "handoffs": 9,
       "oldest_advance": "2026-12-08",
-      "open": 221
+      "open": 223
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -1517,7 +1517,7 @@
         "followup_7d": 1,
         "intake_48h": 2,
         "intake_7d": 11,
-        "open_followup_backed": 8,
+        "open_followup_backed": 9,
         "open_intake_backed": 2,
         "recent_churns": [
           {
@@ -1656,7 +1656,7 @@
         ]
       },
       "last_advanced": "2026-12-13",
-      "open": 10,
+      "open": 11,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1665,7 +1665,7 @@
       },
       "row_id": "INF-65",
       "state": "active",
-      "total": 390
+      "total": 391
     },
     "knowledge-pipelines.md": {
       "archived_closed": 149,
@@ -2092,7 +2092,7 @@
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 2,
-        "open_followup_backed": 19,
+        "open_followup_backed": 20,
         "open_intake_backed": 6,
         "recent_churns": [
           {
@@ -2147,7 +2147,7 @@
       },
       "last_advanced": "2026-12-13",
       "needs_owner": 25,
-      "open": 24,
+      "open": 25,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2155,11 +2155,11 @@
         "evidence": null
       },
       "refused": {
-        "343": "dep"
+        "346": "dep"
       },
       "row_id": "EVL-10",
       "state": "active",
-      "total": 186
+      "total": 187
     },
     "model-evaluation-queue.md": {
       "archived_closed": 134,
@@ -2569,7 +2569,7 @@
         "followup_7d": 0,
         "intake_48h": 2,
         "intake_7d": 3,
-        "open_followup_backed": 34,
+        "open_followup_backed": 35,
         "open_intake_backed": 11,
         "recent_churns": [
           {
@@ -2632,7 +2632,7 @@
         ]
       },
       "last_advanced": "2026-12-15",
-      "open": 45,
+      "open": 46,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2641,7 +2641,7 @@
       },
       "row_id": "RTG-09",
       "state": "active",
-      "total": 254
+      "total": 255
     },
     "speculative-decoding.md": {
       "archived_closed": 336,

@@ -188,8 +188,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-15T09:42:45Z",
-  "head_sha": "16589d6c0e7cd2de05b5db36f7c5fe4de33080c8",
+  "generated_at": "2026-12-15T09:45:02Z",
+  "head_sha": "6e33d5603944a6e26a7a800c4e8b1bd4f4ce1184",
   "inflow_summary": {
     "churn_48h": 48,
     "churn_7d": 195,
@@ -388,13 +388,13 @@
       "blocked_by": [],
       "closed": 161,
       "closed_in_file": 22,
-      "dispatchable": 24,
+      "dispatchable": 25,
       "domain": "routing-and-optimization",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 2,
-        "inference_gated": 15,
+        "inference_gated": 16,
         "operator_gated": 8
       },
       "guarded": 0,
@@ -421,7 +421,7 @@
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 2,
-        "open_followup_backed": 19,
+        "open_followup_backed": 20,
         "open_intake_backed": 6,
         "recent_churns": [
           {
@@ -476,7 +476,7 @@
       },
       "last_advanced": "2026-12-13",
       "next_action": "Run memt.gguf recall audit (MEM-DSWAP-BIAS-AUDIT-1 merged); write M-12f note & advance UTM-P1a.3/V2",
-      "open": 25,
+      "open": 26,
       "priority": 0.3214,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): EVL10-REEMBED-POINTER \u2014 the next full re-embed is the EG2 swap, with EPD-3 folded in (poin",
@@ -1243,18 +1243,18 @@
       "track": "yarn context extension research"
     },
     {
-      "actionable_open": 0,
+      "actionable_open": 1,
       "age_days": 2,
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
       "closed": 380,
       "closed_in_file": 44,
-      "dispatchable": 10,
+      "dispatchable": 11,
       "domain": "inference-research",
-      "effective_readiness": "inference_only",
+      "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 0,
+        "actionable": 1,
         "dep_blocked": 4,
         "inference_gated": 2,
         "operator_gated": 4
@@ -1283,7 +1283,7 @@
         "followup_7d": 1,
         "intake_48h": 2,
         "intake_7d": 11,
-        "open_followup_backed": 8,
+        "open_followup_backed": 9,
         "open_intake_backed": 2,
         "recent_churns": [
           {
@@ -1423,7 +1423,7 @@
       },
       "last_advanced": "2026-12-13",
       "next_action": "champion/llama-cpp@184b8c93f; advance Wave 33/39 v12 candidates & Dec 7 Qwen4/HIP checks",
-      "open": 10,
+      "open": 11,
       "priority": 1.0,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep inf75-c5-native-abi-canary-q2: harness fix",
@@ -3005,18 +3005,18 @@
       "track": "context folding progressive"
     },
     {
-      "actionable_open": 1,
+      "actionable_open": 2,
       "age_days": 0,
       "archived_closed": 185,
       "blocked": 0,
       "blocked_by": [],
       "closed": 209,
       "closed_in_file": 24,
-      "dispatchable": 45,
+      "dispatchable": 46,
       "domain": "routing-and-optimization",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 1,
+        "actionable": 2,
         "dep_blocked": 9,
         "inference_gated": 23,
         "operator_gated": 12
@@ -3045,7 +3045,7 @@
         "followup_7d": 0,
         "intake_48h": 2,
         "intake_7d": 3,
-        "open_followup_backed": 34,
+        "open_followup_backed": 35,
         "open_intake_backed": 11,
         "recent_churns": [
           {
@@ -3109,7 +3109,7 @@
       },
       "last_advanced": "2026-12-15",
       "next_action": "Run URE-1 shadow/URE-3 ablation; finish RTG-RETRAIN-1 (post-EG2); hold RI-10 / activate TD29 post-relaunch",
-      "open": 45,
+      "open": 46,
       "priority": 0.5714,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): URE-2a \u2014 Non-authoritative live cascade shadow. After CJ-16 \u2014 now a LOCAL judge cascade (o",
