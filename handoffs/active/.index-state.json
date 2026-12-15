@@ -1297,22 +1297,22 @@
       "closed_in_file": 84,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 6,
-        "churn_7d": 17,
+        "churn_48h": 7,
+        "churn_7d": 18,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 17,
+          "ticked": 18,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
-        "closed_7d": 17,
+        "closed_48h": 7,
+        "closed_7d": 18,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -1320,6 +1320,15 @@
         "open_followup_backed": 57,
         "open_intake_backed": 12,
         "recent_churns": [
+          {
+            "date": "2026-12-15",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "4f42b488892c68170598bcdcd93cc84838d12342",
+            "text": "RTE-LOG-1 \u2014 Prompt-structure and chunk logging, and the B7 offline reader (privacy: hashes and l\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-15",
             "dest": null,
@@ -1381,15 +1390,6 @@
             "kind": "ticked",
             "sha": "5217a514f3ed77e6617e249ae576f28197b68ce6",
             "text": "PREFIX-GROUP-DISPATCH (owner autopilot-backlog-session, filed 2026-11-20; operator idea via auto\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-12",
-            "dest": null,
-            "id": "UFH-TAIL-SPILL-AND-FAILCLOSED-GATE-1",
-            "kind": "ticked",
-            "sha": "9343203c1db62d9f53f9ae287588e93279ec60bd",
-            "text": "[non-inference] Harden epyc-orchestrator tool execution grounded in Loop v0.7.1 source inspectio\u2026",
             "window_48h": false
           }
         ],
@@ -2614,7 +2614,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 11,
+        "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2624,11 +2624,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 10,
+          "ticked": 9,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 10,
+        "closed_7d": 9,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 7,
