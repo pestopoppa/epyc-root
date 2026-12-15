@@ -188,11 +188,11 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-15T01:31:23Z",
-  "head_sha": "043de2a621d4a52b0da90e73b18c0fdc3af9c52c",
+  "generated_at": "2026-12-15T03:38:19Z",
+  "head_sha": "eed2c15da62dda220813a9e8045f15347607078d",
   "inflow_summary": {
     "churn_48h": 35,
-    "churn_7d": 218,
+    "churn_7d": 197,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 1,
@@ -201,14 +201,14 @@
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
-      "removed_declined": 12,
-      "ticked": 200,
+      "removed_declined": 9,
+      "ticked": 182,
       "transferred_folded": 6
     },
     "closed_48h": 34,
-    "closed_7d": 200,
+    "closed_7d": 182,
     "followup_48h": 1,
-    "followup_7d": 6,
+    "followup_7d": 5,
     "intake_48h": 28,
     "intake_7d": 101,
     "retired_churn_48h": [],
@@ -516,7 +516,7 @@
       "id": "EVL-14",
       "inflow": {
         "churn_48h": 3,
-        "churn_7d": 11,
+        "churn_7d": 10,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -526,11 +526,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 11,
+          "ticked": 10,
           "transferred_folded": 0
         },
         "closed_48h": 3,
-        "closed_7d": 11,
+        "closed_7d": 10,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 3,
@@ -702,7 +702,7 @@
       "id": "INF-06",
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 2,
+        "churn_7d": 1,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -712,11 +712,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 2,
+        "closed_7d": 1,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -732,15 +732,6 @@
             "sha": "df75d8685c50162391f28bb19fc80faa76fd86b3",
             "text": "[non-inference] Audit v13.1 split-KV flash-attention verify kernels (ggml/src/ggml-cuda/fattn-ti\u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": "MI210-BATCH-INVARIANCE-PROBE-1",
-            "kind": "ticked",
-            "sha": "0406bbd1ca7c33a148a71ce96d179d82885b1ea7",
-            "text": "[inference] Run a bounded A/A determinism and throughput-tax probe of VLLM_BATCH_INVARIANT=1 on \u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -885,7 +876,7 @@
       "id": "INF-50",
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 21,
+        "churn_7d": 20,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -895,13 +886,13 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 15,
+          "ticked": 14,
           "transferred_folded": 5
         },
         "closed_48h": 1,
-        "closed_7d": 15,
+        "closed_7d": 14,
         "followup_48h": 0,
-        "followup_7d": 2,
+        "followup_7d": 1,
         "intake_48h": 2,
         "intake_7d": 17,
         "open_followup_backed": 1,
@@ -988,15 +979,6 @@
             "title": "[non-inference] Colab Ultra 20x Immediate Queue #3: Fit a trained top-16 candidate-lattice re-se\u2026",
             "ts": "2026-12-08T10:56:05+00:00",
             "via": "handoffs(colab): file COLAB-SELECTOR-FIT-1 and record Mo",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "id": "SPEC-GRAM-DSPARK",
-            "intakes": [],
-            "title": "[inference] SPEC-GRAM.1 part (2), draft-dspark arm: same JSON-schema request class, driver and P\u2026",
-            "ts": "2026-12-08T01:51:01+00:00",
-            "via": "handoffs: apply 2026-12-08 operator rulings (DTREE-GDN-B",
             "window_48h": false
           }
         ],
@@ -3012,7 +2994,7 @@
       "id": "RTG-09",
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 3,
+        "churn_7d": 2,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3022,11 +3004,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 3,
+        "closed_7d": 2,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -3050,15 +3032,6 @@
             "kind": "ticked",
             "sha": "d4f9635cdf4afc756aa64dfecc45526701d9d47a",
             "text": "[non-inference] Add RouteMatrix's training-selected best-single-model and share-preserving shuff\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "103ac236c7727fee680c2842cec0cc309fb6f848",
-            "text": "RI-18c \u2014 apply the DROP (clause 1's pre-registered action). (filed 2026-10-03, from the RI-18 ve\u2026",
             "window_48h": false
           }
         ],
@@ -3128,7 +3101,7 @@
       "id": "RTG-100",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 8,
+        "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3137,7 +3110,7 @@
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 2,
+          "removed_declined": 1,
           "ticked": 6,
           "transferred_folded": 0
         },
@@ -3211,15 +3184,6 @@
             "kind": "ticked",
             "sha": "a69781323ebc52c3f4866b7a6fe67866b6d560ca",
             "text": "[non-inference] REPORT.md R9: add the standing \"file results, update handoffs, wrap-up, review u\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "3d320d27d9666cc3d1be62b4f09339dcf7adbb38",
-            "text": "Dirty/unlanded trees under tmp/ and autokernel/ never processed [non-inference] by the reclaim. \u2026",
             "window_48h": false
           }
         ],
@@ -3372,7 +3336,7 @@
       "id": "RTG-34",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 8,
+        "churn_7d": 0,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3381,92 +3345,19 @@
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 1,
-          "ticked": 7,
+          "removed_declined": 0,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 7,
+        "closed_7d": 0,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 0,
         "open_followup_backed": 2,
         "open_intake_backed": 2,
-        "recent_churns": [
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": "PM-WORKTREE-DISK-RECLAIM-1",
-            "kind": "ticked",
-            "sha": "103ac236c7727fee680c2842cec0cc309fb6f848",
-            "text": "[non-inference] Run a dry-run-first audit and safe cleanup (git worktree remove without --force,\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": "PM-AKAUDIT-B1-B14",
-            "kind": "removed_declined",
-            "sha": "47af199357aacd8430bcfb8b02937f15c32b083b",
-            "text": "[non-inference] Land the pipeline-mgmt half of the 2026-11-23 AutoKernel row-failure audit (B1-B\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": "PM-REAPER-RULES",
-            "kind": "ticked",
-            "sha": "47af199357aacd8430bcfb8b02937f15c32b083b",
-            "text": "[non-inference] Fix the disk-reaper rules found by the 2026-11-23 tmp stale sweep (reaper pins o\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": "PM-SINGLE-DEPLOY-LOOP",
-            "kind": "ticked",
-            "sha": "47af199357aacd8430bcfb8b02937f15c32b083b",
-            "text": "[non-inference] One owned deploy loop with unique per-loop logs; verify DEPLOYED.json after each\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": "PM-STALE-ROW-SWEEP",
-            "kind": "ticked",
-            "sha": "47af199357aacd8430bcfb8b02937f15c32b083b",
-            "text": "[non-inference] Churn check flags rows stopped or smoke-queued for more than 6 h to their owners",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "0406bbd1ca7c33a148a71ce96d179d82885b1ea7",
-            "text": "FM-4 \u2014 Success/failure oracle. Blocking prerequisite for FM-2 Stage 2 and for any accuracy-side",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": "PM-SHARED-CLONE-SYNC",
-            "kind": "ticked",
-            "sha": "703421c6ff7af72fa1a899bf277059f38edfd4b2",
-            "text": "[operator-decision] Operator approves syncing the /workspace shared clone (230 behind origin/mai\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": "PM-SCRATCH-PINS-DRIFT",
-            "kind": "ticked",
-            "sha": "703421c6ff7af72fa1a899bf277059f38edfd4b2",
-            "text": "[operator-decision] Operator decides whether to remove the destructive_scratch_pins.json sha dri\u2026",
-            "window_48h": false
-          }
-        ],
+        "recent_churns": [],
         "recent_followups": [],
         "recent_intakes": []
       },
@@ -3514,7 +3405,7 @@
       "id": "RTG-36",
       "inflow": {
         "churn_48h": 4,
-        "churn_7d": 9,
+        "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3524,11 +3415,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 9,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "closed_48h": 4,
-        "closed_7d": 9,
+        "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -3597,15 +3488,6 @@
             "kind": "ticked",
             "sha": "ecd344ed51e6ac68fa9c1f9c31eed825e908e613",
             "text": "SSU-F4 \u2014 make the stack-change surfaces derive instead of restate.",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "13b6cd7d5b4cf6b5ffe6b043b6ebf78a9349b36d",
-            "text": "Finish W4 swap-CI so representative stack changes prove generated",
             "window_48h": false
           }
         ],
@@ -3869,7 +3751,7 @@
       "id": "UFH-01",
       "inflow": {
         "churn_48h": 5,
-        "churn_7d": 22,
+        "churn_7d": 16,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3878,12 +3760,12 @@
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 1,
-          "ticked": 21,
+          "removed_declined": 0,
+          "ticked": 16,
           "transferred_folded": 0
         },
         "closed_48h": 5,
-        "closed_7d": 21,
+        "closed_7d": 16,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
