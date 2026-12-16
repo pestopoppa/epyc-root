@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-03",
-      "open": 178
+      "open": 177
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -16,7 +16,7 @@
       "blocked": 1,
       "handoffs": 3,
       "oldest_advance": "2026-12-07",
-      "open": 77
+      "open": 76
     },
     "reviewer-control-plane-index.md": {
       "blocked": 0,
@@ -41,7 +41,7 @@
   "handoffs": {
     "amd-upstream-contribution.md": {
       "blocked": 0,
-      "closed": 5,
+      "closed": 6,
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
@@ -64,7 +64,7 @@
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 1,
-        "open_followup_backed": 27,
+        "open_followup_backed": 26,
         "open_intake_backed": 0,
         "recent_churns": [],
         "recent_followups": [],
@@ -81,7 +81,7 @@
         ]
       },
       "last_advanced": "2026-12-09",
-      "open": 27,
+      "open": 26,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -99,22 +99,22 @@
       "closed_in_file": 64,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 6,
+        "churn_48h": 4,
+        "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 6,
+        "closed_48h": 4,
+        "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
@@ -122,6 +122,15 @@
         "open_followup_backed": 8,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-16",
+            "dest": null,
+            "id": "AKX-GFX90A-HAZARD-AND-RECEIPT-GATE-1",
+            "kind": "ticked",
+            "sha": "51c3902f1056cdfad3d35221aae90119cc9ab40d",
+            "text": "[non-inference] Extend the read-only disassembly gate with an advisory CDNA2 `gfx90a` CFG hazard\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-15",
             "dest": null,
@@ -226,7 +235,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-15",
+      "last_advanced": "2026-12-16",
       "open": 9,
       "owner_index": "inference-research-index.md",
       "prune": {
@@ -464,8 +473,8 @@
     "benchmark-suites.md": {
       "archived_closed": 75,
       "blocked": 0,
-      "closed": 82,
-      "closed_in_file": 7,
+      "closed": 83,
+      "closed_in_file": 8,
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
@@ -488,7 +497,7 @@
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 1,
-        "open_followup_backed": 23,
+        "open_followup_backed": 22,
         "open_intake_backed": 4,
         "recent_churns": [],
         "recent_followups": [],
@@ -506,7 +515,7 @@
       },
       "last_advanced": "2026-12-07",
       "needs_owner": 26,
-      "open": 27,
+      "open": 26,
       "owner_index": "research-evaluation-index.md",
       "prune": {
         "blocker": "open-tasks",

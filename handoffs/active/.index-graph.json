@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-16T09:41:22Z",
-  "head_sha": "b267a38a5f8515bd8807546c10a3e4b76de9ea24",
+  "generated_at": "2026-12-16T09:42:16Z",
+  "head_sha": "51c3902f1056cdfad3d35221aae90119cc9ab40d",
   "inflow_summary": {
-    "churn_48h": 50,
-    "churn_7d": 138,
+    "churn_48h": 51,
+    "churn_7d": 139,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 4,
-      "ticked": 46,
+      "ticked": 47,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 4,
-      "ticked": 134,
+      "ticked": 135,
       "transferred_folded": 0
     },
-    "closed_48h": 46,
-    "closed_7d": 134,
+    "closed_48h": 47,
+    "closed_7d": 135,
     "followup_48h": 4,
     "followup_7d": 6,
     "intake_48h": 61,
@@ -305,18 +305,18 @@
       "track": "model evaluation queue"
     },
     {
-      "actionable_open": 3,
+      "actionable_open": 2,
       "age_days": 9,
       "archived_closed": 75,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 82,
-      "closed_in_file": 7,
-      "dispatchable": 27,
+      "closed": 83,
+      "closed_in_file": 8,
+      "dispatchable": 26,
       "domain": "research-evaluation",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 3,
+        "actionable": 2,
         "dep_blocked": 3,
         "inference_gated": 17,
         "operator_gated": 4
@@ -345,7 +345,7 @@
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 1,
-        "open_followup_backed": 23,
+        "open_followup_backed": 22,
         "open_intake_backed": 4,
         "recent_churns": [],
         "recent_followups": [],
@@ -363,7 +363,7 @@
       },
       "last_advanced": "2026-12-07",
       "next_action": "Coordinate CJ-13 live agreement/cost acceptance with MI210 owner; advance TU-DTAP-2-CRM-PAIR (TU-MH-1 & TU-LED-1 closed)",
-      "open": 27,
+      "open": 26,
       "priority": 0.4286,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): CJ-3d. Wire a representative sample [inference] \u2014 note that the orchestrator's production ",
@@ -1991,7 +1991,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 153,
       "blocked": 0,
       "blocked_by": [
@@ -2012,22 +2012,22 @@
       "handoff": "autokernel-akx-program.md",
       "id": "INF-82",
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 6,
+        "churn_48h": 4,
+        "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
-        "closed_7d": 6,
+        "closed_48h": 4,
+        "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
@@ -2035,6 +2035,15 @@
         "open_followup_backed": 8,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-16",
+            "dest": null,
+            "id": "AKX-GFX90A-HAZARD-AND-RECEIPT-GATE-1",
+            "kind": "ticked",
+            "sha": "51c3902f1056cdfad3d35221aae90119cc9ab40d",
+            "text": "[non-inference] Extend the read-only disassembly gate with an advisory CDNA2 `gfx90a` CFG hazard\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-15",
             "dest": null,
@@ -2139,7 +2148,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-15",
+      "last_advanced": "2026-12-16",
       "next_action": "Run AKX-P2d W3 CPU floor, AKX-P3a confirmation rows (post-hold) & AKX-ALL-3..34",
       "open": 9,
       "priority": 0.1786,
@@ -2229,18 +2238,18 @@
       "track": "v11 promotion checklist"
     },
     {
-      "actionable_open": 16,
+      "actionable_open": 15,
       "age_days": 7,
       "blocked": 0,
       "blocked_by": [
         "INF-70"
       ],
-      "closed": 5,
-      "dispatchable": 27,
+      "closed": 6,
+      "dispatchable": 26,
       "domain": "inference-research",
       "effective_readiness": "blocked",
       "gate_breakdown": {
-        "actionable": 16,
+        "actionable": 15,
         "dep_blocked": 2,
         "inference_gated": 3,
         "operator_gated": 6
@@ -2269,7 +2278,7 @@
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 1,
-        "open_followup_backed": 27,
+        "open_followup_backed": 26,
         "open_intake_backed": 0,
         "recent_churns": [],
         "recent_followups": [],
@@ -2287,7 +2296,7 @@
       },
       "last_advanced": "2026-12-09",
       "next_action": "Run AMD-UP-0 source and overlap preflight, then first-wave scouts AMD-UP-1, AMD-UP-2, AMD-UP-4",
-      "open": 27,
+      "open": 26,
       "priority": 0.6786,
       "priority_basis": {
         "basis": "T2 non-inference best open item (N): A4 \u2014 native validation. Include standalone tests in `op_tests/`, using existing correctnes",
