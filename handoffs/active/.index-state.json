@@ -127,7 +127,7 @@
         "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 4,
+        "intake_48h": 3,
         "intake_7d": 7,
         "open_followup_backed": 8,
         "open_intake_backed": 1,
@@ -232,7 +232,7 @@
             "title": "[non-inference] Build an offline deterministic gfx90a (CDNA2: 104 CU, wave64, 64 KiB LDS, 1.6 TB\u2026",
             "ts": "2026-12-14T10:23:13+00:00",
             "via": "research-intake: Dec 14 brief (intake-4008..4041, 14 box",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-13",
@@ -356,7 +356,7 @@
         "closed_7d": 14,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 3,
+        "intake_48h": 1,
         "intake_7d": 3,
         "open_followup_backed": 44,
         "open_intake_backed": 10,
@@ -452,7 +452,7 @@
             "title": "[non-inference] Add a required pre-run expected_signal and expected_delta schema field to AutoPi\u2026",
             "ts": "2026-12-14T10:23:13+00:00",
             "via": "research-intake: Dec 14 brief (intake-4008..4041, 14 box",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-14",
@@ -461,7 +461,7 @@
             "title": "[non-inference] Build an offline replay-only generation-wise proposer/controller evaluation scri\u2026",
             "ts": "2026-12-14T10:23:13+00:00",
             "via": "research-intake: Dec 14 brief (intake-4008..4041, 14 box",
-            "window_48h": true
+            "window_48h": false
           }
         ]
       },
@@ -759,7 +759,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
-        "intake_7d": 3,
+        "intake_7d": 2,
         "open_followup_backed": 22,
         "open_intake_backed": 11,
         "recent_churns": [
@@ -818,15 +818,6 @@
             "title": "[non-inference] Run a one-off non-inference audit of epyc-orchestrator request assembly enforcin\u2026",
             "ts": "2026-12-10T19:08:53+00:00",
             "via": "research(intake): Dec 10 morning brief Stages 1-4 (intak",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-09",
-            "id": "CM-BOOKMARK-RECOVERABLE-POINTER-1",
-            "intakes": [],
-            "title": "[non-inference] Prototype and replay Context Bookmarking typed recoverable pointers + single loa\u2026",
-            "ts": "2026-12-09T10:13:27+00:00",
-            "via": "handoffs(intake): Dec 9 morning brief Stage 4 filing (12",
             "window_48h": false
           }
         ]
@@ -914,8 +905,8 @@
         "closed_7d": 4,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 3,
-        "intake_7d": 8,
+        "intake_48h": 2,
+        "intake_7d": 6,
         "open_followup_backed": 8,
         "open_intake_backed": 0,
         "recent_churns": [
@@ -983,7 +974,7 @@
             "title": "[inference] Add an equal-budget k in {4, 6} CASE contribution-aware expert ranking arm (combinin\u2026",
             "ts": "2026-12-14T10:23:13+00:00",
             "via": "research-intake: Dec 14 brief (intake-4008..4041, 14 box",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-13",
@@ -1164,8 +1155,8 @@
         "closed_7d": 14,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 9,
-        "intake_7d": 14,
+        "intake_48h": 7,
+        "intake_7d": 12,
         "open_followup_backed": 17,
         "open_intake_backed": 6,
         "recent_churns": [
@@ -1334,7 +1325,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
-        "intake_7d": 7,
+        "intake_7d": 6,
         "open_followup_backed": 57,
         "open_intake_backed": 12,
         "recent_churns": [
@@ -1505,7 +1496,7 @@
         "followup_48h": 2,
         "followup_7d": 2,
         "intake_48h": 2,
-        "intake_7d": 10,
+        "intake_7d": 9,
         "open_followup_backed": 11,
         "open_intake_backed": 2,
         "recent_churns": [
@@ -1724,8 +1715,8 @@
         "closed_7d": 23,
         "followup_48h": 0,
         "followup_7d": 2,
-        "intake_48h": 3,
-        "intake_7d": 11,
+        "intake_48h": 1,
+        "intake_7d": 9,
         "open_followup_backed": 14,
         "open_intake_backed": 5,
         "recent_churns": [
@@ -1839,7 +1830,7 @@
             "title": "[non-inference] Run an offline replay screen on saved multi-turn agentic prompt traces comparing\u2026",
             "ts": "2026-12-14T10:23:13+00:00",
             "via": "research-intake: Dec 14 brief (intake-4008..4041, 14 box",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-14",
@@ -1848,7 +1839,7 @@
             "title": "[non-inference] Using existing offline photon-capture K/V tensors for Qwen4-35B-A3B's 10 global-\u2026",
             "ts": "2026-12-14T10:23:13+00:00",
             "via": "research-intake: Dec 14 brief (intake-4008..4041, 14 box",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-13",
@@ -1907,8 +1898,8 @@
         "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 6,
-        "intake_7d": 12,
+        "intake_48h": 3,
+        "intake_7d": 10,
         "open_followup_backed": 28,
         "open_intake_backed": 3,
         "recent_churns": [
@@ -2021,7 +2012,7 @@
             "title": "[inference] Dump QSA indexer scores alongside indices on Qwen4-35B-A3B at 32K/256K/704K (extendi\u2026",
             "ts": "2026-12-14T10:23:13+00:00",
             "via": "research-intake: Dec 14 brief (intake-4008..4041, 14 box",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-14",
@@ -2030,7 +2021,7 @@
             "title": "[non-inference] Run an offline CPU screen (pinned taskset -c 20-23, zero champion contact) on ca\u2026",
             "ts": "2026-12-14T10:23:13+00:00",
             "via": "research-intake: Dec 14 brief (intake-4008..4041, 14 box",
-            "window_48h": true
+            "window_48h": false
           }
         ]
       },
@@ -2239,7 +2230,7 @@
         "closed_7d": 1,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 1,
+        "intake_48h": 0,
         "intake_7d": 1,
         "open_followup_backed": 7,
         "open_intake_backed": 0,
@@ -2263,7 +2254,7 @@
             "title": "[inference] Backport upstream PR #34649's 6-line needs_batch_threads() decode-threadpool selecto\u2026",
             "ts": "2026-12-14T10:23:13+00:00",
             "via": "research-intake: Dec 14 brief (intake-4008..4041, 14 box",
-            "window_48h": true
+            "window_48h": false
           }
         ]
       },
@@ -2305,7 +2296,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 6,
-        "intake_7d": 10,
+        "intake_7d": 9,
         "open_followup_backed": 8,
         "open_intake_backed": 3,
         "recent_churns": [
@@ -2534,7 +2525,7 @@
         "closed_7d": 4,
         "followup_48h": 1,
         "followup_7d": 1,
-        "intake_48h": 4,
+        "intake_48h": 3,
         "intake_7d": 4,
         "open_followup_backed": 35,
         "open_intake_backed": 11,
@@ -2622,7 +2613,7 @@
             "title": "[inference] Prototype a read-only experimental callback capturing aggregated Qwen4-35B-A3B inter\u2026",
             "ts": "2026-12-14T10:23:13+00:00",
             "via": "research-intake: Dec 14 brief (intake-4008..4041, 14 box",
-            "window_48h": true
+            "window_48h": false
           }
         ]
       },
@@ -2663,7 +2654,7 @@
         "closed_7d": 5,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 9,
+        "intake_48h": 8,
         "intake_7d": 15,
         "open_followup_backed": 9,
         "open_intake_backed": 2,

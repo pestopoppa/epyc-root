@@ -65,3 +65,10 @@
   - Synthesized **`19` standalone hard/expert T4 engineering items** (`/mnt/raid0/llm/tmp/t4_eval_pack/t4_realworld_20261216.jsonl`, `debugging_recovery=5, decomposition=5, tool_orchestration=5, architecture_tradeoff=4`; `hard=14, expert=5`; **`0` private/secret leaks**, `0` schema/security/leakage/duplicate rejections).
 - **Autonomous Colab Ultra 20x Control Ready on Beelzebub (`epyc-root@bcd0013d9`):**
   - Installed official `google-colab-cli 0.8.1` (`/home/node/.local/bin/colab`) + Antigravity `google-colab` plugin (`colab-operator` skill + `colab-mcp`) + headless `keyrings.alt` persistent keyring; ratified Month-1 queue (`COLAB-DF2-BLOCK16-SWEEP-1` +1h DFusion → `COLAB-SELECTOR-FIT-1` → `COLAB-TSUKI-QWEN4-REPLICATION-SMOKE-1`); awaiting operator 1-time `~/.local/bin/colab usage` OAuth sign-in.
+
+## Wave AN (Live Telemetry Retirement & Pandora VoI Multi-Route Calibration) & Colab G4 Status
+
+- **Wave AN (`epyc-orchestrator@a618b3e9`, `76/76` pytest PASS, `0` ruff):**
+  - **AN-1 (`src/runtime/live_telemetry.py`):** `_append_history()` now retires already-completed requests' transitions before counting `_history_critical_evictions`; adds additive `history_retirements` counter to worker + merged snapshots. Strict `degraded=True` / `certificate_valid=False` is kept for in-flight/active-lease wraps. Fixes the live `T1632` catch where the 505-item T2 wrapped `_WORKER_HISTORY_CAPACITY=512`.
+  - **AN-2 (`scripts/benchmark/calibrate_pandora_voi.py`):** Added `--multi-route-only` flag + split metadata so Pandora VoI calibration fits unbiased `mu`/`sigma` strictly on post-`01983053` 13-route rows. Live preview (`405` rows): `0.0%` disagreement at `c_g=0.005` saving `113.8 ms/query`; `4.3%` disagreement at `c_g=0.05` saving `279.9 ms/query`.
+- **Colab status:** `google-colab-cli` authenticated (`2,499.92` CU; `eligibleGpus=["H100","G4","A100","L4","T4"]`). Operator policy locked to `--gpu G4` only (Ultra-included RTX PRO 6000 96 GB). `POST /tun/m/assign` returns HTTP 503 after 30s on `G4`; probing stopped to avoid rate-limiting; awaiting operator browser check / capacity.
