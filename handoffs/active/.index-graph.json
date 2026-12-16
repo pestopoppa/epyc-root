@@ -188,20 +188,20 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-16T09:40:27Z",
-  "head_sha": "81f4ef6e4837af225fdc0cc7c1375d923f176823",
+  "generated_at": "2026-12-16T09:41:22Z",
+  "head_sha": "b267a38a5f8515bd8807546c10a3e4b76de9ea24",
   "inflow_summary": {
-    "churn_48h": 49,
-    "churn_7d": 137,
+    "churn_48h": 50,
+    "churn_7d": 138,
     "churn_breakdown_48h": {
       "completed_archive": 0,
-      "removed_declined": 3,
+      "removed_declined": 4,
       "ticked": 46,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
-      "removed_declined": 3,
+      "removed_declined": 4,
       "ticked": 134,
       "transferred_folded": 0
     },
@@ -1997,14 +1997,14 @@
       "blocked_by": [
         "INF-65"
       ],
-      "closed": 216,
-      "closed_in_file": 63,
-      "dispatchable": 10,
+      "closed": 217,
+      "closed_in_file": 64,
+      "dispatchable": 9,
       "domain": "inference-research",
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 0,
-        "dep_blocked": 2,
+        "dep_blocked": 1,
         "inference_gated": 6,
         "operator_gated": 2
       },
@@ -2032,7 +2032,7 @@
         "followup_7d": 0,
         "intake_48h": 4,
         "intake_7d": 7,
-        "open_followup_backed": 9,
+        "open_followup_backed": 8,
         "open_intake_backed": 1,
         "recent_churns": [
           {
@@ -2141,7 +2141,7 @@
       },
       "last_advanced": "2026-12-15",
       "next_action": "Run AKX-P2d W3 CPU floor, AKX-P3a confirmation rows (post-hold) & AKX-ALL-3..34",
-      "open": 10,
+      "open": 9,
       "priority": 0.1786,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): AKX-P1d \u2014 negative and positive controls. [inference] 2026-11-07 (AutoKernel): fixture hal",
@@ -2307,7 +2307,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "blocked": 0,
       "blocked_by": [
         "INF-50",
@@ -2327,17 +2327,17 @@
       "handoff": "colab-training-program.md",
       "id": "INF-89",
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 3,
+        "churn_48h": 2,
+        "churn_7d": 4,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 0,
+          "removed_declined": 1,
           "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 0,
+          "removed_declined": 1,
           "ticked": 3,
           "transferred_folded": 0
         },
@@ -2350,6 +2350,15 @@
         "open_followup_backed": 6,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-16",
+            "dest": null,
+            "id": "COLAB-DF2-DFUSION-AND-SPECO-HYGIENE-1",
+            "kind": "removed_declined",
+            "sha": "b9adb0ed45f6f6b3f4261abb82c5f613a37a87c9",
+            "text": "[non-inference] Update the `COLAB-DF2-BLOCK16-SWEEP-1` Phase-1 spec to add one capped `+1 G4-h` \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-15",
             "dest": null,
@@ -2433,7 +2442,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-15",
+      "last_advanced": "2026-12-16",
       "next_action": "Target Qwen4-35B-A3B for BLOCK16 (1h) & SELECTOR-FIT; PHOTON-KV 1-2h smoke only until Qwen4-27B",
       "open": 8,
       "priority": 0.1071,

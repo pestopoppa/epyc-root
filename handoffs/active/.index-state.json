@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-03",
-      "open": 179
+      "open": 178
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -95,8 +95,8 @@
     "autokernel-akx-program.md": {
       "archived_closed": 153,
       "blocked": 0,
-      "closed": 216,
-      "closed_in_file": 63,
+      "closed": 217,
+      "closed_in_file": 64,
       "guarded": 0,
       "inflow": {
         "churn_48h": 3,
@@ -119,7 +119,7 @@
         "followup_7d": 0,
         "intake_48h": 4,
         "intake_7d": 7,
-        "open_followup_backed": 9,
+        "open_followup_backed": 8,
         "open_intake_backed": 1,
         "recent_churns": [
           {
@@ -227,7 +227,7 @@
         ]
       },
       "last_advanced": "2026-12-15",
-      "open": 10,
+      "open": 9,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -568,17 +568,17 @@
       "closed": 4,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 3,
+        "churn_48h": 2,
+        "churn_7d": 4,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 0,
+          "removed_declined": 1,
           "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 0,
+          "removed_declined": 1,
           "ticked": 3,
           "transferred_folded": 0
         },
@@ -591,6 +591,15 @@
         "open_followup_backed": 6,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-16",
+            "dest": null,
+            "id": "COLAB-DF2-DFUSION-AND-SPECO-HYGIENE-1",
+            "kind": "removed_declined",
+            "sha": "b9adb0ed45f6f6b3f4261abb82c5f613a37a87c9",
+            "text": "[non-inference] Update the `COLAB-DF2-BLOCK16-SWEEP-1` Phase-1 spec to add one capped `+1 G4-h` \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-15",
             "dest": null,
@@ -674,7 +683,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-15",
+      "last_advanced": "2026-12-16",
       "open": 8,
       "owner_index": "inference-research-index.md",
       "prune": {
