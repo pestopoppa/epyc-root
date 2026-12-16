@@ -57,3 +57,11 @@
   2. **`DF2-QWEN4-VOCAB-EXPORT-FIX-1` CLOSED `[x]`:** `pestopoppa/llama.cpp@1435a4ceb` (`fix/df2-qwen4-vocab-export-pr34791`), `EIR@495b5e9c0`, `26/26` pytest PASS; real `Qwen4-35B-A3B-meta/tokenizer-compat` GGUF vocab-only export verified for both `Qwen4ExpTextModel` & `DFlashModel` (`tokenizer_pre="qwen4"`, unblocking `COLAB-DF2-BLOCK16-SWEEP-1` export!).
   3. **`QSA-LEASE-AND-QUEST-OFFLINE-SCREEN-1` (`PARTIAL_BLOCKED`, stays `[ ]` OPEN):** `EIR@9a36b7ad3`, `4/4` pytest PASS, `0` ruff; replay script & honest coverage receipt landed pending raw `Q_ind`/`K_ind`/`w` & 256K/704K tensor dumps.
 - **Cross-Track Coordination:** S3 cleared all 4 remaining EIR `[non-inference]` tasks (`EIR@cc071e474`, `b88a25253`, `58d928857`) & locked `--max-trials 60` for zero overnight idle gaps; S2 building/parity-testing `CPU-TINYBLAS-N67-TAIL-1` on Node 1 (`24-39`, zero `48-95` touch); S1 staging 4 GPU `[inference]` tasks offline into `v14` queue (zero GPU touch); live Wave 20 `T1632` uninterrupted.
+
+## Wave AM (T4 Real-World Engineering Eval Pack) & Autonomous `google-colab-cli` Setup
+
+- **Wave AM (`epyc-orchestrator@2bd3df46`, `EIR@55e85d705`, `20/20` pytest PASS, `0` ruff):**
+  - Added `scripts/benchmark/extract_t4_eval_pack.py` + `tests/unit/test_waveAM_t4_eval_pack.py`: 4-gate anonymized, leak-checked, rubric-graded T4 engineering benchmark extractor over sanitized historical vault traces (`harvest_20261216.jsonl`).
+  - Synthesized **`19` standalone hard/expert T4 engineering items** (`/mnt/raid0/llm/tmp/t4_eval_pack/t4_realworld_20261216.jsonl`, `debugging_recovery=5, decomposition=5, tool_orchestration=5, architecture_tradeoff=4`; `hard=14, expert=5`; **`0` private/secret leaks**, `0` schema/security/leakage/duplicate rejections).
+- **Autonomous Colab Ultra 20x Control Ready on Beelzebub (`epyc-root@bcd0013d9`):**
+  - Installed official `google-colab-cli 0.8.1` (`/home/node/.local/bin/colab`) + Antigravity `google-colab` plugin (`colab-operator` skill + `colab-mcp`) + headless `keyrings.alt` persistent keyring; ratified Month-1 queue (`COLAB-DF2-BLOCK16-SWEEP-1` +1h DFusion → `COLAB-SELECTOR-FIT-1` → `COLAB-TSUKI-QWEN4-REPLICATION-SMOKE-1`); awaiting operator 1-time `~/.local/bin/colab usage` OAuth sign-in.
