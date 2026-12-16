@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-03",
-      "open": 177
+      "open": 176
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -15,7 +15,7 @@
     "research-evaluation-index.md": {
       "blocked": 1,
       "handoffs": 3,
-      "oldest_advance": "2026-12-07",
+      "oldest_advance": "2026-12-11",
       "open": 76
     },
     "reviewer-control-plane-index.md": {
@@ -34,7 +34,7 @@
       "blocked": 1,
       "handoffs": 2,
       "oldest_advance": "2026-12-01",
-      "open": 73
+      "open": 72
     }
   },
   "duplicates": {},
@@ -44,17 +44,17 @@
       "closed": 6,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 0,
+        "churn_48h": 1,
+        "churn_7d": 1,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 0,
+          "removed_declined": 1,
           "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 0,
+          "removed_declined": 1,
           "ticked": 0,
           "transferred_folded": 0
         },
@@ -66,7 +66,17 @@
         "intake_7d": 1,
         "open_followup_backed": 26,
         "open_intake_backed": 0,
-        "recent_churns": [],
+        "recent_churns": [
+          {
+            "date": "2026-12-16",
+            "dest": null,
+            "id": "AMD-UP-HIP-PR-BENCH-CORPUS-1",
+            "kind": "removed_declined",
+            "sha": "6658fa949b3ca2bc5e8c116e755978d4f2da0adb",
+            "text": "[non-inference] Mine a frozen sample of merged `llama.cpp` HIP performance PRs into reproducible\u2026",
+            "window_48h": true
+          }
+        ],
         "recent_followups": [],
         "recent_intakes": [
           {
@@ -80,7 +90,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-09",
+      "last_advanced": "2026-12-16",
       "open": 26,
       "owner_index": "inference-research-index.md",
       "prune": {
@@ -477,29 +487,39 @@
       "closed_in_file": 8,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 0,
+        "churn_48h": 1,
+        "churn_7d": 1,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 0,
+        "closed_48h": 1,
+        "closed_7d": 1,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 1,
         "open_followup_backed": 22,
         "open_intake_backed": 4,
-        "recent_churns": [],
+        "recent_churns": [
+          {
+            "date": "2026-12-16",
+            "dest": null,
+            "id": "SPEC-CACHE-IDENTITY-AND-PARITY-CORPUS-1",
+            "kind": "ticked",
+            "sha": "6658fa949b3ca2bc5e8c116e755978d4f2da0adb",
+            "text": "[non-inference] Extend offline speculative/PLE regression fixtures to validate cached quantized-\u2026",
+            "window_48h": true
+          }
+        ],
         "recent_followups": [],
         "recent_intakes": [
           {
@@ -513,7 +533,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-07",
+      "last_advanced": "2026-12-16",
       "needs_owner": 26,
       "open": 26,
       "owner_index": "research-evaluation-index.md",
@@ -574,7 +594,7 @@
     },
     "colab-training-program.md": {
       "blocked": 0,
-      "closed": 4,
+      "closed": 5,
       "guarded": 0,
       "inflow": {
         "churn_48h": 2,
@@ -597,7 +617,7 @@
         "followup_7d": 0,
         "intake_48h": 3,
         "intake_7d": 6,
-        "open_followup_backed": 6,
+        "open_followup_backed": 5,
         "open_intake_backed": 2,
         "recent_churns": [
           {
@@ -693,7 +713,7 @@
         ]
       },
       "last_advanced": "2026-12-16",
-      "open": 8,
+      "open": 7,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1282,8 +1302,8 @@
     "harness-program.md": {
       "archived_closed": 280,
       "blocked": 1,
-      "closed": 365,
-      "closed_in_file": 85,
+      "closed": 366,
+      "closed_in_file": 86,
       "guarded": 0,
       "inflow": {
         "churn_48h": 4,
@@ -1306,7 +1326,7 @@
         "followup_7d": 0,
         "intake_48h": 2,
         "intake_7d": 7,
-        "open_followup_backed": 58,
+        "open_followup_backed": 57,
         "open_intake_backed": 12,
         "recent_churns": [
           {
@@ -1436,7 +1456,7 @@
       },
       "last_advanced": "2026-12-15",
       "needs_owner": 1,
-      "open": 69,
+      "open": 68,
       "owner_index": "user-facing-harness-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2754,7 +2774,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 4,
+        "churn_7d": 2,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2764,11 +2784,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 4,
+        "closed_7d": 2,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -2792,24 +2812,6 @@
             "kind": "ticked",
             "sha": "9e371fd68aede21402280b70da923634a2a0bd3a",
             "text": "[non-inference] Before evaluating any Edro-style cooperative HIP memory-throttle or ROCm CU-mask\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-09",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "d12a13d269704d598d847d7156a2340458da2c03",
-            "text": "CS-8.STT2 \u2014 build the candidate STT runners CPU-first in experimental directories (never inside \u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-09",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "d12a13d269704d598d847d7156a2340458da2c03",
-            "text": "CS-8.STT3 \u2014 whisper parity gate for the multi-family runners before any of their whisper numbers\u2026",
             "window_48h": false
           }
         ],

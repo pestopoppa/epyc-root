@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-16T09:42:16Z",
-  "head_sha": "51c3902f1056cdfad3d35221aae90119cc9ab40d",
+  "generated_at": "2026-12-16T09:43:45Z",
+  "head_sha": "6658fa949b3ca2bc5e8c116e755978d4f2da0adb",
   "inflow_summary": {
-    "churn_48h": 51,
+    "churn_48h": 53,
     "churn_7d": 139,
     "churn_breakdown_48h": {
       "completed_archive": 0,
-      "removed_declined": 4,
-      "ticked": 47,
+      "removed_declined": 5,
+      "ticked": 48,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
-      "removed_declined": 4,
-      "ticked": 135,
+      "removed_declined": 5,
+      "ticked": 134,
       "transferred_folded": 0
     },
-    "closed_48h": 47,
-    "closed_7d": 135,
+    "closed_48h": 48,
+    "closed_7d": 134,
     "followup_48h": 4,
     "followup_7d": 6,
     "intake_48h": 61,
@@ -306,7 +306,7 @@
     },
     {
       "actionable_open": 2,
-      "age_days": 9,
+      "age_days": 0,
       "archived_closed": 75,
       "blocked": 0,
       "blocked_by": [],
@@ -325,29 +325,39 @@
       "handoff": "benchmark-suites.md",
       "id": "EVL-08",
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 0,
+        "churn_48h": 1,
+        "churn_7d": 1,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 0,
+        "closed_48h": 1,
+        "closed_7d": 1,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 1,
         "open_followup_backed": 22,
         "open_intake_backed": 4,
-        "recent_churns": [],
+        "recent_churns": [
+          {
+            "date": "2026-12-16",
+            "dest": null,
+            "id": "SPEC-CACHE-IDENTITY-AND-PARITY-CORPUS-1",
+            "kind": "ticked",
+            "sha": "6658fa949b3ca2bc5e8c116e755978d4f2da0adb",
+            "text": "[non-inference] Extend offline speculative/PLE regression fixtures to validate cached quantized-\u2026",
+            "window_48h": true
+          }
+        ],
         "recent_followups": [],
         "recent_intakes": [
           {
@@ -361,7 +371,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-07",
+      "last_advanced": "2026-12-16",
       "next_action": "Coordinate CJ-13 live agreement/cost acceptance with MI210 owner; advance TU-DTAP-2-CRM-PAIR (TU-MH-1 & TU-LED-1 closed)",
       "open": 26,
       "priority": 0.4286,
@@ -1689,7 +1699,7 @@
       "id": "INF-79",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 4,
+        "churn_7d": 2,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1699,11 +1709,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 4,
+        "closed_7d": 2,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -1727,24 +1737,6 @@
             "kind": "ticked",
             "sha": "9e371fd68aede21402280b70da923634a2a0bd3a",
             "text": "[non-inference] Before evaluating any Edro-style cooperative HIP memory-throttle or ROCm CU-mask\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-09",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "d12a13d269704d598d847d7156a2340458da2c03",
-            "text": "CS-8.STT2 \u2014 build the candidate STT runners CPU-first in experimental directories (never inside \u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-09",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "d12a13d269704d598d847d7156a2340458da2c03",
-            "text": "CS-8.STT3 \u2014 whisper parity gate for the multi-family runners before any of their whisper numbers\u2026",
             "window_48h": false
           }
         ],
@@ -2239,7 +2231,7 @@
     },
     {
       "actionable_open": 15,
-      "age_days": 7,
+      "age_days": 0,
       "blocked": 0,
       "blocked_by": [
         "INF-70"
@@ -2258,17 +2250,17 @@
       "handoff": "amd-upstream-contribution.md",
       "id": "INF-88",
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 0,
+        "churn_48h": 1,
+        "churn_7d": 1,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 0,
+          "removed_declined": 1,
           "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 0,
+          "removed_declined": 1,
           "ticked": 0,
           "transferred_folded": 0
         },
@@ -2280,7 +2272,17 @@
         "intake_7d": 1,
         "open_followup_backed": 26,
         "open_intake_backed": 0,
-        "recent_churns": [],
+        "recent_churns": [
+          {
+            "date": "2026-12-16",
+            "dest": null,
+            "id": "AMD-UP-HIP-PR-BENCH-CORPUS-1",
+            "kind": "removed_declined",
+            "sha": "6658fa949b3ca2bc5e8c116e755978d4f2da0adb",
+            "text": "[non-inference] Mine a frozen sample of merged `llama.cpp` HIP performance PRs into reproducible\u2026",
+            "window_48h": true
+          }
+        ],
         "recent_followups": [],
         "recent_intakes": [
           {
@@ -2294,7 +2296,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-09",
+      "last_advanced": "2026-12-16",
       "next_action": "Run AMD-UP-0 source and overlap preflight, then first-wave scouts AMD-UP-1, AMD-UP-2, AMD-UP-4",
       "open": 26,
       "priority": 0.6786,
@@ -2322,15 +2324,15 @@
         "INF-50",
         "INF-59"
       ],
-      "closed": 4,
-      "dispatchable": 8,
+      "closed": 5,
+      "dispatchable": 7,
       "domain": "inference-research",
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 3,
         "inference_gated": 0,
-        "operator_gated": 5
+        "operator_gated": 4
       },
       "guarded": 0,
       "handoff": "colab-training-program.md",
@@ -2356,7 +2358,7 @@
         "followup_7d": 0,
         "intake_48h": 3,
         "intake_7d": 6,
-        "open_followup_backed": 6,
+        "open_followup_backed": 5,
         "open_intake_backed": 2,
         "recent_churns": [
           {
@@ -2453,7 +2455,7 @@
       },
       "last_advanced": "2026-12-16",
       "next_action": "Target Qwen4-35B-A3B for BLOCK16 (1h) & SELECTOR-FIT; PHOTON-KV 1-2h smoke only until Qwen4-27B",
-      "open": 8,
+      "open": 7,
       "priority": 0.1071,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): COLAB-PHOTON-KV-COMPRESSOR-27B-1 [non-inference] Train a PHOTON-style learned KV compresso",
@@ -3628,14 +3630,14 @@
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 365,
-      "closed_in_file": 85,
-      "dispatchable": 69,
+      "closed": 366,
+      "closed_in_file": 86,
+      "dispatchable": 68,
       "domain": "user-facing-harness",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
-        "dep_blocked": 10,
+        "dep_blocked": 9,
         "inference_gated": 46,
         "operator_gated": 14
       },
@@ -3663,7 +3665,7 @@
         "followup_7d": 0,
         "intake_48h": 2,
         "intake_7d": 7,
-        "open_followup_backed": 58,
+        "open_followup_backed": 57,
         "open_intake_backed": 12,
         "recent_churns": [
           {
@@ -3793,7 +3795,7 @@
       },
       "last_advanced": "2026-12-15",
       "next_action": "CODEMODE-AB-V2 r2 -> CODEMODE-REL-FLIP -> CM-2/CM-4/CM-5 (CM-3, CODEMODE-GUARDS/EFFECT closed); CM-COMPACT Step 2; DATAFILTER-8B",
-      "open": 70,
+      "open": 69,
       "priority": 0.8214,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep UFH12-REQUESTB-FULL-PRIVATE-APPLY-1: harness fix (ws58)",
