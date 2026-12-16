@@ -188,11 +188,11 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-16T10:59:27Z",
-  "head_sha": "67483a92b90a8878b1e68c0860fde01021090ca8",
+  "generated_at": "2026-12-16T12:04:55Z",
+  "head_sha": "e10d916d15ab3873610f9b0059d507f1a010e9f4",
   "inflow_summary": {
     "churn_48h": 48,
-    "churn_7d": 135,
+    "churn_7d": 133,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 5,
@@ -202,11 +202,11 @@
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 5,
-      "ticked": 130,
+      "ticked": 128,
       "transferred_folded": 0
     },
     "closed_48h": 43,
-    "closed_7d": 130,
+    "closed_7d": 128,
     "followup_48h": 4,
     "followup_7d": 6,
     "intake_48h": 47,
@@ -1060,7 +1060,7 @@
       "id": "INF-59",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 7,
+        "churn_7d": 6,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1070,11 +1070,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 7,
+        "closed_7d": 6,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 3,
@@ -1134,15 +1134,6 @@
             "kind": "ticked",
             "sha": "b77eeefd238c44cc6aa3da0e8cfeb92bdf78820f",
             "text": "[non-inference] Port AuthorityKV's Apache-2.0 training-free protected/eligible/demoted tier-then\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-09",
-            "dest": null,
-            "id": "LOD-OFFLINE-FRONTIER-AND-PAGEMEAN-1",
-            "kind": "ticked",
-            "sha": "a23cf4acd3d98630cff101785c350739c6212283",
-            "text": "[non-inference] Run a zero-champion-contact Zen 5 offline KV frontier and semantic page-mean INT\u2026",
             "window_48h": false
           }
         ],
@@ -3423,7 +3414,7 @@
       "id": "RTG-58",
       "inflow": {
         "churn_48h": 4,
-        "churn_7d": 22,
+        "churn_7d": 21,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3433,11 +3424,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 22,
+          "ticked": 21,
           "transferred_folded": 0
         },
         "closed_48h": 4,
-        "closed_7d": 22,
+        "closed_7d": 21,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 1,

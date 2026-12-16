@@ -1689,7 +1689,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 4,
-        "churn_7d": 22,
+        "churn_7d": 21,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1699,11 +1699,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 22,
+          "ticked": 21,
           "transferred_folded": 0
         },
         "closed_48h": 4,
-        "closed_7d": 22,
+        "closed_7d": 21,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 1,
@@ -1872,7 +1872,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 7,
+        "churn_7d": 6,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1882,11 +1882,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 7,
+        "closed_7d": 6,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 3,
@@ -1946,15 +1946,6 @@
             "kind": "ticked",
             "sha": "b77eeefd238c44cc6aa3da0e8cfeb92bdf78820f",
             "text": "[non-inference] Port AuthorityKV's Apache-2.0 training-free protected/eligible/demoted tier-then\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-09",
-            "dest": null,
-            "id": "LOD-OFFLINE-FRONTIER-AND-PAGEMEAN-1",
-            "kind": "ticked",
-            "sha": "a23cf4acd3d98630cff101785c350739c6212283",
-            "text": "[non-inference] Run a zero-champion-contact Zen 5 offline KV frontier and semantic page-mean INT\u2026",
             "window_48h": false
           }
         ],
