@@ -24,6 +24,13 @@
 |---|---:|---:|---:|---:|---:|
 | **2026-12** | **200.0 h** (180–220) | **9–19 h** (`Qwen4-35B-A3B` sweep/selector + 1h DFusion arm + 2–3h `P10` Tsuki smoke; PHOTON smoke DEFERRED; Healing declined 0h) | **0.0 h** | **0 / 2,000** | **~200.0 h** |
 
+### Operator Ratification — 2026-12-16 Month-1 Colab Execution Queue
+- **Approved by operator (Daniele, 2026-12-16T09:49Z)** via `antigravity_cli.ipynb` (Colab Ultra 20x G4/H100 runtime, `9–19 G4-h` committed ceiling out of `~200 G4-h/mo`, `0.0 h` burned):
+  1. **`COLAB-DF2-BLOCK16-SWEEP-1` Phase 1** (`~1–2 G4-h`, `Qwen4-35B-A3B` DFlash2 block-16 + capped `+1.0 G4-h` `--arm dfusion_slotmix` gated on export/load/parity; `DF2-QWEN4-VOCAB-EXPORT-FIX-1` cleared at `pestopoppa/llama.cpp@1435a4ceb`; mandatory 20-step interrupt-at-10 Drive resume smoke first).
+  2. **`COLAB-SELECTOR-FIT-1`** (`4–12 G4-h`, `Qwen4-35B-A3B` DFlash2 top-16 selector fit).
+  3. **`COLAB-TSUKI-QWEN4-REPLICATION-SMOKE-1`** (`<=3.0 G4-h`, throwaway G4 VM, >=2 seeds, G1–G6 gates).
+- **Holds preserved:** Full `COLAB-PHOTON-KV-COMPRESSOR-27B-1` held for `Qwen4-27B` release (`1–2 h` smoke optional); `COLAB-DF2-FT1-REALIGN-PILOT-1` & `COLAB-DISTILL-DWC-CDOPD-PILOT-1` on HOLD; `COLAB-HEALING-KV-MAPS-PILOT-1` & Qwen4 own-harness RL remain `0 G4-h` declined/blocked.
+
 ### Active Queue & Returned Artifact Ledger
 
 | Queue | Box ID | Target Model & Gate | Status | Est. G4-h | Packaging (`scripts/colab_prep/`) | Drive Checkpoint / Returned Artifact SHA-256 |
