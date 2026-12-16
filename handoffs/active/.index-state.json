@@ -109,12 +109,12 @@
       "closed_in_file": 64,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 4,
+        "churn_48h": 3,
         "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -123,7 +123,7 @@
           "ticked": 7,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
+        "closed_48h": 3,
         "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -166,7 +166,7 @@
             "kind": "ticked",
             "sha": "d91421d1e308ba97036869464e37e855d4d68f78",
             "text": "[non-inference] Build an offline deterministic gfx90a (CDNA2: 104 CU, wave64, 64 KiB LDS, 1.6 TB\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-13",
@@ -338,12 +338,12 @@
       "closed_in_file": 41,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 16,
+        "churn_48h": 14,
         "churn_7d": 16,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
-          "ticked": 14,
+          "ticked": 12,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -352,7 +352,7 @@
           "ticked": 14,
           "transferred_folded": 0
         },
-        "closed_48h": 14,
+        "closed_48h": 12,
         "closed_7d": 14,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -741,7 +741,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 2,
-        "churn_7d": 4,
+        "churn_7d": 3,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
@@ -751,11 +751,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 3,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 3,
+        "closed_7d": 2,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -788,15 +788,6 @@
             "kind": "ticked",
             "sha": "3631a46b761107e4b06fd1e3f7dc55494cbafc48",
             "text": "[non-inference] Run a one-off non-inference audit of epyc-orchestrator request assembly enforcin\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-09",
-            "dest": null,
-            "id": "CM-BOOKMARK-RECOVERABLE-POINTER-1",
-            "kind": "ticked",
-            "sha": "8ce444d7efd46e3f7805cd57447f907f1f37fcc0",
-            "text": "[non-inference] Prototype and replay Context Bookmarking typed recoverable pointers + single loa\u2026",
             "window_48h": false
           }
         ],
@@ -1137,22 +1128,22 @@
       "closed_in_file": 47,
       "guarded": 1,
       "inflow": {
-        "churn_48h": 9,
-        "churn_7d": 14,
+        "churn_48h": 7,
+        "churn_7d": 12,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 9,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 14,
+          "ticked": 12,
           "transferred_folded": 0
         },
-        "closed_48h": 9,
-        "closed_7d": 14,
+        "closed_48h": 7,
+        "closed_7d": 12,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 7,
@@ -1230,7 +1221,7 @@
             "kind": "ticked",
             "sha": "d91421d1e308ba97036869464e37e855d4d68f78",
             "text": "[non-inference] Wire the already-built EV-14b 3-state resolution-band gate (PASS/INCONCLUSIVE_BA\u2026",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -1307,7 +1298,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 5,
-        "churn_7d": 18,
+        "churn_7d": 17,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1317,11 +1308,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 18,
+          "ticked": 17,
           "transferred_folded": 0
         },
         "closed_48h": 5,
-        "closed_7d": 18,
+        "closed_7d": 17,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -1697,22 +1688,22 @@
       "closed_in_file": 114,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 23,
+        "churn_48h": 4,
+        "churn_7d": 22,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 23,
+          "ticked": 22,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 23,
+        "closed_48h": 4,
+        "closed_7d": 22,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 1,
@@ -1763,7 +1754,7 @@
             "kind": "ticked",
             "sha": "d91421d1e308ba97036869464e37e855d4d68f78",
             "text": "[non-inference] Run an offline replay screen on saved multi-turn agentic prompt traces comparing\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-13",
@@ -1881,7 +1872,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 8,
+        "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1891,11 +1882,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 8,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 8,
+        "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 3,
@@ -1964,15 +1955,6 @@
             "kind": "ticked",
             "sha": "a23cf4acd3d98630cff101785c350739c6212283",
             "text": "[non-inference] Run a zero-champion-contact Zen 5 offline KV frontier and semantic page-mean INT\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-09",
-            "dest": null,
-            "id": "INF59-CALKV-CONST-CONTROL-AND-KEYKLD-1",
-            "kind": "ticked",
-            "sha": "4f402f87ef6f0bedd96bce247fc62504261751c6",
-            "text": "[non-inference] Add a key-token KLD subset (CalKV long-context-dependent tokens) and a 4-rung co\u2026",
             "window_48h": false
           }
         ],
@@ -2212,12 +2194,12 @@
       "closed_in_file": 4,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
+        "churn_48h": 0,
         "churn_7d": 1,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2226,7 +2208,7 @@
           "ticked": 1,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
+        "closed_48h": 0,
         "closed_7d": 1,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -2242,7 +2224,7 @@
             "kind": "ticked",
             "sha": "9556f8739dfd7c63fd6ceff4d03574f6ebf01ada",
             "text": "[inference] Backport upstream PR #34649's 6-line needs_batch_threads() decode-threadpool selecto\u2026",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_followups": [],
