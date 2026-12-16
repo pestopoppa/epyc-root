@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-16T09:43:45Z",
-  "head_sha": "6658fa949b3ca2bc5e8c116e755978d4f2da0adb",
+  "generated_at": "2026-12-16T09:48:07Z",
+  "head_sha": "6d7d78e83252611aabc0814ce9b5136c918f1675",
   "inflow_summary": {
-    "churn_48h": 53,
-    "churn_7d": 139,
+    "churn_48h": 55,
+    "churn_7d": 141,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 5,
-      "ticked": 48,
+      "ticked": 50,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 5,
-      "ticked": 134,
+      "ticked": 136,
       "transferred_folded": 0
     },
-    "closed_48h": 48,
-    "closed_7d": 134,
+    "closed_48h": 50,
+    "closed_7d": 136,
     "followup_48h": 4,
     "followup_7d": 6,
     "intake_48h": 61,
@@ -2338,22 +2338,22 @@
       "handoff": "colab-training-program.md",
       "id": "INF-89",
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 4,
+        "churn_48h": 3,
+        "churn_7d": 5,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 3,
+          "ticked": 4,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 3,
+        "closed_48h": 2,
+        "closed_7d": 4,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 3,
@@ -2361,6 +2361,15 @@
         "open_followup_backed": 5,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-16",
+            "dest": null,
+            "id": "DF2-QWEN4-VOCAB-EXPORT-FIX-1",
+            "kind": "ticked",
+            "sha": "6d7d78e83252611aabc0814ce9b5136c918f1675",
+            "text": "[non-inference] Port llama.cpp PR #34791's shared BPE vocab writer fix (eliminating cross-class \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-16",
             "dest": null,
@@ -3626,7 +3635,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
@@ -3645,22 +3654,22 @@
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 4,
-        "churn_7d": 17,
+        "churn_48h": 5,
+        "churn_7d": 18,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 17,
+          "ticked": 18,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
-        "closed_7d": 17,
+        "closed_48h": 5,
+        "closed_7d": 18,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -3668,6 +3677,15 @@
         "open_followup_backed": 57,
         "open_intake_backed": 12,
         "recent_churns": [
+          {
+            "date": "2026-12-16",
+            "dest": null,
+            "id": "HARNESS-FAILURE-CODE-TAGGER-1",
+            "kind": "ticked",
+            "sha": "6d7d78e83252611aabc0814ce9b5136c918f1675",
+            "text": "[non-inference] Build a zero-GPU offline trajectory tagger reusing `TraceGym`'s failure-code tax\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-15",
             "dest": null,
@@ -3730,15 +3748,6 @@
             "sha": "a2ce2338a21aea07382aacc9c41092bd622d0f02",
             "text": "HIL-LB1a \u2014 Check whether the live free-form streaming repetition guard cuts unconstrained JSON-s\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-13",
-            "dest": null,
-            "id": "HARNESS-COW-SANDBOX-FORK-1",
-            "kind": "ticked",
-            "sha": "febbdfe1b03b27adb15b9189217711ea835a3973",
-            "text": "[non-inference] Prototype disposable Linux userns + overlayfs candidate forks (with memfd transi\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -3793,7 +3802,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-15",
+      "last_advanced": "2026-12-16",
       "next_action": "CODEMODE-AB-V2 r2 -> CODEMODE-REL-FLIP -> CM-2/CM-4/CM-5 (CM-3, CODEMODE-GUARDS/EFFECT closed); CM-COMPACT Step 2; DATAFILTER-8B",
       "open": 69,
       "priority": 0.8214,
