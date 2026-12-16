@@ -188,27 +188,27 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-15T16:54:45Z",
-  "head_sha": "89ac90a504fa69b37ce85f81a22a9f9b7c8eb422",
+  "generated_at": "2026-12-16T09:06:50Z",
+  "head_sha": "9475ce41958f7780a704ed6555e20cebf1d62239",
   "inflow_summary": {
-    "churn_48h": 50,
-    "churn_7d": 172,
+    "churn_48h": 49,
+    "churn_7d": 137,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 3,
-      "ticked": 47,
+      "ticked": 46,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
-      "removed_declined": 9,
-      "ticked": 163,
+      "removed_declined": 3,
+      "ticked": 134,
       "transferred_folded": 0
     },
-    "closed_48h": 47,
-    "closed_7d": 163,
+    "closed_48h": 46,
+    "closed_7d": 134,
     "followup_48h": 4,
-    "followup_7d": 7,
+    "followup_7d": 6,
     "intake_48h": 49,
     "intake_7d": 112,
     "retired_churn_48h": [],
@@ -217,7 +217,7 @@
   "nodes": [
     {
       "actionable_open": 7,
-      "age_days": 4,
+      "age_days": 5,
       "archived_closed": 134,
       "blocked": 1,
       "blocked_by": [],
@@ -237,7 +237,7 @@
       "id": "EVL-02",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 2,
+        "churn_7d": 1,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -247,11 +247,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 2,
+        "closed_7d": 1,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -266,15 +266,6 @@
             "kind": "ticked",
             "sha": "8ba237160fd9db2f1dca93addd3c0a95955948d2",
             "text": "[inference] Run a two-stage zero-training GDN time-step-bias probe testing intake-3880's overtur\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "21e2a36d2c739314931ff1c841e133396c72125f",
-            "text": "WG-LFMI-2 \u2014 CPU + GPU decode, interleaved, both quants. Report pp/tg with stddev, peak",
             "window_48h": false
           }
         ],
@@ -315,7 +306,7 @@
     },
     {
       "actionable_open": 2,
-      "age_days": 8,
+      "age_days": 9,
       "archived_closed": 75,
       "blocked": 0,
       "blocked_by": [],
@@ -382,7 +373,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 2,
+      "age_days": 3,
       "archived_closed": 139,
       "blocked": 1,
       "blocked_by": [],
@@ -402,7 +393,7 @@
       "id": "EVL-10",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 3,
+        "churn_7d": 2,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -412,11 +403,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 3,
+        "closed_7d": 2,
         "followup_48h": 1,
         "followup_7d": 1,
         "intake_48h": 0,
@@ -440,15 +431,6 @@
             "kind": "ticked",
             "sha": "3631a46b761107e4b06fd1e3f7dc55494cbafc48",
             "text": "[non-inference] Add a LIMIT-small (46 documents, all pairs) plus synonym-variant control cell to\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": "KT-5",
-            "kind": "ticked",
-            "sha": "f05c59e803c528f41aacf07b66f1d744dea87b3b",
-            "text": "[S] Split the Claude memory `MEMORY.md` index into category index files under the load limit, an\u2026",
             "window_48h": false
           }
         ],
@@ -506,7 +488,7 @@
     },
     {
       "actionable_open": 7,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 240,
       "blocked": 0,
       "blocked_by": [],
@@ -526,7 +508,7 @@
       "id": "EVL-14",
       "inflow": {
         "churn_48h": 9,
-        "churn_7d": 15,
+        "churn_7d": 14,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -536,11 +518,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 15,
+          "ticked": 14,
           "transferred_folded": 0
         },
         "closed_48h": 9,
-        "closed_7d": 15,
+        "closed_7d": 14,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 9,
@@ -694,7 +676,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 2,
+      "age_days": 3,
       "archived_closed": 1269,
       "blocked": 0,
       "blocked_by": [],
@@ -781,7 +763,7 @@
     },
     {
       "actionable_open": 4,
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 248,
       "blocked": 0,
       "blocked_by": [],
@@ -868,7 +850,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 2,
+      "age_days": 3,
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
@@ -888,7 +870,7 @@
       "id": "INF-50",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 9,
+        "churn_7d": 5,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -897,12 +879,12 @@
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 1,
-          "ticked": 8,
+          "removed_declined": 0,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 8,
+        "closed_7d": 5,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 8,
@@ -953,33 +935,6 @@
             "kind": "ticked",
             "sha": "3631a46b761107e4b06fd1e3f7dc55494cbafc48",
             "text": "[non-inference] Run an offline-only draft-head recall screen on captured Qwen4 draft hidden stat\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "310f693b4bd1b873040b784d4b8ab74629039f3a",
-            "text": "CAFE-3 \u2014 re-probing adaptive draft width, Phase B (REBUILD R1). Online controller for chain draf\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": "QWEN4-MTP-1207-BENCH-1",
-            "kind": "ticked",
-            "sha": "aaa27860008992bc639d08cdb9034c790cfd88df",
-            "text": "[inference] Download ggml-org Qwen4-35B-A3B 1207 MTP Q8_0 (26cf4dec...) alongside the pinned pre\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "842d35f67c21947d7b84a306fde258aee249ea72",
-            "text": "Missing control for the target-precision hypothesis. PROPOSED design correction, 2026-10-04 retr\u2026",
             "window_48h": false
           }
         ],
@@ -1056,7 +1011,7 @@
     },
     {
       "actionable_open": 3,
-      "age_days": 3,
+      "age_days": 4,
       "archived_closed": 138,
       "blocked": 0,
       "blocked_by": [],
@@ -1076,7 +1031,7 @@
       "id": "INF-59",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 10,
+        "churn_7d": 8,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1086,11 +1041,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 10,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 10,
+        "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 5,
@@ -1244,7 +1199,7 @@
     },
     {
       "actionable_open": 1,
-      "age_days": 2,
+      "age_days": 3,
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
@@ -1445,7 +1400,7 @@
     },
     {
       "actionable_open": 1,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 161,
       "blocked": 0,
       "blocked_by": [],
@@ -1597,7 +1552,7 @@
     },
     {
       "actionable_open": 2,
-      "age_days": 3,
+      "age_days": 4,
       "archived_closed": 112,
       "blocked": 0,
       "blocked_by": [],
@@ -1617,7 +1572,7 @@
       "id": "INF-77",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 4,
+        "churn_7d": 2,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1627,11 +1582,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 4,
+        "closed_7d": 2,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -1655,24 +1610,6 @@
             "kind": "ticked",
             "sha": "0176c0c3040d67befe6685bfca74430cff6494d3",
             "text": "[inference] Port the 8-PR HIP-clean upstream `llama-moe-cache` stack (`#29887..#33133`, `#30966`\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-09",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "1fec03922b1a701f08833d49cca0d77a56b23cff",
-            "text": "DS41-C7.2 \u2014 Break out GGML_OP_TOP_K and the indexer from the DS41-C8 node profile (intake-2120#r\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "b82965169122146184d9dad8f956c864842d8cc5",
-            "text": "DS41-W6.1 \u2014 DSpark alpha and block-2/3 speedup at the card sampling (temperature 1.0, top_p 1.0)\u2026",
             "window_48h": false
           }
         ],
@@ -1716,7 +1653,7 @@
     },
     {
       "actionable_open": 19,
-      "age_days": 3,
+      "age_days": 4,
       "archived_closed": 121,
       "blocked": 2,
       "blocked_by": [],
@@ -1736,7 +1673,7 @@
       "id": "INF-79",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 9,
+        "churn_7d": 4,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1745,12 +1682,12 @@
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 1,
-          "ticked": 8,
+          "removed_declined": 0,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 8,
+        "closed_7d": 4,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -1792,42 +1729,6 @@
             "kind": "ticked",
             "sha": "d12a13d269704d598d847d7156a2340458da2c03",
             "text": "CS-8.STT3 \u2014 whisper parity gate for the multi-family runners before any of their whisper numbers\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-09",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "88a8d96e2bfcee3796ed6a4d0a62b6eb9be6c262",
-            "text": "CS-26.LID1 \u2014 language-ID router comparison for per-language routing (report only), pre-declared \u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-09",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "2c3f8dc90beea955bbf4c25b05732238a377c390",
-            "text": "CS-8.G1B-CUSTODY-20261101 \u2014 bind and qualify the predeclared Whisper screen. The [intermediate r\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-09",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "10b5b37cb446b70e43e13c770a6826c83a5bdd19",
-            "text": "CS-26.F1 \u2014 CPU degraded-mode STT contention screen (not the declined CS-11 partition test: no pr\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-09",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "8c61521106c7317ce5fbe97594be9679b68d2d79",
-            "text": "CS-26.F2 \u2014 architect decode cost of CPU-resident STT (the inverse of CS-26.F1; operator 2026-10-\u2026",
             "window_48h": false
           }
         ],
@@ -1888,7 +1789,7 @@
     },
     {
       "actionable_open": 1,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 72,
       "blocked": 0,
       "blocked_by": [],
@@ -1908,7 +1809,7 @@
       "id": "INF-80",
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 10,
+        "churn_7d": 8,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1918,11 +1819,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 10,
+          "ticked": 8,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 10,
+        "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 5,
@@ -2074,7 +1975,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 153,
       "blocked": 0,
       "blocked_by": [
@@ -2247,7 +2148,7 @@
     },
     {
       "actionable_open": 1,
-      "age_days": 12,
+      "age_days": 13,
       "archived_closed": 24,
       "blocked": 0,
       "blocked_by": [],
@@ -2316,7 +2217,7 @@
     },
     {
       "actionable_open": 15,
-      "age_days": 6,
+      "age_days": 7,
       "blocked": 0,
       "blocked_by": [
         "INF-70"
@@ -2336,7 +2237,7 @@
       "id": "INF-88",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 2,
+        "churn_7d": 0,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2346,48 +2247,19 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 2,
+        "closed_7d": 0,
         "followup_48h": 0,
-        "followup_7d": 1,
+        "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 0,
         "open_followup_backed": 26,
         "open_intake_backed": 0,
-        "recent_churns": [
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": "AMD-UP-CPU-BASE-1",
-            "kind": "ticked",
-            "sha": "87b58c803995a679a779a01f6313a4ad54629876",
-            "text": "[inference] Run paired `P-UPSTREAM-CPU-1` unmodified-upstream CPU baseline (`origin/master@0a590\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "4ee7af2a0d8383b0421692a21bfe1b39beb71c1e",
-            "text": "AMD-UP-6 \u2014 hybrid/speculation liaison: reconcile existing hybrid inference and speculative-decod\u2026",
-            "window_48h": false
-          }
-        ],
-        "recent_followups": [
-          {
-            "date": "2026-12-08",
-            "id": "AMD-UP-CPU-BASE-1",
-            "intakes": [],
-            "title": "[inference] Run paired `P-UPSTREAM-CPU-1` unmodified-upstream CPU baseline (`origin/master@0a590\u2026",
-            "ts": "2026-12-08T22:23:17+00:00",
-            "via": "docs(strategy): file Fable 5.2 sparring review, 195-flag",
-            "window_48h": false
-          }
-        ],
+        "recent_churns": [],
+        "recent_followups": [],
         "recent_intakes": []
       },
       "last_advanced": "2026-12-09",
@@ -2412,7 +2284,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "blocked": 0,
       "blocked_by": [
         "INF-50",
@@ -2551,7 +2423,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 15,
+      "age_days": 16,
       "archived_closed": 149,
       "blocked": 0,
       "blocked_by": [
@@ -2620,7 +2492,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 102,
       "blocked": 0,
       "blocked_by": [
@@ -2642,7 +2514,7 @@
       "id": "REV-02",
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 2,
+        "churn_7d": 1,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2651,7 +2523,7 @@
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 1,
+          "removed_declined": 0,
           "ticked": 1,
           "transferred_folded": 0
         },
@@ -2672,15 +2544,6 @@
             "sha": "cf1e3be878334987386c11e12058c2e9b663ab8b",
             "text": "[non-inference] Offline calibrate and evaluate the MIT-licensed conformal-agent-error-attributio\u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": "OP-RESEARCH-INTAKE-DEPTH-REFINEMENTS-1",
-            "kind": "removed_declined",
-            "sha": "7c9064cea8a2c2845f6b6e77c8ed5483fb940ced",
-            "text": "[operator-decision] Operator selects which of the 4 balanced research-depth refinements to adopt\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -2718,7 +2581,7 @@
     },
     {
       "actionable_open": 10,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 314,
       "blocked": 1,
       "blocked_by": [],
@@ -2738,7 +2601,7 @@
       "id": "RTG-02",
       "inflow": {
         "churn_48h": 16,
-        "churn_7d": 18,
+        "churn_7d": 16,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 2,
@@ -2747,12 +2610,12 @@
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 3,
-          "ticked": 15,
+          "removed_declined": 2,
+          "ticked": 14,
           "transferred_folded": 0
         },
         "closed_48h": 14,
-        "closed_7d": 15,
+        "closed_7d": 14,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 3,
@@ -2886,7 +2749,7 @@
     },
     {
       "actionable_open": 3,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 213,
       "blocked": 0,
       "blocked_by": [],
@@ -3018,7 +2881,7 @@
     },
     {
       "actionable_open": 2,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 185,
       "blocked": 0,
       "blocked_by": [],
@@ -3169,7 +3032,7 @@
     },
     {
       "actionable_open": 4,
-      "age_days": 7,
+      "age_days": 8,
       "archived_closed": 102,
       "blocked": 0,
       "blocked_by": [
@@ -3238,7 +3101,7 @@
     },
     {
       "actionable_open": 1,
-      "age_days": 7,
+      "age_days": 8,
       "archived_closed": 317,
       "blocked": 0,
       "blocked_by": [],
@@ -3258,7 +3121,7 @@
       "id": "RTG-22",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 4,
+        "churn_7d": 0,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3267,56 +3130,19 @@
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
-          "removed_declined": 2,
-          "ticked": 2,
+          "removed_declined": 0,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 2,
+        "closed_7d": 0,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 0,
         "open_followup_backed": 17,
         "open_intake_backed": 0,
-        "recent_churns": [
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": "NIB2-94",
-            "kind": "removed_declined",
-            "sha": "f05c59e803c528f41aacf07b66f1d744dea87b3b",
-            "text": "(MEDIUM): **HF token hygiene after the 2026-10-20 argv exposure.** `chmod 600 /mnt/raid0/llm/cac\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": "LOOP-7",
-            "kind": "ticked",
-            "sha": "f05c59e803c528f41aacf07b66f1d744dea87b3b",
-            "text": "get owner confirmations for the 58 UNCLEAR KEEP dirs (8.1 GiB) in `/mnt/raid0/llm/tmp/disk-audit\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": "LOOP-52",
-            "kind": "ticked",
-            "sha": "f05c59e803c528f41aacf07b66f1d744dea87b3b",
-            "text": "`epyc.ready.v2` is gone; every session publishes through `publish_row.py` (`epyc.row.v3`). Done \u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-08",
-            "dest": null,
-            "id": null,
-            "kind": "removed_declined",
-            "sha": "f05c59e803c528f41aacf07b66f1d744dea87b3b",
-            "text": "GRANT-UNFILED-SUCCESSORS \u2014 12 disk-refused rows need owner successors and 4 need cancel confirma\u2026",
-            "window_48h": false
-          }
-        ],
+        "recent_churns": [],
         "recent_followups": [],
         "recent_intakes": []
       },
@@ -3342,7 +3168,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 7,
+      "age_days": 8,
       "archived_closed": 380,
       "blocked": 0,
       "blocked_by": [],
@@ -3411,7 +3237,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 2,
+      "age_days": 3,
       "archived_closed": 121,
       "blocked": 0,
       "blocked_by": [],
@@ -3543,7 +3369,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 450,
       "blocked": 0,
       "blocked_by": [],
@@ -3563,7 +3389,7 @@
       "id": "RTG-58",
       "inflow": {
         "churn_48h": 5,
-        "churn_7d": 29,
+        "churn_7d": 23,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3573,11 +3399,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 29,
+          "ticked": 23,
           "transferred_folded": 0
         },
         "closed_48h": 5,
-        "closed_7d": 29,
+        "closed_7d": 23,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 3,
@@ -3748,7 +3574,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
@@ -3767,22 +3593,22 @@
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 19,
+        "churn_48h": 4,
+        "churn_7d": 17,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 19,
+          "ticked": 17,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 19,
+        "closed_48h": 4,
+        "closed_7d": 17,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -3833,7 +3659,7 @@
             "kind": "ticked",
             "sha": "4b05e7b7c0dc7b81727e7979f04126bb0792dcab",
             "text": "CM-COMPACT \u2014 compact code-mode prompt A/B (intake-2789). [non-inference] Step 1 (no inference): \u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-13",
@@ -3937,7 +3763,7 @@
     },
     {
       "actionable_open": 2,
-      "age_days": 14,
+      "age_days": 15,
       "archived_closed": 2,
       "blocked": 0,
       "blocked_by": [],
