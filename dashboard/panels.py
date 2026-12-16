@@ -480,6 +480,15 @@ _PANEL_SOURCE_CATALOG = _index((
               "cards retain their own envelopes and cannot certify this producer.",
     ),
     PanelSource(
+        panel="live_lineup", kind=KIND_EXPORT,
+        payload_func="live_lineup_payload", route="/api/live_lineup",
+        health_route="/api/live_lineup/health", health_func="live_lineup_health",
+        producer="orchestrator live lineup", producer_repo="epyc-orchestrator",
+        evidence="orchestration/derived/live_lineup.json", timestamp_field="generated_ts",
+        absence_means="No live lineup has been exported; check the orchestrator producer and its output path.",
+        warn_s=86400, stale_s=604800, gates_health=True,
+    ),
+    PanelSource(
         panel="diagnostic_overrides",
         kind=KIND_LIVE,
         payload_func="diagnostic_overrides_payload",

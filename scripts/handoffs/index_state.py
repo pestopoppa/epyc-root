@@ -64,6 +64,8 @@ import importlib.util
 import json
 import os
 import re
+import socket
+import time
 import subprocess
 import sys
 from collections import defaultdict
@@ -2000,6 +2002,53 @@ def check(state: dict) -> list[str]:
     return errs
 
 
+def live_lineup_drift_warnings(lineup_path: Path | None = None, *, live_probe: bool = True,
+                               max_fresh_s: float = 300.0) -> list[str]:
+    if lineup_path is None:
+        if os.environ.get("EPYC_INDEX_SKIP_LIVE_LINEUP") == "1":
+            return []
+        override = os.environ.get("EPYC_LIVE_LINEUP_PATH")
+        paths = [Path("/mnt/raid0/llm/views/epyc-orchestrator-main/orchestration/derived/live_lineup.json"),
+                 Path("/mnt/raid0/llm/epyc-orchestrator/orchestration/derived/live_lineup.json")]
+        lineup_path = Path(override) if override else next((p for p in paths if p.exists()), paths[0])
+    warnings: list[str] = []
+    age = None
+    try:
+        data = json.loads(lineup_path.read_text())
+        if not isinstance(data, dict) or data.get("schema") != "epyc.live_lineup.v1":
+            raise ValueError("invalid schema")
+        age = time.time() - float(data["generated_ts"])
+        drift = data.get("drift") or []
+        if not isinstance(drift, list) or not all(isinstance(d, dict) for d in drift):
+            raise ValueError("invalid drift")
+        warnings = [str(d.get("message") or d) for d in drift]
+        if age <= max_fresh_s:
+            return warnings
+    except (OSError, ValueError, TypeError, KeyError):
+        age = None
+    root = Path("/mnt/raid0/llm/views/epyc-orchestrator-main")
+    if live_probe and root.is_dir():
+        for port in (8070, 8074, 8083, 8090, 8197, 8198):
+            try:
+                with socket.create_connection(("127.0.0.1", port), timeout=0.25):
+                    pass
+            except OSError:
+                continue
+            sys.path.insert(0, str(root))
+            try:
+                from src.runtime.live_lineup import build_live_lineup
+                live = build_live_lineup(root)
+                return [str(d.get("message") or d) for d in (live.get("drift") or [])]
+            except Exception:  # noqa: BLE001 — advisory probe must never block the check
+                break
+            finally:
+                if str(root) in sys.path:
+                    sys.path.remove(str(root))
+    if age is not None and age > 86400:
+        warnings.append(f"live_lineup.json is stale ({age:.0f}s old)")
+    return warnings
+
+
 def moved_row_warnings(state: dict, moves: list[dict] | None = None) -> list[str]:
     """C4 gap 3: a HAND row naming a file whose track(s) moved (.moves.jsonl) still points dispatch at the old file."""
     moves = load_moves() if moves is None else moves
@@ -2449,6 +2498,8 @@ def main(argv: list[str] | None = None) -> int:
         for warning in graph_freshness_warnings(state):
             print(f"ADVISORY WARNING: {warning}", file=sys.stderr)
         for warning in priority_file_warnings(state):
+            print(f"ADVISORY WARNING: {warning}", file=sys.stderr)
+        for warning in live_lineup_drift_warnings():
             print(f"ADVISORY WARNING: {warning}", file=sys.stderr)
         for warning in moved_row_warnings(state):
             print(f"ADVISORY WARNING: {warning}", file=sys.stderr)

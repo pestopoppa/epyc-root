@@ -1361,6 +1361,50 @@ def queue_payload() -> dict:
     }
 
 
+def _live_lineup_path() -> Path:
+    override = os.environ.get("EPYC_LIVE_LINEUP_PATH")
+    if override:
+        return Path(override)
+    paths = [Path("/mnt/raid0/llm/views/epyc-orchestrator-main/orchestration/derived/live_lineup.json"),
+             Path("/mnt/raid0/llm/epyc-orchestrator/orchestration/derived/live_lineup.json")]
+    return next((path for path in paths if path.exists()), paths[0])
+
+
+def live_lineup_payload() -> dict:
+    path = _live_lineup_path()
+    empty = {"drift": [], "drift_count": 0, "ports": {}, "roles": {}, "source_path": str(path)}
+    try:
+        data = json.loads(path.read_text())
+        if not isinstance(data, dict) or data.get("schema") != "epyc.live_lineup.v1":
+            raise ValueError("invalid schema")
+        drift = data.get("drift") or []
+        if not isinstance(drift, list) or not all(isinstance(d, dict) for d in drift):
+            raise ValueError("invalid drift")
+        ts = data.get("generated_ts")
+        if isinstance(ts, bool) or not isinstance(ts, (int, float)) or not math.isfinite(ts):
+            raise ValueError("invalid generated_ts")
+    except FileNotFoundError:
+        obs = panels.absent(panels.source("live_lineup"), f"{path} is missing")
+        return {**empty, "status": "absent", "_freshness": _panel_envelope("live_lineup", obs)}
+    except (OSError, ValueError, TypeError) as err:
+        obs = panels.Observation(artifact_present=True, source=str(path), evidence=str(path))
+        env = _panel_envelope("live_lineup", obs)
+        env.update(data_health="degraded", data_errors=[f"live_lineup unreadable: {err}"])
+        return {**empty, "status": "degraded", "_freshness": env}
+    obs = panels.Observation(artifact_present=True, timestamp=ts, source=str(path),
+                             evidence=str(path), populated=bool(data.get("ports") or drift))
+    env = _panel_envelope("live_lineup", obs)
+    env.update(data_health="degraded" if drift else "ok",
+               data_errors=[str(d.get("message") or d) for d in drift])
+    return {**data, "drift": drift, "drift_count": len(drift),
+            "status": "drift" if drift else "ok", "source_path": str(path), "_freshness": env}
+
+
+def live_lineup_health() -> tuple[int, dict]:
+    data = live_lineup_payload()
+    return (503 if data["status"] in ("drift", "degraded") else 200), data
+
+
 def diagnostic_overrides_payload() -> dict:
     """Current diagnostic expiry problems; reading this endpoint never sends mail."""
     from scripts.coordination.diagnostic_override_expiry import snapshot
@@ -2253,6 +2297,7 @@ def panel_envelopes() -> dict:
         "queue": lambda: queue_payload()["_freshness"],
         "bus": lambda: bus_payload()["_freshness"],
         "diagnostic_overrides": lambda: diagnostic_overrides_payload()["_freshness"],
+        "live_lineup": lambda: live_lineup_payload()["_freshness"],
         # Same rule as board/queue/bus: the payload already built its envelope
         # (and holds the TTL cache the probes live in), so reuse it rather than
         # letting the fold compute a second answer for one panel.
@@ -2292,7 +2337,7 @@ def health_payload() -> dict:
     """
     envs = panel_envelopes()
     verdict = panels.fold(envs)
-    for name in ("diagnostic_overrides", "hub_view"):
+    for name in ("diagnostic_overrides", "hub_view", "live_lineup"):
         env = envs[name]
         if env.get("data_health") != "degraded":
             continue
@@ -2831,6 +2876,7 @@ API_ROUTES = {
     "/api/host_telemetry": host_telemetry_payload,
     "/api/bus": bus_payload,
     "/api/diagnostic-overrides": diagnostic_overrides_payload,
+    "/api/live_lineup": live_lineup_payload,
     "/api/queue": queue_payload,
     "/api/outcome": outcome_payload,
     "/api/gpu_window": gpu_window_payload,
@@ -2856,6 +2902,7 @@ API_ROUTES_WITH_STATUS = {
 PANEL_HEALTH_ROUTES = {
     "/api/loop/progression/health": progression_health,
     "/api/diagnostic-overrides/health": diagnostic_overrides_health,
+    "/api/live_lineup/health": live_lineup_health,
     "/api/loop/health": loop_data_health,
     "/api/loop_spec/health": loop_spec_health,
     "/api/pipeline/health": pipeline_health,
