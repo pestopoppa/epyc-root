@@ -188,8 +188,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-16T15:27:25Z",
-  "head_sha": "2672ee939a490867b3fb17ceea481df9accf6169",
+  "generated_at": "2026-12-16T15:41:19Z",
+  "head_sha": "b823d130039d5d93fe7564a2eb29d0597de071e0",
   "inflow_summary": {
     "churn_48h": 48,
     "churn_7d": 133,
@@ -2626,18 +2626,18 @@
       "actionable_open": 10,
       "age_days": 1,
       "archived_closed": 314,
-      "blocked": 1,
+      "blocked": 0,
       "blocked_by": [],
-      "closed": 355,
-      "closed_in_file": 41,
-      "dispatchable": 53,
+      "closed": 357,
+      "closed_in_file": 43,
+      "dispatchable": 52,
       "domain": "routing-and-optimization",
       "effective_readiness": "actionable",
       "gate_breakdown": {
         "actionable": 10,
         "dep_blocked": 10,
-        "inference_gated": 11,
-        "operator_gated": 23
+        "inference_gated": 10,
+        "operator_gated": 22
       },
       "guarded": 0,
       "handoff": "autopilot-program.md",
@@ -2663,7 +2663,7 @@
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 3,
-        "open_followup_backed": 44,
+        "open_followup_backed": 42,
         "open_intake_backed": 10,
         "recent_churns": [
           {
@@ -2772,7 +2772,7 @@
       },
       "last_advanced": "2026-12-15",
       "next_action": "Carry the model-keyed preservation decision into the v11 qualification package.",
-      "open": 54,
+      "open": 52,
       "priority": 0.2857,
       "priority_basis": {
         "basis": "T7 non-inference best open item (I): AP-29b \u2014 Compare correctness-first LEXICOGRAPHIC selection against the scalarized cost-awa",
@@ -3603,15 +3603,15 @@
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 366,
-      "closed_in_file": 86,
-      "dispatchable": 68,
+      "closed": 367,
+      "closed_in_file": 87,
+      "dispatchable": 67,
       "domain": "user-facing-harness",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 9,
-        "inference_gated": 46,
+        "inference_gated": 45,
         "operator_gated": 14
       },
       "guarded": 0,
@@ -3638,7 +3638,7 @@
         "followup_7d": 0,
         "intake_48h": 2,
         "intake_7d": 6,
-        "open_followup_backed": 57,
+        "open_followup_backed": 56,
         "open_intake_backed": 12,
         "recent_churns": [
           {
@@ -3768,7 +3768,7 @@
       },
       "last_advanced": "2026-12-16",
       "next_action": "CODEMODE-AB-V2 r2 -> CODEMODE-REL-FLIP -> CM-2/CM-4/CM-5 (CM-3, CODEMODE-GUARDS/EFFECT closed); CM-COMPACT Step 2; DATAFILTER-8B",
-      "open": 69,
+      "open": 68,
       "priority": 0.8214,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep UFH12-REQUESTB-FULL-PRIVATE-APPLY-1: harness fix (ws58)",

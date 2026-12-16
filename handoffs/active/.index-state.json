@@ -25,16 +25,16 @@
       "open": 15
     },
     "routing-and-optimization-index.md": {
-      "blocked": 2,
+      "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-08",
-      "open": 220
+      "open": 219
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
       "handoffs": 2,
       "oldest_advance": "2026-12-01",
-      "open": 72
+      "open": 71
     }
   },
   "duplicates": {},
@@ -333,9 +333,9 @@
     },
     "autopilot-program.md": {
       "archived_closed": 314,
-      "blocked": 1,
-      "closed": 355,
-      "closed_in_file": 41,
+      "blocked": 0,
+      "closed": 357,
+      "closed_in_file": 43,
       "guarded": 0,
       "inflow": {
         "churn_48h": 14,
@@ -358,7 +358,7 @@
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 3,
-        "open_followup_backed": 44,
+        "open_followup_backed": 42,
         "open_intake_backed": 10,
         "recent_churns": [
           {
@@ -466,15 +466,12 @@
         ]
       },
       "last_advanced": "2026-12-15",
-      "open": 53,
+      "open": 52,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
         "candidate": false,
         "evidence": null
-      },
-      "refused": {
-        "423": "operator"
       },
       "row_id": "RTG-02",
       "state": "active",
@@ -1293,8 +1290,8 @@
     "harness-program.md": {
       "archived_closed": 280,
       "blocked": 1,
-      "closed": 366,
-      "closed_in_file": 86,
+      "closed": 367,
+      "closed_in_file": 87,
       "guarded": 0,
       "inflow": {
         "churn_48h": 5,
@@ -1317,7 +1314,7 @@
         "followup_7d": 0,
         "intake_48h": 2,
         "intake_7d": 6,
-        "open_followup_backed": 57,
+        "open_followup_backed": 56,
         "open_intake_backed": 12,
         "recent_churns": [
           {
@@ -1447,7 +1444,7 @@
       },
       "last_advanced": "2026-12-16",
       "needs_owner": 1,
-      "open": 68,
+      "open": 67,
       "owner_index": "user-facing-harness-index.md",
       "prune": {
         "blocker": "open-tasks",
