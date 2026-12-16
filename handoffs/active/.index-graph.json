@@ -188,8 +188,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-16T09:54:40Z",
-  "head_sha": "bcd0013d9913b1489093446170c454ecaaa39da3",
+  "generated_at": "2026-12-16T10:09:48Z",
+  "head_sha": "863ad8b38dd7181af054401894046380084c373e",
   "inflow_summary": {
     "churn_48h": 55,
     "churn_7d": 141,
@@ -891,8 +891,8 @@
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 1,
-        "inference_gated": 9,
-        "operator_gated": 1
+        "inference_gated": 8,
+        "operator_gated": 2
       },
       "guarded": 0,
       "handoff": "speculative-decoding.md",
