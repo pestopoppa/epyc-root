@@ -25,3 +25,17 @@
 - **Empirical Pandora VoI hot-swap:** Verified live ON/OFF via `HotSwapApplicator` (`status=ok`, `calibration_source="empirical"`, `sigma_scale=1.0`, restored to `pandora_voi_routing=False`).
 - **Live activity certificate:** `certificate_valid=True`, `degraded=False`, `request_evictions=0`, `worker_coverage.complete=True (6/6)`.
 - **Hand-off:** Green-lit S3 (`b705f07d`) to launch **AutoPilot Wave 20** (`--max-trials 15`) on `01983053`.
+
+## Wave AK (Zero-GPU Parallel Build While AutoPilot Wave 20 Runs)
+
+- **`epyc-orchestrator` HEAD:** `d4bf716c` (`201/201` AK-1 + legacy DM/AutoPilot pytest PASS, `4/4` AK-2 pytest PASS, `0` ruff)
+- **Research receipt (`epyc-inference-research`):** `18c116944` (`data/skillbank/vault_ceremony_harvest_20261216.json`)
+
+### Commits Landed
+1. `d856913e` (**AK-2 — Ceremony-Filtered, Leak-Checked Historical Trace Harvester**):
+   - Added `scripts/skillbank/harvest_vault_traces.py` + `tests/unit/test_waveAK_vault_harvest.py`: strictly read-only multi-tenant round-robin streaming over `/mnt/raid0/llm/cloud-llm-vault/` + Antigravity `?mode=ro` DBs, stripping protocol ceremony (`CLAUDE.md`/`OPERATING_CONSTRAINTS.md`/`SESSION_LIFECYCLE.md`/`BUS_PROTOCOL.md`/`<system-reminder>`/`git status` chatter) *before* length capping, redacting secrets/PII, and enforcing normalized fingerprint leakage filtering against `question_pool.jsonl`.
+   - **300-file multi-tenant harvest receipt (`18c116944`):** `1,104` sessions scanned (`152.1 MB` raw), `6.95 MB` (`3,013` turns) ceremony stripped, `2,699` secrets/PII redacted, **`4` benchmark leakage matches caught & rejected**; harvested clean high-signal corpus to `/mnt/raid0/llm/tmp/vault_clean_trajectories/harvest_20261216.jsonl` (`149` `tool_orchestration`, `139` `architecture_tradeoff`, `71` `debugging_recovery`, `64` `decomposition`).
+2. `d4bf716c` (**AK-1 — Decision-Model Pre-Routing Prompt V2, Head+Tail Windowing & AutoPilot Distillation**):
+   - Root-caused Wave 19 `T1621`/`T1626` severe specialist under-utilization (`architect_general` saw `0/13` `aime`, `1/13` `aime25`, `0/13` `physreason`, `2/13` `gpqa_diamond`; `coder_escalation` saw `1/13` `usaco`, `2/13` `bigcodebench`) to circular 7-word `_ROUTING_GATE_QUESTIONS` descriptions, front-only `prompt[:1000]` truncation chopping off trailing questions, and skipped `elephant-1` tie-breaks on borderline `simple_worker` calls.
+   - Added default-OFF, hot-swappable `decision_model_routing_v2` in `src/features.py`, domain-grounded `_ROUTING_GATE_QUESTIONS_V2` (100% option-key compatible) + balanced MemRL prior guidance + `_head_tail_window()` (head+tail preservation on both v1 and v2!) + configurable borderline `simple_worker` `elephant-1` tie-break (`EPYC_DECISION_GATE_TIEBREAK_CONF=0.72`) in `src/typed_decisions/predispatch_classifier.py`, and distilled `decision_model_routing_v2` into `config_applicator.py` (`HOT_SWAP_FEATURES`) + `scripts/autopilot/operator_seed_strategies.yaml` (`audit_identifiers()` PASS).
+   - Ready for paired live A/B (`False` vs `True`) at the next clean Wave 20 inter-trial boundary without interrupting `T1631`.
