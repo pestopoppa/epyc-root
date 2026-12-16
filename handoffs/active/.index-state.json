@@ -1484,7 +1484,7 @@
         },
         "closed_48h": 0,
         "closed_7d": 7,
-        "followup_48h": 2,
+        "followup_48h": 1,
         "followup_7d": 2,
         "intake_48h": 2,
         "intake_7d": 9,
@@ -1572,7 +1572,7 @@
             "title": "[non-inference] Opening hygiene pass for the `v14` kernel sprint (operator-approved 2026-12-14; \u2026",
             "ts": "2026-12-14T12:36:07+00:00",
             "via": "docs(v14): track V14-LEVER-REGISTRY-AND-SPRAWL-GATE-1 an",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_intakes": [

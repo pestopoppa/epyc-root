@@ -95,3 +95,16 @@
 - **Wave AQ — DS41F-1214 (`:8074`) Architect Liberation (`epyc-orchestrator@0807ffc7`, `238/238` pytest PASS, `0` ruff):**
   - Fixes for the 3 live `T1633` `:8074` failure modes (`1/8=12.5%`, `372-437s`, HTTP 502): (1) deterministic balanced `\boxed{...}` / `Final Answer:` rescue before TD-21.4 repair (`0` extra LLM calls); (2) TD-21.4 repair failover `frontdoor -> coder_escalation` on `AdmissionDenied` / `Backend queue full`; (3) truncated-proof baton handoff (unwrap turn-0 `D|` prefix on `>=200`-char unframed derivations) -> GPU1 `coder_escalation` (`mode=repl`, toggle `ORCHESTRATOR_ARCHITECT_TRUNCATED_HANDOFF`).
   - Ready for post-`T1634` reload.
+
+## Wave 21 T1634 All-Time T2 Record & Production Swap to Clean 48-Skill Bank + Wave AQ (`0807ffc7`)
+
+- **`T1634` (505-item T2 on Wave AK.1 `0fa7a8e9`, `108 min`, `0` reconnects) — NEW ALL-TIME T2 RECORD:**
+  - **`q=1.6562`** (`265/500 = 53.0%` raw / `55.2%` non-errored; **`+0.0833`** over `T1632` `1.5729` and **`+0.1562`** over Wave 19 `1.500`), **`auroc=0.912`**, **`tok/solved=1,591`** (leanest T2 ever), `rel=0.96`, `dm_cov=86.3%`, `skills_retrieved=505/505 (100%)`.
+  - **Suite leaps:** **`usaco 0.231 -> 1.385 (6x)`**, **`debugbench 0.529 -> 1.059 (2x)`**, `physreason 1.154 -> 1.615`, `physics 0.231 -> 0.462 (2x)`, `aime 0.692 -> 1.000`, `aime25 0.923 -> 1.000`, `leval 0.500 -> 0.692`, `ruler=2.538`, `needle_parameterized=2.769`, `long_context=3.0`.
+  - **Per-role (500 core):** **`frontdoor 192/316 (60.8%)`** (`50.9% -> 52.0% -> 56.4% -> 60.8%`), **`coder_escalation 20/44 (45.5%)`** (`+19.8 pp` vs `T1632`), `worker_general 32/76 (42.1%)`, `architect_general 21/63 (33.3%)`.
+  - **Wave AN-1 (`LiveTelemetryReducer`) 100% certified across full 505-item T2:** `certificate_valid=True, degraded=False, request_evictions=0, history_critical_evictions=0`.
+- **Production SkillBank Swapped (`13:44Z`, operator-approved `48` `Claude Opus + GPT-6.1-Sol` clean skills):**
+  - Full pre-swap 336-skill backup saved at `orchestration/repl_memory/sessions/skillbank_backup_20261216T134434Z_pre48`.
+  - Production `skills.db` + `skill_embeddings.faiss` + `skill_id_map.npy` atomically replaced and verified (`PRAGMA integrity_check: ok`, `48` skills, `dim=256`, `6 general + 6 specific` live `SkillRetriever` PASS).
+  - Green-lit S3 fast-forward to `epyc-orchestrator@0807ffc7` (Wave AP + Wave AQ `:8074` Architect Liberation), `:8000` API-only reload (`decision_model_routing_v2=True`), and continuous AutoPilot Wave 22 (`--max-trials 60`).
+- **Colab `--gpu G4` retry series (`6/6` checks across `10:15-13:22Z`):** All 6 polite checks returned Google 30s HTTP 503 (`0` active sessions, `0.00/hr` burn, `2,499.86` CU preserved); paused automated probing to avoid rate-limiting until `G4` clears (`#273` browser Paid Services ToS or regional US-West `G4` pool capacity).

@@ -188,8 +188,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-16T12:04:55Z",
-  "head_sha": "e10d916d15ab3873610f9b0059d507f1a010e9f4",
+  "generated_at": "2026-12-16T13:45:13Z",
+  "head_sha": "1a8f7180e661b717c1d8e9f9d6c41a2b6a4cad49",
   "inflow_summary": {
     "churn_48h": 48,
     "churn_7d": 133,
@@ -207,7 +207,7 @@
     },
     "closed_48h": 43,
     "closed_7d": 128,
-    "followup_48h": 4,
+    "followup_48h": 3,
     "followup_7d": 6,
     "intake_48h": 47,
     "intake_7d": 112,
@@ -1245,7 +1245,7 @@
         },
         "closed_48h": 0,
         "closed_7d": 7,
-        "followup_48h": 2,
+        "followup_48h": 1,
         "followup_7d": 2,
         "intake_48h": 2,
         "intake_7d": 9,
@@ -1333,7 +1333,7 @@
             "title": "[non-inference] Opening hygiene pass for the `v14` kernel sprint (operator-approved 2026-12-14; \u2026",
             "ts": "2026-12-14T12:36:07+00:00",
             "via": "docs(v14): track V14-LEVER-REGISTRY-AND-SPRAWL-GATE-1 an",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_intakes": [
