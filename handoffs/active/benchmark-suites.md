@@ -700,3 +700,11 @@
 
 ### Research Intake Update — 2026-12-15 (NeurIPS 2026 Tier-S: `intake-4100`, zero checkboxes)
 - **M3 (`intake-4100` `FAQ` active question selection monitor):** Prototype Factorized Active Querying over our existing historical model-by-question run ledger on CPU (measuring CI width vs uniform sampling) as a secondary complement behind `EV-CELEUS-FINITE-POOL-SHADOW-1` (`research/deep-dives/intake-20261215-neurips26/d05.md`).
+
+### Dec 16, 2026 Morning Brief (`intake-4125..intake-4167`)
+
+*Operator-approved 2026-12-16 via [`research/deep-dives/intake-20261216-dec16/stage3-plan.md`](../../research/deep-dives/intake-20261216-dec16/stage3-plan.md).*
+
+- [ ] **SPEC-CACHE-IDENTITY-AND-PARITY-CORPUS-1** [non-inference] Extend offline speculative/PLE regression fixtures to validate cached quantized-activation source identity AND batch length jointly (adding dim-1024 vs dim-2048 coverage from `llm.asm#316`) plus PLE/MTP boundary checks comparing batch-1 vs verify logits/state, large vs small prefill chunks, and fresh-process long-context repeats before timing.
+      · done when: New identity/batch-length and PLE/MTP boundary regression tests pass deterministically on synthetic and frozen fixtures.
+      · gate: none        · inputs: `research/deep-dives/intake-20261216-dec16/d02.md` `research/deep-dives/intake-20261216-dec16/w1a.md`

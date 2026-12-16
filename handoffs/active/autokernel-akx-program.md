@@ -531,3 +531,11 @@
 - **M2 (`intake-4051` `Demystifying NVSHMEM` push-not-pull rule):** Retain the GPU-initiated put/push-over-get asymmetry rule alongside deferred PR `#34584` (`intake-4013`) for any future dual-MI210 PCIe Gen4 P2P AllReduce once TP2 prerequisites clear (`research/deep-dives/intake-20261215-dec15/d04.md`).
 - **K1 (`intake-4043` `llm.asm#324` row-temporary ISA note):** RDNA3 4-row instruction-level dequant->FMA interleaving (`v_cvt_f32_ubyte -> v_fmac_f32`) stays a knowledge-only review checklist rule when inspecting `gfx90a` packed-dot `Q4_K`/`IQ4_XS` MMVQ assembly (`research/deep-dives/intake-20261215-dec15/d01.md`).
 - **Declined (`intake-4042` `#34732`, `intake-4049` `metal-xray`):** Live `v13.1` `gfx90a` MMVQ dispatch already ships 2-row tiling with `Q8_0` specializations (making `#34732`'s RDNA2 gate redundant); `metal-xray` is Apple Silicon Metal-only beyond the gates already covered in `RUNBOOK-CANARY-AND-ABBA-AUDIT-1` via `cuda-xray`.
+
+### Dec 16, 2026 Morning Brief (`intake-4125..intake-4167`)
+
+*Operator-approved 2026-12-16 via [`research/deep-dives/intake-20261216-dec16/stage3-plan.md`](../../research/deep-dives/intake-20261216-dec16/stage3-plan.md).*
+
+- [ ] **AKX-GFX90A-HAZARD-AND-RECEIPT-GATE-1** [non-inference] Extend the read-only disassembly gate with an advisory CDNA2 `gfx90a` CFG hazard audit (reusing CFG dataflow across fallthrough/branches/backedges, distinguishing `vmcnt`/`lgkmcnt` completion from fixed issue spacing, grounded in LLVM `GCNHazardRecognizer.cpp` `hasGFX90AInsts` MFMA/DGEMM wait-state tables, 5-wait-state VALU->SGPR->VMEM rule, and `gfx90a` DGEMM->VMEM 2-wait-state bug), add offline ISA fixtures (outstanding `s_load` destination overwrite, unsupported-ISA rejection, descriptor byte comparison, NaN failures), and add `MEAKO` structured fields (`direction`, `parent_rev`, `measured_bottleneck`, `counter_availability`, `falsifier`) to bounded manual kernel receipts while preserving `MegaVerify-HIP` separately and keeping the retired AutoKernel loop HARD-HELD.
+      · done when: Advisory gfx90a hazard audit + offline ISA negative fixtures + receipt schema pass targeted pytest with zero AutoKernel loop activation.
+      · gate: none        · inputs: `research/deep-dives/intake-20261216-dec16/d02.md` `research/deep-dives/intake-20261216-dec16/d03.md` `research/deep-dives/intake-20261216-dec16/w1a.md`

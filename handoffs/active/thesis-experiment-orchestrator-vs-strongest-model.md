@@ -137,3 +137,7 @@ ARCHSWAP role-swap package (workspace-8d) was signed 2026-09-28 (receipt `RATIFY
 - [ ] **TE-6 — verdict.** Apply the frozen rule and record SUPPORTED / REFUTED / NO GAP / INCONCLUSIVE, with n, CIs,
   amendments and confounds. Route the result to the operator. The verdict is the unfreeze trigger for the frozen list
   below.
+
+### Dec 16, 2026 Morning Brief — Unverified Lead (`intake-4135`, zero checkboxes)
+
+- `M3` (`intake-4135`, `stage1-unverified` inline `@superalesha` bare-metal UEFI swarm showcase): retain signed-diagnostics / hot-swap candidate-bank pattern as an unverified lead only until primary recording, commit, and failing/passing vectors exist.

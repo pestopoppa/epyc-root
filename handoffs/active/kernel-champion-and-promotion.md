@@ -424,3 +424,13 @@
 ### Research Intake Update — 2026-12-14 (Dec 14 Brief: `intake-4009`, `intake-4010`, `intake-4012`, `intake-4013`)
 - **M2 (`intake-4013` `llama.cpp#34584` HIP P2P mailbox AllReduce deferred):** Our 2026-12-12 2×MI210 test confirmed DP2 beats `-sm tensor` by `+30.43%` on Qwen3.8-27B vs PR's `+6%` claim, our two MI210s sit cross-NUMA, prerequisite `#34574` is unmerged, and a reviewer hang warning remains unresolved.
 - **Declined (`intake-4009` `#34606`, `intake-4010` `llm.asm#265`, `intake-4012` `#34639`):** `#34606` is gated strictly to `cc == GGML_CUDA_CC_VEGA20` (`gfx906`) with `<=128`-row cap (never executes on `gfx90a`); `llm.asm#265` targets HIP graph overhead already measured at `0.00%` of wall time on MI210; `#34639` is `IQ2_S`-only in absent `ggml-cpu/tiled/` while our Zen 5 CPU MoE already runs multi-row `GGML_IQK=1`.
+
+### Dec 16, 2026 Morning Brief (`intake-4125..intake-4167`)
+
+*Operator-approved 2026-12-16 via [`research/deep-dives/intake-20261216-dec16/stage3-plan.md`](../../research/deep-dives/intake-20261216-dec16/stage3-plan.md).*
+
+- [ ] **HIP-VERIFY-DEDUP-AND-UNFUSED-GATE-1** [inference] Audit live HIP paired/dense verify dispatch on MI210 for any remaining duplicated weight decode or batch-dependent arithmetic order (only extending a proven uncovered quant/shape in a future experimental build after ISA and parity gates), and extend the Qwen4 HC fusion screen with `KernelFuser`'s per-shape fastest-valid-unfused comparator and predeclared headroom/ABBA decision rule.
+      · done when: Audit receipt lists covered vs uncovered HIP verify shapes and Qwen4 HC screen enforces per-shape fastest-unfused comparator + ABBA gate.
+      · gate: none        · inputs: `research/deep-dives/intake-20261216-dec16/d02.md` `research/deep-dives/intake-20261216-dec16/d03.md`
+
+- **Monitors (`2026-12-16`, zero checkboxes):** `M1` tracks `llama.cpp#34805` + `#34310` (`intake-4129`/`4161`, CUDA `cp.async` unavailable on `gfx90a`, fork has no `tile_spec`; retain only expert-ordered tile scheduling concept) and `llm.asm#427` (`intake-4134`, direct-KFD reference).

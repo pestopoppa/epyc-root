@@ -562,3 +562,11 @@
   - **Latent guard note:** `fa221af5d` (`MMID-Q8-N1-ODDM`, `mmvq.cu:2142`) fixed store/bias bounds on wave64, but non-`halfwave_rows` multi-row weight loads (`mmvq.cu:1421,1491-1498`) still read `row0 + i` without clamping `< nrows_x` on `vx`/`vgate` (latent today since all 5 fleet models have `M % 128 == 0`; any future `small_k <=` patch must clamp both and pass `MMID-Q8-N1-ODDM`).
 - **`AK-PARETO-RETAIN-WIRE` & `AK-TEMP-AXIS-1/2` (`VERIFIED_AND_HARDENED`; boxes already `[x]` archived pre-reset; `epyc-inference-research` `7f890d3b3`, `198/198` combined pytest + `ruff` PASS, `0` net `loop/` code LOC; `repos/epyc-inference-research/data/c26-campaign-20261130/{AK-PARETO-RETAIN-WIRE.json,AK-TEMP-AXIS-1-2.json}`):** Verified prior landings (`0961ed848`, `892ad9282`, `68970d16d`) across live `/mnt/raid0/llm/autokernel` stores (2 cross-target ledgers, 13 DBs / 37 historical spec-decode rows) and added boundary/regression hardening tests in `loop/test_cross_target.py` (+2 tests) and `loop/test_sampling_axis.py` (+3 tests, 2 extended).
 
+
+### Dec 16, 2026 Morning Brief (`intake-4125..intake-4167`)
+
+*Operator-approved 2026-12-16 via [`research/deep-dives/intake-20261216-dec16/stage3-plan.md`](../../research/deep-dives/intake-20261216-dec16/stage3-plan.md).*
+
+- [ ] **HIP-GATED-RMSNORM-SIGMOID-VIEW-1** [inference] On an experimental branch off v13.1 once the AK-TF2 witness parser clears, extend G5 fused gated RMSNorm (`ggml/src/ggml-cuda/norm.cu`) to `SIGMOID` and add `CONT(view)->SIGMOID->MUL` in-place read for the `qwen4exp`/`qwen3next` attention gate (`src/models/qwen4exp.cpp:1443/1476`) reusing PR #34808's overlap/alias guard under `GGML_USE_HIP`; certify bit-identical logits and paired MI210 prefill speedup.
+      · done when: Compiled under GGML_USE_HIP on gfx90a with bit-identical logits and paired MI210 prefill ABBA receipt.
+      · gate: AK-TF2 witness parser        · inputs: `research/deep-dives/intake-20261216-dec16/d01.md` `llama.cpp/ggml/src/ggml-cuda/norm.cu` `llama.cpp/src/models/qwen4exp.cpp`

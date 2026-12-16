@@ -704,3 +704,8 @@
 ### Research Intake Update — 2026-12-15 (NeurIPS 2026 Tier-S/A: `intake-4103`, `intake-4115`, `intake-4116`, zero checkboxes)
 - **M3 (`intake-4103` `CITE` anytime-valid self-consistency monitor):** Track for public code release before testing fixed-target e-process mode stopping in best-of-N orchestrator sampling (`research/deep-dives/intake-20261215-neurips26/d05.md`).
 - **M4 (`intake-4115`/`4116` `LYNX` cue hidden-state early-exit monitor):** Feasibility probe only — if revisiting after `HARNESS-KSTABLE-EARLY-STOP-1`, capture hidden states at `'wait'`/`'hmm'` cues via `llama.cpp` `cb_eval`, train an offline MLP + split-conformal exit rule on MATH, and require a domain-shift coverage check on coder/agentic traces before any runtime flag (`research/deep-dives/intake-20261215-neurips26/d08.md`).
+
+### Dec 16, 2026 Morning Brief — Monitors & Background (`intake-728`, `intake-4140`, `intake-4158`, `intake-4160`, zero checkboxes)
+
+- `M3` (`intake-728` re-encounter + `intake-4140`): `Fugu Max v2` multi-stage cost-progressive RL & mid-response provider re-routing retained as external cloud routing reference only.
+- `M3` (`intake-4158` SADL, `intake-4160` Graph-JEPA) & `K1` (`intake-4155` LeWM, `intake-4157` H-JEPA, `intake-4159` Counterfactual World Models): conditional monitors / background only; zero local serving boxes.

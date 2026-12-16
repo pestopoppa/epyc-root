@@ -949,3 +949,13 @@ Retired ROOT publication custody: `/mnt/raid0/llm/tmp/codex-ni-root-legacy-retir
 - **K1 (`intake-2772` `FlashStates` re-encounter):** GitHub API confirmed `pushed_at=2026-11-21T07:03:21Z` (zero new commits since Nov 21); no new action (`research/deep-dives/intake-20261215-dec15/d05.md`).
 - **K1 (`intake-4080` Gemma-4 SDPA non-causality & `intake-4082` `qwen35.cpp` GDN tree-isolation invariants):** Preserve `qwen35.cpp:852-1042` `ggml_gated_delta_net_tree` path isolation on hybrid decision models and record the Gemma-4 SDPA non-causality guardrail (`research/deep-dives/intake-20261215-dec15/w1a.md`, `w1b.md`).
 - **K1 (`intake-4071` `Adaptive-Harmonic-Inkling-2-Mini` retired monitor):** Inkling was retired Dec 10; narrowed its headline AIME 2024 jump (`76.7% -> 90.0%`) to output-cap inflation (`12-20K -> 40K`) and folded per-arm cap/truncation symmetry into `EVL14-JUDGE-REPEAT-AND-KSHIFT-1` (`research/deep-dives/intake-20261215-dec15/d07.md`).
+
+### Dec 16, 2026 Morning Brief (`intake-4125..intake-4167`)
+
+*Operator-approved 2026-12-16 via [`research/deep-dives/intake-20261216-dec16/stage3-plan.md`](../../research/deep-dives/intake-20261216-dec16/stage3-plan.md).*
+
+- [ ] **HARNESS-FAILURE-CODE-TAGGER-1** [non-inference] Build a zero-GPU offline trajectory tagger reusing `TraceGym`'s failure-code taxonomy (e.g. declaring success without independent check, stale edit, loop stall) over saved `epyc-orchestrator` and `UFH-CLIENT-SPIKE-1` traces to identify prescriptive-scaffold fixes (Qwen4 own-harness RL remains BLOCKED by `HARNESS-ADAPTER-LOCAL-PILOT-1 NO_GO -8.00 pp`; 0 Colab G4-h).
+      · done when: Offline tagger script + targeted pytest pass on saved orchestrator/UFH traces and emit ranked scaffold-fix failure counts.
+      · gate: none        · inputs: `research/deep-dives/intake-20261216-dec16/d04.md`
+
+- **Monitors & Declines (`2026-12-16`, zero checkboxes):** `SakanaCode` (`intake-4141`) declined as outer shell (`OpenCode` GO primary, `Pi` fallback); `Sakana Code` (`intake-4140`) model-fixed 3-trial/task A/B protocol retained under `M3`; `FlashREINFORCE` (`intake-4148`) retained under `M2` behind `HARNESS-ADAPTER-LOCAL-PILOT-1 NO_GO (-8.00 pp)`.

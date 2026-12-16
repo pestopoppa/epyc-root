@@ -597,3 +597,13 @@ Ratios (all **recipe-to-recipe, not knob-controlled**; `bin-r1 10303 vs ef81196d
 ### Dec 13, 2026 Morning Brief — Monitors & Closures (`intake-3977..3980`, `3985`, `4007`, Stage 4, zero checkboxes)
 - **M4 (Dormant triggers):** (a) `k>k_train` (`12/16`) + token-alpha quality arm (`intake-3978`) reopens only if `MOE-TOKEN-ALPHA-MI210-FUSION-SCREEN-1` passes bandwidth/fusion checks; (b) `LExI` KLD-sensitivity evolutionary allocator (`intake-4007`) reopens only if the hand-set non-uniform array in `MOE-TOKEN-ALPHA-CPU-SCREEN-1` beats uniform `r` at equal expert sum; (c) AVX-512 `max-30` tail pre-filter port on top of `OPT-83` (`intake-3985`) reopens only if `CPU-TOPP-PREFILTER-BENCH-1` clears `>=0.3 ms/tok` on served chains.
 - **K1 (`Watch Your Norms` & `LExI` notes):** Global-alpha grid search overturned (`149 vs 150` sits inside `5`-item stock `k=8` noise) and declined; verbatim SGLang hook port declined; `DS41F` sigmoid+bias router requires separate unbiased-mass derivation (never port softmax hook blindly); add norm-overshoot caveat to `docs/chapters/02-moe-optimization.md`.
+
+### Dec 16, 2026 Morning Brief (`intake-4125..intake-4167`)
+
+*Operator-approved 2026-12-16 via [`research/deep-dives/intake-20261216-dec16/stage3-plan.md`](../../research/deep-dives/intake-20261216-dec16/stage3-plan.md).*
+
+- [ ] **CPU-TINYBLAS-N67-TAIL-1** [inference] Generalize the fork's `n==5` single-pass `gemm4xN` (`0d270f99b` in `ggml/src/ggml-cpu/llamafile/sgemm.cpp`) to `n=6,7` by folding narrow tail tiles into the same job loop (PR #34844 pattern: tail-free exact-multiple instance, `ALWAYS_INLINE` block); certify bit-exact parity across `Q8_0`/`Q4_0`/`Q5_0`/`IQ4_NL` and paired Zen 5 48T MTP/DFlash verify throughput (GO >=3% verify gain at 0 diff, else DROP).
+      · done when: Bit-exact test passes across n=5..7 on Q8_0/Q4_0/Q5_0/IQ4_NL and paired Zen 5 48T verify receipt records delta vs v13.1.
+      · gate: none        · inputs: `research/deep-dives/intake-20261216-dec16/d01.md` `llama.cpp/ggml/src/ggml-cpu/llamafile/sgemm.cpp`
+
+- **Monitors (`2026-12-16`, zero checkboxes):** `M1` monitors `llama.cpp#34861` (`intake-4125`, AVX-512 VNNI+VBMI `q4_K_q8_K`) only if a CPU lane ever runs `Q4_K` with `--repack 0` or `-cmoe` at `b=2..7`.

@@ -521,3 +521,11 @@
 
 ### Research Intake Update — 2026-12-15 (NeurIPS 2026 Tier-S: `intake-4088`, `intake-4089`, zero checkboxes)
 - **M2 (`intake-4088`/`4089` `Grid Games` / `IST-DASLab/GridGames` monitor):** Blackwell SFP4/NVFP4 W4A4 paths are inapplicable on `gfx90a` (no native FP4). Track repo for non-Triton/GGUF ports and published `grids.json` pairs; run an offline 21-tensor `QUANT-ROT-1` MSE/dKLD check (1-bit-flag dual 16-entry LUT at `g=32` vs `IQ4_NL`/`IQ4_XS` at equal bpw) and seed a dual-LUT CPU/HIP GEMV only if gain clears `>2 SE` (`research/deep-dives/intake-20261215-neurips26/d02.md`).
+
+### Dec 16, 2026 Morning Brief (`intake-4125..intake-4167`)
+
+*Operator-approved 2026-12-16 via [`research/deep-dives/intake-20261216-dec16/stage3-plan.md`](../../research/deep-dives/intake-20261216-dec16/stage3-plan.md).*
+
+- [ ] **QWEN4-PLE-OFFLOAD-AND-Q8-AB-1** [inference] Audit live `:8070` Qwen4-35B-A3B `Q4_K_M` launch (shard-3 `per_layer_token_embd` 4.9 GB currently GPU-resident via `--no-mmap -ngl 99` with no `-ot`) and run a controlled one-slot paired A/B testing `-ot per_layer_token_embd=CPU` and Unsloth `--ple` `Q8_0` table swap, gated on full-vocab KLD vs A/A floor and paired decode tok/s with `n` (treating Unsloth MTP 0.89/0.68/0.49 as prior only).
+      · done when: One-slot A/B receipt reports VRAM saved, full-vocab KLD vs A/A floor, and paired decode tok/s with clear GO/DROP decision.
+      · gate: none        · inputs: `research/deep-dives/intake-20261216-dec16/d07.md`

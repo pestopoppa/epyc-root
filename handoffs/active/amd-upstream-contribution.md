@@ -304,3 +304,11 @@ Produce a small technical brief for `ai_dev_program@amd.com` (project overview, 
 ### Dec 7 2026 Research Intake — Monitors & Closures (Stage 4)
 
 - **K4 (2026-12-07 Dec 7 intake closure — INF-88 upstream overlap refresh, `intake-2962`, `3628`, `3633`, `3652`, `3659`):** Upstream merged `#33707` (3-op HC-post fusion) and `#32867` (CDNA2 DPP scan; `HIP-DPP-PREFIX-SUM-GFX90A-1` produces MI210 confirmation draft) and opened `#33953` (BF16 uint4 mmvf); AMD Repo2Reproduce (`2612.07445v1`, MI355X/MI325X) noted as ROCm collaboration context (`research/deep-dives/intake-20261207-dec7/d01-llamacpp-qwen4-hip-prs.md`, `d03-sks-weaveprofiler-repo2reproduce-tensorlean.md`).
+
+### Dec 16, 2026 Morning Brief (`intake-4125..intake-4167`)
+
+*Operator-approved 2026-12-16 via [`research/deep-dives/intake-20261216-dec16/stage3-plan.md`](../../research/deep-dives/intake-20261216-dec16/stage3-plan.md).*
+
+- [ ] **AMD-UP-HIP-PR-BENCH-CORPUS-1** [non-inference] Mine a frozen sample of merged `llama.cpp` HIP performance PRs into reproducible source/gold task packages with infrastructure fingerprints, paired gold-vs-solution validation, and anti-cache/input-isolation checks lifted from `SWE-KERNEL-BENCH` (declining NVIDIA-only `swe-kernel-bench-harness` as a runner; recording all extraction/execution failures and measured regressions honestly).
+      · done when: Frozen MI210 HIP PR task manifest + validator script pass on >=5 merged HIP PRs with full failure/regression accounting.
+      · gate: none        · inputs: `research/deep-dives/intake-20261216-dec16/d03.md` `research/deep-dives/intake-20261216-dec16/w1a.md`

@@ -533,3 +533,13 @@
 
 ### Research Intake Update — 2026-12-15 (Dec 15 Brief: `intake-4056`, `intake-4061`, zero checkboxes)
 - **Declined (`intake-4056` `#34665`, `intake-4061` `#34757`):** Live `v13.1` `gated_delta_net.cu` (`AK-DTREE-2` / `DTREE-0-GDN-ROWS`) already ships multi-sequence parent-aware GDN tree verification (and `#34665` Mamba-2 scan has `d_state` wave64 truncation); live `v13.1` memory-shift guards already block hybrid `--cache-reuse` on startup and request paths, and inspected launch scripts omit `--cache-reuse` (`research/deep-dives/intake-20261215-dec15/d03.md`, `d04.md`).
+
+### Dec 16, 2026 Morning Brief (`intake-4125..intake-4167`)
+
+*Operator-approved 2026-12-16 via [`research/deep-dives/intake-20261216-dec16/stage3-plan.md`](../../research/deep-dives/intake-20261216-dec16/stage3-plan.md).*
+
+- [ ] **DF2-SLOTMIX-CAPTURE-CONTRACT-1** [inference] Prepare experimental target-graph sparse feature accumulators and distinct post-residual SlotMix tensor/export contracts at `src/models/dflash.cpp:711/1250/1413/1439` preserving Qwen4 `attn_mix` taps and sequence isolation; gate any fused HIP/CPU implementation on reference parity, measured full-cycle capture/injection overhead, and >=+3% paired decode LCB (no production edits).
+      · done when: Experimental contract + reference parity test pass with zero sequence leakage and measured capture/injection overhead receipt.
+      · gate: none        · inputs: `research/deep-dives/intake-20261216-dec16/d05.md` `llama.cpp/src/models/dflash.cpp`
+
+- **Monitors (`2026-12-16`, zero checkboxes):** `M2` retains `verl-SpeCo#83` (`intake-4165`, ROCm/MI355X co-training sampled-vs-greedy verification check) for any future ROCm drafter co-training port.

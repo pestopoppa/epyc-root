@@ -420,3 +420,8 @@
 
 ### Dec 12, 2026 Morning Brief — Monitors (`intake-3913, 3914, 3963, 3964`, Stage 4, zero checkboxes)
 - **M5 (`UCCL-EP`/`mKernel` & sidecar provenance):** Monitor-only (`UCCL-EP`/`mKernel` target multi-node EP clusters and `mKernel` uses unsafe remote pattern-kill cleanup; `SEC-GGUF` already covers SHA-256 artifact integrity; `NeuDecide` promoted to `P11`).
+
+### Dec 16, 2026 Morning Brief — Monitors & Declines (`intake-4143`, `intake-4144`, `intake-4154`, `intake-4156`, zero checkboxes)
+
+- **Declined:** `Dexter-1 0.8B` & `Steelman-Labs/dexter` (`intake-4143`/`4144`, desktop GUI computer-use VLA/MCP; no Wayland/X11 computer-use lane in stack).
+- **Monitors (`M3`):** `intake-4154` (Platonic Representation Hypothesis cross-modal retrieval) and `intake-4156` (LeVJEPA video token dropping) held pending matching retrieval/video workloads.

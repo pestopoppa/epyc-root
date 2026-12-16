@@ -22,7 +22,7 @@
 
 | Month | Pool (est. G4-h) | Committed Ceiling (Immediate + Smoke) | Burned (G4-h) | Units Burned | Remaining (est. G4-h) |
 |---|---:|---:|---:|---:|---:|
-| **2026-12** | **200.0 h** (180–220) | **8–18 h** (`Qwen4-35B-A3B` sweep/selector + 2–3h `P10` Tsuki smoke; PHOTON smoke DEFERRED) | **0.0 h** | **0 / 2,000** | **~200.0 h** |
+| **2026-12** | **200.0 h** (180–220) | **9–19 h** (`Qwen4-35B-A3B` sweep/selector + 1h DFusion arm + 2–3h `P10` Tsuki smoke; PHOTON smoke DEFERRED; Healing declined 0h) | **0.0 h** | **0 / 2,000** | **~200.0 h** |
 
 ### Active Queue & Returned Artifact Ledger
 
@@ -130,3 +130,16 @@ Deferred jobs waiting on post-lineup-swap fresh `<think>`/tool/code traces or po
 
 ### Research Intake Update — 2026-12-15 (NeurIPS 2026 Tier-A: `intake-4118..4120` — `0` new G4-h)
 - **M5 (`intake-4118` `NOPO` [`stage1-unverified` PDF-only] & `intake-4119`/`4120` `RELEX`, `0` G4-h committed):** Park `NOPO` as an optional comparator behind the held Qwen4 LoRA-GRPO RL block (`HARNESS-ADAPTER-LOCAL-PILOT-1 NO_GO -8.00 pp`; zero spend until block lifts and `G1`–`G6` gates apply). If any Colab LoRA/GRPO pilot is ever un-held, log LoRA-delta checkpoints every `N` steps and run a CPU-only rank-1 SVD linearity (`R^2`) diagnostic (`weizhepei/RELEX` precompute pattern) rather than shipping unvalidated extrapolated weights (`research/deep-dives/intake-20261215-neurips26/d09.md`).
+
+### Dec 16, 2026 Morning Brief (`intake-4125..intake-4167`)
+
+*Operator-approved 2026-12-16 via [`research/deep-dives/intake-20261216-dec16/stage3-plan.md`](../../research/deep-dives/intake-20261216-dec16/stage3-plan.md).*
+
+- [ ] **DF2-QWEN4-VOCAB-EXPORT-FIX-1** [non-inference] Port llama.cpp PR #34791's shared BPE vocab writer fix (eliminating cross-class `target_cls.set_vocab(self)` zero-arg `super()` `TypeError`) into `llama.cpp` `conversion/qwen.py` (`DFlashModel`) and `conversion/qwen4exp.py`, and smoke-verify Qwen4-35B-A3B draft tokenizer GGUF export before `COLAB-DF2-BLOCK16-SWEEP-1` exports a drafter.
+      · done when: Draft vocab GGUF conversion smoke test passes cleanly on the Qwen4-35B-A3B target tokenizer with unit tests green.
+      · gate: none        · inputs: `research/deep-dives/intake-20261216-dec16/d01.md` `llama.cpp/convert_hf_to_gguf.py`
+- [ ] **COLAB-DF2-DFUSION-AND-SPECO-HYGIENE-1** [non-inference] Update the `COLAB-DF2-BLOCK16-SWEEP-1` Phase-1 spec to add one capped `+1 G4-h` matched DFusion/SlotMix feasibility arm for Qwen4-35B-A3B (preserving the vanilla arm and gated on export/load/parity checks before spend; brings total committed Colab INF-89 budget to `8-17 G4-h` pending approval), fold `SpeCo` bounded feature-prefetch and separate `(accepted_tokens, verify_rounds, drafter_version)` logging at `+0 G4-h`, and diff `verl-SpeCo`'s standalone DFlash2 export fixture against our primary Qwen4 trainer (`COLAB-HEALING-KV-MAPS-PILOT-1` explicitly declined at `0 G4-h`).
+      · done when: Updated COLAB-DF2-BLOCK16-SWEEP-1 spec + dry-run fixture check pass with explicit +1 G4-h cap and 0 spend on Healing/RL.
+      · gate: DF2-QWEN4-VOCAB-EXPORT-FIX-1        · inputs: `research/deep-dives/intake-20261216-dec16/d05.md` `research/deep-dives/intake-20261216-dec16/d06.md`
+
+- **Monitors & Closures (`2026-12-16`, zero checkboxes):** `intake-3881` (Healing `2612.15818v1`, unchanged) standalone `COLAB-HEALING-KV-MAPS-PILOT-1` **DECLINED** (`0` G4-h; healing distillation already rides inside `COLAB-PHOTON-KV-COMPRESSOR-27B-1`); `intake-4142`/`4148`/`4166` (`TraceGym` RL, `FlashREINFORCE`, `NVIDIA-NeMo/labs-molt`) held `M2` behind `HARNESS-ADAPTER-LOCAL-PILOT-1 NO_GO (-8.00 pp)`; `intake-4153` Unsloth MTP acceptance rates held as prior only.

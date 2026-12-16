@@ -380,3 +380,13 @@ framing (CPU RAM, TurboQuant) is wrong for a GPU-served model.
 
 ### Research Intake Update — 2026-12-15 (NeurIPS 2026 Tier-S: `intake-4094`, `intake-4095`, zero checkboxes)
 - **M1 (`intake-4094`/`4095` `UniPrefill` GDN hybrid token-drop monitor):** Paper-level feasibility note retained — before any token-dropping prefill prototype on Qwen3.x/Qwen4 GDN hybrids in `llama.cpp`, verify interaction with recurrent-state checkpoint/rollback, per-layer dropped-token KV tracking, and DFlash2/MTP verification, gating on multi-hop + KV-retrieval (not RULER NIAH alone) (`research/deep-dives/intake-20261215-neurips26/d03.md`).
+
+### Dec 16, 2026 Morning Brief (`intake-4125..intake-4167`)
+
+*Operator-approved 2026-12-16 via [`research/deep-dives/intake-20261216-dec16/stage3-plan.md`](../../research/deep-dives/intake-20261216-dec16/stage3-plan.md).*
+
+- [ ] **QSA-LEASE-AND-QUEST-OFFLINE-SCREEN-1** [non-inference] Inside `QSA-GVR-TOPK-1`'s existing `LLAMA_QSA_TOPK_SCORE_DUMP` replay (zero extra GPU), compute BOTH: (a) a Lease certifiable-step metric testing whether the ReLU-weighted Lipschitz envelope over omitted DSA indexer keys (`src/models/deepseek32.cpp:332-340`) stays below the exact k-th score at 32K/256K/704K (file DROP for certified reuse if <30%), and (b) an offline Quest channel-extrema page-selection screen against dense attention and QSA/LSA at matched token/byte budgets with boundary, tail, mask, recall, and output-error controls.
+      · done when: Zero-GPU offline replay receipt reports certified-step fraction at 32K/256K/704K and matched-budget Quest vs QSA/LSA recall/error tables with GO/DROP verdict.
+      · gate: QSA-GVR-TOPK-1        · inputs: `research/deep-dives/intake-20261216-dec16/d06.md` `research/deep-dives/intake-20261216-dec16/w1b.md`
+
+- **Monitors (`2026-12-16`, zero checkboxes):** `M2` holds `intake-4149` LSA-CPU certified-fraction replay for the next `LSA-COVERAGE-PROXY-SCREEN-1` dump recapture, `intake-4150` (`Rebase`) pending `QSA-LEASE-AND-QUEST-OFFLINE-SCREEN-1` certified-fraction (`<30%` -> DROP), and `intake-4151` (`KV-Cheese`, `stage1-unverified`, HTML 404, no code; requires hybrid attention-only mid-range `seq_rm`).
