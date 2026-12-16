@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-16T15:41:19Z",
-  "head_sha": "b823d130039d5d93fe7564a2eb29d0597de071e0",
+  "generated_at": "2026-12-16T16:13:44Z",
+  "head_sha": "33cee940bc31e86a41e6e29b83a80271c9c33ca8",
   "inflow_summary": {
-    "churn_48h": 48,
-    "churn_7d": 133,
+    "churn_48h": 51,
+    "churn_7d": 136,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 5,
-      "ticked": 43,
+      "ticked": 46,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 5,
-      "ticked": 128,
+      "ticked": 131,
       "transferred_folded": 0
     },
-    "closed_48h": 43,
-    "closed_7d": 128,
+    "closed_48h": 46,
+    "closed_7d": 131,
     "followup_48h": 3,
     "followup_7d": 6,
     "intake_48h": 47,
@@ -2624,7 +2624,7 @@
     },
     {
       "actionable_open": 10,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 314,
       "blocked": 0,
       "blocked_by": [],
@@ -2643,22 +2643,22 @@
       "handoff": "autopilot-program.md",
       "id": "RTG-02",
       "inflow": {
-        "churn_48h": 14,
-        "churn_7d": 16,
+        "churn_48h": 16,
+        "churn_7d": 18,
         "churn_breakdown_48h": {
-          "completed_archive": 0,
-          "removed_declined": 2,
-          "ticked": 12,
-          "transferred_folded": 0
-        },
-        "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 2,
           "ticked": 14,
           "transferred_folded": 0
         },
-        "closed_48h": 12,
-        "closed_7d": 14,
+        "churn_breakdown_7d": {
+          "completed_archive": 0,
+          "removed_declined": 2,
+          "ticked": 16,
+          "transferred_folded": 0
+        },
+        "closed_48h": 14,
+        "closed_7d": 16,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -2666,6 +2666,24 @@
         "open_followup_backed": 42,
         "open_intake_backed": 10,
         "recent_churns": [
+          {
+            "date": "2026-12-16",
+            "dest": null,
+            "id": "W-30",
+            "kind": "ticked",
+            "sha": "33cee940bc31e86a41e6e29b83a80271c9c33ca8",
+            "text": "**[C1 fix #2] Manifest writer intent-not-realized gap** \u2014 writer lives in",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-16",
+            "dest": null,
+            "id": "W-31",
+            "kind": "ticked",
+            "sha": "33cee940bc31e86a41e6e29b83a80271c9c33ca8",
+            "text": "**[C1 fix #3] One env / one SoT across the `--workers 6` pool** \u2014 process/launch",
+            "window_48h": true
+          },
           {
             "date": "2026-12-15",
             "dest": null,
@@ -2719,24 +2737,6 @@
             "sha": "2bc75175baeadfb21e55bc7387e0d646481312f9",
             "text": "Journal readers shard-aware. 2026-11-09 verified: `preflight_audit.py` (`_jsonl_paths`/`_load_js\u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-15",
-            "dest": null,
-            "id": "W-16",
-            "kind": "ticked",
-            "sha": "2bc75175baeadfb21e55bc7387e0d646481312f9",
-            "text": "SEQ gate decided (SEQ_VERDICT, SEQ_P0_2_BRIDGE) and AP-55 shadow->enforce plan; AP55 stays shado\u2026",
-            "window_48h": true
-          },
-          {
-            "date": "2026-12-15",
-            "dest": null,
-            "id": "W-17",
-            "kind": "ticked",
-            "sha": "2bc75175baeadfb21e55bc7387e0d646481312f9",
-            "text": "Planner roster policy re-decided (`start_authority_daemon.py:109-113` pins a temporary two-Codex\u2026",
-            "window_48h": true
           }
         ],
         "recent_followups": [],
@@ -2770,7 +2770,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-15",
+      "last_advanced": "2026-12-16",
       "next_action": "Carry the model-keyed preservation decision into the v11 qualification package.",
       "open": 52,
       "priority": 0.2857,
@@ -3618,22 +3618,22 @@
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 17,
+        "churn_48h": 6,
+        "churn_7d": 18,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 17,
+          "ticked": 18,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 17,
+        "closed_48h": 6,
+        "closed_7d": 18,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -3641,6 +3641,15 @@
         "open_followup_backed": 56,
         "open_intake_backed": 12,
         "recent_churns": [
+          {
+            "date": "2026-12-16",
+            "dest": null,
+            "id": null,
+            "kind": "ticked",
+            "sha": "33cee940bc31e86a41e6e29b83a80271c9c33ca8",
+            "text": "CT-19-INJPOLICY-RELOAD \u2014 pick up the new default at the next API reload by the session that owns\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-16",
             "dest": null,
@@ -3702,15 +3711,6 @@
             "kind": "ticked",
             "sha": "a2ce2338a21aea07382aacc9c41092bd622d0f02",
             "text": "PREFIX-GROUP-POLICY \u2014 default-off flag dispatch_prefix_grouping [inference] in the fan-out/deleg\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-13",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "a2ce2338a21aea07382aacc9c41092bd622d0f02",
-            "text": "HIL-LB1a \u2014 Check whether the live free-form streaming repetition guard cuts unconstrained JSON-s\u2026",
             "window_48h": false
           }
         ],
