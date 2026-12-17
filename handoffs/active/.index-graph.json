@@ -82,7 +82,7 @@
       "from": "INF-50",
       "kind": "ref",
       "to": "INF-89",
-      "weight": 2
+      "weight": 3
     },
     {
       "from": "INF-59",
@@ -188,8 +188,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-17T18:46:47Z",
-  "head_sha": "5e517b5088ff202432ac06dc55d97fa808471e93",
+  "generated_at": "2026-12-17T19:09:23Z",
+  "head_sha": "05a8dc2ebbc96b0db6070187e092fd3e2a771c7e",
   "inflow_summary": {
     "churn_48h": 17,
     "churn_7d": 144,
@@ -210,7 +210,7 @@
     "followup_48h": 0,
     "followup_7d": 6,
     "intake_48h": 28,
-    "intake_7d": 128,
+    "intake_7d": 115,
     "retired_churn_48h": [],
     "retired_churn_7d": []
   },
@@ -453,7 +453,7 @@
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 0,
-        "intake_7d": 2,
+        "intake_7d": 1,
         "open_followup_backed": 20,
         "open_intake_backed": 6,
         "recent_churns": [
@@ -495,15 +495,6 @@
             "title": "[non-inference] Add an offline BM25F field-weighting arm (weighting aliases/title/answers above \u2026",
             "ts": "2026-12-13T14:21:31+00:00",
             "via": "research-intake(dec13): Stage 4 \u2014 31 entries (intake-397",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-10",
-            "id": "REPL-EMB-LIMIT-RRF-CONTROL-1",
-            "intakes": [],
-            "title": "[non-inference] Add a LIMIT-small (46 documents, all pairs) plus synonym-variant control cell to\u2026",
-            "ts": "2026-12-10T19:08:53+00:00",
-            "via": "research(intake): Dec 10 morning brief Stages 1-4 (intak",
             "window_48h": false
           }
         ]
@@ -568,7 +559,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
-        "intake_7d": 13,
+        "intake_7d": 12,
         "open_followup_backed": 17,
         "open_intake_backed": 6,
         "recent_churns": [
@@ -939,7 +930,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 6,
-        "intake_7d": 20,
+        "intake_7d": 17,
         "open_followup_backed": 11,
         "open_intake_backed": 4,
         "recent_churns": [
@@ -1115,7 +1106,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
-        "intake_7d": 10,
+        "intake_7d": 9,
         "open_followup_backed": 28,
         "open_intake_backed": 3,
         "recent_churns": [
@@ -1285,7 +1276,7 @@
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 2,
-        "intake_7d": 10,
+        "intake_7d": 8,
         "open_followup_backed": 11,
         "open_intake_backed": 3,
         "recent_churns": [
@@ -1886,7 +1877,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
-        "intake_7d": 9,
+        "intake_7d": 8,
         "open_followup_backed": 8,
         "open_intake_backed": 3,
         "recent_churns": [
@@ -2394,9 +2385,9 @@
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 0,
-        "dep_blocked": 3,
+        "dep_blocked": 4,
         "inference_gated": 0,
-        "operator_gated": 5
+        "operator_gated": 4
       },
       "guarded": 0,
       "handoff": "colab-training-program.md",
@@ -2919,7 +2910,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
-        "intake_7d": 3,
+        "intake_7d": 2,
         "open_followup_backed": 22,
         "open_intake_backed": 12,
         "recent_churns": [
@@ -2971,15 +2962,6 @@
             "title": "[non-inference] Prototype an opt-in CORVUS synchronized live-file registry for the coding harnes\u2026",
             "ts": "2026-12-15T16:14:55+00:00",
             "via": "research-intake: NeurIPS 2026 Tier-S + Tier-A batch (int",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-10",
-            "id": "CM-PREFIX-FREEZE-AND-AUTHORITY-AUDIT-1",
-            "intakes": [],
-            "title": "[non-inference] Run a one-off non-inference audit of epyc-orchestrator request assembly enforcin\u2026",
-            "ts": "2026-12-10T19:08:53+00:00",
-            "via": "research(intake): Dec 10 morning brief Stages 1-4 (intak",
             "window_48h": false
           }
         ]
@@ -3552,7 +3534,7 @@
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 0,
-        "intake_7d": 9,
+        "intake_7d": 7,
         "open_followup_backed": 14,
         "open_intake_backed": 5,
         "recent_churns": [
@@ -3757,7 +3739,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
-        "intake_7d": 7,
+        "intake_7d": 6,
         "open_followup_backed": 56,
         "open_intake_backed": 12,
         "recent_churns": [
