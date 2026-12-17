@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-03",
-      "open": 184
+      "open": 183
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -16,7 +16,7 @@
       "blocked": 1,
       "handoffs": 3,
       "oldest_advance": "2026-12-15",
-      "open": 77
+      "open": 76
     },
     "reviewer-control-plane-index.md": {
       "blocked": 0,
@@ -28,13 +28,13 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-08",
-      "open": 221
+      "open": 220
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
       "handoffs": 2,
       "oldest_advance": "2026-12-01",
-      "open": 72
+      "open": 71
     }
   },
   "duplicates": {},
@@ -604,7 +604,7 @@
     },
     "colab-training-program.md": {
       "blocked": 0,
-      "closed": 5,
+      "closed": 6,
       "guarded": 0,
       "inflow": {
         "churn_48h": 2,
@@ -628,7 +628,7 @@
         "intake_48h": 4,
         "intake_7d": 8,
         "open_followup_backed": 5,
-        "open_intake_backed": 4,
+        "open_intake_backed": 3,
         "recent_churns": [
           {
             "date": "2026-12-16",
@@ -730,7 +730,7 @@
         ]
       },
       "last_advanced": "2026-12-16",
-      "open": 9,
+      "open": 8,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1025,22 +1025,22 @@
       "closed_in_file": 118,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 2,
+        "churn_48h": 1,
+        "churn_7d": 3,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 2,
+        "closed_48h": 1,
+        "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -1048,6 +1048,15 @@
         "open_followup_backed": 6,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-17",
+            "dest": null,
+            "id": "DS41F-1214-GAP-96T-DSPARK-PREP-1",
+            "kind": "ticked",
+            "sha": "cfb2d99c6116d985979fd5de0755f8e402648465",
+            "text": "[non-inference] Prepare matched local `DS41F-1214 AD-MXFP4+LoRA` benchmark inputs and scripts fo\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-12",
             "dest": null,
@@ -1104,7 +1113,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-12",
+      "last_advanced": "2026-12-17",
       "open": 12,
       "owner_index": "inference-research-index.md",
       "prune": {
@@ -1164,8 +1173,8 @@
     "eval-tower-program.md": {
       "archived_closed": 240,
       "blocked": 0,
-      "closed": 287,
-      "closed_in_file": 47,
+      "closed": 288,
+      "closed_in_file": 48,
       "guarded": 1,
       "inflow": {
         "churn_48h": 5,
@@ -1189,7 +1198,7 @@
         "intake_48h": 6,
         "intake_7d": 13,
         "open_followup_backed": 17,
-        "open_intake_backed": 7,
+        "open_intake_backed": 6,
         "recent_churns": [
           {
             "date": "2026-12-15",
@@ -1316,7 +1325,7 @@
         ]
       },
       "last_advanced": "2026-12-15",
-      "open": 23,
+      "open": 22,
       "owner_index": "research-evaluation-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1333,8 +1342,8 @@
     "harness-program.md": {
       "archived_closed": 280,
       "blocked": 1,
-      "closed": 367,
-      "closed_in_file": 87,
+      "closed": 368,
+      "closed_in_file": 88,
       "guarded": 0,
       "inflow": {
         "churn_48h": 5,
@@ -1358,7 +1367,7 @@
         "intake_48h": 3,
         "intake_7d": 7,
         "open_followup_backed": 56,
-        "open_intake_backed": 13,
+        "open_intake_backed": 12,
         "recent_churns": [
           {
             "date": "2026-12-16",
@@ -1490,7 +1499,7 @@
       },
       "last_advanced": "2026-12-16",
       "needs_owner": 1,
-      "open": 68,
+      "open": 67,
       "owner_index": "user-facing-harness-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2543,8 +2552,8 @@
     "routing-program.md": {
       "archived_closed": 185,
       "blocked": 0,
-      "closed": 211,
-      "closed_in_file": 26,
+      "closed": 212,
+      "closed_in_file": 27,
       "guarded": 0,
       "inflow": {
         "churn_48h": 2,
@@ -2568,7 +2577,7 @@
         "intake_48h": 3,
         "intake_7d": 5,
         "open_followup_backed": 35,
-        "open_intake_backed": 12,
+        "open_intake_backed": 11,
         "recent_churns": [
           {
             "date": "2026-12-15",
@@ -2669,7 +2678,7 @@
         ]
       },
       "last_advanced": "2026-12-15",
-      "open": 47,
+      "open": 46,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
