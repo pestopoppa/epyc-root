@@ -188,15 +188,15 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-16T23:51:24Z",
-  "head_sha": "c59f74129256e9c29c975e2ada3ee53836e2ae45",
+  "generated_at": "2026-12-17T01:06:53Z",
+  "head_sha": "301ae4e42303a884ea1e48e41898e3345da827bf",
   "inflow_summary": {
-    "churn_48h": 51,
+    "churn_48h": 39,
     "churn_7d": 136,
     "churn_breakdown_48h": {
       "completed_archive": 0,
-      "removed_declined": 5,
-      "ticked": 46,
+      "removed_declined": 4,
+      "ticked": 35,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
@@ -205,7 +205,7 @@
       "ticked": 131,
       "transferred_folded": 0
     },
-    "closed_48h": 46,
+    "closed_48h": 35,
     "closed_7d": 131,
     "followup_48h": 3,
     "followup_7d": 6,
@@ -217,7 +217,7 @@
   "nodes": [
     {
       "actionable_open": 7,
-      "age_days": 5,
+      "age_days": 6,
       "archived_closed": 134,
       "blocked": 1,
       "blocked_by": [],
@@ -306,7 +306,7 @@
     },
     {
       "actionable_open": 2,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 75,
       "blocked": 0,
       "blocked_by": [],
@@ -393,7 +393,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 3,
+      "age_days": 4,
       "archived_closed": 139,
       "blocked": 1,
       "blocked_by": [],
@@ -508,7 +508,7 @@
     },
     {
       "actionable_open": 7,
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 240,
       "blocked": 0,
       "blocked_by": [],
@@ -696,7 +696,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 3,
+      "age_days": 4,
       "archived_closed": 1269,
       "blocked": 0,
       "blocked_by": [],
@@ -792,7 +792,7 @@
     },
     {
       "actionable_open": 4,
-      "age_days": 2,
+      "age_days": 3,
       "archived_closed": 248,
       "blocked": 0,
       "blocked_by": [],
@@ -879,7 +879,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 3,
+      "age_days": 4,
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
@@ -1040,7 +1040,7 @@
     },
     {
       "actionable_open": 3,
-      "age_days": 4,
+      "age_days": 5,
       "archived_closed": 138,
       "blocked": 0,
       "blocked_by": [],
@@ -1210,7 +1210,7 @@
     },
     {
       "actionable_open": 1,
-      "age_days": 3,
+      "age_days": 4,
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
@@ -1408,7 +1408,7 @@
     },
     {
       "actionable_open": 1,
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 161,
       "blocked": 0,
       "blocked_by": [],
@@ -1560,7 +1560,7 @@
     },
     {
       "actionable_open": 2,
-      "age_days": 4,
+      "age_days": 5,
       "archived_closed": 112,
       "blocked": 0,
       "blocked_by": [],
@@ -1661,7 +1661,7 @@
     },
     {
       "actionable_open": 19,
-      "age_days": 4,
+      "age_days": 5,
       "archived_closed": 121,
       "blocked": 2,
       "blocked_by": [],
@@ -1779,7 +1779,7 @@
     },
     {
       "actionable_open": 1,
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 72,
       "blocked": 0,
       "blocked_by": [],
@@ -1965,7 +1965,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 153,
       "blocked": 0,
       "blocked_by": [
@@ -2144,7 +2144,7 @@
     },
     {
       "actionable_open": 1,
-      "age_days": 13,
+      "age_days": 14,
       "archived_closed": 24,
       "blocked": 0,
       "blocked_by": [],
@@ -2213,7 +2213,7 @@
     },
     {
       "actionable_open": 15,
-      "age_days": 0,
+      "age_days": 1,
       "blocked": 0,
       "blocked_by": [
         "INF-70"
@@ -2300,7 +2300,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "blocked": 0,
       "blocked_by": [
         "INF-50",
@@ -2466,7 +2466,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 16,
+      "age_days": 17,
       "archived_closed": 149,
       "blocked": 0,
       "blocked_by": [
@@ -2535,7 +2535,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 102,
       "blocked": 0,
       "blocked_by": [
@@ -2624,7 +2624,7 @@
     },
     {
       "actionable_open": 10,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 314,
       "blocked": 0,
       "blocked_by": [],
@@ -2643,12 +2643,12 @@
       "handoff": "autopilot-program.md",
       "id": "RTG-02",
       "inflow": {
-        "churn_48h": 16,
+        "churn_48h": 6,
         "churn_7d": 18,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 2,
-          "ticked": 14,
+          "removed_declined": 1,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2657,7 +2657,7 @@
           "ticked": 16,
           "transferred_folded": 0
         },
-        "closed_48h": 14,
+        "closed_48h": 5,
         "closed_7d": 16,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -2727,7 +2727,7 @@
             "kind": "ticked",
             "sha": "2bc75175baeadfb21e55bc7387e0d646481312f9",
             "text": "Operator explicitly lifts HOLD (P0.1) AFTER the next production kernel promotion + stack reorg.",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-15",
@@ -2736,7 +2736,7 @@
             "kind": "ticked",
             "sha": "2bc75175baeadfb21e55bc7387e0d646481312f9",
             "text": "Journal readers shard-aware. 2026-11-09 verified: `preflight_audit.py` (`_jsonl_paths`/`_load_js\u2026",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -2792,7 +2792,7 @@
     },
     {
       "actionable_open": 3,
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 213,
       "blocked": 0,
       "blocked_by": [],
@@ -2906,7 +2906,7 @@
     },
     {
       "actionable_open": 2,
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 185,
       "blocked": 0,
       "blocked_by": [],
@@ -2925,12 +2925,12 @@
       "handoff": "routing-program.md",
       "id": "RTG-09",
       "inflow": {
-        "churn_48h": 4,
+        "churn_48h": 3,
         "churn_7d": 4,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2939,7 +2939,7 @@
           "ticked": 4,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
+        "closed_48h": 3,
         "closed_7d": 4,
         "followup_48h": 1,
         "followup_7d": 1,
@@ -2982,7 +2982,7 @@
             "kind": "ticked",
             "sha": "2bc75175baeadfb21e55bc7387e0d646481312f9",
             "text": "**OPERATOR DECISION (frozen gate \u2014 human-amendment-only, not an agent edit):** does fable5-02's \u2026",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -3057,7 +3057,7 @@
     },
     {
       "actionable_open": 4,
-      "age_days": 8,
+      "age_days": 9,
       "archived_closed": 102,
       "blocked": 0,
       "blocked_by": [
@@ -3126,7 +3126,7 @@
     },
     {
       "actionable_open": 1,
-      "age_days": 8,
+      "age_days": 9,
       "archived_closed": 317,
       "blocked": 0,
       "blocked_by": [],
@@ -3193,7 +3193,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 8,
+      "age_days": 9,
       "archived_closed": 380,
       "blocked": 0,
       "blocked_by": [],
@@ -3262,7 +3262,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 3,
+      "age_days": 4,
       "archived_closed": 121,
       "blocked": 0,
       "blocked_by": [],
@@ -3394,7 +3394,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 450,
       "blocked": 0,
       "blocked_by": [],
@@ -3599,7 +3599,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
@@ -3618,12 +3618,12 @@
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 6,
+        "churn_48h": 5,
         "churn_7d": 18,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3632,7 +3632,7 @@
           "ticked": 18,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
+        "closed_48h": 5,
         "closed_7d": 18,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -3693,7 +3693,7 @@
             "kind": "ticked",
             "sha": "2bc75175baeadfb21e55bc7387e0d646481312f9",
             "text": "REPL-EMB-R3 - lightweight_gat input_dim 1024 to 256 and first training. [non-inference] No GAT w\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-13",
@@ -3788,7 +3788,7 @@
     },
     {
       "actionable_open": 2,
-      "age_days": 15,
+      "age_days": 16,
       "archived_closed": 2,
       "blocked": 0,
       "blocked_by": [],
