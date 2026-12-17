@@ -509,3 +509,11 @@
 
 ### Research Intake Update — 2026-12-15 (NeurIPS 2026 Tier-S: `intake-4099`, `intake-4101`, `intake-4104`, zero checkboxes)
 - **M3 (`intake-4099` non-binary `CELEUS`, `intake-4101` `FAQ` repo, `intake-4104` `LACE` subgroup control variate):** Hold non-binary/continuous `CELEUS` deployment until `EV-CELEUS-FINITE-POOL-SHADOW-1` passes repaired binary enclosure & costly-label screens; mine Apache-2.0 `skbwu/efficiently-evaluating-llms` only if an FAQ prototype is approved; test `LACE` (~100 LOC NumPy local ridge control variate) on per-domain/difficulty slice accuracy once gold-labeled slice logs stabilize (`research/deep-dives/intake-20261215-neurips26/d04.md`, `d05.md`).
+
+### Dec 17, 2026 Morning Brief (`intake-4168..intake-4239`)
+
+*Operator-approved 2026-12-17 via [`research/deep-dives/intake-20261217-dec17/stage3-plan.md`](../../research/deep-dives/intake-20261217-dec17/stage3-plan.md).*
+
+- [ ] **EVAL-FACTORIO-T5-VERIFIER-PILOT-1** [non-inference] Keep the local 60-task T4 baseline (44/60 = 73.3%) intact and prepare a bounded **separate T5** two-world FactorioBench (`intake-4202`) verifier/adapter pilot spec (one circuits + one repair world, frozen world manifest/save hash, deterministic no-change/failure controls, isolated headless unseen-shift replay, missing-as-failure strict export); resolve `tier_specs.py:679-690` T5 registration and local 60-task T4 manifest provenance without provisioning Factorio licenses or running 6h rollouts until pilot passes.
+      · done when: Two-world T5 verifier/adapter spec + deterministic no-change control test pass offline with local T4 baseline provenance documented.
+      · gate: none        · inputs: `research/deep-dives/intake-20261217-dec17/d06.md`

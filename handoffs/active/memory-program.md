@@ -432,3 +432,7 @@ coherent, 0 degenerate; skills a clean post-purge slate. Remaining items are fol
 
 ### Research Intake Update — 2026-12-15 (NeurIPS 2026 Tier-S: `intake-4096`, zero checkboxes)
 - **M3 (`intake-4096` Bregman Venn routing transfer monitor):** Hold label-free Bregman calibration transfer to advisory Venn routing until `EV-BREGMAN-REF-CALIB-SCREEN-1` clears on a disjoint paired reference/primary report set with independently established reference quality (preserving hard refusal on security/guardrail consumers) (`research/deep-dives/intake-20261215-neurips26/d04.md`).
+
+### Dec 17, 2026 Morning Brief — Monitor (`intake-4206`, zero checkboxes)
+
+- `M3` (`socialtrait/icsl-skill-distill`): retain `SkillStats` pruning as reference for `SKILLBANK-ICSL-PRUNE-COUNTERS-1` (no-harm claim unablated).

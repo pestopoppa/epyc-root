@@ -391,3 +391,7 @@ framing (CPU RAM, TurboQuant) is wrong for a GPU-served model.
       · 2026-12-16 (S0 offline replay landed, box stays `[ ]` OPEN `PARTIAL_BLOCKED` pending raw tensor dumps; `EIR@9a36b7ad3`): built CPU Lease Lipschitz & Quest channel-extrema replay (`scripts/benchmark/qsa_lease_quest_replay.py`, `tests/test_qsa_lease_quest_replay.py` `4/4` PASS, `0` ruff) and filed honest coverage receipt (`data/intake-20261216/qsa_lease_quest_offline_screen_20261216.json`). Existing `/mnt/raid0/llm/tmp/qsa_topk_traces_20261212` dumps contain selected cell IDs only at 32K/128K (no raw `Q_ind`/`K_ind`/`w` or 256K/704K tensors); replay is ready to run immediately once raw tensor dumps are captured. [no-belief: build/landing]
 
 - **Monitors (`2026-12-16`, zero checkboxes):** `M2` holds `intake-4149` LSA-CPU certified-fraction replay for the next `LSA-COVERAGE-PROXY-SCREEN-1` dump recapture, `intake-4150` (`Rebase`) pending `QSA-LEASE-AND-QUEST-OFFLINE-SCREEN-1` certified-fraction (`<30%` -> DROP), and `intake-4151` (`KV-Cheese`, `stage1-unverified`, HTML 404, no code; requires hybrid attention-only mid-range `seq_rm`).
+
+### Dec 17, 2026 Morning Brief — Monitors (`intake-4063`, `intake-4176`, `intake-4212`, `intake-4213`, zero checkboxes)
+
+- `M2`: `qwen4-hyperopt` (`intake-4176`) compacted pooled-only QSA indexer ring + mmap cold-KV slab for `>1M` context; `BCA` (`intake-4212`/`4213`) pending trained weights; `Semantic Gravity Fields` (`intake-4063`, unchanged `v1`) stays `stage1-unverified` monitor.

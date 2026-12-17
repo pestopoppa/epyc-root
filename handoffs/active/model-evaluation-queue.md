@@ -448,3 +448,13 @@
 
 - **M1 (2026-12-07 Dec 7 intake monitor — Apprentice-19B-A3B / Chantless, `intake-3635`..`3637`):** Do not queue Apprentice-19B-A3B or port patch `59b71652` (D05 overturned `2.50 core bpw` to `4.73 bpw` from GGUF header; TB 2.1 `73.33` is pass@3; Chantless `feat/qwen4-35b` lacks `main`'s eval guards). Reopen only when publisher releases averaged pass@1 parent-matched evals or a reproducible mask recipe on `main@510b62e+` (`research/deep-dives/intake-20261207-dec7/d05-apprentice-deus-chantless.md`).
 - **M3 (2026-12-07 Dec 7 intake monitor — On-Policy Distillation cluster: DWC/STOPD/DWE/KAT, `intake-3645`, `3648`, `3651`, `3668`, `3669`):** Zero active weight-distillation consumers exist in EPYC (MI210 64 GB fits only ~1.7B students under DWC with ROCm port). Reopen only when an active local weight-distillation consumer opens; apply D09/W2E matched-loss, trajectory-outcome, and dense-vs-sparse KL controls (`research/deep-dives/intake-20261207-dec7/d09-dwc-and-stopd-distillation.md`, `w2e-distill-errors-kl-trap.md`).
+
+### Dec 17, 2026 Morning Brief (`intake-4168..intake-4239`)
+
+*Operator-approved 2026-12-17 via [`research/deep-dives/intake-20261217-dec17/stage3-plan.md`](../../research/deep-dives/intake-20261217-dec17/stage3-plan.md).*
+
+- [ ] **MODEL-QWEN4-VARIANT-SCREEN-PREP-1** [non-inference] Prepare an offline conversion/load/metadata parity checklist for three optional Qwen4 variant candidates without triggering training: (a) `Lean v3` attention-delta (`base + 1.15*(Swift-base)`, `intake-4197`) isolated from expert quant changes, (b) `Qwen4-HyperAlignment` scale-1.0 LoRA (`intake-4200`) with base-vs-adapter DFlash2 interactive/MTP batch check and refusal recheck, and (c) `TableFree` Q3/Q4 GGUF (`intake-4201`, -22.9 pp TriviaQA drop) evaluated on both closed-book trivia and retrieval-grounded tasks, explicitly retaining the separate **graphene side-quest** footprint/ABI/thermal carryover (do not claim phone fit).
+      · done when: Offline screening spec + metadata checklist cover all three variants with parity/KLD/grounding gates and separate graphene carryover record.
+      · gate: none        · inputs: `research/deep-dives/intake-20261217-dec17/d06.md`
+
+- **Monitors (`2026-12-17`, zero checkboxes):** `LoopMax` / `Ouro-2.6B` / looped pruning (`intake-4188..4190`) held `M4` (Qwen4 is not looped; Inkling 2 Mini is retired). Note `TableFree` (`intake-4201`) **graphene side-quest carryover** is tracked explicitly as a separate footprint/ABI/thermal study (no phone fit claimed).

@@ -530,3 +530,8 @@
       · *(2026-12-16 S1 status — **OFFLINE AUDIT & HARNESS READY**, kept `[ ]` OPEN for post-Wave-20 MI210 window; `EIR@15cf92d01`)*: real GGUF header audit corrected intake assumption — `per_layer_token_embd.weight` lives in shard 2 (not shard 3) as `[128, 160003584]` `IQ4_NL` = `10.73 GiB` in both `Q4_K_M` & `Q8_0` (`-ot per_layer_token_embd=CPU` frees `10.73 GiB` HBM2e at ~8 KiB/tok H2D vs 64 B indices); `--ple` override already wired in `llama-model-loader.cpp:712-800` (no v14 patch needed); Arm B ready immediately, Arm C needs Unsloth `Q8_0` PLE-only GGUF (`20.27 GiB` RAM, none on disk; exl3 `[160, 320001536]` rejected fail-closed); AVX-512 GET_ROWS controls `GGML_CPU_GET_ROWS_Q{,8}_AVX512=0` logged; `tests/test_ple_offload_ab.py` 16/16 PASS & ruff clean (`/mnt/raid0/llm/tmp/qwen4_ple_offload_ab/`).
       · done when: One-slot A/B receipt reports VRAM saved, full-vocab KLD vs A/A floor, and paired decode tok/s with clear GO/DROP decision.
       · gate: none        · inputs: `research/deep-dives/intake-20261216-dec16/d07.md`
+
+### Dec 17, 2026 Morning Brief — Monitors (`intake-194`, `intake-1977`, `intake-2022`, `intake-4178`, zero checkboxes)
+
+- `M1`: `EXL3-KFC 3.25bpw` (`intake-4178`) + `buun-llama-cpp` (`intake-194` re-encounter: standalone HIP EXL3 remains wave32 RDNA4 only; wave64 stays CPU + GPU expert cache).
+- `M4`: `LittleBit` (`intake-1977`, `v5`) & `LittleBit-2` (`intake-2022`, `v2`) sub-1-bit factorized background.

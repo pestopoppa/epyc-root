@@ -425,3 +425,8 @@
 
 - **Declined:** `Dexter-1 0.8B` & `Steelman-Labs/dexter` (`intake-4143`/`4144`, desktop GUI computer-use VLA/MCP; no Wayland/X11 computer-use lane in stack).
 - **Monitors (`M3`):** `intake-4154` (Platonic Representation Hypothesis cross-modal retrieval) and `intake-4156` (LeVJEPA video token dropping) held pending matching retrieval/video workloads.
+
+### Dec 17, 2026 Morning Brief — Monitors & Declines (`intake-4217..4220`, `intake-4223`, zero checkboxes)
+
+- **Declined:** `Code Any Shape` (`intake-4217..4219`, 3D CAD photo-to-Python synthesis outside stack scope).
+- **Monitors (`M4`):** `Frame Attention` (`intake-4220`) and `huggingface/diffusers.js` (`intake-4223`).

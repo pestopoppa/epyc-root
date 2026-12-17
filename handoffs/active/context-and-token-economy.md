@@ -410,3 +410,11 @@ All facts below are verified from `repos/epyc-inference-research/orchestration/m
       · model: a 2-3B local model (Qwen3.5-2B class) vs the frontdoor model · build: production-consolidated-v10 store binary · harness: the judge shim over the frozen retained transcript set (digest recorded), every case scored by both
       · metric(dir): agreement with the main model higher · rule: ADOPT iff kappa >= 0.6 and no contradiction case is accepted by the small judge that the main model rejects · region: CPU quarters q0-q2 only (never threads 88-95, the MI210 host threads) · est: cases x 2 judges at the measured CPU judge rate + 25%
       · stop rule: question = can a 2-3B judge stand in for the main model at the post-fold gate? checkpoint after half the cases; stop-on-answer after all cases; stop-on-futility if kappa < 0.3 at the checkpoint
+
+### Dec 17, 2026 Morning Brief (`intake-4168..intake-4239`)
+
+*Operator-approved 2026-12-17 via [`research/deep-dives/intake-20261217-dec17/stage3-plan.md`](../../research/deep-dives/intake-20261217-dec17/stage3-plan.md).*
+
+- [ ] **PROMPT-VERIFY-BEFORE-WRITE-AB-1** [inference] Evaluate `Verify Before Write` vs concise `don't overthink` vs baseline as `prompt_cue` arms under the three-budget rule on Qwen4-35B-A3B (`:8070`) and DS41F-1214 (`:8074`), reporting full-denominator accuracy, thinking tokens, wall time, and timeout rate (treating `intake-4229` solely as an unverified prompt template with zero inline benchmark claims relied upon).
+      · done when: Paired three-budget A/B receipt reports accuracy, thinking tokens, wall time, and timeout rate on frozen T2/T3 suites with GO/DROP verdict.
+      · gate: none        · inputs: `research/deep-dives/intake-20261217-dec17/d07.md`

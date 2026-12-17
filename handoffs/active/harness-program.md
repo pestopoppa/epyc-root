@@ -959,3 +959,13 @@ Retired ROOT publication custody: `/mnt/raid0/llm/tmp/codex-ni-root-legacy-retir
       · gate: none        · inputs: `research/deep-dives/intake-20261216-dec16/d04.md`
 
 - **Monitors & Declines (`2026-12-16`, zero checkboxes):** `SakanaCode` (`intake-4141`) declined as outer shell (`OpenCode` GO primary, `Pi` fallback); `Sakana Code` (`intake-4140`) model-fixed 3-trial/task A/B protocol retained under `M3`; `FlashREINFORCE` (`intake-4148`) retained under `M2` behind `HARNESS-ADAPTER-LOCAL-PILOT-1 NO_GO (-8.00 pp)`.
+
+### Dec 17, 2026 Morning Brief (`intake-4168..intake-4239`)
+
+*Operator-approved 2026-12-17 via [`research/deep-dives/intake-20261217-dec17/stage3-plan.md`](../../research/deep-dives/intake-20261217-dec17/stage3-plan.md).*
+
+- [ ] **HARNESS-DIAG-RAS-AND-NANOCODE-CI-1** [non-inference] Fold `2612.26833` routing/adherence/scope (RAS) conditions into the zero-GPU `HARNESS-FAILURE-CODE-TAGGER-1` pass and skill-trigger regression brief over saved traces, plus reuse `nanocode-eval-results` (`intake-4204`) raw-attempt CI/denominator reporting and `harness-leaderboard` (`intake-3599`) command-timeout / context-overflow / re-read-before-done audit checks (do NOT cite Nanocode TB 4.1 pass rates as harness rankings: gaps sit inside CI with a stitched Pi baseline).
+      · done when: Extended offline tagger + CI-denominator audit script pass targeted pytest on saved traces with ruff clean.
+      · gate: none        · inputs: `research/deep-dives/intake-20261217-dec17/d07.md`
+
+- **Monitors (`2026-12-17`, zero checkboxes):** `Nanocode 1.0` (`intake-4203` / `intake-2789`) `Code Mode` call cap & middle truncation already exist in `codemode_guards.py` behind a default-off flag (`M3`); `traj-analyser` (`intake-4072`) re-encounter noted; `Kwipu` (`intake-4228`) `M4`.

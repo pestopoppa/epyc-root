@@ -22,7 +22,7 @@
 
 | Month | Pool (est. G4-h) | Committed Ceiling (Immediate + Smoke) | Burned (G4-h) | Units Burned | Remaining (est. G4-h) |
 |---|---:|---:|---:|---:|---:|
-| **2026-12** | **200.0 h** (180–220) | **9–19 h** (`Qwen4-35B-A3B` sweep/selector + 1h DFusion arm + 2–3h `P10` Tsuki smoke; PHOTON smoke DEFERRED; Healing declined 0h) | **0.0 h** | **0 / 2,000** | **~200.0 h** |
+| **2026-12** | **200.0 h** (180–220) | **14–34 h** (`Qwen4-35B-A3B` sweep/selector + 1h DFusion + 5–15h DSpruce pilot + 2–3h `P10` Tsuki smoke; PHOTON smoke DEFERRED; Healing/ilogs declined 0h; SpillKV monitored 0h) | **0.0 h** | **0 / 2,000** | **~200.0 h** |
 
 ### Operator Ratification — 2026-12-16 Month-1 Colab Execution Queue
 - **Approved by operator (Daniele, 2026-12-16T09:49Z)** via `antigravity_cli.ipynb` (Colab Ultra 20x G4/H100 runtime, `9–19 G4-h` committed ceiling out of `~200 G4-h/mo`, `0.0 h` burned):
@@ -155,3 +155,16 @@ Deferred jobs waiting on post-lineup-swap fresh `<think>`/tool/code traces or po
       · gate: DF2-QWEN4-VOCAB-EXPORT-FIX-1        · inputs: `research/deep-dives/intake-20261216-dec16/d05.md` `research/deep-dives/intake-20261216-dec16/d06.md`
 
 - **Monitors & Closures (`2026-12-16`, zero checkboxes):** `intake-3881` (Healing `2612.15818v1`, unchanged) standalone `COLAB-HEALING-KV-MAPS-PILOT-1` **DECLINED** (`0` G4-h; healing distillation already rides inside `COLAB-PHOTON-KV-COMPRESSOR-27B-1`); `intake-4142`/`4148`/`4166` (`TraceGym` RL, `FlashREINFORCE`, `NVIDIA-NeMo/labs-molt`) held `M2` behind `HARNESS-ADAPTER-LOCAL-PILOT-1 NO_GO (-8.00 pp)`; `intake-4153` Unsloth MTP acceptance rates held as prior only.
+
+### Dec 17, 2026 Morning Brief (`intake-4168..intake-4239`)
+
+*Operator-approved 2026-12-17 via [`research/deep-dives/intake-20261217-dec17/stage3-plan.md`](../../research/deep-dives/intake-20261217-dec17/stage3-plan.md).*
+
+- [ ] **COLAB-GRAD-ACCUM-TOKEN-NORM-AUDIT-1** [non-inference] Audit SFT and distillation scripts for global supervised-token loss normalization across gradient accumulation (starting with `epyc-inference-research/scripts/benchmark/memento_sft.py:811`, which divides a per-micro-batch HF mean loss; verify or fix to divide summed token loss by total accumulated supervised tokens), and inspect `scripts/colab_prep/` quantized-base adapter workloads for low-precision rounding sites to prepare a seeded stochastic-rounding vs RTN parity comparator (`intake-4209`) at `0` added Colab G4-h.
+      · done when: Audit receipt + unit test verifying unequal-length micro-batch gradient equivalence and stochastic-rounding site inventory pass with 0 Colab G4-h added.
+      · gate: none        · inputs: `research/deep-dives/intake-20261217-dec17/d11.md` `research/deep-dives/intake-20261217-dec17/d08.md`
+- [ ] **COLAB-DSPRUCE-CORRECTION-HEAD-PILOT-1** [non-inference] Capped `5-15 G4-h` Colab Qwen4-35B-A3B `DSpruce` shortlist-restricted serial correction-head pilot (`intake-4185`) vs current DFlash2: fixed backbone first, recurrent shortlist plus tail mass, then a small joint-fit arm only if useful; package in `scripts/colab_prep/` with 24h Drive checkpointing and gate continuation on export/load/row parity plus local MI210 held-out mean acceptance length, acceptance rate, and tok/s (requires explicit operator approval; moves committed Colab INF-89 ceiling from `9-19` to `14-34 G4-h`).
+      · done when: Packaged colab_prep manifest passes validate_colab_package.py; after off-host run, local MI210 receipt files parity, acceptance, and tok/s GO/DROP.
+      · gate: none        · inputs: `research/deep-dives/intake-20261217-dec17/d04.md`
+
+- **Monitors & Declines (`2026-12-17`, zero checkboxes):** Voyage AI `ilogs` (`intake-4195`/`4196`, `2–6 G4-h`) **DECLINED** (`0 G4-h`, log storage not a bottleneck, no ROCm path, copy-drafting covered by `suffix-v5`); `SpillKV` (`intake-4193`/`4238`, `<=4 G4-h`) held `M2` (`0 G4-h`, Wave-1 confirmed trainer/weights not yet public; stays behind PHOTON); `ArtRL` (`intake-4208`) held `M2` behind `HARNESS-ADAPTER-LOCAL-PILOT-1 NO_GO (-8.00 pp)`.

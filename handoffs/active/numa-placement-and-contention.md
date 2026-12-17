@@ -156,3 +156,7 @@
 *Operator-approved 2026-12-02 via [`research/deep-dives/dec02-2026-morning-brief/stage3-plan.md`](../../research/deep-dives/dec02-2026-morning-brief/stage3-plan.md) — durable prose only (no active checkboxes).*
 
 - **M2 (`monitor`):** Monitor: Multi-MI210 PCIe P2P + RCCL BusBW under NPS4 & IOMMU. *Trigger / Conditions:* Fires automatically on physical installation of the 2nd MI210 GPU; blocked by absent hardware today. *Basis:* Closed as hardware-gated monitor: single-MI210 host has no P2P peer today; NVIDIA P2P kernel patches are non-portable to amdgpu, leaving only the multi-GPU measurement checklist.
+
+### Dec 17, 2026 Morning Brief — Monitors (`intake-4170`, `intake-4235`, zero checkboxes)
+
+- `M1`: track `llama.cpp#32461` CPU NUMA TP via split series `#34893` (`intake-4235`, virtual `GGML_CPU_DEVICES` only; wait for follow-up per-device thread-control PR before EPYC NPS4 screen).

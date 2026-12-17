@@ -435,3 +435,13 @@
       · gate: none        · inputs: `research/deep-dives/intake-20261216-dec16/d02.md` `research/deep-dives/intake-20261216-dec16/d03.md`
 
 - **Monitors (`2026-12-16`, zero checkboxes):** `M1` tracks `llama.cpp#34805` + `#34310` (`intake-4129`/`4161`, CUDA `cp.async` unavailable on `gfx90a`, fork has no `tile_spec`; retain only expert-ordered tile scheduling concept) and `llm.asm#427` (`intake-4134`, direct-KFD reference).
+
+### Dec 17, 2026 Morning Brief (`intake-4168..intake-4239`)
+
+*Operator-approved 2026-12-17 via [`research/deep-dives/intake-20261217-dec17/stage3-plan.md`](../../research/deep-dives/intake-20261217-dec17/stage3-plan.md).*
+
+- [ ] **HIP-FA-SPLITKV-MERGE-AND-LAYOUT-1** [inference] After inspecting ROCm `vllm` `csrc/rocm` RDNA attention source directly (`vllm#67445` declined for direct port), prototype a clean-room `gfx90a` last-work-group atomic piece-counter in-kernel split-KV merge (replacing separate `flash_attn_combine_results`) and review `llm.asm` separate `Q8_0` scale/quants planes + fused GDN epilogue against live MI210 `gdn-sublayer` fusion; record source/target shape, dtype, strides, and dispatch (`Transfer law`, `intake-4210`) with target-shape matched A/B.
+      · done when: Clean-room gfx90a prototype or layout audit records exact shape/dtype/stride metadata, bit-exact/tolerance parity, and paired MI210 ABBA latency.
+      · gate: none        · inputs: `research/deep-dives/intake-20261217-dec17/d02.md` `research/deep-dives/intake-20261217-dec17/d03.md` `research/deep-dives/intake-20261217-dec17/w1a.md`
+
+- **Monitors & Declines (`2026-12-17`, zero checkboxes):** `llama.cpp#32741` (`intake-2792` re-encounter) kept off `:8070` (`q8_0` KV decode `gqa_ratio>=12` routes to sparse tile kernel; `DKQ=576` bypass & head-64 defect); `vllm#67445` (`intake-4236`) **DECLINED** (RDNA WMMA tables, omits atomic merge); `qwen4-hyperopt` (`intake-4176`) two-stage bit-plane `Q8_0` LM head retained `M1` reopen candidate; `llama.cpp#34386` (`intake-4168`) overturned (`K1`, fork already tiles `n_t>32` in HIP `w32y`).

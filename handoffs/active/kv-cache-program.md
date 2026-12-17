@@ -1130,3 +1130,8 @@ orchestrator prefix-cache rows), [`agentic-serving-harness-fixes.md`](harness-pr
 ### Research Intake Update — 2026-12-15 (NeurIPS 2026 Tier-S: `intake-4086`, `intake-4092`, `intake-4093`, zero checkboxes)
 - **M1 (`intake-4086` `KVBuffer` KV-only mixed scheduling monitor):** Activate a KV-only / mixed-form GDN execution probe ONLY if a frozen served-request trace shows `>=10%` of requests finish within the measured head-dimension crossover and state traffic accounts for `>=3%` of runtime (`research/deep-dives/intake-20261215-neurips26/d01.md`).
 - **M1 (`intake-4092`/`4093` `CompactAttention` block-union QSA fallback):** Retain the block-union lesson (converting 2D sparse masks into per-GQA-group dense KV block lists so dense FA runs zero-copy over gathered blocks) as an alternative MI210 QSA prefill path only if fused `qsa-sparse` loses at small ubatch (`n_kv/width <= 4`; CUDA/CUTLASS reference license `NOASSERTION`) (`research/deep-dives/intake-20261215-neurips26/d03.md`).
+
+### Dec 17, 2026 Morning Brief — Monitors (`intake-4173`, `intake-4191`, `intake-4192`, zero checkboxes)
+
+- `M1` (`llama.cpp#34910`): monitor KV-cache CoW split in `seq_add`/`seq_div` for future `--kv-unified` callers.
+- `M2` (`InferGen` `intake-4191`/`4192`): retain joint-recoverability rule (prefix hit only at positions in `KV-truncatable ∩ GDN-snapshot`) as offline hybrid prefix-cache reference; no PyTorch/NVIDIA compiler port.

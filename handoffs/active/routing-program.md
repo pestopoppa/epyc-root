@@ -709,3 +709,13 @@
 
 - `M3` (`intake-728` re-encounter + `intake-4140`): `Fugu Max v2` multi-stage cost-progressive RL & mid-response provider re-routing retained as external cloud routing reference only.
 - `M3` (`intake-4158` SADL, `intake-4160` Graph-JEPA) & `K1` (`intake-4155` LeWM, `intake-4157` H-JEPA, `intake-4159` Counterfactual World Models): conditional monitors / background only; zero local serving boxes.
+
+### Dec 17, 2026 Morning Brief (`intake-4168..intake-4239`)
+
+*Operator-approved 2026-12-17 via [`research/deep-dives/intake-20261217-dec17/stage3-plan.md`](../../research/deep-dives/intake-20261217-dec17/stage3-plan.md).*
+
+- [ ] **SKILLBANK-ICSL-PRUNE-COUNTERS-1** [non-inference] Add `ICSL`-style (`intake-4205`) `offered`, `picked`, and `reward` counters to `SkillBank` (which currently has `deprecated` and `effectiveness` score but no offered/picked eviction rule), referencing `icsl-skill-distill` `SkillStats` without assuming unablated no-harm; gate any actual pruning threshold on an offline A/B replay over saved orchestrator traces.
+      · done when: Counter schema + offline replay A/B script pass targeted pytest with zero mutation to live SkillBank eviction until replay clears.
+      · gate: none        · inputs: `research/deep-dives/intake-20261217-dec17/d07.md`
+
+- **Record-Only (`2026-12-17`, Note 23, zero checkboxes):** `Nemotron 3.5 Decision 8B` (`intake-4214..4216`) recorded only per Dec 16 operator decision — **zero test plan created**; SGLang cookbook unsupported on ROCm.

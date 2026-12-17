@@ -544,3 +544,25 @@
       · gate: none        · inputs: `research/deep-dives/intake-20261216-dec16/d05.md` `llama.cpp/src/models/dflash.cpp`
 
 - **Monitors (`2026-12-16`, zero checkboxes):** `M2` retains `verl-SpeCo#83` (`intake-4165`, ROCm/MI355X co-training sampled-vs-greedy verification check) for any future ROCm drafter co-training port.
+
+### Dec 17, 2026 Morning Brief (`intake-4168..intake-4239`)
+
+*Operator-approved 2026-12-17 via [`research/deep-dives/intake-20261217-dec17/stage3-plan.md`](../../research/deep-dives/intake-20261217-dec17/stage3-plan.md).*
+
+- [ ] **DF2-DRAFT-SHARED-COMPUTE-BUF-1** [inference] On the next v14 rebase, adopt upstream llama.cpp PR #34202 (`d316259`) child-scheduler compute-buffer sharing between draft and target contexts; gate on identical greedy output, unchanged acceptance, and VRAM savings for `:8070` MTP and DFlash2.
+      · done when: Identical greedy output, unchanged acceptance, and measured VRAM savings receipt on experimental v14 build.
+      · gate: v14 rebase        · inputs: `research/deep-dives/intake-20261217-dec17/d01.md`
+- [ ] **DF2-COMPACT-VOCAB-SUBHEAD-1** [inference] Prototype a device-resident compact DFlash2 draft-only vocabulary head (inspired by Lean v3's 49,152/248,320 = 19.8% row subset, using incumbent Q4/Q8/BF16 with NO MXFP8; note `src/llama-mtp-vocab.cpp:130-143` refuses device/repacked heads and `src/models/dflash.cpp:1450-1461` projects full target head) with explicit token-ID remapping and full-vocabulary target verification; benchmark code, prose, rare identifiers, multilingual, and constrained output separately.
+      · done when: Lossless full-vocabulary target verification passes and paired MI210 receipt reports code/prose/rare-ID acceptance and head latency.
+      · gate: none        · inputs: `research/deep-dives/intake-20261217-dec17/d06.md` `llama.cpp/src/models/dflash.cpp` `llama.cpp/src/llama-mtp-vocab.cpp`
+- [ ] **DF2-SURVIVAL-CUTOFF-AND-REPLAY-1** [inference] Extend `common/speculative.cpp:1738` cost-aware SpecFit stopping (preserving sunk draft cost) to Qwen4 DFlash2 via held-out depth/concurrency survival calibration; audit existing local `rs_replay` (`src/llama-memory-recurrent.cpp:422/443/1259`, `src/models/qwen4exp.cpp:1859`) chain-verify vs snapshots before any ReplaySSM port (keeping tree verify strictly on snapshot slots per `:1248`), and review refreshed SoloSpec `LiteTree` stop/control/seed parity fixtures (`intake-4053`).
+      · done when: Held-out survival calibration beats fixed depth on committed tok/cycle, chain-replay parity passes (tree snapshots untouched), and LiteTree fixtures pass.
+      · gate: none        · inputs: `research/deep-dives/intake-20261217-dec17/d06.md` `research/deep-dives/intake-20261217-dec17/d04.md` `llama.cpp/common/speculative.cpp`
+- [ ] **SPEC-RETREE-AND-OCYROE-PROBE-1** [non-inference] Build an offline evaluation comparing `ReTree` (`Adamlong3/ReTree`, `intake-4187`/`4239`) default-off sibling-branch recovery against exact `AK-DTREE` output (frozen config-keyed history, pre-update frequency snapshots, stop/syntax guards, absolute probability floor, one recovery/round, GDN rollback parity; do not assume target equivalence), and compare `Ocyroe` prefix/suffix LSE decomposition masks vs `AK-DTREE` in a microprobe using verified provenance only.
+      · done when: Offline replay + parity tests report exact vs guidance-only vs recovery-only vs combined acceptance at equal nodes and verify stop/GDN rollback safety.
+      · gate: none        · inputs: `research/deep-dives/intake-20261217-dec17/d04.md` `research/deep-dives/intake-20261217-dec17/w1b.md`
+- [ ] **SPEC-LUCKYSPEC-COPRUNE-REPLAY-1** [non-inference] Run an offline Qwen4/DS41F router-union replay (`LuckySpec`, `intake-4184`) comparing unpruned target, core-only `CoPrune`, and residency-aware `CoPrune-Cost` arms (logging per-layer unique experts, actual DDR/HBM bytes, CPU expert execution, PCIe traffic, and full-denominator task changes); keep `DriftGuard` approximate acceptance relaxation strictly separated and default-off behind protected-token, tool-span, JSON, and code controls.
+      · done when: Offline replay receipt reports unique-expert/byte reductions and full-denominator task impact across all three arms with DriftGuard isolated.
+      · gate: none        · inputs: `research/deep-dives/intake-20261217-dec17/d04.md`
+
+- **Monitors (`2026-12-17`, zero checkboxes):** `ROCm/plasm` (`intake-4175`, org move from `intake-3816`, no `gfx90a`) and `Qwen3.8-27B-SoloSpec` (`intake-4052`) held `M1`; `Ocyroe` distillation arms (`intake-4186`) held `M2`.

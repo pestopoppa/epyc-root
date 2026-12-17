@@ -810,3 +810,14 @@
 *Operator-approved 2026-12-06 via [`research/deep-dives/intake-20261206-dec6/stage3-plan.md`](../../research/deep-dives/intake-20261206-dec6/stage3-plan.md) (combined Dec 5 + Dec 6 intake, intake-3513..3627) — durable prose only: no checkbox and no index next action. Reopen an item only when its trigger fires, as a new box through the normal path.*
 
 - **M8 (`monitor`):** Decayed swap-round expert placement as a replay arm. *Trigger / Conditions:* The next expert-cache policy replay being scheduled. *Why no task now:* Adding an arm is only useful inside a replay that is already running.
+
+### Dec 17, 2026 Morning Brief (`intake-4168..intake-4239`)
+
+*Operator-approved 2026-12-17 via [`research/deep-dives/intake-20261217-dec17/stage3-plan.md`](../../research/deep-dives/intake-20261217-dec17/stage3-plan.md).*
+
+- [ ] **MOE-CACHE-HOST-SWIGLU-KLD-FIX-1** [inference] On the next moe-cache rebase, bring in llama.cpp PR #34973 (`ggml_build_forward_order` and gate/up view ordering) and verify HIP gate/up/SwiGLU fusion fires on host-lookup MoE runs (closing the mean KLD 0.014746 -> 0.000000 parity gap vs GPU-resident).
+      · done when: Paired KLD gate confirms host-lookup vs GPU-resident mean KLD <= 1e-4 and 100% top-token parity with fusion active.
+      · gate: moe-cache rebase        · inputs: `research/deep-dives/intake-20261217-dec17/d01.md`
+- [ ] **DS41F-1214-GAP-96T-DSPARK-PREP-1** [non-inference] Prepare matched local `DS41F-1214 AD-MXFP4+LoRA` benchmark inputs and scripts for `48T` vs `96T` (mandatory DIMM A-F thermal logging enforcing the stricter 80 C DS41 stop), plain vs compatible `1214` DSpark drafter (retaining older Nov 30 `1017` receipts as feasibility evidence only, never `1214` performance), and matched `np1/2/4/8/16` latency + steady-vs-whole-run aggregate accounting; separately compile an offline `MaxCrush` (`intake-4199`) compression-evidence packet requesting codec/codebook spec and paired reference logits for exact `DS41F-1214` (accounting for 91.47-94.02 GiB VRAM + 24.32 GiB host Engram RAM; does not fit on one 64 GiB MI210). Keep all `intake-4230` EXO inline claims strictly quarantined.
+      · done when: Offline 1214 comparison harness + DIMM A-F 80 C guard + MaxCrush codec-evidence checklist pass dry-run tests with zero live stack impact.
+      · gate: DIMM A-F 80 C stop        · inputs: `research/deep-dives/intake-20261217-dec17/d06.md`

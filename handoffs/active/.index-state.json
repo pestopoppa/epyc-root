@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-03",
-      "open": 176
+      "open": 187
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -16,7 +16,7 @@
       "blocked": 1,
       "handoffs": 3,
       "oldest_advance": "2026-12-11",
-      "open": 76
+      "open": 78
     },
     "reviewer-control-plane-index.md": {
       "blocked": 0,
@@ -28,13 +28,13 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-08",
-      "open": 219
+      "open": 221
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
       "handoffs": 2,
       "oldest_advance": "2026-12-01",
-      "open": 71
+      "open": 72
     }
   },
   "duplicates": {},
@@ -130,7 +130,7 @@
         "intake_48h": 1,
         "intake_7d": 7,
         "open_followup_backed": 8,
-        "open_intake_backed": 1,
+        "open_intake_backed": 2,
         "recent_churns": [
           {
             "date": "2026-12-16",
@@ -246,7 +246,7 @@
         ]
       },
       "last_advanced": "2026-12-16",
-      "open": 9,
+      "open": 10,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -255,7 +255,7 @@
       },
       "row_id": "INF-82",
       "state": "active",
-      "total": 226
+      "total": 227
     },
     "autokernel-loop.md": {
       "archived_closed": 1269,
@@ -615,7 +615,7 @@
         "intake_48h": 2,
         "intake_7d": 6,
         "open_followup_backed": 5,
-        "open_intake_backed": 2,
+        "open_intake_backed": 4,
         "recent_churns": [
           {
             "date": "2026-12-16",
@@ -719,7 +719,7 @@
         ]
       },
       "last_advanced": "2026-12-16",
-      "open": 7,
+      "open": 9,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -728,7 +728,7 @@
       },
       "row_id": "INF-89",
       "state": "active",
-      "total": 12
+      "total": 14
     },
     "context-and-token-economy.md": {
       "archived_closed": 213,
@@ -758,7 +758,7 @@
         "intake_48h": 1,
         "intake_7d": 2,
         "open_followup_backed": 22,
-        "open_intake_backed": 11,
+        "open_intake_backed": 12,
         "recent_churns": [
           {
             "date": "2026-12-15",
@@ -811,7 +811,7 @@
         ]
       },
       "last_advanced": "2026-12-15",
-      "open": 33,
+      "open": 34,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -820,7 +820,7 @@
       },
       "row_id": "RTG-08",
       "state": "active",
-      "total": 266
+      "total": 267
     },
     "coordination-and-churn-pipeline.md": {
       "archived_closed": 380,
@@ -1023,8 +1023,8 @@
         "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 1,
-        "open_followup_backed": 5,
-        "open_intake_backed": 6,
+        "open_followup_backed": 6,
+        "open_intake_backed": 7,
         "recent_churns": [
           {
             "date": "2026-12-12",
@@ -1062,7 +1062,7 @@
         ]
       },
       "last_advanced": "2026-12-12",
-      "open": 11,
+      "open": 13,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1071,7 +1071,7 @@
       },
       "row_id": "INF-77",
       "state": "active",
-      "total": 240
+      "total": 242
     },
     "engineering-hygiene-backlog.md": {
       "archived_closed": 317,
@@ -1146,7 +1146,7 @@
         "intake_48h": 5,
         "intake_7d": 12,
         "open_followup_backed": 17,
-        "open_intake_backed": 6,
+        "open_intake_backed": 7,
         "recent_churns": [
           {
             "date": "2026-12-15",
@@ -1273,7 +1273,7 @@
         ]
       },
       "last_advanced": "2026-12-15",
-      "open": 22,
+      "open": 23,
       "owner_index": "research-evaluation-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1285,7 +1285,7 @@
       },
       "row_id": "EVL-14",
       "state": "active",
-      "total": 310
+      "total": 311
     },
     "harness-program.md": {
       "archived_closed": 280,
@@ -1315,7 +1315,7 @@
         "intake_48h": 2,
         "intake_7d": 6,
         "open_followup_backed": 56,
-        "open_intake_backed": 12,
+        "open_intake_backed": 13,
         "recent_churns": [
           {
             "date": "2026-12-16",
@@ -1444,7 +1444,7 @@
       },
       "last_advanced": "2026-12-16",
       "needs_owner": 1,
-      "open": 67,
+      "open": 68,
       "owner_index": "user-facing-harness-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1456,7 +1456,7 @@
       },
       "row_id": "UFH-01",
       "state": "active",
-      "total": 435
+      "total": 436
     },
     "kernel-champion-and-promotion.md": {
       "archived_closed": 336,
@@ -1481,12 +1481,12 @@
         },
         "closed_48h": 0,
         "closed_7d": 7,
-        "followup_48h": 1,
+        "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 2,
         "intake_7d": 9,
         "open_followup_backed": 11,
-        "open_intake_backed": 2,
+        "open_intake_backed": 3,
         "recent_churns": [
           {
             "date": "2026-12-13",
@@ -1560,7 +1560,7 @@
             "title": "[non-inference] Fold local dual-schema llama.cpp branch v13.1.1-ds41f1214@a9333421a (upstream a1\u2026",
             "ts": "2026-12-15T09:46:12+00:00",
             "via": "docs(wrapup): final session close-out \u2014 v13.1.1 sealed, ",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-14",
@@ -1621,7 +1621,7 @@
         ]
       },
       "last_advanced": "2026-12-13",
-      "open": 13,
+      "open": 14,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1630,7 +1630,7 @@
       },
       "row_id": "INF-65",
       "state": "active",
-      "total": 393
+      "total": 394
     },
     "knowledge-pipelines.md": {
       "archived_closed": 149,
@@ -2030,7 +2030,7 @@
         },
         "closed_48h": 0,
         "closed_7d": 2,
-        "followup_48h": 1,
+        "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 0,
         "intake_7d": 2,
@@ -2064,7 +2064,7 @@
             "title": "[inference] Collect ~150-200 additional strictly-disjoint unseen non-VL non-504 rows onto /mnt/r\u2026",
             "ts": "2026-12-15T09:46:12+00:00",
             "via": "docs(wrapup): final session close-out \u2014 v13.1.1 sealed, ",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_intakes": [
@@ -2133,7 +2133,7 @@
         "intake_48h": 0,
         "intake_7d": 1,
         "open_followup_backed": 19,
-        "open_intake_backed": 10,
+        "open_intake_backed": 11,
         "recent_churns": [
           {
             "date": "2026-12-11",
@@ -2161,7 +2161,7 @@
         ]
       },
       "last_advanced": "2026-12-11",
-      "open": 28,
+      "open": 29,
       "owner_index": "research-evaluation-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2173,7 +2173,7 @@
       },
       "row_id": "EVL-02",
       "state": "active",
-      "total": 192
+      "total": 193
     },
     "numa-placement-and-contention.md": {
       "archived_closed": 248,
@@ -2493,12 +2493,12 @@
         },
         "closed_48h": 2,
         "closed_7d": 4,
-        "followup_48h": 1,
+        "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 2,
         "intake_7d": 4,
         "open_followup_backed": 35,
-        "open_intake_backed": 11,
+        "open_intake_backed": 12,
         "recent_churns": [
           {
             "date": "2026-12-15",
@@ -2545,7 +2545,7 @@
             "title": "[non-inference] Add a pre-temperature grammar-masked logit copy + T=1 softmax snapshot in llama.\u2026",
             "ts": "2026-12-15T09:46:12+00:00",
             "via": "docs(wrapup): final session close-out \u2014 v13.1.1 sealed, ",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_intakes": [
@@ -2588,7 +2588,7 @@
         ]
       },
       "last_advanced": "2026-12-15",
-      "open": 46,
+      "open": 47,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2597,7 +2597,7 @@
       },
       "row_id": "RTG-09",
       "state": "active",
-      "total": 257
+      "total": 258
     },
     "speculative-decoding.md": {
       "archived_closed": 336,
@@ -2626,8 +2626,8 @@
         "followup_7d": 0,
         "intake_48h": 3,
         "intake_7d": 15,
-        "open_followup_backed": 9,
-        "open_intake_backed": 2,
+        "open_followup_backed": 11,
+        "open_intake_backed": 5,
         "recent_churns": [
           {
             "date": "2026-12-13",
@@ -2725,7 +2725,7 @@
         ]
       },
       "last_advanced": "2026-12-13",
-      "open": 11,
+      "open": 16,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2734,7 +2734,7 @@
       },
       "row_id": "INF-50",
       "state": "active",
-      "total": 410
+      "total": 415
     },
     "speech-and-multimodal.md": {
       "archived_closed": 121,

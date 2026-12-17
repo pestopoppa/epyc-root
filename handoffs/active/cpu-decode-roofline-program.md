@@ -608,3 +608,7 @@ Ratios (all **recipe-to-recipe, not knob-controlled**; `bin-r1 10303 vs ef81196d
       · progress (2026-12-16 S2): Stage-1 BUILT & BIT-EXACT PARITY VERIFIED (`s2-tinyblas-n67-tail-v13.1@1044ca98a`, worktree `/mnt/raid0/llm/tmp/wt-s2-tinyblas-n67-tail/build-n67`, `epyc-inference-research@5e6906e2d` `data/s2-dec16-intake-20261216/{CPU-TINYBLAS-N67-TAIL-1-parity.json,cpu_tinyblas_n67_tail_v13_1.patch}`): `gemm4xN<4,RTail>` with `ALWAYS_INLINE gemm4xN_tile` (`0` out-of-line symbols), tail-free `RTail==0`, `0d270f99b` `n==5` preserved, `GGML_TINYBLAS_TAIL_FOLD` opt-out in `mnpack` only; `test-tinyblas-n67-parity` `6,240` tinyBLAS cases (`Q8_0`/`Q4_0`/`Q5_0`/`IQ4_NL`, `n=2..16`, `m=1..259`, `k=32..256`, `1/4/8T`) -> **`0 / 2,326,320` floats differ (`memcmp == 0`)**, `0` FP32 ref fails; `test-backend-ops -o MUL_MAT -b CPU` **`2044/2044` PASS**. Holding gating Zen 5 `48T` Nodes 2+3 verify ABBA until Wave 20 (`:8074`) clears.
 
 - **Monitors (`2026-12-16`, zero checkboxes):** `M1` monitors `llama.cpp#34861` (`intake-4125`, AVX-512 VNNI+VBMI `q4_K_q8_K`) only if a CPU lane ever runs `Q4_K` with `--repack 0` or `-cmoe` at `b=2..7`.
+
+### Dec 17, 2026 Morning Brief — Monitor (`intake-3982`, zero checkboxes)
+
+- `M1` (`llama.cpp#34472` re-encounter): still open, no `tiled-kernel.cpp` in fork, no Linux GCC gain reported.
