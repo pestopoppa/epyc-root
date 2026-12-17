@@ -188,15 +188,15 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-17T05:21:38Z",
-  "head_sha": "005da8b23acd0319bc32a760981fae7fb8eaa89c",
+  "generated_at": "2026-12-17T08:40:55Z",
+  "head_sha": "4213378256096c938f7482a9ba49991cdfe25180",
   "inflow_summary": {
-    "churn_48h": 36,
+    "churn_48h": 32,
     "churn_7d": 136,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 3,
-      "ticked": 33,
+      "ticked": 29,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
@@ -205,11 +205,11 @@
       "ticked": 131,
       "transferred_folded": 0
     },
-    "closed_48h": 33,
+    "closed_48h": 29,
     "closed_7d": 131,
     "followup_48h": 3,
     "followup_7d": 6,
-    "intake_48h": 47,
+    "intake_48h": 33,
     "intake_7d": 112,
     "retired_churn_48h": [],
     "retired_churn_7d": []
@@ -545,7 +545,7 @@
         "closed_7d": 12,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 7,
+        "intake_48h": 5,
         "intake_7d": 12,
         "open_followup_backed": 17,
         "open_intake_backed": 6,
@@ -916,7 +916,7 @@
         "closed_7d": 5,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 8,
+        "intake_48h": 3,
         "intake_7d": 15,
         "open_followup_backed": 9,
         "open_intake_backed": 2,
@@ -1003,7 +1003,7 @@
             "title": "[inference] Convert already-released nvidia/Qwen3.8-27B-SoloSpec (r=128 LoRA + LiteTree head) to\u2026",
             "ts": "2026-12-15T08:30:11+00:00",
             "via": "research-intake: Dec 15 brief (intake-4042..4085, 14 box",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-15",
@@ -1012,7 +1012,7 @@
             "title": "[inference] Audit our fork's existing opt-in architecture-gated GDN input-replay rollback at np=\u2026",
             "ts": "2026-12-15T08:30:11+00:00",
             "via": "research-intake: Dec 15 brief (intake-4042..4085, 14 box",
-            "window_48h": true
+            "window_48h": false
           }
         ]
       },
@@ -1427,12 +1427,12 @@
       "handoff": "cpu-decode-roofline-program.md",
       "id": "INF-70",
       "inflow": {
-        "churn_48h": 2,
+        "churn_48h": 1,
         "churn_7d": 4,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1441,11 +1441,11 @@
           "ticked": 4,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
+        "closed_48h": 1,
         "closed_7d": 4,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 2,
+        "intake_48h": 1,
         "intake_7d": 6,
         "open_followup_backed": 8,
         "open_intake_backed": 0,
@@ -1466,7 +1466,7 @@
             "kind": "ticked",
             "sha": "8a765efe219bbe51dc0da1a7b504a2a6d8ad986f",
             "text": "\u2605 CLOSE-3 \u2014 ps -p IS NOT A DEATH TEST; CLAUDE.md CURRENTLY SAYS IT IS. Root CLAUDE.md",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-11",
@@ -1505,7 +1505,7 @@
             "title": "[inference] Audit effective MoE expert (-ncmoe) and MTP drafter device placement across epyc-orc\u2026",
             "ts": "2026-12-15T08:30:11+00:00",
             "via": "research-intake: Dec 15 brief (intake-4042..4085, 14 box",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-14",
@@ -1986,12 +1986,12 @@
       "handoff": "autokernel-akx-program.md",
       "id": "INF-82",
       "inflow": {
-        "churn_48h": 3,
+        "churn_48h": 2,
         "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2000,11 +2000,11 @@
           "ticked": 7,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
+        "closed_48h": 2,
         "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 3,
+        "intake_48h": 1,
         "intake_7d": 7,
         "open_followup_backed": 8,
         "open_intake_backed": 1,
@@ -2034,7 +2034,7 @@
             "kind": "ticked",
             "sha": "a2b837dfd5233361d4226d079140c48012c6420d",
             "text": "[non-inference] Audit Kernel Performance Runbook v1.1 and AutoKernel preflight against cuda-xray\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-14",
@@ -2091,7 +2091,7 @@
             "title": "[non-inference] Audit Kernel Performance Runbook v1.1 and AutoKernel preflight against cuda-xray\u2026",
             "ts": "2026-12-15T08:30:11+00:00",
             "via": "research-intake: Dec 15 brief (intake-4042..4085, 14 box",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-15",
@@ -2100,7 +2100,7 @@
             "title": "[non-inference] Build an offline vector-clock HIP synchronization contract test module covering \u2026",
             "ts": "2026-12-15T08:30:11+00:00",
             "via": "research-intake: Dec 15 brief (intake-4042..4085, 14 box",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-14",
@@ -2320,12 +2320,12 @@
       "handoff": "colab-training-program.md",
       "id": "INF-89",
       "inflow": {
-        "churn_48h": 3,
+        "churn_48h": 2,
         "churn_7d": 5,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 2,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2334,11 +2334,11 @@
           "ticked": 4,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
+        "closed_48h": 1,
         "closed_7d": 4,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 3,
+        "intake_48h": 2,
         "intake_7d": 6,
         "open_followup_backed": 5,
         "open_intake_backed": 2,
@@ -2368,7 +2368,7 @@
             "kind": "ticked",
             "sha": "a2b837dfd5233361d4226d079140c48012c6420d",
             "text": "[non-inference] Fold NVIDIA Model-Optimizer PR #3714's training hygiene (SWA from epoch 2, split\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-12",
@@ -2416,7 +2416,7 @@
             "title": "[non-inference] Fold NVIDIA Model-Optimizer PR #3714's training hygiene (SWA from epoch 2, split\u2026",
             "ts": "2026-12-15T08:30:11+00:00",
             "via": "research-intake: Dec 15 brief (intake-4042..4085, 14 box",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-12",
@@ -2643,12 +2643,12 @@
       "handoff": "autopilot-program.md",
       "id": "RTG-02",
       "inflow": {
-        "churn_48h": 4,
+        "churn_48h": 3,
         "churn_7d": 18,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2657,11 +2657,11 @@
           "ticked": 16,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
+        "closed_48h": 3,
         "closed_7d": 16,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 1,
+        "intake_48h": 0,
         "intake_7d": 3,
         "open_followup_backed": 42,
         "open_intake_backed": 10,
@@ -2700,7 +2700,7 @@
             "kind": "ticked",
             "sha": "26301ad00cdd8201367846d6dd4f7893eadc6771",
             "text": "AP-29b \u2014 Compare correctness-first LEXICOGRAPHIC selection against the scalarized cost-aware rew\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-15",
@@ -2748,7 +2748,7 @@
             "title": "[non-inference] Upgrade E23 scripts/autopilot/failure_forensics.py with 5 zero-LLM traj-analyser\u2026",
             "ts": "2026-12-15T08:30:11+00:00",
             "via": "research-intake: Dec 15 brief (intake-4042..4085, 14 box",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-14",
@@ -2943,7 +2943,7 @@
         "closed_7d": 4,
         "followup_48h": 1,
         "followup_7d": 1,
-        "intake_48h": 3,
+        "intake_48h": 2,
         "intake_7d": 4,
         "open_followup_backed": 35,
         "open_intake_backed": 11,
@@ -3022,7 +3022,7 @@
             "title": "[inference] Measure K-shift cyclic, identical-repeat (AA), K>=10 + multi-step compounding, and P\u2026",
             "ts": "2026-12-15T08:30:11+00:00",
             "via": "research-intake: Dec 15 brief (intake-4042..4085, 14 box",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-14",
@@ -3431,7 +3431,7 @@
         "closed_7d": 21,
         "followup_48h": 0,
         "followup_7d": 2,
-        "intake_48h": 1,
+        "intake_48h": 0,
         "intake_7d": 9,
         "open_followup_backed": 14,
         "open_intake_backed": 5,
@@ -3537,7 +3537,7 @@
             "title": "[non-inference] Run an offline replay on saved multi-turn, CM-COMPACT, and sub-agent prompt trac\u2026",
             "ts": "2026-12-15T08:30:11+00:00",
             "via": "research-intake: Dec 15 brief (intake-4042..4085, 14 box",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-14",
