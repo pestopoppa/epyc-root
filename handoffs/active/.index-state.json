@@ -4,7 +4,7 @@
       "blocked": 2,
       "handoffs": 13,
       "oldest_advance": "2026-12-03",
-      "open": 185
+      "open": 184
     },
     "pipeline-integration-index.md": {
       "blocked": 0,
@@ -15,7 +15,7 @@
     "research-evaluation-index.md": {
       "blocked": 1,
       "handoffs": 3,
-      "oldest_advance": "2026-12-11",
+      "oldest_advance": "2026-12-15",
       "open": 77
     },
     "reviewer-control-plane-index.md": {
@@ -109,22 +109,22 @@
       "closed_in_file": 65,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 7,
+        "churn_48h": 2,
+        "churn_7d": 8,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 8,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 7,
+        "closed_48h": 2,
+        "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -132,6 +132,15 @@
         "open_followup_backed": 8,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-17",
+            "dest": null,
+            "id": "AKX-LACHESIS-LITMUS-AND-SENTRYWARD-1",
+            "kind": "ticked",
+            "sha": "9b3d4367f2021aaf5f850d93dbe510f7d7c42060",
+            "text": "[non-inference] Upgrade `AKX` manual verification receipts with `Hyperloom` 3-arm stock/final/fi\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-16",
             "dest": null,
@@ -249,7 +258,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-16",
+      "last_advanced": "2026-12-17",
       "open": 9,
       "owner_index": "inference-research-index.md",
       "prune": {
@@ -1012,8 +1021,8 @@
     "deepseek-v41-flash-evaluation.md": {
       "archived_closed": 112,
       "blocked": 0,
-      "closed": 229,
-      "closed_in_file": 117,
+      "closed": 230,
+      "closed_in_file": 118,
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
@@ -1037,7 +1046,7 @@
         "intake_48h": 2,
         "intake_7d": 3,
         "open_followup_backed": 6,
-        "open_intake_backed": 7,
+        "open_intake_backed": 6,
         "recent_churns": [
           {
             "date": "2026-12-12",
@@ -1096,7 +1105,7 @@
         ]
       },
       "last_advanced": "2026-12-12",
-      "open": 13,
+      "open": 12,
       "owner_index": "inference-research-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2151,22 +2160,22 @@
       "frozen": 1,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 1,
+        "churn_48h": 1,
+        "churn_7d": 2,
         "churn_breakdown_48h": {
-          "completed_archive": 0,
-          "removed_declined": 0,
-          "ticked": 0,
-          "transferred_folded": 0
-        },
-        "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
           "ticked": 1,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 1,
+        "churn_breakdown_7d": {
+          "completed_archive": 0,
+          "removed_declined": 0,
+          "ticked": 2,
+          "transferred_folded": 0
+        },
+        "closed_48h": 1,
+        "closed_7d": 2,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -2174,6 +2183,15 @@
         "open_followup_backed": 19,
         "open_intake_backed": 10,
         "recent_churns": [
+          {
+            "date": "2026-12-17",
+            "dest": null,
+            "id": "MODEL-QWEN4-VARIANT-SCREEN-PREP-1",
+            "kind": "ticked",
+            "sha": "9b3d4367f2021aaf5f850d93dbe510f7d7c42060",
+            "text": "[non-inference] Prepare an offline conversion/load/metadata parity checklist for three optional \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-11",
             "dest": null,
@@ -2212,7 +2230,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-11",
+      "last_advanced": "2026-12-17",
       "open": 28,
       "owner_index": "research-evaluation-index.md",
       "prune": {
@@ -2669,22 +2687,22 @@
       "closed_in_file": 64,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 5,
+        "churn_48h": 1,
+        "churn_7d": 6,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 0,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 5,
+        "closed_48h": 1,
+        "closed_7d": 6,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 8,
@@ -2692,6 +2710,15 @@
         "open_followup_backed": 11,
         "open_intake_backed": 4,
         "recent_churns": [
+          {
+            "date": "2026-12-17",
+            "dest": null,
+            "id": "SPEC-RETREE-AND-OCYROE-PROBE-1",
+            "kind": "ticked",
+            "sha": "9b3d4367f2021aaf5f850d93dbe510f7d7c42060",
+            "text": "[non-inference] Build an offline evaluation comparing `ReTree` (`Adamlong3/ReTree`, `intake-4187\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-13",
             "dest": null,
@@ -2793,7 +2820,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-13",
+      "last_advanced": "2026-12-17",
       "open": 15,
       "owner_index": "inference-research-index.md",
       "prune": {
