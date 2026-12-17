@@ -29,3 +29,14 @@
 ### Staged / Queued Next Silicon Window (`6 [inference]` -> `S1` GPU / `S2` CPU / `S3` AutoPilot)
 - **S1 (`MI210 Pure-GPU`, 5 boxes):** `DF2-DRAFT-SHARED-COMPUTE-BUF-1` (`#34202`), `MOE-CACHE-HOST-SWIGLU-KLD-FIX-1` (`#34973`, CPU leg cc `S2`), `DF2-COMPACT-VOCAB-SUBHEAD-1`, `DF2-SURVIVAL-CUTOFF-AND-REPLAY-1`, `HIP-FA-SPLITKV-MERGE-AND-LAYOUT-1`.
 - **S3/S0 + S2 (`Prompt Cue`, 1 box):** `PROMPT-VERIFY-BEFORE-WRITE-AB-1` (`context-and-token-economy.md`, three-budget `prompt_cue` A/B on `:8070`/`:8074`). **S2** also receives handoff-ready prep for `DS41F-1214` `48T->96T` + `DSpark` once `DS41F-1214-GAP-96T-DSPARK-PREP-1` lands.
+
+## Final Session Closeout (2026-12-17 13:46Z)
+- **Stage-4 Commit:** `epyc-root@1a8b1f5ac` (`58` files, `16/16` fresh sidecar briefs, `0` DIFF-GATE failures, `4,235` index entries validated `EXIT=0`).
+- **Post-Dispatch Execution Status (`8/16` `[x]` CLOSED, `7/16` offline-prepped/packaged, `1/16` queued):**
+  - **S0 (`541e9cc0e`):** Closed `4` boxes (`SKILLBANK-ICSL-PRUNE-COUNTERS-1`, `HARNESS-DIAG-RAS-AND-NANOCODE-CI-1`, `EVAL-FACTORIO-T5-VERIFIER-PILOT-1` at `epyc-orchestrator@50ca6026`, `118/118` pytest; `COLAB-GRAD-ACCUM-TOKEN-NORM-AUDIT-1` at `EIR@f405620ae`, `4/4` pytest, `0 G4-h`). Confirmed no 60-task T4 manifest exists on disk (marked unlocated/external).
+  - **S3 (`9b3d4367f`):** Closed `3` boxes (`AKX-LACHESIS-LITMUS-AND-SENTRYWARD-1`, `SPEC-RETREE-AND-OCYROE-PROBE-1`, `MODEL-QWEN4-VARIANT-SCREEN-PREP-1`); packaged `COLAB-DSPRUCE-CORRECTION-HEAD-PILOT-1` offline (`EIR@c64789bbb`, `[ ]` awaiting Colab G4).
+  - **S2 (`cfb2d99c6`):** Closed `DS41F-1214-GAP-96T-DSPARK-PREP-1` (`EIR@2cb0789bd`, `16/16` pytest, DIMM A–F `80.0 C` guard); logged `SPEC-LUCKYSPEC-COPRUNE-REPLAY-1` (`[ ]` awaiting Qwen4 traces/weights/live rollout; real `[1088, 40, 6]` DS41F `code`/`prose` replay at `W=8, k_min=2` cut unique experts `-48.3%`/`-47.4%`, Hybrid MI210 `cap=39` `CoPrune-Cost` modeled time `-59.5%`/`-53.5%`).
+  - **S1 (`f967901c7`):** Wrap-Up #353 completed zero-GPU offline prep across all `5` queued MI210 `[inference]` boxes (`EIR@219d10827`, `[ ]` awaiting next inter-wave/v14 GPU window).
+  - **Remaining Queued (`1`):** `PROMPT-VERIFY-BEFORE-WRITE-AB-1` (`[ ]` `[inference]` staged `prompt_cue` three-budget A/B).
+- **Multi-Day Session Totals (Dec 15–17):** Dec 15 brief (`ecc13a104`, `48` sources, `14` boxes), NeurIPS 2026 full-conference review (`67ff1b5b0`, `9,114` papers triaged, `39` Tier-S/A entries, `21` boxes), Dec 16 brief (`81f4ef6e4`, `45` entries, `12` boxes), Dec 17 brief (`1a8b1f5ac`, `84` entries, `16` boxes).
+- **Hygiene:** Terminated `11` idle Dec 15 subagents (`kill_all`), `0` background tasks, `0` stale push locks, temp worktrees/branches pruned, `kept (referenced)`. Note: `/mnt/raid0/llm/tmp/dive-20261216` and `dive-20261217` already removed; permanent raw anchors remain in `/mnt/raid0/llm/state/vidya/raw-anchors`.
