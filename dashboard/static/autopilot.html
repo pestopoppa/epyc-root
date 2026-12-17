@@ -1419,7 +1419,8 @@ function drawHV(svg, pareto){
     let segs = overlay.segments.slice();
     let isPct = false;
     if (mode === 'off'){
-      segs = segs.filter(s => s.tier === '2' || s.tier === '3');
+      const hasT2Ref = segs.some(s => s.tier === '2' && s.refOnly);
+      segs = segs.filter(s => (s.tier === '2' && !(hasT2Ref && s.isActive)) || s.tier === '3');
       if (!segs.length){
         svText(svg, W/2, H/2, 'no T2/T3 hypervolume samples in this run yet', {'text-anchor':'middle', 'font-size':12});
         return;
@@ -1527,11 +1528,16 @@ function drawHV(svg, pareto){
       }
       lines.push({txt: 'unchained (R84+ will anchor-link)', col: '#6e7681', op: .9});
     } else {
-      const t2Ref = segs.find(s => s.tier === '2');
+      const t2Ref = segs.find(s => s.tier === '2' && s.refOnly) || segs.find(s => s.tier === '2');
+      const t2Active = segs.find(s => s.tier === '2' && s.isActive && s !== t2Ref);
       const t3Ref = segs.find(s => s.tier === '3');
       if (t2Ref){
         const f = t2Ref.pts[0][1], l = t2Ref.pts[t2Ref.pts.length - 1][1], dl = l - f;
-        lines.push({txt: 'T2 ' + f.toFixed(1) + ' → ' + l.toFixed(1) + ' (' + (dl >= 0 ? '+' : '') + dl.toFixed(1) + ')', col: TIER_COLORS['2'], op: 1});
+        lines.push({txt: t2Ref.pts.length > 1 ? ('T2 ' + f.toFixed(1) + ' → ' + l.toFixed(1) + ' (' + (dl >= 0 ? '+' : '') + dl.toFixed(1) + ')') : ('T2 ' + l.toFixed(1)), col: TIER_COLORS['2'], op: 1});
+      }
+      if (t2Active){
+        const l = t2Active.pts[t2Active.pts.length - 1], n = t2Active.pts.length;
+        lines.push({txt: 'T2 R' + t2Active.rot + ' ' + l[1].toFixed(1) + ' (' + n + (n === 1 ? ' pt' : ' pts') + ', R' + t2Active.rot + ' only)', col: TIER_COLORS['2'], op: .82});
       }
       if (t3Ref){
         const f = t3Ref.pts[0][1], l = t3Ref.pts[t3Ref.pts.length - 1][1], dl = l - f;
