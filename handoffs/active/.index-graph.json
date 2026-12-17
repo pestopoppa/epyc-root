@@ -188,8 +188,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-17T13:02:12Z",
-  "head_sha": "1a8b1f5acef3b31a85a92b395e1c90f50ebb72f7",
+  "generated_at": "2026-12-17T13:08:23Z",
+  "head_sha": "5bac296d50e34a9ddb4fdd17315b999ca5ee6ef5",
   "inflow_summary": {
     "churn_48h": 26,
     "churn_7d": 136,
@@ -216,18 +216,18 @@
   },
   "nodes": [
     {
-      "actionable_open": 8,
+      "actionable_open": 7,
       "age_days": 6,
       "archived_closed": 134,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 162,
-      "closed_in_file": 28,
-      "dispatchable": 29,
+      "closed": 163,
+      "closed_in_file": 29,
+      "dispatchable": 28,
       "domain": "research-evaluation",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 8,
+        "actionable": 7,
         "dep_blocked": 4,
         "inference_gated": 15,
         "operator_gated": 3
@@ -257,7 +257,7 @@
         "intake_48h": 1,
         "intake_7d": 2,
         "open_followup_backed": 19,
-        "open_intake_backed": 11,
+        "open_intake_backed": 10,
         "recent_churns": [
           {
             "date": "2026-12-11",
@@ -299,7 +299,7 @@
       },
       "last_advanced": "2026-12-11",
       "next_action": "Run untruncated 4k/8k MI210 Inkling-2-Mini IQ3_S quality, INK2-INKBLOT-ART/SLOTS & AMSB-C390-1",
-      "open": 30,
+      "open": 29,
       "priority": 0.3571,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): INK2-MEAS-2 [inference] CPU quarter (q0-q2): AtomicChat Inkling-2-Mini AD-IQ4_XS and AD-IQ",
@@ -891,18 +891,18 @@
       "track": "numa placement and contention program"
     },
     {
-      "actionable_open": 2,
+      "actionable_open": 1,
       "age_days": 4,
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 399,
-      "closed_in_file": 63,
-      "dispatchable": 16,
+      "closed": 400,
+      "closed_in_file": 64,
+      "dispatchable": 15,
       "domain": "inference-research",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 2,
+        "actionable": 1,
         "dep_blocked": 2,
         "inference_gated": 10,
         "operator_gated": 2
@@ -932,7 +932,7 @@
         "intake_48h": 8,
         "intake_7d": 20,
         "open_followup_backed": 11,
-        "open_intake_backed": 5,
+        "open_intake_backed": 4,
         "recent_churns": [
           {
             "date": "2026-12-13",
@@ -1037,7 +1037,7 @@
       },
       "last_advanced": "2026-12-13",
       "next_action": "S2: run approved 27B target-precision control (then delete BF16) & SPEC-GRAM-DSPARK; S1/S2: fix CAFE-4 tol & DF2-EXL3 serving",
-      "open": 16,
+      "open": 15,
       "priority": 0.9286,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep codex-ni-df2-byte-capture-ready-20261027: harness fix",
@@ -2013,14 +2013,14 @@
       "blocked_by": [
         "INF-65"
       ],
-      "closed": 217,
-      "closed_in_file": 64,
-      "dispatchable": 10,
+      "closed": 218,
+      "closed_in_file": 65,
+      "dispatchable": 9,
       "domain": "inference-research",
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 0,
-        "dep_blocked": 2,
+        "dep_blocked": 1,
         "inference_gated": 6,
         "operator_gated": 2
       },
@@ -2049,7 +2049,7 @@
         "intake_48h": 2,
         "intake_7d": 8,
         "open_followup_backed": 8,
-        "open_intake_backed": 2,
+        "open_intake_backed": 1,
         "recent_churns": [
           {
             "date": "2026-12-16",
@@ -2170,7 +2170,7 @@
       },
       "last_advanced": "2026-12-16",
       "next_action": "Run AKX-P2d W3 CPU floor, AKX-P3a confirmation rows (post-hold) & AKX-ALL-3..34",
-      "open": 10,
+      "open": 9,
       "priority": 0.1786,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): AKX-P1d \u2014 negative and positive controls. [inference] 2026-11-07 (AutoKernel): fixture hal",
