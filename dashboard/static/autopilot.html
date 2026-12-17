@@ -319,10 +319,10 @@
         <p class="chart-title" id="scatter-title">frontier scatter</p>
         <svg class="chart" id="chart-scatter" viewBox="0 0 640 340" role="img" aria-label="quality versus speed scatter"></svg>
         <div class="legend">
-          <span><i style="background:var(--frontier)"></i>frontier</span>
-          <span><i style="background:var(--dominated)"></i>dominated</span>
+          <span><i style="background:var(--frontier)"></i>active frontier</span>
+          <span><i style="background:none;border:1.5px dashed #8b949e;width:12px;height:0;vertical-align:middle"></i>prior / tier ref frontier</span>
           <span><i style="background:#7d8590;opacity:.72"></i>prior cohort</span>
-          <span><i style="background:var(--dominated);opacity:.38"></i>observational</span>
+          <span><i style="background:var(--dominated);opacity:.32"></i>observational (excl.)</span>
           <span id="scatter-note" class="muted"></span>
         </div>
       </div>
@@ -1108,6 +1108,174 @@ function renderScopeSwitch(){
   box.querySelectorAll('button').forEach(b => b.onclick = () => setParetoScope(b.dataset.scope));
 }
 
+function _hvDominates(a, b){
+  let strict = false;
+  for (let i = 0; i < a.length; i++){
+    if (a[i] < b[i]) return false;
+    if (a[i] > b[i]) strict = true;
+  }
+  return strict;
+}
+function _hvExact(pts, ref){
+  const d = ref.length;
+  const valid = pts.filter(p => p.length === d && p.every((v, i) => isNum(v) && v > ref[i]));
+  if (!valid.length) return 0;
+  function rec(list, dim){
+    if (!list.length) return 0;
+    if (dim === d - 1){
+      let mx = ref[dim];
+      for (const p of list) if (p[dim] > mx) mx = p[dim];
+      return mx - ref[dim];
+    }
+    const sorted = list.slice().sort((a, b) => b[dim] - a[dim]);
+    let vol = 0, i = 0;
+    const acc = [];
+    while (i < sorted.length){
+      const v = sorted[i][dim];
+      while (i < sorted.length && sorted[i][dim] === v){
+        const p = sorted[i++];
+        let dominated = false;
+        for (const q of acc){
+          let ok = true;
+          for (let k = dim + 1; k < d; k++){ if (q[k] < p[k]){ ok = false; break; } }
+          if (ok){ dominated = true; break; }
+        }
+        if (!dominated){
+          for (let j = acc.length - 1; j >= 0; j--){
+            const q = acc[j];
+            let ok = true;
+            for (let k = dim + 1; k < d; k++){ if (p[k] < q[k]){ ok = false; break; } }
+            if (ok) acc.splice(j, 1);
+          }
+          acc.push(p);
+        }
+      }
+      const nextV = i < sorted.length ? sorted[i][dim] : ref[dim];
+      if (v > nextV) vol += (v - nextV) * rec(acc, dim + 1);
+    }
+    return vol;
+  }
+  return rec(valid, 0);
+}
+function _hvRefFor(pareto){
+  const axes = Array.isArray(pareto.objective_axes) ? pareto.objective_axes : [];
+  if (axes.length) return axes.map(a => a.key === 'neg_cost' ? -1 : 0);
+  return pareto.objective_policy === 'task_rate_3d' ? [0, 0, 0] : [0, 0, -1, 0];
+}
+function _foldCohort(entries, ref){
+  const sorted = entries.slice().sort((a, b) => (a.trial_id || 0) - (b.trial_id || 0));
+  let front = [];
+  const pts = [];
+  for (const e of sorted){
+    const o = e.objectives;
+    if (!Array.isArray(o) || o.length !== ref.length || !o.every(isNum)) continue;
+    if (!front.some(f => _hvDominates(f.objectives, o))){
+      front = front.filter(f => !_hvDominates(o, f.objectives));
+      front.push(e);
+    }
+    let hv = Math.round(_hvExact(front.map(f => f.objectives), ref) * 1e4) / 1e4;
+    if (pts.length) hv = Math.max(pts[pts.length - 1][1], hv);
+    pts.push([e.trial_id, hv]);
+  }
+  return {pts, front};
+}
+function buildCohortOverlay(pareto, sel){
+  const fh = pareto && pareto.frontier_hygiene;
+  if (!fh || !fh.enabled) return null;
+  const ref = _hvRefFor(pareto);
+  const byTid = new Map();
+  const fb = pareto.frontiers_by_tier || {};
+  for (const k of Object.keys(fb)){
+    for (const e of (Array.isArray(fb[k]) ? fb[k] : [])){
+      if (e && e.trial_id != null) byTid.set(e.trial_id + ':' + k, Object.assign({eval_tier: Number(k), pareto_status: 'frontier'}, e));
+    }
+  }
+  for (const e of (Array.isArray(pareto.dominated) ? pareto.dominated : [])){
+    if (e && e.trial_id != null){
+      const tk = String(e.eval_tier != null ? e.eval_tier : (e.tier != null ? e.tier : '1'));
+      const key = e.trial_id + ':' + tk;
+      if (!byTid.has(key)) byTid.set(key, e);
+    }
+  }
+  const all = [...byTid.values()].sort((a, b) => (a.trial_id || 0) - (b.trial_id || 0));
+  const curRot = fh.current_rotation;
+  const segments = [];
+  const boundaries = [];
+  const refFrontiers = [];
+  const wantTier = t => sel === 'all' || sel === String(t);
+
+  // T1: segmented per (core_rotation_index, eval_anti_memorization), strictly excluding observational (e.g. T1540 seed_batch).
+  const t1Clean = all.filter(e => String(e.eval_tier) === '1' && e.pareto_status !== 'observational' && e.core_rotation_index != null);
+  const t1Groups = new Map();
+  for (const e of t1Clean){
+    const gk = e.core_rotation_index + '|' + (e.eval_anti_memorization ? '1' : '0');
+    if (!t1Groups.has(gk)) t1Groups.set(gk, {rot: e.core_rotation_index, am: !!e.eval_anti_memorization, rows: []});
+    t1Groups.get(gk).rows.push(e);
+  }
+  const t1Sorted = [...t1Groups.values()].sort((a, b) => (a.rot - b.rot) || (Number(a.am) - Number(b.am)));
+  let prevRot = null, latestPriorT1 = null;
+  for (let i = 0; i < t1Sorted.length; i++){
+    const g = t1Sorted[i];
+    const folded = _foldCohort(g.rows, ref);
+    if (!folded.pts.length) continue;
+    const isActive = curRot != null && g.rot === curRot && (i === t1Sorted.length - 1 || t1Sorted[i + 1].rot !== curRot);
+    if (i > 0 && wantTier('1')){
+      boundaries.push({x: folded.pts[0][0], label: (g.rot === prevRot && g.am) ? ('R' + g.rot + '+AM') : ('R' + g.rot)});
+    }
+    prevRot = g.rot;
+    if (wantTier('1')){
+      segments.push({
+        tier: '1', rot: g.rot, am: g.am, isActive, refOnly: !isActive, isObsTier: false,
+        pts: folded.pts, label: 'T1 R' + g.rot + (g.am ? ' (AM)' : ''),
+      });
+    }
+    if (!isActive && folded.front.length) latestPriorT1 = {rot: g.rot, am: g.am, front: folded.front};
+  }
+  if (wantTier('1') && latestPriorT1){
+    refFrontiers.push({tier: '1', label: 'T1 R' + latestPriorT1.rot + ' ref', front: latestPriorT1.front, dash: '5 3', opacity: 0.72});
+  }
+
+  // T2: fixed 500-item pool; exclude observational, show continuous reference line + latest prior-cohort frontier when inactive.
+  if (wantTier('2')){
+    const t2Clean = all.filter(e => String(e.eval_tier) === '2' && e.pareto_status !== 'observational');
+    if (t2Clean.length){
+      const folded = _foldCohort(t2Clean, ref);
+      if (folded.pts.length){
+        const hasActive2 = Array.isArray(fb['2']) && fb['2'].length > 0;
+        segments.push({tier: '2', rot: null, am: null, isActive: false, refOnly: true, isObsTier: false,
+          pts: folded.pts, label: hasActive2 ? 'T2 run ref' : 'T2 ref'});
+        const rots2 = [...new Set(t2Clean.map(e => e.core_rotation_index).filter(r => r != null && r !== curRot))].sort((a, b) => a - b);
+        const latestR2 = rots2.length ? rots2[rots2.length - 1] : null;
+        const r2Rows = latestR2 != null ? t2Clean.filter(e => e.core_rotation_index === latestR2) : t2Clean;
+        const r2Fold = _foldCohort(r2Rows, ref);
+        if (r2Fold.front.length){
+          refFrontiers.push({tier: '2', label: latestR2 != null ? ('T2 R' + latestR2 + ' ref') : 'T2 ref', front: r2Fold.front, dash: '4 3', opacity: 0.72});
+        }
+      }
+    }
+    const active2 = (Array.isArray(pareto.hv_history_by_tier && pareto.hv_history_by_tier['2']) ? pareto.hv_history_by_tier['2'] : []);
+    if (active2.length){
+      segments.push({tier: '2', rot: curRot, am: true, isActive: true, refOnly: false, isObsTier: false, pts: active2, label: 'T2 R' + curRot});
+    }
+  }
+
+  // T3: periodic expert evals (always species='seeder'/observational); show clearly tagged dashed reference line & frontier.
+  if (wantTier('3')){
+    const t3All = all.filter(e => String(e.eval_tier) === '3');
+    if (t3All.length){
+      const folded = _foldCohort(t3All, ref);
+      if (folded.pts.length){
+        segments.push({tier: '3', rot: null, am: null, isActive: false, refOnly: true, isObsTier: true,
+          pts: folded.pts, label: 'T3 periodic ref'});
+      }
+      if (folded.front.length){
+        refFrontiers.push({tier: '3', label: 'T3 periodic ref', front: folded.front, dash: '2 3', opacity: 0.68});
+      }
+    }
+  }
+  return {segments, boundaries, refFrontiers, curRot};
+}
+
 function drawScatter(svg, pareto){
   svg.innerHTML = '';
   const W = 640, H = 340, pad = {l:52, r:14, t:12, b:46};
@@ -1150,13 +1318,30 @@ function drawScatter(svg, pareto){
     {'text-anchor':'middle', 'font-size':10.5, fill:'#c9d1d9'});
   yl.setAttribute('transform', 'rotate(-90 13 ' + (pad.t + ih / 2) + ')');
 
-  // frontier staircase, drawn first so points sit above it
+  // frontier staircases (prior/tier ref frontiers dashed first, active frontier solid above)
   const tcol = k => sel === 'all' ? (TIER_COLORS[k] || 'var(--frontier)') : 'var(--frontier)';
+  const overlay = buildCohortOverlay(pareto, sel);
+  const refIds = new Map();
+  if (overlay){
+    for (const rf of overlay.refFrontiers){
+      const rpts = rf.front.map(t => ({t, x: get(t, axR), y: get(t, axQ)})).filter(p => isNum(p.x) && isNum(p.y)).sort((a, b) => a.x - b.x);
+      const col = TIER_COLORS[rf.tier] || '#8b949e';
+      if (rpts.length > 1) svg.appendChild(sv('polyline', {
+        points: rpts.map(p => X(p.x).toFixed(1) + ',' + Y(p.y).toFixed(1)).join(' '),
+        fill:'none', stroke:col, 'stroke-width':1.5, 'stroke-dasharray':rf.dash || '4 3', opacity:rf.opacity || .68}));
+      for (const p of rpts) refIds.set(p.t.trial_id + ':' + rf.tier, {label: rf.label, col});
+      if (rpts.length){
+        const last = rpts[rpts.length - 1];
+        svText(svg, Math.min(W - pad.r - 2, X(last.x) + 4), Y(last.y) - 6, rf.label,
+          {'text-anchor': X(last.x) > W - 95 ? 'end' : 'start', 'font-size':8, fill:col, opacity:.8});
+      }
+    }
+  }
   for (const k of new Set(good.filter(p => p.f).map(p => p.tier))){
     const fp = good.filter(p => p.f && p.tier === k).sort((a, b) => a.x - b.x);
     if (fp.length > 1) svg.appendChild(sv('polyline', {
       points: fp.map(p => X(p.x).toFixed(1) + ',' + Y(p.y).toFixed(1)).join(' '),
-      fill:'none', stroke:tcol(k), 'stroke-width':1.4, 'stroke-dasharray':'4 3', opacity:.65}));
+      fill:'none', stroke:tcol(k), 'stroke-width':1.9, opacity:.9}));
   }
   const era = (pareto.active_instrument_eras || {});
   const tierFrontierCounts = {};
@@ -1165,15 +1350,17 @@ function drawScatter(svg, pareto){
   for (const p of ordered){
     const st = p.t.pareto_status;
     const isObs = st === 'observational', isPrior = st === 'prior_cohort';
+    const tk = String(p.tier != null ? p.tier : (p.t.eval_tier != null ? p.t.eval_tier : '1'));
+    const refInfo = !p.f ? refIds.get(p.t.trial_id + ':' + tk) : null;
     if (p.f && tierFrontierCounts[p.tier] === 1){
       svg.appendChild(sv('circle', {cx:X(p.x).toFixed(1), cy:Y(p.y).toFixed(1),
-        r:10.5, fill:'none', stroke:tcol(p.tier), 'stroke-width':1.5, opacity:.55}));
+        r:10.5, fill:'none', stroke:tcol(p.tier), 'stroke-width':1.5, opacity:.6}));
     }
     const c = sv('circle', {cx:X(p.x).toFixed(1), cy:Y(p.y).toFixed(1),
-      r: p.f ? 6 : (isObs ? 2.6 : (isPrior ? 3.5 : 3.7)),
-      fill: p.f ? tcol(p.tier) : (isPrior ? '#7d8590' : 'var(--dominated)'),
-      stroke: p.f ? '#0d1117' : 'none', 'stroke-width': p.f ? 1.4 : 0,
-      opacity: p.f ? 1 : (isObs ? .38 : (isPrior ? .72 : .8))});
+      r: p.f ? 6.2 : (refInfo ? 4.1 : (isObs ? 2.4 : (isPrior ? 3.2 : 3.5))),
+      fill: p.f ? tcol(p.tier) : (refInfo ? '#0d1117' : (isPrior ? '#7d8590' : 'var(--dominated)')),
+      stroke: p.f ? '#0d1117' : (refInfo ? refInfo.col : 'none'), 'stroke-width': p.f ? 1.4 : (refInfo ? 1.5 : 0),
+      opacity: p.f ? 1 : (refInfo ? .85 : (isObs ? .3 : (isPrior ? .62 : .8)))});
     const o = p.t.objectives || [];
     const tt = sv('title');
     tt.textContent = 'trial ' + p.t.trial_id + ' · ' + (p.t.species || '?') +
@@ -1183,7 +1370,7 @@ function drawScatter(svg, pareto){
       (isNum(p.t.goodput_qph) ? '\ngoodput ' + p.t.goodput_qph.toFixed(1) + ' q/h' : '') +
       (isNum(o[2]) ? '\ncost ' + (-o[2]).toFixed(3) : '') +
       (isNum(o[3]) ? '\nreliability ' + o[3].toFixed(3) : '') +
-      '\n' + (p.f ? 'FRONTIER' : (p.t.pareto_status || 'dominated')) +
+      '\n' + (p.f ? 'ACTIVE FRONTIER' : (refInfo ? ('REF FRONTIER (' + refInfo.label + ')') : (p.t.pareto_status || 'dominated'))) +
       (p.t.task_rate_status ? ' · rate ' + p.t.task_rate_status : '') +
       (era.eval_quality ? '\nquality era ' + era.eval_quality : '') +
       (era.autopilot_speed ? '\nspeed era ' + era.autopilot_speed : '');
@@ -1202,22 +1389,111 @@ function drawScatter(svg, pareto){
 
 function drawHV(svg, pareto){
   svg.innerHTML = '';
-  const W = 640, H = 340, pad = {l:60, r:14, t:12, b:46};
+  const W = 640, H = 340, pad = {l:60, r:22, t:22, b:46};
   const sel = tierSel(pareto);
+  const overlay = buildCohortOverlay(pareto, sel);
+  if (overlay && overlay.segments.length){
+    const segs = overlay.segments;
+    const all = [].concat(...segs.map(s => s.pts));
+    let x0 = Math.min(...all.map(p => p[0])), x1 = Math.max(...all.map(p => p[0]));
+    let y0 = Math.min(...all.map(p => p[1])), y1 = Math.max(...all.map(p => p[1]));
+    const spanY = (y1 - y0) || Math.abs(y1) * 0.25 || 1;
+    y0 = Math.max(0, y0 - spanY * 0.12); y1 += spanY * 0.16;
+    if (x1 === x0){ x0 -= 2; x1 += 2; }
+    const iw = W - pad.l - pad.r, ih = H - pad.t - pad.b;
+    const X = v => pad.l + iw * (v - x0) / (x1 - x0);
+    const Y = v => pad.t + ih - ih * (v - y0) / (y1 - y0);
+    for (const v of niceTicks(y0, y1, 4)){
+      const y = Y(v);
+      svg.appendChild(sv('line', {x1:pad.l, y1:y, x2:W - pad.r, y2:y, stroke:'#21262d', 'stroke-width':1}));
+      svText(svg, pad.l - 6, y + 3, tickFmt(v), {'text-anchor':'end'});
+    }
+    for (const v of niceTicks(x0, x1, 5)){
+      const x = X(v);
+      svg.appendChild(sv('line', {x1:x, y1:pad.t, x2:x, y2:pad.t + ih, stroke:'#1b2028', 'stroke-width':1}));
+      svText(svg, x, pad.t + ih + 14, String(Math.round(v)), {'text-anchor':'middle'});
+    }
+    // Vertical dashed cohort boundary markers for T1 rotations
+    let lastLblX = -999;
+    for (const b of overlay.boundaries){
+      if (b.x < x0 || b.x > x1) continue;
+      const bx = X(b.x);
+      svg.appendChild(sv('line', {x1:bx.toFixed(1), y1:pad.t, x2:bx.toFixed(1), y2:pad.t + ih,
+        stroke:'#30363d', 'stroke-width':1, 'stroke-dasharray':'2 3', opacity:.75}));
+      if (bx - lastLblX >= 26){
+        const nearR = bx > W - pad.r - 24;
+        svText(svg, bx + (nearR ? -2 : 2), pad.t - 4, b.label, {'text-anchor':nearR ? 'end' : 'start', 'font-size':7.5, fill:'#6e7681'});
+        lastLblX = bx;
+      }
+    }
+    svg.appendChild(sv('line', {x1:pad.l, y1:pad.t + ih, x2:W - pad.r, y2:pad.t + ih, stroke:'#30363d'}));
+    svg.appendChild(sv('line', {x1:pad.l, y1:pad.t, x2:pad.l, y2:pad.t + ih, stroke:'#30363d'}));
+    svText(svg, pad.l + iw / 2, H - 8, 'trial id (dashed verticals = T1 rotation boundaries)', {'text-anchor':'middle', 'font-size':10, fill:'#c9d1d9'});
+    const yl = svText(svg, 15, pad.t + ih / 2, 'hypervolume', {'text-anchor':'middle', 'font-size':10.5, fill:'#c9d1d9'});
+    yl.setAttribute('transform', 'rotate(-90 15 ' + (pad.t + ih / 2) + ')');
+
+    for (const seg of segs){
+      const col = TIER_COLORS[seg.tier] || 'var(--accent)';
+      const dash = seg.isActive ? null : (seg.tier === '2' ? '4 3' : (seg.tier === '3' ? '2 3' : null));
+      const op = seg.isActive ? 1 : (seg.tier === '1' ? 0.65 : 0.72);
+      const sw = seg.isActive ? 2.4 : 1.6;
+      if (seg.pts.length > 1){
+        const attrs = {points: seg.pts.map(p => X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join(' '),
+          fill:'none', stroke:col, 'stroke-width':sw, 'stroke-linejoin':'round', opacity:op};
+        if (dash) attrs['stroke-dasharray'] = dash;
+        svg.appendChild(sv('polyline', attrs));
+      }
+      for (const p of seg.pts){
+        if (seg.isActive && seg.pts.length === 1){
+          svg.appendChild(sv('circle', {cx:X(p[0]).toFixed(1), cy:Y(p[1]).toFixed(1), r:9.5, fill:'none', stroke:col, 'stroke-width':1.5, opacity:.65}));
+        }
+        const c = sv('circle', {cx:X(p[0]).toFixed(1), cy:Y(p[1]).toFixed(1),
+          r: seg.isActive ? (seg.pts.length === 1 ? 5 : 3.2) : 2.2, fill:col, opacity: seg.isActive ? 1 : op});
+        const tt = sv('title');
+        tt.textContent = seg.label + ' · trial ' + p[0] + ' · HV ' + p[1].toFixed(2) +
+          (seg.isActive ? ' (active decision-grade)' : (seg.isObsTier ? ' (periodic expert ref)' : ' (prior/ref, excl. observational)'));
+        c.appendChild(tt); svg.appendChild(c);
+      }
+    }
+    // Top-right compact summary (active vs latest prior/ref)
+    const lines = [];
+    const t1Active = segs.find(s => s.tier === '1' && s.isActive);
+    const t1Priors = segs.filter(s => s.tier === '1' && !s.isActive);
+    if (t1Active){
+      const l = t1Active.pts[t1Active.pts.length - 1];
+      lines.push({txt: 'T1 R' + t1Active.rot + ' ' + l[1].toFixed(2) + ' (active)', col: TIER_COLORS['1'], op: 1});
+    }
+    if (t1Priors.length){
+      const lp = t1Priors[t1Priors.length - 1];
+      const l = lp.pts[lp.pts.length - 1];
+      lines.push({txt: 'T1 R' + lp.rot + ' ' + l[1].toFixed(2) + ' (prior)', col: TIER_COLORS['1'], op: .75});
+    }
+    const t2Active = segs.find(s => s.tier === '2' && s.isActive);
+    const t2Ref = segs.find(s => s.tier === '2' && !s.isActive);
+    if (t2Active){
+      lines.push({txt: 'T2 R' + t2Active.rot + ' ' + t2Active.pts[t2Active.pts.length - 1][1].toFixed(2) + ' (active)', col: TIER_COLORS['2'], op: 1});
+    } else if (t2Ref){
+      lines.push({txt: 'T2 ref ' + t2Ref.pts[t2Ref.pts.length - 1][1].toFixed(2), col: TIER_COLORS['2'], op: .82});
+    }
+    const t3Ref = segs.find(s => s.tier === '3');
+    if (t3Ref){
+      lines.push({txt: 'T3 ref ' + t3Ref.pts[t3Ref.pts.length - 1][1].toFixed(2), col: TIER_COLORS['3'], op: .78});
+    }
+    lines.forEach((m, i) => svText(svg, W - pad.r, pad.t + 11 + i * 12, m.txt,
+      {'text-anchor':'end', 'font-size':9, fill:m.col, opacity:m.op}));
+    return;
+  }
+
   const series = tierHist(pareto, sel);
   const all = [].concat(...series.map(s => s.pts));
   if (!all.length){
-    const fh = pareto.frontier_hygiene || {};
-    const msg = fh.enabled
-      ? 'no hypervolume samples in active cohort' + (fh.current_rotation != null ? ' (rot ' + fh.current_rotation + ')' : '') + ' yet — click "unfiltered" for full run'
-      : 'no hypervolume history';
-    svText(svg, W/2, H/2, msg, {'text-anchor':'middle', 'font-size':12});
+    svText(svg, W/2, H/2, 'no hypervolume history', {'text-anchor':'middle', 'font-size':12});
     return;
   }
   let x0 = Math.min(...all.map(p => p[0])), x1 = Math.max(...all.map(p => p[0]));
   let y0 = Math.min(...all.map(p => p[1])), y1 = Math.max(...all.map(p => p[1]));
   const spanY = (y1 - y0) || Math.abs(y1) * 0.25 || 1;
-  y0 = Math.max(0, y0 - spanY * 0.2); y1 += spanY * 0.2;
+  y0 = Math.max(0, y0 - spanY * 0.1); y1 += spanY * 0.1;
   if (x1 === x0){ x0 -= 2; x1 += 2; }
   const iw = W - pad.l - pad.r, ih = H - pad.t - pad.b;
   const X = v => pad.l + iw * (v - x0) / (x1 - x0);
@@ -1242,12 +1518,7 @@ function drawHV(svg, pareto){
     if (s.pts.length > 1) svg.appendChild(sv('polyline', {points: s.pts.map(p => X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join(' '),
       fill:'none', stroke:col, 'stroke-width':1.9, 'stroke-linejoin':'round'}));
     for (const p of s.pts){
-      if (s.pts.length === 1){
-        svg.appendChild(sv('circle', {cx:X(p[0]).toFixed(1), cy:Y(p[1]).toFixed(1), r:10, fill:'none', stroke:col, 'stroke-width':1.5, opacity:.55}));
-        svText(svg, X(p[0]), Y(p[1]) - 13, 'T' + s.tier + ' #' + p[0] + ' · HV ' + p[1].toFixed(2) + ' (1st sample in cohort)',
-          {'text-anchor':'middle', 'font-size':9.5, fill:col});
-      }
-      const c = sv('circle', {cx:X(p[0]).toFixed(1), cy:Y(p[1]).toFixed(1), r: s.pts.length === 1 ? 5.5 : 2.6, fill:col});
+      const c = sv('circle', {cx:X(p[0]).toFixed(1), cy:Y(p[1]).toFixed(1), r: s.pts.length === 1 ? 5 : 2.6, fill:col});
       const tt = sv('title'); tt.textContent = 'T' + s.tier + ' · trial ' + p[0] + ' · HV ' + p[1];
       c.appendChild(tt); svg.appendChild(c);
     }
@@ -1268,7 +1539,6 @@ function drawHV(svg, pareto){
       {'text-anchor':'end', 'font-size':8.5, fill:'#6e7681'});
   }
 }
-
 function renderPareto(d){
   const pol = $('#pareto-policy'), tables = $('#pareto-tables');
   if (!d){
@@ -1303,9 +1573,7 @@ function renderPareto(d){
     h += '<br><span class="muted">frontier hygiene: active cohort (rot ' + esc(fh.current_rotation) +
       ', period ' + esc(fh.rotation_period) + ') · ' + esc(fh.demoted_observational_count || 0) +
       ' observational &amp; ' + esc(fh.demoted_prior_cohort_count || 0) + ' prior-cohort demoted</span>';
-    if ((tot.hv_points || 0) < 2){
-      h += ' · <button type="button" id="btn-show-unfiltered" style="background:#1f6feb22;color:#58a6ff;border:1px solid #58a6ff66;border-radius:10px;padding:0 8px;font-size:11px;cursor:pointer">new rotation — view full run (unfiltered)</button>';
-    }
+    h += ' · <span class="muted">prior rotations shown as separate segments (excl. seed_batch); dashed T2/T3 are reference-only</span>';
   } else if (d.scope === 'unfiltered' || d.scope === 'current_unfiltered'){
     h += '<br><span style="color:var(--warn)">unfiltered current run — includes observational (seed_batch/deep_eval) and prior-cohort trials; not decision-grade</span>';
   }
@@ -1327,8 +1595,6 @@ function renderPareto(d){
   const rr = d.frontier_rerun_required || {};
   if (rr.required) h += '<br><span style="color:var(--warn)">frontier rerun REQUIRED: ' + esc(rr.reason || '') + '</span>';
   pol.innerHTML = h;
-  const btnUnf = $('#btn-show-unfiltered');
-  if (btnUnf) btnUnf.onclick = () => setParetoScope('unfiltered');
 
   const axes = Array.isArray(d.objective_axes) ? d.objective_axes : [];
   const axQ = axes.find(a => a.key === 'quality') || {label:'quality'};
@@ -1338,13 +1604,16 @@ function renderPareto(d){
   $('#scatter-note').textContent = 'objectives: ' + axes.map(a => a.label + ' (' + a.direction + ')').join(' · ');
   let hvScope = (d.scope || '?') + ' scope';
   if (['all_eras', 'all', 'history'].includes(d.scope)) hvScope = 'all eras (historical)';
-  else if (fh.enabled) hvScope = 'active cohort' + (fh.current_rotation == null ? '' : ' (rot ' + fh.current_rotation + ')');
+  else if (fh.enabled) hvScope = 'per-rotation cohorts (active: rot ' + (fh.current_rotation == null ? '?' : fh.current_rotation) + ')';
   else if (d.scope === 'unfiltered' || d.scope === 'current_unfiltered') hvScope = 'unfiltered run';
   $('#hv-title').textContent = 'hypervolume over trials — ' + hvScope;
   const hs = tierHist(d, sel), fc = {};
   for (const f of tierFronts(d, sel)) fc[f.tier] = (fc[f.tier] || 0) + 1;
-  $('#hv-note').textContent = hs.map(s => 'T' + s.tier + ' ' + s.pts[s.pts.length - 1][1].toFixed(2) +
-    ' (' + (fc[s.tier] || 0) + ' frontier)').join(' · ');
+  const activeSummary = hs.map(s => 'T' + s.tier + ' ' + s.pts[s.pts.length - 1][1].toFixed(2) +
+    ' (' + (fc[s.tier] || 0) + ' active)').join(' · ');
+  $('#hv-note').textContent = fh.enabled
+    ? ((activeSummary ? 'active: ' + activeSummary + ' · ' : '') + 'solid = T1 per-rotation · dashed = T2/T3 ref')
+    : activeSummary;
   drawScatter($('#chart-scatter'), d);
   drawHV($('#chart-hv'), d);
 
