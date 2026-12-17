@@ -188,15 +188,15 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-17T08:40:55Z",
-  "head_sha": "4213378256096c938f7482a9ba49991cdfe25180",
+  "generated_at": "2026-12-17T09:13:06Z",
+  "head_sha": "88b6423d2d314fc2acf6d0e5d54fb520fae001db",
   "inflow_summary": {
-    "churn_48h": 32,
+    "churn_48h": 26,
     "churn_7d": 136,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 3,
-      "ticked": 29,
+      "ticked": 23,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
@@ -205,7 +205,7 @@
       "ticked": 131,
       "transferred_folded": 0
     },
-    "closed_48h": 29,
+    "closed_48h": 23,
     "closed_7d": 131,
     "followup_48h": 3,
     "followup_7d": 6,
@@ -527,12 +527,12 @@
       "handoff": "eval-tower-program.md",
       "id": "EVL-14",
       "inflow": {
-        "churn_48h": 7,
+        "churn_48h": 5,
         "churn_7d": 12,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -541,7 +541,7 @@
           "ticked": 12,
           "transferred_folded": 0
         },
-        "closed_48h": 7,
+        "closed_48h": 5,
         "closed_7d": 12,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -602,7 +602,7 @@
             "kind": "ticked",
             "sha": "f1c21f41257c1f5f8a96c835142b3b792b9550dd",
             "text": "[non-inference] Upgrade scripts/eval/judge_validity_gate.py with mandatory identical-repeat (AA)\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-15",
@@ -611,7 +611,7 @@
             "kind": "ticked",
             "sha": "f1c21f41257c1f5f8a96c835142b3b792b9550dd",
             "text": "[non-inference] Extend judge_redundancy.py (CJ-16/URE-2a) and ev16_rubric_judge_validity.py (EV-\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-14",
@@ -1427,12 +1427,12 @@
       "handoff": "cpu-decode-roofline-program.md",
       "id": "INF-70",
       "inflow": {
-        "churn_48h": 1,
+        "churn_48h": 0,
         "churn_7d": 4,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1441,7 +1441,7 @@
           "ticked": 4,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
+        "closed_48h": 0,
         "closed_7d": 4,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -1457,7 +1457,7 @@
             "kind": "ticked",
             "sha": "f1c21f41257c1f5f8a96c835142b3b792b9550dd",
             "text": "[inference] Audit effective MoE expert (-ncmoe) and MTP drafter device placement across epyc-orc\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-15",
@@ -1986,12 +1986,12 @@
       "handoff": "autokernel-akx-program.md",
       "id": "INF-82",
       "inflow": {
-        "churn_48h": 2,
+        "churn_48h": 1,
         "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2000,7 +2000,7 @@
           "ticked": 7,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
+        "closed_48h": 1,
         "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -2025,7 +2025,7 @@
             "kind": "ticked",
             "sha": "ea7916f341c31e269fee83b1bacdc2e441ffabcf",
             "text": "[non-inference] Build an offline vector-clock HIP synchronization contract test module covering \u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-15",
@@ -2643,12 +2643,12 @@
       "handoff": "autopilot-program.md",
       "id": "RTG-02",
       "inflow": {
-        "churn_48h": 3,
+        "churn_48h": 2,
         "churn_7d": 18,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2657,7 +2657,7 @@
           "ticked": 16,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
+        "closed_48h": 2,
         "closed_7d": 16,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -2691,7 +2691,7 @@
             "kind": "ticked",
             "sha": "f1c21f41257c1f5f8a96c835142b3b792b9550dd",
             "text": "[non-inference] Upgrade E23 scripts/autopilot/failure_forensics.py with 5 zero-LLM traj-analyser\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-15",
@@ -3413,12 +3413,12 @@
       "handoff": "kv-cache-program.md",
       "id": "RTG-58",
       "inflow": {
-        "churn_48h": 4,
+        "churn_48h": 3,
         "churn_7d": 21,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3427,7 +3427,7 @@
           "ticked": 21,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
+        "closed_48h": 3,
         "closed_7d": 21,
         "followup_48h": 0,
         "followup_7d": 2,
@@ -3470,7 +3470,7 @@
             "kind": "ticked",
             "sha": "a7cd2bc6dcee3c454624c46882898422c3ab3085",
             "text": "[non-inference] Run an offline replay on saved multi-turn, CM-COMPACT, and sub-agent prompt trac\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-14",
