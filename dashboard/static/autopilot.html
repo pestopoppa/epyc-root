@@ -321,7 +321,8 @@
         <div class="legend">
           <span><i style="background:var(--frontier)"></i>frontier</span>
           <span><i style="background:var(--dominated)"></i>dominated</span>
-          <span><i style="background:var(--dominated);opacity:.35"></i>observational / prior cohort</span>
+          <span><i style="background:#7d8590;opacity:.72"></i>prior cohort</span>
+          <span><i style="background:var(--dominated);opacity:.38"></i>observational</span>
           <span id="scatter-note" class="muted"></span>
         </div>
       </div>
@@ -1032,6 +1033,10 @@ const TIER_COLORS = {'1':'#60a5fa', '2':'#f59e0b', '3':'#a78bfa'};
 const TIER_NAMES = {'1':'T1 (Fast)', '2':'T2 (Deep)', '3':'T3 (Full)'};
 let paretoLast = null, paretoTier = null, paretoScope = 'current';
 try { paretoTier = localStorage.getItem('autopilot_pareto_tier'); } catch(e){}
+try {
+  const _s = localStorage.getItem('autopilot_pareto_scope');
+  if (_s === 'current' || _s === 'unfiltered' || _s === 'all_eras') paretoScope = _s;
+} catch(e){}
 function tierKeys(d){
   const ks = new Set(Object.keys(d.hv_history_by_tier || {}));
   for (const k of Object.keys(d.frontiers_by_tier || {})) ks.add(k);
@@ -1088,17 +1093,19 @@ function renderTierSwitch(d){
   });
 }
 
+function setParetoScope(scope){
+  paretoScope = scope;
+  try { localStorage.setItem('autopilot_pareto_scope', paretoScope); } catch(e){}
+  paretoLast = null;
+  renderScopeSwitch();
+  pollPareto();
+}
 function renderScopeSwitch(){
   const box = $('#scope-switch');
   const opts = [['current', 'active cohort'], ['unfiltered', 'unfiltered'], ['all_eras', 'all eras']];
   box.innerHTML = opts.map(o => '<button type="button" data-scope="' + o[0] + '"' +
     (o[0] === paretoScope ? ' class="on" aria-selected="true"' : '') + '>' + o[1] + '</button>').join('');
-  box.querySelectorAll('button').forEach(b => b.onclick = () => {
-    paretoScope = b.dataset.scope;
-    paretoLast = null;
-    renderScopeSwitch();
-    pollPareto();
-  });
+  box.querySelectorAll('button').forEach(b => b.onclick = () => setParetoScope(b.dataset.scope));
 }
 
 function drawScatter(svg, pareto){
@@ -1152,12 +1159,21 @@ function drawScatter(svg, pareto){
       fill:'none', stroke:tcol(k), 'stroke-width':1.4, 'stroke-dasharray':'4 3', opacity:.65}));
   }
   const era = (pareto.active_instrument_eras || {});
-  for (const p of good){
+  const tierFrontierCounts = {};
+  for (const p of good) if (p.f) tierFrontierCounts[p.tier] = (tierFrontierCounts[p.tier] || 0) + 1;
+  const ordered = good.filter(p => !p.f).concat(good.filter(p => p.f));
+  for (const p of ordered){
+    const st = p.t.pareto_status;
+    const isObs = st === 'observational', isPrior = st === 'prior_cohort';
+    if (p.f && tierFrontierCounts[p.tier] === 1){
+      svg.appendChild(sv('circle', {cx:X(p.x).toFixed(1), cy:Y(p.y).toFixed(1),
+        r:10.5, fill:'none', stroke:tcol(p.tier), 'stroke-width':1.5, opacity:.55}));
+    }
     const c = sv('circle', {cx:X(p.x).toFixed(1), cy:Y(p.y).toFixed(1),
-      r: p.f ? 5.5 : 3,
-      fill: p.f ? tcol(p.tier) : 'var(--dominated)',
-      stroke: p.f ? '#0d1117' : 'none', 'stroke-width': p.f ? 1.2 : 0,
-      opacity: p.f ? 1 : (['observational', 'prior_cohort'].includes(p.t.pareto_status) ? .35 : .5)});
+      r: p.f ? 6 : (isObs ? 2.6 : (isPrior ? 3.5 : 3.7)),
+      fill: p.f ? tcol(p.tier) : (isPrior ? '#7d8590' : 'var(--dominated)'),
+      stroke: p.f ? '#0d1117' : 'none', 'stroke-width': p.f ? 1.4 : 0,
+      opacity: p.f ? 1 : (isObs ? .38 : (isPrior ? .72 : .8))});
     const o = p.t.objectives || [];
     const tt = sv('title');
     tt.textContent = 'trial ' + p.t.trial_id + ' · ' + (p.t.species || '?') +
@@ -1190,16 +1206,19 @@ function drawHV(svg, pareto){
   const sel = tierSel(pareto);
   const series = tierHist(pareto, sel);
   const all = [].concat(...series.map(s => s.pts));
-  if (all.length < 2){
-    svText(svg, W/2, H/2, all.length ? 'only one hypervolume sample in this scope' : 'no hypervolume history',
-      {'text-anchor':'middle', 'font-size':12});
+  if (!all.length){
+    const fh = pareto.frontier_hygiene || {};
+    const msg = fh.enabled
+      ? 'no hypervolume samples in active cohort' + (fh.current_rotation != null ? ' (rot ' + fh.current_rotation + ')' : '') + ' yet — click "unfiltered" for full run'
+      : 'no hypervolume history';
+    svText(svg, W/2, H/2, msg, {'text-anchor':'middle', 'font-size':12});
     return;
   }
   let x0 = Math.min(...all.map(p => p[0])), x1 = Math.max(...all.map(p => p[0]));
   let y0 = Math.min(...all.map(p => p[1])), y1 = Math.max(...all.map(p => p[1]));
-  const spanY = (y1 - y0) || Math.abs(y1) || 1;
-  y0 -= spanY * 0.1; y1 += spanY * 0.1;
-  if (x1 === x0) x1 = x0 + 1;
+  const spanY = (y1 - y0) || Math.abs(y1) * 0.25 || 1;
+  y0 = Math.max(0, y0 - spanY * 0.2); y1 += spanY * 0.2;
+  if (x1 === x0){ x0 -= 2; x1 += 2; }
   const iw = W - pad.l - pad.r, ih = H - pad.t - pad.b;
   const X = v => pad.l + iw * (v - x0) / (x1 - x0);
   const Y = v => pad.t + ih - ih * (v - y0) / (y1 - y0);
@@ -1220,10 +1239,15 @@ function drawHV(svg, pareto){
   yl.setAttribute('transform', 'rotate(-90 15 ' + (pad.t + ih / 2) + ')');
   for (const s of series){
     const col = TIER_COLORS[s.tier] || 'var(--accent)';
-    svg.appendChild(sv('polyline', {points: s.pts.map(p => X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join(' '),
+    if (s.pts.length > 1) svg.appendChild(sv('polyline', {points: s.pts.map(p => X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join(' '),
       fill:'none', stroke:col, 'stroke-width':1.9, 'stroke-linejoin':'round'}));
     for (const p of s.pts){
-      const c = sv('circle', {cx:X(p[0]).toFixed(1), cy:Y(p[1]).toFixed(1), r:2.6, fill:col});
+      if (s.pts.length === 1){
+        svg.appendChild(sv('circle', {cx:X(p[0]).toFixed(1), cy:Y(p[1]).toFixed(1), r:10, fill:'none', stroke:col, 'stroke-width':1.5, opacity:.55}));
+        svText(svg, X(p[0]), Y(p[1]) - 13, 'T' + s.tier + ' #' + p[0] + ' · HV ' + p[1].toFixed(2) + ' (1st sample in cohort)',
+          {'text-anchor':'middle', 'font-size':9.5, fill:col});
+      }
+      const c = sv('circle', {cx:X(p[0]).toFixed(1), cy:Y(p[1]).toFixed(1), r: s.pts.length === 1 ? 5.5 : 2.6, fill:col});
       const tt = sv('title'); tt.textContent = 'T' + s.tier + ' · trial ' + p[0] + ' · HV ' + p[1];
       c.appendChild(tt); svg.appendChild(c);
     }
@@ -1279,6 +1303,9 @@ function renderPareto(d){
     h += '<br><span class="muted">frontier hygiene: active cohort (rot ' + esc(fh.current_rotation) +
       ', period ' + esc(fh.rotation_period) + ') · ' + esc(fh.demoted_observational_count || 0) +
       ' observational &amp; ' + esc(fh.demoted_prior_cohort_count || 0) + ' prior-cohort demoted</span>';
+    if ((tot.hv_points || 0) < 2){
+      h += ' · <button type="button" id="btn-show-unfiltered" style="background:#1f6feb22;color:#58a6ff;border:1px solid #58a6ff66;border-radius:10px;padding:0 8px;font-size:11px;cursor:pointer">new rotation — view full run (unfiltered)</button>';
+    }
   } else if (d.scope === 'unfiltered' || d.scope === 'current_unfiltered'){
     h += '<br><span style="color:var(--warn)">unfiltered current run — includes observational (seed_batch/deep_eval) and prior-cohort trials; not decision-grade</span>';
   }
@@ -1300,6 +1327,8 @@ function renderPareto(d){
   const rr = d.frontier_rerun_required || {};
   if (rr.required) h += '<br><span style="color:var(--warn)">frontier rerun REQUIRED: ' + esc(rr.reason || '') + '</span>';
   pol.innerHTML = h;
+  const btnUnf = $('#btn-show-unfiltered');
+  if (btnUnf) btnUnf.onclick = () => setParetoScope('unfiltered');
 
   const axes = Array.isArray(d.objective_axes) ? d.objective_axes : [];
   const axQ = axes.find(a => a.key === 'quality') || {label:'quality'};
