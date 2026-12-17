@@ -188,15 +188,15 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-17T13:12:34Z",
-  "head_sha": "c051f85d228aa08e1af1875c3bf6f45a25eb193b",
+  "generated_at": "2026-12-17T18:46:47Z",
+  "head_sha": "5e517b5088ff202432ac06dc55d97fa808471e93",
   "inflow_summary": {
-    "churn_48h": 34,
+    "churn_48h": 17,
     "churn_7d": 144,
     "churn_breakdown_48h": {
       "completed_archive": 0,
-      "removed_declined": 3,
-      "ticked": 31,
+      "removed_declined": 2,
+      "ticked": 15,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
@@ -205,11 +205,11 @@
       "ticked": 139,
       "transferred_folded": 0
     },
-    "closed_48h": 31,
+    "closed_48h": 15,
     "closed_7d": 139,
     "followup_48h": 0,
     "followup_7d": 6,
-    "intake_48h": 49,
+    "intake_48h": 28,
     "intake_7d": 128,
     "retired_churn_48h": [],
     "retired_churn_7d": []
@@ -549,12 +549,12 @@
       "handoff": "eval-tower-program.md",
       "id": "EVL-14",
       "inflow": {
-        "churn_48h": 6,
+        "churn_48h": 1,
         "churn_7d": 13,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -563,11 +563,11 @@
           "ticked": 13,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
+        "closed_48h": 1,
         "closed_7d": 13,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 6,
+        "intake_48h": 1,
         "intake_7d": 13,
         "open_followup_backed": 17,
         "open_intake_backed": 6,
@@ -588,7 +588,7 @@
             "kind": "ticked",
             "sha": "c1340d6d4e1eb891cfb61a5c246c318185ef5bec",
             "text": "[non-inference] Build an offline GDN triangular-inversion and recurrent-state numerical regressi\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-15",
@@ -597,7 +597,7 @@
             "kind": "ticked",
             "sha": "c1340d6d4e1eb891cfb61a5c246c318185ef5bec",
             "text": "[non-inference] Port only the sparse CPU Bregman projection and quantized-exact-or-identity depl\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-15",
@@ -606,7 +606,7 @@
             "kind": "ticked",
             "sha": "c1340d6d4e1eb891cfb61a5c246c318185ef5bec",
             "text": "[non-inference] Implement an isolated binary finite-pool CELEUS shadow evaluator (repairing zyec\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-15",
@@ -615,7 +615,7 @@
             "kind": "ticked",
             "sha": "c1340d6d4e1eb891cfb61a5c246c318185ef5bec",
             "text": "[non-inference] Add a Youden-J gate diagnostic (reporting K=1 and J alongside reported pass rate\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-15",
@@ -624,7 +624,7 @@
             "kind": "ticked",
             "sha": "c1340d6d4e1eb891cfb61a5c246c318185ef5bec",
             "text": "[non-inference] Adopt one-sided-verifiability framing in AP-27 rlvr_tiers (treating verifier-neg\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-15",
@@ -665,7 +665,7 @@
             "title": "[non-inference] Build an offline GDN triangular-inversion and recurrent-state numerical regressi\u2026",
             "ts": "2026-12-15T16:14:55+00:00",
             "via": "research-intake: NeurIPS 2026 Tier-S + Tier-A batch (int",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-15",
@@ -674,7 +674,7 @@
             "title": "[non-inference] Port only the sparse CPU Bregman projection and quantized-exact-or-identity depl\u2026",
             "ts": "2026-12-15T16:14:55+00:00",
             "via": "research-intake: NeurIPS 2026 Tier-S + Tier-A batch (int",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-15",
@@ -683,7 +683,7 @@
             "title": "[non-inference] Implement an isolated binary finite-pool CELEUS shadow evaluator (repairing zyec\u2026",
             "ts": "2026-12-15T16:14:55+00:00",
             "via": "research-intake: NeurIPS 2026 Tier-S + Tier-A batch (int",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-15",
@@ -692,7 +692,7 @@
             "title": "[non-inference] Add a Youden-J gate diagnostic (reporting K=1 and J alongside reported pass rate\u2026",
             "ts": "2026-12-15T16:14:55+00:00",
             "via": "research-intake: NeurIPS 2026 Tier-S + Tier-A batch (int",
-            "window_48h": true
+            "window_48h": false
           }
         ]
       },
@@ -938,7 +938,7 @@
         "closed_7d": 6,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 8,
+        "intake_48h": 6,
         "intake_7d": 20,
         "open_followup_backed": 11,
         "open_intake_backed": 4,
@@ -1114,7 +1114,7 @@
         "closed_7d": 6,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 3,
+        "intake_48h": 1,
         "intake_7d": 10,
         "open_followup_backed": 28,
         "open_intake_backed": 3,
@@ -1192,7 +1192,7 @@
             "title": "[non-inference] Run an offline CPU screen on captured LSA-CPU (Qwen3.8-27B, 32K/64K) and QSA ind\u2026",
             "ts": "2026-12-15T16:14:55+00:00",
             "via": "research-intake: NeurIPS 2026 Tier-S + Tier-A batch (int",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-15",
@@ -1201,7 +1201,7 @@
             "title": "[inference] If LSA-COVERAGE-PROXY-SCREEN-1 clears GO, add a default-OFF per-head coverage gate t\u2026",
             "ts": "2026-12-15T16:14:55+00:00",
             "via": "research-intake: NeurIPS 2026 Tier-S + Tier-A batch (int",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-14",
@@ -1284,7 +1284,7 @@
         "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 2,
-        "intake_48h": 3,
+        "intake_48h": 2,
         "intake_7d": 10,
         "open_followup_backed": 11,
         "open_intake_backed": 3,
@@ -1401,7 +1401,7 @@
             "title": "[inference] Profile live v13.1 GDN prefill triangular-inversion dispatch on MI210, then compare \u2026",
             "ts": "2026-12-15T16:14:55+00:00",
             "via": "research-intake: NeurIPS 2026 Tier-S + Tier-A batch (int",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-13",
@@ -1767,7 +1767,7 @@
         "closed_7d": 2,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 1,
+        "intake_48h": 0,
         "intake_7d": 3,
         "open_followup_backed": 27,
         "open_intake_backed": 11,
@@ -1800,7 +1800,7 @@
             "title": "[inference] Land TwinPrune's paired full-sequence VLM KV-eviction evaluation protocol (no-evicti\u2026",
             "ts": "2026-12-15T16:14:55+00:00",
             "via": "research-intake: NeurIPS 2026 Tier-S + Tier-A batch (int",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-12",
@@ -1867,12 +1867,12 @@
       "handoff": "quantization-and-low-bit.md",
       "id": "INF-80",
       "inflow": {
-        "churn_48h": 1,
+        "churn_48h": 0,
         "churn_7d": 8,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1881,11 +1881,11 @@
           "ticked": 8,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
+        "closed_48h": 0,
         "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 6,
+        "intake_48h": 1,
         "intake_7d": 9,
         "open_followup_backed": 8,
         "open_intake_backed": 3,
@@ -1897,7 +1897,7 @@
             "kind": "ticked",
             "sha": "8a7773929ecdb3c1450aac543b3cefad5eb8ffb8",
             "text": "[non-inference] Isolate LLVQ's Spherical GPTQ norm-reset error feedback in an offline 2-BPW abla\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-12",
@@ -1981,7 +1981,7 @@
             "title": "[non-inference] Compute offline HT-SR PL_Alpha_Hill (FARMS 256x256 SVD on EPYC CPU) over Qwen3.6\u2026",
             "ts": "2026-12-15T16:14:55+00:00",
             "via": "research-intake: NeurIPS 2026 Tier-S + Tier-A batch (int",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-15",
@@ -1990,7 +1990,7 @@
             "title": "[inference] Emit a calibration-free llama-quantize --tensor-type override map (IQ2_XXS..IQ4_XS p\u2026",
             "ts": "2026-12-15T16:14:55+00:00",
             "via": "research-intake: NeurIPS 2026 Tier-S + Tier-A batch (int",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-15",
@@ -1999,7 +1999,7 @@
             "title": "[non-inference] Isolate LLVQ's Spherical GPTQ norm-reset error feedback in an offline 2-BPW abla\u2026",
             "ts": "2026-12-15T16:14:55+00:00",
             "via": "research-intake: NeurIPS 2026 Tier-S + Tier-A batch (int",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-15",
@@ -2008,7 +2008,7 @@
             "title": "[inference] Specify a standalone 24-dim Leech Lattice VQ (LLVQ) CPU reference codec and effectiv\u2026",
             "ts": "2026-12-15T16:14:55+00:00",
             "via": "research-intake: NeurIPS 2026 Tier-S + Tier-A batch (int",
-            "window_48h": true
+            "window_48h": false
           }
         ]
       },
@@ -2645,12 +2645,12 @@
       "handoff": "reviewer-control-plane.md",
       "id": "REV-02",
       "inflow": {
-        "churn_48h": 1,
+        "churn_48h": 0,
         "churn_7d": 1,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2659,11 +2659,11 @@
           "ticked": 1,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
+        "closed_48h": 0,
         "closed_7d": 1,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 1,
+        "intake_48h": 0,
         "intake_7d": 1,
         "open_followup_backed": 12,
         "open_intake_backed": 3,
@@ -2675,7 +2675,7 @@
             "kind": "ticked",
             "sha": "cf1e3be878334987386c11e12058c2e9b663ab8b",
             "text": "[non-inference] Offline calibrate and evaluate the MIT-licensed conformal-agent-error-attributio\u2026",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -2687,7 +2687,7 @@
             "title": "[non-inference] Offline calibrate and evaluate the MIT-licensed conformal-agent-error-attributio\u2026",
             "ts": "2026-12-15T16:14:55+00:00",
             "via": "research-intake: NeurIPS 2026 Tier-S + Tier-A batch (int",
-            "window_48h": true
+            "window_48h": false
           }
         ]
       },
@@ -2900,12 +2900,12 @@
       "handoff": "context-and-token-economy.md",
       "id": "RTG-08",
       "inflow": {
-        "churn_48h": 2,
+        "churn_48h": 0,
         "churn_7d": 3,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 1,
-          "ticked": 1,
+          "removed_declined": 0,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2914,11 +2914,11 @@
           "ticked": 2,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
+        "closed_48h": 0,
         "closed_7d": 2,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 2,
+        "intake_48h": 1,
         "intake_7d": 3,
         "open_followup_backed": 22,
         "open_intake_backed": 12,
@@ -2930,7 +2930,7 @@
             "kind": "ticked",
             "sha": "1ad52cbbd414e4089b9d578cd0e06693e5df75ea",
             "text": "[non-inference] Prototype an opt-in CORVUS synchronized live-file registry for the coding harnes\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-15",
@@ -2939,7 +2939,7 @@
             "kind": "removed_declined",
             "sha": "cdee65c595d00f5ebb799c9052c4f491306aa9d6",
             "text": "[non-inference] Make the orchestrator REPL loop record per-turn tool calls and tool-output text \u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-10",
@@ -2971,7 +2971,7 @@
             "title": "[non-inference] Prototype an opt-in CORVUS synchronized live-file registry for the coding harnes\u2026",
             "ts": "2026-12-15T16:14:55+00:00",
             "via": "research-intake: NeurIPS 2026 Tier-S + Tier-A batch (int",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-10",
@@ -3025,12 +3025,12 @@
       "handoff": "routing-program.md",
       "id": "RTG-09",
       "inflow": {
-        "churn_48h": 3,
+        "churn_48h": 1,
         "churn_7d": 5,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3039,11 +3039,11 @@
           "ticked": 5,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
+        "closed_48h": 1,
         "closed_7d": 5,
         "followup_48h": 0,
         "followup_7d": 1,
-        "intake_48h": 3,
+        "intake_48h": 1,
         "intake_7d": 5,
         "open_followup_backed": 35,
         "open_intake_backed": 11,
@@ -3064,7 +3064,7 @@
             "kind": "ticked",
             "sha": "cf1e3be878334987386c11e12058c2e9b663ab8b",
             "text": "[non-inference] Offline-replay Pandora's Router as a Value-of-Information (VoI) gate over our li\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-15",
@@ -3073,7 +3073,7 @@
             "kind": "ticked",
             "sha": "1ad52cbbd414e4089b9d578cd0e06693e5df75ea",
             "text": "[non-inference] Implement an offline K-Stable answer early-stop rule (halting once the same extr\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-15",
@@ -3124,7 +3124,7 @@
             "title": "[non-inference] Implement an offline K-Stable answer early-stop rule (halting once the same extr\u2026",
             "ts": "2026-12-15T16:14:55+00:00",
             "via": "research-intake: NeurIPS 2026 Tier-S + Tier-A batch (int",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-15",
@@ -3133,7 +3133,7 @@
             "title": "[non-inference] Offline-replay Pandora's Router as a Value-of-Information (VoI) gate over our li\u2026",
             "ts": "2026-12-15T16:14:55+00:00",
             "via": "research-intake: NeurIPS 2026 Tier-S + Tier-A batch (int",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-15",
@@ -3533,12 +3533,12 @@
       "handoff": "kv-cache-program.md",
       "id": "RTG-58",
       "inflow": {
-        "churn_48h": 3,
+        "churn_48h": 0,
         "churn_7d": 21,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 0,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3547,7 +3547,7 @@
           "ticked": 21,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
+        "closed_48h": 0,
         "closed_7d": 21,
         "followup_48h": 0,
         "followup_7d": 2,
@@ -3563,7 +3563,7 @@
             "kind": "ticked",
             "sha": "e7d941b1e55c5ad9d044b6183c1056683b6af109",
             "text": "M-3b \u2014 resolve depth 4 vs 8 at production context. [non-inference] Let organic depth-4 traffic a\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-15",
@@ -3572,7 +3572,7 @@
             "kind": "ticked",
             "sha": "8955d541055511f1660f052bc59285e8fae75640",
             "text": "HSF-3 \u2014 Measure the per-session inter-call gap distribution from existing logs (zero inference).\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-15",
@@ -3581,7 +3581,7 @@
             "kind": "ticked",
             "sha": "041d3bd467e9566e839edb396a33f6f25a1f5b38",
             "text": "HSF-4 \u2014 Reload-vs-re-prefill crossover per lineup model (intake-2119#record, intake-2214#record,\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-15",
@@ -3738,12 +3738,12 @@
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 6,
+        "churn_48h": 3,
         "churn_7d": 19,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3752,11 +3752,11 @@
           "ticked": 19,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
+        "closed_48h": 3,
         "closed_7d": 19,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 3,
+        "intake_48h": 2,
         "intake_7d": 7,
         "open_followup_backed": 56,
         "open_intake_backed": 12,
@@ -3795,7 +3795,7 @@
             "kind": "ticked",
             "sha": "bd2ffd9be235a466a1168bcde8ddf573321d179e",
             "text": "[non-inference] Port microsoft/interwhen's VerifyMonitor pattern (step_extractor / verify / fix)\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-15",
@@ -3804,7 +3804,7 @@
             "kind": "ticked",
             "sha": "4f42b488892c68170598bcdcd93cc84838d12342",
             "text": "RTE-LOG-1 \u2014 Prompt-structure and chunk logging, and the B7 offline reader (privacy: hashes and l\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-15",
@@ -3813,7 +3813,7 @@
             "kind": "ticked",
             "sha": "2960b610fa7c71226819e83e1a4ebeddcffc072a",
             "text": "CT-11 \u2014 re-decide the pilot adoption after real traffic accumulates [non-inference] \u00b7 done when:\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-15",
@@ -3864,7 +3864,7 @@
             "title": "[non-inference] Port microsoft/interwhen's VerifyMonitor pattern (step_extractor / verify / fix)\u2026",
             "ts": "2026-12-15T16:14:55+00:00",
             "via": "research-intake: NeurIPS 2026 Tier-S + Tier-A batch (int",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-13",
