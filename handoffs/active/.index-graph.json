@@ -188,15 +188,15 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-17T01:06:53Z",
-  "head_sha": "301ae4e42303a884ea1e48e41898e3345da827bf",
+  "generated_at": "2026-12-17T05:21:38Z",
+  "head_sha": "005da8b23acd0319bc32a760981fae7fb8eaa89c",
   "inflow_summary": {
-    "churn_48h": 39,
+    "churn_48h": 36,
     "churn_7d": 136,
     "churn_breakdown_48h": {
       "completed_archive": 0,
-      "removed_declined": 4,
-      "ticked": 35,
+      "removed_declined": 3,
+      "ticked": 33,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
@@ -205,7 +205,7 @@
       "ticked": 131,
       "transferred_folded": 0
     },
-    "closed_48h": 35,
+    "closed_48h": 33,
     "closed_7d": 131,
     "followup_48h": 3,
     "followup_7d": 6,
@@ -1385,7 +1385,7 @@
         ]
       },
       "last_advanced": "2026-12-13",
-      "next_action": "champion/llama-cpp@184b8c93f; advance Wave 33/39 v12 candidates & Dec 7 Qwen4/HIP checks",
+      "next_action": "**DS41F-V13P1P1-FOLD-V14-1** Fold local dual-schema llama.cpp branch v13.1.1-ds41f1214 into v14 (champion/llama-cpp@fdfabc802)",
       "open": 13,
       "priority": 1.0,
       "priority_basis": {
@@ -2643,12 +2643,12 @@
       "handoff": "autopilot-program.md",
       "id": "RTG-02",
       "inflow": {
-        "churn_48h": 6,
+        "churn_48h": 4,
         "churn_7d": 18,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 1,
-          "ticked": 5,
+          "removed_declined": 0,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2657,7 +2657,7 @@
           "ticked": 16,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
+        "closed_48h": 4,
         "closed_7d": 16,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -2709,7 +2709,7 @@
             "kind": "removed_declined",
             "sha": "d51f6975498eaef8cb115c73d4c57d75b425d2b3",
             "text": "Operator decision on the 419 update-path rows. The progress log records old_q for each, so",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-15",
@@ -2718,7 +2718,7 @@
             "kind": "ticked",
             "sha": "d51f6975498eaef8cb115c73d4c57d75b425d2b3",
             "text": "P0.1 operator run/pause decision on autopilot candidate species",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-15",
@@ -2925,12 +2925,12 @@
       "handoff": "routing-program.md",
       "id": "RTG-09",
       "inflow": {
-        "churn_48h": 3,
+        "churn_48h": 2,
         "churn_7d": 4,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 3,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2939,7 +2939,7 @@
           "ticked": 4,
           "transferred_folded": 0
         },
-        "closed_48h": 3,
+        "closed_48h": 2,
         "closed_7d": 4,
         "followup_48h": 1,
         "followup_7d": 1,
@@ -2973,7 +2973,7 @@
             "kind": "ticked",
             "sha": "6c20a6878d6de227be2e668d6f9077a92cf42cdc",
             "text": "TD-30e \u2014 ONE ratification package for the coherence instrument eras (operator signs; agents prep\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-15",
@@ -3056,7 +3056,7 @@
       "track": "decision aware routing"
     },
     {
-      "actionable_open": 4,
+      "actionable_open": 3,
       "age_days": 9,
       "archived_closed": 102,
       "blocked": 0,
@@ -3069,10 +3069,10 @@
       "domain": "routing-and-optimization",
       "effective_readiness": "blocked",
       "gate_breakdown": {
-        "actionable": 4,
+        "actionable": 3,
         "dep_blocked": 1,
         "inference_gated": 0,
-        "operator_gated": 4
+        "operator_gated": 5
       },
       "guarded": 0,
       "handoff": "churn-pipeline.md",

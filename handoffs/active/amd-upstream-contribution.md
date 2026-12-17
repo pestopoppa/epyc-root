@@ -1,5 +1,8 @@
 # AMD AI Lab — upstream contribution, publication and hardware collaboration program
 
+**Row**: INF-88
+**Domain**: inference-research
+
 **Prepared:** 2026-12-04 | **Revised:** 2026-12-04 after operator audit (sequencing, llama.cpp upstream rules, AITER issue-first, hybrid split, public-web state) | **Status:** proposed execution handoff; operator-directed intake and preparation, not authorization to publish or alter production | **Domain:** inference research / external collaboration | **Suggested owner:** inference-research coordinator with CPU, HIP, reproducibility and publication subagents | **Suggested destination:** an existing appropriate track in `epyc-root/handoffs/active/`, or a new handoff only if the current index has no owner. Indexed as INF-88 in `inference-research-index.md`.
 
 **Scratch**: `/mnt/raid0/llm/tmp/amd-upstream-contribution/` · worktrees: `/mnt/raid0/llm/worktrees/amd-upstream-contribution-*`

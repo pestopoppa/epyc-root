@@ -542,15 +542,19 @@
 - **[declined: ws58 2026-11-03 content-review: a measurement-discipline rule, not a task]** **CJ-14 — Adopt the dinostomp measurement discipline for new judge instruments:** hashed manifests/run records, a blind probe as the lower bound, pre-registered per-item distributions (intake-1490).
 
 ## Research Intake Update — 2026-09-25 (typed judge cascades)
-- [ ] **CJ-16 — Bounded LOCAL judge-cascade shadow (retargeted 2026-09-29 from hosted Jev; operator ruling Q1: local models only).** After CJ-15 is frozen, run a local first-stage typed judge (the typed-decision judge path, `src/typed_decisions/judge_redundancy.py`, on a local compact decision backend) with a confidence threshold and the current incumbent judge as fallback, sequentially on the same held-out fixture rows, while the incumbent remains authoritative. Before calls, pin numerical quality-noninferiority and realized-cost promotion margins. Record the resolved local model identity (GGUF digest, server build), request/response digests, per-row probabilities, threshold and fallback decisions, invalids, abstentions, retries, component latency, end-to-end sequential latency, and compute cost (tokens, wall); report paired quality, calibration, coverage risk, cost, and per-slice failures under the [minimum viable research execution contract](eval-tower-program.md#minimum-viable-research-execution-contract). Stop on a critical-slice regression, malformed-output path, or inability to measure actual sequential latency. No routing or judge authority follows from this task. Do not substitute the published 510-pair simulation for this run. The run is **GATE: mi210-window** (operator ruling Q3, 2026-09-29).
-  - *Kept, not folded into CJ-13 (decision 2026-09-29, workspace-8d).* CJ-13 measures agreement between two readers and a
-    disagreement-driven adjudication rate. It has no threshold-accept first stage, no fallback attribution and no
-    sequential end-to-end latency, and URE-2a (`decision-aware-routing.md`) needs all three. The hosted-Jev arm is
-    dropped, so the old credentials / resolved-hosted-identity trigger no longer applies.
-  - 2026-12-01 (Checkpoint #57 partial — box stays `[ ]` OPEN pending live local shadow run; `epyc-inference-research` `24312fb1e` + `28caeee48`, `repos/epyc-inference-research/data/c26-campaign-20261130/CJ16-LOCAL-CASCADE-SHADOW-PREP.json`): Landed `scripts/benchmark/cj16_local_cascade_shadow.py` (`12/12` PASS against frozen `CJ-15` fixture).
+- [ ] **CJ-16 — Bounded LOCAL judge-cascade shadow (retargeted 2026-09-29 from hosted Jev; operator ruling Q1: local models only).** After CJ-15 is frozen, run a local first-stage typed judge (the typed-decision judge path, `src/typed_decisions/judge_redundancy.py`, on a local compact decision backend) with a confidence threshold and the current incumbent judge as fallback, sequentially on the same held-out fixture rows, while the incumbent remains authoritative. Before calls, pin numerical quality-noninferiority and realized-cost promotion margins. Record and report the fields listed in the companion note below (verbatim spec). Stop rule: stop-on-futility on a critical-slice regression, malformed-output path, or inability to measure actual sequential latency. No routing or judge authority follows from this task. Do not substitute the published 510-pair simulation for this run. The run is **GATE: mi210-window** (operator ruling Q3, 2026-09-29).
       · NEEDS-OWNER: Create and ground the required brief sidecar; this audit lane may edit only this handoff.
       · class: inference
       · done when: The bounded local shadow report records the specified paired quality, calibration, coverage, costs, latency and slice failures against pinned margins.
+
+**Note — CJ-16 companion (moved verbatim from the box; box stays `[ ]` OPEN):**
+
+Spec sentence moved from the CJ-16 box: Record the resolved local model identity (GGUF digest, server build), request/response digests, per-row probabilities, threshold and fallback decisions, invalids, abstentions, retries, component latency, end-to-end sequential latency, and compute cost (tokens, wall); report paired quality, calibration, coverage risk, cost, and per-slice failures under the [minimum viable research execution contract](eval-tower-program.md#minimum-viable-research-execution-contract).
+
+- *Kept, not folded into CJ-13 (decision 2026-09-29, workspace-8d).* CJ-13 measures agreement between two readers and a disagreement-driven adjudication rate. It has no threshold-accept first stage, no fallback attribution and no sequential end-to-end latency, and URE-2a (`decision-aware-routing.md`) needs all three. The hosted-Jev arm is dropped, so the old credentials / resolved-hosted-identity trigger no longer applies.
+
+- 2026-12-01 (Checkpoint #57 partial — box stays `[ ]` OPEN pending live local shadow run; `epyc-inference-research` `24312fb1e` + `28caeee48`, `repos/epyc-inference-research/data/c26-campaign-20261130/CJ16-LOCAL-CASCADE-SHADOW-PREP.json`): Landed `scripts/benchmark/cj16_local_cascade_shadow.py` (`12/12` PASS against frozen `CJ-15` fixture).
+
 
 ## Track: agent-world-env-synthesis
 

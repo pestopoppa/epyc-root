@@ -1,5 +1,8 @@
 # NUMA Placement & Contention Program (INF-45)
 
+**Row**: INF-45
+**Domain**: inference-research
+
 > **Restructured 2026-11-10 (pipeline-mgmt, operator "yes, take both on").** The cutover this file was named for closed 2026-10-29 (P0-3). Two tracks were split out: `dynamic-stack-concurrency` → [`hybrid-checkpoint-prompt-reuse.md`](../completed/hybrid-checkpoint-prompt-reuse.md) (INF-86), `within-role-placement-state-machine` → [`dispatch-placement-telemetry.md`](../completed/dispatch-placement-telemetry.md) (INF-87). Historical title below.
 
 **Scratch**: `/mnt/raid0/llm/tmp/numa-placement/`

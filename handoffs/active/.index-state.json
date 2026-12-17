@@ -338,12 +338,12 @@
       "closed_in_file": 43,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 16,
+        "churn_48h": 4,
         "churn_7d": 18,
         "churn_breakdown_48h": {
           "completed_archive": 0,
-          "removed_declined": 2,
-          "ticked": 14,
+          "removed_declined": 0,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -352,7 +352,7 @@
           "ticked": 16,
           "transferred_folded": 0
         },
-        "closed_48h": 14,
+        "closed_48h": 4,
         "closed_7d": 16,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -404,7 +404,7 @@
             "kind": "removed_declined",
             "sha": "d51f6975498eaef8cb115c73d4c57d75b425d2b3",
             "text": "Operator decision on the 419 update-path rows. The progress log records old_q for each, so",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-15",
@@ -413,7 +413,7 @@
             "kind": "ticked",
             "sha": "d51f6975498eaef8cb115c73d4c57d75b425d2b3",
             "text": "P0.1 operator run/pause decision on autopilot candidate species",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-15",
@@ -422,7 +422,7 @@
             "kind": "ticked",
             "sha": "2bc75175baeadfb21e55bc7387e0d646481312f9",
             "text": "Operator explicitly lifts HOLD (P0.1) AFTER the next production kernel promotion + stack reorg.",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-15",
@@ -431,7 +431,7 @@
             "kind": "ticked",
             "sha": "2bc75175baeadfb21e55bc7387e0d646481312f9",
             "text": "Journal readers shard-aware. 2026-11-09 verified: `preflight_audit.py` (`_jsonl_paths`/`_load_js\u2026",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -1294,12 +1294,12 @@
       "closed_in_file": 87,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 6,
+        "churn_48h": 5,
         "churn_7d": 18,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -1308,7 +1308,7 @@
           "ticked": 18,
           "transferred_folded": 0
         },
-        "closed_48h": 6,
+        "closed_48h": 5,
         "closed_7d": 18,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -1369,7 +1369,7 @@
             "kind": "ticked",
             "sha": "2bc75175baeadfb21e55bc7387e0d646481312f9",
             "text": "REPL-EMB-R3 - lightweight_gat input_dim 1024 to 256 and first training. [non-inference] No GAT w\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-13",
@@ -2477,12 +2477,12 @@
       "closed_in_file": 26,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 4,
+        "churn_48h": 2,
         "churn_7d": 4,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2491,7 +2491,7 @@
           "ticked": 4,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
+        "closed_48h": 2,
         "closed_7d": 4,
         "followup_48h": 1,
         "followup_7d": 1,
@@ -2525,7 +2525,7 @@
             "kind": "ticked",
             "sha": "6c20a6878d6de227be2e668d6f9077a92cf42cdc",
             "text": "TD-30e \u2014 ONE ratification package for the coherence instrument eras (operator signs; agents prep\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-15",
@@ -2534,7 +2534,7 @@
             "kind": "ticked",
             "sha": "2bc75175baeadfb21e55bc7387e0d646481312f9",
             "text": "**OPERATOR DECISION (frozen gate \u2014 human-amendment-only, not an agent edit):** does fable5-02's \u2026",
-            "window_48h": true
+            "window_48h": false
           }
         ],
         "recent_followups": [
@@ -3118,7 +3118,7 @@
       "id": "INF-65",
       "index": "inference-research-index.md",
       "line": 16,
-      "next_action": "champion/llama-cpp@184b8c93f; advance Wave 33/39 v12 candidates & Dec 7 Qwen4/HIP checks",
+      "next_action": "**DS41F-V13P1P1-FOLD-V14-1** Fold local dual-schema llama.cpp branch v13.1.1-ds41f1214 into v14 (champion/llama-cpp@fdfabc802)",
       "track": "autokernel aggregate candidate (champion)"
     },
     "INF-70": {
