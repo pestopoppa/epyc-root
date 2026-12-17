@@ -15,7 +15,7 @@
     "research-evaluation-index.md": {
       "blocked": 1,
       "handoffs": 3,
-      "oldest_advance": "2026-12-15",
+      "oldest_advance": "2026-12-16",
       "open": 76
     },
     "reviewer-control-plane-index.md": {
@@ -607,22 +607,22 @@
       "closed": 6,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 5,
+        "churn_48h": 3,
+        "churn_7d": 6,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 4,
+          "ticked": 5,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 4,
+        "closed_48h": 2,
+        "closed_7d": 5,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
@@ -630,6 +630,15 @@
         "open_followup_backed": 5,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-17",
+            "dest": null,
+            "id": "COLAB-GRAD-ACCUM-TOKEN-NORM-AUDIT-1",
+            "kind": "ticked",
+            "sha": "541e9cc0e78a94fd1557ded84df05a88e8ea6fa9",
+            "text": "[non-inference] Audit SFT and distillation scripts for global supervised-token loss normalizatio\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-16",
             "dest": null,
@@ -729,7 +738,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-16",
+      "last_advanced": "2026-12-17",
       "open": 8,
       "owner_index": "inference-research-index.md",
       "prune": {
@@ -1177,22 +1186,22 @@
       "closed_in_file": 48,
       "guarded": 1,
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 12,
+        "churn_48h": 6,
+        "churn_7d": 13,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 12,
+          "ticked": 13,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 12,
+        "closed_48h": 6,
+        "closed_7d": 13,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 6,
@@ -1200,6 +1209,15 @@
         "open_followup_backed": 17,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-17",
+            "dest": null,
+            "id": "EVAL-FACTORIO-T5-VERIFIER-PILOT-1",
+            "kind": "ticked",
+            "sha": "541e9cc0e78a94fd1557ded84df05a88e8ea6fa9",
+            "text": "[non-inference] Keep the local 60-task T4 baseline (44/60 = 73.3%) intact and prepare a bounded \u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-15",
             "dest": null,
@@ -1262,15 +1280,6 @@
             "sha": "f1c21f41257c1f5f8a96c835142b3b792b9550dd",
             "text": "[non-inference] Extend judge_redundancy.py (CJ-16/URE-2a) and ev16_rubric_judge_validity.py (EV-\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-14",
-            "dest": null,
-            "id": "EV14-WIRE-INVALIDATE-1",
-            "kind": "ticked",
-            "sha": "d91421d1e308ba97036869464e37e855d4d68f78",
-            "text": "[non-inference] Wire the already-built EV-14b 3-state resolution-band gate (PASS/INCONCLUSIVE_BA\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -1324,7 +1333,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-15",
+      "last_advanced": "2026-12-17",
       "open": 22,
       "owner_index": "research-evaluation-index.md",
       "prune": {
@@ -1346,22 +1355,22 @@
       "closed_in_file": 88,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 5,
-        "churn_7d": 18,
+        "churn_48h": 6,
+        "churn_7d": 19,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 18,
+          "ticked": 19,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
-        "closed_7d": 18,
+        "closed_48h": 6,
+        "closed_7d": 19,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 3,
@@ -1369,6 +1378,15 @@
         "open_followup_backed": 56,
         "open_intake_backed": 12,
         "recent_churns": [
+          {
+            "date": "2026-12-17",
+            "dest": null,
+            "id": "HARNESS-DIAG-RAS-AND-NANOCODE-CI-1",
+            "kind": "ticked",
+            "sha": "541e9cc0e78a94fd1557ded84df05a88e8ea6fa9",
+            "text": "[non-inference] Fold `2612.26833` routing/adherence/scope (RAS) conditions into the zero-GPU `HA\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-16",
             "dest": null,
@@ -1431,15 +1449,6 @@
             "sha": "4b05e7b7c0dc7b81727e7979f04126bb0792dcab",
             "text": "CM-COMPACT \u2014 compact code-mode prompt A/B (intake-2789). [non-inference] Step 1 (no inference): \u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-13",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "a2ce2338a21aea07382aacc9c41092bd622d0f02",
-            "text": "PREFIX-GROUP-POLICY \u2014 default-off flag dispatch_prefix_grouping [inference] in the fan-out/deleg\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -1497,7 +1506,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-16",
+      "last_advanced": "2026-12-17",
       "needs_owner": 1,
       "open": 67,
       "owner_index": "user-facing-harness-index.md",
@@ -2556,22 +2565,22 @@
       "closed_in_file": 27,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 4,
+        "churn_48h": 3,
+        "churn_7d": 5,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 5,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 4,
+        "closed_48h": 3,
+        "closed_7d": 5,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 3,
@@ -2579,6 +2588,15 @@
         "open_followup_backed": 35,
         "open_intake_backed": 11,
         "recent_churns": [
+          {
+            "date": "2026-12-17",
+            "dest": null,
+            "id": "SKILLBANK-ICSL-PRUNE-COUNTERS-1",
+            "kind": "ticked",
+            "sha": "541e9cc0e78a94fd1557ded84df05a88e8ea6fa9",
+            "text": "[non-inference] Add `ICSL`-style (`intake-4205`) `offered`, `picked`, and `reward` counters to `\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-15",
             "dest": null,
@@ -2677,7 +2695,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-15",
+      "last_advanced": "2026-12-17",
       "open": 46,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
