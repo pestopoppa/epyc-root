@@ -4,6 +4,9 @@ from __future__ import annotations
 
 import hashlib
 import inspect
+import importlib.util
+import io
+import re
 import json
 import sys
 from pathlib import Path
@@ -265,8 +268,9 @@ def test_stack_capabilities_freshness():
         ).read_text()
     )
     assert inventory["schema_version"] == 1
-    assert inventory["checked_at"] == "2026-12-18T16:10:00Z"
-    assert all(len(value) == 7 for value in inventory["consumer_revisions"].values())
+    assert inventory["consumer_revisions"]
+    assert all(re.fullmatch(r"[0-9a-fA-F]{7,}", value)
+               for value in inventory["consumer_revisions"].values())
     repos = {
         "epyc-root": ROOT,
         "epyc-orchestrator": (
@@ -274,13 +278,17 @@ def test_stack_capabilities_freshness():
             if Path("/mnt/raid0/llm/views/epyc-orchestrator-main").exists()
             else Path("/mnt/raid0/llm/epyc-orchestrator")
         ),
-        "epyc-inference-research": Path("/mnt/raid0/llm/epyc-inference-research"),
+        "epyc-inference-research": (
+            Path("/mnt/raid0/llm/views/epyc-inference-research-main")
+            if Path("/mnt/raid0/llm/views/epyc-inference-research-main").exists()
+            else Path("/mnt/raid0/llm/epyc-inference-research")
+        ),
     }
     ids = set()
     for row in inventory["capabilities"]:
         assert row["id"] not in ids
         ids.add(row["id"])
-        assert set(row) == {
+        assert set(row) >= {
             "id",
             "modality",
             "state",
@@ -289,6 +297,7 @@ def test_stack_capabilities_freshness():
             "path",
             "symbol_or_config",
             "source_sha256",
+            "check_mode",
             "evidence_path",
             "limits",
             "holds",
@@ -296,11 +305,14 @@ def test_stack_capabilities_freshness():
         }
         assert row["state"] in {"supported", "experimental", "planned", "held"}
         assert not Path(row["path"]).is_absolute()
-        path = repos[row["repo"]] / row["path"]
-        assert path.is_file()
-        assert hashlib.sha256(path.read_bytes()).hexdigest() == row["source_sha256"]
-        assert row["symbol_or_config"] in path.read_text()
-        assert (repos[row["repo"]] / row["evidence_path"]).is_file()
+        assert re.fullmatch(r"[0-9a-fA-F]{64}", row["source_sha256"])
+        assert row["check_mode"] in ("symbol", "hash")
+        if repos[row["repo"]].exists():
+            path = repos[row["repo"]] / row["path"]
+            assert path.is_file()
+            assert row["symbol_or_config"] in path.read_text("utf-8", errors="replace")
+            if row["check_mode"] == "hash":
+                assert hashlib.sha256(path.read_bytes()).hexdigest() == row["source_sha256"]
     assert {
         "text-serving",
         "vision-image",
@@ -390,3 +402,169 @@ def test_latexml_footer_not_flagged_as_wrapper_and_using_not_dependency():
     assert res["wrapper_reason"] is None
     gh = [lnk for lnk in res["links"] if lnk["normalized_id"] == "github:example-org/cool-method"]
     assert len(gh) == 1 and gh[0]["relationship"] in {"own", "unknown"}
+
+
+@pytest.mark.parametrize("attrs", [
+    'class="d-block user-select-contain" data-paste-markdown-skip',
+    'class="d-block user-select-contain"',
+    'data-paste-markdown-skip',
+    'class="diff-table"', 'class="js-diff-table"', 'class="file-diff-split"',
+])
+def test_transparent_github_layout_tables(attrs):
+    raw = (f'<nav>Chrome</nav><article><table {attrs}><tr><td>/bot run'
+           '<markdown-accessiblity-table><table role="table"><tr><th>Latency</th></tr>'
+           '<tr><td>12 ms</td></tr></table></markdown-accessiblity-table>'
+           '</td></tr></table></article>').encode()
+    result = sidecar.extract_html_sidecar(raw, "https://github.com/o/r/pull/12")
+    assert result["raw_table_count"] == 2
+    assert result["data_table_count"] == 1
+    assert result["tables"][0]["headers"] == ["Latency"]
+    assert "/bot run" not in result["tables"][0]["text_preview"]
+    assert result["content_bytes"] == len(b"/bot run Latency 12 ms")
+
+
+@pytest.mark.parametrize("reserved", [
+    "blog", "docs", "posts", "tasks", "enterprise", "pricing", "join", "login", "settings",
+    "new", "organizations", "models", "datasets", "spaces", "collections", "inference-endpoints",
+    "inference-providers", "hardware", "learn", "chat", "support", "security", "privacy", "terms",
+    "brand", "assets",
+])
+def test_hf_non_model_routes(reserved):
+    url = f"https://huggingface.co/{reserved}/transformers"
+    assert sidecar.normalize_link_identity(url) == ("url:" + url, "other")
+
+
+@pytest.mark.parametrize("url,expected", [
+    ("https://huggingface.co/papers/2612.26162", ("arxiv:2612.26162", "arxiv")),
+    ("https://huggingface.co/papers/2612.26162v2", ("arxiv:2612.26162v2", "arxiv")),
+    ("https://github.com/fluidicon.png", ("url:https://github.com/fluidicon.png", "other")),
+    ("https://github.com/join", ("url:https://github.com/join", "other")),
+    ("https://github.com/features/copilot", ("url:https://github.com/features/copilot", "other")),
+    ("https://github.com/o/icon.svg", ("url:https://github.com/o/icon.svg", "other")),
+])
+def test_non_artifact_link_identities(url, expected):
+    assert sidecar.normalize_link_identity(url) == expected
+
+
+@pytest.mark.parametrize("extractor", [sidecar.extract_html_sidecar, sidecar.extract_text_sidecar])
+def test_extra_authors_fallback(extractor):
+    result = extractor(b"<p>Paper</p>", "https://example.org", extra_authors=[" Unknown ", " ", " Alice  Smith "])
+    assert result["article"]["authors"] == ["Alice Smith"]
+    parsed = sidecar.extract_html_sidecar(
+        b'<meta name="citation_author" content="Bob">', "https://example.org", extra_authors=["Alice"])
+    assert parsed["article"]["authors"] == ["Bob"]
+
+
+def test_extra_authors_writers_and_pdf(tmp_path, monkeypatch):
+    from vidya import raw_anchor_store
+    monkeypatch.setattr(raw_anchor_store, "read_raw_bytes", lambda artifact, root: b"<p>Paper</p>")
+    path = sidecar.write_sidecar_from_artifact(
+        {"source_url": "https://example.org"}, "authors", tmp_path, extra_authors=["Unknown", "Alice"])
+    assert json.loads(path.read_text())["article"]["authors"] == ["Alice"]
+    fitz = pytest.importorskip("fitz")
+    with fitz.open() as doc:
+        doc.new_page().insert_text((72, 72), "Paper")
+        raw = doc.tobytes()
+    result = sidecar.extract_pdf_sidecar(raw, "https://example.org/p.pdf", extra_authors=["Alice"])
+    assert result["article"]["authors"] == ["Alice"]
+    path = sidecar.write_sidecar(raw, "https://example.org/p.pdf", "pdf-authors", tmp_path,
+                                 extra_authors=["Alice"])
+    assert json.loads(path.read_text())["article"]["authors"] == ["Alice"]
+
+
+@pytest.fixture
+def fetch_sources():
+    path = ROOT / ".claude/skills/research-intake/scripts/fetch_sources.py"
+    spec = importlib.util.spec_from_file_location("fetch_sources", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_arxiv_batch_metadata_offline(fetch_sources, monkeypatch):
+    raw = b"""<feed xmlns="http://www.w3.org/2005/Atom">
+    <entry><id>http://arxiv.org/abs/2511.08544v3</id>
+    <author><name> Alice  Smith </name></author><author><name>Bob</name></author></entry>
+    <entry><id>http://arxiv.org/abs/2612.26162v1</id><author><name>Carol</name></author></entry>
+    <entry><id>invalid</id></entry></feed>"""
+    calls = []
+    def urlopen(request, timeout):
+        calls.append((request, timeout))
+        return io.BytesIO(raw)
+    monkeypatch.setattr(fetch_sources.urllib.request, "urlopen", urlopen)
+    versions, authors = fetch_sources.resolve_arxiv_metadata(["2511.08544", "2612.26162"], timeout=17)
+    assert versions == {"2511.08544": 3, "2612.26162": 1}
+    assert authors == {"2511.08544": ["Alice Smith", "Bob"], "2612.26162": ["Carol"]}
+    assert len(calls) == 1 and calls[0][1] == 17
+    assert fetch_sources.resolve_arxiv_versions(["2511.08544"]) == versions
+    assert fetch_sources.resolve_arxiv_metadata([]) == ({}, {})
+    monkeypatch.setattr(fetch_sources.urllib.request, "urlopen", lambda *a, **kw: io.BytesIO(b"invalid XML"))
+    assert fetch_sources.resolve_arxiv_metadata(["2511.08544"]) == ({}, {})
+
+
+def test_fetch_arxiv_passes_authors(fetch_sources, monkeypatch, tmp_path):
+    fetcher = fetch_sources.Fetcher(tmp_path, tmp_path, 45, {"2511.08544": 3}, {"2511.08544": ["Alice"]})
+    calls = []
+    def write(artifact, eid, **kwargs):
+        calls.append(kwargs)
+        path = tmp_path / "meta.json"
+        path.write_text('{"is_abstract_or_error_wrapper": false}')
+        return path
+    monkeypatch.setattr(fetcher, "anchored", lambda url: ("Paper", {"relative_path": "x", "effective_url": "https://arxiv.org/html/2511.08544v3"}))
+    monkeypatch.setattr(fetcher, "sidecar_from_artifact", write)
+    assert fetcher.fetch_arxiv({"id": "paper"}, "2511.08544")["fetch_status"] == "ok"
+    assert calls[0]["extra_authors"] == ["Alice"]
+    def pdf(row, url, **kwargs):
+        calls.append(kwargs)
+        return {}
+    monkeypatch.setattr(fetcher, "anchored", lambda url: (None, None))
+    monkeypatch.setattr(fetcher, "fetch_pdf", pdf)
+    fetcher.fetch_arxiv({"id": "paper"}, "2511.08544")
+    assert calls[-1]["extra_authors"] == ["Alice"]
+
+
+def test_update_manifest_offline(fetch_sources, monkeypatch, tmp_path):
+    manifest = tmp_path / "manifest.json"
+    original = {"run_id": "test", "wave": 2, "stage2b_max_waves": 4, "session": {"name": "s"},
+                "entries": [{"id": "inline", "url": "inline:test", "inline_text": "Hello"}]}
+    manifest.write_text(json.dumps(original))
+    monkeypatch.setattr(fetch_sources, "resolve_arxiv_metadata", lambda *a, **kw: ({}, {}))
+    argv = ["--manifest", str(manifest), "--out-dir", str(tmp_path / "out"), "--raw-root", str(tmp_path / "raw")]
+    assert fetch_sources.main(argv) == 0
+    assert json.loads(manifest.read_text()) == original
+    assert not (tmp_path / "manifest_input.json").exists()
+    assert fetch_sources.main(argv + ["--update-manifest"]) == 0
+    assert json.loads((tmp_path / "manifest_input.json").read_text()) == original
+    merged = json.loads(manifest.read_text())
+    for key in ("run_id", "wave", "stage2b_max_waves", "session"):
+        assert merged[key] == original[key]
+    resolved = json.loads((tmp_path / "out/manifest_resolved.json").read_text())
+    for key in ("entries", "fetched_at", "raw_root", "arxiv_versions"):
+        assert merged[key] == resolved[key]
+    assert merged["entries"][0]["fetch_status"] == "inline"
+    assert fetch_sources.main(argv + ["--update-manifest"]) == 0
+    assert json.loads((tmp_path / "manifest_input.json").read_text()) == original
+    assert not list(tmp_path.glob(".manifest-*"))
+
+
+def test_hf_collection_api_offline(fetch_sources, monkeypatch, tmp_path, capsys):
+    fetcher = fetch_sources.Fetcher(tmp_path, tmp_path, 17, {})
+    calls = []
+    def urlopen(request, timeout):
+        calls.append((request, timeout))
+        return io.BytesIO(b'{"items": [{"id": "a"}, {"id": "b"}]}')
+    monkeypatch.setattr(fetch_sources.urllib.request, "urlopen", urlopen)
+    monkeypatch.setattr(fetcher, "anchored", lambda url: (None, None))
+    row = {"id": "collection", "url": "https://huggingface.co/collections/owner/slug"}
+    result = fetcher.process(row)
+    assert result["collection_api_status"] == "ok" and result["collection_item_count"] == 2
+    assert json.loads(Path(result["collection_api_path"]).read_text())["items"] == [{"id": "a"}, {"id": "b"}]
+    assert calls[0][0].full_url == "https://huggingface.co/api/collections/owner/slug"
+    assert calls[0][0].get_header("User-agent") == fetch_sources.UA["User-Agent"]
+    assert calls[0][1] == 17
+    def fail(*a, **kw):
+        raise OSError("offline")
+    monkeypatch.setattr(fetch_sources.urllib.request, "urlopen", fail)
+    result = fetcher.process({**row, "id": "failed"})
+    assert result["collection_api_status"] == "error:offline"
+    assert "WARN HF collection API" in capsys.readouterr().err

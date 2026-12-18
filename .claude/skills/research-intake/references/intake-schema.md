@@ -412,3 +412,27 @@ static review, and preflight are not application success. Any write lease is an
 adapter/replay wrapper; do not modify the default `Ledger` or fold implementation.
 No global ingestion, automatic prose classification, or new grader/trust policy.
 
+
+## Stage-2 quality fields (`stage2-quality/v1`, added 2026-12-18)
+
+Enforced by `scripts/audit_stage2_quality.py`. The worker-side brief is in `stage2-worker-contract.md`.
+
+**`source_type`** must be in `SOURCE_TYPES = {"paper", "blog", "repo"}` (`validate_intake.py`). When
+merging into the index, PRs, code, model cards, datasets and HF collections map to `repo`.
+
+**Custody vs read depth.** `anchored` custody means the raw source is in `raw_anchor_store` and quotes
+can earn an `anchor_mark`, so the entry can be promoted to `dive-verified`. `retained_pdf_unanchored`
+means `raw_anchor_store` rejected `application/pdf`. Such a source may be read FULL from its retained
+text, but it stays `stage1-unverified` and no numeric proof is promoted (`UNVERIFIED_PROMOTION`).
+
+**`expansion_decisions` row** — one per unseen own/unknown GitHub/HF link of an eligible entry:
+
+| Field | Type | Rule |
+|-------|------|------|
+| `from_entry` | string | Entry whose sidecar surfaced the link |
+| `candidate` / `normalized_id` | string | URL, normalized (`github:org/repo`, `hf:<kind>:org/name`) |
+| `relationship` | enum | `own` or `unknown` (from the sidecar) |
+| `discovered_wave` | int | `0` initial Stage 2, `1..4` Stage-2b waves |
+| `decision` | enum | `expand` (needs `target_wave` int or `target_entry`) or `skip` |
+| `skip_reason` | enum | `already_expanded`, `baseline_or_dependency`, `duplicate_alias`, `unavailable`, `outside_authorized_scope`, `wave_cap_reached` (needs waiver), `concrete_technical_nontransfer` |
+| `predicate` / `expected` / `recheck_condition` / `evidence_locator` | string | Required for `skip` |

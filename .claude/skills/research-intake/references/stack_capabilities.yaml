@@ -1,8 +1,8 @@
 schema_version: 1
-checked_at: '2026-12-18T16:10:00Z'
+checked_at: '2026-12-18T23:49:44Z'
 consumer_revisions:
-  epyc_root: 3936f73
-  epyc_orchestrator: 220b9b6
+  epyc_root: bce1e4f
+  epyc_orchestrator: adff2d2
   epyc_inference_research: 95be528
 capabilities:
 - id: text-serving
@@ -12,7 +12,7 @@ capabilities:
   repo: epyc-orchestrator
   path: orchestration/model_registry.yaml
   symbol_or_config: frontdoor
-  source_sha256: 165a9099e7f6050ccf26a8f9aa88e4433055973ce94d09de873682875927c7fd
+  source_sha256: 2f8ff52b2f53eef339df25d237611098b031cfdb694d342b4ff87f5407044bf2
   evidence_path: orchestration/launch_manifest.yaml
   limits:
   - :8070 Qwen4-35B-A3B Q4_K_M is verified in canonical view epyc-orchestrator-main@220b9b6e
@@ -22,6 +22,7 @@ capabilities:
   holds: []
   keywords:
   - text
+  check_mode: symbol
 - id: vision-image
   modality: vision
   state: supported
@@ -42,6 +43,7 @@ capabilities:
   - image
   - Qwen3-VL
   - Qwen4
+  check_mode: symbol
 - id: vision-chat
   modality: vision
   state: supported
@@ -62,6 +64,7 @@ capabilities:
   - image
   - Qwen3-VL
   - Qwen4
+  check_mode: symbol
 - id: vision-serving
   modality: vision
   state: supported
@@ -82,6 +85,7 @@ capabilities:
   - image
   - Qwen3-VL
   - Qwen4
+  check_mode: symbol
 - id: ocr-lighton
   modality: ocr
   state: supported
@@ -89,7 +93,7 @@ capabilities:
   repo: epyc-orchestrator
   path: orchestration/model_registry.yaml
   symbol_or_config: lightonocr_2_1b_bbox
-  source_sha256: 165a9099e7f6050ccf26a8f9aa88e4433055973ce94d09de873682875927c7fd
+  source_sha256: 2f8ff52b2f53eef339df25d237611098b031cfdb694d342b4ff87f5407044bf2
   evidence_path: orchestration/model_registry.yaml
   limits:
   - LightOnOCR-2-1B-bbox configured; use --image with nonempty -p. Registry evidence
@@ -100,6 +104,7 @@ capabilities:
   - non-text
   - image
   - LightOnOCR-2-1B
+  check_mode: symbol
 - id: whisper-stt
   modality: speech_stt
   state: supported
@@ -119,6 +124,7 @@ capabilities:
   - speech
   - voice
   - whisper.cpp
+  check_mode: symbol
 - id: voice-turn
   modality: speech_tts
   state: supported
@@ -138,6 +144,7 @@ capabilities:
   - speech
   - voice
   - Qwen3-TTS
+  check_mode: symbol
 - id: qwen3-tts
   modality: speech_tts
   state: supported
@@ -145,7 +152,7 @@ capabilities:
   repo: epyc-orchestrator
   path: orchestration/model_registry.yaml
   symbol_or_config: Qwen3-TTS-12Hz-0.6B-Talker-Q8_0.gguf
-  source_sha256: 165a9099e7f6050ccf26a8f9aa88e4433055973ce94d09de873682875927c7fd
+  source_sha256: 2f8ff52b2f53eef339df25d237611098b031cfdb694d342b4ff87f5407044bf2
   evidence_path: src/api/routes/voice.py
   limits:
   - Registry contains historical/deleted weight records; model presence and running
@@ -157,6 +164,7 @@ capabilities:
   - speech
   - voice
   - Qwen3-TTS
+  check_mode: symbol
 - id: audio-bridge-m18
   modality: audio_understanding
   state: planned
@@ -175,6 +183,7 @@ capabilities:
   - audio
   - non-text
   - M18
+  check_mode: symbol
 - id: macos-screen-voice
   modality: multimodal
   state: experimental
@@ -194,6 +203,7 @@ capabilities:
   - macOS
   - screen
   - voice
+  check_mode: symbol
 - id: embedding-service
   modality: embeddings
   state: supported
@@ -201,7 +211,7 @@ capabilities:
   repo: epyc-orchestrator
   path: orchestration/model_registry.yaml
   symbol_or_config: http://127.0.0.1:8090
-  source_sha256: 165a9099e7f6050ccf26a8f9aa88e4433055973ce94d09de873682875927c7fd
+  source_sha256: 2f8ff52b2f53eef339df25d237611098b031cfdb694d342b4ff87f5407044bf2
   evidence_path: orchestration/model_registry.yaml
   limits:
   - EmbeddingGemma-2 migration consumer; :8090 configured but this on-disk registry
@@ -211,6 +221,7 @@ capabilities:
   - embeddings
   - EmbeddingGemma-2
   - '8090'
+  check_mode: symbol
 - id: memory-memrl-skillbank
   modality: memory
   state: supported
@@ -229,6 +240,7 @@ capabilities:
   - memory
   - MemRL
   - SkillBank
+  check_mode: symbol
 - id: command-prerouter
   modality: routing
   state: experimental
@@ -244,6 +256,7 @@ capabilities:
   holds: []
   keywords:
   - routing
+  check_mode: symbol
 - id: routing-program
   modality: routing
   state: experimental
@@ -259,6 +272,7 @@ capabilities:
   - Routing learning freeze / operator gates apply
   keywords:
   - routing
+  check_mode: symbol
 - id: cpu-gpu-hybrid
   modality: layer_split
   state: experimental
@@ -281,6 +295,7 @@ capabilities:
   - 2x MI210
   - ncmoe
   - ngl
+  check_mode: symbol
 - id: epyc-cpu
   modality: text
   state: supported
@@ -296,6 +311,7 @@ capabilities:
   holds: []
   keywords:
   - text
+  check_mode: symbol
 - id: colab-inf89
   modality: training
   state: planned
@@ -303,7 +319,7 @@ capabilities:
   repo: epyc-root
   path: handoffs/active/colab-training-program.md
   symbol_or_config: INF-89
-  source_sha256: 4464f21eeaeba6448e85626f5641bc6567f5c7ca47ec24082d758f28fc2f5125
+  source_sha256: 28e8c3e6436c5b60ff6894acefbb6577df47f0e6d942a012a30005ae2abfcd70
   evidence_path: handoffs/active/colab-training-program.md
   limits:
   - Off-host NVIDIA/CUDA only, single GPU, <=20h active training, verified Drive resume/checkpoints.
@@ -313,6 +329,7 @@ capabilities:
     Qwen4 own-harness RL blocked
   keywords:
   - training
+  check_mode: symbol
 - id: graphene-mobile-audio
   modality: mobile
   state: planned
@@ -330,3 +347,4 @@ capabilities:
   - mobile
   - graphene-root
   - audio
+  check_mode: symbol

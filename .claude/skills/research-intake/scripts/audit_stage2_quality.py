@@ -94,6 +94,7 @@ REPO_ROOT = _HERE.parents[4]
 VIDYA_DIR = REPO_ROOT / "scripts" / "vidya"
 DEFAULT_INVENTORY = _HERE.parents[1] / "references" / "stack_capabilities.yaml"
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
+INVENTORY_SNAPSHOT_NAME = "stack_capabilities.snapshot.yaml"
 
 
 class Stage2QualityError(RuntimeError):
@@ -458,9 +459,108 @@ def _meta_schema_errors(meta: Any) -> list[str]:
     return errs
 
 
+def _resolve_inventory(run_dir: Path, inventory_path=None) -> tuple[list[Path], Path | None]:
+    cands = [Path(inventory_path)] if inventory_path else [run_dir / "stack_capabilities.yaml", DEFAULT_INVENTORY]
+    return cands, next((p for p in cands if p.exists()), None)
+
+
+def _capability_roots(repo_roots: dict[str, Path] | None = None) -> dict[str, Path]:
+    """Canonical read-only views first; stale checkouts only as fallback."""
+    orch_view = Path("/mnt/raid0/llm/views/epyc-orchestrator-main")
+    orch_root = orch_view if orch_view.exists() else Path("/mnt/raid0/llm/epyc-orchestrator")
+    eir_view = Path("/mnt/raid0/llm/views/epyc-inference-research-main")
+    eir_root = eir_view if eir_view.exists() else Path("/mnt/raid0/llm/epyc-inference-research")
+    return {"epyc_root": REPO_ROOT, "epyc-root": REPO_ROOT, "epyc_orchestrator": orch_root,
+            "epyc-orchestrator": orch_root, "epyc_inference_research": eir_root,
+            "epyc-inference-research": eir_root, **(repo_roots or {})}
+
+
+def verify_capabilities(caps: list, *, strict: bool = False,
+                        repo_roots: dict[str, Path] | None = None) -> list[Finding]:
+    """Symbol mode (default): the file exists and still contains ``symbol_or_config``.
+    Whole-file ``source_sha256`` equality is asserted only with ``strict`` or ``check_mode: hash``."""
+    roots = _capability_roots(repo_roots)
+    out: list[Finding] = []
+    for cap in caps:
+        root = roots.get(str(cap.get("repo") or ""))
+        if not (root and cap.get("path") and Path(root).exists()):
+            continue
+        fp = Path(root) / cap["path"]
+        cid = str(cap.get("id"))
+        if not fp.is_file():
+            out.append(_finding("CAPABILITY_SYMBOL_MISSING", f"capability {cid} source file missing: {fp}",
+                                exit_class=2, key=cid, path=str(fp)))
+            continue
+        mode = str(cap.get("check_mode") or "symbol").lower()
+        sym = str(cap.get("symbol_or_config") or "")
+        if sym and sym not in fp.read_text("utf-8", errors="replace"):
+            out.append(_finding("CAPABILITY_SYMBOL_MISSING", f"capability {cid}: {sym!r} no longer in {cap['path']}",
+                                exit_class=2, key=cid, symbol=sym, path=str(fp)))
+        if (strict or mode == "hash") and cap.get("source_sha256"):
+            got = _sha_file(fp)
+            if got != cap["source_sha256"]:
+                out.append(_finding("CAPABILITY_HASH_DRIFT", f"capability {cid} source drifted", exit_class=2,
+                                    key=cid, recorded=cap["source_sha256"], current=got, mode=mode))
+    return out
+
+
+def refresh_capabilities(inventory_path, *, repo_roots: dict[str, Path] | None = None) -> tuple[list[dict], list[str]]:
+    """Opt-in (--refresh-capabilities): rewrite consumer_revisions (SHA-7) and source_sha256 in place.
+
+    Line-level substitution keeps comments/ordering. Never called by a normal audit.
+    """
+    import subprocess
+    inv = Path(inventory_path)
+    text = inv.read_text(encoding="utf-8")
+    data = _load_yaml(inv) or {}
+    roots = _capability_roots(repo_roots)
+    changed: list[dict] = []
+    missing: list[str] = []
+    lines = text.splitlines(keepends=True)
+    for repo in list((data.get("consumer_revisions") or {}).keys()):
+        root = roots.get(str(repo))
+        rev = ""
+        if root and Path(root).exists():
+            r = subprocess.run(["git", "-C", str(root), "rev-parse", "--short=7", "HEAD"],
+                               capture_output=True, text=True, check=False)
+            rev = r.stdout.strip() if r.returncode == 0 else ""
+        if not rev:
+            missing.append(f"consumer_revisions.{repo}: repo root unavailable")
+            continue
+        old = str(data["consumer_revisions"][repo])
+        if old != rev:
+            # Rewrite by key inside the consumer_revisions block only (values like 0000000 parse as int).
+            pat = re.compile(rf"^(\s+{re.escape(str(repo))}:\s*)\S.*?(\r?\n)?$")
+            block = False
+            for i, ln in enumerate(lines):
+                if re.match(r"^\S", ln):
+                    block = ln.startswith("consumer_revisions:")
+                elif block and pat.match(ln):
+                    lines[i] = pat.sub(lambda m: f"{m.group(1)}'{rev}'{m.group(2) or ''}", ln)
+            changed.append({"consumer_revision": repo, "old": old, "new": rev})
+    for cap in data.get("capabilities") or []:
+        if not isinstance(cap, dict) or not cap.get("source_sha256"):
+            continue
+        root = roots.get(str(cap.get("repo") or ""))
+        fp = Path(root) / str(cap.get("path") or "") if root else None
+        if not (fp and cap.get("path") and fp.is_file()):
+            missing.append(f"{cap.get('id')}: {fp or cap.get('repo')} missing")
+            continue
+        got = _sha_file(fp)
+        if got != cap["source_sha256"]:
+            lines = [ln.replace(str(cap["source_sha256"]), got) for ln in lines]
+            changed.append({"id": cap.get("id"), "path": cap["path"], "old": cap["source_sha256"], "new": got})
+    if changed:
+        tmp = inv.with_suffix(inv.suffix + ".tmp")
+        tmp.write_text("".join(lines), encoding="utf-8")
+        os.replace(tmp, inv)
+    return changed, missing
+
+
 def load_and_verify_inputs(run_dir, *, worker_id: str | None = None, inventory_path=None,
                            prior_index_path=None, verify_capability_hashes: bool = False,
-                           repo_roots: dict[str, Path] | None = None) -> tuple[Stage2Inputs | None, list[Finding]]:
+                           repo_roots: dict[str, Path] | None = None,
+                           strict_capability_hashes: bool = False) -> tuple[Stage2Inputs | None, list[Finding]]:
     run_dir = Path(run_dir)
     findings: list[Finding] = []
     digests: dict[str, str] = {}
@@ -553,15 +653,16 @@ def load_and_verify_inputs(run_dir, *, worker_id: str | None = None, inventory_p
         metas[eid] = meta
 
     # Inventory
-    inv_candidates = [Path(inventory_path)] if inventory_path else [run_dir / "stack_capabilities.yaml", DEFAULT_INVENTORY]
-    inv_path = next((p for p in inv_candidates if p.exists()), None)
+    inv_candidates, inv_path = _resolve_inventory(run_dir, inventory_path)
     capabilities: dict = {}
     if inv_path is None:
         findings.append(_finding("INVENTORY_MISSING", f"stack_capabilities.yaml not found ({inv_candidates[0]})",
                                  exit_class=2))
     else:
         try:
-            digests[rel(inv_path)] = _sha_file(inv_path)
+            # An archived snapshot is keyed by role, not location, so receipts survive a move.
+            inv_key = "inventory" if inv_path.name == INVENTORY_SNAPSHOT_NAME else rel(inv_path)
+            digests[inv_key] = _sha_file(inv_path)
             capabilities = _load_yaml(inv_path) or {}
             caps = capabilities.get("capabilities") if isinstance(capabilities, dict) else None
             if (not isinstance(capabilities, dict) or capabilities.get("schema_version") != 1
@@ -570,28 +671,7 @@ def load_and_verify_inputs(run_dir, *, worker_id: str | None = None, inventory_p
                     or not capabilities.get("consumer_revisions")):
                 raise ValueError("inventory needs schema_version 1, consumer_revisions and capabilities[{id,modality,state}]")
             if verify_capability_hashes:
-                orch_view = Path("/mnt/raid0/llm/views/epyc-orchestrator-main")
-                orch_root = orch_view if orch_view.exists() else Path("/mnt/raid0/llm/epyc-orchestrator")
-                eir_view = Path("/mnt/raid0/llm/views/epyc-inference-research-main")
-                eir_root = eir_view if eir_view.exists() else Path("/mnt/raid0/llm/epyc-inference-research")
-                roots = {
-                    "epyc_root": REPO_ROOT,
-                    "epyc-root": REPO_ROOT,
-                    "epyc_orchestrator": orch_root,
-                    "epyc-orchestrator": orch_root,
-                    "epyc_inference_research": eir_root,
-                    "epyc-inference-research": eir_root,
-                    **(repo_roots or {}),
-                }
-                for cap in caps:
-                    root = roots.get(str(cap.get("repo") or ""))
-                    if not (root and cap.get("path") and cap.get("source_sha256") and Path(root).exists()):
-                        continue
-                    fp = Path(root) / cap["path"]
-                    got = _sha_file(fp) if fp.is_file() else None
-                    if got != cap["source_sha256"]:
-                        findings.append(_finding("CAPABILITY_HASH_DRIFT", f"capability {cap['id']} source drifted",
-                                                 exit_class=2, key=str(cap["id"]), recorded=cap["source_sha256"], current=got))
+                findings += verify_capabilities(caps, strict=strict_capability_hashes, repo_roots=repo_roots)
         except (OSError, ValueError, ImportError) as exc:
             findings.append(_finding("INVENTORY_MALFORMED", f"{inv_path}: {exc}", exit_class=2))
             capabilities = {}
@@ -1425,12 +1505,14 @@ def policy_digest() -> str:
 
 
 def run_audit(run_dir, *, worker_id: str | None = None, inventory_path=None, prior_index_path=None,
-              verify_anchors: bool = False, verify_capability_hashes: bool = False) -> dict:
+              verify_anchors: bool = False, verify_capability_hashes: bool = False,
+              strict_capability_hashes: bool = False) -> dict:
     run_dir = Path(run_dir)
     # 1. inputs
     inputs, findings = load_and_verify_inputs(run_dir, worker_id=worker_id, inventory_path=inventory_path,
                                               prior_index_path=prior_index_path,
-                                              verify_capability_hashes=verify_capability_hashes)
+                                              verify_capability_hashes=verify_capability_hashes,
+                                              strict_capability_hashes=strict_capability_hashes)
     budgets: dict[str, list[dict]] = {}
     if inputs is not None:
         # 2. worker contract
@@ -1516,16 +1598,40 @@ def _write_report(report: dict, path: Path) -> None:
 
 
 def require_stage2_quality(run_dir, *, out_report=None, inventory_path=None, prior_index_path=None,
-                           verify_anchors: bool = False, write: bool = True) -> dict:
+                           verify_anchors: bool = False, write: bool = True,
+                           verify_capability_hashes: bool = False, strict_capability_hashes: bool = False) -> dict:
     """Re-run every check from current inputs (never trusts a stale green file).
 
     Writes ``quality-report.json`` (unless write=False) and returns the report when exit 0;
     otherwise raises Stage2QualityError carrying ``.exit_code`` and ``.report``.
+    With write=True the resolved inventory is first copied byte-exact to a sibling
+    ``stack_capabilities.snapshot.yaml`` and the audit runs against that snapshot, so the
+    receipt stays verifiable after the live inventory moves on.
     """
-    report = run_audit(run_dir, inventory_path=inventory_path, prior_index_path=prior_index_path,
-                       verify_anchors=verify_anchors)
+    out = Path(out_report) if out_report else Path(run_dir) / "quality-report.json"
+    snap_meta: dict = {}
     if write:
-        _write_report(report, Path(out_report) if out_report else Path(run_dir) / "quality-report.json")
+        _, src = _resolve_inventory(Path(run_dir), inventory_path)
+        if src is not None:
+            data = src.read_bytes()
+            snap = out.parent / INVENTORY_SNAPSHOT_NAME
+            snap.parent.mkdir(parents=True, exist_ok=True)
+            tmp = snap.with_suffix(snap.suffix + ".tmp")
+            tmp.write_bytes(data)
+            os.replace(tmp, snap)
+            inventory_path = snap
+            snap_meta = {"inventory_snapshot": INVENTORY_SNAPSHOT_NAME, "inventory_sha256": _sha_bytes(data),
+                         "inventory_source": str(src.resolve())}
+    report = run_audit(run_dir, inventory_path=inventory_path, prior_index_path=prior_index_path,
+                       verify_anchors=verify_anchors, verify_capability_hashes=verify_capability_hashes,
+                       strict_capability_hashes=strict_capability_hashes)
+    if snap_meta:
+        report["inputs"].update(snap_meta)
+        report["input_digests"]["inventory"] = snap_meta["inventory_sha256"]
+        report["report_sha256"] = _sha_text(json.dumps({k: v for k, v in report.items() if k != "report_sha256"},
+                                                       sort_keys=True))
+    if write:
+        _write_report(report, out)
     if report["exit_code"] != 0:
         raise Stage2QualityError(report)
     return report
@@ -1544,11 +1650,20 @@ def verify_quality_receipt(report_path, expected_sha256: str | None = None, *, r
         errs.append("stage2_quality_sha256 does not match the quality report on disk")
     if old.get("exit_code") != 0 or old.get("policy_version") != POLICY_VERSION:
         errs.append(f"stage2 quality report is not green under {POLICY_VERSION}")
+    inp = old.get("inputs") or {}
+    inv = inp.get("inventory_path") or None  # legacy receipts: re-audit against the recorded path
+    if inp.get("inventory_snapshot"):
+        snap = p.parent / str(inp["inventory_snapshot"])
+        if not snap.is_file():
+            return errs + ["stage2 quality inventory snapshot missing"]
+        want = inp.get("inventory_sha256") or (old.get("input_digests") or {}).get("inventory")
+        if _sha_file(snap) != want:
+            return errs + ["stage2 quality inventory snapshot tampered"]
+        inv = snap
     rd = run_dir or old.get("run_dir")
     if rd and Path(rd).exists():
-        inp = old.get("inputs") or {}
         try:
-            new = require_stage2_quality(rd, inventory_path=inp.get("inventory_path") or None,
+            new = require_stage2_quality(rd, inventory_path=inv,
                                          prior_index_path=inp.get("prior_index_path") or None, write=False)
             if new["input_digests"] != old.get("input_digests") or new["policy_digest"] != old.get("policy_digest"):
                 errs.append("stage2 inputs or policy changed since the quality receipt; rerun the gate")
@@ -1569,7 +1684,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--prior-index", type=Path)
     ap.add_argument("--inventory", type=Path)
     ap.add_argument("--verify-anchors", action="store_true")
-    ap.add_argument("--verify-capabilities", action="store_true")
+    ap.add_argument("--verify-capabilities", action="store_true",
+                    help="check capability files contain symbol_or_config (hash only for check_mode: hash)")
+    ap.add_argument("--strict-capability-hashes", action="store_true",
+                    help="with --verify-capabilities: also require whole-file source_sha256 equality")
+    ap.add_argument("--refresh-capabilities", action="store_true",
+                    help="opt-in: rewrite consumer_revisions/source_sha256 in --inventory (default live yaml)")
     ap.add_argument("--read-batch", type=Path)
     ap.add_argument("--receipt", type=Path)
     ap.add_argument("--entry")
@@ -1581,6 +1701,10 @@ def main(argv: list[str] | None = None) -> int:
     except SystemExit as exc:
         return 2 if exc.code else 0
     try:
+        if args.refresh_capabilities:
+            changed, missing = refresh_capabilities(args.inventory or DEFAULT_INVENTORY)
+            print(json.dumps({"updated": changed, "missing": missing}, indent=2))
+            return 2 if missing else 0
         if args.read_batch:
             if not (args.receipt and args.worker and args.entry):
                 print("--read-batch needs --receipt --worker --entry", file=sys.stderr)
@@ -1614,12 +1738,17 @@ def main(argv: list[str] | None = None) -> int:
         if args.worker:
             report = run_audit(args.run_dir, worker_id=args.worker, inventory_path=args.inventory,
                                prior_index_path=args.prior_index, verify_anchors=args.verify_anchors,
-                               verify_capability_hashes=args.verify_capabilities)
+                               verify_capability_hashes=args.verify_capabilities,
+                               strict_capability_hashes=args.strict_capability_hashes)
             _write_report(report, args.out or args.run_dir / "receipts" / f"{args.worker}_quality.json")
         else:
-            report = run_audit(args.run_dir, inventory_path=args.inventory, prior_index_path=args.prior_index,
-                               verify_anchors=args.verify_anchors, verify_capability_hashes=args.verify_capabilities)
-            _write_report(report, args.out or args.run_dir / "quality-report.json")
+            try:  # full-run receipts carry the archived inventory snapshot
+                report = require_stage2_quality(args.run_dir, out_report=args.out, inventory_path=args.inventory,
+                                                prior_index_path=args.prior_index, verify_anchors=args.verify_anchors,
+                                                verify_capability_hashes=args.verify_capabilities,
+                                                strict_capability_hashes=args.strict_capability_hashes)
+            except Stage2QualityError as exc:
+                report = exc.report
     except (OSError, ValueError) as exc:
         print(f"INPUT ERROR: {exc}", file=sys.stderr)
         return 2

@@ -1818,6 +1818,42 @@ def _stage2_quality_errors(run_dir: Path | None = None, session: object = None) 
         report, session["stage2_quality_sha256"], run_dir=rd if rd and Path(rd).exists() else None)]
 
 
+def _sc76_audit_errors(session: object, session_path: Path | None = None) -> list[str]:
+    """Check a session-bound claim-grouped SC76 summary (run_sc76_audit.py). Legacy sessions untouched."""
+    if not isinstance(session, dict) or not any(k in session for k in ("sc76_audit_summary", "sc76_audit_sha256")):
+        return []
+    ref = session.get("sc76_audit_summary")
+    if not ref:
+        return ["session: sc76_audit_sha256 needs sc76_audit_summary"]
+    p = Path(ref) if Path(ref).is_absolute() else ROOT / ref
+    if not p.is_file() and session_path is not None:
+        p = Path(session_path).parent / ref
+    try:
+        data = p.read_bytes()
+        s = json.loads(data)
+    except (OSError, ValueError) as exc:
+        return [f"session: sc76 audit summary unreadable: {exc}"]
+    errs = []
+    if session.get("sc76_audit_sha256") and hashlib.sha256(data).hexdigest() != session["sc76_audit_sha256"]:
+        errs.append("session: sc76_audit_sha256 does not match the summary on disk")
+    if not isinstance(s, dict):
+        return errs + ["session: sc76 audit summary is not an object"]
+    counts = s.get("counts") if isinstance(s.get("counts"), dict) else {}
+    try:
+        total = int(s.get("total") or 0)
+        counted = sum(int(v) for v in counts.values())
+    except (TypeError, ValueError):
+        return errs + ["session: sc76 audit total/counts are not integers"]
+    if s.get("schema_version") != 1 or s.get("grouped_by") != ["entry", "claim_index"]:
+        errs.append("session: sc76 audit must be schema_version 1 grouped_by [entry, claim_index]")
+    if total <= 0 or counted != total or (isinstance(s.get("results"), list) and len(s["results"]) != total):
+        errs.append(f"session: sc76 audit incomplete (total={total}, counted={counted})")
+    if counts.get("not_entailed") != 0 or s.get("missing_keys"):
+        errs.append(f"session: sc76 audit has not_entailed={counts.get('not_entailed')} "
+                    f"missing_keys={len(s.get('missing_keys') or [])}")
+    return errs
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--plan-file", type=Path)
@@ -1933,6 +1969,7 @@ def main() -> int:
             errors.extend(validate_plan_payload(
                 session, args.plan_file, entries, valid_categories, ROOT))
             errors.extend(_stage2_quality_errors(session=session))
+            errors.extend(_sc76_audit_errors(session, args.session_file))
             if args.stage2_run is not None:
                 errors.extend(_stage2_quality_errors(run_dir=args.stage2_run))
         except (OSError, UnicodeError, ValueError) as exc:

@@ -300,3 +300,42 @@ and proposed reconciliation only in the plan; checkpoint them at approved Stage 
 across the sweep. One ("you can edit the handoffs (or better, make a new one...)") was read as
 authorization and a handoff was created mid-sweep, bypassing plan review. The operator's correction:
 *"in the future, when this happens, I simply want you to tack it on to your handoff amendment plan."*
+
+## Stage-2 quality and SC76 bindings (added 2026-12-18)
+
+These are optional fields. A session that has none of them is validated exactly as before.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `stage2_run_dir` | path | Stage-2 run dir (`manifest.json`, `meta/`, `stage2/`, `receipts/`) |
+| `stage2_quality_report` | path | `quality-report.json` (default `<stage2_run_dir>/quality-report.json`) |
+| `stage2_quality_sha256` | hex | Exact-byte SHA-256 of that report; `validate_intake.py` re-runs the gate and compares digests |
+| `sc76_audit_summary` | path | `sc76_audit_summary.json` from `scripts/run_sc76_audit.py` (repo-root relative, else session-file relative) |
+| `sc76_audit_sha256` | hex | Exact-byte SHA-256 of the summary |
+| `current_wave` | int | `0` = initial Stage 2, `1..4` = Stage-2b expansion waves |
+| `stage2b_max_waves` | int | Default `4`; only the operator raises it |
+
+**`stack_capabilities.snapshot.yaml`.** `require_stage2_quality()` writes a byte-exact copy of the
+inventory it audited next to `quality-report.json`. It also records `inputs.inventory_snapshot`,
+`inputs.inventory_sha256` and `input_digests.inventory`. Receipt verification re-audits against the
+snapshot, so later edits to the live `stack_capabilities.yaml` do not invalidate an archived receipt.
+
+Receipt verification fails if any of these is edited:
+
+- the snapshot itself;
+- the manifest;
+- worker outputs or receipts;
+- sidecars;
+- waivers;
+- expansion decisions.
+
+Legacy receipts that have no snapshot are still re-audited against their recorded `inventory_path`.
+
+**SC76 summary.** The summary must have:
+
+- `schema_version: 1`;
+- `grouped_by: ["entry", "claim_index"]`;
+- `total > 0`;
+- `counts.not_entailed == 0`;
+- empty `missing_keys`;
+- `sum(counts) == total`, and `len(results) == total` when results are present.

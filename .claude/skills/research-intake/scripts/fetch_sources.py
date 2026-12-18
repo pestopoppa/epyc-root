@@ -26,6 +26,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
@@ -59,24 +60,37 @@ def arxiv_base(url: str) -> str | None:
     return m.group(1) if m else None
 
 
-def resolve_arxiv_versions(bases: list[str], *, timeout: int = 45) -> dict[str, int]:
-    """One batch API call; returns {base: latest_version}. Missing keys are unresolved."""
+def resolve_arxiv_metadata(
+    bases: list[str], *, timeout: int = 45
+) -> tuple[dict[str, int], dict[str, list[str]]]:
+    """One batch API call; returns versions and authors by base. Missing keys are unresolved."""
     if not bases:
-        return {}
+        return {}, {}
     url = f"https://export.arxiv.org/api/query?id_list={','.join(sorted(set(bases)))}&max_results={len(set(bases)) + 5}"
     try:
         with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as resp:
             root = ET.fromstring(resp.read())
     except Exception as exc:  # noqa: BLE001 - every id stays unresolved
         print(f"WARN arXiv batch API failed ({exc}); all arXiv ids unresolved", file=sys.stderr)
-        return {}
+        return {}, {}
     ns = {"a": "http://www.w3.org/2005/Atom"}
     out: dict[str, int] = {}
+    authors: dict[str, list[str]] = {}
     for entry in root.findall("a:entry", ns):
         m = re.search(r"arxiv\.org/abs/(\d{4}\.\d{4,5})v(\d+)", entry.findtext("a:id", "", ns) or "")
         if m:
             out[m.group(1)] = int(m.group(2))
-    return out
+            authors[m.group(1)] = [
+                name for author in entry.findall("a:author", ns)
+                if (name := " ".join(author.findtext("a:name", "", ns).split()))
+                and name.lower() != "unknown"
+            ]
+    return out, authors
+
+
+def resolve_arxiv_versions(bases: list[str], *, timeout: int = 45) -> dict[str, int]:
+    """Backwards-compatible version-only view of the batch metadata response."""
+    return resolve_arxiv_metadata(bases, timeout=timeout)[0]
 
 
 def _get(url: str, timeout: int) -> bytes:
@@ -91,11 +105,13 @@ def _pdf_text(raw: bytes) -> str:
 
 
 class Fetcher:
-    def __init__(self, out_dir: Path, raw_root: Path, timeout: int, versions: dict[str, int]):
+    def __init__(self, out_dir: Path, raw_root: Path, timeout: int, versions: dict[str, int],
+                 authors: dict[str, list[str]] | None = None):
         self.out = out_dir
         self.raw_root = raw_root
         self.timeout = timeout
         self.versions = versions
+        self.authors = authors or {}
         self.ma, self.store, self.sidecar = _modules()
         for d in ("meta", "text", "raw", "extras"):
             (out_dir / d).mkdir(parents=True, exist_ok=True)
@@ -146,7 +162,7 @@ class Fetcher:
             return {**res, "fetch_status": "version_unresolved"}
         vid = f"{base}v{ver}"
         url = f"https://arxiv.org/abs/{vid}"
-        kw = dict(source_category="paper", version_resolution="resolved", arxiv_base=base, arxiv_version=ver)
+        kw = dict(extra_authors=self.authors.get(base), source_category="paper", version_resolution="resolved", arxiv_base=base, arxiv_version=ver)
         text, artifact = self.anchored(url)
         if artifact and text:
             meta = self.sidecar_from_artifact(artifact, row["id"], source_url=url, **kw)
@@ -226,7 +242,36 @@ class Fetcher:
         return {"text": text, "meta_path": str(meta), "raw_path": self.raw_path(artifact), "source_artifact": artifact,
                 "effective_url": artifact["effective_url"], "anchored": True, "extras": extras, "fetch_status": "ok"}
 
+    def fetch_hf_collection_api(self, eid: str, url: str) -> dict:
+        path = self.out / "extras" / f"{eid}__collection_api.json"
+        result = {"collection_api_path": str(path), "collection_item_count": 0}
+        try:
+            raw = _get("https://huggingface.co/api" + urlsplit(url).path.rstrip("/"), self.timeout)
+            payload = json.loads(raw)
+            count = len(payload.get("items", []))
+            path.write_bytes(raw)
+            result.update(collection_api_status="ok", collection_item_count=count)
+        except Exception as exc:  # noqa: BLE001 - supplementary API must not fail the fetch
+            result["collection_api_status"] = f"error:{exc}"
+            print(f"WARN HF collection API failed ({exc})", file=sys.stderr)
+        return result
+
     def fetch_hf(self, row: dict, url: str) -> dict:
+        if re.fullmatch(r"/collections/[^/]+/[^/]+/?", urlsplit(url).path):
+            collection = self.fetch_hf_collection_api(row["id"], url)
+            try:
+                text, artifact = self.anchored(url)
+                got = {"fetch_status": "miss"}
+                if artifact:
+                    meta = self.sidecar_from_artifact(artifact, row["id"], source_url=url)
+                    got = {"text": text, "meta_path": str(meta),
+                           "raw_path": self.raw_path(artifact), "source_artifact": artifact,
+                           "effective_url": artifact["effective_url"], "anchored": True,
+                           "fetch_status": "ok"}
+            except Exception as exc:  # noqa: BLE001 - preserve collection API outcome
+                got = {"fetch_status": "error", "error": str(exc)}
+            got.update(collection)
+            return got
         p = urlsplit(url)
         bits = [b for b in p.path.strip("/").split("/") if b]
         kind = bits[0] if bits and bits[0] in ("datasets", "spaces") else "model"
@@ -317,6 +362,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out-dir", type=Path, required=True)
     ap.add_argument("--raw-root", type=Path, default=Path(os.environ.get("EPYC_VIDYA_RAW_ANCHOR_ROOT") or DEFAULT_RAW_ROOT))
     ap.add_argument("--timeout", type=int, default=45)
+    ap.add_argument("--update-manifest", action="store_true")
     ap.add_argument("--jobs", type=int, default=8)
     ap.add_argument("--extra-arxiv", default="", help="comma-separated re-encounter ids to version-resolve too")
     args = ap.parse_args(argv)
@@ -332,15 +378,35 @@ def main(argv: list[str] | None = None) -> int:
     args.out_dir.mkdir(parents=True, exist_ok=True)
     bases = [b for b in (arxiv_base(str(r.get("url") or "")) for r in rows) if b]
     bases += [x.strip() for x in args.extra_arxiv.split(",") if x.strip()]
-    versions = resolve_arxiv_versions(bases, timeout=args.timeout)
+    versions, authors = resolve_arxiv_metadata(bases, timeout=args.timeout)
     print(f"arXiv versions resolved: {len(versions)}/{len(set(bases))}")
-    fetcher = Fetcher(args.out_dir, args.raw_root, args.timeout, versions)
+    fetcher = Fetcher(args.out_dir, args.raw_root, args.timeout, versions, authors)
     with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, args.jobs)) as ex:
         resolved = list(ex.map(fetcher.process, rows))
-    (args.out_dir / "manifest_resolved.json").write_text(json.dumps({
+    output = {
         "fetched_at": _now(), "raw_root": str(args.raw_root), "arxiv_versions": versions,
         "extra_arxiv_versions": {b: versions.get(b) for b in args.extra_arxiv.split(",") if b.strip()},
-        "entries": resolved}, indent=2) + "\n", encoding="utf-8")
+        "entries": resolved}
+    (args.out_dir / "manifest_resolved.json").write_text(
+        json.dumps(output, indent=2) + "\n", encoding="utf-8")
+    if args.update_manifest:
+        backup = args.manifest.parent / "manifest_input.json"
+        if not backup.exists():
+            with backup.open("xb") as stream:
+                stream.write(args.manifest.read_bytes())
+        merged = dict(data) if isinstance(data, dict) else {}
+        merged.update({key: output[key] for key in ("entries", "fetched_at", "raw_root", "arxiv_versions")})
+        temporary = None
+        try:
+            with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=args.manifest.parent,
+                                             prefix=".manifest-", delete=False) as stream:
+                temporary = Path(stream.name)
+                json.dump(merged, stream, indent=2)
+                stream.write("\n")
+            temporary.replace(args.manifest)
+        finally:
+            if temporary is not None:
+                temporary.unlink(missing_ok=True)
     failed = [r["id"] for r in resolved if not r.get("text_only") and not r.get("meta_path")]
     for r in resolved:
         print(f"{r.get('fetch_status', '?'):18s} {r['id']} {r.get('version_resolution', '')} "

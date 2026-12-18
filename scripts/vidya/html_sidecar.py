@@ -41,6 +41,24 @@ def normalize_link_identity(url: str) -> tuple[str, str]:
         return url, "other"
     host = (p.hostname or "").lower().removeprefix("www.")
     bits = [x for x in p.path.strip("/").split("/") if x]
+    normalized = urlunsplit(
+        (p.scheme.lower(), p.netloc.lower(), p.path.rstrip("/"), p.query, "")
+    )
+    github_reserved = set(
+        "join login features pricing enterprise marketplace explore topics collections trending "
+        "events sponsors about security contact fluidicon.png site customer-stories readme "
+        "solutions team orgs search settings notifications issues pulls codespaces copilot".split()
+    )
+    hf_reserved = set(
+        "blog docs posts tasks enterprise pricing join login settings new organizations models "
+        "datasets spaces collections inference-endpoints inference-providers hardware learn chat "
+        "support security privacy terms brand assets papers".split()
+    )
+    if host == "github.com" and bits and (
+        bits[0].lower() in github_reserved
+        or p.path.lower().endswith((".png", ".svg", ".ico"))
+    ):
+        return "url:" + normalized, "other"
     if host == "github.com" and bits:
         if len(bits) == 1:
             return f"github_org:{bits[0].lower()}", "github_org"
@@ -52,6 +70,14 @@ def normalize_link_identity(url: str) -> tuple[str, str]:
             )
         return "github:" + "/".join([bits[0].lower(), bits[1].lower(), *bits[2:]]), kind
     if host == "huggingface.co" and bits:
+        if bits[0] == "papers" and len(bits) == 2 and re.fullmatch(
+            r"\d{4}\.\d{4,5}(?:v\d+)?", bits[1]
+        ):
+            return "arxiv:" + bits[1], "arxiv"
+        if bits[0].lower() in hf_reserved and not (
+            bits[0] in {"datasets", "spaces", "collections"} and len(bits) >= 3
+        ):
+            return "url:" + normalized, "other"
         kinds = {"datasets": "dataset", "spaces": "space", "collections": "collection"}
         kind = kinds.get(bits[0], "model")
         if bits[0] in kinds:
@@ -436,6 +462,23 @@ def _finish(result, text):
     return result
 
 
+def _layout_table(node):
+    classes = set(node.attrs.get("class", "").split())
+    return node.tag == "table" and (
+        {"d-block", "user-select-contain"} <= classes
+        or "data-paste-markdown-skip" in node.attrs
+        or bool(classes & {"diff-table", "js-diff-table", "file-diff-split"})
+    )
+
+
+def _extra_authors(result, extra_authors):
+    if not result["article"]["authors"] and extra_authors:
+        result["article"]["authors"] = list(dict.fromkeys(
+            cleaned for author in extra_authors
+            if (cleaned := " ".join(author.split())) and cleaned.lower() != "unknown"
+        ))
+
+
 def extract_html_sidecar(
     raw: bytes,
     source_url: str,
@@ -444,6 +487,7 @@ def extract_html_sidecar(
     effective_url: str | None = None,
     media_type: str = "text/html",
     source_category: str | None = None,
+    extra_authors: list[str] | None = None,
 ) -> dict:
     source = raw.decode("utf-8", errors="replace")
     result = _base(
@@ -683,7 +727,7 @@ def extract_html_sidecar(
         is_table = node.tag == "table" or "ltx_table" in node.marker().split()
         if node.tag == "table":
             result["raw_table_count"] += 1
-        if is_table:
+        if is_table and not _layout_table(node):
             descendants = [n for n in nodes if node in list(n.ancestry())[1:]]
             caption = next(
                 (
@@ -699,7 +743,8 @@ def extract_html_sidecar(
                 for n in ancestors
             )
             nested = any(
-                n.tag == "table" or "ltx_table" in n.marker().split()
+                (n.tag == "table" and not _layout_table(n))
+                or "ltx_table" in n.marker().split()
                 for n in ancestors[1:]
             )
             if not nested and (
@@ -776,7 +821,7 @@ def extract_html_sidecar(
             a for a in result["article"]["authors"] if a and a.lower() != "unknown"
         )
     )
-    if result["source_category"] in {"repo", "blog", "model_card"}:
+    if result["source_category"] in {"repo", "blog", "model_card", "pr", "issue"}:
         containers = [
             n
             for n in nodes
@@ -803,6 +848,7 @@ def extract_html_sidecar(
         result["article"]["license_signals"].append(
             {"channel": "text", "text": match[0].strip(), "url": ""}
         )
+    _extra_authors(result, extra_authors)
     return _finish(result, text)
 
 
@@ -814,6 +860,7 @@ def extract_text_sidecar(
     effective_url: str | None = None,
     media_type: str = "text/plain",
     source_category: str | None = None,
+    extra_authors: list[str] | None = None,
 ) -> dict:
     source = raw.decode("utf-8", errors="replace")
     kind = (
@@ -879,6 +926,7 @@ def extract_text_sidecar(
                 "url": "",
             }
         )
+    _extra_authors(result, extra_authors)
     return _finish(result, source)
 
 
@@ -889,6 +937,7 @@ def extract_pdf_sidecar(
     entry_id: str = "",
     effective_url: str | None = None,
     source_category: str = "paper",
+    extra_authors: list[str] | None = None,
 ) -> dict:
     try:
         import pymupdf
@@ -953,6 +1002,7 @@ def extract_pdf_sidecar(
                 result["figures"].append(
                     _figure(text, *match.span(), len(result["figures"]) + 1, match[0])
                 )
+        _extra_authors(result, extra_authors)
         return _finish(result, text)
 
 
@@ -968,6 +1018,7 @@ def write_sidecar(
     version_resolution: str | None = None,
     arxiv_base: str | None = None,
     arxiv_version: int | None = None,
+    extra_authors: list[str] | None = None,
 ) -> Path:
     if not entry_id or Path(entry_id).name != entry_id or entry_id in {".", ".."}:
         raise ValueError("entry_id must be a nonempty filename component")
@@ -995,6 +1046,7 @@ def write_sidecar(
     )
     options = {
         "entry_id": entry_id,
+        "extra_authors": extra_authors,
         "effective_url": effective_url,
         "source_category": source_category,
     }
@@ -1027,7 +1079,8 @@ def write_sidecar(
 
 
 def write_sidecar_from_artifact(
-    artifact: dict, entry_id: str, out_dir: Path, *, root: Path | None = None, **kwargs
+    artifact: dict, entry_id: str, out_dir: Path, *, root: Path | None = None,
+    extra_authors: list[str] | None = None, **kwargs
 ) -> Path:
     try:
         from .raw_anchor_store import read_raw_bytes
@@ -1046,7 +1099,8 @@ def write_sidecar_from_artifact(
         if artifact.get(key) and key not in kwargs:
             kwargs[key] = artifact[key]
     return write_sidecar(
-        read_raw_bytes(artifact, root=root), source_url, entry_id, out_dir, **kwargs
+        read_raw_bytes(artifact, root=root), source_url, entry_id, out_dir,
+        extra_authors=extra_authors, **kwargs
     )
 
 

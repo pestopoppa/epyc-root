@@ -43,10 +43,18 @@ the worker's exit code, and exits with the auditor's code (0 pass, 1 quality fai
 3 execution failure). There is no `--force` bypass. A failed or budget-exhausted attempt is retried at
 the same tier and the same or higher effort.
 
+**Canonical inputs.** Inspect only the read-only views
+`/mnt/raid0/llm/views/{epyc-root-main,epyc-orchestrator-main,epyc-inference-research-main}`, never stale
+`/mnt/raid0/llm/epyc-orchestrator`/`epyc-inference-research` checkouts. Fetch: `scripts/fetch_sources.py
+--update-manifest`; brief: `references/stage2-worker-contract.md`; gate: `scripts/audit_stage2_quality.py
+--verify-capabilities`; SC76: `scripts/run_sc76_audit.py`.
+
+**Lanes.** Actionables route to S0/S1/S2/S3 or **S4: Colab** (`INF-89`/`COLAB-*`), which churns eligible
+runnable jobs autonomously; unapproved spend and local MI210/Zen 5 promotion stay operator-gated.
+
 Each subagent gets its URLs, the questions, the context paths to read and the output format, and
 returns a concise text summary. Subagents never commit; the integrator owns every write. Report the
-subagent count by model in the Stage 3 plan. (operator 2026-10-31; the first ws58 intake of that day
-ran 8 haiku / 14 sonnet / 3 opus under an explicit brief.)
+subagent count by model in the Stage 3 plan. (operator 2026-10-31)
 
 **Hardware lens (binding).** Ground every recommendation against BOTH devices: the CPU host
 (bandwidth-bound decode) and the MI210 (64 GB HBM, compute-rich, fast decode for small models). A
@@ -94,13 +102,9 @@ not a waiver of the *review gate*; the correct response to such a comment is to 
 
 Record every operator comment during stages 1–3 **verbatim**, with a disposition. Preserve
 `steering_ledger` in `.research-session.json`; during Stage 3, carry new rows and proposed
-reconciliation in the plan only. Apply that reconciliation at the approved Stage-4 boundary:
-
-```json
-{"seq": 3, "stage": 2, "verbatim": "<exact operator words>",
- "disposition": "planned | declined | context-only", "plan_ref": "<declared P/K/M id or null>",
- "reason": "<grounded disposition reason>"}
-```
+reconciliation in the plan only. Apply that reconciliation at the approved Stage-4 boundary. Rows are
+`{seq, stage, verbatim, disposition: planned|declined|context-only, plan_ref, reason}`
+(`references/session-persistence.md` → Steering ledger).
 
 **Stage 3 may not present a plan until every row has a disposition:** `planned` resolves to a
 declared P/K/M item; `context-only` or `declined` has a null reference and a nonempty grounded reason.
@@ -186,9 +190,8 @@ For each URL:
    for months because "the paper mentions this repo" was treated as "we have read this repo".
 
 4. **Fetch content** (read-depth rule: **WebFetch returns a MODEL-SUMMARISED digest, not source text. It is
-   allowed ONLY for Stage-1 discovery.** For Stage 2, fetch the raw HTML or PDF with `curl -L` into
-   `/mnt/raid0/llm/tmp/<dive dir>/` (one download at a time) and read it from disk with `Read` (PDF `pages`)
-   or pypdf text; clone repos with `git clone --depth 1`. See the Stage-2 read-depth contract.)
+   allowed ONLY for Stage-1 discovery.** Stage 2 fetches with `scripts/fetch_sources.py`; see the Stage-2
+   read-depth contract.)
    arXiv → **`https://arxiv.org/html/{id}v{N}` FIRST**, then `https://ar5iv.org/abs/{id}`,
    then the given URL; GitHub → repo page + raw README (`main`, then `master`); other → fetch directly.
    Compute a SHA-256 of each raw artifact before extraction.
@@ -219,11 +222,10 @@ For each URL:
    - **Not every paper has an HTML rendering** (older papers, and submissions whose LaTeX fails to
      convert). Fall through to ar5iv, then the abs page, then the PDF. Record which route was used in
      `source_revision`, because it bounds what a later reader may trust.
-   - **A PDF-only paper cannot be `dive-verified` today.** `machine_anchor._extract_text` accepts text
-     media only, so a PDF snapshot gets no `anchor_mark`. Without a mark, the anchor gate fails any
-     entry ingested on or after 2026-11-08. File the entry as `stage1-unverified` with
-     `read_depth: PARTIAL`, add a note saying the PDF quotes were checked by hand, and keep its numbers
-     out of plans. Anchor HTML companions (blogs, project pages) normally. For HTML anchors, store the raw
+   - **A PDF-only paper cannot be `dive-verified` today.** `raw_anchor_store` rejects `application/pdf`
+     and `machine_anchor._extract_text` takes text media only, so a PDF gets no `anchor_mark` (anchor
+     gate, ingested >= 2026-11-08). Custody `retained_pdf_unanchored`: it may be read FULL, but stays
+     `stage1-unverified` and its numbers stay out of plans. Anchor HTML companions (blogs, project pages) normally. For HTML anchors, store the raw
      source with `raw_anchor_store.store_raw_bytes` under a root owned by the current user with mode 700
      (`/mnt/raid0/llm/state/vidya/raw-anchors` since 2026-11-17). Set `source_revision` to exactly the
      artifact's `effective_url`: any suffix makes the check report `source_unavailable`. (intake-2669#record)
@@ -392,10 +394,8 @@ Begins only when the operator names the intakes. Never self-trigger.
 - **Verify, don't summarise.** Read the actual source/code. Quote `file:line` or the exact passage.
 - **Read-depth contract (hard).** WebFetch returns a small-model digest, never source text. It is
   allowed in Stage 1 for discovery only; a claim verified from a digest is NOT dive-verified. Stage 2 reads
-  source text: papers = `curl -L -o <dive-dir>/paper.pdf https://arxiv.org/pdf/{id}v{N}` then `Read` with
-  `pages` (or the arXiv HTML saved with curl and read from disk), covering every table/equation a claim
-  rests on; repos = `git clone --depth 1` into `/mnt/raid0/llm/tmp/dive-<id>/` and read files there, pinning
-  the SHA; blogs = curl to disk and read. Record `read_depth: FULL|PARTIAL|DIGEST` on the entry. FULL = whole
+  source text from disk (`fetch_sources.py`; repos at a pinned SHA under `/mnt/raid0/llm/tmp/dive-<id>/`),
+  covering every table/equation a claim rests on. Record `read_depth: FULL|PARTIAL|DIGEST` on the entry. FULL = whole
   source read from disk; PARTIAL = named sections/files read from disk (list what was not read in `notes`);
   DIGEST = anything fetched through WebFetch. A DIGEST entry stays `stage1-unverified`; the validator rejects it.
   **Custody is separate from read completeness** (`stage2-quality/v1`). `anchored`/`verification`
@@ -403,8 +403,8 @@ Begins only when the operator names the intakes. Never self-trigger.
   FULL needs a 100% chunk receipt from `audit_stage2_quality.py --read-batch` (`read_sources_batch()`,
   chunks of at most 24000 chars). A wrapper source, or a report that admits skipped sections, can never
   be FULL. A retained but unanchorable PDF can be read FULL and still stay `stage1-unverified`, with no
-  numeric proof promotion. Sources come from `scripts/fetch_sources.py`, which writes lossless text and
-  `meta/<id>.json` sidecars through `scripts/vidya/html_sidecar.py` and never assumes arXiv `v1`.
+  numeric proof promotion. `fetch_sources.py` writes lossless text and `meta/<id>.json` sidecars
+  (`scripts/vidya/html_sidecar.py`) and never assumes arXiv `v1`.
   Depth floors (claims, prose bytes and words) are computed from the sidecar by `check_depth_budget()`.
   **Prefer overturning the entry's conclusion to confirming it** — an overturned recommendation is a
   successful dive. Check the *specific numbers*, not the abstract's framing: a Stage-1 agent's
@@ -435,7 +435,9 @@ Begins only when the operator names the intakes. Never self-trigger.
   malformed. (ID-RI-LANE-HEAD; stale `d372c953` reads, 2026-09-14.)
 - **Per-claim second reader.** A different agent re-checks each claim_anchor (mechanical quote
   re-find, SC76) and answers one bounded question per claim: does this quote support this key_claim
-  — yes/no/partial. Disagreements go to the operator in the Stage-3 plan; they never auto-overturn.
+  — yes/no/partial. Run it with `scripts/run_sc76_audit.py` (claim-grouped shards; exit 0 needs
+  `not_entailed == 0`) and bind `sc76_audit_summary` + `sc76_audit_sha256` in the session.
+  Disagreements go to the operator in the Stage-3 plan; they never auto-overturn.
   (intake-1377#record; in-house: two Stage-2 dives stamped findings from a stale clone that only a
   clerk pass caught.)
 - **Dive artifacts:** figures/data a dive produces live under /mnt/raid0/llm/tmp/dive-<id>/ grouped
@@ -552,10 +554,7 @@ third-party corroboration. One row each: identifier/URL, one line on **what it w
    `audit_stage2_quality.py --run-dir <run>` (or `validate_intake.py --stage2-run <run>`) exits 0. Bind
    the plan's session to `stage2_quality_sha256` from the resulting `quality-report.json`.
 
-On 2026-07-29 four dive-surfaced sources — including an author's own follow-up ablation that partly
-deflated the dived entry's central claim — had no home at Stage 2, were carried into Stage 3 as an
-operator decision item, and were bolted on as a post-hoc "Tier 4" after tiers 0–3 were already
-written. The plan was internally stale the day it was approved.
+(2026-07-29: four dive-surfaced sources bolted on as a post-hoc "Tier 4" left the approved plan stale.)
 
 **Stage 2 still makes NO handoff, stub, or domain/master-index edits** — its only repo file is
 `research/intake_index.yaml`. Dive scratch artifacts (fetched sources, figures, generating scripts,

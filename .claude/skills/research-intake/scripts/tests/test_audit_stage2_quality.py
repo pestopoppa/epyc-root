@@ -619,3 +619,182 @@ def test_validate_intake_session_binding(run):
     p = run.root / "stage2" / f"{WORKER}.md"
     p.write_text(p.read_text() + "\n\nA late edit after the green receipt.\n")
     assert vi._stage2_quality_errors(session=session)
+
+
+# v1.1: archived inventory snapshot decouples the receipt from the live stack_capabilities.yaml.
+@pytest.mark.parametrize("tamper", [None, "snapshot", "manifest", "output_md"])
+def test_receipt_inventory_snapshot(run, tamper):
+    run.add("intake-1").seal()
+    audit.require_stage2_quality(run.root)
+    qr, snap = run.root / "quality-report.json", run.root / audit.INVENTORY_SNAPSHOT_NAME
+    rep = json.loads(qr.read_text())
+    assert snap.read_bytes() == (run.root / "stack_capabilities.yaml").read_bytes()
+    assert rep["inputs"]["inventory_snapshot"] == audit.INVENTORY_SNAPSHOT_NAME
+    assert rep["inputs"]["inventory_sha256"] == rep["input_digests"]["inventory"] == sha(snap.read_bytes())
+    bound = sha(qr.read_bytes())
+    live = run.root / "stack_capabilities.yaml"
+    live.write_text(live.read_text().replace("experimental", "supported") + "# live edit\n")
+    if tamper is None:
+        assert audit.verify_quality_receipt(qr, bound) == []
+        return
+    if tamper == "snapshot":
+        snap.write_text(snap.read_text() + "# tampered\n")
+    elif tamper == "manifest":
+        run.manifest[0]["raw_sha256"] = "f" * 64
+        (run.root / "manifest.json").write_text(json.dumps(run.manifest))
+    else:
+        p = run.root / "stage2" / f"{WORKER}.md"
+        p.write_text(p.read_text() + "\n\nA late edit.\n")
+    errs = audit.verify_quality_receipt(qr, bound)
+    assert errs
+    if tamper == "snapshot":
+        assert "stage2 quality inventory snapshot tampered" in errs
+
+
+def test_legacy_receipt_without_snapshot_uses_recorded_inventory(run):
+    run.add("intake-1").seal()
+    rep = audit.run_audit(run.root)
+    qr = run.root / "quality-report.json"
+    audit._write_report(rep, qr)
+    assert "inventory_snapshot" not in rep["inputs"]
+    assert audit.verify_quality_receipt(qr, sha(qr.read_bytes())) == []
+    live = run.root / "stack_capabilities.yaml"
+    live.write_text(live.read_text() + "# drift\n")
+    assert audit.verify_quality_receipt(qr, sha(qr.read_bytes()))  # legacy stays bound to live bytes
+
+
+def _cap_inventory(tmp_path, *, mode=None):
+    src = tmp_path / "repo" / "src" / "chat.py"
+    src.parent.mkdir(parents=True)
+    src.write_text("def chat_handler():\n    return 1\n")
+    cap = {"id": "text-serving", "modality": "text", "state": "supported", "repo": "fake",
+           "path": "src/chat.py", "symbol_or_config": "chat_handler", "source_sha256": sha(src.read_bytes())}
+    if mode:
+        cap["check_mode"] = mode
+    return src, cap
+
+
+@pytest.mark.parametrize("mode,strict,edit,expect", [
+    ("symbol", False, "append", set()),
+    (None, False, "append", set()),
+    ("symbol", False, "drop_symbol", {"CAPABILITY_SYMBOL_MISSING"}),
+    ("symbol", True, "append", {"CAPABILITY_HASH_DRIFT"}),
+    ("hash", False, "append", {"CAPABILITY_HASH_DRIFT"}),
+])
+def test_capability_symbol_vs_hash_mode(run, tmp_path, mode, strict, edit, expect):
+    src, cap = _cap_inventory(tmp_path, mode=mode)
+    inv = yaml.safe_load((run.root / "stack_capabilities.yaml").read_text())
+    inv["capabilities"] = [cap]
+    (run.root / "stack_capabilities.yaml").write_text(yaml.safe_dump(inv))
+    run.add("intake-1").seal()
+    if edit == "append":
+        src.write_text(src.read_text() + "# refactor\n")
+    else:
+        src.write_text("def renamed():\n    return 1\n")
+    _, ff = audit.load_and_verify_inputs(run.root, verify_capability_hashes=True,
+                                         strict_capability_hashes=strict, repo_roots={"fake": tmp_path / "repo"})
+    got = {f.rule_id for f in ff if f.rule_id.startswith("CAPABILITY_")}
+    assert got == expect
+    assert all(f.exit_class == 2 for f in ff if f.rule_id in expect)
+
+
+# run_sc76_audit.py: claim-grouped sharding and strict merge exit codes.
+SC76 = SCRIPTS / "run_sc76_audit.py"
+
+
+def _sc76(*argv):
+    return subprocess.run([sys.executable, str(SC76), *map(str, argv)], capture_output=True, text=True, check=False)
+
+
+def _sc76_rows():
+    rows = []
+    for e in range(4):
+        for c in range(3):
+            for q in range(3):  # sibling quotes of one claim arrive as separate rows
+                rows.append({"entry": f"intake-{e}", "claim_index": c, "claim": f"claim {e}.{c}",
+                             "quotes": [f"quote {e}.{c}.{q}"]})
+    return rows
+
+
+def test_sc76_prepare_keeps_sibling_quotes_in_one_shard(tmp_path):
+    inp = tmp_path / "in.json"
+    inp.write_text(json.dumps(_sc76_rows()))
+    out = tmp_path / "sc76"
+    r = _sc76("--input", inp, "--out-dir", out, "--shards", 3, "--prepare-only")
+    assert r.returncode == 0, r.stderr
+    owner: dict = {}
+    for i in range(3):
+        for g in json.loads((out / f"shard_{i}.json").read_text()):
+            k = (g["entry"], g["claim_index"])
+            assert k not in owner
+            owner[k] = i
+            assert len(g["quotes"]) == 3
+    assert len(owner) == 12 and (out / "prompt.txt").is_file() and (out / "manifest_groups.json").is_file()
+    assert not (out / "shard_3.json").exists()
+
+
+@pytest.mark.parametrize("case,code", [("ok", 0), ("not_entailed", 1), ("missing", 1), ("duplicate", 1),
+                                       ("bad_verdict", 1), ("malformed", 2)])
+def test_sc76_merge_exit_codes(tmp_path, case, code):
+    inp = tmp_path / "in.json"
+    inp.write_text(json.dumps(_sc76_rows()))
+    out = tmp_path / "sc76"
+    assert _sc76("--input", inp, "--out-dir", out, "--shards", 3, "--prepare-only").returncode == 0
+    for i in range(3):
+        res = [{"entry": g["entry"], "claim_index": g["claim_index"], "verdict": "entailed", "reason": "r"}
+               for g in json.loads((out / f"shard_{i}.json").read_text())]
+        if i == 0 and case == "not_entailed":
+            res[0]["verdict"] = "not_entailed"
+        if i == 0 and case == "missing":
+            res.pop()
+        if i == 0 and case == "duplicate":
+            res.append(dict(res[0]))
+        if i == 0 and case == "bad_verdict":
+            res[0]["verdict"] = "yes"
+        (out / f"result_{i}.json").write_text("{not json" if (i == 1 and case == "malformed") else json.dumps(res))
+    r = _sc76("--out-dir", out, "--merge-only")
+    assert r.returncode == code, r.stdout + r.stderr
+    if code != 2:
+        s = json.loads((out / "sc76_audit_summary.json").read_text())
+        assert s["total"] == 12 and s["grouped_by"] == ["entry", "claim_index"]
+        assert (s["counts"]["not_entailed"] == 1) == (case == "not_entailed")
+
+
+def test_sc76_malformed_input_exit2(tmp_path):
+    bad = tmp_path / "in.json"
+    bad.write_text("[{\"entry\": \"x\", \"claim_index\": \"one\", \"claim\": \"c\", \"quotes\": [\"q\"]}]")
+    assert _sc76("--input", bad, "--out-dir", tmp_path / "o", "--prepare-only").returncode == 2
+    bad.write_text("not json")
+    assert _sc76("--input", bad, "--out-dir", tmp_path / "o", "--prepare-only").returncode == 2
+    assert _sc76("--out-dir", tmp_path / "o").returncode == 2  # no input source
+    assert _sc76("--input", tmp_path / "missing.json", "--out-dir", tmp_path / "o").returncode == 2
+
+
+def test_sc76_ids_range():
+    sc = importlib.util.spec_from_file_location("run_sc76_audit", SC76)
+    mod = importlib.util.module_from_spec(sc)
+    sc.loader.exec_module(mod)
+    assert mod.parse_ids("intake-4279..intake-4281,intake-9") == ["intake-4279", "intake-4280", "intake-4281", "intake-9"]
+
+
+def test_validate_intake_sc76_session_hook(tmp_path):
+    spec = importlib.util.spec_from_file_location("validate_intake", SCRIPTS / "validate_intake.py")
+    vi = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(vi)
+    assert vi._sc76_audit_errors({"stage": 3}) == []  # legacy sessions untouched
+    summ = {"schema_version": 1, "grouped_by": ["entry", "claim_index"], "total": 3,
+            "counts": {"entailed": 2, "partial_ok": 1, "not_entailed": 0}, "missing_keys": [],
+            "results": [{}, {}, {}]}
+    p = tmp_path / "sc76_audit_summary.json"
+
+    def bind(s):
+        p.write_text(json.dumps(s))
+        return {"sc76_audit_summary": str(p), "sc76_audit_sha256": sha(p.read_bytes())}
+
+    assert vi._sc76_audit_errors(bind(summ)) == []
+    rel_session = {"sc76_audit_summary": p.name, "sc76_audit_sha256": sha(p.read_bytes())}
+    assert vi._sc76_audit_errors(rel_session, tmp_path / "session.json") == []
+    assert vi._sc76_audit_errors({**bind(summ), "sc76_audit_sha256": "0" * 64})
+    assert vi._sc76_audit_errors(bind({**summ, "counts": {"entailed": 2, "partial_ok": 0, "not_entailed": 1}}))
+    assert vi._sc76_audit_errors(bind({**summ, "grouped_by": ["entry"]}))
+    assert vi._sc76_audit_errors(bind({**summ, "missing_keys": [["a", 1]]}))
