@@ -49,3 +49,14 @@
   - Open follow-up: graph escalation bypasses `force_role` (`7/499` items leaked to `coder_escalation`/`proactive_delegation`, rejected by REL-1).
 - **Handed back to S3:** Greenlit Wave 38 resume immediately on `84cbc8a8` (`AUTOPILOT_SEQ_VERDICT=0`, `ORCHESTRATOR_DS41F_CLOSED_BOOK_EFFORT` default `15`).
 
+## 10:35Z — Stage-4 Dec 18 Intake (`8e748200d`) Rebalance & 3/3 S0 Non-Inference Closures + Routing/Architect Inspections
+
+- **Morning operational check & Wave 38 resume:** Caught overnight AutoPilot idle gap (`02:29 -> 09:47Z`; S3's unescaped `pkill -f` killed its own shell before relaunch after clean checkpoint `20261218_022945`). S3 relaunched Wave 38 at `09:49:16Z` on `84cbc8a8` (Wave BI + BJ): `T1683` hit `frontier` (`HV 490.29 -> 497.35`, `0/65` err, `auroc=0.9572`, `0` stderr/json/failed leaks), `T1684` `auroc=0.9678` (all-time high, BI-3 surfaced `aime_2025-I-6` `180.0s` `pre_delegation_architect_error`), `T1685` `auroc=0.9659` (`33/50`). Locked 5-min one-shot `schedule` watchdog policy for all future restart handoffs.
+- **3 parallel read-only zero-inference inspections (reports in conversation `scratch/`):**
+  - `MEMRL-VENN-BILINEAR-HEAD-1`: checkpoint `sessions/venn_bilinear_head.npz` (`gate_pass=true`, `ece_upper_bound=0.0445`) exists, pinned `False` in `src/features.py:524,1279` (`memory-program.md:207` stale at `0.0558`), but only covers `{coder_escalation, frontdoor, worker_general}` (`14` `architect_general` rows dropped) and predicts route choice, not `E[dQ]/dT` or `P(both-bad)`.
+  - `architect_general` delegated path (`T1662+T1665`): direct `71.4%` (`1/42` err, med tok `640/1027`) vs `delegated` `31.0%` (`18/84` err) vs `closed_book_factual` `20.9%` (`6/43` err). Defaults (`chat_delegation_config.py:20-23`) starve DS41F at `effort=20` (`<` half of `v2.jinja` `low=50`, `high=75`, `max=100`) and `1,024/768` tok caps. `T1684` `180.0s` candidate (`serving_calls.jsonl:5287`) was `dispatched:false`, `wall_ms=179,976.9`, `CpuRegionLockTimeout`. `tools_used=0` on `30/30` AIME is a telemetry artifact (`_tool_invocations` excludes `arch_repl.execute(code)`).
+  - `--replace` & `force_role` leak: minimal designs documented (`start_authority_daemon.py` `/proc/<pid>/cmdline` + `flock` wait; `repl_executor.py:722-726` `max_escalations=0` + `proactive_stage.py:355` guard).
+- **Stage-4 Dec 18 (`intake-20261218-dec18`, `epyc-root@8e748200d`, `16` new boxes) coordinated (`6` S3 on `32-39` + `3` S0 on `20-23`, `4` S1 on `16-19`, `3` S2 on `24-31`, Wave 38 undisturbed):**
+  - Pushed **`epyc-orchestrator@99c8b9fa`** (`6 files, +643/-5`, `32 passed`, `ruff` clean, `0` suite names in `src/`, `eval_tower.py`/`debug_scorer.py` untouched) and **`epyc-inference-research@c87538e16`** (`3` receipts in `data/intake-20261218/`).
+  - Closed `[x]` **`HARNESS-REPL-TOOL-AND-FINAL-RETRY-1`**, **`AUTOPILOT-WORK-UNIT-AND-STALL-AUDIT-1`**, and **`AUTOPILOT-ANCHOROPT-BOUNDARY-GUARD-1`**.
+

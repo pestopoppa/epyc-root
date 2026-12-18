@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-18T10:35:00Z",
-  "head_sha": "71a38bdbe8bcf8c21c3832d215c22c4d7e1df41f",
+  "generated_at": "2026-12-18T10:35:47Z",
+  "head_sha": "95739e64ede4b5858010c379bb6aec33d0720090",
   "inflow_summary": {
-    "churn_48h": 12,
-    "churn_7d": 119,
+    "churn_48h": 17,
+    "churn_7d": 124,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 12,
+      "ticked": 17,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 5,
-      "ticked": 114,
+      "ticked": 119,
       "transferred_folded": 0
     },
-    "closed_48h": 12,
-    "closed_7d": 114,
+    "closed_48h": 17,
+    "closed_7d": 119,
     "followup_48h": 0,
     "followup_7d": 5,
     "intake_48h": 32,
@@ -523,7 +523,7 @@
     },
     {
       "actionable_open": 7,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 240,
       "blocked": 0,
       "blocked_by": [],
@@ -542,22 +542,22 @@
       "handoff": "eval-tower-program.md",
       "id": "EVL-14",
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 12,
+        "churn_48h": 2,
+        "churn_7d": 13,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 12,
+          "ticked": 13,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 12,
+        "closed_48h": 2,
+        "closed_7d": 13,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -565,6 +565,15 @@
         "open_followup_backed": 17,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-18",
+            "dest": null,
+            "id": "EVAL-TTC-REFINEMENT-VS-COMP-SPLIT-1",
+            "kind": "ticked",
+            "sha": "95739e64ede4b5858010c379bb6aec33d0720090",
+            "text": "[non-inference] Add a refinement-versus-composition task-type split to the existing TTC adoption\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-17",
             "dest": null,
@@ -627,15 +636,6 @@
             "sha": "f1c21f41257c1f5f8a96c835142b3b792b9550dd",
             "text": "[non-inference] Upgrade scripts/eval/judge_validity_gate.py with mandatory identical-repeat (AA)\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-15",
-            "dest": null,
-            "id": "CJ-16-CORRELATED-ERROR-AND-AUROC-GATE-1",
-            "kind": "ticked",
-            "sha": "f1c21f41257c1f5f8a96c835142b3b792b9550dd",
-            "text": "[non-inference] Extend judge_redundancy.py (CJ-16/URE-2a) and ev16_rubric_judge_validity.py (EV-\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -691,7 +691,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-17",
+      "last_advanced": "2026-12-18",
       "next_action": "Run EV-JUDGE-FPR-1 & EV-4b/EV-25 on stack-up; close AEI-AP-RERUN-ARM",
       "open": 23,
       "priority": 0.2143,
@@ -2292,7 +2292,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "blocked": 0,
       "blocked_by": [
         "INF-50",
@@ -2312,22 +2312,22 @@
       "handoff": "colab-training-program.md",
       "id": "INF-89",
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 7,
+        "churn_48h": 3,
+        "churn_7d": 8,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 6,
+        "closed_48h": 3,
+        "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
@@ -2335,6 +2335,15 @@
         "open_followup_backed": 5,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-18",
+            "dest": null,
+            "id": "COLAB-EIR-CHECKOUT-RECONCILE-1",
+            "kind": "ticked",
+            "sha": "95739e64ede4b5858010c379bb6aec33d0720090",
+            "text": "[non-inference] Before implementing any RL or distillation comparator (`intake-4256`), reconcile\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-17",
             "dest": null,
@@ -2457,7 +2466,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-17",
+      "last_advanced": "2026-12-18",
       "next_action": "Target Qwen4-35B-A3B for BLOCK16 (1h) & SELECTOR-FIT; PHOTON-KV 1-2h smoke only until Qwen4-27B",
       "open": 8,
       "priority": 0.1071,
@@ -2636,18 +2645,18 @@
       "track": "glm52 reviewer capability gates"
     },
     {
-      "actionable_open": 12,
+      "actionable_open": 10,
       "age_days": 2,
       "archived_closed": 314,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 357,
-      "closed_in_file": 43,
-      "dispatchable": 54,
+      "closed": 359,
+      "closed_in_file": 45,
+      "dispatchable": 52,
       "domain": "routing-and-optimization",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 12,
+        "actionable": 10,
         "dep_blocked": 10,
         "inference_gated": 10,
         "operator_gated": 22
@@ -2677,7 +2686,7 @@
         "intake_48h": 2,
         "intake_7d": 5,
         "open_followup_backed": 42,
-        "open_intake_backed": 12,
+        "open_intake_backed": 10,
         "recent_churns": [
           {
             "date": "2026-12-16",
@@ -2809,7 +2818,7 @@
       },
       "last_advanced": "2026-12-16",
       "next_action": "Carry the model-keyed preservation decision into the v11 qualification package.",
-      "open": 54,
+      "open": 52,
       "priority": 0.2857,
       "priority_basis": {
         "basis": "T7 non-inference best open item (I): AP-29b \u2014 Compare correctness-first LEXICOGRAPHIC selection against the scalarized cost-awa",
@@ -2936,7 +2945,7 @@
     },
     {
       "actionable_open": 2,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 185,
       "blocked": 0,
       "blocked_by": [],
@@ -2955,22 +2964,22 @@
       "handoff": "routing-program.md",
       "id": "RTG-09",
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 5,
+        "churn_48h": 2,
+        "churn_7d": 6,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 5,
+        "closed_48h": 2,
+        "closed_7d": 6,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 2,
@@ -2978,6 +2987,15 @@
         "open_followup_backed": 35,
         "open_intake_backed": 11,
         "recent_churns": [
+          {
+            "date": "2026-12-18",
+            "dest": null,
+            "id": "SKILLBANK-ICSL-CAUSAL-PRUNE-GATE-1",
+            "kind": "ticked",
+            "sha": "95739e64ede4b5858010c379bb6aec33d0720090",
+            "text": "[non-inference] Building on landed `SKILLBANK-ICSL-PRUNE-COUNTERS-1` (`intake-4205`, `intake-420\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-17",
             "dest": null,
@@ -3088,7 +3106,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-17",
+      "last_advanced": "2026-12-18",
       "next_action": "Run URE-1 shadow/URE-3 ablation; finish RTG-RETRAIN-1 (post-EG2); hold RI-10 / activate TD29 post-relaunch",
       "open": 46,
       "priority": 0.5714,
@@ -3642,18 +3660,18 @@
       "track": "kv prefix fork and paged attention"
     },
     {
-      "actionable_open": 1,
-      "age_days": 1,
+      "actionable_open": 0,
+      "age_days": 0,
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 370,
-      "closed_in_file": 90,
-      "dispatchable": 68,
+      "closed": 371,
+      "closed_in_file": 91,
+      "dispatchable": 67,
       "domain": "user-facing-harness",
-      "effective_readiness": "actionable",
+      "effective_readiness": "inference_only",
       "gate_breakdown": {
-        "actionable": 1,
+        "actionable": 0,
         "dep_blocked": 9,
         "inference_gated": 45,
         "operator_gated": 14
@@ -3662,29 +3680,47 @@
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 14,
+        "churn_48h": 4,
+        "churn_7d": 16,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 14,
+          "ticked": 16,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 14,
+        "closed_48h": 4,
+        "closed_7d": 16,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
         "intake_7d": 9,
         "open_followup_backed": 56,
-        "open_intake_backed": 13,
+        "open_intake_backed": 12,
         "recent_churns": [
+          {
+            "date": "2026-12-18",
+            "dest": null,
+            "id": "HARNESS-AUTOFA-RESIDUAL-TAGGER-1",
+            "kind": "ticked",
+            "sha": "95739e64ede4b5858010c379bb6aec33d0720090",
+            "text": "[non-inference] Add residual-cohort discovery and cited-event primary model-versus-harness label\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-18",
+            "dest": null,
+            "id": "HARNESS-WORKER-MSG-EVIDENCE-AUDIT-1",
+            "kind": "ticked",
+            "sha": "95739e64ede4b5858010c379bb6aec33d0720090",
+            "text": "[non-inference] Run a zero-training evidence-first worker-message audit reusing existing `worker\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-17",
             "dest": null,
@@ -3737,24 +3773,6 @@
             "kind": "ticked",
             "sha": "2960b610fa7c71226819e83e1a4ebeddcffc072a",
             "text": "CT-11 \u2014 re-decide the pilot adoption after real traffic accumulates [non-inference] \u00b7 done when:\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-15",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "2bc75175baeadfb21e55bc7387e0d646481312f9",
-            "text": "REPL-EMB-R3 - lightweight_gat input_dim 1024 to 256 and first training. [non-inference] No GAT w\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-13",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "4b05e7b7c0dc7b81727e7979f04126bb0792dcab",
-            "text": "CM-COMPACT \u2014 compact code-mode prompt A/B (intake-2789). [non-inference] Step 1 (no inference): \u2026",
             "window_48h": false
           }
         ],
@@ -3817,9 +3835,9 @@
           }
         ]
       },
-      "last_advanced": "2026-12-17",
+      "last_advanced": "2026-12-18",
       "next_action": "CODEMODE-AB-V2 r2 -> CODEMODE-REL-FLIP -> CM-2/CM-4/CM-5 (CM-3, CODEMODE-GUARDS/EFFECT closed); CM-COMPACT Step 2; DATAFILTER-8B",
-      "open": 69,
+      "open": 68,
       "priority": 0.8214,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep UFH12-REQUESTB-FULL-PRIVATE-APPLY-1: harness fix (ws58)",

@@ -28,13 +28,13 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-08",
-      "open": 222
+      "open": 220
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
       "handoffs": 2,
       "oldest_advance": "2026-12-01",
-      "open": 72
+      "open": 71
     }
   },
   "duplicates": {},
@@ -349,8 +349,8 @@
     "autopilot-program.md": {
       "archived_closed": 314,
       "blocked": 0,
-      "closed": 357,
-      "closed_in_file": 43,
+      "closed": 359,
+      "closed_in_file": 45,
       "guarded": 0,
       "inflow": {
         "churn_48h": 2,
@@ -374,7 +374,7 @@
         "intake_48h": 2,
         "intake_7d": 5,
         "open_followup_backed": 42,
-        "open_intake_backed": 12,
+        "open_intake_backed": 10,
         "recent_churns": [
           {
             "date": "2026-12-16",
@@ -505,7 +505,7 @@
         ]
       },
       "last_advanced": "2026-12-16",
-      "open": 54,
+      "open": 52,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -633,22 +633,22 @@
       "closed": 8,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 7,
+        "churn_48h": 3,
+        "churn_7d": 8,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 6,
+        "closed_48h": 3,
+        "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
@@ -656,6 +656,15 @@
         "open_followup_backed": 5,
         "open_intake_backed": 3,
         "recent_churns": [
+          {
+            "date": "2026-12-18",
+            "dest": null,
+            "id": "COLAB-EIR-CHECKOUT-RECONCILE-1",
+            "kind": "ticked",
+            "sha": "95739e64ede4b5858010c379bb6aec33d0720090",
+            "text": "[non-inference] Before implementing any RL or distillation comparator (`intake-4256`), reconcile\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-17",
             "dest": null,
@@ -778,7 +787,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-17",
+      "last_advanced": "2026-12-18",
       "open": 8,
       "owner_index": "inference-research-index.md",
       "prune": {
@@ -1192,22 +1201,22 @@
       "closed_in_file": 49,
       "guarded": 1,
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 12,
+        "churn_48h": 2,
+        "churn_7d": 13,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 12,
+          "ticked": 13,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 12,
+        "closed_48h": 2,
+        "closed_7d": 13,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -1215,6 +1224,15 @@
         "open_followup_backed": 17,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-18",
+            "dest": null,
+            "id": "EVAL-TTC-REFINEMENT-VS-COMP-SPLIT-1",
+            "kind": "ticked",
+            "sha": "95739e64ede4b5858010c379bb6aec33d0720090",
+            "text": "[non-inference] Add a refinement-versus-composition task-type split to the existing TTC adoption\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-17",
             "dest": null,
@@ -1277,15 +1295,6 @@
             "sha": "f1c21f41257c1f5f8a96c835142b3b792b9550dd",
             "text": "[non-inference] Upgrade scripts/eval/judge_validity_gate.py with mandatory identical-repeat (AA)\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-15",
-            "dest": null,
-            "id": "CJ-16-CORRELATED-ERROR-AND-AUROC-GATE-1",
-            "kind": "ticked",
-            "sha": "f1c21f41257c1f5f8a96c835142b3b792b9550dd",
-            "text": "[non-inference] Extend judge_redundancy.py (CJ-16/URE-2a) and ev16_rubric_judge_validity.py (EV-\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -1341,7 +1350,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-17",
+      "last_advanced": "2026-12-18",
       "open": 22,
       "owner_index": "research-evaluation-index.md",
       "prune": {
@@ -1359,33 +1368,51 @@
     "harness-program.md": {
       "archived_closed": 280,
       "blocked": 1,
-      "closed": 370,
-      "closed_in_file": 90,
+      "closed": 371,
+      "closed_in_file": 91,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 14,
+        "churn_48h": 4,
+        "churn_7d": 16,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 14,
+          "ticked": 16,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 14,
+        "closed_48h": 4,
+        "closed_7d": 16,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
         "intake_7d": 9,
         "open_followup_backed": 56,
-        "open_intake_backed": 13,
+        "open_intake_backed": 12,
         "recent_churns": [
+          {
+            "date": "2026-12-18",
+            "dest": null,
+            "id": "HARNESS-AUTOFA-RESIDUAL-TAGGER-1",
+            "kind": "ticked",
+            "sha": "95739e64ede4b5858010c379bb6aec33d0720090",
+            "text": "[non-inference] Add residual-cohort discovery and cited-event primary model-versus-harness label\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-18",
+            "dest": null,
+            "id": "HARNESS-WORKER-MSG-EVIDENCE-AUDIT-1",
+            "kind": "ticked",
+            "sha": "95739e64ede4b5858010c379bb6aec33d0720090",
+            "text": "[non-inference] Run a zero-training evidence-first worker-message audit reusing existing `worker\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-17",
             "dest": null,
@@ -1438,24 +1465,6 @@
             "kind": "ticked",
             "sha": "2960b610fa7c71226819e83e1a4ebeddcffc072a",
             "text": "CT-11 \u2014 re-decide the pilot adoption after real traffic accumulates [non-inference] \u00b7 done when:\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-15",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "2bc75175baeadfb21e55bc7387e0d646481312f9",
-            "text": "REPL-EMB-R3 - lightweight_gat input_dim 1024 to 256 and first training. [non-inference] No GAT w\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-13",
-            "dest": null,
-            "id": null,
-            "kind": "ticked",
-            "sha": "4b05e7b7c0dc7b81727e7979f04126bb0792dcab",
-            "text": "CM-COMPACT \u2014 compact code-mode prompt A/B (intake-2789). [non-inference] Step 1 (no inference): \u2026",
             "window_48h": false
           }
         ],
@@ -1518,9 +1527,9 @@
           }
         ]
       },
-      "last_advanced": "2026-12-17",
+      "last_advanced": "2026-12-18",
       "needs_owner": 1,
-      "open": 68,
+      "open": 67,
       "owner_index": "user-facing-harness-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2505,22 +2514,22 @@
       "closed_in_file": 28,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 5,
+        "churn_48h": 2,
+        "churn_7d": 6,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 5,
+        "closed_48h": 2,
+        "closed_7d": 6,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 2,
@@ -2528,6 +2537,15 @@
         "open_followup_backed": 35,
         "open_intake_backed": 11,
         "recent_churns": [
+          {
+            "date": "2026-12-18",
+            "dest": null,
+            "id": "SKILLBANK-ICSL-CAUSAL-PRUNE-GATE-1",
+            "kind": "ticked",
+            "sha": "95739e64ede4b5858010c379bb6aec33d0720090",
+            "text": "[non-inference] Building on landed `SKILLBANK-ICSL-PRUNE-COUNTERS-1` (`intake-4205`, `intake-420\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-17",
             "dest": null,
@@ -2638,7 +2656,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-17",
+      "last_advanced": "2026-12-18",
       "open": 46,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
