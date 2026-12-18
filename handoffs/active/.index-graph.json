@@ -188,8 +188,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-18T10:24:49Z",
-  "head_sha": "f87894be7d840526079df8138d7f5916a695427d",
+  "generated_at": "2026-12-18T10:35:00Z",
+  "head_sha": "71a38bdbe8bcf8c21c3832d215c22c4d7e1df41f",
   "inflow_summary": {
     "churn_48h": 12,
     "churn_7d": 119,
@@ -209,8 +209,8 @@
     "closed_7d": 114,
     "followup_48h": 0,
     "followup_7d": 5,
-    "intake_48h": 16,
-    "intake_7d": 115,
+    "intake_48h": 32,
+    "intake_7d": 131,
     "retired_churn_48h": [],
     "retired_churn_7d": []
   },
@@ -254,8 +254,8 @@
         "closed_7d": 2,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 1,
-        "intake_7d": 2,
+        "intake_48h": 2,
+        "intake_7d": 3,
         "open_followup_backed": 19,
         "open_intake_backed": 11,
         "recent_churns": [
@@ -280,6 +280,17 @@
         ],
         "recent_followups": [],
         "recent_intakes": [
+          {
+            "date": "2026-12-18",
+            "id": "MODEL-VOLTRON-LFM3-GRAPHENE-CARRYOVER-1",
+            "intakes": [
+              "intake-4264"
+            ],
+            "title": "[non-inference] Preserve the **PRIMARY `graphene-root` `LFM3-1.7B` upgrade carryover** (`intake-\u2026",
+            "ts": "2026-12-18T10:27:01+00:00",
+            "via": "chore(intake): Stage-4 Dec 18 brief (intake-4240..4278, ",
+            "window_48h": true
+          },
           {
             "date": "2026-12-17",
             "id": "MODEL-QWEN4-VARIANT-SCREEN-PREP-1",
@@ -511,18 +522,18 @@
       "track": "episodic memory integrity"
     },
     {
-      "actionable_open": 8,
+      "actionable_open": 7,
       "age_days": 1,
       "archived_closed": 240,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 288,
-      "closed_in_file": 48,
-      "dispatchable": 23,
+      "closed": 289,
+      "closed_in_file": 49,
+      "dispatchable": 22,
       "domain": "research-evaluation",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 8,
+        "actionable": 7,
         "dep_blocked": 7,
         "inference_gated": 4,
         "operator_gated": 5
@@ -549,10 +560,10 @@
         "closed_7d": 12,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 1,
-        "intake_7d": 12,
+        "intake_48h": 2,
+        "intake_7d": 13,
         "open_followup_backed": 17,
-        "open_intake_backed": 7,
+        "open_intake_backed": 6,
         "recent_churns": [
           {
             "date": "2026-12-17",
@@ -630,6 +641,17 @@
         "recent_followups": [],
         "recent_intakes": [
           {
+            "date": "2026-12-18",
+            "id": "EVAL-TTC-REFINEMENT-VS-COMP-SPLIT-1",
+            "intakes": [
+              "intake-4271"
+            ],
+            "title": "[non-inference] Add a refinement-versus-composition task-type split to the existing TTC adoption\u2026",
+            "ts": "2026-12-18T10:27:01+00:00",
+            "via": "chore(intake): Stage-4 Dec 18 brief (intake-4240..4278, ",
+            "window_48h": true
+          },
+          {
             "date": "2026-12-17",
             "id": "EVAL-FACTORIO-T5-VERIFIER-PILOT-1",
             "intakes": [
@@ -666,21 +688,12 @@
             "ts": "2026-12-15T16:14:55+00:00",
             "via": "research-intake: NeurIPS 2026 Tier-S + Tier-A batch (int",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-15",
-            "id": "EV-JUDGE-YOUDEN-PPI-GATE-1",
-            "intakes": [],
-            "title": "[non-inference] Add a Youden-J gate diagnostic (reporting K=1 and J alongside reported pass rate\u2026",
-            "ts": "2026-12-15T16:14:55+00:00",
-            "via": "research-intake: NeurIPS 2026 Tier-S + Tier-A batch (int",
-            "window_48h": false
           }
         ]
       },
       "last_advanced": "2026-12-17",
       "next_action": "Run EV-JUDGE-FPR-1 & EV-4b/EV-25 on stack-up; close AEI-AP-RERUN-ARM",
-      "open": 24,
+      "open": 23,
       "priority": 0.2143,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): EV-9 frontier-tier candidate \u2014 FrontierCS (arXiv 2512.15699). EV-9 records production suit",
@@ -1221,8 +1234,8 @@
         "closed_7d": 4,
         "followup_48h": 0,
         "followup_7d": 2,
-        "intake_48h": 1,
-        "intake_7d": 8,
+        "intake_48h": 3,
+        "intake_7d": 10,
         "open_followup_backed": 11,
         "open_intake_backed": 5,
         "recent_churns": [
@@ -1285,6 +1298,28 @@
         ],
         "recent_intakes": [
           {
+            "date": "2026-12-18",
+            "id": "HIP-TOPK-MOE-BITPACK-SHUFFLE-1",
+            "intakes": [
+              "intake-4240"
+            ],
+            "title": "[inference] When next touching `ggml-cuda/topk-moe.cu:201-204` on the experimental v14 branch, p\u2026",
+            "ts": "2026-12-18T10:27:01+00:00",
+            "via": "chore(intake): Stage-4 Dec 18 brief (intake-4240..4278, ",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-18",
+            "id": "LLAMA-LFM3-ARCH-FORWARD-PORT-PLAN-1",
+            "intakes": [
+              "intake-4265"
+            ],
+            "title": "[inference] Plan an experimental `lfm3` architecture forward-port (required upstream `b12128+`; \u2026",
+            "ts": "2026-12-18T10:27:01+00:00",
+            "via": "chore(intake): Stage-4 Dec 18 brief (intake-4240..4278, ",
+            "window_48h": true
+          },
+          {
             "date": "2026-12-17",
             "id": "HIP-FA-SPLITKV-MERGE-AND-LAYOUT-1",
             "intakes": [
@@ -1311,24 +1346,6 @@
             "title": "[inference] Profile live v13.1 GDN prefill triangular-inversion dispatch on MI210, then compare \u2026",
             "ts": "2026-12-15T16:14:55+00:00",
             "via": "research-intake: NeurIPS 2026 Tier-S + Tier-A batch (int",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-13",
-            "id": "MOE-TOKEN-ALPHA-MI210-FUSION-SCREEN-1",
-            "intakes": [],
-            "title": "[inference] Verify HIP topk-moe fusion still fires on MI210 gfx90a at r==k_train (zero regressio\u2026",
-            "ts": "2026-12-13T14:21:31+00:00",
-            "via": "research-intake(dec13): Stage 4 \u2014 31 entries (intake-397",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-13",
-            "id": "HIP-TABLE16-IQ4XS-CONVERT-1",
-            "intakes": [],
-            "title": "[inference] Port upstream PR #34534 packed table16 lookups to v13.1 ggml/src/ggml-cuda/convert.c\u2026",
-            "ts": "2026-12-13T14:21:31+00:00",
-            "via": "research-intake(dec13): Stage 4 \u2014 31 entries (intake-397",
             "window_48h": false
           }
         ]
@@ -1528,8 +1545,8 @@
         "closed_7d": 2,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 2,
-        "intake_7d": 3,
+        "intake_48h": 3,
+        "intake_7d": 4,
         "open_followup_backed": 6,
         "open_intake_backed": 7,
         "recent_churns": [
@@ -1554,6 +1571,17 @@
         ],
         "recent_followups": [],
         "recent_intakes": [
+          {
+            "date": "2026-12-18",
+            "id": "DS41F-CONDMEM-AUDIT-PATTERNS-1",
+            "intakes": [
+              "intake-4266"
+            ],
+            "title": "[non-inference] Adopt conditional-memory audit patterns from `CHORUS` (`intake-4266`, reusing ex\u2026",
+            "ts": "2026-12-18T10:27:01+00:00",
+            "via": "chore(intake): Stage-4 Dec 18 brief (intake-4240..4278, ",
+            "window_48h": true
+          },
           {
             "date": "2026-12-17",
             "id": "MOE-CACHE-HOST-SWIGLU-KLD-FIX-1",
@@ -1612,7 +1640,7 @@
       "track": "deepseek v41 flash evaluation"
     },
     {
-      "actionable_open": 20,
+      "actionable_open": 19,
       "age_days": 6,
       "archived_closed": 121,
       "blocked": 2,
@@ -1623,10 +1651,10 @@
       "domain": "inference-research",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 20,
+        "actionable": 19,
         "dep_blocked": 3,
         "inference_gated": 14,
-        "operator_gated": 2
+        "operator_gated": 3
       },
       "guarded": 0,
       "handoff": "speech-and-multimodal.md",
@@ -1650,8 +1678,8 @@
         "closed_7d": 2,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 0,
-        "intake_7d": 3,
+        "intake_48h": 1,
+        "intake_7d": 4,
         "open_followup_backed": 27,
         "open_intake_backed": 12,
         "recent_churns": [
@@ -1676,6 +1704,18 @@
         ],
         "recent_followups": [],
         "recent_intakes": [
+          {
+            "date": "2026-12-18",
+            "id": "SPEECH-MACOS-DESKTOP-AGENT-DRYRUN-1",
+            "intakes": [
+              "intake-4274",
+              "intake-4273"
+            ],
+            "title": "[non-inference] Run a dry-run-only paired macOS voice+screen probe wiring **`Freefall`** (MIT, p\u2026",
+            "ts": "2026-12-18T10:27:01+00:00",
+            "via": "chore(intake): Stage-4 Dec 18 brief (intake-4240..4278, ",
+            "window_48h": true
+          },
           {
             "date": "2026-12-15",
             "id": "VLM-TWINPRUNE-EVAL-AND-QVID-1",
@@ -1768,8 +1808,8 @@
         "closed_7d": 6,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 0,
-        "intake_7d": 8,
+        "intake_48h": 1,
+        "intake_7d": 9,
         "open_followup_backed": 8,
         "open_intake_backed": 4,
         "recent_churns": [
@@ -1831,6 +1871,18 @@
         "recent_followups": [],
         "recent_intakes": [
           {
+            "date": "2026-12-18",
+            "id": "QUANT-ATOMICCHAT-AD-V2-KLD-1",
+            "intakes": [
+              "intake-4243",
+              "intake-4242"
+            ],
+            "title": "[inference] Run our own KLD comparator (vs BF16 with alternating A/A floor) for the **MTP-capabl\u2026",
+            "ts": "2026-12-18T10:27:01+00:00",
+            "via": "chore(intake): Stage-4 Dec 18 brief (intake-4240..4278, ",
+            "window_48h": true
+          },
+          {
             "date": "2026-12-16",
             "id": "QWEN4-PLE-OFFLOAD-AND-Q8-AB-1",
             "intakes": [],
@@ -1862,15 +1914,6 @@
             "id": "QUANT-LLVQ-SPHERICAL-GPTQ-1",
             "intakes": [],
             "title": "[non-inference] Isolate LLVQ's Spherical GPTQ norm-reset error feedback in an offline 2-BPW abla\u2026",
-            "ts": "2026-12-15T16:14:55+00:00",
-            "via": "research-intake: NeurIPS 2026 Tier-S + Tier-A batch (int",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-15",
-            "id": "QUANT-LLVQ-CODEC-AND-GEMV-1",
-            "intakes": [],
-            "title": "[inference] Specify a standalone 24-dim Leech Lattice VQ (LLVQ) CPU reference codec and effectiv\u2026",
             "ts": "2026-12-15T16:14:55+00:00",
             "via": "research-intake: NeurIPS 2026 Tier-S + Tier-A batch (int",
             "window_48h": false
@@ -1938,8 +1981,8 @@
         "closed_7d": 8,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 1,
-        "intake_7d": 8,
+        "intake_48h": 2,
+        "intake_7d": 9,
         "open_followup_backed": 8,
         "open_intake_backed": 2,
         "recent_churns": [
@@ -2019,6 +2062,17 @@
         "recent_followups": [],
         "recent_intakes": [
           {
+            "date": "2026-12-18",
+            "id": "AKX-NOISY-INCUMBENT-RECEIPT-CHECK-1",
+            "intakes": [
+              "intake-4249"
+            ],
+            "title": "[non-inference] Fold the noisy-incumbent warning (`intake-4249`) into bounded manual kernel rece\u2026",
+            "ts": "2026-12-18T10:27:01+00:00",
+            "via": "chore(intake): Stage-4 Dec 18 brief (intake-4240..4278, ",
+            "window_48h": true
+          },
+          {
             "date": "2026-12-17",
             "id": "AKX-LACHESIS-LITMUS-AND-SENTRYWARD-1",
             "intakes": [
@@ -2056,15 +2110,6 @@
             "title": "[non-inference] Build an offline vector-clock HIP synchronization contract test module covering \u2026",
             "ts": "2026-12-15T08:30:11+00:00",
             "via": "research-intake: Dec 15 brief (intake-4042..4085, 14 box",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-14",
-            "id": "AKX-FPA-GFX90A-1",
-            "intakes": [],
-            "title": "[non-inference] Build an offline deterministic gfx90a (CDNA2: 104 CU, wave64, 64 KiB LDS, 1.6 TB\u2026",
-            "ts": "2026-12-14T10:23:13+00:00",
-            "via": "research-intake: Dec 14 brief (intake-4008..4041, 14 box",
             "window_48h": false
           }
         ]
@@ -2253,15 +2298,15 @@
         "INF-50",
         "INF-59"
       ],
-      "closed": 7,
-      "dispatchable": 9,
+      "closed": 8,
+      "dispatchable": 8,
       "domain": "inference-research",
       "effective_readiness": "blocked",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 5,
         "inference_gated": 0,
-        "operator_gated": 4
+        "operator_gated": 3
       },
       "guarded": 0,
       "handoff": "colab-training-program.md",
@@ -2285,10 +2330,10 @@
         "closed_7d": 6,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 2,
-        "intake_7d": 8,
+        "intake_48h": 4,
+        "intake_7d": 10,
         "open_followup_backed": 5,
-        "open_intake_backed": 4,
+        "open_intake_backed": 3,
         "recent_churns": [
           {
             "date": "2026-12-17",
@@ -2357,6 +2402,29 @@
         "recent_followups": [],
         "recent_intakes": [
           {
+            "date": "2026-12-18",
+            "id": "COLAB-PLATONIC-RECALL-SCREEN-1",
+            "intakes": [
+              "intake-4255",
+              "intake-4254"
+            ],
+            "title": "[non-inference] Run a bounded closed-form centered orthogonal Procrustes factual-recall screen (\u2026",
+            "ts": "2026-12-18T10:27:01+00:00",
+            "via": "chore(intake): Stage-4 Dec 18 brief (intake-4240..4278, ",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-18",
+            "id": "COLAB-EIR-CHECKOUT-RECONCILE-1",
+            "intakes": [
+              "intake-4256"
+            ],
+            "title": "[non-inference] Before implementing any RL or distillation comparator (`intake-4256`), reconcile\u2026",
+            "ts": "2026-12-18T10:27:01+00:00",
+            "via": "chore(intake): Stage-4 Dec 18 brief (intake-4240..4278, ",
+            "window_48h": true
+          },
+          {
             "date": "2026-12-17",
             "id": "COLAB-GRAD-ACCUM-TOKEN-NORM-AUDIT-1",
             "intakes": [
@@ -2386,30 +2454,12 @@
             "ts": "2026-12-16T09:34:22+00:00",
             "via": "chore(intake): Stage-4 Dec 16 brief (intake-4125..4167, ",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-16",
-            "id": "COLAB-DF2-DFUSION-AND-SPECO-HYGIENE-1",
-            "intakes": [],
-            "title": "[non-inference] Update the `COLAB-DF2-BLOCK16-SWEEP-1` Phase-1 spec to add one capped `+1 G4-h` \u2026",
-            "ts": "2026-12-16T09:34:22+00:00",
-            "via": "chore(intake): Stage-4 Dec 16 brief (intake-4125..4167, ",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-15",
-            "id": "COLAB-SELECTOR-LITETREE-HYGIENE-1",
-            "intakes": [],
-            "title": "[non-inference] Fold NVIDIA Model-Optimizer PR #3714's training hygiene (SWA from epoch 2, split\u2026",
-            "ts": "2026-12-15T08:30:11+00:00",
-            "via": "research-intake: Dec 15 brief (intake-4042..4085, 14 box",
-            "window_48h": false
           }
         ]
       },
       "last_advanced": "2026-12-17",
       "next_action": "Target Qwen4-35B-A3B for BLOCK16 (1h) & SELECTOR-FIT; PHOTON-KV 1-2h smoke only until Qwen4-27B",
-      "open": 9,
+      "open": 8,
       "priority": 0.1071,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): COLAB-PHOTON-KV-COMPRESSOR-27B-1 [non-inference] Train a PHOTON-style learned KV compresso",
@@ -2624,8 +2674,8 @@
         "closed_7d": 16,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 0,
-        "intake_7d": 3,
+        "intake_48h": 2,
+        "intake_7d": 5,
         "open_followup_backed": 42,
         "open_intake_backed": 12,
         "recent_churns": [
@@ -2704,6 +2754,30 @@
         ],
         "recent_followups": [],
         "recent_intakes": [
+          {
+            "date": "2026-12-18",
+            "id": "AUTOPILOT-WORK-UNIT-AND-STALL-AUDIT-1",
+            "intakes": [
+              "intake-4277",
+              "intake-4251",
+              "intake-4249"
+            ],
+            "title": "[non-inference] Extend existing AutoPilot trial/journal analysis (`intake-4249`, `intake-4251`) \u2026",
+            "ts": "2026-12-18T10:27:01+00:00",
+            "via": "chore(intake): Stage-4 Dec 18 brief (intake-4240..4278, ",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-18",
+            "id": "AUTOPILOT-ANCHOROPT-BOUNDARY-GUARD-1",
+            "intakes": [
+              "intake-4252"
+            ],
+            "title": "[non-inference] Map one residual failure onto an existing Wave BI/BJ or `MemRL` boundary (`Ancho\u2026",
+            "ts": "2026-12-18T10:27:01+00:00",
+            "via": "chore(intake): Stage-4 Dec 18 brief (intake-4240..4278, ",
+            "window_48h": true
+          },
           {
             "date": "2026-12-15",
             "id": "AP-FORENSICS-V2-SCORED-SPLIT-1",
@@ -2861,18 +2935,18 @@
       "track": "context folding progressive"
     },
     {
-      "actionable_open": 3,
+      "actionable_open": 2,
       "age_days": 1,
       "archived_closed": 185,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 212,
-      "closed_in_file": 27,
-      "dispatchable": 47,
+      "closed": 213,
+      "closed_in_file": 28,
+      "dispatchable": 46,
       "domain": "routing-and-optimization",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 3,
+        "actionable": 2,
         "dep_blocked": 9,
         "inference_gated": 23,
         "operator_gated": 12
@@ -2899,10 +2973,10 @@
         "closed_7d": 5,
         "followup_48h": 0,
         "followup_7d": 1,
-        "intake_48h": 1,
-        "intake_7d": 5,
+        "intake_48h": 2,
+        "intake_7d": 6,
         "open_followup_backed": 35,
-        "open_intake_backed": 12,
+        "open_intake_backed": 11,
         "recent_churns": [
           {
             "date": "2026-12-17",
@@ -2963,6 +3037,18 @@
         ],
         "recent_intakes": [
           {
+            "date": "2026-12-18",
+            "id": "SKILLBANK-ICSL-CAUSAL-PRUNE-GATE-1",
+            "intakes": [
+              "intake-4206",
+              "intake-4205"
+            ],
+            "title": "[non-inference] Building on landed `SKILLBANK-ICSL-PRUNE-COUNTERS-1` (`intake-4205`, `intake-420\u2026",
+            "ts": "2026-12-18T10:27:01+00:00",
+            "via": "chore(intake): Stage-4 Dec 18 brief (intake-4240..4278, ",
+            "window_48h": true
+          },
+          {
             "date": "2026-12-17",
             "id": "SKILLBANK-ICSL-PRUNE-COUNTERS-1",
             "intakes": [
@@ -2999,21 +3085,12 @@
             "ts": "2026-12-15T08:30:11+00:00",
             "via": "research-intake: Dec 15 brief (intake-4042..4085, 14 box",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-14",
-            "id": "ROUTE-MOER-SHADOW-1",
-            "intakes": [],
-            "title": "[inference] Prototype a read-only experimental callback capturing aggregated Qwen4-35B-A3B inter\u2026",
-            "ts": "2026-12-14T10:23:13+00:00",
-            "via": "research-intake: Dec 14 brief (intake-4008..4041, 14 box",
-            "window_48h": false
           }
         ]
       },
       "last_advanced": "2026-12-17",
       "next_action": "Run URE-1 shadow/URE-3 ablation; finish RTG-RETRAIN-1 (post-EG2); hold RI-10 / activate TD29 post-relaunch",
-      "open": 47,
+      "open": 46,
       "priority": 0.5714,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): URE-2a \u2014 Non-authoritative live cascade shadow. After CJ-16 \u2014 now a LOCAL judge cascade (o",
@@ -3565,18 +3642,18 @@
       "track": "kv prefix fork and paged attention"
     },
     {
-      "actionable_open": 3,
+      "actionable_open": 1,
       "age_days": 1,
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 368,
-      "closed_in_file": 88,
-      "dispatchable": 70,
+      "closed": 370,
+      "closed_in_file": 90,
+      "dispatchable": 68,
       "domain": "user-facing-harness",
       "effective_readiness": "actionable",
       "gate_breakdown": {
-        "actionable": 3,
+        "actionable": 1,
         "dep_blocked": 9,
         "inference_gated": 45,
         "operator_gated": 14
@@ -3603,10 +3680,10 @@
         "closed_7d": 14,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 1,
-        "intake_7d": 6,
+        "intake_48h": 4,
+        "intake_7d": 9,
         "open_followup_backed": 56,
-        "open_intake_backed": 15,
+        "open_intake_backed": 13,
         "recent_churns": [
           {
             "date": "2026-12-17",
@@ -3684,6 +3761,40 @@
         "recent_followups": [],
         "recent_intakes": [
           {
+            "date": "2026-12-18",
+            "id": "HARNESS-AUTOFA-RESIDUAL-TAGGER-1",
+            "intakes": [
+              "intake-4253"
+            ],
+            "title": "[non-inference] Add residual-cohort discovery and cited-event primary model-versus-harness label\u2026",
+            "ts": "2026-12-18T10:27:01+00:00",
+            "via": "chore(intake): Stage-4 Dec 18 brief (intake-4240..4278, ",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-18",
+            "id": "HARNESS-REPL-TOOL-AND-FINAL-RETRY-1",
+            "intakes": [
+              "intake-693",
+              "intake-4275"
+            ],
+            "title": "[non-inference] Reuse existing in-REPL stubs, `CALL`, `search_tools`/`describe_tool`, and `REPL-\u2026",
+            "ts": "2026-12-18T10:27:01+00:00",
+            "via": "chore(intake): Stage-4 Dec 18 brief (intake-4240..4278, ",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-18",
+            "id": "HARNESS-WORKER-MSG-EVIDENCE-AUDIT-1",
+            "intakes": [
+              "intake-4257"
+            ],
+            "title": "[non-inference] Run a zero-training evidence-first worker-message audit reusing existing `worker\u2026",
+            "ts": "2026-12-18T10:27:01+00:00",
+            "via": "chore(intake): Stage-4 Dec 18 brief (intake-4240..4278, ",
+            "window_48h": true
+          },
+          {
             "date": "2026-12-17",
             "id": "HARNESS-DIAG-RAS-AND-NANOCODE-CI-1",
             "intakes": [
@@ -3703,42 +3814,12 @@
             "ts": "2026-12-16T09:34:22+00:00",
             "via": "chore(intake): Stage-4 Dec 16 brief (intake-4125..4167, ",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-15",
-            "id": "HARNESS-INTERWHEN-VERIFY-MONITOR-1",
-            "intakes": [],
-            "title": "[non-inference] Port microsoft/interwhen's VerifyMonitor pattern (step_extractor / verify / fix)\u2026",
-            "ts": "2026-12-15T16:14:55+00:00",
-            "via": "research-intake: NeurIPS 2026 Tier-S + Tier-A batch (int",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-13",
-            "id": "HARNESS-COW-SANDBOX-FORK-1",
-            "intakes": [],
-            "title": "[non-inference] Prototype disposable Linux userns + overlayfs candidate forks (with memfd transi\u2026",
-            "ts": "2026-12-13T14:21:31+00:00",
-            "via": "research-intake(dec13): Stage 4 \u2014 31 entries (intake-397",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-12",
-            "id": "UFH-TAIL-SPILL-AND-FAILCLOSED-GATE-1",
-            "intakes": [
-              "intake-3944",
-              "intake-3943"
-            ],
-            "title": "[non-inference] Harden epyc-orchestrator tool execution grounded in Loop v0.7.1 source inspectio\u2026",
-            "ts": "2026-12-12T11:01:08+00:00",
-            "via": "research(intake): Dec 12 morning brief Stage 4 (intake-3",
-            "window_48h": false
           }
         ]
       },
       "last_advanced": "2026-12-17",
       "next_action": "CODEMODE-AB-V2 r2 -> CODEMODE-REL-FLIP -> CM-2/CM-4/CM-5 (CM-3, CODEMODE-GUARDS/EFFECT closed); CM-COMPACT Step 2; DATAFILTER-8B",
-      "open": 71,
+      "open": 69,
       "priority": 0.8214,
       "priority_basis": {
         "basis": "T0 inference-prep best open item (P): inference-prep UFH12-REQUESTB-FULL-PRIVATE-APPLY-1: harness fix (ws58)",

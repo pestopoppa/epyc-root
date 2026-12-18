@@ -522,6 +522,7 @@
 
 *Operator-approved 2026-12-18 via [`research/deep-dives/intake-20261218-dec18/stage3-plan.md`](../../research/deep-dives/intake-20261218-dec18/stage3-plan.md).*
 
-- [ ] **EVAL-TTC-REFINEMENT-VS-COMP-SPLIT-1** [non-inference] Add a refinement-versus-composition task-type split to the existing TTC adoption receipt (`Looped Transformers`, `intake-4271`) so any looped-transformer or recirculation claim reports generalization to longer-than-trained chains separately from refinement-only gains.
+- [x] **EVAL-TTC-REFINEMENT-VS-COMP-SPLIT-1** [non-inference] Add a refinement-versus-composition task-type split to the existing TTC adoption receipt (`Looped Transformers`, `intake-4271`) so any looped-transformer or recirculation claim reports generalization to longer-than-trained chains separately from refinement-only gains.
+  - ✅ 2026-12-18 DONE (`epyc-orchestrator@a6be9fb1`, `src/analysis/ttc_adoption_receipt.py`, `docs/templates/ttc-adoption-receipt.template.json`, `tests/unit/test_ttc_receipt_split.py`; `13/13` pytest PASS, `0` ruff): added explicit `refinement_only` vs `unseen_depth_composition` task-bucket split and fail-closed validator rejecting longer-chain generalization claims when the unseen-depth composition bucket is missing, empty, or below delta threshold.
       · done when: Updated TTC adoption receipt schema/template separating refinement-only vs unseen-depth composition task buckets.
       · gate: none        · inputs: `research/deep-dives/intake-20261218-dec18/d07.md`
