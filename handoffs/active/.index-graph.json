@@ -188,8 +188,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-18T16:55:30Z",
-  "head_sha": "3936f739094a9f86fe529e676b5282c8d249c2ce",
+  "generated_at": "2026-12-18T17:23:36Z",
+  "head_sha": "850a6e7a51d01d7d0f71758ed9e4e03d4297de7a",
   "inflow_summary": {
     "churn_48h": 25,
     "churn_7d": 126,
@@ -1114,7 +1114,7 @@
     },
     {
       "actionable_open": 3,
-      "age_days": 6,
+      "age_days": 0,
       "archived_closed": 138,
       "blocked": 0,
       "blocked_by": [],
@@ -1226,7 +1226,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-12",
+      "last_advanced": "2026-12-18",
       "next_action": "Run YARN-NATIVE-WINDOW-GATE; then the REPL-EMB-A7 file + bounded-read probe (harness-program.md); \u2265256k YaRN parked until C8-1",
       "open": 32,
       "priority": 0.4643,
