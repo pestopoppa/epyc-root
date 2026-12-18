@@ -188,8 +188,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-18T16:49:03Z",
-  "head_sha": "4fd8479b4f9aa21ae3df641e2200c876dd05481d",
+  "generated_at": "2026-12-18T16:50:41Z",
+  "head_sha": "060f4da614ff4ac994dfa69f592436eba16e893c",
   "inflow_summary": {
     "churn_48h": 25,
     "churn_7d": 126,
@@ -491,7 +491,7 @@
             "dest": null,
             "id": "MEMRL-EMBED-UPGRADE-CONTINUITY-SCREEN-1",
             "kind": "ticked",
-            "sha": "4fd8479b4f9aa21ae3df641e2200c876dd05481d",
+            "sha": "35647162f6a11f4210cb546f580aae7692c38235",
             "text": "[non-inference] J2: Screen closed-form embedding alignment (10..1,000 calibration pairs), rank-l\u2026",
             "window_48h": true
           },

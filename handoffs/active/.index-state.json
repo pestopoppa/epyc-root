@@ -2053,7 +2053,7 @@
             "dest": null,
             "id": "MEMRL-EMBED-UPGRADE-CONTINUITY-SCREEN-1",
             "kind": "ticked",
-            "sha": "4fd8479b4f9aa21ae3df641e2200c876dd05481d",
+            "sha": "35647162f6a11f4210cb546f580aae7692c38235",
             "text": "[non-inference] J2: Screen closed-form embedding alignment (10..1,000 calibration pairs), rank-l\u2026",
             "window_48h": true
           },
