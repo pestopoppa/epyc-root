@@ -188,27 +188,27 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-17T19:15:09Z",
-  "head_sha": "82e27df0744f08baf0a09522c76474a49c93160a",
+  "generated_at": "2026-12-18T01:20:44Z",
+  "head_sha": "04d0fcb0be28fdac8e4c2f7fb10cc397fc11fe59",
   "inflow_summary": {
-    "churn_48h": 17,
-    "churn_7d": 144,
+    "churn_48h": 18,
+    "churn_7d": 132,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 2,
-      "ticked": 15,
+      "ticked": 16,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 5,
-      "ticked": 139,
+      "ticked": 127,
       "transferred_folded": 0
     },
-    "closed_48h": 15,
-    "closed_7d": 139,
+    "closed_48h": 16,
+    "closed_7d": 127,
     "followup_48h": 0,
-    "followup_7d": 6,
+    "followup_7d": 5,
     "intake_48h": 28,
     "intake_7d": 115,
     "retired_churn_48h": [],
@@ -217,7 +217,7 @@
   "nodes": [
     {
       "actionable_open": 7,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 134,
       "blocked": 1,
       "blocked_by": [],
@@ -328,7 +328,7 @@
     },
     {
       "actionable_open": 2,
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 75,
       "blocked": 0,
       "blocked_by": [],
@@ -415,7 +415,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 4,
+      "age_days": 5,
       "archived_closed": 139,
       "blocked": 1,
       "blocked_by": [],
@@ -435,7 +435,7 @@
       "id": "EVL-10",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 2,
+        "churn_7d": 1,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -445,11 +445,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 2,
+        "closed_7d": 1,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 0,
@@ -464,15 +464,6 @@
             "kind": "ticked",
             "sha": "cbc5e224c75e763a1b5e9cb3c7cbb2a648a7af60",
             "text": "[non-inference] Add an offline BM25F field-weighting arm (weighting aliases/title/answers above \u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-10",
-            "dest": null,
-            "id": "REPL-EMB-LIMIT-RRF-CONTROL-1",
-            "kind": "ticked",
-            "sha": "3631a46b761107e4b06fd1e3f7dc55494cbafc48",
-            "text": "[non-inference] Add a LIMIT-small (46 documents, all pairs) plus synonym-variant control cell to\u2026",
             "window_48h": false
           }
         ],
@@ -521,7 +512,7 @@
     },
     {
       "actionable_open": 7,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 240,
       "blocked": 0,
       "blocked_by": [],
@@ -541,7 +532,7 @@
       "id": "EVL-14",
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 13,
+        "churn_7d": 12,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -551,11 +542,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 13,
+          "ticked": 12,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 13,
+        "closed_7d": 12,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -709,7 +700,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 4,
+      "age_days": 5,
       "archived_closed": 1269,
       "blocked": 0,
       "blocked_by": [],
@@ -805,7 +796,7 @@
     },
     {
       "actionable_open": 4,
-      "age_days": 3,
+      "age_days": 4,
       "archived_closed": 248,
       "blocked": 0,
       "blocked_by": [],
@@ -892,7 +883,7 @@
     },
     {
       "actionable_open": 1,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
@@ -912,7 +903,7 @@
       "id": "INF-50",
       "inflow": {
         "churn_48h": 1,
-        "churn_7d": 6,
+        "churn_7d": 3,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -922,11 +913,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "closed_48h": 1,
-        "closed_7d": 6,
+        "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 6,
@@ -959,33 +950,6 @@
             "kind": "ticked",
             "sha": "0e6fcc4f4149c663351a2d7861dc1a2fd1f87e1f",
             "text": "[non-inference] Run a zero-training mixed-precision drafter quantization A/B via existing llama-\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-10",
-            "dest": null,
-            "id": "INF50-DMTP-27B-AND-Q38FN-REPLAY-1",
-            "kind": "ticked",
-            "sha": "e1460bcef3c0e5a3ea9592c5ec7aaa804f796d29",
-            "text": "[non-inference] Run a zero-Colab-spend offline DMTP premise replay comparing native MTP vs stock\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-10",
-            "dest": null,
-            "id": "INF50-HIDRAFT-AND-WIN256-PROBE-1",
-            "kind": "ticked",
-            "sha": "8648732aa01e6982aab91cb698a8eb91f2e97f2c",
-            "text": "[non-inference] Run a zero-champion-contact offline long-context acceptance-ceiling probe on exi\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-10",
-            "dest": null,
-            "id": "INF50-PLASM-2BIT-HEAD-SCREEN-1",
-            "kind": "ticked",
-            "sha": "3631a46b761107e4b06fd1e3f7dc55494cbafc48",
-            "text": "[non-inference] Run an offline-only draft-head recall screen on captured Qwen4 draft hidden stat\u2026",
             "window_48h": false
           }
         ],
@@ -1068,7 +1032,7 @@
     },
     {
       "actionable_open": 3,
-      "age_days": 5,
+      "age_days": 6,
       "archived_closed": 138,
       "blocked": 0,
       "blocked_by": [],
@@ -1088,7 +1052,7 @@
       "id": "INF-59",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 6,
+        "churn_7d": 5,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1098,11 +1062,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 6,
+        "closed_7d": 5,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -1153,15 +1117,6 @@
             "kind": "ticked",
             "sha": "cc51140a7a0028cb97204beb54371bd61cec8393",
             "text": "[inference] Measure paired dense vs LSA sparse-attention task quality on `Qwen3.8-27B Q8_0` acro\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-10",
-            "dest": null,
-            "id": "INF59-AUTHORITY-TIER-AND-SOCKET-SCREEN-1",
-            "kind": "ticked",
-            "sha": "b77eeefd238c44cc6aa3da0e8cfeb92bdf78820f",
-            "text": "[non-inference] Port AuthorityKV's Apache-2.0 training-free protected/eligible/demoted tier-then\u2026",
             "window_48h": false
           }
         ],
@@ -1238,7 +1193,7 @@
     },
     {
       "actionable_open": 1,
-      "age_days": 4,
+      "age_days": 5,
       "archived_closed": 336,
       "blocked": 0,
       "blocked_by": [],
@@ -1258,7 +1213,7 @@
       "id": "INF-65",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 7,
+        "churn_7d": 5,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1268,11 +1223,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 7,
+          "ticked": 5,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 7,
+        "closed_7d": 5,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 2,
@@ -1323,24 +1278,6 @@
             "kind": "ticked",
             "sha": "2cce9b9add1c7d7c72dbf850d73cba6e0d965b04",
             "text": "[inference] Post-v12 only (after fdfabc802 v12 promotion): run a bounded MI210 Q8_0 bs=1 GEMV mi\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-11",
-            "dest": null,
-            "id": "MI210-DPP-WARP-REDUCE-MAX-1",
-            "kind": "ticked",
-            "sha": "65fa8d43baa0b710a4dcd781ebcbaca2b6d660e6",
-            "text": "[inference] Post-v12 only (after fdfabc802 v12 promotion): ISA-inspect gfx90a quantize_q8_1, top\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-11",
-            "dest": null,
-            "id": "HC-W39-LDS-STALL-AUDIT-AND-SWIZZLE-1",
-            "kind": "ticked",
-            "sha": "2e1177d553202c9af0ddb6935fe2825470b85ba5",
-            "text": "[inference] Post-v12 only (after fdfabc802 v12 promotion): profile qwen4-hc-mfma-w39.cuh on MI21\u2026",
             "window_48h": false
           }
         ],
@@ -1438,7 +1375,7 @@
     },
     {
       "actionable_open": 1,
-      "age_days": 2,
+      "age_days": 3,
       "archived_closed": 161,
       "blocked": 0,
       "blocked_by": [],
@@ -1590,7 +1527,7 @@
     },
     {
       "actionable_open": 2,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 112,
       "blocked": 0,
       "blocked_by": [],
@@ -1721,7 +1658,7 @@
     },
     {
       "actionable_open": 19,
-      "age_days": 5,
+      "age_days": 6,
       "archived_closed": 121,
       "blocked": 2,
       "blocked_by": [],
@@ -1839,7 +1776,7 @@
     },
     {
       "actionable_open": 1,
-      "age_days": 2,
+      "age_days": 3,
       "archived_closed": 72,
       "blocked": 0,
       "blocked_by": [],
@@ -1859,7 +1796,7 @@
       "id": "INF-80",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 8,
+        "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1869,11 +1806,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 8,
+          "ticked": 7,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 8,
+        "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -1942,15 +1879,6 @@
             "kind": "ticked",
             "sha": "2c9005fe2e8a8c5ddc6e08574d6b31a4949293e2",
             "text": "[non-inference] Port PR #34170's MUL_MAT_IQ_EXACT regression test (adapted to our test-backend-o\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-10",
-            "dest": null,
-            "id": "IQ-PAIR1-TRELLIS-AND-ENTROPY-AUDIT-1",
-            "kind": "ticked",
-            "sha": "a583e232149fa722b40e350b91da6a6533351e5c",
-            "text": "[non-inference] Run (a) an offline entropy-slack audit of our deployed Q8_0, Q4_K_M, and IQ4_XS \u2026",
             "window_48h": false
           }
         ],
@@ -2025,7 +1953,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 153,
       "blocked": 0,
       "blocked_by": [
@@ -2217,7 +2145,7 @@
     },
     {
       "actionable_open": 1,
-      "age_days": 14,
+      "age_days": 15,
       "archived_closed": 24,
       "blocked": 0,
       "blocked_by": [],
@@ -2286,7 +2214,7 @@
     },
     {
       "actionable_open": 15,
-      "age_days": 1,
+      "age_days": 2,
       "blocked": 0,
       "blocked_by": [
         "INF-70"
@@ -2373,7 +2301,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "blocked": 0,
       "blocked_by": [
         "INF-50",
@@ -2393,22 +2321,22 @@
       "handoff": "colab-training-program.md",
       "id": "INF-89",
       "inflow": {
-        "churn_48h": 3,
-        "churn_7d": 6,
+        "churn_48h": 4,
+        "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 5,
+          "ticked": 6,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 5,
+        "closed_48h": 3,
+        "closed_7d": 6,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
@@ -2416,6 +2344,15 @@
         "open_followup_backed": 5,
         "open_intake_backed": 2,
         "recent_churns": [
+          {
+            "date": "2026-12-17",
+            "dest": null,
+            "id": "COLAB-TSUKI-QWEN4-REPLICATION-SMOKE-1",
+            "kind": "ticked",
+            "sha": "730fcf5c3d21fee24928d7eb9c431e8929f0d624",
+            "text": "[non-inference] Operator-approved exemption of Tsuki's closed-form Woodbury null-space ridge opt\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-17",
             "dest": null,
@@ -2546,7 +2483,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 17,
+      "age_days": 18,
       "archived_closed": 149,
       "blocked": 0,
       "blocked_by": [
@@ -2615,7 +2552,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 2,
+      "age_days": 3,
       "archived_closed": 102,
       "blocked": 0,
       "blocked_by": [
@@ -2704,7 +2641,7 @@
     },
     {
       "actionable_open": 10,
-      "age_days": 1,
+      "age_days": 2,
       "archived_closed": 314,
       "blocked": 0,
       "blocked_by": [],
@@ -2872,7 +2809,7 @@
     },
     {
       "actionable_open": 3,
-      "age_days": 2,
+      "age_days": 3,
       "archived_closed": 213,
       "blocked": 0,
       "blocked_by": [],
@@ -2892,7 +2829,7 @@
       "id": "RTG-08",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 3,
+        "churn_7d": 2,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -2902,11 +2839,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 1,
-          "ticked": 2,
+          "ticked": 1,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 2,
+        "closed_7d": 1,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 1,
@@ -2930,15 +2867,6 @@
             "kind": "removed_declined",
             "sha": "cdee65c595d00f5ebb799c9052c4f491306aa9d6",
             "text": "[non-inference] Make the orchestrator REPL loop record per-turn tool calls and tool-output text \u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-10",
-            "dest": null,
-            "id": "CM-PREFIX-FREEZE-AND-AUTHORITY-AUDIT-1",
-            "kind": "ticked",
-            "sha": "3631a46b761107e4b06fd1e3f7dc55494cbafc48",
-            "text": "[non-inference] Run a one-off non-inference audit of epyc-orchestrator request assembly enforcin\u2026",
             "window_48h": false
           }
         ],
@@ -2988,7 +2916,7 @@
     },
     {
       "actionable_open": 2,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 185,
       "blocked": 0,
       "blocked_by": [],
@@ -3159,7 +3087,7 @@
     },
     {
       "actionable_open": 3,
-      "age_days": 9,
+      "age_days": 10,
       "archived_closed": 102,
       "blocked": 0,
       "blocked_by": [
@@ -3228,7 +3156,7 @@
     },
     {
       "actionable_open": 1,
-      "age_days": 9,
+      "age_days": 10,
       "archived_closed": 317,
       "blocked": 0,
       "blocked_by": [],
@@ -3295,7 +3223,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 9,
+      "age_days": 10,
       "archived_closed": 380,
       "blocked": 0,
       "blocked_by": [],
@@ -3364,7 +3292,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 4,
+      "age_days": 5,
       "archived_closed": 121,
       "blocked": 0,
       "blocked_by": [],
@@ -3496,7 +3424,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 2,
+      "age_days": 3,
       "archived_closed": 450,
       "blocked": 0,
       "blocked_by": [],
@@ -3516,7 +3444,7 @@
       "id": "RTG-58",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 21,
+        "churn_7d": 19,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3526,13 +3454,13 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 21,
+          "ticked": 19,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 21,
+        "closed_7d": 19,
         "followup_48h": 0,
-        "followup_7d": 2,
+        "followup_7d": 1,
         "intake_48h": 0,
         "intake_7d": 7,
         "open_followup_backed": 14,
@@ -3620,15 +3548,6 @@
             "ts": "2026-12-11T16:19:56+00:00",
             "via": "chore(s1-gpu): Wrap-Up #277 \u2014 close KPF-42-PREFILL-DENSE",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-10",
-            "id": "MI210-QSA-Q4V-KV-1",
-            "intakes": [],
-            "title": "[inference] (post-v12 / v13 kernel toolkit) Support asymmetric `q8_0` K + `q4_0` V inside the fu\u2026",
-            "ts": "2026-12-10T20:11:07+00:00",
-            "via": "handoffs(kv-cache): file MI210-QSA-Q4V-KV-1 (q8_0 K / q4",
-            "window_48h": false
           }
         ],
         "recent_intakes": [
@@ -3701,7 +3620,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 0,
+      "age_days": 1,
       "archived_closed": 280,
       "blocked": 1,
       "blocked_by": [],
@@ -3721,7 +3640,7 @@
       "id": "UFH-01",
       "inflow": {
         "churn_48h": 3,
-        "churn_7d": 19,
+        "churn_7d": 18,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3731,11 +3650,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 19,
+          "ticked": 18,
           "transferred_folded": 0
         },
         "closed_48h": 3,
-        "closed_7d": 19,
+        "closed_7d": 18,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -3893,7 +3812,7 @@
     },
     {
       "actionable_open": 2,
-      "age_days": 16,
+      "age_days": 17,
       "archived_closed": 2,
       "blocked": 0,
       "blocked_by": [],
