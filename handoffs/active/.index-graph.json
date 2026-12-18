@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-18T11:30:37Z",
-  "head_sha": "6b87c7fc0f1dfcfdbf3d1ea58957ffba26afbc16",
+  "generated_at": "2026-12-18T12:37:30Z",
+  "head_sha": "df8f68ef51cf9d1d836419fc03dcafe4c551d22a",
   "inflow_summary": {
-    "churn_48h": 23,
-    "churn_7d": 130,
+    "churn_48h": 24,
+    "churn_7d": 131,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 23,
+      "ticked": 24,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 5,
-      "ticked": 125,
+      "ticked": 126,
       "transferred_folded": 0
     },
-    "closed_48h": 23,
-    "closed_7d": 125,
+    "closed_48h": 24,
+    "closed_7d": 126,
     "followup_48h": 0,
     "followup_7d": 5,
     "intake_48h": 32,
@@ -435,7 +435,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 5,
+      "age_days": 0,
       "archived_closed": 139,
       "blocked": 1,
       "blocked_by": [],
@@ -454,22 +454,22 @@
       "handoff": "memory-program.md",
       "id": "EVL-10",
       "inflow": {
-        "churn_48h": 0,
-        "churn_7d": 1,
+        "churn_48h": 1,
+        "churn_7d": 2,
         "churn_breakdown_48h": {
-          "completed_archive": 0,
-          "removed_declined": 0,
-          "ticked": 0,
-          "transferred_folded": 0
-        },
-        "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
           "ticked": 1,
           "transferred_folded": 0
         },
-        "closed_48h": 0,
-        "closed_7d": 1,
+        "churn_breakdown_7d": {
+          "completed_archive": 0,
+          "removed_declined": 0,
+          "ticked": 2,
+          "transferred_folded": 0
+        },
+        "closed_48h": 1,
+        "closed_7d": 2,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 0,
@@ -477,6 +477,15 @@
         "open_followup_backed": 19,
         "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-18",
+            "dest": null,
+            "id": "MEMRL-VENN-TOPUP-1",
+            "kind": "ticked",
+            "sha": "df8f68ef51cf9d1d836419fc03dcafe4c551d22a",
+            "text": "[inference] Collect ~150-200 additional strictly-disjoint unseen non-VL non-504 rows onto /mnt/r\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-13",
             "dest": null,
@@ -510,7 +519,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-13",
+      "last_advanced": "2026-12-18",
       "next_action": "Run memt.gguf recall audit (MEM-DSWAP-BIAS-AUDIT-1 merged); write M-12f note & advance UTM-P1a.3/V2",
       "open": 25,
       "priority": 0.3214,
