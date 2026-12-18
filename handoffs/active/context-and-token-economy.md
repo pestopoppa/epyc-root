@@ -418,3 +418,8 @@ All facts below are verified from `repos/epyc-inference-research/orchestration/m
 - [ ] **PROMPT-VERIFY-BEFORE-WRITE-AB-1** [inference] Evaluate `Verify Before Write` vs concise `don't overthink` vs baseline as `prompt_cue` arms under the three-budget rule on Qwen4-35B-A3B (`:8070`) and DS41F-1214 (`:8074`), reporting full-denominator accuracy, thinking tokens, wall time, and timeout rate (treating `intake-4229` solely as an unverified prompt template with zero inline benchmark claims relied upon).
       · done when: Paired three-budget A/B receipt reports accuracy, thinking tokens, wall time, and timeout rate on frozen T2/T3 suites with GO/DROP verdict.
       · gate: none        · inputs: `research/deep-dives/intake-20261217-dec17/d07.md`
+
+### Dec 18, 2026 Morning Brief — Monitors (`intake-1260`, `intake-4154`, `intake-4155`, `intake-4268`, `intake-4269`, zero checkboxes)
+
+- `M4`: `DeepMind Recirculation` (`intake-1260`, `D07-A2`) — arXiv is now `2608.17981v3` (index anchors cite v1; re-read before citing). Remains unbuilt: zero local code/handoff refs, retired/frozen bases, serial prefill, adaptive variant requires MLP training; pair any future screen with `P6 / EVAL-TTC-REFINEMENT-VS-COMP-SPLIT-1`.
+- `M4`: JEPA cluster (`intake-4154` v1 + `intake-4269` Platonic Reasoning, `intake-4155` v3 + `intake-4268` LeJEPA/SIGReg) — zero serving levers; no retrieval/non-text modality trigger.

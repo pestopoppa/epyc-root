@@ -22,7 +22,7 @@
 
 | Month | Pool (est. G4-h) | Committed Ceiling (Immediate + Smoke) | Burned (G4-h) | Units Burned | Remaining (est. G4-h) |
 |---|---:|---:|---:|---:|---:|
-| **2026-12** | **202.4 h** (2,500 CU @ 12.35/hr) | **14–34 h** (`Qwen4-35B-A3B` sweep/selector + 1h DFusion + 5–15h DSpruce pilot + 2–3h `P10` Tsuki smoke; PHOTON smoke DEFERRED; Healing/ilogs declined 0h; SpillKV monitored 0h) | **4.26 h** (2 sessions) | **52.64 / 2,499.86** (`2,447.22 CU` left, `0.00/hr`) | **~198.2 h** |
+| **2026-12** | **202.4 h** (2,500 CU @ 12.35/hr) | **14–34 h** (`Qwen4-35B-A3B` sweep/selector + 1h DFusion + 5–15h DSpruce pilot + 2–3h `P10` Tsuki smoke; PHOTON smoke DEFERRED; Healing/ilogs declined 0h; SpillKV/REINFORCE-K/CoMO monitored 0h; Platonic CPU-first/optional <0.5h gated; Tsuki DROP pending reconcile) | **4.26 h** (2 sessions) | **52.64 / 2,499.86** (`2,447.22 CU` left, `0.00/hr`) | **~198.2 h** |
 
 ### Operator Ratification — 2026-12-16 Month-1 Colab Execution Queue
 - **Approved by operator (Daniele, 2026-12-16T09:49Z)** via `antigravity_cli.ipynb` (Colab Ultra 20x G4/H100 runtime, `9–19 G4-h` committed ceiling out of `~200 G4-h/mo`, `0.0 h` burned):
@@ -173,3 +173,16 @@ Deferred jobs waiting on post-lineup-swap fresh `<think>`/tool/code traces or po
       · gate: none        · inputs: `research/deep-dives/intake-20261217-dec17/d04.md`
 
 - **Monitors & Declines (`2026-12-17`, zero checkboxes):** Voyage AI `ilogs` (`intake-4195`/`4196`, `2–6 G4-h`) **DECLINED** (`0 G4-h`, log storage not a bottleneck, no ROCm path, copy-drafting covered by `suffix-v5`); `SpillKV` (`intake-4193`/`4238`, `<=4 G4-h`) held `M2` (`0 G4-h`, Wave-1 confirmed trainer/weights not yet public; stays behind PHOTON); `ArtRL` (`intake-4208`) held `M2` behind `HARNESS-ADAPTER-LOCAL-PILOT-1 NO_GO (-8.00 pp)`.
+
+### Dec 18, 2026 Morning Brief (`intake-4246`, `intake-4254..4257`, `intake-4267`, `intake-4278`)
+
+*Operator-approved 2026-12-18 via [`research/deep-dives/intake-20261218-dec18/stage3-plan.md`](../../research/deep-dives/intake-20261218-dec18/stage3-plan.md).*
+
+- [ ] **COLAB-PLATONIC-RECALL-SCREEN-1** [non-inference] Run a bounded closed-form centered orthogonal Procrustes factual-recall screen (`intake-4254`, `intake-4255`; note blog raw 0-shot rose `16.2% -> 36.8%` vs `47.4%` 3-shot ceiling, Instruct `39.5% -> 43.5%` vs `55.3%`): **EPYC CPU SVD fit preferred** (`0 G4-h`), with optional `<0.5 G4-h` activation collection ONLY after explicit eligibility review and extraction-cost preflight (do not assume Tsuki exemption transfers; `0 G4-h` added to headline ceiling until approved). Freeze `200` calibration + `200` relation/subject-disjoint eval facts and compare chat-correct 0-shot, 3-shot, mean-shift, identity, shuffled pairs, rank-64, and full rotation with paired bootstrap/McNemar CIs; validate residual-layer and final-prompt-token parity in an isolated reference harness, and cost an experimental `llama.cpp` matrix-patch path only if a positive lower paired CI bound passes (`llama-adapter.cpp:22-28` `ggml_add` is mean-shift only, not `dxd` rotation).
+      · done when: Disjoint 200/200 paired screen receipt with all 7 controls + reference-harness parity; experimental matrix-patch costed only on positive lower CI bound.
+      · gate: eligibility-review (for optional <0.5 G4-h only)        · inputs: `research/deep-dives/intake-20261218-dec18/d04.md`
+- [ ] **COLAB-EIR-CHECKOUT-RECONCILE-1** [non-inference] Before implementing any RL or distillation comparator (`intake-4256`), reconcile the stale local `/mnt/raid0/llm/epyc-inference-research` checkout (`ed80dce67`, missing `scripts/colab_prep/` and showing pre-fix `memento_sft.py:810-811`) with the handoff-cited `EIR@f405620ae` (token normalization), `EIR@c64789bbb` (DSpruce package), and `EIR@77d393b54` / `f2efe8de4` (pilot receipt) in an up-to-date read-only view, preserving existing token-normalization work; also reconcile `colab-training-program.md:25` headline `14-34 h` commitment against the Dec 17 `Tsuki` `DROP` (`EIR@4842aca0f`, line 85) without silently releasing budgeted hours.
+      · done when: Verified checkout/view revision receipt confirming real loss/pilot/DSpruce artifacts plus explicit Tsuki-row budget reconciliation note.
+      · gate: none        · inputs: `research/deep-dives/intake-20261218-dec18/d04.md`
+
+- **Monitors (`2026-12-18`, `0 G4-h` added, zero checkboxes):** `M2` monitors `Invariant-kernel` (`intake-4246`, `D02-A1`) batch-invariance probe before rollout-log-prob reuse; `REINFORCE-K` (`intake-4256`, `D04-A3`, alphaXiv DOI `10.83249/qmm1-w919`, `0 G4-h`, `1–4 G4-h` only after `HARNESS-ADAPTER-LOCAL-PILOT-1 NO_GO -8.00 pp` lifts; KL direction disputed in author comments); `CoMO` (`intake-4257`, `D04-A4`, `0 G4-h`, paper full run `55–60 B300-h`, `delta=1` `1.56x` tokens; `8–16 G4-h` reduced pilot only after separate RL eligibility); `CHORUS` / `chorus-grad-8b` (`intake-4267/4278`, `D06-A5`, `W1B-A2`, FSDP `42%` est. MFU, no CPU offload or measured run).

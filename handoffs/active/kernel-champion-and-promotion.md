@@ -446,3 +446,14 @@
       · gate: none        · inputs: `research/deep-dives/intake-20261217-dec17/d02.md` `research/deep-dives/intake-20261217-dec17/d03.md` `research/deep-dives/intake-20261217-dec17/w1a.md`
 
 - **Monitors & Declines (`2026-12-17`, zero checkboxes):** `llama.cpp#32741` (`intake-2792` re-encounter) kept off `:8070` (`q8_0` KV decode `gqa_ratio>=12` routes to sparse tile kernel; `DKQ=576` bypass & head-64 defect); `vllm#67445` (`intake-4236`) **DECLINED** (RDNA WMMA tables, omits atomic merge); `qwen4-hyperopt` (`intake-4176`) two-stage bit-plane `Q8_0` LM head retained `M1` reopen candidate; `llama.cpp#34386` (`intake-4168`) overturned (`K1`, fork already tiles `n_t>32` in HIP `w32y`).
+
+### Dec 18, 2026 Morning Brief (`intake-4240`, `intake-4265`)
+
+*Operator-approved 2026-12-18 via [`research/deep-dives/intake-20261218-dec18/stage3-plan.md`](../../research/deep-dives/intake-20261218-dec18/stage3-plan.md).*
+
+- [ ] **HIP-TOPK-MOE-BITPACK-SHUFFLE-1** [inference] When next touching `ggml-cuda/topk-moe.cu:201-204` on the experimental v14 branch, pack `(ordered_float_key, ~expert)` into a single 64-bit word (per `openxla/xla#55644`, `intake-4240`) so the wave64 argmax reduction uses one 64-bit shuffle instead of three (`val`, `val_s`, `expert`); gate on bit-exact routing parity on `gfx90a` (`topk-moe.cu` has no runtime-indexed `tmp[K]` spill pathology; leave `argsort.cu` bitonic path untouched; `xla#55644` was only tested on `gfx942`/`gfx950`).
+      · done when: Bit-exact MoE top-k routing parity on gfx90a plus rocprofv3 VGPR/latency receipt on experimental v14 build.
+      · gate: v14 rebase        · inputs: `research/deep-dives/intake-20261218-dec18/d01.md`
+- [ ] **LLAMA-LFM3-ARCH-FORWARD-PORT-PLAN-1** [inference] Plan an experimental `lfm3` architecture forward-port (required upstream `b12128+`; local `llama.cpp@b50185a54` has `lfm2`/`lfm2moe` only in `src/llama-arch.cpp:124`, no `lfm3.cpp`) and GGUF metadata/token parity smoke on EPYC CPU and MI210 (initial estimate `2-5` engineering days, revised after upstream diff inspection) prior to `Voltron-1.4-mini` / `LFM3-1.7B` (`intake-4265`) quality runs; do not modify production or declare phone fit from weight bytes.
+      · done when: Upstream lfm3 diff/effort inspection plus isolated experimental CPU/MI210 GGUF load and token-parity smoke receipt.
+      · gate: experimental-prefix        · inputs: `research/deep-dives/intake-20261218-dec18/d06.md`

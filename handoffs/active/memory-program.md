@@ -436,3 +436,8 @@ coherent, 0 degenerate; skills a clean post-purge slate. Remaining items are fol
 ### Dec 17, 2026 Morning Brief — Monitor (`intake-4206`, zero checkboxes)
 
 - `M3` (`socialtrait/icsl-skill-distill`): retain `SkillStats` pruning as reference for `SKILLBANK-ICSL-PRUNE-COUNTERS-1` (no-harm claim unablated).
+
+### Dec 18, 2026 Morning Brief — Cross-References (`intake-4206`, `intake-4252`, zero checkboxes)
+
+- `AnchorOpt` (`intake-4252`, `D03-A7`): write-side controller evaluation on isolated copied stores with matched construction and held-out queries is tracked inside `P2 / AUTOPILOT-ANCHOROPT-BOUNDARY-GUARD-1` (`handoffs/active/autopilot-program.md`); episodic live-write isolation remains intact.
+- `ICSL` (`intake-4206`, `D03-A12`): advisory pruning remains offline/advisory; causal gate tracked in `P3 / SKILLBANK-ICSL-CAUSAL-PRUNE-GATE-1` (`handoffs/active/routing-program.md`).

@@ -719,3 +719,11 @@
       · gate: none        · inputs: `research/deep-dives/intake-20261217-dec17/d07.md`
 
 - **Record-Only (`2026-12-17`, Note 23, zero checkboxes):** `Nemotron 3.5 Decision 8B` (`intake-4214..4216`) recorded only per Dec 16 operator decision — **zero test plan created**; SGLang cookbook unsupported on ROCm.
+
+### Dec 18, 2026 Morning Brief (`intake-4205`, `intake-4206`)
+
+*Operator-approved 2026-12-18 via [`research/deep-dives/intake-20261218-dec18/stage3-plan.md`](../../research/deep-dives/intake-20261218-dec18/stage3-plan.md).*
+
+- [ ] **SKILLBANK-ICSL-CAUSAL-PRUNE-GATE-1** [non-inference] Building on landed `SKILLBANK-ICSL-PRUNE-COUNTERS-1` (`intake-4205`, `intake-4206`), preserve the distinction between all-in prompt injection and actual skill pick opportunity: make advisory `identify_icsl_prune_candidates` output explicitly refuse low-pick decisions when no measured pick event exists, mark `replay_icsl_prune_ab` as descriptive cohort filtering (removing pruned-skill records induces selection bias), and gate any live eviction on a matched full-denominator later-window causal test.
+      · done when: Advisory guard refusing low-pick prune without pick opportunity, documented replay_icsl_prune_ab selection caveat, and full-denominator causal gate spec.
+      · gate: none        · inputs: `research/deep-dives/intake-20261218-dec18/d03.md`

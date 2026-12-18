@@ -1135,3 +1135,8 @@ orchestrator prefix-cache rows), [`agentic-serving-harness-fixes.md`](harness-pr
 
 - `M1` (`llama.cpp#34910`): monitor KV-cache CoW split in `seq_add`/`seq_div` for future `--kv-unified` callers.
 - `M2` (`InferGen` `intake-4191`/`4192`): retain joint-recoverability rule (prefix hit only at positions in `KV-truncatable ∩ GDN-snapshot`) as offline hybrid prefix-cache reference; no PyTorch/NVIDIA compiler port.
+
+### Dec 18, 2026 Morning Brief — Monitors & Declines (`intake-4247`, `intake-4263`, zero checkboxes)
+
+- `M3`: `TraCT` (`intake-4263`, `2612.13607v1`, `D05-A1`) — if `HSF-5.P` pinned host mirror (`kv-host-mirror.cu`) ever becomes multi-process, reuse offset-addressed pointer-free chunk metadata and release-ordered publish generation (no cross-host lock needed on coherent DDR5).
+- **DECLINED:** `MFlashKV-PLE-RDNA` (`intake-4247`, `D02-A3`) — no spare NVMe on host (single RAID0 across both data drives), RDNA wave32-only code, existing slot save/restore covers cold resume.

@@ -549,3 +549,13 @@
       · done when: Extended AKX receipt schema, gfx90a litmus fixtures (including weakened-order fail test), and SentryWard AMD adapter spec pass targeted pytest.
       · 2026-12-17 DONE (S3, `epyc-inference-research@d5d6a6bdc`, `data/c26-campaign-20261217/AKX-LACHESIS-LITMUS-AND-SENTRYWARD-1.json`): landed `scripts/analysis/akx_lachesis_litmus_and_sentryward.py` + `docs/design/akx-lachesis-litmus-sentryward-spec-20261217.md` + `tests/test_akx_lachesis_litmus.py` (`24/24` pytest PASS, `0` ruff); covers Hyperloom 3-arm non-aliasing receipts, Lachesis metadata, bounded `gfx90a` release/acquire & LDS-reuse litmus PASS + weakened-order FAIL controls, and advisory SentryWard AMD adapter with explicit `unsupported` outcomes (AutoKernel autonomous search loop kept `HARD_HELD`). [no-belief: build/landing]
       · gate: none        · inputs: `research/deep-dives/intake-20261217-dec17/d03.md` `research/deep-dives/intake-20261217-dec17/w1b.md`
+
+### Dec 18, 2026 Morning Brief (`intake-4246`, `intake-4249`)
+
+*Operator-approved 2026-12-18 via [`research/deep-dives/intake-20261218-dec18/stage3-plan.md`](../../research/deep-dives/intake-20261218-dec18/stage3-plan.md).*
+
+- [ ] **AKX-NOISY-INCUMBENT-RECEIPT-CHECK-1** [non-inference] Fold the noisy-incumbent warning (`intake-4249`) into bounded manual kernel receipt review, reusing the existing alternating A/A noise-floor harness and frozen gate-parameter snapshots (AutoKernel autonomous search loop stays RETIRED / HARD-HELD).
+      · done when: Updated manual kernel receipt checklist referencing alternating A/A noise-floor and frozen gate-parameter snapshots.
+      · gate: none        · inputs: `research/deep-dives/intake-20261218-dec18/d03.md`
+
+- **Knowledge Notes (`2026-12-18`, zero checkboxes):** `K1` records `Invariant-kernel` (`intake-4246`, `D02-A2`) fixed-order split-KV/no-split-K/GDN-C64 reduction rules (spec decode incompatible; AutoKernel remains hard-held).

@@ -517,3 +517,11 @@
 - [x] **EVAL-FACTORIO-T5-VERIFIER-PILOT-1** [non-inference] Keep the local 60-task T4 baseline (44/60 = 73.3%) intact and prepare a bounded **separate T5** two-world FactorioBench (`intake-4202`) verifier/adapter pilot spec (one circuits + one repair world, frozen world manifest/save hash, deterministic no-change/failure controls, isolated headless unseen-shift replay, missing-as-failure strict export); resolve `tier_specs.py:679-690` T5 registration and local 60-task T4 manifest provenance without provisioning Factorio licenses or running 6h rollouts until pilot passes. — **Done 2026-12-17** (`epyc-orchestrator@50ca6026`, `no-belief: offline-spec`): registered T5 in separate `PILOT_TIER_SPECS[5]` (keeping `TIER_SPECS` `{0,1,2,3}` and T4 `44/60 = 73.3%` untouched) with `spec_for(5)` fallback and `validate_factorio_t5_export` (missing-as-failure, `frontier_eligible=False`, deterministic failing controls, 64-hex `save_sha256`, `headless_isolated=True`) in `src/autopilot_core/tier_specs.py`, wrote `docs/experiments/factorio_t5_verifier_pilot_spec.md` (T4 60-task manifest honestly marked unlocated/external, `save_sha256: <TBD-ON-PROVISION>`), and added `tests/test_factorio_t5_verifier_spec.py` (`13/13` new, `32/32` with contracts, `0` ruff; no licenses/rollouts).
       · done when: Two-world T5 verifier/adapter spec + deterministic no-change control test pass offline with local T4 baseline provenance documented.
       · gate: none        · inputs: `research/deep-dives/intake-20261217-dec17/d06.md`
+
+### Dec 18, 2026 Morning Brief (`intake-4271`)
+
+*Operator-approved 2026-12-18 via [`research/deep-dives/intake-20261218-dec18/stage3-plan.md`](../../research/deep-dives/intake-20261218-dec18/stage3-plan.md).*
+
+- [ ] **EVAL-TTC-REFINEMENT-VS-COMP-SPLIT-1** [non-inference] Add a refinement-versus-composition task-type split to the existing TTC adoption receipt (`Looped Transformers`, `intake-4271`) so any looped-transformer or recirculation claim reports generalization to longer-than-trained chains separately from refinement-only gains.
+      · done when: Updated TTC adoption receipt schema/template separating refinement-only vs unseen-depth composition task buckets.
+      · gate: none        · inputs: `research/deep-dives/intake-20261218-dec18/d07.md`

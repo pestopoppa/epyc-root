@@ -430,3 +430,13 @@
 
 - **Declined:** `Code Any Shape` (`intake-4217..4219`, 3D CAD photo-to-Python synthesis outside stack scope).
 - **Monitors (`M4`):** `Frame Attention` (`intake-4220`) and `huggingface/diffusers.js` (`intake-4223`).
+
+### Dec 18, 2026 Morning Brief (`intake-4154`, `intake-4269`, `intake-4273`, `intake-4274`)
+
+*Operator-approved 2026-12-18 via [`research/deep-dives/intake-20261218-dec18/stage3-plan.md`](../../research/deep-dives/intake-20261218-dec18/stage3-plan.md).*
+
+- [ ] **SPEECH-MACOS-DESKTOP-AGENT-DRYRUN-1** [non-inference] Run a dry-run-only paired macOS voice+screen probe wiring **`Freefall`** (MIT, prioritized lower-wiring baseline, `intake-4274`: `FREEFALL_OPENAI_COMPATIBLE_BASE_URL` via SSH local forward to EPYC `:8000/v1`, `whisper-local` literal loopback `:8178` `/v1/audio/transcriptions` via SSH local forward to MI210 `whisper.cpp`, verifying actual deployed route vs faster-whisper `:9000` cascade) alongside **`OpenSkydive`** (Apache 2.0 native interaction/cancellation comparison, `intake-4273`; requires extracting hardcoded `OpenRouter.swift:164` endpoint and remote STT adapter) on a fixed non-sensitive task/audio manifest; verify image, streaming, transcription, cancellation, permissions, and zero unintended actions before enabling actions.
+      · done when: Dry-run-only paired screen+speech compatibility receipt covering image/streaming/STT/cancellation/permissions with zero unintended actions.
+      · gate: none        · inputs: `research/deep-dives/intake-20261218-dec18/d08.md`
+
+- **Monitors (`2026-12-18`, zero checkboxes):** `M4` retains `Platonic Representation` (`intake-4154`, v1, `D07-A3`) + `Platonic Reasoning` (`intake-4269`) JEPA cluster (no retrieval/non-text modality workload trigger).

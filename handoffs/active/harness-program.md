@@ -969,3 +969,19 @@ Retired ROOT publication custody: `/mnt/raid0/llm/tmp/codex-ni-root-legacy-retir
       · gate: none        · inputs: `research/deep-dives/intake-20261217-dec17/d07.md`
 
 - **Monitors (`2026-12-17`, zero checkboxes):** `Nanocode 1.0` (`intake-4203` / `intake-2789`) `Code Mode` call cap & middle truncation already exist in `codemode_guards.py` behind a default-off flag (`M3`); `traj-analyser` (`intake-4072`) re-encounter noted; `Kwipu` (`intake-4228`) `M4`.
+
+### Dec 18, 2026 Morning Brief (`intake-693`, `intake-3993`, `intake-4244/4245`, `intake-4253`, `intake-4257`, `intake-4275`)
+
+*Operator-approved 2026-12-18 via [`research/deep-dives/intake-20261218-dec18/stage3-plan.md`](../../research/deep-dives/intake-20261218-dec18/stage3-plan.md).*
+
+- [ ] **HARNESS-AUTOFA-RESIDUAL-TAGGER-1** [non-inference] Add residual-cohort discovery and cited-event primary model-versus-harness labels to the existing failure tagger (`NVIDIA/AutoFA`, `intake-4253`), retaining secondary multi-label codes; compare fixed-taxonomy-only versus discovery-assisted coverage on a frozen saved-trace set with held-out traces and human adjudication.
+      · done when: Paired coverage/adjudication receipt comparing fixed-taxonomy-only vs discovery-assisted failure tagging on frozen + held-out traces.
+      · gate: none        · inputs: `research/deep-dives/intake-20261218-dec18/d03.md`
+- [ ] **HARNESS-REPL-TOOL-AND-FINAL-RETRY-1** [non-inference] Reuse existing in-REPL stubs, `CALL`, `search_tools`/`describe_tool`, and `REPL-EMB-A7` controls to resolve `T1676` exposure and denominator evidence first (any targeted tool-placement probe must count actual invocations at equal tasks and budgets; do not rely on unverified `intake-4275` inline claims); add a conformance case to the existing `FINAL` schema path verifying that an invalid `FINAL` followed by a valid `FINAL` retains sentinel objects and does not repeat a counted side-effecting tool (constraining the retry boundary only if broad graph retry repeats work; do not reopen the July-closed `intake-693` child-schema gap).
+      · done when: T1676 denominator/exposure receipt plus passing pytest conformance test for invalid->valid FINAL sentinel retention without repeated side effects.
+      · gate: none        · inputs: `research/deep-dives/intake-20261218-dec18/d03.md`
+- [ ] **HARNESS-WORKER-MSG-EVIDENCE-AUDIT-1** [non-inference] Run a zero-training evidence-first worker-message audit reusing existing `worker_task_brief.py` brief and result contracts (`CoMO`, `intake-4257`): count sourced facts, unsupported final guesses, and downstream answer quality at equal message-token budgets; keep raw-message audits strictly separate from causal counterfactual-message-reward (CMR) estimates (existing traces lack repeated independent swarm rollouts).
+      · done when: Zero-training message-audit receipt reporting sourced facts, unsupported guesses, and downstream quality at equal message-token budgets.
+      · gate: none        · inputs: `research/deep-dives/intake-20261218-dec18/d04.md`
+
+- **Re-encounters & Knowledge (`2026-12-18`, zero checkboxes):** `intake-693` (`fast-rlm`, `K1`, `D03-A13`) child-schema gap remains closed (July); `intake-3993` (`GCPU`, Note 7 re-encounter) `M4` monitor unchanged (`P7 / HARNESS-COW-SANDBOX-FORK-1` covers Linux CoW fork); `halo` (`intake-4244/4245`, `D02-A4`) **DECLINED** (serving BPE already runs `105k` tokens in `66.5 ms` post-port).

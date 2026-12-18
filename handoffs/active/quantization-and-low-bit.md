@@ -535,3 +535,13 @@
 
 - `M1`: `EXL3-KFC 3.25bpw` (`intake-4178`) + `buun-llama-cpp` (`intake-194` re-encounter: standalone HIP EXL3 remains wave32 RDNA4 only; wave64 stays CPU + GPU expert cache).
 - `M4`: `LittleBit` (`intake-1977`, `v5`) & `LittleBit-2` (`intake-2022`, `v2`) sub-1-bit factorized background.
+
+### Dec 18, 2026 Morning Brief (`intake-4241..4243`, `intake-4276`)
+
+*Operator-approved 2026-12-18 via [`research/deep-dives/intake-20261218-dec18/stage3-plan.md`](../../research/deep-dives/intake-20261218-dec18/stage3-plan.md).*
+
+- [ ] **QUANT-ATOMICCHAT-AD-V2-KLD-1** [inference] Run our own KLD comparator (vs BF16 with alternating A/A floor) for the **MTP-capable** `AtomicChat` `AD-Q4_K_M-v2` (`38.58 GB`, `intake-4243`) against the live `:8070` `Qwen4-35B-A3B-Q4_K_M` before considering any swap (skip `NoMTP` variants because they drop the live MTP path; do not treat `FIT17` FTQ `10.01 GiB` Swift fine-tune `intake-4242` as a replacement since its separate `10.73-19.37 GiB` `--ple` table makes real footprint `20.74-29.38 GiB` at `87.81%` vs `94.57%` top-1 agreement).
+      · done when: Paired KLD-vs-BF16 and A/A noise-floor receipt comparing MTP-capable AD-Q4_K_M-v2 against live :8070 Q4_K_M.
+      · gate: none        · inputs: `research/deep-dives/intake-20261218-dec18/d01.md`
+
+- **Monitors & Declines (`2026-12-18`, zero checkboxes):** `M1` monitors `lifeiteng/FTQ` (`intake-4241`) and `ftq.cu` (`intake-4276`, Wave-1: CUDA-only glue over external `libftq`, AGPL-3.0, no HIP CMake branch; retains fused-vs-decode+BLAS crossover pattern `FP16-MMA M<=128`, `W8A8 32<=M<=256`, fused MoE `<=8` tokens). `FIT17` FTQ `10.01 GiB` GGUF (`intake-4242`) **DECLINED** (UkisAI Swift fine-tune, requires separate `10.73–19.37 GiB` `--ple` table -> `20.74–29.38 GiB` real footprint at `87.81%` vs `94.57%` top-1).

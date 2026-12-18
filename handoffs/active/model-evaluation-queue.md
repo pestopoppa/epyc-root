@@ -459,3 +459,13 @@
       · gate: none        · inputs: `research/deep-dives/intake-20261217-dec17/d06.md`
 
 - **Monitors (`2026-12-17`, zero checkboxes):** `LoopMax` / `Ouro-2.6B` / looped pruning (`intake-4188..4190`) held `M4` (Qwen4 is not looped; Inkling 2 Mini is retired). Note `TableFree` (`intake-4201`) **graphene side-quest carryover** is tracked explicitly as a separate footprint/ABI/thermal study (no phone fit claimed).
+
+### Dec 18, 2026 Morning Brief (`intake-4264`, `intake-4270`)
+
+*Operator-approved 2026-12-18 via [`research/deep-dives/intake-20261218-dec18/stage3-plan.md`](../../research/deep-dives/intake-20261218-dec18/stage3-plan.md).*
+
+- [ ] **MODEL-VOLTRON-LFM3-GRAPHENE-CARRYOVER-1** [non-inference] Preserve the **PRIMARY `graphene-root` `LFM3-1.7B` upgrade carryover** (`intake-4264`): prepare an isolated load/conversion and phone footprint/ABI/thermal screen comparing phone incumbent vs official `LFM3-1.7B` vs `Voltron-1.4-mini` standalone BF16 and Q4_K_M/Q8_0 (frozen tokenizers/templates, equal output/wall budgets, untouched later private tasks; do not claim phone fit from the `1.25 GB` Q4_K_M weight size). Keep full `M8.5` (`2.43 GB` table) as a **separate optional ablation arm** with published-score provenance, decontamination/teacher/table & license audit (LFM Open License v1.0 `$10M` threshold, no standalone `LICENSE` file), cold/warm memory accounting (`vllm_transmute_plugin.py:230-256` copies via `np.array(np.memmap(...))` to `self.device`, contradicting zero-VRAM claims), and a CPU reference for hash/gate/KL logic before budgeting any separate 3-7 day ROCm/logits-hook port.
+      · done when: Frozen standalone-vs-incumbent graphene carryover packet + separate M8.5 provenance/license/memory/CPU-reference ablation packet.
+      · gate: none        · inputs: `research/deep-dives/intake-20261218-dec18/d06.md`
+
+- **Declines (`2026-12-18`, zero checkboxes):** `Implicit Neural Tokenizers` (`intake-4270`, `D07-A5`) **DECLINED** (GGUF tokenizers fixed at conversion, Qwen4 own-harness RL blocked, `<1B` token evidence).
