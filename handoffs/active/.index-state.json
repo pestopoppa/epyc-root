@@ -28,7 +28,7 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-08",
-      "open": 219
+      "open": 220
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -1741,7 +1741,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 14,
+        "churn_7d": 13,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1751,16 +1751,16 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 14,
+          "ticked": 13,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 14,
+        "closed_7d": 13,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
         "intake_7d": 5,
-        "open_followup_backed": 14,
+        "open_followup_backed": 15,
         "open_intake_backed": 5,
         "recent_churns": [
           {
@@ -1886,7 +1886,7 @@
         ]
       },
       "last_advanced": "2026-12-15",
-      "open": 19,
+      "open": 20,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -1895,7 +1895,7 @@
       },
       "row_id": "RTG-58",
       "state": "active",
-      "total": 583
+      "total": 584
     },
     "long-context-program.md": {
       "archived_closed": 138,
