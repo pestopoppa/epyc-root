@@ -188,11 +188,11 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-18T19:22:37Z",
-  "head_sha": "b63b39731c133b06c09d1a4089186caebe6d73a1",
+  "generated_at": "2026-12-18T21:01:10Z",
+  "head_sha": "3c0bb461a45a6238615f5fe1f8c61e45304cb0fd",
   "inflow_summary": {
     "churn_48h": 25,
-    "churn_7d": 123,
+    "churn_7d": 122,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
@@ -202,11 +202,11 @@
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 5,
-      "ticked": 118,
+      "ticked": 117,
       "transferred_folded": 0
     },
     "closed_48h": 25,
-    "closed_7d": 118,
+    "closed_7d": 117,
     "followup_48h": 1,
     "followup_7d": 5,
     "intake_48h": 39,
@@ -237,7 +237,7 @@
       "id": "EVL-02",
       "inflow": {
         "churn_48h": 3,
-        "churn_7d": 4,
+        "churn_7d": 3,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -247,11 +247,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "closed_48h": 3,
-        "closed_7d": 4,
+        "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 3,
@@ -285,15 +285,6 @@
             "sha": "9b3d4367f2021aaf5f850d93dbe510f7d7c42060",
             "text": "[non-inference] Prepare an offline conversion/load/metadata parity checklist for three optional \u2026",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-11",
-            "dest": null,
-            "id": "MEQ-GDN-SSMDT-BIAS-PROBE-1",
-            "kind": "ticked",
-            "sha": "8ba237160fd9db2f1dca93addd3c0a95955948d2",
-            "text": "[inference] Run a two-stage zero-training GDN time-step-bias probe testing intake-3880's overtur\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
