@@ -106,9 +106,10 @@ if isinstance(res, dict) and res.get("type") == "result":
         stop = "max_turns"
     elif res.get("is_error"):
         stop = "error"
-if re.search(r"Reached max turns|error_max_turns", text, re.I):
+tail_text = "\n".join(text.splitlines()[-40:])
+if int(rc) != 0 and re.search(r"Reached max turns|error_max_turns", tail_text, re.I):
     stop = "max_turns"
-elif re.search(r"budget (?:exhausted|exceeded)|usage limit|rate limit", text, re.I):
+elif int(rc) != 0 and re.search(r"budget (?:exhausted|exceeded)|usage limit|rate limit", tail_text, re.I):
     stop = "budget_exhausted"
 elif int(rc) != 0:
     stop = "error"

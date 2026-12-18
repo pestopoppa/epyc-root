@@ -1,7 +1,7 @@
 schema_version: 1
 checked_at: '2026-12-18T16:10:00Z'
 consumer_revisions:
-  epyc_root: 0273e3d
+  epyc_root: 3936f73
   epyc_orchestrator: 220b9b6
   epyc_inference_research: 95be528
 capabilities:
@@ -164,7 +164,7 @@ capabilities:
   repo: epyc-root
   path: handoffs/active/speech-and-multimodal.md
   symbol_or_config: M18
-  source_sha256: 7a9d754fbd72febf61ca4479ff413a08c4e23f8508f247664cef9777edb39fa8
+  source_sha256: 6606c58df489be71700ed1f416af2525c00982d1c91dda9bf8a9ca0c311a0494
   evidence_path: handoffs/active/speech-and-multimodal.md
   limits:
   - Constellation audio-understanding bridge monitor; reopen when an audio-understanding
@@ -182,7 +182,7 @@ capabilities:
   repo: epyc-root
   path: handoffs/active/speech-and-multimodal.md
   symbol_or_config: SPEECH-MACOS-DESKTOP-AGENT-DRYRUN-1
-  source_sha256: 7a9d754fbd72febf61ca4479ff413a08c4e23f8508f247664cef9777edb39fa8
+  source_sha256: 6606c58df489be71700ed1f416af2525c00982d1c91dda9bf8a9ca0c311a0494
   evidence_path: handoffs/active/speech-and-multimodal.md
   limits:
   - Freefall/OpenSkydive offline preparation; zero-action macOS screen+voice dry-run
@@ -218,7 +218,7 @@ capabilities:
   repo: epyc-root
   path: handoffs/active/memory-program.md
   symbol_or_config: SkillBank
-  source_sha256: ef1992f16ae3c8c3311933872499ebfefbff35969d22564ad7174ea53620c4a8
+  source_sha256: c733c44edfc8652c6ef80d307fbfd60133960592a7f5c21e1fde90df77f98184
   evidence_path: handoffs/active/memory-program.md
   limits:
   - MemRL / SkillBank consumer program; individual learning activations require their
@@ -251,7 +251,7 @@ capabilities:
   repo: epyc-root
   path: handoffs/active/routing-program.md
   symbol_or_config: RTG-EP-1
-  source_sha256: 4571a73d7b49de0a4d366a57d33ba601c327b7e5dabc905f7c637ef2bf09fa04
+  source_sha256: 584a8ad24b52297291493c429a7df730111cbfa8a4b0e99a2fbe20cf32c4e128
   evidence_path: handoffs/active/routing-program.md
   limits:
   - ONNX AMDGPU/MIGraphX EP is a planned build/probe, not deployed routing.
@@ -303,7 +303,7 @@ capabilities:
   repo: epyc-root
   path: handoffs/active/colab-training-program.md
   symbol_or_config: INF-89
-  source_sha256: 1e6647678d81af95e0c6f925645b0359cf256cd1fca50bad3a3b7834f31fbc0f
+  source_sha256: 4464f21eeaeba6448e85626f5641bc6567f5c7ca47ec24082d758f28fc2f5125
   evidence_path: handoffs/active/colab-training-program.md
   limits:
   - Off-host NVIDIA/CUDA only, single GPU, <=20h active training, verified Drive resume/checkpoints.
@@ -320,7 +320,7 @@ capabilities:
   repo: epyc-root
   path: handoffs/active/model-evaluation-queue.md
   symbol_or_config: graphene-root
-  source_sha256: 1eb45983fd36012f25a4cdffab7df227e1a6f38928744bb49478e15a318df505
+  source_sha256: a43c2ff915e8a4d5a8a1b06c7f4bb3ae0faac520241c6efe598664ec46df57e6
   evidence_path: handoffs/active/model-evaluation-queue.md
   limits:
   - Phone model/ABI/thermal footprint screens and mobile/audio consumer; weight size

@@ -442,6 +442,31 @@ def test_launcher_syntax():
     assert subprocess.run(["bash", "-n", str(path)], check=False).returncode == 0
 
 
+def test_launcher_ignores_echoed_max_turns_on_clean_exit(run, tmp_path):
+    run.add("intake-1").seal()
+    bindir = tmp_path / "bin"
+    bindir.mkdir()
+    (bindir / "codex").write_text(
+        "#!/usr/bin/env bash\n"
+        "echo 'model: gpt-6.1-sol'\n"
+        "echo 'reasoning effort: high'\n"
+        "echo 'if res.get(\"subtype\") == \"error_max_turns\":'\n"
+        "exit 0\n"
+    )
+    (bindir / "codex").chmod(0o755)
+    brief = tmp_path / "brief.txt"
+    brief.write_text("do the dive")
+    env = {**os.environ, "PATH": f"{bindir}:{os.environ['PATH']}", "STAGE2_PYTHON": sys.executable}
+    subprocess.run(
+        ["bash", str(SCRIPTS / "run_stage2_template.sh"), "--provider", "codex", "--worker", WORKER,
+         "--model", "gpt-6.1-sol", "--effort", "high", "--cores", "28-31", "--brief", str(brief),
+         "--run-dir", str(run.root)],
+        env=env, capture_output=True, text=True, check=False,
+    )
+    rec = json.loads((run.root / "receipts" / f"{WORKER}_dispatch.json").read_text())
+    assert rec["exit_code"] == 0 and rec["stop_reason"] == "completed"
+
+
 # Row 16: input failures -> exit 2.
 @pytest.mark.parametrize("breakage", ["missing_json", "corrupt_json", "hash_mismatch", "unknown_tables",
                                       "missing_inventory", "missing_sidecar"])

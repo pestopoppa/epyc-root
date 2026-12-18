@@ -188,8 +188,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-18T16:50:41Z",
-  "head_sha": "060f4da614ff4ac994dfa69f592436eba16e893c",
+  "generated_at": "2026-12-18T16:55:30Z",
+  "head_sha": "3936f739094a9f86fe529e676b5282c8d249c2ce",
   "inflow_summary": {
     "churn_48h": 25,
     "churn_7d": 126,
@@ -1153,8 +1153,8 @@
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 9,
-        "open_followup_backed": 28,
-        "open_intake_backed": 4,
+        "open_followup_backed": 26,
+        "open_intake_backed": 6,
         "recent_churns": [
           {
             "date": "2026-12-12",
@@ -1883,8 +1883,8 @@
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 9,
-        "open_followup_backed": 7,
-        "open_intake_backed": 5,
+        "open_followup_backed": 6,
+        "open_intake_backed": 6,
         "recent_churns": [
           {
             "date": "2026-12-15",

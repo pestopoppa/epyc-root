@@ -572,8 +572,10 @@
       · gate: none        · inputs: `research/deep-dives/intake-20261217-dec17/d04.md`
       · progress (2026-12-17 S2): Real DS41F `[1088, 40, 6]` `code`+`prose` offline router-union replay DONE (`epyc-inference-research@2cb0789bd`, `scripts/analysis/luckyspec_coprune_replay.py`, `tests/test_luckyspec_coprune_replay.py` `9/9` pytest + clean `ruff`, `data/s2-dec17-intake-20261217/SPEC-LUCKYSPEC-COPRUNE-REPLAY-1.json`, `135` rows/domain, `DriftGuardController(enabled=False)` isolated & tested): at `W=8, k_min=2`, `CoPrune` cuts unique experts/window `1072->554` (`-48.3%`, code) & `1136->597` (`-47.4%`, prose), 96T DDR5 time `37.4->19.3 ms` & `39.6->20.8 ms` (`34.5%/35.4%` dropped invocations); Hybrid MI210 `cap=39` `CoPrune-Cost` cuts dropped invocations to `18.2%/21.5%` while cutting modeled time `424.1->171.8 ms` (`-59.5%`) & `522.6->243.0 ms` (`-53.5%`). Kept `[ ]` OPEN honestly: `weights_present=False`, `qwen4_traces_present=False`, `live_task_changes_status=REQUIRES_LIVE_VERIFIER_ROLLOUT`.
       · *(2026-12-18 audit erratum `A2-18`)*: Recovered github.com/larryllr/LuckySpec plus Zenodo 10.5281/zenodo.25074813.
+  - Recovery cross-reference (2026-12-18): `LuckySpec` repository `intake-4281` supports the existing co-prune replay; `DriftGuard` remains separately controlled.
 
 - **Monitors (`2026-12-17`, zero checkboxes):** `ROCm/plasm` (`intake-4175`, org move from `intake-3816`, no `gfx90a`) and `Qwen3.8-27B-SoloSpec` (`intake-4052`) held `M1`; `Ocyroe` distillation arms (`intake-4186`) held `M2`. (2026-12-18 audit `A2-14`: 15-page PDF recovers `github.com/hzeng2000/Ocyroe` + 4 HF ckpts `naughtyrabbit/Qwen3-{4B,4B-NonThinking,8B,14B}-Ocyroe-b16`; `SPEC-RETREE-AND-OCYROE-PROBE-1` stays `[x]` closed on synthetic LSE parity; follow-up code/ckpt expansion queued.)
+  - Recovery cross-reference (2026-12-18): Ocyroe repository `intake-4279` and HF collection `intake-4280` now filed for the existing 2026-12-17 monitors; individual checkpoint candidates remain outside this recovery wave.
 
 ### Dec 18, 2026 Morning Brief — Knowledge & Declines (`intake-4261`, `intake-4262`, zero checkboxes)
 

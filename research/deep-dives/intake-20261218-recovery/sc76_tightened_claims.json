@@ -1,0 +1,85 @@
+[
+  {
+    "entry": "rec-13",
+    "claim_index": 5,
+    "claim": "The HF model repos ship a weights.pt state dict plus a config.json describing the model.",
+    "quotes": [
+      "The HF model repos ship the LeWM checkpoint as a `weights.pt` (state dict) plus a `config.json` describing the model."
+    ]
+  },
+  {
+    "entry": "rec-16",
+    "claim_index": 1,
+    "claim": "The expected SIGReg discrepancy does not depend on the number of slices k.",
+    "quotes": [
+      "The expectation does not depend on k {k} ."
+    ]
+  },
+  {
+    "entry": "rec-10",
+    "claim_index": 3,
+    "claim": "At 10 shots, LeJEPA ViT-L (304M, 100 epochs) averages 60.95 on the linear-probe table versus 60.51 for I-JEPA ViT-H.",
+    "quotes": [
+      "| 10 | LeJEPA ViT-L | 304M | IN-1K | 100 | **64.72**| **35.25**| 22.25 | 85.15 | 59.77 | **92.53** | **50.90**| 77.00 | **60.95**|",
+      "| 10 | I-JEPA ViT-H | 632M | IN-1K | 300 | 57.68 | 33.82 | 21.96 | **88.77**| **66.42**| 88.24 | 43.97 | **83.23**| 60.51 |"
+    ]
+  },
+  {
+    "entry": "rec-11",
+    "claim_index": 8,
+    "claim": "Repository code is MIT; models and datasets carry their own licences.",
+    "quotes": [
+      "The code is released under the MIT licence",
+      "The models and datasets carry their own licences, given in their [model cards](release/cards/); each dataset's terms are in its `data/domains/<domain>/README.md`."
+    ]
+  },
+  {
+    "entry": "rec-10",
+    "claim_index": 5,
+    "claim": "The package installs from pip as lejepa and the core SIGReg loss can be integrated into any pretraining codebase.",
+    "quotes": [
+      "The core SIGReg loss can be integrated into any pretraining codebase.",
+      "pip install lejepa"
+    ]
+  },
+  {
+    "entry": "rec-15",
+    "claim_index": 4,
+    "claim": "MAE-B encoder weights are CC-BY-NC 4.0.",
+    "quotes": [
+      "MAE-B weights are CC-BY-NC 4.0; see"
+    ]
+  },
+  {
+    "entry": "rec-19",
+    "claim_index": 7,
+    "claim": "Pair-efficiency ladder: CIDEr 43.0 at 10 pairs, 69.1 at 100, 79.0 at 1,000 and 87.9 at 10,000 pairs.",
+    "quotes": [
+      "10 pairs 43.0, 100 pairs 69.1, 1,000 pairs 79.0, 10,000 pairs 87.9"
+    ]
+  },
+  {
+    "entry": "rec-20",
+    "claim_index": 5,
+    "claim": "A JEPA trained on Recap-DataComp with LLaVA recaptions (ridge map chosen on validation) reaches R@1 22.5 and R@10 58.5.",
+    "quotes": [
+      "a JEPA trained on Recap-DataComp with its LLaVA recaptions (map chosen on validation: ridge) | yes | 22.5 | 58.5"
+    ]
+  },
+  {
+    "entry": "rec-17",
+    "claim_index": 2,
+    "claim": "CLIP ViT-L/14, trained on 400M paired image-text examples, achieves FOSCTTM 0.0006.",
+    "quotes": [
+      "For reference, CLIP ViT-L/14, trained on 400M paired image-text examples, achieves 0.0006 0.0006 ."
+    ]
+  },
+  {
+    "entry": "rec-17",
+    "claim_index": 14,
+    "claim": "On PBMC, the paper reports label transfer accuracy of 94.2% against 91.9% for the nearest cross-modal neighbor.",
+    "quotes": [
+      "Biology. On the PBMC benchmark in Tab. 9 our aligner reaches 0.089 \u00b1 0.003 0.089\\pm 0.003 against 0.121 \u00b1 0.027 0.121\\pm 0.027 for SCOT+, which was designed for this kind of data. The label transfer accuracy (LTA) tells the same story, 94.2 % 94.2\\% against 91.9 % 91.9\\% for the nearest cross-modal neighbor."
+    ]
+  }
+]

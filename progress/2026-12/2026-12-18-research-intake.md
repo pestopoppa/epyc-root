@@ -37,3 +37,9 @@
 [A] f2f1be824 shipped stage2-quality/v1 (149 passed). [B] archived 14 compact audit reports/artifacts; filed dated errata, verdict/disposition/relevance corrections and honest PARTIAL labels; backfilled 34 JEPA + 6 Unsloth verified anchors; filed 7 recovery tasks with 7 fresh briefs, 0 added Colab G4-h (INF-89 14–34 h unchanged), and refreshed the PLE headline/brief and capability hashes. Validation results are reported with the execution receipt.
 
 Next: owning sessions execute the bounded recovery gates; intake owner runs the approved Stage-2b recovery expansion.
+
+### 2026-12-18T16:53:45Z — Recovery [C], SC76 reconciliation [D], launcher false-positive fix
+
+[C] Filed `intake-4279..4299`, archived 7 worker dives and exact quality receipt, scoped v2 plan/session, eight monitor/cross-reference handoff updates, and Quest G7 self-correction; 0 new checkboxes, unchanged checkbox first lines, 0 added Colab G4-h. [D] Tightened 10 claim groups only in merged intake entries: haiku re-audit 6 entailed / 4 partial_ok / 0 not_entailed; rec-17#14 follows the prose nearest-cross-modal-neighbor comparison (94.2% vs 91.9%), with archived r6 erratum distinguishing the SCOT+ table row. Added 162 verified anchors, 8,589 total. `run_stage2_template.sh` regex fix and its existing regression-test edit are preserved untouched. Anchor validator, hub index check and bash syntax exit 0; pytest 83 passed / 1 failed and ruff F821 expose undefined pre-existing `RunBuilder`; plan validator exits 1 solely because mandatory capability-hash refresh changes the inventory bound by the immutable receipt (exact original inventory archived). No source worker/dispatch/manifest changes, commits or pushes. Evidence: `research/deep-dives/intake-20261218-recovery/validation-results.json`.
+
+Next: operator decides whether to authorize the minimal test-fixture correction and immutable inventory-snapshot binding repair; filing owner then reruns the affected checks.

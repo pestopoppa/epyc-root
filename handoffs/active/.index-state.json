@@ -1933,8 +1933,8 @@
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 9,
-        "open_followup_backed": 28,
-        "open_intake_backed": 4,
+        "open_followup_backed": 26,
+        "open_intake_backed": 6,
         "recent_churns": [
           {
             "date": "2026-12-12",
@@ -2362,8 +2362,8 @@
         "followup_7d": 0,
         "intake_48h": 1,
         "intake_7d": 9,
-        "open_followup_backed": 7,
-        "open_intake_backed": 5,
+        "open_followup_backed": 6,
+        "open_intake_backed": 6,
         "recent_churns": [
           {
             "date": "2026-12-15",

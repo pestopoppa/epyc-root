@@ -401,6 +401,7 @@
       · done when: Disjoint-split DUME screen files accuracy, memory, latency, router-normalization, and incremental add/remove subtraction-vs-rebuild numerical error receipt (enforcing cache invalidation on non-MLP feature changes) with GO/DROP verdict.
       · gate: none        · inputs: `research/deep-dives/intake-20261215-neurips26/d07.md`
       · *(2026-12-18 audit erratum `G3`)*: Superone77/AlphaQ has NO LICENSE: clean-room port of utils_alpha.py/FARMS only. FARMS default is 128x128 (max 256 blocks), not 256x256; reconcile against paper. Repo covers Mixtral/DeepSeekV2-Lite/Qwen1.5-MoE only.
+  - Recovery cross-reference (2026-12-18): `AlphaQ` repository `intake-4285` confirms the existing G3 clean-room/license boundary.
       · *(2026-12-18 audit erratum `G3`)*: GGUF stores merged 3-D ffn_*_exps (one type per layer): per-expert --tensor-type is impossible. Aggregate per-expert alpha per layer (min/mean), log within-layer spread, keep split-expert GGUF out of scope.
 
 ### iqk IQ-quant Enablement — shipped in v8, residual research active
@@ -550,3 +551,4 @@
       · *(2026-12-18 audit erratum `A2-03/04/05`)*: Cross-reference S1 hardening above (EIR@b29c87b73). Four Atomic NoMTP tiers have tested Unsloth peers with fewer core bytes and lower KLD. FIT17 FTQ (intake-4242) flipped declined -> monitor: matching 10.73 GiB PLE makes Swift Q4_K_M 32.77 GiB vs FTQ 20.74 GiB (12.03 GiB smaller); still NOT a :8070 replacement.
 
 - **Monitors & Declines (`2026-12-18`, zero checkboxes):** `M1` monitors `lifeiteng/FTQ` (`intake-4241`) and `ftq.cu` (`intake-4276`; CUDA glue over external libftq, no HIP CMake branch; FP16-MMA M<=128, W8A8 32<=M<=256, fused MoE <=8 tokens). `FIT17` FTQ (`intake-4242`) **M1 monitor**: 20.74 GiB includes 10.73 GiB PLE; matching Swift Q4_K_M is 32.77 GiB, 12.03 GiB larger; still not a :8070 replacement (Swift base, 87.81% vs 94.57% top-1). *(2026-12-18 audit A2-02/03)*: lifeiteng/FTQ/tree/main/src (src/cuda/ftq_cuda_decode.cu) IS public, lane = threadIdx.x & 31, AGPL-3.0-only OR commercial, Vulkan sources present.
+  - Recovery cross-reference (2026-12-18): FTQ public `ftq_cuda_decode.cu` is `intake-4287` (AGPL-3.0-only plus attribution term); retain under M1, separate from wrapper `intake-4276`.
