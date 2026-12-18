@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-18T13:18:52Z",
-  "head_sha": "47fae3cb611ebdb72651a50ffefe8f1f30399c65",
+  "generated_at": "2026-12-18T15:42:25Z",
+  "head_sha": "dc791b3e6fbba45783d67580c1b11d43f5aeb96b",
   "inflow_summary": {
-    "churn_48h": 24,
-    "churn_7d": 131,
+    "churn_48h": 21,
+    "churn_7d": 130,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 24,
+      "ticked": 21,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 5,
-      "ticked": 126,
+      "ticked": 125,
       "transferred_folded": 0
     },
-    "closed_48h": 24,
-    "closed_7d": 126,
+    "closed_48h": 21,
+    "closed_7d": 125,
     "followup_48h": 0,
     "followup_7d": 5,
     "intake_48h": 32,
@@ -1083,7 +1083,7 @@
       "id": "INF-59",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 4,
+        "churn_7d": 3,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1093,11 +1093,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 4,
+        "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
@@ -1130,15 +1130,6 @@
             "kind": "ticked",
             "sha": "eee53684858e10e77b8ab139dbc3d7b086361aea",
             "text": "[non-inference] Run two zero-training offline screens on existing saved Qwen3.8-27B/Qwen4 Q/K/V \u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-11",
-            "dest": null,
-            "id": "LSA-CPU-SPARSE-REHAB",
-            "kind": "ticked",
-            "sha": "2a8d8b16c30768a8797bc6dd5ad5e2009495f75d",
-            "text": "[inference] Rehabilitate `LSA-CPU-SPARSE-E2E` (`3dd113132`, previously +9.17% f16 KV and +34.61%\u2026",
             "window_48h": false
           }
         ],
@@ -2692,12 +2683,12 @@
       "handoff": "autopilot-program.md",
       "id": "RTG-02",
       "inflow": {
-        "churn_48h": 4,
+        "churn_48h": 2,
         "churn_7d": 20,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -2706,7 +2697,7 @@
           "ticked": 18,
           "transferred_folded": 0
         },
-        "closed_48h": 4,
+        "closed_48h": 2,
         "closed_7d": 18,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -2740,7 +2731,7 @@
             "kind": "ticked",
             "sha": "33cee940bc31e86a41e6e29b83a80271c9c33ca8",
             "text": "**[C1 fix #2] Manifest writer intent-not-realized gap** \u2014 writer lives in",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-16",
@@ -2749,7 +2740,7 @@
             "kind": "ticked",
             "sha": "33cee940bc31e86a41e6e29b83a80271c9c33ca8",
             "text": "**[C1 fix #3] One env / one SoT across the `--workers 6` pool** \u2014 process/launch",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-15",
@@ -3707,12 +3698,12 @@
       "handoff": "harness-program.md",
       "id": "UFH-01",
       "inflow": {
-        "churn_48h": 5,
+        "churn_48h": 4,
         "churn_7d": 17,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 5,
+          "ticked": 4,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
@@ -3721,7 +3712,7 @@
           "ticked": 17,
           "transferred_folded": 0
         },
-        "closed_48h": 5,
+        "closed_48h": 4,
         "closed_7d": 17,
         "followup_48h": 0,
         "followup_7d": 0,
@@ -3773,7 +3764,7 @@
             "kind": "ticked",
             "sha": "33cee940bc31e86a41e6e29b83a80271c9c33ca8",
             "text": "CT-19-INJPOLICY-RELOAD \u2014 pick up the new default at the next API reload by the session that owns\u2026",
-            "window_48h": true
+            "window_48h": false
           },
           {
             "date": "2026-12-16",
