@@ -375,3 +375,15 @@ Covered work is capped at **5 h**; Phase 4 authoring has its own **12 h** overni
 
 **Limits.** A new layer design still needs hand authoring; this runbook bounds that work and reports the
 residual. It does not release the autonomous `autokernel/loop/` hold.
+
+### Noisy-incumbent receipt review (intake-4249 / D03-A5) — manual, bounded; AutoKernel daemon stays HELD
+1. Run `scripts/kernel_rnd/autokernel/noisy_incumbent_receipt_check.py <receipt.json>`; exit 0 pass, 1 warn, 2 reject.
+2. Receipt must record `loop.autonomous_loop_enabled: false`; anything else is `REJECT_LOOP_NOT_HELD`.
+3. Attach alternating A/A floor in the same window: unit, n_pairs>=2, floor_pct, same_window, raw_spread_pct.
+4. Attach frozen gate snapshot: gate_params + sha256, frozen_at (<= trial start), commit_sha, threshold/CI/stop-rule fields.
+5. Mutated params vs hash, or gate frozen after the trial, is `REJECT_MISSING_FROZEN_GATE` (post-hoc threshold drift).
+6. Incumbent needs n_confirm>=2; a single-shot high-water mark is winner's-curse bias (`WARN_NOISY_INCUMBENT`).
+7. Candidate |delta| must exceed floor_pct; CI must not overlap zero or the floor.
+8. Re-measure the incumbent alongside the candidate; a drop below its recorded baseline flags regression-to-the-mean.
+9. The re-evaluation mitigation is predicted/untested in the source; treat flags as review prompts, not proof.
+10. Reuse `autokernel_aa_noise_floor.py` and `controller/gate_parameters.py` receipts; do not build a second harness.

@@ -554,7 +554,8 @@
 
 *Operator-approved 2026-12-18 via [`research/deep-dives/intake-20261218-dec18/stage3-plan.md`](../../research/deep-dives/intake-20261218-dec18/stage3-plan.md).*
 
-- [ ] **AKX-NOISY-INCUMBENT-RECEIPT-CHECK-1** [non-inference] Fold the noisy-incumbent warning (`intake-4249`) into bounded manual kernel receipt review, reusing the existing alternating A/A noise-floor harness and frozen gate-parameter snapshots (AutoKernel autonomous search loop stays RETIRED / HARD-HELD).
+- [x] **AKX-NOISY-INCUMBENT-RECEIPT-CHECK-1** [non-inference] Fold the noisy-incumbent warning (`intake-4249`) into bounded manual kernel receipt review, reusing the existing alternating A/A noise-floor harness and frozen gate-parameter snapshots (AutoKernel autonomous search loop stays RETIRED / HARD-HELD).
+      · *(2026-12-18 S1 — **CLOSED**, `EIR@88bef755e` + `EIR@00a5e7ab4`)*: added `scripts/kernel_rnd/autokernel/noisy_incumbent_receipt_check.py` + `tests/test_akx_noisy_incumbent_receipt.py` (`48/48` PASS, `ruff` 0 errors) reusing `autokernel_aa_noise_floor.py` and `controller/gate_parameters.py` conventions (fail-closed `loop.autonomous_loop_enabled: false` guard keeping AutoKernel daemon HARD-HELD, canonical SHA-256 frozen gate-parameter snapshot, winner's-curse `n_confirm>=2`, and regression-to-the-mean warning); added 10-point manual checklist to `docs/guides/kernel-performance-runbook.md`.
       · done when: Updated manual kernel receipt checklist referencing alternating A/A noise-floor and frozen gate-parameter snapshots.
       · gate: none        · inputs: `research/deep-dives/intake-20261218-dec18/d03.md`
 
