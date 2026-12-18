@@ -1785,6 +1785,39 @@ def validate_plan_payload(session: dict, plan_path: Path, entries: list[dict],
     return errors
 
 
+def _stage2_quality_errors(run_dir: Path | None = None, session: object = None) -> list[str]:
+    """stage2-quality/v1 hook: run the shared auditor, or check a session's bound quality receipt.
+
+    Legacy sessions without stage2_* fields are untouched. Any nonzero quality exit maps to
+    this validator's exit 1; typed exit codes are preserved in the error text.
+    """
+    import importlib.util as _ilu
+    spec = _ilu.spec_from_file_location("audit_stage2_quality", Path(__file__).with_name("audit_stage2_quality.py"))
+    audit = sys.modules.get("audit_stage2_quality")
+    if audit is None:
+        audit = _ilu.module_from_spec(spec)
+        sys.modules["audit_stage2_quality"] = audit  # dataclasses need the module registered
+        spec.loader.exec_module(audit)
+    if run_dir is not None:
+        try:
+            audit.require_stage2_quality(run_dir)
+            return []
+        except audit.Stage2QualityError as exc:
+            return [f"stage2-quality exit {exc.exit_code} [{f['rule_id']}] "
+                    f"{f.get('entry_id') or f.get('worker_id') or '-'}: {f['message']}"
+                    for f in exc.report["findings"] if not f.get("waived") and f.get("severity") != "INFO"] \
+                or [f"stage2-quality exit {exc.exit_code}"]
+    if not isinstance(session, dict) or not any(
+            k in session for k in ("stage2_quality_report", "stage2_run_dir", "stage2_quality_sha256")):
+        return []
+    rd = session.get("stage2_run_dir")
+    report = session.get("stage2_quality_report") or (str(Path(rd) / "quality-report.json") if rd else None)
+    if not report or not session.get("stage2_quality_sha256"):
+        return ["session: stage2 quality binding needs stage2_quality_report|stage2_run_dir and stage2_quality_sha256"]
+    return [f"session: {e}" for e in audit.verify_quality_receipt(
+        report, session["stage2_quality_sha256"], run_dir=rd if rd and Path(rd).exists() else None)]
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--plan-file", type=Path)
@@ -1795,7 +1828,15 @@ def main() -> int:
                         help="with --check-anchors: script-write anchor_mark into the index")
     parser.add_argument("--check-lane-anchors", action="store_true",
                         help="validate in-house path:Lx-Ly @ sha7 anchors; stale_epoch on changed path (ID-RI-LANE-HEAD)")
+    parser.add_argument("--stage2-run", type=Path,
+                        help="run the stage2-quality/v1 gate (audit_stage2_quality.py) on a Stage-2 run dir")
     args = parser.parse_args()
+    if args.stage2_run is not None and args.plan_file is None:
+        q_errs = _stage2_quality_errors(run_dir=args.stage2_run)
+        for e in q_errs:
+            print(f"  ERROR: {e}")
+        print("FAILED: stage2 quality gate" if q_errs else "OK: stage2 quality gate passed")
+        return 1 if q_errs else 0
     if args.check_anchors or args.check_lane_anchors:
         raw = load_yaml(INDEX_PATH)
         ents = raw if isinstance(raw, list) else raw.get("entries", [])
@@ -1891,6 +1932,9 @@ def main() -> int:
                                  object_pairs_hook=_unique_json_object)
             errors.extend(validate_plan_payload(
                 session, args.plan_file, entries, valid_categories, ROOT))
+            errors.extend(_stage2_quality_errors(session=session))
+            if args.stage2_run is not None:
+                errors.extend(_stage2_quality_errors(run_dir=args.stage2_run))
         except (OSError, UnicodeError, ValueError) as exc:
             errors.append(f"session-file: unreadable or unsupported JSON: {exc}")
 

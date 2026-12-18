@@ -1,0 +1,332 @@
+schema_version: 1
+checked_at: '2026-12-18T16:10:00Z'
+consumer_revisions:
+  epyc_root: 0273e3d
+  epyc_orchestrator: 220b9b6
+  epyc_inference_research: 95be528
+capabilities:
+- id: text-serving
+  modality: text
+  state: supported
+  consumer: text-serving
+  repo: epyc-orchestrator
+  path: orchestration/model_registry.yaml
+  symbol_or_config: frontdoor
+  source_sha256: 165a9099e7f6050ccf26a8f9aa88e4433055973ce94d09de873682875927c7fd
+  evidence_path: orchestration/launch_manifest.yaml
+  limits:
+  - :8070 Qwen4-35B-A3B Q4_K_M is verified in canonical view epyc-orchestrator-main@220b9b6e
+    and live autopilot-e23-runtime.
+  - Stale checkout /mnt/raid0/llm/epyc-orchestrator@ab2f9aa3 still lists legacy Qwen3.6/Q8
+    on :8070; prefer /mnt/raid0/llm/views/epyc-orchestrator-main.
+  holds: []
+  keywords:
+  - text
+- id: vision-image
+  modality: vision
+  state: supported
+  consumer: vision-image
+  repo: epyc-orchestrator
+  path: src/api/routes/vision.py
+  symbol_or_config: analyze_image
+  source_sha256: 1eaa45cb4bfff1da67d2d2592314b8292e4a0092e843beb2e698d482312b9734
+  evidence_path: src/api/routes/vision.py
+  limits:
+  - Qwen3-VL routes exist; Qwen4 vision is a prospective consumer, not proven active
+    by these routes. Runtime residency not probed.
+  holds: []
+  keywords:
+  - vision
+  - non-text
+  - multimodal
+  - image
+  - Qwen3-VL
+  - Qwen4
+- id: vision-chat
+  modality: vision
+  state: supported
+  consumer: vision-chat
+  repo: epyc-orchestrator
+  path: src/api/routes/chat_vision.py
+  symbol_or_config: _handle_vision_request
+  source_sha256: 2cb2a64e4da56507edb750f047a0b06ee96f4c771a2489db8181095098f9c779
+  evidence_path: src/api/routes/chat_vision.py
+  limits:
+  - Qwen3-VL routes exist; Qwen4 vision is a prospective consumer, not proven active
+    by these routes. Runtime residency not probed.
+  holds: []
+  keywords:
+  - vision
+  - non-text
+  - multimodal
+  - image
+  - Qwen3-VL
+  - Qwen4
+- id: vision-serving
+  modality: vision
+  state: supported
+  consumer: vision-serving
+  repo: epyc-orchestrator
+  path: src/api/routes/vision_serving.py
+  symbol_or_config: vision_roles
+  source_sha256: 9d161d2a712f70944b3ea98c0a3a3a828bda4a81b846c0a1238ecf16a8d9914f
+  evidence_path: src/api/routes/vision_serving.py
+  limits:
+  - Qwen3-VL routes exist; Qwen4 vision is a prospective consumer, not proven active
+    by these routes. Runtime residency not probed.
+  holds: []
+  keywords:
+  - vision
+  - non-text
+  - multimodal
+  - image
+  - Qwen3-VL
+  - Qwen4
+- id: ocr-lighton
+  modality: ocr
+  state: supported
+  consumer: ocr-lighton
+  repo: epyc-orchestrator
+  path: orchestration/model_registry.yaml
+  symbol_or_config: lightonocr_2_1b_bbox
+  source_sha256: 165a9099e7f6050ccf26a8f9aa88e4433055973ce94d09de873682875927c7fd
+  evidence_path: orchestration/model_registry.yaml
+  limits:
+  - LightOnOCR-2-1B-bbox configured; use --image with nonempty -p. Registry evidence
+    does not prove a running OCR process.
+  holds: []
+  keywords:
+  - ocr
+  - non-text
+  - image
+  - LightOnOCR-2-1B
+- id: whisper-stt
+  modality: speech_stt
+  state: supported
+  consumer: whisper-stt
+  repo: epyc-root
+  path: handoffs/active/stack-lifecycle-program.md
+  symbol_or_config: whisper.cpp
+  source_sha256: b0bfd123c9572763efa81cff585eaee8dcbb8b02f3a9ba737dd67f62c2b890c5
+  evidence_path: handoffs/active/speech-and-multimodal.md
+  limits:
+  - Frozen whisper.cpp consumer; :9000 with ROCm1 or CPU-only; never co-reside with
+    :8070 on ROCm0.
+  holds: []
+  keywords:
+  - speech_stt
+  - audio
+  - speech
+  - voice
+  - whisper.cpp
+- id: voice-turn
+  modality: speech_tts
+  state: supported
+  consumer: voice-turn
+  repo: epyc-orchestrator
+  path: src/api/routes/voice.py
+  symbol_or_config: voice_turn
+  source_sha256: 3a01bc5cff991f851c86e6b0e57626c8f5d6fe7ef757e263a3814e358fb0c6c7
+  evidence_path: src/api/routes/voice.py
+  limits:
+  - Voice route implementation; speech synthesis is a separate qwentts.cpp Qwen3-TTS
+    consumer. Streaming availability does not prove speech latency.
+  holds: []
+  keywords:
+  - speech_tts
+  - audio
+  - speech
+  - voice
+  - Qwen3-TTS
+- id: qwen3-tts
+  modality: speech_tts
+  state: supported
+  consumer: qwen3-tts
+  repo: epyc-orchestrator
+  path: orchestration/model_registry.yaml
+  symbol_or_config: Qwen3-TTS-12Hz-0.6B-Talker-Q8_0.gguf
+  source_sha256: 165a9099e7f6050ccf26a8f9aa88e4433055973ce94d09de873682875927c7fd
+  evidence_path: src/api/routes/voice.py
+  limits:
+  - Registry contains historical/deleted weight records; model presence and running
+    TTS not verified.
+  holds: []
+  keywords:
+  - speech_tts
+  - audio
+  - speech
+  - voice
+  - Qwen3-TTS
+- id: audio-bridge-m18
+  modality: audio_understanding
+  state: planned
+  consumer: audio-bridge-m18
+  repo: epyc-root
+  path: handoffs/active/speech-and-multimodal.md
+  symbol_or_config: M18
+  source_sha256: 16cc0ee8f12df5b6639798e31466f8b21745c68e56571051f576f2f31e1b027b
+  evidence_path: handoffs/active/speech-and-multimodal.md
+  limits:
+  - Constellation audio-understanding bridge monitor; reopen when an audio-understanding
+    probe is scheduled.
+  holds: []
+  keywords:
+  - audio_understanding
+  - audio
+  - non-text
+  - M18
+- id: macos-screen-voice
+  modality: multimodal
+  state: experimental
+  consumer: macos-screen-voice
+  repo: epyc-root
+  path: handoffs/active/speech-and-multimodal.md
+  symbol_or_config: SPEECH-MACOS-DESKTOP-AGENT-DRYRUN-1
+  source_sha256: 16cc0ee8f12df5b6639798e31466f8b21745c68e56571051f576f2f31e1b027b
+  evidence_path: handoffs/active/speech-and-multimodal.md
+  limits:
+  - Freefall/OpenSkydive offline preparation; zero-action macOS screen+voice dry-run
+    awaits operator hardware execution.
+  holds:
+  - macOS operator dry-run and permissions required
+  keywords:
+  - multimodal
+  - macOS
+  - screen
+  - voice
+- id: embedding-service
+  modality: embeddings
+  state: supported
+  consumer: embedding-service
+  repo: epyc-orchestrator
+  path: orchestration/model_registry.yaml
+  symbol_or_config: http://127.0.0.1:8090
+  source_sha256: 165a9099e7f6050ccf26a8f9aa88e4433055973ce94d09de873682875927c7fd
+  evidence_path: orchestration/model_registry.yaml
+  limits:
+  - EmbeddingGemma-2 migration consumer; :8090 configured but this on-disk registry
+    still names bge-large-en-v1.5 (drift); do not infer EG2 deployment.
+  holds: []
+  keywords:
+  - embeddings
+  - EmbeddingGemma-2
+  - '8090'
+- id: memory-memrl-skillbank
+  modality: memory
+  state: supported
+  consumer: memory-memrl-skillbank
+  repo: epyc-root
+  path: handoffs/active/memory-program.md
+  symbol_or_config: SkillBank
+  source_sha256: 2f88aa33519c328ecdf1be7a59eddcd9d22254f876cde56d8cb8a1cecced5927
+  evidence_path: handoffs/active/memory-program.md
+  limits:
+  - MemRL / SkillBank consumer program; individual learning activations require their
+    gates.
+  holds:
+  - Autonomous learning/routing freezes remain in force
+  keywords:
+  - memory
+  - MemRL
+  - SkillBank
+- id: command-prerouter
+  modality: routing
+  state: experimental
+  consumer: command-prerouter
+  repo: epyc-orchestrator
+  path: src/voice/d5_routing.py
+  symbol_or_config: build_d5_routing_policy
+  source_sha256: 8352b93660bc010458210fbed948a243eb8221c8c638d15b689b5d1c1f64ba5d
+  evidence_path: src/voice/d5_routing.py
+  limits:
+  - Existing local command pre-router policy; no CPU ONNX command classifier implementation
+    proven here. CPU ONNX NeuDecide screen recorded DROP in speech handoff.
+  holds: []
+  keywords:
+  - routing
+- id: routing-program
+  modality: routing
+  state: experimental
+  consumer: routing-program
+  repo: epyc-root
+  path: handoffs/active/routing-program.md
+  symbol_or_config: RTG-EP-1
+  source_sha256: 275f60f07fe3bcb4c390dfab27a16d7e3c89568ca3a17c47c11714b5a59140f5
+  evidence_path: handoffs/active/routing-program.md
+  limits:
+  - ONNX AMDGPU/MIGraphX EP is a planned build/probe, not deployed routing.
+  holds:
+  - Routing learning freeze / operator gates apply
+  keywords:
+  - routing
+- id: cpu-gpu-hybrid
+  modality: layer_split
+  state: experimental
+  consumer: cpu-gpu-hybrid
+  repo: epyc-root
+  path: handoffs/active/kernel-champion-and-promotion.md
+  symbol_or_config: -ncmoe
+  source_sha256: 63b1d1c03e4bb1f6a2dba23509d39066e7bbe150c7bd5e082a15e01bcf3cb712
+  evidence_path: handoffs/active/kernel-champion-and-promotion.md
+  limits:
+  - 2x MI210 plus CPU/GPU layer/tensor split is an experimental consumer; -ncmoe /
+    -ngl hybrid recipes exist; no current split throughput or runtime activation claimed.
+  holds:
+  - Production kernels frozen; promotion requires operator authorization
+  keywords:
+  - layer_split
+  - layer-split
+  - tensor-split
+  - hybrid
+  - 2x MI210
+  - ncmoe
+  - ngl
+- id: epyc-cpu
+  modality: text
+  state: supported
+  consumer: epyc-cpu
+  repo: epyc-root
+  path: handoffs/active/CURRENT-CAMPAIGN.md
+  symbol_or_config: EPYC 9655
+  source_sha256: 4e0b632dfc56bb1fa78a20dfe9f1d6e43abd02d10a1d3f4a7209d6a444c6674d
+  evidence_path: handoffs/active/CURRENT-CAMPAIGN.md
+  limits:
+  - 96C/192T NPS4 DDR5-5600 host; older memory-bandwidth eras cannot establish current
+    performance.
+  holds: []
+  keywords:
+  - text
+- id: colab-inf89
+  modality: training
+  state: planned
+  consumer: colab-inf89
+  repo: epyc-root
+  path: handoffs/active/colab-training-program.md
+  symbol_or_config: INF-89
+  source_sha256: 9604d58dd4bd72e131ba5d75e89d9c9b2fb765970eaa95235834d0025461a37c
+  evidence_path: handoffs/active/colab-training-program.md
+  limits:
+  - Off-host NVIDIA/CUDA only, single GPU, <=20h active training, verified Drive resume/checkpoints.
+    Existing bounded Dec16 approvals do not authorize new paid jobs.
+  holds:
+  - New spend requires approval; local MI210/EPYC training deferred until parity;
+    Qwen4 own-harness RL blocked
+  keywords:
+  - training
+- id: graphene-mobile-audio
+  modality: mobile
+  state: planned
+  consumer: graphene-mobile-audio
+  repo: epyc-root
+  path: handoffs/active/model-evaluation-queue.md
+  symbol_or_config: graphene-root
+  source_sha256: 7442016e622cc404fe254b4392bdf77446841a766e9928425eb4aeafe91867e4
+  evidence_path: handoffs/active/model-evaluation-queue.md
+  limits:
+  - Phone model/ABI/thermal footprint screens and mobile/audio consumer; weight size
+    alone does not establish phone fit. No server activation implied.
+  holds: []
+  keywords:
+  - mobile
+  - graphene-root
+  - audio

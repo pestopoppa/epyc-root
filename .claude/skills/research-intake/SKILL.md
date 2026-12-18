@@ -28,10 +28,20 @@ and `agents/README.md` → Model Routing:
 
 | Work | Model / effort |
 |---|---|
-| Stage 1 fetch, dedup, metadata; second-reader anchor checks | haiku, low |
-| Stage 2 per-source deep dives; literature-expansion searches | sonnet, medium |
-| A dive needing hard technical judgment (kernel math, speculative-decoding theory) | opus |
+| Stage 1 fetch, dedup, metadata; literature-expansion searches (discovery/clerical only) | haiku, low |
+| Stage 2/2b depth workers (any source read for verification) | `gpt-6.1-sol` medium/high, or `opus` high (`opus` medium only for a bounded non-technical single-source/repo review) |
+| Technical multi-paper dives (kernel math, speculative-decoding theory) | `opus` high, `--max-turns 70` |
 | Stage 3 grounding and the Stage 4 plan | the integrator itself |
+
+**Stage-2 worker contract (`stage2-quality/v1`, enforced by `scripts/audit_stage2_quality.py`).**
+Each depth worker gets <=3 full papers and <=3 full source units in total (repo companions and
+mandatory rereads count) plus <=3 light re-encounters; split bigger dives. `sonnet`, `terra`,
+`haiku`, `flash` and any `low` effort are rejected before launch, and a haiku second reader cannot
+stand in for source completeness. Launch every worker through `scripts/run_stage2_template.sh`: it
+writes the coordinator-owned dispatch receipt, runs `--check-dispatch` before the model starts, keeps
+the worker's exit code, and exits with the auditor's code (0 pass, 1 quality fail, 2 input error,
+3 execution failure). There is no `--force` bypass. A failed or budget-exhausted attempt is retried at
+the same tier and the same or higher effort.
 
 Each subagent gets its URLs, the questions, the context paths to read and the output format, and
 returns a concise text summary. Subagents never commit; the integrator owns every write. Report the
@@ -388,6 +398,14 @@ Begins only when the operator names the intakes. Never self-trigger.
   the SHA; blogs = curl to disk and read. Record `read_depth: FULL|PARTIAL|DIGEST` on the entry. FULL = whole
   source read from disk; PARTIAL = named sections/files read from disk (list what was not read in `notes`);
   DIGEST = anything fetched through WebFetch. A DIGEST entry stays `stage1-unverified`; the validator rejects it.
+  **Custody is separate from read completeness** (`stage2-quality/v1`). `anchored`/`verification`
+  record whether the source is retained and quotable. `read_depth` records what was actually read.
+  FULL needs a 100% chunk receipt from `audit_stage2_quality.py --read-batch` (`read_sources_batch()`,
+  chunks of at most 24000 chars). A wrapper source, or a report that admits skipped sections, can never
+  be FULL. A retained but unanchorable PDF can be read FULL and still stay `stage1-unverified`, with no
+  numeric proof promotion. Sources come from `scripts/fetch_sources.py`, which writes lossless text and
+  `meta/<id>.json` sidecars through `scripts/vidya/html_sidecar.py` and never assumes arXiv `v1`.
+  Depth floors (claims, prose bytes and words) are computed from the sidecar by `check_depth_budget()`.
   **Prefer overturning the entry's conclusion to confirming it** — an overturned recommendation is a
   successful dive. Check the *specific numbers*, not the abstract's framing: a Stage-1 agent's
   headline is exactly what a dive exists to falsify.
@@ -522,6 +540,17 @@ third-party corroboration. One row each: identifier/URL, one line on **what it w
    instruction. Do not reintroduce it, and do not present a cap to the operator as a constraint on
    what they may select.)*
 5. **Wave cap (operator ruling, 2026-10-22).** Stage-2b WAVES are capped at four per intake unless the operator raises the cap; after the fourth wave, decline remaining surfaced sources (recorded in dive_corrections) and proceed to Stage 3. The uncapped rule applies to sources within an approved wave.
+6. **Machine-discovered own artifacts (`stage2-quality/v1`).** Steps 1-2 cover the operator's
+   initial selection only. The old 0-2 expansion-candidate limit does not apply to the sidecar link
+   inventory. For `worth_investigating`/`adopt_*` entries, and for high/medium entries before any
+   downgrade, every unseen own (or unresolved unknown) GitHub/HF link gets an `expansion_decisions`
+   row: `expand` with a target wave, or `skip` with a typed `skip_reason`, predicate, expected value,
+   recheck condition and evidence locator. Within the scope the operator has already authorized, the
+   next wave runs automatically up to `stage2b_max_waves=4`. Initial Stage 2 is k=0 and the sweeps
+   are k=1..4. At the cap, each leftover link gets a `wave_cap_reached` skip and a waiver
+   (WARN_WITH_WAIVER), never a silent decline. Stage 3 starts only after
+   `audit_stage2_quality.py --run-dir <run>` (or `validate_intake.py --stage2-run <run>`) exits 0. Bind
+   the plan's session to `stage2_quality_sha256` from the resulting `quality-report.json`.
 
 On 2026-07-29 four dive-surfaced sources — including an author's own follow-up ablation that partly
 deflated the dived entry's central claim — had no home at Stage 2, were carried into Stage 3 as an
