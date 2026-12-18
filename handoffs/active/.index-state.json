@@ -28,7 +28,7 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-08",
-      "open": 220
+      "open": 219
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -109,22 +109,22 @@
       "closed_in_file": 66,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 8,
+        "churn_48h": 2,
+        "churn_7d": 9,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 8,
+          "ticked": 9,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 8,
+        "closed_48h": 2,
+        "closed_7d": 9,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -132,6 +132,15 @@
         "open_followup_backed": 8,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-18",
+            "dest": null,
+            "id": "AKX-NOISY-INCUMBENT-RECEIPT-CHECK-1",
+            "kind": "ticked",
+            "sha": "81d46af6bc5185f4fc0d1badb5499699dac6a13e",
+            "text": "[non-inference] Fold the noisy-incumbent warning (`intake-4249`) into bounded manual kernel rece\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-17",
             "dest": null,
@@ -194,15 +203,6 @@
             "sha": "9e371fd68aede21402280b70da923634a2a0bd3a",
             "text": "[non-inference] Inventory existing tested gfx90a (exl3.cu, fattn-gqa-verify.cu, wave64_s_memreal\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-11",
-            "dest": null,
-            "id": "AKX-PRECISION-CONTRACT-AND-COVERAGE-AUDIT-1",
-            "kind": "ticked",
-            "sha": "56fdd8e2f23c5056fb8cc2c376fc1ef45ffeba57",
-            "text": "[non-inference] Run an offline contract audit of retained AKX receipts and extend CPU/HIP canary\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -260,7 +260,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-17",
+      "last_advanced": "2026-12-18",
       "open": 9,
       "owner_index": "inference-research-index.md",
       "prune": {
@@ -2056,8 +2056,8 @@
     "memory-program.md": {
       "archived_closed": 139,
       "blocked": 1,
-      "closed": 161,
-      "closed_in_file": 22,
+      "closed": 162,
+      "closed_in_file": 23,
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
@@ -2080,7 +2080,7 @@
         "followup_7d": 1,
         "intake_48h": 0,
         "intake_7d": 1,
-        "open_followup_backed": 20,
+        "open_followup_backed": 19,
         "open_intake_backed": 6,
         "recent_churns": [
           {
@@ -2118,7 +2118,7 @@
       },
       "last_advanced": "2026-12-13",
       "needs_owner": 25,
-      "open": 25,
+      "open": 24,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2126,7 +2126,7 @@
         "evidence": null
       },
       "refused": {
-        "346": "dep"
+        "347": "dep"
       },
       "row_id": "EVL-10",
       "state": "active",

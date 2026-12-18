@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-18T10:40:09Z",
-  "head_sha": "a78642d5a081466ed7dec3cb1e984732b2925e27",
+  "generated_at": "2026-12-18T11:30:37Z",
+  "head_sha": "6b87c7fc0f1dfcfdbf3d1ea58957ffba26afbc16",
   "inflow_summary": {
-    "churn_48h": 22,
-    "churn_7d": 129,
+    "churn_48h": 23,
+    "churn_7d": 130,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 22,
+      "ticked": 23,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 5,
-      "ticked": 124,
+      "ticked": 125,
       "transferred_folded": 0
     },
-    "closed_48h": 22,
-    "closed_7d": 124,
+    "closed_48h": 23,
+    "closed_7d": 125,
     "followup_48h": 0,
     "followup_7d": 5,
     "intake_48h": 32,
@@ -439,15 +439,15 @@
       "archived_closed": 139,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 161,
-      "closed_in_file": 22,
-      "dispatchable": 25,
+      "closed": 162,
+      "closed_in_file": 23,
+      "dispatchable": 24,
       "domain": "routing-and-optimization",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
         "dep_blocked": 2,
-        "inference_gated": 16,
+        "inference_gated": 15,
         "operator_gated": 8
       },
       "guarded": 0,
@@ -474,7 +474,7 @@
         "followup_7d": 1,
         "intake_48h": 0,
         "intake_7d": 1,
-        "open_followup_backed": 20,
+        "open_followup_backed": 19,
         "open_intake_backed": 6,
         "recent_churns": [
           {
@@ -512,7 +512,7 @@
       },
       "last_advanced": "2026-12-13",
       "next_action": "Run memt.gguf recall audit (MEM-DSWAP-BIAS-AUDIT-1 merged); write M-12f note & advance UTM-P1a.3/V2",
-      "open": 26,
+      "open": 25,
       "priority": 0.3214,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): EVL10-REEMBED-POINTER \u2014 the next full re-embed is the EG2 swap, with EPD-3 folded in (poin",
@@ -1960,7 +1960,7 @@
     },
     {
       "actionable_open": 0,
-      "age_days": 1,
+      "age_days": 0,
       "archived_closed": 153,
       "blocked": 0,
       "blocked_by": [
@@ -1981,22 +1981,22 @@
       "handoff": "autokernel-akx-program.md",
       "id": "INF-82",
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 8,
+        "churn_48h": 2,
+        "churn_7d": 9,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 2,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 8,
+          "ticked": 9,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 8,
+        "closed_48h": 2,
+        "closed_7d": 9,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
@@ -2004,6 +2004,15 @@
         "open_followup_backed": 8,
         "open_intake_backed": 1,
         "recent_churns": [
+          {
+            "date": "2026-12-18",
+            "dest": null,
+            "id": "AKX-NOISY-INCUMBENT-RECEIPT-CHECK-1",
+            "kind": "ticked",
+            "sha": "81d46af6bc5185f4fc0d1badb5499699dac6a13e",
+            "text": "[non-inference] Fold the noisy-incumbent warning (`intake-4249`) into bounded manual kernel rece\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-17",
             "dest": null,
@@ -2066,15 +2075,6 @@
             "sha": "9e371fd68aede21402280b70da923634a2a0bd3a",
             "text": "[non-inference] Inventory existing tested gfx90a (exl3.cu, fattn-gqa-verify.cu, wave64_s_memreal\u2026",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-11",
-            "dest": null,
-            "id": "AKX-PRECISION-CONTRACT-AND-COVERAGE-AUDIT-1",
-            "kind": "ticked",
-            "sha": "56fdd8e2f23c5056fb8cc2c376fc1ef45ffeba57",
-            "text": "[non-inference] Run an offline contract audit of retained AKX receipts and extend CPU/HIP canary\u2026",
-            "window_48h": false
           }
         ],
         "recent_followups": [],
@@ -2132,7 +2132,7 @@
           }
         ]
       },
-      "last_advanced": "2026-12-17",
+      "last_advanced": "2026-12-18",
       "next_action": "Run AKX-P2d W3 CPU floor, AKX-P3a confirmation rows (post-hold) & AKX-ALL-3..34",
       "open": 9,
       "priority": 0.1786,
