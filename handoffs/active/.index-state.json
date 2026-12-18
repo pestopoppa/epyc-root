@@ -1756,8 +1756,8 @@
         },
         "closed_48h": 0,
         "closed_7d": 13,
-        "followup_48h": 0,
-        "followup_7d": 0,
+        "followup_48h": 1,
+        "followup_7d": 1,
         "intake_48h": 0,
         "intake_7d": 5,
         "open_followup_backed": 15,
@@ -1836,7 +1836,17 @@
             "window_48h": false
           }
         ],
-        "recent_followups": [],
+        "recent_followups": [
+          {
+            "date": "2026-12-18",
+            "id": "LLAMA-DSV4-CACHE-CLEAR-COMPRESSED-1",
+            "intakes": [],
+            "title": "[inference] Backport upstream `llama.cpp` PR `#26756` (`b0539c43e`: replace all-stream `kv_csa/k\u2026",
+            "ts": "2026-12-18T17:48:18+00:00",
+            "via": "chore(s0): wrap up Wave BP (adff2d24), T1703, and file L",
+            "window_48h": true
+          }
+        ],
         "recent_intakes": [
           {
             "date": "2026-12-15",

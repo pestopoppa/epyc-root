@@ -188,8 +188,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-18T17:47:53Z",
-  "head_sha": "267d0eb911a102f0402beae50a9d2ada1622325b",
+  "generated_at": "2026-12-18T17:54:17Z",
+  "head_sha": "56414333ad7ca5cb183036c4dd5a965a37c66f31",
   "inflow_summary": {
     "churn_48h": 25,
     "churn_7d": 124,
@@ -207,8 +207,8 @@
     },
     "closed_48h": 25,
     "closed_7d": 119,
-    "followup_48h": 0,
-    "followup_7d": 4,
+    "followup_48h": 1,
+    "followup_7d": 5,
     "intake_48h": 39,
     "intake_7d": 128,
     "retired_churn_48h": [],
@@ -3547,8 +3547,8 @@
         },
         "closed_48h": 0,
         "closed_7d": 13,
-        "followup_48h": 0,
-        "followup_7d": 0,
+        "followup_48h": 1,
+        "followup_7d": 1,
         "intake_48h": 0,
         "intake_7d": 5,
         "open_followup_backed": 15,
@@ -3627,7 +3627,17 @@
             "window_48h": false
           }
         ],
-        "recent_followups": [],
+        "recent_followups": [
+          {
+            "date": "2026-12-18",
+            "id": "LLAMA-DSV4-CACHE-CLEAR-COMPRESSED-1",
+            "intakes": [],
+            "title": "[inference] Backport upstream `llama.cpp` PR `#26756` (`b0539c43e`: replace all-stream `kv_csa/k\u2026",
+            "ts": "2026-12-18T17:48:18+00:00",
+            "via": "chore(s0): wrap up Wave BP (adff2d24), T1703, and file L",
+            "window_48h": true
+          }
+        ],
         "recent_intakes": [
           {
             "date": "2026-12-15",
