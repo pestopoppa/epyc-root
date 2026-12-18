@@ -188,25 +188,25 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-18T16:47:57Z",
-  "head_sha": "5be34650a78f925262db93048123a4b9e9886ca9",
+  "generated_at": "2026-12-18T16:49:03Z",
+  "head_sha": "4fd8479b4f9aa21ae3df641e2200c876dd05481d",
   "inflow_summary": {
-    "churn_48h": 21,
-    "churn_7d": 122,
+    "churn_48h": 25,
+    "churn_7d": 126,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
-      "ticked": 21,
+      "ticked": 25,
       "transferred_folded": 0
     },
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 5,
-      "ticked": 117,
+      "ticked": 121,
       "transferred_folded": 0
     },
-    "closed_48h": 21,
-    "closed_7d": 117,
+    "closed_48h": 25,
+    "closed_7d": 121,
     "followup_48h": 0,
     "followup_7d": 4,
     "intake_48h": 39,
@@ -236,22 +236,22 @@
       "handoff": "model-evaluation-queue.md",
       "id": "EVL-02",
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 3,
+        "churn_48h": 3,
+        "churn_7d": 4,
         "churn_breakdown_48h": {
-          "completed_archive": 0,
-          "removed_declined": 0,
-          "ticked": 2,
-          "transferred_folded": 0
-        },
-        "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
           "ticked": 3,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 3,
+        "churn_breakdown_7d": {
+          "completed_archive": 0,
+          "removed_declined": 0,
+          "ticked": 4,
+          "transferred_folded": 0
+        },
+        "closed_48h": 3,
+        "closed_7d": 4,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 3,
@@ -259,6 +259,15 @@
         "open_followup_backed": 19,
         "open_intake_backed": 10,
         "recent_churns": [
+          {
+            "date": "2026-12-18",
+            "dest": null,
+            "id": "QWEN4-GEN-DEFAULTS-1",
+            "kind": "ticked",
+            "sha": "a96c6f5e2fd4c1eba868cc6959e2f67b4304d5e0",
+            "text": "[non-inference] G1-T2: Audit and align Qwen4-35B-A3B generation_defaults in epyc-orchestrator mo\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-18",
             "dest": null,
@@ -439,14 +448,14 @@
       "archived_closed": 139,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 163,
-      "closed_in_file": 24,
-      "dispatchable": 25,
+      "closed": 164,
+      "closed_in_file": 25,
+      "dispatchable": 24,
       "domain": "routing-and-optimization",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
-        "dep_blocked": 3,
+        "dep_blocked": 2,
         "inference_gated": 15,
         "operator_gated": 8
       },
@@ -454,29 +463,47 @@
       "handoff": "memory-program.md",
       "id": "EVL-10",
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 2,
+        "churn_48h": 3,
+        "churn_7d": 4,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 4,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 2,
+        "closed_48h": 3,
+        "closed_7d": 4,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 2,
         "intake_7d": 3,
         "open_followup_backed": 19,
-        "open_intake_backed": 7,
+        "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-18",
+            "dest": null,
+            "id": "MEMRL-EMBED-UPGRADE-CONTINUITY-SCREEN-1",
+            "kind": "ticked",
+            "sha": "4fd8479b4f9aa21ae3df641e2200c876dd05481d",
+            "text": "[non-inference] J2: Screen closed-form embedding alignment (10..1,000 calibration pairs), rank-l\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-18",
+            "dest": null,
+            "id": "MEMRL-SADL-SIGREG-GEOMETRY-DIAG-1",
+            "kind": "ticked",
+            "sha": "a96c6f5e2fd4c1eba868cc6959e2f67b4304d5e0",
+            "text": "[non-inference] J1: Run SADL variance-energy share, mean cosine, rank/collapse and SIGReg FP64-r\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-18",
             "dest": null,
@@ -545,7 +572,7 @@
       },
       "last_advanced": "2026-12-18",
       "next_action": "Run memt.gguf recall audit (MEM-DSWAP-BIAS-AUDIT-1 merged); write M-12f note & advance UTM-P1a.3/V2",
-      "open": 26,
+      "open": 25,
       "priority": 0.3214,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): EVL10-REEMBED-POINTER \u2014 the next full re-embed is the EG2 swap, with EPD-3 folded in (poin",
@@ -3001,22 +3028,22 @@
       "handoff": "routing-program.md",
       "id": "RTG-09",
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 6,
+        "churn_48h": 3,
+        "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 6,
+        "closed_48h": 3,
+        "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 3,
@@ -3024,6 +3051,15 @@
         "open_followup_backed": 35,
         "open_intake_backed": 11,
         "recent_churns": [
+          {
+            "date": "2026-12-18",
+            "dest": null,
+            "id": "ROUTING-EMBED-DIST-SATURATION-CHECK-1",
+            "kind": "ticked",
+            "sha": "a96c6f5e2fd4c1eba868cc6959e2f67b4304d5e0",
+            "text": "[non-inference] J5: Step 0 only: audit whether any live MemRL/SkillBank/AutoPilot component uses\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-18",
             "dest": null,

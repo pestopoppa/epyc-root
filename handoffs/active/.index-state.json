@@ -28,7 +28,7 @@
       "blocked": 1,
       "handoffs": 9,
       "oldest_advance": "2026-12-08",
-      "open": 220
+      "open": 219
     },
     "user-facing-harness-index.md": {
       "blocked": 1,
@@ -2021,33 +2021,51 @@
     "memory-program.md": {
       "archived_closed": 139,
       "blocked": 1,
-      "closed": 163,
-      "closed_in_file": 24,
+      "closed": 164,
+      "closed_in_file": 25,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 1,
-        "churn_7d": 2,
+        "churn_48h": 3,
+        "churn_7d": 4,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 1,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 4,
           "transferred_folded": 0
         },
-        "closed_48h": 1,
-        "closed_7d": 2,
+        "closed_48h": 3,
+        "closed_7d": 4,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 2,
         "intake_7d": 3,
         "open_followup_backed": 19,
-        "open_intake_backed": 7,
+        "open_intake_backed": 6,
         "recent_churns": [
+          {
+            "date": "2026-12-18",
+            "dest": null,
+            "id": "MEMRL-EMBED-UPGRADE-CONTINUITY-SCREEN-1",
+            "kind": "ticked",
+            "sha": "4fd8479b4f9aa21ae3df641e2200c876dd05481d",
+            "text": "[non-inference] J2: Screen closed-form embedding alignment (10..1,000 calibration pairs), rank-l\u2026",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-18",
+            "dest": null,
+            "id": "MEMRL-SADL-SIGREG-GEOMETRY-DIAG-1",
+            "kind": "ticked",
+            "sha": "a96c6f5e2fd4c1eba868cc6959e2f67b4304d5e0",
+            "text": "[non-inference] J1: Run SADL variance-energy share, mean cosine, rank/collapse and SIGReg FP64-r\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-18",
             "dest": null,
@@ -2116,7 +2134,7 @@
       },
       "last_advanced": "2026-12-18",
       "needs_owner": 25,
-      "open": 25,
+      "open": 24,
       "owner_index": "routing-and-optimization-index.md",
       "prune": {
         "blocker": "open-tasks",
@@ -2138,22 +2156,22 @@
       "frozen": 1,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 3,
+        "churn_48h": 3,
+        "churn_7d": 4,
         "churn_breakdown_48h": {
-          "completed_archive": 0,
-          "removed_declined": 0,
-          "ticked": 2,
-          "transferred_folded": 0
-        },
-        "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
           "ticked": 3,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 3,
+        "churn_breakdown_7d": {
+          "completed_archive": 0,
+          "removed_declined": 0,
+          "ticked": 4,
+          "transferred_folded": 0
+        },
+        "closed_48h": 3,
+        "closed_7d": 4,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 3,
@@ -2161,6 +2179,15 @@
         "open_followup_backed": 19,
         "open_intake_backed": 10,
         "recent_churns": [
+          {
+            "date": "2026-12-18",
+            "dest": null,
+            "id": "QWEN4-GEN-DEFAULTS-1",
+            "kind": "ticked",
+            "sha": "a96c6f5e2fd4c1eba868cc6959e2f67b4304d5e0",
+            "text": "[non-inference] G1-T2: Audit and align Qwen4-35B-A3B generation_defaults in epyc-orchestrator mo\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-18",
             "dest": null,
@@ -2530,22 +2557,22 @@
       "closed_in_file": 29,
       "guarded": 0,
       "inflow": {
-        "churn_48h": 2,
-        "churn_7d": 6,
+        "churn_48h": 3,
+        "churn_7d": 7,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 2,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 6,
+          "ticked": 7,
           "transferred_folded": 0
         },
-        "closed_48h": 2,
-        "closed_7d": 6,
+        "closed_48h": 3,
+        "closed_7d": 7,
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 3,
@@ -2553,6 +2580,15 @@
         "open_followup_backed": 35,
         "open_intake_backed": 11,
         "recent_churns": [
+          {
+            "date": "2026-12-18",
+            "dest": null,
+            "id": "ROUTING-EMBED-DIST-SATURATION-CHECK-1",
+            "kind": "ticked",
+            "sha": "a96c6f5e2fd4c1eba868cc6959e2f67b4304d5e0",
+            "text": "[non-inference] J5: Step 0 only: audit whether any live MemRL/SkillBank/AutoPilot component uses\u2026",
+            "window_48h": true
+          },
           {
             "date": "2026-12-18",
             "dest": null,
