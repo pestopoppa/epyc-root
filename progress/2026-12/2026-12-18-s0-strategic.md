@@ -32,3 +32,20 @@
   - **Verification:** `ruff check` clean; `58 passed` (`test_waveBJ_concise_and_factual`, `test_waveAT_direct_stage_hygiene`, `test_factual_risk` excluding `TestRoleAdjustment` whose `3` failures reproduce identically on untouched `f521fb79`); `T1662` `22 -> 21` assertion PASS.
 - **Pending post-`T1681` boundary (~01:47–01:55Z):** S3 armed to reload `:8000` once to `84cbc8a8` (Wave BI + BJ), then hold AP paused for isolated `frontdoor`-solo T2 floor (`AUTOPILOT_EVAL_ARTIFACT_ROOT=/mnt/raid0/llm/tmp/frontdoor_solo_t2_20261218/_artifacts`, `AUTOPILOT_EVAL_CONCURRENCY=4`, `force_role=frontdoor`, `allow_delegation=False`, ~25 min, zero journal mutation) before Wave 38.
 
+## 02:28Z — Isolated `frontdoor`-Solo T2 Floor (`fd-solo-t2-84cbc8a8`) Complete & Wave 38 Released
+
+- **Run:** `Qwen4-35B-A3B` (`:8070`) via `:8000` at `epyc-orchestrator@84cbc8a8` (Wave BI + BJ), `force_role=frontdoor`, `allow_delegation=False`, `AUTOPILOT_EVAL_CONCURRENCY=4`, `499` unique core QIDs from `T1662`, zero journal/state mutation. Artifacts: `/mnt/raid0/llm/tmp/frontdoor_solo_t2_20261218/` (`results.jsonl` SHA-256 `77a1615cc493e61ccaf4ceb450a47a3be6f91e27a0967990780815505974b8c2`, `summary.json` SHA-256 `afc9a6dc663f6e610a2a71bfaa960247901ce7e36157244b2c8ed91badd1160b`).
+- **Headline:** **`253/499` (`50.7%` raw | `253/490 = 51.6%` non-err)**, `err=9`, **`wall=29.01 min`**, **`qph=1,032.23`**, **`goodput=523.36`**, `routes={'frontdoor': 492, 'coder_escalation': 6, 'proactive_delegation': 1}`.
+  - **Errors (`9`):** `6` `REL-1 forced_role_fallback` (`5`→`coder_escalation`, `1`→`proactive_delegation`) + `1` `coder_escalation` repeated no-progress nudge (`wr_multi_002`, graph escalation bypassed `force_role=frontdoor, allow_delegation=False`) + `2` genuine `frontdoor` scorer parse failures (`longcot_mini_MCM_easy_14`, `mmlu_pro_economics_07316` — **`0` `frontdoor` infra errors out of `492`**).
+- **Important confound / baseline meaning:** `force_role` short-circuits at `routing_decision.py:690-691` before SkillBank retrieval (`skills_retrieved=0` vs `12`) and decision-model routing, so this is an **unassisted `Qwen4-35B-A3B` floor** (and differs from `T1662` `f521fb79` by both `{SkillBank=0, forced}` and `{Wave BI+BJ}`).
+- **Paired lift decomposition vs `T1662` (`295/499 = 59.1%`, `113.8 min`, `3.92×` slower; `+42` net = `+8.4 pp`):**
+  - `T1662 route=frontdoor` (`n=341`): `206 (60.4%)` vs `228 (66.9%)` (`+22`, `11` vs `33`, `22/33` also passed `T1681`) — harness/SkillBank/routing delta (to be separated from Wave BI+BJ once Wave 38 runs routed on `84cbc8a8`).
+  - `T1662 route=architect_general` (`n=83`): `20 (24.1%)` vs `34 (41.0%)` (`+14`, `2` vs `16`) — `DS41F-1214` lift.
+  - `T1662 route=coder_escalation` (`n=73`): `26 (35.6%)` vs `33 (45.2%)` (`+7`, `3` vs `10`) — `Qwen3.8-27B` lift.
+  - `proactive_delegation` (`n=1`): `1` vs `0` (`-1`); `none` (`n=1`): `0` vs `0`.
+- **First live Wave BI + BJ readout on `frontdoor`:**
+  - Deterministic leaks eliminated: `stderr=0` (was `5`), `masked_failed=0` (was `3`), `empty_tag=0` (was `1`), `raw_call=0` (was `1`), `md_table` on `leval`/`zeroscrolls`/`longbench`=`0` (was `13`), `json:web_research=1` (down from `19/26` = `9.5/trial` — `wr_hop_007` & `wr_multi_001` now emit real synthesized answers, still `0/13` on keyword-fragment/F1 gold).
+  - `zeroscrolls` rose `4 -> 7/13` (`+3`). `ruler` was `0/13` (was `2/13` `T1662`, `4/13` `T1665`/`T1681`): `Qwen4` returned `11/13` exact 6-digit numbers in `7` tokens, still dropping the `value_` prefix.
+  - Open follow-up: graph escalation bypasses `force_role` (`7/499` items leaked to `coder_escalation`/`proactive_delegation`, rejected by REL-1).
+- **Handed back to S3:** Greenlit Wave 38 resume immediately on `84cbc8a8` (`AUTOPILOT_SEQ_VERDICT=0`, `ORCHESTRATOR_DS41F_CLOSED_BOOK_EFFORT` default `15`).
+
