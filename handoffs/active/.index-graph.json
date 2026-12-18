@@ -188,8 +188,8 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-18T15:43:46Z",
-  "head_sha": "5141494ef075305d9379bf3dead4c0093b84531b",
+  "generated_at": "2026-12-18T15:51:55Z",
+  "head_sha": "36c9ffc34869b317de973f9fbd32b513b01f5ed5",
   "inflow_summary": {
     "churn_48h": 21,
     "churn_7d": 130,
@@ -210,7 +210,7 @@
     "followup_48h": 0,
     "followup_7d": 5,
     "intake_48h": 32,
-    "intake_7d": 131,
+    "intake_7d": 121,
     "retired_churn_48h": [],
     "retired_churn_7d": []
   },
@@ -255,7 +255,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
-        "intake_7d": 3,
+        "intake_7d": 2,
         "open_followup_backed": 19,
         "open_intake_backed": 10,
         "recent_churns": [
@@ -312,17 +312,6 @@
             "ts": "2026-12-17T13:01:01+00:00",
             "via": "chore(intake): Stage-4 Dec 17 brief (intake-4168..4239, ",
             "window_48h": true
-          },
-          {
-            "date": "2026-12-11",
-            "id": "MEQ-GDN-SSMDT-BIAS-PROBE-1",
-            "intakes": [
-              "intake-3880"
-            ],
-            "title": "[inference] Run a two-stage zero-training GDN time-step-bias probe testing intake-3880's overtur\u2026",
-            "ts": "2026-12-11T15:46:02+00:00",
-            "via": "research(intake): Dec 11 morning brief Stages 1-4 (intak",
-            "window_48h": false
           }
         ]
       },
@@ -579,7 +568,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
-        "intake_7d": 13,
+        "intake_7d": 12,
         "open_followup_backed": 17,
         "open_intake_backed": 6,
         "recent_churns": [
@@ -1101,7 +1090,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
-        "intake_7d": 9,
+        "intake_7d": 8,
         "open_followup_backed": 28,
         "open_intake_backed": 3,
         "recent_churns": [
@@ -1244,7 +1233,7 @@
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 3,
-        "intake_7d": 10,
+        "intake_7d": 9,
         "open_followup_backed": 11,
         "open_intake_backed": 5,
         "recent_churns": [
@@ -2000,7 +1989,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 2,
-        "intake_7d": 9,
+        "intake_7d": 8,
         "open_followup_backed": 8,
         "open_intake_backed": 1,
         "recent_churns": [
@@ -2349,7 +2338,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
-        "intake_7d": 10,
+        "intake_7d": 9,
         "open_followup_backed": 5,
         "open_intake_backed": 3,
         "recent_churns": [
@@ -3389,7 +3378,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,
-        "intake_7d": 1,
+        "intake_7d": 0,
         "open_followup_backed": 13,
         "open_intake_backed": 1,
         "recent_churns": [
@@ -3449,17 +3438,7 @@
           }
         ],
         "recent_followups": [],
-        "recent_intakes": [
-          {
-            "date": "2026-12-11",
-            "id": "SEC-GGUF-CTIME-AND-LEXOTOMY-DIFF-1",
-            "intakes": [],
-            "title": "[non-inference] Harden GGUF supply-chain integrity against 2-byte in-place Q6_K control-boundary\u2026",
-            "ts": "2026-12-11T15:46:02+00:00",
-            "via": "research(intake): Dec 11 morning brief Stages 1-4 (intak",
-            "window_48h": false
-          }
-        ]
+        "recent_intakes": []
       },
       "last_advanced": "2026-12-13",
       "next_action": "Recompile stack_priors (OP-72) & reload for SCG-PRIORS-WARM-b; finish DRAFT-SEL-2; run SSU-F16 & SEC-ART-POST-f/d",
@@ -3521,7 +3500,7 @@
         "followup_48h": 0,
         "followup_7d": 1,
         "intake_48h": 0,
-        "intake_7d": 7,
+        "intake_7d": 5,
         "open_followup_backed": 14,
         "open_intake_backed": 5,
         "recent_churns": [
@@ -3717,7 +3696,7 @@
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 4,
-        "intake_7d": 9,
+        "intake_7d": 8,
         "open_followup_backed": 56,
         "open_intake_backed": 12,
         "recent_churns": [
