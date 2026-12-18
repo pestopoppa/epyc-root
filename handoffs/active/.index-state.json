@@ -1551,7 +1551,7 @@
       "guarded": 0,
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 4,
+        "churn_7d": 3,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -1561,11 +1561,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 4,
+          "ticked": 3,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 4,
+        "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 2,
         "intake_48h": 3,
@@ -1598,15 +1598,6 @@
             "kind": "ticked",
             "sha": "969d2b622d6447fbd5c6a6ad6ac49dab2cfb86b5",
             "text": "[inference] Profile 2x MI210 -sm layer prompt micro-batch launch-queue starvation (rocprofv3) an\u2026",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-11",
-            "dest": null,
-            "id": "QSA-TOPK-ORDER-REPEAT-1",
-            "kind": "ticked",
-            "sha": "acd470ac1fb593c3a17a48fdb8735a332f3ae765",
-            "text": "[inference] On MI210 (v12 fdfabc802 and s1-v13-unified), run 5 identical greedy requests (200 to\u2026",
             "window_48h": false
           }
         ],
