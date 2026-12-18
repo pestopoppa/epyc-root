@@ -188,11 +188,11 @@
     "inference_only": "no actionable box; at least one waits on inference / hardware / soak",
     "operator_gated": "no actionable or inference box; waits on the operator / off-host"
   },
-  "generated_at": "2026-12-18T16:35:45Z",
-  "head_sha": "f2f1be82402380c199269042aec85e69ee5e7b7f",
+  "generated_at": "2026-12-18T16:47:57Z",
+  "head_sha": "5be34650a78f925262db93048123a4b9e9886ca9",
   "inflow_summary": {
     "churn_48h": 21,
-    "churn_7d": 123,
+    "churn_7d": 122,
     "churn_breakdown_48h": {
       "completed_archive": 0,
       "removed_declined": 0,
@@ -202,15 +202,15 @@
     "churn_breakdown_7d": {
       "completed_archive": 0,
       "removed_declined": 5,
-      "ticked": 118,
+      "ticked": 117,
       "transferred_folded": 0
     },
     "closed_48h": 21,
-    "closed_7d": 118,
+    "closed_7d": 117,
     "followup_48h": 0,
     "followup_7d": 4,
-    "intake_48h": 32,
-    "intake_7d": 121,
+    "intake_48h": 39,
+    "intake_7d": 128,
     "retired_churn_48h": [],
     "retired_churn_7d": []
   },
@@ -221,14 +221,14 @@
       "archived_closed": 134,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 164,
-      "closed_in_file": 30,
-      "dispatchable": 29,
+      "closed": 165,
+      "closed_in_file": 31,
+      "dispatchable": 28,
       "domain": "research-evaluation",
       "effective_readiness": "actionable",
       "gate_breakdown": {
         "actionable": 7,
-        "dep_blocked": 5,
+        "dep_blocked": 4,
         "inference_gated": 15,
         "operator_gated": 3
       },
@@ -254,10 +254,10 @@
         "closed_7d": 3,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 2,
-        "intake_7d": 2,
+        "intake_48h": 3,
+        "intake_7d": 3,
         "open_followup_backed": 19,
-        "open_intake_backed": 11,
+        "open_intake_backed": 10,
         "recent_churns": [
           {
             "date": "2026-12-18",
@@ -291,6 +291,17 @@
         "recent_intakes": [
           {
             "date": "2026-12-18",
+            "id": "QWEN4-GEN-DEFAULTS-1",
+            "intakes": [
+              "intake-4153"
+            ],
+            "title": "[non-inference] G1-T2: Audit and align Qwen4-35B-A3B generation_defaults in epyc-orchestrator mo\u2026",
+            "ts": "2026-12-18T16:38:53+00:00",
+            "via": "chore(research-intake): file 2026-12-18 forensic audit e",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-18",
             "id": "MODEL-VOLTRON-LFM3-GRAPHENE-CARRYOVER-1",
             "intakes": [
               "intake-4264"
@@ -317,7 +328,7 @@
       },
       "last_advanced": "2026-12-18",
       "next_action": "Run untruncated 4k/8k MI210 Inkling-2-Mini IQ3_S quality, INK2-INKBLOT-ART/SLOTS & AMSB-C390-1",
-      "open": 30,
+      "open": 29,
       "priority": 0.3571,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): INK2-MEAS-2 [inference] CPU quarter (q0-q2): AtomicChat Inkling-2-Mini AD-IQ4_XS and AD-IQ",
@@ -428,14 +439,14 @@
       "archived_closed": 139,
       "blocked": 1,
       "blocked_by": [],
-      "closed": 162,
-      "closed_in_file": 23,
-      "dispatchable": 26,
+      "closed": 163,
+      "closed_in_file": 24,
+      "dispatchable": 25,
       "domain": "routing-and-optimization",
       "effective_readiness": "inference_only",
       "gate_breakdown": {
         "actionable": 0,
-        "dep_blocked": 4,
+        "dep_blocked": 3,
         "inference_gated": 15,
         "operator_gated": 8
       },
@@ -461,10 +472,10 @@
         "closed_7d": 2,
         "followup_48h": 0,
         "followup_7d": 1,
-        "intake_48h": 0,
-        "intake_7d": 1,
+        "intake_48h": 2,
+        "intake_7d": 3,
         "open_followup_backed": 19,
-        "open_intake_backed": 8,
+        "open_intake_backed": 7,
         "recent_churns": [
           {
             "date": "2026-12-18",
@@ -498,6 +509,30 @@
         ],
         "recent_intakes": [
           {
+            "date": "2026-12-18",
+            "id": "MEMRL-SADL-SIGREG-GEOMETRY-DIAG-1",
+            "intakes": [
+              "intake-4268",
+              "intake-4158"
+            ],
+            "title": "[non-inference] J1: Run SADL variance-energy share, mean cosine, rank/collapse and SIGReg FP64-r\u2026",
+            "ts": "2026-12-18T16:38:53+00:00",
+            "via": "chore(research-intake): file 2026-12-18 forensic audit e",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-18",
+            "id": "MEMRL-EMBED-UPGRADE-CONTINUITY-SCREEN-1",
+            "intakes": [
+              "intake-4269",
+              "intake-4154"
+            ],
+            "title": "[non-inference] J2: Screen closed-form embedding alignment (10..1,000 calibration pairs), rank-l\u2026",
+            "ts": "2026-12-18T16:38:53+00:00",
+            "via": "chore(research-intake): file 2026-12-18 forensic audit e",
+            "window_48h": true
+          },
+          {
             "date": "2026-12-13",
             "id": "MEM-BM25F-FIELD-WEIGHT-SCREEN-1",
             "intakes": [],
@@ -510,7 +545,7 @@
       },
       "last_advanced": "2026-12-18",
       "next_action": "Run memt.gguf recall audit (MEM-DSWAP-BIAS-AUDIT-1 merged); write M-12f note & advance UTM-P1a.3/V2",
-      "open": 27,
+      "open": 26,
       "priority": 0.3214,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): EVL10-REEMBED-POINTER \u2014 the next full re-embed is the EG2 swap, with EPD-3 folded in (poin",
@@ -1089,8 +1124,8 @@
         "closed_7d": 2,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 0,
-        "intake_7d": 8,
+        "intake_48h": 1,
+        "intake_7d": 9,
         "open_followup_backed": 28,
         "open_intake_backed": 4,
         "recent_churns": [
@@ -1115,6 +1150,17 @@
         ],
         "recent_followups": [],
         "recent_intakes": [
+          {
+            "date": "2026-12-18",
+            "id": "UNIPREFILL-QSA-INDEXER-RETENTION-SCREEN-1",
+            "intakes": [
+              "intake-4094"
+            ],
+            "title": "[non-inference] G4-T1: From existing QSA-GVR-TOPK-1 index-score dumps compute per-block retained\u2026",
+            "ts": "2026-12-18T16:38:53+00:00",
+            "via": "chore(research-intake): file 2026-12-18 forensic audit e",
+            "window_48h": true
+          },
           {
             "date": "2026-12-16",
             "id": "QSA-LEASE-AND-QUEST-OFFLINE-SCREEN-1",
@@ -1147,15 +1193,6 @@
             "id": "QSA-GVR-TOPK-1",
             "intakes": [],
             "title": "[inference] Dump QSA indexer scores alongside indices on Qwen4-35B-A3B at 32K/256K/704K (extendi\u2026",
-            "ts": "2026-12-14T10:23:13+00:00",
-            "via": "research-intake: Dec 14 brief (intake-4008..4041, 14 box",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-14",
-            "id": "QSA-LIGER-GROUPING-RECALL-SCREEN-1",
-            "intakes": [],
-            "title": "[non-inference] Run an offline CPU screen (pinned taskset -c 20-23, zero champion contact) on ca\u2026",
             "ts": "2026-12-14T10:23:13+00:00",
             "via": "research-intake: Dec 14 brief (intake-4008..4041, 14 box",
             "window_48h": false
@@ -1676,8 +1713,8 @@
         "closed_7d": 2,
         "followup_48h": 0,
         "followup_7d": 0,
-        "intake_48h": 1,
-        "intake_7d": 4,
+        "intake_48h": 3,
+        "intake_7d": 6,
         "open_followup_backed": 27,
         "open_intake_backed": 14,
         "recent_churns": [
@@ -1702,6 +1739,28 @@
         ],
         "recent_followups": [],
         "recent_intakes": [
+          {
+            "date": "2026-12-18",
+            "id": "SPEECH-MACOS-SCREEN-SIDECAR-GATE-1",
+            "intakes": [
+              "intake-4269"
+            ],
+            "title": "[non-inference] J3: Benchmark frozen anchor plus cheap text/JEPA/CLIP/pixel-diff/pHash sidecar o\u2026",
+            "ts": "2026-12-18T16:38:53+00:00",
+            "via": "chore(research-intake): file 2026-12-18 forensic audit e",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-18",
+            "id": "SPEECH-AUDIO-ANCHOR-TAGGING-SCREEN-1",
+            "intakes": [
+              "intake-4269"
+            ],
+            "title": "[non-inference] J4: For M18 audio-understanding, screen frozen audio anchor plus 10..300-pair la\u2026",
+            "ts": "2026-12-18T16:38:53+00:00",
+            "via": "chore(research-intake): file 2026-12-18 forensic audit e",
+            "window_48h": true
+          },
           {
             "date": "2026-12-18",
             "id": "SPEECH-MACOS-DESKTOP-AGENT-DRYRUN-1",
@@ -1730,17 +1789,6 @@
               "intake-3931"
             ],
             "title": "[non-inference] Before evaluating any Edro-style cooperative HIP memory-throttle or ROCm CU-mask\u2026",
-            "ts": "2026-12-12T11:01:08+00:00",
-            "via": "research(intake): Dec 12 morning brief Stage 4 (intake-3",
-            "window_48h": false
-          },
-          {
-            "date": "2026-12-12",
-            "id": "VOICE-NEUDECIDE-EN-FASTCMD-SCREEN-1",
-            "intakes": [
-              "intake-3945"
-            ],
-            "title": "[non-inference] Screen NeuDecide (intake-3945; 55M / 43 MB Apache-2.0 streaming ONNX CPU speech-\u2026",
             "ts": "2026-12-12T11:01:08+00:00",
             "via": "research(intake): Dec 12 morning brief Stage 4 (intake-3",
             "window_48h": false
@@ -2938,14 +2986,14 @@
       "archived_closed": 185,
       "blocked": 0,
       "blocked_by": [],
-      "closed": 213,
-      "closed_in_file": 28,
-      "dispatchable": 47,
+      "closed": 214,
+      "closed_in_file": 29,
+      "dispatchable": 46,
       "domain": "routing-and-optimization",
       "effective_readiness": "actionable",
       "gate_breakdown": {
         "actionable": 2,
-        "dep_blocked": 10,
+        "dep_blocked": 9,
         "inference_gated": 23,
         "operator_gated": 12
       },
@@ -2971,10 +3019,10 @@
         "closed_7d": 6,
         "followup_48h": 0,
         "followup_7d": 1,
-        "intake_48h": 2,
-        "intake_7d": 6,
+        "intake_48h": 3,
+        "intake_7d": 7,
         "open_followup_backed": 35,
-        "open_intake_backed": 12,
+        "open_intake_backed": 11,
         "recent_churns": [
           {
             "date": "2026-12-18",
@@ -3045,6 +3093,17 @@
         "recent_intakes": [
           {
             "date": "2026-12-18",
+            "id": "ROUTING-EMBED-DIST-SATURATION-CHECK-1",
+            "intakes": [
+              "intake-4160"
+            ],
+            "title": "[non-inference] J5: Step 0 only: audit whether any live MemRL/SkillBank/AutoPilot component uses\u2026",
+            "ts": "2026-12-18T16:38:53+00:00",
+            "via": "chore(research-intake): file 2026-12-18 forensic audit e",
+            "window_48h": true
+          },
+          {
+            "date": "2026-12-18",
             "id": "SKILLBANK-ICSL-CAUSAL-PRUNE-GATE-1",
             "intakes": [
               "intake-4206",
@@ -3083,21 +3142,12 @@
             "ts": "2026-12-15T16:14:55+00:00",
             "via": "research-intake: NeurIPS 2026 Tier-S + Tier-A batch (int",
             "window_48h": false
-          },
-          {
-            "date": "2026-12-15",
-            "id": "TD-ORDER-AUDIT-AND-REV-BENCH-1",
-            "intakes": [],
-            "title": "[inference] Measure K-shift cyclic, identical-repeat (AA), K>=10 + multi-step compounding, and P\u2026",
-            "ts": "2026-12-15T08:30:11+00:00",
-            "via": "research-intake: Dec 15 brief (intake-4042..4085, 14 box",
-            "window_48h": false
           }
         ]
       },
       "last_advanced": "2026-12-18",
       "next_action": "Run URE-1 shadow/URE-3 ablation; finish RTG-RETRAIN-1 (post-EG2); hold RI-10 / activate TD29 post-relaunch",
-      "open": 47,
+      "open": 46,
       "priority": 0.5714,
       "priority_basis": {
         "basis": "T7 non-inference best open item (N): URE-2a \u2014 Non-authoritative live cascade shadow. After CJ-16 \u2014 now a LOCAL judge cascade (o",
@@ -3455,7 +3505,7 @@
       "id": "RTG-58",
       "inflow": {
         "churn_48h": 0,
-        "churn_7d": 15,
+        "churn_7d": 14,
         "churn_breakdown_48h": {
           "completed_archive": 0,
           "removed_declined": 0,
@@ -3465,11 +3515,11 @@
         "churn_breakdown_7d": {
           "completed_archive": 0,
           "removed_declined": 0,
-          "ticked": 15,
+          "ticked": 14,
           "transferred_folded": 0
         },
         "closed_48h": 0,
-        "closed_7d": 15,
+        "closed_7d": 14,
         "followup_48h": 0,
         "followup_7d": 0,
         "intake_48h": 0,

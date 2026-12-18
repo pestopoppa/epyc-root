@@ -448,7 +448,7 @@
 
 - [ ] **SPEECH-MACOS-SCREEN-SIDECAR-GATE-1** [non-inference] J3: Benchmark frozen anchor plus cheap text/JEPA/CLIP/pixel-diff/pHash sidecar on timestamped Mac screen transitions; 0 G4-h.
       · done when: Freeze manifest, 200 calibration / 1,000 held-out transitions with >=200 critical events; retain per-event outputs, failures and abstentions. Require 0 added critical misses, >=30% VLM call reduction, 4-core p95 <=100 ms and RSS <=512 MiB; otherwise DROP.
-      · gate: SPEECH-MACOS-DESKTOP-AGENT-DRYRUN-1; real Mac recordings
+      · gate: SPEECH-MACOS-DESKTOP-AGENT-DRYRUN-1; real Mac recordings *(2026-12-18 offline harness prep landed at `epyc-inference-research@359323e5c`, `9/9` pytest PASS, 4-core synthetic smoke `p95=0.15ms`/`RSS=36 MiB`, `status=OFFLINE_HARNESS_READY_AWAITING_MAC_TRANSITIONS`, `real_mac_dataset_present=false`; box stays `[ ]` OPEN until operator Mac screen transition capture arrives)*
       · inputs: intake-4269; research/deep-dives/audit-20261218/README.md
 
 - [ ] **SPEECH-AUDIO-ANCHOR-TAGGING-SCREEN-1** [non-inference] J4: For M18 audio-understanding, screen frozen audio anchor plus 10..300-pair label map: generic text vs Platonic map vs linear/prototype/VAD; <=1 CPU-h / <=30 min GPU, 0 G4-h.

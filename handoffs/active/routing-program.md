@@ -734,7 +734,7 @@
 
 *Operator-approved 2026-12-18 via [research/deep-dives/audit-20261218/README.md](../../research/deep-dives/audit-20261218/README.md); 0 Colab G4-h added.*
 
-- [ ] **ROUTING-EMBED-DIST-SATURATION-CHECK-1** [non-inference] J5: Step 0 only: audit whether any live MemRL/SkillBank/AutoPilot component uses embedding distance as a multi-step progress/cost signal; 0 G4-h.
+- [x] **ROUTING-EMBED-DIST-SATURATION-CHECK-1** [non-inference] J5: *(2026-12-18, `epyc-orchestrator@597f1037`, `1/1` pytest PASS, `0 G4-h`: Step 0 audit across `orchestration/repl_memory/`, `src/`, `scripts/autopilot/` at `d9aea9b6` -> `STOP_NO_MULTISTEP_CONSUMER`, `planner_implemented=false`; all live embedding-distance consumers are one-step retrieval/dedup/thresholding, T5 planner stays gated on `EVAL-FACTORIO-T5-VERIFIER-PILOT-1`; receipt `docs/reports/routing-embed-dist-saturation-check-20261218.json`)* — Step 0 only: audit whether any live MemRL/SkillBank/AutoPilot component uses embedding distance as a multi-step progress/cost signal; 0 G4-h.
       · done when: Record inspected symbols/configs with source SHAs and actual consumers. Stop if none uses this signal; any T5 waypoint planner remains gated on EVAL-FACTORIO-T5-VERIFIER-PILOT-1. No planner implementation in this audit.
       · gate: none for step 0; EVAL-FACTORIO-T5-VERIFIER-PILOT-1 for any planner
       · inputs: intake-4160; research/deep-dives/audit-20261218/README.md
